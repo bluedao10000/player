@@ -32,7 +32,7 @@ export function parseEpisodeSourceRule(value: unknown): EpisodeSourceRule {
 
 function episodeNumber(label: string) {
   const number = label.normalize('NFKC').match(/^(\d+)$/)?.[1]
-    ?? label.normalize('NFKC').match(/(?:第\s*(\d+)\s*[話回集]|#\s*(\d+)\b|(\d+)\s*[話回集])/u)?.slice(1).find(Boolean)
+    ?? label.normalize('NFKC').match(/(?:第\s*(\d+)\s*[話回集]|#\s*(\d+)\b|(\d+)\s*(?:[話回集]|本目))/u)?.slice(1).find(Boolean)
   return number ? Number(number) : NaN
 }
 
