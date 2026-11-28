@@ -169,7 +169,7 @@ async function configuredReference(j: Job): Promise<Result> {
     !((url.href === 'https://www.folio.example/art/bebop/spike.webp' && a.series === '星际牛仔')
       || publishedPortrait
       || ['cmsapi-frontend.naruto-official.com', 'lain.bgm.tv'].includes(url.host)
-      || (url.host === 'img2.animatetimes.com' && /^\/2026\/(07|09|10|11)\//.test(url.pathname))
+      || (url.host === 'img2.animatetimes.com' && /^\/2026\/(07|08|09|10|11)\//.test(url.pathname))
       || (url.host === 'nama-anaru.com' && (/^\/teaser_assets\/img\/(episode|chara)\//.test(url.pathname) || /^\/episode\/SYS\/CONTENTS\/story_\d+_photo_\d+$/.test(url.pathname)))
       || (url.host === 'toaru-project.com' && /^\/item\/core_sys\/images\/contents\/\d+\/block\/\d+\/\d+\.jpg$/.test(url.pathname))
       || (url.host === 'korinojoheki-pr.com' && /^\/wp\/wp-content\/themes\/[0-9a-f]+\/static\/assets\/character\/0[1-4]\/main\.webp$/.test(url.pathname))
