@@ -63,18 +63,25 @@ export function DiscoverHome({
   page: Awaited<ReturnType<typeof discoverHome>>
 }) {
   const [lead, ...features] = page.featured
+  const leadImage = imageUrl(lead?.image)
+  // Only derive variants from public content addresses; leave signed URLs intact.
+  const leadWebP = leadImage && /^https:\/\/[^/]+\/i\/[a-f0-9]{64}$/.test(leadImage)
   return (
     <Layout active="discover">
       {lead ? (
         <section className="folio-feature" aria-label="精选作品">
           <article className="folio-lead">
-            {lead.image && (
-              <img
-                className="folio-art"
-                src={imageUrl(lead.image)}
-                alt=""
-                fetchPriority="high"
-              />
+            {leadImage && (
+              <picture>
+                {leadWebP && (
+                  <source
+                    type="image/webp"
+                    srcSet={[480, 800, 1280, 1600].map(w => `${leadImage}?format=webp&w=${w} ${w}w`).join(', ')}
+                    sizes={features.length ? '(max-width: 650px) 100vw, min(68vw, 884px)' : 'min(100vw, 1280px)'}
+                  />
+                )}
+                <img className="folio-art" src={leadImage} alt="" fetchPriority="high" />
+              </picture>
             )}
             <div className="folio-copy">
               <small>
