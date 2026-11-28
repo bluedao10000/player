@@ -11,7 +11,7 @@ async function check() {
     ],
   })
   try {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, ignoreHTTPSErrors: true })
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, ignoreHTTPSErrors: true })
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
     const routes = []
@@ -19,6 +19,24 @@ async function check() {
       if (request.resourceType() === 'image' && /^https?:/.test(request.url())) routes.push(request.url())
     })
     const site = 'https://www.codeiy.com'
+    const checkLead = async (viewport, width) => {
+      const response = viewport.waitForResponse(r =>
+        r.url().startsWith('https://img.codeiy.com/i/') && r.url().endsWith(`?format=webp&w=${width}`),
+      )
+      await viewport.goto(site)
+      const image = await response
+      assert.equal(image.status(), 200)
+      assert.equal(image.headers()['content-type'], 'image/webp')
+      await viewport.waitForFunction(() => document.querySelector('.folio-lead img')?.naturalWidth > 0)
+      const lead = viewport.locator('.folio-lead img')
+      assert.equal(await lead.evaluate(img => img.currentSrc), image.url())
+      assert.equal(await lead.getAttribute('fetchpriority'), 'high')
+    }
+    await checkLead(page, 800)
+    const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 }, ignoreHTTPSErrors: true })
+    await checkLead(desktop, 1280)
+    await desktop.close()
+    console.log('PASS home lead selects and decodes WebP at 390px/2x and 1440px/1x')
     const chapter = site + '/story/night-courier#passage-unstamped-letter'
     await page.goto(chapter)
     const anchor = page.locator('#passage-unstamped-letter')
