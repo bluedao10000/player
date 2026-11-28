@@ -192,14 +192,20 @@ async function configuredReference(j: Job): Promise<Result> {
       redirect: 'error',
       signal: AbortSignal.timeout(30000),
     })
-    let res = await request(source)
-    if (res.status === 404 && publishedPortrait) {
-      await res.body?.cancel()
-      source = new URL('https://img.folio.example/i/' + a.sourceSHA)
-      res = await request(source)
+    let data: Buffer
+    const localPortrait = join(dir, a.sourceSHA + '.webp')
+    if (publishedPortrait && await cached(localPortrait)) {
+      data = await readFile(localPortrait)
+    } else {
+      let res = await request(source)
+      if (res.status === 404 && publishedPortrait) {
+        await res.body?.cancel()
+        source = new URL('https://img.folio.example/i/' + a.sourceSHA)
+        res = await request(source)
+      }
+      if (!res.ok) throw Error('参考图 HTTP ' + res.status)
+      data = Buffer.from(await res.arrayBuffer())
     }
-    if (!res.ok) throw Error('参考图 HTTP ' + res.status)
-    const data = Buffer.from(await res.arrayBuffer())
     if (hash(data) !== a.sourceSHA) throw Error('参考图来源指纹变化')
     const im = sharp(data)
     if (a.box) {
