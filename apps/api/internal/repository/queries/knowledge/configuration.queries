@@ -18,9 +18,16 @@ LEFT JOIN LATERAL (
        'sourceSHA',substring(a.image from '/([a-f0-9]{64})\.webp$'))) FILTER (WHERE a.image IS NOT NULL),'{}'::jsonb) AS portraits
    FROM (
      SELECT DISTINCT ON (person->>'slug') person->>'slug' AS slug,person
-     FROM episode_plans earlier CROSS JOIN LATERAL jsonb_array_elements(earlier.spec->'people') person
-     WHERE earlier.world_slug=r.world AND earlier.number<next.number
-     ORDER BY person->>'slug',earlier.number DESC
+     FROM (
+       SELECT person,earlier.number FROM episode_plans earlier CROSS JOIN LATERAL jsonb_array_elements(earlier.spec->'people') person
+       WHERE earlier.world_slug=r.world AND earlier.number<next.number
+       UNION ALL
+       SELECT jsonb_build_object('slug',j.slug,'name',j.spec->>'title'),0
+       FROM episode_art_jobs j JOIN edition_reader_art art ON art.world_slug=j.world_slug
+         AND art.kind='character' AND art.item_slug=j.slug AND art.image ~ '^/art/portraits/[a-f0-9]{64}\.webp$'
+       WHERE j.world_slug=r.world AND j.kind='portrait'
+     ) registered
+     ORDER BY person->>'slug',number DESC
    ) c LEFT JOIN edition_reader_art a ON a.world_slug=r.world AND a.kind='character'
      AND a.item_slug=c.slug AND a.image ~ '^/art/portraits/[a-f0-9]{64}\.webp$'
  ) cast_menu

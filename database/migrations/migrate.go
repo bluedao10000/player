@@ -49,7 +49,7 @@ func versions() []migration {
 			return tx.Exec(section(version)).Error
 		}})
 	}
-	return append(steps, migration{"066.sql", addWorkbench}, migration{"067.sql", addWorkbenchData})
+	return append(steps, migration{"066.sql", addWorkbench}, migration{"067.sql", addWorkbenchData}, migration{"068.sql", addPortraitBudget})
 }
 
 // Apply and the previous pgx migrator share a lock and immutable version IDs.
