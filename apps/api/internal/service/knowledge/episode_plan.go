@@ -62,6 +62,7 @@ var (
 	planSlug           = regexp.MustCompile("^[a-z0-9]+(-[a-z0-9]+)*$")
 	pressID            = regexp.MustCompile("^id=[0-9]{10}$")
 	pressGuidePath     = regexp.MustCompile("^/[a-z0-9-]+/$")
+	animinEpisodePath  = regexp.MustCompile("^/title/[a-z0-9-]+/[1-9][0-9]*/[1-9][0-9]*$")
 	numericArchivePath = regexp.MustCompile("^/archives/[0-9]+/?$")
 	tvTimesEpisodePath = regexp.MustCompile("^/dramas/[a-z0-9]+/[0-9]+/?$")
 )
@@ -529,6 +530,10 @@ func (e episodeSpec) validateRules() error {
 			return errors.New("独立分集来源无效")
 		}
 		switch guide.Host {
+		case "animin.jp":
+			if !animinEpisodePath.MatchString(guide.Path) {
+				return errors.New("分集评论页地址无效")
+			}
 		case "anibanashi.com", "skypenguin.net", "2jigen-otaku.com", "sayo.blog", "ani-chara.net", "tv-times.jp", "saisokustory.com", "animenoyakata.com", "anime-no-mikata.com", "mahoyaku.net", "biwaochan-blog.com":
 		default:
 			return errors.New("未登记的分集资料站点")
