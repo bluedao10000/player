@@ -19,24 +19,52 @@ async function check() {
       if (request.resourceType() === 'image' && /^https?:/.test(request.url())) routes.push(request.url())
     })
     const site = 'https://www.codeiy.com'
-    const checkLead = async (viewport, width) => {
-      const response = viewport.waitForResponse(r =>
-        r.url().startsWith('https://img.codeiy.com/i/') && r.url().endsWith(`?format=webp&w=${width}`),
-      )
+    const checkImages = async (viewport, widths) => {
+      const responses = new Map()
+      viewport.on('response', response => {
+        if (response.request().resourceType() === 'image') responses.set(response.url(), response)
+      })
       await viewport.goto(site)
-      const image = await response
-      assert.equal(image.status(), 200)
-      assert.equal(image.headers()['content-type'], 'image/webp')
-      await viewport.waitForFunction(() => document.querySelector('.folio-lead img')?.naturalWidth > 0)
-      const lead = viewport.locator('.folio-lead img')
-      assert.equal(await lead.evaluate(img => img.currentSrc), image.url())
-      assert.equal(await lead.getAttribute('fetchpriority'), 'high')
+      const selectors = [
+        '.folio-lead img', '.folio-companions img', '.folio-cover img',
+        '.folio-portrait img', '.folio-thumb picture img', '.folio-scenes img',
+      ]
+      for (const [i, selector] of selectors.entries()) {
+        const image = viewport.locator(selector).first()
+        await image.scrollIntoViewIfNeeded()
+        await viewport.waitForFunction(s => document.querySelector(s)?.naturalWidth > 0, selector, { timeout: 5000 })
+          .catch(async () => {
+            const url = await image.evaluate(img => img.currentSrc)
+            const response = responses.get(url)
+            assert.fail(`${selector} did not load: ${url} (${response?.status() ?? 'no response'})`)
+          })
+        await image.evaluate(img => img.decode())
+        const src = new URL(await image.evaluate(img => img.currentSrc))
+        assert.equal(src.origin, 'https://img.codeiy.com')
+        assert.equal(src.search, `?format=webp&w=${widths[i]}`, selector)
+        assert.equal(responses.get(src.href)?.status(), 200)
+        assert.equal(responses.get(src.href).headers()['content-type'], 'image/webp')
+        if (i === 0) assert.equal(await image.getAttribute('fetchpriority'), 'high')
+        if (i > 1) assert.equal(await image.getAttribute('loading'), 'lazy')
+      }
+      const preSized = viewport.locator('.folio-thumb > img[src$="?format=webp&w=320"]')
+      assert.equal(await preSized.count(), 1)
+      await preSized.scrollIntoViewIfNeeded()
+      await preSized.evaluate(img => img.decode())
+      assert.equal(await preSized.evaluate(img => img.currentSrc), await preSized.getAttribute('src'))
     }
-    await checkLead(page, 800)
+    await checkImages(page, [800, 360, 360, 360, 240, 800])
     const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 }, ignoreHTTPSErrors: true })
-    await checkLead(desktop, 1280)
+    await checkImages(desktop, [1280, 480, 240, 240, 240, 640])
     await desktop.close()
-    console.log('PASS home lead selects and decodes WebP at 390px/2x and 1440px/1x')
+    const coldVariant = url => url.hostname === 'img.codeiy.com' && url.search === '?format=webp&w=360'
+    await page.route(coldVariant, route => route.fulfill({ status: 503 }))
+    await page.reload()
+    const fallback = page.locator('.folio-companions a > img').first()
+    await fallback.evaluate(img => img.decode())
+    assert.equal(new URL(await fallback.evaluate(img => img.currentSrc)).search, '')
+    await page.unroute(coldVariant)
+    console.log('PASS responsive home images at 390px/2x and 1440px/1x, pre-sized URLs and 503 fallback')
     const chapter = site + '/story/night-courier#passage-unstamped-letter'
     await page.goto(chapter)
     const anchor = page.locator('#passage-unstamped-letter')

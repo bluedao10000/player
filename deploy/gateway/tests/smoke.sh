@@ -28,7 +28,9 @@ docker run -d --name "$prefix-gin" --network "$prefix" --ip 172.31.250.4 --netwo
 docker run -d --name "$prefix-reader" --network "$prefix" --ip 172.31.250.5 --network-alias reader-api \
     -e KNOWLEDGE_API_URL=http://gin-fixture:8080 -e READER_API_TRUSTED_PROXY_IP=172.31.250.3 \
     folio-reader-api-cutover-test >/dev/null
+# Browser selection uses cold derivatives; its 503 fallback is tested separately.
 docker run -d --name "$prefix-image" --network "$prefix" --ip 172.31.250.6 --network-alias image -p 127.0.0.1::14580 \
+    -e IMAGE_TRANSFORM_CONCURRENCY=8 \
     -e IMAGE_API_TOKEN=test-token-of-at-least-thirty-two-characters \
     -e IMAGE_SIGNING_KEY_HEX=4242424242424242424242424242424242424242424242424242424242424242 \
     -e IMAGE_AI_WORKERS=0 folio-image-cutover-test >/dev/null

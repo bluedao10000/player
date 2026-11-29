@@ -21,6 +21,9 @@
 .folio-lead:only-child {
   grid-column: 1 / -1;
 }
+.folio-picture {
+  display: contents;
+}
 .folio-art,
 .folio-lead::after,
 .folio-companions a::after {

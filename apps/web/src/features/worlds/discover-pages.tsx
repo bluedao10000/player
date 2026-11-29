@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { imageUrl } from '../../lib/images'
 import { Layout, SectionHeader } from '../post/design'
 import { Icon } from '../post/icons'
@@ -13,11 +14,44 @@ import type {
 } from './discover'
 import './discover.css'
 
-function WorkTile({ work }: { work: DiscoverCard }) {
+const stripSizes = '(max-width: 650px) 42vw, (max-width: 920px) 22vw, min(16vw, 200px)'
+const chapterSizes = '(max-width: 650px) max(80px, 29vw), min(15vw, 184px)'
+const sceneSizes = '(max-width: 650px) 100vw, min(50vw, 632px)'
+const thumbnailWidths = [240, 360, 480, 640, 800, 1280]
+const leadWidths = [480, 800, 1280, 1600]
+
+function DiscoverImage({ reference, sizes, widths = thumbnailWidths, ...imgProps }: {
+  reference: string | null | undefined
+  sizes?: string
+  widths?: number[]
+  className?: string
+  loading?: 'lazy'
+  fetchPriority?: 'high' | 'low'
+}) {
+  const src = imageUrl(reference)
+  const [failedSrc, setFailedSrc] = useState<string>()
+  if (!src) return null
+  // Signed/pre-sized URLs stay intact. A busy transformer can reject a cold variant.
+  if (!sizes || failedSrc === src || !/\/i\/[a-f0-9]{64}$/.test(src) || src.includes('?')) {
+    return <img src={src} alt="" {...imgProps} />
+  }
+  return (
+    <picture className="folio-picture">
+      <source
+        type="image/webp"
+        srcSet={widths.map(w => `${src}?format=webp&w=${w} ${w}w`).join(', ')}
+        sizes={sizes}
+      />
+      <img src={src} alt="" {...imgProps} onError={() => setFailedSrc(src)} />
+    </picture>
+  )
+}
+
+function WorkTile({ work, sizes }: { work: DiscoverCard; sizes?: string }) {
   return (
     <a className="folio-tile" href={work.href}>
       <div className="folio-cover">
-        {work.image && <img src={imageUrl(work.image)} loading="lazy" alt="" />}
+        <DiscoverImage reference={work.image} sizes={sizes} loading="lazy" />
       </div>
       <small>{work.edition}</small>
       <strong>{work.title}</strong>
@@ -25,12 +59,12 @@ function WorkTile({ work }: { work: DiscoverCard }) {
     </a>
   )
 }
-function PortraitTile({ person }: { person: Portrait }) {
+function PortraitTile({ person, sizes }: { person: Portrait; sizes?: string }) {
   return (
     <a className="folio-person" href={person.href}>
       <div className="folio-portrait">
         {person.image ? (
-          <img src={imageUrl(person.image)} alt="" loading="lazy" />
+          <DiscoverImage reference={person.image} sizes={sizes} loading="lazy" />
         ) : (
           <Icon name="people" size={36} />
         )}
@@ -41,11 +75,11 @@ function PortraitTile({ person }: { person: Portrait }) {
     </a>
   )
 }
-function ChapterRow({ story }: { story: StoryEntry }) {
+function ChapterRow({ story, sizes }: { story: StoryEntry; sizes?: string }) {
   return (
     <a className="folio-chapter" href={story.href}>
       <div className="folio-thumb">
-        {story.image && <img src={imageUrl(story.image)} alt="" loading="lazy" />}
+        <DiscoverImage reference={story.image} sizes={sizes} loading="lazy" />
       </div>
       <div>
         <small>
@@ -63,26 +97,18 @@ export function DiscoverHome({
   page: Awaited<ReturnType<typeof discoverHome>>
 }) {
   const [lead, ...features] = page.featured
-  const leadImage = imageUrl(lead?.image)
-  // Only derive variants from public content addresses; leave signed URLs intact.
-  const leadWebP = leadImage && /^https:\/\/[^/]+\/i\/[a-f0-9]{64}$/.test(leadImage)
   return (
     <Layout active="discover">
       {lead ? (
         <section className="folio-feature" aria-label="精选作品">
           <article className="folio-lead">
-            {leadImage && (
-              <picture>
-                {leadWebP && (
-                  <source
-                    type="image/webp"
-                    srcSet={[480, 800, 1280, 1600].map(w => `${leadImage}?format=webp&w=${w} ${w}w`).join(', ')}
-                    sizes={features.length ? '(max-width: 650px) 100vw, min(68vw, 884px)' : 'min(100vw, 1280px)'}
-                  />
-                )}
-                <img className="folio-art" src={leadImage} alt="" fetchPriority="high" />
-              </picture>
-            )}
+            <DiscoverImage
+              reference={lead.image}
+              className="folio-art"
+              fetchPriority="high"
+              widths={leadWidths}
+              sizes={features.length ? '(max-width: 650px) 100vw, min(68vw, 884px)' : 'min(100vw, 1280px)'}
+            />
             <div className="folio-copy">
               <small>
                 <Icon name="spark" size={15} />
@@ -101,9 +127,12 @@ export function DiscoverHome({
             <div className="folio-companions">
               {features.map((w) => (
                 <a href={w.href} key={w.href}>
-                  {w.image && (
-                    <img className="folio-art" src={imageUrl(w.image)} alt="" />
-                  )}
+                  <DiscoverImage
+                    reference={w.image}
+                    className="folio-art"
+                    sizes="(max-width: 650px) calc(50vw - 20px), min(30vw, 384px)"
+                    fetchPriority="low"
+                  />
                   <div>
                     <small>{w.edition}</small>
                     <strong>{w.title}</strong>
@@ -125,7 +154,7 @@ export function DiscoverHome({
         {page.covers.length > 0 ? (
           <div className="folio-strip">
             {page.covers.map((w) => (
-              <WorkTile work={w} key={w.href} />
+              <WorkTile work={w} sizes={stripSizes} key={w.href} />
             ))}
           </div>
         ) : (
@@ -139,7 +168,7 @@ export function DiscoverHome({
           </SectionHeader>
           <div className="folio-strip">
             {page.portraits.map((p) => (
-              <PortraitTile person={p} key={p.href} />
+              <PortraitTile person={p} sizes={stripSizes} key={p.href} />
             ))}
           </div>
         </section>
@@ -151,7 +180,7 @@ export function DiscoverHome({
           </SectionHeader>
           <div className="folio-chapters">
             {page.stories.map((c) => (
-              <ChapterRow story={c} key={c.href} />
+              <ChapterRow story={c} sizes={chapterSizes} key={c.href} />
             ))}
           </div>
         </section>
@@ -162,7 +191,7 @@ export function DiscoverHome({
           <div className="folio-scenes">
             {page.scenes.map((scene) => (
               <a href={scene.href} key={scene.href}>
-                {scene.image && <img src={imageUrl(scene.image)} alt="" loading="lazy" />}
+                <DiscoverImage reference={scene.image} sizes={sceneSizes} loading="lazy" />
                 <div>
                   <small>
                     {scene.work} · {scene.place}
