@@ -72,7 +72,7 @@ flowchart TD
 
 沿用[契约的四类标记](contract/world-blueprint.schema.json#L48-L55)，分类作用在**断言**而不是整张地图：
 
-- `CANON`：例「分享午饭的场景标为木叶演习场」，需同版可核出处；分集配置或本地 API 证明系统**这样记录**，不单独证明每个美术细节都出自原作。[第 5 集输入](../../apps/api/internal/service/knowledge/testdata/naruto-tv-2002.json#L368-L379)。
+- `CANON`：例如同版官方分集简介明确记述的情节，断言范围只取该简介实际支持的内容。Folio 把午饭场景标为「木叶演习场」是现有整理记录，对这份记录的断言标为 `DERIVED`。[试点来源与冲突](naruto-pilot-spec.md)。
 - `DERIVED`：如「两枚铃铛和分享午饭在当前定稿都使用同一地名」，保存两份输入和比较规则；结论不外推到精确方位。[第 4 集输入](../../apps/api/internal/service/knowledge/testdata/naruto-tv-2002.json#L295-L305)。
 - `INFERRED`：如「这里可能是一条通行路线」，记录假设与可反驳条件；不得当唯一可走路径、强制角色位置或发布前提。
 - `CREATIVE`：道路弯曲、树木排列、相机、天气等原创设计；记录设计者/生成器和许可，不伪造官方引用。作品与素材的版权许可、断言的证据强度是两个独立字段。

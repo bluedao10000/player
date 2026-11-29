@@ -4,6 +4,8 @@
 
 [完整 JSON Schema](contract/world-blueprint.schema.json) · [可直接读取的试点 JSON](contract/naruto-pilot.json) · [几何套件](contract/assets/e5fdd22eed1a0a2157b62a404fcfdf36eb18e410c55aeeab5017b6eb05216b76.json) · [离线校验器](contract/validate.cjs) · [回归测试](contract/validate.test.cjs)
 
+P0.5 保持 v1 Schema 和木叶包字节不变。配色、宫廷嵌套、室内外和逐态道具的验证，以及旧读取器的兼容路径，见[模板和兼容性试验](archetypes-and-compatibility.md)。
+
 ## 1. 先跑一次
 
 仓库根目录、已按根锁文件安装 Node 依赖即可。工具复用现有 Ajv 8 的 `ajv/dist/2020`，不引入新包。无网络、数据库、模型或图形设备依赖；`--generate` 只写标准输出，不生成项目文件。

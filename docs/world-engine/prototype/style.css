@@ -424,11 +424,23 @@ footer {
 }
 .viewbox {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   flex: 1;
   min-height: 240px;
   isolation: isolate;
   overflow: hidden;
   background: #c6ded5;
+}
+.withDetail .viewbox {
+  grid-template-columns: minmax(0, 1fr) min(388px, 43%);
+}
+.sceneFrame {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
 }
 .viewport,
 .tags,
@@ -525,6 +537,7 @@ footer {
   padding: 2px;
 }
 .camera button,
+.camera summary,
 .icon {
   display: grid;
   place-items: center;
@@ -533,16 +546,45 @@ footer {
   border-radius: 50%;
 }
 .camera button:hover,
+.camera summary:hover,
 .icon:hover {
   background: #d6e3d4;
 }
-.detail {
+.camera summary {
+  list-style: none;
+}
+.camera summary::-webkit-details-marker {
+  display: none;
+}
+.cameraActions {
   position: absolute;
-  z-index: 3;
-  top: 14px;
-  right: 14px;
-  bottom: 14px;
-  width: min(360px, 39%);
+  bottom: 100%;
+  left: 0;
+  display: flex;
+  background: #f4f8ed;
+  border: 1px solid #899c88;
+  border-radius: 22px;
+}
+.storyAction {
+  position: absolute;
+  bottom: 16px;
+  right: clamp(12px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  color: #f6f8ee;
+  background: #254e45;
+  border: 1px solid #f6f8ee;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.detail {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  margin: 14px;
   overflow: auto;
   overscroll-behavior: contain;
   padding: 16px 22px 23px;
@@ -571,7 +613,7 @@ footer {
 .infoRow {
   margin: 10px 0;
 }
-.infoRow h4 {
+.infoRow h3 {
   font-size: 12px;
   color: #4b645a;
 }
@@ -870,12 +912,20 @@ footer {
   .worldbar > a {
     font-size: 12px;
   }
-  .timeTabs button {
-    padding: 5px 9px;
-    font-size: 12px;
+  .timeTabs {
+    min-width: 0;
+    overflow-x: auto;
   }
-  .timeTabs button span {
-    display: none;
+  .timeTabs button {
+    min-height: 34px;
+    padding: 4px 8px;
+    line-height: 1.25;
+    font-size: 11px;
+    flex: 0 0 auto;
+  }
+  .worldbar > a,
+  .weather {
+    flex: none;
   }
   .viewstamp {
     top: 8px;
@@ -890,8 +940,15 @@ footer {
     left: 8px;
     bottom: 8px;
   }
-  .camera button {
-    min-width: 36px;
+  .camera button,
+  .camera summary,
+  .icon {
+    min-width: 44px;
+    height: 44px;
+  }
+  .storyAction {
+    bottom: 8px;
+    right: 8px;
   }
   .tags button {
     font-size: 11px;
@@ -928,12 +985,7 @@ footer {
     white-space: nowrap;
   }
   .detail {
-    top: auto;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    width: auto;
-    max-height: 61%;
+    margin: 0;
     padding: 10px 18px 16px;
     border-radius: 16px 16px 0 0;
   }
@@ -960,12 +1012,15 @@ footer {
   }
 }
 @media (max-width: 760px) {
-  .withDetail .viewport, .withDetail .tags, .withDetail .fallback { bottom: 54%; }
-  .withDetail .detail { height: 54%; max-height: none; }
-  .withDetail .camera { bottom: calc(54% + 5px); }
-  .withDetail .fallback > div p { display:none; }
+  .withDetail .viewbox {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(220px, 1fr) minmax(155px, 46%);
+    min-height: 375px;
+  }
+  .withDetail .fallback > div p {
+    display: none;
+  }
 }
-.detail h2[tabindex="-1"]:focus { outline:none; }
 @media (max-width: 430px) {
   .sitehead {
     padding: 0 13px;
@@ -984,7 +1039,10 @@ footer {
     font-size: 12px;
   }
   .worldbar > a {
-    max-width: 95px;
+    max-width: 93px;
+  }
+  .weather {
+    padding: 4px;
   }
   .shelfhead p {
     font-size: 11px;

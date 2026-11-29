@@ -2,7 +2,7 @@
 
 **产品判断：先做能回答问题的微缩世界，不做可以无限走动的空村庄。** 从角色页点进木叶，看见某个故事阶段谁在演习场，点开事件，再回到讲这件事的章节。一次这样的往返，比停留十分钟更能说明空间是否有用。读者不需要游戏经验，也不需要账号。
 
-这是设计提案，不是已上线功能。[源码审计](knowledge-gap-audit.md) · [技术边界](world-engine-architecture.md) · [木叶样板](naruto-pilot-spec.md) · [运行原型](prototype/README.md)。
+这是 P0 产品基线。后续桌面、手机与事件镜头规格见 [P0.5 读者体验](p0.5-experience-spec.md)。[源码审计](knowledge-gap-audit.md) · [技术边界](world-engine-architecture.md) · [木叶样板](naruto-pilot-spec.md) · [运行原型](prototype/README.md)。
 
 ## 保留什么，新增什么
 
