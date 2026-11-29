@@ -4,6 +4,7 @@ import { iosReaderResponse } from './features/reader/ios-data.server'
 import { authRequest } from './features/reader/proxy.server'
 import { billingNotification } from './features/reader/billing.server'
 import { iosAccountRequest } from './features/reader/ios-account.server'
+import { landing } from './features/seo/landing.server'
 import { sitemap } from './features/seo/sitemap.server'
 import { siteOrigin } from './site'
 
@@ -16,6 +17,8 @@ async function dispatch(request: Request): Promise<Response> {
   const post = request.method === 'POST'
   const allowed = (methods: string) => new Response(null, { status: 405, headers: { Allow: methods } })
 
+  if (pathname === '/' || /^\/(?:works|characters|stories)\/?$/.test(pathname) || /^\/(?:work|story|character)\//.test(pathname))
+    return read ? landing(new URL(request.url)) : allowed('GET, HEAD')
   if (pathname === '/healthz') return read ? new Response('ok\n') : allowed('GET, HEAD')
   if (pathname === '/robots.txt')
     return read ? new Response(`User-agent: *\nAllow: /\n\nSitemap: ${siteOrigin}/sitemap.xml\n`) : allowed('GET, HEAD')

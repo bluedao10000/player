@@ -16,12 +16,14 @@ test('Agent reports media steps and keeps legacy aggregate keys compatible', asy
         { record: { kind: MEDIA_TASK_KIND, state: { status: 'running' }, input: { step: 'recheck' } } },
         { record: { kind: MEDIA_TASK_KIND, state: { status: 'terminal' }, input: { step: 'review' } } },
         { record: { kind: MEDIA_TASK_KIND, state: { status: 'running' }, input: { step: 'unknown' } } },
+        { record: { kind: 'folio.growth.prepare', state: { status: 'running' } } },
         { record: { kind: 'other', state: { status: 'running' }, input: { step: 'reference' } } },
       ],
     }),
   }
   const status = await readAgentStatus(harness, {}, 'v-test', '2026-01-01T00:00:00Z', counters)
   assert.deepEqual(status.executions, {
+    growth: 1,
     media: 6,
     research: 0,
     editorial: 0,

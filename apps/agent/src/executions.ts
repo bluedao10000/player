@@ -72,6 +72,7 @@ export async function readAgentStatus(
     startedAt,
     executions: {
       // Legacy aggregate keys remain intact for Phase 0 and Phase 1 readers.
+      growth: inspection.tasks.filter(({ record }) => record.kind === 'folio.growth.prepare' && record.state.status !== 'terminal').length,
       media: mediaTasks.length,
       research: active.research,
       editorial: 0,

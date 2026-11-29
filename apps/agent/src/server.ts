@@ -1,3 +1,5 @@
+import { timingSafeEqual, createHash } from 'node:crypto'
+import { growthCommand, growthExtension, GrowthInputError } from './growth.ts'
 import { createServer } from 'node:http'
 import { countVisionInput } from './episode-vision-count.ts'
 import { mkdir } from 'node:fs/promises'
@@ -23,6 +25,7 @@ openUsage(dirname(path))
 const storage = await openNodeSqliteStorage(path)
 const registry = createRegistry()
 registry.install(mediaExtension)
+registry.install(growthExtension)
 const harness = await Harness.open(storage, { models: createModels(), registry }, BACKGROUND_CONTEXT)
 harness.resume()
 const appVersion = process.env.APP_VERSION ?? 'dev'
@@ -30,6 +33,28 @@ const startedAt = new Date().toISOString()
 const executionCounters = new ExecutionCounters()
 
 const server = createServer(async (req, res) => {
+  if (req.method === 'POST' && req.url === '/internal/growth') {
+    try {
+      const body = await readRequestText(req, res, 8192)
+      if (body === null) return
+      const data = JSON.parse(body)
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new GrowthInputError('需要操作对象')
+      if (data.mode === 'live') {
+        const token = process.env.FOLIO_GROWTH_REVIEW_TOKEN
+        const hash = (s: string) => createHash('sha256').update(s).digest()
+        if (!token || !timingSafeEqual(hash(req.headers.authorization ?? ''), hash('Bearer ' + token))) {
+          res.writeHead(403).end()
+          return
+        }
+      }
+      const result = await growthCommand(harness, data)
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify(result))
+    } catch (error) {
+      if (error instanceof GrowthInputError || error instanceof SyntaxError) res.writeHead(400).end(error.message)
+      else res.writeHead(503).end('增长任务暂不可用')
+    }
+    return
+  }
   if (req.method === 'POST' && req.url === '/internal/episode-vision-input-count') {
     await countVisionInput(req, res)
     return

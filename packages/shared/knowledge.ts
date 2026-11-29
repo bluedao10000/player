@@ -157,6 +157,7 @@ function worldKey(key: string) {
   return key
 }
 export type DiscoveryWork = WorldCard & { chapters: ChapterCard[]; characters: CharacterCard[]; scene: SceneCard | null }
+export const sitemapEntries = () => request<{ items: { href: string; lastmod: string | null }[] }>('sitemap-entries')
 export const discoveryCatalog = () => request<{ items: DiscoveryWork[] }>('discovery')
 export const homeWorlds = () =>
   request<{ items: HomeWorld[] }>('worlds?placement=home')

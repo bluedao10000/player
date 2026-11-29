@@ -48,26 +48,50 @@ targets:
         com.apple.developer.applesignin: [Default]
         com.apple.developer.associated-domains: ["applinks:$(WECHAT_IOS_LINK_HOST)"]
     sources: [Folio]
+    postBuildScripts:
+      - name: Match WeChat framework minimum iOS version
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - $(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/WechatOpenSDK.framework/Info.plist
+        script: |
+          set -eu
+          # Xcode links the embedded static-framework stub at the app's deployment target.
+          plist="$SCRIPT_INPUT_FILE_0"
+          framework="${plist%/*}"
+          /usr/libexec/PlistBuddy -c "Set :MinimumOSVersion $IPHONEOS_DEPLOYMENT_TARGET" "$plist"
+          if [ "${CODE_SIGNING_ALLOWED:-NO}" = YES ]; then
+            /usr/bin/codesign --force --sign "${EXPANDED_CODE_SIGN_IDENTITY:--}" \
+              --preserve-metadata=identifier,entitlements,flags "$framework"
+          fi
     settings:
       base:
         OTHER_LDFLAGS: "$(inherited) -ObjC"
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: Folio 时光
+        INFOPLIST_KEY_CFBundleDisplayName: 二次元百科
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
       configs:
         Dev:
           PRODUCT_BUNDLE_IDENTIFIER: com.kmszz.starWiki.dev
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) FOLIO_DEV"
-          INFOPLIST_KEY_CFBundleDisplayName: Folio 时光·开发
+          INFOPLIST_KEY_CFBundleDisplayName: 二次元百科·开发
         Test:
           PRODUCT_BUNDLE_IDENTIFIER: com.kmszz.starWiki.test
-          INFOPLIST_KEY_CFBundleDisplayName: Folio 时光·测试
+          INFOPLIST_KEY_CFBundleDisplayName: 二次元百科·测试
         Sandbox:
           PRODUCT_BUNDLE_IDENTIFIER: com.kmszz.starWiki
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) FOLIO_SANDBOX"
-          INFOPLIST_KEY_CFBundleDisplayName: Folio 时光·沙盒
+          INFOPLIST_KEY_CFBundleDisplayName: 二次元百科·沙盒
         Prod:
           PRODUCT_BUNDLE_IDENTIFIER: com.kmszz.starWiki
   StoreTests:

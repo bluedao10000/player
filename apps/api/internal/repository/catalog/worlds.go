@@ -32,3 +32,7 @@ func Chapter(ctx context.Context, db *pgxpool.Pool, work, chapter string) ([]byt
 func Scene(ctx context.Context, db *pgxpool.Pool, work, scene string) ([]byte, error) {
 	return database.ReadJSON(ctx, db, queries.Scene, work, scene)
 }
+
+func SitemapEntries(ctx context.Context, db *pgxpool.Pool) ([]byte, error) {
+	return database.ReadJSON(ctx, db, queries.SitemapEntries)
+}

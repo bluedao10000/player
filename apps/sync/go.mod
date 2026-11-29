@@ -4,11 +4,14 @@ go 1.25.0
 
 require (
 	anime-agent/api v0.0.0
-	anime-agent/database v0.0.0
+	github.com/aws/aws-sdk-go-v2 v1.48.2
 	github.com/jackc/pgx/v5 v5.9.2
+	golang.org/x/image v0.35.0
 )
 
 require (
+	anime-agent/database v0.0.0 // indirect
+	github.com/aws/smithy-go v1.28.11 // indirect
 	github.com/fsnotify/fsnotify v1.8.0 // indirect
 	github.com/go-viper/mapstructure/v2 v2.2.1 // indirect
 	github.com/jackc/pgpassfile v1.0.0 // indirect

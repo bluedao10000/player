@@ -1,5 +1,7 @@
 // Public mobile-app registration values only. Keep the AppSecret on Gin.
 WECHAT_IOS_LINK_HOST = reader.example.org
-WECHAT_IOS_APP_ID =
+// A bundle-specific scheme keeps the plist valid before WeChat registration.
+// WechatLogin only enables the SDK for a wx-prefixed App ID.
+WECHAT_IOS_APP_ID = $(PRODUCT_BUNDLE_IDENTIFIER).wechat-unconfigured
 WECHAT_IOS_UNIVERSAL_LINK =
 #include? "WeChat.local.xcconfig"

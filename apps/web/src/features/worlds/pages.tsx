@@ -1,5 +1,6 @@
 import { chapterReading } from '../reader/chapter-reading'
-import { imageUrl } from '../../lib/images'
+import { ResponsiveArtwork } from '../../lib/responsive-artwork'
+import { thumbnailWidths } from '../../lib/images'
 import { Icon } from '../post/icons'
 import { Button, Layout, SectionHeader } from '../post/design'
 import type {
@@ -34,7 +35,15 @@ function PeopleList({ people }: { people: CharacterCard[] }) {
       {people.map((person) => (
         <a key={person.slug} href={person.href}>
           {person.portrait && (
-            <img src={imageUrl(person.portrait)} width="52" height="52" alt="" />
+            <ResponsiveArtwork
+              reference={person.portrait}
+              sizes="52px"
+              widths={[240]}
+              width="52"
+              height="52"
+              alt=""
+              loading="lazy"
+            />
           )}
           <span>
             <strong>{person.name}</strong>
@@ -53,9 +62,11 @@ function ChapterList({ chapters }: { chapters: ChapterCard[] }) {
       {chapters.map((chapter) => (
         <a key={chapter.slug} href={chapter.href}>
           {chapter.image && (
-            <img
+            <ResponsiveArtwork
               className="chapter-thumb"
-              src={imageUrl(chapter.image)}
+              reference={chapter.image}
+              sizes="auto, (max-width: 600px) calc(100vw - 32px), clamp(100px, 18vw, 184px)"
+              widths={thumbnailWidths}
               alt=""
               loading="lazy"
             />
@@ -76,7 +87,14 @@ export function SceneLink({ scene }: { scene: SceneCard }) {
   return (
     <a className="world-scene-link" href={scene.href}>
       {scene.image ? (
-        <img className="scene-thumb" src={imageUrl(scene.image)} alt="" loading="lazy" />
+        <ResponsiveArtwork
+          className="scene-thumb"
+          reference={scene.image}
+          sizes="clamp(78px, 14vw, 132px)"
+          widths={thumbnailWidths}
+          alt=""
+          loading="lazy"
+        />
       ) : (
         <Icon name="compass" />
       )}
@@ -109,8 +127,9 @@ export function Hero({
       className={'world-cover ' + (image ? 'world-photo' : 'world-record')}
     >
       {image && (
-        <img
-          src={imageUrl(image)}
+        <ResponsiveArtwork
+          reference={image}
+          sizes="min(calc(100vw - 32px), 1280px)"
           alt=""
           fetchPriority="high"
           style={
@@ -150,9 +169,10 @@ function IllustratedOpening({
   return (
     <header className="illustrated-opening">
       <figure>
-        <img
-          src={imageUrl(image)}
-          alt={caption ?? ''}
+        <ResponsiveArtwork
+          reference={image}
+          sizes="(max-width: 680px) calc(100vw - 32px), min(54vw, 728px)"
+          alt={caption || title}
           fetchPriority="high"
           width="1440"
           height="960"
@@ -212,8 +232,10 @@ export function WorkPage({
                     pic.anchor
                   }
                 >
-                  <img
-                    src={imageUrl(pic.image)}
+                  <ResponsiveArtwork
+                    reference={pic.image}
+                    sizes="auto, (max-width: 407px) calc(100vw - 32px), (max-width: 620px) calc(50vw - 24px), (max-width: 820px) calc(33vw - 24px), 235px"
+                    widths={thumbnailWidths}
                     alt=""
                     width="1536"
                     height="1024"
@@ -271,8 +293,10 @@ export function PersonPage({
       <WorldTrail work={work} />
       <header className="person-opening">
         {character.portrait && (
-          <img
-            src={imageUrl(character.portrait)}
+          <ResponsiveArtwork
+            reference={character.portrait}
+            sizes="(max-width: 600px) min(calc(100vw - 32px), 430px), min(42vw, 350px)"
+            widths={thumbnailWidths}
             alt={character.name}
             fetchPriority="high"
           />
@@ -319,8 +343,9 @@ export function ReadingBlocks({
                 id={'illustration-' + pic.anchor}
                 key={pic.anchor}
               >
-                <img
-                  src={imageUrl(pic.image)}
+                <ResponsiveArtwork
+                  reference={pic.image}
+                  sizes="auto, min(calc(100vw - 32px), 690px)"
                   alt={pic.name}
                   width="1536"
                   height="1024"
@@ -409,6 +434,7 @@ export function ChapterPage(page: ChapterDetail) {
             illustrations={reading.kind === 'published' ? accepted_art ?? [] : undefined}
           />
         )}
+        <Save href={chapter.href} title={chapter.title} work={work.title} />
         {scenes.map((s) => (
           <SceneLink key={s.slug} scene={s} />
         ))}

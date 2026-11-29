@@ -32,6 +32,7 @@ func Routes(r *gin.Engine, db *pgxpool.Pool) {
 		c.Header("X-Robots-Tag", "noindex")
 		c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 512<<10)
 	})
+	g.POST("/analytics", s.analytics)
 	g.POST("/code", s.issue)
 	g.POST("/verify", s.verify)
 	g.GET("/methods", func(c *gin.Context) { c.JSON(200, gin.H{"wechat": wechatEnabled()}) })

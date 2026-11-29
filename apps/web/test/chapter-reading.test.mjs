@@ -14,6 +14,12 @@ function paragraph(html, text, id, block) {
 }
 
 test('chapter selection preserves the H5 markup and native blocks contracts', async (t) => {
+  const previousR2 = process.env.FOLIO_R2_IMAGES
+  delete process.env.FOLIO_R2_IMAGES
+  t.after(() => {
+    if (previousR2 === undefined) delete process.env.FOLIO_R2_IMAGES
+    else process.env.FOLIO_R2_IMAGES = previousR2
+  })
   const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
     server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
   t.after(() => vite.close())
@@ -82,4 +88,11 @@ test('chapter selection preserves the H5 markup and native blocks contracts', as
   const plate = published.html.match(/<figure[^>]*id="illustration-plate"[^>]*>(.*?)<\/figure>/s)?.[1] ?? ''
   assert.ok(plate.includes(`src="${image}"`))
   assert.deepEqual(published.native.illustrations, [{ block: frozen.key, image, name: art.name }])
+
+  process.env.FOLIO_R2_IMAGES = '1'
+  const sized = await read({ reader_passages: [frozen], accepted_art: [art] })
+  assert.deepEqual(sized.native.illustrations, [{
+    block: frozen.key, image: image + '?format=webp&w=1200', originalImage: image, name: art.name,
+  }])
+  assert.match(sized.html, /srcSet="[^"]*format=webp&amp;w=800 800w/i)
 })

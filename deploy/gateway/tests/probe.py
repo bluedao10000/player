@@ -87,8 +87,17 @@ status, headers, html = https(site, "/story/night-courier")
 assert status == 200 and b'id="app"' in html
 assert headers["cache-control"] == "no-cache, must-revalidate"
 assert headers["strict-transport-security"] and headers["x-content-type-options"] == "nosniff"
-assert https(site, "/index.html")[2] == html
-assert https(site, "/work/tidepost/chapter/night-courier")[2] == html
+assert "测试章节正文".encode() in html and b'application/ld+json' in html
+assert b'<link data-landing rel="canonical" href="https://www.folio.example/story/night-courier">' in html
+assert b'<!--#' not in html
+alias = https(site, "/work/tidepost/chapter/night-courier?utm_source=test")
+assert alias[0] == 308 and alias[1]["location"].endswith("/story/night-courier?utm_source=test"), alias
+assert https(site, "/work/absent")[0] == 404
+assert https(site, "/login")[1]["x-robots-tag"] == "noindex"
+sitemap = https(site, "/sitemap.xml")[2]
+assert b'/story/night-courier</loc><lastmod>2026-10-20T01:25:00.000Z</lastmod>' in sitemap
+assert b'<lastmod>' not in sitemap.split(b'/story/night-courier')[0]
+assert https(site, "/folio-assets.html")[0] == 404
 javascript = re.search(rb'src="(/assets/[^"]+\.js)"', html)[1].decode()
 status, headers, _ = https(site, javascript, headers={"Accept-Encoding": "gzip"})
 assert status == 200 and headers["content-encoding"] == "gzip"

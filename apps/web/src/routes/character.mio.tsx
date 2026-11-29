@@ -1,4 +1,4 @@
-import { siteTitle } from '../site'
+import { characterHead } from '../features/seo/world'
 import { createFileRoute } from '@tanstack/react-router'
 import { Character } from '../features/post/character'
 import characterCss from '../features/post/character.css?url'
@@ -7,16 +7,9 @@ import { character } from '../features/worlds/api'
 
 export const Route = createFileRoute('/character/mio')({
   loader: () => character({ data: { work: 'tidepost', slug: 'mio' } }),
-  head: ({loaderData}) => ({
-    links: [{ rel: 'stylesheet', href: characterCss }],
-    meta: [
-      { title: siteTitle('阿澪 · 潮汐邮局') },
-      {
-        name: 'description',
-        content: loaderData?.intro ??
-          '认识白帆港的夜班邮差阿澪，阅读她出场的故事，和她一起进入剧情。',
-      },
-    ],
-  }),
+  head: ({ loaderData }) => {
+    const head = loaderData ? characterHead(loaderData) : { links: [] }
+    return { ...head, links: [...(head.links ?? []), { rel: 'stylesheet', href: characterCss }] }
+  },
   component: () => <Character {...Route.useLoaderData()} />,
 })

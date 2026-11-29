@@ -19,6 +19,7 @@ USER node
 CMD ["node", "reader-api.mjs"]
 
 FROM source AS site-build
+ARG VITE_FOLIO_ANALYTICS=0
 RUN npm run build:web
 
 FROM nginx:stable-alpine AS site

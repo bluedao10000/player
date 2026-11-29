@@ -1,3 +1,4 @@
+import { copyCounter } from '../analytics/umami.server'
 import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
 import { readBody } from '../../lib/request-body.server'
 
@@ -17,6 +18,7 @@ export async function authRequest(request: Request, path: string) {
   if (
     post
       ? ![
+          'analytics',
           'code',
           'verify',
           'logout',
@@ -43,7 +45,7 @@ export async function authRequest(request: Request, path: string) {
   if (
     !token &&
     !callback &&
-    !['methods', 'wechat/start', 'code', 'verify'].includes(path)
+    !['analytics', 'methods', 'wechat/start', 'code', 'verify'].includes(path)
   )
     return path === 'state' ? reply(200, 'null') : reply(401)
   const secure =
@@ -89,6 +91,7 @@ export async function authRequest(request: Request, path: string) {
         headers: {
           'Content-Type': 'application/json',
           Authorization: token ? 'Bearer ' + token : '',
+          ...(path === 'analytics' ? { 'User-Agent': request.headers.get('user-agent') || '' } : {}),
           'X-Reader-ID': request.headers.get('x-reader-id') ?? '',
         },
         redirect: 'error',
@@ -96,6 +99,10 @@ export async function authRequest(request: Request, path: string) {
         signal: AbortSignal.timeout(20000),
       },
     )
+    if (path === 'analytics' && upstream.status === 201) {
+      copyCounter(await upstream.text())
+      return reply(204)
+    }
     if (start && upstream.ok) {
       const { url, proof } = await upstream.json()
       if (

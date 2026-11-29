@@ -211,14 +211,27 @@ func receive(ctx context.Context, db *pgx.Conn, in io.Reader) (int64, error) {
 		if err := installImage(os.Getenv("KNOWLEDGE_ARCHIVE_DIR"), sha, e.Image); err != nil {
 			return err
 		}
-		return publishImage(ctx, sha, e.Image)
+		if err := publishImage(ctx, sha, e.Image); err != nil {
+			return err
+		}
+		v, err := configureVariants()
+		if err != nil || v == nil {
+			return err
+		}
+		return v.prepare(ctx, os.Getenv("IMAGE_ADMIN_URL"), sha, e.Image)
 	})
 	return id, err
 }
 
 func main() {
 	if len(os.Args) != 2 {
-		log.Fatal("expected send or receive")
+		log.Fatal("expected send, receive or backfill-images")
+	}
+	if os.Args[1] == "backfill-images" {
+		if err := backfillImages(context.Background(), os.Stdin); err != nil {
+			log.Fatal(err)
+		}
+		return
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 4*time.Minute)
 	defer cancel()

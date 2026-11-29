@@ -19,6 +19,30 @@ async function check() {
       if (request.resourceType() === 'image' && /^https?:/.test(request.url())) routes.push(request.url())
     })
     const site = 'https://www.folio.example'
+    const loading = await browser.newPage({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true })
+    let releaseScripts
+    const scriptsReady = new Promise(resolve => { releaseScripts = resolve })
+    await loading.route('**/assets/*.js', async route => {
+      await scriptsReady
+      await route.continue()
+    })
+    try {
+      await loading.goto(site, { waitUntil: 'commit' })
+      await loading.getByRole('status', { name: '页面加载中' }).waitFor({ state: 'visible' })
+      assert.equal(await loading.locator('.folio-landing-content').isVisible(), false)
+      releaseScripts()
+      await loading.locator('.folio-lead h1').waitFor({ state: 'visible' })
+      assert.equal(await loading.locator('.folio-loading').count(), 0)
+    } finally {
+      releaseScripts()
+      await loading.close()
+    }
+    const noScript = await browser.newPage({ javaScriptEnabled: false, ignoreHTTPSErrors: true })
+    await noScript.goto(site)
+    assert.equal(await noScript.locator('.folio-loading').isVisible(), false)
+    assert.equal(await noScript.locator('.folio-landing-content h1').isVisible(), true)
+    await noScript.close()
+    console.log('PASS first-paint skeleton, delayed app handoff and no-script fallback')
     const checkImages = async (viewport, widths) => {
       const responses = new Map()
       viewport.on('response', response => {
@@ -71,6 +95,17 @@ async function check() {
     await anchor.waitFor()
     assert.equal(await anchor.textContent(), '测试章节正文')
     await page.waitForFunction(() => document.querySelector('.reading-cover img')?.naturalWidth > 0)
+    assert.equal(await page.locator('link[rel="canonical"]').count(), 1)
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), chapter.split('#')[0])
+    assert.equal(await page.locator('script[type="application/ld+json"]').count(), 1)
+    await page.waitForFunction(() => performance.getEntriesByName('first-contentful-paint').length > 0)
+    const paint = await page.evaluate(() => ({
+      ttfb: Math.round(performance.getEntriesByType('navigation')[0].responseStart),
+      fcp: Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? 0),
+      width: document.documentElement.scrollWidth,
+    }))
+    assert.equal(paint.width, 390)
+    console.log('Chapter on isolated 390px browser', paint)
     await page.goto(site + '/work/tidepost/scene/unstamped-letter')
     await page.getByRole('link', { name: '回到章节 · 夜班信使' }).click()
     assert.equal(page.url(), chapter)
@@ -79,10 +114,17 @@ async function check() {
       const top = document.querySelector('#passage-unstamped-letter')?.getBoundingClientRect().top
       return window.scrollY > 0 && top >= 0 && top < window.innerHeight
     })
+    await page.route('**/reader-auth/state', route => route.fulfill({ json: null }))
     await page.goto(site + '/work/tidepost/chapter/legacy#passage-pier')
     assert.equal(await page.locator('aside #passage-pier').textContent(), '码头的场景')
     assert.equal(await page.locator('#reading-research-1[data-block="1"]').textContent(), '旧版导读正文')
     assert.equal(await page.locator('aside #old-pier').count(), 1)
+    const saveButtons = page.locator('#chapter-body button.save')
+    assert.equal(await saveButtons.count(), 2)
+    await saveButtons.last().click()
+    await page.waitForFunction(() => document.querySelectorAll('#chapter-body button.save[aria-pressed="true"]').length === 2)
+    await saveButtons.first().click()
+    await page.waitForFunction(() => document.querySelectorAll('#chapter-body button.save[aria-pressed="false"]').length === 2)
     assert.ok(routes.length > 0 && routes.every(url => url.startsWith('https://img.folio.example/i/')), routes.join('\n'))
     assert.deepEqual(errors, [])
     console.log('PASS 390px chapter deep link, image loading and scene return anchor')
