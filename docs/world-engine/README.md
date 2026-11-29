@@ -2,6 +2,19 @@
 
 从[架构结论](world-engine-architecture.md)开始，打开[十幅离线架构图](architecture-atlas.html)，或直接[运行木叶村手帖](prototype/README.md)。这是独立研究目录，不会给正式站开入口，也不代表已获《火影忍者》3D 衍生展示许可。
 
+## P0.5 · 读者体验与实施规格
+
+从 [Codex 实施计划](implementation-plan.md) 可按 P1–P5 分期开发。当前可运行的是 [独立原型](prototype/README.md) 与 [跨模板夹具](archetypes-and-compatibility.md)；下表的存储、生产和接入是实施提案。
+
+| 交付物 | 内容 |
+|---|---|
+| [读者体验](p0.5-experience-spec.md) · [美术指导](world-art-direction.md) | 六个桌面及手机界面、事件取景、模块资产和视觉放行条件 |
+| [原型模板与兼容性](archetypes-and-compatibility.md) | 村落两种配色、宫廷室内外、逐态道具、解释器对拍和 v1 边界 |
+| [P1 DDL 草案](p1-ddl.sql) · [HTTP 与存储](p1-storage-api.md) | 图谱最小切片、定稿绑定、版本与权限，及后续 Blueprint 读取、切头契约 |
+| [工程规格](p0.5-engineering-spec.md) · [实施计划](implementation-plan.md) | Go/Pi 责任、幂等与预算、运行时模块、测试套件及阶段回滚 |
+
+## P0 · 架构基线
+
 | 我想判断什么 | 阅读 |
 |---|---|
 | 为什么读者需要进入空间，而不是增加一张图？ | [产品方案与六个界面](world-engine-product-strategy.md) |

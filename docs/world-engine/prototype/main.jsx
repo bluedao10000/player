@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import b from "../contract/naruto-pilot.json";
 import { passages } from "../contract/reader-passages.json";
+import { readStory } from "./story.js";
 import "./style.css";
 
 const official = "https://www.codeiy.com",
@@ -40,6 +41,7 @@ const lists = {
   glyphs = { location: MapPin, character: Users, event: Flag };
 const get = (kind, id) =>
   Object.hasOwn(lists, kind) ? lists[kind].find((x) => x.id === id) : null;
+const story = readStory(b);
 const grade = {
   CANON: "有原作依据",
   DERIVED: "据资料整理",
@@ -56,16 +58,16 @@ function useRoute() {
     return () => window.removeEventListener("hashchange", f);
   }, []);
   const [p, s, k, id] = hash.slice(2).split("/");
-  const state = b.timeStates.find((x) => x.id === s) || b.timeStates[0];
-  const item = get(k, id);
+  const snapshot = story(s);
+  const category = Object.hasOwn(lists, k) ? k : "location";
+  const item = Object.hasOwn(lists, k)
+    ? (snapshot.visible[k].find((entry) => entry.id === id) ?? null)
+    : null;
   return {
     page: ["discover", "world", "landing"].includes(p) ? p : "landing",
-    state,
-    category: Object.hasOwn(lists, k) ? k : "location",
-    item:
-      item && (item.firstEpisode ?? item.episode) <= state.episode
-        ? item
-        : null,
+    snapshot,
+    category,
+    item,
   };
 }
 function Grade({ kind }) {
@@ -100,10 +102,10 @@ function Sources({ item }) {
     </details>
   );
 }
-function ItemLink({ kind, id, state, children }) {
-  const x = get(kind, id);
+function ItemLink({ kind, id, snapshot, children }) {
+  const x = snapshot.visible[kind].find((entry) => entry.id === id);
   return x ? (
-    <a className="inlineLink" href={url("world", state.id, kind, id)}>
+    <a className="inlineLink" href={url("world", snapshot.state.id, kind, id)}>
       {children || x.label}
       <ChevronRight size={14} />
     </a>
@@ -118,15 +120,19 @@ function ReadLink({ href, children }) {
     </a>
   );
 }
-function Detail({ kind, item, state, close }) {
+function Detail({ kind, item, snapshot, close }) {
+  const { state, visible } = snapshot;
   const loc =
     kind === "location"
       ? item.id
       : kind === "event"
         ? item.locationId
         : state.placements.find((p) => p.characterId === item.id)?.locationId;
-  const allowed = b.events.filter((e) => e.episode <= state.episode),
-    events = allowed.filter((e) =>
+  const { event: allowed } = visible;
+  const followUps = allowed.filter((event) =>
+    event.requiresEventIds.includes(item.id),
+  );
+  const events = allowed.filter((e) =>
       kind === "character"
         ? e.characterIds.includes(item.id)
         : e.locationId === item.id,
@@ -137,14 +143,23 @@ function Detail({ kind, item, state, close }) {
         r.firstEpisode <= state.episode,
     );
   const link = (type, id) => (
-      <ItemLink key={id} kind={type} id={id} state={state} />
+      <ItemLink key={id} kind={type} id={id} snapshot={snapshot} />
     ),
-    eplinks = b.episodes.filter(
-      (e) => e.place === item.sourcePlace && e.episode <= state.episode,
-    );
+    eplinks = b.episodes.filter((episode) => {
+      if (episode.place !== item.sourcePlace || episode.episode > state.episode)
+        return false;
+      return (
+        !episode.anchor ||
+        allowed.some(
+          (event) =>
+            event.episode === episode.episode &&
+            event.storyLink.anchor === episode.anchor,
+        )
+      );
+    });
   const row = (title, content) => (
     <div className="infoRow">
-      <h4>{title}</h4>
+      <h3>{title}</h3>
       <div>{content}</div>
     </div>
   );
@@ -253,6 +268,11 @@ function Detail({ kind, item, state, close }) {
             "参与角色",
             item.characterIds.map((id) => link("character", id)),
           )}
+          <ReadLink href={official + item.storyLink.href}>
+            {item.storyLink.anchor
+              ? "回到章节 · 对应原段"
+              : "回到章节 · 无独立段落锚点"}
+          </ReadLink>
           {row(
             "前一事件",
             item.requiresEventIds.length
@@ -261,13 +281,9 @@ function Detail({ kind, item, state, close }) {
           )}
           {row(
             "后续变化",
-            allowed.filter((e) => e.requiresEventIds.includes(item.id)).length
-              ? allowed
-                  .filter((e) => e.requiresEventIds.includes(item.id))
-                  .map((e) => link("event", e.id))
-              : state.id === "bells"
-                ? "后续内容随故事阶段解锁。"
-                : "本次手帖在此处结束。",
+            followUps.length
+              ? followUps.map((event) => link("event", event.id))
+              : "当前故事阶段没有后续事件。",
           )}
           {[...new Set(item.claims.flatMap((c) => c.evidenceIds))].map((id) => {
             const source = b.evidence.find(
@@ -287,11 +303,6 @@ function Detail({ kind, item, state, close }) {
               )
             );
           })}
-          <ReadLink href={official + item.storyLink.href}>
-            {item.storyLink.anchor
-              ? "回到章节 · 对应原段"
-              : "回到章节 · 无独立段落锚点"}
-          </ReadLink>
         </>
       )}
       <Sources item={item} />
@@ -318,7 +329,7 @@ function Landing() {
             从两枚铃铛开始，读一段同伴的故事。
           </p>
           <div className="actions">
-            <a className="primary" href={url("world", "bells")}>
+            <a className="primary" href={url("world", b.initialStateId)}>
               <Compass size={18} />
               进入村落
               <ArrowRight size={16} />
@@ -340,16 +351,19 @@ function Landing() {
             <p>两幕故事，同一处演习场。</p>
           </div>
         </div>
-        <a href={url("world", "bells", "event", "two-bells")}>
-          <span>第 4 集</span>
-          <strong>两枚铃铛</strong>
-          <ChevronRight />
-        </a>
-        <a href={url("world", "lunch", "event", "shared-lunch")}>
-          <span>第 5 集　含剧透</span>
-          <strong>分享午饭</strong>
-          <ChevronRight />
-        </a>
+        {["two-bells", "shared-lunch"].map((id) => {
+          const event = get("event", id);
+          return (
+            <a key={id} href={url("world", event.stateId, "event", id)}>
+              <span>
+                第 {event.episode} 集
+                {event.stateId !== b.initialStateId && "　含剧透"}
+              </span>
+              <strong>{event.label}</strong>
+              <ChevronRight />
+            </a>
+          );
+        })}
       </section>
       <footer>
         Folio 时光　/　作品世界手帖{" "}
@@ -393,22 +407,23 @@ function Discover() {
     </main>
   );
 }
-function Explore({ state, category, item }) {
+function Explore({ snapshot, category, item }) {
+  const { state, visible: all, eventIds } = snapshot;
+  const places = all.location;
   const host = useRef(null),
     layer = useRef(null),
     engine = useRef(null),
     latest = useRef(),
+    returnFocus = useRef(null),
+    restoreFocus = useRef(false),
+    directoryButton = useRef(null),
     [status, statusSet] = useState("loading"),
     [weather, setWeather] = useState("sun"),
     [refresh, retry] = useState(0),
     [showDir, directory] = useState(false);
-  const places = b.locations.filter((l) => l.firstEpisode <= state.episode),
-    events = b.events.filter((e) => e.episode <= state.episode),
-    all = {
-      location: places,
-      character: b.characters.filter((c) => c.firstEpisode <= state.episode),
-      event: events,
-    };
+  const eventId = category === "event" ? item?.id : undefined;
+  const nextEventId = state.eventIds[state.eventIds.indexOf(eventId) + 1];
+  const nextEvent = all.event.find((event) => event.id === nextEventId);
   const loc = item
     ? category === "location"
       ? item.id
@@ -417,21 +432,36 @@ function Explore({ state, category, item }) {
         : state.placements.find((p) => p.characterId === item.id)?.locationId
     : null;
   const close = () => {
-    location.hash = url("world", state.id, category);
-    requestAnimationFrame(() =>
-      document
-        .querySelector(".directoryToggle")
-        ?.focus({ preventScroll: true }),
+    restoreFocus.current = true;
+    location.hash = url(
+      "world",
+      state.id,
+      returnFocus.current?.category ?? category,
     );
   };
+  useLayoutEffect(() => {
+    if (item || !restoreFocus.current) return;
+    restoreFocus.current = false;
+    const previous = returnFocus.current;
+    returnFocus.current = null;
+    const trigger = previous?.element.isConnected
+      ? previous.element
+      : Array.from(document.querySelectorAll(".chips a, .storyAction")).find(
+          (link) => link.getAttribute("href") === previous?.href,
+        );
+    trigger?.focus({ preventScroll: true });
+    if (document.activeElement !== trigger) {
+      directoryButton.current?.focus({ preventScroll: true });
+    }
+  }, [item]);
   const open = (kind, id) => {
-    const x = get(kind, id);
-    if (x && (x.firstEpisode ?? x.episode) <= state.episode) {
+    if (all[kind]?.some((entry) => entry.id === id)) {
       location.hash = url("world", state.id, kind, id);
       directory(false);
     }
   };
-  latest.current = { state, weather, loc, open };
+  const shot = eventId ? "story" : loc ? "place" : "overview";
+  latest.current = { state, weather, loc, shot, eventId, open };
   useEffect(() => {
     let active = true,
       view;
@@ -457,13 +487,16 @@ function Explore({ state, category, item }) {
           latest.current.open(p.kind, p.id);
         },
         onLost() {
+          view?.dispose();
+          engine.current = null;
           statusSet("lost");
         },
       });
       engine.current = view;
       view.time(latest.current.state.id);
       view.weather(latest.current.weather);
-      view.focus(latest.current.loc || null);
+      const { loc, shot, eventId } = latest.current;
+      view.focus(loc || null, { shot, eventId });
       statusSet("ready");
     })().catch((err) => {
       if (active) {
@@ -479,8 +512,8 @@ function Explore({ state, category, item }) {
   }, [refresh]);
   useLayoutEffect(() => {
     engine.current?.time(state.id);
-    engine.current?.focus(loc || null);
-  }, [state.id, loc]);
+    engine.current?.focus(loc || null, { shot, eventId });
+  }, [state.id, loc, shot, eventId]);
   useEffect(() => {
     engine.current?.weather(weather);
   }, [weather]);
@@ -495,11 +528,23 @@ function Explore({ state, category, item }) {
     return () => window.removeEventListener("keydown", esc);
   }, [showDir, item, state.id, category]);
   const selectState = (s) => {
+    returnFocus.current = null;
     directory(false);
     location.hash = url("world", s, category);
   };
   return (
-    <main className={"explorer " + (item ? "withDetail" : "")}>
+    <main
+      className={"explorer " + (item ? "withDetail" : "")}
+      onClickCapture={(event) => {
+        if (item) return;
+        const trigger = event.target.closest(
+          ".pin button, .chips a, .storyAction, .fallback [role=button]",
+        );
+        returnFocus.current = trigger
+          ? { element: trigger, href: trigger.getAttribute("href"), category }
+          : null;
+      }}
+    >
       <div className="worldbar">
         <a href={url("landing")}>
           <ArrowLeft size={16} />
@@ -512,8 +557,7 @@ function Explore({ state, category, item }) {
               aria-pressed={s.id === state.id}
               onClick={() => selectState(s.id)}
             >
-              第 {s.episode} 集
-              <span>　{s.id === "bells" ? "铃铛考验" : "午饭之后"}</span>
+              {s.label}
             </button>
           ))}
         </div>
@@ -527,131 +571,171 @@ function Explore({ state, category, item }) {
         </button>
       </div>
       <div className="viewbox">
-        <div
-          className="viewport"
-          ref={host}
-          aria-label="可拖动和缩放的木叶村立体场景"
-        />
-        <div className="tags" ref={layer} hidden={status !== "ready"}>
-          {places.map((l) => (
-            <div className="pin" key={l.id} data-id={l.id}>
-              <button
-                className={l.id === loc ? "chosen" : ""}
-                onClick={() => open("location", l.id)}
-              >
-                <span />
-                {l.label}
-              </button>
-              {b.hotspots
-                .filter(
-                  (h) =>
-                    h.locationId === l.id &&
-                    h.action === "open-event" &&
-                    h.stateIds.includes(state.id),
-                )
-                .map((h) => (
+        <div className="sceneFrame">
+          <div
+            className="viewport"
+            ref={host}
+            aria-label="可拖动和缩放的木叶村立体场景"
+          />
+          <div className="tags" ref={layer} hidden={status !== "ready"}>
+            {places
+              .filter((place) => !loc || place.id === loc)
+              .map((l) => (
+                <div className="pin" key={l.id} data-id={l.id}>
                   <button
-                    className="storyPin"
-                    key={h.id}
-                    aria-label={h.label}
-                    title={h.label}
-                    onClick={() => open("event", h.eventId)}
+                    className={l.id === loc ? "chosen" : ""}
+                    onClick={() => open("location", l.id)}
                   >
-                    <BookOpen size={13} />
-                  </button>
-                ))}
-            </div>
-          ))}
-        </div>
-        {status === "lost" && (
-          <div className="fallback">
-            <div>
-              <Map />
-              <h2>用地图继续逛</h2>
-              <p>立体画面未能显示，故事与出处仍可阅读。</p>
-              <button onClick={() => retry((v) => v + 1)}>重试立体画面</button>
-            </div>
-            <svg viewBox="-50 -40 100 80" aria-label="示意路线">
-              {b.routes
-                .filter(
-                  (r) =>
-                    places.some((x) => x.id === r.from) &&
-                    places.some((x) => x.id === r.to),
-                )
-                .map((r) => {
-                  const a = get("location", r.from).position,
-                    c = get("location", r.to).position;
-                  return (
-                    <line key={r.id} x1={a[0]} y1={a[2]} x2={c[0]} y2={c[2]} />
-                  );
-                })}
-              {places.map((l) => (
-                <g
-                  key={l.id}
-                  role="button"
-                  tabIndex="0"
-                  aria-label={l.label}
-                  onClick={() => open("location", l.id)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      open("location", l.id);
-                    }
-                  }}
-                >
-                  <circle cx={l.position[0]} cy={l.position[2]} r="2" />
-                  <text x={l.position[0]} y={l.position[2] - 3}>
+                    <span />
                     {l.label}
-                  </text>
-                </g>
+                  </button>
+                  {b.hotspots
+                    .filter(
+                      (h) =>
+                        h.locationId === l.id &&
+                        h.action === "open-event" &&
+                        h.stateIds.includes(state.id) &&
+                        eventIds.has(h.eventId),
+                    )
+                    .map((h) => (
+                      <button
+                        className="storyPin"
+                        key={h.id}
+                        aria-label={h.label}
+                        title={h.label}
+                        onClick={() => open("event", h.eventId)}
+                      >
+                        <BookOpen size={13} />
+                      </button>
+                    ))}
+                </div>
               ))}
-            </svg>
           </div>
-        )}
-        {status === "loading" && (
-          <div className="loading" role="status">
-            正在打开村落…
+          {status === "lost" && (
+            <div className="fallback">
+              <div>
+                <Map />
+                <h2>用地图继续逛</h2>
+                <p>立体画面未能显示，故事与出处仍可阅读。</p>
+                <button onClick={() => retry((v) => v + 1)}>
+                  重试立体画面
+                </button>
+              </div>
+              <svg viewBox="-50 -40 100 80" aria-label="示意路线">
+                {b.routes
+                  .filter(
+                    (r) =>
+                      places.some((x) => x.id === r.from) &&
+                      places.some((x) => x.id === r.to),
+                  )
+                  .map((r) => {
+                    const a = get("location", r.from).position,
+                      c = get("location", r.to).position;
+                    return (
+                      <line
+                        key={r.id}
+                        x1={a[0]}
+                        y1={a[2]}
+                        x2={c[0]}
+                        y2={c[2]}
+                      />
+                    );
+                  })}
+                {places.map((l) => (
+                  <g
+                    key={l.id}
+                    role="button"
+                    tabIndex="0"
+                    aria-label={l.label}
+                    onClick={() => open("location", l.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        open("location", l.id);
+                      }
+                    }}
+                  >
+                    <circle cx={l.position[0]} cy={l.position[2]} r="2" />
+                    <text x={l.position[0]} y={l.position[2] - 3}>
+                      {l.label}
+                    </text>
+                  </g>
+                ))}
+              </svg>
+            </div>
+          )}
+          {status === "loading" && (
+            <div className="loading" role="status">
+              正在打开村落…
+            </div>
+          )}
+          <div className="viewstamp">
+            <span className="seal">葉</span>
+            <span>
+              木叶村
+              <br />
+              <small>示意布局</small>
+            </span>
           </div>
-        )}
-        <div className="viewstamp">
-          <span className="seal">葉</span>
-          <span>
-            木叶村
-            <br />
-            <small>示意布局</small>
-          </span>
-        </div>
-        {status === "ready" && (
-          <div className="camera">
-            {[
-              [RotateCcw, "向左绕看", () => engine.current.turn(-1)],
-              [RotateCw, "向右绕看", () => engine.current.turn(1)],
-              [Minus, "拉远", () => engine.current.zoom(0.85)],
-              [Plus, "拉近", () => engine.current.zoom(1.18)],
-              [Scan, "回到全景", () => engine.current.focus(null)],
-            ].map(([I, t, fn]) => (
-              <button key={t} title={t} aria-label={t} onClick={fn}>
-                <I size={17} />
+          {status === "ready" && (
+            <div className="camera">
+              <details className="cameraControls">
+                <summary aria-label="镜头控制" title="镜头控制">
+                  <Compass size={18} />
+                </summary>
+                <div className="cameraActions">
+                  {[
+                    [RotateCcw, "向左绕看", () => engine.current.turn(-1)],
+                    [RotateCw, "向右绕看", () => engine.current.turn(1)],
+                    [Minus, "拉远", () => engine.current.zoom(0.85)],
+                    [Plus, "拉近", () => engine.current.zoom(1.18)],
+                  ].map(([I, t, fn]) => (
+                    <button key={t} title={t} aria-label={t} onClick={fn}>
+                      <I size={17} />
+                    </button>
+                  ))}
+                </div>
+              </details>
+              <button
+                title="回到全景"
+                aria-label="回到全景"
+                onClick={() => engine.current.focus(null, { shot: "overview" })}
+              >
+                <Scan size={17} />
               </button>
-            ))}
-          </div>
-        )}
+            </div>
+          )}
+          {nextEvent && (
+            <a
+              className="storyAction"
+              href={url("world", state.id, "event", nextEvent.id)}
+            >
+              <BookOpen size={16} /> {nextEvent.label}{" "}
+              <ChevronRight size={15} />
+            </a>
+          )}
+        </div>
         {item && (
-          <Detail kind={category} item={item} state={state} close={close} />
+          <Detail
+            kind={category}
+            item={item}
+            snapshot={snapshot}
+            close={close}
+          />
         )}
       </div>
       <section className="shelf">
         <div className="shelfhead">
           <button
             className="directoryToggle"
+            ref={directoryButton}
             aria-expanded={showDir}
             onClick={() => directory(!showDir)}
           >
             <Menu size={17} />
             村落目录
           </button>
-          <p>{state.summary}</p>
-          <small>拖动绕看　／　点选地名</small>
+          <p aria-live="polite">{state.summary}</p>
         </div>
         <div className="shelflinks">
           <div className="categories">
