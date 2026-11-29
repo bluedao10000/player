@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { imageUrl } from '../../lib/images'
+import { canResizeImage, imageUrl, imageVariant, thumbnailWidths } from '../../lib/images'
 import { Layout, SectionHeader } from '../post/design'
 import { Icon } from '../post/icons'
 import { ContinueReading } from '../post/progress'
@@ -17,13 +17,12 @@ import './discover.css'
 const stripSizes = '(max-width: 650px) 42vw, (max-width: 920px) 22vw, min(16vw, 200px)'
 const chapterSizes = '(max-width: 650px) max(80px, 29vw), min(15vw, 184px)'
 const sceneSizes = '(max-width: 650px) 100vw, min(50vw, 632px)'
-const thumbnailWidths = [240, 360, 480, 640, 800, 1280]
 const leadWidths = [480, 800, 1280, 1600]
 
 function DiscoverImage({ reference, sizes, widths = thumbnailWidths, ...imgProps }: {
   reference: string | null | undefined
   sizes?: string
-  widths?: number[]
+  widths?: readonly number[]
   className?: string
   loading?: 'lazy'
   fetchPriority?: 'high' | 'low'
@@ -32,14 +31,14 @@ function DiscoverImage({ reference, sizes, widths = thumbnailWidths, ...imgProps
   const [failedSrc, setFailedSrc] = useState<string>()
   if (!src) return null
   // Signed/pre-sized URLs stay intact. A busy transformer can reject a cold variant.
-  if (!sizes || failedSrc === src || !/\/i\/[a-f0-9]{64}$/.test(src) || src.includes('?')) {
+  if (!sizes || failedSrc === src || !canResizeImage(src)) {
     return <img src={src} alt="" {...imgProps} />
   }
   return (
     <picture className="folio-picture">
       <source
         type="image/webp"
-        srcSet={widths.map(w => `${src}?format=webp&w=${w} ${w}w`).join(', ')}
+        srcSet={widths.map(w => `${imageVariant(src, w)} ${w}w`).join(', ')}
         sizes={sizes}
       />
       <img src={src} alt="" {...imgProps} onError={() => setFailedSrc(src)} />

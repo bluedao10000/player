@@ -37,6 +37,13 @@ func TestWorldReadingPath(t *testing.T) {
 		}
 		return w.Body.Bytes()
 	}
+	index := httptest.NewRecorder()
+	r.ServeHTTP(index, httptest.NewRequest("GET", "/api/v1/knowledge/sitemap-entries", nil))
+	for _, path := range []string{"/work/tidepost", "/character/mio", "/story/night-courier", "/story/last-ferry", "/story/lighthouse", "/story/unsent-letter", "/work/tidepost/scene/ferry-register"} {
+		if index.Code != 200 || strings.Count(index.Body.String(), "\""+path+"\"") != 1 {
+			t.Fatalf("sitemap missing or duplicate %s: %s", path, index.Body.String())
+		}
+	}
 	var profile struct{ Appearances []struct{ Href string } }
 	if err := json.Unmarshal(get("tidepost/characters/mio", 200), &profile); err != nil || len(profile.Appearances) != 4 {
 		t.Fatalf("appearances: %v %v", profile, err)

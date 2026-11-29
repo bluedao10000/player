@@ -42,6 +42,7 @@ services:
     environment:
       KNOWLEDGE_API_URL: http://api:4311
       READER_API_TRUSTED_PROXY_IP: ${GZ_EDGE_BRIDGE_IP:?Mesh connector address on dedicated edge bridge}
+      FOLIO_R2_IMAGES: ${FOLIO_R2_IMAGES:-0}
     depends_on:
       api: {condition: service_healthy}
     networks: [reader, edge]
@@ -145,7 +146,10 @@ services:
     profiles: [release]
     build: {context: ../.., dockerfile: apps/sync/Dockerfile}
     command: [reader-release, receive]
-    env_file: ${RELEASE_ENV_FILE:?reader publication role DSN and IMAGE_API_TOKEN}
+    env_file:
+      - ${RELEASE_ENV_FILE:?reader publication role DSN and IMAGE_API_TOKEN}
+      - path: ${R2_IMAGE_ENV_FILE:-/etc/player-gz/r2-publish.env}
+        required: false
     environment:
       KNOWLEDGE_ARCHIVE_DIR: /archive
       IMAGE_ADMIN_URL: http://image:14580

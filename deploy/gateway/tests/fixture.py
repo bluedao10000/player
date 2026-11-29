@@ -63,12 +63,14 @@ class Service(BaseHTTPRequestHandler):
             }
         elif path == "/api/v1/knowledge/worlds/tidepost/scenes/unstamped-letter":
             data = {
-                "work": world, "chapter": chapter, "scene": {"title": "邮局的灯", "place": "邮局", "text": "回到章节"},
+                "work": world, "chapter": chapter, "scene": {"href": "/work/tidepost/scene/unstamped-letter", "title": "邮局的灯", "place": "邮局", "text": "回到章节"},
                 "scene_cast": [], "attribution": [],
                 "return_to": {"href": "/story/night-courier#passage-unstamped-letter"},
             }
         elif path == "/api/v1/knowledge/worlds/tidepost":
             data = {"work": world, "storylines": [], "characters": [], "scenes": []}
+        elif path == "/api/v1/knowledge/sitemap-entries":
+            data = {"items": [{"href": chapter["href"], "lastmod": "2026-10-20T01:25:00Z"}]}
         elif path == "/api/v1/knowledge/works":
             data = {"items": [], "next_cursor": None}
         else:

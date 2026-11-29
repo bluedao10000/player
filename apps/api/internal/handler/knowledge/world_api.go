@@ -8,6 +8,12 @@ import (
 )
 
 func worldRoutes(g *gin.RouterGroup, db *pgxpool.Pool) {
+	g.GET("/sitemap-entries", func(c *gin.Context) {
+		ctx, cancel := readContext(c)
+		defer cancel()
+		body, err := reads.SitemapEntries(ctx, db)
+		writeJSON(c, body, err)
+	})
 	g.GET("/discovery", func(c *gin.Context) {
 		ctx, cancel := readContext(c)
 		defer cancel()

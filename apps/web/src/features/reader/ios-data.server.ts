@@ -1,5 +1,5 @@
 import { chapterReading } from './chapter-reading'
-import { imageUrl } from '../../lib/images'
+import { imageUrl, imageVariant } from '../../lib/images'
 import {catalog,artUrl} from '../post/catalog'
 import {
   discoveryCatalog,
@@ -14,6 +14,13 @@ import {
   type CharacterCard,
 } from '@anime/shared/knowledge'
 
+function displayImage(reference: string | null | undefined, width: number) {
+  const original = imageUrl(reference)
+  return original && process.env.FOLIO_R2_IMAGES === '1'
+    ? imageVariant(original, width)
+    : original
+}
+
 const work = ({
   slug,
   title,
@@ -26,29 +33,29 @@ const work = ({
   title,
   edition: edition_label,
   intro,
-  image: imageUrl(hero_asset_key),
+  image: displayImage(hero_asset_key, 800),
   href,
 })
-const person = ({ slug, name, role, portrait, href }: CharacterCard) => ({
+const person = ({ slug, name, role, portrait, href }: CharacterCard, width = 360) => ({
   slug,
   title: name,
   subtitle: role,
-  image: imageUrl(portrait),
+  image: displayImage(portrait, width),
   href,
 })
-const chapter = ({ slug, title, label, intro, image, href }: ChapterCard) => ({
+const chapter = ({ slug, title, label, intro, image, href }: ChapterCard, width = 360) => ({
   slug,
   title,
   subtitle: label,
   intro,
-  image: imageUrl(image),
+  image: displayImage(image, width),
   href,
 })
-const scene = ({ slug, title, place, image, href }: SceneCard) => ({
+const scene = ({ slug, title, place, image, href }: SceneCard, width = 360) => ({
   slug,
   title,
   subtitle: place,
-  image: imageUrl(image),
+  image: displayImage(image, width),
   href,
 })
 
@@ -58,8 +65,8 @@ async function read(path: string) {
     return {
       items: items.map((w) => ({
         ...work(w),
-        characters: w.characters.map(person),
-        chapters: w.chapters.map(chapter),
+        characters: w.characters.map((item) => person(item)),
+        chapters: w.chapters.map((item) => chapter(item)),
       })),
     }
   }
@@ -77,29 +84,29 @@ async function read(path: string) {
       setting: w.world_setting || w.reader_intro?.setting,
       stories: w.storylines.map((s) => ({
         title: s.title,
-        chapters: s.chapters.map(chapter),
+        chapters: s.chapters.map((item) => chapter(item)),
       })),
-      characters: w.characters.map(person),
-      scenes: w.scenes.map(scene),
+      characters: w.characters.map((item) => person(item)),
+      scenes: w.scenes.map((item) => scene(item)),
     }
   }
   if (kind === 'characters') {
     const p = await worldCharacter(world, slug)
     return {
-      person: person(p.character),
+      person: person(p.character, 800),
       intro: p.intro,
-      chapters: p.appearances.map(chapter),
-      scenes: p.scene_previews.map(scene),
+      chapters: p.appearances.map((item) => chapter(item)),
+      scenes: p.scene_previews.map((item) => scene(item)),
     }
   }
   if (kind === 'scenes') {
     const s = await worldScene(world, slug)
     return {
-      scene: scene(s.scene),
+      scene: scene(s.scene, 800),
       text: s.scene.text,
-      chapter: chapter(s.chapter),
+      chapter: chapter(s.chapter, 800),
       anchor: s.return_to.href.split('#')[1],
-      cast: s.scene_cast.map(person),
+      cast: s.scene_cast.map((item) => person(item)),
     }
   }
   const c = await worldChapter(world, slug)
@@ -107,16 +114,17 @@ async function read(path: string) {
   const blocks = reading.kind === 'research' ? [...reading.paragraphs, ...reading.blocks] : reading.blocks
   const branch = world === 'tidepost' ? catalog.find(story => story.slug === slug) : undefined
   return {
-    play: branch && {scene:branch.scene, options:branch.options, replies:branch.replies, image:artUrl(branch)},
+    play: branch && {scene:branch.scene, options:branch.options, replies:branch.replies, image:displayImage(artUrl(branch), 800)},
     worldTitle: c.work.title,
-    chapter: chapter(c.chapter),
+    chapter: chapter(c.chapter, 800),
     blocks: blocks.map(({ key, text, anchors }) => ({ key, text, anchors })),
     illustrations: (c.accepted_art ?? []).map(({ block, image, name }) => ({
       block,
-      image: imageUrl(image),
+      image: displayImage(image, 1200),
+      originalImage: process.env.FOLIO_R2_IMAGES === '1' ? imageUrl(image) : undefined,
       name,
     })),
-    scenes: c.scenes.map(scene),
+    scenes: c.scenes.map((item) => scene(item)),
     next: c.next_chapter && chapter(c.next_chapter),
   }
 }

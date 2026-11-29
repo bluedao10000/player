@@ -8,6 +8,7 @@ var worldsSource string
 
 var (
 	worldsSourceQueries = resources.Statements(worldsSource)
+	SitemapEntries      = worldsSourceQueries["SitemapEntries"]
 	Discovery           = worldsSourceQueries["Discovery"]
 	HomeWorlds          = worldsSourceQueries["HomeWorlds"]
 	World               = worldsSourceQueries["World"]

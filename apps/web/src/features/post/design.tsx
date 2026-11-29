@@ -1,3 +1,4 @@
+import { ReadingStatistics } from '../analytics/preferences'
 import { storyImage } from '../../lib/images'
 import { brandMark } from '../../lib/brand'
 import { siteName } from '../../site'
@@ -81,6 +82,7 @@ export function Layout({
       <footer className="wrap foot">
         <img src={brandMark} width="22" height="22" alt="" />
         {siteName}
+        {import.meta.env.VITE_FOLIO_ANALYTICS === '1' && <ReadingStatistics />}
       </footer>
       <BottomNavigation active={active} />
     </>

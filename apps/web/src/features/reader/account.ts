@@ -1,3 +1,4 @@
+import { resetAnalyticsIdentity, track } from '../analytics/events'
 import { useEffect, useSyncExternalStore } from 'react'
 import {
   readBookmarks,
@@ -110,6 +111,7 @@ export async function request(
     const result = await response.json().catch(() => ({}))
     throw new Error(result?.error || '读者账户暂时没有连上，请重试。')
   }
+  if (path === 'logout') resetAnalyticsIdentity()
   return response.status === 204 ? null : response.json()
 }
 export function useShelf() {
@@ -122,10 +124,15 @@ export function useShelf() {
         ? reader.bookmarks
         : undefined
   async function save(item: Bookmark, saved: boolean) {
-    if (reader === null) return setBookmark(item, saved)
+    if (reader === null) {
+      const ok = setBookmark(item, saved)
+      if (ok && saved) track('bookmark_add', item.href)
+      return ok
+    }
     if (!reader || reader === 'error') return false
     try {
       await request('bookmark', { ...item, saved }, reader.id)
+      if (saved) track('bookmark_add', item.href)
       await refresh()
       return true
     } catch {

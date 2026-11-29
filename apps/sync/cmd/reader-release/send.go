@@ -177,10 +177,21 @@ func verifyPublic(ctx context.Context, a acceptance, sha, imageBase string) erro
 			Text, Anchor string
 			Anchors      []string
 		}
-		Illustrations []struct{ Image string }
+		Illustrations []struct {
+			Image         string
+			OriginalImage string `json:"originalImage"`
+		}
 	}
-	if json.Unmarshal(data, &ch) != nil || len(ch.Blocks) != len(a.Copy[p.Chapter]) || len(ch.Illustrations) != 1 || ch.Illustrations[0].Image != imageBase+"/i/"+sha {
+	if json.Unmarshal(data, &ch) != nil || len(ch.Blocks) != len(a.Copy[p.Chapter]) || len(ch.Illustrations) != 1 {
 		return errors.New("iOS final differs")
+	}
+	illustration := ch.Illustrations[0]
+	original := illustration.OriginalImage
+	if original == "" {
+		original = illustration.Image
+	}
+	if original != imageBase+"/i/"+sha {
+		return errors.New("iOS published image address differs")
 	}
 	found := false
 	for i, b := range ch.Blocks {

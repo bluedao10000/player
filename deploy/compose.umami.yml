@@ -1,0 +1,21 @@
+# Overlay for the existing PostgreSQL host. Provision a separate database and login first.
+services:
+  umami:
+    image: ghcr.io/umami-software/umami:3.5.0@sha256:b64f40400d77bcadd39cf5c62a1e368c99524ca442024f96e1133355a19a5dbc
+    init: true
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${UMAMI_DATABASE_URL:?Set dedicated Umami database URL}
+      APP_SECRET: ${UMAMI_APP_SECRET:?Set Umami signing secret}
+      TWO_FACTOR_ENCRYPTION_KEY: ${UMAMI_2FA_KEY:?Set 64-character hex key}
+      DISABLE_TELEMETRY: "1"
+    ports:
+      - "127.0.0.1:23830:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:3000/api/heartbeat"]
+      interval: 30s
+      timeout: 5s
+      retries: 5

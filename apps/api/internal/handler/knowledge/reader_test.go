@@ -87,6 +87,23 @@ func TestReaderConsentSessionAndParagraphs(t *testing.T) {
 	if state["pending"] != false || len(saved) != 1 || len(positions) != 1 || positions[0].(map[string]any)["anchor"] != "reading-2" {
 		t.Fatal("import/retry did not preserve latest paragraph")
 	}
+	// A second device signs in after the guest import and the later progress update.
+	firstToken := token
+	seedCode("0 sec", 0)
+	token = call("POST", "verify", verify, 200)["token"].(string)
+	second := call("GET", "state", nil, 200)
+	secondSaved := second["bookmarks"].([]any)
+	secondPositions := second["positions"].([]any)
+	if token == firstToken || second["id"] != id || len(secondSaved) != 1 || len(secondPositions) != 1 ||
+		secondSaved[0].(map[string]any)["href"] != "/story/last-ferry" ||
+		secondPositions[0].(map[string]any)["anchor"] != "reading-2" {
+		t.Fatal("second session did not restore the saved chapter and latest paragraph")
+	}
+	call("POST", "logout", gin.H{}, 204)
+	call("GET", "state", nil, 401)
+	token = firstToken
+	call("GET", "state", nil, 200)
+
 	id = "stale"
 	call("POST", "progress", item, 409)
 	id = state["id"].(string)

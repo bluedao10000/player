@@ -1,0 +1,226 @@
+[
+  {
+    "run": "first-readers-20261129",
+    "work": "takopi-ona-2025",
+    "mode": "rehearsal",
+    "workflow": "awaiting_review",
+    "taskId": 8,
+    "state": "completed",
+    "error": null,
+    "history": [
+      {
+        "taskId": 8,
+        "startedAt": 1795922772879,
+        "endedAt": 1795922774788,
+        "state": "completed",
+        "error": null
+      }
+    ],
+    "packet": {
+      "question": "《章鱼哔的原罪》为什么在终章回到文具店？",
+      "score": 82.5,
+      "prioritySource": "docs/growth/priority-works.md",
+      "plan": "回应选题后引导读者回到原段，观察到达章节后的有效阅读。",
+      "evidence": {
+        "retrievedAt": "2026-11-29T03:26:14.786Z",
+        "sceneURL": "https://www.codeiy.com/api/v1/knowledge/worlds/takopi-ona-2025/scenes/stationery-shop",
+        "chapterURL": "https://www.codeiy.com/api/v1/knowledge/worlds/takopi-ona-2025/chapters/to-all-of-you",
+        "landing": "https://www.codeiy.com/work/takopi-ona-2025/chapter/to-all-of-you#passage-stationery-shop",
+        "work": "章鱼哔的原罪",
+        "label": "第 6 集",
+        "chapter": "致2016年的你们",
+        "fact": "六年后的2022年，久世静和云母坂真理奈已经成了最好的朋友。两人一起逛文具店，拿彼此家里的烦心事开玩笑，还留意到一套很像章鱼哔某件道具的笔。",
+        "demand": "https://bangumi.tv/blog/359051",
+        "signal": "两篇独立的结局讨论提到时间顺序和两人的关系。",
+        "official": "https://www.tbs.co.jp/anime/takopi_project/series/story/index.html",
+        "searchVolume": null
+      },
+      "channel": "baidu",
+      "disclosure": "章鱼哔的原罪 · 第 6 集含剧透",
+      "body": [
+        "《章鱼哔的原罪》为什么在终章回到文具店？",
+        "章鱼哔的原罪 · 第 6 集含剧透",
+        "六年后的2022年，久世静和云母坂真理奈已经成了最好的朋友。两人一起逛文具店，拿彼此家里的烦心事开玩笑，还留意到一套很像章鱼哔某件道具的笔。",
+        "从那支像章鱼的笔读起，它给两个人提供了开口的机会。她们究竟记起多少，仍留给观众判断。"
+      ],
+      "destination": "https://www.codeiy.com/work/takopi-ona-2025/chapter/to-all-of-you#passage-stationery-shop",
+      "reference": "六年后的2022年，久世静和云母坂真理奈已经成了最好的朋友。两人一起逛文具店，拿彼此家里的烦心事开玩笑，还留意到一套很像章鱼哔某件道具的笔。",
+      "analysis": "从那支像章鱼的笔读起，它给两个人提供了开口的机会。她们究竟记起多少，仍留给观众判断。",
+      "original": "编辑组织与导读提问；使用自制文字排版。",
+      "callToAction": "打开《致2016年的你们》的对应段落，读一读这一幕的前后文。",
+      "rightsReview": "发布前复核版本、来源和文字使用范围；配图仅用自制文字卡。",
+      "cost": {
+        "modelCalls": 0,
+        "tokens": 0,
+        "modelCostCNY": 0,
+        "humanMinutes": null
+      }
+    },
+    "digest": "f0f1496e1c62d0d9d4b2048345e21102628a2e777f4a887da541f9fa42626d80",
+    "attempts": [
+      8
+    ],
+    "review": null,
+    "distribution": null,
+    "report": {
+      "source": "synthetic-fixture",
+      "start": "2026-11-29T03:26:14.917Z",
+      "end": "2026-11-29T03:26:14.917Z",
+      "result": {
+        "views": 2,
+        "reads": 1,
+        "readingRate": 0.5,
+        "finding": "部分到达会话未观察到有效阅读；复查入口与正文匹配度。"
+      }
+    }
+  },
+  {
+    "run": "first-readers-20261129",
+    "work": "naruto-tv-2002",
+    "mode": "rehearsal",
+    "workflow": "awaiting_review",
+    "taskId": 10,
+    "state": "completed",
+    "error": null,
+    "history": [
+      {
+        "taskId": 10,
+        "startedAt": 1795922774923,
+        "endedAt": 1795922775790,
+        "state": "completed",
+        "error": null
+      }
+    ],
+    "packet": {
+      "question": "三个学生，两个铃铛：卡卡西把什么难题留给了第七班？",
+      "score": 80,
+      "prioritySource": "docs/growth/priority-works.md",
+      "plan": "回应选题后引导读者回到原段，观察到达章节后的有效阅读。",
+      "evidence": {
+        "retrievedAt": "2026-11-29T03:26:15.788Z",
+        "sceneURL": "https://www.codeiy.com/api/v1/knowledge/worlds/naruto-tv-2002/scenes/two-bells",
+        "chapterURL": "https://www.codeiy.com/api/v1/knowledge/worlds/naruto-tv-2002/chapters/survival-test",
+        "landing": "https://www.codeiy.com/work/naruto-tv-2002/chapter/survival-test#passage-two-bells",
+        "work": "火影忍者",
+        "label": "第 4 集",
+        "chapter": "考验！求生的演练",
+        "fact": "第二天，卡卡西再次让第七班等他一会儿，然后说明这次的考核是抢夺他身上的两枚铃铛中的一枚。规定只有两人能通过考试，成功者将成为正式忍者，而第三个人则会被送回忍者学校。",
+        "demand": "https://www.bilibili.com/opus/125016692576814010",
+        "signal": "漫画抢铃铛点评提供相邻需求，需单独核对动画集号。",
+        "official": "https://naruto-official.com/en/anime/naruto1/list/01_229",
+        "searchVolume": null
+      },
+      "channel": "xiaohongshu",
+      "disclosure": "火影忍者 · 第 4 集含剧透",
+      "body": [
+        "封面｜三个学生，两个铃铛：卡卡西把什么难题留给了第七班？",
+        "第二张｜第二天，卡卡西再次让第七班等他一会儿，然后说明这次的考核是抢夺他身上的两枚铃铛中的一枚。规定只有两人能通过考试，成功者将成为正式忍者，而第三个人则会被送回忍者学校。",
+        "第三张｜先数铃铛，很容易把同伴看成竞争对手。重看下一集分享午饭的选择，再想想卡卡西观察的是什么。"
+      ],
+      "destination": "https://www.codeiy.com/work/naruto-tv-2002/chapter/survival-test?utm_source=xiaohongshu&utm_medium=social&utm_campaign=first-readers#passage-two-bells",
+      "reference": "第二天，卡卡西再次让第七班等他一会儿，然后说明这次的考核是抢夺他身上的两枚铃铛中的一枚。规定只有两人能通过考试，成功者将成为正式忍者，而第三个人则会被送回忍者学校。",
+      "analysis": "先数铃铛，很容易把同伴看成竞争对手。重看下一集分享午饭的选择，再想想卡卡西观察的是什么。",
+      "original": "编辑组织与导读提问；使用自制文字排版。",
+      "callToAction": "打开《考验！求生的演练》的对应段落，读一读这一幕的前后文。",
+      "rightsReview": "发布前复核版本、来源和文字使用范围；配图仅用自制文字卡。",
+      "cost": {
+        "modelCalls": 0,
+        "tokens": 0,
+        "modelCostCNY": 0,
+        "humanMinutes": null
+      }
+    },
+    "digest": "f8f7e03ec25bc366ccb8d7eb33baca34e3448479a70a20cc3881cf5185d6f1d9",
+    "attempts": [
+      10
+    ],
+    "review": null,
+    "distribution": null,
+    "report": {
+      "source": "synthetic-fixture",
+      "start": "2026-11-29T03:26:15.940Z",
+      "end": "2026-11-29T03:26:15.940Z",
+      "result": {
+        "views": 2,
+        "reads": 1,
+        "readingRate": 0.5,
+        "finding": "部分到达会话未观察到有效阅读；复查入口与正文匹配度。"
+      }
+    }
+  },
+  {
+    "run": "first-readers-20261129",
+    "work": "cowboy-bebop-tv",
+    "mode": "rehearsal",
+    "workflow": "awaiting_review",
+    "taskId": 12,
+    "state": "completed",
+    "error": null,
+    "history": [
+      {
+        "taskId": 12,
+        "startedAt": 1795922775943,
+        "endedAt": 1795922776823,
+        "state": "completed",
+        "error": null
+      }
+    ],
+    "packet": {
+      "question": "怎样理解《星际牛仔》第五集教堂坠落时的闪回？",
+      "score": 77.5,
+      "prioritySource": "docs/growth/priority-works.md",
+      "plan": "回应选题后引导读者回到原段，观察到达章节后的有效阅读。",
+      "evidence": {
+        "retrievedAt": "2026-11-29T03:26:16.822Z",
+        "sceneURL": "https://www.codeiy.com/api/v1/knowledge/worlds/cowboy-bebop-tv/scenes/cathedral-window",
+        "chapterURL": "https://www.codeiy.com/api/v1/knowledge/worlds/cowboy-bebop-tv/chapters/ballad-of-fallen-angels",
+        "landing": "https://www.codeiy.com/work/cowboy-bebop-tv/chapter/ballad-of-fallen-angels#passage-cathedral-window",
+        "work": "星际牛仔",
+        "label": "第 5 集",
+        "chapter": "堕天使的叙事曲",
+        "fact": "斯派克在大教堂里与比夏斯一方展开激烈交战，随后被抛出窗外。坠落时，他看见过去的生活在眼前闪回。斯派克最终活了下来，回到比波普号时，菲·瓦伦丁就守在他的身旁。",
+        "demand": "https://www.gcores.com/articles/147953",
+        "signal": "已有长文讨论教堂、音乐和闪回，适合补足具体段落定位。",
+        "official": "https://www.cowboy-bebop.net/story/",
+        "searchVolume": null
+      },
+      "channel": "zhihu",
+      "disclosure": "星际牛仔 · 第 5 集含剧透",
+      "body": [
+        "怎样理解《星际牛仔》第五集教堂坠落时的闪回？",
+        "星际牛仔 · 第 5 集含剧透",
+        "斯派克在大教堂里与比夏斯一方展开激烈交战，随后被抛出窗外。坠落时，他看见过去的生活在眼前闪回。斯派克最终活了下来，回到比波普号时，菲·瓦伦丁就守在他的身旁。",
+        "在坠落和回忆之间切换，改变了我们看待眼前交锋的方式。仅凭这几帧，很难断定往事的先后顺序。"
+      ],
+      "destination": "https://www.codeiy.com/work/cowboy-bebop-tv/chapter/ballad-of-fallen-angels?utm_source=zhihu&utm_medium=social&utm_campaign=first-readers#passage-cathedral-window",
+      "reference": "斯派克在大教堂里与比夏斯一方展开激烈交战，随后被抛出窗外。坠落时，他看见过去的生活在眼前闪回。斯派克最终活了下来，回到比波普号时，菲·瓦伦丁就守在他的身旁。",
+      "analysis": "在坠落和回忆之间切换，改变了我们看待眼前交锋的方式。仅凭这几帧，很难断定往事的先后顺序。",
+      "original": "编辑组织与导读提问；使用自制文字排版。",
+      "callToAction": "打开《堕天使的叙事曲》的对应段落，读一读这一幕的前后文。",
+      "rightsReview": "发布前复核版本、来源和文字使用范围；配图仅用自制文字卡。",
+      "cost": {
+        "modelCalls": 0,
+        "tokens": 0,
+        "modelCostCNY": 0,
+        "humanMinutes": null
+      }
+    },
+    "digest": "9bc3db8a00e38d6f672851e6404b90dffde092cabff87b862f360e15d2d828e1",
+    "attempts": [
+      12
+    ],
+    "review": null,
+    "distribution": null,
+    "report": {
+      "source": "synthetic-fixture",
+      "start": "2026-11-29T03:26:16.956Z",
+      "end": "2026-11-29T03:26:16.956Z",
+      "result": {
+        "views": 2,
+        "reads": 1,
+        "readingRate": 0.5,
+        "finding": "部分到达会话未观察到有效阅读；复查入口与正文匹配度。"
+      }
+    }
+  }
+]

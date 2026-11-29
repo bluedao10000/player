@@ -28,6 +28,7 @@ services:
         PGPASSWORD: ${POSTGRES_PASSWORD}
         DATABASE_URL: "postgresql:///?sslmode=disable"
         KNOWLEDGE_ARCHIVE_DIR: /var/lib/knowledge/archive
+      FOLIO_ANALYTICS_ENV: ${FOLIO_ANALYTICS_ENV:-}
       KNOWLEDGE_ADMIN_TOKEN: ${KNOWLEDGE_ADMIN_TOKEN:-}
       KNOWLEDGE_ADMIN_OPERATOR: ${KNOWLEDGE_ADMIN_OPERATOR:-}
       MATCH_AI_ACCOUNT: ${MATCH_AI_ACCOUNT:-default}
@@ -73,6 +74,7 @@ services:
       EPISODE_CALL_BUDGET: required
       EPISODE_BUDGET_URL: http://sync:14328
       AGENT_DB_PATH: /state/agent.sqlite
+      FOLIO_GROWTH_REVIEW_TOKEN: ${FOLIO_GROWTH_REVIEW_TOKEN:-}
       OPENAI_API_KEY: ${RESEARCH_OPENAI_API_KEY:-}
       CONTENT_AI_MODE: ${CONTENT_AI_MODE:-direct}
       MAGPIE_BASE_URL: ${MAGPIE_BASE_URL:-http://host.docker.internal:3425/v1}

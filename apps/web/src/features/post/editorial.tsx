@@ -1,4 +1,4 @@
-import { imageUrl } from '../../lib/images'
+import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { catalog, feature, storyUrl } from './catalog'
 import {
   Button,
@@ -41,8 +41,9 @@ export function Reader({ page }: { page: ChapterDetail }) {
       <WorldTrail work={work} />
       <article className="reading">
         <header className="reading-cover">
-          <img
-            src={imageUrl(isFeature ? nightImage : chapter.image)}
+          <ResponsiveArtwork
+            reference={isFeature ? nightImage : chapter.image}
+            sizes="min(calc(100vw - 32px), 1280px)"
             alt={isFeature ? nightAlt : story.alt}
             fetchPriority="high"
           />
