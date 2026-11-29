@@ -1,0 +1,513 @@
+{
+  "schemaVersion": "1.0.0",
+  "metadata": {
+    "id": "konoha-bell-trial",
+    "title": "木叶村 · 第七班的两次考验",
+    "summary": "从两枚铃铛到一份便当，重访第七班的演习场。学校和村路供翻阅前情，地图距离与人物站位均为创作示意。",
+    "language": "zh-CN",
+    "workId": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+    "worldSlug": "naruto-tv-2002",
+    "edition": {"slug":"naruto-tv-2002","provider":"bangumi","externalId":"3425","label":"2002 TV","year":2002,"format":"series"},
+    "visualStyle": {"label":"木刻村落微缩沙盘","classification":"CREATIVE"},
+    "scope": {"firstEpisode":1,"lastEpisode":5},
+    "sourceVersionId": "10",
+    "sourceWorldRevision": 1,
+    "revision": 1,
+    "rights": "prototype-only"
+  },
+  "sourceSnapshot": {
+    "adapter": "folio-episode-plan/1",
+    "path": "apps/api/internal/service/knowledge/testdata/naruto-tv-2002.json",
+    "sha256": "7563b04736cb079fdd8bce3915bacc4fa490a107fe6c1503e507afda1ddc2747"
+  },
+  "episodes": [
+    {
+      "episode": 1,
+      "chapterSlug": "enter-naruto",
+      "sceneSlug": "academy-exam",
+      "place": "木叶忍者学校",
+      "anchor": null,
+      "extensionId": "89",
+      "officialUrl": "https://naruto-official.com/en/anime/naruto1/list/01_225"
+    },
+    {
+      "episode": 2,
+      "chapterSlug": "konohamaru",
+      "sceneSlug": "village-path",
+      "place": "木叶村的小路",
+      "anchor": null,
+      "extensionId": "90",
+      "officialUrl": "https://naruto-official.com/en/anime/naruto1/list/01_226"
+    },
+    {
+      "episode": 3,
+      "chapterSlug": "team-seven",
+      "sceneSlug": "teammates",
+      "place": "木叶村",
+      "anchor": null,
+      "extensionId": "91",
+      "officialUrl": "https://naruto-official.com/en/anime/naruto1/list/01_227"
+    },
+    {
+      "episode": 4,
+      "chapterSlug": "survival-test",
+      "sceneSlug": "two-bells",
+      "place": "木叶演习场",
+      "anchor": "passage-two-bells",
+      "extensionId": "92",
+      "officialUrl": "https://naruto-official.com/en/anime/naruto1/list/01_228"
+    },
+    {
+      "episode": 5,
+      "chapterSlug": "kakashis-decision",
+      "sceneSlug": "shared-lunch",
+      "place": "木叶演习场",
+      "anchor": "passage-shared-lunch",
+      "extensionId": "93",
+      "officialUrl": "https://naruto-official.com/en/anime/naruto1/list/01_229"
+    }
+  ],
+  "evidence": [
+    {"id":"plan-1","episode":1,"kind":"repository","pointer":"/episodes/0","locator":"制作计划：第1集毕业考试的 place、intro、people。","url":null},
+    {"id":"plan-2","episode":2,"kind":"repository","pointer":"/episodes/1","locator":"制作计划：第2集村路场景与鸣人、木叶丸。","url":null},
+    {"id":"plan-3","episode":3,"kind":"repository","pointer":"/episodes/2","locator":"制作计划：第3集木叶村与分班。","url":null},
+    {"id":"plan-4","episode":4,"kind":"repository","pointer":"/episodes/3","locator":"制作计划：第4集 place、sceneSlug、intro、beats。","url":null},
+    {"id":"plan-5","episode":5,"kind":"repository","pointer":"/episodes/4","locator":"制作计划：第5集 place、art.brief、beats[2..3]；官页没有直接写递饭。","url":null},
+    {
+      "id": "official-4",
+      "episode": 4,
+      "kind": "official",
+      "pointer": "/episodes/3/official",
+      "locator": "英语简介第一句：三人同队，卡卡西是老师；第二句：提出生存考验。不据此断言通过名额。",
+      "url": "https://naruto-official.com/en/anime/naruto1/list/01_228"
+    },
+    {
+      "id": "official-5",
+      "episode": 5,
+      "kind": "official",
+      "pointer": "/episodes/4/official",
+      "locator": "英语简介末句以 teamwork 概括考验；不直接证明递饭或最终通过。",
+      "url": "https://naruto-official.com/en/anime/naruto1/list/01_229"
+    },
+    {
+      "id": "read-bells",
+      "episode": 4,
+      "kind": "reader",
+      "pointer": "/passages/0",
+      "locator": "已发布中文章节 survival-test 的 reader_passages，key=episode-3。",
+      "url": null
+    },
+    {
+      "id": "read-post",
+      "episode": 5,
+      "kind": "reader",
+      "pointer": "/passages/1",
+      "locator": "已发布中文章节 kakashis-decision 的 reader_passages，key=episode-2。",
+      "url": null
+    },
+    {
+      "id": "read-lunch",
+      "episode": 5,
+      "kind": "reader",
+      "pointer": "/passages/2",
+      "locator": "已发布中文章节 kakashis-decision 的 reader_passages，key=episode-3。",
+      "url": null
+    },
+    {
+      "id": "read-decision",
+      "episode": 5,
+      "kind": "reader",
+      "pointer": "/passages/3",
+      "locator": "已发布中文章节 kakashis-decision 的 reader_passages，key=episode-4。",
+      "url": null
+    }
+  ],
+  "space": {
+    "units": "m",
+    "up": "+Y",
+    "handedness": "right",
+    "bounds": {"min":[-42,-3,-32],"max":[42,24,32]},
+    "terrain": {"kind":"plane","height":0,"assetId":"village-kit","material":"grass","classification":"CREATIVE"}
+  },
+  "assets": [
+    {
+      "id": "village-kit",
+      "format": "folio-primitives/1",
+      "path": "assets/e5fdd22eed1a0a2157b62a404fcfdf36eb18e410c55aeeab5017b6eb05216b76.json",
+      "sha256": "e5fdd22eed1a0a2157b62a404fcfdf36eb18e410c55aeeab5017b6eb05216b76",
+      "bytes": 10061,
+      "license": {"name":"自制基础几何，仅供此原型评审","attribution":"Folio 世界蓝图试点；不含官方图、贴图或音频。","usage":"prototype-only"},
+      "origin": "在仓库内以几何原语编写，未提取游戏或动画资源。",
+      "dependencies": [],
+      "lodSwitchMeters": 35,
+      "classification": "CREATIVE"
+    }
+  ],
+  "locations": [
+    {
+      "id": "village",
+      "label": "木叶村",
+      "summary": "鸣人想让木叶村的人记住自己的名字。",
+      "claims": [{"kind":"DERIVED","text":"鸣人想让木叶村的人记住自己的名字。","evidenceIds":["plan-1"]},{"kind":"CREATIVE","text":"村落集合标是沙盘的原点，并非原作地理中心。","evidenceIds":[]}],
+      "nodeType": "region",
+      "parentId": null,
+      "position": [0,0,0],
+      "rotationY": 0,
+      "scale": 1,
+      "assetId": "village-kit",
+      "kitKey": "village",
+      "sourcePlace": "木叶村",
+      "firstEpisode": 1,
+      "staging": "CREATIVE"
+    },
+    {
+      "id": "academy",
+      "label": "木叶忍者学校",
+      "summary": "鸣人在这里参加毕业考试。",
+      "claims": [{"kind":"DERIVED","text":"鸣人在这里参加毕业考试。","evidenceIds":["plan-1"]}],
+      "nodeType": "site",
+      "parentId": "village",
+      "position": [-25,0,-13],
+      "rotationY": 10,
+      "scale": 1,
+      "assetId": "village-kit",
+      "kitKey": "academy",
+      "sourcePlace": "木叶忍者学校",
+      "firstEpisode": 1,
+      "staging": "CREATIVE"
+    },
+    {
+      "id": "village-lane",
+      "label": "木叶村的小路",
+      "summary": "在村路的场景里，鸣人和木叶丸谈起自己的名字。",
+      "claims": [{"kind":"DERIVED","text":"在村路的场景里，鸣人和木叶丸谈起自己的名字。","evidenceIds":["plan-2"]}],
+      "nodeType": "district",
+      "parentId": "village",
+      "position": [-13,0,12],
+      "rotationY": 0,
+      "scale": 1,
+      "assetId": "village-kit",
+      "kitKey": "lane",
+      "sourcePlace": "木叶村的小路",
+      "firstEpisode": 2,
+      "staging": "CREATIVE"
+    },
+    {
+      "id": "training-ground",
+      "label": "木叶演习场",
+      "summary": "第七班在木叶演习场参加卡卡西的考验。",
+      "claims": [{"kind":"DERIVED","text":"第七班在木叶演习场参加卡卡西的考验。","evidenceIds":["plan-4"]}],
+      "nodeType": "site",
+      "parentId": "village",
+      "position": [18,0,-5],
+      "rotationY": 0,
+      "scale": 1,
+      "assetId": "village-kit",
+      "kitKey": "field",
+      "sourcePlace": "木叶演习场",
+      "firstEpisode": 4,
+      "staging": "CREATIVE"
+    },
+    {
+      "id": "lunch-post",
+      "label": "演习场 · 木桩边",
+      "summary": "午饭前，鸣人被绑在木桩上。佐助和小樱还是把便当分给他。",
+      "claims": [
+        {"kind":"DERIVED","text":"午饭前，鸣人被绑在木桩上。佐助和小樱还是把便当分给他。","evidenceIds":["read-post","read-lunch"]},
+        {"kind":"CREATIVE","text":"这是演习场的阅读子节点，不是数据库中单列的地点。","evidenceIds":[]}
+      ],
+      "nodeType": "landmark",
+      "parentId": "training-ground",
+      "position": [31,0,7],
+      "rotationY": 0,
+      "scale": 1,
+      "assetId": "village-kit",
+      "kitKey": "post",
+      "sourcePlace": null,
+      "firstEpisode": 5,
+      "staging": "CREATIVE"
+    },
+    {
+      "id": "lookout",
+      "label": "回望台",
+      "summary": "专为读者设置的观察台。可以从这里回看村路和演习场，它不是原作地标。",
+      "claims": [{"kind":"CREATIVE","text":"专为读者设置的观察台。可以从这里回看村路和演习场，它不是原作地标。","evidenceIds":[]}],
+      "nodeType": "landmark",
+      "parentId": "village",
+      "position": [5,0,24],
+      "rotationY": 0,
+      "scale": 1,
+      "assetId": "village-kit",
+      "kitKey": "lookout",
+      "sourcePlace": null,
+      "firstEpisode": 1,
+      "staging": "CREATIVE"
+    }
+  ],
+  "routes": [
+    {"id":"path-school","label":"到学校","from":"village","to":"academy","bidirectional":true,"mode":"walk","classification":"CREATIVE"},
+    {"id":"path-lane","label":"沿村路走","from":"academy","to":"village-lane","bidirectional":true,"mode":"walk","classification":"CREATIVE"},
+    {"id":"path-home","label":"回村里","from":"village-lane","to":"village","bidirectional":true,"mode":"walk","classification":"CREATIVE"},
+    {"id":"path-field","label":"前往演习场","from":"village","to":"training-ground","bidirectional":true,"mode":"walk","classification":"CREATIVE"},
+    {"id":"path-post","label":"去木桩边","from":"training-ground","to":"lunch-post","bidirectional":true,"mode":"walk","classification":"CREATIVE"},
+    {"id":"path-lookout","label":"到回望台","from":"village-lane","to":"lookout","bidirectional":true,"mode":"walk","classification":"CREATIVE"},
+    {"id":"path-return","label":"回到草坪","from":"lookout","to":"training-ground","bidirectional":true,"mode":"walk","classification":"CREATIVE"}
+  ],
+  "characters": [
+    {
+      "id": "naruto",
+      "label": "鸣人",
+      "summary": "想让木叶村记住自己名字的少年。",
+      "claims": [{"kind":"DERIVED","text":"想让木叶村记住自己名字的少年。","evidenceIds":["plan-1"]}],
+      "sourceSlug": "naruto",
+      "firstEpisode": 1,
+      "assetId": "village-kit",
+      "kitKey": "figure",
+      "initialLocationId": "training-ground",
+      "behavior": {"mode":"idle","animation":"idle","classification":"CREATIVE"}
+    },
+    {
+      "id": "iruka",
+      "label": "伊鲁卡",
+      "summary": "在忍者学校教鸣人的老师。",
+      "claims": [{"kind":"DERIVED","text":"在忍者学校教鸣人的老师。","evidenceIds":["plan-1"]}],
+      "sourceSlug": "iruka",
+      "firstEpisode": 1,
+      "assetId": "village-kit",
+      "kitKey": "figure",
+      "initialLocationId": null,
+      "behavior": {"mode":"archive","animation":"still","classification":"CREATIVE"}
+    },
+    {
+      "id": "konohamaru",
+      "label": "木叶丸",
+      "summary": "他想凭自己的本事成为火影；村路上的相遇是他的前情入口。",
+      "claims": [{"kind":"DERIVED","text":"他想凭自己的本事成为火影；村路上的相遇是他的前情入口。","evidenceIds":["plan-2"]}],
+      "sourceSlug": "konohamaru",
+      "firstEpisode": 2,
+      "assetId": "village-kit",
+      "kitKey": "figure",
+      "initialLocationId": null,
+      "behavior": {"mode":"archive","animation":"still","classification":"CREATIVE"}
+    },
+    {
+      "id": "sasuke",
+      "label": "佐助",
+      "summary": "与鸣人同届，和小樱、鸣人分在同一班。",
+      "claims": [{"kind":"DERIVED","text":"与鸣人同届，和小樱、鸣人分在同一班。","evidenceIds":["plan-3"]}],
+      "sourceSlug": "sasuke",
+      "firstEpisode": 3,
+      "assetId": "village-kit",
+      "kitKey": "figure",
+      "initialLocationId": "training-ground",
+      "behavior": {"mode":"idle","animation":"idle","classification":"CREATIVE"}
+    },
+    {
+      "id": "sakura",
+      "label": "小樱",
+      "summary": "与鸣人、佐助一同编入第七班。",
+      "claims": [{"kind":"DERIVED","text":"与鸣人、佐助一同编入第七班。","evidenceIds":["plan-3"]}],
+      "sourceSlug": "sakura",
+      "firstEpisode": 3,
+      "assetId": "village-kit",
+      "kitKey": "figure",
+      "initialLocationId": "training-ground",
+      "behavior": {"mode":"idle","animation":"idle","classification":"CREATIVE"}
+    },
+    {
+      "id": "kakashi",
+      "label": "卡卡西",
+      "summary": "带领第七班的老师，向三人提出生存考验。",
+      "claims": [{"kind":"CANON","text":"带领第七班的老师，向三人提出生存考验。","evidenceIds":["official-4"]}],
+      "sourceSlug": "kakashi",
+      "firstEpisode": 4,
+      "assetId": "village-kit",
+      "kitKey": "figure",
+      "initialLocationId": "training-ground",
+      "behavior": {"mode":"idle","animation":"idle","classification":"CREATIVE"}
+    }
+  ],
+  "relationships": [
+    {
+      "id": "mentor-naruto",
+      "from": "kakashi",
+      "to": "naruto",
+      "predicate": "mentor-of",
+      "firstEpisode": 4,
+      "claims": [{"kind":"CANON","text":"第4集简介把卡卡西称为这三人的老师。","evidenceIds":["official-4"]}]
+    },
+    {
+      "id": "mentor-sasuke",
+      "from": "kakashi",
+      "to": "sasuke",
+      "predicate": "mentor-of",
+      "firstEpisode": 4,
+      "claims": [{"kind":"CANON","text":"第4集简介把卡卡西称为这三人的老师。","evidenceIds":["official-4"]}]
+    },
+    {
+      "id": "mentor-sakura",
+      "from": "kakashi",
+      "to": "sakura",
+      "predicate": "mentor-of",
+      "firstEpisode": 4,
+      "claims": [{"kind":"CANON","text":"第4集简介把卡卡西称为这三人的老师。","evidenceIds":["official-4"]}]
+    }
+  ],
+  "events": [
+    {
+      "id": "two-bells",
+      "label": "两枚铃铛",
+      "summary": "卡卡西向三个学生亮出两枚铃铛。",
+      "claims": [
+        {"kind":"DERIVED","text":"卡卡西向三个学生亮出两枚铃铛。","evidenceIds":["read-bells","plan-4"]},
+        {"kind":"CANON","text":"卡卡西向第七班提出生存考验。","evidenceIds":["official-4"]}
+      ],
+      "episode": 4,
+      "stateId": "bells",
+      "locationId": "training-ground",
+      "characterIds": ["naruto","sasuke","sakura","kakashi"],
+      "atMs": 0,
+      "trigger": "inspect",
+      "requiresEventIds": [],
+      "requiresFlags": [],
+      "effects": [{"op":"addFlag","flag":"bells-seen","classification":"CREATIVE"}],
+      "storyLink": {
+        "chapterSlug": "survival-test",
+        "sceneSlug": "two-bells",
+        "anchor": "passage-two-bells",
+        "href": "/work/naruto-tv-2002/chapter/survival-test#passage-two-bells"
+      },
+      "staging": "CREATIVE"
+    },
+    {
+      "id": "shared-lunch",
+      "label": "分享午饭",
+      "summary": "佐助和小樱把自己的午饭分给了鸣人。",
+      "claims": [{"kind":"DERIVED","text":"佐助和小樱把自己的午饭分给了鸣人。","evidenceIds":["read-lunch","plan-5"]}],
+      "episode": 5,
+      "stateId": "lunch",
+      "locationId": "lunch-post",
+      "characterIds": ["naruto","sasuke","sakura"],
+      "atMs": 0,
+      "trigger": "inspect",
+      "requiresEventIds": ["two-bells"],
+      "requiresFlags": ["bells-seen"],
+      "effects": [{"op":"addFlag","flag":"lunch-seen","classification":"CREATIVE"}],
+      "storyLink": {
+        "chapterSlug": "kakashis-decision",
+        "sceneSlug": "shared-lunch",
+        "anchor": "passage-shared-lunch",
+        "href": "/work/naruto-tv-2002/chapter/kakashis-decision#passage-shared-lunch"
+      },
+      "staging": "CREATIVE"
+    },
+    {
+      "id": "team-accepted",
+      "label": "一起通过",
+      "summary": "卡卡西收下了这三名学生。",
+      "claims": [
+        {"kind":"DERIVED","text":"卡卡西收下了这三名学生。","evidenceIds":["read-decision","plan-5"]},
+        {"kind":"INFERRED","text":"把两段连起来读，考验的重点从个人输赢转向是否愿意照顾同伴。","evidenceIds":["plan-4","official-5","plan-5","read-lunch","read-decision"]}
+      ],
+      "episode": 5,
+      "stateId": "lunch",
+      "locationId": "training-ground",
+      "characterIds": ["naruto","sasuke","sakura","kakashi"],
+      "atMs": 2000,
+      "trigger": "after",
+      "requiresEventIds": ["shared-lunch"],
+      "requiresFlags": ["lunch-seen"],
+      "effects": [{"op":"addFlag","flag":"decision-seen","classification":"CREATIVE"}],
+      "storyLink": {"chapterSlug":"kakashis-decision","sceneSlug":null,"anchor":null,"href":"/work/naruto-tv-2002/chapter/kakashis-decision"},
+      "staging": "CREATIVE"
+    }
+  ],
+  "timeStates": [
+    {
+      "id": "bells",
+      "label": "第4集 · 铃铛亮出",
+      "summary": "第七班的考验刚刚开始。",
+      "claims": [{"kind":"DERIVED","text":"第七班的考验刚刚开始。","evidenceIds":["plan-4"]}],
+      "episode": 4,
+      "afterStateId": null,
+      "eventIds": ["two-bells"],
+      "placements": [
+        {"characterId":"naruto","locationId":"training-ground","offset":[-2,0,2],"classification":"CREATIVE"},
+        {"characterId":"sasuke","locationId":"training-ground","offset":[0,0,3],"classification":"CREATIVE"},
+        {"characterId":"sakura","locationId":"training-ground","offset":[2,0,2],"classification":"CREATIVE"},
+        {"characterId":"kakashi","locationId":"training-ground","offset":[0,0,-2],"classification":"CREATIVE"}
+      ],
+      "flags": ["bells-seen"]
+    },
+    {
+      "id": "lunch",
+      "label": "第5集 · 一起通过",
+      "summary": "午饭分给了鸣人。回看木桩边的选择，再读卡卡西的结论。",
+      "claims": [{"kind":"DERIVED","text":"午饭分给了鸣人。回看木桩边的选择，再读卡卡西的结论。","evidenceIds":["plan-5","read-lunch","read-decision"]}],
+      "episode": 5,
+      "afterStateId": "bells",
+      "eventIds": ["shared-lunch","team-accepted"],
+      "placements": [
+        {"characterId":"naruto","locationId":"lunch-post","offset":[-1,0,2],"classification":"CREATIVE"},
+        {"characterId":"sasuke","locationId":"lunch-post","offset":[-2,0,0],"classification":"CREATIVE"},
+        {"characterId":"sakura","locationId":"lunch-post","offset":[2,0,0],"classification":"CREATIVE"},
+        {"characterId":"kakashi","locationId":"training-ground","offset":[0,0,0],"classification":"CREATIVE"}
+      ],
+      "flags": ["bells-seen","lunch-seen","decision-seen"]
+    }
+  ],
+  "initialStateId": "bells",
+  "hotspots": [
+    {
+      "id": "read-bells",
+      "label": "读「两枚铃铛」",
+      "locationId": "training-ground",
+      "stateIds": ["bells"],
+      "eventId": "two-bells",
+      "action": "open-event",
+      "radiusMeters": 2,
+      "classification": "CREATIVE"
+    },
+    {
+      "id": "read-lunch",
+      "label": "读「分享午饭」",
+      "locationId": "lunch-post",
+      "stateIds": ["lunch"],
+      "eventId": "shared-lunch",
+      "action": "open-event",
+      "radiusMeters": 2,
+      "classification": "CREATIVE"
+    },
+    {
+      "id": "read-decision",
+      "label": "读「一起通过」",
+      "locationId": "training-ground",
+      "stateIds": ["lunch"],
+      "eventId": "team-accepted",
+      "action": "open-event",
+      "radiusMeters": 2,
+      "classification": "CREATIVE"
+    },
+    {
+      "id": "inspect-lookout",
+      "label": "站上回望台",
+      "locationId": "lookout",
+      "stateIds": ["bells","lunch"],
+      "eventId": null,
+      "action": "inspect-place",
+      "radiusMeters": 3,
+      "classification": "CREATIVE"
+    }
+  ],
+  "generation": {
+    "algorithm": "sha256-grid-v1",
+    "seed": "leaf-study-01",
+    "rules": [
+      {"id":"north-trees","assetId":"village-kit","kitKey":"tree","count":9,"minXZ":[-37,-28],"maxXZ":[35,-21],"classification":"CREATIVE"},
+      {"id":"west-trees","assetId":"village-kit","kitKey":"tree","count":4,"minXZ":[-38,7],"maxXZ":[-32,22],"classification":"CREATIVE"}
+    ],
+    "expectedSha256": "47ce1890e906918d29474f6832d85c3d8c0179643cff60ba0dea13df4cb9077b"
+  },
+  "review": {"stage":"draft","previousSha256":null,"rightsReviewRef":null,"contentReviewRef":null},
+  "readerSnapshot": {"path":"reader-passages.json","sha256":"89ef76e3bdd5a2d008feaaf3d42745ad51d48df3d5699692df2a1e9a606927ab"}
+}
