@@ -1,5 +1,6 @@
 export async function fetchSourceText(url: string) {
   const host = new URL(url).hostname
+  const maxBytes = host === 'animin.jp' ? 3_000_000 : 2_000_000
   for (let attempt = 1; ; attempt++) {
     try {
       const response = await fetch(url, {
@@ -12,7 +13,7 @@ export async function fetchSourceText(url: string) {
       let size = 0
       for await (const bytes of response.body) {
         size += bytes.length
-        if (size > 2_000_000) throw Error('来源文档超出大小限制')
+        if (size > maxBytes) throw Error('来源文档超出大小限制')
         chunks.push(bytes)
       }
       return Buffer.concat(chunks).toString('utf8')

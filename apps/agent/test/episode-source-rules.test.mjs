@@ -254,3 +254,11 @@ test('a guide search result must print the registered work, number and catalog s
   assert.equal((await discoverRegisteredCandidates(sample,{number:4,title:'帰還'},get)).guide,next)
   assert.equal((await discoverRegisteredCandidates(sample,{number:4,title:'別の題'},get)).guide,undefined)
 })
+
+test('日文书名号不改变分集标题，集号及标题文本仍须匹配', () => {
+  const rule = {kind:'html_episode_article', heading:'h1', body:'main p'}
+  const page = '<main><h1>第9話『三強』 水守雪音</h1><p>'+guideBody(9)+'</p></main>'
+  assert.ok(extractEpisodeSource(page,rule,{number:9,title:'三強 水守雪音'}))
+  assert.throws(()=>extractEpisodeSource(page,rule,{number:8,title:'三強 水守雪音'}))
+  assert.throws(()=>extractEpisodeSource(page,rule,{number:9,title:'三強 水守涼音'}))
+})
