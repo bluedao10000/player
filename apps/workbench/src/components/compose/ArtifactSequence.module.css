@@ -1,0 +1,53 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 640px;
+}
+
+.thinking {
+  max-width: 560px;
+}
+
+.artifact {
+  /* 进场动画由全局类 folio-anim-fade-up 提供（450ms 由内联 style 覆盖） */
+}
+
+.approval {
+  max-width: 560px;
+}
+
+.approvalResult {
+  max-width: 560px;
+}
+
+.followUps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.followUp {
+  padding: 6px 12px;
+  border-radius: var(--folio-radius-pill);
+  font-size: 13px;
+  color: var(--folio-ink-2);
+  background: var(--folio-surface);
+  box-shadow: var(--folio-shadow-btn);
+  opacity: 0;
+  transition:
+    background var(--folio-dur-1) var(--folio-ease-out-strong),
+    color var(--folio-dur-1) var(--folio-ease-out-strong);
+}
+
+.followUp:hover {
+  background: var(--folio-hover);
+  color: var(--folio-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .followUp {
+    animation: none;
+    opacity: 1;
+  }
+}

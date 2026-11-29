@@ -1,0 +1,99 @@
+/* ---------------------------------------------------------------------------
+ * Folio 共享 keyframes —— 全库统一从这里取，组件不自定义同名动画。
+ * ------------------------------------------------------------------------- */
+
+/* Shimmer 文字扫光：配合
+ * background: linear-gradient(90deg, var(--folio-ink-3) 35%, var(--folio-ink) 50%, var(--folio-ink-3) 65%);
+ * background-size: 200% 100%; bg-clip: text; 使用。35/50/65 停靠点让亮带窄而锐利。 */
+@keyframes folio-shimmer-text {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+/* 标准进场上浮 */
+@keyframes folio-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes folio-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 菜单 / chip / tooltip 弹出 */
+@keyframes folio-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes folio-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* caret 落定后的闪烁（流式进行时为实心，不用此动画） */
+@keyframes folio-caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* 像素格 loader 点亮（平台期 18%→42%） */
+@keyframes folio-pixel-on {
+  0%,
+  18% {
+    opacity: 0.16;
+  }
+  42%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* 均衡器跳动（语音/处理中指示） */
+@keyframes folio-eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* 记录行更新脉冲 */
+@keyframes folio-records-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}

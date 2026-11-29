@@ -476,39 +476,26 @@ run_started → thinking_step* → tool_call* → token* → artifact* → follo
 
 | 模式 | 开关 | 行为 |
 | --- | --- | --- |
-| mock（默认） | `VITE_API_MODE=mock` 或不设 | 数据走 fixtures，前端可完全独立开发/演示/跑测试 |
-| real | `VITE_API_MODE=real` | 数据走 `VITE_API_BASE`（默认 `/api/v1`） |
+| real（默认） | 无需设置 | 请求同源 `/api/v1`，由代理转发给 Gin |
+| mock | `VITE_API_MODE=mock` | 使用 fixtures，支持离线演示和浏览器测试 |
 
-前端的端点封装位于 `src/features/workbench/data/api.ts`，SSE 客户端位于 `src/features/workbench/agent/stream.ts`。
+前端位于独立的 `@anime/workbench` workspace，包含 [API 客户端](../apps/workbench/src/features/workbench/data/api.ts)和 [SSE 客户端](../apps/workbench/src/features/workbench/agent/stream.ts)。
 
-### 10.2 本地联调（开发）
+### 10.2 本地联调
+
+在仓库根目录 `.env` 设置 `KNOWLEDGE_ADMIN_OPERATOR` 和至少 32 字节的 `KNOWLEDGE_ADMIN_TOKEN`。修改后重建本地 API 容器，再启动前端。
 
 ```bash
-# 根 Compose 的 Gin API 默认监听 127.0.0.1:4321
-VITE_API_MODE=real VITE_PROXY_TARGET=http://127.0.0.1:4321 pnpm dev
+npm run dev:workbench
 ```
 
-Vite dev server 把 `/api` 代理到 `VITE_PROXY_TARGET`（见 `vite.config.ts`）。代理进程读取后端本地 `KNOWLEDGE_ADMIN_TOKEN`，向上游请求添加 Bearer 头，并透传 SSE。浏览器仍使用同源 `/api/v1`。本地契约为 [HTTP Markdown](http://127.0.0.1:4321/docs/api-contract.md)。
+打开 [数据工作台](http://127.0.0.1:5199/)。[Vite 代理](../apps/workbench/vite.config.ts)在本机监听，读取根目录凭据，在转发给 Gin 时添加 Bearer 头。Gin 默认地址为 `http://127.0.0.1:4321`，端口沿用 `KNOWLEDGE_API_PORT`，也可通过 `WORKBENCH_API_TARGET` 指定完整地址。令牌保留在服务端。
 
-### 10.3 生产部署（NGINX）
+离线演示运行 `VITE_API_MODE=mock npm run dev:workbench`。安装 Chromium 后，通过 `npm test -w @anime/workbench` 验证五页的交互路径。
 
-```
-pnpm build            # 产物 dist/
-# dist/ → /var/www/folio；NGINX 配置见 deploy/nginx.workbench.conf
-```
+### 10.3 生产部署
 
-要点：
-- 静态托管 `dist/`，`location / { try_files $uri $uri/ /index.html; }`（前端为 hash 路由，无 history API 依赖）；
-- `location /api/ { proxy_pass http://127.0.0.1:8080; }` 反代后端；
-- **SSE 必须**：`proxy_buffering off; proxy_read_timeout 300s;`（配置中已含）；
-- 前端与 API 同源，生产同样无 CORS。
-
-### 10.4 联调节奏建议
-
-1. 后端先实现 §2–§6 只读接口 + 错误模型，前端 `VITE_API_MODE=real` 逐页验证；
-2. 实现 `resolveDecision`（含 409/410），验证审批状态机；
-3. 实现 `POST /agent/runs` SSE（先支持 `token`/`done` 最小序列，再补 thinking/tool/artifact）；
-4. 接入 WorkbenchContext 的 real 编排（前端任务，替换 `scripts.ts` 调度）。
+`npm run build:workbench` 生成 `apps/workbench/dist/`。用独立站点托管该目录，工作台以 hash 路由处理页面切换。入口需对页面和 `/api/v1` 都执行运营身份校验，授权后由同源代理添加服务端 Bearer 头。代理应限制到工作台端点，并对 Agent SSE 关闭缓冲、保留长读取超时（如 Nginx 的 `proxy_buffering off` 和 `proxy_read_timeout 300s`）。公开的阅读网关继续封闭工作台路径。
 
 ---
 

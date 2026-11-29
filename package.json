@@ -3,6 +3,7 @@
   "private": true,
   "workspaces": [
     "apps/web",
+    "apps/workbench",
     "apps/agent",
     "packages/*"
   ],
@@ -12,12 +13,14 @@
   "scripts": {
     "dev": "dotenv -e .env -- concurrently --kill-others --names web,api,agent \"npm run dev:web\" \"npm run dev:api\" \"npm run dev:agent\"",
     "dev:web": "npm run dev -w @anime/web",
+    "dev:workbench": "npm run dev -w @anime/workbench",
     "dev:api": "dotenv -e .env -- go -C apps/api run ./cmd/api",
     "dev:agent": "npm run dev -w @anime/agent",
     "build:web": "npm run build -w @anime/web",
+    "build:workbench": "npm run build -w @anime/workbench",
     "check:copy": "node docs/copy-check.mjs",
     "check:imports": "node docs/check-imports.mjs",
-    "check": "npm run check:copy && npm run check:imports && npm run build:web && npm run check --workspaces --if-present && go -C database vet ./... && go -C apps/api vet ./... && go -C apps/api test ./... && go -C apps/sync vet ./... && go -C apps/sync test ./...",
+    "check": "npm run check:copy && npm run check:imports && npm run build:web && npm run build:workbench && npm run check --workspaces --if-present && go -C database vet ./... && go -C apps/api vet ./... && go -C apps/api test ./... && go -C apps/sync vet ./... && go -C apps/sync test ./...",
     "knowledge:sync": "dotenv -e .env -- go -C apps/sync run ./cmd/sync -once"
   },
   "devDependencies": {

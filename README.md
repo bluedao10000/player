@@ -21,3 +21,5 @@ npm run dev:web
 ```
 
 打开 [H5 首页](http://127.0.0.1:4310/)或 [知识库](http://127.0.0.1:4310/knowledge)。模型配置、端口、空库启动及恢复步骤见[运维手册](docs/运维手册.md)。
+
+数据工作台从 `apps/workbench` 独立启动。配置根目录 `.env` 的运营凭据后，运行 `npm run dev:workbench`，打开 [数据工作台](http://127.0.0.1:5199/)。离线演示、构建和联调步骤见[工作台接口契约](docs/api-contract.md#10-联调与部署)。

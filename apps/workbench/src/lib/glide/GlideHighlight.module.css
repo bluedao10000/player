@@ -1,0 +1,16 @@
+.root {
+  position: relative;
+}
+
+.highlight {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-radius: var(--folio-radius-control);
+  background: var(--folio-hover);
+  pointer-events: none;
+  transition:
+    top var(--folio-dur-2) var(--folio-ease-out-strong),
+    height var(--folio-dur-2) var(--folio-ease-out-strong),
+    opacity 150ms var(--folio-ease-out-strong);
+}
