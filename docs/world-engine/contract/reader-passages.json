@@ -1,0 +1,43 @@
+{
+  "workId": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+  "worldSlug": "naruto-tv-2002",
+  "worldRevision": 1,
+  "passages": [
+    {
+      "episode": 4,
+      "chapterSlug": "survival-test",
+      "blockKey": "episode-3",
+      "anchor": "passage-two-bells",
+      "quote": "抢夺他身上的两枚铃铛中的一枚",
+      "paragraphSha256": "dc9b22b614301dcf6d8516391a116c9cb429c9caafd57c868ba9f5af4c3c8355",
+      "href": "/work/naruto-tv-2002/chapter/survival-test#passage-two-bells"
+    },
+    {
+      "episode": 5,
+      "chapterSlug": "kakashis-decision",
+      "blockKey": "episode-2",
+      "anchor": null,
+      "quote": "鸣人被绑在木桩上",
+      "paragraphSha256": "d85d6547ae9abc69a06b083fd6aec86fb36858b2c5899a8f4f66de305efbea29",
+      "href": "/work/naruto-tv-2002/chapter/kakashis-decision"
+    },
+    {
+      "episode": 5,
+      "chapterSlug": "kakashis-decision",
+      "blockKey": "episode-3",
+      "anchor": "passage-shared-lunch",
+      "quote": "佐助和小樱还是决定把自己的便当分给鸣人",
+      "paragraphSha256": "f4accc232988499129492abc6e584e9a0ca10e21e007d189da12649138d786ed",
+      "href": "/work/naruto-tv-2002/chapter/kakashis-decision#passage-shared-lunch"
+    },
+    {
+      "episode": 5,
+      "chapterSlug": "kakashis-decision",
+      "blockKey": "episode-4",
+      "anchor": null,
+      "quote": "决定让第七班通过考核并成为自己的学生",
+      "paragraphSha256": "dcaa8bdb9b21403d9515c7b05e315723731675dc8c0bf9b5ad737512f8c32f16",
+      "href": "/work/naruto-tv-2002/chapter/kakashis-decision"
+    }
+  ]
+}

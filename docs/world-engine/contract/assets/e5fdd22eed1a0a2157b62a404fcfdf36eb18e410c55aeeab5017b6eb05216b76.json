@@ -1,0 +1,594 @@
+{
+  "format": "folio-primitives/1",
+  "units": "cm",
+  "classification": "CREATIVE",
+  "materials": {
+    "stone": {
+      "color": "#9D9E8F"
+    },
+    "clay": {
+      "color": "#C88C64"
+    },
+    "roof": {
+      "color": "#626F76"
+    },
+    "plaster": {
+      "color": "#E8D9B4"
+    },
+    "wood": {
+      "color": "#85694D"
+    },
+    "water": {
+      "color": "#7DABA7"
+    },
+    "grass": {
+      "color": "#A1AD77"
+    },
+    "cloth": {
+      "color": "#526E79"
+    },
+    "leaves": {
+      "color": "#758A68"
+    }
+  },
+  "models": {
+    "village": {
+      "label": "村落集合标",
+      "lod0": [
+        {
+          "shape": "cylinder",
+          "center": [
+            0,
+            18,
+            0
+          ],
+          "size": [
+            540,
+            36,
+            540
+          ],
+          "material": "stone"
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            135,
+            0
+          ],
+          "size": [
+            250,
+            235,
+            180
+          ],
+          "material": "clay"
+        },
+        {
+          "shape": "cone",
+          "center": [
+            0,
+            306,
+            0
+          ],
+          "size": [
+            365,
+            110,
+            320
+          ],
+          "material": "roof"
+        }
+      ],
+      "lod1": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            135,
+            0
+          ],
+          "size": [
+            250,
+            235,
+            180
+          ],
+          "material": "clay"
+        },
+        {
+          "shape": "cone",
+          "center": [
+            0,
+            306,
+            0
+          ],
+          "size": [
+            365,
+            110,
+            320
+          ],
+          "material": "roof"
+        }
+      ]
+    },
+    "academy": {
+      "label": "屋檐与教室",
+      "lod0": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            145,
+            0
+          ],
+          "size": [
+            570,
+            290,
+            320
+          ],
+          "material": "plaster"
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            310,
+            0
+          ],
+          "size": [
+            650,
+            42,
+            395
+          ],
+          "material": "roof"
+        },
+        {
+          "shape": "box",
+          "center": [
+            -125,
+            118,
+            163
+          ],
+          "size": [
+            80,
+            170,
+            12
+          ],
+          "material": "wood"
+        },
+        {
+          "shape": "box",
+          "center": [
+            65,
+            170,
+            163
+          ],
+          "size": [
+            125,
+            69,
+            12
+          ],
+          "material": "water"
+        }
+      ],
+      "lod1": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            145,
+            0
+          ],
+          "size": [
+            570,
+            290,
+            320
+          ],
+          "material": "plaster"
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            310,
+            0
+          ],
+          "size": [
+            650,
+            42,
+            395
+          ],
+          "material": "roof"
+        }
+      ]
+    },
+    "lane": {
+      "label": "路牌",
+      "lod0": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            100,
+            0
+          ],
+          "size": [
+            21,
+            200,
+            21
+          ],
+          "material": "wood"
+        },
+        {
+          "shape": "box",
+          "center": [
+            22,
+            180,
+            0
+          ],
+          "size": [
+            125,
+            38,
+            18
+          ],
+          "material": "plaster"
+        }
+      ],
+      "lod1": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            100,
+            0
+          ],
+          "size": [
+            21,
+            200,
+            21
+          ],
+          "material": "wood"
+        },
+        {
+          "shape": "box",
+          "center": [
+            22,
+            180,
+            0
+          ],
+          "size": [
+            125,
+            38,
+            18
+          ],
+          "material": "plaster"
+        }
+      ]
+    },
+    "field": {
+      "label": "开阔草坪",
+      "lod0": [
+        {
+          "shape": "cylinder",
+          "center": [
+            0,
+            8,
+            0
+          ],
+          "size": [
+            620,
+            16,
+            500
+          ],
+          "material": "grass"
+        },
+        {
+          "shape": "cylinder",
+          "center": [
+            -160,
+            70,
+            -60
+          ],
+          "size": [
+            40,
+            140,
+            40
+          ],
+          "material": "wood"
+        },
+        {
+          "shape": "cylinder",
+          "center": [
+            150,
+            65,
+            -60
+          ],
+          "size": [
+            40,
+            130,
+            40
+          ],
+          "material": "wood"
+        }
+      ],
+      "lod1": [
+        {
+          "shape": "cylinder",
+          "center": [
+            0,
+            8,
+            0
+          ],
+          "size": [
+            620,
+            16,
+            500
+          ],
+          "material": "grass"
+        }
+      ]
+    },
+    "post": {
+      "label": "木桩与饭盒符号",
+      "lod0": [
+        {
+          "shape": "cylinder",
+          "center": [
+            0,
+            108,
+            0
+          ],
+          "size": [
+            68,
+            216,
+            68
+          ],
+          "material": "wood"
+        },
+        {
+          "shape": "box",
+          "center": [
+            64,
+            20,
+            10
+          ],
+          "size": [
+            57,
+            40,
+            36
+          ],
+          "material": "clay"
+        },
+        {
+          "shape": "box",
+          "center": [
+            64,
+            44,
+            10
+          ],
+          "size": [
+            63,
+            9,
+            42
+          ],
+          "material": "plaster"
+        }
+      ],
+      "lod1": [
+        {
+          "shape": "cylinder",
+          "center": [
+            0,
+            108,
+            0
+          ],
+          "size": [
+            68,
+            216,
+            68
+          ],
+          "material": "wood"
+        }
+      ]
+    },
+    "lookout": {
+      "label": "阅读台",
+      "lod0": [
+        {
+          "shape": "cylinder",
+          "center": [
+            0,
+            25,
+            0
+          ],
+          "size": [
+            325,
+            50,
+            325
+          ],
+          "material": "stone"
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            98,
+            0
+          ],
+          "size": [
+            38,
+            145,
+            38
+          ],
+          "material": "wood"
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            172,
+            0
+          ],
+          "size": [
+            110,
+            12,
+            72
+          ],
+          "material": "plaster"
+        }
+      ],
+      "lod1": [
+        {
+          "shape": "cylinder",
+          "center": [
+            0,
+            25,
+            0
+          ],
+          "size": [
+            325,
+            50,
+            325
+          ],
+          "material": "stone"
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            98,
+            0
+          ],
+          "size": [
+            38,
+            145,
+            38
+          ],
+          "material": "wood"
+        }
+      ]
+    },
+    "figure": {
+      "label": "无角色造型的人物棋子",
+      "lod0": [
+        {
+          "shape": "cylinder",
+          "center": [
+            0,
+            58,
+            0
+          ],
+          "size": [
+            55,
+            116,
+            55
+          ],
+          "material": "cloth"
+        },
+        {
+          "shape": "sphere",
+          "center": [
+            0,
+            145,
+            0
+          ],
+          "size": [
+            52,
+            55,
+            52
+          ],
+          "material": "clay"
+        }
+      ],
+      "lod1": [
+        {
+          "shape": "cylinder",
+          "center": [
+            0,
+            58,
+            0
+          ],
+          "size": [
+            55,
+            116,
+            55
+          ],
+          "material": "cloth"
+        },
+        {
+          "shape": "sphere",
+          "center": [
+            0,
+            145,
+            0
+          ],
+          "size": [
+            52,
+            55,
+            52
+          ],
+          "material": "clay"
+        }
+      ]
+    },
+    "tree": {
+      "label": "共用树冠",
+      "lod0": [
+        {
+          "shape": "cylinder",
+          "center": [
+            0,
+            110,
+            0
+          ],
+          "size": [
+            42,
+            220,
+            42
+          ],
+          "material": "wood"
+        },
+        {
+          "shape": "sphere",
+          "center": [
+            0,
+            265,
+            0
+          ],
+          "size": [
+            240,
+            220,
+            240
+          ],
+          "material": "leaves"
+        }
+      ],
+      "lod1": [
+        {
+          "shape": "sphere",
+          "center": [
+            0,
+            265,
+            0
+          ],
+          "size": [
+            240,
+            220,
+            240
+          ],
+          "material": "leaves"
+        }
+      ]
+    }
+  },
+  "animations": {
+    "idle": {
+      "channel": "translationY",
+      "periodMs": 2600,
+      "amplitudeCm": 3
+    },
+    "still": {
+      "channel": "translationY",
+      "periodMs": 1000,
+      "amplitudeCm": 0
+    }
+  }
+}
