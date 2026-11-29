@@ -17,6 +17,23 @@ chapter = {
 }
 
 
+# Four works exercise both featured and strip layouts plus the chapter/scene sections.
+pre_sized = "/i/1d9f12ff9797c51e70f40931b000303efc1bbd8fe1ef01101b6c7403f5869829?format=webp&w=320"
+discovery = [
+    {**world, "characters": [], "chapters": [chapter], "scene": None},
+    {**world, "slug": "fixture-lead", "title": "测试精选", "edition_label": "2026", "origin": "external",
+     "href": "/work/fixture-lead", "chapters": [{**chapter, "image": pre_sized}], "scene": None,
+     "characters": [{"name": "测试角色", "role": "主角", "href": "/work/fixture-lead/character/test",
+                     "portrait": world["hero_asset_key"]}]},
+    {**world, "slug": "fixture-classic", "title": "测试经典", "edition_label": "2019", "origin": "external",
+     "href": "/work/fixture-classic", "characters": [], "chapters": [],
+     "scene": {"title": "测试片段", "place": "港口", "href": "/work/fixture-classic/scene/test",
+               "image": world["hero_asset_key"]}},
+    {**world, "slug": "fixture-tile", "title": "测试卡片", "edition_label": "2025", "origin": "external",
+     "href": "/work/fixture-tile", "characters": [], "chapters": [chapter], "scene": None},
+]
+
+
 class Service(BaseHTTPRequestHandler):
     def reply(self, code, data, headers=None):
         self.send_response(code)
@@ -30,7 +47,7 @@ class Service(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?", 1)[0]
         if path == "/api/v1/knowledge/discovery":
-            data = {"items": [{**world, "characters": [], "chapters": [chapter], "scene": None}]}
+            data = {"items": discovery}
         elif path == "/api/v1/knowledge/worlds/tidepost/chapters/night-courier":
             data = {
                 "work": world, "chapter": chapter,
