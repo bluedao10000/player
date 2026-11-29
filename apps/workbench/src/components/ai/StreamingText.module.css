@@ -1,0 +1,84 @@
+.root {
+  max-width: 640px;
+}
+
+.text {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--folio-ink);
+  text-wrap: pretty;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 13px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  border-radius: var(--folio-radius-pill);
+  background: var(--folio-ink);
+}
+
+.caretBlink {
+  /* 全局类 folio-anim-caret-blink 提供动画（见 base.css） */
+}
+
+.citation {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 2px;
+  padding: 0 6px;
+  height: 19px;
+  vertical-align: -4px;
+  border-radius: var(--folio-radius-chip);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--folio-accent-ink);
+  background: var(--folio-accent-tint);
+  box-shadow: var(--folio-shadow-hairline);
+  cursor: pointer;
+  transition: background var(--folio-dur-1) var(--folio-ease-out-strong);
+}
+
+.citation:hover {
+  background: var(--folio-hover-2);
+}
+
+.followUps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.followUp {
+  padding: 6px 12px;
+  border-radius: var(--folio-radius-pill);
+  font-size: 13px;
+  color: var(--folio-ink-2);
+  background: var(--folio-surface);
+  box-shadow: var(--folio-shadow-btn);
+  opacity: 0;
+  transition:
+    background var(--folio-dur-1) var(--folio-ease-out-strong),
+    color var(--folio-dur-1) var(--folio-ease-out-strong);
+}
+
+.followUp:hover {
+  background: var(--folio-hover);
+  color: var(--folio-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* 豁免策略：只关 caret 闪烁与 chip 弹出，文字照常呈现 */
+  .caretBlink {
+    animation: none;
+    opacity: 1;
+  }
+
+  .citation,
+  .followUp {
+    animation: none;
+    opacity: 1;
+  }
+}

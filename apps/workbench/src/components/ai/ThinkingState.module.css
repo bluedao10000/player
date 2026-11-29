@@ -1,0 +1,138 @@
+.root {
+  max-width: 560px;
+  border-radius: var(--folio-radius-card);
+  background: var(--folio-surface);
+  box-shadow: var(--folio-shadow-card);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.headerIcon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--folio-radius-chip);
+  color: var(--folio-ink-2);
+  background: var(--folio-inset);
+  flex: none;
+}
+
+.root[data-state="settled"] .headerIcon {
+  color: var(--folio-green-ink);
+  background: var(--folio-green-tint);
+}
+
+.headerTitle {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--folio-ink);
+}
+
+.root[data-state="settled"] .headerTitle {
+  color: var(--folio-ink-2);
+}
+
+.chevron {
+  color: var(--folio-ink-3);
+  transition: transform var(--folio-dur-2) var(--folio-ease-out-strong);
+}
+
+.chevron[data-expanded] {
+  transform: rotate(180deg);
+}
+
+/* 展开/折叠：grid-template-rows 0fr↔1fr —— 零 JS 测量、零内容跳动 */
+.collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--folio-dur-3) var(--folio-ease-out-strong),
+    opacity var(--folio-dur-3) var(--folio-ease-out-strong);
+}
+
+.collapse[data-expanded] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.collapseInner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.body {
+  position: relative;
+  padding: 2px 12px 12px;
+}
+
+/* 左侧竖线：实测高度 + height 过渡；left 对齐 stepDot 圆心
+ *（body padding-left 12 + steps padding-left 26 - dot margin-left 23 + dot 半径 3.5 ≈ 18.5） */
+.line {
+  position: absolute;
+  left: 18px;
+  top: 4px;
+  width: 1px;
+  background: var(--folio-line-strong);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 0 0 26px;
+  list-style: none;
+}
+
+/* 步骤 stagger 进场：全局类 folio-anim-fade-up + 内联 animationDelay */
+.step {
+  display: flex;
+  gap: 10px;
+}
+
+.stepDot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 6px;
+  margin-left: -23px;
+  border-radius: var(--folio-radius-pill);
+  background: var(--folio-line-strong);
+  box-shadow: 0 0 0 3px var(--folio-surface);
+}
+
+.stepDot[data-latest] {
+  background: var(--folio-accent);
+}
+
+.stepContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.stepLabel {
+  font-size: 13px;
+  color: var(--folio-ink-2);
+}
+
+.stepDetail {
+  font-size: 12px;
+  color: var(--folio-ink-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}

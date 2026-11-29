@@ -10,6 +10,7 @@
 | 改界面文字、按钮、提示或状态词 | [界面文案规范](docs/界面文案规范.md) | [H5 读者端](apps/web/src/features/reader)、[原创角色与故事](apps/web/src/features/post)、[SwiftUI 页面](apps/ios/Folio) |
 | 接数据源、改匹配或数据质量 | [知识库与治理](docs/knowledge-base.md) | [来源适配](apps/api/internal/service/knowledge/upstream.go)、[归并事务](apps/api/internal/repository/queries/knowledge/queries.queries) |
 | 登记作品分集制作计划 | [分集配置](docs/知识库构建流程.md)、[构建流程](docs/知识库构建流程.md) | [选题清单](apps/sync/episode-plan.example.json) |
+| 改数据工作台前端 | [工作台接口契约](docs/api-contract.md) | [工作台入口](apps/workbench/src/main.tsx)、[Gin 工作台路由](apps/api/internal/handler/workbench/api.go) |
 | 改取证、自动验图或发布 | [知识库构建流程](docs/知识库构建流程.md) | [数据服务](apps/sync/cmd/sync/main.go)、[Agent 入口](apps/agent/src/server.ts) |
 | 改模型接入、查 token、扣费或对账 | [模型用量与计费](docs/模型用量与计费.md) | [调用回执](apps/api/internal/service/modelusage)、[会员与供应商对账](apps/api/internal/service/billing)、[账务集成测试](apps/api/internal/handler/knowledge/billing_test.go) |
 | 启动、定位故障、备份或规划双云 | [运维手册](docs/运维手册.md)、[网络与部署](docs/部署架构.md) | 本地根 Compose；部署用 [Compose](deploy/docker-compose.yml) 与[配置模板](deploy/.env-example) |

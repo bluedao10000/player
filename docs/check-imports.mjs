@@ -6,7 +6,7 @@ import ts from 'typescript'
 
 const pathOf = file => relative(process.cwd(), file).split(sep).join('/')
 const owner = file => pathOf(file).split('/').slice(0, 2).join('/')
-const roots = ['apps/web/src', 'apps/agent/src', 'packages/shared']
+const roots = ['apps/web/src', 'apps/workbench/src', 'apps/agent/src', 'packages/shared']
 const graph = new Map(roots.flatMap(root =>
   ts.sys.readDirectory(resolve(root), ['.ts', '.tsx'], ['**/node_modules/**'])
     .filter(file => !file.endsWith('.d.ts')).map(file => [file, new Set()]),

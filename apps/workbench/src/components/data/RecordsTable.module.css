@@ -1,0 +1,228 @@
+.root {
+  border-radius: var(--folio-radius-card);
+  background: var(--folio-surface);
+  box-shadow: var(--folio-shadow-card);
+  overflow: hidden;
+}
+
+.scroller {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table th {
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--folio-ink-3);
+  background: var(--folio-inset);
+  border-bottom: 1px solid var(--folio-line);
+  white-space: nowrap;
+}
+
+.table th[data-align="right"],
+.table td[data-align="right"] {
+  text-align: right;
+}
+
+.sortBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  transition: color var(--folio-dur-1) var(--folio-ease-out-strong);
+}
+
+.sortBtn:hover {
+  color: var(--folio-ink);
+}
+
+.sortIcon {
+  display: inline-flex;
+  opacity: 0.7;
+}
+
+.table td {
+  padding: 10px 12px;
+  color: var(--folio-ink-2);
+  border-bottom: 1px solid var(--folio-line-soft);
+  white-space: nowrap;
+}
+
+.table tbody tr {
+  transition: background var(--folio-dur-1) var(--folio-ease-out-strong);
+}
+
+.table tbody tr[data-clickable] {
+  cursor: pointer;
+}
+
+.table tbody tr:hover {
+  background: var(--folio-hover);
+}
+
+.table tbody tr[data-selected] {
+  background: var(--folio-accent-tint);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.checkCell {
+  width: 32px;
+  padding-right: 0 !important;
+}
+
+.checkCell input {
+  accent-color: var(--folio-accent);
+}
+
+.mono {
+  font-family: var(--folio-font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  padding: 32px 12px !important;
+  text-align: center;
+  color: var(--folio-ink-3);
+}
+
+/* 批量操作条 */
+.batchBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--folio-line);
+  background: var(--folio-accent-tint);
+}
+
+.batchCount {
+  font-size: 12px;
+  color: var(--folio-accent-ink);
+}
+
+.batchActions {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+}
+
+.batchClear {
+  font-size: 12px;
+  color: var(--folio-ink-2);
+}
+
+.batchClear:hover {
+  color: var(--folio-ink);
+}
+
+/* 加载骨架 */
+.skeleton {
+  display: block;
+  height: 12px;
+  border-radius: var(--folio-radius-chip);
+  background: var(--folio-inset);
+}
+
+/* Tag：--folio-tag-base + color-mix 派生 */
+.tag {
+  --folio-tag-base: var(--folio-ink-3);
+  --folio-tag-ink: var(--folio-ink-2);
+
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--folio-radius-chip);
+  font-size: 11px;
+  font-weight: 500;
+
+  /* 文字用 a11y 文本级色变体（≥4.5:1），底色/描边仍用基色混色 */
+  color: var(--folio-tag-ink);
+  background: color-mix(in srgb, var(--folio-tag-base) 12%, var(--folio-surface));
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--folio-tag-base) 22%, transparent);
+}
+
+.tag[data-color="accent"] {
+  --folio-tag-base: var(--folio-accent);
+  --folio-tag-ink: var(--folio-accent-ink);
+}
+
+.tag[data-color="green"] {
+  --folio-tag-base: var(--folio-green);
+  --folio-tag-ink: var(--folio-green-ink);
+}
+
+.tag[data-color="orange"] {
+  --folio-tag-base: var(--folio-orange);
+  --folio-tag-ink: var(--folio-orange-ink);
+}
+
+.tag[data-color="red"] {
+  --folio-tag-base: var(--folio-red);
+  --folio-tag-ink: var(--folio-red-ink);
+}
+
+.tag[data-color="info"] {
+  --folio-tag-base: var(--folio-info);
+  --folio-tag-ink: var(--folio-info-ink);
+}
+
+.dark .tag {
+  background: color-mix(in srgb, var(--folio-tag-base) 26%, var(--folio-surface));
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--folio-tag-base) 38%, transparent);
+}
+
+/* StatusPill */
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--folio-ink-2);
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--folio-radius-pill);
+  background: var(--folio-ink-3);
+}
+
+.statusPill[data-status="ok"] .statusDot {
+  background: var(--folio-green);
+}
+
+.statusPill[data-status="warn"] .statusDot {
+  background: var(--folio-orange);
+}
+
+.statusPill[data-status="error"] .statusDot {
+  background: var(--folio-red);
+}
+
+.statusPill[data-status="info"] .statusDot {
+  background: var(--folio-info);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

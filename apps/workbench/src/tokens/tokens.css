@@ -1,0 +1,194 @@
+/* ---------------------------------------------------------------------------
+ * Folio Design Tokens
+ * 结构对齐 Beautiful UI 的工程纪律，数值按 Folio 品牌微调。
+ * 全部 OKLCH 实色（solid and crisp, not alpha）——边框不用黑色透明度。
+ * Dark 主题通过 <html class="dark"> 切换。
+ * ------------------------------------------------------------------------- */
+
+:root {
+  /* ---- 表面五级（冷调、微偏蓝的近白） ---- */
+  --folio-page: oklch(0.984 0.002 280);
+  --folio-canvas: oklch(0.962 0.002 250);
+  --folio-surface: oklch(1 0 0);
+  --folio-inset: oklch(0.978 0.002 250);
+  --folio-hover: oklch(0.969 0.002 250);
+  --folio-hover-2: oklch(0.934 0.003 250);
+
+  /* ---- 墨色三级 ---- */
+  --folio-ink: oklch(0.24 0.007 260);
+  --folio-ink-2: oklch(0.5 0.011 265);
+  /* a11y：在最浅底（--folio-hover #f1f2f4）上也要 ≥4.5:1（WCAG AA 小字） */
+  --folio-ink-3: oklch(0.52 0.012 265);
+
+  /* ---- 边框三级 + 网格线 + 字段底 ---- */
+  --folio-line: oklch(0.945 0.003 265);
+  --folio-line-strong: oklch(0.91 0.005 260);
+  --folio-line-soft: oklch(0.965 0.002 265);
+  --folio-grid-line: color-mix(in srgb, var(--folio-line) 78%, transparent);
+  --folio-field: oklch(0.962 0.001 285);
+
+  /* ---- 页面斜纹（45°，7px 透明 + 1px 纹） ---- */
+  --folio-stripe: oklch(0.4 0 0 / 0.07);
+  --folio-stripe-bg: oklch(0.97 0 0);
+
+  /* ---- 语义色（色 + tint 配对；Folio accent 色度收敛至 0.19） ---- */
+  --folio-accent: oklch(0.62 0.19 253);
+  --folio-accent-ink: oklch(0.465 0.155 254);
+  /* 高饱和彩色底上的文字（热力格、实心徽章），a11y ≥4.5:1 */
+  --folio-on-strong: oklch(0.985 0.003 250);
+  /* 热力格深档底色：配 --folio-on-strong 白字达标 */
+  --folio-heat-hi: oklch(0.48 0.15 253);
+  --folio-heat-warn-hi: oklch(0.475 0.155 22);
+  --folio-accent-tint: oklch(0.959 0.018 252);
+
+  --folio-green: oklch(0.6 0.15 152);
+  --folio-green-tint: oklch(0.957 0.016 158);
+  /* a11y 文本级语义色：在白色/tint 底上 ≥4.5:1（图形仍用上面的基色） */
+  --folio-green-ink: oklch(0.46 0.115 152);
+
+  --folio-orange: oklch(0.685 0.175 50);
+  --folio-orange-tint: oklch(0.963 0.02 66);
+  --folio-orange-ink: oklch(0.47 0.125 50);
+
+  --folio-red: oklch(0.615 0.185 22);
+  --folio-red-tint: oklch(0.955 0.016 18);
+  --folio-red-ink: oklch(0.475 0.155 22);
+
+  --folio-info: oklch(0.66 0.13 220);
+  --folio-info-tint: oklch(0.955 0.015 222);
+  --folio-info-ink: oklch(0.46 0.105 220);
+
+  /* ---- Tooltip（中性深色系，两主题通用对比度） ---- */
+  --folio-tooltip-bg: oklch(0.27 0.008 265);
+  --folio-tooltip-fg: oklch(0.975 0.002 250);
+  --folio-tooltip-muted: oklch(0.73 0.008 260);
+  --folio-tooltip-border: oklch(0.355 0.007 265);
+
+  /* ---- 阴影：实色 hairline 环 + 分层柔和投影 ---- */
+  --folio-shadow-xs:
+    0 1px 2px oklch(0 0 0 / 0.04), 0 1px 1px oklch(0 0 0 / 0.03);
+  --folio-shadow-sm:
+    0 1px 2px oklch(0 0 0 / 0.05), 0 2px 8px -2px oklch(0 0 0 / 0.05);
+  --folio-shadow-md:
+    0 2px 4px oklch(0 0 0 / 0.05), 0 8px 24px -8px oklch(0 0 0 / 0.08);
+  --folio-shadow-lg:
+    0 4px 8px oklch(0 0 0 / 0.06), 0 16px 48px -12px oklch(0 0 0 / 0.12);
+
+  --folio-shadow-hairline: 0 0 0 1px var(--folio-line);
+  --folio-shadow-btn: 0 0 0 1px var(--folio-line-strong), var(--folio-shadow-xs);
+  --folio-shadow-card: 0 0 0 1px var(--folio-line), var(--folio-shadow-sm);
+  --folio-shadow-raised: 0 0 0 1px var(--folio-line), var(--folio-shadow-md);
+  --folio-shadow-overlay: 0 0 0 1px var(--folio-line), var(--folio-shadow-lg);
+  --folio-shadow-inset-field: inset 0 1px 2px oklch(0 0 0 / 0.1);
+  --folio-shadow-none: 0 0 0 0 transparent;
+
+  /* ---- 圆角：chips 6, controls 8, cards 10, windows 14, pills 999 ---- */
+  --folio-radius-chip: 6px;
+  --folio-radius-control: 8px;
+  --folio-radius-card: 10px;
+  --folio-radius-window: 14px;
+  --folio-radius-pill: 999px;
+
+  /* ---- 时长尺 ---- */
+  --folio-dur-1: 120ms; /* hover、微反馈 */
+  --folio-dur-2: 200ms; /* 菜单、高亮滑行 */
+  --folio-dur-3: 320ms; /* 进出场 */
+  --folio-dur-4: 450ms; /* artifact 揭示 */
+
+  /* ---- 缓动三件套（built-ins are too weak） ---- */
+  --folio-ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --folio-ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --folio-ease-link: cubic-bezier(0.16, 1, 0.3, 1);
+  --folio-ease-slide: cubic-bezier(0.22, 1, 0.36, 1); /* 轨道滑动（ApprovalCard） */
+
+  /* ---- z-index ---- */
+  --folio-z-sticky: 10;
+  --folio-z-overlay: 100;
+  --folio-z-popover: 200;
+  --folio-z-dialog: 300;
+  --folio-z-toast: 400;
+  --folio-z-tooltip: 500;
+
+  /* ---- 字体 ---- */
+  --folio-font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --folio-font-mono:
+    "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  color-scheme: light;
+}
+
+/* ============================ Dark ============================ */
+
+.dark {
+  --folio-page: oklch(0.21 0.005 265);
+  --folio-canvas: oklch(0.233 0.005 265);
+  --folio-surface: oklch(0.262 0.007 270);
+  --folio-inset: oklch(0.245 0.005 265);
+  --folio-hover: oklch(0.29 0.006 270);
+  --folio-hover-2: oklch(0.32 0.008 272);
+
+  --folio-ink: oklch(0.963 0.002 250);
+  --folio-ink-2: oklch(0.73 0.008 260);
+  /* a11y：在 --folio-canvas 上 ≥4.5:1 */
+  --folio-ink-3: oklch(0.7 0.01 265);
+
+  --folio-line: oklch(0.31 0.006 260);
+  --folio-line-strong: oklch(0.36 0.007 265);
+  --folio-line-soft: oklch(0.28 0.006 260);
+  --folio-field: oklch(0.235 0.004 265);
+
+  --folio-stripe: oklch(1 0 0 / 0.03);
+  --folio-stripe-bg: oklch(0.22 0.004 265);
+
+  --folio-accent: oklch(0.685 0.165 252);
+  --folio-accent-ink: oklch(0.79 0.11 248);
+  --folio-on-strong: oklch(0.975 0.004 250);
+  --folio-heat-hi: oklch(0.45 0.13 253);
+  --folio-heat-warn-hi: oklch(0.5 0.15 21);
+  --folio-accent-tint: oklch(0.62 0.19 253 / 0.16);
+
+  --folio-green: oklch(0.71 0.15 154);
+  --folio-green-tint: oklch(0.6 0.15 152 / 0.14);
+  /* a11y 文本级语义色（dark）：在深底/tint 上 ≥4.5:1 */
+  --folio-green-ink: oklch(0.76 0.13 154);
+
+  --folio-orange: oklch(0.75 0.15 55);
+  --folio-orange-tint: oklch(0.685 0.175 50 / 0.14);
+  --folio-orange-ink: oklch(0.78 0.125 55);
+
+  --folio-red: oklch(0.67 0.175 21);
+  --folio-red-tint: oklch(0.615 0.185 22 / 0.14);
+  --folio-red-ink: oklch(0.74 0.15 21);
+
+  --folio-info: oklch(0.74 0.11 222);
+  --folio-info-tint: oklch(0.66 0.13 220 / 0.14);
+  --folio-info-ink: oklch(0.78 0.095 222);
+
+  /* Dark 阴影：elevation 环换成低透明度白色（0.10→0.15 按浮起递增），
+     让描边溶解进阴影形成连续边缘。 */
+  --folio-shadow-xs: 0 1px 2px oklch(0 0 0 / 0.3);
+  --folio-shadow-sm:
+    0 1px 2px oklch(0 0 0 / 0.3), 0 2px 8px -2px oklch(0 0 0 / 0.25);
+  --folio-shadow-md:
+    0 2px 4px oklch(0 0 0 / 0.3), 0 8px 24px -8px oklch(0 0 0 / 0.35);
+  --folio-shadow-lg:
+    0 4px 8px oklch(0 0 0 / 0.35), 0 16px 48px -12px oklch(0 0 0 / 0.45);
+
+  --folio-shadow-hairline: 0 0 0 1px var(--folio-line);
+  --folio-shadow-btn: 0 0 0 1px oklch(1 0 0 / 0.1), var(--folio-shadow-xs);
+  --folio-shadow-card: 0 0 0 1px oklch(1 0 0 / 0.1), var(--folio-shadow-sm);
+  --folio-shadow-raised: 0 0 0 1px oklch(1 0 0 / 0.12), var(--folio-shadow-md);
+  --folio-shadow-overlay: 0 0 0 1px oklch(1 0 0 / 0.15), var(--folio-shadow-lg);
+  --folio-shadow-inset-field: inset 0 1px 2px oklch(0 0 0 / 0.35);
+
+  color-scheme: dark;
+}
+
+/* 主题切换冻结帧：flip 是一次干净的重绘，而不是几百个 token 各自渐变。 */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+  animation: none !important;
+}
