@@ -9,14 +9,16 @@ import {
   type ExplorationSessionList,
   type ExplorationTurn,
 } from '@anime/shared/exploration'
-import type { ChapterCard, CharacterCard, SceneCard, WorldCard } from '@anime/shared/knowledge'
+import type { ChapterCard, CharacterCard, SceneCard, WorldCard, WorldOverview } from '@anime/shared/knowledge'
 import { refresh, request, useAccount } from '../reader/account'
+import { WorkChat } from './work-chat'
 import './exploration.css'
 
 const noTurns: ExplorationTurn[] = []
 
 type Context = {
   work: WorldCard
+  overview?: WorldOverview
   chapter?: ChapterCard
   scene?: SceneCard
   person?: CharacterCard
@@ -61,7 +63,7 @@ export function Exploration(props: Context) {
 }
 
 function ExplorationPanel({
-  work, chapter, scene, person, chapters, scenes, readerId, requestedSession, accountPending, accountError,
+  work, overview, chapter, scene, person, chapters, scenes, readerId, requestedSession, accountPending, accountError,
 }: Context & {
   readerId?: string
   requestedSession?: string
@@ -187,17 +189,21 @@ function ExplorationPanel({
     }
   }
 
-  function ask(event: FormEvent) {
-    event.preventDefault()
-    if (!session || running || attempt || mutation.current || !draft.trim()) return
+  function submit(text: string, target?: ExplorationPosition) {
+    if (!session || running || attempt || mutation.current || !text.trim()) return
     const position: ExplorationPosition = {
-      chapter: chapterSlug || session.chapter,
-      scene: chapterSlug ? sceneSlug : session.scene,
+      chapter: target?.chapter || chapterSlug || session.chapter,
+      scene: target?.scene || (target && target.chapter !== session.chapter ? '' : chapterSlug ? sceneSlug : session.scene),
     }
-    const question = { ...position, id: crypto.randomUUID(), question: person ? `关于${person.name}：${draft.trim()}` : draft.trim() }
+    const question = { ...position, id: crypto.randomUUID(), question: person ? `关于${person.name}：${text.trim()}` : text.trim() }
     setAttempt(question)
     heading.current?.scrollIntoView({ block: 'start' })
     void mutate('', question)
+  }
+
+  function ask(event: FormEvent) {
+    event.preventDefault()
+    submit(draft)
   }
 
   function retry(turn: ExplorationTurn) {
@@ -267,6 +273,39 @@ function ExplorationPanel({
   }
 
   const restoredHref = !chapter && (currentScene?.href ?? currentChapter?.href)
+  const sessionMenu = readerId && (
+    <details className="exploration-sessions" open={overview ? true : undefined} onToggle={(event) => {
+      if (event.currentTarget.open) void listSessions()
+    }}>
+      <summary>探索会话</summary>
+      <div>
+        <button type="button" disabled={busy || Boolean(attempt)} onClick={() => void createSession()}>
+          {createAttempt.current ? '重试新建' : '新建探索'}
+        </button>
+        {sessions?.map((item) => (
+          <button key={item.id} type="button" aria-pressed={item.id === session?.sessionId}
+            disabled={busy || Boolean(attempt) || item.id === session?.sessionId} onClick={() => select(item.id)}>
+            {item.title}
+          </button>
+        ))}
+      </div>
+      {listError && <div role="status">{listError} <button type="button" onClick={() => void listSessions()}>刷新会话</button></div>}
+    </details>
+  )
+  if (overview) {
+    const login = '/login?returnTo=' + encodeURIComponent(explorationSessionUrl(work.href + '?explore=1', selected))
+    return <WorkChat world={overview} turns={turns} sessionMenu={sessionMenu}
+      contextLabel={[currentChapter?.title, currentScene?.title].filter(Boolean).join(' · ')}
+      positionHref={restoredHref ? contentHref(restoredHref) : undefined}
+      linkTo={contentHref} loginHref={login}
+      signedIn={Boolean(readerId)} loading={accountPending || Boolean(readerId && !session)}
+      draft={draft} setDraft={setDraft} send={submit} running={Boolean(running)} busy={busy}
+      pending={attempt} error={error || connectionIssue || (accountError ? '读者账户连接失败' : '')}
+      retrySend={() => attempt && void mutate('', attempt)}
+      edit={() => { setAttempt(undefined); setError('') }}
+      reconnect={() => accountError ? void refresh() : setLoad(n => n + 1)}
+      stop={() => running && void mutate('/interrupt', { id: running.id })} retry={retry} />
+  }
   return (
     <section className="exploration" aria-labelledby="exploration">
       <header>
@@ -280,25 +319,7 @@ function ExplorationPanel({
           <a href={contentHref(restoredHref) ?? restoredHref}>回到探索位置</a>
         ) : null}
       </header>
-      {readerId && (
-        <details className="exploration-sessions" onToggle={(event) => {
-          if (event.currentTarget.open) void listSessions()
-        }}>
-          <summary>探索会话</summary>
-          <div>
-            <button type="button" disabled={busy || Boolean(attempt)} onClick={() => void createSession()}>
-              {createAttempt.current ? '重试新建' : '新建探索'}
-            </button>
-            {sessions?.map((item) => (
-              <button key={item.id} type="button" aria-pressed={item.id === session?.sessionId}
-                disabled={busy || Boolean(attempt) || item.id === session?.sessionId} onClick={() => select(item.id)}>
-                {item.title}
-              </button>
-            ))}
-          </div>
-          {listError && <div role="status">{listError} <button type="button" onClick={() => void listSessions()}>刷新会话</button></div>}
-        </details>
-      )}
+      {sessionMenu}
       {readerId && (
         <div className="exploration-turns" role="log" aria-label="探索记录">
           {[...turns].reverse().map((turn) => (

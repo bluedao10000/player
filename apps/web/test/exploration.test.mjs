@@ -15,17 +15,21 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
   t.after(() => vite.close())
   const { WorkPage, ScenePage } = await vite.ssrLoadModule('/src/features/worlds/pages.tsx')
   const work = { slug: 'example-tv', title: '作品名称', edition_label: '电视动画版', href: '/work/example-tv' }
-  const chapter = { slug: 'first-episode', title: '第一集' }
+  const chapter = { slug: 'first-episode', title: '第一集', href: work.href + '/chapter/first-episode' }
   const scene = { slug: 'scene-one', title: '第一幕', place: '广场', text: '场景正文', href: work.href + '/scene/scene-one' }
-  for (const html of [
-    renderToStaticMarkup(createElement(WorkPage, { work, characters: [], storylines: [], scenes: [] })),
-    renderToStaticMarkup(createElement(ScenePage, { work, chapter, scene, scene_cast: [],
-      return_to: { href: work.href + '/chapter/first-episode#scene-one' }, attribution: [] })),
-  ]) {
-    assert.equal((html.match(/class="exploration-dock"/g) ?? []).length, 1)
-    assert.match(html, /探索作品名称/)
-    assert.match(html, /电视动画版/)
-  }
+  const overview = { work, characters: [], storylines: [{ chapters: [chapter] }], scenes: [scene] }
+  const story = renderToStaticMarkup(createElement(WorkPage, overview))
+  assert.equal((story.match(/<textarea/g) ?? []).length, 1)
+  assert.match(story, /class="wc-first-question"[^>]*>这一集开头发生了什么？/)
+  assert.match(story, /placeholder="想问哪一段？"/)
+  assert.match(story, /换个话题/)
+  assert.match(story, /电视动画版/)
+  assert.doesNotMatch(story, /class="exploration-dock"|class="world-cover/)
+  const detail = renderToStaticMarkup(createElement(ScenePage, { work, chapter, scene, scene_cast: [],
+    return_to: { href: work.href + '/chapter/first-episode#scene-one' }, attribution: [] }))
+  assert.equal((detail.match(/class="exploration-dock"/g) ?? []).length, 1)
+  assert.match(detail, /探索作品名称/)
+
 })
 
 test('exploration proxy is authenticated and only forwards known work actions', async (t) => {
