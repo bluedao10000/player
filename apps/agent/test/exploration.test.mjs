@@ -107,7 +107,7 @@ test('authenticated concurrent dispatches reuse one Pi run and the completed rec
     body: { turnId: body.turnId, tool, query: '回到学校' },
   }])
   await reopen()
-  assert.deepEqual(await (await post(body)).json(), expected)
+  assert.deepEqual(await (await post({ ...body, workTitle: "作品", edition: "电视动画" })).json(), expected)
   assert.equal(modelCalls.length, 2)
   assert.equal(callbacks.length, 1)
   assert.equal((await post({ ...body, question: '不同问题' })).status, 400)
