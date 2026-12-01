@@ -47,6 +47,8 @@ WITH slot AS (
 ), ranked AS (
   SELECT c.*,row_number() OVER (PARTITION BY action ORDER BY tries,first_episode,world) AS lane_rank
   FROM attempts c WHERE tries<3 OR action='admit'
+    OR (action='source' AND policy->>'recovery_result'='等待已播目录确认集名'
+        AND to_timestamp((policy->>'dispatch_slot')::bigint)<=now()-interval '6 hours')
 ), batch AS (
   SELECT * FROM ranked ORDER BY lane_rank,tries,action,first_episode,world LIMIT 5
 )
