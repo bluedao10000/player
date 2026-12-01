@@ -81,6 +81,7 @@ function ExplorationPanel({
   const [session, setSession] = useState<ExplorationSession>()
   const [attempt, setAttempt] = useState<ExplorationQuestion>()
   const [draft, setDraft] = useState('')
+  const [guestChat, setGuestChat] = useState(0)
   const [error, setError] = useState('')
   const [connectionIssue, setConnectionIssue] = useState('')
   const [busy, setBusy] = useState(false)
@@ -224,6 +225,18 @@ function ExplorationPanel({
     }
   }
 
+  const sessionId = session?.sessionId
+  const firstTurnId = turns[0]?.id
+  const isWorkPage = Boolean(overview)
+  useEffect(() => {
+    if (!isWorkPage || !readerId || !sessionId) return
+    let active = true
+    request(path + '/sessions', undefined, readerId).then((list: ExplorationSessionList) => {
+      if (active) { setSessions(list.sessions); setListError('') }
+    }).catch((err: Error) => { if (active) setListError(err.message) })
+    return () => { active = false }
+  }, [isWorkPage, readerId, sessionId, firstTurnId, path, load])
+
   function select(id: string, data?: ExplorationSession) {
     if (!explorationSessionId(id)) return
     const url = new URL(location.href)
@@ -254,7 +267,7 @@ function ExplorationPanel({
     try {
       const data: ExplorationSession = await request(path + '/sessions', pending, readerId)
       select(data.sessionId, data)
-      await listSessions()
+      if (!overview) await listSessions()
     } catch (err) {
       setListError((err as Error).message)
     } finally {
@@ -294,7 +307,27 @@ function ExplorationPanel({
   )
   if (overview) {
     const login = '/login?returnTo=' + encodeURIComponent(explorationSessionUrl(work.href + '?explore=1', selected))
-    return <WorkChat world={overview} turns={turns} sessionMenu={sessionMenu}
+    const activeId = sessionId ?? selected
+    const activeTitle = turns[0]?.question ?? attempt?.question
+    const entries = (sessions ?? []).slice()
+    if (activeId && !entries.some(item => item.id === activeId)) {
+      entries.unshift({ id: activeId, title: '新的探索', chapter: '', scene: '' })
+    }
+    const navigation = <nav className="wc-chats" aria-label="作品对话">
+      <button type="button" className="wc-new" disabled={accountPending || busy || Boolean(attempt)}
+        onClick={() => {
+          if (readerId) void createSession()
+          else { setDraft(''); setGuestChat(n => n + 1) }
+        }}><span aria-hidden="true">＋</span>新对话</button>
+      {entries.length > 0 && <div className="wc-chat-list">{entries.map(item => {
+        const active = item.id === activeId
+        const title = (active && activeTitle) || item.title
+        return <button type="button" key={item.id} aria-pressed={active} title={title}
+          disabled={busy || Boolean(attempt)} onClick={() => { if (!active) select(item.id) }}>{title}</button>
+      })}</div>}
+      {listError && <div role="status">{listError} <button type="button" onClick={() => setLoad(n => n + 1)}>刷新</button></div>}
+    </nav>
+    return <WorkChat key={guestChat} world={overview} turns={turns} navigation={navigation} sessionId={activeId}
       contextLabel={[currentChapter?.title, currentScene?.title].filter(Boolean).join(' · ')}
       positionHref={restoredHref ? contentHref(restoredHref) : undefined}
       linkTo={contentHref} loginHref={login}
@@ -302,7 +335,7 @@ function ExplorationPanel({
       draft={draft} setDraft={setDraft} send={submit} running={Boolean(running)} busy={busy}
       pending={attempt} error={error || connectionIssue || (accountError ? '读者账户连接失败' : '')}
       retrySend={() => attempt && void mutate('', attempt)}
-      edit={() => { setAttempt(undefined); setError('') }}
+      edit={() => { if (attempt) setDraft(attempt.question); setAttempt(undefined); setError('') }}
       reconnect={() => accountError ? void refresh() : setLoad(n => n + 1)}
       stop={() => running && void mutate('/interrupt', { id: running.id })} retry={retry} />
   }
