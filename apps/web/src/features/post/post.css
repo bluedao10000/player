@@ -77,13 +77,10 @@ svg {
 .shelf-link,
 .button,
 .chip,
-.tag,
 .save,
 .meta,
 .eyebrow,
 .section-head a,
-.world-preview,
-.icon-btn,
 .edition-controls,
 .foot,
 .byline,
@@ -290,18 +287,6 @@ svg {
   font-weight: 400;
   color: #c4bfd0;
 }
-.icon-btn {
-  width: var(--touch);
-  height: var(--touch);
-  justify-content: center;
-  background: transparent;
-  border: 0;
-  border-radius: 50%;
-}
-.icon-btn:hover {
-  color: var(--accent);
-  background: var(--line);
-}
 .section {
   margin-top: var(--s8);
 }
@@ -369,8 +354,7 @@ svg {
     transparent 72%
   );
 }
-.cast:hover img,
-.story-preview:hover img {
+.cast:hover img {
   transform: scale(1.025);
 }
 .cast small {
@@ -397,36 +381,16 @@ svg {
   display: grid;
   gap: var(--s5);
 }
-.story-preview > a {
-  display: flex;
-  align-items: center;
-  gap: var(--s4);
-  height: 100%;
-}
-.story-preview img {
-  width: clamp(94px, 28%, 145px);
-  height: 110px;
-  flex: none;
-  border-radius: var(--r-small);
-  transition: transform var(--slow);
-}
-.story-preview h3,
 .scene-preview h3,
 .next-read h3 {
   font-size: clamp(17px, 2vw, 23px);
   font-weight: 620;
 }
-.story-preview small,
 .scene-preview small,
 .next-read small,
 .continue small {
   font-size: 12px;
   color: var(--link);
-}
-.story-preview p {
-  color: var(--muted);
-  font-size: 13px;
-  margin: var(--s1) 0;
 }
 .meta {
   gap: 6px;
@@ -483,23 +447,10 @@ svg {
   flex-wrap: wrap;
   gap: var(--s3);
 }
-.world-preview {
-  gap: var(--s2);
-  font-size: 14px;
-  min-height: var(--touch);
-  color: var(--cyan);
-  padding: 5px var(--s3);
-  border: 1px solid var(--line);
-  border-radius: var(--r-small);
-}
-.world-intro,
 .page-intro p,
 .empty p {
   color: var(--muted);
   line-height: 1.85;
-}
-.world-intro {
-  margin-bottom: var(--s4);
 }
 .continue,
 .next-read {
@@ -515,14 +466,6 @@ svg {
 .continue > span,
 .next-read > svg {
   margin-left: auto;
-}
-.tag {
-  padding: 3px var(--s3);
-  border: 1px solid #d5cce247;
-  border-radius: var(--pill);
-  font-size: 12px;
-  color: #ece4f9;
-  background: #15131e6b;
 }
 .avatar {
   width: 36px;
@@ -860,10 +803,6 @@ svg {
   }
   .top-nav {
     gap: var(--s10);
-  }
-  .story-preview img {
-    width: 152px;
-    height: 112px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

@@ -158,7 +158,7 @@ export function WorkChat({
           </article>)}
         </div>
       </div>
-      <form className="wc-composer" onSubmit={e => { e.preventDefault(); ask(draft) }}>
+      {(primary || turns.length > 0 || world.storylines.some(line => line.chapters.length)) && <form className="wc-composer" onSubmit={e => { e.preventDefault(); ask(draft) }}>
         {error && <div role="status" className="wc-retry">{error} {pending ? <>
           <button type="button" disabled={busy} onClick={retrySend}>重试发送</button>
           <button type="button" disabled={busy} onClick={edit}>继续编辑</button>
@@ -178,7 +178,7 @@ export function WorkChat({
               <button type="submit" className="wc-send" aria-label="发送问题" disabled={locked || !draft.trim()}><Icon name="arrow" size={19}/></button>}
           </div>
         </div>
-      </form>
+      </form>}
     </section>
     <aside className="wc-side wc-right" aria-label="故事线索">{clues}</aside>
     <dialog ref={dialog} className={`wc-sheet${sheet === '换个话题' ? ' wc-topic-sheet' : ''}`} aria-label={sheet ?? undefined}

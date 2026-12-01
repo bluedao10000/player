@@ -1,6 +1,6 @@
-import type { ChapterCard, WorldOverview } from '@anime/shared/knowledge'
-
+import type { ChapterCard, CharacterCard, SceneCard, WorldOverview } from '@anime/shared/knowledge'
 import type { ExplorationPosition } from '@anime/shared/exploration'
+import { naruto, type StoryTopic } from './work-chat-naruto'
 
 export type StoryGuide = {
   opening: { title: string; text: string; question: string | null; characterSlugs: string[] }
@@ -8,6 +8,20 @@ export type StoryGuide = {
   positions: Map<string, ExplorationPosition>
 }
 
+export type GuideTopic = { question: string } & (
+  | { kind: 'story'; story: StoryTopic }
+  | { kind: 'chapter'; chapter: ChapterCard }
+  | { kind: 'character'; person: CharacterCard }
+  | { kind: 'scene'; scene: SceneCard; chapter: ChapterCard }
+  | { kind: 'info'; title: string; text: string }
+)
+type Group = { title: string; topics: GuideTopic[] }
+
+export function questionKey(text: string) {
+  return text.normalize('NFKC').replace(/[\s，,。！？!?]+/gu, '')
+}
+
+// A chapter can appear in several storylines; conflicting identities aren't usable sources.
 export function readableChapters(world: WorldOverview) {
   const chapters = new Map<string, ChapterCard | null>()
   for (const line of world.storylines) for (const chapter of line.chapters) {
@@ -16,34 +30,98 @@ export function readableChapters(world: WorldOverview) {
     if (prior === undefined) chapters.set(chapter.slug, chapter)
     else if (prior && (prior.episode !== chapter.episode || prior.title !== chapter.title)) chapters.set(chapter.slug, null)
   }
+  // completed_scope describes the illustrated range, not the publication boundary.
   return [...chapters.values()].filter((c): c is ChapterCard => c !== null)
 }
 
-export function getStoryGuide(world: WorldOverview): StoryGuide {
+export function mentionedCharacters(world: WorldOverview, text: string) {
+  return world.characters.filter(p => p.name?.trim() && text.includes(p.name) &&
+    world.characters.filter(other => other.name === p.name).length === 1).map(p => p.slug)
+}
+
+// The composer sends text, not hidden IDs. Keep every displayed question unambiguous,
+// even when several chapters have the same translated title or two people share a name.
+function questionsFor<T>(items: T[], limit: number, label: (item: T) => string, question: (label: string) => string,
+  qualify: (item: T, index: number) => string, topic: (item: T, question: string) => GuideTopic): GuideTopic[] {
+  const names = items.map(item => questionKey(label(item)))
+  const used = new Set<string>()
+  return items.slice(0, limit).map((item, i) => {
+    let name = label(item)
+    if (names.indexOf(names[i]) !== names.lastIndexOf(names[i])) name = `${name}（${qualify(item, i)}）`
+    while (used.has(questionKey(question(name)))) name += `（${i + 1}）`
+    const q = question(name)
+    used.add(questionKey(q))
+    return topic(item, q)
+  })
+}
+
+function editionPlan(world: WorldOverview, chapters: ChapterCard[]) {
   const { work } = world
-  const chapters = readableChapters(world)
-  const first = chapters[0]
   const original = work.origin === 'original', film = work.format === 'film'
-  const chapterQuestions = chapters.slice(0, 5).map(c => original ? `读一段《${c.title}》好吗？` : `《${c.title}》开头发生了什么？`)
-  if (first && !original) chapterQuestions[0] = film ? '电影开头发生了什么？' : '这一集开头发生了什么？'
-  const scenes = world.scenes.filter(s => s.title?.trim()).slice(0, 3)
-  const sceneQuestions = scenes.map(s => `「${s.title}」发生在哪里？`)
-  const positions = new Map<string, ExplorationPosition>()
-  chapterQuestions.forEach((q, i) => positions.set(q, { chapter: chapters[i].slug, scene: '' }))
-  sceneQuestions.forEach((q, i) => positions.set(q, { chapter: scenes[i].chapter_slug, scene: scenes[i].slug }))
-  const groups = [
-    { title: original ? '读原创故事' : film ? '读全片导读' : '跟着分集读', questions: chapterQuestions },
-    { title: '认识角色', questions: world.characters.filter(p => p.name?.trim()).slice(0, 5).map(p => `${p.name}是谁？`) },
-    { title: '故事中的场景', questions: sceneQuestions },
-  ].map(group => ({ ...group, questions: [...new Set(group.questions)] })).filter(group => group.questions.length)
-  const text = first?.intro?.trim() || world.reader_intro?.premise?.trim() || work.intro?.trim() || (first ? `从《${first.title}》开始读。` : '这里还没有收录章节。')
-  const opening = work.slug === 'naruto-tv-2002' && chapters.some(c => c.slug === 'enter-naruto' && (c.episode == null || c.episode === 1)) ? {
-    title: '忍者学校的毕业考试', text: '鸣人结印，使出的分身软绵绵地倒在地上。放学后，同学们戴着新护额去找家人，他一个人坐在秋千上。',
-    question: '第一个真正认可鸣人的人是谁？', characterSlugs: ['iruka', 'naruto'],
-  } : { title: first?.title || work.title, text, question: groups[0]?.questions[0] ?? null,
-    characterSlugs: world.characters.filter(p => p.name && text.includes(p.name)).map(p => p.slug) }
-  if (opening.question && first && !positions.has(opening.question) && work.slug === 'naruto-tv-2002') {
-    positions.set(opening.question, { chapter: 'enter-naruto', scene: '' })
+  const first = chapters[0]
+  const premise = world.reader_intro?.premise?.trim() || work.intro?.trim()
+  const setting = world.reader_intro?.setting?.trim() || world.world_setting?.trim()
+  const text = first?.intro?.trim() || (first ? premise || `从《${first.title}》开始读。` :
+    (premise || setting || world.characters.length ? `先认识《${work.title}》。` : '这里还没有收录章节。'))
+  const chapterTopics = questionsFor(chapters, 5, c => c.title,
+    name => original ? `读一段《${name}》好吗？` : `《${name}》开头发生了什么？`,
+    (c, i) => c.label || `第 ${i + 1} 篇`, (chapter, question) => ({ kind: 'chapter', chapter, question }))
+  if (chapterTopics.length && !original) chapterTopics[0].question = film ? '电影开头发生了什么？' : '这一集开头发生了什么？'
+  const people = world.characters.filter(p => p.slug && p.name?.trim())
+  const characterTopics = questionsFor(people, 5, p => p.name, name => `${name}是谁？`,
+    (p, i) => p.role || `角色 ${i + 1}`, (person, question) => ({ kind: 'character', person, question }))
+  const scenes = world.scenes.filter(s => s.slug && s.title?.trim() && s.place?.trim() && chapters.some(c => c.slug === s.chapter_slug))
+  const sceneTopics = questionsFor(scenes, 3, s => s.title, name => `「${name}」发生在哪里？`,
+    (s, i) => chapters.find(c => c.slug === s.chapter_slug)?.title || `场景 ${i + 1}`,
+    (scene, question) => ({ kind: 'scene', scene, chapter: chapters.find(c => c.slug === scene.chapter_slug)!, question }))
+  const groups: Group[] = [
+    { title: original ? '读原创故事' : film ? '读全片导读' : '跟着分集读', topics: chapterTopics },
+    { title: '认识角色', topics: characterTopics }, { title: '故事中的场景', topics: sceneTopics },
+  ]
+  const info: GuideTopic[] = []
+  if (setting && setting !== text) info.push({ kind: 'info', title: '故事背景', text: setting, question: `《${work.title}》的故事背景是什么？` })
+  if (premise && premise !== text && premise !== setting) info.push({ kind: 'info', title: '作品简介', text: premise, question: `《${work.title}》讲的是什么故事？` })
+  if (info.length) groups.push({ title: '认识这部作品', topics: info })
+  return {
+    opening: { title: first?.title || work.title, text, characterSlugs: mentionedCharacters(world, text),
+      question: groups.flatMap(g => g.topics)[0]?.question ?? null },
+    groups: groups.filter(g => g.topics.length),
   }
-  return { opening, groups, positions }
+}
+
+export function storyPlan(world: WorldOverview) {
+  const chapters = readableChapters(world)
+  if (world.work.slug !== 'naruto-tv-2002' || world.work.format === 'film' || world.work.origin === 'original') return editionPlan(world, chapters)
+  const available = (story: StoryTopic) => story.chapters.every(ref => chapters.some(c => c.slug === ref.slug &&
+    (c.episode == null || c.episode === ref.episode)) && (!world.completed_scope ||
+    (world.completed_scope.first <= ref.episode && ref.episode <= world.completed_scope.last)))
+  const groups: Group[] = naruto.groups.map(g => ({ title: g.title, topics: g.topics.filter(available)
+    .map(story => ({ kind: 'story' as const, story, question: story.question })) })).filter(g => g.topics.length)
+  if (!groups.length) return { opening: { title: world.work.title, text: world.work.intro?.trim() || '这里还没有收录这段剧情。',
+    question: null, characterSlugs: [] }, groups }
+  const { title, text, topic } = naruto.opening
+  const first = groups[0].topics[0]
+  const source = first.kind === 'story' ? chapters.find(c => c.slug === first.story.chapters[0].slug) : undefined
+  const opening = available(topic) ? { title, text, question: topic.question,
+    characterSlugs: topic.characters.filter(slug => world.characters.some(p => p.slug === slug)) } : {
+    title: source?.title || world.work.title, text: source?.intro || world.work.intro || `从《${source?.title || world.work.title}》开始读。`,
+    question: first.question, characterSlugs: [],
+  }
+  return { opening, groups }
+}
+
+export function getStoryGuide(world: WorldOverview): StoryGuide {
+  const { opening, groups } = storyPlan(world)
+  const positions = new Map<string, ExplorationPosition>()
+  for (const { topics } of groups) {
+    for (const topic of topics) {
+      if (topic.kind === 'chapter' || topic.kind === 'scene') {
+        positions.set(topic.question, { chapter: topic.chapter.slug, scene: topic.kind === 'scene' ? topic.scene.slug : '' })
+      } else if (topic.kind === 'story') {
+        const target = topic.story.chapters.at(-1)
+        if (target) positions.set(topic.question, { chapter: target.slug, scene: '' })
+      }
+    }
+  }
+  return { opening, groups: groups.map(g => ({ title: g.title, questions: g.topics.map(t => t.question) })), positions }
 }

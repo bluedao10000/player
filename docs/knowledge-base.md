@@ -21,6 +21,13 @@
 
 [同步与失败恢复](../apps/api/internal/service/knowledge/sync.go) · [匹配与归并 SQL](../apps/api/internal/repository/queries/knowledge/queries.queries) · [投影](../apps/api/internal/repository/queries/knowledge/queries.queries) · [迁移](../database/migrations/init.sql)
 
+## 作品页导读的存储边界
+
+作品页是已发布内容的另一种读法，不以首页推荐位或一张「已开通问答作品」表决定能否打开。`work_worlds` 的发布指针由 `world_releases` 约束；`published_worlds` 选择当前可读版本。H5 通过 [作品查询](../apps/api/internal/repository/queries/catalog/worlds.queries) 取得 `WorldOverview`，使用其中的章节顺序、角色、场景和原始 `href`。`completed_scope` 为空不等于没有可读章节，例如原创短篇没有分集验收范围。纯目录条目没有已发布的世界时不生成作品页。
+
+- **开场与回答**：普通作品从当前版本的简介、第一篇收录章节和已发布详情组织导读。正文只在读者提问后读取，不为首屏预取整部作品。电影不把全片导读当第 1 集；原创沿用自己的篇名和正文入口。火影的十条编辑选题按当前版本的章节和集号筛选。读者实际提问时，Gin 固定阅读范围，Pi 调用知识工具，Gin 将问题、回合状态、回答和引用保存在读者的私有会话中。[作品探索协议](作品探索.md)
+- **何时才需要写库**：当编辑需要独立编排开场、首问、答案或次序时，保存的是编辑增量。以作品 UUID 和发布版本为边界，记录题目、排序、编辑文字及章节／角色／场景引用；同一发布版本内解析引用，发布或撤回前重新校验。已有 `edition_reader_intros` 存放读者简介，不把问题塞进 `premise`；若扩展现有作品级编辑任务，还需有经审核向读者库投递的路径。会话与取证记录使用独立业务表。
+
 ## 管理、回放与读取
 
 - 查询作品走 `GET /api/v1/knowledge/works?q=名称` 和 `/works/{UUID}`；`/sources` 列出已登记数据源；同步与质检记录保存在 PostgreSQL。定时质量扫描与分集的五维验收使用不同的记录与指标。[目录 API](../apps/api/internal/handler/knowledge/api.go) · [质量调度](../apps/api/internal/service/knowledge/quality_schedule.go)

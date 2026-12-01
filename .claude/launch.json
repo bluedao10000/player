@@ -5,5 +5,10 @@
     "runtimeExecutable": "npm",
     "runtimeArgs": ["--prefix", "docs/world-engine/prototype", "run", "dev"],
     "port": 5197
+  }, {
+    "name": "Folio 作品工作区",
+    "runtimeExecutable": "/usr/bin/env",
+    "runtimeArgs": ["KNOWLEDGE_API_URL=https://www.folio.example", "WEB_PORT=4310", "npm", "run", "dev:web"],
+    "port": 4310
   }]
 }

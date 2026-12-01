@@ -16,7 +16,7 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
   const { WorkPage, ScenePage } = await vite.ssrLoadModule('/src/features/worlds/pages.tsx')
   const work = { slug: 'example-tv', title: '作品名称', edition_label: '电视动画版', href: '/work/example-tv' }
   const chapter = { slug: 'first-episode', title: '第一集', href: work.href + '/chapter/first-episode' }
-  const scene = { slug: 'scene-one', title: '第一幕', place: '广场', text: '场景正文', href: work.href + '/scene/scene-one' }
+  const scene = { slug: 'scene-one', title: '第一幕', chapter_slug: chapter.slug, place: '广场', text: '场景正文', href: work.href + '/scene/scene-one' }
   const overview = { work, characters: [], storylines: [{ chapters: [chapter] }], scenes: [scene] }
   const story = renderToStaticMarkup(createElement(WorkPage, overview))
   assert.equal((story.match(/<textarea/g) ?? []).length, 1)
