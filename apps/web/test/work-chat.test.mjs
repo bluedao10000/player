@@ -337,13 +337,20 @@ test('ambiguous names or chapter titles do not silently select someone else', as
   }
 })
 
-test('empty worlds have neither suggestions nor composer; a lone public fact is usable once', async () => {
+test('incomplete world fixtures have no composer; published empty worlds can ask without invented topics', async () => {
   const empty = { ...bebop.overview, work: { ...bebop.overview.work, intro: '' }, storylines: [], characters: [], scenes: [] }
   const guide = getStoryGuide(empty)
   assert.equal(guide.opening.question, null)
   assert.deepEqual(guide.groups, [])
   assert.deepEqual((await ask('随便的问题', empty)).followUps, [])
   assert.doesNotMatch(renderToStaticMarkup(createElement(WorkPage, empty)), /<textarea\b|更多问题/)
+  const published = { ...empty, work: { ...empty.work, work_id: 'c2cd141e-43ac-4130-804d-afcfb7f07d15' } }
+  const markup = renderToStaticMarkup(createElement(WorkPage, published))
+  assert.equal((markup.match(/<textarea\b/g) ?? []).length, 1)
+  assert.match(markup, /先查作品知识库，资料不足时会联网查找/)
+  assert.doesNotMatch(markup, /aria-label="快捷提问"|可聊 0 章/)
+  const invalid = { ...published, work: { ...published.work, slug: 'missing/edition' } }
+  assert.doesNotMatch(renderToStaticMarkup(createElement(WorkPage, invalid)), /<textarea\b/)
   const isolated = { ...empty, world_setting: '公开的世界设定。' }, single = getStoryGuide(isolated)
   const answer = await ask(single.opening.question, isolated)
   assert.notEqual(single.opening.text, isolated.world_setting)
@@ -383,5 +390,91 @@ test('answer artwork follows cited paragraph anchors, publication revision and n
   for (const other of [unrelated, { ...turn, revision: 17 }, { ...turn, cards: [] }]) {
     assert.deepEqual(answerMaterials(overview, other).plates, [])
     assert.deepEqual(answerMaterials(overview, other).people, [])
+  }
+})
+
+test('each knowledge-card row links its cited local or web evidence and only renders grounded rows', async () => {
+  const { AnswerContent, CitedWebPages } = await vite.ssrLoadModule('/src/features/worlds/answer-research.tsx')
+  const chapter = bebop.overview.storylines[0].chapters[0]
+  const local = { id: 'chapter', kind: 'evidence', href: chapter.href + '#reading-first', title: '第一段', text: '段落内容' }
+  const web = { id: 'release', kind: 'web', href: 'https://news.example/posts/new', title: '制作公告', source: '动画官网', text: '公开的档期',
+    image: 'https://media.example/poster.jpg', publishedAt: '2026-11-25', retrievedAt: '2026-12-01T10:00:00Z' }
+  const blocked = { ...web, id: 'invalid', href: 'javascript:alert(1)' }
+  const linkTo = href => href.replace('#', '?session=reader#')
+  const items = [
+    { label: '首播', text: '第一集已经播出。', cardIds: [web.id, local.id] },
+    { label: '传闻', text: '没有对应来源的内容', cardIds: ['missing', blocked.id] },
+  ]
+  for (const kind of ['answer', 'character', 'world', 'timeline']) {
+    const turn = { status: 'completed', cards: [web, local, blocked], artifact: { kind, title: '发布记录', items } }
+    const html = renderToStaticMarkup(createElement(AnswerContent, { turn, linkTo }))
+    assert.match(html, new RegExp('class="wc-knowledge-card wc-k-' + kind + '"'))
+    assert.ok(html.includes(linkTo(local.href)) && html.includes(web.href))
+    assert.match(html, /target="_blank" rel="noopener noreferrer"/)
+    assert.doesNotMatch(html, /传闻|没有对应来源|javascript:/i)
+  }
+  const html = renderToStaticMarkup(createElement(CitedWebPages, { turn: { cards: [web, blocked, local] } }))
+  assert.match(html, /动画官网/); assert.match(html, /2026年11月25日/); assert.ok(html.includes(web.image))
+  assert.doesNotMatch(html, /第一段|javascript:/)
+  const privateImage = { ...web, image: 'https://127.0.0.1/photo' }
+  assert.doesNotMatch(renderToStaticMarkup(createElement(CitedWebPages, { turn: { cards: [privateImage] } })), /<img\b/)
+})
+
+test('an answer appears once when its entire text is present in the visible, cited rows', async () => {
+  const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
+  const { AnswerContent } = await vite.ssrLoadModule('/src/features/worlds/answer-research.tsx')
+  const cards = [{ id: 'a', kind: 'web', title: '发布记录', text: '访谈摘要', source: '官方编辑部',
+    href: 'https://news.example/music', publishedAt: '2026-11-25T10:00:00Z' }]
+  const props = { world: bebop.overview, signedIn: true, linkTo: href => href, draft: '', loading: false, busy: false, running: false }
+  const item = { label: '作曲', text: '音乐：菅野洋子', cardIds: ['a'] }
+  const base = { id: 'latest', question: '谁创作了配乐？', chapter: '', scene: '', status: 'completed',
+    answer: item.text, cards, artifact: { kind: 'answer', title: '配乐资料', items: [item] } }
+  const page = renderToStaticMarkup(createElement(WorkChat, { ...props, turns: [base] }))
+  assert.equal(page.split(item.text).length - 1, 1)
+  assert.match(page, /class="wc-answer"/)
+  assert.match(page, /查看本轮资料/)
+  assert.match(page, /官方编辑部/)
+  const reading = turn => renderToStaticMarkup(createElement(AnswerContent, {
+    turn, linkTo: props.linkTo, paragraphClass: 'exploration-answer',
+  }))
+  const rows = [{ ...item, label: '2026-11-25', text: '首映公告' }, { ...item, text: '公布了演出阵容。' }]
+  const timeline = { ...base, answer: '2026-11-25 报道：首映公告\n公布了演出阵容。',
+    artifact: { kind: 'timeline', title: '新闻时间线', items: rows } }
+  assert.doesNotMatch(reading(timeline), /class="exploration-answer"/)
+  assert.match(reading(timeline), /2026-11-25/)
+  const oldQuote = '2026-11-25 报道，新闻标题：首映公告'
+  const older = { ...timeline, answer: '2026-11-25 报道：' + oldQuote,
+    artifact: { ...timeline.artifact, items: [{ ...rows[0], text: oldQuote }] } }
+  assert.doesNotMatch(reading(older), /class="exploration-answer"/)
+  for (const turn of [
+    { ...base, answer: '据导演访谈，' + item.text },
+    { ...base, artifact: undefined },
+    { ...base, cards: [] },
+    { ...timeline, artifact: { ...timeline.artifact, items: [rows[0], { ...rows[1], cardIds: ['missing'] }] } },
+  ]) {
+    assert.ok(reading(turn).includes('<p class="exploration-answer">' + turn.answer + '</p>'))
+  }
+})
+
+test('source panel shows the selected turn’s actual web attempts; only cited pages enter its answer', async () => {
+  const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
+  const cited = { id: 'cited', kind: 'web', title: '官方新闻稿', text: '公告摘要', href: 'https://news.example/a', source: '制作委员会' }
+  const candidate = { ...cited, id: 'candidate', title: '候选资料页', href: 'https://news.example/b' }
+  const turn = { id: 'latest', question: '最近有消息吗？', chapter: '', scene: '', status: 'completed', answer: '作品有新的公告。',
+    cards: [cited], research: [{ tool: 'search_web', query: '作品 官方公告', status: 'completed', cards: [cited, candidate] }] }
+  const props = { world: bebop.overview, signedIn: true, linkTo: href => href, draft: '', loading: false, busy: false, running: false }
+  const older = { ...turn, id: 'earlier', question: '先前的问题', cards: [], research: [{ ...turn.research[0], query: '先前查找的词' }] }
+  const html = renderToStaticMarkup(createElement(WorkChat, { ...props, turns: [older, turn] }))
+  const body = html.match(/<section class="wc-center"[\s\S]+?<\/section><aside class="wc-side wc-right"/)[0]
+  assert.match(body, /官方新闻稿/)
+  assert.doesNotMatch(body, /候选资料页|先前查找的词/)
+  const panel = html.match(/<aside class="wc-side wc-right"[\s\S]+?<\/aside>/)[0]
+  assert.match(panel, /作品 官方公告/); assert.match(panel, /候选资料页/); assert.match(panel, /2 条结果/)
+  assert.doesNotMatch(panel, /先前查找的词/)
+  for (const [status, label] of [['searching','搜索中'], ['failed','搜索失败'], ['interrupted','已停止'], ['completed','未找到结果']]) {
+    const attempt = { ...turn.research[0], cards: [], status }
+    const openTurn = { ...turn, status: status === 'searching' ? 'running' : 'completed', cards: [], research: [attempt] }
+    const state = renderToStaticMarkup(createElement(WorkChat, { ...props, turns: [openTurn] }))
+    assert.ok(state.includes(label))
   }
 })

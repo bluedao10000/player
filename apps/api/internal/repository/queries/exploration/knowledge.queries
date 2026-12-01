@@ -10,8 +10,8 @@ WITH world AS (
  UNION ALL
  SELECT e.slug FROM published_extensions e JOIN world w ON w.version_id=e.v WHERE e.scene_slug=$3
 )
-SELECT w.version_id,c.slug
-FROM world w CROSS JOIN chapters c
+SELECT w.version_id,coalesce(c.slug,'')
+FROM world w LEFT JOIN chapters c ON true
 WHERE ($2='' OR c.slug=$2)
  AND ($3='' OR EXISTS (SELECT FROM scenes s WHERE s.chapter=c.slug))
 ORDER BY c.position,c.slug

@@ -30,6 +30,8 @@ type exploreTurn struct {
 	Scene    string          `json:"scene"`
 	Revision *int            `json:"revision,omitempty"`
 	LastTool *string         `json:"lastTool,omitempty"`
+	Artifact json.RawMessage `json:"artifact,omitempty"`
+	Research json.RawMessage `json:"research,omitempty"`
 }
 
 type exploreSession struct {

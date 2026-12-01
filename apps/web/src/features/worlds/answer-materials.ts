@@ -13,7 +13,7 @@ type Illustration = {
 
 export function answerMaterials(world: WorldOverview, turn: ExplorationTurn) {
   const plates: Illustration[] = []
-  const cards = turn.cards ?? []
+  const cards = turn.cards?.filter(card => card.kind !== 'web') ?? []
   const chapter = readableChapters(world).find(c => c.slug === turn.chapter)
   if (!cards.length || turn.revision === undefined || turn.revision !== world.work.revision)
     return { plates, people: [], scenes: [], chapter: undefined }

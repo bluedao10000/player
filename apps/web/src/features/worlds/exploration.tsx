@@ -11,6 +11,7 @@ import {
 } from '@anime/shared/exploration'
 import type { ChapterCard, CharacterCard, SceneCard, WorldCard, WorldOverview } from '@anime/shared/knowledge'
 import { ReaderRequestError, refresh, request, useAccount } from '../reader/account'
+import { AnswerContent, CitedWebPages, ResearchPanel, searchProgress } from './answer-research'
 import { WorkChat } from './work-chat'
 import './exploration.css'
 
@@ -376,13 +377,17 @@ function ExplorationPanel({
           {[...turns].reverse().map((turn) => (
             <article key={turn.id}>
               <h3>{turn.question}</h3>
-              {turn.answer && <p className="exploration-answer">{turn.answer}</p>}
-              {stateLabel[turn.status] && <p className="exploration-meta">{stateLabel[turn.status]}</p>}
+              <AnswerContent turn={turn} linkTo={contentHref} paragraphClass="exploration-answer"/>
+              <CitedWebPages turn={turn}/>
+              {stateLabel[turn.status] && <p className="exploration-meta">{turn.status === 'running' ? searchProgress(turn) || stateLabel.running : stateLabel[turn.status]}</p>}
+              {!!turn.research?.length && <details className="exploration-research"><summary>查看本轮资料</summary>
+                <ResearchPanel turn={turn} linkTo={contentHref}/>
+              </details>}
               {(turn.status === 'failed' || turn.status === 'interrupted') && !running && !attempt && (
                 <button disabled={busy} type="button" onClick={() => retry(turn)}>再问一次</button>
               )}
-              {turn.cards?.length > 0 && <ul className="exploration-cards">
-                {turn.cards.map((card) => {
+              {turn.cards?.some(card => card.kind !== 'web') && <ul className="exploration-cards">
+                {turn.cards.filter(card => card.kind !== 'web').map((card) => {
                   const href = contentHref(card.href)
                   return (
                     <li key={card.id}>

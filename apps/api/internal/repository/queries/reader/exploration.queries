@@ -71,7 +71,10 @@ SELECT question,chapter,scene FROM exploration_turns WHERE reader_id=$1 AND work
 
 -- name: Turns
 SELECT t.client_id::text,t.question,t.status,t.answer,t.cards,t.chapter,t.scene,w.revision,
- CASE WHEN t.status='running' THEN (SELECT c.tool FROM exploration_calls c WHERE c.run_id=t.run_id ORDER BY c.id DESC LIMIT 1) END
+ CASE WHEN t.status='running' THEN (SELECT c.tool FROM exploration_calls c WHERE c.run_id=t.run_id ORDER BY c.id DESC LIMIT 1) END,
+ t.artifact,(SELECT jsonb_agg(jsonb_build_object('tool',c.tool,'query',c.query,'cards',c.cards,'status',
+   CASE WHEN c.status='searching' AND t.status<>'running' THEN CASE WHEN t.status='interrupted' THEN 'interrupted' ELSE 'failed' END ELSE c.status END)
+   ORDER BY c.id) FROM exploration_calls c WHERE c.run_id=t.run_id AND c.tool='search_web')
 FROM exploration_turns t LEFT JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
 WHERE t.reader_id=$1 AND t.work=$2 AND t.session_id=$3 ORDER BY t.created_at,t.run_id
 
@@ -83,7 +86,7 @@ RETURNING run_id::text,question,chapter,scene,version_id,reading_anchor,attempts
  coalesce((SELECT w.edition FROM published_worlds w WHERE (w.slug,w.version_id)=(t.work,t.version_id)),'')
 
 -- name: History
-SELECT question,answer FROM (SELECT question,answer,created_at,run_id FROM exploration_turns
+SELECT question,answer,CASE WHEN count(artifact) OVER (ORDER BY created_at DESC,run_id DESC)=1 THEN artifact END FROM (SELECT question,answer,artifact,created_at,run_id FROM exploration_turns
 WHERE reader_id=$1 AND work=$2 AND session_id=$3 AND chapter=$4 AND scene=$5 AND version_id=$6 AND reading_anchor=$7 AND status='completed'
 ORDER BY created_at DESC,run_id DESC LIMIT 6) h ORDER BY created_at,run_id
 
@@ -95,10 +98,10 @@ INSERT INTO exploration_calls(run_id,tool,query,cards) SELECT run_id,$2,$3,$4::j
 WHERE run_id=$1 AND status='running'
 
 -- name: Evidence
-SELECT cards FROM exploration_calls WHERE run_id=$1 ORDER BY id
+SELECT cards,tool,status FROM exploration_calls WHERE run_id=$1 ORDER BY id
 
 -- name: Finish
-UPDATE exploration_turns SET status=$3,answer=$4,cards=$5::jsonb,lease_until=NULL
+UPDATE exploration_turns SET status=$3,answer=$4,cards=$5::jsonb,artifact=$6::jsonb,lease_until=NULL
 WHERE run_id=$1 AND status='running' AND attempts=$2
 
 -- name: Reattach
@@ -112,3 +115,27 @@ UPDATE exploration_turns SET status='interrupted',lease_until=NULL WHERE reader_
 SELECT reader_id::text,work,session_id::text FROM exploration_turns
 WHERE status='running' AND (lease_until IS NULL OR lease_until<=now())
 ORDER BY created_at LIMIT 8
+
+-- name: BeginWebSearch
+INSERT INTO exploration_calls(run_id,tool,query,cards,status)
+SELECT t.run_id,'search_web',$2,'[]','searching' FROM exploration_turns t
+JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
+WHERE t.run_id=$1 AND t.status='running' AND EXISTS(
+ SELECT FROM exploration_calls c WHERE c.run_id=t.run_id AND c.tool<>'search_web' AND c.status='completed')
+ON CONFLICT(run_id,query) WHERE tool='search_web' DO UPDATE SET created_at=clock_timestamp()
+WHERE exploration_calls.status='searching' AND exploration_calls.created_at<now()-interval '60 seconds'
+RETURNING id,created_at
+
+-- name: WebSearchScope
+SELECT w.name,w.edition FROM exploration_turns t JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
+WHERE t.run_id=$1 AND t.status='running'
+
+-- name: WebSearchSnapshot
+SELECT c.cards,c.status FROM exploration_calls c JOIN exploration_turns t ON t.run_id=c.run_id
+JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
+WHERE c.run_id=$1 AND c.tool='search_web' AND c.query=$2 AND t.status='running'
+
+-- name: EndWebSearch
+UPDATE exploration_calls c SET status=$3,cards=$4::jsonb FROM exploration_turns t
+JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
+WHERE c.id=$1 AND c.created_at=$2 AND c.status='searching' AND t.run_id=c.run_id AND t.status='running'

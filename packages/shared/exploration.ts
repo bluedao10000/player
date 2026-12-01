@@ -4,6 +4,9 @@ export type ExplorationPosition = {
 }
 
 export type ExplorationCard = {
+  image?: string
+  publishedAt?: string
+  retrievedAt?: string
   position?: number
   id: string
   kind: string
@@ -18,7 +21,22 @@ export type ExplorationQuestion = ExplorationPosition & {
   question: string
 }
 
+export type ExplorationArtifact = {
+  kind: 'answer' | 'character' | 'world' | 'timeline'
+  title: string
+  items: { label: string; text: string; cardIds: string[] }[]
+}
+
+export type ExplorationResearch = {
+  tool: string
+  query: string
+  status: 'searching' | 'completed' | 'failed' | 'interrupted'
+  cards: ExplorationCard[]
+}
+
 export type ExplorationTurn = ExplorationQuestion & {
+  artifact?: ExplorationArtifact
+  research?: ExplorationResearch[]
   revision?: number
   lastTool?: string
   status: 'running' | 'completed' | 'interrupted' | 'failed'

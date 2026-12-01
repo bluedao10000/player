@@ -15,19 +15,23 @@ import (
 var ErrUnknownTool = errors.New("unknown exploration tool")
 
 type Card struct {
-	ID       string `json:"id"`
-	Kind     string `json:"kind"`
-	Title    string `json:"title"`
-	Text     string `json:"text"`
-	Href     string `json:"href"`
-	Source   string `json:"source"`
-	Position int    `json:"position,omitempty"`
+	ID          string `json:"id"`
+	Kind        string `json:"kind"`
+	Title       string `json:"title"`
+	Text        string `json:"text"`
+	Href        string `json:"href"`
+	Source      string `json:"source"`
+	Position    int    `json:"position,omitempty"`
+	Image       string `json:"image,omitempty"`
+	PublishedAt string `json:"publishedAt,omitempty"`
+	RetrievedAt string `json:"retrievedAt,omitempty"`
 }
 
 const cardLimit = 12
 
 // ResolveScope verifies that the chapter and scene belong to the published work.
-// An omitted chapter uses the scene's chapter, or the first published chapter.
+// An omitted chapter uses the scene's chapter or the first published chapter.
+// A published work with no chapters can be explored at work scope (empty chapter).
 func ResolveScope(ctx context.Context, db *pgxpool.Pool, work, chapter, scene string) (string, error) {
 	_, canonicalChapter, err := ResolveVersion(ctx, db, work, chapter, scene)
 	return canonicalChapter, err

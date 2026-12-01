@@ -9,7 +9,10 @@ type LinkTo = (href: string) => string | undefined
 
 export function scopeOf(world: WorldOverview) {
   const scope = world.completed_scope
-  if (!scope) return `可聊 ${readableChapters(world).length} 章`
+  if (!scope) {
+    const chapters = readableChapters(world).length
+    return chapters ? `可聊 ${chapters} 章` : '作品资料'
+  }
   return world.work.format === 'film' ? '全片可聊' : `可聊第 ${scope.first}–${scope.last} 集`
 }
 

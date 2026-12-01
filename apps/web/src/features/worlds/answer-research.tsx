@@ -1,0 +1,169 @@
+import { useState } from 'react'
+import { explorationContentHref, type ExplorationCard, type ExplorationTurn } from '@anime/shared/exploration'
+import { Icon } from '../post/icons'
+import type { IconName } from '../post/icons'
+import './answer-research.css'
+
+type LinkTo = (href: string) => string | undefined
+type WebSearch = NonNullable<ExplorationTurn['research']>[number]
+
+const cardKinds = {
+  answer: { title: '答案卡', icon: 'book' },
+  character: { title: '角色卡', icon: 'user' },
+  world: { title: '世界观卡', icon: 'map' },
+  timeline: { title: '时间线', icon: 'clock' },
+} as const satisfies Record<string, { title: string; icon: IconName }>
+
+export function webUrl(value?: string) {
+  if (!value?.startsWith('https://')) return undefined
+  try {
+    const url = new URL(value)
+    const host = url.hostname.replace(/\.$/, '')
+    if (url.username || url.password || url.port || !host.includes('.') ||
+      /(^|\.)(localhost|localdomain|local|internal|lan|test)$|^[\d.]+$|:/i.test(host)) return undefined
+    return url
+  } catch {
+    return undefined
+  }
+}
+
+export function citationLink(card: ExplorationCard, linkTo: LinkTo) {
+  if (card.kind === 'web') {
+    const url = webUrl(card.href)
+    return url && { href: url.href, target: '_blank', rel: 'noopener noreferrer' }
+  }
+  const href = explorationContentHref(card.href) && linkTo(card.href)
+  return href ? { href } : undefined
+}
+
+function dateLabel(value?: string) {
+  if (!value) return undefined
+  const time = new Date(value)
+  if (!Number.isFinite(time.getTime())) return undefined
+  return time.toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: 'long', day: 'numeric' })
+}
+
+function WebPreview({ card }: { card: ExplorationCard }) {
+  const url = webUrl(card.href)
+  const image = webUrl(card.image)?.href
+  const [failedImage, setFailedImage] = useState('')
+  if (!url) return null
+  const published = dateLabel(card.publishedAt)
+  const retrieved = dateLabel(card.retrievedAt)
+  return <a className="wc-web-source" href={url.href} target="_blank" rel="noopener noreferrer">
+    {image && image !== failedImage && <img src={image} width={104} height={88} alt=""
+      loading="lazy" referrerPolicy="no-referrer" onError={() => setFailedImage(image)}/>}
+    <span className="wc-web-body"><span className="wc-web-publisher">{card.source || url.hostname}</span>
+      <strong>{card.title}</strong>{card.text && <span className="wc-web-excerpt">{card.text}</span>}
+      <span className="wc-web-meta">{url.hostname}
+        {published ? <time dateTime={card.publishedAt}>发布于{published}</time> :
+          retrieved && <time dateTime={card.retrievedAt}>检索于{retrieved}</time>}
+      </span></span>
+    <Icon name="forward" size={14}/>
+  </a>
+}
+
+const localKinds: Record<string, string> = {
+  character: '角色', person: '角色', scene: '场景', relation: '关系', evidence: '片段', chapter: '章节', work: '版本',
+}
+
+export function LocalCitations({ turn, linkTo }: { turn: ExplorationTurn; linkTo: LinkTo }) {
+  const local = turn.cards?.filter(c => c.kind !== 'web') ?? []
+  if (!local.length) return null
+  return <details className="wc-citations"><summary><Icon name="book" size={15}/>对应剧情 · {local.length}<Icon name="right" size={12}/></summary>
+    <ul className="wc-sources">{local.map(card => <li key={card.id}>
+      <a {...citationLink(card, linkTo)}>{localKinds[card.kind] || '相关内容'} · {card.title}</a>
+      {card.text && <span>{card.text}</span>}{card.source && <small>{card.source}</small>}
+    </li>)}</ul>
+  </details>
+}
+
+export function CitedWebPages({ turn }: { turn: ExplorationTurn }) {
+  const sources = turn.cards?.filter(c => c.kind === 'web' && webUrl(c.href))
+  if (!sources?.length) return null
+  return <section className="wc-web-pages" aria-label="回答引用的网页">
+    <h3>引用网页</h3>
+    {sources.map(card => <WebPreview key={card.id} card={card}/>)}
+  </section>
+}
+
+export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: ExplorationTurn; linkTo: LinkTo; paragraphClass?: string }) {
+  const paragraph = turn.answer && <p className={paragraphClass}>{turn.answer}</p>
+  const { artifact } = turn
+  if (turn.status !== 'completed' || !artifact || !Object.hasOwn(cardKinds, artifact.kind)) return paragraph
+  const kind = cardKinds[artifact.kind]
+  const cards = new Map(turn.cards.map((c, index) => [c.id, { card: c, number: index + 1 }]))
+  const items = artifact.items.map(item => {
+    const sources = [...new Set(item.cardIds)].flatMap(id => {
+      const source = cards.get(id)
+      const link = source && citationLink(source.card, linkTo)
+      return source && link ? [{ ...source, link }] : []
+    })
+    return { ...item, sources }
+  }).filter(item => item.sources.length)
+  if (!items.length) return paragraph
+
+  // Pi's extract mode may prefix a quoted news headline with its publication date.
+  // Compare complete, ordered rows after resolving their links, so an unavailable
+  // citation, an extra sentence or an attribution always keeps the original prose.
+  const excerpts = items.map(item => item.text)
+  const datedExcerpts = items.map(item => item.sources.some(({ card }) =>
+    card.kind === 'web' && card.publishedAt?.slice(0, 10) === item.label)
+      ? item.label + ' 报道：' + item.text : item.text)
+  const datedOnce = items.map((item, i) => item.text.startsWith(item.label) ? item.text : datedExcerpts[i])
+  const covered = [excerpts, datedExcerpts, datedOnce].some(rows => rows.join('\n') === turn.answer?.trim())
+  return <>{!covered && paragraph}<section className={'wc-knowledge-card wc-k-' + artifact.kind} aria-label={kind.title}>
+    <header><small><Icon name={kind.icon} size={14}/>{kind.title}</small><h3>{artifact.title}</h3></header>
+    <ol>{items.map((item, i) => <li key={i}>
+      <strong>{item.label}</strong><p>{item.text}</p>
+      <div className="wc-item-citations">{item.sources.map(({ card, number, link }) =>
+        <a key={card.id} {...link} title={card.title} aria-label={'查看出处：' + card.title}>
+          <Icon name={card.kind === 'web' ? 'compass' : 'book'} size={12}/>{number} · {card.kind === 'web' ? webUrl(card.href)?.hostname : card.title}
+        </a>)}</div>
+    </li>)}</ol>
+  </section></>
+}
+
+function searchState(search: WebSearch, turn: ExplorationTurn) {
+  if (search.status === 'searching') return turn.status === 'running' ? '搜索中' : '已结束'
+  if (search.status === 'failed') return '搜索失败'
+  if (search.status === 'interrupted') return '已停止'
+  return search.cards.length ? search.cards.length + ' 条结果' : '未找到结果'
+}
+
+export function searchProgress(turn: ExplorationTurn) {
+  const search = turn.research?.at(-1)
+  if (!search) return turn.lastTool === 'search_web' ? '正在联网查阅资料…' : undefined
+  if (search.status === 'searching') return '正在联网查阅资料…'
+  if (search.status === 'failed') return '联网查阅失败'
+  if (search.status === 'interrupted') return '已停止联网查阅'
+  return search.cards.length ? '已取得网页资料' : '没有找到相关网页'
+}
+
+export function ResearchPanel({ turn, linkTo }: { turn: ExplorationTurn; linkTo: LinkTo }) {
+  const searches = turn.research ?? []
+  const cited = new Set(turn.cards.map(c => c.id))
+  const local = turn.cards.filter(c => c.kind !== 'web' && citationLink(c, linkTo))
+  const card = turn.artifact && cardKinds[turn.artifact.kind]
+  return <section className="wc-research" aria-label="本轮查阅记录">
+    <header><span>本轮查阅</span><h3>{turn.question}</h3></header>
+    <ol className="wc-search-log">
+      {local.length > 0 && <li><Icon name="book" size={15}/><details>
+        <summary>作品知识库 <small>{local.length} 条引用</small></summary>
+        <ul>{local.map(c => <li key={c.id}><a {...citationLink(c, linkTo)}>{c.title}</a></li>)}</ul>
+      </details></li>}
+      {searches.map((search, i) => <li key={i}>
+        <Icon name="compass" size={15}/><div>
+          <div className="wc-search-heading"><strong>联网搜索</strong><small>{searchState(search, turn)}</small></div>
+          {search.query && <p className="wc-search-query">{search.query}</p>}
+          {search.cards.length > 0 && <details className="wc-search-results">
+            <summary>查看搜索结果</summary>
+            <ul>{search.cards.filter(c => c.kind === 'web' && webUrl(c.href)).map(c =>
+              <li key={c.id}>{cited.has(c.id) && <small>已引用</small>}<WebPreview card={c}/></li>)}</ul>
+          </details>}
+        </div>
+      </li>)}
+      {card && turn.status === 'completed' && <li><Icon name="check" size={15}/><strong>已生成{card.title}</strong></li>}
+    </ol>
+  </section>
+}

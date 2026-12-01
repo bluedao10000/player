@@ -25,8 +25,9 @@ import (
 )
 
 type previousAnswer struct {
-	Question string `json:"question"`
-	Answer   string `json:"answer"`
+	Question string          `json:"question"`
+	Answer   string          `json:"answer"`
+	Artifact json.RawMessage `json:"artifact,omitempty"`
 }
 type exploreJob struct {
 	Run       string           `json:"turnId"`
@@ -61,6 +62,10 @@ func (s service) explorationTool(c *gin.Context) {
 	}
 	if len(secret) < 32 || !hmac.Equal([]byte(c.GetHeader("Authorization")), []byte("Bearer "+toolCredential(in.TurnID, secret))) {
 		c.Status(403)
+		return
+	}
+	if in.Tool == "search_web" {
+		s.searchExplorationWeb(c, in.TurnID, in.Query, domain.SearchWeb)
 		return
 	}
 	ctx := c.Request.Context()
@@ -186,7 +191,7 @@ func interruptAgent(run string) {
 func (s service) executeExploration(reader string, job exploreJob) {
 	ctx, cancel := context.WithTimeout(context.Background(), 150*time.Second)
 	defer cancel()
-	answer, cards, retry, err := s.runExploration(ctx, reader, job)
+	reply, retry, err := s.runExploration(ctx, reader, job)
 	writeCtx, done := context.WithTimeout(context.Background(), 5*time.Second)
 	defer done()
 	if retry && job.attempt < 4 {
@@ -198,11 +203,14 @@ func (s service) executeExploration(reader string, job exploreJob) {
 	status := "completed"
 	if err != nil || retry {
 		status = "failed"
-		answer = ""
-		cards = []domain.Card{}
+		reply = explorationReply{Cards: []domain.Card{}}
 	}
-	raw, _ := json.Marshal(cards)
-	tag, writeErr := s.db.Exec(writeCtx, q.Exploration["Finish"], job.Run, job.attempt, status, answer, raw)
+	raw, _ := json.Marshal(reply.Cards)
+	artifact, _ := json.Marshal(reply.Artifact)
+	if reply.Artifact == nil {
+		artifact = nil
+	}
+	tag, writeErr := s.db.Exec(writeCtx, q.Exploration["Finish"], job.Run, job.attempt, status, reply.Answer, raw, artifact)
 	if writeErr != nil {
 		log.Printf("exploration %s could not finalize: %v", job.Run, writeErr)
 		return
@@ -215,14 +223,14 @@ func (s service) executeExploration(reader string, job exploreJob) {
 	}
 }
 
-func (s service) runExploration(ctx context.Context, reader string, job exploreJob) (string, []domain.Card, bool, error) {
+func (s service) runExploration(ctx context.Context, reader string, job exploreJob) (explorationReply, bool, error) {
 	rows, err := s.db.Query(ctx, q.Exploration["History"], reader, job.Work, job.sessionID, job.Chapter, job.Scene, job.version, job.anchor)
 	if err != nil {
-		return "", nil, true, err
+		return explorationReply{}, true, err
 	}
 	job.History, err = pgx.CollectRows(rows, pgx.RowToStructByPos[previousAnswer])
 	if err != nil {
-		return "", nil, true, err
+		return explorationReply{}, true, err
 	}
 	if job.History == nil {
 		job.History = []previousAnswer{}
@@ -230,49 +238,73 @@ func (s service) runExploration(ctx context.Context, reader string, job exploreJ
 	job.ToolToken = toolCredential(job.Run, os.Getenv("FOLIO_EXPLORATION_TOKEN"))
 	resp, err := callExploreAgent(ctx, "", job)
 	if err != nil {
-		return "", nil, true, err
+		return explorationReply{}, true, err
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != 200 {
-		return "", nil, resp.StatusCode == 202 || resp.StatusCode == 502 || resp.StatusCode == 503 || resp.StatusCode == 504, fmt.Errorf("agent HTTP %d", resp.StatusCode)
+		return explorationReply{}, resp.StatusCode == 202 || resp.StatusCode == 502 || resp.StatusCode == 503 || resp.StatusCode == 504, fmt.Errorf("agent HTTP %d", resp.StatusCode)
 	}
 	var out struct {
-		Answer  string
-		CardIDs []string
+		Answer   string
+		CardIDs  []string
+		Artifact *exploreArtifact
 	}
-	body, err := io.ReadAll(io.LimitReader(resp.Body, 65537))
-	if err != nil || len(body) > 65536 || json.Unmarshal(body, &out) != nil || strings.TrimSpace(out.Answer) == "" || utf8.RuneCountInString(out.Answer) > 6000 || len(out.CardIDs) > 16 {
-		return "", nil, false, errors.New("invalid exploration answer")
+	const maxReplyBytes = 192 << 10
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxReplyBytes+1))
+	if err != nil || len(body) > maxReplyBytes || json.Unmarshal(body, &out) != nil || strings.TrimSpace(out.Answer) == "" || utf8.RuneCountInString(out.Answer) > 6000 || len(out.CardIDs) > 16 {
+		return explorationReply{}, false, errors.New("invalid exploration answer")
 	}
 	rows, err = s.db.Query(ctx, q.Exploration["Evidence"], job.Run)
 	if err != nil {
-		return "", nil, true, err
+		return explorationReply{}, true, err
 	}
 	defer rows.Close()
 	byID := map[string]domain.Card{}
+	var searched, searchFailed, hadWebResults bool
 	for rows.Next() {
 		var found []domain.Card
-		if err := rows.Scan(&found); err != nil {
-			return "", nil, false, err
+		var tool, state string
+		if err := rows.Scan(&found, &tool, &state); err != nil {
+			return explorationReply{}, false, err
+		}
+		if tool == "search_web" {
+			searched = searched || state == "completed"
+			hadWebResults = hadWebResults || len(found) > 0
+			searchFailed = searchFailed || state == "failed"
 		}
 		for _, card := range found {
 			byID[card.ID] = card
 		}
 	}
 	if err := rows.Err(); err != nil {
-		return "", nil, true, err
+		return explorationReply{}, true, err
 	}
 	cards := []domain.Card{}
 	for _, id := range out.CardIDs {
 		card, ok := byID[id]
 		if !ok {
-			return "", nil, false, errors.New("unknown card")
+			return explorationReply{}, false, errors.New("unknown card")
 		}
 		cards = append(cards, card)
 		delete(byID, id)
 	}
-	if len(cards) == 0 {
-		out.Answer = "当前阅读范围的资料不足以回答这个问题。可以打开相关场景，再围绕其中的人物或事件提问。"
+	if out.Artifact == nil {
+		out.Artifact = sourceAnswerCard(job.Question, cards)
 	}
-	return out.Answer, cards, false, nil
+	if !out.Artifact.valid(cards) {
+		return explorationReply{}, false, errors.New("invalid exploration artifact or citation")
+	}
+	if len(cards) == 0 {
+		switch {
+		case searchFailed && !searched:
+			out.Answer = "作品库里的资料还不足以回答这个问题，这次联网查询也没能完成。可以稍后再问一次。"
+		case searched && !hadWebResults:
+			out.Answer = "作品库里的资料还不足以回答这个问题，联网搜索也没有找到相关结果。"
+		case searched:
+			out.Answer = "查过作品库和网页来源后，还没有找到能证实这一点的资料。"
+		default:
+			out.Answer = "当前阅读范围的资料不足以回答这个问题。可以打开相关场景，再围绕其中的人物或事件提问。"
+		}
+	}
+	return explorationReply{Answer: out.Answer, Cards: cards, Artifact: out.Artifact}, false, nil
 }

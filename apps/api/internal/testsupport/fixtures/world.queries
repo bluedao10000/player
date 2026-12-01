@@ -58,3 +58,6 @@ UPDATE works SET active=false WHERE id=(SELECT work_id FROM work_worlds WHERE sl
 
 -- name: ExploreTurnReadAnchor
 SELECT reading_anchor FROM exploration_turns WHERE run_id=$1
+
+-- name: RemoveIsolationChapter
+DELETE FROM work_chapters WHERE v=(SELECT version_id FROM work_worlds WHERE slug=$1)
