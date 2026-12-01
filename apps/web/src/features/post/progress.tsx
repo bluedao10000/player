@@ -219,6 +219,9 @@ export function ReadingProgress({
           : paragraphs
               .filter((p) => p.getBoundingClientRect().top <= line)
               .at(-1)
+      // Scrolling back to the chapter header or its exploration history leaves
+      // the last observed paragraph intact.
+      if (!block && prose && prose.getBoundingClientRect().top > line) return
       const text = block?.textContent?.trim() ?? ''
       const excerpt = text.length > 40 ? text.slice(0, 40) + '…' : text
       persist(percentage(), block?.id || '', excerpt)

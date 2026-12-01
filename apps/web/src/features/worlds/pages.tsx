@@ -413,8 +413,8 @@ export function ChapterPage(page: ChapterDetail) {
           image={chapter.image}
         />
       )}
+      <div className="column"><Exploration work={work} chapter={chapter} /></div>
       <article className="column world-reading" id="chapter-body">
-        <Exploration work={work} chapter={chapter} />
         <Save href={chapter.href} title={chapter.title} work={work.title} />
         {reading.kind === 'research' ? (
           <>
