@@ -11,22 +11,18 @@ WITH targets(slug) AS (VALUES
   ('smoking-behind-the-supermarket-tv-2026'), ('snow-widow-cursed-ring-tv-2026'), ('toaru-item-tv-2026'),
   ('wild-last-boss-appeared-s2-2026'), ('yani-neko-tv-2026')
 ), inventory AS (
-  SELECT works FROM episode_inventory_snapshots i
-  WHERE checked_at > now() - interval '48 hours'
-    AND NOT EXISTS (
-      SELECT FROM targets t WHERE NOT EXISTS (
-        SELECT FROM jsonb_array_elements(i.works) w WHERE w->>'slug'=t.slug AND w ? 'missing'
-      )
-    )
-  ORDER BY checked_at DESC LIMIT 1
+  SELECT DISTINCT ON (t.slug) t.slug,w
+  FROM episode_inventory_snapshots i CROSS JOIN LATERAL jsonb_array_elements(i.works) w
+  JOIN targets t ON t.slug=w->>'slug'
+  WHERE i.checked_at > now() - interval '48 hours' AND jsonb_typeof(w->'missing')='array'
+  ORDER BY t.slug,i.checked_at DESC
 ), queued AS (
   INSERT INTO episode_production_requests
     (id,world,first_episode,last_episode,token_limit,operator_paused,paused_reason,production_policy)
   SELECT md5('gz-20-aired-20261125/'||t.slug||'/'||n.number)::uuid,t.slug,n.number,n.number,
          100000,true,'等待业务节点批次',
-         '{"character_consistency":"standard","preserve_published":true,"publish_to_reader":false,"queue":"gz-20-aired-20261125"}'
-  FROM inventory i CROSS JOIN LATERAL jsonb_array_elements(i.works) w
-  JOIN targets t ON t.slug=w->>'slug' JOIN work_worlds world ON world.slug=t.slug
+         '{"character_consistency":"standard","preserve_published":true,"publish_to_reader":true,"queue":"gz-20-aired-20261125"}'
+  FROM inventory t JOIN work_worlds world ON world.slug=t.slug
   CROSS JOIN LATERAL jsonb_array_elements_text(w->'missing') e(value)
   CROSS JOIN LATERAL (SELECT e.value::int AS number) n
   WHERE NOT EXISTS (SELECT FROM episode_plans p WHERE p.world_slug=t.slug AND p.number=n.number)
