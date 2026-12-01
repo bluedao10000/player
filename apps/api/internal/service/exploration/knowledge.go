@@ -33,7 +33,9 @@ func ResolveScope(ctx context.Context, db *pgxpool.Pool, work, chapter, scene st
 }
 
 // ResolveVersion identifies the published release for a reader's position.
-func ResolveVersion(ctx context.Context, db *pgxpool.Pool, work, chapter, scene string) (version int64, canonicalChapter string, err error) {
+func ResolveVersion(ctx context.Context, db interface {
+	QueryRow(context.Context, string, ...any) pgx.Row
+}, work, chapter, scene string) (version int64, canonicalChapter string, err error) {
 	err = db.QueryRow(ctx, queries.Scope, work, chapter, scene).Scan(&version, &canonicalChapter)
 	return
 }
