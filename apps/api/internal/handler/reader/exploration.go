@@ -1,6 +1,7 @@
 package reader
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -29,11 +30,26 @@ type exploreTurn struct {
 	Scene    string          `json:"scene"`
 }
 
+type exploreSession struct {
+	ID      string `json:"sessionId"`
+	Chapter string `json:"chapter"`
+	Scene   string `json:"scene"`
+}
+
+type exploreSessionSummary struct {
+	ID      string `json:"id"`
+	Title   string `json:"title"`
+	Chapter string `json:"chapter"`
+	Scene   string `json:"scene"`
+}
+
 func (s service) explorationRoutes(r *gin.Engine, g *gin.RouterGroup) {
 	group := g.Group("/exploration/:work")
 	group.GET("", s.explorationState)
 	group.POST("", s.submitTurn)
 	group.POST("/position", s.saveExplorePosition)
+	group.GET("/sessions", s.explorationSessions)
+	group.POST("/sessions", s.createExplorationSession)
 	group.POST("/interrupt", s.interruptTurn)
 	r.POST("/internal/exploration/tools", s.explorationTool)
 }
@@ -46,23 +62,120 @@ func scopeError(c *gin.Context, err error) {
 	unavailable(c)
 }
 
-func (s service) explorationState(c *gin.Context) {
-	ctx := c.Request.Context()
-	reader, work := c.GetString("reader"), c.Param("work")
+var errTurnConflict = errors.New("turn conflict")
+
+func validExploreLocation(work string, in exploreInput) bool {
+	return len(work) <= 160 && len(in.Chapter) <= 160 && len(in.Scene) <= 160
+}
+
+func (s service) requestExploreSession(c *gin.Context, in exploreInput) (exploreSession, bool) {
+	requested := c.Query("session")
+	if requested != "" && !uuid4.MatchString(requested) {
+		fail(c, 400, "探索会话编号无效")
+		return exploreSession{}, false
+	}
+	session, err := s.selectExploreSession(c.Request.Context(), c.GetString("reader"), c.Param("work"), requested, requested == "", in)
+	if err != nil {
+		scopeError(c, err)
+		return exploreSession{}, false
+	}
+	return session, true
+}
+
+func (s service) selectExploreSession(ctx context.Context, reader, work, requested string, create bool, in exploreInput) (exploreSession, error) {
+	var session exploreSession
+	err := s.db.QueryRow(ctx, q.Exploration["Session"], reader, work, requested).Scan(&session.ID, &session.Chapter, &session.Scene)
+	if !errors.Is(err, pgx.ErrNoRows) || !create {
+		return session, err
+	}
+	chapter, scene, err := s.initialExplorePosition(ctx, reader, work, in)
+	if err != nil {
+		return session, err
+	}
+	if requested == "" {
+		err = s.db.QueryRow(ctx, q.Exploration["InitialSession"], reader, work, chapter, scene).Scan(&session.ID, &session.Chapter, &session.Scene)
+	} else {
+		err = s.db.QueryRow(ctx, q.Exploration["CreateSession"], reader, work, requested, chapter, scene).Scan(&session.ID, &session.Chapter, &session.Scene)
+	}
+	return session, err
+}
+
+func (s service) initialExplorePosition(ctx context.Context, reader, work string, in exploreInput) (string, string, error) {
+	if in.Chapter != "" || in.Scene != "" {
+		chapter, err := domain.ResolveScope(ctx, s.db, work, in.Chapter, in.Scene)
+		return chapter, in.Scene, err
+	}
 	var chapter, scene string
-	err := s.db.QueryRow(ctx, q.Exploration["Session"], reader, work).Scan(&chapter, &scene)
+	err := s.db.QueryRow(ctx, q.Exploration["SavedExplorePosition"], reader, work).Scan(&chapter, &scene)
+	if err == nil {
+		chapter, err = domain.ResolveScope(ctx, s.db, work, chapter, scene)
+	}
 	if errors.Is(err, pgx.ErrNoRows) {
 		chapter, err = domain.ResolveScope(ctx, s.db, work, "", "")
+		scene = ""
 	}
+	return chapter, scene, err
+}
+
+func (s service) explorationSessions(c *gin.Context) {
+	ctx := c.Request.Context()
+	reader, work := c.GetString("reader"), c.Param("work")
+	current, err := s.selectExploreSession(ctx, reader, work, "", true, exploreInput{})
 	if err != nil {
 		scopeError(c, err)
 		return
 	}
-	if err = s.dispatchTurn(ctx, reader, work); err != nil {
+	rows, err := s.db.Query(ctx, q.Exploration["Sessions"], reader, work)
+	if err != nil {
 		unavailable(c)
 		return
 	}
-	rows, err := s.db.Query(ctx, q.Exploration["Turns"], reader, work)
+	sessions, err := pgx.CollectRows(rows, pgx.RowToStructByPos[exploreSessionSummary])
+	if err != nil {
+		unavailable(c)
+		return
+	}
+	if len(sessions) > 0 {
+		current.ID = sessions[0].ID
+	}
+	c.JSON(200, gin.H{"work": work, "sessionId": current.ID, "sessions": sessions})
+}
+
+func (s service) createExplorationSession(c *gin.Context) {
+	reader, work := c.GetString("reader"), c.Param("work")
+	var in exploreInput
+	if c.ShouldBindJSON(&in) != nil || !uuid4.MatchString(in.ID) || !validExploreLocation(work, in) {
+		fail(c, 400, "探索会话编号或阅读位置无效")
+		return
+	}
+	session, err := s.selectExploreSession(c.Request.Context(), reader, work, in.ID, true, in)
+	if err != nil {
+		scopeError(c, err)
+		return
+	}
+	s.respondExploreState(c, session.ID)
+}
+
+func (s service) explorationState(c *gin.Context) {
+	if session, ok := s.requestExploreSession(c, exploreInput{}); ok {
+		s.respondExploreState(c, session.ID)
+	}
+}
+
+func (s service) respondExploreState(c *gin.Context, sessionID string) {
+	ctx := c.Request.Context()
+	reader, work := c.GetString("reader"), c.Param("work")
+	var session exploreSession
+	err := s.db.QueryRow(ctx, q.Exploration["TouchSession"], reader, work, sessionID).Scan(&session.ID, &session.Chapter, &session.Scene)
+	if err != nil {
+		scopeError(c, err)
+		return
+	}
+	if err = s.dispatchTurn(ctx, reader, work, session.ID); err != nil {
+		unavailable(c)
+		return
+	}
+	rows, err := s.db.Query(ctx, q.Exploration["Turns"], reader, work, session.ID)
 	if err != nil {
 		unavailable(c)
 		return
@@ -75,10 +188,8 @@ func (s service) explorationState(c *gin.Context) {
 	if turns == nil {
 		turns = []exploreTurn{}
 	}
-	c.JSON(200, gin.H{"work": work, "chapter": chapter, "scene": scene, "turns": turns})
+	c.JSON(200, gin.H{"work": work, "sessionId": session.ID, "chapter": session.Chapter, "scene": session.Scene, "turns": turns})
 }
-
-var errTurnConflict = errors.New("turn conflict")
 
 func (s service) submitTurn(c *gin.Context)          { s.writeExploration(c, true) }
 func (s service) saveExplorePosition(c *gin.Context) { s.writeExploration(c, false) }
@@ -95,34 +206,51 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 		fail(c, 400, "请提交有效的问题和回合编号")
 		return
 	}
-	if len(work) > 160 || len(in.Chapter) > 160 || len(in.Scene) > 160 {
+	if !validExploreLocation(work, in) {
 		fail(c, 400, "阅读位置无效")
 		return
 	}
-	version, chapter, err := domain.ResolveVersion(ctx, s.db, work, in.Chapter, in.Scene)
-	if err != nil {
-		scopeError(c, err)
+	session, ok := s.requestExploreSession(c, in)
+	if !ok {
 		return
 	}
-	err = pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
-		if _, err := tx.Exec(ctx, q.Exploration["LockSession"], reader, work, chapter, in.Scene); err != nil {
+	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
+		if err := tx.QueryRow(ctx, q.Exploration["LockSession"], reader, work, session.ID).Scan(&session.ID, &session.Chapter, &session.Scene); err != nil {
 			return err
 		}
 		if submit {
-			tag, err := tx.Exec(ctx, q.Exploration["Submit"], reader, work, in.ID, in.Question, chapter, in.Scene, version)
+			var question, oldChapter, oldScene string
+			err := tx.QueryRow(ctx, q.Exploration["Replay"], reader, work, session.ID, in.ID).Scan(&question, &oldChapter, &oldScene)
+			if !errors.Is(err, pgx.ErrNoRows) {
+				if err != nil {
+					return err
+				}
+				if question != in.Question || (in.Chapter != "" && oldChapter != in.Chapter) ||
+					((in.Chapter != "" || in.Scene != "") && oldScene != in.Scene) {
+					return errTurnConflict
+				}
+				return nil
+			}
+		}
+
+		chapter, scene := in.Chapter, in.Scene
+		if submit && chapter == "" && scene == "" {
+			chapter, scene = session.Chapter, session.Scene
+		}
+		version, chapter, err := domain.ResolveVersion(ctx, tx, work, chapter, scene)
+		if err != nil {
+			return err
+		}
+		if submit {
+			tag, err := tx.Exec(ctx, q.Exploration["Submit"], reader, work, session.ID, in.ID, in.Question, chapter, scene, version)
 			if err != nil {
 				return err
 			}
 			if tag.RowsAffected() == 0 {
-				var question, oldChapter, oldScene string
-				err = tx.QueryRow(ctx, q.Exploration["Replay"], reader, work, in.ID).Scan(&question, &oldChapter, &oldScene)
-				if errors.Is(err, pgx.ErrNoRows) || err == nil && (question != in.Question || oldChapter != chapter || oldScene != in.Scene) {
-					return errTurnConflict
-				}
-				return err
+				return errTurnConflict
 			}
 		}
-		_, err := tx.Exec(ctx, q.Exploration["Position"], reader, work, chapter, in.Scene)
+		_, err = tx.Exec(ctx, q.Exploration["Position"], reader, work, session.ID, chapter, scene)
 		return err
 	})
 	if errors.Is(err, errTurnConflict) {
@@ -130,10 +258,10 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 		return
 	}
 	if err != nil {
-		unavailable(c)
+		scopeError(c, err)
 		return
 	}
-	s.explorationState(c)
+	s.respondExploreState(c, session.ID)
 }
 
 func (s service) interruptTurn(c *gin.Context) {
@@ -142,13 +270,17 @@ func (s service) interruptTurn(c *gin.Context) {
 		fail(c, http.StatusBadRequest, "回合编号无效")
 		return
 	}
+	session, ok := s.requestExploreSession(c, exploreInput{})
+	if !ok {
+		return
+	}
 	var run string
-	err := s.db.QueryRow(c.Request.Context(), q.Exploration["Interrupt"], c.GetString("reader"), c.Param("work"), in.ID).Scan(&run)
+	err := s.db.QueryRow(c.Request.Context(), q.Exploration["Interrupt"], c.GetString("reader"), c.Param("work"), session.ID, in.ID).Scan(&run)
 	if err == nil {
 		go interruptAgent(run)
 	} else if !errors.Is(err, pgx.ErrNoRows) {
 		unavailable(c)
 		return
 	}
-	s.explorationState(c)
+	s.respondExploreState(c, session.ID)
 }

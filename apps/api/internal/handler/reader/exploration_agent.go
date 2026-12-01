@@ -29,12 +29,15 @@ type previousAnswer struct {
 type exploreJob struct {
 	Run       string           `json:"turnId"`
 	Work      string           `json:"work"`
+	WorkTitle string           `json:"workTitle,omitempty"`
+	Edition   string           `json:"edition,omitempty"`
 	Chapter   string           `json:"chapter"`
 	Scene     string           `json:"scene"`
 	Question  string           `json:"question"`
 	History   []previousAnswer `json:"history"`
 	ToolToken string           `json:"toolToken"`
 	version   int64
+	sessionID string
 	attempt   int
 }
 
@@ -94,9 +97,9 @@ func (s service) explorationTool(c *gin.Context) {
 	c.JSON(200, gin.H{"cards": cards})
 }
 
-func (s service) dispatchTurn(ctx context.Context, reader, work string) error {
-	job := exploreJob{Work: work}
-	err := s.db.QueryRow(ctx, q.Exploration["Claim"], reader, work).Scan(&job.Run, &job.Question, &job.Chapter, &job.Scene, &job.version, &job.attempt)
+func (s service) dispatchTurn(ctx context.Context, reader, work, sessionID string) error {
+	job := exploreJob{Work: work, sessionID: sessionID}
+	err := s.db.QueryRow(ctx, q.Exploration["Claim"], reader, work, sessionID).Scan(&job.Run, &job.Question, &job.Chapter, &job.Scene, &job.version, &job.attempt, &job.WorkTitle, &job.Edition)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil
 	}
@@ -160,7 +163,7 @@ func (s service) executeExploration(reader string, job exploreJob) {
 }
 
 func (s service) runExploration(ctx context.Context, reader string, job exploreJob) (string, []domain.Card, bool, error) {
-	rows, err := s.db.Query(ctx, q.Exploration["History"], reader, job.Work, job.Chapter, job.Scene, job.version)
+	rows, err := s.db.Query(ctx, q.Exploration["History"], reader, job.Work, job.sessionID, job.Chapter, job.Scene, job.version)
 	if err != nil {
 		return "", nil, true, err
 	}
