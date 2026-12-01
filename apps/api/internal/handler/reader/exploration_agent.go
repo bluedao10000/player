@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"os"
 	"strings"
@@ -150,7 +151,9 @@ func (s service) executeExploration(reader string, job exploreJob) {
 	writeCtx, done := context.WithTimeout(context.Background(), 5*time.Second)
 	defer done()
 	if retry && job.attempt < 4 {
-		_, _ = s.db.Exec(writeCtx, q.Exploration["Reattach"], job.Run, job.attempt)
+		if _, writeErr := s.db.Exec(writeCtx, q.Exploration["Reattach"], job.Run, job.attempt); writeErr != nil {
+			log.Printf("exploration %s could not release lease: %v", job.Run, writeErr)
+		}
 		return
 	}
 	status := "completed"
@@ -160,7 +163,17 @@ func (s service) executeExploration(reader string, job exploreJob) {
 		cards = []domain.Card{}
 	}
 	raw, _ := json.Marshal(cards)
-	_, _ = s.db.Exec(writeCtx, q.Exploration["Finish"], job.Run, job.attempt, status, answer, raw)
+	tag, writeErr := s.db.Exec(writeCtx, q.Exploration["Finish"], job.Run, job.attempt, status, answer, raw)
+	if writeErr != nil {
+		log.Printf("exploration %s could not finalize: %v", job.Run, writeErr)
+		return
+	}
+	if tag.RowsAffected() == 1 && status == "failed" {
+		log.Printf("exploration %s failed on attempt %d: %v", job.Run, job.attempt, err)
+		if retry {
+			interruptAgent(job.Run)
+		}
+	}
 }
 
 func (s service) runExploration(ctx context.Context, reader string, job exploreJob) (string, []domain.Card, bool, error) {
