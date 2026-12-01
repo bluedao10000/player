@@ -47,6 +47,7 @@ func TestExplorationMultipleSessions(t *testing.T) {
 	const path = "/api/v1/reader/exploration/tidepost"
 
 	type snapshot struct {
+		Code      string
 		SessionID string
 		Chapter   string
 		Scene     string
@@ -68,10 +69,8 @@ func TestExplorationMultipleSessions(t *testing.T) {
 		if res.Code != want {
 			t.Fatalf("%s %s: got %d want %d, body=%s", method, suffix, res.Code, want, res.Body.String())
 		}
-		if want == 200 {
-			if err := json.Unmarshal(res.Body.Bytes(), &out); err != nil {
-				t.Fatal(err)
-			}
+		if err := json.Unmarshal(res.Body.Bytes(), &out); err != nil {
+			t.Fatal(err)
 		}
 		return out
 	}
@@ -117,7 +116,17 @@ func TestExplorationMultipleSessions(t *testing.T) {
 		t.Fatalf("session list=%+v", list)
 	}
 	firstURL, secondURL := "?session="+initial.SessionID, "?session="+second
-	request(other, "GET", firstURL, nil, 404)
+	for _, link := range []string{firstURL, "?session=" + eventID()} {
+		if missing := request(other, "GET", link, nil, 404); missing.Code != "session_unavailable" || missing.SessionID != "" {
+			t.Fatalf("unavailable session response=%+v", missing)
+		}
+	}
+	if own := request(other, "GET", "", nil, 200); own.SessionID == initial.SessionID || len(own.Turns) != 0 {
+		t.Fatalf("unexpected fallback session=%+v", own)
+	}
+	if invalid := request(owner, "POST", "/position"+firstURL, exploreInput{Chapter: "missing-chapter"}, 404); invalid.Code == "session_unavailable" {
+		t.Fatal("invalid chapter reported as an unavailable session")
+	}
 	request(other, "POST", "/position"+secondURL, exploreInput{Chapter: "night-courier"}, 404)
 
 	one := exploreInput{ID: eventID(), Question: "第一段会话的问题", Scene: "unstamped-letter"}

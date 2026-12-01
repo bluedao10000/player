@@ -4,6 +4,7 @@ export type ExplorationPosition = {
 }
 
 export type ExplorationCard = {
+  position?: number
   id: string
   kind: string
   title: string
@@ -18,6 +19,8 @@ export type ExplorationQuestion = ExplorationPosition & {
 }
 
 export type ExplorationTurn = ExplorationQuestion & {
+  revision?: number
+  lastTool?: string
   status: 'running' | 'completed' | 'interrupted' | 'failed'
   answer: string
   cards: ExplorationCard[]

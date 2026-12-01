@@ -70,8 +70,10 @@ VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT DO NOTHING
 SELECT question,chapter,scene FROM exploration_turns WHERE reader_id=$1 AND work=$2 AND session_id=$3 AND client_id=$4
 
 -- name: Turns
-SELECT client_id::text,question,status,answer,cards,chapter,scene FROM exploration_turns
-WHERE reader_id=$1 AND work=$2 AND session_id=$3 ORDER BY created_at,run_id
+SELECT t.client_id::text,t.question,t.status,t.answer,t.cards,t.chapter,t.scene,w.revision,
+ CASE WHEN t.status='running' THEN (SELECT c.tool FROM exploration_calls c WHERE c.run_id=t.run_id ORDER BY c.id DESC LIMIT 1) END
+FROM exploration_turns t LEFT JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
+WHERE t.reader_id=$1 AND t.work=$2 AND t.session_id=$3 ORDER BY t.created_at,t.run_id
 
 -- name: Claim
 UPDATE exploration_turns t SET lease_until=now()+interval '160 seconds',attempts=attempts+1

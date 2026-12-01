@@ -13,6 +13,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	routing "anime-agent/api/internal/router"
+	"anime-agent/api/internal/service/exploration"
 	domain "anime-agent/api/internal/service/knowledge"
 	"anime-agent/api/internal/testsupport"
 	sqltest "anime-agent/api/internal/testsupport/fixtures"
@@ -158,6 +159,10 @@ func TestEnrichmentKeepsPublishedRevision(t *testing.T) {
 	var actors []string
 	if e := db.QueryRow(ctx, sqltest.PublishedCast).Scan(&revision, &actors); e != nil || revision != 1 || strings.Join(actors, ",") != "asimov,katerina" {
 		t.Fatalf("published cast changed: %d %v %v", revision, actors, e)
+	}
+	cards, err := exploration.Lookup(ctx, db, "cowboy-bebop-tv", "asteroid-blues", "bar-visit", "resolve_entity", "斯派克")
+	if err != nil || len(cards) != 1 || cards[0].Kind != "character" || !strings.Contains(cards[0].Text, "赏金猎人") || strings.Contains(cards[0].Text, "在本场景出场") {
+		t.Fatalf("expected a profile for the previously mentioned bounty hunter: %+v, %v", cards, err)
 	}
 	var hasCover bool
 	var portraits, covers int

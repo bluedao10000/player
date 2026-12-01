@@ -109,7 +109,7 @@ export const publishedStoryTransport: StoryChatTransport = {
       }
     }
     signal.throwIfAborted()
-    reply ??= unavailable(selected ? '这份资料还没有可引用的公开内容。' : '现有作品资料没有回答这个问题。')
+    reply ??= unavailable(selected ? '这段还没收录进来，换个地方聊聊？' : '已收录的剧情里还没写到这块，换个问题试试？')
     return { ...reply, followUps: followUp(topics, history, reply, selected) }
   },
 }

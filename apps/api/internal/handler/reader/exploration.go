@@ -28,6 +28,8 @@ type exploreTurn struct {
 	Cards    json.RawMessage `json:"cards"`
 	Chapter  string          `json:"chapter"`
 	Scene    string          `json:"scene"`
+	Revision *int            `json:"revision,omitempty"`
+	LastTool *string         `json:"lastTool,omitempty"`
 }
 
 type exploreSession struct {
@@ -75,6 +77,10 @@ func (s service) requestExploreSession(c *gin.Context, in exploreInput) (explore
 		return exploreSession{}, false
 	}
 	session, err := s.selectExploreSession(c.Request.Context(), c.GetString("reader"), c.Param("work"), requested, requested == "", in)
+	if requested != "" && errors.Is(err, pgx.ErrNoRows) {
+		c.AbortWithStatusJSON(404, gin.H{"code": "session_unavailable", "error": "当前账户无法打开这个对话"})
+		return exploreSession{}, false
+	}
 	if err != nil {
 		scopeError(c, err)
 		return exploreSession{}, false

@@ -15,12 +15,13 @@ import (
 var ErrUnknownTool = errors.New("unknown exploration tool")
 
 type Card struct {
-	ID     string `json:"id"`
-	Kind   string `json:"kind"`
-	Title  string `json:"title"`
-	Text   string `json:"text"`
-	Href   string `json:"href"`
-	Source string `json:"source"`
+	ID       string `json:"id"`
+	Kind     string `json:"kind"`
+	Title    string `json:"title"`
+	Text     string `json:"text"`
+	Href     string `json:"href"`
+	Source   string `json:"source"`
+	Position int    `json:"position,omitempty"`
 }
 
 const cardLimit = 12
@@ -88,7 +89,7 @@ func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, q
 	var candidates []candidate
 	for rows.Next() {
 		var c candidate
-		if err := rows.Scan(&c.ID, &c.Kind, &c.Title, &c.Text, &c.Href, &c.Source, &c.aliases); err != nil {
+		if err := rows.Scan(&c.ID, &c.Kind, &c.Title, &c.Text, &c.Href, &c.Source, &c.aliases, &c.Position); err != nil {
 			return nil, err
 		}
 		candidates = append(candidates, c)

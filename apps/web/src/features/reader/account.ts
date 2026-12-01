@@ -88,6 +88,11 @@ function restore(e: PageTransitionEvent) {
     void refresh()
   }
 }
+export class ReaderRequestError extends Error {
+  constructor(message: string, readonly status: number, readonly code?: string) {
+    super(message)
+  }
+}
 export async function request(
   path: string,
   data?: unknown,
@@ -109,7 +114,7 @@ export async function request(
     if (reader && (response.status === 401 || response.status === 409))
       void refresh()
     const result = await response.json().catch(() => ({}))
-    throw new Error(result?.error || '读者账户暂时没有连上，请重试。')
+    throw new ReaderRequestError(result?.error || '读者账户暂时没有连上，请重试。', response.status, result?.code)
   }
   if (path === 'logout') resetAnalyticsIdentity()
   return response.status === 204 ? null : response.json()

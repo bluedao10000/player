@@ -10,11 +10,17 @@ import {
   type ExplorationTurn,
 } from '@anime/shared/exploration'
 import type { ChapterCard, CharacterCard, SceneCard, WorldCard, WorldOverview } from '@anime/shared/knowledge'
-import { refresh, request, useAccount } from '../reader/account'
+import { ReaderRequestError, refresh, request, useAccount } from '../reader/account'
 import { WorkChat } from './work-chat'
 import './exploration.css'
 
 const noTurns: ExplorationTurn[] = []
+
+function replaceSessionInUrl(id: string) {
+  const url = new URL(location.href)
+  url.searchParams.set('session', id)
+  history.replaceState(history.state, '', url)
+}
 
 type Context = {
   work: WorldCard
@@ -27,20 +33,20 @@ type Context = {
 }
 
 const stateLabel = {
-  running: '正在查找作品资料…',
+  running: '正在翻剧情…',
   completed: '',
   interrupted: '已停止',
-  failed: '这次未能完成',
+  failed: '刚才卡了一下',
 }
 
 const cardLabel: Record<string, string> = {
-  character: '人物',
-  person: '人物',
+  character: '角色',
+  person: '角色',
   scene: '场景',
   relation: '关系',
-  evidence: '证据',
+  evidence: '片段',
   chapter: '章节',
-  work: '作品版本',
+  work: '版本',
 }
 
 export function Exploration(props: Context) {
@@ -75,6 +81,7 @@ function ExplorationPanel({
   const sceneSlug = scene?.slug ?? ''
   const [selected, setSelected] = useState(requestedSession)
   const pinnedSession = useRef(selected)
+  const recoveringLink = useRef(false)
   const [sessions, setSessions] = useState<ExplorationSessionList['sessions']>()
   const [listError, setListError] = useState('')
   const createAttempt = useRef<(ExplorationPosition & { id: string }) | undefined>(undefined)
@@ -130,6 +137,10 @@ function ExplorationPanel({
             { chapter: chapterSlug, scene: sceneSlug }, readerId)
           : await request(explorationSessionUrl(path, requested), undefined, readerId)
         if (!active || mutation.current || pinnedSession.current !== requested) return
+        if (recoveringLink.current) {
+          replaceSessionInUrl(data.sessionId)
+          recoveringLink.current = false
+        }
         positionSaved.current = true
         pinnedSession.current = data.sessionId
         setSession(data)
@@ -138,6 +149,14 @@ function ExplorationPanel({
           timer = window.setTimeout(wake, 1500)
       } catch (err) {
         if (!active || mutation.current || pinnedSession.current !== requested) return
+        if (requested && !positionSaved.current && err instanceof ReaderRequestError &&
+          err.status === 404 && err.code === 'session_unavailable') {
+          recoveringLink.current = true
+          pinnedSession.current = undefined
+          setSelected(undefined)
+          setConnectionIssue('')
+          return
+        }
         setConnectionIssue((err as Error).message)
         if (navigator.onLine) timer = window.setTimeout(wake, 5000)
       }
@@ -239,9 +258,8 @@ function ExplorationPanel({
 
   function select(id: string, data?: ExplorationSession) {
     if (!explorationSessionId(id)) return
-    const url = new URL(location.href)
-    url.searchParams.set('session', id)
-    history.replaceState(history.state, '', url)
+    replaceSessionInUrl(id)
+    recoveringLink.current = false
     pinnedSession.current = id
     positionSaved.current = Boolean(data)
     createAttempt.current = undefined
@@ -310,8 +328,8 @@ function ExplorationPanel({
     const activeId = sessionId ?? selected
     const activeTitle = turns[0]?.question ?? attempt?.question
     const entries = (sessions ?? []).slice()
-    if (activeId && !entries.some(item => item.id === activeId)) {
-      entries.unshift({ id: activeId, title: '新的探索', chapter: '', scene: '' })
+    if (sessionId && !entries.some(item => item.id === sessionId)) {
+      entries.unshift({ id: sessionId, title: '新对话', chapter: '', scene: '' })
     }
     const navigation = <nav className="wc-chats" aria-label="作品对话">
       <button type="button" className="wc-new" disabled={accountPending || busy || Boolean(attempt)}
@@ -349,7 +367,7 @@ function ExplorationPanel({
         {chapter || person ? (
           <a href={explorationSessionUrl(work.href + '?explore=1', session?.sessionId ?? selected)}>回到作品探索</a>
         ) : restoredHref ? (
-          <a href={contentHref(restoredHref) ?? restoredHref}>回到探索位置</a>
+          <a href={contentHref(restoredHref) ?? restoredHref}>回到刚才看的</a>
         ) : null}
       </header>
       {sessionMenu}
@@ -361,7 +379,7 @@ function ExplorationPanel({
               {turn.answer && <p className="exploration-answer">{turn.answer}</p>}
               {stateLabel[turn.status] && <p className="exploration-meta">{stateLabel[turn.status]}</p>}
               {(turn.status === 'failed' || turn.status === 'interrupted') && !running && !attempt && (
-                <button disabled={busy} type="button" onClick={() => retry(turn)}>重试问题</button>
+                <button disabled={busy} type="button" onClick={() => retry(turn)}>再问一次</button>
               )}
               {turn.cards?.length > 0 && <ul className="exploration-cards">
                 {turn.cards.map((card) => {
@@ -386,7 +404,7 @@ function ExplorationPanel({
         <div className="exploration-dock-inner">
           {(error || connectionIssue) && <div role="status" className="exploration-notice">
             <span>{error || connectionIssue}</span>
-            {connectionIssue && !attempt && <button onClick={() => setLoad((n) => n + 1)}>重新连接</button>}
+            {connectionIssue && !attempt && <button onClick={() => setLoad((n) => n + 1)}>重试</button>}
           </div>}
           {readerId ? (
             <form onSubmit={ask}>
@@ -403,7 +421,7 @@ function ExplorationPanel({
                 <button type="button" disabled={busy} onClick={() => void mutate('/interrupt', { id: running.id })}>停止</button>
               ) : attempt ? (
                 <>
-                  <button type="button" disabled={busy} onClick={() => void mutate('', attempt)}>{busy ? '发送中…' : '重试发送'}</button>
+                  <button type="button" disabled={busy} onClick={() => void mutate('', attempt)}>{busy ? '发送中…' : '重新发'}</button>
                   {!busy && <button type="button" onClick={() => { setAttempt(undefined); setError('') }}>继续编辑</button>}
                 </>
               ) : (
