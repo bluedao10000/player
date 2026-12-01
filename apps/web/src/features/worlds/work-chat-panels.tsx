@@ -1,0 +1,61 @@
+import type { ChapterCard, CharacterCard, WorldOverview } from '@anime/shared/knowledge'
+import { ResponsiveArtwork } from '../../lib/responsive-artwork'
+import { SectionHeader } from '../post/design'
+import { Icon } from '../post/icons'
+import type { StoryAnswer } from './work-chat-transport'
+import { readableChapters } from './work-chat-data'
+
+export function scopeOf(world: WorldOverview) {
+  const scope = world.completed_scope
+  if (!scope) return `已收录 ${readableChapters(world).length} 章`
+  return world.work.format === 'film' ? '已收录全片' : `已收录第 ${scope.first}–${scope.last} 集`
+}
+
+function Chapters({ chapters, film }: { chapters: ChapterCard[]; film: boolean }) {
+  return <ul className="wc-list">{chapters.map(c => <li key={c.slug}>
+    <a href={c.href}>{!film && <small>{c.label}</small>}{c.title}</a>
+  </li>)}</ul>
+}
+function Cast({ people }: { people: CharacterCard[] }) {
+  return <ul className="wc-list wc-cast">{people.map(p => <li key={p.slug}><a href={p.href}>
+    {p.portrait ? <ResponsiveArtwork reference={p.portrait} widths={[240]} sizes="36px" width={36} height={36} loading="lazy" alt="" /> : <span className="wc-initial" aria-hidden="true">{p.name[0]}</span>}
+    <span>{p.name}<small>{p.role}</small></span>
+  </a></li>)}</ul>
+}
+export function WorkInfo({ world, toStory }: { world: WorldOverview; toStory: () => void }) {
+  const { work, completed_scope } = world
+  const chapters = readableChapters(world)
+  return <div className="wc-info">
+    <ResponsiveArtwork className="wc-cover" reference={work.hero_asset_key} sizes="220px" widths={[240,480]} alt="" />
+    <p className="wc-book-title">{work.title}</p><small>{work.edition_label}</small>
+    <nav aria-label="作品导航" className="wc-index">
+      <button type="button" onClick={toStory}><Icon name="book" size={16}/>作品故事</button>
+      <details open><summary>章节目录</summary>{chapters.length ? <Chapters chapters={chapters} film={work.format === 'film'}/> : <p>还没有收录章节。</p>}</details>
+      {!!world.characters.length && <details><summary>角色图鉴</summary><Cast people={world.characters}/></details>}
+      {!!world.scenes.length && <details><summary>故事中的场景</summary><ul className="wc-list">{world.scenes.map(s => <li key={s.slug}><a href={s.href}>{s.title}</a></li>)}</ul></details>}
+    </nav>
+    <p className="wc-range">{scopeOf(world)}</p>
+    {!!completed_scope?.picks.length && <details><summary>章节插画</summary><ul className="wc-list">{completed_scope.picks.map(p => {
+      const chapter = chapters.find(c => c.slug === p.chapter)
+      return chapter && <li key={p.anchor}><a href={`${chapter.href}#illustration-${p.anchor}`}>{p.name}</a></li>
+    })}</ul></details>}
+  </div>
+}
+
+export function StoryClues({ world, context, openingCharacters }: { world: WorldOverview; context?: StoryAnswer['context']; openingCharacters: string[] }) {
+  const characterSlugs = context?.characterSlugs ?? openingCharacters
+  const cast = world.characters.filter(person => characterSlugs.includes(person.slug))
+  const scenes = world.scenes.filter(s => context?.sceneSlugs.includes(s.slug))
+  const premise = world.reader_intro?.premise || world.work.intro
+  const setting = world.reader_intro?.setting || world.world_setting
+  const storylines = world.storylines.filter(line => line.intro)
+  return <div className="wc-clues">
+    {!!cast.length && <section><SectionHeader>{context ? '聊到的角色' : '主要角色'}</SectionHeader><Cast people={cast}/></section>}
+    {!!scenes.length && <details><summary>相关场景</summary><p>{context?.description}</p><ul className="wc-list">{scenes.map(s => <li key={s.slug}><a href={s.href}>{s.title}</a></li>)}</ul></details>}
+    {(premise || setting || storylines.length > 0) && <details><summary>作品资料</summary>
+      {premise && <p>{premise}</p>}
+      {setting && <section><SectionHeader>故事背景</SectionHeader><p>{setting}</p></section>}
+      {storylines.map(line => <section key={line.slug}><SectionHeader>{line.title}</SectionHeader><p>{line.intro}</p></section>)}
+    </details>}
+  </div>
+}
