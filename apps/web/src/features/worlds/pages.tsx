@@ -195,94 +195,9 @@ function IllustratedOpening({
 
 const isFeatureFilm = (work: WorldCard) => work.format === 'film'
 
-export function WorkPage({
-  work,
-  characters,
-  storylines,
-  reader_intro,
-  world_setting,
-  completed_scope,
-  scenes,
-}: WorldOverview) {
-  const film = isFeatureFilm(work)
-  return (
-    <Layout active="works">
-      <WorldTrail work={work} />
-      <Hero
-        work={work}
-        title={work.title}
-        label={work.edition_label}
-        summary={reader_intro ? undefined : work.intro}
-        image={work.hero_asset_key ?? undefined}
-      />
-      <div className="world-body">
-        <Exploration work={work} chapters={storylines.flatMap((line) => line.chapters)} scenes={scenes} />
-        {completed_scope && (
-          <section className="world-section">
-            <SectionHeader>
-              {film ? '已收录全片' : `已收录第 ${completed_scope.first}–${completed_scope.last} 集`}
-            </SectionHeader>
-            <div className="episode-illustrations">
-              {completed_scope.picks.map((pic) => (
-                <a
-                  key={pic.anchor}
-                  href={
-                    work.href +
-                    '/chapter/' +
-                    pic.chapter +
-                    '#illustration-' +
-                    pic.anchor
-                  }
-                >
-                  <ResponsiveArtwork
-                    reference={pic.image}
-                    sizes="auto, (max-width: 407px) calc(100vw - 32px), (max-width: 620px) calc(50vw - 24px), (max-width: 820px) calc(33vw - 24px), 235px"
-                    widths={thumbnailWidths}
-                    alt=""
-                    width="1536"
-                    height="1024"
-                    loading="lazy"
-                  />
-                  <strong>{pic.name}</strong>
-                </a>
-              ))}
-            </div>
-          </section>
-        )}
-        {reader_intro && (
-          <p className="world-premise">{reader_intro.premise}</p>
-        )}
-        <section className="world-section">
-          <SectionHeader>{work.cast_title}</SectionHeader>
-          <PeopleList people={characters} />
-        </section>
-        {(reader_intro?.setting || world_setting) && (
-          <section className="world-section" id="world-setting">
-            <SectionHeader>世界观</SectionHeader>
-            <p>{reader_intro?.setting || world_setting}</p>
-          </section>
-        )}
-        {storylines.map((line) => (
-          <section key={line.slug} className="world-section">
-            <small className="world-kicker">
-              {film ? '全片导读' : reader_intro ? '分集故事' : '故事线'}
-            </small>
-            <SectionHeader>{line.title}</SectionHeader>
-            <p>{line.intro}</p>
-            <ChapterList chapters={line.chapters} />
-          </section>
-        ))}
-        {scenes.length > 0 && (
-          <section className="world-section">
-            <SectionHeader>故事中的场景</SectionHeader>
-            {scenes.map((s) => (
-              <SceneLink key={s.slug} scene={s} />
-            ))}
-          </section>
-        )}
-      </div>
-    </Layout>
-  )
+export function WorkPage(world: WorldOverview) {
+  return <Exploration work={world.work} overview={world}
+    chapters={world.storylines.flatMap(line => line.chapters)} scenes={world.scenes} />
 }
 export function PersonPage({
   work,

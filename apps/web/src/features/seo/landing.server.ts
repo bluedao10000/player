@@ -6,6 +6,7 @@ import {
   KnowledgeError,
 } from '@anime/shared/knowledge'
 import { chapterReading } from '../reader/chapter-reading'
+import { getStoryGuide } from '../worlds/work-chat-data'
 import {
   discoverDirectory,
   discoverySearch,
@@ -201,16 +202,21 @@ export async function landing(url: URL): Promise<Response> {
       )
     }
     const p = await getWorld(work)
+    const { opening } = getStoryGuide(p)
+    const premise = p.reader_intro?.premise || p.work.intro
+    const setting = p.reader_intro?.setting || p.world_setting
     return documentPage(
       path,
       p.work.title,
-      p.reader_intro?.premise || p.work.intro,
+      premise,
       [
         ...people(p.characters),
         ...p.storylines.flatMap((s) => s.chapters),
         ...p.scenes,
       ],
       workHead(p),
+      (opening.text && opening.text !== premise ? `<section><h2>${escape(opening.title)}</h2><p>${escape(opening.text)}</p></section>` : '') +
+        (setting ? `<details id="world-setting"><summary>故事背景</summary><p>${escape(setting)}</p></details>` : ''),
     )
   } catch (error) {
     const missing = error instanceof KnowledgeError && error.status === 404
