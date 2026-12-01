@@ -42,6 +42,7 @@ for key, docker, native in [
     ("TLS_PRIVATE_KEY", "/etc/folio-tls/privkey.pem", None),
     ("SITE_ROOT", "/usr/share/nginx/html", "/srv/folio-site"),
     ("IMAGE_CACHE_DIR", "/var/cache/nginx/folio-images", "/var/cache/nginx/folio-images"),
+    ("HOME_CACHE_DIR", "/var/cache/nginx/folio-home", "/var/cache/nginx/folio-home"),
     ("NGINX_PID", "/run/nginx.pid", "/run/nginx.pid"),
     ("UPSTREAM_CA_BUNDLE", "/etc/ssl/certs/ca-certificates.crt", "/etc/ssl/certs/ca-certificates.crt"),
 ]:
@@ -54,6 +55,21 @@ for name in ("HTTP_LISTEN", "HTTPS_LISTEN"):
         raise SystemExit(f"Invalid port in {name}")
 if settings["PUBLIC_HOST"] == "img.codeiy.com":
     raise SystemExit("PUBLIC_HOST must differ from the image host")
+
+settings.update(PUBLIC_READ_UPSTREAM_CONFIG="", PUBLIC_READ_TLS_CONFIG="",
+                PUBLIC_READER_PROXY="http://reader_api", PUBLIC_GIN_PROXY="http://gin")
+if os.environ.get("PUBLIC_READ_UPSTREAM"):
+    public_read = endpoint("PUBLIC_READ_UPSTREAM")
+    if public_read.startswith("unix:"):
+        raise SystemExit("PUBLIC_READ_UPSTREAM must be a TCP endpoint")
+    tls_name = setting("PUBLIC_READ_TLS_NAME", hostname)
+    cert = setting("PUBLIC_READ_CA_BUNDLE", path_pattern, "/etc/folio-tls/public-read-ca.pem")
+    settings.update(
+        PUBLIC_READ_UPSTREAM_CONFIG=f"upstream guangzhou_public_read {{ server {public_read}; keepalive 16; }}",
+        PUBLIC_READ_TLS_CONFIG=f"proxy_ssl_name {tls_name};\n    proxy_ssl_trusted_certificate {cert};",
+        PUBLIC_READER_PROXY="https://guangzhou_public_read",
+        PUBLIC_GIN_PROXY="https://guangzhou_public_read",
+    )
 
 settings.update(TUNNEL_HTTP_CONFIG="", TUNNEL_HTTPS_REDIRECT="")
 if setting("CLOUDFLARE_LOCAL_TUNNEL", r"[01]", "0") == "1":

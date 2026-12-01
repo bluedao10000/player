@@ -4,8 +4,22 @@ import { DiscoverHome } from '../features/worlds/discover-pages'
 
 import { discoverHome } from '../features/worlds/discover'
 
+function loadHome(): ReturnType<typeof discoverHome> {
+  const payload = typeof document === 'undefined'
+    ? null
+    : document.getElementById('folio-home-data')?.textContent
+  if (payload) {
+    try {
+      return Promise.resolve(JSON.parse(payload))
+    } catch {
+      return discoverHome()
+    }
+  }
+  return discoverHome()
+}
+
 export const Route = createFileRoute('/')({
-  loader: () => discoverHome(),
+  loader: loadHome,
   head: () => ({
     links: [{ rel: 'canonical', href: siteOrigin + '/' }],
     meta: [
