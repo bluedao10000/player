@@ -6,3 +6,11 @@ WHERE r.production_policy @> '{"publish_to_reader":true,"queue":"gz-20-aired-202
   AND h.topic=p.topic AND a.id=h.latest AND a.passed AND jsonb_array_length(a.checks)=5
   AND v.topic=p.topic AND v.id=a.id AND p.spec @> '{"publishToReader":false}'
 RETURNING p.world_slug,p.number;
+
+UPDATE episode_production_requests r SET stage='published',updated_at=now()
+FROM episode_plans p JOIN scope_heads h USING(topic)
+JOIN reader_release_attempts d ON d.topic=p.topic AND d.acceptance=h.latest
+WHERE r.production_policy @> '{"publish_to_reader":true,"queue":"gz-20-aired-20261125"}'
+  AND r.stage IN ('executing','local_ready') AND r.reserved=0
+  AND r.world=p.world_slug AND r.first_episode=p.number AND r.last_episode=p.number
+  AND d.target_id IS NOT NULL AND d.finished_at IS NOT NULL AND d.error IS NULL;
