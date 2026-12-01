@@ -85,6 +85,23 @@ func TestPublishedKnowledgeScope(t *testing.T) {
 	if err != nil || len(cards) != 1 || cards[0].Text != "同场出现 · 旧渡口核对名册" {
 		t.Fatalf("relations=%+v err=%v", cards, err)
 	}
+	cards, err = LookupAt(ctx, db, work, "night-courier", "", "get_context", "", version, "reading-inscription")
+	if err != nil || len(cards) != 2 {
+		t.Fatalf("paragraph scope=%+v err=%v", cards, err)
+	}
+	for _, card := range cards {
+		if card.Kind != "evidence" || strings.HasSuffix(card.ID, "/departure") {
+			t.Fatalf("later or unbounded fact in paragraph scope: %+v", card)
+		}
+	}
+	cards, err = LookupAt(ctx, db, work, "night-courier", "", "get_context", "", version, "unresolved")
+	if err != nil || len(cards) != 0 {
+		t.Fatalf("unresolved paragraph scope=%+v err=%v", cards, err)
+	}
+	cards, err = LookupAt(ctx, db, work, "night-courier", "", "resolve_entity", "作品版本", version, "unresolved")
+	if err != nil || len(cards) != 1 || cards[0].Href != "/work/tidepost" || cards[0].Source == "" || cards[0].Text != "原创短篇集 · 白帆港" {
+		t.Fatalf("edition context=%+v err=%v", cards, err)
+	}
 	cards, err = Lookup(ctx, db, work, "night-courier", "", "search_evidence", "末班船")
 	if err != nil || len(cards) != 1 || !strings.HasSuffix(cards[0].ID, "/departure") || !strings.HasSuffix(cards[0].Href, "#reading-departure") {
 		t.Fatalf("evidence=%+v err=%v", cards, err)

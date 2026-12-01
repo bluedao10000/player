@@ -9,6 +9,7 @@ var worldSource string
 var (
 	worldSourceQueries          = resources.Statements(worldSource)
 	WithdrawExploreWorld        = worldSourceQueries["WithdrawExploreWorld"]
+	ExploreTurnReadAnchor       = worldSourceQueries["ExploreTurnReadAnchor"]
 	CreateExploreIsolationWorld = worldSourceQueries["CreateExploreIsolationWorld"]
 	WorldRevision               = worldSourceQueries["WorldRevision"]
 	InsertPreface               = worldSourceQueries["InsertPreface"]

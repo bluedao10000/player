@@ -242,7 +242,14 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 			return err
 		}
 		if submit {
-			tag, err := tx.Exec(ctx, q.Exploration["Submit"], reader, work, session.ID, in.ID, in.Question, chapter, scene, version)
+			var anchor string
+			if scene == "" {
+				err := tx.QueryRow(ctx, q.Exploration["ReadAnchor"], reader, work, chapter, version).Scan(&anchor)
+				if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+					return err
+				}
+			}
+			tag, err := tx.Exec(ctx, q.Exploration["Submit"], reader, work, session.ID, in.ID, in.Question, chapter, scene, version, anchor)
 			if err != nil {
 				return err
 			}

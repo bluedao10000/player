@@ -37,6 +37,7 @@ type exploreJob struct {
 	History   []previousAnswer `json:"history"`
 	ToolToken string           `json:"toolToken"`
 	version   int64
+	anchor    string
 	sessionID string
 	attempt   int
 }
@@ -62,13 +63,13 @@ func (s service) explorationTool(c *gin.Context) {
 	}
 	ctx := c.Request.Context()
 	var version int64
-	var work, chapter, scene string
-	err := s.db.QueryRow(ctx, q.Exploration["Scope"], in.TurnID).Scan(&work, &chapter, &scene, &version)
+	var work, chapter, scene, anchor string
+	err := s.db.QueryRow(ctx, q.Exploration["Scope"], in.TurnID).Scan(&work, &chapter, &scene, &version, &anchor)
 	if err != nil {
 		scopeError(c, err)
 		return
 	}
-	cards, err := domain.LookupVersion(ctx, s.db, work, chapter, scene, in.Tool, in.Query, version)
+	cards, err := domain.LookupAt(ctx, s.db, work, chapter, scene, in.Tool, in.Query, version, anchor)
 	if errors.Is(err, domain.ErrUnknownTool) {
 		c.Status(400)
 		return
@@ -99,7 +100,7 @@ func (s service) explorationTool(c *gin.Context) {
 
 func (s service) dispatchTurn(ctx context.Context, reader, work, sessionID string) error {
 	job := exploreJob{Work: work, sessionID: sessionID}
-	err := s.db.QueryRow(ctx, q.Exploration["Claim"], reader, work, sessionID).Scan(&job.Run, &job.Question, &job.Chapter, &job.Scene, &job.version, &job.attempt, &job.WorkTitle, &job.Edition)
+	err := s.db.QueryRow(ctx, q.Exploration["Claim"], reader, work, sessionID).Scan(&job.Run, &job.Question, &job.Chapter, &job.Scene, &job.version, &job.anchor, &job.attempt, &job.WorkTitle, &job.Edition)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil
 	}
@@ -163,7 +164,7 @@ func (s service) executeExploration(reader string, job exploreJob) {
 }
 
 func (s service) runExploration(ctx context.Context, reader string, job exploreJob) (string, []domain.Card, bool, error) {
-	rows, err := s.db.Query(ctx, q.Exploration["History"], reader, job.Work, job.sessionID, job.Chapter, job.Scene, job.version)
+	rows, err := s.db.Query(ctx, q.Exploration["History"], reader, job.Work, job.sessionID, job.Chapter, job.Scene, job.version, job.anchor)
 	if err != nil {
 		return "", nil, true, err
 	}

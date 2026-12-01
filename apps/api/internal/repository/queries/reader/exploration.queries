@@ -51,9 +51,20 @@ SELECT session_id::text,chapter,scene FROM exploration_sessions WHERE reader_id=
 -- name: Position
 UPDATE exploration_sessions SET chapter=$4,scene=$5 WHERE reader_id=$1 AND work=$2 AND session_id=$3
 
+-- name: ReadAnchor
+WITH chapters AS (
+ SELECT c.card->>'href' href FROM published_chapters c WHERE (c.v,c.slug)=($4,$3)
+ UNION ALL
+ SELECT e.chapter->>'href' FROM published_extensions e WHERE (e.v,e.slug)=($4,$3)
+)
+SELECT CASE WHEN p.percent<100 THEN coalesce(nullif(p.anchor,''),'unresolved') ELSE '' END
+FROM reader_positions p
+WHERE p.reader_id=$1 AND (p.href='/work/'||$2||'/chapter/'||$3 OR p.href IN (SELECT href FROM chapters))
+ORDER BY p.recorded_at DESC,p.href LIMIT 1
+
 -- name: Submit
-INSERT INTO exploration_turns(reader_id,work,session_id,client_id,question,chapter,scene,version_id)
-VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT DO NOTHING
+INSERT INTO exploration_turns(reader_id,work,session_id,client_id,question,chapter,scene,version_id,reading_anchor)
+VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT DO NOTHING
 
 -- name: Replay
 SELECT question,chapter,scene FROM exploration_turns WHERE reader_id=$1 AND work=$2 AND session_id=$3 AND client_id=$4
@@ -65,17 +76,17 @@ WHERE reader_id=$1 AND work=$2 AND session_id=$3 ORDER BY created_at,run_id
 -- name: Claim
 UPDATE exploration_turns t SET lease_until=now()+interval '160 seconds',attempts=attempts+1
 WHERE reader_id=$1 AND work=$2 AND session_id=$3 AND status='running' AND (lease_until IS NULL OR lease_until<=now())
-RETURNING run_id::text,question,chapter,scene,version_id,attempts,
+RETURNING run_id::text,question,chapter,scene,version_id,reading_anchor,attempts,
  coalesce((SELECT w.name FROM published_worlds w WHERE (w.slug,w.version_id)=(t.work,t.version_id)),''),
  coalesce((SELECT w.edition FROM published_worlds w WHERE (w.slug,w.version_id)=(t.work,t.version_id)),'')
 
 -- name: History
 SELECT question,answer FROM (SELECT question,answer,created_at,run_id FROM exploration_turns
-WHERE reader_id=$1 AND work=$2 AND session_id=$3 AND chapter=$4 AND scene=$5 AND version_id=$6 AND status='completed'
+WHERE reader_id=$1 AND work=$2 AND session_id=$3 AND chapter=$4 AND scene=$5 AND version_id=$6 AND reading_anchor=$7 AND status='completed'
 ORDER BY created_at DESC,run_id DESC LIMIT 6) h ORDER BY created_at,run_id
 
 -- name: Scope
-SELECT work,chapter,scene,version_id FROM exploration_turns WHERE run_id=$1 AND status='running'
+SELECT work,chapter,scene,version_id,reading_anchor FROM exploration_turns WHERE run_id=$1 AND status='running'
 
 -- name: Record
 INSERT INTO exploration_calls(run_id,tool,query,cards) SELECT run_id,$2,$3,$4::jsonb FROM exploration_turns
