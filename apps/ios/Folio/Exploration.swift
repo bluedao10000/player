@@ -8,6 +8,12 @@ struct ExplorationContext: Hashable {
   var person: String?
   var session: String?
 
+  func inSession(_ id: String?) -> Self {
+    var context = self
+    context.session = id
+    return context
+  }
+
   var path: String { "exploration/" + work }
   var position: [String: String] { ["chapter": chapter, "scene": scene] }
 }
@@ -105,6 +111,22 @@ struct ExplorationEntry: View {
   }
 }
 
+struct ExplorationDetail<Reading: View>: View {
+  let context: ExplorationContext
+  @ViewBuilder let reading: (String?) -> Reading
+  @Environment(Shelf.self) private var shelf
+  @Environment(\.scenePhase) private var phase
+
+  var body: some View {
+    if let reader = shelf.user, shelf.token != nil {
+      ExplorationConversation(context: context, phase: phase, reading: reading)
+        .id(reader.id)
+    } else {
+      DetailScroll { reading(context.session) }
+    }
+  }
+}
+
 struct ExplorationScreen: View {
   let context: ExplorationContext
   @Environment(Shelf.self) private var shelf
@@ -113,7 +135,7 @@ struct ExplorationScreen: View {
   var body: some View {
     Group {
       if let reader = shelf.user, shelf.token != nil {
-        ExplorationConversation(context: context, phase: phase)
+        ExplorationConversation<EmptyView>(context: context, phase: phase, reading: nil)
           .id(reader.id)
       } else {
         DetailScroll {
@@ -131,9 +153,10 @@ struct ExplorationScreen: View {
   }
 }
 
-private struct ExplorationConversation: View {
+private struct ExplorationConversation<Reading: View>: View {
   let context: ExplorationContext
   let phase: ScenePhase
+  let reading: ((String?) -> Reading)?
   @Environment(Shelf.self) private var shelf
   @State private var history: ExplorationHistory?
   @State private var selected: String?
@@ -148,11 +171,32 @@ private struct ExplorationConversation: View {
   @State private var busy = false
   @State private var positionSaved = false
   @State private var refresh = 0
+  @State private var revealHistory = 0
 
   private var running: ExplorationTurn? { history?.turns.first { $0.status == .running } }
 
   var body: some View {
-    DetailScroll {
+    ScrollViewReader { scroll in
+      DetailScroll {
+        if reading == nil || revealHistory > 0 {
+          historyContent.id("exploration-history")
+        }
+        reading?(history?.sessionId ?? selected ?? context.session)
+      }
+      .onChange(of: revealHistory) {
+        scroll.scrollTo("exploration-history", anchor: .top)
+      }
+    }
+    .safeAreaInset(edge: .bottom) { composer }
+    .scrollDismissesKeyboard(.interactively)
+    .task(id: "\(phase)-\(busy)-\(refresh)-\(selected ?? "")") {
+      guard phase == .active, !busy else { return }
+      await restore()
+    }
+  }
+
+  private var historyContent: some View {
+    VStack(alignment: .leading, spacing: 18) {
       if !context.edition.isEmpty || !context.location.isEmpty {
         Text([context.edition, context.location].filter { !$0.isEmpty }.joined(separator: " · "))
           .foregroundStyle(mist)
@@ -193,7 +237,8 @@ private struct ExplorationConversation: View {
         VStack(alignment: .leading, spacing: 10) {
           Text(turn.question).font(.headline)
           if !turn.answer.isEmpty {
-            Prose(text: turn.answer).accessibilityIdentifier("exploration-answer")
+            Prose(text: turn.answer).accessibilityIdentifier(
+              turn.id == history?.turns.last?.id ? "exploration-latest-answer" : "exploration-answer")
           }
           if let status = turn.statusLabel { Text(status).font(.footnote).foregroundStyle(mist) }
           if (turn.status == .interrupted || turn.status == .failed) && running == nil && attempt == nil {
@@ -225,12 +270,6 @@ private struct ExplorationConversation: View {
         }
         Divider()
       }
-    }
-    .safeAreaInset(edge: .bottom) { composer }
-    .scrollDismissesKeyboard(.interactively)
-    .task(id: "\(phase)-\(busy)-\(refresh)-\(selected ?? "")") {
-      guard phase == .active, !busy else { return }
-      await restore()
     }
   }
 
@@ -272,6 +311,7 @@ private struct ExplorationConversation: View {
     let question = String(draft.trimmingCharacters(in: .whitespacesAndNewlines).prefix(600))
     guard !question.isEmpty else { return }
     composerFocused = false
+    if reading != nil { revealHistory += 1 }
     send(ExplorationQuestion(
       question: context.person.map { "关于\($0)：\(question)" } ?? question,
       chapter: context.chapter.isEmpty ? history.chapter : context.chapter,

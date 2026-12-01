@@ -2,17 +2,16 @@ import SwiftUI
 
 struct Destination: View {
   let page: Page
-  @Environment(Shelf.self) private var shelf
-
   var body: some View {
     switch page {
     case .exploration(let context):
       ExplorationScreen(context: context)
     case .world(let work, let session):
       RemotePage(path: "works/" + work) { (w: World) in
-        DetailScroll {
+        let context = ExplorationContext(work: work, title: w.work.title, edition: w.work.edition, session: session)
+        ExplorationDetail(context: context) { session in
           Cover(path: w.work.image, title: w.work.title, label: w.work.edition)
-          ExplorationEntry(context: .init(work: work, title: w.work.title, edition: w.work.edition, session: session))
+          ExplorationEntry(context: context.inSession(session))
           Prose(text: w.premise)
           Links(title: "角色", items: w.characters) { .person(work, $0, session) }
           ForEach(Array(w.stories.enumerated()), id: \.offset) { _, story in
@@ -42,21 +41,18 @@ struct Destination: View {
           work: work, title: s.worldTitle ?? s.scene.title, edition: s.edition ?? "",
           chapter: s.chapter.slug, scene: s.scene.slug, location: s.scene.title, session: session
         )
-        DetailScroll {
+        ExplorationDetail(context: context) { session in
           Cover(
             path: s.scene.image ?? s.chapter.image, title: s.scene.title, label: s.scene.subtitle)
           Prose(text: s.text)
-          ExplorationEntry(context: context)
+          ExplorationEntry(context: context.inSession(session))
           NavigationLink(value: Page.chapter(work, s.chapter.slug, s.anchor, session)) {
             Label("回到章节", systemImage: "text.book.closed").frame(maxWidth: .infinity)
           }.buttonStyle(.borderedProminent).foregroundStyle(ink)
           Links(title: "本幕角色", items: s.cast) { .person(work, $0, session) }
         }.navigationTitle(s.scene.title)
           .toolbar { WorldMenu(work: work, href: s.scene.href, session: session) }
-          .task(id: shelf.user?.id) {
-            guard shelf.user != nil else { return }
-            _ = try? await shelf.call(context.path + "/position", context.position, explorationSession: session)
-          }
+
       }
     case .chapter(let work, let slug, let anchor, let session):
       RemotePage(path: "works/\(work)/chapters/\(slug)") { (c: Chapter) in
