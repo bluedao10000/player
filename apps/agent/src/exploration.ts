@@ -189,14 +189,18 @@ async function interrupt(harness: Harness, turnId: string) {
 async function answerTurn(harness: Harness, input: Exploration, signal: AbortSignal) {
   const { turnId, toolToken, ...scope } = input
   const content = JSON.stringify(scope)
-  const digest = createHash('sha256').update(content).digest('hex')
+  // Display labels can be added or refreshed between attachments. The reader's
+  // question, reading scope and scoped history identify the immutable request.
+  const { workTitle: _title, edition: _edition, ...identity } = scope
+  const fingerprint = (value: string) => createHash('sha256').update(value).digest('hex')
+  const digest = fingerprint(JSON.stringify(identity))
   const conversationId = await harness.commit(async (tx) => {
     const turn = await tx.doc(turns, turnId, null)
     if (turn.cancelled) throw new CancelledTurn()
-    if (turn.digest && turn.digest !== digest) throw new InputError()
+    if (turn.digest && turn.digest !== digest && turn.digest !== fingerprint(content)) throw new InputError()
+    turn.digest = digest
     if (turn.conversation === null) {
       turn.conversation = (await tx.createConversation({ ownership: { kind: 'ownerless' } })).id
-      turn.digest = digest
     }
     return turn.conversation as ConversationId
   }, ctx)
