@@ -53,6 +53,7 @@ function documentPage(
   cards: Card[],
   head?: Head,
   body = '',
+  home?: Awaited<ReturnType<typeof discoverHome>>,
 ) {
   const graph = head?.meta.find((m) => m['script:ld+json'])?.['script:ld+json']
   const openGraph = head?.meta.flatMap(m => m.property && m.content
@@ -73,6 +74,7 @@ function documentPage(
 <link data-landing rel="canonical" href="${siteOrigin + path}">
 ${openGraph}
 ${graph ? '<script data-landing type="application/ld+json">' + JSON.stringify(graph).replace(/</g, '\\u003c') + '</script>' : ''}
+${home ? '<script data-landing id="folio-home-data" type="application/json">' + JSON.stringify(home).replace(/</g, '\\u003c') + '</script>' : ''}
 <style>${skeletonStyle}</style>
 <noscript><style>.folio-loading{display:none}.folio-loading~.folio-landing-content{display:block}</style></noscript>
 <!--# include virtual="/folio-assets.html" --></head><body><div id="app">
@@ -118,6 +120,9 @@ export async function landing(url: URL): Promise<Response> {
             title,
           })),
         ],
+        undefined,
+        '',
+        home,
       )
     }
     const kind = path.slice(1)

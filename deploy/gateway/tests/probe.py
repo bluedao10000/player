@@ -90,6 +90,16 @@ assert headers["strict-transport-security"] and headers["x-content-type-options"
 assert "测试章节正文".encode() in html and b'application/ld+json' in html
 assert b'<link data-landing rel="canonical" href="https://www.folio.example/story/night-courier">' in html
 assert b'<!--#' not in html
+status, headers, home = https(site, "/")
+assert (status, headers["x-folio-home-cache"], headers["cache-control"]) == (
+    200, "MISS", "no-cache, must-revalidate"
+), headers
+payload = re.search(rb'<script data-landing id="folio-home-data" type="application/json">(.+?)</script>', home)[1]
+assert "featured" in json.loads(payload)
+assert b'<!--#' not in home
+assert https(site, "/")[1]["x-folio-home-cache"] == "HIT"
+assert https(site, "/?utm_source=test")[1]["x-folio-home-cache"] == "BYPASS"
+assert https(site, "/", "POST")[0] == 405
 alias = https(site, "/work/tidepost/chapter/night-courier?utm_source=test")
 assert alias[0] == 308 and alias[1]["location"].endswith("/story/night-courier?utm_source=test"), alias
 assert https(site, "/work/absent")[0] == 404

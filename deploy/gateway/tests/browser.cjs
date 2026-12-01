@@ -20,6 +20,10 @@ async function check() {
     })
     const site = 'https://www.folio.example'
     const loading = await browser.newPage({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true })
+    const discoveryRequests = []
+    loading.on('request', request => {
+      if (new URL(request.url()).pathname === '/api/v1/knowledge/discovery') discoveryRequests.push(request.url())
+    })
     let releaseScripts
     const scriptsReady = new Promise(resolve => { releaseScripts = resolve })
     await loading.route('**/assets/*.js', async route => {
@@ -33,6 +37,7 @@ async function check() {
       releaseScripts()
       await loading.locator('.folio-lead h1').waitFor({ state: 'visible' })
       assert.equal(await loading.locator('.folio-loading').count(), 0)
+      assert.deepEqual(discoveryRequests, [])
     } finally {
       releaseScripts()
       await loading.close()

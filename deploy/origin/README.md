@@ -38,3 +38,17 @@ gz up -d --wait postgres
 6. 启动 `gz --profile workers up -d --wait research-agent model-egress`，在其命名空间验证 mTLS 正反例、授权模型列表和预算配置。再运行 `gz --profile workers up -d sync sync-media`，观察日志、一次批准的研究/媒体运行、计量回执和唯一发布指针；容器 running 本身不能证明正在正确领取。迁移原 refresh 定时器与输入文件。切换期间仅运行一套定时器/每条 lane 的一个领取者。
 7. 安装本目录 [接收包装脚本](receive.sh) 为不可由 SSH 登录身份修改的 forced command，固定 /opt/player 检出与 /etc/player-gz/settings。执行 Docker 的权限等同宿主管理权限，限制为固定命令（专用 restrict 密钥、禁 shell/端口转发，不给通用 Docker socket）。原 receiver 固定查找入口节点容器名和网络，不能直接复制。业务节点沿用[既有 timer](../../apps/sync/ops/reader-release/folio-reader-release.timer)，将配对 service 换成[业务节点发送单元](folio-reader-release.service)。sender.env 只放制作库发布身份 DATABASE_URL 与 READER_PUBLIC_URL；发送容器通过 Docker 网络读制作库及只读原件。PUBLISH_SSH_DIR 内的 ssh_config 以 folio-reader 为别名，HostName 指向仅在私有网桥开放的业务节点接收 sshd，可使用 host.docker.internal 和实际监听端口。指定 /publish 下的 IdentityFile 与 UserKnownHostsFile、IdentitiesOnly yes、StrictHostKeyChecking yes，私钥仅由发送容器 UID 65534 可读。用一次已授权定稿验证段落、iOS、图片 SHA、同定稿重复投递只产生原回执，再启用定时器。
 8. 依照[网络矩阵](../../docs/部署架构.md)接入 PostgreSQL 与图片备份。分别还原并核对发布回执、图片 SHA-256、读者订单和用量。
+
+## 入口节点直连公开读取
+
+使用 Docker Compose 2.33.1 或以上和支持动态上游 DNS 的 Nginx 1.27.3 或以上。先确认业务节点宿主网卡的绑定地址和 80 端口占用。业务节点安全组仅须允许入口节点公网地址的 `/32` 访问 TCP 80。此端口上的连接使用 TLS，证书 SAN 对应 `PUBLIC_READ_TLS_NAME`。准备只供此用途的证书和私钥，分别保存为 `fullchain.pem` 和 `privkey.pem`，并将可验证该证书的 CA 交给入口节点。证书轮换时先在入口节点信任新证书链，再重载业务节点 Nginx 并验证。设置 [.env.example](.env.example) 中的直连变量。
+
+```sh
+docker compose --env-file /etc/player-gz/settings -f deploy/origin/public-read.yaml config --quiet
+docker compose --env-file /etc/player-gz/settings -f deploy/origin/public-read.yaml up -d
+docker compose --env-file /etc/player-gz/settings -f deploy/origin/public-read.yaml exec -T nginx nginx -t
+```
+
+入口只接受入口节点发起的匿名 GET/HEAD，经专用网桥访问公开页面与 Gin 读 API。入口节点切换前，以证书的名称建立 TLS，核对首页和目录返回 200，账户与工作台路径返回 404，并确认其他来源受拒绝。入口节点设置与恢复步骤见[网关手册](../gateway/README.md#业务节点公开读取直连)。
+
+生产宿主机还通过 `folio-public-read-firewall.service` 在 Docker 端口转换前限制来源。规则位于 `/etc/player-gz/public-read/ingress.nft`。检查公网网卡、目标 IPv4、入口节点源 IPv4 和 TCP 80 后再更新规则。用 `nft list table inet folio_public_read` 查看实际生效规则与拒绝计数。

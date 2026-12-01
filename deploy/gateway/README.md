@@ -1,6 +1,6 @@
 # Folio 公网 Nginx
 
-`www.folio.example` 提供 Vite 构建的 SPA，`img.folio.example` 提供业务节点图片库。两个域名使用同一份 Nginx 配置和同一份正式构建。Gin 读 API 和读者业务接口走私网。图片管理只在受限网络使用。旧工作台和编辑路径返回 404。
+`www.folio.example` 由入口节点 Nginx 提供 Vite 构建的 SPA。业务节点运行 Gin、Reader API 和图片库。公开响应式 WebP 由 Cloudflare Worker 从私有 R2 桶读取，原图和自定义转换请求经 `img.folio.example` 回源。图片管理只在业务节点受限网络使用。旧工作台和编辑路径返回 404。[R2 发布与回填](../cloudflare/published-images/README.md)
 
 ## 部署前准备
 
@@ -30,7 +30,7 @@ deploy/gateway/scripts/deploy.sh docker /etc/folio-edge/settings
 
 ## 独立 Nginx
 
-使用带 HTTP/2 模块的 Nginx 1.25.1 或以上版本，并准备 Node 24、Python 3、rsync。设置 `NGINX_WORKER_USER`、`TLS_FULLCHAIN`、`TLS_PRIVATE_KEY`、`EDGE_CONFIG_DIR`。确保 worker 可写 `IMAGE_CACHE_DIR` 且可读 `SITE_ROOT`。以能管理 Nginx 的账号运行下令，所用服务单元应以同一 `nginx.conf` 启动。
+使用带 HTTP/2 模块的 Nginx 1.25.1 或以上版本，并准备 Node 24、Python 3、rsync。设置 `NGINX_WORKER_USER`、`TLS_FULLCHAIN`、`TLS_PRIVATE_KEY`、`EDGE_CONFIG_DIR`。确保 worker 可写 `IMAGE_CACHE_DIR` 和 `HOME_CACHE_DIR` 且可读 `SITE_ROOT`。以能管理 Nginx 的账号运行下令，所用服务单元应以同一 `nginx.conf` 启动。
 
 ```sh
 deploy/gateway/scripts/deploy.sh native /etc/folio-edge/settings
@@ -44,14 +44,19 @@ deploy/gateway/scripts/deploy.sh native /etc/folio-edge/settings
 
 `www` 与 `img` 的代理 DNS 记录指向同一 Tunnel。切换前先从公网校验图片证书、原件摘要和变体，再切换站点入口。切换时暂停发布定时器，确认在途任务完成并更新发送端和接收端，验证公开读链路后恢复。
 
+## 业务节点公开读取直连
+
+经[业务节点入口](../origin/README.md#入口节点直连公开读取)验证后，在入口节点设置 `PUBLIC_READ_UPSTREAM` 为业务节点公网地址和 TCP 端口，`PUBLIC_READ_TLS_NAME` 为证书 SAN，`PUBLIC_READ_CA_BUNDLE` 为 Nginx 可读的专用信任证书路径。重新渲染并验证 Nginx 配置后加载。该设置适用于公开 HTML、索引和 Gin 查询。认证、iOS、支付通知与图片回源仍使用私网服务。移除三个设置再渲染和加载，公开查询即恢复走私网。
+
 ## 路由、缓存与验收
 
 | 入口 | 行为 |
 | --- | --- |
+| `www /` | 入口节点 Nginx 共享缓存不带查询参数的公开首页 60 秒。Reader API 将首页卡片写入 HTML，首次打开时 SPA 直接使用这份数据。浏览器每次重新验证 HTML，可通过 `X-Folio-Home-Cache` 核对网关命中 |
 | `www /work/*`、`/story/*` | SPA 入口，HTML 须重新验证。浏览器经同源白名单读取 Gin |
 | `www /assets/*` | 仅返回存在的文件，带构建 hash 的文件缓存一年，Gzip 压缩文本资源 |
 | `www /reader-auth/*`、`/ios-account/*`、`/ios-data/*`、`/api/billing/alipay/notify` | 私网 Reader API 保留 Cookie、App 凭证和支付原始表单。iOS 上线须使用支持独立图片域名的客户端版本 |
-| `img /i/*` | 只读代理。转发 Range 和验证器，保持源 Content-Type。公开原件缓存一年，变体一天。共享缓存只存明确公开的完整响应。签名、携带凭据及 Range 请求绕过共享缓存 |
+| `img /i/*` | 公共尺寸档位优先由 Worker 从 R2 读取，可用 `X-Folio-Image` 核对。业务节点源站转发 Range 和验证器并保留源 Content-Type。Nginx 仅缓存明确公开的完整响应。签名、携带凭据及 Range 请求绕过共享缓存 |
 | `/healthz`、`/readyz` | 检查 Nginx 与各站就绪。站点就绪检查入口 HTML，图片就绪请求业务节点 |
 | 两站 HTTPS | 未知主机拒绝，HTTP 升级到 HTTPS。图片 CORS 允许配置的站点 Origin，公开图片可跨域嵌入 |
 
@@ -67,3 +72,5 @@ curl -sSI "https://img.folio.example/i/$PUBLIC_IMAGE_SHA?format=webp&w=600"
 公网验收应在移动端直达章节和场景并核对段落回跳。用真实样本核对响应摘要、图片缓存命中、登录与支付回调，并确认两个域名对外提供完整证书链。访问日志记录规范化路径、上游状态、耗时与缓存状态。
 
 使用 Playwright 运行 390px 浏览器用例时，设置 `EDGE_SMOKE_BROWSER=1` 及可解析 Playwright 模块的 `NODE_PATH`。浏览器用例使用隔离监听器，并记录独立图片域名的实际资源请求。
+
+设置 `EDGE_SMOKE_DIRECT=1` 可在隔离环境验证直连 TLS、业务节点来源限制和公开读取白名单。
