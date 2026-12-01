@@ -1,5 +1,5 @@
 import type { ChapterCard, CharacterCard, SceneCard, WorldOverview } from '@anime/shared/knowledge'
-import type { ExplorationPosition, ExplorationTurn } from '@anime/shared/exploration'
+import type { ExplorationPosition } from '@anime/shared/exploration'
 import { naruto, type StoryTopic } from './work-chat-naruto'
 
 export type StoryGuide = {
@@ -62,26 +62,26 @@ function editionPlan(world: WorldOverview, chapters: ChapterCard[]) {
   const premise = world.reader_intro?.premise?.trim() || work.intro?.trim()
   const setting = world.reader_intro?.setting?.trim() || world.world_setting?.trim()
   const text = first?.intro?.trim() || (first ? premise || `从《${first.title}》开始读。` :
-    (premise || setting || world.characters.length ? `先认识《${work.title}》。` : '这里还没有收录章节。'))
+    (premise || setting || world.characters.length ? `先认识《${work.title}》。` : '章节还在整理中。'))
   const chapterTopics = questionsFor(chapters, 5, c => c.title,
-    name => original ? `读一段《${name}》好吗？` : `《${name}》开头发生了什么？`,
+    name => original ? `带我看看《${name}》这段` : `《${name}》一开场发生了什么？`,
     (c, i) => c.label || `第 ${i + 1} 篇`, (chapter, question) => ({ kind: 'chapter', chapter, question }))
-  if (chapterTopics.length && !original) chapterTopics[0].question = film ? '电影开头发生了什么？' : '这一集开头发生了什么？'
+  if (chapterTopics.length && !original) chapterTopics[0].question = film ? '电影开场讲了什么？' : '这集一上来发生了什么？'
   const people = world.characters.filter(p => p.slug && p.name?.trim())
-  const characterTopics = questionsFor(people, 5, p => p.name, name => `${name}是谁？`,
+  const characterTopics = questionsFor(people, 5, p => p.name, name => `${name}是什么来头？`,
     (p, i) => p.role || `角色 ${i + 1}`, (person, question) => ({ kind: 'character', person, question }))
   const scenes = world.scenes.filter(s => s.slug && s.title?.trim() && s.place?.trim() && chapters.some(c => c.slug === s.chapter_slug))
-  const sceneTopics = questionsFor(scenes, 3, s => s.title, name => `「${name}」发生在哪里？`,
+  const sceneTopics = questionsFor(scenes, 3, s => s.title, name => `「${name}」这场戏在哪发生的？`,
     (s, i) => chapters.find(c => c.slug === s.chapter_slug)?.title || `场景 ${i + 1}`,
     (scene, question) => ({ kind: 'scene', scene, chapter: chapters.find(c => c.slug === scene.chapter_slug)!, question }))
   const groups: Group[] = [
-    { title: original ? '读原创故事' : film ? '读全片导读' : '跟着分集读', topics: chapterTopics },
-    { title: '认识角色', topics: characterTopics }, { title: '故事中的场景', topics: sceneTopics },
+    { title: original ? '读几段故事' : film ? '聊电影' : '按集聊', topics: chapterTopics },
+    { title: '聊角色', topics: characterTopics }, { title: '看场景', topics: sceneTopics },
   ]
   const info: GuideTopic[] = []
-  if (setting && setting !== text) info.push({ kind: 'info', title: '故事背景', text: setting, question: `《${work.title}》的故事背景是什么？` })
-  if (premise && premise !== text && premise !== setting) info.push({ kind: 'info', title: '作品简介', text: premise, question: `《${work.title}》讲的是什么故事？` })
-  if (info.length) groups.push({ title: '认识这部作品', topics: info })
+  if (setting && setting !== text) info.push({ kind: 'info', title: '故事背景', text: setting, question: `这部作品的世界观是怎样的？` })
+  if (premise && premise !== text && premise !== setting) info.push({ kind: 'info', title: '作品简介', text: premise, question: `没看过这部，大概讲了什么？` })
+  if (info.length) groups.push({ title: '入坑速览', topics: info })
   return {
     opening: { title: first?.title || work.title, text, characterSlugs: mentionedCharacters(world, text),
       question: groups.flatMap(g => g.topics)[0]?.question ?? null },
@@ -124,20 +124,4 @@ export function getStoryGuide(world: WorldOverview): StoryGuide {
     }
   }
   return { opening, groups: groups.map(g => ({ title: g.title, questions: g.topics.map(t => t.question) })), positions }
-}
-
-export function nextStoryQuestion(world: WorldOverview, turns: ExplorationTurn[]) {
-  const last = turns.at(-1)
-  if (last?.status !== 'completed' || !last.cards?.length) return
-  const scene = world.scenes.find(s => last.cards.some(c => c.kind === 'scene' && c.href === s.href))
-  const person = world.characters.find(p => last.cards.some(c => ['character', 'person'].includes(c.kind) && c.href === p.href))
-  const chapter = readableChapters(world).find(c => c.slug === last.chapter && c.href &&
-    last.cards.some(card => card.kind === 'evidence' && card.href.startsWith(c.href + '#')))
-  const candidates = [
-    scene && `「${scene.title}」这一幕发生了什么？`,
-    person && `这段剧情里，${person.name}做了什么？`,
-    chapter && `《${chapter.title}》的这段剧情里，事情是按什么顺序发生的？`,
-  ]
-  const question = candidates.find(q => q && !turns.some(turn => questionKey(turn.question) === questionKey(q)))
-  if (question) return { question, position: { chapter: last.chapter, scene: last.scene } }
 }

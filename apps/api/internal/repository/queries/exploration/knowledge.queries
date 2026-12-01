@@ -84,7 +84,7 @@ WITH native AS (
    OR p.ordinality<(SELECT position FROM native_passage_cutoff))
   AND ($6='' OR p.ordinality<=(SELECT position FROM paragraph_cutoff))
 ), native_cast AS (
- SELECT c.slug,c.name,c.original_name,c.card->>'href' href,a.source
+ SELECT c.slug,c.name,c.original_name,c.card->>'role' role,c.card->>'href' href,a.source
  FROM published_characters c
  JOIN LATERAL (
   SELECT e.uri||' · '||e.locator source
@@ -97,7 +97,7 @@ WITH native AS (
  ) a ON true
  WHERE c.v=$2
 ), extension_cast_in_scope AS (
- SELECT p->>'slug' slug,p->>'name' name,v.source,e.scene_slug,v.position
+ SELECT p->>'slug' slug,p->>'name' name,p->>'role' role,v.source,e.scene_slug,v.position
  FROM extension e CROSS JOIN LATERAL jsonb_array_elements(e.people) p
  JOIN verified_passages v ON v.position=(p->>'beat')::int
  WHERE p->>'slug' IS NOT NULL AND strpos(v.value->>'text',p->>'name')>0
@@ -137,12 +137,12 @@ WITH native AS (
  FROM extension e JOIN verified_passages p ON (p.value->'anchors') ? ('passage-'||e.scene_slug)
  UNION ALL
  SELECT 'character/'||c.slug,'character',c.name,
-  CASE WHEN $4='' THEN '在本章出场' ELSE '在本场景出场' END,c.href,c.source,0,
+  concat_ws(' · ',nullif(c.role,''),CASE WHEN $4='' THEN '在本章出场' ELSE '在本场景出场' END),c.href,c.source,0,
   coalesce(c.original_name,'')||' '||c.slug
  FROM native_cast c
  UNION ALL
  SELECT 'character/'||c.slug,'character',c.name,
-  CASE WHEN $4='' THEN '在本章出场' ELSE '在当前场景对应的段落出场' END,
+  concat_ws(' · ',nullif(c.role,''),CASE WHEN $4='' THEN '在本章出场' ELSE '在当前场景对应的段落出场' END),
   '/work/'||$1||'/character/'||c.slug,c.source,0,c.slug
  FROM extension_cast_in_scope c
  WHERE EXISTS(SELECT FROM published_characters b WHERE (b.v,b.slug)=($2,c.slug))
@@ -161,11 +161,29 @@ WITH native AS (
  FROM extension e JOIN extension_cast_in_scope a ON a.scene_slug=e.scene_slug
  JOIN extension_cast_in_scope b ON (b.scene_slug,b.position)=(a.scene_slug,a.position) AND a.slug<b.slug
  JOIN verified_passages p ON p.position=a.position AND (p.value->'anchors') ? ('passage-'||e.scene_slug)
+), scoped_cards AS (
+ SELECT * FROM cards
+ UNION ALL
+ -- Identify a reader's previously mentioned character without attributing an appearance in this scene.
+ (SELECT DISTINCT ON (p.slug) 'profile/'||p.slug,'character',p.name,'角色图鉴 · '||(p.card->>'role'),
+  p.card->>'href',e.source,e.position,p.slug||' '||coalesce(p.card->>'original_name','')
+ FROM (
+  SELECT c.slug,c.name,c.card FROM published_characters c WHERE c.v=$2 AND EXISTS(
+   SELECT FROM chapter_appearances a WHERE (a.v,a.chapter,a.person)=(c.v,$3,c.slug))
+  UNION ALL
+  SELECT x.slug,x.card->>'name',x.card FROM extension_cast x JOIN extension e ON (x.v,x.topic)=(e.v,e.topic)
+ ) p
+ JOIN cards e ON e.kind='evidence' AND e.id<>'edition' AND strpos(e.text,p.name)>0
+ WHERE $5='resolve_entity' AND $4<>'' AND nullif(p.card->>'role','') IS NOT NULL
+   AND NOT EXISTS(SELECT FROM cards c WHERE c.kind='character' AND c.href=p.card->>'href')
+ ORDER BY p.slug,e.position,e.id)
 )
-SELECT $1||'/'||$2::text||'/'||CASE WHEN id='edition' THEN id ELSE $3||'/'||id END,kind,title,text,href,source,aliases
-FROM cards
+SELECT $1||'/'||$2::text||'/'||CASE WHEN id='edition' THEN id ELSE $3||'/'||id END,kind,title,text,href,source,aliases,position
+FROM scoped_cards c
 WHERE nullif(text,'') IS NOT NULL AND nullif(href,'') IS NOT NULL AND nullif(source,'') IS NOT NULL
- AND ($6='' OR kind='evidence')
+ AND ($6='' OR kind='evidence' OR ($5='resolve_entity' AND kind='character' AND EXISTS (
+   SELECT FROM cards p WHERE p.kind='evidence' AND p.id<>'edition' AND strpos(p.text,c.title)>0
+ )))
  AND CASE $5
   WHEN 'resolve_entity' THEN kind IN ('character','scene') OR id='edition'
   WHEN 'get_relations' THEN kind='relation'

@@ -9,8 +9,8 @@ type LinkTo = (href: string) => string | undefined
 
 export function scopeOf(world: WorldOverview) {
   const scope = world.completed_scope
-  if (!scope) return `已收录 ${readableChapters(world).length} 章`
-  return world.work.format === 'film' ? '已收录全片' : `已收录第 ${scope.first}–${scope.last} 集`
+  if (!scope) return `可聊 ${readableChapters(world).length} 章`
+  return world.work.format === 'film' ? '全片可聊' : `可聊第 ${scope.first}–${scope.last} 集`
 }
 
 function Chapters({ chapters, film, linkTo }: { chapters: ChapterCard[]; film: boolean; linkTo: LinkTo }) {
@@ -31,8 +31,8 @@ export function WorkInfo({ world, toStory, linkTo }: { world: WorldOverview; toS
     <ResponsiveArtwork className="wc-cover" reference={work.hero_asset_key} sizes="220px" widths={[240,480]} alt="" />
     <p className="wc-book-title">{work.title}</p><small>{work.edition_label}</small>
     <nav aria-label="作品导航" className="wc-index">
-      <button type="button" onClick={toStory}><Icon name="book" size={16}/>作品故事</button>
-      <details open><summary>章节目录</summary>{chapters.length ? <Chapters linkTo={linkTo} chapters={chapters} film={work.format === 'film'}/> : <p>还没有收录章节。</p>}</details>
+      <button type="button" onClick={toStory}><Icon name="book" size={16}/>聊剧情</button>
+      <details open><summary>章节目录</summary>{chapters.length ? <Chapters linkTo={linkTo} chapters={chapters} film={work.format === 'film'}/> : <p>章节还在整理中。</p>}</details>
       {!!world.characters.length && <details><summary>角色图鉴</summary><Cast linkTo={linkTo} people={world.characters}/></details>}
       {!!world.scenes.length && <details><summary>故事中的场景</summary><ul className="wc-list">{world.scenes.map(s => <li key={s.slug}><a href={linkTo(s.href)}>{s.title}</a></li>)}</ul></details>}
     </nav>
@@ -56,7 +56,7 @@ export function StoryClues({ world, cards, openingCharacters, linkTo }: {
   const setting = world.reader_intro?.setting || world.world_setting
   const storylines = world.storylines.filter(line => line.intro)
   return <div className="wc-clues">
-    {passages.length > 0 && <section><SectionHeader>回答引用的段落</SectionHeader>
+    {passages.length > 0 && <section><SectionHeader>这段出自</SectionHeader>
       <ul className="wc-list">{passages.map(card => <li key={card.id}><a href={linkTo(card.href)}>
         {card.title}<small>{card.text}</small>
       </a></li>)}</ul>

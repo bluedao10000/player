@@ -94,6 +94,14 @@ func TestPublishedKnowledgeScope(t *testing.T) {
 			t.Fatalf("later or unbounded fact in paragraph scope: %+v", card)
 		}
 	}
+	people, err := LookupAt(ctx, db, work, "night-courier", "", "resolve_entity", "阿澪", version, "reading-inscription")
+	if err != nil || len(people) != 1 || !strings.Contains(people[0].Text, "夜班邮差") {
+		t.Fatalf("reader cannot identify a character named in the cited passage: %+v, %v", people, err)
+	}
+	people, err = LookupAt(ctx, db, work, "last-ferry", "", "resolve_entity", "渡船船长", version, "reading-waiting")
+	if err != nil || len(people) != 0 {
+		t.Fatalf("character outside the read paragraphs: %+v, %v", people, err)
+	}
 	cards, err = LookupAt(ctx, db, work, "night-courier", "", "get_context", "", version, "unresolved")
 	if err != nil || len(cards) != 0 {
 		t.Fatalf("unresolved paragraph scope=%+v err=%v", cards, err)
