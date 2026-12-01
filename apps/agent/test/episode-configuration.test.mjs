@@ -29,9 +29,22 @@ test('new episodes inherit verified origins, evidence order and existing portrai
   const portrait = { sourceSHA: 'b'.repeat(64), referenceURL: 'https://assets.example.test/existing.webp' }
   const withPortrait = { ...template, portraitReferences: { example: portrait } }
   const portraitDraft = { ...draft, artCharacter: 'example', artBrief: '示例角色读信' }
-  assert.deepEqual(compileEpisode(withPortrait, located, portraitDraft).art, {
-    ...portrait, character: 'example', brief: '示例角色读信',
+  const art = compileEpisode(withPortrait, located, portraitDraft).art
+  assert.equal(art.referenceURL, portrait.referenceURL)
+  assert.equal(art.sourceSHA, portrait.sourceSHA)
+  assert.equal(art.character, 'example')
+  assert.equal(art.referenceName, '示例角色')
+  assert.equal(art.anchor.chapter, draft.slug)
+  assert.equal(art.anchor.scene, draft.sceneSlug)
+  assert.equal(art.anchor.source, 'guide-10#2')
+  assert.ok(art.anchor.quote.includes('An old friend'))
+  assert.deepEqual(art.anchor.cast, ['示例角色'])
+  assert.ok(!art.companion)
+  const partner = { slug: 'second', name: '同伴', beat: 2, evidence: 'An old friend' }
+  const two = compileEpisode({ ...withPortrait, people: [...template.people, partner], portraitReferences: { example: portrait, second: template.art } }, located, {
+    ...portraitDraft, people: [...portraitDraft.people, partner], artBrief: '示例角色与同伴读信',
   })
+  assert.deepEqual(two.art.companion, { ...template.art, character:'second', name:'同伴' })
   assert.throws(() => compileEpisode(withPortrait, located, draft), /肖像/)
   assert.throws(() => compileEpisode(withPortrait, located, { ...portraitDraft, sceneBeat: 3 }))
 

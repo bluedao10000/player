@@ -14,7 +14,7 @@ export const Route = createFileRoute('/characters')({
       { title: siteTitle('角色图鉴') },
       {
         name: 'description',
-        content: '跨作品认识角色，阅读人物介绍，找到他们出场的章节。',
+        content: '想再见到哪个角色？顺着出场章节，翻回你记得的那一幕。',
       },
     ],
   }),

@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import test from 'node:test'
+import sharp from 'sharp'
+import { artPlacements, layoutPreview } from '../src/art-direction.ts'
+import { BACKGROUND_CONTEXT as ctx } from '@earendil-works/chord/context'
+import { createModels } from '@earendil-works/pi-ai/models'
+import { createRegistry, Harness } from '@earendil-works/pi-durable'
+import { openNodeSqliteStorage } from '@earendil-works/pi-durable/storage/sqlite/node'
+
+test('each explicit placement prepares its desktop and phone crop, including off-center framing', async () => {
+  const input = await sharp({create:{width:180,height:240,channels:3,background:'#702322'}})
+    .composite([{input:await sharp({create:{width:180,height:80,channels:3,background:'#2b8275'}}).png().toBuffer(),top:160,left:0}]).png().toBuffer()
+  for (const [use,{desktop,phone}] of Object.entries(artPlacements)) {
+    const preview = await layoutPreview(input,use,50,'小镇 & 码头')
+    const info = await sharp(preview).metadata()
+    assert.deepEqual([info.width,info.height],[desktop[0], desktop[1]+12+phone[1]],use)
+  }
+  assert.notDeepEqual(await layoutPreview(input,'hero',0,'小镇'),await layoutPreview(input,'hero',100,'小镇'))
+})
+
+test('Pi binds two independent portrait digests in order and keeps the evidence on retry', async t => {
+  const dir = await mkdtemp(join(tmpdir(),'folio-art-proof-'))
+  t.after(()=>rm(dir,{recursive:true,force:true}))
+  const previous = process.env.FOLIO_MEDIA_DIR
+  process.env.FOLIO_MEDIA_DIR = dir
+  t.after(() => { if(previous === undefined) delete process.env.FOLIO_MEDIA_DIR; else process.env.FOLIO_MEDIA_DIR = previous })
+  const { mediaStatus, mediaExtension, generationPrompt, reviewPrompt } = await import('../src/media.ts')
+  const registry = createRegistry()
+  registry.install(mediaExtension)
+  const harness = await Harness.open(await openNodeSqliteStorage(join(dir,'test.sqlite')),{registry,models:createModels()},ctx)
+  harness.resume()
+  t.after(()=>harness.close(ctx))
+  const references = []
+  for (const [character,color] of [['旅人','#c83030'],['邮差','#2758ba']]) {
+    const image = await sharp({create:{width:40,height:80,channels:3,background:color}}).webp().toBuffer()
+    const sourceSHA=createHash('sha256').update(image).digest('hex')
+    await writeFile(join(dir,sourceSHA+'.webp'),image)
+    references.push({character,sourceSHA,referenceURL:'https://www.codeiy.com/art/portraits/'+sourceSHA+'.webp'})
+  }
+  const art={...references[0],companion:references[1],kind:'scene',placement:'chapter',series:'示例',edition:'TV 样版',episode:1,title:'送信',brief:'旅人和邮差进门',
+    anchor:{chapter:'letter',scene:'arrival',place:'码头',source:'guide-1#3',quote:'旅人和邮差走进邮局。',cast:['旅人','邮差']}}
+  const job={batch:'cfg-1',slot:1,round:1,focus:50,reason:'',step:'reference',art}
+  for(const prompt of [generationPrompt(job),reviewPrompt(job)]){
+    assert.match(prompt,/guide-1#3/); assert.match(prompt,/旅人和邮差走进邮局/); assert.match(prompt,/TV 样版/)
+  }
+  assert.match(generationPrompt(job),/左侧为旅人，右侧为邮差/)
+  await assert.rejects(mediaStatus(harness,{...job,art:{...art,placement:'portrait'}}),/无效图片任务/)
+  const settled=async input=>{
+    for(let i=0;i<200;i++){
+      const receipt=await mediaStatus(harness,input)
+      if(receipt.state!=='running')return receipt
+      await new Promise(ok=>setTimeout(ok,15))
+    }
+    throw Error('Pi reference timed out')
+  }
+  const receipt=await settled(job)
+  assert.equal(receipt.state,'done')
+  const mixed=await readFile(join(dir,receipt.result.reference))
+  assert.equal(createHash('sha256').update(mixed).digest('hex'),receipt.result.reference_sha)
+  const {info,data}=await sharp(mixed).removeAlpha().raw().toBuffer({resolveWithObject:true})
+  const sample=x=>[...data.subarray((300*info.width+x)*3,(300*info.width+x)*3+3)]
+  assert.ok(sample(240)[0]>sample(240)[2]);assert.ok(sample(720)[2]>sample(720)[0])
+  assert.deepEqual(await settled(job),receipt)
+})

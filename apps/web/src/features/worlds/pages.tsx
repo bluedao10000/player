@@ -19,6 +19,8 @@ import { Save } from '../post/storage'
 import { ReadingProgress } from '../post/progress'
 import { Fragment } from 'react'
 import { Exploration } from './exploration'
+import { explorationSessionId } from '@anime/shared/exploration'
+import { WorkOverview, workSelection } from './work-overview'
 
 export function WorldTrail({ work }: { work: WorldCard }) {
   return (
@@ -100,7 +102,7 @@ export function SceneLink({ scene }: { scene: SceneCard }) {
         <Icon name="compass" />
       )}
       <span>
-        <small>阅读这一幕 · {scene.place}</small>
+        <small>看场景 · {scene.place}</small>
         <strong>{scene.title}</strong>
       </span>
       <Icon name="arrow" />
@@ -195,9 +197,15 @@ function IllustratedOpening({
 
 const isFeatureFilm = (work: WorldCard) => work.format === 'film'
 
-export function WorkPage(world: WorldOverview) {
-  return <Exploration work={world.work} overview={world}
-    chapters={world.storylines.flatMap(line => line.chapters)} scenes={world.scenes} />
+export function WorkPage({ search = '', initialScene, ...world }: WorldOverview & { search?: string; initialScene?: SceneDetail }) {
+  const params = new URLSearchParams(search)
+  const session = explorationSessionId(params.get('session'))
+  const selected = workSelection(world, params)
+  if (session || params.get('explore') === '1') {
+    return <Exploration work={world.work} overview={world} routeSession={session} {...(session ? {} : selected)}
+      chapters={world.storylines.flatMap(line => line.chapters)} scenes={world.scenes} />
+  }
+  return <WorkOverview world={world} selected={selected} initialScene={initialScene}/>
 }
 export function PersonPage({
   work,
@@ -288,7 +296,7 @@ function Sources({ items }: { items: ChapterDetail['attribution'] }) {
     <>
       {links.map((url) => (
         <a key={url} className="world-source" href={url}>
-          资料来源 · {new URL(url).hostname} ↗
+          查看出处 · {new URL(url).hostname} ↗
         </a>
       ))}
     </>
@@ -403,7 +411,7 @@ export function ScenePage({
         </div>
         <Button href={return_to.href}>回到章节 · {chapter.title}</Button>
         <section className="world-section">
-          <SectionHeader>本幕角色</SectionHeader>
+          <SectionHeader>出场角色</SectionHeader>
           <PeopleList people={scene_cast} />
         </section>
         <Exploration work={work} chapter={chapter} scene={scene} />

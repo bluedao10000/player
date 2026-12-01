@@ -19,6 +19,7 @@ import (
 )
 
 type planCast struct {
+	Evidence         string `json:"evidence,omitempty"`
 	Slug, Name, Role string
 	Beat             int
 	ReusePortrait    bool

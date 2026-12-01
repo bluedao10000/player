@@ -55,11 +55,11 @@ export function GuestLibrary({
           <h1>{full ? '我的书架' : '我的'}</h1>
           <p>
             {reader === null
-              ? '访客 · 阅读记录保存在此浏览器'
+              ? '还没登录，书架和阅读进度只保存在这个浏览器里。'
               : reader && reader !== 'error'
                 ? reader.email || '微信读者'
                 : reader === 'error'
-                  ? '读者账户暂时没有载入'
+                  ? '账户暂时打不开。'
                   : '正在打开读者账户…'}
           </p>
           {reader === null && (
@@ -67,7 +67,7 @@ export function GuestLibrary({
               className="return"
               href={'/login?returnTo=' + (full ? '%2Fshelf' : '%2Fme')}
             >
-              登录以同步书架和阅读进度 <Icon name="arrow" size={16} />
+              登录同步记录 <Icon name="arrow" size={16} />
             </a>
           )}
           {reader === 'error' && (
@@ -85,7 +85,7 @@ export function GuestLibrary({
               {!full && reader.wechatLinked && <small>微信已绑定</small>}
               {reader.pending && (
                 <a className="return" href="/login">
-                  选择是否导入本机记录
+                  查看本机记录
                 </a>
               )}
               <button
@@ -107,7 +107,7 @@ export function GuestLibrary({
         </header>
         {catalog === null && (
           <p className="guest-notice" role="status">
-            作品目录暂时没有载入，书架里的章节仍可打开。
+            作品目录没打开，书架里的章节还能读。
           </p>
         )}
         {!full && last !== undefined && (
@@ -128,15 +128,15 @@ export function GuestLibrary({
                   {canResume ? (
                     <Button href={last.resume}>接着读</Button>
                   ) : (
-                    <p>此章暂未公开</p>
+                    <p>这篇暂时读不了。</p>
                   )}
                 </>
               ) : (
                 <>
                   <small>继续阅读</small>
-                  <h2>从一部作品开始</h2>
-                  <p>读过的章节会在这里留下进度。</p>
-                  <Button href="/works">发现作品</Button>
+                  <h2>挑一部想追的作品</h2>
+                  <p>读到哪儿，下次就从这里接着读。</p>
+                  <Button href="/works">去挑作品</Button>
                 </>
               )}
             </div>
@@ -171,7 +171,7 @@ export function GuestLibrary({
             <Icon name="bookmark" size={25} />
             <div>
               <strong>书架还空着</strong>
-              <p>在章节里点「加入书架」，就能在这里重读。</p>
+              <p>遇到想再读的章节，点「加入书架」就能留下。</p>
               <a className="return" href="/stories">
                 去找故事 <Icon name="arrow" size={16} />
               </a>
@@ -194,7 +194,7 @@ export function GuestLibrary({
                       {chapter && ' · ' + chapter.label}
                     </small>
                     <strong>{title}</strong>
-                    {!accessible && <small>暂未公开</small>}
+                    {!accessible && <small>暂不可读</small>}
                   </span>
                 </>
               )
@@ -209,14 +209,14 @@ export function GuestLibrary({
                     <button
                       type="button"
                       className="guest-remove"
-                      aria-label={'移除《' + title + '》'}
+                      aria-label={'把《' + title + '》移出书架'}
                       onClick={async () =>
                         setError(
-                          (await save(b, false)) ? '' : '移除失败，请重试。',
+                          (await save(b, false)) ? '' : '移出书架失败，请重试。',
                         )
                       }
                     >
-                      移除
+                      移出书架
                     </button>
                   )}
                 </li>

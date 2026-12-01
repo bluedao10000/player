@@ -108,19 +108,16 @@ func RegisterEpisodeConfiguration(ctx context.Context, tx pgx.Tx, request string
 		starts = append(starts, next+match)
 		next += match + 1
 	}
-	var castProof struct {
-		People []struct{ Evidence string }
-	}
-	if err := json.Unmarshal(result.Spec, &castProof); err != nil {
-		return err
-	}
-	for i, person := range spec.People {
+	for _, person := range spec.People {
+		if person.Beat < 1 || person.Beat > len(starts) {
+			return errors.New("人物出场段落超出本集范围")
+		}
 		index := person.Beat - 1
 		end := len(narrative)
 		if index+1 < len(starts) {
 			end = starts[index+1]
 		}
-		evidence := castProof.People[i].Evidence
+		evidence := person.Evidence
 		inNarrative := slices.ContainsFunc(narrative[starts[index]:end], func(sentence string) bool {
 			return strings.Contains(sentence, evidence)
 		})
@@ -130,28 +127,8 @@ func RegisterEpisodeConfiguration(ctx context.Context, tx pgx.Tx, request string
 			return errors.New("人物出场缺少同段来源定位")
 		}
 	}
-	type portraitRef struct{ ReferenceURL, SourceSHA string }
-	var original portraitRef
-	var art struct {
-		portraitRef
-		Character, Brief string
-	}
-	var refs struct{ PortraitReferences map[string]portraitRef }
-	if json.Unmarshal(previous.Art, &original) != nil || json.Unmarshal(spec.Art, &art) != nil || json.Unmarshal(template, &refs) != nil {
-		return errors.New("图片参考记录无效")
-	}
-	expected := original
-	if len(refs.PortraitReferences) > 0 {
-		var ok bool
-		expected, ok = refs.PortraitReferences[art.Character]
-		if !ok || !slices.ContainsFunc(spec.People, func(p planCast) bool {
-			return p.Slug == art.Character && p.Beat == spec.SceneBeat && strings.Contains(art.Brief, p.Name)
-		}) {
-			return errors.New("场景人物、段落和肖像不一致")
-		}
-	}
-	if expected != art.portraitRef || expected.ReferenceURL == "" {
-		return errors.New("生成配置改变了已登记的图片参考")
+	if err = validateConfiguredArt(spec, previous.Art, template, policy.Narrative, narrative, official, starts); err != nil {
+		return err
 	}
 	allowed := map[string]string{}
 	for _, p := range previous.People {

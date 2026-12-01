@@ -1,8 +1,7 @@
-import type { ChapterCard, CharacterCard, WorldOverview } from '@anime/shared/knowledge'
+import type { ChapterCard, CharacterCard, SceneCard, SceneDetail, WorldOverview } from '@anime/shared/knowledge'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { SectionHeader } from '../post/design'
 import { Icon } from '../post/icons'
-import type { ExplorationCard } from '@anime/shared/exploration'
 import { readableChapters } from './work-chat-data'
 
 type LinkTo = (href: string) => string | undefined
@@ -11,7 +10,7 @@ export function scopeOf(world: WorldOverview) {
   const scope = world.completed_scope
   if (!scope) {
     const chapters = readableChapters(world).length
-    return chapters ? `可聊 ${chapters} 章` : '作品资料'
+    return chapters ? `可聊 ${chapters} 篇` : '聊这部作品'
   }
   return world.work.format === 'film' ? '全片可聊' : `可聊第 ${scope.first}–${scope.last} 集`
 }
@@ -28,48 +27,55 @@ function Cast({ people, linkTo }: { people: CharacterCard[]; linkTo: LinkTo }) {
   </a></li>)}</ul>
 }
 export function WorkInfo({ world, toStory, linkTo }: { world: WorldOverview; toStory: () => void; linkTo: LinkTo }) {
-  const { work, completed_scope } = world
+  const { work } = world
   const chapters = readableChapters(world)
   return <div className="wc-info">
     <ResponsiveArtwork className="wc-cover" reference={work.hero_asset_key} sizes="220px" widths={[240,480]} alt="" />
     <p className="wc-book-title">{work.title}</p><small>{work.edition_label}</small>
     <nav aria-label="作品导航" className="wc-index">
       <button type="button" onClick={toStory}><Icon name="book" size={16}/>聊剧情</button>
-      <details open><summary>章节目录</summary>{chapters.length ? <Chapters linkTo={linkTo} chapters={chapters} film={work.format === 'film'}/> : <p>章节还在整理中。</p>}</details>
+      <details open><summary>章节目录</summary>{chapters.length ? <Chapters linkTo={linkTo} chapters={chapters} film={work.format === 'film'}/> : <p>这里还没有可读的章节。</p>}</details>
       {!!world.characters.length && <details><summary>角色图鉴</summary><Cast linkTo={linkTo} people={world.characters}/></details>}
       {!!world.scenes.length && <details><summary>故事中的场景</summary><ul className="wc-list">{world.scenes.map(s => <li key={s.slug}><a href={linkTo(s.href)}>{s.title}</a></li>)}</ul></details>}
     </nav>
     <p className="wc-range">{scopeOf(world)}</p>
-    {!!completed_scope?.picks.length && <details><summary>章节插画</summary><ul className="wc-list">{completed_scope.picks.map(p => {
-      const chapter = chapters.find(c => c.slug === p.chapter)
-      return chapter && <li key={p.anchor}><a href={linkTo(`${chapter.href}#illustration-${p.anchor}`)}>{p.name}</a></li>
-    })}</ul></details>}
+    {(world.completed_scope?.picks.length || world.scenes.some(scene => scene.image) || chapters.some(chapter => chapter.image)) ?
+      <a className="wc-gallery-link" href={work.href + '#gallery'}><Icon name="map" size={15}/>浏览章节图集</a> : null}
   </div>
 }
 
-export function StoryClues({ world, cards, openingCharacters, linkTo }: {
-  world: WorldOverview; cards?: ExplorationCard[]; openingCharacters: string[]; linkTo: LinkTo
+export function StoryClues({ world, chapter, scene, scenePage, openingCharacters, linkTo }: {
+  world: WorldOverview; chapter?: ChapterCard; scene?: SceneCard; scenePage?: SceneDetail
+  openingCharacters: string[]; linkTo: LinkTo
 }) {
-  const passages = cards?.filter(card => card.kind === 'evidence' && linkTo(card.href)) ?? []
-  const cast = cards
-    ? world.characters.filter(person => cards.some(card => card.href === person.href))
-    : world.characters.filter(person => openingCharacters.includes(person.slug))
-  const scenes = world.scenes.filter(scene => cards?.some(card => card.href === scene.href))
-  const premise = world.reader_intro?.premise || world.work.intro
+  const { work } = world
+  const cast = scene ? scenePage?.scene_cast ?? [] : world.characters.filter(person => openingCharacters.includes(person.slug))
+  const active = scene ?? chapter
   const setting = world.reader_intro?.setting || world.world_setting
-  const storylines = world.storylines.filter(line => line.intro)
+  const premise = world.reader_intro?.premise || work.intro
   return <div className="wc-clues">
-    {passages.length > 0 && <section><SectionHeader>这段出自</SectionHeader>
-      <ul className="wc-list">{passages.map(card => <li key={card.id}><a href={linkTo(card.href)}>
-        {card.title}<small>{card.text}</small>
-      </a></li>)}</ul>
+    {active && <section className="wc-current"><SectionHeader>{scene ? '当前场景' : '当前章节'}</SectionHeader>
+      <a href={linkTo(active.href)}>
+        {active.image && <ResponsiveArtwork reference={active.image} widths={[240,480,720]} sizes="240px"
+          alt={active.image_caption || active.title} loading="lazy"/>}
+        <span><small>{[chapter?.label, scene?.place].filter(Boolean).join(' · ')}</small><strong>{active.title}</strong></span>
+      </a>
+      {scenePage?.return_to && <a className="wc-read-passage" href={linkTo(scenePage.return_to.href)}>读这一段 <Icon name="forward" size={13}/></a>}
     </section>}
-    {!!cast.length && <section><SectionHeader>{cards ? '聊到的角色' : '主要角色'}</SectionHeader><Cast linkTo={linkTo} people={cast}/></section>}
-    {!!scenes.length && <details><summary>相关场景</summary><ul className="wc-list">{scenes.map(s => <li key={s.slug}><a href={linkTo(s.href)}>{s.title}</a></li>)}</ul></details>}
-    {(premise || setting || storylines.length > 0) && <details><summary>作品资料</summary>
-      {premise && <p>{premise}</p>}
-      {setting && <section><SectionHeader>故事背景</SectionHeader><p>{setting}</p></section>}
-      {storylines.map(line => <section key={line.slug}><SectionHeader>{line.title}</SectionHeader><p>{line.intro}</p></section>)}
+    {cast.length > 0 && <section><SectionHeader>{scene ? '本段出场' : '作品角色'}</SectionHeader><Cast linkTo={linkTo} people={cast}/></section>}
+    <section className="wc-work-facts"><SectionHeader>作品资料</SectionHeader>
+      <strong>{work.title}</strong>{work.edition_label && <p>{work.edition_label}</p>}
+      {world.completed_scope && <p>{work.format === 'film' ? '已收录全片' : `已收录第 ${world.completed_scope.first}–${world.completed_scope.last} 集`}</p>}
+    </section>
+    {(cast.length > 0 || chapter || setting) && <section><SectionHeader>接着探索</SectionHeader>
+      <ul className="wc-list">
+        {cast[0] && <li><a href={linkTo(cast[0].href)}>认识{cast[0].name} <Icon name="right" size={12}/></a></li>}
+        {chapter && <li><a href={linkTo(chapter.href)}>阅读《{chapter.title}》 <Icon name="right" size={12}/></a></li>}
+        {setting && <li><a href={work.href + '#world-setting'}>看看故事背景 <Icon name="right" size={12}/></a></li>}
+      </ul>
+    </section>}
+    {(premise || setting) && <details><summary>展开作品简介</summary>
+      {premise && <p>{premise}</p>}{setting && <p>{setting}</p>}
     </details>}
   </div>
 }

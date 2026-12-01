@@ -114,7 +114,7 @@ export async function request(
     if (reader && (response.status === 401 || response.status === 409))
       void refresh()
     const result = await response.json().catch(() => ({}))
-    throw new ReaderRequestError(result?.error || '读者账户暂时没有连上，请重试。', response.status, result?.code)
+    throw new ReaderRequestError(result?.error || '账户暂时连不上，请重试。', response.status, result?.code)
   }
   if (path === 'logout') resetAnalyticsIdentity()
   return response.status === 204 ? null : response.json()

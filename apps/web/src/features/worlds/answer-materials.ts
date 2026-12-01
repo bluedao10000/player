@@ -46,9 +46,9 @@ export function nextStoryQuestions(world: WorldOverview, turns: ExplorationTurn[
   const { scenes, people, chapter } = answerMaterials(world, last)
   const candidates = [
     scenes[0] && `「${scenes[0].title}」这场戏具体怎么回事？`,
-    people[0] && `这段里 ${people[0].name} 干了什么？`,
+    people[0] && `${people[0].name}在这段里做了什么？`,
     chapter && last.cards.some(c => c.href.startsWith(chapter.href + '#')) &&
-      `《${chapter.title}》这段的前因后果是什么？`,
+      `《${chapter.title}》里，事情怎么会走到这一步？`,
   ]
   const asked = new Set(turns.map(t => questionKey(t.question)))
   return candidates.filter((q): q is string => typeof q === 'string' && !asked.has(questionKey(q))).slice(0, 2)

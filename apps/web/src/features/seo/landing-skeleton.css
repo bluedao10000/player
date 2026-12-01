@@ -103,3 +103,17 @@
   .folio-loading-strip > div { grid-template-columns: repeat(3, 42%); gap: 12px; }
   .folio-loading-strip span:nth-child(n + 4) { display: none; }
 }
+.folio-static-world {
+  width: min(100%, 72ch);
+  margin-inline: auto;
+}
+.folio-static-world :is(section, details) { margin-block: 1.25rem; }
+.folio-static-world a { text-underline-offset: 0.18em; }
+.folio-static-world figure { margin: 0 0 0.5rem; }
+.folio-static-world img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.folio-static-world .folio-static-hero { aspect-ratio: 12 / 5; object-fit: cover; }
+.folio-static-world summary { cursor: pointer; }

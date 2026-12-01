@@ -287,7 +287,7 @@ func TestExplorationGoldenLifecycle(t *testing.T) {
 	assertResponse(request("POST", path, noEvidence, owner), 200)
 	refusal := awaitTurn(noEvidence.ID, "completed")
 	checkCards(insufficient, refusal)
-	if !strings.Contains(refusal.Answer, "资料不足") {
+	if refusal.Answer != "这个细节还没法确认。" {
 		t.Fatalf("unsupported text must be replaced by the insufficiency response: %+v", refusal)
 	}
 	mu.Lock()

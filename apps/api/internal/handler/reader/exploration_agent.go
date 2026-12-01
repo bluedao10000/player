@@ -297,13 +297,13 @@ func (s service) runExploration(ctx context.Context, reader string, job exploreJ
 	if len(cards) == 0 {
 		switch {
 		case searchFailed && !searched:
-			out.Answer = "作品库里的资料还不足以回答这个问题，这次联网查询也没能完成。可以稍后再问一次。"
+			out.Answer = "这个细节还没法确认，网页也暂时查不了。可以晚点再问。"
 		case searched && !hadWebResults:
-			out.Answer = "作品库里的资料还不足以回答这个问题，联网搜索也没有找到相关结果。"
+			out.Answer = "还没找到能回答这个问题的出处，网上也没查到。"
 		case searched:
-			out.Answer = "查过作品库和网页来源后，还没有找到能证实这一点的资料。"
+			out.Answer = "找到了相关网页，但还不能确认你问的这一点。"
 		default:
-			out.Answer = "当前阅读范围的资料不足以回答这个问题。可以打开相关场景，再围绕其中的人物或事件提问。"
+			out.Answer = "这个细节还没法确认。"
 		}
 	}
 	return explorationReply{Answer: out.Answer, Cards: cards, Artifact: out.Artifact}, false, nil

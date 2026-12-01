@@ -57,7 +57,7 @@ function WebPreview({ card }: { card: ExplorationCard }) {
       <strong>{card.title}</strong>{card.text && <span className="wc-web-excerpt">{card.text}</span>}
       <span className="wc-web-meta">{url.hostname}
         {published ? <time dateTime={card.publishedAt}>发布于{published}</time> :
-          retrieved && <time dateTime={card.retrievedAt}>检索于{retrieved}</time>}
+          retrieved && <time dateTime={card.retrievedAt}>查看于{retrieved}</time>}
       </span></span>
     <Icon name="forward" size={14}/>
   </a>
@@ -82,7 +82,7 @@ export function CitedWebPages({ turn }: { turn: ExplorationTurn }) {
   const sources = turn.cards?.filter(c => c.kind === 'web' && webUrl(c.href))
   if (!sources?.length) return null
   return <section className="wc-web-pages" aria-label="回答引用的网页">
-    <h3>引用网页</h3>
+    <h3>这次引用的网页</h3>
     {sources.map(card => <WebPreview key={card.id} card={card}/>)}
   </section>
 }
@@ -133,11 +133,11 @@ function searchState(search: WebSearch, turn: ExplorationTurn) {
 
 export function searchProgress(turn: ExplorationTurn) {
   const search = turn.research?.at(-1)
-  if (!search) return turn.lastTool === 'search_web' ? '正在联网查阅资料…' : undefined
-  if (search.status === 'searching') return '正在联网查阅资料…'
-  if (search.status === 'failed') return '联网查阅失败'
-  if (search.status === 'interrupted') return '已停止联网查阅'
-  return search.cards.length ? '已取得网页资料' : '没有找到相关网页'
+  if (!search) return turn.lastTool === 'search_web' ? '正在查网页…' : undefined
+  if (search.status === 'searching') return '正在查网页…'
+  if (search.status === 'failed') return '网页没查成'
+  if (search.status === 'interrupted') return '已停止搜索'
+  return search.cards.length ? '找到了相关网页' : '没有找到相关网页'
 }
 
 export function ResearchPanel({ turn, linkTo }: { turn: ExplorationTurn; linkTo: LinkTo }) {
@@ -145,11 +145,11 @@ export function ResearchPanel({ turn, linkTo }: { turn: ExplorationTurn; linkTo:
   const cited = new Set(turn.cards.map(c => c.id))
   const local = turn.cards.filter(c => c.kind !== 'web' && citationLink(c, linkTo))
   const card = turn.artifact && cardKinds[turn.artifact.kind]
-  return <section className="wc-research" aria-label="本轮查阅记录">
-    <header><span>本轮查阅</span><h3>{turn.question}</h3></header>
+  return <section className="wc-research" aria-label="这次查过的出处">
+    <header><span>这次查了什么</span><h3>{turn.question}</h3></header>
     <ol className="wc-search-log">
       {local.length > 0 && <li><Icon name="book" size={15}/><details>
-        <summary>作品知识库 <small>{local.length} 条引用</small></summary>
+        <summary>作品里的出处 <small>{local.length} 处</small></summary>
         <ul>{local.map(c => <li key={c.id}><a {...citationLink(c, linkTo)}>{c.title}</a></li>)}</ul>
       </details></li>}
       {searches.map((search, i) => <li key={i}>
@@ -163,7 +163,7 @@ export function ResearchPanel({ turn, linkTo }: { turn: ExplorationTurn; linkTo:
           </details>}
         </div>
       </li>)}
-      {card && turn.status === 'completed' && <li><Icon name="check" size={15}/><strong>已生成{card.title}</strong></li>}
+      {card && turn.status === 'completed' && <li><Icon name="check" size={15}/><strong>整理成了{card.title}</strong></li>}
     </ol>
   </section>
 }

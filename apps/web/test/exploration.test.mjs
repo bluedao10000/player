@@ -18,7 +18,7 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
   const chapter = { slug: 'first-episode', title: '第一集', href: work.href + '/chapter/first-episode' }
   const scene = { slug: 'scene-one', title: '第一幕', chapter_slug: chapter.slug, place: '广场', text: '场景正文', href: work.href + '/scene/scene-one' }
   const overview = { work, characters: [], storylines: [{ chapters: [chapter] }], scenes: [scene] }
-  const story = renderToStaticMarkup(createElement(WorkPage, overview))
+  const story = renderToStaticMarkup(createElement(WorkPage, { ...overview, search: '?explore=1' }))
   assert.equal((story.match(/<textarea/g) ?? []).length, 1)
   assert.ok(story.indexOf('<textarea') < story.indexOf('aria-label="快捷提问"'))
   assert.match(story, /<span>这集一上来发生了什么？<\/span>/)
@@ -29,7 +29,7 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
   const detail = renderToStaticMarkup(createElement(ScenePage, { work, chapter, scene, scene_cast: [],
     return_to: { href: work.href + '/chapter/first-episode#scene-one' }, attribution: [] }))
   assert.equal((detail.match(/class="exploration-dock"/g) ?? []).length, 1)
-  assert.match(detail, /探索作品名称/)
+  assert.match(detail, /聊聊《作品名称》/)
 
 })
 
@@ -80,4 +80,26 @@ test('exploration proxy is authenticated and only forwards known work actions', 
   assert.equal(explorationContentHref('/character/mio'), '/character/mio?explore=1')
   assert.equal(explorationContentHref('//other.example'), undefined)
   assert.equal(explorationContentHref('javascript:alert(1)'), undefined)
+})
+
+test('a work URL pins the requested session to the same panel that receives the scene scope', async t => {
+  const vite = await createServer({
+    root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
+    server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true },
+  })
+  t.after(() => vite.close())
+  const { WorkPage } = await vite.ssrLoadModule('/src/features/worlds/pages.tsx')
+  const id = '60000000-0000-4000-a000-000000000001'
+  const chapter = { slug: 'opening', title: '第一集' }
+  const scene = { slug: 'arrival', chapter_slug: chapter.slug, title: '抵达' }
+  const world = { work: { slug: 'example-tv' }, storylines: [{ chapters: [chapter] }], scenes: [scene] }
+  const entry = '?explore=1&chapter=opening&scene=arrival'
+  const start = WorkPage({ ...world, search: entry })
+  assert.deepEqual(start.props.scene, scene)
+  for (const search of [entry + '&session=' + id, '?explore=1&session=' + id, '?session=' + id]) {
+    const resumed = WorkPage({ ...world, search })
+    assert.equal(resumed.props.routeSession, id)
+    assert.equal(resumed.props.scene, undefined)
+    assert.equal(resumed.props.chapter, undefined)
+  }
 })

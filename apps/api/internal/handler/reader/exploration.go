@@ -60,7 +60,7 @@ func (s service) explorationRoutes(r *gin.Engine, g *gin.RouterGroup) {
 
 func scopeError(c *gin.Context, err error) {
 	if errors.Is(err, pgx.ErrNoRows) {
-		fail(c, 404, "没有找到可探索的已发布章节或场景")
+		fail(c, 404, "没找到要聊的章节或场景。可以回作品页看看。")
 		return
 	}
 	unavailable(c)
@@ -75,12 +75,12 @@ func validExploreLocation(work string, in exploreInput) bool {
 func (s service) requestExploreSession(c *gin.Context, in exploreInput) (exploreSession, bool) {
 	requested := c.Query("session")
 	if requested != "" && !uuid4.MatchString(requested) {
-		fail(c, 400, "探索会话编号无效")
+		fail(c, 400, "这个对话链接打不开。")
 		return exploreSession{}, false
 	}
 	session, err := s.selectExploreSession(c.Request.Context(), c.GetString("reader"), c.Param("work"), requested, requested == "", in)
 	if requested != "" && errors.Is(err, pgx.ErrNoRows) {
-		c.AbortWithStatusJSON(404, gin.H{"code": "session_unavailable", "error": "当前账户无法打开这个对话"})
+		c.AbortWithStatusJSON(404, gin.H{"code": "session_unavailable", "error": "这个账户打不开这段对话。"})
 		return exploreSession{}, false
 	}
 	if err != nil {
@@ -153,7 +153,7 @@ func (s service) createExplorationSession(c *gin.Context) {
 	reader, work := c.GetString("reader"), c.Param("work")
 	var in exploreInput
 	if c.ShouldBindJSON(&in) != nil || !uuid4.MatchString(in.ID) || !validExploreLocation(work, in) {
-		fail(c, 400, "探索会话编号或阅读位置无效")
+		fail(c, 400, "新对话没建好，请回作品页重试。")
 		return
 	}
 	session, err := s.selectExploreSession(c.Request.Context(), reader, work, in.ID, true, in)
@@ -206,16 +206,16 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 	reader, work := c.GetString("reader"), c.Param("work")
 	var in exploreInput
 	if c.ShouldBindJSON(&in) != nil {
-		fail(c, 400, "请求格式无效")
+		fail(c, 400, "这次请求没有发好，请重试。")
 		return
 	}
 	in.Question = strings.TrimSpace(in.Question)
 	if submit && (!uuid4.MatchString(in.ID) || in.Question == "" || utf8.RuneCountInString(in.Question) > 1500) {
-		fail(c, 400, "请提交有效的问题和回合编号")
+		fail(c, 400, "问题没发出去，请检查内容再试。")
 		return
 	}
 	if !validExploreLocation(work, in) {
-		fail(c, 400, "阅读位置无效")
+		fail(c, 400, "没找到你读到的那一段。")
 		return
 	}
 	session, ok := s.requestExploreSession(c, in)
@@ -269,7 +269,7 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 		return err
 	})
 	if errors.Is(err, errTurnConflict) {
-		fail(c, 409, "有进行中的问题，或回合编号已被使用")
+		fail(c, 409, "上一条问题还在回答，或这个问题已经发过了。")
 		return
 	}
 	if err != nil {
@@ -282,7 +282,7 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 func (s service) interruptTurn(c *gin.Context) {
 	var in exploreInput
 	if c.ShouldBindJSON(&in) != nil || !uuid4.MatchString(in.ID) {
-		fail(c, http.StatusBadRequest, "回合编号无效")
+		fail(c, http.StatusBadRequest, "没能停止回答，请重试。")
 		return
 	}
 	session, ok := s.requestExploreSession(c, exploreInput{})

@@ -45,7 +45,7 @@ export function Play({ story }: { story: Story }) {
               <div className="ending">
                 <span>本幕完</span>
                 <button className="save" onClick={() => choose(null)}>
-                  尝试另一种选择
+                  换个行动
                 </button>
               </div>
             </div>

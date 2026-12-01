@@ -23,7 +23,7 @@ const bells = { slug: 'survival-test', episode: 4, scene: 'two-bells' }
 const lunch = { slug: 'kakashis-decision', episode: 5, scene: 'shared-lunch' }
 
 const recognition: StoryTopic = {
-  question: '第一个真正认可鸣人的人是谁？', aliases: ['谁最先认可鸣人', '谁是第一个认可鸣人的人'],
+  question: '鸣人的第一条护额，是谁给他的？', aliases: ['第一个真正认可鸣人的人是谁？', '谁最先认可鸣人', '谁是第一个认可鸣人的人'],
   title: '伊鲁卡把自己的护额给了他',
   paragraphs: [
     '是伊鲁卡。白天，是他判鸣人的分身术不合格。那天夜里，鸣人受水木哄骗，偷走了封印之书。水木向鸣人掷出手里剑，伊鲁卡扑过去，用后背挡了下来。',

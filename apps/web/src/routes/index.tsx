@@ -27,7 +27,7 @@ export const Route = createFileRoute('/')({
       {
         name: 'description',
         content:
-          '发现动画与原创作品，翻开角色图鉴，阅读每部作品的故事和场景。',
+          '找一部想追的番，翻翻喜欢的角色出场的那几集，也读读原创短篇。',
       },
     ],
   }),

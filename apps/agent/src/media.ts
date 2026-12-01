@@ -5,6 +5,7 @@ import { constants } from 'node:fs'
 import { access, readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import sharp from 'sharp'
+import { artPlacements, anchorInstructions, layoutPreview, type ArtPlacement, type ArtAnchor } from './art-direction.ts'
 import { portraits } from './bebop-portraits.ts'
 import { bebopArt, casinoArt } from '@anime/shared/media'
 import { MEDIA_TASK_KIND } from './executions.ts'
@@ -15,19 +16,19 @@ import {
   type Harness,
 } from '@earendil-works/pi-durable'
 
-const dir = '/media'
+const dir = process.env.FOLIO_MEDIA_DIR || '/media'
 const refHash =
   '3fd00b6fc23478697107451fe61359eaaf81571be9875fd6d85644d892192eff'
 const hash = (buf: Buffer) => createHash('sha256').update(buf).digest('hex')
 const scenes = [
-  '清晨白帆港码头，阿澪正在邮路上，晨光照亮海面，半身像，棕色邮包可见。',
-  '雨夜渡口，阿澪在暖色路灯下侧脸回望驶离的渡船，帽檐雨珠和侧脸清晰。',
-  '渡船舷梯旁，阿澪低头辨认手中一封旧信上的邮戳，让眼睛、手和信件成为叙事中心。',
+  '清晨的白帆港刚亮起来。阿澪沿码头送信，步子带动腰侧的棕色邮包；海面反光轻轻托亮帽檐下的脸。',
+  '雨夜的渡口，渡船已经离岸。阿澪在暖色路灯下回望，帽檐的雨珠接住灯光，目光追到暗下去的船影。',
+  '渡船舷梯旁，阿澪捏住旧信一角，低头细看褪色的邮戳。从眼睛顺着手指看到信封上的圆印，印记只画形状。',
 ]
 const cameras = [
-  '平视中景，主体稍靠右，港口在左侧。',
-  '从侧前方靠近，以岸边物件形成前景。',
-  '稍远的半身环境像，让船舷或码头形成引导线。',
+  '平视中景，阿澪稍靠右，左侧能看出她身处港口。',
+  '从侧前方靠近，以岸边一角作前景，把清晰的轮廓留给阿澪的侧脸和动作。',
+  '稍退一步拍半身环境像，顺着船舷或码头边沿的斜线把目光带回阿澪。',
 ]
 type Job = {
   batch?: string
@@ -35,12 +36,17 @@ type Job = {
     kind: 'scene' | 'portrait'
     brief: string
     series: string
+    edition?: string
     title: string
     episode: number
     referenceURL: string
     sourceSHA: string
     character?: string
+    referenceName?: string
     box?: number[]
+    anchor?: ArtAnchor
+    placement?: ArtPlacement
+    companion?: { character: string; name?: string; referenceURL: string; sourceSHA: string; box?: number[] }
   }
   position?: number
   referenceSHA?: string
@@ -54,6 +60,9 @@ type Job = {
   reason: string
 }
 type Result = {
+  placement?: ArtPlacement
+  prompt_sha?: string
+  anchor?: ArtAnchor
   public_sha?: string
   source?: string
   firstOpinion?: string
@@ -73,7 +82,9 @@ const position = (j: Job) => j.position ?? j.slot
 const isPortrait = (j: Job) =>
   j.batch === 'bebop-portrait' || j.art?.kind === 'portrait'
 const portrait = (j: Job) => portraits[position(j) - 1]
-const configuredRef = (j: Job) =>
+const configuredRef = (j: Job) => j.art?.companion
+  ? j.batch + '-reference-' + hash(Buffer.from(JSON.stringify([j.art.character, j.art.sourceSHA, j.art.box, j.art.companion]))) + '.png'
+  :
   j.art?.character && /^[a-f0-9]{64}$/.test(j.art.sourceSHA)
     ? j.batch + '-reference-' + j.art.sourceSHA + '.png'
     : j.batch + '-reference.png'
@@ -159,8 +170,23 @@ async function decodeImage(
   return bytes
 }
 async function configuredReference(j: Job): Promise<Result> {
-  const a = j.art!,
-    url = new URL(a.referenceURL)
+  const a = j.art!
+  if (a.companion) {
+    const { companion, ...primary } = a
+    if (!primary.character || primary.character === companion.character || primary.sourceSHA === companion.sourceSHA || !/^[a-f0-9]{64}$/.test(companion.sourceSHA))
+      throw Error('双人场景须分别绑定两名人物的参考')
+    const sources = await Promise.all([primary, { ...primary, ...companion, box: companion.box }].map(art => configuredReference({ ...j, art })))
+    const reference = configuredRef(j)
+    if (!(await cached(join(dir, reference)))) {
+      const panels = await Promise.all(sources.map(async (r, index) => ({
+        input: await sharp(join(dir, r.reference!)).resize(480, 600, { fit: 'contain', background: '#25252a' }).png().toBuffer(),
+        left: index * 480, top: 0,
+      })))
+      await save(reference, await sharp({ create: { width: 960, height: 600, channels: 3, background: '#25252a' } }).composite(panels).png().toBuffer())
+    }
+    return { source: sources.map(r => r.source).join(' · '), reference, reference_sha: hash(await readFile(join(dir, reference))) }
+  }
+  const url = new URL(a.referenceURL)
   const publishedPortrait = url.host === 'www.codeiy.com' && /^\/art\/portraits\/[a-f0-9]{64}\.webp$/.test(url.pathname) &&
     url.pathname.endsWith('/' + a.sourceSHA + '.webp')
   if (
@@ -271,7 +297,7 @@ async function prepareReference(j: Job): Promise<Result> {
           model: imageProfile(j).model,
           prompt:
             spikeTraits +
-            '为非官方故事导读创作角色视觉研究。3/4 正面从头到腰的单人设定，五官清晰、姿态放松，素净背景，复古手绘赛璐璐科幻动画质感。无文字、无标志、无拼贴。',
+            '为非官方分集导读画角色参考图。素净的单色背景中，斯派克松着肩膀，略侧身让镜头看见四分之三侧脸，目光落在镜头旁；从头到腰完整入画，侧光勾出颧骨和领口。保留本版手绘赛璐璐的线条与阴影色块。单幅，无文字、标志、水印或拼贴。',
           size: '1024x1536',
           n: 1,
           quality: 'medium',
@@ -290,44 +316,62 @@ async function prepareReference(j: Job): Promise<Result> {
     model: imageProfile(j).model,
   }
 }
+function placement(j: Job): ArtPlacement | undefined {
+  return j.art?.placement ?? (isPortrait(j) ? 'portrait' : isBebopScene(j) ? 'scene' : undefined)
+}
+const sizeOf = (j: Job) => artPlacements[placement(j) ?? 'reference'].size
+
+export function generationPrompt(j: Job) {
+  const portrait = isPortrait(j)
+  const wide = isBebopScene(j)
+  const use = placement(j)
+  return [
+    j.art?.placement ? `为《${j.art.series}》画一幅作品导读插画。` : portrait ? `为《${j.art?.series ?? '星际牛仔'}》画一张方形单角色肖像。`
+      : wide ? `为《${j.art?.series ?? '星际牛仔'}》画一幅横向分集插画。` : '为《潮汐邮局》画一幅阿澪的竖幅角色页插画。',
+    j.art?.edition && '版本：' + j.art.edition + '。',
+    use && artPlacements[use].brief,
+    sceneBrief(j),
+    j.art?.anchor && anchorInstructions(j.art.anchor),
+    j.art?.companion && '参考图左侧为' + (j.art.referenceName ?? j.art.character) + '，右侧为' + (j.art.companion.name ?? j.art.companion.character) + '。只将这两格用于识别人脸、衣装与体态。成品是完整的一个场景。',
+    '认准参考图中这个版本的角色：保留外形比例、配色和标志性细节，沿用本作的线条、明暗分块与材质。重新安排镜头与姿态，不照抄参考图站姿。',
+    use && !['portrait', 'scene', 'chapter'].includes(use) ? '' : portrait
+      ? '抓一个表情刚有变化的瞬间：视线先让人读懂情绪，背景用环境色拉开轮廓。胸像居中，面部约占画面一半，头部轮廓和关键配饰都留在圆形头像安全区。原件是满版方画，背景色与环境延伸到四角；圆形蒙版由网页裁出，原画不画圆框、圆盘或白角。非人角色按原本形态取景。'
+      : [
+          (wide ? [
+            '平视中景，先看清角色在做什么，再从背后的环境认出地点。',
+            '从略低的侧前方靠近，把视线与关键动作留在同一条视觉线上。',
+            '从斜侧方稍稍拉远，让前景交代空间，中景的动作仍一眼可见。',
+          ] : cameras)[(position(j) - 1) % 3],
+          wide
+            ? (j.art ? '' : spikeTraits) + '用场景自身的光源带出动作和表情。角色与关键动作放在中部偏右，左下以低对比的环境色留出标题安全区。'
+            : '附图是阿澪唯一的角色设定：保留年龄、脸型、棕色短发、带圆形徽章的深蓝邮差帽、制服和棕色邮包。脸在上方三分之一，手与动作集中在中上部，下方留出排字安全区。',
+        ].join('\n'),
+    '交付单幅完整原画，无文字、无水印、无边框或分格。',
+    j.round > 1 ? '按上一轮指出的位置修正：' + j.reason : '',
+  ].filter(Boolean).join('\n')
+}
+
 async function generate(j: Job) {
   await access(dir, constants.W_OK)
   const name = key(j) + '.png'
-  if (await cached(join(dir, name))) return name
-  const prompt = isPortrait(j)
-    ? [
-        '为《' +
-          (j.art?.series ?? '星际牛仔') +
-          '》人物导读绘制一幅全新单人胸像。',
-        sceneBrief(j),
-        '以附图核对人物的脸型、发型、肤色和服饰，不照描原图。采用与九十年代手绘赛璐璐一致的干净线条、克制的阴影和有景深的背景。正方形，头肩在中央，面部占画面约一半，保留头发轮廓、耳饰与下颌，适应圆形头像。不加文字、水印或边框。',
-        j.round > 1 ? '返工意见：' + j.reason : '',
-      ].join('\n')
-    : [
-        sceneBrief(j),
-        (isBebopScene(j)
-          ? [
-              '视线高度的中景，环境有层次。',
-              '略低的侧前方近景，强调动作。',
-              '斜侧方稍远的环境镜头，利用前景交代地点。',
-            ]
-          : cameras)[(position(j) - 1) % 3],
-        isBebopScene(j)
-          ? (j.art ? j.art.series : spikeTraits) +
-            '以随附本批参考图保持人物外貌。重新创作横向分集插画，新镜头按场景重构环境和姿态，不复制参考图的站姿。人物和关键动作位于画面中部偏右，左下留出页面标题区，原图不加文字。'
-          : '以随附原创立绘为唯一人物设定，保持阿澪的脸型、棕色短发、深蓝邮差帽与圆形徽章、制服和棕色邮包。保留原画笔触和人物年龄。新场景独立构图。竖幅，脸在上方三分之一，手与关键动作位于中上部；下方供角色页排字，图片本身不要文字、水印、分格。',
-        j.round > 1 ? '上一版本的返工意见：' + j.reason : '',
-      ].join('\n')
+  if (await cached(join(dir, name))) {
+    // Legacy originals have no prompt receipt. A newer template cannot establish their provenance.
+    const sha = hash(await readFile(join(dir, name)))
+    const path = join(dir, name + '.prompt.json')
+    if (await cached(path)) {
+      const receipt = JSON.parse(await readFile(path, 'utf8'))
+      if (receipt.sha !== sha) throw Error('原图与提示词回执摘要不符')
+      return { image: name, sha, prompt_sha: hash(Buffer.from(receipt.prompt)) }
+    }
+    return { image: name, sha }
+  }
+  const prompt = generationPrompt(j)
   const p = imageProfile(j)
   const form = new FormData()
   for (const [k, v] of Object.entries({
     model: imageProfile(j).model,
     prompt,
-    size: isPortrait(j)
-      ? '1024x1024'
-      : isBebopScene(j)
-        ? '1536x1024'
-        : '1024x1536',
+    size: sizeOf(j),
     quality: 'medium',
     n: '1',
     output_format: 'png',
@@ -344,7 +388,7 @@ async function generate(j: Job) {
             ? 'image/png'
             : 'image/webp',
     }),
-    isPortrait(j)
+    j.art ? configuredRef(j) : isPortrait(j)
       ? portraitRef(j)
       : isBebopScene(j)
         ? spikeReference
@@ -374,12 +418,14 @@ async function generate(j: Job) {
     throw Error('网关返回的出图模型与指定路由不一致')
   const bytes = await decodeImage(
     response,
-    isBebopScene(j) ? 1536 : 1024,
-    isPortrait(j) || isBebopScene(j) ? 1024 : 1536,
+    Number(sizeOf(j).split('x')[0]),
+    Number(sizeOf(j).split('x')[1]),
     p.gateway,
   )
+  const sha = hash(bytes)
+  await save(name + '.prompt.json', Buffer.from(JSON.stringify({ sha, prompt })))
   await save(name, bytes)
-  return name
+  return { image: name, sha, prompt_sha: hash(Buffer.from(prompt)) }
 }
 
 // The character hero measures 390 × 616 on a 390 × 844 phone. Its image
@@ -391,6 +437,11 @@ async function crop(j: Job) {
   const name =
     key(j) +
     (j.step === 'recrop' || j.step === 'recheck' ? '-crop1.jpg' : '-crop0.jpg')
+  if (j.art?.placement) {
+    const title = j.art.placement === 'hero' ? j.art.series : j.art.title
+    await save(name, await layoutPreview(join(dir, key(j) + '.png'), j.art.placement, j.focus, title))
+    return name
+  }
   const isBebop = isBebopScene(j)
   const width = isBebop ? 358 : 390
   const height = isBebop ? 225 : 616
@@ -462,6 +513,29 @@ async function portraitPreview(j: Job, image: string) {
   )
   return { phone, public_sha: digest }
 }
+export function reviewPrompt(j: Job) {
+  const portrait = isPortrait(j)
+  return [
+    `核对《${j.art?.series ?? (portrait || isBebopScene(j) ? '星际牛仔' : '潮汐邮局')}》的${portrait ? '角色肖像' : '场景插画'}：${sceneBrief(j)}`,
+    j.art?.edition && '版本：' + j.art.edition + '。',
+    j.art?.anchor ? anchorInstructions(j.art.anchor) : '',
+    j.art?.companion ? '核对参考图左右两名人物是否各自保留了原本的脸、服装、站位和可辨动作。' : '',
+    placement(j) ? artPlacements[placement(j)!].brief : '',
+    '第一图是角色与本作画风的参照；第二图是候选原画；第三图是页面实装预览。逐项检查：',
+    'identity：比对第一、二图的外形比例、五官或特有轮廓、配色、服饰与配饰。换机位、光线或表情不等于换了角色。',
+    j.art?.placement && !['portrait','chapter','scene'].includes(j.art.placement) ? 'scene：对照上述页面用途和取景要求，核对原画是否交代了相应主体。' : portrait
+      ? 'scene：第二图应是新构图的单角色胸像（非人角色按原形态）。居中或朝向相似本身不是照搬站姿；眼神可以偏离镜头。'
+      : 'scene：第二图应画出目标地点和关键动作，以新镜头叙事，不照搬参考站姿。只凭晨昏色调相近，不足以判错时间。',
+    'anatomy：检查第二图能看见的面部、肢体与连接处是否有明显结构错误；按本作造型判断，不把透视、遮挡或非人形态当成缺陷。',
+    'clean：只查第二图；原画须为单幅，无文字、水印、额外边框或分格。第三图的标题、台词、按钮是页面设计。',
+    j.art?.placement && j.art.placement !== 'portrait' ? 'crop：第三图上部是桌面效果，下部是手机效果。逐幅检查焦点、主体、关键动作和左下标题是否互相遮挡。' : portrait
+      ? 'crop：看第三图的 358px 大图和 52px 圆形头像；两处都要保住面部和辨认角色所需的细节。第二图原件为满版方形；圆形只出现在第三图的小头像中。原件如自行画圆盘或留白角，列入 clean 缺陷。'
+      : `crop：在第三图实看${isBebopScene(j) ? '左下标题' : '下方排字'}是否压住脸或关键动作，或裁切是否切掉叙事重点；安全区内有背景不必退回。`,
+    '只记录看得见、能定位且足以退回的缺陷。只返回 JSON {violations:[{field,detail}],reason,focus}。field 只能取以上五项；通过时 violations 为空数组。detail 用中文写明哪张图、哪个位置、哪里不对；reason 用中文概述观察。',
+    portrait ? '肖像 focus 固定为 50。' : `focus 给出纵向裁切建议，0 为顶部，100 为底部，当前 ${j.focus}。`,
+  ].join('\n')
+}
+
 async function review(j: Job): Promise<Result> {
   const phone = key(j) + (j.step === 'recheck' ? '-crop1.jpg' : '-crop0.jpg')
   const input = [
@@ -486,11 +560,8 @@ async function review(j: Job): Promise<Result> {
   const primary = p.model
   const fields = ['identity', 'scene', 'anatomy', 'clean', 'crop']
   async function judge(model: string, operation: string) {
-    const instruction = isPortrait(j)
-      ? `审核《${j.art?.series ?? '星际牛仔'}》人物专属肖像：${sceneBrief(j)}。第一图是该人物的公开比对资料；第二图是新绘肖像；第三图是 358px 角色图与 52px 圆形列表头像。比较原人物及候选的五官、发型、肤色、配饰和服装，检查只绘制一人、小头像中五官仍可辨认。检查 identity（身份）、scene（单人胸像构图）、anatomy（面部结构）、clean（无水印与文字）、crop（大图与圆形头像裁切）。只报告足以退回的可定位缺陷。只返回 JSON {violations:[{field,detail}],reason,focus:50}，无问题时 violations 为空数组。用中文说明实际看到的特征。`
-      : `你在审二次元场景试稿。目标：${sceneBrief(j)}。第一张仅供人物比对，不要求新图沿用其背景光线或动作。仅记录肉眼可定位且足以退回的缺陷。返回 JSON 对象 {violations:[{field,detail}],reason,focus}。五个 field：identity=第二图人物身份偏离，scene=第二图缺少目标剧情动作或环境，anatomy=第二图有明显结构错误，clean=第二图内有额外文字排版或水印（只查第二图），crop=第三图主要人物或关键动作被裁掉或遮住。正常情况 violations 为空数组。第三张的标题、台词和按钮是页面设计，不构成文字污染。只要不影响脸或叙事动作就通过手机裁切。不要仅因晨昏色调相近推断时间错误。detail 用中文说明画面中的具体位置与问题；reason 用中文概述观察；focus 是建议的垂直裁切位置（0 顶部，100 底部，当前 ${j.focus}）。`
     const content = [
-      { type: 'input_text', text: instruction },
+      { type: 'input_text', text: reviewPrompt(j) },
       ...images.flatMap((image, i) => [
         {
           type: 'input_text',
@@ -595,13 +666,13 @@ const task = defineTask<Job, { phase: 'run' }, Result>({
               ? await preparePortrait(j)
               : await prepareReference(j)
         else if (j.step === 'generate') {
-          const image = await generate(j)
+          const generated = await generate(j)
           result = {
-            image,
+            ...generated,
+            ...(generated.prompt_sha && { placement: placement(j), anchor: j.art?.anchor }),
             ...(isPortrait(j)
-              ? await portraitPreview(j, image)
+              ? await portraitPreview(j, generated.image)
               : { phone: await crop(j) }),
-            sha: hash(await readFile(join(dir, image))),
             reference_sha:
               isPortrait(j) || isBebopScene(j) ? j.referenceSHA : refHash,
             model: imageProfile(j).model,
@@ -641,6 +712,18 @@ export const mediaExtension = defineExtension({
   tasks: [task],
 })
 
+function validArt(a: NonNullable<Job['art']>, batch: string | undefined) {
+  if (!/^cfg-[1-9]\d*$/.test(batch ?? '') || !['scene', 'portrait'].includes(a.kind)) return false
+  if (a.placement !== undefined &&
+      (!Object.hasOwn(artPlacements, a.placement) || (a.kind === 'portrait') !== (a.placement === 'portrait'))) return false
+  if (a.companion && (a.kind !== 'scene' || !a.character || !a.companion.character || a.character === a.companion.character ||
+      a.sourceSHA === a.companion.sourceSHA || !/^[a-f0-9]{64}$/.test(a.companion.sourceSHA))) return false
+  if (!a.anchor) return true
+  const { chapter, scene, place, source, quote, cast } = a.anchor
+  return [chapter, scene, place, source, quote].every(v => typeof v === 'string' && v.trim()) &&
+    Array.isArray(cast) && cast.every(name => typeof name === 'string' && name.trim())
+}
+
 export async function mediaStatus(harness: Harness, j: Job) {
   if (
     !Number.isInteger(j.slot) ||
@@ -648,14 +731,7 @@ export async function mediaStatus(harness: Harness, j: Job) {
     !Number.isInteger(position(j)) ||
     position(j) < 1 ||
     position(j) > (isPortrait(j) ? portraits.length : 9) ||
-    (!(
-      j.art &&
-      /^cfg-[1-9]\d*$/.test(j.batch ?? '') &&
-      ['scene', 'portrait'].includes(j.art.kind)
-    ) &&
-      !['mio', 'bebop', 'bebop-portrait', 'bebop-e3'].includes(
-        j.batch ?? 'mio',
-      )) ||
+    (j.art ? !validArt(j.art, j.batch) : !['mio', 'bebop', 'bebop-portrait', 'bebop-e3'].includes(j.batch ?? 'mio')) ||
     (j.step === 'reference' && !isBebopScene(j) && !isPortrait(j)) ||
     ![1, 2].includes(j.round) ||
     !['reference', 'generate', 'review', 'recrop', 'recheck'].includes(

@@ -251,7 +251,7 @@ export function ReadingProgress({
           className="reader-retry"
           onClick={() => window.dispatchEvent(new Event('scroll'))}
         >
-          进度同步失败 · 重试
+          阅读进度同步失败 · 重试
         </button>
       )}
       <div

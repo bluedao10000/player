@@ -21,12 +21,15 @@ const noTurns: ExplorationTurn[] = []
 function replaceSessionInUrl(id: string) {
   const url = new URL(location.href)
   url.searchParams.set('session', id)
+  url.searchParams.delete('chapter')
+  url.searchParams.delete('scene')
   history.replaceState(history.state, '', url)
 }
 
 type Context = {
   work: WorldCard
   overview?: WorldOverview
+  routeSession?: string
   chapter?: ChapterCard
   scene?: SceneCard
   person?: CharacterCard
@@ -53,18 +56,22 @@ const cardLabel: Record<string, string> = {
 
 export function Exploration(props: Context) {
   const reader = useAccount()
-  const [requestedSession, setRequestedSession] = useState<string>()
+  const [detailSession, setDetailSession] = useState<string | null>()
+  const isWorkPage = Boolean(props.overview)
   useEffect(() => {
-    setRequestedSession(explorationSessionId(new URL(location.href).searchParams.get('session')))
-  }, [])
+    if (!isWorkPage) setDetailSession(explorationSessionId(new URL(location.href).searchParams.get('session')) ?? null)
+  }, [isWorkPage])
+  // On the work route TanStack reacts to replaceState. Read its live session
+  // atomically with the chapter/scene props even when the panel is remounted.
+  const requestedSession = isWorkPage ? props.routeSession ?? null : detailSession
   const identity = reader && reader !== 'error' ? reader.id : undefined
   return (
     <ExplorationPanel
       key={JSON.stringify([identity, props.work.slug, props.chapter?.slug, props.scene?.slug, props.person?.slug, requestedSession])}
       {...props}
-      readerId={identity}
-      requestedSession={requestedSession}
-      accountPending={reader === undefined}
+      readerId={requestedSession === undefined ? undefined : identity}
+      requestedSession={requestedSession ?? undefined}
+      accountPending={reader === undefined || requestedSession === undefined}
       accountError={reader === 'error'}
     />
   )
@@ -78,6 +85,7 @@ function ExplorationPanel({
   accountPending: boolean
   accountError: boolean
 }) {
+  const isWorkPage = Boolean(overview)
   const path = 'exploration/' + work.slug
   const chapterSlug = chapter?.slug ?? ''
   const sceneSlug = scene?.slug ?? ''
@@ -97,12 +105,16 @@ function ExplorationPanel({
   const [load, setLoad] = useState(0)
   const mutation = useRef(false)
   const positionSaved = useRef(false)
+  const entrySession = useRef<{ id: string; request?: Promise<ExplorationSession> } | undefined>(undefined)
   const heading = useRef<HTMLHeadingElement>(null)
   const dock = useRef<HTMLDivElement>(null)
   const turns = session?.turns ?? noTurns
   const running = turns.find((turn) => turn.status === 'running')
-  const currentChapter = chapter ?? chapters?.find((item) => item.slug === session?.chapter)
-  const currentScene = scene ?? scenes?.find((item) => item.slug === session?.scene)
+  const savedChapter = chapters?.find(item => item.slug === session?.chapter)
+  const savedScene = scenes?.find(item => item.slug === session?.scene && item.chapter_slug === session?.chapter)
+  const usePagePosition = (!overview || !session) && Boolean(chapter || scene)
+  const currentChapter = usePagePosition ? chapter ?? savedChapter : savedChapter
+  const currentScene = usePagePosition ? scene : savedScene
   const pageHref = scene?.href ?? chapter?.href ?? person?.href ?? work.href
   const context = [work.edition_label, currentChapter?.title, currentScene?.title, person?.name].filter(Boolean).join(' · ')
 
@@ -134,12 +146,22 @@ function ExplorationPanel({
       clearTimeout(timer)
       const requested = pinnedSession.current
       try {
-        const data: ExplorationSession = explicitPosition && !positionSaved.current
-          ? await request(explorationSessionUrl(path + '/position', requested),
-            { chapter: chapterSlug, scene: sceneSlug }, readerId)
-          : await request(explorationSessionUrl(path, requested), undefined, readerId)
+        let data: ExplorationSession
+        const scopedEntry = isWorkPage && explicitPosition && !requested && !positionSaved.current
+        if (scopedEntry) {
+          // Entering a scene from the overview starts its own conversation. Keep
+          // the creation key for retries; never move a previously opened chat.
+          const entry = entrySession.current ??= { id: crypto.randomUUID() }
+          entry.request ??= request(path + '/sessions', { id: entry.id, chapter: chapterSlug, scene: sceneSlug }, readerId)
+            .catch(cause => { entry.request = undefined; throw cause })
+          data = await entry.request
+        } else if (!isWorkPage && explicitPosition && !positionSaved.current) {
+          data = await request(explorationSessionUrl(path + '/position', requested), { chapter: chapterSlug, scene: sceneSlug }, readerId)
+        } else {
+          data = await request(explorationSessionUrl(path, requested), undefined, readerId)
+        }
         if (!active || mutation.current || pinnedSession.current !== requested) return
-        if (recoveringLink.current) {
+        if ((!requested && isWorkPage) || recoveringLink.current) {
           replaceSessionInUrl(data.sessionId)
           recoveringLink.current = false
         }
@@ -181,7 +203,7 @@ function ExplorationPanel({
       window.removeEventListener('online', visible)
       document.removeEventListener('visibilitychange', visible)
     }
-  }, [readerId, path, chapterSlug, sceneSlug, selected, busy, load])
+  }, [readerId, path, chapterSlug, sceneSlug, selected, busy, load, isWorkPage])
 
   useEffect(() => {
     if (attempt && turns.some((turn) => turn.id === attempt.id)) {
@@ -214,8 +236,8 @@ function ExplorationPanel({
   function submit(text: string, target?: ExplorationPosition) {
     if (!session || running || attempt || mutation.current || !text.trim()) return
     const position: ExplorationPosition = {
-      chapter: target?.chapter || chapterSlug || session.chapter,
-      scene: target?.scene || (target && target.chapter !== session.chapter ? '' : chapterSlug ? sceneSlug : session.scene),
+      chapter: target?.chapter ?? currentChapter?.slug ?? session.chapter,
+      scene: target?.scene ?? (currentChapter ? currentScene?.slug ?? '' : session.scene),
     }
     const question = { ...position, id: crypto.randomUUID(), question: person ? `关于${person.name}：${text.trim()}` : text.trim() }
     setAttempt(question)
@@ -243,7 +265,6 @@ function ExplorationPanel({
 
   const sessionId = session?.sessionId
   const firstTurnId = turns[0]?.id
-  const isWorkPage = Boolean(overview)
   useEffect(() => {
     if (!isWorkPage || !readerId || !sessionId) return
     let active = true
@@ -275,8 +296,8 @@ function ExplorationPanel({
     setListError('')
     const pending = createAttempt.current ?? {
       id: crypto.randomUUID(),
-      chapter: chapterSlug || session?.chapter || '',
-      scene: chapterSlug ? sceneSlug : session?.scene || '',
+      chapter: currentChapter?.slug ?? session?.chapter ?? '',
+      scene: currentScene?.slug ?? (currentChapter ? '' : session?.scene ?? ''),
     }
     createAttempt.current = pending
     try {
@@ -300,15 +321,15 @@ function ExplorationPanel({
       : link
   }
 
-  const restoredHref = !chapter && (currentScene?.href ?? currentChapter?.href)
+  const restoredHref = (overview || !chapter) && (currentScene?.href ?? currentChapter?.href)
   const sessionMenu = readerId && (
     <details className="exploration-sessions" open={overview ? true : undefined} onToggle={(event) => {
       if (event.currentTarget.open) void listSessions()
     }}>
-      <summary>探索会话</summary>
+      <summary>我的对话</summary>
       <div>
         <button type="button" disabled={busy || Boolean(attempt)} onClick={() => void createSession()}>
-          {createAttempt.current ? '重试新建' : '新建探索'}
+          {createAttempt.current ? '重试' : '开新对话'}
         </button>
         {sessions?.map((item) => (
           <button key={item.id} type="button" aria-pressed={item.id === session?.sessionId}
@@ -317,14 +338,14 @@ function ExplorationPanel({
           </button>
         ))}
       </div>
-      {listError && <div role="status">{listError} <button type="button" onClick={() => void listSessions()}>刷新会话</button></div>}
+      {listError && <div role="status">{listError} <button type="button" onClick={() => void listSessions()}>重试</button></div>}
     </details>
   )
   const loading = accountPending || Boolean(readerId && !session)
   const controls: ComposerControls = {
     draft, setDraft, busy,
     mode: running ? 'running' : attempt ? (error && !busy ? 'retry' : 'sending') : loading || busy ? 'unavailable' : 'ready',
-    error: error || connectionIssue || (accountError ? '读者账户连接失败' : ''),
+    error: error || connectionIssue || (accountError ? '账户暂时没连上。' : ''),
     retrySend: () => attempt && void mutate('', attempt),
     edit: () => {
       if (attempt && overview) setDraft(attempt.question)
@@ -335,7 +356,10 @@ function ExplorationPanel({
     stop: () => running && void mutate('/interrupt', { id: running.id }),
   }
   if (overview) {
-    const login = '/login?returnTo=' + encodeURIComponent(explorationSessionUrl(work.href + '?explore=1', selected))
+    const entryQuery = new URLSearchParams({ explore: '1' })
+    if (!selected && chapterSlug) entryQuery.set('chapter', chapterSlug)
+    if (!selected && sceneSlug) entryQuery.set('scene', sceneSlug)
+    const login = '/login?returnTo=' + encodeURIComponent(explorationSessionUrl(work.href + '?' + entryQuery, selected))
     const activeId = sessionId ?? selected
     const activeTitle = turns[0]?.question ?? attempt?.question
     const entries = (sessions ?? []).slice()
@@ -354,9 +378,10 @@ function ExplorationPanel({
         return <button type="button" key={item.id} aria-pressed={active} title={title}
           disabled={busy || Boolean(attempt)} onClick={() => { if (!active) select(item.id) }}>{title}</button>
       })}</div>}
-      {listError && <div role="status">{listError} <button type="button" onClick={() => setLoad(n => n + 1)}>刷新</button></div>}
+      {listError && <div role="status">{listError} <button type="button" onClick={() => setLoad(n => n + 1)}>重试</button></div>}
     </nav>
     return <WorkChat key={guestChat} world={overview} turns={turns} navigation={navigation} sessionId={activeId}
+      chapter={currentChapter} lockChapter={Boolean(chapter && chapter.slug === currentChapter?.slug)} scene={currentScene}
       contextLabel={[currentChapter?.title, currentScene?.title].filter(Boolean).join(' · ')}
       positionHref={restoredHref ? contentHref(restoredHref) : undefined}
       linkTo={contentHref} loginHref={login}
@@ -366,18 +391,18 @@ function ExplorationPanel({
     <section className="exploration" aria-labelledby="exploration">
       <header>
         <div>
-          <h2 id="exploration" ref={heading}>探索{work.title}</h2>
+          <h2 id="exploration" ref={heading}>聊聊《{work.title}》</h2>
           <p>{context}</p>
         </div>
         {chapter || person ? (
-          <a href={explorationSessionUrl(work.href + '?explore=1', session?.sessionId ?? selected)}>回到作品探索</a>
+          <a href={explorationSessionUrl(work.href + '?explore=1', session?.sessionId ?? selected)}>回作品聊</a>
         ) : restoredHref ? (
-          <a href={contentHref(restoredHref) ?? restoredHref}>回到刚才看的</a>
+          <a href={contentHref(restoredHref) ?? restoredHref}>接着读</a>
         ) : null}
       </header>
       {sessionMenu}
       {readerId && (
-        <div className="exploration-turns" role="log" aria-label="探索记录">
+        <div className="exploration-turns" role="log" aria-label="对话记录">
           {attempt && !turns.some(turn => turn.id === attempt.id) && <article key={attempt.id}>
             <h3>{attempt.question}</h3>
             {!error && <ChatProgress>正在发送…</ChatProgress>}
@@ -389,7 +414,7 @@ function ExplorationPanel({
               <CitedWebPages turn={turn}/>
               {turn.status === 'running' ? <ChatProgress>{searchProgress(turn) || stateLabel.running}</ChatProgress>
                 : stateLabel[turn.status] && <p className="exploration-meta">{stateLabel[turn.status]}</p>}
-              {!!turn.research?.length && <details className="exploration-research"><summary>查看本轮资料</summary>
+              {!!turn.research?.length && <details className="exploration-research"><summary>看这次的出处</summary>
                 <ResearchPanel turn={turn} linkTo={contentHref}/>
               </details>}
               {(turn.status === 'failed' || turn.status === 'interrupted') && !running && !attempt && (
@@ -410,22 +435,22 @@ function ExplorationPanel({
               </ul>}
             </article>
           ))}
-          {!session && !connectionIssue && <p className="exploration-meta">正在读取探索记录…</p>}
-          {session && !attempt && turns.length === 0 && <p className="exploration-meta">可以问人物动机、剧情因果，也可以查找相关场景。</p>}
+          {!session && !connectionIssue && <p className="exploration-meta">正在打开对话…</p>}
+          {session && !attempt && turns.length === 0 && <p className="exploration-meta">哪段没看懂，或是哪个角色让你在意？从那里聊起。</p>}
         </div>
       )}
       <div className="exploration-dock" ref={dock}>
         <div className="exploration-dock-inner">
           {readerId ? (
             <ChatComposer controls={controls} send={submit}
-              label={person ? `关于${person.name}的问题` : scene ? '关于这幕的问题' : '关于这部作品的问题'}
-              placeholder={person ? `关于${person.name}，你想知道什么？` : scene ? '这幕里发生了什么？' : '关于这部作品，你想知道什么？'}/>
+              label={person ? `关于${person.name}的问题` : scene ? '关于这个场景的问题' : '关于这部作品的问题'}
+              placeholder={person ? `关于${person.name}，你想知道什么？` : scene ? '想聊这个场景的哪一段？' : '关于这部作品，你想知道什么？'}/>
           ) : accountPending ? (
             <p role="status">正在连接读者账户…</p>
           ) : accountError ? (
-            <button type="button" onClick={() => void refresh()}>重新连接读者账户</button>
+            <p role="status">账户暂时没连上。 <button type="button" onClick={() => void refresh()}>重试</button></p>
           ) : (
-            <a href={'/login?returnTo=' + encodeURIComponent(explorationSessionUrl(pageHref + '?explore=1', selected))}>登录后提问</a>
+            <a href={'/login?returnTo=' + encodeURIComponent(explorationSessionUrl(pageHref + '?explore=1', selected))}>登录开聊</a>
           )}
         </div>
       </div>

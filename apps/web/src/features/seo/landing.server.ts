@@ -4,9 +4,11 @@ import {
   worldCharacter,
   worldScene,
   KnowledgeError,
+  type WorldOverview,
 } from '@anime/shared/knowledge'
 import { chapterReading } from '../reader/chapter-reading'
-import { getStoryGuide } from '../worlds/work-chat-data'
+import { readableChapters } from '../worlds/work-chat-data'
+import { imageUrl, imageVariant } from '../../lib/images'
 import {
   discoverDirectory,
   discoverySearch,
@@ -34,6 +36,37 @@ const directoryTitles = {
   stories: '故事书库',
 }
 type Head = ReturnType<typeof chapterHead>
+
+// The static gateway also serves readers with JavaScript disabled. Use the
+// published opening only; later scenes stay behind intentional navigation.
+function publicWorkBody(world: WorldOverview) {
+  const { work, completed_scope } = world
+  const chapters = readableChapters(world)
+  const opening = chapters[0]
+  const scene = opening && world.scenes.find(s => s.chapter_slug === opening.slug && publicDetail.test(s.href))
+  const hero = imageUrl(work.hero_asset_key)
+  const sceneImage = imageUrl(scene?.image)
+  const setting = world.reader_intro?.setting || world.world_setting
+  const range = completed_scope && work.format !== 'film'
+    ? `已收录第 ${completed_scope.first}–${completed_scope.last} 集` : ''
+  const meta = [work.edition_label, range].filter(Boolean).map(escape).join(' · ')
+  const banner = hero ? `<noscript><img class="folio-static-hero" src="${escape(imageVariant(hero, 1200))}" width="1200" height="500" alt=""></noscript>` : ''
+  const first = opening && publicDetail.test(opening.href) ? `<section><h2>${escape(opening.title)}</h2><p>${escape(opening.intro)}</p><a href="${escape(opening.href)}">开始阅读</a></section>` : ''
+  let slice = ''
+  if (scene) {
+    const caption = [scene.image_caption, scene.image_credit].filter(Boolean).join(' · ')
+    const figure = sceneImage && sceneImage !== hero ? `<noscript><figure><img src="${escape(imageVariant(sceneImage, 640))}" loading="lazy" width="640" height="360" alt="${escape(scene.image_caption || scene.place)}">${caption ? `<figcaption>${escape(caption)}</figcaption>` : ''}</figure></noscript>` : ''
+    slice = `<section><h2>开场场景</h2><a href="${escape(scene.href)}">${figure}${escape(scene.title)}</a><p>${escape(scene.place)}</p></section>`
+  }
+  function directory(label: string, entries: Card[]) {
+    const links = entries.filter(c => publicDetail.test(c.href)).map(c => `<li><a href="${escape(c.href)}">${escape(c.title)}</a></li>`).join('')
+    return links ? `<details><summary>${label}</summary><ul>${links}</ul></details>` : ''
+  }
+  return `<div class="folio-static-world">${meta ? `<p>${meta}</p>` : ''}${banner}${first}${slice}
+${setting ? `<section id="world-setting"><h2>故事背景</h2><p>${escape(setting)}</p></section>` : ''}
+${directory('章节目录', chapters)}${directory('角色图鉴', people(world.characters))}${directory('更多场景', world.scenes.filter(s => s.href !== scene?.href))}
+</div>`
+}
 
 function skeleton(path: string) {
   const primary = '<div class="folio-loading-lead"><i></i><i></i><i></i></div>'
@@ -81,7 +114,7 @@ ${home ? '<script data-landing id="folio-home-data" type="application/json">' + 
 ${skeleton(path)}
 <main class="wrap folio-landing-content">
 <h1>${escape(title)}</h1><p>${escape(description)}</p>${body}
-<nav>${links.map((c) => `<p><a href="${escape(c.href)}">${escape(c.title)}</a></p>`).join('')}</nav>
+${links.length ? `<nav>${links.map(c => `<p><a href="${escape(c.href)}">${escape(c.title)}</a></p>`).join('')}</nav>` : ''}
 </main></div>
 <script>setTimeout(() => document.querySelector('#app > .folio-loading')?.remove(), 15000)</script>
 </body></html>`
@@ -108,7 +141,7 @@ export async function landing(url: URL): Promise<Response> {
       return documentPage(
         '/',
         'Folio 时光 · 二次元作品世界',
-        '发现动画与原创作品，翻开角色图鉴，阅读每部作品的故事和场景。',
+        '找一部想追的番，翻翻喜欢的角色出场的那几集，也读读原创短篇。',
         [
           ...home.featured,
           ...home.covers,
@@ -137,9 +170,9 @@ export async function landing(url: URL): Promise<Response> {
         path,
         directoryTitles[kind],
         {
-          works: '按名称或版本查找作品世界。',
-          characters: '认识角色，找到他们出场的章节。',
-          stories: '按作品浏览公开章节、短篇与分集故事。',
+          works: '想看哪一部？搜作品名，或挑一个版本，从第一篇故事读起。',
+          characters: '想再见到哪个角色？顺着出场章节，翻回你记得的那一幕。',
+          stories: '挑一篇分集导读，回味刚看完的剧情；也可以从一封信读起，走进原创短篇。',
         }[kind],
         groups.flatMap<Card>((g) =>
           kind === 'works'
@@ -207,25 +240,10 @@ export async function landing(url: URL): Promise<Response> {
       )
     }
     const p = await getWorld(work)
-    const { opening } = getStoryGuide(p)
-    const premise = p.reader_intro?.premise || p.work.intro
-    const setting = p.reader_intro?.setting || p.world_setting
-    return documentPage(
-      path,
-      p.work.title,
-      premise,
-      [
-        ...people(p.characters),
-        ...p.storylines.flatMap((s) => s.chapters),
-        ...p.scenes,
-      ],
-      workHead(p),
-      (opening.text && opening.text !== premise ? `<section><h2>${escape(opening.title)}</h2><p>${escape(opening.text)}</p></section>` : '') +
-        (setting ? `<details id="world-setting"><summary>故事背景</summary><p>${escape(setting)}</p></details>` : ''),
-    )
+    return documentPage(path, p.work.title, p.reader_intro?.premise || p.work.intro, [], workHead(p), publicWorkBody(p))
   } catch (error) {
     const missing = error instanceof KnowledgeError && error.status === 404
-    return new Response(missing ? '未找到公开页面' : '公开内容暂时无法载入', {
+    return new Response(missing ? '没找到这一页。' : '这页暂时打不开，稍后再试。', {
       status: missing ? 404 : 503,
       headers: {
         'Content-Type': 'text/plain; charset=utf-8',

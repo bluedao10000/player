@@ -1,0 +1,55 @@
+import sharp from 'sharp'
+
+// These are presentation uses. Published scenes and characters keep their existing IDs.
+export const artPlacements = {
+  hero: { size: '1536x1024', brief: '作品入口横幅：用环境远景建立这个版本的氛围，识别主体置于中右，左侧留连续低细节区。', desktop: [720,300], phone: [358,202] },
+  cover: { size: '1024x1536', brief: '作品封面：纵向组织环境和主体，缩为小封面时仍有辨识度。', desktop: [256,384], phone: [112,168] },
+  chapter: { size: '1536x1024', brief: '章节主视觉：用环境和可见行动交代本话开局，主体与地点在小图中仍清楚。', desktop: [640,360], phone: [358,225] },
+  scene: { size: '1536x1024', brief: '场景切片：只取段落中的一个瞬间，让读者从人物视线、动作和相对位置读懂正在发生什么。', desktop: [550,344], phone: [358,225] },
+  detail: { size: '1536x1024', brief: '世界观或道具细节：近距离表现原段确认的形状、持有者或地点。金额、标志和文字由页面排版。', desktop: [400,300], phone: [240,240] },
+  portrait: { size: '1024x1024', brief: '出场头像：清楚呈现人物轮廓，面部、发型和可辨配饰置于圆形头像安全区。', desktop: [358,358], phone: [52,52] },
+  reference: { size: '1024x1536', brief: '角色基准：用中性光呈现全身或半身，轮廓与衣装结构完整可辨，背景素净。', desktop: [300,450], phone: [180,270] },
+  action: { size: '1536x1024', brief: '动作或表情变体：锁定衣装和体态，画出与原段相符的步态、视线或手部动作。', desktop: [500,350], phone: [260,210] },
+} as const
+
+export type ArtPlacement = keyof typeof artPlacements
+
+export type ArtAnchor = {
+  chapter: string
+  scene: string
+  place: string
+  source: string
+  quote: string
+  cast: string[]
+}
+
+export function anchorInstructions(anchor: ArtAnchor) {
+  return [
+    '本图对应' + [anchor.chapter, anchor.scene, anchor.place].join(' · ') + '。出处定位：' + anchor.source + '。',
+    '以下引文只作事实核对。不得将文字写入原画。引文：' + anchor.quote,
+    anchor.cast.length ? '本段有据出场：' + anchor.cast.join('、') + '。' : '',
+    '只绘制引文能够支持的行为。未发生的动作、后续情节和无依据的物件均不入画。',
+  ].filter(Boolean).join('\n')
+}
+
+export async function layoutPreview(input: string | Buffer, use: ArtPlacement, focus: number, title: string) {
+  const { desktop, phone } = artPlacements[use]
+  const layouts = [desktop, phone]
+  const subject = title.replace(/[<>&]/g, '')
+  const panels = await Promise.all(layouts.map(async ([w, h]) => {
+    const image = sharp(input)
+    const { width, height } = await image.metadata()
+    const scale = Math.max(w / width!, h / height!)
+    const resizedW = Math.max(w, Math.ceil(width! * scale)), resizedH = Math.max(h, Math.ceil(height! * scale))
+    const cut = image.resize(resizedW, resizedH, { fit: 'fill' }).extract({
+      left: Math.round((resizedW - w) / 2), top: Math.round((resizedH - h) * focus / 100), width: w, height: h,
+    })
+    if (use === 'hero' || use === 'chapter' || use === 'scene') {
+      const title = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="shade"><stop stop-color="#111" stop-opacity=".64"/><stop offset=".78" stop-color="#111" stop-opacity="0"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#shade)"/><text x="16" y="${h - 22}" fill="white" font-family="sans-serif" font-weight="bold" font-size="${w > 400 ? 29 : 22}">${subject}</text></svg>`)
+      cut.composite([{ input: title }])
+    }
+    return cut.png().toBuffer()
+  }))
+  return sharp({ create: { width: desktop[0], height: desktop[1] + 12 + phone[1], channels: 3, background: '#17181f' } })
+    .composite([{ input: panels[0], left: 0, top: 0 }, { input: panels[1], left: 0, top: desktop[1] + 12 }]).jpeg({ quality: 90 }).toBuffer()
+}
