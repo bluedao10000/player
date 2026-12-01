@@ -54,7 +54,7 @@ struct Destination: View {
         }.navigationTitle(s.scene.title)
           .toolbar { WorldMenu(work: work, href: s.scene.href, session: session) }
           .task(id: shelf.user?.id) {
-            guard shelf.token != nil else { return }
+            guard shelf.user != nil else { return }
             _ = try? await shelf.call(context.path + "/position", context.position, explorationSession: session)
           }
       }

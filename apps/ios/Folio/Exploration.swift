@@ -112,13 +112,15 @@ struct ExplorationScreen: View {
 
   var body: some View {
     Group {
-      if let token = shelf.token {
+      if let reader = shelf.user, shelf.token != nil {
         ExplorationConversation(context: context, phase: phase)
-          .id(token)
+          .id(reader.id)
       } else {
         DetailScroll {
-          Text("登录后提问").font(.headline)
-            .accessibilityIdentifier("exploration-login")
+          if shelf.token == nil {
+            Text("登录后提问").font(.headline)
+              .accessibilityIdentifier("exploration-login")
+          }
           if !context.location.isEmpty { Text(context.location).foregroundStyle(mist) }
           ReaderAccountPanel()
         }
@@ -141,6 +143,7 @@ private struct ExplorationConversation: View {
   @State private var createId: String?
   @State private var attempt: ExplorationQuestion?
   @State private var draft = ""
+  @FocusState private var composerFocused: Bool
   @State private var issue: String?
   @State private var busy = false
   @State private var positionSaved = false
@@ -189,7 +192,9 @@ private struct ExplorationConversation: View {
       ForEach(Array((history?.turns ?? []).reversed())) { turn in
         VStack(alignment: .leading, spacing: 10) {
           Text(turn.question).font(.headline)
-          if !turn.answer.isEmpty { Prose(text: turn.answer) }
+          if !turn.answer.isEmpty {
+            Prose(text: turn.answer).accessibilityIdentifier("exploration-answer")
+          }
           if let status = turn.statusLabel { Text(status).font(.footnote).foregroundStyle(mist) }
           if (turn.status == .interrupted || turn.status == .failed) && running == nil && attempt == nil {
             Button("重试问题") {
@@ -206,6 +211,7 @@ private struct ExplorationConversation: View {
                   Label(card.title, systemImage: "arrow.up.right").font(.headline)
                 }
                 .buttonStyle(.bordered)
+                .accessibilityIdentifier("exploration-card-" + card.kind)
               } else {
                 Text(card.title).font(.headline)
               }
@@ -240,6 +246,7 @@ private struct ExplorationConversation: View {
         TextField(context.person.map { "关于\($0)的问题" } ??
           (context.scene.isEmpty ? "关于这部作品的问题" : "关于这幕的问题"), text: $draft, axis: .vertical)
           .textFieldStyle(.roundedBorder)
+          .focused($composerFocused)
           .lineLimit(1...4)
           .disabled(busy || attempt != nil)
           .accessibilityIdentifier("exploration-question")
@@ -264,6 +271,7 @@ private struct ExplorationConversation: View {
     guard let history, !busy, running == nil, attempt == nil else { return }
     let question = String(draft.trimmingCharacters(in: .whitespacesAndNewlines).prefix(600))
     guard !question.isEmpty else { return }
+    composerFocused = false
     send(ExplorationQuestion(
       question: context.person.map { "关于\($0)：\(question)" } ?? question,
       chapter: context.chapter.isEmpty ? history.chapter : context.chapter,

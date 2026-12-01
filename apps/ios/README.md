@@ -51,6 +51,36 @@ xcodebuild -project AnimeApp.xcodeproj -scheme AnimeApp-Dev -destination 'platfo
 xcodebuild -project AnimeApp.xcodeproj -scheme AnimeApp-Prod -destination 'generic/platform=iOS' -archivePath build/Folio.xcarchive archive
 ~~~
 
+### 作品探索登录验收
+
+`testAuthenticatedExplorationJourney` 从《星际牛仔》作品页进入探索，通过本地 Mailpit 读取一次性邮箱验证码，提交问题，再重启应用并通过恢复的场景卡进入正文。用独立测试数据库和未登录的模拟器。将 Gin 的 SMTP 指向测试 Mailpit，H5 连接同一 Gin 实例。设置 `FOLIO_APPLE_TEAM_ID` 和模拟器 UUID `FOLIO_SIMULATOR_ID`，以下命令在 `apps/ios` 运行。这里的 H5 和 Mailpit 端口可按本机设置替换。
+
+~~~sh
+folio_test_build=$(mktemp -d)
+folio_sim_entitlements="$folio_test_build/Simulator.entitlements"
+folio_sim_group="$FOLIO_APPLE_TEAM_ID.com.kmszz.starWiki.dev"
+plutil -create xml1 "$folio_sim_entitlements"
+plutil -insert application-identifier -string "$folio_sim_group" "$folio_sim_entitlements"
+plutil -insert 'com\.apple\.developer\.team-identifier' -string "$FOLIO_APPLE_TEAM_ID" "$folio_sim_entitlements"
+plutil -insert keychain-access-groups -json "[\"$folio_sim_group\"]" "$folio_sim_entitlements"
+
+xcodebuild -project AnimeApp.xcodeproj -scheme AnimeApp-Dev \
+  -destination "id=$FOLIO_SIMULATOR_ID" -derivedDataPath "$folio_test_build" \
+  DEVELOPMENT_TEAM="$FOLIO_APPLE_TEAM_ID" build-for-testing
+xcodebuild -project AnimeApp.xcodeproj -scheme AnimeApp-Dev \
+  -destination "id=$FOLIO_SIMULATOR_ID" -derivedDataPath "$folio_test_build" \
+  DEVELOPMENT_TEAM="$FOLIO_APPLE_TEAM_ID" CODE_SIGN_ENTITLEMENTS="$folio_sim_entitlements" build
+
+folio_test_run=$(find "$folio_test_build/Build/Products" -maxdepth 1 -name '*.xctestrun' -print -quit)
+TEST_RUNNER_FOLIO_SITE_URL=http://127.0.0.1:4310 \
+TEST_RUNNER_FOLIO_EXPLORATION_MAILPIT_URL=http://127.0.0.1:8025 \
+xcodebuild -xctestrun "$folio_test_run" -destination "id=$FOLIO_SIMULATOR_ID" \
+  -parallel-testing-enabled NO \
+  -only-testing:ReadingUITests/ReadingTests/testAuthenticatedExplorationJourney test-without-building
+~~~
+
+模拟器登录需要 Xcode 在链接时写入测试应用的 Keychain 权限。上面的第二次构建只为 Dev App 注入临时权限文件，第一步生成的测试运行器沿用默认签名。
+
 ## 读者账户与购买
 
 | 入口 | App 行为 | 数据归属 |
