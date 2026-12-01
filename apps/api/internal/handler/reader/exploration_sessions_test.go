@@ -1,6 +1,7 @@
 package reader
 
 import (
+	sqltest "anime-agent/api/internal/testsupport/fixtures"
 	"bytes"
 	"context"
 	"encoding/json"
@@ -190,7 +191,7 @@ func TestExplorationMultipleSessions(t *testing.T) {
 		time.Sleep(10 * time.Millisecond)
 	}
 
-	if _, err := db.Exec(ctx, `UPDATE works SET active=false WHERE id=(SELECT work_id FROM work_worlds WHERE slug='tidepost')`); err != nil {
+	if _, err := db.Exec(ctx, sqltest.WithdrawExploreWorld); err != nil {
 		t.Fatal(err)
 	}
 	replay := request(owner, "POST", firstURL, one, 200)

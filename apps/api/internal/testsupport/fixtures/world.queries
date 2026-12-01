@@ -36,3 +36,22 @@ SELECT count(*)::int FROM ops_media_batch_worlds WHERE batch='mio' AND world_slu
 
 -- name: ForceWorldReimport
 UPDATE knowledge_sources SET current_version='ops-forced-reimport' WHERE name='tidepost-original'
+
+-- name: CreateExploreIsolationWorld
+WITH w AS (INSERT INTO works(canonical_title) VALUES ('Isolation fixture') RETURNING id),
+v AS (
+	INSERT INTO knowledge_source_versions(source_id,version,checksum,metadata,run_id)
+	SELECT source_id,'fixture-isolation','fixture-isolation','{}',run_id
+	FROM knowledge_source_versions ORDER BY id LIMIT 1 RETURNING id
+),
+r AS (INSERT INTO world_releases SELECT v.id,w.id FROM v,w RETURNING version_id,work_id),
+e AS (INSERT INTO world_evidence SELECT version_id,'editorial','local:fixture','manifest','fixture' FROM r RETURNING v),
+c AS (
+	INSERT INTO work_chapters(v,slug,name,label,intro,position,evidence)
+	SELECT v,'night-courier','Isolation chapter','Fixture','Fixture',0,'editorial' FROM e RETURNING v
+)
+INSERT INTO work_worlds(work_id,slug,version_id,name,edition,intro,cast_title,origin)
+SELECT r.work_id,$1,r.version_id,'Fixture','Fixture','Fixture','Fixture','original' FROM r JOIN c ON c.v=r.version_id
+
+-- name: WithdrawExploreWorld
+UPDATE works SET active=false WHERE id=(SELECT work_id FROM work_worlds WHERE slug='tidepost')
