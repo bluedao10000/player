@@ -33,7 +33,7 @@
 .wc-scope { color: var(--cyan); border: 1px solid var(--line); padding: 3px 8px; border-radius: var(--pill); font-size: 12px; }
 .wc-tools { display: none; }
 .wc-thread { padding: clamp(24px,4vw,58px) clamp(16px,3vw,42px) 24px; }
-.wc-welcome, .wc-turn, .wc-inputbox { max-width: 720px; margin-inline: auto; }
+.wc-welcome, .wc-turn, .wc-entry .chat-inputbox { max-width: 720px; margin-inline: auto; }
 .wc-welcome > h2 { max-width: 17em; font: 540 clamp(26px,2.7vw,39px)/1.45 var(--display); text-wrap: balance; }
 .wc-welcome > p { max-width: 32em; margin-block: 12px 22px; font: 400 clamp(17px,1.5vw,20px)/1.9 var(--display); }
 .wc-clues > details > summary { color: var(--muted); font-size: 14px; }
@@ -51,7 +51,7 @@
 .wc-answer h2 { margin-block: 8px 16px; font: 600 clamp(22px,2vw,29px)/1.5 var(--display); }
 .wc-answer p { font: 400 17px/1.95 var(--display); margin-block: 12px; }
 .wc-citations { margin-block: 10px 16px; }
-.wc-citations summary, .wc-pending, .wc-follow button { display: inline-flex; align-items: center; gap: 8px; }
+.wc-citations summary, .wc-follow button { display: inline-flex; align-items: center; gap: 8px; }
 .wc-citations summary { width: fit-content; color: var(--muted); font-size: 13px; list-style: none; }
 .wc-citations summary::-webkit-details-marker { display: none; }
 .wc-citations[open] summary svg:last-child { transform: rotate(90deg); }
@@ -59,22 +59,11 @@
 .wc-sources a { display: flex; align-items: center; padding-block: 6px; color: var(--link); font-size: 14px; }
 .wc-follow { display: grid; justify-items: start; gap: 4px; }
 .wc-follow button { min-height: var(--touch); padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--r-small); color: var(--link); font-size: 14px; }
-.wc-pending, .wc-retry { color: var(--muted); font-size: 14px; }
+.wc-retry { color: var(--muted); font-size: 14px; }
 .wc-retry button { color: var(--link); text-decoration: underline; min-height: var(--touch); }
 .wc-sr { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
-.wc-composer { padding: 6px clamp(12px,3vw,42px) max(14px,env(safe-area-inset-bottom)); }
-.wc-inputbox { padding: 12px 10px 6px 14px; background: var(--surface); border: 1px solid var(--dim); border-radius: var(--r-medium); }
-.wc-inputbox:focus-within { border-color: var(--accent); }
-.wc-inputbox textarea { display: block; width: 100%; max-height: 18dvh; min-height: 1.55em; resize: none; field-sizing: content; border: 0; outline: none; background: transparent; color: var(--text); font: 16px/1.55 var(--font); }
-.wc-inputbox textarea::placeholder { color: var(--dim); }
-.wc-compose-foot { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
-.wc-compose-foot small { flex: 1; }
-.wc-compose-foot button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--touch); gap: 6px; }
-.wc-compose-foot .wc-browse { padding-inline: 2px; color: var(--link); font-size: 13px; }
-.wc-compose-foot .wc-send { flex: 0 0 var(--touch); border-radius: 50%; background: var(--accent); color: var(--page); }
-.wc-send svg { transform: rotate(-90deg); }
-.wc-stop { width: 12px; height: 12px; border-radius: 2px; background: currentColor; }
-.wc-compose-foot .wc-send:disabled { background: var(--raised); color: var(--dim); cursor: default; }
+.wc-entry > .chat-composer { padding: 6px clamp(12px,3vw,42px) max(14px,env(safe-area-inset-bottom)); }
+.wc-entry .wc-browse { color: var(--link); font-size: 13px; }
 @media (min-width: 680px) { .wc-sheet.wc-topic-sheet { margin: auto; border-radius: var(--r-medium); } }
 .wc-clues > details { margin-top: 12px; border-top: 1px solid var(--line); }
 .wc-clues details section { margin-top: 14px; }
@@ -94,20 +83,17 @@
     from { opacity: 0; transform: translateY(var(--wc-rise, 8px)); }
     to { opacity: 1; transform: translateY(0); }
   }
-  @keyframes wc-reading { 50% { opacity: .45; } }
 
   .wc-user { --wc-rise: 14px; animation: wc-arrive 250ms var(--wc-settle) backwards; }
   .wc-answer > h2, .wc-answer > p { animation: wc-arrive 400ms var(--wc-settle) backwards; }
   .wc-answer > p { animation-delay: 55ms; }
   .wc-answer > .wc-citations, .wc-follow { --wc-rise: 5px; animation: wc-arrive 300ms var(--wc-settle) 135ms backwards; }
   .wc-follow { animation-delay: 195ms; }
-  .wc-pending svg { animation: wc-reading 1.1s ease-in-out infinite; }
   .wc-citations summary svg:last-child { transition: transform 180ms var(--wc-settle); }
   .wc-citations[open] .wc-sources { --wc-rise: -4px; animation: wc-arrive 220ms var(--wc-settle); }
 
-  .wc-inputbox { transition: border-color 150ms ease-out; }
-  .wc-send, .wc-shortcuts button, .wc-follow button, .wc-questions button { transition: transform 120ms var(--wc-settle), background-color 150ms ease-out; }
-  .wc-layout :is(.wc-send, .wc-shortcuts button, .wc-follow button, .wc-questions button):enabled:active { transform: scale(.97); }
+  .wc-shortcuts button, .wc-follow button, .wc-questions button { transition: transform 120ms var(--wc-settle), background-color 150ms ease-out; }
+  .wc-layout :is(.wc-shortcuts button, .wc-follow button, .wc-questions button):enabled:active { transform: scale(.97); }
   .wc-sheet[open] { --wc-rise: 20px; animation: wc-arrive 270ms var(--wc-settle); }
   .wc-sheet[open]::backdrop { animation: wc-backdrop 200ms ease-out; }
   @keyframes wc-backdrop { from { opacity: 0; } }
@@ -122,8 +108,8 @@
 @media (max-width: 679px) {
   .wc-thread { padding-top: 20px; }
   .wc-questions { grid-template-columns: minmax(0,1fr); gap: 0; }
-  .wc-composer { padding-bottom: 8px; }
-  .wc-sources a,.wc-follow button,.wc-list a,.wc-compose-foot button { min-height: var(--touch); }
+  .wc-entry > .chat-composer { padding-bottom: 8px; }
+  .wc-sources a,.wc-follow button,.wc-list a { min-height: var(--touch); }
 }
 
 .wc-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 13px; }
@@ -152,9 +138,8 @@
 .wc-empty .wc-entry > * { width: 100%; max-width: 720px; margin-inline: auto; flex: none; }
 .wc-empty .wc-entry > :first-child { margin-top: auto; }
 .wc-empty .wc-entry > :last-child { margin-bottom: auto; }
-.wc-empty .wc-composer { padding: 0; }
+.wc-empty .wc-entry > .chat-composer { padding: 0; }
 .wc-empty .wc-welcome > p { margin-block: 6px 18px; color: var(--muted); }
-.wc-inputbox { border-radius: 16px; }
 .wc-shortcuts { display: grid; gap: 2px; padding: 12px 0; }
 .wc-shortcuts button { display: flex; align-items: center; gap: 12px; padding: 8px 10px; min-height: var(--touch); border-radius: var(--r-small); font: inherit; font-size: 14px; color: var(--text); }
 .wc-shortcuts svg { flex: none; color: var(--dim); }

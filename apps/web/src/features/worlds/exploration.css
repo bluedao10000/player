@@ -97,36 +97,7 @@ body:has(.exploration) {
   margin-inline: auto;
 }
 
-.exploration-dock form,
-.exploration-notice {
-  display: flex;
-  gap: var(--s2);
-  align-items: end;
-}
-
-.exploration-notice {
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.875rem;
-  padding-block-end: var(--s2);
-}
-
-.exploration textarea {
-  min-width: 0;
-  flex: 1;
-  box-sizing: border-box;
-  padding: var(--s2);
-  min-height: var(--touch);
-  max-height: 100px;
-  resize: vertical;
-  border: 1px solid var(--line);
-  border-radius: var(--r-small);
-  color: var(--text);
-  background: var(--page);
-  font: inherit;
-}
-
-.exploration button,
+.exploration :where(button:not(.chat-composer button)),
 .exploration-dock a {
   display: inline-flex;
   align-items: center;
@@ -141,11 +112,10 @@ body:has(.exploration) {
   text-decoration: none;
 }
 
-.exploration button:disabled {
+.exploration :where(button:not(.chat-composer button)):disabled {
   opacity: 0.55;
 }
 
-.exploration button[type="submit"],
 .exploration-dock a {
   background: var(--accent);
   color: var(--page);

@@ -3,6 +3,7 @@ import type { WorldOverview } from '@anime/shared/knowledge'
 import type { ExplorationPosition, ExplorationQuestion, ExplorationTurn } from '@anime/shared/exploration'
 import { Layout, SectionHeader } from '../post/design'
 import { Icon } from '../post/icons'
+import { ChatComposer, ChatProgress, questionLimit, type ComposerControls } from './chat-composer'
 import { getStoryGuide } from './work-chat-data'
 import { AnswerContent, CitedWebPages, LocalCitations, ResearchPanel, searchProgress } from './answer-research'
 import { AnswerGallery } from './answer-gallery'
@@ -21,17 +22,9 @@ type Props = {
   loginHref: string
   signedIn: boolean
   loading: boolean
-  draft: string
-  setDraft: (value: string) => void
+  controls: ComposerControls
   send: (value: string, target?: ExplorationPosition) => void
-  running: boolean
-  busy: boolean
   pending?: ExplorationQuestion
-  error: string
-  retrySend: () => void
-  edit: () => void
-  reconnect: () => void
-  stop: () => void
   retry: (turn: ExplorationTurn) => void
 }
 
@@ -45,8 +38,7 @@ const toolProgress: Record<string, string> = {
 
 export function WorkChat({
   world, turns, navigation, sessionId, contextLabel, positionHref, linkTo, loginHref, signedIn,
-  loading, draft, setDraft, send, running, busy, pending, error, retrySend, edit,
-  reconnect, stop, retry,
+  loading, controls, send, pending, retry,
 }: Props) {
   const { work } = world
   const guide = getStoryGuide(world)
@@ -93,7 +85,8 @@ export function WorkChat({
   const hasResearch = Boolean(panelTurn?.research?.length || panelTurn?.artifact)
   const cluesHeading = hasResearch ? '本轮资料' : '剧情线索'
   const followUps = nextStoryQuestions(world, turns)
-  const locked = loading || busy || running || Boolean(pending)
+  const { error, setDraft } = controls
+  const locked = controls.mode !== 'ready' || controls.busy
   const setting = world.reader_intro?.setting || world.world_setting
   const draftKey = 'folio.work-question.' + work.slug
 
@@ -128,7 +121,7 @@ export function WorkChat({
     try {
       const saved = sessionStorage.getItem(draftKey)
       if (saved) {
-        setDraft(saved.slice(0, 600))
+        setDraft(saved.slice(0, questionLimit))
         sessionStorage.removeItem(draftKey)
       }
     } catch { /* Storage can be disabled. */ }
@@ -179,7 +172,7 @@ export function WorkChat({
 
   function ask(input: string) {
     const question = input.trim()
-    if (!question || locked || question.length > 600) return
+    if (!question || locked || question.length > questionLimit) return
     if (!signedIn) {
       try { sessionStorage.setItem(draftKey, question) } catch { /* Login still works. */ }
       location.assign(loginHref)
@@ -235,15 +228,15 @@ export function WorkChat({
                 </button>)}
               </nav>}
             </div>}
-            {turn.status === 'running' && <p className="wc-pending" role="status"><Icon name="book" size={16}/>
-              {searchProgress(turn) || toolProgress[turn.lastTool ?? ''] || '正在翻剧情…'}</p>}
+            {turn.status === 'running' && <ChatProgress>
+              {searchProgress(turn) || toolProgress[turn.lastTool ?? ''] || '正在翻剧情…'}</ChatProgress>}
             {(turn.status === 'failed' || turn.status === 'interrupted') && <p className="wc-retry">
               {turn.status === 'failed' ? '刚才卡了一下' : '已停止'} <button disabled={locked} onClick={() => retry(turn)}>再问一次</button>
             </p>}
           </article>)}
           {optimistic && <article key={optimistic.id} className="wc-turn">
             <p className="wc-user" aria-label="你的问题">{optimistic.question}</p>
-            {!error && <p className="wc-pending" role="status"><Icon name="book" size={16}/>正在发送…</p>}
+            {!error && <ChatProgress>正在发送…</ChatProgress>}
           </article>}
         </div>
       </div>}
@@ -252,27 +245,11 @@ export function WorkChat({
           <h2>{guide.opening.title}</h2>
           <p>{workOnly ? '可以直接问这部作品。先查作品知识库，资料不足时会联网查找。' : guide.opening.text}</p>
         </div>}
-        {(primary || turns.length > 0 || hasChapters || workOnly) && <form className="wc-composer" ref={form} onSubmit={e => { e.preventDefault(); ask(draft) }}>
-          {error && <div role="status" className="wc-retry">{error} {pending ? <>
-            <button type="button" disabled={busy} onClick={retrySend}>重新发</button>
-            <button type="button" disabled={busy} onClick={edit}>继续编辑</button>
-          </> : <button type="button" onClick={reconnect}>重试</button>}</div>}
-          <div className="wc-inputbox">
-            <textarea aria-label={`关于《${work.title}》的问题`} placeholder={hasMessages ? '接着聊点什么…' : workOnly ? '关于这部作品，你想知道什么？' : '想聊哪段剧情，或者哪个角色？'} rows={1} maxLength={600} value={optimistic && !error ? '' : draft}
-              disabled={Boolean(pending)} onChange={e => setDraft(e.target.value)} onKeyDown={e => {
-                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing && e.nativeEvent.keyCode !== 229) {
-                  e.preventDefault()
-                  e.currentTarget.form?.requestSubmit()
-                }
-              }} />
-            <div className="wc-compose-foot">
-              {hasMessages && !!topics.length && <button type="button" className="wc-browse" aria-haspopup="dialog" onClick={() => show('挑个话题')}><Icon name="book" size={15}/>挑个话题</button>}
-              <small>{signedIn ? '可查作品资料，也可以做成卡片' : loading ? '' : '登录后就能开聊，记录也会帮你存着'}</small>
-              {running ? <button type="button" className="wc-send" aria-label="停止回答" disabled={busy} onClick={stop}><span className="wc-stop"/></button> :
-                <button type="submit" className="wc-send" aria-label="发送问题" disabled={locked || !draft.trim()}><Icon name="arrow" size={19}/></button>}
-            </div>
-          </div>
-        </form>}
+        {(primary || turns.length > 0 || hasChapters || workOnly) && <ChatComposer ref={form} controls={controls} send={ask}
+          label={`关于《${work.title}》的问题`} placeholder={hasMessages ? '接着聊点什么…' : workOnly ? '关于这部作品，你想知道什么？' : '想聊哪段剧情，或者哪个角色？'}>
+          {hasMessages && !!topics.length && <button type="button" className="wc-browse" aria-haspopup="dialog" onClick={() => show('挑个话题')}><Icon name="book" size={15}/>挑个话题</button>}
+          <small>{signedIn ? '可查作品资料，也可以做成卡片' : loading ? '' : '登录后就能开聊，记录也会帮你存着'}</small>
+        </ChatComposer>}
         {!hasMessages && shortcuts.length > 0 && <nav className="wc-shortcuts" aria-label="快捷提问">
           {suggestions.map(q => <button type="button" key={q} disabled={locked} onClick={() => ask(q)}>
             <Icon name={guide.positions.get(q)?.scene ? 'compass' : guide.positions.has(q) ? 'book' : 'spark'} size={16}/><span>{q}</span>
