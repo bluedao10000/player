@@ -98,6 +98,20 @@ test('SSR uses the same workspace for curated, original, series and film edition
   assert.equal(globalThis.fetch.mock.callCount(), 0)
 })
 
+test('composer submits plain Enter once, leaving line breaks and IME confirmation to the browser', async () => {
+  const { submitOnEnter } = await vite.ssrLoadModule('/src/features/worlds/chat-composer.tsx')
+  for (const [key, prevented, submitted] of [
+    [{}, true, true], [{ repeat: true }, true, false], [{ shiftKey: true }, false, false],
+    [{ nativeEvent: { isComposing: true } }, false, false], [{ nativeEvent: { keyCode: 229 } }, false, false],
+  ]) {
+    const events = []
+    submitOnEnter({ key: 'Enter', nativeEvent: {}, ...key, preventDefault: () => events.push('prevent'),
+      currentTarget: { form: { requestSubmit: () => events.push('submit') } } })
+    assert.equal(events.includes('prevent'), prevented)
+    assert.equal(events.includes('submit'), submitted)
+  }
+})
+
 test('the opening places three direct questions after the composer and offers another batch', async () => {
   const html = renderToStaticMarkup(createElement(WorkPage, world))
   const opening = html.match(/<div class="wc-welcome">([\s\S]*?)<\/div>/)?.[1]
@@ -123,8 +137,8 @@ test('the opening places three direct questions after the composer and offers an
 test('the first submission immediately replaces shortcuts with a reply composer and one message', async () => {
   const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
   const question = { id: 'first', chapter: 'asteroid-blues', scene: '', question: '两人去了哪里？' }
-  const props = { world: bebop.overview, draft: question.question, linkTo: href => href,
-    signedIn: true, loading: false, busy: true, running: false, error: '' }
+  const props = { world: bebop.overview, linkTo: href => href, signedIn: true, loading: false,
+    controls: { draft: question.question, mode: 'sending', busy: true, error: '' } }
   for (const turns of [[], [{ ...question, status: 'running', cards: [] }]]) {
     const html = renderToStaticMarkup(createElement(WorkChat, { ...props, turns, pending: question }))
     assert.equal((html.match(/class="wc-user"/g) ?? []).length, 1)
@@ -425,7 +439,7 @@ test('an answer appears once when its entire text is present in the visible, cit
   const { AnswerContent } = await vite.ssrLoadModule('/src/features/worlds/answer-research.tsx')
   const cards = [{ id: 'a', kind: 'web', title: '发布记录', text: '访谈摘要', source: '官方编辑部',
     href: 'https://news.example/music', publishedAt: '2026-11-25T10:00:00Z' }]
-  const props = { world: bebop.overview, signedIn: true, linkTo: href => href, draft: '', loading: false, busy: false, running: false }
+  const props = { world: bebop.overview, signedIn: true, linkTo: href => href, loading: false, controls: { draft: '', mode: 'ready' } }
   const item = { label: '作曲', text: '音乐：菅野洋子', cardIds: ['a'] }
   const base = { id: 'latest', question: '谁创作了配乐？', chapter: '', scene: '', status: 'completed',
     answer: item.text, cards, artifact: { kind: 'answer', title: '配乐资料', items: [item] } }
@@ -462,7 +476,7 @@ test('source panel shows the selected turn’s actual web attempts; only cited p
   const candidate = { ...cited, id: 'candidate', title: '候选资料页', href: 'https://news.example/b' }
   const turn = { id: 'latest', question: '最近有消息吗？', chapter: '', scene: '', status: 'completed', answer: '作品有新的公告。',
     cards: [cited], research: [{ tool: 'search_web', query: '作品 官方公告', status: 'completed', cards: [cited, candidate] }] }
-  const props = { world: bebop.overview, signedIn: true, linkTo: href => href, draft: '', loading: false, busy: false, running: false }
+  const props = { world: bebop.overview, signedIn: true, linkTo: href => href, loading: false, controls: { draft: '', mode: 'ready' } }
   const older = { ...turn, id: 'earlier', question: '先前的问题', cards: [], research: [{ ...turn.research[0], query: '先前查找的词' }] }
   const html = renderToStaticMarkup(createElement(WorkChat, { ...props, turns: [older, turn] }))
   const body = html.match(/<section class="wc-center"[\s\S]+?<\/section><aside class="wc-side wc-right"/)[0]

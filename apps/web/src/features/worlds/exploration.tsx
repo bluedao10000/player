@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { ChatComposer, ChatProgress, type ComposerControls } from './chat-composer'
 import {
   explorationContentHref,
   explorationSessionId,
@@ -222,11 +223,6 @@ function ExplorationPanel({
     void mutate('', question)
   }
 
-  function ask(event: FormEvent) {
-    event.preventDefault()
-    submit(draft)
-  }
-
   function retry(turn: ExplorationTurn) {
     if (running || attempt || mutation.current) return
     const question = { id: crypto.randomUUID(), question: turn.question, chapter: turn.chapter, scene: turn.scene }
@@ -324,6 +320,20 @@ function ExplorationPanel({
       {listError && <div role="status">{listError} <button type="button" onClick={() => void listSessions()}>刷新会话</button></div>}
     </details>
   )
+  const loading = accountPending || Boolean(readerId && !session)
+  const controls: ComposerControls = {
+    draft, setDraft, busy,
+    mode: running ? 'running' : attempt ? (error && !busy ? 'retry' : 'sending') : loading || busy ? 'unavailable' : 'ready',
+    error: error || connectionIssue || (accountError ? '读者账户连接失败' : ''),
+    retrySend: () => attempt && void mutate('', attempt),
+    edit: () => {
+      if (attempt && overview) setDraft(attempt.question)
+      setAttempt(undefined)
+      setError('')
+    },
+    reconnect: () => accountError ? void refresh() : setLoad(n => n + 1),
+    stop: () => running && void mutate('/interrupt', { id: running.id }),
+  }
   if (overview) {
     const login = '/login?returnTo=' + encodeURIComponent(explorationSessionUrl(work.href + '?explore=1', selected))
     const activeId = sessionId ?? selected
@@ -350,13 +360,7 @@ function ExplorationPanel({
       contextLabel={[currentChapter?.title, currentScene?.title].filter(Boolean).join(' · ')}
       positionHref={restoredHref ? contentHref(restoredHref) : undefined}
       linkTo={contentHref} loginHref={login}
-      signedIn={Boolean(readerId)} loading={accountPending || Boolean(readerId && !session)}
-      draft={draft} setDraft={setDraft} send={submit} running={Boolean(running)} busy={busy}
-      pending={attempt} error={error || connectionIssue || (accountError ? '读者账户连接失败' : '')}
-      retrySend={() => attempt && void mutate('', attempt)}
-      edit={() => { if (attempt) setDraft(attempt.question); setAttempt(undefined); setError('') }}
-      reconnect={() => accountError ? void refresh() : setLoad(n => n + 1)}
-      stop={() => running && void mutate('/interrupt', { id: running.id })} retry={retry} />
+      signedIn={Boolean(readerId)} loading={loading} controls={controls} send={submit} pending={attempt} retry={retry} />
   }
   return (
     <section className="exploration" aria-labelledby="exploration">
@@ -374,12 +378,17 @@ function ExplorationPanel({
       {sessionMenu}
       {readerId && (
         <div className="exploration-turns" role="log" aria-label="探索记录">
+          {attempt && !turns.some(turn => turn.id === attempt.id) && <article key={attempt.id}>
+            <h3>{attempt.question}</h3>
+            {!error && <ChatProgress>正在发送…</ChatProgress>}
+          </article>}
           {[...turns].reverse().map((turn) => (
             <article key={turn.id}>
               <h3>{turn.question}</h3>
               <AnswerContent turn={turn} linkTo={contentHref} paragraphClass="exploration-answer"/>
               <CitedWebPages turn={turn}/>
-              {stateLabel[turn.status] && <p className="exploration-meta">{turn.status === 'running' ? searchProgress(turn) || stateLabel.running : stateLabel[turn.status]}</p>}
+              {turn.status === 'running' ? <ChatProgress>{searchProgress(turn) || stateLabel.running}</ChatProgress>
+                : stateLabel[turn.status] && <p className="exploration-meta">{stateLabel[turn.status]}</p>}
               {!!turn.research?.length && <details className="exploration-research"><summary>查看本轮资料</summary>
                 <ResearchPanel turn={turn} linkTo={contentHref}/>
               </details>}
@@ -402,37 +411,15 @@ function ExplorationPanel({
             </article>
           ))}
           {!session && !connectionIssue && <p className="exploration-meta">正在读取探索记录…</p>}
-          {session && turns.length === 0 && <p className="exploration-meta">可以问人物动机、剧情因果，也可以查找相关场景。</p>}
+          {session && !attempt && turns.length === 0 && <p className="exploration-meta">可以问人物动机、剧情因果，也可以查找相关场景。</p>}
         </div>
       )}
       <div className="exploration-dock" ref={dock}>
         <div className="exploration-dock-inner">
-          {(error || connectionIssue) && <div role="status" className="exploration-notice">
-            <span>{error || connectionIssue}</span>
-            {connectionIssue && !attempt && <button onClick={() => setLoad((n) => n + 1)}>重试</button>}
-          </div>}
           {readerId ? (
-            <form onSubmit={ask}>
-              <textarea
-                aria-label={person ? `关于${person.name}的问题` : scene ? '关于这幕的问题' : '关于这部作品的问题'}
-                placeholder={person ? `关于${person.name}，你想知道什么？` : scene ? '这幕里发生了什么？' : '关于这部作品，你想知道什么？'}
-                value={draft}
-                onChange={(event) => setDraft(event.target.value)}
-                rows={2}
-                maxLength={600}
-                disabled={Boolean(attempt) || busy}
-              />
-              {running ? (
-                <button type="button" disabled={busy} onClick={() => void mutate('/interrupt', { id: running.id })}>停止</button>
-              ) : attempt ? (
-                <>
-                  <button type="button" disabled={busy} onClick={() => void mutate('', attempt)}>{busy ? '发送中…' : '重新发'}</button>
-                  {!busy && <button type="button" onClick={() => { setAttempt(undefined); setError('') }}>继续编辑</button>}
-                </>
-              ) : (
-                <button type="submit" disabled={!session || !draft.trim() || busy}>提问</button>
-              )}
-            </form>
+            <ChatComposer controls={controls} send={submit}
+              label={person ? `关于${person.name}的问题` : scene ? '关于这幕的问题' : '关于这部作品的问题'}
+              placeholder={person ? `关于${person.name}，你想知道什么？` : scene ? '这幕里发生了什么？' : '关于这部作品，你想知道什么？'}/>
           ) : accountPending ? (
             <p role="status">正在连接读者账户…</p>
           ) : accountError ? (
