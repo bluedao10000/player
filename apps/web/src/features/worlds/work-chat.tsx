@@ -3,7 +3,7 @@ import type { WorldOverview } from '@anime/shared/knowledge'
 import type { ExplorationPosition, ExplorationQuestion, ExplorationTurn } from '@anime/shared/exploration'
 import { Layout, SectionHeader } from '../post/design'
 import { Icon } from '../post/icons'
-import { getStoryGuide } from './work-chat-data'
+import { getStoryGuide, nextStoryQuestion } from './work-chat-data'
 import { scopeOf, StoryClues, WorkInfo } from './work-chat-panels'
 
 type Sheet = '作品信息' | '故事线索' | '故事背景' | '换个话题' | '探索会话'
@@ -53,6 +53,7 @@ export function WorkChat({
   const thread = useRef<HTMLDivElement>(null)
   const latest = useRef<HTMLElement>(null)
   const latestId = turns.at(-1)?.id
+  const followUp = nextStoryQuestion(world, turns)
   const locked = loading || busy || running || Boolean(pending)
   const setting = world.reader_intro?.setting || world.world_setting
   const draftKey = 'folio.work-question.' + work.slug
@@ -147,6 +148,12 @@ export function WorkChat({
                   {card.text && <span>{card.text}</span>}{card.source && <small>{card.source}</small>}
                 </li>)}</ul>
               </details>}
+              {followUp && turn.id === latestId && <div className="wc-follow">
+                <small>继续问</small>
+                <button type="button" disabled={locked} onClick={() => send(followUp.question, followUp.position)}>
+                  {followUp.question}<Icon name="forward" size={14}/>
+                </button>
+              </div>}
               {turn.cards?.some(c => c.kind === 'scene') && <div className="wc-follow">
                 {turn.cards.filter(c => c.kind === 'scene').map(c => <a key={c.id} href={linkTo(c.href)}>去「{c.title}」继续探索 <Icon name="forward" size={14}/></a>)}
               </div>}
