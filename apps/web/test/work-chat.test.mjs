@@ -1,0 +1,337 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { after, before, beforeEach, test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { createServer } from 'vite'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+
+const fixture = JSON.parse(await readFile(new URL('../../api/internal/service/knowledge/testdata/naruto-tv-2002.json', import.meta.url), 'utf8'))
+const world = {
+  work: { slug: fixture.world, title: fixture.title },
+  completed_scope: { first: 1, last: 5, picks: [] },
+  storylines: [{ slug: 'opening', chapters: fixture.episodes.map(ep => ({ slug: ep.slug, episode: ep.number, title: ep.title })) }],
+  characters: fixture.people.map(({ slug, name }) => ({ slug, name })),
+  scenes: fixture.episodes.map(ep => ({ slug: ep.sceneSlug, chapter_slug: ep.slug })),
+}
+
+const expected = [
+  ['我没看过火影，它讲的是一个怎样的故事？', [1], ['鸣人', '火影', '护额']],
+  ['鸣人为什么总是一个人？', [1], ['父母', '秋千']],
+  ['忍者平时都在做些什么？', [1, 4], ['忍者学校', '演习场', '铃铛']],
+  ['木叶村是个什么样的地方？', [1], ['忍者村', '火影', '忍者学校']],
+  ['鸣人小时候经历过什么？', [1], ['分身', '水木', '封印之书']],
+  ['为什么村里的人不太愿意接近鸣人？', [1], ['九尾', '封印', '村民']],
+  ['第一个真正认可鸣人的人是谁？', [1], ['伊鲁卡', '护额', '毕业']],
+  ['鸣人是怎么认识木叶丸的？', [2], ['忍者登记', '木叶丸', '三代火影']],
+  ['第七班是怎么组成的？', [3], ['鸣人', '佐助', '小樱', '卡卡西']],
+  ['两枚铃铛的考验后来怎么样了？', [4, 5], ['铃铛', '木桩', '便当']],
+]
+
+let vite, getStoryGuide, publishedStoryTransport, WorkPage
+before(async () => {
+  vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
+    server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  ;({ getStoryGuide } = await vite.ssrLoadModule('/src/features/worlds/work-chat-data.ts'))
+  ;({ WorkPage } = await vite.ssrLoadModule('/src/features/worlds/pages.tsx'))
+  ;({ publishedStoryTransport } = await vite.ssrLoadModule('/src/features/worlds/work-chat-transport.ts'))
+})
+after(() => vite?.close())
+beforeEach(t => { t.mock.method(globalThis, 'fetch', (url) => assert.fail(`unexpected request: ${url}`)) })
+
+// Shape the repository's public seed content as the overview/child endpoints do.
+async function fixtureWorld(slug, origin) {
+  const seed = JSON.parse(await readFile(new URL(`../../api/internal/service/knowledge/worlddata/${slug}.json`, import.meta.url), 'utf8'))
+  const href = '/work/' + slug
+  const work = { slug, title: seed.name, edition_label: seed.edition, intro: seed.intro, href,
+    origin, format: 'series', revision: 1, work_id: slug }
+  const chapters = seed.chapters.map(c => ({ slug: c.slug, episode: c.episode, title: c.name, intro: c.intro,
+    label: c.label, href: c.href ?? `${href}/chapter/${c.slug}` }))
+  const characters = seed.people.map(p => ({ slug: p.slug, name: p.name, role: p.role, href: p.href ?? `${href}/character/${p.slug}` }))
+  const scenes = seed.chapters.flatMap(c => c.scenes.map(s => ({ slug: s.slug, chapter_slug: c.slug, title: s.name, place: s.place, href: `${href}/scene/${s.slug}` })))
+  const overview = { work, completed_scope: null, reader_intro: null, characters, scenes,
+    storylines: seed.lines.map(line => ({ ...line, chapters: line.chapters.map(key => chapters.find(c => c.slug === key)) })) }
+  const details = seed.chapters.map((c, i) => {
+    const blocks = c.blocks.map(b => ({ ...b, anchors: c.scenes.filter(s => s.block === b.key).map(s => 'passage-' + s.slug) }))
+    return { chapter: chapters[i], work, content_kind: origin === 'original' ? 'original' : 'editorial_guide',
+      reader_passages: origin === 'original' ? null : blocks, blocks, research: null, scenes: scenes.filter(s => s.chapter_slug === c.slug) }
+  })
+  return { overview, details }
+}
+const bebop = await fixtureWorld('cowboy-bebop-tv', 'external'), tide = await fixtureWorld('tidepost', 'original')
+const allQuestions = world => getStoryGuide(world).groups.flatMap(g => g.questions)
+
+function serve(overview, resource, slug, body, status = 200) {
+  globalThis.fetch.mock.mockImplementation(url => {
+    assert.equal(new URL(url).pathname, `/api/v1/knowledge/worlds/${overview.work.slug}/${resource}/${slug}`)
+    return Response.json(body, { status })
+  })
+}
+
+function ask(question, overview = world, previous = []) {
+  return publishedStoryTransport.send(overview, [...previous, { question }], new AbortController().signal)
+}
+
+function checkFallback(answer) {
+  assert.ok(answer.paragraphs.length)
+  assert.deepEqual(answer.context.chapterSlugs, [])
+  assert.deepEqual(answer.context.characterSlugs, [])
+  assert.deepEqual(answer.context.sceneSlugs, [])
+}
+
+test('SSR uses the same workspace for curated, original, series and film editions without loading details', () => {
+  const model = { ...world, work: { ...world.work, href: '/work/naruto-tv-2002' },
+    storylines: [{ slug: 'opening', title: '开篇', chapters: [{ slug: 'enter-naruto', title: '毕业考试', href: '/work/naruto-tv-2002/chapter/enter-naruto' }] }],
+    characters: [{ slug: 'naruto', name: '鸣人', href: '/work/naruto-tv-2002/character/naruto' }], scenes: [] }
+  const html = renderToStaticMarkup(createElement(WorkPage, model))
+  assert.equal(html.match(/<textarea\b/g)?.length, 1)
+  assert.ok(html.includes('忍者学校的毕业考试') && html.includes('第一个真正认可鸣人的人是谁？'))
+  assert.ok(html.includes('href="/work/naruto-tv-2002/chapter/enter-naruto?explore=1"'))
+  assert.ok(html.includes('href="/work/naruto-tv-2002/character/naruto?explore=1"'))
+  for (const overview of [bebop.overview, tide.overview, { ...model, work: { ...model.work, slug: 'another', format: 'film' } }]) {
+    const guide = getStoryGuide(overview), page = renderToStaticMarkup(createElement(WorkPage, overview))
+    assert.equal(page.match(/<textarea\b/g)?.length, 1)
+    assert.ok(page.includes(guide.opening.question) && page.includes('想问哪一段？'))
+    assert.doesNotMatch(page, /预写故事/)
+  }
+  assert.equal(globalThis.fetch.mock.callCount(), 0)
+})
+
+test('the opening scene offers one question and keeps the other nine in a closed disclosure', async () => {
+  const html = renderToStaticMarkup(createElement(WorkPage, world))
+  const opening = html.match(/<div class="wc-welcome">([\s\S]*?)<\/div>/)?.[1]
+  assert.ok(opening)
+  assert.match(opening, /毕业考试/)
+  assert.match(opening, /分身/)
+  const primary = expected[6][0]
+  assert.equal((opening.match(/<button/g) || []).length, 1)
+  assert.ok(opening.includes(primary))
+  assert.match(html, /换个话题/)
+  for (const [question] of expected) {
+    if (question !== primary) assert.ok(!html.includes(question))
+  }
+  assert.deepEqual(getStoryGuide(world).positions.get(primary), { chapter: 'enter-naruto', scene: '' })
+  const first = await ask(primary)
+  assert.deepEqual(first.context.chapterSlugs, ['enter-naruto'])
+  assert.deepEqual(first.followUps, ['鸣人为什么总是一个人？'])
+  const next = await ask(first.followUps[0], world, [{ question: primary, answer: first }])
+  assert.ok(next.paragraphs.join('').includes('秋千'))
+  assert.ok(!next.followUps.includes(primary))
+})
+
+test('the opening reference shelf uses the opening topic cast and keeps background available on demand', () => {
+  const characters = ['iruka', 'kakashi', 'naruto'].map(slug => ({ ...world.characters.find(p => p.slug === slug), href: `/work/naruto-tv-2002/character/${slug}` }))
+  const model = { ...world, characters, world_setting: '木叶的历代火影',
+    storylines: [{ ...world.storylines[0], slug: 'opening', title: '开篇', intro: '第七班的结成经过' }] }
+  const html = renderToStaticMarkup(createElement(WorkPage, model))
+  const sidebar = html.match(/<aside[^>]*aria-label="故事线索"[^>]*>([\s\S]*?)<\/aside>/)?.[1]
+  assert.ok(sidebar)
+  const [visible, materials] = sidebar.split('<details')
+  assert.match(visible, /href="\/work\/naruto-tv-2002\/character\/iruka\?explore=1"/)
+  assert.match(visible, /href="\/work\/naruto-tv-2002\/character\/naruto\?explore=1"/)
+  assert.doesNotMatch(visible, /卡卡西|木叶的历代火影|第七班的结成经过/)
+  assert.doesNotMatch(materials.split('>')[0], /\bopen\b/)
+  assert.ok(materials.includes(model.world_setting))
+  assert.ok(materials.includes(model.storylines[0].intro))
+})
+
+test('the guide presents the ten questions in the requested groups', () => {
+  const guide = getStoryGuide(world)
+  assert.deepEqual(guide.groups.map(g => [g.title, g.questions.length]), [
+    ['第一次认识火影', 4], ['先认识鸣人', 3], ['跟着剧情往下看', 3],
+  ])
+  assert.deepEqual(guide.groups.flatMap(g => g.questions), expected.map(([question]) => question))
+  const noOpening = { ...world, completed_scope: { first: 2, last: 2, picks: [] } }
+  assert.equal(getStoryGuide(noOpening).opening.question, expected[7][0])
+  assert.deepEqual(allQuestions(noOpening), [expected[7][0]])
+  assert.equal(getStoryGuide({ ...world, storylines: [] }).opening.question, null)
+})
+
+test('each question has its own answer, with references to the relevant episodes', async t => {
+  const fetch = globalThis.fetch
+  const titles = await Promise.all(expected.map(async ([question, numbers, content]) => {
+    const answer = await ask(question)
+    const episodes = fixture.episodes.filter(ep => numbers.includes(ep.number))
+    const story = answer.paragraphs.join('')
+    for (const fact of content) assert.ok(story.includes(fact), `${question} 缺少剧情事实 ${fact}`)
+    assert.deepEqual(answer.context.chapterSlugs, episodes.map(ep => ep.slug))
+    for (const slug of answer.context.characterSlugs) assert.ok(episodes.some(ep => ep.people.some(p => p.slug === slug)))
+    for (const slug of answer.context.sceneSlugs) assert.ok(episodes.some(ep => ep.sceneSlug === slug))
+    assert.ok(answer.followUps.length)
+    for (const followUp of answer.followUps) {
+      assert.notEqual(followUp, question)
+      assert.ok(expected.some(([q]) => q === followUp))
+    }
+    return answer.title
+  }))
+  assert.equal(new Set(titles).size, expected.length)
+  assert.equal(fetch.mock.callCount(), 0)
+})
+
+test('a missing source chapter suppresses every answer that needs it', async () => {
+  await Promise.all(expected.flatMap(([question, numbers]) => numbers.map(async missing => {
+    const overview = { ...world, storylines: [{ chapters: world.storylines[0].chapters.filter(c => c.episode !== missing) }] }
+    const answer = await ask(question, overview)
+    checkFallback(answer)
+    await Promise.all(answer.followUps.map(async followUp => {
+      const next = await ask(followUp, overview, [{ question, answer }])
+      assert.ok(next.context.chapterSlugs.length)
+    }))
+  })))
+})
+
+test('both the scope and episode identity must agree with the chapter', async () => {
+  const question = expected.at(-1)[0]
+  const chapters = world.storylines[0].chapters.map(c => c.episode === 5 ? { ...c, episode: 6 } : c)
+  const [outsideScope, wrongEpisode, noScope] = await Promise.all([
+    ask(question, { ...world, completed_scope: { first: 1, last: 4, picks: [] } }),
+    ask(question, { ...world, storylines: [{ chapters }] }),
+    ask(question, { ...world, completed_scope: null }),
+  ])
+  checkFallback(outsideScope)
+  checkFallback(wrongEpisode)
+  assert.deepEqual(noScope.context.chapterSlugs, ['survival-test', 'kakashis-decision'])
+})
+
+test('a scene must belong to its specific chapter and a character must exist in this world', async () => {
+  const answer = await ask(expected.at(-1)[0], { ...world, characters: world.characters.filter(p => p.slug === 'kakashi'),
+    scenes: world.scenes.map(s => s.slug === 'shared-lunch' ? { ...s, chapter_slug: 'survival-test' } : s) })
+  assert.deepEqual(answer.context.characterSlugs, ['kakashi'])
+  assert.deepEqual(answer.context.sceneSlugs, ['two-bells'])
+})
+
+test('the newest question selects the intent, with punctuation and known paraphrases accepted', async () => {
+  const question = expected[7][0]
+  const [canonical, paraphrase, unrelated, anotherWork] = await Promise.all([
+    ask(question), ask('  鸣人和木叶丸是怎么认识的? ', world, [{ question: expected[1][0] }]),
+    ask('鸣人和木叶丸后来谁当上了火影？', world, [{ question }]),
+    ask(question, { ...world, work: { slug: 'another-world' } }),
+  ])
+  assert.equal(paraphrase.title, canonical.title)
+  checkFallback(unrelated)
+  checkFallback(anotherWork)
+  assert.ok(anotherWork.followUps.every(q => !expected.some(([question]) => q === question)))
+})
+
+test('a request is pending until delivery and can be cancelled independently', async () => {
+  const controller = new AbortController()
+  const history = [{ question: getStoryGuide(bebop.overview).opening.question }]
+  let release
+  globalThis.fetch.mock.mockImplementation(() => new Promise(resolve => { release = resolve }))
+  const pending = publishedStoryTransport.send(bebop.overview, history, controller.signal)
+  const other = ask(expected[7][0])
+  controller.abort()
+  await assert.rejects(pending, { name: 'AbortError' })
+  release(Response.json(bebop.details[0]))
+  await assert.rejects(publishedStoryTransport.send(bebop.overview, history, controller.signal), { name: 'AbortError' })
+  assert.deepEqual((await other).context.chapterSlugs, ['konohamaru'])
+})
+
+test('series and original guides open on the chapter intro and answer from real reading paragraphs', async () => {
+  for (const { overview, details: [first] } of [bebop, tide]) {
+    const guide = getStoryGuide(overview)
+    assert.deepEqual([guide.opening.title, guide.opening.text], [first.chapter.title, first.chapter.intro])
+    serve(overview, 'chapters', first.chapter.slug, { ...first, research: { paragraphs: [{ text: '草稿' }] } })
+    const answer = await ask(guide.opening.question, overview)
+    assert.deepEqual(answer.paragraphs, first.blocks.slice(0, 2).map(b => b.text))
+    assert.deepEqual(answer.context.chapterSlugs, [first.chapter.slug])
+    assert.equal(answer.followUps.length, 1)
+    const person = overview.characters.find(p => answer.followUps[0].includes(p.name))
+    assert.ok(person && answer.context.characterSlugs.includes(person.slug))
+    serve(overview, 'characters', person.slug, { work: overview.work, character: person, appearances: [first.chapter,
+      { ...first.chapter, slug: 'not-in-this-edition' }, { ...overview.storylines[0].chapters[1], episode: 999 }], intro: person.role })
+    const next = await ask(answer.followUps[0], overview, [{ question: guide.opening.question, answer }])
+    assert.deepEqual(next.context.chapterSlugs, [first.chapter.slug])
+    assert.deepEqual(next.context.characterSlugs, [person.slug])
+    assert.ok(next.paragraphs.includes(person.role))
+    assert.ok(!next.followUps.includes(guide.opening.question))
+  }
+})
+
+test('film opening uses the full-film chapter rather than the first (possibly final) scene', async () => {
+  const work = { ...bebop.overview.work, slug: 'film', title: '电影样本', format: 'film' }
+  const chapter = { ...bebop.details[0].chapter, slug: 'whole-film', title: '电影样本 · 全片导读', label: '全片', intro: '全片的故事介绍。' }
+  const overview = { ...bebop.overview, work, storylines: [{ chapters: [chapter] }], scenes: [
+    { slug: 'finale', chapter_slug: chapter.slug, title: '片尾告别', place: '站台' }], characters: [] }
+  const guide = getStoryGuide(overview)
+  assert.equal(guide.opening.text, chapter.intro)
+  assert.equal(guide.opening.question, '电影开头发生了什么？')
+  serve(overview, 'chapters', chapter.slug, { ...bebop.details[0], work, chapter,
+    reader_passages: [{ text: chapter.intro, anchors: [] }, { text: '首段正文。', anchors: [] }], blocks: [{ text: '并非定稿' }] })
+  const answer = await ask(guide.opening.question, overview)
+  assert.deepEqual(answer.paragraphs, ['首段正文。'])
+  assert.deepEqual(answer.context.sceneSlugs, [])
+  const next = await ask(answer.followUps[0], overview, [{ question: guide.opening.question, answer }])
+  assert.deepEqual(next.context.sceneSlugs, ['finale'])
+  assert.ok(next.paragraphs.join('').includes('站台'))
+})
+
+test('generic guide reads published chapters outside the illustrated range', async () => {
+  const overview = { ...bebop.overview, completed_scope: { first: 5, last: 7, picks: [] } }
+  const first = bebop.details[0]
+  serve(overview, 'chapters', first.chapter.slug, first)
+  assert.deepEqual((await ask(getStoryGuide(overview).opening.question, overview)).context.chapterSlugs, [first.chapter.slug])
+})
+
+test('missing, withdrawn and cross-edition details never expose research or raw substitutes', async () => {
+  for (const { overview, details: [page] } of [bebop, tide]) {
+    const guide = getStoryGuide(overview)
+    const cases = [{ reader_passages: [] }, { work: { ...page.work, slug: 'other-work' } },
+      { work: { ...page.work, revision: page.work.revision + 1 } }, { work: { ...page.work, work_id: 'other-id' } },
+      { chapter: { ...page.chapter, slug: 'other-chapter' } }, { chapter: { ...page.chapter, episode: 999 } }]
+    if (overview.work.origin === 'external') cases.push({ reader_passages: null }, { reader_passages: undefined })
+    for (const patch of cases) {
+      serve(overview, 'chapters', page.chapter.slug, { ...page, blocks: [{ text: '不得展示', anchors: [] }],
+        research: { paragraphs: [{ text: '不得展示' }] }, ...patch })
+      const answer = await ask(guide.opening.question, overview)
+      checkFallback(answer)
+      assert.doesNotMatch(answer.paragraphs.join(''), /不得展示/)
+    }
+    serve(overview, 'chapters', page.chapter.slug, {}, 404)
+    checkFallback(await ask(guide.opening.question, overview))
+    globalThis.fetch.mock.mockImplementation(() => Promise.reject(new TypeError('offline')))
+    await assert.rejects(ask(guide.opening.question, overview), /offline/)
+  }
+})
+
+test('ambiguous names or chapter titles do not silently select someone else', async () => {
+  const page = bebop.details[0], work = page.work
+  const characters = ['one', 'two'].map(slug => ({ slug, name: '同名', role: '领航员' }))
+  const chapters = ['one', 'two', 'three'].map((slug, i) => ({ ...page.chapter, slug, episode: i + 1, label: '同一标签' }))
+  const overview = { ...bebop.overview, work, storylines: [{ chapters }, { chapters: [chapters[0]] }], characters, scenes: [] }
+  const all = allQuestions(overview)
+  assert.equal(all.length, new Set(all).size)
+  checkFallback(await ask('同名是谁？', overview))
+  const personQuestions = all.filter(q => q.startsWith('同名'))
+  assert.equal(personQuestions.length, characters.length)
+  for (const [i, q] of personQuestions.entries()) {
+    const person = characters[i]
+    serve(overview, 'characters', person.slug, { character: person, work, intro: '角色资料', appearances: [] })
+    assert.deepEqual((await ask(q, overview)).context.characterSlugs, [person.slug])
+    for (const incorrect of [{ character: characters[1-i], work }, { character: person, work: { ...work, revision: 0 } }]) {
+      serve(overview, 'characters', person.slug, { ...incorrect, intro: '别人的资料', appearances: [] })
+      checkFallback(await ask(q, overview))
+    }
+  }
+  const questions = getStoryGuide(overview).groups[0].questions
+  assert.equal(questions.length, 3)
+  for (const [i, q] of questions.entries()) {
+    serve(overview, 'chapters', chapters[i].slug, { ...page, chapter: chapters[i] })
+    assert.deepEqual((await ask(q, overview)).context.chapterSlugs, [chapters[i].slug])
+  }
+})
+
+test('empty worlds have neither suggestions nor composer; a lone public fact is usable once', async () => {
+  const empty = { ...bebop.overview, work: { ...bebop.overview.work, intro: '' }, storylines: [], characters: [], scenes: [] }
+  const guide = getStoryGuide(empty)
+  assert.equal(guide.opening.question, null)
+  assert.deepEqual(guide.groups, [])
+  assert.deepEqual((await ask('随便的问题', empty)).followUps, [])
+  assert.doesNotMatch(renderToStaticMarkup(createElement(WorkPage, empty)), /<textarea\b|更多问题/)
+  const isolated = { ...empty, world_setting: '公开的世界设定。' }, single = getStoryGuide(isolated)
+  const answer = await ask(single.opening.question, isolated)
+  assert.notEqual(single.opening.text, isolated.world_setting)
+  assert.deepEqual(answer.paragraphs, [isolated.world_setting])
+  assert.deepEqual(answer.followUps, [])
+  assert.equal(globalThis.fetch.mock.callCount(), 0)
+})

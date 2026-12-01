@@ -4,7 +4,7 @@
 
 [完整 JSON Schema](contract/world-blueprint.schema.json) · [可直接读取的试点 JSON](contract/naruto-pilot.json) · [几何套件](contract/assets/e5fdd22eed1a0a2157b62a404fcfdf36eb18e410c55aeeab5017b6eb05216b76.json) · [离线校验器](contract/validate.cjs) · [回归测试](contract/validate.test.cjs)
 
-P0.5 保持 v1 Schema 和木叶包字节不变。配色、宫廷嵌套、室内外和逐态道具的验证，以及旧读取器的兼容路径，见[模板和兼容性试验](archetypes-and-compatibility.md)。
+P0.5.1 不改 v1 Schema、木叶包或实验封套字节。§1–6 记述当前 v1；[§7 的 P2A](#7-p2a-最小契约提案)是未实现的解算与兼容提案。Village 的现有证据是材质换色；Palace 是合成数据的地点嵌套、室内外与逐态道具，见[原型和兼容性试验](archetypes-and-compatibility.md)。
 
 ## 1. 先跑一次
 
@@ -100,3 +100,75 @@ node docs/world-engine/contract/validate.cjs --publish-check  # 本试点预期�
 **发布边界。** `draft → candidate` 只表示可以送审。`--publish-check` 要求已锁定基础版本、资产许可允许再分发、作品权利已核验、内容和权利审核都有凭证引用，以及非首版提供可验证的前版。试点的 `prototype-only` 与空审核凭证是有意设置，预检必须失败。即使预检通过，也不代表凭证真实或已经发布：实际服务须重读当前已发布范围与来源快照、核对原作事实/剧透与权利凭证、确认前版摘要未变化；先上传不可变包并回读校验，最后用期望前版的条件更新原子切换**蓝图**指针。任何步骤失败都保留旧包；回滚切回上次已核准摘要，不去覆盖原始读者库。本次无蓝图发布表、无外网发布、无数据库写入。
 
 **校验能判什么。** Schema 负责形状与枚举；语义层负责唯一键、引用、版本/分集映射、四类 DAG（地点归属、事件前置、时间态继承、资产依赖）、逐态导航可达、人物站位、条件与效果结算、热点回跳、物料引用与内容摘要。负例覆盖同长篡改资产、未来集泄漏、阅读路径变化、断链迁移、禁止送审等。官方正文是否真支持一句台词、精确站位是否符合画面、模型授权与产品体验，仍须人工和应用验收；脚本不是事实裁判或授权签章。
+
+## 7. P2A 最小契约提案
+
+**兼容性决策：提议新封闭 schema `2.0.0`，不扩写 v1，也不把实验封套当生产扩展口。** P2A 指先验数据契约和离线装配的最小切片，不是 P2 全流程，不新建跨类型平台。若实施改用其他 schema 版本号，须在落地时重签测试与迁移契约。下列名称只描述候选协议，当前校验器仍只认 v1。
+
+### 7.1 字段增量与实验毕业边界
+
+评审提出的十一项职责沿用下表映射。运行时按这些字段读取一个已解算包，制作输入另留档。P2A 先验证相同故事在 Village 与 Palace 的最小空间表达，后续能力按独立夹具和版本门槛增加。
+
+| 职责 | P2A 契约落点 |
+| --- | --- |
+| Metadata | `metadata`、`schemaVersion` 和 `build`，分别记录发行版、内容和装配身份。 |
+| Geography | `space` 与 `locations` 锁定绝对米制坐标、范围、环境与可读地点。 |
+| Spatial Graph | `locations[].parentId` 表示场景归属，`routes` 表示示意连通。证据化邻接独立按 WG 扩展。 |
+| Scene Graph | `locations` 的位姿、资产引用与冻结 `generation.instances` 提供空间装配。 |
+| State Graph | `timeStates` 的完整人物和摆件快照、前态、旗标及事件发现。环境外观由 `presentation` 给定。 |
+| Story Graph | `events`、参与者、事件前置、断言与回跳。 |
+| Interaction | `hotspots`、状态白名单、`routes` 和已有的阅读触发。 |
+| Asset Manifest | `assets` 及 Kit 原件记录路径、摘要、依赖、两级 LOD、许可与已知动画。 |
+| Style Profile | `build.styleProfile` 留制作输入摘要，模型选择和表现参数写入 `locations` 与 `presentation`。 |
+| Generation | `build.assemblerVersion`、`generation` 的 seed、散布算法、冻结实例与摘要。 |
+| Evidence | `claims/evidence`、来源快照和读者原段定位。 |
+
+空间局部帧、楼层、门洞、挂点及逐态换装按 §7.3 延后，待 P5 或之后的真实样本出现需求时逐项立约验证。
+
+保留 v1 的作品/定稿绑定、地点路网、角色、状态/故事与回跳字段，继承右手、+Y、绝对米制坐标及现有原语格式。P2A 只加如下封闭字段；除明确可空者外均有值，任一引用必须在包内闭合（`build` 的制作工件由生产留档，不是 Runtime 下载依赖）。
+
+| 字段 | P2A 决议与旧数据投影 |
+| --- | --- |
+| `build = {assemblerVersion,archetype,styleProfile}` | 两个制作输入各以 `{id,schemaVersion,sha256}` 锁定；`styleProfile` 可为 `null`（如纯 v1 迁移）；`archetype` 必须显式提供经校验的制作记录。槽绑定、冻结输入与装配选项保存于制作清单并参与制作指纹。运行时只验固定封包契约，不按这些记录再解算。 |
+| `requiredFeatures: string[]` | 无重复、按 ASCII 排序的能力 ID 列表；初始认 `scene-environment/1`、`state-props/1`、`resolved-style/1`。字段实际启用即须声明（分别为存在非空环境标签、任一态存在摆件、`presentation ≠ null`），不是用能力名绕过 schema 校验。P2A 不定义任意拓展字段或通配能力。 |
+| `locations[].environment: null \| "indoor" \| "outdoor"` | 实验 `scenes[]` 只毕业这一个环境字段；地点仍用同一 `locationId`，`null` 为未知，不从 `nodeType=interior` 自动推导。P2A 没有第二套 Scene ID、场景树或渲染根。 |
+| `timeStates[].props[] = {id,locationId,assetId,kitKey,offset}` | 实验 `propPlacements` 按 `stateId` 分组为每态完整自由摆件快照。空数组表示无摆件；`id` 同态唯一、同一摆件跨态复用该 ID，按地点绝对 XYZ 加世界米 `offset:[x,y,z]`。固定朝向 0°、缩放 1；不带脚本、交互、挂点或父从关系。校验逐态地点可见、模型存在及两个 LOD 的包围盒。布局属于 `CREATIVE`。 |
+| `presentation: null \| {materialColors,environments,camera}` | 实验 `styles[]` **整个列表不毕业**。装配时选一份 [Profile](world-style-profile.md)，将建筑模型选择烘进 `locations[].{assetId,kitKey}`，并写生效的材质覆盖、环境和镜头数值（若覆盖环境，空的室内/外预先填成默认环境）。未覆写时沿用套件材质或通用环境/镜头；仅换色的迁移允许 `environments` 和 `camera` 均为 `null`。不能运行时读配置、按名称换色或选择模型。 |
+| `generation.instances[]` | 冻结 v1 `--generate` 的逻辑摆放行；原 `algorithm/seed/rules/expectedSha256` 保留以在装配验收时重算和比对。Runtime 可直接实例化已验行，不重新求布局或依赖 RNG、资源到达顺序。 |
+
+**资产只宣告必要信息。** `assets[].{id,format,path,sha256,bytes,dependencies,lodSwitchMeters,license,origin,classification}` 沿用 v1；仅允许 `folio-primitives/1`（厘米制原语、双 LOD 和静止/垂直轻动现有格式）。在 P2A 制作登记中，每一 Kit 清单及其作为依赖的对象按原始字节 SHA-256 锁定；可送审的素材必须留归属、用途和可查许可凭证，与目标环境的作品授权一起再次核验。未知格式或损坏对象不能用网络素材替补。LOD 切换或合法低档不得消除语义热点、改变摆件/人物显隐或改变阅读记录；若必要空间能力/资源不可用，只读已验证的同态目录/2D 或可信原图文，不临时拿另一版本素材拼装。装配验收检查两档包围盒及动画最大位移；运行时可选已验证近档或远档，不增加细粒度 LOD 协议。
+
+### 7.2 State Graph 与 Story Graph
+
+这两张图是已解算数据的两个视角，不是另增两块顶层 JSON、另一份原作事实库或 P1 图数据库。
+
+| 视角 | 节点与边 | 版本边界与读取规则 |
+| --- | --- | --- |
+| State Graph（读者观察态） | `initialStateId`、`timeStates[].{id,afterStateId,episode,placements,props,eventIds,flags}`；`afterStateId` 构成单根无环前态继承树，可有同集旁支。 | 主键 `stateId`，`episode` 仅为发行版内的证据/剧透上界，沿前态链非降序而非唯一键。逐态重建完整人物、道具快照和热点白名单；不能从前一画面继承站位、道具或旁支旗标。`locations[].firstEpisode` 仍是地点的集级门槛，P2A 不新增同集地点/路线显隐。 |
+| Story Graph（有据的叙事与可读事件） | `events[].{id,stateId,episode,requiresEventIds,requiresFlags,effects,storyLink}`、`claims`/`evidence`；人物关系和出处仍引用同版身份。 | `stateId` 是展示归属，不等于事件身份或原作绝对时间。先核同版证据和发布范围，再依当前态祖先链及有序 `eventIds` 投影；当前地点热点仍要求同态。前置仅能来自祖先或同态靠前事件，不从同集旁支补齐。只支持幂等本地 `addFlag`；不改变故事结局、定稿或发布头。 |
+
+**同集例。** Palace `dawn → noon → dusk` 三态均为第 1 集。午态药房有值守人、标杆和药房记事；暮态值守人仍在药房但站位改变，标杆和午态专属热点消失；从暮回晨不携带午态细节。若扩展两个同集旁支，互不共享事件或旗标，除非共同祖先已结算。State Graph 的边表述观察顺序；Story Graph 的前置边表述展示条件，均不得自动当作原作事件因果。
+
+### 7.3 暂不毕业的空间与演绎能力
+
+以下是后续试验的边界，不预留万能字段，也不把设计选项列成 P2A 的支持承诺：
+
+- **局部变换。** `parentId` 只表归属；地点世界位姿存绝对 `position/rotationY/scale`，角色/道具 offset 不跟随地点旋转。套件部件仍是本地厘米、先转米再作模型变换。制作工具日后可试 `frameId + localTransform`，仅在明确参考帧、单位、旋转顺序和变换单向组合可跨语言复现时烘焙成世界位姿；不得把宫廷房间的既有绝对偏移当局部向量再次旋转。若运行时确需层级局部帧，另发有明确能力门和迁移向量的契约，不改 `position` 的含义。
+- **楼层、门与相机。** P2A 房间用 `indoor` 和 `jump` 示意；Y 高度不同不等于已有楼层、门洞或可走楼梯。以后若有证据，可分开试验楼层归属、门连接的两个端点及逐态通行，并测试回层、遮挡、2D 等价导航；不把房间归属当作通行或碰撞。镜头只从已解算目标和通用参数取景。
+- **道具插槽、服装与动画。** P2A 摆件是自由放置，不支持手持、容器或门控效果。未来挂点须由具体 Kit 版本提供具名位置/朝向，逐态显式绑定宿主、模型和槽，缺槽不落到原点；先证实换装后的槽兼容和可访问降级。角色仍使用固定模型和 `behavior.animation`，不新增逐态换装、骨架、动画混合或步行模拟。以后若试逐态服装/片段，按资产摘要验证模型/绑定和动画许可及静态姿势退路；任何动画进度不得支配叙事条件。
+
+### 7.4 版本、迁移与回滚
+
+| 变更对象 | 锁定和升版规则 |
+| --- | --- |
+| Archetype / Profile | 分别锁 `{id,schemaVersion,sha256}`。改布局规则或艺术约束须产生新内容摘要；只改值不改字段解码可留 schema 版本，封闭形状或既有字段语义变化须升各自的 schema 版本并显式迁移。替换制作输入发新蓝图候选，不热更新旧包。 |
+| Asset Kit 与对象 | 锁格式版本、清单/对象字节 SHA-256、实际依赖和权利。改字节用新地址；改变码流、单位、模型/LOD 契约须新格式或单独能力；不能用同名模型键替换已封存对象。 |
+| Blueprint、空间/呈现及两张图 | `schemaVersion` 版本化解码和语义；改绝对/局部坐标、可见性、事件/旗标、既有字段含义或封闭字段形状即须新可识别 schema。新必需功能须有明确能力 ID/版本并被读取器支持。`metadata.revision` 只编号同系列不可变内容修订，不代替 schema、能力版本、算法或发布代数。 |
+| 装配、散布与出处适配 | 分别锁 `build.assemblerVersion`、`generation.algorithm`、`sourceSnapshot.adapter`；同版本不换算法或默认值。源输入切面、读者快照、依赖字节、seed 和装配输入都锁定；候选记录的时钟、机器/库路径、运行时/GPU 不进入规范化摘要。 |
+| 发行版、来源快照、发布指针 | 钉住 `workId/worldSlug/edition` 的完整复合身份、`sourceVersionId/sourceWorldRevision`、同版 `sourceSnapshot/readerSnapshot` 字节 SHA、逐集 `extensionId` 与实际章/景/段定位。库内 ID 跨环境不可直连，接收端重核对同版 UUID、发行版映射、批准范围、章段和正文摘要。换 edition 不叫迁移，另起系列；定稿切面变化走独立内容修订/复审，不能混入纯协议转换。公开 head 的目标包摘要与 CAS 代数另计，不改既有 Reader head。 |
+
+**读取挑战。** v1 读取器继续读取已验证、有权且仍适用的独立 v1 包；绝不把 v2 当 v1 忽略字段。新读取器先认包版本再核必需能力；任一未知版本/必需能力均拒绝解释新包，不尝试猜默认值或抽出未验证目录。仅能选同身份、同受众、同已知状态的独立已验证降级包/目录；状态不可对应或授权无效时用独立可信的章节/作品入口，不泄漏新包标题和内容。对已理解语义但无 GPU、资产临时失败的情况，可在同包内保留已验证的同态目录。未知必需能力是协议不明，不等于少一张贴图。
+
+**确定性转换。** 先用原版规则校验原始 v1、全部 Kit 及存在的封套，核 `baseSha256`；再锁 v1 字节、封套字节或明确缺席、制作原型/选定 Profile 或显式无、槽绑定、装配器/迁移器版本和分配好的修订号。纯转换按地点归并环境、按态分组摆件，不推断新事实、门、楼层或服装；现有配色只有在明确选择并登记为 Profile 时转换，未选则不猜。原样投影摆件/站位，烘焙散布与呈现参数；无资料不伪造出处、授权或精确镜头。写固定排序与 RFC 8785 (JCS) 规范字节，禁止重复 JSON 键；对无序集合按稳定 ASCII ID（复合键逐列）排序，保留 `eventIds` 等有序列表及原 `--generate` 行规则。两次同输入应得到同版规范字节与摘要。迁移报告须列转换器、输入/输出版本与摘要、跨态稳定键和逐字回跳比对、显隐/旗标差异（对纯转换应不变）、丢失的实验表现、整套资产闭包和验证结果。换几何风格是之后的受审内容变更，不伪装成无损协议转换。
+
+**回滚不倒写。** 保留上次核准读者包、能解释它的版本及完整资产。兼容迁移先以隔离方式验证新旧包、旧读取器退路和回章，发布方才可用当前 head 对应的期望公开代数做 CAS 切头；`review.previousSha256` 仍指系列相邻冻结修订，不等于 CAS 期望值。回滚重新核当时仍可公开的同版来源、权利和资产，CAS 回上一个可读全包；若不合资格就撤掉探索头回原图文。不得覆盖原资产、跳过并发 head，或倒写章节/证据。此处不实施迁移、发版或生产索引。验收输入和命令见[几何风格与共用路径](archetypes-and-compatibility.md#p2a-未来验收)。

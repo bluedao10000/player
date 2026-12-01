@@ -7,7 +7,6 @@ import type { ReactNode } from 'react'
 import { artUrl, storyUrl } from './catalog'
 import type { Story } from './catalog'
 import { Icon } from './icons'
-import type { IconName } from './icons'
 
 // Pages pass a key, so renaming a label never changes which tab is current.
 const nav = [
@@ -102,24 +101,6 @@ export function Button({
     </a>
   )
 }
-export function IconButton({
-  label,
-  icon,
-  onClick,
-}: {
-  label: string
-  icon: IconName
-  onClick: () => void
-}) {
-  return (
-    <button className="icon-btn" aria-label={label} onClick={onClick}>
-      <Icon name={icon} size={16} />
-    </button>
-  )
-}
-export function Tag({ children }: { children: ReactNode }) {
-  return <span className="tag">{children}</span>
-}
 export function SectionHeader({
   children,
   href,
@@ -196,27 +177,6 @@ export function ContentMeta({ story }: { story: Story }) {
     </span>
   )
 }
-export function StoryPreview({ story }: { story: Story }) {
-  return (
-    <article className="story-preview">
-      <a href={storyUrl(story)}>
-        <img
-          src={artUrl(story)}
-          alt={story.alt}
-          width="766"
-          height="510"
-          loading="lazy"
-        />
-        <div>
-          <small>{story.category}</small>
-          <h3>{story.title}</h3>
-          <p>{story.intro}</p>
-          <ContentMeta story={story} />
-        </div>
-      </a>
-    </article>
-  )
-}
 export function ScenePreview({
   story,
   scene,
@@ -235,15 +195,6 @@ export function ScenePreview({
         <h3>{scene?.title ?? story.title}</h3>
       </div>
       <Icon name="forward" />
-    </a>
-  )
-}
-export function WorldPreview({ story }: { story: Story }) {
-  return (
-    <a className="world-preview" href={storyUrl(story)}>
-      <Icon name="map" />
-      <span>{story.location}</span>
-      <Icon name="right" size={14} />
     </a>
   )
 }
