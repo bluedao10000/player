@@ -8,6 +8,8 @@ var worldSource string
 
 var (
 	worldSourceQueries          = resources.Statements(worldSource)
+	WithdrawExploreWorld        = worldSourceQueries["WithdrawExploreWorld"]
+	CreateExploreIsolationWorld = worldSourceQueries["CreateExploreIsolationWorld"]
 	WorldRevision               = worldSourceQueries["WorldRevision"]
 	InsertPreface               = worldSourceQueries["InsertPreface"]
 	InsertSecondScene           = worldSourceQueries["InsertSecondScene"]

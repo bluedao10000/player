@@ -1,6 +1,7 @@
 package reader
 
 import (
+	sqltest "anime-agent/api/internal/testsupport/fixtures"
 	"bytes"
 	"context"
 	"encoding/json"
@@ -27,22 +28,7 @@ func TestExplorationGoldenLifecycle(t *testing.T) {
 	}
 	// This second published work exists only to distinguish work isolation from a missing route.
 	const otherWork = "exploration-isolation-fixture"
-	if _, err := db.Exec(ctx, `
-		WITH w AS (INSERT INTO works(canonical_title) VALUES ('Isolation fixture') RETURNING id),
-		v AS (
-			INSERT INTO knowledge_source_versions(source_id,version,checksum,metadata,run_id)
-			SELECT source_id,'fixture-isolation','fixture-isolation','{}',run_id
-			FROM knowledge_source_versions ORDER BY id LIMIT 1 RETURNING id
-		),
-		r AS (INSERT INTO world_releases SELECT v.id,w.id FROM v,w RETURNING version_id,work_id),
-		e AS (INSERT INTO world_evidence SELECT version_id,'editorial','local:fixture','manifest','fixture' FROM r RETURNING v),
-		c AS (
-			INSERT INTO work_chapters(v,slug,name,label,intro,position,evidence)
-			SELECT v,'night-courier','Isolation chapter','Fixture','Fixture',0,'editorial' FROM e RETURNING v
-		)
-		INSERT INTO work_worlds(work_id,slug,version_id,name,edition,intro,cast_title,origin)
-		SELECT r.work_id,$1,r.version_id,'Fixture','Fixture','Fixture','Fixture','original' FROM r JOIN c ON c.v=r.version_id
-	`, otherWork); err != nil {
+	if _, err := db.Exec(ctx, sqltest.CreateExploreIsolationWorld, otherWork); err != nil {
 		t.Fatal(err)
 	}
 	version, _, err := domain.ResolveVersion(ctx, db, "tidepost", "", "")
