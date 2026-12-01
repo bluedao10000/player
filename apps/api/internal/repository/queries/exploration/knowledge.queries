@@ -50,6 +50,17 @@ WITH native AS (
  SELECT min(p.ordinality) position
  FROM scope s CROSS JOIN LATERAL jsonb_array_elements(s.passages) WITH ORDINALITY p
  WHERE EXISTS (SELECT FROM native_cutoff) AND (p.value->'anchors') ? ('passage-'||$4)
+), paragraph_cutoff AS (
+ SELECT min(p.ordinality) position
+ FROM scope s CROSS JOIN LATERAL jsonb_array_elements(s.passages) WITH ORDINALITY p
+ WHERE $6<>'' AND ((p.value->'anchors') ? $6 OR
+  (coalesce(jsonb_array_length(p.value->'anchors'),0)=0 AND 'reading-'||(p.value->>'key')=$6))
+), native_read_cutoff AS (
+ SELECT min(b.position) position
+ FROM native c JOIN chapter_blocks b ON (b.v,b.chapter)=(c.v,c.slug)
+ WHERE $6<>'' AND NOT EXISTS(SELECT FROM scope WHERE jsonb_array_length(passages)>0)
+   AND ('reading-'||b.key=$6 OR EXISTS (
+    SELECT FROM native_scenes s WHERE s.block=b.key AND 'passage-'||s.slug=$6))
 ), claims AS (
  SELECT p.item,r.documents,s.episode,row_number() OVER (ORDER BY p.ord) position
  FROM scope s JOIN research_runs r ON r.id=s.research_run AND r.v=$2 AND r.stage='ready'
@@ -71,6 +82,7 @@ WITH native AS (
  WHERE jsonb_array_length(s.passages)=(SELECT count(*) FROM claims) AND c.source IS NOT NULL
   AND ($4='' OR p.ordinality<=(SELECT position FROM extension_cutoff LIMIT 1)
    OR p.ordinality<(SELECT position FROM native_passage_cutoff))
+  AND ($6='' OR p.ordinality<=(SELECT position FROM paragraph_cutoff))
 ), native_cast AS (
  SELECT c.slug,c.name,c.original_name,c.card->>'href' href,a.source
  FROM published_characters c
@@ -91,6 +103,15 @@ WITH native AS (
  WHERE p->>'slug' IS NOT NULL AND strpos(v.value->>'text',p->>'name')>0
   AND ($4='' OR v.position=(SELECT position FROM extension_cutoff LIMIT 1))
 ), cards AS (
+ SELECT 'edition' id,'evidence' kind,w.name||' · 作品版本' title,w.edition text,w.card->>'href' href,
+  coalesce(e.uri||' · '||e.locator,s.data_url||' · '||w.slug) source,-1::bigint position,
+  '版本 版次 真人 真人剧 动画 改编 网飞 Netflix edition adaptation live-action anime' aliases
+ FROM published_worlds w
+ JOIN knowledge_source_versions v ON v.id=w.version_id
+ JOIN knowledge_sources s ON s.id=v.source_id
+ LEFT JOIN world_evidence e ON (e.v,e.key)=(w.version_id,'editorial')
+ WHERE $7 AND ($5='get_context' OR $5='resolve_entity') AND (w.slug,w.version_id)=($1,$2)
+ UNION ALL
  SELECT 'evidence/'||(p.value->>'key') id,'evidence' kind,p.name title,p.value->>'text' text,
   p.href||'#'||coalesce(p.value->'anchors'->>0,'reading-'||(p.value->>'key')) href,p.source,p.position,
   '' aliases
@@ -102,9 +123,10 @@ WITH native AS (
   b.position+1,''
  FROM native c JOIN chapter_blocks b ON (b.v,b.chapter)=(c.v,c.slug)
  JOIN world_evidence e ON (e.v,e.key)=(c.v,'editorial')
- WHERE ($4='' AND NOT EXISTS (SELECT FROM verified_passages))
+ WHERE (($4='' AND NOT EXISTS (SELECT FROM verified_passages))
   OR b.position=(SELECT block_position FROM native_cutoff)
-  OR (b.position<(SELECT block_position FROM native_cutoff) AND NOT EXISTS (SELECT FROM verified_passages))
+  OR (b.position<(SELECT block_position FROM native_cutoff) AND NOT EXISTS (SELECT FROM verified_passages)))
+ AND ($6='' OR b.position<=(SELECT position FROM native_read_cutoff))
  UNION ALL
  SELECT 'scene/'||s.slug,'scene',s.name,s.place||' · '||s.text,s.card->>'href',s.source,
   coalesce((SELECT min(p.position) FROM verified_passages p WHERE (p.value->'anchors') ? ('passage-'||s.slug)),b.position+1),s.place
@@ -140,11 +162,12 @@ WITH native AS (
  JOIN extension_cast_in_scope b ON (b.scene_slug,b.position)=(a.scene_slug,a.position) AND a.slug<b.slug
  JOIN verified_passages p ON p.position=a.position AND (p.value->'anchors') ? ('passage-'||e.scene_slug)
 )
-SELECT $1||'/'||$2::text||'/'||$3||'/'||id,kind,title,text,href,source,aliases
+SELECT $1||'/'||$2::text||'/'||CASE WHEN id='edition' THEN id ELSE $3||'/'||id END,kind,title,text,href,source,aliases
 FROM cards
 WHERE nullif(text,'') IS NOT NULL AND nullif(href,'') IS NOT NULL AND nullif(source,'') IS NOT NULL
+ AND ($6='' OR kind='evidence')
  AND CASE $5
-  WHEN 'resolve_entity' THEN kind IN ('character','scene')
+  WHEN 'resolve_entity' THEN kind IN ('character','scene') OR id='edition'
   WHEN 'get_relations' THEN kind='relation'
   WHEN 'search_evidence' THEN kind='evidence'
   WHEN 'get_timeline' THEN kind IN ('scene','evidence')

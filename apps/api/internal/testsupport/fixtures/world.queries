@@ -55,3 +55,6 @@ SELECT r.work_id,$1,r.version_id,'Fixture','Fixture','Fixture','Fixture','origin
 
 -- name: WithdrawExploreWorld
 UPDATE works SET active=false WHERE id=(SELECT work_id FROM work_worlds WHERE slug='tidepost')
+
+-- name: ExploreTurnReadAnchor
+SELECT reading_anchor FROM exploration_turns WHERE run_id=$1

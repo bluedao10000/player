@@ -44,18 +44,23 @@ func ResolveVersion(ctx context.Context, db interface {
 // limits the visible facts within that chapter. A model query only ranks or
 // filters the cards that passed those scope checks.
 func Lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, query string) ([]Card, error) {
-	return lookup(ctx, db, work, chapter, scene, tool, query, 0)
+	return lookup(ctx, db, work, chapter, scene, tool, query, 0, "")
 }
 
 // LookupVersion binds a tool call to the release recorded at turn submission.
 func LookupVersion(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, query string, version int64) ([]Card, error) {
+	return LookupAt(ctx, db, work, chapter, scene, tool, query, version, "")
+}
+
+// LookupAt additionally limits chapter evidence to the stored reader anchor.
+func LookupAt(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, query string, version int64, anchor string) ([]Card, error) {
 	if version <= 0 {
 		return nil, pgx.ErrNoRows
 	}
-	return lookup(ctx, db, work, chapter, scene, tool, query, version)
+	return lookup(ctx, db, work, chapter, scene, tool, query, version, anchor)
 }
 
-func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, query string, expectedVersion int64) ([]Card, error) {
+func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, query string, expectedVersion int64, anchor string) ([]Card, error) {
 	switch tool {
 	case "resolve_entity", "get_context", "get_relations", "get_timeline", "search_evidence":
 	default:
@@ -74,7 +79,7 @@ func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, q
 	if expectedVersion != 0 && version != expectedVersion {
 		return nil, pgx.ErrNoRows
 	}
-	rows, err := tx.Query(ctx, queries.Knowledge, work, version, chapter, scene, tool)
+	rows, err := tx.Query(ctx, queries.Knowledge, work, version, chapter, scene, tool, anchor, asksEdition(query))
 	if err != nil {
 		return nil, err
 	}
@@ -103,6 +108,16 @@ type candidate struct {
 	score   int
 }
 
+func asksEdition(query string) bool {
+	query = strings.ToLower(query)
+	for _, term := range []string{"版本", "版次", "真人", "动画", "改编", "网飞", "netflix", "edition", "adaptation", "live-action", "anime"} {
+		if strings.Contains(query, term) {
+			return true
+		}
+	}
+	return false
+}
+
 func selectCards(candidates []candidate, tool, query string) []Card {
 	terms := strings.FieldsFunc(strings.ToLower(query), func(r rune) bool {
 		return strings.ContainsRune(" \t\n\r,，、;；|", r)
@@ -126,7 +141,7 @@ func selectCards(candidates []candidate, tool, query string) []Card {
 	cards := make([]Card, 0, min(len(candidates), cardLimit))
 	seen := make(map[string]bool)
 	for _, c := range candidates {
-		if len(terms) > 0 && c.score == 0 && (tool == "resolve_entity" || tool == "search_evidence" || tool == "get_relations") {
+		if len(terms) > 0 && c.score == 0 && !strings.HasSuffix(c.ID, "/edition") && (tool == "resolve_entity" || tool == "search_evidence" || tool == "get_relations") {
 			continue
 		}
 		if seen[c.ID] {

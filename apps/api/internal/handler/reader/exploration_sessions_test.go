@@ -191,6 +191,31 @@ func TestExplorationMultipleSessions(t *testing.T) {
 		time.Sleep(10 * time.Millisecond)
 	}
 
+	progressAt := time.Now().UnixMilli()
+	if _, err := db.Exec(ctx, q.SavePosition, owner.id, "/story/night-courier", "海风里的夜班邮差", "白帆港", 50, "reading-inscription", "", progressAt); err != nil {
+		t.Fatal(err)
+	}
+	partial := exploreInput{ID: eventID(), Question: "目前读到的线索", Chapter: "night-courier"}
+	request(owner, "POST", secondURL, partial, 200)
+	partialJob := awaitJob()
+	if _, err := db.Exec(ctx, q.SavePosition, owner.id, "/story/night-courier", "海风里的夜班邮差", "白帆港", 95, "reading-departure", "", progressAt+1); err != nil {
+		t.Fatal(err)
+	}
+	var anchor string
+	if err := db.QueryRow(ctx, sqltest.ExploreTurnReadAnchor, partialJob.Run).Scan(&anchor); err != nil || anchor != "reading-inscription" || len(partialJob.History) != 0 {
+		t.Fatalf("paragraph anchor=%q history=%+v err=%v", anchor, partialJob.History, err)
+	}
+	for {
+		s := request(owner, "GET", secondURL, nil, 200)
+		if s.Turns[2].Status == "completed" {
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("partial turn did not complete: %+v", s)
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+
 	if _, err := db.Exec(ctx, sqltest.WithdrawExploreWorld); err != nil {
 		t.Fatal(err)
 	}
@@ -199,7 +224,7 @@ func TestExplorationMultipleSessions(t *testing.T) {
 		t.Fatalf("replay changed location or turn count: %+v", replay)
 	}
 	reselect := request(owner, "POST", "/sessions", body, 200)
-	if reselect.SessionID != second || len(reselect.Turns) != 2 || reselect.Scene != one.Scene {
+	if reselect.SessionID != second || len(reselect.Turns) != 3 || reselect.Scene != "" {
 		t.Fatalf("session create replay changed existing session: %+v", reselect)
 	}
 	request(owner, "POST", firstURL, exploreInput{ID: eventID(), Question: "这个章节已撤回", Chapter: "night-courier"}, 404)
