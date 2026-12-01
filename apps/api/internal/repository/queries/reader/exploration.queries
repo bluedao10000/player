@@ -105,3 +105,8 @@ WHERE run_id=$1 AND status='running' AND attempts=$2
 
 -- name: Interrupt
 UPDATE exploration_turns SET status='interrupted',lease_until=NULL WHERE reader_id=$1 AND work=$2 AND session_id=$3 AND client_id=$4 AND status='running' RETURNING run_id::text
+
+-- name: RecoverableSessions
+SELECT reader_id::text,work,session_id::text FROM exploration_turns
+WHERE status='running' AND (lease_until IS NULL OR lease_until<=now())
+ORDER BY created_at LIMIT 8

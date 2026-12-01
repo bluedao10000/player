@@ -226,11 +226,20 @@ func TestExplorationGoldenLifecycle(t *testing.T) {
 	assertResponse(stolen, 403)
 	pause := exploreInput{ID: eventID(), Question: "我要先暂停这一轮", Chapter: input.Chapter, Scene: input.Scene}
 	unblock()
-	checkCards(duplicate, awaitTurn(input.ID, "completed"))
-	retry := awaitAttempt()
-	if first.count != 1 || retry.count != 2 || first.job.Run != retry.job.Run || retry.job.Scene != input.Scene {
-		t.Fatalf("lost reply did not reattach to the same scoped Pi turn: first %+v retry %+v", first, retry)
+	// The client is offline. Only the API recovery loop can reattach the accepted turn.
+	recoveryCtx, stopRecovery := context.WithCancel(ctx)
+	go ResumeExplorations(recoveryCtx, db)
+	defer stopRecovery()
+	select {
+	case <-time.After(10 * time.Second):
+		t.Fatal("offline turn was not recovered")
+	case recovered := <-attempts:
+		if recovered.count != 2 || recovered.job.Run != first.job.Run {
+			t.Fatalf("unexpected recovered run %+v", recovered)
+		}
 	}
+	stopRecovery()
+	checkCards(duplicate, awaitTurn(input.ID, "completed"))
 
 	assertResponse(request("POST", path, pause, owner), 200)
 	active := awaitAttempt()
