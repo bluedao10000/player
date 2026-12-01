@@ -20,7 +20,7 @@ const input = () => ({
   history: [], toolToken: 'scoped-tool-token',
 })
 
-async function setup(t, { answer = card.text, cardIds = [card.id], holdAnswer = false, cards = [card] } = {}) {
+async function setup(t, { supported = true, answer = card.text, cardIds = [card.id], holdAnswer = false, cards = [card] } = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'folio-exploration-test-'))
   let harness
   let url
@@ -36,7 +36,7 @@ async function setup(t, { answer = card.text, cardIds = [card.id], holdAnswer = 
       res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ cards }))
       return
     }
-    await handleExploration(req, res, 'test-token', async () => harness)
+    await handleExploration(req, res, 'local-test-token-with-at-least-32-characters', async () => harness)
   })
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
@@ -60,7 +60,7 @@ async function setup(t, { answer = card.text, cardIds = [card.id], holdAnswer = 
         notifyCheckpoint()
       } else {
         stream.end(hasEvidence
-          ? { ...msg, stopReason: 'stop', content: [{ type: 'text', text: JSON.stringify({ answer, cardIds }) }] }
+          ? { ...msg, stopReason: 'stop', content: [{ type: 'text', text: JSON.stringify({ supported, answer, cardIds }) }] }
           : { ...msg, stopReason: 'toolUse', content: [{ type: 'toolCall', id: 'evidence-1', name: tool, arguments: { query: '回到学校' } }] })
       }
       return stream
@@ -79,7 +79,7 @@ async function setup(t, { answer = card.text, cardIds = [card.id], holdAnswer = 
     await new Promise((resolve) => { server.close(resolve); server.closeAllConnections() })
     await rm(dir, { recursive: true, force: true })
   })
-  function post(data, { token = 'test-token', signal, interrupt = false } = {}) {
+  function post(data, { token = 'local-test-token-with-at-least-32-characters', signal, interrupt = false } = {}) {
     return fetch(url + '/internal/exploration' + (interrupt ? '/interrupt' : ''), {
       method: 'POST', headers: { Authorization: 'Bearer ' + token }, body: JSON.stringify(data), signal,
     })
@@ -131,7 +131,7 @@ test('Pi resumes the same turn after the evidence checkpoint without calling the
 })
 
 test('unsupported citations and empty evidence safely produce an insufficiency response', { timeout: 10000 }, async (t) => {
-  for (const fixture of [{ cardIds: ['invented'] }, { cards: [] }]) {
+  for (const fixture of [{ cardIds: ['invented'] }, { cards: [] }, { supported: false, cardIds: [card.id] }]) {
     const { post } = await setup(t, fixture)
     assert.deepEqual(await (await post(input())).json(), {
       answer: '现有公开资料不足以回答这个问题。',
