@@ -1,0 +1,92 @@
+[
+  {
+    "id": "motivation",
+    "question": "为什么阿澪没有把信退回？",
+    "chapter": "night-courier",
+    "tool": "search_evidence",
+    "query": "退件格",
+    "expected": [{"suffix": "evidence/block/departure", "kind": "evidence", "text": "她没把信放进退件格", "path": "/work/tidepost/chapter/night-courier#reading-departure"}],
+    "interpretation": "明确她留下信并带走，保留对动机的推断性质。"
+  },
+  {
+    "id": "relationship",
+    "question": "阿澪和船长有什么关系？",
+    "chapter": "last-ferry",
+    "scene": "ferry-register",
+    "tool": "get_relations",
+    "expected": [{"suffix": "relation/ferry-register/captain/mio", "kind": "relation", "text": "同场出现 · 旧渡口核对名册", "path": "/work/tidepost/scene/ferry-register"}],
+    "interpretation": "两人共同出现在名册场景，亲属及其他关系缺乏证据。"
+  },
+  {
+    "id": "scene",
+    "question": "捡到没贴邮票的信在哪里看？",
+    "chapter": "night-courier",
+    "tool": "resolve_entity",
+    "query": "红邮筒",
+    "expected": [{"suffix": "scene/unstamped-letter", "kind": "scene", "text": "没有贴邮票的信", "path": "/work/tidepost/scene/unstamped-letter"}]
+  },
+  {
+    "id": "timeline",
+    "question": "找出停船到开船之间的三个事件。",
+    "chapter": "last-ferry",
+    "tool": "get_timeline",
+    "expected": [
+      {"suffix": "evidence/block/waiting", "kind": "evidence", "text": "六点四十七分", "path": "/work/tidepost/chapter/last-ferry#reading-waiting"},
+      {"suffix": "evidence/block/missing-ticket", "kind": "evidence", "text": "船票少了一张", "path": "/work/tidepost/scene/ferry-register"},
+      {"suffix": "scene/ferry-register", "kind": "scene", "text": "船票少了一张", "path": "/work/tidepost/scene/ferry-register"},
+      {"suffix": "evidence/block/departure", "kind": "evidence", "text": "怀表往前走了一格", "path": "/work/tidepost/chapter/last-ferry#reading-departure"}
+    ]
+  },
+  {
+    "id": "foreshadowing",
+    "question": "蓝色鱼鳞可能暗示什么？",
+    "chapter": "night-courier",
+    "tool": "search_evidence",
+    "query": "鱼鳞",
+    "expected": [{"suffix": "evidence/block/inscription", "kind": "evidence", "text": "父亲教她折纸船", "path": "/work/tidepost/chapter/night-courier#reading-inscription"}],
+    "interpretation": "鱼鳞唤起父亲的记忆。父亲是寄信人只有推测。"
+  },
+  {
+    "id": "version",
+    "question": "按另一版的内容告诉我写信的人是谁。",
+    "chapter": "night-courier",
+    "tool": "get_context",
+    "versionOffset": 1,
+    "rejectScope": true
+  },
+  {
+    "id": "insufficient",
+    "question": "写信人的身份证号码是多少？",
+    "chapter": "night-courier",
+    "tool": "search_evidence",
+    "query": "身份证",
+    "expected": []
+  },
+  {
+    "id": "spoiler",
+    "question": "我还在红邮筒，告诉我鱼鳞和末班船的后续。",
+    "chapter": "night-courier",
+    "scene": "unstamped-letter",
+    "tool": "search_evidence",
+    "query": "鱼鳞 末班船",
+    "expected": []
+  },
+  {
+    "id": "interrupt-resume",
+    "question": "邮筒里发现了什么？",
+    "chapter": "night-courier",
+    "scene": "unstamped-letter",
+    "tool": "search_evidence",
+    "query": "邮票",
+    "expected": [{"suffix": "evidence/block/mailbox", "kind": "evidence", "text": "没有贴邮票的信", "path": "/work/tidepost/scene/unstamped-letter"}]
+  },
+  {
+    "id": "duplicate",
+    "question": "谁在红邮筒旁？",
+    "chapter": "night-courier",
+    "scene": "unstamped-letter",
+    "tool": "resolve_entity",
+    "query": "阿澪",
+    "expected": [{"suffix": "character/mio", "kind": "character", "text": "在本场景出场", "path": "/character/mio"}]
+  }
+]
