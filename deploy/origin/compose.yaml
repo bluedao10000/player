@@ -25,11 +25,12 @@ services:
     environment:
       <<: *database
       API_HOST: 0.0.0.0
+      KNOWLEDGE_RESEARCH_URL: http://research-agent:4312
       PGDATABASE: ${READER_DB:?required}
       PGUSER: ${READER_USER:?required}
     depends_on:
       postgres: {condition: service_healthy}
-    networks: [db, reader, edge]
+    networks: [db, reader, edge, exploration]
     volumes: [reader-archive:/archive:ro]
     healthcheck:
       test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:4311/healthz"]
@@ -68,6 +69,7 @@ services:
     environment:
       AGENT_HOST: 0.0.0.0
       AGENT_DB_PATH: /state/agent.sqlite
+      EXPLORATION_API_URL: http://api:4311
       EPISODE_CALL_BUDGET: required
       EPISODE_BUDGET_URL: http://sync:14328
       CONTENT_AI_MODE: direct
@@ -75,7 +77,7 @@ services:
       ORIGINAL_MEDIA_AI_MODE: direct
       MEDIA_AI_BASE_URL: http://127.0.0.1:18080/v1
       VISION_AI_BASE_URL: http://127.0.0.1:18080/v1
-    networks: [jobs, media]
+    networks: [jobs, media, exploration]
     volumes:
       - state:/state
       - media-assets:/media
@@ -160,6 +162,7 @@ services:
     security_opt: [no-new-privileges:true]
 networks:
   db: {internal: true}
+  exploration: {internal: true}
   edge: {external: true, name: "${GZ_EDGE_NETWORK:?dedicated Mesh to origin bridge}"}
   reader: {}
   media: {}
