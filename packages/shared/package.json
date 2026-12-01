@@ -8,6 +8,7 @@
   "exports": {
     ".": "./health.ts",
     "./knowledge": "./knowledge.ts",
-    "./media": "./media.ts"
+    "./media": "./media.ts",
+    "./exploration": "./exploration.ts"
   }
 }

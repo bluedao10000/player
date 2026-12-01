@@ -2,49 +2,65 @@ import SwiftUI
 
 struct Destination: View {
   let page: Page
+  @Environment(Shelf.self) private var shelf
+
   var body: some View {
     switch page {
-    case .world(let work):
+    case .exploration(let context):
+      ExplorationScreen(context: context)
+    case .world(let work, let session):
       RemotePage(path: "works/" + work) { (w: World) in
         DetailScroll {
           Cover(path: w.work.image, title: w.work.title, label: w.work.edition)
+          ExplorationEntry(context: .init(work: work, title: w.work.title, edition: w.work.edition, session: session))
           Prose(text: w.premise)
-          Links(title: "角色", items: w.characters) { .person(work, $0) }
+          Links(title: "角色", items: w.characters) { .person(work, $0, session) }
           ForEach(Array(w.stories.enumerated()), id: \.offset) { _, story in
-            Links(title: story.title, items: story.chapters) { .chapter(work, $0) }
+            Links(title: story.title, items: story.chapters) { .chapter(work, $0, nil, session) }
           }
-          Links(title: "场景", items: w.scenes) { .scene(work, $0) }
+          Links(title: "场景", items: w.scenes) { .scene(work, $0, session) }
           if let setting = w.setting, !setting.isEmpty {
             ReaderSection(title: "世界观") { Prose(text: setting) }
           }
         }.navigationTitle(w.work.title)
       }
-    case .person(let work, let slug):
+    case .person(let work, let slug, let session):
       RemotePage(path: "works/\(work)/characters/\(slug)") { (p: Person) in
         DetailScroll {
           Cover(path: p.person.image, title: p.person.title, label: p.person.subtitle, height: 360)
+          ExplorationEntry(context: .init(work: work, title: p.worldTitle ?? p.person.title,
+            edition: p.edition ?? "", location: p.person.title, person: p.person.title, session: session))
           if let intro = p.intro { Prose(text: intro) }
-          Links(title: "出场章节", items: p.chapters) { .chapter(work, $0) }
-          Links(title: "相关场景", items: p.scenes) { .scene(work, $0) }
+          Links(title: "出场章节", items: p.chapters) { .chapter(work, $0, nil, session) }
+          Links(title: "相关场景", items: p.scenes) { .scene(work, $0, session) }
         }.navigationTitle(p.person.title)
-          .toolbar { WorldMenu(work: work, href: p.person.href) }
+          .toolbar { WorldMenu(work: work, href: p.person.href, session: session) }
       }
-    case .scene(let work, let slug):
+    case .scene(let work, let slug, let session):
       RemotePage(path: "works/\(work)/scenes/\(slug)") { (s: Scene) in
+        let context = ExplorationContext(
+          work: work, title: s.worldTitle ?? s.scene.title, edition: s.edition ?? "",
+          chapter: s.chapter.slug, scene: s.scene.slug, location: s.scene.title, session: session
+        )
         DetailScroll {
           Cover(
             path: s.scene.image ?? s.chapter.image, title: s.scene.title, label: s.scene.subtitle)
           Prose(text: s.text)
-          NavigationLink(value: Page.chapter(work, s.chapter.slug, s.anchor)) {
+          ExplorationEntry(context: context)
+          NavigationLink(value: Page.chapter(work, s.chapter.slug, s.anchor, session)) {
             Label("回到章节", systemImage: "text.book.closed").frame(maxWidth: .infinity)
           }.buttonStyle(.borderedProminent).foregroundStyle(ink)
-          Links(title: "本幕角色", items: s.cast) { .person(work, $0) }
+          Links(title: "本幕角色", items: s.cast) { .person(work, $0, session) }
         }.navigationTitle(s.scene.title)
-          .toolbar { WorldMenu(work: work, href: s.scene.href) }
+          .toolbar { WorldMenu(work: work, href: s.scene.href, session: session) }
+          .task(id: shelf.user?.id) {
+            guard shelf.token != nil else { return }
+            _ = try? await shelf.call(context.path + "/position", context.position, explorationSession: session)
+          }
       }
-    case .chapter(let work, let slug, let anchor):
+    case .chapter(let work, let slug, let anchor, let session):
       RemotePage(path: "works/\(work)/chapters/\(slug)") { (c: Chapter) in
-        Reader(work: work, data: c, initialAnchor: anchor)
+        Reader(work: work, data: c, initialAnchor: anchor, session: session)
       }
     }
   }
@@ -96,6 +112,7 @@ struct Reader: View {
   let work: String
   let data: Chapter
   let initialAnchor: String?
+  let session: String?
   @Environment(Shelf.self) private var shelf
   @State private var tracking = false
   @State private var current: String?
@@ -119,6 +136,10 @@ struct Reader: View {
             Cover(
               path: data.chapter.image, title: data.chapter.title, label: data.chapter.subtitle,
               height: 240)
+            ExplorationEntry(context: .init(
+              work: work, title: data.worldTitle, edition: data.edition ?? "",
+              chapter: data.chapter.slug, location: data.chapter.title, session: session
+            ))
             if let intro = data.chapter.intro { Text(intro).foregroundStyle(mist).font(.headline) }
             ForEach(data.blocks) { block in
               Prose(text: block.text)
@@ -144,9 +165,9 @@ struct Reader: View {
                 Label("进入剧情", systemImage: "sparkles").frame(maxWidth: .infinity)
               }.buttonStyle(.borderedProminent).foregroundStyle(ink)
             }
-            Links(title: "本章场景", items: data.scenes) { .scene(work, $0) }
+            Links(title: "本章场景", items: data.scenes) { .scene(work, $0, session) }
             if let next = data.next {
-              NavigationLink(value: Page.chapter(work, next.slug)) {
+              NavigationLink(value: Page.chapter(work, next.slug, nil, session)) {
                 EntryRow(
                   title: next.title,
                   subtitle: next.subtitle.isEmpty ? "下一篇" : "下一篇 · " + next.subtitle, image: next.image)
@@ -189,7 +210,7 @@ struct Reader: View {
         } label: {
           Image(systemName: saved ? "bookmark.fill" : "bookmark")
         }.accessibilityLabel(saved ? "移出书架" : "加入书架")
-        WorldMenu(work: work, href: data.chapter.href)
+        WorldMenu(work: work, href: data.chapter.href, session: session)
       }
     }
   }
@@ -207,9 +228,10 @@ struct Reader: View {
 
 private struct WorldMenu: View {
   let work, href: String
+  let session: String?
   var body: some View {
     Menu {
-      NavigationLink(value: Page.world(work)) { Label("进入作品世界", systemImage: "books.vertical") }
+      NavigationLink(value: Page.world(work, session)) { Label("进入作品世界", systemImage: "books.vertical") }
       if href.hasPrefix("/"), !href.hasPrefix("//"),
         let link = URL(string: "https://www.codeiy.com" + href)
       {

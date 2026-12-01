@@ -45,6 +45,37 @@ final class ReadingTests: XCTestCase {
         XCTAssertLessThan(paragraph.frame.minY, app.frame.height / 3)
     }
 
+    @MainActor
+    func testSceneExplorationEntry() {
+        let app = XCUIApplication()
+        if let site = ProcessInfo.processInfo.environment["FOLIO_SITE_URL"] {
+            app.launchEnvironment["FOLIO_SITE_URL"] = site
+        }
+        app.launch()
+        let world = app.buttons["world-cowboy-bebop-tv"]
+        reveal(world, app)
+        world.tap()
+        let worldExplore = app.buttons["exploration-entry"]
+        reveal(worldExplore, app)
+        worldExplore.tap()
+        let title = app.navigationBars["探索星际牛仔"]
+        XCTAssertTrue(title.waitForExistence(timeout: 8))
+        title.buttons.firstMatch.tap()
+        let chapter = app.buttons["entry-asteroid-blues"]
+        reveal(chapter, app)
+        chapter.tap()
+        let scene = app.buttons["entry-bar-visit"]
+        reveal(scene, app)
+        scene.tap()
+        XCTAssertTrue(app.navigationBars["两人走进酒吧"].waitForExistence(timeout: 8))
+        let sceneExplore = app.buttons["exploration-entry"]
+        reveal(sceneExplore, app)
+        sceneExplore.tap()
+        XCTAssertTrue(app.staticTexts["exploration-login"].waitForExistence(timeout: 8) ||
+            app.textViews["exploration-question"].exists || app.textFields["exploration-question"].exists)
+        capture("从场景进入探索", app)
+    }
+
     @MainActor private func reveal(_ element: XCUIElement, _ app: XCUIApplication) {
         XCTAssertTrue(element.waitForExistence(timeout: 8))
         for _ in 0..<10 {

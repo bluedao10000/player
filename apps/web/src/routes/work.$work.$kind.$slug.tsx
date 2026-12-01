@@ -4,13 +4,13 @@ import { character, chapter, scene } from '../features/worlds/api'
 import { ChapterPage, PersonPage, ScenePage } from '../features/worlds/pages'
 
 export const Route = createFileRoute('/work/$work/$kind/$slug')({
-  loader: async ({ params }) => {
+  loader: async ({ params, location }) => {
     const data = { work: params.work, slug: params.slug }
     switch (params.kind) {
       case 'character': {
         const page = await character({ data })
         if (page.character.href.startsWith('/character/'))
-          throw redirect({ href: page.character.href })
+          throw redirect({ href: page.character.href + location.searchStr + (location.hash ? "#" + location.hash : "") })
         return {
           kind: 'character' as const,
           page,
@@ -19,7 +19,7 @@ export const Route = createFileRoute('/work/$work/$kind/$slug')({
       case 'chapter': {
         const page = await chapter({ data })
         if (page.chapter.href.startsWith('/story/'))
-          throw redirect({ href: page.chapter.href })
+          throw redirect({ href: page.chapter.href + location.searchStr + (location.hash ? "#" + location.hash : "") })
         return {
           kind: 'chapter' as const,
           page,

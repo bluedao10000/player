@@ -18,6 +18,7 @@ import type {
 import { Save } from '../post/storage'
 import { ReadingProgress } from '../post/progress'
 import { Fragment } from 'react'
+import { Exploration } from './exploration'
 
 export function WorldTrail({ work }: { work: WorldCard }) {
   return (
@@ -215,6 +216,7 @@ export function WorkPage({
         image={work.hero_asset_key ?? undefined}
       />
       <div className="world-body">
+        <Exploration work={work} chapters={storylines.flatMap((line) => line.chapters)} scenes={scenes} />
         {completed_scope && (
           <section className="world-section">
             <SectionHeader>
@@ -309,6 +311,7 @@ export function PersonPage({
         </div>
       </header>
       <div className="world-body">
+        <Exploration work={work} person={character} chapters={appearances} />
         <section className="world-section" aria-label="出场章节">
           <SectionHeader>出场章节</SectionHeader>
           <ChapterList chapters={appearances} />
@@ -411,6 +414,7 @@ export function ChapterPage(page: ChapterDetail) {
         />
       )}
       <article className="column world-reading" id="chapter-body">
+        <Exploration work={work} chapter={chapter} />
         <Save href={chapter.href} title={chapter.title} work={work.title} />
         {reading.kind === 'research' ? (
           <>
@@ -487,6 +491,7 @@ export function ScenePage({
           <SectionHeader>本幕角色</SectionHeader>
           <PeopleList people={scene_cast} />
         </section>
+        <Exploration work={work} chapter={chapter} scene={scene} />
         <Sources items={attribution} />
       </article>
     </Layout>

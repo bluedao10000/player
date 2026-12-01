@@ -1,0 +1,369 @@
+import SwiftUI
+
+struct ExplorationContext: Hashable {
+  let work, title, edition: String
+  var chapter = ""
+  var scene = ""
+  var location = ""
+  var person: String?
+  var session: String?
+
+  var path: String { "exploration/" + work }
+  var position: [String: String] { ["chapter": chapter, "scene": scene] }
+}
+
+private struct ExplorationCard: Decodable, Identifiable {
+  let id, kind, title, text, href, source: String
+
+  func destination(in work: String, session: String) -> Page? {
+    guard href.hasPrefix("/"), !href.hasPrefix("//"),
+      let url = URLComponents(string: href),
+      url.host == nil, url.scheme == nil, url.query == nil
+    else { return nil }
+    let parts = url.path.split(separator: "/").map(String.init)
+    guard parts.allSatisfy({
+      $0.range(of: #"^[a-z0-9]+(-[a-z0-9]+)*$"#, options: .regularExpression) != nil
+    }) else { return nil }
+    if parts.count == 2 {
+      switch parts[0] {
+      case "work": return .world(parts[1], parts[1] == work ? session : nil)
+      case "story": return .chapter(work, parts[1], url.fragment, session)
+      case "character": return .person(work, parts[1], session)
+      default: return nil
+      }
+    }
+    guard parts.count == 4, parts[0] == "work" else { return nil }
+    let selected = parts[1] == work ? session : nil
+    return switch parts[2] {
+    case "chapter": .chapter(parts[1], parts[3], url.fragment, selected)
+    case "scene": .scene(parts[1], parts[3], selected)
+    case "character": .person(parts[1], parts[3], selected)
+    default: nil
+    }
+  }
+
+  var label: String {
+    switch kind {
+    case "character", "person": "人物"
+    case "relation": "关系"
+    case "scene": "场景"
+    case "chapter": "章节"
+    case "work": "作品版本"
+    case "evidence": "证据"
+    default: "相关内容"
+    }
+  }
+}
+
+private struct ExplorationTurn: Decodable, Identifiable {
+  enum Status: String, Decodable { case running, completed, interrupted, failed }
+  let id, question, answer, chapter, scene: String
+  let status: Status
+  let cards: [ExplorationCard]?
+
+  var statusLabel: String? {
+    switch status {
+    case .running: "正在查找作品资料…"
+    case .completed: nil
+    case .interrupted: "已停止"
+    case .failed: "这次未能完成"
+    }
+  }
+}
+
+private struct ExplorationHistory: Decodable {
+  let sessionId, chapter, scene: String
+  let turns: [ExplorationTurn]
+}
+
+private struct ExplorationSessions: Decodable {
+  struct Item: Decodable, Identifiable {
+    let id, title: String
+  }
+  let sessions: [Item]
+}
+
+private struct ExplorationQuestion {
+  let id = UUID().uuidString.lowercased()
+  let question, chapter, scene: String
+
+  var body: [String: String] {
+    ["id": id, "question": question, "chapter": chapter, "scene": scene]
+  }
+}
+
+struct ExplorationEntry: View {
+  let context: ExplorationContext
+
+  var body: some View {
+    NavigationLink(value: Page.exploration(context)) {
+      Label("探索作品", systemImage: "magnifyingglass").frame(maxWidth: .infinity)
+    }
+    .buttonStyle(.borderedProminent)
+    .foregroundStyle(ink)
+    .accessibilityIdentifier("exploration-entry")
+  }
+}
+
+struct ExplorationScreen: View {
+  let context: ExplorationContext
+  @Environment(Shelf.self) private var shelf
+  @Environment(\.scenePhase) private var phase
+
+  var body: some View {
+    Group {
+      if let token = shelf.token {
+        ExplorationConversation(context: context, phase: phase)
+          .id(token)
+      } else {
+        DetailScroll {
+          Text("登录后提问").font(.headline)
+            .accessibilityIdentifier("exploration-login")
+          if !context.location.isEmpty { Text(context.location).foregroundStyle(mist) }
+          ReaderAccountPanel()
+        }
+      }
+    }
+    .navigationTitle("探索" + context.title)
+    .navigationBarTitleDisplayMode(.inline)
+  }
+}
+
+private struct ExplorationConversation: View {
+  let context: ExplorationContext
+  let phase: ScenePhase
+  @Environment(Shelf.self) private var shelf
+  @State private var history: ExplorationHistory?
+  @State private var selected: String?
+  @State private var sessions: [ExplorationSessions.Item] = []
+  @State private var showSessions = false
+  @State private var listIssue: String?
+  @State private var createId: String?
+  @State private var attempt: ExplorationQuestion?
+  @State private var draft = ""
+  @State private var issue: String?
+  @State private var busy = false
+  @State private var positionSaved = false
+  @State private var refresh = 0
+
+  private var running: ExplorationTurn? { history?.turns.first { $0.status == .running } }
+
+  var body: some View {
+    DetailScroll {
+      if !context.edition.isEmpty || !context.location.isEmpty {
+        Text([context.edition, context.location].filter { !$0.isEmpty }.joined(separator: " · "))
+          .foregroundStyle(mist)
+      }
+      DisclosureGroup("探索会话", isExpanded: $showSessions) {
+        Button(createId == nil ? "新建探索" : "重试新建") { createSession() }
+          .disabled(busy || attempt != nil)
+          .buttonStyle(.bordered)
+        ForEach(sessions) { item in
+          Button {
+            if item.id != history?.sessionId { select(item.id) }
+          } label: {
+            Label(item.title,
+              systemImage: item.id == history?.sessionId ? "checkmark.circle.fill" : "bubble")
+          }
+          .disabled(busy || attempt != nil)
+          .buttonStyle(.bordered)
+        }
+        if let listIssue {
+          Text(listIssue).font(.footnote)
+          Button("刷新会话") { Task { await listSessions() } }
+        }
+      }
+      .task(id: showSessions) {
+        if showSessions { await listSessions() }
+      }
+      if context.chapter.isEmpty, context.person == nil, let history, !history.chapter.isEmpty {
+        NavigationLink(value: history.scene.isEmpty
+          ? Page.chapter(context.work, history.chapter, nil, history.sessionId)
+          : Page.scene(context.work, history.scene, history.sessionId)) {
+          Label("回到探索位置", systemImage: "arrow.turn.up.right")
+        }
+        .buttonStyle(.bordered)
+      }
+      if history == nil && issue == nil { ProgressView("正在读取探索记录…") }
+      if history?.turns.isEmpty == true { Text("可以问人物动机、剧情因果，也可以查找相关场景。") }
+      ForEach(Array((history?.turns ?? []).reversed())) { turn in
+        VStack(alignment: .leading, spacing: 10) {
+          Text(turn.question).font(.headline)
+          if !turn.answer.isEmpty { Prose(text: turn.answer) }
+          if let status = turn.statusLabel { Text(status).font(.footnote).foregroundStyle(mist) }
+          if (turn.status == .interrupted || turn.status == .failed) && running == nil && attempt == nil {
+            Button("重试问题") {
+              send(ExplorationQuestion(question: turn.question, chapter: turn.chapter, scene: turn.scene))
+            }
+            .buttonStyle(.bordered)
+            .disabled(busy)
+          }
+          ForEach(turn.cards ?? []) { card in
+            VStack(alignment: .leading, spacing: 4) {
+              Text(card.label).font(.caption).foregroundStyle(mist)
+              if let history, let destination = card.destination(in: context.work, session: history.sessionId) {
+                NavigationLink(value: destination) {
+                  Label(card.title, systemImage: "arrow.up.right").font(.headline)
+                }
+                .buttonStyle(.bordered)
+              } else {
+                Text(card.title).font(.headline)
+              }
+              if !card.text.isEmpty { Text(card.text) }
+              if !card.source.isEmpty { Text(card.source).font(.caption).foregroundStyle(mist) }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(12)
+            .background(.thinMaterial, in: .rect(cornerRadius: 12))
+          }
+        }
+        Divider()
+      }
+    }
+    .safeAreaInset(edge: .bottom) { composer }
+    .scrollDismissesKeyboard(.interactively)
+    .task(id: "\(phase)-\(busy)-\(refresh)-\(selected ?? "")") {
+      guard phase == .active, !busy else { return }
+      await restore()
+    }
+  }
+
+  private var composer: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      if let issue {
+        HStack {
+          Text(issue).font(.footnote)
+          if attempt == nil { Button("重新连接") { refresh += 1 } }
+        }
+      }
+      HStack(alignment: .bottom) {
+        TextField(context.person.map { "关于\($0)的问题" } ??
+          (context.scene.isEmpty ? "关于这部作品的问题" : "关于这幕的问题"), text: $draft, axis: .vertical)
+          .textFieldStyle(.roundedBorder)
+          .lineLimit(1...4)
+          .disabled(busy || attempt != nil)
+          .accessibilityIdentifier("exploration-question")
+        if let running {
+          Button("停止") { perform("/interrupt", ["id": running.id]) }
+            .disabled(busy)
+        } else if let attempt {
+          Button(busy ? "发送中…" : "重试发送") { send(attempt) }.disabled(busy)
+          if !busy { Button("继续编辑") { self.attempt = nil } }
+        } else {
+          Button("提问") { ask() }.disabled(busy || history == nil || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        }
+      }
+      .buttonStyle(.borderedProminent)
+    }
+    .padding(12)
+    .frame(maxWidth: .infinity)
+    .background(.regularMaterial)
+  }
+
+  private func ask() {
+    guard let history, !busy, running == nil, attempt == nil else { return }
+    let question = String(draft.trimmingCharacters(in: .whitespacesAndNewlines).prefix(600))
+    guard !question.isEmpty else { return }
+    send(ExplorationQuestion(
+      question: context.person.map { "关于\($0)：\(question)" } ?? question,
+      chapter: context.chapter.isEmpty ? history.chapter : context.chapter,
+      scene: context.chapter.isEmpty ? history.scene : context.scene
+    ))
+  }
+
+  private func restore() async {
+    repeat {
+      do {
+        let savePosition = !positionSaved && !context.chapter.isEmpty
+        let data = try await shelf.call(context.path + (savePosition ? "/position" : ""),
+          savePosition ? context.position : nil,
+          explorationSession: history?.sessionId ?? selected ?? context.session)
+        try Task.checkCancellation()
+        let value = try JSONDecoder().decode(ExplorationHistory.self, from: data)
+        history = value
+        positionSaved = true
+        if let attempt, value.turns.contains(where: { $0.id == attempt.id }) {
+          self.attempt = nil
+          draft = ""
+        }
+        if attempt == nil { issue = nil }
+        guard value.turns.contains(where: { $0.status == .running }) else { return }
+        try await Task.sleep(for: .seconds(1.5))
+      } catch is CancellationError {
+        return
+      } catch {
+        guard !Task.isCancelled else { return }
+        issue = error.localizedDescription
+        do { try await Task.sleep(for: .seconds(5)) } catch { return }
+      }
+    } while !Task.isCancelled
+  }
+
+  private func listSessions() async {
+    do {
+      let data = try await shelf.call(context.path + "/sessions")
+      sessions = try JSONDecoder().decode(ExplorationSessions.self, from: data).sessions
+      listIssue = nil
+    } catch {
+      if !(error is CancellationError) { listIssue = error.localizedDescription }
+    }
+  }
+
+  private func select(_ id: String, history newHistory: ExplorationHistory? = nil) {
+    selected = id
+    history = newHistory
+    positionSaved = newHistory != nil
+    attempt = nil
+    draft = ""
+    issue = nil
+    createId = nil
+  }
+
+  private func createSession() {
+    guard !busy else { return }
+    busy = true
+    listIssue = nil
+    let id = createId ?? UUID().uuidString.lowercased()
+    createId = id
+    let chapter = context.chapter.isEmpty ? history?.chapter ?? "" : context.chapter
+    let scene = context.chapter.isEmpty ? history?.scene ?? "" : context.scene
+    Task {
+      defer { busy = false }
+      do {
+        let data = try await shelf.call(context.path + "/sessions",
+          ["id": id, "chapter": chapter, "scene": scene])
+        let value = try JSONDecoder().decode(ExplorationHistory.self, from: data)
+        select(value.sessionId, history: value)
+        await listSessions()
+      } catch {
+        if !(error is CancellationError) { listIssue = error.localizedDescription }
+      }
+    }
+  }
+
+  private func send(_ question: ExplorationQuestion) {
+    guard !busy else { return }
+    attempt = question
+    perform("", question.body)
+  }
+
+  private func perform(_ suffix: String, _ body: [String: String]) {
+    guard !busy else { return }
+    busy = true
+    issue = nil
+    Task {
+      defer { busy = false }
+      do {
+        let data = try await shelf.call(context.path + suffix, body,
+          explorationSession: history?.sessionId ?? selected ?? context.session)
+        history = try JSONDecoder().decode(ExplorationHistory.self, from: data)
+        if suffix.isEmpty {
+          attempt = nil
+          draft = ""
+        }
+      } catch {
+        if !(error is CancellationError) { issue = error.localizedDescription }
+      }
+    }
+  }
+}

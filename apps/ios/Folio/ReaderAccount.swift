@@ -133,8 +133,13 @@ struct MemberInfo: Decodable {
   private static func restore<T: Decodable>(_ type: T.Type, key: String) -> T? {
     UserDefaults.standard.data(forKey: key).flatMap { try? JSONDecoder().decode(type, from: $0) }
   }
-  func call(_ path: String, _ body: [String: Any]? = nil) async throws -> Data {
-    var req = URLRequest(url: LibraryAPI.accounts.appending(path: "ios-account/" + path))
+  func call(_ path: String, _ body: [String: Any]? = nil, explorationSession: String? = nil) async throws -> Data {
+    let url = LibraryAPI.accounts.appending(path: "ios-account/" + path)
+    var req = URLRequest(url: url)
+    if let explorationSession, var components = URLComponents(url: url, resolvingAgainstBaseURL: false) {
+      components.queryItems = [URLQueryItem(name: "session", value: explorationSession)]
+      if let selected = components.url { req.url = selected }
+    }
     req.timeoutInterval = 20
     req.httpShouldHandleCookies = false
     let usedToken = token
