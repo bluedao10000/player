@@ -86,16 +86,20 @@ final class ReadingTests: XCTestCase {
         app.launchEnvironment["FOLIO_SITE_URL"] = site
         app.launch()
 
-        func exploreWorld() {
+        func openWorld() {
             let world = app.buttons["world-cowboy-bebop-tv"]
             reveal(world, app)
             world.tap()
+        }
+
+        func openHistory() {
             let entry = app.buttons["exploration-entry"]
             reveal(entry, app)
             entry.tap()
         }
 
-        exploreWorld()
+        openWorld()
+        openHistory()
         let guest = app.staticTexts["exploration-login"]
         XCTAssertTrue(guest.waitForExistence(timeout: 12), "Use a fresh simulator for a new reader")
         app.buttons["邮箱验证码登录"].tap()
@@ -113,20 +117,29 @@ final class ReadingTests: XCTestCase {
         otpField.typeText(otp)
         app.buttons["确认"].tap()
 
-        let composer = app.descendants(matching: .any)["exploration-question"].firstMatch
+        let composers = app.descendants(matching: .any).matching(identifier: "exploration-question")
+        let composer = composers.firstMatch
         guard composer.waitForExistence(timeout: 25) else {
             XCTFail("The reader signed in but the exploration composer did not appear")
             return
         }
+        let world = app.navigationBars["星际牛仔"]
+        app.navigationBars["探索星际牛仔"].buttons.firstMatch.tap()
+        XCTAssertTrue(world.waitForExistence(timeout: 12))
+        XCTAssertTrue(composer.waitForExistence(timeout: 12))
+        XCTAssertEqual(composers.count, 1)
         let question = "Where do Asimov and Katerina meet the buyer? Include the scene reference."
         composer.tap()
         composer.typeText(question)
         app.buttons["提问"].tap()
-        let answer = app.descendants(matching: .any)["exploration-answer"].firstMatch
+        let answer = app.descendants(matching: .any)["exploration-latest-answer"].firstMatch
         XCTAssertTrue(answer.waitForExistence(timeout: 180))
+        XCTAssertTrue(world.exists, "Submitting from the reading page retains the work")
+        capture("从原生作品页直接提问", app)
         app.terminate()
         app.launch()
-        exploreWorld()
+        openWorld()
+        openHistory()
         XCTAssertTrue(app.staticTexts[question].waitForExistence(timeout: 20))
         XCTAssertTrue(answer.waitForExistence(timeout: 20))
         capture("恢复原生作品探索回答", app)
@@ -134,8 +147,19 @@ final class ReadingTests: XCTestCase {
         XCTAssertTrue(scene.waitForExistence(timeout: 15))
         reveal(scene, app)
         scene.tap()
-        XCTAssertTrue(app.navigationBars["两人走进酒吧"].waitForExistence(timeout: 15))
+        let scenePage = app.navigationBars["两人走进酒吧"]
+        XCTAssertTrue(scenePage.waitForExistence(timeout: 15))
+        XCTAssertTrue(composer.waitForExistence(timeout: 12))
+        XCTAssertEqual(composers.count, 1)
         capture("原生证据卡跳转", app)
+        let followup = "What are Asimov and Katerina trying to sell in this scene?"
+        composer.tap()
+        composer.typeText(followup)
+        app.buttons["提问"].tap()
+        XCTAssertTrue(app.staticTexts[followup].waitForExistence(timeout: 15))
+        XCTAssertTrue(answer.waitForExistence(timeout: 180))
+        XCTAssertTrue(scenePage.exists, "Submitting a follow-up retains the reading scene")
+        capture("从原生场景页直接追问", app)
     }
 
     @MainActor private func verificationCode(for email: String, mailpit: String) async throws -> String {

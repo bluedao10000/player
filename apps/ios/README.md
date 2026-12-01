@@ -53,7 +53,7 @@ xcodebuild -project AnimeApp.xcodeproj -scheme AnimeApp-Prod -destination 'gener
 
 ### 作品探索登录验收
 
-`testAuthenticatedExplorationJourney` 从《星际牛仔》作品页进入探索，通过本地 Mailpit 读取一次性邮箱验证码，提交问题，再重启应用并通过恢复的场景卡进入正文。用独立测试数据库和未登录的模拟器。将 Gin 的 SMTP 指向测试 Mailpit，H5 连接同一 Gin 实例。设置 `FOLIO_APPLE_TEAM_ID` 和模拟器 UUID `FOLIO_SIMULATOR_ID`，以下命令在 `apps/ios` 运行。这里的 H5 和 Mailpit 端口可按本机设置替换。
+`testAuthenticatedExplorationJourney` 从《星际牛仔》作品页进入探索，通过本地 Mailpit 读取一次性邮箱验证码，从作品页直接提交问题，再重启应用并通过恢复的场景卡进入正文，从场景页直接追问。用独立测试数据库和未登录的模拟器。将 Gin 的 SMTP 指向测试 Mailpit，H5 连接同一 Gin 实例。设置 `FOLIO_APPLE_TEAM_ID` 和模拟器 UUID `FOLIO_SIMULATOR_ID`，以下命令在 `apps/ios` 运行。这里的 H5 和 Mailpit 端口可按本机设置替换。
 
 ~~~sh
 folio_test_build=$(mktemp -d)
