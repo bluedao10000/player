@@ -10,7 +10,7 @@ import { createModels } from '@earendil-works/pi-ai/models'
 import { createRegistry, Harness } from '@earendil-works/pi-durable'
 import { openNodeSqliteStorage } from '@earendil-works/pi-durable/storage/sqlite/node'
 import { mediaExtension, mediaStatus } from './media.ts'
-import { openUsage, pendingUsage, acknowledgeUsage } from './model-api.ts'
+import { openUsage, pendingUsage, acknowledgeUsage, profile } from './model-api.ts'
 import { prepareEpisodeConfiguration } from './episode-configuration-task.ts'
 import { runProductionModel } from './production-model.ts'
 import { streamWorkbenchRun } from './workbench.ts'
@@ -18,6 +18,8 @@ import { research } from './research.ts'
 import { ExecutionCounters, readAgentStatus } from './executions.ts'
 import { readRequestText } from './request-body.ts'
 import { health } from '@anime/shared'
+import { handleExploration, openExploration } from './exploration.ts'
+import { contentProvider } from './content-provider.ts'
 
 const path = process.env.AGENT_DB_PATH ?? join(homedir(), '.local/share/folio/agent.sqlite')
 await mkdir(dirname(path), { recursive: true })
@@ -32,7 +34,33 @@ const appVersion = process.env.APP_VERSION ?? 'dev'
 const startedAt = new Date().toISOString()
 const executionCounters = new ExecutionCounters()
 
+let exploration: ReturnType<typeof openExploration> | undefined
+function explorationHarness() {
+  exploration ??= Promise.resolve().then(() => {
+    const models = createModels()
+    models.setProvider(contentProvider('reader', 'answer', 'exploration'))
+    return openExploration(
+      join(dirname(path), 'exploration.sqlite'),
+      models,
+      profile('content').model,
+      process.env.EXPLORATION_API_URL || 'http://api:4311',
+    )
+  }).catch((error) => {
+    exploration = undefined
+    throw error
+  })
+  return exploration
+}
+
+if (process.env.FOLIO_EXPLORATION_TOKEN) {
+  void explorationHarness().catch(() => console.error('探索运行环境暂不可用'))
+}
+
 const server = createServer(async (req, res) => {
+  if (req.method === 'POST' && (req.url === '/internal/exploration' || req.url === '/internal/exploration/interrupt')) {
+    await handleExploration(req, res, process.env.FOLIO_EXPLORATION_TOKEN, explorationHarness)
+    return
+  }
   if (req.method === 'POST' && req.url === '/internal/growth') {
     try {
       const body = await readRequestText(req, res, 8192)
@@ -204,6 +232,7 @@ function shutdown() {
   server.close(async () => {
     await harness.close(BACKGROUND_CONTEXT)
   })
+  void exploration?.then((running) => running.close(BACKGROUND_CONTEXT), () => {})
 }
 process.once('SIGINT', shutdown)
 process.once('SIGTERM', shutdown)
