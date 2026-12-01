@@ -1,0 +1,153 @@
+-- name: Scope
+WITH world AS (
+ SELECT version_id FROM published_worlds WHERE slug=$1
+), chapters AS (
+ SELECT c.slug,c.position FROM published_chapters c JOIN world w ON w.version_id=c.v
+ UNION ALL
+ SELECT e.slug,e.first_episode FROM published_extensions e JOIN world w ON w.version_id=e.v
+), scenes AS (
+ SELECT s.chapter FROM published_scenes s JOIN world w ON w.version_id=s.v WHERE s.slug=$3
+ UNION ALL
+ SELECT e.slug FROM published_extensions e JOIN world w ON w.version_id=e.v WHERE e.scene_slug=$3
+)
+SELECT w.version_id,c.slug
+FROM world w CROSS JOIN chapters c
+WHERE ($2='' OR c.slug=$2)
+ AND ($3='' OR EXISTS (SELECT FROM scenes s WHERE s.chapter=c.slug))
+ORDER BY c.position,c.slug
+LIMIT 1
+
+-- name: Knowledge
+WITH native AS (
+ SELECT c.* FROM published_chapters c WHERE (c.v,c.slug)=($2,$3)
+), extension AS (
+ SELECT e.* FROM published_extensions e WHERE (e.v,e.slug)=($2,$3)
+), scope AS (
+ SELECT c.slug,c.episode,c.name,c.card->>'href' href,a.research_run,a.reader_copy->c.slug passages
+ FROM native c
+ LEFT JOIN LATERAL (
+  SELECT s.research_run,s.reader_copy FROM visible_reader_scopes s
+  WHERE (s.v,s.world_slug)=(c.v,$1) AND c.episode BETWEEN s.first_episode AND s.last_episode
+  ORDER BY s.id DESC LIMIT 1
+ ) a ON true
+ UNION ALL
+ SELECT e.slug,e.first_episode,e.title,e.chapter->>'href',e.research_run,e.reader_copy->e.slug
+ FROM extension e
+), native_cutoff AS (
+ SELECT s.position scene_position,b.position block_position
+ FROM published_scenes s JOIN chapter_blocks b ON (b.v,b.chapter,b.key)=(s.v,s.chapter,s.block)
+ WHERE (s.v,s.chapter,s.slug)=($2,$3,$4)
+), native_scenes AS (
+ SELECT s.*,e.uri||' · '||e.locator source
+ FROM published_scenes s JOIN world_evidence e ON (e.v,e.key)=(s.v,s.evidence)
+ WHERE (s.v,s.chapter)=($2,$3)
+   AND ($4='' OR s.position<=(SELECT scene_position FROM native_cutoff))
+), extension_cutoff AS (
+ SELECT p.ordinality position
+ FROM extension e CROSS JOIN LATERAL jsonb_array_elements(e.reader_copy->e.slug) WITH ORDINALITY p
+ WHERE e.scene_slug=$4 AND (p.value->'anchors') ? ('passage-'||$4)
+), native_passage_cutoff AS (
+ SELECT min(p.ordinality) position
+ FROM scope s CROSS JOIN LATERAL jsonb_array_elements(s.passages) WITH ORDINALITY p
+ WHERE EXISTS (SELECT FROM native_cutoff) AND (p.value->'anchors') ? ('passage-'||$4)
+), claims AS (
+ SELECT p.item,r.documents,s.episode,row_number() OVER (ORDER BY p.ord) position
+ FROM scope s JOIN research_runs r ON r.id=s.research_run AND r.v=$2 AND r.stage='ready'
+ CROSS JOIN LATERAL jsonb_array_elements(r.claims) WITH ORDINALITY p(item,ord)
+ WHERE (p.item->>'episode')::int=s.episode
+), verified_passages AS (
+ SELECT s.slug,s.name,s.href,p.value,p.ordinality position,c.source
+ FROM scope s CROSS JOIN LATERAL jsonb_array_elements(s.passages) WITH ORDINALITY p
+ JOIN claims cl ON cl.position=p.ordinality
+ CROSS JOIN LATERAL (
+  SELECT string_agg(DISTINCT label,' / ' ORDER BY label) source
+  FROM (
+   SELECT (doc->>'url')||' · '||(doc->>'locator') label
+   FROM jsonb_array_elements(cl.item->'cites') citation
+   JOIN jsonb_array_elements(cl.documents) doc ON doc->>'id'=citation->>'id'
+   WHERE (doc->>'episode')::int=cl.episode AND doc->>'url' <> '' AND doc->>'locator' <> ''
+  ) sources
+ ) c
+ WHERE jsonb_array_length(s.passages)=(SELECT count(*) FROM claims) AND c.source IS NOT NULL
+  AND ($4='' OR p.ordinality<=(SELECT position FROM extension_cutoff LIMIT 1)
+   OR p.ordinality<(SELECT position FROM native_passage_cutoff))
+), native_cast AS (
+ SELECT c.slug,c.name,c.original_name,c.card->>'href' href,a.source
+ FROM published_characters c
+ JOIN LATERAL (
+  SELECT e.uri||' · '||e.locator source
+  FROM chapter_appearances a JOIN world_evidence e ON (e.v,e.key)=(a.v,a.evidence)
+  WHERE ($4='' AND (a.v,a.chapter,a.person)=($2,$3,c.slug))
+  UNION ALL
+  SELECT e.uri||' · '||e.locator
+  FROM scene_appearances a JOIN world_evidence e ON (e.v,e.key)=(a.v,a.evidence)
+  WHERE ($4<>'' AND (a.v,a.chapter,a.scene,a.person)=($2,$3,$4,c.slug))
+ ) a ON true
+ WHERE c.v=$2
+), extension_cast_in_scope AS (
+ SELECT p->>'slug' slug,p->>'name' name,v.source,e.scene_slug,v.position
+ FROM extension e CROSS JOIN LATERAL jsonb_array_elements(e.people) p
+ JOIN verified_passages v ON v.position=(p->>'beat')::int
+ WHERE p->>'slug' IS NOT NULL AND strpos(v.value->>'text',p->>'name')>0
+  AND ($4='' OR v.position=(SELECT position FROM extension_cutoff LIMIT 1))
+), cards AS (
+ SELECT 'evidence/'||(p.value->>'key') id,'evidence' kind,p.name title,p.value->>'text' text,
+  p.href||'#'||coalesce(p.value->'anchors'->>0,'reading-'||(p.value->>'key')) href,p.source,p.position,
+  '' aliases
+ FROM verified_passages p
+ UNION ALL
+ SELECT 'evidence/block/'||b.key,'evidence',c.name,b.text,
+  coalesce((SELECT s.card->>'href' FROM native_scenes s WHERE s.block=b.key ORDER BY s.position LIMIT 1),'/work/'||$1||'/chapter/'||c.slug||'#reading-'||b.key),
+  e.uri||' · '||e.locator||' · '||c.slug||'/'||b.key,
+  b.position+1,''
+ FROM native c JOIN chapter_blocks b ON (b.v,b.chapter)=(c.v,c.slug)
+ JOIN world_evidence e ON (e.v,e.key)=(c.v,'editorial')
+ WHERE ($4='' AND NOT EXISTS (SELECT FROM verified_passages))
+  OR b.position=(SELECT block_position FROM native_cutoff)
+  OR (b.position<(SELECT block_position FROM native_cutoff) AND NOT EXISTS (SELECT FROM verified_passages))
+ UNION ALL
+ SELECT 'scene/'||s.slug,'scene',s.name,s.place||' · '||s.text,s.card->>'href',s.source,
+  coalesce((SELECT min(p.position) FROM verified_passages p WHERE (p.value->'anchors') ? ('passage-'||s.slug)),b.position+1),s.place
+ FROM native_scenes s JOIN chapter_blocks b ON (b.v,b.chapter,b.key)=(s.v,s.chapter,s.block)
+ UNION ALL
+ SELECT 'scene/'||e.scene_slug,'scene',e.scene_name,e.place||' · '||(p.value->>'text'),
+  e.scene->>'href',p.source,p.position,e.place
+ FROM extension e JOIN verified_passages p ON (p.value->'anchors') ? ('passage-'||e.scene_slug)
+ UNION ALL
+ SELECT 'character/'||c.slug,'character',c.name,
+  CASE WHEN $4='' THEN '在本章出场' ELSE '在本场景出场' END,c.href,c.source,0,
+  coalesce(c.original_name,'')||' '||c.slug
+ FROM native_cast c
+ UNION ALL
+ SELECT 'character/'||c.slug,'character',c.name,
+  CASE WHEN $4='' THEN '在本章出场' ELSE '在当前场景对应的段落出场' END,
+  '/work/'||$1||'/character/'||c.slug,c.source,0,c.slug
+ FROM extension_cast_in_scope c
+ WHERE EXISTS(SELECT FROM published_characters b WHERE (b.v,b.slug)=($2,c.slug))
+    OR EXISTS(SELECT FROM extension_people b WHERE (b.v,b.slug)=($2,c.slug))
+ UNION ALL
+ SELECT 'relation/'||s.slug||'/'||a.person||'/'||b.person,'relation',x.name||'与'||y.name,
+  '同场出现 · '||s.name,s.card->>'href',e.uri||' · '||e.locator,s.position+1,a.person||' '||b.person
+ FROM native_scenes s JOIN scene_appearances a ON (a.v,a.scene)=(s.v,s.slug)
+ JOIN scene_appearances b ON (b.v,b.scene,b.evidence)=(a.v,a.scene,a.evidence) AND a.person<b.person
+ JOIN published_characters x ON (x.v,x.slug)=(a.v,a.person)
+ JOIN published_characters y ON (y.v,y.slug)=(b.v,b.person)
+ JOIN world_evidence e ON (e.v,e.key)=(a.v,a.evidence)
+ UNION ALL
+ SELECT 'relation/'||e.scene_slug||'/'||a.slug||'/'||b.slug,'relation',a.name||'与'||b.name,
+  '在场景对应的段落共同出现 · '||e.scene_name,e.scene->>'href',a.source,a.position,a.slug||' '||b.slug
+ FROM extension e JOIN extension_cast_in_scope a ON a.scene_slug=e.scene_slug
+ JOIN extension_cast_in_scope b ON (b.scene_slug,b.position)=(a.scene_slug,a.position) AND a.slug<b.slug
+ JOIN verified_passages p ON p.position=a.position AND (p.value->'anchors') ? ('passage-'||e.scene_slug)
+)
+SELECT $1||'/'||$2::text||'/'||$3||'/'||id,kind,title,text,href,source,aliases
+FROM cards
+WHERE nullif(text,'') IS NOT NULL AND nullif(href,'') IS NOT NULL AND nullif(source,'') IS NOT NULL
+ AND CASE $5
+  WHEN 'resolve_entity' THEN kind IN ('character','scene')
+  WHEN 'get_relations' THEN kind='relation'
+  WHEN 'search_evidence' THEN kind='evidence'
+  WHEN 'get_timeline' THEN kind IN ('scene','evidence')
+  ELSE true
+ END
+ORDER BY position,kind,id

@@ -1,0 +1,140 @@
+package exploration
+
+import (
+	"context"
+	"errors"
+	"slices"
+	"strings"
+
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
+
+	queries "anime-agent/api/internal/repository/queries/exploration"
+)
+
+var ErrUnknownTool = errors.New("unknown exploration tool")
+
+type Card struct {
+	ID     string `json:"id"`
+	Kind   string `json:"kind"`
+	Title  string `json:"title"`
+	Text   string `json:"text"`
+	Href   string `json:"href"`
+	Source string `json:"source"`
+}
+
+const cardLimit = 12
+
+// ResolveScope verifies that the chapter and scene belong to the published work.
+// An omitted chapter uses the scene's chapter, or the first published chapter.
+func ResolveScope(ctx context.Context, db *pgxpool.Pool, work, chapter, scene string) (string, error) {
+	_, canonicalChapter, err := ResolveVersion(ctx, db, work, chapter, scene)
+	return canonicalChapter, err
+}
+
+// ResolveVersion identifies the published release for a reader's position.
+func ResolveVersion(ctx context.Context, db *pgxpool.Pool, work, chapter, scene string) (version int64, canonicalChapter string, err error) {
+	err = db.QueryRow(ctx, queries.Scope, work, chapter, scene).Scan(&version, &canonicalChapter)
+	return
+}
+
+// Lookup returns cards from one published chapter. The scene, when supplied,
+// limits the visible facts within that chapter. A model query only ranks or
+// filters the cards that passed those scope checks.
+func Lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, query string) ([]Card, error) {
+	return lookup(ctx, db, work, chapter, scene, tool, query, 0)
+}
+
+// LookupVersion binds a tool call to the release recorded at turn submission.
+func LookupVersion(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, query string, version int64) ([]Card, error) {
+	if version <= 0 {
+		return nil, pgx.ErrNoRows
+	}
+	return lookup(ctx, db, work, chapter, scene, tool, query, version)
+}
+
+func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, query string, expectedVersion int64) ([]Card, error) {
+	switch tool {
+	case "resolve_entity", "get_context", "get_relations", "get_timeline", "search_evidence":
+	default:
+		return nil, ErrUnknownTool
+	}
+	tx, err := db.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly})
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback(ctx)
+
+	var version int64
+	if err := tx.QueryRow(ctx, queries.Scope, work, chapter, scene).Scan(&version, &chapter); err != nil {
+		return nil, err
+	}
+	if expectedVersion != 0 && version != expectedVersion {
+		return nil, pgx.ErrNoRows
+	}
+	rows, err := tx.Query(ctx, queries.Knowledge, work, version, chapter, scene, tool)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var candidates []candidate
+	for rows.Next() {
+		var c candidate
+		if err := rows.Scan(&c.ID, &c.Kind, &c.Title, &c.Text, &c.Href, &c.Source, &c.aliases); err != nil {
+			return nil, err
+		}
+		candidates = append(candidates, c)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	if err := tx.Commit(ctx); err != nil {
+		return nil, err
+	}
+	return selectCards(candidates, tool, query), nil
+}
+
+type candidate struct {
+	Card
+	aliases string
+	score   int
+}
+
+func selectCards(candidates []candidate, tool, query string) []Card {
+	terms := strings.FieldsFunc(strings.ToLower(query), func(r rune) bool {
+		return strings.ContainsRune(" \t\n\r,，、;；|", r)
+	})
+	if tool != "get_timeline" {
+		for i := range candidates {
+			c := &candidates[i]
+			name := strings.ToLower(c.Title + " " + c.aliases)
+			body := strings.ToLower(c.Text)
+			for _, term := range terms {
+				if strings.Contains(name, term) {
+					c.score += 3
+				} else if tool != "resolve_entity" && strings.Contains(body, term) {
+					c.score++
+				}
+			}
+		}
+		slices.SortStableFunc(candidates, func(a, b candidate) int { return b.score - a.score })
+	}
+
+	cards := make([]Card, 0, min(len(candidates), cardLimit))
+	seen := make(map[string]bool)
+	for _, c := range candidates {
+		if len(terms) > 0 && c.score == 0 && (tool == "resolve_entity" || tool == "search_evidence" || tool == "get_relations") {
+			continue
+		}
+		if seen[c.ID] {
+			continue
+		}
+		seen[c.ID] = true
+		cards = append(cards, c.Card)
+		if len(cards) == cardLimit {
+			break
+		}
+	}
+	return cards
+}
