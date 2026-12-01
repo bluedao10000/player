@@ -11,6 +11,7 @@ import (
 	"go.uber.org/zap"
 
 	"anime-agent/api/internal/config"
+	"anime-agent/api/internal/handler/reader"
 	"anime-agent/api/internal/observability"
 	"anime-agent/api/internal/repository/database"
 	queries "anime-agent/api/internal/repository/queries/reader"
@@ -49,9 +50,10 @@ func run() error {
 		return err
 	}
 	defer db.Close()
+	cleanup, stop := context.WithCancel(context.Background())
+	defer stop()
+	go reader.ResumeExplorations(cleanup, db)
 	if os.Getenv("FOLIO_ANALYTICS_ENV") != "" {
-		cleanup, stop := context.WithCancel(context.Background())
-		defer stop()
 		go expireReaderEvents(cleanup, db, logger)
 	}
 	cfg := config.LoadAPI()

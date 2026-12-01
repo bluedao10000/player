@@ -21,6 +21,7 @@ import (
 	domain "anime-agent/api/internal/service/exploration"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type previousAnswer struct {
@@ -109,6 +110,44 @@ func (s service) dispatchTurn(ctx context.Context, reader, work, sessionID strin
 		return err
 	}
 	go s.executeExploration(reader, job)
+	return nil
+}
+
+// ResumeExplorations also finalizes accepted questions when the reader has closed the app.
+func ResumeExplorations(ctx context.Context, db *pgxpool.Pool) {
+	if len(os.Getenv("FOLIO_EXPLORATION_TOKEN")) < 32 {
+		return
+	}
+	s := service{db}
+	ticker := time.NewTicker(5 * time.Second)
+	defer ticker.Stop()
+	for {
+		if err := s.recoverExplorations(ctx); err != nil && ctx.Err() == nil {
+			log.Printf("exploration recovery scan: %v", err)
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+		}
+	}
+}
+
+func (s service) recoverExplorations(ctx context.Context) error {
+	rows, err := s.db.Query(ctx, q.Exploration["RecoverableSessions"])
+	if err != nil {
+		return err
+	}
+	type location struct{ Reader, Work, Session string }
+	sessions, err := pgx.CollectRows(rows, pgx.RowToStructByPos[location])
+	if err != nil {
+		return err
+	}
+	for _, v := range sessions {
+		if err := s.dispatchTurn(ctx, v.Reader, v.Work, v.Session); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
