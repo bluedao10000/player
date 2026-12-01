@@ -1,5 +1,5 @@
 import type { ChapterCard, CharacterCard, SceneCard, WorldOverview } from '@anime/shared/knowledge'
-import type { ExplorationPosition } from '@anime/shared/exploration'
+import type { ExplorationPosition, ExplorationTurn } from '@anime/shared/exploration'
 import { naruto, type StoryTopic } from './work-chat-naruto'
 
 export type StoryGuide = {
@@ -124,4 +124,20 @@ export function getStoryGuide(world: WorldOverview): StoryGuide {
     }
   }
   return { opening, groups: groups.map(g => ({ title: g.title, questions: g.topics.map(t => t.question) })), positions }
+}
+
+export function nextStoryQuestion(world: WorldOverview, turns: ExplorationTurn[]) {
+  const last = turns.at(-1)
+  if (last?.status !== 'completed' || !last.cards?.length) return
+  const scene = world.scenes.find(s => last.cards.some(c => c.kind === 'scene' && c.href === s.href))
+  const person = world.characters.find(p => last.cards.some(c => ['character', 'person'].includes(c.kind) && c.href === p.href))
+  const chapter = readableChapters(world).find(c => c.slug === last.chapter && c.href &&
+    last.cards.some(card => card.kind === 'evidence' && card.href.startsWith(c.href + '#')))
+  const candidates = [
+    scene && `「${scene.title}」这一幕发生了什么？`,
+    person && `这段剧情里，${person.name}做了什么？`,
+    chapter && `《${chapter.title}》的这段剧情里，事情是按什么顺序发生的？`,
+  ]
+  const question = candidates.find(q => q && !turns.some(turn => questionKey(turn.question) === questionKey(q)))
+  if (question) return { question, position: { chapter: last.chapter, scene: last.scene } }
 }

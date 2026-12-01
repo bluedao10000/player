@@ -28,11 +28,11 @@ const expected = [
   ['两枚铃铛的考验后来怎么样了？', [4, 5], ['铃铛', '木桩', '便当']],
 ]
 
-let vite, getStoryGuide, publishedStoryTransport, WorkPage
+let vite, getStoryGuide, nextStoryQuestion, publishedStoryTransport, WorkPage
 before(async () => {
   vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
     server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } })
-  ;({ getStoryGuide } = await vite.ssrLoadModule('/src/features/worlds/work-chat-data.ts'))
+  ;({ getStoryGuide, nextStoryQuestion } = await vite.ssrLoadModule('/src/features/worlds/work-chat-data.ts'))
   ;({ WorkPage } = await vite.ssrLoadModule('/src/features/worlds/pages.tsx'))
   ;({ publishedStoryTransport } = await vite.ssrLoadModule('/src/features/worlds/work-chat-transport.ts'))
 })
@@ -334,4 +334,21 @@ test('empty worlds have neither suggestions nor composer; a lone public fact is 
   assert.deepEqual(answer.paragraphs, [isolated.world_setting])
   assert.deepEqual(answer.followUps, [])
   assert.equal(globalThis.fetch.mock.callCount(), 0)
+})
+
+test('a follow-up uses the latest cited scene or character and retains the turn position', () => {
+  const { overview } = bebop
+  const scene = overview.scenes[0], person = overview.characters[0]
+  const turn = { status: 'completed', question: '他们去了哪里？', chapter: scene.chapter_slug, scene: scene.slug,
+    cards: [{ kind: 'scene', href: scene.href }, { kind: 'character', href: person.href }] }
+  const follow = nextStoryQuestion(overview, [turn])
+  assert.ok(follow.question.includes(scene.title))
+  assert.deepEqual(follow.position, { chapter: turn.chapter, scene: turn.scene })
+  const withFollow = [turn, { ...turn, question: follow.question }]
+  assert.ok(nextStoryQuestion(overview, withFollow).question.includes(person.name))
+  const chapter = overview.storylines[0].chapters.find(c => c.slug === turn.chapter)
+  const passageOnly = { ...turn, cards: [{ kind: 'evidence', href: chapter.href + '#reading-first' }] }
+  assert.ok(nextStoryQuestion(overview, [passageOnly]).question.includes(chapter.title))
+  for (const patch of [{ cards: [] }, { status: 'running' }, { cards: [{ kind: 'scene', href: '/another-work' }] }])
+    assert.equal(nextStoryQuestion(overview, [{ ...turn, ...patch }]), undefined)
 })
