@@ -1,0 +1,69 @@
+-- name: Session
+WITH chapters AS (
+ SELECT c.slug,c.card->>'href' href,w.version_id
+ FROM published_worlds w JOIN published_chapters c ON c.v=w.version_id WHERE w.slug=$2
+ UNION ALL
+ SELECT e.slug,e.chapter->>'href',w.version_id
+ FROM published_worlds w JOIN published_extensions e ON e.v=w.version_id WHERE w.slug=$2
+), saved AS (
+ SELECT c.slug chapter,coalesce(s.slug,'') scene,p.recorded_at
+ FROM reader_positions p JOIN chapters c ON c.href=p.href
+ LEFT JOIN LATERAL (
+  SELECT s.slug FROM published_scenes s WHERE (s.v,s.chapter)=(c.version_id,c.slug) AND 'passage-'||s.slug=p.anchor
+  UNION ALL
+  SELECT e.scene_slug FROM published_extensions e WHERE (e.v,e.slug)=(c.version_id,c.slug) AND 'passage-'||e.scene_slug=p.anchor
+ ) s ON true WHERE p.reader_id=$1
+)
+SELECT chapter,scene FROM (
+ SELECT chapter,scene,1 priority,0::bigint recorded_at FROM exploration_sessions WHERE reader_id=$1 AND work=$2
+ UNION ALL SELECT chapter,scene,0,recorded_at FROM saved
+) candidates ORDER BY priority DESC,recorded_at DESC,chapter LIMIT 1
+
+-- name: LockSession
+INSERT INTO exploration_sessions(reader_id,work,chapter,scene) VALUES ($1,$2,$3,$4)
+ON CONFLICT(reader_id,work) DO UPDATE SET work=excluded.work
+
+-- name: Position
+UPDATE exploration_sessions SET chapter=$3,scene=$4 WHERE reader_id=$1 AND work=$2
+
+-- name: Submit
+INSERT INTO exploration_turns(reader_id,work,client_id,question,chapter,scene,version_id)
+VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT DO NOTHING
+
+-- name: Replay
+SELECT question,chapter,scene FROM exploration_turns WHERE reader_id=$1 AND work=$2 AND client_id=$3
+
+-- name: Turns
+SELECT client_id::text,question,status,answer,cards,chapter,scene FROM exploration_turns
+WHERE reader_id=$1 AND work=$2 ORDER BY created_at,run_id
+
+-- name: Claim
+UPDATE exploration_turns SET lease_until=now()+interval '160 seconds',attempts=attempts+1
+WHERE reader_id=$1 AND work=$2 AND status='running' AND (lease_until IS NULL OR lease_until<=now())
+RETURNING run_id::text,question,chapter,scene,version_id,attempts
+
+-- name: History
+SELECT question,answer FROM (SELECT question,answer,created_at FROM exploration_turns
+WHERE reader_id=$1 AND work=$2 AND chapter=$3 AND scene=$4 AND version_id=$5 AND status='completed'
+ORDER BY created_at DESC LIMIT 6) h ORDER BY created_at
+
+-- name: Scope
+SELECT work,chapter,scene,version_id FROM exploration_turns WHERE run_id=$1 AND status='running'
+
+-- name: Record
+INSERT INTO exploration_calls(run_id,tool,query,cards) SELECT run_id,$2,$3,$4::jsonb FROM exploration_turns
+WHERE run_id=$1 AND status='running'
+
+-- name: Evidence
+SELECT cards FROM exploration_calls WHERE run_id=$1 ORDER BY id
+
+-- name: Finish
+UPDATE exploration_turns SET status=$3,answer=$4,cards=$5::jsonb,lease_until=NULL
+WHERE run_id=$1 AND status='running' AND attempts=$2
+
+-- name: Reattach
+UPDATE exploration_turns SET lease_until=now()+interval '2 seconds'
+WHERE run_id=$1 AND status='running' AND attempts=$2
+
+-- name: Interrupt
+UPDATE exploration_turns SET status='interrupted',lease_until=NULL WHERE reader_id=$1 AND work=$2 AND client_id=$3 AND status='running' RETURNING run_id::text
