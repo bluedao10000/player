@@ -1,0 +1,222 @@
+package reader
+
+import (
+	"bytes"
+	"context"
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"net/http"
+	"os"
+	"strings"
+	"time"
+	"unicode/utf8"
+
+	q "anime-agent/api/internal/repository/queries/reader"
+	domain "anime-agent/api/internal/service/exploration"
+	"github.com/gin-gonic/gin"
+	"github.com/jackc/pgx/v5"
+)
+
+type previousAnswer struct {
+	Question string `json:"question"`
+	Answer   string `json:"answer"`
+}
+type exploreJob struct {
+	Run       string           `json:"turnId"`
+	Work      string           `json:"work"`
+	Chapter   string           `json:"chapter"`
+	Scene     string           `json:"scene"`
+	Question  string           `json:"question"`
+	History   []previousAnswer `json:"history"`
+	ToolToken string           `json:"toolToken"`
+	version   int64
+	attempt   int
+}
+
+// Only Gin resolves the scope. The callback credential can read one running turn.
+func toolCredential(run, secret string) string {
+	mac := hmac.New(sha256.New, []byte(secret))
+	mac.Write([]byte("folio-exploration-tool/" + run))
+	return hex.EncodeToString(mac.Sum(nil))
+}
+
+func (s service) explorationTool(c *gin.Context) {
+	var in struct{ TurnID, Tool, Query string }
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 8192)
+	secret := os.Getenv("FOLIO_EXPLORATION_TOKEN")
+	if c.ShouldBindJSON(&in) != nil || !uuid4.MatchString(in.TurnID) || utf8.RuneCountInString(in.Query) > 1200 {
+		c.Status(400)
+		return
+	}
+	if len(secret) < 32 || !hmac.Equal([]byte(c.GetHeader("Authorization")), []byte("Bearer "+toolCredential(in.TurnID, secret))) {
+		c.Status(403)
+		return
+	}
+	ctx := c.Request.Context()
+	var version int64
+	var work, chapter, scene string
+	err := s.db.QueryRow(ctx, q.Exploration["Scope"], in.TurnID).Scan(&work, &chapter, &scene, &version)
+	if err != nil {
+		scopeError(c, err)
+		return
+	}
+	cards, err := domain.LookupVersion(ctx, s.db, work, chapter, scene, in.Tool, in.Query, version)
+	if errors.Is(err, domain.ErrUnknownTool) {
+		c.Status(400)
+		return
+	}
+	if err != nil {
+		scopeError(c, err)
+		return
+	}
+	if cards == nil {
+		cards = []domain.Card{}
+	}
+	raw, err := json.Marshal(cards)
+	if err != nil {
+		unavailable(c)
+		return
+	}
+	tag, err := s.db.Exec(ctx, q.Exploration["Record"], in.TurnID, in.Tool, in.Query, raw)
+	if err != nil {
+		unavailable(c)
+		return
+	}
+	if tag.RowsAffected() == 0 {
+		c.Status(409)
+		return
+	}
+	c.JSON(200, gin.H{"cards": cards})
+}
+
+func (s service) dispatchTurn(ctx context.Context, reader, work string) error {
+	job := exploreJob{Work: work}
+	err := s.db.QueryRow(ctx, q.Exploration["Claim"], reader, work).Scan(&job.Run, &job.Question, &job.Chapter, &job.Scene, &job.version, &job.attempt)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	go s.executeExploration(reader, job)
+	return nil
+}
+
+var explorationClient = &http.Client{CheckRedirect: func(_ *http.Request, _ []*http.Request) error { return http.ErrUseLastResponse }}
+
+func callExploreAgent(ctx context.Context, path string, body any) (*http.Response, error) {
+	secret := os.Getenv("FOLIO_EXPLORATION_TOKEN")
+	if len(secret) < 32 {
+		return nil, errors.New("exploration token is not configured")
+	}
+	raw, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	base := strings.TrimRight(os.Getenv("KNOWLEDGE_RESEARCH_URL"), "/")
+	if base == "" {
+		base = "http://127.0.0.1:4312"
+	}
+	req, err := http.NewRequestWithContext(ctx, "POST", base+"/internal/exploration"+path, bytes.NewReader(raw))
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("Authorization", "Bearer "+secret)
+	req.Header.Set("Content-Type", "application/json")
+	return explorationClient.Do(req)
+}
+func interruptAgent(run string) {
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	resp, err := callExploreAgent(ctx, "/interrupt", gin.H{"turnId": run})
+	if err == nil {
+		resp.Body.Close()
+	}
+}
+
+func (s service) executeExploration(reader string, job exploreJob) {
+	ctx, cancel := context.WithTimeout(context.Background(), 150*time.Second)
+	defer cancel()
+	answer, cards, retry, err := s.runExploration(ctx, reader, job)
+	writeCtx, done := context.WithTimeout(context.Background(), 5*time.Second)
+	defer done()
+	if retry && job.attempt < 4 {
+		_, _ = s.db.Exec(writeCtx, q.Exploration["Reattach"], job.Run, job.attempt)
+		return
+	}
+	status := "completed"
+	if err != nil || retry {
+		status = "failed"
+		answer = ""
+		cards = []domain.Card{}
+	}
+	raw, _ := json.Marshal(cards)
+	_, _ = s.db.Exec(writeCtx, q.Exploration["Finish"], job.Run, job.attempt, status, answer, raw)
+}
+
+func (s service) runExploration(ctx context.Context, reader string, job exploreJob) (string, []domain.Card, bool, error) {
+	rows, err := s.db.Query(ctx, q.Exploration["History"], reader, job.Work, job.Chapter, job.Scene, job.version)
+	if err != nil {
+		return "", nil, true, err
+	}
+	job.History, err = pgx.CollectRows(rows, pgx.RowToStructByPos[previousAnswer])
+	if err != nil {
+		return "", nil, true, err
+	}
+	if job.History == nil {
+		job.History = []previousAnswer{}
+	}
+	job.ToolToken = toolCredential(job.Run, os.Getenv("FOLIO_EXPLORATION_TOKEN"))
+	resp, err := callExploreAgent(ctx, "", job)
+	if err != nil {
+		return "", nil, true, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != 200 {
+		return "", nil, resp.StatusCode == 202 || resp.StatusCode == 502 || resp.StatusCode == 503 || resp.StatusCode == 504, fmt.Errorf("agent HTTP %d", resp.StatusCode)
+	}
+	var out struct {
+		Answer  string
+		CardIDs []string
+	}
+	body, err := io.ReadAll(io.LimitReader(resp.Body, 65537))
+	if err != nil || len(body) > 65536 || json.Unmarshal(body, &out) != nil || strings.TrimSpace(out.Answer) == "" || utf8.RuneCountInString(out.Answer) > 6000 || len(out.CardIDs) > 16 {
+		return "", nil, false, errors.New("invalid exploration answer")
+	}
+	rows, err = s.db.Query(ctx, q.Exploration["Evidence"], job.Run)
+	if err != nil {
+		return "", nil, true, err
+	}
+	defer rows.Close()
+	byID := map[string]domain.Card{}
+	for rows.Next() {
+		var found []domain.Card
+		if err := rows.Scan(&found); err != nil {
+			return "", nil, false, err
+		}
+		for _, card := range found {
+			byID[card.ID] = card
+		}
+	}
+	if err := rows.Err(); err != nil {
+		return "", nil, true, err
+	}
+	cards := []domain.Card{}
+	for _, id := range out.CardIDs {
+		card, ok := byID[id]
+		if !ok {
+			return "", nil, false, errors.New("unknown card")
+		}
+		cards = append(cards, card)
+		delete(byID, id)
+	}
+	if len(cards) == 0 {
+		out.Answer = "当前阅读范围的资料不足以回答这个问题。可以打开相关场景，再围绕其中的人物或事件提问。"
+	}
+	return out.Answer, cards, false, nil
+}
