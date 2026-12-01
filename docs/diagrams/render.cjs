@@ -31,6 +31,7 @@ async function build() {
       ['workbench', ['workbench','旧工作台（历史）','diagrams/workbench.mmd']],
       ['backlog', ['backlog','待开发功能','diagrams/backlog.mmd']],
       ['delivery', ['delivery-2026-11','2026-11 交付','diagrams/delivery-2026-11.mmd']],
+      ['product-progress', ['product-progress','产品进度','diagrams/product-progress.mmd']],
     ])
     const single = extraViews.get(process.argv[2])
     const check = process.argv[2] === '--check'
