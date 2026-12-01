@@ -47,6 +47,7 @@ export function WorkInfo({ world, toStory, linkTo }: { world: WorldOverview; toS
 export function StoryClues({ world, cards, openingCharacters, linkTo }: {
   world: WorldOverview; cards?: ExplorationCard[]; openingCharacters: string[]; linkTo: LinkTo
 }) {
+  const passages = cards?.filter(card => card.kind === 'evidence' && linkTo(card.href)) ?? []
   const cast = cards
     ? world.characters.filter(person => cards.some(card => card.href === person.href))
     : world.characters.filter(person => openingCharacters.includes(person.slug))
@@ -55,6 +56,11 @@ export function StoryClues({ world, cards, openingCharacters, linkTo }: {
   const setting = world.reader_intro?.setting || world.world_setting
   const storylines = world.storylines.filter(line => line.intro)
   return <div className="wc-clues">
+    {passages.length > 0 && <section><SectionHeader>回答引用的段落</SectionHeader>
+      <ul className="wc-list">{passages.map(card => <li key={card.id}><a href={linkTo(card.href)}>
+        {card.title}<small>{card.text}</small>
+      </a></li>)}</ul>
+    </section>}
     {!!cast.length && <section><SectionHeader>{cards ? '聊到的角色' : '主要角色'}</SectionHeader><Cast linkTo={linkTo} people={cast}/></section>}
     {!!scenes.length && <details><summary>相关场景</summary><ul className="wc-list">{scenes.map(s => <li key={s.slug}><a href={linkTo(s.href)}>{s.title}</a></li>)}</ul></details>}
     {(premise || setting || storylines.length > 0) && <details><summary>作品资料</summary>

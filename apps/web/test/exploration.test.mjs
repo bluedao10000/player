@@ -20,9 +20,10 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
   const overview = { work, characters: [], storylines: [{ chapters: [chapter] }], scenes: [scene] }
   const story = renderToStaticMarkup(createElement(WorkPage, overview))
   assert.equal((story.match(/<textarea/g) ?? []).length, 1)
-  assert.match(story, /class="wc-first-question"[^>]*>这一集开头发生了什么？/)
+  assert.ok(story.indexOf('<textarea') < story.indexOf('aria-label="快捷提问"'))
+  assert.match(story, /<span>这一集开头发生了什么？<\/span>/)
   assert.match(story, /placeholder="想问哪一段？"/)
-  assert.match(story, /换个话题/)
+  assert.match(story, /新对话/)
   assert.match(story, /电视动画版/)
   assert.doesNotMatch(story, /class="exploration-dock"|class="world-cover/)
   const detail = renderToStaticMarkup(createElement(ScenePage, { work, chapter, scene, scene_cast: [],

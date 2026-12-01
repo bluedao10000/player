@@ -97,19 +97,19 @@ test('SSR uses the same workspace for curated, original, series and film edition
   assert.equal(globalThis.fetch.mock.callCount(), 0)
 })
 
-test('the opening scene offers one question and keeps the other nine in a closed disclosure', async () => {
+test('the opening places three direct questions after the composer and offers another batch', async () => {
   const html = renderToStaticMarkup(createElement(WorkPage, world))
   const opening = html.match(/<div class="wc-welcome">([\s\S]*?)<\/div>/)?.[1]
   assert.ok(opening)
   assert.match(opening, /毕业考试/)
   assert.match(opening, /分身/)
   const primary = expected[6][0]
-  assert.equal((opening.match(/<button/g) || []).length, 1)
-  assert.ok(opening.includes(primary))
-  assert.match(html, /换个话题/)
-  for (const [question] of expected) {
-    if (question !== primary) assert.ok(!html.includes(question))
-  }
+  const shortcuts = html.match(/<nav class="wc-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)?.[1]
+  assert.ok(shortcuts && html.indexOf('<textarea') < html.indexOf(shortcuts))
+  const direct = expected.map(([q]) => q).filter(q => shortcuts.includes(q))
+  assert.equal(direct.length, 3)
+  assert.ok(direct.includes(primary))
+  assert.ok(shortcuts.includes('换一组'))
   assert.deepEqual(getStoryGuide(world).positions.get(primary), { chapter: 'enter-naruto', scene: '' })
   const first = await ask(primary)
   assert.deepEqual(first.context.chapterSlugs, ['enter-naruto'])
@@ -117,6 +117,21 @@ test('the opening scene offers one question and keeps the other nine in a closed
   const next = await ask(first.followUps[0], world, [{ question: primary, answer: first }])
   assert.ok(next.paragraphs.join('').includes('秋千'))
   assert.ok(!next.followUps.includes(primary))
+})
+
+test('the first submission immediately replaces shortcuts with a reply composer and one message', async () => {
+  const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
+  const question = { id: 'first', chapter: 'asteroid-blues', scene: '', question: '两人去了哪里？' }
+  const props = { world: bebop.overview, draft: question.question, linkTo: href => href,
+    signedIn: true, loading: false, busy: true, running: false, error: '' }
+  for (const turns of [[], [{ ...question, status: 'running', cards: [] }]]) {
+    const html = renderToStaticMarkup(createElement(WorkChat, { ...props, turns, pending: question }))
+    assert.equal((html.match(/class="wc-user"/g) ?? []).length, 1)
+    assert.equal((html.match(/<textarea/g) ?? []).length, 1)
+    assert.match(html, /placeholder="继续追问…"/)
+    assert.doesNotMatch(html, /class="wc-shortcuts"|class="wc-welcome"/)
+    assert.match(html, turns.length ? /正在翻阅作品资料/ : /正在发送/)
+  }
 })
 
 test('the opening reference shelf uses the opening topic cast and keeps background available on demand', () => {
