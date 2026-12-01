@@ -35,7 +35,8 @@ SELECT pg_try_advisory_lock(82045120)
 SELECT pg_advisory_unlock(82045120)
 
 -- name: NextCandidate
-SELECT (SELECT spec FROM episode_art_jobs WHERE id=art_job),batch,position,reference_sha,attempt,slot,round,stage,focus,reason,
+SELECT (SELECT a.spec || jsonb_build_object('edition', w.edition)
+ FROM episode_art_jobs a JOIN work_worlds w ON w.slug=a.world_slug WHERE a.id=art_job),batch,position,reference_sha,attempt,slot,round,stage,focus,reason,
  coalesce((SELECT max(s.attempt) FROM media_steps s WHERE s.slot=media_candidates.slot
    AND s.round=media_candidates.round AND s.step=media_candidates.stage AND s.attempt<media_candidates.attempt
    AND s.result->'provider_error'->>'action'='correct_input'),0) AS correction

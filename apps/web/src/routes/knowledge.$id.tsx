@@ -8,7 +8,7 @@ export const Route = createFileRoute('/knowledge/$id')({
   loader: ({ params }) => readWork({ data: params.id }),
   head: ({ loaderData }) => ({
     meta: [
-      { title: siteTitle((loaderData?.canonical_title ?? '作品') + ' · 作品知识库') },
+      { title: siteTitle((loaderData?.canonical_title ?? '作品') + ' · 查作品') },
       { name: 'robots', content: 'noindex' },
     ],
   }),
@@ -19,11 +19,11 @@ function Work() {
   return (
     <Layout>
       <div className="page-intro">
-        <a href="/knowledge">返回作品知识库</a>
+        <a href="/knowledge">← 查作品</a>
         {w.world_href && w.cover_image && (
           <a
             href={w.world_href}
-            aria-label={'进入作品世界 · ' + w.canonical_title}
+            aria-label={'看这部 · ' + w.canonical_title}
           >
             <img
               className="catalog-world-cover"
@@ -36,7 +36,7 @@ function Work() {
         <h1>{w.canonical_title}</h1>
         {w.world_href && (
           <a className="button" href={w.world_href}>
-            进入作品世界
+            看这部
           </a>
         )}
         <p>
@@ -51,7 +51,7 @@ function Work() {
         </p>
       </div>
       <section className="section">
-        <h2>名称与别名</h2>
+        <h2>片名与别名</h2>
         <ul>
           {w.titles.map((t) => (
             <li key={t.lang + '|' + t.title}>
@@ -74,12 +74,12 @@ function Work() {
               {p.repository.startsWith('https://') ? (
                 <a href={p.repository}>{p.source}</a>
               ) : (
-                '潮汐邮局原创清单'
+                p.source
               )}{' '}
               ·{' '}
               {typeof p.license === 'string'
                 ? p.license
-                : (p.license?.name ?? '来源记录')}
+                : (p.license?.name ?? '未注明许可')}
               <br />
               <small style={{ overflowWrap: 'anywhere' }}>{p.version}</small>
             </li>

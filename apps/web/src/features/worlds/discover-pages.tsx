@@ -118,7 +118,7 @@ export function DiscoverHome({
               </h1>
               <p>{lead.intro}</p>
               <a className="button" href={lead.href}>
-                进入作品世界 <Icon name="arrow" size={16} />
+                看这部 <Icon name="arrow" size={16} />
               </a>
             </div>
           </article>
@@ -148,7 +148,7 @@ export function DiscoverHome({
       <ContinueReading />
       <section className="folio-section" id="world">
         <SectionHeader href="/works" link={'全部 ' + page.total + ' 部作品'}>
-          探索作品
+          挑部作品
         </SectionHeader>
         {page.covers.length > 0 ? (
           <div className="folio-strip">
@@ -157,7 +157,7 @@ export function DiscoverHome({
             ))}
           </div>
         ) : (
-          <a href="/knowledge">浏览作品知识库</a>
+          <a href="/knowledge">查作品</a>
         )}
       </section>
       {page.portraits.length > 0 && (
@@ -175,7 +175,7 @@ export function DiscoverHome({
       {page.stories.length > 0 && (
         <section className="folio-section">
           <SectionHeader href="/stories" link="全部章节">
-            章节选读
+            挑一篇读
           </SectionHeader>
           <div className="folio-chapters">
             {page.stories.map((c) => (
@@ -204,7 +204,7 @@ export function DiscoverHome({
       )}
       <a className="folio-knowledge" href="/knowledge">
         <Icon name="map" />
-        作品知识库
+        查作品
         <Icon name="arrow" size={16} />
       </a>
     </Layout>
@@ -275,14 +275,14 @@ export function DirectoryPage({
       </header>
       <div className="folio-results">
         <span>
-          {count} {isWorks ? '部作品' : isCast ? '位角色' : '篇可读章节'}
+          {count} {isWorks ? '部作品' : isCast ? '位角色' : '篇章节'}
         </span>
         {(search.q || search.work) && <a href={'/' + kind}>清除筛选</a>}
-        {isWorks && <a href="/knowledge">作品知识库 ↗</a>}
+        {isWorks && <a href="/knowledge">查作品 →</a>}
       </div>
       {count === 0 ? (
         <p className="folio-empty">
-          没有找到匹配的{isWorks ? '作品' : isCast ? '角色' : '章节'}。
+          {search.q || search.work ? '没找到。可以换个名字搜，或清除筛选。' : `这里还没有${isWorks ? '作品' : isCast ? '角色' : '章节'}。`}
         </p>
       ) : isWorks ? (
         <div className="folio-grid">

@@ -130,6 +130,14 @@ export function compileEpisode(
     throw Error('场景缺少可复用且与人物匹配的肖像')
   if (draft.artCharacter && !people.some(p => p.slug === draft.artCharacter && p.beat === sceneBeat && artBrief.includes(p.name)))
     throw Error('场景人物须在对应段落出现并和肖像匹配')
+  const onStage = people.filter(p => p.beat === sceneBeat)
+  const lead = onStage.find(p => p.slug === draft.artCharacter)
+  const second = lead && onStage.find(p => p.slug !== lead.slug && references[p.slug] && artBrief.includes(p.name))
+  const passages = outline[sceneBeat - 1].evidence
+  const fact = lead
+    ? passages.find(p => p.text.includes(lead.evidence) && (!second || p.text.includes(second.evidence)))
+    : passages[0]
+  if (!fact) throw Error('同一画面的两个人物需要同一处可核对的出场原文')
   const spec = {
     ...located.source,
     beats,
@@ -144,6 +152,14 @@ export function compileEpisode(
     setting,
     art: {
       brief: artBrief,
+      placement: 'scene',
+      anchor: {
+        chapter: slug, scene: sceneSlug, place,
+        source: fact.id + '#' + fact.sentence, quote: fact.text,
+        cast: onStage.map(p => p.name),
+      },
+      ...(lead ? { referenceName: lead.name } : {}),
+      ...(second ? { companion: { ...references[second.slug], character: second.slug, name: second.name } } : {}),
       referenceURL: reference.referenceURL,
       sourceSHA: reference.sourceSHA,
       ...(draft.artCharacter ? { character: draft.artCharacter } : {}),

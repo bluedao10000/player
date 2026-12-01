@@ -55,11 +55,11 @@ function CharacterHero({ name, role }: { name: string; role: string }) {
           {role}
         </p>
         <blockquote>
-          「替每一封迷路的信，
+          “替每一封迷路的信，
           <br />
-          找到靠岸的灯。」
+          找到靠岸的灯。”
         </blockquote>
-        <Button href={opening}>与阿澪进入剧情</Button>
+        <Button href={opening}>进入剧情</Button>
       </div>
     </header>
   )
@@ -102,7 +102,7 @@ export function Character({
             </div>
           </section>
           <section aria-label="相关场景">
-            <SectionHeader>夜班途中的两幕</SectionHeader>
+            <SectionHeader>阿澪的夜班路上</SectionHeader>
             <div className="mio-scenes">
               <ScenePreview
                 story={ferry}
@@ -124,7 +124,7 @@ export function Character({
                       <h3>{p.name}</h3>
                       <p>{connections[p.id]}</p>
                       <a href={'/story/' + p.story}>
-                        读她与{p.name}的故事 <Icon name="arrow" size={15} />
+                        看阿澪和{p.name}的故事 <Icon name="arrow" size={15} />
                       </a>
                     </div>
                   </article>

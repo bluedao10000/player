@@ -18,7 +18,7 @@ function context(description: string, chapterSlugs: string[] = [], characterSlug
   return { description, chapterSlugs, characterSlugs, sceneSlugs }
 }
 function unavailable(text: string): Reply {
-  return { title: '还没有对应的内容', paragraphs: [text], context: context('没有可引用的章节。') }
+  return { title: '这段还没找到', paragraphs: [text], context: context('没找到对应的章节。') }
 }
 function sameEdition(expected: WorldCard, actual: WorldCard) {
   return actual?.slug === expected.slug && actual.work_id === expected.work_id && actual.revision === expected.revision &&
@@ -109,7 +109,7 @@ export const publishedStoryTransport: StoryChatTransport = {
       }
     }
     signal.throwIfAborted()
-    reply ??= unavailable(selected ? '这段还没收录进来，换个地方聊聊？' : '已收录的剧情里还没写到这块，换个问题试试？')
+    reply ??= unavailable(selected ? '这段暂时读不到。可以换一段聊。' : '没找到能答上这句的片段。可以说说是哪一集，或提到哪个角色。')
     return { ...reply, followUps: followUp(topics, history, reply, selected) }
   },
 }

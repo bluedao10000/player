@@ -62,7 +62,7 @@ function editionPlan(world: WorldOverview, chapters: ChapterCard[]) {
   const premise = world.reader_intro?.premise?.trim() || work.intro?.trim()
   const setting = world.reader_intro?.setting?.trim() || world.world_setting?.trim()
   const text = first?.intro?.trim() || (first ? premise || `从《${first.title}》开始读。` :
-    (premise || setting || world.characters.length ? `先认识《${work.title}》。` : '章节还在整理中。'))
+    (premise || setting || world.characters.length ? `先认识《${work.title}》。` : '这里还没有可读的章节。'))
   const chapterTopics = questionsFor(chapters, 5, c => c.title,
     name => original ? `带我看看《${name}》这段` : `《${name}》一开场发生了什么？`,
     (c, i) => c.label || `第 ${i + 1} 篇`, (chapter, question) => ({ kind: 'chapter', chapter, question }))
@@ -79,7 +79,7 @@ function editionPlan(world: WorldOverview, chapters: ChapterCard[]) {
     { title: '聊角色', topics: characterTopics }, { title: '看场景', topics: sceneTopics },
   ]
   const info: GuideTopic[] = []
-  if (setting && setting !== text) info.push({ kind: 'info', title: '故事背景', text: setting, question: `这部作品的世界观是怎样的？` })
+  if (setting && setting !== text) info.push({ kind: 'info', title: '故事背景', text: setting, question: `故事发生在一个怎样的世界？` })
   if (premise && premise !== text && premise !== setting) info.push({ kind: 'info', title: '作品简介', text: premise, question: `没看过这部，大概讲了什么？` })
   if (info.length) groups.push({ title: '入坑速览', topics: info })
   return {
@@ -97,7 +97,7 @@ export function storyPlan(world: WorldOverview) {
     (world.completed_scope.first <= ref.episode && ref.episode <= world.completed_scope.last)))
   const groups: Group[] = naruto.groups.map(g => ({ title: g.title, topics: g.topics.filter(available)
     .map(story => ({ kind: 'story' as const, story, question: story.question })) })).filter(g => g.topics.length)
-  if (!groups.length) return { opening: { title: world.work.title, text: world.work.intro?.trim() || '这里还没有收录这段剧情。',
+  if (!groups.length) return { opening: { title: world.work.title, text: world.work.intro?.trim() || '这段剧情暂时没法读。',
     question: null, characterSlugs: [] }, groups }
   const { title, text, topic } = naruto.opening
   const first = groups[0].topics[0]

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import type { WorldOverview } from '@anime/shared/knowledge'
+import { worldScene, type WorldOverview, type ChapterCard, type SceneCard, type SceneDetail } from '@anime/shared/knowledge'
+import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import type { ExplorationPosition, ExplorationQuestion, ExplorationTurn } from '@anime/shared/exploration'
 import { Layout, SectionHeader } from '../post/design'
 import { Icon } from '../post/icons'
@@ -10,11 +11,15 @@ import { AnswerGallery } from './answer-gallery'
 import { nextStoryQuestions } from './answer-materials'
 import { scopeOf, StoryClues, WorkInfo } from './work-chat-panels'
 
-type Sheet = '作品档案' | '本轮资料' | '剧情线索' | '故事背景' | '挑个话题'
+const sheetLabels = { work: '看作品', research: '看出处', clues: '剧情线索', setting: '故事背景', topics: '挑个话题' }
+type Sheet = keyof typeof sheetLabels
 type Props = {
   world: WorldOverview
   turns: ExplorationTurn[]
   navigation: ReactNode
+  chapter?: ChapterCard
+  lockChapter?: boolean
+  scene?: SceneCard
   sessionId?: string
   contextLabel: string
   positionHref?: string
@@ -37,7 +42,7 @@ const toolProgress: Record<string, string> = {
 }
 
 export function WorkChat({
-  world, turns, navigation, sessionId, contextLabel, positionHref, linkTo, loginHref, signedIn,
+  world, turns, navigation, sessionId, chapter, lockChapter, scene, contextLabel, positionHref, linkTo, loginHref, signedIn,
   loading, controls, send, pending, retry,
 }: Props) {
   const { work } = world
@@ -55,7 +60,11 @@ export function WorkChat({
     ...Array.from({ length: Math.max(0, ...guide.groups.map(group => group.questions.length)) }, (_, i) =>
       guide.groups.map(group => group.questions[i]).filter(Boolean)).flat(),
   ]))
-  const suggestions = Array.from({ length: Math.min(3, shortcuts.length) }, (_, i) => shortcuts[(offset + i) % shortcuts.length])
+  const scopedQuestions = scene ? [
+    '这一幕里发生了什么？', '谁出现在这一幕？', '这一幕里的人为什么来到这里？',
+  ] : lockChapter ? ['这一章开场发生了什么？', '这段剧情有哪些关键人物？', '按先后顺序梳理这一章。'] : undefined
+  const topicGroups = scopedQuestions ? [{ title: scene?.title ?? chapter?.title ?? '当前章节', questions: scopedQuestions }] : topics
+  const suggestions = scopedQuestions ?? Array.from({ length: Math.min(3, shortcuts.length) }, (_, i) => shortcuts[(offset + i) % shortcuts.length])
   const optimistic = pending && !turns.some(turn => turn.id === pending.id) ? pending : undefined
   const hasMessages = Boolean(turns.length || optimistic)
   useEffect(() => { setOffset(0) }, [sessionId])
@@ -81,9 +90,21 @@ export function WorkChat({
   const lastAnswer = turns.at(-1)
   const completedId = lastAnswer?.status === 'completed' ? lastAnswer.id : undefined
   const latestId = optimistic?.id ?? turns.at(-1)?.id
-  const panelTurn = turns.find(turn => turn.id === selectedTurnId) ?? (optimistic ? undefined : lastAnswer)
-  const hasResearch = Boolean(panelTurn?.research?.length || panelTurn?.artifact)
-  const cluesHeading = hasResearch ? '本轮资料' : '剧情线索'
+  const panelTurn = turns.find(turn => turn.id === selectedTurnId)
+  const sourceTrigger = useRef<HTMLButtonElement | null>(null)
+  const [detail, setDetail] = useState<SceneDetail>()
+  const sceneSlug = scene?.slug
+  useEffect(() => {
+    if (!sceneSlug) return
+    let current = true
+    worldScene(work.slug, sceneSlug).then(result => {
+      if (current && result.work.work_id === work.work_id && result.work.revision === work.revision &&
+          result.scene.slug === sceneSlug && result.chapter.slug === chapter?.slug) setDetail(result)
+    }).catch(() => { /* The scene title and its published link remain usable. */ })
+    return () => { current = false }
+  }, [work.slug, work.work_id, work.revision, chapter?.slug, sceneSlug])
+  const scenePage = detail && detail.work.work_id === work.work_id && detail.work.revision === work.revision &&
+    detail.scene.slug === sceneSlug && detail.chapter.slug === chapter?.slug ? detail : undefined
   const followUps = nextStoryQuestions(world, turns)
   const { error, setDraft } = controls
   const locked = controls.mode !== 'ready' || controls.busy
@@ -95,12 +116,21 @@ export function WorkChat({
     if (!dialog.current?.open) dialog.current?.showModal()
   }
 
-  useEffect(() => { setSelectedTurnId(undefined) }, [sessionId, latestId])
+  useEffect(() => {
+    setSelectedTurnId(undefined)
+    dialog.current?.close()
+  }, [sessionId])
 
-  function inspectTurn(turn: ExplorationTurn) {
+  function returnToStory() {
+    setSelectedTurnId(undefined)
+    sourceTrigger.current?.focus({ preventScroll: true })
+  }
+
+  function inspectTurn(turn: ExplorationTurn, trigger: HTMLButtonElement) {
+    sourceTrigger.current = trigger
     setSelectedTurnId(turn.id)
     if (window.matchMedia('(max-width: 940px)').matches) {
-      show('本轮资料')
+      show('research')
     } else {
       researchPane.current?.focus({ preventScroll: true })
       researchPane.current?.scrollTo({ top: 0 })
@@ -109,7 +139,7 @@ export function WorkChat({
 
   useEffect(() => {
     function followSettingLink() {
-      if (location.hash === '#world-setting' && setting) show('故事背景')
+      if (location.hash === '#world-setting' && setting) show('setting')
     }
     followSettingLink()
     window.addEventListener('hashchange', followSettingLink)
@@ -179,40 +209,41 @@ export function WorkChat({
       return
     }
     if (!hasMessages) openingTop.current = form.current?.getBoundingClientRect().top
-    send(question, guide.positions.get(question))
+    const target = scene ? { chapter: scene.chapter_slug, scene: scene.slug }
+      : lockChapter && chapter ? { chapter: chapter.slug, scene: '' } : guide.positions.get(question)
+    send(question, target)
   }
   function toStory() {
     dialog.current?.close()
-    thread.current?.focus()
-    thread.current?.scrollTo({ top: 0 })
+    form.current?.querySelector('textarea')?.focus()
   }
   const info = <WorkInfo world={world} toStory={toStory} linkTo={linkTo} />
-  const clues = <>
-    {selectedTurnId && selectedTurnId !== lastAnswer?.id && <button type="button" className="wc-latest-research"
-      onClick={() => setSelectedTurnId(undefined)}>查看最近一问</button>}
-    {hasResearch && panelTurn && <ResearchPanel key={panelTurn.id} turn={panelTurn} linkTo={linkTo}/>}
-    <StoryClues world={world} cards={panelTurn?.cards}
-      openingCharacters={guide.opening.characterSlugs} linkTo={linkTo}/>
-  </>
-
+  const firstChapter = world.storylines.flatMap(line => line.chapters)[0]
+  const clues = <StoryClues world={world} chapter={chapter ?? firstChapter} scene={scene} scenePage={scenePage}
+    openingCharacters={guide.opening.characterSlugs} linkTo={linkTo}/>
+  const sources = panelTurn && <ResearchPanel key={panelTurn.id} turn={panelTurn} linkTo={linkTo}/>
+  const overviewHref = chapter ? work.href + '?' + new URLSearchParams({
+    chapter: chapter.slug, ...(scene && { scene: scene.slug }),
+  }) + '#current-scene' : work.href
   return <div className="work-chat-shell" ref={shell}><Layout active="works"><div className="wc-layout">
-    <div className="wc-left">{navigation}<aside className="wc-side" aria-label="作品档案">{info}</aside></div>
+    <div className="wc-left"><aside className="wc-side" aria-label="作品导航">{info}</aside>{navigation}</div>
     <section className={hasMessages ? "wc-center" : "wc-center wc-empty"} aria-label="作品故事">
       <header className="wc-head"><div><h1>{work.title}</h1><small>{work.edition_label}</small></div>
         <span className="wc-scope">{scopeOf(world)}</span>
-        <nav className="wc-actions" aria-label="查看作品档案">
-          <span className="wc-tools">{(['作品档案', cluesHeading] as const).map((name, i) =>
-            <button key={name} type="button" aria-haspopup="dialog" onClick={() => show(name)}><Icon name={i ? 'compass' : 'book'} size={14}/>{name}</button>)}</span>
-          {positionHref && <a href={positionHref}>{contextLabel || '回到刚才看的'}</a>}
+        <nav className="wc-actions" aria-label="作品与线索">
+          <a className="wc-overview-link" href={overviewHref}><Icon name="left" size={13}/>作品概览</a>
+          <span className="wc-tools">{(['work', 'clues'] as const).map((name, i) =>
+            <button key={name} type="button" aria-haspopup="dialog" onClick={() => show(name)}><Icon name={i ? 'compass' : 'book'} size={14}/>{sheetLabels[name]}</button>)}</span>
+          {positionHref && <a href={positionHref}>{contextLabel || '接着读'}</a>}
         </nav>
       </header>
       {hasMessages && <div className="wc-thread" ref={thread} tabIndex={0} aria-label="故事对话记录" role="region">
-        <div role="log" aria-label="探索记录">
+        <div role="log" aria-label="对话记录">
           {turns.map(turn => <article className="wc-turn" key={turn.id}>
             <p className="wc-user" aria-label="你的问题">{turn.question}</p>
-            {(Boolean(turn.research?.length) || turn.artifact) && <button className="wc-open-research" type="button"
-              aria-label={'查看本轮资料：' + turn.question} onClick={() => inspectTurn(turn)}>
-              <Icon name="compass" size={15}/>{turn.research?.length ? '联网查阅 · ' + turn.research.length : '查看卡片依据'}
+            {(Boolean(turn.research?.length || turn.cards?.length) || turn.artifact) && <button className="wc-open-research" type="button"
+              aria-label={'看这次的出处：' + turn.question} onClick={event => inspectTurn(turn, event.currentTarget)}>
+              <Icon name="compass" size={15}/>{turn.cards?.length ? '看出处 · ' + turn.cards.length : '查看查阅记录'}
               <Icon name="right" size={12}/>
             </button>}
             {turn.answer && <div className="wc-answer">
@@ -242,30 +273,37 @@ export function WorkChat({
       </div>}
       <div className="wc-entry">
         {!hasMessages && <div className="wc-welcome">
-          <h2>{guide.opening.title}</h2>
-          <p>{workOnly ? '可以直接问这部作品。先查作品知识库，资料不足时会联网查找。' : guide.opening.text}</p>
+          {scene?.image && <ResponsiveArtwork className="wc-scene-thumb" reference={scene.image} widths={[240,480]}
+            sizes="112px" width={112} height={70} alt={scene.image_caption || scene.title}/>}
+          {scene && <small>{[chapter?.label, scene.place].filter(Boolean).join(' · ')}</small>}
+          <h2>{scene?.title || chapter?.title || guide.opening.title}</h2>
+          <p>{scene ? '可以从这一幕的人物或行动聊起。' : workOnly ? '想聊角色，还是想知道故事的来头？这里找不到的线索，会再上网查。' : chapter?.intro || guide.opening.text}</p>
         </div>}
         {(primary || turns.length > 0 || hasChapters || workOnly) && <ChatComposer ref={form} controls={controls} send={ask}
           label={`关于《${work.title}》的问题`} placeholder={hasMessages ? '接着聊点什么…' : workOnly ? '关于这部作品，你想知道什么？' : '想聊哪段剧情，或者哪个角色？'}>
-          {hasMessages && !!topics.length && <button type="button" className="wc-browse" aria-haspopup="dialog" onClick={() => show('挑个话题')}><Icon name="book" size={15}/>挑个话题</button>}
-          <small>{signedIn ? '可查作品资料，也可以做成卡片' : loading ? '' : '登录后就能开聊，记录也会帮你存着'}</small>
+          {hasMessages && !!topicGroups.length && <button type="button" className="wc-browse" aria-haspopup="dialog" onClick={() => show('topics')}><Icon name="book" size={15}/>挑个话题</button>}
+          <small>{signedIn ? '想看时间线？可以直接问。' : loading ? '' : '登录开聊，下次还能接着聊。'}</small>
         </ChatComposer>}
-        {!hasMessages && shortcuts.length > 0 && <nav className="wc-shortcuts" aria-label="快捷提问">
+        {!hasMessages && suggestions.length > 0 && <nav className="wc-shortcuts" aria-label="快捷提问">
           {suggestions.map(q => <button type="button" key={q} disabled={locked} onClick={() => ask(q)}>
             <Icon name={guide.positions.get(q)?.scene ? 'compass' : guide.positions.has(q) ? 'book' : 'spark'} size={16}/><span>{q}</span>
           </button>)}
-          {shortcuts.length > 3 && <button type="button" className="wc-shuffle" onClick={() =>
+          {!scopedQuestions && shortcuts.length > 3 && <button type="button" className="wc-shuffle" onClick={() =>
             setOffset(n => (n + 3) % shortcuts.length)}>换一组 <Icon name="forward" size={13}/></button>}
         </nav>}
       </div>
     </section>
-    <aside className="wc-side wc-right" ref={researchPane} tabIndex={-1} aria-label={cluesHeading}>{clues}</aside>
-    <dialog ref={dialog} className={`wc-sheet${sheet === '挑个话题' ? ' wc-topic-sheet' : ''}`} aria-label={sheet ?? undefined}
-      onClose={() => setSheet(null)} onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>
-      <div className="wc-sheet-inner"><div className="wc-sheet-head"><b>{sheet}</b><button onClick={() => dialog.current?.close()}>关闭</button></div>
-        {sheet === '作品档案' && info}{(sheet === '剧情线索' || sheet === '本轮资料') && clues}
-        {sheet === '故事背景' && <p id="world-setting">{setting}</p>}
-        {sheet === '挑个话题' && topics.map(group => <section key={group.title}><SectionHeader>{group.title}</SectionHeader>
+    <aside className="wc-side wc-right" ref={researchPane} tabIndex={-1} aria-label={panelTurn ? sheetLabels.research : sheetLabels.clues}
+      onKeyDown={event => { if (event.key === 'Escape' && panelTurn) returnToStory() }}>
+      {panelTurn ? <><button type="button" className="wc-back-context" onClick={returnToStory}>
+        <Icon name="left" size={14}/>回到剧情线索</button>{sources}</> : clues}
+    </aside>
+    <dialog ref={dialog} className={`wc-sheet${sheet === 'topics' ? ' wc-topic-sheet' : ''}`} aria-label={sheet ? sheetLabels[sheet] : undefined}
+      onClose={() => { setSheet(null); if (sheet === 'research') returnToStory() }} onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>
+      <div className="wc-sheet-inner"><div className="wc-sheet-head"><b>{sheet && sheetLabels[sheet]}</b><button onClick={() => dialog.current?.close()}>关闭</button></div>
+        {sheet === 'work' && info}{sheet === 'clues' && clues}{sheet === 'research' && sources}
+        {sheet === 'setting' && <p id="world-setting">{setting}</p>}
+        {sheet === 'topics' && topicGroups.map(group => <section key={group.title}><SectionHeader>{group.title}</SectionHeader>
           <div className="wc-questions">{group.questions.map(q => <button type="button" key={q} disabled={locked} onClick={() => { dialog.current?.close(); ask(q) }}>{q}<Icon name="arrow" size={14}/></button>)}</div>
         </section>)}
       </div>

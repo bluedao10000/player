@@ -47,7 +47,7 @@ export function Membership({ readerId }: { readerId: string }) {
         if (next.orders.some((o) => o.status === 'pending') && checks++ < 12)
           timer = setTimeout(load, 5000)
       } catch {
-        if (active) setIssue('会员状态暂时无法读取。')
+        if (active) setIssue('会员信息暂时没载入。')
       }
     }
     void load()
@@ -71,10 +71,10 @@ export function Membership({ readerId }: { readerId: string }) {
         url.origin !== 'https://openapi.alipay.com' ||
         url.pathname !== '/gateway.do'
       )
-        throw new Error('未能打开支付宝收银台。')
+        throw new Error('支付宝支付页没打开，请重试。')
       location.assign(url.href)
     } catch (e) {
-      setIssue(e instanceof Error ? e.message : '暂时无法创建订单。')
+      setIssue(e instanceof Error ? e.message : '下单失败，请重试。')
       setBusy(false)
     }
   }
@@ -95,7 +95,7 @@ export function Membership({ readerId }: { readerId: string }) {
           </p>
           <details>
             <summary>
-              {data.plan === 'free' ? '查看与购买套餐' : '查看会员权益'}
+              {data.plan === 'free' ? '查看套餐' : '查看会员权益'}
             </summary>
             <ul className="reader-plans">
               {data.plans.map((p) => (
@@ -118,15 +118,12 @@ export function Membership({ readerId }: { readerId: string }) {
                         setIssue('')
                       }}
                     >
-                      选择 {names[p.id]}
+                      购买 {names[p.id]}
                     </button>
                   )}
                 </li>
               ))}
             </ul>
-            {data.plan === 'free' && !data.enabled && (
-              <p>支付宝收款暂未开放。</p>
-            )}
             {selected && data.plan === 'free' && (
               <div>
                 <p>
@@ -139,7 +136,7 @@ export function Membership({ readerId }: { readerId: string }) {
                   type="button"
                   onClick={() => void pay()}
                 >
-                  确认并去支付宝支付 {amount(selected.fen)}
+                  去支付宝支付 {amount(selected.fen)}
                 </button>
                 <button
                   className="guest-remove"
@@ -173,7 +170,7 @@ export function Membership({ readerId }: { readerId: string }) {
           )}
         </>
       )}
-      {!data && !issue && <p role="status">正在读取会员权益…</p>}
+      {!data && !issue && <p role="status">正在打开会员权益…</p>}
       {issue && (
         <p role="alert">
           {issue}{' '}
@@ -181,7 +178,7 @@ export function Membership({ readerId }: { readerId: string }) {
             className="guest-remove"
             onClick={() => setRetry((r) => r + 1)}
           >
-            刷新
+            {data ? '刷新会员信息' : '重试'}
           </button>
         </p>
       )}

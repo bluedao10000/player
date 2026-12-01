@@ -22,7 +22,7 @@ const expected = [
   ['木叶村是个什么样的地方？', [1], ['忍者村', '火影', '忍者学校']],
   ['鸣人小时候经历过什么？', [1], ['分身', '水木', '封印之书']],
   ['为什么村里的人不太愿意接近鸣人？', [1], ['九尾', '封印', '村民']],
-  ['第一个真正认可鸣人的人是谁？', [1], ['伊鲁卡', '护额', '毕业']],
+  ['鸣人的第一条护额，是谁给他的？', [1], ['伊鲁卡', '护额', '毕业']],
   ['鸣人是怎么认识木叶丸的？', [2], ['忍者登记', '木叶丸', '三代火影']],
   ['第七班是怎么组成的？', [3], ['鸣人', '佐助', '小樱', '卡卡西']],
   ['两枚铃铛的考验后来怎么样了？', [4, 5], ['铃铛', '木桩', '便当']],
@@ -84,13 +84,13 @@ test('SSR uses the same workspace for curated, original, series and film edition
   const model = { ...world, work: { ...world.work, href: '/work/naruto-tv-2002' },
     storylines: [{ slug: 'opening', title: '开篇', chapters: [{ slug: 'enter-naruto', title: '毕业考试', href: '/work/naruto-tv-2002/chapter/enter-naruto' }] }],
     characters: [{ slug: 'naruto', name: '鸣人', href: '/work/naruto-tv-2002/character/naruto' }], scenes: [] }
-  const html = renderToStaticMarkup(createElement(WorkPage, model))
+  const html = renderToStaticMarkup(createElement(WorkPage, { ...model, search: '?explore=1' }))
   assert.equal(html.match(/<textarea\b/g)?.length, 1)
-  assert.ok(html.includes('忍者学校的毕业考试') && html.includes('第一个真正认可鸣人的人是谁？'))
+  assert.ok(html.includes('忍者学校的毕业考试') && html.includes('鸣人的第一条护额，是谁给他的？'))
   assert.ok(html.includes('href="/work/naruto-tv-2002/chapter/enter-naruto?explore=1"'))
   assert.ok(html.includes('href="/work/naruto-tv-2002/character/naruto?explore=1"'))
   for (const overview of [bebop.overview, tide.overview, { ...model, work: { ...model.work, slug: 'another', format: 'film' } }]) {
-    const guide = getStoryGuide(overview), page = renderToStaticMarkup(createElement(WorkPage, overview))
+    const guide = getStoryGuide(overview), page = renderToStaticMarkup(createElement(WorkPage, { ...overview, search: '?explore=1' }))
     assert.equal(page.match(/<textarea\b/g)?.length, 1)
     assert.ok(page.includes(guide.opening.question) && page.includes('想聊哪段剧情，或者哪个角色？'))
     assert.doesNotMatch(page, /预写故事/)
@@ -113,7 +113,7 @@ test('composer submits plain Enter once, leaving line breaks and IME confirmatio
 })
 
 test('the opening places three direct questions after the composer and offers another batch', async () => {
-  const html = renderToStaticMarkup(createElement(WorkPage, world))
+  const html = renderToStaticMarkup(createElement(WorkPage, { ...world, search: '?explore=1' }))
   const opening = html.match(/<div class="wc-welcome">([\s\S]*?)<\/div>/)?.[1]
   assert.ok(opening)
   assert.match(opening, /毕业考试/)
@@ -149,20 +149,21 @@ test('the first submission immediately replaces shortcuts with a reply composer 
   }
 })
 
-test('the opening reference shelf uses the opening topic cast and keeps background available on demand', () => {
+test('the reference shelf keeps the version and actual opening cast visible, and the synopsis available on demand', () => {
   const characters = ['iruka', 'kakashi', 'naruto'].map(slug => ({ ...world.characters.find(p => p.slug === slug), href: `/work/naruto-tv-2002/character/${slug}` }))
   const model = { ...world, characters, world_setting: '木叶的历代火影',
     storylines: [{ ...world.storylines[0], slug: 'opening', title: '开篇', intro: '第七班的结成经过' }] }
-  const html = renderToStaticMarkup(createElement(WorkPage, model))
+  const html = renderToStaticMarkup(createElement(WorkPage, { ...model, search: '?explore=1' }))
   const sidebar = html.match(/<aside[^>]*aria-label="剧情线索"[^>]*>([\s\S]*?)<\/aside>/)?.[1]
   assert.ok(sidebar)
   const [visible, materials] = sidebar.split('<details')
+  assert.match(visible, /作品资料/)
   assert.match(visible, /href="\/work\/naruto-tv-2002\/character\/iruka\?explore=1"/)
   assert.match(visible, /href="\/work\/naruto-tv-2002\/character\/naruto\?explore=1"/)
   assert.doesNotMatch(visible, /卡卡西|木叶的历代火影|第七班的结成经过/)
   assert.doesNotMatch(materials.split('>')[0], /\bopen\b/)
   assert.ok(materials.includes(model.world_setting))
-  assert.ok(materials.includes(model.storylines[0].intro))
+  assert.doesNotMatch(sidebar, /第七班的结成经过/)
 })
 
 test('the guide presents the ten questions in the requested groups', () => {
@@ -357,14 +358,14 @@ test('incomplete world fixtures have no composer; published empty worlds can ask
   assert.equal(guide.opening.question, null)
   assert.deepEqual(guide.groups, [])
   assert.deepEqual((await ask('随便的问题', empty)).followUps, [])
-  assert.doesNotMatch(renderToStaticMarkup(createElement(WorkPage, empty)), /<textarea\b|更多问题/)
+  assert.doesNotMatch(renderToStaticMarkup(createElement(WorkPage, { ...empty, search: '?explore=1' })), /<textarea\b|更多问题/)
   const published = { ...empty, work: { ...empty.work, work_id: 'c2cd141e-43ac-4130-804d-afcfb7f07d15' } }
-  const markup = renderToStaticMarkup(createElement(WorkPage, published))
+  const markup = renderToStaticMarkup(createElement(WorkPage, { ...published, search: '?explore=1' }))
   assert.equal((markup.match(/<textarea\b/g) ?? []).length, 1)
-  assert.match(markup, /先查作品知识库，资料不足时会联网查找/)
-  assert.doesNotMatch(markup, /aria-label="快捷提问"|可聊 0 章/)
+  assert.match(markup, /这里找不到的线索，会再上网查/)
+  assert.doesNotMatch(markup, /aria-label="快捷提问"|可聊 0 篇/)
   const invalid = { ...published, work: { ...published.work, slug: 'missing/edition' } }
-  assert.doesNotMatch(renderToStaticMarkup(createElement(WorkPage, invalid)), /<textarea\b/)
+  assert.doesNotMatch(renderToStaticMarkup(createElement(WorkPage, { ...invalid, search: '?explore=1' })), /<textarea\b/)
   const isolated = { ...empty, world_setting: '公开的世界设定。' }, single = getStoryGuide(isolated)
   const answer = await ask(single.opening.question, isolated)
   assert.notEqual(single.opening.text, isolated.world_setting)
@@ -446,7 +447,7 @@ test('an answer appears once when its entire text is present in the visible, cit
   const page = renderToStaticMarkup(createElement(WorkChat, { ...props, turns: [base] }))
   assert.equal(page.split(item.text).length - 1, 1)
   assert.match(page, /class="wc-answer"/)
-  assert.match(page, /查看本轮资料/)
+  assert.match(page, /看这次的出处/)
   assert.match(page, /官方编辑部/)
   const reading = turn => renderToStaticMarkup(createElement(AnswerContent, {
     turn, linkTo: props.linkTo, paragraphClass: 'exploration-answer',
@@ -483,12 +484,29 @@ test('source panel shows the selected turn’s actual web attempts; only cited p
   assert.match(body, /官方新闻稿/)
   assert.doesNotMatch(body, /候选资料页|先前查找的词/)
   const panel = html.match(/<aside class="wc-side wc-right"[\s\S]+?<\/aside>/)[0]
-  assert.match(panel, /作品 官方公告/); assert.match(panel, /候选资料页/); assert.match(panel, /2 条结果/)
+  assert.match(panel, /作品资料/)
+  assert.doesNotMatch(panel, /作品 官方公告|候选资料页/)
+  const { ResearchPanel } = await vite.ssrLoadModule('/src/features/worlds/answer-research.tsx')
+  const drawer = renderToStaticMarkup(createElement(ResearchPanel, { turn, linkTo: props.linkTo }))
+  assert.match(drawer, /作品 官方公告/); assert.match(drawer, /候选资料页/); assert.match(drawer, /2 条结果/)
   assert.doesNotMatch(panel, /先前查找的词/)
   for (const [status, label] of [['searching','搜索中'], ['failed','搜索失败'], ['interrupted','已停止'], ['completed','未找到结果']]) {
     const attempt = { ...turn.research[0], cards: [], status }
     const openTurn = { ...turn, status: status === 'searching' ? 'running' : 'completed', cards: [], research: [attempt] }
-    const state = renderToStaticMarkup(createElement(WorkChat, { ...props, turns: [openTurn] }))
+    const state = renderToStaticMarkup(createElement(ResearchPanel, { turn: openTurn, linkTo: props.linkTo }))
     assert.ok(state.includes(label))
   }
+})
+
+test('the selected scene offers only questions about this scene and the overview return preserves its position', async () => {
+  const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
+  const world = bebop.overview, chapter = world.storylines[0].chapters[0], scene = world.scenes[0]
+  const html = renderToStaticMarkup(createElement(WorkChat, { world, chapter, scene, turns: [], signedIn: true,
+    linkTo: href => href, loading: false, controls: { draft: '', mode: 'ready' } }))
+  const welcome = html.match(/class="wc-welcome">([\s\S]*?)<\/div>/)[1]
+  const shortcuts = html.match(/<nav class="wc-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)[1]
+  assert.ok(welcome.includes(scene.title))
+  assert.match(shortcuts, /这一幕里发生了什么/)
+  assert.doesNotMatch(shortcuts, /换一组|第 2 集/)
+  assert.ok(html.includes('chapter=' + chapter.slug + '&amp;scene=' + scene.slug + '#current-scene'))
 })

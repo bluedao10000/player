@@ -132,11 +132,11 @@ export function ReaderLogin({
           <a className="return" href={returnTo}>
             ← {chapter ? '回到章节' : '返回'}
           </a>
-          <h1>{pending ? '带上本机的阅读记录' : '读者登录'}</h1>
+          <h1>{pending ? '带上本机阅读记录' : '读者登录'}</h1>
           {wechat && (
             <p role="alert">
               {{
-                conflict: '该微信已绑定其他读者账户。',
+                conflict: '这个微信已经绑定了另一个读者账户。',
                 cancelled: '已取消微信授权。',
                 expired: '授权已过期，请重新登录。',
               }[wechat] || '微信授权未完成，请重新登录。'}
@@ -145,9 +145,9 @@ export function ReaderLogin({
           {reader === null && !challenge && (
             <WechatButton returnTo={returnTo} />
           )}
-          {reader === undefined && <p role="status">正在读取会话…</p>}
+          {reader === undefined && <p role="status">正在检查登录状态…</p>}
           {reader === 'error' && (
-            <button onClick={() => void refresh()}>重新连接</button>
+            <p role="status">暂时查不到登录状态。 <button onClick={() => void refresh()}>重试</button></p>
           )}
           {reader === null && (
             <form
@@ -171,7 +171,7 @@ export function ReaderLogin({
             >
               {challenge ? (
                 <>
-                  <p>已向 {challenge.email} 发送 6 位验证码，5 分钟内有效。</p>
+                  <p>验证码已发到 {challenge.email}。输入 6 位验证码，5 分钟内有效。</p>
                   <label>
                     验证码
                     <input
@@ -200,7 +200,7 @@ export function ReaderLogin({
                       disabled={busy || wait > 0}
                       onClick={() => void run(send)}
                     >
-                      {wait ? wait + ' 秒后可重发' : '重新发送'}
+                      {wait ? wait + ' 秒后可重新发送' : '重新发送'}
                     </button>
                     <button
                       type="button"
@@ -218,7 +218,7 @@ export function ReaderLogin({
                 </>
               ) : (
                 <>
-                  <p>让书架和阅读进度跟你去下一台设备。</p>
+                  <p>登录后，换台设备也能从上次读到的地方接着看。</p>
                   <label>
                     邮箱
                     <input
@@ -242,8 +242,7 @@ export function ReaderLogin({
             <>
               <p>
                 本机有 {localBookmarks.length} 篇书架章节、{positions.length}{' '}
-                篇阅读进度。合并后可用 {reader.email || '微信'}{' '}
-                在其他设备接着读。
+                篇的阅读进度。合并后，用 {reader.email || '微信'} 登录就能接着读。
               </p>
               <button
                 className="reader-primary"

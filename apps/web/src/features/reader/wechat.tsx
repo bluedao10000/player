@@ -39,7 +39,7 @@ export function WechatButton({
             )
             location.assign(res.url)
           } catch (e) {
-            setError(e instanceof Error ? e.message : '微信连接失败')
+            setError(e instanceof Error ? e.message : '打开微信失败，请重试。')
             setBusy(false)
           }
         }}
@@ -75,7 +75,7 @@ export function LinkEmail({ readerId }: { readerId: string }) {
               setSent(true)
             }
           } catch (e) {
-            setError(e instanceof Error ? e.message : '绑定失败')
+            setError(e instanceof Error ? e.message : '绑定邮箱失败，请重试。')
           } finally {
             setBusy(false)
           }
@@ -116,7 +116,7 @@ export function LinkEmail({ readerId }: { readerId: string }) {
               setCode('')
             }}
           >
-            更换邮箱或重新发码
+            返回填写邮箱
           </button>
         )}
         {error && <p role="alert">{error}</p>}

@@ -155,7 +155,7 @@ test('unsupported citations and empty evidence safely produce an insufficiency r
   for (const fixture of [{ cardIds: ['invented'] }, { cards: [] }, { supported: false, cardIds: [card.id] }]) {
     const { post } = await setup(t, fixture)
     assert.deepEqual(await (await post(input())).json(), {
-      answer: '作品资料还无法回答这个问题，本次联网搜索也没有找到相关来源。',
+      answer: '还没找到能回答这个问题的出处，网上也没查到。',
       cardIds: [], webStatus: 'no_results',
       events: [{ tool, count: 1 }, { tool: 'search_web', count: 1 }],
     })
@@ -229,6 +229,7 @@ test('a skipped model lookup still records a local check before web and distingu
   const response = await (await post(input())).json()
   assert.deepEqual(callbacks.map(c => c.body.tool), ['get_context', 'search_web'])
   assert.equal(response.webStatus, 'unavailable')
+  assert.equal(response.answer, '这个细节还没法确认，网页也暂时查不了。可以晚点再问。')
   assert.deepEqual(response.cardIds, [])
   assert.equal(response.artifact, undefined)
 })
@@ -244,6 +245,7 @@ test('current news requires a dated web citation even when the local model claim
     const { post, callbacks } = await setup(t, { webCards, webReport })
     const result = await (await post(body)).json()
     assert.equal(result.webStatus, status)
+    if (status === 'insufficient') assert.equal(result.answer, '找到了相关网页，但还不能确认你问的这一点。')
     assert.deepEqual(callbacks.map(c => c.body.tool), [tool,'search_web'])
     assert.match(callbacks[1].body.query, /最新/)
   }
@@ -389,5 +391,5 @@ test('a compound world question with only a confirmed action researches the miss
   assert.equal(result.webStatus,'no_results')
   assert.equal(result.artifact.kind,'world')
   assert.deepEqual(result.artifact.items.map(i => i.text),[scene.text])
-  assert.match(result.answer,/尚未说明悬赏机制/)
+  assert.equal(result.answer, scene.text + '\n\n至于你问的「悬赏机制」，还没法确定。网上也没查到相关出处。')
 })

@@ -7,7 +7,7 @@ import { Layout } from '../features/post/design'
 export const Route = createFileRoute('/knowledge/')({
   head: () => ({
     meta: [
-      { title: siteTitle('作品知识库') },
+      { title: siteTitle('查作品') },
       { name: 'robots', content: 'noindex' },
     ],
   }),
@@ -32,7 +32,7 @@ function Knowledge() {
   return (
     <Layout>
       <div className="page-intro">
-        <h1>作品知识库</h1>
+        <h1>查作品</h1>
         <form method="get" action="/knowledge">
           <label>
             作品名称 <input name="q" defaultValue={q} maxLength={128} />
@@ -62,7 +62,7 @@ function Knowledge() {
           ))}
         </ul>
       ) : (
-        <p>没有找到相关作品。</p>
+        <p>没搜到这部作品，试试原名或另一个译名。</p>
       )}
       {page.next_cursor && (
         <a
@@ -84,7 +84,7 @@ function Knowledge() {
         <a href="https://github.com/bangumi-data/bangumi-data">
           bangumi-data（CC BY 4.0）
         </a>
-        ，本库整合来源映射与译名。
+        ，这里把同一部作品的不同译名放在一起。
       </p>
     </Layout>
   )
