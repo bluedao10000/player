@@ -11,6 +11,7 @@ var (
 	WithdrawExploreWorld        = worldSourceQueries["WithdrawExploreWorld"]
 	ExploreTurnReadAnchor       = worldSourceQueries["ExploreTurnReadAnchor"]
 	CreateExploreIsolationWorld = worldSourceQueries["CreateExploreIsolationWorld"]
+	RemoveIsolationChapter      = worldSourceQueries["RemoveIsolationChapter"]
 	WorldRevision               = worldSourceQueries["WorldRevision"]
 	InsertPreface               = worldSourceQueries["InsertPreface"]
 	InsertSecondScene           = worldSourceQueries["InsertSecondScene"]
