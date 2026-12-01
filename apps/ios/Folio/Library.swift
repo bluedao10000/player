@@ -25,6 +25,7 @@ struct World: Decodable {
 }
 struct Person: Decodable {
     let person: Entry
+    let worldTitle, edition: String?
     let intro: String?
     let chapters, scenes: [Entry]
 }
@@ -33,6 +34,7 @@ struct Scene: Decodable {
     let text: String
     let anchor: String?
     let cast: [Entry]
+    let worldTitle, edition: String?
 }
 struct Passage: Decodable, Identifiable {
     let key, text: String
@@ -45,6 +47,7 @@ struct Branch: Decodable {let scene, image: String; let options, replies: [Strin
 struct Chapter: Decodable {
     let play: Branch?
     let worldTitle: String
+    let edition: String?
     let chapter: Entry
     let blocks: [Passage]
     let illustrations: [Illustration]
@@ -92,10 +95,11 @@ enum LibraryAPI {
 }
 
 enum Page: Hashable {
-    case world(String)
-    case person(String, String)
-    case chapter(String, String, String? = nil)
-    case scene(String, String)
+    case exploration(ExplorationContext)
+    case world(String, String? = nil)
+    case person(String, String, String? = nil)
+    case chapter(String, String, String? = nil, String? = nil)
+    case scene(String, String, String? = nil)
 }
 
 struct SavedChapter: Codable, Identifiable {

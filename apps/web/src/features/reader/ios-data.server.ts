@@ -94,6 +94,8 @@ async function read(path: string) {
     const p = await worldCharacter(world, slug)
     return {
       person: person(p.character, 800),
+      worldTitle: p.work.title,
+      edition: p.work.edition_label,
       intro: p.intro,
       chapters: p.appearances.map((item) => chapter(item)),
       scenes: p.scene_previews.map((item) => scene(item)),
@@ -103,6 +105,8 @@ async function read(path: string) {
     const s = await worldScene(world, slug)
     return {
       scene: scene(s.scene, 800),
+      worldTitle: s.work.title,
+      edition: s.work.edition_label,
       text: s.scene.text,
       chapter: chapter(s.chapter, 800),
       anchor: s.return_to.href.split('#')[1],
@@ -116,6 +120,7 @@ async function read(path: string) {
   return {
     play: branch && {scene:branch.scene, options:branch.options, replies:branch.replies, image:displayImage(artUrl(branch), 800)},
     worldTitle: c.work.title,
+    edition: c.work.edition_label,
     chapter: chapter(c.chapter, 800),
     blocks: blocks.map(({ key, text, anchors }) => ({ key, text, anchors })),
     illustrations: (c.accepted_art ?? []).map(({ block, image, name }) => ({

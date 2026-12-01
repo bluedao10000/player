@@ -1,3 +1,4 @@
+import { Exploration } from '../worlds/exploration'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { catalog, feature, storyUrl } from './catalog'
 import {
@@ -57,6 +58,7 @@ export function Reader({ page }: { page: ChapterDetail }) {
           </div>
         </header>
         <div className="column">
+          <Exploration work={work} chapter={chapter} />
           <div className="byline">
             <CharacterChip />
             <ContentMeta story={story} />

@@ -1,3 +1,4 @@
+import { Exploration } from '../worlds/exploration'
 import { imageUrl } from '../../lib/images'
 import { artUrl, feature, stories, storyUrl } from './catalog'
 import {
@@ -77,6 +78,7 @@ export function Character({
         <WorldTrail work={work} />
         <CharacterHero name={character.name} role={character.role} />
         <div className="mio-trail">
+          <Exploration work={work} person={character} chapters={appearances} />
           <section aria-label="出场章节">
             <h2>出场章节</h2>
             {intro && <p id="character-intro" className="mio-intro">{intro}</p>}

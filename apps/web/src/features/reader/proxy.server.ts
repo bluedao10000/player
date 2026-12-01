@@ -1,3 +1,4 @@
+import { explorationRequestAllowed, explorationUpstream } from '@anime/shared/exploration'
 import { copyCounter } from '../analytics/umami.server'
 import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
 import { readBody } from '../../lib/request-body.server'
@@ -16,7 +17,8 @@ export async function authRequest(request: Request, path: string) {
   const callback = !post && path === 'callback/wechat'
   const start = post && ['wechat/start', 'wechat/link'].includes(path)
   if (
-    post
+    !explorationRequestAllowed(path, post) &&
+    (post
       ? ![
           'analytics',
           'code',
@@ -30,7 +32,7 @@ export async function authRequest(request: Request, path: string) {
           'wechat/start',
           'wechat/link',
         ].includes(path)
-      : !callback && !['state', 'methods', 'membership'].includes(path)
+      : !callback && !['state', 'methods', 'membership'].includes(path))
   )
     return reply(404)
   if (
@@ -81,10 +83,7 @@ export async function authRequest(request: Request, path: string) {
   }
   try {
     const upstream = await fetch(
-      new URL(
-        '/api/v1/reader/' + (callback ? 'wechat/finish' : path),
-        serverKnowledgeApiUrl(),
-      ),
+      explorationUpstream(callback ? 'wechat/finish' : path, request.url, serverKnowledgeApiUrl()),
       {
         method: callback ? 'POST' : request.method,
         body,

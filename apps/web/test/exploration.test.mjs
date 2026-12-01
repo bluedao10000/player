@@ -1,0 +1,78 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { createServer } from 'vite'
+
+test('exploration renders one composer dock on the work and scene routes in SSR', async (t) => {
+  const vite = await createServer({
+    root: fileURLToPath(new URL('..', import.meta.url)),
+    configFile: false,
+    server: { middlewareMode: true, ws: false, watch: null },
+    optimizeDeps: { noDiscovery: true },
+  })
+  t.after(() => vite.close())
+  const { WorkPage, ScenePage } = await vite.ssrLoadModule('/src/features/worlds/pages.tsx')
+  const work = { slug: 'example-tv', title: '作品名称', edition_label: '电视动画版', href: '/work/example-tv' }
+  const chapter = { slug: 'first-episode', title: '第一集' }
+  const scene = { slug: 'scene-one', title: '第一幕', place: '广场', text: '场景正文', href: work.href + '/scene/scene-one' }
+  for (const html of [
+    renderToStaticMarkup(createElement(WorkPage, { work, characters: [], storylines: [], scenes: [] })),
+    renderToStaticMarkup(createElement(ScenePage, { work, chapter, scene, scene_cast: [],
+      return_to: { href: work.href + '/chapter/first-episode#scene-one' }, attribution: [] })),
+  ]) {
+    assert.equal((html.match(/class="exploration-dock"/g) ?? []).length, 1)
+    assert.match(html, /探索作品名称/)
+    assert.match(html, /电视动画版/)
+  }
+})
+
+test('exploration proxy is authenticated and only forwards known work actions', async (t) => {
+  const vite = await createServer({
+    root: fileURLToPath(new URL('..', import.meta.url)),
+    configFile: false,
+    server: { middlewareMode: true, ws: false, watch: null },
+    optimizeDeps: { noDiscovery: true },
+  })
+  t.after(() => vite.close())
+  const { authRequest } = await vite.ssrLoadModule('/src/features/reader/proxy.server.ts')
+  const { iosAccountRequest } = await vite.ssrLoadModule('/src/features/reader/ios-account.server.ts')
+  const { explorationContentHref } = await vite.ssrLoadModule('/@fs/' +
+    fileURLToPath(new URL('../../../packages/shared/exploration.ts', import.meta.url)))
+  const path = 'exploration/example-tv'
+  const url = 'https://reader.example/reader-auth/' + path
+  const token = 'a'.repeat(64)
+  const webCookie = { cookie: 'folio_reader=' + token }
+  assert.equal((await authRequest(new Request(url), path)).status, 401)
+  assert.equal((await authRequest(new Request(url), path + '/interrupt')).status, 404)
+  assert.equal((await authRequest(new Request(url, { method: 'POST', headers: webCookie }), path)).status, 403)
+  assert.equal((await iosAccountRequest(new Request(url), path + '/../state')).status, 404)
+  const upstream = t.mock.method(globalThis, 'fetch', async () => Response.json({ turns: [] }))
+  const session = 'aa093941-1556-4806-a108-ddafb7cad558'
+  const scoped = url + '?session=' + session + '&other=discarded'
+  const native = new Request(scoped, { method: 'POST', body: '{}', headers: {
+    'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json', 'X-Reader-ID': 'reader-a',
+  } })
+  await authRequest(new Request(scoped, { headers: webCookie }), path)
+  await iosAccountRequest(native, path + '/position')
+  assert.equal(upstream.mock.callCount(), 2)
+  assert.equal(upstream.mock.calls[0].arguments[0].pathname, '/api/v1/reader/' + path)
+  assert.equal(upstream.mock.calls[0].arguments[0].search, '?session=' + session)
+  assert.equal(upstream.mock.calls[0].arguments[1].headers.Authorization, 'Bearer ' + token)
+  assert.equal(upstream.mock.calls[1].arguments[0].pathname, '/api/v1/reader/' + path + '/position')
+  assert.equal(upstream.mock.calls[1].arguments[0].search, '?session=' + session)
+  assert.equal(upstream.mock.calls[1].arguments[1].headers['X-Reader-ID'], 'reader-a')
+  await authRequest(new Request(url + '?session=invalid', { headers: webCookie }), path + '/sessions')
+  assert.equal(upstream.mock.calls[2].arguments[0].search, '')
+  assert.equal(upstream.mock.calls[2].arguments[0].pathname, '/api/v1/reader/' + path + '/sessions')
+  const scene = '/work/example-tv/scene/scene-one'
+  assert.equal(explorationContentHref(scene), scene + '?explore=1')
+  assert.equal(explorationContentHref('/work/example-tv/chapter/ch-1#reading-one'),
+    '/work/example-tv/chapter/ch-1?explore=1#reading-one')
+  assert.equal(explorationContentHref('/story/last-ferry#reading-one'),
+    '/story/last-ferry?explore=1#reading-one')
+  assert.equal(explorationContentHref('/character/mio'), '/character/mio?explore=1')
+  assert.equal(explorationContentHref('//other.example'), undefined)
+  assert.equal(explorationContentHref('javascript:alert(1)'), undefined)
+})

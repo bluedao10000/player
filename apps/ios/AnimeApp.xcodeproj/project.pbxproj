@@ -11,6 +11,7 @@
 		0AD0723E1ABB0B8A2855AEE1 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3E40B5A83DC085DB73E720 /* Library.swift */; };
 		1B12B91C7248F1046EFBA3C0 /* ReadingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5EAF04D3AB2A4745EB48670 /* ReadingTests.swift */; };
 		1CEEBA87D9B1FD74B9E99684 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D378327B31A8324EE2B462B /* Components.swift */; };
+		2048E756670016ECE095CEE6 /* Exploration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B42A0272A5143BCF214B52 /* Exploration.swift */; };
 		2EEB21A0EDCD59CD7F5148C1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FF5A25401FB25E808D3F3ADC /* Assets.xcassets */; };
 		359D7243E233849A52F62721 /* Membership.swift in Sources */ = {isa = PBXBuildFile; fileRef = E795F24191893772013783B7 /* Membership.swift */; };
 		3A51233CD633E89BF79106FA /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 342F5C7BCFEF7DBD66F033A2 /* libsqlite3.tbd */; };
@@ -47,6 +48,7 @@
 /* Begin PBXFileReference section */
 		011DDBCA07DC710F7FE7BBCE /* StoreTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = StoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		120097FD10F73D7EDDD5300C /* WeChat.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = WeChat.xcconfig; sourceTree = "<group>"; };
+		19B42A0272A5143BCF214B52 /* Exploration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Exploration.swift; sourceTree = "<group>"; };
 		1C6852FBAB62E1C4330D03CA /* AnimeApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AnimeApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2EB35E9BAC275A820B1BE084 /* Folio.storekit */ = {isa = PBXFileReference; path = Folio.storekit; sourceTree = "<group>"; };
 		342F5C7BCFEF7DBD66F033A2 /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
@@ -149,6 +151,7 @@
 			children = (
 				FF5A25401FB25E808D3F3ADC /* Assets.xcassets */,
 				5D378327B31A8324EE2B462B /* Components.swift */,
+				19B42A0272A5143BCF214B52 /* Exploration.swift */,
 				EF4BE4C529054EEF9BFBEC45 /* FolioApp.swift */,
 				EC3E40B5A83DC085DB73E720 /* Library.swift */,
 				E795F24191893772013783B7 /* Membership.swift */,
@@ -343,6 +346,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1CEEBA87D9B1FD74B9E99684 /* Components.swift in Sources */,
+				2048E756670016ECE095CEE6 /* Exploration.swift in Sources */,
 				09DC8B1DFB1FEEED9E62D47A /* FolioApp.swift in Sources */,
 				0AD0723E1ABB0B8A2855AEE1 /* Library.swift in Sources */,
 				359D7243E233849A52F62721 /* Membership.swift in Sources */,
