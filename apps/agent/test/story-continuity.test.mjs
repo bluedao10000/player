@@ -172,3 +172,15 @@ test('treats subjects embedded under a reported action as distinct from the subj
     castNames:['车夫','周勤','许菲'],stage:'verify',phase:noCall})
   assert.deepEqual(result,{issues:[]})
 })
+
+test('preserves distinct events using the same verb in one source', async () => {
+  const question = '物件是如何送回的？'
+  const source = passage(2,'方菱把铜钥匙交给船工。周立把附信交给守门人。')
+  const events = [
+    {part:'如何送回',kind:'action',source:0,quote:'方菱把铜钥匙交给船工',action:'交给',actor:'方菱'},
+    {part:'如何送回',kind:'action',source:0,quote:'周立把附信交给守门人',action:'交给',actor:'周立'},
+  ]
+  const plan = await makeStoryContinuityPlan({question,cards:[source],primaryIds:[source.id],
+    phase:()=>({events:[...events,events[0]]})})
+  assert.deepEqual(plan.events.map(({actor})=>actor),['方菱','周立'])
+})
