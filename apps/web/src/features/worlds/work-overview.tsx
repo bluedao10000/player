@@ -16,7 +16,7 @@ import { guestPositions } from '../post/progress'
 import { useAccount } from '../reader/account'
 import { useBrowserRecord } from '../reader/bookmarks'
 import { readableChapters, scopeOf } from './work-chat-data'
-import { matchesWorkScene, workOpening, type WorkSelection } from './work-selection'
+import { matchesWorkScene, overviewHero, workOpening, type WorkSelection } from './work-selection'
 import './work-overview.css'
 
 function askHref(work: string, chapter?: ChapterCard, scene?: SceneCard) {
@@ -187,10 +187,11 @@ export function WorkOverview({
     ?.filter((p) => chapters.some((c) => c.href === p.href))
     .sort((a, b) => b.recordedAt - a.recordedAt)[0]
   const opening = workOpening(world)
+  const hero = overviewHero(world, opening.scene)
   const chapter = selected.chapter || opening.chapter || chapters[0]
   const scene = selected.scene || (!selected.chapter ? opening.scene : undefined)
   const otherScenes = world.scenes.filter(s => s.chapter_slug === chapter?.slug && s !== scene)
-  const showSceneArt = scene?.image && imageUrl(scene.image) !== imageUrl(work.hero_asset_key)
+  const showSceneArt = scene?.image && imageUrl(scene.image) !== imageUrl(hero)
   const [loaded, setLoaded] = useState(initialScene)
   const detail = matchesWorkScene(work, chapter, selected.scene, loaded) ? loaded
     : matchesWorkScene(work, chapter, selected.scene, initialScene) ? initialScene : undefined
@@ -233,11 +234,11 @@ export function WorkOverview({
   return (
     <Layout active="works">
       <div className="work-overview" id="overview">
-        <header className={'wo-hero' + (work.hero_asset_key ? ' wo-illustrated' : '')}>
-          {work.hero_asset_key && (
+        <header className={'wo-hero' + (hero ? ' wo-illustrated' : '')}>
+          {hero && (
             <ResponsiveArtwork
               className="wo-hero-art"
-              reference={work.hero_asset_key}
+              reference={hero}
               sizes="min(100vw, 1280px)"
               alt=""
               fetchPriority="high"

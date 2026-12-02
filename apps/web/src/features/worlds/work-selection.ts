@@ -1,4 +1,5 @@
 import type { ChapterCard, SceneCard, SceneDetail, WorldCard, WorldOverview } from '@anime/shared/knowledge'
+import { imageUrl } from '../../lib/images'
 import { readableChapters } from './work-chat-data'
 
 export type WorkSelection = { chapter?: ChapterCard; scene?: SceneCard }
@@ -22,4 +23,10 @@ export function workOpening(world: WorldOverview): WorkSelection {
 export function matchesWorkScene(work: WorldCard, chapter: ChapterCard | undefined, scene: SceneCard | undefined, detail?: SceneDetail) {
   return Boolean(chapter && scene && detail?.work.slug === work.slug && detail.work.revision === work.revision &&
     detail.scene.slug === scene.slug && detail.chapter.slug === chapter.slug)
+}
+
+export function overviewHero(world: WorldOverview, opening = workOpening(world).scene) {
+  const reference = world.work.hero_asset_key
+  const image = imageUrl(reference)
+  if (image && !world.scenes.some(scene => scene !== opening && imageUrl(scene.image) === image)) return reference
 }

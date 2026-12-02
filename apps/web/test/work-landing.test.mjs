@@ -94,9 +94,10 @@ test('first visit only features a verified opening, and scene prose requires a s
   const { landing } = await vite.ssrLoadModule('/src/features/seo/landing.server.ts')
   const path = '/work/look-back-film-2024'
   const chapter = { slug: 'full-film', href: path + '/chapter/full-film', intro: '不公开的章节细节', title: '蓦然回首 · 全片导读', label: '第 1 集', episode: 1 }
-  const end = { slug: 'back-at-the-desk', href: path + '/scene/back-at-the-desk', title: '回到画桌', place: '工作室', chapter_slug: chapter.slug }
-  const middle = { ...end, slug: 'middle', href: path + '/scene/middle', title: '中场' }
-  const opener = { ...end, slug: 'opening', href: path + '/scene/opening', title: '故事起点' }
+  const endingImage = '/i/' + 'c'.repeat(64)
+  const end = { image: endingImage, slug: 'back-at-the-desk', href: path + '/scene/back-at-the-desk', title: '回到画桌', place: '工作室', chapter_slug: chapter.slug }
+  const middle = { ...end, slug: 'middle', href: path + '/scene/middle', title: '中场', image: undefined }
+  const opener = { ...end, slug: 'opening', href: path + '/scene/opening', title: '故事起点', image: undefined }
   const work = { slug: 'look-back-film-2024', title: '蓦然回首', href: path, revision: 1, intro: '两个女孩在学年报上画四格漫画。', format: 'film' }
   const world = { work, storylines: [{ chapters: [chapter] }], characters: [], scenes: [end] }
   const detail = { work, chapter, scene: { ...end, text: '结尾场景正文只用于验证实际输出。' }, scene_cast: [], return_to: { href: chapter.href } }
@@ -105,9 +106,11 @@ test('first visit only features a verified opening, and scene prose requires a s
   const staticPage = async (search = '') => (await landing(new URL('https://example.org' + path + search))).text()
   for (const scenes of [[end], [middle], [middle, end]]) {
     world.scenes = scenes
+    work.hero_asset_key = scenes.includes(end) ? endingImage : null
     for (const html of [render(), await staticPage()]) {
       assert.match(html, /两个女孩在学年报上画四格漫画/)
       assert.doesNotMatch(html, /结尾场景正文|不公开的章节细节|开场场景|id="current-scene"/)
+      assert.ok(!html.includes(endingImage))
     }
   }
   assert.equal(fetch.mock.callCount(), 3, 'default SSR never fetched a scene')
