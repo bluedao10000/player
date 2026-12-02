@@ -298,7 +298,7 @@ function subjectReference(text: string) {
   if (singleReference.test(tail) && !/^(?:他|她)的|^(?:he|she)\s+whose\b/iu.test(tail)) return 'single'
 }
 
-function clauses(texts: readonly string[], names: readonly string[]): Clause[] {
+function clauses(texts: readonly string[], names: readonly string[], localAliases?: readonly ShortSubject[][]): Clause[] {
   const rows: Clause[] = []
   let actors: string[] = []
   let lastAnchor = -1
@@ -314,7 +314,11 @@ function clauses(texts: readonly string[], names: readonly string[]): Clause[] {
       distance += delimiter.length
       sentences += (delimiter.match(/[。.!！？?；;\n]/gu) ?? []).length
       previous = match.index + match[0].length
-      const explicit = leadingActors(fragment,names)
+      let explicit = leadingActors(fragment,names)
+      if (!explicit.length && localAliases?.[segment].length) {
+        const subject = localAliases[segment].find(alias=>usesShortSubject(fragment,alias))
+        if (subject) explicit = [subject.name]
+      }
       if (explicit.length) {
         actors = explicit
         lastAnchor = rows.length
@@ -405,17 +409,59 @@ function sourceClauses(cards: readonly Assertion[], names: readonly string[]) {
   })
 }
 
-// A short given name is safe to resolve only when an in-scope factual
-// assertion and its own original passage identify the same sentence subject.
-function shortSubjects(cards: readonly Assertion[], names: readonly string[]) {
-  const originals = new Map(cards.filter(card=>card.kind === 'evidence').map(card=>[card.id,card]))
-  const aliases = new Map<string,string>()
+type ShortSubject = {short: string; name: string; contexts: string[]}
+
+// A name at the beginning of a dated heading, a possessive, or a weather
+// clause is not sufficient. Match the beginning of the predicate the cited
+// assertion or its own cited original actually attaches to the character.
+function actionContext(text: string) {
+  return text.trimStart().replace(/^(?:是为了|是为|为了)/u,'为')
+    .replace(/^(?:(?:一直|已经|正在|刚刚|当时|原本|早已|随后|曾经)\s*)+/u,'').trimStart().toLowerCase()
+}
+
+function usesShortSubject(fragment: string, alias: ShortSubject) {
+  const mention = mentions(fragment,[alias.short])[0]
+  if (!mention || !modifier.test(fragment.slice(0,mention.start))) return false
+  const action = actionContext(fragment.slice(mention.end))
+  if (!action || /^(?:的|[’']s\b)/iu.test(action)) return false
+  return alias.contexts.some(context=>{
+    if (/^[a-z]/iu.test(context)) {
+      const verb = /^[a-z]{3,}\b/iu.exec(context)?.[0]
+      return !!verb && /^[a-z]+\b/iu.exec(action)?.[0] === verb
+    }
+    const prefix = /^[\p{Script=Han}]{2,3}/u.exec(context)?.[0]
+    return !!prefix && action.startsWith(prefix)
+  })
+}
+
+function shortSubjects(cited: readonly Assertion[], names: readonly string[]): ShortSubject[] {
+  const originals = new Map(cited.filter(c=>c.kind==='evidence' && c.assertionType==='fact').map(c=>[c.id,c]))
+  const aliases: ShortSubject[] = []
   for (const name of names) {
     const [short,rest] = name.split(/[·・]/u)
-    if (!rest || !short || names.some(other=>other !== name && (other === short || other.startsWith(short+'·') || other.startsWith(short+'・')))) continue
-    if (cards.some(card=>card.kind === 'assertion' && card.assertionType === 'fact' && card.subject &&
-      card.text.startsWith(short) && !card.text.startsWith(name) &&
-      card.evidenceIds.some(id=>originals.get(id)?.text.startsWith(name)))) aliases.set(short,name)
+    if (!rest || !short || names.some(other=>other!==name &&
+        (other===short || other.startsWith(short+'·') || other.startsWith(short+'・')))) continue
+    const contexts = new Set<string>()
+    for (const card of cited) {
+      if (card.kind!=='assertion' || card.assertionType!=='fact' || !card.subject ||
+          !card.text.startsWith(short) || card.text.startsWith(name)) continue
+      for (const id of card.evidenceIds) {
+        const original = originals.get(id)
+        if (!original?.text.startsWith(name)) continue
+        const shortClause = actionContext((card.text.match(punctuation)?.[0] ?? '').slice(short.length))
+        const fullClause = actionContext((original.text.match(punctuation)?.[0] ?? '').slice(name.length))
+        // The common dependency ID can point to a paragraph with several
+        // subjects. Require some wording in common in their own predicates.
+        const words = shortClause.match(/[a-z]{3,}|[\p{Script=Han}]{2,}/giu) ?? []
+        const linked = words.some(word=>/^[a-z]/iu.test(word) ? fullClause.includes(word) :
+          [...word].some((_,i)=>i+2<word.length && fullClause.includes(word.slice(i,i+3))))
+        if (linked || shortClause.length>=2 && shortClause===fullClause) {
+          contexts.add(shortClause)
+          contexts.add(fullClause)
+        }
+      }
+    }
+    if (contexts.size) aliases.push({name,short,contexts:[...contexts]})
   }
   return aliases
 }
@@ -424,9 +470,11 @@ function actionIdentityIssue(items: readonly Segment[], cards: readonly Assertio
   if (!names.length) return
   const sourceRows = sourceClauses(cards,names)
   const cardIndexes = new Map(cards.map((card,index)=>[card.id,index]))
-  const aliases = shortSubjects(cards,names)
-  const localNames = [...new Set([...names,...aliases.keys()])]
-  for (const clause of clauses(items.map(item=>item.text),localNames)) {
+  const aliases = items.map(item=>shortSubjects(item.cardIds.flatMap(id=>{
+    const index = cardIndexes.get(id)
+    return index === undefined ? [] : [cards[index]]
+  }),names))
+  for (const clause of clauses(items.map(item=>item.text),names,aliases)) {
     // Unmarked continuations participate as well as overt pronouns. Explicitly
     // named claims are checked by the regular whole-answer support reviewer.
     if (clause.explicit) continue
@@ -444,8 +492,7 @@ function actionIdentityIssue(items: readonly Segment[], cards: readonly Assertio
     const proof = candidates[0]
     if (!proof || candidates.some(candidate=>!sameActors(candidate.original.actors,proof.original.actors))) continue
     const expected = proof.original.actors
-    const actors = clause.actors.map(actor=>aliases.get(actor) ?? actor).sort()
-    if (sameActors(actors,expected)) continue
+    if (sameActors(clause.actors,expected)) continue
     // When no subject can be recovered lexically, restrict this guard to a
     // pronoun or a clearly eventive construction. Nominal examples need the
     // semantic review, even when they mention an action as an object.

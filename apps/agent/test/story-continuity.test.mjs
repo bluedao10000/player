@@ -376,3 +376,24 @@ test('an ambiguous scope, an extra question, and general foreshadowing retain th
     assert.ok(broad)
   }
 })
+
+test('a proven short subject stays within its paragraph citations and requires the cited action context',async()=>{
+  const original=passage(1,'雪·晨星追查车队，结果反被守卫抓住。')
+  const assertion={...passage(2,'雪追查车队时不知守卫就在附近。'),kind:'assertion',subject:'singer',evidenceIds:[original.id]}
+  const normal=passage(6,'周宁来到了岸边。雪停后，她拿走了柜台上的信。')
+  const unrelated=passage(8,'周宁守在门口。')
+  const cards=[original,assertion,normal,unrelated]
+  const read=(text,refs)=>checkStoryContinuity({question:'发生了什么？',cards,
+    castNames:['周宁','雪·晨星','守卫'],items:[fact(text,...refs)],stage:'verify',phase:noCall})
+  assert.deepEqual(await read(normal.text,[normal]),{issues:[]})
+  assert.deepEqual(await read(normal.text,[normal,original,assertion]),{issues:[]})
+  assert.deepEqual(await read('周宁读了《雪行》后，她拿走了柜台上的信。',[normal,original,assertion]),{issues:[]})
+  assert.deepEqual(await read('雪追查车队时不知对方已察觉，结果反被守卫抓住。',[original,assertion]),{issues:[]})
+  for (const refs of [[original,unrelated],[original,assertion,unrelated]]) {
+    const wrong=await read('雪追查车队。周宁守在门口，结果反被守卫抓住。',refs)
+    assert.ok(wrong.issues.length)
+  }
+  const switched = '周宁守在门口。雪追查车队，结果反被守卫抓住。'
+  assert.deepEqual(await read(switched,[original,assertion,unrelated]),{issues:[]})
+  assert.ok((await read(switched,[original,unrelated])).issues.length)
+})
