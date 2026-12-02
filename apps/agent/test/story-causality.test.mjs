@@ -143,3 +143,61 @@ test('a malformed quotation can be reviewed against numbered immutable sentences
   assert.deepEqual(stages,['recheck-causality','recheck-causality-proof'])
   assert.deepEqual(verdict,[])
 })
+
+test('a report cannot turn new information followed by a preplanned act into a confirmed motive',async()=>{
+  const plan=passage('earlier','阿琴原已准备关门。')
+  const observed=passage('later','阿琴得知河水上涨，于是她关门。')
+  const claim='河水消息是促使她关门的一个明确因素'
+  const parts=[part(claim,['earlier','later'])]
+  const provided={rows:[accepted(0,proof(claim,'cause',1,observed.text))]}
+  const stages=[]
+  const issue=await checkCausality('verify','她为什么关门？',parts,new Map([plan,observed].map(c=>[c.id,c])),
+    (s)=>{stages.push(s);return provided})
+  assert.deepEqual(stages,['verify-causality'])
+  assert.equal(issue.length,1)
+  assert.ok(issue[0].includes(claim) && issue[0].includes('原已准备关门'))
+})
+
+test('a different prior plan, a changed plan, an independently stated reason and chronology retain their own force',async()=>{
+  async function check(priorText,observed,claim,relation='cause',bridge) {
+    const p=passage('past',priorText),q=passage('now',observed),b=bridge && passage('direct',bridge)
+    const cards=[p,q,...(b?[b]:[])]
+    const result=await checkCausality('verify','为什么她这样选择？',[part(claim,cards.map(c=>c.id))],new Map(cards.map(c=>[c.id,c])),
+      ()=>({rows:[accepted(0,proof(claim,relation,b?2:1,(b??q).text))]}))
+    return result
+  }
+  const sequence='她得知河水上涨，于是她关门。'
+  const claim='警报是促使她关门的因素'
+  assert.deepEqual(await check('她原先计划打扫庭院。',sequence,claim),[])
+  assert.deepEqual(await check('屋里一片安静。',sequence,claim),[])
+  assert.deepEqual(await check('她原先计划不关门。',sequence,claim),[])
+  assert.deepEqual(await check('他原先计划关门。',sequence,claim),[])
+  assert.deepEqual(await check('管理员原先计划关门。','清洁工得知河水上涨，于是她关门。',claim),[])
+  assert.deepEqual(await check('她原来打算关门。','她得知河水上涨，于是改为乘车离开。','消息改变了她的决定'),[])
+  assert.deepEqual(await check('她原已准备关门。',sequence,claim,'cause','她告诉大家，警报也是促使她关门的原因。'),[])
+  assert.deepEqual(await check('她原已准备关门。',sequence,'得知水位后，她照原计划关门。','sequence'),[])
+  assert.deepEqual(await check('她原已准备关门。',sequence,'无法断定警报是否是促使她关门的因素','limit'),[])
+})
+
+test('an upcoming action named at the news checkpoint binds the original plan when its purpose is expressed differently',async()=>{
+  const p=passage('past','她原已准备去镇上还钱；来信让她在赴会前才得知同伴失约。')
+  const q=passage('now','她准备带上文书去还钱，这时收到了信。信让她知道同伴失约，于是她带上文书前往赴会。')
+  const claim='她赴会有两个明确因素'
+  const issue=await checkCausality('verify','赴会前她有几个理由？',[part(claim,[p.id,q.id])],
+    new Map([p,q].map(c=>[c.id,c])),()=>({rows:[accepted(0,proof(claim,'cause',1,q.text))]}))
+  assert.equal(issue.length,1)
+})
+
+test('a separate reason from the same paragraph can support a weak sequence proof; a checkpoint alone cannot equate two different plans',async()=>{
+  const prior=passage('a','她原先打算锁门。')
+  const happened=passage('b','她知道人已走完，于是她锁门。')
+  const linked=passage('c','通知也促使她锁门。')
+  const claim='消息是促使她锁门的一个因素'
+  const cards=[prior,happened,linked]
+  const run=(p,ps)=>checkCausality('verify','为什么她锁门？',[part(claim,ps.map(v=>v.id))],new Map(ps.map(v=>[v.id,v])),
+    ()=>({rows:[accepted(0,p)]}))
+  const weak=proof(claim,'cause',1,happened.text)
+  assert.deepEqual(await run({...weak,decisionBasis:{source:2,quote:linked.text}},cards),[])
+  assert.ok((await run({...weak,decisionBasis:{source:2,quote:'无此明确原话'}},cards)).length)
+  assert.deepEqual(await run(weak,[passage('a','她原先打算关窗；在锁门前才得知消息。'),happened]),[])
+})
