@@ -266,11 +266,17 @@ export async function wholeAnswer({question, language, context, cards, primaryId
   const location = {workTitle:context.workTitle, edition:context.edition, chapter:context.chapter, scene:context.scene}
   const tellsStory = compositionEnabled && intent.mode === 'storytelling'
   const storyPlan = tellsStory ? await planStoryComposition({question,language,context:location,cards,primaryIds,phase}) : undefined
-  const continuity = compositionEnabled ? await makeStoryContinuityPlan({question,cards,primaryIds,castNames,phase}) : undefined
+  // A question about a style or personality allows a choice of examples. A
+  // chronological or explicitly enumerated question still needs its event chain.
+  const openReading = compositionEnabled && !/(?:按.{0,5}顺序|逐一|逐个|分别.{0,14}(?:列出|说明)|chronological|one by one)/iu.test(question) &&
+    (intent.primary === 'get_style_profile' || /性格|价值观|怎样的人|什么样的人|叙事方式|作品.{0,8}气质|\b(?:personality|character traits|personal values|narrative style)\b/iu.test(question))
+  const continuity = !compositionEnabled ? undefined : openReading ? {events:[],limits:[]} :
+    await makeStoryContinuityPlan({question,cards,primaryIds,castNames,phase})
   const sequence = orderGuide(question,cards,context.chapter)
   const bounds = timeBounds(sources)
   const installments = cards.map((card,i)=>installmentKeys([card.title,card.text,sources[i].sourceLabel].join(' ')))
   const input = {question, language, context:location, intent, allowedTypes, primarySources, sources,
+    ...(openReading && {reading:'按问题每个方面选最能支持读法的一两处观察，解释它如何形成这种感觉或人物印象。把一个章节的读法限定在这个章节。只要能解释所问方面，无须逐个叙述其他可举的事件。题目给出的形容若无依据，仅界定那个形容词。剧情事实原句、读者解读及人物自述须分清。'}),
     ...(intent.mode === 'storytelling' && {storytelling:
       '选一个已有的矛盾或独特物件切入，把相冲突的行动或目标连起来。勿顺着来源每句只换几个词，或在讲完行动后再介绍资料。悬念应由具体细节引出，留下尚未揭晓的事，不要重复已知结局或把同行者写成共同实施某项动作。'}),
     ...(bounds.length && {completionBy:bounds.map(({index,text})=>({index,text})),
@@ -351,7 +357,7 @@ export async function wholeAnswer({question, language, context, cards, primaryId
     if (compositionEnabled) {
       issues = await checkCausality(stage,question,items,byId,phase)
       if (!issues.length && continuity) {
-        const review = await checkStoryContinuity({question,cards,items,castNames,plan:continuity,stage,phase})
+        const review = await checkStoryContinuity({question,cards,items,castNames,plan:continuity,stage,phase,examplesOptional:openReading})
         issues = review.issues
         if (review.invalidSegment !== undefined) invalidParagraph = items[review.invalidSegment]
       }

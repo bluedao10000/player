@@ -308,3 +308,16 @@ test('preserves the subject of a reported belief and a later passive when the as
   assert.deepEqual(await read('露追查车队时，并不知车夫已经被周勤带走，结果反被周勤抓住。'),{issues:[]})
   assert.ok((await read('露追查车队。许立赶到，结果反被周勤抓住。')).issues.length)
 })
+
+test('checks subject switches in an open reading without requiring every possible illustration',async()=>{
+  const first=passage(1,'谢青在港口守夜。温平回到岸上。')
+  const second=passage(2,'谢青一直不愿讲旧事。')
+  const items=[fact('谢青少谈旧事。',second),fact('温平走到岸边。',first)]
+  const answer=await checkStoryContinuity({question:'这段故事的作品风格如何？',cards:[first,second],castNames:['谢青','温平'],
+    items,plan:{events:[],limits:[]},examplesOptional:true,stage:'verify',phase:(stage,instructions)=>{
+      assert.equal(stage,'verify-continuity')
+      assert.match(instructions,/跨段指代/)
+      return {coverage:[],identity:[],omissions:[{part:'作品风格如何',kind:'example',source:0,quote:first.text,action:'守夜'}]}
+    }})
+  assert.deepEqual(answer,{issues:[]})
+})
