@@ -5,7 +5,10 @@ import { constants } from 'node:fs'
 import { access, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import sharp from 'sharp'
-import { artPlacements, anchorInstructions, layoutArtifacts, type ArtPlacement, type ArtAnchor } from './art-direction.ts'
+import {
+  artPlacements, anchorInstructions, layoutArtifacts, identityConstraint, narrativeConstraint, referenceBinding,
+  type ArtPlacement, type ArtAnchor,
+} from './art-direction.ts'
 import { portraits } from './bebop-portraits.ts'
 import { bebopArt, casinoArt } from '@anime/shared/media'
 import { MEDIA_TASK_KIND } from './executions.ts'
@@ -328,6 +331,18 @@ function placement(j: Job): ArtPlacement | undefined {
 }
 const sizeOf = (j: Job) => artPlacements[placement(j) ?? 'reference'].size
 
+function roleBinding(j: Job) {
+  return referenceBinding(j.art?.referenceName ?? j.art?.character, j.art?.companion?.name ?? j.art?.companion?.character)
+}
+
+function framing(j: Job) {
+  const use = placement(j)
+  return [
+    use && artPlacements[use].brief,
+    j.art?.companion && use !== 'interaction' && artPlacements.interaction.brief,
+  ].filter(Boolean).join('\n')
+}
+
 export function generationPrompt(j: Job) {
   const portrait = isPortrait(j)
   const wide = isBebopScene(j)
@@ -338,11 +353,13 @@ export function generationPrompt(j: Job) {
     j.art?.placement ? `为《${j.art.series}》画一幅作品导读插画。` : portrait ? `为《${j.art?.series ?? '星际牛仔'}》画一张方形单角色肖像。`
       : wide ? `为《${j.art?.series ?? '星际牛仔'}》画一幅横向分集插画。` : '为《潮汐邮局》画一幅阿澪的竖幅角色页插画。',
     j.art?.edition && '版本：' + j.art.edition + '。',
-    use && artPlacements[use].brief,
+    framing(j),
     sceneBrief(j),
     j.art?.anchor && anchorInstructions(j.art.anchor),
-    j.art?.companion && '参考图左侧为' + (j.art.referenceName ?? j.art.character) + '，右侧为' + (j.art.companion.name ?? j.art.companion.character) + '。只将这两格用于识别人脸、衣装与体态。成品是完整的一个场景。',
-    '按参考图保留这一版角色的外形比例、配色和标志性细节，沿用本作的线条、明暗分块与材质。重新安排镜头与姿态，不照抄参考图站姿。',
+    roleBinding(j),
+    identityConstraint,
+    narrativeConstraint,
+    '沿用本作的线条、明暗分块与材质。',
     use && !['portrait', 'scene', 'chapter'].includes(use) ? '' : portrait
       ? '让角色看向与场景有关的位置，用眉眼表现表情的变化。让背景与头部轮廓有明暗对比。胸像居中，面部约占画面一半，头部轮廓和关键配饰都留在圆形头像安全区。原件是满版方画，背景色与环境延伸到四角；圆形蒙版由网页裁出，原画不画圆框、圆盘或白角。非人角色按原本形态取景。'
       : [
@@ -542,16 +559,17 @@ export function reviewPrompt(j: Job) {
     j.art?.edition && '版本：' + j.art.edition + '。',
     j.art?.anchor && anchorInstructions(j.art.anchor),
     j.art?.anchor && '出处定位：' + j.art.anchor.source,
-    j.art?.companion ? '核对参考图左右两名人物是否各自保留了原本的脸、服装、站位和可辨动作。' : '',
-    placement(j) ? artPlacements[placement(j)!].brief : '',
+    roleBinding(j),
+    framing(j),
     '第一图是角色与本作画风的参照；第二图是候选原画；第三图是页面实装预览。逐项检查：',
-    'identity：比对第一、二图的外形比例、五官或特有轮廓、配色、服饰与配饰。换机位、光线或表情不等于换了角色。',
-    j.art?.placement && !['portrait','chapter','scene'].includes(j.art.placement) ? 'scene：对照上述页面用途和取景要求，核对原画是否交代了相应主体。' : portrait
-      ? 'scene：第二图应是新构图的单角色胸像（非人角色按原形态）。居中或朝向相似本身不是照搬站姿；眼神可以偏离镜头。'
-      : 'scene：第二图应画出目标地点和关键动作，以新镜头叙事，不照搬参考站姿。只凭晨昏色调相近，不足以判错时间。',
+    'identity：' + identityConstraint + ' 对照第一、二图判断。',
+    'scene：' + narrativeConstraint + (j.art?.placement && !['portrait','chapter','scene'].includes(j.art.placement)
+      ? ' 对照该用途的构图与段落依据检查第二图。'
+      : portrait ? ' 核对单角色胸像，非人角色按原形态判断。'
+      : ' 从第二图核对目标地点和关键动作，时间以可见的叙事线索为准。'),
     'anatomy：检查第二图能看见的面部、肢体与连接处是否有明显结构错误；按本作造型判断，不把透视、遮挡或非人形态当成缺陷。',
     'clean：只查第二图；原画须为单幅，无文字、水印、额外边框或分格。第三图的标题、台词、按钮是页面设计。',
-    j.art?.placement && j.art.placement !== 'portrait' ? 'crop：第三图上部是桌面效果，下部是手机效果。逐幅检查焦点、主体、关键动作和左下标题是否互相遮挡。' : portrait
+    j.art?.placement && j.art.placement !== 'portrait' ? 'crop：第三图上部是桌面效果，下部是手机效果。逐幅检查焦点、主体、关键动作和页面文字安全区。' : portrait
       ? 'crop：看第三图的 358px 大图和 52px 圆形头像；两处都要保住面部和辨认角色所需的细节。第二图原件为满版方形；圆形只出现在第三图的小头像中。原件如自行画圆盘或留白角，列入 clean 缺陷。'
       : `crop：在第三图实看${isBebopScene(j) ? '左下标题' : '下方排字'}是否压住脸或关键动作，或裁切是否切掉叙事重点；安全区内有背景不必退回。`,
     '只记录看得见、能定位且足以退回的缺陷。只返回 JSON {violations:[{field,detail}],reason,focus}。field 只能取以上五项；通过时 violations 为空数组。detail 用中文写明哪张图、哪个位置、哪里不对；reason 用中文概述观察。',

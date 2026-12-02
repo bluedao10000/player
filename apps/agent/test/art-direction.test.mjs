@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import sharp from 'sharp'
-import { artPlacements, layoutArtifacts } from '../src/art-direction.ts'
+import { artPlacements, identityConstraint, narrativeConstraint, layoutArtifacts } from '../src/art-direction.ts'
 import { BACKGROUND_CONTEXT as ctx } from '@earendil-works/chord/context'
 import { createModels } from '@earendil-works/pi-ai/models'
 import { createRegistry, Harness } from '@earendil-works/pi-durable'
@@ -76,7 +76,15 @@ test('Pi binds two independent portrait digests in order and keeps the evidence 
   // Exercise the same multipart request and on-disk receipt as a generation worker.
   const { openUsage } = await import('../src/model-api.ts')
   openUsage(dir)
-  const generatedImage = await sharp({ create: { width: 1536, height: 1024, channels: 3, background: '#345' } }).png().toBuffer()
+  const responseImages = new Map()
+  async function providerImage(size) {
+    if (!responseImages.has(size)) {
+      const [width, height] = size.split('x').map(Number)
+      responseImages.set(size, await sharp({ create: { width, height, channels: 3, background: '#345' } }).png().toBuffer())
+    }
+    return responseImages.get(size)
+  }
+  const generatedImage = await providerImage('1536x1024')
   const settings = {
     MEDIA_AI_MODE: 'direct', MEDIA_AI_API_KEY: 'test', MEDIA_AI_BASE_URL: 'https://images.test/v1',
     VISION_AI_API_KEY: 'test', VISION_AI_BASE_URL: 'https://vision.test/v1',
@@ -98,7 +106,7 @@ test('Pi binds two independent portrait digests in order and keeps the evidence 
     }
     assert.equal(url, 'https://images.test/v1/images/edits')
     sentPrompt = init.body.get('prompt')
-    return Response.json({ data: [{ b64_json: generatedImage.toString('base64') }] })
+    return Response.json({ data: [{ b64_json: (await providerImage(init.body.get('size'))).toString('base64') }] })
   })
   const generated = await settled({ ...job, step: 'generate', referenceSHA: receipt.result.reference_sha })
   assert.equal(generated.state, 'done', JSON.stringify(generated))
@@ -111,4 +119,27 @@ test('Pi binds two independent portrait digests in order and keeps the evidence 
   const reviewed = await settled({ ...job, step: 'review', referenceSHA: receipt.result.reference_sha })
   assert.equal(reviewed.state, 'done', JSON.stringify(reviewed))
   assert.equal(sentReview, reviewPrompt(job))
+
+  const uses = [
+    ['hero', '环境远景'], ['chapter', '交代本话开局'], ['scene', '一个瞬间'],
+    ['reference', '中性光呈现全身或半身'], ['expression', '头肩近景'],
+    ['action', '交代发力和运动方向'], ['interaction', '同一镜头容纳两人'], ['environment', '广角远景'],
+  ]
+  for (const [index, [placement, framing]] of uses.entries()) {
+    const companion = placement === 'interaction' ? art.companion : undefined
+    const input = { ...job, slot: index + 2, art: { ...art, placement, companion } }
+    const reference = await settled(input)
+    assert.equal(reference.state, 'done')
+    const work = { ...input, referenceSHA: reference.result.reference_sha }
+    const generation = await settled({ ...work, step: 'generate' })
+    assert.equal(generation.state, 'done', JSON.stringify(generation))
+    assert.ok(sentPrompt.includes(framing), placement)
+    const layoutReview = await settled({ ...work, step: 'review' })
+    assert.equal(layoutReview.state, 'done', JSON.stringify(layoutReview))
+    assert.ok(sentReview.includes(framing), placement)
+    for (const prompt of [sentPrompt, sentReview]) {
+      assert.ok(prompt.includes(identityConstraint) && prompt.includes(narrativeConstraint))
+      if (companion) assert.match(prompt, /左侧为旅人，右侧为邮差/)
+    }
+  }
 })
