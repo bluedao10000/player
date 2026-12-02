@@ -264,3 +264,37 @@ test('uses an actually cited alternative fact for a scoped unknown', async () =>
   assert.deepEqual(await check(1),{issues:[]})
   assert.equal((await check(0)).issues.length,1)
 })
+
+test('does not ask a character reading to enumerate unsupported motives; retains an expressly requested unknown', async () => {
+  const cards = [passage(1,'孟琴没有回答。她拿起钥匙，给守夜人开了门。')]
+  const base = '孟琴的性格如何影响她的选择'
+  const requested = '能否确认她开门是出于承诺'
+  const question = base+'？'+requested+'？'
+  const event = {part:base,kind:'example',source:0,quote:cards[0].text,action:'给守夜人开了门'}
+  const limit = {source:0,quote:cards[0].text,detail:'她出于愧疚、自豪还是对守夜人的同情'}
+  const explicit = {...limit,part:requested,detail:'她开门是否因为承诺'}
+  const plan = await makeStoryContinuityPlan({question,cards,primaryIds:[cards[0].id],
+    phase:()=>({events:[event],limits:[{part:base,...limit},explicit]})})
+  assert.deepEqual(plan.events.map(e=>e.action),['给守夜人开了门'])
+  assert.deepEqual(plan.limits.map(e=>e.detail),[explicit.detail])
+})
+
+test('only allows a reviewer to set aside an unrequested limit, preserving factual and explicit scope obligations', async () => {
+  const cards = [passage(1,'她用旧钥匙打开花园的门。')]
+  const part = '这把钥匙后来如何使用'
+  const question = part+'？'
+  const items = [fact(cards[0].text,...cards)]
+  const event = {index:0,part,kind:'use',source:0,quote:cards[0].text,action:'打开花园的门'}
+  const limit = {index:1,part,source:0,quote:cards[0].text,detail:'此后由谁保管'}
+  const why = '读者问使用方法，保管人不属于该问题。'
+  function run(p,rows) {
+    return checkStoryContinuity({question,cards,items,plan:p,stage:'verify',
+      phase:()=>({coverage:rows,identity:[],omissions:[]})})
+  }
+  const omit = {index:1,part,status:'not-requested',why}
+  const cover = {index:0,status:'covered',segment:0,text:cards[0].text,source:0,quote:cards[0].text}
+  assert.deepEqual(await run({events:[event],limits:[limit]},[cover,omit]),{issues:[]})
+  assert.equal((await run({events:[event],limits:[]},[{...omit,index:0}])).issues.length,1)
+  const ask = '能够据此确定全剧的风格吗'
+  assert.equal((await run({events:[],limits:[{...limit,index:0,part:ask}]},[{...omit,part:ask,index:0}])).issues.length,1)
+})
