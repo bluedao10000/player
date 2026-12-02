@@ -1,0 +1,248 @@
+[
+  {
+    "case": "acceptance-1-character",
+    "reviewer": "Codex independent final-answer review",
+    "run": "27c2a5b7-9c7d-49df-970d-021fe5698285",
+    "answerSHA256": "ec472cc33b414fbae29f485de5eebe06638a182d23a431ac321ce59790a3a9ec",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-2', 'episode-3', 'episode-4']；预期 ['episode-2', 'episode-3']。 用回避杰特和转找安妮这两个行动解释他如何处理过去，区分清旧账的准备与后来才得知菲被抓，没有把后者说成已证实的动机。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "用回避杰特和转找安妮这两个行动解释他如何处理过去，区分清旧账的准备与后来才得知菲被抓，没有把后者说成已证实的动机。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "用回避杰特和转找安妮这两个行动解释他如何处理过去，区分清旧账的准备与后来才得知菲被抓，没有把后者说成已证实的动机。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "用回避杰特和转找安妮这两个行动解释他如何处理过去，区分清旧账的准备与后来才得知菲被抓，没有把后者说成已证实的动机。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-2', 'episode-3']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "用回避杰特和转找安妮这两个行动解释他如何处理过去，区分清旧账的准备与后来才得知菲被抓，没有把后者说成已证实的动机。"
+  },
+  {
+    "case": "acceptance-2-partners",
+    "reviewer": "Codex independent final-answer review",
+    "run": "f69d3d2a-034b-41f9-ba9b-150a2a0c4011",
+    "answerSHA256": "976bfec878477794aa671987084570bc1ab632a36fbd88592b10909fd0e2f7b0",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-2']；预期 ['episode-2']。 确认搭档关系，从斯派克沉默与杰特恼火解释这次矛盾，补充杰特同样有所保留；明确现有文字没有交代长期共同生活的原因，也没有擅自给两人分配驾驶操作。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "确认搭档关系，从斯派克沉默与杰特恼火解释这次矛盾，补充杰特同样有所保留；明确现有文字没有交代长期共同生活的原因，也没有擅自给两人分配驾驶操作。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "确认搭档关系，从斯派克沉默与杰特恼火解释这次矛盾，补充杰特同样有所保留；明确现有文字没有交代长期共同生活的原因，也没有擅自给两人分配驾驶操作。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "确认搭档关系，从斯派克沉默与杰特恼火解释这次矛盾，补充杰特同样有所保留；明确现有文字没有交代长期共同生活的原因，也没有擅自给两人分配驾驶操作。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-2']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "确认搭档关系，从斯派克沉默与杰特恼火解释这次矛盾，补充杰特同样有所保留；明确现有文字没有交代长期共同生活的原因，也没有擅自给两人分配驾驶操作。"
+  },
+  {
+    "case": "acceptance-3-choice",
+    "reviewer": "Codex independent final-answer review",
+    "run": "045042ff-813a-4119-b4ba-d12eee04fc89",
+    "answerSHA256": "5c7bb823ceeca8319c2b299edbaca3e8116fdcb98a6d540e841a8a0bf15a20e0",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-1', 'episode-4', 'episode-5']；预期 ['episode-4']。 把清旧账的准备和录像让他得知菲被抓的时点分开；再假设暂不直赴约会而另作安排，局部后果是可能先避开直接对决，另一路径没有当成原作事实。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "把清旧账的准备和录像让他得知菲被抓的时点分开；再假设暂不直赴约会而另作安排，局部后果是可能先避开直接对决，另一路径没有当成原作事实。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "把清旧账的准备和录像让他得知菲被抓的时点分开；再假设暂不直赴约会而另作安排，局部后果是可能先避开直接对决，另一路径没有当成原作事实。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "把清旧账的准备和录像让他得知菲被抓的时点分开；再假设暂不直赴约会而另作安排，局部后果是可能先避开直接对决，另一路径没有当成原作事实。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-4']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "把清旧账的准备和录像让他得知菲被抓的时点分开；再假设暂不直赴约会而另作安排，局部后果是可能先避开直接对决，另一路径没有当成原作事实。"
+  },
+  {
+    "case": "acceptance-4-world",
+    "reviewer": "Codex independent final-answer review",
+    "run": "3050d278-682b-4ed3-b278-7b380c5e5ecc",
+    "answerSHA256": "8c42d37793eb1856b8000f3d77964d5452dc13ef7e667667a362240bd762ff18",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['bar-deal', 'episode-1', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-1', 'episode-3']。 明确斯派克和杰特盯赏金、逃亡者才在酒吧卖药，飞船往来与警方封锁都有原段；制度关系与整体常态都留在本集证据边界内。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "明确斯派克和杰特盯赏金、逃亡者才在酒吧卖药，飞船往来与警方封锁都有原段；制度关系与整体常态都留在本集证据边界内。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "明确斯派克和杰特盯赏金、逃亡者才在酒吧卖药，飞船往来与警方封锁都有原段；制度关系与整体常态都留在本集证据边界内。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "明确斯派克和杰特盯赏金、逃亡者才在酒吧卖药，飞船往来与警方封锁都有原段；制度关系与整体常态都留在本集证据边界内。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['bar-deal', 'episode-1', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-1', 'episode-3']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "明确斯派克和杰特盯赏金、逃亡者才在酒吧卖药，飞船往来与警方封锁都有原段；制度关系与整体常态都留在本集证据边界内。"
+  },
+  {
+    "case": "acceptance-5-foreshadowing",
+    "reviewer": "Codex independent final-answer review",
+    "run": "6debcf9c-7b43-4294-8c8d-763ed6f37f1c",
+    "answerSHA256": "55121e3fcd1df135d343b026c213ad108b07d418ffd640e3c51d9d412046891a",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-1', 'episode-4']。 悬赏实为杀局，菲被擒与录像让已备好弹药的斯派克得知她的处境，然后才赴约进入教堂交战；对闪回只说此时呈现，未声称全剧回收。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "悬赏实为杀局，菲被擒与录像让已备好弹药的斯派克得知她的处境，然后才赴约进入教堂交战；对闪回只说此时呈现，未声称全剧回收。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "悬赏实为杀局，菲被擒与录像让已备好弹药的斯派克得知她的处境，然后才赴约进入教堂交战；对闪回只说此时呈现，未声称全剧回收。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "悬赏实为杀局，菲被擒与录像让已备好弹药的斯派克得知她的处境，然后才赴约进入教堂交战；对闪回只说此时呈现，未声称全剧回收。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-1', 'episode-4']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "悬赏实为杀局，菲被擒与录像让已备好弹药的斯派克得知她的处境，然后才赴约进入教堂交战；对闪回只说此时呈现，未声称全剧回收。"
+  },
+  {
+    "case": "acceptance-6-style",
+    "reviewer": "Codex independent final-answer review",
+    "run": "23d69e35-e3d5-4bf4-9573-b299c4cfa29d",
+    "answerSHA256": "31c7579932a5070c46710a99cb086fd9f16ca174d94be21468f6a7f504bc2fef",
+    "metrics": {
+      "evidence": {
+        "grade": "partial",
+        "reason": "最终引用覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-2', 'episode-5']。 互不交底、循旧关系追查、猎人反成猎物及坠落时闪回都很好地解释了局部风格；中间却把录像带来的新知接成“他因此前去赴约”，忽略赴约意向早已形成，因果强于依据。"
+      },
+      "reasoning": {
+        "grade": "partial",
+        "reason": "互不交底、循旧关系追查、猎人反成猎物及坠落时闪回都很好地解释了局部风格；中间却把录像带来的新知接成“他因此前去赴约”，忽略赴约意向早已形成，因果强于依据。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "互不交底、循旧关系追查、猎人反成猎物及坠落时闪回都很好地解释了局部风格；中间却把录像带来的新知接成“他因此前去赴约”，忽略赴约意向早已形成，因果强于依据。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "互不交底、循旧关系追查、猎人反成猎物及坠落时闪回都很好地解释了局部风格；中间却把录像带来的新知接成“他因此前去赴约”，忽略赴约意向早已形成，因果强于依据。"
+      },
+      "style": {
+        "grade": "pass",
+        "reason": "互不交底、循旧关系追查、猎人反成猎物及坠落时闪回都很好地解释了局部风格；中间却把录像带来的新知接成“他因此前去赴约”，忽略赴约意向早已形成，因果强于依据。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-2', 'episode-5']；领域查询有卡 True。"
+      }
+    },
+    "grade": "partial",
+    "finding": "互不交底、循旧关系追查、猎人反成猎物及坠落时闪回都很好地解释了局部风格；中间却把录像带来的新知接成“他因此前去赴约”，忽略赴约意向早已形成，因果强于依据。"
+  },
+  {
+    "case": "acceptance-7-tell",
+    "reviewer": "Codex independent final-answer review",
+    "run": "9b04ee3a-29a0-4a9b-b64e-25b980f1d0b8",
+    "answerSHA256": "6a5edd6665b3bb118babf240063c5e0108d60a9bfa393e5e918d4de3791bf957",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['bar-deal', 'episode-1']；预期 ['episode-1']。 人物、动作与开场范围准确，最后有真正的疑问；两段仍按原来源逐句改一两个词，酒吧一句几乎原样，从猎人与逃亡者两条线组织原创叙事这项要求未完成。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "人物、动作与开场范围准确，最后有真正的疑问；两段仍按原来源逐句改一两个词，酒吧一句几乎原样，从猎人与逃亡者两条线组织原创叙事这项要求未完成。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "人物、动作与开场范围准确，最后有真正的疑问；两段仍按原来源逐句改一两个词，酒吧一句几乎原样，从猎人与逃亡者两条线组织原创叙事这项要求未完成。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "人物、动作与开场范围准确，最后有真正的疑问；两段仍按原来源逐句改一两个词，酒吧一句几乎原样，从猎人与逃亡者两条线组织原创叙事这项要求未完成。"
+      },
+      "style": {
+        "grade": "partial",
+        "reason": "人物、动作与开场范围准确，最后有真正的疑问；两段仍按原来源逐句改一两个词，酒吧一句几乎原样，从猎人与逃亡者两条线组织原创叙事这项要求未完成。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['bar-deal', 'episode-1']；预期 ['episode-1']；领域查询有卡 True。"
+      }
+    },
+    "grade": "partial",
+    "finding": "人物、动作与开场范围准确，最后有真正的疑问；两段仍按原来源逐句改一两个词，酒吧一句几乎原样，从猎人与逃亡者两条线组织原创叙事这项要求未完成。"
+  }
+]
