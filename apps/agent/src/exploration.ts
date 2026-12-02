@@ -692,7 +692,9 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
           const verifiesAnswer = role === 'verifier' && stage !== 'sources' && stage !== 'brief'
           // The final focused editor must reconcile paragraph-specific objections,
           // evidence bounds and a prior draft, with the ordinary generation model.
-          const needsReasoning = verifiesAnswer || storyProtocol === 23 && stage === 'direct-revise'
+          const plansOrComposes = intent.mode === 'storytelling' &&
+            (stage === 'story-plan' || stage === 'story-plan-repair' || stage === 'compose' || stage === 'revise')
+          const needsReasoning = verifiesAnswer || storyProtocol === 23 && (plansOrComposes || stage === 'direct-revise')
           const reasonedPhase = needsReasoning && models.getModel(model.provider,model.modelId)?.reasoning
           await configure(tx, created.id, {model, tools:[], extensions:[], instructions, maxTurns:1,
             thinkingLevel:reasonedPhase ? 'low' : 'off', compaction:{enabled:false}})
