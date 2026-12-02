@@ -28,6 +28,8 @@ func main() {
 	}
 	defer db.Close()
 	switch os.Args[1] {
+	case "story-sources", "story-propose", "story-verify", "story-reject", "story-publish":
+		err = storyCommand(ctx, db, os.Args[1:])
 	case "episode-register":
 		err = knowledge.RegisterProductionPlan(ctx, db, os.Stdin)
 	case "episode-source-rule-attach":
