@@ -356,10 +356,13 @@ function ExplorationPanel({
     stop: () => running && void mutate('/interrupt', { id: running.id }),
   }
   if (overview) {
-    const entryQuery = new URLSearchParams({ explore: '1' })
-    if (!selected && chapterSlug) entryQuery.set('chapter', chapterSlug)
-    if (!selected && sceneSlug) entryQuery.set('scene', sceneSlug)
-    const login = '/login?returnTo=' + encodeURIComponent(explorationSessionUrl(work.href + '?' + entryQuery, selected))
+    function login(target?: ExplorationPosition) {
+      const entryQuery = new URLSearchParams({ explore: '1' })
+      const entry = target ?? { chapter: chapterSlug, scene: sceneSlug }
+      if (!selected && entry.chapter) entryQuery.set('chapter', entry.chapter)
+      if (!selected && entry.scene) entryQuery.set('scene', entry.scene)
+      return '/login?returnTo=' + encodeURIComponent(explorationSessionUrl(work.href + '?' + entryQuery, selected))
+    }
     const activeId = sessionId ?? selected
     const activeTitle = turns[0]?.question ?? attempt?.question
     const entries = (sessions ?? []).slice()
