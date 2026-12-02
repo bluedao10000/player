@@ -7,8 +7,9 @@ import {
   type WorldOverview,
   type SceneDetail,
 } from '@anime/shared/knowledge'
+import { explorationSessionId } from '@anime/shared/exploration'
 import { chapterReading } from '../reader/chapter-reading'
-import { workOpening, workSelection, matchesWorkScene, overviewHero } from '../worlds/work-selection'
+import { workOpening, workSelection, matchesWorkScene, overviewHero, type WorkSelection } from '../worlds/work-selection'
 import { readableChapters, scopeOf } from '../worlds/work-chat-data'
 import { imageUrl, imageVariant } from '../../lib/images'
 import {
@@ -41,11 +42,10 @@ type Head = ReturnType<typeof chapterHead>
 
 // The static gateway also serves readers with JavaScript disabled. Use the
 // published opening only; later scenes stay behind intentional navigation.
-function publicWorkBody(world: WorldOverview, search: URLSearchParams, detail?: SceneDetail) {
+function publicWorkBody(world: WorldOverview, selected: WorkSelection, detail?: SceneDetail) {
   const { work } = world
   const chapters = readableChapters(world)
   const opening = workOpening(world)
-  const selected = workSelection(world, search)
   const chapter = selected.chapter ?? opening.chapter ?? chapters[0]
   const featured = selected.scene ?? (selected.chapter ? undefined : opening.scene)
   const scene = featured && publicDetail.test(featured.href) ? featured : undefined
@@ -244,10 +244,13 @@ export async function landing(url: URL): Promise<Response> {
       )
     }
     const p = await getWorld(work)
-    const { scene, chapter } = workSelection(p, url.searchParams)
+    const search = url.searchParams
+    const exploration = search.get('explore') === '1' || explorationSessionId(search.get('session'))
+    const selected = exploration ? {} : workSelection(p, search)
+    const { scene, chapter } = selected
     const detail = scene && await worldScene(work, scene.slug).catch(() => undefined)
     return documentPage(path, p.work.title, p.reader_intro?.premise || p.work.intro, [], workHead(p),
-      publicWorkBody(p, url.searchParams, detail && matchesWorkScene(p.work, chapter, scene, detail) ? detail : undefined))
+      publicWorkBody(p, selected, detail && matchesWorkScene(p.work, chapter, scene, detail) ? detail : undefined))
   } catch (error) {
     const missing = error instanceof KnowledgeError && error.status === 404
     return new Response(missing ? '没找到这一页。' : '这页暂时打不开，稍后再试。', {
