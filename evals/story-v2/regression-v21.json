@@ -41,6 +41,7 @@
     "readingScope": "《海风里的夜班邮差》读完",
     "dimension": "world",
     "domainTool": "get_world_knowledge",
+    "allowEmptyDomainResult": true,
     "anchors": [
       "mailbox"
     ],
