@@ -1,0 +1,110 @@
+[
+  {
+    "case": "bebop-partners",
+    "run": "b60721f2-52e0-4cf8-a078-b109dfe2439e",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "draftSegments": 4,
+    "criticApproved": 4,
+    "proofs": 5,
+    "exactProofs": 0,
+    "finalCitations": 0,
+    "example": {
+      "candidate": "斯派克对往事的沉默惹恼了搭档杰特，而杰特同样把自己的往事留在心里。",
+      "cardId": "cowboy-bebop-tv/1/assertion/5",
+      "reviewerQuote": "斯派克对往事的沉默惹恼了搭档杰特，而杰特同样把自己的往事留在心里。",
+      "sourceText": "斯派克对往事的沉默惹恼搭档杰特；杰特也把自己的往事留在心里。",
+      "exact": false
+    },
+    "discardedBy": "verbatim_quote"
+  },
+  {
+    "case": "bebop-tell",
+    "run": "49fbc649-871e-4dc0-b423-3e29edec6f21",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "draftSegments": 4,
+    "criticApproved": 4,
+    "proofs": 4,
+    "exactProofs": 0,
+    "finalCitations": 0,
+    "example": {
+      "candidate": "比波普号驶向提华纳，斯派克和杰特的目标是通缉犯阿西莫夫。",
+      "cardId": "cowboy-bebop-tv/1/assertion/2",
+      "reviewerQuote": "比波普号驶向提华纳，斯派克和杰特的目标是通缉犯阿西莫夫。",
+      "sourceText": "比波普号驶向提华纳，斯派克和杰特的目标是通缉犯阿西莫夫；他和恋人带着一批偷来的药逃亡。",
+      "exact": false
+    },
+    "discardedBy": "verbatim_quote"
+  },
+  {
+    "case": "naruto-awareness",
+    "run": "53c43347-c42c-4c37-aee9-c6b8ee14bfb4",
+    "answerSHA256": "e6c74981ad3f53762947ce9ff4852391b8c3cf812c19066e0711a51ca003137f",
+    "draftSegments": 2,
+    "criticApproved": 1,
+    "proofs": 1,
+    "exactProofs": 0,
+    "finalCitations": 0,
+    "example": {
+      "candidate": "这幕里鸣人听到的是抢铃铛的规则，还没有听到自己或队友的考核结果。",
+      "cardId": "naruto-tv-2002/2/assertion/13/as/naruto",
+      "reviewerQuote": "这幕里鸣人听到的是抢铃铛的规则，还没有听到自己或队友的考核结果。",
+      "sourceText": "此时鸣人听到的是抢铃铛的规则，还没有听到自己或队友的考核结果。",
+      "exact": false
+    },
+    "discardedBy": "verbatim_quote"
+  },
+  {
+    "case": "naruto-cause",
+    "run": "61b124de-fe78-4ec9-b419-d4386c8ba03e",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "draftSegments": 4,
+    "criticApproved": 2,
+    "proofs": 3,
+    "exactProofs": 0,
+    "finalCitations": 0,
+    "example": {
+      "candidate": "卡卡西最初判定三人的考核失败，理由是他们缺乏合作。",
+      "cardId": "naruto-tv-2002/2/assertion/16",
+      "reviewerQuote": "卡卡西最初判定三人的考核失败，理由是他们缺乏合作",
+      "sourceText": "卡卡西先指出缺乏合作导致考核失败，看到三人的团队行动后，决定让他们通过。",
+      "exact": false
+    },
+    "discardedBy": "verbatim_quote"
+  },
+  {
+    "case": "naruto-style",
+    "run": "243868be-c611-44af-abcd-1f75f091a8b1",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "draftSegments": 3,
+    "criticApproved": 1,
+    "proofs": 1,
+    "exactProofs": 1,
+    "finalCitations": 0,
+    "example": {
+      "candidate": "紧张先于温暖出现，是因为场面先被一条“不得喂食”的命令框住：动作一旦发生，读者先按惩罚的方向去理解它。",
+      "cardId": "naruto-tv-2002/2/assertion/18",
+      "reviewerQuote": "先给出不得喂食的命令，再让队友把便当递过去，最后才揭晓考核结果。",
+      "sourceText": "先给出不得喂食的命令，再让队友把便当递过去，最后才揭晓考核结果。读者会先担心惩罚，随后看到动作的另一层意义。",
+      "exact": true
+    },
+    "discardedBy": "causal_grounding"
+  },
+  {
+    "case": "tidepost-world",
+    "run": "6d678662-4dd0-494f-b3e4-4363ed4de52f",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "draftSegments": 3,
+    "criticApproved": 3,
+    "proofs": 3,
+    "exactProofs": 0,
+    "finalCitations": 0,
+    "example": {
+      "candidate": "末班渡船点名时发现船票少了一张，船因此没有立刻离港。",
+      "cardId": "tidepost/3/assertion/24",
+      "reviewerQuote": "点名时发现船票少了一张，船因此没有立刻离港；那名乘客回来之后，船长做了补记，随后航灯才离开码头。",
+      "sourceText": "点名时船票少了一张；乘客回来后船长补记，随后航灯离开码头。",
+      "exact": false
+    },
+    "discardedBy": "verbatim_quote"
+  }
+]

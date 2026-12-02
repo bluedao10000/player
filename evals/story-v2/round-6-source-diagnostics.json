@@ -1,0 +1,44 @@
+[
+  {
+    "case": "naruto-cause",
+    "model": "deepseek-flash",
+    "finished": "stop",
+    "requests": 1,
+    "facts": [
+      {
+        "type": "fact",
+        "text": "卡卡西先指出缺乏合作导致考核失败，看到三人的团队行动后，决定让他们通过。",
+        "cardIds": [
+          "naruto-tv-2002/2/assertion/16"
+        ]
+      }
+    ],
+    "missing": [],
+    "primaryCovered": true,
+    "allFactsAreOriginalSentences": true,
+    "originalRound": 4,
+    "originalRun": "61b124de-fe78-4ec9-b419-d4386c8ba03e"
+  },
+  {
+    "case": "bebop-world",
+    "model": "deepseek-flash",
+    "finished": "stop",
+    "requests": 1,
+    "facts": [
+      {
+        "type": "fact",
+        "text": "比波普号驶向提华纳小行星殖民地，斯派克和杰特盯上了通缉犯阿西莫夫。",
+        "cardIds": [
+          "cowboy-bebop-tv/1/assertion/1"
+        ]
+      }
+    ],
+    "missing": [
+      "能看出完整的社会制度吗？"
+    ],
+    "primaryCovered": true,
+    "allFactsAreOriginalSentences": true,
+    "originalRound": 5,
+    "originalRun": "fb7fbf59-6083-4ae7-92bf-98e46c08ef6c"
+  }
+]

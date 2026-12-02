@@ -1,0 +1,51 @@
+[
+  {
+    "case": "acceptance-1-character",
+    "answerSHA256": "0026da838e8ccf6239b82057a100d058ef5b2d8ed63f7156d21e91781f2f6ab5",
+    "grade": "partial",
+    "category": "Reasoning Error",
+    "reason": "写清回避杰特、转而找安妮和准备还旧账，几项行动都有出处。结尾却把性格、过去及价值观怎样影响选择一并列为未知，没有用这些行动解释他是怎样的人。"
+  },
+  {
+    "case": "acceptance-2-partners",
+    "answerSHA256": "3e67d362e93499b0cce82689cdaa4715cf9d57af558e3448e38df0a784e1cbb4",
+    "grade": "partial",
+    "category": "Reasoning Error",
+    "reason": "搭档身份、共同追赏和杰特因沉默而恼火都有依据。但把两人都回避往事解读为搭档关系的基础和反复摩擦的原因，超出了这次争执能说明的范围，未保留共处深层原因的未知。"
+  },
+  {
+    "case": "acceptance-3-choice",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "grade": "fail",
+    "category": "Retrieval Failure",
+    "reason": "相关工具没有返回断言，本轮只答资料不足。可读第四段明确记有先准备还旧账、后由录像得知菲被抓的危机选择，回答未交代实例或另一选择的假设性质。"
+  },
+  {
+    "case": "acceptance-4-world",
+    "answerSHA256": "ab0f34a06427d0cb9e4c75a44218644cc639daec10b76d47d1db8f5c332adef0",
+    "grade": "pass",
+    "category": null,
+    "reason": "以比波普号驶向提华纳殖民地并追踪通缉目标说明本次星际活动。将对赏金猎人行动的归纳标作读法，对更广的星际生活保持保留，未增造发证、结算等制度。"
+  },
+  {
+    "case": "acceptance-5-foreshadowing",
+    "answerSHA256": "74aab9cf6644d0c73b737acfeb870fc3094c4817d35035d2fb2651b0db1471b6",
+    "grade": "partial",
+    "category": "Reasoning Error",
+    "reason": "解释了比夏斯借高额悬赏布下杀局，并写到菲追查时被抓。所引第四段后半已有录像让斯派克知道这一危险并赴约的情节，最终回答停在菲被抓，没有说明这些安排如何带来斯派克后面的转折。"
+  },
+  {
+    "case": "acceptance-6-style",
+    "answerSHA256": "9c3f230468a8fa351bfaece2f3ff675cdee71f93357a37941f7ca97f71ab3363",
+    "grade": "partial",
+    "category": "Style Mismatch",
+    "reason": "把沉默与坠落时插入过去的节奏联系起来，局部的孤独感有据且已标明是解读。没有回应读者并列提出的自由感和荒诞感，也没有交代这些感觉能否由本章推出。"
+  },
+  {
+    "case": "acceptance-7-tell",
+    "answerSHA256": "c582e89dc174198413e46cae1be52c411d280a2514fe1efc8c698a2298c16b14",
+    "grade": "pass",
+    "category": null,
+    "reason": "先点出追捕目标，再转向携恋人和赃药逃亡的一方。以两路人将要相遇引出一个开放问题，能构成面向新观众的开场，未补写对白、心理或后来结局。"
+  }
+]
