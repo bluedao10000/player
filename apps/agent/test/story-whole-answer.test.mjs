@@ -182,3 +182,25 @@ test('removing an unsupported aside requires a fresh review of the remaining who
   assert.equal(run.result.answer,run.calls.at(-1).payload.answer)
   assert.equal(run.calls.at(-1).payload.question,question)
 })
+
+test('keeps a quoted sentence and detached speaker attribution selectable as one contiguous original excerpt',async()=>{
+  const quote='“门口还少一张票。” 站长对着记录单说。'
+  const changed=[{...cards[0],text:quote+'乘客递上最后一张票。'},cards[1]]
+  const run=await exercise('recomposed-check',{}, {cards:changed})
+  const options=run.calls.find(c=>c.stage==='sources').payload.sources[0].passages
+  assert.deepEqual(options,[quote,'乘客递上最后一张票。'])
+  for(const part of options)assert.ok(changed[0].text.includes(part))
+  assert.deepEqual(run.calls.find(c=>c.stage==='recompose').payload.extracts[0].text,quote)
+})
+
+test('explicit chronology gets one ordered original-paragraph sequence across objects while citation indexes remain stable',async()=>{
+  const changed=[{...cards[0],position:2},{...cards[1],position:1}]
+  for(const prompt of ['按叙事顺序，门牌和列车有哪些变化？','把两件事按故事顺序讲清楚。']){
+    const run=await exercise('verify',{compose:revised},{cards:changed,question:prompt})
+    const guide=run.calls[0].payload.orderGuide
+    assert.deepEqual(guide.chapters[0].passages.map(row=>[row.position,row.source]),[[1,1],[2,0]])
+    assert.equal(guide.chapters[0].passages[0].text,cards[1].text)
+    assert.match(guide.format,/不要按物件分组/)
+    assert.equal(run.calls.at(-1).payload.orderGuide,undefined)
+  }
+})
