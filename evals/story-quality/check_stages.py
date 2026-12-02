@@ -71,12 +71,21 @@ def examine(db, receipt):
     final = inputs(db,finals[0])
     if final.get('answer')!=receipt['answer']:
         raise ValueError('terminal stage differs from stored answer')
+    if final.get('editorialNotes'):
+        row['editorialReservations'] = final['editorialNotes']
     for name,cid,status in stages:
         if status!='done' or not name.startswith(passed+'-'):
             continue
         specialty = name[len(passed)+1:]
         if specialty in ('alternative','strength','causality','causality-proof','continuity','story-critique','story-critique-retry'):
-            row['specialists'][specialty] = check_specialist(specialty,inputs(db,cid),final)
+            submitted = inputs(db,cid)
+            row['specialists'][specialty] = check_specialist(specialty,submitted,final)
+            if specialty.startswith('story-critique'):
+                plan = submitted.get('storyPlan') or {}
+                row['composition'] = {
+                    'frame':plan.get('frame'),
+                    'beats':[{'actor':b['actor'],'action':b['action'],'source':b['source']} for b in plan.get('beats',[])],
+                }
     if 'hook' in final.get('allowedTypes',[]) and not any(s.startswith('story-critique') for s in row['specialists']):
         raise ValueError('the final storytelling draft did not reach a story critic')
     return row
