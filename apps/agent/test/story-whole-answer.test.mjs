@@ -14,17 +14,14 @@ const first={segments:[
 ]}
 const revised={segments:[first.segments[0],{type:'fact',text:'想把书卖给店员的是小夏。',sources:[1]}]}
 const recovered={segments:[{type:'fact',text:'晴、明在等车。另一路上，小夏想把书卖给店员。',sources:[0,1]}]}
-const evidence={facets:[
-  {part:'谁在候车',extracts:[{cardId:cards[0].id,passage:0}]},
-  {part:'谁打算卖书',extracts:[{cardId:cards[1].id,passage:1}]},
-]}
+const evidence={rows:[[0,0],[1,1]]}
 const excerpt='晴和明在车站候车。\n\n小夏想把书卖给店员。'
 const stages=['compose','verify','revise','recheck','sources','recompose','recomposed-check','excerpt-check']
 const issue='第二段的“两人”接在晴和明后面，读者会以为是他们想卖书。'
 
-async function exercise(stop, overrides={}) {
+async function exercise(stop, overrides={}, options={}) {
   const calls=[]
-  const result=await wholeAnswer({question,language:'zh',context:{chapter:'ch'},cards,primaryIds:[cards[0].id],intent,
+  const result=await wholeAnswer({question,language:'zh',context:{chapter:'ch'},cards,primaryIds:[cards[0].id],intent,...options,
     phase:async(stage,instructions,role,payload)=>{
       calls.push({stage,role,payload})
       assert.ok(instructions.length)
@@ -83,10 +80,10 @@ test('checks the final concatenated excerpt and exact paragraph references even 
 })
 
 test('rejects an excerpt with the wrong antecedent even after each sentence was selected from a cited source',async()=>{
-  const unsafe={facets:[evidence.facets[0],{part:'谁打算卖书',extracts:[{cardId:cards[1].id,passage:0}]}]}
-  const run=await exercise('reject',{sources:unsafe})
-  assert.deepEqual(run.calls.map(c=>c.stage),stages)
-  assert.equal(run.calls.at(-1).payload.answer,'晴和明在车站候车。\n\n两人走进旧书店。')
+  const unsafe={rows:[[0,0],[1,0]]}
+  const run=await exercise('reject',{sources:unsafe,'excerpt-revise':revised})
+  assert.deepEqual(run.calls.map(c=>c.stage),[...stages.slice(0,-1),'excerpt-revise','excerpt-recheck'])
+  assert.equal(run.calls.at(-2).payload.extracts.map(s=>s.text).join('\n\n'),'晴和明在车站候车。\n\n两人走进旧书店。')
   assert.equal(run.result,undefined)
 })
 
@@ -95,4 +92,34 @@ test('malformed editor JSON can be recovered, and a bare approval cannot publish
   assert.deepEqual(run.calls.map(c=>c.stage),stages.filter(s=>s!=='verify'))
   assert.ok(run.calls.find(c=>c.stage==='revise').payload.issues.length)
   assert.equal(run.result,undefined)
+})
+
+
+test('an irrelevant hypothesis outside the requested mode is removed before the full verifier reads actual text',async()=>{
+  const offTopic={type:'hypothesis',text:'假如当时换个办法，也许不会如此。',sources:[0]}
+  const run=await exercise('verify',{compose:{segments:[...revised.segments,offTopic]}})
+  expectAnswer(run,'verify',revised.segments.map(s=>s.text).join('\n\n'))
+  assert.deepEqual(run.calls[0].payload.allowedTypes,['fact','interpretation'])
+})
+
+test('malformed source selection uses real bounded passages to recompose and recheck',async()=>{
+  for(const malformed of [{facies:[]},{rows:[[20,3]]},{rows:[['0',0]]},{}]) {
+    const run=await exercise('recomposed-check',{sources:malformed})
+    const seeds=run.calls.find(c=>c.stage==='recompose').payload.extracts
+    assert.ok(seeds.length && seeds.length<=6)
+    for(const seed of seeds)assert.ok(cards[seed.sources[0]].text.includes(seed.text))
+    expectAnswer(run,'recomposed-check',recovered.segments[0].text)
+  }
+})
+
+test('resolves a named person using adjacent same-chapter evidence before independent verification; no edition cast is sent',async()=>{
+  const answer='阿杰也在对街，小夏想把书卖给店员。'
+  const local={segments:[{type:'fact',text:answer,sources:[1]}]}
+  const run=await exercise('verify',{compose:local},{castNames:['阿杰','未公开的名字']})
+  expectAnswer(run,'verify',answer)
+  assert.deepEqual(run.calls.at(-1).payload.segments[0].sources,[1,0])
+  assert.ok(!JSON.stringify(run.calls).includes('未公开的名字'))
+  const unresolved=await exercise('recheck',{compose:{segments:[{type:'fact',text:'无关人物站在门口。',sources:[0]}]}},{castNames:['无关人物']})
+  assert.deepEqual(unresolved.calls.map(c=>c.stage),['compose','revise','recheck'])
+  assert.ok(unresolved.calls[1].payload.issues.some(issue=>issue.includes('无关人物')))
 })
