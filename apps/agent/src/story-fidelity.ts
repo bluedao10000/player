@@ -1,5 +1,5 @@
 import {
-  checkedStoryParts, copiesSourcePassage, rendererInput, storyCriticInstructions, supportsStyleClaim,
+  checkedStoryParts, copiesSourcePassage, rendererInput, sourcePassages, storyCriticInstructions, supportsStyleClaim,
   type Assertion, type Segment, type StoryIntent,
 } from './story-intelligence.ts'
 
@@ -106,11 +106,27 @@ export const narrativeAuditInstructions = [
   'coverage 为每个提纲 beat 填上实际覆盖它的已批准句 index。句子必须保留该项的关键细节、含义及证据，抽象改述丢掉变化或结果不算覆盖。支持该 beat 的 proofs 使用与其证据摘句相同的短引文或包含该短引文的出处。若未覆盖，填空数组。additionalOmissions 填写独立发现的提纲外关键遗漏，使用 part（原问连续短语）、kind 和 sources（逐字短引文和原卡 ID）；没有遗漏填空数组。',
   'missing 只能写确实无法核实的原问连续短语。某项已知一部分，只填未能回答的具体缺口。答案漏写的已知事实属于 coverage 或 additionalOmissions，不放入 missing。索引从零开始。',
   '只返回 JSON {"approved":[{"index":0,"proofs":[{"cardId":"原卡 ID","quote":"逐字短引文"}],"styleClaims":[{"scope":"scope","dimension":"dimension"}]}],"coverage":[{"beatId":"q1:1","indexes":[0]}],"missing":[],"additionalOmissions":[{"part":"原问短语","kind":"fact|interpretation","sources":[{"cardId":"原卡 ID","quote":"逐字短引文"}]}]}。',
+  '优先使用输入原文的 sources 编号，proofs 每项填 {source:整数,sentence:整数}，表示该卡的第几句，从零开始。引用不同句子可各列一次。不要重抄卡号或改写出处。只有实际输入的 narrativePlan.facets 里的 beat id 才能出现在 coverage；没有提纲则传空数组。合法句子可以引用与提纲相同原文的已审断言或已发布原段。不要把叙事先后混同于伏笔。区分因果推断与说明证据局限。',
 ].join('\n')
+
+export function auditSources(cards: Assertion[]) {
+  return cards.map((card, source) => ({source, id:card.id, sentences:sourcePassages(card)}))
+}
+
+function expandIndexedProofs(proofs: unknown, cards: Assertion[]) {
+  if (!Array.isArray(proofs)) return []
+  return proofs.map(proof => {
+    const ref = record(proof)
+    if (!Number.isInteger(ref?.source) || !Number.isInteger(ref?.sentence)) return proof
+    const card = cards[ref!.source as number]
+    const quote = card && sourcePassages(card)[ref!.sentence as number]
+    return quote ? {cardId:card.id, quote} : undefined
+  })
+}
 
 // A direct observation cannot by itself prove exemption from an obligation.
 const exemption = /不必|无[需须]|不需要|用不着|免于|免予|\b(?:need not|needn't|(?:do(?:es)? not|don’t|doesn’t|don't|doesn't) need to|not required to)\b/i
-const distancing = /(?:不能|无法|不足以|并不|不等于)(?:由此|据此|直接)?(?:推出|推断|判断|认定|说明|证明|意味着)?[^。？?！!.]{0,12}$|(?:cannot|can't|does not|doesn’t|doesn't) (?:infer|assume|show|establish|mean|prove)[^.!?]{0,28}$/i
+const distancing = /(?:不能|无法|不足以|并不|不等于|并非|不代表)(?:由此|据此|直接)?(?:推出|推断|判断|认定|说明|证明|意味着)?[^。？?！!.]{0,12}$|(?:cannot|can't|does not|doesn’t|doesn't) (?:infer|assume|show|establish|mean|prove)[^.!?]{0,28}$/i
 
 function claimsExemption(text: string) {
   const expression = new RegExp(exemption, 'gi')
@@ -139,9 +155,12 @@ export function checkNarrativeFidelity(report: unknown, parts: Segment[], cards:
     if (intent.primary === 'get_style_profile' && part.type === 'interpretation' &&
       part.cardIds.some(id => cards.get(id)?.domain === 'style') && !item.styleClaims.length) continue
     if (!item.styleClaims.every(claim => supportsStyleClaim(part, assertions, claim))) continue
-    const checked = checkedStoryParts({approved: [{index: 0, proofs: item.proofs}]}, [part], cards, question)
-    if (checked.kept.length && (part.type === 'hook' || !copiesSourcePassage(part.text, assertions))) {
-      const proofs = (item.proofs as unknown[]).flatMap(proof => {
+    const expanded = expandIndexedProofs(item.proofs, assertions)
+    const checked = checkedStoryParts({approved: [{index: 0, proofs: expanded}]}, [part], cards, question)
+    const shortPerspective = intent.primary === 'get_character_state' && part.type === 'fact' && [...part.text].length <= 75 &&
+      part.cardIds.every(id => cards.get(id)?.knowledgeScope)
+    if (checked.kept.length && (part.type === 'hook' || shortPerspective || !copiesSourcePassage(part.text, assertions))) {
+      const proofs = expanded.flatMap(proof => {
         const ref = record(proof)
         return typeof ref?.cardId === 'string' && typeof ref.quote === 'string' ? [{cardId: ref.cardId, quote: ref.quote.trim()}] : []
       })
@@ -173,9 +192,21 @@ export function checkNarrativeFidelity(report: unknown, parts: Segment[], cards:
       const entry = byIndex.get(index)
       return entry && entry.part.type !== 'hook' && entry.part.type !== 'hypothesis' ? entry.proofs : []
     })
-    if (beat.sources.every(source => proofs.some(proof => proof.cardId === source.cardId &&
-      cards.get(proof.cardId)?.text.includes(proof.quote) && proof.quote.length >= 2 &&
-      proof.quote.includes(source.quote)))) covered.add(beat.id)
+    // The planner can quote a whole sentence while the verifier cites multiple
+    // shorter spans. Require the same source (or its published underlying card)
+    // and enough matching source text to cover the indexed claim.
+    if (beat.sources.every(source => {
+      const basis = cards.get(source.cardId)!
+      const matches = proofs.filter(proof => {
+        const card = cards.get(proof.cardId)
+        return card && (source.cardId === proof.cardId || card.evidenceIds.includes(source.cardId) ||
+          basis.evidenceIds.includes(proof.cardId)) && card.text.includes(proof.quote)
+      })
+      if (matches.some(proof => proof.quote.includes(source.quote))) return true
+      const fragments = source.quote.split(/[，,。；;！？!?]+/u).map(p=>p.trim()).filter(Boolean)
+      return fragments.length > 0 && fragments.every(fragment => matches.some(proof =>
+        proof.quote.includes(fragment) || fragment.includes(proof.quote) && proof.quote.length >= Math.max(3,fragment.length*0.55)))
+    })) covered.add(beat.id)
   }
   if (seen.size !== beats.size) valid = false
 

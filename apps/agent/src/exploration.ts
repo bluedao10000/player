@@ -24,7 +24,7 @@ import type { ExplorationArtifact, ExplorationCard } from '@anime/shared/explora
 import { allowsPublicResearch, checkedStoryParts, copiesSourcePassage, domainTools, isAssertion, rendererInput, rendererInstructions, renderSegments, reviewedChapterExcerpt, reviewedStoryFacets, sourcePassages,
   storyCriticInstructions, storyGap, storyIntent, storySegments, storySourceInstructions, type Assertion, type DomainTool, type StoryIntent } from './story-intelligence.ts'
 import { collectionTools, publishedPassage, storyQuestions } from './story-reasoning.ts'
-import { checkNarrativeFidelity, narrativeAuditInstructions, narrativePlanInput, narrativePlanInstructions, parseNarrativePlan, repairNarrativePlan } from './story-fidelity.ts'
+import { auditSources, checkNarrativeFidelity, narrativeAuditInstructions, narrativePlanInput, narrativePlanInstructions, parseNarrativePlan, repairNarrativePlan } from './story-fidelity.ts'
 import { PinnedModelUnavailable, submitContentStep } from './durable-content.ts'
 import { readRequestText } from './request-body.ts'
 
@@ -608,8 +608,8 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
   let chapterCards: Assertion[] = []
   let related: Assertion[] = []
   if (v21 && intent.primary !== 'get_character_state' && !intent.readerTheory && input.chapter &&
-      object(collect.parsed) && (collect.parsed.needsPassages === true || !primary.length && Array.isArray(collect.parsed.facets))) {
-    const keyword = readerText(collect.parsed.query,100,true) ? collect.parsed.query.trim() : ''
+      (!object(collect.parsed) || collect.parsed.needsPassages === true || !primary.length && Array.isArray(collect.parsed.facets))) {
+    const keyword = object(collect.parsed) && readerText(collect.parsed.query,100,true) ? collect.parsed.query.trim() : ''
     const scoped = await requiredLookup(harness, conversation, input.turnId, {tool:'get_context', query:keyword || input.question}, signal, true)
     if (scoped.failed) throw Error('章节资料暂时无法读取')
     events.push({tool:'get_context', count:1})
@@ -638,8 +638,27 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
   }, ctx)
   const narrator = await harness.conversation(narratorId, ctx)
   if (!narrator) throw Error('作品讲述回合不存在')
+  // A previous chapter appearing in a broad domain scan cannot establish a
+  // narrative link to this scene without evidence connecting it to this chapter.
+  if (v21 && intent.primary === 'get_narrative_links' && input.chapter && !intent.readerTheory) {
+    const inChapter = (card:Assertion) => card.evidenceIds.some(id=>id.split('/')[2] === input.chapter)
+    if (primary.some(inChapter)) {
+      for (const card of assertions.values()) if (!inChapter(card) &&
+        !card.links?.some(link=>assertions.get(link.targetId)?.evidenceIds.some(id=>id.split('/')[2]===input.chapter))) assertions.delete(card.id)
+      primary = primary.filter(card=>assertions.has(card.id))
+    }
+  }
+  if (v21 && intent.mode === 'storytelling' && /开场|开头|\bopening\b/i.test(input.question) &&
+      !/结尾|如何发展|后来|ending|what followed/i.test(input.question)) {
+    const first = chapterCards.find(card=>card.position === 1)
+    if (first) {
+      for (const card of assertions.values()) if (!card.evidenceIds.every(id=>id===first.id)) assertions.delete(card.id)
+      primary = primary.filter(card=>assertions.has(card.id))
+      if (!primary.length) primary = [first]
+    }
+  }
   const cards = [...assertions.values()]
-  const primaryCardIds = [...new Set(primary.map(card => card.id))]
+  const primaryCardIds = [...new Set(primary.flatMap(card => [card.id, ...card.evidenceIds.filter(id=>assertions.has(id))]))]
   const scope = {primaryCardIds, chapter: input.chapter, scene: input.scene}
   async function reviewer(field: 'localAudit' | 'sourceReview' | 'storyPlanner') {
     const id = await harness.commit(async tx => {
@@ -676,7 +695,7 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
       id,text,assertionType,subject,object,perspective,knowledgeScope,predicate,
       links:links?.map(link=>link.kind),
     })), segments: segments.map((segment, index) => ({...segment, index})),
-    ...(v21 && {narrativePlan:plan, reasoning:facets, styleProfile:draftInput.styleProfile}),
+    ...(v21 && {narrativePlan:plan ?? null, sources:auditSources(cards), reasoning:facets, styleProfile:draftInput.styleProfile}),
     missing: object(parsed) && Array.isArray(parsed.missing) ? parsed.missing.slice(0,3) : [],
   }
   const report = segments.length ? (await submitPhase(harness, await reviewer('localAudit'), input, input.turnId + '/story/check',
@@ -684,7 +703,7 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
   const fidelity = v21 && report ? checkNarrativeFidelity(report,segments,assertions,input.question,plan,intent) : undefined
   let audited = fidelity
   let checked = v21 ? {kept: [] as typeof segments, missing: [] as string[]} : checkedStoryParts(report, segments, assertions, input.question)
-  if (fidelity?.valid && fidelity.omitted.length && fidelity.kept.length) {
+  if (fidelity && (fidelity.omitted.length || !fidelity.valid) && segments.length) {
     plan = repairNarrativePlan(plan, fidelity.omitted)
     const repaired = await submitPhase(harness,narrator,input,input.turnId + '/story/revise',JSON.stringify({
       ...draftInput, narrativePlan:plan, retained:fidelity.kept, omitted:fidelity.omitted,
@@ -697,7 +716,8 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
         missing:object(repaired.parsed) && Array.isArray(repaired.parsed.missing) ? repaired.parsed.missing : [],
       }),signal,'review')
       const candidate = checkNarrativeFidelity(reviewed.parsed,revised,assertions,input.question,plan,intent)
-      if (candidate.valid && candidate.omitted.length < fidelity.omitted.length &&
+      if (candidate.valid && (!fidelity.valid || candidate.omitted.length < fidelity.omitted.length ||
+        candidate.omitted.length === fidelity.omitted.length && candidate.kept.length > fidelity.kept.length) &&
         candidate.kept.some(part => part.cardIds.some(id => primaryCardIds.includes(id)))) audited = candidate
     }
   }
@@ -713,11 +733,15 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
     const passages = new Map(cards.map(card => [card.id, sourcePassages(card)]))
     const recovery = (await submitPhase(harness, await reviewer('sourceReview'), input, input.turnId + '/story/sources', JSON.stringify({
       ...scope, task: 'recover-story', question: input.question, mode: intent.mode,
+      ...(v21 && {parts, omitted:audited?.omitted, instruction:'part 可直接填 parts 的整数下标。只选与原问题有关且能回答该小问的原句。'}),
       counterfactual: !!intent.counterfactual, readerTheory: !!intent.readerTheory,
       assertions: cards.map(({id, title, assertionType, domain, subject, object, perspective, knowledgeScope, predicate}) =>
         ({id, title, assertionType, domain, subject, object, perspective, knowledgeScope, predicate, passages: passages.get(id)})),
     }), signal, 'review')).parsed
-    checked = reviewedStoryFacets(recovery, assertions, passages, input.question)
+    const selected = v21 && object(recovery) && Array.isArray(recovery.facets) ? {facets:recovery.facets.map(facet =>
+      object(facet) && typeof facet.part==='number' && Number.isInteger(facet.part) && parts[facet.part] ?
+        {...facet,part:parts[facet.part]} : facet)} : recovery
+    checked = reviewedStoryFacets(selected, assertions, passages, input.question)
     const gaps = audited?.omitted ?? []
     // The independent selector returns exact source sentences. Keep an already
     // approved paraphrase only when the selector restores every missing beat.
