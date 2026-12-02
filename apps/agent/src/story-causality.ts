@@ -32,6 +32,14 @@ function excerpt(text: string, value: unknown) {
   return quote.length>1 && /[\p{L}\p{N}]/u.test(quote) && text.includes(quote) ? quote : ''
 }
 
+function sentences(text: string) {
+  return text.split(/(?<=[。！？!?])|(?<=\.)\s+(?=[A-Z])/u).map(part=>part.trim()).filter(Boolean)
+}
+
+function anchor(text: string, quote: unknown, index: unknown) {
+  return typeof index === 'number' && Number.isInteger(index) ? sentences(text)[index] : excerpt(text,quote)
+}
+
 export async function checkCausality(stage: string, question: string, segments: readonly Segment[], cards: ReadonlyMap<string,Assertion>, phase: Phase): Promise<string[]> {
   const asksReason = causalQuestion.test(question)
   const paragraphs = segments.flatMap(({type,text,cardIds},i)=>{
@@ -46,35 +54,44 @@ export async function checkCausality(stage: string, question: string, segments: 
   if (!paragraphs.length) return []
 
   const report = await phase(stage+'-causality',instructions,'verifier',{question,paragraphs})
-  const incomplete = ['请逐段用实际所引出处核对所知、原有打算、实际行动与因果。保留已证实的部分，只限定出处没有连起来的关系。']
-  if (!record(report) || !Array.isArray(report.rows) || report.rows.length!==paragraphs.length) return incomplete
+  const reviewed = assess(report)
+  if (reviewed) return reviewed
+  // Exact quotation is a transport detail. Let the verifier identify the same
+  // immutable input sentences by index if its first response paraphrased one.
+  const indexed = paragraphs.map(paragraph=>({...paragraph, sentences:sentences(paragraph.text),
+    sources:paragraph.sources.map(source=>({...source,sentences:sentences(source.text)}))}))
+  const repaired = await phase(stage+'-causality-proof',instructions+' 原回执的下标或逐字短引无法定位。重新读原问和各段所引来源，必要时用 claimSentence 替代 claim、用 sourceSentence 替代 quote，均为对应 sentences 的零起始下标。保留相同的因果判断标准。','verifier',{question,paragraphs:indexed})
+  return assess(repaired) ?? ['请逐段用实际所引出处核对所知、原有打算、实际行动与因果。保留已证实的部分，只限定出处没有连起来的关系。']
 
-  const seen = new Set<number>()
-  const issues: string[] = []
-  for (const row of report.rows) {
-    if (!record(row)) return incomplete
-    const item = paragraphs.find(paragraph=>paragraph.i===row.i)
-    if (!item || seen.has(item.i)) return incomplete
-    seen.add(item.i)
-    if (row.ok===true) {
-      if (!Array.isArray(row.proofs) || !row.proofs.length) return incomplete
-      for (const proof of row.proofs) {
-        if (!record(proof) || typeof proof.relation!=='string' || !relations.has(proof.relation) ||
-            typeof proof.source!=='number' || !Number.isInteger(proof.source)) return incomplete
-        const claim = excerpt(item.text,proof.claim)
-        const source = item.sources[proof.source]
-        if (!claim || !source || !excerpt(source.text,proof.quote)) return incomplete
-        const groundedFact = source.kind==='assertion' && source.assertionType==='fact' &&
-          source.evidenceIds?.length && source.evidenceIds.every(id=>typeof id==='string' && id.trim())
-        if (proof.relation==='cause' && source.kind!=='evidence' && !groundedFact) {
-          issues.push(`第 ${item.i+1} 段的“${[...claim].slice(0,75).join('')}”：请引用明确连起原因与结果的作品原文或有原文依据的已审事实断言，或把有据推测和已证事实分开。`)
+  function assess(report: unknown): string[] | undefined {
+    if (!record(report) || !Array.isArray(report.rows) || report.rows.length!==paragraphs.length) return
+    const seen = new Set<number>()
+    const issues: string[] = []
+    for (const row of report.rows) {
+      if (!record(row)) return
+      const item = paragraphs.find(paragraph=>paragraph.i===row.i)
+      if (!item || seen.has(item.i)) return
+      seen.add(item.i)
+      if (row.ok===true) {
+        if (!Array.isArray(row.proofs) || !row.proofs.length) return
+        for (const proof of row.proofs) {
+          if (!record(proof) || typeof proof.relation!=='string' || !relations.has(proof.relation) ||
+              typeof proof.source!=='number' || !Number.isInteger(proof.source)) return
+          const claim = anchor(item.text,proof.claim,proof.claimSentence)
+          const source = item.sources[proof.source]
+          if (!claim || !source || !anchor(source.text,proof.quote,proof.sourceSentence)) return
+          const groundedFact = source.kind==='assertion' && source.assertionType==='fact' &&
+            source.evidenceIds?.length && source.evidenceIds.every(id=>typeof id==='string' && id.trim())
+          if (proof.relation==='cause' && source.kind!=='evidence' && !groundedFact) {
+            issues.push(`第 ${item.i+1} 段的“${[...claim].slice(0,75).join('')}”：请引用明确连起原因与结果的作品原文或有原文依据的已审事实断言，或把有据推测和已证事实分开。`)
+          }
         }
+        continue
       }
-      continue
+      const claim = anchor(item.text,row.claim,row.claimSentence)
+      if (row.ok!==false || !claim || typeof row.why!=='string' || !row.why.trim()) return
+      issues.push(`第 ${item.i+1} 段的“${[...claim].slice(0,75).join('')}”：${[...row.why.trim()].slice(0,160).join('')}`)
     }
-    const claim = excerpt(item.text,row.claim)
-    if (row.ok!==false || !claim || typeof row.why!=='string' || !row.why.trim()) return incomplete
-    issues.push(`第 ${item.i+1} 段的“${[...claim].slice(0,75).join('')}”：${[...row.why.trim()].slice(0,160).join('')}`)
+    return issues
   }
-  return issues
 }
