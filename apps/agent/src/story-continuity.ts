@@ -339,11 +339,28 @@ function sourceClauses(cards: readonly Assertion[], names: readonly string[]) {
   })
 }
 
+// A short given name is safe to resolve only when an in-scope factual
+// assertion and its own original passage identify the same sentence subject.
+function shortSubjects(cards: readonly Assertion[], names: readonly string[]) {
+  const originals = new Map(cards.filter(card=>card.kind === 'evidence').map(card=>[card.id,card]))
+  const aliases = new Map<string,string>()
+  for (const name of names) {
+    const [short,rest] = name.split(/[·・]/u)
+    if (!rest || !short || names.some(other=>other !== name && (other === short || other.startsWith(short+'·') || other.startsWith(short+'・')))) continue
+    if (cards.some(card=>card.kind === 'assertion' && card.assertionType === 'fact' && card.subject &&
+      card.text.startsWith(short) && !card.text.startsWith(name) &&
+      card.evidenceIds.some(id=>originals.get(id)?.text.startsWith(name)))) aliases.set(short,name)
+  }
+  return aliases
+}
+
 function actionIdentityIssue(items: readonly Segment[], cards: readonly Assertion[], names: readonly string[]) {
   if (!names.length) return
   const sourceRows = sourceClauses(cards,names)
   const cardIndexes = new Map(cards.map((card,index)=>[card.id,index]))
-  for (const clause of clauses(items.map(item=>item.text),names)) {
+  const aliases = shortSubjects(cards,names)
+  const localNames = [...new Set([...names,...aliases.keys()])]
+  for (const clause of clauses(items.map(item=>item.text),localNames)) {
     // Unmarked continuations participate as well as overt pronouns. Explicitly
     // named claims are checked by the regular whole-answer support reviewer.
     if (clause.explicit) continue
@@ -361,7 +378,8 @@ function actionIdentityIssue(items: readonly Segment[], cards: readonly Assertio
     const proof = candidates[0]
     if (!proof || candidates.some(candidate=>!sameActors(candidate.original.actors,proof.original.actors))) continue
     const expected = proof.original.actors
-    if (sameActors(clause.actors,expected)) continue
+    const actors = clause.actors.map(actor=>aliases.get(actor) ?? actor).sort()
+    if (sameActors(actors,expected)) continue
     // When no subject can be recovered lexically, restrict this guard to a
     // pronoun or a clearly eventive construction. Nominal examples need the
     // semantic review, even when they mention an action as an object.

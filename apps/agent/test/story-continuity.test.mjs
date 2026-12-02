@@ -298,3 +298,13 @@ test('only allows a reviewer to set aside an unrequested limit, preserving factu
   const ask = '能够据此确定全剧的风格吗'
   assert.equal((await run({events:[],limits:[{...limit,index:0,part:ask}]},[{...omit,part:ask,index:0}])).issues.length,1)
 })
+
+test('preserves the subject of a reported belief and a later passive when the assertion uses a grounded short name',async()=>{
+  const original=passage(1,'露·晨星追查车队，却不知道对方已经被周勤带走，结果反被周勤抓住。')
+  const assertion={...passage(2,'露追查车队时并不知道车夫已经被带走。'),kind:'assertion',subject:'tracker',evidenceIds:[original.id]}
+  const cards=[original,assertion,passage(3,'许立留在车站。')]
+  const read=text=>checkStoryContinuity({question:'当时发生了什么？',cards,castNames:['露·晨星','周勤','许立'],
+    items:[fact(text,...cards)],stage:'verify',phase:noCall})
+  assert.deepEqual(await read('露追查车队时，并不知车夫已经被周勤带走，结果反被周勤抓住。'),{issues:[]})
+  assert.ok((await read('露追查车队。许立赶到，结果反被周勤抓住。')).issues.length)
+})
