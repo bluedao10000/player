@@ -260,10 +260,11 @@ func (s service) runExploration(ctx context.Context, reader string, job exploreJ
 		return explorationReply{}, resp.StatusCode == 202 || resp.StatusCode == 502 || resp.StatusCode == 503 || resp.StatusCode == 504, fmt.Errorf("agent HTTP %d", resp.StatusCode)
 	}
 	var out struct {
-		GapCode  string
-		Answer   string
-		CardIDs  []string
-		Artifact *exploreArtifact
+		FinalReviewed bool `json:"finalReviewed"`
+		GapCode       string
+		Answer        string
+		CardIDs       []string
+		Artifact      *exploreArtifact
 	}
 	const maxReplyBytes = 192 << 10
 	body, err := io.ReadAll(io.LimitReader(resp.Body, maxReplyBytes+1))
@@ -303,6 +304,13 @@ func (s service) runExploration(ctx context.Context, reader string, job exploreJ
 		}
 		cards = append(cards, card)
 		delete(byID, id)
+	}
+	if out.FinalReviewed {
+		reply, retry, err := s.finalStoryReply(ctx, job.version, job.Question, out.Answer, out.Artifact, cards)
+		if err == nil && len(reply.Cards) == 0 {
+			log.Printf("exploration %s rejected final story cast", job.Run)
+		}
+		return reply, retry, err
 	}
 	if out.Artifact == nil {
 		out.Artifact = sourceAnswerCard(job.Question, cards)
