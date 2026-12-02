@@ -47,16 +47,25 @@ func addsCastMember(names []string, text, proof string) bool {
 	})
 }
 
+func questionStoryGap(question string) string {
+	for _, code := range []string{"story_scope", "character_knowledge", "reader_theory"} {
+		if gap := domain.StoryGap(question, code); gap != "" {
+			return gap
+		}
+	}
+	return ""
+}
+
 // Final-reviewed text is an authenticated Pi result. Persist only the exact visible
 // blocks covered by its review and the union of their turn-bound citations.
-func (s service) finalStoryReply(ctx context.Context, version int64, question, answer string, artifact *exploreArtifact, cards []domain.Card) (explorationReply, bool, error) {
+func finalStoryReply(names []string, gap, answer string, artifact *exploreArtifact, cards []domain.Card) (explorationReply, error) {
 	if artifact == nil || !artifact.valid(cards) || len(cards) == 0 {
-		return explorationReply{}, false, errors.New("invalid final story artifact")
+		return explorationReply{}, errors.New("invalid final story artifact")
 	}
 	byID := make(map[string]domain.Card, len(cards))
 	for _, c := range cards {
 		if c.Kind != "assertion" && c.Kind != "evidence" {
-			return explorationReply{}, false, errors.New("invalid final story source")
+			return explorationReply{}, errors.New("invalid final story source")
 		}
 		byID[c.ID] = c
 	}
@@ -69,11 +78,7 @@ func (s service) finalStoryReply(ctx context.Context, version int64, question, a
 		}
 	}
 	if strings.Join(parts, "\n\n") != answer || len(used) != len(cards) {
-		return explorationReply{}, false, errors.New("final story answer does not match reviewed items and citations")
-	}
-	names, err := s.editionCastNames(ctx, version)
-	if err != nil {
-		return explorationReply{}, true, err
+		return explorationReply{}, errors.New("final story answer does not match reviewed items and citations")
 	}
 	for _, item := range artifact.Items {
 		excerpts := make([]string, 0, len(item.CardIDs))
@@ -83,17 +88,10 @@ func (s service) finalStoryReply(ctx context.Context, version int64, question, a
 		if addsCastMember(names, item.Text, strings.Join(excerpts, "\n")) {
 			// Replacing a paragraph here would bypass the independent whole-answer
 			// review (and could change the antecedent of the following paragraph).
-			gap := "这个细节还没法确认。"
-			for _, code := range []string{"story_scope", "character_knowledge", "reader_theory"} {
-				if scoped := domain.StoryGap(question, code); scoped != "" {
-					gap = scoped
-					break
-				}
-			}
-			return explorationReply{Answer: gap, Cards: []domain.Card{}}, false, nil
+			return explorationReply{Answer: gap, Cards: []domain.Card{}}, nil
 		}
 	}
-	return explorationReply{Answer: answer, Cards: cards, Artifact: artifact}, false, nil
+	return explorationReply{Answer: answer, Cards: cards, Artifact: artifact}, nil
 }
 
 func correctStoryCast(names []string, cards map[string]domain.Card, question, answer string, artifact *exploreArtifact) string {
