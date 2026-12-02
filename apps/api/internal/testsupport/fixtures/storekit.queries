@@ -11,3 +11,17 @@ SELECT count(*),extract(epoch FROM max(ends_at-starts_at))/3600 FROM reader_stor
 SELECT EXISTS(SELECT FROM reader_paid_periods a JOIN reader_paid_periods b
  ON a.reader_id=b.reader_id AND a.starts_at<b.ends_at AND b.starts_at<a.ends_at AND a.starts_at<>b.starts_at)
  OR count(DISTINCT starts_at)<>3 OR max(ends_at)-min(starts_at)<>interval '2160 hours' FROM reader_paid_periods
+
+-- name: CreateHistoricalPlusOrder
+INSERT INTO reader_plan_orders(reader_id,plan,amount_fen,credits,app_id,seller_id,created_at,expires_at)
+SELECT $1,id,price_fen,credits,'test-app','test-seller',$2::timestamptz - interval '1 minute',$2::timestamptz + interval '14 minutes'
+FROM reader_plans WHERE id='plus' RETURNING id
+
+-- name: PaidPeriodCoverage
+WITH coverage AS (
+ SELECT count(*) AS periods, range_agg(tstzrange(starts_at,ends_at,'[)')) AS spans
+ FROM reader_paid_periods WHERE reader_id=$1
+)
+SELECT periods, (SELECT coalesce(sum(extract(epoch FROM upper(span)-lower(span))),0)/3600
+                 FROM unnest(spans) AS span)
+FROM coverage

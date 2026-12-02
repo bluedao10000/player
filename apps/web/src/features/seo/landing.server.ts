@@ -7,7 +7,7 @@ import {
   type WorldOverview,
 } from '@anime/shared/knowledge'
 import { chapterReading } from '../reader/chapter-reading'
-import { readableChapters } from '../worlds/work-chat-data'
+import { readableChapters, scopeOf } from '../worlds/work-chat-data'
 import { imageUrl, imageVariant } from '../../lib/images'
 import {
   discoverDirectory,
@@ -40,15 +40,14 @@ type Head = ReturnType<typeof chapterHead>
 // The static gateway also serves readers with JavaScript disabled. Use the
 // published opening only; later scenes stay behind intentional navigation.
 function publicWorkBody(world: WorldOverview) {
-  const { work, completed_scope } = world
+  const { work } = world
   const chapters = readableChapters(world)
   const opening = chapters[0]
   const scene = opening && world.scenes.find(s => s.chapter_slug === opening.slug && publicDetail.test(s.href))
   const hero = imageUrl(work.hero_asset_key)
   const sceneImage = imageUrl(scene?.image)
   const setting = world.reader_intro?.setting || world.world_setting
-  const range = completed_scope && work.format !== 'film'
-    ? `已收录第 ${completed_scope.first}–${completed_scope.last} 集` : ''
+  const range = scopeOf(world, chapters.length)
   const meta = [work.edition_label, range].filter(Boolean).map(escape).join(' · ')
   const banner = hero ? `<noscript><img class="folio-static-hero" src="${escape(imageVariant(hero, 1200))}" width="1200" height="500" alt=""></noscript>` : ''
   const first = opening && publicDetail.test(opening.href) ? `<section><h2>${escape(opening.title)}</h2><p>${escape(opening.intro)}</p><a href="${escape(opening.href)}">开始阅读</a></section>` : ''

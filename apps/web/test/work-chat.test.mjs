@@ -157,7 +157,7 @@ test('the reference shelf keeps the version and actual opening cast visible, and
   const sidebar = html.match(/<aside[^>]*aria-label="剧情线索"[^>]*>([\s\S]*?)<\/aside>/)?.[1]
   assert.ok(sidebar)
   const [visible, materials] = sidebar.split('<details')
-  assert.match(visible, /作品资料/)
+  assert.match(visible, /作品档案/)
   assert.match(visible, /href="\/work\/naruto-tv-2002\/character\/iruka\?explore=1"/)
   assert.match(visible, /href="\/work\/naruto-tv-2002\/character\/naruto\?explore=1"/)
   assert.doesNotMatch(visible, /卡卡西|木叶的历代火影|第七班的结成经过/)
@@ -362,7 +362,7 @@ test('incomplete world fixtures have no composer; published empty worlds can ask
   const published = { ...empty, work: { ...empty.work, work_id: 'c2cd141e-43ac-4130-804d-afcfb7f07d15' } }
   const markup = renderToStaticMarkup(createElement(WorkPage, { ...published, search: '?explore=1' }))
   assert.equal((markup.match(/<textarea\b/g) ?? []).length, 1)
-  assert.match(markup, /这里找不到的线索，会再上网查/)
+  assert.match(markup, /找不到出处时会再上网查/)
   assert.doesNotMatch(markup, /aria-label="快捷提问"|可聊 0 篇/)
   const invalid = { ...published, work: { ...published.work, slug: 'missing/edition' } }
   assert.doesNotMatch(renderToStaticMarkup(createElement(WorkPage, { ...invalid, search: '?explore=1' })), /<textarea\b/)
@@ -484,7 +484,7 @@ test('source panel shows the selected turn’s actual web attempts; only cited p
   assert.match(body, /官方新闻稿/)
   assert.doesNotMatch(body, /候选资料页|先前查找的词/)
   const panel = html.match(/<aside class="wc-side wc-right"[\s\S]+?<\/aside>/)[0]
-  assert.match(panel, /作品资料/)
+  assert.match(panel, /作品档案/)
   assert.doesNotMatch(panel, /作品 官方公告|候选资料页/)
   const { ResearchPanel } = await vite.ssrLoadModule('/src/features/worlds/answer-research.tsx')
   const drawer = renderToStaticMarkup(createElement(ResearchPanel, { turn, linkTo: props.linkTo }))
@@ -506,7 +506,7 @@ test('the selected scene offers only questions about this scene and the overview
   const welcome = html.match(/class="wc-welcome">([\s\S]*?)<\/div>/)[1]
   const shortcuts = html.match(/<nav class="wc-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)[1]
   assert.ok(welcome.includes(scene.title))
-  assert.match(shortcuts, /这一幕里发生了什么/)
+  assert.match(shortcuts, /这场戏讲了什么/)
   assert.doesNotMatch(shortcuts, /换一组|第 2 集/)
   assert.ok(html.includes('chapter=' + chapter.slug + '&amp;scene=' + scene.slug + '#current-scene'))
 })

@@ -9,7 +9,7 @@ struct ReaderWebPage: View {
       world: { target = .world($0) },
       error: { issue = $0 }
     )
-    .navigationTitle("作品知识库").navigationBarTitleDisplayMode(
+    .navigationTitle("查作品").navigationBarTitleDisplayMode(
       .inline
     )
     .navigationDestination(item: $target) { Destination(page: $0) }

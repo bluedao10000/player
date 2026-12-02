@@ -25,7 +25,7 @@ export type ArtAnchor = {
 
 export function anchorInstructions(anchor: ArtAnchor) {
   return [
-    '本图对应' + [anchor.chapter, anchor.scene, anchor.place].join(' · ') + '。出处定位：' + anchor.source + '。',
+    '本图对应' + [anchor.chapter, anchor.scene, anchor.place].join(' · ') + '。',
     '以下引文只作事实核对。不得将文字写入原画。引文：' + anchor.quote,
     anchor.cast.length ? '本段有据出场：' + anchor.cast.join('、') + '。' : '',
     '只绘制引文能够支持的行为。未发生的动作、后续情节和无依据的物件均不入画。',

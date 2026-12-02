@@ -14,7 +14,7 @@ import { Icon, type IconName } from '../post/icons'
 import { guestPositions } from '../post/progress'
 import { useAccount } from '../reader/account'
 import { useBrowserRecord } from '../reader/bookmarks'
-import { readableChapters } from './work-chat-data'
+import { readableChapters, scopeOf } from './work-chat-data'
 import './work-overview.css'
 
 type Selection = { chapter?: ChapterCard; scene?: SceneCard }
@@ -219,17 +219,7 @@ export function WorkOverview({
       current = false
     }
   }, [work.slug, scene?.slug, detail])
-  const range = world.completed_scope
-  const scope =
-    work.format === 'film' && chapters.length
-      ? '已收录全片导读'
-      : range
-        ? range.first === range.last
-          ? '已收录第 ' + range.first + ' 集'
-          : '已收录第 ' + range.first + '–' + range.last + ' 集'
-        : chapters.length
-          ? '已收录 ' + chapters.length + ' 篇'
-          : ''
+  const scope = scopeOf(world, chapters.length)
   const setting = world.reader_intro?.setting || world.world_setting
   const hasGallery = chapters.some(
     (c) =>
@@ -281,7 +271,7 @@ export function WorkOverview({
               )}
               <a className={readingHref ? 'wo-hero-ask' : 'wo-primary'} href={askHref(work.href)}>
                 <Icon name="spark" size={16} />
-                问这部作品
+                聊这部
               </a>
             </div>
           </div>
@@ -296,7 +286,7 @@ export function WorkOverview({
             ))}
             <a className="wo-history" href={askHref(work.href)}>
               <Icon name="clock" size={17} />
-              我的探索
+              我的对话
             </a>
           </nav>
           <div className="wo-flow">
@@ -353,7 +343,7 @@ export function WorkOverview({
                     </a>
                     <a href={askHref(work.href, chapter, scene)}>
                       <Icon name="spark" size={15} />
-                      问这一幕
+                      聊这一幕
                     </a>
                   </div>
                 </div>
@@ -408,7 +398,7 @@ export function WorkOverview({
               )
             )}
             <section>
-              <h2>作品资料</h2>
+              <h2>作品档案</h2>
               <dl>
                 <div>
                   <dt>版本</dt>
@@ -416,7 +406,7 @@ export function WorkOverview({
                 </div>
                 {scope && (
                   <div>
-                    <dt>本站收录</dt>
+                    <dt>可聊范围</dt>
                     <dd>{scope}</dd>
                   </div>
                 )}
@@ -433,7 +423,7 @@ export function WorkOverview({
               </dl>
             </section>
             <section>
-              <h2>接着探索</h2>
+              <h2>顺着聊</h2>
               <div className="wo-next">
                 {scene && (
                   <a href={askHref(work.href, chapter, scene)}>

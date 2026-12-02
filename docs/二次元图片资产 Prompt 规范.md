@@ -87,7 +87,7 @@
 
 自动分集以本次核准节点的来源编号、原句、出场名单与地点组装画面锚点。场景首选人物绑定同版肖像。若简报出现同一原句支持的第二位角色，并且已有对应参考，Pi 把两张各自通过摘要校验的图并排作为识别参考，记录拼合图的摘要。Go 在登记新配置前检查来源范围、引文、人物和两张参考，历史单参考配置仍沿用原来的版号。[配置编译](../apps/agent/src/episode-config.ts) · [登记端校验](../apps/api/internal/service/knowledge/episode_art_evidence.go)
 
-八个制作槽位分别是 `hero`、`cover`、`chapter`、`scene`、`detail`、`portrait`、`reference` 和 `action`。分集自动任务使用 `scene`，人物肖像使用 `portrait`；其他用途可在本地媒体任务以编辑样板试制。每张新图的制作目录保存实际发送的 Prompt 与原图 SHA-256，生成回执保存 Prompt 摘要。原件没有历史 Prompt 回执时沿用原有的来源记录。知识卡复用已选公开素材，网页封面留在相应来源卡。确认公开选图时仍按原有作品、章段、内容地址与业务发布指针操作。[Pi 媒体任务](../apps/agent/src/media.ts) · [用途与版式](../apps/agent/src/art-direction.ts) · [知识库构建流程](知识库构建流程.md) · [图片库与衍生图](图片库架构.md)
+八个制作槽位分别是 `hero`、`cover`、`chapter`、`scene`、`detail`、`portrait`、`reference` 和 `action`。分集自动任务使用 `scene`，人物肖像使用 `portrait`；其他用途可在本地媒体任务以编辑样板试制。生图指令写入有据的场景、动作与出场角色。出处定位供验图核对，并写入新图的 `.prompt.json` 回执（`anchor.source`）。回执另存实际发送的 Prompt 与原图 SHA-256，生成步骤返回该 Prompt 的摘要。原件没有历史 Prompt 回执时沿用原有的来源记录。知识卡复用已选公开素材，网页封面留在相应来源卡。确认公开选图时仍按原有作品、章段、内容地址与业务发布指针操作。[Pi 媒体任务](../apps/agent/src/media.ts) · [用途与版式](../apps/agent/src/art-direction.ts) · [知识库构建流程](知识库构建流程.md) · [图片库与衍生图](图片库架构.md)
 
 ### 样板验收记录
 
