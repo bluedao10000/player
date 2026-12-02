@@ -94,9 +94,8 @@ function distinctEvents(rows: unknown[], question: string, cards: readonly Asser
   const events: Event[] = []
   for (const row of rows.slice(0, 14)) {
     const event = eventRow(row, question, cards, events.length)
-    if (!event || events.some(existing=>existing.kind === event.kind &&
-      (existing.quote === event.quote && existing.action === event.action || existing.source === event.source &&
-        (existing.action.includes(event.action) || event.action.includes(existing.action))))) continue
+    if (!event || events.some(existing=>existing.kind === event.kind && existing.actor === event.actor &&
+      existing.quote === event.quote && (existing.action.includes(event.action) || event.action.includes(existing.action)))) continue
     events.push(event)
     if (events.length === 10) break
   }
