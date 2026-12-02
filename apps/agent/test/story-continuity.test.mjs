@@ -184,3 +184,83 @@ test('preserves distinct events using the same verb in one source', async () => 
     phase:()=>({events:[...events,events[0]]})})
   assert.deepEqual(plan.events.map(({actor})=>actor),['方菱','周立'])
 })
+
+test('matches a shorter independent quotation to the same required action, not an unrelated sentence', async () => {
+  const question = '程越如何取得钥匙？'
+  const card = passage(1,'程越迅速拿走了门口的钥匙。随后一扇门关上了。')
+  const row = {part:'如何取得钥匙',kind:'action',source:0,quote:'程越迅速拿走了门口的钥匙。',action:'迅速拿走了门口的钥匙'}
+  const plan = await makeStoryContinuityPlan({question,cards:[card],primaryIds:[card.id],phase:()=>({events:[row]})})
+  const text = '程越很快拿走了门口的钥匙。'
+  const check = quote=>checkStoryContinuity({question,cards:[card],items:[fact(text,card)],plan,stage:'verify',
+    phase:()=>({coverage:[{index:0,status:'covered',segment:0,text,source:0,quote}],identity:[],omissions:[]})})
+  assert.deepEqual(await check('拿走了门口的钥匙。'),{issues:[]})
+  assert.equal((await check('一扇门关上了')).issues.length,1)
+})
+
+test('an editorial reading cannot become a required action, motive, or missing source boundary', async () => {
+  const question = '她为何关门？'
+  const original = passage(1,'栾青把门关上了。')
+  const reading = {...passage(2,'一种读法是她害怕失去信任。'),kind:'assertion',assertionType:'interpretation'}
+  const cards = [original,reading]
+  const event = {part:'为何关门',kind:'action',source:0,quote:original.text,action:'关上了'}
+  const speculation = {part:'为何关门',kind:'reason',source:1,quote:reading.text,action:'害怕失去信任'}
+  const plan = await makeStoryContinuityPlan({question,cards,primaryIds:[reading.id,original.id],phase:(_s,_i,_r,p)=>{
+    assert.deepEqual(p.sources.map(source=>source.index),[0])
+    return {events:[event,speculation],limits:[{...speculation,detail:'还需要解释她为何害怕'}]}
+  }})
+  assert.deepEqual(plan.events.map(row=>row.source),[0])
+  assert.deepEqual(plan.limits,[])
+  const result = await checkStoryContinuity({question,cards,plan,items:[fact(original.text,original)],stage:'verify',
+    phase:()=>({coverage:[{index:0,status:'covered',segment:0,text:original.text,source:0,quote:original.text}],
+      omissions:[speculation],identity:[]})})
+  assert.deepEqual(result,{issues:[]})
+})
+
+test('a question challenging an inference skips the event ledger, and compound event questions still run it', async () => {
+  const question = '为什么不能把门这次没上锁解释成这里无须锁门？'
+  const cards = [passage(1,'栾青拿着包，推开了没锁的门。')]
+  const items = [fact('这一回门没锁。原文没有说明此处有无锁门的规定。',...cards)]
+  const plan = await makeStoryContinuityPlan({question,cards,primaryIds:[cards[0].id],phase:noCall})
+  assert.deepEqual(plan,{events:[],limits:[]})
+  assert.deepEqual(await checkStoryContinuity({question,cards,items,plan,stage:'verify',phase:noCall}),{issues:[]})
+  let submitted = false
+  await makeStoryContinuityPlan({question:question+'她后来如何进入仓库？',cards,primaryIds:[cards[0].id],
+    phase:()=>{submitted=true;return {events:[]}}})
+  assert.ok(submitted)
+})
+
+test('reads both original scenes in order and can catch an omitted payoff independently of the plan', async () => {
+  const opening = passage(1,'守桥人在桥栏上系了一条红布，闸门一直关着。')
+  const middle = passage(2,'修理班来到了桥头。')
+  const end = passage(3,'工人拆下警示牌，闸门升了起来。守桥人把红布解下来。')
+  const cards = [end,opening,middle]
+  for (const question of ['红布的首尾照应有什么意味？','桥头重逢前有哪些伏笔？']) {
+    const part = question.slice(0,-1)
+    const omission = {part,kind:'result',source:0,quote:end.text,action:'闸门升了起来'}
+    const inspect = (instructions,payload)=>{
+      assert.match(instructions,/不要把时间相邻写成因果/u)
+      assert.deepEqual(payload.scenePassages.map(p=>p.source),[1,2,0])
+      assert.deepEqual(payload.scenePassages[2].sentences,['工人拆下警示牌，闸门升了起来。','守桥人把红布解下来。'])
+    }
+    const plan = await makeStoryContinuityPlan({question,cards,primaryIds:[opening.id],phase:(_s,i,_r,p)=>{
+      inspect(i,p);return {events:[]}
+    }})
+    const text = '守桥人开头系红布，结尾解红布。'
+    const result = await checkStoryContinuity({question,cards,items:[fact(text,opening,end)],plan,stage:'verify',
+      phase:(_s,i,_r,p)=>{inspect(i,p);return {coverage:[],identity:[],omissions:[omission]}}})
+    assert.match(result.issues[0],/闸门升了起来/u)
+  }
+})
+
+test('uses an actually cited alternative fact for a scoped unknown', async () => {
+  const question = '她如何取回包裹？'
+  const primary = passage(1,'程越抵达时，黄缨已经取回包裹。')
+  const neighbor = passage(2,'黄缨手里拿着刚取回的包裹。')
+  const cards = [primary,neighbor]
+  const plan = {events:[],limits:[{part:'如何取回包裹',index:0,source:0,quote:primary.text,detail:'领取的确切时点'}]}
+  const text = '她取回的是那只包裹，但具体的领取时刻，原文都没有写明。'
+  const check = source=>checkStoryContinuity({question,cards,plan,stage:'verify',items:[fact(text,neighbor)],
+    phase:()=>({coverage:[{index:0,status:'covered',segment:0,text,source,quote:cards[source].text}],identity:[],omissions:[]})})
+  assert.deepEqual(await check(1),{issues:[]})
+  assert.equal((await check(0)).issues.length,1)
+})
