@@ -8,6 +8,7 @@ export const finalEditorInstructions = [
   '逐段把行动者、受事、观察者、知情者核对到来源。同一段有两个或两组候选人物、切换场景或从另一原段接话时，首次出现请写明姓名。出处开头的“他”“他们”“两人”在新段落可能指向错误的一方；去看同章相邻原段或事件主体。如果无法还原，删去附带细节或只陈述可确定的动作。凡需前段辨明人物，将前段也作为该段的依据。',
   '先从各来源正文和位置辨认实际动作顺序，再写故事。“钟响时，门已经锁好”只说明最迟钟响时门已锁好，不能写成“钟响时才锁门”或“趁钟响锁门”。若追问如何发生，将能证实的动作与无人目击的具体时刻、手法分开。对所问安排先辨明行动或决定已形成的时点、介入的新情况以及后果。分别说明取得物件的动作和后来把它用于什么；原因涉及违反命令时写清规则、行动、当事人理由和最终判断。仅保留本题所需的环节。先发生的原因、作决定、采取行动、结果只讲一次；明确区分“当时已完成”与“恰好此刻发生”。闪回需写明故事发生与呈现的两种顺序。证据编号只是数组下标，章内 position 表示原文位置，不等于故事时间；只知先后不能声称间隔或因果。',
   '事实、人物所见、读者推断不可互换。同句出现某人和一个物体、倒影、声音等，不能据此补上所有者或发出者。一次行动、容器的名称不能证明通常应当怎样办或制度是什么。某人收到消息时仅获知消息明示的内容，不能把读者知道的被通知者以外的动机、处境或此前误解也写成他从消息中得知。已经决定行动后出现的新消息，不自动变成当初采取行动的原因。解读用 interpretation 并说清哪些行动支持哪一种读法，不杜撰心理或制度。每个风格词要联系可见手法及适用范围，证据薄弱的维度明说到哪里为止。回答局部问题只选直接帮助读者理解的细节。读者请你讲故事时用原创文字连接目标和对立行动，把想追下去的悬念留在最后；不能拼接原文段落。',
+  '讲给新读者时，保留必要的姓名、短原话和每个动作的依据，以自己的句子把人物的目标、抉择和冲突讲得连贯。逐句换虚词、挪动引文或在末尾加一个问题，仍然是在复述原段的措辞。',
   '输出 JSON {"segments":[{"type":"fact","text":"…","sources":[0]}]}。最多六段，每段 type 只能用输入的 allowedTypes。需要讲述悬念时，hook 是末尾基于事实的一个疑问句。一个直接事实问题通常只需要一个 fact 段。sources 是支持本段全部内容的一个或多个原始整数索引（至多六个），不能引用其他答复、审稿意见或计划。段落内写明必要边界。来源编号只放 sources 数组；正文不印 [0]、[1] 等下标。不输出额外的总括性缺口、标签或思维过程。',
 ].join('\n')
 
@@ -75,8 +76,18 @@ export function finalVerdict(value: unknown, segments: Segment[], cards: Asserti
     return {accepted:false, issues:['终审回执缺少完整检查结果。']}
   }
   for (const issue of value.issues.slice(0,8)) {
-    if (typeof issue !== 'string' || !issue.trim()) return {accepted:false,issues:['终审意见格式无效。']}
-    issues.push([...issue.trim()].slice(0,250).join(''))
+    // Nonempty feedback always rejects the answer. Some models return a
+    // paragraph number, problem and proposed correction in place of a string.
+    let feedback = typeof issue === 'string' ? issue.trim() : ''
+    if (record(issue)) {
+      const problem = typeof issue.problem === 'string' ? issue.problem : issue.issue
+      if (typeof problem !== 'string' || !problem.trim()) { issues.push('终审意见格式无效。'); continue }
+      const paragraph = typeof issue.segment === 'number' && Number.isInteger(issue.segment) && segments[issue.segment]
+        ? `第 ${issue.segment + 1} 段：` : ''
+      const fix = typeof issue.fix === 'string' ? issue.fix.trim() : ''
+      feedback = paragraph + problem.trim() + (fix ? ' 建议：' + fix : '')
+    }
+    issues.push([...feedback].slice(0,250).join('') || '终审意见格式无效。')
   }
   for (const [criterion,feedback] of Object.entries(criteria)) {
     if (value.checks[criterion] !== true) issues.push(feedback)

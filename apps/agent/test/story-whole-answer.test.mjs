@@ -27,7 +27,7 @@ async function exercise(stop, overrides={}, options={}) {
       assert.ok(instructions.length)
       assert.equal(payload.question,options.question ?? question)
       assert.deepEqual(payload.primarySources,[0])
-      assert.deepEqual(payload.sources.map(c=>c.id),cards.map(c=>c.id))
+      if (stage!=='direct-revise') assert.deepEqual(payload.sources.map(c=>c.id),(options.cards ?? cards).map(c=>c.id))
       if(Object.hasOwn(overrides,stage))return overrides[stage]
       if(role==='renderer')return {compose:first,revise:revised,recompose:recovered}[stage]
       if(stage==='sources')return evidence
@@ -212,4 +212,63 @@ test('a fact redundantly citing commentary is judged on the original fact alone'
   assert.deepEqual(run.result.cardIds,[cards[0].id])
   assert.deepEqual(run.calls.at(-1).payload.segments[0].sources,[0])
   assert.equal(run.calls.at(-1).payload.segments[0].cited[0].text,cards[0].text)
+})
+
+
+test('a rejected excerpt with quote-checked facts receives one focused re-edit and full independent verification',async()=>{
+  const options={
+    cards:[...cards,{...cards[1],id:'w/1/other/evidence/e',text:'另一章里的无关人物。'}],
+    context:{chapter:'ch',brief:{facets:[{part:'谁在候车',beats:[{source:0,quote:'晴和明在车站候车。'}]},
+      {part:'谁打算卖书',beats:[{source:1,quote:'小夏想把书卖给店员。'}]}]}},
+  }
+  const run=await exercise('direct-check',{'direct-revise':recovered},options)
+  assert.deepEqual(run.calls.map(c=>c.stage),[...stages,'direct-revise','direct-check'])
+  assert.deepEqual(run.calls.at(-2).payload.sources.map(s=>s.index),[0,1])
+  assert.equal(run.calls.at(-2).payload.evidenceBrief,undefined)
+  assert.ok(run.calls.at(-2).payload.issues.includes(issue))
+  assert.deepEqual(run.calls.at(-1).payload.segments.map(s=>s.sources),[[0,1]])
+  assert.equal(run.result.answer,run.calls.at(-1).payload.answer)
+  const rejected=await exercise('reject',{'direct-revise':recovered},options)
+  assert.equal(rejected.result,undefined)
+  assert.equal(rejected.calls.at(-1).stage,'direct-check')
+  const invented=await exercise('direct-check',{'direct-revise':{segments:[{type:'fact',text:'一个猜测。',sources:[0,2]}]}},options)
+  assert.equal(invented.result,undefined)
+  assert.equal(invented.calls.at(-1).stage,'direct-revise')
+})
+
+test('an unbound evidence brief cannot trigger a final direct rewrite',async()=>{
+  const run=await exercise('reject',{sources:{rows:[[66,0]]}}, {context:{brief:{facets:[{beats:[{source:0,quote:'并无此句'}]}]}}})
+  assert.equal(run.result,undefined)
+  assert.equal(run.calls.at(-1).stage,'excerpt-check')
+})
+
+
+test('verified source selections can rescue the answerable portion of a brief that records only an open question',async()=>{
+  const run=await exercise('direct-check',{'direct-revise':recovered},{context:{brief:{facets:[{part:'谁打算卖书',beats:[],unresolved:true}]}}})
+  assert.equal(run.result.answer,recovered.segments[0].text)
+  assert.equal(run.calls.at(-1).stage,'direct-check')
+})
+
+
+test('joint travel evidence cannot be published as two named pilots',async()=>{
+  const fact={...cards[0],text:'云舟号驶入海湾，晴和明正追踪失窃的货物。'}
+  const compose={segments:[{type:'fact',text:'晴和明是搭档，曾一起驾云舟号追踪失物。',sources:[0]}]}
+  const revise={segments:[{type:'fact',text:'晴和明是共同追踪失物的搭档。',sources:[0]}]}
+  const run=await exercise('recheck',{compose,revise},{cards:[fact],castNames:['晴','明']})
+  assert.deepEqual(run.calls.map(c=>c.stage),['compose','revise','recheck'])
+  assert.match(run.calls[1].payload.issues.join(' '),/操作交通工具/)
+  assert.equal(run.result.answer,revise.segments[0].text)
+})
+
+test('dropping an incidental paragraph from the focused answer requires another complete independent review',async()=>{
+  const options={context:{chapter:'ch',brief:{facets:[]}}}
+  const focused={segments:[...recovered.segments,{type:'interpretation',text:'这两件事说明了一条惯例。',sources:[1]}]}
+  const verdict={approved:false,checks:{identity:true,order:true,support:false,coverage:true},issues:['附加段落没有依据。'],omitSegment:1}
+  const overrides={'direct-revise':focused,'direct-check':verdict}
+  const run=await exercise('direct-shorter-check',overrides,options)
+  assert.equal(run.result.answer,recovered.segments[0].text)
+  assert.equal(run.calls.at(-1).payload.answer,run.result.answer)
+  assert.deepEqual(run.calls.at(-1).payload.segments[0].sources,[0,1])
+  assert.equal((await exercise('none',overrides,options)).result,undefined)
+  assert.equal((await exercise('direct-shorter-check',{...overrides,'direct-check':{...verdict,omitSegment:8}},options)).result,undefined)
 })

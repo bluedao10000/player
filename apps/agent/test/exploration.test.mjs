@@ -1016,8 +1016,9 @@ test('the whole reviewed source-excerpt fallback must pass its own audit before 
     const result = await (await post(body)).json()
     assert.equal(selections,1)
     assert.ok(reviewed.includes('船长先回到码头，随后阿澪才履约。'))
-    assert.equal(reviewed.at(-1),relationshipEvent.text)
+    assert.ok(reviewed.includes(relationshipEvent.text))
     if (acceptExcerpt) {
+      assert.equal(reviewed.at(-1),relationshipEvent.text)
       assert.equal(result.finalReviewed,true)
       assert.equal(result.answer,relationshipEvent.text)
       assert.deepEqual(result.cardIds,[relationshipEvent.id])

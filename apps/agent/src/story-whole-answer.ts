@@ -1,3 +1,6 @@
+import { checkClaimStrength } from './story-claim-strength.ts'
+import { reusesNarration } from './story-retelling.ts'
+import { jointOperationIssue } from './story-joint-operation.ts'
 import { checkAlternative } from './story-alternative.ts'
 import { STORY_CITATION_LIMIT } from './story-evidence.ts'
 import { finalEditorInstructions, finalSources, finalVerdict, finalVerifierInstructions, parseFinalDraft } from './story-final-review.ts'
@@ -212,6 +215,42 @@ function withoutCitationMarkers(text: unknown) {
   return text.replace(/([。！？；.!?;])\s*(?:\[\s*\d+(?:\s*[,，]\s*\d+)*\s*\]\s*)+/gu,'$1').trim()
 }
 
+// The brief or selected originals must supply exact evidence for a focused
+// final rewrite. Preserve original indexes for the independent full audit.
+function directSources(brief: unknown, selected: Segment[], prior: Segment[], primarySources: number[], cards: Assertion[]): number[] {
+  if (!brief || typeof brief!=='object' || !('facets' in brief) || !Array.isArray(brief.facets)) return []
+  const groups: number[][] = []
+  for (const facet of brief.facets) {
+    if (!facet || !Array.isArray(facet.beats)) continue
+    const refs: number[] = []
+    for (const beat of facet.beats) {
+      if (Number.isInteger(beat?.source) && typeof beat.quote==='string' && beat.quote.trim() &&
+        cards[beat.source]?.text.includes(beat.quote)) refs.push(beat.source)
+    }
+    if (refs.length) groups.push(refs)
+  }
+  const indexes = new Map(cards.map((card,i)=>[card.id,i]))
+  // The brief can describe only the unresolved portion of a compound query.
+  // Independently selected exact passages can still establish its positive part.
+  for (const item of selected) groups.push(item.cardIds.map(id=>indexes.get(id)!))
+  if (!groups.length) return []
+  const ordered = groups.flat()
+  const anchor = ordered.find(index=>primarySources.includes(index)) ?? primarySources[0]
+  const byId = new Map(cards.map(card=>[card.id,card]))
+  const nearby = cards.flatMap((card,index)=>adjacentEvidence([cards[anchor]],card,byId) ? [index] : [])
+  const chapters = new Set(cards[anchor].evidenceIds.map(id=>id.split('/').slice(0,3).join('/')))
+  const previouslyCited = prior.flatMap(item=>item.cardIds.map(id=>indexes.get(id)!)).filter(index=>
+    cards[index].evidenceIds.some(id=>chapters.has(id.split('/').slice(0,3).join('/'))))
+  const relevant = new Set([...primarySources,...nearby,...previouslyCited])
+  const chosen = new Set([anchor])
+  for (const index of [...groups.map(refs=>refs[0]), ...ordered, ...previouslyCited, ...nearby]) {
+    if (!relevant.has(index)) continue
+    chosen.add(index)
+    if (chosen.size===5) break
+  }
+  return [...chosen]
+}
+
 export async function wholeAnswer({question, language, context, cards, primaryIds, castNames = [], intent, phase}: WholeAnswerInput): Promise<WholeAnswer | undefined> {
   const sources = finalSources(cards).map((source,i)=>({...source,
     sourceLabel:cards[i].source?.replace(/https?:\/\/\S+/giu,'').slice(0,300),
@@ -236,10 +275,16 @@ export async function wholeAnswer({question, language, context, cards, primaryId
   }))
   let issues: string[] = []
   let invalidParagraph: Segment | undefined
-  async function check(stage: string, items: Segment[] | undefined): Promise<WholeAnswer | undefined> {
+  let optionalParagraph: Segment | undefined
+  let rejectedAnswer: {issues:string[]; items:Segment[]} | undefined
+  async function check(stage: string, items: Segment[] | undefined, offered?: Set<string>): Promise<WholeAnswer | undefined> {
     invalidParagraph = undefined
     if (!items?.length) {
       issues = ['请重写成 JSON segments 数组，每段含允许的 type、简短正文 text、整数下标 sources。事实段只引 fact 类来源；解读段可引事实和解读；避免原段照抄。']
+      return
+    }
+    if (intent.mode === 'storytelling' && reusesNarration(items,cards,castNames)) {
+      issues = ['多句正文沿用了来源的长词组；更换虚词或标点、另加一个疑问并没有重新讲述。请重新组织主语和句子，从所问的行动与冲突切入，只保留必要的姓名、原话和被引用的事实。']
       return
     }
     for (const item of items) {
@@ -260,7 +305,7 @@ export async function wholeAnswer({question, language, context, cards, primaryId
       const original = [...cited]
       for (const name of castNames) {
         if (!name || !item.text.includes(name) || cited.some(card=>card.text.includes(name))) continue
-        const companion = cards.find(card=>card.text.includes(name) && adjacentEvidence(original,card,byId))
+        const companion = cards.find(card=>(!offered || offered.has(card.id)) && card.text.includes(name) && adjacentEvidence(original,card,byId))
         if (!companion || cited.length>=6) {
           invalidParagraph = item
           issues = [`本段出现“${name}”，但所引文字没有给出这个名字。请引用能证明该姓名与动作对应的出处，或用有据的表达重写。`]
@@ -269,12 +314,20 @@ export async function wholeAnswer({question, language, context, cards, primaryId
         item.cardIds.push(companion.id)
         cited.push(companion)
       }
+      const assignment = jointOperationIssue(item.text,cited.map(card=>card.text),castNames)
+      if (assignment) {
+        invalidParagraph = item
+        issues = [assignment]
+        return
+      }
     }
     const cardIds = [...new Set(items.flatMap(item => item.cardIds))]
     if (!cardIds.some(id => primary.has(id)) || cardIds.length > STORY_CITATION_LIMIT) {
       issues = ['以核心问题的一项 primarySources 为依据，每段只引用必需的来源，整篇引用总数不超过16。']
       return
     }
+    issues = await checkClaimStrength(stage,question,items,byId,phase)
+    if (issues.length) return
     if (intent.counterfactual) {
       issues = await checkAlternative(stage,question,items,phase)
       if (issues.length) return
@@ -284,13 +337,21 @@ export async function wholeAnswer({question, language, context, cards, primaryId
       const reversed = presentationOrderIssue(answer,cards)
       if (reversed) { issues=[reversed]; return }
     }
-    const verdict = finalVerdict(await phase(stage, finalVerifierInstructions, 'verifier', {
+    const mayShorten = stage === 'direct-check' && items.length > 1
+    const review = await phase(stage, finalVerifierInstructions, 'verifier', {
+      ...(mayShorten && {optionalDetail:'仅在问题集中于一个可删的附加段落时，随否决意见返回 omitSegment，即该段从零开始的 index。删去它应仍能回答全部原问；若需要补写内容，省略此字段。'}),
       ...input, answer, segments: paragraphs(items).map(segment=>({...segment,
         cited:segment.sources.map(index=>({index,text:sources[index].text})),
       })),
-    }), items, cards)
+    })
+    const verdict = finalVerdict(review, items, cards)
+    if (mayShorten && !verdict.accepted && review && typeof review === 'object' && 'omitSegment' in review &&
+        typeof review.omitSegment === 'number' && Number.isInteger(review.omitSegment)) {
+      optionalParagraph = items[review.omitSegment]
+    }
     issues = verdict.issues
     if (verdict.accepted) return {answer, items, cardIds}
+    rejectedAnswer = {issues:verdict.issues,items}
   }
   async function edit(stage: string, extra: Record<string, unknown>) {
     const submitted = await phase(stage, finalEditorInstructions, 'renderer', {...input, evidenceBrief:context.brief, ...(sequence && {orderGuide:sequence}), task:composeTask, ...extra})
@@ -323,8 +384,8 @@ export async function wholeAnswer({question, language, context, cards, primaryId
   const selection = await phase('sources', selectInstructions, 'verifier', {
     ...input, sources:sources.map(source=>({...source,passages:passages[source.index]})), issues,
   })
-  let extracts = selectedRows(selection, cards, passages)
-  if (!extracts.length) extracts = recoverySeeds(question,cards,primary,passages)
+  const selected = selectedRows(selection, cards, passages)
+  const extracts = selected.length ? selected : recoverySeeds(question,cards,primary,passages)
   if (!extracts.length) return
   const rewritten = await edit('recompose', {
     extracts:paragraphs(extracts), issues,
@@ -339,11 +400,29 @@ export async function wholeAnswer({question, language, context, cards, primaryId
     const reviewed = await check('shorter-check', shorter)
     if (reviewed) return reviewed
   }
+  let fromExcerpt: WholeAnswer | undefined
   if (extracts.some(item=>unanchoredExcerpt.test(item.text))) {
     const clarified = await edit('excerpt-revise', {extracts:paragraphs(extracts), issues,
       task:composeTask+' 摘录脱离前文后开头指代不清。请用出处中可以确认的具体人物或事件替换代词、删掉所指不明的细节，再直接回答原问。'})
-    return check('excerpt-recheck',clarified)
+    fromExcerpt = await check('excerpt-recheck',clarified)
+  } else {
+    const excerpt = parseFinalDraft({segments:paragraphs(extracts)}, cards, intent)
+    fromExcerpt = await check('excerpt-check',excerpt)
   }
-  const excerpt = parseFinalDraft({segments:paragraphs(extracts)}, cards, intent)
-  return check('excerpt-check', excerpt)
+  if (fromExcerpt || !rejectedAnswer) return fromExcerpt
+  const focus = directSources(context.brief,selected,rejectedAnswer.items,primarySources,cards)
+  if (!focus.length) return
+  const offered = new Set(focus.map(index=>cards[index].id))
+  const direct = await edit('direct-revise', {
+    sources:focus.map(index=>sources[index]), primarySources:primarySources.filter(index=>focus.includes(index)),
+    evidenceBrief:undefined, orderGuide:undefined, completionBy:input.completionBy?.filter(bound=>focus.includes(bound.index)),
+    issues:[...new Set([...issues,...rejectedAnswer.issues])].slice(0,4),
+    task:'只根据眼前几条来源，用一至两段直接回答原问。先写清每项能证实的动作及其主语，用一句话界定超出材料的部分。只有一人说了某话或做了选择时就写那一人。删去不影响作答的枝节。只可引用这些来源原有的 index。',
+  })
+  if (!direct?.every(item=>item.cardIds.every(id=>offered.has(id)))) return
+  const reviewed = await check('direct-check',direct,offered)
+  if (reviewed || !optionalParagraph) return reviewed
+  // A reviewer can flag an incidental paragraph. Its removal creates a new
+  // answer and can uncover a missing subquestion or an unresolved pronoun.
+  return check('direct-shorter-check',direct.filter(item=>item!==optionalParagraph),offered)
 }

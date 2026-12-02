@@ -9,7 +9,7 @@ from zipfile import ZipFile
 
 SUITES = ("golden", "acceptance", "regression-v21")
 CHECKS = {"identity", "order", "coverage", "support"}
-FINAL_STAGES = {"verify", "recheck", "shorter-check", "recomposed-check", "excerpt-check", "excerpt-recheck"}
+FINAL_STAGES = {"verify", "recheck", "shorter-check", "recomposed-check", "excerpt-check", "excerpt-recheck", "direct-check", "direct-shorter-check"}
 
 
 def model_answer(message):
