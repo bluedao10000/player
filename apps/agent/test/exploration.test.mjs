@@ -21,7 +21,7 @@ const input = () => ({
   history: [], toolToken: 'scoped-tool-token',
 })
 
-async function setup(t, { supported = true, answer = card.text, cardIds = [card.id], holdAnswer = false, cards = [card], skipLocal = false, localFields = {}, webCards = [], searchStatus = 'completed', webReport, cardReport, beforeWeb, auditReport, extractReport, pendingWeb = false, domainReceipts = {}, domainArguments = {}, segments, storyMissing, storyReview, skipDomain = false } = {}) {
+async function setup(t, { supported = true, answer = card.text, cardIds = [card.id], holdAnswer = false, cards = [card], skipLocal = false, localFields = {}, webCards = [], searchStatus = 'completed', webReport, cardReport, beforeWeb, auditReport, extractReport, pendingWeb = false, domainReceipts = {}, domainArguments = {}, segments, storyMissing, storyReview, storyPlan = {facets:[]}, collection = {query:""}, skipDomain = false } = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'folio-exploration-test-'))
   let harness
   let url
@@ -63,8 +63,12 @@ async function setup(t, { supported = true, answer = card.text, cardIds = [card.
       const system = context.messages.find(m => m.role === 'system')?.sections?.instructions ?? ''
       if (system.includes('你负责为 Folio 查证')) {
         const info = JSON.parse(typeof lastUser.content === 'string' ? lastUser.content : lastUser.content.map(p => p.text).join(''))
-        stream.end(hasEvidence || skipDomain ? { ...msg, stopReason: 'stop', content: [{ type: 'text', text: '{"query":""}' }] } :
+        stream.end(hasEvidence || skipDomain ? { ...msg, stopReason: 'stop', content: [{ type: 'text', text: JSON.stringify(collection) }] } :
           { ...msg, stopReason: 'toolUse', content: [{ type:'toolCall', id:'domain-1', name:info.primary, arguments:domainArguments[info.primary] ?? {query:''} }] })
+        return stream
+      }
+      if (system.includes('你为 Folio 准备故事讲述提纲')) {
+        stream.end({...msg,stopReason:'stop',content:[{type:'text',text:JSON.stringify(storyPlan)}]})
         return stream
       }
       if (system.includes('你是 Folio 的故事讲述者')) {
@@ -75,7 +79,11 @@ async function setup(t, { supported = true, answer = card.text, cardIds = [card.
         const info=JSON.parse(typeof lastUser.content === 'string' ? lastUser.content : lastUser.content.map(p => p.text).join(''))
         const approved=(info.segments ?? []).map((part,index)=>({index,proofs:part.cardIds.map(id=>({cardId:id,
           quote:info.assertions.find(c=>c.id===id).text}))}))
-        const result=storyReview?.(info) ?? (info.task === 'recover-story' ? {facets:[]} : {approved})
+        const reply=storyReview?.(info) ?? (info.task === 'recover-story' ? {facets:[]} : {approved})
+        const result=info.reasoning && reply.approved ? {
+          coverage:[], missing:[], additionalOmissions:[], ...reply,
+          approved:reply.approved.map(row=>({styleClaims:[],...row})),
+        } : reply
         stream.end({...msg,stopReason:'stop',content:[{type:'text',text:JSON.stringify(result)}]})
         return stream
       }
@@ -486,7 +494,7 @@ test('completed OpenAI checkpoints replay after a provider change, and new reade
   const second = {...input(),question:'她和对方的关系如何变化？'}
   assert.deepEqual((await (await post(second)).json()).cardIds,[interpretation.id])
   assert.deepEqual(modelCalls.slice(oldCalls).map(c => [c.provider,c.modelId]), [
-    ['deepseek',generation.id], ['deepseek',generation.id], ['deepseek',generation.id], ['deepseek',review.id],
+    ['deepseek',generation.id], ['deepseek',generation.id], ['deepseek',review.id], ['deepseek',generation.id], ['deepseek',review.id],
   ])
 })
 
@@ -566,7 +574,7 @@ test('a counterfactual is explicitly labelled and cannot become evidence for a l
 test('failed narrative proof keeps the type on independently repaired exact extracts', async t => {
   const { post } = await setup(t,{domainReceipts:{get_relationship:[interpretation]},
     segments:[{type:'interpretation',text:'读者可以从她们的行动看出友谊。',cardIds:[interpretation.id]}],
-    storyReview:() => ({approved:[],extracts:[{cardId:interpretation.id,quote:interpretation.text}]})})
+    storyReview:info => info.task === 'recover-story' ? {facets:[{part:'有什么关系',extracts:[{cardId:interpretation.id,passage:0}]}]} : {approved:[]}})
   const result=await (await post({...input(),question:'她们有什么关系？'})).json()
   assert.equal(result.answer,'一种有依据的读法是，'+interpretation.text)
 })
@@ -794,4 +802,57 @@ test('legacy story passage review cannot invent an excerpt or silently drop a re
     assert.equal(result.answer.includes(card.text),false)
     assert.deepEqual(callbacks.map(call=>call.body.tool),['get_character_profile',tool])
   }
+})
+
+test('compound questions keep separate actions and quoted subquestions from collection', async () => {
+  const {storyQuestions, collectionTools} = await import('../src/story-reasoning.ts')
+  const {storyIntent} = await import('../src/story-intelligence.ts')
+  const first = '药瓶是如何取得、后来如何使用？'
+  assert.deepEqual(storyQuestions(first, storyIntent(first)).map(f => f.part), ['药瓶是如何取得','后来如何使用'])
+  const other = '他做出什么选择以及这些行动的后果是什么？'
+  const facets = storyQuestions(other, storyIntent(other), ['做出什么选择','后果是什么','另一本书'])
+  assert.deepEqual(facets.map(f => f.part).slice(1), ['做出什么选择','后果是什么'])
+  const pov = '她当时知道什么？这段有什么伏笔？'
+  assert.deepEqual(collectionTools(pov,storyIntent(pov)), ['get_character_state'])
+})
+
+test('omitted sourced ending triggers revision and independent source recovery, including after reopen', async t => {
+  const fact = {...interpretation, domain:'narrative', assertionType:'fact', text:'开头灯芯晃动。结尾火苗重新燃起。'}
+  const part = '开头和结尾如何呼应'
+  const refs = ['灯芯晃动','火苗重新燃起'].map(quote=>({cardId:fact.id,quote}))
+  const calls = []
+  const {post,reopen,modelCalls} = await setup(t,{
+    storyPlan:{facets:[{part,beats:refs.map(ref=>({kind:'fact',sources:[ref]}))}]},
+    domainReceipts:{get_narrative_links:[fact]},
+    segments:[{type:'fact',text:'最初摇晃的是那截灯芯。',cardIds:[fact.id]}],
+    storyReview:row=>{
+      calls.push(row.task)
+      return row.task==='recover-story' ? {facets:[{part,extracts:[{cardId:fact.id,passage:1}]}]} :
+        {approved:[{index:0,proofs:[refs[0]]}],coverage:[{beatId:'q1:1',indexes:[0]},{beatId:'q1:2',indexes:[]}]}
+    },
+  })
+  const body={...input(),question:part+'？'}
+  const result=await (await post(body)).json()
+  assert.match(result.answer,/灯芯/)
+  assert.match(result.answer,/火苗重新燃起/)
+  assert.deepEqual(calls,['check-story','check-story','recover-story'])
+  const n=modelCalls.length
+  await reopen()
+  assert.deepEqual(await (await post(body)).json(),result)
+  assert.equal(modelCalls.length,n)
+})
+
+test('malformed coverage never promotes a partially approved draft', async t => {
+  const fact={...interpretation,domain:'narrative',assertionType:'fact',text:'书页展开。信封落地。'}
+  const part='开头和结尾如何呼应'
+  const {post}=await setup(t,{
+    storyPlan:{facets:[{part,beats:[{kind:'fact',sources:[{cardId:fact.id,quote:'信封落地'}]}]}]},
+    domainReceipts:{get_narrative_links:[fact]},
+    segments:[{type:'fact',text:'翻开了书。',cardIds:[fact.id]}],
+    storyReview:row=>row.task==='recover-story' ? {facets:[]} :
+      {approved:[{index:0,proofs:[{cardId:fact.id,quote:'书页展开'}]}],coverage:[]},
+  })
+  const result=await (await post({...input(),question:part+'？'})).json()
+  assert.deepEqual(result.cardIds,[])
+  assert.doesNotMatch(result.answer,/翻开了书/)
 })

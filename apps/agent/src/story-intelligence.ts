@@ -4,7 +4,7 @@ import type { ExplorationCard } from '@anime/shared/exploration'
 export const domainTools = {
   get_work_profile: '读取本版作品的身份及改编背景。',
   get_character_profile: '按人名查人物身份、性格、价值观、经历和语言习惯。',
-  get_character_state: '从指定角色的认知范围读取他在此时已经知道的内容。perspective 必须是人物 slug。',
+  get_character_state: '从指定角色的认知范围读取他在此时已经知道的内容。可省略 perspective，由服务端根据原问解析所指人物。',
   get_relationship: '查询两个人物之间有证据的关系、维度以及变化。',
   get_world_knowledge: '查询世界设定、组织、制度、条件、限制和例外。',
   get_story_timeline: '查询故事时间、叙事顺序与发行顺序，未知时间保持未定。',
