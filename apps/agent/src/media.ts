@@ -71,6 +71,7 @@ type Result = {
   firstOpinion?: string
   secondModel?: string
   image?: string
+  native_image?: string
   reference?: string
   phone?: string
   desktop?: string
@@ -387,7 +388,10 @@ async function generate(j: Job) {
     if (await cached(path)) {
       const receipt = JSON.parse(await readFile(path, 'utf8'))
       if (receipt.sha !== sha) throw Error('原图与提示词回执摘要不符')
-      return { image: name, sha, prompt_sha: hash(Buffer.from(receipt.prompt)) }
+      return {
+        image: name, sha, prompt_sha: hash(Buffer.from(receipt.prompt)),
+        ...(receipt.native_image && { native_image: receipt.native_image }),
+      }
     }
     return { image: name, sha }
   }
@@ -442,16 +446,29 @@ async function generate(j: Job) {
   )
   if (p.gateway && response.model !== p.model)
     throw Error('网关返回的出图模型与指定路由不一致')
-  const bytes = await decodeImage(
+  let bytes = await decodeImage(
     response,
     Number(sizeOf(j).split('x')[0]),
     Number(sizeOf(j).split('x')[1]),
     p.gateway,
   )
+  let native_image: string | undefined
+  if (p.gateway && j.art?.placement === 'scene') {
+    // Gateway models choose native dimensions. Freeze a PNG master that Go
+    // can validate, and retain the native-size render beside it.
+    const image = sharp(bytes)
+    const { width, height } = await image.metadata()
+    const [masterWidth, masterHeight] = sizeOf(j).split('x').map(Number)
+    if (width !== masterWidth || height !== masterHeight) {
+      native_image = key(j) + '-native.png'
+      await save(native_image, bytes)
+      bytes = await image.resize(masterWidth, masterHeight, { fit: 'cover' }).png().toBuffer()
+    }
+  }
   const sha = hash(bytes)
-  await save(name + '.prompt.json', Buffer.from(JSON.stringify({ sha, prompt, anchor: j.art?.anchor })))
+  await save(name + '.prompt.json', Buffer.from(JSON.stringify({ sha, prompt, anchor: j.art?.anchor, native_image })))
   await save(name, bytes)
-  return { image: name, sha, prompt_sha: hash(Buffer.from(prompt)) }
+  return { image: name, sha, prompt_sha: hash(Buffer.from(prompt)), ...(native_image && { native_image }) }
 }
 
 // The character hero measures 390 × 616 on a 390 × 844 phone. Its image
