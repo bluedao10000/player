@@ -685,8 +685,12 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
         turn.wholePhases ??= {}
         if (!turn.wholePhases[stage]) {
           const created = await tx.createConversation({ownership:{kind:'ownerless'}})
-          await configure(tx, created.id, {model:contentModels.get(harness)!.selection[selection],
-            tools:[], extensions:[], instructions, maxTurns:1, thinkingLevel:'off', compaction:{enabled:false}})
+          const {models, selection:routes} = contentModels.get(harness)!
+          const model = routes[selection]
+          const reasonedReview = role === 'verifier' && stage !== 'sources' && stage !== 'brief' &&
+            models.getModel(model.provider,model.modelId)?.reasoning
+          await configure(tx, created.id, {model, tools:[], extensions:[], instructions, maxTurns:1,
+            thinkingLevel:reasonedReview ? 'low' : 'off', compaction:{enabled:false}})
           turn.wholePhases[stage] = created.id
         }
         return turn.wholePhases[stage] as ConversationId

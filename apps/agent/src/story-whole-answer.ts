@@ -1,3 +1,4 @@
+import { checkAlternative } from './story-alternative.ts'
 import { STORY_CITATION_LIMIT } from './story-evidence.ts'
 import { finalEditorInstructions, finalSources, finalVerdict, finalVerifierInstructions, parseFinalDraft } from './story-final-review.ts'
 import { sourcePassages, type Assertion, type Segment, type StoryIntent } from './story-intelligence.ts'
@@ -178,7 +179,9 @@ export async function wholeAnswer({question, language, context, cards, primaryId
     index, type, text, sources: cardIds.map(id => indices.get(id)!),
   }))
   let issues: string[] = []
+  let invalidParagraph: Segment | undefined
   async function check(stage: string, items: Segment[] | undefined): Promise<WholeAnswer | undefined> {
+    invalidParagraph = undefined
     if (!items?.length) {
       issues = ['请重写成 JSON segments 数组，每段含允许的 type、简短正文 text、整数下标 sources。事实段只引 fact 类来源；解读段可引事实和解读；避免原段照抄。']
       return
@@ -188,11 +191,13 @@ export async function wholeAnswer({question, language, context, cards, primaryId
       for (const bound of bounds) {
         if (!cited.some(card=>card.id===cards[bound.index].id) || !claimsExactTime(item.text,bound)) continue
         if (cited.some(card=>claimsExactTime(card.text,bound))) continue
+        invalidParagraph = item
         issues = [`“${bound.text}”限定了已完成的最迟时点。不能将动作固定在观察点，或补写具体手法；请只说明当时已完成的事实和真正有证据的后续。`]
         return
       }
       for (const key of installmentKeys(item.text)) {
         if (item.cardIds.some(id=>installments[indices.get(id)!].has(key))) continue
+        invalidParagraph = item
         issues = ['正文提到了来源标题、出处说明和正文都没有给出的集号或章号。去掉该编号，或引用明示编号的来源；不能把内部 ID 或 position 当集号。']
         return
       }
@@ -201,6 +206,7 @@ export async function wholeAnswer({question, language, context, cards, primaryId
         if (!name || !item.text.includes(name) || cited.some(card=>card.text.includes(name))) continue
         const companion = cards.find(card=>card.text.includes(name) && adjacentEvidence(original,card,byId))
         if (!companion || cited.length>=6) {
+          invalidParagraph = item
           issues = [`本段出现“${name}”，但所引文字没有给出这个名字。请引用能证明该姓名与动作对应的出处，或用有据的表达重写。`]
           return
         }
@@ -213,9 +219,9 @@ export async function wholeAnswer({question, language, context, cards, primaryId
       issues = ['以核心问题的一项 primarySources 为依据，每段只引用必需的来源，整篇引用总数不超过16。']
       return
     }
-    if (intent.counterfactual && !items.some(item => item.type === 'hypothesis')) {
-      issues = ['先说明实际作出的选择，再另用 hypothesis 分析所问的替代选择和一个有依据的条件性后果。']
-      return
+    if (intent.counterfactual) {
+      issues = await checkAlternative(stage,question,items,phase)
+      if (issues.length) return
     }
     const answer = items.map(item => item.text).join('\n\n')
     if (/按(?:照)?叙事顺序|按(?:照)?(?:原文|呈现|出场)顺序|in (?:narrative|presentation) order/iu.test(question)) {
@@ -260,6 +266,13 @@ export async function wholeAnswer({question, language, context, cards, primaryId
   })
   const recomposed = await check('recomposed-check', rewritten)
   if (recomposed) return recomposed
+  // An incidental paragraph may introduce an unsupported name, date or time.
+  // The remaining draft is a new answer, including for coverage and antecedents.
+  if (invalidParagraph && rewritten && rewritten.length > 1) {
+    const shorter = rewritten.filter(item=>item!==invalidParagraph)
+    const reviewed = await check('shorter-check', shorter)
+    if (reviewed) return reviewed
+  }
   if (extracts.some(item=>unanchoredExcerpt.test(item.text))) {
     const clarified = await edit('excerpt-revise', {extracts:paragraphs(extracts), issues,
       task:composeTask+' 摘录脱离前文后开头指代不清。请用出处中可以确认的具体人物或事件替换代词、删掉所指不明的细节，再直接回答原问。'})
