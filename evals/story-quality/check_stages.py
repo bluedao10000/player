@@ -1,6 +1,7 @@
 """Verify that each specialist saw the same reader answer and sources as the final approval."""
 import argparse
 from collections import Counter
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -55,7 +56,13 @@ def check_specialist(stage, data, final):
     return checked
 
 def examine(db, receipt):
-    row = official.review(db,receipt)
+    if receipt['status']=='failed':
+        if receipt['answer'] or receipt['citations'] or receipt['pi']['models']!=['deepseek-flash']:
+            raise ValueError('unexpected payload for a failed DeepSeek turn')
+        row = {'case':receipt['case'],'run':receipt['run'],'answerSHA256':hashlib.sha256(b'').hexdigest(),
+               'result':'runtime_failure'}
+    else:
+        row = official.review(db,receipt)
     requests = db.execute("""select conversation_id, json_extract(request_id,'$'), status from submissions
                            where json_extract(request_id,'$') like ? order by id""",(receipt['run']+'/story/final/%',))
     stages = [(name.rsplit('/',1)[-1],cid,status) for cid,name,status in requests]
