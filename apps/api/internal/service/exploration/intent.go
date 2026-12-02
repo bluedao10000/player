@@ -114,9 +114,12 @@ func StoryGap(question, code string) string {
 // A request to introduce a chapter to a newcomer grants a narrower scope than
 // the reader's saved position. Keep the ending out of every tool, including the
 // local passage fallback for works that have no structured assertions yet.
-var openingAudience = regexp.MustCompile(`(?i)开场|开头|新读者|没看过|没读过|还没看|还没读|new reader|newcomer|haven.t (seen|read)|opening`)
+var explicitOpening = regexp.MustCompile(`(?i)开场|开头|opening|at the beginning`)
+var openingAudience = regexp.MustCompile(`(?i)新读者|没看过|没读过|还没看|还没读|new reader|newcomer|haven.t (seen|read)`)
+var specificNarrativeStart = regexp.MustCompile(`(?i)从[^，。！？；,.;!?]{1,32}(开始|讲起|说起)|\bstart(ing)? (with|from|at) `)
 
 func asksForOpening(question string) bool {
 	rule := storyRule(question)
-	return rule != nil && rule.Mode == "storytelling" && openingAudience.MatchString(question)
+	return rule != nil && rule.Mode == "storytelling" &&
+		(explicitOpening.MatchString(question) || openingAudience.MatchString(question) && !specificNarrativeStart.MatchString(question))
 }

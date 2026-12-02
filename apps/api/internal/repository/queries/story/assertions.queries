@@ -62,4 +62,6 @@ WITH heads AS (
   AND (nullif($3,'')::pg_snapshot IS NULL OR pg_visible_in_snapshot(published_xid,nullif($3,'')::pg_snapshot))
  ORDER BY stable_key,id DESC
 )
-SELECT d.payload FROM heads h JOIN story_revision_details d USING(id) ORDER BY d.stable_key
+SELECT d.payload FROM heads h JOIN story_revision_details d USING(id)
+WHERE NOT $4::boolean OR EXISTS (SELECT FROM story_assertion_links l WHERE l.assertion_id=h.id)
+ORDER BY d.stable_key

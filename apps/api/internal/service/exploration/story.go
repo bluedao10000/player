@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"regexp"
 	"slices"
 	"strings"
 
@@ -112,6 +113,7 @@ func (c *chapterSources) find(ctx context.Context, ref story.Ref) (Card, bool, e
 type endpointResult struct {
 	card    Card
 	visible bool
+	current bool
 }
 
 func (c *chapterSources) endpoint(ctx context.Context, link story.Link, perspective string) (Card, bool, error) {
@@ -131,7 +133,7 @@ func (c *chapterSources) endpoint(ctx context.Context, link story.Link, perspect
 	}
 	card, ok, err := c.card(ctx, a, perspective)
 	if err == nil {
-		c.resolved[link.ID] = endpointResult{card, ok}
+		c.resolved[link.ID] = endpointResult{card: card, visible: ok, current: touchesChapter(a, c.current)}
 	}
 	return card, ok, err
 }
@@ -213,9 +215,8 @@ func (c *chapterSources) card(ctx context.Context, a story.Assertion, perspectiv
 // clause independently so mentioning the target of a suspicion does not grant
 // access to that target's private knowledge.
 func viewpointClauses(question string) []string {
-	question = strings.TrimSpace(question)
 	var clauses []string
-	for _, part := range strings.FieldsFunc(question, func(r rune) bool { return strings.ContainsRune("。！？；?!;", r) }) {
+	for _, part := range strings.FieldsFunc(strings.TrimSpace(question), func(r rune) bool { return strings.ContainsRune("。！？；?!;", r) }) {
 		at := PerspectiveIndex(part)
 		if at != nil {
 			subject := strings.TrimSpace(part[:at[0]])
@@ -228,22 +229,53 @@ func viewpointClauses(question string) []string {
 	return clauses
 }
 
+var viewpointJoin = regexp.MustCompile(`(?i)和|与|以及|、|\s+and\s+`)
+var viewpointEnglishPrefix = regexp.MustCompile(`(?i)^(what|which) (did|do|does) `)
+var unnamedViewpoint = regexp.MustCompile(`(?i)(他|她|它|他们|她们|它们)(也|当时)?$|\b(he|she|they)( then)?$`)
+
+func coordinatedViewpoints(clause string) ([]string, bool) {
+	clean := strings.TrimSpace(scopeRules.preamble.ReplaceAllString(clause, ""))
+	if subject, ok := strings.CutSuffix(clean, "分别"); ok {
+		return viewpointJoin.Split(subject, -1), true
+	}
+	if subject, ok := strings.CutSuffix(strings.ToLower(clean), " each"); ok {
+		return viewpointJoin.Split(viewpointEnglishPrefix.ReplaceAllString(subject, ""), -1), true
+	}
+	return []string{clause}, false
+}
+
 func readerPerspectives(ctx context.Context, tx pgx.Tx, version int64, clauses []string, requested string) ([]string, error) {
 	if len(clauses) == 0 {
 		return []string{requested}, nil
 	}
 	var allowed []string
 	for _, clause := range clauses {
-		rows, err := tx.Query(ctx, q.Perspective, version, clause)
-		if err != nil {
-			return nil, err
+		subjects, coordinated := coordinatedViewpoints(clause)
+		if coordinated && len(subjects) < 2 || !coordinated && unnamedViewpoint.MatchString(clause) {
+			continue
 		}
-		names, err := pgx.CollectRows(rows, pgx.RowTo[string])
-		if err != nil {
-			return nil, err
+		var distinct []string
+		for _, subject := range subjects {
+			rows, err := tx.Query(ctx, q.Perspective, version, strings.TrimSpace(subject), coordinated)
+			if err != nil {
+				return nil, err
+			}
+			names, err := pgx.CollectRows(rows, pgx.RowTo[string])
+			if err != nil {
+				return nil, err
+			}
+			if len(names) != 1 || slices.Contains(distinct, names[0]) {
+				break
+			}
+			distinct = append(distinct, names[0])
 		}
-		if len(names) == 1 && !slices.Contains(allowed, names[0]) {
-			allowed = append(allowed, names[0])
+		if len(distinct) != len(subjects) {
+			continue
+		}
+		for _, name := range distinct {
+			if !slices.Contains(allowed, name) {
+				allowed = append(allowed, name)
+			}
 		}
 	}
 	if requested != "" {
@@ -264,7 +296,7 @@ func storyLookup(ctx context.Context, tx pgx.Tx, work, chapter, scene, tool, que
 	if err != nil {
 		return nil, err
 	}
-	var cards []Card
+	var groups [][]candidate
 	for _, person := range people {
 		if tool == "get_character_state" && person == "" {
 			continue
@@ -273,12 +305,49 @@ func storyLookup(ctx context.Context, tx pgx.Tx, work, chapter, scene, tool, que
 		if err != nil {
 			return nil, err
 		}
-		cards = append(cards, part...)
+		if len(part) > 0 {
+			groups = append(groups, part)
+		}
 	}
-	return cards[:min(cardLimit, len(cards))], nil
+	var cards []Card
+	for i := 0; i < cardLimit && len(groups) > 0; i++ {
+		for _, group := range groups {
+			if i < len(group) {
+				cards = append(cards, group[i].Card)
+				if len(cards) == cardLimit {
+					return cards, nil
+				}
+			}
+		}
+		groups = slices.DeleteFunc(groups, func(group []candidate) bool { return i+1 >= len(group) })
+	}
+	return cards, nil
 }
 
-func lookupForPerspective(ctx context.Context, tx pgx.Tx, work, chapter, scene, tool, query string, version int64, anchor string, scope StoryScope, perspective string) ([]Card, error) {
+func touchesChapter(a story.Assertion, chapter string) bool {
+	return a.Reveal.Chapter == chapter || slices.ContainsFunc(a.Evidence, func(ref story.Ref) bool {
+		return ref.Chapter == chapter
+	})
+}
+
+func storyNames(ctx context.Context, tx pgx.Tx, version int64) (map[string]string, error) {
+	rows, err := tx.Query(ctx, q.StoryNames, version)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	names := map[string]string{}
+	for rows.Next() {
+		var slug, name, original string
+		if err := rows.Scan(&slug, &name, &original); err != nil {
+			return nil, err
+		}
+		names[slug] += " " + name + " " + original
+	}
+	return names, rows.Err()
+}
+
+func lookupForPerspective(ctx context.Context, tx pgx.Tx, work, chapter, scene, tool, query string, version int64, anchor string, scope StoryScope, perspective string) ([]candidate, error) {
 	rows, err := tx.Query(ctx, q.ThroughChapter, version, chapter)
 	if err != nil {
 		return nil, err
@@ -297,38 +366,60 @@ func lookupForPerspective(ctx context.Context, tx pgx.Tx, work, chapter, scene, 
 			return nil, err
 		}
 		if required && len(list) == 0 {
-			return []Card{}, nil
+			return []candidate{}, nil
 		}
 		sources.knownThrough = list
 	}
-	assertions, err := story.Published(ctx, tx, version, storyTools[tool], scope.Snapshot)
+	var assertions []story.Assertion
+	if tool == "get_context" {
+		assertions, err = story.PublishedLinked(ctx, tx, version, []string{"relationship", "event", "narrative", "timeline"}, scope.Snapshot)
+	} else {
+		assertions, err = story.Published(ctx, tx, version, storyTools[tool], scope.Snapshot)
+	}
 	if err != nil {
 		return nil, err
 	}
-	terms := strings.FieldsFunc(strings.ToLower(query), func(r rune) bool { return strings.ContainsRune(" \n\t,，、；;|", r) })
+	terms := queryTerms(query)
+	var names map[string]string
+	if len(terms) > 0 && len(assertions) > 0 {
+		names, err = storyNames(ctx, tx, version)
+		if err != nil {
+			return nil, err
+		}
+	}
 	var ranked []candidate
 	for _, a := range assertions {
 		if !fitsTool(tool, a.Predicate) {
 			continue
 		}
-
-		name := strings.ToLower(strings.Join([]string{a.Subject, a.Object, a.Key, a.Predicate, a.Text}, " "))
-		score := 0
-		for _, term := range terms {
-			if strings.Contains(name, term) {
-				score++
-			}
-		}
-		if len(terms) > 0 && score == 0 {
+		name := strings.Join([]string{a.Subject, a.Object, a.Key, a.Predicate, names[a.Subject], names[a.Object]}, " ")
+		score := matchScore(terms, name, a.Text)
+		if len(terms) > 0 && score == 0 && len(a.Links) == 0 {
 			continue
 		}
 		card, visible, err := sources.card(ctx, a, perspective)
 		if err != nil {
 			return nil, err
 		}
-		if visible {
-			ranked = append(ranked, candidate{Card: card, score: score})
+		if !visible {
+			continue
 		}
+		current := touchesChapter(a, chapter)
+		for _, link := range a.Links {
+			target := sources.resolved[link.ID]
+			current = current || target.current
+			targetName := strings.Join([]string{link.Key, target.card.Subject, target.card.Object, names[target.card.Subject], names[target.card.Object]}, " ")
+			if linkedScore := matchScore(terms, targetName, target.card.Text); linkedScore > 0 {
+				// Prefer a direct match over an equally strong match on a visible target.
+				score = max(score, max(1, linkedScore-1))
+			}
+		}
+		if (tool != "get_context" || current) && (len(terms) == 0 || score > 0) {
+			ranked = append(ranked, candidate{Card: card, score: score, current: current})
+		}
+	}
+	if tool == "get_context" {
+		return ranked, nil
 	}
 	slices.SortStableFunc(ranked, func(a, b candidate) int {
 		if tool == "get_story_timeline" {
@@ -342,11 +433,16 @@ func lookupForPerspective(ctx context.Context, tx pgx.Tx, work, chapter, scene, 
 				return cmp.Compare(*a.StoryFrom, *b.StoryFrom)
 			}
 		}
-		return b.score - a.score
+		if byScore := cmp.Compare(b.score, a.score); byScore != 0 {
+			return byScore
+		}
+		if a.current && !b.current {
+			return -1
+		}
+		if !a.current && b.current {
+			return 1
+		}
+		return 0
 	})
-	cards := make([]Card, 0, min(len(ranked), cardLimit))
-	for _, r := range ranked[:min(len(ranked), cardLimit)] {
-		cards = append(cards, r.Card)
-	}
-	return cards, nil
+	return ranked[:min(len(ranked), cardLimit)], nil
 }

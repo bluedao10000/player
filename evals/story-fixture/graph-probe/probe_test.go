@@ -43,10 +43,11 @@ type probeReceipt struct {
 	Observations []probeObservation `json:"observations,omitempty"`
 }
 type probeObservation struct {
-	Tool   string             `json:"tool"`
-	Query  string             `json:"query"`
-	Anchor string             `json:"anchor"`
-	Cards  []exploration.Card `json:"cards"`
+	Tool     string             `json:"tool"`
+	Query    string             `json:"query"`
+	Anchor   string             `json:"anchor"`
+	Cards    []exploration.Card `json:"cards"`
+	Question string             `json:"question,omitempty"`
 }
 
 func TestGraphProbe(t *testing.T) {
@@ -93,6 +94,9 @@ func TestGraphProbe(t *testing.T) {
 	}
 	var results []probeReceipt
 	for _, spec := range specs {
+		if stage == "observe-context" && spec.Work != "naruto-tv-2002" {
+			continue
+		}
 		sample := corpus[spec.Work].Chapters[spec.Chapter]
 		byKey := map[string]story.Source{}
 		err := pgx.BeginTxFunc(ctx, db, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly}, func(tx pgx.Tx) error {
@@ -141,7 +145,7 @@ func TestGraphProbe(t *testing.T) {
 		}
 		getID := func(a story.Assertion) int64 {
 			t.Helper()
-			if stage == "observe" {
+			if stage == "observe" || stage == "observe-context" {
 				var id int64
 				err := db.QueryRow(ctx, "SELECT id FROM story_assertions WHERE version_id=$1 AND stable_key=$2 AND published_xid IS NOT NULL ORDER BY id DESC LIMIT 1", a.Version, a.Key).Scan(&id)
 				if err != nil {
@@ -177,6 +181,61 @@ func TestGraphProbe(t *testing.T) {
 			edge.Object = target.Key
 			edge.Links = []story.Link{{Kind: spec.Edge.Kind, Key: target.Key, ID: id, Evidence: after.Ref}}
 			entry.EdgeID = getID(edge)
+			if stage == "observe-context" {
+				var recorded struct {
+					Work, Chapter, Scene, Anchor, Question string
+					Calls                                  []struct {
+						Tool, Query, Perspective string
+						StoryAt                  *int
+					}
+				}
+				read(filepath.Join(root, "after/naruto-lunch.json"), &recorded)
+				if recorded.Work != spec.Work || recorded.Chapter != spec.Chapter || len(recorded.Calls) != 2 {
+					t.Fatal("original Naruto callback scope drifted")
+				}
+				for _, call := range recorded.Calls {
+					for _, at := range []string{recorded.Anchor, entry.BeforeAnchor} {
+						cards, err := exploration.LookupStoryAt(ctx, db, recorded.Work, recorded.Chapter, recorded.Scene, call.Tool, call.Query, target.Version, at,
+							exploration.StoryScope{Question: recorded.Question, Perspective: call.Perspective, StoryAt: call.StoryAt})
+						if err != nil || len(cards) == 0 || len(cards) > 12 {
+							t.Fatal("invalid context replay", len(cards), err)
+						}
+						entry.Observations = append(entry.Observations, probeObservation{Tool: call.Tool, Query: call.Query, Anchor: at, Cards: cards})
+						edgeCardID := fmt.Sprintf("%s/%d/assertion/%d", spec.Work, target.Version, entry.EdgeID)
+						targetCardID := fmt.Sprintf("%s/%d/assertion/%d", spec.Work, target.Version, entry.TargetID)
+						beforeID := fmt.Sprintf("%s/%d/%s/%s", spec.Work, target.Version, spec.Chapter, before.Key)
+						afterID := fmt.Sprintf("%s/%d/%s/%s", spec.Work, target.Version, spec.Chapter, after.Key)
+						position := slices.IndexFunc(cards, func(card exploration.Card) bool { return card.ID == edgeCardID })
+						if at == recorded.Anchor {
+							if position < 0 || len(cards[position].Links) != 1 ||
+								cards[position].Links[0] != (exploration.CardLink{Kind: edge.Links[0].Kind, TargetID: targetCardID, EvidenceID: afterID}) ||
+								!slices.Contains(cards[position].EvidenceIDs, beforeID) || !slices.Contains(cards[position].EvidenceIDs, afterID) {
+								t.Fatal("historical callback failed to retrieve the reviewed relation", call.Query, position)
+							}
+						} else if position >= 0 || slices.ContainsFunc(cards, func(card exploration.Card) bool { return card.ID == afterID }) {
+							t.Fatal("context disclosed the last beat early", call.Query)
+						}
+						t.Logf("get_context query=%q anchor=%q cards=%d edge_rank=%d", call.Query, at, len(cards), position+1)
+					}
+				}
+				for _, tc := range []struct {
+					question, anchor string
+					wantLunch        bool
+				}{
+					{"从木桩和便当开始，把这段第七班的故事讲给新读者。", entry.BeforeAnchor, true},
+					{"把第一集开场讲给一个新读者听。", entry.BeforeAnchor, false},
+				} {
+					cards, err := exploration.LookupStoryAt(ctx, db, spec.Work, spec.Chapter, "", "get_context", "", target.Version, tc.anchor,
+						exploration.StoryScope{Question: tc.question})
+					lunch := slices.ContainsFunc(cards, func(card exploration.Card) bool { return strings.HasSuffix(card.ID, "/"+before.Key) })
+					ending := slices.ContainsFunc(cards, func(card exploration.Card) bool { return strings.HasSuffix(card.ID, "/"+after.Key) })
+					if err != nil || len(cards) == 0 || lunch != tc.wantLunch || ending {
+						t.Fatal("wrong opening or scene scope", tc.question, cards, err)
+					}
+					entry.Observations = append(entry.Observations, probeObservation{Tool: "get_context", Anchor: tc.anchor, Cards: cards, Question: tc.question})
+					t.Logf("get_context question=%q anchor=%q cards=%d lunch=%t ending=%t", tc.question, tc.anchor, len(cards), lunch, ending)
+				}
+			}
 			if stage == "observe" {
 				tool := "get_event_causes"
 				if edge.Domain == "narrative" {
@@ -187,7 +246,7 @@ func TestGraphProbe(t *testing.T) {
 					if err != nil {
 						t.Fatal(name, err)
 					}
-					entry.Observations = append(entry.Observations, probeObservation{name, key, at, cards})
+					entry.Observations = append(entry.Observations, probeObservation{Tool: name, Query: key, Anchor: at, Cards: cards})
 					return cards
 				}
 				early := lookup(tool, edge.Key, entry.BeforeAnchor)
@@ -225,11 +284,100 @@ func TestGraphProbe(t *testing.T) {
 		}
 		results = append(results, entry)
 	}
-	b, err := json.MarshalIndent(map[string]any{"stage": stage, "candidateSHA256": sha, "publishedSHA256": publishedSHA, "baselineAssertions": baseline, "works": results}, "", "  ")
+	report := map[string]any{"stage": stage, "candidateSHA256": sha, "publishedSHA256": publishedSHA, "baselineAssertions": baseline, "works": results}
+	if stage == "observe-context" {
+		report["domainExamples"] = observeDomainExamples(t, ctx, db, root)
+	}
+	b, err := json.MarshalIndent(report, "", "  ")
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(os.Getenv("GRAPH_PROBE_OUTPUT"), append(b, '\n'), 0600); err != nil {
 		t.Fatal(err)
 	}
+}
+
+type probeExample struct {
+	Work, Chapter, Tool, Query, Anchor, Question, Perspective string
+	Cards                                                     []exploration.Card
+}
+
+func observeDomainExamples(t *testing.T, ctx context.Context, db *pgxpool.Pool, root string) []probeExample {
+	t.Helper()
+	const naruto, lunch, survival = "naruto-tv-2002", "kakashis-decision", "survival-test"
+	const bebop, angels = "cowboy-bebop-tv", "ballad-of-fallen-angels"
+	original, err := os.ReadFile(filepath.Join(root, "../../story-v2/golden.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var golden []struct{ ID, Question string }
+	if err := json.Unmarshal(original, &golden); err != nil {
+		t.Fatal(err)
+	}
+	index := slices.IndexFunc(golden, func(row struct{ ID, Question string }) bool { return row.ID == "bebop-awareness" })
+	if index < 0 {
+		t.Fatal("missing historical Bebop viewpoint question")
+	}
+	duel := golden[index].Question
+	r07 := "菲和斯派克分别知道什么？"
+
+	var results []probeExample
+	for _, tc := range []struct {
+		example            probeExample
+		keys, perspectives []string
+	}{
+		{example: probeExample{Work: naruto, Chapter: lunch, Tool: "get_character_profile", Query: "鸣人", Anchor: "reading-episode-4"}, keys: []string{"naruto-goal"}},
+		{example: probeExample{Work: naruto, Chapter: lunch, Tool: "get_relationship", Query: "佐助，鸣人", Anchor: "passage-shared-lunch"}, keys: []string{"feed-teammate"}},
+		{example: probeExample{Work: naruto, Chapter: lunch, Tool: "get_character_decision", Query: "佐助", Anchor: "passage-shared-lunch"}, keys: []string{"share-lunch"}},
+		{example: probeExample{Work: naruto, Chapter: lunch, Tool: "get_relationship", Query: "佐助，鸣人", Anchor: "reading-episode-2"}},
+		{example: probeExample{Work: naruto, Chapter: lunch, Tool: "get_character_decision", Query: "佐助", Anchor: "reading-episode-2"}},
+		{example: probeExample{Work: naruto, Chapter: survival, Tool: "get_character_state", Anchor: "passage-two-bells", Question: "鸣人知道什么？"},
+			keys: []string{"announced-test"}, perspectives: []string{"naruto"}},
+		{example: probeExample{Work: bebop, Chapter: angels, Tool: "get_character_state", Anchor: "reading-episode-4", Question: r07},
+			keys: []string{"faye-uninformed", "faye-pursues-bounty", "spike-summons"}, perspectives: []string{"faye", "spike"}},
+		{example: probeExample{Work: bebop, Chapter: angels, Tool: "get_character_state", Anchor: "reading-episode-4", Question: "What did Faye and Spike each know?"},
+			perspectives: []string{"faye", "spike"}},
+		{example: probeExample{Work: bebop, Chapter: angels, Tool: "get_character_state", Anchor: "reading-episode-4", Question: duel},
+			keys: []string{"faye-uninformed", "spike-summons"}, perspectives: []string{"faye", "spike"}},
+		{example: probeExample{Work: bebop, Chapter: angels, Tool: "get_character_state", Anchor: "reading-episode-3", Question: r07}},
+		{example: probeExample{Work: bebop, Chapter: angels, Tool: "get_character_state", Anchor: "reading-episode-4", Question: "菲和她分别知道什么？"}},
+		{example: probeExample{Work: bebop, Chapter: angels, Tool: "get_character_state", Anchor: "reading-episode-4", Question: "菲身边的他知道什么？"}},
+		{example: probeExample{Work: bebop, Chapter: angels, Tool: "get_character_state", Anchor: "reading-episode-4", Question: "菲知道斯派克做了什么吗？", Perspective: "spike"}},
+	} {
+		result := tc.example
+		version, chapter, err := exploration.ResolveVersion(ctx, db, result.Work, result.Chapter, "")
+		if err != nil || chapter != result.Chapter {
+			t.Fatal(result.Chapter, err)
+		}
+		result.Cards, err = exploration.LookupStoryAt(ctx, db, result.Work, result.Chapter, "", result.Tool, result.Query, version, result.Anchor,
+			exploration.StoryScope{Question: result.Question, Perspective: result.Perspective})
+		if err != nil || len(result.Cards) > 12 {
+			t.Fatal(result, err)
+		}
+		if len(tc.keys) == 0 && len(tc.perspectives) == 0 && len(result.Cards) != 0 {
+			t.Fatal("unexpected early or unauthorized result", result)
+		}
+		for _, key := range tc.keys {
+			var id int64
+			if err := db.QueryRow(ctx, "SELECT id FROM story_assertions WHERE version_id=$1 AND stable_key=$2 AND published_xid IS NOT NULL ORDER BY id DESC LIMIT 1", version, key).Scan(&id); err != nil {
+				t.Fatal(key, err)
+			}
+			prefix := fmt.Sprintf("%s/%d/assertion/%d", result.Work, version, id)
+			if !slices.ContainsFunc(result.Cards, func(card exploration.Card) bool { return card.ID == prefix || strings.HasPrefix(card.ID, prefix+"/") }) {
+				t.Fatal("missing published assertion", key, result)
+			}
+		}
+		var people []string
+		for _, card := range result.Cards {
+			if card.Perspective != "" && !slices.Contains(people, card.Perspective) {
+				people = append(people, card.Perspective)
+			}
+		}
+		if !slices.Equal(people, tc.perspectives) {
+			t.Fatal("wrong character scopes", result, people, tc.perspectives)
+		}
+		t.Logf("%s anchor=%q query=%q question=%q cards=%d perspectives=%v", result.Tool, result.Anchor, result.Query, result.Question, len(result.Cards), people)
+		results = append(results, result)
+	}
+	return results
 }

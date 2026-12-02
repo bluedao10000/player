@@ -231,7 +231,16 @@ func transition(ctx context.Context, db *pgxpool.Pool, id int64, step, actor, re
 // PostgreSQL snapshot. Empty snapshot selects the current head for direct lookups.
 // Callers must independently bind the version and verify every ref in reader scope.
 func Published(ctx context.Context, tx pgx.Tx, version int64, domains []string, snapshot string) ([]Assertion, error) {
-	rows, err := tx.Query(ctx, q.SQL["Published"], version, domains, snapshot)
+	return published(ctx, tx, version, domains, snapshot, false)
+}
+
+// PublishedLinked limits visible assertion heads to revisions with authored outgoing links.
+func PublishedLinked(ctx context.Context, tx pgx.Tx, version int64, domains []string, snapshot string) ([]Assertion, error) {
+	return published(ctx, tx, version, domains, snapshot, true)
+}
+
+func published(ctx context.Context, tx pgx.Tx, version int64, domains []string, snapshot string, linkedOnly bool) ([]Assertion, error) {
+	rows, err := tx.Query(ctx, q.SQL["Published"], version, domains, snapshot, linkedOnly)
 	if err != nil {
 		return nil, err
 	}

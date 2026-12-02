@@ -15,6 +15,7 @@ var (
 	EpisodeChapter  = statements["EpisodeChapter"]
 	ThroughChapter  = statements["ThroughChapter"]
 	Perspective     = statements["Perspective"]
+	StoryNames      = statements["StoryNames"]
 	Scope           = statements["Scope"]
 	Knowledge       = statements["Knowledge"]
 )

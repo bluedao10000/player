@@ -3,6 +3,8 @@ package exploration_test
 import (
 	"context"
 	"errors"
+	"fmt"
+	"slices"
 	"strings"
 	"testing"
 
@@ -90,13 +92,33 @@ func TestReaderStoryBoundaries(t *testing.T) {
 			}
 		}
 	}
-	intro, err := exploration.LookupStoryAt(ctx, db, a.Work, "night-courier", "", "get_context", "", a.Version, "", exploration.StoryScope{Question: "把这一段故事讲给一个还没看过这部作品的人听。"})
-	if err != nil || len(intro) == 0 {
-		t.Fatal("opening scope empty", err)
+	for _, tc := range []struct {
+		name, question, anchor string
+		wantEnding             bool
+	}{
+		{"implied newcomer opening", "把这一段故事讲给一个还没看过这部作品的人听。", "", false},
+		{"explicit opening", "把第一集开场讲给一个新读者听。", "", false},
+		{"specific start for a newcomer", "从没贴邮票的信开始，把这段故事讲给新读者。", "", true},
+		{"specific start keeps reader anchor", "从没贴邮票的信开始，把这段故事讲给新读者。", "reading-mailbox", false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			cards, err := exploration.LookupStoryAt(ctx, db, a.Work, "night-courier", "", "get_context", "", a.Version, tc.anchor, exploration.StoryScope{Question: tc.question})
+			if err != nil || len(cards) == 0 {
+				t.Fatal("opening scope empty", err)
+			}
+			ending := slices.ContainsFunc(cards, func(card exploration.Card) bool { return strings.Contains(card.Text, "退件格") })
+			if ending != tc.wantEnding {
+				t.Fatalf("expected ending %t, got %+v", tc.wantEnding, cards)
+			}
+		})
 	}
-	for _, card := range intro {
-		if strings.Contains(card.Text, "退件格") {
-			t.Fatal("chapter ending in newcomer introduction", card)
+	verifyAndPublish := func(id int64) {
+		t.Helper()
+		if err := story.Verify(ctx, db, id, "reviewer", "逐项核对测试引用"); err != nil {
+			t.Fatal(err)
+		}
+		if err := story.Publish(ctx, db, id, "operator"); err != nil {
+			t.Fatal(err)
 		}
 	}
 	publish := func(a story.Assertion) int64 {
@@ -105,12 +127,7 @@ func TestReaderStoryBoundaries(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if err := story.Verify(ctx, db, id, "reviewer", "逐项核对测试引用"); err != nil {
-			t.Fatal(err)
-		}
-		if err := story.Publish(ctx, db, id, "operator"); err != nil {
-			t.Fatal(err)
-		}
+		verifyAndPublish(id)
 		return id
 	}
 	state := a
@@ -147,11 +164,64 @@ func TestReaderStoryBoundaries(t *testing.T) {
 	link.Predicate = "setup"
 	link.Reveal = early[2].Ref
 	link.Links = []story.Link{{Kind: "payoff", Key: event.Key, ID: eventID, Evidence: early[2].Ref}}
-	publish(link)
+	var snapshot string
+	if err := db.QueryRow(ctx, "SELECT pg_current_snapshot()::text").Scan(&snapshot); err != nil {
+		t.Fatal(err)
+	}
+	linkID, err := story.Propose(ctx, db, link, "editor")
+	if err != nil {
+		t.Fatal(err)
+	}
+	pending, err := exploration.LookupAt(ctx, db, a.Work, "last-ferry", "", "get_context", link.Key, a.Version, "reading-departure")
+	if err != nil || slices.ContainsFunc(pending, func(card exploration.Card) bool { return card.Kind == "assertion" }) {
+		t.Fatal("candidate visible to reader", pending, err)
+	}
+	verifyAndPublish(linkID)
 	for _, chapter := range []string{"night-courier", "last-ferry"} {
 		cards, err := exploration.LookupAt(ctx, db, a.Work, chapter, "", "get_narrative_links", link.Key, a.Version, "")
 		if err != nil || chapter == "night-courier" && len(cards) > 0 || chapter == "last-ferry" && (len(cards) != 1 || len(cards[0].Links) != 1 || len(cards[0].EvidenceIDs) != 2) {
 			t.Fatalf("%s %+v %v", chapter, cards, err)
+		}
+	}
+	linkCardID := fmt.Sprintf("%s/%d/assertion/%d", a.Work, a.Version, linkID)
+	for _, tc := range []struct {
+		name, chapter, anchor, tool, query string
+		scope                              exploration.StoryScope
+		wantGraph                          bool
+	}{
+		{name: "visible context", chapter: "last-ferry", anchor: "reading-departure", tool: "get_context", query: "earlier-setup", wantGraph: true},
+		{name: "lookup from visible target", chapter: "last-ferry", anchor: "reading-departure", tool: "get_context", query: "later-event？", wantGraph: true},
+		{name: "named character", chapter: "last-ferry", anchor: "reading-departure", tool: "get_narrative_links", query: "阿澪？", wantGraph: true},
+		{name: "target beyond reading anchor", chapter: "last-ferry", anchor: "reading-waiting", tool: "get_context", query: "earlier-setup"},
+		{name: "future target chapter", chapter: "night-courier", tool: "get_context", query: "earlier-setup"},
+		{name: "empty query", chapter: "last-ferry", tool: "get_context"},
+		{name: "unrelated query", chapter: "last-ferry", tool: "get_context", query: "unrelated"},
+		{name: "publication after turn started", chapter: "last-ferry", tool: "get_context", query: "earlier-setup", scope: exploration.StoryScope{Snapshot: snapshot}},
+		{name: "named viewpoint cannot use audience context", chapter: "last-ferry", tool: "get_context", query: "earlier-setup", scope: exploration.StoryScope{Question: "阿澪亲眼看见了什么？"}},
+		{name: "ambiguous viewpoint cannot use audience context", chapter: "last-ferry", tool: "get_context", query: "earlier-setup", scope: exploration.StoryScope{Question: "她亲眼看见了什么？"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			cards, err := exploration.LookupStoryAt(ctx, db, a.Work, tc.chapter, "", tc.tool, tc.query, a.Version, tc.anchor, tc.scope)
+			if err != nil || len(cards) > 12 {
+				t.Fatalf("context %+v, %v", cards, err)
+			}
+			found := slices.ContainsFunc(cards, func(card exploration.Card) bool { return card.ID == linkCardID && len(card.Links) == 1 })
+			if found != tc.wantGraph {
+				t.Fatalf("expected graph card %t, got %+v", tc.wantGraph, cards)
+			}
+		})
+	}
+	if err := db.QueryRow(ctx, "SELECT pg_current_snapshot()::text").Scan(&snapshot); err != nil {
+		t.Fatal(err)
+	}
+	event.Text = "末班渡船后来开了。"
+	event.Supersedes = eventID
+	publish(event)
+	for _, saved := range []string{"", snapshot} {
+		cards, err := exploration.LookupStoryAt(ctx, db, a.Work, "last-ferry", "", "get_context", link.Key, a.Version, "reading-departure", exploration.StoryScope{Snapshot: saved})
+		found := slices.ContainsFunc(cards, func(card exploration.Card) bool { return card.ID == linkCardID })
+		if err != nil || found != (saved != "") {
+			t.Fatal("graph endpoint did not match its pinned revision", cards, err)
 		}
 	}
 	if _, err = exploration.LookupStoryAt(ctx, db, a.Work, "last-ferry", "", "get_story_events", "", a.Version+123, "", exploration.StoryScope{}); !errors.Is(err, pgx.ErrNoRows) {
