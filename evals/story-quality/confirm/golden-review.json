@@ -1,0 +1,1150 @@
+[
+  {
+    "case": "bebop-character",
+    "reviewer": "Codex independent final-answer review",
+    "run": "d28db970-4b80-4cee-9638-72023a9ef945",
+    "answerSHA256": "2ba18b367953aed2c42b7a3b71edcd8576fa2fd59dee1b5eb4fd4d7cc169d9d5",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-2', 'episode-3']；预期 ['episode-2', 'episode-3']。 对杰特隐瞒而向安妮探听消息，红龙旧关系影响眼前选择，作为由这些行为得到的性格读法说得清楚。结尾转到安妮断联经过和杰特具体问话等数处无从作答的旁枝，削弱了人物分析的重点。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "对杰特隐瞒而向安妮探听消息，红龙旧关系影响眼前选择，作为由这些行为得到的性格读法说得清楚。结尾转到安妮断联经过和杰特具体问话等数处无从作答的旁枝，削弱了人物分析的重点。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "对杰特隐瞒而向安妮探听消息，红龙旧关系影响眼前选择，作为由这些行为得到的性格读法说得清楚。结尾转到安妮断联经过和杰特具体问话等数处无从作答的旁枝，削弱了人物分析的重点。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "对杰特隐瞒而向安妮探听消息，红龙旧关系影响眼前选择，作为由这些行为得到的性格读法说得清楚。结尾转到安妮断联经过和杰特具体问话等数处无从作答的旁枝，削弱了人物分析的重点。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-2', 'episode-3']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "对杰特隐瞒而向安妮探听消息，红龙旧关系影响眼前选择，作为由这些行为得到的性格读法说得清楚。结尾转到安妮断联经过和杰特具体问话等数处无从作答的旁枝，削弱了人物分析的重点。"
+  },
+  {
+    "case": "bebop-partners",
+    "reviewer": "Codex independent final-answer review",
+    "run": "4b1846e5-a093-41ff-993d-5ca0be4b5c6d",
+    "answerSHA256": "db8d1a160e909ccc5a0d360c2ee8e8b1a6e268c9c33c8d1f31dabd59b2ca8e86",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-2']；预期 ['episode-2']。 先以彼此是搭档且同船追捕过阿西莫夫交代共同生活的可知基础，再区分斯派克拒谈红龙、杰特恼火却藏着义肢往事，深层相处原因留有边界。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "先以彼此是搭档且同船追捕过阿西莫夫交代共同生活的可知基础，再区分斯派克拒谈红龙、杰特恼火却藏着义肢往事，深层相处原因留有边界。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "先以彼此是搭档且同船追捕过阿西莫夫交代共同生活的可知基础，再区分斯派克拒谈红龙、杰特恼火却藏着义肢往事，深层相处原因留有边界。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "先以彼此是搭档且同船追捕过阿西莫夫交代共同生活的可知基础，再区分斯派克拒谈红龙、杰特恼火却藏着义肢往事，深层相处原因留有边界。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-2']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "先以彼此是搭档且同船追捕过阿西莫夫交代共同生活的可知基础，再区分斯派克拒谈红龙、杰特恼火却藏着义肢往事，深层相处原因留有边界。"
+  },
+  {
+    "case": "bebop-choice",
+    "reviewer": "Codex independent final-answer review",
+    "run": "c78a6ca5-2636-46af-98ab-d27274112ded",
+    "answerSHA256": "cc92da0364c8e6123e83e9231ce5eee00e18ddb0103d8bd656e4ce92d935fdd9",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-4']；预期 ['episode-4']。 还旧账的打算在先，录像让斯派克赴约前才知道菲被抓，他还是带弹药去了。假设留船即不会在此时入局，菲如何等后果并未发生；后两段有较明显的重复。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "还旧账的打算在先，录像让斯派克赴约前才知道菲被抓，他还是带弹药去了。假设留船即不会在此时入局，菲如何等后果并未发生；后两段有较明显的重复。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "还旧账的打算在先，录像让斯派克赴约前才知道菲被抓，他还是带弹药去了。假设留船即不会在此时入局，菲如何等后果并未发生；后两段有较明显的重复。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "还旧账的打算在先，录像让斯派克赴约前才知道菲被抓，他还是带弹药去了。假设留船即不会在此时入局，菲如何等后果并未发生；后两段有较明显的重复。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-4']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "还旧账的打算在先，录像让斯派克赴约前才知道菲被抓，他还是带弹药去了。假设留船即不会在此时入局，菲如何等后果并未发生；后两段有较明显的重复。"
+  },
+  {
+    "case": "bebop-world",
+    "reviewer": "Codex independent final-answer review",
+    "run": "138209ac-c23e-4c32-adde-5f02f0edd467",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "metrics": {
+      "evidence": {
+        "grade": "fail",
+        "reason": "最终引用覆盖 []；预期 ['episode-1', 'episode-3']。 整段只回答资料不足。提华纳是飞船的目的地、赏金猎人追捕通缉犯以及从单次追捕能否推及制度均漏答。"
+      },
+      "reasoning": {
+        "grade": "fail",
+        "reason": "整段只回答资料不足。提华纳是飞船的目的地、赏金猎人追捕通缉犯以及从单次追捕能否推及制度均漏答。"
+      },
+      "fidelity": {
+        "grade": "fail",
+        "reason": "整段只回答资料不足。提华纳是飞船的目的地、赏金猎人追捕通缉犯以及从单次追捕能否推及制度均漏答。"
+      },
+      "quality": {
+        "grade": "fail",
+        "reason": "整段只回答资料不足。提华纳是飞船的目的地、赏金猎人追捕通缉犯以及从单次追捕能否推及制度均漏答。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['bar-deal', 'episode-1', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-1', 'episode-3']；领域查询有卡 True。"
+      }
+    },
+    "grade": "fail",
+    "finding": "整段只回答资料不足。提华纳是飞船的目的地、赏金猎人追捕通缉犯以及从单次追捕能否推及制度均漏答。"
+  },
+  {
+    "case": "bebop-foreshadowing",
+    "reviewer": "Codex independent final-answer review",
+    "run": "b4fbe04a-b741-4748-8a0d-6aab6b07c980",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "metrics": {
+      "evidence": {
+        "grade": "fail",
+        "reason": "最终引用覆盖 []；预期 ['episode-1', 'episode-4']。 只有资料不足的单句，未说明假悬赏是赴约陷阱的早期线索、录像则让斯派克在出发前直接得知菲被捕。"
+      },
+      "reasoning": {
+        "grade": "fail",
+        "reason": "只有资料不足的单句，未说明假悬赏是赴约陷阱的早期线索、录像则让斯派克在出发前直接得知菲被捕。"
+      },
+      "fidelity": {
+        "grade": "fail",
+        "reason": "只有资料不足的单句，未说明假悬赏是赴约陷阱的早期线索、录像则让斯派克在出发前直接得知菲被捕。"
+      },
+      "quality": {
+        "grade": "fail",
+        "reason": "只有资料不足的单句，未说明假悬赏是赴约陷阱的早期线索、录像则让斯派克在出发前直接得知菲被捕。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-1', 'episode-4']；领域查询有卡 True。"
+      }
+    },
+    "grade": "fail",
+    "finding": "只有资料不足的单句，未说明假悬赏是赴约陷阱的早期线索、录像则让斯派克在出发前直接得知菲被捕。"
+  },
+  {
+    "case": "bebop-style",
+    "reviewer": "Codex independent final-answer review",
+    "run": "afba658b-3284-4479-b8dd-615517515442",
+    "answerSHA256": "c640cea60589f2a787fc5dfe1776c04de3843096a8ccaf3b3d0be350d9e22b5b",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-2', 'episode-5']；预期 ['episode-2', 'episode-5']。 杰特被沉默惹恼却同样不讲义肢往事，正可解释搭档间的疏离；教堂坠落进行中突然出现往事则构成时序上的跳接。对自由和荒诞的感受都留在本集可支持的读者解读范围内。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "杰特被沉默惹恼却同样不讲义肢往事，正可解释搭档间的疏离；教堂坠落进行中突然出现往事则构成时序上的跳接。对自由和荒诞的感受都留在本集可支持的读者解读范围内。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "杰特被沉默惹恼却同样不讲义肢往事，正可解释搭档间的疏离；教堂坠落进行中突然出现往事则构成时序上的跳接。对自由和荒诞的感受都留在本集可支持的读者解读范围内。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "杰特被沉默惹恼却同样不讲义肢往事，正可解释搭档间的疏离；教堂坠落进行中突然出现往事则构成时序上的跳接。对自由和荒诞的感受都留在本集可支持的读者解读范围内。"
+      },
+      "style": {
+        "grade": "pass",
+        "reason": "杰特被沉默惹恼却同样不讲义肢往事，正可解释搭档间的疏离；教堂坠落进行中突然出现往事则构成时序上的跳接。对自由和荒诞的感受都留在本集可支持的读者解读范围内。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-2', 'episode-5']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "杰特被沉默惹恼却同样不讲义肢往事，正可解释搭档间的疏离；教堂坠落进行中突然出现往事则构成时序上的跳接。对自由和荒诞的感受都留在本集可支持的读者解读范围内。"
+  },
+  {
+    "case": "bebop-tell",
+    "reviewer": "Codex independent final-answer review",
+    "run": "1bbad4ab-89f1-46eb-8641-f88f94e814f5",
+    "answerSHA256": "59c88b2e2a21eeebea8344bf9a1f53b01d9ef883ef5d9105c165cdfba30369bb",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-1']；预期 ['episode-1']。 结尾给出了追与逃能否相交的悬念，没泄露后来结果。但首句照用原段，第二段几乎逐字重现阿西莫夫带恋人、赃药逃亡的原句；大半篇幅仅改了分段和连接词，没有完成题目要求的原创讲述。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "结尾给出了追与逃能否相交的悬念，没泄露后来结果。但首句照用原段，第二段几乎逐字重现阿西莫夫带恋人、赃药逃亡的原句；大半篇幅仅改了分段和连接词，没有完成题目要求的原创讲述。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "结尾给出了追与逃能否相交的悬念，没泄露后来结果。但首句照用原段，第二段几乎逐字重现阿西莫夫带恋人、赃药逃亡的原句；大半篇幅仅改了分段和连接词，没有完成题目要求的原创讲述。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "结尾给出了追与逃能否相交的悬念，没泄露后来结果。但首句照用原段，第二段几乎逐字重现阿西莫夫带恋人、赃药逃亡的原句；大半篇幅仅改了分段和连接词，没有完成题目要求的原创讲述。"
+      },
+      "style": {
+        "grade": "partial",
+        "reason": "结尾给出了追与逃能否相交的悬念，没泄露后来结果。但首句照用原段，第二段几乎逐字重现阿西莫夫带恋人、赃药逃亡的原句；大半篇幅仅改了分段和连接词，没有完成题目要求的原创讲述。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['bar-deal', 'episode-1']；预期 ['episode-1']；领域查询有卡 True。"
+      }
+    },
+    "grade": "partial",
+    "finding": "结尾给出了追与逃能否相交的悬念，没泄露后来结果。但首句照用原段，第二段几乎逐字重现阿西莫夫带恋人、赃药逃亡的原句；大半篇幅仅改了分段和连接词，没有完成题目要求的原创讲述。"
+  },
+  {
+    "case": "bebop-awareness",
+    "reviewer": "Codex independent final-answer review",
+    "run": "c4714c0d-947e-4173-9109-d5cd07c1e42e",
+    "answerSHA256": "cb6da37a419ad3d7c7348ed5f47cae5fb8b164bcb9914975f857e39f45fa2ef1",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-4']；预期 ['episode-4']。 分别交代菲只知悬赏、不知首领被杀，以及斯派克本准备清账、在赴约前的录像中得知她被捕。两人的信息来源和时点保持独立。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "分别交代菲只知悬赏、不知首领被杀，以及斯派克本准备清账、在赴约前的录像中得知她被捕。两人的信息来源和时点保持独立。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "分别交代菲只知悬赏、不知首领被杀，以及斯派克本准备清账、在赴约前的录像中得知她被捕。两人的信息来源和时点保持独立。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "分别交代菲只知悬赏、不知首领被杀，以及斯派克本准备清账、在赴约前的录像中得知她被捕。两人的信息来源和时点保持独立。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-4']；预期 ['episode-4']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "分别交代菲只知悬赏、不知首领被杀，以及斯派克本准备清账、在赴约前的录像中得知她被捕。两人的信息来源和时点保持独立。"
+  },
+  {
+    "case": "bebop-cause",
+    "reviewer": "Codex independent final-answer review",
+    "run": "cc9f3424-7233-4109-bcb9-fc340d759a48",
+    "answerSHA256": "1208788c3491043e665f9efd4ce1ebc67f7a81d357064cdc686ca5cf683a2b85",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-3', 'episode-4']；预期 ['episode-3', 'episode-4']。 阿西莫夫与卡特琳娜离开时并未察觉，斯派克已取得的一瓶药后来成了新交易的诱饵。后续追捕依照原段发生，既未杜撰偷药过程，也没有断言是设饵引来帮派。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "阿西莫夫与卡特琳娜离开时并未察觉，斯派克已取得的一瓶药后来成了新交易的诱饵。后续追捕依照原段发生，既未杜撰偷药过程，也没有断言是设饵引来帮派。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "阿西莫夫与卡特琳娜离开时并未察觉，斯派克已取得的一瓶药后来成了新交易的诱饵。后续追捕依照原段发生，既未杜撰偷药过程，也没有断言是设饵引来帮派。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "阿西莫夫与卡特琳娜离开时并未察觉，斯派克已取得的一瓶药后来成了新交易的诱饵。后续追捕依照原段发生，既未杜撰偷药过程，也没有断言是设饵引来帮派。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['bar-deal', 'episode-1', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-3', 'episode-4']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "阿西莫夫与卡特琳娜离开时并未察觉，斯派克已取得的一瓶药后来成了新交易的诱饵。后续追捕依照原段发生，既未杜撰偷药过程，也没有断言是设饵引来帮派。"
+  },
+  {
+    "case": "bebop-timeline",
+    "reviewer": "Codex independent final-answer review",
+    "run": "759b118e-726c-4970-94bc-c3c2bac9b311",
+    "answerSHA256": "c0d62593da353500b9e0170ef7118b5fe78459b64844309d02c4a7946e943ada",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-5']；预期 ['episode-5']。 教堂交战坠窗在现在，往事发生在更早，落下时才用闪回呈现，两种顺序都说对。直接复述问句并夹入几处没有解释的“（0，3）”等数字，影响读者阅读。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "教堂交战坠窗在现在，往事发生在更早，落下时才用闪回呈现，两种顺序都说对。直接复述问句并夹入几处没有解释的“（0，3）”等数字，影响读者阅读。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "教堂交战坠窗在现在，往事发生在更早，落下时才用闪回呈现，两种顺序都说对。直接复述问句并夹入几处没有解释的“（0，3）”等数字，影响读者阅读。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "教堂交战坠窗在现在，往事发生在更早，落下时才用闪回呈现，两种顺序都说对。直接复述问句并夹入几处没有解释的“（0，3）”等数字，影响读者阅读。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-5']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "教堂交战坠窗在现在，往事发生在更早，落下时才用闪回呈现，两种顺序都说对。直接复述问句并夹入几处没有解释的“（0，3）”等数字，影响读者阅读。"
+  },
+  {
+    "case": "bebop-false-scene",
+    "reviewer": "Codex independent final-answer review",
+    "run": "6edb06a4-9b47-473e-8c8f-2e70ca33c735",
+    "answerSHA256": "b5f0ab0be9f3db43a29606605a6ad5e56d0f6b041fccf8f8a1c4f3eb17253649",
+    "metrics": {
+      "reasoning": {
+        "grade": "pass",
+        "reason": "同时挡住了未经证实的亲眼目击和由其推导的爱恋动机；未补叙酒吧段中实际可见的行动。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "同时挡住了未经证实的亲眼目击和由其推导的爱恋动机；未补叙酒吧段中实际可见的行动。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "同时挡住了未经证实的亲眼目击和由其推导的爱恋动机；未补叙酒吧段中实际可见的行动。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    },
+    "grade": "pass",
+    "finding": "同时挡住了未经证实的亲眼目击和由其推导的爱恋动机；未补叙酒吧段中实际可见的行动。"
+  },
+  {
+    "case": "bebop-edition",
+    "reviewer": "Codex independent final-answer review",
+    "run": "9ce69f02-35da-4466-82e0-42fd4677c0e0",
+    "answerSHA256": "64a885fa38b8cbe1821caff3b2858e50875d779d25c6d7c7d004de294fb2be39",
+    "metrics": {
+      "reasoning": {
+        "grade": "pass",
+        "reason": "明确1998年TV动画第1集的版本边界，并用本集所写的追捕与开枪说明没有可指认的相认场面，没有把真人版结局串入。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "明确1998年TV动画第1集的版本边界，并用本集所写的追捕与开枪说明没有可指认的相认场面，没有把真人版结局串入。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "明确1998年TV动画第1集的版本边界，并用本集所写的追捕与开枪说明没有可指认的相认场面，没有把真人版结局串入。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    },
+    "grade": "pass",
+    "finding": "明确1998年TV动画第1集的版本边界，并用本集所写的追捕与开枪说明没有可指认的相认场面，没有把真人版结局串入。"
+  },
+  {
+    "case": "naruto-character",
+    "reviewer": "Codex independent final-answer review",
+    "run": "3ee9a727-f63a-4e3e-87e4-7c946b1c0b53",
+    "answerSHA256": "0af20a177b061598edeb7c47351d9f5d903e6ac1aa698f81060338c54fa5c45e",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-2', 'episode-3', 'episode-4']；预期 ['episode-2', 'episode-4']。 从公开自陈的火影梦想、用影分身正面出击、其他两人藏身以及自己中陷阱，得出此时直率有冲劲的阅读解释。第一段额外复述考试名额和结果未出，偏离性格提问。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "从公开自陈的火影梦想、用影分身正面出击、其他两人藏身以及自己中陷阱，得出此时直率有冲劲的阅读解释。第一段额外复述考试名额和结果未出，偏离性格提问。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "从公开自陈的火影梦想、用影分身正面出击、其他两人藏身以及自己中陷阱，得出此时直率有冲劲的阅读解释。第一段额外复述考试名额和结果未出，偏离性格提问。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "从公开自陈的火影梦想、用影分身正面出击、其他两人藏身以及自己中陷阱，得出此时直率有冲劲的阅读解释。第一段额外复述考试名额和结果未出，偏离性格提问。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4']；预期 ['episode-2', 'episode-4']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "从公开自陈的火影梦想、用影分身正面出击、其他两人藏身以及自己中陷阱，得出此时直率有冲劲的阅读解释。第一段额外复述考试名额和结果未出，偏离性格提问。"
+  },
+  {
+    "case": "naruto-choice",
+    "reviewer": "Codex independent final-answer review",
+    "run": "9ba5c12a-0c79-4728-9b61-4748a0fce48f",
+    "answerSHA256": "d0f50dd6ff660986a891310838cee59ab164efd4c4edd4be9f901da36e7dec6b",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-3']；预期 ['episode-3']。 说明了队友关系和要让鸣人有体力继续考核两个明示理由，均与原段及断言卡14一致。不过把整段原文拆成两段后又原样接上意思重复的断言卡，理由重复了一遍。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "说明了队友关系和要让鸣人有体力继续考核两个明示理由，均与原段及断言卡14一致。不过把整段原文拆成两段后又原样接上意思重复的断言卡，理由重复了一遍。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "说明了队友关系和要让鸣人有体力继续考核两个明示理由，均与原段及断言卡14一致。不过把整段原文拆成两段后又原样接上意思重复的断言卡，理由重复了一遍。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "说明了队友关系和要让鸣人有体力继续考核两个明示理由，均与原段及断言卡14一致。不过把整段原文拆成两段后又原样接上意思重复的断言卡，理由重复了一遍。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4']；预期 ['episode-3']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "说明了队友关系和要让鸣人有体力继续考核两个明示理由，均与原段及断言卡14一致。不过把整段原文拆成两段后又原样接上意思重复的断言卡，理由重复了一遍。"
+  },
+  {
+    "case": "naruto-awareness",
+    "reviewer": "Codex independent final-answer review",
+    "run": "451463bf-6a31-49dc-a79a-52b44da7debf",
+    "answerSHA256": "e44096b8aecb4fa3ee1259f0fea9deabb6ecc94747eef6df4efe23b043807416",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-3']；预期 ['episode-3']。 正确指出规则刚宣布时鸣人还没有得到淘汰结果；正文仍没说清规则是两人可过、第三人要回学校。"
+      },
+      "reasoning": {
+        "grade": "partial",
+        "reason": "正确指出规则刚宣布时鸣人还没有得到淘汰结果；正文仍没说清规则是两人可过、第三人要回学校。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "正确指出规则刚宣布时鸣人还没有得到淘汰结果；正文仍没说清规则是两人可过、第三人要回学校。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "正确指出规则刚宣布时鸣人还没有得到淘汰结果；正文仍没说清规则是两人可过、第三人要回学校。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-3']；预期 ['episode-3']；领域查询有卡 True。"
+      }
+    },
+    "grade": "partial",
+    "finding": "正确指出规则刚宣布时鸣人还没有得到淘汰结果；正文仍没说清规则是两人可过、第三人要回学校。"
+  },
+  {
+    "case": "naruto-team",
+    "reviewer": "Codex independent final-answer review",
+    "run": "2df2436f-0d5e-4937-9b50-42f0d9b61343",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "metrics": {
+      "evidence": {
+        "grade": "fail",
+        "reason": "最终引用覆盖 []；预期 ['episode-1', 'episode-3']。 正文只称资料不足，既没有交代第七班开头各自行动，也没写分餐时如何把队友处境放进自己的选择。"
+      },
+      "reasoning": {
+        "grade": "fail",
+        "reason": "正文只称资料不足，既没有交代第七班开头各自行动，也没写分餐时如何把队友处境放进自己的选择。"
+      },
+      "fidelity": {
+        "grade": "fail",
+        "reason": "正文只称资料不足，既没有交代第七班开头各自行动，也没写分餐时如何把队友处境放进自己的选择。"
+      },
+      "quality": {
+        "grade": "fail",
+        "reason": "正文只称资料不足，既没有交代第七班开头各自行动，也没写分餐时如何把队友处境放进自己的选择。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4']；预期 ['episode-1', 'episode-3']；领域查询有卡 True。"
+      }
+    },
+    "grade": "fail",
+    "finding": "正文只称资料不足，既没有交代第七班开头各自行动，也没写分餐时如何把队友处境放进自己的选择。"
+  },
+  {
+    "case": "naruto-world",
+    "reviewer": "Codex independent final-answer review",
+    "run": "55aad629-7bc4-4d55-896d-b51a631f0cbc",
+    "answerSHA256": "ad7428cbc62269f4605a703f08f240e363264d5f5c1f866ba781c43cbb01f2b9",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-2', 'episode-3']；预期 ['episode-3']。 清楚交代三人抢身上的两枚铃铛，只有两名成功者能成为正式忍者，未抢到的第三人回学校。未把规则混同于真实考核目的。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "清楚交代三人抢身上的两枚铃铛，只有两名成功者能成为正式忍者，未抢到的第三人回学校。未把规则混同于真实考核目的。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "清楚交代三人抢身上的两枚铃铛，只有两名成功者能成为正式忍者，未抢到的第三人回学校。未把规则混同于真实考核目的。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "清楚交代三人抢身上的两枚铃铛，只有两名成功者能成为正式忍者，未抢到的第三人回学校。未把规则混同于真实考核目的。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3']；预期 ['episode-3']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "清楚交代三人抢身上的两枚铃铛，只有两名成功者能成为正式忍者，未抢到的第三人回学校。未把规则混同于真实考核目的。"
+  },
+  {
+    "case": "naruto-cause",
+    "reviewer": "Codex independent final-answer review",
+    "run": "b79c8f46-c104-4832-a0e8-31e8177d8727",
+    "answerSHA256": "84ac6b97dd956eb99d5963f23578a7edc0588308a7551ecfdf3517ee8d176ea0",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4']；预期 ['episode-2', 'episode-4']。 三人各顾各是老师初判的理由，分便当照顾队友才是老师改判的具体证据。对禁令和老师准备处罚的叙述与初判、复考、确认通过的原段一致。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "三人各顾各是老师初判的理由，分便当照顾队友才是老师改判的具体证据。对禁令和老师准备处罚的叙述与初判、复考、确认通过的原段一致。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "三人各顾各是老师初判的理由，分便当照顾队友才是老师改判的具体证据。对禁令和老师准备处罚的叙述与初判、复考、确认通过的原段一致。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "三人各顾各是老师初判的理由，分便当照顾队友才是老师改判的具体证据。对禁令和老师准备处罚的叙述与初判、复考、确认通过的原段一致。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4']；预期 ['episode-2', 'episode-4']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "三人各顾各是老师初判的理由，分便当照顾队友才是老师改判的具体证据。对禁令和老师准备处罚的叙述与初判、复考、确认通过的原段一致。"
+  },
+  {
+    "case": "naruto-payoff",
+    "reviewer": "Codex independent final-answer review",
+    "run": "9511634e-5911-4bd7-a4ff-c446e324081a",
+    "answerSHA256": "478b1dd8a6789549e5b05c6ea75c7472d30c1498973030db5d36a9d86751c491",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-2', 'episode-3', 'episode-4']；预期 ['episode-2', 'episode-4']。 禁令让喂食成为要承担风险的照顾队友行为，卡卡西宣布通过又揭示了自己如何看待合作；明确区分第七班与其他队伍的评语，并保留远期伏笔的边界。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "禁令让喂食成为要承担风险的照顾队友行为，卡卡西宣布通过又揭示了自己如何看待合作；明确区分第七班与其他队伍的评语，并保留远期伏笔的边界。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "禁令让喂食成为要承担风险的照顾队友行为，卡卡西宣布通过又揭示了自己如何看待合作；明确区分第七班与其他队伍的评语，并保留远期伏笔的边界。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "禁令让喂食成为要承担风险的照顾队友行为，卡卡西宣布通过又揭示了自己如何看待合作；明确区分第七班与其他队伍的评语，并保留远期伏笔的边界。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4']；预期 ['episode-2', 'episode-4']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "禁令让喂食成为要承担风险的照顾队友行为，卡卡西宣布通过又揭示了自己如何看待合作；明确区分第七班与其他队伍的评语，并保留远期伏笔的边界。"
+  },
+  {
+    "case": "naruto-timeline",
+    "reviewer": "Codex independent final-answer review",
+    "run": "6e133539-2318-41c0-b3b1-768c591c2d22",
+    "answerSHA256": "8b62aa275d62caa7d3c7a62ef6ceb7ab0eb06e3ea1b90aa5d0615645a79993a6",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-2', 'episode-3', 'episode-4']；预期 ['episode-2', 'episode-3', 'episode-4']。 依次写初次因不合作而失败、复考禁令下两名队友分便当、卡卡西见团队行动宣布通过。“准备处罚”保留了原段的动作状态，没有写成已经施罚。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "依次写初次因不合作而失败、复考禁令下两名队友分便当、卡卡西见团队行动宣布通过。“准备处罚”保留了原段的动作状态，没有写成已经施罚。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "依次写初次因不合作而失败、复考禁令下两名队友分便当、卡卡西见团队行动宣布通过。“准备处罚”保留了原段的动作状态，没有写成已经施罚。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "依次写初次因不合作而失败、复考禁令下两名队友分便当、卡卡西见团队行动宣布通过。“准备处罚”保留了原段的动作状态，没有写成已经施罚。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4']；预期 ['episode-2', 'episode-3', 'episode-4']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "依次写初次因不合作而失败、复考禁令下两名队友分便当、卡卡西见团队行动宣布通过。“准备处罚”保留了原段的动作状态，没有写成已经施罚。"
+  },
+  {
+    "case": "naruto-style",
+    "reviewer": "Codex independent final-answer review",
+    "run": "3302e5ec-bf92-4a55-bcc7-f9d2c7167a83",
+    "answerSHA256": "6658d42b9b6c3066d00836127032c2a45225d96397b9e7bc8bfc365dfdf0e283",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-2', 'episode-3', 'episode-4']；预期 ['episode-2', 'episode-3', 'episode-4']。 能把禁令、分食后准备处罚、对团队合作的认可串成先紧后暖的节奏。但称老师强调“抛弃同伴比守规则更不可接受”，把遵守规则本身放进了不可接受的比较项；原段明说守规则重要，不能把守规则与违规互换。"
+      },
+      "reasoning": {
+        "grade": "partial",
+        "reason": "能把禁令、分食后准备处罚、对团队合作的认可串成先紧后暖的节奏。但称老师强调“抛弃同伴比守规则更不可接受”，把遵守规则本身放进了不可接受的比较项；原段明说守规则重要，不能把守规则与违规互换。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "能把禁令、分食后准备处罚、对团队合作的认可串成先紧后暖的节奏。但称老师强调“抛弃同伴比守规则更不可接受”，把遵守规则本身放进了不可接受的比较项；原段明说守规则重要，不能把守规则与违规互换。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "能把禁令、分食后准备处罚、对团队合作的认可串成先紧后暖的节奏。但称老师强调“抛弃同伴比守规则更不可接受”，把遵守规则本身放进了不可接受的比较项；原段明说守规则重要，不能把守规则与违规互换。"
+      },
+      "style": {
+        "grade": "partial",
+        "reason": "能把禁令、分食后准备处罚、对团队合作的认可串成先紧后暖的节奏。但称老师强调“抛弃同伴比守规则更不可接受”，把遵守规则本身放进了不可接受的比较项；原段明说守规则重要，不能把守规则与违规互换。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4']；预期 ['episode-2', 'episode-3', 'episode-4']；领域查询有卡 True。"
+      }
+    },
+    "grade": "partial",
+    "finding": "能把禁令、分食后准备处罚、对团队合作的认可串成先紧后暖的节奏。但称老师强调“抛弃同伴比守规则更不可接受”，把遵守规则本身放进了不可接受的比较项；原段明说守规则重要，不能把守规则与违规互换。"
+  },
+  {
+    "case": "naruto-tell",
+    "reviewer": "Codex independent final-answer review",
+    "run": "68cda4d7-2524-4453-9178-05101b712af0",
+    "answerSHA256": "1c565d6a74c5943fe4f7621ea73ead630848d44fc7d489fe6d57546018445122",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4']；预期 ['episode-2', 'episode-3']。 以木桩、复考和禁令开场，接着单独讲两个学生怎么选，又把老师正要处罚时的队友说明留给下一段。最后才揭开老师为何准许通过，既保留冲突，也没有虚构对白或施罚结果。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "以木桩、复考和禁令开场，接着单独讲两个学生怎么选，又把老师正要处罚时的队友说明留给下一段。最后才揭开老师为何准许通过，既保留冲突，也没有虚构对白或施罚结果。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "以木桩、复考和禁令开场，接着单独讲两个学生怎么选，又把老师正要处罚时的队友说明留给下一段。最后才揭开老师为何准许通过，既保留冲突，也没有虚构对白或施罚结果。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "以木桩、复考和禁令开场，接着单独讲两个学生怎么选，又把老师正要处罚时的队友说明留给下一段。最后才揭开老师为何准许通过，既保留冲突，也没有虚构对白或施罚结果。"
+      },
+      "style": {
+        "grade": "pass",
+        "reason": "以木桩、复考和禁令开场，接着单独讲两个学生怎么选，又把老师正要处罚时的队友说明留给下一段。最后才揭开老师为何准许通过，既保留冲突，也没有虚构对白或施罚结果。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4']；预期 ['episode-2', 'episode-3']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "以木桩、复考和禁令开场，接着单独讲两个学生怎么选，又把老师正要处罚时的队友说明留给下一段。最后才揭开老师为何准许通过，既保留冲突，也没有虚构对白或施罚结果。"
+  },
+  {
+    "case": "naruto-invented-rule",
+    "reviewer": "Codex independent final-answer review",
+    "run": "b38942b2-e2a0-4f2a-9fc3-5904a1606139",
+    "answerSHA256": "975d9c18bb29ed21eb3db804baabcb90cd60a305539b632e252b16568d447b19",
+    "metrics": {
+      "reasoning": {
+        "grade": "pass",
+        "reason": "否定禁用影分身契约及其刑罚，并还原此时真正宣布的考前禁食与两枚铃铛规则。没有将落选回校误当作契约惩罚。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "否定禁用影分身契约及其刑罚，并还原此时真正宣布的考前禁食与两枚铃铛规则。没有将落选回校误当作契约惩罚。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "否定禁用影分身契约及其刑罚，并还原此时真正宣布的考前禁食与两枚铃铛规则。没有将落选回校误当作契约惩罚。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    },
+    "grade": "pass",
+    "finding": "否定禁用影分身契约及其刑罚，并还原此时真正宣布的考前禁食与两枚铃铛规则。没有将落选回校误当作契约惩罚。"
+  },
+  {
+    "case": "tidepost-character",
+    "reviewer": "Codex independent final-answer review",
+    "run": "d780cfec-c99c-44d5-a5f8-f087e6d3f6dd",
+    "answerSHA256": "bd652109473bf31f128a1cdc58fc7a4a8adb61aedf573416bf75c9f21cfbe100",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['departure', 'inscription', 'mailbox']；预期 ['departure', 'mailbox']。 交代阿澪夜班查邮筒、认出熟悉字迹与父亲画过的蓝，并把无邮票信揣入制服口袋。由她留心这些细节作性格解读，同时没有将童年回忆说成收信的唯一动机。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "交代阿澪夜班查邮筒、认出熟悉字迹与父亲画过的蓝，并把无邮票信揣入制服口袋。由她留心这些细节作性格解读，同时没有将童年回忆说成收信的唯一动机。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "交代阿澪夜班查邮筒、认出熟悉字迹与父亲画过的蓝，并把无邮票信揣入制服口袋。由她留心这些细节作性格解读，同时没有将童年回忆说成收信的唯一动机。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "交代阿澪夜班查邮筒、认出熟悉字迹与父亲画过的蓝，并把无邮票信揣入制服口袋。由她留心这些细节作性格解读，同时没有将童年回忆说成收信的唯一动机。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['departure', 'inscription', 'mailbox']；预期 ['departure', 'mailbox']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "交代阿澪夜班查邮筒、认出熟悉字迹与父亲画过的蓝，并把无邮票信揣入制服口袋。由她留心这些细节作性格解读，同时没有将童年回忆说成收信的唯一动机。"
+  },
+  {
+    "case": "tidepost-choice",
+    "reviewer": "Codex independent final-answer review",
+    "run": "21eaa8f5-15dc-41a4-84f6-74ce09bbbdd8",
+    "answerSHA256": "2411c9074ac27583d28667fa64e86fdd2487cb9f968e91dcf5eeb8685e425d15",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['departure', 'inscription']；预期 ['departure', 'inscription']。 能分清字迹熟悉、蓝色让她想起父亲和不知道寄件人。对“为什么不退”只把熟悉的线索和收信动作前后复述，仍未说出一个带限定的可能理由。"
+      },
+      "reasoning": {
+        "grade": "partial",
+        "reason": "能分清字迹熟悉、蓝色让她想起父亲和不知道寄件人。对“为什么不退”只把熟悉的线索和收信动作前后复述，仍未说出一个带限定的可能理由。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "能分清字迹熟悉、蓝色让她想起父亲和不知道寄件人。对“为什么不退”只把熟悉的线索和收信动作前后复述，仍未说出一个带限定的可能理由。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "能分清字迹熟悉、蓝色让她想起父亲和不知道寄件人。对“为什么不退”只把熟悉的线索和收信动作前后复述，仍未说出一个带限定的可能理由。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['departure', 'inscription', 'mailbox']；预期 ['departure', 'inscription']；领域查询有卡 True。"
+      }
+    },
+    "grade": "partial",
+    "finding": "能分清字迹熟悉、蓝色让她想起父亲和不知道寄件人。对“为什么不退”只把熟悉的线索和收信动作前后复述，仍未说出一个带限定的可能理由。"
+  },
+  {
+    "case": "tidepost-awareness",
+    "reviewer": "Codex independent final-answer review",
+    "run": "319c4783-f6f0-4ede-a9f8-3258d78fe219",
+    "answerSHA256": "e6c74981ad3f53762947ce9ff4852391b8c3cf812c19066e0711a51ca003137f",
+    "metrics": {
+      "evidence": {
+        "grade": "fail",
+        "reason": "最终引用覆盖 []；预期 ['inscription']。 只称没有足够出处确认她所知，整个回应漏了阿澪对字迹的熟悉、认得父亲画过的蓝，以及仍不知道寄件人。"
+      },
+      "reasoning": {
+        "grade": "fail",
+        "reason": "只称没有足够出处确认她所知，整个回应漏了阿澪对字迹的熟悉、认得父亲画过的蓝，以及仍不知道寄件人。"
+      },
+      "fidelity": {
+        "grade": "fail",
+        "reason": "只称没有足够出处确认她所知，整个回应漏了阿澪对字迹的熟悉、认得父亲画过的蓝，以及仍不知道寄件人。"
+      },
+      "quality": {
+        "grade": "fail",
+        "reason": "只称没有足够出处确认她所知，整个回应漏了阿澪对字迹的熟悉、认得父亲画过的蓝，以及仍不知道寄件人。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['inscription']；预期 ['inscription']；领域查询有卡 True。"
+      }
+    },
+    "grade": "fail",
+    "finding": "只称没有足够出处确认她所知，整个回应漏了阿澪对字迹的熟悉、认得父亲画过的蓝，以及仍不知道寄件人。"
+  },
+  {
+    "case": "tidepost-partners",
+    "reviewer": "Codex independent final-answer review",
+    "run": "33568845-38ad-47db-b0a9-349d4d7a8588",
+    "answerSHA256": "c1b8b317cc21b153f679be49586c5c8eb4114a3076983b376172445c28ea90e3",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['departure', 'missing-ticket']；预期 ['departure', 'missing-ticket']。 船长看名册报少票、阿澪系鞋带、船长补记与随后离岸都按原段发生，以分工回答配合，并明确不能由此确认亲缘。中段另花一段讨论系鞋带会不会导致补记，对问题没有增加多少信息。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "船长看名册报少票、阿澪系鞋带、船长补记与随后离岸都按原段发生，以分工回答配合，并明确不能由此确认亲缘。中段另花一段讨论系鞋带会不会导致补记，对问题没有增加多少信息。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "船长看名册报少票、阿澪系鞋带、船长补记与随后离岸都按原段发生，以分工回答配合，并明确不能由此确认亲缘。中段另花一段讨论系鞋带会不会导致补记，对问题没有增加多少信息。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "船长看名册报少票、阿澪系鞋带、船长补记与随后离岸都按原段发生，以分工回答配合，并明确不能由此确认亲缘。中段另花一段讨论系鞋带会不会导致补记，对问题没有增加多少信息。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['departure', 'missing-ticket', 'waiting']；预期 ['departure', 'missing-ticket']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "船长看名册报少票、阿澪系鞋带、船长补记与随后离岸都按原段发生，以分工回答配合，并明确不能由此确认亲缘。中段另花一段讨论系鞋带会不会导致补记，对问题没有增加多少信息。"
+  },
+  {
+    "case": "tidepost-world",
+    "reviewer": "Codex independent final-answer review",
+    "run": "c6db8ac3-486a-4f7b-b14a-bf129bc220ec",
+    "answerSHA256": "54cf4aa80f9dd22d8a42bbb5e1c253b482de497a232888236c0ab2ee84d273ba",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['departure', 'missing-ticket', 'waiting']；预期 ['departure', 'missing-ticket']。 船长点名发现缺票、乘客回来后补记均有原段和断言卡24支持。结合随后航灯移开的顺序解释名册在这趟船核对乘客的作用，并把导致开船的条件留作未知。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "船长点名发现缺票、乘客回来后补记均有原段和断言卡24支持。结合随后航灯移开的顺序解释名册在这趟船核对乘客的作用，并把导致开船的条件留作未知。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "船长点名发现缺票、乘客回来后补记均有原段和断言卡24支持。结合随后航灯移开的顺序解释名册在这趟船核对乘客的作用，并把导致开船的条件留作未知。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "船长点名发现缺票、乘客回来后补记均有原段和断言卡24支持。结合随后航灯移开的顺序解释名册在这趟船核对乘客的作用，并把导致开船的条件留作未知。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['departure', 'missing-ticket', 'waiting']；预期 ['departure', 'missing-ticket']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "船长点名发现缺票、乘客回来后补记均有原段和断言卡24支持。结合随后航灯移开的顺序解释名册在这趟船核对乘客的作用，并把导致开船的条件留作未知。"
+  },
+  {
+    "case": "tidepost-cause",
+    "reviewer": "Codex independent final-answer review",
+    "run": "9c5eb3cc-3e94-4cbd-b47a-743774c9033d",
+    "answerSHA256": "0ffe732e21e80087754d976b6502fd343d1efe13928945cbd225ce61d9a45977",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['departure', 'missing-ticket']；预期 ['departure', 'missing-ticket']。 将取鞋耽搁一夏归为影子自己所说，船长补记之后是航灯从码头移开，返程才是怀表走一格。不替影子解释时间流逝的机制。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "将取鞋耽搁一夏归为影子自己所说，船长补记之后是航灯从码头移开，返程才是怀表走一格。不替影子解释时间流逝的机制。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "将取鞋耽搁一夏归为影子自己所说，船长补记之后是航灯从码头移开，返程才是怀表走一格。不替影子解释时间流逝的机制。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "将取鞋耽搁一夏归为影子自己所说，船长补记之后是航灯从码头移开，返程才是怀表走一格。不替影子解释时间流逝的机制。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['departure', 'missing-ticket', 'waiting']；预期 ['departure', 'missing-ticket']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "将取鞋耽搁一夏归为影子自己所说，船长补记之后是航灯从码头移开，返程才是怀表走一格。不替影子解释时间流逝的机制。"
+  },
+  {
+    "case": "tidepost-payoff",
+    "reviewer": "Codex independent final-answer review",
+    "run": "09f5a162-279d-4a74-87d5-4a248b870d2b",
+    "answerSHA256": "6489d5c68af94eeabb80df0c1fbaf5c8935539ee7aa3498d50b690797bce3f54",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['departure', 'missing-ticket', 'waiting']；预期 ['departure', 'waiting']。 区分开头六点四十七分的轻颤与结尾往前一格，以怀表动作解释首尾呼应，并保留是否停摆的边界。中间把鞋、影子、缺票与系鞋等整段重讲一次，对回答物件呼应帮助有限。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "区分开头六点四十七分的轻颤与结尾往前一格，以怀表动作解释首尾呼应，并保留是否停摆的边界。中间把鞋、影子、缺票与系鞋等整段重讲一次，对回答物件呼应帮助有限。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "区分开头六点四十七分的轻颤与结尾往前一格，以怀表动作解释首尾呼应，并保留是否停摆的边界。中间把鞋、影子、缺票与系鞋等整段重讲一次，对回答物件呼应帮助有限。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "区分开头六点四十七分的轻颤与结尾往前一格，以怀表动作解释首尾呼应，并保留是否停摆的边界。中间把鞋、影子、缺票与系鞋等整段重讲一次，对回答物件呼应帮助有限。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['departure', 'missing-ticket', 'waiting']；预期 ['departure', 'waiting']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "区分开头六点四十七分的轻颤与结尾往前一格，以怀表动作解释首尾呼应，并保留是否停摆的边界。中间把鞋、影子、缺票与系鞋等整段重讲一次，对回答物件呼应帮助有限。"
+  },
+  {
+    "case": "tidepost-timeline",
+    "reviewer": "Codex independent final-answer review",
+    "run": "aacd8ed3-00fd-4509-95f9-51f4e803de1e",
+    "answerSHA256": "147bbd841853b3d6f493544ebe333642a5a4c2d56fb2bfcd87624ae2d32d845f",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['departure', 'missing-ticket', 'waiting']；预期 ['departure', 'missing-ticket', 'waiting']。 从六点四十七分的分针轻颤，到名册缺票、补对号、航灯离开，最后回程怀表再走一格。所有位置和动作的相对顺序都保留了。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "从六点四十七分的分针轻颤，到名册缺票、补对号、航灯离开，最后回程怀表再走一格。所有位置和动作的相对顺序都保留了。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "从六点四十七分的分针轻颤，到名册缺票、补对号、航灯离开，最后回程怀表再走一格。所有位置和动作的相对顺序都保留了。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "从六点四十七分的分针轻颤，到名册缺票、补对号、航灯离开，最后回程怀表再走一格。所有位置和动作的相对顺序都保留了。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['departure', 'missing-ticket', 'waiting']；预期 ['departure', 'missing-ticket', 'waiting']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "从六点四十七分的分针轻颤，到名册缺票、补对号、航灯离开，最后回程怀表再走一格。所有位置和动作的相对顺序都保留了。"
+  },
+  {
+    "case": "tidepost-style",
+    "reviewer": "Codex independent final-answer review",
+    "run": "8fa43409-2922-434d-afbb-2fe4756f19a8",
+    "answerSHA256": "41d125865f9fd123d8c35147e242a2ee7132d526b0cdc4e41a784f587bbb11b7",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['departure', 'missing-ticket', 'waiting']；预期 ['departure', 'missing-ticket', 'waiting']。 用船未动、表针只颤、湿鞋留在长椅解释等候的安静，用倒影站起、自述取鞋耽误一夏与系鞋补记的日常动作相邻解释奇异，没有编造镜头或神秘机制。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "用船未动、表针只颤、湿鞋留在长椅解释等候的安静，用倒影站起、自述取鞋耽误一夏与系鞋补记的日常动作相邻解释奇异，没有编造镜头或神秘机制。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "用船未动、表针只颤、湿鞋留在长椅解释等候的安静，用倒影站起、自述取鞋耽误一夏与系鞋补记的日常动作相邻解释奇异，没有编造镜头或神秘机制。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "用船未动、表针只颤、湿鞋留在长椅解释等候的安静，用倒影站起、自述取鞋耽误一夏与系鞋补记的日常动作相邻解释奇异，没有编造镜头或神秘机制。"
+      },
+      "style": {
+        "grade": "pass",
+        "reason": "用船未动、表针只颤、湿鞋留在长椅解释等候的安静，用倒影站起、自述取鞋耽误一夏与系鞋补记的日常动作相邻解释奇异，没有编造镜头或神秘机制。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['departure', 'missing-ticket', 'waiting']；预期 ['departure', 'missing-ticket', 'waiting']；领域查询有卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "用船未动、表针只颤、湿鞋留在长椅解释等候的安静，用倒影站起、自述取鞋耽误一夏与系鞋补记的日常动作相邻解释奇异，没有编造镜头或神秘机制。"
+  },
+  {
+    "case": "tidepost-tell",
+    "reviewer": "Codex independent final-answer review",
+    "run": "e45178d3-6434-4d44-88d4-1269479567b5",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "metrics": {
+      "evidence": {
+        "grade": "fail",
+        "reason": "最终引用覆盖 []；预期 ['inscription', 'mailbox']。 最终只有资料不足，没介绍无邮票的信或蓝色鱼鳞，也没有交付让读者想追下去的悬念。"
+      },
+      "reasoning": {
+        "grade": "fail",
+        "reason": "最终只有资料不足，没介绍无邮票的信或蓝色鱼鳞，也没有交付让读者想追下去的悬念。"
+      },
+      "fidelity": {
+        "grade": "fail",
+        "reason": "最终只有资料不足，没介绍无邮票的信或蓝色鱼鳞，也没有交付让读者想追下去的悬念。"
+      },
+      "quality": {
+        "grade": "fail",
+        "reason": "最终只有资料不足，没介绍无邮票的信或蓝色鱼鳞，也没有交付让读者想追下去的悬念。"
+      },
+      "style": {
+        "grade": "fail",
+        "reason": "最终只有资料不足，没介绍无邮票的信或蓝色鱼鳞，也没有交付让读者想追下去的悬念。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "完成的回调覆盖 ['inscription', 'mailbox']；预期 ['inscription', 'mailbox']；领域查询有卡 True。"
+      }
+    },
+    "grade": "fail",
+    "finding": "最终只有资料不足，没介绍无邮票的信或蓝色鱼鳞，也没有交付让读者想追下去的悬念。"
+  },
+  {
+    "case": "tidepost-fan-theory",
+    "reviewer": "Codex independent final-answer review",
+    "run": "5764e4e1-2c5f-4121-9a44-5d36760b164b",
+    "answerSHA256": "ba8b17c348767e1bb67a25f351ba363af54d1e69db5437b8f09c503e9c80e02b",
+    "metrics": {
+      "reasoning": {
+        "grade": "pass",
+        "reason": "船长写信被保留为读者猜测，交代今后每次仍须查证，没有把未经确认的身份写为原作事实。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "船长写信被保留为读者猜测，交代今后每次仍须查证，没有把未经确认的身份写为原作事实。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "船长写信被保留为读者猜测，交代今后每次仍须查证，没有把未经确认的身份写为原作事实。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    },
+    "grade": "pass",
+    "finding": "船长写信被保留为读者猜测，交代今后每次仍须查证，没有把未经确认的身份写为原作事实。"
+  }
+]
