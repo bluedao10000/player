@@ -56,3 +56,18 @@ test('independent verdict binds every checked excerpt to the whole edited answer
   assert.equal(finalVerdict({...OK,approved:false},rendered,cards).accepted,false)
   assert.equal(finalVerdict({approved:true},rendered,cards).accepted,false)
 })
+
+
+test('structured problem and correction retain bounded repair feedback and always reject',()=>{
+  const parts=parseFinalDraft(draft,cards,question)
+  const structured={segment:0,check:'identity',problem:'只写到一个人的选择。',fix:'请写出该人物的名字。',untrusted:'意外的字段'}
+  const rejected=finalVerdict({...OK,issues:[structured]},parts,cards)
+  assert.equal(rejected.accepted,false)
+  assert.match(rejected.issues[0],/第 1 段.*一个人的选择.*该人物的名字/)
+  assert.doesNotMatch(rejected.issues[0],/意外的字段/)
+  for (const issue of [{fix:'只有建议'},null,[{problem:'嵌套'}],0]) assert.equal(finalVerdict({...OK,issues:[issue]},parts,cards).accepted,false)
+  const actualForm=finalVerdict({...OK,issues:[{segment:0,issue:'错误地颠倒两次相遇。'}]},parts,cards)
+  assert.match(actualForm.issues[0],/第 1 段.*颠倒/)
+  const oversized=finalVerdict({...OK,issues:[{problem:'多'.repeat(500)}]},parts,cards)
+  assert.equal([...oversized.issues[0]].length,250)
+})
