@@ -1,65 +1,55 @@
-import { MediaProviderError, mediaProviderFailure } from './media-provider-error.ts'
+import { visionConfig } from './vision-config.ts'
+import { modelEndpoint } from './model-endpoint.ts'
+import { contentConfig } from './content-config.ts'
+import { MediaProviderError, mediaProviderFailure, mediaRequestId } from './media-provider-error.ts'
 import { existsSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
 import { join } from 'node:path'
 
+const arkImageBase = 'https://ark.cn-beijing.volces.com/api/v3'
+
 type Purpose = 'content' | 'image' | 'vision'
 export function profile(purpose: Purpose, originalImage = false) {
-  const prefix = {
-    content: 'CONTENT_AI',
-    image: 'MEDIA_AI',
-    vision: 'VISION_AI',
-  }[purpose]
-  const originalMode = purpose === 'image' && originalImage ? process.env.ORIGINAL_MEDIA_AI_MODE : undefined
-  const mode = purpose === 'vision' ? 'direct' : originalMode || process.env[prefix + '_MODE'] || 'direct'
-  if (mode !== 'direct' && mode !== 'magpie') throw Error(prefix + '_MODE 无效')
+  if (purpose === 'content') return contentConfig()
+  if (purpose === 'vision') return visionConfig()
+  const originalMode = originalImage ? process.env.ORIGINAL_MEDIA_AI_MODE : undefined
+  const imageMode = originalMode || process.env.MEDIA_AI_MODE
+  const preferArk = !imageMode && process.env.ARK_API_KEY && !process.env.MEDIA_AI_API_KEY
+  if (imageMode === 'ark' || preferArk) {
+    const key = process.env.ARK_API_KEY?.trim()
+    if (!key) throw Error('需要配置 ARK_API_KEY')
+    return {
+      purpose, imageProvider: 'ark' as const, gateway: false,
+      account: process.env.ARK_ACCOUNT || 'volcengine-ark',
+      base: arkImageBase, key,
+      model: process.env.ARK_IMAGE_MODEL?.trim() || 'doubao-seedream-5-5-261028',
+    }
+  }
+  const mode = imageMode || 'direct'
+  if (mode !== 'direct' && mode !== 'magpie') throw Error('MEDIA_AI_MODE 无效')
   const gateway = mode === 'magpie'
-  const base = new URL(gateway
-    ? process.env.MAGPIE_BASE_URL || 'http://127.0.0.1:3425/v1'
-    : process.env[prefix + '_BASE_URL'] || 'https://api.openai.com/v1')
-  const local = ['localhost', '127.0.0.1', '[::1]'].includes(base.hostname)
-    || (gateway && base.hostname === 'host.docker.internal')
-  if (
-    base.username ||
-    base.password ||
-    base.search ||
-    base.hash ||
-    (base.protocol !== 'https:' && !(base.protocol === 'http:' && local))
-  )
-    throw Error(prefix + '_BASE_URL 无效')
+  const {base, local} = gateway
+    ? modelEndpoint(process.env.MAGPIE_BASE_URL || 'http://127.0.0.1:3425/v1', 'MAGPIE_BASE_URL', true)
+    : modelEndpoint(process.env.MEDIA_AI_BASE_URL || 'https://api.openai.com/v1', 'MEDIA_AI_BASE_URL')
   if (gateway) {
-    const route = originalMode ? 'MAGPIE_ORIGINAL_IMAGE_MODEL' : 'MAGPIE_' + purpose.toUpperCase() + '_MODEL'
+    const route = originalMode ? 'MAGPIE_ORIGINAL_IMAGE_MODEL' : 'MAGPIE_IMAGE_MODEL'
     const model = process.env[route]?.trim()
     if (!model || !/^[^/\s]+\/\S+$/.test(model)) throw Error('需要配置 ' + route + ' 完整路由')
     const key = process.env.MAGPIE_API_KEY || (local ? 'magpie' : '')
     if (!key) throw Error('远程网关需要 MAGPIE_API_KEY')
-    return { purpose, gateway, account: process.env.MAGPIE_ACCOUNT || 'magpie', base: base.href.replace(/\/$/, ''), key, model }
+    return { purpose, gateway, account: process.env.MAGPIE_ACCOUNT || 'magpie', base, key, model }
   }
-  const key =
-    process.env[prefix + '_API_KEY'] ||
-    (purpose !== 'image' && !process.env[prefix + '_BASE_URL']
-      ? process.env.RESEARCH_OPENAI_API_KEY || process.env.OPENAI_API_KEY
-      : '')
-  if (!key) throw Error('需要配置 ' + prefix + '_API_KEY')
-  const model =
-    process.env[prefix + '_MODEL'] ||
-    (purpose === 'content'
-      ? process.env.RESEARCH_MODEL
-      : purpose === 'vision'
-        ? process.env.MEDIA_REVIEW_MODEL
-        : '') ||
-    (purpose === 'image' ? 'gpt-image-2' : 'gpt-4.1-mini')
+  const key = process.env.MEDIA_AI_API_KEY
+  if (!key) throw Error('需要配置 MEDIA_AI_API_KEY')
   return {
-    purpose,
-    gateway,
-    account: process.env[prefix + '_ACCOUNT'] || 'default',
-    base: base.href.replace(/\/$/, ''),
-    key,
-    model,
+    purpose, gateway, account: process.env.MEDIA_AI_ACCOUNT || 'default',
+    base, key, model: process.env.MEDIA_AI_MODEL || 'gpt-image-2',
   }
 }
 type Meta = {
+  visionProvider?: string
+  imageProvider?: 'ark'
   gateway?: boolean
   account: string
   size?: string
@@ -77,7 +67,7 @@ type Receipt = {
   id?: string
   status?: string
   error?: unknown
-  data?: { b64_json?: string }[]
+  data?: { b64_json?: string; url?: string; error?: unknown }[]
   output?: { content?: { text?: string }[] }[]
 }
 let db: DatabaseSync
@@ -124,6 +114,18 @@ function counters(value: unknown, depth = 0): Counts | undefined {
   }
   return kept
 }
+function imageCount(meta: Meta, body?: Receipt) {
+  if (meta.purpose !== 'image') return
+  const data = Array.isArray(body?.data) ? body.data : undefined
+  if (meta.imageProvider !== 'ark') return data?.length
+  // Ark includes failed items in data. Its successful image counter remains
+  // available in the untouched numeric usage breakdown for reconciliation.
+  const generated = body?.usage?.generated_images
+  if (!data?.some(item => item?.error) && typeof generated === 'number' && Number.isSafeInteger(generated) && generated >= 0)
+    return generated
+  return data?.filter(item => !item?.error && (item?.b64_json || item?.url)).length
+}
+
 function start(m: Meta, idempotencyKey?: string | null) {
   const event = {
     id: randomUUID(),
@@ -157,14 +159,11 @@ function start(m: Meta, idempotencyKey?: string | null) {
               : 'ok'
             : 'http_error',
       status: res?.status,
-      request: res?.headers.get('x-request-id') || undefined,
+      request: res && mediaRequestId(res, m.imageProvider === 'ark'),
       response: typeof body?.id === 'string' ? body.id : undefined,
       resolved: typeof body?.model === 'string' ? body.model : undefined,
       usage: counters(body?.usage),
-      images:
-        m.purpose === 'image' && Array.isArray(body?.data)
-          ? body.data.length
-          : undefined,
+      images: imageCount(m, body),
     }
     append(result)
     return result
@@ -181,7 +180,7 @@ async function budgetDispatch(meta:Meta, init:RequestInit) {
   const episodeWriting=meta.subject.startsWith('research:') && ['write','review'].includes(meta.operation)
   const limit=meta.purpose==='vision'?1024:episodeWriting?1536:4096
   let allowance=meta.purpose==='content'?Buffer.byteLength(text)+limit+1024:16000
-  if (meta.purpose === 'vision' && existsSync('/state/episode-vision-count.enabled')) {
+  if (meta.purpose === 'vision' && meta.visionProvider !== 'deepseek' && existsSync('/state/episode-vision-count.enabled')) {
     try {
       const response = await fetch('http://127.0.0.1:4312/internal/episode-vision-input-count', {
         method: 'POST', body: text, signal: AbortSignal.timeout(22000),
@@ -215,11 +214,14 @@ export async function modelJSON(
   url: string,
   init: RequestInit,
 ): Promise<Receipt> {
+  if (meta.imageProvider === 'ark' && url !== arkImageBase + '/images/generations')
+    throw Error('方舟图片请求地址与官方端点不一致')
   const settle=await budgetDispatch(meta,init)
   const finish = start(meta, new Headers(init.headers).get('idempotency-key'))
   let res: Response | undefined,
     body: Receipt | undefined,
     complete = false
+  let arkError: unknown
   try {
     res = await fetch(url, { ...init, redirect: 'error' })
     if (!res.ok) {
@@ -236,6 +238,10 @@ export async function modelJSON(
       && result.data?.length && u?.input_tokens === 0 && u?.output_tokens === 0 && u?.total_tokens === 0
     body = unknownImageUsage ? { ...result, usage: undefined } : result
     complete = true
+    if (meta.imageProvider === 'ark') {
+      arkError = body.error || (Array.isArray(body.data) && body.data.find(item => item?.error)?.error)
+      if (arkError) throw new MediaProviderError(mediaProviderFailure(res, arkError, url, meta.model))
+    }
     return result
   } finally {
     try {
@@ -243,10 +249,10 @@ export async function modelJSON(
     } catch (error) {
       // An issued request keeps its reservation. Preserve the upstream HTTP
       // failure for media triage even when its independent settlement fails.
-      if (!meta.subject.startsWith('media:') || !res || res.ok) throw error
+      if (!meta.subject.startsWith('media:') || !res || (res.ok && !arkError)) throw error
       console.warn('图片请求结算待核对', meta.subject, res.status)
     } finally {
-      finish(res, body, complete, body?.status === 'failed' || Boolean(body?.error))
+      finish(res, body, complete, body?.status === 'failed' || Boolean(body?.error) || Boolean(arkError))
     }
   }
 }

@@ -1,9 +1,14 @@
 import { normalizedTitle } from './episode-source-rules.ts'
 import { readFileSync, existsSync, writeFileSync, renameSync } from 'node:fs'
-import { createHash } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
+import { dirname, join } from 'node:path'
 import { load } from 'cheerio'
 import { fetchSourceText } from './source-fetch.ts'
-import { profile, modelJSON, openUsage } from './model-api.ts'
+import { createModels } from '@earendil-works/pi-ai/models'
+import { openaiProvider } from '@earendil-works/pi-ai/providers/openai'
+import { contentProvider } from './content-provider.ts'
+import { officialOpenAIConfig } from './content-config.ts'
+import { modelJSON, openUsage } from './model-api.ts'
 import { validateEpisodeSourceProposal } from './episode-source-task.ts'
 
 import { discoverRegisteredCandidates } from './episode-source-candidates.ts'
@@ -21,24 +26,59 @@ function getPage(url: string) {
 const input = JSON.parse(readFileSync(0, 'utf8'))
 const guideDomains = input.alternateGuide ? ['ani-chara.net','anime-no-mikata.com','animenoyakata.com','anibanashi.com'] : []
 const domains = [...new Set([...input.domains,...guideDomains])]
-const model = profile('content')
-if (model.gateway || model.base !== 'https://api.openai.com/v1') throw Error('需要 OpenAI 官方连接')
-openUsage('/state')
+const stateDir = process.env.AGENT_DB_PATH ? dirname(process.env.AGENT_DB_PATH) : '/state'
+const sourceIdentity = createHash('sha256').update(JSON.stringify([input.work,input.target,input.sample,Boolean(input.alternateGuide)])).digest('hex')
+const ruleCache = join(stateDir, 'source-rule-' + sourceIdentity + '.json')
+let usageOpen = false
 let tokens: number | null = 0
 let sourcePairReady = false
+function ensureUsage() {
+  if (!usageOpen) {
+    openUsage(stateDir)
+    usageOpen = true
+  }
+}
+
 async function ask(operation: string, prompt: string, search: boolean) {
   const before: number = tokens ?? 0
+  if (!search) {
+    const models = createModels()
+    let responseId: string | undefined
+    const provider = contentProvider(input.call, operation, 'source', true, receipt => { responseId = receipt.response })
+    models.setProvider(provider)
+    const [model] = provider.getModels()
+    ensureUsage()
+    tokens = null
+    const response = await models.completeSimple(model, {
+      messages: [{role:'user', content:prompt, timestamp:Date.now()}],
+    }, {maxTokens:2048, signal:AbortSignal.timeout(150000)})
+    if (response.usage.totalTokens > 0) tokens = before + response.usage.totalTokens
+    if (response.stopReason !== 'stop' || tokens === null) throw Error('内容模型未返回完整规则或用量回执')
+    const text = response.content.flatMap(part => part.type === 'text' ? [part.text] : []).join('').trim()
+    const value = JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g, ''))
+    // Compatible chat APIs have no Responses retrieval endpoint. Preserve a
+    // local copy for the same source pair and revalidate it on every reuse.
+    if (responseId) {
+      const pending = ruleCache + '.' + randomUUID()
+      writeFileSync(pending, JSON.stringify({ responseId, value }), { mode: 0o600 })
+      renameSync(pending, ruleCache)
+    }
+    return value
+  }
+  const model = officialOpenAIConfig()
+  ensureUsage()
   tokens = null
+  const reasoning = openaiProvider().getModels().find(m => m.id === model.model)?.reasoning
   const body = await modelJSON({ ...model, subject: 'source:' + input.call, operation },
     model.base + '/responses', { method: 'POST', signal: AbortSignal.timeout(150000),
       headers: { Authorization: 'Bearer ' + model.key, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: model.model, max_output_tokens: 2048, reasoning: { effort: 'low' }, input: prompt,
-        ...(search ? { tools: [{ type: 'web_search', search_context_size: 'low', filters: { allowed_domains: domains } }],
-          tool_choice: 'required', max_tool_calls: 2 } : {}) }) })
+      body: JSON.stringify({ model: model.model, max_output_tokens: 2048, ...(reasoning && { reasoning: { effort: 'low' } }), input: prompt,
+        tools: [{ type: 'web_search', search_context_size: 'low', filters: { allowed_domains: domains } }],
+        tool_choice: 'required', max_tool_calls: 2 }) })
   if (typeof body.usage?.total_tokens !== 'number') throw Error('缺少 OpenAI 用量回执')
   tokens = before + body.usage.total_tokens
   const answer = (body.output ?? []).flatMap(o => o.content ?? []).map(c => c.text ?? '').join('').trim()
-  if (!answer || body.status !== 'completed') throw Error(operation + ' 未返回完整规则或来源，状态 ' + body.status)
+  if (!answer || body.status !== 'completed') throw Error(operation + ' 未返回完整来源，状态 ' + body.status)
   return JSON.parse(answer.replace(/^```(?:json)?\s*|\s*```$/g, ''))
 }
 
@@ -56,6 +96,7 @@ async function reuse(target: EpisodeSample, adjacent: EpisodeSample) {
 
 async function savedAnswer(id: string) {
   if (!/^resp_[a-zA-Z0-9_-]+$/.test(id)) throw Error('来源模型回执标识无效')
+  const model = officialOpenAIConfig()
   const response = await fetch(model.base + '/responses/' + id, {
     headers: { Authorization: 'Bearer ' + model.key }, redirect: 'error', signal: AbortSignal.timeout(20000),
   })
@@ -103,8 +144,7 @@ async function recover() {
     new URL(saved.guideIndex).origin === new URL(input.sample.guide).origin &&
     new URL(saved.official).origin === new URL(input.sample.official).origin
     ? { official: saved.official, guide: saved.guideIndex } : undefined
-  const cache = '/state/source-discovery-' + createHash('sha256')
-    .update(JSON.stringify([input.work, input.target, input.sample, Boolean(input.alternateGuide)])).digest('hex') + '.json'
+  const cache = join(stateDir, 'source-discovery-' + sourceIdentity + '.json')
   function usableDiscovery(value: Record<string,string> | undefined) {
     if (!value) return false
     for (const key of ['official', 'guide']) {
@@ -233,7 +273,9 @@ async function recover() {
   let validationError = input.previousError || ''
   if (input.priorRule) {
     try {
-      const proposal = reusableSelectors(completeRule(await savedAnswer(input.priorRule)), target.guideTitle ?? target.title)
+      const cachedRule = existsSync(ruleCache) ? JSON.parse(readFileSync(ruleCache, 'utf8')) : undefined
+      const rule = cachedRule?.responseId === input.priorRule ? cachedRule.value : await savedAnswer(input.priorRule)
+      const proposal = reusableSelectors(completeRule(rule), target.guideTitle ?? target.title)
       previousRule = proposal
       await matchPrintedGuideTitle(proposal, target)
       return await validateEpisodeSourceProposal([target, adjacent], async () => ({ value: proposal }), getPage, 4)

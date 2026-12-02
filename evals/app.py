@@ -1,7 +1,6 @@
 """被测应用：探索助手的回答阶段。
 
-与 apps/agent/src/content-provider.ts 使用同一套 CONTENT_AI_* 配置与
-responses 协议，只把“工具检索”这一前置步骤固定为已给定的证据卡，
+与 apps/agent/src/content-provider.ts 使用同一路由配置与协议，只把“工具检索”这一前置步骤固定为已给定的证据卡，
 因此评的是回答合成质量，而不是检索召回。
 """
 
@@ -11,23 +10,8 @@ import json
 import re
 import time
 
-from openai import OpenAI
-
-import env
 import prompts
-
-_client: OpenAI | None = None
-
-
-def client() -> OpenAI:
-    global _client
-    if _client is None:
-        _client = OpenAI(
-            base_url=env.setting("CONTENT_AI_BASE_URL"),
-            api_key=env.setting("CONTENT_AI_API_KEY"),
-            timeout=180,
-        )
-    return _client
+from env import model_call
 
 
 def _parse(text: str) -> dict:
@@ -44,12 +28,7 @@ def _parse(text: str) -> dict:
 def answer(case: dict) -> dict:
     """跑一次回答，返回 {'raw', 'data', 'latency_ms'}。"""
     started = time.monotonic()
-    response = client().responses.create(
-        model=env.setting("CONTENT_AI_MODEL"),
-        instructions=prompts.SYSTEM,
-        input=prompts.user_message(case),
-    )
-    raw = response.output_text
+    raw = model_call("answer", instructions=prompts.SYSTEM, prompt=prompts.user_message(case))
     return {
         "raw": raw,
         "data": _parse(raw),

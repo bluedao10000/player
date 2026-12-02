@@ -15,7 +15,7 @@
     "dev:web": "npm run dev -w @anime/web",
     "dev:workbench": "npm run dev -w @anime/workbench",
     "dev:api": "dotenv -e .env -- go -C apps/api run ./cmd/api",
-    "dev:agent": "npm run dev -w @anime/agent",
+    "dev:agent": "dotenv -e .env -- npm run dev -w @anime/agent",
     "build:web": "npm run build -w @anime/web",
     "build:workbench": "npm run build -w @anime/workbench",
     "check:copy": "node docs/copy-check.mjs",

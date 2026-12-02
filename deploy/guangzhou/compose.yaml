@@ -65,18 +65,15 @@ services:
     profiles: [workers]
     build: {context: ../.., dockerfile: apps/agent/Dockerfile}
     restart: unless-stopped
-    env_file: ${AGENT_ENV_FILE:?gateway identities and model routes}
+    env_file:
+      - ./compose.model-defaults
+      - ${AGENT_ENV_FILE:?gateway identities and model routes}
     environment:
       AGENT_HOST: 0.0.0.0
       AGENT_DB_PATH: /state/agent.sqlite
       EXPLORATION_API_URL: http://api:4311
       EPISODE_CALL_BUDGET: required
       EPISODE_BUDGET_URL: http://sync:14328
-      CONTENT_AI_MODE: direct
-      MEDIA_AI_MODE: direct
-      ORIGINAL_MEDIA_AI_MODE: direct
-      MEDIA_AI_BASE_URL: http://127.0.0.1:18080/v1
-      VISION_AI_BASE_URL: http://127.0.0.1:18080/v1
     networks: [jobs, media, exploration]
     volumes:
       - state:/state

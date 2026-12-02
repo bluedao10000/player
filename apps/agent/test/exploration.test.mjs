@@ -47,14 +47,14 @@ async function setup(t, { supported = true, answer = card.text, cardIds = [card.
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
   url = 'http://127.0.0.1:' + server.address().port
-  async function reopen() {
+  async function reopen({generation = model, review = generation} = {}) {
     await harness?.close(ctx)
     const stream = (_model, context, options) => {
       const stream = createAssistantMessageEventStream()
       const hasEvidence = context.messages.some((message) => message.role === 'toolResult')
-      modelCalls.push({ hasEvidence, tools: context.messages.flatMap((message) => (message.toolsAdded ?? []).map(({ name }) => name)), messages: context.messages })
+      modelCalls.push({ modelId: _model.id, provider: _model.provider, hasEvidence, tools: context.messages.flatMap((message) => (message.toolsAdded ?? []).map(({ name }) => name)), messages: context.messages })
       const msg = {
-        role: 'assistant', api: model.api, provider: model.provider, model: model.id,
+        role: 'assistant', api: _model.api, provider: _model.provider, model: _model.id,
         usage: { input: 1, output: 1, cacheRead: 0, cacheWrite: 0, totalTokens: 2,
           cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 } },
         timestamp: Date.now(),
@@ -108,11 +108,11 @@ async function setup(t, { supported = true, answer = card.text, cardIds = [card.
     }
     const models = createModels()
     models.setProvider(createProvider({
-      id: model.provider, baseUrl: model.baseUrl, models: [model],
+      id: generation.provider, baseUrl: generation.baseUrl, models: generation.id === review.id ? [generation] : [generation,review],
       auth: { apiKey: { name: 'fixture', resolve: async () => ({ auth: { apiKey: 'fixture' } }) } },
       api: { stream, streamSimple: stream },
     }))
-    harness = await openExploration(join(dir, 'agent.sqlite'), models, model.id, url)
+    harness = await openExploration(join(dir, 'agent.sqlite'), models, {generate:{provider:generation.provider,modelId:generation.id},review:{provider:review.provider,modelId:review.id}}, url)
   }
   await reopen()
   t.after(async () => {
@@ -169,6 +169,30 @@ test('Pi resumes the same turn after the evidence checkpoint without calling the
   assert.deepEqual(await (await post(body)).json(), expected)
   assert.equal(callbacks.length, 1)
   assert.deepEqual(modelCalls.map(({ hasEvidence }) => hasEvidence), [false, true, true, false])
+})
+
+test('an interrupted pinned OpenAI step reports its unavailable model and continues from the saved evidence when restored', async t => {
+  const {deepseekProvider} = await import('@earendil-works/pi-ai/providers/deepseek')
+  const {post,checkpoint,reopen,resume,callbacks,modelCalls} = await setup(t,{holdAnswer:true})
+  const body = input()
+  const disconnect = new AbortController()
+  const interrupted = assert.rejects(post(body,{signal:disconnect.signal}),{name:'AbortError'})
+  await checkpoint
+  disconnect.abort()
+  await interrupted
+  resume()
+  await reopen({generation:deepseekProvider().getModels()[0]})
+  const unavailable = await post(body)
+  assert.equal(unavailable.status,503)
+  const failure = await unavailable.json()
+  assert.equal(failure.error,'model_unavailable')
+  assert.match(failure.message,/openai\/gpt-4.1-mini/)
+  assert.equal(modelCalls.length,2)
+  await reopen()
+  assert.deepEqual(await (await post(body)).json(),expected)
+  assert.equal(callbacks.length,1)
+  assert.deepEqual(await (await post(body)).json(),expected)
+  assert.equal(modelCalls.length,4)
 })
 
 test('unsupported citations and empty evidence safely produce an insufficiency response', { timeout: 10000 }, async (t) => {
@@ -441,6 +465,29 @@ test('a scoped domain receipt survives reopening and interpretation stays labell
   await reopen()
   assert.deepEqual(await (await post(body)).json(),result)
   assert.equal(callbacks.length,1)
+})
+
+test('completed OpenAI checkpoints replay after a provider change, and new readers use distinct DeepSeek narrator and reviewer models', async t => {
+  const { deepseekProvider } = await import('@earendil-works/pi-ai/providers/deepseek')
+  const native = deepseekProvider().getModels()
+  const generation = native.find(m => m.id === 'deepseek-flash')
+  const review = native.find(m => m.id === 'deepseek-v4-pro')
+  const {post,reopen,callbacks,modelCalls} = await setup(t, {
+    domainReceipts:{get_relationship:[interpretation]},
+    segments:[{type:'interpretation',text:'重逢时的行动让人读出信任。',cardIds:[interpretation.id]}],
+  })
+  const first = input()
+  assert.deepEqual(await (await post(first)).json(), expected)
+  const oldCalls = modelCalls.length
+  await reopen({generation,review})
+  assert.deepEqual(await (await post(first)).json(), expected)
+  assert.equal(modelCalls.length,oldCalls)
+  assert.equal(callbacks.length,1)
+  const second = {...input(),question:'她和对方的关系如何变化？'}
+  assert.deepEqual((await (await post(second)).json()).cardIds,[interpretation.id])
+  assert.deepEqual(modelCalls.slice(oldCalls).map(c => [c.provider,c.modelId]), [
+    ['deepseek',generation.id], ['deepseek',generation.id], ['deepseek',generation.id], ['deepseek',review.id],
+  ])
 })
 
 test('a real ID cannot upgrade a reading into a fact or cite a different turn', async t => {

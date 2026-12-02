@@ -337,11 +337,14 @@ components:
     job_input:
       type: object
       properties:
-        provider: {type: [string, 'null'], enum: [openai, gemini, null], default: openai}
+        provider:
+          type: [string, 'null']
+          enum: [openai, gemini, ark, deepseek, null]
+          description: Defaults to the configured provider for the operation. Ark supports generate and edit. DeepSeek supports analyze.
         asset_id: {type: [string, 'null'], format: uuid}
-        mask_id: {type: [string, 'null'], format: uuid}
+        mask_id: {type: [string, 'null'], format: uuid, description: Supported only for OpenAI edits.}
         prompt: {type: [string, 'null'], maxLength: 4096}
-        size: {type: [string, 'null'], enum: [1024x1024, 1024x1536, 1536x1024, null]}
+        size: {type: [string, 'null'], enum: [1024x1024, 1024x1536, 1536x1024, 1K, 1.5K, 2K, null], description: OpenAI and Ark accept pixel dimensions. Only Ark accepts the K presets.}
         task: {type: [string, 'null'], enum: [remove_background, restore, null]}
     job:
       type: object

@@ -1,0 +1,5 @@
+# Existing Guangzhou media/vision credentials belong to the local mTLS relay.
+# The private AGENT_ENV_FILE takes precedence over these site defaults.
+MEDIA_AI_MODE=direct
+MEDIA_AI_BASE_URL=http://127.0.0.1:18080/v1
+VISION_AI_BASE_URL=http://127.0.0.1:18080/v1

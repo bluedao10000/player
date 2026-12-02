@@ -2,8 +2,8 @@ import { createHash } from 'node:crypto'
 import { join } from 'node:path'
 import { BACKGROUND_CONTEXT as ctx } from '@earendil-works/chord/context'
 import { createModels } from '@earendil-works/pi-ai/models'
-import { contentProvider } from './content-provider.ts'
-import { profile } from './model-api.ts'
+import { submitContentStep } from './durable-content.ts'
+import { registerDurableContent } from './content-provider.ts'
 import {
   AssistantEntry,
   createRegistry,
@@ -103,11 +103,11 @@ export async function research(
     const { source_documents, ...selection } = JSON.parse(catalog)
     const third = selection.first_episode === 3
     const plan: EpisodePlan | undefined = selection.plan
-    models.setProvider(contentProvider(run, phase, 'research', Boolean(plan) && phase === 'write'))
+    const refs = registerDurableContent(models, run, phase, 'research', Boolean(plan) && phase === 'write')
     const captured = plan && Array.isArray(source_documents) && source_documents.length === 2
       ? source_documents
       : undefined
-    if (phase === 'collect' && captured) return { model: profile('content').model, documents: captured }
+    if (phase === 'collect' && captured) return { model: refs.generate.modelId, documents: captured }
     const collect = plan
       ? episodeSources(plan, page)
       : sourceTool(third ? 3 : 1, third ? 3 : 2)
@@ -123,14 +123,15 @@ export async function research(
       ctx,
     )
     try {
-      const model = profile('content').model
       const root = await harness.root(ctx, {
         agent: {
-          model: { provider: 'openai', modelId: model },
+          model: refs.generate,
           tools: [collect],
           maxTurns: 3,
         },
       })
+      const existingReview = await root.commit(tx => tx.submissionByRequest(root.id, 'check-sources'), ctx)
+      if (existingReview) registerDurableContent(models, run, 'review', 'research', Boolean(plan))
       harness.resume()
       async function documents() {
         const history = await root.entries({}, 24, undefined, ctx)
@@ -150,23 +151,18 @@ export async function research(
         throw Error('未取得可用的联网工具回执')
       }
       if (phase === 'collect') {
-        const input = await root.submit(
-          {
-            type: 'input',
-            requestId: phase,
-            content: plan
-              ? '下一步必须调用 read_episode_sources，参数为 {}，读取本集官方页面和分集资料。收到工具结果前请不要发送普通文本，不要直接确认完成。'
-              : '调用 read_bebop_episode_sources 读取《星际牛仔》1998 TV ' +
-                (third ? '第3集' : '前两集') +
-                '的官方及补充分集资料，完成后回答 OK。',
-          },
-          ctx,
-        )
-        const done = await input.wait(ctx)
-        if (done.status !== 'done') throw Error('Pi 联网取证未完成')
-        return { model, documents: await documents() }
+        const prompt = plan
+          ? '下一步必须调用 read_episode_sources，参数为 {}，读取本集官方页面和分集资料。收到工具结果前请不要发送普通文本，不要直接确认完成。'
+          : '调用 read_bebop_episode_sources 读取《星际牛仔》1998 TV ' +
+            (third ? '第3集' : '前两集') +
+            '的官方及补充分集资料，完成后回答 OK。'
+        const done = await submitContentStep(harness, root, models, { model: refs.generate }, phase, prompt, ctx)
+        if (done.status !== 'done' || !done.answer) throw Error('Pi 联网取证未完成')
+        const entry = await root.commit(tx => tx.entry(AssistantEntry, done.answer), ctx)
+        const author = entry?.model?.[0]
+        if (author?.role !== 'assistant') throw Error('缺少已提交的取证结果')
+        return { model: author.model, documents: await documents() }
       }
-      await root.configure({ tools: [] }, ctx)
       const docs = captured ?? await documents()
       const outline = plan
         ? episodeOutline(plan, docs)
@@ -184,29 +180,16 @@ export async function research(
           setting: selection.plan.setting,
           revision_notes: selection.revision_notes,
         } : selection)
-      const draft = await (
-        await root.submit(
-          { type: 'input', requestId: 'write', content: prompt },
-          ctx,
-        )
-      ).wait(ctx)
+      const draft = await submitContentStep(harness, root, models, {model:refs.generate, tools:[]}, 'write', prompt, ctx)
       if (draft.status !== 'done') throw Error('Pi 剧情串联未完成')
-      models.setProvider(contentProvider(run, 'review', 'research', Boolean(plan)))
-      const review = await (
-        await root.submit(
-          {
-            type: 'input',
-            requestId: 'check-sources',
-            content: plan
-              ? '逐段依据上一步的原句复核动作、世界规则和因果，确保每个问题提到的人物以指定中文名出现，有出处的细节才能保留。面向初次观看的读者，自然讲故事，不要点评。不返回引用，只返回 JSON 对象 {"paragraphs":[{"n":1,"text":"…"}]}，按原顺序写完全部段落。'
-              : third
-                ? '复查每段的事实、先后、人物目标与结果，菲欠债在逃、赌场主人戈登、筹码内的芯片和失败的交易都应说清，不要猜测未交代的幕后细节。用自然、简短的中文；避开“获得收益”“成功避开”“交易纠纷”等套话。第四段写他们想用筹码换钱、险遭黑吃黑、最后失船又没拿到赏金；证据没说明谁布置杀局时不要归因。第三段区分斯派克和杰特抓住菲、菲趁爱因看守时逃走。保留杰特、爱因和戈登在各段中的名字。只返回四段 JSON 数组，每项 n 和 text。'
-                : '你是读者的最后一位校对。拿十组 evidence 按顺序复查：第4段要写袭击打断了设局、两人为何逃；第5段用 guide 的 realizing they will never escape 解释卡特琳娜看见封锁线后为何开枪，不杜撰台词。第7段明确是装狗的手提箱被偷；第8段交代杰特打算让哈基姆再偷一次狗、用项圈追踪；第9段一定保留狗自行打开车门跳车、斯派克于是放弃抓人救狗，这是全案的选择；最后一段写爱因留在船上的结果。每段描写具体的人在做什么，使用自然的中文口语书面语，读者应能复述为什么发生下一件事。同义内容不重复；来源未确证的直接删去。严格按证据保留十段和每段 n，返回 JSON。',
-          },
-          ctx,
-        )
-      ).wait(ctx)
-      if (review.status !== 'done' || review.type !== 'input')
+      registerDurableContent(models, run, 'review', 'research', Boolean(plan))
+      const reviewPrompt = plan
+        ? '逐段依据上一步的原句复核动作、世界规则和因果，确保每个问题提到的人物以指定中文名出现，有出处的细节才能保留。面向初次观看的读者，自然讲故事，不要点评。不返回引用，只返回 JSON 对象 {"paragraphs":[{"n":1,"text":"…"}]}，按原顺序写完全部段落。'
+        : third
+          ? '复查每段的事实、先后、人物目标与结果，菲欠债在逃、赌场主人戈登、筹码内的芯片和失败的交易都应说清，不要猜测未交代的幕后细节。用自然、简短的中文；避开“获得收益”“成功避开”“交易纠纷”等套话。第四段写他们想用筹码换钱、险遭黑吃黑、最后失船又没拿到赏金；证据没说明谁布置杀局时不要归因。第三段区分斯派克和杰特抓住菲、菲趁爱因看守时逃走。保留杰特、爱因和戈登在各段中的名字。只返回四段 JSON 数组，每项 n 和 text。'
+          : '你是读者的最后一位校对。拿十组 evidence 按顺序复查：第4段要写袭击打断了设局、两人为何逃；第5段用 guide 的 realizing they will never escape 解释卡特琳娜看见封锁线后为何开枪，不杜撰台词。第7段明确是装狗的手提箱被偷；第8段交代杰特打算让哈基姆再偷一次狗、用项圈追踪；第9段一定保留狗自行打开车门跳车、斯派克于是放弃抓人救狗，这是全案的选择；最后一段写爱因留在船上的结果。每段描写具体的人在做什么，使用自然的中文口语书面语，读者应能复述为什么发生下一件事。同义内容不重复；来源未确证的直接删去。严格按证据保留十段和每段 n，返回 JSON。'
+      const review = await submitContentStep(harness, root, models, { model: refs.review, tools: [] }, 'check-sources', reviewPrompt, ctx)
+      if (review.status !== 'done' || !review.answer)
         throw Error('Pi 逐项复核未完成')
       const entry = await root.commit(
         (tx) => tx.entry(AssistantEntry, review.answer),
@@ -239,7 +222,7 @@ export async function research(
           cites: b.evidence.map(({ id, sentence }) => ({ id, sentence })),
         }
       })
-      return { model, claims }
+      return { model: msg.model, claims }
     } finally {
       await harness.close(ctx)
     }

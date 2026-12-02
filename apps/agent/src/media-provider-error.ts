@@ -13,6 +13,10 @@ function record(value: unknown): Record<string, unknown> {
     : {}
 }
 
+export function mediaRequestId(response: Response, ark: boolean) {
+  return response.headers.get('x-request-id') || (ark ? response.headers.get('x-tt-logid') : null) || undefined
+}
+
 export function mediaProviderFailure(
   response: Response,
   raw: unknown,
@@ -73,7 +77,9 @@ export function mediaProviderFailure(
     '/chat/completions',
     '/responses',
   ]
-  const endpoint = paths.find((path) => new URL(url).pathname.endsWith(path))
+  const target = new URL(url)
+  const endpoint = paths.find((path) => target.pathname.endsWith(path))
+  const requestId = field(mediaRequestId(response, target.origin === 'https://ark.cn-beijing.volces.com'))
   return {
     status,
     action,
@@ -85,9 +91,7 @@ export function mediaProviderFailure(
     ...(code && { code }),
     ...(type && { type }),
     ...(param && { param }),
-    ...(field(response.headers.get('x-request-id')) && {
-      request_id: response.headers.get('x-request-id')!,
-    }),
+    ...(requestId && { request_id: requestId }),
     ...(stage && { moderation_stage: stage }),
     ...(categories.length && { categories }),
   }
