@@ -1,3 +1,4 @@
+import { chapterLabel } from '@anime/shared/knowledge'
 import type { ChapterCard, CharacterCard, SceneCard, WorldOverview } from '@anime/shared/knowledge'
 import type { ExplorationPosition } from '@anime/shared/exploration'
 import { naruto, type StoryTopic } from './work-chat-naruto'
@@ -73,7 +74,7 @@ function editionPlan(world: WorldOverview, chapters: ChapterCard[]) {
     (premise || setting || world.characters.length ? `先认识《${work.title}》。` : '章节还在整理中。'))
   const chapterTopics = questionsFor(chapters, 5, c => c.title,
     name => original ? `带我看看《${name}》这段` : `《${name}》一开场发生了什么？`,
-    (c, i) => c.label || `第 ${i + 1} 篇`, (chapter, question) => ({ kind: 'chapter', chapter, question }))
+    (c, i) => chapterLabel(work, c) || `第 ${i + 1} 篇`, (chapter, question) => ({ kind: 'chapter', chapter, question }))
   if (chapterTopics.length && !original) chapterTopics[0].question = film ? '电影开场讲了什么？' : '这集一上来发生了什么？'
   const people = world.characters.filter(p => p.slug && p.name?.trim())
   const characterTopics = questionsFor(people, 5, p => p.name, name => `${name}是什么来头？`,

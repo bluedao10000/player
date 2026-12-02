@@ -75,10 +75,13 @@ test('the overview keeps the opening, gallery spoilers, scene scope and archive 
   const empty = render({ ...model, storylines: [], scenes: [], characters: [], world_setting: null })
   assert.match(empty, /聊这部/)
   assert.doesNotMatch(empty, /开始阅读|id="chapters"|id="gallery"|id="characters"|id="world-setting"/)
-  const film = render({ ...model, work: { ...work, format: 'film' }, storylines: [{ chapters: [{...chapter, label:'开场'}] }] })
+  const film = render({ ...model, work: { ...work, format: 'film' }, storylines: [{ chapters: [chapter] }] })
   assert.match(film, /全片可聊/)
   assert.match(film, /全片导读/)
   assert.doesNotMatch(film, /第 1 集/)
+  assert.match(html, /第 1 集/)
+  const fragment = render({ ...model, work: { ...work, format: 'film' }, storylines: [{ chapters: [{ ...chapter, label: '画室片段' }] }] })
+  assert.match(fragment, /画室片段/)
 })
 
 test('first visit only features a verified opening, and scene prose requires a selection', async t => {

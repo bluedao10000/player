@@ -1,4 +1,4 @@
-import { discoveryCatalog } from '@anime/shared/knowledge'
+import { chapterLabel, discoveryCatalog } from '@anime/shared/knowledge'
 
 // The shelf reads public chapter metadata; the guest's list stays on-device.
 export const libraryCatalog = async () => {
@@ -10,7 +10,7 @@ export const libraryCatalog = async () => {
         title: c.title,
         work: w.title,
         edition: w.edition_label,
-        label: w.format === 'film' ? '全片导读' : c.label,
+        label: chapterLabel(w, c),
         image: c.image || w.hero_asset_key,
       })),
     )

@@ -1,3 +1,4 @@
+import { chapterLabel } from '@anime/shared/knowledge'
 import type { ChapterCard, CharacterCard, SceneCard, SceneDetail, WorldOverview } from '@anime/shared/knowledge'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { SectionHeader } from '../post/design'
@@ -6,9 +7,9 @@ import { readableChapters, scopeOf } from './work-chat-data'
 
 type LinkTo = (href: string) => string | undefined
 
-function Chapters({ chapters, film, linkTo }: { chapters: ChapterCard[]; film: boolean; linkTo: LinkTo }) {
+function Chapters({ chapters, work, linkTo }: { chapters: ChapterCard[]; work: WorldOverview['work']; linkTo: LinkTo }) {
   return <ul className="wc-list">{chapters.map(c => <li key={c.slug}>
-    <a href={linkTo(c.href)}>{!film && <small>{c.label}</small>}{c.title}</a>
+    <a href={linkTo(c.href)}><small>{chapterLabel(work, c)}</small>{c.title}</a>
   </li>)}</ul>
 }
 function Cast({ people, linkTo }: { people: CharacterCard[]; linkTo: LinkTo }) {
@@ -25,7 +26,7 @@ export function WorkInfo({ world, toStory, linkTo }: { world: WorldOverview; toS
     <p className="wc-book-title">{work.title}</p><small>{work.edition_label}</small>
     <nav aria-label="作品导航" className="wc-index">
       <button type="button" onClick={toStory}><Icon name="book" size={16}/>聊剧情</button>
-      <details open><summary>章节目录</summary>{chapters.length ? <Chapters linkTo={linkTo} chapters={chapters} film={work.format === 'film'}/> : <p>章节还在整理中。</p>}</details>
+      <details open><summary>章节目录</summary>{chapters.length ? <Chapters linkTo={linkTo} chapters={chapters} work={work}/> : <p>章节还在整理中。</p>}</details>
       {!!world.characters.length && <details><summary>角色图鉴</summary><Cast linkTo={linkTo} people={world.characters}/></details>}
       {!!world.scenes.length && <details><summary>故事中的场景</summary><ul className="wc-list">{world.scenes.map(s => <li key={s.slug}><a href={linkTo(s.href)}>{s.title}</a></li>)}</ul></details>}
     </nav>

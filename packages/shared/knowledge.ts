@@ -88,6 +88,11 @@ export type ChapterCard = {
   image_credit?: string
   href: string
 }
+export function chapterLabel(work: Pick<WorldCard, 'format'>, chapter: Pick<ChapterCard, 'label'>) {
+  const label = chapter.label?.trim() || ''
+  if (work.format === 'film' && (!label || /^第\s*[0-9０-９]+\s*集$/u.test(label))) return '全片'
+  return label
+}
 export type SceneCard = {
   slug: string
   title: string
