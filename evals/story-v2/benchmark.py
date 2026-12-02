@@ -349,7 +349,8 @@ def replay(args, subset):
         grade = None
         if args.reviews and not regression:
             review = reviews.get(case["id"])
-            if not review or review["answerSHA256"] != digest(result["answer"]):
+            if (not review or review["answerSHA256"] != digest(result["answer"])
+                    or ("run" in review and review["run"] != result["run"])):
                 raise ValueError(
                     f"Semantic review missing or attached to a different answer: {case['id']}"
                 )
