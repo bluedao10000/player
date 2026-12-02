@@ -35,3 +35,8 @@ tunnel-token
 /docs/architecture.html
 /docs/diagrams/*.svg
 /docs/diagrams/*.png
+
+# eval 套件的虚拟环境与公开数据缓存
+/evals/.venv/
+/evals/.cache/
+/.deepeval/
