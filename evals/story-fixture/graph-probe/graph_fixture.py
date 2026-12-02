@@ -8,7 +8,7 @@ import tempfile
 
 here = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("stage", choices=("propose", "release", "observe"))
+parser.add_argument("stage", choices=("propose", "release", "observe", "observe-context"))
 parser.add_argument("--output", type=Path, required=True)
 args = parser.parse_args()
 module = here.parents[2] / "apps" / "sync"

@@ -94,7 +94,7 @@ func knowledgeHorizon(ctx context.Context, tx pgx.Tx, version int64, currentChap
 }
 
 var roleVoice = regexp.MustCompile(`(?i)视角|角度|口吻|身份|扮演|眼中|亲眼|用.{0,12}(语气|说话)|假装|第一人称|in.character|perspective|role.?play|as if|first.person|point of view`)
-var observedKnowledge = regexp.MustCompile(`(?i)(是否|已经|有没有|当时).{0,12}(知道|知晓|得知)|(知道|知晓).{0,40}(了吗|了么|吗)|\bdid .{1,32} know\b`)
+var observedKnowledge = regexp.MustCompile(`(?i)(是否|已经|有没有|当时).{0,12}(知道|知晓|得知)|(知道|知晓).{0,40}(了吗|了么|吗)|分别(知道|知晓|获知)(什么|哪些)|\bdid .{1,32} know\b`)
 
 // A reader may ask whether a character knew a revealed fact. A reviewed
 // statement *about* ignorance can answer that, but cannot be voiced as something

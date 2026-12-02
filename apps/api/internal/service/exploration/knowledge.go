@@ -5,6 +5,7 @@ import (
 	"errors"
 	"slices"
 	"strings"
+	"unicode"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -138,6 +139,13 @@ func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, q
 	if err := rows.Err(); err != nil {
 		return nil, err
 	}
+	if tool == "get_context" && len(queryTerms(query)) > 0 {
+		graph, err := lookupForPerspective(ctx, tx, work, chapter, scene, tool, query, version, anchor, scope, "")
+		if err != nil {
+			return nil, err
+		}
+		candidates = append(candidates, graph...)
+	}
 	if err := tx.Commit(ctx); err != nil {
 		return nil, err
 	}
@@ -148,6 +156,7 @@ type candidate struct {
 	Card
 	aliases string
 	score   int
+	current bool
 }
 
 func asksEdition(query string) bool {
@@ -160,24 +169,54 @@ func asksEdition(query string) bool {
 	return false
 }
 
-func selectCards(candidates []candidate, tool, query string) []Card {
+func queryTerms(query string) []string {
 	terms := strings.FieldsFunc(strings.ToLower(query), func(r rune) bool {
-		return strings.ContainsRune(" \t\n\r,，、;；|", r)
+		return unicode.IsSpace(r) || unicode.IsPunct(r) && !strings.ContainsRune("-_.·", r)
 	})
+	seen := make(map[string]bool, len(terms))
+	return slices.DeleteFunc(terms, func(term string) bool {
+		found := seen[term]
+		seen[term] = true
+		return found
+	})
+}
+
+func matchScore(terms []string, name, body string) int {
+	name, body = strings.ToLower(name), strings.ToLower(body)
+	var score int
+	for _, term := range terms {
+		if strings.Contains(name, term) {
+			score += 3
+		} else if strings.Contains(body, term) {
+			score++
+		}
+	}
+	return score
+}
+
+func selectCards(candidates []candidate, tool, query string) []Card {
+	terms := queryTerms(query)
 	if tool != "get_timeline" {
 		for i := range candidates {
 			c := &candidates[i]
-			name := strings.ToLower(c.Title + " " + c.aliases)
-			body := strings.ToLower(c.Text)
-			for _, term := range terms {
-				if strings.Contains(name, term) {
-					c.score += 3
-				} else if tool != "resolve_entity" && strings.Contains(body, term) {
-					c.score++
-				}
+			if c.Kind == "assertion" {
+				continue
 			}
+			body := c.Text
+			if tool == "resolve_entity" {
+				body = ""
+			}
+			c.score = matchScore(terms, c.Title+" "+c.aliases, body)
 		}
-		slices.SortStableFunc(candidates, func(a, b candidate) int { return b.score - a.score })
+		slices.SortStableFunc(candidates, func(a, b candidate) int {
+			if a.score == b.score && (len(a.Links) > 0) != (len(b.Links) > 0) {
+				if len(a.Links) > 0 {
+					return -1
+				}
+				return 1
+			}
+			return b.score - a.score
+		})
 	}
 
 	cards := make([]Card, 0, min(len(candidates), cardLimit))

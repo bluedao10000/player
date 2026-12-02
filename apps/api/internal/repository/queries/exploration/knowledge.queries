@@ -208,8 +208,13 @@ WITH people AS (
  SELECT slug,name,original_name FROM published_characters WHERE v=$1
  UNION ALL SELECT slug,card->>'name',NULL FROM extension_people WHERE v=$1
 )
-SELECT DISTINCT slug FROM people WHERE strpos(lower($2),lower(name))>0 OR (strpos(name,'·')>0 AND strpos(lower($2),lower(split_part(name,'·',1)))>0)
- OR strpos(lower($2),lower(slug))>0 OR (nullif(original_name,'') IS NOT NULL AND strpos(lower($2),lower(original_name))>0)
+SELECT DISTINCT p.slug FROM people p
+WHERE EXISTS (
+ SELECT FROM (VALUES (p.slug),(p.name),(p.original_name),
+  (CASE WHEN strpos(p.name,'·')>0 THEN split_part(p.name,'·',1) END)) AS lookup(alias)
+ WHERE nullif(alias,'') IS NOT NULL
+ AND CASE WHEN $3::boolean THEN lower($2)=lower(alias) ELSE strpos(lower($2),lower(alias))>0 END
+)
 ORDER BY slug
 
 -- name: EpisodeChapter
@@ -224,3 +229,8 @@ WITH published AS (
 )
 SELECT prior.slug FROM published prior JOIN published ref ON ref.slug=$2
 WHERE prior.level=(SELECT max(p.level) FROM published p WHERE p.level<ref.level)
+
+-- name: StoryNames
+SELECT slug,name,coalesce(original_name,'') FROM published_characters WHERE v=$1
+UNION ALL
+SELECT slug,coalesce(card->>'name',''),coalesce(card->>'original_name','') FROM extension_people WHERE v=$1

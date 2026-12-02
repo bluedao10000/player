@@ -1,0 +1,460 @@
+{
+  "source": "Isolated PostgreSQL replay using the existing independently reviewed fixture. Service callbacks only.",
+  "candidateSHA256": "c66a7d18dfc4b1bf2d2c2fb2855d30a40ffbd92979734760dfecdef2cef09bbc",
+  "publishedSHA256": "1270730cd1dba066f71dc482dd7ec12400ac4d240dbdb8ef805403e18656899e",
+  "baselineAssertions": 28,
+  "naruto": {
+    "work": "naruto-tv-2002",
+    "chapter": "kakashis-decision",
+    "edgeKey": "probe-share-food-as-team",
+    "targetKey": "probe-team-admitted",
+    "targetRevision": 30,
+    "edgeRevision": 33,
+    "beforeAnchor": "passage-shared-lunch",
+    "afterAnchor": "reading-episode-4",
+    "contextCallbacks": [
+      {
+        "tool": "get_context",
+        "query": "卡卡西 分便当 合格 通过 规则",
+        "anchor": "",
+        "cardIds": [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-4",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+          "naruto-tv-2002/2/assertion/33",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-1",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+          "naruto-tv-2002/2/kakashis-decision/scene/shared-lunch"
+        ],
+        "graphCards": [
+          {
+            "rank": 3,
+            "id": "naruto-tv-2002/2/assertion/33",
+            "kind": "assertion",
+            "text": "佐助和小樱把便当分给鸣人，并向卡卡西说明鸣人是队友。卡卡西从中看到三人的合作，决定让他们通过。",
+            "subject": "team-seven",
+            "object": "probe-team-admitted",
+            "predicate": "cause",
+            "assertionType": "fact",
+            "evidenceIds": [
+              "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+              "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+            ],
+            "links": [
+              {
+                "kind": "effect",
+                "targetId": "naruto-tv-2002/2/assertion/30",
+                "evidenceId": "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "get_context",
+        "query": "卡卡西 分便当 合格 通过 规则",
+        "anchor": "passage-shared-lunch",
+        "cardIds": [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-1",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3"
+        ],
+        "graphCards": []
+      },
+      {
+        "tool": "get_context",
+        "query": "卡卡西 不许给鸣人送饭 铃铛 演习",
+        "anchor": "",
+        "cardIds": [
+          "naruto-tv-2002/2/kakashis-decision/scene/shared-lunch",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-1",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-4",
+          "naruto-tv-2002/2/assertion/33"
+        ],
+        "graphCards": [
+          {
+            "rank": 6,
+            "id": "naruto-tv-2002/2/assertion/33",
+            "kind": "assertion",
+            "text": "佐助和小樱把便当分给鸣人，并向卡卡西说明鸣人是队友。卡卡西从中看到三人的合作，决定让他们通过。",
+            "subject": "team-seven",
+            "object": "probe-team-admitted",
+            "predicate": "cause",
+            "assertionType": "fact",
+            "evidenceIds": [
+              "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+              "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+            ],
+            "links": [
+              {
+                "kind": "effect",
+                "targetId": "naruto-tv-2002/2/assertion/30",
+                "evidenceId": "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "get_context",
+        "query": "卡卡西 不许给鸣人送饭 铃铛 演习",
+        "anchor": "passage-shared-lunch",
+        "cardIds": [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-1",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3"
+        ],
+        "graphCards": []
+      }
+    ],
+    "narrativeScopes": [
+      {
+        "question": "从木桩和便当开始，把这段第七班的故事讲给新读者。",
+        "tool": "get_context",
+        "anchor": "passage-shared-lunch",
+        "cardIds": [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-1",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3"
+        ]
+      },
+      {
+        "question": "把第一集开场讲给一个新读者听。",
+        "tool": "get_context",
+        "anchor": "passage-shared-lunch",
+        "cardIds": [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-1",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-2"
+        ]
+      }
+    ]
+  },
+  "domainExamples": [
+    {
+      "work": "naruto-tv-2002",
+      "chapter": "kakashis-decision",
+      "tool": "get_character_profile",
+      "query": "鸣人",
+      "anchor": "reading-episode-4",
+      "question": "",
+      "perspective": "",
+      "cards": [
+        {
+          "id": "naruto-tv-2002/2/assertion/13",
+          "kind": "assertion",
+          "text": "此时鸣人听到的是抢铃铛的规则，还没有听到自己或队友的考核结果。",
+          "subject": "naruto",
+          "predicate": "knowledge",
+          "assertionType": "fact",
+          "evidenceIds": [
+            "naruto-tv-2002/2/survival-test/evidence/episode-3"
+          ]
+        },
+        {
+          "id": "naruto-tv-2002/2/assertion/11",
+          "kind": "assertion",
+          "text": "鸣人把成为火影说成自己的目标。演习开始后，他选择主动正面迎战。",
+          "subject": "naruto",
+          "predicate": "goals",
+          "assertionType": "fact",
+          "evidenceIds": [
+            "naruto-tv-2002/2/survival-test/evidence/episode-2",
+            "naruto-tv-2002/2/survival-test/evidence/episode-4"
+          ]
+        },
+        {
+          "id": "naruto-tv-2002/2/assertion/14",
+          "kind": "assertion",
+          "text": "佐助和小樱把自己的便当分给鸣人；他们说明鸣人是队友，也需要体力继续考核。",
+          "subject": "sasuke",
+          "predicate": "decision",
+          "assertionType": "fact",
+          "evidenceIds": [
+            "naruto-tv-2002/2/kakashis-decision/evidence/episode-3"
+          ]
+        }
+      ]
+    },
+    {
+      "work": "naruto-tv-2002",
+      "chapter": "kakashis-decision",
+      "tool": "get_relationship",
+      "query": "佐助，鸣人",
+      "anchor": "passage-shared-lunch",
+      "question": "",
+      "perspective": "",
+      "cards": [
+        {
+          "id": "naruto-tv-2002/2/assertion/15",
+          "kind": "assertion",
+          "text": "考核之初三人各自行动；到了午饭时，佐助和小樱愿意违抗禁令照顾队友鸣人。",
+          "subject": "sasuke",
+          "object": "naruto",
+          "predicate": "cooperation",
+          "assertionType": "fact",
+          "evidenceIds": [
+            "naruto-tv-2002/2/kakashis-decision/evidence/episode-1",
+            "naruto-tv-2002/2/kakashis-decision/evidence/episode-3"
+          ]
+        }
+      ]
+    },
+    {
+      "work": "naruto-tv-2002",
+      "chapter": "kakashis-decision",
+      "tool": "get_character_decision",
+      "query": "佐助",
+      "anchor": "passage-shared-lunch",
+      "question": "",
+      "perspective": "",
+      "cards": [
+        {
+          "id": "naruto-tv-2002/2/assertion/14",
+          "kind": "assertion",
+          "text": "佐助和小樱把自己的便当分给鸣人；他们说明鸣人是队友，也需要体力继续考核。",
+          "subject": "sasuke",
+          "predicate": "decision",
+          "assertionType": "fact",
+          "evidenceIds": [
+            "naruto-tv-2002/2/kakashis-decision/evidence/episode-3"
+          ]
+        }
+      ]
+    },
+    {
+      "work": "naruto-tv-2002",
+      "chapter": "kakashis-decision",
+      "tool": "get_relationship",
+      "query": "佐助，鸣人",
+      "anchor": "reading-episode-2",
+      "question": "",
+      "perspective": "",
+      "cards": []
+    },
+    {
+      "work": "naruto-tv-2002",
+      "chapter": "kakashis-decision",
+      "tool": "get_character_decision",
+      "query": "佐助",
+      "anchor": "reading-episode-2",
+      "question": "",
+      "perspective": "",
+      "cards": []
+    },
+    {
+      "work": "naruto-tv-2002",
+      "chapter": "survival-test",
+      "tool": "get_character_state",
+      "query": "",
+      "anchor": "passage-two-bells",
+      "question": "鸣人知道什么？",
+      "perspective": "",
+      "cards": [
+        {
+          "id": "naruto-tv-2002/2/assertion/13/as/naruto",
+          "kind": "assertion",
+          "text": "此时鸣人听到的是抢铃铛的规则，还没有听到自己或队友的考核结果。",
+          "knowledgeScope": "character",
+          "subject": "naruto",
+          "perspective": "naruto",
+          "predicate": "knowledge",
+          "assertionType": "fact",
+          "evidenceIds": [
+            "naruto-tv-2002/2/survival-test/evidence/episode-3"
+          ]
+        }
+      ]
+    },
+    {
+      "work": "cowboy-bebop-tv",
+      "chapter": "ballad-of-fallen-angels",
+      "tool": "get_character_state",
+      "query": "",
+      "anchor": "reading-episode-4",
+      "question": "菲和斯派克分别知道什么？",
+      "perspective": "",
+      "cards": [
+        {
+          "id": "cowboy-bebop-tv/1/assertion/28/about/faye",
+          "kind": "assertion",
+          "text": "菲知道红龙首领有悬赏，她为这笔悬赏展开追捕。",
+          "knowledgeScope": "reader_assessment",
+          "subject": "faye",
+          "perspective": "faye",
+          "predicate": "knowledge",
+          "assertionType": "fact",
+          "evidenceIds": [
+            "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4"
+          ]
+        },
+        {
+          "id": "cowboy-bebop-tv/1/assertion/6/as/spike",
+          "kind": "assertion",
+          "text": "斯派克原已准备去找比夏斯算旧账；录像让他在赴约前又得知菲已被抓。",
+          "knowledgeScope": "character",
+          "subject": "spike",
+          "perspective": "spike",
+          "predicate": "decision",
+          "assertionType": "fact",
+          "evidenceIds": [
+            "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4"
+          ]
+        },
+        {
+          "id": "cowboy-bebop-tv/1/assertion/7/about/faye",
+          "kind": "assertion",
+          "text": "菲追查红龙首领的悬赏时，并不知道对方已经遇害。",
+          "knowledgeScope": "reader_assessment",
+          "subject": "faye",
+          "perspective": "faye",
+          "predicate": "knowledge",
+          "assertionType": "fact",
+          "evidenceIds": [
+            "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4"
+          ]
+        }
+      ]
+    },
+    {
+      "work": "cowboy-bebop-tv",
+      "chapter": "ballad-of-fallen-angels",
+      "tool": "get_character_state",
+      "query": "",
+      "anchor": "reading-episode-4",
+      "question": "What did Faye and Spike each know?",
+      "perspective": "",
+      "cards": [
+        {
+          "id": "cowboy-bebop-tv/1/assertion/28/about/faye",
+          "kind": "assertion",
+          "text": "菲知道红龙首领有悬赏，她为这笔悬赏展开追捕。",
+          "knowledgeScope": "reader_assessment",
+          "subject": "faye",
+          "perspective": "faye",
+          "predicate": "knowledge",
+          "assertionType": "fact",
+          "evidenceIds": [
+            "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4"
+          ]
+        },
+        {
+          "id": "cowboy-bebop-tv/1/assertion/6/as/spike",
+          "kind": "assertion",
+          "text": "斯派克原已准备去找比夏斯算旧账；录像让他在赴约前又得知菲已被抓。",
+          "knowledgeScope": "character",
+          "subject": "spike",
+          "perspective": "spike",
+          "predicate": "decision",
+          "assertionType": "fact",
+          "evidenceIds": [
+            "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4"
+          ]
+        },
+        {
+          "id": "cowboy-bebop-tv/1/assertion/7/about/faye",
+          "kind": "assertion",
+          "text": "菲追查红龙首领的悬赏时，并不知道对方已经遇害。",
+          "knowledgeScope": "reader_assessment",
+          "subject": "faye",
+          "perspective": "faye",
+          "predicate": "knowledge",
+          "assertionType": "fact",
+          "evidenceIds": [
+            "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4"
+          ]
+        }
+      ]
+    },
+    {
+      "work": "cowboy-bebop-tv",
+      "chapter": "ballad-of-fallen-angels",
+      "tool": "get_character_state",
+      "query": "",
+      "anchor": "reading-episode-4",
+      "question": "菲在追查悬赏时，已经知道红龙首领被杀了吗？斯派克又是何时才知道她被抓？",
+      "perspective": "",
+      "cards": [
+        {
+          "id": "cowboy-bebop-tv/1/assertion/28/about/faye",
+          "kind": "assertion",
+          "text": "菲知道红龙首领有悬赏，她为这笔悬赏展开追捕。",
+          "knowledgeScope": "reader_assessment",
+          "subject": "faye",
+          "perspective": "faye",
+          "predicate": "knowledge",
+          "assertionType": "fact",
+          "evidenceIds": [
+            "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4"
+          ]
+        },
+        {
+          "id": "cowboy-bebop-tv/1/assertion/6/as/spike",
+          "kind": "assertion",
+          "text": "斯派克原已准备去找比夏斯算旧账；录像让他在赴约前又得知菲已被抓。",
+          "knowledgeScope": "character",
+          "subject": "spike",
+          "perspective": "spike",
+          "predicate": "decision",
+          "assertionType": "fact",
+          "evidenceIds": [
+            "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4"
+          ]
+        },
+        {
+          "id": "cowboy-bebop-tv/1/assertion/7/about/faye",
+          "kind": "assertion",
+          "text": "菲追查红龙首领的悬赏时，并不知道对方已经遇害。",
+          "knowledgeScope": "reader_assessment",
+          "subject": "faye",
+          "perspective": "faye",
+          "predicate": "knowledge",
+          "assertionType": "fact",
+          "evidenceIds": [
+            "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4"
+          ]
+        }
+      ]
+    },
+    {
+      "work": "cowboy-bebop-tv",
+      "chapter": "ballad-of-fallen-angels",
+      "tool": "get_character_state",
+      "query": "",
+      "anchor": "reading-episode-3",
+      "question": "菲和斯派克分别知道什么？",
+      "perspective": "",
+      "cards": []
+    },
+    {
+      "work": "cowboy-bebop-tv",
+      "chapter": "ballad-of-fallen-angels",
+      "tool": "get_character_state",
+      "query": "",
+      "anchor": "reading-episode-4",
+      "question": "菲和她分别知道什么？",
+      "perspective": "",
+      "cards": []
+    },
+    {
+      "work": "cowboy-bebop-tv",
+      "chapter": "ballad-of-fallen-angels",
+      "tool": "get_character_state",
+      "query": "",
+      "anchor": "reading-episode-4",
+      "question": "菲身边的他知道什么？",
+      "perspective": "",
+      "cards": []
+    },
+    {
+      "work": "cowboy-bebop-tv",
+      "chapter": "ballad-of-fallen-angels",
+      "tool": "get_character_state",
+      "query": "",
+      "anchor": "reading-episode-4",
+      "question": "菲知道斯派克做了什么吗？",
+      "perspective": "spike",
+      "cards": []
+    }
+  ]
+}
