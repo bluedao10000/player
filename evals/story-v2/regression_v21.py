@@ -47,7 +47,7 @@ def stricter(a, b):
 
 def grades_for(case, row, review, evidence_anchor):
     receipt = row.pop("receipt", None)
-    if not receipt or receipt.get("status") != "completed" or not row["answer"].strip():
+    if not receipt or receipt.get("status") != "completed" or not row.get("answer", "").strip():
         if review is not None:
             raise ValueError(f"Review supplied without a completed answer: {case['id']}")
         return {
@@ -110,7 +110,9 @@ def report(args, cases, rows, evidence_anchor):
     reviews = {r["case"]: r for r in raw_reviews}
     if len(reviews) != len(raw_reviews):
         raise ValueError("Duplicate independent review")
-    for case, row in zip(cases, rows, strict=True):
+    if len(cases) != len(rows):
+        raise ValueError("Case and receipt report rows differ")
+    for case, row in zip(cases, rows):
         row["metrics"] = grades_for(case, row, reviews.get(case["id"]), evidence_anchor)
     totals = {}
     for metric in METRICS:
