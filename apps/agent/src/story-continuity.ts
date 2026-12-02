@@ -41,6 +41,56 @@ function scenePassages(cards: readonly Assertion[]) {
     .sort((a,b)=>a.chapter.localeCompare(b.chapter) || a.position - b.position)
 }
 
+type MotifWindow = {source: number; text: string; endpoint: boolean}
+type MotifScope = {name: string; windows: MotifWindow[]}
+const motifInstructions = '这题只比较原问点明的同一意象。两处重现的动作各要有；各自紧前的原句若写出理解落差所需的可见变化，须写清谁做了什么、场景如何改变。紧前一句里两个动作共同构成转变时分别核实，不能只答最后的结果。接受同义表达。若自动列出的整句紧邻上文纯属无关背景，可仅对该 before 项回 status=background，why 说明背景与两端变化无关。两端动作本身及与末端直接衔接的变化必须核对。不要从故事中间再找环节或推断直接因果。解释意象的变化及其读法即可，题目未追问的尺度、时长、缘由都不列为缺口。'
+
+function motifScope(question: string, cards: readonly Assertion[]): MotifScope | undefined {
+  if (!/(?:呼应|照应|\b(?:echo|bookend)\w*\b)/iu.test(question) ||
+      !/(?:结尾|收尾|末尾|\b(?:ending|end|close)\b)/iu.test(question) ||
+      /(?:伏笔|铺垫|多久|多少|谁|何时|是否|能否|为什么|为何|以及|另外|\b(?:why|when|who|how long|how many|also)\b)/iu.test(question)) return
+  const text = question.trim().replace(/^(?:请问|请解释|请说明|请分析)\s*/u,'')
+  const topic = /^(?:这(?:个|枚|件|把|本|盏|只|面|条))?([\p{Script=Han}]{2,12}?)(?:在)?(?:开头|开篇|开场)/u.exec(text) ??
+    /(?:开头|开篇|开场)(?:出现的|写到的|的)([\p{Script=Han}]{2,12}?)(?:与|和|[，,])/u.exec(text) ??
+    /\b(?:the|a|an) ([a-z]+(?: [a-z]+){0,2}?) (?:at|in) the (?:opening|beginning|start)\b/iu.exec(text)
+  const name = topic?.[1]
+  if (!name || /[、与和或]|\b(?:and|or)\b/iu.test(name) || /^(?:故事|作品|本章|这一章|场景|人物|情节|画面|叙事|story|scene|work)$/iu.test(name)) return
+  const passages = scenePassages(cards)
+  if (new Set(passages.map(p=>p.chapter)).size !== 1 ||
+      new Set(passages.map(p=>p.position)).size !== passages.length) return
+  const all = passages.flatMap(p=>p.sentences.map(sentence=>({source:p.source,position:p.position,text:sentence})))
+  const matches = all.flatMap((r,i)=>r.text.toLowerCase().includes(name.toLowerCase()) ? [i] : [])
+  if (matches.length !== 2 || all[matches[0]].source !== passages[0]?.source ||
+      all[matches[1]].source !== passages.at(-1)?.source) return
+  const windows: MotifWindow[] = []
+  for (const i of matches) {
+    const current = all[i]
+    const previous = all[i-1]
+    if (previous && !matches.includes(i-1) && (previous.source === current.source || previous.position + 1 === current.position)) {
+      // The segmenter can omit long sentences; never bridge an omitted passage.
+      const body = cards[current.source].text
+      const previousEnd = body.indexOf(previous.text) + previous.text.length
+      const contiguous = previous.source === current.source ?
+        body.slice(previousEnd).trimStart().startsWith(current.text) :
+        cards[previous.source].text.trimEnd().endsWith(previous.text) && cards[current.source].text.trimStart().startsWith(current.text)
+      if (contiguous) windows.push({source:previous.source,text:previous.text,endpoint:false})
+    }
+    windows.push({source:current.source,text:current.text,endpoint:true})
+  }
+  return {name,windows}
+}
+
+function motifSources(scope: MotifScope) {
+  return [...new Set(scope.windows.map(w=>w.source))].map(index=>({
+    index,kind:'evidence',assertionType:'fact',text:scope.windows.filter(w=>w.source===index).map(w=>w.text).join('\n'),
+  }))
+}
+
+function motifEvent(scope: MotifScope, event: Event) {
+  return scope.windows.some(w=>w.source===event.source && w.text.includes(event.action) &&
+    (w.text.includes(event.quote) || event.quote.includes(w.text)))
+}
+
 // Interpretation of character or style can be grounded in what happened.
 // A planner's guesses about unobserved alternatives are not questions the
 // reader asked. Explicit uncertainty and the requested scope remain eligible.
@@ -147,13 +197,29 @@ export async function makeStoryContinuityPlan({question, cards, primaryIds, cast
     return {events, limits}
   }
 
-  const sources = finalSources(cards).filter(source=>source.assertionType === 'fact')
+  const motif = motifScope(question,cards)
+  const sources = motif ? motifSources(motif) : finalSources(cards).filter(source=>source.assertionType === 'fact')
   if (!sources.length) return {events, limits}
-  const instructions = links ? planInstructions + '\n' + narrativeLinkInstructions : planInstructions
+  const instructions = planInstructions + (motif ? '\n' + motifInstructions : links ? '\n' + narrativeLinkInstructions : '')
   const report = await phase('continuity-plan', instructions, 'verifier', {
-    ...(links && {scenePassages:scenePassages(cards)}),
-    question, castNames:visibleCast(cards,castNames ?? []), primarySources:sources.filter(source=>primaryIds.includes(source.id)).map(source=>source.index), sources,
+    ...(motif ? {motif} : links && {scenePassages:scenePassages(cards)}),
+    question, castNames:visibleCast(cards,castNames ?? []), primarySources:sources.filter(source=>primaryIds.includes(cards[source.index].id)).map(source=>source.index), sources,
   })
+  if (motif) {
+    const proposed = record(report) && Array.isArray(report.events) ? report.events : []
+    const inScope = proposed.filter(row=>{
+      const event = eventRow(row,question,cards,0)
+      return event && motifEvent(motif,event)
+    })
+    const anchored = distinctEvents(inScope,question,cards)
+    for (const window of motif.windows) {
+      const group = anchored.filter(event=>event.source===window.source && window.text.includes(event.action))
+      for (const event of group) events.push({...event,index:events.length})
+      if (!group.length) events.push({index:events.length,part:motif.name,
+        kind:window.endpoint ? 'action' : 'before',source:window.source,quote:window.text,action:window.text})
+    }
+    return {events,limits}
+  }
   if (!record(report)) return {events, limits}
   events.push(...distinctEvents(Array.isArray(report.events) ? report.events : [], question, cards))
   if (!events.length || !Array.isArray(report.limits)) return {events, limits}
@@ -452,11 +518,12 @@ export async function checkStoryContinuity({question, cards, items, castNames = 
   const segments = items.map((item,index)=>({index,type:item.type,text:item.text,
     cited:item.cardIds.flatMap(id=>{ const source = indexes.get(id); return source === undefined ? [] : [source] }),
   }))
-  const instructions = examplesOptional ? checkInstructions + '\n本题可以选择有代表性的例子。独立核验每段读者实际看见的行动主体和跨段指代。候选人没有选用其他例子不构成漏答。返回空 coverage、空 omissions，按上述格式报告实际存在的 identity 问题。原问各方面是否答到由独立整篇审稿核对。' : links ? checkInstructions + '\n' + narrativeLinkInstructions +
+  const motif = motifScope(question,cards)
+  const instructions = examplesOptional ? checkInstructions + '\n本题可以选择有代表性的例子。独立核验每段读者实际看见的行动主体和跨段指代。候选人没有选用其他例子不构成漏答。返回空 coverage、空 omissions，按上述格式报告实际存在的 identity 问题。原问各方面是否答到由独立整篇审稿核对。' : motif ? checkInstructions + '\n' + motifInstructions : links ? checkInstructions + '\n' + narrativeLinkInstructions +
     ' 独立重读两端原文。若正文和计划都只提意象或头尾结果，检查是否遗漏能解释它们如何衔接的已写行动；发现时按 omissions 返回。' : checkInstructions
   const report = await phase(stage+'-continuity',instructions,'verifier',{
-    question, castNames:names, plan, segments, sources:finalSources(cards).filter(source=>source.assertionType === 'fact'),
-    ...(links && {scenePassages:scenePassages(cards)}),
+    question, castNames:names, plan, segments, sources:motif ? motifSources(motif) : finalSources(cards).filter(source=>source.assertionType === 'fact'),
+    ...(motif ? {motif} : links && {scenePassages:scenePassages(cards)}),
   })
   const unverified = ['请按原问逐项核对读者正文，标出每个有据动作、理由和具体证据边界对应的句子。']
   if (!record(report) || !Array.isArray(report.coverage)) return {issues:unverified}
@@ -467,6 +534,9 @@ export async function checkStoryContinuity({question, cards, items, castNames = 
         !required[row.index] || seen.has(row.index)) return {issues:unverified}
     const requirement = required[row.index]
     seen.add(row.index)
+    if (row.status === 'background' && motif && 'action' in requirement && requirement.kind === 'before' &&
+        requirement.action === requirement.quote && smallText(row.why,180) &&
+        motif.windows.some(w=>!w.endpoint && w.source === requirement.source && w.text === requirement.quote)) continue
     if (row.status === 'not-requested' && 'detail' in requirement && row.part === requirement.part &&
         !asksForLimits.test(requirement.part) && !widerScope.test(requirement.part) && smallText(row.why,180)) continue
     if (row.status === 'missing') {
@@ -484,7 +554,9 @@ export async function checkStoryContinuity({question, cards, items, castNames = 
     if (!seen.has(requirement.index)) issues.push(requiredIssue(requirement,cards))
   }
   const omissions = distinctEvents(Array.isArray(report.omissions) ? report.omissions : [],question,cards)
-  if (!examplesOptional) for (const event of omissions) issues.push(requiredIssue(event,cards))
+  for (const event of omissions) {
+    if (!examplesOptional && (!motif || motifEvent(motif,event))) issues.push(requiredIssue(event,cards))
+  }
 
   let invalidSegment: number | undefined
   const identity = Array.isArray(report.identity) ? report.identity : []

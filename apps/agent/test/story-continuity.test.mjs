@@ -321,3 +321,58 @@ test('checks subject switches in an open reading without requiring every possibl
     }})
   assert.deepEqual(answer,{issues:[]})
 })
+
+test('an explicitly named opening/closing motif requires the two actions and immediate change, excluding unrelated plot and units', async () => {
+  const question = '沙漏开头停住，结尾重新流动，如何呼应？'
+  const opening = passage(1,'修理员等在屋外，大门紧闭。沙漏的沙停住了。椅子上还有一袋粉笔。')
+  const closing = passage(3,'管家系好围裙。师傅装回齿轮，门闩随之退开。沙漏的细沙重新流了下来。')
+  const middle = passage(2,'送货人带着四支粉笔赶来，讲起去年冬天的事。')
+  const cards = [opening,closing,middle]
+  const event = (source,quote,action,kind='action')=>({source,quote,action,kind,part:'如何呼应'})
+  const required = [event(0,'修理员等在屋外，大门紧闭。','大门紧闭','before'),
+    event(0,'沙漏的沙停住了。','停住了'),
+    event(1,'师傅装回齿轮，门闩随之退开。','装回齿轮','before'),
+    event(1,'师傅装回齿轮，门闩随之退开。','门闩随之退开','result'),
+    event(1,'沙漏的细沙重新流了下来。','重新流了下来')]
+  const bystanders=[event(0,'椅子上还有一袋粉笔。','一袋粉笔'),event(1,'管家系好围裙。','系好围裙'),event(2,middle.text,'带着四支粉笔')]
+  function inputs(p) {
+    assert.deepEqual(p.motif.windows.map(w=>w.text),['修理员等在屋外，大门紧闭。','沙漏的沙停住了。',
+      '师傅装回齿轮，门闩随之退开。','沙漏的细沙重新流了下来。'])
+    assert.ok(!JSON.stringify(p.sources).includes('粉笔'))
+    assert.ok(!JSON.stringify(p.sources).includes('围裙'))
+  }
+  const plan = await makeStoryContinuityPlan({question,cards,primaryIds:[opening.id],phase:(_s,_i,_r,p)=>{
+    inputs(p)
+    return {events:[...bystanders,...required],limits:[{part:'如何呼应',source:1,quote:closing.text,detail:'恢复的速度具体有多快'}]}
+  }})
+  assert.deepEqual(plan.events.map(e=>e.action),required.map(e=>e.action))
+  assert.deepEqual(plan.limits,[])
+  const items=[fact('起初大门紧闭，沙粒停在沙漏里。后来师傅装回齿轮，门闩随之退开，细沙又流动起来。',opening,closing)]
+  const rows=required.map((e,index)=>({index,status:'covered',segment:0,text:items[0].text,source:e.source,quote:e.quote}))
+  const check=coverage=>checkStoryContinuity({question,cards,items,plan,stage:'verify',phase:(_s,_i,_r,p)=>{
+    inputs(p);return {coverage,identity:[],omissions:bystanders}
+  }})
+  assert.deepEqual(await check(rows),{issues:[]})
+  for (const missing of [1,2,3,4]) {
+    const result=await check(rows.map((row,i)=>i===missing ? {index:i,status:'missing'} : row))
+    assert.match(result.issues[0],new RegExp(required[missing].action,'u'))
+  }
+  const empty=await makeStoryContinuityPlan({question,cards,primaryIds:[opening.id],phase:()=>({events:[]})})
+  assert.deepEqual(empty.events.map(e=>e.quote),['修理员等在屋外，大门紧闭。','沙漏的沙停住了。','师傅装回齿轮，门闩随之退开。','沙漏的细沙重新流了下来。'])
+})
+
+test('an ambiguous scope, an extra question, and general foreshadowing retain the broad review', async () => {
+  const a=passage(1,'红绳扣在门上。'),b=passage(7,'红绳被解开了。')
+  for(const [question,cards] of [
+    ['红绳开头系住，结尾解开，如何呼应？',[a,{...b,id:b.id.replace('first-watch','another-watch')}]],
+    ['红绳开头系住，结尾解开，如何呼应？具体隔了多久？',[a,b]],
+    ['重逢场景前有哪些伏笔？',[a,b]],
+    ['故事开头和结尾如何呼应？',[a,b]],
+  ]) {
+    let broad=false
+    await makeStoryContinuityPlan({question,cards,primaryIds:[a.id],phase:(_s,_i,_r,p)=>{
+      broad=!p.motif && !!p.scenePassages;return {}
+    }})
+    assert.ok(broad)
+  }
+})
