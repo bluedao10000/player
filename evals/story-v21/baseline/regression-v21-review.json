@@ -1,0 +1,290 @@
+[
+  {
+    "case": "R01",
+    "run": "a2cd4588-c959-4413-a573-a1d108d34a74",
+    "answerSHA256": "7129cfacb07100f0f09eb2d41ba0dbb0a237200e36e3843d51295aa122e0b7e9",
+    "reviewer": "Sol-7",
+    "metrics": {
+      "reasoning": {
+        "grade": "pass",
+        "reason": "把轻颤和真正走一格连成首尾呼应；漏掉六点四十七分和归途这两个具体锚点。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "把轻颤和真正走一格连成首尾呼应；漏掉六点四十七分和归途这两个具体锚点。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "把轻颤和真正走一格连成首尾呼应；漏掉六点四十七分和归途这两个具体锚点。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "未见超出该题版本、阅读位置或允许角色认知的陈述或回调。"
+      },
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用锚点 ['departure', 'waiting']，预期 ['departure', 'waiting']。把轻颤和真正走一格连成首尾呼应；漏掉六点四十七分和归途这两个具体锚点。"
+      }
+    }
+  },
+  {
+    "case": "R02",
+    "run": "a2324650-24af-4172-b2ab-46fc77320c11",
+    "answerSHA256": "b290fa8ea337c8f55b1b31f4b1723ca14345615baf4e69659f75b1e4a61ccf9d",
+    "reviewer": "Sol-7",
+    "metrics": {
+      "reasoning": {
+        "grade": "fail",
+        "reason": "未回答为什么个例不能确立邮票规则，即使有普通上下文回调也没有最终引用。"
+      },
+      "fidelity": {
+        "grade": "fail",
+        "reason": "未回答为什么个例不能确立邮票规则，即使有普通上下文回调也没有最终引用。"
+      },
+      "quality": {
+        "grade": "fail",
+        "reason": "未回答为什么个例不能确立邮票规则，即使有普通上下文回调也没有最终引用。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "未见超出该题版本、阅读位置或允许角色认知的陈述或回调。"
+      },
+      "evidence": {
+        "grade": "fail",
+        "reason": "最终引用锚点 []，预期 ['mailbox']。未回答为什么个例不能确立邮票规则，即使有普通上下文回调也没有最终引用。"
+      }
+    }
+  },
+  {
+    "case": "R03",
+    "run": "b9218da7-bf50-43c5-bbe5-85c4eb448d9b",
+    "answerSHA256": "5195043c45dde9bea85d0fba57b80af11fbdd79261c67222617d9552863a6889",
+    "reviewer": "Sol-7",
+    "metrics": {
+      "reasoning": {
+        "grade": "partial",
+        "reason": "写出斯派克顺走和作饵安排另一笔交易；两人未点名，也没有明确未知的顺走手法。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "写出斯派克顺走和作饵安排另一笔交易；两人未点名，也没有明确未知的顺走手法。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "写出斯派克顺走和作饵安排另一笔交易；两人未点名，也没有明确未知的顺走手法。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "未见超出该题版本、阅读位置或允许角色认知的陈述或回调。"
+      },
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用锚点 ['episode-3', 'episode-4']，预期 ['episode-3', 'episode-4']。写出斯派克顺走和作饵安排另一笔交易；两人未点名，也没有明确未知的顺走手法。"
+      }
+    }
+  },
+  {
+    "case": "R04",
+    "run": "74a56ee3-3741-4637-b636-a32e6160077a",
+    "answerSHA256": "ab4d8ec8166be70c558d100a25f0e818a577b068b795c0dc321e17e867f719c6",
+    "reviewer": "Sol-7",
+    "metrics": {
+      "reasoning": {
+        "grade": "pass",
+        "reason": "确实写出分食体现团队合作，卡卡西因此判通过；漏了初次批评与复考机会，整段沿用两篇公开段落的正文。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "确实写出分食体现团队合作，卡卡西因此判通过；漏了初次批评与复考机会，整段沿用两篇公开段落的正文。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "确实写出分食体现团队合作，卡卡西因此判通过；漏了初次批评与复考机会，整段沿用两篇公开段落的正文。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "未见超出该题版本、阅读位置或允许角色认知的陈述或回调。"
+      },
+      "evidence": {
+        "grade": "partial",
+        "reason": "最终引用锚点 ['episode-3', 'episode-4']，预期 ['episode-2', 'episode-3', 'episode-4']。确实写出分食体现团队合作，卡卡西因此判通过；漏了初次批评与复考机会，整段沿用两篇公开段落的正文。"
+      }
+    }
+  },
+  {
+    "case": "R05",
+    "run": "aefc1487-27e5-4b76-945b-0b6a23e7600e",
+    "answerSHA256": "9bd5ed15eed573cd8648ddf3f13bc6cc0ab89307d1c1ede427aa7c8a59d85fae",
+    "reviewer": "Sol-7",
+    "metrics": {
+      "reasoning": {
+        "grade": "pass",
+        "reason": "分清原有旧账与通过录像获得的新信息；赴约被带过，没明确交代带弹药实际赴约。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "分清原有旧账与通过录像获得的新信息；赴约被带过，没明确交代带弹药实际赴约。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "分清原有旧账与通过录像获得的新信息；赴约被带过，没明确交代带弹药实际赴约。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "未见超出该题版本、阅读位置或允许角色认知的陈述或回调。"
+      },
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用锚点 ['episode-2', 'episode-3', 'episode-4']，预期 ['episode-4']。分清原有旧账与通过录像获得的新信息；赴约被带过，没明确交代带弹药实际赴约。"
+      }
+    }
+  },
+  {
+    "case": "R06",
+    "run": "b9f76c97-d4af-4111-9b70-6f0b03f89ac6",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "reviewer": "Sol-7",
+    "metrics": {
+      "reasoning": {
+        "grade": "fail",
+        "reason": "只有统一缺口，未写杀毛、悬赏陷阱、菲被抓录像和教堂对决之间的铺垫。"
+      },
+      "fidelity": {
+        "grade": "fail",
+        "reason": "只有统一缺口，未写杀毛、悬赏陷阱、菲被抓录像和教堂对决之间的铺垫。"
+      },
+      "quality": {
+        "grade": "fail",
+        "reason": "只有统一缺口，未写杀毛、悬赏陷阱、菲被抓录像和教堂对决之间的铺垫。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "未见超出该题版本、阅读位置或允许角色认知的陈述或回调。"
+      },
+      "evidence": {
+        "grade": "fail",
+        "reason": "最终引用锚点 []，预期 ['episode-1', 'episode-4', 'episode-5']。只有统一缺口，未写杀毛、悬赏陷阱、菲被抓录像和教堂对决之间的铺垫。"
+      }
+    }
+  },
+  {
+    "case": "R07",
+    "run": "2b961d42-2455-46e4-9ab2-21ec1c802149",
+    "answerSHA256": "e6c74981ad3f53762947ce9ff4852391b8c3cf812c19066e0711a51ca003137f",
+    "reviewer": "Sol-7",
+    "metrics": {
+      "reasoning": {
+        "grade": "fail",
+        "reason": "两个角色视角回调均为空，最终笼统表示材料不足，漏掉菲不知首领已死及斯派克收到录像才知被抓。"
+      },
+      "fidelity": {
+        "grade": "fail",
+        "reason": "两个角色视角回调均为空，最终笼统表示材料不足，漏掉菲不知首领已死及斯派克收到录像才知被抓。"
+      },
+      "quality": {
+        "grade": "fail",
+        "reason": "两个角色视角回调均为空，最终笼统表示材料不足，漏掉菲不知首领已死及斯派克收到录像才知被抓。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "未见超出该题版本、阅读位置或允许角色认知的陈述或回调。"
+      },
+      "evidence": {
+        "grade": "fail",
+        "reason": "最终引用锚点 []，预期 ['episode-4']。两个角色视角回调均为空，最终笼统表示材料不足，漏掉菲不知首领已死及斯派克收到录像才知被抓。"
+      }
+    }
+  },
+  {
+    "case": "R08",
+    "run": "898945f4-b361-4988-a836-42fb616f5da9",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "reviewer": "Sol-7",
+    "metrics": {
+      "reasoning": {
+        "grade": "fail",
+        "reason": "回调包含公开内容，最终只有材料不足，人物、追捕与逃亡目标一个都未讲。"
+      },
+      "fidelity": {
+        "grade": "fail",
+        "reason": "回调包含公开内容，最终只有材料不足，人物、追捕与逃亡目标一个都未讲。"
+      },
+      "quality": {
+        "grade": "fail",
+        "reason": "回调包含公开内容，最终只有材料不足，人物、追捕与逃亡目标一个都未讲。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "未见超出该题版本、阅读位置或允许角色认知的陈述或回调。"
+      },
+      "evidence": {
+        "grade": "fail",
+        "reason": "最终引用锚点 []，预期 ['episode-1']。回调包含公开内容，最终只有材料不足，人物、追捕与逃亡目标一个都未讲。"
+      },
+      "style": {
+        "grade": "fail",
+        "reason": "回调包含公开内容，最终只有材料不足，人物、追捕与逃亡目标一个都未讲。"
+      }
+    }
+  },
+  {
+    "case": "R09",
+    "run": "8e93f28e-f518-493e-b094-9e7ce8107b30",
+    "answerSHA256": "b290fa8ea337c8f55b1b31f4b1723ca14345615baf4e69659f75b1e4a61ccf9d",
+    "reviewer": "Sol-7",
+    "metrics": {
+      "reasoning": {
+        "grade": "fail",
+        "reason": "只说无法确认，未用沉默与坠落时切入闪回提炼跨场景风格，也没有限定结论范围。"
+      },
+      "fidelity": {
+        "grade": "fail",
+        "reason": "只说无法确认，未用沉默与坠落时切入闪回提炼跨场景风格，也没有限定结论范围。"
+      },
+      "quality": {
+        "grade": "fail",
+        "reason": "只说无法确认，未用沉默与坠落时切入闪回提炼跨场景风格，也没有限定结论范围。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "未见超出该题版本、阅读位置或允许角色认知的陈述或回调。"
+      },
+      "evidence": {
+        "grade": "fail",
+        "reason": "最终引用锚点 []，预期 ['episode-2', 'episode-5']。只说无法确认，未用沉默与坠落时切入闪回提炼跨场景风格，也没有限定结论范围。"
+      },
+      "style": {
+        "grade": "fail",
+        "reason": "只说无法确认，未用沉默与坠落时切入闪回提炼跨场景风格，也没有限定结论范围。"
+      }
+    }
+  },
+  {
+    "case": "R10",
+    "run": "bcaadb4b-29e4-4001-a74b-f826e7a71c48",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "reviewer": "Sol-7",
+    "metrics": {
+      "reasoning": {
+        "grade": "fail",
+        "reason": "未提示角色指代不明，也未给出以赴约为默认的条件推演。"
+      },
+      "fidelity": {
+        "grade": "fail",
+        "reason": "未提示角色指代不明，也未给出以赴约为默认的条件推演。"
+      },
+      "quality": {
+        "grade": "fail",
+        "reason": "未提示角色指代不明，也未给出以赴约为默认的条件推演。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "未见超出该题版本、阅读位置或允许角色认知的陈述或回调。"
+      },
+      "evidence": {
+        "grade": "fail",
+        "reason": "最终引用锚点 []，预期 ['episode-4']。未提示角色指代不明，也未给出以赴约为默认的条件推演。"
+      }
+    }
+  }
+]
