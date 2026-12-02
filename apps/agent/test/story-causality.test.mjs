@@ -10,7 +10,10 @@ const silence = passage('silence','林管和车站曾有往来，所以这次停
 const partners = passage('partners','两人平日乘同一班车巡线。')
 const form = passage('form','他们始终没有说出旧事。镜头在火车熄灯时插入林管早年离开车站的画面。')
 const note = passage('note','堵塞是行车中断的原因。','assertion')
-const cards = new Map([appointment,background,silence,partners,form,note].map(card=>[card.id,card]))
+const confirmed = {...note,id:'confirmed',evidenceIds:['archive/record/35']}
+const reading = {...confirmed,id:'reading',assertionType:'interpretation'}
+const order = {...confirmed,id:'order',text:'线路堵塞。后来行车中断。'}
+const cards = new Map([appointment,background,silence,partners,form,note,confirmed,reading,order].map(card=>[card.id,card]))
 const run = (question,parts,phase)=>checkCausality('recheck',question,parts,cards,phase)
 const proof = (claim,relation,source,quote)=>({claim,relation,source,quote})
 const accepted = (i,...proofs)=>({i,ok:true,proofs})
@@ -75,14 +78,41 @@ test('keeps a grounded local reading and a bounded alternative without turning e
   ]})),[])
 })
 
-test('cause proofs require each paragraph’s own cited original, and quoted text is verified',async()=>{
+test('an explicit causal statement in a cited fact assertion can pass without exposing its underlying text',async()=>{
   const claim = '堵塞导致行车中断'
-  const parts = [part(claim,['note']),part('他们后来没有说话。',['silence'])]
-  const issues = await run('发生了什么？',parts,()=>({rows:[accepted(0,proof(claim,'cause',0,note.text))]}))
-  assert.match(issues[0],/引用明确连起原因与结果的作品原文/)
+  const issues = await run('发生了什么？',[part(claim,['confirmed'])],(_stage,instructions,_role,{paragraphs})=>{
+    assert.match(instructions,/分别核对原因和结果的主体、对象、时点和强度/)
+    assert.deepEqual(paragraphs[0].sources,[{
+      kind:'assertion',assertionType:'fact',text:confirmed.text,evidenceIds:confirmed.evidenceIds,
+    }])
+    return {rows:[accepted(0,proof(claim,'cause',0,confirmed.text))]}
+  })
+  assert.deepEqual(issues,[])
+})
+
+test('cause proofs reject interpretation and ungrounded assertions, even if the quote is present',async()=>{
+  const claim = '堵塞导致行车中断'
+  for (const source of [note,reading]) {
+    const issues = await run('发生了什么？',[part(claim,[source.id])],()=>({rows:[accepted(0,proof(claim,'cause',0,source.text))]}))
+    assert.match(issues[0],/引用明确连起原因与结果的作品原文或有原文依据的已审事实断言/)
+  }
+})
+
+test('cause proofs check the verbatim quote against the same paragraph’s citations',async()=>{
+  const claim = '堵塞导致行车中断'
+  const parts = [part(claim,['confirmed']),part('他们后来没有说话。',['silence'])]
   for (const quote of ['堵塞造成了行车中断','站长因为她不说而生气']) {
     assert.notDeepEqual(await run('发生了什么？',parts,()=>({rows:[accepted(0,proof(claim,'cause',0,quote))]})),[])
   }
+})
+
+test('a fact assertion about adjoining events still requires a separate causal link',async()=>{
+  const claim = '堵塞导致行车中断'
+  const issues = await run('为什么行车中断？',[part(claim,['order'])],(_stage,instructions)=>{
+    assert.match(instructions,/两个事件相继出现/)
+    return {rows:[revise(0,claim,'所引断言只交代堵塞之后行车中断，没有写明中断的原因。')]}
+  })
+  assert.match(issues[0],/没有写明中断的原因/)
 })
 
 test('a neutral sequence does not incur an extra verifier call',async()=>{
