@@ -88,6 +88,7 @@ test('Pi binds two independent portrait digests in order and keeps the evidence 
   const settings = {
     MEDIA_AI_MODE: 'direct', MEDIA_AI_API_KEY: 'test', MEDIA_AI_BASE_URL: 'https://images.test/v1',
     VISION_AI_API_KEY: 'test', VISION_AI_BASE_URL: 'https://vision.test/v1',
+    MAGPIE_BASE_URL: 'http://127.0.0.1:3425/v1', MAGPIE_IMAGE_MODEL: 'fixture/gateway-image',
   }
   for (const [key, value] of Object.entries(settings)) {
     const original = process.env[key]
@@ -103,6 +104,11 @@ test('Pi binds two independent portrait digests in order and keeps the evidence 
       sentReview = JSON.parse(init.body).input[0].content[0].text
       const verdict = { violations: [], reason: '两位人物的步态与原句相符。', focus: 50 }
       return Response.json({ output: [{ content: [{ text: JSON.stringify(verdict) }] }] })
+    }
+    if (process.env.MEDIA_AI_MODE === 'magpie') {
+      assert.equal(url, 'http://127.0.0.1:3425/v1/images/edits')
+      assert.equal(init.body.get('size'), '1536x1024')
+      return Response.json({ model: 'fixture/gateway-image', data: [{ b64_json: (await providerImage('1500x1000')).toString('base64') }] })
     }
     assert.equal(url, 'https://images.test/v1/images/edits')
     sentPrompt = init.body.get('prompt')
@@ -142,4 +148,28 @@ test('Pi binds two independent portrait digests in order and keeps the evidence 
       if (companion) assert.match(prompt, /左侧为旅人，右侧为邮差/)
     }
   }
+
+  process.env.MEDIA_AI_MODE = 'magpie'
+  const gatewayJob = { ...job, batch: 'cfg-2', art: { ...art, placement: 'scene' } }
+  const ref = await settled(gatewayJob)
+  assert.equal(ref.state, 'done')
+  const scoped = { ...gatewayJob, referenceSHA: ref.result.reference_sha }
+  const gateway = await settled({ ...scoped, step: 'generate' })
+  assert.equal(gateway.state, 'done', JSON.stringify(gateway))
+  const size = async name => {
+    const { width, height, format } = await sharp(await readFile(join(dir, name))).metadata()
+    return [width, height, format]
+  }
+  assert.deepEqual(await size(gateway.result.native_image), [1500, 1000, 'png'])
+  assert.deepEqual(await size(gateway.result.image), [1536, 1024, 'png'])
+  assert.deepEqual(await size(gateway.result.phone), [358, 225, 'jpeg'])
+  assert.deepEqual(await size(gateway.result.desktop), [550, 344, 'jpeg'])
+  const recrop = await settled({ ...scoped, step: 'recrop', focus: 10 })
+  assert.equal(recrop.state, 'done')
+  assert.match(recrop.result.phone, /-crop1\.jpg$/)
+  assert.deepEqual(await size(recrop.result.phone), [358, 225, 'jpeg'])
+  const recheck = await settled({ ...scoped, step: 'recheck', focus: 10 })
+  assert.equal(recheck.result.review_preview, recrop.result.review_preview)
+  assert.deepEqual(await size(recheck.result.review_preview), [550, 581, 'jpeg'])
+
 })
