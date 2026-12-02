@@ -498,7 +498,29 @@ export async function wholeAnswer({question, language, context, cards, primaryId
   })
   if (!direct?.every(item=>item.cardIds.every(id=>offered.has(id)))) return reviewedNarration
   const reviewed = await check('direct-check',direct,offered)
-  if (reviewed || !optionalParagraph) return reviewed ?? reviewedNarration
+  if (reviewed) return reviewed
+  if (!optionalParagraph) {
+    if (!compositionEnabled || !issues.length || issues.length > 4) return reviewedNarration
+    // Keep the other paragraphs and their sources immutable for a local fix.
+    // The changed paragraph must still pass the independent whole-answer gates.
+    const correction = await phase('correct-paragraph',finalEditorInstructions,'renderer',{
+      question,language,segments:paragraphs(direct),issues,sources:focus.map(index=>sources[index]),
+      task:'如果以上问题可以在单独一段内修好，返回 {"index":该段零起始下标,"segment":{"type":"该段原类型","text":"修正后的完整段落","sources":[实际来源下标]}}。保留其他段、已证的关键环节和具体范围。无需变更多段才能完成时才修，若只改一段仍答不了则返回 {}。不要在读者文字里提审稿。',
+    })
+    if (correction && typeof correction === 'object' && 'index' in correction && typeof correction.index === 'number' &&
+        Number.isInteger(correction.index) && direct[correction.index] && 'segment' in correction) {
+      const patched = paragraphs(direct)
+      const index = correction.index
+      const segment = correction.segment
+      if (segment && typeof segment === 'object' && 'type' in segment && segment.type === patched[index].type) {
+        const candidate = parseFinalDraft({segments:patched.map((original,i)=>i===index ? segment : original)},cards,intent)
+        if (candidate?.every(item=>item.cardIds.every(id=>offered.has(id)))) {
+          return await check('corrected-paragraph-check',candidate,offered) ?? reviewedNarration
+        }
+      }
+    }
+    return reviewedNarration
+  }
   // A reviewer can flag an incidental paragraph. Its removal creates a new
   // answer and can uncover a missing subquestion or an unresolved pronoun.
   return await check('direct-shorter-check',direct.filter(item=>item!==optionalParagraph),offered) ?? reviewedNarration
