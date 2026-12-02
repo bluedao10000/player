@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChatComposer, ChatProgress, type ComposerControls } from './chat-composer'
 import {
+  assertionLabel,
   explorationContentHref,
   explorationSessionId,
   explorationSessionUrl,
@@ -428,7 +429,7 @@ function ExplorationPanel({
                   const href = contentHref(card.href)
                   return (
                     <li key={card.id}>
-                      <small>{cardLabel[card.kind] ?? '相关内容'}</small>
+                      <small>{assertionLabel(card) ?? cardLabel[card.kind] ?? '相关内容'}</small>
                       <strong>{href ? <a href={href}>{card.title || '查看原文'}</a> : card.title}</strong>
                       {card.text && <p>{card.text}</p>}
                       {card.source && <small>{card.source}</small>}

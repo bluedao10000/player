@@ -100,6 +100,11 @@ func TestExplorationGoldenLifecycle(t *testing.T) {
 	unblockPause := func() { pauseReleased.Do(func() { close(releasePause) }) }
 	var released sync.Once
 	unblock := func() { released.Do(func() { close(release) }) }
+	gapCases := []struct{ question, code, want string }{
+		{"从阿澪的角度看，她亲眼看到什么？", "character_knowledge", "读到这里，还没有足够的出处确认这个角色当时知道什么。"},
+		{"What did Arei know at this point?", "character_knowledge", "The available material does not establish what this character knew at this point."},
+		{"这部作品的导演是谁？", "character_knowledge", "这个细节还没法确认。"},
+	}
 	counts := make(map[string]int)
 	var mu sync.Mutex
 	mock := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -136,6 +141,12 @@ func TestExplorationGoldenLifecycle(t *testing.T) {
 		case job.Question == "使用伪造的卡片编号":
 			json.NewEncoder(w).Encode(map[string]any{"answer": "伪造", "cardIds": []string{"made-up"}})
 			return
+		}
+		for _, tc := range gapCases {
+			if job.Question == tc.question {
+				json.NewEncoder(w).Encode(map[string]any{"answer": "伪造的无据结论", "cardIds": []string{}, "gapCode": tc.code})
+				return
+			}
 		}
 		for _, tc := range golden {
 			if tc.Question != job.Question {
@@ -290,9 +301,17 @@ func TestExplorationGoldenLifecycle(t *testing.T) {
 	if refusal.Answer != "这个细节还没法确认。" {
 		t.Fatalf("unsupported text must be replaced by the insufficiency response: %+v", refusal)
 	}
+	for _, tc := range gapCases {
+		gap := exploreInput{ID: eventID(), Question: tc.question, Chapter: insufficient.Chapter}
+		assertResponse(request("POST", path, gap, owner), 200)
+		result := awaitTurn(gap.ID, "completed")
+		if result.Answer != tc.want || string(result.Cards) != "[]" {
+			t.Fatalf("untrusted empty-evidence reply: %+v", result)
+		}
+	}
 	mu.Lock()
 	defer mu.Unlock()
-	if len(counts) != 5 || counts[first.job.Run] != 2 {
+	if len(counts) != 5+len(gapCases) || counts[first.job.Run] != 2 {
 		t.Fatalf("unexpected Pi dispatch counts: %+v", counts)
 	}
 }

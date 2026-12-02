@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { explorationContentHref, type ExplorationCard, type ExplorationTurn } from '@anime/shared/exploration'
+import { assertionLabel, explorationContentHref, type ExplorationCard, type ExplorationTurn } from '@anime/shared/exploration'
 import { Icon } from '../post/icons'
 import type { IconName } from '../post/icons'
 import './answer-research.css'
@@ -72,7 +72,7 @@ export function LocalCitations({ turn, linkTo }: { turn: ExplorationTurn; linkTo
   if (!local.length) return null
   return <details className="wc-citations"><summary><Icon name="book" size={15}/>对应剧情 · {local.length}<Icon name="right" size={12}/></summary>
     <ul className="wc-sources">{local.map(card => <li key={card.id}>
-      <a {...citationLink(card, linkTo)}>{localKinds[card.kind] || '相关内容'} · {card.title}</a>
+      <a {...citationLink(card, linkTo)}>{assertionLabel(card) ?? localKinds[card.kind] ?? '相关内容'} · {card.title}</a>
       {card.text && <span>{card.text}</span>}{card.source && <small>{card.source}</small>}
     </li>)}</ul>
   </details>

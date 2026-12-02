@@ -192,3 +192,35 @@ WHERE nullif(text,'') IS NOT NULL AND nullif(href,'') IS NOT NULL AND nullif(sou
   ELSE true
  END
 ORDER BY position,kind,id
+
+-- name: ThroughChapter
+WITH chapters AS (
+ SELECT slug,coalesce(episode,position) AS ordinal FROM published_chapters WHERE v=$1
+ UNION ALL
+ SELECT slug,first_episode FROM published_extensions WHERE v=$1
+)
+SELECT c.slug FROM chapters c JOIN chapters here ON here.slug=$2
+WHERE c.ordinal < here.ordinal OR c.slug=here.slug
+ORDER BY c.ordinal,c.slug
+
+-- name: Perspective
+WITH people AS (
+ SELECT slug,name,original_name FROM published_characters WHERE v=$1
+ UNION ALL SELECT slug,card->>'name',NULL FROM extension_people WHERE v=$1
+)
+SELECT DISTINCT slug FROM people WHERE strpos(lower($2),lower(name))>0 OR (strpos(name,'·')>0 AND strpos(lower($2),lower(split_part(name,'·',1)))>0)
+ OR strpos(lower($2),lower(slug))>0 OR (nullif(original_name,'') IS NOT NULL AND strpos(lower($2),lower(original_name))>0)
+ORDER BY slug
+
+-- name: EpisodeChapter
+SELECT slug FROM published_chapters WHERE v=$1 AND episode=$2
+UNION ALL
+SELECT slug FROM published_extensions WHERE v=$1 AND first_episode=$2 AND first_episode=last_episode
+
+-- name: PreviousChapter
+WITH published AS (
+ SELECT slug,coalesce(episode,position) level FROM published_chapters WHERE v=$1
+ UNION ALL SELECT slug,first_episode FROM published_extensions WHERE v=$1
+)
+SELECT prior.slug FROM published prior JOIN published ref ON ref.slug=$2
+WHERE prior.level=(SELECT max(p.level) FROM published p WHERE p.level<ref.level)

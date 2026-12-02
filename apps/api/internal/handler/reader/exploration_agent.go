@@ -13,6 +13,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"slices"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -53,10 +54,13 @@ func toolCredential(run, secret string) string {
 }
 
 func (s service) explorationTool(c *gin.Context) {
-	var in struct{ TurnID, Tool, Query string }
+	var in struct {
+		TurnID, Tool, Query, Perspective string
+		StoryAt                          *int
+	}
 	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 8192)
 	secret := os.Getenv("FOLIO_EXPLORATION_TOKEN")
-	if c.ShouldBindJSON(&in) != nil || !uuid4.MatchString(in.TurnID) || utf8.RuneCountInString(in.Query) > 1200 {
+	if c.ShouldBindJSON(&in) != nil || !uuid4.MatchString(in.TurnID) || utf8.RuneCountInString(in.Query) > 1200 || len(in.Perspective) > 150 {
 		c.Status(400)
 		return
 	}
@@ -71,12 +75,13 @@ func (s service) explorationTool(c *gin.Context) {
 	ctx := c.Request.Context()
 	var version int64
 	var work, chapter, scene, anchor string
-	err := s.db.QueryRow(ctx, q.Exploration["Scope"], in.TurnID).Scan(&work, &chapter, &scene, &version, &anchor)
+	scope := domain.StoryScope{Perspective: in.Perspective, StoryAt: in.StoryAt}
+	err := s.db.QueryRow(ctx, q.Exploration["Scope"], in.TurnID).Scan(&work, &chapter, &scene, &version, &anchor, &scope.Question, &scope.Snapshot)
 	if err != nil {
 		scopeError(c, err)
 		return
 	}
-	cards, err := domain.LookupAt(ctx, s.db, work, chapter, scene, in.Tool, in.Query, version, anchor)
+	cards, err := domain.LookupStoryAt(ctx, s.db, work, chapter, scene, in.Tool, in.Query, version, anchor, scope)
 	if errors.Is(err, domain.ErrUnknownTool) {
 		c.Status(400)
 		return
@@ -93,7 +98,17 @@ func (s service) explorationTool(c *gin.Context) {
 		unavailable(c)
 		return
 	}
-	tag, err := s.db.Exec(ctx, q.Exploration["Record"], in.TurnID, in.Tool, in.Query, raw)
+	perspective := in.Perspective
+	if perspective == "" {
+		var selected []string
+		for _, card := range cards {
+			if card.Perspective != "" && !slices.Contains(selected, card.Perspective) {
+				selected = append(selected, card.Perspective)
+			}
+		}
+		perspective = strings.Join(selected, ",")
+	}
+	tag, err := s.db.Exec(ctx, q.Exploration["RecordScoped"], in.TurnID, in.Tool, in.Query, raw, perspective, in.StoryAt)
 	if err != nil {
 		unavailable(c)
 		return
@@ -245,6 +260,7 @@ func (s service) runExploration(ctx context.Context, reader string, job exploreJ
 		return explorationReply{}, resp.StatusCode == 202 || resp.StatusCode == 502 || resp.StatusCode == 503 || resp.StatusCode == 504, fmt.Errorf("agent HTTP %d", resp.StatusCode)
 	}
 	var out struct {
+		GapCode  string
 		Answer   string
 		CardIDs  []string
 		Artifact *exploreArtifact
@@ -294,8 +310,15 @@ func (s service) runExploration(ctx context.Context, reader string, job exploreJ
 	if !out.Artifact.valid(cards) {
 		return explorationReply{}, false, errors.New("invalid exploration artifact or citation")
 	}
+	out.Answer, err = s.checkStoryCast(ctx, job.version, job.Question, out.Answer, out.Artifact, cards)
+	if err != nil {
+		return explorationReply{}, true, err
+	}
 	if len(cards) == 0 {
+		verifiedGap := domain.StoryGap(job.Question, out.GapCode)
 		switch {
+		case verifiedGap != "":
+			out.Answer = verifiedGap
 		case searchFailed && !searched:
 			out.Answer = "这个细节还没法确认，网页也暂时查不了。可以晚点再问。"
 		case searched && !hadWebResults:

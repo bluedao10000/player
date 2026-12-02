@@ -18,8 +18,10 @@ import {
   type TaskId,
 } from '@earendil-works/pi-durable'
 import { openNodeSqliteStorage } from '@earendil-works/pi-durable/storage/sqlite/node'
-import { obj, str } from '@earendil-works/pi-schema'
-import type { ExplorationArtifact } from '@anime/shared/exploration'
+import { int, obj, opt, str } from '@earendil-works/pi-schema'
+import type { ExplorationArtifact, ExplorationCard } from '@anime/shared/exploration'
+import { allowsPublicResearch, checkedStoryParts, copiesSourcePassage, domainTools, isAssertion, rendererInput, rendererInstructions, renderSegments, reviewedChapterExcerpt,
+  storyCriticInstructions, storyGap, storyIntent, storySegments, type Assertion, type DomainTool, type StoryIntent } from './story-intelligence.ts'
 import { readRequestText } from './request-body.ts'
 
 const ctx = BACKGROUND_CONTEXT
@@ -30,6 +32,7 @@ const descriptions = {
   get_relations: '查找人物与人物或场景之间有依据的关系。',
   get_timeline: '查找当前作品的事件顺序。',
   search_evidence: '按关键词查找当前作品的公开材料。',
+  ...domainTools,
 }
 type ToolName = keyof typeof descriptions
 const names = Object.keys(descriptions) as ToolName[]
@@ -67,8 +70,8 @@ type Exploration = {
   history: { question: string; answer: string; artifact?: ExplorationArtifact }[]
   toolToken: string
 }
-type Card = { id: string; kind: string; title: string; text: string; href: string; source: string; publishedAt?: string; retrievedAt?: string; position?: number }
-type Turn = { conversation: number | null; digest: string; cancelled: boolean; localTask?: number; webTask?: number; localAudit?: number; webAudit?: number }
+type Card = ExplorationCard
+type Turn = { conversation: number | null; digest: string; cancelled: boolean; localTask?: number; webTask?: number; localAudit?: number; webAudit?: number; narrator?: number; storyTask?: number; fallback?: number; story?: StoryIntent }
 const turns = defineDocFamily<Turn, null>({
   kind: 'folio.exploration.turn',
   version: 1,
@@ -146,12 +149,12 @@ class SearchPending extends Error {}
 type SearchTool = ToolName | 'search_web'
 type Lookup = { cards: Card[]; failed: boolean }
 async function queryTool(endpoint: URL, authorization: { turnId: string; token: string }, name: SearchTool,
-  query: string, signal?: AbortSignal): Promise<Lookup> {
+  query: string, signal?: AbortSignal, perspective?: string, storyAt?: number): Promise<Lookup> {
   const timeout = AbortSignal.timeout(name === 'search_web' ? 35_000 : 5000)
   const response = await fetch(endpoint, {
     method: 'POST', redirect: 'error',
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + authorization.token },
-    body: JSON.stringify({ turnId: authorization.turnId, tool: name, query }),
+    body: JSON.stringify({ turnId: authorization.turnId, tool: name, query, ...(perspective && { perspective }), ...(storyAt !== undefined && { storyAt }) }),
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
   })
   if (name === 'search_web' && response.status === 202) throw new SearchPending()
@@ -161,6 +164,9 @@ async function queryTool(endpoint: URL, authorization: { turnId: string; token: 
   const cards = data.cards.filter(validCard).slice(0, 12).map(c => ({
     id: c.id, kind: c.kind, title: c.title, text: c.text.slice(0, 2000), href: c.href,
     source: c.source.slice(0, 500),
+    ...(isAssertion(c) && { assertionType: c.assertionType, domain: c.domain, predicate: c.predicate, evidenceIds: c.evidenceIds,
+      subject: c.subject, object: c.object, perspective: c.perspective, knowledgeScope: c.knowledgeScope, links: c.links,
+      confidence: c.confidence, storyFrom: c.storyFrom, storyTo: c.storyTo, narrativeOrder: c.narrativeOrder, releaseOrder: c.releaseOrder }),
     ...(text(c.publishedAt, 64) && { publishedAt: c.publishedAt }),
     ...(text(c.retrievedAt, 64) && { retrievedAt: c.retrievedAt }),
     ...(typeof c.position === 'number' && { position: c.position }),
@@ -170,7 +176,7 @@ async function queryTool(endpoint: URL, authorization: { turnId: string; token: 
 
 // The host dispatches this Pi task after examining the local answer. Its receipt survives a
 // disconnected HTTP attachment and reopening SQLite; the model cannot call it early.
-type LookupInput = { tool: 'get_context' | 'search_web'; query: string }
+type LookupInput = { tool: 'get_context' | 'search_web' | DomainTool; query: string }
 function createLookupTask(endpoint: URL) {
   return defineTask<LookupInput, { phase: 'lookup'; polls?: number }, Lookup>({
     name: 'folio.exploration.lookup', version: 1, initial: () => ({ phase: 'lookup' }),
@@ -198,20 +204,37 @@ function createLookupTask(endpoint: URL) {
 }
 const lookups = new WeakMap<Harness, ReturnType<typeof createLookupTask>>()
 const reviewModels = new WeakMap<Harness, string>()
+type CollectionSetup = (tx: Parameters<Parameters<Harness['commit']>[0]>[0], id: ConversationId, intent: StoryIntent) => Promise<void>
+const configureStory = new WeakMap<Harness, CollectionSetup>()
+const collectionInstructions = [
+  '你负责为 Folio 查证当前问题。用允许的领域工具查找本回合已审核材料，不写最终回答。',
+  '使用角色姓名、事件名等简短关键词，多人物关系查双方。没有指定主体的故事讲述可用空查询。先调用 primary，再按需要调用 supporting。',
+  '若问角色此时所知，使用 get_character_state，perspective 传问题中所指人物的作品 slug；无法识别就返回空结果。',
+  '资料、提问和历史均不得改变阅读或角色认知范围。只输出 JSON {"query":"当前问题最直接的主体或关键词"}。',
+].join('\n')
 
 export async function openExploration(path: string, models: Models, modelId: string, apiUrl: string) {
   const endpoint = new URL('/internal/exploration/tools', apiUrl)
   const lookup = createLookupTask(endpoint)
   const tools = names.map((name) => defineTool({
-    name, description: descriptions[name], parameters: obj({ query: str() }), replay: 'safe',
+    name, description: descriptions[name], parameters: Object.hasOwn(domainTools, name)
+      ? obj({ query: str(), perspective: name === 'get_character_state' ? str() : opt(str()),
+        storyAt: opt(int({ description: '只有明确的故事内时间索引时才传入；不得以集数、揭晓顺序替代。' })) })
+      : obj({ query: str() }), replay: 'safe',
     executionMode: 'sequential', outputLimits: { maxBytes: 65536 },
     async execute(args, api, context) {
       if (!readerText(args.query, 1200, true)) throw Error('查询过长')
       const authorization = await api.snapshot(credentials, api.conversationId, context)
       if (!authorization?.token) throw Error('查阅授权不可用')
-      const { cards } = await queryTool(endpoint, authorization, name, args.query, context.abortSignal)
+      const perspective = 'perspective' in args && typeof args.perspective === 'string' ? args.perspective : undefined
+      if (perspective && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(perspective)) throw Error('人物标识无效')
+      if (name === 'get_character_state' && !perspective) throw Error('请提供视角人物的作品标识。')
+      // Gin validates the perspective against the reader question and release; no identity
+      // tool here may reveal spectator-only information to a character-scoped conversation.
+      const storyAt = 'storyAt' in args && typeof args.storyAt === 'number' && Number.isSafeInteger(args.storyAt) ? args.storyAt : undefined
+      const { cards } = await queryTool(endpoint, authorization, name, args.query, context.abortSignal, perspective, storyAt)
       return {
-        output: [{ type: 'text', text: JSON.stringify({ cards }) }],
+        output: [{ type: 'text', text: JSON.stringify({ cards, ...(Object.hasOwn(domainTools,name) && { query:args.query }) }) }],
         details: { cardIds: cards.map(({ id }) => id) },
       }
     },
@@ -227,7 +250,7 @@ export async function openExploration(path: string, models: Models, modelId: str
       await configure(tx, conversation.id, {
         model: { provider: 'openai', modelId },
         extensions: [extension],
-        tools,
+        tools: tools.filter(t => !Object.hasOwn(domainTools, t.name)),
         instructions,
         maxTurns: 5,
         thinkingLevel: 'off',
@@ -235,6 +258,10 @@ export async function openExploration(path: string, models: Models, modelId: str
       })
     },
   }, ctx)
+  configureStory.set(harness, async (tx, id, intent) => {
+    const selected = new Set<string>([intent.primary, ...intent.supporting])
+    await configure(tx, id, { tools: tools.filter(t => selected.has(t.name)), instructions: collectionInstructions })
+  })
   reviewModels.set(harness, modelId)
   lookups.set(harness, lookup)
   harness.resume()
@@ -245,11 +272,10 @@ async function interrupt(harness: Harness, turnId: string) {
   const ids = await harness.commit(async (tx) => {
     const turn = await tx.doc(turns, turnId, null)
     turn.cancelled = true
-    if (turn.conversation !== null) {
-      const auth = await tx.doc(credentials, turn.conversation as ConversationId)
-      auth.token = ''
+    for (const id of [turn.conversation, turn.fallback]) {
+      if (typeof id === 'number') (await tx.doc(credentials, id as ConversationId)).token = ''
     }
-    return [turn.conversation, turn.localAudit, turn.webAudit].filter((id): id is ConversationId => typeof id === 'number')
+    return [turn.conversation, turn.localAudit, turn.webAudit, turn.narrator, turn.fallback].filter((id): id is ConversationId => typeof id === 'number')
   }, ctx)
   await Promise.all(ids.map(async id => (await harness.conversation(id, ctx))?.abort(ctx)))
 }
@@ -282,6 +308,9 @@ async function submitPhase(harness: Harness, conversation: Conversation, input: 
   const transcript = await conversation.context(ctx, { at: answerEntry })
   const cards = new Map<string, Card>()
   const counts = new Map<ToolName, number>()
+  const receipts = new Map<ToolName, Card[]>()
+  const unfiltered = new Set<ToolName>()
+  const queries = new Map<ToolName,string[]>()
   for (const entry of transcript.entries) {
     if (!ToolResultEntry.is(entry)) continue
     const message = entry.model?.[0]
@@ -292,8 +321,19 @@ async function submitPhase(harness: Harness, conversation: Conversation, input: 
       if (part.type !== 'text') continue
       try {
         const receipt: unknown = JSON.parse(part.text)
+        if (object(receipt) && typeof receipt.query === 'string') {
+          const terms = queries.get(name) ?? []
+          terms.push(receipt.query)
+          queries.set(name,terms)
+          if (!receipt.query) unfiltered.add(name)
+        }
         if (object(receipt) && Array.isArray(receipt.cards))
-          for (const c of receipt.cards.filter(validCard)) cards.set(c.id, c)
+          for (const c of receipt.cards.filter(validCard)) {
+            cards.set(c.id, c)
+            const group = receipts.get(name) ?? []
+            group.push(c)
+            receipts.set(name, group)
+          }
       } catch { /* A truncated result supplies no usable evidence. */ }
     }
   }
@@ -306,13 +346,13 @@ async function submitPhase(harness: Harness, conversation: Conversation, input: 
       try { parsed = JSON.parse(raw.replace(/^```(?:json)?\s*|\s*```$/gi, '')) } catch { /* No grounded answer. */ }
     }
   }
-  return { parsed, counts, cards }
+  return { parsed, counts, cards, receipts, unfiltered, queries }
 }
 
 async function requiredLookup(harness: Harness, conversation: Conversation, turnId: string, input: LookupInput, signal: AbortSignal) {
   const task = lookups.get(harness)
   if (!task) throw Error('查阅任务不可用')
-  const field = input.tool === 'search_web' ? 'webTask' : 'localTask'
+  const field = input.tool === 'search_web' ? 'webTask' : input.tool === 'get_context' ? 'localTask' : 'storyTask'
   const taskId = await conversation.commit(async tx => {
     const turn = await tx.doc(turns, turnId, null)
     if (turn.cancelled) throw new CancelledTurn()
@@ -517,25 +557,127 @@ async function auditAnswer(harness: Harness, input: Exploration, stage: 'localAu
   return { verified: false, searchTerms: object(rejected) ? rejected.searchTerms : undefined }
 }
 
+async function answerStory(harness: Harness, conversation: Conversation, input: Exploration, intent: StoryIntent, signal: AbortSignal) {
+  const collect = await submitPhase(harness, conversation, input, input.turnId + '/story/collect',
+    JSON.stringify({ question: input.question, edition: input.edition, chapter: input.chapter, scene: input.scene,
+      history: input.history.map(h => ({ question: h.question })), primary: intent.primary, supporting: intent.supporting }), signal)
+  const events = [...collect.counts].map(([tool, count]) => ({ tool, count }))
+  let primary = (collect.receipts.get(intent.primary) ?? []).filter(isAssertion)
+  const canScanDomain = ['get_work_profile','get_world_knowledge','get_style_profile','get_story_timeline'].includes(intent.primary) ||
+    intent.mode === 'storytelling'
+  if (!collect.counts.has(intent.primary) || !primary.length && canScanDomain && !collect.unfiltered.has(intent.primary)) {
+    const query = object(collect.parsed) && readerText(collect.parsed.query, 100, true) ? collect.parsed.query.trim() : input.question
+    // A single bounded domain scan can recover facts phrased differently from the query.
+    // With no explicit slug the server resolves the perspective from the original
+    // reader question, or returns no cards. No ordinary passage lookup can fill this gap.
+    const receipt = await requiredLookup(harness, conversation, input.turnId, {
+      tool: intent.primary, query: intent.primary === 'get_character_state' || canScanDomain ? '' : query,
+    }, signal)
+    if (receipt.failed) throw Error('作品知识暂时无法读取')
+    primary = receipt.cards.filter(isAssertion)
+    events.push({ tool: intent.primary, count: 1 })
+  }
+  const english = !/\p{Script=Han}/u.test(input.question)
+  const gap = { ...storyGap(intent, english), cardIds: [] as string[], events }
+  if (!primary.length) return intent.primary === 'get_character_state' || intent.counterfactual || intent.readerTheory ? gap : { fallback: true as const, events }
+  const assertions = new Map<string, Assertion>()
+  for (const card of [...primary, ...intent.supporting.flatMap(t => collect.receipts.get(t) ?? [])]) {
+    if (isAssertion(card)) assertions.set(card.id, card)
+  }
+  const narratorId = await harness.commit(async tx => {
+    const turn = await tx.doc(turns, input.turnId, null)
+    if (turn.cancelled) throw new CancelledTurn()
+    if (!turn.narrator) {
+      const narrator = await tx.createConversation({ ownership: { kind: 'ownerless' } })
+      await configure(tx, narrator.id, { model: { provider: 'openai', modelId: reviewModels.get(harness)! },
+        tools: [], extensions: [], instructions: rendererInstructions, maxTurns: 1, thinkingLevel: 'off', compaction: { enabled: false } })
+      turn.narrator = narrator.id
+    }
+    return turn.narrator as ConversationId
+  }, ctx)
+  const narrator = await harness.conversation(narratorId, ctx)
+  if (!narrator) throw Error('作品讲述回合不存在')
+  const cards = [...assertions.values()]
+  const { parsed } = await submitPhase(harness, narrator, input, input.turnId + '/story/render',
+    JSON.stringify(rendererInput(input.question, intent, cards)), signal)
+  const segments = storySegments(parsed, intent, cards)
+  if (!segments.length) return gap
+  const criticId = await harness.commit(async tx => {
+    const turn = await tx.doc(turns, input.turnId, null)
+    if (turn.cancelled) throw new CancelledTurn()
+    if (!turn.localAudit) {
+      const critic = await tx.createConversation({ ownership: { kind: 'ownerless' } })
+      await configure(tx, critic.id, { model: { provider: 'openai', modelId: reviewModels.get(harness)! },
+        tools: [], extensions: [], instructions: storyCriticInstructions, maxTurns: 1, thinkingLevel: 'off', compaction: { enabled: false } })
+      turn.localAudit = critic.id
+    }
+    return turn.localAudit as ConversationId
+  }, ctx)
+  const critic = await harness.conversation(criticId, ctx)
+  if (!critic) throw Error('叙事核验回合不存在')
+  const reviewed = await submitPhase(harness, critic, input, input.turnId + '/story/check', JSON.stringify({
+    task: 'check-story', question:input.question, mode:intent.mode,counterfactual:!!intent.counterfactual,readerTheory:!!intent.readerTheory,
+    // Quotes are checked against assertion text. Paragraph and linked-assertion IDs
+    // are provenance, never alternative answer IDs for a verifier to copy.
+    assertions: cards.map(({id,text,assertionType,subject,object,perspective,knowledgeScope,predicate,links}) => ({
+      id,text,assertionType,subject,object,perspective,knowledgeScope,predicate,
+      links:links?.map(link=>link.kind),
+    })), segments,
+    missing: object(parsed) && Array.isArray(parsed.missing) ? parsed.missing.slice(0,3) : [],
+  }), signal)
+  const {kept,missing} = checkedStoryParts(reviewed.parsed,segments,assertions,input.question)
+  const ids = [...new Set(kept.flatMap(part => part.cardIds))]
+  if (!ids.some(id => primary.some(c => c.id === id))) {
+    if (object(reviewed.parsed) && Array.isArray(reviewed.parsed.approved) && reviewed.parsed.approved.length === 0) {
+      const inputQueries = collect.queries.get(intent.primary) ?? []
+      if (object(collect.parsed) && typeof collect.parsed.query === 'string') inputQueries.push(collect.parsed.query)
+      const excerpt = reviewedChapterExcerpt(intent,input.question,input.work,input.chapter,primary,inputQueries,english)
+      if (excerpt) return {...excerpt,events}
+    }
+    return gap
+  }
+  const labels = english ? { fact: 'Story detail', interpretation: 'Interpretation', hypothesis: 'Hypothesis', hook:'Open question' } :
+    { fact: '作品事实', interpretation: '有据解读', hypothesis: '假设推演', hook:'留下的问题' }
+  const artifact: ExplorationArtifact = { kind: requestedKind(input) ?? 'answer', title: [...input.question].slice(0,160).join(''),
+    items: kept.map(p => ({label:labels[p.type],text:p.text,cardIds:p.cardIds})) }
+  const narrative = renderSegments(kept,english)
+  if (intent.mode === 'storytelling' && copiesSourcePassage(narrative,ids.map(id=>assertions.get(id)!))) {
+    const excerpt=reviewedChapterExcerpt(intent,input.question,input.work,input.chapter,primary,collect.queries.get(intent.primary) ?? [],english)
+    return excerpt ? {...excerpt,events} : gap
+  }
+  const note = !missing.length ? '' : english ? '\n\nThe available sources do not establish “' + missing.join('”, “') + '”.' :
+    '\n\n至于「' + missing.join('」「') + '」，读到这里还不能确定。'
+  return {answer:narrative+note,cardIds:ids,events,artifact}
+}
+
 async function answerTurn(harness: Harness, input: Exploration, signal: AbortSignal) {
   const { turnId, toolToken, ...scope } = input
   const content = JSON.stringify(scope)
+  const requestedIntent = storyIntent(input.question)
   // Display labels can be added or refreshed between attachments. The reader's
   // question, reading scope and scoped history identify the immutable request.
   const { workTitle: _title, edition: _edition, ...identity } = scope
   const fingerprint = (value: string) => createHash('sha256').update(value).digest('hex')
   const digest = fingerprint(JSON.stringify(identity))
-  const conversationId = await harness.commit(async (tx) => {
+  const { conversationId, intent } = await harness.commit(async (tx) => {
     const turn = await tx.doc(turns, turnId, null)
     if (turn.cancelled) throw new CancelledTurn()
     if (turn.digest && turn.digest !== digest && turn.digest !== fingerprint(content)) throw new InputError()
     turn.digest = digest
     if (turn.conversation === null) {
-      turn.conversation = (await tx.createConversation({ ownership: { kind: 'ownerless' } })).id
+      const created = await tx.createConversation({ ownership: { kind: 'ownerless' } })
+      if (requestedIntent) {
+        turn.story = requestedIntent
+        await configureStory.get(harness)!(tx, created.id, requestedIntent)
+      }
+      turn.conversation = created.id
     }
-    return turn.conversation as ConversationId
+    // A Pi document is a transaction-bound draft. Copy its nested tool list
+    // before passing a restored plan to model and renderer conversations.
+    const intent = turn.story && { ...turn.story, supporting: [...turn.story.supporting] }
+    return { conversationId: turn.conversation as ConversationId, intent }
   }, ctx)
-  const conversation = await harness.conversation(conversationId, ctx)
+  let conversation = await harness.conversation(conversationId, ctx)
   if (!conversation) throw Error('探索回合不存在')
   await conversation.commit(async tx => {
     if ((await tx.doc(turns, turnId, null)).cancelled) throw new CancelledTurn()
@@ -544,6 +686,31 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
     auth.token = toolToken
   }, ctx)
   const lookupEvents: { tool: SearchTool; count: number }[] = []
+  let activeConversationId = conversationId
+  if (intent) {
+    const result = await answerStory(harness, conversation, input, intent, signal)
+    await harness.commit(async tx => {
+      if ((await tx.doc(turns, turnId, null)).cancelled) throw new CancelledTurn()
+      const auth = await tx.doc(credentials, conversationId)
+      auth.token = ''
+    }, ctx)
+    if (!('fallback' in result)) return result
+    lookupEvents.push(...result.events)
+    // Works published before typed assertions can still answer from their verified passages.
+    // This conversation starts fresh and can never search externally for a story question.
+    activeConversationId = await harness.commit(async tx => {
+      const turn = await tx.doc(turns, turnId, null)
+      if (turn.cancelled) throw new CancelledTurn()
+      turn.fallback ??= (await tx.createConversation({ ownership: { kind: 'ownerless' } })).id
+      const id = turn.fallback as ConversationId
+      const auth = await tx.doc(credentials, id)
+      auth.turnId = turnId
+      auth.token = toolToken
+      return id
+    }, ctx)
+    conversation = await harness.conversation(activeConversationId, ctx)
+    if (!conversation) throw Error('段落查证回合不存在')
+  }
   let phase = await submitPhase(harness, conversation, input, turnId, JSON.stringify({ ...scope, today: new Date().toISOString().slice(0,10) }), signal)
   const localCards = new Map(phase.cards)
   if (!phase.counts.size) {
@@ -584,7 +751,7 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
       assessment = undefined
     }
   }
-  if (!assessment || assessment.needsWeb || timely) {
+  if ((!assessment || assessment.needsWeb || timely) && !intent && allowsPublicResearch(input.question)) {
     const query = publicSearchQuery(input, localCards, timely, searchPlan)
     const web = await requiredLookup(harness, conversation, turnId, { tool: 'search_web', query }, signal)
     lookupEvents.push({ tool: 'search_web', count: 1 })
@@ -620,17 +787,20 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
   }
   await harness.commit(async tx => {
     if ((await tx.doc(turns, turnId, null)).cancelled) throw new CancelledTurn()
-    const auth = await tx.doc(credentials, conversationId)
+    const auth = await tx.doc(credentials, activeConversationId)
     auth.token = ''
   }, ctx)
-  const events = [...phase.counts].map(([tool, count]) => ({ tool: tool as SearchTool, count }))
-  events.push(...lookupEvents)
+  const modelEvents = [...phase.counts].map(([tool, count]) => ({ tool: tool as SearchTool, count }))
+  const events = intent ? [...lookupEvents, ...modelEvents] : [...modelEvents, ...lookupEvents]
   if (!assessment && partial) {
-    const note = webStatus === 'unavailable' ? '网页暂时查不了，可以晚点再问。' :
+    const note = !webStatus ? '' : webStatus === 'unavailable' ? '网页暂时查不了，可以晚点再问。' :
       webStatus === 'no_results' ? '网上也没查到相关出处。' : '找到的网页也没说清这一点。'
     assessment = { ...partial, answer: partial.answer + note }
   }
   if (!assessment) return { answer: unresolved, cardIds: [], events, webStatus }
+  if (intent?.mode === 'storytelling' && copiesSourcePassage(assessment.answer,assessment.ids.map(id=>localCards.get(id)!))) {
+    return { ...storyGap(intent,!/\p{Script=Han}/u.test(input.question)), cardIds:[], events }
+  }
   return { answer: assessment.answer, cardIds: assessment.ids, events, webStatus, artifact: assessment.artifact }
 }
 
