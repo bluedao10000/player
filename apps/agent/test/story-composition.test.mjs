@@ -261,3 +261,14 @@ test('an interrupted transaction supplies an in-scope opening and the same passa
   assert.equal(entry.outcome,'药师带着药瓶脱身了。')
   assert.equal(sceneEntry({beats:[{source:1}]},[selected,{...other,kind:'assertion'}]),undefined)
 })
+
+
+test('the missed turn may come from the next offered passage of the same edition and chapter',async()=>{
+  const {sceneEntry}=await import('../src/story-composition.ts')
+  const earlier=card('ship','两人坐船去城里。洪文和许玲带着偷来的药同行。',{position:1})
+  const later=card('stall','洪文想卖药。价钱还没谈妥，守卫先赶到了。洪文逃脱了。',{position:2})
+  const plan={beats:[{source:0}]}
+  assert.deepEqual(sceneEntry(plan,[earlier,later]).context,[{source:0,priorDetail:'洪文和许玲带着偷来的药同行。'}])
+  assert.equal(sceneEntry(plan,[earlier,{...later,id:'work/1/another/evidence/2'}]),undefined)
+  assert.equal(sceneEntry(plan,[earlier,{...later,position:3}]),undefined)
+})
