@@ -150,3 +150,15 @@ test('style coverage requires independent chapters of the same work and edition,
   assert.ok(!supportsStyleClaim(part, cards, {scope: 'work', dimension: 'language'}))
   assert.ok(!supportsStyleClaim({...part, cardIds: [local.id, repeated.id]}, cards, claim))
 })
+
+test('indexed source sentences support independent coverage and preserve inference limits', () => {
+  const fact = card(1, '那封信没有落款。')
+  const q = '没有落款是否等于不用落款？'
+  const plan = parseNarrativePlan({facets:[{part:'没有落款',beats:[{kind:'fact',sources:[source(fact,'没有落款')]}]}]},[fact],q)
+  const draft = [segment(fact,'因此，一次没有落款，不等于规章规定无需落款。','interpretation')]
+  const indexed = report([approve(0,[{source:0,sentence:0}])],[{beatId:'q1:1',indexes:[0]}])
+  assert.deepEqual(checkNarrativeFidelity(indexed,draft,byId([fact]),q,plan,analysis).kept,draft)
+  assert.equal(checkNarrativeFidelity(indexed,draft,byId([fact]),q,plan,analysis).omitted.length,0)
+  const outside = report([approve(0,[{source:0,sentence:1}])],[{beatId:'q1:1',indexes:[0]}])
+  assert.equal(checkNarrativeFidelity(outside,draft,byId([fact]),q,plan,analysis).kept.length,0)
+})
