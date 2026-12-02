@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {planStoryComposition, reviewStoryComposition, storyCompositionFeedback, storyCompositionStyleEvidence} from '../src/story-composition.ts'
+import {compositionDraftPlan, planStoryComposition, reviewStoryComposition, storyCompositionFeedback, storyCompositionStyleEvidence} from '../src/story-composition.ts'
 
 function card(anchor, text, extra = {}) {
   const id = `work/1/bridge/evidence/${anchor}`
@@ -42,7 +42,10 @@ test('plans a contrast in narration order using fact anchors and a separate ante
     assert.equal(payload.storyStyleEvidence.sources[0].index, 4)
     return plan
   }})
-  assert.deepEqual(result, plan)
+  assert.deepEqual(result.beats.map(({actor,source})=>[actor,source]),plan.beats.map(({actor,source})=>[actor,source]))
+  assert.deepEqual(result.conflict,{beats:[0,1]})
+  assert.equal(result.ending.mode,'open')
+  assert.equal(result.beats[2].identity.source,1)
 })
 
 test('validates the plan against literal facts and rejects an unanchored action subject', async () => {
@@ -69,7 +72,10 @@ test('a single supported action can be planned as a local scene', async () => {
     beats:[{source:0, quote:'林取下门口的油灯。', actor:'林', action:'取下油灯', transition:'start'}],
     ending:{mode:'local', focus:'停在取灯这一处动作。'}, style:{pace:'steady', register:'restrained'}}
   const input = {question:'把这一幕讲给新读者。', language:'zh', context:{}, cards:[lantern], primaryIds:[lantern.id]}
-  assert.deepEqual(await planStoryComposition({...input, phase:async () => local}), local)
+  const short = compositionDraftPlan(await planStoryComposition({...input, phase:async () => local}))
+  assert.deepEqual(short.beats,[{source:0,actor:'林',action:lantern.text,transition:'start'}])
+  assert.equal(short.ending.mode,'local')
+  assert.equal(short.conflict,undefined)
   const invented = {...local, ending:{mode:'open', focus:'为什么夜里会出现追兵？'}}
   assert.equal((await planStoryComposition({...input, phase:async () => invented})).ending.mode,'local')
   assert.equal(await planStoryComposition({...input, cards:[cards[4]], primaryIds:[cards[4].id], phase:async () => assert.fail('style is no plot source')}), undefined)
@@ -140,4 +146,106 @@ test('repairs an omitted pronoun binding with exact passage indexes before sendi
   assert.deepEqual(stages,['story-plan','story-plan-repair'])
   assert.equal(result.frame,'pursuit')
   assert.equal(result.beats[2].identity.quote,cards[1].text)
+})
+
+test('writer sees the independent actor and action in each thread, never an editorial guess that they meet', async () => {
+  const hunter = card('train','林青在山顶架起望远镜，寻找划艇。')
+  const shore = card('shore','船工划艇赶往南湾。岸上的人迎上前来。')
+  const scene = [hunter,shore]
+  const invention = '林青在南湾拦住了船工'
+  const proposed = {frame:'pursuit',openingFocus:invention,
+    beats:[{source:0,quote:hunter.text,actor:'林青',action:'寻找划艇',transition:'start'},
+      {source:1,quote:shore.text,actor:'船工',action:invention,transition:'contrast'}],
+    conflict:{beats:[0,1],description:invention,encounter:{source:1,quote:shore.text}},
+    ending:{mode:'open',focus:invention},style:{pace:'quick',register:'direct'}}
+  const result = await planStoryComposition({question:'把两边的行动讲给我听。',language:'zh',context:{},cards:scene,
+    primaryIds:[hunter.id],phase:stage=>{assert.equal(stage,'story-plan');return proposed}})
+  assert.ok(result)
+  const outline = compositionDraftPlan(result)
+  assert.deepEqual(outline.conflict,{beats:[0,1]})
+  assert.deepEqual(outline.beats[1],{source:1,actor:'船工',action:'船工划艇赶往南湾。',transition:'contrast'})
+  assert.equal(JSON.stringify(outline).includes(invention),false)
+  assert.equal(JSON.stringify(result).includes(invention),false)
+  assert.equal(outline.openingFocus,undefined)
+})
+
+test('references to both names in one place need actual interaction; a directly reported meeting can be used', async () => {
+  const left = card('left','姚欣打听去西站的路。')
+  const right = card('right','守卫独自走向西站。')
+  for (const [text,observed] of [['姚欣和守卫各自前往西站，两人尚未见面。',false],['姚欣在站门口遇见守卫，两人交谈了几句。',true]]) {
+    const shared = card('meeting',text)
+    const proposed = {frame:'confrontation',beats:[
+      {source:0,quote:left.text,actor:'姚欣',action:'打听去西站的路',transition:'start'},
+      {source:1,quote:right.text,actor:'守卫',action:'走向西站',transition:'contrast'}],
+      conflict:{beats:[0,1],encounter:{source:2,quote:text}},ending:{mode:'resolve'},style:{pace:'steady',register:'direct'}}
+    const stages = []
+    const result = await planStoryComposition({question:'讲讲两条线。',language:'zh',context:{},cards:[left,right,shared],
+      primaryIds:[left.id],phase:(stage,instructions,role,payload)=>{
+        stages.push(stage)
+        if (stage==='story-plan') return proposed
+        assert.equal(role,'verifier')
+        assert.deepEqual(payload.actors,['姚欣','守卫'])
+        assert.deepEqual(payload.source,{index:2,text})
+        return observed ? {observed:true,action:'遇见守卫'} : {observed:false}
+      }})
+    assert.deepEqual(stages,['story-plan','story-plan-encounter'])
+    assert.deepEqual(compositionDraftPlan(result).conflict.encounter,observed ? {source:2,quote:text} : undefined)
+  }
+})
+
+test('an unbound named group in a hook remains an arc error without a plan', async () => {
+  const alone = card('upper','侦察队朝东岭赶去，寻找失踪的旅客。')
+  const local = card('lower','旅客抵达东岭时，有人拦住旅客。')
+  const text = '赶往东岭的侦察队终于拦住了旅客，他们能问出消息吗？'
+  const result = await reviewStoryComposition({stage:'verify',question:'用一个问题收尾。',language:'zh',
+    items:[{type:'hook',text,cardIds:[alone.id,local.id]}],cards:[alone,local],phase:(_s,i,_r,p)=>{
+      assert.equal(p.storyPlan,undefined)
+      assert.match(i,/仅写同地、同时或追寻同一对象不支持这个合并/u)
+      return {checks:{...allPass,arc:false},issues:[{dimension:'arc',segment:0,excerpt:'侦察队终于拦住了旅客',
+        sources:[{source:1,quote:local.text}],revision:'拦人的一方未具名，保留两路行动。'}]}
+    }})
+  assert.equal(result.status,'revise')
+  assert.equal(result.issues[0].dimension,'arc')
+})
+
+test('a recovered local outline keeps its primary action and last grounded outcome within the selected passage', async () => {
+  const bridge = card('one','陶宁走到桥头。')
+  const guard = card('two','守桥人拦住陶宁。')
+  const last = card('three','陶宁出示通行证。守桥人最终升起横杆。')
+  const excluded = card('four','此后的下落属于另一章。',{position:4})
+  const pool = [bridge,guard,last,excluded]
+  const proposed = {frame:'broken',beats:[
+    {source:0,quote:bridge.text,actor:'陶宁',action:'走到桥头',transition:'start'},
+    {source:2,quote:'陶宁出示通行证。',actor:'陶宁',action:'出示通行证',transition:'continue'},
+    {source:1,quote:guard.text,actor:'守桥人',action:'拦住陶宁',transition:'backstory'},
+    {source:2,quote:'守桥人最终升起横杆。',actor:'守桥人',action:'升起横杆',transition:'turn'},
+  ]}
+  const result = await planStoryComposition({question:'复述桥头这段。',language:'zh',context:{},cards:pool,
+    primaryIds:[guard.id],phase:()=>proposed})
+  const draft = compositionDraftPlan(result)
+  assert.deepEqual(draft.beats.map(b=>b.source),[0,1,2])
+  assert.equal(draft.beats.at(-1).action,'升起横杆')
+  assert.deepEqual(draft.ending,{mode:'local',known:{source:2,passage:1,quote:'守桥人最终升起横杆。'}})
+  assert.ok(!JSON.stringify(draft).includes(excluded.text))
+})
+
+test('when a plan stops at an obstacle it still knows the same passage has already resolved it', async () => {
+  const cardAtStop = card('crossing','竹筏在窄口搁浅。船工用篙撑开竹筏，驶过窄口。')
+  const next = card('beyond','第二天发生另一件事。')
+  const proposed = {frame:'local',beats:[{source:0,quote:'竹筏在窄口搁浅。',actor:'竹筏',action:'在窄口搁浅',transition:'start'}],
+    ending:{mode:'local'},style:{pace:'steady',register:'direct'}}
+  const result = await planStoryComposition({question:'讲这一段开头。',language:'zh',context:{},cards:[cardAtStop,next],
+    primaryIds:[cardAtStop.id],phase:()=>proposed})
+  assert.deepEqual(compositionDraftPlan(result).ending.known,{source:0,passage:1,quote:'船工用篙撑开竹筏，驶过窄口。'})
+})
+
+test('the critic cannot use an outcome or proposed meeting from a source the delivered answer never cited', async () => {
+  const planned = await planStoryComposition({...planInput,phase:()=>plan})
+  const delivered = [{type:'fact',text:'The gatekeeper sounded the alarm.',cardIds:[cards[0].id]}]
+  const verdict = await reviewStoryComposition({...reviewInput,items:delivered,plan:planned,phase:(_s,_i,_r,p)=>{
+    assert.equal(p.storyPlan,undefined)
+    assert.deepEqual(p.sources.map(s=>s.index),[0])
+    return {checks:allPass,issues:[]}
+  }})
+  assert.equal(verdict.status,'pass')
 })
