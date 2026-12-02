@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { worldScene, type WorldOverview, type ChapterCard, type SceneCard, type SceneDetail } from '@anime/shared/knowledge'
+import { chapterLabel, worldScene, type WorldOverview, type ChapterCard, type SceneCard, type SceneDetail } from '@anime/shared/knowledge'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import type { ExplorationPosition, ExplorationQuestion, ExplorationTurn } from '@anime/shared/exploration'
 import { Layout, SectionHeader } from '../post/design'
 import { Icon } from '../post/icons'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerControls } from './chat-composer'
-import { getStoryGuide, scopeOf } from './work-chat-data'
+import { getStoryGuide, readableChapters, scopeOf } from './work-chat-data'
 import { AnswerContent, CitedWebPages, LocalCitations, ResearchPanel, searchProgress } from './answer-research'
 import { AnswerGallery } from './answer-gallery'
 import { nextStoryQuestions } from './answer-materials'
@@ -24,7 +24,7 @@ type Props = {
   contextLabel: string
   positionHref?: string
   linkTo: (href: string) => string | undefined
-  loginHref: string
+  loginHref: (target?: ExplorationPosition) => string
   signedIn: boolean
   loading: boolean
   controls: ComposerControls
@@ -48,7 +48,8 @@ export function WorkChat({
   const { work } = world
   const guide = getStoryGuide(world)
   const primary = guide.opening.question
-  const hasChapters = world.storylines.some(line => line.chapters.length > 0)
+  const chapters = new Map(readableChapters(world).map(item => [item.slug, item]))
+  const hasChapters = chapters.size > 0
   const workOnly = !hasChapters && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(work.work_id) &&
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(work.slug)
   const [offset, setOffset] = useState(0)
@@ -110,7 +111,8 @@ export function WorkChat({
   }, [work.slug, work.work_id, work.revision, chapter?.slug, sceneSlug])
   const scenePage = detail && detail.work.work_id === work.work_id && detail.work.revision === work.revision &&
     detail.scene.slug === sceneSlug && detail.chapter.slug === chapter?.slug ? detail : undefined
-  const followUps = nextStoryQuestions(world, turns)
+  const followsCurrentPosition = !chapter || (lastAnswer?.chapter === chapter.slug && lastAnswer.scene === (scene?.slug ?? ''))
+  const followUps = followsCurrentPosition ? nextStoryQuestions(world, turns) : []
   const { error, setDraft } = controls
   const locked = controls.mode !== 'ready' || controls.busy
   const setting = world.reader_intro?.setting || world.world_setting
@@ -152,7 +154,7 @@ export function WorkChat({
   }, [setting])
 
   useEffect(() => {
-    if (!signedIn) return
+    if (!signedIn || loading) return
     try {
       const saved = sessionStorage.getItem(draftKey)
       if (saved) {
@@ -160,7 +162,7 @@ export function WorkChat({
         sessionStorage.removeItem(draftKey)
       }
     } catch { /* Storage can be disabled. */ }
-  }, [signedIn, draftKey, setDraft])
+  }, [signedIn, loading, draftKey, setDraft])
 
   useLayoutEffect(() => {
     followEnd.current = true
@@ -210,7 +212,7 @@ export function WorkChat({
     if (!question || locked || question.length > questionLimit) return
     if (!signedIn) {
       try { sessionStorage.setItem(draftKey, question) } catch { /* Login still works. */ }
-      location.assign(loginHref)
+      location.assign(loginHref(target))
       return
     }
     if (!hasMessages) openingTop.current = form.current?.getBoundingClientRect().top
@@ -278,7 +280,7 @@ export function WorkChat({
         {!hasMessages && <div className="wc-welcome">
           {scene?.image && <ResponsiveArtwork className="wc-scene-thumb" reference={scene.image} widths={[240,480]}
             sizes="112px" width={112} height={70} alt={scene.image_caption || scene.title}/>}
-          {scene && <small>{[chapter?.label, scene.place].filter(Boolean).join(' · ')}</small>}
+          {scene && <small>{[chapter && chapterLabel(work, chapter), scene.place].filter(Boolean).join(' · ')}</small>}
           <h2>{scene?.title || chapter?.title || guide.opening.title}</h2>
           <p>{scene ? '想聊谁？也可以问一个没看懂的动作。' : workOnly ? '可以问角色，也可以问故事背景。找不到出处时会再上网查。' : chapter?.intro || guide.opening.text}</p>
         </div>}
@@ -307,7 +309,15 @@ export function WorkChat({
         {sheet === 'work' && info}{sheet === 'clues' && clues}{sheet === 'research' && sources}
         {sheet === 'setting' && <p id="world-setting">{setting}</p>}
         {sheet === 'topics' && topicGroups.map(group => <section key={group.position ? "current" : group.title}><SectionHeader>{group.title}</SectionHeader>
-          <div className="wc-questions">{group.questions.map(q => <button type="button" key={q} disabled={locked} onClick={() => { dialog.current?.close(); ask(q, group.position ?? guide.positions.get(q)) }}>{q}<Icon name="arrow" size={14}/></button>)}</div>
+          <div className="wc-questions">{group.questions.map(q => {
+            const target = group.position ?? guide.positions.get(q)
+            const destination = chapter && target && target.chapter !== chapter.slug
+              ? chapters.get(target.chapter) : undefined
+            const label = destination && !q.includes(destination.title) ? destination.title + ' · ' + q : q
+            return <button type="button" key={q} disabled={locked} onClick={() => { dialog.current?.close(); ask(q, target) }}>
+              {label}<Icon name="arrow" size={14}/>
+            </button>
+          })}</div>
         </section>)}
       </div>
     </dialog>
