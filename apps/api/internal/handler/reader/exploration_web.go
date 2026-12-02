@@ -22,9 +22,13 @@ func (s service) searchExplorationWeb(c *gin.Context, run, query string, lookup 
 		return
 	}
 	ctx := c.Request.Context()
-	var title, edition string
-	if err := s.db.QueryRow(ctx, q.Exploration["WebSearchScope"], run).Scan(&title, &edition); err != nil {
+	var title, edition, question string
+	if err := s.db.QueryRow(ctx, q.Exploration["WebSearchScope"], run).Scan(&title, &edition, &question); err != nil {
 		scopeError(c, err)
+		return
+	}
+	if !domain.PublicResearchQuestion(question) {
+		fail(c, 403, "此问题仅查阅阅读范围内的作品资料")
 		return
 	}
 	var call int64

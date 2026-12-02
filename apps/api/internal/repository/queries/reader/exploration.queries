@@ -91,11 +91,15 @@ WHERE reader_id=$1 AND work=$2 AND session_id=$3 AND chapter=$4 AND scene=$5 AND
 ORDER BY created_at DESC,run_id DESC LIMIT 6) h ORDER BY created_at,run_id
 
 -- name: Scope
-SELECT work,chapter,scene,version_id,reading_anchor FROM exploration_turns WHERE run_id=$1 AND status='running'
+SELECT work,chapter,scene,version_id,reading_anchor,question,coalesce(story_snapshot::text,'1:1:') FROM exploration_turns WHERE run_id=$1 AND status='running'
 
 -- name: Record
 INSERT INTO exploration_calls(run_id,tool,query,cards) SELECT run_id,$2,$3,$4::jsonb FROM exploration_turns
 WHERE run_id=$1 AND status='running'
+
+-- name: RecordScoped
+INSERT INTO exploration_calls(run_id,tool,query,cards,perspective,story_at)
+SELECT run_id,$2,$3,$4::jsonb,$5,$6 FROM exploration_turns WHERE run_id=$1 AND status='running'
 
 -- name: Evidence
 SELECT cards,tool,status FROM exploration_calls WHERE run_id=$1 ORDER BY id
@@ -127,7 +131,7 @@ WHERE exploration_calls.status='searching' AND exploration_calls.created_at<now(
 RETURNING id,created_at
 
 -- name: WebSearchScope
-SELECT w.name,w.edition FROM exploration_turns t JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
+SELECT w.name,w.edition,t.question FROM exploration_turns t JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
 WHERE t.run_id=$1 AND t.status='running'
 
 -- name: WebSearchSnapshot
@@ -139,3 +143,9 @@ WHERE c.run_id=$1 AND c.tool='search_web' AND c.query=$2 AND t.status='running'
 UPDATE exploration_calls c SET status=$3,cards=$4::jsonb FROM exploration_turns t
 JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
 WHERE c.id=$1 AND c.created_at=$2 AND c.status='searching' AND t.run_id=c.run_id AND t.status='running'
+
+-- name: AssertionCharacterNames
+SELECT DISTINCT name FROM (
+ SELECT name FROM published_characters WHERE v=$1
+ UNION ALL SELECT card->>'name' FROM extension_people WHERE v=$1
+) p WHERE nullif(name,'') IS NOT NULL

@@ -20,6 +20,7 @@ struct ExplorationContext: Hashable {
 
 private struct ExplorationCard: Decodable, Identifiable {
   let id, kind, title, text, href, source: String
+  let assertionType: String?
 
   func destination(in work: String, session: String) -> Page? {
     guard href.hasPrefix("/"), !href.hasPrefix("//"),
@@ -56,6 +57,8 @@ private struct ExplorationCard: Decodable, Identifiable {
     case "chapter": "章节"
     case "work": "作品版本"
     case "evidence": "证据"
+    case "assertion" where assertionType == "interpretation": "作品解读"
+    case "assertion" where assertionType == "fact": "剧情事实"
     default: "相关内容"
     }
   }

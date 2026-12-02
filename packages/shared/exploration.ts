@@ -4,6 +4,21 @@ export type ExplorationPosition = {
 }
 
 export type ExplorationCard = {
+  subject?: string
+  object?: string
+  knowledgeScope?: 'character' | 'reader_assessment'
+  perspective?: string
+  links?: {kind: 'cause' | 'effect' | 'trigger' | 'setup' | 'payoff'; targetId: string; evidenceId: string}[]
+
+  assertionType?: 'fact' | 'interpretation'
+  predicate?: string
+  domain?: string
+  evidenceIds?: string[]
+  confidence?: number
+  storyFrom?: number
+  storyTo?: number
+  narrativeOrder?: number
+  releaseOrder?: number
   image?: string
   publishedAt?: string
   retrievedAt?: string
@@ -84,4 +99,11 @@ export function explorationUpstream(path: string, requestUrl: string, origin: st
     if (session) url.searchParams.set('session', session)
   }
   return url
+}
+
+export function assertionLabel(card: ExplorationCard) {
+  if (card.kind !== 'assertion') return undefined
+  if (card.assertionType === 'interpretation') return '作品解读'
+  if (card.assertionType === 'fact') return '剧情事实'
+  return '相关内容'
 }

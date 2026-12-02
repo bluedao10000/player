@@ -55,7 +55,7 @@ func TestSearchSnapshotAndAnswerCard(t *testing.T) {
 		t.Fatal(err)
 	}
 	job := exploreJob{Work: work, sessionID: session}
-	if _, err = db.Exec(ctx, q.Exploration["Submit"], reader, work, session, eventID(), "整理世界观卡", chapter, "", version, ""); err != nil {
+	if _, err = db.Exec(ctx, q.Exploration["Submit"], reader, work, session, eventID(), "邮局原著作者是哪位？", chapter, "", version, ""); err != nil {
 		t.Fatal(err)
 	}
 	if err = db.QueryRow(ctx, q.Exploration["Claim"], reader, work, session).Scan(&job.Run, &job.Question, &job.Chapter, &job.Scene, &job.version, &job.anchor, &job.attempt, &job.WorkTitle, &job.Edition); err != nil {
@@ -139,5 +139,18 @@ func TestSearchSnapshotAndAnswerCard(t *testing.T) {
 	artifact.Items[0].CardIDs = []string{"other-turn"}
 	if artifact.valid([]domain.Card{card}) {
 		t.Fatal("cross-turn citation accepted")
+	}
+}
+
+func TestPublicResearchScope(t *testing.T) {
+	for _, question := range []string{"我想知道原声音乐由谁作曲？", "本月有新的公开报道吗？", "Who is the director?"} {
+		if !domain.PublicResearchQuestion(question) {
+			t.Errorf("public question denied: %s", question)
+		}
+	}
+	for _, question := range []string{"配乐响起时菲最终活下来了吗？", "配乐响起时，阿西莫夫为什么倒下？", "谁写配乐？她活下来了吗？", "编剧让谁拿走了那瓶药？", "制作一张角色关系卡", "这段故事里是谁演奏了那首歌？", "通过音乐猜测角色当时知道什么", "有公开报道透露结局吗？", "讲给我听", "谁才是凶手？有新闻吗？"} {
+		if domain.PublicResearchQuestion(question) {
+			t.Errorf("plot question allowed external search: %s", question)
+		}
 	}
 }

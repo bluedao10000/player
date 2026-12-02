@@ -10,7 +10,11 @@ import (
 var source string
 
 var (
-	statements = resources.Statements(source)
-	Scope      = statements["Scope"]
-	Knowledge  = statements["Knowledge"]
+	statements      = resources.Statements(source)
+	PreviousChapter = statements["PreviousChapter"]
+	EpisodeChapter  = statements["EpisodeChapter"]
+	ThroughChapter  = statements["ThroughChapter"]
+	Perspective     = statements["Perspective"]
+	Scope           = statements["Scope"]
+	Knowledge       = statements["Knowledge"]
 )

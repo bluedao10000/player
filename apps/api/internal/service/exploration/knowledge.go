@@ -14,7 +14,29 @@ import (
 
 var ErrUnknownTool = errors.New("unknown exploration tool")
 
+type CardLink struct {
+	Kind       string `json:"kind"`
+	TargetID   string `json:"targetId"`
+	EvidenceID string `json:"evidenceId"`
+}
+
 type Card struct {
+	KnowledgeScope string     `json:"knowledgeScope,omitempty"`
+	Links          []CardLink `json:"links,omitempty"`
+	Perspective    string     `json:"perspective,omitempty"`
+	Subject        string     `json:"subject,omitempty"`
+	Object         string     `json:"object,omitempty"`
+
+	Domain         string   `json:"domain,omitempty"`
+	Predicate      string   `json:"predicate,omitempty"`
+	AssertionType  string   `json:"assertionType,omitempty"`
+	EvidenceIDs    []string `json:"evidenceIds,omitempty"`
+	Confidence     *float64 `json:"confidence,omitempty"`
+	StoryFrom      *int     `json:"storyFrom,omitempty"`
+	StoryTo        *int     `json:"storyTo,omitempty"`
+	NarrativeOrder *int     `json:"narrativeOrder,omitempty"`
+	ReleaseOrder   *int     `json:"releaseOrder,omitempty"`
+
 	ID          string `json:"id"`
 	Kind        string `json:"kind"`
 	Title       string `json:"title"`
@@ -49,7 +71,7 @@ func ResolveVersion(ctx context.Context, db interface {
 // limits the visible facts within that chapter. A model query only ranks or
 // filters the cards that passed those scope checks.
 func Lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, query string) ([]Card, error) {
-	return lookup(ctx, db, work, chapter, scene, tool, query, 0, "")
+	return lookup(ctx, db, work, chapter, scene, tool, query, 0, "", StoryScope{})
 }
 
 // LookupVersion binds a tool call to the release recorded at turn submission.
@@ -62,14 +84,16 @@ func LookupAt(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool,
 	if version <= 0 {
 		return nil, pgx.ErrNoRows
 	}
-	return lookup(ctx, db, work, chapter, scene, tool, query, version, anchor)
+	return lookup(ctx, db, work, chapter, scene, tool, query, version, anchor, StoryScope{})
 }
 
-func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, query string, expectedVersion int64, anchor string) ([]Card, error) {
+func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, query string, expectedVersion int64, anchor string, scope StoryScope) ([]Card, error) {
 	switch tool {
 	case "resolve_entity", "get_context", "get_relations", "get_timeline", "search_evidence":
 	default:
-		return nil, ErrUnknownTool
+		if _, ok := storyTools[tool]; !ok {
+			return nil, ErrUnknownTool
+		}
 	}
 	tx, err := db.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly})
 	if err != nil {
@@ -83,6 +107,19 @@ func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, q
 	}
 	if expectedVersion != 0 && version != expectedVersion {
 		return nil, pgx.ErrNoRows
+	}
+	if scene == "" && asksForOpening(scope.Question) {
+		safeAnchor, err := openingAnchor(ctx, tx, work, version, chapter, anchor)
+		if err != nil || safeAnchor == "" {
+			return []Card{}, err
+		}
+		anchor = safeAnchor
+	}
+	if _, ok := storyTools[tool]; ok {
+		return storyLookup(ctx, tx, work, chapter, scene, tool, query, version, anchor, scope)
+	}
+	if scope.Perspective != "" || len(viewpointClauses(scope.Question)) > 0 {
+		return []Card{}, nil
 	}
 	rows, err := tx.Query(ctx, queries.Knowledge, work, version, chapter, scene, tool, anchor, asksEdition(query))
 	if err != nil {
