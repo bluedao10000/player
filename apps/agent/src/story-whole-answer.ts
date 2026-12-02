@@ -475,6 +475,10 @@ export async function wholeAnswer({question, language, context, cards, primaryId
   const offered = new Set(focus.map(index=>cards[index].id))
   const direct = await edit('direct-revise', {
     sources:focus.map(index=>sources[index]), primarySources:primarySources.filter(index=>focus.includes(index)),
+    ...(compositionEnabled && {
+      previous:paragraphs(rejectedAnswer.items.filter(item=>item.cardIds.every(id=>offered.has(id)))),
+      editing:'这是定点修订。previous 是未通过的正文。保留已有依据、已答到原问的完整分句，按 issues 只修相关部分并重新核对相邻分句。出处中叙述者交代的理由不能改写为当事人解释过的理由。不把时间相邻或同处一地写成动机、目击或碰面。各段可重选 sources。不把任何编辑指令写给读者。',
+    }),
     ...(continuity && {continuity:{
       events:continuity.events.filter(event=>focus.includes(event.source) && (event.actorSource === undefined || focus.includes(event.actorSource))),
       limits:continuity.limits.filter(limit=>focus.includes(limit.source)),
@@ -483,6 +487,7 @@ export async function wholeAnswer({question, language, context, cards, primaryId
     issues:[...new Set([...issues,...rejectedAnswer.issues])].slice(0,4),
     task:compositionEnabled && intent.counterfactual ? composeTask+' 先用 fact 写出原有打算和后来所知，再用单独的 hypothesis 段写不同选择与最近的条件性后果。每段附实际支持它的来源。' :
       tellsStory ? '只用所给事实，按上一条具体编辑意见从不同的一方或一个受阻动作开场。用自己的句子呈现冲突，不加入介绍材料或解释怎么写的段落。' :
+      compositionEnabled ? '按原问的几个部分分别作答。每段先找有依据的回答，再点出原问确实需要的具体边界。将动机、人物知道的消息、相继发生的行动和假设分别写清。若有一部分答不了，保留其他已证部分。逐段引用对应 index。' :
       '只根据眼前几条来源，用一至两段直接回答原问。先写清每项能证实的动作及其主语，用一句话界定超出材料的部分。只有一人说了某话或做了选择时就写那一人。删去不影响作答的枝节。只可引用这些来源原有的 index。',
   })
   if (!direct?.every(item=>item.cardIds.every(id=>offered.has(id)))) return reviewedNarration

@@ -689,10 +689,13 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
           const created = await tx.createConversation({ownership:{kind:'ownerless'}})
           const {models, selection:routes} = contentModels.get(harness)!
           const model = routes[selection]
-          const reasonedReview = role === 'verifier' && stage !== 'sources' && stage !== 'brief' &&
-            models.getModel(model.provider,model.modelId)?.reasoning
+          const verifiesAnswer = role === 'verifier' && stage !== 'sources' && stage !== 'brief'
+          // The final focused editor must reconcile paragraph-specific objections,
+          // evidence bounds and a prior draft, with the ordinary generation model.
+          const needsReasoning = verifiesAnswer || storyProtocol === 23 && stage === 'direct-revise'
+          const reasonedPhase = needsReasoning && models.getModel(model.provider,model.modelId)?.reasoning
           await configure(tx, created.id, {model, tools:[], extensions:[], instructions, maxTurns:1,
-            thinkingLevel:reasonedReview ? 'low' : 'off', compaction:{enabled:false}})
+            thinkingLevel:reasonedPhase ? 'low' : 'off', compaction:{enabled:false}})
           turn.wholePhases[stage] = created.id
         }
         return turn.wholePhases[stage] as ConversationId
