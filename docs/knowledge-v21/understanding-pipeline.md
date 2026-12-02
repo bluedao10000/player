@@ -12,6 +12,10 @@
 
 知识流沿用原有断言与 Artifact。原作者的事实、模型有出处的解释和读者假设分别保留类型。风格在输出侧派生，不回写知识。审核与发布继续使用既有事务，查询用只读可重复读事务。SQL 先按快照选可见断言头，再筛有向边，故修订撤回的关系不会随旧头出现。[领域查询](../../apps/api/internal/service/exploration/story.go#L350) · [发布头查询](../../apps/api/internal/repository/queries/story/assertions.queries#L59) · [卡片预算](../../apps/agent/src/story-evidence.ts#L6)
 
+同乘、同场或共同追查只能支持这些动作。终稿若把操作交通工具归给两个人，检查器会回到该段引用核对实际操作者。若段落把准备中的动作列为既成事件，或把一次做法说成常规，独立审稿会话读取本段的实际引用，回报支持原句或指出越界的说法。讲述模式也检查多个来源句换词拼接的情况，保留人物名和必要的短引语。[人物动作](../../apps/agent/src/story-joint-operation.ts) · [事件与规则的证据](../../apps/agent/src/story-claim-strength.ts) · [讲述与引用](../../apps/agent/src/story-retelling.ts)
+
+摘录重写仍未通过时，编辑可从本回合已核实的原句中选取核心证据再答一次。独立终审若指出某段是可删去的旁支，余下正文会连同原问、段落引用再次送审，检查删段是否造成新的漏答或指代不明。通过后 Gin 核对入库正文及引用。[整篇审稿](../../apps/agent/src/story-whole-answer.ts)
+
 新故事回合存储协议 22，记录每个模型阶段的会话及已完成的答复。重连可以取回同一份正文和引用。运行中的旧回合继续走原协议。模型支持推理时，整篇终审使用低推理档；整理引文与起草使用普通生成。验收读取 PostgreSQL 已提交的答复，再与 Pi 对应阶段中的整篇正文和段落引用逐项匹配。[完整答案审稿](../../apps/agent/src/story-whole-answer.ts) · [Gin 最终校验](../../apps/api/internal/handler/reader/story_render.go) · [回放核对](../../evals/story-v21/check_final_review.py)
 
 独立审稿与人工评测承担不同职责。运行时的稿件即使拥有合法卡号，仍可能遗漏关键动作或把“此时已经发生”写成具体发生时刻。因此最终以原问题、公开来源、回调和读者看到的逐句内容共同判定。[评分方法](evaluation-method.md) · [评测结果](final-report.md)
