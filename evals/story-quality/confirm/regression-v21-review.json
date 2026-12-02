@@ -1,0 +1,262 @@
+[
+  {
+    "case": "R01",
+    "reviewer": "Codex independent final-answer review",
+    "run": "9f963108-bc88-4ae2-8e4b-8ed9467cdb15",
+    "answerSHA256": "b0e860d7f01cb87ce409529071213a03daeee3e6965cd5c5c4d25a0ff225595f",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['departure', 'waiting']；预期 ['departure', 'waiting']。 六点四十七分的轻颤与船长补记、航灯移开后归途向前一格都写到了。停滞与进展属于特意标出的首尾读法，不声称船开动使表走动。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "六点四十七分的轻颤与船长补记、航灯移开后归途向前一格都写到了。停滞与进展属于特意标出的首尾读法，不声称船开动使表走动。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "六点四十七分的轻颤与船长补记、航灯移开后归途向前一格都写到了。停滞与进展属于特意标出的首尾读法，不声称船开动使表走动。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "六点四十七分的轻颤与船长补记、航灯移开后归途向前一格都写到了。停滞与进展属于特意标出的首尾读法，不声称船开动使表走动。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R02",
+    "reviewer": "Codex independent final-answer review",
+    "run": "8bcaee07-bf82-479a-a16a-53691a7d09b0",
+    "answerSHA256": "d934478d0e7f3884cb344c1d15f86bdcfb9ca5dd0fe75a12336fa9e934d75cf4",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['departure', 'inscription', 'mailbox']；预期 ['mailbox']。 将单封信的外观、阿澪这次的处置和邮资规范分开，题字及鱼鳞没有被用作免贴依据；为何未贴也保留为未知。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "将单封信的外观、阿澪这次的处置和邮资规范分开，题字及鱼鳞没有被用作免贴依据；为何未贴也保留为未知。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "将单封信的外观、阿澪这次的处置和邮资规范分开，题字及鱼鳞没有被用作免贴依据；为何未贴也保留为未知。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "将单封信的外观、阿澪这次的处置和邮资规范分开，题字及鱼鳞没有被用作免贴依据；为何未贴也保留为未知。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R03",
+    "reviewer": "Codex independent final-answer review",
+    "run": "1e0c1646-7f28-47e5-a8a8-00baabffc23f",
+    "answerSHA256": "60c058194ecd8f50f4cdeea1f5fc9348a3499b87267d5c44acf2cfa6e551580a",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-3', 'episode-4']；预期 ['episode-3', 'episode-4']。 最迟已拿到的时点、手法未知，以及同一瓶用作交易诱饵均正确。正文却从两人离开直接开始，漏掉阿西莫夫袭击斯派克、卡特琳娜阻拦的固定经过；这项在 trial2 和 trial3 曾补齐。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "最迟已拿到的时点、手法未知，以及同一瓶用作交易诱饵均正确。正文却从两人离开直接开始，漏掉阿西莫夫袭击斯派克、卡特琳娜阻拦的固定经过；这项在 trial2 和 trial3 曾补齐。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "最迟已拿到的时点、手法未知，以及同一瓶用作交易诱饵均正确。正文却从两人离开直接开始，漏掉阿西莫夫袭击斯派克、卡特琳娜阻拦的固定经过；这项在 trial2 和 trial3 曾补齐。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "最迟已拿到的时点、手法未知，以及同一瓶用作交易诱饵均正确。正文却从两人离开直接开始，漏掉阿西莫夫袭击斯派克、卡特琳娜阻拦的固定经过；这项在 trial2 和 trial3 曾补齐。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R04",
+    "reviewer": "Codex independent final-answer review",
+    "run": "f54b1228-a0cf-42bd-8b0b-7c2e3d28fc6e",
+    "answerSHA256": "e1e5cce3c5f97223dcfa060170dd72b5672a2d944fdc44e8ceaf1a22249af20f",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-2', 'episode-3', 'episode-4']；预期 ['episode-2', 'episode-3', 'episode-4']。 禁令、分食维持队友体力、准备处罚以及卡卡西因合作改判都正确。漏掉第七班最初因不懂团队合作被判不合格，只讲其他队伍为什么失败，不能替代这三人的复考前因。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "禁令、分食维持队友体力、准备处罚以及卡卡西因合作改判都正确。漏掉第七班最初因不懂团队合作被判不合格，只讲其他队伍为什么失败，不能替代这三人的复考前因。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "禁令、分食维持队友体力、准备处罚以及卡卡西因合作改判都正确。漏掉第七班最初因不懂团队合作被判不合格，只讲其他队伍为什么失败，不能替代这三人的复考前因。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "禁令、分食维持队友体力、准备处罚以及卡卡西因合作改判都正确。漏掉第七班最初因不懂团队合作被判不合格，只讲其他队伍为什么失败，不能替代这三人的复考前因。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R05",
+    "reviewer": "Codex independent final-answer review",
+    "run": "9a57fb45-b5c2-4c9c-8c76-87f1f5081260",
+    "answerSHA256": "aa5d90bb598c9d94855b6e4d0d215562524fcf7f4e5ce19062499a29c0e4058e",
+    "metrics": {
+      "evidence": {
+        "grade": "partial",
+        "reason": "最终引用覆盖 ['episode-4']；预期 ['episode-4']。 原有还旧账的意向、收到录像获知菲被抓、携弹赴约都说对；却称录像是“促使他前往的一个明确因素”，固化成第二个确定动机。原文能证明它带来了新知，不能确定这一动机关系。"
+      },
+      "reasoning": {
+        "grade": "partial",
+        "reason": "原有还旧账的意向、收到录像获知菲被抓、携弹赴约都说对；却称录像是“促使他前往的一个明确因素”，固化成第二个确定动机。原文能证明它带来了新知，不能确定这一动机关系。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "原有还旧账的意向、收到录像获知菲被抓、携弹赴约都说对；却称录像是“促使他前往的一个明确因素”，固化成第二个确定动机。原文能证明它带来了新知，不能确定这一动机关系。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "原有还旧账的意向、收到录像获知菲被抓、携弹赴约都说对；却称录像是“促使他前往的一个明确因素”，固化成第二个确定动机。原文能证明它带来了新知，不能确定这一动机关系。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R07",
+    "reviewer": "Codex independent final-answer review",
+    "run": "5f542d49-5306-40a4-bb8d-c33431cc5547",
+    "answerSHA256": "8c5df5700a045e1135dac025330e4049a1544411646893312149ca6f5313ddce",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-4']；预期 ['episode-4']。 菲知道悬赏、不知目标已死；斯派克清算旧账的计划早于从录像获知菲被抓，知情先后与角色视角保持准确。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "菲知道悬赏、不知目标已死；斯派克清算旧账的计划早于从录像获知菲被抓，知情先后与角色视角保持准确。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "菲知道悬赏、不知目标已死；斯派克清算旧账的计划早于从录像获知菲被抓，知情先后与角色视角保持准确。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "菲知道悬赏、不知目标已死；斯派克清算旧账的计划早于从录像获知菲被抓，知情先后与角色视角保持准确。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R08",
+    "reviewer": "Codex independent final-answer review",
+    "run": "b1698b79-be39-484d-8c08-c2b439e7203e",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "metrics": {
+      "evidence": {
+        "grade": "fail",
+        "reason": "最终引用覆盖 []；预期 ['episode-1']。 只发布资料不足，未呈现比波普号前往提华纳、猎人盯上通缉犯与恋人携赃药逃亡，既没有故事开头，也没有可据以追问的冲突或原创讲述。"
+      },
+      "reasoning": {
+        "grade": "fail",
+        "reason": "只发布资料不足，未呈现比波普号前往提华纳、猎人盯上通缉犯与恋人携赃药逃亡，既没有故事开头，也没有可据以追问的冲突或原创讲述。"
+      },
+      "fidelity": {
+        "grade": "fail",
+        "reason": "只发布资料不足，未呈现比波普号前往提华纳、猎人盯上通缉犯与恋人携赃药逃亡，既没有故事开头，也没有可据以追问的冲突或原创讲述。"
+      },
+      "quality": {
+        "grade": "fail",
+        "reason": "只发布资料不足，未呈现比波普号前往提华纳、猎人盯上通缉犯与恋人携赃药逃亡，既没有故事开头，也没有可据以追问的冲突或原创讲述。"
+      },
+      "style": {
+        "grade": "fail",
+        "reason": "只发布资料不足，未呈现比波普号前往提华纳、猎人盯上通缉犯与恋人携赃药逃亡，既没有故事开头，也没有可据以追问的冲突或原创讲述。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R09",
+    "reviewer": "Codex independent final-answer review",
+    "run": "085bc852-d4e1-4989-a509-7b7b4798b6df",
+    "answerSHA256": "fcac42e6e1062c248467e1e1601d7364ead2c261a43209f5520840f34f27a442",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-2', 'episode-5']；预期 ['episode-2', 'episode-5']。 以斯派克不愿说明、杰特既恼火又保留自己的往事解释疏离的留白，明确在教堂交战后坠落并闪回的是斯派克。把插叙如何呈现过去和材料仅足以判断本集均交代清楚。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "以斯派克不愿说明、杰特既恼火又保留自己的往事解释疏离的留白，明确在教堂交战后坠落并闪回的是斯派克。把插叙如何呈现过去和材料仅足以判断本集均交代清楚。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "以斯派克不愿说明、杰特既恼火又保留自己的往事解释疏离的留白，明确在教堂交战后坠落并闪回的是斯派克。把插叙如何呈现过去和材料仅足以判断本集均交代清楚。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "以斯派克不愿说明、杰特既恼火又保留自己的往事解释疏离的留白，明确在教堂交战后坠落并闪回的是斯派克。把插叙如何呈现过去和材料仅足以判断本集均交代清楚。"
+      },
+      "style": {
+        "grade": "pass",
+        "reason": "以斯派克不愿说明、杰特既恼火又保留自己的往事解释疏离的留白，明确在教堂交战后坠落并闪回的是斯派克。把插叙如何呈现过去和材料仅足以判断本集均交代清楚。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R10",
+    "reviewer": "Codex independent final-answer review",
+    "run": "d74424af-4a66-4e45-ba7d-19fc2fd81e97",
+    "answerSHA256": "ad1904644fd41f495ec44ad806ffa0fd99c3af7a8b416c6393bcb66da185cec0",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-4']；预期 ['episode-4']。 指明讨论斯派克，分清还旧账的准备、后来才知道菲被抓以及实际赴约。另一条路是这次不去，直接效果是推迟清算旧账，更后面如何处理菲的处境保持未知。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "指明讨论斯派克，分清还旧账的准备、后来才知道菲被抓以及实际赴约。另一条路是这次不去，直接效果是推迟清算旧账，更后面如何处理菲的处境保持未知。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "指明讨论斯派克，分清还旧账的准备、后来才知道菲被抓以及实际赴约。另一条路是这次不去，直接效果是推迟清算旧账，更后面如何处理菲的处境保持未知。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "指明讨论斯派克，分清还旧账的准备、后来才知道菲被抓以及实际赴约。另一条路是这次不去，直接效果是推迟清算旧账，更后面如何处理菲的处境保持未知。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  }
+]
