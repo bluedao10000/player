@@ -1,0 +1,44 @@
+[
+  {
+    "work": "cowboy-bebop-tv",
+    "chapter": "asteroid-blues",
+    "before": "episode-3",
+    "after": "episode-4",
+    "target": {
+      "key": "probe-vial-bait-exchange", "domain": "event", "subject": "spike", "predicate": "action",
+      "text": "斯派克把药瓶当作诱饵，安排了另一笔交易。", "assertionType": "fact"
+    },
+    "edge": {
+      "key": "probe-vial-obtained", "domain": "event", "subject": "spike", "predicate": "precondition", "kind": "effect",
+      "text": "阿西莫夫和卡特琳娜离开时，斯派克已经顺走了一瓶药。后来他拿这瓶药作饵，安排了另一笔交易。", "assertionType": "fact"
+    }
+  },
+  {
+    "work": "naruto-tv-2002",
+    "chapter": "kakashis-decision",
+    "before": "episode-3",
+    "after": "episode-4",
+    "target": {
+      "key": "probe-team-admitted", "domain": "event", "subject": "kakashi", "predicate": "outcome",
+      "text": "卡卡西看到三人的团队合作后，决定让第七班通过考核。", "assertionType": "fact"
+    },
+    "edge": {
+      "key": "probe-share-food-as-team", "domain": "event", "subject": "team-seven", "predicate": "cause", "kind": "effect",
+      "text": "佐助和小樱把便当分给鸣人，并向卡卡西说明鸣人是队友。卡卡西从中看到三人的合作，决定让他们通过。", "assertionType": "fact"
+    }
+  },
+  {
+    "work": "tidepost",
+    "chapter": "last-ferry",
+    "before": "waiting",
+    "after": "departure",
+    "target": {
+      "key": "probe-watch-advances", "domain": "event", "subject": "pocket-watch", "predicate": "action",
+      "text": "回去的路上，怀表向前走了一格。", "assertionType": "fact"
+    },
+    "edge": {
+      "key": "probe-watch-framing", "domain": "narrative", "subject": "pocket-watch", "predicate": "setup", "kind": "payoff",
+      "text": "开场的分针在六点四十七分颤了一下，结尾的怀表向前走了一格。这两处怀表的描写构成了首尾呼应。", "assertionType": "interpretation"
+    }
+  }
+]
