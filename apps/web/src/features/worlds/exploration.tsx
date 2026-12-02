@@ -110,11 +110,15 @@ function ExplorationPanel({
   const dock = useRef<HTMLDivElement>(null)
   const turns = session?.turns ?? noTurns
   const running = turns.find((turn) => turn.status === 'running')
-  const savedChapter = chapters?.find(item => item.slug === session?.chapter)
-  const savedScene = scenes?.find(item => item.slug === session?.scene && item.chapter_slug === session?.chapter)
-  const usePagePosition = (!overview || !session) && Boolean(chapter || scene)
-  const currentChapter = usePagePosition ? chapter ?? savedChapter : savedChapter
-  const currentScene = usePagePosition ? scene : savedScene
+  // A route gives the initial position. Once loaded, the server owns the
+  // session position, including any changes made by an explicit topic.
+  const currentPosition: ExplorationPosition = session
+    ? { chapter: session.chapter, scene: session.scene }
+    : { chapter: chapterSlug, scene: sceneSlug }
+  const currentChapter = chapter?.slug === currentPosition.chapter ? chapter
+    : chapters?.find(item => item.slug === currentPosition.chapter)
+  const currentScene = scene?.slug === currentPosition.scene && scene.chapter_slug === currentPosition.chapter ? scene
+    : scenes?.find(item => item.slug === currentPosition.scene && item.chapter_slug === currentPosition.chapter)
   const pageHref = scene?.href ?? chapter?.href ?? person?.href ?? work.href
   const context = [work.edition_label, currentChapter?.title, currentScene?.title, person?.name].filter(Boolean).join(' · ')
 
@@ -235,10 +239,7 @@ function ExplorationPanel({
 
   function submit(text: string, target?: ExplorationPosition) {
     if (!session || running || attempt || mutation.current || !text.trim()) return
-    const position: ExplorationPosition = {
-      chapter: target?.chapter ?? currentChapter?.slug ?? session.chapter,
-      scene: target?.scene ?? (currentChapter ? currentScene?.slug ?? '' : session.scene),
-    }
+    const position = target ?? currentPosition
     const question = { ...position, id: crypto.randomUUID(), question: person ? `关于${person.name}：${text.trim()}` : text.trim() }
     setAttempt(question)
     heading.current?.scrollIntoView({ block: 'start' })
@@ -296,8 +297,7 @@ function ExplorationPanel({
     setListError('')
     const pending = createAttempt.current ?? {
       id: crypto.randomUUID(),
-      chapter: currentChapter?.slug ?? session?.chapter ?? '',
-      scene: currentScene?.slug ?? (currentChapter ? '' : session?.scene ?? ''),
+      ...currentPosition,
     }
     createAttempt.current = pending
     try {
@@ -381,7 +381,7 @@ function ExplorationPanel({
       {listError && <div role="status">{listError} <button type="button" onClick={() => setLoad(n => n + 1)}>重试</button></div>}
     </nav>
     return <WorkChat key={guestChat} world={overview} turns={turns} navigation={navigation} sessionId={activeId}
-      chapter={currentChapter} lockChapter={Boolean(chapter && chapter.slug === currentChapter?.slug)} scene={currentScene}
+      chapter={currentChapter} lockChapter={Boolean(currentChapter)} scene={currentScene}
       contextLabel={[currentChapter?.title, currentScene?.title].filter(Boolean).join(' · ')}
       positionHref={restoredHref ? contentHref(restoredHref) : undefined}
       linkTo={contentHref} loginHref={login}
