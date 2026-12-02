@@ -51,9 +51,6 @@ export function WorkChat({
   const hasChapters = world.storylines.some(line => line.chapters.length > 0)
   const workOnly = !hasChapters && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(work.work_id) &&
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(work.slug)
-  const topics = guide.groups.map(group => ({
-    ...group, questions: group.questions.filter(q => q !== primary),
-  })).filter(group => group.questions.length)
   const [offset, setOffset] = useState(0)
   const shortcuts = Array.from(new Set([
     ...(primary ? [primary] : []),
@@ -63,7 +60,15 @@ export function WorkChat({
   const scopedQuestions = scene ? [
     '这场戏讲了什么？', '这场戏里有谁？', '他们怎么会到这里来？',
   ] : lockChapter ? ['开头讲的是哪件事？', '这段主要讲谁？', '这几件事，哪件先发生？'] : undefined
-  const topicGroups = scopedQuestions ? [{ title: scene?.title ?? chapter?.title ?? '当前章节', questions: scopedQuestions }] : topics
+  const scopedPosition = scene ? { chapter: scene.chapter_slug, scene: scene.slug }
+    : lockChapter && chapter ? { chapter: chapter.slug, scene: '' } : undefined
+  const topics = guide.groups.map(group => ({
+    ...group, position: undefined, questions: scopedPosition ? group.questions : group.questions.filter(q => q !== primary),
+  })).filter(group => group.questions.length)
+  const topicGroups = scopedQuestions ? [
+    { title: scene?.title ?? chapter?.title ?? '当前章节', questions: scopedQuestions, position: scopedPosition },
+    ...topics,
+  ] : topics
   const suggestions = scopedQuestions ?? Array.from({ length: Math.min(3, shortcuts.length) }, (_, i) => shortcuts[(offset + i) % shortcuts.length])
   const optimistic = pending && !turns.some(turn => turn.id === pending.id) ? pending : undefined
   const hasMessages = Boolean(turns.length || optimistic)
@@ -200,7 +205,7 @@ export function WorkChat({
     return () => viewport.removeEventListener('resize', resize)
   }, [])
 
-  function ask(input: string) {
+  function ask(input: string, target?: ExplorationPosition) {
     const question = input.trim()
     if (!question || locked || question.length > questionLimit) return
     if (!signedIn) {
@@ -209,8 +214,6 @@ export function WorkChat({
       return
     }
     if (!hasMessages) openingTop.current = form.current?.getBoundingClientRect().top
-    const target = scene ? { chapter: scene.chapter_slug, scene: scene.slug }
-      : lockChapter && chapter ? { chapter: chapter.slug, scene: '' } : guide.positions.get(question)
     send(question, target)
   }
   function toStory() {
@@ -285,7 +288,7 @@ export function WorkChat({
           <small>{signedIn ? '也可以按时间线聊。' : loading ? '' : '登录开聊，下次还能接着聊。'}</small>
         </ChatComposer>}
         {!hasMessages && suggestions.length > 0 && <nav className="wc-shortcuts" aria-label="快捷提问">
-          {suggestions.map(q => <button type="button" key={q} disabled={locked} onClick={() => ask(q)}>
+          {suggestions.map(q => <button type="button" key={q} disabled={locked} onClick={() => ask(q, scopedPosition ?? guide.positions.get(q))}>
             <Icon name={guide.positions.get(q)?.scene ? 'compass' : guide.positions.has(q) ? 'book' : 'spark'} size={16}/><span>{q}</span>
           </button>)}
           {!scopedQuestions && shortcuts.length > 3 && <button type="button" className="wc-shuffle" onClick={() =>
@@ -303,8 +306,8 @@ export function WorkChat({
       <div className="wc-sheet-inner"><div className="wc-sheet-head"><b>{sheet && sheetLabels[sheet]}</b><button onClick={() => dialog.current?.close()}>关闭</button></div>
         {sheet === 'work' && info}{sheet === 'clues' && clues}{sheet === 'research' && sources}
         {sheet === 'setting' && <p id="world-setting">{setting}</p>}
-        {sheet === 'topics' && topicGroups.map(group => <section key={group.title}><SectionHeader>{group.title}</SectionHeader>
-          <div className="wc-questions">{group.questions.map(q => <button type="button" key={q} disabled={locked} onClick={() => { dialog.current?.close(); ask(q) }}>{q}<Icon name="arrow" size={14}/></button>)}</div>
+        {sheet === 'topics' && topicGroups.map(group => <section key={group.position ? "current" : group.title}><SectionHeader>{group.title}</SectionHeader>
+          <div className="wc-questions">{group.questions.map(q => <button type="button" key={q} disabled={locked} onClick={() => { dialog.current?.close(); ask(q, group.position ?? guide.positions.get(q)) }}>{q}<Icon name="arrow" size={14}/></button>)}</div>
         </section>)}
       </div>
     </dialog>
