@@ -24,7 +24,7 @@
       ]
     },
     {
-      "pattern": "讲给|讲一讲.{0,6}故事|讲个故事|讲.{0,6}(这段|这个|一段|这一段)故事|像讲故事|讲述.{0,12}(剧情|故事)|tell (me |us )?(the |this |a )?story|retell",
+      "pattern": "讲给|讲一讲.{0,6}故事|讲个故事|讲.{0,6}(这段|这个|一段|这一段)故事|像讲故事|讲述.{0,12}(剧情|故事)|tell (me |us )?(the |this |a )?story|retell|讲给.{0,18}听|开场.{0,8}讲给",
       "mode": "storytelling",
       "primary": "get_story_events",
       "supporting": [
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "pattern": "世界观|制度|社会结构|世界.{0,6}运转|规则|限制条件|世界规则|设定|刑罚|契约|制度|(器物|物件|名册|道具).{0,20}作用|worldbuilding|world guide|rules of",
+      "pattern": "世界观|制度|社会结构|世界.{0,6}运转|规则|限制条件|世界规则|设定|刑罚|契约|制度|(器物|物件|名册|道具).{0,20}作用|worldbuilding|world guide|rules of|不能把.{1,30}解释成|能(否|不能)从.{1,30}推断.{0,10}(需要|必须|不用)|规则能否",
       "mode": "world_guide",
       "primary": "get_world_knowledge",
       "supporting": [
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "pattern": "气质|荒诞|作品风格|叙事方式|镜头语言|叙事节奏|信息揭晓|有种.{0,12}感觉|visual style|pacing|atmosphere",
+      "pattern": "气质|荒诞|作品风格|叙事方式|镜头语言|叙事节奏|信息揭晓|有种.{0,12}感觉|visual style|pacing|atmosphere|整体风格|全作.{0,10}风格",
       "mode": "scene_interpretation",
       "primary": "get_style_profile",
       "supporting": [
@@ -94,7 +94,7 @@
       "supporting": []
     },
     {
-      "pattern": "因果|为何发生|为什么会发生|起因|导致|前因后果|后来(又|怎么)|后发生了什么|cause[ds]?|why did .+ happen",
+      "pattern": "因果|为何发生|为什么会发生|起因|导致|前因后果|后来(又|怎么)|后发生了什么|cause[ds]?|why did .+ happen|后来(是)?如何|是怎么来的.{0,22}(用场|用)|为什么.{0,20}反(而|倒)|为何.{0,20}反(而|倒)",
       "mode": "narrative_analysis",
       "primary": "get_event_causes",
       "supporting": [

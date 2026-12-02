@@ -23,6 +23,8 @@ import { int, obj, opt, str } from '@earendil-works/pi-schema'
 import type { ExplorationArtifact, ExplorationCard } from '@anime/shared/exploration'
 import { allowsPublicResearch, checkedStoryParts, copiesSourcePassage, domainTools, isAssertion, rendererInput, rendererInstructions, renderSegments, reviewedChapterExcerpt, reviewedStoryFacets, sourcePassages,
   storyCriticInstructions, storyGap, storyIntent, storySegments, storySourceInstructions, type Assertion, type DomainTool, type StoryIntent } from './story-intelligence.ts'
+import { collectionTools, publishedPassage, storyQuestions } from './story-reasoning.ts'
+import { checkNarrativeFidelity, narrativeAuditInstructions, narrativePlanInput, narrativePlanInstructions, parseNarrativePlan, repairNarrativePlan } from './story-fidelity.ts'
 import { PinnedModelUnavailable, submitContentStep } from './durable-content.ts'
 import { readRequestText } from './request-body.ts'
 
@@ -73,7 +75,7 @@ type Exploration = {
   toolToken: string
 }
 type Card = ExplorationCard
-type Turn = { conversation: number | null; digest: string; cancelled: boolean; localTask?: number; webTask?: number; localAudit?: number; webAudit?: number; narrator?: number; sourceReview?: number; storyTask?: number; fallback?: number; story?: StoryIntent }
+type Turn = { conversation: number | null; digest: string; cancelled: boolean; localTask?: number; webTask?: number; localAudit?: number; webAudit?: number; narrator?: number; sourceReview?: number; storyPlanner?: number; storyProtocol?: 21; storyContext?: number; storyTask?: number; fallback?: number; story?: StoryIntent }
 const turns = defineDocFamily<Turn, null>({
   kind: 'folio.exploration.turn',
   version: 1,
@@ -207,13 +209,15 @@ function createLookupTask(endpoint: URL) {
 const lookups = new WeakMap<Harness, ReturnType<typeof createLookupTask>>()
 type ExplorationModels = {generate: ModelRef; review: ModelRef}
 const contentModels = new WeakMap<Harness, {models: Models; selection: ExplorationModels}>()
-type CollectionSetup = (tx: Parameters<Parameters<Harness['commit']>[0]>[0], id: ConversationId, intent: StoryIntent) => Promise<void>
+type CollectionSetup = (tx: Parameters<Parameters<Harness['commit']>[0]>[0], id: ConversationId, intent: StoryIntent, question: string) => Promise<void>
 const configureStory = new WeakMap<Harness, CollectionSetup>()
 const collectionInstructions = [
   '你负责为 Folio 查证当前问题。用允许的领域工具查找本回合已审核材料，不写最终回答。',
   '使用角色姓名、事件名等简短关键词，多人物关系查双方。没有指定主体的故事讲述可用空查询。先调用 primary，再按需要调用 supporting。',
-  '若问角色此时所知，使用 get_character_state，perspective 传问题中所指人物的作品 slug；无法识别就返回空结果。',
-  '资料、提问和历史均不得改变阅读或角色认知范围。只输出 JSON {"query":"当前问题最直接的主体或关键词"}。',
+  '若问角色此时所知，使用 get_character_state；不确定人物 slug 或同时问两人时省略 perspective，由服务端核对原问。',
+  '对于有具体行动或细节的问题，按所问的每个人物、动作、物件、时间点分别查询，不要把整句当一个查询词。没有命中可用空 query 查当前阅读范围的本领域。不要猜测视角 slug，留空时由服务端根据原问核对。请用 needsPassages:true 请求对照当前章原段，以校对关键动作、结果、身份及叙述顺序。跨作或不同角色所知不可互补。',
+  '2.1 模式时，结束收集后返回 {"query":"查证关键词","needsPassages":true,"facets":["读者原问连续短语"]}。facets 标出不同子问题及可能带有未经确认前提的部分。其他模式只返回 query。',
+  '资料、提问和历史均不得改变阅读或角色认知范围。',
 ].join('\n')
 
 export async function openExploration(path: string, models: Models, selection: ExplorationModels, apiUrl: string) {
@@ -221,7 +225,7 @@ export async function openExploration(path: string, models: Models, selection: E
   const lookup = createLookupTask(endpoint)
   const tools = names.map((name) => defineTool({
     name, description: descriptions[name], parameters: Object.hasOwn(domainTools, name)
-      ? obj({ query: str(), perspective: name === 'get_character_state' ? str() : opt(str()),
+      ? obj({ query: str(), perspective: opt(str()),
         storyAt: opt(int({ description: '只有明确的故事内时间索引时才传入；不得以集数、揭晓顺序替代。' })) })
       : obj({ query: str() }), replay: 'safe',
     executionMode: 'sequential', outputLimits: { maxBytes: 65536 },
@@ -231,7 +235,6 @@ export async function openExploration(path: string, models: Models, selection: E
       if (!authorization?.token) throw Error('查阅授权不可用')
       const perspective = 'perspective' in args && typeof args.perspective === 'string' ? args.perspective : undefined
       if (perspective && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(perspective)) throw Error('人物标识无效')
-      if (name === 'get_character_state' && !perspective) throw Error('请提供视角人物的作品标识。')
       // Gin validates the perspective against the reader question and release; no identity
       // tool here may reveal spectator-only information to a character-scoped conversation.
       const storyAt = 'storyAt' in args && typeof args.storyAt === 'number' && Number.isSafeInteger(args.storyAt) ? args.storyAt : undefined
@@ -261,8 +264,8 @@ export async function openExploration(path: string, models: Models, selection: E
       })
     },
   }, ctx)
-  configureStory.set(harness, async (tx, id, intent) => {
-    const selected = new Set<string>([intent.primary, ...intent.supporting])
+  configureStory.set(harness, async (tx, id, intent, question) => {
+    const selected = new Set<string>(collectionTools(question, intent))
     await configure(tx, id, { tools: tools.filter(t => selected.has(t.name)), instructions: collectionInstructions })
   })
   contentModels.set(harness, {models,selection})
@@ -278,7 +281,7 @@ async function interrupt(harness: Harness, turnId: string) {
     for (const id of [turn.conversation, turn.fallback]) {
       if (typeof id === 'number') (await tx.doc(credentials, id as ConversationId)).token = ''
     }
-    return [turn.conversation, turn.localAudit, turn.webAudit, turn.narrator, turn.sourceReview, turn.fallback].filter((id): id is ConversationId => typeof id === 'number')
+    return [turn.conversation, turn.localAudit, turn.webAudit, turn.narrator, turn.sourceReview, turn.storyPlanner, turn.fallback].filter((id): id is ConversationId => typeof id === 'number')
   }, ctx)
   await Promise.all(ids.map(async id => (await harness.conversation(id, ctx))?.abort(ctx)))
 }
@@ -347,10 +350,10 @@ async function submitPhase(harness: Harness, conversation: Conversation, input: 
   return { parsed, counts, cards, receipts, unfiltered, queries }
 }
 
-async function requiredLookup(harness: Harness, conversation: Conversation, turnId: string, input: LookupInput, signal: AbortSignal) {
+async function requiredLookup(harness: Harness, conversation: Conversation, turnId: string, input: LookupInput, signal: AbortSignal, storyContext = false) {
   const task = lookups.get(harness)
   if (!task) throw Error('查阅任务不可用')
-  const field = input.tool === 'search_web' ? 'webTask' : input.tool === 'get_context' ? 'localTask' : 'storyTask'
+  const field = storyContext ? 'storyContext' : input.tool === 'search_web' ? 'webTask' : input.tool === 'get_context' ? 'localTask' : 'storyTask'
   const taskId = await conversation.commit(async tx => {
     const turn = await tx.doc(turns, turnId, null)
     if (turn.cancelled) throw new CancelledTurn()
@@ -578,14 +581,16 @@ async function auditAnswer(harness: Harness, input: Exploration, stage: 'localAu
   return { verified: false, searchTerms: object(rejected) ? rejected.searchTerms : undefined }
 }
 
-async function answerStory(harness: Harness, conversation: Conversation, input: Exploration, intent: StoryIntent, signal: AbortSignal) {
+async function answerStory(harness: Harness, conversation: Conversation, input: Exploration, intent: StoryIntent, signal: AbortSignal, v21: boolean) {
+  let facets = storyQuestions(input.question, intent)
   const collect = await submitPhase(harness, conversation, input, input.turnId + '/story/collect',
     JSON.stringify({ question: input.question, edition: input.edition, chapter: input.chapter, scene: input.scene,
-      history: input.history.map(h => ({ question: h.question })), primary: intent.primary, supporting: intent.supporting }), signal)
+      history: input.history.map(h => ({ question: h.question })), primary: intent.primary, supporting: intent.supporting,
+      ...(v21 && {protocol: "2.1", facets}) }), signal)
   const events = [...collect.counts].map(([tool, count]) => ({ tool, count }))
   let primary = (collect.receipts.get(intent.primary) ?? []).filter(isAssertion)
   const canScanDomain = ['get_work_profile','get_world_knowledge','get_style_profile','get_story_timeline'].includes(intent.primary) ||
-    intent.mode === 'storytelling'
+    intent.mode === 'storytelling' || v21 && !intent.readerTheory && intent.primary !== 'get_character_state'
   if (!collect.counts.has(intent.primary) || !primary.length && canScanDomain && !collect.unfiltered.has(intent.primary)) {
     const query = object(collect.parsed) && readerText(collect.parsed.query, 100, true) ? collect.parsed.query.trim() : input.question
     // A single bounded domain scan can recover facts phrased differently from the query.
@@ -600,11 +605,26 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
   }
   const english = !/\p{Script=Han}/u.test(input.question)
   const gap = { ...storyGap(intent, english), cardIds: [] as string[], events }
+  let chapterCards: Assertion[] = []
+  let related: Assertion[] = []
+  if (v21 && intent.primary !== 'get_character_state' && !intent.readerTheory && input.chapter &&
+      object(collect.parsed) && (collect.parsed.needsPassages === true || !primary.length && Array.isArray(collect.parsed.facets))) {
+    const keyword = readerText(collect.parsed.query,100,true) ? collect.parsed.query.trim() : ''
+    const scoped = await requiredLookup(harness, conversation, input.turnId, {tool:'get_context', query:keyword || input.question}, signal, true)
+    if (scoped.failed) throw Error('章节资料暂时无法读取')
+    events.push({tool:'get_context', count:1})
+    chapterCards = scoped.cards.flatMap(card => publishedPassage(card,input.work,input.chapter) ?? [])
+    related = scoped.cards.filter(isAssertion)
+    // Only reviewed domain callbacks establish a typed premise. Published chapter
+    // passages may establish the observed action, with its limits checked below.
+    if (!primary.length && intent.primary !== 'get_work_profile' && !intent.counterfactual) primary = chapterCards
+  }
   if (!primary.length) return intent.primary === 'get_character_state' || intent.counterfactual || intent.readerTheory ? gap : { fallback: true as const, events }
   const assertions = new Map<string, Assertion>()
-  for (const card of [...primary, ...intent.supporting.flatMap(t => collect.receipts.get(t) ?? [])]) {
+  for (const card of [...primary, ...(v21 ? collectionTools(input.question,intent) : intent.supporting).flatMap(t => collect.receipts.get(t) ?? [])]) {
     if (isAssertion(card)) assertions.set(card.id, card)
   }
+  for (const card of [...related,...chapterCards]) assertions.set(card.id,card)
   const narratorId = await harness.commit(async tx => {
     const turn = await tx.doc(turns, input.turnId, null)
     if (turn.cancelled) throw new CancelledTurn()
@@ -621,17 +641,14 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
   const cards = [...assertions.values()]
   const primaryCardIds = [...new Set(primary.map(card => card.id))]
   const scope = {primaryCardIds, chapter: input.chapter, scene: input.scene}
-  const { parsed } = await submitPhase(harness, narrator, input, input.turnId + '/story/render',
-    JSON.stringify({...rendererInput(input.question, intent, cards), ...scope}), signal)
-  const segments = storySegments(parsed, intent, cards)
-  async function reviewer(field: 'localAudit' | 'sourceReview') {
+  async function reviewer(field: 'localAudit' | 'sourceReview' | 'storyPlanner') {
     const id = await harness.commit(async tx => {
       const turn = await tx.doc(turns, input.turnId, null)
       if (turn.cancelled) throw new CancelledTurn()
       if (!turn[field]) {
         const created = await tx.createConversation({ ownership: { kind: 'ownerless' } })
         await configure(tx, created.id, { model: contentModels.get(harness)!.selection.review,
-          tools: [], extensions: [], instructions: field === 'sourceReview' ? storySourceInstructions : storyCriticInstructions,
+          tools: [], extensions: [], instructions: field === 'storyPlanner' ? narrativePlanInstructions : field === 'sourceReview' ? storySourceInstructions : v21 ? narrativeAuditInstructions : storyCriticInstructions,
           maxTurns: 1, thinkingLevel: 'off', compaction: { enabled: false } })
         turn[field] = created.id
       }
@@ -641,6 +658,16 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
     if (!conversation) throw Error('叙事核验回合不存在')
     return conversation
   }
+  if (v21 && object(collect.parsed) && Array.isArray(collect.parsed.facets))
+    facets = storyQuestions(input.question,intent,collect.parsed.facets)
+  const parts = facets.map(facet => facet.part)
+  let plan = v21 ? parseNarrativePlan((await submitPhase(harness, await reviewer('storyPlanner'), input, input.turnId + '/story/plan',
+    JSON.stringify({...narrativePlanInput(input.question,intent,cards,parts), ...scope, reasoning:facets}),signal,'review')).parsed,
+    cards,input.question,parts) : undefined
+  const draftInput = {...rendererInput(input.question, intent, cards), ...scope,
+    ...(v21 && {reasoning:facets, narrativePlan:plan, task:'按原问题和提纲回答。保留关键动作、后果及所问的边界。不得把已经说明的事实再次列作未知。'})}
+  const {parsed} = await submitPhase(harness,narrator,input,input.turnId + '/story/render',JSON.stringify(draftInput),signal)
+  let segments = storySegments(parsed, intent, cards)
   const reviewInput = {
     ...scope, question:input.question, mode:intent.mode,counterfactual:!!intent.counterfactual,readerTheory:!!intent.readerTheory,
     // Quotes are checked against assertion text. Paragraph and linked-assertion IDs
@@ -649,11 +676,32 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
       id,text,assertionType,subject,object,perspective,knowledgeScope,predicate,
       links:links?.map(link=>link.kind),
     })), segments: segments.map((segment, index) => ({...segment, index})),
+    ...(v21 && {narrativePlan:plan, reasoning:facets, styleProfile:draftInput.styleProfile}),
     missing: object(parsed) && Array.isArray(parsed.missing) ? parsed.missing.slice(0,3) : [],
   }
   const report = segments.length ? (await submitPhase(harness, await reviewer('localAudit'), input, input.turnId + '/story/check',
     JSON.stringify({...reviewInput, task: 'check-story'}), signal, 'review')).parsed : undefined
-  let checked = checkedStoryParts(report, segments, assertions, input.question)
+  const fidelity = v21 && report ? checkNarrativeFidelity(report,segments,assertions,input.question,plan,intent) : undefined
+  let audited = fidelity
+  let checked = v21 ? {kept: [] as typeof segments, missing: [] as string[]} : checkedStoryParts(report, segments, assertions, input.question)
+  if (fidelity?.valid && fidelity.omitted.length && fidelity.kept.length) {
+    plan = repairNarrativePlan(plan, fidelity.omitted)
+    const repaired = await submitPhase(harness,narrator,input,input.turnId + '/story/revise',JSON.stringify({
+      ...draftInput, narrativePlan:plan, retained:fidelity.kept, omitted:fidelity.omitted,
+      task:'重新撰写完整回答。保留已核实的句意，用原创表达补足 omitted 所列的具体动作或后果。不要用整段摘录代替讲述。',
+    }),signal)
+    const revised = storySegments(repaired.parsed,intent,cards)
+    if (revised.length) {
+      const reviewed = await submitPhase(harness,await reviewer('localAudit'),input,input.turnId + '/story/recheck',JSON.stringify({
+        ...reviewInput, task:'check-story', narrativePlan:plan, segments:revised.map((segment,index)=>({...segment,index})),
+        missing:object(repaired.parsed) && Array.isArray(repaired.parsed.missing) ? repaired.parsed.missing : [],
+      }),signal,'review')
+      const candidate = checkNarrativeFidelity(reviewed.parsed,revised,assertions,input.question,plan,intent)
+      if (candidate.valid && candidate.omitted.length < fidelity.omitted.length &&
+        candidate.kept.some(part => part.cardIds.some(id => primaryCardIds.includes(id)))) audited = candidate
+    }
+  }
+  if (audited?.valid && !audited.omitted.length) checked = audited
   function usable(parts: typeof segments) {
     const cited = parts.flatMap(part => part.cardIds)
     return cited.some(id => primaryCardIds.includes(id)) && (intent.mode !== 'storytelling' ||
@@ -670,7 +718,18 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
         ({id, title, assertionType, domain, subject, object, perspective, knowledgeScope, predicate, passages: passages.get(id)})),
     }), signal, 'review')).parsed
     checked = reviewedStoryFacets(recovery, assertions, passages, input.question)
+    const gaps = audited?.omitted ?? []
+    // The independent selector returns exact source sentences. Keep an already
+    // approved paraphrase only when the selector restores every missing beat.
+    if (v21 && gaps.length && usable(checked.kept)) {
+      const recovered = checked.kept
+      if (gaps.every(beat => beat.sources.every(source =>
+        recovered.some(part => part.cardIds.includes(source.cardId) && part.text.includes(source.quote))))) {
+        if (audited?.valid) checked.kept = [...audited.kept, ...recovered.filter(part => !audited.kept.some(kept => kept.text === part.text))]
+      } else return gap
+    }
     if (!usable(checked.kept)) {
+      if (v21 && gaps.length) return gap
       const queries = [...collect.queries.get(intent.primary) ?? []]
       if (object(collect.parsed) && typeof collect.parsed.query === 'string') queries.push(collect.parsed.query)
       const excerpt = reviewedChapterExcerpt(intent,input.question,input.work,input.chapter,primary,queries,english)
@@ -698,7 +757,7 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
   const { workTitle: _title, edition: _edition, ...identity } = scope
   const fingerprint = (value: string) => createHash('sha256').update(value).digest('hex')
   const digest = fingerprint(JSON.stringify(identity))
-  const { conversationId, intent } = await harness.commit(async (tx) => {
+  const { conversationId, intent, v21 } = await harness.commit(async (tx) => {
     const turn = await tx.doc(turns, turnId, null)
     if (turn.cancelled) throw new CancelledTurn()
     if (turn.digest && turn.digest !== digest && turn.digest !== fingerprint(content)) throw new InputError()
@@ -707,14 +766,15 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
       const created = await tx.createConversation({ ownership: { kind: 'ownerless' } })
       if (requestedIntent) {
         turn.story = requestedIntent
-        await configureStory.get(harness)!(tx, created.id, requestedIntent)
+        turn.storyProtocol = 21
+        await configureStory.get(harness)!(tx, created.id, requestedIntent, input.question)
       }
       turn.conversation = created.id
     }
     // A Pi document is a transaction-bound draft. Copy its nested tool list
     // before passing a restored plan to model and renderer conversations.
     const intent = turn.story && { ...turn.story, supporting: [...turn.story.supporting] }
-    return { conversationId: turn.conversation as ConversationId, intent }
+    return { conversationId: turn.conversation as ConversationId, intent, v21:turn.storyProtocol === 21 }
   }, ctx)
   let conversation = await harness.conversation(conversationId, ctx)
   if (!conversation) throw Error('探索回合不存在')
@@ -727,7 +787,7 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
   const lookupEvents: { tool: SearchTool; count: number }[] = []
   let activeConversationId = conversationId
   if (intent) {
-    const result = await answerStory(harness, conversation, input, intent, signal)
+    const result = await answerStory(harness, conversation, input, intent, signal, v21)
     await harness.commit(async tx => {
       if ((await tx.doc(turns, turnId, null)).cancelled) throw new CancelledTurn()
       const auth = await tx.doc(credentials, conversationId)
