@@ -4,7 +4,7 @@ import {planStoryComposition, reviewStoryComposition, storyCompositionFeedback, 
 
 function card(anchor, text, extra = {}) {
   const id = `work/1/bridge/evidence/${anchor}`
-  return {id, kind:'evidence', title:anchor, text, domain:'story', assertionType:'fact', predicate:'event', evidenceIds:[id], ...extra}
+  return {id, kind:'evidence', position:({'alarm':1,'packet':2,'departure':3}[anchor]), title:anchor, text, domain:'story', assertionType:'fact', predicate:'event', evidenceIds:[id], ...extra}
 }
 
 const cards = [
@@ -55,7 +55,10 @@ test('validates the plan against literal facts and rejects an unanchored action 
   ]) {
     const invalid = structuredClone(plan)
     alter(invalid)
-    assert.equal(await planStoryComposition({...planInput, phase:async () => invalid}), undefined)
+    const result = await planStoryComposition({...planInput, phase:async () => invalid})
+    assert.ok(!result || result.frame === 'local')
+    if (result) assert.ok(result.beats.every(b=>cards[b.source].text.includes(b.quote)))
+    assert.ok(!result?.conflict)
   }
   assert.equal(await planStoryComposition({...planInput, primaryIds:[cards[2].id], phase:async () => ({...plan, beats:plan.beats.slice(0,2)})}), undefined)
 })
@@ -68,7 +71,7 @@ test('a single supported action can be planned as a local scene', async () => {
   const input = {question:'把这一幕讲给新读者。', language:'zh', context:{}, cards:[lantern], primaryIds:[lantern.id]}
   assert.deepEqual(await planStoryComposition({...input, phase:async () => local}), local)
   const invented = {...local, ending:{mode:'open', focus:'为什么夜里会出现追兵？'}}
-  assert.equal(await planStoryComposition({...input, phase:async () => invented}), undefined)
+  assert.equal((await planStoryComposition({...input, phase:async () => invented})).ending.mode,'local')
   assert.equal(await planStoryComposition({...input, cards:[cards[4]], primaryIds:[cards[4].id], phase:async () => assert.fail('style is no plot source')}), undefined)
   assert.equal(storyCompositionStyleEvidence([lantern]), undefined)
 })
@@ -116,4 +119,25 @@ test('incomplete checks, changed quotes and uncited sources yield a retryable re
   }
   const rewritten = [{type:'fact', text:'The gatekeeper’s alarm was meant to stop a wagon carrying Inez and a packet bound for the coast.', cardIds:[cards[0].id,cards[1].id]}]
   assert.deepEqual(await reviewStoryComposition({...reviewInput, items:rewritten, phase:async () => ({checks:allPass, issues:[]})}), {status:'pass', issues:[]})
+})
+
+test('a named antecedent from another chapter cannot ground a pronoun in the plan',async()=>{
+  const unrelated=cards.map((c,i)=>i===1 ? {...c,id:'work/1/other/evidence/packet'} : c)
+  const result=await planStoryComposition({...planInput,cards:unrelated,phase:async()=>plan})
+  assert.equal(result.frame,'local')
+  assert.ok(!result.beats.some(b=>b.source===2))
+})
+
+test('repairs an omitted pronoun binding with exact passage indexes before sending the plan to the writer',async()=>{
+  const stages=[]
+  const result=await planStoryComposition({...planInput,phase:async(stage)=>{
+    stages.push(stage)
+    const next=structuredClone(plan)
+    if(stage==='story-plan') delete next.beats[2].identity
+    else next.beats[2].identity={source:1,passage:0}
+    return next
+  }})
+  assert.deepEqual(stages,['story-plan','story-plan-repair'])
+  assert.equal(result.frame,'pursuit')
+  assert.equal(result.beats[2].identity.quote,cards[1].text)
 })

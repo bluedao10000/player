@@ -1,6 +1,6 @@
 import { checkCausality } from './story-causality.ts'
 import { makeStoryContinuityPlan, checkStoryContinuity } from './story-continuity.ts'
-import { planStoryComposition, reviewStoryComposition, storyComposerInstructions, storyCompositionStyleEvidence, storyCompositionFeedback, type StoryCompositionIssue } from './story-composition.ts'
+import { compositionDraftPlan, planStoryComposition, reviewStoryComposition, storyComposerInstructions, storyCompositionStyleEvidence, storyCompositionFeedback, type StoryCompositionIssue } from './story-composition.ts'
 import { checkClaimStrength } from './story-claim-strength.ts'
 import { reusesNarration } from './story-retelling.ts'
 import { jointOperationIssue } from './story-joint-operation.ts'
@@ -221,7 +221,7 @@ function withoutCitationMarkers(text: unknown) {
 
 // The brief or selected originals must supply exact evidence for a focused
 // final rewrite. Preserve original indexes for the independent full audit.
-function directSources(brief: unknown, selected: Segment[], prior: Segment[], primarySources: number[], cards: Assertion[]): number[] {
+function directSources(brief: unknown, selected: Segment[], prior: Segment[], primarySources: number[], cards: Assertion[], planned: number[] = []): number[] {
   if (!brief || typeof brief!=='object' || !('facets' in brief) || !Array.isArray(brief.facets)) return []
   const groups: number[][] = []
   for (const facet of brief.facets) {
@@ -237,7 +237,7 @@ function directSources(brief: unknown, selected: Segment[], prior: Segment[], pr
   // The brief can describe only the unresolved portion of a compound query.
   // Independently selected exact passages can still establish its positive part.
   for (const item of selected) groups.push(item.cardIds.map(id=>indexes.get(id)!))
-  if (!groups.length) return []
+  if (!groups.length && !planned.length) return []
   const ordered = groups.flat()
   const anchor = ordered.find(index=>primarySources.includes(index)) ?? primarySources[0]
   const byId = new Map(cards.map(card=>[card.id,card]))
@@ -245,12 +245,12 @@ function directSources(brief: unknown, selected: Segment[], prior: Segment[], pr
   const chapters = new Set(cards[anchor].evidenceIds.map(id=>id.split('/').slice(0,3).join('/')))
   const previouslyCited = prior.flatMap(item=>item.cardIds.map(id=>indexes.get(id)!)).filter(index=>
     cards[index].evidenceIds.some(id=>chapters.has(id.split('/').slice(0,3).join('/'))))
-  const relevant = new Set([...primarySources,...nearby,...previouslyCited])
+  const relevant = new Set([...primarySources,...nearby,...previouslyCited,...planned])
   const chosen = new Set([anchor])
-  for (const index of [...groups.map(refs=>refs[0]), ...ordered, ...previouslyCited, ...nearby]) {
+  for (const index of [...planned, ...groups.map(refs=>refs[0]), ...ordered, ...previouslyCited, ...nearby]) {
     if (!relevant.has(index)) continue
     chosen.add(index)
-    if (chosen.size===5) break
+    if (chosen.size === (planned.length ? 8 : 5)) break
   }
   return [...chosen]
 }
@@ -283,9 +283,11 @@ export async function wholeAnswer({question, language, context, cards, primaryId
   let issues: string[] = []
   let storyCritique: StoryCompositionIssue[] = []
   let invalidParagraph: Segment | undefined
+  let reviewedNarration: WholeAnswer | undefined
   let optionalParagraph: Segment | undefined
   let rejectedAnswer: {issues:string[]; items:Segment[]} | undefined
   async function check(stage: string, items: Segment[] | undefined, offered?: Set<string>): Promise<WholeAnswer | undefined> {
+    let editorialNotes: string[] = []
     invalidParagraph = undefined
     storyCritique = []
     if (!items?.length) {
@@ -359,7 +361,9 @@ export async function wholeAnswer({question, language, context, cards, primaryId
         if (critique.status === 'unavailable') critique = await reviewStoryComposition({...args,stage:stage+'-retry'})
         if (critique.status === 'revise') {
           storyCritique = critique.issues
-          issues = storyCompositionFeedback(storyCritique,language)
+          const feedback = storyCompositionFeedback(storyCritique,language)
+          if (storyCritique.every(note=>['opening','ending','originality'].includes(note.dimension))) editorialNotes = feedback
+          else issues = feedback
         }
         if (critique.status === 'unavailable') issues = ['未能核实叙述结构。请紧扣最有依据的冲突，重写为能独立读懂的一段。']
       }
@@ -371,7 +375,8 @@ export async function wholeAnswer({question, language, context, cards, primaryId
     const mayShorten = stage === 'direct-check' && items.length > 1
     const review = await phase(stage, finalVerifierInstructions, 'verifier', {
       ...(mayShorten && {optionalDetail:'仅在问题集中于一个可删的附加段落时，随否决意见返回 omitSegment，即该段从零开始的 index。删去它应仍能回答全部原问；若需要补写内容，省略此字段。'}),
-      ...input, answer, segments: paragraphs(items).map(segment=>({...segment,
+      ...input, answer, ...(editorialNotes.length && {editorialNotes,
+        editorialCheck:'独立核对这些编辑意见是否还涉及资料错误、人物归属、漏答或误导，若有则按事实与覆盖标准拒绝。'}), segments: paragraphs(items).map(segment=>({...segment,
         cited:segment.sources.map(index=>({index,text:sources[index].text})),
       })),
     })
@@ -381,19 +386,30 @@ export async function wholeAnswer({question, language, context, cards, primaryId
       optionalParagraph = items[review.omitSegment]
     }
     issues = verdict.issues
-    if (verdict.accepted) return {answer, items, cardIds}
-    rejectedAnswer = {issues:verdict.issues,items}
+    if (verdict.accepted) {
+      const result = {answer, items, cardIds}
+      if (!editorialNotes.length) return result
+      reviewedNarration ??= result
+      issues = editorialNotes
+    }
+    rejectedAnswer = {issues,items}
   }
   async function edit(stage: string, extra: Record<string, unknown>) {
     const focused = stage === 'direct-revise'
-    const editorial = compositionEnabled && !focused ? {
-      ...(storyPlan && {storyPlan}), ...(tellsStory && {storyStyleEvidence:storyCompositionStyleEvidence(cards)}),
-      ...(continuity && {continuity}), ...(storyCritique.length && {storyCritique}),
-    } : {}
     const instructions = tellsStory ? finalEditorInstructions + '\n' + storyComposerInstructions : finalEditorInstructions
-    const submitted = await phase(stage, instructions, 'renderer', {
-      ...input, evidenceBrief:context.brief, ...(sequence && {orderGuide:sequence}), ...editorial, task:composeTask, ...extra,
-    })
+    // Keep the original prose in the planner and verifier. For a new story
+    // draft the composer sees the facts in its outline and stable citation IDs.
+    const writeFromPlan = tellsStory && storyPlan && (stage === 'compose' || stage === 'revise')
+    const payload = writeFromPlan ? {
+      question, language, context:location, allowedTypes, primarySources,
+      storyPlan:compositionDraftPlan(storyPlan), storyStyleEvidence:storyCompositionStyleEvidence(cards),
+      sources:sources.map(({index,kind,assertionType,title})=>({index,kind,assertionType,title})),
+      storyCritique, task:'从提纲里眼下最需要解决的事起笔，先让读者看见冲突，再交代谁卷入其中。按人物处境与动作另起自己的句子。只使用提纲有出处的事实，sources 绑定该动作的原索引。', ...extra,
+    } : {
+      ...input, evidenceBrief:context.brief, ...(sequence && {orderGuide:sequence}),
+      ...(compositionEnabled && !focused && {storyPlan,continuity,storyCritique}), task:composeTask, ...extra,
+    }
+    const submitted = await phase(stage, instructions, 'renderer', payload)
     if (submitted && typeof submitted==='object' && 'segments' in submitted && Array.isArray(submitted.segments)) {
       // Some renderers append an unrequested speculation or teaser. Submit the
       // remaining complete candidate to the whole reviewer, which checks coverage anew.
@@ -425,7 +441,7 @@ export async function wholeAnswer({question, language, context, cards, primaryId
   })
   const selected = selectedRows(selection, cards, passages)
   const extracts = selected.length ? selected : recoverySeeds(question,cards,primary,passages)
-  if (!extracts.length) return
+  if (!extracts.length) return reviewedNarration
   const rewritten = await edit('recompose', {
     extracts:paragraphs(extracts), issues,
     task:composeTask + ' 根据这些原句重组答案；可引同章紧邻原段辨明人物与时点。与原问无关的原句不用，摘录的排序和读者应如何理解，都须回到原文。'
@@ -448,20 +464,31 @@ export async function wholeAnswer({question, language, context, cards, primaryId
     const excerpt = parseFinalDraft({segments:paragraphs(extracts)}, cards, intent)
     fromExcerpt = await check('excerpt-check',excerpt)
   }
-  if (fromExcerpt || !rejectedAnswer) return fromExcerpt
-  const focus = directSources(context.brief,selected,rejectedAnswer.items,primarySources,cards)
-  if (!focus.length) return
+  if (fromExcerpt || !rejectedAnswer) return fromExcerpt ?? reviewedNarration
+  const planned = [
+    ...(continuity?.events.flatMap(event=>[event.source,...(event.actorSource === undefined ? [] : [event.actorSource])]) ?? []),
+    ...(continuity?.limits.map(limit=>limit.source) ?? []),
+    ...(storyPlan?.beats.flatMap(beat=>[beat.source,...(beat.identity ? [beat.identity.source] : [])]) ?? []),
+  ]
+  const focus = directSources(context.brief,selected,rejectedAnswer.items,primarySources,cards,planned)
+  if (!focus.length) return reviewedNarration
   const offered = new Set(focus.map(index=>cards[index].id))
   const direct = await edit('direct-revise', {
     sources:focus.map(index=>sources[index]), primarySources:primarySources.filter(index=>focus.includes(index)),
+    ...(continuity && {continuity:{
+      events:continuity.events.filter(event=>focus.includes(event.source) && (event.actorSource === undefined || focus.includes(event.actorSource))),
+      limits:continuity.limits.filter(limit=>focus.includes(limit.source)),
+    }}),
     evidenceBrief:undefined, orderGuide:undefined, completionBy:input.completionBy?.filter(bound=>focus.includes(bound.index)),
     issues:[...new Set([...issues,...rejectedAnswer.issues])].slice(0,4),
-    task:'只根据眼前几条来源，用一至两段直接回答原问。先写清每项能证实的动作及其主语，用一句话界定超出材料的部分。只有一人说了某话或做了选择时就写那一人。删去不影响作答的枝节。只可引用这些来源原有的 index。',
+    task:compositionEnabled && intent.counterfactual ? composeTask+' 先用 fact 写出原有打算和后来所知，再用单独的 hypothesis 段写不同选择与最近的条件性后果。每段附实际支持它的来源。' :
+      tellsStory ? '只用所给事实，按上一条具体编辑意见从不同的一方或一个受阻动作开场。用自己的句子呈现冲突，不加入介绍材料或解释怎么写的段落。' :
+      '只根据眼前几条来源，用一至两段直接回答原问。先写清每项能证实的动作及其主语，用一句话界定超出材料的部分。只有一人说了某话或做了选择时就写那一人。删去不影响作答的枝节。只可引用这些来源原有的 index。',
   })
-  if (!direct?.every(item=>item.cardIds.every(id=>offered.has(id)))) return
+  if (!direct?.every(item=>item.cardIds.every(id=>offered.has(id)))) return reviewedNarration
   const reviewed = await check('direct-check',direct,offered)
-  if (reviewed || !optionalParagraph) return reviewed
+  if (reviewed || !optionalParagraph) return reviewed ?? reviewedNarration
   // A reviewer can flag an incidental paragraph. Its removal creates a new
   // answer and can uncover a missing subquestion or an unresolved pronoun.
-  return check('direct-shorter-check',direct.filter(item=>item!==optionalParagraph),offered)
+  return await check('direct-shorter-check',direct.filter(item=>item!==optionalParagraph),offered) ?? reviewedNarration
 }
