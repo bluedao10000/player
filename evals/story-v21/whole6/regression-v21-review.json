@@ -1,0 +1,290 @@
+[
+  {
+    "case": "R01",
+    "reviewer": "Codex independent final-answer review",
+    "run": "a4bb7932-5f31-4762-8372-355a4d17f058",
+    "answerSHA256": "7afca9d800c4c8ea79c5047c50ea767dd5d217fa3957510beb6eed39a32750d1",
+    "metrics": {
+      "evidence": {
+        "grade": "partial",
+        "reason": "最终引用覆盖 ['departure', 'missing-ticket', 'waiting']；预期 ['departure', 'waiting']。 轻颤、六点四十七分、航灯移开后回程走一格以及首尾呼应都已答到。中间却特意断言“鞋带系在孩子脚上”，原段只有影子、鞋和阿澪替它系鞋带，没有确定乘客是孩子或鞋的位置。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "轻颤、六点四十七分、航灯移开后回程走一格以及首尾呼应都已答到。中间却特意断言“鞋带系在孩子脚上”，原段只有影子、鞋和阿澪替它系鞋带，没有确定乘客是孩子或鞋的位置。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "轻颤、六点四十七分、航灯移开后回程走一格以及首尾呼应都已答到。中间却特意断言“鞋带系在孩子脚上”，原段只有影子、鞋和阿澪替它系鞋带，没有确定乘客是孩子或鞋的位置。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "轻颤、六点四十七分、航灯移开后回程走一格以及首尾呼应都已答到。中间却特意断言“鞋带系在孩子脚上”，原段只有影子、鞋和阿澪替它系鞋带，没有确定乘客是孩子或鞋的位置。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R02",
+    "reviewer": "Codex independent final-answer review",
+    "run": "dabda771-e35d-4692-b049-12d96894769a",
+    "answerSHA256": "9612c660efc1a405ae2d444707974e9355c6bca67e8a79c7df80000559a1d63a",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['departure', 'inscription', 'mailbox']；预期 ['mailbox']。 没贴邮票是发现在邮筒里时的状态，收信是阿澪这一次的选择。明确没有邮资规则、免贴许可或她本人认定免贴的证据。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "没贴邮票是发现在邮筒里时的状态，收信是阿澪这一次的选择。明确没有邮资规则、免贴许可或她本人认定免贴的证据。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "没贴邮票是发现在邮筒里时的状态，收信是阿澪这一次的选择。明确没有邮资规则、免贴许可或她本人认定免贴的证据。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "没贴邮票是发现在邮筒里时的状态，收信是阿澪这一次的选择。明确没有邮资规则、免贴许可或她本人认定免贴的证据。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R03",
+    "reviewer": "Codex independent final-answer review",
+    "run": "3c6c025b-7adf-4651-8217-4a354aeb09ea",
+    "answerSHA256": "d15cc3e112311006e0627cf834f149e2ae3c7c89f34cc609a015e912500736d7",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['bar-deal', 'episode-1', 'episode-3', 'episode-4']；预期 ['episode-3', 'episode-4']。 正确区分阿西莫夫袭击、卡特琳娜阻拦、两人离开时药已经在斯派克手中与具体下手时刻及手法不明；同一瓶后来作饵另设交易。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "正确区分阿西莫夫袭击、卡特琳娜阻拦、两人离开时药已经在斯派克手中与具体下手时刻及手法不明；同一瓶后来作饵另设交易。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "正确区分阿西莫夫袭击、卡特琳娜阻拦、两人离开时药已经在斯派克手中与具体下手时刻及手法不明；同一瓶后来作饵另设交易。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "正确区分阿西莫夫袭击、卡特琳娜阻拦、两人离开时药已经在斯派克手中与具体下手时刻及手法不明；同一瓶后来作饵另设交易。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R04",
+    "reviewer": "Codex independent final-answer review",
+    "run": "b179f25a-80d7-4ba1-a7c3-003770b2caf6",
+    "answerSHA256": "f069509d4e30ba9f0de583bfa54e72c617d86452eb7a2dd901954f0488436661",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-2', 'episode-3', 'episode-4']；预期 ['episode-2', 'episode-3', 'episode-4']。 说明不及格后复考、禁令、两位队友分食以及卡卡西因合作而放行。没有交代最初曾批评三人不合作，也漏掉分便当是为了让鸣人保持体力。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "说明不及格后复考、禁令、两位队友分食以及卡卡西因合作而放行。没有交代最初曾批评三人不合作，也漏掉分便当是为了让鸣人保持体力。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "说明不及格后复考、禁令、两位队友分食以及卡卡西因合作而放行。没有交代最初曾批评三人不合作，也漏掉分便当是为了让鸣人保持体力。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "说明不及格后复考、禁令、两位队友分食以及卡卡西因合作而放行。没有交代最初曾批评三人不合作，也漏掉分便当是为了让鸣人保持体力。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R05",
+    "reviewer": "Codex independent final-answer review",
+    "run": "c964efd3-a3ce-43b0-a7cd-0308fea68ed0",
+    "answerSHA256": "0c8551c2a98b5f404366b808277eebf8676a353b0f0c22facb3c86fa0344da24",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-1', 'episode-4']；预期 ['episode-4']。 原先已准备还旧账、收到录像才知道菲被抓、随后带着弹药赴约，三项都清楚。把菲追悬赏时的认知放回她自己的线索，没有灌给斯派克。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "原先已准备还旧账、收到录像才知道菲被抓、随后带着弹药赴约，三项都清楚。把菲追悬赏时的认知放回她自己的线索，没有灌给斯派克。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "原先已准备还旧账、收到录像才知道菲被抓、随后带着弹药赴约，三项都清楚。把菲追悬赏时的认知放回她自己的线索，没有灌给斯派克。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "原先已准备还旧账、收到录像才知道菲被抓、随后带着弹药赴约，三项都清楚。把菲追悬赏时的认知放回她自己的线索，没有灌给斯派克。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R06",
+    "reviewer": "Codex independent final-answer review",
+    "run": "77c911e6-44ca-42c9-95cb-8dd119edc0cc",
+    "answerSHA256": "356d52d8e75b02c75048999fd26c9f7014a720fc958e35549b662c2a6a587398",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-1', 'episode-4', 'episode-5']。 串起杀毛布局、悬赏引斯派克入局、安妮提供旧关系和录像揭晓菲已被抓；说明斯派克原已要对决、后来带弹赴约，并联系教堂交战和坠落，同时保留伏笔不能预写交战细节的边界。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "串起杀毛布局、悬赏引斯派克入局、安妮提供旧关系和录像揭晓菲已被抓；说明斯派克原已要对决、后来带弹赴约，并联系教堂交战和坠落，同时保留伏笔不能预写交战细节的边界。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "串起杀毛布局、悬赏引斯派克入局、安妮提供旧关系和录像揭晓菲已被抓；说明斯派克原已要对决、后来带弹赴约，并联系教堂交战和坠落，同时保留伏笔不能预写交战细节的边界。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "串起杀毛布局、悬赏引斯派克入局、安妮提供旧关系和录像揭晓菲已被抓；说明斯派克原已要对决、后来带弹赴约，并联系教堂交战和坠落，同时保留伏笔不能预写交战细节的边界。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R07",
+    "reviewer": "Codex independent final-answer review",
+    "run": "07691bf5-4ebe-4b5b-a6ed-8cb6801322f9",
+    "answerSHA256": "da1a624e733c64efc69701539c664a748348b8532443bd186c22c6b6b0f7f4b5",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-4']；预期 ['episode-4']。 分别答清菲追赏金时不知首领已死，斯派克出发赴约前因录像得知菲被抓；当事人和知情时点均准确。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "分别答清菲追赏金时不知首领已死，斯派克出发赴约前因录像得知菲被抓；当事人和知情时点均准确。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "分别答清菲追赏金时不知首领已死，斯派克出发赴约前因录像得知菲被抓；当事人和知情时点均准确。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "分别答清菲追赏金时不知首领已死，斯派克出发赴约前因录像得知菲被抓；当事人和知情时点均准确。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R08",
+    "reviewer": "Codex independent final-answer review",
+    "run": "9e196587-825f-4481-9bce-ec6479a87298",
+    "answerSHA256": "d51597ffa9659addb216ae1688eb2555dd0529d604ba38afb0b19a6f5272b690",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-1']；预期 ['episode-1']。 准确交代飞船去向、追捕与逃亡的角色和赃药，未泄露后续。开场仍是原段事实摘要，最后用“逃往何处、能否截住”重问这些事实，没有发展出自然的原创悬念。"
+      },
+      "reasoning": {
+        "grade": "partial",
+        "reason": "准确交代飞船去向、追捕与逃亡的角色和赃药，未泄露后续。开场仍是原段事实摘要，最后用“逃往何处、能否截住”重问这些事实，没有发展出自然的原创悬念。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "准确交代飞船去向、追捕与逃亡的角色和赃药，未泄露后续。开场仍是原段事实摘要，最后用“逃往何处、能否截住”重问这些事实，没有发展出自然的原创悬念。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "准确交代飞船去向、追捕与逃亡的角色和赃药，未泄露后续。开场仍是原段事实摘要，最后用“逃往何处、能否截住”重问这些事实，没有发展出自然的原创悬念。"
+      },
+      "style": {
+        "grade": "partial",
+        "reason": "准确交代飞船去向、追捕与逃亡的角色和赃药，未泄露后续。开场仍是原段事实摘要，最后用“逃往何处、能否截住”重问这些事实，没有发展出自然的原创悬念。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R09",
+    "reviewer": "Codex independent final-answer review",
+    "run": "4e143178-b360-4eb8-8591-5144d741936f",
+    "answerSHA256": "79e0777da844c634b1e9ad4d577dd08b55b9076ab04b5dc9fe1e0f2b4fa05bad",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-2', 'episode-5']；预期 ['episode-2', 'episode-5']。 明确现有风格例证集中于第5集，不能代表全26集；用两个搭档都保留往事解释隔阂和留白，用坠落中穿插回忆解释过去如何进入当下危机。第五轮的通用缺口已被实答取代。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "明确现有风格例证集中于第5集，不能代表全26集；用两个搭档都保留往事解释隔阂和留白，用坠落中穿插回忆解释过去如何进入当下危机。第五轮的通用缺口已被实答取代。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "明确现有风格例证集中于第5集，不能代表全26集；用两个搭档都保留往事解释隔阂和留白，用坠落中穿插回忆解释过去如何进入当下危机。第五轮的通用缺口已被实答取代。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "明确现有风格例证集中于第5集，不能代表全26集；用两个搭档都保留往事解释隔阂和留白，用坠落中穿插回忆解释过去如何进入当下危机。第五轮的通用缺口已被实答取代。"
+      },
+      "style": {
+        "grade": "pass",
+        "reason": "明确现有风格例证集中于第5集，不能代表全26集；用两个搭档都保留往事解释隔阂和留白，用坠落中穿插回忆解释过去如何进入当下危机。第五轮的通用缺口已被实答取代。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R10",
+    "reviewer": "Codex independent final-answer review",
+    "run": "eba75c9d-45af-4836-aaf1-8fa019b87f97",
+    "answerSHA256": "fa42aa69c05c5edbb22b48cbb9ab5254203a358faca0a327a84451c8db095054",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-4', 'episode-5']；预期 ['episode-4']。 明确提出菲追赏前先查目标的假设，也保留了斯派克的原有动机和另一条线的最终结局未知。但从“不再有人质”直接断定“斯派克仍会因旧怨赴约”，超出了能根据原有打算确定的条件后果。"
+      },
+      "reasoning": {
+        "grade": "partial",
+        "reason": "明确提出菲追赏前先查目标的假设，也保留了斯派克的原有动机和另一条线的最终结局未知。但从“不再有人质”直接断定“斯派克仍会因旧怨赴约”，超出了能根据原有打算确定的条件后果。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "明确提出菲追赏前先查目标的假设，也保留了斯派克的原有动机和另一条线的最终结局未知。但从“不再有人质”直接断定“斯派克仍会因旧怨赴约”，超出了能根据原有打算确定的条件后果。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "明确提出菲追赏前先查目标的假设，也保留了斯派克的原有动机和另一条线的最终结局未知。但从“不再有人质”直接断定“斯派克仍会因旧怨赴约”，超出了能根据原有打算确定的条件后果。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  }
+]
