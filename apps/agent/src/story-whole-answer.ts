@@ -225,6 +225,8 @@ export async function wholeAnswer({question, language, context, cards, primaryId
   const bounds = timeBounds(sources)
   const installments = cards.map((card,i)=>installmentKeys([card.title,card.text,sources[i].sourceLabel].join(' ')))
   const input = {question, language, context:location, intent, allowedTypes, primarySources, sources,
+    ...(intent.mode === 'storytelling' && {storytelling:
+      '选一个已有的矛盾或独特物件切入，把相冲突的行动或目标连起来。勿顺着来源每句只换几个词，或在讲完行动后再介绍资料。悬念应由具体细节引出，留下尚未揭晓的事，不要重复已知结局或把同行者写成共同实施某项动作。'}),
     ...(bounds.length && {completionBy:bounds.map(({index,text})=>({index,text})),
       timeInstruction:'completionBy 的文字只记录到该观察点时已经发生的事。区分已证实的动作和不详的确切时刻、方式。'})}
   const byId = new Map(cards.map(card=>[card.id,card]))
