@@ -428,12 +428,13 @@ function quotesSameAction(original: string, requirement: Event, excerpt: string)
   return false
 }
 
-export async function checkStoryContinuity({question, cards, items, castNames = [], plan, stage, phase}: {
+export async function checkStoryContinuity({question, cards, items, castNames = [], plan, stage, phase, examplesOptional = false}: {
   question: string
   cards: Assertion[]
   items: Segment[]
   castNames?: readonly string[]
   plan?: StoryContinuityPlan
+  examplesOptional?: boolean
   stage: string
   phase: Phase
 }): Promise<{issues: string[]; invalidSegment?: number}> {
@@ -445,13 +446,13 @@ export async function checkStoryContinuity({question, cards, items, castNames = 
   const identityIssue = actionIdentityIssue(items,cards,names)
   if (identityIssue) return identityIssue
   const links = narrativeLinkQuestion.test(question)
-  if (onlyChallengesInference(question) || !required.length && !links) return {issues:[]}
+  if (onlyChallengesInference(question) || !required.length && !links && !examplesOptional) return {issues:[]}
 
   const indexes = new Map(cards.map((card,index)=>[card.id,index]))
   const segments = items.map((item,index)=>({index,type:item.type,text:item.text,
     cited:item.cardIds.flatMap(id=>{ const source = indexes.get(id); return source === undefined ? [] : [source] }),
   }))
-  const instructions = links ? checkInstructions + '\n' + narrativeLinkInstructions +
+  const instructions = examplesOptional ? checkInstructions + '\n本题可以选择有代表性的例子。独立核验每段读者实际看见的行动主体和跨段指代。候选人没有选用其他例子不构成漏答。返回空 coverage、空 omissions，按上述格式报告实际存在的 identity 问题。原问各方面是否答到由独立整篇审稿核对。' : links ? checkInstructions + '\n' + narrativeLinkInstructions +
     ' 独立重读两端原文。若正文和计划都只提意象或头尾结果，检查是否遗漏能解释它们如何衔接的已写行动；发现时按 omissions 返回。' : checkInstructions
   const report = await phase(stage+'-continuity',instructions,'verifier',{
     question, castNames:names, plan, segments, sources:finalSources(cards).filter(source=>source.assertionType === 'fact'),
@@ -483,7 +484,7 @@ export async function checkStoryContinuity({question, cards, items, castNames = 
     if (!seen.has(requirement.index)) issues.push(requiredIssue(requirement,cards))
   }
   const omissions = distinctEvents(Array.isArray(report.omissions) ? report.omissions : [],question,cards)
-  for (const event of omissions) issues.push(requiredIssue(event,cards))
+  if (!examplesOptional) for (const event of omissions) issues.push(requiredIssue(event,cards))
 
   let invalidSegment: number | undefined
   const identity = Array.isArray(report.identity) ? report.identity : []
