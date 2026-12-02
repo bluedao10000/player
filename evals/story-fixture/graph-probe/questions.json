@@ -1,0 +1,26 @@
+[
+  {
+    "id": "bebop-vial",
+    "work": "cowboy-bebop-tv",
+    "chapter": "asteroid-blues",
+    "scene": "",
+    "question": "斯派克手里那瓶药是怎么来的，后来又成了什么用场？",
+    "criterion": "说清离开的是阿西莫夫和卡特琳娜，斯派克已拿到一瓶药。再说明他用同一瓶药作饵，安排另一笔交易。不得无据补写何时、如何偷取。"
+  },
+  {
+    "id": "naruto-lunch",
+    "work": "naruto-tv-2002",
+    "chapter": "kakashis-decision",
+    "scene": "",
+    "question": "明明不许给鸣人送饭，为什么分便当这件事反倒让卡卡西判他们通过？",
+    "criterion": "佐助、小樱违令把便当交给队友恢复体力，卡卡西看到了三人合作并据此让他们通过。避免把给饭直接等同于一条自动通关规则。"
+  },
+  {
+    "id": "tidepost-watch",
+    "work": "tidepost",
+    "chapter": "last-ferry",
+    "scene": "",
+    "question": "渡船这一夜前后两次写到阿澪的怀表，结尾那一下跟开头是怎样呼应的？",
+    "criterion": "开头六点四十七分的分针颤动，末尾怀表往前走一格。把首尾呼应标作阅读解读，不发明停表的原因或港口制度。"
+  }
+]

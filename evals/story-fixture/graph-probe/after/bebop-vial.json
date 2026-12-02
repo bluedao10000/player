@@ -1,0 +1,293 @@
+{
+  "run": "af23039b-5bbb-4c8f-8221-04470094221a",
+  "client": "1228d8b9-ce26-4118-87b7-c1cdbf7acb8c",
+  "work": "cowboy-bebop-tv",
+  "version": 1,
+  "knowledgeSnapshot": "8426:8431:8426",
+  "question": "斯派克手里那瓶药是怎么来的，后来又成了什么用场？",
+  "chapter": "asteroid-blues",
+  "scene": "",
+  "anchor": "",
+  "status": "completed",
+  "answer": "阿西莫夫和卡特琳娜离开时，斯派克已经顺走了一瓶药，这就是那瓶药的来路。\n\n后来，斯派克拿这瓶药作饵，安排了另一笔交易，药瓶由此成了设局的筹码。",
+  "calls": [
+    {
+      "tool": "get_event_causes",
+      "query": "斯派克 药瓶 来源 用途",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": [
+        "cowboy-bebop-tv/1/assertion/33",
+        "cowboy-bebop-tv/1/assertion/29"
+      ]
+    }
+  ],
+  "citations": [
+    "cowboy-bebop-tv/1/assertion/33",
+    "cowboy-bebop-tv/1/assertion/29"
+  ],
+  "cards": {
+    "cowboy-bebop-tv/1/assertion/33": {
+      "id": "cowboy-bebop-tv/1/assertion/33",
+      "href": "/work/cowboy-bebop-tv/chapter/asteroid-blues#reading-episode-3",
+      "kind": "assertion",
+      "text": "阿西莫夫和卡特琳娜离开时，斯派克已经顺走了一瓶药。后来他拿这瓶药作饵，安排了另一笔交易。",
+      "links": [
+        {
+          "kind": "effect",
+          "targetId": "cowboy-bebop-tv/1/assertion/30",
+          "evidenceId": "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-4"
+        }
+      ],
+      "title": "Asteroid Blues",
+      "domain": "event",
+      "object": "probe-vial-bait-exchange",
+      "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1",
+      "subject": "spike",
+      "position": 3,
+      "predicate": "precondition",
+      "confidence": 1,
+      "evidenceIds": [
+        "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-3",
+        "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-4"
+      ],
+      "releaseOrder": 1,
+      "assertionType": "fact"
+    },
+    "cowboy-bebop-tv/1/assertion/29": {
+      "id": "cowboy-bebop-tv/1/assertion/29",
+      "href": "/work/cowboy-bebop-tv/chapter/asteroid-blues#reading-episode-3",
+      "kind": "assertion",
+      "text": "阿西莫夫和卡特琳娜离开时，斯派克已经拿到一瓶药；后来他拿它作饵，安排了另一笔交易。",
+      "title": "Asteroid Blues",
+      "domain": "event",
+      "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1",
+      "subject": "vial",
+      "position": 3,
+      "predicate": "cause",
+      "confidence": 1,
+      "evidenceIds": [
+        "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-3",
+        "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-4"
+      ],
+      "releaseOrder": 1,
+      "assertionType": "fact"
+    }
+  },
+  "case": "bebop-vial",
+  "pi": {
+    "models": [
+      "volcengine/kimi-k3.1-pro"
+    ],
+    "phases": [
+      {
+        "phase": "story/collect",
+        "status": "done"
+      },
+      {
+        "phase": "story/render",
+        "status": "done"
+      },
+      {
+        "phase": "story/check",
+        "status": "done"
+      }
+    ],
+    "toolCalls": [],
+    "errors": []
+  },
+  "readerResponse": {
+    "id": "1228d8b9-ce26-4118-87b7-c1cdbf7acb8c",
+    "status": "completed",
+    "answer": "阿西莫夫和卡特琳娜离开时，斯派克已经顺走了一瓶药，这就是那瓶药的来路。\n\n后来，斯派克拿这瓶药作饵，安排了另一笔交易，药瓶由此成了设局的筹码。",
+    "cards": [
+      {
+        "id": "cowboy-bebop-tv/1/assertion/33",
+        "href": "/work/cowboy-bebop-tv/chapter/asteroid-blues#reading-episode-3",
+        "kind": "assertion",
+        "text": "阿西莫夫和卡特琳娜离开时，斯派克已经顺走了一瓶药。后来他拿这瓶药作饵，安排了另一笔交易。",
+        "links": [
+          {
+            "kind": "effect",
+            "targetId": "cowboy-bebop-tv/1/assertion/30",
+            "evidenceId": "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-4"
+          }
+        ],
+        "title": "Asteroid Blues",
+        "domain": "event",
+        "object": "probe-vial-bait-exchange",
+        "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1",
+        "subject": "spike",
+        "position": 3,
+        "predicate": "precondition",
+        "confidence": 1,
+        "evidenceIds": [
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-3",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-4"
+        ],
+        "releaseOrder": 1,
+        "assertionType": "fact"
+      },
+      {
+        "id": "cowboy-bebop-tv/1/assertion/29",
+        "href": "/work/cowboy-bebop-tv/chapter/asteroid-blues#reading-episode-3",
+        "kind": "assertion",
+        "text": "阿西莫夫和卡特琳娜离开时，斯派克已经拿到一瓶药；后来他拿它作饵，安排了另一笔交易。",
+        "title": "Asteroid Blues",
+        "domain": "event",
+        "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1",
+        "subject": "vial",
+        "position": 3,
+        "predicate": "cause",
+        "confidence": 1,
+        "evidenceIds": [
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-3",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-4"
+        ],
+        "releaseOrder": 1,
+        "assertionType": "fact"
+      }
+    ]
+  },
+  "publishedGraphAtTurnSnapshot": {
+    "visibleHeads": 34,
+    "edges": [
+      {
+        "kind": "effect",
+        "source": {
+          "id": 33,
+          "key": "probe-vial-obtained",
+          "text": "阿西莫夫和卡特琳娜离开时，斯派克已经顺走了一瓶药。后来他拿这瓶药作饵，安排了另一笔交易。",
+          "work": "cowboy-bebop-tv",
+          "links": [
+            {
+              "id": 30,
+              "key": "probe-vial-bait-exchange",
+              "kind": "effect",
+              "evidence": {
+                "key": "evidence/episode-4",
+                "digest": "68d8756afc647fc76e9830af0eccb87077e8c559a79243655a61c59b875aa11b",
+                "chapter": "asteroid-blues"
+              }
+            }
+          ],
+          "domain": "event",
+          "object": "probe-vial-bait-exchange",
+          "reveal": {
+            "key": "evidence/episode-4",
+            "digest": "68d8756afc647fc76e9830af0eccb87077e8c559a79243655a61c59b875aa11b",
+            "chapter": "asteroid-blues"
+          },
+          "storyTo": null,
+          "subject": "spike",
+          "version": 1,
+          "evidence": [
+            {
+              "key": "evidence/episode-3",
+              "digest": "45cd1e2524460e4d7881f42cc51781639f9bc167ff505f951bb93d3846e422f7",
+              "chapter": "asteroid-blues"
+            },
+            {
+              "key": "evidence/episode-4",
+              "digest": "68d8756afc647fc76e9830af0eccb87077e8c559a79243655a61c59b875aa11b",
+              "chapter": "asteroid-blues"
+            }
+          ],
+          "awareness": null,
+          "predicate": "precondition",
+          "storyFrom": null,
+          "confidence": 1,
+          "provenance": {
+            "source": "editorial:folio/story-graph-probe/c66a7d18dfc4b1bf2d2c2fb2855d30a40ffbd92979734760dfecdef2cef09bbc"
+          },
+          "supersedes": 0,
+          "releaseOrder": 1,
+          "assertionType": "fact",
+          "narrativeOrder": null,
+          "awarenessStoryFrom": null,
+          "passages": [
+            {
+              "chapter": "asteroid-blues",
+              "key": "evidence/episode-3",
+              "text": "后来斯派克碰上卡特琳娜，直说自己是为赏金而来。阿西莫夫突然袭击他，幸亏卡特琳娜出手阻拦。两人离开时，谁也没留意到斯派克已经顺走了一瓶药。",
+              "digest": "45cd1e2524460e4d7881f42cc51781639f9bc167ff505f951bb93d3846e422f7",
+              "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1",
+              "sources": [
+                {
+                  "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1",
+                  "locator": "Asteroid Blues · Episode 1"
+                }
+              ]
+            },
+            {
+              "chapter": "asteroid-blues",
+              "key": "evidence/episode-4",
+              "text": "斯派克拿这瓶药作饵，安排了另一笔交易。帮派的人再次闯进来，阿西莫夫和卡特琳娜趁乱驾船逃走。斯派克紧追在后，前面却是警方的封锁线。阿西莫夫又一次拿起了药。",
+              "digest": "68d8756afc647fc76e9830af0eccb87077e8c559a79243655a61c59b875aa11b",
+              "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1",
+              "sources": [
+                {
+                  "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1",
+                  "locator": "Asteroid Blues · Episode 1"
+                }
+              ]
+            }
+          ]
+        },
+        "target": {
+          "id": 30,
+          "key": "probe-vial-bait-exchange",
+          "text": "斯派克把药瓶当作诱饵，安排了另一笔交易。",
+          "work": "cowboy-bebop-tv",
+          "links": null,
+          "domain": "event",
+          "object": "",
+          "reveal": {
+            "key": "evidence/episode-4",
+            "digest": "68d8756afc647fc76e9830af0eccb87077e8c559a79243655a61c59b875aa11b",
+            "chapter": "asteroid-blues"
+          },
+          "storyTo": null,
+          "subject": "spike",
+          "version": 1,
+          "evidence": [
+            {
+              "key": "evidence/episode-4",
+              "digest": "68d8756afc647fc76e9830af0eccb87077e8c559a79243655a61c59b875aa11b",
+              "chapter": "asteroid-blues"
+            }
+          ],
+          "awareness": null,
+          "predicate": "action",
+          "storyFrom": null,
+          "confidence": 1,
+          "provenance": {
+            "source": "editorial:folio/story-graph-probe/c66a7d18dfc4b1bf2d2c2fb2855d30a40ffbd92979734760dfecdef2cef09bbc"
+          },
+          "supersedes": 0,
+          "releaseOrder": 1,
+          "assertionType": "fact",
+          "narrativeOrder": null,
+          "awarenessStoryFrom": null,
+          "passages": [
+            {
+              "chapter": "asteroid-blues",
+              "key": "evidence/episode-4",
+              "text": "斯派克拿这瓶药作饵，安排了另一笔交易。帮派的人再次闯进来，阿西莫夫和卡特琳娜趁乱驾船逃走。斯派克紧追在后，前面却是警方的封锁线。阿西莫夫又一次拿起了药。",
+              "digest": "68d8756afc647fc76e9830af0eccb87077e8c559a79243655a61c59b875aa11b",
+              "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1",
+              "sources": [
+                {
+                  "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1",
+                  "locator": "Asteroid Blues · Episode 1"
+                }
+              ]
+            }
+          ]
+        },
+        "evidenceOrdinal": 1
+      }
+    ]
+  }
+}
