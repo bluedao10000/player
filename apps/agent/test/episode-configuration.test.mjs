@@ -25,6 +25,7 @@ test('new episodes inherit verified origins, evidence order and existing portrai
   const config = compileEpisode(template, located, draft)
   assert.equal(config.guide, template.guide.replace('#ep9', '#ep10'))
   assert.equal(config.art.sourceSHA, template.art.sourceSHA)
+  assert.equal(config.art.placement, 'scene')
   assert.equal(config.publishToReader, false)
   const portrait = { sourceSHA: 'b'.repeat(64), referenceURL: 'https://assets.example.test/existing.webp' }
   const withPortrait = { ...template, portraitReferences: { example: portrait } }

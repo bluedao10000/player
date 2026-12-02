@@ -88,6 +88,11 @@ export type ChapterCard = {
   image_credit?: string
   href: string
 }
+export function chapterLabel(work: Pick<WorldCard, 'format'>, chapter: Pick<ChapterCard, 'label'>) {
+  const label = chapter.label?.trim() || ''
+  if (work.format === 'film' && (!label || /^第\s*[0-9０-９]+\s*集$/u.test(label))) return '全片'
+  return label
+}
 export type SceneCard = {
   slug: string
   title: string
@@ -104,6 +109,8 @@ export type EpisodeIllustration = {
   name: string; chapter: string; block: string; anchor: string; image: string
 }
 export type WorldOverview = {
+  // Editorially verified against this edition's narrative order.
+  opening_scene?: { slug: string; story_order: 1 }
   world_setting?: string
   completed_scope: {first: number; last: number; picks: EpisodeIllustration[]} | null
   reader_intro: { premise: string; setting: string } | null

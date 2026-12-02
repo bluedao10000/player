@@ -1,5 +1,6 @@
 import { imageUrl } from '../../lib/images'
 import type { ChapterDetail, CharacterDetail, SceneDetail, WorldOverview } from '@anime/shared/knowledge'
+import { overviewHero } from '../worlds/work-selection'
 import { siteOrigin, siteTitle } from '../../site'
 
 const language = 'zh-CN'
@@ -11,7 +12,7 @@ export function publicUrl(href: string) {
 const ref = (href: string) => ({ '@id': publicUrl(href) })
 
 
-function worldEntity(work: WorldOverview['work']) {
+function worldEntity(work: WorldOverview['work'], image?: string) {
   return {
     '@type': work.origin === 'original' ? 'CreativeWork'
       : work.format === 'film' ? 'Movie' : 'CreativeWorkSeries',
@@ -19,7 +20,7 @@ function worldEntity(work: WorldOverview['work']) {
     url: publicUrl(work.href),
     name: work.title,
     description: work.intro,
-    image: imageUrl(work.hero_asset_key),
+    image,
   }
 }
 
@@ -72,10 +73,12 @@ function pageHead(
   }
 }
 
-export function workHead({ work, reader_intro }: WorldOverview) {
+export function workHead(world: WorldOverview) {
+  const { work, reader_intro } = world
   const description = reader_intro?.premise || work.intro
+  const image = imageUrl(overviewHero(world))
   return pageHead(work.href, siteTitle(work.title + ' · 作品世界'), description,
-    [{ name: work.title, href: work.href }], worldEntity(work), imageUrl(work.hero_asset_key))
+    [{ name: work.title, href: work.href }], worldEntity(work, image), image)
 }
 
 export function characterHead({ work, character, intro }: CharacterDetail) {

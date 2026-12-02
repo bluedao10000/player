@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
+  chapterLabel,
   worldScene,
   type ChapterCard,
   type CharacterCard,
@@ -15,17 +16,8 @@ import { guestPositions } from '../post/progress'
 import { useAccount } from '../reader/account'
 import { useBrowserRecord } from '../reader/bookmarks'
 import { readableChapters, scopeOf } from './work-chat-data'
+import { matchesWorkScene, overviewHero, workOpening, type WorkSelection } from './work-selection'
 import './work-overview.css'
-
-type Selection = { chapter?: ChapterCard; scene?: SceneCard }
-
-export function workSelection(world: WorldOverview, search: URLSearchParams): Selection {
-  const chapter = readableChapters(world).find((item) => item.slug === search.get('chapter'))
-  const scene = world.scenes.find(
-    (item) => item.slug === search.get('scene') && item.chapter_slug === chapter?.slug,
-  )
-  return { chapter, scene }
-}
 
 function askHref(work: string, chapter?: ChapterCard, scene?: SceneCard) {
   const query = new URLSearchParams({ explore: '1' })
@@ -163,7 +155,7 @@ function Gallery({ world, chapters }: { world: WorldOverview; chapters: ChapterC
           <GalleryChapter
             key={chapter.slug}
             chapter={chapter}
-            label={chapter.label || (world.work.format === 'film' ? '全片' : '章节')}
+            label={chapterLabel(world.work, chapter) || '章节'}
             shots={unique}
           />
         )
@@ -178,7 +170,7 @@ export function WorkOverview({
   initialScene,
 }: {
   world: WorldOverview
-  selected: Selection
+  selected: WorkSelection
   initialScene?: SceneDetail
 }) {
   const { work } = world
@@ -194,21 +186,19 @@ export function WorkOverview({
   const resume = positions
     ?.filter((p) => chapters.some((c) => c.href === p.href))
     .sort((a, b) => b.recordedAt - a.recordedAt)[0]
-  const chapter = selected.chapter || chapters.find((c) => c.href === resume?.href) || chapters[0]
-  const scenes = world.scenes.filter((s) => s.chapter_slug === chapter?.slug)
-  const scene = selected.scene || scenes[0]
-  const showSceneArt = scene?.image && imageUrl(scene.image) !== imageUrl(work.hero_asset_key)
+  const opening = workOpening(world)
+  const hero = overviewHero(world, opening.scene)
+  const chapter = selected.chapter || opening.chapter || chapters[0]
+  const scene = selected.scene || (!selected.chapter ? opening.scene : undefined)
+  const otherScenes = world.scenes.filter(s => s.chapter_slug === chapter?.slug && s !== scene)
+  const showSceneArt = scene?.image && imageUrl(scene.image) !== imageUrl(hero)
   const [loaded, setLoaded] = useState(initialScene)
-  const matches = (p?: SceneDetail) =>
-    p?.work.slug === work.slug &&
-    p?.work.revision === work.revision &&
-    p?.scene.slug === scene?.slug &&
-    p?.chapter.slug === chapter?.slug
-  const detail = matches(loaded) ? loaded : matches(initialScene) ? initialScene : undefined
+  const detail = matchesWorkScene(work, chapter, selected.scene, loaded) ? loaded
+    : matchesWorkScene(work, chapter, selected.scene, initialScene) ? initialScene : undefined
   useEffect(() => {
-    if (!scene || detail) return
+    if (!selected.scene || detail) return
     let current = true
-    worldScene(work.slug, scene.slug)
+    worldScene(work.slug, selected.scene.slug)
       .then((data) => {
         if (current) setLoaded(data)
       })
@@ -218,7 +208,7 @@ export function WorkOverview({
     return () => {
       current = false
     }
-  }, [work.slug, scene?.slug, detail])
+  }, [work.slug, selected.scene?.slug, detail])
   const scope = scopeOf(world, chapters.length)
   const setting = world.reader_intro?.setting || world.world_setting
   const hasGallery = chapters.some(
@@ -228,6 +218,7 @@ export function WorkOverview({
       world.completed_scope?.picks.some((p) => p.chapter === c.slug && p.image && p.anchor),
   )
   const film = work.format === 'film'
+  const label = chapter ? chapterLabel(work, chapter) : ''
   const navigation: [string, string, IconName][] = [['overview', '概览', 'compass']]
   if (chapters.length) navigation.push(['chapters', film ? '片段' : '章节', 'book'])
   if (world.characters.length) navigation.push(['characters', '角色', 'people'])
@@ -243,11 +234,11 @@ export function WorkOverview({
   return (
     <Layout active="works">
       <div className="work-overview" id="overview">
-        <header className={'wo-hero' + (work.hero_asset_key ? ' wo-illustrated' : '')}>
-          {work.hero_asset_key && (
+        <header className={'wo-hero' + (hero ? ' wo-illustrated' : '')}>
+          {hero && (
             <ResponsiveArtwork
               className="wo-hero-art"
-              reference={work.hero_asset_key}
+              reference={hero}
               sizes="min(100vw, 1280px)"
               alt=""
               fetchPriority="high"
@@ -259,8 +250,8 @@ export function WorkOverview({
               {scope && <span>{scope}</span>}
             </p>
             <h1>{work.title}</h1>
-            {(work.intro || world.reader_intro?.premise) && (
-              <p className="wo-deck">{work.intro || world.reader_intro?.premise}</p>
+            {(world.reader_intro?.premise || work.intro) && (
+              <p className="wo-deck">{world.reader_intro?.premise || work.intro}</p>
             )}
             <div className="wo-actions">
               {readingHref && (
@@ -292,27 +283,16 @@ export function WorkOverview({
           <div className="wo-flow">
             {chapter && (
               <section className="wo-opening">
-                <small className="wo-label">{film ? '全片导读' : chapter.label || '当前章节'}</small>
+                <small className="wo-label">{label === '全片' ? '全片导读' : label || '当前章节'}</small>
                 <h2>
                   <a href={chapter.href}>{chapter.title}</a>
                 </h2>
-                <p>{chapter.intro}</p>
-                {!scene && chapter.image && (
-                  <details className="wo-gallery-row">
-                    <summary>查看{film ? '全片' : '本篇'}插画</summary>
-                    <ResponsiveArtwork
-                      reference={chapter.image}
-                      alt={chapter.image_caption || chapter.title}
-                      sizes="(max-width: 680px) 90vw, 620px"
-                      loading="lazy"
-                    />
-                  </details>
-                )}
+                {(selected.chapter || opening.chapter) && <p>{chapter.intro}</p>}
               </section>
             )}
             {scene && (
               <section id="current-scene" className="wo-scene">
-                <a className="wo-scene-art" href={scene.href}>
+                <a className="wo-scene-art" href={openScene(scene)}>
                   {showSceneArt && (
                     <ResponsiveArtwork
                       key={scene.image}
@@ -329,7 +309,7 @@ export function WorkOverview({
                 </a>
                 <div className="wo-scene-copy">
                   <h2>
-                    <a href={scene.href}>{scene.title}</a>
+                    <a href={openScene(scene)}>{scene.title}</a>
                   </h2>
                   {detail?.scene.text && <p>{detail.scene.text}</p>}
                   {showSceneArt && scene.image_credit && (
@@ -349,13 +329,11 @@ export function WorkOverview({
                 </div>
               </section>
             )}
-            {scenes.length > 1 && (
+            {otherScenes.length > 0 && (
               <details className="wo-gallery-row">
-                <summary>本篇其他场景</summary>
+                <summary>{scene ? '本篇其他场景' : '本篇场景'}</summary>
                 <ul>
-                  {scenes
-                    .filter((s) => s !== scene)
-                    .map((s) => (
+                  {otherScenes.map((s) => (
                       <li key={s.slug}>
                         <a href={openScene(s)}>{s.title}</a>
                       </li>
@@ -370,7 +348,7 @@ export function WorkOverview({
                 <h2>{scene ? '当前场景' : '当前章节'}</h2>
                 <a className="wo-current" href={scene?.href || chapter.href}>
                   <small>
-                    {chapter.label} · {chapter.title}
+                    {label} · {chapter.title}
                   </small>
                   <b>{scene?.title || chapter.title}</b>
                   {scene?.place && (
@@ -457,7 +435,7 @@ export function WorkOverview({
                   {chapters.map((c) => (
                     <li key={c.slug}>
                       <a href={c.href}>
-                        <small>{c.label}</small>
+                        <small>{chapterLabel(work, c)}</small>
                         <b>{c.title}</b>
                         <Icon name="arrow" size={16} />
                       </a>

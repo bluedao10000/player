@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import sharp from 'sharp'
-import { artPlacements, layoutPreview } from '../src/art-direction.ts'
+import { artPlacements, identityConstraint, narrativeConstraint, layoutArtifacts } from '../src/art-direction.ts'
 import { BACKGROUND_CONTEXT as ctx } from '@earendil-works/chord/context'
 import { createModels } from '@earendil-works/pi-ai/models'
 import { createRegistry, Harness } from '@earendil-works/pi-durable'
@@ -15,11 +15,13 @@ test('each explicit placement prepares its desktop and phone crop, including off
   const input = await sharp({create:{width:180,height:240,channels:3,background:'#702322'}})
     .composite([{input:await sharp({create:{width:180,height:80,channels:3,background:'#2b8275'}}).png().toBuffer(),top:160,left:0}]).png().toBuffer()
   for (const [use,{desktop,phone}] of Object.entries(artPlacements)) {
-    const preview = await layoutPreview(input,use,50,'小镇 & 码头')
-    const info = await sharp(preview).metadata()
-    assert.deepEqual([info.width,info.height],[desktop[0], desktop[1]+12+phone[1]],use)
+    const preview = await layoutArtifacts(input,use,50,'小镇 & 码头')
+    for (const [bytes, size] of [[preview.desktop, desktop], [preview.phone, phone], [preview.reviewPreview, [desktop[0], desktop[1]+12+phone[1]]]]) {
+      const { width, height, format } = await sharp(bytes).metadata()
+      assert.deepEqual([width, height, format], [...size, 'jpeg'], use)
+    }
   }
-  assert.notDeepEqual(await layoutPreview(input,'hero',0,'小镇'),await layoutPreview(input,'hero',100,'小镇'))
+  assert.notDeepEqual(await layoutArtifacts(input,'hero',0,'小镇'),await layoutArtifacts(input,'hero',100,'小镇'))
 })
 
 test('Pi binds two independent portrait digests in order and keeps the evidence on retry', async t => {
@@ -54,6 +56,7 @@ test('Pi binds two independent portrait digests in order and keeps the evidence 
   assert.match(redraw, /两人还在走向柜台/)
   assert.match(generationPrompt(job),/左侧为旅人，右侧为邮差/)
   await assert.rejects(mediaStatus(harness,{...job,art:{...art,placement:'portrait'}}),/无效图片任务/)
+  await assert.rejects(mediaStatus(harness,{...job,art:{...art,placement:'interaction',companion:undefined}}),/无效图片任务/)
   const settled=async input=>{
     for(let i=0;i<200;i++){
       const receipt=await mediaStatus(harness,input)
@@ -74,10 +77,19 @@ test('Pi binds two independent portrait digests in order and keeps the evidence 
   // Exercise the same multipart request and on-disk receipt as a generation worker.
   const { openUsage } = await import('../src/model-api.ts')
   openUsage(dir)
-  const generatedImage = await sharp({ create: { width: 1536, height: 1024, channels: 3, background: '#345' } }).png().toBuffer()
+  const responseImages = new Map()
+  async function providerImage(size) {
+    if (!responseImages.has(size)) {
+      const [width, height] = size.split('x').map(Number)
+      responseImages.set(size, await sharp({ create: { width, height, channels: 3, background: '#345' } }).png().toBuffer())
+    }
+    return responseImages.get(size)
+  }
+  const generatedImage = await providerImage('1536x1024')
   const settings = {
     MEDIA_AI_MODE: 'direct', MEDIA_AI_API_KEY: 'test', MEDIA_AI_BASE_URL: 'https://images.test/v1',
     VISION_AI_API_KEY: 'test', VISION_AI_BASE_URL: 'https://vision.test/v1',
+    MAGPIE_BASE_URL: 'http://127.0.0.1:3425/v1', MAGPIE_IMAGE_MODEL: 'fixture/gateway-image',
   }
   for (const [key, value] of Object.entries(settings)) {
     const original = process.env[key]
@@ -94,9 +106,14 @@ test('Pi binds two independent portrait digests in order and keeps the evidence 
       const verdict = { violations: [], reason: '两位人物的步态与原句相符。', focus: 50 }
       return Response.json({ output: [{ content: [{ text: JSON.stringify(verdict) }] }] })
     }
+    if (process.env.MEDIA_AI_MODE === 'magpie') {
+      assert.equal(url, 'http://127.0.0.1:3425/v1/images/edits')
+      assert.equal(init.body.get('size'), '1536x1024')
+      return Response.json({ model: 'fixture/gateway-image', data: [{ b64_json: (await providerImage('1500x1000')).toString('base64') }] })
+    }
     assert.equal(url, 'https://images.test/v1/images/edits')
     sentPrompt = init.body.get('prompt')
-    return Response.json({ data: [{ b64_json: generatedImage.toString('base64') }] })
+    return Response.json({ data: [{ b64_json: (await providerImage(init.body.get('size'))).toString('base64') }] })
   })
   const generated = await settled({ ...job, step: 'generate', referenceSHA: receipt.result.reference_sha })
   assert.equal(generated.state, 'done', JSON.stringify(generated))
@@ -109,4 +126,51 @@ test('Pi binds two independent portrait digests in order and keeps the evidence 
   const reviewed = await settled({ ...job, step: 'review', referenceSHA: receipt.result.reference_sha })
   assert.equal(reviewed.state, 'done', JSON.stringify(reviewed))
   assert.equal(sentReview, reviewPrompt(job))
+
+  const uses = [
+    ['hero', '环境远景'], ['chapter', '交代本话开局'], ['scene', '一个瞬间'],
+    ['reference', '中性光呈现全身或半身'], ['expression', '头肩近景'],
+    ['action', '交代发力和运动方向'], ['interaction', '同一镜头容纳两人'], ['environment', '广角远景'],
+  ]
+  for (const [index, [placement, framing]] of uses.entries()) {
+    const companion = placement === 'interaction' ? art.companion : undefined
+    const input = { ...job, slot: index + 2, art: { ...art, placement, companion } }
+    const reference = await settled(input)
+    assert.equal(reference.state, 'done')
+    const work = { ...input, referenceSHA: reference.result.reference_sha }
+    const generation = await settled({ ...work, step: 'generate' })
+    assert.equal(generation.state, 'done', JSON.stringify(generation))
+    assert.ok(sentPrompt.includes(framing), placement)
+    const layoutReview = await settled({ ...work, step: 'review' })
+    assert.equal(layoutReview.state, 'done', JSON.stringify(layoutReview))
+    assert.ok(sentReview.includes(framing), placement)
+    for (const prompt of [sentPrompt, sentReview]) {
+      assert.ok(prompt.includes(identityConstraint) && prompt.includes(narrativeConstraint))
+      if (companion) assert.match(prompt, /左侧为旅人，右侧为邮差/)
+    }
+  }
+
+  process.env.MEDIA_AI_MODE = 'magpie'
+  const gatewayJob = { ...job, batch: 'cfg-2', art: { ...art, placement: 'scene' } }
+  const ref = await settled(gatewayJob)
+  assert.equal(ref.state, 'done')
+  const scoped = { ...gatewayJob, referenceSHA: ref.result.reference_sha }
+  const gateway = await settled({ ...scoped, step: 'generate' })
+  assert.equal(gateway.state, 'done', JSON.stringify(gateway))
+  const size = async name => {
+    const { width, height, format } = await sharp(await readFile(join(dir, name))).metadata()
+    return [width, height, format]
+  }
+  assert.deepEqual(await size(gateway.result.native_image), [1500, 1000, 'png'])
+  assert.deepEqual(await size(gateway.result.image), [1536, 1024, 'png'])
+  assert.deepEqual(await size(gateway.result.phone), [358, 225, 'jpeg'])
+  assert.deepEqual(await size(gateway.result.desktop), [550, 344, 'jpeg'])
+  const recrop = await settled({ ...scoped, step: 'recrop', focus: 10 })
+  assert.equal(recrop.state, 'done')
+  assert.match(recrop.result.phone, /-crop1\.jpg$/)
+  assert.deepEqual(await size(recrop.result.phone), [358, 225, 'jpeg'])
+  const recheck = await settled({ ...scoped, step: 'recheck', focus: 10 })
+  assert.equal(recheck.result.review_preview, recrop.result.review_preview)
+  assert.deepEqual(await size(recheck.result.review_preview), [550, 581, 'jpeg'])
+
 })

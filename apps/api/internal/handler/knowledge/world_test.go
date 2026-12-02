@@ -62,6 +62,27 @@ func TestWorldReadingPath(t *testing.T) {
 	if err := db.QueryRow(ctx, sqltest.WorldRevision).Scan(&v, &revision); err != nil || revision != 1 {
 		t.Fatalf("reimport: %d %v", revision, err)
 	}
+	for _, opening := range []struct {
+		slug string
+		want bool
+	}{{"missing-scene", false}, {"unstamped-letter", true}} {
+		if _, err := db.Exec(ctx, sqltest.RegisterTestOpening, v, opening.slug); err != nil {
+			t.Fatal(err)
+		}
+		var card struct {
+			Opening struct {
+				Slug       string
+				StoryOrder int `json:"story_order"`
+			} `json:"opening_scene"`
+		}
+		if err := json.Unmarshal(get("tidepost", 200), &card); err != nil {
+			t.Fatal(err)
+		}
+		if (card.Opening.Slug == opening.slug && card.Opening.StoryOrder == 1) != opening.want {
+			t.Fatalf("incorrect opening evidence projection: %+v", card.Opening)
+		}
+	}
+
 	// Edit only the isolated test schema. Insert a preface and a second scene
 	// pointing into the same paragraph. Both old links must still find that text.
 	exec := func(sql string) {

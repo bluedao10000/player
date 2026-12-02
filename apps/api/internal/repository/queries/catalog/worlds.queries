@@ -23,7 +23,11 @@ SELECT jsonb_build_object('items',coalesce(jsonb_agg(w.card || jsonb_build_objec
     FROM home_world_slots h JOIN published_worlds w USING(work_id)
 
 -- name: World
-SELECT editor_public_profile(p,$1,'world/setting') FROM editor_raw_overview($1) p WHERE p IS NOT NULL
+SELECT editor_public_profile(p,$1,'world/setting') ||
+ coalesce((SELECT jsonb_build_object('opening_scene',jsonb_build_object('slug',o.scene_slug,'story_order',1))
+ FROM work_worlds w JOIN edition_opening_scenes o ON o.version_id=w.version_id
+ WHERE w.slug=$1 AND p->'scenes' @> jsonb_build_array(jsonb_build_object('slug',o.scene_slug))),'{}')
+FROM editor_raw_overview($1) p WHERE p IS NOT NULL
 
 -- name: Character
 SELECT editor_public_profile(p,$1,'person/'||$2) FROM editor_raw_person($1,$2) p WHERE p IS NOT NULL

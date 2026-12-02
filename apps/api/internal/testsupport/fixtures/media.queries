@@ -41,3 +41,18 @@ UPDATE media_candidates SET stage='held' WHERE slot NOT IN (2,3)
 
 -- name: AgeProviderRetry
 UPDATE media_steps SET finished_at=now()-interval '31 seconds' WHERE slot=3 AND step='generate' AND attempt=1
+
+-- name: PauseBuiltinMedia
+UPDATE media_candidates SET stage='held' WHERE art_job IS NULL
+
+-- name: FinishedConfiguredMedia
+SELECT count(*) FROM media_candidates WHERE art_job IS NOT NULL AND stage IN ('passed','failed','held')
+
+-- name: ConfiguredMediaStates
+SELECT coalesce(jsonb_agg(jsonb_build_array(batch,position,stage,reason) ORDER BY slot),'[]') FROM media_candidates WHERE art_job IS NOT NULL
+
+-- name: SceneFixtureAcceptance
+SELECT v.id,v.picks FROM visible_reader_scopes v WHERE v.topic=$1
+
+-- name: SceneFixtureGaps
+SELECT a.checks FROM scope_heads h JOIN scope_acceptances a ON a.id=h.latest WHERE h.topic=$1

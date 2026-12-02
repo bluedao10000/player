@@ -26,3 +26,5 @@ var (
 	TidepostOpsMappingCount     = worldSourceQueries["TidepostOpsMappingCount"]
 	ForceWorldReimport          = worldSourceQueries["ForceWorldReimport"]
 )
+
+var RegisterTestOpening = worldSourceQueries["RegisterTestOpening"]
