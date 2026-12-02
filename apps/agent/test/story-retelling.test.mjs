@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { reusesNarration } from '../src/story-retelling.ts'
+import { reusesNarration, reusedNarrationAt } from '../src/story-retelling.ts'
 import { wholeAnswer } from '../src/story-whole-answer.ts'
 
 const names=['华城铁路办事处','小云','郁舟']
@@ -46,4 +46,10 @@ test('quoted words and names cannot alone make an original retelling look copied
   const bogusQuote=[fact('“郁舟从窗里递出最后一张车票”，“车站里响起了第二遍广播”，“直到此刻，小云才发现票背面印着昨天的日期”。')]
   assert.equal(reusesNarration(bogusQuote,sources,names),true)
   assert.equal(reusesNarration([fact('他们在白石车站等着。')],sources,names),false)
+})
+
+
+test('locates copied prose after an original paragraph for a targeted repair',()=>{
+  const draft=[fact('要走出这扇门，光有票可不成。'),fact(sources[1].text)]
+  assert.equal(reusedNarrationAt(draft,sources,names),1)
 })
