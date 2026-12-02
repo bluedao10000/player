@@ -165,7 +165,7 @@ func TestReaderStoryBoundaries(t *testing.T) {
 	link.Reveal = early[2].Ref
 	link.Links = []story.Link{{Kind: "payoff", Key: event.Key, ID: eventID, Evidence: early[2].Ref}}
 	var snapshot string
-	if err := db.QueryRow(ctx, "SELECT pg_current_snapshot()::text").Scan(&snapshot); err != nil {
+	if err := db.QueryRow(ctx, fixtures.StorySnapshot).Scan(&snapshot); err != nil {
 		t.Fatal(err)
 	}
 	linkID, err := story.Propose(ctx, db, link, "editor")
@@ -211,7 +211,7 @@ func TestReaderStoryBoundaries(t *testing.T) {
 			}
 		})
 	}
-	if err := db.QueryRow(ctx, "SELECT pg_current_snapshot()::text").Scan(&snapshot); err != nil {
+	if err := db.QueryRow(ctx, fixtures.StorySnapshot).Scan(&snapshot); err != nil {
 		t.Fatal(err)
 	}
 	event.Text = "末班渡船后来开了。"
