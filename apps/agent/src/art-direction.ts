@@ -7,12 +7,24 @@ export const artPlacements = {
   chapter: { size: '1536x1024', brief: '章节主视觉：用环境和可见行动交代本话开局，主体与地点在小图中仍清楚。', desktop: [640,360], phone: [358,225] },
   scene: { size: '1536x1024', brief: '场景切片：只取段落中的一个瞬间，让读者从人物视线、动作和相对位置读懂正在发生什么。', desktop: [550,344], phone: [358,225] },
   detail: { size: '1536x1024', brief: '世界观或道具细节：近距离表现原段确认的形状、持有者或地点。金额、标志和文字由页面排版。', desktop: [400,300], phone: [240,240] },
+  environment: { size: '1536x1024', brief: '世界观环境：用广角远景交代地貌、建筑或室内动线与尺度，让空间本身成为主体。', desktop: [640,360], phone: [358,225] },
   portrait: { size: '1024x1024', brief: '出场头像：清楚呈现人物轮廓，面部、发型和可辨配饰置于圆形头像安全区。', desktop: [358,358], phone: [52,52] },
   reference: { size: '1024x1536', brief: '角色基准：用中性光呈现全身或半身，轮廓与衣装结构完整可辨，背景素净。', desktop: [300,450], phone: [180,270] },
-  action: { size: '1536x1024', brief: '动作或表情变体：锁定衣装和体态，画出与原段相符的步态、视线或手部动作。', desktop: [500,350], phone: [260,210] },
+  expression: { size: '1024x1024', brief: '角色表情：头肩近景，让眉眼和嘴角的变化清晰可辨，背景保持简洁。', desktop: [358,358], phone: [240,240] },
+  action: { size: '1536x1024', brief: '角色动作：用中景或全身构图交代发力和运动方向，保留手、脚和关键道具的活动空间。', desktop: [500,350], phone: [260,210] },
+  interaction: { size: '1536x1024', brief: '双人互动：同一镜头容纳两人，交代双方的视线、距离和动作的相互影响，让两张脸与关键手势分别可辨。', desktop: [550,344], phone: [358,225] },
 } as const
 
 export type ArtPlacement = keyof typeof artPlacements
+
+export const identityConstraint = '角色身份以对应参考为准，核对脸部特征、发型与发色、眼睛、体态、标志性服装及角色专属道具。'
+export const narrativeConstraint = '镜头远近与角度、动作与表情、人物相对位置、视线和互动关系由本段剧情与图片用途决定。场景环境和情绪以本段依据为准。不照抄参考图站姿。'
+
+export function referenceBinding(left?: string, right?: string) {
+  return right
+    ? `参考图左侧为${left}，右侧为${right}。分别比对两人的身份特征；成品使用一幅完整镜头。`
+    : left ? `角色参考对应${left}。` : ''
+}
 
 export type ArtAnchor = {
   chapter: string
