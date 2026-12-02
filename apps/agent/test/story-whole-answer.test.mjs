@@ -300,3 +300,30 @@ test('editorial reservations can preserve only the exact independently approved 
     } else assert.equal(result,undefined)
   }
 })
+
+test('a localized correction preserves every other paragraph and needs a fresh full verdict',async()=>{
+  const fixed = {type:'fact',text:'晴和明在等车。',sources:[0]}
+  for (const approve of [true,false]) {
+    const observed=[]
+    const result=await wholeAnswer({question:'谁在候车？',language:'zh',
+      context:{brief:{facets:[{beats:[{source:0,quote:'晴和明在车站候车。'}]}]}},cards,primaryIds:[cards[0].id],intent,compositionEnabled:true,
+      phase:async(stage,_instructions,role,payload)=>{
+        if(stage==='sources') return evidence
+        if(stage==='correct-paragraph') {
+          assert.deepEqual(payload.segments.map(s=>s.text),revised.segments.map(s=>s.text))
+          return {index:0,segment:fixed}
+        }
+        if(role==='renderer') return revised
+        const accepted = stage==='corrected-paragraph-check' && approve
+        if(stage==='corrected-paragraph-check') {
+          observed.push(payload.answer)
+          assert.deepEqual(payload.segments.map(s=>s.sources),[[0],[1]])
+        }
+        return {approved:accepted,checks:{identity:accepted,order:true,coverage:true,support:true},
+          proofs:payload.segments.map(({index,sources})=>({index,sources})),issues:accepted?[]:['请核对第一段实际行动。']}
+      }})
+    const exact = fixed.text+'\n\n'+revised.segments[1].text
+    assert.deepEqual(observed,[exact])
+    assert.equal(result?.answer,approve ? exact : undefined)
+  }
+})
