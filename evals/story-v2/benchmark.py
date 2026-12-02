@@ -17,6 +17,8 @@ from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 from audit import audits
 from snapshot import HERE, WORKS, digest
 
+import regression_v21
+
 
 def read(file):
     return json.loads(file.read_text())
@@ -325,6 +327,7 @@ def score(case, result):
 
 def replay(args, subset):
     rows = []
+    regression = args.suite == "regression-v21"
     reviews = {r["case"]: r for r in read(args.reviews)} if args.reviews else {}
     for case in subset:
         file = case["id"] + ".json"
@@ -344,7 +347,7 @@ def replay(args, subset):
             )
             continue
         grade = None
-        if args.reviews:
+        if args.reviews and not regression:
             review = reviews.get(case["id"])
             if not review or review["answerSHA256"] != digest(result["answer"]):
                 raise ValueError(
@@ -362,6 +365,10 @@ def replay(args, subset):
                 "failures": score(case, result),
             }
         )
+        if regression:
+            rows[-1]["receipt"] = result
+    if regression:
+        return regression_v21.report(args, subset, rows, evidence_anchor)
     if args.output:
         args.output.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
     ok = sum(not row["failures"] for row in rows)
@@ -393,7 +400,7 @@ if __name__ == "__main__":
         help="Pi Durable exploration.sqlite used by these turns",
     )
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--suite", choices=["golden", "acceptance"], default="golden")
+    parser.add_argument("--suite", choices=["golden", "acceptance", "regression-v21"], default="golden")
     parser.add_argument(
         "--cases", nargs="+", help="Case IDs; default is the whole suite"
     )
@@ -407,7 +414,9 @@ if __name__ == "__main__":
     parser.add_argument("--wait", type=int, default=420)
     args = parser.parse_args()
     check_data()
-    suite = CASES if args.suite == "golden" else read(HERE / "acceptance.json")
+    suite = CASES if args.suite == "golden" else read(HERE / (args.suite + ".json"))
+    if args.suite == "regression-v21":
+        regression_v21.check(suite, PUBLIC)
     subset = [c for c in suite if not args.cases or c["id"] in args.cases]
     if args.cases and len(subset) != len(set(args.cases)):
         parser.error("unknown case ID")
