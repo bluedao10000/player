@@ -1,10 +1,39 @@
 erDiagram
-  WORKS ||--o{ WORLD_RELEASES : has
+  WORKS ||--o{ WORLD_RELEASES : identifies
   WORLD_RELEASES ||--o| WORK_WORLDS : current
-  WORLD_RELEASES ||--o{ WORK_CHAPTERS : contains
-  WORLD_RELEASES ||--o{ STORY_ASSERTION : scopes
-  STORY_ASSERTION ||--|{ STORY_CITATION : cites
-  STORY_ASSERTION ||--o{ CHARACTER_KNOWLEDGE : learned
-  STORY_CITATION }o--|| PUBLISHED_PASSAGE : resolves
+  WORLD_RELEASES ||--o{ WORK_CHAPTERS : includes
+  WORLD_RELEASES ||--o{ RESEARCH_RUNS : scopes
   RESEARCH_RUNS ||--o{ SCOPE_ACCEPTANCES : supports
   SCOPE_ACCEPTANCES ||--o| SCOPE_HEADS : selects
+  WORLD_RELEASES ||--o{ STORY_ASSERTIONS : versions
+  STORY_ASSERTIONS ||--|{ STORY_CITATIONS : supports_reveals_or_learns
+  STORY_ASSERTIONS ||--o{ STORY_ASSERTION_LINKS : links_from
+  STORY_ASSERTIONS ||--o{ STORY_ASSERTION_LINKS : pins_target_revision
+  STORY_ASSERTIONS o|--o| STORY_ASSERTIONS : supersedes
+  EXPLORATION_TURNS ||--o{ EXPLORATION_CALLS : records
+  STORY_ASSERTIONS {
+    bigint id PK
+    bigint version_id FK
+    text stable_key
+    text domain
+    text subject
+    text predicate
+    text object_key
+    text assertion_type
+    xid8 published_xid
+  }
+  STORY_CITATIONS {
+    bigint assertion_id FK
+    text role
+    text person
+    text chapter
+    text passage_key
+    text digest
+    integer known_story_from
+  }
+  EXPLORATION_TURNS {
+    uuid run_id PK
+    bigint version_id
+    pg_snapshot story_snapshot
+    text reading_anchor
+  }
