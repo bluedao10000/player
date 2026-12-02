@@ -3,6 +3,7 @@ import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { thumbnailWidths } from '../../lib/images'
 import { Icon } from '../post/icons'
 import { Button, Layout, SectionHeader } from '../post/design'
+import { chapterLabel } from '@anime/shared/knowledge'
 import type {
   EpisodeIllustration,
   ChapterCard,
@@ -60,7 +61,7 @@ function PeopleList({ people }: { people: CharacterCard[] }) {
   )
 }
 
-function ChapterList({ chapters }: { chapters: ChapterCard[] }) {
+function ChapterList({ work, chapters }: { work: WorldCard; chapters: ChapterCard[] }) {
   return (
     <div className="world-chapters">
       {chapters.map((chapter) => (
@@ -76,7 +77,7 @@ function ChapterList({ chapters }: { chapters: ChapterCard[] }) {
             />
           )}
           <div>
-            <small>{chapter.label}</small>
+            <small>{chapterLabel(work, chapter)}</small>
             <h3>{chapter.title}</h3>
             <p>{chapter.intro}</p>
           </div>
@@ -238,7 +239,7 @@ export function PersonPage({
         <Exploration work={work} person={character} chapters={appearances} />
         <section className="world-section" aria-label="出场章节">
           <SectionHeader>出场章节</SectionHeader>
-          <ChapterList chapters={appearances} />
+          <ChapterList work={work} chapters={appearances} />
         </section>
       </div>
     </Layout>
@@ -307,6 +308,8 @@ function Sources({ items }: { items: ChapterDetail['attribution'] }) {
 export function ChapterPage(page: ChapterDetail) {
   const { work, chapter, research, accepted_art, next_chapter, scenes, attribution } = page
   const reading = chapterReading(page)
+  const label = chapterLabel(work, chapter)
+  const guideLabel = isFeatureFilm(work) ? (label === '全片' ? '全片导读' : label) : label + ' · 本集导读'
   return (
     <Layout active="stories">
       <WorldTrail work={work} />
@@ -314,7 +317,7 @@ export function ChapterPage(page: ChapterDetail) {
       {accepted_art?.length ? (
         <header className="column episode-heading">
           <small className="world-kicker">
-            {work.title} · {isFeatureFilm(work) ? '全片导读' : `${chapter.label} · 本集导读`}
+            {work.title} · {guideLabel}
           </small>
           <h1>{chapter.title}</h1>
           <p>{chapter.intro}</p>
@@ -325,14 +328,14 @@ export function ChapterPage(page: ChapterDetail) {
           caption={chapter.image_caption}
           credit={chapter.image_credit}
           title={chapter.title}
-          label={chapter.label}
+          label={label}
           summary={chapter.intro}
         />
       ) : (
         <Hero
           work={work}
           title={chapter.title}
-          label={chapter.label}
+          label={label}
           summary={chapter.intro}
           image={chapter.image}
         />
@@ -405,7 +408,7 @@ export function ScenePage({
       )}
       <article className="column world-reading">
         <small className="world-kicker">
-          {chapter.label} · {chapter.title}
+          {chapterLabel(work, chapter)} · {chapter.title}
         </small>
         <div className="prose">
           <p>{scene.text}</p>

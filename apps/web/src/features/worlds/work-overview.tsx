@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
+  chapterLabel,
   worldScene,
   type ChapterCard,
   type CharacterCard,
@@ -154,7 +155,7 @@ function Gallery({ world, chapters }: { world: WorldOverview; chapters: ChapterC
           <GalleryChapter
             key={chapter.slug}
             chapter={chapter}
-            label={chapter.label || (world.work.format === 'film' ? '全片' : '章节')}
+            label={chapterLabel(world.work, chapter) || '章节'}
             shots={unique}
           />
         )
@@ -216,6 +217,7 @@ export function WorkOverview({
       world.completed_scope?.picks.some((p) => p.chapter === c.slug && p.image && p.anchor),
   )
   const film = work.format === 'film'
+  const label = chapter ? chapterLabel(work, chapter) : ''
   const navigation: [string, string, IconName][] = [['overview', '概览', 'compass']]
   if (chapters.length) navigation.push(['chapters', film ? '片段' : '章节', 'book'])
   if (world.characters.length) navigation.push(['characters', '角色', 'people'])
@@ -280,7 +282,7 @@ export function WorkOverview({
           <div className="wo-flow">
             {chapter && (
               <section className="wo-opening">
-                <small className="wo-label">{film ? '全片导读' : chapter.label || '当前章节'}</small>
+                <small className="wo-label">{label === '全片' ? '全片导读' : label || '当前章节'}</small>
                 <h2>
                   <a href={chapter.href}>{chapter.title}</a>
                 </h2>
@@ -345,7 +347,7 @@ export function WorkOverview({
                 <h2>{scene ? '当前场景' : '当前章节'}</h2>
                 <a className="wo-current" href={scene?.href || chapter.href}>
                   <small>
-                    {chapter.label} · {chapter.title}
+                    {label} · {chapter.title}
                   </small>
                   <b>{scene?.title || chapter.title}</b>
                   {scene?.place && (
@@ -432,7 +434,7 @@ export function WorkOverview({
                   {chapters.map((c) => (
                     <li key={c.slug}>
                       <a href={c.href}>
-                        <small>{c.label}</small>
+                        <small>{chapterLabel(work, c)}</small>
                         <b>{c.title}</b>
                         <Icon name="arrow" size={16} />
                       </a>
