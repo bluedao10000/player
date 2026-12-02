@@ -43,6 +43,10 @@ func pollMedia(ctx context.Context, base string, j mediaJob) (mediaReply, error)
 	}{mediaJob: j}
 	if j.Step == "review" || j.Step == "recheck" {
 		payload.ReviewVersion = 2
+		var art struct{ Placement string }
+		if len(j.Art) > 0 && json.Unmarshal(j.Art, &art) == nil && art.Placement == "scene" {
+			payload.ReviewVersion = 3
+		}
 	}
 	body, _ := json.Marshal(payload)
 	req, err := http.NewRequestWithContext(ctx, "POST", strings.TrimRight(base, "/")+"/internal/media", bytes.NewReader(body))

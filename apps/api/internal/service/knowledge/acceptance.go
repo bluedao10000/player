@@ -18,6 +18,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"anime-agent/api/internal/config"
 	catalog "anime-agent/api/internal/model/knowledge"
 	queries "anime-agent/api/internal/repository/queries/knowledge"
 )
@@ -45,6 +46,8 @@ type scopeImage struct {
 	Generated                         struct{ Image, Phone, SHA, Reference_SHA, Model string }
 	Review                            struct {
 		Decision, Phone, Model, SecondModel string
+		Desktop                             string
+		ReviewPreview                       string `json:"review_preview"`
 		Checks                              map[string]bool
 	}
 }
@@ -230,7 +233,7 @@ func currentArt(a scopeArt) bool {
 	var path string
 	switch {
 	case strings.HasPrefix(a.Image, "/art/portraits/") && catalog.PortraitFilename.MatchString(strings.TrimPrefix(a.Image, "/art/portraits/")):
-		path = filepath.Join("/media", filepath.Base(a.Image))
+		path = filepath.Join(config.MediaDir(), filepath.Base(a.Image))
 	case strings.HasPrefix(a.Image, "/art/bebop/") && a.Image == "/art/bebop/"+filepath.Base(a.Image):
 		path = filepath.Join("/reader-art/bebop", filepath.Base(a.Image))
 	default:
@@ -261,7 +264,7 @@ func sceneOriginal(candidate scopeImage, batch string) ([]byte, string, string) 
 	if g.Image != base+".png" || phone != expectedCrop || phone != r.Phone {
 		return nil, "", "验图样张与当前轮次不匹配"
 	}
-	b, err := os.ReadFile(filepath.Join("/media", g.Image))
+	b, err := os.ReadFile(filepath.Join(config.MediaDir(), g.Image))
 	if err != nil || digest(b) != "sha256:"+g.SHA {
 		return nil, "", "原图缺失或指纹不匹配"
 	}
@@ -269,15 +272,38 @@ func sceneOriginal(candidate scopeImage, batch string) ([]byte, string, string) 
 	if e != nil || cfg.Width != 1536 || cfg.Height != 1024 {
 		return nil, "", "原图尺寸异常"
 	}
-	crop, e := os.ReadFile(filepath.Join("/media", phone))
-	if e != nil {
-		return nil, "", "手机样张缺失"
+	crop, gap := sceneJPEG(phone, 358, 225, "手机样张")
+	if gap != "" {
+		return nil, "", gap
 	}
-	cfg, e = jpeg.DecodeConfig(bytes.NewReader(crop))
-	if e != nil || cfg.Width != 358 || cfg.Height != 225 {
-		return nil, "", "手机样张尺寸异常"
+	// Older receipts had one visual preview; keep accepting their phone JPEG.
+	if r.Desktop != "" || r.ReviewPreview != "" {
+		stem := strings.TrimSuffix(expectedCrop, ".jpg")
+		if r.Desktop != stem+"-desktop.jpg" || r.ReviewPreview != stem+"-review.jpg" {
+			return nil, "", "桌面裁切或拼接审核图与当前轮次不匹配"
+		}
+		for _, artifact := range []struct {
+			name, label   string
+			width, height int
+		}{{r.Desktop, "桌面裁切", 550, 344}, {r.ReviewPreview, "拼接审核图", 550, 581}} {
+			if _, gap := sceneJPEG(artifact.name, artifact.width, artifact.height, artifact.label); gap != "" {
+				return nil, "", gap
+			}
+		}
 	}
 	return b, digest(crop)[7:], ""
+}
+
+func sceneJPEG(name string, width, height int, label string) ([]byte, string) {
+	b, err := os.ReadFile(filepath.Join(config.MediaDir(), name))
+	if err != nil {
+		return nil, label + "缺失"
+	}
+	cfg, err := jpeg.DecodeConfig(bytes.NewReader(b))
+	if err != nil || cfg.Width != width || cfg.Height != height {
+		return nil, fmt.Sprintf("%s格式或尺寸异常：须为 %d × %d JPEG", label, width, height)
+	}
+	return b, ""
 }
 
 // Content-address the actual public derivative. Readers can request only files

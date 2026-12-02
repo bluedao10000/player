@@ -1,11 +1,14 @@
 import { MediaProviderError } from './media-provider-error.ts'
 import { modelJSON, profile } from './model-api.ts'
-import { createHash } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { constants } from 'node:fs'
-import { access, readFile, rename, writeFile } from 'node:fs/promises'
+import { access, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import sharp from 'sharp'
-import { artPlacements, anchorInstructions, layoutPreview, type ArtPlacement, type ArtAnchor } from './art-direction.ts'
+import {
+  artPlacements, anchorInstructions, layoutArtifacts, identityConstraint, narrativeConstraint, referenceBinding,
+  type ArtPlacement, type ArtAnchor,
+} from './art-direction.ts'
 import { portraits } from './bebop-portraits.ts'
 import { bebopArt, casinoArt } from '@anime/shared/media'
 import { MEDIA_TASK_KIND } from './executions.ts'
@@ -68,8 +71,11 @@ type Result = {
   firstOpinion?: string
   secondModel?: string
   image?: string
+  native_image?: string
   reference?: string
   phone?: string
+  desktop?: string
+  review_preview?: string
   sha?: string
   reference_sha?: string
   model?: string
@@ -125,8 +131,13 @@ const cached = async (p: string) =>
   )
 async function save(name: string, data: Buffer) {
   const p = join(dir, name)
-  await writeFile(p + '.tmp', data)
-  await rename(p + '.tmp', p)
+  const temp = p + '.' + randomUUID() + '.tmp'
+  try {
+    await writeFile(temp, data)
+    await rename(temp, p)
+  } finally {
+    await rm(temp, { force: true })
+  }
 }
 async function ref(j: Job) {
   const data = await readFile(
@@ -321,6 +332,18 @@ function placement(j: Job): ArtPlacement | undefined {
 }
 const sizeOf = (j: Job) => artPlacements[placement(j) ?? 'reference'].size
 
+function roleBinding(j: Job) {
+  return referenceBinding(j.art?.referenceName ?? j.art?.character, j.art?.companion?.name ?? j.art?.companion?.character)
+}
+
+function framing(j: Job) {
+  const use = placement(j)
+  return [
+    use && artPlacements[use].brief,
+    j.art?.companion && use !== 'interaction' && artPlacements.interaction.brief,
+  ].filter(Boolean).join('\n')
+}
+
 export function generationPrompt(j: Job) {
   const portrait = isPortrait(j)
   const wide = isBebopScene(j)
@@ -331,11 +354,13 @@ export function generationPrompt(j: Job) {
     j.art?.placement ? `为《${j.art.series}》画一幅作品导读插画。` : portrait ? `为《${j.art?.series ?? '星际牛仔'}》画一张方形单角色肖像。`
       : wide ? `为《${j.art?.series ?? '星际牛仔'}》画一幅横向分集插画。` : '为《潮汐邮局》画一幅阿澪的竖幅角色页插画。',
     j.art?.edition && '版本：' + j.art.edition + '。',
-    use && artPlacements[use].brief,
+    framing(j),
     sceneBrief(j),
     j.art?.anchor && anchorInstructions(j.art.anchor),
-    j.art?.companion && '参考图左侧为' + (j.art.referenceName ?? j.art.character) + '，右侧为' + (j.art.companion.name ?? j.art.companion.character) + '。只将这两格用于识别人脸、衣装与体态。成品是完整的一个场景。',
-    '按参考图保留这一版角色的外形比例、配色和标志性细节，沿用本作的线条、明暗分块与材质。重新安排镜头与姿态，不照抄参考图站姿。',
+    roleBinding(j),
+    identityConstraint,
+    narrativeConstraint,
+    '沿用本作的线条、明暗分块与材质。',
     use && !['portrait', 'scene', 'chapter'].includes(use) ? '' : portrait
       ? '让角色看向与场景有关的位置，用眉眼表现表情的变化。让背景与头部轮廓有明暗对比。胸像居中，面部约占画面一半，头部轮廓和关键配饰都留在圆形头像安全区。原件是满版方画，背景色与环境延伸到四角；圆形蒙版由网页裁出，原画不画圆框、圆盘或白角。非人角色按原本形态取景。'
       : [
@@ -363,7 +388,10 @@ async function generate(j: Job) {
     if (await cached(path)) {
       const receipt = JSON.parse(await readFile(path, 'utf8'))
       if (receipt.sha !== sha) throw Error('原图与提示词回执摘要不符')
-      return { image: name, sha, prompt_sha: hash(Buffer.from(receipt.prompt)) }
+      return {
+        image: name, sha, prompt_sha: hash(Buffer.from(receipt.prompt)),
+        ...(receipt.native_image && { native_image: receipt.native_image }),
+      }
     }
     return { image: name, sha }
   }
@@ -418,16 +446,29 @@ async function generate(j: Job) {
   )
   if (p.gateway && response.model !== p.model)
     throw Error('网关返回的出图模型与指定路由不一致')
-  const bytes = await decodeImage(
+  let bytes = await decodeImage(
     response,
     Number(sizeOf(j).split('x')[0]),
     Number(sizeOf(j).split('x')[1]),
     p.gateway,
   )
+  let native_image: string | undefined
+  if (p.gateway && j.art?.placement === 'scene') {
+    // Gateway models choose native dimensions. Freeze a PNG master that Go
+    // can validate, and retain the native-size render beside it.
+    const image = sharp(bytes)
+    const { width, height } = await image.metadata()
+    const [masterWidth, masterHeight] = sizeOf(j).split('x').map(Number)
+    if (width !== masterWidth || height !== masterHeight) {
+      native_image = key(j) + '-native.png'
+      await save(native_image, bytes)
+      bytes = await image.resize(masterWidth, masterHeight, { fit: 'cover' }).png().toBuffer()
+    }
+  }
   const sha = hash(bytes)
-  await save(name + '.prompt.json', Buffer.from(JSON.stringify({ sha, prompt, anchor: j.art?.anchor })))
+  await save(name + '.prompt.json', Buffer.from(JSON.stringify({ sha, prompt, anchor: j.art?.anchor, native_image })))
   await save(name, bytes)
-  return { image: name, sha, prompt_sha: hash(Buffer.from(prompt)) }
+  return { image: name, sha, prompt_sha: hash(Buffer.from(prompt)), ...(native_image && { native_image }) }
 }
 
 // The character hero measures 390 × 616 on a 390 × 844 phone. Its image
@@ -435,14 +476,27 @@ async function generate(j: Job) {
 const overlay = Buffer.from(
   `<svg width="390" height="616" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset=".35" stop-color="#0d0e16" stop-opacity="0"/><stop offset=".60" stop-color="#0d0e16" stop-opacity=".57"/><stop offset=".79" stop-color="#0d0e16" stop-opacity=".97"/><stop offset=".90" stop-color="#0d0e16"/></linearGradient></defs><rect width="390" height="616" fill="url(#g)"/><g text-anchor="middle" fill="#faf6fd" font-family="Noto Sans CJK SC"><text x="195" y="419" font-family="Noto Serif CJK SC" font-size="65" font-weight="bold">阿澪</text><text x="195" y="454" font-size="13">夜班邮差 · 白帆港</text><text x="195" y="498" font-size="19">「替每一封迷路的信，</text><text x="195" y="528" font-size="19">找到靠岸的灯。」</text><rect x="111" y="552" width="168" height="44" rx="22" fill="#c7b7ec"/><text x="195" y="580" fill="#181523" font-size="15">与阿澪进入剧情　→</text></g></svg>`,
 )
-async function crop(j: Job) {
-  const name =
-    key(j) +
-    (j.step === 'recrop' || j.step === 'recheck' ? '-crop1.jpg' : '-crop0.jpg')
+function cropName(j: Job) {
+  return key(j) + (j.step === 'recrop' || j.step === 'recheck' ? '-crop1.jpg' : '-crop0.jpg')
+}
+
+function layoutNames(phone: string) {
+  const stem = phone.slice(0, -'.jpg'.length)
+  return { phone, desktop: stem + '-desktop.jpg', review_preview: stem + '-review.jpg' }
+}
+
+async function crop(j: Job): Promise<Pick<Result, 'phone' | 'desktop' | 'review_preview'>> {
+  const phone = cropName(j)
   if (j.art?.placement) {
+    const names = layoutNames(phone)
     const title = j.art.placement === 'hero' ? j.art.series : j.art.title
-    await save(name, await layoutPreview(join(dir, key(j) + '.png'), j.art.placement, j.focus, title))
-    return name
+    const images = await layoutArtifacts(join(dir, key(j) + '.png'), j.art.placement, j.focus, title)
+    await Promise.all([
+      save(phone, images.phone),
+      save(names.desktop, images.desktop),
+      save(names.review_preview, images.reviewPreview),
+    ])
+    return names
   }
   const isBebop = isBebopScene(j)
   const width = isBebop ? 358 : 390
@@ -473,8 +527,8 @@ async function crop(j: Job) {
     .composite([{ input: cut, left: 0, top: 0 }, { input: cover }])
     .jpeg({ quality: 90 })
     .toBuffer()
-  await save(name, rendered)
-  return name
+  await save(phone, rendered)
+  return { phone }
 }
 async function portraitPreview(j: Job, image: string) {
   const webp = await sharp(join(dir, image))
@@ -522,16 +576,17 @@ export function reviewPrompt(j: Job) {
     j.art?.edition && '版本：' + j.art.edition + '。',
     j.art?.anchor && anchorInstructions(j.art.anchor),
     j.art?.anchor && '出处定位：' + j.art.anchor.source,
-    j.art?.companion ? '核对参考图左右两名人物是否各自保留了原本的脸、服装、站位和可辨动作。' : '',
-    placement(j) ? artPlacements[placement(j)!].brief : '',
+    roleBinding(j),
+    framing(j),
     '第一图是角色与本作画风的参照；第二图是候选原画；第三图是页面实装预览。逐项检查：',
-    'identity：比对第一、二图的外形比例、五官或特有轮廓、配色、服饰与配饰。换机位、光线或表情不等于换了角色。',
-    j.art?.placement && !['portrait','chapter','scene'].includes(j.art.placement) ? 'scene：对照上述页面用途和取景要求，核对原画是否交代了相应主体。' : portrait
-      ? 'scene：第二图应是新构图的单角色胸像（非人角色按原形态）。居中或朝向相似本身不是照搬站姿；眼神可以偏离镜头。'
-      : 'scene：第二图应画出目标地点和关键动作，以新镜头叙事，不照搬参考站姿。只凭晨昏色调相近，不足以判错时间。',
+    'identity：' + identityConstraint + ' 对照第一、二图判断。',
+    'scene：' + narrativeConstraint + (j.art?.placement && !['portrait','chapter','scene'].includes(j.art.placement)
+      ? ' 对照该用途的构图与段落依据检查第二图。'
+      : portrait ? ' 核对单角色胸像，非人角色按原形态判断。'
+      : ' 从第二图核对目标地点和关键动作，时间以可见的叙事线索为准。'),
     'anatomy：检查第二图能看见的面部、肢体与连接处是否有明显结构错误；按本作造型判断，不把透视、遮挡或非人形态当成缺陷。',
     'clean：只查第二图；原画须为单幅，无文字、水印、额外边框或分格。第三图的标题、台词、按钮是页面设计。',
-    j.art?.placement && j.art.placement !== 'portrait' ? 'crop：第三图上部是桌面效果，下部是手机效果。逐幅检查焦点、主体、关键动作和左下标题是否互相遮挡。' : portrait
+    j.art?.placement && j.art.placement !== 'portrait' ? 'crop：第三图上部是桌面效果，下部是手机效果。逐幅检查焦点、主体、关键动作和页面文字安全区。' : portrait
       ? 'crop：看第三图的 358px 大图和 52px 圆形头像；两处都要保住面部和辨认角色所需的细节。第二图原件为满版方形；圆形只出现在第三图的小头像中。原件如自行画圆盘或留白角，列入 clean 缺陷。'
       : `crop：在第三图实看${isBebopScene(j) ? '左下标题' : '下方排字'}是否压住脸或关键动作，或裁切是否切掉叙事重点；安全区内有背景不必退回。`,
     '只记录看得见、能定位且足以退回的缺陷。只返回 JSON {violations:[{field,detail}],reason,focus}。field 只能取以上五项；通过时 violations 为空数组。detail 用中文写明哪张图、哪个位置、哪里不对；reason 用中文概述观察。',
@@ -540,11 +595,19 @@ export function reviewPrompt(j: Job) {
 }
 
 async function review(j: Job): Promise<Result> {
-  const phone = key(j) + (j.step === 'recheck' ? '-crop1.jpg' : '-crop0.jpg')
+  // Recreate derivatives from the current round and focus when reviewing a
+  // generation receipt written by an older worker.
+  const phone = cropName(j)
+  let artifacts: Pick<Result, 'phone' | 'desktop' | 'review_preview'> = { phone }
+  if (j.art?.placement && !isPortrait(j)) {
+    const names = layoutNames(phone)
+    const files = await Promise.all(Object.values(names).map(name => cached(join(dir, name))))
+    artifacts = files.every(Boolean) ? names : await crop(j)
+  }
   const input = [
     await ref(j),
     await readFile(join(dir, key(j) + '.png')),
-    await readFile(join(dir, phone)),
+    await readFile(join(dir, (artifacts.review_preview ?? artifacts.phone)!)),
   ]
   const images = await Promise.all(
     input.map(async (b) => ({
@@ -645,7 +708,7 @@ async function review(j: Job): Promise<Result> {
           : 'recrop'
         : 'pass'
   return {
-    phone,
+    ...artifacts,
     model: primary,
     decision,
     ...assessment,
@@ -675,13 +738,13 @@ const task = defineTask<Job, { phase: 'run' }, Result>({
             ...(generated.prompt_sha && { placement: placement(j), anchor: j.art?.anchor }),
             ...(isPortrait(j)
               ? await portraitPreview(j, generated.image)
-              : { phone: await crop(j) }),
+              : await crop(j)),
             reference_sha:
               isPortrait(j) || isBebopScene(j) ? j.referenceSHA : refHash,
             model: imageProfile(j).model,
           }
         } else if (j.step === 'recrop') {
-          result = { phone: await crop(j), focus: j.focus }
+          result = { ...await crop(j), focus: j.focus }
         } else result = await review(j)
         await r.commit(
           () => ({
@@ -719,6 +782,7 @@ function validArt(a: NonNullable<Job['art']>, batch: string | undefined) {
   if (!/^cfg-[1-9]\d*$/.test(batch ?? '') || !['scene', 'portrait'].includes(a.kind)) return false
   if (a.placement !== undefined &&
       (!Object.hasOwn(artPlacements, a.placement) || (a.kind === 'portrait') !== (a.placement === 'portrait'))) return false
+  if (a.placement === 'interaction' && !a.companion) return false
   if (a.companion && (a.kind !== 'scene' || !a.character || !a.companion.character || a.character === a.companion.character ||
       a.sourceSHA === a.companion.sourceSHA || !/^[a-f0-9]{64}$/.test(a.companion.sourceSHA))) return false
   if (!a.anchor) return true

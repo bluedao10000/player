@@ -1,4 +1,4 @@
-import { discoveryCatalog } from '@anime/shared/knowledge'
+import { chapterLabel, discoveryCatalog } from '@anime/shared/knowledge'
 import type { DiscoveryWork } from '@anime/shared/knowledge'
 
 export type Directory = 'works' | 'characters' | 'stories'
@@ -43,7 +43,7 @@ function stories(w: DiscoveryWork) {
     title: c.title,
     href: c.href,
     subtitle: c.intro,
-    label: c.label,
+    label: chapterLabel(w, c),
     image: c.image,
     work: w.title,
   }))

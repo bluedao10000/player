@@ -2142,3 +2142,10 @@ ALTER TABLE workbench_chat_turns ADD COLUMN read_selection jsonb;
 -- name: ledger
 INSERT INTO knowledge_migrations(version) SELECT lpad(i::text,3,'0') || '.sql' FROM generate_series(1,65) i;
 COMMIT;
+
+-- name: 074.sql
+CREATE TABLE edition_opening_scenes (
+    version_id bigint PRIMARY KEY REFERENCES world_releases,
+    scene_slug text NOT NULL,
+    evidence_locator text NOT NULL CHECK (btrim(evidence_locator) <> '')
+);

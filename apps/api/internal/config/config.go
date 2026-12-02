@@ -19,6 +19,14 @@ func ArchiveDir() (string, error) {
 	return filepath.Join(base, "tidepost", "knowledge-archive"), err
 }
 
+// MediaDir is the volume shared with the Agent's media worker.
+func MediaDir() string {
+	if dir := os.Getenv("FOLIO_MEDIA_DIR"); dir != "" {
+		return dir
+	}
+	return "/media"
+}
+
 type API struct{ Host, Port string }
 type Sync struct {
 	AgentURL     string
