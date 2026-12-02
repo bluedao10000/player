@@ -204,3 +204,12 @@ test('explicit chronology gets one ordered original-paragraph sequence across ob
     assert.equal(run.calls.at(-1).payload.orderGuide,undefined)
   }
 })
+
+test('a fact redundantly citing commentary is judged on the original fact alone', async () => {
+  const withCommentary = [cards[0],{...cards[1],assertionType:'interpretation'}]
+  const compose = {segments:[{type:'fact',text:'晴和明在车站候车。',sources:[1,0]}]}
+  const run = await exercise('verify',{compose},{cards:withCommentary})
+  assert.deepEqual(run.result.cardIds,[cards[0].id])
+  assert.deepEqual(run.calls.at(-1).payload.segments[0].sources,[0])
+  assert.equal(run.calls.at(-1).payload.segments[0].cited[0].text,cards[0].text)
+})
