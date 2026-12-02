@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -144,6 +145,12 @@ func TestExplorationGoldenLifecycle(t *testing.T) {
 		}
 		for _, tc := range gapCases {
 			if job.Question == tc.question {
+				if tc.want == "这个细节还没法确认。" && len(job.CastNames) != 0 {
+					t.Errorf("ordinary job received cast metadata: %v", job.CastNames)
+				}
+				if tc.want != "这个细节还没法确认。" && !slices.Contains(job.CastNames, "阿澪") {
+					t.Errorf("story dispatch missing edition cast: %v", job.CastNames)
+				}
 				json.NewEncoder(w).Encode(map[string]any{"answer": "伪造的无据结论", "cardIds": []string{}, "gapCode": tc.code})
 				return
 			}

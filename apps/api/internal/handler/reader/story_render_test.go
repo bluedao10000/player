@@ -61,7 +61,10 @@ func TestReviewedStoryPersistsOnlyWholeApprovedAnswer(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s := service{db: db}
+	names, err := (service{db: db}).editionCastNames(ctx, version)
+	if err != nil {
+		t.Fatal(err)
+	}
 	question := "阿澪手里的怀表开头与结尾如何呼应？"
 	first := domain.Card{ID: "start", Kind: "evidence", Text: "阿澪拿起怀表。"}
 	last := domain.Card{ID: "end", Kind: "assertion", AssertionType: "fact", Text: "她的怀表终于向前走了一格。"}
@@ -76,14 +79,14 @@ func TestReviewedStoryPersistsOnlyWholeApprovedAnswer(t *testing.T) {
 	second := "阿澪手里的怀表终于向前走了一格。"
 	a := artifact(second, first.ID, last.ID)
 	answer := first.Text + "\n\n" + second
-	r, retry, err := s.finalStoryReply(ctx, version, question, answer, a, cards)
-	if err != nil || retry || r.Answer != answer || r.Artifact != a || r.Artifact.Items[1].Text != second || len(r.Cards) != 2 {
+	r, err := finalStoryReply(names, questionStoryGap(question), answer, a, cards)
+	if err != nil || r.Answer != answer || r.Artifact != a || r.Artifact.Items[1].Text != second || len(r.Cards) != 2 {
 		t.Fatalf("reviewed answer changed: %+v, %v", r, err)
 	}
 
 	wrongArtifact := artifact(wrong, last.ID)
-	r, retry, err = s.finalStoryReply(ctx, version, question, first.Text+"\n\n"+wrong, wrongArtifact, cards)
-	if err != nil || retry || r.Answer != domain.StoryGap(question, "story_scope") ||
+	r, err = finalStoryReply(names, questionStoryGap(question), first.Text+"\n\n"+wrong, wrongArtifact, cards)
+	if err != nil || r.Answer != domain.StoryGap(question, "story_scope") ||
 		len(r.Cards) != 0 || r.Artifact != nil || wrongArtifact.Items[1].Text != wrong {
 		t.Fatalf("invalid cast escaped intact or mutated: %+v, %v", r, err)
 	}
@@ -101,8 +104,8 @@ func TestReviewedStoryPersistsOnlyWholeApprovedAnswer(t *testing.T) {
 		{"unsupported source kind", answer, a, []domain.Card{first, {ID: "end", Kind: "web", Text: last.Text}}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			r, retry, err := s.finalStoryReply(ctx, version, question, tc.body, tc.a, tc.cards)
-			if err == nil || retry || r.Answer != "" {
+			r, err := finalStoryReply(names, questionStoryGap(question), tc.body, tc.a, tc.cards)
+			if err == nil || r.Answer != "" {
 				t.Fatalf("invalid review payload was accepted: %+v, %v", r, err)
 			}
 		})

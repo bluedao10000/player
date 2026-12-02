@@ -35,6 +35,7 @@ type exploreJob struct {
 	Work      string           `json:"work"`
 	WorkTitle string           `json:"workTitle,omitempty"`
 	Edition   string           `json:"edition,omitempty"`
+	CastNames []string         `json:"castNames,omitempty"`
 	Chapter   string           `json:"chapter"`
 	Scene     string           `json:"scene"`
 	Question  string           `json:"question"`
@@ -250,6 +251,15 @@ func (s service) runExploration(ctx context.Context, reader string, job exploreJ
 	if job.History == nil {
 		job.History = []previousAnswer{}
 	}
+	// Pi applies this exact cast check before asking for its final review. The
+	// roster is server metadata and is never part of the reader's reply.
+	gap := questionStoryGap(job.Question)
+	if gap != "" {
+		job.CastNames, err = s.editionCastNames(ctx, job.version)
+		if err != nil {
+			return explorationReply{}, true, err
+		}
+	}
 	job.ToolToken = toolCredential(job.Run, os.Getenv("FOLIO_EXPLORATION_TOKEN"))
 	resp, err := callExploreAgent(ctx, "", job)
 	if err != nil {
@@ -306,11 +316,14 @@ func (s service) runExploration(ctx context.Context, reader string, job exploreJ
 		delete(byID, id)
 	}
 	if out.FinalReviewed {
-		reply, retry, err := s.finalStoryReply(ctx, job.version, job.Question, out.Answer, out.Artifact, cards)
+		if gap == "" {
+			return explorationReply{}, false, errors.New("unexpected final story reply")
+		}
+		reply, err := finalStoryReply(job.CastNames, gap, out.Answer, out.Artifact, cards)
 		if err == nil && len(reply.Cards) == 0 {
 			log.Printf("exploration %s rejected final story cast", job.Run)
 		}
-		return reply, retry, err
+		return reply, false, err
 	}
 	if out.Artifact == nil {
 		out.Artifact = sourceAnswerCard(job.Question, cards)
