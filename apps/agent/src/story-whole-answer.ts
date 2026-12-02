@@ -119,7 +119,7 @@ export async function wholeAnswer({question, language, context, cards, primaryId
     if (verdict.accepted) return {answer, items, cardIds}
   }
   async function edit(stage: string, extra: Record<string, unknown>) {
-    const submitted = await phase(stage, finalEditorInstructions, 'renderer', {...input, task:composeTask, ...extra})
+    const submitted = await phase(stage, finalEditorInstructions, 'renderer', {...input, evidenceBrief:context.brief, task:composeTask, ...extra})
     if (submitted && typeof submitted==='object' && 'segments' in submitted && Array.isArray(submitted.segments)) {
       // Some renderers append an unrequested speculation or teaser. Submit the
       // remaining complete candidate to the whole reviewer, which checks coverage anew.
