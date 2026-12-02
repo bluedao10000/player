@@ -742,6 +742,16 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
   }
   let partialParts: string[] = []
   if (!usable(checked.kept)) {
+    // Main's 2.0 checkpoints ended after the critic. A later pre-2.1
+    // build also used a sourceReview conversation; resume it only if present.
+    if (!v21 && !(await harness.snapshot(turns,input.turnId,ctx))?.sourceReview) {
+      const mayExcerpt = segments.length > 0 && (checked.kept.length > 0 ||
+        object(report) && Array.isArray(report.approved) && report.approved.length === 0)
+      const queries = [...collect.queries.get(intent.primary) ?? []]
+      if (object(collect.parsed) && typeof collect.parsed.query === 'string') queries.push(collect.parsed.query)
+      const excerpt = mayExcerpt && reviewedChapterExcerpt(intent,input.question,input.work,input.chapter,primary,queries,english)
+      return excerpt ? {...excerpt,events} : gap
+    }
     // The model can approve a paraphrased proof that fails the local exact check.
     // Recover once from the same scoped cards, including when the draft was empty.
     const passages = new Map(cards.map(card => [card.id, sourcePassages(card)]))
@@ -902,7 +912,10 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
       assessment = undefined
     }
   }
-  if (intent && !assessment && !partial && !timely) {
+  if (intent && !assessment && !partial && !timely && (v21 || await harness.commit(async tx=>{
+    const auditId=(await tx.doc(turns,turnId,null)).localAudit
+    return auditId && !!await tx.submissionByRequest(auditId as ConversationId,turnId+'/localAudit/passage-extract')
+  },ctx))) {
     const review = await auditAnswer(harness, input, 'localAudit', undefined, localCards, signal, kind)
     assessment = review.replacement ?? review.partial
   }
