@@ -56,6 +56,7 @@ test('Pi binds two independent portrait digests in order and keeps the evidence 
   assert.match(redraw, /两人还在走向柜台/)
   assert.match(generationPrompt(job),/左侧为旅人，右侧为邮差/)
   await assert.rejects(mediaStatus(harness,{...job,art:{...art,placement:'portrait'}}),/无效图片任务/)
+  await assert.rejects(mediaStatus(harness,{...job,art:{...art,placement:'interaction',companion:undefined}}),/无效图片任务/)
   const settled=async input=>{
     for(let i=0;i<200;i++){
       const receipt=await mediaStatus(harness,input)

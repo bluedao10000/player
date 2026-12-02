@@ -782,6 +782,7 @@ function validArt(a: NonNullable<Job['art']>, batch: string | undefined) {
   if (!/^cfg-[1-9]\d*$/.test(batch ?? '') || !['scene', 'portrait'].includes(a.kind)) return false
   if (a.placement !== undefined &&
       (!Object.hasOwn(artPlacements, a.placement) || (a.kind === 'portrait') !== (a.placement === 'portrait'))) return false
+  if (a.placement === 'interaction' && !a.companion) return false
   if (a.companion && (a.kind !== 'scene' || !a.character || !a.companion.character || a.character === a.companion.character ||
       a.sourceSHA === a.companion.sourceSHA || !/^[a-f0-9]{64}$/.test(a.companion.sourceSHA))) return false
   if (!a.anchor) return true
