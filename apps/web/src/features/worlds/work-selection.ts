@@ -21,8 +21,9 @@ export function workOpening(world: WorldOverview): WorkSelection {
 }
 
 export function matchesWorkScene(work: WorldCard, chapter: ChapterCard | undefined, scene: SceneCard | undefined, detail?: SceneDetail) {
-  return Boolean(chapter && scene && detail?.work.slug === work.slug && detail.work.revision === work.revision &&
-    detail.scene.slug === scene.slug && detail.chapter.slug === chapter.slug)
+  return Boolean(chapter && scene && detail?.work.slug === work.slug && detail.work.work_id === work.work_id &&
+    detail.work.revision === work.revision && detail.scene.slug === scene.slug &&
+    detail.scene.chapter_slug === chapter.slug && detail.chapter.slug === chapter.slug)
 }
 
 export function overviewHero(world: WorldOverview, opening = workOpening(world).scene) {
