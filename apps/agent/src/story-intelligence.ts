@@ -24,9 +24,9 @@ export type StoryIntent = {
   readerTheory?: boolean
 }
 
-type GapCode = 'character_knowledge' | 'reader_theory' | 'story_scope'
+type GapCode = 'witness_reason' | 'character_knowledge' | 'reader_theory' | 'story_scope'
 const contract: {
-  publicSubject: string; storySubject: string; readerPreamble: string; clauseBoundary: string; publicQualifier: string; publicRequest: string; readerTheory: string; counterfactual: string
+  witnessReason: string; publicSubject: string; storySubject: string; readerPreamble: string; clauseBoundary: string; publicQualifier: string; publicRequest: string; readerTheory: string; counterfactual: string
   rules: (StoryIntent & {pattern: string})[]
   gaps: Record<GapCode, {zh: string; en: string}>
 } = JSON.parse(readFileSync(new URL('../../api/internal/service/exploration/story-intents.json', import.meta.url), 'utf8'))
@@ -37,6 +37,7 @@ const clauseBoundary = new RegExp(contract.clauseBoundary)
 const publicQualifier = new RegExp(contract.publicQualifier, 'i')
 const publicRequest = new RegExp(contract.publicRequest, 'i')
 const theory = new RegExp(contract.readerTheory,'i')
+const witnessReason = new RegExp(contract.witnessReason,'i')
 const counterfactual = new RegExp(contract.counterfactual,'i')
 const rules = contract.rules.map(({pattern, ...intent}) => ({match: new RegExp(pattern, 'i'), intent}))
 function matchStory(question: string) {
@@ -195,7 +196,10 @@ export function renderSegments(parts: Segment[], english = false) {
   }).join('\n\n')
 }
 
-export function storyGap(intent: StoryIntent, english = false) {
+export function storyGap(intent: StoryIntent, english = false, unconfirmedQuestion?: string) {
+  const premise = intent.primary === 'get_character_state' && unconfirmedQuestion?.match(witnessReason)?.[1]
+  if (premise) return {gapCode:'witness_reason' as const,
+    answer:contract.gaps.witness_reason[english ? 'en' : 'zh'].replace('{premise}',()=>premise.trim())}
   const gapCode: GapCode = intent.primary === 'get_character_state' ? 'character_knowledge' :
     intent.readerTheory ? 'reader_theory' : 'story_scope'
   return { gapCode, answer: contract.gaps[gapCode][english ? 'en' : 'zh'] }

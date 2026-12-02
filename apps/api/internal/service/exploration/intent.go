@@ -20,10 +20,10 @@ type intentRule struct {
 	match                  *regexp.Regexp
 }
 type scopeContract struct {
-	PublicSubject, StorySubject, ReaderPreamble, ClauseBoundary, PublicQualifier, PublicRequest, ReaderTheory string
-	Rules                                                                                                     []intentRule
-	Gaps                                                                                                      map[string]struct{ Zh, En string }
-	public, story, preamble, perspective, boundary, qualifier, request, theory                                *regexp.Regexp
+	PublicSubject, StorySubject, ReaderPreamble, ClauseBoundary, PublicQualifier, PublicRequest, ReaderTheory, WitnessReason string
+	Rules                                                                                                                    []intentRule
+	Gaps                                                                                                                     map[string]struct{ Zh, En string }
+	public, story, preamble, perspective, boundary, qualifier, request, theory, witnessReason                                *regexp.Regexp
 }
 
 var scopeRules = func() scopeContract {
@@ -34,7 +34,7 @@ var scopeRules = func() scopeContract {
 	compile := func(s string) *regexp.Regexp { return regexp.MustCompile("(?i)" + s) }
 	c.public, c.story, c.preamble = compile(c.PublicSubject), compile(c.StorySubject), compile(c.ReaderPreamble)
 	c.boundary, c.qualifier, c.request = compile(c.ClauseBoundary), compile(c.PublicQualifier), compile(c.PublicRequest)
-	c.theory = compile(c.ReaderTheory)
+	c.theory, c.witnessReason = compile(c.ReaderTheory), compile(c.WitnessReason)
 	for i := range c.Rules {
 		rule := &c.Rules[i]
 		rule.match = compile(rule.Pattern)
@@ -101,14 +101,20 @@ func StoryGap(question, code string) string {
 	} else if scopeRules.theory.MatchString(question) {
 		wanted = "reader_theory"
 	}
+	var premise string
+	if wanted == "character_knowledge" && code == "witness_reason" {
+		if m := scopeRules.witnessReason.FindStringSubmatch(question); len(m) == 2 {
+			wanted, premise = code, strings.TrimSpace(m[1])
+		}
+	}
 	if wanted != code {
 		return ""
 	}
 	entry := scopeRules.Gaps[code]
 	if strings.ContainsFunc(question, func(r rune) bool { return unicode.Is(unicode.Han, r) }) {
-		return entry.Zh
+		return strings.Replace(entry.Zh, "{premise}", premise, 1)
 	}
-	return entry.En
+	return strings.Replace(entry.En, "{premise}", premise, 1)
 }
 
 // A request to introduce a chapter to a newcomer grants a narrower scope than

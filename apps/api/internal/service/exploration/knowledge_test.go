@@ -12,6 +12,19 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
+func TestUnconfirmedWitnessAndMotive(t *testing.T) {
+	question := "阿澪亲眼见到送信的人，她为什么改变主意？"
+	answer := StoryGap(question, "witness_reason")
+	if !strings.Contains(answer, "无法确认「阿澪亲眼见到送信的人」") || !strings.Contains(answer, "动机") {
+		t.Fatal(answer)
+	}
+	for _, other := range []string{"她为什么改变主意？", "阿澪亲眼看到了什么？"} {
+		if StoryGap(other, "witness_reason") != "" {
+			t.Fatal("unexpected witness and motive explanation", other)
+		}
+	}
+}
+
 func TestSelectCards(t *testing.T) {
 	cast := candidate{Card: Card{ID: "cast", Title: "阿西莫夫", Text: "在本场景出场"}, aliases: "asimov"}
 	scene := candidate{Card: Card{ID: "scene", Title: "两人走进酒吧", Text: "阿西莫夫去见酒保"}}

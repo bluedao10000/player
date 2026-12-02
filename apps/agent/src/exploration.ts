@@ -610,7 +610,7 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
     events.push({ tool: intent.primary, count: 1 })
   }
   const english = !/\p{Script=Han}/u.test(input.question)
-  const gap = { ...storyGap(intent, english), cardIds: [] as string[], events }
+  const gap = { ...storyGap(intent, english, whole && !primary.length ? input.question : undefined), cardIds: [] as string[], events }
   let chapterCards: Assertion[] = []
   let related: Assertion[] = []
   if (v21 && intent.primary !== 'get_character_state' && !intent.readerTheory && input.chapter &&
