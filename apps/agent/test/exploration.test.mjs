@@ -8,6 +8,7 @@ import { join } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { BACKGROUND_CONTEXT as ctx } from '@earendil-works/chord/context'
 import { createModels, createProvider } from '@earendil-works/pi-ai/models'
+import { configure, defineDocFamily } from '@earendil-works/pi-durable'
 import { openaiProvider } from '@earendil-works/pi-ai/providers/openai'
 import { createAssistantMessageEventStream } from '@earendil-works/pi-ai/utils/event-stream'
 import { handleExploration, openExploration } from '../src/exploration.ts'
@@ -133,7 +134,18 @@ async function setup(t, { supported = true, answer = card.text, cardIds = [card.
       method: 'POST', headers: { Authorization: 'Bearer ' + token }, body: JSON.stringify(data), signal,
     })
   }
-  return { callbacks, modelCalls, checkpoint, post, reopen, resume: () => { holdAnswer = false } }
+  async function seedLegacyStory(body,intent) {
+    const docs=defineDocFamily({kind:'folio.exploration.turn',version:1,family:true,scope:'session',
+      initial:()=>({conversation:null,digest:'',cancelled:false}),checkpointWhen:()=>true})
+    await harness.commit(async tx=>{
+      const turn=await tx.doc(docs,body.turnId,null)
+      const conversation=await tx.createConversation({ownership:{kind:'ownerless'}})
+      await configure(tx,conversation.id,{instructions:'你负责为 Folio 查证当前问题。',tools:[]})
+      turn.conversation=conversation.id
+      turn.story=intent
+    },ctx)
+  }
+  return { callbacks, modelCalls, checkpoint, post, reopen, seedLegacyStory, resume: () => { holdAnswer = false } }
 }
 
 const expected = { answer: card.text, cardIds: [card.id], events: [{ tool, count: 1 }] }
@@ -874,4 +886,26 @@ test('earlier time-bound knowledge cannot be presented as the current state of a
   assert.equal(appliesToDecision(earlier,'previous','这一幕她知道什么？'),true)
   assert.equal(appliesToDecision(earlier,'later','此前她知道什么，如何影响选择？'),true)
   assert.equal(appliesToDecision({...earlier,predicate:'motivation'},'later','他们为何作此选择？'),true)
+})
+
+test('restored main story with an unverified draft preserves its original terminal gap and opens no new recovery phase',async t=>{
+  const {storyIntent}=await import('../src/story-intelligence.ts')
+  const body={...input(),question:'两人关系发生了什么变化？'}
+  const reached=[]
+  const {post,reopen,modelCalls,seedLegacyStory}=await setup(t,{
+    skipDomain:true,domainReceipts:{get_relationship:[interpretation]},
+    segments:[{type:'interpretation',text:'她们互相鼓励。',cardIds:[interpretation.id]}],
+    storyReview:row=>{
+      reached.push(row.task)
+      return row.task==='recover-story' ? {facets:[{part:'两人关系',extracts:[{cardId:interpretation.id,passage:0}]}]} : {approved:[]}
+    },
+  })
+  await seedLegacyStory(body,storyIntent(body.question))
+  const result=await(await post(body)).json()
+  assert.deepEqual(result.cardIds,[])
+  assert.deepEqual(reached,['check-story'])
+  const n=modelCalls.length
+  await reopen()
+  assert.deepEqual(await(await post(body)).json(),result)
+  assert.equal(modelCalls.length,n)
 })
