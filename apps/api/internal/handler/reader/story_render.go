@@ -18,11 +18,11 @@ func (s service) checkStoryCast(ctx context.Context, version int64, question, an
 	if artifact == nil || len(cards) == 0 {
 		return answer, nil
 	}
-	byID := map[string]domain.Card{}
+	if !slices.ContainsFunc(cards, func(c domain.Card) bool { return c.Kind == "assertion" }) {
+		return answer, nil
+	}
+	byID := make(map[string]domain.Card, len(cards))
 	for _, c := range cards {
-		if c.Kind != "assertion" {
-			return answer, nil
-		}
 		byID[c.ID] = c
 	}
 	rows, err := s.db.Query(ctx, q.Exploration["AssertionCharacterNames"], version)
@@ -39,12 +39,22 @@ func (s service) checkStoryCast(ctx context.Context, version int64, question, an
 func correctStoryCast(names []string, cards map[string]domain.Card, question, answer string, artifact *exploreArtifact) string {
 	english := strings.IndexFunc(question, func(r rune) bool { return r >= 0x3400 && r <= 0x9fff }) < 0
 	for i, item := range artifact.Items {
+		var original domain.Card
 		var excerpts []string
-
 		for _, id := range item.CardIDs {
 			c := cards[id]
-			excerpts = append(excerpts, c.Text)
-
+			switch c.Kind {
+			case "assertion":
+				if original.ID == "" {
+					original = c
+				}
+				excerpts = append(excerpts, c.Text)
+			case "evidence":
+				excerpts = append(excerpts, c.Text)
+			}
+		}
+		if original.ID == "" {
+			continue
 		}
 		proof := strings.Join(excerpts, "\n")
 		added := slices.ContainsFunc(names, func(name string) bool { return strings.Contains(item.Text, name) && !strings.Contains(proof, name) })
@@ -53,7 +63,6 @@ func correctStoryCast(names []string, cards map[string]domain.Card, question, an
 		}
 		// Each approved assertion is already bounded by the artifact contract.
 		// A single verified claim avoids splicing actors from separate statements.
-		original := cards[item.CardIDs[0]]
 		replacement := original.Text
 		artifact.Items[i].CardIDs = []string{original.ID}
 		interpretation := original.AssertionType == "interpretation"
