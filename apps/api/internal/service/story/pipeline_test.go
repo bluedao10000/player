@@ -58,6 +58,34 @@ func TestAssertionPublication(t *testing.T) {
 		return result
 	}
 	before := snapshot(t, db)
+	t.Run("concurrent extraction retries share a single revision", func(t *testing.T) {
+		claim := a
+		claim.Key = "concurrent-extraction"
+		type receipt struct {
+			id  int64
+			err error
+		}
+		start := make(chan struct{})
+		receipts := make(chan receipt, 4)
+		for range cap(receipts) {
+			go func() {
+				<-start
+				id, err := story.Propose(ctx, db, claim, "extractor")
+				receipts <- receipt{id, err}
+			}()
+		}
+		close(start)
+		var first int64
+		for range cap(receipts) {
+			got := <-receipts
+			if got.err != nil || got.id < 1 || (first != 0 && first != got.id) {
+				t.Errorf("concurrent proposal returned %d, %v; first receipt %d", got.id, got.err, first)
+			}
+			if first == 0 {
+				first = got.id
+			}
+		}
+	})
 	a.AwarenessStoryFrom = map[string]int{"captain": 8}
 	id, err := story.Propose(ctx, db, a, "extractor")
 	if err != nil {
