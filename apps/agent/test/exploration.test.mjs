@@ -856,3 +856,13 @@ test('malformed coverage never promotes a partially approved draft', async t => 
   assert.deepEqual(result.cardIds,[])
   assert.doesNotMatch(result.answer,/翻开了书/)
 })
+
+test('an overlong source selection preserves the first four valid answers in the original turn scope', async () => {
+  const {reviewedStoryFacets} = await import('../src/story-intelligence.ts')
+  const fact={...interpretation, assertionType:'fact'}
+  const question='谁到了？'
+  const sentences=['甲到了。','乙到了。','丙到了。','丁到了。','戊到了。','己到了。']
+  const extracts=[77,0,1,2,3,4,5].map(passage=>({passage,cardId:fact.id}))
+  const result=reviewedStoryFacets({facets:[{part:'谁到了',extracts}]},new Map([[fact.id,fact]]),new Map([[fact.id,sentences]]),question)
+  assert.deepEqual(result.kept.map(segment=>segment.text),sentences.slice(0,4))
+})

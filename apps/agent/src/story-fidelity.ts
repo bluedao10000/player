@@ -55,16 +55,18 @@ function beatFrom(value: unknown, cards: ReadonlyMap<string, Assertion>, id: str
 export function parseNarrativePlan(report: unknown, cards: Assertion[], question: string,
   facets: readonly string[] = []): NarrativePlan | undefined {
   const value = record(report)?.facets
-  if (!Array.isArray(value) || !value.length || value.length > MAX_FACETS) return
+  if (!Array.isArray(value) || !value.length) return
   const byId = new Map(cards.map(card => [card.id, card]))
   const result: NarrativeFacet[] = []
-  for (const candidate of value) {
+  for (const candidate of value.slice(0,2 * MAX_FACETS)) {
+    if (result.length === MAX_FACETS) break
     const facet = record(candidate)
-    if (!literalPart(facet?.part, question) || !Array.isArray(facet.beats) || facet.beats.length > MAX_BEATS ||
+    if (!literalPart(facet?.part, question) || !Array.isArray(facet.beats) ||
       result.some(item => item.part === facet.part)) continue
     const id = `q${result.length + 1}`
     const beats: Beat[] = []
-    for (const entry of facet.beats) {
+    for (const entry of facet.beats.slice(0,3 * MAX_BEATS)) {
+      if (beats.length === MAX_BEATS) break
       const beat = beatFrom(entry, byId, `${id}:${beats.length + 1}`)
       if (beat) beats.push(beat)
     }
@@ -78,7 +80,7 @@ export function parseNarrativePlan(report: unknown, cards: Assertion[], question
   // asserting that their evidence is missing.
   const unplanned = [...new Set(facets.filter(part => literalPart(part, question) &&
     !result.some(facet => facet.part.includes(part) || part.includes(facet.part))))]
-  for (const part of unplanned.slice(0, MAX_FACETS)) {
+  for (const part of unplanned.slice(0, MAX_FACETS - result.length)) {
     result.push({id: `q${result.length + 1}`, part, beats: []})
   }
   return {facets: result}
@@ -106,6 +108,7 @@ export const narrativeAuditInstructions = [
   'coverage 为每个提纲 beat 填上实际覆盖它的已批准句 index。句子必须保留该项的关键细节、含义及证据，抽象改述丢掉变化或结果不算覆盖。支持该 beat 的 proofs 使用与其证据摘句相同的短引文或包含该短引文的出处。若未覆盖，填空数组。additionalOmissions 填写独立发现的提纲外关键遗漏，使用 part（原问连续短语）、kind 和 sources（逐字短引文和原卡 ID）；没有遗漏填空数组。',
   'missing 只能写确实无法核实的原问连续短语。某项已知一部分，只填未能回答的具体缺口。答案漏写的已知事实属于 coverage 或 additionalOmissions，不放入 missing。索引从零开始。',
   '只返回 JSON {"approved":[{"index":0,"proofs":[{"cardId":"原卡 ID","quote":"逐字短引文"}],"styleClaims":[{"scope":"scope","dimension":"dimension"}]}],"coverage":[{"beatId":"q1:1","indexes":[0]}],"missing":[],"additionalOmissions":[{"part":"原问短语","kind":"fact|interpretation","sources":[{"cardId":"原卡 ID","quote":"逐字短引文"}]}]}。',
+  '如果一句话的每个具体事实、判断和语气均由选中的 proofs 支持，请标 allClaimsSupported:true。仅保留确实提供依据的引用，可以删去生成器多列的一张无关卡；任何分句未被选中出处支持就不得批准。核对“离开时已经取得”不能说成“就在离开时取得”，局部事实不证明规则、条件或普遍动机。不得为悬念加入未出现的举动和细节。不要把文中只证实过一项做法写成法定授权。',
   '优先使用输入原文的 sources 编号，proofs 每项填 {source:整数,sentence:整数}，表示该卡的第几句，从零开始。引用不同句子可各列一次。不要重抄卡号或改写出处。只有实际输入的 narrativePlan.facets 里的 beat id 才能出现在 coverage；没有提纲则传空数组。合法句子可以引用与提纲相同原文的已审断言或已发布原段。不要把叙事先后混同于伏笔。区分因果推断与说明证据局限。',
 ].join('\n')
 
@@ -131,7 +134,8 @@ const distancing = /(?:不能|无法|不足以|并不|不等于|并非|不代表
 function claimsExemption(text: string) {
   const expression = new RegExp(exemption, 'gi')
   for (const match of text.matchAll(expression)) {
-    if (!distancing.test(text.slice(0, match.index))) return true
+    const before = text.slice(0,match.index)
+    if (!distancing.test(before) && !/(?:不能|不可|无法|不足以|不等于|并非)(?:据此|直接)?(?:反?推出|推断|认定|断定|说明|意味着|证明)?[“「][^”」。！？!?]{0,40}$/u.test(before)) return true
   }
   return false
 }
@@ -151,11 +155,17 @@ export function checkNarrativeFidelity(report: unknown, parts: Segment[], cards:
     const item = record(approval)
     if (!Array.isArray(item?.styleClaims) || item.styleClaims.length > 4 || typeof item.index !== 'number' ||
       !Number.isInteger(item.index) || !parts[item.index]) continue
-    const part = parts[item.index]
+    const draft = parts[item.index]
+    const expanded = expandIndexedProofs(item.proofs, assertions)
+    const ids = draft.cardIds.filter(id=>expanded.some(proof=>{
+      const ref=record(proof)
+      return ref?.cardId===id && typeof ref.quote==='string' && ref.quote.length>=2 && cards.get(id)?.text.includes(ref.quote)
+    }))
+    if (!ids.length) continue
+    const part = item.allClaimsSupported === true ? {...draft,cardIds:ids} : draft
     if (intent.primary === 'get_style_profile' && part.type === 'interpretation' &&
       part.cardIds.some(id => cards.get(id)?.domain === 'style') && !item.styleClaims.length) continue
     if (!item.styleClaims.every(claim => supportsStyleClaim(part, assertions, claim))) continue
-    const expanded = expandIndexedProofs(item.proofs, assertions)
     const checked = checkedStoryParts({approved: [{index: 0, proofs: expanded}]}, [part], cards, question)
     const shortPerspective = intent.primary === 'get_character_state' && part.type === 'fact' && [...part.text].length <= 75 &&
       part.cardIds.every(id => cards.get(id)?.knowledgeScope)
@@ -214,15 +224,17 @@ export function checkNarrativeFidelity(report: unknown, parts: Segment[], cards:
   for (const entry of audit.additionalOmissions) {
     const item = record(entry)
     const beat = beatFrom(item, cards, `extra:${extras.length + 1}`)
-    if (!beat || !literalPart(item?.part, question)) {
-      valid = false
-      continue
-    }
-    extras.push({...beat, part: item.part})
+    if (!beat) continue
+    // The critic occasionally labels a genuine omission with source prose.
+    // Bind it to an existing literal facet using its verified source ID, or
+    // to the whole reader question. It still requires repair and review.
+    const part = literalPart(item?.part, question) ? item.part : plan?.facets.find(facet=>
+      facet.beats.some(existing=>existing.sources.some(ref=>beat.sources.some(source=>source.cardId===ref.cardId))))?.part ?? question
+    extras.push({...beat, part})
   }
   const missing = [...new Set(audit.missing.filter(part => literalPart(part, question) &&
     ![...omitted, ...extras].some(beat => part.includes(beat.part))))].slice(0, 3)
   // Coverage is computed only from securely sourced, retained draft segments.
-  return { kept: parts.filter((_, index) => byIndex.has(index)), missing,
+  return { kept: parts.flatMap((_, index) => byIndex.get(index)?.part ?? []), missing,
     omitted: [...omitted.filter(beat => !covered.has(beat.id)), ...extras], valid }
 }
