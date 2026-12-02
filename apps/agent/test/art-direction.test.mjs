@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import sharp from 'sharp'
-import { artPlacements, layoutPreview } from '../src/art-direction.ts'
+import { artPlacements, layoutArtifacts } from '../src/art-direction.ts'
 import { BACKGROUND_CONTEXT as ctx } from '@earendil-works/chord/context'
 import { createModels } from '@earendil-works/pi-ai/models'
 import { createRegistry, Harness } from '@earendil-works/pi-durable'
@@ -15,11 +15,13 @@ test('each explicit placement prepares its desktop and phone crop, including off
   const input = await sharp({create:{width:180,height:240,channels:3,background:'#702322'}})
     .composite([{input:await sharp({create:{width:180,height:80,channels:3,background:'#2b8275'}}).png().toBuffer(),top:160,left:0}]).png().toBuffer()
   for (const [use,{desktop,phone}] of Object.entries(artPlacements)) {
-    const preview = await layoutPreview(input,use,50,'小镇 & 码头')
-    const info = await sharp(preview).metadata()
-    assert.deepEqual([info.width,info.height],[desktop[0], desktop[1]+12+phone[1]],use)
+    const preview = await layoutArtifacts(input,use,50,'小镇 & 码头')
+    for (const [bytes, size] of [[preview.desktop, desktop], [preview.phone, phone], [preview.reviewPreview, [desktop[0], desktop[1]+12+phone[1]]]]) {
+      const { width, height, format } = await sharp(bytes).metadata()
+      assert.deepEqual([width, height, format], [...size, 'jpeg'], use)
+    }
   }
-  assert.notDeepEqual(await layoutPreview(input,'hero',0,'小镇'),await layoutPreview(input,'hero',100,'小镇'))
+  assert.notDeepEqual(await layoutArtifacts(input,'hero',0,'小镇'),await layoutArtifacts(input,'hero',100,'小镇'))
 })
 
 test('Pi binds two independent portrait digests in order and keeps the evidence on retry', async t => {

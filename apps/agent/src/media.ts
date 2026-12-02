@@ -1,11 +1,11 @@
 import { MediaProviderError } from './media-provider-error.ts'
 import { modelJSON, profile } from './model-api.ts'
-import { createHash } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { constants } from 'node:fs'
-import { access, readFile, rename, writeFile } from 'node:fs/promises'
+import { access, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import sharp from 'sharp'
-import { artPlacements, anchorInstructions, layoutPreview, type ArtPlacement, type ArtAnchor } from './art-direction.ts'
+import { artPlacements, anchorInstructions, layoutArtifacts, type ArtPlacement, type ArtAnchor } from './art-direction.ts'
 import { portraits } from './bebop-portraits.ts'
 import { bebopArt, casinoArt } from '@anime/shared/media'
 import { MEDIA_TASK_KIND } from './executions.ts'
@@ -70,6 +70,8 @@ type Result = {
   image?: string
   reference?: string
   phone?: string
+  desktop?: string
+  review_preview?: string
   sha?: string
   reference_sha?: string
   model?: string
@@ -125,8 +127,13 @@ const cached = async (p: string) =>
   )
 async function save(name: string, data: Buffer) {
   const p = join(dir, name)
-  await writeFile(p + '.tmp', data)
-  await rename(p + '.tmp', p)
+  const temp = p + '.' + randomUUID() + '.tmp'
+  try {
+    await writeFile(temp, data)
+    await rename(temp, p)
+  } finally {
+    await rm(temp, { force: true })
+  }
 }
 async function ref(j: Job) {
   const data = await readFile(
@@ -435,14 +442,27 @@ async function generate(j: Job) {
 const overlay = Buffer.from(
   `<svg width="390" height="616" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset=".35" stop-color="#0d0e16" stop-opacity="0"/><stop offset=".60" stop-color="#0d0e16" stop-opacity=".57"/><stop offset=".79" stop-color="#0d0e16" stop-opacity=".97"/><stop offset=".90" stop-color="#0d0e16"/></linearGradient></defs><rect width="390" height="616" fill="url(#g)"/><g text-anchor="middle" fill="#faf6fd" font-family="Noto Sans CJK SC"><text x="195" y="419" font-family="Noto Serif CJK SC" font-size="65" font-weight="bold">阿澪</text><text x="195" y="454" font-size="13">夜班邮差 · 白帆港</text><text x="195" y="498" font-size="19">「替每一封迷路的信，</text><text x="195" y="528" font-size="19">找到靠岸的灯。」</text><rect x="111" y="552" width="168" height="44" rx="22" fill="#c7b7ec"/><text x="195" y="580" fill="#181523" font-size="15">与阿澪进入剧情　→</text></g></svg>`,
 )
-async function crop(j: Job) {
-  const name =
-    key(j) +
-    (j.step === 'recrop' || j.step === 'recheck' ? '-crop1.jpg' : '-crop0.jpg')
+function cropName(j: Job) {
+  return key(j) + (j.step === 'recrop' || j.step === 'recheck' ? '-crop1.jpg' : '-crop0.jpg')
+}
+
+function layoutNames(phone: string) {
+  const stem = phone.slice(0, -'.jpg'.length)
+  return { phone, desktop: stem + '-desktop.jpg', review_preview: stem + '-review.jpg' }
+}
+
+async function crop(j: Job): Promise<Pick<Result, 'phone' | 'desktop' | 'review_preview'>> {
+  const phone = cropName(j)
   if (j.art?.placement) {
+    const names = layoutNames(phone)
     const title = j.art.placement === 'hero' ? j.art.series : j.art.title
-    await save(name, await layoutPreview(join(dir, key(j) + '.png'), j.art.placement, j.focus, title))
-    return name
+    const images = await layoutArtifacts(join(dir, key(j) + '.png'), j.art.placement, j.focus, title)
+    await Promise.all([
+      save(phone, images.phone),
+      save(names.desktop, images.desktop),
+      save(names.review_preview, images.reviewPreview),
+    ])
+    return names
   }
   const isBebop = isBebopScene(j)
   const width = isBebop ? 358 : 390
@@ -473,8 +493,8 @@ async function crop(j: Job) {
     .composite([{ input: cut, left: 0, top: 0 }, { input: cover }])
     .jpeg({ quality: 90 })
     .toBuffer()
-  await save(name, rendered)
-  return name
+  await save(phone, rendered)
+  return { phone }
 }
 async function portraitPreview(j: Job, image: string) {
   const webp = await sharp(join(dir, image))
@@ -540,11 +560,19 @@ export function reviewPrompt(j: Job) {
 }
 
 async function review(j: Job): Promise<Result> {
-  const phone = key(j) + (j.step === 'recheck' ? '-crop1.jpg' : '-crop0.jpg')
+  // Recreate derivatives from the current round and focus when reviewing a
+  // generation receipt written by an older worker.
+  const phone = cropName(j)
+  let artifacts: Pick<Result, 'phone' | 'desktop' | 'review_preview'> = { phone }
+  if (j.art?.placement && !isPortrait(j)) {
+    const names = layoutNames(phone)
+    const files = await Promise.all(Object.values(names).map(name => cached(join(dir, name))))
+    artifacts = files.every(Boolean) ? names : await crop(j)
+  }
   const input = [
     await ref(j),
     await readFile(join(dir, key(j) + '.png')),
-    await readFile(join(dir, phone)),
+    await readFile(join(dir, (artifacts.review_preview ?? artifacts.phone)!)),
   ]
   const images = await Promise.all(
     input.map(async (b) => ({
@@ -645,7 +673,7 @@ async function review(j: Job): Promise<Result> {
           : 'recrop'
         : 'pass'
   return {
-    phone,
+    ...artifacts,
     model: primary,
     decision,
     ...assessment,
@@ -675,13 +703,13 @@ const task = defineTask<Job, { phase: 'run' }, Result>({
             ...(generated.prompt_sha && { placement: placement(j), anchor: j.art?.anchor }),
             ...(isPortrait(j)
               ? await portraitPreview(j, generated.image)
-              : { phone: await crop(j) }),
+              : await crop(j)),
             reference_sha:
               isPortrait(j) || isBebopScene(j) ? j.referenceSHA : refHash,
             model: imageProfile(j).model,
           }
         } else if (j.step === 'recrop') {
-          result = { phone: await crop(j), focus: j.focus }
+          result = { ...await crop(j), focus: j.focus }
         } else result = await review(j)
         await r.commit(
           () => ({
