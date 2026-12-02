@@ -129,3 +129,17 @@ test('incomplete, duplicate and unsupported review rows do not approve a candida
     assert.notDeepEqual(await run('Why did she go?',parts,()=>report),[])
   }
 })
+
+test('a malformed quotation can be reviewed against numbered immutable sentences',async()=>{
+  const stages = []
+  const parts = [part('她得知向导被扣留。她还是提灯去了北门。',['appointment'])]
+  const verdict = await run('她为什么仍然出门？',parts,(stage,_instructions,_role,{paragraphs})=>{
+    stages.push(stage)
+    if (stages.length===1) return {rows:[accepted(0,proof('她得知向导被扣留','knowledge',0,'来信，…扣留'))]}
+    assert.equal(paragraphs[0].sources[0].sentences[1],'出发前来函说向导被扣留。')
+    return {rows:[accepted(0,{claimSentence:0,relation:'knowledge',source:0,sourceSentence:1},
+      {claimSentence:1,relation:'action',source:0,sourceSentence:2})]}
+  })
+  assert.deepEqual(stages,['recheck-causality','recheck-causality-proof'])
+  assert.deepEqual(verdict,[])
+})
