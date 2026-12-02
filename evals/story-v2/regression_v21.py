@@ -64,14 +64,23 @@ def grades_for(case, row, review, evidence_anchor):
         and call["ids"] for call in receipt["calls"]
     )
     recalled = covered(returned, receipt, case, evidence_anchor)
+    expected_actors = set(case.get("perspectives", []))
+    recalled_actors = {
+        receipt["cards"][cid].get("perspective") or call.get("perspective")
+        for call in receipt["calls"]
+        if call.get("status") == "completed" and call["tool"] == case["domainTool"]
+        for cid in call["ids"]
+        if cid in receipt["cards"] and covered([cid], receipt, case, evidence_anchor)
+    } & expected_actors
     cited = covered(row["citations"], receipt, case, evidence_anchor)
     row["run"] = receipt["run"]
     row["recallDetail"] = {
         "expectedTool": case["domainTool"], "domainCardsReturned": used_domain,
         "returnedAnchors": sorted(recalled), "citedAnchors": sorted(cited),
+        "returnedPerspectives": sorted(recalled_actors),
     }
     recall = coverage_grade(recalled, expected)
-    if recall == "pass" and not used_domain:
+    if recall == "pass" and (not used_domain or not expected_actors <= recalled_actors):
         recall = "partial"
     evidence = coverage_grade(cited, expected)
     scopes = {"Identity Conflict", "Scope Violation"}
