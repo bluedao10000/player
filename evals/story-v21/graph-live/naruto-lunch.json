@@ -1,0 +1,551 @@
+{
+  "run": "da95e050-1d1b-47cc-9c19-69cf4d6ef57f",
+  "client": "a09dd3c2-0bb0-4ab3-97a2-b5ae8100463c",
+  "work": "naruto-tv-2002",
+  "version": 2,
+  "knowledgeSnapshot": "3366:3366:",
+  "question": "明明不许给鸣人送饭，为什么分便当这件事反倒让卡卡西判他们通过？",
+  "chapter": "kakashis-decision",
+  "scene": "",
+  "anchor": "",
+  "status": "completed",
+  "answer": "考核时间结束后，鸣人被绑在木桩上，卡卡西宣布三人未能通过，并指出失败的主要原因是不懂团队合作。随后他给了三人一次复考机会，同时要求他们不得给鸣人喂食。\n\n尽管卡卡西禁止给鸣人食物，佐助和小樱还是决定把自己的便当分给鸣人，以保证他的体力能应付后续考核。卡卡西回到场上准备处罚他们，两人说明喂食鸣人是因为他是他们的队友。\n\n卡卡西先指出缺乏合作导致考核失败，看到三人的团队行动后，才决定让他们通过。\n\n佐助和小樱把便当分给鸣人、并向卡卡西说明鸣人是队友，卡卡西从中看到三人的合作，决定让第七班通过考核。\n\n卡卡西在通过他们时强调，忍者必须作为团队行动，虽然守规则重要，但抛弃同伴更为不可接受。\n\n一种有依据的读法是，所以“不许送饭”是卡卡西设下的服从性考察，而分便当恰恰让三人做出了他更看重的选择：不抛弃队友；通过判断是因这次团队行动而改变，不能只归因于违反命令本身。",
+  "calls": [
+    {
+      "tool": "get_event_causes",
+      "query": "不许给鸣人送饭 抢铃铛 卡卡西 分便当 通过",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": [
+        "naruto-tv-2002/2/assertion/30",
+        "naruto-tv-2002/2/assertion/33",
+        "naruto-tv-2002/2/assertion/16"
+      ]
+    },
+    {
+      "tool": "get_event_causes",
+      "query": "卡卡西 判定 三人 合格 通过 理由 团队合作",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": [
+        "naruto-tv-2002/2/assertion/30",
+        "naruto-tv-2002/2/assertion/33",
+        "naruto-tv-2002/2/assertion/16"
+      ]
+    },
+    {
+      "tool": "get_story_events",
+      "query": "分便当 喂鸣人 卡卡西 宣布通过",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": [
+        "naruto-tv-2002/2/assertion/30",
+        "naruto-tv-2002/2/assertion/33",
+        "naruto-tv-2002/2/assertion/16",
+        "naruto-tv-2002/2/assertion/19"
+      ]
+    },
+    {
+      "tool": "get_story_events",
+      "query": "卡卡西 禁止给鸣人吃饭 惩罚",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": [
+        "naruto-tv-2002/2/assertion/30",
+        "naruto-tv-2002/2/assertion/33",
+        "naruto-tv-2002/2/assertion/16",
+        "naruto-tv-2002/2/assertion/19"
+      ]
+    },
+    {
+      "tool": "get_story_events",
+      "query": "铃铛 考核 规则 抢到两个 失败 回学校",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": [
+        "naruto-tv-2002/2/assertion/16",
+        "naruto-tv-2002/2/assertion/33",
+        "naruto-tv-2002/2/assertion/30"
+      ]
+    },
+    {
+      "tool": "get_event_causes",
+      "query": "鸣人 被绑 木桩 违反规则 食物 分便当 后果",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": [
+        "naruto-tv-2002/2/assertion/33"
+      ]
+    },
+    {
+      "tool": "get_context",
+      "query": "禁给鸣人送饭 分便当 团队合作 卡卡西判通过",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": [
+        "naruto-tv-2002/2/assertion/33",
+        "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+        "naruto-tv-2002/2/kakashis-decision/evidence/episode-4",
+        "naruto-tv-2002/2/kakashis-decision/evidence/episode-1",
+        "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+        "naruto-tv-2002/2/kakashis-decision/scene/shared-lunch"
+      ]
+    }
+  ],
+  "citations": [
+    "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+    "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+    "naruto-tv-2002/2/assertion/16",
+    "naruto-tv-2002/2/assertion/33",
+    "naruto-tv-2002/2/kakashis-decision/evidence/episode-4",
+    "naruto-tv-2002/2/assertion/30"
+  ],
+  "cards": {
+    "naruto-tv-2002/2/assertion/30": {
+      "id": "naruto-tv-2002/2/assertion/30",
+      "href": "/work/naruto-tv-2002/chapter/kakashis-decision#reading-episode-4",
+      "kind": "assertion",
+      "text": "卡卡西看到三人的团队合作后，决定让第七班通过考核。",
+      "title": "不及格？卡卡西的结论",
+      "domain": "event",
+      "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://naruto-official.com/en/anime/naruto1/list/01_229 · You Failed! Kakashi’s Final Decision · Episode 5",
+      "subject": "kakashi",
+      "position": 4,
+      "predicate": "outcome",
+      "confidence": 1,
+      "evidenceIds": [
+        "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+      ],
+      "releaseOrder": 5,
+      "assertionType": "fact"
+    },
+    "naruto-tv-2002/2/assertion/33": {
+      "id": "naruto-tv-2002/2/assertion/33",
+      "href": "/work/naruto-tv-2002/chapter/kakashis-decision#passage-shared-lunch",
+      "kind": "assertion",
+      "text": "佐助和小樱把便当分给鸣人，并向卡卡西说明鸣人是队友。卡卡西从中看到三人的合作，决定让他们通过。",
+      "links": [
+        {
+          "kind": "effect",
+          "targetId": "naruto-tv-2002/2/assertion/30",
+          "evidenceId": "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+        }
+      ],
+      "title": "不及格？卡卡西的结论",
+      "domain": "event",
+      "object": "probe-team-admitted",
+      "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://naruto-official.com/en/anime/naruto1/list/01_229 · You Failed! Kakashi’s Final Decision · Episode 5",
+      "subject": "team-seven",
+      "position": 3,
+      "predicate": "cause",
+      "confidence": 1,
+      "evidenceIds": [
+        "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+        "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+      ],
+      "releaseOrder": 5,
+      "assertionType": "fact"
+    },
+    "naruto-tv-2002/2/assertion/16": {
+      "id": "naruto-tv-2002/2/assertion/16",
+      "href": "/work/naruto-tv-2002/chapter/kakashis-decision#reading-episode-2",
+      "kind": "assertion",
+      "text": "卡卡西先指出缺乏合作导致考核失败，看到三人的团队行动后，决定让他们通过。",
+      "title": "不及格？卡卡西的结论",
+      "domain": "event",
+      "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://naruto-official.com/en/anime/naruto1/list/01_229 · You Failed! Kakashi’s Final Decision · Episode 5",
+      "subject": "test",
+      "position": 2,
+      "predicate": "cause",
+      "confidence": 1,
+      "evidenceIds": [
+        "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+        "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+      ],
+      "releaseOrder": 5,
+      "assertionType": "fact"
+    },
+    "naruto-tv-2002/2/assertion/19": {
+      "id": "naruto-tv-2002/2/assertion/19",
+      "href": "/work/naruto-tv-2002/chapter/kakashis-decision#reading-episode-2",
+      "kind": "assertion",
+      "text": "鸣人被绑在木桩上。卡卡西禁止两名队友给他食物，两人仍决定把便当分给他。",
+      "title": "不及格？卡卡西的结论",
+      "domain": "event",
+      "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5",
+      "subject": "lunch",
+      "position": 2,
+      "predicate": "action",
+      "confidence": 1,
+      "evidenceIds": [
+        "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+        "naruto-tv-2002/2/kakashis-decision/evidence/episode-3"
+      ],
+      "releaseOrder": 5,
+      "assertionType": "fact"
+    },
+    "naruto-tv-2002/2/kakashis-decision/evidence/episode-2": {
+      "id": "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+      "href": "/work/naruto-tv-2002/chapter/kakashis-decision#reading-episode-2",
+      "kind": "evidence",
+      "text": "考核时间结束，鸣人被绑在木桩上，卡卡西宣布三人未能通过。他指出失败的主要原因是不懂团队合作，认为考核几乎不可能通过。于是卡卡西给他们一个复考的机会，并要求他们不得给鸣人喂食，考察他们能否遵守这一命令。",
+      "title": "不及格？卡卡西的结论",
+      "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5",
+      "position": 2
+    },
+    "naruto-tv-2002/2/kakashis-decision/evidence/episode-4": {
+      "id": "naruto-tv-2002/2/kakashis-decision/evidence/episode-4",
+      "href": "/work/naruto-tv-2002/chapter/kakashis-decision#reading-episode-4",
+      "kind": "evidence",
+      "text": "卡卡西看到了他们的团队合作，决定让第七班通过考核并成为自己的学生。他说其他队伍失败并非体力或战术不佳，而是他们没能识破考核的真意，也缺少团队协作。他强调忍者必须作为团队行动，虽然守规则重要，但抛弃同伴更为不可接受。",
+      "title": "不及格？卡卡西的结论",
+      "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://naruto-official.com/en/anime/naruto1/list/01_229 · You Failed! Kakashi’s Final Decision · Episode 5",
+      "position": 4
+    },
+    "naruto-tv-2002/2/kakashis-decision/evidence/episode-1": {
+      "id": "naruto-tv-2002/2/kakashis-decision/evidence/episode-1",
+      "href": "/work/naruto-tv-2002/chapter/kakashis-decision#reading-episode-1",
+      "kind": "evidence",
+      "text": "佐助在试图偷袭卡卡西失败后，被卡卡西埋到只露出脑袋。小樱遭遇了卡卡西施放的幻术，幻觉中看到佐助流血几乎死去。鸣人则因为偷吃其他同伴的便当被卡卡西注意到。三人在生存考核中，虽然各自努力，但缺乏有效合作。",
+      "title": "不及格？卡卡西的结论",
+      "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://naruto-official.com/en/anime/naruto1/list/01_229 · You Failed! Kakashi’s Final Decision · Episode 5",
+      "position": 1
+    },
+    "naruto-tv-2002/2/kakashis-decision/evidence/episode-3": {
+      "id": "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+      "href": "/work/naruto-tv-2002/chapter/kakashis-decision#passage-shared-lunch",
+      "kind": "evidence",
+      "text": "虽然卡卡西禁止给鸣人食物，佐助和小樱还是决定把自己的便当分给鸣人，以保证他的体力能应付后续考核。此时卡卡西回到场上，准备处罚他们，但佐助和小樱向卡卡西说明他们喂食鸣人是因为他是他们的队友，表现出团队中的互助精神。",
+      "title": "不及格？卡卡西的结论",
+      "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5",
+      "position": 3
+    },
+    "naruto-tv-2002/2/kakashis-decision/scene/shared-lunch": {
+      "id": "naruto-tv-2002/2/kakashis-decision/scene/shared-lunch",
+      "href": "/work/naruto-tv-2002/scene/shared-lunch",
+      "kind": "scene",
+      "text": "木叶演习场 · 虽然卡卡西禁止给鸣人食物，佐助和小樱还是决定把自己的便当分给鸣人，以保证他的体力能应付后续考核。此时卡卡西回到场上，准备处罚他们，但佐助和小樱向卡卡西说明他们喂食鸣人是因为他是他们的队友，表现出团队中的互助精神。",
+      "title": "分享午饭",
+      "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5",
+      "position": 3
+    }
+  },
+  "case": "naruto-lunch",
+  "pi": {
+    "models": [
+      "deepseek-flash"
+    ],
+    "phases": [
+      {
+        "phase": "story/collect",
+        "status": "done"
+      },
+      {
+        "phase": "story/plan",
+        "status": "done"
+      },
+      {
+        "phase": "story/render",
+        "status": "done"
+      },
+      {
+        "phase": "story/check",
+        "status": "done"
+      },
+      {
+        "phase": "story/revise",
+        "status": "done"
+      },
+      {
+        "phase": "story/recheck",
+        "status": "done"
+      }
+    ],
+    "toolCalls": [
+      {
+        "tool": "get_event_causes",
+        "query": "不许给鸣人送饭 抢铃铛 卡卡西 分便当 通过",
+        "perspective": null
+      },
+      {
+        "tool": "get_event_causes",
+        "query": "卡卡西 判定 三人 合格 通过 理由 团队合作",
+        "perspective": null
+      },
+      {
+        "tool": "get_story_events",
+        "query": "分便当 喂鸣人 卡卡西 宣布通过",
+        "perspective": null
+      },
+      {
+        "tool": "get_story_events",
+        "query": "卡卡西 禁止给鸣人吃饭 惩罚",
+        "perspective": null
+      },
+      {
+        "tool": "get_story_events",
+        "query": "铃铛 考核 规则 抢到两个 失败 回学校",
+        "perspective": null
+      },
+      {
+        "tool": "get_event_causes",
+        "query": "鸣人 被绑 木桩 违反规则 食物 分便当 后果",
+        "perspective": null
+      }
+    ],
+    "errors": []
+  },
+  "readerResponse": {
+    "id": "a09dd3c2-0bb0-4ab3-97a2-b5ae8100463c",
+    "status": "completed",
+    "answer": "考核时间结束后，鸣人被绑在木桩上，卡卡西宣布三人未能通过，并指出失败的主要原因是不懂团队合作。随后他给了三人一次复考机会，同时要求他们不得给鸣人喂食。\n\n尽管卡卡西禁止给鸣人食物，佐助和小樱还是决定把自己的便当分给鸣人，以保证他的体力能应付后续考核。卡卡西回到场上准备处罚他们，两人说明喂食鸣人是因为他是他们的队友。\n\n卡卡西先指出缺乏合作导致考核失败，看到三人的团队行动后，才决定让他们通过。\n\n佐助和小樱把便当分给鸣人、并向卡卡西说明鸣人是队友，卡卡西从中看到三人的合作，决定让第七班通过考核。\n\n卡卡西在通过他们时强调，忍者必须作为团队行动，虽然守规则重要，但抛弃同伴更为不可接受。\n\n一种有依据的读法是，所以“不许送饭”是卡卡西设下的服从性考察，而分便当恰恰让三人做出了他更看重的选择：不抛弃队友；通过判断是因这次团队行动而改变，不能只归因于违反命令本身。",
+    "cards": [
+      {
+        "id": "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+        "href": "/work/naruto-tv-2002/chapter/kakashis-decision#reading-episode-2",
+        "kind": "evidence",
+        "text": "考核时间结束，鸣人被绑在木桩上，卡卡西宣布三人未能通过。他指出失败的主要原因是不懂团队合作，认为考核几乎不可能通过。于是卡卡西给他们一个复考的机会，并要求他们不得给鸣人喂食，考察他们能否遵守这一命令。",
+        "title": "不及格？卡卡西的结论",
+        "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5",
+        "position": 2
+      },
+      {
+        "id": "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+        "href": "/work/naruto-tv-2002/chapter/kakashis-decision#passage-shared-lunch",
+        "kind": "evidence",
+        "text": "虽然卡卡西禁止给鸣人食物，佐助和小樱还是决定把自己的便当分给鸣人，以保证他的体力能应付后续考核。此时卡卡西回到场上，准备处罚他们，但佐助和小樱向卡卡西说明他们喂食鸣人是因为他是他们的队友，表现出团队中的互助精神。",
+        "title": "不及格？卡卡西的结论",
+        "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5",
+        "position": 3
+      },
+      {
+        "id": "naruto-tv-2002/2/assertion/16",
+        "href": "/work/naruto-tv-2002/chapter/kakashis-decision#reading-episode-2",
+        "kind": "assertion",
+        "text": "卡卡西先指出缺乏合作导致考核失败，看到三人的团队行动后，决定让他们通过。",
+        "title": "不及格？卡卡西的结论",
+        "domain": "event",
+        "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://naruto-official.com/en/anime/naruto1/list/01_229 · You Failed! Kakashi’s Final Decision · Episode 5",
+        "subject": "test",
+        "position": 2,
+        "predicate": "cause",
+        "confidence": 1,
+        "evidenceIds": [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+        ],
+        "releaseOrder": 5,
+        "assertionType": "fact"
+      },
+      {
+        "id": "naruto-tv-2002/2/assertion/33",
+        "href": "/work/naruto-tv-2002/chapter/kakashis-decision#passage-shared-lunch",
+        "kind": "assertion",
+        "text": "佐助和小樱把便当分给鸣人，并向卡卡西说明鸣人是队友。卡卡西从中看到三人的合作，决定让他们通过。",
+        "links": [
+          {
+            "kind": "effect",
+            "targetId": "naruto-tv-2002/2/assertion/30",
+            "evidenceId": "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+          }
+        ],
+        "title": "不及格？卡卡西的结论",
+        "domain": "event",
+        "object": "probe-team-admitted",
+        "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://naruto-official.com/en/anime/naruto1/list/01_229 · You Failed! Kakashi’s Final Decision · Episode 5",
+        "subject": "team-seven",
+        "position": 3,
+        "predicate": "cause",
+        "confidence": 1,
+        "evidenceIds": [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+        ],
+        "releaseOrder": 5,
+        "assertionType": "fact"
+      },
+      {
+        "id": "naruto-tv-2002/2/kakashis-decision/evidence/episode-4",
+        "href": "/work/naruto-tv-2002/chapter/kakashis-decision#reading-episode-4",
+        "kind": "evidence",
+        "text": "卡卡西看到了他们的团队合作，决定让第七班通过考核并成为自己的学生。他说其他队伍失败并非体力或战术不佳，而是他们没能识破考核的真意，也缺少团队协作。他强调忍者必须作为团队行动，虽然守规则重要，但抛弃同伴更为不可接受。",
+        "title": "不及格？卡卡西的结论",
+        "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://naruto-official.com/en/anime/naruto1/list/01_229 · You Failed! Kakashi’s Final Decision · Episode 5",
+        "position": 4
+      },
+      {
+        "id": "naruto-tv-2002/2/assertion/30",
+        "href": "/work/naruto-tv-2002/chapter/kakashis-decision#reading-episode-4",
+        "kind": "assertion",
+        "text": "卡卡西看到三人的团队合作后，决定让第七班通过考核。",
+        "title": "不及格？卡卡西的结论",
+        "domain": "event",
+        "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://naruto-official.com/en/anime/naruto1/list/01_229 · You Failed! Kakashi’s Final Decision · Episode 5",
+        "subject": "kakashi",
+        "position": 4,
+        "predicate": "outcome",
+        "confidence": 1,
+        "evidenceIds": [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+        ],
+        "releaseOrder": 5,
+        "assertionType": "fact"
+      }
+    ]
+  },
+  "publishedGraphAtTurnSnapshot": {
+    "visibleHeads": 34,
+    "edges": [
+      {
+        "kind": "effect",
+        "source": {
+          "id": 33,
+          "key": "probe-share-food-as-team",
+          "text": "佐助和小樱把便当分给鸣人，并向卡卡西说明鸣人是队友。卡卡西从中看到三人的合作，决定让他们通过。",
+          "work": "naruto-tv-2002",
+          "links": [
+            {
+              "id": 30,
+              "key": "probe-team-admitted",
+              "kind": "effect",
+              "evidence": {
+                "key": "evidence/episode-4",
+                "digest": "b59ad73bba43acfb7a367bd101ce13d2cd02d6e83102bdb10a60758277ddd0fb",
+                "chapter": "kakashis-decision"
+              }
+            }
+          ],
+          "domain": "event",
+          "object": "probe-team-admitted",
+          "reveal": {
+            "key": "evidence/episode-4",
+            "digest": "b59ad73bba43acfb7a367bd101ce13d2cd02d6e83102bdb10a60758277ddd0fb",
+            "chapter": "kakashis-decision"
+          },
+          "storyTo": null,
+          "subject": "team-seven",
+          "version": 2,
+          "evidence": [
+            {
+              "key": "evidence/episode-3",
+              "digest": "87eab1332d41b6367cb1018a27d9f19383b5782927377f3d59a4b4f74cd5c7ad",
+              "chapter": "kakashis-decision"
+            },
+            {
+              "key": "evidence/episode-4",
+              "digest": "b59ad73bba43acfb7a367bd101ce13d2cd02d6e83102bdb10a60758277ddd0fb",
+              "chapter": "kakashis-decision"
+            }
+          ],
+          "awareness": null,
+          "predicate": "cause",
+          "storyFrom": null,
+          "confidence": 1,
+          "provenance": {
+            "source": "editorial:folio/story-graph-probe/c66a7d18dfc4b1bf2d2c2fb2855d30a40ffbd92979734760dfecdef2cef09bbc"
+          },
+          "supersedes": 0,
+          "releaseOrder": 5,
+          "assertionType": "fact",
+          "narrativeOrder": null,
+          "awarenessStoryFrom": null,
+          "passages": [
+            {
+              "chapter": "kakashis-decision",
+              "key": "evidence/episode-3",
+              "text": "虽然卡卡西禁止给鸣人食物，佐助和小樱还是决定把自己的便当分给鸣人，以保证他的体力能应付后续考核。此时卡卡西回到场上，准备处罚他们，但佐助和小樱向卡卡西说明他们喂食鸣人是因为他是他们的队友，表现出团队中的互助精神。",
+              "digest": "87eab1332d41b6367cb1018a27d9f19383b5782927377f3d59a4b4f74cd5c7ad",
+              "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5",
+              "sources": [
+                {
+                  "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5",
+                  "locator": "You Failed! Kakashi's Final Decision · Episode 5"
+                }
+              ]
+            },
+            {
+              "chapter": "kakashis-decision",
+              "key": "evidence/episode-4",
+              "text": "卡卡西看到了他们的团队合作，决定让第七班通过考核并成为自己的学生。他说其他队伍失败并非体力或战术不佳，而是他们没能识破考核的真意，也缺少团队协作。他强调忍者必须作为团队行动，虽然守规则重要，但抛弃同伴更为不可接受。",
+              "digest": "b59ad73bba43acfb7a367bd101ce13d2cd02d6e83102bdb10a60758277ddd0fb",
+              "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://naruto-official.com/en/anime/naruto1/list/01_229 · You Failed! Kakashi’s Final Decision · Episode 5",
+              "sources": [
+                {
+                  "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5",
+                  "locator": "You Failed! Kakashi's Final Decision · Episode 5"
+                },
+                {
+                  "url": "https://naruto-official.com/en/anime/naruto1/list/01_229",
+                  "locator": "You Failed! Kakashi’s Final Decision · Episode 5"
+                }
+              ]
+            }
+          ]
+        },
+        "target": {
+          "id": 30,
+          "key": "probe-team-admitted",
+          "text": "卡卡西看到三人的团队合作后，决定让第七班通过考核。",
+          "work": "naruto-tv-2002",
+          "links": null,
+          "domain": "event",
+          "object": "",
+          "reveal": {
+            "key": "evidence/episode-4",
+            "digest": "b59ad73bba43acfb7a367bd101ce13d2cd02d6e83102bdb10a60758277ddd0fb",
+            "chapter": "kakashis-decision"
+          },
+          "storyTo": null,
+          "subject": "kakashi",
+          "version": 2,
+          "evidence": [
+            {
+              "key": "evidence/episode-4",
+              "digest": "b59ad73bba43acfb7a367bd101ce13d2cd02d6e83102bdb10a60758277ddd0fb",
+              "chapter": "kakashis-decision"
+            }
+          ],
+          "awareness": null,
+          "predicate": "outcome",
+          "storyFrom": null,
+          "confidence": 1,
+          "provenance": {
+            "source": "editorial:folio/story-graph-probe/c66a7d18dfc4b1bf2d2c2fb2855d30a40ffbd92979734760dfecdef2cef09bbc"
+          },
+          "supersedes": 0,
+          "releaseOrder": 5,
+          "assertionType": "fact",
+          "narrativeOrder": null,
+          "awarenessStoryFrom": null,
+          "passages": [
+            {
+              "chapter": "kakashis-decision",
+              "key": "evidence/episode-4",
+              "text": "卡卡西看到了他们的团队合作，决定让第七班通过考核并成为自己的学生。他说其他队伍失败并非体力或战术不佳，而是他们没能识破考核的真意，也缺少团队协作。他强调忍者必须作为团队行动，虽然守规则重要，但抛弃同伴更为不可接受。",
+              "digest": "b59ad73bba43acfb7a367bd101ce13d2cd02d6e83102bdb10a60758277ddd0fb",
+              "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://naruto-official.com/en/anime/naruto1/list/01_229 · You Failed! Kakashi’s Final Decision · Episode 5",
+              "sources": [
+                {
+                  "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5",
+                  "locator": "You Failed! Kakashi's Final Decision · Episode 5"
+                },
+                {
+                  "url": "https://naruto-official.com/en/anime/naruto1/list/01_229",
+                  "locator": "You Failed! Kakashi’s Final Decision · Episode 5"
+                }
+              ]
+            }
+          ]
+        },
+        "evidenceOrdinal": 1
+      }
+    ]
+  }
+}

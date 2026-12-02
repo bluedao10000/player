@@ -44,3 +44,11 @@ export function publishedPassage(card: ExplorationCard, work: string, chapter: s
     group !== 'evidence' || !card.source || !card.href || !card.text.trim()) return
   return {...card, domain: 'passage', predicate: 'observation', assertionType: 'fact', evidenceIds: [card.id]}
 }
+
+// A point-in-time assertion about what a character has not yet learned is
+// available as history, but cannot describe the current decision by default.
+export function appliesToDecision(card: Assertion, chapter: string, question: string) {
+  if (!chapter || !/^(knowledge|state|knows)(?:[._]|$)/iu.test(card.predicate) ||
+    card.evidenceIds.some(id=>id.split('/')[2] === chapter)) return true
+  return /回顾|此前.{0,10}(知道|状态)|当初.{0,10}知道|从.{1,24}到.{1,24}(变化|改变)|previously knew|earlier knowledge/iu.test(question)
+}

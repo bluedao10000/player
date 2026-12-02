@@ -172,7 +172,9 @@ export function checkNarrativeFidelity(report: unknown, parts: Segment[], cards:
     if (checked.kept.length && (part.type === 'hook' || shortPerspective || !copiesSourcePassage(part.text, assertions))) {
       const proofs = expanded.flatMap(proof => {
         const ref = record(proof)
-        return typeof ref?.cardId === 'string' && typeof ref.quote === 'string' ? [{cardId: ref.cardId, quote: ref.quote.trim()}] : []
+        if (typeof ref?.cardId !== 'string' || typeof ref.quote !== 'string' || !part.cardIds.includes(ref.cardId)) return []
+        const quote = ref.quote.trim()
+        return quote.length >= 2 && cards.get(ref.cardId)?.text.includes(quote) ? [{cardId:ref.cardId,quote}] : []
       })
       if (claimsExemption(part.text) && !proofs.some(proof => part.cardIds.includes(proof.cardId) &&
         cards.get(proof.cardId)?.text.includes(proof.quote) && claimsExemption(proof.quote))) continue

@@ -1,0 +1,66 @@
+{
+  "revision": "183e86f336570c4cc2eb6b639ce3fa0d86938cef",
+  "questionSHA256": "c5f14570f83a36eadb7bb49cc4b8800a003becd176fb147db59ef2c0c77bb3ca",
+  "cases": [
+    {
+      "case": "bebop-vial",
+      "run": "cfefda54-2a3c-4fa1-9953-c5478f041752",
+      "model": "deepseek-flash",
+      "visibleHeads": 34,
+      "databaseEdges": 1,
+      "graphCardsReturned": 1,
+      "graphCardsCited": 1,
+      "edgeCardId": "cowboy-bebop-tv/1/assertion/32",
+      "receivingTools": [
+        "get_event_causes",
+        "get_event_causes",
+        "get_story_events",
+        "get_story_events",
+        "get_story_events",
+        "get_story_events",
+        "get_event_causes",
+        "get_story_events",
+        "get_context"
+      ],
+      "status": "completed"
+    },
+    {
+      "case": "naruto-lunch",
+      "run": "da95e050-1d1b-47cc-9c19-69cf4d6ef57f",
+      "model": "deepseek-flash",
+      "visibleHeads": 34,
+      "databaseEdges": 1,
+      "graphCardsReturned": 1,
+      "graphCardsCited": 1,
+      "edgeCardId": "naruto-tv-2002/2/assertion/33",
+      "receivingTools": [
+        "get_event_causes",
+        "get_event_causes",
+        "get_story_events",
+        "get_story_events",
+        "get_story_events",
+        "get_event_causes",
+        "get_context"
+      ],
+      "status": "completed"
+    },
+    {
+      "case": "tidepost-watch",
+      "run": "6da05ecd-1917-4f80-8605-878b67cb9cc6",
+      "model": "deepseek-flash",
+      "visibleHeads": 34,
+      "databaseEdges": 1,
+      "graphCardsReturned": 1,
+      "graphCardsCited": 1,
+      "edgeCardId": "tidepost/3/assertion/34",
+      "receivingTools": [
+        "get_narrative_links",
+        "get_narrative_links",
+        "get_narrative_links",
+        "get_narrative_links",
+        "get_context"
+      ],
+      "status": "completed"
+    }
+  ]
+}

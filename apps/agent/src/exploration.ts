@@ -24,7 +24,7 @@ import type { ExplorationArtifact, ExplorationCard } from '@anime/shared/explora
 import { allowsPublicResearch, checkedStoryParts, copiesSourcePassage, domainTools, isAssertion, rendererInput, rendererInstructions, renderSegments, reviewedChapterExcerpt, reviewedStoryFacets, sourcePassages,
   storyCriticInstructions, storyGap, storyIntent, storySegments, storySourceInstructions, type Assertion, type DomainTool, type StoryIntent } from './story-intelligence.ts'
 import { selectStoryEvidence, boundStorySegments } from './story-evidence.ts'
-import { collectionTools, publishedPassage, storyQuestions } from './story-reasoning.ts'
+import { appliesToDecision, collectionTools, publishedPassage, storyQuestions } from './story-reasoning.ts'
 import { auditSources, checkNarrativeFidelity, narrativeAuditInstructions, narrativePlanInput, narrativePlanInstructions, parseNarrativePlan, repairNarrativePlan } from './story-fidelity.ts'
 import { PinnedModelUnavailable, submitContentStep } from './durable-content.ts'
 import { readRequestText } from './request-body.ts'
@@ -660,6 +660,9 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
   }
   if (v21 && object(collect.parsed) && Array.isArray(collect.parsed.facets))
     facets = storyQuestions(input.question,intent,collect.parsed.facets)
+  if (v21 && intent.primary === 'get_character_decision') {
+    for (const card of assertions.values()) if (!appliesToDecision(card,input.chapter,input.question)) assertions.delete(card.id)
+  }
   const cards = v21 ? selectStoryEvidence([...assertions.values()],primary.map(c=>c.id),
     facets.map(facet=>(collect.receipts.get(facet.tool) ?? []).map(c=>c.id))) : [...assertions.values()]
   const offered = new Set(cards.map(card=>card.id))
@@ -692,13 +695,14 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
   const draftInput = {...rendererInput(input.question, intent, cards), ...scope,
     ...(v21 && {reasoning:facets, narrativePlan:plan, task:'按原问题和提纲回答。保留关键动作、后果及所问的边界。不得把已经说明的事实再次列作未知。'})}
   const {parsed} = await submitPhase(harness,narrator,input,input.turnId + '/story/render',JSON.stringify(draftInput),signal)
-  let segments = storySegments(parsed, intent, cards)
+  const segments = storySegments(parsed, intent, cards)
   const reviewInput = {
     ...scope, question:input.question, mode:intent.mode,counterfactual:!!intent.counterfactual,readerTheory:!!intent.readerTheory,
     // Quotes are checked against assertion text. Paragraph and linked-assertion IDs
     // are provenance, never alternative answer IDs for a verifier to copy.
-    assertions: cards.map(({id,text,assertionType,subject,object,perspective,knowledgeScope,predicate,links}) => ({
+    assertions: cards.map(({id,text,assertionType,subject,object,perspective,knowledgeScope,predicate,links,evidenceIds,storyFrom,storyTo}) => ({
       id,text,assertionType,subject,object,perspective,knowledgeScope,predicate,
+      ...(v21 && {sourceChapters:[...new Set(evidenceIds.map(id=>id.split('/')[2]))],storyFrom,storyTo}),
       links:links?.map(link=>link.kind),
     })), segments: segments.map((segment, index) => ({...segment, index})),
     ...(v21 && {narrativePlan:plan ?? null, sources:auditSources(cards), reasoning:facets, styleProfile:draftInput.styleProfile}),
@@ -709,10 +713,12 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
   const fidelity = v21 && report ? checkNarrativeFidelity(report,segments,assertions,input.question,plan,intent) : undefined
   let audited = fidelity
   let checked = v21 ? {kept: [] as typeof segments, missing: [] as string[]} : checkedStoryParts(report, segments, assertions, input.question)
-  if (fidelity && (fidelity.omitted.length || !fidelity.valid) && segments.length) {
+  const missingAlternative = (items:typeof segments) => intent.counterfactual === true && !items.some(item=>item.type === 'hypothesis')
+  if (fidelity && (fidelity.omitted.length || !fidelity.valid || missingAlternative(fidelity.kept)) && segments.length) {
     plan = repairNarrativePlan(plan, fidelity.omitted)
     const repaired = await submitPhase(harness,narrator,input,input.turnId + '/story/revise',JSON.stringify({
       ...draftInput, narrativePlan:plan, retained:fidelity.kept, omitted:fidelity.omitted,
+      ...(missingAlternative(fidelity.kept) && {required:'读者提出了反事实。简短写明你选的角色与已知实际选择，然后另起 hypothesis 段，写不同选择和一个有条件的近因变化，不能保证结局。'}),
       task:'重新撰写完整回答。保留已核实的句意，用原创表达补足 omitted 所列的具体动作或后果。不要用整段摘录代替讲述。',
     }),signal)
     const revised = storySegments(repaired.parsed,intent,cards)
@@ -723,7 +729,8 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
       }),signal,'review')
       const candidate = checkNarrativeFidelity(reviewed.parsed,revised,assertions,input.question,plan,intent)
       if (candidate.valid && (!fidelity.valid || candidate.omitted.length < fidelity.omitted.length ||
-        candidate.omitted.length === fidelity.omitted.length && candidate.kept.length > fidelity.kept.length) &&
+        candidate.omitted.length === fidelity.omitted.length && (candidate.kept.length > fidelity.kept.length ||
+        missingAlternative(fidelity.kept) && !missingAlternative(candidate.kept))) &&
         candidate.kept.some(part => part.cardIds.some(id => primaryCardIds.includes(id)))) audited = candidate
     }
   }
@@ -753,8 +760,6 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
     if (v21 && gaps.length) {
       const recovered = checked.kept
       const verified = audited?.valid ? audited.kept : []
-      const remaining = gaps.filter(beat=>!beat.sources.every(source=>recovered.some(part=>
-        part.cardIds.includes(source.cardId) && part.text.includes(source.quote))))
       // Keep the independently checked answer as a partial when we still have
       // source-backed information. Unverified coverage alone never validates a draft.
       const additions = recovered.filter(part=>!verified.some(earlier=>earlier.text===part.text ||
@@ -763,6 +768,8 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
       const together = [...verified,...additions]
       if (usable(together)) checked.kept = together
       else if (usable(verified)) checked.kept = verified
+      const remaining = gaps.filter(beat=>!beat.sources.every(source=>checked.kept.some(part=>
+        part.cardIds.includes(source.cardId) && part.text.includes(source.quote))))
       if (remaining.length) partialParts = [...new Set(remaining.map(beat=>beat.part))].slice(0,3)
     }
     if (!usable(checked.kept)) {
@@ -777,7 +784,12 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
     '\n\n至于「' + missing.join('」「') + '」，读到这里还不能确定。'
   if (partialParts.length) note += english ? '\n\nThis covers only part of “' + partialParts.join('”, “') + '”.' :
     '\n\n关于「' + partialParts.join('」「') + '」，以上仅能回答其中一部分。'
-  const kept = boundStorySegments(checked.kept,primaryCardIds,english,note)
+  if (v21 && missingAlternative(checked.kept) && !partialParts.length && !missing.length)
+    note += english ? '\n\nThese sources establish the actual choice. The alternative outcome remains open.' :
+      '\n\n以上是实际发生的选择。换一种做法后的具体结果还不能确定。'
+  const ordered = v21 && intent.mode === 'storytelling' ? [...checked.kept.filter(part=>part.type !== 'hook'),
+    ...checked.kept.filter(part=>part.type === 'hook').slice(0,1)] : checked.kept
+  const kept = boundStorySegments(ordered,primaryCardIds,english,note)
   if (!kept.length) return gap
   const ids = [...new Set(kept.flatMap(part => part.cardIds))]
   const labels = english ? { fact: 'Story detail', interpretation: 'Interpretation', hypothesis: 'Hypothesis', hook:'Open question' } :
