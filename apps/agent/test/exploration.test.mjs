@@ -22,7 +22,12 @@ const input = () => ({
   history: [], toolToken: 'scoped-tool-token',
 })
 
-async function setup(t, { supported = true, answer = card.text, cardIds = [card.id], holdAnswer = false, cards = [card], skipLocal = false, localFields = {}, webCards = [], searchStatus = 'completed', webReport, cardReport, beforeWeb, auditReport, extractReport, pendingWeb = false, domainReceipts = {}, domainArguments = {}, segments, storyMissing, storyReview, storyPlan = {facets:[]}, collection = {query:""}, skipDomain = false } = {}) {
+const turnDocs = defineDocFamily({kind:'folio.exploration.turn',version:1,family:true,scope:'session',
+  initial:()=>({conversation:null,digest:'',cancelled:false}),checkpointWhen:()=>true})
+
+const setupV21 = (t, options) => setup(t, {...options, storedStoryProtocol:21})
+
+async function setup(t, { storedStoryProtocol, finalStep, supported = true, answer = card.text, cardIds = [card.id], holdAnswer = false, cards = [card], skipLocal = false, localFields = {}, webCards = [], searchStatus = 'completed', webReport, cardReport, beforeWeb, auditReport, extractReport, pendingWeb = false, domainReceipts = {}, domainArguments = {}, segments, storyMissing, storyReview, storyPlan = {facets:[]}, collection = {query:""}, skipDomain = false } = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'folio-exploration-test-'))
   let harness
   let url
@@ -62,6 +67,15 @@ async function setup(t, { supported = true, answer = card.text, cardIds = [card.
       }
       const lastUser = context.messages.filter(m => m.role === 'user').at(-1)
       const system = context.messages.find(m => m.role === 'system')?.sections?.instructions ?? ''
+      if (finalStep) {
+        const raw = typeof lastUser.content === 'string' ? lastUser.content : lastUser.content.map(p => p.text).join('')
+        const data = raw.startsWith('{') ? JSON.parse(raw) : {}
+        if (Array.isArray(data.sources)) {
+          const reply = finalStep(data, system)
+          stream.end({...msg,stopReason:'stop',content:[{type:'text',text:JSON.stringify(reply)}]})
+          return stream
+        }
+      }
       if (system.includes('你负责为 Folio 查证')) {
         const info = JSON.parse(typeof lastUser.content === 'string' ? lastUser.content : lastUser.content.map(p => p.text).join(''))
         stream.end(hasEvidence || skipDomain ? { ...msg, stopReason: 'stop', content: [{ type: 'text', text: JSON.stringify(collection) }] } :
@@ -129,16 +143,20 @@ async function setup(t, { supported = true, answer = card.text, cardIds = [card.
     await new Promise((resolve) => { server.close(resolve); server.closeAllConnections() })
     await rm(dir, { recursive: true, force: true })
   })
-  function post(data, { token = 'local-test-token-with-at-least-32-characters', signal, interrupt = false } = {}) {
+  async function post(data, { token = 'local-test-token-with-at-least-32-characters', signal, interrupt = false } = {}) {
+    if (storedStoryProtocol === 21 && !interrupt) {
+      await harness.commit(async tx => {
+        const turn = await tx.doc(turnDocs,data.turnId,null)
+        if (turn.conversation === null) turn.storyProtocol = 21
+      },ctx)
+    }
     return fetch(url + '/internal/exploration' + (interrupt ? '/interrupt' : ''), {
       method: 'POST', headers: { Authorization: 'Bearer ' + token }, body: JSON.stringify(data), signal,
     })
   }
   async function seedLegacyStory(body,intent) {
-    const docs=defineDocFamily({kind:'folio.exploration.turn',version:1,family:true,scope:'session',
-      initial:()=>({conversation:null,digest:'',cancelled:false}),checkpointWhen:()=>true})
     await harness.commit(async tx=>{
-      const turn=await tx.doc(docs,body.turnId,null)
+      const turn=await tx.doc(turnDocs,body.turnId,null)
       const conversation=await tx.createConversation({ownership:{kind:'ownerless'}})
       await configure(tx,conversation.id,{instructions:'你负责为 Folio 查证当前问题。',tools:[]})
       turn.conversation=conversation.id
@@ -406,7 +424,7 @@ test('a valid short source excerpt repairs a malformed compound proof without in
 })
 
 test('a previously rejected caption can be replaced with a locally grounded role card', async t => {
-  const { post, callbacks } = await setup(t, { answer:'已制作角色卡。', auditReport: () => ({
+  const { post, callbacks } = await setupV21(t, { answer:'已制作角色卡。', auditReport: () => ({
     sufficient:true,extracts:[{cardId:card.id,quote:card.text}],
   }) })
   const r = await (await post({ ...input(), question:'给她制作角色卡，解释她回学校的动机。' })).json()
@@ -446,7 +464,7 @@ test('timeline excerpts show one publication date and sort the original headline
 
 test('a compound world question keeps its partial local proof and stays inside the reading scope', async t => {
   const scene = { ...card, text:'两名同伴盯上了一个通缉犯。' }
-  const { post, callbacks } = await setup(t, { answer:'两人盯上通缉犯。', cards:[scene], localFields:{needsWeb:true},
+  const { post, callbacks } = await setupV21(t, { answer:'两人盯上通缉犯。', cards:[scene], localFields:{needsWeb:true},
     auditReport:() => ({sufficient:true,extracts:[{cardId:scene.id,quote:scene.text}]}),
     extractReport:() => ({sufficient:false,extracts:[{cardId:scene.id,quote:scene.text}],missing:['悬赏机制']}),
   })
@@ -464,7 +482,7 @@ const interpretation = { ...card, subject:'arei', object:'captain', perspective:
   narrativeOrder:3, storyFrom:1, releaseOrder:7, text:'守约后再见面，可以从两人的行动里读出信任。' }
 
 test('a scoped domain receipt survives reopening and interpretation stays labelled in the rendered answer', async t => {
-  const { post, reopen, callbacks, modelCalls } = await setup(t, {
+  const { post, reopen, callbacks, modelCalls } = await setupV21(t, {
     domainReceipts: {get_relationship:[interpretation]}, segments:[
       { type:'interpretation', text:'两人重逢时的行动透露了信任。', cardIds:[interpretation.id] },
     ],
@@ -487,12 +505,12 @@ test('a scoped domain receipt survives reopening and interpretation stays labell
   assert.equal(callbacks.length,1)
 })
 
-test('completed OpenAI checkpoints replay after a provider change, and new readers use distinct DeepSeek narrator and reviewer models', async t => {
+test('completed OpenAI checkpoints replay after a provider change, and stored v21 story turns use distinct DeepSeek narrator and reviewer models', async t => {
   const { deepseekProvider } = await import('@earendil-works/pi-ai/providers/deepseek')
   const native = deepseekProvider().getModels()
   const generation = native.find(m => m.id === 'deepseek-flash')
   const review = native.find(m => m.id === 'deepseek-v4-pro')
-  const {post,reopen,callbacks,modelCalls} = await setup(t, {
+  const {post,reopen,callbacks,modelCalls} = await setupV21(t, {
     domainReceipts:{get_relationship:[interpretation]},
     segments:[{type:'interpretation',text:'重逢时的行动让人读出信任。',cardIds:[interpretation.id]}],
   })
@@ -516,7 +534,7 @@ test('a real ID cannot upgrade a reading into a fact or cite a different turn', 
     {type:'interpretation',text:'可以读出信任。',cardIds:['work/91/assertion/7']},
     {type:'hypothesis',text:'他们将会分开。',cardIds:[interpretation.id]},
   ]) {
-    const { post, callbacks } = await setup(t,{domainReceipts:{get_relationship:[interpretation]},segments:[segment]})
+    const { post, callbacks } = await setupV21(t,{domainReceipts:{get_relationship:[interpretation]},segments:[segment]})
     const result = await (await post({...input(),question:'这两个人的关系是什么？'})).json()
     assert.deepEqual(result.cardIds,[])
     assert.deepEqual(callbacks.map(c => c.body.tool),['get_relationship'])
@@ -524,7 +542,7 @@ test('a real ID cannot upgrade a reading into a fact or cite a different turn', 
 })
 
 test('perspective requests with no known facts cannot retrieve spectator passages or web results', async t => {
-  const { post, callbacks } = await setup(t, { domainReceipts:{get_character_state:[]},
+  const { post, callbacks } = await setupV21(t, { domainReceipts:{get_character_state:[]},
     domainArguments:{get_character_state:{query:'阿澪',perspective:'arei'}}, cards:[card],webCards:[webCard] })
   const result = await (await post({...input(), question:'阿澪当时知道什么？'})).json()
   assert.deepEqual(result.cardIds,[])
@@ -535,7 +553,7 @@ test('perspective requests with no known facts cannot retrieve spectator passage
 test('story chronology preserves unknown time and keeps narrated order distinct', async t => {
   const event = { ...interpretation, assertionType:'fact', domain:'timeline', predicate:'flashback', storyFrom:undefined,
     text:'坠落时才插入一段对从前的回忆，具体日期未定。' }
-  const { post, callbacks, modelCalls } = await setup(t,{domainReceipts:{get_story_timeline:[event]},
+  const { post, callbacks, modelCalls } = await setupV21(t,{domainReceipts:{get_story_timeline:[event]},
     segments:[{type:'fact',text:event.text,cardIds:[event.id]}]})
   const result = await (await post({...input(), question:'这段回忆的故事时间和叙事顺序是什么？'})).json()
   assert.deepEqual(result.cardIds,[event.id])
@@ -557,7 +575,7 @@ test('storytelling, world guide, character analysis, scene and narrative analysi
     ['前面有哪些伏笔？','get_narrative_links','narrative_analysis'],
   ]) {
     const assertion = {...interpretation, assertionType:'fact', text:'她回到学校等候。'}
-    const {post,modelCalls} = await setup(t,{domainReceipts:{[primary]:[assertion]},
+    const {post,modelCalls} = await setupV21(t,{domainReceipts:{[primary]:[assertion]},
       segments:[{type:'fact',text:assertion.text,cardIds:[assertion.id]}]})
     const result = await (await post({...input(),question})).json()
     assert.equal(result.answer,assertion.text)
@@ -572,7 +590,7 @@ test('storytelling, world guide, character analysis, scene and narrative analysi
 
 test('a counterfactual is explicitly labelled and cannot become evidence for a later answer', async t => {
   const choice = { ...interpretation, assertionType:'fact', predicate:'choice', text:'她为守约而回到学校。' }
-  const {post,callbacks} = await setup(t,{domainReceipts:{get_character_decision:[choice],get_narrative_links:[]},
+  const {post,callbacks} = await setupV21(t,{domainReceipts:{get_character_decision:[choice],get_narrative_links:[]},
     segments:[{type:'hypothesis',text:'她也可以留在学校等候。',cardIds:[choice.id]}]})
   const result = await (await post({...input(), question:'如果她做另一种选择呢？'})).json()
   assert.match(result.answer,/可以设想/)
@@ -584,7 +602,7 @@ test('a counterfactual is explicitly labelled and cannot become evidence for a l
 })
 
 test('failed narrative proof keeps the type on independently repaired exact extracts', async t => {
-  const { post } = await setup(t,{domainReceipts:{get_relationship:[interpretation]},
+  const { post } = await setupV21(t,{domainReceipts:{get_relationship:[interpretation]},
     segments:[{type:'interpretation',text:'读者可以从她们的行动看出友谊。',cardIds:[interpretation.id]}],
     storyReview:info => info.task === 'recover-story' ? {facets:[{part:'有什么关系',extracts:[{cardId:interpretation.id,passage:0}]}]} : {approved:[]}})
   const result=await (await post({...input(),question:'她们有什么关系？'})).json()
@@ -613,7 +631,7 @@ test('ordinary credit/news and mixed story questions share the same scope contra
 })
 
 test('native tool omission falls back only to a server-bound character lookup', async t => {
-  const {post,callbacks}=await setup(t,{skipDomain:true,domainReceipts:{get_character_state:[]},cards:[card]})
+  const {post,callbacks}=await setupV21(t,{skipDomain:true,domainReceipts:{get_character_state:[]},cards:[card]})
   const result=await (await post({...input(),question:'从阿澪的角度，她知道什么？'})).json()
   assert.equal(result.gapCode,'character_knowledge')
   assert.deepEqual(callbacks.map(c=>[c.body.tool,c.body.perspective]),[['get_character_state',undefined]])
@@ -624,7 +642,7 @@ test('story critic preserves grounded original sentences and an open hook while 
   const parts=[{type:'fact',text:'阿澪收到了没有邮票的信。',cardIds:[event.id]},
     {type:'fact',text:'海风吹响了窗外的风铃。',cardIds:[event.id]},
     {type:'hook',text:'翻过信封，为什么会让她想起父亲？',cardIds:[event.id]}]
-  const {post}=await setup(t,{domainReceipts:{get_story_events:[event]},segments:parts,
+  const {post}=await setupV21(t,{domainReceipts:{get_story_events:[event]},segments:parts,
     storyReview:()=>({approved:[0,2].map(index=>({index,proofs:[{cardId:event.id,quote:event.text}]})),missing:['寄信人']})})
   const result=await(await post({...input(),question:'把这个故事讲给我听，寄信人出现了吗？'})).json()
   assert.match(result.answer,/收到了没有邮票的信/)
@@ -636,7 +654,7 @@ test('story critic preserves grounded original sentences and an open hook while 
 
 test('an empty keyword match retries the same bounded setting domain once and keeps the checked portion',async t=>{
   const fact={...interpretation,domain:'world',assertionType:'fact',text:'两人搭船抵达殖民地，盯上一个通缉犯。'}
-  const {post,callbacks}=await setup(t,{domainArguments:{get_world_knowledge:{query:'完整社会制度'}},
+  const {post,callbacks}=await setupV21(t,{domainArguments:{get_world_knowledge:{query:'完整社会制度'}},
     domainReceipts:{get_world_knowledge:call=>call.query===''?[fact]:[]},
     segments:[{type:'fact',text:'他们乘船到了殖民地追捕通缉犯。',cardIds:[fact.id]}]})
   const result=await(await post({...input(),question:'这个世界的制度怎样运作？'})).json()
@@ -646,7 +664,7 @@ test('an empty keyword match retries the same bounded setting domain once and ke
 
 test('a chronological practice cannot become a causal rule even if the reviewer accepts its ID',async t=>{
   const practice={...interpretation,domain:'world',predicate:'practice',assertionType:'fact',text:'船票少了一张；乘客回来后，船长补记，随后航灯离开码头。'}
-  const {post}=await setup(t,{domainReceipts:{get_world_knowledge:[practice]},segments:[
+  const {post}=await setupV21(t,{domainReceipts:{get_world_knowledge:[practice]},segments:[
     {type:'fact',text:'船迟迟不开，是因为船票少了一张。',cardIds:[practice.id]},
     {type:'fact',text:'乘客回来后船长补记，随后航灯离开码头。',cardIds:[practice.id]},
   ]})
@@ -674,7 +692,7 @@ test('story recovery replaces an inexact approved quote with the reviewed source
   const viewed = {...interpretation, domain:'character', knowledgeScope:'character', assertionType:'fact',
     predicate:'knows', id:'work/92/assertion/7/as/arei', text:'阿澪只读到了寄件人的留言。'}
   const tasks = []
-  const {post, callbacks, modelCalls, reopen} = await setup(t, {
+  const {post, callbacks, modelCalls, reopen} = await setupV21(t, {
     domainReceipts:{get_character_state:[viewed]},
     domainArguments:{get_character_state:{query:'阿澪',perspective:'arei'}},
     segments:[{type:'fact',text:'阿澪看过寄件人留下的话。',cardIds:[viewed.id]}],
@@ -720,7 +738,7 @@ test('story recovery keeps a reviewed sequence without promoting it into a cause
   const practice = {...interpretation, domain:'world', assertionType:'fact', predicate:'practice',
     text:'乘客回来后船长补记，随后航灯移开。'}
   const tasks = []
-  const {post} = await setup(t, {
+  const {post} = await setupV21(t, {
     domainReceipts:{get_world_knowledge:[practice]},
     segments:[{type:'fact',text:'船迟迟不开，是因为船长没有补记。',cardIds:[practice.id]}],
     storyReview:report => {
@@ -745,7 +763,7 @@ test('story recovery with no valid excerpt keeps character knowledge scoped to t
     {cardId:viewed.id,passage:-1},
   ]]) {
     const tasks = []
-    const {post,callbacks} = await setup(t, {
+    const {post,callbacks} = await setupV21(t, {
       domainReceipts:{get_character_state:[viewed]},
       domainArguments:{get_character_state:{query:'阿澪',perspective:'arei'}}, segments:[],
       storyReview:report => {
@@ -765,7 +783,7 @@ test('story recovery with no valid excerpt keeps character knowledge scoped to t
 test('story recovery names the remaining question separately and ignores unrelated facets', async t => {
   const trip = {...interpretation, domain:'world', assertionType:'fact', predicate:'bounty', text:'两名搭档乘飞船去提华纳追捕通缉犯。'}
   const unrelated = {...trip, id:'work/92/assertion/8', text:'另一艘船已经抵达火星。'}
-  const {post} = await setup(t, {
+  const {post} = await setupV21(t, {
     domainReceipts:{get_world_knowledge:[trip,unrelated]},
     segments:[],
     storyReview:() => ({facets:[
@@ -786,7 +804,7 @@ test('legacy story passages survive a malformed audit or an unsupported first dr
   const scene = { ...card, text: '老师宣布他们没有合作。' + lunch }
   const body = { ...input(), question:'这三人的队友关系如何变了？他们是亲人吗？' }
   for (const supported of [true, false]) {
-    const {post, reopen, modelCalls, callbacks} = await setup(t, {
+    const {post, reopen, modelCalls, callbacks} = await setupV21(t, {
       domainReceipts:{get_relationship:[]}, supported, cards:[scene],
       auditReport:() => ({ sufficient:true,extracts:[{cardId:card.id,quote:lunch},{cardId:card.id,quote:'不存在的一句'}] }),
       extractReport:({options}) => options ? { sufficient:false,
@@ -807,7 +825,7 @@ test('legacy story passages survive a malformed audit or an unsupported first dr
 
 test('legacy story passage review cannot invent an excerpt or silently drop a required facet', async t => {
   for (const selected of [[],[{index:30,part:'身份'}],[{index:0,part:'身份'}]]) {
-    const {post,callbacks} = await setup(t,{domainReceipts:{get_character_profile:[]}, supported:false,
+    const {post,callbacks} = await setupV21(t,{domainReceipts:{get_character_profile:[]}, supported:false,
       extractReport:() => ({sufficient:true,selected})})
     const result = await (await post({...input(),question:'分别说明鸣人的身份是什么？他的经历如何？'})).json()
     assert.deepEqual(result.cardIds,[])
@@ -833,7 +851,7 @@ test('omitted sourced ending triggers revision and independent source recovery, 
   const part = '开头和结尾如何呼应'
   const refs = ['灯芯晃动','火苗重新燃起'].map(quote=>({cardId:fact.id,quote}))
   const calls = []
-  const {post,reopen,modelCalls} = await setup(t,{
+  const {post,reopen,modelCalls} = await setupV21(t,{
     storyPlan:{facets:[{part,beats:refs.map(ref=>({kind:'fact',sources:[ref]}))}]},
     domainReceipts:{get_narrative_links:[fact]},
     segments:[{type:'fact',text:'最初摇晃的是那截灯芯。',cardIds:[fact.id]}],
@@ -857,7 +875,7 @@ test('omitted sourced ending triggers revision and independent source recovery, 
 test('malformed coverage never promotes a partially approved draft', async t => {
   const fact={...interpretation,domain:'narrative',assertionType:'fact',text:'书页展开。信封落地。'}
   const part='开头和结尾如何呼应'
-  const {post}=await setup(t,{
+  const {post}=await setupV21(t,{
     storyPlan:{facets:[{part,beats:[{kind:'fact',sources:[{cardId:fact.id,quote:'信封落地'}]}]}]},
     domainReceipts:{get_narrative_links:[fact]},
     segments:[{type:'fact',text:'翻开了书。',cardIds:[fact.id]}],
@@ -908,4 +926,136 @@ test('restored main story with an unverified draft preserves its original termin
   await reopen()
   assert.deepEqual(await(await post(body)).json(),result)
   assert.equal(modelCalls.length,n)
+})
+
+const relationshipEvent = {...interpretation, id:'work/92/assertion/8',
+  assertionType:'fact', text:'阿澪履行约定，船长随后回到码头。'}
+
+function finalApproval(data) {
+  return {approved:true, checks:{identity:true,order:true,coverage:true,support:true},
+    proofs:data.segments.map(({index,sources}) => ({index,sources})), issues:[]}
+}
+
+test('a fresh reader turn revises a swapped actor, reviews the visible paragraphs and replays the approved text', async t => {
+  const initial = '船长履行约定，随后阿澪才回到码头。'
+  const fixed = '阿澪守了约，之后船长才回到码头。'
+  const reading = '一种有依据的读法是，两人的行动让这次重逢有了信任的意味。'
+  const audits = []
+  let drafts = 0
+  const body = {...input(), question:'阿澪和船长的关系怎样变化？'}
+  const {post, reopen, callbacks, modelCalls} = await setup(t, {
+    domainReceipts:{get_relationship:[relationshipEvent,interpretation]},
+    finalStep:(data,system) => {
+      if (system.includes('整篇终审')) {
+        audits.push(data)
+        if (data.answer.includes(initial)) return {approved:false,checks:{identity:false,order:false,coverage:true,support:false},
+          proofs:[],issues:['履约的是阿澪，后来回来的才是船长。']}
+        return finalApproval(data)
+      }
+      const event = data.sources.find(row => row.id === relationshipEvent.id)
+      const interpretationRow = data.sources.find(row => row.id === interpretation.id)
+      return {segments:[
+        {type:'fact',text:++drafts === 1 ? initial : fixed,sources:[event.index]},
+        {type:'interpretation',text:reading,sources:[interpretationRow.index]},
+      ]}
+    },
+  })
+  const {deepseekProvider} = await import('@earendil-works/pi-ai/providers/deepseek')
+  const generation = deepseekProvider().getModels().find(m => m.id === 'deepseek-flash')
+  const review = deepseekProvider().getModels().find(m => m.id === 'deepseek-v4-pro')
+  await reopen({generation, review})
+  const http = await post(body)
+  assert.equal(http.status,200)
+  const result = await http.json()
+  assert.equal(result.finalReviewed,true)
+  assert.equal(audits.length,2)
+  assert.deepEqual(audits.map(report => report.question),[body.question,body.question])
+  assert.match(audits[0].answer,/船长履行约定/)
+  assert.equal(result.answer,audits[1].answer)
+  assert.equal(result.answer,result.artifact.items.map(item => item.text).join('\n\n'))
+  assert.match(result.answer,/阿澪守了约/)
+  assert.match(result.answer,/一种有依据的读法是，/)
+  assert.deepEqual(result.cardIds,[relationshipEvent.id,interpretation.id])
+  for (const [index,item] of result.artifact.items.entries()) {
+    const verified = audits[1].segments[index].sources.map(i => audits[1].sources[i].id)
+    assert.deepEqual(verified,item.cardIds)
+  }
+  const finalModels = modelCalls.filter(c => c.messages.some(m => m.role === 'system' &&
+    /整篇作品答复|整篇终审/.test(m.sections?.instructions)))
+  assert.deepEqual(finalModels.map(c => c.modelId),[generation.id,review.id,generation.id,review.id])
+  assert.ok(finalModels.every(c => c.tools.length === 0))
+  const calls = modelCalls.length
+  await reopen()
+  assert.deepEqual(await (await post(body)).json(),result)
+  assert.equal(modelCalls.length,calls)
+  assert.deepEqual(callbacks.map(call=>call.body.tool),['get_relationship','get_context'])
+})
+
+test('the whole reviewed source-excerpt fallback must pass its own audit before reaching the reader', async t => {
+  for (const acceptExcerpt of [false,true]) {
+    const question = '阿澪和船长的关系怎样变化？'
+    const reviewed = []
+    let selections = 0
+    const {post, reopen, modelCalls} = await setup(t,{
+      domainReceipts:{get_relationship:[relationshipEvent]},
+      finalStep:(data,system) => {
+        if (system.includes('整篇终审')) {
+          reviewed.push(data.answer)
+          return acceptExcerpt && data.answer === relationshipEvent.text ? finalApproval(data) :
+            {approved:false,checks:{identity:false,order:false,coverage:false,support:false},proofs:[],issues:['请按资料核对人物与先后。']}
+        }
+        const source = data.sources.find(row => row.id === relationshipEvent.id)
+        if (Array.isArray(source.passages)) {
+          selections++
+          return {facets:[{part:'阿澪和船长的关系怎样变化',extracts:[{cardId:source.id,passage:0}]}]}
+        }
+        return {segments:[{type:'fact',text:'船长先回到码头，随后阿澪才履约。',sources:[source.index]}]}
+      },
+    })
+    const body = {...input(),question}
+    const result = await (await post(body)).json()
+    assert.equal(selections,1)
+    assert.ok(reviewed.includes('船长先回到码头，随后阿澪才履约。'))
+    assert.equal(reviewed.at(-1),relationshipEvent.text)
+    if (acceptExcerpt) {
+      assert.equal(result.finalReviewed,true)
+      assert.equal(result.answer,relationshipEvent.text)
+      assert.deepEqual(result.cardIds,[relationshipEvent.id])
+      assert.equal(result.artifact.items[0].text,result.answer)
+    } else {
+      assert.deepEqual(result.cardIds,[])
+      assert.equal(result.finalReviewed,undefined)
+      assert.equal(result.gapCode,'story_scope')
+      assert.doesNotMatch(result.answer,/码头/)
+    }
+    const count = modelCalls.length
+    await reopen()
+    assert.deepEqual(await (await post(body)).json(),result)
+    assert.equal(modelCalls.length,count)
+  }
+})
+
+
+test('a fresh passage-only character card cites the current chapter after whole-answer review', async t => {
+  const passage = {...card,id:'work/92/chapter/evidence/promise',kind:'evidence'}
+  const outside = {...passage,id:'work/92/later/evidence/outcome',text:'后来千里之外的结局。'}
+  const reviewed = []
+  const {post, callbacks} = await setup(t,{
+    cards:[passage,outside],domainReceipts:{get_character_decision:[]},
+    finalStep:(data,system) => {
+      assert.deepEqual(data.sources.map(source => source.id),[passage.id])
+      if (system.includes('整篇终审')) {
+        reviewed.push(data.answer)
+        return finalApproval(data)
+      }
+      return {segments:[{type:'fact',text:'她回学校是为了践约。',sources:[0]}]}
+    },
+  })
+  const result = await (await post({...input(),question:'给她制作角色卡，解释她回学校的动机。'})).json()
+  assert.equal(result.finalReviewed,true)
+  assert.equal(result.artifact.kind,'character')
+  assert.deepEqual(result.cardIds,[passage.id])
+  assert.equal(result.answer,'她回学校是为了践约。')
+  assert.deepEqual(reviewed,[result.answer])
+  assert.deepEqual(callbacks.map(call => call.body.tool),['get_character_decision','get_context'])
 })
