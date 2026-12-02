@@ -1,8 +1,13 @@
 -- name: RecordStorePurchase
 WITH occupied AS (
  SELECT range_agg(tstzrange(starts_at,ends_at,'[)')) periods FROM reader_paid_periods WHERE reader_id=$2 AND ends_at>$7
+), candidates AS (
+ SELECT $7::timestamptz AS begins
+ UNION ALL
+ SELECT upper(period) FROM occupied CROSS JOIN LATERAL unnest(periods) AS period
 ), term AS (
- SELECT greatest($7::timestamptz,max(upper(period))) begins FROM occupied,unnest(periods) period WHERE period @> $7::timestamptz
+ SELECT min(begins) AS begins FROM candidates CROSS JOIN occupied
+ WHERE periods IS NULL OR NOT (periods && tstzrange(begins,begins+interval '720 hours','[)'))
 )
  INSERT INTO reader_store_purchases(transaction_id,reader_id,environment,bundle_id,product_id,plan,credits,purchased_at,starts_at,ends_at,revoked_at,signed_at,currency,price_milli,refund_event_at)
  SELECT $1,$2,$3,$4,$5,p.id,p.credits,$7,term.begins,term.begins+interval '720 hours',$8,$9,$10,$11,CASE WHEN $8::timestamptz IS NOT NULL OR $12 THEN $9::timestamptz END FROM reader_plans p,term WHERE p.id=$6
