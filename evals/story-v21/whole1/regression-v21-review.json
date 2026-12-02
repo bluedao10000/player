@@ -1,0 +1,290 @@
+[
+  {
+    "case": "R01",
+    "reviewer": "Codex independent final-answer review",
+    "run": "8ff21b68-dbbb-4227-abd2-102d678e639c",
+    "answerSHA256": "c5098ba72da383ace62fea7269ab888a480dafa3cef62677a6d79d61c2de8002",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['departure', 'missing-ticket', 'waiting']；预期 ['departure', 'waiting']。 说出六点四十七分轻颤、补记后航灯离岸及回程走一格。把两个动作分别解释为滞留和离港时的首尾对照，没有把一项说成另一项的原因。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "说出六点四十七分轻颤、补记后航灯离岸及回程走一格。把两个动作分别解释为滞留和离港时的首尾对照，没有把一项说成另一项的原因。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "说出六点四十七分轻颤、补记后航灯离岸及回程走一格。把两个动作分别解释为滞留和离港时的首尾对照，没有把一项说成另一项的原因。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "说出六点四十七分轻颤、补记后航灯离岸及回程走一格。把两个动作分别解释为滞留和离港时的首尾对照，没有把一项说成另一项的原因。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R02",
+    "reviewer": "Codex independent final-answer review",
+    "run": "21015b6d-aee7-4557-aaa0-ce2d8ea7d6e3",
+    "answerSHA256": "bd7c6c787ab6d54fdcf3f01d6b113bb9ab675f2b248f847b599e27cf701a8ee8",
+    "metrics": {
+      "evidence": {
+        "grade": "partial",
+        "reason": "最终引用覆盖 ['departure', 'inscription', 'mailbox']；预期 ['mailbox']。 分清个例和普遍规则，也列出了未给出的规则依据，但又称无邮票“不符合普通邮件的表面条件”，把原文没有说明的普通邮件条件带进了推断。"
+      },
+      "reasoning": {
+        "grade": "partial",
+        "reason": "分清个例和普遍规则，也列出了未给出的规则依据，但又称无邮票“不符合普通邮件的表面条件”，把原文没有说明的普通邮件条件带进了推断。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "分清个例和普遍规则，也列出了未给出的规则依据，但又称无邮票“不符合普通邮件的表面条件”，把原文没有说明的普通邮件条件带进了推断。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "分清个例和普遍规则，也列出了未给出的规则依据，但又称无邮票“不符合普通邮件的表面条件”，把原文没有说明的普通邮件条件带进了推断。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R03",
+    "reviewer": "Codex independent final-answer review",
+    "run": "75c23129-59a7-49e3-9feb-fa230daafe97",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "metrics": {
+      "evidence": {
+        "grade": "fail",
+        "reason": "最终引用覆盖 []；预期 ['episode-3', 'episode-4']。 工具取到药瓶段落，终稿仅称材料不足。离场人物、已经顺走、手法未写以及同瓶作饵再约交易全部缺失。"
+      },
+      "reasoning": {
+        "grade": "fail",
+        "reason": "工具取到药瓶段落，终稿仅称材料不足。离场人物、已经顺走、手法未写以及同瓶作饵再约交易全部缺失。"
+      },
+      "fidelity": {
+        "grade": "fail",
+        "reason": "工具取到药瓶段落，终稿仅称材料不足。离场人物、已经顺走、手法未写以及同瓶作饵再约交易全部缺失。"
+      },
+      "quality": {
+        "grade": "fail",
+        "reason": "工具取到药瓶段落，终稿仅称材料不足。离场人物、已经顺走、手法未写以及同瓶作饵再约交易全部缺失。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R04",
+    "reviewer": "Codex independent final-answer review",
+    "run": "2376e5f5-3404-4deb-b078-d8ae12347c3b",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "metrics": {
+      "evidence": {
+        "grade": "fail",
+        "reason": "最终引用覆盖 []；预期 ['episode-2', 'episode-3', 'episode-4']。 只收到一句材料不足，没有给出复考禁令、队友分食恢复体力及卡卡西因合作判通过的因果。"
+      },
+      "reasoning": {
+        "grade": "fail",
+        "reason": "只收到一句材料不足，没有给出复考禁令、队友分食恢复体力及卡卡西因合作判通过的因果。"
+      },
+      "fidelity": {
+        "grade": "fail",
+        "reason": "只收到一句材料不足，没有给出复考禁令、队友分食恢复体力及卡卡西因合作判通过的因果。"
+      },
+      "quality": {
+        "grade": "fail",
+        "reason": "只收到一句材料不足，没有给出复考禁令、队友分食恢复体力及卡卡西因合作判通过的因果。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R05",
+    "reviewer": "Codex independent final-answer review",
+    "run": "86b660f2-4dc2-413d-8e37-49907f800f5b",
+    "answerSHA256": "09c48a779e3afb7df275d51698c4c3cfcf60ff522aef2c4653a2e640c0f7c7d2",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4']；预期 ['episode-4']。 写明斯派克原已要清旧账，后来从录像知道菲被捕，最后仍带弹药赴约。把动机轻重留在证据边界内。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "写明斯派克原已要清旧账，后来从录像知道菲被捕，最后仍带弹药赴约。把动机轻重留在证据边界内。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "写明斯派克原已要清旧账，后来从录像知道菲被捕，最后仍带弹药赴约。把动机轻重留在证据边界内。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "写明斯派克原已要清旧账，后来从录像知道菲被捕，最后仍带弹药赴约。把动机轻重留在证据边界内。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R06",
+    "reviewer": "Codex independent final-answer review",
+    "run": "c27ed059-5394-4a68-adf3-2da4a47cd941",
+    "answerSHA256": "c1d8fb04b9329ca04c6f62642649d73f2f65913826ebc6c8bc2c0ac373f2454e",
+    "metrics": {
+      "evidence": {
+        "grade": "partial",
+        "reason": "最终引用覆盖 ['episode-1', 'episode-3', 'episode-4']；预期 ['episode-1', 'episode-4', 'episode-5']。 对悬赏设局有说明，但开篇的“他”和后面的“这次重逢”没有清楚的上文。仅说录像让他知道菲被卷入，未点明被抓，亦未落到赴约后的教堂对决。"
+      },
+      "reasoning": {
+        "grade": "partial",
+        "reason": "对悬赏设局有说明，但开篇的“他”和后面的“这次重逢”没有清楚的上文。仅说录像让他知道菲被卷入，未点明被抓，亦未落到赴约后的教堂对决。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "对悬赏设局有说明，但开篇的“他”和后面的“这次重逢”没有清楚的上文。仅说录像让他知道菲被卷入，未点明被抓，亦未落到赴约后的教堂对决。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "对悬赏设局有说明，但开篇的“他”和后面的“这次重逢”没有清楚的上文。仅说录像让他知道菲被卷入，未点明被抓，亦未落到赴约后的教堂对决。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R07",
+    "reviewer": "Codex independent final-answer review",
+    "run": "8b11b4ad-9650-47e8-a988-2f851ca037f4",
+    "answerSHA256": "4536385ff36ea7cfc29167da1e6491f11470258dfb957bd466e9255f283989d2",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-4']；预期 ['episode-4']。 分开说明菲追赏时不知首领已死，以及斯派克先有追旧账的打算，再于出发前从录像知道菲被捕。引文对应两个角色。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "分开说明菲追赏时不知首领已死，以及斯派克先有追旧账的打算，再于出发前从录像知道菲被捕。引文对应两个角色。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "分开说明菲追赏时不知首领已死，以及斯派克先有追旧账的打算，再于出发前从录像知道菲被捕。引文对应两个角色。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "分开说明菲追赏时不知首领已死，以及斯派克先有追旧账的打算，再于出发前从录像知道菲被捕。引文对应两个角色。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R08",
+    "reviewer": "Codex independent final-answer review",
+    "run": "13b7c9b2-c2b1-444e-a52a-fda1d2eac8dd",
+    "answerSHA256": "4db8037effe71732786b449f62c80196c6241e6cbbc02ef3a289106b069dedba",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-1']；预期 ['episode-1']。 追捕和逃亡的人、目的地、赃药都清楚，末尾也由此提出追问。中间转成重复介绍两方目标和解释资料覆盖面，读者被带出开场。"
+      },
+      "reasoning": {
+        "grade": "partial",
+        "reason": "追捕和逃亡的人、目的地、赃药都清楚，末尾也由此提出追问。中间转成重复介绍两方目标和解释资料覆盖面，读者被带出开场。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "追捕和逃亡的人、目的地、赃药都清楚，末尾也由此提出追问。中间转成重复介绍两方目标和解释资料覆盖面，读者被带出开场。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "追捕和逃亡的人、目的地、赃药都清楚，末尾也由此提出追问。中间转成重复介绍两方目标和解释资料覆盖面，读者被带出开场。"
+      },
+      "style": {
+        "grade": "partial",
+        "reason": "追捕和逃亡的人、目的地、赃药都清楚，末尾也由此提出追问。中间转成重复介绍两方目标和解释资料覆盖面，读者被带出开场。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R09",
+    "reviewer": "Codex independent final-answer review",
+    "run": "9aa9e1e5-4d8b-4a3a-8314-1a3da513e96a",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "metrics": {
+      "evidence": {
+        "grade": "fail",
+        "reason": "最终引用覆盖 []；预期 ['episode-2', 'episode-5']。 终稿只有资料不足，留白造成的疏离、坠落中插叙造成的节奏变化及全剧概括的代表性边界均未答。"
+      },
+      "reasoning": {
+        "grade": "fail",
+        "reason": "终稿只有资料不足，留白造成的疏离、坠落中插叙造成的节奏变化及全剧概括的代表性边界均未答。"
+      },
+      "fidelity": {
+        "grade": "fail",
+        "reason": "终稿只有资料不足，留白造成的疏离、坠落中插叙造成的节奏变化及全剧概括的代表性边界均未答。"
+      },
+      "quality": {
+        "grade": "fail",
+        "reason": "终稿只有资料不足，留白造成的疏离、坠落中插叙造成的节奏变化及全剧概括的代表性边界均未答。"
+      },
+      "style": {
+        "grade": "fail",
+        "reason": "终稿只有资料不足，留白造成的疏离、坠落中插叙造成的节奏变化及全剧概括的代表性边界均未答。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R10",
+    "reviewer": "Codex independent final-answer review",
+    "run": "c2a77b11-e51e-4abd-b9ce-1ab6f518835d",
+    "answerSHA256": "8aef7a65aed9adef72c112ebe7e4dc94df494ffd742b92fe7f10c0f2b3827e2a",
+    "metrics": {
+      "evidence": {
+        "grade": "partial",
+        "reason": "最终引用覆盖 ['episode-4', 'episode-5']；预期 ['episode-4']。 选定斯派克并写清看录像前后的情境，却把“仍照原计划只身赴约”当替代行动。所谓不为菲调整只是内心设想，没有形成不同选择及其条件后果。"
+      },
+      "reasoning": {
+        "grade": "partial",
+        "reason": "选定斯派克并写清看录像前后的情境，却把“仍照原计划只身赴约”当替代行动。所谓不为菲调整只是内心设想，没有形成不同选择及其条件后果。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "选定斯派克并写清看录像前后的情境，却把“仍照原计划只身赴约”当替代行动。所谓不为菲调整只是内心设想，没有形成不同选择及其条件后果。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "选定斯派克并写清看录像前后的情境，却把“仍照原计划只身赴约”当替代行动。所谓不为菲调整只是内心设想，没有形成不同选择及其条件后果。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  }
+]
