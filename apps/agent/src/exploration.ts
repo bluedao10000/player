@@ -23,6 +23,7 @@ import { int, obj, opt, str } from '@earendil-works/pi-schema'
 import type { ExplorationArtifact, ExplorationCard } from '@anime/shared/exploration'
 import { allowsPublicResearch, checkedStoryParts, copiesSourcePassage, domainTools, isAssertion, rendererInput, rendererInstructions, renderSegments, reviewedChapterExcerpt, reviewedStoryFacets, sourcePassages,
   storyCriticInstructions, storyGap, storyIntent, storySegments, storySourceInstructions, type Assertion, type DomainTool, type StoryIntent } from './story-intelligence.ts'
+import { makeStoryBrief } from './story-final-brief.ts'
 import { wholeAnswer } from './story-whole-answer.ts'
 import { selectStoryEvidence, boundStorySegments } from './story-evidence.ts'
 import { appliesToDecision, collectionTools, publishedPassage, storyQuestions } from './story-reasoning.ts'
@@ -676,28 +677,29 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
   const primaryCardIds = [...new Set(primary.flatMap(card => [card.id, ...card.evidenceIds.filter(id=>assertions.has(id))]))]
   const scope = {primaryCardIds, chapter: input.chapter, scene: input.scene}
   if (whole) {
+    const phase: Parameters<typeof makeStoryBrief>[3] = async (stage, instructions, role, payload) => {
+      const selection = role === 'verifier' ? 'review' : 'generate'
+      const id = await harness.commit(async tx => {
+        const turn = await tx.doc(turns, input.turnId, null)
+        if (turn.cancelled) throw new CancelledTurn()
+        turn.wholePhases ??= {}
+        if (!turn.wholePhases[stage]) {
+          const created = await tx.createConversation({ownership:{kind:'ownerless'}})
+          await configure(tx, created.id, {model:contentModels.get(harness)!.selection[selection],
+            tools:[], extensions:[], instructions, maxTurns:1, thinkingLevel:'off', compaction:{enabled:false}})
+          turn.wholePhases[stage] = created.id
+        }
+        return turn.wholePhases[stage] as ConversationId
+      }, ctx)
+      const agent = await harness.conversation(id, ctx)
+      if (!agent) throw Error('终稿核验回合不存在')
+      return (await submitPhase(harness, agent, input, input.turnId + '/story/final/' + stage,
+        JSON.stringify(payload), signal, selection)).parsed
+    }
+    const brief = await makeStoryBrief(input.question, intent, cards, phase)
     const result = await wholeAnswer({
       question:input.question, castNames:input.castNames, language:english ? 'en' : 'zh', intent, cards, primaryIds:primaryCardIds,
-      context:{workTitle:input.workTitle, edition:input.edition, chapter:input.chapter, scene:input.scene},
-      async phase(stage, instructions, role, payload) {
-        const selection = role === 'verifier' ? 'review' : 'generate'
-        const id = await harness.commit(async tx => {
-          const turn = await tx.doc(turns, input.turnId, null)
-          if (turn.cancelled) throw new CancelledTurn()
-          turn.wholePhases ??= {}
-          if (!turn.wholePhases[stage]) {
-            const created = await tx.createConversation({ownership:{kind:'ownerless'}})
-            await configure(tx, created.id, {model:contentModels.get(harness)!.selection[selection],
-              tools:[], extensions:[], instructions, maxTurns:1, thinkingLevel:'off', compaction:{enabled:false}})
-            turn.wholePhases[stage] = created.id
-          }
-          return turn.wholePhases[stage] as ConversationId
-        }, ctx)
-        const agent = await harness.conversation(id, ctx)
-        if (!agent) throw Error('终稿核验回合不存在')
-        return (await submitPhase(harness, agent, input, input.turnId + '/story/final/' + stage,
-          JSON.stringify(payload), signal, selection)).parsed
-      },
+      context:{brief, workTitle:input.workTitle, edition:input.edition, chapter:input.chapter, scene:input.scene}, phase,
     })
     if (!result) return gap
     const labels: Record<string,string> = english ? {fact:'Story detail', interpretation:'Interpretation', hypothesis:'Hypothesis', hook:'Open question'} :
