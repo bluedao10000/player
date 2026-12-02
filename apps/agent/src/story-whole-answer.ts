@@ -268,8 +268,13 @@ export async function wholeAnswer({question, language, context, cards, primaryId
   const storyPlan = tellsStory ? await planStoryComposition({question,language,context:location,cards,primaryIds,phase}) : undefined
   // A question about a style or personality allows a choice of examples. A
   // chronological or explicitly enumerated question still needs its event chain.
-  const openReading = compositionEnabled && !/(?:按.{0,5}顺序|逐一|逐个|分别.{0,14}(?:列出|说明)|chronological|one by one)/iu.test(question) &&
-    (intent.primary === 'get_style_profile' || /性格|价值观|怎样的人|什么样的人|叙事方式|作品.{0,8}气质|\b(?:personality|character traits|personal values|narrative style)\b/iu.test(question))
+  const readingWords = /性格|价值观|怎样的人|什么样的人|气质|风格|叙事方式|叙事手法|这种感觉|表现手法|\b(?:personality|traits|values|style|mood|atmosphere)\b/iu
+  const concreteFacet = question.split(/[？?。；;，,]|以及|\band (?=(?:how|why|when|what)\b)/iu).some(part=>
+    /如何|怎样|怎么|为什么|何时|谁|哪些|哪件|什么|经过|先后|是否|能否|\b(?:how|what|why|when|who|whether)\b/iu.test(part) &&
+    !readingWords.test(part) && !/证据|例子|举例|依据|支持这|如何表达|\b(?:examples?|evidence)\b/iu.test(part))
+  const openReading = compositionEnabled && !concreteFacet &&
+    !/(?:按.{0,5}顺序|逐一|逐个|分别.{0,14}(?:列出|说明)|chronological|one by one)/iu.test(question) &&
+    (intent.primary === 'get_style_profile' || readingWords.test(question))
   const continuity = !compositionEnabled ? undefined : openReading ? {events:[],limits:[]} :
     await makeStoryContinuityPlan({question,cards,primaryIds,castNames,phase})
   const sequence = orderGuide(question,cards,context.chapter)
@@ -400,6 +405,17 @@ export async function wholeAnswer({question, language, context, cards, primaryId
     }
     rejectedAnswer = {issues,items}
   }
+  function cleanSegment(row: any) {
+    if (!row || typeof row !== 'object') return row
+    const text = withoutCitationMarkers(row.text)
+    const refs: unknown = row.sources
+    if (row.type !== 'fact' || !Array.isArray(refs) || !refs.every(i=>Number.isInteger(i) && cards[i])) return {...row,text}
+    // An editorial interpretation cannot substantiate a fact. The verifier must
+    // reassess every claim in this paragraph using only the surviving factual sources.
+    const facts = refs.filter(i=>cards[i].assertionType === 'fact')
+    return {...row,text,sources:facts}
+  }
+
   async function edit(stage: string, extra: Record<string, unknown>) {
     const focused = stage === 'direct-revise'
     const instructions = tellsStory ? finalEditorInstructions + '\n' + storyComposerInstructions : finalEditorInstructions
@@ -420,16 +436,7 @@ export async function wholeAnswer({question, language, context, cards, primaryId
       // Some renderers append an unrequested speculation or teaser. Submit the
       // remaining complete candidate to the whole reviewer, which checks coverage anew.
       const segments = submitted.segments.filter(row=>!(row && ['hook','hypothesis'].includes(row.type) && !allowedTypes.includes(row.type)))
-      const candidate = segments.map(row => {
-        if (!row || typeof row !== 'object') return row
-        const text = withoutCitationMarkers(row.text)
-        const refs: unknown = row.sources
-        if (row.type !== 'fact' || !Array.isArray(refs) || !refs.every(i=>Number.isInteger(i) && cards[i])) return {...row,text}
-        // An editorial interpretation cannot substantiate a fact. The verifier must
-        // reassess every claim in this paragraph using only the surviving factual sources.
-        const facts = refs.filter(i=>cards[i].assertionType === 'fact')
-        return {...row,text,sources:facts}
-      })
+      const candidate = segments.map(cleanSegment)
       return parseFinalDraft({segments:candidate}, cards, intent)
     }
   }
@@ -513,7 +520,7 @@ export async function wholeAnswer({question, language, context, cards, primaryId
       const index = correction.index
       const segment = correction.segment
       if (segment && typeof segment === 'object' && 'type' in segment && segment.type === patched[index].type) {
-        const candidate = parseFinalDraft({segments:patched.map((original,i)=>i===index ? segment : original)},cards,intent)
+        const candidate = parseFinalDraft({segments:patched.map((original,i)=>i===index ? cleanSegment(segment) : original)},cards,intent)
         if (candidate?.every(item=>item.cardIds.every(id=>offered.has(id)))) {
           return await check('corrected-paragraph-check',candidate,offered) ?? reviewedNarration
         }

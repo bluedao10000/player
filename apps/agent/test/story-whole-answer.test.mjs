@@ -311,7 +311,7 @@ test('a localized correction preserves every other paragraph and needs a fresh f
         if(stage==='sources') return evidence
         if(stage==='correct-paragraph') {
           assert.deepEqual(payload.segments.map(s=>s.text),revised.segments.map(s=>s.text))
-          return {index:0,segment:fixed}
+          return {index:0,segment:{...fixed,text:fixed.text+'[0]'}}
         }
         if(role==='renderer') return revised
         const accepted = stage==='corrected-paragraph-check' && approve
@@ -326,4 +326,12 @@ test('a localized correction preserves every other paragraph and needs a fresh f
     assert.deepEqual(observed,[exact])
     assert.equal(result?.answer,approve ? exact : undefined)
   }
+})
+
+
+test('a personality question paired with an acquisition or use still plans the factual chain',async()=>{
+  const seen=[]
+  await wholeAnswer({question:'小夏是个怎样的人？这份书稿如何取得、后来如何使用？',language:'zh',context:{},
+    cards,primaryIds:[cards[0].id],intent,compositionEnabled:true,phase:async(stage)=>{seen.push(stage);return {}}})
+  assert.ok(seen.includes('continuity-plan'))
 })
