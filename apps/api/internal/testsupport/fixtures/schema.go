@@ -10,4 +10,8 @@ var (
 	schemaSourceQueries = resources.Statements(schemaSource)
 	CreateSchema        = schemaSourceQueries["CreateSchema"]
 	DropSchema          = schemaSourceQueries["DropSchema"]
+	StoryMigrationCount = schemaSourceQueries["StoryMigrationCount"]
+	ModifyStoryBlock    = schemaSourceQueries["ModifyStoryBlock"]
+	PlaceStoryChapter   = schemaSourceQueries["PlaceStoryChapter"]
+	StorySnapshot       = schemaSourceQueries["StorySnapshot"]
 )
