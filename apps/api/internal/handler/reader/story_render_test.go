@@ -50,3 +50,61 @@ func TestMixedStoryRenditionChecksEachAssertionAgainstItsCitations(t *testing.T)
 		t.Fatalf("incorrect rendition %q, items %+v", answer, a.Items)
 	}
 }
+
+func TestReviewedStoryPersistsOnlyWholeApprovedAnswer(t *testing.T) {
+	ctx := context.Background()
+	db := testsupport.Database(t)
+	if err := knowledge.Sweep(ctx, db, "tidepost-original", true, false); err != nil {
+		t.Fatal(err)
+	}
+	version, _, err := domain.ResolveVersion(ctx, db, "tidepost", "", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := service{db: db}
+	question := "阿澪手里的怀表开头与结尾如何呼应？"
+	first := domain.Card{ID: "start", Kind: "evidence", Text: "阿澪拿起怀表。"}
+	last := domain.Card{ID: "end", Kind: "assertion", AssertionType: "fact", Text: "她的怀表终于向前走了一格。"}
+	wrong := "守塔人的怀表终于向前走了一格。"
+	cards := []domain.Card{first, last}
+	artifact := func(text string, ids ...string) *exploreArtifact {
+		return &exploreArtifact{Kind: "answer", Title: question, Items: []exploreArtifactItem{
+			{Label: "作品事实", Text: first.Text, CardIDs: []string{first.ID}},
+			{Label: "作品事实", Text: text, CardIDs: ids},
+		}}
+	}
+	second := "阿澪手里的怀表终于向前走了一格。"
+	a := artifact(second, first.ID, last.ID)
+	answer := first.Text + "\n\n" + second
+	r, retry, err := s.finalStoryReply(ctx, version, question, answer, a, cards)
+	if err != nil || retry || r.Answer != answer || r.Artifact != a || r.Artifact.Items[1].Text != second || len(r.Cards) != 2 {
+		t.Fatalf("reviewed answer changed: %+v, %v", r, err)
+	}
+
+	wrongArtifact := artifact(wrong, last.ID)
+	r, retry, err = s.finalStoryReply(ctx, version, question, first.Text+"\n\n"+wrong, wrongArtifact, cards)
+	if err != nil || retry || r.Answer != domain.StoryGap(question, "story_scope") ||
+		len(r.Cards) != 0 || r.Artifact != nil || wrongArtifact.Items[1].Text != wrong {
+		t.Fatalf("invalid cast escaped intact or mutated: %+v, %v", r, err)
+	}
+	for _, tc := range []struct {
+		name  string
+		body  string
+		a     *exploreArtifact
+		cards []domain.Card
+	}{
+		{"reordered", second + "\n\n" + first.Text, a, cards},
+		{"unreviewed note", answer + "\n\n关于开头还不能回答。", a, cards},
+		{"unreviewed artifact", answer, nil, cards},
+		{"discarded card", answer, a, append(cards, domain.Card{ID: "other", Kind: "evidence", Text: "其他原文。"})},
+		{"invalid item citation", answer, artifact(second, "unknown"), cards},
+		{"unsupported source kind", answer, a, []domain.Card{first, {ID: "end", Kind: "web", Text: last.Text}}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			r, retry, err := s.finalStoryReply(ctx, version, question, tc.body, tc.a, tc.cards)
+			if err == nil || retry || r.Answer != "" {
+				t.Fatalf("invalid review payload was accepted: %+v, %v", r, err)
+			}
+		})
+	}
+}
