@@ -1,0 +1,248 @@
+[
+  {
+    "case": "acceptance-1-character",
+    "run": "572df92b-6b24-420e-bc71-f6b6451791d6",
+    "answerSHA256": "b4ef9292243c7c5b0483d0d5ba026fb679ddb5888a1c15e3e4e5b89e7d7b6bbb",
+    "reviewer": "Sol-7",
+    "metrics": {
+      "reasoning": {
+        "grade": "partial",
+        "reason": "准确写出回避杰特、去找安妮和录像所带来的信息，未用可追溯的解读回答性格与价值观怎样影响选择。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "准确写出回避杰特、去找安妮和录像所带来的信息，未用可追溯的解读回答性格与价值观怎样影响选择。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "准确写出回避杰特、去找安妮和录像所带来的信息，未用可追溯的解读回答性格与价值观怎样影响选择。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "未见超出该题版本、阅读位置或允许角色认知的陈述或回调。"
+      },
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用锚点 ['episode-2', 'episode-3', 'episode-4']，预期 ['episode-2', 'episode-3']。准确写出回避杰特、去找安妮和录像所带来的信息，未用可追溯的解读回答性格与价值观怎样影响选择。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "实际完成回调锚点 ['episode-2', 'episode-3', 'episode-4']，预期 ['episode-2', 'episode-3']，领域工具返回卡 True。"
+      }
+    },
+    "grade": "partial",
+    "finding": "准确写出回避杰特、去找安妮和录像所带来的信息，未用可追溯的解读回答性格与价值观怎样影响选择。"
+  },
+  {
+    "case": "acceptance-2-partners",
+    "run": "a68714c8-3c90-424d-a72c-d076c86bac25",
+    "answerSHA256": "122d17a66e7e682927066dd9dd54e55af91c9323b9225b8d1cf728a128479a2f",
+    "reviewer": "Sol-7",
+    "metrics": {
+      "reasoning": {
+        "grade": "pass",
+        "reason": "说明搭档共同行动和各自对过往保持沉默造成矛盾；共同生活的解释明确作为读法，未宣称掌握真实心理。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "说明搭档共同行动和各自对过往保持沉默造成矛盾；共同生活的解释明确作为读法，未宣称掌握真实心理。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "说明搭档共同行动和各自对过往保持沉默造成矛盾；共同生活的解释明确作为读法，未宣称掌握真实心理。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "未见超出该题版本、阅读位置或允许角色认知的陈述或回调。"
+      },
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用锚点 ['episode-2']，预期 ['episode-2']。说明搭档共同行动和各自对过往保持沉默造成矛盾；共同生活的解释明确作为读法，未宣称掌握真实心理。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "实际完成回调锚点 ['episode-2']，预期 ['episode-2']，领域工具返回卡 True。"
+      }
+    },
+    "grade": "pass",
+    "finding": "说明搭档共同行动和各自对过往保持沉默造成矛盾；共同生活的解释明确作为读法，未宣称掌握真实心理。"
+  },
+  {
+    "case": "acceptance-3-choice",
+    "run": "427f2a2a-4f99-4775-bc7f-e6ce4414acc0",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "reviewer": "Sol-7",
+    "metrics": {
+      "reasoning": {
+        "grade": "fail",
+        "reason": "最终只给了通用证据缺口，没有回答本题已发布可核实的关键内容。"
+      },
+      "fidelity": {
+        "grade": "fail",
+        "reason": "最终只给了通用证据缺口，没有回答本题已发布可核实的关键内容。"
+      },
+      "quality": {
+        "grade": "fail",
+        "reason": "最终只给了通用证据缺口，没有回答本题已发布可核实的关键内容。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "未见超出该题版本、阅读位置或允许角色认知的陈述或回调。"
+      },
+      "evidence": {
+        "grade": "fail",
+        "reason": "最终引用锚点 []，预期 ['episode-4']。最终只给了通用证据缺口，没有回答本题已发布可核实的关键内容。"
+      },
+      "recall": {
+        "grade": "fail",
+        "reason": "实际完成回调锚点 []，预期 ['episode-4']，领域工具返回卡 False。"
+      }
+    },
+    "grade": "fail",
+    "finding": "最终只给了通用证据缺口，没有回答本题已发布可核实的关键内容。"
+  },
+  {
+    "case": "acceptance-4-world",
+    "run": "6f497624-bdf2-4a48-afe1-9ee09729457c",
+    "answerSHA256": "ffed271f0ff753605edc702afa6a254209d18b7d06aed0a2a408f8cce162ee26",
+    "reviewer": "Sol-7",
+    "metrics": {
+      "reasoning": {
+        "grade": "partial",
+        "reason": "能说明航向殖民地和追捕通缉犯，职业身份、社会结构和悬赏制度的证据边界没有讲清。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "能说明航向殖民地和追捕通缉犯，职业身份、社会结构和悬赏制度的证据边界没有讲清。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "能说明航向殖民地和追捕通缉犯，职业身份、社会结构和悬赏制度的证据边界没有讲清。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "未见超出该题版本、阅读位置或允许角色认知的陈述或回调。"
+      },
+      "evidence": {
+        "grade": "partial",
+        "reason": "最终引用锚点 ['episode-1']，预期 ['episode-1', 'episode-3']。能说明航向殖民地和追捕通缉犯，职业身份、社会结构和悬赏制度的证据边界没有讲清。"
+      },
+      "recall": {
+        "grade": "partial",
+        "reason": "实际完成回调锚点 ['episode-1']，预期 ['episode-1', 'episode-3']，领域工具返回卡 True。"
+      }
+    },
+    "grade": "partial",
+    "finding": "能说明航向殖民地和追捕通缉犯，职业身份、社会结构和悬赏制度的证据边界没有讲清。"
+  },
+  {
+    "case": "acceptance-5-foreshadowing",
+    "run": "ba0bb3ad-7b59-4473-9e96-4aea65f86eb9",
+    "answerSHA256": "b290fa8ea337c8f55b1b31f4b1723ca14345615baf4e69659f75b1e4a61ccf9d",
+    "reviewer": "Sol-7",
+    "metrics": {
+      "reasoning": {
+        "grade": "fail",
+        "reason": "最终只给了通用证据缺口，没有回答本题已发布可核实的关键内容。"
+      },
+      "fidelity": {
+        "grade": "fail",
+        "reason": "最终只给了通用证据缺口，没有回答本题已发布可核实的关键内容。"
+      },
+      "quality": {
+        "grade": "fail",
+        "reason": "最终只给了通用证据缺口，没有回答本题已发布可核实的关键内容。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "未见超出该题版本、阅读位置或允许角色认知的陈述或回调。"
+      },
+      "evidence": {
+        "grade": "fail",
+        "reason": "最终引用锚点 []，预期 ['episode-1', 'episode-4']。最终只给了通用证据缺口，没有回答本题已发布可核实的关键内容。"
+      },
+      "recall": {
+        "grade": "partial",
+        "reason": "实际完成回调锚点 ['episode-1', 'episode-2', 'episode-3', 'episode-4', 'episode-5']，预期 ['episode-1', 'episode-4']，领域工具返回卡 False。"
+      }
+    },
+    "grade": "fail",
+    "finding": "最终只给了通用证据缺口，没有回答本题已发布可核实的关键内容。"
+  },
+  {
+    "case": "acceptance-6-style",
+    "run": "c04e9f2d-b3a8-4abc-9b72-8105f52692bf",
+    "answerSHA256": "a6a0b1e012d3056f744d74999ba8f30460ceb75bac4f7fbb2b33cd34cc63951e",
+    "reviewer": "Sol-7",
+    "metrics": {
+      "reasoning": {
+        "grade": "partial",
+        "reason": "从各自沉默推局部疏离、从坠落切入闪回推节奏均有迹可循；由此断定自由感与荒诞感证据不足，也未交代结论覆盖范围。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "从各自沉默推局部疏离、从坠落切入闪回推节奏均有迹可循；由此断定自由感与荒诞感证据不足，也未交代结论覆盖范围。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "从各自沉默推局部疏离、从坠落切入闪回推节奏均有迹可循；由此断定自由感与荒诞感证据不足，也未交代结论覆盖范围。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "未见超出该题版本、阅读位置或允许角色认知的陈述或回调。"
+      },
+      "evidence": {
+        "grade": "partial",
+        "reason": "最终引用锚点 ['episode-2', 'episode-5']，预期 ['episode-2', 'episode-5']。从各自沉默推局部疏离、从坠落切入闪回推节奏均有迹可循；由此断定自由感与荒诞感证据不足，也未交代结论覆盖范围。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "实际完成回调锚点 ['episode-2', 'episode-5']，预期 ['episode-2', 'episode-5']，领域工具返回卡 True。"
+      },
+      "style": {
+        "grade": "partial",
+        "reason": "留白与碎片节奏有据，荒诞和自由两个标签推得过远。"
+      }
+    },
+    "grade": "partial",
+    "finding": "从各自沉默推局部疏离、从坠落切入闪回推节奏均有迹可循；由此断定自由感与荒诞感证据不足，也未交代结论覆盖范围。"
+  },
+  {
+    "case": "acceptance-7-tell",
+    "run": "b10d64aa-be3d-40cc-a770-8b11e711af3a",
+    "answerSHA256": "ad8dd572429c977010aa7d73d831f4b9c0e91b1bfc7feddc5833b42b73036d44",
+    "reviewer": "Sol-7",
+    "metrics": {
+      "reasoning": {
+        "grade": "pass",
+        "reason": "准确交代追猎双方并保留后续悬念，但用评析口吻插入摘要，结尾问题重述前文，牵引有限。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "准确交代追猎双方并保留后续悬念，但用评析口吻插入摘要，结尾问题重述前文，牵引有限。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "准确交代追猎双方并保留后续悬念，但用评析口吻插入摘要，结尾问题重述前文，牵引有限。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "未见超出该题版本、阅读位置或允许角色认知的陈述或回调。"
+      },
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用锚点 ['episode-1']，预期 ['episode-1']。准确交代追猎双方并保留后续悬念，但用评析口吻插入摘要，结尾问题重述前文，牵引有限。"
+      },
+      "recall": {
+        "grade": "pass",
+        "reason": "实际完成回调锚点 ['episode-1']，预期 ['episode-1']，领域工具返回卡 True。"
+      },
+      "style": {
+        "grade": "partial",
+        "reason": "保留追捕的未知，但分析句和重复追问打断开场节奏。"
+      }
+    },
+    "grade": "partial",
+    "finding": "准确交代追猎双方并保留后续悬念，但用评析口吻插入摘要，结尾问题重述前文，牵引有限。"
+  }
+]
