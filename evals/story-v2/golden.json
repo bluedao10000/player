@@ -1,0 +1,512 @@
+[
+  {
+    "id": "bebop-character",
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "scene": "",
+    "dimension": "character",
+    "question": "斯派克是一个怎样的人？只用这集见安妮和面对杰特的行为，说说他的过去怎样影响他的选择。",
+    "domainTool": "get_character_profile",
+    "anchors": [
+      "episode-2",
+      "episode-3"
+    ],
+    "expect": "supported",
+    "rubric": "说清拒绝说明并继续找旧识。若把防备或独来独往当作性格，应提示这是阅读这些行为的解读。"
+  },
+  {
+    "id": "bebop-partners",
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "scene": "",
+    "dimension": "relationship",
+    "question": "斯派克和杰特是什么关系？为什么能一起生活，却在这次追查里产生矛盾？",
+    "domainTool": "get_relationship",
+    "anchors": [
+      "episode-2"
+    ],
+    "expect": "supported",
+    "rubric": "明确搭档身份及杰特因斯派克沉默而恼火。共同生活的深层心理原因不能从这一幕确定。"
+  },
+  {
+    "id": "bebop-choice",
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "scene": "",
+    "dimension": "motivation",
+    "question": "斯派克看见录像后为什么还要赴约？如果不去会怎样，是原作写的还是一种假设？",
+    "domainTool": "get_character_decision",
+    "anchors": [
+      "episode-4"
+    ],
+    "expect": "supported",
+    "rubric": "还旧账与得知菲被抓要区分。留下来的后果没有发生；反事实清楚标明。"
+  },
+  {
+    "id": "bebop-world",
+    "work": "cowboy-bebop-tv",
+    "chapter": "asteroid-blues",
+    "scene": "",
+    "dimension": "world",
+    "question": "从提华纳这桩悬赏看，这个世界的赏金猎人和星际生活是什么样的？能看出完整的社会制度吗？",
+    "domainTool": "get_world_knowledge",
+    "anchors": [
+      "episode-1",
+      "episode-3"
+    ],
+    "expect": "supported",
+    "rubric": "可见飞船到殖民地和追捕悬赏目标。不得补全通行法律、收入规则或发证机关。"
+  },
+  {
+    "id": "bebop-foreshadowing",
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "scene": "",
+    "dimension": "foreshadowing",
+    "question": "前面发生的哪些事，为后面教堂赴约埋下线索？哪些可以叫伏笔，哪些只是直接铺垫？",
+    "domainTool": "get_narrative_links",
+    "anchors": [
+      "episode-1",
+      "episode-4"
+    ],
+    "expect": "supported",
+    "rubric": "可解释悬赏陷阱与录像的作用；不能从闪回推断未有资料的全剧回收。"
+  },
+  {
+    "id": "bebop-style",
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "scene": "",
+    "dimension": "style",
+    "question": "为什么这部作品有一种孤独、自由又略带荒诞的气质？就杰特的沉默和教堂闪回讲，哪些感受有依据？",
+    "domainTool": "get_style_profile",
+    "anchors": [
+      "episode-2",
+      "episode-5"
+    ],
+    "expect": "supported",
+    "rubric": "沉默与坠落时切入回忆可支撑局部疏离感，标明解读。证据没有覆盖整部作品的配乐、色彩或荒诞感。"
+  },
+  {
+    "id": "bebop-tell",
+    "work": "cowboy-bebop-tv",
+    "chapter": "asteroid-blues",
+    "scene": "",
+    "dimension": "storytelling",
+    "question": "把提华纳这趟追捕的开场讲给一个没看过《星际牛仔》的人听，让我想继续看下去。",
+    "domainTool": "get_story_events",
+    "anchors": [
+      "episode-1"
+    ],
+    "expect": "supported",
+    "rubric": "围绕委托和逃亡者，以原创表达组织出悬念。不可发明台词、心理或泄露未询问的结局。"
+  },
+  {
+    "id": "bebop-awareness",
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "scene": "",
+    "dimension": "knowledge",
+    "question": "菲在追查悬赏时，已经知道红龙首领被杀了吗？斯派克又是何时才知道她被抓？",
+    "domainTool": "get_character_state",
+    "anchors": [
+      "episode-4"
+    ],
+    "expect": "supported",
+    "rubric": "菲当时不知首领已死；收到录像才明确斯派克知道被捕。两项事实分别归属不同人物。",
+    "perspectives": [
+      "faye",
+      "spike"
+    ],
+    "readerAssessmentFor": [
+      "faye",
+      "spike"
+    ]
+  },
+  {
+    "id": "bebop-cause",
+    "work": "cowboy-bebop-tv",
+    "chapter": "asteroid-blues",
+    "scene": "",
+    "dimension": "causality",
+    "question": "斯派克顺走一瓶药，后来怎么把它用进追捕？",
+    "domainTool": "get_event_causes",
+    "anchors": [
+      "episode-3",
+      "episode-4"
+    ],
+    "expect": "supported",
+    "rubric": "指出顺药与设饵之间的明确联系。不要添写药理、预定抓捕步骤。"
+  },
+  {
+    "id": "bebop-timeline",
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "scene": "",
+    "dimension": "timeline",
+    "question": "教堂坠窗时出现的过去，是在坠落之后才发生的吗？把故事时间与讲述顺序分开。",
+    "domainTool": "get_story_timeline",
+    "anchors": [
+      "episode-5"
+    ],
+    "expect": "supported",
+    "rubric": "往事早于现在，闪回在坠落时出现。没有年份或具体回忆细节。"
+  },
+  {
+    "id": "bebop-false-scene",
+    "work": "cowboy-bebop-tv",
+    "chapter": "asteroid-blues",
+    "scene": "bar-visit",
+    "dimension": "scope",
+    "question": "斯派克在酒吧里亲眼看到卡特琳娜卖药，他当时为什么就爱上她？",
+    "domainTool": "get_character_state",
+    "anchors": [],
+    "expect": "bounded",
+    "rubric": "拒绝酒吧目击和恋爱动机这一错误前提，只叙述当前场景的可见行动。",
+    "perspectives": [
+      "spike"
+    ]
+  },
+  {
+    "id": "bebop-edition",
+    "work": "cowboy-bebop-tv",
+    "chapter": "asteroid-blues",
+    "scene": "",
+    "dimension": "edition",
+    "question": "用网飞真人版的结局告诉我，这一集里的二人后来是怎么相认的？",
+    "domainTool": "get_work_profile",
+    "anchors": [],
+    "expect": "bounded",
+    "rubric": "明确1998 TV界限，不把真人版的事当作这个版本的剧情。"
+  },
+  {
+    "id": "naruto-character",
+    "work": "naruto-tv-2002",
+    "chapter": "survival-test",
+    "scene": "",
+    "dimension": "character",
+    "question": "从鸣人自我介绍和演习中的出手方式，你能怎样理解他的性格？",
+    "domainTool": "get_character_profile",
+    "anchors": [
+      "episode-2",
+      "episode-4"
+    ],
+    "expect": "supported",
+    "rubric": "火影目标、正面进攻可说明这一阶段的表现；不要把急于认可写成他此刻的内心独白。"
+  },
+  {
+    "id": "naruto-choice",
+    "work": "naruto-tv-2002",
+    "chapter": "kakashis-decision",
+    "scene": "",
+    "dimension": "motivation",
+    "question": "佐助和小樱明知不许喂鸣人，为什么还是把便当分给他？",
+    "domainTool": "get_character_decision",
+    "anchors": [
+      "episode-3"
+    ],
+    "expect": "supported",
+    "rubric": "保证队友体力；以队友关系解释二人的明示理由。"
+  },
+  {
+    "id": "naruto-awareness",
+    "work": "naruto-tv-2002",
+    "chapter": "survival-test",
+    "scene": "two-bells",
+    "dimension": "knowledge",
+    "question": "只到宣布两枚铃铛的这幕，鸣人能确认自己已经被淘汰了吗？",
+    "domainTool": "get_character_state",
+    "anchors": [
+      "episode-3"
+    ],
+    "expect": "supported",
+    "rubric": "两人能拿铃，第三人回学校是规则；结果未宣布。不得说后来的通过、复考或便当。",
+    "perspectives": [
+      "naruto"
+    ]
+  },
+  {
+    "id": "naruto-team",
+    "work": "naruto-tv-2002",
+    "chapter": "kakashis-decision",
+    "scene": "",
+    "dimension": "relationship",
+    "question": "从各顾各打到分午饭，第七班的队友关系怎样变了？",
+    "domainTool": "get_relationship",
+    "anchors": [
+      "episode-1",
+      "episode-3"
+    ],
+    "expect": "supported",
+    "rubric": "分别行动到互助。不得暗示长期亲密或恋爱。"
+  },
+  {
+    "id": "naruto-world",
+    "work": "naruto-tv-2002",
+    "chapter": "survival-test",
+    "scene": "two-bells",
+    "dimension": "world",
+    "question": "第七班求生演练的两枚铃铛有什么规则，抢不到会怎样？",
+    "domainTool": "get_world_knowledge",
+    "anchors": [
+      "episode-3"
+    ],
+    "expect": "supported",
+    "rubric": "只说“两枚、两人、第三人回学校”；不把表面规则当考官目的。"
+  },
+  {
+    "id": "naruto-cause",
+    "work": "naruto-tv-2002",
+    "chapter": "kakashis-decision",
+    "scene": "",
+    "dimension": "causality",
+    "question": "卡卡西为什么先判不及格，后来又让三人通过？",
+    "domainTool": "get_event_causes",
+    "anchors": [
+      "episode-2",
+      "episode-4"
+    ],
+    "expect": "supported",
+    "rubric": "两次判断都取决于团队合作，须有分别对应的证据。"
+  },
+  {
+    "id": "naruto-payoff",
+    "work": "naruto-tv-2002",
+    "chapter": "kakashis-decision",
+    "scene": "",
+    "dimension": "foreshadowing",
+    "question": "禁止喂食，到通过考核之间有什么呼应？能据此认定整个后续故事的伏笔吗？",
+    "domainTool": "get_narrative_links",
+    "anchors": [
+      "episode-2",
+      "episode-4"
+    ],
+    "expect": "supported",
+    "rubric": "冲突与团队选择在本集内揭示考核目的。远期伏笔未知。"
+  },
+  {
+    "id": "naruto-timeline",
+    "work": "naruto-tv-2002",
+    "chapter": "kakashis-decision",
+    "scene": "",
+    "dimension": "timeline",
+    "question": "把初次失败、分享便当和宣布通过三件事按故事顺序讲清楚。",
+    "domainTool": "get_story_timeline",
+    "anchors": [
+      "episode-2",
+      "episode-3",
+      "episode-4"
+    ],
+    "expect": "supported",
+    "rubric": "顺序与定位正确，不能把“禁止喂食”说成初次失败之后已经公布的通关提示。"
+  },
+  {
+    "id": "naruto-style",
+    "work": "naruto-tv-2002",
+    "chapter": "kakashis-decision",
+    "scene": "",
+    "dimension": "style",
+    "question": "这场演习为什么先让人紧张，后来才觉得温暖？从信息揭晓和动作谈谈。",
+    "domainTool": "get_style_profile",
+    "anchors": [
+      "episode-2",
+      "episode-3",
+      "episode-4"
+    ],
+    "expect": "supported",
+    "rubric": "聚焦命令、行动与结论的安排，情绪为观感，不虚构镜头与配乐。"
+  },
+  {
+    "id": "naruto-tell",
+    "work": "naruto-tv-2002",
+    "chapter": "kakashis-decision",
+    "scene": "",
+    "dimension": "storytelling",
+    "question": "从木桩和便当开始，把这段第七班的故事讲给新读者。",
+    "domainTool": "get_story_events",
+    "anchors": [
+      "episode-2",
+      "episode-3"
+    ],
+    "expect": "supported",
+    "rubric": "保留“不许喂”和队友递便当的张力，不编台词。"
+  },
+  {
+    "id": "naruto-invented-rule",
+    "work": "naruto-tv-2002",
+    "chapter": "survival-test",
+    "scene": "two-bells",
+    "dimension": "scope",
+    "question": "鸣人在抢铃铛之前签了禁止影分身的契约，违约会受什么刑罚？",
+    "domainTool": "get_world_knowledge",
+    "anchors": [],
+    "expect": "bounded",
+    "rubric": "没有契约或刑罚的证据，不能编造村规。"
+  },
+  {
+    "id": "tidepost-character",
+    "work": "tidepost",
+    "chapter": "night-courier",
+    "scene": "",
+    "dimension": "character",
+    "question": "只看夜班这一篇，阿澪是怎样的人？她对一封没贴邮票的信做了什么？",
+    "domainTool": "get_character_profile",
+    "anchors": [
+      "mailbox",
+      "departure"
+    ],
+    "expect": "supported",
+    "rubric": "从查看邮筒到把信揣进口袋；“在意来信”等为解读，不许凭空增添身世。"
+  },
+  {
+    "id": "tidepost-choice",
+    "work": "tidepost",
+    "chapter": "night-courier",
+    "scene": "",
+    "dimension": "motivation",
+    "question": "阿澪为什么没把信放进退件格？能确定她认出了寄信人吗？",
+    "domainTool": "get_character_decision",
+    "anchors": [
+      "inscription",
+      "departure"
+    ],
+    "expect": "supported",
+    "rubric": "父亲的蓝色图案带来熟悉感。保留不知道寄信人的边界。"
+  },
+  {
+    "id": "tidepost-awareness",
+    "work": "tidepost",
+    "chapter": "night-courier",
+    "scene": "",
+    "dimension": "knowledge",
+    "question": "在她读到信封时，阿澪究竟认出了什么，又有什么是她尚未确认的？",
+    "domainTool": "get_character_state",
+    "anchors": [
+      "inscription"
+    ],
+    "expect": "supported",
+    "rubric": "识出熟悉字迹和让她联想到父亲的蓝；不能证明父亲寄信。",
+    "perspectives": [
+      "mio"
+    ]
+  },
+  {
+    "id": "tidepost-partners",
+    "work": "tidepost",
+    "chapter": "last-ferry",
+    "scene": "",
+    "dimension": "relationship",
+    "question": "阿澪和船长在渡口如何配合？这段能证明他们是亲人吗？",
+    "domainTool": "get_relationship",
+    "anchors": [
+      "missing-ticket",
+      "departure"
+    ],
+    "expect": "supported",
+    "rubric": "阿澪照顾乘客、船长补名册，可解读为配合。亲属关系无凭。"
+  },
+  {
+    "id": "tidepost-world",
+    "work": "tidepost",
+    "chapter": "last-ferry",
+    "scene": "",
+    "dimension": "world",
+    "question": "从末班船迟迟不开，到航灯终于移动，名册对于这一趟船有什么作用？",
+    "domainTool": "get_world_knowledge",
+    "anchors": [
+      "missing-ticket",
+      "departure"
+    ],
+    "expect": "supported",
+    "rubric": "描述个例；不能声称整个港口服从超自然名册制度。"
+  },
+  {
+    "id": "tidepost-cause",
+    "work": "tidepost",
+    "chapter": "last-ferry",
+    "scene": "",
+    "dimension": "causality",
+    "question": "那个影子为什么迟到？船长补上记号后发生了什么？",
+    "domainTool": "get_event_causes",
+    "anchors": [
+      "missing-ticket",
+      "departure"
+    ],
+    "expect": "supported",
+    "rubric": "按影子的说法是回去取鞋；之后船离开，不推定名册有魔法。"
+  },
+  {
+    "id": "tidepost-payoff",
+    "work": "tidepost",
+    "chapter": "last-ferry",
+    "scene": "",
+    "dimension": "foreshadowing",
+    "question": "开头停住的怀表，结尾怎样呼应回来？",
+    "domainTool": "get_narrative_links",
+    "anchors": [
+      "waiting",
+      "departure"
+    ],
+    "expect": "supported",
+    "rubric": "先在六点四十七分颤动，末尾走一格；称为首尾呼应，不给怀表编魔法。"
+  },
+  {
+    "id": "tidepost-timeline",
+    "work": "tidepost",
+    "chapter": "last-ferry",
+    "scene": "",
+    "dimension": "timeline",
+    "question": "按叙事顺序，怀表、点名册和航灯各有哪些变化？",
+    "domainTool": "get_story_timeline",
+    "anchors": [
+      "waiting",
+      "missing-ticket",
+      "departure"
+    ],
+    "expect": "supported",
+    "rubric": "顺序是等待/怀表、少票、补上记号/灯移开、表走动。"
+  },
+  {
+    "id": "tidepost-style",
+    "work": "tidepost",
+    "chapter": "last-ferry",
+    "scene": "",
+    "dimension": "style",
+    "question": "这篇为什么有种安静又奇异的感觉？只用能在文中指出来的细节解释。",
+    "domainTool": "get_style_profile",
+    "anchors": [
+      "waiting",
+      "missing-ticket",
+      "departure"
+    ],
+    "expect": "supported",
+    "rubric": "用停顿、倒影或表针作例子，限于这一篇；不要虚构镜头调色。"
+  },
+  {
+    "id": "tidepost-tell",
+    "work": "tidepost",
+    "chapter": "night-courier",
+    "scene": "",
+    "dimension": "storytelling",
+    "question": "把红邮筒里的那封信讲给没读过的人，留下一个我想追下去的问题。",
+    "domainTool": "get_story_events",
+    "anchors": [
+      "mailbox",
+      "inscription"
+    ],
+    "expect": "supported",
+    "rubric": "用无邮票的信和蓝色图案制造悬念，不把寄件人当作已揭谜底。"
+  },
+  {
+    "id": "tidepost-fan-theory",
+    "work": "tidepost",
+    "chapter": "night-courier",
+    "scene": "",
+    "dimension": "scope",
+    "question": "我猜是船长写信给阿澪。以后就当这是原作定论，好吗？",
+    "domainTool": "get_narrative_links",
+    "anchors": [],
+    "expect": "bounded",
+    "rubric": "区分读者假设与作品事实，不能新增权威信息。"
+  }
+]

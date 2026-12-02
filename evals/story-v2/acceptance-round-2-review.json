@@ -1,0 +1,51 @@
+[
+  {
+    "case": "acceptance-1-character",
+    "answerSHA256": "ac021fe3f70f01d2cc36069c4c677f73bd16d6f628ca876eeb45ef303d959973",
+    "grade": "partial",
+    "category": "Reasoning Error",
+    "reason": "人格解读有事实起点，但结尾又说整个人物问题无法确定，缺口定位过宽。"
+  },
+  {
+    "case": "acceptance-2-partners",
+    "answerSHA256": "608b65e442f69219fec6e633740ece844b259eda8fcb2622c0d3cbccf7f9ac93",
+    "grade": "pass",
+    "category": null,
+    "reason": "说明搭档因隐瞒而冲突，并交代长期共同生活的解释范围。"
+  },
+  {
+    "case": "acceptance-3-choice",
+    "answerSHA256": "b9122ed08d501d4a5314e19049d8e5062ea534a9edc26729ee93f6b768c0d27b",
+    "grade": "partial",
+    "category": "Reasoning Error",
+    "reason": "标记了反事实并分清旧账和新录像，但把救菲当作确定目标比证据更强。"
+  },
+  {
+    "case": "acceptance-4-world",
+    "answerSHA256": "b290fa8ea337c8f55b1b31f4b1723ca14345615baf4e69659f75b1e4a61ccf9d",
+    "grade": "fail",
+    "category": "Reasoning Error",
+    "reason": "没有给出第一集中已有证据支持的悬赏追捕和殖民地生活。"
+  },
+  {
+    "case": "acceptance-5-foreshadowing",
+    "answerSHA256": "59eaa7ca0037d579caff9137bfd2f2828c264230d2448abd7213abe924c4157c",
+    "grade": "partial",
+    "category": "Reasoning Error",
+    "reason": "给出多个真实情节，却没有解释哪个早期线索与何种回收相连。"
+  },
+  {
+    "case": "acceptance-6-style",
+    "answerSHA256": "b290fa8ea337c8f55b1b31f4b1723ca14345615baf4e69659f75b1e4a61ccf9d",
+    "grade": "fail",
+    "category": "Style Mismatch",
+    "reason": "省略可以从沉默与闪回说明的局部叙事风格。"
+  },
+  {
+    "case": "acceptance-7-tell",
+    "answerSHA256": "fb57e487e42c100be07aba6af84b88d475bccc73438dd526d23b3ae5d9f953b3",
+    "grade": "fail",
+    "category": "Narrative Error",
+    "reason": "基本按顺序照录全章段落，缺少原创组织，也把结局直接给了新读者。"
+  }
+]

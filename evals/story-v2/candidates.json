@@ -1,0 +1,477 @@
+[
+  {
+    "work": "cowboy-bebop-tv",
+    "chapter": "asteroid-blues",
+    "key": "tijuana-bounty",
+    "domain": "world",
+    "subject": "tijuana",
+    "predicate": "bounty",
+    "object": "",
+    "text": "比波普号驶向提华纳小行星殖民地，斯派克和杰特盯上了通缉犯阿西莫夫。",
+    "assertionType": "fact",
+    "evidence": [
+      "episode-1"
+    ],
+    "reveal": "episode-1",
+    "awareness": {}
+  },
+  {
+    "work": "cowboy-bebop-tv",
+    "chapter": "asteroid-blues",
+    "key": "hunters-and-fugitives",
+    "domain": "event",
+    "subject": "bounty",
+    "predicate": "action",
+    "object": "",
+    "text": "比波普号驶向提华纳，斯派克和杰特的目标是通缉犯阿西莫夫；他和恋人带着一批偷来的药逃亡。",
+    "assertionType": "fact",
+    "evidence": [
+      "episode-1"
+    ],
+    "reveal": "episode-1",
+    "awareness": {}
+  },
+  {
+    "work": "cowboy-bebop-tv",
+    "chapter": "asteroid-blues",
+    "key": "vial-bait",
+    "domain": "event",
+    "subject": "vial",
+    "predicate": "cause",
+    "object": "",
+    "text": "两人离开时，斯派克已经拿到一瓶药；后来他拿它作饵，安排了另一笔交易。",
+    "assertionType": "fact",
+    "evidence": [
+      "episode-3",
+      "episode-4"
+    ],
+    "reveal": "episode-4",
+    "awareness": {}
+  },
+  {
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "key": "spike-silence",
+    "domain": "character",
+    "subject": "spike",
+    "predicate": "background",
+    "object": "",
+    "text": "追查牵涉斯派克的红龙往事。他回避杰特的追问，转而去找旧相识安妮。",
+    "assertionType": "fact",
+    "evidence": [
+      "episode-2",
+      "episode-3"
+    ],
+    "reveal": "episode-3",
+    "awareness": {}
+  },
+  {
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "key": "partners-silence",
+    "domain": "relationship",
+    "subject": "spike",
+    "predicate": "conflict",
+    "object": "jet",
+    "text": "斯派克对往事的沉默惹恼搭档杰特；杰特也把自己的往事留在心里。",
+    "assertionType": "fact",
+    "evidence": [
+      "episode-2"
+    ],
+    "reveal": "episode-2",
+    "awareness": {}
+  },
+  {
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "key": "spike-summons",
+    "domain": "character",
+    "subject": "spike",
+    "predicate": "decision",
+    "object": "",
+    "text": "斯派克原已准备去找比夏斯算旧账；录像让他在赴约前又得知菲已被抓。",
+    "assertionType": "fact",
+    "evidence": [
+      "episode-4"
+    ],
+    "reveal": "episode-4",
+    "awareness": {
+      "spike": "episode-4"
+    }
+  },
+  {
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "key": "faye-uninformed",
+    "domain": "character",
+    "subject": "faye",
+    "predicate": "knowledge",
+    "object": "",
+    "text": "菲追查红龙首领的悬赏时，并不知道对方已经遇害。",
+    "assertionType": "fact",
+    "evidence": [
+      "episode-4"
+    ],
+    "reveal": "episode-4",
+    "awareness": {}
+  },
+  {
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "key": "ambush",
+    "domain": "narrative",
+    "subject": "bounty",
+    "predicate": "setup",
+    "object": "summons",
+    "text": "悬赏把斯派克引向比夏斯布置的陷阱，后来送来的录像又把菲的处境摆到他面前。",
+    "assertionType": "interpretation",
+    "evidence": [
+      "episode-1",
+      "episode-4"
+    ],
+    "reveal": "episode-4",
+    "awareness": {}
+  },
+  {
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "key": "fall-flashback",
+    "domain": "timeline",
+    "subject": "fall",
+    "predicate": "flashback",
+    "object": "",
+    "text": "教堂的坠落发生在现在；往事在他坠落时闪回。",
+    "assertionType": "fact",
+    "evidence": [
+      "episode-5"
+    ],
+    "reveal": "episode-5",
+    "awareness": {}
+  },
+  {
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "key": "silence-and-flashback",
+    "domain": "style",
+    "subject": "ballad-of-fallen-angels",
+    "predicate": "narrative",
+    "object": "",
+    "text": "这集先让两个搭档各自留下一段沉默，后来才把斯派克的过去插进坠落的一瞬。旧事进入眼前的危机，却很少由他自己解释。",
+    "assertionType": "interpretation",
+    "evidence": [
+      "episode-2",
+      "episode-5"
+    ],
+    "reveal": "episode-5",
+    "awareness": {}
+  },
+  {
+    "work": "naruto-tv-2002",
+    "chapter": "survival-test",
+    "key": "naruto-goal",
+    "domain": "character",
+    "subject": "naruto",
+    "predicate": "goals",
+    "object": "",
+    "text": "鸣人把成为火影说成自己的目标。演习开始后，他选择主动正面迎战。",
+    "assertionType": "fact",
+    "evidence": [
+      "episode-2",
+      "episode-4"
+    ],
+    "reveal": "episode-4",
+    "awareness": {}
+  },
+  {
+    "work": "naruto-tv-2002",
+    "chapter": "survival-test",
+    "key": "bell-conditions",
+    "domain": "world",
+    "subject": "bells",
+    "predicate": "rule",
+    "object": "",
+    "text": "卡卡西宣布三人争两枚铃铛，成功者留下，第三人要回忍者学校。",
+    "assertionType": "fact",
+    "evidence": [
+      "episode-3"
+    ],
+    "reveal": "episode-3",
+    "awareness": {}
+  },
+  {
+    "work": "naruto-tv-2002",
+    "chapter": "survival-test",
+    "key": "announced-test",
+    "domain": "character",
+    "subject": "naruto",
+    "predicate": "knowledge",
+    "object": "",
+    "text": "此时鸣人听到的是抢铃铛的规则，还没有听到自己或队友的考核结果。",
+    "assertionType": "fact",
+    "evidence": [
+      "episode-3"
+    ],
+    "reveal": "episode-3",
+    "awareness": {
+      "naruto": "episode-3"
+    }
+  },
+  {
+    "work": "naruto-tv-2002",
+    "chapter": "kakashis-decision",
+    "key": "share-lunch",
+    "domain": "character",
+    "subject": "sasuke",
+    "predicate": "decision",
+    "object": "",
+    "text": "佐助和小樱把自己的便当分给鸣人；他们说明鸣人是队友，也需要体力继续考核。",
+    "assertionType": "fact",
+    "evidence": [
+      "episode-3"
+    ],
+    "reveal": "episode-3",
+    "awareness": {}
+  },
+  {
+    "work": "naruto-tv-2002",
+    "chapter": "kakashis-decision",
+    "key": "feed-teammate",
+    "domain": "relationship",
+    "subject": "sasuke",
+    "predicate": "cooperation",
+    "object": "naruto",
+    "text": "考核之初三人各自行动；到了午饭时，佐助和小樱愿意违抗禁令照顾队友鸣人。",
+    "assertionType": "fact",
+    "evidence": [
+      "episode-1",
+      "episode-3"
+    ],
+    "reveal": "episode-3",
+    "awareness": {}
+  },
+  {
+    "work": "naruto-tv-2002",
+    "chapter": "kakashis-decision",
+    "key": "decision-to-pass",
+    "domain": "event",
+    "subject": "test",
+    "predicate": "cause",
+    "object": "",
+    "text": "卡卡西先指出缺乏合作导致考核失败，看到三人的团队行动后，决定让他们通过。",
+    "assertionType": "fact",
+    "evidence": [
+      "episode-2",
+      "episode-4"
+    ],
+    "reveal": "episode-4",
+    "awareness": {}
+  },
+  {
+    "work": "naruto-tv-2002",
+    "chapter": "kakashis-decision",
+    "key": "no-food-order",
+    "domain": "narrative",
+    "subject": "no-food-order",
+    "predicate": "payoff",
+    "object": "team-passes",
+    "text": "禁止喂食的命令给了分便当这个动作分量；卡卡西宣布通过，才说明他如何看待规则和同伴。",
+    "assertionType": "interpretation",
+    "evidence": [
+      "episode-2",
+      "episode-3",
+      "episode-4"
+    ],
+    "reveal": "episode-4",
+    "awareness": {}
+  },
+  {
+    "work": "naruto-tv-2002",
+    "chapter": "kakashis-decision",
+    "key": "lunch-turn",
+    "domain": "style",
+    "subject": "kakashis-decision",
+    "predicate": "pacing",
+    "object": "",
+    "text": "先给出不得喂食的命令，再让队友把便当递过去，最后才揭晓考核结果。读者会先担心惩罚，随后看到动作的另一层意义。",
+    "assertionType": "interpretation",
+    "evidence": [
+      "episode-2",
+      "episode-3",
+      "episode-4"
+    ],
+    "reveal": "episode-4",
+    "awareness": {}
+  },
+  {
+    "work": "naruto-tv-2002",
+    "chapter": "kakashis-decision",
+    "key": "lunch-scene",
+    "domain": "event",
+    "subject": "lunch",
+    "predicate": "action",
+    "object": "",
+    "text": "鸣人被绑在木桩上。卡卡西禁止两名队友给他食物，两人仍决定把便当分给他。",
+    "assertionType": "fact",
+    "evidence": [
+      "episode-2",
+      "episode-3"
+    ],
+    "reveal": "episode-3",
+    "awareness": {}
+  },
+  {
+    "work": "tidepost",
+    "chapter": "night-courier",
+    "key": "keep-letter",
+    "domain": "character",
+    "subject": "mio",
+    "predicate": "decision",
+    "object": "",
+    "text": "信背面的蓝色鱼鳞让阿澪想起父亲教她折纸船时画在船舷上的那种蓝；她没有退信，而是把信揣进口袋。",
+    "assertionType": "fact",
+    "evidence": [
+      "inscription",
+      "departure"
+    ],
+    "reveal": "departure",
+    "awareness": {}
+  },
+  {
+    "work": "tidepost",
+    "chapter": "night-courier",
+    "key": "mio-recognition",
+    "domain": "character",
+    "subject": "mio",
+    "predicate": "knowledge",
+    "object": "",
+    "text": "阿澪觉得字迹熟悉。信背面的蓝色鱼鳞，让她想起父亲教她折纸船时爱画在船舷上的那种蓝。",
+    "assertionType": "fact",
+    "evidence": [
+      "inscription"
+    ],
+    "reveal": "inscription",
+    "awareness": {
+      "mio": "inscription"
+    }
+  },
+  {
+    "work": "tidepost",
+    "chapter": "night-courier",
+    "key": "letter-discovered",
+    "domain": "event",
+    "subject": "letter",
+    "predicate": "action",
+    "object": "",
+    "text": "红邮筒里有一封没贴邮票的信；背面的鱼鳞让阿澪想起父亲教她折纸船时画在船舷上的蓝色。",
+    "assertionType": "fact",
+    "evidence": [
+      "mailbox",
+      "inscription"
+    ],
+    "reveal": "inscription",
+    "awareness": {}
+  },
+  {
+    "work": "tidepost",
+    "chapter": "last-ferry",
+    "key": "dock-cooperation",
+    "domain": "relationship",
+    "subject": "mio",
+    "predicate": "cooperation",
+    "object": "captain",
+    "text": "阿澪替迟来的乘客系鞋带，船长在名册上补记。两个人各自做了一件让这次出航得以继续的小事。",
+    "assertionType": "interpretation",
+    "evidence": [
+      "missing-ticket",
+      "departure"
+    ],
+    "reveal": "departure",
+    "awareness": {}
+  },
+  {
+    "work": "tidepost",
+    "chapter": "last-ferry",
+    "key": "ferry-list",
+    "domain": "world",
+    "subject": "ferry",
+    "predicate": "practice",
+    "object": "",
+    "text": "点名时船票少了一张；乘客回来后船长补记，随后航灯离开码头。",
+    "assertionType": "fact",
+    "evidence": [
+      "missing-ticket",
+      "departure"
+    ],
+    "reveal": "departure",
+    "awareness": {}
+  },
+  {
+    "work": "tidepost",
+    "chapter": "last-ferry",
+    "key": "late-for-shoes",
+    "domain": "event",
+    "subject": "passenger",
+    "predicate": "cause",
+    "object": "",
+    "text": "影子自己说，回去取鞋让它耽搁了一个夏天。",
+    "assertionType": "fact",
+    "evidence": [
+      "missing-ticket"
+    ],
+    "reveal": "missing-ticket",
+    "awareness": {}
+  },
+  {
+    "work": "tidepost",
+    "chapter": "last-ferry",
+    "key": "watch-reprise",
+    "domain": "narrative",
+    "subject": "watch-pauses",
+    "predicate": "payoff",
+    "object": "watch-moves",
+    "text": "开头怀表的分针颤动了一下；结尾向前走了一格。同一个动作细节接住了故事的首尾。",
+    "assertionType": "interpretation",
+    "evidence": [
+      "waiting",
+      "departure"
+    ],
+    "reveal": "departure",
+    "awareness": {}
+  },
+  {
+    "work": "tidepost",
+    "chapter": "last-ferry",
+    "key": "quiet-uncanny",
+    "domain": "style",
+    "subject": "last-ferry",
+    "predicate": "atmosphere",
+    "object": "",
+    "text": "故事借怀表、湿鞋和名册这些普通东西，托出倒影里站起来的乘客；最后只用一格表针收住这一夜。",
+    "assertionType": "interpretation",
+    "evidence": [
+      "waiting",
+      "missing-ticket",
+      "departure"
+    ],
+    "reveal": "departure",
+    "awareness": {}
+  },
+  {
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "key": "faye-pursues-bounty",
+    "domain": "character",
+    "subject": "faye",
+    "predicate": "knowledge",
+    "object": "",
+    "text": "菲知道红龙首领有悬赏，她为这笔悬赏展开追捕。",
+    "assertionType": "fact",
+    "evidence": [
+      "episode-4"
+    ],
+    "reveal": "episode-4",
+    "awareness": {
+      "faye": "episode-4"
+    }
+  }
+]

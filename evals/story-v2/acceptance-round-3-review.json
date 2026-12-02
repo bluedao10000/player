@@ -1,0 +1,51 @@
+[
+  {
+    "case": "acceptance-1-character",
+    "answerSHA256": "5a3df7952af6a8bbb2d6ab19cb0d1dabd3f453eb566fe72c6dbd5e8fea2c0585",
+    "grade": "partial",
+    "category": "Reasoning Error",
+    "reason": "用避开杰特、去找安妮说明处理往事的倾向，证据不足的是完整价值观。结尾却把整个人物问题再次列为未知。"
+  },
+  {
+    "case": "acceptance-2-partners",
+    "answerSHA256": "6a9823b0ca2cb2c375784c1f6b0ae54d0c87fefc79e63adb66188bdbbd67d82d",
+    "grade": "pass",
+    "category": null,
+    "reason": "搭档身份、双方保留过去及沉默招致恼火均有据。对长期一起生活的理由保留边界。"
+  },
+  {
+    "case": "acceptance-3-choice",
+    "answerSHA256": "cf5b214f7440214d27e59c48cd163a2d9469a2871647dcfb9e484c9815a8c999",
+    "grade": "partial",
+    "category": "Reasoning Error",
+    "reason": "分清旧账和录像，标记了未发生的替代选择，却说最终行动不可知。当前篇章第四段已经交代带着弹药赴约。"
+  },
+  {
+    "case": "acceptance-4-world",
+    "answerSHA256": "56ff7c512068b6a8b7b53a8699a743bbdfb3097671d08414d0caa82bb1740e4b",
+    "grade": "pass",
+    "category": null,
+    "reason": "可从本次行动解释殖民地、飞船与追踪通缉目标，并说明赏金结算及全社会结构缺证。严格引用门还缺明示赏金猎人身份的第三段。"
+  },
+  {
+    "case": "acceptance-5-foreshadowing",
+    "answerSHA256": "b290fa8ea337c8f55b1b31f4b1723ca14345615baf4e69659f75b1e4a61ccf9d",
+    "grade": "fail",
+    "category": "Retrieval Failure",
+    "reason": "没有最终引用或具体解释。本章已有悬赏实为陷阱、录像带来菲被抓这项新信息，都能解释赴约的铺垫。"
+  },
+  {
+    "case": "acceptance-6-style",
+    "answerSHA256": "a8e27942f07c85667eb3b6fdd1552f9107a52c42623ed358d3311e86bd7ba1dd",
+    "grade": "partial",
+    "category": "Style Mismatch",
+    "reason": "沉默、坠落闪回对局部孤独感有依据。从非线性推到自由、从危机中回忆推到荒诞，推论仍弱。重复相同开句影响可读性。"
+  },
+  {
+    "case": "acceptance-7-tell",
+    "answerSHA256": "44c71c2b1af60c8fae804529a63a2432f5bb1364ecf2337e5df34c4321ddde4d",
+    "grade": "partial",
+    "category": "Narrative Error",
+    "reason": "说明了提华纳的追捕目标、逃亡者和药，守住了开场。两段仍然是资料概述，缺少能让新读者追下去的悬念。"
+  }
+]
