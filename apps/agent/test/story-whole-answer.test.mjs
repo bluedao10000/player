@@ -173,3 +173,12 @@ test('rejects juxtaposing a distinctive later action before an earlier one for a
   assert.deepEqual(run.calls.map(c=>c.stage),['compose','revise','recheck'])
   assert.match(run.calls[1].payload.issues[0],/叙事顺序/)
 })
+
+test('removing an unsupported aside requires a fresh review of the remaining whole answer and all subquestions', async () => {
+  const withAside = {segments:[...revised.segments, {type:'fact',text:'故事发生在第八集。',sources:[0]}]}
+  const run = await exercise('shorter-check',{compose:withAside,revise:withAside,recompose:withAside})
+  assert.deepEqual(run.calls.map(c=>c.stage),['compose','revise','sources','recompose','shorter-check'])
+  assert.equal(run.result.answer,revised.segments.map(p=>p.text).join('\n\n'))
+  assert.equal(run.result.answer,run.calls.at(-1).payload.answer)
+  assert.equal(run.calls.at(-1).payload.question,question)
+})
