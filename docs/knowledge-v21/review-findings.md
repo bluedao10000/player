@@ -40,7 +40,7 @@ go -C apps/api test ./internal/handler/reader -run 'Test(Rendition|MixedStoryRen
 
 - 触发与根因。Pi 允许最多六个原始段落，每项最多六个引用；核验后合并已批准片段和恢复片段又可能增大正文。此前最终回复将所有引用合并发送。Gin 的接收上限是 16 张和 6000 个 Unicode 码点，超过时整轮失败。[段落结构验证](../../apps/agent/src/story-intelligence.ts#L169) · [Gin 结果上限](../../apps/api/internal/handler/reader/exploration_agent.go#L268)
 - 复现与影响。相邻测试构造六项、每项六张且互不重复的已审核结构，原始机器可接受 36 张，Gin 入口拒绝。在 v2.1 的多领域、篇章取证和双视角路径中更易逼近此限。最终回执未显示真实题因此失败；复现是确定性的合成输入。
-- 修复与状态。选卡预算优先保留主证据，并让小问、角色视角和章节段落共享剩余名额。最后按完整已审核段落校验引用、正文码点及缺口后缀，对旧 checkpoint 不改变提示输入。独立模块四项测试通过。等待主分支接线及合并后回归。[预算源代码](../../apps/agent/src/story-evidence.ts#L4) · [相邻回归](../../apps/agent/test/story-evidence.test.mjs)
+- 修复与状态。选卡预算优先保留主证据，并让小问、角色视角和章节段落共享剩余名额。最后按完整已审核段落校验引用、正文码点及缺口后缀，对旧 checkpoint 不改变提示输入。独立模块四项测试通过。主分支已将预算接到提纲之前，并在回执组装时应用相同上限。单独复核已完成的旧回合与新模式回合。[预算源代码](../../apps/agent/src/story-evidence.ts#L4) · [相邻回归](../../apps/agent/test/story-evidence.test.mjs)
 
 ```sh
 node --test apps/agent/test/story-evidence.test.mjs
@@ -49,3 +49,9 @@ node --test apps/agent/test/story-evidence.test.mjs
 ## 产品发布判定
 
 Final1 七道原始验收题的回执门 5/7，语义联合 0/7，A4 和 A7 已取证但无引用；A1、A2、A3、A5、A6 都至少漏掉一项原问或混入证据不能支撑的扩展。火影十一道黄金题独立语义六题通过，一题部分通过，四题未通过。尤其需要看有充分回调却回答失败的角色认知、因果、便当呼应，以及两部作品的故事讲述。工程通过项和引用有效性不足以关闭原始产品问题。[独立评分规则](evaluation-method.md) · [回执复现与范围](audit-report.md)
+
+## Final2 复核追加
+
+- 七道用户验收题回执门 4/7，联合通过 0/7。A3 补齐实际带弹药赴约及反事实例子，又把“其他可能”整体列为未知。A4 补齐星际殖民地与赏金行动，用单次追捕推断“能自行认定”的权限。A6 可用沉默与闪回说明本集的孤独感，其余维度仍缺明确边界。[Final2 验收回执](../../evals/story-v21/final2/acceptance.zip)
+- 火影独立语义 8/11 通过，三题部分通过。Naruto-awareness 有角色视角的回答，没答完整宣布的规则。Naruto-payoff 已讲清局部呼应，漏答远期伏笔。Naruto-tell 已保留禁令与分便当，加入固定原段未写的开场铃声，仍不能关闭讲述问题。[Final2 黄金回执](../../evals/story-v21/final2/golden.zip)
+- P1 有效内容因超出单条目帽而整项丢失。Final2 A5 的提纲为同一有效小问提交七项合法候选，该上限为四的校验丢弃整项。A5 和 A7 的来源重选各提交六个真实句子索引，同样触发整项丢弃，两个回合拿到材料却没有公开答案。部分附加遗漏又把出处原词放进要求“题目中原词”的字段，连带影响已通过逐句证据的输出。修复方向是明确限制并保留合格的前缀，忽略无法绑定原问的附加建议，仍严格验证必要动作和逐字出处。用真实返回的七项提纲、六个索引和错放原词的组合做负例。尚待下一轮真实回执复核。[提纲校验](../../apps/agent/src/story-fidelity.ts#L55) · [来源重选校验](../../apps/agent/src/story-intelligence.ts#L228)
