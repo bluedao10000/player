@@ -21,7 +21,7 @@ const input = () => ({
   history: [], toolToken: 'scoped-tool-token',
 })
 
-async function setup(t, { supported = true, answer = card.text, cardIds = [card.id], holdAnswer = false, cards = [card], skipLocal = false, localFields = {}, webCards = [], searchStatus = 'completed', webReport, cardReport, beforeWeb, auditReport, extractReport, pendingWeb = false, domainReceipts = {}, domainArguments = {}, segments,storyReview,skipDomain = false } = {}) {
+async function setup(t, { supported = true, answer = card.text, cardIds = [card.id], holdAnswer = false, cards = [card], skipLocal = false, localFields = {}, webCards = [], searchStatus = 'completed', webReport, cardReport, beforeWeb, auditReport, extractReport, pendingWeb = false, domainReceipts = {}, domainArguments = {}, segments, storyMissing, storyReview, skipDomain = false } = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'folio-exploration-test-'))
   let harness
   let url
@@ -68,14 +68,14 @@ async function setup(t, { supported = true, answer = card.text, cardIds = [card.
         return stream
       }
       if (system.includes('你是 Folio 的故事讲述者')) {
-        stream.end({ ...msg, stopReason: 'stop', content: [{ type:'text', text:JSON.stringify({ segments: segments ?? [] }) }] })
+        stream.end({ ...msg, stopReason: 'stop', content: [{ type:'text', text:JSON.stringify({ segments: segments ?? [], missing: storyMissing }) }] })
         return stream
       }
       if (system.includes('独立的作品证据审稿人')) {
         const info=JSON.parse(typeof lastUser.content === 'string' ? lastUser.content : lastUser.content.map(p => p.text).join(''))
-        const approved=info.segments.map((part,index)=>({index,proofs:part.cardIds.map(id=>({cardId:id,
+        const approved=(info.segments ?? []).map((part,index)=>({index,proofs:part.cardIds.map(id=>({cardId:id,
           quote:info.assertions.find(c=>c.id===id).text}))}))
-        const result=storyReview?.(info) ?? {approved}
+        const result=storyReview?.(info) ?? (info.task === 'recover-story' ? {facets:[]} : {approved})
         stream.end({...msg,stopReason:'stop',content:[{type:'text',text:JSON.stringify(result)}]})
         return stream
       }
@@ -648,4 +648,150 @@ test('a declined story draft can show one reviewed opening beat from this chapte
   assert.equal(reviewedChapterExcerpt(intent,'阿澪是不是看见了结局？','work','chapter',[opener],[],false),undefined)
   const source='那个夏天的夜晚，孩子们在城门前等待邮车，直到最后一盏灯暗了下来，谁也没有说话。'
   assert.equal(copiesSourcePassage(source,[{...card,text:source}]),true)
+})
+
+test('story recovery replaces an inexact approved quote with the reviewed source passage and replays it', async t => {
+  const viewed = {...interpretation, domain:'character', knowledgeScope:'character', assertionType:'fact',
+    predicate:'knows', id:'work/92/assertion/7/as/arei', text:'阿澪只读到了寄件人的留言。'}
+  const tasks = []
+  const {post, callbacks, modelCalls, reopen} = await setup(t, {
+    domainReceipts:{get_character_state:[viewed]},
+    domainArguments:{get_character_state:{query:'阿澪',perspective:'arei'}},
+    segments:[{type:'fact',text:'阿澪看过寄件人留下的话。',cardIds:[viewed.id]}],
+    storyMissing:['草稿错误猜测收信日期也未知'],
+    storyReview:report => {
+      tasks.push(report)
+      if (report.task === 'recover-story') return {facets:[{part:'阿澪此时知道什么',extracts:[{cardId:viewed.id,passage:0}]}]}
+      return {approved:[{index:0,proofs:[{cardId:viewed.id,quote:'阿澪看过寄件人留下的话。'}]}]}
+    },
+  })
+  const query = {...input(),question:'阿澪此时知道什么？',scene:'letter'}
+  const response = await post(query)
+  assert.equal(response.status,200)
+  const result = await response.json()
+  assert.deepEqual(tasks.map(task => task.task),['check-story','recover-story'])
+  const recovery = tasks[1]
+  assert.equal(recovery.question,query.question)
+  assert.equal(recovery.chapter,query.chapter)
+  assert.equal(recovery.scene,query.scene)
+  assert.equal(recovery.segments,undefined)
+  assert.equal(recovery.missing,undefined)
+  assert.deepEqual(recovery.primaryCardIds,[viewed.id])
+  const assertion = recovery.assertions.find(c => c.id === viewed.id)
+  assert.deepEqual(assertion.passages,[viewed.text])
+  assert.equal(assertion.knowledgeScope,'character')
+  assert.equal(assertion.perspective,'arei')
+  const selectorCalls = modelCalls.filter(call => call.messages.some(message =>
+    message.role === 'user' && JSON.stringify(message.content).includes('recover-story')))
+  assert.equal(selectorCalls.length,1)
+  assert.equal(selectorCalls[0].messages.filter(message => message.role === 'user').length,1)
+  assert.doesNotMatch(JSON.stringify(selectorCalls[0].messages),/阿澪看过寄件人留下的话|草稿错误猜测收信日期也未知/)
+  assert.deepEqual(result.cardIds,[viewed.id])
+  assert.match(result.answer,/阿澪只读到了寄件人的留言/)
+  assert.doesNotMatch(result.answer,/留下的话|不能确定/)
+  const callCount = modelCalls.length
+  await reopen()
+  assert.deepEqual(await (await post(query)).json(),result)
+  assert.equal(modelCalls.length,callCount)
+  assert.equal(callbacks.length,1)
+})
+
+test('story recovery keeps a reviewed sequence without promoting it into a cause', async t => {
+  const practice = {...interpretation, domain:'world', assertionType:'fact', predicate:'practice',
+    text:'乘客回来后船长补记，随后航灯移开。'}
+  const tasks = []
+  const {post} = await setup(t, {
+    domainReceipts:{get_world_knowledge:[practice]},
+    segments:[{type:'fact',text:'船迟迟不开，是因为船长没有补记。',cardIds:[practice.id]}],
+    storyReview:report => {
+      tasks.push(report.task)
+      if (report.task === 'recover-story') return {facets:[{part:'这项制度如何运作',extracts:[{cardId:practice.id,passage:0}]}]}
+      return {approved:[{index:0,proofs:[{cardId:practice.id,quote:practice.text}]}]}
+    },
+  })
+  const result = await (await post({...input(),question:'这项制度如何运作？'})).json()
+  assert.deepEqual(tasks,['check-story','recover-story'])
+  assert.deepEqual(result.cardIds,[practice.id])
+  assert.match(result.answer,/乘客回来后船长补记，随后航灯移开/)
+  assert.doesNotMatch(result.answer,/是因为|迟迟不开/)
+})
+
+test('story recovery with no valid excerpt keeps character knowledge scoped to the reader turn', async t => {
+  const viewed = {...interpretation, domain:'character', knowledgeScope:'character', assertionType:'fact',
+    predicate:'knows', id:'work/92/assertion/7/as/arei', text:'阿澪只读到了寄件人的留言。'}
+  for (const extracts of [[], [
+    {cardId:'work/92/assertion/7/as/captain',passage:0},
+    {cardId:viewed.id,passage:100},
+    {cardId:viewed.id,passage:-1},
+  ]]) {
+    const tasks = []
+    const {post,callbacks} = await setup(t, {
+      domainReceipts:{get_character_state:[viewed]},
+      domainArguments:{get_character_state:{query:'阿澪',perspective:'arei'}}, segments:[],
+      storyReview:report => {
+        tasks.push(report.task)
+        return report.task === 'recover-story' ? {facets:[{part:'凶手的身份',extracts}]} : {approved:[]}
+      },
+    })
+    const result = await (await post({...input(),question:'阿澪此时知道凶手的身份吗？'})).json()
+    assert.deepEqual(result.cardIds,[])
+    assert.equal(result.gapCode,'character_knowledge')
+    assert.doesNotMatch(result.answer,/留言/)
+    assert.equal(tasks.filter(task => task === 'recover-story').length,1)
+    assert.deepEqual(callbacks.map(call => call.body.tool),['get_character_state'])
+  }
+})
+
+test('story recovery names the remaining question separately and ignores unrelated facets', async t => {
+  const trip = {...interpretation, domain:'world', assertionType:'fact', predicate:'bounty', text:'两名搭档乘飞船去提华纳追捕通缉犯。'}
+  const unrelated = {...trip, id:'work/92/assertion/8', text:'另一艘船已经抵达火星。'}
+  const {post} = await setup(t, {
+    domainReceipts:{get_world_knowledge:[trip,unrelated]},
+    segments:[],
+    storyReview:() => ({facets:[
+      {part:'提华纳这次追捕',extracts:[{cardId:trip.id,passage:0}]},
+      {part:'完整的社会制度',extracts:[]},
+      {part:'火星上的船',extracts:[{cardId:unrelated.id,passage:0}]},
+    ]}),
+  })
+  const result = await (await post({...input(),question:'提华纳这次追捕是怎样的？能看出完整的社会制度吗？'})).json()
+  assert.deepEqual(result.cardIds,[trip.id])
+  assert.match(result.answer,/两名搭档乘飞船去提华纳追捕通缉犯/)
+  assert.match(result.answer,/完整的社会制度.*不能确定/)
+  assert.doesNotMatch(result.answer,/火星|至于「提华纳这次追捕/)
+})
+
+test('legacy story passages survive a malformed audit or an unsupported first draft', async t => {
+  const lunch = '两名队友把自己的便当分给他。'
+  const scene = { ...card, text: '老师宣布他们没有合作。' + lunch }
+  const body = { ...input(), question:'这三人的队友关系如何变了？他们是亲人吗？' }
+  for (const supported of [true, false]) {
+    const {post, reopen, modelCalls, callbacks} = await setup(t, {
+      domainReceipts:{get_relationship:[]}, supported, cards:[scene],
+      auditReport:() => ({ sufficient:true,extracts:[{cardId:card.id,quote:lunch},{cardId:card.id,quote:'不存在的一句'}] }),
+      extractReport:({options}) => options ? { sufficient:false,
+        selected:[{index:options.find(o=>o.text === lunch).index,part:'队友关系'}], missing:['他们是亲人吗'] } : {sufficient:false},
+    })
+    const result = await (await post(body)).json()
+    assert.deepEqual(result.cardIds,[scene.id])
+    assert.match(result.answer,/两名队友把自己的便当分给他/)
+    assert.match(result.answer,/他们是亲人吗.*还没法确定/)
+    assert.doesNotMatch(result.answer,/不存在的一句/)
+    assert.deepEqual(callbacks.map(call=>call.body.tool),['get_relationship',tool])
+    const calls = modelCalls.length
+    await reopen()
+    assert.deepEqual(await (await post(body)).json(),result)
+    assert.equal(modelCalls.length,calls)
+  }
+})
+
+test('legacy story passage review cannot invent an excerpt or silently drop a required facet', async t => {
+  for (const selected of [[],[{index:30,part:'身份'}],[{index:0,part:'身份'}]]) {
+    const {post,callbacks} = await setup(t,{domainReceipts:{get_character_profile:[]}, supported:false,
+      extractReport:() => ({sufficient:true,selected})})
+    const result = await (await post({...input(),question:'分别说明鸣人的身份是什么？他的经历如何？'})).json()
+    assert.deepEqual(result.cardIds,[])
+    assert.equal(result.answer.includes(card.text),false)
+    assert.deepEqual(callbacks.map(call=>call.body.tool),['get_character_profile',tool])
+  }
 })

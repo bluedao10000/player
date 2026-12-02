@@ -1,5 +1,7 @@
 # 三部作品的实际问答与发布判断
 
+2026 年 12 月 3 日的 DeepSeek 同题复跑中，修复前有 4/34 道基准题和 2/7 道原题同时通过证据与语义检查。修复后最近一轮分别为 15/34、1/7。[第四轮基线](benchmark-deepseek.md) · [已取证空答的排查、修复与第五至六轮结果](benchmark-evidence-recovery.md)
+
 2026 年 12 月 2 日，以该分支的 Gin、PostgreSQL、Pi Durable 和真实内容模型完成第三轮验证。**34 道黄金题有 16 道同时通过回执和语义检查，另行执行的 7 道《星际牛仔》原题只有 1 道同时通过。当前结果未达到发布门槛。** 七道原题与黄金题考察的情节重叠，两组单独计分。[评测口径](benchmark-method.md) · [黄金题](../../evals/story-v2/golden.json) · [七道原题](../../evals/story-v2/acceptance.json)
 
 ## 数据和执行边界

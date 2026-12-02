@@ -21,8 +21,8 @@ import {
 import { openNodeSqliteStorage } from '@earendil-works/pi-durable/storage/sqlite/node'
 import { int, obj, opt, str } from '@earendil-works/pi-schema'
 import type { ExplorationArtifact, ExplorationCard } from '@anime/shared/exploration'
-import { allowsPublicResearch, checkedStoryParts, copiesSourcePassage, domainTools, isAssertion, rendererInput, rendererInstructions, renderSegments, reviewedChapterExcerpt,
-  storyCriticInstructions, storyGap, storyIntent, storySegments, type Assertion, type DomainTool, type StoryIntent } from './story-intelligence.ts'
+import { allowsPublicResearch, checkedStoryParts, copiesSourcePassage, domainTools, isAssertion, rendererInput, rendererInstructions, renderSegments, reviewedChapterExcerpt, reviewedStoryFacets, sourcePassages,
+  storyCriticInstructions, storyGap, storyIntent, storySegments, storySourceInstructions, type Assertion, type DomainTool, type StoryIntent } from './story-intelligence.ts'
 import { PinnedModelUnavailable, submitContentStep } from './durable-content.ts'
 import { readRequestText } from './request-body.ts'
 
@@ -73,7 +73,7 @@ type Exploration = {
   toolToken: string
 }
 type Card = ExplorationCard
-type Turn = { conversation: number | null; digest: string; cancelled: boolean; localTask?: number; webTask?: number; localAudit?: number; webAudit?: number; narrator?: number; storyTask?: number; fallback?: number; story?: StoryIntent }
+type Turn = { conversation: number | null; digest: string; cancelled: boolean; localTask?: number; webTask?: number; localAudit?: number; webAudit?: number; narrator?: number; sourceReview?: number; storyTask?: number; fallback?: number; story?: StoryIntent }
 const turns = defineDocFamily<Turn, null>({
   kind: 'folio.exploration.turn',
   version: 1,
@@ -278,7 +278,7 @@ async function interrupt(harness: Harness, turnId: string) {
     for (const id of [turn.conversation, turn.fallback]) {
       if (typeof id === 'number') (await tx.doc(credentials, id as ConversationId)).token = ''
     }
-    return [turn.conversation, turn.localAudit, turn.webAudit, turn.narrator, turn.fallback].filter((id): id is ConversationId => typeof id === 'number')
+    return [turn.conversation, turn.localAudit, turn.webAudit, turn.narrator, turn.sourceReview, turn.fallback].filter((id): id is ConversationId => typeof id === 'number')
   }, ctx)
   await Promise.all(ids.map(async id => (await harness.conversation(id, ctx))?.abort(ctx)))
 }
@@ -502,14 +502,14 @@ function coversEachRequest(parsed: unknown, question: string, cited: Card[]) {
 }
 
 async function auditAnswer(harness: Harness, input: Exploration, stage: 'localAudit' | 'webAudit',
-  assessment: Assessment, cards: Map<string, Card>, signal: AbortSignal): Promise<{ verified: boolean; searchTerms?: unknown; partial?: Assessment }> {
-  const cited = assessment.ids.map(id => cards.get(id)!)
+  assessment: Assessment | undefined, cards: Map<string, Card>, signal: AbortSignal,
+  kind = assessment?.artifact?.kind): Promise<{ verified: boolean; searchTerms?: unknown; partial?: Assessment; replacement?: Assessment }> {
+  const cited = assessment ? assessment.ids.map(id => cards.get(id)!) :
+    [...cards.values()].filter(c => c.kind === 'evidence' || c.kind === 'scene')
+  if (!cited.length) return { verified: false }
   const editionOnly = cited.every(c => c.id.endsWith('/edition'))
   if (editionOnly && (!/版本|版次|哪一?版|哪年|何年|多少集|几集|集数|edition|version|format/i.test(input.question) ||
     /谁|哪位|哪家|是谁|为什么|为何|原因|动机|关系|如何|哪支|who|why/i.test(input.question))) return { verified: false }
-  const statements = [{ text: assessment.answer, cardIds: assessment.ids }, ...(assessment.artifact?.items ?? []).map(item => ({
-    text: item.label + ' · ' + item.text, cardIds: item.cardIds,
-  }))]
   const id = await harness.commit(async tx => {
     const turn = await tx.doc(turns, input.turnId, null)
     if (turn.cancelled) throw new CancelledTurn()
@@ -528,24 +528,47 @@ async function auditAnswer(harness: Harness, input: Exploration, stage: 'localAu
     new Set(facets).size >= 2 && /和|与|及|同时|、|以及/.test(input.question)
   const evidence = { requiredCoverage, question: input.question, work: input.workTitle ?? input.work, edition: input.edition,
     today: new Date().toISOString().slice(0,10), cards: cited }
-  const { parsed } = await submitPhase(harness, reviewer, input, input.turnId + '/' + stage,
-    JSON.stringify({ task: 'verify', ...evidence, statements }), signal, 'review')
   const covered = (report: unknown) => !requiredCoverage || coversEachRequest(report, input.question, cited)
-  if (covered(parsed) && verifiesClaims(parsed, statements, cited)) return { verified: true }
-  // Give the verifier one opportunity to retain only facts directly present in the evidence.
-  // This also handles valid receipts whose generated proof joined several non-contiguous fields.
-  const correction = object(parsed) && (parsed.sufficient === false || parsed.sufficient === true && covered(parsed)) ? parsed :
-    (await submitPhase(harness, reviewer, input, input.turnId + '/' + stage + '/extract',
-      JSON.stringify({ task: 'extract', ...evidence }), signal, 'review')).parsed
-  const result = fromExtracts(correction, cited, input, assessment.artifact?.kind, stage)
+  let parsed: unknown, correction: unknown
+  if (assessment) {
+    const statements = [{ text: assessment.answer, cardIds: assessment.ids }, ...(assessment.artifact?.items ?? []).map(item => ({
+      text: item.label + ' · ' + item.text, cardIds: item.cardIds,
+    }))]
+    parsed = (await submitPhase(harness, reviewer, input, input.turnId + '/' + stage,
+      JSON.stringify({ task: 'verify', ...evidence, statements }), signal, 'review')).parsed
+    if (covered(parsed) && verifiesClaims(parsed, statements, cited)) return { verified: true }
+    correction = object(parsed) && (parsed.sufficient === false || parsed.sufficient === true && covered(parsed)) ? parsed :
+      (await submitPhase(harness, reviewer, input, input.turnId + '/' + stage + '/extract',
+        JSON.stringify({ task: 'extract', ...evidence }), signal, 'review')).parsed
+  } else {
+    // A legacy story may have visible passages but no verified draft. Number the actual
+    // sentences so the independent reviewer need not reproduce punctuation or long IDs.
+    const options = cited.flatMap(card => sourcePassages(card).map(quote => ({cardId: card.id, quote}))).slice(0, 96)
+    if (!options.length) return { verified: false }
+    const selection = (await submitPhase(harness, reviewer, input, input.turnId + '/localAudit/passage-extract',
+      JSON.stringify({ task: 'extract', question: input.question, requiredCoverage,
+        direction: '从这些已核对的段落句子中，只选择能直接回答原问或直接纠正前提的句子。不得用相邻事件推测关系、动机或额外制度。无直接依据则 selected 留空。有部分依据时标 sufficient:false，并在 missing 中列出没有证据的原问短语。选择最多六句。每项 part 用被该句回答的原问连续短语。仅输出 {"sufficient":true或false,"selected":[{"index":0,"part":"…"}],"missing":[]}。',
+        options: options.map((option,index) => ({ index, title: cards.get(option.cardId)!.title, text: option.quote })),
+      }), signal, 'review')).parsed
+    if (!object(selection) || !Array.isArray(selection.selected) || !selection.selected.length || selection.selected.length > 6)
+      return { verified: false }
+    const coverage = []
+    for (const item of selection.selected) {
+      if (!object(item) || typeof item.index !== 'number' || !Number.isInteger(item.index) || !options[item.index] ||
+        !readerText(item.part,100) || !input.question.includes(item.part)) return { verified: false }
+      coverage.push({ ...options[item.index], part: item.part })
+    }
+    correction = { sufficient: selection.sufficient, missing: selection.missing, coverage, extracts: coverage }
+  }
+  const result = fromExtracts(correction, cited, input, kind, stage)
   if (result && covered(correction)) {
-    Object.assign(assessment, result)
-    return { verified: true }
+    if (assessment) Object.assign(assessment, result)
+    return { verified: true, replacement: result }
   }
 
   if (object(correction) && correction.sufficient === false && Array.isArray(correction.missing)) {
     const missing = correction.missing.filter((v): v is string => readerText(v,100) && input.question.includes(v)).slice(0,6)
-    const partial = fromExtracts({sufficient:true,extracts:correction.extracts}, cited, input, assessment.artifact?.kind, stage)
+    const partial = fromExtracts({sufficient:true,extracts:correction.extracts}, cited, input, kind, stage)
     if (missing.length && partial) {
       partial.answer += '\n\n至于你问的「' + missing.join('」「') + '」，还没法确定。'
       return { verified:false, partial, searchTerms:correction.searchTerms ?? missing }
@@ -596,53 +619,71 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
   const narrator = await harness.conversation(narratorId, ctx)
   if (!narrator) throw Error('作品讲述回合不存在')
   const cards = [...assertions.values()]
+  const primaryCardIds = [...new Set(primary.map(card => card.id))]
+  const scope = {primaryCardIds, chapter: input.chapter, scene: input.scene}
   const { parsed } = await submitPhase(harness, narrator, input, input.turnId + '/story/render',
-    JSON.stringify(rendererInput(input.question, intent, cards)), signal)
+    JSON.stringify({...rendererInput(input.question, intent, cards), ...scope}), signal)
   const segments = storySegments(parsed, intent, cards)
-  if (!segments.length) return gap
-  const criticId = await harness.commit(async tx => {
-    const turn = await tx.doc(turns, input.turnId, null)
-    if (turn.cancelled) throw new CancelledTurn()
-    if (!turn.localAudit) {
-      const critic = await tx.createConversation({ ownership: { kind: 'ownerless' } })
-      await configure(tx, critic.id, { model: contentModels.get(harness)!.selection.review,
-        tools: [], extensions: [], instructions: storyCriticInstructions, maxTurns: 1, thinkingLevel: 'off', compaction: { enabled: false } })
-      turn.localAudit = critic.id
-    }
-    return turn.localAudit as ConversationId
-  }, ctx)
-  const critic = await harness.conversation(criticId, ctx)
-  if (!critic) throw Error('叙事核验回合不存在')
-  const reviewed = await submitPhase(harness, critic, input, input.turnId + '/story/check', JSON.stringify({
-    task: 'check-story', question:input.question, mode:intent.mode,counterfactual:!!intent.counterfactual,readerTheory:!!intent.readerTheory,
+  async function reviewer(field: 'localAudit' | 'sourceReview') {
+    const id = await harness.commit(async tx => {
+      const turn = await tx.doc(turns, input.turnId, null)
+      if (turn.cancelled) throw new CancelledTurn()
+      if (!turn[field]) {
+        const created = await tx.createConversation({ ownership: { kind: 'ownerless' } })
+        await configure(tx, created.id, { model: contentModels.get(harness)!.selection.review,
+          tools: [], extensions: [], instructions: field === 'sourceReview' ? storySourceInstructions : storyCriticInstructions,
+          maxTurns: 1, thinkingLevel: 'off', compaction: { enabled: false } })
+        turn[field] = created.id
+      }
+      return turn[field] as ConversationId
+    }, ctx)
+    const conversation = await harness.conversation(id, ctx)
+    if (!conversation) throw Error('叙事核验回合不存在')
+    return conversation
+  }
+  const reviewInput = {
+    ...scope, question:input.question, mode:intent.mode,counterfactual:!!intent.counterfactual,readerTheory:!!intent.readerTheory,
     // Quotes are checked against assertion text. Paragraph and linked-assertion IDs
     // are provenance, never alternative answer IDs for a verifier to copy.
     assertions: cards.map(({id,text,assertionType,subject,object,perspective,knowledgeScope,predicate,links}) => ({
       id,text,assertionType,subject,object,perspective,knowledgeScope,predicate,
       links:links?.map(link=>link.kind),
-    })), segments,
+    })), segments: segments.map((segment, index) => ({...segment, index})),
     missing: object(parsed) && Array.isArray(parsed.missing) ? parsed.missing.slice(0,3) : [],
-  }), signal, 'review')
-  const {kept,missing} = checkedStoryParts(reviewed.parsed,segments,assertions,input.question)
-  const ids = [...new Set(kept.flatMap(part => part.cardIds))]
-  if (!ids.some(id => primary.some(c => c.id === id))) {
-    if (object(reviewed.parsed) && Array.isArray(reviewed.parsed.approved) && reviewed.parsed.approved.length === 0) {
-      const inputQueries = collect.queries.get(intent.primary) ?? []
-      if (object(collect.parsed) && typeof collect.parsed.query === 'string') inputQueries.push(collect.parsed.query)
-      const excerpt = reviewedChapterExcerpt(intent,input.question,input.work,input.chapter,primary,inputQueries,english)
-      if (excerpt) return {...excerpt,events}
-    }
-    return gap
   }
+  const report = segments.length ? (await submitPhase(harness, await reviewer('localAudit'), input, input.turnId + '/story/check',
+    JSON.stringify({...reviewInput, task: 'check-story'}), signal, 'review')).parsed : undefined
+  let checked = checkedStoryParts(report, segments, assertions, input.question)
+  function usable(parts: typeof segments) {
+    const cited = parts.flatMap(part => part.cardIds)
+    return cited.some(id => primaryCardIds.includes(id)) && (intent.mode !== 'storytelling' ||
+      !copiesSourcePassage(renderSegments(parts,english), [...new Set(cited)].map(id => assertions.get(id)!)))
+  }
+  if (!usable(checked.kept)) {
+    // The model can approve a paraphrased proof that fails the local exact check.
+    // Recover once from the same scoped cards, including when the draft was empty.
+    const passages = new Map(cards.map(card => [card.id, sourcePassages(card)]))
+    const recovery = (await submitPhase(harness, await reviewer('sourceReview'), input, input.turnId + '/story/sources', JSON.stringify({
+      ...scope, task: 'recover-story', question: input.question, mode: intent.mode,
+      counterfactual: !!intent.counterfactual, readerTheory: !!intent.readerTheory,
+      assertions: cards.map(({id, title, assertionType, domain, subject, object, perspective, knowledgeScope, predicate}) =>
+        ({id, title, assertionType, domain, subject, object, perspective, knowledgeScope, predicate, passages: passages.get(id)})),
+    }), signal, 'review')).parsed
+    checked = reviewedStoryFacets(recovery, assertions, passages, input.question)
+    if (!usable(checked.kept)) {
+      const queries = [...collect.queries.get(intent.primary) ?? []]
+      if (object(collect.parsed) && typeof collect.parsed.query === 'string') queries.push(collect.parsed.query)
+      const excerpt = reviewedChapterExcerpt(intent,input.question,input.work,input.chapter,primary,queries,english)
+      return excerpt ? {...excerpt, events} : gap
+    }
+  }
+  const {kept,missing} = checked
+  const ids = [...new Set(kept.flatMap(part => part.cardIds))]
   const labels = english ? { fact: 'Story detail', interpretation: 'Interpretation', hypothesis: 'Hypothesis', hook:'Open question' } :
     { fact: '作品事实', interpretation: '有据解读', hypothesis: '假设推演', hook:'留下的问题' }
   const artifact: ExplorationArtifact = { kind: requestedKind(input) ?? 'answer', title: [...input.question].slice(0,160).join(''),
     items: kept.map(p => ({label:labels[p.type],text:p.text,cardIds:p.cardIds})) }
   const narrative = renderSegments(kept,english)
-  if (intent.mode === 'storytelling' && copiesSourcePassage(narrative,ids.map(id=>assertions.get(id)!))) {
-    const excerpt=reviewedChapterExcerpt(intent,input.question,input.work,input.chapter,primary,collect.queries.get(intent.primary) ?? [],english)
-    return excerpt ? {...excerpt,events} : gap
-  }
   const note = !missing.length ? '' : english ? '\n\nThe available sources do not establish “' + missing.join('”, “') + '”.' :
     '\n\n至于「' + missing.join('」「') + '」，读到这里还不能确定。'
   return {answer:narrative+note,cardIds:ids,events,artifact}
@@ -748,6 +789,10 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
       if (Array.isArray(review.searchTerms) && review.searchTerms.length) searchPlan = review
       assessment = undefined
     }
+  }
+  if (intent && !assessment && !partial && !timely) {
+    const review = await auditAnswer(harness, input, 'localAudit', undefined, localCards, signal, kind)
+    assessment = review.replacement ?? review.partial
   }
   if ((!assessment || assessment.needsWeb || timely) && !intent && allowsPublicResearch(input.question)) {
     const query = publicSearchQuery(input, localCards, timely, searchPlan)
