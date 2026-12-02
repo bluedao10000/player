@@ -8,7 +8,7 @@ import {
   type SceneDetail,
 } from '@anime/shared/knowledge'
 import { chapterReading } from '../reader/chapter-reading'
-import { workOpening, workSelection, matchesWorkScene } from '../worlds/work-selection'
+import { workOpening, workSelection, matchesWorkScene, overviewHero } from '../worlds/work-selection'
 import { readableChapters, scopeOf } from '../worlds/work-chat-data'
 import { imageUrl, imageVariant } from '../../lib/images'
 import {
@@ -49,7 +49,7 @@ function publicWorkBody(world: WorldOverview, search: URLSearchParams, detail?: 
   const chapter = selected.chapter ?? opening.chapter ?? chapters[0]
   const featured = selected.scene ?? (selected.chapter ? undefined : opening.scene)
   const scene = featured && publicDetail.test(featured.href) ? featured : undefined
-  const hero = imageUrl(work.hero_asset_key)
+  const hero = imageUrl(overviewHero(world, opening.scene))
   const sceneImage = imageUrl(scene?.image)
   const setting = world.reader_intro?.setting || world.world_setting
   const range = scopeOf(world, chapters.length)
