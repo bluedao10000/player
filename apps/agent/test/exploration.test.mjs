@@ -70,7 +70,7 @@ async function setup(t, { storedStoryProtocol, finalStep, supported = true, answ
       if (finalStep) {
         const raw = typeof lastUser.content === 'string' ? lastUser.content : lastUser.content.map(p => p.text).join('')
         const data = raw.startsWith('{') ? JSON.parse(raw) : {}
-        if (Array.isArray(data.sources)) {
+        if (Array.isArray(data.sources) || Array.isArray(data.paragraphs)) {
           const reply = system.includes('独立查原句') ? {rows:[]} : finalStep(data, system)
           stream.end({...msg,stopReason:'stop',content:[{type:'text',text:JSON.stringify(reply)}]})
           return stream
@@ -144,10 +144,10 @@ async function setup(t, { storedStoryProtocol, finalStep, supported = true, answ
     await rm(dir, { recursive: true, force: true })
   })
   async function post(data, { token = 'local-test-token-with-at-least-32-characters', signal, interrupt = false } = {}) {
-    if (storedStoryProtocol === 21 && !interrupt) {
+    if (storedStoryProtocol !== undefined && !interrupt) {
       await harness.commit(async tx => {
         const turn = await tx.doc(turnDocs,data.turnId,null)
-        if (turn.conversation === null) turn.storyProtocol = 21
+        if (turn.conversation === null) turn.storyProtocol = storedStoryProtocol
       },ctx)
     }
     return fetch(url + '/internal/exploration' + (interrupt ? '/interrupt' : ''), {
@@ -936,7 +936,7 @@ function finalApproval(data) {
     proofs:data.segments.map(({index,sources}) => ({index,sources})), issues:[]}
 }
 
-test('a fresh reader turn revises a swapped actor, reviews the visible paragraphs and replays the approved text', async t => {
+test('a stored protocol 22 reader turn revises a swapped actor, reviews the visible paragraphs and replays the approved text', async t => {
   const initial = '船长履行约定，随后阿澪才回到码头。'
   const fixed = '阿澪守了约，之后船长才回到码头。'
   const reading = '一种有依据的读法是，两人的行动让这次重逢有了信任的意味。'
@@ -944,7 +944,7 @@ test('a fresh reader turn revises a swapped actor, reviews the visible paragraph
   let drafts = 0
   const body = {...input(), question:'阿澪和船长的关系怎样变化？'}
   const {post, reopen, callbacks, modelCalls} = await setup(t, {
-    domainReceipts:{get_relationship:[relationshipEvent,interpretation]},
+    storedStoryProtocol:22, domainReceipts:{get_relationship:[relationshipEvent,interpretation]},
     finalStep:(data,system) => {
       if (system.includes('整篇终审')) {
         audits.push(data)
@@ -997,7 +997,7 @@ test('the whole reviewed source-excerpt fallback must pass its own audit before 
     const reviewed = []
     let selections = 0
     const {post, reopen, modelCalls} = await setup(t,{
-      domainReceipts:{get_relationship:[relationshipEvent]},
+      storedStoryProtocol:22, domainReceipts:{get_relationship:[relationshipEvent]},
       finalStep:(data,system) => {
         if (system.includes('整篇终审')) {
           reviewed.push(data.answer)
@@ -1041,9 +1041,16 @@ test('a fresh passage-only character card cites the current chapter after whole-
   const passage = {...card,id:'work/92/chapter/evidence/promise',kind:'evidence'}
   const outside = {...passage,id:'work/92/later/evidence/outcome',text:'后来千里之外的结局。'}
   const reviewed = []
-  const {post, callbacks} = await setup(t,{
+  const causes = []
+  const {post, callbacks, modelCalls, reopen} = await setup(t,{
     cards:[passage,outside],domainReceipts:{get_character_decision:[]},
     finalStep:(data,system) => {
+      if (data.paragraphs) {
+        const [p] = data.paragraphs
+        assert.equal(p.sources[0].text,passage.text)
+        causes.push(p.text)
+        return {rows:[{i:p.i,ok:true,proofs:[{claim:p.text,relation:'cause',source:0,quote:passage.text}]}]}
+      }
       assert.deepEqual(data.sources.map(source => source.id),[passage.id])
       if (system.includes('整篇终审')) {
         reviewed.push(data.answer)
@@ -1052,11 +1059,17 @@ test('a fresh passage-only character card cites the current chapter after whole-
       return {segments:[{type:'fact',text:'她回学校是为了践约。',sources:[0]}]}
     },
   })
-  const result = await (await post({...input(),question:'给她制作角色卡，解释她回学校的动机。'})).json()
+  const body = {...input(),question:'给她制作角色卡，解释她回学校的动机。'}
+  const result = await (await post(body)).json()
   assert.equal(result.finalReviewed,true)
   assert.equal(result.artifact.kind,'character')
   assert.deepEqual(result.cardIds,[passage.id])
   assert.equal(result.answer,'她回学校是为了践约。')
   assert.deepEqual(reviewed,[result.answer])
+  assert.deepEqual(causes,[result.answer])
+  const before = modelCalls.length
+  await reopen()
+  assert.deepEqual(await (await post(body)).json(),result)
+  assert.equal(modelCalls.length,before)
   assert.deepEqual(callbacks.map(call => call.body.tool),['get_character_decision','get_context'])
 })

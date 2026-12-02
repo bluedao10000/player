@@ -79,7 +79,7 @@ type Exploration = {
   toolToken: string
 }
 type Card = ExplorationCard
-type Turn = { conversation: number | null; digest: string; cancelled: boolean; localTask?: number; webTask?: number; localAudit?: number; webAudit?: number; narrator?: number; sourceReview?: number; storyPlanner?: number; storyProtocol?: 21 | 22; wholePhases?: Record<string, number>; completedStory?: string; storyContext?: number; storyTask?: number; fallback?: number; story?: StoryIntent }
+type Turn = { conversation: number | null; digest: string; cancelled: boolean; localTask?: number; webTask?: number; localAudit?: number; webAudit?: number; narrator?: number; sourceReview?: number; storyPlanner?: number; storyProtocol?: 21 | 22 | 23; wholePhases?: Record<string, number>; completedStory?: string; storyContext?: number; storyTask?: number; fallback?: number; story?: StoryIntent }
 const turns = defineDocFamily<Turn, null>({
   kind: 'folio.exploration.turn',
   version: 1,
@@ -588,7 +588,9 @@ async function auditAnswer(harness: Harness, input: Exploration, stage: 'localAu
   return { verified: false, searchTerms: object(rejected) ? rejected.searchTerms : undefined }
 }
 
-async function answerStory(harness: Harness, conversation: Conversation, input: Exploration, intent: StoryIntent, signal: AbortSignal, v21: boolean, whole: boolean) {
+async function answerStory(harness: Harness, conversation: Conversation, input: Exploration, intent: StoryIntent, signal: AbortSignal, storyProtocol: Turn['storyProtocol']) {
+  const v21 = storyProtocol !== undefined
+  const whole = storyProtocol === 22 || storyProtocol === 23
   let facets = storyQuestions(input.question, intent)
   const collect = await submitPhase(harness, conversation, input, input.turnId + '/story/collect',
     JSON.stringify({ question: input.question, edition: input.edition, chapter: input.chapter, scene: input.scene,
@@ -703,6 +705,7 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
     const brief = await makeStoryBrief(input.question, intent, cards, phase)
     const result = await wholeAnswer({
       question:input.question, castNames:input.castNames, language:english ? 'en' : 'zh', intent, cards, primaryIds:primaryCardIds,
+      compositionEnabled:storyProtocol === 23,
       context:{brief, workTitle:input.workTitle, edition:input.edition, chapter:input.chapter, scene:input.scene}, phase,
     })
     if (!result) return gap
@@ -873,7 +876,7 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
   const { workTitle: _title, edition: _edition, ...identity } = scope
   const fingerprint = (value: string) => createHash('sha256').update(value).digest('hex')
   const digest = fingerprint(JSON.stringify(identity))
-  const { conversationId, intent, v21, whole, completedStory } = await harness.commit(async (tx) => {
+  const { conversationId, intent, storyProtocol, completedStory } = await harness.commit(async (tx) => {
     const turn = await tx.doc(turns, turnId, null)
     if (turn.cancelled) throw new CancelledTurn()
     if (turn.digest && turn.digest !== digest && turn.digest !== fingerprint(content)) throw new InputError()
@@ -882,17 +885,18 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
       const created = await tx.createConversation({ ownership: { kind: 'ownerless' } })
       if (requestedIntent) {
         turn.story = requestedIntent
-        turn.storyProtocol ??= 22
-        await configureStory.get(harness)!(tx, created.id, requestedIntent, input.question, turn.storyProtocol === 22)
+        turn.storyProtocol ??= 23
+        await configureStory.get(harness)!(tx, created.id, requestedIntent, input.question, turn.storyProtocol >= 22)
       }
       turn.conversation = created.id
     }
     // A Pi document is a transaction-bound draft. Copy its nested tool list
     // before passing a restored plan to model and renderer conversations.
     const intent = turn.story && { ...turn.story, supporting: [...turn.story.supporting] }
-    return { conversationId: turn.conversation as ConversationId, intent, completedStory:turn.completedStory, v21:turn.storyProtocol === 21 || turn.storyProtocol === 22, whole:turn.storyProtocol === 22 }
+    return { conversationId: turn.conversation as ConversationId, intent, completedStory:turn.completedStory, storyProtocol:turn.storyProtocol }
   }, ctx)
   // Keep completed reader-visible paragraphs stable across later editorial updates.
+  const whole = storyProtocol === 22 || storyProtocol === 23
   if (whole && completedStory) return JSON.parse(completedStory)
   let conversation = await harness.conversation(conversationId, ctx)
   if (!conversation) throw Error('探索回合不存在')
@@ -905,7 +909,7 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
   const lookupEvents: { tool: SearchTool; count: number }[] = []
   let activeConversationId = conversationId
   if (intent) {
-    const result = await answerStory(harness, conversation, input, intent, signal, v21, whole)
+    const result = await answerStory(harness, conversation, input, intent, signal, storyProtocol)
     await harness.commit(async tx => {
       const turn = await tx.doc(turns, turnId, null)
       if (turn.cancelled) throw new CancelledTurn()
@@ -970,7 +974,7 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
       assessment = undefined
     }
   }
-  if (intent && !assessment && !partial && !timely && (v21 || await harness.commit(async tx=>{
+  if (intent && !assessment && !partial && !timely && (storyProtocol !== undefined || await harness.commit(async tx=>{
     const auditId=(await tx.doc(turns,turnId,null)).localAudit
     return auditId && !!await tx.submissionByRequest(auditId as ConversationId,turnId+'/localAudit/passage-extract')
   },ctx))) {
