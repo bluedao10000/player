@@ -20,7 +20,8 @@ import { ReadingProgress } from '../post/progress'
 import { Fragment } from 'react'
 import { Exploration } from './exploration'
 import { explorationSessionId } from '@anime/shared/exploration'
-import { WorkOverview, workSelection } from './work-overview'
+import { WorkOverview } from './work-overview'
+import { workSelection } from './work-selection'
 
 export function WorldTrail({ work }: { work: WorldCard }) {
   return (

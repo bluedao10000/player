@@ -19,7 +19,7 @@ test('the production no-script work page includes the published opening and cano
   const res = await landing(url)
   assert.equal(res.status, 200)
   const html = await res.text()
-  assert.match(html, /门口的信写着 &lt;收件人&gt;。/)
+  assert.doesNotMatch(html, /门口的信写着/)
   assert.match(html, /href="\/story\/night-courier"/)
   assert.match(html, /id="world-setting"/)
   assert.match(html, /rel="canonical"/)
@@ -42,7 +42,7 @@ test('the overview keeps the opening, gallery spoilers, scene scope and archive 
     server: { middlewareMode: true, ws: false, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
   t.after(() => vite.close())
   const { WorkPage } = await vite.ssrLoadModule('/src/features/worlds/pages.tsx')
-  const { workSelection } = await vite.ssrLoadModule('/src/features/worlds/work-overview.tsx')
+  const { workSelection } = await vite.ssrLoadModule('/src/features/worlds/work-selection.ts')
   const work = { href: '/work/example-tv', slug: 'example-tv', title: '街角', edition_label: '1998 · TV 动画', intro: '一起走向街角。', revision: 3 }
   const chapter = { href: work.href + '/chapter/opening', slug: 'opening', label: '第 1 集', title: '街角来客', intro: '一家店的门开了。' }
   const later = { href: work.href + '/chapter/later', slug: 'later', label: '第 2 集', title: '重逢', image: '/art/bebop/chinatown.webp', image_caption: '以后才出现的秘密' }
@@ -51,7 +51,8 @@ test('the overview keeps the opening, gallery spoilers, scene scope and archive 
   const initialScene = { work, chapter, scene: { ...scene, text: '客人朝柜台走来。' }, scene_cast: [person], return_to: { href: chapter.href + '#passage-arrival' } }
   const model = { work, characters: [person], scenes: [scene], storylines: [{ chapters: [chapter,later] }], world_setting: '街角居民的生活。' }
   const render = props => renderToStaticMarkup(createElement(WorkPage, props))
-  const html = render({ ...model, initialScene })
+  const search = "?chapter=opening&scene=arrival"
+  const html = render({ ...model, initialScene, search })
   assert.match(html, /<h1>街角<\/h1>/)
   assert.match(html, /开始阅读/)
   assert.match(html, /href="\/work\/example-tv\/chapter\/opening#passage-arrival"/)
@@ -69,7 +70,7 @@ test('the overview keeps the opening, gallery spoilers, scene scope and archive 
   assert.doesNotMatch(gallery.split('</section>')[0], /<img /)
   assert.doesNotMatch(html, /以后才出现的秘密|<textarea/)
   assert.equal(workSelection(model, new URLSearchParams('chapter=later&scene=arrival')).scene, undefined)
-  const wrongVersion = render({ ...model, initialScene: { ...initialScene, work: { ...work, revision: 2 } } })
+  const wrongVersion = render({ ...model, search, initialScene: { ...initialScene, work: { ...work, revision: 2 } } })
   assert.doesNotMatch(wrongVersion, /客人朝柜台走来。|<h2>本幕角色<\/h2>/)
   const empty = render({ ...model, storylines: [], scenes: [], characters: [], world_setting: null })
   assert.match(empty, /聊这部/)
@@ -78,4 +79,43 @@ test('the overview keeps the opening, gallery spoilers, scene scope and archive 
   assert.match(film, /全片可聊/)
   assert.match(film, /全片导读/)
   assert.doesNotMatch(film, /第 1 集/)
+})
+
+test('first visit only features a verified opening, and scene prose requires a selection', async t => {
+  const { createElement } = await import('react')
+  const { renderToStaticMarkup } = await import('react-dom/server')
+  const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
+    server: { middlewareMode: true, ws: false, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  t.after(() => vite.close())
+  const { WorkPage } = await vite.ssrLoadModule('/src/features/worlds/pages.tsx')
+  const { landing } = await vite.ssrLoadModule('/src/features/seo/landing.server.ts')
+  const path = '/work/look-back-film-2024'
+  const chapter = { slug: 'full-film', href: path + '/chapter/full-film', intro: '不公开的章节细节', title: '蓦然回首 · 全片导读', label: '第 1 集', episode: 1 }
+  const end = { slug: 'back-at-the-desk', href: path + '/scene/back-at-the-desk', title: '回到画桌', place: '工作室', chapter_slug: chapter.slug }
+  const middle = { ...end, slug: 'middle', href: path + '/scene/middle', title: '中场' }
+  const opener = { ...end, slug: 'opening', href: path + '/scene/opening', title: '故事起点' }
+  const work = { slug: 'look-back-film-2024', title: '蓦然回首', href: path, revision: 1, intro: '两个女孩在学年报上画四格漫画。', format: 'film' }
+  const world = { work, storylines: [{ chapters: [chapter] }], characters: [], scenes: [end] }
+  const detail = { work, chapter, scene: { ...end, text: '结尾场景正文只用于验证实际输出。' }, scene_cast: [], return_to: { href: chapter.href } }
+  const fetch = t.mock.method(globalThis, 'fetch', async url => Response.json(new URL(url).pathname.endsWith('/scenes/' + end.slug) ? detail : world))
+  const render = (search = '') => renderToStaticMarkup(createElement(WorkPage, { ...world, search, initialScene: detail }))
+  const staticPage = async (search = '') => (await landing(new URL('https://example.org' + path + search))).text()
+  for (const scenes of [[end], [middle], [middle, end]]) {
+    world.scenes = scenes
+    for (const html of [render(), await staticPage()]) {
+      assert.match(html, /两个女孩在学年报上画四格漫画/)
+      assert.doesNotMatch(html, /结尾场景正文|不公开的章节细节|开场场景|id="current-scene"/)
+    }
+  }
+  assert.equal(fetch.mock.callCount(), 3, 'default SSR never fetched a scene')
+  world.scenes = [end, opener]
+  world.opening_scene = { slug: opener.slug, story_order: 2 }
+  assert.doesNotMatch(render(), /id="current-scene"/)
+  assert.doesNotMatch(await staticPage(), /开场场景/)
+  world.opening_scene.story_order = 1
+  assert.match(render(), /id="current-scene"[\s\S]*故事起点/)
+  assert.match(await staticPage(), /开场场景[\s\S]*故事起点/)
+  assert.doesNotMatch(render(), /结尾场景正文/)
+  const select = '?chapter=full-film&scene=back-at-the-desk'
+  for (const html of [render(select), await staticPage(select)]) assert.match(html, /结尾场景正文/)
 })

@@ -5,8 +5,10 @@ import {
   worldScene,
   KnowledgeError,
   type WorldOverview,
+  type SceneDetail,
 } from '@anime/shared/knowledge'
 import { chapterReading } from '../reader/chapter-reading'
+import { workOpening, workSelection, matchesWorkScene } from '../worlds/work-selection'
 import { readableChapters, scopeOf } from '../worlds/work-chat-data'
 import { imageUrl, imageVariant } from '../../lib/images'
 import {
@@ -39,23 +41,26 @@ type Head = ReturnType<typeof chapterHead>
 
 // The static gateway also serves readers with JavaScript disabled. Use the
 // published opening only; later scenes stay behind intentional navigation.
-function publicWorkBody(world: WorldOverview) {
+function publicWorkBody(world: WorldOverview, search: URLSearchParams, detail?: SceneDetail) {
   const { work } = world
   const chapters = readableChapters(world)
-  const opening = chapters[0]
-  const scene = opening && world.scenes.find(s => s.chapter_slug === opening.slug && publicDetail.test(s.href))
+  const opening = workOpening(world)
+  const selected = workSelection(world, search)
+  const chapter = selected.chapter ?? opening.chapter ?? chapters[0]
+  const featured = selected.scene ?? (selected.chapter ? undefined : opening.scene)
+  const scene = featured && publicDetail.test(featured.href) ? featured : undefined
   const hero = imageUrl(work.hero_asset_key)
   const sceneImage = imageUrl(scene?.image)
   const setting = world.reader_intro?.setting || world.world_setting
   const range = scopeOf(world, chapters.length)
   const meta = [work.edition_label, range].filter(Boolean).map(escape).join(' · ')
   const banner = hero ? `<noscript><img class="folio-static-hero" src="${escape(imageVariant(hero, 1200))}" width="1200" height="500" alt=""></noscript>` : ''
-  const first = opening && publicDetail.test(opening.href) ? `<section><h2>${escape(opening.title)}</h2><p>${escape(opening.intro)}</p><a href="${escape(opening.href)}">开始阅读</a></section>` : ''
+  const first = chapter && publicDetail.test(chapter.href) ? `<section><h2>${escape(chapter.title)}</h2>${(selected.chapter || opening.chapter) && chapter.intro ? `<p>${escape(chapter.intro)}</p>` : ''}<a href="${escape(chapter.href)}">开始阅读</a></section>` : ''
   let slice = ''
   if (scene) {
     const caption = [scene.image_caption, scene.image_credit].filter(Boolean).join(' · ')
     const figure = sceneImage && sceneImage !== hero ? `<noscript><figure><img src="${escape(imageVariant(sceneImage, 640))}" loading="lazy" width="640" height="360" alt="${escape(scene.image_caption || scene.place)}">${caption ? `<figcaption>${escape(caption)}</figcaption>` : ''}</figure></noscript>` : ''
-    slice = `<section><h2>开场场景</h2><a href="${escape(scene.href)}">${figure}${escape(scene.title)}</a><p>${escape(scene.place)}</p></section>`
+    slice = `<section><h2>${selected.scene ? '当前场景' : '开场场景'}</h2><a href="${escape(scene.href)}">${figure}${escape(scene.title)}</a><p>${escape(scene.place)}</p>${detail?.scene.text ? `<p>${escape(detail.scene.text)}</p>` : ''}</section>`
   }
   function directory(label: string, entries: Card[]) {
     const links = entries.filter(c => publicDetail.test(c.href)).map(c => `<li><a href="${escape(c.href)}">${escape(c.title)}</a></li>`).join('')
@@ -239,7 +244,10 @@ export async function landing(url: URL): Promise<Response> {
       )
     }
     const p = await getWorld(work)
-    return documentPage(path, p.work.title, p.reader_intro?.premise || p.work.intro, [], workHead(p), publicWorkBody(p))
+    const { scene, chapter } = workSelection(p, url.searchParams)
+    const detail = scene && await worldScene(work, scene.slug).catch(() => undefined)
+    return documentPage(path, p.work.title, p.reader_intro?.premise || p.work.intro, [], workHead(p),
+      publicWorkBody(p, url.searchParams, detail && matchesWorkScene(p.work, chapter, scene, detail) ? detail : undefined))
   } catch (error) {
     const missing = error instanceof KnowledgeError && error.status === 404
     return new Response(missing ? '没找到这一页。' : '这页暂时打不开，稍后再试。', {
