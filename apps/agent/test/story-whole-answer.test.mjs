@@ -25,7 +25,7 @@ async function exercise(stop, overrides={}, options={}) {
     phase:async(stage,instructions,role,payload)=>{
       calls.push({stage,role,payload})
       assert.ok(instructions.length)
-      assert.equal(payload.question,question)
+      assert.equal(payload.question,options.question ?? question)
       assert.deepEqual(payload.primarySources,[0])
       assert.deepEqual(payload.sources.map(c=>c.id),cards.map(c=>c.id))
       if(Object.hasOwn(overrides,stage))return overrides[stage]
@@ -122,4 +122,54 @@ test('resolves a named person using adjacent same-chapter evidence before indepe
   const unresolved=await exercise('recheck',{compose:{segments:[{type:'fact',text:'无关人物站在门口。',sources:[0]}]}},{castNames:['无关人物']})
   assert.deepEqual(unresolved.calls.map(c=>c.stage),['compose','revise','recheck'])
   assert.ok(unresolved.calls[1].payload.issues.some(issue=>issue.includes('无关人物')))
+})
+
+test('an upper time bound never becomes an exact time, even when the draft restates the correct bound later',async()=>{
+  const originals=[
+    {...cards[0],text:'警铃响起时，仓库的门已经锁好。'},
+    {...cards[1],text:'夜班记录也说明，警铃响起时门已经锁好。'},
+  ]
+  const wrong={segments:[{type:'fact',text:'守卫趁警铃响起时锁好仓门。可确定响铃时门已经锁好了。',sources:[0]}]}
+  const safe={segments:[{type:'fact',text:'到警铃响起时，仓门已经锁好。记录只给出了这个最迟界限。',sources:[0]}]}
+  const run=await exercise('recheck',{compose:wrong,revise:safe},{cards:originals})
+  assert.deepEqual(run.calls.map(c=>c.stage),['compose','revise','recheck'])
+  assert.match(run.calls[1].payload.issues[0],/最迟时点/)
+  assert.equal(run.result.answer,safe.segments[0].text)
+
+  const eyewitness={...originals[1],text:'守卫就在警铃响起时锁好仓门。'}
+  const corroborated=await exercise('verify',{compose:{segments:[{...wrong.segments[0],sources:[0,1]}]}},{cards:[originals[0],eyewitness]})
+  assert.equal(corroborated.calls.at(-1).stage,'verify')
+})
+
+test('strips internal numerical citations before verifying the exact visible text, retaining bracketed titles',async()=>{
+  const text='小夏把《[7]》交给店员。'
+  const run=await exercise('verify',{compose:{segments:[{type:'fact',text:text+' [0][1]',sources:[0,1]}]}})
+  expectAnswer(run,'verify',text)
+})
+
+test('a time introductory clause cannot conceal an unresolved pronoun in raw excerpt fallback',async()=>{
+  const changed=[cards[0],{...cards[1],text:'到达时，他才看到空荡荡的月台。'}]
+  const run=await exercise('reject',{sources:{rows:[[0,0],[1,0]]},'excerpt-revise':revised},{cards:changed})
+  assert.ok(!run.calls.some(c=>c.stage==='excerpt-check'))
+  assert.equal(run.calls.at(-1).stage,'excerpt-recheck')
+  assert.equal(run.result,undefined)
+})
+
+test('uses a readable edition label for episode numbers, never an evidence locator or ordinal position',async()=>{
+  const numbered=cards.map((c,i)=>({...c,source:'https://example.com/episode-3 · Station · Episode 4',position:i+3}))
+  const bad={segments:[{type:'fact',text:'第3集讲了候车和卖书。',sources:[0]}]}
+  const safe={segments:[{type:'fact',text:'第四集讲了候车和卖书。',sources:[0]}]}
+  const run=await exercise('recheck',{compose:bad,revise:safe},{cards:numbered})
+  assert.deepEqual(run.calls.map(c=>c.stage),['compose','revise','recheck'])
+  assert.match(run.calls[1].payload.issues[0],/集号/)
+  assert.equal(run.result.answer,safe.segments[0].text)
+})
+
+test('rejects juxtaposing a distinctive later action before an earlier one for an explicit presentation-order request',async()=>{
+  const timeline=[{...cards[0],text:'乘客们全都拿出了车票。'},{...cards[1],text:'站长合上厚厚的登记册。'}]
+  const wrong={segments:[{type:'fact',text:timeline[1].text+timeline[0].text,sources:[0,1]}]}
+  const safe={segments:[{type:'fact',text:timeline[0].text+timeline[1].text,sources:[0,1]}]}
+  const run=await exercise('recheck',{compose:wrong,revise:safe},{question:'按叙事顺序讲清车票和登记册的动作。',cards:timeline})
+  assert.deepEqual(run.calls.map(c=>c.stage),['compose','revise','recheck'])
+  assert.match(run.calls[1].payload.issues[0],/叙事顺序/)
 })

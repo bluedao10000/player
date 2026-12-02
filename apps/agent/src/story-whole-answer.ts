@@ -65,16 +65,113 @@ function adjacentEvidence(cited: Assertion[], other: Assertion, cards: Map<strin
 
 // Once an excerpt gets its own paragraph, an anaphoric opening no longer
 // inherits the original narrative's subjects or the event "this" referred to.
-const unanchoredExcerpt = /^(?:(?:而|随后|于是|此时|随后，|后来，)?[，, ]*(?:他|她|它|他们|她们|两人|二人|双方|这次|这场|这一幕|这时|那时|那场|这种做法|所谓)|.{1,8}(?:死在|交给|跟随|跟着|落入)[他她](?:手中|手里|身后)|(?:he|she|they|both|this (?:meeting|choice)|this time)\b)/iu
+const unanchoredExcerpt = /^(?:[^，,。！？；]{1,12}(?:时|后|前|之际|期间)[，,]\s*)?(?:(?:而|随后|于是|此时|随后，|后来，)?[，, ]*(?:他|她|它|他们|她们|两人|二人|双方|这次|这场|这一幕|这时|那时|那场|这种做法|所谓)|.{1,8}(?:死在|交给|跟随|跟着|落入)[他她](?:手中|手里|身后)|(?:he|she|they|both|this (?:meeting|choice)|this time)\b)/iu
+
+// Keep the source's upper time bound distinct from an exact event time. Only
+// flag a matching checkpoint and action; a separate cited eyewitness can
+// establish the exact event if it explicitly places that action there.
+type TimeBound = {index:number; text:string; checkpoint:string; action:string}
+
+function timeBounds(sources: ReturnType<typeof finalSources>): TimeBound[] {
+  const bounds: TimeBound[] = []
+  for (const {index,text} of sources) {
+    for (const clause of text.split(/[。！？；.!?;]/u)) {
+      const match = clause.match(/([\p{Script=Han}]{2,25}?)(?:的时候|之际|时)(?!间|刻|代|候)[，,]?[^。！？；]{0,32}?(?:已经|早已|已然|早就|已)([\p{Script=Han}]{2,35})/u)
+      if (match) bounds.push({index,text:clause.trim(),checkpoint:match[1].slice(-2),action:match[2].slice(0,2)})
+    }
+  }
+  return bounds
+}
+
+function claimsExactTime(text: string, bound: TimeBound) {
+  const anchor = new RegExp(bound.checkpoint+'(?:的时候|之际|时)(?!间|刻|代|候)[，,]?([^，,。！？；:：]{1,40})','gu')
+  for (const match of text.matchAll(anchor)) {
+    const at = match[1].indexOf(bound.action)
+    if (at<0) continue
+    const before = match[1].slice(0,at)
+    if (!/(?:已经|先前|此前|之前|早就|早已|已|最迟|至少|当时已|没能|未能|不能|无法|是否|有无|并非|不是|何时)/u.test(before) &&
+      !/(?:无法|不能|不知|并非|不是|不确定|不能断定|不能说明|不代表)[^，。；：]{0,15}$/u.test(text.slice(0,match.index))) return true
+  }
+  return false
+}
+
+function installmentKeys(text: string) {
+  const keys = new Set<string>()
+  const digits = '零一二三四五六七八九'
+  const units: Record<string,number> = {十:10,百:100,千:1000}
+  for (const match of text.matchAll(/第\s*([0-9零〇一二两三四五六七八九十百千]+)\s*([集話话章回])|\b(episode|chapter)\s+#?([0-9]+)\b/giu)) {
+    const raw = match[1] ?? match[4]
+    let number = Number(raw)
+    if (!Number.isInteger(number)) {
+      let part = 0
+      number = 0
+      for (const char of raw.replaceAll('〇','零').replaceAll('两','二')) {
+        const digit = digits.indexOf(char)
+        if (digit>=0) part = part*10+digit
+        else {
+          number += (part || 1) * (units[char] ?? 0)
+          part = 0
+        }
+      }
+      number += part
+    }
+    const kind = match[2] ? '章回'.includes(match[2]) ? 'chapter':'episode' : match[3].toLowerCase()
+    keys.add(kind+' '+number)
+  }
+  return keys
+}
+
+// For a request explicitly about presentation order, long distinctive verbatim
+// spans anchor actions to their published paragraphs. Flashbacks, comparisons
+// and earlier events marked as recollections need the semantic verifier.
+function presentationOrderIssue(answer: string, cards: Assertion[]) {
+  const locations = new Map<string, {chapter:string; position:number} | null>()
+  for (const card of cards) {
+    if (card.kind!=='evidence' || typeof card.position!=='number') continue
+    const chapter = card.id.split('/').slice(0,3).join('/')
+    for (const phrase of card.text.match(/[\p{Script=Han}]{6,}/gu) ?? []) {
+      for (let i=0;i<=phrase.length-6;i++) {
+        const part=phrase.slice(i,i+6), known=locations.get(part)
+        if (known===undefined) locations.set(part,{chapter,position:card.position})
+        else if (known && (chapter!==known.chapter || known.position!==card.position)) locations.set(part,null)
+      }
+    }
+  }
+  let prior: {chapter:string; position:number; part:string} | undefined
+  for (const clause of answer.split(/[。！？；，,:：\n]+/u)) {
+    if (/回顾|回忆|闪回|此前|先前|早先|曾经|原先|起初的|回想|对比|呼应|早已/u.test(clause)) continue
+    for (let i=0;i<=clause.length-6;i++) {
+      const part=clause.slice(i,i+6), anchor=locations.get(part)
+      if (!anchor) continue
+      if (prior && prior.chapter===anchor.chapter && prior.position>anchor.position) {
+        return `读者问的是原文的叙事顺序。“${part}”在第 ${anchor.position} 个来源段，“${prior.part}”在第 ${prior.position} 个来源段。请核对相关动作，把它们放回各自实际出现的位置。`
+      }
+      prior = {...anchor,part}
+    }
+  }
+}
+
+function withoutCitationMarkers(text: unknown) {
+  if (typeof text!=='string') return text
+  // The UI attaches turn-bound sources separately. Only remove numeric
+  // reference markers at sentence boundaries; keep bracketed work titles.
+  return text.replace(/([。！？；.!?;])\s*(?:\[\s*\d+(?:\s*[,，]\s*\d+)*\s*\]\s*)+/gu,'$1').trim()
+}
 
 export async function wholeAnswer({question, language, context, cards, primaryIds, castNames = [], intent, phase}: WholeAnswerInput): Promise<WholeAnswer | undefined> {
-  const sources = finalSources(cards)
+  const sources = finalSources(cards).map((source,i)=>({...source,
+    sourceLabel:cards[i].source?.replace(/https?:\/\/\S+/giu,'').slice(0,300),
+  }))
   const primary = new Set(primaryIds)
   const primarySources = sources.filter(source => primary.has(source.id)).map(source => source.index)
   if (!primarySources.length) return
   const allowedTypes = ['fact','interpretation',...(intent.counterfactual ? ['hypothesis'] : []),...(intent.mode==='storytelling' ? ['hook'] : [])]
   const location = {workTitle:context.workTitle, edition:context.edition, chapter:context.chapter, scene:context.scene}
-  const input = {question, language, context:location, intent, allowedTypes, primarySources, sources}
+  const bounds = timeBounds(sources)
+  const installments = cards.map((card,i)=>installmentKeys([card.title,card.text,sources[i].sourceLabel].join(' ')))
+  const input = {question, language, context:location, intent, allowedTypes, primarySources, sources,
+    ...(bounds.length && {completionBy:bounds.map(({index,text})=>({index,text})),
+      timeInstruction:'completionBy 的文字只记录到该观察点时已经发生的事。区分已证实的动作和不详的确切时刻、方式。'})}
   const byId = new Map(cards.map(card=>[card.id,card]))
   const indices = new Map(sources.map(source => [source.id, source.index]))
   const paragraphs = (items: Segment[]) => items.map(({type, text, cardIds}, index) => ({
@@ -88,6 +185,17 @@ export async function wholeAnswer({question, language, context, cards, primaryId
     }
     for (const item of items) {
       const cited = item.cardIds.map(id=>byId.get(id)!)
+      for (const bound of bounds) {
+        if (!cited.some(card=>card.id===cards[bound.index].id) || !claimsExactTime(item.text,bound)) continue
+        if (cited.some(card=>claimsExactTime(card.text,bound))) continue
+        issues = [`“${bound.text}”限定了已完成的最迟时点。不能将动作固定在观察点，或补写具体手法；请只说明当时已完成的事实和真正有证据的后续。`]
+        return
+      }
+      for (const key of installmentKeys(item.text)) {
+        if (item.cardIds.some(id=>installments[indices.get(id)!].has(key))) continue
+        issues = ['正文提到了来源标题、出处说明和正文都没有给出的集号或章号。去掉该编号，或引用明示编号的来源；不能把内部 ID 或 position 当集号。']
+        return
+      }
       const original = [...cited]
       for (const name of castNames) {
         if (!name || !item.text.includes(name) || cited.some(card=>card.text.includes(name))) continue
@@ -110,6 +218,10 @@ export async function wholeAnswer({question, language, context, cards, primaryId
       return
     }
     const answer = items.map(item => item.text).join('\n\n')
+    if (/按(?:照)?叙事顺序|按(?:照)?(?:原文|呈现|出场)顺序|in (?:narrative|presentation) order/iu.test(question)) {
+      const reversed = presentationOrderIssue(answer,cards)
+      if (reversed) { issues=[reversed]; return }
+    }
     const verdict = finalVerdict(await phase(stage, finalVerifierInstructions, 'verifier', {
       ...input, answer, segments: paragraphs(items).map(segment=>({...segment,
         cited:segment.sources.map(index=>({index,text:sources[index].text})),
@@ -124,7 +236,7 @@ export async function wholeAnswer({question, language, context, cards, primaryId
       // Some renderers append an unrequested speculation or teaser. Submit the
       // remaining complete candidate to the whole reviewer, which checks coverage anew.
       const segments = submitted.segments.filter(row=>!(row && ['hook','hypothesis'].includes(row.type) && !allowedTypes.includes(row.type)))
-      return parseFinalDraft({segments}, cards, intent)
+      return parseFinalDraft({segments:segments.map(row=>row && typeof row==='object' ? {...row,text:withoutCitationMarkers(row.text)} : row)}, cards, intent)
     }
   }
 
