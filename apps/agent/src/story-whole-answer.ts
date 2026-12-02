@@ -1,3 +1,6 @@
+import { checkCausality } from './story-causality.ts'
+import { makeStoryContinuityPlan, checkStoryContinuity } from './story-continuity.ts'
+import { planStoryComposition, reviewStoryComposition, storyComposerInstructions, storyCompositionStyleEvidence, storyCompositionFeedback, type StoryCompositionIssue } from './story-composition.ts'
 import { checkClaimStrength } from './story-claim-strength.ts'
 import { reusesNarration } from './story-retelling.ts'
 import { jointOperationIssue } from './story-joint-operation.ts'
@@ -14,6 +17,7 @@ type WholeAnswerInput = {
   context: Record<string, unknown>
   cards: Assertion[]
   primaryIds: string[]
+  compositionEnabled?: boolean
   castNames?: readonly string[]
   intent: StoryIntent
   phase: StoryPhase
@@ -251,7 +255,7 @@ function directSources(brief: unknown, selected: Segment[], prior: Segment[], pr
   return [...chosen]
 }
 
-export async function wholeAnswer({question, language, context, cards, primaryIds, castNames = [], intent, phase}: WholeAnswerInput): Promise<WholeAnswer | undefined> {
+export async function wholeAnswer({question, language, context, cards, primaryIds, castNames = [], intent, phase, compositionEnabled}: WholeAnswerInput): Promise<WholeAnswer | undefined> {
   const sources = finalSources(cards).map((source,i)=>({...source,
     sourceLabel:cards[i].source?.replace(/https?:\/\/\S+/giu,'').slice(0,300),
   }))
@@ -260,6 +264,9 @@ export async function wholeAnswer({question, language, context, cards, primaryId
   if (!primarySources.length) return
   const allowedTypes = ['fact','interpretation',...(intent.counterfactual ? ['hypothesis'] : []),...(intent.mode==='storytelling' ? ['hook'] : [])]
   const location = {workTitle:context.workTitle, edition:context.edition, chapter:context.chapter, scene:context.scene}
+  const tellsStory = compositionEnabled && intent.mode === 'storytelling'
+  const storyPlan = tellsStory ? await planStoryComposition({question,language,context:location,cards,primaryIds,phase}) : undefined
+  const continuity = compositionEnabled ? await makeStoryContinuityPlan({question,cards,primaryIds,castNames,phase}) : undefined
   const sequence = orderGuide(question,cards,context.chapter)
   const bounds = timeBounds(sources)
   const installments = cards.map((card,i)=>installmentKeys([card.title,card.text,sources[i].sourceLabel].join(' ')))
@@ -274,11 +281,13 @@ export async function wholeAnswer({question, language, context, cards, primaryId
     index, type, text, sources: cardIds.map(id => indices.get(id)!),
   }))
   let issues: string[] = []
+  let storyCritique: StoryCompositionIssue[] = []
   let invalidParagraph: Segment | undefined
   let optionalParagraph: Segment | undefined
   let rejectedAnswer: {issues:string[]; items:Segment[]} | undefined
   async function check(stage: string, items: Segment[] | undefined, offered?: Set<string>): Promise<WholeAnswer | undefined> {
     invalidParagraph = undefined
+    storyCritique = []
     if (!items?.length) {
       issues = ['请重写成 JSON segments 数组，每段含允许的 type、简短正文 text、整数下标 sources。事实段只引 fact 类来源；解读段可引事实和解读；避免原段照抄。']
       return
@@ -337,6 +346,28 @@ export async function wholeAnswer({question, language, context, cards, primaryId
       const reversed = presentationOrderIssue(answer,cards)
       if (reversed) { issues=[reversed]; return }
     }
+    if (compositionEnabled) {
+      issues = await checkCausality(stage,question,items,byId,phase)
+      if (!issues.length && continuity) {
+        const review = await checkStoryContinuity({question,cards,items,castNames,plan:continuity,stage,phase})
+        issues = review.issues
+        if (review.invalidSegment !== undefined) invalidParagraph = items[review.invalidSegment]
+      }
+      if (!issues.length && tellsStory) {
+        const args = {stage, question, language, plan:storyPlan, items, cards, phase}
+        let critique = await reviewStoryComposition(args)
+        if (critique.status === 'unavailable') critique = await reviewStoryComposition({...args,stage:stage+'-retry'})
+        if (critique.status === 'revise') {
+          storyCritique = critique.issues
+          issues = storyCompositionFeedback(storyCritique,language)
+        }
+        if (critique.status === 'unavailable') issues = ['未能核实叙述结构。请紧扣最有依据的冲突，重写为能独立读懂的一段。']
+      }
+      if (issues.length) {
+        rejectedAnswer = {issues,items}
+        return
+      }
+    }
     const mayShorten = stage === 'direct-check' && items.length > 1
     const review = await phase(stage, finalVerifierInstructions, 'verifier', {
       ...(mayShorten && {optionalDetail:'仅在问题集中于一个可删的附加段落时，随否决意见返回 omitSegment，即该段从零开始的 index。删去它应仍能回答全部原问；若需要补写内容，省略此字段。'}),
@@ -354,7 +385,15 @@ export async function wholeAnswer({question, language, context, cards, primaryId
     rejectedAnswer = {issues:verdict.issues,items}
   }
   async function edit(stage: string, extra: Record<string, unknown>) {
-    const submitted = await phase(stage, finalEditorInstructions, 'renderer', {...input, evidenceBrief:context.brief, ...(sequence && {orderGuide:sequence}), task:composeTask, ...extra})
+    const focused = stage === 'direct-revise'
+    const editorial = compositionEnabled && !focused ? {
+      ...(storyPlan && {storyPlan}), ...(tellsStory && {storyStyleEvidence:storyCompositionStyleEvidence(cards)}),
+      ...(continuity && {continuity}), ...(storyCritique.length && {storyCritique}),
+    } : {}
+    const instructions = tellsStory ? finalEditorInstructions + '\n' + storyComposerInstructions : finalEditorInstructions
+    const submitted = await phase(stage, instructions, 'renderer', {
+      ...input, evidenceBrief:context.brief, ...(sequence && {orderGuide:sequence}), ...editorial, task:composeTask, ...extra,
+    })
     if (submitted && typeof submitted==='object' && 'segments' in submitted && Array.isArray(submitted.segments)) {
       // Some renderers append an unrequested speculation or teaser. Submit the
       // remaining complete candidate to the whole reviewer, which checks coverage anew.
