@@ -1,0 +1,174 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { checkStoryContinuity, makeStoryContinuityPlan } from '../src/story-continuity.ts'
+
+function passage(position, text, chapter = 'first-watch') {
+  const id = 'archive/1/' + chapter + '/evidence/' + position
+  return {id, kind:'evidence', position, text, title:'记载 ' + position, evidenceIds:[id], assertionType:'fact'}
+}
+
+function fact(text, ...cards) {
+  return {type:'fact',text,cardIds:cards.map(card=>card.id)}
+}
+
+const hidden = '霜后的继承人'
+const noCall = () => assert.fail('an unnecessary model audit was submitted')
+
+test('plans the acquisition context, use, and unknown method as distinct obligations', async () => {
+  const question = '钥匙是如何取得、后来如何使用？'
+  const conflict = passage(1,'程越赶到码头。余舟突然袭击程越，沈青挡在两人中间。船开走时，程越已经拿走了钥匙。')
+  const later = passage(2,'程越用那把钥匙打开了仓房。')
+  const cards = [conflict,later]
+  const rows = [
+    {part:'如何取得',kind:'before',source:0,quote:'余舟突然袭击程越',action:'突然袭击',actor:'余舟'},
+    {part:'如何取得',kind:'before',source:0,quote:'沈青挡在两人中间',action:'挡在两人中间',actor:'沈青'},
+    {part:'如何取得',kind:'action',source:0,quote:'船开走时，程越已经拿走了钥匙',action:'已经拿走了钥匙',actor:'程越'},
+    {part:'后来如何使用',kind:'use',source:1,quote:'程越用那把钥匙打开了仓房',action:'打开了仓房',actor:'程越'},
+  ]
+  const limits = [{part:'如何取得',source:0,quote:'船开走时，程越已经拿走了钥匙',detail:'什么时候下手、具体怎么拿到钥匙'}]
+  const names = ['程越','余舟','沈青',hidden]
+  const plan = await makeStoryContinuityPlan({question,cards,primaryIds:[conflict.id],castNames:names,
+    phase:(stage,instructions,role,payload)=>{
+      assert.equal(stage,'continuity-plan')
+      assert.deepEqual(payload.castNames,['程越','余舟','沈青'])
+      assert.deepEqual(payload.primarySources,[0])
+      return {events:[...rows,{...rows[0],quote:'编造的引文'}],limits}
+    },
+  })
+  assert.deepEqual(plan.events.map(row=>[row.kind,row.action,row.actor]), rows.map(row=>[row.kind,row.action,row.actor]))
+  assert.deepEqual(plan.limits.map(row=>row.detail), [limits[0].detail])
+
+  const first = '船离开前程越已拿到钥匙，具体何时动手、怎么拿到不详。'
+  const last = '后来程越拿钥匙打开仓房。'
+  const actualFirst = '余舟先袭击了程越，沈青随即隔开两人。' + first
+  const covering = (index, segment, text, source = 0, quote = conflict.text) =>
+    ({index,status:'covered',segment,text,source,quote})
+  const report = withContext=>({
+    coverage:[
+      ...(withContext ? [covering(0,0,'余舟先袭击了程越'),covering(1,0,'沈青随即隔开两人')] :
+        [{index:0,status:'missing'},{index:1,status:'missing'}]),
+      covering(2,0,'船离开前程越已拿到钥匙'),
+      covering(3,1,last,1,later.text),
+      covering(4,0,'具体何时动手、怎么拿到不详'),
+    ],
+    identity:[],omissions:[],
+  })
+  const input = {question,cards,castNames:names,plan,stage:'verify'}
+  const bad = await checkStoryContinuity({...input,items:[fact(first,conflict),fact(last,later)],
+    phase:(stage,instructions,role,payload)=>{
+      assert.equal(stage,'verify-continuity')
+      assert.equal(payload.castNames.includes(hidden),false)
+      assert.deepEqual(payload.segments[1].cited,[1])
+      return report(false)
+    },
+  })
+  assert.equal(bad.issues.length,2)
+  assert.match(bad.issues[0],/余舟：突然袭击/u)
+  assert.match(bad.issues[1],/沈青：挡在两人中间/u)
+  const good = await checkStoryContinuity({...input,items:[fact(actualFirst,conflict),fact(last,later)],phase:()=>report(true)})
+  assert.deepEqual(good,{issues:[]})
+})
+
+test('checks the reason for the prior outcome and the immediate reason for defying the rule', async () => {
+  const question = '禁令为什么反而导致合唱者通过？'
+  const first = passage(1,'孟琴先判三人不通过，原因是三人各唱各的。她给了重考机会，要求不得借出乐谱。')
+  const next = passage(2,'谷白仍把乐谱递给纪禾，让他能及时跟上进度。谷白说，纪禾是他们的同伴。')
+  const final = passage(3,'孟琴听出三人已经彼此配合，这才判定他们通过。')
+  const cards = [first,next,final]
+  const rows = [
+    {part:question.slice(0,-1),kind:'reason',source:0,quote:'原因是三人各唱各的',action:'各唱各的'},
+    {part:question.slice(0,-1),kind:'action',source:1,quote:'谷白仍把乐谱递给纪禾',action:'把乐谱递给纪禾',actor:'谷白'},
+    {part:question.slice(0,-1),kind:'result',source:2,quote:'孟琴听出三人已经彼此配合，这才判定他们通过',action:'判定他们通过',actor:'孟琴'},
+  ]
+  const omittedReason = {part:question.slice(0,-1),kind:'reason',source:1,quote:'让他能及时跟上进度',action:'及时跟上进度'}
+  const plan = await makeStoryContinuityPlan({question,cards,primaryIds:[first.id,final.id],phase:()=>({events:rows,limits:[]})})
+  const text = '孟琴先判三人不通过，也不许借出乐谱。谷白还是把谱子借给了纪禾，说他是同伴。孟琴因他们彼此配合让他们通过。'
+  const result = await checkStoryContinuity({question,cards,items:[fact(text,...cards)],plan,stage:'verify',
+    phase:()=>({coverage:[
+      {index:0,status:'missing'},
+      {index:1,status:'covered',segment:0,text:'谷白还是把谱子借给了纪禾',source:1,quote:rows[1].quote},
+      {index:2,status:'covered',segment:0,text:'孟琴因他们彼此配合让他们通过',source:2,quote:rows[2].quote},
+    ],identity:[],omissions:[omittedReason,{...omittedReason,quote:'原文并不存在的原因'}]}),
+  })
+  assert.equal(result.issues.length,2)
+  assert.match(result.issues[0],/理由“各唱各的”/u)
+  assert.match(result.issues[1],/理由“及时跟上进度”/u)
+})
+
+test('rejects purported coverage when the paragraph never uses the cited action or only states a gap', async () => {
+  const question = '火灾是如何发生的？'
+  const start = passage(1,'柴房的灯被沈青碰倒了。')
+  const finish = passage(2,'柴房烧了起来，幸好雨水压住火势。')
+  const cards = [start,finish]
+  const events = [{part:'如何发生',kind:'action',source:0,quote:start.text,action:'碰倒了',actor:'沈青'}]
+  const plan = await makeStoryContinuityPlan({question,cards,primaryIds:[start.id],phase:()=>({events})})
+  const phrase = '具体过程原文没有说。'
+  const input = {question,cards,plan,stage:'verify',items:[fact(phrase,start),fact('柴房烧了起来。',finish)]}
+  for (const row of [
+    {segment:0,text:phrase,source:0,quote:start.text},
+    {segment:1,text:'柴房烧了起来',source:0,quote:start.text},
+    {segment:0,text:'沈青碰倒灯',source:0,quote:start.text},
+  ]) {
+    const result = await checkStoryContinuity({...input,phase:()=>({coverage:[{index:0,status:'covered',...row}],identity:[],omissions:[]})})
+    assert.match(result.issues[0],/碰倒了/u)
+  }
+})
+
+test('binds overt and omitted subjects to what a reader can carry across clauses and paragraphs', async () => {
+  const earlier = passage(4,'顾遥在钟塔里和警卫交手，随后被撞出栏杆。')
+  const later = passage(5,'落地时，他听见怀表的铃声。')
+  const other = passage(2,'苏远一直没有向顾遥提到手伤。')
+  const castNames = ['顾遥','苏远','警卫']
+  const config = {question:'有哪些证据？',cards:[earlier,later,other],castNames,stage:'verify',phase:noCall}
+  for (const items of [
+    [fact('顾遥跟警卫交手。',earlier),fact('苏远没提过手伤；随后被撞出栏杆。',other,earlier)],
+    [fact('顾遥跟警卫交手，苏远没提过手伤。',earlier,other),fact('落地时，他听见怀表的铃声。',later)],
+    [fact('苏远一直没有向顾遥提到手伤；钟塔交手被撞出栏杆后，落地时他听见怀表的铃声。',other,earlier,later)],
+  ]) {
+    const bad = await checkStoryContinuity({...config,items})
+    assert.match(bad.issues[0],/苏远.*顾遥/u)
+    assert.equal(bad.invalidSegment,items.length-1)
+  }
+  for (const items of [
+    [fact('顾遥在钟塔里和警卫交手，随后被撞出栏杆。落地时，他听见怀表的铃声。',earlier,later)],
+    [fact('顾遥跟警卫交手，随后被撞出栏杆。',earlier),fact('落地时，他听见怀表的铃声。',later)],
+    [fact('苏远没提手伤。顾遥与警卫在钟塔交手，随后被撞出栏杆。',other,earlier),fact('落地时，他听见怀表的铃声。',later)],
+  ]) assert.deepEqual(await checkStoryContinuity({...config,items}),{issues:[]})
+})
+
+test('only accepts actor anchors from the same source or immediately preceding source in the same chapter', async () => {
+  const question = '旅客如何离开的？'
+  const earlier = passage(2,'雪停后，罗池独自来到河湾。')
+  const later = passage(3,'他趁雾撑船离开。')
+  const beforeThat = passage(1,'贺羽在看守仓库。')
+  const different = passage(2,'陈湄独自来到河湾。','other-chapter')
+  const cards = [earlier,later,beforeThat,different]
+  const row = {part:'如何离开',kind:'action',source:1,quote:later.text,action:'撑船离开'}
+  function plan(actor, actorSource, actorQuote) {
+    return makeStoryContinuityPlan({question,cards,primaryIds:[later.id],phase:()=>({events:[{...row,actor,actorSource,actorQuote}]})})
+  }
+  assert.equal((await plan('罗池',0,earlier.text)).events[0].actor,'罗池')
+  assert.equal((await plan('贺羽',2,beforeThat.text)).events[0].actor,undefined)
+  assert.equal((await plan('陈湄',3,different.text)).events[0].actor,undefined)
+  assert.equal((await plan(hidden,0,earlier.text)).events[0].actor,undefined)
+})
+
+test('simple questions skip planning and an empty or unusable plan leaves whole-answer review available', async () => {
+  const cards = [passage(1,'阿盈在灯塔工作。')]
+  const items = [fact('阿盈在灯塔工作。',...cards)]
+  const question = '阿盈在哪里工作？'
+  const plan = await makeStoryContinuityPlan({question,cards,primaryIds:[cards[0].id],phase:noCall})
+  assert.deepEqual(plan,{events:[],limits:[]})
+  assert.deepEqual(await checkStoryContinuity({question,cards,items,plan,stage:'verify',phase:noCall}),{issues:[]})
+  const invalid = await makeStoryContinuityPlan({question:'阿盈是如何到达的？',cards,primaryIds:[cards[0].id],phase:()=>({events:[{source:3}]})})
+  assert.deepEqual(invalid,{events:[],limits:[]})
+})
+
+test('treats subjects embedded under a reported action as distinct from the subject of that action', async () => {
+  const rescue = passage(1,'车夫已经被周勤抓住，从此失了消息。')
+  const report = passage(2,'许菲得到消息，得知车夫已被周勤抓住。')
+  const items = [fact('许菲得到消息，得知车夫已被周勤抓住。',rescue,report)]
+  const result = await checkStoryContinuity({question:'许菲得知什么？',cards:[rescue,report],items,
+    castNames:['车夫','周勤','许菲'],stage:'verify',phase:noCall})
+  assert.deepEqual(result,{issues:[]})
+})
