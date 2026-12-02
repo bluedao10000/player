@@ -155,7 +155,7 @@ test('unsupported citations and empty evidence safely produce an insufficiency r
   for (const fixture of [{ cardIds: ['invented'] }, { cards: [] }, { supported: false, cardIds: [card.id] }]) {
     const { post } = await setup(t, fixture)
     assert.deepEqual(await (await post(input())).json(), {
-      answer: '还没找到能回答这个问题的出处，网上也没查到。',
+      answer: '作品里和网上都没找到能确认这个细节的出处。',
       cardIds: [], webStatus: 'no_results',
       events: [{ tool, count: 1 }, { tool: 'search_web', count: 1 }],
     })

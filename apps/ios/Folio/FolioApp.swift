@@ -96,7 +96,7 @@ struct DirectoryView: View {
           NavigationLink {
             ReaderWebPage()
           } label: {
-            Label("作品知识库", systemImage: "books.vertical").foregroundStyle(mist)
+            Label("查作品", systemImage: "books.vertical").foregroundStyle(mist)
           }
           ReaderSection(title: "作品世界") {
             if filtered.isEmpty { ContentUnavailableView.search(text: query) }

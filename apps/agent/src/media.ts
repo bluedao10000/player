@@ -22,7 +22,7 @@ const refHash =
 const hash = (buf: Buffer) => createHash('sha256').update(buf).digest('hex')
 const scenes = [
   '清晨的白帆港刚亮起来。阿澪沿码头送信，步子带动腰侧的棕色邮包；海面反光轻轻托亮帽檐下的脸。',
-  '雨夜的渡口，渡船已经离岸。阿澪在暖色路灯下回望，帽檐的雨珠接住灯光，目光追到暗下去的船影。',
+  '雨夜的渡口，渡船已经离岸。阿澪在暖色路灯下回望，灯光照亮帽檐的雨珠，她望着远处的船影。',
   '渡船舷梯旁，阿澪捏住旧信一角，低头细看褪色的邮戳。从眼睛顺着手指看到信封上的圆印，印记只画形状。',
 ]
 const cameras = [
@@ -325,6 +325,8 @@ export function generationPrompt(j: Job) {
   const portrait = isPortrait(j)
   const wide = isBebopScene(j)
   const use = placement(j)
+  const source = j.art?.anchor?.source
+  const correction = source ? j.reason.replaceAll(source, '本段原文') : j.reason
   return [
     j.art?.placement ? `为《${j.art.series}》画一幅作品导读插画。` : portrait ? `为《${j.art?.series ?? '星际牛仔'}》画一张方形单角色肖像。`
       : wide ? `为《${j.art?.series ?? '星际牛仔'}》画一幅横向分集插画。` : '为《潮汐邮局》画一幅阿澪的竖幅角色页插画。',
@@ -333,9 +335,9 @@ export function generationPrompt(j: Job) {
     sceneBrief(j),
     j.art?.anchor && anchorInstructions(j.art.anchor),
     j.art?.companion && '参考图左侧为' + (j.art.referenceName ?? j.art.character) + '，右侧为' + (j.art.companion.name ?? j.art.companion.character) + '。只将这两格用于识别人脸、衣装与体态。成品是完整的一个场景。',
-    '认准参考图中这个版本的角色：保留外形比例、配色和标志性细节，沿用本作的线条、明暗分块与材质。重新安排镜头与姿态，不照抄参考图站姿。',
+    '按参考图保留这一版角色的外形比例、配色和标志性细节，沿用本作的线条、明暗分块与材质。重新安排镜头与姿态，不照抄参考图站姿。',
     use && !['portrait', 'scene', 'chapter'].includes(use) ? '' : portrait
-      ? '抓一个表情刚有变化的瞬间：视线先让人读懂情绪，背景用环境色拉开轮廓。胸像居中，面部约占画面一半，头部轮廓和关键配饰都留在圆形头像安全区。原件是满版方画，背景色与环境延伸到四角；圆形蒙版由网页裁出，原画不画圆框、圆盘或白角。非人角色按原本形态取景。'
+      ? '让角色看向与场景有关的位置，用眉眼表现表情的变化。让背景与头部轮廓有明暗对比。胸像居中，面部约占画面一半，头部轮廓和关键配饰都留在圆形头像安全区。原件是满版方画，背景色与环境延伸到四角；圆形蒙版由网页裁出，原画不画圆框、圆盘或白角。非人角色按原本形态取景。'
       : [
           (wide ? [
             '平视中景，先看清角色在做什么，再从背后的环境认出地点。',
@@ -347,7 +349,7 @@ export function generationPrompt(j: Job) {
             : '附图是阿澪唯一的角色设定：保留年龄、脸型、棕色短发、带圆形徽章的深蓝邮差帽、制服和棕色邮包。脸在上方三分之一，手与动作集中在中上部，下方留出排字安全区。',
         ].join('\n'),
     '交付单幅完整原画，无文字、无水印、无边框或分格。',
-    j.round > 1 ? '按上一轮指出的位置修正：' + j.reason : '',
+    j.round > 1 ? '按上一轮指出的位置修正：' + correction : '',
   ].filter(Boolean).join('\n')
 }
 
@@ -423,7 +425,7 @@ async function generate(j: Job) {
     p.gateway,
   )
   const sha = hash(bytes)
-  await save(name + '.prompt.json', Buffer.from(JSON.stringify({ sha, prompt })))
+  await save(name + '.prompt.json', Buffer.from(JSON.stringify({ sha, prompt, anchor: j.art?.anchor })))
   await save(name, bytes)
   return { image: name, sha, prompt_sha: hash(Buffer.from(prompt)) }
 }
@@ -518,7 +520,8 @@ export function reviewPrompt(j: Job) {
   return [
     `核对《${j.art?.series ?? (portrait || isBebopScene(j) ? '星际牛仔' : '潮汐邮局')}》的${portrait ? '角色肖像' : '场景插画'}：${sceneBrief(j)}`,
     j.art?.edition && '版本：' + j.art.edition + '。',
-    j.art?.anchor ? anchorInstructions(j.art.anchor) : '',
+    j.art?.anchor && anchorInstructions(j.art.anchor),
+    j.art?.anchor && '出处定位：' + j.art.anchor.source,
     j.art?.companion ? '核对参考图左右两名人物是否各自保留了原本的脸、服装、站位和可辨动作。' : '',
     placement(j) ? artPlacements[placement(j)!].brief : '',
     '第一图是角色与本作画风的参照；第二图是候选原画；第三图是页面实装预览。逐项检查：',

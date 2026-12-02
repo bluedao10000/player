@@ -34,6 +34,14 @@ export function readableChapters(world: WorldOverview) {
   return [...chapters.values()].filter((c): c is ChapterCard => c !== null)
 }
 
+export function scopeOf(world: WorldOverview, chapterCount = readableChapters(world).length) {
+  const scope = world.completed_scope
+  if (world.work.format === 'film' && (scope || chapterCount)) return '全片可聊'
+  if (!scope) return chapterCount ? `可聊 ${chapterCount} 篇` : ''
+  const episodes = scope.first === scope.last ? scope.first : `${scope.first}–${scope.last}`
+  return `可聊第 ${episodes} 集`
+}
+
 export function mentionedCharacters(world: WorldOverview, text: string) {
   return world.characters.filter(p => p.name?.trim() && text.includes(p.name) &&
     world.characters.filter(other => other.name === p.name).length === 1).map(p => p.slug)
@@ -62,7 +70,7 @@ function editionPlan(world: WorldOverview, chapters: ChapterCard[]) {
   const premise = world.reader_intro?.premise?.trim() || work.intro?.trim()
   const setting = world.reader_intro?.setting?.trim() || world.world_setting?.trim()
   const text = first?.intro?.trim() || (first ? premise || `从《${first.title}》开始读。` :
-    (premise || setting || world.characters.length ? `先认识《${work.title}》。` : '这里还没有可读的章节。'))
+    (premise || setting || world.characters.length ? `先认识《${work.title}》。` : '章节还在整理中。'))
   const chapterTopics = questionsFor(chapters, 5, c => c.title,
     name => original ? `带我看看《${name}》这段` : `《${name}》一开场发生了什么？`,
     (c, i) => c.label || `第 ${i + 1} 篇`, (chapter, question) => ({ kind: 'chapter', chapter, question }))

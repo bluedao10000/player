@@ -436,7 +436,7 @@ function ExplorationPanel({
             </article>
           ))}
           {!session && !connectionIssue && <p className="exploration-meta">正在打开对话…</p>}
-          {session && !attempt && turns.length === 0 && <p className="exploration-meta">哪段没看懂，或是哪个角色让你在意？从那里聊起。</p>}
+          {session && !attempt && turns.length === 0 && <p className="exploration-meta">你想聊哪段剧情，或是哪个角色？</p>}
         </div>
       )}
       <div className="exploration-dock" ref={dock}>

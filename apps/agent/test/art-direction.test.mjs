@@ -45,8 +45,13 @@ test('Pi binds two independent portrait digests in order and keeps the evidence 
     anchor:{chapter:'letter',scene:'arrival',place:'码头',source:'guide-1#3',quote:'旅人和邮差走进邮局。',cast:['旅人','邮差']}}
   const job={batch:'cfg-1',slot:1,round:1,focus:50,reason:'',step:'reference',art}
   for(const prompt of [generationPrompt(job),reviewPrompt(job)]){
-    assert.match(prompt,/guide-1#3/); assert.match(prompt,/旅人和邮差走进邮局/); assert.match(prompt,/TV 样版/)
+    assert.match(prompt,/旅人和邮差走进邮局/); assert.match(prompt,/TV 样版/)
   }
+  assert.doesNotMatch(generationPrompt(job), /出处定位|guide-1#3/)
+  assert.match(reviewPrompt(job), /出处定位：guide-1#3/)
+  const redraw = generationPrompt({ ...job, round: 2, reason: 'guide-1#3 中两人还在走向柜台' })
+  assert.doesNotMatch(redraw, /guide-1#3/)
+  assert.match(redraw, /两人还在走向柜台/)
   assert.match(generationPrompt(job),/左侧为旅人，右侧为邮差/)
   await assert.rejects(mediaStatus(harness,{...job,art:{...art,placement:'portrait'}}),/无效图片任务/)
   const settled=async input=>{
@@ -65,4 +70,43 @@ test('Pi binds two independent portrait digests in order and keeps the evidence 
   const sample=x=>[...data.subarray((300*info.width+x)*3,(300*info.width+x)*3+3)]
   assert.ok(sample(240)[0]>sample(240)[2]);assert.ok(sample(720)[2]>sample(720)[0])
   assert.deepEqual(await settled(job),receipt)
+
+  // Exercise the same multipart request and on-disk receipt as a generation worker.
+  const { openUsage } = await import('../src/model-api.ts')
+  openUsage(dir)
+  const generatedImage = await sharp({ create: { width: 1536, height: 1024, channels: 3, background: '#345' } }).png().toBuffer()
+  const settings = {
+    MEDIA_AI_MODE: 'direct', MEDIA_AI_API_KEY: 'test', MEDIA_AI_BASE_URL: 'https://images.test/v1',
+    VISION_AI_API_KEY: 'test', VISION_AI_BASE_URL: 'https://vision.test/v1',
+  }
+  for (const [key, value] of Object.entries(settings)) {
+    const original = process.env[key]
+    process.env[key] = value
+    t.after(() => {
+      if (original === undefined) delete process.env[key]
+      else process.env[key] = original
+    })
+  }
+  let sentPrompt, sentReview
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    if (url === 'https://vision.test/v1/responses') {
+      sentReview = JSON.parse(init.body).input[0].content[0].text
+      const verdict = { violations: [], reason: '两位人物的步态与原句相符。', focus: 50 }
+      return Response.json({ output: [{ content: [{ text: JSON.stringify(verdict) }] }] })
+    }
+    assert.equal(url, 'https://images.test/v1/images/edits')
+    sentPrompt = init.body.get('prompt')
+    return Response.json({ data: [{ b64_json: generatedImage.toString('base64') }] })
+  })
+  const generated = await settled({ ...job, step: 'generate', referenceSHA: receipt.result.reference_sha })
+  assert.equal(generated.state, 'done', JSON.stringify(generated))
+  const saved = JSON.parse(await readFile(join(dir, generated.result.image + '.prompt.json'), 'utf8'))
+  assert.equal(sentPrompt, generationPrompt(job))
+  assert.equal(saved.prompt, sentPrompt)
+  assert.deepEqual(saved.anchor, art.anchor)
+  assert.equal(saved.sha, createHash('sha256').update(generatedImage).digest('hex'))
+  assert.equal(generated.result.prompt_sha, createHash('sha256').update(sentPrompt).digest('hex'))
+  const reviewed = await settled({ ...job, step: 'review', referenceSHA: receipt.result.reference_sha })
+  assert.equal(reviewed.state, 'done', JSON.stringify(reviewed))
+  assert.equal(sentReview, reviewPrompt(job))
 })

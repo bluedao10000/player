@@ -5,11 +5,11 @@ import type { ExplorationPosition, ExplorationQuestion, ExplorationTurn } from '
 import { Layout, SectionHeader } from '../post/design'
 import { Icon } from '../post/icons'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerControls } from './chat-composer'
-import { getStoryGuide } from './work-chat-data'
+import { getStoryGuide, scopeOf } from './work-chat-data'
 import { AnswerContent, CitedWebPages, LocalCitations, ResearchPanel, searchProgress } from './answer-research'
 import { AnswerGallery } from './answer-gallery'
 import { nextStoryQuestions } from './answer-materials'
-import { scopeOf, StoryClues, WorkInfo } from './work-chat-panels'
+import { StoryClues, WorkInfo } from './work-chat-panels'
 
 const sheetLabels = { work: '看作品', research: '看出处', clues: '剧情线索', setting: '故事背景', topics: '挑个话题' }
 type Sheet = keyof typeof sheetLabels
@@ -61,8 +61,8 @@ export function WorkChat({
       guide.groups.map(group => group.questions[i]).filter(Boolean)).flat(),
   ]))
   const scopedQuestions = scene ? [
-    '这一幕里发生了什么？', '谁出现在这一幕？', '这一幕里的人为什么来到这里？',
-  ] : lockChapter ? ['这一章开场发生了什么？', '这段剧情有哪些关键人物？', '按先后顺序梳理这一章。'] : undefined
+    '这场戏讲了什么？', '这场戏里有谁？', '他们怎么会到这里来？',
+  ] : lockChapter ? ['开头讲的是哪件事？', '这段主要讲谁？', '这几件事，哪件先发生？'] : undefined
   const topicGroups = scopedQuestions ? [{ title: scene?.title ?? chapter?.title ?? '当前章节', questions: scopedQuestions }] : topics
   const suggestions = scopedQuestions ?? Array.from({ length: Math.min(3, shortcuts.length) }, (_, i) => shortcuts[(offset + i) % shortcuts.length])
   const optimistic = pending && !turns.some(turn => turn.id === pending.id) ? pending : undefined
@@ -229,7 +229,7 @@ export function WorkChat({
     <div className="wc-left"><aside className="wc-side" aria-label="作品导航">{info}</aside>{navigation}</div>
     <section className={hasMessages ? "wc-center" : "wc-center wc-empty"} aria-label="作品故事">
       <header className="wc-head"><div><h1>{work.title}</h1><small>{work.edition_label}</small></div>
-        <span className="wc-scope">{scopeOf(world)}</span>
+        <span className="wc-scope">{scopeOf(world) || '聊这部'}</span>
         <nav className="wc-actions" aria-label="作品与线索">
           <a className="wc-overview-link" href={overviewHref}><Icon name="left" size={13}/>作品概览</a>
           <span className="wc-tools">{(['work', 'clues'] as const).map((name, i) =>
@@ -277,12 +277,12 @@ export function WorkChat({
             sizes="112px" width={112} height={70} alt={scene.image_caption || scene.title}/>}
           {scene && <small>{[chapter?.label, scene.place].filter(Boolean).join(' · ')}</small>}
           <h2>{scene?.title || chapter?.title || guide.opening.title}</h2>
-          <p>{scene ? '可以从这一幕的人物或行动聊起。' : workOnly ? '想聊角色，还是想知道故事的来头？这里找不到的线索，会再上网查。' : chapter?.intro || guide.opening.text}</p>
+          <p>{scene ? '想聊谁？也可以问一个没看懂的动作。' : workOnly ? '可以问角色，也可以问故事背景。找不到出处时会再上网查。' : chapter?.intro || guide.opening.text}</p>
         </div>}
         {(primary || turns.length > 0 || hasChapters || workOnly) && <ChatComposer ref={form} controls={controls} send={ask}
           label={`关于《${work.title}》的问题`} placeholder={hasMessages ? '接着聊点什么…' : workOnly ? '关于这部作品，你想知道什么？' : '想聊哪段剧情，或者哪个角色？'}>
           {hasMessages && !!topicGroups.length && <button type="button" className="wc-browse" aria-haspopup="dialog" onClick={() => show('topics')}><Icon name="book" size={15}/>挑个话题</button>}
-          <small>{signedIn ? '想看时间线？可以直接问。' : loading ? '' : '登录开聊，下次还能接着聊。'}</small>
+          <small>{signedIn ? '也可以按时间线聊。' : loading ? '' : '登录开聊，下次还能接着聊。'}</small>
         </ChatComposer>}
         {!hasMessages && suggestions.length > 0 && <nav className="wc-shortcuts" aria-label="快捷提问">
           {suggestions.map(q => <button type="button" key={q} disabled={locked} onClick={() => ask(q)}>

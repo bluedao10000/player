@@ -25,10 +25,12 @@ test('static work pages show only the opening scene illustration and keep later 
   assert.ok(html.includes(pic) && !html.includes(later))
   assert.match(html, /车站入口 · AI 场景插画/)
   assert.match(html, /<details><summary>更多场景<\/summary>.*\/scene\/ending/)
-  assert.match(html, /第 1–2 集/)
+  assert.match(html, /可聊第 1–2 集/)
   assert.match(html, /chapter\/one">开始阅读/)
+  world.completed_scope.last = 1
+  assert.match(await render(), /可聊第 1 集/)
   world.scenes = []
   world.storylines = []
   world.completed_scope = null
-  assert.doesNotMatch(await render(), /开始阅读|已收录第|开场场景|更多场景/)
+  assert.doesNotMatch(await render(), /开始阅读|可聊第|开场场景|更多场景/)
 })

@@ -16,6 +16,7 @@ import (
 
 	"github.com/golang-jwt/jwt/v5"
 
+	billingquery "anime-agent/api/internal/repository/queries/billing"
 	"anime-agent/api/internal/testsupport"
 	sqltest "anime-agent/api/internal/testsupport/fixtures"
 )
@@ -132,5 +133,42 @@ func TestStoreReceiptPeriods(t *testing.T) {
 	var overlapping bool
 	if e := db.QueryRow(ctx, sqltest.HasOverlappingPeriods).Scan(&overlapping); e != nil || overlapping {
 		t.Fatal("overlapping membership periods", e)
+	}
+}
+
+func TestLateStoreRestorePreservesBothPaidPeriods(t *testing.T) {
+	db := testsupport.Database(t)
+	ctx := context.Background()
+	t.Setenv("STOREKIT_ENVIRONMENT", "Sandbox")
+	var owner, order string
+	if err := db.QueryRow(ctx, sqltest.CreateStoreReader).Scan(&owner); err != nil {
+		t.Fatal(err)
+	}
+	applePurchase := time.Date(2025, time.June, 1, 0, 0, 0, 0, time.UTC)
+	alipayPayment := applePurchase.Add(24 * time.Hour)
+	if err := db.QueryRow(ctx, sqltest.CreateHistoricalPlusOrder, owner, alipayPayment).Scan(&order); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec(ctx, billingquery.ActivatePaidPeriod, order, "audit-trade", alipayPayment, owner); err != nil {
+		t.Fatal(err)
+	}
+	receipt := StoreTransaction{
+		TransactionID: "123456", ProductID: storeBundle + ".plus.30days", BundleID: storeBundle,
+		Type: "Non-Renewing Subscription", Environment: "Sandbox", AppAccountToken: owner,
+		Price: 20000, Currency: "CNY", Quantity: 1, PurchaseDate: applePurchase.UnixMilli(),
+		SignedDate: alipayPayment.Add(24 * time.Hour).UnixMilli(),
+	}
+	for _, step := range []string{"first restore", "same receipt replayed"} {
+		if err := RecordStore(ctx, db, receipt, owner, false); err != nil {
+			t.Fatal(step, err)
+		}
+		var periods int
+		var coveredHours float64
+		if err := db.QueryRow(ctx, sqltest.PaidPeriodCoverage, owner).Scan(&periods, &coveredHours); err != nil {
+			t.Fatal(step, err)
+		}
+		if periods != 2 || coveredHours != 60*24 {
+			t.Errorf("%s: got %d paid periods covering %g days, want 2 covering 60 days", step, periods, coveredHours/24)
+		}
 	}
 }

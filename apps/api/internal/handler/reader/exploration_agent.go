@@ -299,7 +299,7 @@ func (s service) runExploration(ctx context.Context, reader string, job exploreJ
 		case searchFailed && !searched:
 			out.Answer = "这个细节还没法确认，网页也暂时查不了。可以晚点再问。"
 		case searched && !hadWebResults:
-			out.Answer = "还没找到能回答这个问题的出处，网上也没查到。"
+			out.Answer = "作品里和网上都没找到能确认这个细节的出处。"
 		case searched:
 			out.Answer = "找到了相关网页，但还不能确认你问的这一点。"
 		default:
