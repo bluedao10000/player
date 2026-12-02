@@ -59,11 +59,15 @@ curl -fsS -H "Authorization: Bearer $IMAGE_API_TOKEN" \
 
 ## AI
 
-OpenAI 图片生成和编辑复用 Agent 的 `MEDIA_AI_*` 与 Magpie 图像路由约定，视觉分析使用 Agent 的 `VISION_AI_*` 和 Responses API。Gemini 需配置 `GEMINI_API_KEY` 和启用的视觉或图像模型。密钥从服务端环境读取。工作流及消费回执保存在本地 SQLite，现有 Agent 和 Gin 计费系统无需接入即可运行该服务。
+火山方舟出图使用 `ARK_API_KEY` 和 `MEDIA_AI_MODE=ark`，默认模型 `doubao-seedream-5-5-261028`，可用 `ARK_IMAGE_MODEL` 指定。未设置模式且只有方舟出图密钥时会自动选方舟。生成与参考图编辑都向北京方舟的图像生成接口发送 JSON，参考图以资产的 MIME 和 Base64 数据传入。省略 `size` 时为 `1024x1024`，也可传 `1024x1536`、`1536x1024` 或 `1K`、`1.5K`、`2K`。方舟编辑仅接收完整参考图，提交 `mask_id` 会返回 HTTP 400。[方舟图片生成 API](https://console.volcengine.com/ark/region%3Acn-beijing/docs/image-generation-api)
+
+视觉分析可单独设置 `VISION_AI_PROVIDER=deepseek` 与 `DEEPSEEK_API_KEY`，使用官方 Responses API，默认模型为 `deepseek-flash`。只配置方舟和 DeepSeek 两把密钥时，视觉分析也会自动选择 DeepSeek。历史配置若已将 `VISION_AI_BASE_URL` 指向 DeepSeek 官方域名，可继续使用配套的 `VISION_AI_API_KEY`。若设置了 `VISION_AI_MODEL`，请指定账户可用的视觉模型。[DeepSeek 图片输入](https://api-docs.deepseek.com/guides/responses_api/#image-input)
+
+OpenAI 图片生成和编辑复用 Agent 的 `MEDIA_AI_*` 与 Magpie 图像路由约定，视觉分析使用 Agent 的 `VISION_AI_*` 和 Responses API。Gemini 需配置 `GEMINI_API_KEY` 和启用的视觉或图像模型。密钥从服务端环境读取。本服务在 SQLite 保存任务的供应商、模型、上游请求 ID、尝试次数及结果。Pi 模型用量账本独立统计经 Agent 发出的调用。
 
 分析请求传 `asset_id` 和可选描述提示。生成请求传 `prompt`，编辑传 `asset_id` 和 `prompt` 或 `task`。OpenAI 编辑可传同尺寸 PNG 的 `mask_id`。去背景和修复由生成模型按提示完成，结果质量和透明输出取决于所选模型。AI 输入单图限 8 MiB、1200 万像素、单边 4096，仅从资产目录读取。供应商出图通过同一套格式和尺寸验证，生成独立私有资产，编辑结果保留 `source_asset_id`。分析结果保存在任务 JSON 中。
 
-单次上游请求限时 180 秒，最多尝试三次。429、连接失败和部分分析服务错误可重试。遇到出图响应超时、服务端结果不明或进程重启时，任务进入可查询的失败状态，以避免自动重复付费。未领取的排队任务继续运行。可用 `IMAGE_AI_WORKERS=0` 暂停领取任务。
+单次上游请求限时 180 秒，最多尝试三次。429、连接失败和部分分析服务错误可重试。遇到出图响应超时、服务端结果不明或进程重启时，任务进入可查询的失败状态，以避免自动重复付费。未领取的任务按入队时保存的供应商和模型执行。切换供应商或模型后，缺少原配置的历史任务会以 `provider_configuration_changed` 结束。可用 `IMAGE_AI_WORKERS=0` 暂停领取任务。
 
 ## 备份与恢复
 

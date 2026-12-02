@@ -21,7 +21,13 @@ evals/.venv/bin/pip install deepeval
 evals/.venv/bin/deepeval test run evals/test_reader_answer.py
 ```
 
-模型复用根目录 `.env` 的 `CONTENT_AI_BASE_URL` / `CONTENT_AI_MODEL` / `CONTENT_AI_API_KEY`，不需要额外账号。
+评测需要仓库指定的 Node 24，使用 Agent 的 `contentConfig` 读取根目录 `.env`。终端环境变量优先。
+
+- 直连 DeepSeek 使用 `CONTENT_AI_PROVIDER=deepseek` 和 `DEEPSEEK_API_KEY`，默认模型为 `deepseek-flash`。通过 `CONTENT_AI_MODEL` 指定回答模型，通过 `CONTENT_AI_REVIEW_MODEL` 指定裁判。未指定裁判时使用回答模型。
+- 原有 OpenAI 与兼容端点沿用项目的 `CONTENT_AI_BASE_URL`、`CONTENT_AI_API_KEY` 和 `CONTENT_AI_PROTOCOL`。独立兼容端点使用该端点自己的密钥。
+- Magpie 使用 `CONTENT_AI_MODE=magpie`、`MAGPIE_CONTENT_MODEL` 与可选的 `MAGPIE_CONTENT_REVIEW_MODEL`，保留完整供应商路由。
+
+运行 `node --test evals/test-model.mjs` 可用模拟回包离线验证路由和协议。真实评测直接向所选供应商发请求，产生供应商用量。
 `deepeval login` 不是必需的；登录后同样的结果会上报到 Confident AI 看板。
 
 ## 指标
@@ -35,7 +41,7 @@ evals/.venv/bin/deepeval test run evals/test_reader_answer.py
 | `JsonCorrectnessMetric` | 确定性 | 输出符合 `AnswerContract` | 1.0 |
 | `CitationGroundingMetric` | 确定性 | `cardIds` 全部来自本回合证据，且与 `supported` 一致 | 1.0 |
 
-前四个走 `judge.py` 里的 `ProjectModel`（chat.completions）；后两个不花 token。
+前四个指标调用 `judge.py` 里的 `ProjectModel`，使用所选路由的 Chat Completions 或 Responses。后两个指标在本地计算。
 
 ## 用例
 
@@ -52,9 +58,10 @@ evals/.venv/bin/deepeval test run evals/test_reader_answer.py
 
 ## 文件
 
-- `app.py` — 被测应用，用 responses 协议调 `CONTENT_AI_*`
+- `app.py` — 被测应用，以内容模型根据证据生成回答
 - `prompts.py` — 逐条抄自 `exploration.ts` 的系统提示词（唯一改动见文件头注释）
-- `judge.py` — 裁判模型，复用同一个端点
+- `judge.py` — DeepEval 裁判模型
+- `model.mjs` — 复用生产配置选择模型、凭据与协议
 - `dataset.py` — 用例与证据卡，`prefetch()` 并行跑一遍应用
 - `metrics.py` — 指标定义，含自定义 `CitationGroundingMetric`
 - `test_reader_answer.py` — pytest 套件，`deepeval test run` 入口
@@ -75,4 +82,4 @@ evals/.venv/bin/deepeval test run evals/test_reader_answer.py
 
 - 提示词是拷贝而非 import：`exploration.ts` 改动后需要同步 `prompts.py`，否则评的不是线上行为。
 - 单轮：多轮追问、`artifact` 制卡、外部补查（`needsWeb`）暂未覆盖。
-- 裁判模型与被测模型同源同版本，打分偏宽松，`GEval` 已用 `evaluation_steps` 收紧口径。
+- 首跑使用同一个模型回答和评分，打分偏宽松，`GEval` 已用 `evaluation_steps` 收紧口径。

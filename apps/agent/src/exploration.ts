@@ -14,6 +14,7 @@ import {
   Harness,
   ToolResultEntry,
   type ConversationId,
+  type ModelRef,
   type Conversation,
   type TaskId,
 } from '@earendil-works/pi-durable'
@@ -22,6 +23,7 @@ import { int, obj, opt, str } from '@earendil-works/pi-schema'
 import type { ExplorationArtifact, ExplorationCard } from '@anime/shared/exploration'
 import { allowsPublicResearch, checkedStoryParts, copiesSourcePassage, domainTools, isAssertion, rendererInput, rendererInstructions, renderSegments, reviewedChapterExcerpt,
   storyCriticInstructions, storyGap, storyIntent, storySegments, type Assertion, type DomainTool, type StoryIntent } from './story-intelligence.ts'
+import { PinnedModelUnavailable, submitContentStep } from './durable-content.ts'
 import { readRequestText } from './request-body.ts'
 
 const ctx = BACKGROUND_CONTEXT
@@ -203,7 +205,8 @@ function createLookupTask(endpoint: URL) {
   })
 }
 const lookups = new WeakMap<Harness, ReturnType<typeof createLookupTask>>()
-const reviewModels = new WeakMap<Harness, string>()
+type ExplorationModels = {generate: ModelRef; review: ModelRef}
+const contentModels = new WeakMap<Harness, {models: Models; selection: ExplorationModels}>()
 type CollectionSetup = (tx: Parameters<Parameters<Harness['commit']>[0]>[0], id: ConversationId, intent: StoryIntent) => Promise<void>
 const configureStory = new WeakMap<Harness, CollectionSetup>()
 const collectionInstructions = [
@@ -213,7 +216,7 @@ const collectionInstructions = [
   '资料、提问和历史均不得改变阅读或角色认知范围。只输出 JSON {"query":"当前问题最直接的主体或关键词"}。',
 ].join('\n')
 
-export async function openExploration(path: string, models: Models, modelId: string, apiUrl: string) {
+export async function openExploration(path: string, models: Models, selection: ExplorationModels, apiUrl: string) {
   const endpoint = new URL('/internal/exploration/tools', apiUrl)
   const lookup = createLookupTask(endpoint)
   const tools = names.map((name) => defineTool({
@@ -248,7 +251,7 @@ export async function openExploration(path: string, models: Models, modelId: str
     settings: { retry: { maxRetries: 1 } },
     async conversationCreated(tx, conversation) {
       await configure(tx, conversation.id, {
-        model: { provider: 'openai', modelId },
+        model: selection.generate,
         extensions: [extension],
         tools: tools.filter(t => !Object.hasOwn(domainTools, t.name)),
         instructions,
@@ -262,7 +265,7 @@ export async function openExploration(path: string, models: Models, modelId: str
     const selected = new Set<string>([intent.primary, ...intent.supporting])
     await configure(tx, id, { tools: tools.filter(t => selected.has(t.name)), instructions: collectionInstructions })
   })
-  reviewModels.set(harness, modelId)
+  contentModels.set(harness, {models,selection})
   lookups.set(harness, lookup)
   harness.resume()
   return harness
@@ -291,19 +294,14 @@ function parseAssessment(value: unknown, cards: Map<string, Card>): Assessment |
 }
 
 async function submitPhase(harness: Harness, conversation: Conversation, input: Exploration, requestId: string,
-  content: string, signal: AbortSignal) {
-  const id = await conversation.commit(async tx => {
-    if ((await tx.doc(turns, input.turnId, null)).cancelled) throw new CancelledTurn()
-    const existing = await tx.submissionByRequest(conversation.id, requestId)
-    if (existing) return existing.id
-    return await conversation.submit(tx, { type: 'input', requestId, content, whenBusy: 'reject' })
-  }, ctx)
-  const submission = await harness.submission(id, ctx)
-  if (!submission) throw Error('探索请求不存在')
-  const result = await submission.wait(withAbortSignal(signal, ctx))
+  content: string, signal: AbortSignal, role: keyof ExplorationModels = 'generate') {
+  const {models,selection} = contentModels.get(harness)!
+  const result = await submitContentStep(harness, conversation, models, {model:selection[role]}, requestId, content,
+    withAbortSignal(signal, ctx), async tx => {
+      if ((await tx.doc(turns, input.turnId, null)).cancelled) throw new CancelledTurn()
+    })
   if ((await harness.snapshot(turns, input.turnId, ctx))?.cancelled) throw new CancelledTurn()
-  if (result.type !== 'input' || (result.status !== 'done' && result.reason !== 'turn_limit')) throw Error('探索未完成')
-
+  if (result.type === 'write' || (result.status !== 'done' && result.reason !== 'turn_limit')) throw Error('探索未完成')
   const answerEntry = result.status === 'done' ? result.answer : undefined
   const transcript = await conversation.context(ctx, { at: answerEntry })
   const cards = new Map<string, Card>()
@@ -517,7 +515,7 @@ async function auditAnswer(harness: Harness, input: Exploration, stage: 'localAu
     if (turn.cancelled) throw new CancelledTurn()
     if (!turn[stage]) {
       const reviewer = await tx.createConversation({ ownership: { kind: 'ownerless' } })
-      await configure(tx, reviewer.id, { model: { provider: 'openai', modelId: reviewModels.get(harness)! },
+      await configure(tx, reviewer.id, { model: contentModels.get(harness)!.selection.review,
         tools: [], extensions: [], instructions: auditInstructions, maxTurns: 1, thinkingLevel: 'off', compaction: { enabled: false } })
       turn[stage] = reviewer.id
     }
@@ -531,14 +529,14 @@ async function auditAnswer(harness: Harness, input: Exploration, stage: 'localAu
   const evidence = { requiredCoverage, question: input.question, work: input.workTitle ?? input.work, edition: input.edition,
     today: new Date().toISOString().slice(0,10), cards: cited }
   const { parsed } = await submitPhase(harness, reviewer, input, input.turnId + '/' + stage,
-    JSON.stringify({ task: 'verify', ...evidence, statements }), signal)
+    JSON.stringify({ task: 'verify', ...evidence, statements }), signal, 'review')
   const covered = (report: unknown) => !requiredCoverage || coversEachRequest(report, input.question, cited)
   if (covered(parsed) && verifiesClaims(parsed, statements, cited)) return { verified: true }
   // Give the verifier one opportunity to retain only facts directly present in the evidence.
   // This also handles valid receipts whose generated proof joined several non-contiguous fields.
   const correction = object(parsed) && (parsed.sufficient === false || parsed.sufficient === true && covered(parsed)) ? parsed :
     (await submitPhase(harness, reviewer, input, input.turnId + '/' + stage + '/extract',
-      JSON.stringify({ task: 'extract', ...evidence }), signal)).parsed
+      JSON.stringify({ task: 'extract', ...evidence }), signal, 'review')).parsed
   const result = fromExtracts(correction, cited, input, assessment.artifact?.kind, stage)
   if (result && covered(correction)) {
     Object.assign(assessment, result)
@@ -589,7 +587,7 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
     if (turn.cancelled) throw new CancelledTurn()
     if (!turn.narrator) {
       const narrator = await tx.createConversation({ ownership: { kind: 'ownerless' } })
-      await configure(tx, narrator.id, { model: { provider: 'openai', modelId: reviewModels.get(harness)! },
+      await configure(tx, narrator.id, {
         tools: [], extensions: [], instructions: rendererInstructions, maxTurns: 1, thinkingLevel: 'off', compaction: { enabled: false } })
       turn.narrator = narrator.id
     }
@@ -607,7 +605,7 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
     if (turn.cancelled) throw new CancelledTurn()
     if (!turn.localAudit) {
       const critic = await tx.createConversation({ ownership: { kind: 'ownerless' } })
-      await configure(tx, critic.id, { model: { provider: 'openai', modelId: reviewModels.get(harness)! },
+      await configure(tx, critic.id, { model: contentModels.get(harness)!.selection.review,
         tools: [], extensions: [], instructions: storyCriticInstructions, maxTurns: 1, thinkingLevel: 'off', compaction: { enabled: false } })
       turn.localAudit = critic.id
     }
@@ -624,7 +622,7 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
       links:links?.map(link=>link.kind),
     })), segments,
     missing: object(parsed) && Array.isArray(parsed.missing) ? parsed.missing.slice(0,3) : [],
-  }), signal)
+  }), signal, 'review')
   const {kept,missing} = checkedStoryParts(reviewed.parsed,segments,assertions,input.question)
   const ids = [...new Set(kept.flatMap(part => part.cardIds))]
   if (!ids.some(id => primary.some(c => c.id === id))) {
@@ -837,6 +835,7 @@ export async function handleExploration(
     if (deadline.aborted) res.writeHead(202, { 'Retry-After': '1' }).end()
     else if (error instanceof InputError || error instanceof SyntaxError) res.writeHead(400).end()
     else if (error instanceof CancelledTurn) res.writeHead(409).end()
+    else if (error instanceof PinnedModelUnavailable) res.writeHead(503, {'Content-Type':'application/json'}).end(JSON.stringify({error:'model_unavailable', message:error.message}))
     else res.writeHead(503).end()
   }
 }

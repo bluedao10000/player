@@ -1,35 +1,22 @@
-"""读取仓库根目录 .env，供 eval 使用（不覆盖已有环境变量）。"""
+"""通过项目的 Node 模型路由运行评测，模型密钥只由该进程读取。"""
 
 from __future__ import annotations
 
-import os
+import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def load_env() -> dict[str, str]:
-    values: dict[str, str] = {}
-    env_file = ROOT / ".env"
-    if env_file.exists():
-        for line in env_file.read_text(encoding="utf-8").splitlines():
-            line = line.strip()
-            if not line or line.startswith("#") or "=" not in line:
-                continue
-            key, value = line.split("=", 1)
-            values[key.strip()] = value.strip().strip('"').strip("'")
-    for key, value in values.items():
-        os.environ.setdefault(key, value)
-    return values
-
-
-def setting(name: str) -> str:
-    if name not in os.environ:
-        load_env()
-    value = os.environ.get(name)
-    if not value:
-        raise RuntimeError(f"缺少环境变量 {name}（检查根目录 .env）")
-    return value
-
-
-load_env()
+def model_call(operation: str, **payload) -> str:
+    args = ["node"]
+    if (ROOT / ".env").is_file():
+        args.append("--env-file=.env")
+    result = subprocess.run(
+        [*args, "evals/model.mjs", operation],
+        cwd=ROOT, input=json.dumps(payload), capture_output=True, text=True, timeout=190,
+    )
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip() or "评测模型调用失败")
+    return result.stdout

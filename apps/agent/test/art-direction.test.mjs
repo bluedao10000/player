@@ -89,6 +89,7 @@ test('Pi binds two independent portrait digests in order and keeps the evidence 
   const settings = {
     MEDIA_AI_MODE: 'direct', MEDIA_AI_API_KEY: 'test', MEDIA_AI_BASE_URL: 'https://images.test/v1',
     VISION_AI_API_KEY: 'test', VISION_AI_BASE_URL: 'https://vision.test/v1',
+    VISION_AI_PROVIDER: 'openai-compatible', DEEPSEEK_API_KEY: 'native-vision', VISION_AI_MODEL: '', VISION_AI_SECOND_MODEL: '',
     MAGPIE_BASE_URL: 'http://127.0.0.1:3425/v1', MAGPIE_IMAGE_MODEL: 'fixture/gateway-image',
   }
   for (const [key, value] of Object.entries(settings)) {
@@ -100,7 +101,19 @@ test('Pi binds two independent portrait digests in order and keeps the evidence 
     })
   }
   let sentPrompt, sentReview
+  const nativeReviews = []
   t.mock.method(globalThis, 'fetch', async (url, init) => {
+    if (url === 'https://api.deepseek.com/responses') {
+      assert.equal(init.headers.Authorization, 'Bearer native-vision')
+      const request = JSON.parse(init.body)
+      assert.equal(request.reasoning.effort, 'none')
+      assert.equal(request.text.format.type, 'json_object')
+      assert.equal(request.input[0].content.filter(item => item.type === 'input_image' && item.image_url.startsWith('data:image/jpeg;base64,')).length, 3)
+      nativeReviews.push(request.model)
+      const violations = nativeReviews.length === 1 ? [{ field: 'crop', detail: '第三图右侧裁掉了手。' }] : []
+      const verdict = { violations, reason: '已检查参考图、候选图与手机裁切。', focus: 50 }
+      return Response.json({ output: [{ content: [{ text: JSON.stringify(verdict) }] }] })
+    }
     if (url === 'https://vision.test/v1/responses') {
       sentReview = JSON.parse(init.body).input[0].content[0].text
       const verdict = { violations: [], reason: '两位人物的步态与原句相符。', focus: 50 }
@@ -169,7 +182,13 @@ test('Pi binds two independent portrait digests in order and keeps the evidence 
   assert.equal(recrop.state, 'done')
   assert.match(recrop.result.phone, /-crop1\.jpg$/)
   assert.deepEqual(await size(recrop.result.phone), [358, 225, 'jpeg'])
+  process.env.VISION_AI_BASE_URL = ''
+  process.env.VISION_AI_PROVIDER = 'deepseek'
   const recheck = await settled({ ...scoped, step: 'recheck', focus: 10 })
+  assert.equal(recheck.state, 'done', JSON.stringify(recheck))
+  assert.deepEqual(nativeReviews, ['deepseek-flash', 'deepseek-flash'])
+  assert.equal(recheck.result.decision, 'pass')
+  assert.equal(recheck.result.firstOpinion, '第三图右侧裁掉了手。')
   assert.equal(recheck.result.review_preview, recrop.result.review_preview)
   assert.deepEqual(await size(recheck.result.review_preview), [550, 581, 'jpeg'])
 

@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import { profile } from './model-api.ts'
+import { officialOpenAIConfig } from './content-config.ts'
 
 // The research node has the direct OpenAI route. This endpoint only counts an
 // inline vision-review input. The media worker still reserves before inference.
@@ -27,8 +27,7 @@ export async function countVisionInput(req: IncomingMessage, res: ServerResponse
           /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(item.image_url)) return { type: item.type, image_url: item.image_url }
       throw Error('invalid')
     })
-    const api = profile('content')
-    if (api.gateway || api.base !== 'https://api.openai.com/v1') throw Error('direct OpenAI required')
+    const api = officialOpenAIConfig()
     const response = await fetch(api.base + '/responses/input_tokens', { method: 'POST', redirect: 'error',
       headers: { Authorization: 'Bearer ' + api.key, 'Content-Type': 'application/json' },
       body: JSON.stringify({ model: data.model, input: [{role:'user',content}], text: {format:{type:'json_object'}} }),

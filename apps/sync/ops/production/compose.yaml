@@ -21,7 +21,6 @@ services:
       AGENT_HOST: 127.0.0.1
       AGENT_DB_PATH: /state/agent.sqlite
       APP_VERSION: ${APP_VERSION:-dev}
-      CONTENT_AI_MODE: direct
     restart: unless-stopped
     volumes:
       - ./agent-src:/app/apps/agent/src:ro

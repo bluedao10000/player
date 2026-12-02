@@ -1,3 +1,4 @@
+import { visionConfig } from './vision-config.ts'
 import { MediaProviderError } from './media-provider-error.ts'
 import { modelJSON, profile } from './model-api.ts'
 import { createHash, randomUUID } from 'node:crypto'
@@ -282,44 +283,57 @@ async function preparePortrait(j: Job): Promise<Result> {
   return { reference, reference_sha: spec.sha, source }
 }
 
+type ImageReference = { bytes: Buffer; mime: string; name: string }
+
+async function requestImage(
+  j: Job, p: ReturnType<typeof imageProfile>, prompt: string, size: string,
+  idempotencyKey: string, reference?: ImageReference,
+) {
+  const headers: Record<string, string> = {
+    Authorization: 'Bearer ' + p.key,
+    'Idempotency-Key': idempotencyKey,
+  }
+  const parameters = { model: p.model, prompt, size, output_format: 'png' }
+  const ark = 'imageProvider' in p && p.imageProvider === 'ark'
+  let path = '/images/generations'
+  let body: FormData | string
+  if (ark) {
+    headers['Content-Type'] = 'application/json'
+    body = JSON.stringify({
+      ...parameters, response_format: 'b64_json', watermark: false,
+      ...(reference && { image: 'data:' + reference.mime + ';base64,' + reference.bytes.toString('base64') }),
+    })
+  } else if (reference) {
+    path = '/images/edits'
+    const form = new FormData()
+    for (const [k, v] of Object.entries({ ...parameters, n: '1', quality: 'medium' })) form.set(k, v)
+    form.set('image', new Blob([new Uint8Array(reference.bytes)], { type: reference.mime }), reference.name)
+    if (p.gateway) form.set('response_format', 'b64_json')
+    body = form
+  } else {
+    headers['Content-Type'] = 'application/json'
+    body = JSON.stringify({ ...parameters, n: 1, quality: 'medium', ...(p.gateway && { response_format: 'b64_json' }) })
+  }
+  const response = await modelJSON(
+    { ...p, subject: mediaSubject(j), operation: reference ? 'edit' : 'reference', size, quality: ark ? undefined : 'medium' },
+    p.base + path,
+    { method: 'POST', headers, body, signal: AbortSignal.timeout(300000) },
+  )
+  if (p.gateway && response.model !== p.model)
+    throw Error('网关返回的出图模型与指定路由不一致')
+  const [width, height] = size.split('x').map(Number)
+  return decodeImage(response, width, height, p.gateway)
+}
+
 async function prepareReference(j: Job): Promise<Result> {
   await access(dir, constants.W_OK)
   const path = join(dir, spikeReference)
   const p = imageProfile(j)
   if (!(await cached(path))) {
-    const response = await modelJSON(
-      {
-        ...p,
-        subject: mediaSubject(j),
-        operation: 'reference',
-        size: '1024x1536',
-        quality: 'medium',
-      },
-      p.base + '/images/generations',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: 'Bearer ' + p.key,
-          'Idempotency-Key': 'bebop-reference-v1' + correctionSuffix(j),
-        },
-        signal: AbortSignal.timeout(300000),
-        body: JSON.stringify({
-          model: imageProfile(j).model,
-          prompt:
-            spikeTraits +
-            '为非官方分集导读画角色参考图。素净的单色背景中，斯派克松着肩膀，略侧身让镜头看见四分之三侧脸，目光落在镜头旁；从头到腰完整入画，侧光勾出颧骨和领口。保留本版手绘赛璐璐的线条与阴影色块。单幅，无文字、标志、水印或拼贴。',
-          size: '1024x1536',
-          n: 1,
-          quality: 'medium',
-          output_format: 'png',
-          ...(p.gateway ? { response_format: 'b64_json' } : {}),
-        }),
-      },
-    )
-    if (p.gateway && response.model !== p.model)
-      throw Error('网关返回的出图模型与指定路由不一致')
-    await save(spikeReference, await decodeImage(response, 1024, 1536, p.gateway))
+    const prompt = spikeTraits +
+      '为非官方分集导读画角色参考图。素净的单色背景中，斯派克松着肩膀，略侧身让镜头看见四分之三侧脸，目光落在镜头旁；从头到腰完整入画，侧光勾出颧骨和领口。保留本版手绘赛璐璐的线条与阴影色块。单幅，无文字、标志、水印或拼贴。'
+    const bytes = await requestImage(j, p, prompt, '1024x1536', 'bebop-reference-v1' + correctionSuffix(j))
+    await save(spikeReference, bytes)
   }
   return {
     reference: spikeReference,
@@ -397,60 +411,12 @@ async function generate(j: Job) {
   }
   const prompt = generationPrompt(j)
   const p = imageProfile(j)
-  const form = new FormData()
-  for (const [k, v] of Object.entries({
-    model: imageProfile(j).model,
-    prompt,
-    size: sizeOf(j),
-    quality: 'medium',
-    n: '1',
-    output_format: 'png',
-  }))
-    form.set(k, v)
-  form.set(
-    'image',
-    new Blob([new Uint8Array(await ref(j))], {
-      type: j.art
-        ? 'image/png'
-        : isPortrait(j)
-          ? 'image/jpeg'
-          : isBebopScene(j)
-            ? 'image/png'
-            : 'image/webp',
-    }),
-    j.art ? configuredRef(j) : isPortrait(j)
-      ? portraitRef(j)
-      : isBebopScene(j)
-        ? spikeReference
-        : 'mio-reference.webp',
-  )
-  if (p.gateway) form.set('response_format', 'b64_json')
-  const response = await modelJSON(
-    {
-      ...p,
-      subject: mediaSubject(j),
-      operation: 'edit',
-      size: String(form.get('size')),
-      quality: 'medium',
-    },
-    p.base + '/images/edits',
-    {
-      method: 'POST',
-      headers: {
-        Authorization: 'Bearer ' + p.key,
-        'Idempotency-Key': shaKey(j) + '-' + (j.referenceSHA || refHash) + correctionSuffix(j),
-      },
-      body: form,
-      signal: AbortSignal.timeout(300000),
-    },
-  )
-  if (p.gateway && response.model !== p.model)
-    throw Error('网关返回的出图模型与指定路由不一致')
-  let bytes = await decodeImage(
-    response,
-    Number(sizeOf(j).split('x')[0]),
-    Number(sizeOf(j).split('x')[1]),
-    p.gateway,
+  const nameOfReference = j.art ? configuredRef(j) : isPortrait(j)
+    ? portraitRef(j) : isBebopScene(j) ? spikeReference : 'mio-reference.webp'
+  const mime = j.art || isBebopScene(j) ? 'image/png' : isPortrait(j) ? 'image/jpeg' : 'image/webp'
+  let bytes = await requestImage(
+    j, p, prompt, sizeOf(j), shaKey(j) + '-' + (j.referenceSHA || refHash) + correctionSuffix(j),
+    { bytes: await ref(j), name: nameOfReference, mime },
   )
   let native_image: string | undefined
   if (p.gateway && j.art?.placement === 'scene') {
@@ -622,7 +588,7 @@ async function review(j: Job): Promise<Result> {
         ).toString('base64'),
     })),
   )
-  const p = profile('vision')
+  const p = visionConfig()
   const primary = p.model
   const fields = ['identity', 'scene', 'anatomy', 'clean', 'crop']
   async function judge(model: string, operation: string) {
@@ -648,6 +614,7 @@ async function review(j: Job): Promise<Result> {
         signal: AbortSignal.timeout(90000),
         body: JSON.stringify({
           model,
+          ...(p.visionProvider === 'deepseek' && { reasoning: { effort: 'none' } }),
           input: [{ role: 'user', content }],
           text: { format: { type: 'json_object' } },
         }),
@@ -692,10 +659,7 @@ async function review(j: Job): Promise<Result> {
   let secondModel, firstOpinion
   if (Object.values(assessment.checks).some((v) => !v)) {
     firstOpinion = assessment.reason
-    secondModel =
-      process.env.VISION_AI_SECOND_MODEL ||
-      process.env.MEDIA_SECOND_REVIEW_MODEL ||
-      'gpt-4.1'
+    secondModel = p.secondary
     assessment = await judge(secondModel, 'second-review')
   }
   const checks = assessment.checks

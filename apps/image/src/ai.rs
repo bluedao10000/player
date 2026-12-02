@@ -106,98 +106,208 @@ trait Provider: Send + Sync {
     ) -> Result<Reply, Failure>;
 }
 
+const ARK_BASE: &str = "https://ark.cn-beijing.volces.com/api/v3";
+const ARK_MODEL: &str = "doubao-seedream-5-5-261028";
+const DEEPSEEK_BASE: &str = "https://api.deepseek.com";
+
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+enum Protocol {
+    #[default]
+    OpenAi,
+    Magpie,
+    Gemini,
+    Ark,
+    DeepSeek,
+}
+
+impl Protocol {
+    fn id(self) -> &'static str {
+        match self {
+            Self::OpenAi | Self::Magpie => "openai",
+            Self::Gemini => "gemini",
+            Self::Ark => "ark",
+            Self::DeepSeek => "deepseek",
+        }
+    }
+}
+
 #[derive(Default)]
-pub struct Providers(HashMap<(String, bool), Arc<dyn Provider>>);
+pub struct Providers {
+    adapters: HashMap<(String, bool), Arc<dyn Provider>>,
+    generation: Protocol,
+    vision: Protocol,
+}
 
 impl Providers {
     pub fn load() -> anyhow::Result<Self> {
+        Self::from_env(env_value)
+    }
+
+    fn from_env(get: impl Fn(&str) -> Option<String>) -> anyhow::Result<Self> {
         let client = Client::builder()
             .timeout(Duration::from_secs(180))
             .connect_timeout(Duration::from_secs(10))
             .redirect(reqwest::redirect::Policy::none())
             .build()?;
-        let mut providers = Self::default();
-        for analysis in [true, false] {
-            let prefix = if analysis { "VISION_AI" } else { "MEDIA_AI" };
-            let mode = env_value(&format!("{prefix}_MODE")).unwrap_or_else(|| "direct".into());
-            let (key, model, base, gateway) = if mode == "magpie" && !analysis {
-                let base =
-                    env_value("MAGPIE_BASE_URL").unwrap_or("http://127.0.0.1:3425/v1".into());
-                (
-                    env_value("MAGPIE_API_KEY"),
-                    env_value("MAGPIE_IMAGE_MODEL"),
-                    base,
-                    true,
-                )
-            } else {
-                anyhow::ensure!(mode == "direct", "invalid {prefix}_MODE");
-                let base = env_value(&format!("{prefix}_BASE_URL"));
-                let key = env_value(&format!("{prefix}_API_KEY")).or_else(|| {
-                    if analysis && base.is_none() {
-                        env_value("RESEARCH_OPENAI_API_KEY").or_else(|| env_value("OPENAI_API_KEY"))
-                    } else {
-                        None
-                    }
-                });
-                let model = env_value(&format!("{prefix}_MODEL"))
-                    .or_else(|| analysis.then(|| env_value("MEDIA_REVIEW_MODEL")).flatten())
-                    .or_else(|| {
-                        Some(
+        let generation = match get("MEDIA_AI_MODE").as_deref() {
+            Some("ark") => Protocol::Ark,
+            Some("magpie") => Protocol::Magpie,
+            None if get("ARK_API_KEY").is_some() && get("MEDIA_AI_API_KEY").is_none() => {
+                Protocol::Ark
+            }
+            None | Some("direct") => Protocol::OpenAi,
+            _ => anyhow::bail!("invalid MEDIA_AI_MODE"),
+        };
+        anyhow::ensure!(
+            get("VISION_AI_MODE").is_none_or(|m| m == "direct"),
+            "invalid VISION_AI_MODE"
+        );
+        let vision_base = get("VISION_AI_BASE_URL")
+            .map(|value| base_url(&value))
+            .transpose()?;
+        let vision_origin = vision_base
+            .as_ref()
+            .map(|base| base.origin().ascii_serialization());
+        let official_deepseek = vision_origin.as_deref() == Some(DEEPSEEK_BASE);
+        let vision_model = get("VISION_AI_MODEL").or_else(|| get("MEDIA_REVIEW_MODEL"));
+        let deepseek_model = vision_model
+            .as_deref()
+            .is_some_and(|model| model.starts_with("deepseek-"));
+        let legacy_vision =
+            get("VISION_AI_API_KEY").is_some() || (vision_model.is_some() && !deepseek_model);
+        let vision_choice = get("VISION_AI_PROVIDER");
+        let vision = match vision_choice.as_deref() {
+            Some("deepseek") => {
+                anyhow::ensure!(
+                    vision_base.is_none() || official_deepseek,
+                    "VISION_AI_BASE_URL does not match DeepSeek"
+                );
+                Protocol::DeepSeek
+            }
+            Some("openai") => {
+                anyhow::ensure!(
+                    vision_base.is_none()
+                        || vision_origin.as_deref() == Some("https://api.openai.com"),
+                    "VISION_AI_BASE_URL does not match OpenAI"
+                );
+                Protocol::OpenAi
+            }
+            Some("openai-compatible") => {
+                anyhow::ensure!(vision_base.is_some(), "configure VISION_AI_BASE_URL");
+                Protocol::OpenAi
+            }
+            None if official_deepseek => Protocol::DeepSeek,
+            None if vision_base.is_some() || legacy_vision => Protocol::OpenAi,
+            None if deepseek_model || get("DEEPSEEK_API_KEY").is_some() => Protocol::DeepSeek,
+            None if get("OPENAI_API_KEY").is_some() || get("RESEARCH_OPENAI_API_KEY").is_some() => {
+                Protocol::OpenAi
+            }
+            None => Protocol::DeepSeek,
+            _ => anyhow::bail!("invalid VISION_AI_PROVIDER"),
+        };
+        let mut providers = Self {
+            generation,
+            vision,
+            ..Self::default()
+        };
+        for (analysis, protocol, prefix) in
+            [(true, vision, "VISION_AI"), (false, generation, "MEDIA_AI")]
+        {
+            let (key, model, base) = match protocol {
+                Protocol::Ark => (
+                    get("ARK_API_KEY"),
+                    Some(get("ARK_IMAGE_MODEL").unwrap_or_else(|| ARK_MODEL.into())),
+                    ARK_BASE.into(),
+                ),
+                Protocol::DeepSeek => (
+                    get("DEEPSEEK_API_KEY").or_else(|| {
+                        (vision_choice.is_none() && official_deepseek)
+                            .then(|| get("VISION_AI_API_KEY"))
+                            .flatten()
+                    }),
+                    Some(get("VISION_AI_MODEL").unwrap_or_else(|| "deepseek-flash".into())),
+                    vision_base
+                        .as_ref()
+                        .map(Url::to_string)
+                        .unwrap_or_else(|| DEEPSEEK_BASE.into()),
+                ),
+                Protocol::Magpie => (
+                    get("MAGPIE_API_KEY"),
+                    get("MAGPIE_IMAGE_MODEL"),
+                    get("MAGPIE_BASE_URL").unwrap_or_else(|| "http://127.0.0.1:3425/v1".into()),
+                ),
+                Protocol::OpenAi => {
+                    let base = get(&format!("{prefix}_BASE_URL"));
+                    let key = get(&format!("{prefix}_API_KEY")).or_else(|| {
+                        let official_openai = vision_origin.as_deref()
+                            == Some("https://api.openai.com")
+                            && vision_choice.as_deref() != Some("openai-compatible");
+                        if analysis && (base.is_none() || official_openai) {
+                            get("RESEARCH_OPENAI_API_KEY").or_else(|| get("OPENAI_API_KEY"))
+                        } else {
+                            None
+                        }
+                    });
+                    let model = get(&format!("{prefix}_MODEL"))
+                        .or_else(|| analysis.then(|| get("MEDIA_REVIEW_MODEL")).flatten())
+                        .unwrap_or_else(|| {
                             if analysis {
                                 "gpt-4.1-mini"
                             } else {
                                 "gpt-image-2"
                             }
-                            .into(),
-                        )
-                    });
-                (
-                    key,
-                    model,
-                    base.unwrap_or("https://api.openai.com/v1".into()),
-                    false,
-                )
+                            .into()
+                        });
+                    (
+                        key,
+                        Some(model),
+                        base.unwrap_or_else(|| "https://api.openai.com/v1".into()),
+                    )
+                }
+                Protocol::Gemini => unreachable!(),
             };
             if let Some(key) = key {
                 let model = model.ok_or_else(|| anyhow::anyhow!("configure MAGPIE_IMAGE_MODEL"))?;
                 anyhow::ensure!(
-                    !gateway || model.contains('/'),
+                    protocol != Protocol::Magpie || model.contains('/'),
                     "MAGPIE_IMAGE_MODEL requires a provider/model route"
                 );
-                providers.0.insert(
-                    ("openai".into(), analysis),
+                anyhow::ensure!(
+                    protocol != Protocol::DeepSeek || model != "deepseek-v4-pro",
+                    "deepseek-v4-pro does not support image input"
+                );
+                providers.adapters.insert(
+                    (protocol.id().into(), analysis),
                     Arc::new(HttpProvider {
                         client: client.clone(),
                         base: base_url(&base)?,
                         key,
                         model,
-                        gateway,
-                        gemini: false,
+                        protocol,
                     }),
                 );
             }
-            if let Some(key) = env_value("GEMINI_API_KEY") {
+            if let Some(key) = get("GEMINI_API_KEY") {
                 let setting = if analysis {
                     "GEMINI_VISION_MODEL"
                 } else {
                     "GEMINI_IMAGE_MODEL"
                 };
-                if let Some(model) = env_value(setting) {
+                if let Some(model) = get(setting) {
                     anyhow::ensure!(
                         model
                             .bytes()
                             .all(|b| b.is_ascii_alphanumeric() || b"-_.".contains(&b)),
                         "invalid {setting}"
                     );
-                    providers.0.insert(
+                    providers.adapters.insert(
                         ("gemini".into(), analysis),
                         Arc::new(HttpProvider {
                             client: client.clone(),
                             base: base_url("https://generativelanguage.googleapis.com/v1beta/")?,
                             key,
                             model,
-                            gateway: false,
-                            gemini: true,
+                            protocol: Protocol::Gemini,
                         }),
                     );
                 }
@@ -252,8 +362,18 @@ async fn enqueue(
     operation: &str,
     input: Input,
 ) -> Result<(StatusCode, Json<Job>), ApiError> {
-    let provider = input.provider.as_deref().unwrap_or("openai");
     let analysis = operation == "analyze";
+    let default = if analysis {
+        state.ai.vision
+    } else {
+        state.ai.generation
+    };
+    let provider = input.provider.as_deref().unwrap_or(default.id());
+    if provider == "ark" && input.mask_id.is_some() {
+        return Err(ApiError::bad(
+            "Ark reference editing does not support mask_id",
+        ));
+    }
     if (operation == "generate") == input.asset_id.is_some()
         || (input.mask_id.is_some() && (operation != "edit" || provider != "openai"))
         || input.prompt.as_ref().is_some_and(|p| p.len() > 4096)
@@ -267,15 +387,18 @@ async fn enqueue(
             .is_some_and(|t| !matches!(t.as_str(), "remove_background" | "restore"))
         || input.size.as_ref().is_some_and(|s| {
             analysis
-                || provider != "openai"
-                || !matches!(s.as_str(), "1024x1024" | "1024x1536" | "1536x1024")
+                || !match s.as_str() {
+                    "1024x1024" | "1024x1536" | "1536x1024" => matches!(provider, "openai" | "ark"),
+                    "1K" | "1.5K" | "2K" => provider == "ark",
+                    _ => false,
+                }
         })
     {
         return Err(ApiError::bad("invalid AI input"));
     }
     let adapter = state
         .ai
-        .0
+        .adapters
         .get(&(provider.to_owned(), analysis))
         .ok_or(ApiError(
             StatusCode::SERVICE_UNAVAILABLE,
@@ -404,7 +527,7 @@ async fn load_image(state: &Shared, id: Option<&str>) -> Result<Option<Image>, A
 async fn execute(state: &Shared, job: &Job) -> Result<(), Failure> {
     let adapter = state
         .ai
-        .0
+        .adapters
         .get(&(job.provider.clone(), job.operation == "analyze"))
         .filter(|provider| provider.model() == job.model)
         .ok_or_else(|| Failure::terminal("provider_configuration_changed"))?;
@@ -505,8 +628,7 @@ struct HttpProvider {
     base: Url,
     key: String,
     model: String,
-    gateway: bool,
-    gemini: bool,
+    protocol: Protocol,
 }
 
 #[async_trait]
@@ -523,10 +645,10 @@ impl Provider for HttpProvider {
     ) -> Result<Reply, Failure> {
         let analysis = job.operation == "analyze";
         let prompt = prompt(job);
-        let request = if self.gemini {
-            self.gemini_request(analysis, &prompt, image)?
-        } else {
-            self.openai_request(job, &prompt, image, mask)?
+        let request = match self.protocol {
+            Protocol::Ark => self.ark_request(job, &prompt, image, mask)?,
+            Protocol::Gemini => self.gemini_request(analysis, &prompt, image)?,
+            _ => self.openai_request(job, &prompt, image, mask)?,
         };
         let response = request
             .header("Idempotency-Key", &job.id)
@@ -541,10 +663,15 @@ impl Provider for HttpProvider {
                 retry: e.is_connect() || (analysis && e.is_timeout()),
                 request_id: None,
             })?;
-        let request_id = ["x-request-id", "x-goog-request-id", "x-guploader-uploadid"]
-            .iter()
-            .find_map(|key| response.headers().get(*key).and_then(|v| v.to_str().ok()))
-            .map(|text| text.chars().take(256).collect::<String>());
+        let request_id = [
+            "x-request-id",
+            "x-tt-logid",
+            "x-goog-request-id",
+            "x-guploader-uploadid",
+        ]
+        .iter()
+        .find_map(|key| response.headers().get(*key).and_then(|v| v.to_str().ok()))
+        .map(|text| text.chars().take(256).collect::<String>());
         if !response.status().is_success() {
             let status = response.status();
             return Err(Failure {
@@ -631,7 +758,7 @@ impl HttpProvider {
             }
             "generate" => {
                 let mut body = json!({"model":self.model,"prompt":prompt,"size":size,"n":1,"quality":"medium","output_format":"png"});
-                if self.gateway {
+                if self.protocol == Protocol::Magpie {
                     body["response_format"] = json!("b64_json");
                 }
                 self.client
@@ -651,13 +778,42 @@ impl HttpProvider {
                 if let Some(mask) = mask {
                     body = body.part("mask", part(mask)?);
                 }
-                if self.gateway {
+                if self.protocol == Protocol::Magpie {
                     body = body.text("response_format", "b64_json");
                 }
                 self.client.post(self.url("images/edits")?).multipart(body)
             }
         };
         Ok(request.bearer_auth(&self.key))
+    }
+
+    fn ark_request(
+        &self,
+        job: &Job,
+        prompt: &str,
+        image: Option<&Image>,
+        mask: Option<&Image>,
+    ) -> Result<RequestBuilder, Failure> {
+        let mut body = json!({
+            "model": self.model, "prompt": prompt, "size": job.input.size.as_deref().unwrap_or("1024x1024"),
+            "output_format": "png", "response_format": "b64_json", "watermark": false,
+        });
+        match (job.operation.as_str(), image, mask) {
+            ("generate", None, None) => {}
+            ("edit", Some(image), None) => {
+                body["image"] = json!(format!(
+                    "data:{};base64,{}",
+                    image.mime,
+                    STANDARD.encode(&image.bytes)
+                ));
+            }
+            _ => return Err(Failure::terminal("invalid_ark_input")),
+        }
+        Ok(self
+            .client
+            .post(self.url("images/generations")?)
+            .bearer_auth(&self.key)
+            .json(&body))
     }
 
     fn gemini_request(
@@ -683,10 +839,15 @@ impl HttpProvider {
     }
 
     fn parse(&self, response: &Value, analysis: bool) -> Result<ResultData, &'static str> {
-        if self.gateway && response["model"].as_str() != Some(&self.model) {
+        if self.protocol == Protocol::Ark
+            && (!response["error"].is_null() || !response["data"][0]["error"].is_null())
+        {
+            return Err("provider_rejected");
+        }
+        if self.protocol == Protocol::Magpie && response["model"].as_str() != Some(&self.model) {
             return Err("provider_model_mismatch");
         }
-        let data = if self.gemini {
+        let data = if self.protocol == Protocol::Gemini {
             response
                 .pointer("/candidates/0/content/parts")
                 .and_then(Value::as_array)
@@ -765,6 +926,34 @@ mod tests {
                     (StatusCode::OK, [("x-request-id","generated")], Json(json!({"data":[{"b64_json":fixture}]})))
                 }
             }))
+            .route("/api/v3/images/generations", post(|headers: axum::http::HeaderMap, Json(value): Json<Value>| async move {
+                assert_eq!(headers["authorization"], "Bearer ark-test");
+                assert_eq!(value["model"], ARK_MODEL);
+                assert_eq!(value["response_format"], "b64_json");
+                assert_eq!(value["output_format"], "png");
+                assert_eq!(value["watermark"], false);
+                assert!(value.get("quality").is_none() && value.get("n").is_none() && value.get("mask").is_none());
+                let fixture = include_str!("../tests/sample.png.base64").trim();
+                if value["prompt"] == "Provider rejects this image." {
+                    return ([("x-tt-logid", "ark-rejected")], Json(json!({"data":[{"error":{"code":"GenerationFailed"}}]})));
+                }
+                if value["prompt"] == "Edit the panel." {
+                    assert_eq!(value["image"], format!("data:image/png;base64,{fixture}"));
+                    assert_eq!(value["size"], "1.5K");
+                } else {
+                    assert_eq!(value["prompt"], "Generate the panel.");
+                    assert!(value.get("image").is_none());
+                    assert_eq!(value["size"], "1024x1024");
+                }
+                ([("x-tt-logid","ark-request")], Json(json!({"data":[{"b64_json":fixture}]})))
+            }))
+            .route("/responses", post(|headers: axum::http::HeaderMap, Json(value): Json<Value>| async move {
+                assert_eq!(headers["authorization"], "Bearer deepseek-test");
+                assert_eq!(value["model"], "deepseek-flash");
+                assert!(value["input"][0]["content"][1]["image_url"].as_str().unwrap().starts_with("data:image/png;base64,"));
+                let output = json!({"description":"Panel","tags":[],"classification":"art","ocr_text":"","objects":[],"style":"paint","quality_assessment":"clear"});
+                ([("x-request-id","deepseek-response")], Json(json!({"output":[{"type":"message","content":[{"type":"output_text","text":output.to_string()}]}]})))
+            }))
             .route("/v1/responses", post(|Json(value): Json<Value>| async move {
                 assert!(value.pointer("/input/0/content/1/image_url").unwrap().as_str().unwrap().starts_with("data:image/png;base64,"));
                 let output = json!({"description":"A painted panel.","tags":["paint"],"classification":"art",
@@ -776,7 +965,32 @@ mod tests {
         let server = tokio::spawn(async move {
             axum::serve(listener, mock).await.unwrap();
         });
-        let mut providers = Providers::default();
+        let mut providers = Providers {
+            generation: Protocol::Ark,
+            vision: Protocol::DeepSeek,
+            ..Providers::default()
+        };
+        for (analysis, protocol, path, model, key) in [
+            (false, Protocol::Ark, "/api/v3/", ARK_MODEL, "ark-test"),
+            (
+                true,
+                Protocol::DeepSeek,
+                "/",
+                "deepseek-flash",
+                "deepseek-test",
+            ),
+        ] {
+            providers.adapters.insert(
+                (protocol.id().into(), analysis),
+                Arc::new(HttpProvider {
+                    client: Client::new(),
+                    base: base.join(path).unwrap(),
+                    key: key.into(),
+                    model: model.into(),
+                    protocol,
+                }),
+            );
+        }
         for analysis in [false, true] {
             let adapter = HttpProvider {
                 client: Client::new(),
@@ -788,11 +1002,10 @@ mod tests {
                     "mock-image"
                 }
                 .into(),
-                gateway: false,
-                gemini: false,
+                protocol: Protocol::OpenAi,
             };
             providers
-                .0
+                .adapters
                 .insert(("openai".into(), analysis), Arc::new(adapter));
         }
         let directory = tempfile::tempdir().unwrap();
@@ -838,7 +1051,7 @@ mod tests {
         let response = request(
             "POST",
             "/v1/ai/generate",
-            json!({"prompt":"Paint a panel."}),
+            json!({"provider":"openai","prompt":"Paint a panel."}),
         )
         .await
         .unwrap();
@@ -872,16 +1085,177 @@ mod tests {
         assert_eq!(output["request_id"], "generated");
         assert_eq!(output["result"]["asset_id"], id);
         assert_eq!(state.asset(id).await.unwrap().visibility, "private");
-        let response = request("POST", "/v1/ai/analyze", json!({"asset_id":id}))
-            .await
-            .unwrap();
+        let response = request(
+            "POST",
+            "/v1/ai/analyze",
+            json!({"asset_id":id,"provider":"openai"}),
+        )
+        .await
+        .unwrap();
         let job = decode(response).await;
         let output = poll(job["id"].as_str().unwrap().to_owned()).await;
         assert_eq!(output["request_id"], "described");
         assert_eq!(output["result"]["analysis"]["tags"][0], "paint");
         assert_eq!(output["result"]["provider"], "openai");
+        for (operation, input) in [
+            ("generate", json!({"prompt":"Generate the panel."})),
+            (
+                "edit",
+                json!({"asset_id":id, "prompt":"Edit the panel.", "size":"1.5K"}),
+            ),
+            ("analyze", json!({"asset_id":id})),
+        ] {
+            let response = request("POST", &format!("/v1/ai/{operation}"), input)
+                .await
+                .unwrap();
+            assert_eq!(response.status(), 202);
+            let job = decode(response).await;
+            let result_id = job["id"].as_str().unwrap();
+            let output = poll(result_id.into()).await;
+            assert_eq!(output["state"], "succeeded", "{output}");
+            if operation == "analyze" {
+                assert_eq!(job["provider"], "deepseek");
+                assert_eq!(output["request_id"], "deepseek-response");
+            } else {
+                assert_eq!(job["provider"], "ark");
+                assert_eq!(job["model"], ARK_MODEL);
+                assert_eq!(output["request_id"], "ark-request");
+                let asset = state.asset(result_id).await.unwrap();
+                assert_eq!(asset.visibility, "private");
+                if operation == "edit" {
+                    assert_eq!(asset.source_asset_id.as_deref(), Some(id));
+                }
+            }
+        }
+        for input in [
+            json!({"asset_id":id, "mask_id":id, "prompt":"masked edit"}),
+            json!({"asset_id":id, "size":"100x10", "prompt":"bad dimensions"}),
+        ] {
+            let response = request("POST", "/v1/ai/edit", input).await.unwrap();
+            assert_eq!(response.status(), 400);
+        }
+        let response = request(
+            "POST",
+            "/v1/ai/generate",
+            json!({"prompt":"Provider rejects this image."}),
+        )
+        .await
+        .unwrap();
+        let rejected = decode(response).await;
+        let output = poll(rejected["id"].as_str().unwrap().to_owned()).await;
+        assert_eq!(output["error"], "provider_rejected");
+        assert_eq!(output["request_id"], "ark-rejected");
+        assert_eq!(output["attempts"], 1);
+        for (provider, model) in [("openai", ARK_MODEL), ("ark", "retired-endpoint")] {
+            let old_id = Uuid::new_v4().to_string();
+            sqlx::query("INSERT INTO jobs (id,operation,provider,model,input,state,created_at,updated_at) VALUES (?,'generate',?,?,?,'queued',0,0)")
+                .bind(&old_id).bind(provider).bind(model).bind(r#"{"prompt":"Old job"}"#).execute(&state.db).await.unwrap();
+            state.jobs.notify_one();
+            let old = poll(old_id).await;
+            assert_eq!(old["error"], "provider_configuration_changed");
+            assert_eq!(old["attempts"], 0);
+        }
         worker.abort();
         server.abort();
+    }
+
+    #[test]
+    fn isolates_provider_credentials_and_preserves_legacy_defaults() {
+        fn registry(vars: &[(&str, &str)]) -> Providers {
+            Providers::from_env(|key| {
+                vars.iter()
+                    .find(|(k, _)| *k == key)
+                    .map(|(_, value)| value.to_string())
+            })
+            .unwrap()
+        }
+        let providers = registry(&[("ARK_API_KEY", "new")]);
+        assert_eq!(providers.generation.id(), "ark");
+        assert_eq!(providers.vision.id(), "deepseek");
+        assert_eq!(
+            providers.adapters[&("ark".into(), false)].model(),
+            ARK_MODEL
+        );
+        let providers = registry(&[
+            ("ARK_API_KEY", "new"),
+            ("DEEPSEEK_API_KEY", "vision"),
+            ("OPENAI_API_KEY", "old-recovery"),
+        ]);
+        assert_eq!(
+            providers.adapters[&("deepseek".into(), true)].model(),
+            "deepseek-flash"
+        );
+        let providers = registry(&[
+            ("VISION_AI_BASE_URL", "https://api.openai.com/v1"),
+            ("OPENAI_API_KEY", "official"),
+            ("DEEPSEEK_API_KEY", "new"),
+        ]);
+        assert!(providers.adapters.contains_key(&("openai".into(), true)));
+        for name in ["VISION_AI_MODEL", "MEDIA_REVIEW_MODEL"] {
+            let providers = registry(&[
+                (name, "deepseek-custom-vision"),
+                ("OPENAI_API_KEY", "old-recovery"),
+            ]);
+            assert_eq!(providers.vision.id(), "deepseek");
+            assert!(providers.adapters.is_empty());
+            let providers = registry(&[
+                (name, "gpt-old-vision"),
+                ("OPENAI_API_KEY", "old-recovery"),
+                ("DEEPSEEK_API_KEY", "new"),
+            ]);
+            assert_eq!(
+                providers.adapters[&("openai".into(), true)].model(),
+                "gpt-old-vision"
+            );
+        }
+        let providers = registry(&[
+            ("VISION_AI_API_KEY", "configured-vision"),
+            ("DEEPSEEK_API_KEY", "new"),
+        ]);
+        assert_eq!(providers.vision.id(), "openai");
+        let providers = registry(&[
+            ("VISION_AI_BASE_URL", DEEPSEEK_BASE),
+            ("VISION_AI_API_KEY", "legacy"),
+        ]);
+        assert!(providers.adapters.contains_key(&("deepseek".into(), true)));
+        let providers = registry(&[
+            ("VISION_AI_PROVIDER", "deepseek"),
+            ("VISION_AI_BASE_URL", DEEPSEEK_BASE),
+            ("VISION_AI_API_KEY", "legacy"),
+        ]);
+        assert!(providers.adapters.is_empty());
+        let providers = registry(&[
+            ("VISION_AI_BASE_URL", "https://example.org/v1"),
+            ("DEEPSEEK_API_KEY", "other"),
+        ]);
+        assert!(providers.adapters.is_empty());
+        let providers = registry(&[("ARK_API_KEY", "new"), ("MEDIA_AI_API_KEY", "existing")]);
+        assert_eq!(providers.generation.id(), "openai");
+        let providers = registry(&[
+            ("MEDIA_AI_MODE", "ark"),
+            ("MEDIA_AI_API_KEY", "existing"),
+            ("VISION_AI_PROVIDER", "deepseek"),
+            ("VISION_AI_API_KEY", "existing"),
+        ]);
+        assert_eq!(providers.generation.id(), "ark");
+        assert_eq!(providers.vision.id(), "deepseek");
+        assert!(providers.adapters.is_empty());
+        let providers = registry(&[
+            ("MEDIA_AI_MODE", "ark"),
+            ("ARK_API_KEY", "new"),
+            ("ARK_IMAGE_MODEL", "custom-route"),
+            ("VISION_AI_PROVIDER", "deepseek"),
+            ("DEEPSEEK_API_KEY", "new-vision"),
+            ("VISION_AI_MODEL", "custom-vision"),
+        ]);
+        assert_eq!(
+            providers.adapters[&("ark".into(), false)].model(),
+            "custom-route"
+        );
+        assert_eq!(
+            providers.adapters[&("deepseek".into(), true)].model(),
+            "custom-vision"
+        );
     }
 
     #[test]
@@ -891,8 +1265,7 @@ mod tests {
             base: base_url("https://generativelanguage.googleapis.com/v1beta").unwrap(),
             key: "mock".into(),
             model: "test".into(),
-            gateway: false,
-            gemini: true,
+            protocol: Protocol::Gemini,
         };
         let response = json!({"candidates":[{"content":{"parts":[{"thought":true,"inlineData":{"data":"bm8="}},
             {"text":"metadata"},{"inlineData":{"data":"eWVz"}}]}}]});

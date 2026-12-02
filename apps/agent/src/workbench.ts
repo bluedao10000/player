@@ -3,7 +3,7 @@ import { once } from 'node:events'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { createModels } from '@earendil-works/pi-ai/models'
 import { contentProvider } from './content-provider.ts'
-import { profile, type ModelCallReceipt } from './model-api.ts'
+import type { ModelCallReceipt } from './model-api.ts'
 
 const planTool = {
   name: 'propose_knowledge_plan',
@@ -73,8 +73,9 @@ export async function streamWorkbenchRun(req: IncomingMessage, res: ServerRespon
     }
     const models = createModels()
     let receipt: ModelCallReceipt | undefined
-    models.setProvider(contentProvider(run, 'conversation', 'workbench', false, (value) => { receipt = value }))
-    const model = models.getModel('openai', profile('content').model)
+    const provider = contentProvider(run, 'conversation', 'workbench', false, (value) => { receipt = value })
+    models.setProvider(provider)
+    const [model] = provider.getModels()
     if (!model) throw Error('workbench model unavailable')
     const tools: (typeof planTool | typeof referenceTool)[] = []
     if (facts.plan_work_id) tools.push(planTool)

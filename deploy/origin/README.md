@@ -12,12 +12,14 @@
 | api:4311 | PGHOST=postgres，READER_DB、READER_USER 与 reader.env 的 PGPASSWORD。归档 /archive 只读；原微信回调、支付凭据、邮件、StoreKit 环境单独放 reader.env。/healthz 会 ping 数据库 |
 | reader-api:4310 | KNOWLEDGE_API_URL=http://api:4311。由 READER_API_TRUSTED_PROXY_IP 指定业务节点 Mesh 连接器的固定网桥地址，透传公开站 Host 和 HTTPS。提供登录、iOS、支付与 sitemap |
 | image:14580 | 继承 apps/image 的构建、资源限制、只读根文件系统和健康检查，挂载独立本地 /data；删除继承的宿主机映射。image.env 恢复原签名密钥及管理 token。默认关闭资产库 AI 领取，读、上传、签发和预热仍可用 |
-| research-agent:4312 | Pi 的 /state（含 agent.sqlite、model-usage.sqlite 及关联文件）、/media 和参考图。agent.env 配 OpenAI 的 CONTENT_AI_API_KEY、CONTENT_AI_MODEL 和 CONTENT_AI_ACCOUNT；通过验证过的 OpenAI HTTPS 路径访问。MEDIA、VISION 的模型、ACCOUNT 沿用原计量映射，API_KEY 为媒体节点网关身份。两者 BASE_URL 指向同命名空间的 model-egress |
+| research-agent:4312 | Pi 的 /state（含 agent.sqlite、model-usage.sqlite 及关联文件）、/media 和参考图。agent.env 选择内容、验图和出图服务。既有安装的 MEDIA、VISION 默认通过同命名空间的 model-egress 访问，沿用各自的网关身份和计量账户 |
 | model-egress:18080 | 仅 Pi 回环可访问。UID 1000 读取 MODEL_TLS_DIR 中的 ca.pem、client.pem、client.key，经 MODEL_SOCKET_DIR/model.sock 连接媒体节点，校验 SV_TLS_NAME 并提交客户端证书。证书目录只读；文件系统仅允许专用服务身份读取私钥 |
 | sync、sync-media | 与原生产单元相同的 research/media 两条 lane，连接 PRODUCTION_DB、PRODUCTION_USER，密码在 sync.env。各自容器内可监听预算端口 14328，Pi 使用 sync:14328。制作归档、计划和 /media 与读者归档分卷。两条 lane 与 Pi 均在 workers profile |
 | release-receiver | 明确授权时临时运行。release.env 内 DATABASE_URL 指向 postgres 上的读者库，专用发布角色具有 receiver.psql 所需权限；接收器写读者归档，使用 IMAGE_API_TOKEN 访问私有图片管理接口 |
 
 业务节点宿主机按服务限制出口，Reader API 只需历史 Folio 通知等既有目标；Gin 保留实际启用的认证/支付供应商；Agent 仅允许国内网关、必要证据源和受控模型中继。禁止业务节点直连境外模型域名。治理端另设内网服务身份；公开 API 不接收治理、模型管理员或制作库凭据。暂不向 image 注入任何境外供应商凭据；若启用图片 AI，应先给它单独的网关身份和同等 mTLS 出口。卷内对象键及 SQLite 目录保留，未来 S3/R2 适配沿用 [图片存储契约](../../apps/image/README.md)。
+
+若此节点已放行 DeepSeek 官方端点和北京方舟端点，在私有 `agent.env` 填入 `DEEPSEEK_API_KEY`、`ARK_API_KEY`，并设置 `CONTENT_AI_MODE=direct`、`CONTENT_AI_PROVIDER=deepseek`、`VISION_AI_PROVIDER=deepseek`、`MEDIA_AI_MODE=ark`。显式填写空的 `VISION_AI_BASE_URL=` 覆盖本站默认的回环中继，同时清空原文本 URL 和旧模型、账户覆盖值，或换成相应的 DeepSeek 配置。原创图可以跟随通用出图模式。私有环境的设置优先于[本站模型默认值](compose.model-defaults)。[模型配置与计量](../../docs/模型用量与计费.md)
 
 ## 启动顺序与验收
 
