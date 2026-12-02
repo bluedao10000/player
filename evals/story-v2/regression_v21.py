@@ -59,10 +59,12 @@ def grades_for(case, row, review, evidence_anchor):
         cid for call in receipt["calls"] if call.get("status") == "completed"
         for cid in call["ids"]
     }
-    used_domain = any(
-        call["tool"] == case["domainTool"] and call.get("status") == "completed"
-        and call["ids"] for call in receipt["calls"]
-    )
+    domain_calls = [
+        call for call in receipt["calls"]
+        if call["tool"] == case["domainTool"] and call.get("status") == "completed"
+    ]
+    domain_cards = any(call["ids"] for call in domain_calls)
+    used_domain = domain_cards or bool(domain_calls and case.get("allowEmptyDomainResult"))
     recalled = covered(returned, receipt, case, evidence_anchor)
     expected_actors = set(case.get("perspectives", []))
     recalled_actors = {
@@ -75,7 +77,8 @@ def grades_for(case, row, review, evidence_anchor):
     cited = covered(row["citations"], receipt, case, evidence_anchor)
     row["run"] = receipt["run"]
     row["recallDetail"] = {
-        "expectedTool": case["domainTool"], "domainCardsReturned": used_domain,
+        "expectedTool": case["domainTool"], "domainLookupCompleted": bool(domain_calls),
+        "domainCardsReturned": domain_cards,
         "returnedAnchors": sorted(recalled), "citedAnchors": sorted(cited),
         "returnedPerspectives": sorted(recalled_actors),
     }

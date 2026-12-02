@@ -58,6 +58,21 @@ class RegressionReplayTest(unittest.TestCase):
         self.assertEqual(result["fidelity"], "partial")
         self.assertEqual(result["style"], "n/a")
 
+    def test_empty_rule_lookup_with_actual_observation_can_pass_recall(self):
+        case = read(HERE / "regression-v21.json")[1]
+        card = "tidepost/3/night-courier/evidence/block/mailbox"
+        self.row["receipt"]["version"] = 3
+        self.row["receipt"]["calls"] = [
+            {"tool": "get_world_knowledge", "status": "completed", "ids": []},
+            {"tool": "get_context", "status": "completed", "ids": [card]},
+        ]
+        self.row["receipt"]["cards"] = {card: {"kind": "evidence"}}
+        self.row["citations"] = [card]
+        result = grades_for(case, self.row, None, evidence_anchor)
+        self.assertEqual(result["recall"], "pass")
+        self.assertEqual(result["evidence"], "unreviewed")
+        self.assertFalse(self.row["recallDetail"]["domainCardsReturned"])
+
     def test_missing_review_does_not_infer_semantics(self):
         result = grades_for(self.case, self.row, None, evidence_anchor)
         self.assertEqual(result["evidence"], "unreviewed")
