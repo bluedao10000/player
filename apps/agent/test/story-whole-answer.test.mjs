@@ -272,3 +272,31 @@ test('dropping an incidental paragraph from the focused answer requires another 
   assert.equal((await exercise('none',overrides,options)).result,undefined)
   assert.equal((await exercise('direct-shorter-check',{...overrides,'direct-check':{...verdict,omitSegment:8}},options)).result,undefined)
 })
+
+test('editorial reservations can preserve only the exact independently approved narrative', async()=>{
+  const text='候车的是晴和明。对街的小夏另有一件事要办，旧书是她准备卖给店员的。'
+  for (const factualApproval of [true,false]) {
+    let inspected
+    const result=await wholeAnswer({question:'把这个场景讲给第一次听的人。',language:'zh',context:{chapter:'ch'},cards,
+      primaryIds:[cards[0].id],intent:{...intent,mode:'storytelling'},compositionEnabled:true,
+      phase:async(stage,_instructions,_role,payload)=>{
+        if (stage==='compose') return {segments:[{type:'fact',sources:[0,1],text}]}
+        if (stage==='verify-story-critique') return {
+          checks:{opening:false,arc:true,originality:true,ending:true,voice:true},
+          issues:[{dimension:'opening',segment:0,excerpt:'候车的是晴和明。',sources:[{source:0,quote:'晴和明在车站候车。'}],revision:'可以先从卖书人的行动切入。'}],
+        }
+        if (stage==='verify') {
+          inspected=payload
+          return {approved:factualApproval,checks:{identity:factualApproval,coverage:true,order:true,support:true},
+            proofs:[{index:0,sources:[0,1]}],issues:factualApproval?[]:['本段仍存在人物归属问题。']}
+        }
+        return {}
+      }})
+    assert.equal(inspected?.answer,text)
+    assert.ok(inspected.editorialNotes.length)
+    if (factualApproval) {
+      assert.equal(result?.answer,text)
+      assert.deepEqual(result.cardIds,cards.map(c=>c.id))
+    } else assert.equal(result,undefined)
+  }
+})
