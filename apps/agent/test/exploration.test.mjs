@@ -71,7 +71,7 @@ async function setup(t, { storedStoryProtocol, finalStep, supported = true, answ
         const raw = typeof lastUser.content === 'string' ? lastUser.content : lastUser.content.map(p => p.text).join('')
         const data = raw.startsWith('{') ? JSON.parse(raw) : {}
         if (Array.isArray(data.sources)) {
-          const reply = finalStep(data, system)
+          const reply = system.includes('独立查原句') ? {rows:[]} : finalStep(data, system)
           stream.end({...msg,stopReason:'stop',content:[{type:'text',text:JSON.stringify(reply)}]})
           return stream
         }
