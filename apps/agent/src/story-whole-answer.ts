@@ -55,10 +55,11 @@ function recoverySeeds(question: string, cards: Assertion[], primary: Set<string
 }
 
 function adjacentEvidence(cited: Assertion[], other: Assertion, cards: Map<string,Assertion>) {
-  if (other.kind!=='evidence' || typeof other.position!=='number') return false
+  const position = other.position
+  if (other.kind!=='evidence' || typeof position!=='number') return false
   const anchors = cited.flatMap(card=>[card,...card.evidenceIds.flatMap(id=>cards.get(id) ?? [])])
   return anchors.some(anchor=>(anchor.id===other.id || anchor.evidenceIds.includes(other.id)) ||
-    anchor.kind==='evidence' && typeof anchor.position==='number' && Math.abs(anchor.position-other.position)<=1 &&
+    anchor.kind==='evidence' && typeof anchor.position==='number' && Math.abs(anchor.position-position)<=1 &&
     anchor.id.split('/').slice(0,3).join('/')===other.id.split('/').slice(0,3).join('/'))
 }
 
