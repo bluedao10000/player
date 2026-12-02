@@ -866,3 +866,12 @@ test('an overlong source selection preserves the first four valid answers in the
   const result=reviewedStoryFacets({facets:[{part:'谁到了',extracts}]},new Map([[fact.id,fact]]),new Map([[fact.id,sentences]]),question)
   assert.deepEqual(result.kept.map(segment=>segment.text),sentences.slice(0,4))
 })
+
+test('earlier time-bound knowledge cannot be presented as the current state of a later decision',async()=>{
+  const {appliesToDecision}=await import('../src/story-reasoning.ts')
+  const earlier={...interpretation,predicate:'knowledge',evidenceIds:['work/1/previous/evidence/rule']}
+  assert.equal(appliesToDecision(earlier,'later','他们为何作此选择？'),false)
+  assert.equal(appliesToDecision(earlier,'previous','这一幕她知道什么？'),true)
+  assert.equal(appliesToDecision(earlier,'later','此前她知道什么，如何影响选择？'),true)
+  assert.equal(appliesToDecision({...earlier,predicate:'motivation'},'later','他们为何作此选择？'),true)
+})

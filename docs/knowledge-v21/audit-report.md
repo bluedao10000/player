@@ -16,3 +16,13 @@
 `python3 -B evals/story-v2/benchmark.py replay --receipts evals/story-v2/round-3.zip --reviews evals/story-v2/round-3-review.json` 返回证据 26/34、联合 16/34，退出码 1。七道原题同一轮联合 1/7。`python3 -B evals/story-fixture/graph-probe/probe.py replay` 实际输出的入图后「存在 / 取回 / 引用」分别是药瓶 1/1/1、便当 1/0/0、怀表 1/1/1。另有第六轮 DeepSeek 15/34、1/7 的本地修复基线。不同模型、知识快照和代码的结果分别归档。[图实验](../knowledge-v2/graph-probe.md) · [历史同题回放](../knowledge-v2/benchmark-results.md)
 
 ETL 仅提议，正式发布要求独立审核，段落有稳定键、类型和来源摘要。Gin 将阅读位置、版本和角色知情限制应用于回合快照。Pi 的关键缺口在收集和终审之间，原先能查明每句是否有证，更难发现答案根本没写出的动作。当前 17 章、78 段只能验证有限覆盖的成长与关系变化。现有断言、引用、角色获知位置和有向边足以完成本次实验，无须新增知识表。[写入及审核](../../apps/api/internal/service/story) · [已审样本](../../evals/story-v2/candidates.json) · [读者查询](../../apps/api/internal/service/exploration)
+
+## 本次干净主分支的真实复现
+
+从本机样本库复制独立 PostgreSQL 数据库。副本有 30 个修订、28 个已发布稳定键和 0 条实验图边。对照和功能分支的三组题均使用这份样本。带 3 条图边的实验使用另一数据库。每题新读者会话，通过 Gin 和 Pi 调用 DeepSeek，按真实答案 SHA-256 和业务回合 ID 绑定独立评语。历史第三轮的模型、知识状态和本次干净主分支分开比较。[本次主分支真实材料](../../evals/story-v21/baseline) · [原始故障的具体答句](evaluation-method.md)
+
+| 干净主分支 | 完成 | 引用及工具门槛 | 联合通过 |
+| --- | ---: | ---: | ---: |
+| 三部作品原黄金题 | 34/34 | 18/34 | 6/34 |
+| 《星际牛仔》七问 | 7/7 | 4/7 | 1/7 |
+| R01–R10 | 10/10 | 单列七项指标 | 0/10 |

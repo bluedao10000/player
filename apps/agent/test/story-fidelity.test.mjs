@@ -177,3 +177,14 @@ test('an overfull facet keeps independently verifiable beats within the limit', 
   const plan=parseNarrativePlan({facets:[{part:'发生了什么',beats:[{kind:'invalid'},...beats]}]},[c],'发生了什么？')
   assert.ok(plan && plan.facets[0].beats.length>0 && plan.facets[0].beats.length<=4)
 })
+
+test('a proof outside the approved sentence citations cannot cover an omitted action', () => {
+  const open=card(1,'小钟在开头响了两声。'), end=card(2,'结尾小钟落入水中。')
+  const q='结尾有什么呼应？'
+  const plan=parseNarrativePlan({facets:[{part:'结尾',beats:[{kind:'fact',sources:[source(end,'落入水中')]}]}]},[open,end],q)
+  const proof=approve(0,[source(open),source(end)])
+  const audit=checkNarrativeFidelity(report([proof],[{beatId:'q1:1',indexes:[0]}]),
+    [segment(open,'一开始传来两声钟响。')],byId([open,end]),q,plan,analysis)
+  assert.equal(audit.kept.length,1)
+  assert.equal(audit.omitted.length,1)
+})
