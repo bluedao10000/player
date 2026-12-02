@@ -1,0 +1,1178 @@
+{
+  "cowboy-bebop-tv": {
+    "edition": "1998 · TV 动画 · 全 26 集",
+    "workId": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+    "publicRevision": 1,
+    "chapters": {
+      "asteroid-blues": {
+        "episode": 1,
+        "title": "Asteroid Blues",
+        "researchRun": "6d689d4c-e026-4c15-b36d-be3bb8f7964a",
+        "passages": {
+          "episode-1": {
+            "text": "比波普号驶向小行星殖民地提华纳。斯派克和杰特盯上了一个叫阿西莫夫的通缉犯。他带着恋人卡特琳娜四处逃亡，身边还有一批偷来的药，叫「血腥之眼」。",
+            "sha256": "901699ebc4aa9cb1ad51a2be5754082626cd9144908c5aac5940e89f4da3f76b",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1",
+                "locator": "Asteroid Blues · Episode 1"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/",
+                "locator": "官方分集简介 #1"
+              }
+            ]
+          },
+          "bar-deal": {
+            "text": "两人走进酒吧，打算把药卖给酒保。生意还没做成，追兵先到了。阿西莫夫当场用了药，硬是从围攻中杀出一条路。",
+            "sha256": "ef227e695dec6a7cfe14d589abb17e7117b48882a0479294b4bac234439d6233",
+            "anchors": [
+              "passage-bar-visit"
+            ],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1",
+                "locator": "Asteroid Blues · Episode 1"
+              }
+            ]
+          },
+          "episode-3": {
+            "text": "后来斯派克碰上卡特琳娜，直说自己是为赏金而来。阿西莫夫突然袭击他，幸亏卡特琳娜出手阻拦。两人离开时，谁也没留意到斯派克已经顺走了一瓶药。",
+            "sha256": "5c55d0f6d6b4bb28119b8af272dc4c5a4096b1f1fb8b97f46030d82ec379c29d",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1",
+                "locator": "Asteroid Blues · Episode 1"
+              }
+            ]
+          },
+          "episode-4": {
+            "text": "斯派克拿这瓶药作饵，安排了另一笔交易。帮派的人再次闯进来，阿西莫夫和卡特琳娜趁乱驾船逃走。斯派克紧追在后，前面却是警方的封锁线。阿西莫夫又一次拿起了药。",
+            "sha256": "e493108ffb4c403795e608a570a91dbaf9ef0c62666ff06ec9a155ac1ea501b6",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1",
+                "locator": "Asteroid Blues · Episode 1"
+              }
+            ]
+          },
+          "episode-5": {
+            "text": "卡特琳娜终于明白，他们已经逃不掉了。斯派克追近时，她朝阿西莫夫开了枪。警方随即击毁飞船，斯派克只能调转机头。",
+            "sha256": "48c67af964aee948596eaef9ac0e900ce8e4e391de7d964c07893d838263b0d0",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1",
+                "locator": "Asteroid Blues · Episode 1"
+              }
+            ]
+          }
+        }
+      },
+      "stray-dog-strut": {
+        "episode": 2,
+        "title": "Stray Dog Strut",
+        "researchRun": "6d689d4c-e026-4c15-b36d-be3bb8f7964a",
+        "passages": {
+          "episode-1": {
+            "text": "下一份悬赏把斯派克和杰特带到火星。窃贼哈基姆偷走了研究所的一只实验动物，连脸也换过了。赏金猎人要找人，研究员急着找回动物，线索都在哈基姆随身带的手提箱里。",
+            "sha256": "83da6ba28ee79fb231a6287ed824d707e4704918dd78eb7f668ae6470eb09829",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep2",
+                "locator": "Stray Dog Strut · Episode 2"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/",
+                "locator": "官方分集简介 #2"
+              }
+            ]
+          },
+          "episode-2": {
+            "text": "偏偏箱子在酒吧里又被人偷了。斯派克追到宠物店，举枪对准来卖货的人，以为他就是哈基姆。箱子一开，里面竟是一只威尔士柯基。等真正的哈基姆赶来抢狗，小狗早已溜了出去。",
+            "sha256": "61dd0db3b8ad99ee03b432e16742784ce2b98ee0b682756b01a6ad562feaac1a",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep2",
+                "locator": "Stray Dog Strut · Episode 2"
+              }
+            ]
+          },
+          "episode-3": {
+            "text": "斯派克没抓到人，倒把狗带了回来。杰特给它戴上追踪项圈，打算等哈基姆再来偷狗，就顺着信号找到他。斯派克牵着狗出门作饵，没想到研究员也有办法引它出来。",
+            "sha256": "5669ea06a4f4ef312ee0b2daec48d500c10bc421b49f6e87e0bb1f825f4d6e0a",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep2",
+                "locator": "Stray Dog Strut · Episode 2"
+              }
+            ]
+          },
+          "chase": {
+            "text": "一声狗哨把街上的狗都引向研究员的卡车。哈基姆开车追上来，一把捞回柯基；小狗却自己打开车门，纵身跳了出去。斯派克顾不上赏金，赶紧驾驶飞船接住它。哈基姆的车被研究员的鱼叉击中，两辆车一同冲下了桥。",
+            "sha256": "f6819f78ac6441a03a260d16899b80e10ed29c8abe18252ec4395a0b29c71235",
+            "anchors": [
+              "passage-chinatown-chase"
+            ],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep2",
+                "locator": "Stray Dog Strut · Episode 2"
+              }
+            ]
+          },
+          "episode-5": {
+            "text": "电视里的赏金节目后来报道哈基姆已经「自首」，还说这是一只智力经过强化的实验犬。杰特给小狗取名爱因，让它留在比波普号上。斯派克这趟出门没领到赏金，回来倒多了个船员。",
+            "sha256": "eba5b8a9c723286aade641831055c7b55d1624411a37efcf20252ad9514d286f",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep2",
+                "locator": "Stray Dog Strut · Episode 2"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/",
+                "locator": "官方分集简介 #2"
+              }
+            ]
+          }
+        }
+      },
+      "honky-tonk-women": {
+        "episode": 3,
+        "title": "Honky Tonk Women",
+        "researchRun": "79c41bb8-9c71-4204-99d0-d27d0ccb0928",
+        "passages": {
+          "episode-1": {
+            "text": "斯派克和杰特来到太空赌场，目的是赌一把赚点钱。",
+            "sha256": "2b685ae1dbc037e5121f5c86c8bab6df57058ecde821932b83c54f6ec8322fb4",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep3",
+                "locator": "Honky Tonk Women · Episode 3"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/",
+                "locator": "官方分集简介 #3"
+              }
+            ]
+          },
+          "chips": {
+            "text": "斯派克无意中把两枚筹码弄混，其中一枚里藏着用于非法交易的微型芯片，因此牵扯进了地下买卖。",
+            "sha256": "794f1b4827c466c2433d21d4eed4db29c58e4e18da9ca634d40677bda72542c7",
+            "anchors": [
+              "passage-casino-chip"
+            ],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep3",
+                "locator": "Honky Tonk Women · Episode 3"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/",
+                "locator": "官方分集简介 #3"
+              }
+            ]
+          },
+          "episode-3": {
+            "text": "菲·瓦伦丁是负债逃亡中的赌客，杰特和斯派克将她抓住，但她趁爱因看守时逃脱了。",
+            "sha256": "90a72ff1ecd6fd491e075daf67aa94dbf279087112233046201493f1215cc719",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep3",
+                "locator": "Honky Tonk Women · Episode 3"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/",
+                "locator": "官方分集简介 #3"
+              }
+            ]
+          },
+          "episode-4": {
+            "text": "赌场老板戈登想夺回带芯片的筹码，斯派克和杰特试图用它换钱，结果遭遇黑吃黑，失去一艘船也没拿到赏金。",
+            "sha256": "3685cc0ffdf7fb01f45a02c15237a82c5d9abe7801683b476bfcbe53799058ff",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep3",
+                "locator": "Honky Tonk Women · Episode 3"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/",
+                "locator": "官方分集简介 #3"
+              }
+            ]
+          }
+        }
+      },
+      "gateway-shuffle": {
+        "episode": 4,
+        "title": "Gateway Shuffle",
+        "researchRun": "1d5c9081-9360-4289-bf9f-379c2d6379c5",
+        "passages": {
+          "episode-1": {
+            "text": "菲·瓦伦丁把到手的钱全部赌输后，在一艘废弃宇宙船上发现了一只神秘的手提箱，并将它带走。",
+            "sha256": "721bc7f55bdf782fa1c75c27da305e2b1426ed4ba826f161a8474d7b4b0ffcc6",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep4",
+                "locator": "Gateway Shuffle · Episode 4"
+              }
+            ]
+          },
+          "episode-2": {
+            "text": "与此同时，斯派克和杰特遇上了“宇宙战士”组织的首领托温克尔·玛丽亚·默多克。这个激进环保组织掌握着名为“Monkey Business”的生物武器，其病毒能把人变成猿类。斯派克抓住托温克尔，正准备将她换领赏金，她的追随者却威胁说，如果不释放首领，就在人口稠密的木卫三投放病毒。木卫三政府因此突然撤销悬赏，并迫使比波普号众人放人。",
+            "sha256": "2638e8e8f4f3d649f93c76ff040d3cc5b7ce804824563e5b7ece7088a551a277",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep4",
+                "locator": "Gateway Shuffle · Episode 4"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/",
+                "locator": "ゲイトウェイ・シャッフル · Episode 4"
+              }
+            ]
+          },
+          "episode-3": {
+            "text": "斯派克虽心有不甘，还是释放了托温克尔。然而，她和手下并未遵守交易，获释后仍然发射病毒导弹。斯派克与菲·瓦伦丁随即出发，穿过超空间星门追赶她。",
+            "sha256": "b0bf46667be939ef3c4c1d859435ae82b674552f123302d1689acfded1fafdbf",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep4",
+                "locator": "Gateway Shuffle · Episode 4"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/",
+                "locator": "ゲイトウェイ・シャッフル · Episode 4"
+              }
+            ]
+          },
+          "episode-4": {
+            "text": "斯派克和菲·瓦伦丁摧毁了三枚载有病毒的导弹中的两枚，却漏掉了第三枚。木卫三政府于是决定关闭星门，把漏网的导弹困在超空间中，以阻止它继续前进。斯派克和菲·瓦伦丁赶在星门合拢前惊险逃出，托温克尔及其追随者则被困在里面。",
+            "sha256": "e3c57afc14dea48974a4efbd71bcc995e16f2d3d9f3c58dc9de06ad359c36c1d",
+            "anchors": [
+              "passage-closing-spacegate"
+            ],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep4",
+                "locator": "Gateway Shuffle · Episode 4"
+              }
+            ]
+          },
+          "episode-5": {
+            "text": "菲·瓦伦丁从废船手提箱里带出的那管病毒，后来被斯派克悄悄塞进托温克尔的口袋。容器最终破碎，托温克尔和她的追随者都变成了猴子。赏金已经落空，菲·瓦伦丁决定留在比波普号上，与斯派克和杰特同行。",
+            "sha256": "3886fbc8df57666f14c6beba3b38c4eee05ae37680779b9f0e4087b759bf45bd",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep4",
+                "locator": "Gateway Shuffle · Episode 4"
+              }
+            ]
+          }
+        }
+      },
+      "ballad-of-fallen-angels": {
+        "episode": 5,
+        "title": "堕天使的叙事曲",
+        "researchRun": "bd48340e-bf49-415c-a82d-8b86b7a1eabe",
+        "passages": {
+          "episode-1": {
+            "text": "火星上两个敌对的犯罪组织准备休战，比夏斯却带着手下闯入，把在场的人全部杀死。毛也死在他手中，而这起血案背后还有更深的算计：比夏斯是斯派克昔日的搭档，他杀死毛、布下陷阱，为的就是抹杀斯派克。原本针对红龙首领的高额悬赏，由此成了一场把斯派克引向旧日恩怨的杀局。",
+            "sha256": "739711d0e982a52936126daeefc5658c5327f4be2e43b965d9bf43eec3a45eb2",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep5",
+                "locator": "Ballad of Fallen Angels · Episode 5"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/",
+                "locator": "堕天使たちのバラッド · Episode 5"
+              }
+            ]
+          },
+          "episode-2": {
+            "text": "斯派克过去曾与红龙有牵连，所以眼前的血案牵动着他的旧日关系，但他不肯向杰特作进一步说明。杰特因为搭档在这种时候仍然沉默而恼火；其实杰特自己也有不愿提起的过去，始终没有透露义肢手臂背后的往事。两人都无法从对方那里得到完整答案，斯派克则继续循着自己的旧关系追查。",
+            "sha256": "b7826c0677811d2a736552133489cbd6b11ea13463da99ab02bf6c1a969a8892",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep5",
+                "locator": "Ballad of Fallen Angels · Episode 5"
+              }
+            ]
+          },
+          "episode-3": {
+            "text": "斯派克为了探听消息，去找旧联系人安妮。安妮多年来一直以为斯派克已经死了，因此见到他突然出现，感到十分意外。这次重逢让斯派克重新接上过去的人脉，也让他继续向比夏斯布下的局靠近。",
+            "sha256": "f78e8a3674b77f1b97112006fe498f43a31da232ec1b6e4452064c51ecb3c7ac",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep5",
+                "locator": "Ballad of Fallen Angels · Episode 5"
+              }
+            ]
+          },
+          "episode-4": {
+            "text": "菲·瓦伦丁为了红龙首领的悬赏展开追捕，却不知道那名首领已经被比夏斯杀死，结果反被比夏斯抓住。斯派克回到比波普号，准备带足弹药去偿还旧账、与比夏斯对决，这时收到一段录像，得知菲·瓦伦丁已经落入对方手中。所谓悬赏其实是抹杀斯派克的陷阱，录像又让他知道菲·瓦伦丁被卷了进来，于是他带着弹药前去赴约。",
+            "sha256": "aa1c7aee79ea609f7a9cea311541719840f360a1a0c8c54410c5925b8bee621b",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep5",
+                "locator": "Ballad of Fallen Angels · Episode 5"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/",
+                "locator": "堕天使たちのバラッド · Episode 5"
+              }
+            ]
+          },
+          "episode-5": {
+            "text": "斯派克在大教堂里与比夏斯一方展开激烈交战，随后被抛出窗外。坠落时，他看见过去的生活在眼前闪回。斯派克最终活了下来，回到比波普号时，菲·瓦伦丁就守在他的身旁。",
+            "sha256": "833148ca3c21e187fae39e4022ddea8514ea866183484db301913fb3ed064f98",
+            "anchors": [
+              "passage-cathedral-window"
+            ],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep5",
+                "locator": "Ballad of Fallen Angels · Episode 5"
+              }
+            ]
+          }
+        }
+      },
+      "sympathy-for-the-devil": {
+        "episode": 6,
+        "title": "为恶魔献歌",
+        "researchRun": "3e5d1299-9e93-47ed-a2e4-b394eb364607",
+        "passages": {
+          "episode-1": {
+            "text": "比波普号上的食物所剩无几，原因是菲把存粮吃了个干净。为了补上缺口，杰特和斯派克急需再抓一名赏金首，于是盯上了吉拉夫。追捕中，杰特负责制造干扰，让斯派克一路把吉拉夫追进酒店；然而斯派克没能保住这个目标，吉拉夫中枪后从窗口坠落，悬赏行动也随之变成对凶手的追查。",
+            "sha256": "04c07c4fb7b976c22ebd8c1472d6cd357893910dbbd014b3924eb1bdcb50b583",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep6",
+                "locator": "Sympathy for the Devil · Episode 6"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/02.html",
+                "locator": "悪魔を憐れむ歌 · Episode 6"
+              }
+            ]
+          },
+          "episode-2": {
+            "text": "吉拉夫临死前把一枚戒指交给斯派克，并提醒他不要被“他”的外表欺骗。这句话没有直接指出凶手，却说明眼前所见未必是真貌，也把戒指变成了继续调查的关键线索。斯派克因此不能把这起事件只当作赏金首遇袭，而要沿着吉拉夫生前寻找的人与戒指的来历，查明那个外表具有迷惑性的对象究竟是谁。",
+            "sha256": "dca7281fefe263a6609eddcb44cf4b1ca9c273832e4ebd4da0b54ec6d9ab740b",
+            "anchors": [
+              "passage-giraffes-ring"
+            ],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep6",
+                "locator": "Sympathy for the Devil · Episode 6"
+              }
+            ]
+          },
+          "episode-3": {
+            "text": "杰特从一位赏金猎人老朋友那里打听到，吉拉夫与名叫泽布拉的人曾有旧交，而泽布拉据说还有一个孩子。这条消息把吉拉夫的追查与泽布拉父子联系起来，也使那个孩子的身份显得可疑。与此同时，斯派克循线找到了坐在轮椅上的泽布拉，并见到陪在他身边的少年温；真正开口回应他的正是温，吉拉夫关于外表的警告由此有了新的调查方向。",
+            "sha256": "618db363b8f997ccf09f4fe0d5ce1999318e4bdc698e4653f0fb4840e683aa41",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep6",
+                "locator": "Sympathy for the Devil · Episode 6"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/02.html",
+                "locator": "悪魔を憐れむ歌 · Episode 6"
+              }
+            ]
+          },
+          "episode-4": {
+            "text": "众人随后发现，温已经三十多年没有长大。星门爆炸引发超空间奇异事件，并摧毁了他所在星球的其他部分，这场事故使他的时间停在少年模样。他既不会衰老，也无法正常死去，唯一的例外是接触吉拉夫留下的戒指上的石头；那块石头由同源的超空间能量形成，因此与星门事故造成的不老状态存在直接联系，也成为解除这种状态的关键。",
+            "sha256": "af1ebdd461e3623c8ab66f93eb9c72010d19013c384a4c78bc8250bb3e6c10ce",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep6",
+                "locator": "Sympathy for the Devil · Episode 6"
+              }
+            ]
+          },
+          "episode-5": {
+            "text": "斯派克最后把戒指上的石头制成子弹，用这一发子弹射中温的眉心，打破了他不再衰老的诅咒。面对这个几十年始终维持少年外表、又无法凭寻常方式结束生命的人，斯派克没有改用其他武器，而是利用与事故同源的石头完成致命一击。温停滞的时间终于重新流动，意味着他不必再被困在永不长大的生命里，能够脱离持续数十年的不老状态。",
+            "sha256": "0a2c4996968aca37145e066a753501db7b54d76e17875dfce76afd828707de5c",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep6",
+                "locator": "Sympathy for the Devil · Episode 6"
+              }
+            ]
+          }
+        }
+      },
+      "heavy-metal-queen": {
+        "episode": 7,
+        "title": "重金属女王",
+        "researchRun": "f2e8e711-b3a8-4683-ae97-4af57f4519c3",
+        "passages": {
+          "episode-1": {
+            "text": "比波普号一行分头寻找悬赏犯德克尔，他手臂上的龙形文身成了辨认他的线索。",
+            "sha256": "6acb454797910a9cd915bcbbb9564e3dba563966c4b815f00a557a0dabe3c768",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep7",
+                "locator": "Heavy Metal Queen · Episode 7"
+              }
+            ]
+          },
+          "episode-2": {
+            "text": "斯派克忍着宿醉到酒吧寻找德克尔，正遇上三名猎人纠缠一名女服务员。他无意间帮货运驾驶员VT制服了这三人，两人因此结识。不久，斯派克的赏金猎人身份暴露，VT对此十分反感。",
+            "sha256": "6b80c99d6c5ea840a580d3b57676c201e3960463200cd8ea7622eb3e90022652",
+            "anchors": [
+              "passage-truck-stop-encounter"
+            ],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep7",
+                "locator": "Heavy Metal Queen · Episode 7"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/02.html",
+                "locator": "ヘヴィ・メタル・クイーン · Episode 7"
+              }
+            ]
+          },
+          "episode-3": {
+            "text": "菲·瓦伦丁想独吞赏金，独自寻找德克尔。她来到一家适合家庭用餐的餐厅，德克尔随后也到了这里。菲循文身辨认目标时发生混淆，虽然一度发现了德克尔，还是让他迅速逃脱。",
+            "sha256": "320b1c9901f18a41e6f0877013ac3a3dae0e7d4643c9f25da3f09cbceac691b0",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep7",
+                "locator": "Heavy Metal Queen · Episode 7"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/02.html",
+                "locator": "ヘヴィ・メタル・クイーン · Episode 7"
+              }
+            ]
+          },
+          "episode-4": {
+            "text": "得知菲·瓦伦丁让目标逃脱后，VT虽不情不愿，仍根据货运同行提供的消息，开始追踪德克尔乘坐的飞行器，并协助斯派克和菲·瓦伦丁。追逐中，众人被困在一座小行星矿场，爆炸令德克尔丧命，他们也险些遇难，最后利用德克尔飞船上的非法炸药成功脱困。",
+            "sha256": "dcf35312510247504a290a5378c199b4689fb5f28c15c61f5d635e2b8ffc668c",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep7",
+                "locator": "Heavy Metal Queen · Episode 7"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/02.html",
+                "locator": "ヘヴィ・メタル・クイーン · Episode 7"
+              }
+            ]
+          },
+          "episode-5": {
+            "text": "斯派克认出VT是一位已故老赏金猎人的妻子。VT长期攒着一笔赌金，规则是谁猜中她的名字，谁就能赢走全部赌资；斯派克没有收下这笔钱。",
+            "sha256": "8db24891f3fe22f4f2d6cb9208866600b2c8e7ad12e8e7825a95c5d96ad765dd",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep7",
+                "locator": "Heavy Metal Queen · Episode 7"
+              }
+            ]
+          }
+        }
+      },
+      "waltz-for-venus": {
+        "episode": 8,
+        "title": "金星圆舞曲",
+        "researchRun": "69c20ff8-cb0a-4c81-a49e-c6fd2e3088c1",
+        "passages": {
+          "episode-1": {
+            "text": "三名劫船者乘船前往金星，比波普号一行将他们截下，领取了赏金。带着包裹的洛科看见斯派克后，突然向他冲去，却被斯派克击倒。这次交手让洛科十分佩服斯派克的身手，于是他请斯派克指导自己，想学会怎样更出色地战斗。",
+            "sha256": "38361b3d4d7e3e4ca0b5f724a1fdc2fb7c5f0e69c12e1a263d1ff8f79d853548",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep8",
+                "locator": "Waltz for Venus · Episode 8"
+              }
+            ]
+          },
+          "episode-2": {
+            "text": "斯派克虽然不情愿，还是教洛科在打斗时让动作更加流畅。随后，一伙帮派成员突然出现，与他们对上。正在逃亡的洛科把装有毒草药的包裹交给斯派克保管，自己随即离开，并与斯派克约好第二天再见面。",
+            "sha256": "ffcd344d7003a15d4bf6e783753c7770f5393ce2fa23e88ffd9cefc4618ae23b",
+            "anchors": [
+              "passage-roccos-parcel"
+            ],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep8",
+                "locator": "Waltz for Venus · Episode 8"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/02.html",
+                "locator": "ワルツ・フォー・ヴィーナス · Episode 8"
+              }
+            ]
+          },
+          "episode-3": {
+            "text": "回到比波普号后，众人发现包裹里是一株能够治疗金星病的珍贵植物。菲·瓦伦丁想把它卖掉，杰特却认为，这株植物刚刚被偷来，此时将它出手太危险，因此不同意这样做。",
+            "sha256": "ce05f0df8b34897f53f3676c271f4d2de8e79db6d5fae19c87d1d5fa2541fcb5",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep8",
+                "locator": "Waltz for Venus · Episode 8"
+              }
+            ]
+          },
+          "episode-4": {
+            "text": "斯派克随后查明，洛科的妹妹斯黛拉因金星病失去了视力。为了筹措让妹妹恢复视力的手术费用，洛科从自己所属的皮卡罗一伙手中带走这株名为“灰灰”的药草，打算卖掉换钱，也因此背叛了团伙。",
+            "sha256": "8afe4073080efe1a8ace6de9b45b63c078524a211b8c8e7d63d6c3e16cb8a8dc",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep8",
+                "locator": "Waltz for Venus · Episode 8"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/02.html",
+                "locator": "ワルツ・フォー・ヴィーナス · Episode 8"
+              }
+            ]
+          },
+          "episode-5": {
+            "text": "被洛科偷走植物的团伙最终追上了他，双方爆发激烈枪战。洛科在战斗中成功使出了从斯派克那里学到的一招，但那株珍贵的花最终被毁，洛科也在这场冲突中丧生。",
+            "sha256": "3c797fc02bb86c52e1b7d970299e69db39f7bc68457cabf975c89f7310874273",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep8",
+                "locator": "Waltz for Venus · Episode 8"
+              }
+            ]
+          },
+          "episode-6": {
+            "text": "幸运的是，斯黛拉保存的音乐盒里还藏着几粒种子。植物虽然被毁、洛科也已经死去，这些种子仍让妹妹保有接受手术的希望。结尾响起的音乐盒音色，为这段结局添上静静的哀伤。",
+            "sha256": "c77df480963cf9f198cd8f60bf2ebba7f38c95d4661f127cd18ec5c295657b46",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep8",
+                "locator": "Waltz for Venus · Episode 8"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/02.html",
+                "locator": "ワルツ・フォー・ヴィーナス · Episode 8"
+              }
+            ]
+          }
+        }
+      },
+      "jamming-with-edward": {
+        "episode": 9,
+        "title": "与艾德即兴合奏",
+        "researchRun": "99e08a45-dc70-499c-a1f3-2739e7b38f9f",
+        "passages": {
+          "episode-1": {
+            "text": "饱受摧残的南美洲地表接连出现由激光刻出的动物图案，却没人知道其中的缘由。斯派克等人得知有黑客利用人造卫星在地面涂鸦后，为了追查这名犯人来到地球。",
+            "sha256": "d6e3c00843729f5bddfc043847d38960778a3f78305a454021ae856803e9245c",
+            "anchors": [
+              "passage-spike-tracks-satellite-hacker-on-earth"
+            ],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep9",
+                "locator": "Jamming with Edward · Episode 9"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/02.html",
+                "locator": "ジャミング・ウィズ・エドワード · Episode 9"
+              }
+            ]
+          },
+          "episode-2": {
+            "text": "斯派克与同伴起初并未因离奇的图案投入行动，直到听说那名疑似黑客遭到悬赏，才真正产生兴趣。他们怀疑犯人入侵了负责执行激光绘图的轨道卫星，于是展开追查，希望找到黑客并领取赏金。",
+            "sha256": "90ca29331e02a938429bf2666d304ca9e2336a1639390ce8275a948068b993ed",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep9",
+                "locator": "Jamming with Edward · Episode 9"
+              }
+            ]
+          },
+          "episode-3": {
+            "text": "杰特和菲·瓦伦丁参与调查，在访问地球居民时，受访者的说法不断指向一名绰号“Radical Edward”的精英电脑黑客。然而，众人对这名黑客究竟长什么样始终没有一致意见，也无法确定其藏身之处，调查因此仍无法锁定目标。",
+            "sha256": "4e4901623e3e190af028db4653c460bf266c4336c07a85a1bdb506701071b33e",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep9",
+                "locator": "Jamming with Edward · Episode 9"
+              }
+            ]
+          },
+          "episode-4": {
+            "text": "众人不知道的是，卫星在地表留下的涂鸦其实出自一个孤独的人工智能，而他们追查的黑客艾德实际上是一名少女。艾德得知斯派克等人正在追查此事后，因为早已对他们抱有兴趣，便想帮助他们，也跟着追寻犯人。",
+            "sha256": "8e78a142c2fcae844701ff69135d3b6d515c69db91b1f4d04de2e2bb5eba66cf",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep9",
+                "locator": "Jamming with Edward · Episode 9"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/02.html",
+                "locator": "ジャミング・ウィズ・エドワード · Episode 9"
+              }
+            ]
+          },
+          "episode-5": {
+            "text": "艾德随后入侵BEBOP号的系统，并与菲·瓦伦丁谈妥条件：由她协助众人取得悬赏，作为交换，他们必须答应让她加入团队。原本针对神秘黑客的赏金行动，由此转为与艾德合作的交易。",
+            "sha256": "134f0584bddcd43e9cb893c00c2ef19e9764be1ac667de57ee988f4578d6855c",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep9",
+                "locator": "Jamming with Edward · Episode 9"
+              }
+            ]
+          },
+          "episode-6": {
+            "text": "最终，由于并不存在促使人工智能启动激光的黑客，相关悬赏被撤销。艾德却凭借对飞船电脑导航系统并不稳定的操控，不管其他人是否愿意，仍留在了BEBOP号上。这是天才黑客艾德的初登场，她像操纵遥控飞机一样摆弄BEBOP号，也展现出自己的恶作剧心。",
+            "sha256": "4c09ba7c1fa85b6bed987461bc32931c239099cdcab9389ffca8bc4212419254",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep9",
+                "locator": "Jamming with Edward · Episode 9"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/02.html",
+                "locator": "ジャミング・ウィズ・エドワード · Episode 9"
+              }
+            ]
+          }
+        }
+      },
+      "ganymede-elegy": {
+        "episode": 10,
+        "title": "木卫三挽歌",
+        "researchRun": "186c3900-8ebc-4fea-b359-6fc85ba02116",
+        "passages": {
+          "episode-1": {
+            "text": "比博普号在木卫三降落时，杰特比往常更加沉默。这里是他离开太阳系刑警组织前的最后任职地，也是他的故乡。他从旧相识那里得知昔日恋人阿丽莎的消息后，独自来到木卫三，前往她经营的酒吧。阿丽莎当年突然离开了他，这次他要去见旧爱，追问当年分手的缘由。",
+            "sha256": "513b9e37372d8602d31936447d4dbb55a15900bdc7cb297eb59a647fb4176327",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep10",
+                "locator": "Ganymede Elegy · Episode 10"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/02.html",
+                "locator": "ガニメデ慕情 · Episode 10"
+              }
+            ]
+          },
+          "episode-2": {
+            "text": "杰特在酒吧与阿丽莎重逢，却发现她已经有了新的恋人林特。阿丽莎正准备与林特离开，因为酒吧即将被查封，她还背负着数笔债务。旧日恋人再次相见时，她已经在为离开这里作打算。",
+            "sha256": "389401ffbfc1bb62c20e299a95bd71a803bf2f5cd6277df9f95d096862c19d82",
+            "anchors": [
+              "passage-ganymede-alisa-bar"
+            ],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep10",
+                "locator": "Ganymede Elegy · Episode 10"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/02.html",
+                "locator": "ガニメデ慕情 · Episode 10"
+              }
+            ]
+          },
+          "episode-3": {
+            "text": "杰特对阿丽莎并无怨恨，他想知道的是，她当年为什么只留下一块怀表和一张写着“再会”的字条便离开。面对他的追问，阿丽莎先用一些套话敷衍，没有解释真正的原因，直到最后才把答案告诉他。",
+            "sha256": "f511d007814afd586987580b81d2781440fe0e9c4763835f86836a7b12f91b66",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep10",
+                "locator": "Ganymede Elegy · Episode 10"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/02.html",
+                "locator": "ガニメデ慕情 · Episode 10"
+              }
+            ]
+          },
+          "episode-4": {
+            "text": "斯派克得到消息，阿丽莎的男友林特是悬赏对象。杰特让斯派克不要插手，表示绝不会让阿丽莎和林特逃走，因为他过去就是那种凡事绝不放手的警察。随后，杰特亲自拦住两人。阿丽莎告诉他，林特之所以被悬赏，是因为他杀死了一名为了债务钱财而向她追逼的人。",
+            "sha256": "079588e4c794917da9086b8eb560fcce62c9b3db785989f2495c0958172f3f7a",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep10",
+                "locator": "Ganymede Elegy · Episode 10"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/02.html",
+                "locator": "ガニメデ慕情 · Episode 10"
+              }
+            ]
+          },
+          "episode-5": {
+            "text": "阿丽莎终于告诉杰特，她当年与他分手，是因为自己从未有机会作出自己的选择，也从未有机会犯下自己的错误。她也说明，林特杀人是为了阻止追债者向她索钱。林特最终被捕，但杰特认为，他可能凭正当防卫的理由获释。",
+            "sha256": "672439af5def595a12ed26808bf64dadc11cec8b3dbe0cfa06c3c655971200d6",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep10",
+                "locator": "Ganymede Elegy · Episode 10"
+              },
+              {
+                "url": "https://www.cowboy-bebop.net/story/02.html",
+                "locator": "ガニメデ慕情 · Episode 10"
+              }
+            ]
+          },
+          "episode-6": {
+            "text": "杰特离开木卫三，也告别了自己的旧爱。他丢弃了那块坏掉的怀表，听从阿丽莎所说的时间不会停滞的道理，决定继续前行。",
+            "sha256": "c7b68dac1b6c7ffa0ddc356f8dcad9cb75aea1fa4cfcea2736dc5a225b8dbc00",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep10",
+                "locator": "Ganymede Elegy · Episode 10"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "naruto-tv-2002": {
+    "edition": "2002 TV",
+    "workId": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+    "publicRevision": 1,
+    "chapters": {
+      "enter-naruto": {
+        "episode": 1,
+        "title": "漩涡鸣人登场",
+        "researchRun": "96322cf7-8253-4f5e-a14a-65faff9e9801",
+        "passages": {
+          "episode-1": {
+            "text": "鸣人是木叶村一个十二岁的忍者，因在火影岩上涂写涂鸦而被村民们严厉责备。他这样做是因为想让大家记住自己，获得认可和尊重。鸣人梦想成为火影，希望靠这个目标改变村民们对自己的看法。",
+            "sha256": "901fbf2fbfa3b80d196a936daf961c82279547fdd0f5816a807bee736c4afd37",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep1",
+                "locator": "Enter: Naruto Uzumaki! · Episode 1"
+              },
+              {
+                "url": "https://naruto-official.com/en/anime/naruto1/list/01_225",
+                "locator": "Enter: Naruto Uzumaki · Episode 1"
+              }
+            ]
+          },
+          "episode-2": {
+            "text": "鸣人在忍者学校的毕业考试中未能通过，原因是他的影分身术失败了。考试结束后，老师水木欺骗他，让他去偷取第三代火影猿飞日斩的秘密忍术卷轴。鸣人晚上行动时被伊鲁卡老师阻拦，正巧水木袭击他们，水木告诉鸣人，他是被村民隐瞒自己是九尾妖狐宿主的真相，因此遭到孤立。",
+            "sha256": "a7f8f16f01871b65290714b4cb247666e1c226b8ff1a485bfcd57fa22c110caa",
+            "anchors": [
+              "passage-academy-exam"
+            ],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep1",
+                "locator": "Enter: Naruto Uzumaki! · Episode 1"
+              },
+              {
+                "url": "https://naruto-official.com/en/anime/naruto1/list/01_225",
+                "locator": "Enter: Naruto Uzumaki · Episode 1"
+              }
+            ]
+          },
+          "episode-3": {
+            "text": "感到抱歉的伊鲁卡决定保护鸣人，他告诉鸣人他们之间有相似之处。鸣人因此激发潜力，使用卷轴上的多重影分身术制服了水木。",
+            "sha256": "a39c41db1feef8411a571e3ac10dd7e9f101299ba54b2b51eaaf5b03e1829fc9",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep1",
+                "locator": "Enter: Naruto Uzumaki! · Episode 1"
+              }
+            ]
+          },
+          "episode-4": {
+            "text": "第二天，伊鲁卡为了证明鸣人已经毕业，将护额亲手交给他。这象征着鸣人正式成为了合格的忍者，也获得了村子的认可。",
+            "sha256": "43c87a92eee810d795a2584fa82aa196c81daaa98062fc0eda0b8ea28048734f",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep1",
+                "locator": "Enter: Naruto Uzumaki! · Episode 1"
+              }
+            ]
+          }
+        }
+      },
+      "konohamaru": {
+        "episode": 2,
+        "title": "我是木叶丸",
+        "researchRun": "67b53b61-f474-4027-a4b1-7f80e2043b39",
+        "passages": {
+          "episode-1": {
+            "text": "鸣人在填写忍者注册表时，与三代火影发生争执，这时一个小男孩出现，这个男孩是三代火影的孙子木叶丸。两人因此相识，显现出木叶丸与三代火影祖孙关系的特殊身份。",
+            "sha256": "8e0689199787a1660df06decbcc970a031d73a85450b3592a34e75315b2fb728",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep2",
+                "locator": "My Name Is Konohamaru! · Episode 2"
+              },
+              {
+                "url": "https://naruto-official.com/en/anime/naruto1/list/01_226",
+                "locator": "My Name is Konohamaru! · Episode 2"
+              }
+            ]
+          },
+          "episode-2": {
+            "text": "木叶丸跟着鸣人，是因为鸣人是第一个没有单纯把他看作火影孙子的人。木叶丸向鸣人请求教他所用过的性感术，表达了对鸣人的信任和渴望学习的心情。",
+            "sha256": "e4536d4a6634aec9226483f887465fb6b05ef0fe102160ea8703736b02694834",
+            "anchors": [
+              "passage-village-path"
+            ],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep2",
+                "locator": "My Name Is Konohamaru! · Episode 2"
+              }
+            ]
+          },
+          "episode-3": {
+            "text": "木叶丸希望凭借自己的努力成为火影，他渴望被认可为有成就的人。而他的师傅惠比寿担心鸣人会对木叶丸产生不良影响，于是介入二人之间的事情。最终，鸣人通过将性感术与影分身术结合，制服了惠比寿。",
+            "sha256": "5c8fef2939f0660124452b2461bc0d13899e9903bb9a9116e1c9e8344759baa2",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep2",
+                "locator": "My Name Is Konohamaru! · Episode 2"
+              }
+            ]
+          },
+          "episode-4": {
+            "text": "在鸣人的引导下，木叶丸明白了仅靠祖父三代火影的名号不能替代自己的努力，他必须依靠自己的实力和努力去赢得属于自己的道路。",
+            "sha256": "a36b0ea1ff9e1668dc2eca182849bc9d3978d1edea8f1d9faa46d648cc549c4f",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep2",
+                "locator": "My Name Is Konohamaru! · Episode 2"
+              }
+            ]
+          }
+        }
+      },
+      "team-seven": {
+        "episode": 3,
+        "title": "宿敌！佐助和小樱",
+        "researchRun": "096afcb6-4368-4137-9826-db079bbd8f44",
+        "passages": {
+          "episode-1": {
+            "text": "在忍者学校的教室里，所有女生都围着佐助争宠，这让鸣人很不满。他站上课桌，怒视佐助，情绪激动中不小心吻了佐助，结果被女生们包围击倒。后来，鸣人被分配到了一个三人小组，准备通过考核成为下忍。",
+            "sha256": "83da6b7f2375cf78b677b016cc56cf97ea9f28cc6bda6defe5efb12ee0ad9450",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep3",
+                "locator": "Sasuke and Sakura: Friends or Foes? · Episode 3"
+              }
+            ]
+          },
+          "episode-2": {
+            "text": "鸣人、小樱和佐助被分到了第七班。他们三人成为一组，必须一起合作成为忍者。鸣人喜欢小樱，但小樱喜欢佐助。佐助和小樱对鸣人都带有敌意，这让队内关系复杂。",
+            "sha256": "45d48aa6757ae1a3aa938f2a4d13ab724677bdc8084f33640bc5f34d5c95e6a9",
+            "anchors": [
+              "passage-teammates"
+            ],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep3",
+                "locator": "Sasuke and Sakura: Friends or Foes? · Episode 3"
+              },
+              {
+                "url": "https://naruto-official.com/en/anime/naruto1/list/01_227",
+                "locator": "Sasuke and Sakura: Friends or Foes? · Episode 3"
+              }
+            ]
+          },
+          "episode-3": {
+            "text": "鸣人知道小樱喜欢佐助，便想假扮成佐助来接近她。但就在关键时刻，鸣人突然去洗手间，真实的佐助趁机逃开，并在寻找鸣人时遇到了小樱，打断了鸣人的计划。",
+            "sha256": "84a2e8570118a9441ea4d009a885494841f564670eabe9c195bf22848784f6aa",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep3",
+                "locator": "Sasuke and Sakura: Friends or Foes? · Episode 3"
+              },
+              {
+                "url": "https://naruto-official.com/en/anime/naruto1/list/01_227",
+                "locator": "Sasuke and Sakura: Friends or Foes? · Episode 3"
+              }
+            ]
+          },
+          "episode-4": {
+            "text": "小樱责怪鸣人的愚蠢是因为他没有父母，佐助对此感到厌恶。佐助在小樱离开后找到了鸣人，两人短暂对峙。鸣人腹痛是他喝了过期牛奶引起的。此时，火影安排了上忍指导鸣人和他的队友们。",
+            "sha256": "07dda13630784ee20a2ee711204bbfe59b08351990095c89eda2cff759a94954",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep3",
+                "locator": "Sasuke and Sakura: Friends or Foes? · Episode 3"
+              }
+            ]
+          }
+        }
+      },
+      "survival-test": {
+        "episode": 4,
+        "title": "考验！求生的演练",
+        "researchRun": "efa2a293-c380-4ba0-bda2-702003859d71",
+        "passages": {
+          "episode-1": {
+            "text": "同班的同学们陆续找到自己的上忍导师，而第七班的鸣人、小樱和佐助只能等待他们的导师出现。等了一段时间后，鸣人设置了一个简单的陷阱，随后三人终于见到了他们的导师卡卡西。",
+            "sha256": "a05b8883a1a5e486b36eaf2a3d6d90371026f027636c0132534f52e3a63f967e",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep4",
+                "locator": "Pass or Fail: Survival Test · Episode 4"
+              },
+              {
+                "url": "https://naruto-official.com/en/anime/naruto1/list/01_228",
+                "locator": "Pass or Fail: Survival Test · Episode 4"
+              }
+            ]
+          },
+          "episode-2": {
+            "text": "卡卡西看起来很懒散，他让鸣人、小樱和佐助轮流自我介绍，并讲述各自的理想。鸣人说他梦想成为火影，小樱因为害羞没有公开说明自己的愿望，佐助则说自己想要通过杀死某个不曾透露姓名的人来恢复家族荣光。介绍结束后，卡卡西告诉他们测试将于第二天进行，并交代他们测试开始前不能进食。",
+            "sha256": "b59dc6ce15adb2f8c4414f20c86c0e897140a4df4e428f782c8c5809b96dd885",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep4",
+                "locator": "Pass or Fail: Survival Test · Episode 4"
+              }
+            ]
+          },
+          "episode-3": {
+            "text": "第二天，卡卡西再次让第七班等他一会儿，然后说明这次的考核是抢夺他身上的两枚铃铛中的一枚。规定只有两人能通过考试，成功者将成为正式忍者，而第三个人则会被送回忍者学校。",
+            "sha256": "dc9b22b614301dcf6d8516391a116c9cb429c9caafd57c868ba9f5af4c3c8355",
+            "anchors": [
+              "passage-two-bells"
+            ],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep4",
+                "locator": "Pass or Fail: Survival Test · Episode 4"
+              },
+              {
+                "url": "https://naruto-official.com/en/anime/naruto1/list/01_228",
+                "locator": "Pass or Fail: Survival Test · Episode 4"
+              }
+            ]
+          },
+          "episode-4": {
+            "text": "考核开始时，佐助和小樱选择藏起来观察，而鸣人主动出击，使用影分身术正面攻击卡卡西。可是卡卡西轻松应对后，鸣人却中了一个陷阱。卡卡西借机训斥鸣人轻信陷阱，而佐助则趁机用手里剑和苦无向卡卡西发动攻击。",
+            "sha256": "79fe513e1f63b5e828575bc7e13583e875e9eaecd0090eb956c14c2833a9c888",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep4",
+                "locator": "Pass or Fail: Survival Test · Episode 4"
+              }
+            ]
+          }
+        }
+      },
+      "kakashis-decision": {
+        "episode": 5,
+        "title": "不及格？卡卡西的结论",
+        "researchRun": "c4a6eafb-72e4-49fc-a0e4-c3df64ac2603",
+        "passages": {
+          "episode-1": {
+            "text": "佐助在试图偷袭卡卡西失败后，被卡卡西埋到只露出脑袋。小樱遭遇了卡卡西施放的幻术，幻觉中看到佐助流血几乎死去。鸣人则因为偷吃其他同伴的便当被卡卡西注意到。三人在生存考核中，虽然各自努力，但缺乏有效合作。",
+            "sha256": "576d4f9ec33c610138f0d5e9221b31f6174e3eb0172b652b4a43729271970433",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5",
+                "locator": "You Failed! Kakashi's Final Decision · Episode 5"
+              },
+              {
+                "url": "https://naruto-official.com/en/anime/naruto1/list/01_229",
+                "locator": "You Failed! Kakashi’s Final Decision · Episode 5"
+              }
+            ]
+          },
+          "episode-2": {
+            "text": "考核时间结束，鸣人被绑在木桩上，卡卡西宣布三人未能通过。他指出失败的主要原因是不懂团队合作，认为考核几乎不可能通过。于是卡卡西给他们一个复考的机会，并要求他们不得给鸣人喂食，考察他们能否遵守这一命令。",
+            "sha256": "d85d6547ae9abc69a06b083fd6aec86fb36858b2c5899a8f4f66de305efbea29",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5",
+                "locator": "You Failed! Kakashi's Final Decision · Episode 5"
+              }
+            ]
+          },
+          "episode-3": {
+            "text": "虽然卡卡西禁止给鸣人食物，佐助和小樱还是决定把自己的便当分给鸣人，以保证他的体力能应付后续考核。此时卡卡西回到场上，准备处罚他们，但佐助和小樱向卡卡西说明他们喂食鸣人是因为他是他们的队友，表现出团队中的互助精神。",
+            "sha256": "f4accc232988499129492abc6e584e9a0ca10e21e007d189da12649138d786ed",
+            "anchors": [
+              "passage-shared-lunch"
+            ],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5",
+                "locator": "You Failed! Kakashi's Final Decision · Episode 5"
+              }
+            ]
+          },
+          "episode-4": {
+            "text": "卡卡西看到了他们的团队合作，决定让第七班通过考核并成为自己的学生。他说其他队伍失败并非体力或战术不佳，而是他们没能识破考核的真意，也缺少团队协作。他强调忍者必须作为团队行动，虽然守规则重要，但抛弃同伴更为不可接受。",
+            "sha256": "dcaa8bdb9b21403d9515c7b05e315723731675dc8c0bf9b5ad737512f8c32f16",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5",
+                "locator": "You Failed! Kakashi's Final Decision · Episode 5"
+              },
+              {
+                "url": "https://naruto-official.com/en/anime/naruto1/list/01_229",
+                "locator": "You Failed! Kakashi’s Final Decision · Episode 5"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "tidepost": {
+    "edition": "原创短篇集 · 白帆港",
+    "workId": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+    "publicRevision": 1,
+    "chapters": {
+      "night-courier": {
+        "episode": null,
+        "title": "海风里的夜班邮差",
+        "researchRun": null,
+        "passages": {
+          "mailbox": {
+            "text": "阿澪上夜班的第一件事，是去拧一拧门口那只红邮筒的耳朵。盐分让合页发涩，打开时像有只鸟在里面叫。今天那只鸟叫了两声。邮筒底下躺着一封没有贴邮票的信。",
+            "sha256": "85b57a69b8984a57420b99e278c4b02cf7a8245c8343e9343d405a64e7c30ce8",
+            "anchors": [
+              "passage-unstamped-letter"
+            ],
+            "citations": [
+              {
+                "url": "local:worlddata/tidepost.json",
+                "locator": "manifest"
+              }
+            ]
+          },
+          "inscription": {
+            "text": "信封上写着“交给明早还记得海的人”。字迹很熟。她把信翻过来，背面沾着半片蓝色鱼鳞，是小时候父亲教她折纸船时，总爱画在船舷上的那种蓝。",
+            "sha256": "b20b42b65a3aae295a7b02e5f830f62678c0e7d023d785f27a1ec642e8034e95",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "local:worlddata/tidepost.json",
+                "locator": "manifest"
+              }
+            ]
+          },
+          "departure": {
+            "text": "她没把信放进退件格。潮水已经漫过栈桥的第二级台阶，末班船正在解缆。阿澪把信塞进制服口袋，伸手按了按帽檐。她想，邮路图上应该还空着一条线。",
+            "sha256": "4d38413255d13002df1517e189ffe9f5bae52f3a16013a7a1c5a6c9485213710",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "local:worlddata/tidepost.json",
+                "locator": "manifest"
+              }
+            ]
+          }
+        }
+      },
+      "last-ferry": {
+        "episode": null,
+        "title": "末班渡船",
+        "researchRun": null,
+        "passages": {
+          "waiting": {
+            "text": "广播响过三次，末班船依然没有开。阿澪从口袋里取出怀表，看见分针在六点四十七分轻轻颤了一下。码头尽头的长椅上，有人留了一双湿透的童鞋。",
+            "sha256": "5b86a4227f6f6e5aeceb85873733e8f99700da9b88733c8936364d83c5568561",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "local:worlddata/tidepost.json",
+                "locator": "manifest"
+              }
+            ]
+          },
+          "missing-ticket": {
+            "text": "“船票少了一张。”船长对着点名册说。阿澪把鞋拎到舷梯边，一个瘦小的影子慢慢从水里的倒影站起来。它说自己只是回去取鞋，耽误了整整一个夏天。",
+            "sha256": "98772c6f337600ba92d9341978eece123346af7a7d51fd0fa2f213f3f14d8aeb",
+            "anchors": [
+              "passage-ferry-register"
+            ],
+            "citations": [
+              {
+                "url": "local:worlddata/tidepost.json",
+                "locator": "manifest"
+              }
+            ]
+          },
+          "departure": {
+            "text": "阿澪替它把鞋带系成蝴蝶结。船长在名册上补了一个小小的对号，橙黄色的航灯终于从码头边移开。回去的路上，怀表往前走了一格。",
+            "sha256": "78af12b90ae27ad6528b1520812525da308b8fd2aab0f4625402182d6aabe437",
+            "anchors": [],
+            "citations": [
+              {
+                "url": "local:worlddata/tidepost.json",
+                "locator": "manifest"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

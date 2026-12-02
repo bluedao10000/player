@@ -1,0 +1,70 @@
+{
+  "proposal": {
+    "work": "tidepost",
+    "version": 3,
+    "domain": "character",
+    "subject": "mio",
+    "predicate": "decision.action",
+    "key": "sample-mio-letter",
+    "text": "阿澪没有把未贴邮票的信放进退件格，而是将它塞进制服口袋带走。",
+    "assertionType": "fact",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "chapter": "night-courier",
+        "key": "evidence/block/mailbox",
+        "digest": "6779757327aa8995926b195670be4f98d79254e05be415f18f9c2d3a26a193a8"
+      },
+      {
+        "chapter": "night-courier",
+        "key": "evidence/block/departure",
+        "digest": "69b5dbeb798dd90571376cc7853d7efaae2ece8bff8677343def240ed2431054"
+      }
+    ],
+    "reveal": {
+      "chapter": "night-courier",
+      "key": "evidence/block/departure",
+      "digest": "69b5dbeb798dd90571376cc7853d7efaae2ece8bff8677343def240ed2431054"
+    },
+    "awareness": {
+      "mio": {
+        "chapter": "night-courier",
+        "key": "evidence/block/departure",
+        "digest": "69b5dbeb798dd90571376cc7853d7efaae2ece8bff8677343def240ed2431054"
+      }
+    },
+    "provenance": {
+      "source": "pi:published-passages",
+      "model": "volcengine/kimi-k3.1-pro",
+      "promptVersion": "folio-story-assertion-v1"
+    }
+  },
+  "isolatedRevision": 29,
+  "status": "proposed",
+  "modelEvents": [
+    {
+      "purpose": "content",
+      "model": "volcengine/kimi-k3.1-pro",
+      "operation": "story",
+      "outcome": "started"
+    },
+    {
+      "purpose": "content",
+      "model": "volcengine/kimi-k3.1-pro",
+      "operation": "story",
+      "outcome": "ok",
+      "status": 200,
+      "usage": {
+        "completion_tokens": 66,
+        "prompt_tokens": 510,
+        "total_tokens": 576,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    }
+  ]
+}

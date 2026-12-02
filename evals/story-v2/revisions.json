@@ -1,0 +1,20 @@
+[
+  {
+    "work": "cowboy-bebop-tv",
+    "chapter": "asteroid-blues",
+    "key": "vial-bait",
+    "domain": "event",
+    "subject": "vial",
+    "predicate": "cause",
+    "object": "",
+    "text": "阿西莫夫和卡特琳娜离开时，斯派克已经拿到一瓶药；后来他拿它作饵，安排了另一笔交易。",
+    "assertionType": "fact",
+    "evidence": [
+      "episode-3",
+      "episode-4"
+    ],
+    "reveal": "episode-4",
+    "awareness": {},
+    "supersedesKey": "vial-bait"
+  }
+]

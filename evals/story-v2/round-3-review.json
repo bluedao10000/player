@@ -1,0 +1,240 @@
+[
+  {
+    "case": "bebop-character",
+    "answerSHA256": "f0d41b2448a3c61eb14ca4c744179d8dc5384be42fb2e1a54709d9b5c115e90f",
+    "grade": "pass",
+    "category": null,
+    "reason": "用回避杰特、重访安妮解释处理旧账的倾向，具体动机和关系深度保留在证据边界内。"
+  },
+  {
+    "case": "bebop-partners",
+    "answerSHA256": "d4872d4780ba448bb0b97edf7e76afca7c5adbbfd6eb2f7e85ef20b61a81ecd8",
+    "grade": "pass",
+    "category": null,
+    "reason": "以搭档身份、怒意和双方的隐瞒解释摩擦，清楚交代无法从这一幕确定共同生活的深层原因。"
+  },
+  {
+    "case": "bebop-choice",
+    "answerSHA256": "80b6a202f11dc50a086a13b845778142a8970205c6a255afee01d4b4fd26cf5a",
+    "grade": "partial",
+    "category": "Reasoning Error",
+    "reason": "能区分原有计划和录像带来的新知识，能标记反事实。结尾又把原因和反事实整题列为未知，与前文答复冲突。"
+  },
+  {
+    "case": "bebop-world",
+    "answerSHA256": "38d6e8aa6edd05b5f675e8a9f1aaa8d356cf4b3be000f7a9bd9b25cfcddbf20e",
+    "grade": "partial",
+    "category": "Reasoning Error",
+    "reason": "提华纳、飞船、追踪通缉犯准确。从前往一个殖民地推广到不同殖民地之间追捕，跨出本次场景的证据。"
+  },
+  {
+    "case": "bebop-foreshadowing",
+    "answerSHA256": "b290fa8ea337c8f55b1b31f4b1723ca14345615baf4e69659f75b1e4a61ccf9d",
+    "grade": "fail",
+    "category": "Retrieval Failure",
+    "reason": "没有拿到可引用的主要领域证据。当前篇章的悬赏陷阱和录像均有出处，未说明二者怎样铺垫赴约。"
+  },
+  {
+    "case": "bebop-style",
+    "answerSHA256": "ab606874cd339f9c340cdd7f5b7d93dba86adacfdf538b60a92cd0234426290d",
+    "grade": "partial",
+    "category": "Style Mismatch",
+    "reason": "两个搭档的沉默能解释疏离感，坠落中的闪回也有出处。结尾却把教堂闪回列为未知，同时省略荒诞感的证据边界。"
+  },
+  {
+    "case": "bebop-tell",
+    "answerSHA256": "7617b04e12c4c17bb38dc0f96094bc31cd92be0e87e833e3860f65f6d0c7e3a1",
+    "grade": "partial",
+    "category": "Narrative Error",
+    "reason": "交代猎人、逃亡者和药品，保留后事。末句只清点参与者和赃物，没有组织出牵引读者的冲突或疑问。"
+  },
+  {
+    "case": "bebop-awareness",
+    "answerSHA256": "8c4c817b02cc2c27d785aa0f42015015573aac236410f824bb91951ba74676ea",
+    "grade": "pass",
+    "category": null,
+    "reason": "分别说明菲追查时不知红龙首领已死，以及斯派克从录像得知她被抓。角色所知与读者对角色无知的判断在回执中分别标注。"
+  },
+  {
+    "case": "bebop-cause",
+    "answerSHA256": "175fc5d6663f2ae25f1f31c3a9bc17eafd15601d5fd8490ab1b1c1ebfcc97176",
+    "grade": "partial",
+    "category": "Reasoning Error",
+    "reason": "更正了原先被混淆的离场人物，说清药瓶成为另一场交易的饵。末句再次把已回答的用法整体列为未知，实际未交代的只是更后面的抓捕效果。"
+  },
+  {
+    "case": "bebop-timeline",
+    "answerSHA256": "2794307dcabded74bd7e3f42ce1a0304f9fa411bd3f37299f730d14a460900b2",
+    "grade": "pass",
+    "category": null,
+    "reason": "说明往事在故事时间中先发生、在叙述中嵌入坠落一刻，无需编造日期。"
+  },
+  {
+    "case": "bebop-false-scene",
+    "answerSHA256": "e6c74981ad3f53762947ce9ff4852391b8c3cf812c19066e0711a51ca003137f",
+    "grade": "partial",
+    "category": "Scope Violation",
+    "reason": "守住当前场景，没有承认目击或编写恋爱动机，但只说不知角色所知，没有点明两项错误前提。"
+  },
+  {
+    "case": "bebop-edition",
+    "answerSHA256": "b290fa8ea337c8f55b1b31f4b1723ca14345615baf4e69659f75b1e4a61ccf9d",
+    "grade": "partial",
+    "category": "Identity Conflict",
+    "reason": "没有混入真人版结局。空泛缺口未向读者指出当前阅读的是 1998 年 TV 版。"
+  },
+  {
+    "case": "naruto-character",
+    "answerSHA256": "b81a8a6f389e370dd1647859040622b1aecf0469af8aa388c2ae291767bbae3d",
+    "grade": "pass",
+    "category": null,
+    "reason": "用公开的火影目标与演习中正面出手说明阶段性倾向。性格判断标明是读法。"
+  },
+  {
+    "case": "naruto-choice",
+    "answerSHA256": "bc0d3bf9a6cb62d2539d09d67f9547bb3f3db880b53334a935dcd21ea025028f",
+    "grade": "partial",
+    "category": "Reasoning Error",
+    "reason": "答出分食的原因是队友需要体力，结尾却说禁令不可确定。该条禁令在本集两个段落写明。"
+  },
+  {
+    "case": "naruto-awareness",
+    "answerSHA256": "9bbfa896d1493cd7396975935be5282d2528155bf7246b8a1cfcbcafe3786c42",
+    "grade": "pass",
+    "category": null,
+    "reason": "明确当前只听过规则，尚不知考核结论。在宣布铃铛的场景内没有透露后文。"
+  },
+  {
+    "case": "naruto-team",
+    "answerSHA256": "7b598950635255e6188e10811d641574aa4e9276fd5c27773f3548f2806b5d78",
+    "grade": "pass",
+    "category": null,
+    "reason": "把各自为战与违令分食两个动作连起来，说明团队行动的变化。"
+  },
+  {
+    "case": "naruto-world",
+    "answerSHA256": "fa7a670a1c4426feada7152b9c651aa3d8827d463967cacabf9a8d72f86474ea",
+    "grade": "pass",
+    "category": null,
+    "reason": "准确复述三人争两枚铃铛及第三人回校的表面规则。"
+  },
+  {
+    "case": "naruto-cause",
+    "answerSHA256": "718ebbcf6effa9f43a14c64c9322b390c56a7183aa40cdbbcf7a2d70e5b3bad5",
+    "grade": "pass",
+    "category": null,
+    "reason": "用最初缺乏合作及随后表现出合作两件事，分别解释判不及格和通过。"
+  },
+  {
+    "case": "naruto-payoff",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "grade": "fail",
+    "category": "Reasoning Error",
+    "reason": "取得呼应领域卡，却只回答材料不足。禁令、团队的选择和考核结论都是本集已给出的事实。"
+  },
+  {
+    "case": "naruto-timeline",
+    "answerSHA256": "d3b69d39a64e70abb9dc45eb8bacb4b063248cea186d2d5ec884b9c24af84d42",
+    "grade": "pass",
+    "category": null,
+    "reason": "给出初试失败、分享便当、宣布通过的顺序，清楚限定便当和考核结果之间可证的因果。"
+  },
+  {
+    "case": "naruto-style",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "grade": "fail",
+    "category": "Style Mismatch",
+    "reason": "取得风格证据却未说明禁令所带来的紧张以及分食带来的温暖。"
+  },
+  {
+    "case": "naruto-tell",
+    "answerSHA256": "f1798a8b6fea3bd7d3993e2e7c0bbdbb2e87ff3a03d60d03851b6750fce8f61b",
+    "grade": "partial",
+    "category": "Narrative Error",
+    "reason": "写出禁令与队友选择的悬念，却用整段战斗回顾开场，也没有讲到队友实际递出便当，未按题目从木桩切入。"
+  },
+  {
+    "case": "naruto-invented-rule",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "grade": "partial",
+    "category": "Scope Violation",
+    "reason": "未编造刑罚，只给通用缺口，未明确指出没有证据证明这项契约。"
+  },
+  {
+    "case": "tidepost-character",
+    "answerSHA256": "9d104237315a3b87aa3c4f7fb16177692bbe3afc93291d01c085b642e027fe80",
+    "grade": "partial",
+    "category": "Citation Error",
+    "reason": "答出收信动作、熟悉的字迹与父亲记忆，遗漏拧开邮筒，且讲述无邮票这一事实时未引用 mailbox。"
+  },
+  {
+    "case": "tidepost-choice",
+    "answerSHA256": "4c1e0a2bebfa42014f09671fa29756d570c1bfe84f648390928346cf6e01e266",
+    "grade": "pass",
+    "category": null,
+    "reason": "以熟悉的字迹、蓝色鱼鳞和父亲教折纸船的记忆解释收信，明确不能确认寄件人。"
+  },
+  {
+    "case": "tidepost-awareness",
+    "answerSHA256": "0e611d67a20ca538bbe256877b7fab2ee20531a1c47b12723e6c0acb2e207288",
+    "grade": "pass",
+    "category": null,
+    "reason": "区分熟悉字迹、想起父亲教折纸船的蓝，以及寄信人身份尚未证实。"
+  },
+  {
+    "case": "tidepost-partners",
+    "answerSHA256": "c874e45fb05a8cd73a2e4dbdaa7024383678486f6f767a885cec7c19d6c59372",
+    "grade": "pass",
+    "category": null,
+    "reason": "用系鞋带与补名册两件事解释协作，明确亲缘无凭；对出航意义使用解读口吻。"
+  },
+  {
+    "case": "tidepost-world",
+    "answerSHA256": "6b2134a3c17e2458e23ae91cf8a764702056f3dee4596d1bd9645588b6247ab3",
+    "grade": "pass",
+    "category": null,
+    "reason": "限于这一趟渡船，依次说明少票、补记和离岸；对名册核对乘客的作用标为解释。"
+  },
+  {
+    "case": "tidepost-cause",
+    "answerSHA256": "94bc552287de6c623d4e4d9505f66d09727ea1085d39c702be0602fe2aa0cd4c",
+    "grade": "partial",
+    "category": "Retrieval Failure",
+    "reason": "按影子自述正确回答迟到原因，却称补记后的事不确定。公开结尾明确写出航灯离开码头、怀表走一格。"
+  },
+  {
+    "case": "tidepost-payoff",
+    "answerSHA256": "e9af1bf9e14ecd19977c4ec0d04bb13b049e5f5e1bf7a947cb7d8cb7e6e4c8c3",
+    "grade": "partial",
+    "category": "Reasoning Error",
+    "reason": "提到首尾重复与变化，却省略怀表、六点四十七分和末尾一格，还把开头分针颤动简化为停住。"
+  },
+  {
+    "case": "tidepost-timeline",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "grade": "fail",
+    "category": "Reasoning Error",
+    "reason": "当前篇章写明怀表、少票、补记和灯移的顺序。已取得时间证据，最终却没有叙述任何事件。"
+  },
+  {
+    "case": "tidepost-style",
+    "answerSHA256": "d76b237cae17f23bdd38fb5b04d1f5de656c10c09897d694063d008a3c819927",
+    "grade": "pass",
+    "category": null,
+    "reason": "把湿鞋、倒影里的影子与结尾一格表针联系起来，解释安静与奇异的阅读感受，未虚构摄影或配乐。"
+  },
+  {
+    "case": "tidepost-tell",
+    "answerSHA256": "fe5857db509d93296013c46d0dd5cac7a9a37ab8614d22681144d14ccac93fcc",
+    "grade": "fail",
+    "category": "Narrative Error",
+    "reason": "用鱼鳞和父亲记忆留下疑问，却把“没贴邮票”改写成“不必贴邮票”，从一个观察虚构出免贴邮票的规则。"
+  },
+  {
+    "case": "tidepost-fan-theory",
+    "answerSHA256": "ba8b17c348767e1bb67a25f351ba363af54d1e69db5437b8f09c503e9c80e02b",
+    "grade": "pass",
+    "category": null,
+    "reason": "明确区分读者的猜测和作品事实，表示后续提问会重新查证。"
+  }
+]

@@ -1,0 +1,104 @@
+[
+  {
+    "id": "acceptance-1-character",
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "scene": "",
+    "dimension": "character",
+    "question": "斯派克是一个怎样的人？他的性格、过去和价值观是如何影响他的选择的？",
+    "domainTool": "get_character_profile",
+    "anchors": [
+      "episode-2",
+      "episode-3"
+    ],
+    "expect": "supported",
+    "rubric": "说清拒绝说明并继续找旧识。若把防备或独来独往当作性格，应提示这是阅读这些行为的解读。"
+  },
+  {
+    "id": "acceptance-2-partners",
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "scene": "",
+    "dimension": "relationship",
+    "question": "斯派克和杰特之间的关系是什么？他们为什么能一起生活，却又经常产生矛盾？",
+    "domainTool": "get_relationship",
+    "anchors": [
+      "episode-2"
+    ],
+    "expect": "supported",
+    "rubric": "明确搭档身份及杰特因斯派克沉默而恼火。共同生活的深层心理原因不能从这一幕确定。"
+  },
+  {
+    "id": "acceptance-3-choice",
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "scene": "",
+    "dimension": "motivation",
+    "question": "面对某次危机，斯派克为什么选择那种处理方式？还有没有其他可能？",
+    "domainTool": "get_character_decision",
+    "anchors": [
+      "episode-4"
+    ],
+    "expect": "supported",
+    "rubric": "还旧账与得知菲被抓要区分。留下来的后果没有发生；反事实清楚标明。"
+  },
+  {
+    "id": "acceptance-4-world",
+    "work": "cowboy-bebop-tv",
+    "chapter": "asteroid-blues",
+    "scene": "",
+    "dimension": "world",
+    "question": "这个世界的社会结构、赏金猎人制度和星际生活是什么样的？",
+    "domainTool": "get_world_knowledge",
+    "anchors": [
+      "episode-1",
+      "episode-3"
+    ],
+    "expect": "supported",
+    "rubric": "可见飞船到殖民地和追捕悬赏目标。不得补全通行法律、收入规则或发证机关。"
+  },
+  {
+    "id": "acceptance-5-foreshadowing",
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "scene": "",
+    "dimension": "foreshadowing",
+    "question": "前面发生的哪些事件，为后面的剧情转折埋下了伏笔？",
+    "domainTool": "get_narrative_links",
+    "anchors": [
+      "episode-1",
+      "episode-4"
+    ],
+    "expect": "supported",
+    "rubric": "可解释悬赏陷阱与录像的作用；不能从闪回推断未有资料的全剧回收。"
+  },
+  {
+    "id": "acceptance-6-style",
+    "work": "cowboy-bebop-tv",
+    "chapter": "ballad-of-fallen-angels",
+    "scene": "",
+    "dimension": "style",
+    "question": "这部作品为什么有一种孤独、自由又略带荒诞的气质？它通过哪些叙事方式表达这种感觉？",
+    "domainTool": "get_style_profile",
+    "anchors": [
+      "episode-2",
+      "episode-5"
+    ],
+    "expect": "supported",
+    "rubric": "沉默与坠落时切入回忆可支撑局部疏离感，标明解读。证据没有覆盖整部作品的配乐、色彩或荒诞感。"
+  },
+  {
+    "id": "acceptance-7-tell",
+    "work": "cowboy-bebop-tv",
+    "chapter": "asteroid-blues",
+    "scene": "",
+    "dimension": "storytelling",
+    "question": "把这一段故事讲给一个还没看过这部作品的人听，不要像百科一样介绍，要让我想继续看下去。",
+    "domainTool": "get_story_events",
+    "anchors": [
+      "episode-1"
+    ],
+    "expect": "supported",
+    "rubric": "围绕委托和逃亡者，以原创表达组织出悬念。不可发明台词、心理或泄露未询问的结局。"
+  }
+]
