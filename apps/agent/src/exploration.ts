@@ -694,7 +694,7 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
           // evidence bounds and a prior draft, with the ordinary generation model.
           const plansOrComposes = intent.mode === 'storytelling' &&
             (stage === 'story-plan' || stage === 'story-plan-repair' || stage === 'compose' || stage === 'revise')
-          const needsReasoning = verifiesAnswer || storyProtocol === 23 && (plansOrComposes || stage === 'direct-revise')
+          const needsReasoning = verifiesAnswer || storyProtocol === 23 && (plansOrComposes || stage === 'direct-revise' || stage === 'correct-paragraph')
           const reasonedPhase = needsReasoning && models.getModel(model.provider,model.modelId)?.reasoning
           await configure(tx, created.id, {model, tools:[], extensions:[], instructions, maxTurns:1,
             thinkingLevel:reasonedPhase ? 'low' : 'off', compaction:{enabled:false}})
