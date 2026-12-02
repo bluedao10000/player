@@ -1007,7 +1007,7 @@ test('the whole reviewed source-excerpt fallback must pass its own audit before 
         const source = data.sources.find(row => row.id === relationshipEvent.id)
         if (Array.isArray(source.passages)) {
           selections++
-          return {facets:[{part:'阿澪和船长的关系怎样变化',extracts:[{cardId:source.id,passage:0}]}]}
+          return {rows:[[source.index,0]]}
         }
         return {segments:[{type:'fact',text:'船长先回到码头，随后阿澪才履约。',sources:[source.index]}]}
       },
