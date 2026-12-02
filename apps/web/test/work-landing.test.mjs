@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 
-test('the production no-script work page includes the published opening and canonical reading links', async t => {
+test('the no-script work page keeps canonical reading links for an unmarked opening', async t => {
   const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
     server: { middlewareMode: true, ws: false, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
   t.after(() => vite.close())
@@ -124,4 +124,7 @@ test('first visit only features a verified opening, and scene prose requires a s
   assert.doesNotMatch(render(), /结尾场景正文/)
   const select = '?chapter=full-film&scene=back-at-the-desk'
   for (const html of [render(select), await staticPage(select)]) assert.match(html, /结尾场景正文/)
+  for (const explore of ['&explore=1', '&session=60000000-0000-4000-a000-000000000001']) {
+    assert.doesNotMatch(await staticPage(select + explore), /结尾场景正文/)
+  }
 })
