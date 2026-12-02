@@ -22,6 +22,59 @@ const composeTask = '用原问的语言说清答案。动笔前只挑出回答�
 const selectInstructions = '为回答原问选择必要的完整原句。按叙述所需顺序列出最多六行，涵盖每个能回答的子问及辨明主语的相邻句。只输出 JSON {"rows":[[0,1],[2,0]]}。每行是两个整数，分别为来源 index 和该来源 passages 的零起始下标。无合适原句时用空数组。'
 const words = new Intl.Segmenter(undefined,{granularity:'word'})
 
+const presentationOrder = /按(?:照)?叙事顺序|按(?:照)?(?:原文|呈现|出场)顺序|in (?:narrative|presentation) order/iu
+const chronologicalOrder = /按(?:照)?(?:故事|时间|发生)?(?:先后|顺序)|按时间线|先后顺序|chronological(?:ly| order)|in (?:story|time) order/iu
+const closingQuote = /[”’」』"]$/u
+const attribution = /^(?:[^。！？“”「」]{0,30}(?:说道?|问道?|答道?|喊道?|念道?|补充道?|解释道?|嘀咕道?)[。！？]|(?:[\p{L}’'-]+\s+){0,6}(?:said|asked|replied|shouted|whispered)(?:\s+[\p{L}’'-]+){0,5}[.!?])$/iu
+
+function unfinishedQuote(text: string) {
+  return [['“','”'],['「','」'],['『','』'],['‘','’']].some(([open,close])=>text.lastIndexOf(open)>text.lastIndexOf(close)) ||
+    (text.match(/"/gu)?.length ?? 0)%2===1
+}
+
+function wholeSourcePassages(card: Assertion) {
+  // Keep the legacy sentence indexes in sourcePassages untouched. Here each
+  // selectable quote stays a contiguous slice, including the speaker's words.
+  const parts: {start:number; end:number; text:string}[] = []
+  let offset = 0
+  for (const text of sourcePassages(card)) {
+    const start = card.text.indexOf(text,offset)
+    offset = start+text.length
+    const previous = parts.at(-1)
+    if (previous && !card.text.slice(previous.end,start).trim() &&
+      (unfinishedQuote(previous.text) || closingQuote.test(previous.text) && attribution.test(text))) {
+      const complete = card.text.slice(previous.start,offset)
+      if ([...complete].length<=200) {
+        previous.text = complete
+        previous.end = offset
+        continue
+      }
+      if (closingQuote.test(previous.text) && attribution.test(text)) continue
+    }
+    parts.push({start,end:offset,text})
+  }
+  return parts.map(part=>part.text)
+}
+
+function orderGuide(question: string, cards: Assertion[], chapter: unknown) {
+  const presentation = presentationOrder.test(question)
+  if (!presentation && !chronologicalOrder.test(question)) return
+  const chapters = new Map<string, {source:number; position:number; text:string}[]>()
+  cards.forEach((card,source)=>{
+    const slug = card.id.split('/')[2]
+    if (card.kind!=='evidence' || !slug || typeof card.position!=='number' || chapter && slug!==chapter) return
+    const pages = chapters.get(slug) ?? []
+    pages.push({source,position:card.position,text:card.text})
+    chapters.set(slug,pages)
+  })
+  if (!chapters.size) return
+  return {
+    format:'把所问不同人物或物件的变化穿插成一条完整的事件顺序。每一步只讲该时刻发生的变化；不要按物件分组重启时间。',
+    order:presentation ? '按本章原文呈现时的位置逐步讲述。' : '按故事实际发生的次序讲述。位置只指出处；回忆或补叙需要按有据的事件时间复原。',
+    chapters:[...chapters].map(([chapter,passages])=>({chapter,passages:passages.sort((a,b)=>a.position-b.position || a.source-b.source)})),
+  }
+}
+
 function selectedRows(report: unknown, cards: Assertion[], passages: string[][]): Segment[] {
   if (!report || typeof report !== 'object' || !('rows' in report) || !Array.isArray(report.rows) || report.rows.length > 6) return []
   const selected: Segment[] = []
@@ -168,6 +221,7 @@ export async function wholeAnswer({question, language, context, cards, primaryId
   if (!primarySources.length) return
   const allowedTypes = ['fact','interpretation',...(intent.counterfactual ? ['hypothesis'] : []),...(intent.mode==='storytelling' ? ['hook'] : [])]
   const location = {workTitle:context.workTitle, edition:context.edition, chapter:context.chapter, scene:context.scene}
+  const sequence = orderGuide(question,cards,context.chapter)
   const bounds = timeBounds(sources)
   const installments = cards.map((card,i)=>installmentKeys([card.title,card.text,sources[i].sourceLabel].join(' ')))
   const input = {question, language, context:location, intent, allowedTypes, primarySources, sources,
@@ -224,7 +278,7 @@ export async function wholeAnswer({question, language, context, cards, primaryId
       if (issues.length) return
     }
     const answer = items.map(item => item.text).join('\n\n')
-    if (/按(?:照)?叙事顺序|按(?:照)?(?:原文|呈现|出场)顺序|in (?:narrative|presentation) order/iu.test(question)) {
+    if (presentationOrder.test(question)) {
       const reversed = presentationOrderIssue(answer,cards)
       if (reversed) { issues=[reversed]; return }
     }
@@ -237,7 +291,7 @@ export async function wholeAnswer({question, language, context, cards, primaryId
     if (verdict.accepted) return {answer, items, cardIds}
   }
   async function edit(stage: string, extra: Record<string, unknown>) {
-    const submitted = await phase(stage, finalEditorInstructions, 'renderer', {...input, evidenceBrief:context.brief, task:composeTask, ...extra})
+    const submitted = await phase(stage, finalEditorInstructions, 'renderer', {...input, evidenceBrief:context.brief, ...(sequence && {orderGuide:sequence}), task:composeTask, ...extra})
     if (submitted && typeof submitted==='object' && 'segments' in submitted && Array.isArray(submitted.segments)) {
       // Some renderers append an unrequested speculation or teaser. Submit the
       // remaining complete candidate to the whole reviewer, which checks coverage anew.
@@ -253,7 +307,7 @@ export async function wholeAnswer({question, language, context, cards, primaryId
   const repaired = await check('recheck', revised)
   if (repaired) return repaired
 
-  const passages = cards.map(sourcePassages)
+  const passages = cards.map(wholeSourcePassages)
   const selection = await phase('sources', selectInstructions, 'verifier', {
     ...input, sources:sources.map(source=>({...source,passages:passages[source.index]})), issues,
   })
