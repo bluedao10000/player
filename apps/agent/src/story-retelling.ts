@@ -2,9 +2,9 @@ import type { Assertion, Segment } from './story-intelligence.ts'
 
 // Measure how much of the proposed narration can be reconstructed from long
 // source phrases even when the editor has changed connectives and punctuation.
-export function reusesNarration(segments: Segment[], cards: Assertion[], castNames: readonly string[] = []): boolean {
+export function reusedNarrationAt(segments: Segment[], cards: Assertion[], castNames: readonly string[] = []): number | undefined {
   const prose = segments.filter(part=>part.type !== 'hook')
-  if (!prose.length) return false
+  if (!prose.length) return
   const quoted = /“([^”\n]{1,96})”|「([^」\n]{1,96})」|"([^"\n]{1,96})"/gu
   const protectedStrings = new Set([...castNames,...cards.map(c=>c.title)].filter(s=>s && s.length>=2))
   for (const {text} of cards) {
@@ -37,7 +37,7 @@ export function reusesNarration(segments: Segment[], cards: Assertion[], castNam
       if (gram) sourcePhrases.add(gram.phrase)
     }
   }
-  let total = 0, covered = 0
+  let total = 0, covered = 0, largestMatch = 0, largestIndex = 0
   for (const part of prose) {
     const units=tokens(part.text)
     const reused = new Set<number>()
@@ -48,9 +48,18 @@ export function reusesNarration(segments: Segment[], cards: Assertion[], castNam
     }
     const count=units.filter(unit=>unit!=='\0').length
     const minimum=/\p{Script=Han}/u.test(part.text) ? 28 : 18
-    if (reused.size>=minimum && reused.size>=count*0.55) return true
+    const index = segments.indexOf(part)
+    if (reused.size>=minimum && reused.size>=count*0.55) return index
+    if (reused.size>largestMatch) {
+      largestMatch=reused.size
+      largestIndex=index
+    }
     total+=count
     covered+=reused.size
   }
-  return covered>=40 && covered>=total*0.55
+  if (covered>=40 && covered>=total*0.55) return largestIndex
+}
+
+export function reusesNarration(segments: Segment[], cards: Assertion[], castNames: readonly string[] = []): boolean {
+  return reusedNarrationAt(segments,cards,castNames) !== undefined
 }

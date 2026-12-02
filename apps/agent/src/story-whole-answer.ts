@@ -2,7 +2,7 @@ import { checkCausality } from './story-causality.ts'
 import { makeStoryContinuityPlan, checkStoryContinuity } from './story-continuity.ts'
 import { compositionDraftPlan, sceneEntry, planStoryComposition, reviewStoryComposition, storyComposerInstructions, storyCompositionStyleEvidence, storyCompositionFeedback, type StoryCompositionIssue } from './story-composition.ts'
 import { checkClaimStrength } from './story-claim-strength.ts'
-import { reusesNarration } from './story-retelling.ts'
+import { reusedNarrationAt } from './story-retelling.ts'
 import { jointOperationIssue } from './story-joint-operation.ts'
 import { checkAlternative } from './story-alternative.ts'
 import { STORY_CITATION_LIMIT } from './story-evidence.ts'
@@ -293,6 +293,7 @@ export async function wholeAnswer({question, language, context, cards, primaryId
   }))
   let issues: string[] = []
   let storyCritique: StoryCompositionIssue[] = []
+  let reusedIndex: number | undefined
   let invalidParagraph: Segment | undefined
   let reviewedNarration: WholeAnswer | undefined
   let optionalParagraph: Segment | undefined
@@ -300,13 +301,15 @@ export async function wholeAnswer({question, language, context, cards, primaryId
   async function check(stage: string, items: Segment[] | undefined, offered?: Set<string>): Promise<WholeAnswer | undefined> {
     let editorialNotes: string[] = []
     invalidParagraph = undefined
+    reusedIndex = undefined
     storyCritique = []
     if (!items?.length) {
       issues = ['请重写成 JSON segments 数组，每段含允许的 type、简短正文 text、整数下标 sources。事实段只引 fact 类来源；解读段可引事实和解读；避免原段照抄。']
       return
     }
-    if (intent.mode === 'storytelling' && reusesNarration(items,cards,castNames)) {
-      issues = ['多句正文沿用了来源的长词组；更换虚词或标点、另加一个疑问并没有重新讲述。请重新组织主语和句子，从所问的行动与冲突切入，只保留必要的姓名、原话和被引用的事实。']
+    if (intent.mode === 'storytelling') reusedIndex = reusedNarrationAt(items,cards,castNames)
+    if (reusedIndex !== undefined) {
+      issues = [(compositionEnabled ? '需要重组的是 index '+reusedIndex+' 的这段：“'+items[reusedIndex].text+'”。' : '') + '多句正文沿用了来源的长词组；更换虚词或标点、另加一个疑问并没有重新讲述。请重新组织主语和句子，从所问的行动与冲突切入，只保留必要的姓名、原话和被引用的事实。']
       return
     }
     for (const item of items) {
@@ -512,10 +515,11 @@ export async function wholeAnswer({question, language, context, cards, primaryId
     // The changed paragraph must still pass the independent whole-answer gates.
     const correction = await phase('correct-paragraph',finalEditorInstructions,'renderer',{
       question,language,segments:paragraphs(direct),issues,sources:focus.map(index=>sources[index]),
-      task:'如果以上问题可以在单独一段内修好，返回 {"index":该段零起始下标,"segment":{"type":"该段原类型","text":"修正后的完整段落","sources":[实际来源下标]}}。保留其他段、已证的关键环节和具体范围。无需变更多段才能完成时才修，若只改一段仍答不了则返回 {}。不要在读者文字里提审稿。',
+      ...(reusedIndex !== undefined && {targetIndex:reusedIndex}),
+      task:'如果以上问题可以在单独一段内修好，返回 {"index":该段零起始下标,"segment":{"type":"该段原类型","text":"修正后的完整段落","sources":[实际来源下标]}}。保留其他段、已证的关键环节和具体范围。若提供 targetIndex，修订必须位于这一段。若只改一段仍答不了则返回 {}。不要在读者文字里提审稿。',
     })
     if (correction && typeof correction === 'object' && 'index' in correction && typeof correction.index === 'number' &&
-        Number.isInteger(correction.index) && direct[correction.index] && 'segment' in correction) {
+        Number.isInteger(correction.index) && (reusedIndex === undefined || correction.index === reusedIndex) && direct[correction.index] && 'segment' in correction) {
       const patched = paragraphs(direct)
       const index = correction.index
       const segment = correction.segment

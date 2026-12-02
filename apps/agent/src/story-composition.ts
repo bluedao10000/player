@@ -199,12 +199,24 @@ export async function planStoryComposition({question, language, context, cards, 
 // open in the middle of a situation and supply its background afterwards.
 export function sceneEntry(plan: StoryCompositionPlan, cards: Assertion[]) {
   const interrupted = /还没.{0,12}[，,].{0,12}(?:先|却|就)|正(?:要|准备).{0,24}(?:却|被|忽然)|遭(?:到|遇)|突(?:然|遭)|打断|阻拦|\b(?:interrupted|before .{1,45} could|blocked|cut short)\b/iu
-  for (const source of new Set(plan.beats.map(beat=>beat.source))) {
+  const chosen = new Set(plan.beats.map(beat=>beat.source))
+  // The action outline may have discarded an unnamed party in a known scene.
+  // Look one paragraph ahead only inside the sources already offered this turn.
+  const adjacent = cards.flatMap((card,source)=>card.kind === 'evidence' && typeof card.position === 'number' &&
+    [...chosen].some(index=>{
+      const prior=cards[index]
+      return prior.kind === 'evidence' && typeof prior.position === 'number' && card.position===prior.position+1 &&
+        card.id.split('/').slice(0,3).join('/')===prior.id.split('/').slice(0,3).join('/')
+    }) ? [source] : [])
+  for (const source of new Set([...chosen,...adjacent])) {
     const card=cards[source]
     if (card.kind !== 'evidence' || !isPlotSource(card)) continue
     const passages=sourcePassages(card)
     const passage=passages.findIndex(text=>interrupted.test(text))
     if (passage>=0) return {source,passage,interruption:passages[passage],
+      context:[...chosen].filter(index=>index!==source && cards[index].kind==='evidence' && cards[index].position===card.position!-1 &&
+        cards[index].id.split('/').slice(0,3).join('/')===card.id.split('/').slice(0,3).join('/'))
+        .map(index=>({source:index, priorDetail:sourcePassages(cards[index]).at(-1)})),
       ...(passage>0 && {preceding:passages[passage-1]}), outcome:passages.at(-1)}
   }
 }
