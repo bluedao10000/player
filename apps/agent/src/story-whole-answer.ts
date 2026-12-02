@@ -296,7 +296,17 @@ export async function wholeAnswer({question, language, context, cards, primaryId
       // Some renderers append an unrequested speculation or teaser. Submit the
       // remaining complete candidate to the whole reviewer, which checks coverage anew.
       const segments = submitted.segments.filter(row=>!(row && ['hook','hypothesis'].includes(row.type) && !allowedTypes.includes(row.type)))
-      return parseFinalDraft({segments:segments.map(row=>row && typeof row==='object' ? {...row,text:withoutCitationMarkers(row.text)} : row)}, cards, intent)
+      const candidate = segments.map(row => {
+        if (!row || typeof row !== 'object') return row
+        const text = withoutCitationMarkers(row.text)
+        const refs: unknown = row.sources
+        if (row.type !== 'fact' || !Array.isArray(refs) || !refs.every(i=>Number.isInteger(i) && cards[i])) return {...row,text}
+        // An editorial interpretation cannot substantiate a fact. The verifier must
+        // reassess every claim in this paragraph using only the surviving factual sources.
+        const facts = refs.filter(i=>cards[i].assertionType === 'fact')
+        return {...row,text,sources:facts}
+      })
+      return parseFinalDraft({segments:candidate}, cards, intent)
     }
   }
 
