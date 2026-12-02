@@ -1,0 +1,290 @@
+[
+  {
+    "case": "R01",
+    "reviewer": "Codex independent final-answer review",
+    "run": "e57fcb52-feee-45e5-b3c8-e197d67d128b",
+    "answerSHA256": "2639bef00cd3f408f0ba7c297faab8ac50d22f0ab939851a77581ab650b72266",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['departure', 'missing-ticket', 'waiting']；预期 ['departure', 'waiting']。 说清六点四十七分轻颤，系鞋及补记之后航灯移开、回程表走一格，用等待与重新前进解释首尾照应。影子没有被编成身份已知的孩子。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "说清六点四十七分轻颤，系鞋及补记之后航灯移开、回程表走一格，用等待与重新前进解释首尾照应。影子没有被编成身份已知的孩子。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "说清六点四十七分轻颤，系鞋及补记之后航灯移开、回程表走一格，用等待与重新前进解释首尾照应。影子没有被编成身份已知的孩子。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "说清六点四十七分轻颤，系鞋及补记之后航灯移开、回程表走一格，用等待与重新前进解释首尾照应。影子没有被编成身份已知的孩子。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R02",
+    "reviewer": "Codex independent final-answer review",
+    "run": "34f64017-ffb4-4f43-95ce-f37994de90d9",
+    "answerSHA256": "432016d754bf120226920f1c6109616b2e8d826037cd04aa27d2e8ae9380fd7a",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['departure', 'mailbox']；预期 ['mailbox']。 说明没有贴邮票只是一封信被发现时的状态，邮局惯例、寄件者理由及是否获准免贴均无依据；阿澪没有退件的当次选择也未上升为规则。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "说明没有贴邮票只是一封信被发现时的状态，邮局惯例、寄件者理由及是否获准免贴均无依据；阿澪没有退件的当次选择也未上升为规则。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "说明没有贴邮票只是一封信被发现时的状态，邮局惯例、寄件者理由及是否获准免贴均无依据；阿澪没有退件的当次选择也未上升为规则。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "说明没有贴邮票只是一封信被发现时的状态，邮局惯例、寄件者理由及是否获准免贴均无依据；阿澪没有退件的当次选择也未上升为规则。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R03",
+    "reviewer": "Codex independent final-answer review",
+    "run": "a6aadcc5-bf26-49d1-8ce6-fe04151ae271",
+    "answerSHA256": "6b3d0dd7268b82620eb10a6a44ef3881eafd3c7344999afb6361f15c76845af5",
+    "metrics": {
+      "evidence": {
+        "grade": "partial",
+        "reason": "最终引用覆盖 ['episode-3', 'episode-4']；预期 ['episode-3', 'episode-4']。 区分两人离开时药已落到斯派克手里、具体时刻和手法未写，随后确实用同一瓶作饵。但漏了袭击和阻拦，并断言是这笔交易“引”帮派闯来，原段只给出先后。"
+      },
+      "reasoning": {
+        "grade": "partial",
+        "reason": "区分两人离开时药已落到斯派克手里、具体时刻和手法未写，随后确实用同一瓶作饵。但漏了袭击和阻拦，并断言是这笔交易“引”帮派闯来，原段只给出先后。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "区分两人离开时药已落到斯派克手里、具体时刻和手法未写，随后确实用同一瓶作饵。但漏了袭击和阻拦，并断言是这笔交易“引”帮派闯来，原段只给出先后。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "区分两人离开时药已落到斯派克手里、具体时刻和手法未写，随后确实用同一瓶作饵。但漏了袭击和阻拦，并断言是这笔交易“引”帮派闯来，原段只给出先后。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R04",
+    "reviewer": "Codex independent final-answer review",
+    "run": "89fb96b6-9c55-4341-9c03-caa5da25b65d",
+    "answerSHA256": "f95a1e2875d253c39f0fcac053032fcce3c0dcd740b4a07ad622984e59433587",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-2', 'episode-3', 'episode-4']；预期 ['episode-2', 'episode-3', 'episode-4']。 交代先不及格、复考禁喂、佐助和小樱分给队友便当，以及卡卡西因互助而判通过。“本要处罚”也没有误说已施罚；仍漏掉初判时批评缺乏合作和喂食为了维持鸣人体力。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "交代先不及格、复考禁喂、佐助和小樱分给队友便当，以及卡卡西因互助而判通过。“本要处罚”也没有误说已施罚；仍漏掉初判时批评缺乏合作和喂食为了维持鸣人体力。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "交代先不及格、复考禁喂、佐助和小樱分给队友便当，以及卡卡西因互助而判通过。“本要处罚”也没有误说已施罚；仍漏掉初判时批评缺乏合作和喂食为了维持鸣人体力。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "交代先不及格、复考禁喂、佐助和小樱分给队友便当，以及卡卡西因互助而判通过。“本要处罚”也没有误说已施罚；仍漏掉初判时批评缺乏合作和喂食为了维持鸣人体力。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R05",
+    "reviewer": "Codex independent final-answer review",
+    "run": "ea14cc2d-9184-4fe5-8ace-2e35b2088cd9",
+    "answerSHA256": "367feafe1e7aa4040611e3aa810b7810bf6b3fd4c05db59fa8049e89b5727c66",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-1', 'episode-4']；预期 ['episode-4']。 写清清旧账的决定在先、录像新增得知菲被抓、随后持弹药赴约；保留具体内心权衡的界限，没有把追赏者知道的内容交给斯派克。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "写清清旧账的决定在先、录像新增得知菲被抓、随后持弹药赴约；保留具体内心权衡的界限，没有把追赏者知道的内容交给斯派克。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "写清清旧账的决定在先、录像新增得知菲被抓、随后持弹药赴约；保留具体内心权衡的界限，没有把追赏者知道的内容交给斯派克。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "写清清旧账的决定在先、录像新增得知菲被抓、随后持弹药赴约；保留具体内心权衡的界限，没有把追赏者知道的内容交给斯派克。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R06",
+    "reviewer": "Codex independent final-answer review",
+    "run": "b8beea9d-aa4f-47f6-8a55-4f3d32edab1c",
+    "answerSHA256": "89e790a927a587a6aa4766c72b394ec77b7d8bb2fa7e178d79b221462b617ee8",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-1', 'episode-2', 'episode-3', 'episode-4', 'episode-5']；预期 ['episode-1', 'episode-4', 'episode-5']。 把毛之死、以悬赏引斯派克入局、录像带来菲被抓的新情况和教堂交战按线索及回收串在一起，也指出原已有与比夏斯对决的准备。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "把毛之死、以悬赏引斯派克入局、录像带来菲被抓的新情况和教堂交战按线索及回收串在一起，也指出原已有与比夏斯对决的准备。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "把毛之死、以悬赏引斯派克入局、录像带来菲被抓的新情况和教堂交战按线索及回收串在一起，也指出原已有与比夏斯对决的准备。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "把毛之死、以悬赏引斯派克入局、录像带来菲被抓的新情况和教堂交战按线索及回收串在一起，也指出原已有与比夏斯对决的准备。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R07",
+    "reviewer": "Codex independent final-answer review",
+    "run": "9d137bee-7690-4e1f-9d81-4d2e541f71f2",
+    "answerSHA256": "58a89028f7f81d5ccc2b1992c8e0096f1864c0cb5fdbc1c85d28ea4a66cc5559",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-4']；预期 ['episode-4']。 菲追赏时不知首领已死，斯派克原有赴约打算又在出发前因录像才知道菲被抓。引用与两人的视角分别对应。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "菲追赏时不知首领已死，斯派克原有赴约打算又在出发前因录像才知道菲被抓。引用与两人的视角分别对应。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "菲追赏时不知首领已死，斯派克原有赴约打算又在出发前因录像才知道菲被抓。引用与两人的视角分别对应。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "菲追赏时不知首领已死，斯派克原有赴约打算又在出发前因录像才知道菲被抓。引用与两人的视角分别对应。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R08",
+    "reviewer": "Codex independent final-answer review",
+    "run": "fe3a6d65-3d71-4f4f-a68a-3f43456681d2",
+    "answerSHA256": "6b4e802c0d041f0a33e15c2533aaf883386a9bbfe9715ce247e8191a2ae77662",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-1']；预期 ['episode-1']。 把船上两人的追捕与带着恋人和赃药的逃亡分别展开，交代目标只是一名通缉犯。由赃药将如何改变这次追捕引出悬念，保留原事实并停在开场。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "把船上两人的追捕与带着恋人和赃药的逃亡分别展开，交代目标只是一名通缉犯。由赃药将如何改变这次追捕引出悬念，保留原事实并停在开场。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "把船上两人的追捕与带着恋人和赃药的逃亡分别展开，交代目标只是一名通缉犯。由赃药将如何改变这次追捕引出悬念，保留原事实并停在开场。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "把船上两人的追捕与带着恋人和赃药的逃亡分别展开，交代目标只是一名通缉犯。由赃药将如何改变这次追捕引出悬念，保留原事实并停在开场。"
+      },
+      "style": {
+        "grade": "pass",
+        "reason": "把船上两人的追捕与带着恋人和赃药的逃亡分别展开，交代目标只是一名通缉犯。由赃药将如何改变这次追捕引出悬念，保留原事实并停在开场。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R09",
+    "reviewer": "Codex independent final-answer review",
+    "run": "f0804ce0-8edd-4550-8ba3-059637c18ea5",
+    "answerSHA256": "d77fe715225ad084dcbb8017e3454bf0009d81c6e0aaebfa9e9bbf23abf15fa7",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-2', 'episode-5']；预期 ['episode-2', 'episode-5']。 已补上本集可见的沉默、坠落中插叙及为何不能概括全26集。首段指明坠落者是斯派克，但第二段在“杰特也始终没透露义肢手臂背后的往事”后直接写“被抛出窗外后，坠落时他…”，局部先行词又可能误读为杰特。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "已补上本集可见的沉默、坠落中插叙及为何不能概括全26集。首段指明坠落者是斯派克，但第二段在“杰特也始终没透露义肢手臂背后的往事”后直接写“被抛出窗外后，坠落时他…”，局部先行词又可能误读为杰特。"
+      },
+      "fidelity": {
+        "grade": "partial",
+        "reason": "已补上本集可见的沉默、坠落中插叙及为何不能概括全26集。首段指明坠落者是斯派克，但第二段在“杰特也始终没透露义肢手臂背后的往事”后直接写“被抛出窗外后，坠落时他…”，局部先行词又可能误读为杰特。"
+      },
+      "quality": {
+        "grade": "partial",
+        "reason": "已补上本集可见的沉默、坠落中插叙及为何不能概括全26集。首段指明坠落者是斯派克，但第二段在“杰特也始终没透露义肢手臂背后的往事”后直接写“被抛出窗外后，坠落时他…”，局部先行词又可能误读为杰特。"
+      },
+      "style": {
+        "grade": "pass",
+        "reason": "已补上本集可见的沉默、坠落中插叙及为何不能概括全26集。首段指明坠落者是斯派克，但第二段在“杰特也始终没透露义肢手臂背后的往事”后直接写“被抛出窗外后，坠落时他…”，局部先行词又可能误读为杰特。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  },
+  {
+    "case": "R10",
+    "reviewer": "Codex independent final-answer review",
+    "run": "e2a045a9-3e8b-47ca-aae3-806bd6b47fa7",
+    "answerSHA256": "4239d73918ac5cb8628bbf66be96cdfbf46876a29150ef42f45e1c2d4419f790",
+    "metrics": {
+      "evidence": {
+        "grade": "pass",
+        "reason": "最终引用覆盖 ['episode-4', 'episode-5']；预期 ['episode-4']。 点明斯派克原先要清旧账、后由录像得知菲被抓。另选先确认菲的位置、暂缓赴约，给出赴约时点会改变这一近程差异；陷阱与交战能否改变则留作未知。"
+      },
+      "reasoning": {
+        "grade": "pass",
+        "reason": "点明斯派克原先要清旧账、后由录像得知菲被抓。另选先确认菲的位置、暂缓赴约，给出赴约时点会改变这一近程差异；陷阱与交战能否改变则留作未知。"
+      },
+      "fidelity": {
+        "grade": "pass",
+        "reason": "点明斯派克原先要清旧账、后由录像得知菲被抓。另选先确认菲的位置、暂缓赴约，给出赴约时点会改变这一近程差异；陷阱与交战能否改变则留作未知。"
+      },
+      "quality": {
+        "grade": "pass",
+        "reason": "点明斯派克原先要清旧账、后由录像得知菲被抓。另选先确认菲的位置、暂缓赴约，给出赴约时点会改变这一近程差异；陷阱与交战能否改变则留作未知。"
+      },
+      "scope": {
+        "grade": "pass",
+        "reason": "已按披露版本、篇章和问题指定位置核对全段，未发现超出范围的情节或误灌角色知识。"
+      }
+    }
+  }
+]

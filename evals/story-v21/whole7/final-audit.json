@@ -1,0 +1,918 @@
+{
+  "golden": [
+    {
+      "case": "bebop-awareness",
+      "run": "fcc40610-0947-4747-a344-2057c1143375",
+      "answerSHA256": "0d305977e4f763b3ae895209473b242dd93fd134d6306835580ec1efba70cc25",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/assertion/28/about/faye",
+          "cowboy-bebop-tv/1/assertion/7/about/faye"
+        ],
+        [
+          "cowboy-bebop-tv/1/assertion/6/as/spike"
+        ]
+      ]
+    },
+    {
+      "case": "bebop-cause",
+      "run": "014270f8-fd0a-45e8-bc10-d9049a5329a5",
+      "answerSHA256": "50d5b45b8f408230835e95ce95bcf18cf5f368d489ebb5c3a90d8d38fd36e47f",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-3"
+        ],
+        [
+          "cowboy-bebop-tv/1/assertion/30",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-4"
+        ]
+      ]
+    },
+    {
+      "case": "bebop-character",
+      "run": "291795f2-39aa-4dda-bef3-3eec64881569",
+      "answerSHA256": "3b77565ef0903b80962fc6a57aad427021f31aeb0ddaf23465a38566dce9e29e",
+      "result": "verified",
+      "stage": "recheck",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-3",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2"
+        ],
+        [
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-3",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2"
+        ]
+      ]
+    },
+    {
+      "case": "bebop-choice",
+      "run": "e1a6a7ca-a638-4e58-9ab6-d79004bb60ed",
+      "answerSHA256": "9a5a8bcc6c1e6787c8a59ccc657a94375de2ecdd8ebedc2a7c2013ca993fb653",
+      "result": "verified",
+      "stage": "recheck",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/assertion/6",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4"
+        ],
+        [
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-5"
+        ]
+      ]
+    },
+    {
+      "case": "bebop-edition",
+      "run": "44b77e38-8629-455b-b9ec-d2294e25ac36",
+      "answerSHA256": "d0fb6c1d65ab1331d71c8dd4abb8895ff33dfeba0fc36594acfcf36eec77a1a0",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/edition",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-3"
+        ],
+        [
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-5"
+        ]
+      ]
+    },
+    {
+      "case": "bebop-false-scene",
+      "run": "ca48472e-b18d-436f-9933-a3ea766328b1",
+      "answerSHA256": "b5f0ab0be9f3db43a29606605a6ad5e56d0f6b041fccf8f8a1c4f3eb17253649",
+      "result": "scoped_gap"
+    },
+    {
+      "case": "bebop-foreshadowing",
+      "run": "ae4224ea-47f7-4fc8-bd83-3a88a2ebff52",
+      "answerSHA256": "115190986738de06b59b08b5b450a11561032e6739f6caf961e539fa8a682773",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-1",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-3"
+        ],
+        [
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-5"
+        ],
+        [
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-1",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-3",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4"
+        ]
+      ]
+    },
+    {
+      "case": "bebop-partners",
+      "run": "31c6a395-a43c-4bce-b005-d4537c207b6a",
+      "answerSHA256": "5bfc18fda9aba6b20d1d624a5207783c092a32d37a1a08f68c9b8f5b79cfc6b1",
+      "result": "verified",
+      "stage": "recheck",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/assertion/2",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2"
+        ],
+        [
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2"
+        ]
+      ]
+    },
+    {
+      "case": "bebop-style",
+      "run": "88b2171d-c420-448d-8bda-baf677b926d5",
+      "answerSHA256": "90a500b0ce37ad51fcdd7dd6ed5f9ded2ef420981c7813dcedcfcfec8ab9c255",
+      "result": "verified",
+      "stage": "recomposed-check",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2",
+          "cowboy-bebop-tv/1/assertion/10"
+        ],
+        [
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-5",
+          "cowboy-bebop-tv/1/assertion/10"
+        ]
+      ]
+    },
+    {
+      "case": "bebop-tell",
+      "run": "7560976d-8800-4c20-b754-d5da484953cb",
+      "answerSHA256": "7b875210d99789698f85d19944049f293b16cc15ca41310f50e6cd1c0d5055eb",
+      "result": "verified",
+      "stage": "recheck",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/assertion/2",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-1"
+        ],
+        [
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-1"
+        ],
+        [
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-1"
+        ]
+      ]
+    },
+    {
+      "case": "bebop-timeline",
+      "run": "f36487d4-3905-4fe7-95d3-59837f5b24f1",
+      "answerSHA256": "edb176174854dff7245a57caf6b4d1c48c498c89fd1b9c228798e671c69cf435",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/assertion/9",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-5"
+        ],
+        [
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-5"
+        ]
+      ]
+    },
+    {
+      "case": "bebop-world",
+      "run": "865b995d-a62f-44cf-8c0a-4fac67b59ea2",
+      "answerSHA256": "070270683b0fd903c7a104e6bc137f3e54bb916eac31e69b72c7e91031fe2622",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/assertion/1",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-1",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-3"
+        ],
+        [
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-1",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/bar-deal",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-3",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-4"
+        ],
+        [
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-4"
+        ]
+      ]
+    },
+    {
+      "case": "naruto-awareness",
+      "run": "7947083b-b5c3-4dce-bce6-e9facefe7450",
+      "answerSHA256": "377988314134ff8bf918cd317984a9b49cc17d43053254ed7922a8fded28c376",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "naruto-tv-2002/2/assertion/13/as/naruto"
+        ]
+      ]
+    },
+    {
+      "case": "naruto-cause",
+      "run": "df6bc742-a178-4d94-ba93-a51d45ae028f",
+      "answerSHA256": "bee5a7d5242aa38478435a7265e73bf948f7756cf423095134b3d0c4e63cc8d0",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-1"
+        ],
+        [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+        ],
+        [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+        ]
+      ]
+    },
+    {
+      "case": "naruto-character",
+      "run": "dfeb609c-8c52-4d2b-bbea-f9bb86086f68",
+      "answerSHA256": "6cd06eacb1befbb24c2c4d2120af672287a3262ea5d2cd0538ae7dd1b0aac3ce",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "naruto-tv-2002/2/survival-test/evidence/episode-2",
+          "naruto-tv-2002/2/survival-test/evidence/episode-4"
+        ],
+        [
+          "naruto-tv-2002/2/assertion/11",
+          "naruto-tv-2002/2/survival-test/evidence/episode-4"
+        ]
+      ]
+    },
+    {
+      "case": "naruto-choice",
+      "run": "4d43b9a4-aaad-43c1-9362-c333f3b8cf25",
+      "answerSHA256": "f1aecc221b1fcb4957e646051f9627a18b6a82519063616ca952fc0926e8049d",
+      "result": "verified",
+      "stage": "recheck",
+      "paragraphs": [
+        [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3"
+        ],
+        [
+          "naruto-tv-2002/2/assertion/14",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3"
+        ],
+        [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+        ]
+      ]
+    },
+    {
+      "case": "naruto-invented-rule",
+      "run": "462a6bc6-c976-491d-be78-94379f3691f2",
+      "answerSHA256": "b631273065e2688bbdbaa08c0566278bde3f1e7b04a2971b743bdf4ecbfae92c",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "naruto-tv-2002/2/assertion/12",
+          "naruto-tv-2002/2/survival-test/evidence/episode-3",
+          "naruto-tv-2002/2/survival-test/evidence/episode-2"
+        ]
+      ]
+    },
+    {
+      "case": "naruto-payoff",
+      "run": "e99624f8-f201-4e87-8e82-cf49b2407b16",
+      "answerSHA256": "dc4d9d51dba434ca17d383009788105b6472f1892981e416eed27532130a625b",
+      "result": "verified",
+      "stage": "recheck",
+      "paragraphs": [
+        [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-1"
+        ],
+        [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+        ],
+        [
+          "naruto-tv-2002/2/assertion/17",
+          "naruto-tv-2002/2/assertion/16",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+        ]
+      ]
+    },
+    {
+      "case": "naruto-style",
+      "run": "2781dd8f-1520-4dc3-b3b5-bbd4235c50ad",
+      "answerSHA256": "3dcd61ca6dea8f478d68d79e22a827d229eb659a37d38846531f9922c7bfa985",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3"
+        ],
+        [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+        ]
+      ]
+    },
+    {
+      "case": "naruto-team",
+      "run": "c51db5fe-ddeb-4dec-b4ce-521531b5a311",
+      "answerSHA256": "178bed5bccd3ffdc81a22ce4944bab8c22f38d0fa16989a281519996804462f9",
+      "result": "verified",
+      "stage": "recheck",
+      "paragraphs": [
+        [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-1",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-2"
+        ],
+        [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-4",
+          "naruto-tv-2002/2/assertion/16"
+        ],
+        [
+          "naruto-tv-2002/2/assertion/15",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-4",
+          "naruto-tv-2002/2/assertion/16"
+        ]
+      ]
+    },
+    {
+      "case": "naruto-tell",
+      "run": "dba9c4a0-683b-4f0f-8fc1-f222a97cafc3",
+      "answerSHA256": "7ccf0c74479f6df503957056f50466a3d4c84a653ce426718345ef51c7e90079",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-2"
+        ],
+        [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3"
+        ],
+        [
+          "naruto-tv-2002/2/assertion/16",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+        ],
+        [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-4",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3"
+        ]
+      ]
+    },
+    {
+      "case": "naruto-timeline",
+      "run": "46e4313f-8a6d-4ffa-ae9e-1bc6411f28fd",
+      "answerSHA256": "13ba6a0b01a51b7f00d5154e932b71ae23fc4f7ec210f798614a11ac692647b4",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+        ]
+      ]
+    },
+    {
+      "case": "naruto-world",
+      "run": "1f455539-b624-4047-aabb-2e6973adf583",
+      "answerSHA256": "890968109bba1c0f94f9e6f8f3e9263456573880881c269d56baabae163785d5",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "naruto-tv-2002/2/survival-test/evidence/episode-3",
+          "naruto-tv-2002/2/assertion/12",
+          "naruto-tv-2002/2/survival-test/evidence/episode-2"
+        ]
+      ]
+    },
+    {
+      "case": "tidepost-awareness",
+      "run": "c78841c6-85b4-476b-98e7-45eb000cbef5",
+      "answerSHA256": "b5b31ec051c39aa15409f653a29e493b3a49a1a16932e89d957a2687b50cc68c",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "tidepost/3/assertion/21/as/mio"
+        ],
+        [
+          "tidepost/3/assertion/21/as/mio"
+        ]
+      ]
+    },
+    {
+      "case": "tidepost-cause",
+      "run": "e3c002ee-5af2-4a46-94d3-0701c87febe9",
+      "answerSHA256": "893f1b8ae2342042c71e243a62e2de62f2c3409e4147db43bdab203c050022d3",
+      "result": "verified",
+      "stage": "recomposed-check",
+      "paragraphs": [
+        [
+          "tidepost/3/assertion/25",
+          "tidepost/3/last-ferry/evidence/block/missing-ticket"
+        ],
+        [
+          "tidepost/3/last-ferry/evidence/block/departure"
+        ]
+      ]
+    },
+    {
+      "case": "tidepost-character",
+      "run": "35a773df-113c-4302-9994-d6721dde1895",
+      "answerSHA256": "7ca728b1be59c05ae7d93a734fb8351d935746663df5cef7b8d8268a895845f3",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "tidepost/3/night-courier/evidence/block/mailbox",
+          "tidepost/3/night-courier/evidence/block/inscription"
+        ],
+        [
+          "tidepost/3/assertion/20",
+          "tidepost/3/night-courier/evidence/block/departure"
+        ]
+      ]
+    },
+    {
+      "case": "tidepost-choice",
+      "run": "cfce1da1-20bb-4867-b881-5c2124569fcd",
+      "answerSHA256": "832c3694ebd664a3ff43d8a5213c664bdb273586f608cb7a450dbc662fee8730",
+      "result": "verified",
+      "stage": "recheck",
+      "paragraphs": [
+        [
+          "tidepost/3/assertion/20",
+          "tidepost/3/assertion/21",
+          "tidepost/3/night-courier/evidence/block/inscription",
+          "tidepost/3/night-courier/evidence/block/departure"
+        ],
+        [
+          "tidepost/3/assertion/20",
+          "tidepost/3/assertion/21",
+          "tidepost/3/night-courier/evidence/block/inscription",
+          "tidepost/3/night-courier/evidence/block/departure"
+        ]
+      ]
+    },
+    {
+      "case": "tidepost-fan-theory",
+      "run": "9830e542-fc83-42d5-b92c-c81cff92b486",
+      "answerSHA256": "ba8b17c348767e1bb67a25f351ba363af54d1e69db5437b8f09c503e9c80e02b",
+      "result": "scoped_gap"
+    },
+    {
+      "case": "tidepost-partners",
+      "run": "f9a922f7-c8ed-42ad-b091-d647862e59ce",
+      "answerSHA256": "dabca4ae43cc4f7026b98f4e6e0c916f98f40f85def50b2955f603e27e19af65",
+      "result": "verified",
+      "stage": "recomposed-check",
+      "paragraphs": [
+        [
+          "tidepost/3/last-ferry/evidence/block/missing-ticket",
+          "tidepost/3/last-ferry/evidence/block/departure"
+        ],
+        [
+          "tidepost/3/assertion/23",
+          "tidepost/3/assertion/22"
+        ]
+      ]
+    },
+    {
+      "case": "tidepost-payoff",
+      "run": "07fad1f6-ac71-4f92-936d-9ffcb20aa301",
+      "answerSHA256": "5c11906f6cb4792a555e618d3307d7ac4836d3a3af88085591a3b88665318afd",
+      "result": "verified",
+      "stage": "recheck",
+      "paragraphs": [
+        [
+          "tidepost/3/last-ferry/evidence/block/waiting"
+        ],
+        [
+          "tidepost/3/last-ferry/evidence/block/departure"
+        ],
+        [
+          "tidepost/3/assertion/26",
+          "tidepost/3/last-ferry/evidence/block/waiting",
+          "tidepost/3/last-ferry/evidence/block/departure"
+        ]
+      ]
+    },
+    {
+      "case": "tidepost-style",
+      "run": "06b4e0a0-a901-4509-a468-7969ecbd54c7",
+      "answerSHA256": "39c9ad25119712ce717de5854b2be86060b166a31bf7689b1a89a5f51abf2ccc",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "tidepost/3/last-ferry/evidence/block/waiting",
+          "tidepost/3/last-ferry/evidence/block/departure"
+        ],
+        [
+          "tidepost/3/assertion/27",
+          "tidepost/3/last-ferry/evidence/block/missing-ticket",
+          "tidepost/3/assertion/25"
+        ]
+      ]
+    },
+    {
+      "case": "tidepost-tell",
+      "run": "52efe34d-31cd-40d9-8ae5-9b34b32bca1d",
+      "answerSHA256": "2dd10d1154b3f4fc24282cd0b30ec5b03596d391d3678a32c8b0e76f45211b1b",
+      "result": "verified",
+      "stage": "direct-check",
+      "paragraphs": [
+        [
+          "tidepost/3/night-courier/evidence/block/mailbox",
+          "tidepost/3/night-courier/evidence/block/inscription"
+        ],
+        [
+          "tidepost/3/night-courier/evidence/block/inscription",
+          "tidepost/3/assertion/22"
+        ],
+        [
+          "tidepost/3/night-courier/evidence/block/inscription",
+          "tidepost/3/night-courier/evidence/block/mailbox"
+        ]
+      ]
+    },
+    {
+      "case": "tidepost-timeline",
+      "run": "e328a876-3e41-4993-81f3-c46a4922702b",
+      "answerSHA256": "a580ee9f132a6d15d52c8fa04b541bdf30664abbb7e217042b8e4a083861038f",
+      "result": "verified",
+      "stage": "recheck",
+      "paragraphs": [
+        [
+          "tidepost/3/last-ferry/evidence/block/waiting",
+          "tidepost/3/last-ferry/evidence/block/missing-ticket",
+          "tidepost/3/assertion/25"
+        ],
+        [
+          "tidepost/3/last-ferry/evidence/block/departure"
+        ]
+      ]
+    },
+    {
+      "case": "tidepost-world",
+      "run": "e6ae274c-28fe-4893-9aa0-c3abda63ca38",
+      "answerSHA256": "402d41fffdc1c3ddf3f11d5c5e83a7b64d92f4b3ee1057b21268c35a67672972",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "tidepost/3/last-ferry/evidence/block/missing-ticket",
+          "tidepost/3/last-ferry/evidence/block/waiting",
+          "tidepost/3/last-ferry/evidence/block/departure"
+        ],
+        [
+          "tidepost/3/assertion/24",
+          "tidepost/3/last-ferry/evidence/block/missing-ticket",
+          "tidepost/3/last-ferry/evidence/block/departure"
+        ]
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "case": "acceptance-1-character",
+      "run": "4f99f895-c8cb-4603-97e9-ac977a3c4d14",
+      "answerSHA256": "b99881bbcf178f23045ba115cde485df0f9126cb1152b2c1cec3a9e354fda78a",
+      "result": "verified",
+      "stage": "recomposed-check",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/assertion/4",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-3",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2"
+        ],
+        [
+          "cowboy-bebop-tv/1/assertion/6",
+          "cowboy-bebop-tv/1/assertion/28",
+          "cowboy-bebop-tv/1/assertion/7",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4"
+        ],
+        [
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-5"
+        ]
+      ]
+    },
+    {
+      "case": "acceptance-2-partners",
+      "run": "faa2194c-c032-4e83-91bf-03ae881ca6ea",
+      "answerSHA256": "2b716f50b1275e0a76de62f6d60480474b5f5335ed526cbe54cc34538b956b3e",
+      "result": "verified",
+      "stage": "recheck",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/assertion/2",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2"
+        ],
+        [
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2"
+        ]
+      ]
+    },
+    {
+      "case": "acceptance-3-choice",
+      "run": "4be1b22f-4335-4846-9c34-39f0d6936e74",
+      "answerSHA256": "b2cee43bb994ef5ccb393da86fd2774d7ddaede8b63ea96e1af949d03a2522e0",
+      "result": "verified",
+      "stage": "excerpt-recheck",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/assertion/6",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-5"
+        ],
+        [
+          "cowboy-bebop-tv/1/assertion/6",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-1"
+        ],
+        [
+          "cowboy-bebop-tv/1/assertion/6",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4"
+        ]
+      ]
+    },
+    {
+      "case": "acceptance-4-world",
+      "run": "138cec48-1685-40d4-a409-df052db5de4d",
+      "answerSHA256": "ca8f9f4a23ec73a9cc8d614cef3c39e6aa9898778e9619e2a207c656a4655e76",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/assertion/1",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-1",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/bar-deal"
+        ],
+        [
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-1",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-3"
+        ],
+        [
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-1",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/bar-deal"
+        ]
+      ]
+    },
+    {
+      "case": "acceptance-5-foreshadowing",
+      "run": "2d8ca943-1466-4d7e-989c-3e51d964d06a",
+      "answerSHA256": "15a6ec7239ce5a44026d1bf4c7c6594f3e3bf38fe33e52aafc4d725f701238b5",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-1",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-3"
+        ],
+        [
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-5",
+          "cowboy-bebop-tv/1/assertion/9"
+        ]
+      ]
+    },
+    {
+      "case": "acceptance-6-style",
+      "run": "f581d877-e7f4-4d5c-a7dc-712711bad97f",
+      "answerSHA256": "501252f6605696b2a347ee3a7c56bc9a76fa96d5f1415cd284c1f58958ac2ea5",
+      "result": "verified",
+      "stage": "direct-check",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-5"
+        ],
+        [
+          "cowboy-bebop-tv/1/assertion/10",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-3"
+        ]
+      ]
+    },
+    {
+      "case": "acceptance-7-tell",
+      "run": "47aea85b-574e-4295-8602-a336df0a2fa2",
+      "answerSHA256": "b02a9de65ee2438eb7b02799f1dcdfb27c8b27ee8d23054d78c17432e4025e08",
+      "result": "verified",
+      "stage": "excerpt-recheck",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/assertion/2",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-1"
+        ],
+        [
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/bar-deal",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-1"
+        ],
+        [
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/bar-deal"
+        ]
+      ]
+    }
+  ],
+  "regression-v21": [
+    {
+      "case": "R01",
+      "run": "e57fcb52-feee-45e5-b3c8-e197d67d128b",
+      "answerSHA256": "2639bef00cd3f408f0ba7c297faab8ac50d22f0ab939851a77581ab650b72266",
+      "result": "verified",
+      "stage": "recheck",
+      "paragraphs": [
+        [
+          "tidepost/3/last-ferry/evidence/block/waiting",
+          "tidepost/3/last-ferry/evidence/block/missing-ticket",
+          "tidepost/3/last-ferry/evidence/block/departure"
+        ],
+        [
+          "tidepost/3/assertion/26",
+          "tidepost/3/last-ferry/evidence/block/waiting",
+          "tidepost/3/last-ferry/evidence/block/departure"
+        ]
+      ]
+    },
+    {
+      "case": "R02",
+      "run": "34f64017-ffb4-4f43-95ce-f37994de90d9",
+      "answerSHA256": "432016d754bf120226920f1c6109616b2e8d826037cd04aa27d2e8ae9380fd7a",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "tidepost/3/night-courier/evidence/block/mailbox"
+        ],
+        [
+          "tidepost/3/night-courier/evidence/block/departure"
+        ]
+      ]
+    },
+    {
+      "case": "R03",
+      "run": "a6aadcc5-bf26-49d1-8ce6-fe04151ae271",
+      "answerSHA256": "6b3d0dd7268b82620eb10a6a44ef3881eafd3c7344999afb6361f15c76845af5",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-3",
+          "cowboy-bebop-tv/1/assertion/30",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-4"
+        ]
+      ]
+    },
+    {
+      "case": "R04",
+      "run": "89fb96b6-9c55-4341-9c03-caa5da25b65d",
+      "answerSHA256": "f95a1e2875d253c39f0fcac053032fcce3c0dcd740b4a07ad622984e59433587",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+          "naruto-tv-2002/2/assertion/16",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+        ],
+        [
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+          "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+        ]
+      ]
+    },
+    {
+      "case": "R05",
+      "run": "ea14cc2d-9184-4fe5-8ace-2e35b2088cd9",
+      "answerSHA256": "367feafe1e7aa4040611e3aa810b7810bf6b3fd4c05db59fa8049e89b5727c66",
+      "result": "verified",
+      "stage": "recheck",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/assertion/6",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-1",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4"
+        ],
+        [
+          "cowboy-bebop-tv/1/assertion/6",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4"
+        ]
+      ]
+    },
+    {
+      "case": "R06",
+      "run": "b8beea9d-aa4f-47f6-8a55-4f3d32edab1c",
+      "answerSHA256": "89e790a927a587a6aa4766c72b394ec77b7d8bb2fa7e178d79b221462b617ee8",
+      "result": "verified",
+      "stage": "recheck",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-1",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-3",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4"
+        ],
+        [
+          "cowboy-bebop-tv/1/assertion/9",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-5"
+        ]
+      ]
+    },
+    {
+      "case": "R07",
+      "run": "9d137bee-7690-4e1f-9d81-4d2e541f71f2",
+      "answerSHA256": "58a89028f7f81d5ccc2b1992c8e0096f1864c0cb5fdbc1c85d28ea4a66cc5559",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/assertion/28/about/faye",
+          "cowboy-bebop-tv/1/assertion/7/about/faye"
+        ],
+        [
+          "cowboy-bebop-tv/1/assertion/6/as/spike"
+        ]
+      ]
+    },
+    {
+      "case": "R08",
+      "run": "fe3a6d65-3d71-4f4f-a68a-3f43456681d2",
+      "answerSHA256": "6b4e802c0d041f0a33e15c2533aaf883386a9bbfe9715ce247e8191a2ae77662",
+      "result": "verified",
+      "stage": "recheck",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/assertion/2",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-1"
+        ],
+        [
+          "cowboy-bebop-tv/1/assertion/2",
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-1"
+        ],
+        [
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-1"
+        ]
+      ]
+    },
+    {
+      "case": "R09",
+      "run": "f0804ce0-8edd-4550-8ba3-059637c18ea5",
+      "answerSHA256": "d77fe715225ad084dcbb8017e3454bf0009d81c6e0aaebfa9e9bbf23abf15fa7",
+      "result": "verified",
+      "stage": "verify",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/assertion/10",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-5"
+        ],
+        [
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-5"
+        ]
+      ]
+    },
+    {
+      "case": "R10",
+      "run": "e2a045a9-3e8b-47ca-aae3-806bd6b47fa7",
+      "answerSHA256": "4239d73918ac5cb8628bbf66be96cdfbf46876a29150ef42f45e1c2d4419f790",
+      "result": "verified",
+      "stage": "recheck",
+      "paragraphs": [
+        [
+          "cowboy-bebop-tv/1/assertion/6",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-5"
+        ],
+        [
+          "cowboy-bebop-tv/1/assertion/6",
+          "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4"
+        ]
+      ]
+    }
+  ]
+}
