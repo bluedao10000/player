@@ -405,10 +405,10 @@ export async function wholeAnswer({question, language, context, cards, primaryId
     }
     rejectedAnswer = {issues,items}
   }
-  function cleanSegment(row: any) {
-    if (!row || typeof row !== 'object') return row
+  function cleanSegment(row: unknown) {
+    if (!row || typeof row !== 'object' || !('text' in row) || !('sources' in row) || !('type' in row)) return row
     const text = withoutCitationMarkers(row.text)
-    const refs: unknown = row.sources
+    const refs = row.sources
     if (row.type !== 'fact' || !Array.isArray(refs) || !refs.every(i=>Number.isInteger(i) && cards[i])) return {...row,text}
     // An editorial interpretation cannot substantiate a fact. The verifier must
     // reassess every claim in this paragraph using only the surviving factual sources.
