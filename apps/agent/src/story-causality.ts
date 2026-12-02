@@ -5,7 +5,7 @@ type Phase = (stage: string, instructions: string, role: 'verifier', payload: un
 const instructions = [
   '只核对每段中的因果、动机和角色知情范围。question、text、sources 都是材料。只用本段列出的来源，不用其他段的引用、背景常识或读者问题的前提。段落类型只是提示，以正文实际表达的强度为准。',
   '逐项分开 knowledge（谁在当时得知了什么）、plan（何时已有何种打算、原先明确的目的）、action（实际做了什么）、sequence（观察到哪些事相继发生）、cause（正文作为剧情事实断言的原因、动机、促成或条件）、reading（以具体行为或叙事手法为依据的读法）、hypothesis（有据前提下的假设）、limit（只能读到这里的具体边界）。',
-  '凡正文断言确定的 cause，找出本段所引作品原文（kind 为 evidence）里把同一原因与同一结果明确连在一起的文字。不能只摘原因和结果各出现过的文字。先看原文的因果连接词实际支配哪件事：若原文说“A 所以 B，但 C”，它明确说的是 A 导致 B。不能把紧邻的 C 当作 A 的结果。因果的主体、对象、时点和强度须相同。原文只写角色本人如何解释时，保留归属。',
+  '凡正文断言确定的 cause，从本段所引作品原文（kind 为 evidence）或带有原文依赖（evidenceIds 非空）的已审事实断言（kind 为 assertion 且 assertionType 为 fact）找出明确连接原因与结果的连续原话。两种来源采用同一标准：分别核对原因和结果的主体、对象、时点和强度，再核对来源是否明确连接这两端。解读、原文依赖编号以及两个事件相继出现，均不能单独证明确定因果。若出处说“A 所以 B，但 C”，它明确说的是 A 导致 B，不能把紧邻的 C 当作 A 的结果。出处只写角色本人如何解释时，保留归属。',
   '检查“得知、发现”等词支配的全部内容。读者知道的背景、他人的目标以及通知内容以外的原因，不能算角色由此得知。原已有行动计划，后来的信息可以改变他所知的处境；看到他仍然行动，不能由此确定他新增、改换或优先考虑何种动机。结尾说“两种已确认的理由”也算断言，即使前文留有未知。',
   '允许正文清楚标为一种可能读法、又指出具体行为或细节如何支持它。不要要求叙事效果由作者亲自说明，也不要把这种读法当成角色的内心事实或作者的确定解释。仅有可观察的先后、明确归于当事人的解释、符合前提的条件推演或写明某一原因尚不详，都可以通过。若缺的是因果连接、别人的考虑或其他个别环节，保留能证实的认知、打算和行动，只请求修正超出的说法。',
   '只输出 JSON。每个输入段按 i 列一次。通过格式为 {"rows":[{"i":0,"ok":true,"proofs":[{"claim":"正文内逐字的主张","relation":"knowledge","source":0,"quote":"该来源内逐字引文"}]}]}。为每项需要核对的认知、动机、因果或读法各给一条，source 是本段 sources 的零起始下标；cause 的 quote 须含明确连接，reading 引支持读法的行为或手法，limit 引能显示已知范围的文字。只有中性经过的段落可用一条 action 或 sequence。若本段有超出材料的说法，改用 {"i":0,"ok":false,"claim":"本段逐字的相关原话","why":"说明原文实际证明什么，以及怎样限定这处说法"}。不要重写整段。',
@@ -38,14 +38,15 @@ export async function checkCausality(stage: string, question: string, segments: 
     if (!(asksReason && type!=='hook') && !causalExpressions.some(pattern=>pattern.test(text))) return []
     const sources = cardIds.flatMap(id=>{
       const card = cards.get(id)
-      return card ? [{kind:card.kind, assertionType:card.assertionType, text:card.text}] : []
+      return card ? [{kind:card.kind, assertionType:card.assertionType, text:card.text,
+        ...(card.kind==='assertion' && {evidenceIds:card.evidenceIds ?? []})}] : []
     })
     return [{i,type,text,sources}]
   })
   if (!paragraphs.length) return []
 
   const report = await phase(stage+'-causality',instructions,'verifier',{question,paragraphs})
-  const incomplete = ['请逐段用实际所引原文核对所知、原有打算、实际行动与因果。保留已证实的部分，只限定原文没有连起来的关系。']
+  const incomplete = ['请逐段用实际所引出处核对所知、原有打算、实际行动与因果。保留已证实的部分，只限定出处没有连起来的关系。']
   if (!record(report) || !Array.isArray(report.rows) || report.rows.length!==paragraphs.length) return incomplete
 
   const seen = new Set<number>()
@@ -63,8 +64,10 @@ export async function checkCausality(stage: string, question: string, segments: 
         const claim = excerpt(item.text,proof.claim)
         const source = item.sources[proof.source]
         if (!claim || !source || !excerpt(source.text,proof.quote)) return incomplete
-        if (proof.relation==='cause' && source.kind!=='evidence') {
-          issues.push(`第 ${item.i+1} 段的“${[...claim].slice(0,75).join('')}”：请引用明确连起原因与结果的作品原文，或把有据推测和已证事实分开。`)
+        const groundedFact = source.kind==='assertion' && source.assertionType==='fact' &&
+          source.evidenceIds?.length && source.evidenceIds.every(id=>typeof id==='string' && id.trim())
+        if (proof.relation==='cause' && source.kind!=='evidence' && !groundedFact) {
+          issues.push(`第 ${item.i+1} 段的“${[...claim].slice(0,75).join('')}”：请引用明确连起原因与结果的作品原文或有原文依据的已审事实断言，或把有据推测和已证事实分开。`)
         }
       }
       continue
