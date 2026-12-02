@@ -104,6 +104,8 @@ export type EpisodeIllustration = {
   name: string; chapter: string; block: string; anchor: string; image: string
 }
 export type WorldOverview = {
+  // Editorially verified against this edition's narrative order.
+  opening_scene?: { slug: string; story_order: 1 }
   world_setting?: string
   completed_scope: {first: number; last: number; picks: EpisodeIllustration[]} | null
   reader_intro: { premise: string; setting: string } | null
