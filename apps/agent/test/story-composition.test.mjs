@@ -249,3 +249,15 @@ test('the critic cannot use an outcome or proposed meeting from a source the del
   }})
   assert.equal(verdict.status,'pass')
 })
+
+
+test('an interrupted transaction supplies an in-scope opening and the same passage outcome',async()=>{
+  const {sceneEntry}=await import('../src/story-composition.ts')
+  const selected=card('gate','药师准备卖出药瓶。价钱还没谈妥，守卫先赶到了。药师带着药瓶脱身了。')
+  const other=card('market','随后雨突然停了。')
+  const entry=sceneEntry({beats:[{source:0}]},[selected,other])
+  assert.equal(entry.interruption,'价钱还没谈妥，守卫先赶到了。')
+  assert.equal(entry.preceding,'药师准备卖出药瓶。')
+  assert.equal(entry.outcome,'药师带着药瓶脱身了。')
+  assert.equal(sceneEntry({beats:[{source:1}]},[selected,{...other,kind:'assertion'}]),undefined)
+})

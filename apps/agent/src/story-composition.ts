@@ -194,6 +194,21 @@ export async function planStoryComposition({question, language, context, cards, 
 }
 
 /** The writer gets an action outline. The reviewers retain the original prose. */
+// A local outline can have lost its preferred entry during identity repair.
+// Select a visible interruption within the retained sources so the writer can
+// open in the middle of a situation and supply its background afterwards.
+export function sceneEntry(plan: StoryCompositionPlan, cards: Assertion[]) {
+  const interrupted = /还没.{0,12}[，,].{0,12}(?:先|却|就)|正(?:要|准备).{0,24}(?:却|被|忽然)|遭(?:到|遇)|突(?:然|遭)|打断|阻拦|\b(?:interrupted|before .{1,45} could|blocked|cut short)\b/iu
+  for (const source of new Set(plan.beats.map(beat=>beat.source))) {
+    const card=cards[source]
+    if (card.kind !== 'evidence' || !isPlotSource(card)) continue
+    const passages=sourcePassages(card)
+    const passage=passages.findIndex(text=>interrupted.test(text))
+    if (passage>=0) return {source,passage,interruption:passages[passage],
+      ...(passage>0 && {preceding:passages[passage-1]}), outcome:passages.at(-1)}
+  }
+}
+
 export function compositionDraftPlan(plan: StoryCompositionPlan) {
   return {frame:plan.frame, beats:plan.beats.map(beat=>({source:beat.source,actor:beat.actor,action:beat.action,
     transition:beat.transition, ...(unboundPronoun.test(beat.actor) && {unresolvedActor:true}), ...(beat.identity && {identitySource:beat.identity.source})})),

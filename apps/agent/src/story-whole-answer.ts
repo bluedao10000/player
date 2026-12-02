@@ -1,6 +1,6 @@
 import { checkCausality } from './story-causality.ts'
 import { makeStoryContinuityPlan, checkStoryContinuity } from './story-continuity.ts'
-import { compositionDraftPlan, planStoryComposition, reviewStoryComposition, storyComposerInstructions, storyCompositionStyleEvidence, storyCompositionFeedback, type StoryCompositionIssue } from './story-composition.ts'
+import { compositionDraftPlan, sceneEntry, planStoryComposition, reviewStoryComposition, storyComposerInstructions, storyCompositionStyleEvidence, storyCompositionFeedback, type StoryCompositionIssue } from './story-composition.ts'
 import { checkClaimStrength } from './story-claim-strength.ts'
 import { reusesNarration } from './story-retelling.ts'
 import { jointOperationIssue } from './story-joint-operation.ts'
@@ -424,9 +424,9 @@ export async function wholeAnswer({question, language, context, cards, primaryId
     const writeFromPlan = tellsStory && storyPlan && (stage === 'compose' || stage === 'revise')
     const payload = writeFromPlan ? {
       question, language, context:location, allowedTypes, primarySources,
-      storyPlan:compositionDraftPlan(storyPlan), storyStyleEvidence:storyCompositionStyleEvidence(cards),
+      storyPlan:compositionDraftPlan(storyPlan), sceneEntry:sceneEntry(storyPlan,cards), storyStyleEvidence:storyCompositionStyleEvidence(cards),
       sources:sources.map(({index,kind,assertionType,title})=>({index,kind,assertionType,title})),
-      storyCritique, task:'从提纲里眼下最需要解决的事起笔，先让读者看见冲突，再交代谁卷入其中。按人物处境与动作另起自己的句子。只使用提纲有出处的事实，sources 绑定该动作的原索引。', ...extra,
+      storyCritique, task:'如果有 sceneEntry，用它在人物的打算受阻时开场，随后再交代行动者、物件及为何有这场追逐。它来自本回合的同一原段；用自己的话组织，不把两路人并成一方。把该段已发生的结果写清。没有 sceneEntry 时，从对立行动或人物手里的关键物件入手，再补必要背景。按人物处境与动作另起自己的句子。只使用提纲有出处的事实，sources 绑定该动作的原索引。', ...extra,
     } : {
       ...input, evidenceBrief:context.brief, ...(sequence && {orderGuide:sequence}),
       ...(compositionEnabled && !focused && {storyPlan,continuity,storyCritique}), task:composeTask, ...extra,
