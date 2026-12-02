@@ -162,3 +162,18 @@ test('indexed source sentences support independent coverage and preserve inferen
   const outside = report([approve(0,[{source:0,sentence:1}])],[{beatId:'q1:1',indexes:[0]}])
   assert.equal(checkNarrativeFidelity(outside,draft,byId([fact]),q,plan,analysis).kept.length,0)
 })
+
+test('a reviewer can remove an unused citation only after confirming the whole statement', () => {
+  const letter=card(1,'许摊开一封信，纸上没有落款。'), other=card(2,'门外停着一辆车。')
+  const draft=[{...segment(letter,'纸上没写寄信人的名字。'),cardIds:[letter.id,other.id]}]
+  const verify=flag=>checkNarrativeFidelity(report([{...approve(0,[source(letter,'没有落款')]),allClaimsSupported:flag}]),draft,byId([letter,other]),'有落款吗？',undefined,analysis)
+  assert.deepEqual(verify(false).kept,[])
+  assert.deepEqual(verify(true).kept[0].cardIds,[letter.id])
+})
+
+test('an overfull facet keeps independently verifiable beats within the limit', () => {
+  const c=card(1,'松果掉下来。')
+  const beats=Array.from({length:7},()=>({kind:'fact',sources:[source(c,'松果掉下来')]}))
+  const plan=parseNarrativePlan({facets:[{part:'发生了什么',beats:[{kind:'invalid'},...beats]}]},[c],'发生了什么？')
+  assert.ok(plan && plan.facets[0].beats.length>0 && plan.facets[0].beats.length<=4)
+})

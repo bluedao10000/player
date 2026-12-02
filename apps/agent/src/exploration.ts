@@ -23,6 +23,7 @@ import { int, obj, opt, str } from '@earendil-works/pi-schema'
 import type { ExplorationArtifact, ExplorationCard } from '@anime/shared/exploration'
 import { allowsPublicResearch, checkedStoryParts, copiesSourcePassage, domainTools, isAssertion, rendererInput, rendererInstructions, renderSegments, reviewedChapterExcerpt, reviewedStoryFacets, sourcePassages,
   storyCriticInstructions, storyGap, storyIntent, storySegments, storySourceInstructions, type Assertion, type DomainTool, type StoryIntent } from './story-intelligence.ts'
+import { selectStoryEvidence, boundStorySegments } from './story-evidence.ts'
 import { collectionTools, publishedPassage, storyQuestions } from './story-reasoning.ts'
 import { auditSources, checkNarrativeFidelity, narrativeAuditInstructions, narrativePlanInput, narrativePlanInstructions, parseNarrativePlan, repairNarrativePlan } from './story-fidelity.ts'
 import { PinnedModelUnavailable, submitContentStep } from './durable-content.ts'
@@ -657,7 +658,14 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
       if (!primary.length) primary = [first]
     }
   }
-  const cards = [...assertions.values()]
+  if (v21 && object(collect.parsed) && Array.isArray(collect.parsed.facets))
+    facets = storyQuestions(input.question,intent,collect.parsed.facets)
+  const cards = v21 ? selectStoryEvidence([...assertions.values()],primary.map(c=>c.id),
+    facets.map(facet=>(collect.receipts.get(facet.tool) ?? []).map(c=>c.id))) : [...assertions.values()]
+  const offered = new Set(cards.map(card=>card.id))
+  assertions.clear()
+  for (const card of cards) assertions.set(card.id,card)
+  primary = primary.filter(card=>offered.has(card.id))
   const primaryCardIds = [...new Set(primary.flatMap(card => [card.id, ...card.evidenceIds.filter(id=>assertions.has(id))]))]
   const scope = {primaryCardIds, chapter: input.chapter, scene: input.scene}
   async function reviewer(field: 'localAudit' | 'sourceReview' | 'storyPlanner') {
@@ -677,8 +685,6 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
     if (!conversation) throw Error('叙事核验回合不存在')
     return conversation
   }
-  if (v21 && object(collect.parsed) && Array.isArray(collect.parsed.facets))
-    facets = storyQuestions(input.question,intent,collect.parsed.facets)
   const parts = facets.map(facet => facet.part)
   let plan = v21 ? parseNarrativePlan((await submitPhase(harness, await reviewer('storyPlanner'), input, input.turnId + '/story/plan',
     JSON.stringify({...narrativePlanInput(input.question,intent,cards,parts), ...scope, reasoning:facets}),signal,'review')).parsed,
@@ -727,6 +733,7 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
     return cited.some(id => primaryCardIds.includes(id)) && (intent.mode !== 'storytelling' ||
       !copiesSourcePassage(renderSegments(parts,english), [...new Set(cited)].map(id => assertions.get(id)!)))
   }
+  let partialParts: string[] = []
   if (!usable(checked.kept)) {
     // The model can approve a paraphrased proof that fails the local exact check.
     // Recover once from the same scoped cards, including when the draft was empty.
@@ -743,32 +750,41 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
         {...facet,part:parts[facet.part]} : facet)} : recovery
     checked = reviewedStoryFacets(selected, assertions, passages, input.question)
     const gaps = audited?.omitted ?? []
-    // The independent selector returns exact source sentences. Keep an already
-    // approved paraphrase only when the selector restores every missing beat.
-    if (v21 && gaps.length && usable(checked.kept)) {
+    if (v21 && gaps.length) {
       const recovered = checked.kept
-      if (gaps.every(beat => beat.sources.every(source =>
-        recovered.some(part => part.cardIds.includes(source.cardId) && part.text.includes(source.quote))))) {
-        if (audited?.valid) checked.kept = [...audited.kept, ...recovered.filter(part => !audited.kept.some(kept => kept.text === part.text))]
-      } else return gap
+      const verified = audited?.valid ? audited.kept : []
+      const remaining = gaps.filter(beat=>!beat.sources.every(source=>recovered.some(part=>
+        part.cardIds.includes(source.cardId) && part.text.includes(source.quote))))
+      // Keep the independently checked answer as a partial when we still have
+      // source-backed information. Unverified coverage alone never validates a draft.
+      const additions = recovered.filter(part=>!verified.some(earlier=>earlier.text===part.text ||
+        earlier.cardIds.some(id=>part.cardIds.includes(id)) && !gaps.some(beat=>beat.sources.some(source=>
+          part.cardIds.includes(source.cardId) && part.text.includes(source.quote)))))
+      const together = [...verified,...additions]
+      if (usable(together)) checked.kept = together
+      else if (usable(verified)) checked.kept = verified
+      if (remaining.length) partialParts = [...new Set(remaining.map(beat=>beat.part))].slice(0,3)
     }
     if (!usable(checked.kept)) {
-      if (v21 && gaps.length) return gap
       const queries = [...collect.queries.get(intent.primary) ?? []]
       if (object(collect.parsed) && typeof collect.parsed.query === 'string') queries.push(collect.parsed.query)
       const excerpt = reviewedChapterExcerpt(intent,input.question,input.work,input.chapter,primary,queries,english)
       return excerpt ? {...excerpt, events} : gap
     }
   }
-  const {kept,missing} = checked
+  const missing = checked.missing.filter(part=>!partialParts.includes(part))
+  let note = !missing.length ? '' : english ? '\n\nThe available sources do not establish “' + missing.join('”, “') + '”.' :
+    '\n\n至于「' + missing.join('」「') + '」，读到这里还不能确定。'
+  if (partialParts.length) note += english ? '\n\nThis covers only part of “' + partialParts.join('”, “') + '”.' :
+    '\n\n关于「' + partialParts.join('」「') + '」，以上仅能回答其中一部分。'
+  const kept = boundStorySegments(checked.kept,primaryCardIds,english,note)
+  if (!kept.length) return gap
   const ids = [...new Set(kept.flatMap(part => part.cardIds))]
   const labels = english ? { fact: 'Story detail', interpretation: 'Interpretation', hypothesis: 'Hypothesis', hook:'Open question' } :
     { fact: '作品事实', interpretation: '有据解读', hypothesis: '假设推演', hook:'留下的问题' }
   const artifact: ExplorationArtifact = { kind: requestedKind(input) ?? 'answer', title: [...input.question].slice(0,160).join(''),
     items: kept.map(p => ({label:labels[p.type],text:p.text,cardIds:p.cardIds})) }
   const narrative = renderSegments(kept,english)
-  const note = !missing.length ? '' : english ? '\n\nThe available sources do not establish “' + missing.join('”, “') + '”.' :
-    '\n\n至于「' + missing.join('」「') + '」，读到这里还不能确定。'
   return {answer:narrative+note,cardIds:ids,events,artifact}
 }
 
