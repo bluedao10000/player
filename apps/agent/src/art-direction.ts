@@ -32,24 +32,29 @@ export function anchorInstructions(anchor: ArtAnchor) {
   ].filter(Boolean).join('\n')
 }
 
-export async function layoutPreview(input: string | Buffer, use: ArtPlacement, focus: number, title: string) {
+export async function layoutArtifacts(input: string | Buffer, use: ArtPlacement, focus: number, title: string) {
   const { desktop, phone } = artPlacements[use]
   const layouts = [desktop, phone]
   const subject = title.replace(/[<>&]/g, '')
+  const image = sharp(input)
+  const { width, height } = await image.metadata()
   const panels = await Promise.all(layouts.map(async ([w, h]) => {
-    const image = sharp(input)
-    const { width, height } = await image.metadata()
     const scale = Math.max(w / width!, h / height!)
     const resizedW = Math.max(w, Math.ceil(width! * scale)), resizedH = Math.max(h, Math.ceil(height! * scale))
-    const cut = image.resize(resizedW, resizedH, { fit: 'fill' }).extract({
+    const cut = image.clone().resize(resizedW, resizedH, { fit: 'fill' }).extract({
       left: Math.round((resizedW - w) / 2), top: Math.round((resizedH - h) * focus / 100), width: w, height: h,
     })
+    return cut.jpeg({ quality: 90 }).toBuffer()
+  }))
+  const examples = await Promise.all(panels.map(async (panel, i) => {
+    const [w, h] = layouts[i]
     if (use === 'hero' || use === 'chapter' || use === 'scene') {
       const title = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="shade"><stop stop-color="#111" stop-opacity=".64"/><stop offset=".78" stop-color="#111" stop-opacity="0"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#shade)"/><text x="16" y="${h - 22}" fill="white" font-family="sans-serif" font-weight="bold" font-size="${w > 400 ? 29 : 22}">${subject}</text></svg>`)
-      cut.composite([{ input: title }])
+      return sharp(panel).composite([{ input: title }]).png().toBuffer()
     }
-    return cut.png().toBuffer()
+    return panel
   }))
-  return sharp({ create: { width: desktop[0], height: desktop[1] + 12 + phone[1], channels: 3, background: '#17181f' } })
-    .composite([{ input: panels[0], left: 0, top: 0 }, { input: panels[1], left: 0, top: desktop[1] + 12 }]).jpeg({ quality: 90 }).toBuffer()
+  const preview = await sharp({ create: { width: desktop[0], height: desktop[1] + 12 + phone[1], channels: 3, background: '#17181f' } })
+    .composite([{ input: examples[0], left: 0, top: 0 }, { input: examples[1], left: 0, top: desktop[1] + 12 }]).jpeg({ quality: 90 }).toBuffer()
+  return { desktop: panels[0], phone: panels[1], reviewPreview: preview }
 }

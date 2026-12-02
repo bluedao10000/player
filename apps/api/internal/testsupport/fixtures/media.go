@@ -23,3 +23,11 @@ var (
 	CountJetPortraits       = mediaSourceQueries["CountJetPortraits"]
 	PublishedPortrait       = mediaSourceQueries["PublishedPortrait"]
 )
+
+var (
+	PauseBuiltinMedia       = mediaSourceQueries["PauseBuiltinMedia"]
+	FinishedConfiguredMedia = mediaSourceQueries["FinishedConfiguredMedia"]
+	ConfiguredMediaStates   = mediaSourceQueries["ConfiguredMediaStates"]
+	SceneFixtureAcceptance  = mediaSourceQueries["SceneFixtureAcceptance"]
+	SceneFixtureGaps        = mediaSourceQueries["SceneFixtureGaps"]
+)
