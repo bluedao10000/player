@@ -51,4 +51,4 @@ python3 -B evals/story-v2/benchmark.py replay --receipts /tmp/story-run
 
 `--cases` 可选择若干题。每题生成全新的业务与执行 ID。网络中断后可在同一版本、数据和模型配置下使用 `--skip-existing` 继续未记录的题。新版本或新模型使用独立目录。已有归档可以离线复核，每次实际模型生成的文字可能不同。
 
-私有记忆的补充验证使用同一读者、两次独立建会话和三个真实回合。先在第一个会话提出寄信人猜测，再分别向两个会话提交相同的原文问题。最后重新读取每个会话，检查问题 ID 的集合。沿用上述读者环境与独立测试库执行 `python3 -B evals/story-v2/private_memory.py --api http://127.0.0.1:55481 --pi-state /path/to/exploration.sqlite --output /tmp/private-memory.json`。逐项核对回复中的寄信人、原文细节与引用；这三个回合单独记录。[实际回执](../../evals/story-v2/private-memory-receipts.json)
+私有记忆的补充验证使用同一读者、两次独立建会话和三个真实回合。先在第一个会话提出寄信人猜测，再分别向两个会话提交相同的原文问题。最后重新读取每个会话，检查问题 ID 的集合。沿用上述读者环境与独立测试库执行 `python3 -B evals/story-v2/private_memory.py --api http://127.0.0.1:55481 --pi-state /path/to/exploration.sqlite --output /tmp/private-memory.json`。逐项核对回复中的寄信人、原文细节与引用；这三个回合单独记录。[实际回执](https://github.com/bluedao10000/player/blob/4fd19e1a25269b27d1f08a36728bbdc8812d4848/evals/story-v2/private-memory-receipts.json)

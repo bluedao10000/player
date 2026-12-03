@@ -1,3 +1,4 @@
+import { isRecord } from './record.ts'
 import type { Assertion, Segment, StoryIntent } from './story-intelligence.ts'
 import { sceneEntry as compositionSceneEntry } from './story-composition.ts'
 import type { ReviewIssue, RuntimePhase } from './story-runtime-review.ts'
@@ -113,10 +114,6 @@ export function validTimeline(beats: readonly Beat[], state: StoryUnderstandingS
   return true
 }
 
-function record(value: unknown): value is Record<string, unknown> {
-  return !!value && typeof value === 'object' && !Array.isArray(value)
-}
-
 function runtimeSceneEntry(state: StoryUnderstandingState, beats: readonly Beat[], cards: readonly Assertion[]): SceneEntry | undefined {
   const indices = new Map(cards.map((card, index) => [card.id, index]))
   const eventById = new Map(state.events.map(event => [event.event_id, event]))
@@ -152,10 +149,10 @@ export async function planRuntimeStory(state: StoryUnderstandingState, reasoning
     + '讲述时可用 0 至 4 描述各段在已知行动、障碍和转折中的情绪张力。风格与说明类回答无需安排高潮。无相关事件可用空数组。'
   for (const stage of ['runtime-plan', 'runtime-plan-correct']) {
     const raw = await phase(stage, instructions, 'renderer', payload)
-    if (!record(raw) || !Array.isArray(raw.beats) || raw.beats.length > 12) continue
+    if (!isRecord(raw) || !Array.isArray(raw.beats) || raw.beats.length > 12) continue
     const beats: Beat[] = []
     for (const beat of raw.beats) {
-      if (!record(beat) || !roles.some(role => role === beat.role) || typeof beat.completed !== 'boolean'
+      if (!isRecord(beat) || !roles.some(role => role === beat.role) || typeof beat.completed !== 'boolean'
         || typeof beat.event_id !== 'string' || !relations.some(relation => relation === beat.relation)
         || (beat.arousal !== undefined && ![0, 1, 2, 3, 4].some(level => level === beat.arousal))) break
       beats.push({ role: beat.role, event_id: beat.event_id, relation: beat.relation, completed: beat.completed,
@@ -189,12 +186,12 @@ export function runtimeAnswerFits(parts: readonly Segment[]) {
 }
 
 export function parseRuntimeSegments(raw: unknown, state: StoryUnderstandingState, intent: StoryIntent): Segment[] {
-  if (!record(raw) || !Array.isArray(raw.segments) || !raw.segments.length || raw.segments.length > 12) return []
+  if (!isRecord(raw) || !Array.isArray(raw.segments) || !raw.segments.length || raw.segments.length > 12) return []
   const visible = new Map(state.evidence.filter(row => row.reader_visibility === 'visible'
     && (row.evidence_type === 'grounded' || row.evidence_type === 'complementary')).map(row => [row.evidence_id, row]))
   const items: Segment[] = []
   for (const item of raw.segments) {
-    if (!record(item) || typeof item.text !== 'string' || !item.text.trim() || [...item.text].length > 1200
+    if (!isRecord(item) || typeof item.text !== 'string' || !item.text.trim() || [...item.text].length > 1200
       || !Array.isArray(item.cardIds) || !item.cardIds.length || item.cardIds.length > 8
       || !item.cardIds.every(id => typeof id === 'string' && visible.has(id))) return []
     if (item.type !== 'fact' && item.type !== 'interpretation' && !(item.type === 'hypothesis' && intent.counterfactual)

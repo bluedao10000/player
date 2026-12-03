@@ -1,3 +1,4 @@
+import { isRecord } from './record.ts'
 import { copiesSourcePassage, storySegments, type Assertion, type Segment, type StoryIntent } from './story-intelligence.ts'
 
 export const finalEditorInstructions = [
@@ -30,10 +31,6 @@ export function finalSources(cards: Assertion[]) {
   }))
 }
 
-function record(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
 function sourceIds(value: unknown, cards: Assertion[]): string[] | undefined {
   if (!Array.isArray(value) || !value.length || value.length > 6) return
   const ids: string[] = []
@@ -45,10 +42,10 @@ function sourceIds(value: unknown, cards: Assertion[]): string[] | undefined {
 }
 
 export function parseFinalDraft(value: unknown, cards: Assertion[], intent: StoryIntent): Segment[] | undefined {
-  if (!record(value) || !Array.isArray(value.segments) || !value.segments.length || value.segments.length > 6) return
+  if (!isRecord(value) || !Array.isArray(value.segments) || !value.segments.length || value.segments.length > 6) return
   const rows = []
   for (const part of value.segments) {
-    if (!record(part)) return
+    if (!isRecord(part)) return
     const cardIds = sourceIds(part.sources, cards)
     if (!cardIds) return
     rows.push({type:part.type, text:part.text, cardIds})
@@ -72,14 +69,14 @@ const criteria = {
 
 export function finalVerdict(value: unknown, segments: Segment[], cards: Assertion[]): {accepted: boolean; issues: string[]} {
   const issues: string[] = []
-  if (!record(value) || !record(value.checks) || !Array.isArray(value.issues)) {
+  if (!isRecord(value) || !isRecord(value.checks) || !Array.isArray(value.issues)) {
     return {accepted:false, issues:['终审回执缺少完整检查结果。']}
   }
   for (const issue of value.issues.slice(0,8)) {
     // Nonempty feedback always rejects the answer. Some models return a
     // paragraph number, problem and proposed correction in place of a string.
     let feedback = typeof issue === 'string' ? issue.trim() : ''
-    if (record(issue)) {
+    if (isRecord(issue)) {
       const problem = typeof issue.problem === 'string' ? issue.problem : issue.issue
       if (typeof problem !== 'string' || !problem.trim()) { issues.push('终审意见格式无效。'); continue }
       const paragraph = typeof issue.segment === 'number' && Number.isInteger(issue.segment) && segments[issue.segment]
@@ -98,7 +95,7 @@ export function finalVerdict(value: unknown, segments: Segment[], cards: Asserti
   }
   const seen = new Set<number>()
   for (const proof of value.proofs) {
-    if (!record(proof) || typeof proof.index !== 'number' || !Number.isInteger(proof.index) || !segments[proof.index] || seen.has(proof.index)) {
+    if (!isRecord(proof) || typeof proof.index !== 'number' || !Number.isInteger(proof.index) || !segments[proof.index] || seen.has(proof.index)) {
       return {accepted:false,issues:['终审段落编号无效或重复。']}
     }
     seen.add(proof.index)

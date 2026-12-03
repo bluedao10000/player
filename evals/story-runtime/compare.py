@@ -1,6 +1,9 @@
 """Compare immutable A–F receipts with answer-bound, independently collected reviews."""
 
 import argparse
+import gzip
+import json
+from functools import lru_cache
 from collections import Counter
 from pathlib import Path
 import statistics
@@ -19,6 +22,20 @@ COMPARISONS = {
 REQUIRED = ["acceptance-1-character", "acceptance-2-partners", "acceptance-3-choice",
             "acceptance-6-style", "acceptance-7-tell", "R01", "R02", "R04", "R05", "R07", "R10"]
 PRIORITY = ["R03", "R06", "R08", "R09"]
+
+
+@lru_cache(maxsize=1)
+def historical_grades():
+    with gzip.open(HERE / "historical-grades.json.gz", "rt", encoding="utf-8") as archive:
+        return json.load(archive)
+
+
+def saved_grade(root, path):
+    if path.is_file():
+        return read(path)
+    if root.resolve() == (HERE / "grades").resolve():
+        return historical_grades().get(path.relative_to(root).as_posix())
+    return None
 
 
 def complete(row):
@@ -277,16 +294,16 @@ def main():
         elif args.recovery and variant == "D":
             directory = directory / "recovery"
         path = directory / (variant + ".json")
-        if path.is_file():
-            dataset[variant] = read(path)
+        if (rows := saved_grade(args.grades, path)) is not None:
+            dataset[variant] = rows
         path = directory / "provider" / (variant + ".json")
-        if path.is_file():
-            providers[variant] = read(path)
+        if (rows := saved_grade(args.grades, path)) is not None:
+            providers[variant] = rows
     path = args.grades / "calibration.json"
     suffix = "-magpie" if args.magpie else "-trial" if args.trial else "-recovery" if args.recovery else ""
     output = args.output or HERE / ("comparison" + suffix + ".md")
     iteration = "Magpie" if args.magpie else "试跑" if args.trial else "修复轮" if args.recovery else "确认"
-    output.write_text(report(dataset, read(path) if path.is_file() else None, providers, iteration).rstrip() + "\n")
+    output.write_text(report(dataset, saved_grade(args.grades, path), providers, iteration).rstrip() + "\n")
 
 
 if __name__ == "__main__":

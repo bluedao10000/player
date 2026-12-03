@@ -1,3 +1,4 @@
+import { isRecord } from './record.ts'
 import { createHash, timingSafeEqual } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { BACKGROUND_CONTEXT, withAbortSignal } from '@earendil-works/chord/context'
@@ -119,10 +120,6 @@ function readerText(value: unknown, max: number, allowEmpty = false): value is s
   return typeof value === 'string' && (allowEmpty || value.trim().length > 0) && [...value].length <= max
 }
 
-function object(value: unknown): value is Record<string, unknown> {
-  return !!value && typeof value === 'object' && !Array.isArray(value)
-}
-
 class InputError extends Error {}
 class CancelledTurn extends Error {}
 
@@ -132,7 +129,7 @@ function readInput(data: Record<string, unknown>, turnId: string): Exploration {
       !text(scene, 200, true) || !text(toolToken, 8192) ||
       !Array.isArray(history) || history.length > 20) throw new InputError()
   const prior = history.map((item: unknown) => {
-    if (!object(item) || !readerText(item.question, 1500) || !readerText(item.answer, 6000)) throw new InputError()
+    if (!isRecord(item) || !readerText(item.question, 1500) || !readerText(item.answer, 6000)) throw new InputError()
     const artifact = item.artifact === undefined ? undefined : parseArtifact(item.artifact)
     if (item.artifact !== undefined && !artifact) throw new InputError()
     return { question: item.question, answer: item.answer, ...(artifact && { artifact }) }
@@ -149,17 +146,17 @@ function readInput(data: Record<string, unknown>, turnId: string): Exploration {
 }
 
 function validCard(value: unknown): value is Card {
-  return object(value) && text(value.id, 256) && text(value.kind, 80) &&
+  return isRecord(value) && text(value.id, 256) && text(value.kind, 80) &&
     text(value.title, 500) && text(value.text, 12000) && text(value.href, 2000, true) &&
     text(value.source, 2000, true)
 }
 
 function parseArtifact(value: unknown, allowed?: Set<string>): ExplorationArtifact | undefined {
-  if (!object(value) || typeof value.kind !== 'string' || !artifactKinds.includes(value.kind) ||
+  if (!isRecord(value) || typeof value.kind !== 'string' || !artifactKinds.includes(value.kind) ||
       !readerText(value.title, 160) || !Array.isArray(value.items) || !value.items.length || value.items.length > 12) return
   const items: ExplorationArtifact['items'] = []
   for (const item of value.items) {
-    if (!object(item) || !readerText(item.label, 160) || !readerText(item.text, 1200) ||
+    if (!isRecord(item) || !readerText(item.label, 160) || !readerText(item.text, 1200) ||
         !Array.isArray(item.cardIds) || !item.cardIds.length || item.cardIds.length > 16 ||
         !item.cardIds.every((id): id is string => text(id, 256) && (!allowed || allowed.has(id)))) return
     items.push({ label: item.label.trim(), text: item.text.trim(), cardIds: [...new Set(item.cardIds)] })
@@ -185,7 +182,7 @@ async function queryTool(endpoint: URL, authorization: { turnId: string; token: 
   if ([502, 503, 504].includes(response.status)) throw new TemporaryLookupFailure('资料服务暂时不可用')
   if (!response.ok) throw Error('查阅资料失败')
   const data: unknown = await response.json()
-  if (!object(data) || !Array.isArray(data.cards)) throw Error('资料响应无效')
+  if (!isRecord(data) || !Array.isArray(data.cards)) throw Error('资料响应无效')
   const cards = data.cards.filter(validCard).slice(0, 12).map(c => ({
     id: c.id, kind: c.kind, title: c.title, text: c.text.slice(0, 2000), href: c.href,
     source: c.source.slice(0, 500),
@@ -315,7 +312,7 @@ async function interrupt(harness: Harness, turnId: string) {
 
 type Assessment = { needsWeb: boolean; answer: string; ids: string[]; artifact?: ExplorationArtifact }
 function parseAssessment(value: unknown, cards: Map<string, Card>): Assessment | undefined {
-  if (!object(value) || value.supported !== true || !readerText(value.answer, 6000) ||
+  if (!isRecord(value) || value.supported !== true || !readerText(value.answer, 6000) ||
       !Array.isArray(value.cardIds) || !value.cardIds.length || value.cardIds.length > 16 ||
       !value.cardIds.every((id): id is string => typeof id === 'string' && cards.has(id))) return
   const ids = [...new Set(value.cardIds)]
@@ -350,7 +347,7 @@ async function submitPhase(harness: Harness, conversation: Conversation, input: 
       if (part.type !== 'text') continue
       try {
         const receipt: unknown = JSON.parse(part.text)
-        if (object(receipt) && typeof receipt.query === 'string') {
+        if (isRecord(receipt) && typeof receipt.query === 'string') {
           const terms = queries.get(name) ?? []
           terms.push(receipt.query)
           queries.set(name,terms)
@@ -359,7 +356,7 @@ async function submitPhase(harness: Harness, conversation: Conversation, input: 
           fetched.push({query:receipt.query, cards:Array.isArray(receipt.cards) ? receipt.cards.filter(validCard) : []})
           queriedReceipts.set(name,fetched)
         }
-        if (object(receipt) && Array.isArray(receipt.cards))
+        if (isRecord(receipt) && Array.isArray(receipt.cards))
           for (const c of receipt.cards.filter(validCard)) {
             cards.set(c.id, c)
             const group = receipts.get(name) ?? []
@@ -431,7 +428,7 @@ function publicSearchQuery(input: Exploration, cards: Map<string, Card>, timely:
   for (const card of cards.values()) {
     if (['character','scene'].includes(card.kind) && card.title.length <= 48 && question.includes(card.title)) words.unshift(card.title)
   }
-  if (object(assessment) && Array.isArray(assessment.searchTerms)) {
+  if (isRecord(assessment) && Array.isArray(assessment.searchTerms)) {
     words.unshift(...assessment.searchTerms.filter(t => safeTerm(t, question)).slice(0, 4))
   }
   if (timely) {
@@ -473,12 +470,12 @@ const auditInstructions = [
 
 type Statement = { text: string; cardIds: string[] }
 function verifiesClaims(parsed: unknown, statements: Statement[], cited: Card[]) {
-  if (!object(parsed) || parsed.complete !== true || !Array.isArray(parsed.proofs) ||
+  if (!isRecord(parsed) || parsed.complete !== true || !Array.isArray(parsed.proofs) ||
       !parsed.proofs.length || parsed.proofs.length > 96) return false
   const covered = new Set<number>()
   const ids = new Set<string>()
   for (const proof of parsed.proofs) {
-    if (!object(proof) || typeof proof.index !== 'number' || !Number.isInteger(proof.index) || typeof proof.cardId !== 'string' ||
+    if (!isRecord(proof) || typeof proof.index !== 'number' || !Number.isInteger(proof.index) || typeof proof.cardId !== 'string' ||
         !readerText(proof.quote, 1500) || !readerText(proof.value, 160)) return false
     const statement = statements[proof.index], card = cited.find(c => c.id === proof.cardId)
     if (!statement?.cardIds.includes(proof.cardId) || !card) return false
@@ -493,12 +490,12 @@ function verifiesClaims(parsed: unknown, statements: Statement[], cited: Card[])
 
 function fromExtracts(parsed: unknown, cited: Card[], input: Exploration, kind: ExplorationArtifact['kind'] | undefined,
   stage: 'localAudit' | 'webAudit'): Assessment | undefined {
-  if (!object(parsed) || parsed.sufficient !== true || !Array.isArray(parsed.extracts) ||
+  if (!isRecord(parsed) || parsed.sufficient !== true || !Array.isArray(parsed.extracts) ||
       !parsed.extracts.length || parsed.extracts.length > 12) return
   const timely = needsCurrentSources(input.question)
   const selected: { card: Card; quote: string }[] = []
   for (const e of parsed.extracts) {
-    if (!object(e) || !readerText(e.quote, 200)) return
+    if (!isRecord(e) || !readerText(e.quote, 200)) return
     const card = cited.find(c => c.id === e.cardId), quote = e.quote.trim()
     if (!card || !(card.text.includes(quote) || (card.publishedAt && card.title === quote))) return
     if (timely && (card.kind !== 'web' || !card.publishedAt || !Number.isFinite(Date.parse(card.publishedAt)))) return
@@ -531,10 +528,10 @@ function fromExtracts(parsed: unknown, cited: Card[], input: Exploration, kind: 
 }
 
 function coversEachRequest(parsed: unknown, question: string, cited: Card[]) {
-  if (!object(parsed) || !Array.isArray(parsed.coverage) || parsed.coverage.length < 2 || parsed.coverage.length > 12) return false
+  if (!isRecord(parsed) || !Array.isArray(parsed.coverage) || parsed.coverage.length < 2 || parsed.coverage.length > 12) return false
   const parts = new Set<string>(), evidence = new Set<string>()
   for (const c of parsed.coverage) {
-    if (!object(c) || !readerText(c.part, 100) || !question.includes(c.part) || !readerText(c.quote, 500)) return false
+    if (!isRecord(c) || !readerText(c.part, 100) || !question.includes(c.part) || !readerText(c.quote, 500)) return false
     if (!cited.some(card => card.id === c.cardId && [card.text,card.title,card.publishedAt].some(v => v?.includes(c.quote as string)))) return false
     parts.add(c.part)
     evidence.add(c.quote)
@@ -578,7 +575,7 @@ async function auditAnswer(harness: Harness, input: Exploration, stage: 'localAu
     parsed = (await submitPhase(harness, reviewer, input, input.turnId + '/' + stage,
       JSON.stringify({ task: 'verify', ...evidence, statements }), signal, 'review')).parsed
     if (covered(parsed) && verifiesClaims(parsed, statements, cited)) return { verified: true }
-    correction = object(parsed) && (parsed.sufficient === false || parsed.sufficient === true && covered(parsed)) ? parsed :
+    correction = isRecord(parsed) && (parsed.sufficient === false || parsed.sufficient === true && covered(parsed)) ? parsed :
       (await submitPhase(harness, reviewer, input, input.turnId + '/' + stage + '/extract',
         JSON.stringify({ task: 'extract', ...evidence }), signal, 'review')).parsed
   } else {
@@ -591,11 +588,11 @@ async function auditAnswer(harness: Harness, input: Exploration, stage: 'localAu
         direction: '从这些已核对的段落句子中，只选择能直接回答原问或直接纠正前提的句子。不得用相邻事件推测关系、动机或额外制度。无直接依据则 selected 留空。有部分依据时标 sufficient:false，并在 missing 中列出没有证据的原问短语。选择最多六句。每项 part 用被该句回答的原问连续短语。仅输出 {"sufficient":true或false,"selected":[{"index":0,"part":"…"}],"missing":[]}。',
         options: options.map((option,index) => ({ index, title: cards.get(option.cardId)!.title, text: option.quote })),
       }), signal, 'review')).parsed
-    if (!object(selection) || !Array.isArray(selection.selected) || !selection.selected.length || selection.selected.length > 6)
+    if (!isRecord(selection) || !Array.isArray(selection.selected) || !selection.selected.length || selection.selected.length > 6)
       return { verified: false }
     const coverage = []
     for (const item of selection.selected) {
-      if (!object(item) || typeof item.index !== 'number' || !Number.isInteger(item.index) || !options[item.index] ||
+      if (!isRecord(item) || typeof item.index !== 'number' || !Number.isInteger(item.index) || !options[item.index] ||
         !readerText(item.part,100) || !input.question.includes(item.part)) return { verified: false }
       coverage.push({ ...options[item.index], part: item.part })
     }
@@ -607,7 +604,7 @@ async function auditAnswer(harness: Harness, input: Exploration, stage: 'localAu
     return { verified: true, replacement: result }
   }
 
-  if (object(correction) && correction.sufficient === false && Array.isArray(correction.missing)) {
+  if (isRecord(correction) && correction.sufficient === false && Array.isArray(correction.missing)) {
     const missing = correction.missing.filter((v): v is string => readerText(v,100) && input.question.includes(v)).slice(0,6)
     const partial = fromExtracts({sufficient:true,extracts:correction.extracts}, cited, input, kind, stage)
     if (missing.length && partial) {
@@ -615,8 +612,8 @@ async function auditAnswer(harness: Harness, input: Exploration, stage: 'localAu
       return { verified:false, partial, searchTerms:correction.searchTerms ?? missing }
     }
   }
-  const rejected = object(correction) && Array.isArray(correction.searchTerms) ? correction : parsed
-  return { verified: false, searchTerms: object(rejected) ? rejected.searchTerms : undefined }
+  const rejected = isRecord(correction) && Array.isArray(correction.searchTerms) ? correction : parsed
+  return { verified: false, searchTerms: isRecord(rejected) ? rejected.searchTerms : undefined }
 }
 
 function openingOnly(question: string, intent: StoryIntent) {
@@ -655,7 +652,7 @@ async function collectStory(harness: Harness, conversation: Conversation, input:
   const canScanDomain = ['get_work_profile','get_world_knowledge','get_style_profile','get_story_timeline'].includes(intent.primary) ||
     intent.mode === 'storytelling' || v21 && !intent.readerTheory && intent.primary !== 'get_character_state'
   if (!collect.counts.has(intent.primary) || !primary.length && canScanDomain && !collect.unfiltered.has(intent.primary)) {
-    const query = object(collect.parsed) && readerText(collect.parsed.query, 100, true) ? collect.parsed.query.trim() : input.question
+    const query = isRecord(collect.parsed) && readerText(collect.parsed.query, 100, true) ? collect.parsed.query.trim() : input.question
     // A single bounded domain scan can recover facts phrased differently from the query.
     // With no explicit slug the server resolves the perspective from the original
     // reader question, or returns no cards. No ordinary passage lookup can fill this gap.
@@ -672,8 +669,8 @@ async function collectStory(harness: Harness, conversation: Conversation, input:
   let related: Assertion[] = []
   if (v21 && intent.primary !== 'get_character_state' && !intent.readerTheory && input.chapter &&
       (whole && (variant !== 'D' || intent.mode === 'storytelling' || intent.primary === 'get_work_profile') ||
-        !object(collect.parsed) || collect.parsed.needsPassages === true || !primary.length && Array.isArray(collect.parsed.facets))) {
-    const keyword = object(collect.parsed) && readerText(collect.parsed.query,100,true) ? collect.parsed.query.trim() : ''
+        !isRecord(collect.parsed) || collect.parsed.needsPassages === true || !primary.length && Array.isArray(collect.parsed.facets))) {
+    const keyword = isRecord(collect.parsed) && readerText(collect.parsed.query,100,true) ? collect.parsed.query.trim() : ''
     const query = whole && intent.primary === 'get_work_profile' ? '版本' : keyword || input.question
     const scoped = await requiredLookup(harness, conversation, input.turnId, {tool:'get_context', query}, signal, true)
     if (scoped.failed) throw Error('章节资料暂时无法读取')
@@ -721,7 +718,7 @@ async function collectStory(harness: Harness, conversation: Conversation, input:
       if (!primary.length) primary = [first]
     }
   }
-  if (v21 && object(collect.parsed) && Array.isArray(collect.parsed.facets))
+  if (v21 && isRecord(collect.parsed) && Array.isArray(collect.parsed.facets))
     facets = storyQuestions(input.question,intent,collect.parsed.facets)
   if (v21 && intent.primary === 'get_character_decision') {
     for (const card of assertions.values()) if (!appliesToDecision(card,input.chapter,input.question)) assertions.delete(card.id)
@@ -847,7 +844,7 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
     ) : undefined
     const reasoning = variant === 'C' && understanding ? reasonStoryUnderstanding(understanding,reasoningForTool(intent.primary)) : undefined
     const legacyPhase: typeof phase = understanding ? (stage,instructions,role,payload) => phase(stage,instructions,role,
-      object(payload) ? {...payload, storyUnderstanding:understanding, ...(reasoning && {storyInterpretation:reasoning})} : payload) : phase
+      isRecord(payload) ? {...payload, storyUnderstanding:understanding, ...(reasoning && {storyInterpretation:reasoning})} : payload) : phase
     const reviewFinal: Parameters<typeof wholeAnswer>[0]['reviewFinal'] = variant === 'F' ? async (stage,items) => {
       const {pass,fact,story} = await reviewStoryTracks(stage,input.question,intent.mode,undefined,cards,items,runtimePhase)
       return {accepted:pass,issues:[...fact.issues,...story.issues].map(issue => `第 ${issue.paragraph + 1} 段：${issue.reason}`)}
@@ -909,7 +906,7 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
       links:links?.map(link=>link.kind),
     })), segments: segments.map((segment, index) => ({...segment, index})),
     ...(v21 && {narrativePlan:plan ?? null, sources:auditSources(cards), reasoning:facets, styleProfile:draftInput.styleProfile}),
-    missing: object(parsed) && Array.isArray(parsed.missing) ? parsed.missing.slice(0,3) : [],
+    missing: isRecord(parsed) && Array.isArray(parsed.missing) ? parsed.missing.slice(0,3) : [],
   }
   const report = segments.length ? (await submitPhase(harness, await reviewer('localAudit'), input, input.turnId + '/story/check',
     JSON.stringify({...reviewInput, task: 'check-story'}), signal, 'review')).parsed : undefined
@@ -928,7 +925,7 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
     if (revised.length) {
       const reviewed = await submitPhase(harness,await reviewer('localAudit'),input,input.turnId + '/story/recheck',JSON.stringify({
         ...reviewInput, task:'check-story', narrativePlan:plan, segments:revised.map((segment,index)=>({...segment,index})),
-        missing:object(repaired.parsed) && Array.isArray(repaired.parsed.missing) ? repaired.parsed.missing : [],
+        missing:isRecord(repaired.parsed) && Array.isArray(repaired.parsed.missing) ? repaired.parsed.missing : [],
       }),signal,'review')
       const candidate = checkNarrativeFidelity(reviewed.parsed,revised,assertions,input.question,plan,intent)
       if (candidate.valid && (!fidelity.valid || candidate.omitted.length < fidelity.omitted.length ||
@@ -949,9 +946,9 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
     // build also used a sourceReview conversation; resume it only if present.
     if (!v21 && !(await harness.snapshot(turns,input.turnId,ctx))?.sourceReview) {
       const mayExcerpt = segments.length > 0 && (checked.kept.length > 0 ||
-        object(report) && Array.isArray(report.approved) && report.approved.length === 0)
+        isRecord(report) && Array.isArray(report.approved) && report.approved.length === 0)
       const queries = [...collect.queries.get(intent.primary) ?? []]
-      if (object(collect.parsed) && typeof collect.parsed.query === 'string') queries.push(collect.parsed.query)
+      if (isRecord(collect.parsed) && typeof collect.parsed.query === 'string') queries.push(collect.parsed.query)
       const excerpt = mayExcerpt && reviewedChapterExcerpt(intent,input.question,input.work,input.chapter,primary,queries,english)
       return excerpt ? {...excerpt,events} : gap
     }
@@ -965,8 +962,8 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
       assertions: cards.map(({id, title, assertionType, domain, subject, object, perspective, knowledgeScope, predicate}) =>
         ({id, title, assertionType, domain, subject, object, perspective, knowledgeScope, predicate, passages: passages.get(id)})),
     }), signal, 'review')).parsed
-    const selected = v21 && object(recovery) && Array.isArray(recovery.facets) ? {facets:recovery.facets.map(facet =>
-      object(facet) && typeof facet.part==='number' && Number.isInteger(facet.part) && parts[facet.part] ?
+    const selected = v21 && isRecord(recovery) && Array.isArray(recovery.facets) ? {facets:recovery.facets.map(facet =>
+      isRecord(facet) && typeof facet.part==='number' && Number.isInteger(facet.part) && parts[facet.part] ?
         {...facet,part:parts[facet.part]} : facet)} : recovery
     checked = reviewedStoryFacets(selected, assertions, passages, input.question)
     const gaps = audited?.omitted ?? []
@@ -987,7 +984,7 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
     }
     if (!usable(checked.kept)) {
       const queries = [...collect.queries.get(intent.primary) ?? []]
-      if (object(collect.parsed) && typeof collect.parsed.query === 'string') queries.push(collect.parsed.query)
+      if (isRecord(collect.parsed) && typeof collect.parsed.query === 'string') queries.push(collect.parsed.query)
       const excerpt = reviewedChapterExcerpt(intent,input.question,input.work,input.chapter,primary,queries,english)
       return excerpt ? {...excerpt, events} : gap
     }
@@ -1110,7 +1107,7 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
       const task = { task: '将这个已取证的答案整理成用户指定的结构化卡片。保持原答案和来源 ID。' + artifactInstructions,
         requestedKind: artifactKind, question: input.question, answer: candidate.answer, cards: cited }
       const repair = await submitPhase(harness, conversation!, input, turnId + '/' + stage + '/card', JSON.stringify(task), signal)
-      if (object(repair.parsed)) candidate.artifact = parseArtifact(repair.parsed.artifact, new Set(candidate.ids))
+      if (isRecord(repair.parsed)) candidate.artifact = parseArtifact(repair.parsed.artifact, new Set(candidate.ids))
     }
     candidate.artifact = makeArtifact(candidate, artifactKind, localCards, input.question)
     return await auditAnswer(harness, input, stage, candidate, localCards, signal)
@@ -1205,7 +1202,7 @@ export async function handleExploration(
     const body = await readRequestText(req, res, 256 * 1024)
     if (body === null) return
     const data: unknown = JSON.parse(body)
-    if (!object(data) || typeof data.turnId !== 'string' || !uuid.test(data.turnId)) throw new InputError()
+    if (!isRecord(data) || typeof data.turnId !== 'string' || !uuid.test(data.turnId)) throw new InputError()
     if (req.url === '/internal/exploration/interrupt') {
       await interrupt(await getHarness(), data.turnId)
       res.writeHead(204).end()

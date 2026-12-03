@@ -1,3 +1,4 @@
+import { asRecord } from './record.ts'
 import {
   checkedStoryParts, copiesSourcePassage, rendererInput, sourcePassages, storyCriticInstructions, supportsStyleClaim,
   type Assertion, type Segment, type StoryIntent,
@@ -12,10 +13,6 @@ type OmittedBeat = Beat & {part: string}
 const MAX_FACETS = 8
 const MAX_BEATS = 4
 const MAX_COVERAGE = MAX_FACETS * MAX_BEATS + MAX_FACETS
-
-function record(value: unknown): Record<string, unknown> | undefined {
-  return value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined
-}
 
 function literalPart(value: unknown, text: string): value is string {
   return typeof value === 'string' && value === value.trim() && value.length >= 2 && value.length <= 250 && text.includes(value)
@@ -35,12 +32,12 @@ export function narrativePlanInput(question: string, intent: StoryIntent, cards:
 }
 
 function beatFrom(value: unknown, cards: ReadonlyMap<string, Assertion>, id: string): Beat | undefined {
-  const beat = record(value)
+  const beat = asRecord(value)
   if ((beat?.kind !== 'fact' && beat?.kind !== 'interpretation') || !Array.isArray(beat.sources) ||
     !beat.sources.length || beat.sources.length > 4) return
   const sources: BeatSource[] = []
   for (const item of beat.sources) {
-    const ref = record(item)
+    const ref = asRecord(item)
     if (typeof ref?.cardId !== 'string' || typeof ref.quote !== 'string' || ref.quote !== ref.quote.trim() ||
       [...ref.quote].length < 2 || [...ref.quote].length > 160) return
     const card = cards.get(ref.cardId)
@@ -54,13 +51,13 @@ function beatFrom(value: unknown, cards: ReadonlyMap<string, Assertion>, id: str
 
 export function parseNarrativePlan(report: unknown, cards: Assertion[], question: string,
   facets: readonly string[] = []): NarrativePlan | undefined {
-  const value = record(report)?.facets
+  const value = asRecord(report)?.facets
   if (!Array.isArray(value) || !value.length) return
   const byId = new Map(cards.map(card => [card.id, card]))
   const result: NarrativeFacet[] = []
   for (const candidate of value.slice(0,2 * MAX_FACETS)) {
     if (result.length === MAX_FACETS) break
-    const facet = record(candidate)
+    const facet = asRecord(candidate)
     if (!literalPart(facet?.part, question) || !Array.isArray(facet.beats) ||
       result.some(item => item.part === facet.part)) continue
     const id = `q${result.length + 1}`
@@ -119,7 +116,7 @@ export function auditSources(cards: Assertion[]) {
 function expandIndexedProofs(proofs: unknown, cards: Assertion[]) {
   if (!Array.isArray(proofs)) return []
   return proofs.map(proof => {
-    const ref = record(proof)
+    const ref = asRecord(proof)
     if (!Number.isInteger(ref?.source) || !Number.isInteger(ref?.sentence)) return proof
     const card = cards[ref!.source as number]
     const quote = card && sourcePassages(card)[ref!.sentence as number]
@@ -144,7 +141,7 @@ export function checkNarrativeFidelity(report: unknown, parts: Segment[], cards:
   plan: NarrativePlan | undefined, intent: StoryIntent) {
   const omitted: OmittedBeat[] = plan?.facets.flatMap(({part, beats}) => beats.map(beat => ({...beat, part}))) ?? []
   const invalid = {kept: [] as Segment[], missing: [] as string[], omitted, valid: false}
-  const audit = record(report)
+  const audit = asRecord(report)
   if (!Array.isArray(audit?.approved) || audit.approved.length > parts.length || !Array.isArray(audit.coverage) ||
     audit.coverage.length > MAX_COVERAGE || !Array.isArray(audit.missing) || audit.missing.length > MAX_FACETS ||
     !Array.isArray(audit.additionalOmissions) || audit.additionalOmissions.length > MAX_FACETS) return invalid
@@ -152,13 +149,13 @@ export function checkNarrativeFidelity(report: unknown, parts: Segment[], cards:
   const byIndex = new Map<number, {part: Segment; proofs: BeatSource[]}>()
   const assertions = [...cards.values()]
   for (const approval of audit.approved) {
-    const item = record(approval)
+    const item = asRecord(approval)
     if (!Array.isArray(item?.styleClaims) || item.styleClaims.length > 4 || typeof item.index !== 'number' ||
       !Number.isInteger(item.index) || !parts[item.index]) continue
     const draft = parts[item.index]
     const expanded = expandIndexedProofs(item.proofs, assertions)
     const ids = draft.cardIds.filter(id=>expanded.some(proof=>{
-      const ref=record(proof)
+      const ref=asRecord(proof)
       return ref?.cardId===id && typeof ref.quote==='string' && ref.quote.length>=2 && cards.get(id)?.text.includes(ref.quote)
     }))
     if (!ids.length) continue
@@ -171,7 +168,7 @@ export function checkNarrativeFidelity(report: unknown, parts: Segment[], cards:
       part.cardIds.every(id => cards.get(id)?.knowledgeScope)
     if (checked.kept.length && (part.type === 'hook' || shortPerspective || !copiesSourcePassage(part.text, assertions))) {
       const proofs = expanded.flatMap(proof => {
-        const ref = record(proof)
+        const ref = asRecord(proof)
         if (typeof ref?.cardId !== 'string' || typeof ref.quote !== 'string' || !part.cardIds.includes(ref.cardId)) return []
         const quote = ref.quote.trim()
         return quote.length >= 2 && cards.get(ref.cardId)?.text.includes(quote) ? [{cardId:ref.cardId,quote}] : []
@@ -187,7 +184,7 @@ export function checkNarrativeFidelity(report: unknown, parts: Segment[], cards:
   const seen = new Set<string>()
   const beats = new Map(omitted.map(beat => [beat.id, beat]))
   for (const row of audit.coverage) {
-    const item = record(row)
+    const item = asRecord(row)
     if (typeof item?.beatId !== 'string' || !Array.isArray(item.indexes) || item.indexes.length > parts.length ||
       !item.indexes.every(index => Number.isInteger(index) && !!parts[index]) || seen.has(item.beatId)) {
       if (typeof item?.beatId === 'string') covered.delete(item.beatId)
@@ -224,7 +221,7 @@ export function checkNarrativeFidelity(report: unknown, parts: Segment[], cards:
 
   const extras: OmittedBeat[] = []
   for (const entry of audit.additionalOmissions) {
-    const item = record(entry)
+    const item = asRecord(entry)
     const beat = beatFrom(item, cards, `extra:${extras.length + 1}`)
     if (!beat) continue
     // The critic occasionally labels a genuine omission with source prose.

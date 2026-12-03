@@ -1,3 +1,4 @@
+import { isRecord } from './record.ts'
 import { finalSources } from './story-final-review.ts'
 import { sourcePassages, type Assertion, type Segment } from './story-intelligence.ts'
 
@@ -113,10 +114,6 @@ const processQuestion = /为什么|为何|怎么会|怎么(?:拿到|得到|取�
 const questionMarker = /(?:谁|何时|什么|哪里|哪儿|哪些|多少|几次|是否|能否|有没有|为何|为什么|如何|怎样|怎么)|\b(?:who|what|when|where|which|whether|how|why)\b/iu
 const eventKinds = new Set<EventKind>(['action','before','reason','result','use','example'])
 
-function record(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === 'object' && !Array.isArray(value)
-}
-
 function smallText(value: unknown, max: number) {
   if (typeof value !== 'string') return
   const text = value.trim()
@@ -149,7 +146,7 @@ function neighboringPassage(earlier: Assertion, later: Assertion) {
 }
 
 function eventRow(value: unknown, question: string, cards: readonly Assertion[], index: number): Event | undefined {
-  if (!record(value)) return
+  if (!isRecord(value)) return
   const proof = exactQuote(value, cards)
   const part = questionPart(value.part, question)
   const action = smallText(value.action, 96)
@@ -206,7 +203,7 @@ export async function makeStoryContinuityPlan({question, cards, primaryIds, cast
     question, castNames:visibleCast(cards,castNames ?? []), primarySources:sources.filter(source=>primaryIds.includes(cards[source.index].id)).map(source=>source.index), sources,
   })
   if (motif) {
-    const proposed = record(report) && Array.isArray(report.events) ? report.events : []
+    const proposed = isRecord(report) && Array.isArray(report.events) ? report.events : []
     const inScope = proposed.filter(row=>{
       const event = eventRow(row,question,cards,0)
       return event && motifEvent(motif,event)
@@ -220,11 +217,11 @@ export async function makeStoryContinuityPlan({question, cards, primaryIds, cast
     }
     return {events,limits}
   }
-  if (!record(report)) return {events, limits}
+  if (!isRecord(report)) return {events, limits}
   events.push(...distinctEvents(Array.isArray(report.events) ? report.events : [], question, cards))
   if (!events.length || !Array.isArray(report.limits)) return {events, limits}
   for (const row of report.limits.slice(0, 3)) {
-    if (!record(row)) continue
+    if (!isRecord(row)) continue
     const proof = exactQuote(row, cards)
     const part = questionPart(row.part, question)
     const proposed = smallText(row.detail, 120)
@@ -573,11 +570,11 @@ export async function checkStoryContinuity({question, cards, items, castNames = 
     ...(motif ? {motif} : links && {scenePassages:scenePassages(cards)}),
   })
   const unverified = ['请按原问逐项核对读者正文，标出每个有据动作、理由和具体证据边界对应的句子。']
-  if (!record(report) || !Array.isArray(report.coverage)) return {issues:unverified}
+  if (!isRecord(report) || !Array.isArray(report.coverage)) return {issues:unverified}
   const issues: string[] = []
   const seen = new Set<number>()
   for (const row of report.coverage) {
-    if (!record(row) || typeof row.index !== 'number' || !Number.isInteger(row.index) ||
+    if (!isRecord(row) || typeof row.index !== 'number' || !Number.isInteger(row.index) ||
         !required[row.index] || seen.has(row.index)) return {issues:unverified}
     const requirement = required[row.index]
     seen.add(row.index)
@@ -608,7 +605,7 @@ export async function checkStoryContinuity({question, cards, items, castNames = 
   let invalidSegment: number | undefined
   const identity = Array.isArray(report.identity) ? report.identity : []
   for (const row of identity.slice(0,4)) {
-    if (!record(row) || typeof row.segment !== 'number' || !Number.isInteger(row.segment)) continue
+    if (!isRecord(row) || typeof row.segment !== 'number' || !Number.isInteger(row.segment)) continue
     const item = items[row.segment]
     const statement = smallText(row.text,160)
     const actor = smallText(row.actor,40)
