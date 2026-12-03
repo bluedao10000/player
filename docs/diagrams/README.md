@@ -23,7 +23,6 @@
 | [product.mmd](product.mmd) | 产品架构 | 现状 |
 | [features.mmd](features.mmd) | 功能地图 | 基线 |
 | [backlog.mmd](backlog.mmd) | 待开发功能 | 计划 |
-| [workbench.mmd](workbench.mmd) | 旧工作台 | 历史 |
 | [delivery-2026-11.mmd](delivery-2026-11.mmd) | 2026-11 交付 | 历史 |
 
 每个节点用一行 `%% 节点ID | 职责或验收含义 | 仓库相对源码路径` 记录证据。[离线检查](../check.py)检查链接及源码路径，不依赖生成物。CI 复用下方渲染环境运行 `node docs/diagrams/render.cjs --check`，用 Mermaid 的实际节点逐图核对注释，不写入 SVG、PNG 或图集。
@@ -40,7 +39,7 @@ NODE_PATH="$diagram_tools/node_modules" CHROME_CHANNEL=chrome node docs/diagrams
 
 输出为各视图的 SVG、产品／业务／功能地图 PNG，以及嵌入 SVG 的离线图集 `docs/architecture.html`，都写在本地。它们已加入 `.gitignore`；需要时生成，只挑要发布的文件带走。
 
-只重绘单个视图时，在命令末尾加 `backlog`、`delivery` 或 `workbench`。
+只重绘单个视图时，在命令末尾加 `backlog`、`delivery` 或 `product-progress`。
 
 ## 校验 HTML 图
 

@@ -52,10 +52,10 @@ def state_root(variant, trial, recovery=False, magpie=False):
     return ROOT / ".local" / prefix / variant
 
 
-def cases(variant, trial, recovery=False, magpie=False):
+def cases(variant, trial, recovery=False, magpie=False, receipt_dir=None):
     seen = set()
     for suite in SUITES:
-        path = archive_root(variant, trial, recovery, magpie) / (suite + ".zip")
+        path = (receipt_dir or archive_root(variant, trial, recovery, magpie)) / (suite + ".zip")
         if not path.is_file():
             continue
         with ZipFile(path) as archive:
@@ -266,11 +266,9 @@ def historical_grades():
     return results
 
 
-def accepted_reviews(path):
-    if not path:
-        return {}
+def accepted_reviews(*paths):
     result = {}
-    for item in read(path):
+    for item in (vote for path in paths for vote in read(path)):
         if item["track"] not in {"fact", "story", "story-cross"} or item["grade"] not in GRADES | {"unreviewed"}:
             raise ValueError("invalid review track or score")
         if not item["reason"].strip() or not item["reviewer"].strip():
@@ -282,10 +280,11 @@ def accepted_reviews(path):
     return result
 
 
-def grade(variant, trial, editorial, recovery=False, magpie=False):
+def grade(variant, trial, editorial, recovery=False, magpie=False, receipt_dir=None, trace_dir=None):
+    state = trace_dir or state_root(variant, trial, recovery, magpie)
     rows = []
     historical = historical_grades() if variant == "A" and not magpie else {}
-    for suite, case, receipt in cases(variant, trial, recovery, magpie):
+    for suite, case, receipt in cases(variant, trial, recovery, magpie, receipt_dir):
         completed = receipt["status"] == "completed" and bool(receipt["answer"].strip())
         answer_hash = digest(receipt["answer"])
         key = receipt["run"], answer_hash
@@ -306,10 +305,11 @@ def grade(variant, trial, editorial, recovery=False, magpie=False):
             hard_gates.append(["Model Mismatch", "Magpie 已交付回合未记录约定的唯一模型"])
         rows.append({
             "suite": suite, "case": case["id"], "run": receipt["run"], "answerSHA256": answer_hash,
+            "answerStatus": receipt.get("answerStatus"),
             "status": receipt["status"], "hardGates": hard_gates, "models": models, "expected": case["expect"],
             "supportedNoCitation": citationless, "confirmedRefusal": refusal,
-            "performance": measurements(state_root(variant, trial, recovery, magpie), receipt["run"]),
-            "runtimeReview": delivered_review(state_root(variant, trial, recovery, magpie), receipt) if variant in "DF" else None,
+            "performance": measurements(state, receipt["run"]),
+            "runtimeReview": delivered_review(state, receipt) if variant in "DF" else None,
             "review": reviews, "historicalGrade": historical.get(key),
         })
     return rows
@@ -329,16 +329,21 @@ def main():
     iteration.add_argument("--trial", action="store_true", help="Use initial archives and trace databases")
     iteration.add_argument("--recovery", action="store_true", help="Use the intermediate D confirmation batch")
     iteration.add_argument("--magpie", action="store_true", help="Use only the six Magpie variant archives")
-    cli.add_argument("--editorial", type=Path, help="Required fields: run, answerSHA256, track, grade, reason, reviewer")
+    cli.add_argument("--editorial", type=Path, action="append", default=[], help="Repeat for separate vote files. Required fields: run, answerSHA256, track, grade, reason, reviewer")
     cli.add_argument("--output", type=Path, default=HERE / "grades")
+    cli.add_argument("--receipt-dir", type=Path, help="Directory containing one variant's three suite archives")
+    cli.add_argument("--trace-dir", type=Path, help="Matching Pi and model usage databases")
     args = cli.parse_args()
-    editorial = accepted_reviews(args.editorial)
+    if args.receipt_dir or args.trace_dir:
+        if len(args.variants) != 1 or not (args.receipt_dir and args.trace_dir) or args.output == HERE / "grades":
+            cli.error("A new run needs one variant, --receipt-dir, --trace-dir and a separate --output")
+    editorial = accepted_reviews(*args.editorial)
     mode = "magpie" if args.magpie else "trial" if args.trial else "recovery" if args.recovery else ""
     destination = args.output / mode
     for variant in args.variants:
-        rows = grade(variant, args.trial, editorial, args.recovery, args.magpie)
+        rows = grade(variant, args.trial, editorial, args.recovery, args.magpie, args.receipt_dir, args.trace_dir)
         save_json(destination / (variant + ".json"), rows)
-        provider = provider_attempts(state_root(variant, args.trial, args.recovery, args.magpie))
+        provider = provider_attempts(args.trace_dir or state_root(variant, args.trial, args.recovery, args.magpie))
         save_json(destination / "provider" / (variant + ".json"), provider)
         print(variant, len(rows), "receipts", sum(
             any(review["reviewer"] != "local exact-text refusal check" for review in row["review"].values())

@@ -8,9 +8,10 @@ import (
 )
 
 type explorationReply struct {
-	Answer   string
-	Cards    []domain.Card
-	Artifact *exploreArtifact
+	AnswerStatus string
+	Answer       string
+	Cards        []domain.Card
+	Artifact     *exploreArtifact
 }
 
 type exploreArtifact struct {

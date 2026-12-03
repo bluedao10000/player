@@ -21,17 +21,18 @@ type exploreInput struct {
 	Scene    string `json:"scene"`
 }
 type exploreTurn struct {
-	ID       string          `json:"id"`
-	Question string          `json:"question"`
-	Status   string          `json:"status"`
-	Answer   string          `json:"answer"`
-	Cards    json.RawMessage `json:"cards"`
-	Chapter  string          `json:"chapter"`
-	Scene    string          `json:"scene"`
-	Revision *int            `json:"revision,omitempty"`
-	LastTool *string         `json:"lastTool,omitempty"`
-	Artifact json.RawMessage `json:"artifact,omitempty"`
-	Research json.RawMessage `json:"research,omitempty"`
+	ID           string          `json:"id"`
+	Question     string          `json:"question"`
+	Status       string          `json:"status"`
+	Answer       string          `json:"answer"`
+	AnswerStatus *string         `json:"answerStatus,omitempty"`
+	Cards        json.RawMessage `json:"cards"`
+	Chapter      string          `json:"chapter"`
+	Scene        string          `json:"scene"`
+	Revision     *int            `json:"revision,omitempty"`
+	LastTool     *string         `json:"lastTool,omitempty"`
+	Artifact     json.RawMessage `json:"artifact,omitempty"`
+	Research     json.RawMessage `json:"research,omitempty"`
 }
 
 type exploreSession struct {

@@ -1137,6 +1137,7 @@ test('variant D resumes after interruption, shares its journal across concurrent
   assert.deepEqual(responses.map(response => response.status),[200,200])
   const [result,concurrent] = await Promise.all(responses.map(response => response.json()))
   assert.deepEqual(concurrent,result)
+  assert.equal(result.answerStatus,'full')
   assert.equal(result.finalReviewed,true)
   assert.deepEqual(result.cardIds,[fact.id])
   assert.deepEqual(callbacks.map(call => call.body.tool),['get_world_knowledge'])

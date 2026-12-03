@@ -14,7 +14,7 @@
 | **三作基准** | **34** | **26 → 19** | **16 → 6** | **16 → 4** |
 | **星际牛仔七问** | **7** | **5 → 4** | **2 → 3** | **1 → 2** |
 
-基准题有 6 题语义通过、15 题部分满足、13 题失败。本轮同时通过的是《星际牛仔》的药瓶诱饵、《火影忍者》的考核时间线，以及《潮汐邮局》的影子迟到和寄信人猜测。证据与答案质量之间的落差在怀表题上很清楚。该题引用通过检查，回答却只提到“这同一个动作细节”，漏掉了开篇分针颤动、末尾向前走一格。[基准题逐题评阅](../../evals/story-v2/round-4-review.json) · [基准题原始回执](../../evals/story-v2/round-4.zip)
+基准题有 6 题语义通过、15 题部分满足、13 题失败。本轮同时通过的是《星际牛仔》的药瓶诱饵、《火影忍者》的考核时间线，以及《潮汐邮局》的影子迟到和寄信人猜测。证据与答案质量之间的落差在怀表题上很清楚。该题引用通过检查，回答却只提到“这同一个动作细节”，漏掉了开篇分针颤动、末尾向前走一格。[基准题逐题评阅](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-v2/round-4-review.json) · [基准题原始回执](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-v2/round-4.zip)
 
 ## 《星际牛仔》七道原题
 
@@ -28,11 +28,11 @@
 | 6. 作品风格如何体现 | 通过 | 部分满足 | 用沉默和坠落时的闪回解释了疏离感。对荒诞感的解读缺少支持，结尾又把已解释的叙事方式列为未知。 |
 | 7. 给新观众讲一个故事 | 通过 | 失败 | 只讲了飞船的去向和通缉目标，漏掉已取回的逃亡者与赃药，追捕开场失去悬念。 |
 
-第 2 题连续两轮同时通过，第 5 题本轮新增通过。其余五题仍有证据或语义缺口。相近的三作基准题中，搭档关系题已取回争执的事实，最终却只说资料不足。两次独立回合在这个情节上表现不同。[原题逐题评阅](../../evals/story-v2/acceptance-round-4-review.json) · [原题原始回执](../../evals/story-v2/acceptance-round-4.zip)
+第 2 题连续两轮同时通过，第 5 题本轮新增通过。其余五题仍有证据或语义缺口。相近的三作基准题中，搭档关系题已取回争执的事实，最终却只说资料不足。两次独立回合在这个情节上表现不同。[原题逐题评阅](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-v2/acceptance-round-4-review.json) · [原题原始回执](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-v2/acceptance-round-4.zip)
 
 ## 基准题中同时通过状态发生变化的题目
 
-下表的题号由作品前缀和列内的后缀组成。例如，`bebop-cause` 对应药瓶如何成为诱饵。共 2 题新增通过，14 题失去上轮的通过状态。[本轮逐题记录](../../evals/story-v2/round-4-review.json) · [上轮逐题记录](../../evals/story-v2/round-3-review.json)
+下表的题号由作品前缀和列内的后缀组成。例如，`bebop-cause` 对应药瓶如何成为诱饵。共 2 题新增通过，14 题失去上轮的通过状态。[本轮逐题记录](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-v2/round-4-review.json) · [上轮逐题记录](../../evals/story-v2/round-3-review.json)
 
 | 作品和题号前缀 | 新增通过 | 上轮通过、本轮未达标 |
 | --- | --- | --- |
@@ -40,7 +40,7 @@
 | 火影忍者 `naruto-` | 无 | `character`、`awareness`、`team`、`world`、`cause` |
 | 潮汐邮局 `tidepost-` | `cause` | `choice`、`awareness`、`partners`、`world`、`style` |
 
-《火影忍者》的因果题已取得可以解释两次判定的段落，最终仍只答资料不足。同作的分便当题能说清两名队友为何分食，但最终场景引用没有覆盖评分要求的段落键。《潮汐邮局》的影子迟到题则同时改善了两项检查，讲清影子自述取鞋耽搁、船长补记与离岸的先后。三类表现可以沿同一份回执核对工具返回了什么，以及读者实际看到什么。[基准题原始回执](../../evals/story-v2/round-4.zip)
+《火影忍者》的因果题已取得可以解释两次判定的段落，最终仍只答资料不足。同作的分便当题能说清两名队友为何分食，但最终场景引用没有覆盖评分要求的段落键。《潮汐邮局》的影子迟到题则同时改善了两项检查，讲清影子自述取鞋耽搁、船长补记与离岸的先后。三类表现可以沿同一份回执核对工具返回了什么，以及读者实际看到什么。[基准题原始回执](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-v2/round-4.zip)
 
 ## 执行范围与复查
 
@@ -49,6 +49,8 @@
 每条语义评语均绑定最终答案的 SHA-256。在仓库根目录运行以下命令可离线复核两组成绩。两条回放均以退出码 1 表示验收未达标。
 
 ```sh
+git worktree add --detach /tmp/folio-story-v2-round4 404a751b8e1fcbcd599e95d25a458d63c2a63926
+cd /tmp/folio-story-v2-round4
 python3 -B evals/story-v2/benchmark.py replay --receipts evals/story-v2/round-4.zip --reviews evals/story-v2/round-4-review.json
 python3 -B evals/story-v2/benchmark.py replay --suite acceptance --receipts evals/story-v2/acceptance-round-4.zip --reviews evals/story-v2/acceptance-round-4-review.json
 ```

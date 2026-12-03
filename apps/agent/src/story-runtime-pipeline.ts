@@ -8,6 +8,9 @@ import {
 import { reasoningForTool, reasonStoryUnderstanding, type StoryInterpretation } from './story-runtime-reasoning.ts'
 import {
   composeRuntimeStory,
+  renderRuntimeAnswer,
+  runtimeAnswerFits,
+  RUNTIME_ANSWER_LIMIT,
   narrativeStructureIssue,
   storyRuntimeReaderSnapshot,
   parseRuntimeSegments,
@@ -120,7 +123,7 @@ function parseLimitedResponse(
     if (parsed.length === 1) segments.push(parsed[0])
     else issues.push('第 ' + paragraph + ' 段未通过段落 schema 校验。')
   })
-  return { segments, issues }
+  return { segments: segments.slice(0, 2), issues }
 }
 
 export async function runRuntimePipeline(input: Input) {
@@ -191,7 +194,7 @@ export async function runRuntimePipeline(input: Input) {
               parts,
               phase,
               input.scope.castNames,
-              key === 'runtime-limited-review',
+              key.endsWith('limited-review'),
             ),
             checkClaimStrength(key, question, parts, byId, phase),
             checkCausality(key, question, parts, byId, phase),
@@ -210,9 +213,22 @@ export async function runRuntimePipeline(input: Input) {
           rounds.push(result)
           return result
         }
+        async function fitDraft(stage: string, draft: Segment[]) {
+          if (runtimeAnswerFits(draft)) return draft
+          const raw = await writer(stage + '-compress',
+            '压缩此稿，保留有据的结论、事件顺序和引用。完整正文含段间两个换行最多6000个 Unicode 码点。'
+              + '只返回 {segments:[{type,text,cardIds}]}。不得增加新出处。',
+            'renderer', { question, intent, snapshot: visibleSnapshot, draft, maximumCodePoints: RUNTIME_ANSWER_LIMIT })
+          const compressed = parseRuntimeSegments(raw, understanding, intent)
+          const available = new Set(draft.flatMap(item => item.cardIds))
+          return runtimeAnswerFits(compressed) && compressed.every(item => item.cardIds.every(id => available.has(id)))
+            ? compressed : []
+        }
         let factChecked: Segment[] = []
         let parts = [...composition]
         for (let attempt = 0; parts.length && attempt < 3; attempt++) {
+          parts = await fitDraft('runtime-review-' + attempt, parts)
+          if (!parts.length) break
           const result = await inspect('runtime-review-' + attempt, parts)
           if (result.fact.pass) factChecked = parts
           if (result.pass) return { parts, limited: !evidence.reliable, rounds }
@@ -314,7 +330,7 @@ export async function runRuntimePipeline(input: Input) {
                 + '如果 issue 指向原文复用，重写被点名的段落，换掉信息焦点和句法，确保不出现来源中的连续五个汉字，'
                 + '人物名、专名和作品内的引号词除外；不要用同义词逐句替换，也不要改变已证事件顺序。'
                 + '继续遵守 plan.entry.scene 的入口和引用要求，返回完整正文。'
-            const recomposed = parseRuntimeSegments(await phase(
+            const candidate = parseRuntimeSegments(await phase(
               attempt === 0 ? 'runtime-recompose' : 'runtime-recompose-repair',
               recomposeInstructions
                 + '返回完整的 {segments:[{type,text,cardIds}]}，每条事实必须绑定可见且 grounded 的原段。',
@@ -330,6 +346,7 @@ export async function runRuntimePipeline(input: Input) {
                 issues: feedback,
               },
             ), understanding, intent)
+            const recomposed = await fitDraft('runtime-recompose-' + attempt, candidate)
             if (!recomposed.length) break
             const result = await inspect(
               attempt === 0 ? 'runtime-review-recompose' : 'runtime-review-recompose-repair',
@@ -376,24 +393,41 @@ export async function runRuntimePipeline(input: Input) {
               issues: limitedDraft.issues,
             },
           )
-          limitedDraft = parseLimitedResponse(repaired, understanding, intent)
+          const correction = parseLimitedResponse(repaired, understanding, intent)
+          if (correction.segments.length) limitedDraft = correction
         }
         const candidates = limitedDraft.segments
         const limited = candidates.length
           ? candidates
           : factChecked.filter((part) => part.type === 'fact').slice(0, 2)
         const verdict = limited.length && (await inspect('runtime-limited-review', limited))
-        const publishable = verdict && (intent.mode === 'storytelling' ? verdict.pass : verdict.fact.pass)
-        return { parts: publishable ? limited : [], limited: true, rounds }
+        if (verdict && verdict.fact.pass) return { parts: limited, limited: true, rounds }
+        const previous = factChecked.filter(part => part.type === 'fact').slice(0, 2)
+        if (previous.length && candidates.length && JSON.stringify(previous) !== JSON.stringify(limited)) {
+          const checked = await inspect('runtime-prior-limited-review', previous)
+          if (checked.fact.pass) return { parts: previous, limited: true, rounds }
+        }
+        return { parts: [], limited: true, rounds }
       },
     },
   })
-  const parts: Segment[] = state.review.parts.map((p) => ({ ...p, cardIds: [...p.cardIds] }))
-  if (!parts.length) return undefined
+  return runtimeDelivery(state.understanding, state.review)
+}
+
+/** Apply the same delivery boundary to fresh and historical review outputs. */
+export function runtimeDelivery(
+  understanding: StoryUnderstandingState,
+  review: { parts: readonly Readonly<Omit<Segment, 'cardIds'> & { cardIds: readonly string[] }>[]; limited: boolean },
+) {
+  const parts: Segment[] = review.parts.map((p) => ({ ...p, cardIds: [...p.cardIds] }))
+  if (!parts.length || !runtimeAnswerFits(parts)) {
+    return understanding.evidence.some(row => row.reader_visibility === 'visible' && row.evidence_type === 'grounded')
+      ? { failure: 'writing_failed' as const } : undefined
+  }
   return {
-    answer: parts.map((part) => part.text).join('\n\n'),
+    answer: renderRuntimeAnswer(parts),
     parts,
     cardIds: [...new Set(parts.flatMap((p) => p.cardIds))],
-    limited: state.review.limited,
+    limited: review.limited,
   }
 }

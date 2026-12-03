@@ -15,7 +15,6 @@
 // —— 悬浮预览（ToolCall diff 卡等）——
 export {
   HoverCard,
-  HoverCardArrow,
   HoverCardContent,
   HoverCardTrigger,
 } from "@ui-sdk/react/hover-card";
@@ -23,31 +22,17 @@ export {
 // —— 页签（InsightCards pager、后续功能页签）——
 export {
   Tabs,
-  TabsIndicator,
   TabsList,
-  TabsPanel,
   TabsTab,
 } from "@ui-sdk/react/tabs";
 
 // —— 开关（主题切换、设置项）——
 export { Switch, SwitchThumb } from "@ui-sdk/react/switch";
 
-// —— 滚动区（侧边栏、长列表）——
-export {
-  ScrollArea,
-  ScrollAreaContent,
-  ScrollAreaCorner,
-  ScrollAreaScrollbar,
-  ScrollAreaScrollToEnd,
-  ScrollAreaThumb,
-  ScrollAreaViewport,
-} from "@ui-sdk/react/scroll-area";
-
 // —— 模态确认（审批最终确认等）——
 export {
   Dialog,
   DialogBackdrop,
-  DialogClose,
   DialogContent,
   DialogDescription,
   DialogTitle,
@@ -59,8 +44,6 @@ export {
   DrawerBackdrop,
   DrawerClose,
   DrawerContent,
-  DrawerOutlet,
-  DrawerTitle,
 } from "@ui-sdk/react/drawer";
 
 // —— 菜单（会话切换、过滤器）——
@@ -68,6 +51,5 @@ export {
   Menu,
   MenuContent,
   MenuItem,
-  MenuSeparator,
   MenuTrigger,
 } from "@ui-sdk/react/menu";

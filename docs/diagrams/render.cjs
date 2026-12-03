@@ -28,7 +28,6 @@ async function build() {
         clusterBkg:'#f6f7f3',clusterBorder:'#a9bbb2',edgeLabelBackground:'#fafbf7'},
     }))
     const extraViews = new Map([
-      ['workbench', ['workbench','旧工作台（历史）','diagrams/workbench.mmd']],
       ['backlog', ['backlog','待开发功能','diagrams/backlog.mmd']],
       ['delivery', ['delivery-2026-11','2026-11 交付','diagrams/delivery-2026-11.mmd']],
       ['product-progress', ['product-progress','产品进度','diagrams/product-progress.mmd']],

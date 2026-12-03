@@ -61,7 +61,6 @@
 .wc-follow button { min-height: var(--touch); padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--r-small); color: var(--link); font-size: 14px; }
 .wc-retry { color: var(--muted); font-size: 14px; }
 .wc-retry button { color: var(--link); text-decoration: underline; min-height: var(--touch); }
-.wc-sr { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
 .wc-entry > .chat-composer { padding: 6px clamp(12px,3vw,42px) max(14px,env(safe-area-inset-bottom)); }
 .wc-entry .wc-browse { color: var(--link); font-size: 13px; }
 @media (min-width: 680px) { .wc-sheet.wc-topic-sheet { margin: auto; border-radius: var(--r-medium); } }

@@ -6,7 +6,7 @@
 
 本地与远端差异为 `0 0`。`init.sql` 的 `065.sql` 和账本生成范围 `1–65` 与 Go 迁移注册一致。`049.sql` 在 Go 中单独实现。隔离 PostgreSQL 17.12 加载完整 SQL 基线后，账本有 65 条，最大版本为 `065.sql`。系统目录确认下述主外键，空库公开世界、关联作品均为 0。第 11 章记录运行核验。[SQL 末段](../database/migrations/init.sql#L2134) · [Go 注册](../database/migrations/migrate.go#L37)
 
-成熟度分为 M3（迁移、Go 入口与实际查询已接入）、M2（局部实现）、M1（有规则或方案占位）、M0（无结构化入口）。[知识库与治理](knowledge-base.md) · [P1 设计](知识库-P1-设计.md) · [运营拓扑](运营中心-Phase3-设计.md)
+成熟度分为 M3（迁移、Go 入口与实际查询已接入）、M2（局部实现）、M1（有规则或方案占位）、M0（无结构化入口）。[知识库与治理](knowledge-base.md) · [P1 设计](知识库-P1-设计.md) · [运营拓扑](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/docs/%E8%BF%90%E8%90%A5%E4%B8%AD%E5%BF%83-Phase3-%E8%AE%BE%E8%AE%A1.md)
 
 ### 1.1 四类实体怎么存储
 

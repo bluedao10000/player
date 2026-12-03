@@ -47,7 +47,7 @@ def grades(row):
 
 
 def joint(row):
-    if not complete(row) or row["hardGates"] or "fail" in grades(row):
+    if not complete(row) or row.get("answerStatus") in ("limited", "gap") or row["hardGates"] or "fail" in grades(row):
         return "fail"
     return "pass" if grades(row) == ("pass", "pass") else "unreviewed"
 
@@ -137,6 +137,12 @@ def report(dataset, calibration, providers, iteration="确认"):
                          f"{sum(not row['hardGates'] for row in rows)} | {count(rows, lambda r: grades(r)[0])} | "
                          f"{count(rows, lambda r: grades(r)[1])} | {count(rows, joint)} | "
                          f"{sum(row['supportedNoCitation'] for row in rows)} | {sum(not complete(row) for row in rows)} |")
+    if any("answerStatus" in row for rows in dataset.values() for row in rows):
+        lines += ["", "### 回答交付状态", "", "仅统计完成的回合。历史回执未记录状态时单列。", "",
+                  "| 变体 | 完整回答 | 有限回答 | 缺口 | 未记录 |", "| --- | --- | --- | --- | --- |"]
+        for variant in VARIANTS:
+            counts = Counter(row.get("answerStatus") for row in dataset.get(variant, []) if complete(row))
+            lines.append(f"| {variant} | {counts['full']} | {counts['limited']} | {counts['gap']} | {counts[None]} |")
     if iteration == "Magpie":
         lines += ["", "本批只比较 Magpie 上 volcengine/deepseek-v4.1-flash 的 A–F 回执。旧供应商的基线正文、用量及历史评分未计入。"]
     else:

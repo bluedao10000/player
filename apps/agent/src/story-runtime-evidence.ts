@@ -288,6 +288,8 @@ export async function buildRuntimeUnderstanding(context: RuntimeEvidenceContext,
     state.knowledge.push(entry)
     knowledgeByCard.set(id, entry)
   }
+  const causalEdges: { child: StoryEvent; parent: StoryEvent; evidenceId: string }[] = []
+  const proposedParents = new Map<StoryEvent, Set<StoryEvent>>()
   for (const { card } of facts) {
     const [event, another] = events.get(card.id) ?? []
     if (!event || another) continue
@@ -298,19 +300,40 @@ export async function buildRuntimeUnderstanding(context: RuntimeEvidenceContext,
         : link.kind === 'effect' ? [related, event] : undefined
       if (!pair) continue
       const [child, parent] = pair
-      // Use known story coordinates for causal order; with unknown coordinates,
-      // only a link to a prior disclosed event can be admitted conservatively.
       if (child === parent || parent.state !== 'Completed') continue
       const start = child.narrative_time_interval.start
       const end = parent.narrative_time_interval.end
-      if ((start !== null && end !== null && end > start)
-        || parent.discourse_position >= child.discourse_position) continue
-      child.causal_parent_ids = unique([...child.causal_parent_ids, parent.event_id])
-      const relationEvidence = candidates.get(link.evidenceId)
-      if (relationEvidence?.evidence.evidence_type === 'grounded'
-        && !child.evidence.some(anchor => anchor.evidence_id === link.evidenceId)) {
-        child.evidence.push(binding(link.evidenceId))
-      }
+      if (start !== null && end !== null) {
+        if (end > start) continue
+      } else if (parent.discourse_position >= child.discourse_position) continue
+      const parents = proposedParents.get(child) ?? new Set<StoryEvent>()
+      parents.add(parent)
+      proposedParents.set(child, parents)
+      causalEdges.push({ child, parent, evidenceId: link.evidenceId })
+    }
+  }
+
+  // Check the whole candidate graph before accepting edges. Conflicting cycles
+  // must not be resolved by whichever receipt happened to be retrieved first.
+  function closesCycle(child: StoryEvent, parent: StoryEvent): boolean {
+    const pending = [parent]
+    const visited = new Set<StoryEvent>()
+    while (pending.length) {
+      const event = pending.pop()!
+      if (event === child) return true
+      if (visited.has(event)) continue
+      visited.add(event)
+      pending.push(...proposedParents.get(event) ?? [])
+    }
+    return false
+  }
+  for (const { child, parent, evidenceId } of causalEdges) {
+    if (closesCycle(child, parent)) continue
+    child.causal_parent_ids = unique([...child.causal_parent_ids, parent.event_id])
+    const relationEvidence = candidates.get(evidenceId)
+    if (relationEvidence?.evidence.evidence_type === 'grounded'
+      && !child.evidence.some(anchor => anchor.evidence_id === evidenceId)) {
+      child.evidence.push(binding(evidenceId))
     }
   }
 

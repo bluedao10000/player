@@ -70,7 +70,7 @@ VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT DO NOTHING
 SELECT question,chapter,scene FROM exploration_turns WHERE reader_id=$1 AND work=$2 AND session_id=$3 AND client_id=$4
 
 -- name: Turns
-SELECT t.client_id::text,t.question,t.status,t.answer,t.cards,t.chapter,t.scene,w.revision,
+SELECT t.client_id::text,t.question,t.status,t.answer,t.answer_status,t.cards,t.chapter,t.scene,w.revision,
  CASE WHEN t.status='running' THEN (SELECT c.tool FROM exploration_calls c WHERE c.run_id=t.run_id ORDER BY c.id DESC LIMIT 1) END,
  t.artifact,(SELECT jsonb_agg(jsonb_build_object('tool',c.tool,'query',c.query,'cards',c.cards,'status',
    CASE WHEN c.status='searching' AND t.status<>'running' THEN CASE WHEN t.status='interrupted' THEN 'interrupted' ELSE 'failed' END ELSE c.status END)
@@ -105,7 +105,7 @@ SELECT run_id,$2,$3,$4::jsonb,$5,$6 FROM exploration_turns WHERE run_id=$1 AND s
 SELECT cards,tool,status FROM exploration_calls WHERE run_id=$1 ORDER BY id
 
 -- name: Finish
-UPDATE exploration_turns SET status=$3,answer=$4,cards=$5::jsonb,artifact=$6::jsonb,lease_until=NULL
+UPDATE exploration_turns SET status=$3,answer=$4,cards=$5::jsonb,artifact=$6::jsonb,answer_status=NULLIF($7,''),lease_until=NULL
 WHERE run_id=$1 AND status='running' AND attempts=$2
 
 -- name: Reattach

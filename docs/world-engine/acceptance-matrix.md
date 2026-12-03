@@ -19,7 +19,7 @@
 
 ## 六个读者界面
 
-2026-11-29 用独立原型实际渲染。两张图各含六页，按下表的完整哈希路由直达。Chromium 桌面为 1280×800，WebKit 手机尺寸为 390×844，均使用减弱动态效果。捕获时等待页面标题和 3D 投影出现，事件页核对主回章 href。截图只与当前原型对应，组件名指当前入口或拟建正式端。[桌面六页](evidence/d3f9430-desktop.jpg) · [手机六页](evidence/d3f9430-phone.jpg)
+2026-11-29 用独立原型实际渲染。两张图各含六页，按下表的完整哈希路由直达。Chromium 桌面为 1280×800，WebKit 手机尺寸为 390×844，均使用减弱动态效果。捕获时等待页面标题和 3D 投影出现，事件页核对主回章 href。截图只与当前原型对应，组件名指当前入口或拟建正式端。[桌面六页](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/docs/world-engine/evidence/d3f9430-desktop.jpg) · [手机六页](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/docs/world-engine/evidence/d3f9430-phone.jpg)
 
 | 界面 / 路径 | 当前组件与可见状态 | 桌面和移动放行 |
 | --- | --- | --- |

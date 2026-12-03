@@ -12,6 +12,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   renameSync,
   rmSync,
   writeFileSync,
@@ -206,17 +207,22 @@ function reviewPayload(caseItem, receipt) {
   }
 }
 
-function collectTasks({variants, suites, tracks, existing, checkpoints}) {
+function collectTasks({variants, suites, tracks, existing, checkpoints, receiptsRoot}) {
   const tasks = []
   for (const variant of variants) {
     for (const suite of suites) {
-      const archive = join(HERE, 'magpie', variant, `${suite}.zip`)
-      assert.ok(existsSync(archive), `missing archive: ${archive}`)
+      const base = join(receiptsRoot ?? join(HERE, 'magpie'), variant, suite)
+      const archive = base + '.zip'
+      let receipts
+      if (existsSync(archive)) receipts = archiveMembers(archive).map(member => archiveJSON(archive, member))
+      else if (receiptsRoot && existsSync(base))
+        receipts = readdirSync(base).filter(name => name.endsWith('.json')).map(name => readJSON(join(base, name)))
+      else if (receiptsRoot) continue
+      else throw Error(`missing archive: ${archive}`)
       const cases = suiteCases(suite)
-      for (const member of archiveMembers(archive)) {
-        const receipt = archiveJSON(archive, member)
+      for (const receipt of receipts) {
         const caseItem = cases.get(receipt.case)
-        assert.ok(caseItem, `${archive}:${member} has no matching case`)
+        assert.ok(caseItem, `${base}: no matching case for ${receipt.case}`)
         if (receipt.status !== 'completed' || !receipt.answer.trim()) continue
         const answerSHA256 = digest(receipt.answer)
         for (const track of tracks) {
@@ -230,11 +236,11 @@ function collectTasks({variants, suites, tracks, existing, checkpoints}) {
   return tasks
 }
 
-function loadReviewState(outputDir) {
+function loadReviewState(outputDir, historical) {
   const existing = new Map()
   for (const track of TRACKS) {
     const path = EXISTING[track]
-    if (existsSync(path)) {
+    if (historical && existsSync(path)) {
       for (const row of readJSON(path)) existing.set(reviewKey(normalizeReview(row)), row)
     }
   }
@@ -413,6 +419,16 @@ function selfTest() {
     assert.equal(payload.answer, answer)
     assert.equal(payload.evidence.length, 1)
     assert.ok(!JSON.stringify(payload).includes('variant'))
+    const dir = join(temporary, 'D', 'acceptance')
+    const caseId = [...suiteCases('acceptance').keys()][0]
+    mkdirSync(dir, {recursive: true})
+    atomicJSON(join(dir, caseId + '.json'), {case: caseId, status: 'completed', answer, run: base.run})
+    const local = loadReviewState(temporary, false)
+    assert.equal(local.existing.size, 0)
+    const tasks = collectTasks({variants: ['D'], suites: ['acceptance', 'golden'], tracks: TRACKS,
+      ...local, receiptsRoot: temporary})
+    assert.deepEqual(tasks.map(task => task.track), ['story', 'story-cross'])
+    assert.ok(tasks.every(task => task.answerSHA256 === hash && task.receipt.run === base.run))
     console.log('review_magpie self-test passed')
   } finally {
     rmSync(temporary, {recursive: true, force: true})
@@ -431,7 +447,8 @@ function parseArgs(argv) {
     variants: VARIANTS,
     suites: SUITES,
     tracks: TRACKS,
-    outputDir: join(HERE, 'review-checkpoints', 'magpie'),
+    outputDir: undefined,
+    receiptsRoot: undefined,
     limit: Infinity,
     concurrency: 1,
     retries: 2,
@@ -447,6 +464,7 @@ function parseArgs(argv) {
     if (arg === '--variants') result.variants = parseList(next(), VARIANTS, 'variant')
     else if (arg === '--suites') result.suites = parseList(next(), SUITES, 'suite')
     else if (arg === '--tracks') result.tracks = parseList(next(), TRACKS, 'track')
+    else if (arg === '--receipts-root') result.receiptsRoot = resolve(next())
     else if (arg === '--output-dir') result.outputDir = resolve(next())
     else if (arg === '--limit') result.limit = Number.parseInt(next(), 10)
     else if (arg === '--concurrency') result.concurrency = Number.parseInt(next(), 10)
@@ -456,6 +474,7 @@ function parseArgs(argv) {
     else if (arg === '--help' || arg === '-h') result.help = true
     else throw Error(`unknown argument: ${arg}`)
   }
+  result.outputDir ??= result.receiptsRoot ? join(result.receiptsRoot, 'reviews') : join(HERE, 'review-checkpoints', 'magpie')
   assert.ok(result.limit >= 0 && (Number.isFinite(result.limit) || result.limit === Infinity), 'invalid --limit')
   assert.ok(result.concurrency >= 1 && result.concurrency <= 3, '--concurrency must be 1..3')
   assert.ok(result.retries >= 0 && result.retries <= 6, '--retries must be 0..6')
@@ -468,6 +487,7 @@ function usage() {
   --variants A,B              variants (default A-F)
   --suites golden,acceptance  suites (default all three)
   --tracks fact,story         tracks (default all three)
+  --receipts-root PATH        independent batch with VARIANT/SUITE.zip or VARIANT/SUITE/*.json
   --output-dir PATH           append-only checkpoint directory
   --limit N                   maximum pending calls in this run
   --concurrency N             1..3, default 1
@@ -490,9 +510,10 @@ async function main() {
     return
   }
 
-  const state = loadReviewState(args.outputDir)
+  const state = loadReviewState(args.outputDir, !args.receiptsRoot)
   const tasks = collectTasks({
     variants: args.variants,
+    receiptsRoot: args.receiptsRoot,
     suites: args.suites,
     tracks: args.tracks,
     existing: state.existing,
@@ -524,7 +545,7 @@ async function main() {
     concurrency: args.concurrency,
   })
 
-  const refreshed = loadReviewState(args.outputDir)
+  const refreshed = loadReviewState(args.outputDir, !args.receiptsRoot)
   const [existing, checkpoints] = partitionState(refreshed)
   writeMerged(args.outputDir, existing, checkpoints)
   console.error(`completed=${completed} failed=${selected.length - completed}`)

@@ -5,7 +5,7 @@ Sol-7 从 `origin/main` 的实际祖先 `72149ad` 核对 2.1 差异与未跟踪�
 ## P1 叙事遗漏能越过核验或变成整题拒答
 
 - 触发与根因。旧路径只要保留句引用了主卡就能返回。核验报告无效、遗漏项未修复或修订未改善时，有根据的已知动作可能仍被漏掉。2.1 阻止直接返回无效或遗漏的报告，但旧版来源选择一度要求全数命中才保留任何答案，导致真实回合从可用证据退化到通用缺口。[Pi 复核与重选来源](../../apps/agent/src/exploration.ts#L704)
-- 复现与影响。历史怀表样本已回调结尾动作，讲述漏写“走出一格”。Final1 的 `naruto-awareness`（`a4d97991-c465-493e-aed6-82d5ac6bce76`）取得 `/assertion/13/as/naruto`，卡片明确说只听到规则、没听到结果，答复仍只称无法确认。因果和便当呼应两题也分别取得断言 16 和 17 后拒答。Final1 七道原始验收题中，A3 保留旧账和录像，仍漏掉带弹药赴约；A7 已回调开场但完全拒答。[图探针原回执](../../evals/story-fixture/graph-probe/after/tidepost-watch.json) · [Final1 黄金回执](../../evals/story-v21/final1/golden.zip) · [Final1 验收回执](../../evals/story-v21/final1/acceptance.zip)
+- 复现与影响。历史怀表样本已回调结尾动作，讲述漏写“走出一格”。Final1 的 `naruto-awareness`（`a4d97991-c465-493e-aed6-82d5ac6bce76`）取得 `/assertion/13/as/naruto`，卡片明确说只听到规则、没听到结果，答复仍只称无法确认。因果和便当呼应两题也分别取得断言 16 和 17 后拒答。Final1 七道原始验收题中，A3 保留旧账和录像，仍漏掉带弹药赴约；A7 已回调开场但完全拒答。[图探针原回执](../../evals/story-fixture/graph-probe/after/tidepost-watch.json) · [Final1 黄金回执](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-v21/final1/golden.zip) · [Final1 验收回执](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-v21/final1/acceptance.zip)
 - 修复与回归。提纲列出可证动作，审稿按原卡与摘句检查覆盖。修订不充分时由独立来源选择恢复有证据的动作或明确指出缺口。必须原样复跑怀表、归因、角色认知和故事讲述，旁测凭空添加因果、改写世界规则、暗泄剧情的负例。归档怀表保真单测通过，Final1 产品复核保留阻断。[保真回归](../../apps/agent/test/story-fidelity.test.mjs#L34)
 
 ## P1 混合引用关闭了 Gin 人物核验
@@ -33,7 +33,7 @@ go -C apps/api test ./internal/handler/reader -run 'Test(Rendition|MixedStoryRen
 ## P1 新读者措辞覆盖显式起点
 
 - 触发与根因。旧的新人讲述识别把含“新读者”的请求都限为本章开头两段，忽略“从木桩和便当开始”已经表明所要的故事段。[讲述范围识别](../../apps/api/internal/service/exploration/intent.go#L114) · [开场段落上限](../../apps/api/internal/service/exploration/story_time.go#L106)
-- 复现与影响。基线 `naruto-tell` 最终只引用 episode-1/2 并停在禁止喂食，关键的 episode-3 分便当片段因范围拦截未进入。修复后 Final1 真实回调包含断言 19（禁止和分享），答案仍只提木桩并跳到收尾，说明取证已改善而讲述未达标。[基线回执](../../evals/story-v21/baseline/golden.zip) · [Final1 黄金回执](../../evals/story-v21/final1/golden.zip)
+- 复现与影响。基线 `naruto-tell` 最终只引用 episode-1/2 并停在禁止喂食，关键的 episode-3 分便当片段因范围拦截未进入。修复后 Final1 真实回调包含断言 19（禁止和分享），答案仍只提木桩并跳到收尾，说明取证已改善而讲述未达标。[基线回执](../../evals/story-v21/baseline/golden.zip) · [Final1 黄金回执](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-v21/final1/golden.zip)
 - 修复与状态。分别识别明确开场、未指定起点的新人讲述、明确起点的讲述；前两类仍受开场和读者位置限制。隔离数据库探针同时验证明确木桩起点和 R08 开场边界。原始讲述题的语义与风格仍阻断发布。[隔离回归](../../apps/api/internal/service/exploration/story_test.go#L97)
 
 ## P1 跨语言回合可生成 Gin 拒绝的引用集合
@@ -52,8 +52,8 @@ Final1 七道原始验收题的回执门 5/7，语义联合 0/7，A4 和 A7 已�
 
 ## Final2 复核追加
 
-- 七道用户验收题回执门 4/7，联合通过 0/7。A3 补齐实际带弹药赴约及反事实例子，又把“其他可能”整体列为未知。A4 补齐星际殖民地与赏金行动，用单次追捕推断“能自行认定”的权限。A6 可用沉默与闪回说明本集的孤独感，其余维度仍缺明确边界。[Final2 验收回执](../../evals/story-v21/final2/acceptance.zip)
-- 火影独立语义 8/11 通过，三题部分通过。Naruto-awareness 有角色视角的回答，没答完整宣布的规则。Naruto-payoff 已讲清局部呼应，漏答远期伏笔。Naruto-tell 已保留禁令与分便当，加入固定原段未写的开场铃声，仍不能关闭讲述问题。[Final2 黄金回执](../../evals/story-v21/final2/golden.zip)
+- 七道用户验收题回执门 4/7，联合通过 0/7。A3 补齐实际带弹药赴约及反事实例子，又把“其他可能”整体列为未知。A4 补齐星际殖民地与赏金行动，用单次追捕推断“能自行认定”的权限。A6 可用沉默与闪回说明本集的孤独感，其余维度仍缺明确边界。[Final2 验收回执](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-v21/final2/acceptance.zip)
+- 火影独立语义 8/11 通过，三题部分通过。Naruto-awareness 有角色视角的回答，没答完整宣布的规则。Naruto-payoff 已讲清局部呼应，漏答远期伏笔。Naruto-tell 已保留禁令与分便当，加入固定原段未写的开场铃声，仍不能关闭讲述问题。[Final2 黄金回执](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-v21/final2/golden.zip)
 - P1 有效内容因超出单条目帽而整项丢失。Final2 A5 的提纲为同一有效小问提交七项合法候选，该上限为四的校验丢弃整项。A5 和 A7 的来源重选各提交六个真实句子索引，同样触发整项丢弃，两个回合拿到材料却没有公开答案。部分附加遗漏又把出处原词放进要求“题目中原词”的字段，连带影响已通过逐句证据的输出。修复方向是明确限制并保留合格的前缀，忽略无法绑定原问的附加建议，仍严格验证必要动作和逐字出处。用真实返回的七项提纲、六个索引和错放原词的组合做负例。尚待下一轮真实回执复核。[提纲校验](../../apps/agent/src/story-fidelity.ts#L55) · [来源重选校验](../../apps/agent/src/story-intelligence.ts#L228)
 
 ## Final3 独立复核
@@ -68,7 +68,7 @@ Final1 七道原始验收题的回执门 5/7，语义联合 0/7，A4 和 A7 已�
 | A6 孤独、自由与荒诞 | 部分 | 部分 | 部分 | 部分 | 沉默和闪回的局部证据已用上，将三个观感合并为未知，未解释其中有依据的关联。 |
 | A7 为新读者讲述 | 部分 | 失败 | 失败 | 部分 | 追捕与药的冲突形成悬念，随后重复原段并把时间倒回酒吧交易。 |
 
-末轮七题回执门 7/7，联合 3/7。火影十一题回执门 11/11，联合 7/11。后者真正补上便当呼应的远期限制和原始讲述中的便当动作，仍有已答时间线被附上整题部分缺口、选择题错置往事和错误前提题借旁支规则充数的问题。未在所评七问和火影题见作品身份、发行版或可读位置越界，故事时间混用是单独的事实错误。[Final3 黄金回执](../../evals/story-v21/final3/golden.zip) · [Final3 验收回执](../../evals/story-v21/final3/acceptance.zip)
+末轮七题回执门 7/7，联合 3/7。火影十一题回执门 11/11，联合 7/11。后者真正补上便当呼应的远期限制和原始讲述中的便当动作，仍有已答时间线被附上整题部分缺口、选择题错置往事和错误前提题借旁支规则充数的问题。未在所评七问和火影题见作品身份、发行版或可读位置越界，故事时间混用是单独的事实错误。[Final3 黄金回执](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-v21/final3/golden.zip) · [Final3 验收回执](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-v21/final3/acceptance.zip)
 
 ### P1 额外证明可以给未引用的动作报覆盖
 
@@ -78,7 +78,7 @@ Final1 七道原始验收题的回执门 5/7，语义联合 0/7，A4 和 A7 已�
 
 ### P1 读到过的早期认知被塞进较晚抉择
 
-Final3 `naruto-choice` 回合 `550fd532-ac92-41e7-bb2e-4fe8ab1ac5ca` 先说卡卡西已宣布三人不通过以及不得喂食的复考禁令，随即以早一章的断言 13 说“此时鸣人听到的还只是抢铃铛的规则”，没有听到结果。该卡的确曾发生在 `survival-test/episode-3` 两铃场景，不能作为 `kakashis-decision/episode-2` 开始的复考阶段状态。此题虽答对体力与队友两项动机，仍因时点矛盾判部分。邻近负例应禁止旧场景认知冒充本场视角；正例应保留在原场景能够回答的 `naruto-awareness`，并允许显式标明早晚变化的跨章回顾。[证据的时间和位置入口](../../apps/api/internal/service/exploration/story.go#L141) · [回合验证和问答结果](../../evals/story-v21/final3/golden.zip)
+Final3 `naruto-choice` 回合 `550fd532-ac92-41e7-bb2e-4fe8ab1ac5ca` 先说卡卡西已宣布三人不通过以及不得喂食的复考禁令，随即以早一章的断言 13 说“此时鸣人听到的还只是抢铃铛的规则”，没有听到结果。该卡的确曾发生在 `survival-test/episode-3` 两铃场景，不能作为 `kakashis-decision/episode-2` 开始的复考阶段状态。此题虽答对体力与队友两项动机，仍因时点矛盾判部分。邻近负例应禁止旧场景认知冒充本场视角；正例应保留在原场景能够回答的 `naruto-awareness`，并允许显式标明早晚变化的跨章回顾。[证据的时间和位置入口](../../apps/api/internal/service/exploration/story.go#L141) · [回合验证和问答结果](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-v21/final3/golden.zip)
 
 ## 最终候选确认轮
 

@@ -32,6 +32,7 @@ import { PinnedModelUnavailable, submitContentStep } from './durable-content.ts'
 import { readRequestText } from './request-body.ts'
 import { buildRuntimeUnderstanding, collectRuntimeEvidence } from './story-runtime-evidence.ts'
 import { reasonStoryUnderstanding, reasoningForTool } from './story-runtime-reasoning.ts'
+import { RUNTIME_ANSWER_LIMIT } from './story-runtime-narrative.ts'
 import { reviewStoryTracks } from './story-runtime-review.ts'
 import { storyTaskCheckpointStore } from './story-runtime-pi.ts'
 import { runRuntimePipeline } from './story-runtime-pipeline.ts'
@@ -769,6 +770,14 @@ function storyPiPhase(harness: Harness,input: Exploration,intent: StoryIntent,si
   return {phase,runtimePhase:withStoryRuntimeWire(phase,submit)}
 }
 
+function writingGap(english: boolean, events: {tool: SearchTool; count: number}[]) {
+  return {
+    answerStatus: 'gap' as const, gapCode: 'writing_failed',
+    answer: english ? 'Relevant sources were found, but this answer did not pass review. Please try again.' : '已找到相关出处，但这次回答未通过审核。请重试。',
+    cardIds: [] as string[], events,
+  }
+}
+
 async function answerStory(harness: Harness, conversation: Conversation, input: Exploration, intent: StoryIntent, signal: AbortSignal, storyProtocol: Turn['storyProtocol'], variant: RuntimeVariant) {
   const v21 = storyProtocol !== undefined
   const whole = storyProtocol === 22 || storyProtocol === 23
@@ -822,8 +831,9 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
     const events = [...retrieval?.events ?? []]
     const supplemental = (await harness.snapshot(turns,input.turnId,ctx))?.runtimeLookups ?? {}
     for (const {tool} of Object.values(supplemental)) events.push({tool,count:1})
-    if (!result) return {...storyGap(intent,english,retrieval?.primaryCardIds.length ? undefined : input.question),cardIds:[] as string[],events}
-    return {finalReviewed:true,answer:result.answer,cardIds:result.cardIds,artifact:artifactFor(result.parts),events}
+    if (!result) return {...storyGap(intent,english,retrieval?.primaryCardIds.length ? undefined : input.question),answerStatus:'gap' as const,cardIds:[] as string[],events}
+    if ('failure' in result) return writingGap(english, events)
+    return {finalReviewed:true,answerStatus:result.limited ? 'limited' as const : 'full' as const,answer:result.answer,cardIds:result.cardIds,artifact:artifactFor(result.parts),events}
   }
   const collected = await collectStory(harness,conversation,input,intent,signal,storyProtocol,variant)
   if (collected.early) return collected.early
@@ -1034,7 +1044,12 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
   }, ctx)
   // Keep completed reader-visible paragraphs stable across later editorial updates.
   const whole = storyProtocol === 22 || storyProtocol === 23
-  if (whole && completedStory) return JSON.parse(completedStory)
+  if (whole && completedStory) {
+    const saved = JSON.parse(completedStory)
+    if (variant === 'D' && [...saved.answer].length > RUNTIME_ANSWER_LIMIT)
+      return writingGap(!/\p{Script=Han}/u.test(input.question), saved.events)
+    return saved
+  }
   let conversation = await harness.conversation(conversationId, ctx)
   if (!conversation) throw Error('探索回合不存在')
   await conversation.commit(async tx => {

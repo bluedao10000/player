@@ -93,7 +93,7 @@ func TestExplorationGoldenLifecycle(t *testing.T) {
 		job   exploreJob
 		count int
 	}
-	attempts := make(chan attempt, 10)
+	attempts := make(chan attempt, 16)
 	interrupted := make(chan string, 1)
 	release := make(chan struct{})
 	releasePause := make(chan struct{})
@@ -104,8 +104,10 @@ func TestExplorationGoldenLifecycle(t *testing.T) {
 	gapCases := []struct{ question, code, want string }{
 		{"从阿澪的角度看，她亲眼看到什么？", "character_knowledge", "读到这里，还没有足够的出处确认这个角色当时知道什么。"},
 		{"What did Arei know at this point?", "character_knowledge", "The available material does not establish what this character knew at this point."},
+		{"从阿澪的角度看，她知道什么？", "writing_failed", "已找到相关出处，但这次回答未通过审核。请重试。"},
 		{"这部作品的导演是谁？", "character_knowledge", "这个细节还没法确认。"},
 	}
+	reviewedQuestions := map[string]string{"讲述阿澪的故事。": "full", "把阿澪的故事讲给没看过的人听。": "limited"}
 	counts := make(map[string]int)
 	var mu sync.Mutex
 	mock := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -143,6 +145,27 @@ func TestExplorationGoldenLifecycle(t *testing.T) {
 			json.NewEncoder(w).Encode(map[string]any{"answer": "伪造", "cardIds": []string{"made-up"}})
 			return
 		}
+		if grade, ok := reviewedQuestions[job.Question]; ok {
+			query := map[string]string{"turnId": job.Run, "tool": "get_context", "query": ""}
+			reply := request("POST", "/internal/exploration/tools", query, identity{token: job.ToolToken})
+			var found struct{ Cards []domain.Card }
+			if reply.Code != 200 || json.Unmarshal(reply.Body.Bytes(), &found) != nil {
+				t.Errorf("fixture lookup: %s", reply.Body)
+				w.WriteHeader(500)
+				return
+			}
+			for _, card := range found.Cards {
+				if card.Kind != "evidence" {
+					continue
+				}
+				ids := []string{card.ID}
+				json.NewEncoder(w).Encode(map[string]any{"answerStatus": grade, "finalReviewed": true, "answer": card.Text, "cardIds": ids, "artifact": exploreArtifact{Kind: "answer", Title: job.Question, Items: []exploreArtifactItem{{Label: "作品事实", Text: card.Text, CardIDs: ids}}}})
+				return
+			}
+			t.Errorf("no fixture evidence for %s", job.Question)
+			w.WriteHeader(500)
+			return
+		}
 		for _, tc := range gapCases {
 			if job.Question == tc.question {
 				if tc.want == "这个细节还没法确认。" && len(job.CastNames) != 0 {
@@ -151,7 +174,7 @@ func TestExplorationGoldenLifecycle(t *testing.T) {
 				if tc.want != "这个细节还没法确认。" && !slices.Contains(job.CastNames, "阿澪") {
 					t.Errorf("story dispatch missing edition cast: %v", job.CastNames)
 				}
-				json.NewEncoder(w).Encode(map[string]any{"answer": "伪造的无据结论", "cardIds": []string{}, "gapCode": tc.code})
+				json.NewEncoder(w).Encode(map[string]any{"answer": "伪造的无据结论", "cardIds": []string{}, "gapCode": tc.code, "answerStatus": "gap"})
 				return
 			}
 		}
@@ -305,20 +328,28 @@ func TestExplorationGoldenLifecycle(t *testing.T) {
 	assertResponse(request("POST", path, noEvidence, owner), 200)
 	refusal := awaitTurn(noEvidence.ID, "completed")
 	checkCards(insufficient, refusal)
-	if refusal.Answer != "这个细节还没法确认。" {
+	if refusal.AnswerStatus != nil || refusal.Answer != "这个细节还没法确认。" {
 		t.Fatalf("unsupported text must be replaced by the insufficiency response: %+v", refusal)
 	}
 	for _, tc := range gapCases {
 		gap := exploreInput{ID: eventID(), Question: tc.question, Chapter: insufficient.Chapter}
 		assertResponse(request("POST", path, gap, owner), 200)
 		result := awaitTurn(gap.ID, "completed")
-		if result.Answer != tc.want || string(result.Cards) != "[]" {
+		if result.AnswerStatus == nil || *result.AnswerStatus != "gap" || result.Answer != tc.want || string(result.Cards) != "[]" {
 			t.Fatalf("untrusted empty-evidence reply: %+v", result)
+		}
+	}
+	for question, grade := range reviewedQuestions {
+		submitted := exploreInput{ID: eventID(), Question: question, Chapter: input.Chapter}
+		assertResponse(request("POST", path, submitted, owner), 200)
+		turn := awaitTurn(submitted.ID, "completed")
+		if turn.AnswerStatus == nil || *turn.AnswerStatus != grade {
+			t.Fatalf("answer status lost: %+v", turn)
 		}
 	}
 	mu.Lock()
 	defer mu.Unlock()
-	if len(counts) != 5+len(gapCases) || counts[first.job.Run] != 2 {
+	if len(counts) != 5+len(gapCases)+len(reviewedQuestions) || counts[first.job.Run] != 2 {
 		t.Fatalf("unexpected Pi dispatch counts: %+v", counts)
 	}
 }

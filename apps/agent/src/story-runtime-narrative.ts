@@ -178,6 +178,16 @@ export async function planRuntimeStory(state: StoryUnderstandingState, reasoning
   return { strategy, beats: [], blocked:true }
 }
 
+export const RUNTIME_ANSWER_LIMIT = 6000
+
+export function renderRuntimeAnswer(parts: readonly Segment[]) {
+  return parts.map(part => part.text).join('\n\n')
+}
+
+export function runtimeAnswerFits(parts: readonly Segment[]) {
+  return [...renderRuntimeAnswer(parts)].length <= RUNTIME_ANSWER_LIMIT
+}
+
 export function parseRuntimeSegments(raw: unknown, state: StoryUnderstandingState, intent: StoryIntent): Segment[] {
   if (!record(raw) || !Array.isArray(raw.segments) || !raw.segments.length || raw.segments.length > 12) return []
   const visible = new Map(state.evidence.filter(row => row.reader_visibility === 'visible'
