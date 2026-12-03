@@ -1,9 +1,0 @@
-{
-  "attempts": 868,
-  "httpAndOutcomeCounts": {
-    "200": 868
-  },
-  "receiptsWithUsage": 865,
-  "firstStarted": "2026-12-03T03:53:30.301Z",
-  "lastFinished": "2026-12-03T04:49:33.051Z"
-}

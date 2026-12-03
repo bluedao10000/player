@@ -1,3 +1,5 @@
+import { asRecord } from './record.ts'
+
 // Keep the provider's structured diagnostics. Free-text errors can echo prompts,
 // signed URLs or credentials, so store a normalized message for known classes.
 function field(value: unknown) {
@@ -8,9 +10,7 @@ function field(value: unknown) {
     : undefined
 }
 function record(value: unknown): Record<string, unknown> {
-  return value && typeof value === 'object' && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
-    : {}
+  return asRecord(value) ?? {}
 }
 
 export function mediaRequestId(response: Response, ark: boolean) {

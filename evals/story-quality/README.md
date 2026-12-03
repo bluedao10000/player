@@ -1,6 +1,6 @@
 # 故事讲述质量验收
 
-对照基线是 `main@606f0a6` 中的第七轮。固定三套原题沿用原版快照、题目和计分器，分别有 34、7、10 题。回执、逐答语义、七维中的最终质量，以及讲述题的读者体验分别报告。每道题以读者实际收到的全文和引用评分，并绑定回合 ID 和正文 SHA-256。[原题及计分器](../story-v2) · [第七轮回执与评语](../story-v21/whole7)
+对照基线是 `main@606f0a6` 中的第七轮。固定三套原题沿用原版快照、题目和计分器，分别有 34、7、10 题。回执、逐答语义、七维中的最终质量，以及讲述题的读者体验分别报告。每道题以读者实际收到的全文和引用评分，并绑定回合 ID 和正文 SHA-256。[原题及计分器](../story-v2) · [第七轮回执与评语](https://github.com/bluedao10000/player/tree/4fd19e1a25269b27d1f08a36728bbdc8812d4848/evals/story-v21/whole7)
 
 ## 验收重点
 
@@ -11,4 +11,4 @@
 
 文本基准覆盖《星际牛仔》前十集、《火影忍者》前五集和《潮汐邮局》两篇。现有 A6、R09 的风格卡记录叙事手法，A7 只有文本来源，三题的工具回执都没有画面或音轨。讲述时可以选择节奏与侧重点。具体镜头、配乐及作品整体视觉风格需要相应的可核验证据。
 
-[本轮复核报告](../../docs/knowledge-v21/storytelling-quality.md) 记录各次独立运行、八道重点题和七道保护题的逐项变化。[最终 51 题对照](final/comparison.md) 保留读者实际收到的全文。
+[本轮复核报告](https://github.com/bluedao10000/player/blob/4fd19e1a25269b27d1f08a36728bbdc8812d4848/docs/knowledge-v21/storytelling-quality.md) 记录各次独立运行、八道重点题和七道保护题的逐项变化。[最终 51 题对照](https://github.com/bluedao10000/player/blob/4fd19e1a25269b27d1f08a36728bbdc8812d4848/evals/story-quality/final/comparison.md) 保留读者实际收到的全文。

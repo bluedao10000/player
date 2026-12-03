@@ -1,3 +1,4 @@
+import { asRecord } from './record.ts'
 import { createHash } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 import type { Assertion } from './story-intelligence.ts'
@@ -19,10 +20,6 @@ export type RuntimeEvidenceContext = {
   workVersion: string
   primaryCardIds: readonly string[]
   candidates: readonly { card: Assertion; evidence: StoryEvidence }[]
-}
-
-function record(value: unknown): Record<string, unknown> | undefined {
-  return value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined
 }
 
 function finite(value: unknown): number | null {
@@ -141,7 +138,7 @@ function proposition(card: Assertion, quote = card.text): StoryPredicate {
 }
 
 function optionalRows(value: unknown, limit: number): Record<string, unknown>[] {
-  return Array.isArray(value) ? value.slice(0, limit).map(record)
+  return Array.isArray(value) ? value.slice(0, limit).map(asRecord)
     .filter((item): item is Record<string, unknown> => item !== undefined) : []
 }
 
@@ -162,7 +159,7 @@ const eventDomains = new Set(['passage', 'event', 'timeline', 'decision', 'relat
 
 function extractedEvent(row: Record<string, unknown>, card: Assertion): ExtractedEvent | undefined {
   const quote = exactQuote(row.quote, card)
-  const argumentsByRole = record(row.arguments)
+  const argumentsByRole = asRecord(row.arguments)
   const predicate = row.predicate
   if (!quote || typeof predicate !== 'string' || !predicate.trim() || !quote.includes(predicate) || !argumentsByRole) return
   const roles = Object.entries(argumentsByRole)
@@ -208,7 +205,7 @@ export async function buildRuntimeUnderstanding(context: RuntimeEvidenceContext,
   const facts = context.candidates.filter(({ evidence }) => evidence.evidence_type === 'grounded')
   const needsExtraction = facts.some(({ card }) => eventDomains.has(card.domain))
     || context.candidates.some(({ card }) => card.assertionType === 'interpretation' && category(card))
-  const report = extract && facts.length && needsExtraction ? record(await extract(extractionInstructions, {
+  const report = extract && facts.length && needsExtraction ? asRecord(await extract(extractionInstructions, {
     question, workVersion: context.workVersion,
     receipts: context.candidates.map(({ card, evidence }) => ({
       id: card.id, text: evidence.source_text, domain: card.domain, predicate: card.predicate,

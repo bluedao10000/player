@@ -77,6 +77,17 @@ var (
 	ReadCompletenessResults              = completenessQueries["ReadCompletenessResults"]
 )
 
+//go:embed growth.queries
+var growthSource string
+
+var growthQueries = resources.Statements(growthSource)
+
+var (
+	GrowthCounts         = growthQueries["GrowthCounts"]
+	SeedGrowthPurchases  = growthQueries["SeedGrowthPurchases"]
+	GrowthPurchaseTotals = growthQueries["GrowthPurchaseTotals"]
+)
+
 //go:embed media.queries
 var mediaSource string
 

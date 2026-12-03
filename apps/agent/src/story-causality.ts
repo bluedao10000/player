@@ -1,3 +1,4 @@
+import { isRecord } from './record.ts'
 import type { Assertion, Segment } from './story-intelligence.ts'
 
 type Phase = (stage: string, instructions: string, role: 'verifier', payload: unknown) => Promise<unknown>
@@ -21,10 +22,6 @@ const causalExpressions = [
   /\b(?:learn(?:s|ed|t)?|found out|finds out|realiz(?:e[sd]?|ing)|(?:now|only then) (?:knew|knows)|discover(?:s|ed))\b/iu,
 ]
 const relations = new Set(['cause','knowledge','plan','action','sequence','reading','hypothesis','limit'])
-
-function record(value: unknown): value is Record<string,unknown> {
-  return typeof value==='object' && value!==null && !Array.isArray(value)
-}
 
 function excerpt(text: string, value: unknown) {
   if (typeof value!=='string') return ''
@@ -168,18 +165,18 @@ export async function checkCausality(stage: string, question: string, segments: 
   return assess(repaired) ?? ['请逐段用实际所引出处核对所知、原有打算、实际行动与因果。保留已证实的部分，只限定出处没有连起来的关系。']
 
   function assess(report: unknown): string[] | undefined {
-    if (!record(report) || !Array.isArray(report.rows) || report.rows.length!==paragraphs.length) return
+    if (!isRecord(report) || !Array.isArray(report.rows) || report.rows.length!==paragraphs.length) return
     const seen = new Set<number>()
     const issues: string[] = []
     for (const row of report.rows) {
-      if (!record(row)) return
+      if (!isRecord(row)) return
       const item = paragraphs.find(paragraph=>paragraph.i===row.i)
       if (!item || seen.has(item.i)) return
       seen.add(item.i)
       if (row.ok===true) {
         if (!Array.isArray(row.proofs) || !row.proofs.length) return
         for (const proof of row.proofs) {
-          if (!record(proof) || typeof proof.relation!=='string' || !relations.has(proof.relation) ||
+          if (!isRecord(proof) || typeof proof.relation!=='string' || !relations.has(proof.relation) ||
               typeof proof.source!=='number' || !Number.isInteger(proof.source)) return
           const source = item.sources[proof.source]
           const quote = source && anchor(source.text,proof.quote,proof.sourceSentence)
@@ -194,9 +191,9 @@ export async function checkCausality(stage: string, question: string, segments: 
           if (proof.relation==='cause' && !factual(source)) {
             issues.push(`第 ${item.i+1} 段的“${[...claim].slice(0,75).join('')}”：请引用明确连起原因与结果的作品原文或有原文依据的已审事实断言，或把有据推测和已证事实分开。`)
           } else if (proof.relation==='cause') {
-            const basis = record(proof.decisionBasis) && typeof proof.decisionBasis.source==='number' &&
+            const basis = isRecord(proof.decisionBasis) && typeof proof.decisionBasis.source==='number' &&
               Number.isInteger(proof.decisionBasis.source) ? item.sources[proof.decisionBasis.source] : undefined
-            const extra = basis && factual(basis) && record(proof.decisionBasis) ? excerpt(basis.text,proof.decisionBasis.quote) : ''
+            const extra = basis && factual(basis) && isRecord(proof.decisionBasis) ? excerpt(basis.text,proof.decisionBasis.quote) : ''
             const weak = sequenceMotiveIssue(item.text,quote,item.sources,extra)
             if (weak) issues.push(`第 ${item.i+1} 段的“${[...claim].slice(0,75).join('')}”：${weak}`)
           }

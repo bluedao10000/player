@@ -4,7 +4,7 @@
 
 基线提交为 61e8ea2。读者请求从 Gin 到 exploration.ts 的 answerStory。Pi 的 collect 调用领域工具，代码在主工具未命中时执行限定扫描，并按阅读位置补取 get_context。selectStoryEvidence 选出本回合可见的卡。其后 makeStoryBrief、wholeAnswer 内的计划、写作、连续性、因果、叙事和事实核验各自接收不同的裁剪结果。审核阶段的 Pi 会话没有工具。问题出在各次审核和重写重新解释同一组材料，以及初稿、摘录和末次定点修订看到的证据范围不同。Pi 的请求 ID 可以恢复单次模型调用，但没有贯穿所有阶段的事件、角色认知与关系快照。
 
-A7 能取回酒吧交易受阻和用药突围，交付文本重复突围动作，两条追捕线的切换也影响阅读。R06 交代赴约线索，漏掉后续实际教堂交战。R09 指明坠落者，却未说明两人沉默怎样影响关系。以上是最终正文和引用可确认的问题；由此推断本轮应分别检查叙述位置、行动状态和关系后果。[三套题的基线正文](../story-quality/final/comparison.md)
+A7 能取回酒吧交易受阻和用药突围，交付文本重复突围动作，两条追捕线的切换也影响阅读。R06 交代赴约线索，漏掉后续实际教堂交战。R09 指明坠落者，却未说明两人沉默怎样影响关系。以上是最终正文和引用可确认的问题；由此推断本轮应分别检查叙述位置、行动状态和关系后果。[三套题的基线正文](https://github.com/bluedao10000/player/blob/4fd19e1a25269b27d1f08a36728bbdc8812d4848/evals/story-quality/final/comparison.md)
 
 ## 对照设计
 
@@ -65,13 +65,13 @@ node evals/story-runtime/review_magpie.mjs --limit 12 --concurrency 1 --retries 
 完成后，合并文件位于 `review-checkpoints/magpie/{fact,story,story-cross}.json`。
 评分时可为每份票各传一次 `grade.py --editorial`。
 
-早期试跑、单题探针和当时的独立读稿可在[历史评测目录](https://github.com/bluedao10000/player/tree/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-runtime)复查。试跑及恢复轮汇总可用 `compare.py --trial` 和 `compare.py --recovery` 从保留的分数重建。
+早期试跑、单题探针和当时的独立读稿可在[历史评测目录](https://github.com/bluedao10000/player/tree/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-runtime)复查。试跑及恢复轮汇总可用 `compare.py --trial` 和 `compare.py --recovery` 从 `historical-grades.json.gz` 重建。新生成的同名评分优先使用。指定其他 `--grades` 目录时只读取该目录。
 
-直连 DeepSeek 的额度耗尽后结束了该批实验。旧终态回执和冷重放结果保存在本目录及 confirmed 子目录。Magpie 的模型通过同一条火山路由重跑 A 到 F；它的结果保存在 magpie 子目录。供应商未提供美元费用时记录为未知。网关响应 token 与 Pi 耗时仍可比较。端到端时间受并发和限流影响。
+直连 DeepSeek 的额度耗尽后结束了该批实验。旧终态回执保存在本目录及 confirmed 子目录。运行上面的 verify 命令可重建冷重放结果。Magpie 的模型通过同一条火山路由重跑 A 到 F；它的结果保存在 magpie 子目录。供应商未提供美元费用时记录为未知。网关响应 token 与 Pi 耗时仍可比较。端到端时间受并发和限流影响。
 
 ## Magpie 固定题复查
 
-以各变体首次归档的 51 个回合为分母，重建的[分套题报告](comparison-magpie.md)覆盖 306 个回合。D 的黄金题有 13 道联合失败，21 道仍待评，即使待评题全部通过也达不到 29/34。D 的七问全部联合失败。修订后的实现需要新回合验收。
+以各变体首次归档的 51 个回合为分母，重建的[分套题报告](https://github.com/bluedao10000/player/blob/4fd19e1a25269b27d1f08a36728bbdc8812d4848/evals/story-runtime/comparison-magpie.md)覆盖 306 个回合。D 的黄金题有 13 道联合失败，21 道仍待评，即使待评题全部通过也达不到 29/34。D 的七问全部联合失败。修订后的实现需要新回合验收。
 
 逐题阅读 D 的 [回归题首发回执](magpie/D/regression-v21.zip)可以定位以下行为。此表记录一次独立读稿，双轨正式结果以绑定同一正文的原始票为准。
 
@@ -82,7 +82,7 @@ node evals/story-runtime/review_magpie.mjs --limit 12 --concurrency 1 --retries 
 | R08 第一集开场 | 两段介绍悬赏对象和携药逃亡，只引用开场卡。酒吧交易受阻和突围都没有进入正文。 |
 | R09 整体风格 | 第四段把搭档各自沉默与坠落时的闪回联系起来，给出了具体风格依据。前三段大幅回顾剧情，结论适用范围仍限于该集。 |
 
-独立校准另用原创的舱门短文做了三组真实模型调用。向两轨额外强调职责后，对照样本三票通过，单一事实错误却被两名读稿人同时判为叙事失败，单一叙事重复也被事实审核判为失败。候选提示没有改善越界评判，运行时沿用原提示。[候选提示的九次调用回执](magpie/calibration-role-boundaries.json)
+独立校准另用原创的舱门短文做了三组真实模型调用。向两轨额外强调职责后，对照样本三票通过，单一事实错误却被两名读稿人同时判为叙事失败，单一叙事重复也被事实审核判为失败。候选提示没有改善越界评判，运行时沿用原提示。[候选提示的九次调用回执](https://github.com/bluedao10000/player/blob/4fd19e1a25269b27d1f08a36728bbdc8812d4848/evals/story-runtime/magpie/calibration-role-boundaries.json)
 
 ## 回答交付状态
 

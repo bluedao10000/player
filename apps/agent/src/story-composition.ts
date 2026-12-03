@@ -1,3 +1,4 @@
+import { isRecord } from './record.ts'
 import {finalSources} from './story-final-review.ts'
 import {scopedStyleProfile, sourcePassages, type Assertion, type Segment} from './story-intelligence.ts'
 
@@ -37,10 +38,6 @@ export const storyComposerInstructions = [
   '若收到 storyCritique，其中的候选引文定位要改的地方，来源引文用于核对动作。按具体 revision 重组段落和结尾，保留证据与必要信息。照原有 JSON 段落和引用格式返回。',
 ].join('\n')
 
-function record(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === 'object' && !Array.isArray(value)
-}
-
 function shortText(value: unknown, max: number, min = 2): value is string {
   return typeof value === 'string' && value === value.trim() && value.length >= min && [...value].length <= max
 }
@@ -50,7 +47,7 @@ function oneOf<const T extends readonly string[]>(value: unknown, valid: T): val
 }
 
 function readAnchor(value: unknown, cards: Assertion[]): Anchor | undefined {
-  if (!record(value) || typeof value.source !== 'number' || !Number.isInteger(value.source)) return
+  if (!isRecord(value) || typeof value.source !== 'number' || !Number.isInteger(value.source)) return
   const card = cards[value.source]
   if (!card) return
   const quote = typeof value.passage === 'number' && Number.isInteger(value.passage)
@@ -68,7 +65,7 @@ function precedingIdentity(actor: Anchor, action: Anchor, cards: Assertion[]) {
 }
 
 function readBeat(value: unknown, cards: Assertion[], index: number): Beat | undefined {
-  if (!record(value) || !shortText(value.actor, 60, 1) || !shortText(value.action, 100) ||
+  if (!isRecord(value) || !shortText(value.actor, 60, 1) || !shortText(value.action, 100) ||
       !oneOf(value.transition, ['start', 'continue', 'contrast', 'backstory', 'turn']) ||
       (index === 0) !== (value.transition === 'start')) return
   const anchor = readAnchor(value, cards)
@@ -90,10 +87,10 @@ function readBeat(value: unknown, cards: Assertion[], index: number): Beat | und
 const unboundPronoun = /^(?:他|她|它|他们|她们|它们|两人|二人|双方|he|she|they|the two|the pair)$/iu
 
 function readPlan(value: unknown, cards: Assertion[], primaryIds: string[]): StoryCompositionPlan | undefined {
-  if (!record(value) || !oneOf(value.frame, ['pursuit', 'choice', 'discovery', 'reversal', 'confrontation', 'local']) ||
+  if (!isRecord(value) || !oneOf(value.frame, ['pursuit', 'choice', 'discovery', 'reversal', 'confrontation', 'local']) ||
       !Array.isArray(value.beats) || !value.beats.length || value.beats.length > 6 ||
-      !record(value.ending) || !oneOf(value.ending.mode, ['resolve', 'open', 'local']) ||
-      !record(value.style) || !oneOf(value.style.pace, ['quick', 'steady', 'measured']) ||
+      !isRecord(value.ending) || !oneOf(value.ending.mode, ['resolve', 'open', 'local']) ||
+      !isRecord(value.style) || !oneOf(value.style.pace, ['quick', 'steady', 'measured']) ||
       !oneOf(value.style.register, ['direct', 'conversational', 'restrained'])) return
   const beats: Beat[] = []
   for (const beat of value.beats) {
@@ -108,7 +105,7 @@ function readPlan(value: unknown, cards: Assertion[], primaryIds: string[]): Sto
     if (base.ending.mode === 'local' && value.conflict == null && beats.length <= 3) return base
     return
   }
-  if (!record(value.conflict) || !Array.isArray(value.conflict.beats) || value.conflict.beats.length !== 2) return
+  if (!isRecord(value.conflict) || !Array.isArray(value.conflict.beats) || value.conflict.beats.length !== 2) return
   const [left, right] = value.conflict.beats
   if (!Number.isInteger(left) || !Number.isInteger(right) || !beats[left] || !beats[right] ||
       beats[left].quote === beats[right].quote) return
@@ -166,7 +163,7 @@ export async function planStoryComposition({question, language, context, cards, 
     const response = await phase('story-plan-encounter',
       '仅依所列原文核对这两位行动者是否确实发生了该场互动。共同目的地、多方分别追踪同一对象、打算或假设相遇均不等于已会面。候选句含有两人姓名也不够。只在确实发生时输出 {"observed":true,"action":"原句中逐字的当场互动动作"}，其余输出 {"observed":false}。',
       'verifier',{question,actors,source:{index:source.source,text:cards[source.source].text},quote:source.quote})
-    if (record(response) && response.observed === true && shortText(response.action,120) &&
+    if (isRecord(response) && response.observed === true && shortText(response.action,120) &&
         source.quote.includes(response.action) && !actors.includes(response.action)) return plan
     return {...plan,conflict:{beats:link.beats}}
   }
@@ -179,7 +176,7 @@ export async function planStoryComposition({question, language, context, cards, 
   // Preserve independently anchored beats, dropping the rejected interpretation
   // of how they relate. A local plan can still give a new reader a scene.
   for (const candidate of [repaired,report]) {
-    if (!record(candidate) || !Array.isArray(candidate.beats)) continue
+    if (!isRecord(candidate) || !Array.isArray(candidate.beats)) continue
     const anchored = candidate.beats.slice(0,6).flatMap((value,index)=>readBeat(value,cards,index) ?? [])
     const primary = anchored.find(beat=>primaryIds.includes(cards[beat.source].id))
     if (!primary) continue
@@ -250,14 +247,14 @@ const critiqueInstructions = [
 
 function readReview(report: unknown, items: Segment[], cards: Assertion[], cited: Set<number>): CompositionReview {
   const unavailable: CompositionReview = {status:'unavailable', issues:[]}
-  if (!record(report) || !record(report.checks) || !Array.isArray(report.issues) || report.issues.length > dimensions.length) {
+  if (!isRecord(report) || !isRecord(report.checks) || !Array.isArray(report.issues) || report.issues.length > dimensions.length) {
     return unavailable
   }
   const checks = report.checks
   if (dimensions.some(dimension => typeof checks[dimension] !== 'boolean')) return unavailable
   const issues: StoryCompositionIssue[] = []
   for (const row of report.issues) {
-    if (!record(row) || !oneOf(row.dimension, dimensions) || checks[row.dimension] !== false ||
+    if (!isRecord(row) || !oneOf(row.dimension, dimensions) || checks[row.dimension] !== false ||
         typeof row.segment !== 'number' || !Number.isInteger(row.segment) || !items[row.segment] ||
         !shortText(row.excerpt, 200) || !items[row.segment].text.includes(row.excerpt) ||
         !shortText(row.revision, 320) || !Array.isArray(row.sources) || !row.sources.length || row.sources.length > 2) {
