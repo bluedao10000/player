@@ -56,15 +56,7 @@ evals/.venv/bin/deepeval test run evals/test_reader_answer.py
 加用例只需在 `dataset.py` 的 `SPECS` 追加一条：`work` / `chapter` / `scene` 三个 slug 取自公开接口，
 `expected` 写人工参考答案。
 
-## 文件
-
-- `app.py` — 被测应用，以内容模型根据证据生成回答
-- `prompts.py` — 逐条抄自 `exploration.ts` 的系统提示词（唯一改动见文件头注释）
-- `judge.py` — DeepEval 裁判模型
-- `model.mjs` — 复用生产配置选择模型、凭据与协议
-- `dataset.py` — 用例与证据卡，`prefetch()` 并行跑一遍应用
-- `metrics.py` — 指标定义，含自定义 `CitationGroundingMetric`
-- `test_reader_answer.py` — pytest 套件，`deepeval test run` 入口
+[回答应用](app.py) · [评测提示词](prompts.py) · [指标实现](metrics.py) · [测试入口](test_reader_answer.py)
 
 ## 首跑基线（2026-12-02）
 

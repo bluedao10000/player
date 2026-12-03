@@ -19,7 +19,7 @@
 - iOS Dev 模拟器构建成功。iPhone 17e、iOS 27.2 上，《潮汐邮局》的收藏、回跳正文第二段和重启恢复用例通过，40.399 秒。作品/酒吧场景探索入口及登录提示用例通过，25.936 秒。此用例初次因测试副本缺公开故事线导航失败，从已公开样本补回导航关系后复跑成功。邮件登录后的整段原生模型对话和真机发布不在本次已验路径内。[原生 UI 测试](../../apps/ios/Tests/ReadingTests.swift)
 - 评分工具单测 11/11。冻结的黄金题、七问、历史 findings、原图题和 before/after 回执与起点提交内容相同。扫描实际 ZIP 未发现认证头、工具凭据或 API key 字段。PostgreSQL 继续保存最终业务答复，Pi SQLite 仅在本机进行升级重放。
 
-在已设置独立数据库连接并安装 Chromium 的环境，从根目录运行。[数据库与浏览器准备方法](../开发规范.md)
+在已设置独立数据库连接并安装 Chromium 的环境，从根目录运行。[数据库与浏览器准备方法](../运维手册.md#隔离回归)
 
 ~~~sh
 GOFLAGS=-p=1 FOLIO_RUN_BROWSER_TESTS=1 FOLIO_RUN_MEDIA_INTEGRATION=1 npm run check

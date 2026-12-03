@@ -1,6 +1,6 @@
-# Folio World Engine · Codex 实施计划
+# Folio World Engine · 分阶段实施提案
 
-基线 `d3f943018d2001fc4c461f5cd25ed9797ea39825`。下面的文件名用仓库根目录相对路径。「修改」指已有生产入口，「新增」指拟建文件。每个阶段门单独签收。Codex 首批只实施 P1.1，提交隔离库证据供评审，通过后才开始 P1.2。后续阶段分别排队。以下阶段是开发提案，本轮产物在 `docs/world-engine/`。正式迁移、公开开关和上线各由其实施任务验收。
+基线 `d3f943018d2001fc4c461f5cd25ed9797ea39825`。下面的文件名用仓库根目录相对路径。「修改」指已有生产入口，「新增」指拟建文件。每个阶段门单独签收。P1.2 的准入条件是 P1.1 的隔离库结果通过评审。以下阶段是开发提案，本轮产物在 `docs/world-engine/`。正式迁移、公开开关和上线各由其实施任务验收。
 
 实施协议：[P1 SQL](p1-ddl.sql) · [数据库和 HTTP](p1-storage-api.md) · [生产、运行时和测试](p0.5-engineering-spec.md) · [Blueprint 与模板试验](archetypes-and-compatibility.md) · [六个读者界面](p0.5-experience-spec.md)。业务事实写 PostgreSQL。Pi 持久化执行状态。发布头只引用已经验收并可读取的包。[验收追溯矩阵](acceptance-matrix.md) 记录各阶段的检查。P1、P2B 的数据库集成测试使用隔离 PostgreSQL 和受控假模型，保持现有作品行、版本、作者与章节锚点可读。
 
