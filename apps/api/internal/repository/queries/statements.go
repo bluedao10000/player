@@ -1,6 +1,8 @@
 // Package queries reads named SQL fragments from embedded text catalogs.
 package queries
 
+//go:generate python3 generate.py
+
 import "strings"
 
 func Statements(source string) map[string]string {

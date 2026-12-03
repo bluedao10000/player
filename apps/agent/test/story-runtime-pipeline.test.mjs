@@ -72,7 +72,7 @@ test('an unsupported fallback is withheld when the story reviewers approve its p
     if (id === 'runtime-compose' || id === 'runtime-limited' || id.startsWith('runtime-repair')) return draft
     return id.endsWith('-facts') ? rejected(payload.criteria, 'accuracy', 0) : clean(payload.criteria)
   }
-  assert.equal(await runRuntimePipeline({ ...input, checkpointStore: store, phase }), undefined)
+  assert.deepEqual(await runRuntimePipeline({ ...input, checkpointStore: store, phase }), { failure: 'writing_failed' })
   const review = (await store.load(input.taskId)).journal.at(-1).value
   assert.equal(review.limited, true)
   assert.equal(review.rounds.at(-1).fact.pass, false)
@@ -298,7 +298,7 @@ test('a failed limited repair keeps the independently valid segment instead of r
   assert.equal(out.answer, 'The gate is closed.')
 })
 
-test('a storytelling fallback is withheld when its fact track passes but a blind story track fails', async () => {
+test('a factual fallback for a failed story remains limited and retains the failed story vote', async () => {
   const store = new MemoryStoryTaskCheckpointStore()
   const storyInput = {
     ...input,
@@ -313,9 +313,61 @@ test('a storytelling fallback is withheld when its fact track passes but a blind
       return rejected(payload.criteria, 'opening', 0)
     return clean(payload.criteria)
   }
-  assert.equal(await runRuntimePipeline({ ...storyInput, phase, checkpointStore: store }), undefined)
+  const output = await runRuntimePipeline({ ...storyInput, phase, checkpointStore: store })
+  assert.equal(output.limited, true)
+  assert.equal(output.answer, card.text)
   const review = (await store.load(storyInput.taskId)).journal.at(-1).value
   assert.equal(review.limited, true)
   assert.equal(review.rounds.at(-1).fact.pass, true)
   assert.equal(review.rounds.at(-1).story.pass, false)
+})
+
+test('compresses a 6001-code-point draft before review and replays a 6000-code-point answer without calls', async () => {
+  const store = new MemoryStoryTaskCheckpointStore()
+  const exact = Array.from({ length: 5 }, (_, i) => part('🌟'.repeat(i === 4 ? 1192 : 1200)))
+  const over = exact.map((p, i) => i === 4 ? part(p.text + '🌟') : p)
+  let compressions = 0
+  async function phase(id, _, role, payload) {
+    if (id.startsWith('runtime-plan')) return { beats: [] }
+    if (id === 'runtime-compose') return { segments: over }
+    if (id.endsWith('-compress')) {
+      compressions++
+      assert.equal([...payload.draft.map(p => p.text).join('\n\n')].length, 6001)
+      return { segments: exact }
+    }
+    assert.deepEqual(payload.items, exact)
+    return clean(payload.criteria)
+  }
+  const args = { ...input, checkpointStore: store, phase }
+  const output = await runRuntimePipeline(args)
+  assert.equal([...output.answer].length, 6000)
+  assert.equal(compressions, 1)
+  const replay = { ...args, phase: () => assert.fail('unexpected model call') }
+  assert.deepEqual(await runRuntimePipeline(replay), output)
+  const checkpoint = structuredClone(await store.load(args.taskId))
+  checkpoint.journal.at(-1).value.parts = over
+  await store.save(args.taskId, checkpoint)
+  assert.deepEqual(await runRuntimePipeline(replay), { failure: 'writing_failed' })
+})
+
+test('an oversized compression falls back to independently checked facts and drops its unused citations', async () => {
+  const auxiliary = { ...card, id: 'fixture/1/assertion/2' }
+  const parts = Array.from({ length: 6 }, () => ({ ...part('🌟'.repeat(1000)), cardIds: [auxiliary.id] }))
+  const calls = []
+  async function phase(id, _, role, payload) {
+    calls.push(id)
+    if (id.startsWith('runtime-plan')) return { beats: [] }
+    if (id === 'runtime-compose' || id.endsWith('-compress')) return { segments: parts }
+    if (id === 'runtime-limited') return { segments: [part(card.text)] }
+    assert.match(id, /limited-review/)
+    assert.deepEqual(payload.items, [part(card.text)])
+    return clean(payload.criteria)
+  }
+  const store = new MemoryStoryTaskCheckpointStore()
+  const args = { ...input, cards: [card, auxiliary], checkpointStore: store, phase }
+  const output = await runRuntimePipeline(args)
+  assert.equal(output.answer, card.text)
+  assert.equal(output.limited, true)
+  assert.deepEqual(output.cardIds, [card.id])
+  assert.equal(calls.filter(id => id.endsWith('-compress')).length, 1)
 })

@@ -16,6 +16,7 @@ import (
 	"slices"
 	"strings"
 	"time"
+	"unicode"
 	"unicode/utf8"
 
 	q "anime-agent/api/internal/repository/queries/reader"
@@ -226,7 +227,7 @@ func (s service) executeExploration(reader string, job exploreJob) {
 	if reply.Artifact == nil {
 		artifact = nil
 	}
-	tag, writeErr := s.db.Exec(writeCtx, q.Exploration["Finish"], job.Run, job.attempt, status, reply.Answer, raw, artifact)
+	tag, writeErr := s.db.Exec(writeCtx, q.Exploration["Finish"], job.Run, job.attempt, status, reply.Answer, raw, artifact, reply.AnswerStatus)
 	if writeErr != nil {
 		log.Printf("exploration %s could not finalize: %v", job.Run, writeErr)
 		return
@@ -270,7 +271,8 @@ func (s service) runExploration(ctx context.Context, reader string, job exploreJ
 		return explorationReply{}, resp.StatusCode == 202 || resp.StatusCode == 502 || resp.StatusCode == 503 || resp.StatusCode == 504, fmt.Errorf("agent HTTP %d", resp.StatusCode)
 	}
 	var out struct {
-		FinalReviewed bool `json:"finalReviewed"`
+		FinalReviewed bool   `json:"finalReviewed"`
+		AnswerStatus  string `json:"answerStatus"`
 		GapCode       string
 		Answer        string
 		CardIDs       []string
@@ -280,6 +282,19 @@ func (s service) runExploration(ctx context.Context, reader string, job exploreJ
 	body, err := io.ReadAll(io.LimitReader(resp.Body, maxReplyBytes+1))
 	if err != nil || len(body) > maxReplyBytes || json.Unmarshal(body, &out) != nil || strings.TrimSpace(out.Answer) == "" || utf8.RuneCountInString(out.Answer) > 6000 || len(out.CardIDs) > 16 {
 		return explorationReply{}, false, errors.New("invalid exploration answer")
+	}
+	switch out.AnswerStatus {
+	case "":
+	case "full", "limited":
+		if !out.FinalReviewed || len(out.CardIDs) == 0 {
+			return explorationReply{}, false, errors.New("unreviewed or uncited story answer")
+		}
+	case "gap":
+		if len(out.CardIDs) != 0 || out.FinalReviewed || out.Artifact != nil {
+			return explorationReply{}, false, errors.New("invalid story gap")
+		}
+	default:
+		return explorationReply{}, false, errors.New("invalid story answer status")
 	}
 	rows, err = s.db.Query(ctx, q.Exploration["Evidence"], job.Run)
 	if err != nil {
@@ -320,7 +335,12 @@ func (s service) runExploration(ctx context.Context, reader string, job exploreJ
 			return explorationReply{}, false, errors.New("unexpected final story reply")
 		}
 		reply, err := finalStoryReply(job.CastNames, gap, out.Answer, out.Artifact, cards)
+		reply.AnswerStatus = out.AnswerStatus
 		if err == nil && len(reply.Cards) == 0 {
+			if reply.AnswerStatus != "" {
+				reply.AnswerStatus = "gap"
+				reply.Answer = writingFailureAnswer(job.Question)
+			}
 			log.Printf("exploration %s rejected final story cast", job.Run)
 		}
 		return reply, false, err
@@ -338,6 +358,8 @@ func (s service) runExploration(ctx context.Context, reader string, job exploreJ
 	if len(cards) == 0 {
 		verifiedGap := domain.StoryGap(job.Question, out.GapCode)
 		switch {
+		case out.AnswerStatus == "gap" && out.GapCode == "writing_failed" && gap != "":
+			out.Answer = writingFailureAnswer(job.Question)
 		case verifiedGap != "":
 			out.Answer = verifiedGap
 		case searchFailed && !searched:
@@ -350,5 +372,12 @@ func (s service) runExploration(ctx context.Context, reader string, job exploreJ
 			out.Answer = "这个细节还没法确认。"
 		}
 	}
-	return explorationReply{Answer: out.Answer, Cards: cards, Artifact: out.Artifact}, false, nil
+	return explorationReply{AnswerStatus: out.AnswerStatus, Answer: out.Answer, Cards: cards, Artifact: out.Artifact}, false, nil
+}
+
+func writingFailureAnswer(question string) string {
+	if strings.ContainsFunc(question, func(r rune) bool { return unicode.Is(unicode.Han, r) }) {
+		return "已找到相关出处，但这次回答未通过审核。请重试。"
+	}
+	return "Relevant sources were found, but this answer did not pass review. Please try again."
 }

@@ -9,7 +9,7 @@
 
 本轮从已合入主分支的 `606f0a6` 建立独立工作树。此前第七轮的联合成绩为 29/34、3/7、7/10。按逐答评语的最终质量维度重新统计，完整通过 22/34、3/7、7/10。11/34、0/7、6/10 对应更早的确认轮。两种指标会分开报告。[第七轮](../../evals/story-v21/whole7) · [旧确认轮](../../evals/story-v21/verification)
 
-在修改代码前，从这个提交新跑了八道优先题。A7 重现了逐句改写，R04 又漏掉了鸣人需要体力的理由。A1 把旧关系与沉默连成因果，A3 的假设忽略了菲已经被抓。A2 能区分共同追捕和长期共居。R03 本次答全，R09 本次写明坠窗者，说明旧问题并非每次出现。A6 的主要风险是把获知消息与随后赴约连写成单一解释。[八题真实回执及逐题发现](../../evals/story-quality/pre)
+在修改代码前，从这个提交新跑了八道优先题。A7 重现了逐句改写，R04 又漏掉了鸣人需要体力的理由。A1 把旧关系与沉默连成因果，A3 的假设忽略了菲已经被抓。A2 能区分共同追捕和长期共居。R03 本次答全，R09 本次写明坠窗者，说明旧问题并非每次出现。A6 的主要风险是把获知消息与随后赴约连写成单一解释。[八题真实回执及逐题发现](https://github.com/bluedao10000/player/tree/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-quality/pre)
 
 ## 讲述、动机与跨段核验
 
@@ -22,14 +22,14 @@
 前三轮依次使用 `32dacc2`、`fe5c640`、`0efe15b` 的运行代码。第一轮拒答显著增加。读取 Pi 的中间记录发现，R03 已答到药瓶用作诱饵，审核又要求列出交易条件；R02 的判断被无关动作阻塞。第二轮恢复了 R03、R04，R01 的审核却又要求交代童鞋、船票等细节，A7 把原文已写出的突围当作悬念。第三轮针对这些实际失败收紧核验范围。第四版运行代码为 `1365863`，对独立审查发现的混合问、简称、修订段落引用标记作了修正。被打断的场景可以直接作为讲述入口。最终冻结代码为 `c3a35f9`，补上了对“新消息只是先于既定行动”的硬核验，也能定位成稿中需要重写的具体段落。八题复现和五个完整候选共 263 个新的读者回合。
 
 
-第一、二轮的 `naruto-choice` 首次审读漏看了答复实际引用的 `naruto-tv-2002/2/assertion/14`。该事实卡把队友关系和体力都放在“两人说明”的范围内；分集原段则先叙述分食能维持体力，再交代两人向卡卡西说明鸣人是队友。两轮按冻结的引用口径改为通过，联合分数各增加一题。原回合和答复未变。若进一步核验对白的准确归属，应回到分集原段，保留这两种文字的差异。[第一轮逐题对照](../../evals/story-quality/trial/comparison.md) · [第二轮逐题对照](../../evals/story-quality/trial2/comparison.md)
+第一、二轮的 `naruto-choice` 首次审读漏看了答复实际引用的 `naruto-tv-2002/2/assertion/14`。该事实卡把队友关系和体力都放在“两人说明”的范围内；分集原段则先叙述分食能维持体力，再交代两人向卡卡西说明鸣人是队友。两轮按冻结的引用口径改为通过，联合分数各增加一题。原回合和答复未变。若进一步核验对白的准确归属，应回到分集原段，保留这两种文字的差异。[第一轮逐题对照](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-quality/trial/comparison.md) · [第二轮逐题对照](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-quality/trial2/comparison.md)
 
 
 第四版 R05 用“得知……于是赴约”证明录像促成赴约，同一份证据已经写明斯派克先有行动计划。最终核验对第三、四轮 214 份既有因果回执复算，只有该次原获批的检查改为退回。把实际旧答案单独送 DeepSeek 修订后，因果专项和独立全文审核均通过，三次请求合计约 34 秒。这是复现与修复探针，单独存档。第三轮另有 90 次跨段判定，用修正前后的简称解析重放，实际输入的判定一致。[历史差分与单题独立探针](../../evals/story-quality/repair-probes.json)
 
 A6 和 R09 的风格卡 `cowboy-bebop-tv/1/assertion/10` 支持“搭档各自沉默，过去在坠落时插入现在”这一读法。A7 用到的是开场事件及已发表段落。这些回合只验证文本叙事，作品级镜头、色彩和配乐仍缺独立样本。[重跑用的范围与题规](../../evals/story-quality/README.md)
 
-第三版 A7 先讲受阻的交易和用药突围，再揭出谁在追捕，独立评阅认可了这个讲述结构。同时写出的“与此同时”缺少两线确实同步的证据，保真仍扣分。第四版 A7 整题弃答，R06 还有一次服务失败，最后一个整段连续性检查没有收到模型答复。最终版 A7 从已经发表的相邻段落找回交易、追兵和突围，七道验收题均有引用；A7 的悬念有了着落，但几处措辞与原文高度相似，突围动作也重复，独立讲述质量仍只获部分通过。[第三版完整答复](../../evals/story-quality/trial3/comparison.md) · [第四版完整答复](../../evals/story-quality/confirm/comparison.md) · [最终版逐题评语](../../evals/story-quality/final/acceptance-review.json)
+第三版 A7 先讲受阻的交易和用药突围，再揭出谁在追捕，独立评阅认可了这个讲述结构。同时写出的“与此同时”缺少两线确实同步的证据，保真仍扣分。第四版 A7 整题弃答，R06 还有一次服务失败，最后一个整段连续性检查没有收到模型答复。最终版 A7 从已经发表的相邻段落找回交易、追兵和突围，七道验收题均有引用；A7 的悬念有了着落，但几处措辞与原文高度相似，突围动作也重复，独立讲述质量仍只获部分通过。[第三版完整答复](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-quality/trial3/comparison.md) · [第四版完整答复](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-quality/confirm/comparison.md) · [最终版逐题评语](../../evals/story-quality/final/acceptance-review.json)
 
 最终 17 道七问及回归均交付了有引用的正文。A1、A3、A6 在本次答案里分开了既定目标、录像新知、实际行动和有据读法；A2 把当前合作与长期共同生活的未知原因分开。R04 交代初判、禁令、分食维持体力和改判。R03 遗漏取得前的袭击和阻拦；R09 说清了坠窗者，但没有解释沉默怎样造成关系疏离。旧回归通过项中的 R06 和 R08 退为部分通过，分别漏掉实际教堂交战、保留过多来源句法。R01、R02、R05、R07、R10 保持通过。[最终 17 题的逐题与全文对照](../../evals/story-quality/final/comparison.md)
 
@@ -40,10 +40,10 @@ A6 和 R09 的风格卡 `cowboy-bebop-tv/1/assertion/10` 支持“搭档各自�
 | 运行 | 三作 34 题 | 七问 7 题 | 回归 10 题 |
 | --- | --- | --- | --- |
 | [第七轮](../../evals/story-v21/whole7/comparison.md) | 29 / 22 | 3 / 3 | 7 / 7 |
-| [第一版](../../evals/story-quality/trial/comparison.md) | 14 / 13 | 1 / 1 | 4 / 5 |
-| [第二版](../../evals/story-quality/trial2/comparison.md) | 22 / 19 | 3 / 3 | 5 / 5 |
-| [第三版](../../evals/story-quality/trial3/comparison.md) | 23 / 21 | 5 / 5 | 7 / 7 |
-| [第四版](../../evals/story-quality/confirm/comparison.md) | 25 / 17 | 5 / 5 | 5 / 5 |
+| [第一版](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-quality/trial/comparison.md) | 14 / 13 | 1 / 1 | 4 / 5 |
+| [第二版](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-quality/trial2/comparison.md) | 22 / 19 | 3 / 3 | 5 / 5 |
+| [第三版](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-quality/trial3/comparison.md) | 23 / 21 | 5 / 5 | 7 / 7 |
+| [第四版](https://github.com/bluedao10000/player/blob/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-quality/confirm/comparison.md) | 25 / 17 | 5 / 5 | 5 / 5 |
 | [最终版](../../evals/story-quality/final/comparison.md) | 24 / 17 | 6 / 6 | 6 / 6 |
 
 ## 八道优先题与七道保护题

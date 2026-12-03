@@ -517,34 +517,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.wb-event-row {
-  display: flex;
-  gap: 10px;
-  padding: 8px 12px;
-  border-top: 1px solid var(--folio-line-soft);
-  font-size: 12px;
-  align-items: baseline;
-}
-
-.wb-event-row:first-of-type {
-  border-top: 0;
-}
-
-.wb-event-seq {
-  flex-shrink: 0;
-  width: 20px;
-  font-family: var(--folio-font-mono);
-  font-size: 10.5px;
-  color: var(--folio-ink-3);
-}
-
-.wb-event-tool {
-  flex-shrink: 0;
-  font-family: var(--folio-font-mono);
-  font-size: 11px;
-  color: var(--folio-info-ink);
-}
-
 /* —— AI 工作区 / 会话 —— */
 .wb-chat-head {
   display: flex;

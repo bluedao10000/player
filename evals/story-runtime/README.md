@@ -63,7 +63,9 @@ node evals/story-runtime/review_magpie.mjs --limit 12 --concurrency 1 --retries 
 ```
 
 完成后，合并文件位于 `review-checkpoints/magpie/{fact,story,story-cross}.json`。
-评分时把三份文件按同一数组顺序合并，再传给 `grade.py --editorial`。
+评分时可为每份票各传一次 `grade.py --editorial`。
+
+早期试跑、单题探针和当时的独立读稿可在[历史评测目录](https://github.com/bluedao10000/player/tree/404a751b8e1fcbcd599e95d25a458d63c2a63926/evals/story-runtime)复查。试跑及恢复轮汇总可用 `compare.py --trial` 和 `compare.py --recovery` 从保留的分数重建。
 
 直连 DeepSeek 的额度耗尽后结束了该批实验。旧终态回执和冷重放结果保存在本目录及 confirmed 子目录。Magpie 的模型通过同一条火山路由重跑 A 到 F；它的结果保存在 magpie 子目录。供应商未提供美元费用时记录为未知。网关响应 token 与 Pi 耗时仍可比较。端到端时间受并发和限流影响。
 
@@ -81,3 +83,11 @@ node evals/story-runtime/review_magpie.mjs --limit 12 --concurrency 1 --retries 
 | R09 整体风格 | 第四段把搭档各自沉默与坠落时的闪回联系起来，给出了具体风格依据。前三段大幅回顾剧情，结论适用范围仍限于该集。 |
 
 独立校准另用原创的舱门短文做了三组真实模型调用。向两轨额外强调职责后，对照样本三票通过，单一事实错误却被两名读稿人同时判为叙事失败，单一叙事重复也被事实审核判为失败。候选提示没有改善越界评判，运行时沿用原提示。[候选提示的九次调用回执](magpie/calibration-role-boundaries.json)
+
+## 回答交付状态
+
+D 回合的 Agent 回包、Gin 会话接口、基准回执和评分明细使用同一字段 `answerStatus`。完整稿通过事实和叙事两轨审核且证据覆盖充分时输出 `full`。只回答部分问题的有据稿输出 `limited`，有限稿可以在事实审核通过后交付。没有可交付正文时输出 `gap`。已找到可见证据而写作或审核失败时，Agent 使用 `writing_failed`，读者可据此重试。有限回答和缺口均单列，无法计入完整通过数。历史回执缺少状态时保留原有评分口径，重放推导的状态只用于分析。
+
+终审比较实际交付正文的 Unicode 码点数，计入段间的两个换行。超出 6000 时先压缩再审核。检查点回放沿用同一交付上限。
+
+[本次交付修复的 51 题实测](delivery-fix/README.md)记录了实际 API 状态、153 张独立评审票、源码指纹、耗时及模型用量。

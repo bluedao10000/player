@@ -6,6 +6,8 @@ import {
   assessRuntimeEvidence, buildRuntimeUnderstanding, collectRuntimeEvidence,
 } from '../src/story-runtime-evidence.ts'
 
+import { reasonStoryUnderstanding } from '../src/story-runtime-reasoning.ts'
+
 const id = key => `fixture/4/assertion/${key}`
 function card(key, domain, predicate, text, options = {}) {
   return {
@@ -156,4 +158,46 @@ test('an archived passage supports the immediate effect of both partners withhol
   assert.deepEqual(result[0].evidence.map(row => row.evidence_id), [id])
   assert.deepEqual((await snapshot('两人不再信任对方')).relationships, [])
   assert.deepEqual((await snapshot(relationship.conflictQuote)).relationships, [])
+})
+
+test('a cause revealed in flashback reaches reasoning when its story time precedes the effect', async () => {
+  const cause = { ...a, text: 'In a flashback Rin opens the gate.', narrativeOrder: 2, storyFrom: 1, storyTo: 1 }
+  const effect = { ...b, narrativeOrder: 1, storyFrom: 2, storyTo: 2 }
+  const extracted = { cardId: cause.id, quote: cause.text, predicate: 'opens', arguments: { actor: 'Rin' },
+    state: 'Completed', timeRelation: 'ANALEPSIS' }
+  async function capture(prior) {
+    const context = collectRuntimeEvidence([effect, prior], { work: 'fixture', primaryCardIds: [effect.id] })
+    return buildRuntimeUnderstanding(context, 'Why did Kai close the gate?', async () => ({ events: [extracted] }))
+  }
+
+  const state = await capture(cause)
+  const [second, first] = state.events
+  assert.equal(first.time_relation_tag, 'ANALEPSIS')
+  assert(first.discourse_position > second.discourse_position)
+  assert.deepEqual(second.causal_parent_ids, [first.event_id])
+  const conclusion = reasonStoryUnderstanding(state, { category: 'causal' }).main_conclusion
+  assert.equal(conclusion.kind, 'causal_link')
+  assert.equal(conclusion.link.cause_event_id, first.event_id)
+  assert.equal(conclusion.link.effect_event_id, second.event_id)
+  for (const boundary of [undefined, 3]) {
+    const rejected = await capture({ ...cause, storyTo: boundary })
+    assert.deepEqual(rejected.events[0].causal_parent_ids, [])
+    assert.notEqual(reasonStoryUnderstanding(rejected, { category: 'causal' }).main_conclusion?.kind, 'causal_link')
+  }
+})
+
+test('equal-time causal cycles are withheld without erasing a separately supported edge', async () => {
+  const link = targetId => ({ kind: 'cause', targetId, evidenceId: a.evidenceIds[0] })
+  const make = (key, parents) => ({
+    ...a, id: id(key), narrativeOrder: key, storyFrom: 1, storyTo: 1, links: parents.map(parent => link(id(parent))),
+  })
+  const cards = [make(1, [2]), make(2, [3]), make(3, [1]), make(4, [3])]
+  for (const order of [cards, cards.toReversed()]) {
+    const context = collectRuntimeEvidence(order, { work: 'fixture', primaryCardIds: [cards[3].id] })
+    const state = await buildRuntimeUnderstanding(context, 'Which action came first?')
+    for (const event of state.events) {
+      const expected = event.event_id === 'event:' + id(4) ? ['event:' + id(3)] : []
+      assert.deepEqual(event.causal_parent_ids, expected)
+    }
+  }
 })

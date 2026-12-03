@@ -6,6 +6,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gzipSync, gunzipSync } from 'node:zlib'
 import { runStoryTask, STORY_TASK_TRANSITIONS } from '../../apps/agent/src/story-task-runtime.ts'
+import { runtimeDelivery } from '../../apps/agent/src/story-runtime-pipeline.ts'
 import { serializeStoryUnderstandingState } from '../../apps/agent/src/story-understanding-state.ts'
 
 const [mode, archive, directory] = process.argv.slice(2)
@@ -74,8 +75,9 @@ for (const entry of cases) {
       save: async () => assert.fail('unexpected checkpoint write'),
     },
   })
-  const text = restored.review.parts.map((p) => p.text).join('\n\n')
-  const ids = new Set(restored.review.parts.flatMap((p) => p.cardIds))
+  const result = runtimeDelivery(restored.understanding, restored.review)
+  const text = result?.answer ?? ''
+  const ids = new Set(result?.cardIds ?? [])
   const delivered = new Set(citations.map((c) => (typeof c === 'string' ? c : c.id)))
   const matchesAnswer = text === answer && ids.size === delivered.size && [...ids].every((id) => delivered.has(id))
   report.push({
@@ -88,11 +90,14 @@ for (const entry of cases) {
     rounds: restored.review.rounds.length,
     fact: restored.review.rounds.at(-1)?.fact.pass ?? false,
     story: restored.review.rounds.at(-1)?.story.pass ?? false,
-    returnedParts: restored.review.parts.length,
+    returnedParts: result?.parts?.length ?? 0,
+    delivery: result?.failure ?? (result ? (result.limited ? 'limited' : 'full') : 'evidence_gap'),
     readback: matchesAnswer
       ? 'exact'
       : !text && !delivered.size
-        ? 'empty result routed to reader gap'
+        ? result?.failure === 'writing_failed'
+          ? 'current delivery reports writing failure; archive contains a gap'
+          : 'empty result routed to reader gap'
         : 'difference',
     answerSHA256: digest(answer),
   })

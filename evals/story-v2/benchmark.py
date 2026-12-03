@@ -70,7 +70,7 @@ def check_data():
 # Only the per-case UUID and authenticated test reader's row are serialized.
 TRACE_SQL = """SELECT json_build_object('run',t.run_id,'client',t.client_id,'work',t.work,'version',t.version_id,
  'knowledgeSnapshot',t.story_snapshot::text,'question',t.question,'chapter',t.chapter,'scene',t.scene,'anchor',t.reading_anchor,'status',t.status,
- 'answer',t.answer,'finalCards',t.cards,'calls',
+ 'answerStatus',to_jsonb(t)->>'answer_status','answer',t.answer,'finalCards',t.cards,'calls',
  COALESCE((SELECT json_agg(json_build_object('tool',c.tool,'query',c.query,'status',c.status,'perspective',to_jsonb(c)->>'perspective','storyAt',to_jsonb(c)->'story_at','cards',c.cards)
  ORDER BY c.id) FROM exploration_calls c WHERE c.run_id=t.run_id),'[]'))
  FROM exploration_turns t WHERE (t.reader_id,t.client_id)=(:'reader'::uuid,:'client'::uuid);"""
@@ -272,6 +272,8 @@ def score(case, result):
     version = result["version"]
     if result["status"] != "completed" or not result["answer"].strip():
         fail("Retrieval Failure", "回合未完成或无回答")
+    if result.get("answerStatus") in ("limited", "gap"):
+        fail("Incomplete Answer", result["answerStatus"])
     calls = result["calls"]
     returned = {i for c in calls for i in c["ids"]}
     if returned != result["cards"].keys() or any(
@@ -359,6 +361,7 @@ def replay(args, subset):
             {
                 "id": case["id"],
                 "semantic": grade,
+                "answerStatus": result.get("answerStatus"),
                 "version": result["version"],
                 "tools": [c["tool"] for c in result["calls"]],
                 "answer": result["answer"],

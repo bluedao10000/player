@@ -55,6 +55,7 @@ export type ExplorationTurn = ExplorationQuestion & {
   revision?: number
   lastTool?: string
   status: 'running' | 'completed' | 'interrupted' | 'failed'
+  answerStatus?: 'full' | 'limited' | 'gap'
   answer: string
   cards: ExplorationCard[]
 }

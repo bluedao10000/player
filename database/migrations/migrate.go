@@ -13,6 +13,40 @@ import (
 //go:embed init.sql
 var baseline string
 
+//go:embed 066_workbench.sql
+var workbenchSchema string
+
+//go:embed 067_workbench_data.sql
+var workbenchDataSchema string
+
+//go:embed 068_portrait_budget.sql
+var portraitBudgetSchema string
+
+//go:embed 069_growth.sql
+var growthSchema string
+
+//go:embed 070_exploration.sql
+var explorationSchema string
+
+//go:embed 071_exploration_sessions.sql
+var explorationSessionsSchema string
+
+//go:embed 072_exploration_read_anchor.sql
+var explorationReadAnchorSchema string
+
+//go:embed 073_exploration_answer_cards.sql
+var explorationAnswerCardSchema string
+
+//go:embed 075_story_assertions.sql
+var storySchema string
+
+//go:embed 076_exploration_answer_status.sql
+var explorationAnswerStatusSchema string
+
+func executeSQL(statement string) func(*gorm.DB) error {
+	return func(tx *gorm.DB) error { return tx.Exec(statement).Error }
+}
+
 func section(name string) string {
 	_, body, found := strings.Cut(baseline, "\n-- name: "+name+"\n")
 	if !found {
@@ -34,24 +68,34 @@ type migration struct {
 	up      func(*gorm.DB) error
 }
 
+func baselineStep(version string) migration {
+	return migration{version, func(tx *gorm.DB) error { return tx.Exec(section(version)).Error }}
+}
+
 func versions() []migration {
 	var steps []migration
 	for i := 1; i <= 48; i++ {
 		version := fmt.Sprintf("%03d.sql", i)
-		steps = append(steps, migration{version, func(tx *gorm.DB) error {
-			return tx.Exec(section(version)).Error
-		}})
+		steps = append(steps, baselineStep(version))
 	}
 	steps = append(steps, migration{"049.sql", addBackupAttempts})
 	for i := 50; i <= 65; i++ {
 		version := fmt.Sprintf("%03d.sql", i)
-		steps = append(steps, migration{version, func(tx *gorm.DB) error {
-			return tx.Exec(section(version)).Error
-		}})
+		steps = append(steps, baselineStep(version))
 	}
-	return append(steps, migration{"066.sql", addWorkbench}, migration{"067.sql", addWorkbenchData}, migration{"068.sql", addPortraitBudget}, migration{"069.sql", addGrowth}, migration{"070.sql", addExploration}, migration{"071.sql", addExplorationSessions}, migration{"072.sql", addExplorationReadAnchor}, migration{"073.sql", addExplorationAnswerCards}, migration{"074.sql", func(tx *gorm.DB) error {
-		return tx.Exec(section("074.sql")).Error
-	}}, migration{"075.sql", addStoryAssertions})
+	return append(steps,
+		migration{"066.sql", executeSQL(workbenchSchema)},
+		migration{"067.sql", executeSQL(workbenchDataSchema)},
+		migration{"068.sql", executeSQL(portraitBudgetSchema)},
+		migration{"069.sql", executeSQL(growthSchema)},
+		migration{"070.sql", executeSQL(explorationSchema)},
+		migration{"071.sql", executeSQL(explorationSessionsSchema)},
+		migration{"072.sql", executeSQL(explorationReadAnchorSchema)},
+		migration{"073.sql", executeSQL(explorationAnswerCardSchema)},
+		baselineStep("074.sql"),
+		migration{"075.sql", executeSQL(storySchema)},
+		migration{"076.sql", executeSQL(explorationAnswerStatusSchema)},
+	)
 }
 
 // Apply and the previous pgx migrator share a lock and immutable version IDs.

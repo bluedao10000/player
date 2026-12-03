@@ -53,6 +53,5 @@
   .wc-knowledge-card header, .wc-knowledge-card ol { padding-inline: 14px; }
   .wc-k-timeline ol { padding-inline: 0; margin-inline: 14px; }
 }
-.wc-layout button.wc-latest-research { min-height: var(--touch); color: var(--link); font-size: 13px; }
 .exploration-research { margin-block: 10px; }
 .exploration-research > summary { color: var(--link); cursor: pointer; }

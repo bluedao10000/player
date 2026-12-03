@@ -15,8 +15,6 @@ import type {
   WorkRecommendation,
 } from "../types";
 
-export const BASE_NOW = "2026-11-25T09:30:00+08:00";
-
 // —— 作品库（24 部，分页演示） ——
 export const WORKS: WorkKnowledgeSummary[] = [
   { work_id: "w-frieren", title: "葬送的芙莉莲", original_title: "葬送のフリーレン", work_type: "TV 动画", release_year: 2023, publication_status: "published", verified_entity_count: 186, character_count: 42, chapter_count: 28, event_count: 310, relation_count: 205, coverage: 0.92, coverage_status: "established", gap_count: 6, quality_issue_count: 2, maturity_level: "reference", updated_at: "2026-11-24T22:14:00+08:00" },

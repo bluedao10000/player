@@ -39,7 +39,10 @@ def main():
         for case in cases:
             case_id = case["id"]
             record = records.get(case_id, {})
-            if record.get("replayed"):
+            status = by_variant["D"].get(case_id, {}).get("answerStatus")
+            if status in ("full", "limited", "gap"):
+                delivery = {"full": "完整回答", "limited": "有限回答", "gap": "无可交付正文"}[status]
+            elif record.get("replayed"):
                 if record["returnedParts"] == 0:
                     delivery = "资料缺口"
                 elif record["limited"]:

@@ -49,6 +49,12 @@ function contract(stage: string, payload: unknown): WireContract | undefined {
     }
   }
   const segment = { type: 'fact', text: '在此填写本段实际有证据支持的正文。', cardIds: [sampleEvidence(payload)] }
+  if (/^runtime-(?:review|recompose)-\d+-compress$/u.test(stage)) {
+    return {
+      task: '压缩 draft 中已给出的正文，保留原有结论和引用。段间两个换行也计入 maximumCodePoints，整篇不可超限。',
+      example: { segments: [segment] },
+    }
+  }
   if (stage === 'runtime-compose' || stage === 'runtime-recompose' || stage === 'runtime-recompose-repair') {
     return {
       task: '直接按原问语言写正文，通常两到四段，最多六段。第一句直接回应原问，跳过无关支线。讲故事遇到 plan.entry.scene 时，第一段必须从 scene.interruption 的受阻动作进入，引用 scene.evidenceId，随后补 preceding/context 的必要背景，最后再写 outcome；不要按来源卡片顺序逐条摘要。没有 scene 时才用 setup 与 pressure 的困境作为入口。背景按读者需要穿插，结尾让此前的选择有落点。几条事实来自不同线索时，不擅自使用同时、已经、此时等时点联系。无需复述每张来源卡。所有事实段只引可见且 grounded 的证据；有补充型依据的分析放在 interpretation 段。只有反事实问题允许 hypothesis，只有讲述题末段允许有据的疑问 hook。',
