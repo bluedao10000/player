@@ -18,9 +18,11 @@ type WholeAnswerInput = {
   cards: Assertion[]
   primaryIds: string[]
   compositionEnabled?: boolean
+  disableNarrativeComposition?: boolean
   castNames?: readonly string[]
   intent: StoryIntent
   phase: StoryPhase
+  reviewFinal?: (stage: string, items: Segment[]) => Promise<ReturnType<typeof finalVerdict>>
 }
 
 type WholeAnswer = {answer: string; items: Segment[]; cardIds: string[]}
@@ -255,7 +257,7 @@ function directSources(brief: unknown, selected: Segment[], prior: Segment[], pr
   return [...chosen]
 }
 
-export async function wholeAnswer({question, language, context, cards, primaryIds, castNames = [], intent, phase, compositionEnabled}: WholeAnswerInput): Promise<WholeAnswer | undefined> {
+export async function wholeAnswer({question, language, context, cards, primaryIds, castNames = [], intent, phase, compositionEnabled, disableNarrativeComposition, reviewFinal}: WholeAnswerInput): Promise<WholeAnswer | undefined> {
   const sources = finalSources(cards).map((source,i)=>({...source,
     sourceLabel:cards[i].source?.replace(/https?:\/\/\S+/giu,'').slice(0,300),
   }))
@@ -264,7 +266,7 @@ export async function wholeAnswer({question, language, context, cards, primaryId
   if (!primarySources.length) return
   const allowedTypes = ['fact','interpretation',...(intent.counterfactual ? ['hypothesis'] : []),...(intent.mode==='storytelling' ? ['hook'] : [])]
   const location = {workTitle:context.workTitle, edition:context.edition, chapter:context.chapter, scene:context.scene}
-  const tellsStory = compositionEnabled && intent.mode === 'storytelling'
+  const tellsStory = compositionEnabled && !disableNarrativeComposition && intent.mode === 'storytelling'
   const storyPlan = tellsStory ? await planStoryComposition({question,language,context:location,cards,primaryIds,phase}) : undefined
   // A question about a style or personality allows a choice of examples. A
   // chronological or explicitly enumerated question still needs its event chain.
@@ -387,14 +389,14 @@ export async function wholeAnswer({question, language, context, cards, primaryId
       }
     }
     const mayShorten = stage === 'direct-check' && items.length > 1
-    const review = await phase(stage, finalVerifierInstructions, 'verifier', {
+    const review = reviewFinal ? undefined : await phase(stage, finalVerifierInstructions, 'verifier', {
       ...(mayShorten && {optionalDetail:'仅在问题集中于一个可删的附加段落时，随否决意见返回 omitSegment，即该段从零开始的 index。删去它应仍能回答全部原问；若需要补写内容，省略此字段。'}),
       ...input, answer, ...(editorialNotes.length && {editorialNotes,
         editorialCheck:'独立核对这些编辑意见是否还涉及资料错误、人物归属、漏答或误导，若有则按事实与覆盖标准拒绝。'}), segments: paragraphs(items).map(segment=>({...segment,
         cited:segment.sources.map(index=>({index,text:sources[index].text})),
       })),
     })
-    const verdict = finalVerdict(review, items, cards)
+    const verdict = reviewFinal ? await reviewFinal(stage, items) : finalVerdict(review, items, cards)
     if (mayShorten && !verdict.accepted && review && typeof review === 'object' && 'omitSegment' in review &&
         typeof review.omitSegment === 'number' && Number.isInteger(review.omitSegment)) {
       optionalParagraph = items[review.omitSegment]

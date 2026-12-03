@@ -36,7 +36,7 @@ export function contentProvider(run: string, phase: string, scope = 'research', 
   const transport = <T extends StreamOptions>(id: string, options?: T) => ({
     ...options,
     fetch: transports.get(id)!,
-    ...(p.gateway && id === 'volcengine/kimi-k3.1-pro' ? {
+    ...(p.gateway && (id === 'volcengine/kimi-k3.1-pro' || id === 'volcengine/deepseek-v4.1-flash') ? {
       onPayload: async (payload: unknown, selected: Parameters<NonNullable<StreamOptions['onPayload']>>[1]) => ({
         ...((await options?.onPayload?.(payload, selected) ?? payload) as Record<string, unknown>),
         thinking: {type: 'disabled'},
