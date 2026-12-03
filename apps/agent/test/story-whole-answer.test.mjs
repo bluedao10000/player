@@ -335,3 +335,24 @@ test('a personality question paired with an acquisition or use still plans the f
     cards,primaryIds:[cards[0].id],intent,compositionEnabled:true,phase:async(stage)=>{seen.push(stage);return {}}})
   assert.ok(seen.includes('continuity-plan'))
 })
+
+test('variant B skips the narrative composer while keeping continuity and final approval', async () => {
+  const calls = []
+  const text = '晴和明留在车站。对街的小夏准备把旧书卖给店员。'
+  const result = await wholeAnswer({question:'谁在候车？谁打算卖旧书？',language:'zh',context:{chapter:'ch'},cards,
+    primaryIds:[cards[0].id],intent:{...intent,mode:'storytelling'},compositionEnabled:true,disableNarrativeComposition:true,
+    async phase(stage,_instructions,_role,payload) {
+      calls.push(stage)
+      if (stage === 'compose') return {segments:[{type:'fact',sources:[0,1],text}]}
+      if (stage === 'verify') {
+        assert.equal(payload.answer,text)
+        return {approved:true,checks:{identity:true,coverage:true,order:true,support:true},proofs:[{index:0,sources:[0,1]}],issues:[]}
+      }
+      return {}
+    },
+  })
+  assert.equal(result.answer,text)
+  assert.ok(calls.includes('continuity-plan'))
+  assert.ok(calls.includes('verify'))
+  assert.equal(calls.some(stage => stage.startsWith('story-plan') || stage.endsWith('story-critique')),false)
+})

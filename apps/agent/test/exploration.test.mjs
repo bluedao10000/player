@@ -12,6 +12,7 @@ import { configure, defineDocFamily } from '@earendil-works/pi-durable'
 import { openaiProvider } from '@earendil-works/pi-ai/providers/openai'
 import { createAssistantMessageEventStream } from '@earendil-works/pi-ai/utils/event-stream'
 import { handleExploration, openExploration } from '../src/exploration.ts'
+import { storyTaskCheckpointStore } from '../src/story-runtime-pi.ts'
 
 const model = openaiProvider().getModels().find(({ id }) => id === 'gpt-4.1-mini')
 const card = { id: 'scene:some-anchor', kind: 'scene', title: '约定', text: '她为了守约才回到学校。', href: '/work/test/chapter/test#scene', source: '公开章节' }
@@ -27,7 +28,7 @@ const turnDocs = defineDocFamily({kind:'folio.exploration.turn',version:1,family
 
 const setupV21 = (t, options) => setup(t, {...options, storedStoryProtocol:21})
 
-async function setup(t, { storedStoryProtocol, finalStep, supported = true, answer = card.text, cardIds = [card.id], holdAnswer = false, cards = [card], skipLocal = false, localFields = {}, webCards = [], searchStatus = 'completed', webReport, cardReport, beforeWeb, auditReport, extractReport, pendingWeb = false, domainReceipts = {}, domainArguments = {}, segments, storyMissing, storyReview, storyPlan = {facets:[]}, collection = {query:""}, skipDomain = false } = {}) {
+async function setup(t, { storedStoryProtocol, finalStep, runtimeStep, supported = true, answer = card.text, cardIds = [card.id], holdAnswer = false, cards = [card], skipLocal = false, localFields = {}, webCards = [], searchStatus = 'completed', webReport, cardReport, beforeWeb, auditReport, extractReport, pendingWeb = false, domainReceipts = {}, domainArguments = {}, segments, storyMissing, storyReview, storyPlan = {facets:[]}, collection = {query:""}, skipDomain = false } = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'folio-exploration-test-'))
   let harness
   let url
@@ -67,6 +68,19 @@ async function setup(t, { storedStoryProtocol, finalStep, supported = true, answ
       }
       const lastUser = context.messages.filter(m => m.role === 'user').at(-1)
       const system = context.messages.find(m => m.role === 'system')?.sections?.instructions ?? ''
+      if (runtimeStep && !system.includes('你负责为 Folio 查证')) {
+        const raw = typeof lastUser.content === 'string' ? lastUser.content : lastUser.content.map(part => part.text).join('')
+        const data = JSON.parse(raw)
+        const reply = runtimeStep(data.input ?? data,system)
+        if (reply === undefined) {
+          const stop = () => stream.end({...msg,stopReason:'aborted',content:[]})
+          if (options.signal.aborted) stop()
+          else options.signal.addEventListener('abort',stop,{once:true})
+          return stream
+        }
+        stream.end({...msg,stopReason:'stop',content:[{type:'text',text:JSON.stringify(reply)}]})
+        return stream
+      }
       if (finalStep) {
         const raw = typeof lastUser.content === 'string' ? lastUser.content : lastUser.content.map(p => p.text).join('')
         const data = raw.startsWith('{') ? JSON.parse(raw) : {}
@@ -163,7 +177,8 @@ async function setup(t, { storedStoryProtocol, finalStep, supported = true, answ
       turn.story=intent
     },ctx)
   }
-  return { callbacks, modelCalls, checkpoint, post, reopen, seedLegacyStory, resume: () => { holdAnswer = false } }
+  return { callbacks, modelCalls, checkpoint, post, reopen, seedLegacyStory,
+    storyCheckpoint: turnId => storyTaskCheckpointStore(harness).load(turnId), resume: () => { holdAnswer = false } }
 }
 
 const expected = { answer: card.text, cardIds: [card.id], events: [{ tool, count: 1 }] }
@@ -1072,4 +1087,94 @@ test('a fresh passage-only character card cites the current chapter after whole-
   assert.deepEqual(await (await post(body)).json(),result)
   assert.equal(modelCalls.length,before)
   assert.deepEqual(callbacks.map(call => call.body.tool),['get_character_decision','get_context'])
+})
+
+test('variant D resumes after interruption, shares its journal across concurrent attachments and replays after reopening Pi', {timeout:10000}, async t => {
+  const previous = process.env.FOLIO_STORY_RUNTIME_VARIANT
+  process.env.FOLIO_STORY_RUNTIME_VARIANT = 'D'
+  t.after(() => {
+    if (previous === undefined) delete process.env.FOLIO_STORY_RUNTIME_VARIANT
+    else process.env.FOLIO_STORY_RUNTIME_VARIANT = previous
+  })
+  const fact = {...card,id:'work/12/assertion/airlocks',kind:'assertion',title:'携带证件',text:'城里的居民通过气闸时须出示证件。',
+    domain:'world',predicate:'world.rule',assertionType:'fact',evidenceIds:['work/12/chapter/evidence/airlocks']}
+  const draft = {segments:[{type:'fact',text:'居民过气闸时要亮出证件。',cardIds:[fact.id]}]}
+  const reviewInputs = []
+  let planningStarted
+  const planningCheckpoint = new Promise(resolve => { planningStarted = resolve })
+  let holdPlanning = true
+  const {post,reopen,callbacks,modelCalls,storyCheckpoint} = await setup(t,{
+    domainReceipts:{get_world_knowledge:[fact]},
+    runtimeStep(data) {
+      if (data.roles) {
+        if (holdPlanning) { planningStarted(); return }
+        return {beats:[]}
+      }
+      if (data.criteria) {
+        reviewInputs.push(data)
+        return {checks:Object.fromEntries(data.criteria.map(key => [key,true])),issues:[]}
+      }
+      return draft
+    },
+  })
+  const body = {...input(),question:'介绍这个世界观里的通行制度。'}
+  const taskId = body.turnId + '/story-runtime-v2'
+  const disconnect = new AbortController()
+  const interrupted = assert.rejects(post(body,{signal:disconnect.signal}),{name:'AbortError'})
+  await planningCheckpoint
+  const partial = await storyCheckpoint(taskId)
+  assert.deepEqual(partial.journal.map(({stage}) => stage), ['retrieval','evidence','understanding','reasoning'])
+  disconnect.abort()
+  await interrupted
+  holdPlanning = false
+  await reopen()
+  const responses = await Promise.all([post(body),post(body)])
+  assert.deepEqual(responses.map(response => response.status),[200,200])
+  const [result,concurrent] = await Promise.all(responses.map(response => response.json()))
+  assert.deepEqual(concurrent,result)
+  assert.equal(result.finalReviewed,true)
+  assert.deepEqual(result.cardIds,[fact.id])
+  assert.deepEqual(callbacks.map(call => call.body.tool),['get_world_knowledge'])
+  assert.equal(reviewInputs.length,3)
+  assert.deepEqual(reviewInputs[0].snapshot,reviewInputs[1].snapshot)
+  assert.deepEqual(reviewInputs[1].snapshot,reviewInputs[2].snapshot)
+  const calls = modelCalls.length
+  await reopen()
+  const saved = await storyCheckpoint(taskId)
+  assert.deepEqual(saved.journal.map(({stage,kind}) => [stage,kind]),
+    ['retrieval','evidence','understanding','reasoning','planning','composition','review'].map(stage => [stage,'output']))
+  assert.deepEqual(await (await post(body)).json(),result)
+  assert.equal(modelCalls.length,calls)
+})
+
+test('variant D expands only uncovered facets and rejects supplemental receipts from another version', {timeout:10000}, async t => {
+  const previous = process.env.FOLIO_STORY_RUNTIME_VARIANT
+  process.env.FOLIO_STORY_RUNTIME_VARIANT = 'D'
+  t.after(() => {
+    if (previous === undefined) delete process.env.FOLIO_STORY_RUNTIME_VARIANT
+    else process.env.FOLIO_STORY_RUNTIME_VARIANT = previous
+  })
+  const fact = {...card,id:'work/12/assertion/airlocks',kind:'assertion',title:'携带证件',text:'城里的居民通过气闸时须出示证件。',
+    domain:'world',predicate:'world.rule',assertionType:'fact',evidenceIds:['work/12/chapter/evidence/airlocks']}
+  const office = {...fact,id:'work/12/assertion/office',title:'办理证件',text:'气闸旁的办事处发放通行证。',evidenceIds:['work/12/chapter/evidence/office']}
+  const otherVersion = {...office,id:'work/13/assertion/office',evidenceIds:['work/13/chapter/evidence/office']}
+  const {post,callbacks,storyCheckpoint} = await setup(t,{
+    collection:{query:'通行制度'}, domainArguments:{get_world_knowledge:{query:'通行制度'}},
+    domainReceipts:{get_world_knowledge:({query}) => query === '通行制度' ? [fact] : [otherVersion,office]},
+    runtimeStep(data) {
+      if (data.roles) return {beats:[]}
+      if (data.criteria) return {checks:Object.fromEntries(data.criteria.map(key => [key,true])),issues:[]}
+      return {segments:[{type:'fact',text:'居民出示通行证后可以经过气闸，证件可在旁边的办事处领取。',cardIds:[fact.id,office.id]}]}
+    },
+  })
+  const body = {...input(),question:'介绍这个世界观里的通行制度？证件在哪里办？'}
+  const response = await post(body)
+  assert.equal(response.status,200)
+  assert.deepEqual((await response.json()).cardIds,[fact.id,office.id])
+  assert.deepEqual(callbacks.map(({body}) => [body.tool,body.query]),
+    [['get_world_knowledge','通行制度'],['get_world_knowledge','证件在哪里办']])
+  const saved = await storyCheckpoint(body.turnId + '/story-runtime-v2')
+  const evidence = saved.journal.find(entry => entry.stage === 'evidence').value
+  assert.equal(evidence.reliable,true)
+  assert.deepEqual(evidence.context.candidates.map(({card}) => card.id),[fact.id,office.id])
 })

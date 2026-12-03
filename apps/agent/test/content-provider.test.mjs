@@ -211,3 +211,31 @@ test('source rule recovery writes with native DeepSeek and rechecks the returned
   assert.equal(replay.tokens,0)
   assert.equal(replay.verified.ruleSha256,first.verified.ruleSha256)
 })
+
+test('Volcengine Flash via Magpie reserves the output budget for the visible answer', async t => {
+  const route = 'volcengine/deepseek-v4.1-flash'
+  const storage = await mkdtemp(join(tmpdir(),'folio-flash-wire-'))
+  t.after(() => rm(storage,{recursive:true,force:true}))
+  openUsage(storage)
+  const settings = {CONTENT_AI_MODE:'magpie', MAGPIE_BASE_URL:'http://127.0.0.1:3425/v1',
+    MAGPIE_CONTENT_MODEL:route, MAGPIE_CONTENT_REVIEW_MODEL:route}
+  for (const [key,value] of Object.entries(settings)) {
+    const previous = process.env[key]
+    process.env[key] = value
+    t.after(() => previous === undefined ? delete process.env[key] : process.env[key] = previous)
+  }
+  let sent
+  t.mock.method(globalThis,'fetch',async (_url, options) => {
+    sent=JSON.parse(options.body)
+    const result={id:'fixture',model:route,choices:[{index:0,delta:{role:'assistant',content:'{}'},finish_reason:'stop'}]}
+    return new Response('data: '+JSON.stringify(result)+'\n\ndata: [DONE]\n\n',{headers:{'content-type':'text/event-stream'}})
+  })
+  const models=createModels()
+  const provider=contentProvider('wire-fixture','review','exploration',true)
+  models.setProvider(provider)
+  const answer=await models.completeSimple(provider.getModels()[0],{messages:[{role:'user',timestamp:1,content:'Return JSON'}]})
+  assert.equal(answer.stopReason,'stop',answer.errorMessage)
+  assert.equal(sent.model,route)
+  assert.deepEqual(sent.thinking,{type:'disabled'})
+  assert.deepEqual(sent.response_format,{type:'json_object'})
+})
