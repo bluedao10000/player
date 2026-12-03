@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
 import { test } from 'node:test'
 import {
   assessRuntimeEvidence, buildRuntimeUnderstanding, collectRuntimeEvidence,
@@ -111,4 +113,47 @@ test('a source passage keeps distinct actions in source order despite extraction
   assert.ok(state.events[0].discourse_position < state.events[1].discourse_position)
   assert.equal(state.evidence[0].event_id, state.events[0].event_id)
   assert.deepEqual(state.knowledge[0].observation_ids, state.observations.map(row => row.observation_id))
+})
+
+test('supplemental lookups cannot replace a primary receipt with conflicting content', () => {
+  const scope = { work: 'fixture', primaryCardIds: [a.id] }
+  const duplicate = { ...structuredClone(a), retrievedAt: '2026-12-03T08:00:00Z' }
+  assert.equal(assessRuntimeEvidence(collectRuntimeEvidence([a, duplicate], scope)).reliable, true)
+  const conflict = { ...a, text: 'Rin never opened the gate.' }
+  for (const inputs of [[a, conflict, duplicate, b], [conflict, a, b]]) {
+    const context = collectRuntimeEvidence(inputs, scope)
+    assert.deepEqual(context.candidates.map(candidate => candidate.card.id), [b.id])
+    assert.equal(assessRuntimeEvidence(context).reliable, false)
+  }
+})
+
+test('an archived passage supports the immediate effect of both partners withholding answers', async () => {
+  const archive = new URL('../../../evals/story-runtime/confirmed/D/checkpoints.json.gz', import.meta.url)
+  const cases = JSON.parse(gunzipSync(readFileSync(archive)))
+  const receipt = cases.find(row => row.id === 'bebop-partners').checkpoint.journal
+    .find(entry => entry.stage === 'retrieval').value.cards.find(card => card.kind === 'evidence' && card.text.includes('杰特因为搭档'))
+  const id = receipt.id
+  const context = collectRuntimeEvidence([receipt], { work: 'cowboy-bebop-tv', primaryCardIds: [id], castNames: ['斯派克', '杰特'] })
+  const events = [
+    { cardId: id, quote: receipt.text.split('。')[0], predicate: '不肯', arguments: { actor: '斯派克' }, state: 'Completed' },
+    { cardId: id, quote: receipt.text.split('；')[1], predicate: '没有透露', arguments: { actor: '杰特' }, state: 'Completed' },
+  ]
+  const relationship = {
+    initialCardId: id, initialQuote: '搭档', conflictCardId: id, conflictQuote: '仍然沉默而恼火',
+    changeCardId: id, changeQuote: '两人都无法从对方那里得到完整答案',
+    aCharacter: '斯派克', bCharacter: '杰特', aEventCardId: id, bEventCardId: id,
+    aRole: 'actor', bRole: 'actor', aPredicate: '不肯', bPredicate: '没有透露',
+    emotionCardId: id, emotionQuote: '杰特因为搭档在这种时候仍然沉默而恼火', emotionLabel: 'explicit_emotion', emotionCharacter: '杰特',
+  }
+  const snapshot = changeQuote => buildRuntimeUnderstanding(context, '搭档之间的沉默有什么后果？', async () => ({
+    events, relationships: [{ ...relationship, changeQuote }],
+  }))
+  const result = (await snapshot(relationship.changeQuote)).relationships
+  assert.equal(result.length, 1)
+  assert.equal(result[0].relationship_change.relation, relationship.changeQuote)
+  assert.equal(result[0].emotional_consequence.label, 'explicit_emotion')
+  assert.equal(result[0].emotional_consequence.character_id, '杰特')
+  assert.deepEqual(result[0].evidence.map(row => row.evidence_id), [id])
+  assert.deepEqual((await snapshot('两人不再信任对方')).relationships, [])
+  assert.deepEqual((await snapshot(relationship.conflictQuote)).relationships, [])
 })

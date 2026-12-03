@@ -2,7 +2,7 @@ import type { Assertion, Segment } from './story-intelligence.ts'
 
 // Measure how much of the proposed narration can be reconstructed from long
 // source phrases even when the editor has changed connectives and punctuation.
-export function reusedNarrationAt(segments: Segment[], cards: Assertion[], castNames: readonly string[] = []): number | undefined {
+export function reusedNarrationAt(segments: Segment[], cards: Assertion[], castNames: readonly string[] = [], detectCopiedSentences = false): number | undefined {
   const prose = segments.filter(part=>part.type !== 'hook')
   if (!prose.length) return
   const quoted = /“([^”\n]{1,96})”|「([^」\n]{1,96})」|"([^"\n]{1,96})"/gu
@@ -37,8 +37,21 @@ export function reusedNarrationAt(segments: Segment[], cards: Assertion[], castN
       if (gram) sourcePhrases.add(gram.phrase)
     }
   }
+  // A short paragraph can copy the entire resolution while the rest of the
+  // answer is original. Count complete source sentences separately from grams.
+  const sourceSentences = new Set<string>()
+  for (const card of detectCopiedSentences ? cards : []) {
+    for (const sentence of card.text.split(/[。！？.!?\n]+/u)) {
+      const units = tokens(sentence)
+      const minimum = /\p{Script=Han}/u.test(sentence) ? 14 : 10
+      if (units.filter(unit => unit !== '\0').length >= minimum)
+        sourceSentences.add(units.join('\t'))
+    }
+  }
   let total = 0, covered = 0, largestMatch = 0, largestIndex = 0
   for (const part of prose) {
+    if (sourceSentences.size && part.text.split(/[。！？.!?\n]+/u).some(sentence => sourceSentences.has(tokens(sentence).join('\t'))))
+      return segments.indexOf(part)
     const units=tokens(part.text)
     const reused = new Set<number>()
     for (let i=0;i<units.length;i++) {

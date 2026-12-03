@@ -263,7 +263,7 @@ export function narrativeStructureIssue(items: Segment[], cards: Assertion[], st
     ...castNames,
     ...state.evidence.flatMap(row => row.character_ids),
   ].filter(Boolean))]
-  const ngramParagraph = reusedNarrationAt(items, visibleCards, protectedNames)
+  const ngramParagraph = reusedNarrationAt(items, visibleCards, protectedNames, true)
   const editParagraph = items.findIndex(item => item.type !== 'hook' && item.cardIds.some(id => {
     const source = sources.get(id)
     return source !== undefined && editSimilarity(comparisonText(item.text), comparisonText(source).slice(0, 2000)) >= 0.86

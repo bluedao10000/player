@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { isDeepStrictEqual } from 'node:util'
 import type { Assertion } from './story-intelligence.ts'
 import {
   freezeStoryUnderstandingState, STORY_TIME_RELATIONS,
@@ -47,8 +48,16 @@ export function collectRuntimeEvidence(cards: readonly Assertion[], scope: Scope
   const primary = eligible.filter(card => primaryIds.has(card.id))
   const versions = unique((primary.length ? primary : eligible).map(card => versionOf(card.id, scope.work)!))
   const workVersion = versions.length === 1 ? versions[0] : `${scope.work}/unknown`
-  const candidates = [...new Map(eligible.filter(card => versionOf(card.id, scope.work) === workVersion)
-    .map(card => [card.id, card])).values()].map(card => {
+  // A retried lookup must not overwrite a different receipt for the same ID.
+  const receipts = new Map<string, Assertion>()
+  const conflictingIds = new Set<string>()
+  for (const card of eligible) {
+    if (versionOf(card.id, scope.work) !== workVersion) continue
+    const previous = receipts.get(card.id)
+    if (previous && !isDeepStrictEqual({ ...previous, retrievedAt: undefined }, { ...card, retrievedAt: undefined })) conflictingIds.add(card.id)
+    else receipts.set(card.id, card)
+  }
+  const candidates = [...receipts.values()].filter(card => !conflictingIds.has(card.id)).map(card => {
     const start = finite(card.storyFrom)
     const end = finite(card.storyTo)
     const storyTime = start !== null && end !== null && start > end ? { start: null, end: null } : { start, end }
@@ -114,8 +123,8 @@ const extractionInstructions = [
   'States are Planned, Prepared, Attempted, Completed, Failed or Interrupted. Use each only when the supporting quote shows that particular state. Completed means the action occurred, without assuming it succeeded.',
   'timeRelation is NORMAL, ANALEPSIS, PROLEPSIS or ACHRONY. Specify an explicit narrative time jump only when the receipt explicitly marks it, otherwise omit.',
   'analyses: [{cardId, quote, role}]. Only select exact analysis phrases from reviewed interpretation cards with grounded premises. Optional narrative role is setup, payoff, turning_point, theme or contrast and requires explicit support.',
-  'relationships: [{initialCardId, initialQuote, conflictCardId, conflictQuote, changeCardId, changeQuote, aEventCardId, aRole, aPredicate?, bEventCardId, bRole, bPredicate?, emotionCardId?, emotionQuote?, emotionLabel?}].',
-  'Initial, conflict and change must be three different reviewed relationship cards with grounded premises. Supply an observed event for each character with that character bound to the specified action role.',
+  'relationships: [{initialCardId, initialQuote, conflictCardId, conflictQuote, changeCardId, changeQuote, aEventCardId, aRole, aPredicate?, bEventCardId, bRole, bPredicate?, emotionCardId?, emotionQuote?, emotionLabel?, emotionCharacter?}].',
+  'For reviewed relationship cards, cite an initial relationship, conflict and change with grounded premises. A single factual passage may instead supply all three using distinct nonoverlapping literal excerpts, aCharacter and bCharacter named in the passage, and both actors’ predicate-bound actions in the same passage. For change, quote only the immediate joint consequence the passage establishes. Omit the relationship when no consequence is stated. Supply an observed event for each character with that character bound to the specified action role.',
   'Use an explicit emotion only if a grounded receipt explicitly describes it. Use behavioral_inference or narrative_convention_inference only for a reviewed relationship interpretation with grounded premises. Otherwise omit the emotion.',
   'Quote exact substrings. Do not invent identifiers, chronological coordinates, character knowledge, motives or causality. Omit uncertain entries.',
 ].join('\n')
@@ -330,9 +339,10 @@ export async function buildRuntimeUnderstanding(context: RuntimeEvidenceContext,
     })
   }
 
-  function relationshipClaim(id: unknown, quote: unknown) {
+  function relationshipClaim(id: unknown, quote: unknown, allowPassage = false) {
     const candidate = typeof id === 'string' ? candidates.get(id) : undefined
-    if (!candidate || candidate.card.domain !== 'relationship') return
+    if (!candidate || candidate.card.domain !== 'relationship'
+      && !(allowPassage && candidate.card.kind === 'evidence' && candidate.card.domain === 'passage' && candidate.evidence.evidence_type === 'grounded')) return
     const { card } = candidate
     const excerpt = exactQuote(quote, card)
     const backing = knowledgeByCard.has(card.id) ? [knowledgeByCard.get(card.id)!] : premises(card)
@@ -350,20 +360,36 @@ export async function buildRuntimeUnderstanding(context: RuntimeEvidenceContext,
   }
 
   for (const row of optionalRows(report?.relationships, 8)) {
-    const initial = relationshipClaim(row.initialCardId, row.initialQuote)
-    const conflict = relationshipClaim(row.conflictCardId, row.conflictQuote)
-    const change = relationshipClaim(row.changeCardId, row.changeQuote)
-    if (!initial || !conflict || !change || unique([initial.card.id, conflict.card.id, change.card.id]).length !== 3) continue
-    const a = initial.card.subject
-    const b = initial.card.object
-    if (!a?.trim() || !b?.trim() || a === b || ![conflict.card, change.card].every(card =>
+    const singlePassage = row.initialCardId === row.conflictCardId && row.initialCardId === row.changeCardId
+      && typeof row.initialCardId === 'string' && candidates.get(row.initialCardId)?.card.kind === 'evidence'
+    const initial = relationshipClaim(row.initialCardId, row.initialQuote, singlePassage)
+    const conflict = relationshipClaim(row.conflictCardId, row.conflictQuote, singlePassage)
+    const change = relationshipClaim(row.changeCardId, row.changeQuote, singlePassage)
+    if (!initial || !conflict || !change) continue
+    const a = singlePassage ? row.aCharacter : initial.card.subject
+    const b = singlePassage ? row.bCharacter : initial.card.object
+    if (typeof a !== 'string' || typeof b !== 'string' || !a.trim() || !b.trim() || a === b) continue
+    if (singlePassage) {
+      const text = initial.card.text
+      const characters = candidates.get(initial.card.id)!.evidence.character_ids
+      const spans = [initial, conflict, change].map(({ excerpt }) => ({
+        start: text.indexOf(excerpt), end: text.indexOf(excerpt) + excerpt.length,
+      })).sort((left, right) => left.start - right.start)
+      if (spans[1].start < spans[0].end || spans[2].start < spans[1].end
+        || !characters.includes(a) || !characters.includes(b) || row.aEventCardId !== initial.card.id || row.bEventCardId !== initial.card.id
+        || row.aRole !== 'actor' || row.bRole !== 'actor') continue
+    } else if (unique([initial.card.id, conflict.card.id, change.card.id]).length !== 3
+      || ![conflict.card, change.card].every(card =>
       card.subject === a && card.object === b || card.subject === b && card.object === a)) continue
     const aBehavior = behavior(row.aEventCardId, row.aRole, a, row.aPredicate)
     const bBehavior = behavior(row.bEventCardId, row.bRole, b, row.bPredicate)
     if (!aBehavior || !bBehavior) continue
-    if (!/initial|baseline|origin|起初|最初|原先/i.test(initial.card.predicate + ' ' + initial.excerpt)
+    if (singlePassage && !(/搭档|伙伴|朋友|敌人|盟友|同伴|partners?|friends?|rivals?/i.test(initial.excerpt)
+      && /争执|冲突|矛盾|对立|恼火|不满|争吵|refus|angry|conflict/i.test(conflict.excerpt)
+      && /(?:两人|双方|彼此|两者|both|neither).*(?:无法|不能|不再|开始|重新|未能|could not|could no longer|began|unable)/i.test(change.excerpt))) continue
+    if (!singlePassage && (!/initial|baseline|origin|起初|最初|原先/i.test(initial.card.predicate + ' ' + initial.excerpt)
       || !/conflict|tension|dispute|争执|冲突|矛盾|对立/i.test(conflict.card.predicate + ' ' + conflict.excerpt)
-      || !/change|transition|shift|turning|变化|转变|转折|缓和|决裂/i.test(change.card.predicate + ' ' + change.excerpt)) continue
+      || !/change|transition|shift|turning|变化|转变|转折|缓和|决裂/i.test(change.card.predicate + ' ' + change.excerpt))) continue
     let emotion: StoryRelationshipInterpretation['emotional_consequence'] = {
       character_id: a, label: 'unsupported', emotion: null, confidence: 'unsupported', knowledge_ids: [], evidence: [],
     }
@@ -381,13 +407,25 @@ export async function buildRuntimeUnderstanding(context: RuntimeEvidenceContext,
         evidence: [binding(emotionalClaim.card.id, label === 'explicit_emotion' ? 'grounded' : 'complementary')],
       }
     }
+    if (singlePassage && label === 'explicit_emotion' && row.emotionCardId === initial.card.id) {
+      const excerpt = exactQuote(row.emotionQuote, initial.card)
+      const character = row.emotionCharacter
+      if (excerpt && (character === a || character === b) && excerpt.startsWith(character)) {
+        const description = excerpt.slice(character.length)
+        if (/^(?:因为|因|对此|为此)[^。；，！？]{0,60}(?:而|感到|觉得)(?:恼火|愤怒|悲伤|难过|失望|安心|欣慰|害怕)$/.test(description)
+          && !/并非|并未|并不|没有|不再|假装|似乎|可能/.test(description)) {
+          emotion = { character_id: character, label, emotion: excerpt, confidence: 'high',
+            knowledge_ids: initial.backing.map(item => item.knowledge_id), evidence: [binding(initial.card.id)] }
+        }
+      }
+    }
     state.relationships.push({
       initial_relationship: { character_a_id: a, character_b_id: b, relation: initial.excerpt },
       character_a_behavior: aBehavior, character_b_behavior: bBehavior,
       conflict: { issue: conflict.excerpt, knowledge_ids: conflict.backing.map(item => item.knowledge_id) },
       emotional_consequence: emotion,
       relationship_change: { relation: change.excerpt, knowledge_ids: change.backing.map(item => item.knowledge_id) },
-      evidence: [initial, conflict, change].map(({ card }) =>
+      evidence: [...new Map([initial, conflict, change].map(claim => [claim.card.id, claim])).values()].map(({ card }) =>
         binding(card.id, card.assertionType === 'fact' ? 'grounded' : 'complementary')),
     })
   }

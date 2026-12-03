@@ -79,6 +79,7 @@ type StoryTaskJournalEntry = Attempt & (
   | {kind: 'output'; value: unknown}
   | {kind: 'failure'; failure: StoryTaskFailure}
   | {kind: 'recovery'; guidance: string | null}
+  | {kind: 'recovery_failure'; message: string}
 )
 
 type StoryTaskPolicy = Readonly<{maxWorkflowRetries: number; maxAgentRetries: number}>
@@ -139,7 +140,7 @@ function retryLimit(value: number) {
 }
 
 function classifyFailure(error: unknown): StoryTaskFailure {
-  if (error instanceof StoryTaskStageError) return error.failure
+  if (error instanceof StoryTaskStageError) return Object.freeze({...error.failure})
   return {kind: 'workflow', code: 'stage_error', message: error instanceof Error ? error.message : String(error), retryable: false}
 }
 
@@ -167,11 +168,14 @@ function canRetry(cursor: Cursor, policy: StoryTaskPolicy) {
 
 /** Each stage exclusively owns its output. The reducer commits it once and advances to the next node. */
 function reduceJournal(cursor: Cursor, entry: StoryTaskJournalEntry, policy: StoryTaskPolicy): Cursor {
-  if (cursor.stage !== entry.stage) throw new Error('Invalid story task checkpoint stage')
-  if (entry.kind === 'recovery') {
+  if (cursor.stage === 'complete' || cursor.stage !== entry.stage) throw new Error('Invalid story task checkpoint stage')
+  if (entry.kind === 'recovery' || entry.kind === 'recovery_failure') {
     if (entry.attempt !== cursor.attempt || cursor.failure?.kind !== 'agent' || cursor.recovery !== undefined || !canRetry(cursor, policy)
-      || !(typeof entry.guidance === 'string' || entry.guidance === null)) {
+      || (entry.kind === 'recovery' ? !(typeof entry.guidance === 'string' || entry.guidance === null) : typeof entry.message !== 'string')) {
       throw new Error('Invalid story task checkpoint recovery')
+    }
+    if (entry.kind === 'recovery_failure') {
+      return {...cursor, failure: Object.freeze({kind: 'agent', code: 'recovery_failed', message: entry.message, retryable: false})}
     }
     return {...cursor, recovery: entry.guidance}
   }
@@ -227,7 +231,15 @@ export async function runStoryTask<Outputs extends StoryTaskOutputs>(options: St
     const attempt = cursor.attempt + Number(Boolean(failure))
     const context = {taskId, stage, attempt, signal, previousFailure: failure, recovery: recovery ?? undefined}
     if (failure?.kind === 'agent' && recovery === undefined) {
-      const guidance = await resolveAgentFailure?.(cursor.outputs as Readonly<Partial<Outputs>>, {...context, previousFailure: failure})
+      let guidance: string | undefined
+      try {
+        guidance = await resolveAgentFailure?.(cursor.outputs as Readonly<Partial<Outputs>>, {...context, previousFailure: failure})
+      } catch (error) {
+        signal?.throwIfAborted()
+        if (isInterruption?.(error)) throw error
+        await record({stage, attempt: cursor.attempt, kind: 'recovery_failure', message: classifyFailure(error).message})
+        continue
+      }
       await record({stage, attempt: cursor.attempt, kind: 'recovery', guidance: guidance?.trim() || null})
       continue
     }
