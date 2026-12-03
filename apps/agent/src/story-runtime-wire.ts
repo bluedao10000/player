@@ -49,10 +49,16 @@ function contract(stage: string, payload: unknown): WireContract | undefined {
     }
   }
   const segment = { type: 'fact', text: '在此填写本段实际有证据支持的正文。', cardIds: [sampleEvidence(payload)] }
-  if (stage === 'runtime-compose') {
+  if (stage === 'runtime-compose' || stage === 'runtime-recompose' || stage === 'runtime-recompose-repair') {
     return {
-      task: '直接按原问语言写正文，通常两到四段，最多六段。第一句直接回应原问，跳过无关支线。讲故事遇到 plan.entry 时，把 setup 与 pressure 之间的困境当入口，不把 reserve 中的结果提前说一遍。背景按读者需要穿插，结尾让此前的选择有落点。几条事实来自不同线索时，不擅自使用同时、已经、此时等时点联系。无需复述每张来源卡。所有事实段只引可见且 grounded 的证据；有补充型依据的分析放在 interpretation 段。只有反事实问题允许 hypothesis，只有讲述题末段允许有据的疑问 hook。',
+      task: '直接按原问语言写正文，通常两到四段，最多六段。第一句直接回应原问，跳过无关支线。讲故事遇到 plan.entry.scene 时，第一段必须从 scene.interruption 的受阻动作进入，引用 scene.evidenceId，随后补 preceding/context 的必要背景，最后再写 outcome；不要按来源卡片顺序逐条摘要。没有 scene 时才用 setup 与 pressure 的困境作为入口。背景按读者需要穿插，结尾让此前的选择有落点。几条事实来自不同线索时，不擅自使用同时、已经、此时等时点联系。无需复述每张来源卡。所有事实段只引可见且 grounded 的证据；有补充型依据的分析放在 interpretation 段。只有反事实问题允许 hypothesis，只有讲述题末段允许有据的疑问 hook。',
       example: { segments: [segment] },
+    }
+  }
+  if (/^runtime-repair-\d+-ending$/u.test(stage)) {
+    return {
+      task: '保留已通过审核的事实段，只写一个追加的 hook 段。问句必须点名 plan 中已有的人物、目标、追兵、交易中断或未完成行动，不得泛问“接下来会怎样”，不得新增事实、动机、药效、胜负或后续结局。',
+      example: { segments: [{ ...segment, type: 'hook' }] },
     }
   }
   if (stage.startsWith('runtime-repair-')) {
@@ -64,6 +70,12 @@ function contract(stage: string, payload: unknown): WireContract | undefined {
   if (stage === 'runtime-limited') {
     return {
       task: '只写原问中能确认的一至两段事实。使用可见且 grounded 的证据编号，保留具体未知边界。',
+      example: { segments: [segment] },
+    }
+  }
+  if (stage === 'runtime-limited-repair') {
+    return {
+      task: '只修复 previous 中的 schema 或引用错误。保留已有结论，type 只能使用 fact，cardIds 只能使用 snapshot 中 reader_visibility 为 visible 且 evidence_type 为 grounded 的证据。',
       example: { segments: [segment] },
     }
   }

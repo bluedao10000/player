@@ -1,0 +1,39 @@
+{
+  "kind": "local-deterministic-integration",
+  "passes": true,
+  "results": {
+    "fact": {
+      "control": {
+        "grade": "pass"
+      },
+      "fact-only": {
+        "grade": "fail"
+      },
+      "story-only": {
+        "grade": "pass"
+      }
+    },
+    "story": {
+      "control": {
+        "grade": "pass"
+      },
+      "fact-only": {
+        "grade": "pass"
+      },
+      "story-only": {
+        "grade": "fail"
+      }
+    },
+    "story-cross": {
+      "control": {
+        "grade": "pass"
+      },
+      "fact-only": {
+        "grade": "pass"
+      },
+      "story-only": {
+        "grade": "fail"
+      }
+    }
+  }
+}

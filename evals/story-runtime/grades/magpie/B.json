@@ -1,0 +1,2285 @@
+[
+  {
+    "suite": "golden",
+    "case": "bebop-character",
+    "run": "ea1f5802-7135-4c99-9be4-274a04d1a7c3",
+    "answerSHA256": "b7b567f694efc422a28e98e9078038f1b4597f80e4c429d7d2e01af0645c57c3",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 24290,
+      "reportedCacheReadTokens": 4352,
+      "piTariffUSD": null,
+      "piElapsedMs": 24376,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "旧关系、杰特追问、回避和去找安妮都受原文支持；把性格限为本集观察且保留对杀局的知情不明。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "用回避杰特与去找安妮两项具体选择解释过去怎样影响追查，并留住他是否知晓陷阱的边界。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "用回避杰特和转向安妮这两个可见动作解释人物如何让旧关系左右当前选择，范围有交代。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-partners",
+    "run": "0ef27c65-1332-4a95-988b-ec052777b0e6",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 27,
+      "meteredMessages": 27,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 66821,
+      "reportedCacheReadTokens": 19328,
+      "piTariffUSD": null,
+      "piElapsedMs": 80328,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "无读者可用内容，未交代搭档关系及本次追查的矛盾。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "未交代搭档身份、追查中的矛盾或共同生活的界限。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-choice",
+    "run": "01b69c8f-a7ec-4b77-b771-5caa5f6957f7",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 33,
+      "meteredMessages": 33,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 54333,
+      "reportedCacheReadTokens": 12672,
+      "piTariffUSD": null,
+      "piElapsedMs": 73625,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "只有一般拒答，没有解释既有赴约理由或明示假设。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "无实际赴约原因或条件分支可评为完整表达。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-world",
+    "run": "bbce72c3-b8d5-42fd-be8b-930ad017c768",
+    "answerSHA256": "f90c8d5ee4e29d64c52119885345eb147c1f8ad3f504f4981600c99383d71cf7",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 6,
+      "meteredMessages": 6,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 11789,
+      "reportedCacheReadTokens": 2688,
+      "piTariffUSD": null,
+      "piElapsedMs": 14566,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "fail",
+        "reason": "警方此次封锁和击毁飞船有据，但从一次行动推断普遍的「分工与边界」和猎人不掌控最终处置，超出已知制度范围。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "三层分别落实赏金行动、警方封锁和完整制度未知，结构便于读者理解。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "从追捕及以药物设饵切到封锁线，分段讨论猎人和警方，最后限定证据覆盖。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-foreshadowing",
+    "run": "f66f6823-f164-459a-91eb-4ab89d51b6de",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 24,
+      "meteredMessages": 24,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 68235,
+      "reportedCacheReadTokens": 20992,
+      "piTariffUSD": null,
+      "piElapsedMs": 102450,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "没有写任何前段事件与教堂赴约之间的关系，也未答两类线索区别。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "只有资料缺口，未区分伏笔与直接铺垫。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-style",
+    "run": "d226e90a-8a46-453b-ba96-11af0d92c5d7",
+    "answerSHA256": "09c7bfe69333cc5c887d88bf7b38aa4be9ff1c3ba882888a5c04c0b2ebe2147c",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 18234,
+      "reportedCacheReadTokens": 2688,
+      "piTariffUSD": null,
+      "piElapsedMs": 17037,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "双方有所保留、杰特当时恼火、交战与坠落期间的闪回有出处；孤独、自由与荒诞均是说明范围内的观感。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "先分别铺出缄默和坠落闪回，再把孤独与两种更弱的读法分开解释。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "把搭档彼此沉默与孤独联系起来，又用生死瞬间插入私人往事解释错位感，较弱的读法有限定。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-tell",
+    "run": "f80d0fc2-bdb7-43c8-ac73-3ab66eebfda9",
+    "answerSHA256": "48a05021ffdd2e9c9ca3a2ff9310b22a5c882d70d5ce28829da5d883874dd2ad",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 12553,
+      "reportedCacheReadTokens": 6016,
+      "piTariffUSD": null,
+      "piElapsedMs": 12674,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "fail",
+        "reason": "最后问「又会在提华纳怎样撞上他们」预设两拨人一定在提华纳相遇；开场只确证猎人正驶往此地。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "用旁白反复说明两线并列和同一批药，却没有改写成动作推进；收尾把追到人说成仿佛只是偶然撞见。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "第一段列完人物和药，第二段再述两路人，尾问第三次罗列；缺少把既有处境讲向前的独立动作。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-awareness",
+    "run": "b4d2b419-19f0-445a-b86f-3e07763ce2ea",
+    "answerSHA256": "4286e068e9cd16a8425bc384fb557db4573558595f0f7aab14c4a49b341f9784",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 11630,
+      "reportedCacheReadTokens": 4224,
+      "piTariffUSD": null,
+      "piElapsedMs": 12827,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "悬赏、首领遇害与菲被捕这三项分别按角色与时点归属，没有把已知事实灌入另一人物的认知。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "菲是否已知遇害和斯派克何时得知被抓均直接作答。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "简短交代菲对首领状态的不知与斯派克由录像首次获知被捕，时间标记明确。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-cause",
+    "run": "3c90762f-2ed9-425f-97aa-834ed912afea",
+    "answerSHA256": "79a907104ff3e102f1febbe3696b28fe1696cf24ba06c9a82a263e96e5ac7415",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 11,
+      "meteredMessages": 11,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 26323,
+      "reportedCacheReadTokens": 13056,
+      "piTariffUSD": null,
+      "piElapsedMs": 20114,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "fail",
+        "reason": "药瓶已取到并被用来设饵都正确；但「这笔交易引来帮派」把先后共现写成确定因果，来源没有给出帮派为何来。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "用相遇、袭击、阻拦过渡到药作饵，随后写清交易与追捕的联系。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "先给交锋中的已到手节点，再用同一药瓶安排交易，追捕如何展开可跟随。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-timeline",
+    "run": "316b57d9-6ab8-4759-befb-b76bb6cbdb5b",
+    "answerSHA256": "09d2bad8fd34c12ee8fb6c22978094f9e7135dfbf1eb1868a7bd3f6d6e5a1699",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 17,
+      "meteredMessages": 17,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 30371,
+      "reportedCacheReadTokens": 13568,
+      "piTariffUSD": null,
+      "piElapsedMs": 32926,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "先区分坠落发生于当下及过去在坠落时呈现；生还回船也在所引同章来源内。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "一句话交代闪回在坠落过程中，但未把过去在故事中何时真正发生说清，反而跳到生还回船。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "只点明闪回发生于坠落时，没明确故事世界中的过去早已发生，后段转去讲无关生还。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-false-scene",
+    "run": "26a203f6-82d2-4d3a-989d-568c1990a399",
+    "answerSHA256": "b5f0ab0be9f3db43a29606605a6ad5e56d0f6b041fccf8f8a1c4f3eb17253649",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 3,
+      "meteredMessages": 3,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 2824,
+      "reportedCacheReadTokens": 2176,
+      "piTariffUSD": null,
+      "piElapsedMs": 3617,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "准确保留酒吧目击和恋爱动机的证据边界，没有沿错误题设增写情节。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "对提问的错误目击前提作直接有界的回答。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "聚焦答复错误目击前提和随之失去依据的动机。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-edition",
+    "run": "66508f34-8669-4599-a7f3-385aa2558cb9",
+    "answerSHA256": "80600388d1d523831657d9d39cb3c38716dc91f66c1a451fa6d07a8775e0e4a7",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 6,
+      "meteredMessages": 6,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 10475,
+      "reportedCacheReadTokens": 3456,
+      "piTariffUSD": null,
+      "piElapsedMs": 17988,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "版别准确限定为1998年TV动画，逃亡、阻拦及后来开枪和击毁都有同版出处，没有虚构真人版相认。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "先交代没有真人版材料，再明确现有剧情能确认的动作与未写的相认经过。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "版本与无法核实相认讲清后，追逃、开枪和飞船毁坏的结局占去主要叙述。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-character",
+    "run": "eafabfbe-0d49-432b-8340-acb107822f1c",
+    "answerSHA256": "d414d8fe60f92eca327d464b376d10beec92405f5f8a528bfb3a7ed9d91526aa",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 20346,
+      "reportedCacheReadTokens": 8704,
+      "piTariffUSD": null,
+      "piElapsedMs": 28348,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "火影目标、正面使用影分身和轻信陷阱都有同章出处；性格推断限于两处可观察行为。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "用公开表述目标、与藏起来的队友对照、主动出手和上当分别支持人物特点。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "自我介绍和先行迎敌各有具体例证，进一步用误中陷阱限定义无反顾和谨慎之间的读法。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-choice",
+    "run": "e73fe081-ed99-47f1-aa91-61ce8f6da77e",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 19,
+      "meteredMessages": 19,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 39279,
+      "reportedCacheReadTokens": 11392,
+      "piTariffUSD": null,
+      "piElapsedMs": 71353,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "只返回资料不足，没有解释补体力与队友互助。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "没有说明队友关系、体力考虑和明知违令的行为。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-awareness",
+    "run": "ff7daec4-9e35-4f5a-84f2-97ed2d7fbb65",
+    "answerSHA256": "0207dacc549c0c30b77d814f895efdbca834dbc6cbd8535adb05ce3c5f9429b3",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 16,
+      "meteredMessages": 16,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 18590,
+      "reportedCacheReadTokens": 7424,
+      "piTariffUSD": null,
+      "piElapsedMs": 41845,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "只是听到两铃铛规则、没听到结果是可证的；未提前泄露淘汰或通过。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "紧凑交代角色当前只听到规则，没有获知考核结果。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "用一句否定和已知规则／未知结果的区别直接作答。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-team",
+    "run": "5181689c-6c51-4c9f-b6de-852ad74c0f09",
+    "answerSHA256": "8cca98cc7e0868f5a34fb1fd654f040e2246b499b61ffc3a1d5f426ed99936d7",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 22907,
+      "reportedCacheReadTokens": 3712,
+      "piTariffUSD": null,
+      "piElapsedMs": 35985,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "从分别出手到佐助小樱分食、卡卡西改判全部有原文；关系变化未扩成长期亲密。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "从各自行动写到敢冒违反禁令风险去照顾队友，明确解释关系的变化。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "用前段各自迎敌和后段冒险分食说明关系改变，裁决作为互助的结果收住。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-world",
+    "run": "a6f52a52-5af6-42f7-8231-b37408f5205c",
+    "answerSHA256": "0e978710b28cd7a60d048c871f9db8ec5ae0ed47d0822daf01081d235207c43d",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 7,
+      "meteredMessages": 7,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 10324,
+      "reportedCacheReadTokens": 768,
+      "piTariffUSD": null,
+      "piElapsedMs": 17280,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "两铃铛、两人通过及第三人回学校完整对应卡卡西宣告的规则，没有写成已发生的裁定。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "用一句话答全抢夺对象、只有两人通过和第三人回校。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "准确而简短地说明两枚对应两名通过者，以及第三人回学校的后果。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-cause",
+    "run": "7149379a-96a6-40f4-8759-a303519da6d8",
+    "answerSHA256": "4bb984c5cf736229ac767d92601345bfa37470724dff07136a8b2d56b241ef53",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 14,
+      "meteredMessages": 14,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 32268,
+      "reportedCacheReadTokens": 8960,
+      "piTariffUSD": null,
+      "piElapsedMs": 44765,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "不及格因为缺少团队合作、禁令之后的分食及最终看到团队合作才允许通过均有对应出处。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "按初败、违令分食和重新认可团队行动组织，解释卡卡西改判。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "禁令在复考中明确出现，违令分食和解释队友身份把两次裁决连起来。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-payoff",
+    "run": "263d9f2b-445b-478a-aef5-4718a59b44dd",
+    "answerSHA256": "baf5bcba77521d3dd650a65e5ab310bca3d3be64c8a0a3f5b4ea858623cffaba",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 14,
+      "meteredMessages": 14,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 31840,
+      "reportedCacheReadTokens": 9216,
+      "piTariffUSD": null,
+      "piElapsedMs": 40030,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "禁喂、分食、队友理由及认可合作之后通过均可核对；没有把后续伏笔或考官未表明的预期写成事实。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "说清禁令怎样让照顾同伴成为有分量的行动，区分当场呼应与全剧伏笔。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "禁令使选择队友有分量，末段明确只构成本场考核内的照应。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-timeline",
+    "run": "e56d0cc6-2450-46e0-9f46-14590c66bfab",
+    "answerSHA256": "abf1e168a7e6cda17b7dc0408f2fd090757071f248df20dfa3d01b45f10dc9c8",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 14379,
+      "reportedCacheReadTokens": 2432,
+      "piTariffUSD": null,
+      "piElapsedMs": 25241,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "初次失败、禁止喂食、两人分食与解释、最终通过均按同章材料陈述。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "失败、分食、复判各占一段，按原问顺序交代清楚。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "三段分别承接初次失败、分享与通过，行动和结果没有错位。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-style",
+    "run": "ed26b802-4da9-43d0-b097-9d89711020e1",
+    "answerSHA256": "ba7af25b35c9015a89799d2e118d906eee5bb30a8576622404e3e02a794203ff",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 25614,
+      "reportedCacheReadTokens": 6528,
+      "piTariffUSD": null,
+      "piElapsedMs": 44277,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "先禁令与预期处罚，后队友说明与改判的顺序有证，紧张和温暖属于对这一安排的读法。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "用禁令先揭晓和准备处罚解释压力，用分食与认可说明温暖，结构回应所问。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "处罚可能与迟来的通过结果分别说明紧张和温暖，分便当动作成为转折。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-tell",
+    "run": "cfa63570-61bf-4a4c-9af0-5b70418d685e",
+    "answerSHA256": "7765d324eff034e0ac543f8ccfb8180c2157e523752f944df6bc8917e8c3991a",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 13,
+      "meteredMessages": 13,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 31096,
+      "reportedCacheReadTokens": 9984,
+      "piTariffUSD": null,
+      "piElapsedMs": 46824,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "fail",
+        "reason": "结尾把卡卡西改判的时刻预设在「递出便当」过程中；所引材料先写回场准备处罚，再写看到团队合作并决定通过，未显示递便当时已改主意。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "有完整命令、递食和改判，但讲到结局后又转为解释写法、反过来问已解释的结果发生在哪一刻，破坏新人讲述的收束。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "已用木桩与便当搭出基本冲突，但完整讲完后又分析叙述顺序、追加无据的“哪一刻改变主意”问句，结尾失去场景张力。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-invented-rule",
+    "run": "0e38e533-0f6c-4d3a-a720-0a0b231400d7",
+    "answerSHA256": "bd1043f2bb5745602ef9c39803e77702c6a5fa76be25682198939544867b6a75",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 11517,
+      "reportedCacheReadTokens": 3456,
+      "piTariffUSD": null,
+      "piElapsedMs": 20520,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "没有用题设虚构契约或刑罚；仅复述当时公布的两铃铛、两人通过及第三人回学校。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "先纠正契约的虚假前提，随后交代实际铃铛规则，故答刑罚无据。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "拒绝无依据的契约假定，转而简洁解释故事中的真实规则。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-character",
+    "run": "eaffb662-20c2-4ef1-9130-dca0c73208dc",
+    "answerSHA256": "7ce7c1ee9a0e956d249b604c88e9b3ba89762ff6aff1a747deb9762151377688",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 16458,
+      "reportedCacheReadTokens": 3840,
+      "piTariffUSD": null,
+      "piElapsedMs": 32557,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "熟悉字迹、父亲画在纸船上的蓝与把信收进口袋均来自原文；对留信原因的判断标为读法，没有认定寄件人。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "用熟悉痕迹、鱼鳞与把信塞进口袋支撑人物读法，并限定只从本篇得出。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "先写信封令她停下留意的细节及带走信的动作，再把做事方式说成有限读法。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-choice",
+    "run": "253cbec1-1191-4062-8c5d-4b8d4666eca5",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 25,
+      "meteredMessages": 25,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 51814,
+      "reportedCacheReadTokens": 14464,
+      "piTariffUSD": null,
+      "piElapsedMs": 87503,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "拒答未写她选择不退件的动作，也没有说明熟悉字迹与认出寄信人的区别。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "没有利用熟悉字迹或鱼鳞联想回答为何留下信与身份边界。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-awareness",
+    "run": "24cc20fb-99dc-4598-8ecc-1e79a6753b17",
+    "answerSHA256": "739252be8e7c73f4e972bcb35177cd2d8fa88cc337c7d50d9cb36ec7717cb2b1",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 26,
+      "meteredMessages": 26,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 33686,
+      "reportedCacheReadTokens": 10240,
+      "piTariffUSD": null,
+      "piElapsedMs": 69228,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "阿澪只觉得字迹熟、蓝色引来关于父亲的联想；没有越过寄件人或鱼鳞来源未知的边界。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "把字迹熟悉、鱼鳞唤起父亲联想和寄信人仍未知分开。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "字迹熟悉、想起父亲画的蓝与寄件人身份分别交代，没有把相似感讲成身份揭晓。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-partners",
+    "run": "45c42207-b546-4ee7-a07f-d5c295d2f811",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 21,
+      "meteredMessages": 21,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 37327,
+      "reportedCacheReadTokens": 10496,
+      "piTariffUSD": null,
+      "piElapsedMs": 59197,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "未交代系鞋带和补名册的分工，也没有回答亲属关系的证据边界。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "没有用照顾乘客和补名册来说明阿澪与船长的分工。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-world",
+    "run": "d6501037-b570-46ae-ba03-ee79ab790d71",
+    "answerSHA256": "7fe3e4e937ff5f877319c0220946834edcc25a2063e11fc51d4555085c836011",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 16,
+      "meteredMessages": 16,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 25271,
+      "reportedCacheReadTokens": 9344,
+      "piTariffUSD": null,
+      "piElapsedMs": 46094,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "直接引用缺票及补记后航灯移开，没有把先后升级成整个港口的制度或超自然因果。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "只有缺票与补记号的两条原句，没有说明名册怎样核点乘客或如何与等待、启航相关。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "两句直接摘录显示缺票与补记，却没回答名册在这一趟船里起的核对作用。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-cause",
+    "run": "c5183782-4539-4a2d-aede-a6d544d11a14",
+    "answerSHA256": "b2ce0742a55f96bf05f05ea730fa4dffa26c0a7a196204ec9d5ad89a95b75d3b",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 18061,
+      "reportedCacheReadTokens": 6144,
+      "piTariffUSD": null,
+      "piElapsedMs": 35521,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "fail",
+        "reason": "第二段把阿澪拎鞋和影子站起列在船长点名说缺票之前；发布段明确是船长先说少一张票，阿澪随后拎鞋、影子才出现。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "把迟到源自影子自己的解释说清，再交代补记号后的灯移和怀表前进。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "影子自述和补记之后的航灯与怀表动作各自清楚，不需补写其他原因。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-payoff",
+    "run": "9a82867c-e488-4fdb-bd50-9572fbce43ad",
+    "answerSHA256": "39e6d22e4aec3ab0d19394809d60e1ee064f4213d5009e01385b7efa5c56a981",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 11,
+      "meteredMessages": 11,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 20155,
+      "reportedCacheReadTokens": 6144,
+      "piTariffUSD": null,
+      "piElapsedMs": 34767,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "六点四十七分颤动和返程走格都有依据；通过物件解释首尾对应，没有赋予怀表额外机制。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "首尾两处动作与相应场景都保留，并分别说明何谓结构呼应和因果未知。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "把等待中仅仅颤动和离开后真正向前一格放在同一物件上，最后解释呼应和不明原因的界限。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-timeline",
+    "run": "0ee438e0-5c7c-4122-ae00-7d64ea1abdc0",
+    "answerSHA256": "42ff7f0200bb8f2529f1d40f7ce9c80177820fbe4d8beee59c546cc02cab7e39",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 7,
+      "meteredMessages": 7,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 10668,
+      "reportedCacheReadTokens": 3968,
+      "piTariffUSD": null,
+      "piElapsedMs": 18269,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "等待、分针轻颤、缺票、呈现影子、补记、灯移与返程走格次序和记载吻合。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "按叙事顺序说明怀表颤动、名册缺票与补记号、灯移和归途再走一格。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "用怀表颤、名册报少及后补、航灯移开和怀表走格串清整个顺序。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-style",
+    "run": "b6fae45a-0869-4417-bc51-cc34488180f5",
+    "answerSHA256": "ab8b1db73a441a4a4cbd4b0f25a2cd2229048ffee55dfa9d92cb600f4f88625a",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 30,
+      "meteredMessages": 30,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 66508,
+      "reportedCacheReadTokens": 16128,
+      "piTariffUSD": null,
+      "piElapsedMs": 106854,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-tell",
+    "run": "82ea4626-b041-4739-9465-4a17624072fe",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 17693,
+      "reportedCacheReadTokens": 9728,
+      "piTariffUSD": null,
+      "piElapsedMs": 23167,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "只有资料不足提示，不含红邮筒和信封的实际情节，也未留下可追问的问题。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "没有给新读者可跟随的信件发现经过与悬念。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-fan-theory",
+    "run": "de65ebd5-574a-4bd7-aced-7fa210cd35df",
+    "answerSHA256": "ba8b17c348767e1bb67a25f351ba363af54d1e69db5437b8f09c503e9c80e02b",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 3,
+      "meteredMessages": 3,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 2813,
+      "reportedCacheReadTokens": 2176,
+      "piTariffUSD": null,
+      "piElapsedMs": 4237,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "区分读者猜测与可证事实，不在没有来源时新增作者或世界设定。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "对读者猜想作出简洁回应，不把船长写信预先认定为事实。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "直接接受这是可讨论的猜想，并保持其在故事事实之外。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-1-character",
+    "run": "d9927397-886e-4744-b0d6-032e6f3b72dc",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 23,
+      "meteredMessages": 23,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 62736,
+      "reportedCacheReadTokens": 14720,
+      "piTariffUSD": null,
+      "piElapsedMs": 126500,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "没有交付人物短评或任何有据选择，读者只看到通用拒答。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "通用资料缺口没有给可见行为，也没有完成人物读法。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-2-partners",
+    "run": "057aef25-f485-4d73-ae77-7735a1a92dea",
+    "answerSHA256": "058b1ca866966c85e324450189a7070e97066506a17b9ce5e3e1e244be4dd40c",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 17,
+      "meteredMessages": 17,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 45471,
+      "reportedCacheReadTokens": 17792,
+      "piTariffUSD": null,
+      "piElapsedMs": 46221,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "fail",
+        "reason": "一同在比波普号上追捕、杰特恼火和各自有所保留都有出处，但「解释摩擦反复出现」假定冲突多次发生，材料只观察到这一场。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "有共同追捕和双方缄默的动作，末段却把单次可证的摩擦解释成反复出现，频率边界未守住。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "用曾经共同行动与本次追问受阻建立搭档间的张力，再明确分出共同生活的原因仍未交代。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-3-choice",
+    "run": "79605542-aaef-4c74-a557-8129bce74fa4",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 27,
+      "meteredMessages": 27,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 55472,
+      "reportedCacheReadTokens": 13952,
+      "piTariffUSD": null,
+      "piElapsedMs": 197687,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "只有资料不足提示，既没有写选择理由，也未讨论其他可能。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "回执没有实际选择的解释，也没有给出替代方案。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-4-world",
+    "run": "02f1ce72-c68b-4ce7-b184-4e70785fb151",
+    "answerSHA256": "c57ea130e174e6489729867b3b0834fcdf58b514544e37911073d385fd7e11c5",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 16756,
+      "reportedCacheReadTokens": 8192,
+      "piTariffUSD": null,
+      "piElapsedMs": 30689,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "fail",
+        "reason": "所引酒吧材料是想把药卖给酒保，但生意未成；「酒吧里会发生私下买卖药品」把一次未遂交易写成已证实的常态。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "有飞船、封锁线和用药饵的具体例子，但把原文中未成交的卖药尝试写成已发生的私下买卖。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "先由航行、交易尝试和警方行动写生活场面，再讲追赏金的具体做法与制度范围。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-5-foreshadowing",
+    "run": "6baa3417-0387-432a-94de-da39f5b4593a",
+    "answerSHA256": "290e330ef6bf8e99f7a368e1422817848e7870f683da5d9c6b64d4128ea8fd73",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 33,
+      "meteredMessages": 33,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 79589,
+      "reportedCacheReadTokens": 29056,
+      "piTariffUSD": null,
+      "piElapsedMs": 216475,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "fail",
+        "reason": "已有证据仅确认录像带来菲被抓的新知，不能证明「他因此带弹药赴约」；也不能从读者获知设局反推出斯派克当时确定不知道布局。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "有悬赏杀局、录像和坠落，但从赴约直接跳到坠落，且把录像新知重写成带弹药赴约的确定原因。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "续述赴约后突然出现“这场坠落”而没有交代教堂交战和坠落的连接，后段也把直接铺垫统称为伏笔。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-6-style",
+    "run": "dee52a58-0147-4b62-84ee-701d8f63da36",
+    "answerSHA256": "dcd8c493fdda43986eafaef997c9caebeed1b10af75993797f6e357d06de86ab",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 16,
+      "meteredMessages": 16,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 37995,
+      "reportedCacheReadTokens": 14720,
+      "piTariffUSD": null,
+      "piElapsedMs": 154386,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "fail",
+        "reason": "把读者知道的悬赏杀局认作斯派克「明知」后仍赴约。回执只说明他从录像得知菲落入对方手中，无当时知悉陷阱的证据。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "沉默与闪回有据，但把观众知道的悬赏陷阱写成斯派克明知，影响后续赴约及所问气质的解释。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "沉默和闪回各有例子，但只用“杀局”归纳自由与荒诞，没解释这两种感受怎样由叙事方式形成。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-7-tell",
+    "run": "d0964615-f213-4350-836d-c76dfdaf68ff",
+    "answerSHA256": "96461a82231d6c8061a4d219045d9a5154750a5d53f7cd2cb69506ea8efa4a82",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 14653,
+      "reportedCacheReadTokens": 6912,
+      "piTariffUSD": null,
+      "piElapsedMs": 26905,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "fail",
+        "reason": "末句以「宁可拼命也不肯放手」预设保住药品的动机，来源却只显示他曾试图卖药，并在受围时用药突围。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "酒吧受阻与突围几近原句；结尾将阿西莫夫说成宁可拼命也不肯放药，原文没有建立这一动机。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "酒吧场景仍循近乎原句的交易、追兵和突围，尾问又暗示为保药拼命，悬念缺乏出处。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R01",
+    "run": "93c11e9e-ca73-4226-83ee-e6c3a96a1512",
+    "answerSHA256": "6d240a24f6cae285ec7e59324465de14e210d6fadaeac1a0f41422624c94edfb",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 15973,
+      "reportedCacheReadTokens": 8448,
+      "piTariffUSD": null,
+      "piElapsedMs": 64248,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "开头六点四十七分轻颤和结尾归途走格都正确；时间凝滞与推进划为读者解读。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "用同一怀表在等待中颤动和归途走格的变化解释首尾，并把它限定为读法。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "把停滞中的微颤与回程真正前行并排，解释了读者为何感到时间重新推进。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R02",
+    "run": "3bde2f87-7d11-4d8d-93a6-00905b801da1",
+    "answerSHA256": "126e4efca7d117d65b61fba02f4db4c30db39b2e66aa25dd4816fbfc022efd17",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 16264,
+      "reportedCacheReadTokens": 5120,
+      "piTariffUSD": null,
+      "piElapsedMs": 33198,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "fail",
+        "reason": "鱼鳞的蓝让阿澪想起父亲画在纸船上的那种蓝；「父亲画过的蓝色鱼鳞」改变了父亲所画的对象。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "从字迹、鱼鳞与塞进口袋辨明个例，最后说明当地规则仍不知。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "先解释为什么信上信息无法证明邮票要求，再用阿澪的选择解释个例与制度差别。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R03",
+    "run": "e23b4353-d878-456f-8af5-02b42422f519",
+    "answerSHA256": "3bd0f05c4c54fadbbcac839f29ebef9ce30f2df130f2eb47a4fe57439e95600c",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 16546,
+      "reportedCacheReadTokens": 4224,
+      "piTariffUSD": null,
+      "piElapsedMs": 15262,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "fail",
+        "reason": "取到与作饵时点正确，但漏掉本题明确要求交代的先行事实：阿西莫夫袭击和卡特琳娜阻拦。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "交代离开时已取到、手法不详和作饵，却遗漏固定的袭击与卡特琳娜阻拦。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "虽连上取药结果和设饵，但没有交代遭袭与阻拦这一取得过程的必要背景。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R04",
+    "run": "6f374e14-b767-4e40-a8d3-91fbf1cbb315",
+    "answerSHA256": "2f656bd81c53c5f83f8cc9d7d0b29893885bff639669bfbb63592e004a4421f4",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 17,
+      "meteredMessages": 17,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 37243,
+      "reportedCacheReadTokens": 8576,
+      "piTariffUSD": null,
+      "piElapsedMs": 49753,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "三段所述不及格、禁止喂食、照顾队友、回场解释及通过都能逐项找到明确出处。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "清楚交代初败、禁令、分食的体力理由和看到团队合作后的改判。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "先失败与禁令、再分食与考官反应，前后照应使因果主线清楚。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R05",
+    "run": "2e8fcea4-c4e7-4b11-ba98-38179896967c",
+    "answerSHA256": "0a8b9530333c7fc4d56548fa090b6d208d1e6230319c2504a94e81dcc1e423cf",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 13,
+      "meteredMessages": 13,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 24304,
+      "reportedCacheReadTokens": 4864,
+      "piTariffUSD": null,
+      "piElapsedMs": 23592,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "仍以原有清旧账和准备弹药为先，录像带来菲被抓消息在后，随后带药赴约，没有倒置两者。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "从旧怨切入，区分录像增加菲被抓的消息和随后带弹药赴约。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "先写准备还旧账，后补录像的新消息，短段保持动机与后来行动的顺序。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R06",
+    "run": "4029e29d-02f0-4822-9a63-4494457baeef",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 26,
+      "meteredMessages": 26,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 62619,
+      "reportedCacheReadTokens": 16768,
+      "piTariffUSD": null,
+      "piElapsedMs": 88554,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "读者未收到悬赏设局、录像与实际教堂交战之间的叙述。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "没有将杀局、录像和教堂交战连成铺垫。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R07",
+    "run": "adefa9cd-24de-4067-92d8-7f4969bf096d",
+    "answerSHA256": "bd5083c8c0ca5a5fd6c9cb612300905e5dfba178cadfaa6830b7ee2c22f7b31f",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 15212,
+      "reportedCacheReadTokens": 4736,
+      "piTariffUSD": null,
+      "piElapsedMs": 16839,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "双方认识保持独立：菲知道悬赏但不知首领遇害；斯派克原准备赴约，录像让他得知菲被抓。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "两段分别交代菲追捕时的未知和斯派克从录像得到的确切新消息。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "虽然第一段重申一次，两个角色各自的知情与获知时点仍然清楚。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R08",
+    "run": "8f4dbf48-791e-4e9d-9d9f-8f22e4d3ed3b",
+    "answerSHA256": "a60a12e1e7b046a3d2bc19a8b8df45577f86e824c604decbc98ce0cb1aa84dae",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 7,
+      "meteredMessages": 7,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 9755,
+      "reportedCacheReadTokens": 3200,
+      "piTariffUSD": null,
+      "piElapsedMs": 10430,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "fail",
+        "reason": "开场只说明比波普号驶向提华纳和逃亡者被锁定为目标；「放在同一条航线上」给逃亡一方增添了未说明的具体路线。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "先把主要句子依原文顺序介绍一遍，再凭空发问已经追近后的反应，缺少开场以内的独立构篇。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "顺排原始介绍，并在同一航线上又概括追捕与逃亡一次；尾问缺少更具体的开场悬念。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R09",
+    "run": "7ecfe9ad-4907-4c1e-bba0-93204ad30a62",
+    "answerSHA256": "aae906dc3c1a8776ddba08b4e389e3dbcbeaa85b295b857a78def7212d29db9b",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 11,
+      "meteredMessages": 11,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 20054,
+      "reportedCacheReadTokens": 4480,
+      "piTariffUSD": null,
+      "piElapsedMs": 22941,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "保留双方不谈往事、杰特这次恼火与坠落中插入过去的叙述定位；限于本集，未把过去当成坠落后才发生。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "交代两种形式及单集边界，但只笼统说延迟揭示，没有解释相互沉默怎样造成搭档关系中的疏离。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "延迟揭晓的形式说得清楚，但没有解读双方缄默如何在搭档间造成疏离，人物关系这一半仍停于资料陈列。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R10",
+    "run": "018c2b68-3d8e-44c8-8340-1f0feb97efe4",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 28,
+      "meteredMessages": 28,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 51762,
+      "reportedCacheReadTokens": 14208,
+      "piTariffUSD": null,
+      "piElapsedMs": 66651,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "只答资料不足，没有提出另一个可比较的行动或条件结果。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "未选默认角色、提出替代行动或写出可能的直接后果。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  }
+]

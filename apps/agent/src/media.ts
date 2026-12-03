@@ -166,11 +166,18 @@ async function decodeImage(
   width: number,
   height: number,
   gateway = false,
+  model?: string,
 ) {
   if (body.data?.length !== 1 || !body.data[0].b64_json)
     throw Error('生成服务未返回单张图片')
   const bytes = Buffer.from(body.data[0].b64_json, 'base64')
   const meta = await sharp(bytes).metadata()
+  if (gateway && model === 'codex/gpt-image-2' && meta.width && meta.height &&
+      Math.min(meta.width, meta.height) >= 512 && ['png', 'jpeg', 'webp'].includes(meta.format ?? '') &&
+      (meta.width !== width || meta.height !== height)) {
+    // The ChatGPT gateway may return its own canvas. Keep the entire character in frame.
+    return sharp(bytes).rotate().resize(width, height, { fit: 'contain', background: '#eeeeee' }).png().toBuffer()
+  }
   if (gateway && meta.width && meta.height && ['png', 'jpeg', 'webp'].includes(meta.format ?? '') &&
       Math.min(meta.width, meta.height) >= 768 && Math.abs(meta.width / meta.height - width / height) < 0.055) {
     // Gemini chooses native pixel dimensions for an aspect ratio. Preserve them for review.
@@ -322,7 +329,7 @@ async function requestImage(
   if (p.gateway && response.model !== p.model)
     throw Error('网关返回的出图模型与指定路由不一致')
   const [width, height] = size.split('x').map(Number)
-  return decodeImage(response, width, height, p.gateway)
+  return decodeImage(response, width, height, p.gateway, p.model)
 }
 
 async function prepareReference(j: Job): Promise<Result> {

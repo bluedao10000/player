@@ -1,4 +1,5 @@
 import type { Assertion, Segment, StoryIntent } from './story-intelligence.ts'
+import { sceneEntry as compositionSceneEntry } from './story-composition.ts'
 import type { ReviewIssue, RuntimePhase } from './story-runtime-review.ts'
 import type { StoryTimeRelation, StoryUnderstandingState } from './story-understanding-state.ts'
 import { reusedNarrationAt } from './story-retelling.ts'
@@ -15,7 +16,24 @@ const roles = ['Opening', 'Background', 'Conflict', 'CharacterActions', 'Turning
 const relations = ['NORMAL', 'ANALEPSIS', 'PROLEPSIS', 'ACHRONY'] as const
 type Arousal = 0 | 1 | 2 | 3 | 4
 type Beat = { role: typeof roles[number]; event_id: string; relation: StoryTimeRelation; completed: boolean; arousal?: Arousal }
-type Plan = { strategy: string; beats: Beat[]; blocked?: boolean; entry?: {setup: string; pressure: string; reserve: string[]} }
+type SceneEntry = {
+  evidenceId: string
+  interruption: string
+  preceding?: string
+  outcome?: string
+  context?: { evidenceId: string; priorDetail: string }[]
+}
+type Plan = {
+  strategy: string
+  beats: Beat[]
+  blocked?: boolean
+  entry?: {
+    setup?: string
+    pressure?: string
+    reserve?: string[]
+    scene?: SceneEntry
+  }
+}
 type Event = StoryUnderstandingState['events'][number]
 
 /** Use only this projection when passing the snapshot to reader-facing model calls. */
@@ -99,8 +117,32 @@ function record(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object' && !Array.isArray(value)
 }
 
+function runtimeSceneEntry(state: StoryUnderstandingState, beats: readonly Beat[], cards: readonly Assertion[]): SceneEntry | undefined {
+  const indices = new Map(cards.map((card, index) => [card.id, index]))
+  const eventById = new Map(state.events.map(event => [event.event_id, event]))
+  const chosen = [...new Set(beats.flatMap(beat => (eventById.get(beat.event_id)?.evidence ?? [])
+    .flatMap(binding => indices.get(binding.evidence_id) ?? [])))]
+  if (!chosen.length) return
+  const entry = compositionSceneEntry(
+    { beats: chosen.map(source => ({ source })) } as Parameters<typeof compositionSceneEntry>[0],
+    [...cards],
+  )
+  if (!entry) return
+  return {
+    evidenceId: cards[entry.source].id,
+    interruption: entry.interruption,
+    ...(entry.preceding && { preceding: entry.preceding }),
+    ...(entry.outcome && { outcome: entry.outcome }),
+    ...(entry.context?.length && {
+      context: entry.context.flatMap(item => item.priorDetail
+        ? [{ evidenceId: cards[item.source].id, priorDetail: item.priorDetail }]
+        : []),
+    }),
+  }
+}
+
 export async function planRuntimeStory(state: StoryUnderstandingState, reasoning: unknown, question: string, intent: StoryIntent,
-  phase: RuntimePhase): Promise<Plan> {
+  phase: RuntimePhase, cards: readonly Assertion[] = []): Promise<Plan> {
   const strategy = intent.primary === 'get_relationship'
     ? '从双方各自的行动切入，说明冲突如何影响关系。'
     : strategies[intent.mode]
@@ -123,8 +165,14 @@ export async function planRuntimeStory(state: StoryUnderstandingState, reasoning
     const pressure=beats.find(beat=>beat.role==='Conflict')
     const context=beats.find(beat=>beat.role==='Opening' || beat.role==='Background')
     const reserve=beats.filter(beat=>beat.role==='TurningPoint' || beat.role==='Ending').map(beat=>beat.event_id)
-    const entry=intent.mode==='storytelling' && pressure && context
-      ? {setup:context.event_id,pressure:pressure.event_id,reserve} : undefined
+    const scene = intent.mode === 'storytelling' ? runtimeSceneEntry(state, beats, cards) : undefined
+    const entry = intent.mode === 'storytelling'
+      ? scene
+        ? { ...(pressure && context && {setup: context.event_id, pressure: pressure.event_id, reserve}), scene }
+        : pressure && context
+          ? {setup:context.event_id,pressure:pressure.event_id,reserve}
+          : undefined
+      : undefined
     return {strategy,beats,...(entry && {entry})}
   }
   return { strategy, beats: [], blocked:true }
@@ -158,6 +206,12 @@ export async function composeRuntimeStory(state: StoryUnderstandingState, reason
     + '计划、准备、尝试、完成、失败和中断必须按原状态表达。人物知道什么与读者知道什么分开写，不增加心理活动。'
     + '讲述从受阻的动作、物件或逆转进入，用行动改变张力；可写紧张增长、释放或低调收束，避免套用统一节奏。'
     + '保持自己的句法和取舍，去掉重复动作。收尾只用有据结果或已有冲突产生的疑问。'
+    + '若 plan.entry.scene 存在，第一段必须从 interruption 所写的受阻动作进入，让读者先看见交易、行动或计划被打断；'
+    + '再补 preceding 与 context 中的必要背景，后文才写 outcome。第一段必须引用 entry.scene.evidenceId。'
+    + '原句只作为事实坐标，不能整句照抄；不要把来源摘要按卡片顺序逐条改写。'
+    + '若原问要求让读者想继续看，且 plan.entry.scene 中有已建立但尚未解决的目标、追兵或交易中断，'
+    + '最后一段必须单独使用 type:"hook" 的具体问句；问句只能连接 plan 中已出现的人物、目标、行动或 interruption，'
+    + '不得引入新事实、猜测药效或预告答案。没有可指认的未解处时，宁可停在已证结果，不要伪造 hook。'
     + '谈风格时说明具体画面、语言或叙述安排怎样造成效果；角色声音、场景特点和全作风格各有范围。'
     + '出处相邻不能证实同步或动机。返回 {segments:[{type:"fact|interpretation|hypothesis|hook",text,cardIds:["evidence_id"]}]}。'
   const raw = await phase('runtime-compose', instructions, 'renderer',
@@ -199,17 +253,32 @@ function editSimilarity(left: string, right: string): number {
   return 1 - previous[right.length] / Math.max(left.length, right.length)
 }
 
-export function narrativeStructureIssue(items: Segment[], cards: Assertion[], state: StoryUnderstandingState): ReviewIssue | undefined {
+export function narrativeStructureIssue(items: Segment[], cards: Assertion[], state: StoryUnderstandingState,
+  sceneEvidenceId?: string, castNames: readonly string[] = []): ReviewIssue | undefined {
   // Verbatim overlap catches copied passages with connective changes. Edit
   // similarity also catches lightly rewritten receipts with broken n-grams.
   const sources = new Map(storyRuntimeReaderSnapshot(state).evidence.map(row => [row.evidence_id, row.source_text]))
   const visibleCards = cards.filter(card => sources.has(card.id))
-  const ngramParagraph = reusedNarrationAt(items, visibleCards)
+  const protectedNames = [...new Set([
+    ...castNames,
+    ...state.evidence.flatMap(row => row.character_ids),
+  ].filter(Boolean))]
+  const ngramParagraph = reusedNarrationAt(items, visibleCards, protectedNames)
   const editParagraph = items.findIndex(item => item.type !== 'hook' && item.cardIds.some(id => {
     const source = sources.get(id)
     return source !== undefined && editSimilarity(comparisonText(item.text), comparisonText(source).slice(0, 2000)) >= 0.86
   }))
   const lexicalParagraph = ngramParagraph ?? (editParagraph === -1 ? undefined : editParagraph)
+  if (sceneEvidenceId) {
+    const first = items.findIndex(item => item.type !== 'hook')
+    if (first >= 0 && !items[first].cardIds.includes(sceneEvidenceId)) {
+      return {
+        paragraph: first,
+        criterion: 'opening',
+        reason: '已识别出受阻场景。第一段应从这项行动被拦截的处境进入，并引用对应原段。',
+      }
+    }
+  }
 
   // Match the predicate and an argument against a cited action. A citation
   // alone is weak evidence for action reuse because several beats can cite it.

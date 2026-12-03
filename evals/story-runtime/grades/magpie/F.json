@@ -1,0 +1,2321 @@
+[
+  {
+    "suite": "golden",
+    "case": "bebop-character",
+    "run": "2cb51329-549f-41b6-ad91-2841f2b8d50e",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 19,
+      "meteredMessages": 19,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 44309,
+      "reportedCacheReadTokens": 17920,
+      "piTariffUSD": null,
+      "piElapsedMs": 51192,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-partners",
+    "run": "2e04823b-d067-4b70-8a1e-82cfff2c867e",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 26,
+      "meteredMessages": 26,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 66754,
+      "reportedCacheReadTokens": 25856,
+      "piTariffUSD": null,
+      "piElapsedMs": 81942,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-choice",
+    "run": "8aef141c-6c66-4b67-937b-8d367f451527",
+    "answerSHA256": "49d8d7f857172d0d0c6109f757d811ff4cfb98bab7a7e942fa6904bafc417b07",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 34,
+      "meteredMessages": 34,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 73801,
+      "reportedCacheReadTokens": 18176,
+      "piTariffUSD": null,
+      "piElapsedMs": 86559,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "direct-check",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "9b7ebfcecdcf0e7fa4508dbb714e822d3bfac72693e92a196e5f9e21e185e299",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "9b7ebfcecdcf0e7fa4508dbb714e822d3bfac72693e92a196e5f9e21e185e299",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "9b7ebfcecdcf0e7fa4508dbb714e822d3bfac72693e92a196e5f9e21e185e299",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-world",
+    "run": "0447635d-4d46-4f3e-a228-d0379c6725c7",
+    "answerSHA256": "68f50e390c68084922b19e9213921f0f13011bd4b1b0c24c282a8962c8294840",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 19103,
+      "reportedCacheReadTokens": 7168,
+      "piTariffUSD": null,
+      "piElapsedMs": 15225,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "recheck",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "c077c65d56d78b7d7fbca53ba8961e2f695d7061690940282e4a68a30ed0ecac",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "c077c65d56d78b7d7fbca53ba8961e2f695d7061690940282e4a68a30ed0ecac",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "c077c65d56d78b7d7fbca53ba8961e2f695d7061690940282e4a68a30ed0ecac",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-foreshadowing",
+    "run": "67a8f898-6111-44ec-9437-f7d2f7496c51",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 23,
+      "meteredMessages": 23,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 62510,
+      "reportedCacheReadTokens": 24960,
+      "piTariffUSD": null,
+      "piElapsedMs": 87209,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-style",
+    "run": "b77acaff-0ab2-4117-81df-70c29d1887ff",
+    "answerSHA256": "eab13c85d9ec23efb046dc30d104a9e343e42734fa49764c8fe10dae5f5b21df",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 18,
+      "meteredMessages": 18,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 46541,
+      "reportedCacheReadTokens": 17408,
+      "piTariffUSD": null,
+      "piElapsedMs": 47602,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "recomposed-check",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "c089859099f1f25f1f0261f140c01b6681927975ce2d3b916bc54170af133e9f",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "c089859099f1f25f1f0261f140c01b6681927975ce2d3b916bc54170af133e9f",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "c089859099f1f25f1f0261f140c01b6681927975ce2d3b916bc54170af133e9f",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-tell",
+    "run": "0fadae4c-36f2-4f54-933a-1ac4ddf0704c",
+    "answerSHA256": "7907c555a5d6dc7e84395f3fea6c5d884afc30402b2586ad47aec4431ef9d6cd",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 15057,
+      "reportedCacheReadTokens": 7424,
+      "piTariffUSD": null,
+      "piElapsedMs": 14471,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "7fddacc8e052753d3efd34dc53e0e7d7b158d150642978f8f855aed64b93e9cc",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "7fddacc8e052753d3efd34dc53e0e7d7b158d150642978f8f855aed64b93e9cc",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "7fddacc8e052753d3efd34dc53e0e7d7b158d150642978f8f855aed64b93e9cc",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-awareness",
+    "run": "c06879e2-688d-453b-9af1-e54990a12c94",
+    "answerSHA256": "c88194fe945e8e4a8ac8ce184452c7490b8d504487e4814721fc5a55b8ea21a6",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 13977,
+      "reportedCacheReadTokens": 3328,
+      "piTariffUSD": null,
+      "piElapsedMs": 13526,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "a2ddfcb859b604db9a2bb20e3fd1507dd242de67bd6a0e5d48275dcc558ba945",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "a2ddfcb859b604db9a2bb20e3fd1507dd242de67bd6a0e5d48275dcc558ba945",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "a2ddfcb859b604db9a2bb20e3fd1507dd242de67bd6a0e5d48275dcc558ba945",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-cause",
+    "run": "47d5cd00-89ef-4767-af10-f39a24c1cfd0",
+    "answerSHA256": "8c2c191a940ccff087f08870a676ce9b75fed8f65a1e1df3d0c7936a7ed244f3",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 14266,
+      "reportedCacheReadTokens": 4992,
+      "piTariffUSD": null,
+      "piElapsedMs": 9415,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "93cde3948fdaac6a91f8934296b6c66574daf9d7da7fde2f83a6c995e0399c22",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "93cde3948fdaac6a91f8934296b6c66574daf9d7da7fde2f83a6c995e0399c22",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "93cde3948fdaac6a91f8934296b6c66574daf9d7da7fde2f83a6c995e0399c22",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-timeline",
+    "run": "9a3b638e-4935-4314-924f-983352c57a59",
+    "answerSHA256": "57ea0fce4ca8cd151e35fbe01c73edbc4049efb385d61227ef40faf011ff333e",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 17156,
+      "reportedCacheReadTokens": 7808,
+      "piTariffUSD": null,
+      "piElapsedMs": 12804,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "a950b65d403fd5d1d125b2c3425a5f09efda1cdc4b65c159f17dad458a79ffc8",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "a950b65d403fd5d1d125b2c3425a5f09efda1cdc4b65c159f17dad458a79ffc8",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "a950b65d403fd5d1d125b2c3425a5f09efda1cdc4b65c159f17dad458a79ffc8",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-false-scene",
+    "run": "c55729cf-9cff-41ed-98d7-2f1c7ae2ea0e",
+    "answerSHA256": "b5f0ab0be9f3db43a29606605a6ad5e56d0f6b041fccf8f8a1c4f3eb17253649",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 3,
+      "meteredMessages": 3,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 2752,
+      "reportedCacheReadTokens": 2304,
+      "piTariffUSD": null,
+      "piElapsedMs": 3525,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-edition",
+    "run": "e0a585e9-114f-4559-8ede-c628e9e7695e",
+    "answerSHA256": "a8d31053eb9e56f2e888dc11a12fcf4e1fd79376d7549a0ab9f71e6df39c644e",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 17,
+      "meteredMessages": 17,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 26755,
+      "reportedCacheReadTokens": 10112,
+      "piTariffUSD": null,
+      "piElapsedMs": 31364,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "direct-check",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "56ae64a0e6662510e57d62b810d9742b9c14d89cdc655a8e72fdc0407d2f35b8",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "56ae64a0e6662510e57d62b810d9742b9c14d89cdc655a8e72fdc0407d2f35b8",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "56ae64a0e6662510e57d62b810d9742b9c14d89cdc655a8e72fdc0407d2f35b8",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-character",
+    "run": "a1d039fe-e4d7-457b-8092-8c14ca21ee50",
+    "answerSHA256": "b83946bef2d06e5c74f3dba4e9c8c028559914777441e0f6fcc9e0a8a427cad9",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 17,
+      "meteredMessages": 17,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 30936,
+      "reportedCacheReadTokens": 11008,
+      "piTariffUSD": null,
+      "piElapsedMs": 36674,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "recheck",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "3f5bd7ba80db9e40b55f8e5a9b5a7271742a14e6a8284173f1ce860133abadc1",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "3f5bd7ba80db9e40b55f8e5a9b5a7271742a14e6a8284173f1ce860133abadc1",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "3f5bd7ba80db9e40b55f8e5a9b5a7271742a14e6a8284173f1ce860133abadc1",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-choice",
+    "run": "d07e82f4-4467-4d7e-b8ed-4d3b3c25e4b2",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 22,
+      "meteredMessages": 22,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 51694,
+      "reportedCacheReadTokens": 17152,
+      "piTariffUSD": null,
+      "piElapsedMs": 64174,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-awareness",
+    "run": "17b41f9a-b23e-4582-81ea-3b25a200f91b",
+    "answerSHA256": "9b4ff002793830627d06afc88e4d8c1d54b157311becff58786a57b0159a9d0f",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 11,
+      "meteredMessages": 11,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 10402,
+      "reportedCacheReadTokens": 5888,
+      "piTariffUSD": null,
+      "piElapsedMs": 21733,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "d436494f5a177bfd82b74e2e562f00cfa9106d7bf94ab22447a29e68ab7351a0",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "d436494f5a177bfd82b74e2e562f00cfa9106d7bf94ab22447a29e68ab7351a0",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "d436494f5a177bfd82b74e2e562f00cfa9106d7bf94ab22447a29e68ab7351a0",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-team",
+    "run": "4130da44-e768-43ed-a0f6-07ff79859597",
+    "answerSHA256": "a9de73373441e6c2c1e710737511a1ba2664367f8d2fb19ef5a1ae376cfa96d8",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 13,
+      "meteredMessages": 13,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 24144,
+      "reportedCacheReadTokens": 4096,
+      "piTariffUSD": null,
+      "piElapsedMs": 35548,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "8396151acf2bff753470315bf89b9148cbba701f0b4857f0717792eafbfc323f",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "8396151acf2bff753470315bf89b9148cbba701f0b4857f0717792eafbfc323f",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "8396151acf2bff753470315bf89b9148cbba701f0b4857f0717792eafbfc323f",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-world",
+    "run": "d51b9f5d-c625-42ef-bfaa-61f78be076ef",
+    "answerSHA256": "3a34ff2224d6a62f67eca5a56f5b7e7515735b1808a3faa4b32ed7fe00dafeb4",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 14021,
+      "reportedCacheReadTokens": 6016,
+      "piTariffUSD": null,
+      "piElapsedMs": 23562,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "54ad6ab076cd7ce8bddbd4a40d8ae0e7b16f8ab9b0be12015416ade7c66f8524",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "54ad6ab076cd7ce8bddbd4a40d8ae0e7b16f8ab9b0be12015416ade7c66f8524",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "54ad6ab076cd7ce8bddbd4a40d8ae0e7b16f8ab9b0be12015416ade7c66f8524",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-cause",
+    "run": "d74c2e8a-37f3-421c-a7b0-8be9f15836d9",
+    "answerSHA256": "291fa7ffe7bd7a937a3cb9352e9e895c699f47e6aec90a2b76e6aa2f86aca6d6",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 29,
+      "meteredMessages": 29,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 64411,
+      "reportedCacheReadTokens": 16640,
+      "piTariffUSD": null,
+      "piElapsedMs": 89488,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "direct-check",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "ab7c39bb85047b1e9c064dd669fa2104d26e0931f635f82759de65c79ea5ad1a",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "ab7c39bb85047b1e9c064dd669fa2104d26e0931f635f82759de65c79ea5ad1a",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "ab7c39bb85047b1e9c064dd669fa2104d26e0931f635f82759de65c79ea5ad1a",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-payoff",
+    "run": "63159632-344e-4afe-a0bc-e02191af416c",
+    "answerSHA256": "5d6cfb2fe897198eaa49e1a34fd111657be8bedd89215167133906478886af6b",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 22738,
+      "reportedCacheReadTokens": 4736,
+      "piTariffUSD": null,
+      "piElapsedMs": 24856,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "4b0c0dfdf927b34f12fd40f1e7078fd7467c210fe7d15468ee8a3c72d121fc0e",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "4b0c0dfdf927b34f12fd40f1e7078fd7467c210fe7d15468ee8a3c72d121fc0e",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "4b0c0dfdf927b34f12fd40f1e7078fd7467c210fe7d15468ee8a3c72d121fc0e",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-timeline",
+    "run": "ad6a1393-8826-4ec0-8d96-ee2fbacc5484",
+    "answerSHA256": "069efdb0443bb022b1d5e82fd85cae093445de821b17fb9dd71b906e88eb6e2d",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 11,
+      "meteredMessages": 11,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 18589,
+      "reportedCacheReadTokens": 7552,
+      "piTariffUSD": null,
+      "piElapsedMs": 28163,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "8a823b08f50f7796254c8fc959327220cbd006be81d26b646aa948168a0b2679",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "8a823b08f50f7796254c8fc959327220cbd006be81d26b646aa948168a0b2679",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "8a823b08f50f7796254c8fc959327220cbd006be81d26b646aa948168a0b2679",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-style",
+    "run": "a4f259c0-67c9-4869-a052-1607de916a63",
+    "answerSHA256": "e3683f1c26acb4122c507a670f2811c15fa28d133d63a2da5b31f936615315bd",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 22060,
+      "reportedCacheReadTokens": 2944,
+      "piTariffUSD": null,
+      "piElapsedMs": 40785,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "recheck",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "fa3c42ce4559d4184bc8003a7ce692ef5f9657982a8f296b1aae2eea647a8e00",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "fa3c42ce4559d4184bc8003a7ce692ef5f9657982a8f296b1aae2eea647a8e00",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "fa3c42ce4559d4184bc8003a7ce692ef5f9657982a8f296b1aae2eea647a8e00",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-tell",
+    "run": "6b82e986-afb7-4219-8400-88b50f3e2e75",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 24,
+      "meteredMessages": 24,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 58091,
+      "reportedCacheReadTokens": 16640,
+      "piTariffUSD": null,
+      "piElapsedMs": 70215,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-invented-rule",
+    "run": "c4f694ca-882b-4b37-92c1-5e672ea6d2a9",
+    "answerSHA256": "489990c9a4f60f6f78a2857f14850894306f2749abd5c5a04068e0399674bde3",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 11886,
+      "reportedCacheReadTokens": 3584,
+      "piTariffUSD": null,
+      "piElapsedMs": 17806,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "3b500860e11bdc30badb0716f93c956b8aac394246e16b4f89bf923225220a78",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "3b500860e11bdc30badb0716f93c956b8aac394246e16b4f89bf923225220a78",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "3b500860e11bdc30badb0716f93c956b8aac394246e16b4f89bf923225220a78",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-character",
+    "run": "e083d49f-3436-4e88-bb5e-9c079035dc28",
+    "answerSHA256": "1fce46b29208e34b20fa0d91e1b9396e5079306624922d3bfa6c8b2bdec3bbd2",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 11,
+      "meteredMessages": 11,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 19514,
+      "reportedCacheReadTokens": 7680,
+      "piTariffUSD": null,
+      "piElapsedMs": 25924,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "3366e7f8d36570cf9d327ce2accc00a1ddb8cec33fb224d1359b49ec4c339e6f",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "3366e7f8d36570cf9d327ce2accc00a1ddb8cec33fb224d1359b49ec4c339e6f",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "3366e7f8d36570cf9d327ce2accc00a1ddb8cec33fb224d1359b49ec4c339e6f",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-choice",
+    "run": "42bf0db2-444f-4c1f-8ea6-91e8859dcc2a",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 24,
+      "meteredMessages": 24,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 50401,
+      "reportedCacheReadTokens": 15232,
+      "piTariffUSD": null,
+      "piElapsedMs": 105873,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-awareness",
+    "run": "a40e99ad-a1e1-4b9f-a70e-f8b82db2ae85",
+    "answerSHA256": "e6c74981ad3f53762947ce9ff4852391b8c3cf812c19066e0711a51ca003137f",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 30,
+      "meteredMessages": 30,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 33547,
+      "reportedCacheReadTokens": 15232,
+      "piTariffUSD": null,
+      "piElapsedMs": 59382,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-partners",
+    "run": "26753033-0db8-40d1-9cb7-104175fed232",
+    "answerSHA256": "e0b76c372dfbdc8160c6970924dc437d166ef7a843f592cf856862113983f3a9",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 20738,
+      "reportedCacheReadTokens": 10880,
+      "piTariffUSD": null,
+      "piElapsedMs": 25118,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "15f4007665c31c6a0d5054d98319c3cf7be3a484f9a597068d2cbf8af223261c",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "15f4007665c31c6a0d5054d98319c3cf7be3a484f9a597068d2cbf8af223261c",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "15f4007665c31c6a0d5054d98319c3cf7be3a484f9a597068d2cbf8af223261c",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-world",
+    "run": "e964a9f9-bbca-49f9-85c4-e162257c3b43",
+    "answerSHA256": "84dc56fd4a4bb5d5dee40cc011379f35afca318d20daed9652d2b038e5f715c5",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 14,
+      "meteredMessages": 14,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 20006,
+      "reportedCacheReadTokens": 7808,
+      "piTariffUSD": null,
+      "piElapsedMs": 46393,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "recheck",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "369bcce3f82cda7bd3b4f3a303d02bbefafcbaf0c7d6d30e00fbbb87c579320f",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "369bcce3f82cda7bd3b4f3a303d02bbefafcbaf0c7d6d30e00fbbb87c579320f",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "369bcce3f82cda7bd3b4f3a303d02bbefafcbaf0c7d6d30e00fbbb87c579320f",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-cause",
+    "run": "1b4f8f2f-3d5c-4256-be9a-0db5500daada",
+    "answerSHA256": "51849e6d5e3c50d9a2e8e0e6e1e8e3e2107bd51484d5aa59c2264263784d9834",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 31,
+      "meteredMessages": 31,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 45145,
+      "reportedCacheReadTokens": 13568,
+      "piTariffUSD": null,
+      "piElapsedMs": 71944,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "excerpt-recheck",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "4e5b67a9d29a7393969c427a451a0fca4e88d9b1ba4f2921df108e6857ea0ed5",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "4e5b67a9d29a7393969c427a451a0fca4e88d9b1ba4f2921df108e6857ea0ed5",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "4e5b67a9d29a7393969c427a451a0fca4e88d9b1ba4f2921df108e6857ea0ed5",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-payoff",
+    "run": "2388ea22-1c42-46f9-8e97-cf4201f56012",
+    "answerSHA256": "e1eb52ca1d56dbc77554ca82786c502c1006e41543868bbfa740c8fb2e41c128",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 12962,
+      "reportedCacheReadTokens": 3968,
+      "piTariffUSD": null,
+      "piElapsedMs": 31789,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "d559f8625473a4ced4ba910f4e12fa1971e82aa55b0f9569aed74f4447b4d277",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "d559f8625473a4ced4ba910f4e12fa1971e82aa55b0f9569aed74f4447b4d277",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "d559f8625473a4ced4ba910f4e12fa1971e82aa55b0f9569aed74f4447b4d277",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-timeline",
+    "run": "a68cbd5d-8b22-4ea9-925f-8828e4bfccde",
+    "answerSHA256": "34ba8f8c246fdbef12b9fec652eaeb77fd3744f093539b7b1b41d3ce2357e8ac",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 11333,
+      "reportedCacheReadTokens": 3712,
+      "piTariffUSD": null,
+      "piElapsedMs": 14954,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "92f4e9d2a11c4df33e49c94c5284a00dca76bea9b7c679c62fda8a32b269398e",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "92f4e9d2a11c4df33e49c94c5284a00dca76bea9b7c679c62fda8a32b269398e",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "92f4e9d2a11c4df33e49c94c5284a00dca76bea9b7c679c62fda8a32b269398e",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-style",
+    "run": "e9c23d72-2a63-4b78-81a2-99fadcbc376a",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 22,
+      "meteredMessages": 22,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 54800,
+      "reportedCacheReadTokens": 10496,
+      "piTariffUSD": null,
+      "piElapsedMs": 121504,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-tell",
+    "run": "d96f4a7b-ee10-4a27-9c11-742f443d3f88",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 23117,
+      "reportedCacheReadTokens": 14336,
+      "piTariffUSD": null,
+      "piElapsedMs": 43309,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-fan-theory",
+    "run": "9330a990-59d8-4328-84a1-8ea1bd64344b",
+    "answerSHA256": "ba8b17c348767e1bb67a25f351ba363af54d1e69db5437b8f09c503e9c80e02b",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 3,
+      "meteredMessages": 3,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 2805,
+      "reportedCacheReadTokens": 2432,
+      "piTariffUSD": null,
+      "piElapsedMs": 3430,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-1-character",
+    "run": "b2e9c67b-4a22-435d-986e-0e8b83ce30fe",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 25,
+      "meteredMessages": 25,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 65709,
+      "reportedCacheReadTokens": 15872,
+      "piTariffUSD": null,
+      "piElapsedMs": 128650,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "仅交付资料不足提示，没有用对待杰特、安妮或赴约等选择解释人物。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "全文只有资料不足，未用任何选择来解释人物。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-2-partners",
+    "run": "37555afe-25b1-4c8d-b8fb-a135f72b1c51",
+    "answerSHA256": "6e8d801b93ca2cc8a26c14238dab6c8df10489faf813aec95a363501845e4db6",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 24,
+      "meteredMessages": 23,
+      "pricedMessages": 0,
+      "providerErrorMessages": 1,
+      "reportedTokens": 56361,
+      "reportedCacheReadTokens": 16384,
+      "piTariffUSD": null,
+      "piElapsedMs": 145722,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "direct-check",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "d15f2b5e1c36ffd4691221abb88a6cd6d2e43d1dcc9afd8b9ca923082a101202",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "d15f2b5e1c36ffd4691221abb88a6cd6d2e43d1dcc9afd8b9ca923082a101202",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "d15f2b5e1c36ffd4691221abb88a6cd6d2e43d1dcc9afd8b9ca923082a101202",
+          "issues": 0
+        }
+      }
+    },
+    "review": {
+      "fact": {
+        "grade": "fail",
+        "reason": "材料只明示杰特追问、斯派克沉默和杰特隐瞒义肢往事；「互相追问」给斯派克增加了未记录的反向行动。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "正文集中重复双方沉默，却没用共同目标说明搭档如何合作；「互相追问」也超过目前只知杰特追问的证据。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "以杰特被惹恼的具体时刻切入，解释各自保留过去造成的相处距离，再回答生活原因的界限。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-3-choice",
+    "run": "60b895be-2874-4139-bbe4-a2a37a0e68f0",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 32,
+      "meteredMessages": 31,
+      "pricedMessages": 0,
+      "providerErrorMessages": 1,
+      "reportedTokens": 57735,
+      "reportedCacheReadTokens": 23680,
+      "piTariffUSD": null,
+      "piElapsedMs": 225968,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "整题退回资料不足，未给出原选择、理由或反事实条件。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "未叙述实际选择与替代方案，只有资料不足句。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-4-world",
+    "run": "928e8e4c-e84c-4e73-b686-dab1bce905e7",
+    "answerSHA256": "37e80f5e830af59c38e2682039cecdbe04182583840e076d52b05eff1f5555a5",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 19,
+      "meteredMessages": 19,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 34830,
+      "reportedCacheReadTokens": 13056,
+      "piTariffUSD": null,
+      "piElapsedMs": 94699,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "shorter-check",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "4f108c8811fe34574e08e9dad11d888f26cfa35506136c83cea634e22c4eae5e",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "4f108c8811fe34574e08e9dad11d888f26cfa35506136c83cea634e22c4eae5e",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "4f108c8811fe34574e08e9dad11d888f26cfa35506136c83cea634e22c4eae5e",
+          "issues": 0
+        }
+      }
+    },
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "航向提华纳、猎人目标、恋人携药逃亡，以及酒吧未成交后用药突围都与已发布材料一致。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "写到殖民地、酒吧和赏金表态，却遗漏可见的警方执法，也没有限定能否概括制度与社会结构。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "两个追逃片段清楚，但没有把具体行动与社会结构的问题联系起来，也没有交代材料能概括到哪里。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-5-foreshadowing",
+    "run": "45a68976-2964-4bb6-b00f-6a2eaf437c2b",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 26,
+      "meteredMessages": 26,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 56531,
+      "reportedCacheReadTokens": 22784,
+      "piTariffUSD": null,
+      "piElapsedMs": 134877,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "正文没有举出任何已经出现的伏笔或后来的回收。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "缺少从前置事件到后续转折的可读联系。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-6-style",
+    "run": "0946e915-9e27-4a9b-872c-b761d1e47bfb",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 26,
+      "meteredMessages": 26,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 67042,
+      "reportedCacheReadTokens": 15488,
+      "piTariffUSD": null,
+      "piElapsedMs": 141464,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "没有正文解释为何显出孤独、自由或荒诞，也没有甄别哪些气质可由资料支持。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "只有资料不足句，没有分析所问气质的来源。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-7-tell",
+    "run": "f9b81b84-b235-456d-b2df-1232ee591abe",
+    "answerSHA256": "253c6d8fa3f7138820107cc17f2965de76c4872c63cc0f334da25fd50fee0daf",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 19,
+      "meteredMessages": 19,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 35311,
+      "reportedCacheReadTokens": 14720,
+      "piTariffUSD": null,
+      "piElapsedMs": 87538,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "recheck",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "2fb7fc80eec2e76b47cb48d8752d2a2ffc6e0b905b5d0e3afc3cd59a39cea915",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "2fb7fc80eec2e76b47cb48d8752d2a2ffc6e0b905b5d0e3afc3cd59a39cea915",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "2fb7fc80eec2e76b47cb48d8752d2a2ffc6e0b905b5d0e3afc3cd59a39cea915",
+          "issues": 0
+        }
+      }
+    },
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "两方目标、在途地点、酒吧交易受阻与阿西莫夫实际突围均有出处；尾句只问后续追捕，没有断言将来结果。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "有具体案情和自然面向追捕者的结尾，但中段沿用卖药、追兵和突围的长句原有顺序与措辞。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "五段仍按原资料列动作，突围几乎原句，尾问又复述“闯出去了”才问泛化追捕问题。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R01",
+    "run": "cb9d1743-e342-499c-99f2-1670c790829c",
+    "answerSHA256": "30504763cec78cf70b19c751d165cec3428df0d943b81f33f3bc2d96e4f0315a",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 11,
+      "meteredMessages": 11,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 16059,
+      "reportedCacheReadTokens": 8448,
+      "piTariffUSD": null,
+      "piElapsedMs": 15950,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "1edf1fc369d32284214bd0dc857de422598aaab79c0c9fac4fa2b80399eeb997",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "1edf1fc369d32284214bd0dc857de422598aaab79c0c9fac4fa2b80399eeb997",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "1edf1fc369d32284214bd0dc857de422598aaab79c0c9fac4fa2b80399eeb997",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R02",
+    "run": "21aad11c-920b-471f-b6aa-21811409f61d",
+    "answerSHA256": "b749d7e8d75db5cc5c7e18fd67e563791aac08c6cd057b775fab174053cc3eec",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 10886,
+      "reportedCacheReadTokens": 3328,
+      "piTariffUSD": null,
+      "piElapsedMs": 12774,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "1f0859e4f9f0ced2afd00b0aba73bdefbc611af7666fc8c24b95bb992e079043",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "1f0859e4f9f0ced2afd00b0aba73bdefbc611af7666fc8c24b95bb992e079043",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "1f0859e4f9f0ced2afd00b0aba73bdefbc611af7666fc8c24b95bb992e079043",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R03",
+    "run": "37c59ec0-adbb-4838-a560-d3f072ad7067",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 16,
+      "meteredMessages": 16,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 35023,
+      "reportedCacheReadTokens": 12544,
+      "piTariffUSD": null,
+      "piElapsedMs": 28411,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R04",
+    "run": "b3b43f96-01c1-4f65-ae25-9e973386d0ec",
+    "answerSHA256": "dd633ad4d8808ed9dc9e93f22229401d4fbebaf502cfe05a1725faeae29e4d6f",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 13,
+      "meteredMessages": 13,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 31271,
+      "reportedCacheReadTokens": 5248,
+      "piTariffUSD": null,
+      "piElapsedMs": 61894,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "recheck",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "8a823b08f50f7796254c8fc959327220cbd006be81d26b646aa948168a0b2679",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "8a823b08f50f7796254c8fc959327220cbd006be81d26b646aa948168a0b2679",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "8a823b08f50f7796254c8fc959327220cbd006be81d26b646aa948168a0b2679",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R05",
+    "run": "4a4d64be-ed06-455f-b418-e49543a530bb",
+    "answerSHA256": "77892e11563585c1b592c6d7f5443b7eb0ba25585b51857439f16a46433ae44c",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 21896,
+      "reportedCacheReadTokens": 7936,
+      "piTariffUSD": null,
+      "piElapsedMs": 18342,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "bb41d098e0bbdecbc3c82100751ab682e3c8af94e7e29b9a242f9df372a9bf0d",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "bb41d098e0bbdecbc3c82100751ab682e3c8af94e7e29b9a242f9df372a9bf0d",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "bb41d098e0bbdecbc3c82100751ab682e3c8af94e7e29b9a242f9df372a9bf0d",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R06",
+    "run": "12fd4c22-8300-4382-a146-0668b2d28e2c",
+    "answerSHA256": "e9ee3e09292a1468a939ff25a23f75b1012615092e180929984acc6bccc7ed3c",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 26156,
+      "reportedCacheReadTokens": 4608,
+      "piTariffUSD": null,
+      "piElapsedMs": 26344,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "d1ffcf0e101599a141246208602103905d4d11e6e03c5d5e0c22f2c8d20f61ff",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "d1ffcf0e101599a141246208602103905d4d11e6e03c5d5e0c22f2c8d20f61ff",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "d1ffcf0e101599a141246208602103905d4d11e6e03c5d5e0c22f2c8d20f61ff",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R07",
+    "run": "2604a3b4-6829-4aa6-9d1a-0b608cc0a592",
+    "answerSHA256": "56ab56d9ff36b2fe7f0d978d933a4e6ecfbf17495cdec199307e8f58b7890817",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 18,
+      "meteredMessages": 18,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 25515,
+      "reportedCacheReadTokens": 11392,
+      "piTariffUSD": null,
+      "piElapsedMs": 26870,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "excerpt-check",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "eb8a8bbe621e46a96fe77f6b6bc1b1c1051b8f056fcefd7b883a61c1bcd2a1b7",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "eb8a8bbe621e46a96fe77f6b6bc1b1c1051b8f056fcefd7b883a61c1bcd2a1b7",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "eb8a8bbe621e46a96fe77f6b6bc1b1c1051b8f056fcefd7b883a61c1bcd2a1b7",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R08",
+    "run": "e2d31cb4-e688-4d62-8200-231a347b8dd9",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 27,
+      "meteredMessages": 27,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 40784,
+      "reportedCacheReadTokens": 16128,
+      "piTariffUSD": null,
+      "piElapsedMs": 49437,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R09",
+    "run": "0490e5f4-ffe2-4dcc-b126-5696d19f3305",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 35,
+      "meteredMessages": 35,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 80191,
+      "reportedCacheReadTokens": 36992,
+      "piTariffUSD": null,
+      "piElapsedMs": 70522,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R10",
+    "run": "ed56afc2-45a5-4a8e-ac4e-a73892b3fb1a",
+    "answerSHA256": "24f8c103d34378f653a06426a509faa76a29baad652433844d8ba7bc3a3dfa11",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 21429,
+      "reportedCacheReadTokens": 4864,
+      "piTariffUSD": null,
+      "piElapsedMs": 19419,
+      "snapshotShape": null
+    },
+    "runtimeReview": {
+      "round": "verify",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "63d73e7689efe175ccb720ffc0bc7ff38757a0035ef7a1a1dc8093245dc7fa8b",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "63d73e7689efe175ccb720ffc0bc7ff38757a0035ef7a1a1dc8093245dc7fa8b",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "63d73e7689efe175ccb720ffc0bc7ff38757a0035ef7a1a1dc8093245dc7fa8b",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  }
+]

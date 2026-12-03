@@ -85,3 +85,37 @@ test('permits different supported tension paths and plans style analysis by scop
   assert.match(plan.strategy, /单一场景、不同章节和全作/)
   assert.deepEqual(plan.beats, [])
 })
+
+test('a plan can enter through an interrupted transaction even without an extracted Conflict beat', async () => {
+  const interrupted = '两人走进酒吧，打算把药卖给酒保。生意还没做成，追兵先到了。阿西莫夫当场用了药，硬是从围攻中杀出一条路。'
+  const bar = row('bar', '用了', 2, 3)
+  bar.evidence.source_text = interrupted
+  const state = snapshot(bar)
+  const cards = [{
+    id: 'bar', kind: 'evidence', title: '酒吧', text: interrupted, source: 'Episode 1', href: '/bar',
+    assertionType: 'fact', domain: 'passage', predicate: 'observation', evidenceIds: ['bar'], position: 2,
+  }]
+  const plan = await planRuntimeStory(state, null, '把这段追捕讲给新读者。', intent,
+    async () => ({ beats: [{ ...beat('bar'), role: 'CharacterActions', arousal: 3 }] }), cards)
+  assert.equal(plan.entry.scene.evidenceId, 'bar')
+  assert.equal(plan.entry.scene.interruption, '生意还没做成，追兵先到了。')
+  assert.equal(plan.entry.scene.outcome, '阿西莫夫当场用了药，硬是从围攻中杀出一条路。')
+  assert.equal(narrativeStructureIssue([segment('The hunt opens on the colony.', 'bar')], cards, state,
+    plan.entry.scene.evidenceId), undefined)
+  assert.equal(narrativeStructureIssue([segment('First the ship arrives.', 'a')], cards, state,
+    plan.entry.scene.evidenceId).criterion, 'opening')
+})
+
+test('cast names do not count as copied prose in a scene-led retelling', async () => {
+  const source = '比波普号驶向提华纳。斯派克和杰特盯上了阿西莫夫。阿西莫夫带着卡特琳娜和药逃亡。'
+  const cast = row('cast', '逃亡', 1, 2)
+  cast.evidence.source_text = source
+  const state = snapshot(cast)
+  const card = {
+    id: 'cast', kind: 'evidence', title: 'Asteroid Blues', text: source, source: 'Episode 1', href: '/cast',
+    assertionType: 'fact', domain: 'passage', predicate: 'observation', evidenceIds: ['cast'], position: 1,
+  }
+  const text = '斯派克和杰特盯着阿西莫夫。阿西莫夫带着卡特琳娜和药逃亡。'
+  assert.equal(narrativeStructureIssue([segment(text, 'cast')], [card], state, 'cast',
+    ['斯派克', '杰特', '阿西莫夫', '卡特琳娜']), undefined)
+})

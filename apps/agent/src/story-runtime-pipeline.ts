@@ -56,6 +56,73 @@ type Outputs = {
   review: { parts: Segment[]; limited: boolean; rounds: Verdict[] }
 }
 
+function parseLimitedResponse(
+  raw: unknown,
+  understanding: StoryUnderstandingState,
+  intent: StoryIntent,
+): { segments: Segment[]; issues: string[] } {
+  if (!raw || typeof raw !== 'object' || !('segments' in raw) || !Array.isArray(raw.segments)) {
+    return { segments: [], issues: ['回包必须是一个包含 segments 数组的 JSON 对象。'] }
+  }
+  const issues: string[] = []
+  if (!raw.segments.length) issues.push('segments 不能为空，必须保留一到两段有据事实。')
+  if (raw.segments.length > 2) issues.push('segments 最多只能包含两段，当前为 ' + raw.segments.length + ' 段。')
+
+  const evidence = new Map(understanding.evidence.map(row => [row.evidence_id, row]))
+  const segments: Segment[] = []
+  raw.segments.forEach((item, index) => {
+    const paragraph = index + 1
+    if (!item || typeof item !== 'object') {
+      issues.push('第 ' + paragraph + ' 段不是 JSON 对象。')
+      return
+    }
+    if (!('type' in item) || item.type !== 'fact') {
+      issues.push(
+        '第 ' + paragraph + ' 段的 type 必须是 "fact"，实际为 '
+          + ('type' in item ? JSON.stringify(item.type) : '缺失') + '。',
+      )
+    }
+    if (!('text' in item) || typeof item.text !== 'string' || !item.text.trim() || [...item.text].length > 1200) {
+      issues.push('第 ' + paragraph + ' 段必须有 1 到 1200 字的 text。')
+    }
+    if (
+      !('cardIds' in item)
+      || !Array.isArray(item.cardIds)
+      || !item.cardIds.length
+      || item.cardIds.length > 8
+      || !item.cardIds.every((id: unknown) => typeof id === 'string')
+    ) {
+      issues.push('第 ' + paragraph + ' 段的 cardIds 必须是包含 1 到 8 个字符串的数组。')
+      return
+    }
+    const inaccessible = item.cardIds.filter((id: string) => {
+      const row = evidence.get(id)
+      return !row || row.reader_visibility !== 'visible'
+    })
+    if (inaccessible.length) {
+      issues.push(
+        '第 ' + paragraph + ' 段引用了读者不可见或未知的证据：'
+          + [...new Set(inaccessible)].join(', ') + '。',
+      )
+    }
+    const nonGrounded = item.cardIds.filter((id: string) => {
+      const row = evidence.get(id)
+      return row?.reader_visibility === 'visible' && row.evidence_type !== 'grounded'
+    })
+    if (nonGrounded.length) {
+      issues.push(
+        '第 ' + paragraph + ' 段的事实只能引用 grounded 证据，不能引用：'
+          + [...new Set(nonGrounded)].join(', ') + '。',
+      )
+    }
+    if (issues.some(issue => issue.startsWith('第 ' + paragraph + ' 段'))) return
+    const parsed = parseRuntimeSegments({ segments: [item] }, understanding, intent)
+    if (parsed.length === 1) segments.push(parsed[0])
+    else issues.push('第 ' + paragraph + ' 段未通过段落 schema 校验。')
+  })
+  return { segments, issues }
+}
+
 export async function runRuntimePipeline(input: Input) {
   const { question, intent, phase } = input
   const requirements = storyQuestions(question, intent)
@@ -103,8 +170,9 @@ export async function runRuntimePipeline(input: Input) {
           phase('runtime-understanding', instructions, 'renderer', payload),
         ),
       reasoning: ({ understanding }) => reasonStoryUnderstanding(understanding, reasoningForTool(intent.primary)),
-      planning: ({ understanding, reasoning }) =>
-        planRuntimeStory(understanding, reasoning, question, intent, writer),
+      planning: ({ evidence, understanding, reasoning }) =>
+        planRuntimeStory(understanding, reasoning, question, intent, writer,
+          evidence.context.candidates.map(candidate => candidate.card)),
       composition: ({ understanding, reasoning, planning }) =>
         composeRuntimeStory(understanding, reasoning, planning, question, intent, writer),
       async review({ understanding, reasoning, planning, composition, evidence }) {
@@ -133,7 +201,8 @@ export async function runRuntimePipeline(input: Input) {
             result.fact.issues.push({ paragraph: index, criterion: 'accuracy', reason })
             result.pass = result.fact.pass = false
           }
-          const structure = intent.mode === 'storytelling' && narrativeStructureIssue(parts, cards, understanding)
+          const structure = intent.mode === 'storytelling' &&
+            narrativeStructureIssue(parts, cards, understanding, planning.entry?.scene?.evidenceId, input.scope.castNames)
           if (structure) {
             result.story.issues.push(structure)
             result.pass = result.story.pass = false
@@ -148,6 +217,33 @@ export async function runRuntimePipeline(input: Input) {
           if (result.fact.pass) factChecked = parts
           if (result.pass) return { parts, limited: !evidence.reliable, rounds }
           if (attempt === 2) break
+          const endingOnly = result.fact.pass && result.story.issues.length > 0
+            && result.story.issues.every((issue) => issue.criterion === 'ending')
+          if (endingOnly) {
+            const raw = await phase(
+              'runtime-repair-' + attempt + '-ending',
+              '现有事实段已经通过事实审核，不要改写或删除。只追加一个独立的 type:"hook" 问句段。'
+                + '问句必须点名 plan 中已经出现的人物、目标、追兵、交易中断或未完成行动，'
+                + '不能只写“接下来会怎样”，不得新增事实、动机、药效、胜负或后续结局。'
+                + '问句只能引用可见且 grounded 的证据。返回 {segments:[{type:"hook",text,cardIds}]}。',
+              'renderer',
+              {
+                question,
+                intent,
+                requirements,
+                snapshot: visibleSnapshot,
+                reasoning,
+                plan: planning,
+                prior: parts,
+                feedback: result.story.issues,
+              },
+            )
+            const hook = parseRuntimeSegments(raw, understanding, intent)
+            if (hook.length === 1 && hook[0].type === 'hook') {
+              parts = [...parts.filter((part) => part.type !== 'hook'), hook[0]]
+              continue
+            }
+          }
           const issues = [...result.fact.issues, ...result.story.issues]
           const byParagraph = new Map<number, ReviewIssue[]>()
           for (const issue of issues)
@@ -198,23 +294,97 @@ export async function runRuntimePipeline(input: Input) {
           if (JSON.stringify(parts) === JSON.stringify(revised)) break
           parts = revised
         }
+        if (parts.length && intent.mode === 'storytelling' && planning.entry?.scene) {
+          let prior = parts
+          let feedback = rounds.at(-1)
+            ? [...rounds.at(-1)!.fact.issues, ...rounds.at(-1)!.story.issues]
+            : []
+          for (let attempt = 0; attempt < 2; attempt++) {
+            const recomposeInstructions = attempt === 0
+              ? '前稿虽保留了有据事实，但讲述结构、入口或原文复用未通过。依据冻结快照和 plan.entry.scene 重写全文：'
+                + '第一段先让交易、行动或计划被追兵打断，再补 preceding/context 的必要背景，最后写 outcome。'
+                + '每个名词和动作都必须在 plan 或引用原文中找到，不得添加价码、秘密、追逐路线、心理、胜负或药效。'
+                + '如果原问要求继续看，且 plan 中存在已建立的未解目标、追兵或交易中断，末段必须单独返回 type:"hook" 的具体问句；'
+                + '问句只能连接 plan 中已有的人物、目标、行动或 interruption，不得预告答案。没有可指认的未解处时停在已证结果。'
+                + '保持短段落，避免逐句复述背景，也不复用来源中任意连续五个汉字，专名和作品内的引号词除外。'
+              : '只按上一轮 issues 修订对应段落或结尾，保留其他已通过事实审核的句子。'
+                + '如果 issue 指向没有来源的细节，删除该细节，不要改写成一个新的细节；如果 issue 指向结尾，'
+                + '优先保留已有事实动作，并把最后一段改成 type:"hook" 的具体问句；没有可指认的未解处时停在已证结果。'
+                + '不得新增人物、动机、价码、秘密、心理、药效、胜负或未发生的动作。'
+                + '如果 issue 指向原文复用，重写被点名的段落，换掉信息焦点和句法，确保不出现来源中的连续五个汉字，'
+                + '人物名、专名和作品内的引号词除外；不要用同义词逐句替换，也不要改变已证事件顺序。'
+                + '继续遵守 plan.entry.scene 的入口和引用要求，返回完整正文。'
+            const recomposed = parseRuntimeSegments(await phase(
+              attempt === 0 ? 'runtime-recompose' : 'runtime-recompose-repair',
+              recomposeInstructions
+                + '返回完整的 {segments:[{type,text,cardIds}]}，每条事实必须绑定可见且 grounded 的原段。',
+              'renderer',
+              {
+                question,
+                intent,
+                requirements,
+                snapshot: visibleSnapshot,
+                reasoning,
+                plan: planning,
+                prior,
+                issues: feedback,
+              },
+            ), understanding, intent)
+            if (!recomposed.length) break
+            const result = await inspect(
+              attempt === 0 ? 'runtime-review-recompose' : 'runtime-review-recompose-repair',
+              recomposed,
+            )
+            if (result.pass) return { parts: recomposed, limited: !evidence.reliable, rounds }
+            if (result.fact.pass) factChecked = recomposed
+            prior = recomposed
+            feedback = [...result.fact.issues, ...result.story.issues]
+          }
+          parts = prior
+        }
         const raw = await phase(
           'runtime-limited',
-          '仅回答原问中有明确可见证据的一到两点，标明其余部分能确定到哪里。返回 {segments:[{type:"fact",text,cardIds}]}。每条结论必须有对应原文，不得凭空延伸。',
+          '仅回答原问中有明确可见证据的一到两点，标明其余部分能确定到哪里。返回 {segments:[{type:"fact",text,cardIds}]}。'
+            + '每条结论必须有对应原文，不得凭空延伸。若存在已通过的入口计划，先保留其受阻动作，再补必要背景；'
+            + '不要把来源按卡片顺序逐条复述。',
           'renderer',
-          { question, intent, snapshot: visibleSnapshot, issues: rounds.at(-1)?.fact.issues },
+          {
+            question,
+            intent,
+            requirements,
+            snapshot: visibleSnapshot,
+            plan: planning,
+            prior: parts,
+            issues: rounds.at(-1)
+              ? [...rounds.at(-1)!.fact.issues, ...rounds.at(-1)!.story.issues]
+              : [],
+          },
         )
-        const candidates =
-          raw && typeof raw === 'object' && 'segments' in raw && Array.isArray(raw.segments)
-            ? raw.segments
-                .slice(0, 2)
-                .flatMap((part) => parseRuntimeSegments({ segments: [part] }, understanding, intent))
-            : []
+        let limitedDraft = parseLimitedResponse(raw, understanding, intent)
+        if (limitedDraft.issues.length) {
+          const repaired = await phase(
+            'runtime-limited-repair',
+            '只修正上一版有限回答的 schema 或引用错误。保留已通过校验的正文和结论，'
+              + '把 type 改为 "fact"，移除读者不可见、未知或非 grounded 的 cardIds，并保留仍能由其余原段直接证明的锚点。'
+              + '最终只返回一到两段 {segments:[{type:"fact",text,cardIds}]}。',
+            'renderer',
+            {
+              question,
+              intent,
+              snapshot: visibleSnapshot,
+              previous: raw,
+              issues: limitedDraft.issues,
+            },
+          )
+          limitedDraft = parseLimitedResponse(repaired, understanding, intent)
+        }
+        const candidates = limitedDraft.segments
         const limited = candidates.length
           ? candidates
           : factChecked.filter((part) => part.type === 'fact').slice(0, 2)
         const verdict = limited.length && (await inspect('runtime-limited-review', limited))
-        return { parts: verdict && verdict.fact.pass ? limited : [], limited: true, rounds }
+        const publishable = verdict && (intent.mode === 'storytelling' ? verdict.pass : verdict.fact.pass)
+        return { parts: publishable ? limited : [], limited: true, rounds }
       },
     },
   })

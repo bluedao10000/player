@@ -1,0 +1,2226 @@
+[
+  {
+    "suite": "golden",
+    "case": "bebop-character",
+    "run": "ec5cebc7-a482-418d-9624-753866d4c2a9",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 8,
+      "providerErrorMessages": 0,
+      "reportedTokens": 37255,
+      "reportedCacheReadTokens": 11136,
+      "piTariffUSD": 0.009972516,
+      "piElapsedMs": 14262,
+      "snapshotShape": {
+        "evidence": 9,
+        "events": 4,
+        "observations": 9,
+        "knowledge": 9,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-partners",
+    "run": "29c04597-d5b2-413d-aa07-c4488e54b8a6",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 10,
+      "providerErrorMessages": 0,
+      "reportedTokens": 35848,
+      "reportedCacheReadTokens": 14592,
+      "piTariffUSD": 0.009266052,
+      "piElapsedMs": 15342,
+      "snapshotShape": {
+        "evidence": 9,
+        "events": 0,
+        "observations": 9,
+        "knowledge": 9,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-choice",
+    "run": "13a3b049-e5cf-4072-92b2-a9439143ad55",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 10,
+      "providerErrorMessages": 0,
+      "reportedTokens": 37682,
+      "reportedCacheReadTokens": 15744,
+      "piTariffUSD": 0.008038464,
+      "piElapsedMs": 11452,
+      "snapshotShape": {
+        "evidence": 9,
+        "events": 1,
+        "observations": 9,
+        "knowledge": 9,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-world",
+    "run": "b8889788-a24e-41e6-8891-d71d02a4a2f3",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 8,
+      "providerErrorMessages": 0,
+      "reportedTokens": 23681,
+      "reportedCacheReadTokens": 9216,
+      "piTariffUSD": 0.006989496,
+      "piElapsedMs": 13397,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 5,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-foreshadowing",
+    "run": "521376ea-b49b-4fc9-bc73-42f73740467a",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 10,
+      "providerErrorMessages": 0,
+      "reportedTokens": 37288,
+      "reportedCacheReadTokens": 13696,
+      "piTariffUSD": 0.010353876,
+      "piElapsedMs": 17541,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 5,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 1,
+        "narrative_meanings": 1,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-style",
+    "run": "7463d884-5602-4199-ae98-ebb00e4fd03a",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 8,
+      "providerErrorMessages": 0,
+      "reportedTokens": 26928,
+      "reportedCacheReadTokens": 8192,
+      "piTariffUSD": 0.007790352,
+      "piElapsedMs": 14075,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 0,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 1,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-tell",
+    "run": "5fccb577-22b8-4b3e-8176-940b5e8a5429",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 13,
+      "meteredMessages": 13,
+      "pricedMessages": 13,
+      "providerErrorMessages": 0,
+      "reportedTokens": 31737,
+      "reportedCacheReadTokens": 6784,
+      "piTariffUSD": 0.016016304,
+      "piElapsedMs": 32064,
+      "snapshotShape": {
+        "evidence": 2,
+        "events": 2,
+        "observations": 2,
+        "knowledge": 2,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-awareness",
+    "run": "bcff6b6c-09bd-4af6-9a44-e67386e13cdf",
+    "answerSHA256": "e6c74981ad3f53762947ce9ff4852391b8c3cf812c19066e0711a51ca003137f",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 7,
+      "meteredMessages": 7,
+      "pricedMessages": 7,
+      "providerErrorMessages": 0,
+      "reportedTokens": 12320,
+      "reportedCacheReadTokens": 7424,
+      "piTariffUSD": 0.002431344,
+      "piElapsedMs": 7289,
+      "snapshotShape": {
+        "evidence": 3,
+        "events": 0,
+        "observations": 3,
+        "knowledge": 3,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-cause",
+    "run": "9044da48-0687-4929-be4b-2687ee595f53",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 7,
+      "meteredMessages": 7,
+      "pricedMessages": 7,
+      "providerErrorMessages": 0,
+      "reportedTokens": 18590,
+      "reportedCacheReadTokens": 3456,
+      "piTariffUSD": 0.005854236,
+      "piElapsedMs": 8299,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 2,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-timeline",
+    "run": "3a7e5045-d8ae-423b-abf0-d1b283c3cefa",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 9,
+      "providerErrorMessages": 0,
+      "reportedTokens": 25378,
+      "reportedCacheReadTokens": 6272,
+      "piTariffUSD": 0.006811632,
+      "piElapsedMs": 10032,
+      "snapshotShape": {
+        "evidence": 8,
+        "events": 0,
+        "observations": 8,
+        "knowledge": 8,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-false-scene",
+    "run": "47475e00-dfc6-4e40-afde-eeda36e053cc",
+    "answerSHA256": "b5f0ab0be9f3db43a29606605a6ad5e56d0f6b041fccf8f8a1c4f3eb17253649",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 6,
+      "meteredMessages": 6,
+      "pricedMessages": 6,
+      "providerErrorMessages": 0,
+      "reportedTokens": 3987,
+      "reportedCacheReadTokens": 2176,
+      "piTariffUSD": 0.001002756,
+      "piElapsedMs": 4931,
+      "snapshotShape": {
+        "evidence": 0,
+        "events": 0,
+        "observations": 0,
+        "knowledge": 0,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-edition",
+    "run": "d11448f4-ed00-4f43-8778-9f39037768ba",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 7,
+      "meteredMessages": 7,
+      "pricedMessages": 7,
+      "providerErrorMessages": 0,
+      "reportedTokens": 15970,
+      "reportedCacheReadTokens": 2301,
+      "piTariffUSD": 0.005696706,
+      "piElapsedMs": 9966,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 0,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-character",
+    "run": "f94bf185-0aa8-4ce1-a1e8-b15932840ecb",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 8,
+      "providerErrorMessages": 0,
+      "reportedTokens": 23351,
+      "reportedCacheReadTokens": 7552,
+      "piTariffUSD": 0.006231312,
+      "piElapsedMs": 11583,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 2,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-choice",
+    "run": "84ddce53-d490-440b-a4bf-6e48f14c3efc",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 7,
+      "meteredMessages": 7,
+      "pricedMessages": 7,
+      "providerErrorMessages": 0,
+      "reportedTokens": 19133,
+      "reportedCacheReadTokens": 3712,
+      "piTariffUSD": 0.005743872,
+      "piElapsedMs": 8753,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 0,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-awareness",
+    "run": "38e3c122-046f-4945-8643-cb3b4cad692f",
+    "answerSHA256": "e6c74981ad3f53762947ce9ff4852391b8c3cf812c19066e0711a51ca003137f",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 6,
+      "meteredMessages": 6,
+      "pricedMessages": 6,
+      "providerErrorMessages": 0,
+      "reportedTokens": 5722,
+      "reportedCacheReadTokens": 2176,
+      "piTariffUSD": 0.001508856,
+      "piElapsedMs": 4082,
+      "snapshotShape": {
+        "evidence": 1,
+        "events": 0,
+        "observations": 1,
+        "knowledge": 1,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-team",
+    "run": "1876e239-ba0d-45df-ab29-dc61c206a0d8",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 8,
+      "providerErrorMessages": 0,
+      "reportedTokens": 24003,
+      "reportedCacheReadTokens": 7040,
+      "piTariffUSD": 0.00731454,
+      "piElapsedMs": 12123,
+      "snapshotShape": {
+        "evidence": 5,
+        "events": 4,
+        "observations": 5,
+        "knowledge": 5,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-world",
+    "run": "151ece41-ecbf-449a-8aba-b24488a3321d",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 7,
+      "meteredMessages": 7,
+      "pricedMessages": 7,
+      "providerErrorMessages": 0,
+      "reportedTokens": 12556,
+      "reportedCacheReadTokens": 2816,
+      "piTariffUSD": 0.003594096,
+      "piElapsedMs": 6598,
+      "snapshotShape": {
+        "evidence": 4,
+        "events": 0,
+        "observations": 4,
+        "knowledge": 4,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-cause",
+    "run": "a60b0760-9f77-4c35-808b-8c9445884daf",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 10,
+      "providerErrorMessages": 0,
+      "reportedTokens": 41733,
+      "reportedCacheReadTokens": 3712,
+      "piTariffUSD": 0.020297172,
+      "piElapsedMs": 38320,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 4,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-payoff",
+    "run": "e89f310c-f7c8-4403-801c-dad8edde88bf",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 9,
+      "providerErrorMessages": 0,
+      "reportedTokens": 33454,
+      "reportedCacheReadTokens": 11136,
+      "piTariffUSD": 0.008861916,
+      "piElapsedMs": 13977,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 3,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 1,
+        "narrative_meanings": 1,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-timeline",
+    "run": "5e5213a8-8270-43cb-ae2d-04082020dae9",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 7,
+      "meteredMessages": 7,
+      "pricedMessages": 7,
+      "providerErrorMessages": 0,
+      "reportedTokens": 17406,
+      "reportedCacheReadTokens": 3200,
+      "piTariffUSD": 0.0056589,
+      "piElapsedMs": 10355,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 0,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-style",
+    "run": "132f9a51-71f7-4585-9c47-0ce86539ff5c",
+    "answerSHA256": "aaa96df716c57fe375e2dac8d218ce904553c830360fa5af6ed9584457c4ae24",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 12,
+      "providerErrorMessages": 0,
+      "reportedTokens": 42213,
+      "reportedCacheReadTokens": 8960,
+      "piTariffUSD": 0.01728546,
+      "piElapsedMs": 30960,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 0,
+        "observations": 5,
+        "knowledge": 5,
+        "interpretations": 1,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": {
+      "round": "runtime-limited-review",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "3f2e49cc9f50d6a36b851c3ef218fae25aae1283536150ed18dc9832ed300202",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "3f2e49cc9f50d6a36b851c3ef218fae25aae1283536150ed18dc9832ed300202",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "fail",
+          "inputSHA256": "3f2e49cc9f50d6a36b851c3ef218fae25aae1283536150ed18dc9832ed300202",
+          "issues": 3
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-tell",
+    "run": "ad08f1ec-c0fa-4b77-84a6-b3fe992990fb",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 9,
+      "providerErrorMessages": 0,
+      "reportedTokens": 32123,
+      "reportedCacheReadTokens": 10112,
+      "piTariffUSD": 0.008751972,
+      "piElapsedMs": 13524,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 4,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 1,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-invented-rule",
+    "run": "aac74404-1556-4f38-b8ed-64fa47a212dd",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 9,
+      "providerErrorMessages": 0,
+      "reportedTokens": 16875,
+      "reportedCacheReadTokens": 6400,
+      "piTariffUSD": 0.0041916,
+      "piElapsedMs": 11454,
+      "snapshotShape": {
+        "evidence": 4,
+        "events": 0,
+        "observations": 4,
+        "knowledge": 4,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-character",
+    "run": "ec5ef6a5-53b4-42b8-969c-7f8b5ccb5c2f",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 10,
+      "providerErrorMessages": 0,
+      "reportedTokens": 34114,
+      "reportedCacheReadTokens": 3584,
+      "piTariffUSD": 0.019445004,
+      "piElapsedMs": 55556,
+      "snapshotShape": {
+        "evidence": 5,
+        "events": 1,
+        "observations": 5,
+        "knowledge": 5,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-choice",
+    "run": "b602fd19-be2e-4618-87aa-d5896f0dfb8f",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 8,
+      "providerErrorMessages": 0,
+      "reportedTokens": 21181,
+      "reportedCacheReadTokens": 7552,
+      "piTariffUSD": 0.005633412,
+      "piElapsedMs": 10661,
+      "snapshotShape": {
+        "evidence": 5,
+        "events": 3,
+        "observations": 5,
+        "knowledge": 5,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-awareness",
+    "run": "5be8cb3d-68bf-4b31-a08f-ef10e35c5afa",
+    "answerSHA256": "e6c74981ad3f53762947ce9ff4852391b8c3cf812c19066e0711a51ca003137f",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 9,
+      "providerErrorMessages": 0,
+      "reportedTokens": 13324,
+      "reportedCacheReadTokens": 2048,
+      "piTariffUSD": 0.008947188,
+      "piElapsedMs": 22033,
+      "snapshotShape": {
+        "evidence": 1,
+        "events": 0,
+        "observations": 1,
+        "knowledge": 1,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-partners",
+    "run": "df9d41f0-82c0-492c-9cd4-b95f24af4af5",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 8,
+      "providerErrorMessages": 0,
+      "reportedTokens": 17673,
+      "reportedCacheReadTokens": 6016,
+      "piTariffUSD": 0.005042496,
+      "piElapsedMs": 12159,
+      "snapshotShape": {
+        "evidence": 5,
+        "events": 0,
+        "observations": 4,
+        "knowledge": 4,
+        "interpretations": 1,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-world",
+    "run": "a0b1ecd5-f209-40b6-b01b-08fc184497ff",
+    "answerSHA256": "4abaa5ee492bb0dc875fd3425fefcb88fa01793d9e4b5ef8dab04d1ef9259165",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 12,
+      "providerErrorMessages": 0,
+      "reportedTokens": 30952,
+      "reportedCacheReadTokens": 6784,
+      "piTariffUSD": 0.012926904,
+      "piElapsedMs": 25710,
+      "snapshotShape": {
+        "evidence": 4,
+        "events": 3,
+        "observations": 4,
+        "knowledge": 4,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": {
+      "round": "runtime-limited-review",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "14fd3649dd62267edf6b5ba2e317eb3066a0f4a8a0ae40dd05eed8dabb922c37",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "14fd3649dd62267edf6b5ba2e317eb3066a0f4a8a0ae40dd05eed8dabb922c37",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "pass",
+          "inputSHA256": "14fd3649dd62267edf6b5ba2e317eb3066a0f4a8a0ae40dd05eed8dabb922c37",
+          "issues": 0
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-cause",
+    "run": "50b7ef61-bb64-43af-86e4-172dbde919e8",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 8,
+      "providerErrorMessages": 0,
+      "reportedTokens": 15473,
+      "reportedCacheReadTokens": 3968,
+      "piTariffUSD": 0.005066508,
+      "piElapsedMs": 13171,
+      "snapshotShape": {
+        "evidence": 5,
+        "events": 0,
+        "observations": 5,
+        "knowledge": 5,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-payoff",
+    "run": "912fecbd-102c-4528-828f-a92e378e08ea",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 9,
+      "providerErrorMessages": 0,
+      "reportedTokens": 18468,
+      "reportedCacheReadTokens": 6912,
+      "piTariffUSD": 0.004628772,
+      "piElapsedMs": 10409,
+      "snapshotShape": {
+        "evidence": 4,
+        "events": 2,
+        "observations": 3,
+        "knowledge": 3,
+        "interpretations": 1,
+        "narrative_meanings": 1,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-timeline",
+    "run": "a24a7104-2121-4628-8034-f10e4456b6a1",
+    "answerSHA256": "ab8486c80db137bae29b3a045acc76e1681720bc9b17fd29da5e2c55181a8b12",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 11,
+      "meteredMessages": 11,
+      "pricedMessages": 11,
+      "providerErrorMessages": 0,
+      "reportedTokens": 32967,
+      "reportedCacheReadTokens": 4864,
+      "piTariffUSD": 0.018492384,
+      "piElapsedMs": 53891,
+      "snapshotShape": {
+        "evidence": 5,
+        "events": 0,
+        "observations": 5,
+        "knowledge": 5,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": {
+      "round": "runtime-limited-review",
+      "tracks": {
+        "fact": {
+          "grade": "pass",
+          "inputSHA256": "3c7e69e6f6e0adf4414b191d0bb6ac8464910f75bf8c6eaf2f1dac744c4b9662",
+          "issues": 0
+        },
+        "story": {
+          "grade": "pass",
+          "inputSHA256": "3c7e69e6f6e0adf4414b191d0bb6ac8464910f75bf8c6eaf2f1dac744c4b9662",
+          "issues": 0
+        },
+        "story-cross": {
+          "grade": "fail",
+          "inputSHA256": "3c7e69e6f6e0adf4414b191d0bb6ac8464910f75bf8c6eaf2f1dac744c4b9662",
+          "issues": 3
+        }
+      }
+    },
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-style",
+    "run": "684a2bdb-d296-4c19-9c11-ff668bfc7806",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 9,
+      "providerErrorMessages": 0,
+      "reportedTokens": 20303,
+      "reportedCacheReadTokens": 6016,
+      "piTariffUSD": 0.006512796,
+      "piElapsedMs": 15488,
+      "snapshotShape": {
+        "evidence": 4,
+        "events": 3,
+        "observations": 3,
+        "knowledge": 3,
+        "interpretations": 1,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-tell",
+    "run": "c1aa7209-e578-4b48-8db8-c5b5c90a865a",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 30,
+      "meteredMessages": 30,
+      "pricedMessages": 30,
+      "providerErrorMessages": 0,
+      "reportedTokens": 97272,
+      "reportedCacheReadTokens": 41078,
+      "piTariffUSD": 0.048457968,
+      "piElapsedMs": 132703,
+      "snapshotShape": {
+        "evidence": 3,
+        "events": 1,
+        "observations": 3,
+        "knowledge": 3,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-fan-theory",
+    "run": "779bd41a-83d5-4a5c-8294-b077b6eac14c",
+    "answerSHA256": "ba8b17c348767e1bb67a25f351ba363af54d1e69db5437b8f09c503e9c80e02b",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 6,
+      "meteredMessages": 6,
+      "pricedMessages": 6,
+      "providerErrorMessages": 0,
+      "reportedTokens": 3989,
+      "reportedCacheReadTokens": 2172,
+      "piTariffUSD": 0.000984732,
+      "piElapsedMs": 4929,
+      "snapshotShape": {
+        "evidence": 0,
+        "events": 0,
+        "observations": 0,
+        "knowledge": 0,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-1-character",
+    "run": "3d37cb2c-69ad-4883-81aa-8d5e1aa150be",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 9,
+      "providerErrorMessages": 0,
+      "reportedTokens": 31725,
+      "reportedCacheReadTokens": 11776,
+      "piTariffUSD": 0.008362956,
+      "piElapsedMs": 14655,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 2,
+        "observations": 7,
+        "knowledge": 7,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-2-partners",
+    "run": "7c726b44-424a-4b9a-aa94-39784fdd7dc8",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 9,
+      "providerErrorMessages": 0,
+      "reportedTokens": 31388,
+      "reportedCacheReadTokens": 10240,
+      "piTariffUSD": 0.00853074,
+      "piElapsedMs": 12532,
+      "snapshotShape": {
+        "evidence": 8,
+        "events": 0,
+        "observations": 8,
+        "knowledge": 8,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-3-choice",
+    "run": "962efabe-89d7-4578-b0e4-3ad5527279ce",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 9,
+      "providerErrorMessages": 0,
+      "reportedTokens": 31591,
+      "reportedCacheReadTokens": 8192,
+      "piTariffUSD": 0.009380952,
+      "piElapsedMs": 14611,
+      "snapshotShape": {
+        "evidence": 9,
+        "events": 2,
+        "observations": 9,
+        "knowledge": 9,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-4-world",
+    "run": "4a338887-83e3-4f37-b421-ed80550d7201",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 9,
+      "providerErrorMessages": 0,
+      "reportedTokens": 27779,
+      "reportedCacheReadTokens": 9467,
+      "piTariffUSD": 0.008024502,
+      "piElapsedMs": 14439,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 5,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-5-foreshadowing",
+    "run": "77f7836c-9f80-4c5e-8f95-784915f607e3",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 8,
+      "providerErrorMessages": 0,
+      "reportedTokens": 25942,
+      "reportedCacheReadTokens": 3840,
+      "piTariffUSD": 0.00904314,
+      "piElapsedMs": 14195,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 4,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 1,
+        "narrative_meanings": 1,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-6-style",
+    "run": "38515a87-3a66-462f-b130-53dd1064b1b1",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 9,
+      "providerErrorMessages": 0,
+      "reportedTokens": 32543,
+      "reportedCacheReadTokens": 10240,
+      "piTariffUSD": 0.00959454,
+      "piElapsedMs": 16533,
+      "snapshotShape": {
+        "evidence": 9,
+        "events": 0,
+        "observations": 8,
+        "knowledge": 8,
+        "interpretations": 1,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-7-tell",
+    "run": "dd273fa1-2c95-4dc2-b84a-04939eb9323d",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 10,
+      "providerErrorMessages": 0,
+      "reportedTokens": 19736,
+      "reportedCacheReadTokens": 8320,
+      "piTariffUSD": 0.00484722,
+      "piElapsedMs": 10865,
+      "snapshotShape": {
+        "evidence": 3,
+        "events": 3,
+        "observations": 3,
+        "knowledge": 3,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R01",
+    "run": "36311e57-d573-4226-a7ff-d921b2c452e0",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 8,
+      "providerErrorMessages": 0,
+      "reportedTokens": 17485,
+      "reportedCacheReadTokens": 4992,
+      "piTariffUSD": 0.005252052,
+      "piElapsedMs": 10266,
+      "snapshotShape": {
+        "evidence": 5,
+        "events": 2,
+        "observations": 4,
+        "knowledge": 4,
+        "interpretations": 1,
+        "narrative_meanings": 1,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R02",
+    "run": "e4fc0820-cba5-4d19-89c4-ae98c2fc1ee9",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 7,
+      "meteredMessages": 7,
+      "pricedMessages": 7,
+      "providerErrorMessages": 0,
+      "reportedTokens": 10675,
+      "reportedCacheReadTokens": 2688,
+      "piTariffUSD": 0.003385128,
+      "piElapsedMs": 8562,
+      "snapshotShape": {
+        "evidence": 3,
+        "events": 0,
+        "observations": 3,
+        "knowledge": 3,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R03",
+    "run": "6303bd9c-9879-4856-b211-ab0c8ebcdf3f",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 7,
+      "meteredMessages": 7,
+      "pricedMessages": 7,
+      "providerErrorMessages": 0,
+      "reportedTokens": 19893,
+      "reportedCacheReadTokens": 2816,
+      "piTariffUSD": 0.006373896,
+      "piElapsedMs": 10220,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 2,
+        "observations": 7,
+        "knowledge": 7,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R04",
+    "run": "d9f517cf-3a29-41fc-ad5a-b8d9a9c77927",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 7,
+      "meteredMessages": 7,
+      "pricedMessages": 7,
+      "providerErrorMessages": 0,
+      "reportedTokens": 19835,
+      "reportedCacheReadTokens": 3072,
+      "piTariffUSD": 0.006742932,
+      "piElapsedMs": 14282,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 2,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R05",
+    "run": "8fb391a8-920e-4355-ae33-1d0a0ddff694",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 8,
+      "providerErrorMessages": 0,
+      "reportedTokens": 33643,
+      "reportedCacheReadTokens": 10112,
+      "piTariffUSD": 0.009916272,
+      "piElapsedMs": 14555,
+      "snapshotShape": {
+        "evidence": 8,
+        "events": 4,
+        "observations": 8,
+        "knowledge": 8,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R06",
+    "run": "62a3eadd-9580-4473-a75b-52e7a4addb98",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 8,
+      "providerErrorMessages": 0,
+      "reportedTokens": 25476,
+      "reportedCacheReadTokens": 4352,
+      "piTariffUSD": 0.009032712,
+      "piElapsedMs": 14639,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 4,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R07",
+    "run": "1a53372f-97fa-4bd7-a752-22cda9ed3996",
+    "answerSHA256": "e6c74981ad3f53762947ce9ff4852391b8c3cf812c19066e0711a51ca003137f",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 9,
+      "providerErrorMessages": 0,
+      "reportedTokens": 18836,
+      "reportedCacheReadTokens": 2302,
+      "piTariffUSD": 0.008912412,
+      "piElapsedMs": 14316,
+      "snapshotShape": {
+        "evidence": 3,
+        "events": 0,
+        "observations": 3,
+        "knowledge": 3,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R08",
+    "run": "df6d85cf-07e4-4b74-88ad-2869fb453d0d",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 8,
+      "providerErrorMessages": 0,
+      "reportedTokens": 11116,
+      "reportedCacheReadTokens": 4096,
+      "piTariffUSD": 0.003132276,
+      "piElapsedMs": 8509,
+      "snapshotShape": {
+        "evidence": 2,
+        "events": 1,
+        "observations": 2,
+        "knowledge": 2,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R09",
+    "run": "c906d5ea-e2b9-42aa-8549-8928cbfacd02",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 7,
+      "meteredMessages": 7,
+      "pricedMessages": 7,
+      "providerErrorMessages": 0,
+      "reportedTokens": 21823,
+      "reportedCacheReadTokens": 3072,
+      "piTariffUSD": 0.007298832,
+      "piElapsedMs": 10034,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 4,
+        "observations": 5,
+        "knowledge": 5,
+        "interpretations": 1,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R10",
+    "run": "cf76c5a3-c5fc-40ee-a0b7-35d9f29919b1",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 9,
+      "providerErrorMessages": 0,
+      "reportedTokens": 35770,
+      "reportedCacheReadTokens": 11136,
+      "piTariffUSD": 0.010316316,
+      "piElapsedMs": 15935,
+      "snapshotShape": {
+        "evidence": 8,
+        "events": 4,
+        "observations": 8,
+        "knowledge": 8,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  }
+]

@@ -144,6 +144,33 @@ test('a malformed quotation can be reviewed against numbered immutable sentences
   assert.deepEqual(verdict,[])
 })
 
+test('an ellipsis may join exact source fragments while the claim remains a descriptive paraphrase',async()=>{
+  const stages=[]
+  const text='斯派克为了探听消息，去找旧联系人安妮。安妮多年来一直以为斯派克已经死了，因此见到他突然出现，感到十分意外。'
+  const source=passage('source',text)
+  const parts=[part('他转向旧识安妮探听消息，而安妮多年以为他已经死了。',['source'])]
+  const issues=await checkCausality('verify','他的过去怎样影响这次行动？',parts,new Map([[source.id,source]]),
+    (stage)=>{
+      stages.push(stage)
+      return {rows:[accepted(0,proof('他转向旧识安妮探听消息','action',0,
+        '斯派克为了探听消息，去找旧联系人安妮。……安妮多年来一直以为斯派克已经死了'))]}
+    })
+  assert.deepEqual(issues,[])
+  assert.deepEqual(stages,['verify-causality'])
+})
+
+test('a proof-only verifier response can pass when its source quote is exact',async()=>{
+  const stages=[]
+  const source=passage('source','堵塞是行车中断的原因。')
+  const parts=[part('堵塞导致行车中断。',['source'])]
+  const issues=await checkCausality('verify','发生了什么？',parts,new Map([[source.id,source]]),stage=>{
+    stages.push(stage)
+    return {rows:[accepted(0,{relation:'cause',source:0,quote:'堵塞是行车中断的原因。'})]}
+  })
+  assert.deepEqual(issues,[])
+  assert.deepEqual(stages,['verify-causality'])
+})
+
 test('a report cannot turn new information followed by a preplanned act into a confirmed motive',async()=>{
   const plan=passage('earlier','阿琴原已准备关门。')
   const observed=passage('later','阿琴得知河水上涨，于是她关门。')

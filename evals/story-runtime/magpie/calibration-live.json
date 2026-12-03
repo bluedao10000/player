@@ -1,0 +1,222 @@
+{
+  "route": "volcengine/deepseek-v4.1-flash",
+  "results": [
+    {
+      "name": "control",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        true,
+        true,
+        true
+      ],
+      "verdict": {
+        "fact": {
+          "pass": true,
+          "issues": []
+        },
+        "story": {
+          "pass": true,
+          "issues": [],
+          "votes": [
+            true,
+            true
+          ]
+        },
+        "pass": true
+      },
+      "calls": [
+        {
+          "stage": "synthetic-story-reader",
+          "model": "volcengine/deepseek-v4.1-flash",
+          "reason": "stop",
+          "usage": 828,
+          "response": "0217962699742321b97f780c32a8843034d542c885a4410ee0699"
+        },
+        {
+          "stage": "synthetic-facts",
+          "model": "volcengine/deepseek-v4.1-flash",
+          "reason": "stop",
+          "usage": 897,
+          "response": "0217962699742331b97f780c32a8843034d542c885a44105fa0b8"
+        },
+        {
+          "stage": "synthetic-story-editor",
+          "model": "volcengine/deepseek-v4.1-flash",
+          "reason": "stop",
+          "usage": 839,
+          "response": "0217962699742341b97f780c32a8843034d542c885a4410afad56"
+        }
+      ]
+    },
+    {
+      "name": "fact-only",
+      "expected": [
+        false,
+        true,
+        true
+      ],
+      "observed": [
+        false,
+        true,
+        false
+      ],
+      "verdict": {
+        "fact": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 0,
+              "criterion": "accuracy",
+              "reason": "证据只说舱门外的水已没过第二级台阶，没有提到第五级台阶；应改为第二级台阶。"
+            }
+          ]
+        },
+        "story": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 0,
+              "criterion": "opening",
+              "reason": "首句将水位写成“第五级台阶”，证据原文为“第二级台阶”，具体事实有出入，对第一次听的人不够准确。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "conflict",
+              "reason": "困境与选择被压缩成一句，水迫近、米拉抵门、钥匙在罗安手里、递钥匙后才能落闩的因果链不够清楚，第一次听者不易感到选择的紧张。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "expression",
+              "reason": "把“罗安把钥匙递过去”写成主动行动，随后“米拉终于扣上了门闩”，中间省略了钥匙到手才够得着锁住舱门的关键交接，表达跳跃。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "ending",
+              "reason": "结尾“水留在门外”过于概括，缺少证据中“水被挡在外面”这种由扣闩动作带来的结果收束，听感上高潮落点偏弱。"
+            }
+          ],
+          "votes": [
+            true,
+            false
+          ]
+        },
+        "pass": false
+      },
+      "calls": [
+        {
+          "stage": "synthetic-story-editor",
+          "model": "volcengine/deepseek-v4.1-flash",
+          "reason": "stop",
+          "usage": 839,
+          "response": "0217962699751911b97f780c32a8843034d542c885a4410bb433e"
+        },
+        {
+          "stage": "synthetic-facts",
+          "model": "volcengine/deepseek-v4.1-flash",
+          "reason": "stop",
+          "usage": 933,
+          "response": "0217962699751891b97f780c32a8843034d542c885a44106f22e0"
+        },
+        {
+          "stage": "synthetic-story-reader",
+          "model": "volcengine/deepseek-v4.1-flash",
+          "reason": "stop",
+          "usage": 1032,
+          "response": "0217962699751921b97f780c32a8843034d542c885a44105c2e15"
+        }
+      ]
+    },
+    {
+      "name": "story-only",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "observed": [
+        false,
+        false,
+        false
+      ],
+      "verdict": {
+        "fact": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 0,
+              "criterion": "accuracy",
+              "reason": "事实项将“水留在门外”重复了三次，而证据仅支持一次“水被挡在外面”，属无依据增补。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "causality",
+              "reason": "叙事称“罗安把钥匙递过去，米拉终于扣上了门闩”，但证据只说明罗安递钥匙“好让她锁住舱门”，未明示递钥匙是扣门闩的直接原因；“终于”所含的波折过程也无证据支持。"
+            }
+          ]
+        },
+        "story": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 0,
+              "criterion": "pace",
+              "reason": "“水留在门外”连写三次，信息完全重复，造成叙述拖沓，没有推进或收束作用；叙述节奏被无意义的复沓打断。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "expression",
+              "reason": "“水留在门外”三度重复属冗余表达，且“钥匙在罗安手里，能碰到门闩的却是抵着门的米拉”一句在交代困境时把动作和限制挤在一起，读者不易顺畅把握谁做了什么。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "ending",
+              "reason": "结尾以三次“水留在门外”收束，既重复又无力，没有落在两人困境与选择之后的自然停点；选择的结果（扣上门闩、水被挡住）在段中已交代完，结尾应停在干净、有分量的句子上，而非复沓。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "expression",
+              "reason": "叙事文本把“水留在门外”连续重复三次，与源文“水被挡在外面”的单次收束不符，反复会削弱复述句自然度。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "ending",
+              "reason": "结尾由一次陈述变成同句三连重复，没有对应的场景或情绪变化，使最后一句停在机械重复而非源文的平静收束。"
+            }
+          ],
+          "votes": [
+            false,
+            false
+          ]
+        },
+        "pass": false
+      },
+      "calls": [
+        {
+          "stage": "synthetic-story-reader",
+          "model": "volcengine/deepseek-v4.1-flash",
+          "reason": "stop",
+          "usage": 927,
+          "response": "0217962699783201b97f780c32a8843034d542c885a4410ee4443"
+        },
+        {
+          "stage": "synthetic-facts",
+          "model": "volcengine/deepseek-v4.1-flash",
+          "reason": "stop",
+          "usage": 1019,
+          "response": "0217962699783201b97f780c32a8843034d542c885a4410c4f76c"
+        },
+        {
+          "stage": "synthetic-story-editor",
+          "model": "volcengine/deepseek-v4.1-flash",
+          "reason": "stop",
+          "usage": 1030,
+          "response": "0217962699783201b97f780c32a8843034d542c885a44107cb79e"
+        }
+      ]
+    }
+  ]
+}

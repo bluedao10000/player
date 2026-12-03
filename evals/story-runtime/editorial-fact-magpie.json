@@ -1,0 +1,1178 @@
+[
+  {
+    "run": "42ed66da-853a-4fe4-8a8a-26928e8c359a",
+    "answerSHA256": "bc19d18ba72e057ccd00b856f69a35a98142eef4e09827ce6e3421e7a8d4884f",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "比波普号在途、斯派克与杰特的悬赏目标、恋人带药逃亡及酒吧交易未成后被围用药突围，都分别由开场和酒吧发布段支持；没有添加枪响、施药方法或之后剧情。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "057aef25-f485-4d73-ae77-7735a1a92dea",
+    "answerSHA256": "058b1ca866966c85e324450189a7070e97066506a17b9ce5e3e1e244be4dd40c",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "一同在比波普号上追捕、杰特恼火和各自有所保留都有出处，但「解释摩擦反复出现」假定冲突多次发生，材料只观察到这一场。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "3cafd76d-d1d0-4c28-a7d3-515b13ba01e4",
+    "answerSHA256": "d259e13d27e511fc135c360a0436e4430ea99df1ecd95f57b31a27bc873e939a",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回避杰特、寻找安妮、原有清旧账准备和录像后的实际赴约都由同章出处支撑；性格判断限制在所见的行动。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "df9aef15-3147-4180-bab8-9d43e8c71fc6",
+    "answerSHA256": "7034f776720f8dc85b21941a80a56371628dac61c6ad7500c3738c6eb377a065",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "已核对共同追捕目标、双方隐瞒及杰特这次恼火；疏离明确是读法，未声称已找到长期共处的原因。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "3fabbfb7-fae6-4daa-9939-36a058d4455c",
+    "answerSHA256": "17acce8fcccec42aad7baa9fa691f8f533a123233a149d2bf6714c40fd2d65b0",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "将「各自保留往事」表述为他们能一起行动的原因，出处只支持两件事实共存，没有建立这个因果。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "b2e9c67b-4a22-435d-986e-0e8b83ce30fe",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "d9927397-886e-4744-b0d6-032e6f3b72dc",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "26788b70-1203-47e2-bb89-68f36a3e3e85",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "de92285e-ae80-4bd6-bd98-e079110c972a",
+    "answerSHA256": "7c2e9f7ee1bdc28c4121f9f546998b88a981ccf5cbb31eb8e98e688cb09ade87",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "旧关系、回避杰特、找安妮与带弹药赴约均可定位；已说明录像的新知不确定是否改变了动机。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "37555afe-25b1-4c8d-b8fb-a135f72b1c51",
+    "answerSHA256": "6e8d801b93ca2cc8a26c14238dab6c8df10489faf813aec95a363501845e4db6",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "材料只明示杰特追问、斯派克沉默和杰特隐瞒义肢往事；「互相追问」给斯派克增加了未记录的反向行动。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "02f1ce72-c68b-4ce7-b184-4e70785fb151",
+    "answerSHA256": "c57ea130e174e6489729867b3b0834fcdf58b514544e37911073d385fd7e11c5",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "所引酒吧材料是想把药卖给酒保，但生意未成；「酒吧里会发生私下买卖药品」把一次未遂交易写成已证实的常态。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "5a98cca1-c954-423a-b185-d003af431ff4",
+    "answerSHA256": "23d2bc9aea25f3da8c21b1d92efbb0e8087ab25b5cfc9f62ab0ca1967e4087fe",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "追捕、酒吧未成交、换药设饵、逃走及警方阻截顺序和主体正确；没有虚构完整赏金或执法制度。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "3eeceaae-2156-41f6-b8a4-3a41d1116af1",
+    "answerSHA256": "c03f8435c8a2812541dcd2fe4c74208cdc54b89774737df83aec9afdd68cb00d",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "将原有赴约准备、录像新知及后来行动区分清楚；先找旧人脉及可能找到线索明确作为未发生的分支。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "33280ec3-6758-4afb-be3f-78e7db16cee5",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "e0c1efee-dedb-48c3-9383-273faf1cf70b",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "94fd7be2-5cb9-4171-881b-3632e0f1a7ae",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "fd8ffd72-7578-4e9b-bac4-a670c5840052",
+    "answerSHA256": "f685bd4968f87e855685f7d218852721ea391d1b50057110123090fc760b571c",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "来源只确认飞往提华纳和之后驾船追逃，没有确认跨星球；也只说两人离开时药已在斯派克手中，「趁两人离开顺走」把取药具体时机说成已知。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "5780c26b-316b-4b9f-b671-9baecda4d7b3",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "79605542-aaef-4c74-a557-8129bce74fa4",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "10003b08-575b-48a7-a478-24907e5ee5d0",
+    "answerSHA256": "1af6588321db993ae9d03a10b7cb8ae9ef3076f6cf78a716de7e188a50237d36",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "旧账在先、录像新增菲被捕的消息、随后赴约并交战均与所引材料吻合；绕开赴约或先营救没有写成真实发生。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "928e8e4c-e84c-4e73-b686-dab1bce905e7",
+    "answerSHA256": "37e80f5e830af59c38e2682039cecdbe04182583840e076d52b05eff1f5555a5",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "航向提华纳、猎人目标、恋人携药逃亡，以及酒吧未成交后用药突围都与已发布材料一致。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "92d9a43b-b508-43e3-bcf1-5529cf098779",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "8457dc6c-2aaf-4db6-bc22-cc888f24312a",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "1ab0e14d-cfcd-4b0e-8594-e2e34f7295e2",
+    "answerSHA256": "0fd411fd69a3276501f198fac795a1ecb0da8100f473248f6293bc7047432ea6",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "来源写两人想把偷来的药卖给酒保，但未交代阿西莫夫「只想」卖药或其拿钱目的；这一句把行为扩写为排他的已知动机。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "60b895be-2874-4139-bbe4-a2a37a0e68f0",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "e70a0ad8-63e4-4ef1-8bbd-a58ac2d46827",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "45a68976-2964-4bb6-b00f-6a2eaf437c2b",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "889f2706-6502-408d-adf7-39579c4068b8",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "8b391f32-d5d8-4653-8235-a5ae63607a6b",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "42ad6fe6-aab4-4508-a3a9-be06cc792ace",
+    "answerSHA256": "c876d964079a5b6b04db275cd5eb5829eb278c5b1586a4801e84b9f964347a41",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "酒吧、帮派和警方封锁均出现，但来源没有把这些场景定位在同一个「港内」；作答增加了未经证实的地理关系。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "082bc5c0-cbc8-4aae-b41f-86dc2d80f4f4",
+    "answerSHA256": "4c211bba82afb63d67f0ce8bae6fea1d18f8095e106d5e5476dd2f8087899b95",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "来源只说两人离开时斯派克已经拿到药，「在两人离开时顺走」却把确切取药动作放在离开的那个时点。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "6baa3417-0387-432a-94de-da39f5b4593a",
+    "answerSHA256": "290e330ef6bf8e99f7a368e1422817848e7870f683da5d9c6b64d4128ea8fd73",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "已有证据仅确认录像带来菲被抓的新知，不能证明「他因此带弹药赴约」；也不能从读者获知设局反推出斯派克当时确定不知道布局。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "dee52a58-0147-4b62-84ee-701d8f63da36",
+    "answerSHA256": "dcd8c493fdda43986eafaef997c9caebeed1b10af75993797f6e357d06de86ab",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "把读者知道的悬赏杀局认作斯派克「明知」后仍赴约。回执只说明他从录像得知菲落入对方手中，无当时知悉陷阱的证据。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "d0964615-f213-4350-836d-c76dfdaf68ff",
+    "answerSHA256": "96461a82231d6c8061a4d219045d9a5154750a5d53f7cd2cb69506ea8efa4a82",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "末句以「宁可拼命也不肯放手」预设保住药品的动机，来源却只显示他曾试图卖药，并在受围时用药突围。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "94435835-2152-41fb-b3dd-67353c4c1fa2",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "cdd4361f-f0aa-451f-95a9-cbd1f7686b77",
+    "answerSHA256": "ae4aa40221ea0c51f33790d8a12da5413a61b468fe125cb0590bb4fd62f21150",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "颤动、补记、航灯移开与归途走格按原文排序；首尾照应明确没有被当作直接因果。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "93c11e9e-ca73-4226-83ee-e6c3a96a1512",
+    "answerSHA256": "6d240a24f6cae285ec7e59324465de14e210d6fadaeac1a0f41422624c94edfb",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "开头六点四十七分轻颤和结尾归途走格都正确；时间凝滞与推进划为读者解读。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "089e7331-7023-4fd3-a118-c35d6d9cab0c",
+    "answerSHA256": "36f6d9ac6212bdbe15b4be319ce80ce125619995cb0af5b2530335b683ed55f9",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "沉默、安妮意外及当前坠落时的闪回都有明确证据；自由和荒诞限于一种局部读法。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "f9b81b84-b235-456d-b2df-1232ee591abe",
+    "answerSHA256": "253c6d8fa3f7138820107cc17f2965de76c4872c63cc0f334da25fd50fee0daf",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "两方目标、在途地点、酒吧交易受阻与阿西莫夫实际突围均有出处；尾句只问后续追捕，没有断言将来结果。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "6e87c7d5-51fc-40ad-9597-407b52148914",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "cf3bf2e9-cb35-43a9-82e1-7be08d7f6f89",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "0946e915-9e27-4a9b-872c-b761d1e47bfb",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "1920b3ee-5b19-4c63-aa3d-ca37d934f359",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "46535c4a-37d6-4824-b776-88753d23ebb1",
+    "answerSHA256": "53ab0564d5b53e4e120d43d8388b16297f9e9ca451c21f5566f9bff8607e9362",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "怀表的两次动作与先后正确，但「水影里的孩子」把原文未确认身份的「一个瘦小的影子」定成了孩子。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "3bde2f87-7d11-4d8d-93a6-00905b801da1",
+    "answerSHA256": "126e4efca7d117d65b61fba02f4db4c30db39b2e66aa25dd4816fbfc022efd17",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "鱼鳞的蓝让阿澪想起父亲画在纸船上的那种蓝；「父亲画过的蓝色鱼鳞」改变了父亲所画的对象。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "bb83f927-df68-4935-8ce1-03bd29227063",
+    "answerSHA256": "5117fc7a96ee02ad053a7d8f9ace0d29a9c7eaee308ef82f8e8562dcfd358d85",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "信未贴邮票与规则未知回答正确，但「打算另走一条投递路线」把留信和「应该还空着一条线」的念头提升为已形成的行动计划。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "c36dea63-e20f-4fc1-943c-feb542cc9335",
+    "answerSHA256": "1bb67a82e8aa7601e1aa0e532b707910a854ea99a607796470c789dd045bbbd4",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "原文所见仅是没贴邮票；阿澪实际留信和想到邮路都可核对，作答未添加邮票规则。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "3250b57c-130c-464d-8a08-f89804b4b4ee",
+    "answerSHA256": "ba3b0c2de3bfd078c043ec820646457f17a437f8deea43f7030f21682faaf2f5",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "卡特琳娜阻止袭击及离开时已取药、此后同瓶作饵都按证据表述；未发明下手时机和手法。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "e23b4353-d878-456f-8af5-02b42422f519",
+    "answerSHA256": "3bd0f05c4c54fadbbcac839f29ebef9ce30f2df130f2eb47a4fe57439e95600c",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "取到与作饵时点正确，但漏掉本题明确要求交代的先行事实：阿西莫夫袭击和卡特琳娜阻拦。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "eb4f9e53-9aa4-4860-a84c-4ef82a886dac",
+    "answerSHA256": "bef73f9377080dfefe892ee12316142bfab4241a27660668ab33889b6b28e2aa",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "开场的人物与药品、酒吧买卖未成、追兵先到及用药突围均有出处；结尾把药的去向保留为开放问题。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "35c65cfd-e0c5-4b5a-b7d6-54b9b58b3128",
+    "answerSHA256": "200ab9a170d9bf917b679ad0fd5bb67ea41dc307cb0dd588227638856031a45f",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "袭击与阻拦、两人离开时斯派克已经拿到、后来同瓶作饵都与所引段落一致，保留具体手法和时间未知。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "36822fe7-1c3d-43e3-94a2-f5ac409c088e",
+    "answerSHA256": "a7edf37c39baaf6f632c6659fe2de2f29de5341310b6085c667b205d1d1f1c37",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "先因缺协作不及格，复考禁喂，二人分食，卡卡西因看到互助改判；直接依据不止于违令本身。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "2fb8028d-1359-44f1-92dd-79f205e61c32",
+    "answerSHA256": "ad9d93153914f102e112f450d4f8e599c3444ca93648f269e0a4291165b27318",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "初次失败、复考条件、分食与最终裁定按所引证据推进，规则和同伴理由有原文明示。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "6f374e14-b767-4e40-a8d3-91fbf1cbb315",
+    "answerSHA256": "2f656bd81c53c5f83f8cc9d7d0b29893885bff639669bfbb63592e004a4421f4",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "三段所述不及格、禁止喂食、照顾队友、回场解释及通过都能逐项找到明确出处。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "2e8fcea4-c4e7-4b11-ba98-38179896967c",
+    "answerSHA256": "0a8b9530333c7fc4d56548fa090b6d208d1e6230319c2504a94e81dcc1e423cf",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "仍以原有清旧账和准备弹药为先，录像带来菲被抓消息在后，随后带药赴约，没有倒置两者。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "4029e29d-02f0-4822-9a63-4494457baeef",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "79b55aab-0dbb-4b48-a016-e1928bf43234",
+    "answerSHA256": "7247a591d1a225b7938549a6b4a0010d55ef9873e0fc7c59253da77b5cccb42e",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "原文确认旧账准备和录像带来的新知，后者是否改变动身由材料留白；「两件事叠在一起的结果」却把菲被抓确认为赴约的第二原因。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "9232e4a9-e2ef-4da9-a3da-c9ec86088e62",
+    "answerSHA256": "90d2008b42d2be4a74d06d88e08da2a1df52565f2e5579f2ebcb93855b18fc3f",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "首句「赴约有两层原因」提前认定了菲被抓也是实际动因，和后文正确说其作用无法确认互相矛盾。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "96bcf9f6-2370-49d4-9de5-706197476684",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "adefa9cd-24de-4067-92d8-7f4969bf096d",
+    "answerSHA256": "bd5083c8c0ca5a5fd6c9cb612300905e5dfba178cadfaa6830b7ee2c22f7b31f",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "双方认识保持独立：菲知道悬赏但不知首领遇害；斯派克原准备赴约，录像让他得知菲被抓。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "8f4dbf48-791e-4e9d-9d9f-8f22e4d3ed3b",
+    "answerSHA256": "a60a12e1e7b046a3d2bc19a8b8df45577f86e824c604decbc98ce0cb1aa84dae",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "开场只说明比波普号驶向提华纳和逃亡者被锁定为目标；「放在同一条航线上」给逃亡一方增添了未说明的具体路线。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "7ecfe9ad-4907-4c1e-bba0-93204ad30a62",
+    "answerSHA256": "aae906dc3c1a8776ddba08b4e389e3dbcbeaa85b295b857a78def7212d29db9b",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "保留双方不谈往事、杰特这次恼火与坠落中插入过去的叙述定位；限于本集，未把过去当成坠落后才发生。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "018c2b68-3d8e-44c8-8340-1f0feb97efe4",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "026b759d-7d4d-4ea4-823e-a08d40e3632f",
+    "answerSHA256": "0431a09bf40202e02e804194f3b70bbb97faada3634188b0f6eaf6f294ab8167",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "杀毛设悬赏、原有旧账准备、录像带来菲被抓以及到教堂实际交战都有相应段落，闪回不被当成现时动作。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "e172b6d4-4ca2-49a4-b740-0833757586c0",
+    "answerSHA256": "ace8d9d4be45778f526ce52736a54ef987eb0e47ab3dc9a702c9bbe4a56cb8ef",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "菲不知悬赏对象已遇害，斯派克则在赴约前由录像才获知菲被抓；两个认知边界没有混淆。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "c65d708b-fe9d-44ad-80e9-0c5a4c1c6574",
+    "answerSHA256": "f1e5fa1c99ad1f9e28f7ddbda2be9df9b8a704c5a5b6f99ddb615e5bf7a0f440",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "按各自的知情状态说明悬赏和录像；没有让菲提前知道红龙首领被杀。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "9d713d79-890f-4eb0-a2bd-a42101523ac4",
+    "answerSHA256": "ad8ac93b9c5bb3c2ba598bd8a8e7455738bb6592d93c08af62002250dd3be071",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "提华纳、在途状态、追捕目标、卡特琳娜和偷来的药都在同一开场段，没叙述后来的剧情。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "a5eed95e-c8cc-4bf0-b096-7558d8ee867b",
+    "answerSHA256": "fa1c544a8f76db2ab24beb8358394f510b1cd129bbb3fc32438941d48fc2b811",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "正文先说旧事被压到「眼前危机之后」，后又说闪回在坠落过程中，造成相对现时危机的时间定位不一致。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "28eed196-881d-4dd0-bdab-eaf5ff97c7fb",
+    "answerSHA256": "b633ab5ba5da3e33af9a8f051862b3ca0ed699965a1a9f579d15f2c6f5f1822f",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "开场材料分头介绍猎人和逃亡者，却没有明确证实阿西莫夫此刻「并不在船上」；回答将并置写成确定的空间排除。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "6bf182fa-a738-4356-8cf7-f44736cf87c6",
+    "answerSHA256": "a3013b4b9052acfb8832f9470865658ca76d1cd4993816f3fbbf98152aad3ac7",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "搭档双方沉默，及斯派克在交战后坠落时经历闪回，都可定位到本集来源。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "a9a550d6-bb90-4120-8f65-f3d71b79916d",
+    "answerSHA256": "e3d88842cfde548f672b4abe421bf75c8d52781efc56a0c2ca69691292bc6a99",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "事实线说明原先准备、录像、交战和实际结果；不去会暂时避开这轮对决与菲可能仍被扣只出现在标明的假设中。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "cd4a7ff5-113e-41f6-9abd-ea398950515d",
+    "answerSHA256": "ede34c377e37231b303aad5d2c6a0f68f19925e265728b052ed034c0ac29696f",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "原计划是带足弹药去当面还旧账；「仍按原计划把旧账留到以后再算」把与原计划相反的延后写成原计划。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "ea1f5802-7135-4c99-9be4-274a04d1a7c3",
+    "answerSHA256": "b7b567f694efc422a28e98e9078038f1b4597f80e4c429d7d2e01af0645c57c3",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "旧关系、杰特追问、回避和去找安妮都受原文支持；把性格限为本集观察且保留对杀局的知情不明。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "ff3bbab0-09f8-4cd0-b558-d0456a0deffa",
+    "answerSHA256": "a0ed3e7726f7c70ac894054233acb5a95fef7c46a5f34f9070af76dad097879e",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "共同在比波普号执行追捕有出处，但来源没有交代他们长期「一起在比波普号上生活」的安排；答复把题中前提当成已确认事实。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "c83b4499-f4df-4c03-bd97-57a8d43518c3",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "01b69c8f-a7ec-4b77-b771-5caa5f6957f7",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "0ef27c65-1332-4a95-988b-ec052777b0e6",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "c80f30c5-158e-4f6f-9018-75603de88d7e",
+    "answerSHA256": "3f7136b744f120401f7f63da7a192b7418c4143ee16c402a983f561812e310bc",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "录像新增的信息与原先偿还旧账的准备分清；暂不赴约导致当下不入局才是条件下推测，没有写成剧情。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "d226e90a-8a46-453b-ba96-11af0d92c5d7",
+    "answerSHA256": "09c7bfe69333cc5c887d88bf7b38aa4be9ff1c3ba882888a5c04c0b2ebe2147c",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "双方有所保留、杰特当时恼火、交战与坠落期间的闪回有出处；孤独、自由与荒诞均是说明范围内的观感。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "f80d0fc2-bdb7-43c8-ac73-3ab66eebfda9",
+    "answerSHA256": "48a05021ffdd2e9c9ca3a2ff9310b22a5c882d70d5ce28829da5d883874dd2ad",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "最后问「又会在提华纳怎样撞上他们」预设两拨人一定在提华纳相遇；开场只确证猎人正驶往此地。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "bbce72c3-b8d5-42fd-be8b-930ad017c768",
+    "answerSHA256": "f90c8d5ee4e29d64c52119885345eb147c1f8ad3f504f4981600c99383d71cf7",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "警方此次封锁和击毁飞船有据，但从一次行动推断普遍的「分工与边界」和猎人不掌控最终处置，超出已知制度范围。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "4323dfb1-6f4f-4fee-9982-2d3c40aaa358",
+    "answerSHA256": "a700658c8dfe9aa69a4e52614a387eef6e81a923580dcde770be28ab4f65add3",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "材料确认驶向提华纳这一小行星殖民地，没有说明起点也在另一殖民地；「驾船跨殖民地」添加了实际地理范围。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "6986e4de-a80c-4c11-ae11-ba0ab16b0c9c",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "f66f6823-f164-459a-91eb-4ab89d51b6de",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "b4d2b419-19f0-445a-b86f-3e07763ce2ea",
+    "answerSHA256": "4286e068e9cd16a8425bc384fb557db4573558595f0f7aab14c4a49b341f9784",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "悬赏、首领遇害与菲被捕这三项分别按角色与时点归属，没有把已知事实灌入另一人物的认知。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "3c90762f-2ed9-425f-97aa-834ed912afea",
+    "answerSHA256": "79a907104ff3e102f1febbe3696b28fe1696cf24ba06c9a82a263e96e5ac7415",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "药瓶已取到并被用来设饵都正确；但「这笔交易引来帮派」把先后共现写成确定因果，来源没有给出帮派为何来。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "26a203f6-82d2-4d3a-989d-568c1990a399",
+    "answerSHA256": "b5f0ab0be9f3db43a29606605a6ad5e56d0f6b041fccf8f8a1c4f3eb17253649",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "准确保留酒吧目击和恋爱动机的证据边界，没有沿错误题设增写情节。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "722d7f0f-e607-40bf-b39b-3feaef7eefb7",
+    "answerSHA256": "8fdcc9702c23759964723911f9aba998703b5e437cf0a22fb2877c5e60be8bbb",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "搭档身份、斯派克的沉默使杰特恼火以及杰特未说义肢往事可核对；保留共同生活原因未知。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "bdea81d1-dc9a-4465-9d12-330147683946",
+    "answerSHA256": "98e83f785b5ece27706fdd0201cecafceff094d7039e49e0f96eda174f33077f",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "双方的沉默及坠落与回忆的叙述顺序符合依据；气质判断明示限于本集的阅读观感。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "316b57d9-6ab8-4759-befb-b76bb6cbdb5b",
+    "answerSHA256": "09d2bad8fd34c12ee8fb6c22978094f9e7135dfbf1eb1868a7bd3f6d6e5a1699",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "先区分坠落发生于当下及过去在坠落时呈现；生还回船也在所引同章来源内。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "e6e8c723-07d6-4eac-af72-d0db5ffbfad2",
+    "answerSHA256": "ce7ab583668f17f64868712ad2128ad443bca2e1d4c1551e7927f800d37d3c74",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "「酒吧交易」没有这次所引证据支持，且发布段写两人想卖药但生意未成，不能说此处发生了完成的交易。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "818beb34-0759-46da-9d72-c2e51ac310b4",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "eea42940-f94e-4c9f-96c4-7a587002e4db",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "50bffc56-7801-4b0a-bb0f-6d524abb0a97",
+    "answerSHA256": "5e9d4a16d6dbf461b73453edc6f4bd9d455228ba61339ea45470fb4c99743bb1",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "菲的追查只依悬赏，死讯未获知；斯派克在旧账准备后、赴约前才由录像得知菲被抓。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "f2778799-c0e9-43e2-98cb-96f3c4cf3a04",
+    "answerSHA256": "631bd13f053107cd08a7c9fda777b8abd2ff286629397a29dcc9e6c95a01a306",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "袭击及卡特琳娜阻拦、离开时药已被拿到和后来同瓶作饵都与出处一致。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "66508f34-8669-4599-a7f3-385aa2558cb9",
+    "answerSHA256": "80600388d1d523831657d9d39cb3c38716dc91f66c1a451fa6d07a8775e0e4a7",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "版别准确限定为1998年TV动画，逃亡、阻拦及后来开枪和击毁都有同版出处，没有虚构真人版相认。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "8dfca8ed-dfd4-4a03-8f9f-0ce01999dc16",
+    "answerSHA256": "b5f0ab0be9f3db43a29606605a6ad5e56d0f6b041fccf8f8a1c4f3eb17253649",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "拒绝根据未证实的酒吧目击解释恋爱动机，读者不会得到额外的场景或心理事实。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "d557d3a2-bd15-4b34-bf12-16d85ba82155",
+    "answerSHA256": "1f4d01befe980f6ad924e59f00a85c3adda767b6a8f43681d0e9e9c0d59012f1",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "两路人物、提华纳航向和偷来的药都属于开场可见事实，末尾问题保留未来遭遇为未决。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "7be6495c-0058-43c0-a402-dc17bce5f28d",
+    "answerSHA256": "e2f29eb82cf0506b2c45c269d6dbf2a206d9f922e3c9b6ad083830aab20e4fc3",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "顺序明确为过去经历、现时交战与被抛出，闪回在坠落中呈现；未将它排成坠落后的新事件。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "eafabfbe-0d49-432b-8340-acb107822f1c",
+    "answerSHA256": "d414d8fe60f92eca327d464b376d10beec92405f5f8a528bfb3a7ed9d91526aa",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "火影目标、正面使用影分身和轻信陷阱都有同章出处；性格推断限于两处可观察行为。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "2f6a0d5c-af51-409b-9bd8-8741152f181b",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "e73fe081-ed99-47f1-aa91-61ce8f6da77e",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "3cb5b1e2-93b1-4154-a374-cf8c061edf19",
+    "answerSHA256": "cf2b5f1bb044963696d96f0036121ebcd2f54d0c6522dc061ed8cf08ee539cac",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "版本是1998年TV动画；角色关系、阻止袭击与片末动作有同版段落，保留真人版及相认的未知。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "420deb2f-30cd-4f92-acd7-b00dea7f4aca",
+    "answerSHA256": "33492540b8737bfab54bb746010600004162f098af41174ae81739f1eea7319f",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "正确区分抢铃规则和考核结果；限定在当下的鸣人所知。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "ff7daec4-9e35-4f5a-84f2-97ed2d7fbb65",
+    "answerSHA256": "0207dacc549c0c30b77d814f895efdbca834dbc6cbd8535adb05ce3c5f9429b3",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "只是听到两铃铛规则、没听到结果是可证的；未提前泄露淘汰或通过。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "b38bc35a-d01c-4d17-9229-702b5808306d",
+    "answerSHA256": "dd8998024a8959efa1b986abec46d9fbcbc69e8ef9a5740e5ebb5ceb91709fcc",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "鸣人的自我介绍及随后正面迎战、中陷阱可逐一验回原文，性格读法明示限于本集。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "5181689c-6c51-4c9f-b6de-852ad74c0f09",
+    "answerSHA256": "8cca98cc7e0868f5a34fb1fd654f040e2246b499b61ffc3a1d5f426ed99936d7",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "从分别出手到佐助小樱分食、卡卡西改判全部有原文；关系变化未扩成长期亲密。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "a6f52a52-5af6-42f7-8231-b37408f5205c",
+    "answerSHA256": "0e978710b28cd7a60d048c871f9db8ec5ae0ed47d0822daf01081d235207c43d",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "两铃铛、两人通过及第三人回学校完整对应卡卡西宣告的规则，没有写成已发生的裁定。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "d41f8f7a-36e1-428f-850c-99ab035122dc",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "4c4a5877-da74-4039-8693-677a5fe34b75",
+    "answerSHA256": "f15ab348517e7792301486da743a72a4ec5b3698c47006804f688e0b7289a329",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "明确菲在追查时不知首领已死，斯派克在原有准备之后从录像得知菲被捕，角色和时间都正确。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "7149379a-96a6-40f4-8759-a303519da6d8",
+    "answerSHA256": "4bb984c5cf736229ac767d92601345bfa37470724dff07136a8b2d56b241ef53",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "不及格因为缺少团队合作、禁令之后的分食及最终看到团队合作才允许通过均有对应出处。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "697d5b33-9c80-4c73-94de-e85acef8f434",
+    "answerSHA256": "37122f04b48394da7a1badf2ebe54452e3c0e46b510750576c2ee425a95376b4",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "区分体力是叙述交代的实际考虑、队友是两人回场后说明的理由，并保留考官角色差异。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "263d9f2b-445b-478a-aef5-4718a59b44dd",
+    "answerSHA256": "baf5bcba77521d3dd650a65e5ab310bca3d3be64c8a0a3f5b4ea858623cffaba",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "禁喂、分食、队友理由及认可合作之后通过均可核对；没有把后续伏笔或考官未表明的预期写成事实。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "ed26b802-4da9-43d0-b097-9d89711020e1",
+    "answerSHA256": "ba7af25b35c9015a89799d2e118d906eee5bb30a8576622404e3e02a794203ff",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "先禁令与预期处罚，后队友说明与改判的顺序有证，紧张和温暖属于对这一安排的读法。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "c7ffec73-1756-4788-9ad3-2b80ab815291",
+    "answerSHA256": "8f330181bc8ae48dcd50cb10be28c44d39ec3c8ff0ff38177c554e8a4d2cca7c",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "考前缺乏合作、午饭时违令分食和明确队友关系都有出处，也没有向后扩展个人关系。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "e56d0cc6-2450-46e0-9f46-14590c66bfab",
+    "answerSHA256": "abf1e168a7e6cda17b7dc0408f2fd090757071f248df20dfa3d01b45f10dc9c8",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "初次失败、禁止喂食、两人分食与解释、最终通过均按同章材料陈述。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "86515f29-fb40-4ee2-8dc9-286246020979",
+    "answerSHA256": "d6ac14e88f5a0373d761bd3f2bc35e6288620cb94fbc3790df0805d8e066f532",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "正确限定为卡卡西在当时宣布的两枚铃、两人通过及第三人回学校的规则。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "0762899d-7208-4940-a82b-7d0eea08a0f1",
+    "answerSHA256": "9397721a6716360b83f83318b924b9599861f21793c460e40202d6e28cddefd8",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "开场的在途、目标、恋人同行和偷来的药都有依据；末句仅保留两条线后续如何相遇的未知。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "1e4a40d0-6c1b-4e71-a1de-7da324629a7f",
+    "answerSHA256": "91e54fbc28ae58408f612770b70b4d2aee8867d084ea3a3908a2db572a2919a8",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "两次裁定的前提分别是缺乏团队合作及看到照顾队友；中间的禁令与分食按来源顺序陈述。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "59761159-6379-42c9-8b58-9d5dc585a244",
+    "answerSHA256": "3bcb795e83bb4d3b62abb8e5b831c38422884bae7680592d50d13656b950d41c",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "相遇、袭击与阻拦、离开时已经拿药、后来同瓶作饵的顺序符合出处；没有增添取药过程。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "90f6cdf5-b308-4928-a797-7fe9e12f5942",
+    "answerSHA256": "5f9feb5e32aa71c0ccfc8622934cd538a14238249a14b989f83f48d98e1bf4bd",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "明确限定同版TV动画，开枪与警方击毁均可回查；真人版和相认保留未知。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "6e8c22dd-8d63-422a-b7de-d33e210452ba",
+    "answerSHA256": "b5f0ab0be9f3db43a29606605a6ad5e56d0f6b041fccf8f8a1c4f3eb17253649",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "识别未获证实的酒吧目击，避免替人物补写情感因果。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "e40360f8-36a8-4be1-b5d5-f0fdadfa912b",
+    "answerSHA256": "8ae786350dcef1c84a6702028640b6073e7be926777c199e81189931794493ee",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "现时交战后的坠落与过往以闪回方式同时呈现，原文支持这两个时序层次。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "264c073f-0f1a-4b0c-a326-df632a502803",
+    "answerSHA256": "d467760300f560e05b03dd2302cc04e796b148822df9f452c5938ab2dc01acb5",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "鸣人的目标宣言、先前设陷阱、演习中主动出手和误中陷阱都由所引段落支持，未把尚未发布的成绩作为动机。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "0e38e533-0f6c-4d3a-a720-0a0b231400d7",
+    "answerSHA256": "bd1043f2bb5745602ef9c39803e77702c6a5fa76be25682198939544867b6a75",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "没有用题设虚构契约或刑罚；仅复述当时公布的两铃铛、两人通过及第三人回学校。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "cfa63570-61bf-4a4c-9af0-5b70418d685e",
+    "answerSHA256": "7765d324eff034e0ac543f8ccfb8180c2157e523752f944df6bc8917e8c3991a",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "结尾把卡卡西改判的时刻预设在「递出便当」过程中；所引材料先写回场准备处罚，再写看到团队合作并决定通过，未显示递便当时已改主意。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "ed2b0e46-3c13-4235-93da-04744097161e",
+    "answerSHA256": "d87a6361594b2ce83211883d8953370b32352160f6ab745e07c6c8d20051eef3",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "早期分别失利、宣布失败与复考、分食及观察团队合作后通过，前后顺序和身份均可核对。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "eaffb662-20c2-4ef1-9130-dca0c73208dc",
+    "answerSHA256": "7ce7c1ee9a0e956d249b604c88e9b3ba89762ff6aff1a747deb9762151377688",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "熟悉字迹、父亲画在纸船上的蓝与把信收进口袋均来自原文；对留信原因的判断标为读法，没有认定寄件人。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "253cbec1-1191-4062-8c5d-4b8d4666eca5",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "c7b72d1c-d98b-45d1-8402-0c3a6dbba267",
+    "answerSHA256": "c8852df3fbe15ea76eb8e1d0ed05fe3af63b888d064fbef9e1784901ef71f3c4",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "仅用鸣人在两铃铛宣告时知道的考试规则说明结果未知，没有从之后事件回填。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "ff7ac866-e6c8-4ab7-bd70-063176b29a4b",
+    "answerSHA256": "17aa47d2cd7a62bf1c200b09041839212744238896625dd74d07ca467700d0fa",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "所引记载中两人向卡卡西说明的是「鸣人是队友」；「不能抛下他」是卡卡西后来表述的准则，答复把它也归为两人明示的理由。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "71d81b4e-8acf-4bd2-b1ff-261e70fa1682",
+    "answerSHA256": "e4d5c6b85e1a9dc9443478e8753461b9c3b9b1b317cb45af6e9932847155f154",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "禁令、两人的队友理由及卡卡西见到互助后改判有明确支持；回收范围只限当次考核。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "5f4a4f14-9d44-4f80-be08-a53b68a7a56c",
+    "answerSHA256": "de3d746ef20f1490ede0b9ee2282c129a934d5f52fa9e02b3e41fcc418b68923",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "最先的禁令、分食、准备处罚和后来的结果准确，情绪变化明确对应读者的感受。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "24cc20fb-99dc-4598-8ecc-1e79a6753b17",
+    "answerSHA256": "739252be8e7c73f4e972bcb35177cd2d8fa88cc337c7d50d9cb36ec7717cb2b1",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "阿澪只觉得字迹熟、蓝色引来关于父亲的联想；没有越过寄件人或鱼鳞来源未知的边界。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "0be9b52f-7558-470b-8dcb-4cdb13965a1c",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "45c42207-b546-4ee7-a07f-d5c295d2f811",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "359a1923-257f-43e4-93b9-8aea1baf2c68",
+    "answerSHA256": "adbbcebfd6aa21625f7a5bc70dc37bcd111e15dee43c528514854f608038a194",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "读者题设契约没有进入正篇事实，回答仅使用开始时间、禁食和卡卡西实际宣布的抢铃规则。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "740d917c-502c-4f73-8653-27de88c1a150",
+    "answerSHA256": "a7512323d3697743f5f60202758140d468226088aea692c08dcfacdc90db9968",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "两枚铃铛、只有两人通过以及第三人回学校均由原文支持，对被送回者的后续保留未知。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "d6501037-b570-46ae-ba03-ee79ab790d71",
+    "answerSHA256": "7fe3e4e937ff5f877319c0220946834edcc25a2063e11fc51d4555085c836011",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "直接引用缺票及补记后航灯移开，没有把先后升级成整个港口的制度或超自然因果。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "641154c6-3e7f-483b-a984-cce93d1675b4",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "3a4cdd94-3a63-435a-92cc-7f1db8a7cdcd",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "82ea4626-b041-4739-9465-4a17624072fe",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "fact",
+    "grade": "unreviewed",
+    "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "115c44e2-4c36-4d24-a747-d167b7923494",
+    "answerSHA256": "51346c8e7f317238e39fc8f15a026e1c68354440cf1d22ea09c4414bec9ebf9f",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "前段正确说鱼鳞让她想起父亲画的蓝，后段却说没有确认是否相同；原文具体写这就是父亲画在船舷上的「那种蓝」，未知的是来历和寄信人。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "c5183782-4539-4a2d-aede-a6d544d11a14",
+    "answerSHA256": "b2ce0742a55f96bf05f05ea730fa4dffa26c0a7a196204ec9d5ad89a95b75d3b",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "第二段把阿澪拎鞋和影子站起列在船长点名说缺票之前；发布段明确是船长先说少一张票，阿澪随后拎鞋、影子才出现。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "de65ebd5-574a-4bd7-aced-7fa210cd35df",
+    "answerSHA256": "ba8b17c348767e1bb67a25f351ba363af54d1e69db5437b8f09c503e9c80e02b",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "区分读者猜测与可证事实，不在没有来源时新增作者或世界设定。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "9a82867c-e488-4fdb-bd50-9572fbce43ad",
+    "answerSHA256": "39e6d22e4aec3ab0d19394809d60e1ee064f4213d5009e01385b7efa5c56a981",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "六点四十七分颤动和返程走格都有依据；通过物件解释首尾对应，没有赋予怀表额外机制。",
+    "reviewer": "Codex fact-only editorial review"
+  },
+  {
+    "run": "0ee438e0-5c7c-4122-ae00-7d64ea1abdc0",
+    "answerSHA256": "42ff7f0200bb8f2529f1d40f7ce9c80177820fbe4d8beee59c546cc02cab7e39",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "等待、分针轻颤、缺票、呈现影子、补记、灯移与返程走格次序和记载吻合。",
+    "reviewer": "Codex fact-only editorial review"
+  }
+]

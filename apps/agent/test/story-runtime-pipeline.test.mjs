@@ -124,13 +124,48 @@ test('a full-document edit only replaces its requested paragraph and preserves u
   assert.equal(output.answer, 'The gate is closed.\n\nThe way is blocked.')
 })
 
-test('a partial answer is fully reviewed after excluding an uncited conclusion', async () => {
+test('an ending-only story failure appends a grounded hook without rewriting approved facts', async () => {
+  const store = new MemoryStoryTaskCheckpointStore()
+  const storytelling = {
+    ...input,
+    taskId: 'fixture-ending-hook',
+    question: 'Tell this scene to a new reader so they want more.',
+    intent: { mode: 'storytelling', primary: 'get_story_events', supporting: [] },
+  }
+  const initial = [part('The gate is closed.')]
+  const calls = []
+  async function phase(name, _, role, payload) {
+    calls.push({ name, payload })
+    if (name.startsWith('runtime-plan')) return { beats: [] }
+    if (name === 'runtime-compose') return { segments: initial }
+    if (name === 'runtime-review-0-story-editor')
+      return rejected(payload.criteria, 'ending', 0)
+    if (name === 'runtime-repair-0-ending') {
+      assert.deepEqual(payload.prior, initial)
+      return { segments: [{ type: 'hook', text: 'Can they open the closed gate?', cardIds: [evidenceId] }] }
+    }
+    if (name.startsWith('runtime-review-1')) {
+      assert.deepEqual(payload.items.map((item) => item.text), [
+        'The gate is closed.',
+        'Can they open the closed gate?',
+      ])
+    }
+    return clean(payload.criteria)
+  }
+  const out = await runRuntimePipeline({ ...storytelling, phase, checkpointStore: store })
+  assert.equal(out.answer, 'The gate is closed.\n\nCan they open the closed gate?')
+  assert.deepEqual(calls.filter(({ name }) => name.startsWith('runtime-repair')).map(({ name }) => name),
+    ['runtime-repair-0-ending'])
+})
+
+test('a partial answer is repaired before its uncited conclusion is excluded and fully reviewed', async () => {
   const store = new MemoryStoryTaskCheckpointStore()
   async function phase(name, _, role, payload) {
     if (name.startsWith('runtime-plan')) return { beats: [] }
     if (name === 'runtime-compose') return { segments: [] }
     if (name === 'runtime-limited')
       return { segments: [part('The gate is closed.'), { ...part('Everything is closed.'), cardIds: [] }] }
+    if (name === 'runtime-limited-repair') return { segments: [part('The gate is closed.')] }
     assert.deepEqual(payload.items, [part('The gate is closed.')])
     return clean(payload.criteria)
   }
@@ -138,4 +173,149 @@ test('a partial answer is fully reviewed after excluding an uncited conclusion',
   assert.equal(out.limited, true)
   assert.equal(out.answer, 'The gate is closed.')
   assert.equal((await store.load(input.taskId)).journal.at(-1).value.rounds.length, 1)
+})
+
+test('an invalid limited segment is repaired before any anchor is discarded', async () => {
+  const store = new MemoryStoryTaskCheckpointStore()
+  const calls = []
+  const unknown = { ...part('The lock is still engaged.'), type: 'unknown' }
+  async function phase(name, _, role, payload) {
+    calls.push({ name, payload })
+    if (name.startsWith('runtime-plan')) return { beats: [] }
+    if (name === 'runtime-compose') return { segments: [] }
+    if (name === 'runtime-limited') return { segments: [part('The gate is closed.'), unknown] }
+    if (name === 'runtime-limited-repair') {
+      assert.deepEqual(payload.issues, [
+        '第 2 段的 type 必须是 "fact"，实际为 "unknown"。',
+      ])
+      return { segments: [part('The gate is closed.'), part('The lock is still engaged.')] }
+    }
+    return clean(payload.criteria)
+  }
+  const out = await runRuntimePipeline({ ...input, phase, checkpointStore: store })
+  assert.equal(out.limited, true)
+  assert.equal(out.answer, 'The gate is closed.\n\nThe lock is still engaged.')
+  assert.equal(calls.filter(call => call.name === 'runtime-limited-repair').length, 1)
+})
+
+test('a hidden auxiliary citation is repaired to the visible grounded anchor', async () => {
+  const store = new MemoryStoryTaskCheckpointStore()
+  const hiddenId = 'fixture/1/auxiliary/2'
+  async function phase(name, _, role, payload) {
+    if (name.startsWith('runtime-plan')) return { beats: [] }
+    if (name === 'runtime-compose') return { segments: [] }
+    if (name === 'runtime-limited') return { segments: [{ ...part('The gate is closed.'), cardIds: [evidenceId, hiddenId] }] }
+    if (name === 'runtime-limited-repair') {
+      assert.deepEqual(payload.issues, [
+        '第 1 段引用了读者不可见或未知的证据：' + hiddenId + '。',
+      ])
+      return { segments: [part('The gate is closed.')] }
+    }
+    return clean(payload.criteria)
+  }
+  const out = await runRuntimePipeline({ ...input, phase, checkpointStore: store })
+  assert.equal(out.limited, true)
+  assert.equal(out.answer, 'The gate is closed.')
+  assert.deepEqual(out.cardIds, [evidenceId])
+})
+
+test('a scene-led recomposition that reuses source prose gets one feedback-driven rewrite', async () => {
+  const sceneId = 'fixture/1/chapter/evidence/bar'
+  const source = '两人走进酒吧，打算把药卖给酒保。生意还没做成，追兵先到了。阿西莫夫当场用了药，硬是从围攻中杀出一条路。'
+  const sceneCard = {
+    ...card,
+    id: sceneId,
+    kind: 'evidence',
+    text: source,
+    domain: 'passage',
+    predicate: 'observation',
+    evidenceIds: [sceneId],
+    position: 2,
+  }
+  const sceneInput = {
+    ...input,
+    taskId: 'fixture-scene-recompose',
+    question: '把这段追捕讲给新读者。',
+    intent: { mode: 'storytelling', primary: 'get_story_events', supporting: [] },
+    cards: [sceneCard],
+    primaryCardIds: [sceneId],
+  }
+  const scenePart = (text) => ({ type: 'fact', text, cardIds: [sceneId] })
+  const calls = []
+  async function phase(name, _, role, payload) {
+    calls.push(name)
+    if (name === 'runtime-understanding') {
+      return {
+        events: [{
+          cardId: sceneId,
+          quote: '阿西莫夫当场用了药',
+          predicate: '用了',
+          arguments: { actor: '阿西莫夫', target: '药' },
+          state: 'Completed',
+          timeRelation: 'ACHRONY',
+        }],
+      }
+    }
+    if (name.startsWith('runtime-plan')) {
+      const eventId = payload.snapshot.events[0].event_id
+      return { beats: [{ role: 'CharacterActions', event_id: eventId, relation: 'ACHRONY', completed: true }] }
+    }
+    if (name === 'runtime-compose' || name === 'runtime-recompose')
+      return { segments: [scenePart(source)] }
+    if (name === 'runtime-recompose-repair')
+      return { segments: [scenePart('提华纳的酒吧里，阿西莫夫和卡特琳娜刚把偷来的药带进门，想卖给酒保，追兵便堵了上来。阿西莫夫随即服下这批货，冲出了包围。')] }
+    if (name === 'runtime-repair-0-0') return { segments: [scenePart(source)] }
+    if (name.endsWith('-strength')) return { rows: [{ i: 0, ok: true, source: 0, quote: source }] }
+    if (!Array.isArray(payload.criteria)) throw Error('unexpected fixture stage: ' + name)
+    return clean(payload.criteria)
+  }
+  const out = await runRuntimePipeline({ ...sceneInput, phase, checkpointStore: new MemoryStoryTaskCheckpointStore() })
+  assert.equal(out.answer, '提华纳的酒吧里，阿西莫夫和卡特琳娜刚把偷来的药带进门，想卖给酒保，追兵便堵了上来。阿西莫夫随即服下这批货，冲出了包围。')
+  assert.deepEqual(calls.filter(name => name.startsWith('runtime-recompose') || name.startsWith('runtime-review-recompose')), [
+    'runtime-recompose',
+    'runtime-review-recompose-facts',
+    'runtime-review-recompose-story-editor',
+    'runtime-review-recompose-story-reader',
+    'runtime-recompose-repair',
+    'runtime-review-recompose-repair-facts',
+    'runtime-review-recompose-repair-story-editor',
+    'runtime-review-recompose-repair-story-reader',
+  ])
+})
+
+test('a failed limited repair keeps the independently valid segment instead of returning no answer', async () => {
+  const store = new MemoryStoryTaskCheckpointStore()
+  const invalid = { ...part('Everything is closed.'), cardIds: [] }
+  async function phase(name, _, role, payload) {
+    if (name.startsWith('runtime-plan')) return { beats: [] }
+    if (name === 'runtime-compose') return { segments: [] }
+    if (name === 'runtime-limited' || name === 'runtime-limited-repair')
+      return { segments: [part('The gate is closed.'), invalid] }
+    return clean(payload.criteria)
+  }
+  const out = await runRuntimePipeline({ ...input, phase, checkpointStore: store })
+  assert.equal(out.limited, true)
+  assert.equal(out.answer, 'The gate is closed.')
+})
+
+test('a storytelling fallback is withheld when its fact track passes but a blind story track fails', async () => {
+  const store = new MemoryStoryTaskCheckpointStore()
+  const storyInput = {
+    ...input,
+    question: 'Tell this scene to a new reader.',
+    intent: { mode: 'storytelling', primary: 'get_story_events', supporting: [] },
+  }
+  async function phase(name, _, role, payload) {
+    if (name.startsWith('runtime-plan')) return { beats: [] }
+    if (name === 'runtime-compose') return { segments: [] }
+    if (name === 'runtime-limited') return { segments: [part('The gate is closed.')] }
+    if (name === 'runtime-limited-review-story-editor')
+      return rejected(payload.criteria, 'opening', 0)
+    return clean(payload.criteria)
+  }
+  assert.equal(await runRuntimePipeline({ ...storyInput, phase, checkpointStore: store }), undefined)
+  const review = (await store.load(storyInput.taskId)).journal.at(-1).value
+  assert.equal(review.limited, true)
+  assert.equal(review.rounds.at(-1).fact.pass, true)
+  assert.equal(review.rounds.at(-1).story.pass, false)
 })
