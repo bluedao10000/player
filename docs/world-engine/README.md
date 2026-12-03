@@ -4,7 +4,7 @@
 
 ## P0.5.1 · 读者体验与分阶段验收
 
-从 [Codex 实施计划](implementation-plan.md) 从 P1.1 隔离库与约束评审开始开发，后续阶段逐项签收。当前可运行的是 [独立原型](prototype/README.md) 与 [跨模板夹具](archetypes-and-compatibility.md)；下表的存储、生产和接入是实施提案。
+当前可运行的是[独立原型](prototype/README.md)与[跨模板夹具](archetypes-and-compatibility.md)。下表的存储、生产和接入为待评审的实施提案。
 
 | 交付物 | 内容 |
 |---|---|

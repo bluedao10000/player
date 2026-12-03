@@ -28,7 +28,7 @@ def local_links(file):
 
 
 def check():
-    files = [ROOT / "AGENTS.md", ROOT / "README.md", *DOCS.rglob("*.md"), *DOCS.rglob("*.html")]
+    files = [ROOT / "README.md", *DOCS.rglob("*.md"), *DOCS.rglob("*.html")]
     errors = []
     for file in files:
         # Atlas template links resolve relative to the generated architecture.html.

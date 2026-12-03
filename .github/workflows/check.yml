@@ -25,6 +25,13 @@ jobs:
         with:
           go-version-file: apps/api/go.mod
           cache-dependency-path: '**/go.sum'
+      - name: Check Go formatting
+        run: |
+          unformatted=$(gofmt -l apps/api apps/sync database)
+          if [ -n "$unformatted" ]; then
+            echo "$unformatted"
+            exit 1
+          fi
       - run: npm ci
       - run: npm run check
         env:
@@ -40,10 +47,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate local and deployment Compose entry points
+        env:
+          POSTGRES_PASSWORD: local-test-only
+          OPS_NODE_NAME: ci
+        run: |
+          docker compose config --quiet
+          docker compose -f deploy/docker-compose.yml config --quiet
       - run: docker build --target test apps/image
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: node --test deploy/cloudflare/published-images/worker.test.mjs
       - run: |
           npm install --prefix "$RUNNER_TEMP/folio-browser" playwright@1.62.1 mermaid@11.17.2
           "$RUNNER_TEMP/folio-browser/node_modules/.bin/playwright" install --with-deps chromium

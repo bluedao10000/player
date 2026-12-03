@@ -7,8 +7,8 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	model "anime-agent/api/internal/model/reader"
-	library "anime-agent/api/internal/repository/reader"
 	queries "anime-agent/api/internal/repository/queries/reader"
+	library "anime-agent/api/internal/repository/reader"
 )
 
 func ImportLibrary(ctx context.Context, db *pgxpool.Pool, id, choice string, bookmarks, positions []model.Entry) error {

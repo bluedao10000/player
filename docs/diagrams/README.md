@@ -1,6 +1,6 @@
 # 架构与采集图
 
-先按问题选图，再按需看图源。四张 HTML 图可离线打开；Mermaid 只保留 `.mmd` 源，渲染产物不再提交。
+下表链接到可离线阅读的架构图。
 
 | 问题 | 图 | 依据 |
 | --- | --- | --- |
@@ -10,8 +10,6 @@
 | 单一官方来源为什么能通过？ | [分集来源证据策略](source-evidence.html) | `source_evidence.go` 与四个 Go、一个 TS 入口 |
 
 ## Mermaid 图源
-
-改图后按需重绘，不再保留 SVG／PNG。
 
 | 图源 | 视图 | 状态 |
 | --- | --- | --- |
@@ -43,4 +41,4 @@ NODE_PATH="$diagram_tools/node_modules" CHROME_CHANNEL=chrome node docs/diagrams
 
 ## 校验 HTML 图
 
-HTML 图是手写 SVG。改完用 diagram-design 技能的 `scripts/self_check.py` 与 `scripts/verify_geometry.py` 检查，再用无头 Chrome 截图看真实排版。重点：文字不越框、标签遮罩不压节点、箭头不穿卡片、窄屏可横向滚动。
+在窄屏和桌面尺寸打开改过的 HTML 图，检查文字是否越框、标签或连线是否遮挡节点，以及窄屏能否横向浏览。

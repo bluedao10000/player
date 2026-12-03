@@ -61,7 +61,7 @@ function scan(paths, rules) {
     for (const file of files(path)) {
       readFileSync(file, 'utf8').split('\n').forEach((line, index) => {
         const text = line.trim()
-        if (/^(\/\/|\/\*|\*)/.test(text) || text.includes('copy-check: allow')) return
+        if (/^(\/\/|\/\*|\*)/.test(text) || /(?:\/\/\s*copy-check: allow|\/\*\s*copy-check: allow\s*\*\/\}?)$/.test(text)) return
         for (const [pattern, instead] of rules) {
           const hit = text.match(pattern)
           if (hit) problems.push(`${relative(root, file)}:${index + 1}: 「${hit[0]}」→ ${instead}`)

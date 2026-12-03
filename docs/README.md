@@ -1,6 +1,6 @@
 # 项目文档
 
-从 [AGENTS.md](../AGENTS.md) 开始执行任务；先看[当前分集生产链](diagrams/current.html)与[目标采集架构](diagrams/target-collection.html)理解服务关系，再看[部署与信任边界](diagrams/deployment-boundaries.html)区分公网、私网和模型出口。采集侧的证据分级见[分集来源证据策略](diagrams/source-evidence.html)。各图与 Mermaid 图源见[图目录](diagrams/README.md)。
+生产链涉及四张图，可按问题选读。[当前分集生产链](diagrams/current.html) · [目标采集架构](diagrams/target-collection.html) · [部署与信任边界](diagrams/deployment-boundaries.html) · [分集来源证据策略](diagrams/source-evidence.html) · [图源目录](diagrams/README.md)
 
 | 文档 | 它回答的问题 |
 | --- | --- |
@@ -16,7 +16,6 @@
 | [模型用量与计费](模型用量与计费.md) | 如何分开配置模型，按任务查 token，核对供应商日账单？ |
 | [网络与部署](部署架构.md) | 单机有哪些连接与共享卷？分到阿里云和腾讯云还缺什么？ |
 | [运维手册](运维手册.md) | 怎样启动、查缺项、区分故障、备份和恢复？ |
-| [开发规范](开发规范.md) | 怎样扩展接口与工作流，运行测试，维护文档？ |
 | [界面文案规范](界面文案规范.md) | H5 与 iOS 的界面文字怎样用词、断句和标点？ |
 | [数据工作台 API 契约](api-contract.md) | 工作台如何读取运营事实、处理审批与消费 Agent 流？ |
 | [架构治理工作账](架构治理.md) | 哪些状态有唯一写入方？哪些重复已处理，哪些必须保留？ |
@@ -24,4 +23,4 @@
 
 ## 外部参考
 
-[Jev 接入资料](JEV-SKILL.md)
+[TypeSafe 服务参考](references/typesafe-ai.md)

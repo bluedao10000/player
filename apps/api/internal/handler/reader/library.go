@@ -8,9 +8,9 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	model "anime-agent/api/internal/model/reader"
+	queries "anime-agent/api/internal/repository/queries/reader"
 	library "anime-agent/api/internal/repository/reader"
 	account "anime-agent/api/internal/service/reader"
-	queries "anime-agent/api/internal/repository/queries/reader"
 )
 
 func (s service) state(c *gin.Context) {
