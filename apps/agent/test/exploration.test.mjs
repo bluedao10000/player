@@ -28,7 +28,7 @@ const turnDocs = defineDocFamily({kind:'folio.exploration.turn',version:1,family
 
 const setupV21 = (t, options) => setup(t, {...options, storedStoryProtocol:21})
 
-async function setup(t, { storedStoryProtocol, finalStep, runtimeStep, supported = true, answer = card.text, cardIds = [card.id], holdAnswer = false, cards = [card], skipLocal = false, localFields = {}, webCards = [], searchStatus = 'completed', webReport, cardReport, beforeWeb, auditReport, extractReport, pendingWeb = false, domainReceipts = {}, domainArguments = {}, segments, storyMissing, storyReview, storyPlan = {facets:[]}, collection = {query:""}, skipDomain = false } = {}) {
+async function setup(t, { storedStoryProtocol, finalStep, runtimeStep, supported = true, answer = card.text, cardIds = [card.id], holdAnswer = false, cards = [card], skipLocal = false, localFields = {}, webCards = [], searchStatus = 'completed', webReport, cardReport, beforeWeb, auditReport, extractReport, pendingWeb = false, transientLookupQuery, domainReceipts = {}, domainArguments = {}, segments, storyMissing, storyReview, storyPlan = {facets:[]}, collection = {query:""}, skipDomain = false } = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'folio-exploration-test-'))
   let harness
   let url
@@ -42,6 +42,11 @@ async function setup(t, { storedStoryProtocol, finalStep, runtimeStep, supported
       for await (const chunk of req) body += chunk
       const call = JSON.parse(body)
       callbacks.push({ body: call, authorization: req.headers.authorization })
+      if (transientLookupQuery !== undefined && call.query === transientLookupQuery) {
+        transientLookupQuery = undefined
+        res.writeHead(503).end()
+        return
+      }
       if (call.tool === 'search_web') {
         if (pendingWeb) { pendingWeb = false; res.writeHead(202).end(); return }
         await beforeWeb?.()
@@ -1159,6 +1164,7 @@ test('variant D expands only uncovered facets and rejects supplemental receipts 
   const office = {...fact,id:'work/12/assertion/office',title:'办理证件',text:'气闸旁的办事处发放通行证。',evidenceIds:['work/12/chapter/evidence/office']}
   const otherVersion = {...office,id:'work/13/assertion/office',evidenceIds:['work/13/chapter/evidence/office']}
   const {post,callbacks,storyCheckpoint} = await setup(t,{
+    transientLookupQuery:'证件在哪里办',
     collection:{query:'通行制度'}, domainArguments:{get_world_knowledge:{query:'通行制度'}},
     domainReceipts:{get_world_knowledge:({query}) => query === '通行制度' ? [fact] : [otherVersion,office]},
     runtimeStep(data) {
@@ -1172,7 +1178,7 @@ test('variant D expands only uncovered facets and rejects supplemental receipts 
   assert.equal(response.status,200)
   assert.deepEqual((await response.json()).cardIds,[fact.id,office.id])
   assert.deepEqual(callbacks.map(({body}) => [body.tool,body.query]),
-    [['get_world_knowledge','通行制度'],['get_world_knowledge','证件在哪里办']])
+    [['get_world_knowledge','通行制度'],['get_world_knowledge','证件在哪里办'],['get_world_knowledge','证件在哪里办']])
   const saved = await storyCheckpoint(body.turnId + '/story-runtime-v2')
   const evidence = saved.journal.find(entry => entry.stage === 'evidence').value
   assert.equal(evidence.reliable,true)

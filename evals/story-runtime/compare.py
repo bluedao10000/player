@@ -105,7 +105,7 @@ def report(dataset, calibration, providers, iteration="确认"):
     ]
     if calibration:
         lines += [
-            f"本地确定性集成校准包含原样、单一事实错误、单一叙述缺陷。全部交叉结果{'通过' if calibration['passes'] else '存在偏差'}。这组结果验证独立调用、载荷和合并规则。生产评审模型的交叉正确率仍待独立测量。",
+            f"本地确定性集成校准包含原样、单一事实错误、单一叙述缺陷。全部交叉结果{'通过' if calibration['passes'] else '存在偏差'}。这组结果验证独立调用、载荷和合并规则。",
             "",
             "| 轨道 | 原样 | 单一事实错误 | 单一叙述缺陷 |",
             "| --- | --- | --- | --- |",
@@ -115,6 +115,14 @@ def report(dataset, calibration, providers, iteration="确认"):
             lines.append(f"| {track} | {' | '.join(labels)} |")
     else:
         lines.append("尚无实际校准回执。")
+    if iteration == "Magpie":
+        live = read(HERE / "magpie" / "calibration-live.json")
+        lines += ["", "真实模型同样收到三份标注样本。下表按事实、读稿一、读稿二排列。", "",
+                  "| 样本 | 预期 | 实际 |", "| --- | --- | --- |"]
+        for sample in live["results"]:
+            expected_votes, observed_votes = (" / ".join("通过" if vote else "失败" for vote in sample[key])
+                                              for key in ("expected", "observed"))
+            lines.append(f"| {sample['name']} | {expected_votes} | {observed_votes} |")
     lines += [
         "",
         "## 分套题评分",
@@ -200,7 +208,7 @@ def report(dataset, calibration, providers, iteration="确认"):
         "",
         "## 模型实际收到的快照",
         "",
-        "按同一回合首个可识别规划输入统计非空对象的回合数。无事件或关系的题可合法留空。当前关系提取要求初始关系、冲突与变化分别来自三张独立的关系断言，还要求双方动作都绑定到事件。证据把这些信息合在同一发布段时，无法满足这一组合条件。",
+        "按同一回合首个可识别规划输入统计非空对象的回合数。无事件或关系的题可合法留空。生成这批回执时，关系提取要求初始关系、冲突与变化分别来自三张独立的关系断言，还要求双方动作都绑定到事件。证据把这些信息合在同一发布段时，无法满足这一组合条件。",
         "",
         "| 变体 | 快照 | 事件 | Observation | Knowledge | Interpretation | Narrative Meaning | 关系 |",
         "| --- | --- | --- | --- | --- | --- | --- | --- |",
@@ -272,7 +280,7 @@ def main():
     suffix = "-magpie" if args.magpie else "-trial" if args.trial else "-recovery" if args.recovery else ""
     output = args.output or HERE / ("comparison" + suffix + ".md")
     iteration = "Magpie" if args.magpie else "试跑" if args.trial else "修复轮" if args.recovery else "确认"
-    output.write_text(report(dataset, read(path) if path.is_file() else None, providers, iteration) + "\n")
+    output.write_text(report(dataset, read(path) if path.is_file() else None, providers, iteration).rstrip() + "\n")
 
 
 if __name__ == "__main__":

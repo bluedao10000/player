@@ -86,6 +86,10 @@ export function reasonStoryUnderstanding(state: StoryUnderstandingState, request
     return row.evidence.flatMap(binding => visibleEvidence.get(binding.evidence_id)?.character_ids ?? [])
   }
 
+  const matchesCharacters = (ids: string[]) => request.category === 'relationship'
+    ? (request.character_ids ?? []).every(id => ids.includes(id))
+    : overlaps(request.character_ids, ids)
+
   function knowledgeObservations(entries: readonly Knowledge[]) {
     return [...new Set(entries.flatMap(row => row.observation_ids))].map(id => observations.get(id)!)
   }
@@ -98,7 +102,7 @@ export function reasonStoryUnderstanding(state: StoryUnderstandingState, request
     const eventIds = facts.flatMap(row => row.event_id === null ? [] : [row.event_id])
     const characters = [...facts.flatMap(observationCharacters), ...basis.flatMap(row =>
       row.viewpoint.kind === 'character' ? [row.viewpoint.character_id] : [])]
-    if (!overlaps(request.event_ids, eventIds) || !overlaps(request.character_ids, characters)) return []
+    if (!overlaps(request.event_ids, eventIds) || !matchesCharacters(characters)) return []
     const contradictions = claim.evidence.filter(row => row.evidence_type === 'contradicted').map(row => row.evidence_id)
     const premiseIds = new Set(basis.flatMap(row => row.evidence.map(binding => binding.evidence_id)))
     const direct = claim.evidence.filter(binding => !premiseIds.has(binding.evidence_id))
@@ -131,7 +135,8 @@ export function reasonStoryUnderstanding(state: StoryUnderstandingState, request
     if (request.category && request.category !== 'relationship') return false
     const { character_a_id: a, character_b_id: b } = row.initial_relationship
     const behaviors = [row.character_a_behavior, row.character_b_behavior]
-    return overlaps(request.character_ids, [a, b]) && overlaps(request.event_ids, behaviors.map(item => item.event_id))
+    return (request.character_ids ?? []).every(id => id === a || id === b)
+      && overlaps(request.event_ids, behaviors.map(item => item.event_id))
       && usable(row.evidence) && supports(row.evidence)
       && behaviors.every(item => events.has(item.event_id) && usable(item.evidence))
       && [...row.conflict.knowledge_ids, ...row.relationship_change.knowledge_ids].every(id => knowledge.has(id))
@@ -145,6 +150,8 @@ export function reasonStoryUnderstanding(state: StoryUnderstandingState, request
         knowledge_ids: [], evidence: [],
       },
     }
+    const behaviorEvents = new Set([row.character_a_behavior.event_id, row.character_b_behavior.event_id])
+    addFacts([...observations.values()].filter(fact => fact.event_id !== null && behaviorEvents.has(fact.event_id)))
     addKnowledge([...row.conflict.knowledge_ids, ...row.relationship_change.knowledge_ids,
       ...emitted.emotional_consequence.knowledge_ids].map(id => knowledge.get(id)!))
     return emitted
@@ -175,7 +182,7 @@ export function reasonStoryUnderstanding(state: StoryUnderstandingState, request
     }
   }
 
-  const inScope = [...observations.values()].filter(row => overlaps(request.character_ids, observationCharacters(row))
+  const inScope = [...observations.values()].filter(row => matchesCharacters(observationCharacters(row))
     && overlaps(request.event_ids, row.event_id === null ? [] : [row.event_id]))
   if (!main && request.category === 'causal') {
     // A frozen parent edge establishes a causal relation. Event evidence and

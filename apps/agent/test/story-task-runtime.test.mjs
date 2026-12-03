@@ -127,3 +127,19 @@ test('rejects an invalid understanding snapshot before any consumer runs', async
     && error.stage === 'understanding' && error.failure.kind === 'workflow' && !error.failure.retryable)
   assert.deepEqual(calls.map(([stage]) => stage), ['retrieval', 'evidence', 'understanding'])
 })
+
+test('a failed agent recovery remains terminal on resume and cold replay', async () => {
+  const {options, calls} = fixture({planning: () => fail('agent', 'ambiguous_plan')})
+  let recoveries = 0
+  const args = {...options, resolveAgentFailure() {
+    recoveries++
+    throw Error('resolver unavailable')
+  }}
+  const rejects = error => error instanceof StoryTaskStageError && error.stage === 'planning'
+    && error.failure.code === 'recovery_failed' && error.message === 'resolver unavailable'
+  await assert.rejects(runStoryTask(args), rejects)
+  await assert.rejects(runStoryTask(args), rejects)
+  await assert.rejects(runStoryTask({...args, mode: 'replay', stages: replayStages}), rejects)
+  assert.equal(recoveries, 1)
+  assert.equal(calls.filter(([stage]) => stage === 'planning').length, 1)
+})

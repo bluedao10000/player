@@ -167,6 +167,7 @@ function parseArtifact(value: unknown, allowed?: Set<string>): ExplorationArtifa
 }
 
 class SearchPending extends Error {}
+class TemporaryLookupFailure extends Error {}
 
 type SearchTool = ToolName | 'search_web'
 type Lookup = { cards: Card[]; failed: boolean }
@@ -180,6 +181,7 @@ async function queryTool(endpoint: URL, authorization: { turnId: string; token: 
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
   })
   if (name === 'search_web' && response.status === 202) throw new SearchPending()
+  if ([502, 503, 504].includes(response.status)) throw new TemporaryLookupFailure('资料服务暂时不可用')
   if (!response.ok) throw Error('查阅资料失败')
   const data: unknown = await response.json()
   if (!object(data) || !Array.isArray(data.cards)) throw Error('资料响应无效')
@@ -200,7 +202,7 @@ async function queryTool(endpoint: URL, authorization: { turnId: string; token: 
 // disconnected HTTP attachment and reopening SQLite; the model cannot call it early.
 type LookupInput = { tool: 'get_context' | 'search_web' | DomainTool; query: string }
 function createLookupTask(endpoint: URL) {
-  return defineTask<LookupInput, { phase: 'lookup'; polls?: number }, Lookup>({
+  return defineTask<LookupInput, { phase: 'lookup'; polls?: number; retried?: boolean }, Lookup>({
     name: 'folio.exploration.lookup', version: 1, initial: () => ({ phase: 'lookup' }),
     phases: {
       async lookup(task, runtime, context) {
@@ -211,6 +213,11 @@ function createLookupTask(endpoint: URL) {
           result = await queryTool(endpoint, auth, task.input.tool, task.input.query, runtime.signal)
         } catch (error) {
           if (runtime.signal.aborted) throw error
+          if (task.input.tool !== 'search_web' && !task.state.checkpoint.retried &&
+              (error instanceof TemporaryLookupFailure || error instanceof DOMException && error.name === 'TimeoutError')) {
+            await runtime.sleepUntil(Date.now() + 250, { phase: 'lookup', retried: true }, context)
+            return
+          }
           const polls = task.state.checkpoint.polls ?? 0
           if (error instanceof SearchPending && polls < 35) {
             await runtime.sleepUntil(Date.now() + 2000, { phase: 'lookup', polls: polls + 1 }, context)

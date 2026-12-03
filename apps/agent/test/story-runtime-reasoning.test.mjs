@@ -117,3 +117,15 @@ test('stays empty when there is no applicable evidence', () => {
   assert.deepEqual(result.supporting_facts, [])
   assert.deepEqual(result.relationships, [])
 })
+
+test('scopes a relationship to both requested participants and retains observations of both actions', () => {
+  const draft = input()
+  draft.interpretations[0].category = 'relationship'
+  const state = freezeStoryUnderstandingState(draft)
+  const result = reasonStoryUnderstanding(state, { category: 'relationship', character_ids: ['a', 'b'] })
+  assert.equal(result.relationships.length, 1)
+  assert.deepEqual(result.supporting_facts.map(row => row.event_id), ['e1', 'e2'])
+  const unrelated = reasonStoryUnderstanding(state, { category: 'relationship', character_ids: ['a', 'c'] })
+  assert.deepEqual(unrelated.relationships, [])
+  assert.equal(unrelated.main_conclusion, null)
+})

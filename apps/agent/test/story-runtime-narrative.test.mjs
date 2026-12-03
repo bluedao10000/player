@@ -119,3 +119,14 @@ test('cast names do not count as copied prose in a scene-led retelling', async (
   assert.equal(narrativeStructureIssue([segment(text, 'cast')], [card], state, 'cast',
     ['斯派克', '杰特', '阿西莫夫', '卡特琳娜']), undefined)
 })
+
+test('flags the short verbatim resolution in the archived A7 recompose even beside original prose', () => {
+  const ending = '阿西莫夫当场用了药，硬是从围攻中杀出一条路。'
+  const bar = row('bar', '突围', 1, 2)
+  bar.evidence.source_text = '生意还没做成，追兵先到了。' + ending
+  const state = snapshot(bar)
+  const card = { id: 'bar', title: '酒吧', text: bar.evidence.source_text }
+  const parts = [segment('一笔还没成交的买卖，被突然现身的追兵打断。', 'bar'),
+    segment(ending + '赏金猎人盯上的通缉犯，就这样在自己也成了猎物的一刻，把药变成了突围的赌注。', 'bar')]
+  assert.equal(narrativeStructureIssue(parts, [card], state, 'bar', ['阿西莫夫'])?.paragraph, 1)
+})
