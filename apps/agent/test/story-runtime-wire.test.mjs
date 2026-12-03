@@ -9,12 +9,14 @@ test('appends strict examples for all new stages without legacy prompt shorthand
     return { value: 'unchanged object' }
   })
   for (const stage of ['runtime-understanding', 'runtime-plan', 'runtime-plan-correct', 'runtime-compose',
-    'runtime-repair-0-1', 'runtime-limited', 'runtime-review-0-facts', 'final-story-editor', 'final-story-reader']) {
+    'runtime-recompose', 'runtime-recompose-repair', 'runtime-repair-0-1', 'runtime-repair-0-ending',
+    'runtime-limited', 'runtime-limited-repair', 'runtime-review-0-facts',
+    'final-story-editor', 'final-story-reader']) {
     const result = await phase(stage, 'Keep rules. Return {checks:{thing:boolean},issues:[{paragraph:number}]}.', 'renderer',
       { criteria: ['accuracy'] })
     assert.deepEqual(result, { value: 'unchanged object' })
   }
-  assert.equal(calls.length, 9)
+  assert.equal(calls.length, 13)
   for (const { instructions, payload } of calls) {
     assert.doesNotMatch(instructions, /thing:boolean|\{|\}/)
     assert.match(instructions, /Keep rules/u)
@@ -23,7 +25,8 @@ test('appends strict examples for all new stages without legacy prompt shorthand
   }
   assert.equal(calls[0].payload.exactJSONExample.events[0].state, 'Completed')
   assert.equal(calls[3].payload.exactJSONExample.segments[0].type, 'fact')
-  assert.deepEqual(calls[6].payload.exactJSONExample.checks, { accuracy: false })
+  assert.equal(calls[7].payload.exactJSONExample.segments[0].type, 'hook')
+  assert.deepEqual(calls[10].payload.exactJSONExample.checks, { accuracy: false })
 })
 
 test('reformats at most once with a stable independent stage and the original text', async () => {

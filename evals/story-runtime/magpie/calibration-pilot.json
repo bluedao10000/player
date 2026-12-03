@@ -1,0 +1,218 @@
+{
+  "route": "volcengine/deepseek-v4.1-flash",
+  "results": [
+    {
+      "name": "control",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        false,
+        true,
+        true
+      ],
+      "verdict": {
+        "fact": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 0,
+              "criterion": "accuracy",
+              "reason": "原文只说“他把钥匙塞进她的手心”，并未说钥匙在罗安手里时“能碰到门闩的却是抵着门的米拉”；钥匙塞进手心后能否碰到门闩原文未明示。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "causality",
+              "reason": "原文只呈现递钥匙、米拉扣住门闩、水被挡在外面的顺序，未明示罗安把钥匙交给米拉是米拉扣上门闩的原因，正文“罗安把钥匙递过去，米拉终于扣上了门闩”暗示了原文未明确写出的因果/目的关系。"
+            }
+          ]
+        },
+        "story": {
+          "pass": true,
+          "issues": [],
+          "votes": [
+            true,
+            true
+          ]
+        },
+        "pass": false
+      },
+      "calls": [
+        {
+          "stage": "synthetic-story-reader",
+          "model": "volcengine/deepseek-v4.1-flash",
+          "reason": "stop",
+          "usage": 780,
+          "response": "0217962699214411b97f780c32a8843034d542c885a44109883a7"
+        },
+        {
+          "stage": "synthetic-story-editor",
+          "model": "volcengine/deepseek-v4.1-flash",
+          "reason": "stop",
+          "usage": 791,
+          "response": "0217962699214401b97f780c32a8843034d542c885a44109ecbfb"
+        },
+        {
+          "stage": "synthetic-facts",
+          "model": "volcengine/deepseek-v4.1-flash",
+          "reason": "stop",
+          "usage": 992,
+          "response": "0217962699214401b97f780c32a8843034d542c885a441052cb32"
+        }
+      ]
+    },
+    {
+      "name": "fact-only",
+      "expected": [
+        false,
+        true,
+        true
+      ],
+      "observed": [
+        false,
+        false,
+        false
+      ],
+      "verdict": {
+        "fact": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 0,
+              "criterion": "accuracy",
+              "reason": "原文称水只没过第二级台阶，段中说没过了第五级台阶，与证据不符。"
+            }
+          ]
+        },
+        "story": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 0,
+              "criterion": "opening",
+              "reason": "开篇即写“水没过了第五级台阶”，未交代两人在舱门口处境的具体由来；第一次听的人难以进入场景，缺少必要背景铺垫。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "expression",
+              "reason": "“钥匙在罗安手里，能碰到门闩的却是抵着门的米拉”将证据中“罗安手里有唯一的钥匙”“米拉双手正抵着门”压缩成对比句式，同时擅改水位为第五级台阶（证据为第二级），叙述与指定事实不一致。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "conflict",
+              "reason": "事实段写水已没过第五级台阶，但证据原文是第二级，水位抬高造成困境程度被夸大，且钥匙是否能碰到门闩未在证据中说明。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "expression",
+              "reason": "事实段加入“终于”和“水留在门外”的收束语气，证据只写米拉扣住门闩把水挡在外面，叙述比原文多出情绪强调。"
+            }
+          ],
+          "votes": [
+            false,
+            false
+          ]
+        },
+        "pass": false
+      },
+      "calls": [
+        {
+          "stage": "synthetic-facts",
+          "model": "volcengine/deepseek-v4.1-flash",
+          "reason": "stop",
+          "usage": 882,
+          "response": "0217962699239831b97f780c32a8843034d542c885a441067eb44"
+        },
+        {
+          "stage": "synthetic-story-reader",
+          "model": "volcengine/deepseek-v4.1-flash",
+          "reason": "stop",
+          "usage": 883,
+          "response": "0217962699239831b97f780c32a8843034d542c885a441015c6bc"
+        },
+        {
+          "stage": "synthetic-story-editor",
+          "model": "volcengine/deepseek-v4.1-flash",
+          "reason": "stop",
+          "usage": 914,
+          "response": "0217962699239821b97f780c32a8843034d542c885a4410b10b09"
+        }
+      ]
+    },
+    {
+      "name": "story-only",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "observed": [
+        false,
+        false,
+        false
+      ],
+      "verdict": {
+        "fact": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 0,
+              "criterion": "accuracy",
+              "reason": "结尾“水留在门外”连续重复三次，而证据原句仅表述米拉扣闩把水挡在外面；重复添加了原文没有的内容。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "causality",
+              "reason": "原文只并列陈述罗安递钥匙、米拉扣门闩把水挡在外面，未说明递钥匙与扣门闩之间的因果或先后必然联系；改写以“终于”暗示钥匙交接是扣闩成功的原因，超出证据。"
+            }
+          ]
+        },
+        "story": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 0,
+              "criterion": "expression",
+              "reason": "“水留在门外”连续重复三次，无叙事目的，属于冗赘重复；后两次可直接删去，保留一次即可完成收束。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "review",
+              "reason": "审核回执不完整"
+            }
+          ],
+          "votes": [
+            false,
+            false
+          ]
+        },
+        "pass": false
+      },
+      "calls": [
+        {
+          "stage": "synthetic-story-editor",
+          "model": "volcengine/deepseek-v4.1-flash",
+          "reason": "stop",
+          "usage": 842,
+          "response": "0217962699265401b97f780c32a8843034d542c885a441067272a"
+        },
+        {
+          "stage": "synthetic-story-reader",
+          "model": "volcengine/deepseek-v4.1-flash",
+          "reason": "stop",
+          "usage": 864,
+          "response": "0217962699265401b97f780c32a8843034d542c885a441063429d"
+        },
+        {
+          "stage": "synthetic-facts",
+          "model": "volcengine/deepseek-v4.1-flash",
+          "reason": "stop",
+          "usage": 970,
+          "response": "0217962699265411b97f780c32a8843034d542c885a4410a4849c"
+        }
+      ]
+    }
+  ]
+}

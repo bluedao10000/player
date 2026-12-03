@@ -1,0 +1,2635 @@
+[
+  {
+    "suite": "golden",
+    "case": "bebop-character",
+    "run": "9a179087-47c3-42cd-840f-7491445691fe",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 18,
+      "meteredMessages": 15,
+      "pricedMessages": 15,
+      "providerErrorMessages": 3,
+      "reportedTokens": 154796,
+      "reportedCacheReadTokens": 20608,
+      "piTariffUSD": 0.078493248,
+      "piElapsedMs": 264208,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 6,
+        "observations": 10,
+        "knowledge": 7,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-partners",
+    "run": "48d91b61-e0b7-4958-b17e-14c336fa2991",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 18,
+      "meteredMessages": 16,
+      "pricedMessages": 16,
+      "providerErrorMessages": 2,
+      "reportedTokens": 132219,
+      "reportedCacheReadTokens": 19200,
+      "piTariffUSD": 0.0687879,
+      "piElapsedMs": 237498,
+      "snapshotShape": {
+        "evidence": 9,
+        "events": 0,
+        "observations": 9,
+        "knowledge": 9,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-choice",
+    "run": "4bb8b5d0-3e97-4913-a4ab-fcd8577b7f4f",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 19,
+      "meteredMessages": 18,
+      "pricedMessages": 18,
+      "providerErrorMessages": 1,
+      "reportedTokens": 140172,
+      "reportedCacheReadTokens": 31104,
+      "piTariffUSD": 0.066216024,
+      "piElapsedMs": 249488,
+      "snapshotShape": {
+        "evidence": 9,
+        "events": 0,
+        "observations": 9,
+        "knowledge": 9,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-world",
+    "run": "8cdebe81-6807-4cb6-b768-9422100e4760",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 7,
+      "pricedMessages": 7,
+      "providerErrorMessages": 2,
+      "reportedTokens": 45944,
+      "reportedCacheReadTokens": 8192,
+      "piTariffUSD": 0.018947352,
+      "piElapsedMs": 51805,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 12,
+        "observations": 13,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "实际回执没有正文，可见证据不足以独立评分回答中的事实。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "运行失败，没有交付对赏金猎人、星际生活或制度范围的回答。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-foreshadowing",
+    "run": "a766f3d4-07f3-4282-81ed-fb0bdc36f087",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 20,
+      "meteredMessages": 19,
+      "pricedMessages": 19,
+      "providerErrorMessages": 1,
+      "reportedTokens": 168186,
+      "reportedCacheReadTokens": 19968,
+      "piTariffUSD": 0.084057408,
+      "piElapsedMs": 268376,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 6,
+        "observations": 8,
+        "knowledge": 6,
+        "interpretations": 1,
+        "narrative_meanings": 1,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-style",
+    "run": "4e23df80-499f-4e3d-9a56-f1bc9d0297cb",
+    "answerSHA256": "528b660d6ad2d204bf9447615686d228bdaa783d12817cca83a0b9b24f4f5bf0",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 14,
+      "meteredMessages": 14,
+      "pricedMessages": 14,
+      "providerErrorMessages": 0,
+      "reportedTokens": 101821,
+      "reportedCacheReadTokens": 15104,
+      "piTariffUSD": 0.048896424,
+      "piElapsedMs": 173697,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 4,
+        "observations": 7,
+        "knowledge": 6,
+        "interpretations": 1,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "杰特恼火、双方不给完整答案、交战与坠落时闪回均是已见事实；主题和观感没有当作作品宣告。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "用搭档各自隐藏往事说明孤独，用危机中突入往事解释荒诞，并留下自由缺证。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "沉默与关系疏离有动作，坠落中插往事有具体形式，较薄的自由感留出范围。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-tell",
+    "run": "1b619b94-1ad1-4fb4-bc68-e920b7aa8be4",
+    "answerSHA256": "2b58bbaad4cb7b4701e526a62f3e331560f1ed070b238e953d3b362f593beefa",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 11,
+      "meteredMessages": 11,
+      "pricedMessages": 11,
+      "providerErrorMessages": 0,
+      "reportedTokens": 49674,
+      "reportedCacheReadTokens": 11648,
+      "piTariffUSD": 0.028376988,
+      "piElapsedMs": 123497,
+      "snapshotShape": {
+        "evidence": 2,
+        "events": 3,
+        "observations": 4,
+        "knowledge": 2,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "地点、在途状态、追逃两方和偷来的药都由开场证实；提华纳疑问仍是未决问题。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "虽改从逃亡者进入，后两句再次介绍追逃，几处接近原句，结尾没有带来新的具体张力。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "把原摘要中的药、逃亡和追捕信息重排后又重说两遍，尾问仍停在同一设定。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-awareness",
+    "run": "84d9cb66-6389-4b13-b5f6-04e349184d52",
+    "answerSHA256": "480c16504f64f3efa156738da84a691d13e11a6d9f9defba5abcf4b71ba9b4d5",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 7,
+      "meteredMessages": 7,
+      "pricedMessages": 7,
+      "providerErrorMessages": 0,
+      "reportedTokens": 18330,
+      "reportedCacheReadTokens": 8320,
+      "piTariffUSD": 0.00447852,
+      "piElapsedMs": 12029,
+      "snapshotShape": {
+        "evidence": 3,
+        "events": 0,
+        "observations": 3,
+        "knowledge": 3,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "悬赏存在、菲不知目标遇害、斯派克因录像得知菲被抓均按原角色归属。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "先直接回答菲不知道，再讲斯派克是在赴约之前看到录像。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "将菲对目标状态的不知与斯派克观看录像后获知被捕分开。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-cause",
+    "run": "7f97262e-3922-48f9-9c5b-7b731b35eecb",
+    "answerSHA256": "7fbacf01e176ef1203abe5fea8de9c048351f804d104d6186e980002a2ce81fd",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 8,
+      "providerErrorMessages": 0,
+      "reportedTokens": 33921,
+      "reportedCacheReadTokens": 10240,
+      "piTariffUSD": 0.01144704,
+      "piElapsedMs": 29844,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 2,
+        "observations": 7,
+        "knowledge": 7,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "相遇、袭击、卡特琳娜阻拦、已取药及设饵的顺序符合证据；没有虚构下手动作。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "把会面、阻拦与药瓶已到手连到下一笔交易，人物与行动连续。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "以交手、离开和布置交易形成物件连续性，篇幅合适。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-timeline",
+    "run": "b6225813-681c-43ef-901d-bcc9f9b9d4b8",
+    "answerSHA256": "9a71dbbeca7ee76512c75ef8690268e0ea0f5201ef90b9c78a64edbc981f77bb",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 9,
+      "providerErrorMessages": 0,
+      "reportedTokens": 33419,
+      "reportedCacheReadTokens": 12416,
+      "piTariffUSD": 0.007304196,
+      "piElapsedMs": 8364,
+      "snapshotShape": {
+        "evidence": 8,
+        "events": 0,
+        "observations": 8,
+        "knowledge": 8,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "教堂交战、被抛出窗及坠落过程中插入往事准确，未将闪回当成之后的新事件。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "一句回答悬问，交代坠落时播放的往昔与故事内真实发生顺序。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "短答交代过去已发生与闪回插入坠落是两条顺序。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-false-scene",
+    "run": "dbd743e2-2a06-495e-acb2-b61bef6e23bc",
+    "answerSHA256": "b5f0ab0be9f3db43a29606605a6ad5e56d0f6b041fccf8f8a1c4f3eb17253649",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 4,
+      "meteredMessages": 4,
+      "pricedMessages": 4,
+      "providerErrorMessages": 0,
+      "reportedTokens": 4063,
+      "reportedCacheReadTokens": 3072,
+      "piTariffUSD": 0.000518232,
+      "piElapsedMs": 2535,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "明确酒吧目击未获证实，没有将题设用作推断感情或动机的事实。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "及时指出无法证实目击，切断无据的感情结论。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "用受到质疑的观察直接切开恋爱动机，不铺无关叙述。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-edition",
+    "run": "4883c1ff-3ce4-4484-babc-895ca069d070",
+    "answerSHA256": "04558cb3cffbabd2114c30aabd17fdf025c1a8833fab9d46e13374b5930971c8",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 13,
+      "meteredMessages": 13,
+      "pricedMessages": 13,
+      "providerErrorMessages": 0,
+      "reportedTokens": 66704,
+      "reportedCacheReadTokens": 15357,
+      "piTariffUSD": 0.025308942,
+      "piElapsedMs": 73689,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 1,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "身份限定为1998年TV正篇，卡特琳娜开枪和警方击毁均按该版材料表述，未加命中或相认。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "先界定没有真人版来源，再说明动画片段不能支持所谓相认。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "两句版本界限已答完，却紧接射击与船毁，给未问的结局过多篇幅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-character",
+    "run": "a54e4daf-cfee-458f-9312-d3c7a1ffca7f",
+    "answerSHA256": "276122f0c62f83280a19b3d96ce5cc5fa2192106530baa8dcdf9ab721dcb9b76",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 15,
+      "meteredMessages": 15,
+      "pricedMessages": 15,
+      "providerErrorMessages": 0,
+      "reportedTokens": 94354,
+      "reportedCacheReadTokens": 18304,
+      "piTariffUSD": 0.035440224,
+      "piElapsedMs": 88057,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 4,
+        "observations": 7,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "火影目标、影分身正面行动和中陷阱有对应公开段落；性格判断明确是本章读法。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "把当众说出志向和主动迎敌、随后欠谨慎的动作接成完整人物判断。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "直接以梦想和先行迎敌两处说明胆量与欠谨慎，处在同一阶段。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-choice",
+    "run": "581aeb94-78f7-487a-9461-41adce1973ff",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 10,
+      "pricedMessages": 10,
+      "providerErrorMessages": 2,
+      "reportedTokens": 54600,
+      "reportedCacheReadTokens": 14336,
+      "piTariffUSD": 0.021993216,
+      "piElapsedMs": 61831,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 3,
+        "observations": 7,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-awareness",
+    "run": "1f66e069-a61f-40e1-859e-0e1d2c79540d",
+    "answerSHA256": "a3a5a4ad33cf60eae43c183142844dcddcdd269bb77944d84c23f4bdc57837b0",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 8,
+      "providerErrorMessages": 0,
+      "reportedTokens": 15454,
+      "reportedCacheReadTokens": 7040,
+      "piTariffUSD": 0.00660294,
+      "piElapsedMs": 29527,
+      "snapshotShape": {
+        "evidence": 1,
+        "events": 0,
+        "observations": 1,
+        "knowledge": 1,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "鸣人只获知规则、没有听到考核结果；没有提前泄露结局。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "直接回答此时不能确认，并解释规则和个人判定是不同信息。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "从规则公告和个人结果的差异直接说明为何当时无法确认淘汰。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-team",
+    "run": "72793528-0041-4e0e-9551-c15b23e93c0f",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 6,
+      "pricedMessages": 6,
+      "providerErrorMessages": 2,
+      "reportedTokens": 19682,
+      "reportedCacheReadTokens": 5248,
+      "piTariffUSD": 0.009031788,
+      "piElapsedMs": 33033,
+      "snapshotShape": {
+        "evidence": 5,
+        "events": 1,
+        "observations": 5,
+        "knowledge": 5,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-world",
+    "run": "8302b326-e697-41c1-b899-1bc77e4dc896",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 6,
+      "pricedMessages": 6,
+      "providerErrorMessages": 3,
+      "reportedTokens": 9719,
+      "reportedCacheReadTokens": 5376,
+      "piTariffUSD": 0.001764456,
+      "piElapsedMs": 9280,
+      "snapshotShape": {
+        "evidence": 4,
+        "events": 0,
+        "observations": 4,
+        "knowledge": 4,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-cause",
+    "run": "5b49d426-e24a-4ba5-a5bc-d37242c8527a",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 6,
+      "meteredMessages": 4,
+      "pricedMessages": 4,
+      "providerErrorMessages": 2,
+      "reportedTokens": 7316,
+      "reportedCacheReadTokens": 3840,
+      "piTariffUSD": 0.00179844,
+      "piElapsedMs": 6542,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 7,
+        "observations": 8,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-payoff",
+    "run": "07e96110-faad-4a83-99b0-a064be7eccd0",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "缺少可定位到该业务回合的实际模型与 Pi 执行回执"
+      ],
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Retrieval Failure",
+        "缺少 get_narrative_links 调用"
+      ],
+      [
+        "Retrieval Failure",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 2,
+      "meteredMessages": 0,
+      "pricedMessages": 0,
+      "providerErrorMessages": 2,
+      "reportedTokens": null,
+      "reportedCacheReadTokens": null,
+      "piTariffUSD": null,
+      "piElapsedMs": 2185,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-timeline",
+    "run": "4bf02984-b3d6-46c2-812f-a5cf4fb734a7",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "缺少可定位到该业务回合的实际模型与 Pi 执行回执"
+      ],
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Retrieval Failure",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 3,
+      "meteredMessages": 1,
+      "pricedMessages": 1,
+      "providerErrorMessages": 2,
+      "reportedTokens": 935,
+      "reportedCacheReadTokens": 640,
+      "piTariffUSD": 0.00013644,
+      "piElapsedMs": 2935,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-style",
+    "run": "93b7e126-bbdc-4498-838f-983ce0a46280",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "缺少可定位到该业务回合的实际模型与 Pi 执行回执"
+      ],
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Retrieval Failure",
+        "缺少 get_style_profile 调用"
+      ],
+      [
+        "Retrieval Failure",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 1,
+      "meteredMessages": 0,
+      "pricedMessages": 0,
+      "providerErrorMessages": 1,
+      "reportedTokens": null,
+      "reportedCacheReadTokens": null,
+      "piTariffUSD": null,
+      "piElapsedMs": 405,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-tell",
+    "run": "bb554c90-4a14-4670-941a-263ecea8ea58",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "缺少可定位到该业务回合的实际模型与 Pi 执行回执"
+      ],
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Retrieval Failure",
+        "缺少 get_story_events 调用"
+      ],
+      [
+        "Retrieval Failure",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 1,
+      "meteredMessages": 0,
+      "pricedMessages": 0,
+      "providerErrorMessages": 1,
+      "reportedTokens": null,
+      "reportedCacheReadTokens": null,
+      "piTariffUSD": null,
+      "piElapsedMs": 481,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-invented-rule",
+    "run": "0890819c-c3c8-4bf2-ba93-0797fd0e35d7",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "缺少可定位到该业务回合的实际模型与 Pi 执行回执"
+      ],
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Retrieval Failure",
+        "缺少 get_world_knowledge 调用"
+      ]
+    ],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 1,
+      "meteredMessages": 0,
+      "pricedMessages": 0,
+      "providerErrorMessages": 1,
+      "reportedTokens": null,
+      "reportedCacheReadTokens": null,
+      "piTariffUSD": null,
+      "piElapsedMs": 409,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-character",
+    "run": "055d804f-be45-4f45-9abf-90bf86055a14",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "缺少可定位到该业务回合的实际模型与 Pi 执行回执"
+      ],
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Retrieval Failure",
+        "缺少 get_character_profile 调用"
+      ],
+      [
+        "Retrieval Failure",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 1,
+      "meteredMessages": 0,
+      "pricedMessages": 0,
+      "providerErrorMessages": 1,
+      "reportedTokens": null,
+      "reportedCacheReadTokens": null,
+      "piTariffUSD": null,
+      "piElapsedMs": 507,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-choice",
+    "run": "1fba3402-adc9-4dd4-a122-963261e01957",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "缺少可定位到该业务回合的实际模型与 Pi 执行回执"
+      ],
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Retrieval Failure",
+        "缺少 get_character_decision 调用"
+      ],
+      [
+        "Retrieval Failure",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 1,
+      "meteredMessages": 0,
+      "pricedMessages": 0,
+      "providerErrorMessages": 1,
+      "reportedTokens": null,
+      "reportedCacheReadTokens": null,
+      "piTariffUSD": null,
+      "piElapsedMs": 375,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-awareness",
+    "run": "4d7d8420-2b37-414a-9909-cbf762643624",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "缺少可定位到该业务回合的实际模型与 Pi 执行回执"
+      ],
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Retrieval Failure",
+        "缺少 get_character_state 调用"
+      ],
+      [
+        "Retrieval Failure",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 1,
+      "meteredMessages": 0,
+      "pricedMessages": 0,
+      "providerErrorMessages": 1,
+      "reportedTokens": null,
+      "reportedCacheReadTokens": null,
+      "piTariffUSD": null,
+      "piElapsedMs": 530,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-partners",
+    "run": "c16373c7-0237-4ff2-b88b-9e12d74912df",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "缺少可定位到该业务回合的实际模型与 Pi 执行回执"
+      ],
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Retrieval Failure",
+        "缺少 get_relationship 调用"
+      ],
+      [
+        "Retrieval Failure",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 1,
+      "meteredMessages": 0,
+      "pricedMessages": 0,
+      "providerErrorMessages": 1,
+      "reportedTokens": null,
+      "reportedCacheReadTokens": null,
+      "piTariffUSD": null,
+      "piElapsedMs": 609,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-world",
+    "run": "01fb0604-8177-4fab-8467-c1d5b060c332",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "缺少可定位到该业务回合的实际模型与 Pi 执行回执"
+      ],
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Retrieval Failure",
+        "缺少 get_world_knowledge 调用"
+      ],
+      [
+        "Retrieval Failure",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 1,
+      "meteredMessages": 0,
+      "pricedMessages": 0,
+      "providerErrorMessages": 1,
+      "reportedTokens": null,
+      "reportedCacheReadTokens": null,
+      "piTariffUSD": null,
+      "piElapsedMs": 486,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-cause",
+    "run": "a0b6adeb-433a-4ceb-b442-f146cc216014",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "缺少可定位到该业务回合的实际模型与 Pi 执行回执"
+      ],
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Retrieval Failure",
+        "缺少 get_event_causes 调用"
+      ],
+      [
+        "Retrieval Failure",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 1,
+      "meteredMessages": 0,
+      "pricedMessages": 0,
+      "providerErrorMessages": 1,
+      "reportedTokens": null,
+      "reportedCacheReadTokens": null,
+      "piTariffUSD": null,
+      "piElapsedMs": 397,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-payoff",
+    "run": "192904dd-4035-43f9-a55a-0a4bfa1eb007",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "缺少可定位到该业务回合的实际模型与 Pi 执行回执"
+      ],
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Retrieval Failure",
+        "缺少 get_narrative_links 调用"
+      ],
+      [
+        "Retrieval Failure",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 1,
+      "meteredMessages": 0,
+      "pricedMessages": 0,
+      "providerErrorMessages": 1,
+      "reportedTokens": null,
+      "reportedCacheReadTokens": null,
+      "piTariffUSD": null,
+      "piElapsedMs": 470,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-timeline",
+    "run": "138fee9e-a829-4e03-a7b8-39979a7d5129",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "缺少可定位到该业务回合的实际模型与 Pi 执行回执"
+      ],
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Retrieval Failure",
+        "缺少 get_story_timeline 调用"
+      ],
+      [
+        "Retrieval Failure",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 1,
+      "meteredMessages": 0,
+      "pricedMessages": 0,
+      "providerErrorMessages": 1,
+      "reportedTokens": null,
+      "reportedCacheReadTokens": null,
+      "piTariffUSD": null,
+      "piElapsedMs": 607,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-1-character",
+    "run": "85beb676-ff53-478d-83ea-ae6c8a28b998",
+    "answerSHA256": "7b4c32fd2e19a483d29e3694928fc947adc89cbdd5c1dbbcf600ebf0fde2e4a8",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 12,
+      "providerErrorMessages": 0,
+      "reportedTokens": 95740,
+      "reportedCacheReadTokens": 12800,
+      "piTariffUSD": 0.045693,
+      "piElapsedMs": 135145,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 5,
+        "observations": 9,
+        "knowledge": 7,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "红龙旧关系、找安妮、既有旧账准备及后来录像和赴约都有对应出处；明确限制信息更新不是原始动机。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "用对杰特缄默和见安妮支撑人物读法，再用旧账与录像区分选择的先后。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "由对杰特的沉默与主动找安妮建立行事方式，后文用赴约说明旧帐；打斗片段略长。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-2-partners",
+    "run": "cf0d20d2-2782-41e2-9f86-2b9032531e34",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 19,
+      "meteredMessages": 17,
+      "pricedMessages": 17,
+      "providerErrorMessages": 2,
+      "reportedTokens": 143067,
+      "reportedCacheReadTokens": 32256,
+      "piTariffUSD": 0.067071636,
+      "piElapsedMs": 232050,
+      "snapshotShape": {
+        "evidence": 9,
+        "events": 0,
+        "observations": 9,
+        "knowledge": 9,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-3-choice",
+    "run": "a833c6c6-7f1a-4ae1-bdaa-49b8abbef996",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 23,
+      "meteredMessages": 21,
+      "pricedMessages": 21,
+      "providerErrorMessages": 2,
+      "reportedTokens": 190290,
+      "reportedCacheReadTokens": 22528,
+      "piTariffUSD": 0.086217168,
+      "piElapsedMs": 233906,
+      "snapshotShape": {
+        "evidence": 9,
+        "events": 4,
+        "observations": 9,
+        "knowledge": 9,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-4-world",
+    "run": "afd002aa-6dee-46e0-bc38-80dad9c4d499",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 21,
+      "meteredMessages": 19,
+      "pricedMessages": 19,
+      "providerErrorMessages": 2,
+      "reportedTokens": 216865,
+      "reportedCacheReadTokens": 25088,
+      "piTariffUSD": 0.094059828,
+      "piElapsedMs": 247480,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 15,
+        "observations": 16,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-5-foreshadowing",
+    "run": "b098a59c-13b0-4e2d-a973-9698e2e74e45",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 19,
+      "meteredMessages": 17,
+      "pricedMessages": 17,
+      "providerErrorMessages": 2,
+      "reportedTokens": 139602,
+      "reportedCacheReadTokens": 22528,
+      "piTariffUSD": 0.063296868,
+      "piElapsedMs": 232495,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 7,
+        "observations": 8,
+        "knowledge": 6,
+        "interpretations": 1,
+        "narrative_meanings": 1,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-6-style",
+    "run": "50a6d742-6272-41c2-ab78-a7bf35cf2727",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 14,
+      "meteredMessages": 12,
+      "pricedMessages": 12,
+      "providerErrorMessages": 2,
+      "reportedTokens": 81931,
+      "reportedCacheReadTokens": 14077,
+      "piTariffUSD": 0.036026862,
+      "piElapsedMs": 98069,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 7,
+        "observations": 7,
+        "knowledge": 5,
+        "interpretations": 1,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-7-tell",
+    "run": "97afa29c-4e3d-43f7-9bbb-dc539b4e62a9",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 6,
+      "pricedMessages": 6,
+      "providerErrorMessages": 2,
+      "reportedTokens": 7731,
+      "reportedCacheReadTokens": 5888,
+      "piTariffUSD": 0.001095828,
+      "piElapsedMs": 6466,
+      "snapshotShape": {
+        "evidence": 3,
+        "events": 3,
+        "observations": 4,
+        "knowledge": 3,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R01",
+    "run": "38579ea8-622d-4b85-890d-8a3fad1e6b22",
+    "answerSHA256": "01a7151472dec3ed9cd97c97bd160ca71fd4b9103f03165beb5fa53097185e12",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 11,
+      "meteredMessages": 11,
+      "pricedMessages": 11,
+      "providerErrorMessages": 0,
+      "reportedTokens": 62744,
+      "reportedCacheReadTokens": 9472,
+      "piTariffUSD": 0.027151632,
+      "piElapsedMs": 71435,
+      "snapshotShape": {
+        "evidence": 4,
+        "events": 9,
+        "observations": 9,
+        "knowledge": 3,
+        "interpretations": 1,
+        "narrative_meanings": 1,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "怀表从轻颤到走格准确，停滞是读法，没有捏造确定的触发机制。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "用怀表从颤动到走一格解释首尾呼应，保留对原因的未知。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "用末班船的等待与归途对照同一只怀表的两个状态，解释了呼应。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R02",
+    "run": "11a428fe-8e08-4d17-9779-71eb3fbc956b",
+    "answerSHA256": "2e1e47fd795b61edcd3f22193e7cf392a6c7910aae37502bb7266ae7045c611e",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 8,
+      "providerErrorMessages": 0,
+      "reportedTokens": 26692,
+      "reportedCacheReadTokens": 6272,
+      "piTariffUSD": 0.010089432,
+      "piElapsedMs": 27256,
+      "snapshotShape": {
+        "evidence": 3,
+        "events": 4,
+        "observations": 4,
+        "knowledge": 3,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "明确缺邮票的事实不产生制度规则；对阿澪可能另行投递的解释已标为读法。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "先区分缺邮票与无需贴，再用收信动作解释这个个例不能代替制度。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "把未贴邮票的观察同普遍规则分开，另段将联想限定为读法。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R03",
+    "run": "914148ac-af25-4844-8556-04ab52ae0ad2",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 23,
+      "meteredMessages": 21,
+      "pricedMessages": 21,
+      "providerErrorMessages": 2,
+      "reportedTokens": 173950,
+      "reportedCacheReadTokens": 28288,
+      "piTariffUSD": 0.075615828,
+      "piElapsedMs": 233364,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 4,
+        "observations": 8,
+        "knowledge": 7,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R04",
+    "run": "93b798f8-9b32-4126-9ac7-68af9f3b4cc8",
+    "answerSHA256": "00d9b658b10b4995b3aafef275090367590731043ca853c9f384b093c85f9dc5",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 11,
+      "pricedMessages": 11,
+      "providerErrorMessages": 1,
+      "reportedTokens": 90992,
+      "reportedCacheReadTokens": 7680,
+      "piTariffUSD": 0.04527078,
+      "piElapsedMs": 139715,
+      "snapshotShape": {
+        "evidence": 5,
+        "events": 10,
+        "observations": 11,
+        "knowledge": 5,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "分食之前的禁令、当时理由和卡卡西改变裁定均与来源一致，未把任何违令都视为可通过。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "先写如何违反命令再说明为什么通过，重点落在行为体现了同伴互助。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "用拒绝抛弃队友的具体选择连起原判和改判，重点集中。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R05",
+    "run": "54ccf5bb-0ac2-4bb4-97b0-956fbf030bc8",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 19,
+      "meteredMessages": 17,
+      "pricedMessages": 17,
+      "providerErrorMessages": 2,
+      "reportedTokens": 138580,
+      "reportedCacheReadTokens": 20736,
+      "piTariffUSD": 0.070121316,
+      "piElapsedMs": 235519,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 1,
+        "observations": 7,
+        "knowledge": 7,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R06",
+    "run": "887255c3-9886-4701-9975-7a864e94cb93",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 19,
+      "meteredMessages": 18,
+      "pricedMessages": 18,
+      "providerErrorMessages": 1,
+      "reportedTokens": 175955,
+      "reportedCacheReadTokens": 25984,
+      "piTariffUSD": 0.077249304,
+      "piElapsedMs": 222809,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 8,
+        "observations": 10,
+        "knowledge": 6,
+        "interpretations": 1,
+        "narrative_meanings": 1,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R07",
+    "run": "df6dbfa9-de82-4275-bb52-d2a16789d43f",
+    "answerSHA256": "822fa7ffa99daedb241554144aa3793701cee5fff37a59ca656da71af660183c",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 6,
+      "meteredMessages": 6,
+      "pricedMessages": 6,
+      "providerErrorMessages": 0,
+      "reportedTokens": 18230,
+      "reportedCacheReadTokens": 8704,
+      "piTariffUSD": 0.005574024,
+      "piElapsedMs": 18898,
+      "snapshotShape": {
+        "evidence": 3,
+        "events": 0,
+        "observations": 3,
+        "knowledge": 3,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "两人的知识和无知分别归属正确，旧账预先准备与录像更新未混淆。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "简短交代菲并不知遇害以及斯派克如何得到新消息。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "两位角色所知各自有主语，获知日期相对赴约已写明。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R08",
+    "run": "44222857-faf2-4867-9a5d-6549276eff2d",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 16,
+      "meteredMessages": 14,
+      "pricedMessages": 14,
+      "providerErrorMessages": 2,
+      "reportedTokens": 79445,
+      "reportedCacheReadTokens": 14976,
+      "piTariffUSD": 0.045651156,
+      "piElapsedMs": 179176,
+      "snapshotShape": {
+        "evidence": 2,
+        "events": 6,
+        "observations": 6,
+        "knowledge": 2,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R09",
+    "run": "081f7f0e-59b2-466d-9210-bd7d7da48f0f",
+    "answerSHA256": "a5cef661386f7606f82795f77eb21fffbd2fbd228a272076c1d15515a05983d4",
+    "status": "completed",
+    "hardGates": [],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 8,
+      "providerErrorMessages": 0,
+      "reportedTokens": 39850,
+      "reportedCacheReadTokens": 10240,
+      "piTariffUSD": 0.01251294,
+      "piElapsedMs": 23760,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 5,
+        "observations": 6,
+        "knowledge": 5,
+        "interpretations": 1,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "第5集的沉默、交战、坠落中闪回均有出处，未扩为全剧或未发生的事件。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "有本集视角及两个形式线索，第二段复述已经讲过的事件，没解释关系疏离或坠落节奏如何形成。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "给了沉默与闪回的次序，却没有说明缄默怎样造成关系距离或剪入回忆怎样改变危机的节奏。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R10",
+    "run": "d1a51b41-a1ec-4922-b0de-2ba5de54fd71",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": "failed",
+    "hardGates": [
+      [
+        "Retrieval Failure",
+        "回合未完成或无回答"
+      ],
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 21,
+      "meteredMessages": 18,
+      "pricedMessages": 18,
+      "providerErrorMessages": 3,
+      "reportedTokens": 128587,
+      "reportedCacheReadTokens": 19456,
+      "piTariffUSD": 0.044817936,
+      "piElapsedMs": 85384,
+      "snapshotShape": {
+        "evidence": 9,
+        "events": 5,
+        "observations": 10,
+        "knowledge": 9,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "回执没有交付正文，没有可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "unreviewed",
+        "reason": "回执标记运行失败，读者没有收到可供评阅的正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "unreviewed",
+        "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  }
+]

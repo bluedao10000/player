@@ -8,7 +8,7 @@ const instructions = [
   '凡正文断言确定的 cause，从本段所引作品原文（kind 为 evidence）或带有原文依赖（evidenceIds 非空）的已审事实断言（kind 为 assertion 且 assertionType 为 fact）找出明确连接原因与结果的连续原话。两种来源采用同一标准：分别核对原因和结果的主体、对象、时点和强度，再核对来源是否明确连接这两端。解读、原文依赖编号以及两个事件相继出现，均不能单独证明确定因果。若出处说“A 所以 B，但 C”，它明确说的是 A 导致 B，不能把紧邻的 C 当作 A 的结果。出处只写角色本人如何解释时，保留归属。',
   '检查“得知、发现”等词支配的全部内容。读者知道的背景、他人的目标以及通知内容以外的原因，不能算角色由此得知。原已有行动计划，后来的信息可以改变他所知的处境；看到他仍然行动，不能由此确定他新增、改换或优先考虑何种动机。结尾说“两种已确认的理由”也算断言，即使前文留有未知。“得知……于是去做”只定位知情与行动的先后。若段内其他出处已写他原来就准备做同一件事，不能用这个顺承词证明消息新增了动机。确有另一条出处明说消息是额外原因或改变了原先决定时，让 cause 的 quote 直接引用那句，或附 decisionBasis:{source:该段另一条实引下标,quote:明确理由原话}。',
   '允许正文清楚标为一种可能读法、又指出具体行为或细节如何支持它。不要要求叙事效果由作者亲自说明，也不要把这种读法当成角色的内心事实或作者的确定解释。仅有可观察的先后、明确归于当事人的解释、符合前提的条件推演或写明某一原因尚不详，都可以通过。若缺的是因果连接、别人的考虑或其他个别环节，保留能证实的认知、打算和行动，只请求修正超出的说法。',
-  '只输出 JSON。每个输入段按 i 列一次。通过格式为 {"rows":[{"i":0,"ok":true,"proofs":[{"claim":"正文内逐字的主张","relation":"knowledge","source":0,"quote":"该来源内逐字引文"}]}]}。为每项需要核对的认知、动机、因果或读法各给一条，source 是本段 sources 的零起始下标；cause 的 quote 须含明确连接，reading 引支持读法的行为或手法，limit 引能显示已知范围的文字。只有中性经过的段落可用一条 action 或 sequence。若本段有超出材料的说法，改用 {"i":0,"ok":false,"claim":"本段逐字的相关原话","why":"说明原文实际证明什么，以及怎样限定这处说法"}。不要重写整段。',
+  '只输出 JSON。每个输入段按 i 列一次。通过格式为 {"rows":[{"i":0,"ok":true,"proofs":[{"relation":"knowledge","source":0,"quote":"该来源内逐字引文","claim":"可选，正文内逐字的主张"}]}]}。为每项需要核对的认知、动机、因果或读法各给一条，source 是本段 sources 的零起始下标；cause 的 quote 须含明确连接，reading 引支持读法的行为或手法，limit 引能显示已知范围的文字。只有中性经过的段落可用一条 action 或 sequence。若本段有超出材料的说法，改用 {"i":0,"ok":false,"claim":"本段逐字的相关原话","why":"说明原文实际证明什么，以及怎样限定这处说法"}。不要重写整段。',
 ].join('\n')
 
 // Select passages for review without treating causal vocabulary as evidence.
@@ -29,7 +29,20 @@ function record(value: unknown): value is Record<string,unknown> {
 function excerpt(text: string, value: unknown) {
   if (typeof value!=='string') return ''
   const quote = value.trim()
-  return quote.length>1 && /[\p{L}\p{N}]/u.test(quote) && text.includes(quote) ? quote : ''
+  if (quote.length<=1 || !/[\p{L}\p{N}]/u.test(quote)) return ''
+  if (text.includes(quote)) return quote
+  // Reviewers commonly join two exact excerpts with an ellipsis. Accept that
+  // mechanical abbreviation only when every non-empty fragment appears in the
+  // source in the same order. This preserves the no-new-words guarantee.
+  const fragments = quote.split(/(?:…+|\.{3,})/u).map(fragment=>fragment.trim()).filter(Boolean)
+  if (fragments.length<2 || !fragments.every(fragment=>/[\p{L}\p{N}]/u.test(fragment))) return ''
+  let cursor = 0
+  for (const fragment of fragments) {
+    const found = text.indexOf(fragment,cursor)
+    if (found<0) return ''
+    cursor = found + fragment.length
+  }
+  return quote
 }
 
 function sentences(text: string) {
@@ -168,17 +181,23 @@ export async function checkCausality(stage: string, question: string, segments: 
         for (const proof of row.proofs) {
           if (!record(proof) || typeof proof.relation!=='string' || !relations.has(proof.relation) ||
               typeof proof.source!=='number' || !Number.isInteger(proof.source)) return
-          const claim = anchor(item.text,proof.claim,proof.claimSentence)
           const source = item.sources[proof.source]
           const quote = source && anchor(source.text,proof.quote,proof.sourceSentence)
-          if (!claim || !source || !quote) return
+          if (!source || !quote) return
+          // claim describes the relation and may paraphrase the paragraph. It
+          // is optional because the immutable proof is the exact source quote
+          // or its sentence index. Use that quote for diagnostics when the
+          // verifier omits the descriptive claim.
+          const described = typeof proof.claim==='string' && proof.claim.trim() ? proof.claim.trim() : undefined
+          const claim = anchor(item.text,proof.claim,proof.claimSentence) || described || quote
+          if (!claim) return
           if (proof.relation==='cause' && !factual(source)) {
             issues.push(`第 ${item.i+1} 段的“${[...claim].slice(0,75).join('')}”：请引用明确连起原因与结果的作品原文或有原文依据的已审事实断言，或把有据推测和已证事实分开。`)
           } else if (proof.relation==='cause') {
             const basis = record(proof.decisionBasis) && typeof proof.decisionBasis.source==='number' &&
               Number.isInteger(proof.decisionBasis.source) ? item.sources[proof.decisionBasis.source] : undefined
             const extra = basis && factual(basis) && record(proof.decisionBasis) ? excerpt(basis.text,proof.decisionBasis.quote) : ''
-            const weak = sequenceMotiveIssue(claim,quote,item.sources,extra)
+            const weak = sequenceMotiveIssue(item.text,quote,item.sources,extra)
             if (weak) issues.push(`第 ${item.i+1} 段的“${[...claim].slice(0,75).join('')}”：${weak}`)
           }
         }

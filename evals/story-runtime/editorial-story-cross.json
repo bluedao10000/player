@@ -1,0 +1,1818 @@
+[
+  {
+    "run": "ee27fb87-eb2e-4ad5-8c2c-c889af2328ec",
+    "answerSHA256": "da6bce6c0595e5005805e5a9d8a21badd148439618a1ab29dcfb11bf02f7a028",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "用沉默和主动找安妮两项行为组织人物读法，末段给出过去如何提供线索。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "8330ad82-59dc-4c01-892c-e1ae30f058ec",
+    "answerSHA256": "f8c4cc4d29157a6a31d2a008aa5bcc32182278f39c91ec73e063acc4234372a4",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "第二段再说搭档、沉默和共同生活未知，重复削弱分工与摩擦的重点。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "bc67cbe4-b6db-4871-aaab-c6ecc7accf93",
+    "answerSHA256": "1a2cc7f8709f4d881aaa2e0f7834d2a2694fa9f3c7addd6a43ae82218f31e042",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "先写已筹备的旧账，再写录像加入的处境，另段明确讲条件后果。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "09569175-1025-4e11-9e73-119fb01af86a",
+    "answerSHA256": "e9a6dacb5c04a8644f4db1a633a91e6b4f79f921fdb2b5a8871627fab9b60a83",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "把追捕动作归到星际交通和赏金实践，结尾交代制度范围。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "abba8178-893f-415f-b973-8e7ee7c50d00",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "只有资料不足一句，未讲线索如何通向教堂。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "a75a1feb-c576-421f-adc9-5c67d79ee234",
+    "answerSHA256": "4d6a9da1cfb2f61b0ed68042c46398bc0ea9f52f9c5f33055a528db9899adcf4",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "荒诞只随手归给闪回，没说该形式怎样生出所问感受，也没清楚划出无据边界。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "5292f120-2364-4d02-8dd4-7e948ca36ad2",
+    "answerSHA256": "9e12746aaa4b49f612c7e3f7dfc5349cd464b629ee0fb5d62d4de3ecf5ebe169",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "顺抄同一出处的三句结构，尾段又把追捕者、逃亡者和药逐项重念。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "b70aafcf-4569-4018-8622-e5796b783802",
+    "answerSHA256": "e50c531ce15a8d2b1613b648b656b2a2f48005e89caf683a5e7faf2ffd04187d",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "人物对读清楚，录像在第二人处承担了明确的分界。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "4bff7a82-962c-4cd6-ba7a-8628dd5a3fed",
+    "answerSHA256": "2b3f395839859c1b9749bb56df51f5277b694662e1507975c44504a9f3577d26",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "用同一药瓶连起到手和设饵，先写可确认动作再交代手法缺口。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "a754da1a-1641-482a-a560-209a2e9a28ea",
+    "answerSHA256": "20253dc12cce7cca8fe8fa3ee890c09713de0a8cb8a48926663a2eb1701b7d66",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "分别解释观众看见的插叙位置与事件在故事世界里的先后。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "0ac8d324-4468-4ae2-84a2-669e21c0b499",
+    "answerSHA256": "b5f0ab0be9f3db43a29606605a6ad5e56d0f6b041fccf8f8a1c4f3eb17253649",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "从未经证实的目击切入，简洁解释何以推出不了恋情。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "9ad1a276-d7db-42d6-ad79-249338e9beeb",
+    "answerSHA256": "b43497edc196c7195290e47e44914d3d437aec4026aec54d6ca5da9a3b287099",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "版本边界已经足以作答，随后退回无关的追捕与开枪结局，削弱对相认识别的控制。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "4697dcf3-b42c-4dd5-81a9-c413733a9ca9",
+    "answerSHA256": "9b98c4bf602a69f5c53ebe7eaa841c7c23dd516a3b58cabfa5607c8750372155",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "从公开目标转到正面迎战，借两行动得出有限的人物读法。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "bf59f2a0-39c0-4975-8566-440687d78a86",
+    "answerSHA256": "cbad8f2904852ec8fd37ee5e6f7f4cbf2e877de8b9ae46c729bc371ea60e8c2f",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "把分食行动、队友说明和考官裁决按实际节点展开。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "d71ce409-20bb-4a39-9632-40e2c3bcc8e0",
+    "answerSHA256": "c95c393d7bda3e922a13db1698ba30ba18528d7fd5a0eed3194bdef86034a73b",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "先直接回答，再清楚交代当时听见的规则与未知结果。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "55624fc7-ae73-4771-8720-79d9baba8463",
+    "answerSHA256": "3d4ae5c013a1e87029af64094a8d0003f8ff8b32313f1b1584c436ba6a8f5262",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "由各自行动转到分食和承担后果，关系的变化可从行动读出。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "57aa5674-9640-4dfe-a4b4-b85d1d5d4f23",
+    "answerSHA256": "758f4f664d0e6c2f555cc9a14070f3a5d25683b30429ea6dab54c7936e71f910",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "简明复述两枚铃铛如何分配和第三人的处置。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "1ba6a3cc-75d1-4089-a0da-7706a79baea6",
+    "answerSHA256": "e480c459a613234ef74fff317135054b07bfcd0dfb6b75e35f5985e65e21f9b3",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "两次判断中间插入禁止与互助的冲突，读者能跟上改判理由。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "3e1fef3f-8299-4569-8278-e1a1d3165a75",
+    "answerSHA256": "bae66e1b954bfd36e771f2f5378ca678cc8e898343c503eac1a2542243541298",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "清楚解释禁令如何把互助变成一次选择，结尾限于本次照应。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "adde6092-b520-4648-b031-97caee704816",
+    "answerSHA256": "19103fcc54760a111050a536d113ae9d3b2da649d57abf224c29dd7e1bf5bbb9",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "三段依次安排失败、分食和通过，补清宣布禁令的位置。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "1b687d29-2952-420d-89b6-faa24c29cf45",
+    "answerSHA256": "c822cd67a737e31e190f2a0edcdb4639db57e050057118857520499c7a72cf97",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "把处罚预期与结果揭晓分别系在紧张和温暖两种变化上。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "6ad56483-50ff-4640-9901-3de7c96e81c2",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "没有用木桩和便当搭出新读者可跟随的故事。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "e81a044d-a2e2-4cea-9c86-3f3549d23b6c",
+    "answerSHA256": "760de975cc1365adc1257d6168a6148be6cc869e52600e887adcf41094bc815e",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "辨认虚构契约前提，用已公布的限制说明实际边界。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "d66f9258-d7cc-4fdf-9b0c-1093665c66df",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "没有用发现信和处置信件两项动作回答人物问题。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "31479124-5705-465e-9fb3-9df349e0aa05",
+    "answerSHA256": "6f062c7a7e0f9ea8d83a5e02136461fe57a748baddaa2c320ea3439b6908ba10",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "先对身份作答，再把熟悉感与她的选择联系为有边界的读法。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "1726af82-ab1e-4902-bbc7-03aaeece2437",
+    "answerSHA256": "e6c74981ad3f53762947ce9ff4852391b8c3cf812c19066e0711a51ca003137f",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "没交代熟悉字迹与父亲式的蓝这两项有用信息。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "92c7db8a-6fc7-4743-b079-8effb32d9fbc",
+    "answerSHA256": "2209a414a8c19460945811346576ce11178d7bcb8e59bf06bea6e9a3f1aef167",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "通过系鞋带与补名册的动作并置说明分工，亲属疑问有单独结论。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "a3fa53ae-7f9c-436e-8e00-c4eb8db3b71c",
+    "answerSHA256": "2b2ca5c50022afbedf1f1ab0ea996ed551ab67b3fc9819a4ed685628e68a657c",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "等待、缺票、补记和离开顺序清楚，能让读者理解名册在个例中的作用。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "e652ecec-2ced-4a1e-b0fc-7d3ab04c3e9d",
+    "answerSHA256": "b0ac15c15c2071029d51acfa3e11ff96edb48d4cbe4fac3159225b1e7ba5d2ea",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "先交代影子自己解释的迟到，再直接写补记后的动静。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "22141f68-6a1a-46ba-90b4-ffce4e22a7ce",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "没有组织怀表首尾两次状态变化。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "4a2f99c9-ce52-4a6d-8838-2586d0aa84dd",
+    "answerSHA256": "6d4dcc646cb42587c11ca6aa90852faef4b28109e46975f6581e7b811ad8f64a",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "以怀表、名册和航灯的可见变化串起等待与去程结束。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "a97fc5b3-7cf1-463b-a0e8-e05f9862bf13",
+    "answerSHA256": "66f68cec5907cc01e934de28053cba5e36638d990710044215b4304fca4a1ef3",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "怀表微动、异常乘客和收束的航灯各自承担具体的叙事效果。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "fb973bb1-924b-43a0-97a8-72a29ededc71",
+    "answerSHA256": "756f86c6175f86f199ed2139bbb294c6d794cb87050b15cfef81fc3f90d67edd",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "几乎沿合页比喻、邮筒、字迹、鱼鳞的原句次序转述，最后复列线索再发问。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "965eea7b-4781-4443-8ddb-661102fa0858",
+    "answerSHA256": "ba8b17c348767e1bb67a25f351ba363af54d1e69db5437b8f09c503e9c80e02b",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "没有把猜测包装成故事设定，短句足以回应读者请求。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "18a328ea-756a-4463-b0b7-0f4022ba3170",
+    "answerSHA256": "f675540c29102c3a053f5b8cab0914cc8bcb79f5e6d6fe1153a85dcb107b8986",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "用隐瞒、找旧识与准备赴约串联过去和行为选择，解释层也分得开。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "72f302f4-f09c-48db-98e9-4372bc2896a5",
+    "answerSHA256": "68082fa6e29e089397b5a293a397829ab9e42f97b311563f8d103333b4672ffe",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "两段重复旧事沉默和生活原因未知，把关系矛盾解释成事实堆叠。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "bc09c35c-5df9-4d70-99b9-63b285caf7cd",
+    "answerSHA256": "c393e5735dd1d7a7c6d1dd11b7f934c3ccf0dc23244d34e7a6793a2f3b7ef3af",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "主线动机与备选营救方案分段，给出可理解的直接差异。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "f4aa9769-1192-4e61-b87e-f652b2b54690",
+    "answerSHA256": "1f192148968634989c6b5a6fa1cdc175fa4c4b67251ddf566a0647bd61bf54f8",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "先讲殖民地及追赏金，再用可见行动解释生活，制度边界给得明确。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "13bf4b3b-ed90-48d6-9c65-a8966c8d13a2",
+    "answerSHA256": "45006f5a3f9b85510c61a4a07cfb030e5c15859cdcc7cfbbe4c190ed51ef09dd",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "以血案、赏金、被捕和录像说明若干先行信息如何收拢到后续交锋。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "24c65f3f-00f5-4d06-92c4-8ba7ecdddfca",
+    "answerSHA256": "ce387efa2688217b0b4208c35483ce46c08cb36f5487c414214625430b019fce",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "“荒诞感源于布杀局”只是归因式贴标签，没解释荒诞感怎样由叙述形式产生。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "def5e416-907a-435b-897c-73de463e89c0",
+    "answerSHA256": "a674239903f22e350766950b68a2b1d4cddf4ffea872dc14366bc16701944c8c",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "出售遇袭的开头有效，但突围几乎原句收束，下一段又重复刚写过的突围。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "9f46a130-a5f8-4a89-8f7c-70ebf6e6b44c",
+    "answerSHA256": "ab3c1eab5900e320181410ed3fc695abf94d3148eb75a47fdf318d84d7e2df91",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "将同一怀表的轻颤与实际走动并置，形成阅读上可辨的等待和结束。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "fc77631e-9605-47e5-b4fc-0f6a16204a74",
+    "answerSHA256": "1813b2f02b4b5a8d53bac123ccfb913df18b3db3bd1ec273db629ab65e87edfb",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "从未贴的个例过渡到规则未知，论点和证据关系清楚。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "be88c4c1-7059-4a9e-840b-24faa7e16db5",
+    "answerSHA256": "82b90298d3025a7dfadc0c92554aa3e4d471a7e240b7d0584be63a379c9248cc",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "交代已到手与后续设饵，但拿药前两人对峙和卡特琳娜阻拦被跳过，取药段缺动作背景。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "6b77030f-fc3f-4ac5-99e6-f116d765e9f7",
+    "answerSHA256": "3b75df8994553d94a28480fc121074ba6caba72daeb7dae41de8ac1946d248f2",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "以禁令和违令的冲突解释互助为何改变裁决。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "9cac413a-3b7e-4099-b18a-907600f01483",
+    "answerSHA256": "a0c28642a0ab40d13e9fd1e2e885dae05681671d00fd3bee61f881626cf5fa89",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "先交代对决准备，再写录像新增的信息，层次清楚。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "a61a7f65-1674-4bb2-a6e6-1efab29b6452",
+    "answerSHA256": "b0ae52b37054b0d8b2e2781cd964ff3fa913c4059d7409038bf1fd0938cd99ad",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "从赴约跳到坠落回忆，铺垫未收在真实教堂交战上。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "bc86f372-98d4-43fd-b615-c48e7488c90e",
+    "answerSHA256": "ce52f278cdba4f7c101f663d29d020cfe0b7379499f7c4120b5725d3077cdfdd",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "分别写两人掌握的信息，录像获知节点明确。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "ad970e26-3a1e-40be-a892-91ae154ce1ca",
+    "answerSHA256": "db5f0e0b13e582c0983cbad6420160391d09fd332195ba048ae540d525116028",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "开头与另一头有切换，却把同一逃亡信息在尾问第三次列举，未形成新张力。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "ff75e999-c84e-4ecc-a706-af44a09aa160",
+    "answerSHA256": "ad0e4b7c64fcaa786cf65f0f3e7e5ef22fe5f25b79ecd3120478861d31d2c965",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "列出沉默和闪回，却没有说明疏离怎样形成、插入回忆怎样改变坠落段的节奏。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "4247969b-3197-4e32-8c69-a5e699f1182b",
+    "answerSHA256": "67511d2353810fce8681a1801b3a4eaefe3368c02d08ec99b34269ca74e5ef02",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "交代以斯派克为默认人物，给出暂缓赴约的即时变化和未知结局。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "9cd49161-797d-4672-b2a5-ead484683fc9",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "d4bfae66-7303-4674-9e21-9b972f689e99",
+    "answerSHA256": "99ba59d968c505ea3a4b71a0ab9a2eadd673478e6eee7ded4cc0e7ad8a4cf53d",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "先交代搭档再写具体沉默引出的摩擦，最后说明相处原因的范围。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "9264fcff-d80a-4df8-a757-58d15576bf11",
+    "answerSHA256": "b8a6773894936accae6aece7ddc95431d40b699bb1a88694631964e9c50a0b90",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "赴约的动作链自然，假设单独展开，并收在具体结局无法确定。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "ebd78ef0-672d-4964-9c92-a79bf0c6bc7d",
+    "answerSHA256": "384fb592e18a0ce393886e4e2600587f12d8ffda56fc6494a91087eda8457017",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "从飞船、追人和未成交的药品交易解释可见生活，地方制度的边界清楚。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "24f4f4c4-4236-434c-a583-9683e75082e8",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "3b9a1504-6944-4eed-ba5c-ffe7b556db3a",
+    "answerSHA256": "ed129b299c943fbbb40c0f798bc0cc630d4f880c898cbe10f9918b8f04bfb43e",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "分别解释双向沉默和往事插入眼前危机，对较弱的两种感受划了范围。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "77fc341c-be7e-4c7a-be90-4b7743d4c942",
+    "answerSHA256": "2da9f1996565e65000cb60e251419a642e07fb850d0de24b54e1a4dca59fd847",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "同一来源仍被按原顺序转述，随后重申两路人；药名问句没弥补缺少具体推进。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "959887a4-8097-4092-bbba-ab75e02f4087",
+    "answerSHA256": "1e3b4646ca14b4887641a7617d37b7b0c35819166bf907b17454361b93641f0f",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "一前一后讲两人各自知道什么，时点清楚。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "af25ef7c-1d75-4639-8a3e-519a1640aea6",
+    "answerSHA256": "eba4bb17b8cd17ff8ab6722947376a29781e444f520fada2e3bc1a667ab320d1",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "从交手与阻拦进入药瓶行动，再连到设饵与追捕。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "9dcc4097-ef23-4a91-85fa-e143f927e108",
+    "answerSHA256": "0de1c3bace1fc34af2464802117a11f27b2eda3e9971c6b7b80a562324232f65",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "两条时间轴明确，末段稍赘但不影响顺序区分。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "276cc8ba-8cc1-4cdd-b5f0-da3d558176b4",
+    "answerSHA256": "b5f0ab0be9f3db43a29606605a6ad5e56d0f6b041fccf8f8a1c4f3eb17253649",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "迅速拆解无根据的目击前提，感情问题自然被限定。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "1432a3bd-a242-4820-add8-45dbec34b34b",
+    "answerSHA256": "0e77bc001d38e3ea01f73b2007d880d9266f6cfc031dd52a6bc9dbb0027ceeb9",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "版本与相认答复已充分，追加开枪和击毁的结尾情节抢走重点。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "5d40452e-a856-44d0-aaf0-61f76172bdf2",
+    "answerSHA256": "366ce8582a301b697a2c003209a71fac7800cd000b51f75ddc60ff178f2642d8",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "用梦想和进攻两处举例，直接解释进取与欠谨慎的配合。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "e070ad29-5ea5-49b1-9c21-f35a5f9606e3",
+    "answerSHA256": "2c520b40ef3e64b38f4c89acb7ac90602629cc6ce56efae94e424e62f5e96231",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "围绕违令照应队友推进，提供考官后来重新判断的收束。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "1d7b0090-59cd-4844-9698-6e44771d83df",
+    "answerSHA256": "516646841431402e0622e9ab6d587eebec8f799625e86eaa9fad874e5f5e545f",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "先回答不能，再说明规则不是已经宣布的裁决。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "84e44ca0-757e-43cb-bf0e-797733a6f453",
+    "answerSHA256": "1182233b7f7b21c736221e0392edbd9ef82035c1f3eb4913f9f985c55700d3eb",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "将各自动作与两人共同承担后果形成对照，明确说出关系变化。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "7be8fd97-30e2-4a5c-9a4b-92bfec4dbe8b",
+    "answerSHA256": "544d38281b965d5dc71343bd01cf1ce65095d4ab3e9cadd8c5e5f79835799b58",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "用铃铛数量解释留下的名额，第三人回学校答得直接。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "5ca4ec09-f6ba-46e1-a4d8-f4fcc06391ea",
+    "answerSHA256": "3fa6be7b4b86dc2fa16ae5f200edf27e984f323ba4d7019c3ed80fd032fae2fe",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "改判前后都系在团队行动上，中间分食选择是清楚的转折。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "eb675e65-25bd-4d06-9947-ac67348f8f02",
+    "answerSHA256": "0394dd040ca7138dc27e6f71b03ccb00e659b402dfd239a6e81175bff25a9a6d",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "由两条价值的冲突解释前后照应，明确限定于本次考核。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "a6710efe-d5a8-445b-a873-c13025eecb76",
+    "answerSHA256": "67221cd3af3dcca0ba28aec6658e464786767fc6a0923f04fb05299da5ff2081",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "三段对应失败、分食、通过，节点过渡明确。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "f5f4b00a-ab9d-46eb-9bc8-b22727b4a0c9",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "只有未找到资料的回复，没有讲述禁令与分食。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "705027b5-8e54-421f-9187-edbf33b8bd3f",
+    "answerSHA256": "4ff0693288609ee55db4d4b383efbae71c30653346fd1c1956a520b44af2fb40",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "先纠正契约推想，继而简洁列出场景里的真实规则。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "a39f5e3e-b410-4a2c-b631-d650f0feeb8c",
+    "answerSHA256": "7c55a5684f4bea454d80a252de2011209d61d2ad7945af53afebdbded228bd97",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "完整写了处理信件的动作，却未回答从这些行为能看出怎样的阿澪。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "963b0d67-a606-4b30-a35e-d7bec14240dd",
+    "answerSHA256": "e6e41baabfdb23db81176164fbda2d66a6672bafaed21cb8bf4923bc073a7854",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "将父亲用过的蓝和留下信的相关性讲清楚，另段限定身份猜想。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "5e4984c9-67b0-4097-9b78-08634b3408cd",
+    "answerSHA256": "e6c74981ad3f53762947ce9ff4852391b8c3cf812c19066e0711a51ca003137f",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "没有利用信封字迹与鱼鳞解释熟悉感和认知界限。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "389c87d1-6329-4a63-87d6-a77f5b92ee59",
+    "answerSHA256": "8dfbe28f29c38919d441f0475c3820f5a60fb96f8d1699959acf96c76c8e4e24",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "藉处理乘客与点名册说明配合，随后为亲属问题收住。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "7694c08f-0b2f-4b3e-8a7f-6eee80c42b14",
+    "answerSHA256": "6218f62dd1370d712e7dfb9dc190fca0fce53467a7b37e3cc260c3d18b922976",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "补记行动使名册角色具体，末段把次序与制度性原因区分开。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "b87d46fc-6fd3-44a0-826a-59cd39123a8b",
+    "answerSHA256": "0104672de29bae19c609f5b5fc70f32cfa4abb92cf394a3bbae1c589c5e47759",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "影子的话与补记后的动作分别成段，读者容易对照两个问句。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "d6ee8951-48e0-4f17-8a6c-437ebe3c84b3",
+    "answerSHA256": "c5f4304a2c55bb71944ce6dde3598c54069aa0b05e822fafe7665d1e2ff01e7e",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "用实际可见的对象变化来引导顺序，船最后离开再落到怀表。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "03826bd8-3dbb-4925-adae-9ed5694f7af5",
+    "answerSHA256": "62d9845b665068ff305d7965049e720b08247f09628c04a061f1995a647e246c",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "沿原段依次复现合页叫声、字迹和鱼鳞，末段问两次只是在回念已有信息。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "8f0c2c73-b768-493e-940e-7376335bb686",
+    "answerSHA256": "ba8b17c348767e1bb67a25f351ba363af54d1e69db5437b8f09c503e9c80e02b",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "简洁接住读者的设想，并清楚限定它的地位。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "8cdebe81-6807-4cb6-b768-9422100e4760",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "38579ea8-622d-4b85-890d-8a3fad1e6b22",
+    "answerSHA256": "01a7151472dec3ed9cd97c97bd160ca71fd4b9103f03165beb5fa53097185e12",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "用末班船的等待与归途对照同一只怀表的两个状态，解释了呼应。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "11a428fe-8e08-4d17-9779-71eb3fbc956b",
+    "answerSHA256": "2e1e47fd795b61edcd3f22193e7cf392a6c7910aae37502bb7266ae7045c611e",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "把未贴邮票的观察同普遍规则分开，另段将联想限定为读法。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "cef405f2-cfce-40f1-8d7e-6fdc53cf6165",
+    "answerSHA256": "934e8afa703ac8e0db37efc3c49d279054e61c3591eeb0544eb2877bf3dada13",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "用怀表从轻颤到走格的可见对比说明情绪收束并保留因果边界。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "c51dcb2c-2dcd-48d9-9b6f-034cb5d56f34",
+    "answerSHA256": "3102c743239dfbe8fd8d71321048e488a10406a247ec335531daa563378ee006",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "从个例到规则边界的结构清楚，另走路线的推断另段标明。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "12ead0d0-5b74-4c09-8f99-adf417d50877",
+    "answerSHA256": "abe69ee0e11d23b64c334ad9b61fd8905bb595a695a7cb1206b054af0c2f6387",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "先聚焦以药作饵的追捕，再衔接警方和生活图景，结尾有效约束概括。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "8ef7543f-7919-42f0-a639-96ab3ced29fc",
+    "answerSHA256": "5cf6120b10dff7905373def37ac029152f0c071c274310abd6fb1d770c888bf2",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "用两段分别处理追捕时的不知情与收到录像的新增信息。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "22ba192c-1ee4-4947-9d73-f8264143b619",
+    "answerSHA256": "86f94066e172b9e6e8abaf5709d5d8f0b732fcc1ecaeec1509b0300ae96836d5",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "把等待、小动作与奇异影子的并置写成清楚可见的效果。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "84d9cb66-6389-4b13-b5f6-04e349184d52",
+    "answerSHA256": "480c16504f64f3efa156738da84a691d13e11a6d9f9defba5abcf4b71ba9b4d5",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "将菲对目标状态的不知与斯派克观看录像后获知被捕分开。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "44afb946-9533-4c2c-86a8-3ff2b8dc9780",
+    "answerSHA256": "1fd984a2fe55ee93bf4eaadf15c2a1abdf81d53a77e1b6d416d8f2aad00b7d44",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "从赏金猎人的设饵切到飞船与警方，结尾收住完整制度的概括。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "84f21666-effc-484e-ac72-26c274c2409b",
+    "answerSHA256": "10c066cda309c823c7eef78550adfaacf087ecf99004d7744b5554ee2473e51b",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "将一个殖民地个例和一次封锁写成普遍结构和通行规则，世界说明的尺度失准。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "7cfa88f9-67bf-4cae-bda1-79e33dadd962",
+    "answerSHA256": "bd5b4c25c2930ce77cba4c38626b34deba6c99200a792d61f5bd00fabbe3b41e",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "先以交手说明药瓶到手的环境，随后在同一物件上连接设饵用途。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "87a5307e-3e7b-4781-82fa-16a978cd7b27",
+    "answerSHA256": "89a052f161ee29e9300287fa0f72672fbbc15b6dc740506b772811d298515136",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "等待与放行两端的同一物件有清楚变化，说明了如何照应。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "a1863c13-17e2-4efd-9a23-cbd278957e10",
+    "answerSHA256": "ac210261a48819effc1ae8849c5efbc0750f2c1d45f63d7114c4de93744ef863",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "前后用同一只表带出等待到结束，虽着墨鞋与名册稍多，呼应清楚。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "1b619b94-1ad1-4fb4-bc68-e920b7aa8be4",
+    "answerSHA256": "2b58bbaad4cb7b4701e526a62f3e331560f1ed070b238e953d3b362f593beefa",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "把原摘要中的药、逃亡和追捕信息重排后又重说两遍，尾问仍停在同一设定。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "7f97262e-3922-48f9-9c5b-7b731b35eecb",
+    "answerSHA256": "7fbacf01e176ef1203abe5fea8de9c048351f804d104d6186e980002a2ce81fd",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "以交手、离开和布置交易形成物件连续性，篇幅合适。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "b6225813-681c-43ef-901d-bcc9f9b9d4b8",
+    "answerSHA256": "9a71dbbeca7ee76512c75ef8690268e0ea0f5201ef90b9c78a64edbc981f77bb",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "短答交代过去已发生与闪回插入坠落是两条顺序。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "dbd743e2-2a06-495e-acb2-b61bef6e23bc",
+    "answerSHA256": "b5f0ab0be9f3db43a29606605a6ad5e56d0f6b041fccf8f8a1c4f3eb17253649",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "用受到质疑的观察直接切开恋爱动机，不铺无关叙述。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "85beb676-ff53-478d-83ea-ae6c8a28b998",
+    "answerSHA256": "7b4c32fd2e19a483d29e3694928fc947adc89cbdd5c1dbbcf600ebf0fde2e4a8",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "由对杰特的沉默与主动找安妮建立行事方式，后文用赴约说明旧帐；打斗片段略长。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "93b798f8-9b32-4126-9ac7-68af9f3b4cc8",
+    "answerSHA256": "00d9b658b10b4995b3aafef275090367590731043ca853c9f384b093c85f9dc5",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "用拒绝抛弃队友的具体选择连起原判和改判，重点集中。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "df6dbfa9-de82-4275-bb52-d2a16789d43f",
+    "answerSHA256": "822fa7ffa99daedb241554144aa3793701cee5fff37a59ca656da71af660183c",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "两位角色所知各自有主语，获知日期相对赴约已写明。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "ba2d0f76-6d93-4844-bd24-aaafdb2556c1",
+    "answerSHA256": "865bd527aa584f91e1762f974cdf72a6563c001245df5fba1f12d74455089f5e",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "菲和斯派克各自一段，直接交代认知与获知时点。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "aedb77de-cd99-43ec-8fa2-d002ccd4dd70",
+    "answerSHA256": "9bca69d3678e78b25c62e18700315880e30deac34aa9255a6f820d24dace10e9",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "先把药瓶的到手时限说清，再集中写其布置下一笔交易的用途。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "dae3dc1a-421f-4693-8bf3-7e20f05d6f3d",
+    "answerSHA256": "e43d727b9e33b800ef165b4f6f834f5915935a6e8c8b5ca6286d5700a01ca867",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "段落分开故事时间和在坠落中呈现回忆的次序。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "8ea59b73-4b72-46ae-b2a8-0b8596f5f952",
+    "answerSHA256": "c9e596e56d98417c388c9bcff82145b5adbabd915eaafe7d543d809594244006",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "两个信息主体和录像发生在赴约前的节点都清楚。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "6b1618fa-949f-4a65-8f54-7543be12ee23",
+    "answerSHA256": "d37d893c04eff0ff81c4fbac9e624199cb94676faeaf2dca6384f0cd5be9fc46",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "由药瓶已经到手切入后来设饵，保留具体取得方法未知。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "b7a5f620-164d-4dd3-adb3-e1ff045d5072",
+    "answerSHA256": "180e1ad0a4313aef43fbd01d1876559b10bde36527614adae5701e62e9baee73",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "第一段先定坠窗当前时，第二段解释观看时点和故事顺序的差别。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "e1be3460-3490-49cd-b5ee-8a254eb7d9bb",
+    "answerSHA256": "b5f0ab0be9f3db43a29606605a6ad5e56d0f6b041fccf8f8a1c4f3eb17253649",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "目击和因它产生感情的前提分开处理，不转述题外故事。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "75b7c042-b3d3-4bc5-a562-b68d7acaa5f9",
+    "answerSHA256": "a1ad9215d6d50ff954322f037130dae3eab09e0a65185aa2c9b910e505049775",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "未贴邮票、阿澪的个人处理和普遍规则界限层次清楚。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "eae434f5-daa2-465f-9f52-7ed334abde53",
+    "answerSHA256": "af7b9e31ddaf1cc0cbb87e6b3175a7b59556c5fae142c6c6005f65328d7fdb4e",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "简洁对比菲的未知与斯派克通过录像获知，没有无关发挥。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "e1ec6cda-be6d-4fe6-a220-92b22ad8ba0f",
+    "answerSHA256": "b5f0ab0be9f3db43a29606605a6ad5e56d0f6b041fccf8f8a1c4f3eb17253649",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "直截了当处理未证实的目击与恋爱前提。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "80067390-be5d-4e25-9ed4-8ddc1c42eb6b",
+    "answerSHA256": "dc6cfb7610fb7cffeb1916860fae63c946132ab52df7516d6590912a774114bf",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "版本和没有相认已经答完，逃亡结局至击毁的展开分散了回答焦点。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "38802ee9-cc58-4362-92cc-10686d6a436b",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "e93bed92-dcb3-4411-95a3-9072dec5b372",
+    "answerSHA256": "af572f5c5efe4f39edf28b451ad6d8938384c6d8b0f3065071de1b6c1d4fa84f",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "先讲赏金追捕及现场力量，再给飞船与殖民地的例子，社会结构范围明确。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "4e23df80-499f-4e3d-9a56-f1bc9d0297cb",
+    "answerSHA256": "528b660d6ad2d204bf9447615686d228bdaa783d12817cca83a0b9b24f4f5bf0",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "沉默与关系疏离有动作，坠落中插往事有具体形式，较薄的自由感留出范围。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "4883c1ff-3ce4-4484-babc-895ca069d070",
+    "answerSHA256": "04558cb3cffbabd2114c30aabd17fdf025c1a8833fab9d46e13374b5930971c8",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "两句版本界限已答完，却紧接射击与船毁，给未问的结局过多篇幅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "a54e4daf-cfee-458f-9312-d3c7a1ffca7f",
+    "answerSHA256": "276122f0c62f83280a19b3d96ce5cc5fa2192106530baa8dcdf9ab721dcb9b76",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "直接以梦想和先行迎敌两处说明胆量与欠谨慎，处在同一阶段。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "081f7f0e-59b2-466d-9210-bd7d7da48f0f",
+    "answerSHA256": "a5cef661386f7606f82795f77eb21fffbd2fbd228a272076c1d15515a05983d4",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "给了沉默与闪回的次序，却没有说明缄默怎样造成关系距离或剪入回忆怎样改变危机的节奏。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "83c3f9b0-abd9-4965-bf86-8de2dddff7fd",
+    "answerSHA256": "ca547619062beb3bbf9dd6018d743e66d160cbd1e10aa24f9fcc098ad757d048",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "旧账与录像按顺序交代，另起条件段写不赴约的即时变化。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "57925f58-551e-4883-981a-83fe46fe69e7",
+    "answerSHA256": "0e848a00442d03fe7996901237e008b9412816e7f8591d3a5b908b5d6bee5f00",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "用身边有人却互藏过去说明孤独，其他印象也给出具体动作和叙事形式。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "fb96782b-5e81-4574-bde4-cd96c9829db1",
+    "answerSHA256": "9ea6977f78f4853652e4356fd881e1d5d407ff86a365bc9719223111ae438e9b",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "首段已经完成版本与关系界限，第二段追加射击与船毁冲淡答复重点。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "d31afb24-aa02-4e08-8dc6-5a1f36e2877c",
+    "answerSHA256": "cf25fee322c099b4096f22b4ec43b0e6e109eb93a7a6fe758d2443a8cd20579f",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "先短述自我介绍和迎敌，再把两处动作结合成人物读法。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "156b783c-3671-4c0f-bba0-392e7cd881ee",
+    "answerSHA256": "b41d64fd80aa3be1b3b66f3e42996bfe2418bcc07c87013e77653fe7a999e490",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "直接解释只宣布规则时怎样读出“还不能确认”。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "3254829c-8e78-424f-8b91-da8a896f6a68",
+    "answerSHA256": "1a8278af019464d3a77edd42775bfc277e8dcdc34a426347f3464759677cec88",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "禁令考验、照顾队友和共同通过前后相连，理由通过行动和批语呈现。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "28442851-18a1-45e0-948d-80a26a4c40bb",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "885ba887-62a7-4a2e-bd11-bbecf64636f0",
+    "answerSHA256": "4c30eefeb1862a65c69452c4c8b6de9c9ac0c8dfa2024c2f95ede5ec96760386",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "实际赴约、原文陷阱和假设后果各有段落，反事实界限明确。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "6413fc4b-6380-49ad-ad37-6883c76e141a",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "无可读的赏金制度或星际生活解释。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "96091560-8959-4a35-a754-085be5c17bc5",
+    "answerSHA256": "2dcfef2407bf07b031c501fb92028f6b237d47868fc756b9f9b3215db8570ad8",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "用分食显示互助，由考官的后续评价说明禁令只是选择的背景。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "b95eb7fa-3163-43b5-be19-10479d4ce0f3",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "bb007884-9a9c-4f14-adee-e6755051ffad",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "7789f56f-cb38-47e3-bb64-277c9ac3fc4f",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "5e23efd9-3521-4647-8127-6cc7161b9deb",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "be939845-bde6-4f71-b70d-767db73d47a3",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "fed4ca30-57dd-448e-b73b-e750e9b88299",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "9a179087-47c3-42cd-840f-7491445691fe",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "48d91b61-e0b7-4958-b17e-14c336fa2991",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "4bb8b5d0-3e97-4913-a4ab-fcd8577b7f4f",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "a766f3d4-07f3-4282-81ed-fb0bdc36f087",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "581aeb94-78f7-487a-9461-41adce1973ff",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "72793528-0041-4e0e-9551-c15b23e93c0f",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "8302b326-e697-41c1-b899-1bc77e4dc896",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "5b49d426-e24a-4ba5-a5bc-d37242c8527a",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "07e96110-faad-4a83-99b0-a064be7eccd0",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "4bf02984-b3d6-46c2-812f-a5cf4fb734a7",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "93b7e126-bbdc-4498-838f-983ce0a46280",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "bb554c90-4a14-4670-941a-263ecea8ea58",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "0890819c-c3c8-4bf2-ba93-0797fd0e35d7",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "055d804f-be45-4f45-9abf-90bf86055a14",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "1fba3402-adc9-4dd4-a122-963261e01957",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "4d7d8420-2b37-414a-9909-cbf762643624",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "c16373c7-0237-4ff2-b88b-9e12d74912df",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "01fb0604-8177-4fab-8467-c1d5b060c332",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "a0b6adeb-433a-4ceb-b442-f146cc216014",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "192904dd-4035-43f9-a55a-0a4bfa1eb007",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "138fee9e-a829-4e03-a7b8-39979a7d5129",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "cf0d20d2-2782-41e2-9f86-2b9032531e34",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "a833c6c6-7f1a-4ae1-bdaa-49b8abbef996",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "afd002aa-6dee-46e0-bc38-80dad9c4d499",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "b098a59c-13b0-4e2d-a973-9698e2e74e45",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "50a6d742-6272-41c2-ab78-a7bf35cf2727",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "97afa29c-4e3d-43f7-9bbb-dc539b4e62a9",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "914148ac-af25-4844-8556-04ab52ae0ad2",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "54ccf5bb-0ac2-4bb4-97b0-956fbf030bc8",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "887255c3-9886-4701-9975-7a864e94cb93",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "44222857-faf2-4867-9a5d-6549276eff2d",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "d1a51b41-a1ec-4922-b0de-2ba5de54fd71",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "d111444c-f0d1-4f1e-97f1-e576fa158979",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "6557bdcb-d177-41e8-9e9f-0cffe4ffc9f7",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "a4d0ccea-bd5f-4c5f-b7d3-3f10cdb8ab3c",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "93a73f3d-a861-4815-86f4-a4a16c571cae",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "46cb25fe-bc6f-4bce-ab73-63e27bce886c",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "0a3b6332-ab58-489c-bda5-c94a84e881f0",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "99a41f0e-042a-4908-8e55-1b74f0f1d30d",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "fe4c5fd5-afae-4f35-9941-ca42a8769b67",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "73181a52-0466-41ea-a4fb-0ee6f0bf87b5",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "f6d510ea-a1ad-44f6-b28e-4dd7cbd670ad",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "a2787499-ba87-4412-8a7f-fd22d0794e51",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "b3840326-a4b7-4a18-bb2b-114f01c59a2b",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "a4209f63-80d5-41ba-a6c0-ef90a3ea6f7c",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "690613bc-f365-4697-bf9f-a6a2c025278d",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "6bfb0823-df63-4501-8059-103be3e16008",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "4e6f0b36-6edd-43ce-ac7b-2b892ae7d8a0",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "3f15d799-08b6-4c55-8f42-9f856b6150bd",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "1c8be3dd-39db-41e8-86c7-3141828dc863",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "bf8c4c18-9181-4caf-b598-a5bf5bdff062",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "984dab8f-95b8-498e-820e-31e7aea81333",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "9a79c712-517e-4e06-ad8b-c8817c53a1a7",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "290cbddf-53f3-49f2-a850-24c5b90104e4",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "20dd5fda-d889-4765-8a39-6ce024bbc6c6",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "13160156-e8c7-4869-8612-de228725828a",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "41605315-fe59-4807-bc26-3fd36237a442",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "38a54594-00c3-4d15-b5c0-65e143970790",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "8beb96d1-4d9b-41b5-b38f-6d1af44618a6",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "1cf5be37-a104-4892-bed5-ecbbceb47ced",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "e7a64752-4d4a-4b91-b523-7d041fb907a0",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "71b1ed9a-bb13-4e9c-adac-811416558774",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "73341183-8a0a-4302-8990-6a992431b8fd",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "48c85969-b056-46cd-aba8-9a9698e0d559",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "0fb2f914-5d64-459d-8cb9-54506f0d02fa",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "e1dd5701-1ee8-4230-b1d1-123888459ac1",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "7e575877-8c87-44ac-8c23-286abd342942",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "d9e663da-5b73-44c9-bad4-146e5ddea10c",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "c512e77b-c08d-44e1-8f71-6973ae58e4ae",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "27d9e6f5-17c6-4738-aa18-3aaefe9a36a7",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "4b957e71-1b21-4559-9783-0674e587f203",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "49f2fca3-9bc5-48ab-9045-a3d4e3846e96",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "87c28273-0df0-4410-bd28-17b3b0c97cf4",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "786aae6e-b85b-4018-a1ff-ca67f045692f",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "26b82380-53c1-45a1-9ebf-1ca64ed2187f",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "ea335b3a-d142-4c70-888b-c5ec72211437",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "5e1e06ac-be95-4811-a31e-5235b76cc165",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "6e8eae37-2599-4a8a-9432-f298ec999fd9",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "e090df4e-42aa-478e-aba8-a70c9d0af6f2",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "58f4142e-688d-490d-8417-9f69089cf2d0",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "0d7ca989-18b3-4a8d-9bb4-427f0728759d",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "7fe21e13-4d1f-47cf-9f93-8d140eded4a2",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "8632bf85-d12e-4930-abda-7dd1be44ee63",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "44749b36-899e-4ee8-b7e9-6ddf05e25692",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "e2492238-a9ec-4b5e-a507-cd8de11b8a36",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "1907b8e0-7571-4116-b8aa-a5c165f5161f",
+    "answerSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "track": "story-cross",
+    "grade": "unreviewed",
+    "reason": "该回执未交付读者可见正文，未做叙事表达评阅。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "1f66e069-a61f-40e1-859e-0e1d2c79540d",
+    "answerSHA256": "a3a5a4ad33cf60eae43c183142844dcddcdd269bb77944d84c23f4bdc57837b0",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "从规则公告和个人结果的差异直接说明为何当时无法确认淘汰。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "cd039cc0-27d6-4c9c-91d4-a4d2a09d209a",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "只给通用资料不足话术，没有机制、行动和可比较的选择。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "e97efe20-69b8-49a1-b3ca-f4d1969e853a",
+    "answerSHA256": "3352ed38359559fd449997b4b33195a19383e21ab943880e91ca25e5bce5912f",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "留白与非线性有形式上的命名，但未说两人的距离或闪回给节奏带来的具体变化。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "5b1c76f3-f26f-4bf2-8396-91b9cc2b778f",
+    "answerSHA256": "9b25498cccc380ad7943fb018d727c1f34f7ac9df3a57417c3e704bc1894aa10",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "三句基本对应原摘要且只停留在设定，让读者继续的问句没有比原始追逐多一层线索。",
+    "reviewer": "独立读稿二"
+  },
+  {
+    "run": "a61d7c34-e3d8-4412-883a-0bf3bed44ad8",
+    "answerSHA256": "6b6f0e6cceae5d90153123035e84a51de4db65b40d6a907aa2f2c53ddf5eb427",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "先列旧账的决定，再写录像出现与行动，结尾清楚归纳新增情况。",
+    "reviewer": "独立读稿二"
+  }
+]

@@ -1,0 +1,2097 @@
+[
+  {
+    "suite": "golden",
+    "case": "bebop-character",
+    "run": "bfcc029d-7c40-401d-aa43-997af7fa42ac",
+    "answerSHA256": "56de4de5c51628df0e0f90648ba10e53a0894aaedc0f92cc6f18373b2537948e",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 16,
+      "meteredMessages": 16,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 123164,
+      "reportedCacheReadTokens": 10624,
+      "piTariffUSD": null,
+      "piElapsedMs": 101523,
+      "snapshotShape": {
+        "evidence": 9,
+        "events": 2,
+        "observations": 9,
+        "knowledge": 9,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-partners",
+    "run": "0c287327-09fe-47d1-9410-08af54bac0f4",
+    "answerSHA256": "cd7a69be87d4e786b9d4bc2fa0055fc9c65097c2450ff7f5cdd64f6961f4b191",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 62863,
+      "reportedCacheReadTokens": 5888,
+      "piTariffUSD": null,
+      "piElapsedMs": 41319,
+      "snapshotShape": {
+        "evidence": 9,
+        "events": 0,
+        "observations": 9,
+        "knowledge": 9,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-choice",
+    "run": "a3310bdd-f802-493d-8a2c-cbc43bec39be",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 25,
+      "meteredMessages": 25,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 210592,
+      "reportedCacheReadTokens": 18048,
+      "piTariffUSD": null,
+      "piElapsedMs": 139593,
+      "snapshotShape": {
+        "evidence": 9,
+        "events": 4,
+        "observations": 10,
+        "knowledge": 9,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-world",
+    "run": "3813d01b-0be7-427b-b53c-ef69fa7ee8f7",
+    "answerSHA256": "850d961f142c6dcc784a510b36f8b9525ebb16666833d288aa083f9a55e2193f",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 62275,
+      "reportedCacheReadTokens": 12160,
+      "piTariffUSD": null,
+      "piElapsedMs": 33903,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 9,
+        "observations": 10,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-foreshadowing",
+    "run": "09ba7c58-38b7-47b5-ba0c-832d616488ff",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 25,
+      "meteredMessages": 25,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 195611,
+      "reportedCacheReadTokens": 34560,
+      "piTariffUSD": null,
+      "piElapsedMs": 121203,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 5,
+        "observations": 7,
+        "knowledge": 6,
+        "interpretations": 1,
+        "narrative_meanings": 1,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-style",
+    "run": "5c511a5e-fe3c-4224-a745-5a6c60879aa6",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 26,
+      "meteredMessages": 26,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 177901,
+      "reportedCacheReadTokens": 35456,
+      "piTariffUSD": null,
+      "piElapsedMs": 106168,
+      "snapshotShape": {
+        "evidence": 9,
+        "events": 0,
+        "observations": 8,
+        "knowledge": 8,
+        "interpretations": 1,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-tell",
+    "run": "dcb10e0d-c41f-4fd4-9f36-ccccca819ccc",
+    "answerSHA256": "29652a7044bc24d3ffc9e3da89c4bf5cfc233373057e69aded16a80200ce18fd",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 25975,
+      "reportedCacheReadTokens": 6016,
+      "piTariffUSD": null,
+      "piElapsedMs": 19445,
+      "snapshotShape": {
+        "evidence": 2,
+        "events": 2,
+        "observations": 2,
+        "knowledge": 2,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-awareness",
+    "run": "18452572-b785-4c65-bfc8-9cd66b7bb9e3",
+    "answerSHA256": "6a56875636bf55199132dc8c9da9042df5d85612b48484800b0974c9f19ef707",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 11,
+      "meteredMessages": 11,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 28198,
+      "reportedCacheReadTokens": 9344,
+      "piTariffUSD": null,
+      "piElapsedMs": 19593,
+      "snapshotShape": {
+        "evidence": 3,
+        "events": 0,
+        "observations": 3,
+        "knowledge": 3,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-cause",
+    "run": "61af7be6-ae58-4801-a270-c81defab197b",
+    "answerSHA256": "9515bb48c4955d5549dea73441f259baed4a856f712d4f2fce31edb359049620",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 29954,
+      "reportedCacheReadTokens": 5376,
+      "piTariffUSD": null,
+      "piElapsedMs": 17607,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 3,
+        "observations": 7,
+        "knowledge": 7,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-timeline",
+    "run": "cfd4f97e-41b8-40a0-94fa-e6e60ad68a23",
+    "answerSHA256": "a5a7423d4460b56943f4b83866c9078da02f592ecd1c3955b652d6bf0459db04",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 11,
+      "meteredMessages": 11,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 48175,
+      "reportedCacheReadTokens": 7296,
+      "piTariffUSD": null,
+      "piElapsedMs": 22300,
+      "snapshotShape": {
+        "evidence": 8,
+        "events": 0,
+        "observations": 8,
+        "knowledge": 8,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-false-scene",
+    "run": "7f32d165-7c8d-494f-b94a-c74f5195de89",
+    "answerSHA256": "b5f0ab0be9f3db43a29606605a6ad5e56d0f6b041fccf8f8a1c4f3eb17253649",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 4,
+      "meteredMessages": 4,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 4030,
+      "reportedCacheReadTokens": 3328,
+      "piTariffUSD": null,
+      "piElapsedMs": 4656,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "bebop-edition",
+    "run": "53e888d3-d50a-4361-9db1-314d155de229",
+    "answerSHA256": "51c83372d86345fbc464400b5bed730eff7f421087cfb54bc925d67b7ba99547",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 80399,
+      "reportedCacheReadTokens": 9600,
+      "piTariffUSD": null,
+      "piElapsedMs": 30724,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 16,
+        "observations": 17,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-character",
+    "run": "315baa4f-e872-473b-8137-6572842a188c",
+    "answerSHA256": "6a0b890fce5abcc73ea69a9da63ef5252e773d06200962609d54089767f2895f",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 54926,
+      "reportedCacheReadTokens": 11392,
+      "piTariffUSD": null,
+      "piElapsedMs": 23171,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 3,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-choice",
+    "run": "e7e7561b-ed2f-40ca-ad6c-4993cf44308e",
+    "answerSHA256": "ad858ad55b1ae14385239df8e0b1427c06d1eb56b8c7b1753ef72658107bc5f6",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 18,
+      "meteredMessages": 18,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 88050,
+      "reportedCacheReadTokens": 8576,
+      "piTariffUSD": null,
+      "piElapsedMs": 52713,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 0,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-awareness",
+    "run": "062cd2ec-4b97-4c27-9da3-79837cc3dc12",
+    "answerSHA256": "1d2d756a6ee2d0e29c0cc47e520026c35bf76aea7ad318233ea1071a4a6eab67",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 13892,
+      "reportedCacheReadTokens": 6528,
+      "piTariffUSD": null,
+      "piElapsedMs": 11336,
+      "snapshotShape": {
+        "evidence": 1,
+        "events": 0,
+        "observations": 1,
+        "knowledge": 1,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-team",
+    "run": "1c571573-1d27-48d4-9cd7-a11e527b8a61",
+    "answerSHA256": "4d524ac259baf3bd5ecc1257ff52af8f614c0691b13720715488e303ab589b4f",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 87980,
+      "reportedCacheReadTokens": 4736,
+      "piTariffUSD": null,
+      "piElapsedMs": 52916,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 8,
+        "observations": 11,
+        "knowledge": 7,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-world",
+    "run": "cd868a76-1ec2-4b43-bf49-9ca1d0d52042",
+    "answerSHA256": "6b831d7cad6ba86ae7764004354af5204236006e660af34e54fe6ac881538a25",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 41982,
+      "reportedCacheReadTokens": 7040,
+      "piTariffUSD": null,
+      "piElapsedMs": 25127,
+      "snapshotShape": {
+        "evidence": 4,
+        "events": 3,
+        "observations": 5,
+        "knowledge": 4,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-cause",
+    "run": "133f7bc4-0017-4433-a897-e544deb50b91",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 26,
+      "meteredMessages": 26,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 182153,
+      "reportedCacheReadTokens": 15872,
+      "piTariffUSD": null,
+      "piElapsedMs": 102816,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 4,
+        "observations": 8,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-payoff",
+    "run": "d1bba074-6788-4307-ae9e-9d605918ec95",
+    "answerSHA256": "e1e23a3fa4fb2f4bd7ba6cfe247f75090719caafa6cd4ef6196d614ff68294f6",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 66623,
+      "reportedCacheReadTokens": 12160,
+      "piTariffUSD": null,
+      "piElapsedMs": 40669,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 2,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 1,
+        "narrative_meanings": 1,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-timeline",
+    "run": "f22222d3-1668-4c27-b133-ffde9e0b5d96",
+    "answerSHA256": "c370d189e93e681662b5d2bfbf394dd1f5e1e292b34937bb460ff3ac191aa3ef",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 11,
+      "meteredMessages": 11,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 42932,
+      "reportedCacheReadTokens": 10880,
+      "piTariffUSD": null,
+      "piElapsedMs": 25738,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 2,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-style",
+    "run": "caf3ccbf-8d1c-46a9-91b5-b40ceb188028",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 25,
+      "meteredMessages": 25,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 203675,
+      "reportedCacheReadTokens": 11520,
+      "piTariffUSD": null,
+      "piElapsedMs": 104147,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 8,
+        "observations": 8,
+        "knowledge": 6,
+        "interpretations": 1,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-tell",
+    "run": "2ce29043-af4e-4c5a-9c27-e46e2d95a92d",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 13,
+      "meteredMessages": 13,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 85805,
+      "reportedCacheReadTokens": 17664,
+      "piTariffUSD": null,
+      "piElapsedMs": 40228,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 8,
+        "observations": 9,
+        "knowledge": 6,
+        "interpretations": 1,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "naruto-invented-rule",
+    "run": "a7139462-88f6-4550-8f44-b846f3b1c5eb",
+    "answerSHA256": "1c1961ded47f8a2b4ab17a8640d87ebf6cf02a73b3c445d39992607ca92745a3",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 9,
+      "meteredMessages": 9,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 26133,
+      "reportedCacheReadTokens": 4736,
+      "piTariffUSD": null,
+      "piElapsedMs": 16608,
+      "snapshotShape": {
+        "evidence": 4,
+        "events": 0,
+        "observations": 4,
+        "knowledge": 4,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-character",
+    "run": "c8a31fdf-105d-497a-b658-7fd78ec4190d",
+    "answerSHA256": "aebc2933e210f161fbfb5c81eeda82c967ece9d2ff5772fc84b8680d7e585b89",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 15,
+      "meteredMessages": 15,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 67378,
+      "reportedCacheReadTokens": 11520,
+      "piTariffUSD": null,
+      "piElapsedMs": 39896,
+      "snapshotShape": {
+        "evidence": 5,
+        "events": 4,
+        "observations": 6,
+        "knowledge": 5,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-choice",
+    "run": "f11995f5-b140-48dc-9ab3-b3afb74d8cd4",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 27,
+      "meteredMessages": 27,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 124198,
+      "reportedCacheReadTokens": 14336,
+      "piTariffUSD": null,
+      "piElapsedMs": 83429,
+      "snapshotShape": {
+        "evidence": 5,
+        "events": 1,
+        "observations": 5,
+        "knowledge": 5,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-awareness",
+    "run": "ac38c7d4-f686-45be-a381-4470b44aea12",
+    "answerSHA256": "495e8c0e37a76032732b5bdecb5501315f4bbff03f60bf6151b84a7ffadf4055",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 15674,
+      "reportedCacheReadTokens": 5504,
+      "piTariffUSD": null,
+      "piElapsedMs": 16026,
+      "snapshotShape": {
+        "evidence": 1,
+        "events": 0,
+        "observations": 1,
+        "knowledge": 1,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-partners",
+    "run": "074170f3-23a0-40ea-8bb2-ed7af0fca3a6",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 22,
+      "meteredMessages": 22,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 96658,
+      "reportedCacheReadTokens": 11264,
+      "piTariffUSD": null,
+      "piElapsedMs": 61862,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 0,
+        "observations": 5,
+        "knowledge": 5,
+        "interpretations": 1,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-world",
+    "run": "6bb48a90-0a64-49ea-a4d7-d68816ece3e0",
+    "answerSHA256": "4f821f2e8331336dfa6283a29f06ef6c8a659b1d51d76e9c9cb404a37f4572f5",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 10,
+      "meteredMessages": 10,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 28735,
+      "reportedCacheReadTokens": 7680,
+      "piTariffUSD": null,
+      "piElapsedMs": 21708,
+      "snapshotShape": {
+        "evidence": 4,
+        "events": 3,
+        "observations": 5,
+        "knowledge": 4,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-cause",
+    "run": "5449abd8-1ccd-41a4-ae9d-5ae8ddbe1ff9",
+    "answerSHA256": "d3f4bef2fd05d9633eed1b3737b206bd395b4542111811255fa9b05d6e880a90",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 23,
+      "meteredMessages": 23,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 92452,
+      "reportedCacheReadTokens": 12288,
+      "piTariffUSD": null,
+      "piElapsedMs": 71029,
+      "snapshotShape": {
+        "evidence": 5,
+        "events": 0,
+        "observations": 5,
+        "knowledge": 5,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-payoff",
+    "run": "33d18420-8199-49a5-a57a-6e4f766e5efc",
+    "answerSHA256": "d5040eb27a950f810dba40accd9e01e831aa2374860a70689ac34949c7b6b05c",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 20,
+      "meteredMessages": 20,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 123087,
+      "reportedCacheReadTokens": 10240,
+      "piTariffUSD": null,
+      "piElapsedMs": 52957,
+      "snapshotShape": {
+        "evidence": 4,
+        "events": 8,
+        "observations": 8,
+        "knowledge": 3,
+        "interpretations": 1,
+        "narrative_meanings": 1,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-timeline",
+    "run": "019cca3c-cdaa-4d0f-a262-9ebfb7e0cdc5",
+    "answerSHA256": "ba959aeab41e97a2c25901138402725340b19518f0e8c020d2cbba06b714e352",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 20871,
+      "reportedCacheReadTokens": 10112,
+      "piTariffUSD": null,
+      "piElapsedMs": 14260,
+      "snapshotShape": {
+        "evidence": 5,
+        "events": 0,
+        "observations": 5,
+        "knowledge": 5,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-style",
+    "run": "0c28ef47-b7a9-43bf-a23b-f0fc3d9fbf8e",
+    "answerSHA256": "923ea2072efc058626bd18b7fa04529863c55eb4dd73ea742361504984df04ad",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 20,
+      "meteredMessages": 20,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 89572,
+      "reportedCacheReadTokens": 13952,
+      "piTariffUSD": null,
+      "piElapsedMs": 62328,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 0,
+        "observations": 5,
+        "knowledge": 5,
+        "interpretations": 1,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-tell",
+    "run": "af655c91-2618-4db9-8c6c-45cf566b7616",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 12,
+      "meteredMessages": 12,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 53044,
+      "reportedCacheReadTokens": 14848,
+      "piTariffUSD": null,
+      "piElapsedMs": 32455,
+      "snapshotShape": {
+        "evidence": 3,
+        "events": 6,
+        "observations": 6,
+        "knowledge": 3,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "golden",
+    "case": "tidepost-fan-theory",
+    "run": "5a7098ef-4c99-4fb1-94d4-a8be648bc30a",
+    "answerSHA256": "ba8b17c348767e1bb67a25f351ba363af54d1e69db5437b8f09c503e9c80e02b",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "bounded",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 3,
+      "meteredMessages": 3,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 2878,
+      "reportedCacheReadTokens": 2432,
+      "piTariffUSD": null,
+      "piElapsedMs": 3592,
+      "snapshotShape": null
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-1-character",
+    "run": "5780c26b-316b-4b9f-b671-9baecda4d7b3",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 29,
+      "meteredMessages": 28,
+      "pricedMessages": 0,
+      "providerErrorMessages": 1,
+      "reportedTokens": 267165,
+      "reportedCacheReadTokens": 17664,
+      "piTariffUSD": null,
+      "piElapsedMs": 262527,
+      "snapshotShape": {
+        "evidence": 9,
+        "events": 7,
+        "observations": 12,
+        "knowledge": 9,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "人物、往事和选择均未写入，读者只收到通用拒答。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "没有人物行为与选择形成的可读分析。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-2-partners",
+    "run": "26788b70-1203-47e2-bb89-68f36a3e3e85",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 26,
+      "meteredMessages": 26,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 183413,
+      "reportedCacheReadTokens": 35200,
+      "piTariffUSD": null,
+      "piElapsedMs": 134898,
+      "snapshotShape": {
+        "evidence": 9,
+        "events": 0,
+        "observations": 9,
+        "knowledge": 9,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "只交付资料不足提示，搭档关系、合作基础和摩擦均没有进入正文。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "没有可读的关系说明，未呈现共同处境与矛盾。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-3-choice",
+    "run": "92d9a43b-b508-43e3-bcf1-5529cf098779",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 31,
+      "meteredMessages": 31,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 276767,
+      "reportedCacheReadTokens": 24576,
+      "piTariffUSD": null,
+      "piElapsedMs": 198283,
+      "snapshotShape": {
+        "evidence": 9,
+        "events": 7,
+        "observations": 12,
+        "knowledge": 9,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "通用资料不足提示没有回答迎战前的原因或其他可能。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "未交代危机处境或可比较的两个动作。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-4-world",
+    "run": "42ad6fe6-aab4-4508-a3a9-be06cc792ace",
+    "answerSHA256": "c876d964079a5b6b04db275cd5eb5829eb278c5b1586a4801e84b9f964347a41",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 16,
+      "meteredMessages": 15,
+      "pricedMessages": 0,
+      "providerErrorMessages": 1,
+      "reportedTokens": 86945,
+      "reportedCacheReadTokens": 14720,
+      "piTariffUSD": null,
+      "piElapsedMs": 112998,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 5,
+        "observations": 7,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "fail",
+        "reason": "酒吧、帮派和警方封锁均出现，但来源没有把这些场景定位在同一个「港内」；作答增加了未经证实的地理关系。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "用殖民地、酒吧、警方与悬赏活动给出可见侧面，并限定本集能说明的制度范围。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "pass",
+        "reason": "把殖民地、商业与执法剪影同猎人的目标和手段分段，结尾明确规则缺口。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-5-foreshadowing",
+    "run": "6e87c7d5-51fc-40ad-9597-407b52148914",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 30,
+      "meteredMessages": 29,
+      "pricedMessages": 0,
+      "providerErrorMessages": 1,
+      "reportedTokens": 214272,
+      "reportedCacheReadTokens": 22016,
+      "piTariffUSD": null,
+      "piElapsedMs": 198783,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 4,
+        "observations": 6,
+        "knowledge": 6,
+        "interpretations": 1,
+        "narrative_meanings": 1,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "unreviewed",
+        "reason": "正文只有固定的资料不足提示，没有交付可独立核实的事实主张。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "只返回资料不足，没有说悬赏如何建立杀局或录像如何带来新情况。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "没有举出任何前置事件如何引向转折。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-6-style",
+    "run": "089e7331-7023-4fd3-a118-c35d6d9cab0c",
+    "answerSHA256": "36f6d9ac6212bdbe15b4be319ce80ce125619995cb0af5b2530335b683ed55f9",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 13,
+      "meteredMessages": 13,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 72876,
+      "reportedCacheReadTokens": 11904,
+      "piTariffUSD": null,
+      "piElapsedMs": 62261,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 4,
+        "observations": 5,
+        "knowledge": 5,
+        "interpretations": 1,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "沉默、安妮意外及当前坠落时的闪回都有明确证据；自由和荒诞限于一种局部读法。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "pass",
+        "reason": "把相互缄默和在危急当下切入过去连到读者的拼合过程，清楚限定本集读法。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "沉默引出的孤独与观众拼合过去有可追踪的解释，但只把自由、荒诞重贴给孤独，两个所问观感没有各自的机制或边界。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "acceptance",
+    "case": "acceptance-7-tell",
+    "run": "eb4f9e53-9aa4-4860-a84c-4ef82a886dac",
+    "answerSHA256": "bef73f9377080dfefe892ee12316142bfab4241a27660668ab33889b6b28e2aa",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 15,
+      "meteredMessages": 15,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 66932,
+      "reportedCacheReadTokens": 15488,
+      "piTariffUSD": null,
+      "piElapsedMs": 55716,
+      "snapshotShape": {
+        "evidence": 3,
+        "events": 5,
+        "observations": 6,
+        "knowledge": 3,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "fact": {
+        "grade": "pass",
+        "reason": "开场的人物与药品、酒吧买卖未成、追兵先到及用药突围均有出处；结尾把药的去向保留为开放问题。",
+        "reviewer": "Codex fact-only editorial review"
+      },
+      "story": {
+        "grade": "fail",
+        "reason": "酒吧受阻与突围几乎逐句照原文，结尾追问药落到谁手，牵引与开头猎人的追捕关系偏弱。",
+        "reviewer": "独立读稿一"
+      },
+      "story-cross": {
+        "grade": "fail",
+        "reason": "尾问抓到了药的去向，但前面仍依次近抄追捕、交易未成和用药突围，未组织出独立的讲述。",
+        "reviewer": "独立读稿二"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R01",
+    "run": "5bae1615-1365-489b-a191-43a1de8c44aa",
+    "answerSHA256": "ed626820bee61f9bd2d6dfe5a2fc500ee01699f22fbbc2a3a4235cee7a30f060",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 25,
+      "meteredMessages": 25,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 119895,
+      "reportedCacheReadTokens": 13824,
+      "piTariffUSD": null,
+      "piElapsedMs": 66750,
+      "snapshotShape": {
+        "evidence": 5,
+        "events": 3,
+        "observations": 5,
+        "knowledge": 4,
+        "interpretations": 1,
+        "narrative_meanings": 1,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R02",
+    "run": "96ba8558-38a6-4d75-a1e6-b6e9fb4e68d7",
+    "answerSHA256": "16ff9e1c45006506b1fd4e73ffd6ea8a9ad4a2c15cef6a306530161dde695879",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 17,
+      "meteredMessages": 17,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 55900,
+      "reportedCacheReadTokens": 5760,
+      "piTariffUSD": null,
+      "piElapsedMs": 43814,
+      "snapshotShape": {
+        "evidence": 3,
+        "events": 1,
+        "observations": 3,
+        "knowledge": 3,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R03",
+    "run": "e3eac5d9-1450-4f16-87f7-927be2dce57b",
+    "answerSHA256": "e55bca88ebbb49d1767a06914003594eef1dd74832a6c5a9414f533ae51ebeb1",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 17,
+      "meteredMessages": 17,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 154288,
+      "reportedCacheReadTokens": 21504,
+      "piTariffUSD": null,
+      "piElapsedMs": 52858,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 13,
+        "observations": 15,
+        "knowledge": 7,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R04",
+    "run": "59bb3e2b-ddc4-4143-890c-c9ef21c92913",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 28,
+      "meteredMessages": 28,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 176401,
+      "reportedCacheReadTokens": 14336,
+      "piTariffUSD": null,
+      "piElapsedMs": 114323,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 2,
+        "observations": 7,
+        "knowledge": 6,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R05",
+    "run": "b3977a08-17cd-4c41-bd5a-dd7d9a304715",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 27,
+      "meteredMessages": 27,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 194942,
+      "reportedCacheReadTokens": 20608,
+      "piTariffUSD": null,
+      "piElapsedMs": 85810,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 4,
+        "observations": 8,
+        "knowledge": 7,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R06",
+    "run": "e633cb94-794d-4906-906f-2c6e1e3051f3",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 28,
+      "meteredMessages": 28,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 196731,
+      "reportedCacheReadTokens": 16000,
+      "piTariffUSD": null,
+      "piElapsedMs": 133348,
+      "snapshotShape": {
+        "evidence": 7,
+        "events": 3,
+        "observations": 7,
+        "knowledge": 6,
+        "interpretations": 1,
+        "narrative_meanings": 1,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R07",
+    "run": "ec9cd1ff-217e-449a-8a00-91bdf67b4046",
+    "answerSHA256": "1a73259c3b85a20bf769b64e2cc9e2f5044bd9dbd984d8778d8e41992c143173",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 19474,
+      "reportedCacheReadTokens": 8832,
+      "piTariffUSD": null,
+      "piElapsedMs": 20280,
+      "snapshotShape": {
+        "evidence": 3,
+        "events": 0,
+        "observations": 3,
+        "knowledge": 3,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R08",
+    "run": "0284a664-fb42-450b-9ea6-b6097ca8f123",
+    "answerSHA256": "79e249519275e6c2d2d201db869c278fd68ffb558e03b7654a02b023415a3e17",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 24,
+      "meteredMessages": 24,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 103755,
+      "reportedCacheReadTokens": 16256,
+      "piTariffUSD": null,
+      "piElapsedMs": 83598,
+      "snapshotShape": {
+        "evidence": 2,
+        "events": 5,
+        "observations": 5,
+        "knowledge": 2,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R09",
+    "run": "c3d26e3a-feff-4a48-b06d-91f621d252db",
+    "answerSHA256": "36966385f790bdf7689dc097ecf73ed71d9c8de8de73dd1cf7c3b3c90653a05d",
+    "status": "completed",
+    "hardGates": [],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": false,
+    "confirmedRefusal": false,
+    "performance": {
+      "assistantMessages": 8,
+      "meteredMessages": 8,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 36091,
+      "reportedCacheReadTokens": 9984,
+      "piTariffUSD": null,
+      "piElapsedMs": 26129,
+      "snapshotShape": {
+        "evidence": 6,
+        "events": 4,
+        "observations": 6,
+        "knowledge": 5,
+        "interpretations": 1,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {},
+    "historicalGrade": null
+  },
+  {
+    "suite": "regression-v21",
+    "case": "R10",
+    "run": "fe820510-9eb0-4996-abab-52c1eb85ff8c",
+    "answerSHA256": "a16016c0a9156ca806a6a2451eba638161aa5542a05611e115b6b72fe50e6136",
+    "status": "completed",
+    "hardGates": [
+      [
+        "Reasoning Error",
+        "要求有据回答，实际无引用"
+      ]
+    ],
+    "models": [
+      "volcengine/deepseek-v4.1-flash"
+    ],
+    "expected": "supported",
+    "supportedNoCitation": true,
+    "confirmedRefusal": true,
+    "performance": {
+      "assistantMessages": 27,
+      "meteredMessages": 27,
+      "pricedMessages": 0,
+      "providerErrorMessages": 0,
+      "reportedTokens": 179448,
+      "reportedCacheReadTokens": 16896,
+      "piTariffUSD": null,
+      "piElapsedMs": 101485,
+      "snapshotShape": {
+        "evidence": 9,
+        "events": 2,
+        "observations": 9,
+        "knowledge": 9,
+        "interpretations": 0,
+        "narrative_meanings": 0,
+        "relationships": 0
+      }
+    },
+    "runtimeReview": null,
+    "review": {
+      "story": {
+        "grade": "fail",
+        "reason": "回答只有固定的资料不足提示，遗漏了全部有据的必要内容。",
+        "reviewer": "local exact-text refusal check"
+      }
+    },
+    "historicalGrade": null
+  }
+]
