@@ -1,0 +1,138 @@
+{
+  "evaluatedSHA256": "bebfb4861fad1dd38fac41111bcd3a3a2d64ea7ae83ee6d37331c9d2b13313a5",
+  "deliveryTreeSHA256AtReport": "300e4d34e96da5346aaec9776125f42410f4007029f877837c85a52a53bd13e3",
+  "changed": {
+    "apps/agent/src/anime-domain-service.ts": {
+      "evaluated": null,
+      "deliveryTree": "005873c89af89cc11f091d23b74bb152e3f3bbdccc1b8f81cf12c9ba41c16144"
+    },
+    "apps/agent/src/original-scene-domain.ts": {
+      "evaluated": null,
+      "deliveryTree": "9f3e9f7bd8bb22cbf42eb0f92aa935e71f2ca085be9bc40fc731504cc1b4b2f3"
+    },
+    "apps/agent/src/original-scene.ts": {
+      "evaluated": null,
+      "deliveryTree": "efef9d9d742d7db85f475354e6290dbfa273cc0852fcef905b7dfad0e4a504a4"
+    },
+    "apps/agent/src/server.ts": {
+      "evaluated": "e3570de330b5964745f91ecf241f5f2341794b884d0dedb137606231e0727e35",
+      "deliveryTree": "7fe531286c92d6c188b7d8e2e7cfa658af57b26c44aa8c3f678f4df06c223314"
+    },
+    "apps/agent/src/story-prompt-compiler.ts": {
+      "evaluated": "c374f7de55f561f31b7e96417041f70ddc1831ff24c4d717ab0c5d1397c00d80",
+      "deliveryTree": "de294111b72e93c4c8625ca81a02fa4b92331557c84b7b4b77a8f054c62e361b"
+    },
+    "apps/agent/src/story-runtime-evidence.ts": {
+      "evaluated": "59bb41e5aaeea88ac71597c8ff1b44511d7b118e79a9d11ebe8ea43963dbca68",
+      "deliveryTree": "5e3a5b7705bb3e379abd70bda89db92ff1de6a16af0bd973e2c48ec5a14b6aca"
+    },
+    "apps/agent/src/story-runtime-narrative.ts": {
+      "evaluated": "ae5ef8ba3c729a4fe8c4f2a9d757515ceeb17a285ca17798500212ec1d042852",
+      "deliveryTree": "e657106ca7c21ce9caf50343b3a5a2ae1351e47b3c55f4dcd4d4a5eb8a249b88"
+    },
+    "apps/agent/src/story-runtime-pipeline.ts": {
+      "evaluated": "7bc240880e5a03b8ce23af6119a4ddeff1fbf877e0198848925989b0794b288d",
+      "deliveryTree": "2174386de9bcd050f9d8df7491cd0107dbb5331d5ce12ea36cba4b258424d815"
+    },
+    "apps/agent/src/story-runtime-review.ts": {
+      "evaluated": "154c5c18a756429de4e573d13dcda0c604453648136d26b94ed203c3244afd2c",
+      "deliveryTree": "f0cc803d37bfae55fa8b010940f93270a21c41726d45a18b4b960c3756870ce6"
+    },
+    "apps/agent/src/story-scene-service.ts": {
+      "evaluated": null,
+      "deliveryTree": "cec01feab943fbbd1d58e12743493874af8e01cfafd5be672d037d291584c91e"
+    },
+    "apps/agent/src/story-understanding-state.ts": {
+      "evaluated": "083e4f4097ba4ac0ae4050836ed0165c73bb8892a02cca46f2fd203b2348416f",
+      "deliveryTree": "9e6fad16e9cfe10a330871fb3bfa230fec038c493cd8495f02d23313e77629ec"
+    },
+    "apps/agent/src/story-work-understanding.ts": {
+      "evaluated": null,
+      "deliveryTree": "92c32847fb215fab5bee463eee57637005b62661a07b051d13e9ee7124ce2e4e"
+    },
+    "apps/agent/src/story-worldbook.ts": {
+      "evaluated": "4b0445700591df316d176a75e83d044c8e5e658a6edb76640f64ff710662f46a",
+      "deliveryTree": "d59e12df47c06691f7c4e33dcf61d062f7e7e31124759ccdceae165f9a85d02c"
+    },
+    "apps/api/cmd/api/main.go": {
+      "evaluated": "c6e49da8a4e4e12f7ac678e03ad43f5d5afc09b19e4ef9f68721749339a8aee3",
+      "deliveryTree": "bc6d4d179b2191437e4d88813aa833bdb5bd673d20c7f5b27c9c81d364d1a27d"
+    },
+    "apps/api/internal/handler/reader/exploration.go": {
+      "evaluated": "f7a0c6c74747ebd90d389c0bba8862773ed2a90262cccc7dcad3d15457d4d644",
+      "deliveryTree": "8b5ddd6ffd59a2c0b932686a2b10fe2ff89ee59ffeadba4a871e4ad2be651c2a"
+    },
+    "apps/api/internal/handler/reader/story_branches.go": {
+      "evaluated": null,
+      "deliveryTree": "a6f5eb658fc8739dd4ab47308d682569b83773f448070306640abfe4554ca493"
+    },
+    "apps/api/internal/handler/reader/story_branches_test.go": {
+      "evaluated": null,
+      "deliveryTree": "5ae184d5ce69a5bbbed577368705d0daf869a740cdf1d477963b645103493fee"
+    },
+    "apps/api/internal/repository/queries/reader/exploration.go": {
+      "evaluated": "2ed46c1c05ee65eeb81b722a83a921f43f0678b21a4179663ae98ec254e8a79e",
+      "deliveryTree": "27e59a76bc34a056e2fb2978bbbf1d52934c6d4b2c125a150bacd17bbf9a6ef6"
+    },
+    "apps/api/internal/repository/queries/reader/story_branches.go": {
+      "evaluated": null,
+      "deliveryTree": "42dd7b2a903ddcd03f35ce1fbb74f6bc2342adedc6435f3ebd4387afaa92088a"
+    },
+    "apps/api/internal/repository/queries/reader/story_branches.queries": {
+      "evaluated": "c0c6dd7baab8d7c8dc5b0d24b7f82e16039d0f4f161e2d51d87e12a5010dcd0c",
+      "deliveryTree": "2d91717e5a688a1df1cdd8d666cc3ef2a1fae8512c3af8bdce007eef7184ecde"
+    },
+    "apps/api/internal/service/storysession/jobs.go": {
+      "evaluated": null,
+      "deliveryTree": "0b9230e3f661baec61c13fcf7704c35f03aaa8d33a66cec3e23177c9bf8f4517"
+    },
+    "apps/api/internal/service/storysession/memory.go": {
+      "evaluated": null,
+      "deliveryTree": "2f53ee4aef1ea628fb78cd7729713c1b233817d94089d3b5064e81a178005b9a"
+    },
+    "apps/api/internal/service/storysession/recall.go": {
+      "evaluated": null,
+      "deliveryTree": "19c0526638679a711856f7ed2ba314e32a385ad8bd8ecb97e0a48d8e33839433"
+    },
+    "apps/api/internal/service/storysession/recall_test.go": {
+      "evaluated": null,
+      "deliveryTree": "6e67d1ae123a1ab8fbd1ba6a3daf004bc51f4263fa010293ac343f2870a8e681"
+    },
+    "apps/api/internal/service/storysession/state.go": {
+      "evaluated": null,
+      "deliveryTree": "531ebaabd20da95c0cc91675af2f9c94186ccd9cd2325e70b59eb9fec657d027"
+    },
+    "apps/api/internal/service/storysession/state_test.go": {
+      "evaluated": null,
+      "deliveryTree": "8e40ac28b77879ad38b8d40733b3dffead45abb23f33429b161f4593e4245fb0"
+    },
+    "apps/api/internal/service/storysession/store.go": {
+      "evaluated": null,
+      "deliveryTree": "01dfb5406d95706a2df5e57d34d8b490cead3d2a5bdba655332437283265c6df"
+    },
+    "database/migrations/077_story_branches.sql": {
+      "evaluated": "517de3272bc7a6ae255b759683cfe0816c6625c41143d74183355627d722573b",
+      "deliveryTree": "5b61f6ec5122aad77390b19b822b9cc4157ab47692cfd420d610b08c7ebb0f0e"
+    },
+    "database/migrations/078_story_memory_and_receipts.sql": {
+      "evaluated": null,
+      "deliveryTree": "49dd6c609923041d55b841b947d2d40df2ae0d11515d421ae461b9a3b07ec85e"
+    },
+    "database/migrations/079_story_understanding_checkpoint.sql": {
+      "evaluated": null,
+      "deliveryTree": "98ae5bd50b32e4c57ad654080102259f79326cf297aa4b1f5dcb36b9aa47efc6"
+    },
+    "database/migrations/migrate.go": {
+      "evaluated": "65640e6e1ad97da768fc6b62331a42aeb0e6b20107fc2969ce1c10bedab1417d",
+      "deliveryTree": "016e8a9b7d8cfefd3f98b5b234b86f955feb16d6842ba589944a701fe33af15d"
+    },
+    "packages/shared/exploration.ts": {
+      "evaluated": "766d3b654aad6b4f38fa75dca98f652c884a4f361b779c092eb4b03e08852242",
+      "deliveryTree": "a9de6378f178509b6430494b3e83fa1e9a242991f6a4fd411ad4aba07ee8f941"
+    },
+    "packages/shared/knowledge.test.mjs": {
+      "evaluated": "9991467fa3ebd3879b8163794d74c8f6bacf913c94fae3bc539eb2c36d27373c",
+      "deliveryTree": "3611d55a58a9840e560a7d494d2d53b7762bd02f0e4da82d2cfbea62599aa4e0"
+    }
+  }
+}

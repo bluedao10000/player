@@ -1,0 +1,109 @@
+{
+  "source": {
+    "baseCommit": "96ea227e1204622f20ab9e7ea309e9cf5c0cc97a",
+    "runtimeSourceSHA256": "bebfb4861fad1dd38fac41111bcd3a3a2d64ea7ae83ee6d37331c9d2b13313a5",
+    "variant": "foundation-v1",
+    "schemaMigration": "077.sql",
+    "evidenceFixtureSHA256": "c2bfb3599c2c91075f6ca354b7e26d96dcd17f7a2fa94d2a41f65175f971a192",
+    "model": "codex/gpt-6.2-sol",
+    "gatewayAccount": "ChatGPT",
+    "gatewayCatalogOwner": "codex",
+    "sampledModelLabel": "GPT-6.2-Sol · ChatGPT",
+    "modelProtocol": "chat-completions",
+    "concurrency": 4
+  },
+  "suites": {
+    "golden": {
+      "denominator": 34,
+      "jointPass": 2,
+      "jointFail": 32,
+      "jointUnreviewed": 0,
+      "factPass": 17,
+      "storyPass": 16
+    },
+    "acceptance": {
+      "denominator": 7,
+      "jointPass": 0,
+      "jointFail": 7,
+      "jointUnreviewed": 0,
+      "factPass": 1,
+      "storyPass": 1
+    },
+    "regression-v21": {
+      "denominator": 10,
+      "jointPass": 1,
+      "jointFail": 9,
+      "jointUnreviewed": 0,
+      "factPass": 4,
+      "storyPass": 4
+    }
+  },
+  "turnStatus": {
+    "completed": 51
+  },
+  "answerStatus": {
+    "gap": 29,
+    "limited": 19,
+    "full": 3
+  },
+  "levels": {
+    "1": {
+      "questions": 9,
+      "jointPass": 1
+    },
+    "2": {
+      "questions": 14,
+      "jointPass": 2
+    },
+    "3": {
+      "questions": 4,
+      "jointPass": 0
+    },
+    "4": {
+      "questions": 14,
+      "jointPass": 0
+    },
+    "5": {
+      "questions": 10,
+      "jointPass": 0
+    },
+    "6": {
+      "questions": 0,
+      "jointPass": 0
+    }
+  },
+  "tracks": {
+    "fact": 51,
+    "story": 51,
+    "story-cross": 51
+  },
+  "paired": {
+    "fail->fail": 40,
+    "pass->fail": 8,
+    "fail->pass": 3
+  },
+  "harnessWallMs": {
+    "measured": 51,
+    "p50": 151038,
+    "p95NearestRank": 288803
+  },
+  "generationReportedTokens": 13080136,
+  "generationTurnsWithUsage": 51,
+  "externalReviewTokens": 945224,
+  "generationTurnsWithPrice": 0,
+  "availablePiTariffUSD": null,
+  "humanBatchFeedback": {
+    "scope": "whole-pack",
+    "verbatim": "Pass",
+    "turns": 2,
+    "packSHA256": "eba8548e0c211985da4d4f552e5355c065194f3a8330ff05487e3464513d7bfd"
+  },
+  "humanReviewRequested": 51,
+  "turnsWithHumanReview": 0,
+  "humanBallots": 0,
+  "receiptArchiveSHA256": {
+    "golden": "75635af9052d758938a6731add6f5d3d5135c6bb8e4117fedf4ea500c0059776",
+    "acceptance": "290ab3c8be82d9228108c9c8bfd285c57fc4a6ab59a1635c4c1b71d5c752ddc9",
+    "regression-v21": "ca233d0f3d91bc8820bdd3d840b7160bb4505e3508620f840c1fa307e55d5e50"
+  }
+}
