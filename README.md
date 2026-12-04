@@ -4,7 +4,7 @@
 
 **开发入口**　[文档索引](docs/README.md) · [架构与采集图](docs/diagrams/README.md)
 
-部署新环境请使用 [部署入口](deploy/README.md)，单集制作与图片导入见 [sync 生产任务](apps/sync/ops/production/README.md)。
+配置私有站点域名见[域名设置](deploy/README.md#配置自己的域名)。部署新环境请使用 [部署入口](deploy/README.md)，单集制作与图片导入见 [sync 生产任务](apps/sync/ops/production/README.md)。
 
 ## 本地启动
 
