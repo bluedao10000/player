@@ -1,0 +1,21 @@
+flowchart TD
+  Client["H5 / SwiftUI"] -->|提问、轮询| Gin["Gin 读者接口"]
+  Gin -->|登记回合、领取租约、提交回复| PG[("PostgreSQL")]
+  Gin -->|携带 turnId 与授权| Agent["Node 探索入口"]
+  Agent -->|创建或重接| Pi["Pi Harness / Conversation"]
+  Pi -->|查询、提交、恢复| SQL[("exploration.sqlite")]
+  Pi -->|生成或复核| Model["内容模型适配器"]
+  Pi -->|工具调用| Tool["Gin 内部工具"]
+  Tool -->|按版本、进度和视角取证并登记回执| PG
+  Agent -->|固定故事变体| Story["Folio 故事编排"]
+  Story -->|分阶段请求与日志| Pi
+  Story -->|答案、卡片 ID、交付状态| Gin
+%% Client | 网页与 iOS 通过读者接口读取回合状态。原生视图在 apps/ios/Folio/Exploration.swift。 | apps/web/src/features/worlds/exploration.tsx
+%% Gin | writeExploration 绑定读者和作品；runExploration 使用本回合证据回执验证每个引用。 | apps/api/internal/handler/reader/exploration_agent.go
+%% PG | 权威的已发布资料、读者会话、工具回执与答案由 Go 维护；075 增加带引用的作品断言。 | database/migrations/075_story_assertions.sql
+%% Agent | handleExploration 接受内部请求，超时可返回 202。answerTurn 重接时沿用已选运行协议。 | apps/agent/src/exploration.ts
+%% Pi | registry 注册工具和 lookup 任务，Conversation 按阶段固定 requestId，Harness 恢复 SQLite 中的待执行工作。 | apps/agent/src/durable-content.ts
+%% SQL | server 从 AGENT_DB_PATH 的目录打开独立 exploration.sqlite。D 的 journal 通过 Pi 文档事务保存。 | apps/agent/src/server.ts
+%% Model | registerDurableContent 提供 generate / review 两个模型引用，同一模型也可能承担两种角色。 | apps/agent/src/content-provider.ts
+%% Tool | 工具查询受运行凭证与回合状态约束；storyLookup 进一步过滤可见时间、角色认知和发布版本。 | apps/api/internal/service/exploration/story.go
+%% Story | 五个变体共用 wholeAnswer 的不同组合，D 使用 runRuntimePipeline；普通知识问答另走查证流程。 | apps/agent/src/exploration.ts
