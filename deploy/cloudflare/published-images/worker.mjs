@@ -1,10 +1,15 @@
 const origin = 'https://img.folio.example'
 const digestPath = /^\/i\/([a-f0-9]{64})$/
 const widths = new Set(['240', '360', '480', '640', '800', '1200', '1280', '1600'])
+const pdfPath = '/pdf/folio-app.pdf'
+const pdfKey = 'published/v1/pdf/folio-app.pdf'
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url)
+    if (url.origin === origin && url.pathname === pdfPath) {
+      return servePdf(request, env.PUBLISHED)
+    }
     const sha = digestPath.exec(url.pathname)?.[1]
     const width = url.searchParams.get('w')
     if (url.origin !== origin || !sha || !widths.has(width) ||
@@ -45,6 +50,58 @@ export default {
       ctx.waitUntil(caches.default.put(cacheKey, response.clone()).catch(() => {}))
     return reply(response, request, 'r2-MISS')
   },
+}
+
+async function servePdf(request, bucket) {
+  if (!['GET', 'HEAD'].includes(request.method)) {
+    return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
+  }
+  const headers = new Headers({
+    'Content-Type': 'application/pdf',
+    'Content-Disposition': 'inline; filename="folio-app.pdf"',
+    'Cache-Control': 'public, max-age=300',
+    'X-Content-Type-Options': 'nosniff',
+    'Accept-Ranges': 'bytes',
+  })
+  try {
+    const metadata = await bucket.head(pdfKey)
+    if (!metadata) return new Response(null, { status: 404 })
+    headers.set('ETag', metadata.httpEtag)
+    const tags = request.headers.get('If-None-Match')?.split(',').map(tag => tag.trim().replace(/^W\//, ''))
+    if (tags?.some(tag => tag === '*' || tag === metadata.httpEtag)) {
+      return new Response(null, { status: 304, headers })
+    }
+    headers.set('Content-Length', metadata.size)
+    if (request.method === 'HEAD') return new Response(null, { headers })
+
+    const rangeHeader = request.headers.get('Range')
+    const ifRange = request.headers.get('If-Range')
+    const range = rangeHeader && (!ifRange || ifRange === metadata.httpEtag)
+      ? /^bytes=(\d*)-(\d*)$/i.exec(rangeHeader)
+      : null
+    let status = 200
+    let options
+    if (range && (range[1] || range[2])) {
+      const start = range[1] ? Number(range[1]) : Math.max(0, metadata.size - Number(range[2]))
+      const end = range[1] && range[2] ? Math.min(Number(range[2]), metadata.size - 1) : metadata.size - 1
+      if (start > end) {
+        return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + metadata.size } })
+      }
+      options = { range: { offset: start, length: end - start + 1 } }
+      headers.set('Content-Range', 'bytes ' + start + '-' + end + '/' + metadata.size)
+      headers.set('Content-Length', options.range.length)
+      status = 206
+    }
+    const object = await bucket.get(pdfKey, options)
+    if (!object) return new Response(null, { status: 404 })
+    if (object.httpEtag !== metadata.httpEtag) {
+      await object.body.cancel()
+      return new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } })
+    }
+    return new Response(object.body, { status, headers })
+  } catch {
+    return new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } })
+  }
 }
 
 async function fallback(request, url) {
