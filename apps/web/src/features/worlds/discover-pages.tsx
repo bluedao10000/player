@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { canResizeImage, imageUrl, imageVariant, thumbnailWidths } from '../../lib/images'
+import { useImageVisibility } from '../../lib/viewport-image'
 import { Layout, SectionHeader } from '../post/design'
 import { Icon } from '../post/icons'
 import { ContinueReading } from '../post/progress'
@@ -19,29 +20,31 @@ const chapterSizes = '(max-width: 650px) max(80px, 29vw), min(15vw, 184px)'
 const sceneSizes = '(max-width: 650px) 100vw, min(50vw, 632px)'
 const leadWidths = [480, 800, 1280, 1600]
 
-function DiscoverImage({ reference, sizes, widths = thumbnailWidths, ...imgProps }: {
+function DiscoverImage({ reference, sizes, widths = thumbnailWidths, loading = 'lazy', ...imgProps }: {
   reference: string | null | undefined
   sizes?: string
   widths?: readonly number[]
   className?: string
-  loading?: 'lazy'
+  loading?: 'lazy' | 'eager'
   fetchPriority?: 'high' | 'low'
 }) {
   const src = imageUrl(reference)
   const [failedSrc, setFailedSrc] = useState<string>()
+  const { ref, visible } = useImageVisibility(loading === 'lazy')
   if (!src) return null
   // Signed/pre-sized URLs stay intact. A busy transformer can reject a cold variant.
   if (!sizes || failedSrc === src || !canResizeImage(src)) {
-    return <img src={src} alt="" {...imgProps} />
+    return <img alt="" {...imgProps} ref={ref} loading={loading} decoding="async" src={visible ? src : undefined} />
   }
   return (
     <picture className="folio-picture">
       <source
         type="image/webp"
-        srcSet={widths.map(w => `${imageVariant(src, w)} ${w}w`).join(', ')}
+        srcSet={visible ? widths.map(w => `${imageVariant(src, w)} ${w}w`).join(', ') : undefined}
         sizes={sizes}
       />
-      <img src={src} alt="" {...imgProps} onError={() => setFailedSrc(src)} />
+      <img alt="" {...imgProps} ref={ref} loading={loading} decoding="async"
+        src={visible ? src : undefined} onError={() => setFailedSrc(src)} />
     </picture>
   )
 }
@@ -104,6 +107,7 @@ export function DiscoverHome({
             <DiscoverImage
               reference={lead.image}
               className="folio-art"
+              loading="eager"
               fetchPriority="high"
               widths={leadWidths}
               sizes={features.length ? '(max-width: 650px) 100vw, min(68vw, 884px)' : 'min(100vw, 1280px)'}

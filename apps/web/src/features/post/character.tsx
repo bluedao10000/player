@@ -1,3 +1,4 @@
+import { ViewportImage } from '../../lib/viewport-image'
 import { Exploration } from '../worlds/exploration'
 import { imageUrl } from '../../lib/images'
 import { artUrl, feature, stories, storyUrl } from './catalog'
@@ -85,7 +86,7 @@ export function Character({
             <div className="mio-stories">
               {appearances.map((story) => (
                 <a key={story.slug} href={story.href}>
-                  <img
+                  <ViewportImage
                     src={imageUrl(story.image)}
                     alt=""
                     width="766"
@@ -146,7 +147,7 @@ export function Character({
             </ol>
           </section>
           <section className="mio-departure" aria-label="与阿澪开始剧情">
-            <img src={artUrl(letter)} alt="" loading="lazy" />
+            <ViewportImage src={artUrl(letter)} alt="" loading="lazy" />
             <div>
               <h2>一封没有邮票的信</h2>
               <p>{feature.scene}</p>

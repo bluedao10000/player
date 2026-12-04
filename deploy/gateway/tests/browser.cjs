@@ -54,6 +54,12 @@ async function check() {
         if (response.request().resourceType() === 'image') responses.set(response.url(), response)
       })
       await viewport.goto(site)
+      const lead = viewport.locator('.folio-lead img').first()
+      await lead.evaluate(img => img.decode())
+      const offscreen = viewport.locator('.folio-scenes img').last()
+      assert.ok(await offscreen.evaluate(img => img.getBoundingClientRect().top > innerHeight))
+      assert.equal(await offscreen.getAttribute('src'), null)
+      assert.equal(await offscreen.evaluate(img => img.closest('picture')?.querySelector('source')?.getAttribute('srcset')), null)
       const selectors = [
         '.folio-lead img', '.folio-companions img', '.folio-cover img',
         '.folio-portrait img', '.folio-thumb picture img', '.folio-scenes img',
@@ -76,10 +82,12 @@ async function check() {
         if (i === 0) assert.equal(await image.getAttribute('fetchpriority'), 'high')
         if (i > 1) assert.equal(await image.getAttribute('loading'), 'lazy')
       }
-      const preSized = viewport.locator('.folio-thumb > img[src$="?format=webp&w=320"]')
+      const preSized = viewport.locator('.folio-thumb > img')
       assert.equal(await preSized.count(), 1)
       await preSized.scrollIntoViewIfNeeded()
+      await viewport.waitForFunction(() => document.querySelector('.folio-thumb > img')?.naturalWidth > 0)
       await preSized.evaluate(img => img.decode())
+      assert.match(await preSized.getAttribute('src'), /\?format=webp&w=320$/)
       assert.equal(await preSized.evaluate(img => img.currentSrc), await preSized.getAttribute('src'))
     }
     await checkImages(page, [800, 360, 360, 360, 240, 800])

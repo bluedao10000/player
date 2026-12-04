@@ -1,3 +1,4 @@
+import { ViewportImage } from '../../lib/viewport-image'
 import { imageUrl } from '../../lib/images'
 import { useEffect, useState } from 'react'
 import { WechatButton } from './wechat'
@@ -125,7 +126,7 @@ export function ReaderLogin({
     <Layout active="me">
       <section className="reader-login">
         <figure>
-          <img src={imageUrl(chapter?.image || '/art/night-post.webp')} alt="" />
+          <ViewportImage src={imageUrl(chapter?.image || '/art/night-post.webp')} alt="" />
           <figcaption>{chapter?.work || '潮汐邮局'}</figcaption>
         </figure>
         <div className="reader-form">

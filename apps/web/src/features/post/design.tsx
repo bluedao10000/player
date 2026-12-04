@@ -1,3 +1,4 @@
+import { ViewportImage } from '../../lib/viewport-image'
 import { ReadingStatistics } from '../analytics/preferences'
 import { storyImage } from '../../lib/images'
 import { brandMark } from '../../lib/brand'
@@ -150,12 +151,12 @@ export const people = [
 ] as const
 export function Avatar({ image }: { image: string }) {
   return (
-    <img
+    <ViewportImage
       className="avatar"
       src={storyImage(image)}
       alt=""
-      width="40"
-      height="40"
+      width={40}
+      height={40}
     />
   )
 }
@@ -189,7 +190,7 @@ export function ScenePreview({
       className="scene-preview"
       href={scene?.href ?? storyUrl(story) + '#scene'}
     >
-      <img src={artUrl(story)} alt="" loading="lazy" />
+      <ViewportImage src={artUrl(story)} alt="" loading="lazy" />
       <div>
         <small>{story.location}</small>
         <h3>{scene?.title ?? story.title}</h3>

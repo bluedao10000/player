@@ -1,3 +1,4 @@
+import { ViewportImage } from '../../lib/viewport-image'
 import { useState } from 'react'
 import { assertionLabel, explorationContentHref, type ExplorationCard, type ExplorationTurn } from '@anime/shared/exploration'
 import { Icon } from '../post/icons'
@@ -51,7 +52,7 @@ function WebPreview({ card }: { card: ExplorationCard }) {
   const published = dateLabel(card.publishedAt)
   const retrieved = dateLabel(card.retrievedAt)
   return <a className="wc-web-source" href={url.href} target="_blank" rel="noopener noreferrer">
-    {image && image !== failedImage && <img src={image} width={104} height={88} alt=""
+    {image && image !== failedImage && <ViewportImage src={image} width={104} height={88} alt=""
       loading="lazy" referrerPolicy="no-referrer" onError={() => setFailedImage(image)}/>}
     <span className="wc-web-body"><span className="wc-web-publisher">{card.source || url.hostname}</span>
       <strong>{card.title}</strong>{card.text && <span className="wc-web-excerpt">{card.text}</span>}

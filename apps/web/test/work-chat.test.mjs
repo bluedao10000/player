@@ -429,7 +429,9 @@ test('each knowledge-card row links its cited local or web evidence and only ren
     assert.doesNotMatch(html, /传闻|没有对应来源|javascript:/i)
   }
   const html = renderToStaticMarkup(createElement(CitedWebPages, { turn: { cards: [web, blocked, local] } }))
-  assert.match(html, /动画官网/); assert.match(html, /2026年11月25日/); assert.ok(html.includes(web.image))
+  assert.match(html, /动画官网/); assert.match(html, /2026年11月25日/)
+  assert.match(html, /<img\b[^>]*loading="lazy"/)
+  assert.doesNotMatch(html, /<img\b[^>]*\bsrc=/)
   assert.doesNotMatch(html, /第一段|javascript:/)
   const privateImage = { ...web, image: 'https://127.0.0.1/photo' }
   assert.doesNotMatch(renderToStaticMarkup(createElement(CitedWebPages, { turn: { cards: [privateImage] } })), /<img\b/)

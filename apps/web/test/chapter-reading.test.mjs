@@ -86,7 +86,8 @@ test('chapter selection preserves the H5 markup and native blocks contracts', as
   assert.doesNotMatch(published.html, /RAW TEXT|SCENE TEXT|FIRST GUIDE/)
   assert.deepEqual(published.native.blocks, [frozen])
   const plate = published.html.match(/<figure[^>]*id="illustration-plate"[^>]*>(.*?)<\/figure>/s)?.[1] ?? ''
-  assert.ok(plate.includes(`src="${image}"`))
+  assert.match(plate, /<img\b[^>]*loading="lazy"/)
+  assert.doesNotMatch(plate, /\bsrc(?:set)?=/i)
   assert.deepEqual(published.native.illustrations, [{ block: frozen.key, image, name: art.name }])
 
   process.env.FOLIO_R2_IMAGES = '1'
@@ -94,5 +95,5 @@ test('chapter selection preserves the H5 markup and native blocks contracts', as
   assert.deepEqual(sized.native.illustrations, [{
     block: frozen.key, image: image + '?format=webp&w=1200', originalImage: image, name: art.name,
   }])
-  assert.match(sized.html, /srcSet="[^"]*format=webp&amp;w=800 800w/i)
+  assert.doesNotMatch(sized.html, /<figure[^>]*id="illustration-plate"[^>]*>\s*<img[^>]*\bsrcset=/i)
 })

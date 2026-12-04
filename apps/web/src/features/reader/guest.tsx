@@ -1,3 +1,4 @@
+import { ViewportImage } from '../../lib/viewport-image'
 import { imageUrl } from '../../lib/images'
 import { Membership } from './membership'
 import { LinkEmail, WechatButton } from './wechat'
@@ -186,7 +187,7 @@ export function GuestLibrary({
               const content = (
                 <>
                   {chapter?.image && (
-                    <img src={imageUrl(chapter.image)} alt="" loading="lazy" />
+                    <ViewportImage src={imageUrl(chapter.image)} alt="" loading="lazy" />
                   )}
                   <span>
                     <small>

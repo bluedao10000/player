@@ -1,3 +1,4 @@
+import { ViewportImage } from '../lib/viewport-image'
 import { imageUrl } from '../lib/images'
 import { siteTitle } from '../site'
 import { createFileRoute } from '@tanstack/react-router'
@@ -54,7 +55,7 @@ function Knowledge() {
             <li key={w.id}>
               <a href={w.world_href ?? '/knowledge/' + w.id}>
                 {w.cover_image && (
-                  <img
+                  <ViewportImage
                     className="catalog-cover"
                     src={imageUrl(w.cover_image)}
                     alt=""
