@@ -49,3 +49,10 @@ pg_dump 与逐表计数使用同一导出快照。任务写入独立快照卷，
 4. 对 [CronJob 模板](image/cronjob.yaml.in) 仅替换 BACKUP_NODE、IMAGE_BACKUP_IMAGE、IMAGE_BACKUP_SOCKET_DIR，先在独立命名空间验证配置，再创建一次手动作业验收。每日作业使用同一快照校验对象清单和所有摘要，启动恢复的 Axum 实例，以临时签名密钥读取样本资产并比对 SHA-256，通过后才纳入轮换。SSH、传输、校验或恢复失败时保留上次成功包。旧预览 key、旧 library 和生产签名密钥独立备份，另行定期从受限保管位置恢复并验证既有签名。[拉取与恢复脚本](image/pull-verify.sh)
 
 CronJob 显式声明源库和备份账号。每份新快照记录 source-database.txt。迁移时先核对 socket 指向、数据库与对象创建角色，再给不同源库使用独立恢复库和 PVC，分别完成恢复验收。
+
+
+### 独立部署读者库备份
+
+[读者库清单](../pg-reader-backup/kustomization.yaml) 将读者库的快照、恢复库、Secrets 和回执任务放在独立命名空间。快照在北京时间 03:45 运行。先核对读者库和备份角色名。将现有读者备份监听器接到专用目录 /var/lib/folio-mesh/reader-backup-socket。确认这个 socket 指向读者数据库服务，并且 UID 70 可以访问。
+
+在读者库以管理员身份应用 [回执权限](report-grants.psql)。在读者命名空间准备 postgres-login、origin-login 和 backup-report-login，分别对应独立恢复库、folio_reader_backup 源库登录与回执登录。按上面构建方法把本版本采集器导入节点，标记为 localhost/folio/backup-report:reader-v1。将清单中的占位节点选择器替换为实际备份节点。先渲染并核对命名空间、源库、socket 和镜像。应用清单后分别发起一个快照 Job 和一次回执采集，检查读者库的 backup_runs、backup_observer、还原库的发布指针和抽查数据。
