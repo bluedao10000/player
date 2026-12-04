@@ -36,7 +36,7 @@ npm run dev:web
 
 ## 配置自己的域名
 
-公开源码使用保留域名 `folio.example`。要构建自己的站点，在仓库根目录创建 `.local/site-domain`，只写根域名（不带协议、端口或路径）。该文件和生成目录均由 Git 忽略。使用 Python 3.12 或以上版本生成部署副本：
+公开源码使用保留域名 `folio.example`。要构建自己的站点，在仓库根目录创建 `.local/site-domain`，只写根域名（不带协议、端口或路径）。该文件和生成目录均由 Git 忽略。使用 Python 3 与 tar生成部署副本：
 
 ```sh
 umask 077

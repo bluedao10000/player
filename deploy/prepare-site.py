@@ -4,7 +4,6 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
-import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,8 +24,7 @@ def prepare():
             subprocess.run(["git", "archive", "--format=tar", "HEAD"], cwd=ROOT,
                            stdout=archive, check=True)
             archive.seek(0)
-            with tarfile.open(fileobj=archive) as source:
-                source.extractall(release, filter="data")
+            subprocess.run(["tar", "-xf", "-", "-C", str(release)], stdin=archive, check=True)
 
         for folder in ("apps", "deploy", "evals"):
             for path in (release / folder).rglob("*"):
