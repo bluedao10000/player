@@ -157,7 +157,7 @@ def source(job):
         raise ValueError("未挂接已验证规则，请核对范围与预算")
     sql("""UPDATE episode_production_requests SET operator_paused=false,paused_reason=NULL,updated_at=now(),
       production_policy=production_policy-'repair_source' WHERE id=:'id' AND production_policy->>'dispatch_slot'=:'slot' AND stage='inventory'
-      AND operator_paused AND paused_reason='等待业务节点批次' AND reserved=0
+      AND operator_paused AND paused_reason=COALESCE(NULLIF(current_setting('folio.batch_hold_reason', true), ''), '等待制作批次') AND reserved=0
       AND production_policy->'source_bundle'->>'ruleSha256'=:'digest';""",
         id=job["id"], slot=job["slot"], digest=verified["ruleSha256"])
     return "已验证目标及参照集，已按本轮名额交给制作队列"
@@ -170,7 +170,7 @@ def retry_configuration_in_slot(slot):
       SELECT r.id,a.error FROM episode_production_requests r JOIN LATERAL (
         SELECT error,finished_at FROM episode_configuration_attempts WHERE request_id=r.id
         ORDER BY started_at DESC LIMIT 1) a ON true
-      WHERE r.production_policy->>'queue'='gz-20-aired-20261125'
+      WHERE r.production_policy->>'queue'=COALESCE(NULLIF(current_setting('folio.aired_queue', true), ''), 'aired-episodes')
         AND r.production_policy->>'dispatch_slot'=:'slot' AND r.stage='blocked'
         AND r.production_policy->>'configuration_retry_slot' IS DISTINCT FROM :'slot'
         AND a.finished_at>=to_timestamp(:'slot'::bigint) AND a.error IS NOT NULL
@@ -195,7 +195,7 @@ def finish_images_for_batch(slot):
         rows = sql("""SELECT json_build_object('id',r.id,'world',r.world,'number',r.first_episode,'topic',p.topic)
           FROM episode_production_requests r LEFT JOIN episode_plans p ON p.world_slug=r.world AND p.number=r.first_episode
           LEFT JOIN scope_heads h ON h.topic=p.topic LEFT JOIN scope_acceptances a ON a.id=h.latest
-          WHERE r.production_policy->>'queue'='gz-20-aired-20261125' AND r.production_policy->>'dispatch_slot'=:'slot'
+          WHERE r.production_policy->>'queue'=COALESCE(NULLIF(current_setting('folio.aired_queue', true), ''), 'aired-episodes') AND r.production_policy->>'dispatch_slot'=:'slot'
           AND r.production_policy->>'recovery_action' IN ('admit','configuration','source')
           AND r.production_policy->>'portrait_slot' IS DISTINCT FROM :'slot' AND NOT r.operator_paused
           AND r.paused_reason IS NULL AND r.stage NOT IN ('blocked','local_ready','published')
@@ -204,7 +204,7 @@ def finish_images_for_batch(slot):
             pending = sql("""SELECT EXISTS (SELECT FROM episode_production_requests r
               LEFT JOIN episode_plans p ON p.world_slug=r.world AND p.number=r.first_episode
               LEFT JOIN scope_heads h ON h.topic=p.topic LEFT JOIN scope_acceptances a ON a.id=h.latest
-              WHERE r.production_policy->>'queue'='gz-20-aired-20261125' AND r.production_policy->>'dispatch_slot'=:'slot'
+              WHERE r.production_policy->>'queue'=COALESCE(NULLIF(current_setting('folio.aired_queue', true), ''), 'aired-episodes') AND r.production_policy->>'dispatch_slot'=:'slot'
               AND NOT r.operator_paused AND r.paused_reason IS NULL AND r.stage NOT IN ('blocked','local_ready','published')
               AND a.passed IS DISTINCT FROM true);""", slot=slot)
             if pending != "t":
@@ -252,7 +252,7 @@ def batch_progress(slot):
       'awaiting_usage',count(*) FILTER(WHERE r.paused_reason='missing_usage_receipt'))
       FROM episode_production_requests r LEFT JOIN episode_plans p ON p.world_slug=r.world AND p.number=r.first_episode
       LEFT JOIN scope_heads h ON h.topic=p.topic LEFT JOIN scope_acceptances a ON a.id=h.latest
-      WHERE r.production_policy->>'queue'='gz-20-aired-20261125';""", slot=slot)
+      WHERE r.production_policy->>'queue'=COALESCE(NULLIF(current_setting('folio.aired_queue', true), ''), 'aired-episodes');""", slot=slot)
 
 
 def main():
@@ -270,7 +270,7 @@ def main():
         FROM episode_plans t WHERE t.world_slug=r.world AND t.number<>r.first_episode
         ORDER BY abs(t.number-r.first_episode),t.number LIMIT 1)))
       FROM episode_production_requests r LEFT JOIN episode_plans p ON p.world_slug=r.world AND p.number=r.first_episode
-      WHERE r.production_policy->>'queue'='gz-20-aired-20261125' AND r.production_policy->>'recovery_action' IN ('image','source')
+      WHERE r.production_policy->>'queue'=COALESCE(NULLIF(current_setting('folio.aired_queue', true), ''), 'aired-episodes') AND r.production_policy->>'recovery_action' IN ('image','source')
       AND r.production_policy->>'dispatch_slot'=extract(epoch FROM date_bin('30 minutes',now(),'2000-01-01 UTC'::timestamptz))::bigint::text
       AND r.production_policy->>'recovered_slot' IS DISTINCT FROM r.production_policy->>'dispatch_slot'
       ORDER BY r.production_policy->>'recovery_action',r.first_episode;""")

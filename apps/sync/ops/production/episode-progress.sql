@@ -37,7 +37,7 @@ ORDER BY t.slug;
 WITH inventory AS (
  SELECT checked_at,works FROM episode_inventory_snapshots ORDER BY checked_at DESC LIMIT 1
 ), targets AS (
- SELECT DISTINCT world FROM episode_production_requests WHERE production_policy->>'queue'='gz-20-aired-20261125'
+ SELECT DISTINCT world FROM episode_production_requests WHERE production_policy->>'queue'=COALESCE(NULLIF(current_setting('folio.aired_queue', true), ''), 'aired-episodes')
 ), coverage AS (
  SELECT checked_at,w->>'slug' AS world,(w->>'published')::int AS reader_chapters,
         jsonb_array_length(w->'missing') AS aired_gap,
@@ -67,7 +67,7 @@ LEFT JOIN LATERAL (
   WHERE request_id = r.id
   ORDER BY started_at DESC LIMIT 1
 ) attempt ON true
-WHERE r.production_policy->>'queue'='gz-20-aired-20261125'
+WHERE r.production_policy->>'queue'=COALESCE(NULLIF(current_setting('folio.aired_queue', true), ''), 'aired-episodes')
 GROUP BY r.id, attempt.error
 ORDER BY r.created_at DESC;
 
@@ -79,12 +79,12 @@ FROM episode_production_requests r
 LEFT JOIN episode_plans p ON p.world_slug=r.world AND p.number=r.first_episode
 LEFT JOIN scope_heads h ON h.topic=p.topic
 LEFT JOIN scope_acceptances a ON a.id=h.latest
-WHERE r.production_policy->>'queue'='gz-20-aired-20261125'
+WHERE r.production_policy->>'queue'=COALESCE(NULLIF(current_setting('folio.aired_queue', true), ''), 'aired-episodes')
 GROUP BY r.world ORDER BY r.world;
 
 SELECT stage, paused_reason, count(*) AS episodes
 FROM episode_production_requests
-WHERE production_policy->>'queue'='gz-20-aired-20261125'
+WHERE production_policy->>'queue'=COALESCE(NULLIF(current_setting('folio.aired_queue', true), ''), 'aired-episodes')
 GROUP BY stage, paused_reason
 ORDER BY stage, paused_reason;
 

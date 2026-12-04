@@ -1,18 +1,18 @@
 flowchart TB
   reader["H5 与 iOS"] -->|公开 HTTPS| edge["DNS · www / img"]
-  subgraph ali["入口节点入口节点"]
+  subgraph edge["入口节点"]
     gw["Nginx · 双域名入口"] --> site["静态站点 · Gin / Reader API"]
     site -->|查询| online[("正式读库与入选图")]
     receive["受限 SSH 接收端"] -->|校验并安装单集定稿| online
   end
   edge -->|TLS| gw
   site -->|32 位旧商户单号通知| legacy["旧 Folio · Worker / D1"]
-  subgraph gz["云服务业务节点"]
+  subgraph origin["业务节点"]
     text["sync · 盘点、自动登记与文本"] --> pg[("PostgreSQL 制作库")]
     text -->|内部 HTTP| pi["Pi Durable · Magpie Kimi"]
     image["Axum + libvips · 统一图片库"]
   end
-  subgraph sv["云服务媒体节点"]
+  subgraph media["媒体节点"]
     media["媒体调度、五维验收"] -->|Pi / OpenAI| archive["候选图与选图归档"]
     archive --> push["发布定时器 / 授权投递"]
   end

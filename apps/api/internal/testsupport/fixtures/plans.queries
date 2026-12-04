@@ -11,7 +11,7 @@ FROM generate_series(6,7) n;
 
 -- name: AttachedSourceBundleCount
 SELECT count(*) FROM episode_production_requests
-WHERE world='naruto-tv-2002' AND stage='inventory' AND operator_paused AND paused_reason='等待业务节点批次'
+WHERE world='naruto-tv-2002' AND stage='inventory' AND operator_paused AND paused_reason='等待制作批次'
   AND production_policy->'source_bundle'->>'ruleSha256'=$1 AND revision=2;
 
 -- name: MoveSourceBundleToConfiguration

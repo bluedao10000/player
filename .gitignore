@@ -40,3 +40,36 @@ tunnel-token
 /evals/.venv/
 /evals/.cache/
 /.deepeval/
+
+# Local operator configuration, deployment overlays and workstation state
+/.claude/
+/compose.local-env
+/deploy/*/
+!/deploy/cloudflare/
+!/deploy/gateway/
+!/deploy/origin/
+!/deploy/image-service/
+!/deploy/model-gateway/
+!/deploy/pg-backup/
+!/deploy/umami/
+settings
+lane.env
+ssh_config
+known_hosts
+*.local.yaml
+*.local.yml
+!/deploy/compose.local.yml
+compose.override.yaml
+compose.override.yml
+__pycache__/
+.pytest_cache/
+
+# Internal audit snapshots can contain copies of operational documents.
+/evals/instruction-audit/*
+!/evals/instruction-audit/*.py
+!/evals/instruction-audit/*.go
+!/evals/instruction-audit/README.md
+!/evals/instruction-audit/protocol.json
+/docs/项目跟进记录-*.md
+/docs/项目掌控清单.html
+/evals/story-runtime/foundation/default-a-control-*/

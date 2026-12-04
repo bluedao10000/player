@@ -19,3 +19,11 @@ data
 **/tunnel-token
 
 **/*.local.xcconfig
+.claude
+compose.local-env
+deploy/private
+deploy/local
+**/settings
+**/ssh_config
+**/known_hosts
+evals/instruction-audit

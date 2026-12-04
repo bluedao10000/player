@@ -78,7 +78,7 @@
     <div class="diagram-container">
       <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="deployment-title deployment-desc">
         <title id="deployment-title">部署与信任边界（目标拓扑）</title>
-        <desc id="deployment-desc">目标拓扑，依据仓库部署文档与 Compose 绘制，未登录现网核对，迁移状态未知。四个地理边界：公网只含读者端；入口节点入口节点只放公开入口 Nginx 与正式读者库，不持有业务数据；云服务业务节点放阅读与业务服务、制作执行、制作库和读者库；云服务媒体节点放媒体与验收、模型网关，供应商在境外。跨边界只有 HTTPS、Mesh、受限 SSH 与 mTLS，模型凭据只留在媒体节点网关。</desc>
+        <desc id="deployment-desc">目标拓扑，依据仓库部署文档与 Compose 绘制，未登录现网核对，迁移状态未知。四个信任边界：公网只含读者端；入口节点只放公开入口 Nginx 与正式读者库，不持有业务数据；业务节点放阅读与业务服务、制作执行、制作库和读者库；媒体节点放媒体与验收、模型网关，供应商在境外。跨边界只有 HTTPS、Mesh、受限 SSH 与 mTLS，模型凭据只留在媒体节点网关。</desc>
         <defs>
           <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
           <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
@@ -94,15 +94,15 @@
 
         <rect x="272" y="76" width="264" height="524" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="0.8" stroke-dasharray="4,4"/>
         <rect x="272" y="70" width="166" height="12" fill="#f5f5f5"/>
-        <text x="280" y="79" fill="rgba(45,49,66,0.45)" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.14em">入口节点 · 入口节点</text>
+        <text x="280" y="79" fill="rgba(45,49,66,0.45)" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.14em">入口节点</text>
 
         <rect x="560" y="76" width="432" height="524" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="0.8" stroke-dasharray="4,4"/>
         <rect x="560" y="70" width="204" height="12" fill="#f5f5f5"/>
-        <text x="568" y="79" fill="rgba(45,49,66,0.45)" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.14em">云服务 · 业务节点 · 私有业务</text>
+        <text x="568" y="79" fill="rgba(45,49,66,0.45)" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.14em">业务节点 · 私有业务</text>
 
         <rect x="1016" y="76" width="224" height="524" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="0.8" stroke-dasharray="4,4"/>
         <rect x="1016" y="70" width="184" height="12" fill="#f5f5f5"/>
-        <text x="1024" y="79" fill="rgba(45,49,66,0.45)" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.14em">云服务 · 媒体节点 · 媒体与模型</text>
+        <text x="1024" y="79" fill="rgba(45,49,66,0.45)" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.14em">媒体节点 · 媒体与模型</text>
 
         <!-- Paths -->
         <line x1="232" y1="288" x2="288" y2="288" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
@@ -213,7 +213,7 @@
 
         <!-- Node: media workers -->
         <rect x="1032" y="400" width="192" height="128" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-        <text x="1046" y="414" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.08em">SV</text>
+        <text x="1046" y="414" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.08em">MEDIA</text>
         <text x="1046" y="436" fill="#2d3142" font-size="13" font-weight="600">媒体与验收</text>
         <text x="1046" y="456" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">调度 · 五维 · 发布</text>
         <line x1="1046" y1="464" x2="1210" y2="464" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>

@@ -51,11 +51,11 @@ WHERE id=$1 AND revision=$2 AND stage='plan_validated' AND NOT operator_paused A
 -- name: AttachSourceBundle
 UPDATE episode_production_requests r
 SET production_policy=jsonb_set(r.production_policy,'{source_bundle}',$3::jsonb),
-    stage='inventory',operator_paused=true,paused_reason='等待业务节点批次',
+    stage='inventory',operator_paused=true,paused_reason=COALESCE(NULLIF(current_setting('folio.batch_hold_reason', true), ''), '等待制作批次'),
     revision=r.revision+1,updated_at=now()
 WHERE r.world=$1 AND r.first_episode=$2 AND r.last_episode=$2
   AND r.production_policy ? 'queue' AND r.stage IN ('inventory','blocked') AND r.operator_paused
-  AND ((r.paused_reason IN ('等待业务节点批次','待补可复用的同版本来源模板') AND r.reserved=0)
+  AND ((r.paused_reason IN (COALESCE(NULLIF(current_setting('folio.batch_hold_reason', true), ''), '等待制作批次'),'待补可复用的同版本来源模板') AND r.reserved=0)
     OR (r.paused_reason='missing_usage_receipt' AND EXISTS (
       SELECT FROM episode_call_reservations c WHERE c.request_id=r.id
         AND c.call_id::text=r.production_policy->>'continue_with_source_hold' AND c.stage='source_rule'
