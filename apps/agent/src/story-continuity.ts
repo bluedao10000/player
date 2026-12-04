@@ -344,7 +344,7 @@ function clauses(texts: readonly string[], names: readonly string[], localAliase
 const anchoredVerb = /(?:被|遭|把|将|没有|未能|拒绝|拿|给|吃|喝|击|刺|拦|扔|抛|摔|倒下|靠近|赶|抓|拉|告诉|看到|看见|发现|认出|听见|进入|离开|抵达|回到|说出|得知|拿走|醒来|死去|逃走|沉默|起身|伸手|冲|跌|坠|闪回|着陆)|\b(?:was|were|got|told|said|heard|saw|says|asked|went|left|fled|fell|threw|thrown|took|gave|found|turned|knew|refused|died|entered|opened|closed|grabbed|returned)\b/iu
 const chinese = /[\p{Script=Han}]+/gu
 const english = /[a-z]+(?:\s+[a-z]+)+/giu
-const evidenceBoundary = /(?:仅|只)(?:能|能确认|能确定|限于|说明|证明|有|记载|写到)|尚不清楚|尚无|不详|不明|未知|不得而知|没有足够|未给出|(?:原文|资料|来源|材料)(?:里|中)?(?:都|也|均)?(?:没有|并未|未曾|未|没)(?:写|讲|说|交代|提及|提到|表明|说明)|(?:未能|不能|无法|不足以)(?:再|由此|据此|确定|判断|断定|证实|核实|证明|概括|推断)|\b(?:unknown|unclear|not specified|not stated|no evidence|(?:does not|doesn't) (?:say|tell|specify)|(?:do not|don't) know|limited to|only (?:shows|establishes|confirms)|cannot (?:say|determine|infer|generalize))\b/iu
+const evidenceBoundary = /(?:仅|只)(?:能|能确认|能确定|限于|说明|证明|有|记载|写到|讲到|看到|演到|看得出|知道)|尚不清楚|尚无|不详|不明|未知|不得而知|没有足够|未给出|还(?:没|未)(?:交代|讲到|写到|演到|细说|说明|挑明|提到|提|展开|揭晓|定论|落定|法确认|法确定|能确定|能确认)|看不出(?:来)?|没法(?:确定|确认|断定|推断|看出)|(?:原文|资料|来源|材料|剧里|剧情里?|这段|这一集|目前|到这里)(?:里|中)?(?:都|也|均)?(?:还|并)?(?:没有|并未|未曾|未|没)(?:写|讲|说|细说|明说|挑明|交代|提及|提到|提|表明|说明|展开|演到)|(?:未能|不能|无法|不足以)(?:再|由此|据此|确定|确认|判断|断定|证实|核实|证明|概括|推断)|\b(?:unknown|unclear|not specified|not stated|no evidence|(?:does not|doesn't|hasn't|haven't) (?:say|tell|specify|show|explain|reveal)|(?:do not|don't) know|limited to|only (?:shows|establishes|confirms)|cannot (?:say|determine|infer|generalize))\b/iu
 
 const eventModifier = /^(?:(?:虽然|尽管|但是|但|而|却|随后|随即|紧接着|接着|又|便|就|仍|还|才|早已|已经|刚刚|赶紧|当场|突然|忽然|趁机|后来|最后|结果|反|也|竟|本来|先|打算|准备|想|试图|试着|继续|开始|成功|不再|终于|曾经|再次|一连|曾|都|随后|互相)|(?:then|later|also|still|eventually|suddenly|almost|never|just|both|instead)\b)\s*/iu
 const eventFraming = /^(?:[\p{Script=Han}]{0,16}(?:交战|打斗|追逐|争执|冲突|会面|争斗|比赛|谈话|演出|行动|途中|路上|现场)(?:中|时|后)?|[^的被把]{1,14}(?:之际|后|时)|(?:after|during)\s+[\p{L} -]{2,35})\s*$/iu
@@ -519,7 +519,7 @@ function provesRequirement(item: Segment, text: string, proof: Proof, requiremen
   if (proof.source === requirement.source && !quotesSameAction(cards[proof.source].text,requirement,proof.quote)) return false
   // A span which only states an evidence gap cannot cover the known action.
   if (evidenceBoundary.test(text) && !text.includes(requirement.action) &&
-      /^(?:材料|原文|来源|具体|未能|不能|无法|尚不清楚|只知道|the (?:source|text)|it is unclear)/iu.test(text)) return false
+      /^(?:材料|原文|来源|剧里|剧情里?|看到这里|这段还没|目前还没|具体|未能|不能|无法|没法|看不出|尚不清楚|还没|只知道|the (?:source|text|episode|story)|it is unclear)/iu.test(text)) return false
   return true
 }
 

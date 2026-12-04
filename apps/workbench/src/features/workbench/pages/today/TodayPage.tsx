@@ -203,7 +203,7 @@ export function TodayPage() {
       label: "全库平均完整度",
       value: avgCompleteness != null ? Math.round(avgCompleteness * 100) : null,
       unit: "%",
-      note: "全部已发布作品知识档案完整度的均值（服务端 stats/overview.avg_completeness）",
+      note: "全部已发布作品知识档案完整度的均值",
       drillTo: { page: "knowledge", params: {} },
     },
     {

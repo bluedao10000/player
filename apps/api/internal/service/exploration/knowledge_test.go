@@ -15,7 +15,7 @@ import (
 func TestUnconfirmedWitnessAndMotive(t *testing.T) {
 	question := "阿澪亲眼见到送信的人，她为什么改变主意？"
 	answer := StoryGap(question, "witness_reason")
-	if !strings.Contains(answer, "无法确认「阿澪亲眼见到送信的人」") || !strings.Contains(answer, "动机") {
+	if !strings.Contains(answer, "还没交代「阿澪亲眼见到送信的人」") || !strings.Contains(answer, "心思") {
 		t.Fatal(answer)
 	}
 	for _, other := range []string{"她为什么改变主意？", "阿澪亲眼看到了什么？"} {

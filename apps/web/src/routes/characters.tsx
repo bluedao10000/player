@@ -14,7 +14,7 @@ export const Route = createFileRoute('/characters')({
       { title: siteTitle('角色图鉴') },
       {
         name: 'description',
-        content: '想再见到哪个角色？顺着出场章节，翻回你记得的那一幕。',
+        content: '按角色或作品查找角色档案，顺着出场集数重温经典片段。',
       },
     ],
   }),

@@ -397,3 +397,29 @@ test('a proven short subject stays within its paragraph citations and requires t
   assert.deepEqual(await read(switched,[original,assertion,unrelated]),{issues:[]})
   assert.ok((await read(switched,[original,unrelated])).issues.length)
 })
+
+test('natural conversational boundary phrasing satisfies continuity limits without legalistic boilerplate', async () => {
+  const source = passage(1, '船开走时，程越已经拿走了钥匙。')
+  const plan = {
+    events: [{ index: 0, part: '如何取得', kind: 'action', source: 0, quote: source.text, action: '已经拿走了钥匙', actor: '程越' }],
+    limits: [{ index: 1, part: '如何取得', source: 0, quote: source.text, detail: '具体怎么拿到钥匙' }],
+  }
+  const natural = '船开走前程越就已经拿到钥匙了，不过看到这一集，剧里还没细说他具体是怎么拿到的。'
+  const result = await checkStoryContinuity({
+    question: '钥匙是怎么取得的？',
+    cards: [source],
+    castNames: ['程越'],
+    items: [fact(natural, source)],
+    plan,
+    stage: 'verify',
+    phase: () => ({
+      coverage: [
+        { index: 0, status: 'covered', segment: 0, text: '船开走前程越就已经拿到钥匙了', source: 0, quote: source.text },
+        { index: 1, status: 'covered', segment: 0, text: '看到这一集，剧里还没细说他具体是怎么拿到的', source: 0, quote: source.text },
+      ],
+      identity: [],
+      omissions: [],
+    }),
+  })
+  assert.deepEqual(result, { issues: [] })
+})

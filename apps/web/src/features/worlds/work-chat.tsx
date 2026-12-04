@@ -35,11 +35,11 @@ type Props = {
 }
 
 const toolProgress: Record<string, string> = {
-  resolve_entity: '翻完了角色和设定',
-  get_context: '翻完了剧情原文',
-  get_relations: '理清了角色关系',
-  get_timeline: '对上了时间线',
-  search_evidence: '找到了对应片段',
+  resolve_entity: '正在翻角色和设定…',
+  get_context: '正在翻这一段剧情…',
+  get_relations: '正在理清角色关系…',
+  get_timeline: '正在对时间线…',
+  search_evidence: '正在找对应片段…',
 }
 
 export function WorkChat({
@@ -249,7 +249,7 @@ export function WorkChat({
             <p className="wc-user" aria-label="你的问题">{turn.question}</p>
             {(Boolean(turn.research?.length || turn.cards?.length) || turn.artifact) && <button className="wc-open-research" type="button"
               aria-label={'看这次的出处：' + turn.question} onClick={event => inspectTurn(turn, event.currentTarget)}>
-              <Icon name="compass" size={15}/>{turn.cards?.length ? '看出处 · ' + turn.cards.length : '查看查阅记录'}
+              <Icon name="compass" size={15}/>{turn.cards?.length ? '看出处 · ' + turn.cards.length : '看出处'}
               <Icon name="right" size={12}/>
             </button>}
             {turn.answer && <div className="wc-answer">
@@ -257,8 +257,8 @@ export function WorkChat({
               <AnswerGallery world={world} turn={turn} linkTo={linkTo}/>
               <CitedWebPages turn={turn}/>
               <LocalCitations turn={turn} linkTo={linkTo}/>
-              {followUps.length > 0 && turn.id === latestId && <nav className="wc-follow" aria-label="顺着聊">
-                <small>顺着聊</small>
+              {followUps.length > 0 && turn.id === latestId && <nav className="wc-follow" aria-label="接着聊">
+                <small>接着聊</small>
                 {followUps.map(q => <button type="button" key={q} disabled={locked}
                   onClick={() => send(q, { chapter: turn.chapter, scene: turn.scene })}>
                   {q}<Icon name="forward" size={14}/>
@@ -268,7 +268,7 @@ export function WorkChat({
             {turn.status === 'running' && <ChatProgress>
               {searchProgress(turn) || toolProgress[turn.lastTool ?? ''] || '正在翻剧情…'}</ChatProgress>}
             {(turn.status === 'failed' || turn.status === 'interrupted') && <p className="wc-retry">
-              {turn.status === 'failed' ? '刚才卡了一下' : '已停止'} <button disabled={locked} onClick={() => retry(turn)}>再问一次</button>
+              {turn.status === 'failed' ? '这次没能发出去' : '已停止'} <button disabled={locked} onClick={() => retry(turn)}>再问一次</button>
             </p>}
           </article>)}
           {optimistic && <article key={optimistic.id} className="wc-turn">
@@ -284,12 +284,12 @@ export function WorkChat({
             sizes="112px" width={112} height={70} alt={scene.image_caption || scene.title}/>}
           {scene && <small>{[chapter && chapterLabel(work, chapter), scene.place].filter(Boolean).join(' · ')}</small>}
           <h2>{scene?.title || chapter?.title || guide.opening.title}</h2>
-          <p>{scene ? '想聊谁？也可以问一个没看懂的动作。' : workOnly ? '可以问角色，也可以问故事背景。找不到出处时会再上网查。' : chapter?.intro || guide.opening.text}</p>
+          <p>{scene ? '想聊哪位角色，或者哪一段细节？' : workOnly ? '角色、剧情或设定都可以直接聊。' : chapter?.intro || guide.opening.text}</p>
         </div>}
         {(primary || turns.length > 0 || hasChapters || workOnly) && <ChatComposer ref={form} controls={controls} send={ask}
-          label={`关于《${work.title}》的问题`} placeholder={hasMessages ? '接着聊点什么…' : workOnly ? '关于这部作品，你想知道什么？' : '想聊哪段剧情，或者哪个角色？'}>
+          label={`关于《${work.title}》的问题`} placeholder={hasMessages ? '接着聊点什么…' : workOnly ? '关于这部作品，你想聊什么？' : '想聊哪段剧情，或者哪个角色？'}>
           {hasMessages && !!topicGroups.length && <button type="button" className="wc-browse" aria-haspopup="dialog" onClick={() => show('topics')}><Icon name="book" size={15}/>挑个话题</button>}
-          <small>{signedIn ? '也可以按时间线聊。' : loading ? '' : '登录开聊，下次还能接着聊。'}</small>
+          <small>{signedIn ? '按时间线或挑个场景聊都可以。' : loading ? '' : '登录后就能保存对话，下次接着聊。'}</small>
         </ChatComposer>}
         {!hasMessages && suggestions.length > 0 && <nav className="wc-shortcuts" aria-label="快捷提问">
           {suggestions.map(q => <button type="button" key={q} disabled={locked} onClick={() => ask(q, scopedPosition ?? guide.positions.get(q))}>

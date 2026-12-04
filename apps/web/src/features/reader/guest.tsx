@@ -57,10 +57,10 @@ export function GuestLibrary({
             {reader === null
               ? '还没登录，书架和阅读进度只保存在这个浏览器里。'
               : reader && reader !== 'error'
-                ? reader.email || '微信读者'
+                ? reader.email || '读者账户'
                 : reader === 'error'
-                  ? '账户暂时打不开。'
-                  : '正在打开读者账户…'}
+                  ? '账户暂时加载不出来。'
+                  : '正在加载读者账户…'}
           </p>
           {reader === null && (
             <a
@@ -107,7 +107,7 @@ export function GuestLibrary({
         </header>
         {catalog === null && (
           <p className="guest-notice" role="status">
-            作品目录没打开，书架里的章节还能读。
+            作品目录暂时没加载出来，书架里的章节还能读。
           </p>
         )}
         {!full && last !== undefined && (
@@ -165,7 +165,7 @@ export function GuestLibrary({
         )}
         {error && <p role="alert">{error}</p>}
         {shown === undefined ? (
-          <p role="status">正在打开书架…</p>
+          <p role="status">正在加载书架…</p>
         ) : shown.length === 0 ? (
           <div className="guest-empty">
             <Icon name="bookmark" size={25} />

@@ -98,7 +98,7 @@ struct DirectoryView: View {
           } label: {
             Label("查作品", systemImage: "books.vertical").foregroundStyle(mist)
           }
-          ReaderSection(title: "作品世界") {
+          ReaderSection(title: "作品目录") {
             if filtered.isEmpty { ContentUnavailableView.search(text: query) }
             LazyVGrid(
               columns: [GridItem(.adaptive(minimum: 146), spacing: 14)], alignment: .leading,

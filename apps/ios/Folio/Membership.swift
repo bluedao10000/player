@@ -17,7 +17,7 @@ import SwiftUI
     } catch { message = error.localizedDescription }
   }
   func deliver(_ result: VerificationResult<StoreKit.Transaction>, shelf: Shelf) async throws {
-    guard case .verified(let tx) = result else { throw AccountError.message("购买未能完成验证，请稍后在「恢复购买」中重试。") }
+    guard case .verified(let tx) = result else { throw AccountError.message("购买记录暂时没核验通过，请稍后点「恢复购买」重试。") }
     guard Self.identifiers.contains(tx.productID), let owner = shelf.user?.id,
       let id = UUID(uuidString: owner), tx.appAccountToken == id
     else { return }
@@ -40,16 +40,16 @@ import SwiftUI
           Self.identifiers.contains(tx.productID)
         {
           try await deliver(result, shelf: shelf)
-          message = "已同步之前的购买，请核对会员权益。"
+          message = "已同步之前的购买记录。"
           return
         }
       }
       switch try await p.purchase(options: [.appAccountToken(id)]) {
       case .success(let result):
-        guard shelf.user?.id == owner else { throw AccountError.message("请登录发起购买的读者账户以领取会员。") }
+        guard shelf.user?.id == owner else { throw AccountError.message("请先登录当时购买会员的账户。") }
         try await deliver(result, shelf: shelf)
-        message = "购买已同步。"
-      case .pending: message = "付款待确认，确认后会自动入账。"
+        message = "会员已生效。"
+      case .pending: message = "付款还在确认中，确认后会自动生效。"
       case .userCancelled: message = nil
       @unknown default: message = "请稍后查看购买记录。"
       }
@@ -67,7 +67,7 @@ import SwiftUI
         }
       }
       try await shelf.refresh()
-      message = "已核对当前账户的购买记录。"
+      message = "已刷新购买记录。"
     } catch { message = error.localizedDescription }
   }
   func observe(_ shelf: Shelf) async {

@@ -279,7 +279,7 @@ export function ReadingBlocks({
                   height="1024"
                   loading="lazy"
                 />
-                <figcaption>{pic.name} · AI 场景插画</figcaption>
+                <figcaption>{pic.name}</figcaption>
               </figure>
             ))}
         </Fragment>

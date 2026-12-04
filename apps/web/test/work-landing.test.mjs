@@ -63,7 +63,7 @@ test('the overview keeps the opening, gallery spoilers, scene scope and archive 
   assert.match(html, /聊这一幕/)
   assert.match(html, /我的对话/)
   assert.match(html, /作品档案/)
-  assert.match(html, /顺着聊/)
+  assert.match(html, /继续看/)
   const gallery = html.slice(html.indexOf('id="gallery"'))
   assert.match(gallery, /<details[^>]*name="work-gallery-chapter"/)
   assert.match(gallery, /<a href="\/work\/example-tv\/chapter\/later"><span>/)

@@ -109,7 +109,7 @@ export const publishedStoryTransport: StoryChatTransport = {
       }
     }
     signal.throwIfAborted()
-    reply ??= unavailable(selected ? '这段暂时读不到。可以换一段聊。' : '没找到能答上这句的片段。可以说说是哪一集，或提到哪个角色。')
+    reply ??= unavailable(selected ? '这段暂时读不到，换个话题聊聊看。' : '这一块还没找到对应剧情，可以说说你想聊哪一段，或者哪个角色。')
     return { ...reply, followUps: followUp(topics, history, reply, selected) }
   },
 }

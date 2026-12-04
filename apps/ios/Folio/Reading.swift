@@ -227,7 +227,7 @@ private struct WorldMenu: View {
   let session: String?
   var body: some View {
     Menu {
-      NavigationLink(value: Page.world(work, session)) { Label("进入作品世界", systemImage: "books.vertical") }
+      NavigationLink(value: Page.world(work, session)) { Label("进入作品", systemImage: "books.vertical") }
       if href.hasPrefix("/"), !href.hasPrefix("//"),
         let link = URL(string: "https://www.folio.example" + href)
       {
@@ -255,7 +255,7 @@ private struct StoryBranch: View {
       if branch.options.indices.contains(selected), branch.replies.indices.contains(selected) {
         Text(branch.options[selected]).foregroundStyle(mist)
         Prose(text: branch.replies[selected])
-        Button("尝试另一种选择") { selected = -1 }.buttonStyle(.bordered)
+        Button("换个做法") { selected = -1 }.buttonStyle(.bordered)
       } else {
         ForEach(branch.options.indices, id: \.self) { i in
           Button(branch.options[i]) { selected = i }.buttonStyle(.bordered)

@@ -16,7 +16,7 @@ func storeReply(c *gin.Context, err error) {
 		return
 	}
 	if errors.Is(err, domain.ErrConflict) || errors.Is(err, pgx.ErrNoRows) {
-		c.JSON(409, gin.H{"error": "交易与当前读者或商品不匹配。"})
+		c.JSON(409, gin.H{"error": "这笔购买和当前账户或商品对不上。"})
 		return
 	}
 	fail(c, err)
@@ -26,7 +26,7 @@ func StoreReceipt(db *pgxpool.Pool) gin.HandlerFunc {
 		var in struct{ SignedTransaction string }
 		var t domain.StoreTransaction
 		if c.ShouldBindJSON(&in) != nil || domain.VerifyStoreJWS(in.SignedTransaction, &t, &t.SignedDate) != nil {
-			c.JSON(400, gin.H{"error": "App Store 交易验签失败。"})
+			c.JSON(400, gin.H{"error": "App Store 购买记录暂时没法核验，请稍后重试。"})
 			return
 		}
 		storeReply(c, domain.RecordStore(c.Request.Context(), db, t, c.GetString("reader"), false))

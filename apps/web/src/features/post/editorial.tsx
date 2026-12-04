@@ -74,7 +74,7 @@ export function Reader({ page }: { page: ChapterDetail }) {
                 <Icon name="compass" size={16} />
                 {story.location}
               </div>
-              <h2>接下来，轮到你了</h2>
+              <h2>这一幕怎么走？</h2>
               <p>{story.scene}</p>
               <Button href={'/play/' + story.slug}>进入剧情</Button>
             </GlassSurface>

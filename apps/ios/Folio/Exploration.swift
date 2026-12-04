@@ -51,14 +51,14 @@ private struct ExplorationCard: Decodable, Identifiable {
 
   var label: String {
     switch kind {
-    case "character", "person": "人物"
+    case "character", "person": "角色"
     case "relation": "关系"
     case "scene": "场景"
     case "chapter": "章节"
-    case "work": "作品版本"
-    case "evidence": "证据"
-    case "assertion" where assertionType == "interpretation": "作品解读"
-    case "assertion" where assertionType == "fact": "剧情事实"
+    case "work": "版本"
+    case "evidence": "片段"
+    case "assertion" where assertionType == "interpretation": "延伸理解"
+    case "assertion" where assertionType == "fact": "剧情片段"
     default: "相关内容"
     }
   }
@@ -72,10 +72,10 @@ private struct ExplorationTurn: Decodable, Identifiable {
 
   var statusLabel: String? {
     switch status {
-    case .running: "正在查找作品资料…"
+    case .running: "正在翻剧情…"
     case .completed: nil
     case .interrupted: "已停止"
-    case .failed: "这次未能完成"
+    case .failed: "这次没能发出去"
     }
   }
 }
@@ -106,7 +106,7 @@ struct ExplorationEntry: View {
 
   var body: some View {
     NavigationLink(value: Page.exploration(context)) {
-      Label("探索作品", systemImage: "magnifyingglass").frame(maxWidth: .infinity)
+      Label("聊这部", systemImage: "bubble.left.and.bubble.right").frame(maxWidth: .infinity)
     }
     .buttonStyle(.borderedProminent)
     .foregroundStyle(ink)
@@ -143,7 +143,7 @@ struct ExplorationScreen: View {
       } else {
         DetailScroll {
           if shelf.token == nil {
-            Text("登录后提问").font(.headline)
+            Text("登录后开始聊").font(.headline)
               .accessibilityIdentifier("exploration-login")
           }
           if !context.location.isEmpty { Text(context.location).foregroundStyle(mist) }
@@ -151,7 +151,7 @@ struct ExplorationScreen: View {
         }
       }
     }
-    .navigationTitle("探索" + context.title)
+    .navigationTitle("聊聊《" + context.title + "》")
     .navigationBarTitleDisplayMode(.inline)
   }
 }
@@ -204,8 +204,8 @@ private struct ExplorationConversation<Reading: View>: View {
         Text([context.edition, context.location].filter { !$0.isEmpty }.joined(separator: " · "))
           .foregroundStyle(mist)
       }
-      DisclosureGroup("探索会话", isExpanded: $showSessions) {
-        Button(createId == nil ? "新建探索" : "重试新建") { createSession() }
+      DisclosureGroup("我的对话", isExpanded: $showSessions) {
+        Button(createId == nil ? "新对话" : "重试") { createSession() }
           .disabled(busy || attempt != nil)
           .buttonStyle(.bordered)
         ForEach(sessions) { item in
@@ -220,7 +220,7 @@ private struct ExplorationConversation<Reading: View>: View {
         }
         if let listIssue {
           Text(listIssue).font(.footnote)
-          Button("刷新会话") { Task { await listSessions() } }
+          Button("刷新") { Task { await listSessions() } }
         }
       }
       .task(id: showSessions) {
@@ -230,12 +230,12 @@ private struct ExplorationConversation<Reading: View>: View {
         NavigationLink(value: history.scene.isEmpty
           ? Page.chapter(context.work, history.chapter, nil, history.sessionId)
           : Page.scene(context.work, history.scene, history.sessionId)) {
-          Label("回到探索位置", systemImage: "arrow.turn.up.right")
+          Label("接着读", systemImage: "arrow.turn.up.right")
         }
         .buttonStyle(.bordered)
       }
-      if history == nil && issue == nil { ProgressView("正在读取探索记录…") }
-      if history?.turns.isEmpty == true { Text("可以问人物动机、剧情因果，也可以查找相关场景。") }
+      if history == nil && issue == nil { ProgressView("正在加载对话…") }
+      if history?.turns.isEmpty == true { Text("想聊哪段剧情，或者哪个角色？") }
       ForEach(Array((history?.turns ?? []).reversed())) { turn in
         VStack(alignment: .leading, spacing: 10) {
           Text(turn.question).font(.headline)
@@ -245,7 +245,7 @@ private struct ExplorationConversation<Reading: View>: View {
           }
           if let status = turn.statusLabel { Text(status).font(.footnote).foregroundStyle(mist) }
           if (turn.status == .interrupted || turn.status == .failed) && running == nil && attempt == nil {
-            Button("重试问题") {
+            Button("再问一次") {
               send(ExplorationQuestion(question: turn.question, chapter: turn.chapter, scene: turn.scene))
             }
             .buttonStyle(.bordered)
@@ -281,7 +281,7 @@ private struct ExplorationConversation<Reading: View>: View {
       if let issue {
         HStack {
           Text(issue).font(.footnote)
-          if attempt == nil { Button("重新连接") { refresh += 1 } }
+          if attempt == nil { Button("重试") { refresh += 1 } }
         }
       }
       HStack(alignment: .bottom) {
@@ -296,10 +296,10 @@ private struct ExplorationConversation<Reading: View>: View {
           Button("停止") { perform("/interrupt", ["id": running.id]) }
             .disabled(busy)
         } else if let attempt {
-          Button(busy ? "发送中…" : "重试发送") { send(attempt) }.disabled(busy)
+          Button(busy ? "正在发送…" : "重新发送") { send(attempt) }.disabled(busy)
           if !busy { Button("继续编辑") { self.attempt = nil } }
         } else {
-          Button("提问") { ask() }.disabled(busy || history == nil || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+          Button("发送") { ask() }.disabled(busy || history == nil || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         }
       }
       .buttonStyle(.borderedProminent)

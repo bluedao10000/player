@@ -28,7 +28,7 @@ func (s service) bookmark(c *gin.Context) {
 		Saved *bool
 	}
 	if c.ShouldBindJSON(&in) != nil || !in.Valid() || in.Saved == nil {
-		fail(c, 400, "无效的收藏。")
+		fail(c, 400, "书架信息有误，请重试。")
 		return
 	}
 	ctx := c.Request.Context()
@@ -51,7 +51,7 @@ func (s service) bookmark(c *gin.Context) {
 func (s service) progress(c *gin.Context) {
 	var e model.Entry
 	if c.ShouldBindJSON(&e) != nil || !e.Valid() || e.RecordedAt == 0 {
-		fail(c, 400, "无效的阅读位置。")
+		fail(c, 400, "阅读进度信息有误，请重试。")
 		return
 	}
 	ctx := c.Request.Context()
@@ -68,13 +68,13 @@ func (s service) merge(c *gin.Context) {
 		Bookmarks, Positions []model.Entry
 	}
 	if c.ShouldBindJSON(&in) != nil || (in.Choice != "merge" && in.Choice != "skip") || len(in.Bookmarks) > 2000 || len(in.Positions) > 2000 {
-		fail(c, 400, "无效的导入请求。")
+		fail(c, 400, "本机阅读记录没能导入，请重试。")
 		return
 	}
 	for _, rows := range [][]model.Entry{in.Bookmarks, in.Positions} {
 		for _, e := range rows {
 			if !e.Valid() {
-				fail(c, 400, "本机记录格式有误。")
+				fail(c, 400, "本机阅读记录无法识别，请重试。")
 				return
 			}
 		}

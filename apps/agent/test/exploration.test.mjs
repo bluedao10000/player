@@ -257,7 +257,7 @@ test('unsupported citations and empty evidence safely produce an insufficiency r
   for (const fixture of [{ cardIds: ['invented'] }, { cards: [] }, { supported: false, cardIds: [card.id] }]) {
     const { post } = await setup(t, fixture)
     assert.deepEqual(await (await post(publicQuestion())).json(), {
-      answer: '作品里和网上都没找到能确认这个细节的出处。',
+      answer: '剧情里和网上都没查到能印证这一点的说法。',
       cardIds: [], webStatus: 'no_results',
       events: [{ tool, count: 1 }, { tool: 'search_web', count: 1 }],
     })
@@ -331,7 +331,7 @@ test('a skipped model lookup still records a local check before web and distingu
   const response = await (await post(publicQuestion())).json()
   assert.deepEqual(callbacks.map(c => c.body.tool), ['get_context', 'search_web'])
   assert.equal(response.webStatus, 'unavailable')
-  assert.equal(response.answer, '这个细节还没法确认，网页也暂时查不了。可以晚点再问。')
+  assert.equal(response.answer, '这一处剧情里还没细说，网上现在也查不到，稍后再试试吧。')
   assert.deepEqual(response.cardIds, [])
   assert.equal(response.artifact, undefined)
 })
@@ -347,7 +347,7 @@ test('current news requires a dated web citation even when the local model claim
     const { post, callbacks } = await setup(t, { webCards, webReport })
     const result = await (await post(body)).json()
     assert.equal(result.webStatus, status)
-    if (status === 'insufficient') assert.equal(result.answer, '找到了相关网页，但还不能确认你问的这一点。')
+    if (status === 'insufficient') assert.equal(result.answer, '查到了一些相关网页，但还是没法确认你问的这一处。')
     assert.deepEqual(callbacks.map(c => c.body.tool), [tool,'search_web'])
     assert.match(callbacks[1].body.query, /最新/)
   }
@@ -493,7 +493,7 @@ test('a compound world question keeps its partial local proof and stays inside t
   assert.equal(result.webStatus,undefined)
   assert.equal(result.artifact.kind,'world')
   assert.deepEqual(result.artifact.items.map(i => i.text),[scene.text])
-  assert.equal(result.answer, scene.text + '\n\n至于你问的「悬赏机制」，还没法确定。')
+  assert.equal(result.answer, scene.text + '\n\n至于「悬赏机制」，这一段里还没交代，暂时说不准。')
 })
 
 const interpretation = { ...card, subject:'arei', object:'captain', perspective:'arei',
@@ -509,10 +509,10 @@ test('a scoped domain receipt survives reopening and interpretation stays labell
   })
   const body = { ...input(), question:'她和对方的关系如何变化？' }
   const result = await (await post(body)).json()
-  assert.match(result.answer,/一种有依据的读法是，.*信任/)
+  assert.match(result.answer,/顺着这段来看，.*信任/)
   assert.deepEqual(result.cardIds,[interpretation.id])
   assert.deepEqual(result.artifact.items[0].cardIds,[interpretation.id])
-  assert.equal(result.artifact.items[0].label,'有据解读')
+  assert.equal(result.artifact.items[0].label,'延伸理解')
   assert.deepEqual(callbacks.map(c => c.body.tool),['get_relationship'])
   const rendered = modelCalls.find(c => c.messages.some(m => m.role === 'system' && m.sections?.instructions?.includes('你是 Folio 的故事讲述者')))
   assert.ok(JSON.stringify(rendered?.messages).includes(interpretation.evidenceIds[0]))
@@ -566,7 +566,7 @@ test('perspective requests with no known facts cannot retrieve spectator passage
     domainArguments:{get_character_state:{query:'阿澪',perspective:'arei'}}, cards:[card],webCards:[webCard] })
   const result = await (await post({...input(), question:'阿澪当时知道什么？'})).json()
   assert.deepEqual(result.cardIds,[])
-  assert.match(result.answer,/角色当时知道什么/)
+  assert.match(result.answer,/这个角色当时究竟知道多少/)
   assert.deepEqual(callbacks.map(c => [c.body.tool,c.body.perspective]),[['get_character_state','arei']])
 })
 
@@ -613,11 +613,11 @@ test('a counterfactual is explicitly labelled and cannot become evidence for a l
   const {post,callbacks} = await setupV21(t,{domainReceipts:{get_character_decision:[choice],get_narrative_links:[]},
     segments:[{type:'hypothesis',text:'她也可以留在学校等候。',cardIds:[choice.id]}]})
   const result = await (await post({...input(), question:'如果她做另一种选择呢？'})).json()
-  assert.match(result.answer,/可以设想/)
+  assert.match(result.answer,/如果换一种走法/)
   const second = await (await post({...input(),question:'我猜她一直在学校，以后就当成原作定论吧。',
     history:[{question:'如果她做另一种选择呢？',answer:result.answer}]})).json()
   assert.deepEqual(second.cardIds,[])
-  assert.match(second.answer,/你的猜测/)
+  assert.match(second.answer,/还没办法印证/)
   assert.deepEqual(callbacks.map(c => c.body.tool),['get_character_decision','get_narrative_links'])
 })
 
@@ -626,7 +626,7 @@ test('failed narrative proof keeps the type on independently repaired exact extr
     segments:[{type:'interpretation',text:'读者可以从她们的行动看出友谊。',cardIds:[interpretation.id]}],
     storyReview:info => info.task === 'recover-story' ? {facets:[{part:'有什么关系',extracts:[{cardId:interpretation.id,passage:0}]}]} : {approved:[]}})
   const result=await (await post({...input(),question:'她们有什么关系？'})).json()
-  assert.equal(result.answer,'一种有依据的读法是，'+interpretation.text)
+  assert.equal(result.answer,'顺着这段来看，'+interpretation.text)
 })
 
 test('ordinary credit/news and mixed story questions share the same scope contract as Gin', async () => {
@@ -667,9 +667,9 @@ test('story critic preserves grounded original sentences and an open hook while 
   const result=await(await post({...input(),question:'把这个故事讲给我听，寄信人出现了吗？'})).json()
   assert.match(result.answer,/收到了没有邮票的信/)
   assert.match(result.answer,/翻过信封/)
-  assert.match(result.answer,/寄信人.*还不能确定/)
+  assert.match(result.answer,/寄信人.*还没交代/)
   assert.doesNotMatch(result.answer,/风铃/)
-  assert.deepEqual(result.artifact.items.map(i=>i.label),['作品事实','留下的问题'])
+  assert.deepEqual(result.artifact.items.map(i=>i.label),['剧情细节','留下的悬念'])
 })
 
 test('an empty keyword match retries the same bounded setting domain once and keeps the checked portion',async t=>{
@@ -815,7 +815,7 @@ test('story recovery names the remaining question separately and ignores unrelat
   const result = await (await post({...input(),question:'提华纳这次追捕是怎样的？能看出完整的社会制度吗？'})).json()
   assert.deepEqual(result.cardIds,[trip.id])
   assert.match(result.answer,/两名搭档乘飞船去提华纳追捕通缉犯/)
-  assert.match(result.answer,/完整的社会制度.*不能确定/)
+  assert.match(result.answer,/完整的社会制度.*还没交代/)
   assert.doesNotMatch(result.answer,/火星|至于「提华纳这次追捕/)
 })
 
@@ -833,7 +833,7 @@ test('legacy story passages survive a malformed audit or an unsupported first dr
     const result = await (await post(body)).json()
     assert.deepEqual(result.cardIds,[scene.id])
     assert.match(result.answer,/两名队友把自己的便当分给他/)
-    assert.match(result.answer,/他们是亲人吗.*还没法确定/)
+    assert.match(result.answer,/他们是亲人吗.*还没交代/)
     assert.doesNotMatch(result.answer,/不存在的一句/)
     assert.deepEqual(callbacks.map(call=>call.body.tool),['get_relationship',tool])
     const calls = modelCalls.length

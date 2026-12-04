@@ -123,14 +123,14 @@ func correctStoryCast(names []string, cards map[string]domain.Card, question, an
 		replacement := original.Text
 		artifact.Items[i].CardIDs = []string{original.ID}
 		interpretation := original.AssertionType == "interpretation"
-		label := "剧情事实"
+		label := "剧情片段"
 		if english {
 			label = "Story detail"
 		}
 		if interpretation {
-			label = "作品解读"
+			label = "延伸理解"
 			if english {
-				label = "Interpretation"
+				label = "Reading"
 			}
 		}
 		// Replace only this segment in the rendered prose. Missing segments (e.g.

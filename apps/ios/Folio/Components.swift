@@ -78,13 +78,13 @@ struct RemotePage<Value: Decodable, Content: View>: View {
             if let value { content(value) }
             else if failed {
                 ContentUnavailableView {
-                    Label("暂时无法载入", systemImage: "wifi.exclamationmark")
+                    Label("暂时加载不出来", systemImage: "wifi.exclamationmark")
                 } description: {
                     Text("请检查网络连接，然后重试。")
                 } actions: {
-                    Button("重新载入") { attempt += 1 }
+                    Button("重试") { attempt += 1 }
                 }
-            } else { ProgressView("正在载入") }
+            } else { ProgressView("正在加载…") }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(ink)

@@ -61,28 +61,28 @@ function contract(stage: string, payload: unknown): WireContract | undefined {
   if (stage === 'runtime-compose' || stage === 'runtime-recompose' || stage === 'runtime-recompose-repair') {
     return {
       context: 'composition',
-      task: '直接按原问语言写正文，通常两到四段，最多六段。第一句直接回应原问，跳过无关支线。讲故事遇到 plan.entry.scene 时，第一段必须从 scene.interruption 的受阻动作进入，引用 scene.evidenceId，随后补 preceding/context 的必要背景，最后再写 outcome；不要按来源卡片顺序逐条摘要。没有 scene 时才用 setup 与 pressure 的困境作为入口。背景按读者需要穿插，结尾让此前的选择有落点。几条事实来自不同线索时，不擅自使用同时、已经、此时等时点联系。无需复述每张来源卡。所有事实段只引可见且 grounded 的证据；有补充型依据的分析放在 interpretation 段。只有反事实问题允许 hypothesis，只有讲述题末段允许有据的疑问 hook。',
+      task: '直接按原问语言自然作答，像和看过这部作品的朋友聊天，通常两到四段，最多六段。第一句直接回应原问，跳过无关支线；正文不出现“这份资料/现有材料/片段没有交代/读者知道”等审稿词。讲故事遇到 plan.entry.scene 时，第一段必须从 scene.interruption 的受阻动作进入，引用 scene.evidenceId，随后补 preceding/context 的必要背景，最后再写 outcome；不要按来源卡片顺序逐条摘要。没有 scene 时才用 setup 与 pressure 的困境作为入口。背景按读者需要穿插，结尾让此前的选择有落点。几条事实来自不同线索时，不擅自使用同时、已经、此时等时点联系。无需复述每张来源卡。所有事实段只引可见且 grounded 的证据；有补充型依据的分析放在 interpretation 段。只有反事实问题允许 hypothesis，只有讲述题末段允许有据的疑问 hook。',
       example: { segments: [segment] },
     }
   }
   if (/^runtime-repair-\d+-ending$/u.test(stage)) {
     return {
       context: 'ending',
-      task: '保留已通过审核的事实段，只写一个追加的 hook 段。问句必须点名 plan 中已有的人物、目标、追兵、交易中断或未完成行动，不得泛问“接下来会怎样”，不得新增事实、动机、药效、胜负或后续结局。',
+      task: '保留已通过审核的事实段，只写一个自然收尾的追加 hook 段。问句必须点名 plan 中已有的人物、目标、追兵、冲突或未完成行动，不得泛问“接下来会怎样”，不得新增原文没有的细节、动机或后续结局。',
       example: { segments: [{ ...segment, type: 'hook' }] },
     }
   }
   if (stage.startsWith('runtime-repair-')) {
     return {
       context: 'paragraph',
-      task: '只写 target 的替换段。preceding 和 following 是保留原样的邻段，禁止复述邻段已经讲过的行动。若反馈明确判定该段重复且邻段已完整承担其信息，可返回仅含 omit 值为 true 的 JSON；其他情况返回一个有出处的新段。',
+      task: '只写 target 的替换段，语气要和 preceding、following 自然衔接，不写审稿套话。preceding 和 following 是保留原样的邻段，禁止复述邻段已经讲过的行动。若反馈明确判定该段重复且邻段已完整承担其信息，可返回仅含 omit 值为 true 的 JSON；其他情况返回一个有出处的新段。',
       example: { segments: [segment] },
     }
   }
   if (stage === 'runtime-limited') {
     return {
       context: 'limited',
-      task: '只写原问中能确认的一至两段事实。使用可见且 grounded 的证据编号，保留具体未知边界。',
+      task: '用自然聊天的口吻，只写原问中目前能看清的一至两段事实，顺口说明哪些部分剧情还没交代，不写“现有材料/片段未交代”等公文套话。使用可见且 grounded 的证据编号。',
       example: { segments: [segment] },
     }
   }

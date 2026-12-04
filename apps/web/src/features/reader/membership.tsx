@@ -47,7 +47,7 @@ export function Membership({ readerId }: { readerId: string }) {
         if (next.orders.some((o) => o.status === 'pending') && checks++ < 12)
           timer = setTimeout(load, 5000)
       } catch {
-        if (active) setIssue('会员信息暂时没载入。')
+        if (active) setIssue('会员信息暂时加载不出来。')
       }
     }
     void load()
@@ -71,7 +71,7 @@ export function Membership({ readerId }: { readerId: string }) {
         url.origin !== 'https://openapi.alipay.com' ||
         url.pathname !== '/gateway.do'
       )
-        throw new Error('支付宝支付页没打开，请重试。')
+        throw new Error('支付宝支付页暂时打不开，请重试。')
       location.assign(url.href)
     } catch (e) {
       setIssue(e instanceof Error ? e.message : '下单失败，请重试。')
@@ -105,7 +105,7 @@ export function Membership({ readerId }: { readerId: string }) {
                     <br />
                     <small>
                       {p.id === 'free'
-                        ? '免费 · 每自然月'
+                        ? '免费 · 每月重置'
                         : amount(p.fen) + ' / 30 天'}
                     </small>
                   </span>
@@ -170,7 +170,7 @@ export function Membership({ readerId }: { readerId: string }) {
           )}
         </>
       )}
-      {!data && !issue && <p role="status">正在打开会员权益…</p>}
+      {!data && !issue && <p role="status">正在加载会员权益…</p>}
       {issue && (
         <p role="alert">
           {issue}{' '}

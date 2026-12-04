@@ -279,7 +279,7 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 		return err
 	})
 	if errors.Is(err, readerquota.ErrExhausted) {
-		fail(c, 429, "今天的 AI 回合已用完，北京时间零点恢复。")
+		fail(c, 429, "今天的对话次数已用完，北京时间零点恢复。")
 		return
 	}
 	if errors.Is(err, errTurnConflict) {

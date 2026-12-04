@@ -128,7 +128,7 @@ function Gallery({ world, chapters }: { world: WorldOverview; chapters: ChapterC
               image: pic.image,
               title: pic.name,
               href: chapter.href + '#illustration-' + pic.anchor,
-              credit: 'AI 场景插画',
+              credit: '场景插画',
             })),
           ...world.scenes
             .filter((s) => s.chapter_slug === chapter.slug && s.image)
@@ -342,7 +342,7 @@ export function WorkOverview({
               </details>
             )}
           </div>
-          <aside className="wo-context" aria-label="作品上下文">
+          <aside className="wo-context" aria-label="当前阅读与相关入口">
             {chapter && (
               <section>
                 <h2>{scene ? '当前场景' : '当前章节'}</h2>
@@ -401,7 +401,7 @@ export function WorkOverview({
               </dl>
             </section>
             <section>
-              <h2>顺着聊</h2>
+              <h2>继续看</h2>
               <div className="wo-next">
                 {scene && (
                   <a href={askHref(work.href, chapter, scene)}>
@@ -410,7 +410,7 @@ export function WorkOverview({
                 )}
                 {setting && (
                   <a href="#world-setting">
-                    看看故事发生的世界
+                    看看故事背景
                     <Icon name="arrow" size={14} />
                   </a>
                 )}

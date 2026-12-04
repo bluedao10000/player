@@ -8,9 +8,9 @@ type LinkTo = (href: string) => string | undefined
 type WebSearch = NonNullable<ExplorationTurn['research']>[number]
 
 const cardKinds = {
-  answer: { title: '答案卡', icon: 'book' },
-  character: { title: '角色卡', icon: 'user' },
-  world: { title: '世界观卡', icon: 'map' },
+  answer: { title: '要点整理', icon: 'book' },
+  character: { title: '角色档案', icon: 'user' },
+  world: { title: '背景设定', icon: 'map' },
   timeline: { title: '时间线', icon: 'clock' },
 } as const satisfies Record<string, { title: string; icon: IconName }>
 
@@ -56,8 +56,8 @@ function WebPreview({ card }: { card: ExplorationCard }) {
     <span className="wc-web-body"><span className="wc-web-publisher">{card.source || url.hostname}</span>
       <strong>{card.title}</strong>{card.text && <span className="wc-web-excerpt">{card.text}</span>}
       <span className="wc-web-meta">{url.hostname}
-        {published ? <time dateTime={card.publishedAt}>发布于{published}</time> :
-          retrieved && <time dateTime={card.retrievedAt}>查看于{retrieved}</time>}
+        {published ? <time dateTime={card.publishedAt}>发布于 {published}</time> :
+          retrieved && <time dateTime={card.retrievedAt}>{retrieved} 查阅</time>}
       </span></span>
     <Icon name="forward" size={14}/>
   </a>
@@ -135,7 +135,7 @@ export function searchProgress(turn: ExplorationTurn) {
   const search = turn.research?.at(-1)
   if (!search) return turn.lastTool === 'search_web' ? '正在查网页…' : undefined
   if (search.status === 'searching') return '正在查网页…'
-  if (search.status === 'failed') return '网页没查成'
+  if (search.status === 'failed') return '网页搜索失败'
   if (search.status === 'interrupted') return '已停止搜索'
   return search.cards.length ? '找到了相关网页' : '没有找到相关网页'
 }
@@ -163,7 +163,7 @@ export function ResearchPanel({ turn, linkTo }: { turn: ExplorationTurn; linkTo:
           </details>}
         </div>
       </li>)}
-      {card && turn.status === 'completed' && <li><Icon name="check" size={15}/><strong>整理成了{card.title}</strong></li>}
+      {card && turn.status === 'completed' && <li><Icon name="check" size={15}/><strong>已整理为{card.title}</strong></li>}
     </ol>
   </section>
 }

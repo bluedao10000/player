@@ -30,7 +30,7 @@ export function answerMaterials(world: WorldOverview, turn: ExplorationTurn) {
     if (!chapter || pick.chapter !== chapter.slug || plates.some(p => p.image === pick.image)) continue
     const passage = cards.find(c => c.kind === 'evidence' && c.href.startsWith(chapter.href + '#') &&
       (c.href === chapter.href + '#reading-' + pick.block || c.id.endsWith('/evidence/' + pick.block)))
-    if (passage) plates.push({ position: passage.position, image: pick.image, title: pick.name, caption: chapter.title, credit: 'AI 场景插画', href: passage.href })
+    if (passage) plates.push({ position: passage.position, image: pick.image, title: pick.name, caption: chapter.title, credit: '场景插画', href: passage.href })
   }
   plates.sort((a, b) => (a.position ?? Infinity) - (b.position ?? Infinity))
 
@@ -45,10 +45,10 @@ export function nextStoryQuestions(world: WorldOverview, turns: ExplorationTurn[
   if (last?.status !== 'completed') return []
   const { scenes, people, chapter } = answerMaterials(world, last)
   const candidates = [
-    scenes[0] && `「${scenes[0].title}」这场戏具体怎么回事？`,
-    people[0] && `${people[0].name}在这段里做了什么？`,
+    scenes[0] && `「${scenes[0].title}」这一段发生了什么？`,
+    people[0] && `${people[0].name}在这里做了什么？`,
     chapter && last.cards.some(c => c.href.startsWith(chapter.href + '#')) &&
-      `《${chapter.title}》里，事情怎么会走到这一步？`,
+      `《${chapter.title}》里，事情是怎么发展到这一步的？`,
   ]
   const asked = new Set(turns.map(t => questionKey(t.question)))
   return candidates.filter((q): q is string => typeof q === 'string' && !asked.has(questionKey(q))).slice(0, 2)

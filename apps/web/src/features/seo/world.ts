@@ -77,7 +77,7 @@ export function workHead(world: WorldOverview) {
   const { work, reader_intro } = world
   const description = reader_intro?.premise || work.intro
   const image = imageUrl(overviewHero(world))
-  return pageHead(work.href, siteTitle(work.title + ' · 作品世界'), description,
+  return pageHead(work.href, siteTitle(work.title), description,
     [{ name: work.title, href: work.href }], worldEntity(work, image), image)
 }
 

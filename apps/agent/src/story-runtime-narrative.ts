@@ -4,6 +4,7 @@ import { sceneEntry as compositionSceneEntry } from './story-composition.ts'
 import type { ReviewIssue, RuntimePhase } from './story-runtime-review.ts'
 import type { StoryTimeRelation, StoryUnderstandingState } from './story-understanding-state.ts'
 import { reusedNarrationAt } from './story-retelling.ts'
+import { readerVoiceRules, storytellingVoiceRules } from './story-voice.ts'
 
 const strategies = {
   storytelling: '从处境突变或受阻行动进入，酌情回叙背景，收在已知结果或真正未解处。',
@@ -211,16 +212,17 @@ export async function composeRuntimeStory(state: StoryUnderstandingState, reason
   intent: StoryIntent, phase: RuntimePhase) {
   if(plan.blocked) return []
   if (!validTimeline(plan.beats, state)) throw Error('Story plan violates event chronology')
-  const instructions = '根据冻结快照和提纲用原问语言回答。逐个小问覆盖有据行动和未知处。事实、读法和反事实分段。'
-    + '计划、准备、尝试、完成、失败和中断必须按原状态表达。人物知道什么与读者知道什么分开写，不增加心理活动。'
+  const instructions = '根据冻结快照和提纲用原问语言自然回答。' + readerVoiceRules + '\n' + storytellingVoiceRules + '\n'
+    + '逐个小问覆盖有据行动和尚未交代处。事实、读法和反事实分段。'
+    + '计划、准备、尝试、完成、失败和中断必须按原状态表达。人物知道什么与戏外能看到的信息分开写，不增加心理活动。'
     + '讲述从受阻的动作、物件或逆转进入，用行动改变张力；可写紧张增长、释放或低调收束，避免套用统一节奏。'
     + '保持自己的句法和取舍，去掉重复动作。收尾只用有据结果或已有冲突产生的疑问。'
-    + '若 plan.entry.scene 存在，第一段必须从 interruption 所写的受阻动作进入，让读者先看见交易、行动或计划被打断；'
+    + '若 plan.entry.scene 存在，第一段必须从 interruption 所写的受阻动作进入，让读者先看见行动、计划或交易被打断；'
     + '再补 preceding 与 context 中的必要背景，后文才写 outcome。第一段必须引用 entry.scene.evidenceId。'
     + '原句只作为事实坐标，不能整句照抄；不要把来源摘要按卡片顺序逐条改写。'
-    + '若原问要求让读者想继续看，且 plan.entry.scene 中有已建立但尚未解决的目标、追兵或交易中断，'
+    + '若原问要求让读者想继续看，且 plan.entry.scene 中有已建立但尚未解决的目标、冲突或中断的行动，'
     + '最后一段必须单独使用 type:"hook" 的具体问句；问句只能连接 plan 中已出现的人物、目标、行动或 interruption，'
-    + '不得引入新事实、猜测药效或预告答案。没有可指认的未解处时，宁可停在已证结果，不要伪造 hook。'
+    + '不得引入原文没有的新事实、动机或后续结局。没有可指认的未解处时，宁可停在已证结果，不要伪造 hook。'
     + '谈风格时说明具体画面、语言或叙述安排怎样造成效果；角色声音、场景特点和全作风格各有范围。'
     + '出处相邻不能证实同步或动机。返回 {segments:[{type:"fact|interpretation|hypothesis|hook",text,cardIds:["evidence_id"]}]}。'
   const raw = await phase('runtime-compose', instructions, 'renderer',

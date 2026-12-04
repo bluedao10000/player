@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"regexp"
+	"strings"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -72,18 +73,22 @@ func PlanRoutes(g *gin.RouterGroup, db *pgxpool.Pool) {
 			return tx.QueryRow(ctx, queries.CreatePlanOrder, owner, in.Plan, m.app, m.seller, in.ExpectedFen).Scan(&id, &fen, &expires)
 		})
 		if errors.Is(err, errPendingPlan) {
-			c.JSON(409, gin.H{"error": "已有待付款订单。可继续支付原套餐，或在订单到期后另选。"})
+			c.JSON(409, gin.H{"error": "你还有一笔待付款订单，可以先继续支付，或等订单关闭后再换套餐。"})
 			return
 		}
 		if errors.Is(err, domain.ErrConflict) || errors.Is(err, pgx.ErrNoRows) {
-			c.JSON(409, gin.H{"error": "会员已生效或套餐价格已更新，请刷新。"})
+			c.JSON(409, gin.H{"error": "会员状态或套餐价格刚有变化，请刷新后再试。"})
 			return
 		}
 		if err != nil {
 			fail(c, err)
 			return
 		}
-		m.checkoutURL(c, id, expires, "Folio 时光 · "+in.Plan+" 会员（30天）", fen)
+		planTitle := in.Plan
+		if len(planTitle) > 0 {
+			planTitle = strings.ToUpper(planTitle[:1]) + planTitle[1:]
+		}
+		m.checkoutURL(c, id, expires, "Folio 时光 · "+planTitle+" 会员（30 天）", fen)
 	})
 }
 

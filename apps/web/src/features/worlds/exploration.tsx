@@ -43,7 +43,7 @@ const stateLabel = {
   running: '正在翻剧情…',
   completed: '',
   interrupted: '已停止',
-  failed: '刚才卡了一下',
+  failed: '这次没能发出去',
 }
 
 const cardLabel: Record<string, string> = {
@@ -401,7 +401,7 @@ function ExplorationPanel({
           <p>{context}</p>
         </div>
         {chapter || person ? (
-          <a href={explorationSessionUrl(work.href + '?explore=1', session?.sessionId ?? selected)}>回作品聊</a>
+          <a href={explorationSessionUrl(work.href + '?explore=1', session?.sessionId ?? selected)}>回到作品对话</a>
         ) : restoredHref ? (
           <a href={contentHref(restoredHref) ?? restoredHref}>接着读</a>
         ) : null}
@@ -442,7 +442,7 @@ function ExplorationPanel({
               </ul>}
             </article>
           ))}
-          {!session && !connectionIssue && <p className="exploration-meta">正在打开对话…</p>}
+          {!session && !connectionIssue && <p className="exploration-meta">正在加载对话…</p>}
           {session && !attempt && turns.length === 0 && <p className="exploration-meta">你想聊哪段剧情，或是哪个角色？</p>}
         </div>
       )}
@@ -451,13 +451,13 @@ function ExplorationPanel({
           {readerId ? (
             <ChatComposer controls={controls} send={submit}
               label={person ? `关于${person.name}的问题` : scene ? '关于这个场景的问题' : '关于这部作品的问题'}
-              placeholder={person ? `关于${person.name}，你想知道什么？` : scene ? '想聊这个场景的哪一段？' : '关于这部作品，你想知道什么？'}/>
+              placeholder={person ? `关于${person.name}，你想聊什么？` : scene ? '想聊这个场景的哪一段？' : '关于这部作品，你想聊什么？'}/>
           ) : accountPending ? (
-            <p role="status">正在连接读者账户…</p>
+            <p role="status">正在加载读者账户…</p>
           ) : accountError ? (
             <p role="status">账户暂时没连上。 <button type="button" onClick={() => void refresh()}>重试</button></p>
           ) : (
-            <a href={'/login?returnTo=' + encodeURIComponent(explorationSessionUrl(pageHref + '?explore=1', selected))}>登录开聊</a>
+            <a href={'/login?returnTo=' + encodeURIComponent(explorationSessionUrl(pageHref + '?explore=1', selected))}>登录开始聊</a>
           )}
         </div>
       </div>

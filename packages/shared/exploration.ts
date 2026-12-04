@@ -123,7 +123,7 @@ export function explorationUpstream(path: string, requestUrl: string, origin: st
 
 export function assertionLabel(card: ExplorationCard) {
   if (card.kind !== 'assertion') return undefined
-  if (card.assertionType === 'interpretation') return '作品解读'
-  if (card.assertionType === 'fact') return '剧情事实'
+  if (card.assertionType === 'interpretation') return '延伸理解'
+  if (card.assertionType === 'fact') return '剧情片段'
   return '相关内容'
 }

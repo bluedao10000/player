@@ -144,7 +144,7 @@ export async function landing(url: URL): Promise<Response> {
       const home = await discoverHome()
       return documentPage(
         '/',
-        'Folio 时光 · 二次元作品世界',
+        'Folio 时光 · 作品与剧情导读',
         '找一部想追的番，翻翻喜欢的角色出场的那几集，也读读原创短篇。',
         [
           ...home.featured,
@@ -174,9 +174,9 @@ export async function landing(url: URL): Promise<Response> {
         path,
         directoryTitles[kind],
         {
-          works: '想看哪一部？搜作品名，或挑一个版本，从第一篇故事读起。',
-          characters: '想再见到哪个角色？顺着出场章节，翻回你记得的那一幕。',
-          stories: '挑一篇分集导读，回味刚看完的剧情；也可以从一封信读起，走进原创短篇。',
+          works: '按作品名或版本查找番剧与原创作品，翻看角色档案和分集导读。',
+          characters: '按角色或作品查找角色档案，顺着出场集数重温经典片段。',
+          stories: '汇集各作品的分集导读与原创短篇，随时挑一篇接着读。',
         }[kind],
         groups.flatMap<Card>((g) =>
           kind === 'works'

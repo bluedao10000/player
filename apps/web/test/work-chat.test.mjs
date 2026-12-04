@@ -16,7 +16,7 @@ const world = {
 }
 
 const expected = [
-  ['我没看过火影，它讲的是一个怎样的故事？', [1], ['鸣人', '火影', '护额']],
+  ['没看过火影，它大概讲了什么？', [1], ['鸣人', '火影', '护额']],
   ['鸣人为什么总是一个人？', [1], ['父母', '秋千']],
   ['忍者平时都在做些什么？', [1, 4], ['忍者学校', '演习场', '铃铛']],
   ['木叶村是个什么样的地方？', [1], ['忍者村', '火影', '忍者学校']],
@@ -362,7 +362,7 @@ test('incomplete world fixtures have no composer; published empty worlds can ask
   const published = { ...empty, work: { ...empty.work, work_id: 'c2cd141e-43ac-4130-804d-afcfb7f07d15' } }
   const markup = renderToStaticMarkup(createElement(WorkPage, { ...published, search: '?explore=1' }))
   assert.equal((markup.match(/<textarea\b/g) ?? []).length, 1)
-  assert.match(markup, /找不到出处时会再上网查/)
+  assert.match(markup, /角色、剧情或设定都可以直接聊/)
   assert.doesNotMatch(markup, /aria-label="快捷提问"|可聊 0 篇/)
   const invalid = { ...published, work: { ...published.work, slug: 'missing/edition' } }
   assert.doesNotMatch(renderToStaticMarkup(createElement(WorkPage, { ...invalid, search: '?explore=1' })), /<textarea\b/)

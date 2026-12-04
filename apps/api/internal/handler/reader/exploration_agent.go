@@ -363,13 +363,13 @@ func (s service) runExploration(ctx context.Context, reader string, job exploreJ
 		case verifiedGap != "":
 			out.Answer = verifiedGap
 		case searchFailed && !searched:
-			out.Answer = "这个细节还没法确认，网页也暂时查不了。可以晚点再问。"
+			out.Answer = "这一处剧情里还没细说，网上现在也查不到，稍后再试试吧。"
 		case searched && !hadWebResults:
-			out.Answer = "作品里和网上都没找到能确认这个细节的出处。"
+			out.Answer = "剧情里和网上都没查到能印证这一点的说法。"
 		case searched:
-			out.Answer = "找到了相关网页，但还不能确认你问的这一点。"
+			out.Answer = "查到了一些相关网页，但还是没法确认你问的这一处。"
 		default:
-			out.Answer = "这个细节还没法确认。"
+			out.Answer = "这一处剧情里还没细说，暂时没法确认。"
 		}
 	}
 	return explorationReply{AnswerStatus: out.AnswerStatus, Answer: out.Answer, Cards: cards, Artifact: out.Artifact}, false, nil
@@ -377,7 +377,7 @@ func (s service) runExploration(ctx context.Context, reader string, job exploreJ
 
 func writingFailureAnswer(question string) string {
 	if strings.ContainsFunc(question, func(r rune) bool { return unicode.Is(unicode.Han, r) }) {
-		return "已找到相关出处，但这次回答未通过审核。请重试。"
+		return "刚才这段没整理好，再试一次看看。"
 	}
-	return "Relevant sources were found, but this answer did not pass review. Please try again."
+	return "I found the relevant passages, but could not put together a clean answer this time. Please try again."
 }

@@ -28,7 +28,7 @@ func (s service) searchExplorationWeb(c *gin.Context, run, query string, lookup 
 		return
 	}
 	if !domain.PublicResearchQuestion(question) {
-		fail(c, 403, "此问题仅查阅阅读范围内的作品资料")
+		fail(c, 403, "这类剧情问题只按你当前的阅读进度来查")
 		return
 	}
 	var call int64
@@ -39,7 +39,7 @@ func (s service) searchExplorationWeb(c *gin.Context, run, query string, lookup 
 		var status string
 		err = s.db.QueryRow(ctx, q.Exploration["WebSearchSnapshot"], run, query).Scan(&cards, &status)
 		if errors.Is(err, pgx.ErrNoRows) {
-			fail(c, 409, "当前回合尚未取得可用的搜索记录")
+			fail(c, 409, "这次搜索还没有拿到结果，请稍后再试")
 			return
 		}
 		if err != nil {

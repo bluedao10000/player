@@ -176,7 +176,7 @@ function WorkDrawer({
                   <span className="wb-profile-pct-label">知识完整度</span>
                 </div>
                 <div className="wb-profile-meta">
-                  <span title="成熟度=来源数据覆盖深度（后端口径）；完整度=知识检查项通过率。两者口径不同，后端核对中（#17）">
+                  <span title="成熟度按来源数据覆盖深度计算，完整度按知识检查项通过率计算">
                     <Pill tone="blue">{MATURITY_CN[work.maturity_level ?? ""] ?? work.maturity_level ?? "—"}</Pill>
                   </span>
                   <span className="wb-profile-sentence">{summarySentence}</span>
@@ -308,7 +308,7 @@ function WorkDrawer({
               )}
               {gapsLoaded && groups.length === 0 && (
                 <div className="wb-card" style={{ padding: 16, fontSize: 12.5, color: "var(--folio-ink-3)" }}>
-                  暂无未解决缺口，这部作品的知识已趋于完备。
+                  暂无未解决缺口，这部作品的主要知识项已补齐。
                 </div>
               )}
             </div>
@@ -430,14 +430,14 @@ export function KnowledgePage() {
         { value: String(published), label: "已发布知识版本" },
         { value: WORKS.reduce((s, w) => s + (w.verified_entity_count ?? 0), 0).toLocaleString(), label: "已验证知识项" },
         { value: String(totalGaps), label: "开放知识缺口" },
-        { value: String(WORKS.reduce((s, w) => s + (w.quality_issue_count ?? 0), 0)), label: "质量问题（≠事实错误）" },
+        { value: String(WORKS.reduce((s, w) => s + (w.quality_issue_count ?? 0), 0)), label: "质检问题" },
       ]
     : [
-        { value: data ? data.total.toLocaleString() : "…", label: "目录作品（后端口径）" },
+        { value: data ? data.total.toLocaleString() : "…", label: "活跃目录作品" },
         { value: ov(overview?.published_versions), label: "已发布知识版本" },
         { value: ov(overview?.verified_items), label: "已验证知识项" },
         { value: ov(overview?.open_gaps), label: "开放知识缺口" },
-        { value: ov(overview?.quality_issues), label: "质量问题（≠事实错误）" },
+        { value: ov(overview?.quality_issues), label: "质检问题" },
       ];
 
   return (

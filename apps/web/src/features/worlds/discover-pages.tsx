@@ -118,7 +118,7 @@ export function DiscoverHome({
               </h1>
               <p>{lead.intro}</p>
               <a className="button" href={lead.href}>
-                看这部 <Icon name="arrow" size={16} />
+                进入作品 <Icon name="arrow" size={16} />
               </a>
             </div>
           </article>
@@ -163,7 +163,7 @@ export function DiscoverHome({
       {page.portraits.length > 0 && (
         <section className="folio-section">
           <SectionHeader href="/characters" link="全部角色">
-            遇见角色
+            认识角色
           </SectionHeader>
           <div className="folio-strip">
             {page.portraits.map((p) => (
@@ -275,7 +275,7 @@ export function DirectoryPage({
       </header>
       <div className="folio-results">
         <span>
-          {count} {isWorks ? '部作品' : isCast ? '位角色' : '篇章节'}
+          {count} {isWorks ? '部作品' : isCast ? '位角色' : '篇故事'}
         </span>
         {(search.q || search.work) && <a href={'/' + kind}>清除筛选</a>}
         {isWorks && <a href="/knowledge">查作品 →</a>}

@@ -45,7 +45,7 @@ func (s service) nativeApple(c *gin.Context) {
 	var in struct{ Token, Nonce, Bundle string }
 	if c.ShouldBindJSON(&in) != nil || len(in.Token) > 16384 || len(in.Nonce) != 64 ||
 		(in.Bundle != "com.kmszz.starWiki" && in.Bundle != "com.kmszz.starWiki.test" && in.Bundle != "com.kmszz.starWiki.dev") {
-		fail(c, 400, "Apple 授权请求无效。")
+		fail(c, 400, "Apple 登录信息有误，请重试。")
 		return
 	}
 	ctx := c.Request.Context()
@@ -53,7 +53,7 @@ func (s service) nativeApple(c *gin.Context) {
 	id, err := verifier.Verify(ctx, in.Token)
 	hash := sha256.Sum256([]byte(in.Nonce))
 	if err != nil || id.Subject == "" || id.Nonce != hex.EncodeToString(hash[:]) {
-		fail(c, 401, "Apple 授权验证失败。")
+		fail(c, 401, "Apple 登录没能通过验证，请重试。")
 		return
 	}
 	s.finishNative(c, func(tx pgx.Tx, owner string) (string, error) {
@@ -91,12 +91,12 @@ func (s service) nativeApple(c *gin.Context) {
 func (s service) nativeWechat(c *gin.Context) {
 	app, secret := os.Getenv("WECHAT_IOS_APP_ID"), os.Getenv("WECHAT_IOS_APP_SECRET")
 	if app == "" || secret == "" {
-		fail(c, 503, "微信移动应用尚未配置。")
+		fail(c, 503, "微信登录暂时不可用，请换一种方式登录。")
 		return
 	}
 	var in struct{ Code string }
 	if c.ShouldBindJSON(&in) != nil || in.Code == "" || len(in.Code) > 512 {
-		fail(c, 400, "微信授权码无效。")
+		fail(c, 400, "微信登录信息已失效，请重试。")
 		return
 	}
 	ctx := c.Request.Context()
@@ -146,7 +146,7 @@ func (s service) finishNative(c *gin.Context, identify func(pgx.Tx, string) (str
 	})
 	var pgerr *pgconn.PgError
 	if errors.Is(err, errLinked) || (errors.As(err, &pgerr) && pgerr.Code == "23505") {
-		fail(c, 409, "登录方式已绑定其他账户。")
+		fail(c, 409, "这个登录方式已经绑过其他账户了。")
 		return
 	}
 	if errors.Is(err, errNativeProof) {

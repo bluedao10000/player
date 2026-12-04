@@ -190,8 +190,8 @@ export function storySegments(value: unknown, intent: StoryIntent, cards: Assert
 
 export function renderSegments(parts: Segment[], english = false) {
   return parts.map(p => {
-    if (p.type === 'hypothesis') return (english ? 'One hypothetical possibility: ' : '如果换一种选择，可以设想：') + p.text
-    if (p.type === 'interpretation') return (english ? 'One reading is that ' : '一种有依据的读法是，') + p.text
+    if (p.type === 'hypothesis') return (english ? 'If things went another way, ' : '如果换一种走法，') + p.text
+    if (p.type === 'interpretation') return (english ? 'Looking at how this plays out, ' : '顺着这段来看，') + p.text
     return p.text
   }).join('\n\n')
 }
@@ -345,8 +345,8 @@ export function reviewedChapterExcerpt(intent: StoryIntent, question: string, wo
   const firstBeat = card.text.match(/^[^。；！？;.!?]+[。；！？;.!?]/u)?.[0]?.trim()
   if (storytelling && (!firstBeat || firstBeat.length === card.text.length || [...firstBeat].length > 80)) return
   const excerpt = storytelling ? firstBeat!.replace(/[；;]$/,english ? '.' : '。') : card.text
-  const label = english ? 'Reviewed chapter excerpt' : card.assertionType === 'interpretation' ? '本章已审解读' : '本章已审事实'
-  const prefix = english ? 'In this chapter, ' : card.assertionType === 'interpretation' ? '就这一章，一种有出处的读法是：' : '就这一章，有出处的是这一段：'
+  const label = english ? 'Chapter excerpt' : card.assertionType === 'interpretation' ? '本章延伸理解' : '本章剧情片段'
+  const prefix = english ? 'In this chapter, ' : card.assertionType === 'interpretation' ? '就这一章来看，' : '这一章里写到了这一段：'
   return { answer:prefix+excerpt, cardIds:[card.id], artifact:{kind:'answer' as const,title:label,
     items:[{label,text:excerpt,cardIds:[card.id]}]} }
 }

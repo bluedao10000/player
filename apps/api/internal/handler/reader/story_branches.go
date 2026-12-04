@@ -27,11 +27,11 @@ func creativeEnabled() bool {
 func (s service) branchRoutes(exploration *gin.RouterGroup) {
 	g := exploration.Group("/branches", func(c *gin.Context) {
 		if !uuid4.MatchString(c.Query("session")) {
-			fail(c, 400, "请指定探索会话。")
+			fail(c, 400, "请先打开一段作品对话。")
 			return
 		}
 		if id := c.Param("branch"); id != "" && !uuid4.MatchString(id) {
-			fail(c, 400, "无效的分支编号。")
+			fail(c, 400, "没找到这条故事线。")
 			return
 		}
 	})
@@ -53,7 +53,7 @@ func branchResponse(c *gin.Context, data any, err error) {
 	var diagnostic *domain.Diagnostic
 	switch {
 	case errors.As(err, &diagnostic):
-		c.AbortWithStatusJSON(422, gin.H{"error": "场景未通过校验。", "diagnostic": diagnostic})
+		c.AbortWithStatusJSON(422, gin.H{"error": "这一幕和前面剧情没接上，可以换个说法再试一次。", "diagnostic": diagnostic})
 	case err == nil:
 		// Readers receive story state and its sources. The model projection stays on the internal API.
 		switch v := data.(type) {
@@ -70,15 +70,15 @@ func branchResponse(c *gin.Context, data any, err error) {
 		}
 		c.JSON(200, data)
 	case errors.Is(err, readerquota.ErrExhausted):
-		fail(c, 429, "今天的 AI 回合已用完，北京时间零点恢复。")
+		fail(c, 429, "今天的对话次数已用完，北京时间零点恢复。")
 	case errors.Is(err, domain.ErrNotEnabled):
-		fail(c, 403, "当前环境未开放原创场景。")
+		fail(c, 403, "续写功能暂时不可用。")
 	case errors.Is(err, pgx.ErrNoRows):
-		fail(c, 404, "找不到此分支或可用的作品证据。")
+		fail(c, 404, "没找到这条故事线或对应的剧情记录。")
 	case errors.Is(err, domain.ErrConflict):
-		fail(c, 409, "分支已更新，或该请求编号已被使用。")
+		fail(c, 409, "这条故事线刚有更新，请刷新后再试。")
 	case errors.Is(err, domain.ErrInvalid):
-		fail(c, 422, "场景、引用或状态变更未通过校验。")
+		fail(c, 422, "这一幕没能保存下来，请换个想法再试。")
 	default:
 		unavailable(c)
 	}
@@ -98,7 +98,7 @@ func (s service) createBranch(c *gin.Context) {
 		At     *int64  `json:"parentRevision"`
 	}
 	if c.ShouldBindJSON(&in) != nil || !uuid4.MatchString(in.ID) || in.Parent != nil && !uuid4.MatchString(*in.Parent) {
-		fail(c, 400, "无效的分支请求。")
+		fail(c, 400, "故事线参数有误，请重试。")
 		return
 	}
 	v, e := domain.Create(c.Request.Context(), s.db, branchScope(c), in.ID, in.Parent, in.At)
@@ -110,7 +110,7 @@ func (s service) rollbackBranch(c *gin.Context) {
 		At *int64 `json:"revision"`
 	}
 	if c.ShouldBindJSON(&in) != nil || !uuid4.MatchString(in.ID) || in.At == nil || *in.At < 0 {
-		fail(c, 400, "请指定要恢复的版本。")
+		fail(c, 400, "请选择要回到的那一幕。")
 		return
 	}
 	parent := c.Param("branch")
@@ -120,7 +120,7 @@ func (s service) rollbackBranch(c *gin.Context) {
 func (s service) compareBranch(c *gin.Context) {
 	other := c.Query("other")
 	if !uuid4.MatchString(other) {
-		fail(c, 400, "请指定用于对比的分支。")
+		fail(c, 400, "请先挑另一条要对比的故事线。")
 		return
 	}
 	v, e := domain.Compare(c.Request.Context(), s.db, branchScope(c), c.Param("branch"), other)
@@ -136,7 +136,7 @@ func (s service) branchMemories(c *gin.Context) {
 	case "work":
 		source := c.Query("sourceTurnId")
 		if !uuid4.MatchString(source) {
-			fail(c, 400, "请指定已读的证据回合。")
+			fail(c, 400, "请先选定一段已聊过的剧情。")
 			return
 		}
 		cards, e := domain.WorkMemory(c.Request.Context(), s.db, branchScope(c), c.Param("branch"), source, query)
@@ -148,7 +148,7 @@ func (s service) branchMemories(c *gin.Context) {
 		return
 	case "", "character", "session", "user":
 	default:
-		fail(c, 400, "未知的记忆范围。")
+		fail(c, 400, "不支持查看这一类记录。")
 		return
 	}
 	v, e := domain.Get(c.Request.Context(), s.db, branchScope(c), c.Param("branch"))
@@ -168,7 +168,7 @@ func (s service) branchMemories(c *gin.Context) {
 func (s service) submitScene(c *gin.Context) {
 	var in domain.Request
 	if c.ShouldBindJSON(&in) != nil || !uuid4.MatchString(in.ID) || !uuid4.MatchString(in.SourceTurnID) {
-		fail(c, 400, "请指定创作请求和带出处的探索回合。")
+		fail(c, 400, "请先选好接在哪段剧情后面，再写下一幕的想法。")
 		return
 	}
 	if len(os.Getenv("FOLIO_EXPLORATION_TOKEN")) < 32 {
@@ -275,7 +275,7 @@ func (s service) editMemory(c *gin.Context) {
 	var in domain.MemoryRequest
 	if c.ShouldBindJSON(&in) != nil || !uuid4.MatchString(in.ID) || !uuid4.MatchString(in.SourceTurnID) ||
 		in.AnchorBranchID != "" && !uuid4.MatchString(in.AnchorBranchID) || in.AnchorSceneID != "" && !uuid4.MatchString(in.AnchorSceneID) {
-		fail(c, 400, "请指定记忆与原文锚点。")
+		fail(c, 400, "请填写完整的故事约定。")
 		return
 	}
 	out, e := domain.EditMemory(c.Request.Context(), s.db, branchScope(c), c.Param("branch"), in)

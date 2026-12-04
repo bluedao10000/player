@@ -40,12 +40,12 @@ export function Play({ story }: { story: Story }) {
             />
           ) : (
             <div aria-live="polite">
-              <div className="chosen">你的行动 · {story.options[choice]}</div>
+              <div className="chosen">你选择了 · {story.options[choice]}</div>
               <Narration>{story.replies[choice]}</Narration>
               <div className="ending">
                 <span>本幕完</span>
                 <button className="save" onClick={() => choose(null)}>
-                  换个行动
+                  换个做法
                 </button>
               </div>
             </div>

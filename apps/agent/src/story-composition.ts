@@ -1,6 +1,7 @@
 import { isRecord } from './record.ts'
 import {finalSources} from './story-final-review.ts'
 import {scopedStyleProfile, sourcePassages, type Assertion, type Segment} from './story-intelligence.ts'
+import { storytellingVoiceRules } from './story-voice.ts'
 
 type Phase = (stage: string, instructions: string, role: 'renderer' | 'verifier', payload: unknown) => Promise<unknown>
 type Anchor = {source: number; quote: string}
@@ -31,8 +32,9 @@ const planInstructions = [
 
 export const storyComposerInstructions = [
   '本回合是讲故事。按 storyPlan 中的动作次序、原主体和 transition 自己组织讲述。计划是编辑提示，其中的描述不能作为剧情依据。段落的原始 sources 必须实际支持你写下的每个动作和关系，例如注明人物所见和何时得知。计划没有返回时，围绕原文中能确认的局部行动写，不能补全未知的过程。',
+  storytellingVoiceRules,
   '把出处的动作重新组织成读者追得上的情境。开头让正在做事的人、相冲突的目标或一眼可辨的线索出现。按谁在阻止什么、谁作了什么选择、哪项线索改变了理解来归并原句。可以并置对手的有据行动，用一两句话交代必要背景，省掉和这段无关的枝节。改同义词、保留每条来源一句接一句的布局，再接一个疑问，仍是改写摘要。不得用重组来暗示未经证实的时间、心理或因果。',
-  '首次涉及两组人或转换场景时点明行动者。背景和正要做的动作都只取原文能说明的部分。风格由用词、句长、停顿和已知信息的揭示顺序形成。若提到作品原有手法，依据 storyStyleEvidence 中的具体观察和对应范围；本次写法不能代表作品风格。没有相应证据不补写镜头、配乐等制作手法。不要添写神色、情绪、感官细节、对白或承诺接下来会发生什么。危险和紧迫来自原文行动，不能据此宣称人物心里害怕或决意如何。除非原问需要解释材料边界，让正文保持故事口吻。',
+  '首次涉及两组人或转换场景时点明行动者。背景和正要做的动作都只取原文能说明的部分。用好短句、停顿、动作先后和信息落差来营造画面感与节奏感，让文字读起来像现场讲给朋友听。若提到作品原有手法，依据 storyStyleEvidence 中的具体观察和对应范围；本次写法不能代表作品风格。没有相应证据不补写镜头、配乐等制作手法。不要添写原文没有的神色、情绪、感官细节、对白或承诺接下来会发生什么。危险和紧迫来自原文行动，不能据此宣称人物心里害怕或决意如何。除非原问追问边界，绝不在正文中夹带“片段/材料里没有”之类的元说明。',
   '不同线索并置时，每条动作保留自己的行动者、目标与来源。相同目的地不等于碰面，同一对象有多方追捕时不得合为一路。只有动作原文或 conflict.encounter 真实交代双方互动，才能写谁撞见或拦下谁；使用该事实时引用其 source。未具名的一方保持原称呼。unresolvedActor 标记的代词不可拿另一条线的人名补全。钩子和编辑 revision 也须遵守同样要求，不能借问句或建议引入未证的目击或交手。',
   '以最后一项有据动作和 ending.mode 自然收束。ending.known 是所选原段已经写出的末句，索引供核对；结尾不得再反问这件已揭晓的事。若范围只要求开头，可以停在已发生的动作，不必复述段末，也不预告更远结果。没有计划时同样回看实际引用的最后一段。仅在能从已写出的具体对立或谜面留出一个尚未回答的问题时用 hook；不重复结局或把已知事实写成谜底。没有有效计划时仍可留有原文依据的具体问题。只讲开场就停在开场，不能带出后面的情节。',
   '若收到 storyCritique，其中的候选引文定位要改的地方，来源引文用于核对动作。按具体 revision 重组段落和结尾，保留证据与必要信息。照原有 JSON 段落和引用格式返回。',

@@ -290,15 +290,16 @@ export function StoryBranches({
       setBusy(false)
     }
   }
-  const label = (item: Branch) => '分支 ' + item.id.slice(0, 6) + ' · 版本 ' + item.revision
+  const label = (item: Branch, index: number) =>
+    item.revision > 0 ? `故事线 ${index + 1} · 第 ${item.revision} 幕` : `故事线 ${index + 1}`
   return (
     <details className="story-branches" onToggle={(event) => setOpen(event.currentTarget.open)}>
-      <summary>我的剧情分支</summary>
+      <summary>我的故事线</summary>
       {open && (
         <div className="story-branch-body">
           {branches.length > 0 && (
             <label>
-              选择分支
+              选择故事线
               <select
                 value={selected}
                 disabled={lock}
@@ -307,23 +308,23 @@ export function StoryBranches({
                   setComparison('')
                 }}
               >
-                {branches.map((item) => (
+                {branches.map((item, index) => (
                   <option key={item.id} value={item.id}>
-                    {label(item)}
+                    {label(item, index)}
                   </option>
                 ))}
               </select>
             </label>
           )}
           <button type="button" disabled={lock || !sources.length} onClick={() => void create('create')}>
-            新建剧情分支
+            新建故事线
           </button>
           {branch && (
             <>
               {history.map((turn) => (
                 <article key={turn.id}>
                   <h4>
-                    {turn.scene ? '剧情' : '创作约定'} · {turn.question}
+                    {turn.scene ? '这一幕' : '故事约定'} · {turn.question}
                   </h4>
                   {turn.scene && <p>{turn.scene}</p>}
                 </article>
@@ -331,7 +332,7 @@ export function StoryBranches({
               {branch.revision > 0 && (
                 <div>
                   <label>
-                    从哪个版本另写
+                    从哪一幕另写
                     <input
                       type="number"
                       min="0"
@@ -341,21 +342,21 @@ export function StoryBranches({
                     />
                   </label>
                   <button type="button" disabled={lock || !validRevision} onClick={() => void create('fork')}>
-                    从这里分叉
+                    从这一幕另写
                   </button>
                   <button
                     type="button"
                     disabled={lock || !validRevision}
                     onClick={() => void create('restore')}
                   >
-                    恢复到新分支
+                    回到这一幕重开
                   </button>
                 </div>
               )}
               {branches.length > 1 && (
                 <div>
                   <label>
-                    对比分支
+                    对比另一条故事线
                     <select
                       value={comparison}
                       onChange={(e) => {
@@ -363,20 +364,21 @@ export function StoryBranches({
                         setDiff(undefined)
                       }}
                     >
-                      <option value="">选择另一个分支</option>
+                      <option value="">挑另一条故事线</option>
                       {branches
-                        .filter((b) => b.id !== selected)
-                        .map((b) => (
+                        .map((b, index) => ({ b, index }))
+                        .filter(({ b }) => b.id !== selected)
+                        .map(({ b, index }) => (
                           <option key={b.id} value={b.id}>
-                            {label(b)}
+                            {label(b, index)}
                           </option>
                         ))}
                     </select>
                   </label>
                   <button type="button" disabled={lock || !comparison} onClick={() => void compare()}>
-                    查看差异
+                    看看哪里不同
                   </button>
-                  {diff && <p>{diff.join('\n') || '两个分支的状态一致。'}</p>}
+                  {diff && <p>{diff.join('\n') || '这两条故事线目前没有差别。'}</p>}
                 </div>
               )}
               {sources.length > 0 && (
@@ -387,7 +389,7 @@ export function StoryBranches({
                   }}
                 >
                   <label>
-                    参考哪次查证
+                    接在哪段剧情后面
                     <select disabled={lock} value={sourceId} onChange={(e) => setSource(e.target.value)}>
                       {sources.map((turn) => (
                         <option key={turn.id} value={turn.id}>
@@ -406,14 +408,14 @@ export function StoryBranches({
                       onChange={(e) => setQuestion(e.target.value)}
                     />
                   </label>
-                  <button disabled={lock || !question.trim()}>续写一幕</button>
+                  <button disabled={lock || !question.trim()}>续写这一幕</button>
                 </form>
               )}
               {sources.length > 0 && (
                 <details>
-                  <summary>添加创作约定</summary>
+                  <summary>加一条故事约定</summary>
                   <label>
-                    这个分支应遵循什么约定？
+                    这条故事线要记住什么前提？
                     <textarea
                       value={agreement}
                       maxLength={1200}
@@ -428,8 +430,8 @@ export function StoryBranches({
               )}
             </>
           )}
-          {!sources.length && <p>先在本次对话查到一段作品出处，再从那里开始创作。</p>}
-          {pending && <p role="status">正在写作并核对这一幕…</p>}
+          {!sources.length && <p>先在对话里聊出一段剧情，就能从那里接着往下写。</p>}
+          {pending && <p role="status">正在写这一幕…</p>}
           {error && <p role="alert">{error}</p>}
         </div>
       )}

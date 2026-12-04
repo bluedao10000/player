@@ -26,6 +26,14 @@ export const Route = createFileRoute('/knowledge/')({
     findWorks({ data: { q: deps.q ?? '', after: deps.after ?? '' } }),
   component: Knowledge,
 })
+const workTypeLabels: Record<string, string> = {
+  TV: 'TV 动画',
+  MOVIE: '剧场版',
+  OVA: 'OVA',
+  ONA: '网络动画',
+  SPECIAL: '特别篇',
+}
+
 function Knowledge() {
   const page = Route.useLoaderData(),
     { q } = Route.useSearch()
@@ -57,7 +65,7 @@ function Knowledge() {
                 )}
                 {w.canonical_title}
               </a>{' '}
-              · {w.type} {w.season_year}
+              · {[workTypeLabels[w.type] ?? w.type, w.season_year].filter(Boolean).join(' · ')}
             </li>
           ))}
         </ul>
@@ -84,7 +92,7 @@ function Knowledge() {
         <a href="https://github.com/bangumi-data/bangumi-data">
           bangumi-data（CC BY 4.0）
         </a>
-        ，这里把同一部作品的不同译名放在一起。
+        ，方便按不同译名查找同一部作品。
       </p>
     </Layout>
   )

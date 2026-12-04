@@ -73,14 +73,14 @@ function editionPlan(world: WorldOverview, chapters: ChapterCard[]) {
   const text = first?.intro?.trim() || (first ? premise || `从《${first.title}》开始读。` :
     (premise || setting || world.characters.length ? `先认识《${work.title}》。` : '章节还在整理中。'))
   const chapterTopics = questionsFor(chapters, 5, c => c.title,
-    name => original ? `带我看看《${name}》这段` : `《${name}》一开场发生了什么？`,
+    name => original ? `《${name}》讲了什么？` : `《${name}》一开场发生了什么？`,
     (c, i) => chapterLabel(work, c) || `第 ${i + 1} 篇`, (chapter, question) => ({ kind: 'chapter', chapter, question }))
   if (chapterTopics.length && !original) chapterTopics[0].question = film ? '电影开场讲了什么？' : '这集一上来发生了什么？'
   const people = world.characters.filter(p => p.slug && p.name?.trim())
-  const characterTopics = questionsFor(people, 5, p => p.name, name => `${name}是什么来头？`,
+  const characterTopics = questionsFor(people, 5, p => p.name, name => `${name}是个怎样的角色？`,
     (p, i) => p.role || `角色 ${i + 1}`, (person, question) => ({ kind: 'character', person, question }))
   const scenes = world.scenes.filter(s => s.slug && s.title?.trim() && s.place?.trim() && chapters.some(c => c.slug === s.chapter_slug))
-  const sceneTopics = questionsFor(scenes, 3, s => s.title, name => `「${name}」这场戏在哪发生的？`,
+  const sceneTopics = questionsFor(scenes, 3, s => s.title, name => `「${name}」这一段发生了什么？`,
     (s, i) => chapters.find(c => c.slug === s.chapter_slug)?.title || `场景 ${i + 1}`,
     (scene, question) => ({ kind: 'scene', scene, chapter: chapters.find(c => c.slug === scene.chapter_slug)!, question }))
   const groups: Group[] = [
@@ -88,8 +88,8 @@ function editionPlan(world: WorldOverview, chapters: ChapterCard[]) {
     { title: '聊角色', topics: characterTopics }, { title: '看场景', topics: sceneTopics },
   ]
   const info: GuideTopic[] = []
-  if (setting && setting !== text) info.push({ kind: 'info', title: '故事背景', text: setting, question: `故事发生在一个怎样的世界？` })
-  if (premise && premise !== text && premise !== setting) info.push({ kind: 'info', title: '作品简介', text: premise, question: `没看过这部，大概讲了什么？` })
+  if (setting && setting !== text) info.push({ kind: 'info', title: '故事背景', text: setting, question: '故事的背景设定是怎样的？' })
+  if (premise && premise !== text && premise !== setting) info.push({ kind: 'info', title: '作品简介', text: premise, question: '没看过这部，大概讲了什么？' })
   if (info.length) groups.push({ title: '入坑速览', topics: info })
   return {
     opening: { title: first?.title || work.title, text, characterSlugs: mentionedCharacters(world, text),

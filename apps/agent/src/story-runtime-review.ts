@@ -2,6 +2,7 @@ import { storyRuntimeReaderSnapshot } from './story-runtime-narrative.ts'
 import { STORY_CITATION_LIMIT } from './story-evidence.ts'
 import type { Segment } from './story-intelligence.ts'
 import type { StoryUnderstandingState } from './story-understanding-state.ts'
+import { reviewerVoiceReminder } from './story-voice.ts'
 
 export type RuntimePhase = (
   stage: string,
@@ -107,19 +108,19 @@ export async function reviewStoryTracks(
     inspect(
       'facts',
       factCriteria,
-      snapshot
-        ? '独立核对逐段实际引用、人物、动机、事件状态、时间、剧透和原问的必要环节。某段能引多条证据。只将每段自身引用的动作当作事实。人物面对消息前已有计划时，消息不自动成为新动机。个例、容器和未执行的选择不能证明一般规程。需由原句明示才能写作规章、身体动作、配乐或对白。缺乏证据处可明确保留未知。勿评文学性。'
-        : '独立核对逐段实际引用、人物、动机、事件状态、时间、剧透和原问的必要环节。某段能引多条证据。有意保留的未知可以通过。勿评文学性。',
+      (snapshot
+        ? '独立核对逐段实际引用、人物、动机、事件状态、时间、剧透和原问的必要环节。某段能引多条证据。只将每段自身引用的动作当作事实。人物面对消息前已有计划时，消息不自动成为新动机。个例、容器和未执行的选择不能证明一般规程。需由原句明示才能写作规章、身体动作、配乐或对白。缺乏证据处可自然保留未知。勿评文学性。'
+        : '独立核对逐段实际引用、人物、动机、事件状态、时间、剧透和原问的必要环节。某段能引多条证据。有意保留的未知可以通过。勿评文学性。') + reviewerVoiceReminder,
     ),
     inspect(
       'story-editor',
       storyCriteria,
-      '以读者身份评表达。讲述题检查场景入口、冲突、推进与自然停点。分析题检查直接作答、例证及组织，勿强求戏剧化。评语逐段定位，判断重复信息、句式替换原文、无依据制造新悬念的写法。',
+      '以读者身份评表达。讲述题检查场景入口、冲突、推进与自然停点，留意是否夹带破坏沉浸感的“可见材料里没有”等元说明。分析题检查直接作答、例证及组织，勿强求戏剧化。评语逐段定位，判断重复信息、句式替换原文、无依据制造新悬念和生硬公文腔的写法。',
     ),
     inspect(
       'story-reader',
       storyCriteria,
-      '独立作为首次阅读者评估全文和原文之间的表达距离，核读人物进入顺序、高潮、重复动作、事件情绪张力的变化和最后一句。分析或简答以清楚自然、重点具体为准，允许朴素。',
+      '独立作为首次阅读者评估全文是否自然耐读以及和原文的表达距离，核读人物进入顺序、高潮、重复动作、事件情绪张力的变化和最后一句。分析或简答以清楚自然、有聊天感、重点具体为准，允许朴素。',
     ),
   ])
   const fact = { pass: facts.pass && !bindingIssues.length, issues: [...bindingIssues, ...facts.issues] }

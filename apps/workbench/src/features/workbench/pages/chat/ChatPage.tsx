@@ -17,10 +17,10 @@ import type { ArtifactResult, ChatArtifact, ChatMessage, Conversation, DecisionI
    mock：按 ref 映射 fixtures；real：plan/approval 按 ref 调用契约接口取数，
    聚合型 artifact 走 GET /artifacts/:type/:ref（契约 §11.3），失败降级占位。 —— */
 
-function ArtifactPlaceholder({ type, refId }: { type: string; refId: string }) {
+function ArtifactPlaceholder({ type }: { type: string; refId: string }) {
   return (
     <div className="wb-card" style={{ padding: "12px 14px", fontSize: 12, color: "var(--folio-ink-3)" }}>
-      结构化结果 <b>{type}</b>（ref: {refId}）—— 该结果集端点待后端补充，内容已降级为占位。
+      结果摘要（{type}）暂时无法展开显示。
     </div>
   );
 }
@@ -527,7 +527,7 @@ export function ChatPage() {
 
   return (
     <div className="wb-page">
-      <PageHead title="AI 工作区" sub="与整个作品知识库直接对话 · 会话保留，页面上下文自动携带" />
+      <PageHead title="AI 助手" sub="直接查询全库作品知识与运营状态，自动关联当前页面筛选" />
       <div className="wb-chat-head">
         <Menu>
           <MenuTrigger
@@ -564,10 +564,9 @@ export function ChatPage() {
 
       {!conv || conv.messages.length === 0 ? (
         <div className="wb-chat-empty">
-          <h2>从一句业务语言开始</h2>
+          <h2>直接问你想查或想做的事</h2>
           <p>
-            不需要选择任务类型。描述你的意图，AI 会结合当前页面上下文自动编排：
-            思考过程、工具调用、证据与计划都会展示在这里。
+            可以直接描述需求，助手会结合当前页面筛选查数据、给方案，并保留每次执行记录。
           </p>
           <div className="wb-suggest-grid">
             {SLASH_COMMANDS.map((c) => (

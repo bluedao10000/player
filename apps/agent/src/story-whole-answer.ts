@@ -27,7 +27,7 @@ type WholeAnswerInput = {
 
 type WholeAnswer = {answer: string; items: Segment[]; cardIds: string[]}
 
-const composeTask = '用原问的语言说清答案。动笔前只挑出回答各小问必需的动作、原因、结果或时点，按证据核对主体与先后。通常一到两段，中文约100～220字；复杂问题可适当延长。一个段落可以合用几个出处。不要复述整集、补上题外后续或反复概括。仅在请你讲故事时把悬念收在尾句。解读或假设要在正文中说明。'
+const composeTask = '用原问的语言自然回答，像刚一起看完这部作品的朋友聊天。动笔前挑出回答各小问必需的动作、原因、结果或时点，按证据核对主体与先后。通常一到三段，中文约120～300字；复杂问题可自然展开。一个段落可以合用几个出处。不要写“这份资料/现有材料/片段没有交代”等审稿套话，也不要复述整集、补上题外后续或反复概括。仅在请你讲故事时把悬念收在尾句。解读或假设要在正文中自然说明。'
 const selectInstructions = '为回答原问选择必要的完整原句。按叙述所需顺序列出最多六行，涵盖每个能回答的子问及辨明主语的相邻句。只输出 JSON {"rows":[[0,1],[2,0]]}。每行是两个整数，分别为来源 index 和该来源 passages 的零起始下标。无合适原句时用空数组。'
 const words = new Intl.Segmenter(undefined,{granularity:'word'})
 
@@ -282,10 +282,18 @@ export async function wholeAnswer({question, language, context, cards, primaryId
   const sequence = orderGuide(question,cards,context.chapter)
   const bounds = timeBounds(sources)
   const installments = cards.map((card,i)=>installmentKeys([card.title,card.text,sources[i].sourceLabel].join(' ')))
+  const recentConversation = Array.isArray(context.history)
+    ? context.history
+      .filter((item): item is {question: string; answer: string} => !!item && typeof item === 'object' &&
+        typeof (item as {question?: unknown}).question === 'string' && typeof (item as {answer?: unknown}).answer === 'string')
+      .slice(-2)
+      .map(item => ({question: item.question.slice(0, 200), answer: item.answer.slice(0, 300)}))
+    : []
   const input = {question, language, context:location, intent, allowedTypes, primarySources, sources,
-    ...(openReading && {reading:'按问题每个方面选最能支持读法的一两处观察，解释它如何形成这种感觉或人物印象。把一个章节的读法限定在这个章节。只要能解释所问方面，无须逐个叙述其他可举的事件。题目给出的形容若无依据，仅界定那个形容词。剧情事实原句、读者解读及人物自述须分清。'}),
+    ...(recentConversation.length && {recentConversation}),
+    ...(openReading && {reading:'按问题每个方面选最能支持读法的一两处观察，自然说出为什么会给人这种印象或感觉。把一个章节的读法限定在这个章节。只要能解释所问方面，无须逐个叙述其他可举的事件。题目给出的形容若无依据，仅界定那个形容词。剧情事实原句、读者解读及人物自述须分清。'}),
     ...(intent.mode === 'storytelling' && {storytelling:
-      '选一个已有的矛盾或独特物件切入，把相冲突的行动或目标连起来。勿顺着来源每句只换几个词，或在讲完行动后再介绍资料。悬念应由具体细节引出，留下尚未揭晓的事，不要重复已知结局或把同行者写成共同实施某项动作。'}),
+      '选一个已有的矛盾或独特物件切入，把相冲突的行动或目标连起来，让读者顺着画面读下去。勿顺着来源每句只换几个词，或在讲完行动后再介绍资料。悬念应由具体细节引出，留下尚未揭晓的事，不要重复已知结局或把同行者写成共同实施某项动作。'}),
     ...(bounds.length && {completionBy:bounds.map(({index,text})=>({index,text})),
       timeInstruction:'completionBy 的文字只记录到该观察点时已经发生的事。区分已证实的动作和不详的确切时刻、方式。'})}
   const byId = new Map(cards.map(card=>[card.id,card]))

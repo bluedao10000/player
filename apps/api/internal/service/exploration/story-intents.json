@@ -121,20 +121,20 @@
   "witnessReason": "^([^，,。？！?!\\n]{0,100}(?:亲眼|目睹|亲耳|目击|witnessed|saw firsthand|heard firsthand)[^，,。？！?!\\n]{1,120})[，,。；;]\\s*[^。？！?!\\n]{0,90}(?:为什么|为何|怎么会|why|how come)[^。？！?!\\n]{1,120}[？?。.!！]*$",
   "gaps": {
     "witness_reason": {
-      "zh": "读到这里，无法确认「{premise}」。题中所说的目击没有得到证实，也就不能用它来解释人物的感情或动机。",
-      "en": "The available viewpoint does not establish the premise “{premise}”. That unconfirmed experience cannot explain the character’s feelings or motives."
+      "zh": "看到这里，剧情里还没交代「{premise}」，所以也没法按这个来推测角色当时的心思。",
+      "en": "The story hasn't shown “{premise}” at this point, so we can't use that to explain what the character was thinking or feeling."
     },
     "character_knowledge": {
-      "zh": "读到这里，还没有足够的出处确认这个角色当时知道什么。",
-      "en": "The available material does not establish what this character knew at this point."
+      "zh": "看到这里，还看不出这个角色当时究竟知道多少。",
+      "en": "At this point in the story, it isn't clear what this character knew yet."
     },
     "reader_theory": {
-      "zh": "这是你的猜测。目前可读的出处还不能确认它，后续提问也会重新查证。",
-      "en": "That is a reader theory. The available sources do not confirm it."
+      "zh": "这个想法挺有意思，不过目前看到的剧情里还没办法印证，后面有新线索再一起核对。",
+      "en": "That's an interesting theory, though the story hasn't confirmed it at this point."
     },
     "story_scope": {
-      "zh": "读到这里，已发布的材料还不足以回答这个问题。",
-      "en": "The published material available at your reading position does not establish this detail."
+      "zh": "你目前看到的进度里，还没讲到这一块。",
+      "en": "The story hasn't covered this part at your current reading position."
     }
   },
   "clauseBoundary": "[，,。；;？?！\\n]+",

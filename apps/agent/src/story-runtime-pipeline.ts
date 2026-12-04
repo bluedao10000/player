@@ -238,9 +238,9 @@ export async function runRuntimePipeline(input: Input) {
           if (endingOnly && (!input.foundation || intent.mode === 'storytelling')) {
             const raw = await phase(
               'runtime-repair-' + attempt + '-ending',
-              '现有事实段已经通过事实审核，不要改写或删除。只追加一个独立的 type:"hook" 问句段。'
-                + '问句必须点名 plan 中已经出现的人物、目标、追兵、交易中断或未完成行动，'
-                + '不能只写“接下来会怎样”，不得新增事实、动机、药效、胜负或后续结局。'
+              '现有事实段已经通过事实审核，不要改写或删除。只追加一个自然收尾、独立的 type:"hook" 问句段。'
+                + '问句必须点名 plan 中已经出现的人物、目标、冲突或未完成行动，'
+                + '不能只写“接下来会怎样”，不得新增原文没有的事实、动机、心理或后续结局。'
                 + '问句只能引用可见且 grounded 的证据。返回 {segments:[{type:"hook",text,cardIds}]}。',
               'renderer',
               {
@@ -268,8 +268,8 @@ export async function runRuntimePipeline(input: Input) {
           // Give cross-paragraph analysis feedback one document-level revision within the existing review budget.
           if (input.foundation && intent.mode !== 'storytelling' && attempt === 0 && byParagraph.size > 1) {
             const raw = await writer('runtime-revise-analysis',
-              '结合两轨反馈修订整篇分析。把各小问的结论和相应证据放在一起；一个行动只在首次解释它时写出。'
-                + '保留有据部分，推论标明依据。最后一句回答读者关心的问题或说明具体边界。',
+              '结合两轨反馈修订整篇分析，保持和朋友聊剧情的自然口吻，不出现“这份资料/现有材料/片段没有交代”等审稿套话。把各小问的结论和相应证据放在一起；一个行动只在首次解释它时写出。'
+                + '保留有据部分，推论自然点出依据。最后一句回答读者关心的问题或自然收住还没交代的地方。',
               'renderer', { question, intent, snapshot:visibleSnapshot, plan:planning, reasoning, prior:parts, issues })
             const revised = parseRuntimeSegments(raw,understanding,intent)
             if (revised.length && JSON.stringify(revised) !== JSON.stringify(parts)) {
@@ -282,7 +282,7 @@ export async function runRuntimePipeline(input: Input) {
           for (const [paragraph, feedback] of byParagraph) {
             const raw = await phase(
               'runtime-repair-' + attempt + '-' + paragraph,
-              '只修订指定段落。上下文段落必须保留原样。返回仅一个段落的 {segments:[{type,text,cardIds}]}。以冻结快照为依据，解决该段所有反馈。',
+              '只修订指定段落，语气与上下文自然衔接，不写审稿套话。上下文段落必须保留原样。返回仅一个段落的 {segments:[{type,text,cardIds}]}。以冻结快照为依据，解决该段所有反馈。',
               'renderer',
               {
                 question,
@@ -330,16 +330,16 @@ export async function runRuntimePipeline(input: Input) {
             : []
           for (let attempt = 0; attempt < 2; attempt++) {
             const recomposeInstructions = attempt === 0
-              ? '前稿虽保留了有据事实，但讲述结构、入口或原文复用未通过。依据冻结快照和 plan.entry.scene 重写全文：'
-                + '第一段先让交易、行动或计划被追兵打断，再补 preceding/context 的必要背景，最后写 outcome。'
-                + '每个名词和动作都必须在 plan 或引用原文中找到，不得添加价码、秘密、追逐路线、心理、胜负或药效。'
-                + '如果原问要求继续看，且 plan 中存在已建立的未解目标、追兵或交易中断，末段必须单独返回 type:"hook" 的具体问句；'
+              ? '前稿虽保留了有据事实，但讲述结构、入口或原文复用未通过。依据冻结快照和 plan.entry.scene 重写全文，语气自然有画面感，不出现审稿套话：'
+                + '第一段先从受阻的行动、计划或冲突切入，再补 preceding/context 的必要背景，最后写 outcome。'
+                + '每个名词和动作都必须在 plan 或引用原文中找到，不得添加原文没有的细节、动机、心理或后续结局。'
+                + '如果原问要求继续看，且 plan 中存在已建立的未解目标、冲突或中断行动，末段必须单独返回 type:"hook" 的具体问句；'
                 + '问句只能连接 plan 中已有的人物、目标、行动或 interruption，不得预告答案。没有可指认的未解处时停在已证结果。'
                 + '保持短段落，避免逐句复述背景，也不复用来源中任意连续五个汉字，专名和作品内的引号词除外。'
-              : '只按上一轮 issues 修订对应段落或结尾，保留其他已通过事实审核的句子。'
+              : '只按上一轮 issues 修订对应段落或结尾，保留其他已通过事实审核的句子，保持自然讲述口吻。'
                 + '如果 issue 指向没有来源的细节，删除该细节，不要改写成一个新的细节；如果 issue 指向结尾，'
                 + '优先保留已有事实动作，并把最后一段改成 type:"hook" 的具体问句；没有可指认的未解处时停在已证结果。'
-                + '不得新增人物、动机、价码、秘密、心理、药效、胜负或未发生的动作。'
+                + '不得新增原文没有的人物、动机、心理、细节或未发生的动作。'
                 + '如果 issue 指向原文复用，重写被点名的段落，换掉信息焦点和句法，确保不出现来源中的连续五个汉字，'
                 + '人物名、专名和作品内的引号词除外；不要用同义词逐句替换，也不要改变已证事件顺序。'
                 + '继续遵守 plan.entry.scene 的入口和引用要求，返回完整正文。'
@@ -374,7 +374,7 @@ export async function runRuntimePipeline(input: Input) {
         }
         const raw = await phase(
           'runtime-limited',
-          '仅回答原问中有明确可见证据的一到两点，标明其余部分能确定到哪里。返回 {segments:[{type:"fact",text,cardIds}]}。'
+          '用自然聊天的口吻，只回答原问中目前能看清的一到两点，顺口说明其余部分剧情还没交代，不写“现有材料/片段未交代”等公文套话。返回 {segments:[{type:"fact",text,cardIds}]}。'
             + '每条结论必须有对应原文，不得凭空延伸。若存在已通过的入口计划，先保留其受阻动作，再补必要背景；'
             + '不要把来源按卡片顺序逐条复述。',
           'renderer',

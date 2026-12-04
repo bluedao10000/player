@@ -42,7 +42,7 @@ export function ChatComposer({ controls, send, label, placeholder, children, ref
     if (canSend) send(draft.trim())
   }}>
     {error && <div className="chat-notice" role="status">{error} {mode === 'retry' ? <>
-      <button type="button" onClick={retrySend}>重新发</button>
+      <button type="button" onClick={retrySend}>重新发送</button>
       <button type="button" onClick={() => { edit(); input.current?.focus() }}>继续编辑</button>
     </> : <button type="button" disabled={busy} onClick={reconnect}>重试</button>}</div>}
     <div className="chat-inputbox">

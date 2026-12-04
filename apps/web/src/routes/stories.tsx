@@ -12,7 +12,7 @@ export const Route = createFileRoute('/stories')({
     links: [{ rel: 'canonical', href: siteOrigin + '/stories' }],
     meta: [
       { title: siteTitle('故事书库') },
-      { name: 'description', content: '挑一篇分集导读，回味刚看完的剧情；也可以从一封信读起，走进原创短篇。' },
+      { name: 'description', content: '汇集各作品的分集导读与原创短篇，随时挑一篇接着读。' },
     ],
   }),
   component: () => (

@@ -14,6 +14,30 @@ export const Route = createFileRoute('/knowledge/$id')({
   }),
   component: Work,
 })
+const workTypeLabels: Record<string, string> = {
+  TV: 'TV 动画',
+  MOVIE: '剧场版',
+  OVA: 'OVA',
+  ONA: '网络动画',
+  SPECIAL: '特别篇',
+}
+
+const workStatusLabels: Record<string, string> = {
+  FINISHED: '已完结',
+  ONGOING: '连载中',
+  UPCOMING: '即将播出',
+  UNKNOWN: '状态待定',
+}
+
+const langLabels: Record<string, string> = {
+  ja: '日语',
+  en: '英语',
+  zh: '中文',
+  'zh-Hans': '简体中文',
+  'zh-Hant': '繁体中文',
+  romaji: '罗马音',
+}
+
 function Work() {
   const w = Route.useLoaderData()
   return (
@@ -23,7 +47,7 @@ function Work() {
         {w.world_href && w.cover_image && (
           <a
             href={w.world_href}
-            aria-label={'看这部 · ' + w.canonical_title}
+            aria-label={'进入作品 · ' + w.canonical_title}
           >
             <img
               className="catalog-world-cover"
@@ -36,14 +60,14 @@ function Work() {
         <h1>{w.canonical_title}</h1>
         {w.world_href && (
           <a className="button" href={w.world_href}>
-            看这部
+            进入作品
           </a>
         )}
         <p>
           {[
-            w.type,
+            w.type ? (workTypeLabels[w.type] ?? w.type) : null,
             w.season_year,
-            w.status,
+            w.status ? (workStatusLabels[w.status] ?? w.status) : null,
             w.episodes != null && w.episodes > 0 ? w.episodes + ' 集' : null,
           ]
             .filter(Boolean)
@@ -55,7 +79,7 @@ function Work() {
         <ul>
           {w.titles.map((t) => (
             <li key={t.lang + '|' + t.title}>
-              {t.title} · {t.lang}
+              {t.title} · {langLabels[t.lang] ?? t.lang}
             </li>
           ))}
         </ul>

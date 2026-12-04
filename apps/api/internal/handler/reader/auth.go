@@ -88,7 +88,7 @@ func (s service) issue(c *gin.Context) {
 		return
 	}
 	if !mailer.MailConfigured() {
-		fail(c, 503, "邮件服务尚未配置。")
+		fail(c, 503, "邮箱登录暂时不可用，请稍后再试。")
 		return
 	}
 	ctx := c.Request.Context()
@@ -194,7 +194,7 @@ func (s service) verify(c *gin.Context) {
 		return err
 	})
 	if errors.Is(err, errLinked) {
-		fail(c, 409, "该邮箱已属于其他账户，或当前账户已有邮箱。")
+		fail(c, 409, "这个邮箱已经绑过其他账户，或者当前账户已经绑过邮箱了。")
 		return
 	}
 	if err != nil {
@@ -241,7 +241,7 @@ func (s service) authenticate(c *gin.Context) {
 	var id string
 	err := s.db.QueryRow(c.Request.Context(), queries.AuthenticateSession, digest[:]).Scan(&id)
 	if errors.Is(err, pgx.ErrNoRows) {
-		fail(c, 401, "会话已过期，请重新登录。")
+		fail(c, 401, "登录状态已过期，请重新登录。")
 		return
 	}
 	if err != nil {
@@ -251,7 +251,7 @@ func (s service) authenticate(c *gin.Context) {
 	c.Set("reader", id)
 	c.Set("digest", digest[:])
 	if c.Request.Method == "POST" && c.GetHeader("X-Reader-ID") != id {
-		fail(c, 409, "读者账户已切换，请刷新。")
+		fail(c, 409, "你切换了登录账户，请刷新后再试。")
 	}
 }
 

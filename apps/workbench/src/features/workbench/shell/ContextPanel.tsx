@@ -51,7 +51,7 @@ export function ContextPanel() {
               </div>
             ))
           ) : (
-            <div className="wb-panel-empty">当前没有注入的上下文</div>
+            <div className="wb-panel-empty">当前没有附带的筛选条件</div>
           ))}
         {tab === "evidence" &&
           (evidence.length > 0 ? (

@@ -32,12 +32,12 @@ func wechatEnabled() bool {
 
 func (s service) startWechat(c *gin.Context) {
 	if !wechatEnabled() {
-		fail(c, 503, "微信登录尚未配置。")
+		fail(c, 503, "微信登录暂时不可用，请先用邮箱登录。")
 		return
 	}
 	var in struct{ ReturnTo string }
 	if c.ShouldBindJSON(&in) != nil {
-		fail(c, 400, "无效的返回地址。")
+		fail(c, 400, "跳转地址有误，请重试。")
 		return
 	}
 	// The callback always returns to /login. The H5 route validates this continuation again.
@@ -175,7 +175,7 @@ func (s service) finishWechat(c *gin.Context) {
 		return err
 	})
 	if errors.Is(err, errLinked) {
-		fail(c, 409, "此微信或读者账户已有绑定。")
+		fail(c, 409, "这个微信号已经绑过其他账户，或者当前账户已经绑过微信了。")
 		return
 	}
 	if errors.Is(err, pgx.ErrNoRows) {

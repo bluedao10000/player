@@ -241,8 +241,8 @@ export function ReaderLogin({
           {pending && (
             <>
               <p>
-                本机有 {localBookmarks.length} 篇书架章节、{positions.length}{' '}
-                篇的阅读进度。合并后，用 {reader.email || '微信'} 登录就能接着读。
+                本机存有 {localBookmarks.length} 篇书架章节和 {positions.length}{' '}
+                条阅读进度。合并后，用 {reader.email || '微信'} 登录就能接着读。
               </p>
               <button
                 className="reader-primary"

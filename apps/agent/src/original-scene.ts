@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { branchAuthorContext, demand, distinct, freezeSceneData, name, OriginalSceneError, recallSceneMemories, record, rows, sceneIntelligence, string,
   type SceneIntelligence, type SceneRequest } from './original-scene-domain.ts'
 import { parseTrackReview, type ReviewIssue, type RuntimePhase } from './story-runtime-review.ts'
+import { originalSceneCraftRules } from './story-voice.ts'
 
 export { OriginalSceneError, sceneIntelligence }
 export type { SceneRequest, CharacterAsset, SceneBranch } from './original-scene-domain.ts'
@@ -220,7 +221,7 @@ async function composeOriginalScene(input: SceneRequest, context: SceneIntellige
   diagnostics?: SceneDiagnosticSink, revision?: {previous: string; issues: readonly string[]}) {
   const stage = revision ? composeStage + '-revision' : composeStage
   return validatedPhase(stage,
-    '根据已定计划和每位角色的决定写原创同人场景。按用户语言写正文，人物的选择和对白推动冲突，情绪逐步变化。'
+    '根据已定计划和每位角色的决定写原创同人场景。按用户语言写正文，人物的选择和对白推动冲突，情绪逐步变化。' + originalSceneCraftRules
     + 'initialDecision 只是初始抉择和当时代价，最终选择以 steps 的最后行动与 finalAction 为准。speechIntent 仅是表达意图；需开口时在信号出现后写符合人物语气的实际直接对白。按 decisions.steps 在可感知的触发出现后写对应选择，不能把临时打算当成终局，也不能让对白提前回应尚未发生的请求。若角色经历决定变化，须在正文写出可感知的触发及 finalAction。被判不可行且没有 changedCondition 的行动不得在场景中变成已经完成的动作。叙述应落实所列结尾变化，保持角色认知和方向性关系；新增情节属于本分支。'
     + '逐个 beat 按顺序给出正文中一段确切、非重复且独立的行动原句作为 event 引文。引文须能在正文中识别 beat.actor 的具体行为、说话人和先后顺序，不能让新增路人替他先完成半段行动后再把整件事记给他。尽量引用含行动者称呼的最短独立完整句。'
     + '仅在人物亲历并能记住时，为 event 补 memoryQuote，逐字摘取 event.text 中角色感知、自己行动或亲口说出的连续短句。外人看到的表情、读者才知道的隐情不进入角色记忆。纯外部镜头省略 memoryQuote。'
@@ -311,7 +312,7 @@ async function editReviewedParagraphs(input: SceneRequest, context: SceneIntelli
     return {...event, actor:plan.beats[i].actor, ...(memory && {memoryQuote:memory.quote})}
   })
   return validatedPhase(stage,
-    '事实已通过。只编辑 issues 标明的段落，删除重复意图、改善对白或节奏，保持其他段落、已发生事件和最终决定。'
+    '事实已通过。只编辑 issues 标明的段落，删除重复意图、改善对白或节奏，保持其他段落、已发生事件和最终决定。' + originalSceneCraftRules
     +'返回 edits，每个受影响段号恰好一项，text 是完整替换段。删去重复段可填空串。anchors 仅用于替换因编辑而不再逐字匹配的事件或记忆引文，beat 为原事件索引。'
     +'不许重写其余正文。依据实际内容输出 { "edits":[{"paragraph":0,"text":"替换段"}], "anchors":[{"beat":0,"actor":"行动者","text":"修订稿原句","memoryQuote":"可选的角色记忆原句"}] }。',
     {question:input.question,paragraphs,events,targets:[...targets],issues,plan,decisions,

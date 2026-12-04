@@ -55,9 +55,9 @@ function CharacterHero({ name, role }: { name: string; role: string }) {
           {role}
         </p>
         <blockquote>
-          “替每一封迷路的信，
+          “寄丢的信，
           <br />
-          找到靠岸的灯。”
+          总得有人帮它找到收信人。”
         </blockquote>
         <Button href={opening}>进入剧情</Button>
       </div>

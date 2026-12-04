@@ -23,7 +23,7 @@ export const Route = createFileRoute('/')({
   head: () => ({
     links: [{ rel: 'canonical', href: siteOrigin + '/' }],
     meta: [
-      { title: siteName + ' · 二次元作品世界' },
+      { title: siteName + ' · 作品与剧情导读' },
       {
         name: 'description',
         content:

@@ -38,7 +38,7 @@ private enum SessionVault {
     guard let value else {
       let status = SecItemDelete(query as CFDictionary)
       guard status == errSecSuccess || status == errSecItemNotFound else {
-        throw AccountError.message("无法清除登录凭据。")
+        throw AccountError.message("退出登录失败，请重试。")
       }
       return
     }
@@ -53,7 +53,7 @@ private enum SessionVault {
     } else if status == errSecSuccess {
       return
     }
-    throw AccountError.message("无法安全保存登录凭据。")
+    throw AccountError.message("登录状态保存失败，请重试。")
   }
 }
 
@@ -156,7 +156,7 @@ struct MemberInfo: Decodable {
     if http.statusCode == 401 && usedToken != nil && !path.hasPrefix("native/link/") { try leave() }
     guard (200..<300).contains(http.statusCode) else {
       let error = (try? JSONSerialization.jsonObject(with: data)) as? [String: String]
-      throw AccountError.message(error?["error"] ?? "请求暂时无法完成（\(http.statusCode)）。")
+      throw AccountError.message(error?["error"] ?? "网络暂时连不上，请稍后重试。")
     }
     return data
   }

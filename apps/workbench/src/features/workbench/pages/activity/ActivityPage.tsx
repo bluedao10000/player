@@ -159,7 +159,7 @@ export function ActivityPage() {
     <div className="wb-page">
       <PageHead
         title="执行记录"
-        sub="可审计的 Agent Execution History"
+        sub="所有 Agent 执行记录与可追溯明细"
         actions={
           <Tabs value={filter} onValueChange={(v) => v && setFilter(v)}>
             <TabsList className="wb-panel-tabs" style={{ padding: 0 }} aria-label="状态筛选">

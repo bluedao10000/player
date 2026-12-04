@@ -105,9 +105,9 @@ struct ReaderAccountPanel: View {
           Button("退出登录") { action { try await shelf.logout() } }
         }
       } else if shelf.token != nil {
-        Button("重新连接读者账户") { action { try await shelf.refresh() } }
+        Button("重试登录") { action { try await shelf.refresh() } }
       } else {
-        Text("登录以同步书架和阅读进度").font(.headline)
+        Text("登录后同步书架和阅读进度").font(.headline)
         signInControls
       }
     }.disabled(busy)

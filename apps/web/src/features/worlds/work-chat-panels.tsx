@@ -54,12 +54,12 @@ export function StoryClues({ world, chapter, scene, scenePage, openingCharacters
       </a>
       {scenePage?.return_to && <a className="wc-read-passage" href={linkTo(scenePage.return_to.href)}>读这一段 <Icon name="forward" size={13}/></a>}
     </section>}
-    {cast.length > 0 && <section><SectionHeader>{scene ? '本段出场' : '作品角色'}</SectionHeader><Cast linkTo={linkTo} people={cast}/></section>}
+    {cast.length > 0 && <section><SectionHeader>{scene ? '本幕角色' : '作品角色'}</SectionHeader><Cast linkTo={linkTo} people={cast}/></section>}
     <section className="wc-work-facts"><SectionHeader>作品档案</SectionHeader>
       <strong>{work.title}</strong>{work.edition_label && <p>{work.edition_label}</p>}
       {world.completed_scope && <p>{scopeOf(world)}</p>}
     </section>
-    {(cast.length > 0 || chapter || setting) && <section><SectionHeader>顺着聊</SectionHeader>
+    {(cast.length > 0 || chapter || setting) && <section><SectionHeader>继续看</SectionHeader>
       <ul className="wc-list">
         {cast[0] && <li><a href={linkTo(cast[0].href)}>认识{cast[0].name} <Icon name="right" size={12}/></a></li>}
         {chapter && <li><a href={linkTo(chapter.href)}>阅读《{chapter.title}》 <Icon name="right" size={12}/></a></li>}

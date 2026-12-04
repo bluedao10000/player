@@ -134,7 +134,7 @@ export const people = [
   {
     id: 'captain',
     name: '渡船船长',
-    role: '旧渡口的引路人',
+    role: '旧渡口的老船长',
     image: 'captain',
     href: '/work/tidepost/character/captain',
     story: 'last-ferry',
@@ -142,7 +142,7 @@ export const people = [
   {
     id: 'keeper',
     name: '守塔人',
-    role: '北岬的守望者',
+    role: '北岬的守塔人',
     image: 'keeper',
     href: '/character/mio#keeper',
     story: 'lighthouse',
