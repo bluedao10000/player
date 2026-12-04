@@ -101,11 +101,14 @@ func TestExplorationGoldenLifecycle(t *testing.T) {
 	unblockPause := func() { pauseReleased.Do(func() { close(releasePause) }) }
 	var released sync.Once
 	unblock := func() { released.Do(func() { close(release) }) }
-	gapCases := []struct{ question, code, want string }{
-		{"从阿澪的角度看，她亲眼看到什么？", "character_knowledge", "看到这里，还看不出这个角色当时究竟知道多少。"},
-		{"What did Arei know at this point?", "character_knowledge", "At this point in the story, it isn't clear what this character knew yet."},
-		{"从阿澪的角度看，她知道什么？", "writing_failed", "刚才这段没整理好，再试一次看看。"},
-		{"这部作品的导演是谁？", "character_knowledge", "这一处剧情里还没细说，暂时没法确认。"},
+	gapCases := []struct {
+		question, code, want string
+		story                bool
+	}{
+		{"从阿澪的角度看，她亲眼看到什么？", "character_knowledge", "看到这里，还看不出这个角色当时究竟知道多少。", true},
+		{"What did Arei know at this point?", "character_knowledge", "At this point in the story, it isn't clear what this character knew yet.", true},
+		{"从阿澪的角度看，她知道什么？", "writing_failed", "刚才这段没整理好，再试一次看看。", true},
+		{"这部作品的导演是谁？", "character_knowledge", "这一处剧情里还没细说，暂时没法确认。", false},
 	}
 	reviewedQuestions := map[string]string{"讲述阿澪的故事。": "full", "把阿澪的故事讲给没看过的人听。": "limited"}
 	counts := make(map[string]int)
@@ -168,10 +171,10 @@ func TestExplorationGoldenLifecycle(t *testing.T) {
 		}
 		for _, tc := range gapCases {
 			if job.Question == tc.question {
-				if tc.want == "这个细节还没法确认。" && len(job.CastNames) != 0 {
+				if !tc.story && len(job.CastNames) != 0 {
 					t.Errorf("ordinary job received cast metadata: %v", job.CastNames)
 				}
-				if tc.want != "这个细节还没法确认。" && !slices.Contains(job.CastNames, "阿澪") {
+				if tc.story && !slices.Contains(job.CastNames, "阿澪") {
 					t.Errorf("story dispatch missing edition cast: %v", job.CastNames)
 				}
 				json.NewEncoder(w).Encode(map[string]any{"answer": "伪造的无据结论", "cardIds": []string{}, "gapCode": tc.code, "answerStatus": "gap"})
