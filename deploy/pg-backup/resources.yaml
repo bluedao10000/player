@@ -90,6 +90,10 @@ spec:
             image: docker.io/library/postgres@sha256:e80acae3f1109e8e4533618b594918936f2858c63afc7204c4773148a673add8
             imagePullPolicy: IfNotPresent
             command: [/scripts/backup.sh]
+            env:
+            # Existing production task. Use a separate release and target for another source.
+            - {name: SOURCE_DATABASE, value: folio}
+            - {name: SOURCE_USER, value: folio_backup_read}
             securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
             resources: {requests: {cpu: 100m, memory: 96Mi}}
             volumeMounts:

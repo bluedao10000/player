@@ -5,7 +5,7 @@ K3s 的 `folio-pg-backup` 命名空间独立运行 PostgreSQL 17。CronJob 每�
 ## 配置与验收
 
 1. 核对节点标签、默认 local-path 存储类、两份 16 GiB PVC 的可用磁盘和镜像摘要。离线安装可从已有业务节点导出 linux/amd64 镜像，导入 K3s containerd 并核对平台 manifest。备份节点上的 Docker 使用核对 config digest 后的本地 Mesh 镜像。[离线覆盖文件](../cloudflare/mesh/backup-offline.yaml)
-2. 在业务节点建立专用普通登录角色 `folio_backup_read`，应用 [只读授权](source-grants.psql)。当前业务对象都在 public，由 folio 持有；增加 schema 或对象属主时，同步授予备份读取权限。新建 namespace 和两个 Secret，postgres-login 保存 target-password，origin-login 保存 source-password。源库密码仅备份 Job 挂载。
+2. 在业务节点建立专用普通登录角色 `folio_backup_read`，应用 [只读授权](source-grants.psql)，连接实际源库并用 psql 的 `-v source_owner=实际对象创建角色` 指定属主。业务节点旧库示例为 folio，新制作库模板为 player_production，默认对象创建角色为 sync_app。增加 schema 或对象属主时，同步核对备份读取权限。新建 namespace 和两个 Secret，postgres-login 保存 target-password，origin-login 保存 source-password。源库密码仅备份 Job 挂载。
 3. 在备份节点创建仅 UID 70 可访问的 /var/lib/folio-mesh/backup-socket。启动业务节点 backup-listener 与备份节点 backup-socket，核对 Gateway 仅允许备份节点到业务节点指定端口。执行 `kubectl apply -k deploy/pg-backup`。
 4. 使用 `kubectl -n folio-pg-backup create job --from=cronjob/origin-backup backup-check-$(date +%s)` 立即演练。用 `kubectl -n folio-pg-backup get jobs,pvc` 及 Job 日志查看结果。在 postgres-0 中使用 `psql -U postgres -d folio_backup` 检查恢复库。
 
@@ -47,3 +47,5 @@ pg_dump 与逐表计数使用同一导出快照。任务写入独立快照卷，
 2. 在业务节点和 K3s 的现有 Mesh 项目叠加[图片备份中继](../gateway/mesh/image-backup.yaml)，只启用本节点对应服务。明确填写 ORIGIN_PRIVATE_SSH_IP、ORIGIN_PRIVATE_SSH_PORT（从业务节点 mesh 命名空间可达的私有 sshd）、双方已登记 /32 和 ORIGIN_IMAGE_BACKUP_PORT。K3s 的 IMAGE_BACKUP_SOCKET_DIR 由 UID 10001 独占，主机上先创建该目录。只放行 BACKUP_MESH_IP 到业务节点此端口。
 3. 从仓库根目录构建备份镜像：`docker build --build-arg IMAGE_RUNTIME="$VERIFIED_IMAGE_RUNTIME" -t "$IMAGE_BACKUP_IMAGE" deploy/pg-backup/image`。使用与生产一致的已验收图片运行时，归档构建后镜像摘要。准备独立 PVC image-snapshots，容量覆盖七份成功包、进行中的第八份及恢复临时空间；Secret image-backup-ssh 含 config、专用密钥、known_hosts。config 的 Host source 使用 ProxyCommand /usr/bin/nc -U /mesh/image-backup.sock、HostKeyAlias、StrictHostKeyChecking yes、IdentityFile、UserKnownHostsFile、IdentitiesOnly yes 和专用只读 User。通过独立途径核对主机公钥。
 4. 对 [CronJob 模板](image/cronjob.yaml.in) 仅替换 BACKUP_NODE、IMAGE_BACKUP_IMAGE、IMAGE_BACKUP_SOCKET_DIR，先在独立命名空间验证配置，再创建一次手动作业验收。每日作业使用同一快照校验对象清单和所有摘要，启动恢复的 Axum 实例，以临时签名密钥读取样本资产并比对 SHA-256，通过后才纳入轮换。SSH、传输、校验或恢复失败时保留上次成功包。旧预览 key、旧 library 和生产签名密钥独立备份，另行定期从受限保管位置恢复并验证既有签名。[拉取与恢复脚本](image/pull-verify.sh)
+
+CronJob 显式声明源库和备份账号。每份新快照记录 source-database.txt。迁移时先核对 socket 指向、数据库与对象创建角色，再给不同源库使用独立恢复库和 PVC，分别完成恢复验收。
