@@ -1,0 +1,288 @@
+{
+  "bebop-first": {
+    "turn": "e745a5a6-7969-5321-a886-a021f85a3b19",
+    "stages": [
+      {
+        "name": "scene-understanding",
+        "status": "done"
+      },
+      {
+        "name": "original-plan",
+        "status": "done"
+      }
+    ],
+    "proposedCast": [
+      {
+        "stage": "original-plan",
+        "cast": [
+          {
+            "name": "岑河",
+            "origin": "original"
+          },
+          {
+            "name": "罗莺",
+            "origin": "original"
+          }
+        ]
+      }
+    ],
+    "reviews": [],
+    "calls": [
+      {
+        "id": "7c6c0c7e-e99d-4eb0-8dea-6249fa072c5f",
+        "started": "2026-12-04T05:31:24.626Z",
+        "finished": "2026-12-04T05:31:37.249Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 553,
+          "completion_tokens_details": {
+            "reasoning_tokens": 127
+          },
+          "prompt_tokens": 6064,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 6617
+        }
+      },
+      {
+        "id": "900e8768-1e3d-4cf7-a97a-9cec7579dd24",
+        "started": "2026-12-04T05:31:37.264Z",
+        "finished": "2026-12-04T05:32:05.328Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 1327,
+          "completion_tokens_details": {
+            "reasoning_tokens": 60
+          },
+          "prompt_tokens": 5992,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 7319
+        }
+      }
+    ],
+    "firstToLastModelSeconds": 40.7,
+    "inputTokens": 12056,
+    "outputTokens": 1880,
+    "cachedInputTokens": 10496,
+    "currencyCost": null,
+    "costAvailability": "No monetary charge returned by provider"
+  },
+  "naruto-first": {
+    "turn": "c869a03c-e9d6-58ea-be1c-d73bbb82facb",
+    "stages": [
+      {
+        "name": "original-plan",
+        "status": "done"
+      },
+      {
+        "name": "original-decision-0",
+        "status": "done"
+      },
+      {
+        "name": "original-decision-1",
+        "status": "done"
+      },
+      {
+        "name": "original-compose",
+        "status": "done"
+      },
+      {
+        "name": "original-canon-review",
+        "status": "done"
+      },
+      {
+        "name": "original-narrative-review",
+        "status": "done"
+      }
+    ],
+    "proposedCast": [
+      {
+        "stage": "original-plan",
+        "cast": [
+          {
+            "name": "青叶",
+            "origin": "original"
+          },
+          {
+            "name": "小满",
+            "origin": "original"
+          }
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "stage": "original-canon-review",
+        "checks": {
+          "canon": true,
+          "worldRules": true,
+          "characterKnowledge": true,
+          "branchContinuity": true,
+          "eventsAndChanges": true
+        },
+        "issues": []
+      },
+      {
+        "stage": "original-narrative-review",
+        "checks": {
+          "sceneGoal": true,
+          "characterDecision": true,
+          "conflict": true,
+          "emotionalProgression": true,
+          "dialogue": false,
+          "pacing": true,
+          "ending": true
+        },
+        "issues": [
+          {
+            "paragraph": 3,
+            "criterion": "dialogue",
+            "reason": "青叶说「你看这布角」时没有指向小满手里的布包，紧接着却托起自己怀里的那只。「这布角」容易被理解成他举起的布包上的一角，让本来用于核对的白线指代不清。"
+          },
+          {
+            "paragraph": 4,
+            "criterion": "dialogue",
+            "reason": "小满已经让到路边停下，还接了一句「等一下，我看看」，复用了青叶刚说过的「等一下」，也重复交代了她紧接着翻布角的动作，接话显得机械。"
+          }
+        ]
+      }
+    ],
+    "calls": [
+      {
+        "id": "1a290bdb-f5f1-49a6-ac4b-cc6c6e78caa5",
+        "started": "2026-12-04T05:32:05.351Z",
+        "finished": "2026-12-04T05:32:32.956Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 1257,
+          "completion_tokens_details": {
+            "reasoning_tokens": 92
+          },
+          "prompt_tokens": 6206,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 7463
+        }
+      },
+      {
+        "id": "06777c73-fd14-4798-b896-53f52e0e131d",
+        "started": "2026-12-04T05:32:32.971Z",
+        "finished": "2026-12-04T05:32:41.950Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 283,
+          "completion_tokens_details": {
+            "reasoning_tokens": 26
+          },
+          "prompt_tokens": 5739,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 6022
+        }
+      },
+      {
+        "id": "0994e6e2-346a-4059-b7d5-16a08c6f3fc2",
+        "started": "2026-12-04T05:32:32.970Z",
+        "finished": "2026-12-04T05:32:43.039Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 323,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 5767,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 6090
+        }
+      },
+      {
+        "id": "64032f72-970b-452b-9215-e4ddad1bae11",
+        "started": "2026-12-04T05:32:43.051Z",
+        "finished": "2026-12-04T05:32:58.735Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 714,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 7590,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 8304
+        }
+      },
+      {
+        "id": "de26ee78-555e-4af7-95ad-b1ebadbbfc46",
+        "started": "2026-12-04T05:32:58.744Z",
+        "finished": "2026-12-04T05:33:06.105Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 288,
+          "completion_tokens_details": {
+            "reasoning_tokens": 232
+          },
+          "prompt_tokens": 8991,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 9279
+        }
+      },
+      {
+        "id": "005ec12f-3b76-4533-898f-1d8b5a0d1f61",
+        "started": "2026-12-04T05:32:58.745Z",
+        "finished": "2026-12-04T05:33:06.501Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 321,
+          "completion_tokens_details": {
+            "reasoning_tokens": 83
+          },
+          "prompt_tokens": 8992,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 9313
+        }
+      }
+    ],
+    "firstToLastModelSeconds": 61.15,
+    "inputTokens": 43285,
+    "outputTokens": 3186,
+    "cachedInputTokens": 31488,
+    "currencyCost": null,
+    "costAvailability": "No monetary charge returned by provider"
+  }
+}

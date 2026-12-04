@@ -1,0 +1,37 @@
+{
+  "work": "cowboy-bebop-tv",
+  "chapter": "asteroid-blues",
+  "scene": "",
+  "ids": {
+    "session": "c2397c44-d9d3-4f09-8690-057cc58fc0d3",
+    "source": "42f9715f-e928-4e66-8fc6-2545a3f00caf",
+    "branch": "fa72768b-5bb9-4db6-a810-744a4270ed47",
+    "fork": "616d58b4-2bb2-41a1-a71a-c1b14c228c8c",
+    "first": "5697e975-2251-46e4-bb97-c4018c81c27b",
+    "continuation": "b8036def-c1df-4f14-b3ac-1a49dd5cea67",
+    "alternative": "2172f805-fa15-40e9-af2a-689befc34ec4",
+    "rollback": "2895d06f-29f9-487b-9039-36e49fb2c4b5"
+  },
+  "observations": {
+    "source": {
+      "id": "42f9715f-e928-4e66-8fc6-2545a3f00caf",
+      "status": "completed",
+      "answerStatus": null,
+      "answer": "生意还没做成，追兵先到了。",
+      "cards": [
+        {
+          "id": "cowboy-bebop-tv/1/asteroid-blues/evidence/bar-deal",
+          "href": "/work/cowboy-bebop-tv/chapter/asteroid-blues#passage-bar-visit",
+          "kind": "evidence",
+          "text": "两人走进酒吧，打算把药卖给酒保。生意还没做成，追兵先到了。阿西莫夫当场用了药，硬是从围攻中杀出一条路。",
+          "title": "Asteroid Blues",
+          "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1",
+          "position": 2
+        }
+      ],
+      "question": "提华纳开场的交易遇到了什么阻碍？"
+    }
+  },
+  "status": "incomplete",
+  "failure": "HTTP Error 422: Unprocessable Entity"
+}
