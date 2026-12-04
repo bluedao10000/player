@@ -30,6 +30,7 @@ import {openUsage} from '../../apps/agent/src/model-api.ts'
 const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(HERE, '../..')
 const VARIANTS = ['A', 'B', 'C', 'D', 'E', 'F']
+const FOUNDATION = 'foundation-v1'
 const SUITES = ['golden', 'acceptance', 'regression-v21']
 const TRACKS = ['fact', 'story', 'story-cross']
 const EXPECTED_MODEL = 'volcengine/deepseek-v4.1-flash'
@@ -260,8 +261,8 @@ async function reviewOne(task, models, model) {
     true,
   )
   models.setProvider(provider)
-  const selected = provider.getModels().find(item => item.id === EXPECTED_MODEL)
-  assert.ok(selected, `content provider does not expose ${EXPECTED_MODEL}`)
+  const selected = provider.getModels().find(item => item.id === model)
+  assert.ok(selected, `content provider does not expose ${model}`)
   const response = await models.completeSimple(selected, {
     systemPrompt: SYSTEM_PROMPTS[task.track],
     messages: [{
@@ -369,6 +370,11 @@ function partitionState(state) {
 }
 
 function selfTest() {
+  assert.equal(parseArgs([]).reviewModel, EXPECTED_MODEL)
+  assert.throws(() => parseArgs(['--review-model', 'codex/gpt-6.2-sol']))
+  assert.throws(() => parseArgs(['--variants', FOUNDATION]))
+  assert.equal(parseArgs(['--variants', FOUNDATION, '--receipts-root', '.', '--review-model', 'codex/gpt-6.2-sol']).reviewModel,
+    'codex/gpt-6.2-sol')
   const temporary = mkdtempSync(join(tmpdir(), 'folio-review-magpie-'))
   try {
     const answer = '斯派克先回避杰特，再去找安妮。'
@@ -445,6 +451,7 @@ function parseList(value, allowed, name) {
 function parseArgs(argv) {
   const result = {
     variants: VARIANTS,
+    reviewModel: EXPECTED_MODEL,
     suites: SUITES,
     tracks: TRACKS,
     outputDir: undefined,
@@ -461,7 +468,8 @@ function parseArgs(argv) {
       assert.ok(index + 1 < argv.length, `${arg} requires a value`)
       return argv[++index]
     }
-    if (arg === '--variants') result.variants = parseList(next(), VARIANTS, 'variant')
+    if (arg === '--variants') result.variants = parseList(next(), [...VARIANTS, FOUNDATION], 'variant')
+    else if (arg === '--review-model') result.reviewModel = next()
     else if (arg === '--suites') result.suites = parseList(next(), SUITES, 'suite')
     else if (arg === '--tracks') result.tracks = parseList(next(), TRACKS, 'track')
     else if (arg === '--receipts-root') result.receiptsRoot = resolve(next())
@@ -474,6 +482,11 @@ function parseArgs(argv) {
     else if (arg === '--help' || arg === '-h') result.help = true
     else throw Error(`unknown argument: ${arg}`)
   }
+  if (result.variants.includes(FOUNDATION) || result.reviewModel !== EXPECTED_MODEL) {
+    assert.ok(result.receiptsRoot && result.variants.length === 1 && result.variants[0] === FOUNDATION,
+      'a foundation review requires an independent receipts directory and a single candidate')
+    assert.ok(/^[^/\s]+\/[^\s]+$/.test(result.reviewModel), 'use a fully qualified Magpie review model')
+  }
   result.outputDir ??= result.receiptsRoot ? join(result.receiptsRoot, 'reviews') : join(HERE, 'review-checkpoints', 'magpie')
   assert.ok(result.limit >= 0 && (Number.isFinite(result.limit) || result.limit === Infinity), 'invalid --limit')
   assert.ok(result.concurrency >= 1 && result.concurrency <= 3, '--concurrency must be 1..3')
@@ -485,6 +498,7 @@ function usage() {
   console.log(`Usage: node evals/story-runtime/review_magpie.mjs [options]
 
   --variants A,B              variants (default A-F)
+  --review-model ROUTE        explicit foundation model for an independent receipts directory
   --suites golden,acceptance  suites (default all three)
   --tracks fact,story         tracks (default all three)
   --receipts-root PATH        independent batch with VARIANT/SUITE.zip or VARIANT/SUITE/*.json
@@ -511,6 +525,11 @@ async function main() {
   }
 
   const state = loadReviewState(args.outputDir, !args.receiptsRoot)
+  if (args.variants.includes(FOUNDATION)) {
+    for (const row of state.checkpoints.values()) {
+      assert.ok(row.variant === FOUNDATION && row.model === args.reviewModel, 'review checkpoint model or candidate mismatch')
+    }
+  }
   const tasks = collectTasks({
     variants: args.variants,
     receiptsRoot: args.receiptsRoot,
@@ -532,8 +551,8 @@ async function main() {
   loadEnvironment()
   const config = contentConfig()
   assert.equal(config.connection, 'magpie')
-  assert.equal(config.model, EXPECTED_MODEL)
-  assert.equal(config.reviewModel, EXPECTED_MODEL)
+  assert.equal(config.model, args.reviewModel)
+  assert.equal(config.reviewModel, args.reviewModel)
   mkdirSync(args.outputDir, {recursive: true})
   openUsage(args.outputDir)
   const models = createModels()
@@ -541,7 +560,7 @@ async function main() {
     outputDir: args.outputDir,
     retries: args.retries,
     models,
-    model: EXPECTED_MODEL,
+    model: args.reviewModel,
     concurrency: args.concurrency,
   })
 
