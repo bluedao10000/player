@@ -1,0 +1,46 @@
+{
+  "algorithm": "sha256 of newline-terminated to_jsonb(row)::text, sorted under C collation per relation",
+  "fixtureSHA256": "c2bfb3599c2c91075f6ca354b7e26d96dcd17f7a2fa94d2a41f65175f971a192",
+  "relations": {
+    "world_releases": {
+      "rows": 3,
+      "sha256": "1acb5522d38165118fe99ecba681e6e4dfd0faae1a365526aea8a1544bdecbdb",
+      "matchesPristine": {
+        "creative": true,
+        "foundation": true
+      }
+    },
+    "published_chapters": {
+      "rows": 4,
+      "sha256": "34df2af236edcca23b53d4d6262bfe32ae0b71766f4f40f7c0a5a6da5bcaaec0",
+      "matchesPristine": {
+        "creative": true,
+        "foundation": true
+      }
+    },
+    "story_assertions": {
+      "rows": 30,
+      "sha256": "0e6689b584bef510ae592928b25146945c587f655944148bef551aad374d76fe",
+      "matchesPristine": {
+        "creative": true,
+        "foundation": true
+      }
+    },
+    "story_citations": {
+      "rows": 86,
+      "sha256": "77366fbe95406a3678959a61df6c6179e3ee17626389e72a00a45080a940ef67",
+      "matchesPristine": {
+        "creative": true,
+        "foundation": true
+      }
+    },
+    "story_assertion_links": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchesPristine": {
+        "creative": true,
+        "foundation": true
+      }
+    }
+  }
+}
