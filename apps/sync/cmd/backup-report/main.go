@@ -273,7 +273,14 @@ func run(ctx context.Context) error {
 	if e = k.list(ctx, path+"?labelSelector=app%3Dfolio-backup-job", &pods); e != nil {
 		return e
 	}
-	db, e := pgx.Connect(ctx, "host=/source dbname=folio user=folio_backup_report sslmode=disable connect_timeout=12")
+	dbConfig, e := pgx.ParseConfig("host=/source dbname=folio user=folio_backup_report sslmode=disable connect_timeout=12")
+	if e != nil {
+		return e
+	}
+	if database := os.Getenv("BACKUP_REPORT_DATABASE"); database != "" {
+		dbConfig.Database = database
+	}
+	db, e := pgx.ConnectConfig(ctx, dbConfig)
 	if e != nil {
 		return e
 	}
