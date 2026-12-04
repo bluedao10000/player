@@ -89,7 +89,7 @@ function restore(e: PageTransitionEvent) {
   }
 }
 export class ReaderRequestError extends Error {
-  constructor(message: string, readonly status: number, readonly code?: string) {
+  constructor(message: string, readonly status: number, readonly code?: string, readonly issues?: string[]) {
     super(message)
   }
 }
@@ -114,7 +114,9 @@ export async function request(
     if (reader && (response.status === 401 || response.status === 409))
       void refresh()
     const result = await response.json().catch(() => ({}))
-    throw new ReaderRequestError(result?.error || '账户暂时连不上，请重试。', response.status, result?.code)
+    const issues = result?.diagnostic?.issues
+    throw new ReaderRequestError(result?.error || '账户暂时连不上，请重试。', response.status, result?.code,
+      response.status === 422 && Array.isArray(issues) && issues.every(item => typeof item === 'string') ? issues : undefined)
   }
   if (path === 'logout') resetAnalyticsIdentity()
   return response.status === 204 ? null : response.json()
