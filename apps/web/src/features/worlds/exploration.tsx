@@ -14,6 +14,7 @@ import {
 import type { ChapterCard, CharacterCard, SceneCard, WorldCard, WorldOverview } from '@anime/shared/knowledge'
 import { ReaderRequestError, refresh, request, useAccount } from '../reader/account'
 import { AnswerContent, CitedWebPages, ResearchPanel, searchProgress } from './answer-research'
+import { StoryBranches } from './story-branches'
 import { WorkChat } from './work-chat'
 import './exploration.css'
 
@@ -342,6 +343,7 @@ function ExplorationPanel({
       {listError && <div role="status">{listError} <button type="button" onClick={() => void listSessions()}>重试</button></div>}
     </details>
   )
+  const creative = readerId && sessionId && session?.storyBranchesEnabled ? <StoryBranches key={readerId+'/'+sessionId} work={work.slug} session={sessionId} reader={readerId} turns={turns}/> : null
   const loading = accountPending || Boolean(readerId && !session)
   const controls: ComposerControls = {
     draft, setDraft, busy,
@@ -384,7 +386,7 @@ function ExplorationPanel({
       })}</div>}
       {listError && <div role="status">{listError} <button type="button" onClick={() => setLoad(n => n + 1)}>重试</button></div>}
     </nav>
-    return <WorkChat key={guestChat} world={overview} turns={turns} navigation={navigation} sessionId={activeId}
+    return <WorkChat key={guestChat} world={overview} turns={turns} navigation={navigation} creative={creative} sessionId={activeId}
       chapter={currentChapter} lockChapter={Boolean(currentChapter)} scene={currentScene}
       contextLabel={[currentChapter?.title, currentScene?.title].filter(Boolean).join(' · ')}
       positionHref={restoredHref ? contentHref(restoredHref) : undefined}
@@ -405,6 +407,7 @@ function ExplorationPanel({
         ) : null}
       </header>
       {sessionMenu}
+      {creative}
       {readerId && (
         <div className="exploration-turns" role="log" aria-label="对话记录">
           {attempt && !turns.some(turn => turn.id === attempt.id) && <article key={attempt.id}>

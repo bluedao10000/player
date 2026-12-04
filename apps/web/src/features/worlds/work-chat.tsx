@@ -16,6 +16,7 @@ type Sheet = keyof typeof sheetLabels
 type Props = {
   world: WorldOverview
   turns: ExplorationTurn[]
+  creative?: ReactNode
   navigation: ReactNode
   chapter?: ChapterCard
   lockChapter?: boolean
@@ -42,7 +43,7 @@ const toolProgress: Record<string, string> = {
 }
 
 export function WorkChat({
-  world, turns, navigation, sessionId, chapter, lockChapter, scene, contextLabel, positionHref, linkTo, loginHref, signedIn,
+  world, turns, navigation, creative, sessionId, chapter, lockChapter, scene, contextLabel, positionHref, linkTo, loginHref, signedIn,
   loading, controls, send, pending, retry,
 }: Props) {
   const { work } = world
@@ -275,6 +276,7 @@ export function WorkChat({
             {!error && <ChatProgress>正在发送…</ChatProgress>}
           </article>}
         </div>
+        {creative}
       </div>}
       <div className="wc-entry">
         {!hasMessages && <div className="wc-welcome">

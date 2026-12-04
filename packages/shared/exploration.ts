@@ -61,6 +61,7 @@ export type ExplorationTurn = ExplorationQuestion & {
 }
 
 export type ExplorationSession = ExplorationPosition & {
+  storyBranchesEnabled?: boolean
   work: string
   sessionId: string
   turns: ExplorationTurn[]
@@ -68,7 +69,14 @@ export type ExplorationSession = ExplorationPosition & {
 
 export function explorationRequestAllowed(path: string, post: boolean) {
   const match = /^exploration\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/(interrupt|position|sessions))?$/.exec(path)
-  return Boolean(match && (post || !match[1] || match[1] === 'sessions'))
+  if (match) return post || !match[1] || match[1] === 'sessions'
+  const history = /^exploration\/[a-z0-9]+(?:-[a-z0-9]+)*\/branches\/([0-9a-f-]+)\/memories\/[\p{L}\p{N}._-]{1,96}\/history$/u.exec(path)
+  if (history) return !post && Boolean(explorationSessionId(history[1]))
+  const branch = /^exploration\/[a-z0-9]+(?:-[a-z0-9]+)*\/branches(?:\/([0-9a-f-]+)(?:\/(turns|compare|rollback|memories))?)?$/.exec(path)
+  if (!branch) return false
+  if (!branch[1]) return true
+  if (!explorationSessionId(branch[1])) return false
+  return post ? branch[2] === 'turns' || branch[2] === 'rollback' || branch[2] === 'memories' : branch[2] !== 'rollback'
 }
 
 export function explorationContentHref(href: string) {
@@ -95,8 +103,19 @@ export function explorationSessionUrl(path: string, sessionId: string | undefine
 
 export function explorationUpstream(path: string, requestUrl: string, origin: string) {
   const url = new URL('/api/v1/reader/' + path, origin)
-  if (explorationRequestAllowed(path, true) && !path.endsWith('/sessions')) {
-    const session = explorationSessionId(new URL(requestUrl).searchParams.get('session'))
+  if ((explorationRequestAllowed(path, true) || explorationRequestAllowed(path, false)) && !path.endsWith('/sessions')) {
+    const params = new URL(requestUrl).searchParams
+    if (path.endsWith('/compare')) {
+      const other = explorationSessionId(params.get('other'))
+      if (other) url.searchParams.set('other', other)
+    }
+    if (path.endsWith('/memories')) {
+      for (const key of ['q', 'scope', 'subject']) {
+        const value = params.get(key)
+        if (value) url.searchParams.set(key, value)
+      }
+    }
+    const session = explorationSessionId(params.get('session'))
     if (session) url.searchParams.set('session', session)
   }
   return url

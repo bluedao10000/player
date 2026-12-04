@@ -1,0 +1,414 @@
+import { useEffect, useRef, useState } from 'react'
+import { explorationSessionUrl, type ExplorationTurn } from '@anime/shared/exploration'
+import { ReaderRequestError, request } from '../reader/account'
+
+type Branch = { id: string; revision: number; parentId?: string; parentRevision?: number }
+type StoryTurn = { id: string; revision: number; question: string; scene: string }
+type SceneRequest = { id: string; expectedRevision: number; sourceTurnId: string; question: string }
+type Pending = { branch: string; body: SceneRequest }
+type BranchAction = 'create' | 'fork' | 'restore'
+type Creation = { action: BranchAction; id: string; parentId?: string; parentRevision?: number }
+
+export function StoryBranches({
+  work,
+  session,
+  reader,
+  turns,
+}: {
+  work: string
+  session: string
+  reader: string
+  turns: ExplorationTurn[]
+}) {
+  const sources = turns.filter(
+    (turn) =>
+      turn.status === 'completed' &&
+      turn.cards.some(
+        (card) => card.kind === 'assertion' || (card.kind === 'evidence' && card.id.includes('/evidence/')),
+      ),
+  )
+  const [open, setOpen] = useState(false)
+  const [branches, setBranches] = useState<Branch[]>([])
+  const [selected, select] = useState('')
+  const [history, setHistory] = useState<StoryTurn[]>([])
+  const [source, setSource] = useState('')
+  const [agreement, setAgreement] = useState('')
+  const agreementRequest = useRef<
+    { id: string; memory: string; text: string; source: string; branch: string; revision: number } | undefined
+  >(undefined)
+  const [question, setQuestion] = useState('')
+  const [revision, setRevision] = useState(0)
+  const [comparison, setComparison] = useState('')
+  const [diff, setDiff] = useState<string[]>()
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [pending, setPending] = useState<Pending>()
+  const [refresh, setRefresh] = useState(0)
+  const creation = useRef<Creation | undefined>(undefined)
+  const base = 'exploration/' + work + '/branches'
+  const storageKey = ['folio.scene', reader, session].join('/')
+  const branch = branches.find((item) => item.id === selected)
+  const sourceId = sources.some((turn) => turn.id === source) ? source : sources.at(-1)?.id
+  const lock = busy || !!pending
+  const validRevision =
+    branch && Number.isSafeInteger(revision) && revision >= 0 && revision <= branch.revision
+
+  useEffect(() => {
+    if (!open) return
+    let active = true
+    request(explorationSessionUrl(base, session), undefined, reader)
+      .then((data: { branches: Branch[] }) => {
+        if (!active) return
+        setBranches(data.branches ?? [])
+        select((previous) => previous || data.branches?.[0]?.id || '')
+      })
+      .catch((cause) => {
+        if (active) setError(cause.message)
+      })
+    return () => {
+      active = false
+    }
+  }, [open, base, session, reader, refresh])
+
+  useEffect(() => {
+    setHistory([])
+    setDiff(undefined)
+    setRevision(0)
+    if (!open || !selected) return
+    let active = true
+    request(explorationSessionUrl(base + '/' + selected + '/turns', session), undefined, reader)
+      .then((data: { turns: StoryTurn[] }) => {
+        if (active) setHistory(data.turns ?? [])
+      })
+      .catch((cause) => {
+        if (active) setError(cause.message)
+      })
+    return () => {
+      active = false
+    }
+  }, [open, base, session, reader, selected, refresh])
+
+  useEffect(() => {
+    if (!open) return
+    try {
+      const raw = sessionStorage.getItem(storageKey)
+      if (raw) {
+        const saved: Pending = JSON.parse(raw)
+        setPending(saved)
+        select(saved.branch)
+      }
+    } catch {
+      /* Browser storage is optional. */
+    }
+  }, [open, storageKey])
+
+  useEffect(() => {
+    if (!pending || !open) return
+    let active = true
+    let timer = 0
+    async function poll(job: Pending) {
+      try {
+        const result = await request(
+          explorationSessionUrl(base + '/' + job.branch + '/turns', session),
+          job.body,
+          reader,
+        )
+        if (!active) return
+        if (result.pending) {
+          timer = window.setTimeout(() => void poll(job), 2000)
+          return
+        }
+        setPending(undefined)
+        setQuestion('')
+        setError('')
+        setRefresh((n) => n + 1)
+        try {
+          sessionStorage.removeItem(storageKey)
+        } catch {
+          /* Optional. */
+        }
+      } catch (cause) {
+        if (!active) return
+        setError((cause as Error).message)
+        if (cause instanceof ReaderRequestError && cause.status < 500) {
+          setPending(undefined)
+          setQuestion(job.body.question)
+          setRefresh((n) => n + 1)
+          try {
+            sessionStorage.removeItem(storageKey)
+          } catch {
+            /* Optional. */
+          }
+        } else timer = window.setTimeout(() => void poll(job), 5000)
+      }
+    }
+    void poll(pending)
+    return () => {
+      active = false
+      clearTimeout(timer)
+    }
+  }, [pending, open, base, session, reader, storageKey])
+
+  async function create(action: BranchAction) {
+    if (lock) return
+    setBusy(true)
+    setError('')
+    const parentId = action === 'create' ? undefined : selected
+    const parentRevision = action === 'create' ? undefined : revision
+    const prior = creation.current
+    const attempt =
+      prior?.action === action && prior.parentId === parentId && prior.parentRevision === parentRevision
+        ? prior
+        : { action, id: crypto.randomUUID(), parentId, parentRevision }
+    creation.current = attempt
+    const target = action === 'restore' ? base + '/' + selected + '/rollback' : base
+    const body =
+      action === 'restore' ? { id: attempt.id, revision } : { id: attempt.id, parentId, parentRevision }
+    try {
+      const data = await request(explorationSessionUrl(target, session), body, reader)
+      creation.current = undefined
+      select(data.branch.id)
+      setComparison('')
+      setRefresh((n) => n + 1)
+    } catch (cause) {
+      setError((cause as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+  function submit() {
+    if (!branch || !sourceId || !question.trim() || lock) return
+    const job = {
+      branch: branch.id,
+      body: {
+        id: crypto.randomUUID(),
+        expectedRevision: branch.revision,
+        sourceTurnId: sourceId,
+        question: question.trim(),
+      },
+    }
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify(job))
+    } catch {
+      /* Optional. */
+    }
+    setError('')
+    setPending(job)
+  }
+  async function remember() {
+    const text = agreement.trim()
+    if (!branch || !sourceId || !text || lock) return
+    setBusy(true)
+    setError('')
+    const prior = agreementRequest.current
+    const attempt =
+      prior?.text === text &&
+      prior.branch === branch.id &&
+      prior.source === sourceId &&
+      prior.revision === branch.revision
+        ? prior
+        : {
+            id: crypto.randomUUID(),
+            memory: crypto.randomUUID(),
+            text,
+            source: sourceId,
+            branch: branch.id,
+            revision: branch.revision,
+          }
+    agreementRequest.current = attempt
+    try {
+      await request(
+        explorationSessionUrl(base + '/' + branch.id + '/memories', session),
+        {
+          id: attempt.id,
+          expectedRevision: attempt.revision,
+          sourceTurnId: sourceId,
+          originalText: text,
+          memory: {
+            id: attempt.memory,
+            scope: 'user',
+            subject: 'user',
+            text,
+            quote: text,
+            action: 'memorize',
+            related: [],
+          },
+        },
+        reader,
+      )
+      agreementRequest.current = undefined
+      setAgreement('')
+      setRefresh((n) => n + 1)
+    } catch (cause) {
+      setError((cause as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+  async function compare() {
+    setBusy(true)
+    setError('')
+    try {
+      const data = await request(
+        explorationSessionUrl(base + '/' + selected + '/compare?other=' + comparison, session),
+        undefined,
+        reader,
+      )
+      setDiff(
+        data.differences.map(
+          (item: { path: string; before: unknown; after: unknown }) =>
+            item.path + ' · ' + JSON.stringify(item.before) + ' → ' + JSON.stringify(item.after),
+        ),
+      )
+    } catch (cause) {
+      setError((cause as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+  const label = (item: Branch) => '分支 ' + item.id.slice(0, 6) + ' · 版本 ' + item.revision
+  return (
+    <details className="story-branches" onToggle={(event) => setOpen(event.currentTarget.open)}>
+      <summary>我的剧情分支</summary>
+      {open && (
+        <div className="story-branch-body">
+          {branches.length > 0 && (
+            <label>
+              选择分支
+              <select
+                value={selected}
+                disabled={lock}
+                onChange={(e) => {
+                  select(e.target.value)
+                  setComparison('')
+                }}
+              >
+                {branches.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {label(item)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <button type="button" disabled={lock || !sources.length} onClick={() => void create('create')}>
+            新建剧情分支
+          </button>
+          {branch && (
+            <>
+              {history.map((turn) => (
+                <article key={turn.id}>
+                  <h4>
+                    {turn.scene ? '剧情' : '创作约定'} · {turn.question}
+                  </h4>
+                  {turn.scene && <p>{turn.scene}</p>}
+                </article>
+              ))}
+              {branch.revision > 0 && (
+                <div>
+                  <label>
+                    从哪个版本另写
+                    <input
+                      type="number"
+                      min="0"
+                      max={branch.revision}
+                      value={revision}
+                      onChange={(e) => setRevision(Number(e.target.value))}
+                    />
+                  </label>
+                  <button type="button" disabled={lock || !validRevision} onClick={() => void create('fork')}>
+                    从这里分叉
+                  </button>
+                  <button
+                    type="button"
+                    disabled={lock || !validRevision}
+                    onClick={() => void create('restore')}
+                  >
+                    恢复到新分支
+                  </button>
+                </div>
+              )}
+              {branches.length > 1 && (
+                <div>
+                  <label>
+                    对比分支
+                    <select
+                      value={comparison}
+                      onChange={(e) => {
+                        setComparison(e.target.value)
+                        setDiff(undefined)
+                      }}
+                    >
+                      <option value="">选择另一个分支</option>
+                      {branches
+                        .filter((b) => b.id !== selected)
+                        .map((b) => (
+                          <option key={b.id} value={b.id}>
+                            {label(b)}
+                          </option>
+                        ))}
+                    </select>
+                  </label>
+                  <button type="button" disabled={lock || !comparison} onClick={() => void compare()}>
+                    查看差异
+                  </button>
+                  {diff && <p>{diff.join('\n') || '两个分支的状态一致。'}</p>}
+                </div>
+              )}
+              {sources.length > 0 && (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    submit()
+                  }}
+                >
+                  <label>
+                    参考哪次查证
+                    <select disabled={lock} value={sourceId} onChange={(e) => setSource(e.target.value)}>
+                      {sources.map((turn) => (
+                        <option key={turn.id} value={turn.id}>
+                          {turn.question}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    下一幕想发生什么？
+                    <textarea
+                      required
+                      maxLength={1500}
+                      disabled={lock}
+                      value={question}
+                      onChange={(e) => setQuestion(e.target.value)}
+                    />
+                  </label>
+                  <button disabled={lock || !question.trim()}>续写一幕</button>
+                </form>
+              )}
+              {sources.length > 0 && (
+                <details>
+                  <summary>添加创作约定</summary>
+                  <label>
+                    这个分支应遵循什么约定？
+                    <textarea
+                      value={agreement}
+                      maxLength={1200}
+                      disabled={lock}
+                      onChange={(e) => setAgreement(e.target.value)}
+                    />
+                  </label>
+                  <button type="button" disabled={lock || !agreement.trim()} onClick={() => void remember()}>
+                    保存约定
+                  </button>
+                </details>
+              )}
+            </>
+          )}
+          {!sources.length && <p>先在本次对话查到一段作品出处，再从那里开始创作。</p>}
+          {pending && <p role="status">正在写作并核对这一幕…</p>}
+          {error && <p role="alert">{error}</p>}
+        </div>
+      )}
+    </details>
+  )
+}
