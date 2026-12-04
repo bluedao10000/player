@@ -33,3 +33,16 @@ npm run dev:web
 目录和示例变量按入口（edge）、业务源站（origin）和媒体（media）命名。真实地址、节点映射、证书、SSH 配置及 Compose 覆盖文件放入仓库外的运维目录，或本机已忽略的 `deploy/private/`。
 
 已有环境升级时，沿用现有 Compose 项目名、外部卷、Secret、备份 CronJob 和 systemd 安装路径，在私有覆盖文件中映射。报告器可通过 `BACKUP_CRONJOB_NAME` 选择原任务。已有分集队列在升级前将 PostgreSQL 数据库设置 `folio.aired_queue` 和 `folio.batch_hold_reason` 分别设为原队列标识和原暂停原因；API 与调度程序重新连接后使用相同值，保留原有请求 ID 和调度状态。
+
+## 配置自己的域名
+
+公开源码使用保留域名 `folio.example`。要构建自己的站点，在仓库根目录创建 `.local/site-domain`，只写根域名（不带协议、端口或路径）。该文件和生成目录均由 Git 忽略。使用 Python 3.12 或以上版本生成部署副本：
+
+```sh
+umask 077
+mkdir -p .local
+# 编辑 .local/site-domain 后执行
+cd "$(python3 deploy/prepare-site.py)"
+```
+
+副本来自当前提交，主站、图片、账户、iOS 沙盒和网关测试会使用同一根域名。请在副本中构建前端、服务端、Worker 与移动端，并按原部署流程提供环境文件和证书。每次生成都会创建独立目录。公开源码中的链接与归档里的历史来源地址均已示例化。
