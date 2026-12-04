@@ -1,4 +1,6 @@
-# Foundation 读者端固定题验收
+# Foundation 首轮冻结候选读者验收
+
+本报告记录首轮冻结候选。最终提交 788357f 的独立 51 题另行归档。[最终批次](../final-20261204)
 
 这一批从真实读者 API 进入 Gin、Pi Durable 和本机 PostgreSQL。模型通过 Magpie 的 ChatGPT 账号路由 `codex/gpt-6.2-sol`。本机目录接口将其标为 `GPT-6.2-Sol · ChatGPT`、所有者 `codex`，一次单独的传输探针实际返回该路由 ID。探针单独执行，未计入题目、评分或用量。
 

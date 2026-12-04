@@ -1,0 +1,15 @@
+{
+  "baseCommit": "788357f1379f1346608ced13c4eb854871acf603",
+  "runtimeSourceSHA256": "300e4d34e96da5346aaec9776125f42410f4007029f877837c85a52a53bd13e3",
+  "variant": "foundation-v1",
+  "schemaMigration": "079.sql",
+  "evidenceFixtureSHA256": "c2bfb3599c2c91075f6ca354b7e26d96dcd17f7a2fa94d2a41f65175f971a192",
+  "model": "codex/gpt-6.2-sol",
+  "gatewayAccount": "ChatGPT",
+  "gatewayCatalogOwner": "codex",
+  "sampledModelLabel": "GPT-6.2-Sol \u00b7 ChatGPT",
+  "modelProtocol": "chat-completions",
+  "concurrency": 4,
+  "harnessCommit": "42c061e183a15b7e4fd6b713f2e8625fdd0b454c",
+  "scopeFileCount": 345
+}

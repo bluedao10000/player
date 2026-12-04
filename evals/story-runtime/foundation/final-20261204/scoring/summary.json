@@ -1,0 +1,106 @@
+{
+  "source": {
+    "baseCommit": "788357f1379f1346608ced13c4eb854871acf603",
+    "runtimeSourceSHA256": "300e4d34e96da5346aaec9776125f42410f4007029f877837c85a52a53bd13e3",
+    "variant": "foundation-v1",
+    "schemaMigration": "079.sql",
+    "evidenceFixtureSHA256": "c2bfb3599c2c91075f6ca354b7e26d96dcd17f7a2fa94d2a41f65175f971a192",
+    "model": "codex/gpt-6.2-sol",
+    "gatewayAccount": "ChatGPT",
+    "gatewayCatalogOwner": "codex",
+    "sampledModelLabel": "GPT-6.2-Sol · ChatGPT",
+    "modelProtocol": "chat-completions",
+    "concurrency": 4,
+    "harnessCommit": "42c061e183a15b7e4fd6b713f2e8625fdd0b454c",
+    "scopeFileCount": 345
+  },
+  "suites": {
+    "golden": {
+      "denominator": 34,
+      "jointPass": 1,
+      "jointFail": 33,
+      "jointUnreviewed": 0,
+      "factPass": 18,
+      "storyPass": 17
+    },
+    "acceptance": {
+      "denominator": 7,
+      "jointPass": 0,
+      "jointFail": 7,
+      "jointUnreviewed": 0,
+      "factPass": 0,
+      "storyPass": 0
+    },
+    "regression-v21": {
+      "denominator": 10,
+      "jointPass": 1,
+      "jointFail": 9,
+      "jointUnreviewed": 0,
+      "factPass": 4,
+      "storyPass": 3
+    }
+  },
+  "turnStatus": {
+    "completed": 51
+  },
+  "answerStatus": {
+    "limited": 19,
+    "gap": 30,
+    "full": 2
+  },
+  "levels": {
+    "1": {
+      "questions": 9,
+      "jointPass": 0
+    },
+    "2": {
+      "questions": 14,
+      "jointPass": 2
+    },
+    "3": {
+      "questions": 4,
+      "jointPass": 0
+    },
+    "4": {
+      "questions": 14,
+      "jointPass": 0
+    },
+    "5": {
+      "questions": 10,
+      "jointPass": 0
+    },
+    "6": {
+      "questions": 0,
+      "jointPass": 0
+    }
+  },
+  "tracks": {
+    "fact": 51,
+    "story": 51,
+    "story-cross": 51
+  },
+  "paired": {
+    "fail->fail": 41,
+    "pass->fail": 8,
+    "fail->pass": 2
+  },
+  "harnessWallMs": {
+    "measured": 51,
+    "p50": 130114,
+    "p95NearestRank": 269868
+  },
+  "generationReportedTokens": 12939506,
+  "generationTurnsWithUsage": 51,
+  "externalReviewTokens": 937825,
+  "generationTurnsWithPrice": 0,
+  "availablePiTariffUSD": null,
+  "humanBatchFeedback": null,
+  "humanReviewRequested": 51,
+  "turnsWithHumanReview": 0,
+  "humanBallots": 0,
+  "receiptArchiveSHA256": {
+    "golden": "8d85c61fa4931bc815dc0d8cc96de9876ad08e3146ff41829d3671895f08320d",
+    "acceptance": "935866536fdb54d46960a650599ea1223d0df54192978c89624b319851850aa0",
+    "regression-v21": "1b67c87d7b78e09fbea10934f7b416b588a54c2015c6ab04b4138ddf94410321"
+  }
+}
