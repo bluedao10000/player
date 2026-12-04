@@ -8,6 +8,8 @@ if [ "${1:-}" = dump ]; then
     mv "$RUN_DIR/folio.partial" "$RUN_DIR/folio.dump"
     exit 0
 fi
+: "${SOURCE_DATABASE:?Set SOURCE_DATABASE to the verified source database}"
+: "${SOURCE_USER:?Set SOURCE_USER to the dedicated backup login}"
 exec 9>/snapshots/.lock
 flock -n 9 || { echo '另一个备份正在运行'; exit 1; }
 stamp=$(date -u +%Y%m%dT%H%M%SZ)
@@ -21,10 +23,16 @@ finish() {
 }
 trap finish EXIT
 (
-  export PGHOST=/source PGDATABASE="${SOURCE_DATABASE:-folio}" PGUSER="${SOURCE_USER:-folio_backup_read}"
+  export PGHOST=/source PGDATABASE="$SOURCE_DATABASE" PGUSER="$SOURCE_USER"
   PGPASSWORD=$(cat /secrets/source-password)
   export PGPASSWORD
   psql -XqAt -v ON_ERROR_STOP=1 > "$RUN_DIR/counts.tsv" <<'SQL'
+\getenv expected_source SOURCE_DATABASE
+SELECT current_database() = :'expected_source' AS correct_source \gset
+\if :correct_source
+\else
+DO $$ BEGIN RAISE EXCEPTION 'Connected database does not match SOURCE_DATABASE'; END $$;
+\endif
 BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
 SELECT pg_export_snapshot() AS snapshot \gset
 \setenv FOLIO_SNAPSHOT :snapshot
@@ -36,6 +44,7 @@ SELECT pg_export_snapshot() AS snapshot \gset
 SQL
   test -s "$RUN_DIR/folio.dump"
 )
+printf '%s\n' "$SOURCE_DATABASE" > "$RUN_DIR/source-database.txt"
 stage=checksum
 (cd "$RUN_DIR" && sha256sum folio.dump > SHA256SUMS && sha256sum -c SHA256SUMS)
 export PGHOST=postgres PGDATABASE=postgres PGUSER=postgres
