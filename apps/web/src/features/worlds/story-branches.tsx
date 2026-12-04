@@ -7,9 +7,9 @@ type StoryTurn = { id: string; revision: number; question: string; scene: string
 type SceneRequest = { id: string; expectedRevision: number; sourceTurnId: string; question: string }
 type Pending = { branch: string; body: SceneRequest }
 const stateLabels: Record<string, string> = {
-  characters: '人物',
+  characters: '角色',
   world: '世界',
-  relationships: '人物关系',
+  relationships: '角色关系',
   memories: '记忆',
   unresolvedQuestions: '待解问题',
   lastScene: '上一幕',
