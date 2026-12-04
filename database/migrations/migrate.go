@@ -43,6 +43,15 @@ var storySchema string
 //go:embed 076_exploration_answer_status.sql
 var explorationAnswerStatusSchema string
 
+//go:embed 077_story_branches.sql
+var storyBranchSchema string
+
+//go:embed 078_story_memory_and_receipts.sql
+var storyReceiptSchema string
+
+//go:embed 079_story_understanding_checkpoint.sql
+var storyUnderstandingSchema string
+
 func executeSQL(statement string) func(*gorm.DB) error {
 	return func(tx *gorm.DB) error { return tx.Exec(statement).Error }
 }
@@ -95,6 +104,9 @@ func versions() []migration {
 		baselineStep("074.sql"),
 		migration{"075.sql", executeSQL(storySchema)},
 		migration{"076.sql", executeSQL(explorationAnswerStatusSchema)},
+		migration{"077.sql", executeSQL(storyBranchSchema)},
+		migration{"078.sql", executeSQL(storyReceiptSchema)},
+		migration{"079.sql", executeSQL(storyUnderstandingSchema)},
 	)
 }
 

@@ -50,6 +50,7 @@ type exploreSessionSummary struct {
 
 func (s service) explorationRoutes(r *gin.Engine, g *gin.RouterGroup) {
 	group := g.Group("/exploration/:work")
+	s.branchRoutes(group)
 	group.GET("", s.explorationState)
 	group.POST("", s.submitTurn)
 	group.POST("/position", s.saveExplorePosition)
@@ -197,7 +198,11 @@ func (s service) respondExploreState(c *gin.Context, sessionID string) {
 	if turns == nil {
 		turns = []exploreTurn{}
 	}
-	c.JSON(200, gin.H{"work": work, "sessionId": session.ID, "chapter": session.Chapter, "scene": session.Scene, "turns": turns})
+	response := gin.H{"work": work, "sessionId": session.ID, "chapter": session.Chapter, "scene": session.Scene, "turns": turns}
+	if creativeEnabled() {
+		response["storyBranchesEnabled"] = true
+	}
+	c.JSON(200, response)
 }
 
 func (s service) submitTurn(c *gin.Context)          { s.writeExploration(c, true) }
