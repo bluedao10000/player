@@ -18,7 +18,7 @@ type episodePolicy struct {
 	TokenBudget                                       int64
 }
 
-// Registration is one transaction. The Guangzhou dispatcher alone enables new
+// Registration is one transaction. The origin dispatcher alone enables new
 // managed topics after checking the latest inventory and reserving the budget.
 func RegisterProductionPlan(ctx context.Context, db *pgxpool.Pool, input io.Reader) error {
 	var w editionPlan

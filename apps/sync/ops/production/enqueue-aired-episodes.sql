@@ -19,9 +19,9 @@ WITH targets(slug) AS (VALUES
 ), queued AS (
   INSERT INTO episode_production_requests
     (id,world,first_episode,last_episode,token_limit,operator_paused,paused_reason,production_policy)
-  SELECT md5('gz-20-aired-20261125/'||t.slug||'/'||n.number)::uuid,t.slug,n.number,n.number,
-         100000,true,'等待广州批次',
-         '{"character_consistency":"standard","preserve_published":true,"publish_to_reader":true,"queue":"gz-20-aired-20261125"}'
+  SELECT md5(COALESCE(NULLIF(current_setting('folio.aired_queue', true), ''), 'aired-episodes')||'/'||t.slug||'/'||n.number)::uuid,t.slug,n.number,n.number,
+         100000,true,COALESCE(NULLIF(current_setting('folio.batch_hold_reason', true), ''), '等待制作批次'),
+         '{"character_consistency":"standard","preserve_published":true,"publish_to_reader":true}'::jsonb || jsonb_build_object('queue', COALESCE(NULLIF(current_setting('folio.aired_queue', true), ''), 'aired-episodes'))
   FROM inventory t JOIN work_worlds world ON world.slug=t.slug
   CROSS JOIN LATERAL jsonb_array_elements_text(w->'missing') e(value)
   CROSS JOIN LATERAL (SELECT e.value::int AS number) n
@@ -34,7 +34,7 @@ WITH targets(slug) AS (VALUES
   RETURNING id,revision
 ), messages AS (
   INSERT INTO episode_plan_messages(request_id,revision,instruction,author)
-  SELECT id,revision,'核对该版本的官方分集与独立指南，复用已有角色资料，完成制作库五维验收。','ops:guangzhou-batch'
+  SELECT id,revision,'核对该版本的官方分集与独立指南，复用已有角色资料，完成制作库五维验收。','ops:origin-batch'
   FROM queued
 )
 SELECT count(*) AS enqueued FROM queued;

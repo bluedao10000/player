@@ -17,7 +17,7 @@ server {
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_session_tickets off;
 
-    allow ${HZ_PUBLIC_IP}/32;
+    allow ${EDGE_PUBLIC_IP}/32;
     deny all;
     if ($request_method !~ ^(GET|HEAD)$) { return 405; }
     access_log /dev/stdout public_read;

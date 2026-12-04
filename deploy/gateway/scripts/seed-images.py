@@ -1,4 +1,4 @@
-"""Publish repository artwork and selected reader originals to the Guangzhou catalog."""
+"""Publish repository artwork and selected reader originals to the origin catalog."""
 import argparse
 import hashlib
 import json

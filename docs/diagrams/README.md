@@ -5,8 +5,8 @@
 | 问题 | 图 | 依据 |
 | --- | --- | --- |
 | 一集现在怎样走到读者？ | [当前分集生产链](current.html) | sync、Go 知识库服务与 Agent 的现有入口 |
-| 采集要改成什么样？ | [目标采集架构](target-collection.html) | [广州定时采集评审](../架构评审-广州定时采集.md) §4（待建设） |
-| 哪些路径能跨信任边界？ | [部署与信任边界](deployment-boundaries.html) | [部署架构](../部署架构.md)、`deploy/guangzhou`、`deploy/gateway`（目标拓扑，现网未核对） |
+| 采集要改成什么样？ | [目标采集架构](target-collection.html) | [业务节点定时采集评审](../架构评审-业务节点定时采集.md) §4（待建设） |
+| 哪些路径能跨信任边界？ | [部署与信任边界](deployment-boundaries.html) | [部署架构](../部署架构.md)、`deploy/origin`、`deploy/gateway`（目标拓扑，现网未核对） |
 | 单一官方来源为什么能通过？ | [分集来源证据策略](source-evidence.html) | `source_evidence.go` 与四个 Go、一个 TS 入口 |
 
 ## Mermaid 图源
@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | [../architecture.mmd](../architecture.mmd) | 当前技术架构 | 现状 |
 | [deployment.mmd](deployment.mmd) | 当前网络与部署 | 现状 |
-| [target-deployment.mmd](target-deployment.mmd) | 目标部署（合并到广州） | 目标 |
+| [target-deployment.mmd](target-deployment.mmd) | 目标部署（合并到业务节点） | 目标 |
 | [media-platform.mmd](media-platform.mmd) | 目标图片架构 | 目标 |
 | [business.mmd](business.mmd) | 知识库构建流程 | 现状 |
 | [product.mmd](product.mmd) | 产品架构 | 现状 |

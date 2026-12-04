@@ -66,7 +66,7 @@ spec:
 ---
 apiVersion: batch/v1
 kind: CronJob
-metadata: {name: guangzhou-backup}
+metadata: {name: origin-backup}
 spec:
   schedule: "15 3 * * *"
   timeZone: Asia/Shanghai
@@ -109,4 +109,4 @@ spec:
               defaultMode: 0440
               sources:
               - secret: {name: postgres-login}
-              - secret: {name: guangzhou-login}
+              - secret: {name: origin-login}

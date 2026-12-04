@@ -1,6 +1,6 @@
 apiVersion: batch/v1
 kind: CronJob
-metadata: {name: guangzhou-image-restore}
+metadata: {name: origin-image-restore}
 spec:
   schedule: "45 3 * * *"
   timeZone: Asia/Shanghai

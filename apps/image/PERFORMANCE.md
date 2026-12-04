@@ -1,6 +1,6 @@
 # 图片服务性能
 
-2026-11-22 在 Apple M5 的 Docker Desktop Linux arm64 容器，用 release 镜像实测。容器限 4 vCPU、8 GiB，libvips 8.16.1，解码与转换并发 2，libvips 每项 1 线程。客户端在宿主机经回环读取完整响应，使用连接复用。该环境的虚拟磁盘、端口转发和 CPU 与广州生产机不同。
+2026-11-22 在 Apple M5 的 Docker Desktop Linux arm64 容器，用 release 镜像实测。容器限 4 vCPU、8 GiB，libvips 8.16.1，解码与转换并发 2，libvips 每项 1 线程。客户端在宿主机经回环读取完整响应，使用连接复用。该环境的虚拟磁盘、端口转发和 CPU 与业务节点生产机不同。
 
 ## 样本
 

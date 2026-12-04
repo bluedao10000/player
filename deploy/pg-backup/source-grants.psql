@@ -1,4 +1,4 @@
--- The login and its password are provisioned separately. Run in the Guangzhou folio DB.
+-- The login and its password are provisioned separately. Run in the origin folio DB.
 ALTER ROLE folio_backup_read SET default_transaction_read_only = on;
 GRANT CONNECT ON DATABASE folio TO folio_backup_read;
 GRANT USAGE ON SCHEMA public TO folio_backup_read;

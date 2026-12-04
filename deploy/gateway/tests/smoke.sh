@@ -40,9 +40,9 @@ docker run -d --name "$prefix-image" --network "$prefix" --ip 172.31.250.6 --net
     -e IMAGE_AI_WORKERS=0 folio-image-cutover-test >/dev/null
 if [ "${EDGE_SMOKE_DIRECT:-0}" = 1 ]; then
     docker run -d --name "$prefix-direct" --network "$prefix" --ip 172.31.250.7 -p 127.0.0.1::8443 \
-        -v "$PWD/deploy/guangzhou/public-read.conf.template:/etc/nginx/templates/default.conf.template:ro" \
+        -v "$PWD/deploy/origin/public-read.conf.template:/etc/nginx/templates/default.conf.template:ro" \
         -v "$work:/etc/nginx/folio-origin:ro" \
-        -e PUBLIC_HOST=www.codeiy.com -e PUBLIC_READ_TLS_NAME=folio-origin.test -e HZ_PUBLIC_IP=172.31.250.3 \
+        -e PUBLIC_HOST=www.codeiy.com -e PUBLIC_READ_TLS_NAME=folio-origin.test -e EDGE_PUBLIC_IP=172.31.250.3 \
         folio-edge-cutover-test >/dev/null
 fi
 docker run -d --name "$prefix-edge" --network "$prefix" --ip 172.31.250.3 -p 127.0.0.1::80 -p 127.0.0.1::443 \
@@ -72,7 +72,7 @@ if [ "${EDGE_SMOKE_DIRECT:-0}" = 1 ]; then
     status=$(curl --noproxy '*' --resolve "folio-origin.test:$direct_port:127.0.0.1" --cacert "$work/fullchain.pem" \
         -sS -o /dev/null -w '%{http_code}' "https://folio-origin.test:$direct_port/api/v1/knowledge/discovery")
     test "$status" = 403
-    printf '%s\n' 'PASS verified Guangzhou TLS upstream receives public reads only and rejects other sources'
+    printf '%s\n' 'PASS verified origin TLS upstream receives public reads only and rejects other sources'
 fi
 if [ "${EDGE_SMOKE_BROWSER:-0}" = 1 ]; then
     : > "$work/references"

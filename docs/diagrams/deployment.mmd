@@ -1,18 +1,18 @@
 flowchart TB
   reader["H5 与 iOS"] -->|公开 HTTPS| edge["DNS · www / img"]
-  subgraph ali["阿里云杭州"]
+  subgraph edgeHost["入口节点"]
     gw["Nginx · 双域名入口"] --> site["静态站点 · Gin / Reader API"]
     site -->|查询| online[("正式读库与入选图")]
     receive["受限 SSH 接收端"] -->|校验并安装单集定稿| online
   end
   edge -->|TLS| gw
   site -->|32 位旧商户单号通知| legacy["旧 Folio · Worker / D1"]
-  subgraph gz["腾讯云广州"]
+  subgraph originHost["业务节点"]
     text["sync · 盘点、自动登记与文本"] --> pg[("PostgreSQL 制作库")]
     text -->|内部 HTTP| pi["Pi Durable · Magpie Kimi"]
     image["Axum + libvips · 统一图片库"]
   end
-  subgraph sv["腾讯云硅谷"]
+  subgraph mediaHost["媒体节点"]
     media["媒体调度、五维验收"] -->|Pi / OpenAI| archive["候选图与选图归档"]
     archive --> push["发布定时器 / 授权投递"]
   end
@@ -30,11 +30,11 @@ flowchart TB
 %% receive | 发布端通过受限命令投递，接收端校验版本、来源和图像摘要。 | apps/sync/ops/reader-release/receive.sh
 %% text | 已部署自动配置生成与登记。符合模板的作品缺集进入文本生产队列。 | apps/sync/internal/service/scheduler/production.go
 %% pi | 文本、规划和来源配置由 Pi Durable 调用 Magpie Kimi。 | apps/agent/src/episode-configuration-task.ts
-%% pg | 广州制作库保存来源、任务、验收、发布历史和模型计量。 | database/migrations/init.sql
-%% image | 广州提供原件、签名和按规格变换。 | apps/image/README.md
-%% media | 硅谷以受限数据库权限为合格文本生成媒体及完成五维验收。 | apps/sync/ops/production/media-grants.psql
+%% pg | 业务节点制作库保存来源、任务、验收、发布历史和模型计量。 | database/migrations/init.sql
+%% image | 业务节点提供原件、签名和按规格变换。 | apps/image/README.md
+%% media | 媒体节点以受限数据库权限为合格文本生成媒体及完成五维验收。 | apps/sync/ops/production/media-grants.psql
 %% archive | 保存候选原图、裁切和已验收选图。 | apps/agent/src/media.ts
 %% push | 定时器处理明确授权的配置。第 10 集经相同接收器执行授权投递。 | apps/sync/cmd/reader-release/send.go
-%% cron | K3s 每日恢复广州制作库快照，校验后轮换归档。 | deploy/pg-backup/backup.sh
+%% cron | K3s 每日恢复业务节点制作库快照，校验后轮换归档。 | deploy/pg-backup/backup.sh
 %% local | 工作台只在本地开放，通过 Compose 的本地数据库和 Agent 执行。 | deploy/docker-compose.yml
 %% legacy | www 的支付宝通知由 H5 按商户单号分流，旧单仍在 Folio 验签。 | apps/web/src/routes/api.billing.alipay.notify.ts

@@ -73,12 +73,12 @@
     <p class="eyebrow">Deployment · Trust boundaries</p>
     <h1>部署与信任边界（目标拓扑）</h1>
     <p class="nav"><a href="current.html">现状</a> · <a href="target-collection.html">目标采集</a> · <a href="deployment-boundaries.html">部署边界</a> · <a href="source-evidence.html">来源证据</a> · <a href="README.md">索引</a></p>
-    <p class="note">目标拓扑，依据 docs/部署架构.md、deploy/guangzhou 与 deploy/gateway 的仓库配置绘制；未登录现网核对，迁移状态未知。</p>
+    <p class="note">目标拓扑，依据 docs/部署架构.md、deploy/origin 与 deploy/gateway 的仓库配置绘制；未登录现网核对，迁移状态未知。</p>
 
     <div class="diagram-container">
       <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="deployment-title deployment-desc">
         <title id="deployment-title">部署与信任边界（目标拓扑）</title>
-        <desc id="deployment-desc">目标拓扑，依据仓库部署文档与 Compose 绘制，未登录现网核对，迁移状态未知。四个地理边界：公网只含读者端；阿里云杭州只放公开入口 Nginx 与正式读者库，不持有业务数据；腾讯云广州放阅读与业务服务、制作执行、制作库和读者库；腾讯云硅谷放媒体与验收、模型网关，供应商在境外。跨边界只有 HTTPS、Mesh、受限 SSH 与 mTLS，模型凭据只留在硅谷网关。</desc>
+        <desc id="deployment-desc">目标拓扑，依据仓库部署文档与 Compose 绘制，未登录现网核对，迁移状态未知。四个信任边界：公网只含读者端；入口节点只放公开入口 Nginx 与正式读者库，不持有业务数据；业务节点放阅读与业务服务、制作执行、制作库和读者库；媒体节点放媒体与验收、模型网关，供应商在境外。跨边界只有 HTTPS、Mesh、受限 SSH 与 mTLS，模型凭据只留在媒体节点网关。</desc>
         <defs>
           <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
           <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
@@ -94,15 +94,15 @@
 
         <rect x="272" y="76" width="264" height="524" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="0.8" stroke-dasharray="4,4"/>
         <rect x="272" y="70" width="166" height="12" fill="#f5f5f5"/>
-        <text x="280" y="79" fill="rgba(45,49,66,0.45)" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.14em">阿里云 · 杭州</text>
+        <text x="280" y="79" fill="rgba(45,49,66,0.45)" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.14em">入口节点</text>
 
         <rect x="560" y="76" width="432" height="524" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="0.8" stroke-dasharray="4,4"/>
         <rect x="560" y="70" width="204" height="12" fill="#f5f5f5"/>
-        <text x="568" y="79" fill="rgba(45,49,66,0.45)" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.14em">腾讯云 · 广州 · 私有业务</text>
+        <text x="568" y="79" fill="rgba(45,49,66,0.45)" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.14em">业务节点 · 私有业务</text>
 
         <rect x="1016" y="76" width="224" height="524" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="0.8" stroke-dasharray="4,4"/>
         <rect x="1016" y="70" width="184" height="12" fill="#f5f5f5"/>
-        <text x="1024" y="79" fill="rgba(45,49,66,0.45)" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.14em">腾讯云 · 硅谷 · 媒体与模型</text>
+        <text x="1024" y="79" fill="rgba(45,49,66,0.45)" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.14em">媒体节点 · 媒体与模型</text>
 
         <!-- Paths -->
         <line x1="232" y1="288" x2="288" y2="288" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
@@ -166,7 +166,7 @@
         <text x="302" y="500" fill="#4f5d75" font-size="12">只由受限身份写入</text>
         <text x="302" y="518" fill="#4f5d75" font-size="12">读者查询不需要凭据</text>
 
-        <!-- Node: Guangzhou business services -->
+        <!-- Node: origin business services -->
         <rect x="576" y="120" width="192" height="112" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
         <text x="590" y="134" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.08em">EDGE</text>
         <text x="590" y="156" fill="#2d3142" font-size="13" font-weight="600">阅读与业务</text>
@@ -201,7 +201,7 @@
         <text x="1046" y="176" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">mTLS · 供应商凭据</text>
         <line x1="1046" y1="184" x2="1210" y2="184" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
         <text x="1046" y="204" fill="#4f5d75" font-size="12">模型白名单与计量</text>
-        <text x="1046" y="222" fill="#4f5d75" font-size="12">仅广州服务可达</text>
+        <text x="1046" y="222" fill="#4f5d75" font-size="12">仅业务节点服务可达</text>
 
         <!-- Node: model provider -->
         <rect x="1032" y="288" width="192" height="96" rx="6" fill="#f5f5f5" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
@@ -209,17 +209,17 @@
         <text x="1046" y="326" fill="#2d3142" font-size="13" font-weight="600">模型供应商</text>
         <text x="1046" y="346" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">境外 HTTPS 端点</text>
         <line x1="1046" y1="354" x2="1210" y2="354" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
-        <text x="1046" y="374" fill="#4f5d75" font-size="12">凭据只留网关，广州不直连</text>
+        <text x="1046" y="374" fill="#4f5d75" font-size="12">凭据只留网关，业务节点不直连</text>
 
         <!-- Node: media workers -->
         <rect x="1032" y="400" width="192" height="128" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-        <text x="1046" y="414" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.08em">SV</text>
+        <text x="1046" y="414" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" letter-spacing="0.08em">MEDIA</text>
         <text x="1046" y="436" fill="#2d3142" font-size="13" font-weight="600">媒体与验收</text>
         <text x="1046" y="456" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">调度 · 五维 · 发布</text>
         <line x1="1046" y1="464" x2="1210" y2="464" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
         <text x="1046" y="486" fill="#4f5d75" font-size="12">写验收用受限库角色</text>
         <text x="1046" y="504" fill="#4f5d75" font-size="12">定稿只走 SSH 投递</text>
-        <text x="1046" y="522" fill="#4f5d75" font-size="12">模型调用不出硅谷</text>
+        <text x="1046" y="522" fill="#4f5d75" font-size="12">模型调用不出媒体节点</text>
 
         <!-- Legend strip -->
         <line x1="40" y1="624" x2="1240" y2="624" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>

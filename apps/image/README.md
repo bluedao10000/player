@@ -1,6 +1,6 @@
 # Folio 图片服务
 
-Axum + Tokio 提供流式上传与分发，SQLite WAL 保存资产、目录、发布引用和 AI 任务，libvips 负责解码与转换。原图按内容寻址存入本地卷，资产 UUID 与存储键独立。旧广州清单服务和新资产目录可并行运行。
+Axum + Tokio 提供流式上传与分发，SQLite WAL 保存资产、目录、发布引用和 AI 任务，libvips 负责解码与转换。原图按内容寻址存入本地卷，资产 UUID 与存储键独立。旧业务节点清单服务和新资产目录可并行运行。
 
 [OpenAPI](openapi.yaml) · [架构与数据归属](../../docs/图片库架构.md) · [压测报告](PERFORMANCE.md)
 

@@ -1,0 +1,24 @@
+name: player-origin-public-read
+services:
+  nginx:
+    image: ${ORIGIN_PUBLIC_READ_NGINX_IMAGE:-nginx:stable-alpine}
+    restart: unless-stopped
+    ports:
+      - "${ORIGIN_PUBLIC_READ_BIND:?origin IPv4 interface}:80:8443"
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:-www.codeiy.com}
+      PUBLIC_READ_TLS_NAME: ${PUBLIC_READ_TLS_NAME:?DNS name on the origin certificate}
+      EDGE_PUBLIC_IP: ${EDGE_PUBLIC_IP:?allowed edge IPv4 address}
+      NGINX_ENVSUBST_FILTER: '^(PUBLIC_HOST|PUBLIC_READ_TLS_NAME|EDGE_PUBLIC_IP)$'
+    volumes:
+      - ./public-read.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ${ORIGIN_PUBLIC_READ_TLS_DIR:?origin TLS full chain and private key}:/etc/nginx/folio-origin:ro
+    networks:
+      edge: {}
+      ingress: {gw_priority: 1}
+    logging: {driver: local}
+networks:
+  edge:
+    external: true
+    name: ${ORIGIN_EDGE_NETWORK:?dedicated reader origin network}
+  ingress: {}

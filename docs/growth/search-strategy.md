@@ -68,9 +68,9 @@ Disallow: /
 
 如果上线后范围扩大、非百度策略有差异或诊断异常，恢复变更前的托管设置及源站文件，复核公网 robots SHA-256 为 `a9e0f1520045df5da90be50c866dce90b9aa0537a18a61ef528066e808458d93`，再在百度 robots 工具核对全站禁抓已恢复。提交回执与后续索引状态单独追踪，恢复 robots 不撤回历史提交。
 
-**百度验证文件撤回（11 月 29 日 12:46，北京时间）。** 按持有人要求撤下文件、构建复制步骤和 Nginx 精确路由。H5 构建通过且产物不含该文件，杭州 `nginx -t` 通过后重载，公网验证地址返回 404。原文件与验证时配置保存在原发布备份目录（`withdrawn.html`、`routes.after`），需要恢复时须重新检查后台验证状态。百度定期复查，删除验证文件可能使验权失效。公网 robots 摘要与撤回前一致，Baiduspider 仍禁止抓取，sitemap 仍列出 507 个 URL 和三条试点落点。抓取放行与提交待另审。[百度网站验证手册](https://ziyuan.baidu.com/college/courseinfo?id=267&page=1)
+**百度验证文件撤回（11 月 29 日 12:46，北京时间）。** 按持有人要求撤下文件、构建复制步骤和 Nginx 精确路由。H5 构建通过且产物不含该文件，入口节点 `nginx -t` 通过后重载，公网验证地址返回 404。原文件与验证时配置保存在原发布备份目录（`withdrawn.html`、`routes.after`），需要恢复时须重新检查后台验证状态。百度定期复查，删除验证文件可能使验权失效。公网 robots 摘要与撤回前一致，Baiduspider 仍禁止抓取，sitemap 仍列出 507 个 URL 和三条试点落点。抓取放行与提交待另审。[百度网站验证手册](https://ziyuan.baidu.com/college/courseinfo?id=267&page=1)
 
-**百度验权回执（11 月 29 日，北京时间）。** `https://www.codeiy.com/` 已通过百度文件验证，并在当前账号的站点管理中核对到正式站。H5 构建只额外复制百度下发的验证文件，杭州 Nginx 为该文件设置精确路由。12:42 重载前 `nginx -t` 通过，公网 GET 返回 200 且正文与原文件逐字节一致。百度首次报告无法连接，重试后显示验证成功。后续发布需保留验证文件和路由。发布前路由备份位于杭州 `/var/lib/player-edge-prod/baidu-verification.Tn8aBJuU/routes.before`。若需回滚，恢复该路由备份，将验证文件移出站点根目录，执行 `nginx -t` 后重载，再复测 `/readyz`、sitemap 和公开落点。撤回验证文件可能导致百度复查失效。公网 robots 在发布前后逐字节一致。[百度站点管理](https://ziyuan.baidu.com/site/index)
+**百度验权回执（11 月 29 日，北京时间）。** `https://www.codeiy.com/` 已通过百度文件验证，并在当前账号的站点管理中核对到正式站。H5 构建只额外复制百度下发的验证文件，入口节点 Nginx 为该文件设置精确路由。12:42 重载前 `nginx -t` 通过，公网 GET 返回 200 且正文与原文件逐字节一致。百度首次报告无法连接，重试后显示验证成功。后续发布需保留验证文件和路由。发布前路由备份位于入口节点 `/var/lib/player-edge-prod/baidu-verification.Tn8aBJuU/routes.before`。若需回滚，恢复该路由备份，将验证文件移出站点根目录，执行 `nginx -t` 后重载，再复测 `/readyz`、sitemap 和公开落点。撤回验证文件可能导致百度复查失效。公网 robots 在发布前后逐字节一致。[百度站点管理](https://ziyuan.baidu.com/site/index)
 
 按 D1 为 11 月 29 日计，D3–9 对应 12 月 1–7 日。三平台的账户内所有权状态均为**待持有人核实**。本次仅获取公开证据；尚无所选资源的已登录后台回执、Cloudflare 规则 ID、优先级或安全事件导出。
 
