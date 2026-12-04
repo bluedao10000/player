@@ -6,6 +6,21 @@ type Branch = { id: string; revision: number; parentId?: string; parentRevision?
 type StoryTurn = { id: string; revision: number; question: string; scene: string }
 type SceneRequest = { id: string; expectedRevision: number; sourceTurnId: string; question: string }
 type Pending = { branch: string; body: SceneRequest }
+const stateLabels: Record<string, string> = {
+  characters: '人物',
+  world: '世界',
+  relationships: '人物关系',
+  memories: '记忆',
+  unresolvedQuestions: '待解问题',
+  lastScene: '上一幕',
+}
+function differenceText(value: unknown): string {
+  if (value == null) return '未记录'
+  if (typeof value === 'string') return value
+  if (typeof value === 'object' && 'text' in value && typeof value.text === 'string') return value.text
+  return JSON.stringify(value)
+}
+
 type BranchAction = 'create' | 'fork' | 'restore'
 type Creation = { action: BranchAction; id: string; parentId?: string; parentRevision?: number }
 
@@ -257,8 +272,16 @@ export function StoryBranches({
       )
       setDiff(
         data.differences.map(
-          (item: { path: string; before: unknown; after: unknown }) =>
-            item.path + ' · ' + JSON.stringify(item.before) + ' → ' + JSON.stringify(item.after),
+          ({ path, before, after }: { path: string[]; before: unknown; after: unknown }) => {
+            const [group, ...fields] = path
+            return (
+              [stateLabels[group] ?? group, ...fields].join(' / ') +
+              ' · ' +
+              differenceText(before) +
+              ' → ' +
+              differenceText(after)
+            )
+          },
         ),
       )
     } catch (cause) {

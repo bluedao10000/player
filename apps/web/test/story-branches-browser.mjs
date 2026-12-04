@@ -55,6 +55,8 @@ try {
   await page.getByLabel('这个分支应遵循什么约定？').fill(agreement)
   await page.getByRole('button', { name: '保存约定' }).click()
   await page.getByRole('heading', { name: new RegExp(agreement) }).waitFor()
+  await page.getByRole('button', { name: '查看差异' }).click()
+  await page.getByText(new RegExp('记忆 / .+' + agreement)).waitFor()
   const restored = page.waitForResponse(
     (r) => r.request().method() === 'POST' && new URL(r.url()).pathname.endsWith('/rollback'),
   )
@@ -68,7 +70,9 @@ try {
     restoredBranch.id,
   )
   assert.equal(await page.getByRole('heading', { name: new RegExp(agreement) }).count(), 0)
-  console.log('Mobile reader created two branches, compared their state and persisted a private agreement.')
+  console.log(
+    'Mobile reader created two branches, saved and compared a private agreement, then restored the earlier checkpoint.',
+  )
 } finally {
   await browser?.close()
   await vite.close()
