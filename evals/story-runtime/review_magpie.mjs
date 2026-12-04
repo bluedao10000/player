@@ -373,6 +373,9 @@ function selfTest() {
   assert.equal(parseArgs([]).reviewModel, EXPECTED_MODEL)
   assert.throws(() => parseArgs(['--review-model', 'codex/gpt-6.2-sol']))
   assert.throws(() => parseArgs(['--variants', FOUNDATION]))
+  const control = ['--variants', 'A', '--review-model', 'codex/gpt-6.2-sol']
+  assert.throws(() => parseArgs(control))
+  assert.equal(parseArgs([...control, '--receipts-root', '.']).reviewModel, 'codex/gpt-6.2-sol')
   assert.equal(parseArgs(['--variants', FOUNDATION, '--receipts-root', '.', '--review-model', 'codex/gpt-6.2-sol']).reviewModel,
     'codex/gpt-6.2-sol')
   const temporary = mkdtempSync(join(tmpdir(), 'folio-review-magpie-'))
@@ -483,8 +486,8 @@ function parseArgs(argv) {
     else throw Error(`unknown argument: ${arg}`)
   }
   if (result.variants.includes(FOUNDATION) || result.reviewModel !== EXPECTED_MODEL) {
-    assert.ok(result.receiptsRoot && result.variants.length === 1 && result.variants[0] === FOUNDATION,
-      'a foundation review requires an independent receipts directory and a single candidate')
+    assert.ok(result.receiptsRoot && result.variants.length === 1 && [FOUNDATION, 'A'].includes(result.variants[0]),
+      'a Foundation or default A control review requires an independent receipts directory and a single variant')
     assert.ok(/^[^/\s]+\/[^\s]+$/.test(result.reviewModel), 'use a fully qualified Magpie review model')
   }
   result.outputDir ??= result.receiptsRoot ? join(result.receiptsRoot, 'reviews') : join(HERE, 'review-checkpoints', 'magpie')
@@ -498,7 +501,7 @@ function usage() {
   console.log(`Usage: node evals/story-runtime/review_magpie.mjs [options]
 
   --variants A,B              variants (default A-F)
-  --review-model ROUTE        explicit foundation model for an independent receipts directory
+  --review-model ROUTE        explicit model for independent Foundation or default A receipts
   --suites golden,acceptance  suites (default all three)
   --tracks fact,story         tracks (default all three)
   --receipts-root PATH        independent batch with VARIANT/SUITE.zip or VARIANT/SUITE/*.json
@@ -525,9 +528,9 @@ async function main() {
   }
 
   const state = loadReviewState(args.outputDir, !args.receiptsRoot)
-  if (args.variants.includes(FOUNDATION)) {
+  if (args.variants.includes(FOUNDATION) || args.reviewModel !== EXPECTED_MODEL) {
     for (const row of state.checkpoints.values()) {
-      assert.ok(row.variant === FOUNDATION && row.model === args.reviewModel, 'review checkpoint model or candidate mismatch')
+      assert.ok(row.variant === args.variants[0] && row.model === args.reviewModel, 'review checkpoint model or candidate mismatch')
     }
   }
   const tasks = collectTasks({
