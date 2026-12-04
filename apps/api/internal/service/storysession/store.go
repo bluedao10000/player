@@ -214,6 +214,7 @@ func Finalize(ctx context.Context, db *pgxpool.Pool, scope Scope, id string, in 
 		BranchID: id, Revision: v.Branch.Revision, Question: in.Question, State: v.State, Cards: cards, CastNames: Cast(v.State, cards),
 		PreviousUnderstanding: v.State.Understanding}
 	modelInput.State.Understanding = nil
+	modelInput.State.Memories = recallForScene(v.State.Memories, in.Question)
 	if previous := modelInput.PreviousUnderstanding; previous != nil && previous.BranchID != id {
 		// Fork and rollback copy a checkpoint selected through the reader-scoped parent query.
 		modelInput.UnderstandingAncestorID = previous.BranchID
