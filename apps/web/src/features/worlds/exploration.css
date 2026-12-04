@@ -148,3 +148,11 @@ body:has(.exploration) {
   border-color: var(--accent);
   color: var(--accent);
 }
+
+.story-branches {margin:var(--s3) 0; border-top:1px solid var(--line); padding:var(--s3) 0; color:var(--text)}
+.story-branches summary {cursor:pointer; font-weight:600}
+.story-branch-body,.story-branch-body form {display:grid; gap:var(--s2); margin-top:var(--s2)}
+.story-branch-body label {display:grid; gap:.35em; margin-block:.35em}
+.story-branch-body :is(select,input,textarea) {max-width:100%; padding:.45em; font:inherit; color:inherit; background:var(--surface); border:1px solid var(--line)}
+.story-branch-body button {justify-self:start; padding:.4em .8em; font:inherit; cursor:pointer}
+.story-branch-body p {white-space:pre-wrap; overflow-wrap:anywhere}
