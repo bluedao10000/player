@@ -1,5 +1,5 @@
 [Unit]
-Description=Dispatch the Guangzhou production queue every half hour
+Description=Dispatch the origin production queue every half hour
 
 [Timer]
 OnCalendar=*-*-* *:00,30:00 Asia/Shanghai

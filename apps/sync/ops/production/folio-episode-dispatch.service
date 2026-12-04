@@ -1,5 +1,5 @@
 [Unit]
-Description=Dispatch at most five Guangzhou episode requests
+Description=Dispatch at most five origin episode requests
 After=docker.service
 Wants=docker.service
 

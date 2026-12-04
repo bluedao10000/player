@@ -9,26 +9,26 @@ x-relay: &relay
 services:
   reader-ssh:
     <<: *relay
-    profiles: [aliyun]
+    profiles: [edge]
     user: "1000"
     command:
-    - TCP4-LISTEN:2222,bind=${ALI_MESH_IP:-127.0.0.1},range=${SV_MESH_IP:-127.0.0.1}/32,reuseaddr,fork
-    - TCP4:${ALI_DOCKER_GATEWAY:-127.0.0.1}:22
+    - TCP4-LISTEN:2222,bind=${EDGE_MESH_IP:-127.0.0.1},range=${MEDIA_MESH_IP:-127.0.0.1}/32,reuseaddr,fork
+    - TCP4:${EDGE_DOCKER_GATEWAY:-127.0.0.1}:22
   release-socket:
     <<: *relay
-    profiles: [silicon-valley]
+    profiles: [media]
     user: "1000"
     volumes: [/srv/folio-data/release-socket:/socket]
     command:
     - UNIX-LISTEN:/socket/reader.sock,mode=0600,unlink-early,fork
-    - TCP4:${ALI_MESH_IP:-127.0.0.1}:2222
+    - TCP4:${EDGE_MESH_IP:-127.0.0.1}:2222
   backup-listener:
     <<: *relay
-    profiles: [guangzhou]
+    profiles: [origin]
     user: "1000"
     volumes: [./postgres-resolv.conf:/etc/resolv.conf:ro]
     command:
-    - TCP4-LISTEN:5433,bind=${GZ_MESH_IP:-127.0.0.1},range=${BACKUP_MESH_IP:-127.0.0.1}/32,reuseaddr,fork
+    - TCP4-LISTEN:5433,bind=${ORIGIN_MESH_IP:-127.0.0.1},range=${BACKUP_MESH_IP:-127.0.0.1}/32,reuseaddr,fork
     - TCP4:folio-db:5432
   backup-socket:
     <<: *relay
@@ -37,4 +37,4 @@ services:
     volumes: [/var/lib/folio-mesh/backup-socket:/socket]
     command:
     - UNIX-LISTEN:/socket/.s.PGSQL.5432,mode=0600,unlink-early,fork
-    - TCP4:${GZ_MESH_IP:-127.0.0.1}:5433
+    - TCP4:${ORIGIN_MESH_IP:-127.0.0.1}:5433

@@ -6,7 +6,7 @@ world = {
     "slug": "tidepost",
     "title": "白帆港",
     "edition_label": "原创",
-    "intro": "广州读者数据",
+    "intro": "业务节点读者数据",
     "origin": "original",
     "href": "/work/tidepost",
     "hero_asset_key": "/art/night-post.webp",

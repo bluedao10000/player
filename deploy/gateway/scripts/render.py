@@ -65,10 +65,10 @@ if os.environ.get("PUBLIC_READ_UPSTREAM"):
     tls_name = setting("PUBLIC_READ_TLS_NAME", hostname)
     cert = setting("PUBLIC_READ_CA_BUNDLE", path_pattern, "/etc/folio-tls/public-read-ca.pem")
     settings.update(
-        PUBLIC_READ_UPSTREAM_CONFIG=f"upstream guangzhou_public_read {{ server {public_read}; keepalive 16; }}",
+        PUBLIC_READ_UPSTREAM_CONFIG=f"upstream origin_public_read {{ server {public_read}; keepalive 16; }}",
         PUBLIC_READ_TLS_CONFIG=f"proxy_ssl_name {tls_name};\n    proxy_ssl_trusted_certificate {cert};",
-        PUBLIC_READER_PROXY="https://guangzhou_public_read",
-        PUBLIC_GIN_PROXY="https://guangzhou_public_read",
+        PUBLIC_READER_PROXY="https://origin_public_read",
+        PUBLIC_GIN_PROXY="https://origin_public_read",
     )
 
 settings.update(TUNNEL_HTTP_CONFIG="", TUNNEL_HTTPS_REDIRECT="")

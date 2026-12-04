@@ -25,8 +25,8 @@ def main():
     if not all(ip in ipaddress.ip_network("100.96.0.0/12") for ip in (args.source, args.destination)):
         parser.error("expected enrolled Mesh /32 addresses")
     name, port, priority = {
-        "release": ("Folio Silicon Valley to Aliyun reader", 2222, 9010),
-        "backup": ("Folio backup to Guangzhou PostgreSQL", 5433, 9020),
+        "release": ("Folio media to edge reader", 2222, 9010),
+        "backup": ("Folio backup to origin PostgreSQL", 5433, 9020),
     }[args.path]
     traffic = f'net.src.internal_src_ip == {args.source} and net.dst.ip == {args.destination} and net.dst.port == {port} and net.protocol == "tcp"'
     rules = api("/gateway/rules")

@@ -124,7 +124,7 @@ main{padding:42px 0 56px}.section-heading{display:flex;align-items:flex-end;just
       <article class="card" data-status="online"><span class="status">有上线回执</span><h3>公开阅读与搜索入口</h3><p>11 月 29 日验收了三部重点作品的手机阅读、场景回跳与访客收藏。公网目录当时返回 25 部，sitemap 当时有 507 个 URL。搜索引擎实际索引仍待站长报表。</p><div class="refs"><a href="../growth/d1-release-readiness.md">D1 放行回执</a></div></article>
       <article class="card" data-status="verified"><span class="status verified">已合入 · 有联调记录</span><h3>作品探索与快捷提问</h3><p>12 月 1 日合入 H5、iOS 作品与场景提问、历史切换和证据卡。已有 390px H5、签名 iOS 模拟器、API 中断后离线恢复和十个黄金用例的验收记录。部署状态待核实。</p><div class="refs"><a href="../作品探索评测.md">评测与截图</a><a href="../../apps/web/src/features/worlds/work-chat.tsx">作品页源码</a></div></article>
       <article class="card" data-status="online"><span class="status">有单集上线回执</span><h3>知识库、工作台与单集生产</h3><p>支持来源判同、选题登记、步骤追踪与带审计的治理。《星际牛仔》第 10 集经工作台确认、自动登记、五维验收到正式站读回。自动补集依赖兼容来源模板。</p><div class="refs"><a href="../架构实现核验.md">分集发布核验</a><a href="../api-contract.md">工作台契约</a></div></article>
-      <article class="card" data-status="online"><span class="status">有上线回执</span><h3>图片服务与独立分发</h3><p>11 月 25 日记录了杭州静态网关与独立图片域名切换。图片服务已验公开图、签名绕过共享缓存、WebP／AVIF 和缓存命中，正式发布保留入选图片地址。</p><div class="refs"><a href="../架构实现核验.md">图片公网验收</a><a href="../../apps/image/openapi.yaml">图片 API</a></div></article>
+      <article class="card" data-status="online"><span class="status">有上线回执</span><h3>图片服务与独立分发</h3><p>11 月 25 日记录了入口节点静态网关与独立图片域名切换。图片服务已验公开图、签名绕过共享缓存、WebP／AVIF 和缓存命中，正式发布保留入选图片地址。</p><div class="refs"><a href="../架构实现核验.md">图片公网验收</a><a href="../../apps/image/openapi.yaml">图片 API</a></div></article>
       <article class="card" data-status="verified next"><span class="status verified">已实现 · 外部验收待完成</span><h3>账户、跨设备续读与会员</h3><p>H5 已接本机收藏、邮箱登录与云书架，并有微信扫码、积分及支付宝核验链路。iOS 已实现原生账户与 StoreKit 2。正式双设备验收、微信移动应用及 App Store 商品配置和真机支付仍有待完成项。</p><div class="refs"><a href="../读者账户/设计.md">读者账户</a><a href="../../apps/ios/README.md">iOS 购买验收</a></div></article>
       <article class="card" data-status="verified next"><span class="status verified">已实现 · 有接入缺口</span><h3>模型用量与供应商对账</h3><p>可追查单次调用的模型与 token，并导入供应商日汇总核对差额和同币种毛利。各供应商账单的自动拉取仍待接入。</p><div class="refs"><a href="../模型用量与计费.md">用量与计费口径</a></div></article>
       <article class="card" data-status="online next"><span class="status pending">采集已放行 · 指标待观察</span><h3>增长统计与搜索收录</h3><p>11 月 29 日放行同意后采集并验证分流。首个完整统计周是北京时间 11 月 30 日至 12 月 7 日，读者基线、渠道转化和留存待看完整窗口；搜索收录待渠道回执。</p><div class="refs"><a href="../growth/d1-release-readiness.md">观察窗口与基线口径</a></div></article>
@@ -173,7 +173,7 @@ const sources = {
 
 const nodes = {
   reader: ["H5 与 iOS", "目录、章节、人物与场景共用稳定链接。场景可回到原段，访客可在本机收藏，登录后可使用云书架与作品探索。", ["product", "ios"]],
-  api: ["读者服务", "杭州网关按路径把公开页面与 iOS JSON 交给 Reader API，把指定目录查询转给 Gin。Gin 提供读模型，并校验账户、阅读位置和探索范围。", ["gateway", "world", "exploreApi"]],
+  api: ["读者服务", "入口节点网关按路径把公开页面与 iOS JSON 交给 Reader API，把指定目录查询转给 Gin。Gin 提供读模型，并校验账户、阅读位置和探索范围。", ["gateway", "world", "exploreApi"]],
   readerDb: ["读者 PostgreSQL", "保存可公开读取的定稿投影，以及书架、段落进度、会话和探索回合。已发布章节沿用定稿锚点，公开图由独立图片服务分发。", ["queries", "migrations", "image"]],
   ops: ["内容运营与数据维护", "运营从简报、作品详情和执行记录确认选题及制作缺项。维护者核对来源冲突与质量问题，持授权做有记录的治理决定。", ["product", "workbench"]],
   workbench: ["数据工作台与 Gin", "独立前端经认证的入口访问 Gin，提供决策收件箱、作品知识、执行记录与 AI 工作区。正式读者网关对工作台路径返回 404。", ["workbenchApp", "workbenchApi", "gateway"]],

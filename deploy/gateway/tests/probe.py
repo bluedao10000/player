@@ -144,4 +144,4 @@ except ssl.SSLError:
 else:
     raise AssertionError("Unknown TLS hostname accepted")
 print("PASS TLS, redirects, SPA fallback, static cache and gzip, Gin, iOS, OAuth and payment")
-print("PASS Guangzhou image proxy, public cache, CORS, private bypass, Range, ETag, WebP and AVIF")
+print("PASS origin image proxy, public cache, CORS, private bypass, Range, ETag, WebP and AVIF")
