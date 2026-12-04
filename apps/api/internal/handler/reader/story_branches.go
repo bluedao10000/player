@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	"anime-agent/api/internal/service/readerquota"
 	domain "anime-agent/api/internal/service/storysession"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
@@ -68,6 +69,8 @@ func branchResponse(c *gin.Context, data any, err error) {
 			data = public
 		}
 		c.JSON(200, data)
+	case errors.Is(err, readerquota.ErrExhausted):
+		fail(c, 429, "今天的 AI 回合已用完，北京时间零点恢复。")
 	case errors.Is(err, domain.ErrNotEnabled):
 		fail(c, 403, "当前环境未开放原创场景。")
 	case errors.Is(err, pgx.ErrNoRows):

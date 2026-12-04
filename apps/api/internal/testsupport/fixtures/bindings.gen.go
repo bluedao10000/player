@@ -203,6 +203,17 @@ var (
 	RemainingSourceBudget             = plansQueries["RemainingSourceBudget"]
 )
 
+//go:embed quota.queries
+var quotaSource string
+
+var quotaQueries = resources.Statements(quotaSource)
+
+var (
+	CreateQuotaReader = quotaQueries["CreateQuotaReader"]
+	SeedQuotaDays     = quotaQueries["SeedQuotaDays"]
+	ExhaustFreeQuota  = quotaQueries["ExhaustFreeQuota"]
+)
+
 //go:embed schedule.queries
 var scheduleSource string
 

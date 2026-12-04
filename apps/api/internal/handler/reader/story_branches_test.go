@@ -6,6 +6,7 @@ import (
 	"anime-agent/api/internal/service/knowledge"
 	domain "anime-agent/api/internal/service/storysession"
 	"anime-agent/api/internal/testsupport"
+	"anime-agent/api/internal/testsupport/fixtures"
 	"bytes"
 	"context"
 	"encoding/json"
@@ -20,6 +21,7 @@ import (
 )
 
 func TestReaderStoryBranchLifecycle(t *testing.T) {
+	t.Setenv("FOLIO_READER_AI_QUOTA", "enabled")
 	ctx := context.Background()
 	db := testsupport.Database(t)
 	if err := knowledge.Sweep(ctx, db, "tidepost-original", true, false); err != nil {
@@ -293,5 +295,15 @@ func TestReaderStoryBranchLifecycle(t *testing.T) {
 		t.Fatal("private edit escaped fork")
 	}
 	call(stranger, "GET", memoryPath+"/style/history"+suffix, nil, 404, nil)
+
+	if _, err := db.Exec(ctx, fixtures.ExhaustFreeQuota, owner.id); err != nil {
+		t.Fatal(err)
+	}
+	call(owner, "POST", path+"/turns"+suffix, in, 200, nil)
+	blocked := in
+	blocked.ID = eventID()
+	blocked.ExpectedRevision = &one
+	call(owner, "POST", path+"/turns"+suffix, blocked, 429, nil)
+	call(owner, "POST", suffix, exploreInput{ID: eventID(), Question: "再问一题"}, 429, nil)
 
 }

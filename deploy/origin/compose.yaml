@@ -26,6 +26,7 @@ services:
       <<: *database
       API_HOST: 0.0.0.0
       KNOWLEDGE_RESEARCH_URL: http://research-agent:4312
+      FOLIO_READER_AI_QUOTA: ${FOLIO_READER_AI_QUOTA:-disabled}
       PGDATABASE: ${READER_DB:?required}
       PGUSER: ${READER_USER:?required}
     depends_on:

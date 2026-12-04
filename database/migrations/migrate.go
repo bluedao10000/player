@@ -52,6 +52,9 @@ var storyReceiptSchema string
 //go:embed 079_story_understanding_checkpoint.sql
 var storyUnderstandingSchema string
 
+//go:embed 080_reader_ai_turn_quota.sql
+var readerAIQuotaSchema string
+
 func executeSQL(statement string) func(*gorm.DB) error {
 	return func(tx *gorm.DB) error { return tx.Exec(statement).Error }
 }
@@ -107,6 +110,7 @@ func versions() []migration {
 		migration{"077.sql", executeSQL(storyBranchSchema)},
 		migration{"078.sql", executeSQL(storyReceiptSchema)},
 		migration{"079.sql", executeSQL(storyUnderstandingSchema)},
+		migration{"080.sql", executeSQL(readerAIQuotaSchema)},
 	)
 }
 
