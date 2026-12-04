@@ -36,8 +36,9 @@ import { reasonStoryUnderstanding, reasoningForTool } from './story-runtime-reas
 import { RUNTIME_ANSWER_LIMIT } from './story-runtime-narrative.ts'
 import { reviewStoryTracks } from './story-runtime-review.ts'
 import { storyTaskCheckpointStore } from './story-runtime-pi.ts'
+import { receiptWorldbook, retrieveWorldbook } from './story-worldbook.ts'
 import { runRuntimePipeline } from './story-runtime-pipeline.ts'
-import { withStoryRuntimeWire, type RuntimeRawPhase } from './story-runtime-wire.ts'
+import { createStoryPiAdapter } from './story-pi-adapter.ts'
 
 const ctx = BACKGROUND_CONTEXT
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
@@ -87,13 +88,15 @@ type Exploration = {
   toolToken: string
 }
 type Card = ExplorationCard
-type RuntimeVariant = 'A' | 'B' | 'C' | 'D' | 'E' | 'F'
+type HistoricalVariant = 'A' | 'B' | 'C' | 'D' | 'E' | 'F'
+type RuntimeVariant = HistoricalVariant | 'foundation-v1'
+type StoryMetadata = Required<Pick<Exploration, 'castNames' | 'edition' | 'workTitle'>>
 function runtimeVariant(): RuntimeVariant {
   const variant = process.env.FOLIO_STORY_RUNTIME_VARIANT ?? 'A'
-  if (!['A','B','C','D','E','F'].includes(variant)) throw Error('Unknown Story Runtime variant')
+  if (!['A','B','C','D','E','F','foundation-v1'].includes(variant)) throw Error('Unknown Story Runtime variant')
   return variant as RuntimeVariant
 }
-type Turn = { runtimeVariant?: RuntimeVariant; conversation: number | null; digest: string; cancelled: boolean; localTask?: number; webTask?: number; localAudit?: number; webAudit?: number; narrator?: number; sourceReview?: number; storyPlanner?: number; storyProtocol?: 21 | 22 | 23; wholePhases?: Record<string, number>; completedStory?: string; storyContext?: number; storyTask?: number; runtimeLookups?: Record<string, {id:number; tool:LookupInput['tool']}>; fallback?: number; story?: StoryIntent }
+type Turn = { runtimeVariant?: RuntimeVariant; storyMetadata?: StoryMetadata; conversation: number | null; digest: string; cancelled: boolean; localTask?: number; webTask?: number; localAudit?: number; webAudit?: number; narrator?: number; sourceReview?: number; storyPlanner?: number; storyProtocol?: 21 | 22 | 23; wholePhases?: Record<string, number>; completedStory?: string; storyContext?: number; storyTask?: number; runtimeLookups?: Record<string, {id:number; tool:LookupInput['tool']}>; fallback?: number; story?: StoryIntent }
 const turns = defineDocFamily<Turn, null>({
   kind: 'folio.exploration.turn',
   version: 1,
@@ -639,7 +642,7 @@ function runtimeFacetReceipts(facets: ReturnType<typeof storyQuestions>, receipt
   }) : []
 }
 
-async function collectStory(harness: Harness, conversation: Conversation, input: Exploration, intent: StoryIntent, signal: AbortSignal, storyProtocol: Turn['storyProtocol'], variant: RuntimeVariant) {
+async function collectStory(harness: Harness, conversation: Conversation, input: Exploration, intent: StoryIntent, signal: AbortSignal, storyProtocol: Turn['storyProtocol'], policy: 'pipeline' | 'historical') {
   const v21 = storyProtocol !== undefined
   const whole = storyProtocol === 22 || storyProtocol === 23
   let facets = storyQuestions(input.question, intent)
@@ -668,7 +671,7 @@ async function collectStory(harness: Harness, conversation: Conversation, input:
   let chapterCards: Assertion[] = []
   let related: Assertion[] = []
   if (v21 && intent.primary !== 'get_character_state' && !intent.readerTheory && input.chapter &&
-      (whole && (variant !== 'D' || intent.mode === 'storytelling' || intent.primary === 'get_work_profile') ||
+      (whole && (policy === 'historical' || intent.mode === 'storytelling' || intent.primary === 'get_work_profile') ||
         !isRecord(collect.parsed) || collect.parsed.needsPassages === true || !primary.length && Array.isArray(collect.parsed.facets))) {
     const keyword = isRecord(collect.parsed) && readerText(collect.parsed.query,100,true) ? collect.parsed.query.trim() : ''
     const query = whole && intent.primary === 'get_work_profile' ? '版本' : keyword || input.question
@@ -692,7 +695,7 @@ async function collectStory(harness: Harness, conversation: Conversation, input:
     // passages may establish the observed action, with its limits checked below.
     if (!primary.length && (whole || intent.primary !== 'get_work_profile' && !intent.counterfactual)) primary = chapterCards
   }
-  if (!primary.length && variant !== 'D') return {early:whole || intent.primary === 'get_character_state' || intent.counterfactual || intent.readerTheory ? gap : {fallback:true as const,events}}
+  if (!primary.length && policy === 'historical') return {early:whole || intent.primary === 'get_character_state' || intent.counterfactual || intent.readerTheory ? gap : {fallback:true as const,events}}
   const assertions = new Map<string, Assertion>()
   for (const card of [...primary, ...(v21 ? collectionTools(input.question,intent) : intent.supporting).flatMap(t => collect.receipts.get(t) ?? [])]) {
     if (isAssertion(card)) assertions.set(card.id, card)
@@ -733,38 +736,18 @@ async function collectStory(harness: Harness, conversation: Conversation, input:
   return {collect,events,gap,facets,assertions,primary,cards,primaryCardIds,openingEvidenceId}
 }
 
-function storyPiPhase(harness: Harness,input: Exploration,intent: StoryIntent,signal: AbortSignal,storyProtocol: Turn['storyProtocol']) {
-  const submit: RuntimeRawPhase = async (stage, instructions, role, payload) => {
-    const selection = role === 'verifier' ? 'review' : 'generate'
-    const id = await harness.commit(async tx => {
+function storyPiPhase(harness: Harness, input: Exploration, intent: StoryIntent, signal: AbortSignal,
+  storyProtocol: Turn['storyProtocol'], foundation = false) {
+  return createStoryPiAdapter({
+    harness, turnId: input.turnId, work: foundation ? input.work : undefined, mode: intent.mode, protocol: storyProtocol,
+    ...contentModels.get(harness)!,
+    async turn(tx) {
       const turn = await tx.doc(turns, input.turnId, null)
       if (turn.cancelled) throw new CancelledTurn()
-      turn.wholePhases ??= {}
-      if (!turn.wholePhases[stage]) {
-        const created = await tx.createConversation({ownership:{kind:'ownerless'}})
-        const {models, selection:routes} = contentModels.get(harness)!
-        const model = routes[selection]
-        const verifiesAnswer = role === 'verifier' && stage !== 'sources' && stage !== 'brief'
-        // The final focused editor must reconcile paragraph-specific objections,
-        // evidence bounds and a prior draft, with the ordinary generation model.
-        const plansOrComposes = intent.mode === 'storytelling' &&
-          (stage === 'story-plan' || stage === 'story-plan-repair' || stage === 'compose' || stage === 'revise')
-        const needsReasoning = verifiesAnswer || storyProtocol === 23 && (plansOrComposes || stage === 'direct-revise' || stage === 'correct-paragraph')
-        const reasonedPhase = needsReasoning && models.getModel(model.provider,model.modelId)?.reasoning
-        await configure(tx, created.id, {model, tools:[], extensions:[], instructions, maxTurns:1,
-          thinkingLevel:reasonedPhase ? 'low' : 'off', compaction:{enabled:false}})
-        turn.wholePhases[stage] = created.id
-      }
-      return turn.wholePhases[stage] as ConversationId
-    }, ctx)
-    const agent = await harness.conversation(id, ctx)
-    if (!agent) throw Error('终稿核验回合不存在')
-    const {parsed,raw} = await submitPhase(harness, agent, input, input.turnId + '/story/final/' + stage,
-      JSON.stringify(payload), signal, selection)
-    return {parsed,raw}
-  }
-  const phase: Parameters<typeof makeStoryBrief>[3] = async (...args) => (await submit(...args)).parsed
-  return {phase,runtimePhase:withStoryRuntimeWire(phase,submit)}
+      return turn
+    },
+    submit: (agent, requestId, content, route) => submitPhase(harness, agent, input, requestId, content, signal, route),
+  })
 }
 
 function writingGap(english: boolean, events: {tool: SearchTool; count: number}[]) {
@@ -775,64 +758,76 @@ function writingGap(english: boolean, events: {tool: SearchTool; count: number}[
   }
 }
 
-async function answerStory(harness: Harness, conversation: Conversation, input: Exploration, intent: StoryIntent, signal: AbortSignal, storyProtocol: Turn['storyProtocol'], variant: RuntimeVariant) {
+function storyArtifact(input: Exploration, english: boolean, items: {type:string; text:string; cardIds:readonly string[]}[]): ExplorationArtifact {
+  const wholeLabels: Record<string,string> = english ? {fact:'Story detail', interpretation:'Interpretation', hypothesis:'Hypothesis', hook:'Open question'} :
+    {fact:'作品事实', interpretation:'有据解读', hypothesis:'假设推演', hook:'留下的问题'}
+  return {kind:requestedKind(input) ?? 'answer', title:[...input.question].slice(0,160).join(''),
+      items:items.map(item=>({label:wholeLabels[item.type], text:item.text, cardIds:[...item.cardIds]}))}
+}
+
+async function answerStoryPipeline(harness: Harness, conversation: Conversation, input: Exploration, intent: StoryIntent,
+  signal: AbortSignal, storyProtocol: Turn['storyProtocol'], identity?: string) {
+  const foundation = identity !== undefined
+  const english = !/\p{Script=Han}/u.test(input.question)
+  const language = english ? 'en' : 'zh'
+  const runtimeScope = {work:input.work, chapter:input.chapter, scene:input.scene, castNames:input.castNames}
+  const checkpointStore = storyTaskCheckpointStore(harness)
+  const taskId = input.turnId + (foundation ? '/foundation-v1' : '/story-runtime-v2')
+  const {runtimePhase:phase} = storyPiPhase(harness,input,intent,signal,storyProtocol,foundation)
+  async function readRetrieval() {
+    const recorded = (await checkpointStore.load(taskId))?.journal.find(entry => entry.stage === 'retrieval' && entry.kind === 'output')
+    if (recorded?.kind === 'output') return recorded.value as {
+      events:{tool:SearchTool;count:number}[]; primaryCardIds:string[]; openingEvidenceId?:string
+    }
+  }
+  const result = await runRuntimePipeline({
+    taskId, foundation, identity, question:input.question, intent, scope:runtimeScope, phase, language, signal, checkpointStore,
+    isInterruption:error => error instanceof CancelledTurn || error instanceof PinnedModelUnavailable,
+    async retrieve() {
+      const receipts = await collectStory(harness,conversation,input,intent,signal,storyProtocol,'pipeline')
+      if ('early' in receipts) throw Error('Story Runtime could not collect evidence')
+      const {cards,primaryCardIds,facets,events,collect,openingEvidenceId} = receipts
+      const editions = new Set(cards.map(card => card.id.split('/').slice(0,2).join('/')))
+      // Keep ambiguous editions and conflicting receipts intact for the evidence validator to reject.
+      const ordered = foundation && editions.size === 1 && new Set(cards.map(card => card.id)).size === cards.length
+        ? retrieveWorldbook(receiptWorldbook(cards), cards[0].id.split('/').slice(0,2).join('/'), input.question, cards.length)
+        : cards
+      return {cards: ordered, primaryCardIds, events, openingEvidenceId, facets:runtimeFacetReceipts(facets,collect.queriedReceipts)}
+    },
+    async expand(queries, workVersion) {
+      const {openingEvidenceId} = await readRetrieval() ?? {}
+      if (intent.primary === 'get_character_state' || intent.readerTheory || (openingOnly(input.question,intent) && !openingEvidenceId)) return []
+      const allowedTools = new Set(collectionTools(input.question,intent))
+      return Promise.all(queries.map(async query => {
+        const suggested = storyQuestions(query,intent)[0]?.tool ?? intent.primary
+        const tool = allowedTools.has(suggested) ? suggested : intent.primary
+        const receipt = await requiredLookup(harness,conversation,input.turnId,{tool,query},signal,'runtime')
+        const scoped = receipt.failed ? [] : receipt.cards.filter(isAssertion).filter(card => {
+          if (!matchesRuntimeVersion(card.id,input.work,workVersion)) return false
+          if (openingEvidenceId && !card.evidenceIds.every(id=>id===openingEvidenceId)) return false
+          if (intent.primary === 'get_narrative_links' && input.chapter && !card.evidenceIds.some(id=>id.split('/')[2]===input.chapter)) return false
+          return intent.primary !== 'get_character_decision' || appliesToDecision(card,input.chapter,input.question)
+        })
+        return {query, cards:scoped, primaryCardIds:tool === intent.primary ? scoped.map(card => card.id) : []}
+      }))
+    },
+  })
+  const retrieval = await readRetrieval()
+  const events = [...retrieval?.events ?? []]
+  const supplemental = (await harness.snapshot(turns,input.turnId,ctx))?.runtimeLookups ?? {}
+  for (const {tool} of Object.values(supplemental)) events.push({tool,count:1})
+  if (!result) return {...storyGap(intent,english,retrieval?.primaryCardIds.length ? undefined : input.question),answerStatus:'gap' as const,cardIds:[] as string[],events}
+  if ('failure' in result) return writingGap(english, events)
+  return {finalReviewed:true,answerStatus:result.limited ? 'limited' as const : 'full' as const,answer:result.answer,cardIds:result.cardIds,artifact:storyArtifact(input, english, result.parts),events}
+}
+
+async function answerHistoricalStory(harness: Harness, conversation: Conversation, input: Exploration, intent: StoryIntent, signal: AbortSignal, storyProtocol: Turn['storyProtocol'], variant: HistoricalVariant) {
   const v21 = storyProtocol !== undefined
   const whole = storyProtocol === 22 || storyProtocol === 23
   const english = !/\p{Script=Han}/u.test(input.question)
   const runtimeScope = {work:input.work, chapter:input.chapter, scene:input.scene, castNames:input.castNames}
   const language = english ? 'en' : 'zh'
-  const wholeLabels: Record<string,string> = english ? {fact:'Story detail', interpretation:'Interpretation', hypothesis:'Hypothesis', hook:'Open question'} :
-    {fact:'作品事实', interpretation:'有据解读', hypothesis:'假设推演', hook:'留下的问题'}
-  function artifactFor(items: {type:string; text:string; cardIds:string[]}[]): ExplorationArtifact {
-    return {kind:requestedKind(input) ?? 'answer', title:[...input.question].slice(0,160).join(''),
-      items:items.map(item=>({label:wholeLabels[item.type], text:item.text, cardIds:item.cardIds}))}
-  }
-  if (variant === 'D') {
-    const checkpointStore = storyTaskCheckpointStore(harness)
-    const taskId = input.turnId + '/story-runtime-v2'
-    const {runtimePhase:phase} = storyPiPhase(harness,input,intent,signal,storyProtocol)
-    async function readRetrieval() {
-      const recorded = (await checkpointStore.load(taskId))?.journal.find(entry => entry.stage === 'retrieval' && entry.kind === 'output')
-      if (recorded?.kind === 'output') return recorded.value as {
-        events:{tool:SearchTool;count:number}[]; primaryCardIds:string[]; openingEvidenceId?:string
-      }
-    }
-    const result = await runRuntimePipeline({
-      taskId, question:input.question, intent, scope:runtimeScope, phase, language, signal, checkpointStore,
-      isInterruption:error => error instanceof CancelledTurn || error instanceof PinnedModelUnavailable,
-      async retrieve() {
-        const receipts = await collectStory(harness,conversation,input,intent,signal,storyProtocol,variant)
-        if ('early' in receipts) throw Error('Story Runtime could not collect evidence')
-        const {cards,primaryCardIds,facets,events,collect,openingEvidenceId} = receipts
-        return {cards, primaryCardIds, events, openingEvidenceId, facets:runtimeFacetReceipts(facets,collect.queriedReceipts)}
-      },
-      async expand(queries, workVersion) {
-        const {openingEvidenceId} = await readRetrieval() ?? {}
-        if (intent.primary === 'get_character_state' || intent.readerTheory || (openingOnly(input.question,intent) && !openingEvidenceId)) return []
-        const allowedTools = new Set(collectionTools(input.question,intent))
-        return Promise.all(queries.map(async query => {
-          const suggested = storyQuestions(query,intent)[0]?.tool ?? intent.primary
-          const tool = allowedTools.has(suggested) ? suggested : intent.primary
-          const receipt = await requiredLookup(harness,conversation,input.turnId,{tool,query},signal,'runtime')
-          const scoped = receipt.failed ? [] : receipt.cards.filter(isAssertion).filter(card => {
-            if (!matchesRuntimeVersion(card.id,input.work,workVersion)) return false
-            if (openingEvidenceId && !card.evidenceIds.every(id=>id===openingEvidenceId)) return false
-            if (intent.primary === 'get_narrative_links' && input.chapter && !card.evidenceIds.some(id=>id.split('/')[2]===input.chapter)) return false
-            return intent.primary !== 'get_character_decision' || appliesToDecision(card,input.chapter,input.question)
-          })
-          return {query, cards:scoped, primaryCardIds:tool === intent.primary ? scoped.map(card => card.id) : []}
-        }))
-      },
-    })
-    const retrieval = await readRetrieval()
-    const events = [...retrieval?.events ?? []]
-    const supplemental = (await harness.snapshot(turns,input.turnId,ctx))?.runtimeLookups ?? {}
-    for (const {tool} of Object.values(supplemental)) events.push({tool,count:1})
-    if (!result) return {...storyGap(intent,english,retrieval?.primaryCardIds.length ? undefined : input.question),answerStatus:'gap' as const,cardIds:[] as string[],events}
-    if ('failure' in result) return writingGap(english, events)
-    return {finalReviewed:true,answerStatus:result.limited ? 'limited' as const : 'full' as const,answer:result.answer,cardIds:result.cardIds,artifact:artifactFor(result.parts),events}
-  }
-  const collected = await collectStory(harness,conversation,input,intent,signal,storyProtocol,variant)
+  const collected = await collectStory(harness,conversation,input,intent,signal,storyProtocol,'historical')
   if (collected.early) return collected.early
   const {collect,events,gap,facets,assertions,primary,cards,primaryCardIds} = collected
   const scope = {primaryCardIds, chapter:input.chapter, scene:input.scene}
@@ -856,7 +851,7 @@ async function answerStory(harness: Harness, conversation: Conversation, input: 
       context:{brief, workTitle:input.workTitle, edition:input.edition, chapter:input.chapter, scene:input.scene}, phase:legacyPhase,
     })
     if (!result) return gap
-    return {finalReviewed:true, answer:result.answer, cardIds:result.cardIds, artifact:artifactFor(result.items), events}
+    return {finalReviewed:true, answer:result.answer, cardIds:result.cardIds, artifact:storyArtifact(input, english, result.items), events}
   }
   const narratorId = await harness.commit(async tx => {
     const turn = await tx.doc(turns, input.turnId, null)
@@ -1019,7 +1014,7 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
   const { workTitle: _title, edition: _edition, ...identity } = scope
   const fingerprint = (value: string) => createHash('sha256').update(value).digest('hex')
   const digest = fingerprint(JSON.stringify(identity))
-  const { conversationId, intent, storyProtocol, completedStory, variant } = await harness.commit(async (tx) => {
+  const { conversationId, intent, storyProtocol, completedStory, variant, metadata } = await harness.commit(async (tx) => {
     const turn = await tx.doc(turns, turnId, null)
     if (turn.cancelled) throw new CancelledTurn()
     if (turn.digest && turn.digest !== digest && turn.digest !== fingerprint(content)) throw new InputError()
@@ -1029,6 +1024,9 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
       if (requestedIntent) {
         turn.story = requestedIntent
         if (turn.storyProtocol === undefined) turn.runtimeVariant = runtimeVariant()
+        if (turn.runtimeVariant === 'foundation-v1') {
+          turn.storyMetadata = {castNames: input.castNames ?? [], edition: input.edition ?? '', workTitle: input.workTitle ?? ''}
+        }
         turn.storyProtocol ??= 23
         await configureStory.get(harness)!(tx, created.id, requestedIntent, input.question, turn.storyProtocol >= 22)
       }
@@ -1037,11 +1035,12 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
     // A Pi document is a transaction-bound draft. Copy its nested tool list
     // before passing a restored plan to model and renderer conversations.
     const intent = turn.story && { ...turn.story, supporting: [...turn.story.supporting] }
-    return { conversationId: turn.conversation as ConversationId, intent, completedStory:turn.completedStory, storyProtocol:turn.storyProtocol, variant:turn.runtimeVariant ?? 'A' }
+    return { conversationId: turn.conversation as ConversationId, intent, completedStory:turn.completedStory, storyProtocol:turn.storyProtocol, variant:turn.runtimeVariant ?? 'A',
+      metadata: turn.storyMetadata && {castNames:[...turn.storyMetadata.castNames], edition:turn.storyMetadata.edition, workTitle:turn.storyMetadata.workTitle} }
   }, ctx)
   // Keep completed reader-visible paragraphs stable across later editorial updates.
   const whole = storyProtocol === 22 || storyProtocol === 23
-  if (whole && completedStory) {
+  if (variant !== 'foundation-v1' && whole && completedStory) {
     const saved = JSON.parse(completedStory)
     if (variant === 'D' && [...saved.answer].length > RUNTIME_ANSWER_LIMIT)
       return writingGap(!/\p{Script=Han}/u.test(input.question), saved.events)
@@ -1058,11 +1057,20 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
   const lookupEvents: { tool: SearchTool; count: number }[] = []
   let activeConversationId = conversationId
   if (intent) {
-    const result = await answerStory(harness, conversation, input, intent, signal, storyProtocol, variant)
+    let result
+    if (variant === 'foundation-v1') {
+      if (!metadata) throw Error('Missing frozen story context')
+      const identity = fingerprint(JSON.stringify([variant, digest, metadata]))
+      result = await answerStoryPipeline(harness, conversation, {...input, ...metadata}, intent, signal, storyProtocol, identity)
+    } else if (variant === 'D') {
+      result = await answerStoryPipeline(harness, conversation, input, intent, signal, storyProtocol)
+    } else {
+      result = await answerHistoricalStory(harness, conversation, input, intent, signal, storyProtocol, variant)
+    }
     await harness.commit(async tx => {
       const turn = await tx.doc(turns, turnId, null)
       if (turn.cancelled) throw new CancelledTurn()
-      if (whole && !('fallback' in result)) turn.completedStory ??= JSON.stringify(result)
+      if (variant !== 'foundation-v1' && whole && !('fallback' in result)) turn.completedStory ??= JSON.stringify(result)
       const auth = await tx.doc(credentials, conversationId)
       auth.token = ''
     }, ctx)

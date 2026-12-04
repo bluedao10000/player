@@ -14,7 +14,7 @@ export type TrackReview = { pass: boolean; issues: ReviewIssue[] }
 const factCriteria = ['accuracy', 'identity', 'chronology', 'causality', 'visibility', 'coverage']
 const storyCriteria = ['opening', 'conflict', 'pace', 'expression', 'ending']
 
-function verdict(raw: unknown, criteria: string[], length: number): TrackReview {
+export function parseTrackReview(raw: unknown, criteria: string[], length: number): TrackReview {
   const invalid = { pass: false, issues: [{ paragraph: 0, criterion: 'review', reason: '审核回执不完整' }] }
   if (!raw || typeof raw !== 'object' || !('checks' in raw) || !('issues' in raw) || !Array.isArray(raw.issues))
     return invalid
@@ -101,7 +101,7 @@ export async function reviewStoryTracks(
       'verifier',
       { ...input, criteria },
     )
-    return verdict(raw, criteria, items.length)
+    return parseTrackReview(raw, criteria, items.length)
   }
   const [facts, storyFirst, storySecond] = await Promise.all([
     inspect(

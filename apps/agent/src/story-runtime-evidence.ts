@@ -200,6 +200,7 @@ function meaningRole(card: Assertion, suggested: unknown): StoryNarrativeMeaning
 
 export async function buildRuntimeUnderstanding(context: RuntimeEvidenceContext, question: string,
   extract?: (instructions: string, payload: unknown) => Promise<unknown>,
+  schemaVersion: 1 | 2 = 1,
 ) {
   const candidates = new Map(context.candidates.map(candidate => [candidate.card.id, candidate]))
   const facts = context.candidates.filter(({ evidence }) => evidence.evidence_type === 'grounded')
@@ -227,8 +228,13 @@ export async function buildRuntimeUnderstanding(context: RuntimeEvidenceContext,
     proposedEvents.set(row.cardId, events)
   }
   const state: StoryUnderstandingStateInput = {
-    schema_version: 1, work_version: context.workVersion,
-    evidence: context.candidates.map(({ evidence }) => ({ ...evidence })),
+    schema_version: schemaVersion, work_version: context.workVersion,
+    evidence: context.candidates.map(({ evidence, card }) => schemaVersion === 1 ? { ...evidence } : {
+      ...evidence, provenance: {
+        assertion_type: card.assertionType, source: card.source, href: card.href,
+        anchors: unique(card.evidenceIds), confidence: card.confidence ?? null,
+      },
+    }),
     events: [], observations: [], knowledge: [], interpretations: [], narrative_meanings: [], relationships: [],
   }
   const sourceEvidence = new Map(state.evidence.map(evidence => [evidence.evidence_id, evidence]))
@@ -242,7 +248,7 @@ export async function buildRuntimeUnderstanding(context: RuntimeEvidenceContext,
     const position = positions.get(id)
     const observationIds: string[] = []
     const captured: StoryEvent[] = []
-    if (position !== undefined) {
+    if (position !== undefined || schemaVersion === 2) {
       const actions: [string, ExtractedEvent][] = proposed.length ? proposed : guaranteedState
         ? [['', { action: claim, state: guaranteedState, offset: 0 }]] : []
       for (const [key, event] of actions) {
@@ -250,7 +256,7 @@ export async function buildRuntimeUnderstanding(context: RuntimeEvidenceContext,
         const actor = event.action.arguments.actor ?? card.subject
         const entry: StoryEvent = {
           event_id: eventId, narrative_time_interval: evidence.story_time,
-          discourse_position: position + event.offset / Math.max(card.text.length + 1, 1),
+          discourse_position: position === undefined ? null : position + event.offset / Math.max(card.text.length + 1, 1),
           time_relation_tag: event.relation ?? (evidence.story_time.start === null ? 'ACHRONY' : 'NORMAL'),
           state: event.state, action: event.action,
           preconditions: [], postconditions: [], forbidden_changes: [], epistemic_scope: { character_ids: [], knowledge_ids: [] },
@@ -302,7 +308,7 @@ export async function buildRuntimeUnderstanding(context: RuntimeEvidenceContext,
       const end = parent.narrative_time_interval.end
       if (start !== null && end !== null) {
         if (end > start) continue
-      } else if (parent.discourse_position >= child.discourse_position) continue
+      } else if (parent.discourse_position === null || child.discourse_position === null || parent.discourse_position >= child.discourse_position) continue
       const parents = proposedParents.get(child) ?? new Set<StoryEvent>()
       parents.add(parent)
       proposedParents.set(child, parents)

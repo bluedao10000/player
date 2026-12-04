@@ -41,6 +41,8 @@ export type StoryEvidence = {
   reader_visibility: StoryReaderVisibility
   evidence_type: StoryEvidenceType
   source_text: string
+  /** Required on v2 evidence. Anchors identify the published receipts behind this assertion. */
+  provenance?: { assertion_type: 'fact' | 'interpretation'; source: string; href: string; anchors: string[]; confidence: number | null }
 }
 
 // A binding classifies what one source supports about the particular field.
@@ -54,7 +56,7 @@ export type StoryPredicate = { predicate: string; arguments: Record<string, stri
 export type StoryEvent = {
   event_id: string
   narrative_time_interval: StoryTimeInterval
-  discourse_position: number
+  discourse_position: number | null
   time_relation_tag: StoryTimeRelation
   state: StoryEventState
   action: StoryPredicate
@@ -123,7 +125,7 @@ export type StoryRelationshipInterpretation = {
 }
 
 export type StoryUnderstandingStateInput = {
-  schema_version: 1
+  schema_version: 1 | 2
   work_version: string
   evidence: StoryEvidence[]
   events: StoryEvent[]
@@ -246,35 +248,48 @@ const viewpoint: Check = (value, path) => {
   }
 }
 
-const stateShape = shape({
-  schema_version: oneOf(1),
+const evidenceFields = {
+  evidence_id: nonblank,
+  source_id: nonblank,
   work_version: nonblank,
-  evidence: list(shape({
-    evidence_id: nonblank,
-    source_id: nonblank,
-    work_version: nonblank,
-    event_id: nullable(nonblank),
-    character_ids: ids,
-    story_time: interval,
-    reveal_time: nullable(finite),
-    reader_visibility: oneOf('visible', 'hidden', 'unknown'),
-    evidence_type: oneOf(...STORY_EVIDENCE_TYPES),
-    source_text: nonblank,
-  })),
-  events: list(shape({
-    event_id: nonblank,
-    narrative_time_interval: interval,
-    discourse_position: finite,
-    time_relation_tag: oneOf(...STORY_TIME_RELATIONS),
-    state: oneOf(...Object.keys(STORY_EVENT_TRANSITIONS)),
-    action: predicate,
-    preconditions: list(predicate),
-    postconditions: list(predicate),
-    forbidden_changes: list(predicate),
-    epistemic_scope: shape({ character_ids: ids, knowledge_ids: ids }),
-    causal_parent_ids: ids,
-    evidence: requiredEvidence,
-  })),
+  event_id: nullable(nonblank),
+  character_ids: ids,
+  story_time: interval,
+  reveal_time: nullable(finite),
+  reader_visibility: oneOf('visible', 'hidden', 'unknown'),
+  evidence_type: oneOf(...STORY_EVIDENCE_TYPES),
+  source_text: nonblank,
+}
+
+const probability: Check = (value, path) => {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 1) invalid(path, 'expected a probability')
+}
+
+const evidenceSchemas = {
+  1: list(shape(evidenceFields)),
+  2: list(shape({...evidenceFields, provenance: shape({
+    assertion_type: oneOf('fact', 'interpretation'), source: nonblank, href: nonblank,
+    anchors: requiredIds, confidence: nullable(probability),
+  })})),
+}
+
+const eventsSchema = (order: Check) => list(shape({
+  event_id: nonblank,
+  narrative_time_interval: interval,
+  discourse_position: order,
+  time_relation_tag: oneOf(...STORY_TIME_RELATIONS),
+  state: oneOf(...Object.keys(STORY_EVENT_TRANSITIONS)),
+  action: predicate,
+  preconditions: list(predicate),
+  postconditions: list(predicate),
+  forbidden_changes: list(predicate),
+  epistemic_scope: shape({ character_ids: ids, knowledge_ids: ids }),
+  causal_parent_ids: ids,
+  evidence: requiredEvidence,
+}))
+
+const commonStateFields = {
+  work_version: nonblank,
   observations: list(shape({
     observation_id: nonblank, event_id: nullable(nonblank), proposition: predicate, evidence: requiredEvidence,
   })),
@@ -302,7 +317,12 @@ const stateShape = shape({
     relationship_change: shape({ relation: nonblank, knowledge_ids: requiredIds }),
     evidence: requiredEvidence,
   })),
-})
+}
+
+const stateSchemas = {
+  1: shape({...commonStateFields, schema_version: oneOf(1), events: eventsSchema(finite), evidence: evidenceSchemas[1]}),
+  2: shape({...commonStateFields, schema_version: oneOf(2), events: eventsSchema(nullable(finite)), evidence: evidenceSchemas[2]}),
+}
 
 function indexBy<T>(entries: T[], idOf: (entry: T) => string, path: string): Map<string, T> {
   const index = new Map<string, T>()
@@ -359,7 +379,9 @@ function validateCausalGraph(events: StoryEvent[]) {
 }
 
 export function validateStoryUnderstandingState(value: unknown): asserts value is StoryUnderstandingStateInput {
-  stateShape(value, 'state')
+  const version = record(value, 'state').schema_version
+  if (version !== 1 && version !== 2) invalid('state.schema_version', 'unsupported version')
+  stateSchemas[version](value, 'state')
   const state = value as StoryUnderstandingStateInput
   const events = indexBy(state.events, row => row.event_id, 'state.events')
   const evidence = indexBy(state.evidence, row => row.evidence_id, 'state.evidence')
@@ -369,12 +391,24 @@ export function validateStoryUnderstandingState(value: unknown): asserts value i
   indexBy(state.narrative_meanings, row => row.meaning_id, 'state.narrative_meanings')
 
   function resolveEvidence(bindings: StoryEvidenceBinding[], path: string): StoryEvidence[] {
-    return references(bindings.map(binding => binding.evidence_id), evidence, path)
+    const rows = references(bindings.map(binding => binding.evidence_id), evidence, path)
+    if (version === 2 && bindings.some((binding, i) => binding.evidence_type === 'grounded' && rows[i].evidence_type !== 'grounded')) {
+      invalid(path, 'grounded claim requires a grounded source')
+    }
+    return rows
   }
 
   for (const row of state.evidence) {
     const path = `state.evidence[${row.evidence_id}]`
     if (row.work_version !== state.work_version) invalid(path, 'evidence belongs to a different work version')
+    if (row.provenance) {
+      const {anchors, assertion_type} = row.provenance
+      if (![row.evidence_id, row.source_id, ...anchors].every(id => id.startsWith(state.work_version + '/'))) {
+        invalid(path, 'citation belongs to a different work version')
+      }
+      if (assertion_type === 'interpretation' && row.evidence_type === 'grounded') invalid(path, 'interpretation cannot establish a canonical fact')
+      if (new Set(anchors).size !== anchors.length) invalid(path, 'duplicate citation anchor')
+    }
     if (row.event_id !== null) lookup(events, row.event_id, `${path}.event_id`)
   }
   for (const event of state.events) {

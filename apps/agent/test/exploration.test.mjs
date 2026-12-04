@@ -1094,9 +1094,9 @@ test('a fresh passage-only character card cites the current chapter after whole-
   assert.deepEqual(callbacks.map(call => call.body.tool),['get_character_decision','get_context'])
 })
 
-test('variant D resumes after interruption, shares its journal across concurrent attachments and replays after reopening Pi', {timeout:10000}, async t => {
+for (const runtime of ['D', 'foundation-v1']) test(runtime + ' resumes after interruption, shares its journal across concurrent attachments and replays after reopening Pi', {timeout:10000}, async t => {
   const previous = process.env.FOLIO_STORY_RUNTIME_VARIANT
-  process.env.FOLIO_STORY_RUNTIME_VARIANT = 'D'
+  process.env.FOLIO_STORY_RUNTIME_VARIANT = runtime
   t.after(() => {
     if (previous === undefined) delete process.env.FOLIO_STORY_RUNTIME_VARIANT
     else process.env.FOLIO_STORY_RUNTIME_VARIANT = previous
@@ -1123,7 +1123,7 @@ test('variant D resumes after interruption, shares its journal across concurrent
     },
   })
   const body = {...input(),question:'介绍这个世界观里的通行制度。'}
-  const taskId = body.turnId + '/story-runtime-v2'
+  const taskId = body.turnId + (runtime === 'D' ? '/story-runtime-v2' : '/foundation-v1')
   const disconnect = new AbortController()
   const interrupted = assert.rejects(post(body,{signal:disconnect.signal}),{name:'AbortError'})
   await planningCheckpoint
@@ -1132,6 +1132,7 @@ test('variant D resumes after interruption, shares its journal across concurrent
   disconnect.abort()
   await interrupted
   holdPlanning = false
+  process.env.FOLIO_STORY_RUNTIME_VARIANT = 'A'
   await reopen()
   const responses = await Promise.all([post(body),post(body)])
   assert.deepEqual(responses.map(response => response.status),[200,200])
@@ -1149,7 +1150,10 @@ test('variant D resumes after interruption, shares its journal across concurrent
   const saved = await storyCheckpoint(taskId)
   assert.deepEqual(saved.journal.map(({stage,kind}) => [stage,kind]),
     ['retrieval','evidence','understanding','reasoning','planning','composition','review'].map(stage => [stage,'output']))
-  assert.deepEqual(await (await post(body)).json(),result)
+  const reattachment = runtime === 'foundation-v1' ? {...body, edition:'refreshed label', castNames:['changed roster']} : body
+  assert.deepEqual(await (await post(reattachment)).json(),result)
+  assert.equal(saved.version, runtime === 'foundation-v1' ? 2 : 1)
+  assert.equal(saved.journal.find(entry => entry.stage === 'understanding').value.schema_version, runtime === 'foundation-v1' ? 2 : 1)
   assert.equal(modelCalls.length,calls)
 })
 
@@ -1184,4 +1188,42 @@ test('variant D expands only uncovered facets and rejects supplemental receipts 
   const evidence = saved.journal.find(entry => entry.stage === 'evidence').value
   assert.equal(evidence.reliable,true)
   assert.deepEqual(evidence.context.candidates.map(({card}) => card.id),[fact.id,office.id])
+})
+
+test('foundation HTTP delivery keeps a rejected narrative out of the reader reply after reopening', async t => {
+  const previous = process.env.FOLIO_STORY_RUNTIME_VARIANT
+  process.env.FOLIO_STORY_RUNTIME_VARIANT = 'foundation-v1'
+  t.after(() => {
+    if (previous === undefined) delete process.env.FOLIO_STORY_RUNTIME_VARIANT
+    else process.env.FOLIO_STORY_RUNTIME_VARIANT = previous
+  })
+  const fact = {...card, id:'work/12/assertion/airlocks', kind:'assertion', text:'居民通过气闸时需要证件。',
+    domain:'world', predicate:'world.rule', assertionType:'fact', evidenceIds:['work/12/chapter/evidence/airlocks']}
+  const {post, reopen, storyCheckpoint, modelCalls} = await setup(t, {
+    domainReceipts:{get_world_knowledge:[fact]},
+    runtimeStep(data) {
+      if (data.roles) return {beats:[]}
+      if (data.criteria) {
+        const checks = Object.fromEntries(data.criteria.map(key => [key, key !== 'expression']))
+        return {checks, issues:'expression' in checks ? [{paragraph:0, criterion:'expression', reason:'本段重复原句。'}] : []}
+      }
+      return {segments:[{type:'fact', text:'过气闸要出示证件。', cardIds:[fact.id]}]}
+    },
+  })
+  const body = {...input(), question:'介绍这个世界观里的通行制度。'}
+  const response = await post(body)
+  assert.equal(response.status, 200)
+  const result = await response.json()
+  assert.equal(result.answerStatus, 'gap')
+  assert.equal(result.gapCode, 'writing_failed')
+  assert.deepEqual(result.cardIds, [])
+  assert.equal(result.artifact, undefined)
+  const checkpoint = await storyCheckpoint(body.turnId + '/foundation-v1')
+  const review = checkpoint.journal.at(-1).value
+  assert(review.failureReasons.includes('本段重复原句。'))
+  assert(review.rounds.some(round => round.fact.pass && !round.story.pass))
+  const count = modelCalls.length
+  await reopen()
+  assert.deepEqual(await (await post(body)).json(), result)
+  assert.equal(modelCalls.length, count)
 })

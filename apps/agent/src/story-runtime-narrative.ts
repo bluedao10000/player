@@ -81,6 +81,12 @@ export function storyRuntimeReaderSnapshot(state: StoryUnderstandingState) {
   }
 }
 
+export function isRuntimeBeat(value: unknown): value is Beat {
+  return isRecord(value) && roles.some(role => role === value.role) && typeof value.completed === 'boolean'
+    && typeof value.event_id === 'string' && relations.some(relation => relation === value.relation)
+    && (value.arousal === undefined || [0, 1, 2, 3, 4].some(level => level === value.arousal))
+}
+
 export function validTimeline(beats: readonly Beat[], state: StoryUnderstandingState) {
   const events = new Map(state.events.map(event => [event.event_id, event]))
   const visibility = new Set(state.evidence.filter(row => row.reader_visibility === 'visible').map(row => row.evidence_id))
@@ -149,16 +155,12 @@ export async function planRuntimeStory(state: StoryUnderstandingState, reasoning
     + '讲述时可用 0 至 4 描述各段在已知行动、障碍和转折中的情绪张力。风格与说明类回答无需安排高潮。无相关事件可用空数组。'
   for (const stage of ['runtime-plan', 'runtime-plan-correct']) {
     const raw = await phase(stage, instructions, 'renderer', payload)
-    if (!isRecord(raw) || !Array.isArray(raw.beats) || raw.beats.length > 12) continue
-    const beats: Beat[] = []
-    for (const beat of raw.beats) {
-      if (!isRecord(beat) || !roles.some(role => role === beat.role) || typeof beat.completed !== 'boolean'
-        || typeof beat.event_id !== 'string' || !relations.some(relation => relation === beat.relation)
-        || (beat.arousal !== undefined && ![0, 1, 2, 3, 4].some(level => level === beat.arousal))) break
-      beats.push({ role: beat.role, event_id: beat.event_id, relation: beat.relation, completed: beat.completed,
-        ...(beat.arousal !== undefined && { arousal: beat.arousal }) } as Beat)
-    }
-    if (beats.length !== raw.beats.length || !validTimeline(beats, state)) continue
+    if (!isRecord(raw) || !Array.isArray(raw.beats) || raw.beats.length > 12 || !raw.beats.every(isRuntimeBeat)) continue
+    const beats: Beat[] = raw.beats.map(beat => ({
+      role: beat.role, event_id: beat.event_id, relation: beat.relation, completed: beat.completed,
+      ...(beat.arousal !== undefined && { arousal: beat.arousal }),
+    }))
+    if (!validTimeline(beats, state)) continue
     const pressure=beats.find(beat=>beat.role==='Conflict')
     const context=beats.find(beat=>beat.role==='Opening' || beat.role==='Background')
     const reserve=beats.filter(beat=>beat.role==='TurningPoint' || beat.role==='Ending').map(beat=>beat.event_id)
@@ -289,7 +291,8 @@ export function narrativeStructureIssue(items: Segment[], cards: Assertion[], st
 
   // Match the predicate and an argument against a cited action. A citation
   // alone is weak evidence for action reuse because several beats can cite it.
-  const events = [...state.events].sort((a, b) => a.discourse_position - b.discourse_position || a.event_id.localeCompare(b.event_id))
+  const events = state.events.flatMap(event => event.discourse_position === null ? [] : [{event, order:event.discourse_position}])
+    .sort((a, b) => a.order - b.order || a.event.event_id.localeCompare(b.event.event_id)).map(row => row.event)
   const trajectory: { position: number; paragraph: number }[] = []
   const encountered = new Map<number, number>()
   for (const [paragraph, item] of items.entries()) {

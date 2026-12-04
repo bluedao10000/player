@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto'
+import {isRecord} from './record.ts'
 import {freezeStoryUnderstandingState, type StoryUnderstandingState} from './story-understanding-state.ts'
 
 export const STORY_TASK_TRANSITIONS = Object.freeze({
@@ -84,12 +86,45 @@ type StoryTaskJournalEntry = Attempt & (
 
 type StoryTaskPolicy = Readonly<{maxWorkflowRetries: number; maxAgentRetries: number}>
 
-export type StoryTaskCheckpoint = Readonly<{
-  version: 1
+type CheckpointBody = Readonly<{
   taskId: string
   policy: StoryTaskPolicy
   journal: ReadonlyArray<Readonly<StoryTaskJournalEntry>>
 }>
+
+export type StoryTaskCheckpoint = CheckpointBody & (
+  | Readonly<{version: 1}>
+  | Readonly<{version: 2; identity: string; sha256: string}>
+)
+
+function isRetryLimit(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
+}
+
+function checkpointDigest(body: CheckpointBody, identity: string) {
+  const {taskId, policy, journal} = body
+  return createHash('sha256').update(JSON.stringify([2, taskId, identity, policy, journal])).digest('hex')
+}
+
+function makeCheckpoint(body: CheckpointBody, identity?: string): StoryTaskCheckpoint {
+  if (identity === undefined) return {version: 1, ...body}
+  return {version: 2, ...body, identity, sha256: checkpointDigest(body, identity)}
+}
+
+export function assertStoryTaskCheckpoint(value: unknown, taskId: string): asserts value is StoryTaskCheckpoint {
+  if (!isRecord(value) || value.taskId !== taskId || (value.version !== 1 && value.version !== 2)) {
+    throw new Error('Invalid story task checkpoint identity')
+  }
+  if (!isRecord(value.policy) || !Array.isArray(value.journal)
+    || !isRetryLimit(value.policy.maxWorkflowRetries) || !isRetryLimit(value.policy.maxAgentRetries)) {
+    throw new Error('Invalid story task checkpoint structure')
+  }
+  if (value.version === 1 && ('identity' in value || 'sha256' in value)) throw new Error('Invalid legacy story task checkpoint identity')
+  if (value.version === 2 && (typeof value.identity !== 'string' || !value.identity.trim()
+    || value.sha256 !== checkpointDigest(value as CheckpointBody, value.identity))) {
+    throw new Error('Invalid story task checkpoint integrity')
+  }
+}
 
 /** A task ID identifies one input and should have a single active executor. Saves replace the checkpoint atomically. */
 export type StoryTaskCheckpointStore = {
@@ -111,6 +146,8 @@ export class MemoryStoryTaskCheckpointStore implements StoryTaskCheckpointStore 
 
 type StoryTaskOptions<Outputs extends StoryTaskOutputs> = Partial<StoryTaskPolicy> & {
   taskId: string
+  identity?: string
+  validateOutput?: (stage: StoryTaskStage, value: unknown, prior: Readonly<Partial<Outputs>>) => void
   stages: StoryTaskStages<Outputs>
   checkpointStore?: StoryTaskCheckpointStore
   signal?: AbortSignal
@@ -135,7 +172,7 @@ function jsonSnapshot(value: unknown): unknown {
 }
 
 function retryLimit(value: number) {
-  if (!Number.isSafeInteger(value) || value < 0) throw new TypeError('Story task retry limits must be nonnegative integers')
+  if (!isRetryLimit(value)) throw new TypeError('Story task retry limits must be nonnegative integers')
   return value
 }
 
@@ -168,7 +205,7 @@ function canRetry(cursor: Cursor, policy: StoryTaskPolicy) {
 
 /** Each stage exclusively owns its output. The reducer commits it once and advances to the next node. */
 function reduceJournal(cursor: Cursor, entry: StoryTaskJournalEntry, policy: StoryTaskPolicy): Cursor {
-  if (cursor.stage === 'complete' || cursor.stage !== entry.stage) throw new Error('Invalid story task checkpoint stage')
+  if (!isRecord(entry) || cursor.stage === 'complete' || cursor.stage !== entry.stage) throw new Error('Invalid story task checkpoint stage')
   if (entry.kind === 'recovery' || entry.kind === 'recovery_failure') {
     if (entry.attempt !== cursor.attempt || cursor.failure?.kind !== 'agent' || cursor.recovery !== undefined || !canRetry(cursor, policy)
       || (entry.kind === 'recovery' ? !(typeof entry.guidance === 'string' || entry.guidance === null) : typeof entry.message !== 'string')) {
@@ -194,13 +231,13 @@ function reduceJournal(cursor: Cursor, entry: StoryTaskJournalEntry, policy: Sto
   if (entry.attempt !== cursor.attempt) throw new Error('Invalid story task checkpoint attempt')
   if (entry.kind === 'failure') {
     const {failure} = entry
-    if (!['agent', 'workflow'].includes(failure.kind) || typeof failure.message !== 'string'
+    if (!isRecord(failure) || !['agent', 'workflow'].includes(failure.kind) || typeof failure.message !== 'string'
       || typeof failure.code !== 'string' || typeof failure.retryable !== 'boolean') {
       throw new Error('Invalid story task checkpoint failure')
     }
     return {...cursor, failure: Object.freeze({...failure})}
   }
-  if (entry.kind !== 'output') throw new Error('Invalid story task checkpoint entry')
+  if (entry.kind !== 'output' || entry.value === undefined) throw new Error('Invalid story task checkpoint entry')
   const value = entry.stage === 'understanding' ? freezeStoryUnderstandingState(entry.value) : jsonSnapshot(entry.value)
   return initialCursor({...cursor.outputs, [entry.stage]: value}, STORY_TASK_TRANSITIONS[entry.stage])
 }
@@ -208,18 +245,36 @@ function reduceJournal(cursor: Cursor, entry: StoryTaskJournalEntry, policy: Sto
 /** Resume recorded attempts in order. Replay mode never invokes a stage or a failure resolver. */
 export async function runStoryTask<Outputs extends StoryTaskOutputs>(options: StoryTaskOptions<Outputs>): Promise<Frozen<Outputs>> {
   const {taskId, stages, checkpointStore, signal, mode = 'resume', resolveAgentFailure, isInterruption} = options
+  const {identity, validateOutput} = options
+  if (identity !== undefined && (typeof identity !== 'string' || !identity.trim())) throw new TypeError('Invalid story task input identity')
   const saved = await checkpointStore?.load(taskId)
-  if (saved && (saved.version !== 1 || saved.taskId !== taskId)) throw new Error('Invalid story task checkpoint identity')
+  if (saved !== undefined) {
+    assertStoryTaskCheckpoint(saved, taskId)
+    if ((saved.version === 2 ? saved.identity : undefined) !== identity) throw new Error('Story task checkpoint input identity mismatch')
+  }
   const policy = Object.freeze({
     maxWorkflowRetries: retryLimit(saved?.policy.maxWorkflowRetries ?? options.maxWorkflowRetries ?? 1),
     maxAgentRetries: retryLimit(saved?.policy.maxAgentRetries ?? options.maxAgentRetries ?? 1),
   })
   let journal = saved?.journal ?? []
-  let cursor = journal.reduce((state, entry) => reduceJournal(state, entry, policy), initialCursor())
+  function checkOutput(stage: StoryTaskStage, value: unknown, prior: Cursor['outputs'], code: string) {
+    try {
+      validateOutput?.(stage, value, prior as Readonly<Partial<Outputs>>)
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      throw new StoryTaskStageError({kind: 'workflow', code, retryable: false, message}, stage)
+    }
+  }
+  let cursor = initialCursor()
+  for (const entry of journal) {
+    const next = reduceJournal(cursor, entry, policy)
+    if (entry.kind === 'output') checkOutput(entry.stage, next.outputs[entry.stage], cursor.outputs, 'invalid_checkpoint_output')
+    cursor = next
+  }
   async function record(entry: StoryTaskJournalEntry) {
     const nextCursor = reduceJournal(cursor, entry, policy)
     const nextJournal = Object.freeze([...journal, entry])
-    await checkpointStore?.save(taskId, {version: 1, taskId, policy, journal: nextJournal})
+    await checkpointStore?.save(taskId, makeCheckpoint({taskId, policy, journal: nextJournal}, identity))
     cursor = nextCursor
     journal = nextJournal
   }
@@ -248,6 +303,7 @@ export async function runStoryTask<Outputs extends StoryTaskOutputs>(options: St
       const run = stages[stage] as (state: Cursor['outputs'], context: StoryTaskStageContext) => unknown
       const rawOutput = await run(cursor.outputs, context)
       output = stage === 'understanding' ? freezeStoryUnderstandingState(rawOutput) : jsonSnapshot(rawOutput)
+      checkOutput(stage, output, cursor.outputs, 'invalid_stage_output')
     } catch (error) {
       signal?.throwIfAborted()
       if (isInterruption?.(error)) throw error
