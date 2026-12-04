@@ -10,6 +10,7 @@ apps/api/api
 data/knowledge-archive/
 
 # Local operator inputs, credentials and state
+# Private domain (.local/site-domain), rendered site builds and operator state
 /.local/
 /data/
 *.key
