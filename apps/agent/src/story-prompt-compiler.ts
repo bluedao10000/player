@@ -54,6 +54,10 @@ function contract(stage: string, payload: unknown): WireContract | undefined {
       example: { segments: [segment] },
     }
   }
+  if (stage === 'runtime-revise-analysis') {
+    return { context:'composition', task:'将 prior 作为一篇完整分析修订，同时解决 issues。可合并重复段落。每一结论都要有可见出处，读者无法确定的部分保留边界。',
+      example:{segments:[segment]} }
+  }
   if (stage === 'runtime-compose' || stage === 'runtime-recompose' || stage === 'runtime-recompose-repair') {
     return {
       context: 'composition',

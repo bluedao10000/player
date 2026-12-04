@@ -388,3 +388,26 @@ test('a foundation analysis with a weak ending revises its conclusion without a 
   assert.ok(!calls.includes('runtime-repair-0-ending'))
   assert.ok(calls.includes('runtime-review-1-story-reader'))
 })
+
+test('cross-paragraph analytical revisions are reviewed against the complete revised text', async () => {
+  const calls = []
+  async function phase(id, _, role, payload) {
+    calls.push(id)
+    if (id === 'runtime-understanding') return {}
+    if (id.startsWith('runtime-plan')) return {beats:[]}
+    if (id === 'runtime-compose') return {segments:[part('The gate is shut.'), part('No passage, since it is closed.')]}
+    if (id === 'runtime-review-0-story-reader') return rejected(payload.criteria,'pace',1)
+    if (id === 'runtime-review-0-facts') return rejected(payload.criteria,'coverage',0)
+    if (id === 'runtime-revise-analysis') {
+      assert.equal(payload.prior.length,2)
+      assert.equal(payload.issues.length,2)
+      return {segments:[part(card.text)]}
+    }
+    if (id.startsWith('runtime-review-1')) assert.deepEqual(payload.items,[part(card.text)])
+    return clean(payload.criteria)
+  }
+  const out = await runRuntimePipeline({...input,foundation:true,phase,checkpointStore:new MemoryStoryTaskCheckpointStore()})
+  assert.equal(out.answer,card.text)
+  assert.ok(calls.includes('runtime-revise-analysis'))
+  assert.equal(calls.filter(id=>id.startsWith('runtime-review-1')).length,3)
+})

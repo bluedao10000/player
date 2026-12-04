@@ -264,6 +264,19 @@ export async function runRuntimePipeline(input: Input) {
           const byParagraph = new Map<number, ReviewIssue[]>()
           for (const issue of issues)
             byParagraph.set(issue.paragraph, [...(byParagraph.get(issue.paragraph) ?? []), issue])
+          // Rewriting several paragraphs independently can repeat the same evidence in every replacement.
+          // Give cross-paragraph analysis feedback one document-level revision within the existing review budget.
+          if (input.foundation && intent.mode !== 'storytelling' && attempt === 0 && byParagraph.size > 1) {
+            const raw = await writer('runtime-revise-analysis',
+              '结合两轨反馈修订整篇分析。把各小问的结论和相应证据放在一起；一个行动只在首次解释它时写出。'
+                + '保留有据部分，推论标明依据。最后一句回答读者关心的问题或说明具体边界。',
+              'renderer', { question, intent, snapshot:visibleSnapshot, plan:planning, reasoning, prior:parts, issues })
+            const revised = parseRuntimeSegments(raw,understanding,intent)
+            if (revised.length && JSON.stringify(revised) !== JSON.stringify(parts)) {
+              parts = revised
+              continue
+            }
+          }
           const next = [...parts]
           const removed = new Set<number>()
           for (const [paragraph, feedback] of byParagraph) {
