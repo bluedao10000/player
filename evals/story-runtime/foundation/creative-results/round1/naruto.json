@@ -1,0 +1,48 @@
+{
+  "work": "naruto-tv-2002",
+  "chapter": "survival-test",
+  "scene": "two-bells",
+  "ids": {
+    "session": "b0f87231-2e08-4c6d-a855-65e5e990e8e7",
+    "source": "47bfba4e-c1b1-44b5-80dd-eec73ac036da",
+    "branch": "7b9bd5db-cf8a-4fa2-b62c-90f8d0493915",
+    "fork": "e195858c-19b6-4df2-9a57-ca5ac86b0b9b",
+    "first": "c8e63839-8205-41e4-b9a2-c37e57ea6e24",
+    "continuation": "1535c06f-31dc-4208-a57a-28108edca83a",
+    "alternative": "aeb1a465-4d55-4992-a7d9-4172d3b8cb4a",
+    "rollback": "022a748f-282a-4bf7-ac9f-b9cbd188ba8f"
+  },
+  "observations": {
+    "source": {
+      "id": "47bfba4e-c1b1-44b5-80dd-eec73ac036da",
+      "status": "completed",
+      "answerStatus": "limited",
+      "answer": "不能。到宣布两枚铃铛这一幕为止，鸣人只听到了抢铃铛的规则，还没听到自己或队友的考核结果，因此无法确认自己已经被淘汰。",
+      "cards": [
+        {
+          "id": "naruto-tv-2002/2/assertion/13/as/naruto",
+          "href": "/work/naruto-tv-2002/chapter/survival-test#passage-two-bells",
+          "kind": "assertion",
+          "text": "此时鸣人听到的是抢铃铛的规则，还没有听到自己或队友的考核结果。",
+          "title": "考验！求生的演练",
+          "domain": "character",
+          "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep4 · Pass or Fail: Survival Test · Episode 4 / https://naruto-official.com/en/anime/naruto1/list/01_228 · Pass or Fail: Survival Test · Episode 4",
+          "subject": "naruto",
+          "position": 3,
+          "predicate": "knowledge",
+          "confidence": 1,
+          "evidenceIds": [
+            "naruto-tv-2002/2/survival-test/evidence/episode-3"
+          ],
+          "perspective": "naruto",
+          "releaseOrder": 4,
+          "assertionType": "fact",
+          "knowledgeScope": "character"
+        }
+      ],
+      "question": "只到宣布两枚铃铛的这幕，鸣人能确认自己已经被淘汰了吗？"
+    }
+  },
+  "status": "incomplete",
+  "failure": "HTTP Error 422: Unprocessable Entity"
+}
