@@ -371,3 +371,20 @@ test('an oversized compression falls back to independently checked facts and dro
   assert.deepEqual(output.cardIds, [card.id])
   assert.equal(calls.filter(id => id.endsWith('-compress')).length, 1)
 })
+
+test('a foundation analysis with a weak ending revises its conclusion without a storytelling hook', async () => {
+  const calls = []
+  async function phase(id, _, role, payload) {
+    calls.push(id)
+    if (id === 'runtime-understanding') return {events:[], analyses:[], relationships:[]}
+    if (id.startsWith('runtime-plan')) return { beats: [] }
+    if (id === 'runtime-compose') return {segments:[part('The gate is closed. What next?')]}
+    if (id === 'runtime-review-0-story-reader') return rejected(payload.criteria, 'ending', 0)
+    if (id === 'runtime-repair-0-0') return {segments:[part(card.text)]}
+    return clean(payload.criteria)
+  }
+  const output = await runRuntimePipeline({...input, foundation:true, phase, checkpointStore:new MemoryStoryTaskCheckpointStore()})
+  assert.equal(output.answer, card.text)
+  assert.ok(!calls.includes('runtime-repair-0-ending'))
+  assert.ok(calls.includes('runtime-review-1-story-reader'))
+})

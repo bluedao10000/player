@@ -91,7 +91,7 @@ test('captures a detached deep freeze and restores stable serialized snapshots',
   assert.deepEqual(restored, snapshot)
   assert.equal(serializeStoryUnderstandingState(restored), serialized)
   assert(Object.isFrozen(restored.relationships[0].emotional_consequence.evidence[0]))
-  assert.throws(() => restoreStoryUnderstandingState(serialized.replace('"schema_version":1', '"schema_version":2')),
+  assert.throws(() => restoreStoryUnderstandingState(serialized.replace('"schema_version":1', '"schema_version":3')),
     /schema_version/)
 })
 

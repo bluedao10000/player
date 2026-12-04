@@ -1,11 +1,11 @@
+import { createHash } from 'node:crypto'
 import { type Assertion, type Segment, type StoryIntent } from './story-intelligence.ts'
 import {
   assessRuntimeEvidence,
   buildRuntimeUnderstanding,
   collectRuntimeEvidence,
-  type RuntimeEvidenceContext,
 } from './story-runtime-evidence.ts'
-import { reasoningForTool, reasonStoryUnderstanding, type StoryInterpretation } from './story-runtime-reasoning.ts'
+import { reasoningForTool, reasonStoryUnderstanding } from './story-runtime-reasoning.ts'
 import {
   composeRuntimeStory,
   renderRuntimeAnswer,
@@ -21,15 +21,13 @@ import { runStoryTask, type StoryTaskCheckpointStore } from './story-task-runtim
 import { checkCausality } from './story-causality.ts'
 import { checkClaimStrength } from './story-claim-strength.ts'
 import { storyQuestions } from './story-reasoning.ts'
+import { reviewSnapshotHash, validFoundationReview, validatePipelineOutput, type PipelineOutputs } from './story-runtime-validation.ts'
 import type { StoryUnderstandingState } from './story-understanding-state.ts'
 
-type Retrieval = {
-  cards: Assertion[]
-  primaryCardIds: readonly string[]
-  facets: readonly { query: string; cardIds: readonly string[] }[]
-  events: { tool: string; count: number }[]
-}
+type Retrieval = PipelineOutputs['retrieval']
 type Input = {
+  foundation?: boolean
+  identity?: string
   taskId: string
   question: string
   intent: StoryIntent
@@ -48,17 +46,6 @@ type Input = {
     workVersion: string,
   ) => Promise<{ query: string; cards: Assertion[]; primaryCardIds: string[] }[]>
 }
-type Verdict = Awaited<ReturnType<typeof reviewStoryTracks>>
-type Outputs = {
-  retrieval: Retrieval
-  evidence: { context: RuntimeEvidenceContext; reliable: boolean }
-  understanding: StoryUnderstandingState
-  reasoning: StoryInterpretation
-  planning: Awaited<ReturnType<typeof planRuntimeStory>>
-  composition: Segment[]
-  review: { parts: Segment[]; limited: boolean; rounds: Verdict[] }
-}
-
 function parseLimitedResponse(
   raw: unknown,
   understanding: StoryUnderstandingState,
@@ -131,7 +118,12 @@ export async function runRuntimePipeline(input: Input) {
   const requirements = storyQuestions(question, intent)
   const writer: RuntimePhase = (name, instructions, role, payload) =>
     phase(name, instructions, role, { ...(payload as object), requirements })
-  const state = await runStoryTask<Outputs>({
+  const state = await runStoryTask<PipelineOutputs>({
+    ...(input.foundation && {
+      identity: input.identity ?? createHash('sha256').update(JSON.stringify([question, intent, input.scope, input.language,
+        input.cards, input.primaryCardIds, input.facets])).digest('hex'),
+      validateOutput: validatePipelineOutput(intent, input.scope.work),
+    }),
     taskId: input.taskId,
     checkpointStore: input.checkpointStore,
     signal: input.signal,
@@ -171,6 +163,7 @@ export async function runRuntimePipeline(input: Input) {
       understanding: ({ evidence }) =>
         buildRuntimeUnderstanding(evidence.context, question, (instructions, payload) =>
           phase('runtime-understanding', instructions, 'renderer', payload),
+          input.foundation ? 2 : 1,
         ),
       reasoning: ({ understanding }) => reasonStoryUnderstanding(understanding, reasoningForTool(intent.primary)),
       planning: ({ evidence, understanding, reasoning }) =>
@@ -179,9 +172,13 @@ export async function runRuntimePipeline(input: Input) {
       composition: ({ understanding, reasoning, planning }) =>
         composeRuntimeStory(understanding, reasoning, planning, question, intent, writer),
       async review({ understanding, reasoning, planning, composition, evidence }) {
+        if (input.foundation && planning.blocked) {
+          return { parts: [], limited: true, rounds: [], failureReasons: ['叙事计划经修正后仍未通过结构或事件时序校验。'] }
+        }
         const cards = evidence.context.candidates.map((c) => c.card)
         const visibleSnapshot = storyRuntimeReaderSnapshot(understanding)
-        const rounds: Verdict[] = []
+        const rounds: PipelineOutputs['review']['rounds'] = []
+        const snapshotHash = input.foundation ? reviewSnapshotHash(understanding) : undefined
         async function inspect(key: string, parts: Segment[]) {
           const byId = new Map(cards.map((card) => [card.id, card]))
           const [result, scopeIssues, causalIssues] = await Promise.all([
@@ -194,7 +191,7 @@ export async function runRuntimePipeline(input: Input) {
               parts,
               phase,
               input.scope.castNames,
-              key.endsWith('limited-review'),
+              !input.foundation && key.endsWith('limited-review'),
             ),
             checkClaimStrength(key, question, parts, byId, phase),
             checkCausality(key, question, parts, byId, phase),
@@ -210,7 +207,10 @@ export async function runRuntimePipeline(input: Input) {
             result.story.issues.push(structure)
             result.pass = result.story.pass = false
           }
-          rounds.push(result)
+          rounds.push(snapshotHash ? {
+            ...result,
+            candidate: { stage: key, parts, limited: !evidence.reliable || key.endsWith('limited-review'), snapshotHash },
+          } : result)
           return result
         }
         async function fitDraft(stage: string, draft: Segment[]) {
@@ -235,7 +235,7 @@ export async function runRuntimePipeline(input: Input) {
           if (attempt === 2) break
           const endingOnly = result.fact.pass && result.story.issues.length > 0
             && result.story.issues.every((issue) => issue.criterion === 'ending')
-          if (endingOnly) {
+          if (endingOnly && (!input.foundation || intent.mode === 'storytelling')) {
             const raw = await phase(
               'runtime-repair-' + attempt + '-ending',
               '现有事实段已经通过事实审核，不要改写或删除。只追加一个独立的 type:"hook" 问句段。'
@@ -401,24 +401,34 @@ export async function runRuntimePipeline(input: Input) {
           ? candidates
           : factChecked.filter((part) => part.type === 'fact').slice(0, 2)
         const verdict = limited.length && (await inspect('runtime-limited-review', limited))
-        if (verdict && verdict.fact.pass) return { parts: limited, limited: true, rounds }
+        if (verdict && (input.foundation ? verdict.pass : verdict.fact.pass)) return { parts: limited, limited: true, rounds }
         const previous = factChecked.filter(part => part.type === 'fact').slice(0, 2)
         if (previous.length && candidates.length && JSON.stringify(previous) !== JSON.stringify(limited)) {
           const checked = await inspect('runtime-prior-limited-review', previous)
-          if (checked.fact.pass) return { parts: previous, limited: true, rounds }
+          if (input.foundation ? checked.pass : checked.fact.pass) return { parts: previous, limited: true, rounds }
         }
-        return { parts: [], limited: true, rounds }
+        return {
+          parts: [], limited: true, rounds,
+          ...(input.foundation && { failureReasons: [...new Set([
+            ...limitedDraft.issues,
+            ...rounds.flatMap(round => [...round.fact.issues, ...round.story.issues].map(issue => issue.reason)),
+          ])] }),
+        }
       },
     },
   })
-  return runtimeDelivery(state.understanding, state.review)
+  return runtimeDelivery(state.understanding, state.review, { intent, reliable: state.evidence.reliable })
 }
 
 /** Apply the same delivery boundary to fresh and historical review outputs. */
 export function runtimeDelivery(
   understanding: StoryUnderstandingState,
   review: { parts: readonly Readonly<Omit<Segment, 'cardIds'> & { cardIds: readonly string[] }>[]; limited: boolean },
+  context?: { intent: StoryIntent; reliable: boolean },
 ) {
+  if (understanding.schema_version === 2 && (!context || !validFoundationReview(review, understanding, context.reliable, context.intent))) {
+    throw new TypeError('Foundation delivery requires a matching review of the final candidate')
+  }
   const parts: Segment[] = review.parts.map((p) => ({ ...p, cardIds: [...p.cardIds] }))
   if (!parts.length || !runtimeAnswerFits(parts)) {
     return understanding.evidence.some(row => row.reader_visibility === 'visible' && row.evidence_type === 'grounded')

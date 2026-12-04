@@ -201,3 +201,41 @@ test('equal-time causal cycles are withheld without erasing a separately support
     }
   }
 })
+
+test('v2 preserves published anchors and confidence without elevating an interpretation to fact', async () => {
+  const context = collectRuntimeEvidence([a, {...change, confidence: 0.65}], {work:'fixture', primaryCardIds:[a.id]})
+  const state = await buildRuntimeUnderstanding(context, 'What changed?', undefined, 2)
+  const { restoreStoryUnderstandingState } = await import('../src/story-understanding-state.ts')
+  const restored = restoreStoryUnderstandingState(JSON.stringify(state))
+  assert.equal(restored.schema_version, 2)
+  const [fact, interpretation] = restored.evidence
+  assert.deepEqual(fact.provenance, {
+    assertion_type:'fact', source:a.source, href:a.href, anchors:a.evidenceIds, confidence:null,
+  })
+  assert.equal(interpretation.provenance.confidence, 0.65)
+  assert.equal(interpretation.provenance.assertion_type, 'interpretation')
+  assert(Object.isFrozen(fact.provenance.anchors))
+  for (const corrupt of [
+    row => { row.evidence_type = 'grounded' },
+    row => { row.provenance.anchors[0] = 'fixture/5/other' },
+    row => { row.provenance.confidence = 2 },
+    row => { delete row.provenance },
+  ]) {
+    const input = structuredClone(state)
+    corrupt(input.evidence[1])
+    assert.throws(() => restoreStoryUnderstandingState(JSON.stringify(input)), TypeError)
+  }
+})
+
+test('foundation retains grounded actions from different chapters without inventing a narrative order or causal edge', async () => {
+  const cards = [a, b].map((source, i) => ({...source, narrativeOrder:undefined, position:1,
+    evidenceIds:['fixture/4/chapter-'+i+'/evidence/1']}))
+  cards[1].links = [{kind:'cause',targetId:a.id,evidenceId:cards[1].evidenceIds[0]}]
+  const context = collectRuntimeEvidence(cards,{work:'fixture',primaryCardIds:cards.map(c=>c.id)})
+  const legacy = await buildRuntimeUnderstanding(context,'How are the actions related?',undefined,1)
+  assert.equal(legacy.events.length,0)
+  const revised = await buildRuntimeUnderstanding(context,'How are the actions related?',undefined,2)
+  assert.deepEqual(revised.events.map(e=>e.discourse_position),[null,null])
+  assert.deepEqual(revised.events.map(e=>e.causal_parent_ids),[[],[]])
+  assert.deepEqual(revised.events.map(e=>e.evidence[0].evidence_id),[a.id,b.id])
+})
