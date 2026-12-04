@@ -19,6 +19,7 @@ import { ExecutionCounters, readAgentStatus } from './executions.ts'
 import { readRequestText } from './request-body.ts'
 import { health } from '@anime/shared'
 import { handleExploration, openExploration } from './exploration.ts'
+import { storySceneHandler } from './story-scene-service.ts'
 import { registerDurableContent } from './content-provider.ts'
 
 const path = process.env.AGENT_DB_PATH ?? join(homedir(), '.local/share/folio/agent.sqlite')
@@ -56,7 +57,12 @@ if (process.env.FOLIO_EXPLORATION_TOKEN) {
   void explorationHarness().catch(() => console.error('探索运行环境暂不可用'))
 }
 
+const originalScene = storySceneHandler(dirname(path))
 const server = createServer(async (req, res) => {
+  if (req.method === 'POST' && req.url === '/internal/story/scene') {
+    await originalScene(req, res, process.env.FOLIO_EXPLORATION_TOKEN)
+    return
+  }
   if (req.method === 'POST' && (req.url === '/internal/exploration' || req.url === '/internal/exploration/interrupt')) {
     await handleExploration(req, res, process.env.FOLIO_EXPLORATION_TOKEN, explorationHarness)
     return
