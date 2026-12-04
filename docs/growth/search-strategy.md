@@ -8,9 +8,9 @@
 
 | 对象 | 公网证据 | 判断 |
 | --- | --- | --- |
-| robots.txt | 11:02:46 返回 Cloudflare Managed Content 段，Baiduspider 专属组为 Disallow: /，文件末尾另有通用 Allow 与 sitemap。SHA-256 前缀 a9e0f1520045 | 百度搜索抓取受限；即使改源站通用组，仍需核对边缘叠加规则。实际索引状态未知。[公网文件](https://www.codeiy.com/robots.txt) |
-| sitemap 与发现目录 | 11:02:48 的 XML 有 454 个不同地址；11:02:50 的公开目录有 25 部作品。差集含 /character/mio、/story/ 下 night-courier、last-ferry、lighthouse、unsent-letter，以及《学生会也有洞！》第 8 集。11:03:43 的 XML 增至 462 项，第 8 集已出现；上述五个原创地址仍缺。两次 XML 摘要前缀分别为 75c3fd5fefc5、b6710f02c023 | 分开处理固定路径过滤问题及跨时点差异。已核实灯塔、未寄出的信和阿澪的公开详情 API 返回 200。[sitemap](https://www.codeiy.com/sitemap.xml) · [公开目录](https://www.codeiy.com/api/v1/knowledge/discovery) |
-| 初始 HTML | 11:02:51 获取首页和《星际牛仔》第 1 集，解压正文 SHA-256 前缀均为 8b1909021ea5。原始文档为通用标题、空 app 容器 | JavaScript 客户端可以读，单取初始 HTML 无法识别该章。搜索排名、展现、点击及流量损失均未知。[首页](https://www.codeiy.com/) · [章节](https://www.codeiy.com/work/cowboy-bebop-tv/chapter/asteroid-blues) |
+| robots.txt | 11:02:46 返回 Cloudflare Managed Content 段，Baiduspider 专属组为 Disallow: /，文件末尾另有通用 Allow 与 sitemap。SHA-256 前缀 a9e0f1520045 | 百度搜索抓取受限；即使改源站通用组，仍需核对边缘叠加规则。实际索引状态未知。[公网文件](https://www.folio.example/robots.txt) |
+| sitemap 与发现目录 | 11:02:48 的 XML 有 454 个不同地址；11:02:50 的公开目录有 25 部作品。差集含 /character/mio、/story/ 下 night-courier、last-ferry、lighthouse、unsent-letter，以及《学生会也有洞！》第 8 集。11:03:43 的 XML 增至 462 项，第 8 集已出现；上述五个原创地址仍缺。两次 XML 摘要前缀分别为 75c3fd5fefc5、b6710f02c023 | 分开处理固定路径过滤问题及跨时点差异。已核实灯塔、未寄出的信和阿澪的公开详情 API 返回 200。[sitemap](https://www.folio.example/sitemap.xml) · [公开目录](https://www.folio.example/api/v1/knowledge/discovery) |
+| 初始 HTML | 11:02:51 获取首页和《星际牛仔》第 1 集，解压正文 SHA-256 前缀均为 8b1909021ea5。原始文档为通用标题、空 app 容器 | JavaScript 客户端可以读，单取初始 HTML 无法识别该章。搜索排名、展现、点击及流量损失均未知。[首页](https://www.folio.example/) · [章节](https://www.folio.example/work/cowboy-bebop-tv/chapter/asteroid-blues) |
 
 ## 已实现的改动与验收
 
@@ -25,9 +25,9 @@
 
 | 项目 | 操作 | 完成凭证 |
 | --- | --- | --- |
-| Cloudflare 边缘规则 | 在 codeiy.com 区域检查生成 robots 的 Bot Preference Sync、AI Crawl Control 和自定义 WAF。允许百度的搜索抓取，保留其余既定训练/代理政策；如托管规则不能逐项覆盖，先保存现行策略，再用可维护的等效规则替代。避免按任意自报 UA 放行防火墙 | 从公网重取 robots，核对 Baiduspider 匹配的全部规则；用平台抓取诊断确认能到达三个试点深链。记录变更前后正文与时间。[Cloudflare 说明](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/) |
+| Cloudflare 边缘规则 | 在 folio.example 区域检查生成 robots 的 Bot Preference Sync、AI Crawl Control 和自定义 WAF。允许百度的搜索抓取，保留其余既定训练/代理政策；如托管规则不能逐项覆盖，先保存现行策略，再用可维护的等效规则替代。避免按任意自报 UA 放行防火墙 | 从公网重取 robots，核对 Baiduspider 匹配的全部规则；用平台抓取诊断确认能到达三个试点深链。记录变更前后正文与时间。[Cloudflare 说明](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/) |
 | 百度搜索资源平台 | 站点持有人添加正式 HTTPS 站点，按账户界面执行可用验权方式，授运营只读权限。验权后检查抓取诊断和实际可用的链接提交入口 | 已验证站点、抓取时间、状态、示例 URL；没有数据时记录待观察。[平台入口](https://zy.baidu.com/) |
-| Google Search Console / DNS | 对 codeiy.com 添加 Domain property，在权威 DNS 设置账户生成的验证记录并保留。提交正式 sitemap，检查章节、原创故事和角色样本 | 属性验证结果、sitemap 读取时间、URL 检查状态及 Google 选择的 canonical。[所有权验证](https://support.google.com/webmasters/answer/9008080) |
+| Google Search Console / DNS | 对 folio.example 添加 Domain property，在权威 DNS 设置账户生成的验证记录并保留。提交正式 sitemap，检查章节、原创故事和角色样本 | 属性验证结果、sitemap 读取时间、URL 检查状态及 Google 选择的 canonical。[所有权验证](https://support.google.com/webmasters/answer/9008080) |
 | Bing Webmaster Tools | 登录后导入已验证 GSC 资源，或按 Bing 提供的 DNS/文件方式单独验证。提交同一 sitemap | 已验证资源、sitemap 状态与 URL Inspection 结果。[Bing 官方流程](https://blogs.bing.com/webmaster/2025/6/Start-Using-Bing-Webmaster-Tools-to-Improve-Your-Site-Visibility/) |
 
 搜索侧无需向 H5 放入管理凭据，也无需新域名。提交成功、已抓取、已索引、获得展示和点击分别记录；尚未取得任何引擎后台的真实读数。
@@ -47,7 +47,7 @@
 
 ## D3–9 验权与抓取放行准备（11 月 29 日提前只读复核）
 
-**全站百度抓取与 robots 自管迁移复核（11 月 29 日 12:53，北京时间）。** 本次范围更新为仅在 `www.codeiy.com` 上允许 Baiduspider 抓取 sitemap 与全部公开网页，替代前述四条试点规则。Cloudflare DNS 显示 14 条记录，其中八个代理主机实测均返回 HTTP 200 和托管 robots：`codeiy.com`、`www.codeiy.com`、`a.codeiy.com`、`animeapi.codeiy.com`、`animeimg.codeiy.com`、`img.codeiy.com`、`player-origin.codeiy.com` 和 `player-preview.codeiy.com`。逐主机快照、草案和 SHA-256 清单留在本机 `~/.local/share/folio/release-candidates/robots-migration-20261129-125309/`。七台非正式站草案与当前公网字节完全相同。正式站草案仅将唯一 Baiduspider 组的 `Disallow: /` 改为 `Allow: /`，保留 sitemap、其他爬虫指令和内容信号。
+**全站百度抓取与 robots 自管迁移复核（11 月 29 日 12:53，北京时间）。** 本次范围更新为仅在 `www.folio.example` 上允许 Baiduspider 抓取 sitemap 与全部公开网页，替代前述四条试点规则。Cloudflare DNS 显示 14 条记录，其中八个代理主机实测均返回 HTTP 200 和托管 robots：`folio.example`、`www.folio.example`、`a.folio.example`、`animeapi.folio.example`、`animeimg.folio.example`、`img.folio.example`、`player-origin.folio.example` 和 `player-preview.folio.example`。逐主机快照、草案和 SHA-256 清单留在本机 `~/.local/share/folio/release-candidates/robots-migration-20261129-125309/`。七台非正式站草案与当前公网字节完全相同。正式站草案仅将唯一 Baiduspider 组的 `Disallow: /` 改为 `Allow: /`，保留 sitemap、其他爬虫指令和内容信号。
 
 **切换条件未满足。** 此区域的 Training 为 `Disallow`，Bot Preference Sync 已启用。Cloudflare 文档说明两者配合也会对训练爬虫执行边缘拦截，并排除搜索和训练混用的爬虫。自管文本可维持声明，无法替代边缘执行。需先在测试区域验证等效拦截方案，包含专用训练爬虫与混用爬虫的行为，然后验证八个主机均能独立提供对应文件。本轮未切换、未消耗百度诊断或提交配额。[Cloudflare 爬虫政策](https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/)
 
@@ -55,7 +55,7 @@
 
 **百度首轮抓取试点复核。** 正式站仍在百度「站点管理」中，普通收录的手动入口可用，界面显示每次最多 20 条，未显示当日剩余额度。本轮没有消耗诊断或提交配额。Cloudflare 域名的 Bot Preference Sync 已启用，Training 为 `Disallow`，单爬虫 Baidu 拦截开关关闭。公网 robots 中的 `Baiduspider` 全站禁止来自托管段。当前面板没有路径级 robots 编辑项，源站追加规则会排在托管禁令之后。按百度公开文档的顺序匹配说明，不依赖相互冲突的重复爬虫组。未变更生产规则，逐条诊断与提交待精确规则生效。[Cloudflare 托管规则](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/) · [百度匹配说明](https://www.baidu.com/search/robots_english.html)
 
-**精确规则草案。** 仅在 `www.codeiy.com/robots.txt` 的唯一 `Baiduspider` 组中，将下列四条规则置于 `Disallow: /` 之前。若需从 Cloudflare 区域托管切换为自管，先另审迁移范围，盘点区内相关主机并证明非百度策略等效。上线前保存原始公网 robots 和托管设置。上线后先检查四条路径与相邻未放行路径，再在百度 robots 工具核对生效内容，逐条执行抓取诊断。只有返回对应阅读正文的页面才进入手动提交，并记录实际回执。
+**精确规则草案。** 仅在 `www.folio.example/robots.txt` 的唯一 `Baiduspider` 组中，将下列四条规则置于 `Disallow: /` 之前。若需从 Cloudflare 区域托管切换为自管，先另审迁移范围，盘点区内相关主机并证明非百度策略等效。上线前保存原始公网 robots 和托管设置。上线后先检查四条路径与相邻未放行路径，再在百度 robots 工具核对生效内容，逐条执行抓取诊断。只有返回对应阅读正文的页面才进入手动提交，并记录实际回执。
 
 ```text
 User-agent: Baiduspider
@@ -70,19 +70,19 @@ Disallow: /
 
 **百度验证文件撤回（11 月 29 日 12:46，北京时间）。** 按持有人要求撤下文件、构建复制步骤和 Nginx 精确路由。H5 构建通过且产物不含该文件，入口节点 `nginx -t` 通过后重载，公网验证地址返回 404。原文件与验证时配置保存在原发布备份目录（`withdrawn.html`、`routes.after`），需要恢复时须重新检查后台验证状态。百度定期复查，删除验证文件可能使验权失效。公网 robots 摘要与撤回前一致，Baiduspider 仍禁止抓取，sitemap 仍列出 507 个 URL 和三条试点落点。抓取放行与提交待另审。[百度网站验证手册](https://ziyuan.baidu.com/college/courseinfo?id=267&page=1)
 
-**百度验权回执（11 月 29 日，北京时间）。** `https://www.codeiy.com/` 已通过百度文件验证，并在当前账号的站点管理中核对到正式站。H5 构建只额外复制百度下发的验证文件，入口节点 Nginx 为该文件设置精确路由。12:42 重载前 `nginx -t` 通过，公网 GET 返回 200 且正文与原文件逐字节一致。百度首次报告无法连接，重试后显示验证成功。后续发布需保留验证文件和路由。发布前路由备份位于入口节点 `/var/lib/player-edge-prod/baidu-verification.Tn8aBJuU/routes.before`。若需回滚，恢复该路由备份，将验证文件移出站点根目录，执行 `nginx -t` 后重载，再复测 `/readyz`、sitemap 和公开落点。撤回验证文件可能导致百度复查失效。公网 robots 在发布前后逐字节一致。[百度站点管理](https://ziyuan.baidu.com/site/index)
+**百度验权回执（11 月 29 日，北京时间）。** `https://www.folio.example/` 已通过百度文件验证，并在当前账号的站点管理中核对到正式站。H5 构建只额外复制百度下发的验证文件，入口节点 Nginx 为该文件设置精确路由。12:42 重载前 `nginx -t` 通过，公网 GET 返回 200 且正文与原文件逐字节一致。百度首次报告无法连接，重试后显示验证成功。后续发布需保留验证文件和路由。发布前路由备份位于入口节点 `/var/lib/player-edge-prod/baidu-verification.Tn8aBJuU/routes.before`。若需回滚，恢复该路由备份，将验证文件移出站点根目录，执行 `nginx -t` 后重载，再复测 `/readyz`、sitemap 和公开落点。撤回验证文件可能导致百度复查失效。公网 robots 在发布前后逐字节一致。[百度站点管理](https://ziyuan.baidu.com/site/index)
 
 按 D1 为 11 月 29 日计，D3–9 对应 12 月 1–7 日。三平台的账户内所有权状态均为**待持有人核实**。本次仅获取公开证据；尚无所选资源的已登录后台回执、Cloudflare 规则 ID、优先级或安全事件导出。
 
 | 平台 | 当次证据 | 持有人下一步与待审批记录 |
 | --- | --- | --- |
-| GSC | 公共 DNS 解析器查询 codeiy.com 根 TXT 成功、无返回记录；首页原始 HTML 未发现 Google 验证标签。其他验证方式及 URL 前缀资源仍可能存在。 | 用已有 Google 账号查看 codeiy.com 域名资源及 www 的 HTTPS 前缀资源，记录资源名、当前角色和所有权状态。已有所有者优先授只读权限。若域名资源确需 DNS 验证，提交一条待批 TXT，主机 @，值逐字取该账号生成的 google-site-verification 值，TTL 自动。成功后保留记录。[官方验权说明](https://support.google.com/webmasters/answer/9008080) |
+| GSC | 公共 DNS 解析器查询 folio.example 根 TXT 成功、无返回记录；首页原始 HTML 未发现 Google 验证标签。其他验证方式及 URL 前缀资源仍可能存在。 | 用已有 Google 账号查看 folio.example 域名资源及 www 的 HTTPS 前缀资源，记录资源名、当前角色和所有权状态。已有所有者优先授只读权限。若域名资源确需 DNS 验证，提交一条待批 TXT，主机 @，值逐字取该账号生成的 google-site-verification 值，TTL 自动。成功后保留记录。[官方验权说明](https://support.google.com/webmasters/answer/9008080) |
 | Bing | 首页未发现 msvalidate.01；/BingSiteAuth.xml 返回 404。GSC 导入或 DNS 验证的状态未知。 | 先查 Bing 站点列表、权限及最近 sitemap 状态。若缺站点，优先提请从已验证 GSC 导入；若选独立 DNS 验证，将 Bing 当次给出的 CNAME 主机、目标和 TTL 单列送审。[官方操作说明](https://blogs.bing.com/webmaster/2025/6/Start-Using-Bing-Webmaster-Tools-to-Improve-Your-Site-Visibility/) |
-| 百度 | 首页未发现 baidu-site-verification。公开门户显示登录入口；现有站点所有者、验证方式和后台抓取结果未知。 | 登录搜索资源平台查看 https://www.codeiy.com 的站点归属。确需新验证时，按后台实际可选方式提供验证文件及路径，或 DNS 类型、主机、目标和 TTL，取得批准再部署。[百度搜索资源平台](https://zy.baidu.com/) |
+| 百度 | 首页未发现 baidu-site-verification。公开门户显示登录入口；现有站点所有者、验证方式和后台抓取结果未知。 | 登录搜索资源平台查看 https://www.folio.example 的站点归属。确需新验证时，按后台实际可选方式提供验证文件及路径，或 DNS 类型、主机、目标和 TTL，取得批准再部署。[百度搜索资源平台](https://zy.baidu.com/) |
 
-**Cloudflare 当前效果。** 公开 NS 为 fish.ns.cloudflare.com、luke.ns.cloudflare.com。公网 robots 摘要为 a9e0f1520045df5da90be50c866dce90b9aa0537a18a61ef528066e808458d93。Cloudflare Managed Content 中 Baiduspider 专属组禁止全站，末尾源站通用组允许抓取并声明 sitemap。托管 robots 表达爬取偏好；是否还有 WAF 拦截或挑战须由持有人查看 Bot Preference Sync、AI Crawl Control、WAF 和安全事件。当前 sitemap 有 507 个不同 URL，三部试点落点均在列。[公网 robots](https://www.codeiy.com/robots.txt) · [公网 sitemap](https://www.codeiy.com/sitemap.xml) · [Cloudflare 托管规则说明](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)
+**Cloudflare 当前效果。** 公开 NS 由 DNS 服务商托管。公网 robots 摘要为 a9e0f1520045df5da90be50c866dce90b9aa0537a18a61ef528066e808458d93。Cloudflare Managed Content 中 Baiduspider 专属组禁止全站，末尾源站通用组允许抓取并声明 sitemap。托管 robots 表达爬取偏好；是否还有 WAF 拦截或挑战须由持有人查看 Bot Preference Sync、AI Crawl Control、WAF 和安全事件。当前 sitemap 有 507 个不同 URL，三部试点落点均在列。[公网 robots](https://www.folio.example/robots.txt) · [公网 sitemap](https://www.folio.example/sitemap.xml) · [Cloudflare 托管规则说明](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)
 
-**百度放行范围（待批）。** 首轮仅验证 www.codeiy.com 的 sitemap 和三条公开路径：章鱼哔终章 /work/takopi-ona-2025/chapter/to-all-of-you、火影 /work/naruto-tv-2002/character/kakashi、星际牛仔 /work/cowboy-bebop-tv/chapter/ballad-of-fallen-angels。拟在百度专属组保留默认禁止，增加上述精确路径允许项。持有人先确认托管配置能表达该粒度；若只能全站切换或连带影响训练类爬虫，另提等效规则差异供审。若真实百度抓取诊断命中独立 WAF 规则，留时间、请求标识及命中规则，再讨论经验证的爬虫身份、指定主机及路径的 GET/HEAD 例外。无需改变网站 A/AAAA、Tunnel 或登录/API 路由。
+**百度放行范围（待批）。** 首轮仅验证 www.folio.example 的 sitemap 和三条公开路径：章鱼哔终章 /work/takopi-ona-2025/chapter/to-all-of-you、火影 /work/naruto-tv-2002/character/kakashi、星际牛仔 /work/cowboy-bebop-tv/chapter/ballad-of-fallen-angels。拟在百度专属组保留默认禁止，增加上述精确路径允许项。持有人先确认托管配置能表达该粒度；若只能全站切换或连带影响训练类爬虫，另提等效规则差异供审。若真实百度抓取诊断命中独立 WAF 规则，留时间、请求标识及命中规则，再讨论经验证的爬虫身份、指定主机及路径的 GET/HEAD 例外。无需改变网站 A/AAAA、Tunnel 或登录/API 路由。
 
 **验收与回滚。** 修改前保存各记录的类型、名称、值、TTL，以及边缘策略导出、规则顺序和公网 robots。批准后分别验证 DNS 解析和平台所有权；再用平台抓取诊断检查三个 URL 的状态、正文及 canonical，记录 sitemap 读取、索引和展示日期。若影响其他爬虫、私有路径或公开阅读，撤回新增例外，恢复原策略与顺序，重取 robots 并对比摘要、复测三页。错误 DNS 记录只撤销本批新增项，曾修改的记录恢复旧值与 TTL；撤销已生效的所有权证明前先核对对现有所有者的影响。本轮未提交 sitemap 或执行配置变更。
 

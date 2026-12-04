@@ -10,7 +10,7 @@
 
 ### 公开内容有多少
 
-以正式读者能访问的内容地址为单位，同一类按完整 href 去重，角色按作品版本计。首页精选、知识库基础档案、制作队列与读者发布目录有不同口径。以下是公开读模型快照；接口按次读取，发布期间没有跨请求的一致事务。[发现目录](https://www.codeiy.com/api/v1/knowledge/discovery) · [首页作品入口](https://www.codeiy.com/api/v1/knowledge/worlds) · [公开 sitemap](https://www.codeiy.com/sitemap.xml)
+以正式读者能访问的内容地址为单位，同一类按完整 href 去重，角色按作品版本计。首页精选、知识库基础档案、制作队列与读者发布目录有不同口径。以下是公开读模型快照；接口按次读取，发布期间没有跨请求的一致事务。[发现目录](https://www.folio.example/api/v1/knowledge/discovery) · [首页作品入口](https://www.folio.example/api/v1/knowledge/worlds) · [公开 sitemap](https://www.folio.example/sitemap.xml)
 
 | 内容 | 10:42 快照 | 核对依据 |
 | --- | ---: | --- |
@@ -21,7 +21,7 @@
 
 10:40:45 的 sitemap 有 264 项；10:42:07 的有 276 项，后者含 4 个目录入口、25 个作品、69 个角色、88 个章节和 90 个场景。10:42:08 的 discovery 与后者交叉核对，4 个原创故事为 night-courier、last-ferry、unsent-letter、lighthouse。首轮逐作品检查与较早 sitemap 相差 9 个地址，复查时其中 3 组第三方章节和场景已出现。两次响应差异的原因未核实。不要将短时差额登记成永久漏页。第二次 sitemap 解压正文 SHA-256 为 `572fbf08de4b4ec5bf3887767e52f62d435162667f136baa393e6695ba0f4708`。
 
-**内容完整度。** 首轮逐部读取作品总览，24/25 有非空 reader_intro 和 completed_scope。对首轮目录与总览合并得到的 85 个第三方章节逐个读取详情，85/85 按页面选择正文的逻辑能取得非空文本，都有关联场景和 accepted_art，64/85 有 next_chapter。每一部作品的末章也进入分母，不能将其余 21 篇直接算成断链。4 个原创故事的入口返回 HTML，使用独立的前端故事目录。《星际牛仔》当时有 10 个章节入口，《火影忍者》有 5 个；这些数量表示站内导读范围。[正文选择逻辑](../../apps/web/src/features/reader/chapter-reading.ts) · [原创目录](../../apps/web/src/features/post/catalog.ts) · [星际牛仔总览](https://www.codeiy.com/api/v1/knowledge/worlds/cowboy-bebop-tv)
+**内容完整度。** 首轮逐部读取作品总览，24/25 有非空 reader_intro 和 completed_scope。对首轮目录与总览合并得到的 85 个第三方章节逐个读取详情，85/85 按页面选择正文的逻辑能取得非空文本，都有关联场景和 accepted_art，64/85 有 next_chapter。每一部作品的末章也进入分母，不能将其余 21 篇直接算成断链。4 个原创故事的入口返回 HTML，使用独立的前端故事目录。《星际牛仔》当时有 10 个章节入口，《火影忍者》有 5 个；这些数量表示站内导读范围。[正文选择逻辑](../../apps/web/src/features/reader/chapter-reading.ts) · [原创目录](../../apps/web/src/features/post/catalog.ts) · [星际牛仔总览](https://www.folio.example/api/v1/knowledge/worlds/cowboy-bebop-tv)
 
 **来源和权利。** 85 篇第三方章节均有 research 及执行身份，公开详情中只有 2 篇具有非空顶层 attribution。阅读组件仅在没有 research 时渲染该处 Sources；research 段落另有 cites 字段。accepted_art 表示制作流程已选图。这些字段不能证明每段分析的事实准确性、图片授权或渠道再发布权。现有 original/external 和 original/editorial_guide 区分作品归属和阅读类型。外发前仍需逐篇标明原创、第三方事实或独立分析，并由人工核对来源 URL、证据、作者或生成方式、审核记录及图片授权范围。[共享契约](../../packages/shared/knowledge.ts) · [章节展示](../../apps/web/src/features/worlds/pages.tsx)
 
@@ -36,7 +36,7 @@
 | sitemap 与更新时间 | XML 200，无 lastmod；生成器从 homeWorlds 遍历作品，仅接受 /work/ 路径，随后添加 4 个目录地址 | 4 个 /story/ 与 /character/mio 持续缺失；若发布范围超出首页集合，需重新验证枚举来源。更新时间应取实际发布修订 |
 | 内链与图片 | 渲染后能沿目录、章节、场景和段落链接导航；作品目录样本 27/27 个 img 的 alt 为空，角色页为 4/5 | 逐图区分装饰图、已由同一链接文字说明的封面、需单独描述的剧情图 |
 
-[线上 robots](https://www.codeiy.com/robots.txt) · [Reader API](../../apps/web/src/reader-api.ts) · [网关回退](../../deploy/gateway/nginx/routes.conf) · [sitemap 实现](../../apps/web/src/features/seo/sitemap.server.ts) · [内容页 head](../../apps/web/src/features/seo/world.ts)
+[线上 robots](https://www.folio.example/robots.txt) · [Reader API](../../apps/web/src/reader-api.ts) · [网关回退](../../deploy/gateway/nginx/routes.conf) · [sitemap 实现](../../apps/web/src/features/seo/sitemap.server.ts) · [内容页 head](../../apps/web/src/features/seo/world.ts)
 
 **加载性能。** 在同一桌面 Chrome 临时会话中顺序直达各页，模拟手机视口，无网络限速，一页一次。导航开始至首字节 / 首次内容绘制（秒）分别为：首页 0.53 / 3.44，作品目录 0.44 / 1.99，潮汐邮局总览 4.38 / 7.62，红邮筒场景 0.49 / 1.52，芙兰达角色页 0.43 / 1.56。上述页面文档宽度均为 390px。FCP 可能早于正文出现；样本混合了首次资源加载和复用，尚无大陆真机分位数、LCP、INP、CLS 或线上读者性能基线。
 
@@ -50,7 +50,7 @@
 | 登录 → 跨设备续读 | 正式登录页可见邮箱验证码入口。源码中访客收藏和阅读位置写 localStorage，登录态由同源 reader-auth 读写；数据库有 reader_bookmarks、reader_positions 和 reader_sessions。本轮没有发送验证码、登录或进行双设备写入，因此端到端同步待验 |
 | 回访 | 书架、最近章节、百分比及段落锚点提供续读入口；没有观察到能将一次有效阅读与次日或次周回访相连的分析记录 |
 
-[实测章节](https://www.codeiy.com/work/cowboy-bebop-tv/chapter/asteroid-blues) · [酒吧场景](https://www.codeiy.com/work/cowboy-bebop-tv/scene/bar-visit) · [账户与收藏](../../apps/web/src/features/reader/account.ts) · [进度保存与恢复](../../apps/web/src/features/post/progress.tsx)
+[实测章节](https://www.folio.example/work/cowboy-bebop-tv/chapter/asteroid-blues) · [酒吧场景](https://www.folio.example/work/cowboy-bebop-tv/scene/bar-visit) · [账户与收藏](../../apps/web/src/features/reader/account.ts) · [进度保存与恢复](../../apps/web/src/features/post/progress.tsx)
 
 ### 数据、日志与运营能力
 

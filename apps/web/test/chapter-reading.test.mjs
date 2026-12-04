@@ -29,7 +29,7 @@ test('chapter selection preserves the H5 markup and native blocks contracts', as
   const scene = { key: 'scene', text: 'SCENE TEXT', anchors: ['passage-pier', 'old-pier'] }
   const frozen = { key: 'final', text: 'FINAL TEXT', anchors: ['published-anchor'] }
   const research = { paragraphs: [{ text: 'FIRST GUIDE' }, { text: 'SECOND GUIDE' }] }
-  const image = 'https://img.codeiy.com/i/' + 'a'.repeat(64)
+  const image = 'https://img.folio.example/i/' + 'a'.repeat(64)
   const art = { block: 'final', anchor: 'plate', name: '插画', image }
   const fetch = t.mock.method(globalThis, 'fetch')
 

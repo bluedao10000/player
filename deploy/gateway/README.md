@@ -1,6 +1,6 @@
 # Folio 公网 Nginx
 
-`www.codeiy.com` 由入口节点 Nginx 提供 Vite 构建的 SPA。业务节点运行 Gin、Reader API 和图片库。公开响应式 WebP 由 Cloudflare Worker 从私有 R2 桶读取，原图和自定义转换请求经 `img.codeiy.com` 回源。图片管理只在业务节点受限网络使用。旧工作台和编辑路径返回 404。[R2 发布与回填](../cloudflare/published-images/README.md)
+`www.folio.example` 由入口节点 Nginx 提供 Vite 构建的 SPA。业务节点运行 Gin、Reader API 和图片库。公开响应式 WebP 由 Cloudflare Worker 从私有 R2 桶读取，原图和自定义转换请求经 `img.folio.example` 回源。图片管理只在业务节点受限网络使用。旧工作台和编辑路径返回 404。[R2 发布与回填](../cloudflare/published-images/README.md)
 
 ## 部署前准备
 
@@ -64,9 +64,9 @@ deploy/gateway/scripts/deploy.sh native /etc/folio-edge/settings
 
 ```sh
 deploy/gateway/tests/smoke.sh
-curl -fsS https://www.codeiy.com/readyz
-curl -fsS https://img.codeiy.com/readyz
-curl -sSI "https://img.codeiy.com/i/$PUBLIC_IMAGE_SHA?format=webp&w=600"
+curl -fsS https://www.folio.example/readyz
+curl -fsS https://img.folio.example/readyz
+curl -sSI "https://img.folio.example/i/$PUBLIC_IMAGE_SHA?format=webp&w=600"
 ```
 
 公网验收应在移动端直达章节和场景并核对段落回跳。用真实样本核对响应摘要、图片缓存命中、登录与支付回调，并确认两个域名对外提供完整证书链。访问日志记录规范化路径、上游状态、耗时与缓存状态。

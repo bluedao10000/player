@@ -39,7 +39,7 @@ export const topics = {
   },
 } as const
 export type Work = keyof typeof topics
-export const site = 'https://www.codeiy.com'
+export const site = 'https://www.folio.example'
 
 export async function collect(work: Work, signal: AbortSignal) {
   const topic = topics[work]

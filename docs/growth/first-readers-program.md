@@ -30,7 +30,7 @@
 
 含 2025 年动画终章剧透。想理清这个结尾，可以先问一个具体的问题：第 5 集标题里的「2022年的你」，和第 6 集标题里的「2016年的你们」，各在对谁说话？
 
-先读第 5 集，再读终章。终章把视线移到六年后的文具店。小静和真理奈注意到一支像章鱼的笔。前一集留下的是时间顺序的问题，这个场景给我们的是两个人此刻如何面对彼此。我的读法是，这支笔让两个人有了开口的机会；至于她们记起了什么，值得留给观众自己判断。想核对这个区别，可以打开文具店场景，再点「回到章节」读它前后的一段。 [第 5 集](https://www.codeiy.com/work/takopi-ona-2025/chapter/to-you-in-2022) · [终章文具店](https://www.codeiy.com/work/takopi-ona-2025/scene/stationery-shop) · [TBS 官方分集资料](https://www.tbs.co.jp/anime/takopi_project/series/story/index.html)
+先读第 5 集，再读终章。终章把视线移到六年后的文具店。小静和真理奈注意到一支像章鱼的笔。前一集留下的是时间顺序的问题，这个场景给我们的是两个人此刻如何面对彼此。我的读法是，这支笔让两个人有了开口的机会；至于她们记起了什么，值得留给观众自己判断。想核对这个区别，可以打开文具店场景，再点「回到章节」读它前后的一段。 [第 5 集](https://www.folio.example/work/takopi-ona-2025/chapter/to-you-in-2022) · [终章文具店](https://www.folio.example/work/takopi-ona-2025/scene/stationery-shop) · [TBS 官方分集资料](https://www.tbs.co.jp/anime/takopi_project/series/story/index.html)
 
 ### 小红书 · 三张图文卡草稿
 
@@ -40,7 +40,7 @@
 2. 第二张写「第 4 集｜规则」。卡卡西拿出两个铃铛。停在这里想一想：如果只想着自己过关，另外两个人会变成什么？
 3. 第三张写「第 5 集｜午饭」。再看他们如何对待没饭吃的队友。我把这一幕读作前面那道题的另一种答法。你从哪一步开始改主意？
 
-配文末尾放「在 Folio 搜卡卡西，从角色页进第 4 集」。设计只画铃铛和饭盒的自制线图。 [角色入口](https://www.codeiy.com/work/naruto-tv-2002/character/kakashi) · [午饭原段](https://www.codeiy.com/work/naruto-tv-2002/chapter/kakashis-decision#passage-shared-lunch) · [动画官网](https://naruto-official.com/en/anime/naruto1/list/01_229)
+配文末尾放「在 Folio 搜卡卡西，从角色页进第 4 集」。设计只画铃铛和饭盒的自制线图。 [角色入口](https://www.folio.example/work/naruto-tv-2002/character/kakashi) · [午饭原段](https://www.folio.example/work/naruto-tv-2002/chapter/kakashis-decision#passage-shared-lunch) · [动画官网](https://naruto-official.com/en/anime/naruto1/list/01_229)
 
 ### 知乎 · 回答草稿
 
@@ -48,7 +48,7 @@
 
 含 1998 TV 版第 5 集剧透。可以先把这一段分成两个问题。斯派克在哪里？在教堂，坠落发生在彩窗前。画面让观众联想到什么时候？镜头在坠落过程中插入过去的片段，把眼前这场交锋和他此前的生活放在一起。
 
-我的理解是，坠落给了观众一段重新看待斯派克的时间。单看这一集，能说清楚的是剪接出现在哪里。要判断往事的完整顺序，只靠这几段闪回还不够。重读时可以从彩窗场景点回章节，先找回交锋发生的位置，再决定你会把哪一段记作他的回忆。 [彩窗场景](https://www.codeiy.com/work/cowboy-bebop-tv/scene/cathedral-window) · [作品官方分集](https://www.cowboy-bebop.net/story/)
+我的理解是，坠落给了观众一段重新看待斯派克的时间。单看这一集，能说清楚的是剪接出现在哪里。要判断往事的完整顺序，只靠这几段闪回还不够。重读时可以从彩窗场景点回章节，先找回交锋发生的位置，再决定你会把哪一段记作他的回忆。 [彩窗场景](https://www.folio.example/work/cowboy-bebop-tv/scene/cathedral-window) · [作品官方分集](https://www.cowboy-bebop.net/story/)
 
 ### B 站 · 约 35 秒口播草稿
 
@@ -61,7 +61,7 @@
 | 16–27 秒 | 饭盒线图，文字卡切到第 5 集 | 「把下一集分享午饭的场景接上。我的理解是，他们怎么对待队友，才让前面那道题有了答案。」 |
 | 27–35 秒 | 自制两行目录「铃铛／午饭」 | 「简介里放了两处原段。你是在哪一幕看出卡卡西想考什么的？」 |
 
-简介附 [铃铛原段](https://www.codeiy.com/work/naruto-tv-2002/chapter/survival-test#passage-two-bells) · [午饭原段](https://www.codeiy.com/work/naruto-tv-2002/chapter/kakashis-decision#passage-shared-lunch) · [动画官方分集](https://naruto-official.com/en/anime/naruto1/list/01_229)。
+简介附 [铃铛原段](https://www.folio.example/work/naruto-tv-2002/chapter/survival-test#passage-two-bells) · [午饭原段](https://www.folio.example/work/naruto-tv-2002/chapter/kakashis-decision#passage-shared-lunch) · [动画官方分集](https://naruto-official.com/en/anime/naruto1/list/01_229)。
 
 ## 招募、访谈与计数
 
@@ -104,10 +104,10 @@ return_observed_at | return_trigger
 
 | 审阅项 | 首次分发口径 | 验收与依赖 |
 | --- | --- | --- |
-| 小红书 · 两个铃铛三张卡 | 先审三张自制文字卡和剧透提示。若发布位置允许可点击链接，落在第 4 集铃铛原段；口播或文字引导沿用「Folio 搜卡卡西」。 | 前者用章节到达与有效阅读衡量。站内搜索路线只有在可观测来源可信时才计入渠道，无法归因归为未知。[带渠道标记的铃铛原段](https://www.codeiy.com/work/naruto-tv-2002/chapter/survival-test?utm_source=xiaohongshu&utm_medium=social&utm_campaign=first-readers#passage-two-bells) |
-| B 站 · 35 秒铃铛口播 | 审自录人声、自制卡和简介。简介位置获准后，铃铛为主落点，午饭为补充。 | 首批内容做独立观察，B 站不计入当前三作品的正式渠道查询。记录平台展示及评论，章节到达以可复查汇总为准。[带渠道标记的铃铛原段](https://www.codeiy.com/work/naruto-tv-2002/chapter/survival-test?utm_source=bilibili&utm_medium=social&utm_campaign=first-readers#passage-two-bells) · [午饭原段](https://www.codeiy.com/work/naruto-tv-2002/chapter/kakashis-decision#passage-shared-lunch) |
-| 知乎 · 彩窗闪回 | 先审回答草稿，发布位置待核对实际提问和版本。正文先交代 TV 第 5 集及剧透，若允许附链接，以章节为主入口、彩窗为辅助。 | 以知乎来源的章节到达与有效阅读计数。故事事实和剪接解读分别保留。[带渠道标记的章节](https://www.codeiy.com/work/cowboy-bebop-tv/chapter/ballad-of-fallen-angels?utm_source=zhihu&utm_medium=social&utm_campaign=first-readers) · [彩窗场景](https://www.codeiy.com/work/cowboy-bebop-tv/scene/cathedral-window) |
-| Folio · 终章文具店 | 审现有稿件和引用，先留内部审阅。可在获批访谈中用公开章节和场景做阅读任务。 | 百度自然搜索实验另待抓取和发布审核。[终章](https://www.codeiy.com/work/takopi-ona-2025/chapter/to-all-of-you) · [文具店场景](https://www.codeiy.com/work/takopi-ona-2025/scene/stationery-shop) |
+| 小红书 · 两个铃铛三张卡 | 先审三张自制文字卡和剧透提示。若发布位置允许可点击链接，落在第 4 集铃铛原段；口播或文字引导沿用「Folio 搜卡卡西」。 | 前者用章节到达与有效阅读衡量。站内搜索路线只有在可观测来源可信时才计入渠道，无法归因归为未知。[带渠道标记的铃铛原段](https://www.folio.example/work/naruto-tv-2002/chapter/survival-test?utm_source=xiaohongshu&utm_medium=social&utm_campaign=first-readers#passage-two-bells) |
+| B 站 · 35 秒铃铛口播 | 审自录人声、自制卡和简介。简介位置获准后，铃铛为主落点，午饭为补充。 | 首批内容做独立观察，B 站不计入当前三作品的正式渠道查询。记录平台展示及评论，章节到达以可复查汇总为准。[带渠道标记的铃铛原段](https://www.folio.example/work/naruto-tv-2002/chapter/survival-test?utm_source=bilibili&utm_medium=social&utm_campaign=first-readers#passage-two-bells) · [午饭原段](https://www.folio.example/work/naruto-tv-2002/chapter/kakashis-decision#passage-shared-lunch) |
+| 知乎 · 彩窗闪回 | 先审回答草稿，发布位置待核对实际提问和版本。正文先交代 TV 第 5 集及剧透，若允许附链接，以章节为主入口、彩窗为辅助。 | 以知乎来源的章节到达与有效阅读计数。故事事实和剪接解读分别保留。[带渠道标记的章节](https://www.folio.example/work/cowboy-bebop-tv/chapter/ballad-of-fallen-angels?utm_source=zhihu&utm_medium=social&utm_campaign=first-readers) · [彩窗场景](https://www.folio.example/work/cowboy-bebop-tv/scene/cathedral-window) |
+| Folio · 终章文具店 | 审现有稿件和引用，先留内部审阅。可在获批访谈中用公开章节和场景做阅读任务。 | 百度自然搜索实验另待抓取和发布审核。[终章](https://www.folio.example/work/takopi-ona-2025/chapter/to-all-of-you) · [文具店场景](https://www.folio.example/work/takopi-ona-2025/scene/stationery-shop) |
 
 **首批邀请拟定为 3 人。** 获批后优先从自愿反馈的读者中按三部作品各试约 1 人，兼顾初看和重看。负责人审核上文邀请文字、渠道和对象范围后再发。每人先从自己的真实问题开始。主持人记是否独立找到正文、是否成功回到原段、离开后能否接着读，以及首次卡在哪一步。首批复盘后再决定是否扩到计划中的 10–15 人。3 人是批次配额，实际邀请、接受和访谈仍为 0。
 

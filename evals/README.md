@@ -10,7 +10,7 @@
 - **评**：事实是否只来自证据、问题前提错误时会不会顺着编、证据不足时会不会补动机、语气是否像读者助手、JSON 契约与引用 ID 是否成立。
 - **不评**：检索召回和工具选择（`resolve_entity`、`get_context`、`get_timeline`）。这里把工具结果固定为章节的 `reader_passages`，所以检索质量下降不会体现在分数里。
 
-证据卡来自线上公开知识库（`https://www.codeiy.com/api/v1/knowledge/worlds/<work>/chapters/<chapter>`），
+证据卡来自线上公开知识库（`https://www.folio.example/api/v1/knowledge/worlds/<work>/chapters/<chapter>`），
 首次运行缓存在 `.cache/`，与读者实际读到的段落一致。
 
 ## 运行

@@ -26,8 +26,8 @@ options = parser.parse_args()
 path_pattern = r"/[a-zA-Z0-9_./-]+"
 hostname = r"[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?"
 settings = {
-    "PUBLIC_HOST": setting("PUBLIC_HOST", hostname, "www.codeiy.com"),
-    "ACCOUNT_HOST": setting("ACCOUNT_HOST", hostname, "r.codeiy.com"),
+    "PUBLIC_HOST": setting("PUBLIC_HOST", hostname, "www.folio.example"),
+    "ACCOUNT_HOST": setting("ACCOUNT_HOST", hostname, "r.folio.example"),
     "API_UPSTREAM": endpoint("API_UPSTREAM"),
     "READER_API_UPSTREAM": endpoint("READER_API_UPSTREAM"),
     "IMAGE_UPSTREAM": endpoint("IMAGE_UPSTREAM"),
@@ -53,7 +53,7 @@ settings["NGINX_WORKER_USER"] = setting(
 for name in ("HTTP_LISTEN", "HTTPS_LISTEN"):
     if not 1 <= int(settings[name].rsplit(":", 1)[-1]) <= 65535:
         raise SystemExit(f"Invalid port in {name}")
-if settings["PUBLIC_HOST"] == "img.codeiy.com":
+if settings["PUBLIC_HOST"] == "img.folio.example":
     raise SystemExit("PUBLIC_HOST must differ from the image host")
 
 settings.update(PUBLIC_READ_UPSTREAM_CONFIG="", PUBLIC_READ_TLS_CONFIG="",

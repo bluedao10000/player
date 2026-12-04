@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-const imageOrigin = "https://img.codeiy.com"
+const imageOrigin = "https://img.folio.example"
 
 func publishImage(ctx context.Context, sha string, data []byte) error {
 	base, err := url.Parse(os.Getenv("IMAGE_ADMIN_URL"))

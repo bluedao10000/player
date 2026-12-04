@@ -7,7 +7,7 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-API = "https://www.codeiy.com/api/v1/knowledge/worlds"
+API = "https://www.folio.example/api/v1/knowledge/worlds"
 WORKS = {"cowboy-bebop-tv": "bebop", "naruto-tv-2002": "naruto", "tidepost": "tide"}
 
 

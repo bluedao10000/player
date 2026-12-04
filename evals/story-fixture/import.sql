@@ -7,7 +7,7 @@ BEGIN
 END $$;
 CREATE TEMP VIEW sample_worlds AS SELECT doc, doc->'overview'->'work' w,digest FROM samples;
 INSERT INTO knowledge_sources(name,type,repository_url,data_url,check_url,asset_name)
-SELECT 'benchmark-'||(w->>'slug'),'benchmark','public reader mirror','https://www.codeiy.com/api/v1/knowledge/worlds/'||(w->>'slug'),'test fixture','snapshot' FROM sample_worlds;
+SELECT 'benchmark-'||(w->>'slug'),'benchmark','public reader mirror','https://www.folio.example/api/v1/knowledge/worlds/'||(w->>'slug'),'test fixture','snapshot' FROM sample_worlds;
 INSERT INTO knowledge_sync_runs(source_id,status)
 SELECT id,'success' FROM knowledge_sources WHERE name LIKE 'benchmark-%';
 INSERT INTO knowledge_source_versions(source_id,version,checksum,metadata,run_id)
@@ -17,7 +17,7 @@ INSERT INTO works(id,canonical_title) SELECT (w->>'work_id')::uuid,w->>'title' F
 INSERT INTO world_releases SELECT v,(w->>'work_id')::uuid FROM worlds;
 INSERT INTO work_worlds(work_id,slug,version_id,name,edition,intro,cast_title,image,origin)
 SELECT (w->>'work_id')::uuid,w->>'slug',v,w->>'title',w->>'edition_label',w->>'intro',w->>'cast_title',w->>'hero_asset_key',w->>'origin' FROM worlds;
-INSERT INTO world_evidence SELECT v,'editorial',CASE WHEN w->>'origin'='original' THEN 'local:worlddata/tidepost.json' ELSE 'https://www.codeiy.com/api/v1/knowledge/worlds/'||(w->>'slug') END,CASE WHEN w->>'origin'='original' THEN 'manifest' ELSE 'public reader snapshot' END,digest FROM worlds;
+INSERT INTO world_evidence SELECT v,'editorial',CASE WHEN w->>'origin'='original' THEN 'local:worlddata/tidepost.json' ELSE 'https://www.folio.example/api/v1/knowledge/worlds/'||(w->>'slug') END,CASE WHEN w->>'origin'='original' THEN 'manifest' ELSE 'public reader snapshot' END,digest FROM worlds;
 INSERT INTO work_characters(v,slug,name,role,portrait,href,position,evidence)
 SELECT v,p->>'slug',p->>'name',p->>'role',p->>'portrait',p->>'href',n,'editorial' FROM worlds CROSS JOIN LATERAL jsonb_array_elements(doc->'overview'->'characters') WITH ORDINALITY AS people(p,n);
 CREATE TEMP VIEW chapters AS SELECT v,w->>'slug' work, c->'chapter' h,c,n::int position, c->'chapter'->>'slug' slug,(c->'chapter'->>'episode')::int ep,'benchmark-'||(w->>'slug')||'-'||(c->'chapter'->>'slug') topic FROM worlds CROSS JOIN LATERAL jsonb_array_elements(doc->'chapters') WITH ORDINALITY AS parts(c,n);

@@ -28,7 +28,7 @@ flowchart TB
   pi --> models
   pg -->|验收定稿与入选图| publish
   publish -->|Mesh 内网投递| online
-  readers -->|img.codeiy.com 经 Nginx 与私网| media
+  readers -->|img.folio.example 经 Nginx 与私网| media
   backup -->|Mesh 只读快照| pg
 %% readers | H5 与 iOS 共享公开阅读契约和段落锚点。 | apps/web/src/features/reader/ios-data.server.ts
 %% api | 在线 Gin 提供正式站公开读模型和读者业务。 | apps/api/internal/handler/knowledge/world_api.go

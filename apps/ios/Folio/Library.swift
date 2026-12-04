@@ -60,7 +60,7 @@ enum LibraryAPI {
         #if FOLIO_DEV
         let fallback = "http://127.0.0.1:4310"
         #else
-        let fallback = "https://www.codeiy.com"
+        let fallback = "https://www.folio.example"
         #endif
         if let override = ProcessInfo.processInfo.environment["FOLIO_SITE_URL"],
            let url = URL(string: override), url.host != nil, ["https", "http"].contains(url.scheme) {
@@ -71,7 +71,7 @@ enum LibraryAPI {
 
     static let accounts: URL = {
         #if FOLIO_SANDBOX
-        return URL(string: "https://ios-sandbox.codeiy.com")!
+        return URL(string: "https://ios-sandbox.folio.example")!
         #else
         return origin
         #endif
@@ -79,7 +79,7 @@ enum LibraryAPI {
 
     static func image(_ path: String?) -> URL? {
         guard let path, let url = URL(string: path),
-              url.scheme == "https", url.host == "img.codeiy.com", url.port == nil,
+              url.scheme == "https", url.host == "img.folio.example", url.port == nil,
               url.user == nil, url.password == nil, url.fragment == nil,
               url.path.range(of: #"^/i/([a-f0-9]{64}|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$"#,
                              options: .regularExpression) != nil else { return nil }

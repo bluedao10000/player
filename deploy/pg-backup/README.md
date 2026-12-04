@@ -15,7 +15,7 @@ pg_dump 与逐表计数使用同一导出快照。任务写入独立快照卷，
 
 ## 备份回执
 
-`backup-report` 每三分钟从本命名空间读取 `origin-backup` 的 Job 与容器结果，以 Kubernetes Job UID 写入业务节点制作库的 `backup_runs`。执行明细根据 Job 注解区分定时与手动触发，同一 Job 的 Kubernetes 重试算作一次执行。每个失败容器的结束时间与原因独立保存，后续重试成功仍可展开查看。新备份完成归档校验、独立库恢复、行数比对和切换后，由备份容器写入结构化回执。旧归档可在核对 Job 日志中的快照目录、校验和及两份行数清单后，将实测结果写入对应 Job 的 `folio.codeiy.com/verified-archive` 注解。核对成功 Job 时，同时检查是否收到校验回执。
+`backup-report` 每三分钟从本命名空间读取 `origin-backup` 的 Job 与容器结果，以 Kubernetes Job UID 写入业务节点制作库的 `backup_runs`。执行明细根据 Job 注解区分定时与手动触发，同一 Job 的 Kubernetes 重试算作一次执行。每个失败容器的结束时间与原因独立保存，后续重试成功仍可展开查看。新备份完成归档校验、独立库恢复、行数比对和切换后，由备份容器写入结构化回执。旧归档可在核对 Job 日志中的快照目录、校验和及两份行数清单后，将实测结果写入对应 Job 的 `folio.folio.example/verified-archive` 注解。核对成功 Job 时，同时检查是否收到校验回执。
 
 采集心跳随记录一起提交。可用心跳时间核对采集延迟。Mesh 或业务节点数据库中断时，采集器恢复后会补传 K3s 仍保留的 Job。若中断跨越 Job 的保留窗口，已被 Kubernetes 清理且未曾采集的执行需用节点归档单独核查。采集器只读取日志末尾并归类失败原因，原始日志保留在 Kubernetes。
 

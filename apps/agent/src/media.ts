@@ -206,12 +206,12 @@ async function configuredReference(j: Job): Promise<Result> {
     return { source: sources.map(r => r.source).join(' · '), reference, reference_sha: hash(await readFile(join(dir, reference))) }
   }
   const url = new URL(a.referenceURL)
-  const publishedPortrait = url.host === 'www.codeiy.com' && /^\/art\/portraits\/[a-f0-9]{64}\.webp$/.test(url.pathname) &&
+  const publishedPortrait = url.host === 'www.folio.example' && /^\/art\/portraits\/[a-f0-9]{64}\.webp$/.test(url.pathname) &&
     url.pathname.endsWith('/' + a.sourceSHA + '.webp')
   if (
     url.protocol !== 'https:' ||
     url.username || url.password ||
-    !((url.href === 'https://www.codeiy.com/art/bebop/spike.webp' && a.series === '星际牛仔')
+    !((url.href === 'https://www.folio.example/art/bebop/spike.webp' && a.series === '星际牛仔')
       || publishedPortrait
       || ['cmsapi-frontend.naruto-official.com', 'lain.bgm.tv'].includes(url.host)
       || (url.host === 'img2.animatetimes.com' && /^\/2026\/(07|08|09|10|11)\//.test(url.pathname))
@@ -245,7 +245,7 @@ async function configuredReference(j: Job): Promise<Result> {
       let res = await request(source)
       if (res.status === 404 && publishedPortrait) {
         await res.body?.cancel()
-        source = new URL('https://img.codeiy.com/i/' + a.sourceSHA)
+        source = new URL('https://img.folio.example/i/' + a.sourceSHA)
         res = await request(source)
       }
       if (!res.ok) throw Error('参考图 HTTP ' + res.status)

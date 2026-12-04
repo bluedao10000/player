@@ -16,7 +16,7 @@ export function copyCounter(body: string) {
         type: 'event',
         payload: {
           website,
-          hostname: 'www.codeiy.com',
+          hostname: 'www.folio.example',
           url: '/' + page_type,
           name: event_name,
           data: { source },

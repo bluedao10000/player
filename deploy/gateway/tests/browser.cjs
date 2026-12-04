@@ -7,7 +7,7 @@ async function check() {
     channel: process.env.CHROME_CHANNEL,
     args: [
       '--no-proxy-server',
-      `--host-resolver-rules=MAP www.codeiy.com 127.0.0.1:${port}, MAP img.codeiy.com 127.0.0.1:${port}`,
+      `--host-resolver-rules=MAP www.folio.example 127.0.0.1:${port}, MAP img.folio.example 127.0.0.1:${port}`,
     ],
   })
   try {
@@ -18,7 +18,7 @@ async function check() {
     page.on('request', request => {
       if (request.resourceType() === 'image' && /^https?:/.test(request.url())) routes.push(request.url())
     })
-    const site = 'https://www.codeiy.com'
+    const site = 'https://www.folio.example'
     const loading = await browser.newPage({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true })
     const discoveryRequests = []
     loading.on('request', request => {
@@ -69,7 +69,7 @@ async function check() {
           })
         await image.evaluate(img => img.decode())
         const src = new URL(await image.evaluate(img => img.currentSrc))
-        assert.equal(src.origin, 'https://img.codeiy.com')
+        assert.equal(src.origin, 'https://img.folio.example')
         assert.equal(src.search, `?format=webp&w=${widths[i]}`, selector)
         assert.equal(responses.get(src.href)?.status(), 200)
         assert.equal(responses.get(src.href).headers()['content-type'], 'image/webp')
@@ -86,7 +86,7 @@ async function check() {
     const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 }, ignoreHTTPSErrors: true })
     await checkImages(desktop, [1280, 480, 240, 240, 240, 640])
     await desktop.close()
-    const coldVariant = url => url.hostname === 'img.codeiy.com' && url.search === '?format=webp&w=360'
+    const coldVariant = url => url.hostname === 'img.folio.example' && url.search === '?format=webp&w=360'
     await page.route(coldVariant, route => route.fulfill({ status: 503 }))
     await page.reload()
     const fallback = page.locator('.folio-companions a > img').first()
@@ -130,7 +130,7 @@ async function check() {
     await page.waitForFunction(() => document.querySelectorAll('#chapter-body button.save[aria-pressed="true"]').length === 2)
     await saveButtons.first().click()
     await page.waitForFunction(() => document.querySelectorAll('#chapter-body button.save[aria-pressed="false"]').length === 2)
-    assert.ok(routes.length > 0 && routes.every(url => url.startsWith('https://img.codeiy.com/i/')), routes.join('\n'))
+    assert.ok(routes.length > 0 && routes.every(url => url.startsWith('https://img.folio.example/i/')), routes.join('\n'))
     assert.deepEqual(errors, [])
     console.log('PASS 390px chapter deep link, image loading and scene return anchor')
   } finally {

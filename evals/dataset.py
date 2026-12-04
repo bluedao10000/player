@@ -1,6 +1,6 @@
 """评测数据集：证据卡取自线上公开知识库，与读者实际读到的段落一致。
 
-证据来自 https://www.codeiy.com/api/v1/knowledge/worlds/<work>/chapters/<chapter>
+证据来自 https://www.folio.example/api/v1/knowledge/worlds/<work>/chapters/<chapter>
 的 reader_passages，首次运行后缓存在 evals/.cache/。
 """
 
@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 CACHE = Path(__file__).resolve().parent / ".cache"
-API = "https://www.codeiy.com/api/v1/knowledge/worlds/{work}/chapters/{chapter}"
+API = "https://www.folio.example/api/v1/knowledge/worlds/{work}/chapters/{chapter}"
 
 SPECS = [
     {

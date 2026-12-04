@@ -6,7 +6,7 @@ export async function fetchSourceText(url: string) {
       const response = await fetch(url, {
         redirect: 'error',
         signal: AbortSignal.timeout(25000),
-        headers: { 'User-Agent': 'FolioKnowledge/1.0 (+https://www.codeiy.com/)' },
+        headers: { 'User-Agent': 'FolioKnowledge/1.0 (+https://www.folio.example/)' },
       })
       if (!response.ok || !response.body) throw Error('来源 HTTP ' + response.status)
       const chunks = []

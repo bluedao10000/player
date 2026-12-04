@@ -11,7 +11,7 @@
 | Phase 3 首批读者 | 三部作品在 vphone Safari 走通阅读、回跳、收藏及续读。文末收藏候选版已测，四渠道草稿、邀请、访谈及回访脚本已备。 | 正式验收文末收藏和专用账号跨设备同步。审核各稿和招募范围后才能实际分发、约访。[手机走查、草稿与样本登记](first-readers-program.md) |
 | Phase 4 增长任务 | Pi Durable 已在本地完成取证、起草、分发包与复盘。任务 8、10、12 可在重启后恢复，三份回执的审核、分发字段均为空。 | 私网部署 Agent、由负责人保管正式审核凭据，开 live 运行，审核该版本摘要。人工发布后登记真实链接，再导入窗口内的只读汇总。[运行手册](growth-harness.md) · [演练回执](rehearsal-20261129.json) |
 
-**本轮公网只读抽查。** 2026-11-29 公开发现目录返回 25 个作品版本。sitemap 当次有 502 个不同路径，仍缺四篇原创故事 night-courier、last-ferry、lighthouse、unsent-letter 和角色页 /character/mio。Baiduspider 专属组仍为 `Disallow: /`。星际牛仔第 5 集原始 HTML 仍为通用标题和空应用容器。目录在更新，502 仅是本次路径计数。搜索引擎实际抓取、收录与点击须以各自报告核实。[发现目录](https://www.codeiy.com/api/v1/knowledge/discovery) · [sitemap](https://www.codeiy.com/sitemap.xml) · [robots](https://www.codeiy.com/robots.txt) · [抽查章节](https://www.codeiy.com/work/cowboy-bebop-tv/chapter/ballad-of-fallen-angels)
+**本轮公网只读抽查。** 2026-11-29 公开发现目录返回 25 个作品版本。sitemap 当次有 502 个不同路径，仍缺四篇原创故事 night-courier、last-ferry、lighthouse、unsent-letter 和角色页 /character/mio。Baiduspider 专属组仍为 `Disallow: /`。星际牛仔第 5 集原始 HTML 仍为通用标题和空应用容器。目录在更新，502 仅是本次路径计数。搜索引擎实际抓取、收录与点击须以各自报告核实。[发现目录](https://www.folio.example/api/v1/knowledge/discovery) · [sitemap](https://www.folio.example/sitemap.xml) · [robots](https://www.folio.example/robots.txt) · [抽查章节](https://www.folio.example/work/cowboy-bebop-tv/chapter/ballad-of-fallen-angels)
 
 ## 基线账与目标制定
 

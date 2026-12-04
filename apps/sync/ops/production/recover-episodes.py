@@ -42,7 +42,7 @@ def repair_images(job):
         with tempfile.NamedTemporaryFile(dir=dest.parent) as temp:
             subprocess.run(["curl", "--disable", "-fsS", "--retry", "2", "--retry-all-errors", "--retry-max-time", "60",
                             "--max-time", "30", "--max-filesize", "10000000",
-                            "-o", temp.name, "https://img.codeiy.com/i/" + digest], check=True)
+                            "-o", temp.name, "https://img.folio.example/i/" + digest], check=True)
             data = Path(temp.name).read_bytes()
             if data[:4] != b"RIFF" or data[8:12] != b"WEBP" or hashlib.sha256(data).hexdigest() != digest:
                 raise ValueError("CDN 肖像与登记指纹不符")

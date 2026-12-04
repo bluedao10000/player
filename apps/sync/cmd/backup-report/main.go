@@ -309,7 +309,7 @@ func run(ctx context.Context) error {
 			}
 			// Older Jobs can be backfilled after rechecking the named archive on disk.
 			if r == nil {
-				r = proof(j.Metadata.Annotations["folio.codeiy.com/verified-archive"])
+				r = proof(j.Metadata.Annotations["folio.folio.example/verified-archive"])
 			}
 			if r != nil {
 				size = r.Bytes

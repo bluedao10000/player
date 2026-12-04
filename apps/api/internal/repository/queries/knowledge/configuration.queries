@@ -14,7 +14,7 @@ LEFT JOIN LATERAL (
  FROM episode_plans p
  CROSS JOIN LATERAL (
    SELECT coalesce(jsonb_agg(c.person ORDER BY c.slug),'[]'::jsonb) AS people,
-     coalesce(jsonb_object_agg(c.slug,jsonb_build_object('referenceURL','https://www.codeiy.com'||a.image,
+     coalesce(jsonb_object_agg(c.slug,jsonb_build_object('referenceURL','https://www.folio.example'||a.image,
        'sourceSHA',substring(a.image from '/([a-f0-9]{64})\.webp$'))) FILTER (WHERE a.image IS NOT NULL),'{}'::jsonb) AS portraits
    FROM (
      SELECT DISTINCT ON (person->>'slug') person->>'slug' AS slug,person

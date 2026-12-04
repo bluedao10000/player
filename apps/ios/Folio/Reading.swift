@@ -229,7 +229,7 @@ private struct WorldMenu: View {
     Menu {
       NavigationLink(value: Page.world(work, session)) { Label("进入作品世界", systemImage: "books.vertical") }
       if href.hasPrefix("/"), !href.hasPrefix("//"),
-        let link = URL(string: "https://www.codeiy.com" + href)
+        let link = URL(string: "https://www.folio.example" + href)
       {
         ShareLink(item: link) { Label("分享网页链接", systemImage: "square.and.arrow.up") }
       }

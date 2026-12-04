@@ -14,9 +14,9 @@ open AnimeApp.xcodeproj
 | Scheme | Bundle ID | 默认内容站 |
 | --- | --- | --- |
 | AnimeApp-Dev | com.kmszz.starWiki.dev | http://127.0.0.1:4310 |
-| AnimeApp-Test | com.kmszz.starWiki.test | https://www.codeiy.com |
+| AnimeApp-Test | com.kmszz.starWiki.test | https://www.folio.example |
 | AnimeApp-Sandbox | com.kmszz.starWiki | 正式站内容，独立沙盒账户与支付 |
-| AnimeApp-Prod | com.kmszz.starWiki | https://www.codeiy.com |
+| AnimeApp-Prod | com.kmszz.starWiki | https://www.folio.example |
 
 可在 Xcode 的 Edit Scheme → Run → Arguments → Environment Variables 设置 FOLIO_SITE_URL，指向包含本版只读接口和图片的站点。模拟器可以使用 Mac 的回环地址；真机联调使用设备可访问的 HTTPS 地址。
 
@@ -30,9 +30,9 @@ open AnimeApp.xcodeproj
 
 `/ios-data/v1` 是 Swift 客户端消费的 HTTP 契约。[阅读投影](../web/src/features/reader/ios-data.server.ts)由 Web 工程构建，在开发路由与独立 Reader API 中复用；原生工程不参与适配器镜像构建。
 
-正式站的[作品目录](https://www.codeiy.com/ios-data/v1/discovery)可以直接在设备上打开。读取支持 GET 和 HEAD，其他方法返回 405。
+正式站的[作品目录](https://www.folio.example/ios-data/v1/discovery)可以直接在设备上打开。读取支持 GET 和 HEAD，其他方法返回 405。
 
-App 从内容站读取下表的 GET 路径，图像 URL 使用 `https://img.codeiy.com/i/…`。服务端按字段返回发布内容。人物、章节和场景 slug 以所属作品为作用域。场景的 anchor 与章节 blocks 中的 anchors 对应。
+App 从内容站读取下表的 GET 路径，图像 URL 使用 `https://img.folio.example/i/…`。服务端按字段返回发布内容。人物、章节和场景 slug 以所属作品为作用域。场景的 anchor 与章节 blocks 中的 anchors 对应。
 
 | 路径（以 /ios-data/v1 开头） | 内容 |
 | --- | --- |
@@ -115,7 +115,7 @@ Universal Link 域名需要提供 apple-app-site-association，包含 YOUR_TEAM_
 | com.kmszz.starWiki.pro.30days | 30 天 | ¥99 | 625 |
 
 
-使用 App Store Server Notifications V2，将生产通知指向 https://www.codeiy.com/ios-account/native/store/notifications 。沙盒需单独的可访问部署、数据库和通知地址，建议使用 ios-sandbox.codeiy.com 单独承接沙盒。deploy/compose.ios-sandbox.yaml 建立独立 PostgreSQL 容器、卷、数据库、网络和 API，API 绑定本机 14421。设置独立的 IOS_SANDBOX_DB_PASSWORD，使用第二个 H5 实例并将 KNOWLEDGE_API_URL 指向 http://127.0.0.1:14421 ，沙盒域名和沙盒通知地址路由到该 H5。Apple 沙盒测试使用 AnimeApp-Sandbox，保留 App Store 商品所属的正式 Bundle ID，通过独立钥匙串条目访问沙盒账户；目录和图像仍从正式内容站读取。在沙盒新建测试读者账户。生产默认只接受 Production。交易验证采用 Apple Root CA G3，检查签名链、应用、环境、商品类型和账户。设备仅在服务端入账成功后结束交易。恢复使用原始购买时间，退款和撤销退款使用已签名事件的先后顺序。
+使用 App Store Server Notifications V2，将生产通知指向 https://www.folio.example/ios-account/native/store/notifications 。沙盒需单独的可访问部署、数据库和通知地址，建议使用 ios-sandbox.folio.example 单独承接沙盒。deploy/compose.ios-sandbox.yaml 建立独立 PostgreSQL 容器、卷、数据库、网络和 API，API 绑定本机 14421。设置独立的 IOS_SANDBOX_DB_PASSWORD，使用第二个 H5 实例并将 KNOWLEDGE_API_URL 指向 http://127.0.0.1:14421 ，沙盒域名和沙盒通知地址路由到该 H5。Apple 沙盒测试使用 AnimeApp-Sandbox，保留 App Store 商品所属的正式 Bundle ID，通过独立钥匙串条目访问沙盒账户；目录和图像仍从正式内容站读取。在沙盒新建测试读者账户。生产默认只接受 Production。交易验证采用 Apple Root CA G3，检查签名链、应用、环境、商品类型和账户。设备仅在服务端入账成功后结束交易。恢复使用原始购买时间，退款和撤销退款使用已签名事件的先后顺序。
 
 ### 本地验收范围
 

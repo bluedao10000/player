@@ -11,8 +11,8 @@ from pathlib import Path
 
 http_port, https_port, image_port = map(int, sys.argv[1:4])
 context = ssl.create_default_context(cafile=sys.argv[4])
-site = "www.codeiy.com"
-image = "img.codeiy.com"
+site = "www.folio.example"
+image = "img.folio.example"
 sample = base64.b64decode(Path("apps/image/tests/sample.png.base64").read_bytes())
 sha = hashlib.sha256(sample).hexdigest()
 path = "/i/" + sha
@@ -88,7 +88,7 @@ assert status == 200 and b'id="app"' in html
 assert headers["cache-control"] == "no-cache, must-revalidate"
 assert headers["strict-transport-security"] and headers["x-content-type-options"] == "nosniff"
 assert "测试章节正文".encode() in html and b'application/ld+json' in html
-assert b'<link data-landing rel="canonical" href="https://www.codeiy.com/story/night-courier">' in html
+assert b'<link data-landing rel="canonical" href="https://www.folio.example/story/night-courier">' in html
 assert b'<!--#' not in html
 status, headers, home = https(site, "/")
 assert (status, headers["x-folio-home-cache"], headers["cache-control"]) == (

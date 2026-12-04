@@ -42,7 +42,7 @@ test('optional Umami counter strips identities and private request context', asy
     type: 'event',
     payload: {
       website: 'fixture',
-      hostname: 'www.codeiy.com',
+      hostname: 'www.folio.example',
       url: '/chapter',
       name: 'chapter_view',
       data: { source: 'direct' },

@@ -6,7 +6,7 @@ services:
     ports:
       - "${ORIGIN_PUBLIC_READ_BIND:?origin IPv4 interface}:80:8443"
     environment:
-      PUBLIC_HOST: ${PUBLIC_HOST:-www.codeiy.com}
+      PUBLIC_HOST: ${PUBLIC_HOST:-www.folio.example}
       PUBLIC_READ_TLS_NAME: ${PUBLIC_READ_TLS_NAME:?DNS name on the origin certificate}
       EDGE_PUBLIC_IP: ${EDGE_PUBLIC_IP:?allowed edge IPv4 address}
       NGINX_ENVSUBST_FILTER: '^(PUBLIC_HOST|PUBLIC_READ_TLS_NAME|EDGE_PUBLIC_IP)$'

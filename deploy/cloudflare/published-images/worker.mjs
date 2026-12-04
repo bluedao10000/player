@@ -1,4 +1,4 @@
-const origin = 'https://img.codeiy.com'
+const origin = 'https://img.folio.example'
 const digestPath = /^\/i\/([a-f0-9]{64})$/
 const widths = new Set(['240', '360', '480', '640', '800', '1200', '1280', '1600'])
 
@@ -35,7 +35,7 @@ export default {
         'Content-Length': String(object.size),
         'Cache-Control': 'public, max-age=86400',
         ETag: object.httpEtag,
-        'Access-Control-Allow-Origin': 'https://www.codeiy.com',
+        'Access-Control-Allow-Origin': 'https://www.folio.example',
         'Access-Control-Expose-Headers': 'ETag, X-Folio-Image',
         'Cross-Origin-Resource-Policy': 'cross-origin',
         'X-Content-Type-Options': 'nosniff',

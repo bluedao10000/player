@@ -15,7 +15,7 @@ def main():
     os.execv("/usr/bin/curl", [
         "curl", "--disable", "--fail", "--silent", "--show-error", "--retry", "2",
         "--retry-max-time", "25", "--connect-timeout", "5", "--max-time", "10",
-        "--user-agent", "FolioInventory/1.0 (https://www.codeiy.com)", url,
+        "--user-agent", "FolioInventory/1.0 (https://www.folio.example)", url,
     ])
 
 

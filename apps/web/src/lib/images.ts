@@ -1,6 +1,6 @@
 import { bundledImages } from './images.generated'
 
-export const imageOrigin = 'https://img.codeiy.com'
+export const imageOrigin = 'https://img.folio.example'
 
 // PostgreSQL keeps archive references for publication and checksum verification.
 const archivedImage = /^\/art\/(?:episode-scenes\/([a-f0-9]{64})\.jpg|portraits\/([a-f0-9]{64})\.webp)$/
@@ -30,7 +30,7 @@ export const thumbnailWidths = [240, 360, 480, 640, 800, 1280] as const
 export const leadWidths = [480, 800, 1200, 1280, 1600] as const
 
 export function canResizeImage(src: string): boolean {
-  return /^https:\/\/img\.codeiy\.com\/i\/[a-f0-9]{64}$/.test(src)
+  return /^https:\/\/img\.folio\.example\/i\/[a-f0-9]{64}$/.test(src)
 }
 
 export function imageVariant(src: string, width: number): string {

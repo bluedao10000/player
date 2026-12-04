@@ -41,7 +41,7 @@ test('Pi binds two independent portrait digests in order and keeps the evidence 
     const image = await sharp({create:{width:40,height:80,channels:3,background:color}}).webp().toBuffer()
     const sourceSHA=createHash('sha256').update(image).digest('hex')
     await writeFile(join(dir,sourceSHA+'.webp'),image)
-    references.push({character,sourceSHA,referenceURL:'https://www.codeiy.com/art/portraits/'+sourceSHA+'.webp'})
+    references.push({character,sourceSHA,referenceURL:'https://www.folio.example/art/portraits/'+sourceSHA+'.webp'})
   }
   const art={...references[0],companion:references[1],kind:'scene',placement:'chapter',series:'示例',edition:'TV 样版',episode:1,title:'送信',brief:'旅人和邮差进门',
     anchor:{chapter:'letter',scene:'arrival',place:'码头',source:'guide-1#3',quote:'旅人和邮差走进邮局。',cast:['旅人','邮差']}}

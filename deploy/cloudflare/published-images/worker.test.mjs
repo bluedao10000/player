@@ -3,7 +3,7 @@ import test from 'node:test'
 import worker from './worker.mjs'
 
 test('published variants are cached, with originals and restricted requests passed through', async () => {
-  const base = 'https://img.codeiy.com/i/' + 'a'.repeat(64)
+  const base = 'https://img.folio.example/i/' + 'a'.repeat(64)
   const variant = base + '?format=webp&w=360'
   let cached
   globalThis.caches = { default: {

@@ -60,7 +60,7 @@ func TestConfiguredSceneMediaPipeline(t *testing.T) {
 	}
 	source := fixturePNG(t, 64, 64)
 	sourceSHA := digest(source)[7:]
-	reference := "https://www.codeiy.com/art/portraits/" + sourceSHA + ".webp"
+	reference := "https://www.folio.example/art/portraits/" + sourceSHA + ".webp"
 	check(os.WriteFile(filepath.Join(dir, sourceSHA+".webp"), source, 0600))
 
 	raw, err := os.ReadFile("testdata/naruto-tv-2002.json")

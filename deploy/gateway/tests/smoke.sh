@@ -15,8 +15,8 @@ if [ "${EDGE_SMOKE_SKIP_BUILD:-0}" != 1 ]; then
     docker build --target reader-api -t folio-reader-api-cutover-test -f apps/web/Dockerfile .
     docker build -t folio-image-cutover-test apps/image
 fi
-openssl req -x509 -newkey rsa:2048 -nodes -sha256 -days 1 -subj /CN=www.codeiy.com \
-    -addext 'subjectAltName=DNS:www.codeiy.com,DNS:img.codeiy.com,DNS:folio-origin.test' \
+openssl req -x509 -newkey rsa:2048 -nodes -sha256 -days 1 -subj /CN=www.folio.example \
+    -addext 'subjectAltName=DNS:www.folio.example,DNS:img.folio.example,DNS:folio-origin.test' \
     -keyout "$work/privkey.pem" -out "$work/fullchain.pem" 2>/dev/null
 if [ "${EDGE_SMOKE_DIRECT:-0}" = 1 ]; then
     export PUBLIC_READ_UPSTREAM=172.31.250.7:8443 PUBLIC_READ_TLS_NAME=folio-origin.test
@@ -42,7 +42,7 @@ if [ "${EDGE_SMOKE_DIRECT:-0}" = 1 ]; then
     docker run -d --name "$prefix-direct" --network "$prefix" --ip 172.31.250.7 -p 127.0.0.1::8443 \
         -v "$PWD/deploy/origin/public-read.conf.template:/etc/nginx/templates/default.conf.template:ro" \
         -v "$work:/etc/nginx/folio-origin:ro" \
-        -e PUBLIC_HOST=www.codeiy.com -e PUBLIC_READ_TLS_NAME=folio-origin.test -e EDGE_PUBLIC_IP=172.31.250.3 \
+        -e PUBLIC_HOST=www.folio.example -e PUBLIC_READ_TLS_NAME=folio-origin.test -e EDGE_PUBLIC_IP=172.31.250.3 \
         folio-edge-cutover-test >/dev/null
 fi
 docker run -d --name "$prefix-edge" --network "$prefix" --ip 172.31.250.3 -p 127.0.0.1::80 -p 127.0.0.1::443 \
@@ -82,7 +82,7 @@ if [ "${EDGE_SMOKE_BROWSER:-0}" = 1 ]; then
     node deploy/gateway/tests/browser.cjs "$(port edge 443)"
 fi
 docker stop -t 2 "$prefix-image" >/dev/null
-code=$(curl --noproxy '*' --resolve "img.codeiy.com:$(port edge 443):127.0.0.1" --cacert "$work/fullchain.pem" -sS -o /dev/null -w '%{http_code}' \
-    "https://img.codeiy.com:$(port edge 443)/i/$(printf '%064d' 0)")
+code=$(curl --noproxy '*' --resolve "img.folio.example:$(port edge 443):127.0.0.1" --cacert "$work/fullchain.pem" -sS -o /dev/null -w '%{http_code}' \
+    "https://img.folio.example:$(port edge 443)/i/$(printf '%064d' 0)")
 test "$code" = 503
 printf '%s\n' 'PASS image upstream failure returns 503'
