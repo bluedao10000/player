@@ -53,6 +53,7 @@ func run() error {
 	cleanup, stop := context.WithCancel(context.Background())
 	defer stop()
 	go reader.ResumeExplorations(cleanup, db)
+	go reader.ResumeStoryScenes(cleanup, db)
 	if os.Getenv("FOLIO_ANALYTICS_ENV") != "" {
 		go expireReaderEvents(cleanup, db, logger)
 	}
