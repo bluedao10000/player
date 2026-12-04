@@ -79,6 +79,16 @@ var (
 	RecordPlanChange = plansQueries["RecordPlanChange"]
 )
 
+//go:embed quota.queries
+var quotaSource string
+
+var quotaQueries = resources.Statements(quotaSource)
+
+var (
+	ReaderAIQuota   = quotaQueries["ReaderAIQuota"]
+	UseReaderAITurn = quotaQueries["UseReaderAITurn"]
+)
+
 //go:embed wechat.queries
 var wechatSource string
 

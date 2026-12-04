@@ -10,6 +10,7 @@ import (
 
 	q "anime-agent/api/internal/repository/queries/reader"
 	domain "anime-agent/api/internal/service/exploration"
+	"anime-agent/api/internal/service/readerquota"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 )
@@ -263,6 +264,9 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 					return err
 				}
 			}
+			if err := readerquota.Reserve(ctx, tx, reader); err != nil {
+				return err
+			}
 			tag, err := tx.Exec(ctx, q.Exploration["Submit"], reader, work, session.ID, in.ID, in.Question, chapter, scene, version, anchor)
 			if err != nil {
 				return err
@@ -274,6 +278,10 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 		_, err = tx.Exec(ctx, q.Exploration["Position"], reader, work, session.ID, chapter, scene)
 		return err
 	})
+	if errors.Is(err, readerquota.ErrExhausted) {
+		fail(c, 429, "今天的 AI 回合已用完，北京时间零点恢复。")
+		return
+	}
 	if errors.Is(err, errTurnConflict) {
 		fail(c, 409, "上一条问题还在回答，或这个问题已经发过了。")
 		return

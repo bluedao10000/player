@@ -2,6 +2,7 @@ package storysession
 
 import (
 	q "anime-agent/api/internal/repository/queries/reader"
+	"anime-agent/api/internal/service/readerquota"
 	"context"
 	"errors"
 	"github.com/jackc/pgx/v5"
@@ -94,6 +95,9 @@ func Enqueue(ctx context.Context, db *pgxpool.Pool, scope Scope, id string, in R
 		var run string
 		var cards []byte
 		if e = tx.QueryRow(ctx, q.StoryBranches["Source"], scope.Reader, scope.Work, scope.Session, v.Branch.Version, in.SourceTurnID).Scan(&run, &cards); e != nil {
+			return e
+		}
+		if e := readerquota.Reserve(ctx, tx, scope.Reader); e != nil {
 			return e
 		}
 		tag, e := tx.Exec(ctx, q.StoryBranches["Enqueue"], v.Branch.pk, in.ID, *in.ExpectedRevision, in.Question, in.SourceTurnID)
