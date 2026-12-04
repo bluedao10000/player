@@ -1,4 +1,4 @@
-// backup-report reconciles the backup CronJob's retained Jobs with origin.
+// backup-report reconciles the backup CronJob's retained Jobs with the backup database.
 package main
 
 import (
@@ -283,8 +283,12 @@ func run(ctx context.Context) error {
 		return e
 	}
 	defer tx.Rollback(ctx)
+	cronJob := os.Getenv("BACKUP_CRONJOB_NAME")
+	if cronJob == "" {
+		cronJob = "origin-backup"
+	}
 	for _, j := range jobs.Items {
-		if j.Metadata.owner("CronJob", "origin-backup") == "" || j.Status.StartTime == nil {
+		if j.Metadata.owner("CronJob", cronJob) == "" || j.Status.StartTime == nil {
 			continue
 		}
 		state, condition, end := j.outcome()

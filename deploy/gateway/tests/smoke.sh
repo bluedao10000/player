@@ -42,7 +42,7 @@ if [ "${EDGE_SMOKE_DIRECT:-0}" = 1 ]; then
     docker run -d --name "$prefix-direct" --network "$prefix" --ip 172.31.250.7 -p 127.0.0.1::8443 \
         -v "$PWD/deploy/origin/public-read.conf.template:/etc/nginx/templates/default.conf.template:ro" \
         -v "$work:/etc/nginx/folio-origin:ro" \
-        -e PUBLIC_HOST=www.folio.example -e PUBLIC_READ_TLS_NAME=folio-origin.test -e HZ_PUBLIC_IP=172.31.250.3 \
+        -e PUBLIC_HOST=www.folio.example -e PUBLIC_READ_TLS_NAME=folio-origin.test -e EDGE_PUBLIC_IP=172.31.250.3 \
         folio-edge-cutover-test >/dev/null
 fi
 docker run -d --name "$prefix-edge" --network "$prefix" --ip 172.31.250.3 -p 127.0.0.1::80 -p 127.0.0.1::443 \

@@ -78,7 +78,7 @@
     <div class="diagram-container">
       <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="target-collection-title target-collection-desc">
         <title id="target-collection-title">目标采集架构</title>
-        <desc id="target-collection-desc">九步蛇形流程：分集制作请求停在 blocked，来源任务 tick 入队并领取租约，agent loop 只用只读工具，模型提出来源规则，固定验证器生成并筛选证据，证据快照落在 episode_source_tasks，Go 用 AttachSourceBundle 写回 source_bundle，请求回到 inventory 并等待业务节点批次，最后按原有五集每三十分钟的配额进入配置、五维与发布。抓取与模型预算独立，C 级停在 blocked/weak_source。</desc>
+        <desc id="target-collection-desc">九步蛇形流程：分集制作请求停在 blocked，来源任务 tick 入队并领取租约，agent loop 只用只读工具，模型提出来源规则，固定验证器生成并筛选证据，证据快照落在 episode_source_tasks，Go 用 AttachSourceBundle 写回 source_bundle，请求回到 inventory 并等待制作批次，最后按原有五集每三十分钟的配额进入配置、五维与发布。抓取与模型预算独立，C 级停在 blocked/weak_source。</desc>
         <defs>
           <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
           <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>

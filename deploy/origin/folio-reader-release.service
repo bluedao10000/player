@@ -5,6 +5,6 @@ Requires=docker.service
 [Service]
 Type=oneshot
 WorkingDirectory=/opt/player
-ExecStart=/usr/bin/docker compose --env-file /etc/player-gz/settings -f deploy/origin/compose.yaml run --rm --no-deps -T release-sender
+ExecStart=/usr/bin/docker compose --env-file /etc/player-origin/settings -f deploy/origin/compose.yaml run --rm --no-deps -T release-sender
 NoNewPrivileges=yes
 PrivateTmp=yes

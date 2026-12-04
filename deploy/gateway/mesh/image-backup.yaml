@@ -10,9 +10,9 @@ services:
   image-export-listener:
     <<: *relay
     profiles: [origin]
-    command: ["TCP4-LISTEN:${GZ_IMAGE_BACKUP_PORT:?required},bind=${GZ_MESH_IP:?required},range=${BACKUP_MESH_IP:?required}/32,reuseaddr,fork", "TCP4:${GZ_PRIVATE_SSH_IP:-127.0.0.1}:${GZ_PRIVATE_SSH_PORT:-22}"]
+    command: ["TCP4-LISTEN:${ORIGIN_IMAGE_BACKUP_PORT:?required},bind=${ORIGIN_MESH_IP:?required},range=${BACKUP_MESH_IP:?required}/32,reuseaddr,fork", "TCP4:${ORIGIN_PRIVATE_SSH_IP:-127.0.0.1}:${ORIGIN_PRIVATE_SSH_PORT:-22}"]
   image-export-client:
     <<: *relay
     profiles: [backup]
     volumes: ["${IMAGE_BACKUP_SOCKET_DIR:-/var/lib/player-image-backup/socket}:/mesh"]
-    command: ["UNIX-LISTEN:/mesh/image-backup.sock,mode=0600,unlink-early,fork", "TCP4:${GZ_MESH_IP:?required}:${GZ_IMAGE_BACKUP_PORT:?required},connect-timeout=5"]
+    command: ["UNIX-LISTEN:/mesh/image-backup.sock,mode=0600,unlink-early,fork", "TCP4:${ORIGIN_MESH_IP:?required}:${ORIGIN_IMAGE_BACKUP_PORT:?required},connect-timeout=5"]

@@ -42,7 +42,7 @@ services:
     restart: unless-stopped
     environment:
       KNOWLEDGE_API_URL: http://api:4311
-      READER_API_TRUSTED_PROXY_IP: ${GZ_EDGE_BRIDGE_IP:?Mesh connector address on dedicated edge bridge}
+      READER_API_TRUSTED_PROXY_IP: ${ORIGIN_EDGE_BRIDGE_IP:?Mesh connector address on dedicated edge bridge}
       FOLIO_R2_IMAGES: ${FOLIO_R2_IMAGES:-0}
     depends_on:
       api: {condition: service_healthy}
@@ -90,8 +90,8 @@ services:
     restart: unless-stopped
     network_mode: service:research-agent
     environment:
-      SV_TLS_NAME: ${SV_TLS_NAME:?model gateway certificate DNS name}
-      NGINX_ENVSUBST_FILTER: ^SV_TLS_NAME$
+      MEDIA_TLS_NAME: ${MEDIA_TLS_NAME:?model gateway certificate DNS name}
+      NGINX_ENVSUBST_FILTER: ^MEDIA_TLS_NAME$
     volumes:
       - ./model-egress.conf.template:/etc/nginx/templates/default.conf.template:ro
       - ${MODEL_TLS_DIR:?client cert key and server CA}:/tls:ro
@@ -147,7 +147,7 @@ services:
     command: [reader-release, receive]
     env_file:
       - ${RELEASE_ENV_FILE:?reader publication role DSN and IMAGE_API_TOKEN}
-      - path: ${R2_IMAGE_ENV_FILE:-/etc/player-gz/r2-publish.env}
+      - path: ${R2_IMAGE_ENV_FILE:-/etc/player-origin/r2-publish.env}
         required: false
     environment:
       KNOWLEDGE_ARCHIVE_DIR: /archive
@@ -160,7 +160,7 @@ services:
 networks:
   db: {internal: true}
   exploration: {internal: true}
-  edge: {external: true, name: "${GZ_EDGE_NETWORK:?dedicated Mesh to origin bridge}"}
+  edge: {external: true, name: "${ORIGIN_EDGE_NETWORK:?dedicated Mesh to origin bridge}"}
   reader: {}
   media: {}
   jobs: {}

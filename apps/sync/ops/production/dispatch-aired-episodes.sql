@@ -5,7 +5,7 @@ SELECT pg_advisory_xact_lock(82045137);
 -- Record the local five-dimensional result independently of the public continuity gate.
 UPDATE episode_production_requests r SET stage='local_ready',updated_at=now()
 FROM episode_plans p JOIN scope_heads h ON h.topic=p.topic JOIN scope_acceptances a ON a.id=h.latest
-WHERE r.production_policy->>'queue'='gz-20-aired-20261125' AND r.stage='executing'
+WHERE r.production_policy->>'queue'=COALESCE(NULLIF(current_setting('folio.aired_queue', true), ''), 'aired-episodes') AND r.stage='executing'
   AND r.reserved=0 AND NOT r.operator_paused AND r.paused_reason IS NULL AND a.passed
   AND p.world_slug=r.world AND p.number=r.first_episode AND p.spec @> '{"publishToReader":false}';
 
@@ -16,7 +16,7 @@ WITH slot AS (
     r.production_policy AS policy, cfg.error,
     CASE
       WHEN p.topic IS NULL AND r.operator_paused AND r.stage IN ('inventory','blocked')
-        AND r.paused_reason IN ('等待业务节点批次','待补可复用的同版本来源模板')
+        AND r.paused_reason IN (COALESCE(NULLIF(current_setting('folio.batch_hold_reason', true), ''), '等待制作批次'),'待补可复用的同版本来源模板')
         THEN CASE WHEN r.production_policy @> '{"repair_source":true}' THEN 'source'
           WHEN r.production_policy ? 'source_bundle' OR EXISTS (
           SELECT FROM episode_plans t WHERE t.world_slug=r.world AND t.number<r.first_episode
@@ -36,9 +36,9 @@ WITH slot AS (
   LEFT JOIN scope_acceptances a ON a.id=h.latest
   LEFT JOIN LATERAL (SELECT error FROM episode_configuration_attempts WHERE request_id=r.id
     ORDER BY started_at DESC LIMIT 1) cfg ON true
-  WHERE r.production_policy->>'queue'='gz-20-aired-20261125' AND (r.reserved=0 OR (r.stage='executing' AND r.paused_reason='missing_usage_receipt'))
+  WHERE r.production_policy->>'queue'=COALESCE(NULLIF(current_setting('folio.aired_queue', true), ''), 'aired-episodes') AND (r.reserved=0 OR (r.stage='executing' AND r.paused_reason='missing_usage_receipt'))
     AND NOT EXISTS (SELECT FROM episode_production_requests other
-      WHERE other.production_policy->>'queue'='gz-20-aired-20261125'
+      WHERE other.production_policy->>'queue'=COALESCE(NULLIF(current_setting('folio.aired_queue', true), ''), 'aired-episodes')
       AND other.production_policy->>'dispatch_slot'=s.id::text)
 ), attempts AS (
   SELECT c.*,coalesce((policy->'recovery_counts'->>action)::int,
