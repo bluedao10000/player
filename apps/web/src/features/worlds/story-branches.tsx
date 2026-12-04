@@ -129,7 +129,8 @@ export function StoryBranches({
         }
       } catch (cause) {
         if (!active) return
-        setError((cause as Error).message)
+        const details = cause instanceof ReaderRequestError ? cause.issues : undefined
+        setError([(cause as Error).message, ...(details ?? [])].join('\n'))
         if (cause instanceof ReaderRequestError && cause.status < 500) {
           setPending(undefined)
           setQuestion(job.body.question)
