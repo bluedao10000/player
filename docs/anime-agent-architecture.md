@@ -52,6 +52,6 @@ Anime Domain Service 提供 14 个可调用操作，覆盖实体与作品资料�
 
 先按项目开发流程启动本地 PostgreSQL、Gin 和 Agent。将本地 Gin 和 Agent 两个进程的 FOLIO_STORY_RUNTIME_VARIANT 设为 foundation-v1。使用本机已登录 ChatGPT 的 Magpie 网关时，CONTENT_AI_MODE 设为 magpie，MAGPIE_CONTENT_MODEL 与 MAGPIE_CONTENT_REVIEW_MODEL 均设为 codex/gpt-6.2-sol，MAGPIE_ACCOUNT 记录 ChatGPT。读者进入作品对话，查到出处后展开「我的剧情分支」，选择查证回合即可创作。分支比较、恢复和记忆修订通过同一读者权限访问。[配置解析](../apps/agent/src/content-config.ts) · [H5 入口](../apps/web/src/features/worlds/story-branches.tsx)
 
-全仓回归通过 npm run check 执行。固定题从真实 reader HTTP 入口采集，对三套题分别保存阅读位置、资料版本、用量、耗时、分数及失败回执。原创用例另行验证多轮、分叉及回滚。历史 D 来自 2026-12-03 的归档，51 题中 8 题联合通过。新批次使用 ChatGPT 生成和审核，历史批次使用 DeepSeek。模型差异应随分数一同报告。独立人评绑定交付正文哈希，模型票和缺失人评分别记录。达到发布门槛前，默认探索运行时继续使用 A。[历史基线](story-intelligence-audit/evaluation.md) · [固定题评测与独立人审](../evals/story-runtime/foundation/reader-20261204/README.md) · [原创与分支验收脚本](../evals/story-runtime/foundation/creative.py)
+全仓回归通过 npm run check 执行。固定题从真实 reader HTTP 入口采集，对三套题分别保存阅读位置、资料版本、用量、耗时、分数及失败回执。原创用例另行验证多轮、分叉及回滚。历史 D 来自 2026-12-03 的归档，51 题中 8 题联合通过。新批次使用 ChatGPT 生成和审核，历史批次使用 DeepSeek。模型差异应随分数一同报告。独立人评绑定交付正文哈希，模型票和缺失人评分别记录。达到发布门槛前，默认探索运行时继续使用 A。[历史基线](story-intelligence-audit/evaluation.md) · [首轮评测与人工反馈](../evals/story-runtime/foundation/reader-20261204/README.md) · [最终提交全量验收](../evals/story-runtime/foundation/final-20261204/README.md) · [原创与分支验收脚本](../evals/story-runtime/foundation/creative.py)
 
 工程回归命令、真实作品复测方法、发布门槛和已知局限汇总在[重构验证记录](story-runtime-verification.md)。
