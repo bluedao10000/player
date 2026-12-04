@@ -1,10 +1,10 @@
 flowchart TB
   reader["公网 H5 / iOS / 支付通知"] -->|HTTPS 443| edge["DNS · www 与 img"]
-  subgraph edge["入口节点 · 无业务数据"]
+  subgraph edgeHost["入口节点 · 无业务数据"]
     gw["Nginx · 双域名及 API 白名单"] --> site["静态 HTML / JS / CSS"]
   end
   edge -->|HTTPS| gw
-  subgraph origin["业务节点 · 私有业务主节点"]
+  subgraph originHost["业务节点 · 私有业务主节点"]
     origin["Mesh 连接器 · 按来源和端口放行"]
     origin --> web["Reader API · 认证、支付与 iOS"]
     web -->|Docker DNS| api["Gin · 读者 API"]
