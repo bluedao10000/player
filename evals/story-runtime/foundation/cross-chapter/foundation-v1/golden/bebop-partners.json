@@ -1,0 +1,638 @@
+{
+  "run": "5c6528ec-7278-4b5c-b550-df01ce74b993",
+  "client": "d277038e-fd4a-4302-8ae5-b7ada54181f3",
+  "work": "cowboy-bebop-tv",
+  "version": 1,
+  "knowledgeSnapshot": "9039:9039:",
+  "question": "斯派克和杰特是什么关系？为什么能一起生活，却在这次追查里产生矛盾？",
+  "chapter": "ballad-of-fallen-angels",
+  "scene": "",
+  "anchor": "",
+  "status": "completed",
+  "answerStatus": "gap",
+  "answer": "已找到相关出处，但这次回答未通过审核。请重试。",
+  "calls": [
+    {
+      "tool": "get_relationship",
+      "query": "斯派克",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": [
+        "cowboy-bebop-tv/1/assertion/5"
+      ]
+    },
+    {
+      "tool": "get_relationship",
+      "query": "杰特",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": [
+        "cowboy-bebop-tv/1/assertion/5"
+      ]
+    },
+    {
+      "tool": "get_story_events",
+      "query": "追查",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": []
+    },
+    {
+      "tool": "get_story_events",
+      "query": "",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": [
+        "cowboy-bebop-tv/1/assertion/9",
+        "cowboy-bebop-tv/1/assertion/2",
+        "cowboy-bebop-tv/1/assertion/30"
+      ]
+    },
+    {
+      "tool": "get_context",
+      "query": "斯派克 杰特 赏金搭档 比波普号 共同生活 追查 往事 沉默 分歧",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": [
+        "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2",
+        "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4",
+        "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-5",
+        "cowboy-bebop-tv/1/ballad-of-fallen-angels/scene/cathedral-window",
+        "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-1",
+        "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-3"
+      ]
+    },
+    {
+      "tool": "get_relationship",
+      "query": "为什么能一起生活",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": []
+    },
+    {
+      "tool": "get_relationship",
+      "query": "为什么能一起生活，却在这次追查里产生矛盾",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": []
+    },
+    {
+      "tool": "get_relationship",
+      "query": "在这次追查里产生矛盾",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": []
+    }
+  ],
+  "citations": [],
+  "cards": {
+    "cowboy-bebop-tv/1/assertion/5": {
+      "id": "cowboy-bebop-tv/1/assertion/5",
+      "href": "/work/cowboy-bebop-tv/chapter/ballad-of-fallen-angels#reading-episode-2",
+      "kind": "assertion",
+      "text": "斯派克对往事的沉默惹恼搭档杰特；杰特也把自己的往事留在心里。",
+      "title": "堕天使的叙事曲",
+      "domain": "relationship",
+      "object": "jet",
+      "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep5 · Ballad of Fallen Angels · Episode 5",
+      "subject": "spike",
+      "position": 2,
+      "predicate": "conflict",
+      "confidence": 1,
+      "evidenceIds": [
+        "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2"
+      ],
+      "releaseOrder": 5,
+      "assertionType": "fact"
+    },
+    "cowboy-bebop-tv/1/assertion/9": {
+      "id": "cowboy-bebop-tv/1/assertion/9",
+      "href": "/work/cowboy-bebop-tv/chapter/ballad-of-fallen-angels#passage-cathedral-window",
+      "kind": "assertion",
+      "text": "教堂的坠落发生在现在；往事在他坠落时闪回。",
+      "title": "堕天使的叙事曲",
+      "domain": "timeline",
+      "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep5 · Ballad of Fallen Angels · Episode 5",
+      "subject": "fall",
+      "position": 5,
+      "predicate": "flashback",
+      "confidence": 1,
+      "evidenceIds": [
+        "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-5"
+      ],
+      "releaseOrder": 5,
+      "assertionType": "fact"
+    },
+    "cowboy-bebop-tv/1/assertion/2": {
+      "id": "cowboy-bebop-tv/1/assertion/2",
+      "href": "/work/cowboy-bebop-tv/chapter/asteroid-blues#reading-episode-1",
+      "kind": "assertion",
+      "text": "比波普号驶向提华纳，斯派克和杰特的目标是通缉犯阿西莫夫；他和恋人带着一批偷来的药逃亡。",
+      "title": "Asteroid Blues",
+      "domain": "event",
+      "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1 / https://www.cowboy-bebop.net/story/ · 官方分集简介 #1",
+      "subject": "bounty",
+      "position": 1,
+      "predicate": "action",
+      "confidence": 1,
+      "evidenceIds": [
+        "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-1"
+      ],
+      "releaseOrder": 1,
+      "assertionType": "fact"
+    },
+    "cowboy-bebop-tv/1/assertion/30": {
+      "id": "cowboy-bebop-tv/1/assertion/30",
+      "href": "/work/cowboy-bebop-tv/chapter/asteroid-blues#reading-episode-3",
+      "kind": "assertion",
+      "text": "阿西莫夫和卡特琳娜离开时，斯派克已经拿到一瓶药；后来他拿它作饵，安排了另一笔交易。",
+      "title": "Asteroid Blues",
+      "domain": "event",
+      "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1",
+      "subject": "vial",
+      "position": 3,
+      "predicate": "cause",
+      "confidence": 1,
+      "evidenceIds": [
+        "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-3",
+        "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-4"
+      ],
+      "releaseOrder": 1,
+      "assertionType": "fact"
+    },
+    "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2": {
+      "id": "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2",
+      "href": "/work/cowboy-bebop-tv/chapter/ballad-of-fallen-angels#reading-episode-2",
+      "kind": "evidence",
+      "text": "斯派克过去曾与红龙有牵连，所以眼前的血案牵动着他的旧日关系，但他不肯向杰特作进一步说明。杰特因为搭档在这种时候仍然沉默而恼火；其实杰特自己也有不愿提起的过去，始终没有透露义肢手臂背后的往事。两人都无法从对方那里得到完整答案，斯派克则继续循着自己的旧关系追查。",
+      "title": "堕天使的叙事曲",
+      "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep5 · Ballad of Fallen Angels · Episode 5",
+      "position": 2
+    },
+    "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4": {
+      "id": "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-4",
+      "href": "/work/cowboy-bebop-tv/chapter/ballad-of-fallen-angels#reading-episode-4",
+      "kind": "evidence",
+      "text": "菲·瓦伦丁为了红龙首领的悬赏展开追捕，却不知道那名首领已经被比夏斯杀死，结果反被比夏斯抓住。斯派克回到比波普号，准备带足弹药去偿还旧账、与比夏斯对决，这时收到一段录像，得知菲·瓦伦丁已经落入对方手中。所谓悬赏其实是抹杀斯派克的陷阱，录像又让他知道菲·瓦伦丁被卷了进来，于是他带着弹药前去赴约。",
+      "title": "堕天使的叙事曲",
+      "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep5 · Ballad of Fallen Angels · Episode 5 / https://www.cowboy-bebop.net/story/ · 堕天使たちのバラッド · Episode 5",
+      "position": 4
+    },
+    "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-5": {
+      "id": "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-5",
+      "href": "/work/cowboy-bebop-tv/chapter/ballad-of-fallen-angels#passage-cathedral-window",
+      "kind": "evidence",
+      "text": "斯派克在大教堂里与比夏斯一方展开激烈交战，随后被抛出窗外。坠落时，他看见过去的生活在眼前闪回。斯派克最终活了下来，回到比波普号时，菲·瓦伦丁就守在他的身旁。",
+      "title": "堕天使的叙事曲",
+      "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep5 · Ballad of Fallen Angels · Episode 5",
+      "position": 5
+    },
+    "cowboy-bebop-tv/1/ballad-of-fallen-angels/scene/cathedral-window": {
+      "id": "cowboy-bebop-tv/1/ballad-of-fallen-angels/scene/cathedral-window",
+      "href": "/work/cowboy-bebop-tv/scene/cathedral-window",
+      "kind": "scene",
+      "text": "火星的大教堂 · 斯派克在大教堂里与比夏斯一方展开激烈交战，随后被抛出窗外。坠落时，他看见过去的生活在眼前闪回。斯派克最终活了下来，回到比波普号时，菲·瓦伦丁就守在他的身旁。",
+      "title": "教堂彩窗前",
+      "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep5 · Ballad of Fallen Angels · Episode 5",
+      "position": 5
+    },
+    "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-1": {
+      "id": "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-1",
+      "href": "/work/cowboy-bebop-tv/chapter/ballad-of-fallen-angels#reading-episode-1",
+      "kind": "evidence",
+      "text": "火星上两个敌对的犯罪组织准备休战，比夏斯却带着手下闯入，把在场的人全部杀死。毛也死在他手中，而这起血案背后还有更深的算计：比夏斯是斯派克昔日的搭档，他杀死毛、布下陷阱，为的就是抹杀斯派克。原本针对红龙首领的高额悬赏，由此成了一场把斯派克引向旧日恩怨的杀局。",
+      "title": "堕天使的叙事曲",
+      "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep5 · Ballad of Fallen Angels · Episode 5 / https://www.cowboy-bebop.net/story/ · 堕天使たちのバラッド · Episode 5",
+      "position": 1
+    },
+    "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-3": {
+      "id": "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-3",
+      "href": "/work/cowboy-bebop-tv/chapter/ballad-of-fallen-angels#reading-episode-3",
+      "kind": "evidence",
+      "text": "斯派克为了探听消息，去找旧联系人安妮。安妮多年来一直以为斯派克已经死了，因此见到他突然出现，感到十分意外。这次重逢让斯派克重新接上过去的人脉，也让他继续向比夏斯布下的局靠近。",
+      "title": "堕天使的叙事曲",
+      "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep5 · Ballad of Fallen Angels · Episode 5",
+      "position": 3
+    }
+  },
+  "case": "bebop-partners",
+  "pi": {
+    "models": [
+      "codex/gpt-6.2-sol"
+    ],
+    "phases": [
+      {
+        "phase": "story/collect",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-understanding",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-plan",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-compose",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-0-facts",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-0-story-editor",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-0-story-reader",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-0-causality",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-repair-0-2",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-repair-0-1",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-1-facts",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-1-story-editor",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-1-story-reader",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-1-causality",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-repair-1-2",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-repair-1-1",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-2-facts",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-2-story-editor",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-2-story-reader",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-2-causality",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-limited",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-limited-review-facts",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-limited-review-story-editor",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-limited-review-story-reader",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-limited-review-causality",
+        "status": "done"
+      }
+    ],
+    "toolCalls": [
+      {
+        "tool": "get_relationship",
+        "query": "斯派克",
+        "perspective": null
+      },
+      {
+        "tool": "get_relationship",
+        "query": "杰特",
+        "perspective": null
+      },
+      {
+        "tool": "get_relationship",
+        "query": "杰特",
+        "perspective": null
+      },
+      {
+        "tool": "get_story_events",
+        "query": "追查",
+        "perspective": null
+      },
+      {
+        "tool": "get_story_events",
+        "query": "",
+        "perspective": null
+      }
+    ],
+    "errors": []
+  },
+  "source": {
+    "runtimeSourceSHA256": "1cbeb298aa6fe74e09b8596b41085242bd8286638d2bce553a057819b7be5d84",
+    "model": "codex/gpt-6.2-sol",
+    "account": "ChatGPT",
+    "sample": "targeted retest after cross-chapter event and analysis-ending fixes",
+    "knowledgeFixtureSHA256": "c2bfb3599c2c91075f6ca354b7e26d96dcd17f7a2fa94d2a41f65175f971a192"
+  },
+  "measurement": {
+    "assistantMessages": 29,
+    "meteredMessages": 29,
+    "pricedMessages": 0,
+    "providerErrorMessages": 0,
+    "reportedTokens": 318679,
+    "reportedCacheReadTokens": 145536,
+    "piTariffUSD": null,
+    "piElapsedMs": 162568,
+    "snapshotShape": {
+      "evidence": 9,
+      "events": 2,
+      "observations": 9,
+      "knowledge": 9,
+      "interpretations": 0,
+      "narrative_meanings": 0,
+      "relationships": 0
+    }
+  },
+  "stageDiagnostics": {
+    "checkpointSHA256": "c78510757096d609b283c4525d04d1b707b9fac6e7934db3ee1ee139aeb665c4",
+    "checkpointVersion": 2,
+    "stages": [
+      {
+        "stage": "retrieval",
+        "kind": "output",
+        "attempt": 1
+      },
+      {
+        "stage": "evidence",
+        "kind": "output",
+        "attempt": 1
+      },
+      {
+        "stage": "understanding",
+        "kind": "output",
+        "attempt": 1
+      },
+      {
+        "stage": "reasoning",
+        "kind": "output",
+        "attempt": 1
+      },
+      {
+        "stage": "planning",
+        "kind": "output",
+        "attempt": 1
+      },
+      {
+        "stage": "composition",
+        "kind": "output",
+        "attempt": 1
+      },
+      {
+        "stage": "review",
+        "kind": "output",
+        "attempt": 1
+      }
+    ],
+    "evidenceReliable": false,
+    "snapshotSchema": 2,
+    "workVersion": "cowboy-bebop-tv/1",
+    "snapshotCounts": {
+      "events": 2,
+      "evidence": 9,
+      "interpretations": 0,
+      "knowledge": 9,
+      "narrative_meanings": 0,
+      "observations": 9,
+      "relationships": 0
+    },
+    "failureReasons": [
+      "第 3 段的“共同的赏金目标给了他们一起生活和做事的基础”：提华纳一段只表明两人曾为同一赏金目标共同行动，红龙一段则交代了两人都保留私事，以及斯派克的沉默在这次追查中惹恼了杰特。共同目标可以用来解释两人在任务中的合作，但本段来源没有交代两人为何能一起生活，应把这处解释限定在工作搭档关系上。",
+      "第二段交代斯派克找安妮，具体呈现了他如何借旧人脉继续追查。随后转去交代比夏斯的身份和悬赏陷阱，段尾又重复首段已经说明的斯派克没有向杰特解释红龙牵连，拖慢了从查案行动转入搭档矛盾分析的节奏。",
+      "第二段写到斯派克找安妮、悬赏是比夏斯设下的陷阱，追查的风险随之升高。段末又重申斯派克没有向杰特说明自己与红龙的牵连，重复了首段已经交代的冲突，拖慢了转入末段关系分析的节奏。",
+      "第 3 段的“平时可以各自保留的往事，这回直接影响了两人能否一起查下去。”：来源写明斯派克拒绝进一步说明，杰特因此恼火，两人都无法从对方那里得到完整答案，斯派克继续循旧关系追查。可将影响限定在杰特能从斯派克那里获知的案情。材料没有交代两人能否继续联手，也没有说明平时保留往事对合作有何影响。段首的共同赏金目标可作为两人曾为同一目标行动的例子，材料只交代了这次共同目标与行程。",
+      "斯派克找安妮可以说明他能凭旧关系独自追查。安妮以为他已死、比夏斯杀毛设局等细节没有接到杰特为何恼火上，打断了从搭档关系到本次分歧的论述。",
+      "末段说清了沉默为何在这次追查中引发矛盾，却用「现有情节没有交代」带过了为何能一起生活。可以依据前文谨慎指出，共同谋生为同住提供了基础，而各自保留往事平时仍可与合作并存。",
+      "写到斯派克找安妮打听消息后，又交代安妮多年来以为他已死，随后才回到比夏斯设局。这段插叙打断了从斯派克独自追查到杰特难以参与的分析。",
+      "末句说清了保留往事为何在这次追查中妨碍合作，但前文用“现有情节没有交代”带过了两人为何能一起生活。结尾可以从已有细节作出有限推断：共同谋生让两人有合作的基础，平时各自保留往事也能相处。",
+      "本段引文支持斯派克找安妮打听消息、沿旧关系继续追查，但没有交代杰特能否参与这一步。把「杰特难以参与」写成事实超出了证据。",
+      "本段引文只说明斯派克不肯向杰特进一步解释，杰特无法从他那里得到完整答案。引文没有交代杰特实际掌握了多少案情，也没有说明斯派克是他唯一的信息来源，「只能从他那里了解到有限的案情」说得过于确定。",
+      "第 2 段的“把追查推进到了杰特难以参与的一步。”：原文明确写了斯派克为打听消息去找安妮，并借这次重逢重新接上旧人脉。另一处写杰特没有从斯派克那里得到完整答案。可保留斯派克循旧人脉推进追查的经过，杰特能否参与这一步仍不明确。",
+      "第 3 段的“一起挣赏金给两人在比波普号上共同生活提供了基础。”：提华纳一段证明两人乘比波普号追捕同一名通缉犯，共同挣钱是两人得以同住的原因只能作为可能的读法。红龙一段明确把杰特的恼火归因于斯派克在当时保持沉默。正文所说「杰特却只能从他那里了解到有限的案情」应限于杰特没能从斯派克那里得到完整答案，原文没有交代杰特通过其他途径掌握了多少案情。",
+      "“斯派克的旧事关系到眼前的案情”重复了首段“红龙血案牵涉斯派克的旧关系”，只是调换了表述角度。紧接着写斯派克能凭旧关系继续查、杰特掌握的信息有限，才推进了对矛盾成因的分析。",
+      "第二段的“把追查推进到了杰特难以参与的一步”表述含混，没有说清斯派克借助旧人脉获得线索，与杰特难以跟进之间的关系。",
+      "第三段末句用“这就解释了为什么”再次点出杰特的恼火，重复了开头已交代的结果，收尾没有落在前文已经说明的区别上：平时可以各自保留往事，办案时却需要共享与眼前风险有关的信息。",
+      "本段确认了两人的搭档关系，也指出他们选择同住的缘由未知，但原问还要求解释两人为何能一起生活。缺少一层有证据支持的分析：共同的工作为两人相处提供了基础，而这次案件牵涉斯派克的旧关系，他的沉默才成了追查中的矛盾。",
+      "开头直接说明两人是赏金猎人搭档，也举了共同追捕阿西莫夫的例子，但把「为什么能一起生活」转成了「当初为什么选择同住」。共同工作如何为同船生活提供基础，仍可作为有例证支撑的解读。",
+      "末句的「杰特没能从斯派克那里得到完整答案」重复了前文「他不肯向杰特进一步说明」。义肢往事和红龙旧事虽然都提到了，但没有解释两者在眼下的区别：杰特保留的是自己的往事，斯派克此时保留的信息则关系到正在追查的血案。",
+      "结尾转向杰特还掌握多少案情、能否参与下一步追查，把重点落在题目未问的未知事项上，丢掉了两段本可合起来说明的一点：平时各自保留过去仍能共事，这次旧事牵涉眼前的血案，沉默才引发了争执。",
+      "末句转去讨论杰特掌握多少案情、能否参与追查，没收束题目关心的关系变化。正文已有足够依据作出谨慎解读：共同的工作支撑两人在船上的日常相处，平时可以各自保留往事，这次斯派克的旧关系却直接牵涉两人面对的案子，他继续沉默也就惹恼了杰特。"
+    ],
+    "rounds": [
+      {
+        "stage": "runtime-review-0",
+        "pass": false,
+        "fact": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 2,
+              "criterion": "accuracy",
+              "reason": "第 3 段的“共同的赏金目标给了他们一起生活和做事的基础”：提华纳一段只表明两人曾为同一赏金目标共同行动，红龙一段则交代了两人都保留私事，以及斯派克的沉默在这次追查中惹恼了杰特。共同目标可以用来解释两人在任务中的合作，但本段来源没有交代两人为何能一起生活，应把这处解释限定在工作搭档关系上。"
+            }
+          ]
+        },
+        "story": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 1,
+              "criterion": "pace",
+              "reason": "第二段交代斯派克找安妮，具体呈现了他如何借旧人脉继续追查。随后转去交代比夏斯的身份和悬赏陷阱，段尾又重复首段已经说明的斯派克没有向杰特解释红龙牵连，拖慢了从查案行动转入搭档矛盾分析的节奏。"
+            },
+            {
+              "paragraph": 1,
+              "criterion": "pace",
+              "reason": "第二段写到斯派克找安妮、悬赏是比夏斯设下的陷阱，追查的风险随之升高。段末又重申斯派克没有向杰特说明自己与红龙的牵连，重复了首段已经交代的冲突，拖慢了转入末段关系分析的节奏。"
+            }
+          ],
+          "votes": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "stage": "runtime-review-1",
+        "pass": false,
+        "fact": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 2,
+              "criterion": "accuracy",
+              "reason": "第 3 段的“平时可以各自保留的往事，这回直接影响了两人能否一起查下去。”：来源写明斯派克拒绝进一步说明，杰特因此恼火，两人都无法从对方那里得到完整答案，斯派克继续循旧关系追查。可将影响限定在杰特能从斯派克那里获知的案情。材料没有交代两人能否继续联手，也没有说明平时保留往事对合作有何影响。段首的共同赏金目标可作为两人曾为同一目标行动的例子，材料只交代了这次共同目标与行程。"
+            }
+          ]
+        },
+        "story": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 1,
+              "criterion": "pace",
+              "reason": "斯派克找安妮可以说明他能凭旧关系独自追查。安妮以为他已死、比夏斯杀毛设局等细节没有接到杰特为何恼火上，打断了从搭档关系到本次分歧的论述。"
+            },
+            {
+              "paragraph": 2,
+              "criterion": "ending",
+              "reason": "末段说清了沉默为何在这次追查中引发矛盾，却用「现有情节没有交代」带过了为何能一起生活。可以依据前文谨慎指出，共同谋生为同住提供了基础，而各自保留往事平时仍可与合作并存。"
+            },
+            {
+              "paragraph": 1,
+              "criterion": "pace",
+              "reason": "写到斯派克找安妮打听消息后，又交代安妮多年来以为他已死，随后才回到比夏斯设局。这段插叙打断了从斯派克独自追查到杰特难以参与的分析。"
+            },
+            {
+              "paragraph": 2,
+              "criterion": "ending",
+              "reason": "末句说清了保留往事为何在这次追查中妨碍合作，但前文用“现有情节没有交代”带过了两人为何能一起生活。结尾可以从已有细节作出有限推断：共同谋生让两人有合作的基础，平时各自保留往事也能相处。"
+            }
+          ],
+          "votes": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "stage": "runtime-review-2",
+        "pass": false,
+        "fact": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 1,
+              "criterion": "accuracy",
+              "reason": "本段引文支持斯派克找安妮打听消息、沿旧关系继续追查，但没有交代杰特能否参与这一步。把「杰特难以参与」写成事实超出了证据。"
+            },
+            {
+              "paragraph": 2,
+              "criterion": "accuracy",
+              "reason": "本段引文只说明斯派克不肯向杰特进一步解释，杰特无法从他那里得到完整答案。引文没有交代杰特实际掌握了多少案情，也没有说明斯派克是他唯一的信息来源，「只能从他那里了解到有限的案情」说得过于确定。"
+            },
+            {
+              "paragraph": 1,
+              "criterion": "accuracy",
+              "reason": "第 2 段的“把追查推进到了杰特难以参与的一步。”：原文明确写了斯派克为打听消息去找安妮，并借这次重逢重新接上旧人脉。另一处写杰特没有从斯派克那里得到完整答案。可保留斯派克循旧人脉推进追查的经过，杰特能否参与这一步仍不明确。"
+            },
+            {
+              "paragraph": 2,
+              "criterion": "accuracy",
+              "reason": "第 3 段的“一起挣赏金给两人在比波普号上共同生活提供了基础。”：提华纳一段证明两人乘比波普号追捕同一名通缉犯，共同挣钱是两人得以同住的原因只能作为可能的读法。红龙一段明确把杰特的恼火归因于斯派克在当时保持沉默。正文所说「杰特却只能从他那里了解到有限的案情」应限于杰特没能从斯派克那里得到完整答案，原文没有交代杰特通过其他途径掌握了多少案情。"
+            }
+          ]
+        },
+        "story": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 2,
+              "criterion": "expression",
+              "reason": "“斯派克的旧事关系到眼前的案情”重复了首段“红龙血案牵涉斯派克的旧关系”，只是调换了表述角度。紧接着写斯派克能凭旧关系继续查、杰特掌握的信息有限，才推进了对矛盾成因的分析。"
+            },
+            {
+              "paragraph": 1,
+              "criterion": "expression",
+              "reason": "第二段的“把追查推进到了杰特难以参与的一步”表述含混，没有说清斯派克借助旧人脉获得线索，与杰特难以跟进之间的关系。"
+            },
+            {
+              "paragraph": 2,
+              "criterion": "ending",
+              "reason": "第三段末句用“这就解释了为什么”再次点出杰特的恼火，重复了开头已交代的结果，收尾没有落在前文已经说明的区别上：平时可以各自保留往事，办案时却需要共享与眼前风险有关的信息。"
+            }
+          ],
+          "votes": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "stage": "runtime-limited-review",
+        "pass": false,
+        "fact": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 0,
+              "criterion": "coverage",
+              "reason": "本段确认了两人的搭档关系，也指出他们选择同住的缘由未知，但原问还要求解释两人为何能一起生活。缺少一层有证据支持的分析：共同的工作为两人相处提供了基础，而这次案件牵涉斯派克的旧关系，他的沉默才成了追查中的矛盾。"
+            }
+          ]
+        },
+        "story": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 0,
+              "criterion": "opening",
+              "reason": "开头直接说明两人是赏金猎人搭档，也举了共同追捕阿西莫夫的例子，但把「为什么能一起生活」转成了「当初为什么选择同住」。共同工作如何为同船生活提供基础，仍可作为有例证支撑的解读。"
+            },
+            {
+              "paragraph": 1,
+              "criterion": "expression",
+              "reason": "末句的「杰特没能从斯派克那里得到完整答案」重复了前文「他不肯向杰特进一步说明」。义肢往事和红龙旧事虽然都提到了，但没有解释两者在眼下的区别：杰特保留的是自己的往事，斯派克此时保留的信息则关系到正在追查的血案。"
+            },
+            {
+              "paragraph": 1,
+              "criterion": "ending",
+              "reason": "结尾转向杰特还掌握多少案情、能否参与下一步追查，把重点落在题目未问的未知事项上，丢掉了两段本可合起来说明的一点：平时各自保留过去仍能共事，这次旧事牵涉眼前的血案，沉默才引发了争执。"
+            },
+            {
+              "paragraph": 1,
+              "criterion": "ending",
+              "reason": "末句转去讨论杰特掌握多少案情、能否参与追查，没收束题目关心的关系变化。正文已有足够依据作出谨慎解读：共同的工作支撑两人在船上的日常相处，平时可以各自保留往事，这次斯派克的旧关系却直接牵涉两人面对的案子，他继续沉默也就惹恼了杰特。"
+            }
+          ],
+          "votes": [
+            false,
+            false
+          ]
+        }
+      }
+    ]
+  },
+  "harnessWallMs": 163351
+}
