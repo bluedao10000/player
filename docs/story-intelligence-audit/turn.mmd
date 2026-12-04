@@ -1,0 +1,20 @@
+flowchart TD
+  Ask["读者提交问题"] --> Bind["Gin 绑定版本与阅读锚点"]
+  Bind --> Attach["Pi 创建或重接回合"]
+  Attach -->|一般问题| QA["库内核实与按需外查"]
+  Attach -->|故事意图| Collect["召回可见证据"]
+  Collect -->|A / B / C / E / F，新协议| Whole["整篇回答与终审"]
+  Collect -->|D| Stages["冻结理解、推理、规划、写作、双轨审核"]
+  Stages --> Finish["Go 校验回执与卡片，提交回合"]
+  Whole --> Finish
+  QA --> Finish
+  Finish --> Read["客户端读到结果"]
+%% Ask | 客户端提交问题和当前阅读位置。 | apps/web/src/features/worlds/exploration.tsx
+%% Bind | writeExploration 选择会话，写入回合并安排执行。 | apps/api/internal/handler/reader/exploration.go
+%% Attach | 同一 turnId 校验请求摘要并重用会话；超时重接、取消和永久失败各有独立处理。 | apps/agent/src/exploration.ts
+%% QA | 普通回答先核对库内证据；允许外查的情形由宿主控制 search_web 与复核。 | apps/agent/src/exploration.ts
+%% Collect | collectStory 解析工具回执、主证据和问题分面；D 将其作为 retrieval 阶段。 | apps/agent/src/exploration.ts
+%% Whole | A 为未配置时的默认。B 跳过叙事组合，C/E 注入理解，F 更换最终审核。旧协议另有兼容路径。 | apps/agent/src/story-whole-answer.ts
+%% Stages | 各阶段记录输出，审核可触发重写或有限回答。有限交付的事实与叙事门槛不同。 | apps/agent/src/story-runtime-pipeline.ts
+%% Finish | Go 核对本 run 引用、角色和 artifact，Finish 按租约尝试号写入。重试耗尽可终结为失败。 | apps/api/internal/handler/reader/exploration_agent.go
+%% Read | 读者读取自己的会话和可见答案。 | apps/api/internal/handler/reader/exploration.go
