@@ -29,5 +29,8 @@ export function matchesWorkScene(work: WorldCard, chapter: ChapterCard | undefin
 export function overviewHero(world: WorldOverview, opening = workOpening(world).scene) {
   const reference = world.work.hero_asset_key
   const image = imageUrl(reference)
-  if (image && !world.scenes.some(scene => scene !== opening && imageUrl(scene.image) === image)) return reference
+  if (!image) return undefined
+  const firstChapter = readableChapters(world)[0]
+  if (firstChapter?.image && imageUrl(firstChapter.image) === image) return reference
+  if (!world.scenes.some(scene => scene !== opening && imageUrl(scene.image) === image)) return reference
 }

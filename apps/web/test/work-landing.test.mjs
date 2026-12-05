@@ -128,3 +128,51 @@ test('first visit only features a verified opening, and scene prose requires a s
     assert.doesNotMatch(await staticPage(select + explore), /结尾场景正文/)
   }
 })
+
+test('series overview renders episode-1 hero artwork, illustrated episode cards, character portraits and AI companion entry', async t => {
+  const { createElement } = await import('react')
+  const { renderToStaticMarkup } = await import('react-dom/server')
+  const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
+    server: { middlewareMode: true, ws: false, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  t.after(() => vite.close())
+  const { WorkPage } = await vite.ssrLoadModule('/src/features/worlds/pages.tsx')
+  const ep1Img = `/art/episode-scenes/${'a'.repeat(64)}.jpg`
+  const ep2Img = `/art/episode-scenes/${'b'.repeat(64)}.jpg`
+  const portrait = `/art/portraits/${'c'.repeat(64)}.webp`
+  const work = {
+    slug: 'sample-series',
+    title: '药屋少女测试',
+    edition_label: '2026 TV · 第三季',
+    intro: '回到花街后展开的新篇章。',
+    href: '/work/sample-series',
+    hero_asset_key: ep1Img,
+    revision: 1,
+  }
+  const world = {
+    work,
+    opening_scene: null,
+    storylines: [{
+      chapters: [
+        { slug: 'ep1', episode: 1, label: '第 1 集', title: '开篇第一话', href: work.href + '/chapter/ep1', image: ep1Img },
+        { slug: 'ep2', episode: 2, label: '第 2 集', title: '第二话', href: work.href + '/chapter/ep2', image: ep2Img },
+      ],
+    }],
+    scenes: [
+      { slug: 's1', chapter_slug: 'ep1', title: '绿青馆的早餐', place: '花街', href: work.href + '/scene/s1', image: ep1Img },
+    ],
+    characters: [
+      { slug: 'maomao', name: '猫猫', role: '药师', href: work.href + '/character/maomao', portrait },
+    ],
+    completed_scope: { first: 1, last: 2, picks: [] },
+  }
+  const html = renderToStaticMarkup(createElement(WorkPage, { ...world, search: '' }))
+  assert.match(html, /wo-hero wo-illustrated/)
+  assert.match(html, /wo-hero-frame/)
+  assert.match(html, /wo-primary wo-primary-chat/)
+  assert.match(html, /wo-companion-bar/)
+  assert.match(html, /wo-companion-aside/)
+  assert.match(html, /wo-directory wo-directory-visual/)
+  assert.match(html, /wo-cast-avatar/)
+  assert.match(html, /聊 TA/)
+  assert.doesNotMatch(html, /<textarea/)
+})

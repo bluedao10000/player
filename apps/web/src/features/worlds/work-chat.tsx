@@ -289,12 +289,12 @@ export function WorkChat({
   }, [setting])
 
   useEffect(() => {
-    if (!signedIn || loading) return
+    if (loading) return
     try {
       const saved = sessionStorage.getItem(draftKey)
       if (saved) {
         setDraft(saved.slice(0, questionLimit))
-        sessionStorage.removeItem(draftKey)
+        if (signedIn) sessionStorage.removeItem(draftKey)
       }
     } catch { /* Storage can be disabled. */ }
   }, [signedIn, loading, draftKey, setDraft])
