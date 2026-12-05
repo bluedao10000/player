@@ -22,12 +22,12 @@ func (s service) searchExplorationWeb(c *gin.Context, run, query string, lookup 
 		return
 	}
 	ctx := c.Request.Context()
-	var title, edition, question string
-	if err := s.db.QueryRow(ctx, q.Exploration["WebSearchScope"], run).Scan(&title, &edition, &question); err != nil {
+	var title, edition, question, anchor string
+	if err := s.db.QueryRow(ctx, q.Exploration["WebSearchScope"], run).Scan(&title, &edition, &question, &anchor); err != nil {
 		scopeError(c, err)
 		return
 	}
-	if !domain.PublicResearchQuestion(question) {
+	if !domain.PublicResearchQuestion(question) && anchor != "allow-spoilers" {
 		fail(c, 403, "这类剧情问题只按你当前的阅读进度来查")
 		return
 	}

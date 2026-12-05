@@ -109,6 +109,37 @@ func TestSearchWebWikiEdition(t *testing.T) {
 	}
 }
 
+func TestSearchWebFallsBackToBaikeMoegirlAndAniList(t *testing.T) {
+	now := time.Date(2026, 1, 2, 0, 0, 0, 0, time.UTC)
+	client := &http.Client{Transport: searchTransport(func(req *http.Request) (*http.Response, error) {
+		switch req.URL.Host {
+		case "api.bgm.tv", "zh.wikipedia.org":
+			return nil, fmt.Errorf("blocked in region")
+		case "baike.baidu.com":
+			if req.URL.Query().Get("bk_key") == "药屋少女的呢喃" {
+				return searchResponse(200, `{"id":20979705,"title":"药屋少女的呢喃","desc":"日向夏著作的轻小说","abstract":"在宫廷与花街解开药理谜案的故事。","url":"https://baike.baidu.com/item/20979705","card":[{"name":"作者","value":["日向夏"]}]}`)
+			}
+			return searchResponse(200, `{}`)
+		case "mzh.moegirl.org.cn":
+			return searchResponse(200, `<html><head><meta name="description" content="《药屋少女的呢喃》萌娘百科条目。"></head><body><p>赵迂是《药屋少女的呢喃》中在花街与猫猫同行的孩子，喜欢画画。</p></body></html>`)
+		case "graphql.anilist.co":
+			return searchResponse(200, `{"data":{"Media":{"siteUrl":"https://anilist.co/anime/161645","seasonYear":2023,"episodes":24,"title":{"native":"薬屋のひとりごと","romaji":"Kusuriya no Hitorigoto","english":"The Apothecary Diaries"},"description":"Maomao solves court mysteries.","studios":{"nodes":[{"name":"OLM"}]},"characters":{"edges":[]}}}}`)
+		default:
+			return nil, fmt.Errorf("unexpected host %s", req.URL.Host)
+		}
+	})}
+	cards, err := searchWeb(context.Background(), client, "药屋少女的呢喃", "2026 TV · 第三季", "赵迂", now)
+	if err != nil || len(cards) != 3 {
+		t.Fatalf("expected 3 fallback cards, got %+v err=%v", cards, err)
+	}
+	if cards[0].Source != "百度百科" || cards[1].Source != "萌娘百科" || cards[2].Source != "AniList" {
+		t.Fatalf("unexpected fallback sources: %+v", cards)
+	}
+	if !strings.Contains(cards[1].Text, "赵迂") {
+		t.Fatalf("expected moegirl snippet to contain character query: %+v", cards[1])
+	}
+}
+
 func TestSearchWebLive(t *testing.T) {
 	if os.Getenv("FOLIO_TEST_LIVE_SEARCH") != "1" {
 		t.Skip("opt-in public network check")

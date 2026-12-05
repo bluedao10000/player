@@ -260,7 +260,9 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 		}
 		if submit {
 			var anchor string
-			if scene == "" && !in.AllowSpoilers {
+			if in.AllowSpoilers {
+				anchor = "allow-spoilers"
+			} else if scene == "" {
 				err := tx.QueryRow(ctx, q.Exploration["ReadAnchor"], reader, work, chapter, version).Scan(&anchor)
 				if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 					return err

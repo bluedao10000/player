@@ -69,6 +69,143 @@ function PanelIcon() {
   )
 }
 
+function SignalMeter({ bars, tone }: { bars: number; tone: 'amber' | 'green' }) {
+  return (
+    <span className="wc-rec-meter" data-tone={tone} aria-hidden="true">
+      {[0, 1, 2].map(index => (
+        <span key={index} className="wc-rec-bar" data-on={index < bars ? 'true' : 'false'} />
+      ))}
+    </span>
+  )
+}
+
+function SpoilerActionCard({
+  turnCanExpand,
+  turnScopeName,
+  fullScopeLabel,
+  locked,
+  hasTopics,
+  onAccept,
+  onEdit,
+  onPickTopic,
+}: {
+  turnCanExpand: boolean
+  turnScopeName: string
+  fullScopeLabel: string
+  locked: boolean
+  hasTopics: boolean
+  onAccept: () => void
+  onEdit: () => void
+  onPickTopic: () => void
+}) {
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [accepted, setAccepted] = useState(false)
+
+  function handleAccept() {
+    if (locked) return
+    setAccepted(true)
+    setDrawerOpen(false)
+    onAccept()
+  }
+
+  return (
+    <div className="wc-gap-card" role="status" data-mode={turnCanExpand ? 'spoiler' : 'web'}>
+      <div className="wc-rec-body">
+        <div className="wc-rec-title">
+          {turnCanExpand
+            ? '要放开防剧透保护并重新回答吗？'
+            : '要联网检索公开资料来补充回答吗？'}
+        </div>
+        <p className="wc-rec-copy">
+          {turnCanExpand ? (
+            <>
+              防剧透保护已将这次回答停在
+              <span className="wc-rec-entity">
+                <span className="wc-rec-monogram" aria-hidden="true">防</span>
+                <span>{turnScopeName}</span>
+              </span>
+              ，放开后可扩展至
+              <span className="wc-rec-pill" data-tone="green">{fullScopeLabel}</span>
+              并在需要时联网查证公开资料。
+            </>
+          ) : (
+            <>
+              本地章节里暂时没有直接写明这一处，可以按
+              <span className="wc-rec-pill" data-tone="green">{fullScopeLabel} · 联网查证</span>
+              重新检索公开百科，或换个问法继续聊。
+            </>
+          )}
+        </p>
+      </div>
+
+      <div className="wc-rec-drawer" data-open={drawerOpen ? 'true' : 'false'}>
+        <div className="wc-rec-drawer-inner">
+          <div className="wc-rec-drawer-list">
+            <p className="wc-rec-drawer-label">其他方式</p>
+            <button
+              type="button"
+              className="wc-rec-option"
+              disabled={locked}
+              onClick={() => {
+                setDrawerOpen(false)
+                onEdit()
+              }}
+            >
+              <SignalMeter bars={2} tone="amber" />
+              <span className="wc-rec-option-main">换个问法</span>
+              <span className="wc-rec-option-sub">修改当前问题再发</span>
+            </button>
+            {hasTopics && (
+              <button
+                type="button"
+                className="wc-rec-option"
+                onClick={() => {
+                  setDrawerOpen(false)
+                  onPickTopic()
+                }}
+              >
+                <SignalMeter bars={3} tone="green" />
+                <span className="wc-rec-option-main">挑个话题</span>
+                <span className="wc-rec-option-sub">选一个推荐问题</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="wc-rec-footer">
+        <span className="wc-rec-status">
+          <SignalMeter bars={turnCanExpand ? 2 : 3} tone={turnCanExpand ? 'amber' : 'green'} />
+          <span>{turnCanExpand ? '防剧透保护中' : '支持联网补充'}</span>
+        </span>
+        <span className="wc-rec-actions">
+          <button
+            type="button"
+            className="wc-rec-secondary"
+            aria-expanded={drawerOpen}
+            onClick={() => setDrawerOpen(open => !open)}
+          >
+            其他方式
+          </button>
+          <button
+            type="button"
+            className="wc-rec-primary"
+            data-accepted={accepted ? 'true' : 'false'}
+            disabled={locked}
+            onClick={handleAccept}
+          >
+            {accepted
+              ? '已开始重答'
+              : turnCanExpand
+                ? '允许剧透重答'
+                : '联网查证重答'}
+          </button>
+        </span>
+      </div>
+    </div>
+  )
+}
+
 export function WorkChat({
   world, turns, navigation, onNewChat, activeSessionTitle, creative, sessionId, chapter, lockChapter, scene, contextLabel, positionHref, linkTo, loginHref, signedIn,
   loading, controls, send, pending, retry,
@@ -398,51 +535,16 @@ export function WorkChat({
                 <Icon name="right" size={12}/>
               </button>}
               {turn.answer && (gap ? (
-                <div className="wc-gap-card" role="status">
-                  <div className="wc-gap-head">
-                    <ShieldIcon unlocked={!turnCanExpand} />
-                    <strong>
-                      {turnCanExpand
-                        ? `防剧透保护 · 这次回答停在「${turnScopeName}」`
-                        : '当前范围暂未覆盖这一处'}
-                    </strong>
-                  </div>
-                  <p className="wc-gap-copy">
-                    {turnCanExpand
-                      ? `为避免剧透后续情节，这次回答只参考了「${turnScopeName}」及之前的内容。如果你想直接看后面的内容，可以允许剧透后重新回答。`
-                      : `${turn.answer} 当前已按「${fullScopeLabel}」检索过，没有找到可直接引用的细节。`}
-                  </p>
-                  <div className="wc-gap-actions">
-                    {turnCanExpand && (
-                      <button
-                        type="button"
-                        className="wc-gap-primary"
-                        disabled={locked}
-                        onClick={() => askWithSpoilers(turn.question)}
-                      >
-                        <ShieldIcon unlocked={true} />
-                        <span>允许剧透，按全范围重答</span>
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      className="wc-gap-secondary"
-                      disabled={locked}
-                      onClick={() => editQuestion(turn.question)}
-                    >
-                      换个问法
-                    </button>
-                    {!!topicGroups.length && (
-                      <button
-                        type="button"
-                        className="wc-gap-secondary"
-                        onClick={() => show('topics')}
-                      >
-                        挑个话题
-                      </button>
-                    )}
-                  </div>
-                </div>
+                <SpoilerActionCard
+                  turnCanExpand={turnCanExpand}
+                  turnScopeName={turnScopeName}
+                  fullScopeLabel={fullScopeLabel}
+                  locked={locked}
+                  hasTopics={topicGroups.length > 0}
+                  onAccept={() => askWithSpoilers(turn.question)}
+                  onEdit={() => editQuestion(turn.question)}
+                  onPickTopic={() => show('topics')}
+                />
               ) : (
                 <div className="wc-answer">
                   <AnswerContent turn={turn} linkTo={linkTo}/>

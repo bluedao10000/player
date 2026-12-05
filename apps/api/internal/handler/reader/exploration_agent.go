@@ -37,10 +37,11 @@ type exploreJob struct {
 	WorkTitle string           `json:"workTitle,omitempty"`
 	Edition   string           `json:"edition,omitempty"`
 	CastNames []string         `json:"castNames,omitempty"`
-	Chapter   string           `json:"chapter"`
-	Scene     string           `json:"scene"`
-	Question  string           `json:"question"`
-	History   []previousAnswer `json:"history"`
+	Chapter       string           `json:"chapter"`
+	Scene         string           `json:"scene"`
+	Question      string           `json:"question"`
+	AllowSpoilers bool             `json:"allowSpoilers,omitempty"`
+	History       []previousAnswer `json:"history"`
 	ToolToken string           `json:"toolToken"`
 	version   int64
 	anchor    string
@@ -144,6 +145,7 @@ func (s service) dispatchTurn(ctx context.Context, reader, work, sessionID strin
 	if err != nil {
 		return err
 	}
+	job.AllowSpoilers = job.anchor == "allow-spoilers"
 	go s.executeExploration(reader, job)
 	return nil
 }

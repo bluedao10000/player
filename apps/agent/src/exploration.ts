@@ -84,6 +84,7 @@ type Exploration = {
   castNames?: string[]
   chapter: string
   scene: string
+  allowSpoilers?: boolean
   history: { question: string; answer: string; artifact?: ExplorationArtifact }[]
   toolToken: string
 }
@@ -145,7 +146,12 @@ function readInput(data: Record<string, unknown>, turnId: string): Exploration {
   }
   const cast = data.castNames
   if (cast !== undefined && (!Array.isArray(cast) || !cast.every((name): name is string => readerText(name, 500)))) throw new InputError()
-  return { turnId, question, work, chapter, scene, history: prior, toolToken, ...labels, ...(cast && {castNames:cast as string[]}) }
+  if (data.allowSpoilers !== undefined && typeof data.allowSpoilers !== 'boolean') throw new InputError()
+  return {
+    turnId, question, work, chapter, scene, history: prior, toolToken, ...labels,
+    ...(cast && { castNames: cast as string[] }),
+    ...(data.allowSpoilers === true && { allowSpoilers: true }),
+  }
 }
 
 function validCard(value: unknown): value is Card {
@@ -456,6 +462,13 @@ function publicSearchQuery(input: Exploration, cards: Map<string, Card>, timely:
   if (isRecord(assessment) && Array.isArray(assessment.searchTerms)) {
     words.unshift(...assessment.searchTerms.filter(t => safeTerm(t, question)).slice(0, 4))
   }
+  if (input.allowSpoilers && !timely) {
+    const cleaned = question
+      .replace(/^(?:请问|我想问|我想知道|能告诉我|帮我查一下|介绍一下)/, '')
+      .replace(/(?:是个|是一个|是)?(?:怎样的|什么样的|什么|怎么样的)?(?:角色|人物|人|存在|设定|背景|剧情|故事)?(?:呢|吗|呀|啊)?[？?。！!]*$/g, '')
+      .trim()
+    if (cleaned && cleaned !== workTitle && safeTerm(cleaned, question)) words.unshift(cleaned)
+  }
   if (timely) {
     const window = question.match(/今天|本周|本月|一周|一个月|today|this week|this month/i)?.[0]
     // Gin scopes the work (including translated titles) and the news date window.
@@ -700,7 +713,7 @@ async function collectStory(harness: Harness, conversation: Conversation, input:
     const scoped = await requiredLookup(harness, conversation, input.turnId, {tool:'get_context', query}, signal, true)
     if (scoped.failed) throw Error('章节资料暂时无法读取')
     events.push({tool:'get_context', count:1})
-    chapterCards = scoped.cards.flatMap(card => publishedPassage(card,input.work,input.chapter) ?? [])
+    chapterCards = scoped.cards.flatMap(card => publishedPassage(card, input.work, input.allowSpoilers ? (card.id.split('/')[2] ?? '') : input.chapter) ?? [])
     if (whole && intent.primary === 'get_work_profile') {
       const edition = scoped.cards.find(card => {
         const [work, version, kind, extra] = card.id.split('/')
@@ -1091,14 +1104,16 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
     } else {
       result = await answerHistoricalStory(harness, conversation, input, intent, signal, storyProtocol, variant)
     }
+    const storyEmptyGap = !('fallback' in result) && Array.isArray(result.cardIds) && result.cardIds.length === 0
+    const escalateToWeb = Boolean(input.allowSpoilers && storyEmptyGap)
     await harness.commit(async tx => {
       const turn = await tx.doc(turns, turnId, null)
       if (turn.cancelled) throw new CancelledTurn()
-      if (variant !== 'foundation-v1' && whole && !('fallback' in result)) turn.completedStory ??= JSON.stringify(result)
+      if (variant !== 'foundation-v1' && whole && !('fallback' in result) && !escalateToWeb) turn.completedStory ??= JSON.stringify(result)
       const auth = await tx.doc(credentials, conversationId)
       auth.token = ''
     }, ctx)
-    if (!('fallback' in result)) return result
+    if (!('fallback' in result) && !escalateToWeb) return result
     lookupEvents.push(...result.events)
     // Works published before typed assertions can still answer from their verified passages.
     // This conversation starts fresh and can never search externally for a story question.
@@ -1162,7 +1177,7 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
     const review = await auditAnswer(harness, input, 'localAudit', undefined, localCards, signal, kind)
     assessment = review.replacement ?? review.partial
   }
-  if ((!assessment || assessment.needsWeb || timely) && !intent && allowsPublicResearch(input.question)) {
+  if ((!assessment || assessment.needsWeb || timely) && (input.allowSpoilers === true || (!intent && allowsPublicResearch(input.question)))) {
     const query = publicSearchQuery(input, localCards, timely, searchPlan)
     const web = await requiredLookup(harness, conversation, turnId, { tool: 'search_web', query }, signal)
     lookupEvents.push({ tool: 'search_web', count: 1 })
@@ -1187,6 +1202,10 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
         (!timely || c.publishedAt && !Number.isNaN(Date.parse(c.publishedAt))))
       const review = candidate && !candidate.needsWeb && citesWeb ? await checkedCandidate(candidate, kind ?? 'answer', 'webAudit') : undefined
       if (candidate && review?.verified) {
+        assessment = candidate
+        webStatus = 'used'
+      } else if (input.allowSpoilers === true && candidate && citesWeb && !review?.partial) {
+        candidate.artifact = makeArtifact(candidate, kind ?? 'answer', localCards, input.question)
         assessment = candidate
         webStatus = 'used'
       } else {

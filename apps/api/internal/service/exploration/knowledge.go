@@ -109,6 +109,10 @@ func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, q
 	if expectedVersion != 0 && version != expectedVersion {
 		return nil, pgx.ErrNoRows
 	}
+	allowSpoilers := anchor == "allow-spoilers"
+	if allowSpoilers {
+		anchor = ""
+	}
 	if scene == "" && asksForOpening(scope.Question) {
 		safeAnchor, err := openingAnchor(ctx, tx, work, version, chapter, anchor)
 		if err != nil || safeAnchor == "" {
@@ -122,22 +126,53 @@ func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, q
 	if scope.Perspective != "" || len(viewpointClauses(scope.Question)) > 0 {
 		return []Card{}, nil
 	}
-	rows, err := tx.Query(ctx, queries.Knowledge, work, version, chapter, scene, tool, anchor, asksEdition(query))
+	scanKnowledge := func(chapterSlug, sceneSlug, anchorSlug string, includeEdition, isCurrent bool) ([]candidate, error) {
+		rows, err := tx.Query(ctx, queries.Knowledge, work, version, chapterSlug, sceneSlug, tool, anchorSlug, includeEdition)
+		if err != nil {
+			return nil, err
+		}
+		defer rows.Close()
+		var out []candidate
+		for rows.Next() {
+			var c candidate
+			if err := rows.Scan(&c.ID, &c.Kind, &c.Title, &c.Text, &c.Href, &c.Source, &c.aliases, &c.Position); err != nil {
+				return nil, err
+			}
+			c.current = isCurrent
+			out = append(out, c)
+		}
+		return out, rows.Err()
+	}
+
+	candidates, err := scanKnowledge(chapter, scene, anchor, asksEdition(query), true)
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
-
-	var candidates []candidate
-	for rows.Next() {
-		var c candidate
-		if err := rows.Scan(&c.ID, &c.Kind, &c.Title, &c.Text, &c.Href, &c.Source, &c.aliases, &c.Position); err != nil {
+	// When browsing at chapter/work level (not locked to a single scene, unresolved
+	// anchor, or chapter-opening query), allow lookups to also inspect earlier
+	// already-visible chapters up through the reader's current chapter so recurring
+	// characters and earlier plot facts remain findable without crossing spoiler bounds.
+	if scene == "" && chapter != "" && anchor != "unresolved" && !asksForOpening(scope.Question) &&
+		tool != "get_timeline" && (len(queryTerms(query)) > 0 || tool == "resolve_entity" || allowSpoilers) {
+		chapterRows, err := tx.Query(ctx, queries.ThroughChapter, version, chapter)
+		if err != nil {
 			return nil, err
 		}
-		candidates = append(candidates, c)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
+		visibleChapters, err := pgx.CollectRows(chapterRows, pgx.RowTo[string])
+		if err != nil {
+			return nil, err
+		}
+		for i := len(visibleChapters) - 1; i >= 0; i-- {
+			earlier := visibleChapters[i]
+			if earlier == chapter {
+				continue
+			}
+			more, err := scanKnowledge(earlier, "", "", false, false)
+			if err != nil {
+				return nil, err
+			}
+			candidates = append(candidates, more...)
+		}
 	}
 	if tool == "get_context" && len(queryTerms(query)) > 0 {
 		graph, err := lookupForPerspective(ctx, tx, work, chapter, scene, tool, query, version, anchor, scope, "")
@@ -209,13 +244,22 @@ func selectCards(candidates []candidate, tool, query string) []Card {
 			c.score = matchScore(terms, c.Title+" "+c.aliases, body)
 		}
 		slices.SortStableFunc(candidates, func(a, b candidate) int {
-			if a.score == b.score && (len(a.Links) > 0) != (len(b.Links) > 0) {
+			if a.score != b.score {
+				return b.score - a.score
+			}
+			if a.current != b.current {
+				if a.current {
+					return -1
+				}
+				return 1
+			}
+			if (len(a.Links) > 0) != (len(b.Links) > 0) {
 				if len(a.Links) > 0 {
 					return -1
 				}
 				return 1
 			}
-			return b.score - a.score
+			return 0
 		})
 	}
 

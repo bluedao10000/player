@@ -146,7 +146,7 @@ WHERE exploration_calls.status='searching' AND exploration_calls.created_at<now(
 RETURNING id,created_at
 
 -- name: WebSearchScope
-SELECT w.name,w.edition,t.question FROM exploration_turns t JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
+SELECT w.name,w.edition,t.question,t.reading_anchor FROM exploration_turns t JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
 WHERE t.run_id=$1 AND t.status='running'
 
 -- name: WebSearchSnapshot

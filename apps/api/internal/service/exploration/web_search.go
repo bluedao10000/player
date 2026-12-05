@@ -27,10 +27,14 @@ const maxSearchResponse = 1 << 20
 var (
 	searchSlots = make(chan struct{}, 6)
 	searchHTTP  = &http.Client{
-		Timeout:       8 * time.Second,
+		Timeout:       4 * time.Second,
 		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 	}
 	highlight         = regexp.MustCompile(`</?span(?: [^>]{0,80})?>`)
+	htmlTag           = regexp.MustCompile(`<[^>]+>`)
+	htmlBlockNoise    = regexp.MustCompile(`(?is)<(?:script|style|noscript|svg)[^>]*>.*?</(?:script|style|noscript|svg)>`)
+	htmlParagraph     = regexp.MustCompile(`(?is)<(?:p|li|dd)[^>]*>(.*?)</(?:p|li|dd)>`)
+	metaDescription   = regexp.MustCompile(`(?is)<meta\s+[^>]*name=["']description["'][^>]*content=["']([^"']+)["']`)
 	editionQualifier  = regexp.MustCompile(`^(.+?)\s*[（(]([^（）()]+)[）)]$`)
 	editionMedium     = regexp.MustCompile(`(?i)真人|live[- ]action|动画|動畫|动漫|動畫版|anime|animated|电视剧|電視劇|影集|剧集|劇集|tv series|television series|电影|電影|film|movie`)
 	editionComparison = regexp.MustCompile(`(?i)各版|两版|兩版|另一版|其他版本|不同版本|改编版本|改編版本|remake|adaptations|versions`)
@@ -90,6 +94,25 @@ func searchWeb(ctx context.Context, client *http.Client, workTitle, edition, que
 			continue
 		}
 		cards = append(cards, r.cards...)
+	}
+	if len(cards) == 0 && !currentQuestion(query) {
+		fallbacks := []func(context.Context) ([]Card, error){s.baike, s.moegirl, s.anilist}
+		fbResults := make([]result, len(fallbacks))
+		var fbWG sync.WaitGroup
+		for i, provider := range fallbacks {
+			fbWG.Go(func() { fbResults[i].cards, fbResults[i].err = provider(ctx) })
+		}
+		fbWG.Wait()
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
+		for _, r := range fbResults {
+			if r.err != nil {
+				failed++
+				continue
+			}
+			cards = append(cards, r.cards...)
+		}
 	}
 	if len(cards) == 0 && failed > 0 {
 		return nil, errors.New("web search sources unavailable")
@@ -558,4 +581,340 @@ func (s sourceSearch) newsFeed(ctx context.Context, search string, names []strin
 	}
 	sort.SliceStable(cards, func(i, j int) bool { return cards[i].PublishedAt > cards[j].PublishedAt })
 	return cards[:min(len(cards), 4)], nil
+}
+
+func stripHTML(raw string) string {
+	cleaned := htmlBlockNoise.ReplaceAllString(raw, " ")
+	cleaned = htmlTag.ReplaceAllString(cleaned, " ")
+	return strings.Join(strings.Fields(html.UnescapeString(cleaned)), " ")
+}
+
+func (s sourceSearch) querySubjects() []string {
+	raw := strings.ReplaceAll(s.query, s.title, " ")
+	stop := map[string]bool{
+		"作品资料": true, "角色": true, "人物": true, "剧情": true, "设定": true, "故事": true, "背景": true,
+		"简介": true, "介绍": true, "是谁": true, "什么": true, "怎样": true, "怎么": true, "哪些": true,
+	}
+	var out []string
+	seen := map[string]bool{}
+	for _, term := range queryTerms(raw) {
+		if len([]rune(term)) < 2 || stop[term] || seen[term] {
+			continue
+		}
+		seen[term] = true
+		out = append(out, term)
+		if len(out) == 3 {
+			break
+		}
+	}
+	return out
+}
+
+type baikeLemma struct {
+	ID       int    `json:"id"`
+	Title    string `json:"title"`
+	Desc     string `json:"desc"`
+	Abstract string `json:"abstract"`
+	URL      string `json:"url"`
+	Image    string `json:"image"`
+	Card     []struct {
+		Name  string   `json:"name"`
+		Value []string `json:"value"`
+	} `json:"card"`
+}
+
+func (s sourceSearch) fetchBaikeLemma(ctx context.Context, key string) (baikeLemma, bool, error) {
+	params := url.Values{
+		"scope":     {"103"},
+		"format":    {"json"},
+		"appid":     {"379020"},
+		"bk_key":    {key},
+		"bk_length": {"800"},
+	}
+	b, err := s.request(ctx, "https://baike.baidu.com/api/openapi/BaikeLemmaCardApi?"+params.Encode(), nil)
+	if err != nil {
+		return baikeLemma{}, false, err
+	}
+	var lemma baikeLemma
+	if err := json.Unmarshal(b, &lemma); err != nil {
+		return baikeLemma{}, false, err
+	}
+	if lemma.ID <= 0 || strings.TrimSpace(lemma.Title) == "" {
+		return baikeLemma{}, false, nil
+	}
+	return lemma, true, nil
+}
+
+func formatBaikeLemma(lemma baikeLemma, query string) string {
+	var parts []string
+	if desc := strings.TrimSpace(lemma.Desc); desc != "" {
+		parts = append(parts, desc)
+	}
+	if abs := strings.TrimSpace(stripHTML(lemma.Abstract)); abs != "" {
+		parts = append(parts, compact(abs, 520))
+	}
+	wanted := map[string]bool{
+		"中文名": true, "外文名": true, "原版名称": true, "别名": true, "作者": true, "原作": true,
+		"导演": true, "编剧": true, "配音": true, "主要配音": true, "声优": true, "动画制作": true,
+		"音乐": true, "首播时间": true, "集数": true, "登场作品": true, "身份": true, "性别": true,
+	}
+	var fields []string
+	for _, field := range lemma.Card {
+		name := strings.TrimSpace(field.Name)
+		if name == "" || len(field.Value) == 0 {
+			continue
+		}
+		if !wanted[name] && !strings.Contains(query, name) {
+			continue
+		}
+		val := strings.Join(field.Value, "、")
+		val = stripHTML(val)
+		if val == "" {
+			continue
+		}
+		fields = append(fields, name+"："+compact(val, 100))
+		if len(fields) == 8 {
+			break
+		}
+	}
+	if len(fields) > 0 {
+		parts = append(parts, strings.Join(fields, "；"))
+	}
+	return strings.Join(parts, "。")
+}
+
+func (s sourceSearch) baike(ctx context.Context) ([]Card, error) {
+	var cards []Card
+	workLemma, ok, err := s.fetchBaikeLemma(ctx, s.title)
+	if err != nil {
+		return nil, err
+	}
+	if ok {
+		href := sourceURL(workLemma.URL, "baike.baidu.com")
+		if href == "" {
+			href = "https://baike.baidu.com/item/" + url.PathEscape(workLemma.Title)
+		}
+		if body := formatBaikeLemma(workLemma, s.query); body != "" {
+			card := s.card(workLemma.Title, body, href, "百度百科")
+			card.Image = sourceURL(workLemma.Image, "bkimg.cdn.bcebos.com")
+			cards = append(cards, card)
+		}
+	}
+	for _, subject := range s.querySubjects() {
+		lemma, found, fetchErr := s.fetchBaikeLemma(ctx, subject)
+		if fetchErr != nil || !found {
+			continue
+		}
+		body := formatBaikeLemma(lemma, s.query)
+		combined := strings.ToLower(lemma.Title + " " + lemma.Desc + " " + body)
+		if !strings.Contains(combined, strings.ToLower(s.title)) {
+			continue
+		}
+		href := sourceURL(lemma.URL, "baike.baidu.com")
+		if href == "" {
+			href = "https://baike.baidu.com/item/" + url.PathEscape(lemma.Title)
+		}
+		card := s.card(lemma.Title, body, href, "百度百科")
+		card.Image = sourceURL(lemma.Image, "bkimg.cdn.bcebos.com")
+		cards = append([]Card{card}, cards...)
+		break
+	}
+	return cards, nil
+}
+
+func (s sourceSearch) moegirl(ctx context.Context) ([]Card, error) {
+	if strings.IndexFunc(s.title, func(r rune) bool { return unicode.Is(unicode.Han, r) }) < 0 {
+		return nil, nil
+	}
+	href := "https://mzh.moegirl.org.cn/" + url.PathEscape(s.title)
+	b, err := s.request(ctx, href, nil)
+	if err != nil {
+		return nil, err
+	}
+	raw := string(b)
+	subjects := s.querySubjects()
+	var snippets []string
+	seen := map[string]bool{}
+	addSnippet := func(text string) {
+		text = compact(text, 280)
+		if len([]rune(text)) < 10 || seen[text] {
+			return
+		}
+		seen[text] = true
+		snippets = append(snippets, text)
+	}
+	if m := metaDescription.FindStringSubmatch(raw); len(m) == 2 {
+		addSnippet(html.UnescapeString(m[1]))
+	}
+	matches := htmlParagraph.FindAllStringSubmatch(raw, 400)
+	if len(subjects) > 0 {
+		for _, m := range matches {
+			text := stripHTML(m[1])
+			if len([]rune(text)) < 8 {
+				continue
+			}
+			lower := strings.ToLower(text)
+			for _, term := range subjects {
+				if strings.Contains(lower, term) {
+					addSnippet(text)
+					break
+				}
+			}
+			if len(snippets) >= 4 {
+				break
+			}
+		}
+	}
+	if len(snippets) == 0 {
+		for _, m := range matches {
+			text := stripHTML(m[1])
+			if strings.Contains(text, s.title) && len([]rune(text)) >= 16 {
+				addSnippet(text)
+				if len(snippets) >= 2 {
+					break
+				}
+			}
+		}
+	}
+	if len(snippets) == 0 {
+		return nil, nil
+	}
+	return []Card{s.card(s.title+" · 萌娘百科", strings.Join(snippets, " "), href, "萌娘百科")}, nil
+}
+
+func (s sourceSearch) anilist(ctx context.Context) ([]Card, error) {
+	gql := `query ($search: String) {
+		Media(search: $search, type: ANIME) {
+			siteUrl
+			seasonYear
+			episodes
+			title { native romaji english }
+			description(asHtml: false)
+			studios(isMain: true) { nodes { name } }
+			characters(perPage: 10, sort: ROLE) {
+				edges {
+					role
+					node { name { full native } description(asHtml: false) }
+					voiceActors(language: JAPANESE) { name { full native } }
+				}
+			}
+		}
+	}`
+	search := s.title
+	if subjects := s.querySubjects(); len(subjects) > 0 {
+		for _, term := range subjects {
+			if strings.IndexFunc(term, func(r rune) bool { return r > 127 }) < 0 && len(term) >= 4 {
+				search = term
+				break
+			}
+		}
+	}
+	payload, err := json.Marshal(map[string]any{
+		"query":     gql,
+		"variables": map[string]any{"search": search},
+	})
+	if err != nil {
+		return nil, err
+	}
+	b, err := s.request(ctx, "https://graphql.anilist.co", payload)
+	if err != nil {
+		return nil, err
+	}
+	var resp struct {
+		Data struct {
+			Media *struct {
+				SiteURL     string `json:"siteUrl"`
+				SeasonYear  int    `json:"seasonYear"`
+				Episodes    int    `json:"episodes"`
+				Description string `json:"description"`
+				Title       struct {
+					Native, Romaji, English string
+				} `json:"title"`
+				Studios struct {
+					Nodes []struct{ Name string } `json:"nodes"`
+				} `json:"studios"`
+				Characters struct {
+					Edges []struct {
+						Role string `json:"role"`
+						Node struct {
+							Name        struct{ Full, Native string } `json:"name"`
+							Description string                        `json:"description"`
+						} `json:"node"`
+						VoiceActors []struct {
+							Name struct{ Full, Native string } `json:"name"`
+						} `json:"voiceActors"`
+					} `json:"edges"`
+				} `json:"characters"`
+			} `json:"Media"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(b, &resp); err != nil || resp.Data.Media == nil {
+		return nil, err
+	}
+	m := resp.Data.Media
+	href := sourceURL(m.SiteURL, "anilist.co")
+	if href == "" {
+		return nil, nil
+	}
+	var parts []string
+	if names := strings.Join(compactStrings(m.Title.Native, m.Title.English, m.Title.Romaji), " / "); names != "" {
+		parts = append(parts, "作品名："+names)
+	}
+	if m.SeasonYear > 0 {
+		parts = append(parts, "年份："+strconv.Itoa(m.SeasonYear))
+	}
+	if m.Episodes > 0 {
+		parts = append(parts, "话数："+strconv.Itoa(m.Episodes))
+	}
+	if len(m.Studios.Nodes) > 0 && m.Studios.Nodes[0].Name != "" {
+		parts = append(parts, "动画制作："+m.Studios.Nodes[0].Name)
+	}
+	if desc := stripHTML(m.Description); desc != "" {
+		parts = append(parts, "简介："+compact(desc, 360))
+	}
+	var castLines []string
+	for _, edge := range m.Characters.Edges {
+		name := strings.TrimSpace(edge.Node.Name.Native)
+		if name == "" {
+			name = strings.TrimSpace(edge.Node.Name.Full)
+		}
+		if name == "" {
+			continue
+		}
+		entry := name
+		if len(edge.VoiceActors) > 0 {
+			va := strings.TrimSpace(edge.VoiceActors[0].Name.Native)
+			if va == "" {
+				va = strings.TrimSpace(edge.VoiceActors[0].Name.Full)
+			}
+			if va != "" {
+				entry += "（配音：" + va + "）"
+			}
+		}
+		castLines = append(castLines, entry)
+		if len(castLines) == 6 {
+			break
+		}
+	}
+	if len(castLines) > 0 {
+		parts = append(parts, "主要角色："+strings.Join(castLines, "、"))
+	}
+	if len(parts) == 0 {
+		return nil, nil
+	}
+	return []Card{s.card(s.title+" · AniList", strings.Join(parts, "；"), href, "AniList")}, nil
+}
+
+func compactStrings(values ...string) []string {
+	var out []string
+	seen := map[string]bool{}
+	for _, v := range values {
+		v = strings.TrimSpace(v)
+		if v == "" || seen[v] {
+			continue
+		}
+		seen[v] = true
+		out = append(out, v)
+	}
+	return out
 }
