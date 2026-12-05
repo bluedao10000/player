@@ -30,7 +30,74 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
     return_to: { href: work.href + '/chapter/first-episode#scene-one' }, attribution: [] }))
   assert.equal((detail.match(/class="exploration-dock"/g) ?? []).length, 1)
   assert.match(detail, /聊聊《作品名称》/)
+  assert.match(detail, /class="exploration-dock-card"/)
+  assert.match(detail, /class="chat-dot-matrix"/)
+  assert.match(detail, /class="foot-inner"/)
+  assert.match(detail, /class="foot-links"/)
 
+  const { DiscoverHome } = await vite.ssrLoadModule('/src/features/worlds/discover-pages.tsx')
+  const { ChatComposer } = await vite.ssrLoadModule('/src/features/worlds/chat-composer.tsx')
+  const home = renderToStaticMarkup(createElement(DiscoverHome, {
+    page: {
+      featured: [],
+      total: 1,
+      covers: [{ href: '/work/example-tv', title: '作品名称', edition: 'TV 动画', image: '/art/example.webp' }],
+      portraits: [],
+      stories: [],
+      scenes: [],
+    },
+  }))
+  assert.doesNotMatch(home, /href="\/knowledge"|查作品/)
+  assert.match(home, /class="foot-inner"/)
+  assert.match(home, /class="foot-brand"/)
+  assert.match(home, /class="foot-links"/)
+
+  const emptyHome = renderToStaticMarkup(createElement(DiscoverHome, {
+    page: { featured: [], total: 0, covers: [], portraits: [], stories: [], scenes: [] },
+  }))
+  assert.doesNotMatch(emptyHome, /href="\/knowledge"|查作品/)
+  assert.match(emptyHome, /href="\/works"/)
+
+  const noop = () => {}
+  const composer = renderToStaticMarkup(createElement(ChatComposer, {
+    controls: {
+      draft: '',
+      setDraft: noop,
+      mode: 'ready',
+      busy: false,
+      error: '',
+      retrySend: noop,
+      edit: noop,
+      reconnect: noop,
+      stop: noop,
+    },
+    send: noop,
+    label: '关于这个场景的问题',
+    placeholder: '想聊这一幕的哪一段？',
+    context: { scope: '本幕', title: '第一幕', fullChatHref: '/work/example-tv?explore=1' },
+    starters: [{ label: '这一幕讲了什么', prompt: '这一幕发生了什么？' }],
+  }))
+  assert.match(composer, /class="chat-plus-btn"/)
+  assert.match(composer, /class="chat-scope-trigger"/)
+  assert.match(composer, /class="chat-scope-kind">本幕<\/span>/)
+  assert.match(composer, /class="chat-send"/)
+
+  const { ReaderLogin } = await vite.ssrLoadModule('/src/features/reader/login.tsx')
+  const { GuestLibrary } = await vite.ssrLoadModule('/src/features/reader/guest.tsx')
+  const { Membership } = await vite.ssrLoadModule('/src/features/reader/membership.tsx')
+  const { LinkEmail } = await vite.ssrLoadModule('/src/features/reader/wechat.tsx')
+  const loginHtml = renderToStaticMarkup(createElement(ReaderLogin, { returnTo: '/me', chapters: [] }))
+  assert.match(loginHtml, /class="reader-login"/)
+  assert.match(loginHtml, /class="login-brand"/)
+  const meHtml = renderToStaticMarkup(createElement(GuestLibrary, { catalog: [] }))
+  assert.match(meHtml, /class="me-header"/)
+  assert.match(meHtml, /class="me-interactive-card"/)
+  const memberHtml = renderToStaticMarkup(createElement(Membership, { readerId: 'reader-1' }))
+  assert.match(memberHtml, /class="me-card me-membership"/)
+  assert.doesNotMatch(memberHtml, /<details/)
+  const linkEmailHtml = renderToStaticMarkup(createElement(LinkEmail, { readerId: 'reader-1' }))
+  assert.match(linkEmailHtml, /class="me-bind-email-block"/)
+  assert.doesNotMatch(linkEmailHtml, /<details/)
 })
 
 test('exploration proxy is authenticated and only forwards known work actions', async (t) => {

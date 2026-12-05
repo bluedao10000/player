@@ -28,12 +28,39 @@ const states = {
 const amount = (fen: number) =>
   '¥' + (fen / 100).toLocaleString('zh-CN', { maximumFractionDigits: 2 })
 
+function Chevron({ open }: { open: boolean }) {
+  return (
+    <svg
+      className="me-chevron"
+      data-open={open ? 'true' : undefined}
+      width="15"
+      height="15"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  )
+}
+
 export function Membership({ readerId }: { readerId: string }) {
   const [data, setData] = useState<Summary>()
   const [issue, setIssue] = useState('')
   const [selected, setSelected] = useState<Plan>()
+  const [plansOpen, setPlansOpen] = useState(false)
+  const [ordersOpen, setOrdersOpen] = useState(
+    () =>
+      typeof location !== 'undefined' &&
+      new URLSearchParams(location.search).has('payment'),
+  )
   const [busy, setBusy] = useState(false)
   const [retry, setRetry] = useState(0)
+
   useEffect(() => {
     let active = true
     let timer: ReturnType<typeof setTimeout> | undefined
@@ -56,6 +83,7 @@ export function Membership({ readerId }: { readerId: string }) {
       clearTimeout(timer)
     }
   }, [readerId, retry])
+
   async function pay() {
     if (!selected || busy) return
     setBusy(true)
@@ -78,109 +106,206 @@ export function Membership({ readerId }: { readerId: string }) {
       setBusy(false)
     }
   }
+
+  const remaining = data
+    ? Math.floor(Math.max(0, data.credits - data.usedMicro / 1000000))
+    : 0
+  const ratio =
+    data && data.credits > 0
+      ? Math.max(0, Math.min(100, Math.round((remaining / data.credits) * 100)))
+      : 0
+
   return (
-    <section className="reader-membership" aria-label="会员权益">
+    <section className="me-card me-membership" aria-label="会员权益">
+      <div className="me-card-head">
+        <h2>会员与积分</h2>
+        {data && (
+          <span
+            className={
+              data.plan === 'free'
+                ? 'me-plan-badge'
+                : 'me-plan-badge me-plan-badge-paid'
+            }
+          >
+            {data.plan === 'free' ? 'Free' : names[data.plan] + ' 会员'}
+          </span>
+        )}
+      </div>
+
       {data && (
         <>
-          <strong>{data.plan === 'free' ? 'Free' : names[data.plan] + ' 会员'}</strong>
-          <p>
-            本期可用{' '}
-            {Math.floor(
-              Math.max(0, data.credits - data.usedMicro / 1000000),
-            ).toLocaleString('zh-CN')}{' '}
-            / {data.credits} 积分 · 至{' '}
-            {new Date(data.periodEnd).toLocaleDateString('zh-CN', {
-              timeZone: 'Asia/Shanghai',
-            })}
-          </p>
-          <details>
-            <summary>
-              {data.plan === 'free' ? '查看套餐' : '查看会员权益'}
-            </summary>
-            <ul className="reader-plans">
-              {data.plans.map((p) => (
-                <li key={p.id}>
-                  <span>
-                    <b>{names[p.id]}</b> · {p.credits} 积分
-                    <br />
-                    <small>
-                      {p.id === 'free'
-                        ? '免费 · 每月重置'
-                        : amount(p.fen) + ' / 30 天'}
-                    </small>
-                  </span>
-                  {p.id !== 'free' && data.plan === 'free' && data.enabled && (
-                    <button
-                      className="guest-remove"
-                      type="button"
-                      onClick={() => {
-                        setSelected(p)
-                        setIssue('')
-                      }}
-                    >
-                      购买 {names[p.id]}
-                    </button>
+          <div className="me-credits">
+            <div className="me-credits-row">
+              <strong>{remaining.toLocaleString('zh-CN')}</strong>
+              <span>/ {data.credits.toLocaleString('zh-CN')} 积分</span>
+            </div>
+            <div className="me-meter" aria-hidden="true">
+              <span className="me-meter-fill" style={{ width: ratio + '%' }} />
+            </div>
+            <p className="me-credits-meta">
+              本期可用至{' '}
+              {new Date(data.periodEnd).toLocaleDateString('zh-CN', {
+                timeZone: 'Asia/Shanghai',
+              })}
+            </p>
+          </div>
+
+          <div className="me-drawers">
+            <div className="me-drawer">
+              <button
+                type="button"
+                className="me-expand-trigger"
+                aria-expanded={plansOpen}
+                onClick={() => setPlansOpen((open) => !open)}
+              >
+                <span>
+                  {data.plan === 'free' ? '查看套餐与升级' : '查看会员权益'}
+                </span>
+                <Chevron open={plansOpen} />
+              </button>
+
+              {plansOpen && (
+                <div className="me-drawer-body">
+                  <ul className="me-plan-cards">
+                    {data.plans.map((p) => {
+                      const isCurrent = p.id === data.plan
+                      const isSelected = selected?.id === p.id
+                      return (
+                        <li
+                          key={p.id}
+                          className="me-plan-item"
+                          data-selected={isSelected ? 'true' : undefined}
+                        >
+                          <div className="me-plan-copy">
+                            <div>
+                              <b>{names[p.id]}</b>
+                              {isCurrent && (
+                                <span className="me-current-tag">当前</span>
+                              )}
+                            </div>
+                            <small>
+                              {p.credits} 积分 ·{' '}
+                              {p.id === 'free'
+                                ? '免费 · 每月重置'
+                                : amount(p.fen) + ' / 30 天'}
+                            </small>
+                          </div>
+                          {p.id !== 'free' &&
+                            data.plan === 'free' &&
+                            data.enabled && (
+                              <button
+                                className="me-pill-btn me-pill-accent"
+                                type="button"
+                                onClick={() => {
+                                  setSelected(p)
+                                  setIssue('')
+                                }}
+                              >
+                                购买 {names[p.id]}
+                              </button>
+                            )}
+                        </li>
+                      )
+                    })}
+                  </ul>
+
+                  {selected && data.plan === 'free' && (
+                    <div className="me-checkout-box">
+                      <p>
+                        {names[selected.id]} · {selected.credits} 积分，有效期 30
+                        天。单次付款，到期不自动续费。
+                      </p>
+                      <div className="me-checkout-actions">
+                        <button
+                          className="me-form-submit"
+                          disabled={busy}
+                          type="button"
+                          onClick={() => void pay()}
+                        >
+                          {busy
+                            ? '正在前往支付宝…'
+                            : '去支付宝支付 ' + amount(selected.fen)}
+                        </button>
+                        <button
+                          className="me-text-btn"
+                          type="button"
+                          disabled={busy}
+                          onClick={() => setSelected(undefined)}
+                        >
+                          取消
+                        </button>
+                      </div>
+                    </div>
                   )}
-                </li>
-              ))}
-            </ul>
-            {selected && data.plan === 'free' && (
-              <div>
-                <p>
-                  {names[selected.id]} · {selected.credits} 积分，有效期 30
-                  天。单次付款，到期不自动续费。
-                </p>
+                </div>
+              )}
+            </div>
+
+            {data.orders.length > 0 && (
+              <div className="me-drawer">
                 <button
-                  className="button"
-                  disabled={busy}
                   type="button"
-                  onClick={() => void pay()}
+                  className="me-expand-trigger"
+                  aria-expanded={ordersOpen}
+                  onClick={() => setOrdersOpen((open) => !open)}
                 >
-                  去支付宝支付 {amount(selected.fen)}
+                  <span className="me-order-summary">
+                    会员订单
+                    <span
+                      className="me-order-state"
+                      data-status={data.orders[0].status}
+                    >
+                      {states[data.orders[0].status]}
+                    </span>
+                  </span>
+                  <Chevron open={ordersOpen} />
                 </button>
-                <button
-                  className="guest-remove"
-                  disabled={busy}
-                  onClick={() => setSelected(undefined)}
-                >
-                  取消
-                </button>
+
+                {ordersOpen && (
+                  <div className="me-drawer-body">
+                    <ul className="me-order-list">
+                      {data.orders.map((o) => (
+                        <li key={o.id}>
+                          <span>
+                            <b>{names[o.plan]}</b> · {amount(o.amount_fen)}
+                          </span>
+                          <span className="me-order-state" data-status={o.status}>
+                            {states[o.status]}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <button
+                      type="button"
+                      className="me-text-btn"
+                      onClick={() => setRetry((r) => r + 1)}
+                    >
+                      刷新到账状态
+                    </button>
+                  </div>
+                )}
               </div>
             )}
-            <small>读者编号 {readerId}</small>
-          </details>
-          {data.orders.length > 0 && (
-            <details open={new URLSearchParams(location.search).has('payment')}>
-              <summary>会员订单 · {states[data.orders[0].status]}</summary>
-              <ul>
-                {data.orders.map((o) => (
-                  <li key={o.id}>
-                    {names[o.plan]} · {amount(o.amount_fen)} ·{' '}
-                    {states[o.status]}
-                  </li>
-                ))}
-              </ul>
-              <button
-                className="guest-remove"
-                onClick={() => setRetry((r) => r + 1)}
-              >
-                刷新到账状态
-              </button>
-            </details>
-          )}
+          </div>
         </>
       )}
-      {!data && !issue && <p role="status">正在加载会员权益…</p>}
+
+      {!data && !issue && (
+        <p className="me-card-status" role="status">
+          正在加载会员权益…
+        </p>
+      )}
       {issue && (
-        <p role="alert">
-          {issue}{' '}
+        <div className="me-inline-error-row" role="alert">
+          <span>{issue}</span>
           <button
-            className="guest-remove"
+            type="button"
+            className="me-text-btn"
             onClick={() => setRetry((r) => r + 1)}
           >
-            {data ? '刷新会员信息' : '重试'}
+            {data ? '刷新' : '重试'}
           </button>
-        </p>
+        </div>
       )}
     </section>
   )

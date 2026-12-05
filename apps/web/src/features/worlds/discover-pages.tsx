@@ -161,7 +161,7 @@ export function DiscoverHome({
             ))}
           </div>
         ) : (
-          <a href="/knowledge">查作品</a>
+          <a href="/works">全部作品</a>
         )}
       </section>
       {page.portraits.length > 0 && (
@@ -206,11 +206,6 @@ export function DiscoverHome({
           </div>
         </section>
       )}
-      <a className="folio-knowledge" href="/knowledge">
-        <Icon name="map" />
-        查作品
-        <Icon name="arrow" size={16} />
-      </a>
     </Layout>
   )
 }

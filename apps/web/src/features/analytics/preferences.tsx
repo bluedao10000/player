@@ -84,20 +84,27 @@ export function ReadingStatistics() {
     return () => clearInterval(tick)
   }, [path, since])
   return (
-    <details>
-      <summary>阅读统计</summary>
-      <p>
-        允许 Folio 时光记录访问来源、浏览过的作品、阅读进度和书架操作，用来了解大家的使用习惯并改进网站。登录后会关联到你的账户，记录保留
-        90 天，可以随时关闭。
-      </p>
-      <label>
-        <input
-          type="checkbox"
-          checked={!!since}
-          onChange={(e) => choose(e.target.checked)}
-        />
-        允许阅读统计
-      </label>
+    <details className="foot-stats">
+      <summary>
+        <span className="foot-stats-dot" data-on={since ? 'true' : undefined} aria-hidden="true" />
+        <span>阅读统计</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </summary>
+      <div className="foot-stats-panel">
+        <p>
+          阅读统计默认开启，用于记录访问来源、浏览过的作品、阅读进度和书架操作，帮助改进网站。记录保留 90 天，登录后会关联到你的账户。你可以随时关闭，关闭后会停止记录。
+        </p>
+        <label className="foot-stats-toggle">
+          <input
+            type="checkbox"
+            checked={!!since}
+            onChange={(e) => choose(e.target.checked)}
+          />
+          <span>允许阅读统计</span>
+        </label>
+      </div>
     </details>
   )
 }

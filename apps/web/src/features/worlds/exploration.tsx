@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChatComposer, ChatProgress, type ComposerControls } from './chat-composer'
+import { ChatComposer, ChatProgress, type ComposerContext, type ComposerControls, type ComposerStarter } from './chat-composer'
+import { Icon } from '../post/icons'
 import {
   assertionLabel,
   explorationContentHref,
@@ -393,6 +394,43 @@ function ExplorationPanel({
       linkTo={contentHref} loginHref={login}
       signedIn={Boolean(readerId)} loading={loading} controls={controls} send={submit} pending={attempt} retry={retry} />
   }
+  const fullChatHref = chapter || person
+    ? explorationSessionUrl(work.href + '?explore=1', session?.sessionId ?? selected)
+    : undefined
+  const detailStarters: ComposerStarter[] = person
+    ? [
+        { icon: 'user', label: '角色印象', prompt: `${person.name}是个怎样的角色？` },
+        { icon: 'book', label: '关键行动', prompt: `${person.name}在剧情里做过哪些关键的事？` },
+        { icon: 'people', label: '角色关系', prompt: `${person.name}和其他角色是什么关系？` },
+      ]
+    : scene
+      ? [
+          { icon: 'compass', label: '这一幕讲了什么', prompt: `「${scene.title}」这一段发生了什么？` },
+          { icon: 'people', label: '本幕角色', prompt: '这一幕里都有谁，各自在做什么？' },
+          { icon: 'clock', label: '前因后果', prompt: '他们是怎么走到这一幕的？' },
+        ]
+      : chapter
+        ? [
+            { icon: 'book', label: '开场速览', prompt: `《${chapter.title}》一开场发生了什么？` },
+            { icon: 'people', label: '主要角色', prompt: '这一篇主要围绕哪些角色展开？' },
+            { icon: 'clock', label: '事件顺序', prompt: '这一篇里的几件事，先后顺序是怎样的？' },
+          ]
+        : [
+            { icon: 'book', label: '快速了解', prompt: `没看过《${work.title}》，大概讲了什么？` },
+            { icon: 'people', label: '核心角色', prompt: `《${work.title}》里最核心的角色有哪些？` },
+            { icon: 'spark', label: '故事起点', prompt: '故事一开始发生了什么？' },
+          ]
+  const dockScope = person ? '角色' : scene ? '本幕' : chapter ? '本章' : '作品'
+  const dockTitle = person?.name || scene?.title || chapter?.title || work.title
+  const composerContext: ComposerContext = {
+    scope: dockScope,
+    title: dockTitle,
+    status: running ? (searchProgress(running) || stateLabel.running) : attempt && !error ? '正在发送…' : undefined,
+    turnCount: turns.length,
+    onJumpToThread: () => heading.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+    fullChatHref,
+  }
+  const loginReturnHref = '/login?returnTo=' + encodeURIComponent(explorationSessionUrl(pageHref + '?explore=1', selected))
   return (
     <section className="exploration" aria-labelledby="exploration">
       <header>
@@ -400,8 +438,8 @@ function ExplorationPanel({
           <h2 id="exploration" ref={heading}>聊聊《{work.title}》</h2>
           <p>{context}</p>
         </div>
-        {chapter || person ? (
-          <a href={explorationSessionUrl(work.href + '?explore=1', session?.sessionId ?? selected)}>回到作品对话</a>
+        {fullChatHref ? (
+          <a href={fullChatHref}>回到作品对话</a>
         ) : restoredHref ? (
           <a href={contentHref(restoredHref) ?? restoredHref}>接着读</a>
         ) : null}
@@ -449,15 +487,35 @@ function ExplorationPanel({
       <div className="exploration-dock" ref={dock}>
         <div className="exploration-dock-inner">
           {readerId ? (
-            <ChatComposer controls={controls} send={submit}
+            <ChatComposer
+              controls={controls}
+              send={submit}
+              context={composerContext}
+              starters={detailStarters}
               label={person ? `关于${person.name}的问题` : scene ? '关于这个场景的问题' : '关于这部作品的问题'}
-              placeholder={person ? `关于${person.name}，你想聊什么？` : scene ? '想聊这个场景的哪一段？' : '关于这部作品，你想聊什么？'}/>
+              placeholder={person ? `关于${person.name}，你想聊什么？` : scene ? '想聊这一幕的哪一段？输入 / 可挑快捷问题' : '关于这部作品，你想聊什么？输入 / 可挑快捷问题'}
+            />
           ) : accountPending ? (
-            <p role="status">正在加载读者账户…</p>
+            <div className="exploration-dock-card" role="status">
+              <ChatProgress>正在加载读者账户…</ChatProgress>
+            </div>
           ) : accountError ? (
-            <p role="status">账户暂时没连上。 <button type="button" onClick={() => void refresh()}>重试</button></p>
+            <div className="exploration-dock-card" role="status">
+              <span>账户暂时没连上。</span>
+              <button type="button" className="exploration-dock-retry" onClick={() => void refresh()}>重试</button>
+            </div>
           ) : (
-            <a href={'/login?returnTo=' + encodeURIComponent(explorationSessionUrl(pageHref + '?explore=1', selected))}>登录开始聊</a>
+            <div className="exploration-dock-card exploration-dock-guest">
+              <div className="exploration-dock-guest-copy">
+                <span className="chat-scope-kind">{dockScope}</span>
+                <strong>{dockTitle}</strong>
+                <span>登录后就能顺着这段剧情接着聊</span>
+              </div>
+              <a className="exploration-dock-cta" href={loginReturnHref}>
+                登录开始聊
+                <Icon name="arrow" size={14} />
+              </a>
+            </div>
           )}
         </div>
       </div>

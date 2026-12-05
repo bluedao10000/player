@@ -1,6 +1,34 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { choose, consent } from '../src/features/analytics/events.ts'
 import { copyCounter } from '../src/features/analytics/umami.server.ts'
+
+test('reading statistics start enabled and preserve a browser opt-out', (t) => {
+  const values = new Map()
+  const storage = {
+    getItem: key => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value),
+    removeItem: key => values.delete(key),
+  }
+  for (const [key, value] of Object.entries({ localStorage: storage, sessionStorage: storage, window: new EventTarget() })) {
+    const previous = Object.getOwnPropertyDescriptor(globalThis, key)
+    Object.defineProperty(globalThis, key, { configurable: true, value })
+    t.after(() => {
+      if (previous) Object.defineProperty(globalThis, key, previous)
+      else delete globalThis[key]
+    })
+  }
+  const first = consent()
+  assert.ok(Number.isFinite(Date.parse(first)))
+  assert.equal(consent(), first)
+  storage.setItem('folio.analytics.anonymous', 'browser-id')
+  choose(false)
+  assert.equal(consent(), '')
+  assert.equal(consent(), '')
+  assert.equal(storage.getItem('folio.analytics.anonymous'), null)
+  choose(true)
+  assert.ok(Number.isFinite(Date.parse(consent())))
+})
 
 test('optional Umami counter strips identities and private request context', async (t) => {
   const previous = [

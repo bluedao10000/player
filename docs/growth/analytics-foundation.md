@@ -1,6 +1,6 @@
 # Phase 1 · Folio 阅读统计
 
-**上线决策。** 读者同意后，H5 通过现有 Reader API 和 Gin 将事件写入正式读者 PostgreSQL。运营用只读 SQL 计算每周有效读者。需要即时查看事件量时，可在同一基础设施启用私有 Umami。浏览器直接加载的第三方统计脚本为零。采集默认关闭；本次运行证据来自隔离环境，尚无正式读者基线。
+当站点构建启用阅读统计且浏览器没有保存偏好时，H5 默认开始记录，通过 Reader API 和 Gin 将事件写入读者 PostgreSQL。读者可以在页脚关闭，浏览器会记住这项选择。运营可用只读 SQL 查询 `growth_reader_activity`，如需事件计数界面可单独启用私有 Umami。浏览器直接加载的第三方统计脚本为零。
 
 **D1 上线更新。** 402b5736 已在正式链路完成同意、撤回、去重与分流验收，生产起算时点为 2026-11-29 11:59:26（北京时间）。首个完整周为 11 月 30 日至 12 月 7 日零点，真实基线待窗口结束后计算。下文 Phase 1 验收记录保留原阶段时间口径。[D1 生产回执](d1-release-readiness.md)
 
@@ -20,27 +20,27 @@ Umami 的服务端副本使用 /api/send，仅传固定站点、事件名、页�
 
 ## 事件契约
 
-入口为同源 POST /reader-auth/analytics。浏览器按 JSON 白名单发送，代理校验 Origin、媒体类型、体积，转发到私有 Gin。公开网关为此路径独立限流。Gin 拒绝未知字段，按服务器环境、UA 和测试标记分类。数据库事件主键去重，网络或服务短暂失败时浏览器以同一键重试一次。页面关闭、断网、拒绝存储、未同意均可能影响覆盖率。不可用时读者仍可继续阅读。[浏览器事件](../../apps/web/src/features/analytics/events.ts) · [Gin 接收端](../../apps/api/internal/handler/reader/growth.go) · [入库查询](../../apps/api/internal/repository/queries/reader/growth.queries)
+入口为同源 POST /reader-auth/analytics。浏览器按 JSON 白名单发送，代理校验 Origin、媒体类型、体积，转发到私有 Gin。公开网关为此路径独立限流。Gin 拒绝未知字段，按服务器环境、UA 和测试标记分类。数据库事件主键去重，网络或服务短暂失败时浏览器以同一键重试一次。页面关闭、断网、拒绝存储、关闭统计均可能影响覆盖率。不可用时读者仍可继续阅读。[浏览器事件](../../apps/web/src/features/analytics/events.ts) · [Gin 接收端](../../apps/api/internal/handler/reader/growth.go) · [入库查询](../../apps/api/internal/repository/queries/reader/growth.queries)
 
 | 字段 | 来源与语义 |
 | --- | --- |
 | event_id、event_time、event_name | 浏览器随机 UUIDv4；数据库接收时间 timestamptz。登录、注册、交易使用业务发生时间与业务唯一键 |
-| anonymous_id、session_id | 主动勾选页脚“阅读统计”后生成随机本机 UUID。标签页内 30 分钟无事件后新建会话；匿名跨设备无法判同。关闭或成功退出账户时清除本机统计标识，下一位使用者重新分配身份 |
+| anonymous_id、session_id | 首次记录事件时生成随机本机 UUID。标签页内 30 分钟无事件后新建会话；匿名跨设备无法判同。关闭或成功退出账户时清除本机统计标识，下一位使用者重新分配身份 |
 | user_id | 同源 HttpOnly 会话经服务端校验取得的内部账户 UUID。未登录为空。读数仅将同一匿名标识、同一会话内唯一已验证账户所对应的匿名事件归入该账户；同一会话出现多账户时，未登录事件保留匿名身份 |
 | page_type、content_id、work_id | 页面类别枚举；公开内容 slug 与作品版本 slug，二者组合标识内容，目录页留空。原创 /story 与 /character 使用 tidepost。work_id 在统计中为稳定路由 slug，关联知识库 UUID 时用公开作品映射 |
 | source、medium、campaign | 会话首触；认可的搜索、社交域名或来源标签，其余归 direct/referral。medium 允许 organic、social、referral、direct、email、cpc、paid、other；显式未知媒介归 other。campaign 仅允许 first-readers，其余留空。无 referrer 或隐私浏览会损失归因 |
 | device_type、environment、traffic_type | 按视口分 mobile / tablet / desktop。环境由 Gin 配置，分类为 production / test / development。流量按 internal、agent、crawler、reader 顺序识别。无需 Cookie 才能归入 reader |
-| milestone、consent_since | 进度仅 25/50/75，其余为 0。授权时间用于避免给授权前已创建的登录会话补记转化；不会向 Umami 转发 |
+| milestone、consent_since | 进度仅 25/50/75，其余为 0。开始记录的时间用于避免给此前已创建的登录会话补记转化；不会向 Umami 转发 |
 
 | 事件 | 触发与去重 |
 | --- | --- |
-| page_view；work_view、character_view、chapter_view、scene_view | 已渲染页面同意后记录；按路由路径和导航身份防同次重复，内容页追加对应详情事件。锚点滚动不增加浏览 |
+| page_view；work_view、character_view、chapter_view、scene_view | 统计开启时记录已渲染页面；按路由路径和导航身份防同次重复，内容页追加对应详情事件。锚点滚动不增加浏览 |
 | reading_start | 正文与视口相交且标签页可见，累计 10 秒。自然人有效阅读的可观测代理；同一会话、作品、章节只记一次 |
 | reading_progress；chapter_complete | 达到有效阅读后，视口下沿到达正文 25%、50%、75% 各记一次；95% 记完成。同一会话返回章节、重发或来回滚动不会重复计入。短章可一次达到多个档位，无法据此判定逐字读完 |
 | reading_time | 额外事件；每累计 15 秒可见正文发一次，后台或卡住的长采样间隔跳过，仅传时间片，无正文。离开时不足 15 秒的余数舍去 |
 | scene_return | 在场景页点击回跳，落地章节路径与 hash 匹配，且段落元素存在 |
 | bookmark_add | 访客本机书架写成功，或登录态书架服务确认成功；移出后再次加入属于另一次动作；首次收藏指标按读者去重 |
-| signup_complete、login_complete | 同意统计的 H5 在签发后 5 分钟内携带有效会话产生事件，服务端补记该次登录；身份与会话在同一事务中新建时同时记注册。会话与账户各有稳定业务键。旧会话没有签发标识，不补历史。此漏斗可能漏记登录后立即关页的读者 |
+| signup_complete、login_complete | 统计开启时，H5 在签发后 5 分钟内携带有效会话产生事件，服务端补记该次登录；身份与会话在同一事务中新建时同时记注册。会话与账户各有稳定业务键。旧会话没有签发标识，不补历史。此漏斗可能漏记登录后立即关页的读者 |
 | return_visit | 同一本机上次活动距今至少 30 分钟，在新会话首次触发。留存按自然日发生的有效阅读另算 |
 | membership_purchase | 从 growth_membership_purchases 读取支付宝已支付会员单和 Production StoreKit 已购买记录，按渠道加业务键唯一。保留退款/撤销时间和币种；交易缺少的会话、内容与渠道字段为 NULL，traffic_type 为 settlement，报告仅连接正式交易库。浏览器不能提交注册、登录或购买成功；收入不依赖行为统计同意 |
 
@@ -48,7 +48,7 @@ Umami 的服务端副本使用 /api/send，仅传固定站点、事件名、页�
 
 ## 指标字典
 
-统一使用北京时间，日/月为自然日/月，周为周一 00:00 至下周一，不含区间右端。行为指标取 growth_reader_activity，已限定 production 且 traffic_type=reader；人数为 distinct reader_key，会话数为 distinct session_id，章节键为 (work_id,content_id)。这些是**已同意且可识别的读者**。人机识别按已知特征，匿名跨浏览器、清除存储和主动同意会引入偏差。首次均指保留窗口内首次观察到，历史不足 90 天须标明上线日期。分母为零报告“暂无样本”；尚未结束的队列单列。
+统一使用北京时间，日/月为自然日/月，周为周一 00:00 至下周一，不含区间右端。行为指标取 growth_reader_activity，已限定 production 且 traffic_type=reader；人数为 distinct reader_key，会话数为 distinct session_id，章节键为 (work_id,content_id)。统计覆盖已开启记录且可识别的读者。人机识别按已知特征，匿名跨浏览器、清除存储和退出统计会引入偏差。首次均指保留窗口内首次观察到，历史不足 90 天须标明上线日期。分母为零报告“暂无样本”；尚未结束的队列单列。
 
 | 指标 | 窗口、分母与计算 |
 | --- | --- |
@@ -84,7 +84,7 @@ GROUP BY 1 ORDER BY 1;
 3. **可选 Umami。** 正式机器的 CPU、磁盘、可用连接及备份窗口尚未实测；余量不足时保持第一方采集即可。使用已有 PG 集群的独立 umami 数据库和仅能管理该库的用户，数据落在现有持久卷。将数据库 URL、APP_SECRET、2FA 加密键放在主机密钥存储或权限 0600 的环境文件。两个密钥分别用 openssl rand -hex 32 生成。组合 deploy/docker-compose.yml 和 deploy/compose.umami.yml，先 config --quiet，再按正常发布流程仅启动 umami。镜像以版本和 digest 固定，端口仅绑定服务器回环 23830。初次登录在私网完成，立即替换默认密码、启用 2FA、关闭公共分享。通过已有身份网关或[管理端双向 TLS 配置](../../deploy/umami/private-nginx.conf.example)将 HTTPS 私有域名反代至 127.0.0.1:23830，TLS 与 ACL 生效后才开放管理访问。通过认证的管理用户读取报表；服务端 /api/send 只允许 Reader API 所在私网访问。不要把管理 token 交给 H5。[Compose 叠加文件](../../deploy/compose.umami.yml)
 4. **接通计数副本。** 在私有 Umami 添加 www.folio.example，把其网站 ID 和可从 Reader API 访问的内部服务地址分别设置为 FOLIO_UMAMI_WEBSITE、FOLIO_UMAMI_ORIGIN；跨主机使用受保护的 HTTPS 地址。两个参数留空即可停用。浏览器不会下载 tracker。只有 Gin 成功插入的 production/reader 前端事件会异步转发，失败仅记录状态，不回填重复计数。Umami 不持有账户、匿名 ID、原始路径、来源 URL、设备标识、凭据和订单。登录/注册及交易以库内视图核算。不要用 Umami 的独立访客数计算 WER。
 5. **备份恢复。** 第一方事件跟随正式读者库备份，Umami 单库另做每日 pg_dump -Fc；密钥与备份分开保存，备份加密并按批准期限轮换。每次升级前留一份，先恢复到空的隔离数据库，用 pg_restore --exit-on-error 核对事件按日计数、Umami heartbeat、管理登录与 2FA，再升级。恢复读者库后先执行 90 天清理与删除重放，再允许查询。可选副本故障时，先关转发；运维检查服务状态、磁盘和 /api/heartbeat，第一方事件可继续入库。
-6. **正式验收路径。** 由运维用新手机浏览器先设置 localStorage['folio.analytics.internal']='1'，确认未同意无请求。在真实章节展开页脚并同意，停留可见正文 10 秒，滚动越过各档，往回滚再划到底，进入场景再回跳，加入书架，随后撤回并刷新。各操作检查 /reader-auth/analytics 响应和库内明细；网络面板确认正文、原始查询串、邮箱和 token 未出现在分析请求体。内部访问只应出现在 production/internal，不计入 WER。登录、注册使用专用测试身份；支付仅用隔离账本夹具验收。对同一数据包重发，事件总数不增长。用单独测试浏览器验已知爬虫 UA、webdriver、无 Cookie 且可用本机存储的普通浏览器。自动化必须标识身份；未知或伪装 UA 仍会造成误差。
+6. **正式验收路径。** 由运维用新手机浏览器先设置 localStorage['folio.analytics.internal']='1'，确认页脚默认开启。在真实章节停留可见正文 10 秒，滚动越过各档，往回滚再划到底，进入场景再回跳，加入书架，随后关闭统计并刷新，确认没有新的统计请求。各操作检查 /reader-auth/analytics 响应和库内明细；网络面板确认正文、原始查询串、邮箱和 token 未出现在分析请求体。内部访问只应出现在 production/internal，不计入 WER。登录、注册使用专用测试身份；支付仅用隔离账本夹具验收。对同一数据包重发，事件总数不增长。用单独测试浏览器验已知爬虫 UA、webdriver、无 Cookie 且可用本机存储的普通浏览器。自动化必须标识身份；未知或伪装 UA 仍会造成误差。
 7. **读数核对。** 确认 H5 与代理 p95、数据库入库错误率和资源变化，超时可先关副本。记录版本、环境、授权覆盖边界与开始时间。正式自然访问出现后分别核对读者表及副本趋势。站长平台须独立验权；尚无数据时记“待观察”。Cloudflare 的既有边缘采集设置与保留期应由账户持有人另外核对，本开关仅管理新增的 Folio 统计。
 
 ```sql

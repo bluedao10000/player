@@ -1,8 +1,11 @@
 import { ViewportImage } from '../../lib/viewport-image'
 import { imageUrl } from '../../lib/images'
+import { brandMark } from '../../lib/brand'
+import { siteName } from '../../site'
 import { useEffect, useState } from 'react'
-import { WechatButton } from './wechat'
+import { useWechatAvailability, WechatButton } from './wechat'
 import { Layout } from '../post/design'
+import { Icon } from '../post/icons'
 import { guestPositions } from '../post/progress'
 import { identityChanged, refresh, request, useAccount } from './account'
 import { readBookmarks } from './bookmarks'
@@ -47,6 +50,9 @@ export function ReaderLogin({
   chapters: { href: string; work: string; title: string; image: string }[]
 }) {
   const reader = useAccount()
+  const { availability: wechatAvailability, retry: retryWechat } =
+    useWechatAvailability(true)
+  const [emailMode, setEmailMode] = useState(false)
   const [email, setEmail] = useState('')
   const [code, setCode] = useState('')
   const [challenge, setChallenge] = useState<Challenge | null>(null)
@@ -55,6 +61,7 @@ export function ReaderLogin({
   const [error, setError] = useState('')
   const chapter = chapters.find((c) => c.href === returnTo.split(/[?#]/)[0])
   const pending = reader && reader !== 'error' && reader.pending
+
   useEffect(() => {
     try {
       const c: Challenge = JSON.parse(
@@ -63,19 +70,23 @@ export function ReaderLogin({
       if (c?.expires > Date.now() && typeof c.email === 'string') {
         setChallenge(c)
         setEmail(c.email)
+        setEmailMode(true)
       }
     } catch {}
     setTime(Date.now())
   }, [])
+
   useEffect(() => {
     if (!challenge) return
     const interval = setInterval(() => setTime(Date.now()), 1000)
     return () => clearInterval(interval)
   }, [challenge])
+
   useEffect(() => {
     if (!wechat && reader && reader !== 'error' && !reader.pending)
       location.replace(returnTo)
   }, [reader, returnTo, wechat])
+
   async function run(fn: () => Promise<void>) {
     setBusy(true)
     setError('')
@@ -87,6 +98,7 @@ export function ReaderLogin({
       setBusy(false)
     }
   }
+
   async function send() {
     await request('code', { email })
     const now = Date.now()
@@ -100,8 +112,10 @@ export function ReaderLogin({
     setCode('')
     setTime(now)
   }
+
   const localBookmarks = pending ? readBookmarks() : []
   const positions = pending ? guestPositions(chapters) : []
+
   async function decide(choice: 'merge' | 'skip') {
     if (!reader || reader === 'error') return
     const data =
@@ -118,40 +132,122 @@ export function ReaderLogin({
     await request('merge', data, reader.id)
     await identityChanged()
   }
+
   const wait = challenge
     ? Math.max(0, Math.ceil((challenge.resend - time) / 1000))
     : 0
   const expired = !!challenge && time >= challenge.expires
+  const wechatAvailable = wechatAvailability !== 'disabled'
+  const showEmailForm =
+    emailMode || !!challenge || wechatAvailability === 'disabled'
+
   return (
     <Layout active="me">
       <section className="reader-login">
         <figure>
-          <ViewportImage src={imageUrl(chapter?.image || '/art/night-post.webp')} alt="" />
-          <figcaption>{chapter?.work || '潮汐邮局'}</figcaption>
+          <ViewportImage
+            src={imageUrl(chapter?.image || '/art/night-post.webp')}
+            alt=""
+          />
+          <figcaption>
+            <small>{chapter ? '回到这一章' : '精选场景'}</small>
+            <strong>{chapter?.work || '潮汐邮局'}</strong>
+          </figcaption>
         </figure>
+
         <div className="reader-form">
-          <a className="return" href={returnTo}>
-            ← {chapter ? '回到章节' : '返回'}
+          <a className="login-back" href={returnTo}>
+            <Icon name="back" size={15} />
+            <span>{chapter ? '回到章节' : '返回'}</span>
           </a>
+
+          <div className="login-brand">
+            <img src={brandMark} width="22" height="22" alt="" />
+            <span>{siteName}</span>
+          </div>
+
           <h1>{pending ? '带上本机阅读记录' : '读者登录'}</h1>
-          {wechat && (
-            <p role="alert">
-              {{
-                conflict: '这个微信已经绑定了另一个读者账户。',
-                cancelled: '已取消微信授权。',
-                expired: '授权已过期，请重新登录。',
-              }[wechat] || '微信授权未完成，请重新登录。'}
+
+          {!pending && (
+            <p className="login-lead">
+              登录后，换台设备也能从上次停下的地方接着读、接着聊。
             </p>
           )}
-          {reader === null && !challenge && (
-            <WechatButton returnTo={returnTo} />
+
+          {wechat && (
+            <div className="reader-alert" role="alert">
+              <p>
+                {{
+                  conflict: '这个微信已经绑定了另一个读者账户。',
+                  cancelled: '已取消微信授权。',
+                  expired: '授权已过期，请重新登录。',
+                }[wechat] || '微信授权未完成，请重新登录。'}
+              </p>
+              {wechat === 'conflict' && !showEmailForm && (
+                <button
+                  type="button"
+                  className="reader-alert-action"
+                  onClick={() => setEmailMode(true)}
+                >
+                  改用邮箱登录
+                </button>
+              )}
+            </div>
           )}
-          {reader === undefined && <p role="status">正在检查登录状态…</p>}
+
+          {reader === undefined && (
+            <p className="login-status" role="status">
+              正在检查登录状态…
+            </p>
+          )}
+
           {reader === 'error' && (
-            <p role="status">暂时查不到登录状态。 <button onClick={() => void refresh()}>重试</button></p>
+            <div className="login-status-card" role="status">
+              <p>暂时查不到登录状态。</p>
+              <button
+                type="button"
+                className="me-pill-btn"
+                onClick={() => void refresh()}
+              >
+                重试
+              </button>
+            </div>
           )}
-          {reader === null && (
+
+          {reader === null && !showEmailForm && (
+            <div className="login-methods">
+              <WechatButton
+                returnTo={returnTo}
+                availability={wechatAvailability}
+                onRetry={retryWechat}
+              />
+              <p className="login-wechat-hint">微信扫一扫快捷登录，无需记密码</p>
+
+              <div className="login-divider" role="separator">
+                <span>其他方式</span>
+              </div>
+
+              <button
+                type="button"
+                className="login-secondary-btn"
+                onClick={() => {
+                  setEmailMode(true)
+                  setError('')
+                }}
+              >
+                <Icon name="mail" size={17} />
+                <span>使用邮箱验证码登录</span>
+              </button>
+
+              <p className="login-footnote">
+                已有邮箱账户？先用邮箱登录，再到「我的」绑定微信。
+              </p>
+            </div>
+          )}
+
+          {reader === null && showEmailForm && (
             <form
+              className="login-email-form"
               onSubmit={(e) => {
                 e.preventDefault()
                 void run(async () => {
@@ -170,30 +266,56 @@ export function ReaderLogin({
                 })
               }}
             >
+              {wechatAvailable && !challenge && (
+                <button
+                  type="button"
+                  className="login-switch-back"
+                  onClick={() => {
+                    setEmailMode(false)
+                    setError('')
+                  }}
+                >
+                  <Icon name="back" size={14} />
+                  <span>改用微信扫码登录</span>
+                </button>
+              )}
+
               {challenge ? (
                 <>
-                  <p>验证码已发到 {challenge.email}。输入 6 位验证码，5 分钟内有效。</p>
+                  <div className="login-otp-banner">
+                    <Icon name="mail" size={16} />
+                    <div>
+                      <strong>验证码已发到 {challenge.email}</strong>
+                      <small>输入 6 位验证码，5 分钟内有效。</small>
+                    </div>
+                  </div>
                   <label>
-                    验证码
+                    <span>6 位验证码</span>
                     <input
                       autoFocus
+                      className="login-otp-input"
                       autoComplete="one-time-code"
                       inputMode="numeric"
                       pattern="[0-9]{6}"
                       maxLength={6}
                       required
+                      placeholder="000000"
                       value={code}
                       onChange={(e) =>
                         setCode(e.target.value.replace(/\D/g, ''))
                       }
                     />
                   </label>
-                  {expired && <p role="status">验证码已过期，请重新发送。</p>}
+                  {expired && (
+                    <p className="reader-alert" role="status">
+                      验证码已过期，请重新发送。
+                    </p>
+                  )}
                   <button
                     className="reader-primary"
                     disabled={busy || expired || code.length !== 6}
                   >
-                    确认登录
+                    {busy ? '正在验证…' : '确认登录'}
                   </button>
                   <div className="reader-actions">
                     <button
@@ -219,10 +341,10 @@ export function ReaderLogin({
                 </>
               ) : (
                 <>
-                  <p>登录后，换台设备也能从上次读到的地方接着看。</p>
                   <label>
-                    邮箱
+                    <span>邮箱</span>
                     <input
+                      autoFocus={emailMode}
                       type="email"
                       autoComplete="email"
                       required
@@ -239,28 +361,44 @@ export function ReaderLogin({
               )}
             </form>
           )}
+
           {pending && (
-            <>
+            <div className="login-merge-card">
               <p>
-                本机存有 {localBookmarks.length} 篇书架章节和 {positions.length}{' '}
-                条阅读进度。合并后，用 {reader.email || '微信'} 登录就能接着读。
+                检测到这台设备已有阅读记录，合并后用{' '}
+                <strong>{reader.email || '微信'}</strong> 登录就能接着读。
               </p>
+              <div className="login-merge-stats">
+                <span>
+                  <b>{localBookmarks.length}</b> 项书架记录
+                </span>
+                <span>
+                  <b>{positions.length}</b> 条阅读进度
+                </span>
+              </div>
               <button
                 className="reader-primary"
                 disabled={busy}
                 onClick={() => void run(() => decide('merge'))}
               >
-                合并到我的账户
+                {busy ? '正在合并…' : '合并到我的账户'}
               </button>
               <button
+                type="button"
+                className="login-secondary-btn"
                 disabled={busy}
                 onClick={() => void run(() => decide('skip'))}
               >
                 跳过，仅保留在本机
               </button>
-            </>
+            </div>
           )}
-          {error && <p role="alert">{error}</p>}
+
+          {error && (
+            <p className="reader-alert" role="alert">
+              {error}
+            </p>
+          )}
         </div>
       </section>
     </Layout>

@@ -197,13 +197,6 @@
 .folio-thumb {
   aspect-ratio: 4 / 3;
 }
-.folio-knowledge {
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-  margin-top: 38px;
-  color: var(--link);
-}
 .folio-index-head {
   display: flex;
   flex-wrap: wrap;

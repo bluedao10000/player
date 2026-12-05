@@ -80,9 +80,31 @@ export function Layout({
         {children}
       </main>
       <footer className="wrap foot">
-        <img src={brandMark} width="22" height="22" alt="" />
-        {siteName}
-        {import.meta.env.VITE_FOLIO_ANALYTICS === '1' && <ReadingStatistics />}
+        <div className="foot-inner">
+          <div className="foot-brand">
+            <a className="foot-logo" href="/">
+              <img src={brandMark} width="24" height="24" alt="" />
+              <b>{siteName}</b>
+            </a>
+            <p className="foot-note">读完一集，顺着角色与场景再聊一会儿。</p>
+          </div>
+          <div className="foot-meta">
+            <nav className="foot-links" aria-label="页脚导航">
+              {nav.map(([key, label, url]) => (
+                <a
+                  key={key}
+                  href={url}
+                  aria-current={active === key ? 'page' : undefined}
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+            {import.meta.env.VITE_FOLIO_ANALYTICS === '1' && (
+              <ReadingStatistics />
+            )}
+          </div>
+        </div>
       </footer>
       <BottomNavigation active={active} />
     </>

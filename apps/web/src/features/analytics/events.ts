@@ -1,9 +1,14 @@
 // Only public route identifiers and enumerated acquisition labels leave this module.
 const prefix = 'folio.analytics.'
 const consentKey = prefix + 'consent'
+const optedOut = 'off'
 export function consent() {
   try {
-    return localStorage.getItem(consentKey) || ''
+    const preference = localStorage.getItem(consentKey)
+    if (preference !== null) return preference === optedOut ? '' : preference
+    const since = new Date().toISOString()
+    localStorage.setItem(consentKey, since)
+    return since
   } catch {
     return ''
   }
@@ -22,7 +27,7 @@ export function choose(enabled: boolean) {
   try {
     if (enabled) localStorage.setItem(consentKey, new Date().toISOString())
     else {
-      localStorage.removeItem(consentKey)
+      localStorage.setItem(consentKey, optedOut)
       resetAnalyticsIdentity()
     }
     window.dispatchEvent(new Event('folio-analytics-choice'))
