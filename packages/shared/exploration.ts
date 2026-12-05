@@ -44,6 +44,7 @@ export type ExplorationArtifact = {
 }
 
 export type ExplorationResearch = {
+  id?: string
   tool: string
   query: string
   status: 'searching' | 'completed' | 'failed' | 'interrupted'
@@ -53,8 +54,8 @@ export type ExplorationResearch = {
 export type ExplorationStage = 'understand' | 'gather' | 'compose' | 'check'
 
 export type ExplorationProcess =
-  | { kind: 'stage'; name: ExplorationStage }
-  | { kind: 'lookup'; name: string; count?: number; status?: ExplorationResearch['status'] }
+  | { kind: 'stage'; name: ExplorationStage; id?: string }
+  | { kind: 'lookup'; name: string; count?: number; status?: ExplorationResearch['status']; id?: string }
 
 export type MediaPerson = { slug: string; name: string; portrait: string; href: string }
 
@@ -66,6 +67,36 @@ export type ExplorationMedia = MediaBase & (
   | { kind: 'still'; origin: 'scene' | 'pick' | 'chapter'; image: string;
       chapter: string; scene?: string; block?: string; href: string; caption: string; credit?: string }
 )
+
+function nonEmptyString(value: unknown) {
+  return typeof value === 'string' && value.length > 0
+}
+
+function mediaPersonValid(value: unknown) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false
+  const person = value as Partial<MediaPerson>
+  return nonEmptyString(person.name) && nonEmptyString(person.href) &&
+    typeof person.slug === 'string' && typeof person.portrait === 'string'
+}
+
+export function isExplorationMedia(value: unknown) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false
+  const item = value as Partial<ExplorationMedia>
+  if (!nonEmptyString(item.id) || typeof item.afterParagraph !== 'number' ||
+      !Number.isSafeInteger(item.afterParagraph) || item.afterParagraph < 1 ||
+      !Array.isArray(item.cardIds) || !item.cardIds.length || !item.cardIds.every(nonEmptyString)) return false
+  switch (item.kind) {
+    case 'character_card':
+      return mediaPersonValid(item.person) && (item.line === undefined || typeof item.line === 'string')
+    case 'cast_strip':
+      return Array.isArray(item.people) && item.people.length > 0 && item.people.every(mediaPersonValid)
+    case 'still':
+      return nonEmptyString(item.image) && nonEmptyString(item.href) && nonEmptyString(item.caption) &&
+        (item.credit === undefined || typeof item.credit === 'string')
+    default:
+      return false
+  }
+}
 
 export type AnswerBinding = { paragraph: number; cardIds: string[] }
 
@@ -87,6 +118,7 @@ export type ExplorationTurn = ExplorationQuestion & {
   usedWeb?: boolean
   seq?: string
   streamVersion?: 1
+  streamAttempt?: number
   media?: ExplorationMedia[]
   bindings?: AnswerBinding[]
   followUps?: string[]
@@ -95,6 +127,29 @@ export type ExplorationTurn = ExplorationQuestion & {
   cards: ExplorationCard[]
 }
 
+export type ExplorationStreamDeltaEvent = { type: 'delta'; delta: string; attempt: number; fromByte: number }
+export type ExplorationStreamStageEvent = {
+  type: 'stage'; seq: string; id: string; stage: ExplorationStage; attempt: number
+}
+export type ExplorationStreamToolEvent = {
+  type: 'tool'; seq: string; id: string; tool: string; status: ExplorationResearch['status'];
+  count: number; attempt: number; query?: string; cards?: ExplorationCard[]
+}
+export type ExplorationStreamCheckpointEvent = CompanionPresentation & {
+  type: 'checkpoint'; seq: string; answer: string; cards: ExplorationCard[]
+}
+export type ExplorationStreamMediaEvent = { type: 'media'; seq: string; media: ExplorationMedia[] }
+type TerminalTurn = ExplorationTurn & { status: Exclude<ExplorationTurn['status'], 'running'> }
+export type ExplorationStreamTerminalEvent = { type: 'done' | 'interrupted' | 'failed'; seq: string } & (
+  | { turn: TerminalTurn }
+  | (Omit<ExplorationStreamCheckpointEvent, 'type' | 'seq'> &
+    Pick<TerminalTurn, 'status' | 'outcome' | 'errorCode' | 'answerStatus' | 'usedWeb'>)
+)
+export type ExplorationStreamEvent =
+  | ExplorationStreamDeltaEvent | ExplorationStreamStageEvent | ExplorationStreamToolEvent
+  | ExplorationStreamCheckpointEvent | ExplorationStreamMediaEvent | ExplorationStreamTerminalEvent
+  | { type: 'snapshot'; seq: string; turn: ExplorationTurn }
+
 export type ExplorationSession = ExplorationPosition & {
   storyBranchesEnabled?: boolean
   work: string
@@ -102,7 +157,22 @@ export type ExplorationSession = ExplorationPosition & {
   turns: ExplorationTurn[]
 }
 
+const turnRoute = /^exploration\/[a-z0-9]+(?:-[a-z0-9]+)*\/turns\/([0-9a-fA-F-]+)(\/events)?$/
+
+export function explorationTurnEventsPath(path: string) {
+  const match = turnRoute.exec(path)
+  return Boolean(match?.[2] && explorationSessionId(match[1]))
+}
+
+export function isExplorationSequence(value: unknown): value is string {
+  if (typeof value !== 'string' || !value || /[^0-9]/.test(value)) return false
+  const digits = value.replace(/^0+/, '')
+  return digits.length < 19 || (digits.length === 19 && digits <= '9223372036854775807')
+}
+
 export function explorationRequestAllowed(path: string, post: boolean) {
+  const turn = turnRoute.exec(path)
+  if (turn) return !post && Boolean(explorationSessionId(turn[1]))
   const match = /^exploration\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/(interrupt|position|sessions))?$/.exec(path)
   if (match) return post || !match[1] || match[1] === 'sessions'
   const history = /^exploration\/[a-z0-9]+(?:-[a-z0-9]+)*\/branches\/([0-9a-f-]+)\/memories\/[\p{L}\p{N}._-]{1,96}\/history$/u.exec(path)
@@ -149,6 +219,10 @@ export function explorationUpstream(path: string, requestUrl: string, origin: st
         const value = params.get(key)
         if (value) url.searchParams.set(key, value)
       }
+    }
+    if (explorationTurnEventsPath(path)) {
+      const after = params.get('after')
+      if (isExplorationSequence(after)) url.searchParams.set('after', after)
     }
     const session = explorationSessionId(params.get('session'))
     if (session) url.searchParams.set('session', session)

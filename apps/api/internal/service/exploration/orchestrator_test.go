@@ -83,6 +83,9 @@ func TestOrchestratorRejectsBroadEvidenceAndTrimsProtectedWebResults(t *testing.
 	}
 }
 
+func (*snapshotRecorder) Stage(string) error      { return nil }
+func (*snapshotRecorder) EmitPreview(string, int) {}
+
 type orchestratorTools struct {
 	snapshotRecorder
 	lookups      map[string][]Card

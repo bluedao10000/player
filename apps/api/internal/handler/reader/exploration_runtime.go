@@ -103,6 +103,7 @@ type ExplorationRuntime struct {
 	mu       sync.Mutex
 	active   map[executionKey]context.CancelFunc
 	workers  sync.WaitGroup
+	stream   explorationBroker
 }
 
 func NewExplorationRuntime(db *pgxpool.Pool, slots int, executor TurnExecutor) *ExplorationRuntime {
@@ -116,7 +117,8 @@ func NewExplorationRuntime(db *pgxpool.Pool, slots int, executor TurnExecutor) *
 	owner.Bytes[6] = owner.Bytes[6]&0x0f | 0x40
 	owner.Bytes[8] = owner.Bytes[8]&0x3f | 0x80
 	return &ExplorationRuntime{db: db, executor: executor, owner: owner, slots: max(1, slots),
-		wakeup: make(chan struct{}, 1), active: make(map[executionKey]context.CancelFunc)}
+		wakeup: make(chan struct{}, 1), active: make(map[executionKey]context.CancelFunc),
+		stream: explorationBroker{done: make(chan struct{})}}
 }
 
 func (r *ExplorationRuntime) wake() {
@@ -138,6 +140,7 @@ func (r *ExplorationRuntime) cancelRun(run string) {
 
 // Run stops claiming on shutdown and waits for its local executions to exit.
 func (r *ExplorationRuntime) Run(ctx context.Context) {
+	context.AfterFunc(ctx, r.stream.close)
 	listenerDone := make(chan struct{})
 	go func() {
 		defer close(listenerDone)
@@ -149,6 +152,8 @@ func (r *ExplorationRuntime) Run(ctx context.Context) {
 	}()
 	tick := time.NewTicker(time.Second)
 	defer tick.Stop()
+	prune := time.NewTicker(time.Minute)
+	defer prune.Stop()
 	r.wake()
 	for ctx.Err() == nil {
 		select {
@@ -161,6 +166,13 @@ func (r *ExplorationRuntime) Run(ctx context.Context) {
 			cancel()
 			if err != nil && ctx.Err() == nil {
 				log.Printf("exploration Go recovery: %v", err)
+			}
+		case <-prune.C:
+			scan, cancel := context.WithTimeout(ctx, time.Second)
+			_, err := r.db.Exec(scan, q.GoPruneExplorationEvents)
+			cancel()
+			if err != nil && ctx.Err() == nil {
+				log.Printf("exploration Go event cleanup: %v", err)
 			}
 		case <-r.wakeup:
 		}
@@ -178,7 +190,10 @@ func (r *ExplorationRuntime) listen(ctx context.Context) {
 		connect, cancel := context.WithTimeout(ctx, 5*time.Second)
 		conn, err := pgx.ConnectConfig(connect, r.db.Config().ConnConfig)
 		if err == nil {
-			_, err = conn.Exec(connect, q.ListenExplorationStop)
+			_, err = conn.Exec(connect, q.ListenExplorationEvents)
+			if err == nil {
+				_, err = conn.Exec(connect, q.ListenExplorationStop)
+			}
 		}
 		cancel()
 		if conn != nil {
@@ -189,7 +204,11 @@ func (r *ExplorationRuntime) listen(ctx context.Context) {
 				var notice *pgconn.Notification
 				notice, err = conn.WaitForNotification(ctx)
 				if err == nil {
-					r.cancelRun(notice.Payload)
+					if notice.Channel == "folio_exploration_stop" {
+						r.cancelRun(notice.Payload)
+					} else {
+						r.stream.wake(notice.Payload)
+					}
 				}
 			}
 			closeCtx, cancel := context.WithTimeout(context.Background(), time.Second)
@@ -268,6 +287,7 @@ func (r *ExplorationRuntime) claim(ctx context.Context) {
 		return
 	}
 	for _, job := range jobs {
+		r.stream.wake(job.Run)
 		run, stop := context.WithCancel(ctx)
 		r.mu.Lock()
 		r.active[job.key()] = stop
@@ -322,7 +342,7 @@ func (r *ExplorationRuntime) execute(ctx context.Context, cancel context.CancelF
 		cancel()
 		<-leaseDone
 	}()
-	turn := &TurnExecution{Job: job, db: r.db, owner: r.owner, key: job.key(), ctx: ctx, cancel: cancel}
+	turn := &TurnExecution{Job: job, db: r.db, owner: r.owner, key: job.key(), ctx: ctx, cancel: cancel, stream: &r.stream}
 	result, err := turn.run(r.executor)
 	if err != nil {
 		result.Outcome = "runtime_error"
@@ -355,6 +375,7 @@ type TurnExecution struct {
 	key    executionKey
 	ctx    context.Context
 	cancel context.CancelFunc
+	stream *explorationBroker
 }
 
 func (t *TurnExecution) run(executor TurnExecutor) (result TurnResult, err error) {
@@ -398,18 +419,23 @@ func sameExploreMember(a, b FrozenExploreMember) bool {
 	return *a.AcceptanceID == *b.AcceptanceID
 }
 
-func (t *TurnExecution) write(ctx context.Context, terminal bool, change func(pgx.Tx, string, json.RawMessage) error) error {
+type lockedExploreTurn struct {
+	answer       string
+	cards        json.RawMessage
+	presentation CompanionPresentation
+}
+
+func (t *TurnExecution) write(ctx context.Context, terminal bool, change func(pgx.Tx, lockedExploreTurn) error) error {
 	err := pgx.BeginFunc(ctx, t.db, func(tx pgx.Tx) error {
-		var answer string
-		var cards json.RawMessage
-		err := tx.QueryRow(ctx, q.GoLock, t.key.run, t.key.attempt, t.owner).Scan(&answer, &cards)
+		var previous lockedExploreTurn
+		err := tx.QueryRow(ctx, q.GoLock, t.key.run, t.key.attempt, t.owner).Scan(&previous.answer, &previous.cards, &previous.presentation)
 		if errors.Is(err, pgx.ErrNoRows) {
 			return ErrExplorationLeaseLost
 		}
 		if err != nil {
 			return err
 		}
-		if err = change(tx, answer, cards); err != nil || terminal {
+		if err = change(tx, previous); err != nil || terminal {
 			return err
 		}
 		var owned bool
@@ -423,6 +449,8 @@ func (t *TurnExecution) write(ctx context.Context, terminal bool, change func(pg
 	})
 	if errors.Is(err, ErrExplorationLeaseLost) {
 		t.cancel()
+	} else if err == nil && t.stream != nil {
+		t.stream.wake(t.key.run)
 	}
 	return err
 }
@@ -444,11 +472,14 @@ func (t *TurnExecution) BeginTool(tool, query string) (receipt ExplorationToolRe
 			return receipt, errors.New("invalid exploration search query")
 		}
 	}
-	err = t.write(t.ctx, false, func(tx pgx.Tx, _ string, _ json.RawMessage) error {
+	err = t.write(t.ctx, false, func(tx pgx.Tx, _ lockedExploreTurn) error {
 		if tool != "search_web" {
 			receipt.Status = "searching"
 			receipt.Dispatch = true
-			return tx.QueryRow(t.ctx, q.GoBeginTool, t.key.run, t.key.attempt, tool, query).Scan(&receipt.ID)
+			if err := tx.QueryRow(t.ctx, q.GoBeginTool, t.key.run, t.key.attempt, tool, query).Scan(&receipt.ID); err != nil {
+				return err
+			}
+			return t.toolEvent(tx, receipt.ID, tool, query, receipt.Status, nil)
 		}
 		err := tx.QueryRow(t.ctx, q.GoBeginWeb, t.key.run, t.key.attempt, query).
 			Scan(&receipt.ID, &receipt.Status, &receipt.Cards)
@@ -465,10 +496,13 @@ func (t *TurnExecution) BeginTool(tool, query string) (receipt ExplorationToolRe
 			return err
 		}
 		tag, err := tx.Exec(t.ctx, q.GoUsedWeb, t.key.run, t.key.attempt, t.owner)
-		if err == nil && tag.RowsAffected() == 0 {
+		if err != nil {
+			return err
+		}
+		if tag.RowsAffected() == 0 {
 			return ErrExplorationLeaseLost
 		}
-		return err
+		return t.toolEvent(tx, receipt.ID, tool, query, receipt.Status, receipt.Cards)
 	})
 	if err != nil {
 		receipt = ExplorationToolReceipt{}
@@ -489,12 +523,16 @@ func (t *TurnExecution) EndTool(id int64, cards []domain.Card, errorCode, perspe
 	if err != nil {
 		return err
 	}
-	return t.write(t.ctx, false, func(tx pgx.Tx, _ string, _ json.RawMessage) error {
-		tag, err := tx.Exec(t.ctx, q.GoEndTool, t.key.run, t.key.attempt, id, status, raw, errorCode, perspective, storyAt)
-		if err == nil && tag.RowsAffected() == 0 {
+	return t.write(t.ctx, false, func(tx pgx.Tx, _ lockedExploreTurn) error {
+		var tool, query string
+		err := tx.QueryRow(t.ctx, q.GoEndTool, t.key.run, t.key.attempt, id, status, raw, errorCode, perspective, storyAt).Scan(&tool, &query)
+		if errors.Is(err, pgx.ErrNoRows) {
 			return ErrExplorationReceiptNotOpen
 		}
-		return err
+		if err != nil {
+			return err
+		}
+		return t.toolEvent(tx, id, tool, query, status, cards)
 	})
 }
 
@@ -504,8 +542,8 @@ func (t *TurnExecution) Publish(answer string, cards []domain.Card, presentation
 	if cards == nil {
 		cards = []domain.Card{}
 	}
-	return t.write(t.ctx, false, func(tx pgx.Tx, prefix string, previous json.RawMessage) error {
-		if !strings.HasPrefix(answer, prefix) {
+	return t.write(t.ctx, false, func(tx pgx.Tx, previous lockedExploreTurn) error {
+		if !strings.HasPrefix(answer, previous.answer) {
 			return errors.New("exploration snapshot removed published text")
 		}
 		rows, err := tx.Query(t.ctx, q.GoEvidence, t.key.run, t.key.attempt)
@@ -516,15 +554,32 @@ func (t *TurnExecution) Publish(answer string, cards []domain.Card, presentation
 		if err != nil {
 			return err
 		}
-		raw, projected, err := explorationProjection(answer, cards, presentation, previous, receipts)
+		raw, projected, err := explorationProjection(answer, cards, presentation, previous.cards, receipts)
 		if err != nil {
 			return err
 		}
 		tag, err := tx.Exec(t.ctx, q.GoPublish, t.key.run, t.key.attempt, t.owner, answer, raw, projected)
-		if err == nil && tag.RowsAffected() == 0 {
+		if err != nil {
+			return err
+		}
+		if tag.RowsAffected() == 0 {
 			return ErrExplorationLeaseLost
 		}
-		return err
+		snapshot := previous.presentation
+		if projected != nil {
+			if err := json.Unmarshal(projected, &snapshot); err != nil {
+				return err
+			}
+		}
+		if err := t.appendEvent(tx, "checkpoint", explorationCheckpoint{
+			Answer: answer, Cards: cards, CompanionPresentation: snapshot,
+		}); err != nil {
+			return err
+		}
+		if len(snapshot.Media) > len(previous.presentation.Media) {
+			return t.appendEvent(tx, "media", map[string]any{"media": snapshot.Media})
+		}
+		return nil
 	})
 }
 
@@ -595,9 +650,21 @@ func explorationProjection(answer string, cards []domain.Card, presentation *Com
 		return paragraph > 0 && paragraph <= paragraphs && len(ids) > 0 &&
 			!slices.ContainsFunc(ids, func(id string) bool { return published[id] == nil })
 	}
+	validPerson := func(person MediaPerson) bool { return person.Name != "" && person.Href != "" }
 	for _, m := range projected.Media {
-		if m.ID == "" || (m.Kind != "character_card" && m.Kind != "cast_strip" && m.Kind != "still") {
-			return nil, nil, errors.New("invalid exploration media ID or kind")
+		validShape := false
+		switch m.Kind {
+		case "character_card":
+			validShape = m.Person != nil && validPerson(*m.Person)
+		case "cast_strip":
+			validShape = len(m.People) > 0 && !slices.ContainsFunc(m.People, func(person MediaPerson) bool {
+				return !validPerson(person)
+			})
+		case "still":
+			validShape = m.Image != "" && m.Href != "" && m.Caption != ""
+		}
+		if m.ID == "" || !validShape {
+			return nil, nil, errors.New("invalid exploration media")
 		}
 		if !valid(m.AfterParagraph, m.CardIDs) {
 			return nil, nil, errors.New("exploration media references an unpublished paragraph or card")
@@ -642,10 +709,10 @@ func (t *TurnExecution) finish(ctx context.Context, result TurnResult) error {
 	} else {
 		result.ErrorCode = ""
 	}
-	return t.write(ctx, true, func(tx pgx.Tx, _ string, _ json.RawMessage) error {
+	return t.write(ctx, true, func(tx pgx.Tx, _ lockedExploreTurn) error {
 		var finished bool
 		err := tx.QueryRow(ctx, q.GoFinish, t.key.run, t.key.attempt, t.owner, status,
-			result.AnswerStatus, result.Outcome, result.ErrorCode).Scan(&finished)
+			result.AnswerStatus, result.Outcome, result.ErrorCode).Scan(&finished, nil)
 		if err != nil {
 			return fmt.Errorf("write terminal state: %w", err)
 		}

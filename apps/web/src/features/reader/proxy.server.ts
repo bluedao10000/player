@@ -1,4 +1,4 @@
-import { explorationRequestAllowed, explorationUpstream } from '@anime/shared/exploration'
+import { explorationRequestAllowed, explorationTurnEventsPath, explorationUpstream, isExplorationSequence } from '@anime/shared/exploration'
 import { copyCounter } from '../analytics/umami.server'
 import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
 import { readBody } from '../../lib/request-body.server'
@@ -14,6 +14,8 @@ export async function authRequest(request: Request, path: string) {
     new Response(body, { status, headers })
   const url = new URL(request.url)
   const post = request.method === 'POST'
+  if (!post && request.method !== 'GET') return reply(405)
+  const events = !post && explorationTurnEventsPath(path)
   const callback = !post && path === 'callback/wechat'
   const start = post && ['wechat/start', 'wechat/link'].includes(path)
   if (
@@ -50,6 +52,10 @@ export async function authRequest(request: Request, path: string) {
     !['analytics', 'methods', 'wechat/start', 'code', 'verify'].includes(path)
   )
     return path === 'state' ? reply(200, 'null') : reply(401)
+  const cursor = events ? request.headers.get('last-event-id') : null
+  const after = events ? url.searchParams.get('after') : null
+  if (events && (cursor !== null ? !isExplorationSequence(cursor) : after !== null && !isExplorationSequence(after)))
+    return reply(400, JSON.stringify({ error: '这个回答的进度无效。' }))
   const secure =
     url.protocol === 'https:' ||
     !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)
@@ -81,6 +87,8 @@ export async function authRequest(request: Request, path: string) {
   } catch {
     return reply(413)
   }
+  const headerController = events ? new AbortController() : undefined
+  const headerTimer = headerController && setTimeout(() => headerController.abort(), 15000)
   try {
     const upstream = await fetch(
       explorationUpstream(callback ? 'wechat/finish' : path, request.url, serverKnowledgeApiUrl()),
@@ -90,14 +98,31 @@ export async function authRequest(request: Request, path: string) {
         headers: {
           'Content-Type': 'application/json',
           Authorization: token ? 'Bearer ' + token : '',
+          ...(events ? { Accept: 'text/event-stream' } : {}),
+          ...(cursor !== null ? { 'Last-Event-ID': cursor } : {}),
           ...(path === 'analytics' ? { 'User-Agent': request.headers.get('user-agent') || '' } : {}),
           'X-Reader-ID': request.headers.get('x-reader-id') ?? '',
         },
         redirect: 'error',
         cache: 'no-store',
-        signal: AbortSignal.timeout(20000),
+        signal: headerController ? AbortSignal.any([request.signal, headerController.signal]) : AbortSignal.timeout(20000),
       },
     )
+    clearTimeout(headerTimer)
+    if (events && (upstream.status === 429 || upstream.status === 503)) {
+      const retryAfter = upstream.headers.get('Retry-After')
+      if (retryAfter !== null) headers.set('Retry-After', retryAfter)
+    }
+    if (events && upstream.status === 200) {
+      if (!upstream.body || upstream.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'text/event-stream') {
+        await upstream.body?.cancel()
+        return reply(502)
+      }
+      headers.set('Content-Type', 'text/event-stream; charset=utf-8')
+      headers.set('Cache-Control', 'private, no-store, no-transform')
+      headers.set('X-Accel-Buffering', 'no')
+      return reply(200, upstream.body)
+    }
     if (path === 'analytics' && upstream.status === 201) {
       copyCounter(await upstream.text())
       return reply(204)
@@ -141,6 +166,7 @@ export async function authRequest(request: Request, path: string) {
     if (upstream.status === 401 && path === 'state') return reply(200, 'null')
     return reply(upstream.status, upstream.body)
   } catch {
+    clearTimeout(headerTimer)
     return callback ? back('/login?wechat=failed') : reply(503)
   }
 }

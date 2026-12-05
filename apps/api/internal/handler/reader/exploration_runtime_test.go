@@ -151,7 +151,10 @@ func TestExplorationRuntimeBucketingAndProjection(t *testing.T) {
 		}
 	}
 	card := domain.Card{ID: "receipt/scene", Kind: "scene", Text: "收到一封信"}
-	presentation := &CompanionPresentation{Media: []ExplorationMedia{{ID: "still", Kind: "still", AfterParagraph: 1, CardIDs: []string{card.ID}}}}
+	presentation := &CompanionPresentation{Media: []ExplorationMedia{{
+		ID: "still", Kind: "still", AfterParagraph: 1, CardIDs: []string{card.ID},
+		Image: "/art/letter.webp", Href: "/work/tidepost", Caption: "收到一封信",
+	}}}
 	_, media, err := explorationProjection("第一段。", []domain.Card{card}, presentation, json.RawMessage("[]"), [][]domain.Card{{card}})
 	if err != nil || !bytes.Contains(media, []byte(`"bindings":[],"followUps":[]`)) {
 		t.Fatalf("projection: %s, %v", media, err)
@@ -171,12 +174,21 @@ func TestExplorationRuntimeBucketingAndProjection(t *testing.T) {
 	if _, _, err := explorationProjection(twoParagraphs, []domain.Card{card}, presentation, json.RawMessage("[]"), [][]domain.Card{{card}}); err != nil {
 		t.Fatalf("second paragraph unavailable: %v", err)
 	}
-	for _, invalid := range []ExplorationMedia{
-		{ID: mediaItem.ID, Kind: mediaItem.Kind, AfterParagraph: 2, CardIDs: []string{}},
-		{Kind: mediaItem.Kind, AfterParagraph: 2, CardIDs: mediaItem.CardIDs},
-		{ID: mediaItem.ID, Kind: "unknown", AfterParagraph: 2, CardIDs: mediaItem.CardIDs},
-		{ID: mediaItem.ID, Kind: mediaItem.Kind, AfterParagraph: 3, CardIDs: mediaItem.CardIDs},
+	for _, mutate := range []func(*ExplorationMedia){
+		func(m *ExplorationMedia) { m.CardIDs = nil },
+		func(m *ExplorationMedia) { m.ID = "" },
+		func(m *ExplorationMedia) { m.Kind = "unknown" },
+		func(m *ExplorationMedia) { m.AfterParagraph = 3 },
+		func(m *ExplorationMedia) { m.Image = "" },
+		func(m *ExplorationMedia) { m.Href = "" },
+		func(m *ExplorationMedia) { m.Caption = "" },
+		func(m *ExplorationMedia) { m.Kind = "character_card" },
+		func(m *ExplorationMedia) { m.Kind, m.Person = "character_card", &MediaPerson{Name: "阿澪"} },
+		func(m *ExplorationMedia) { m.Kind = "cast_strip" },
+		func(m *ExplorationMedia) { m.Kind, m.People = "cast_strip", []MediaPerson{{Href: "/work/tidepost"}} },
 	} {
+		invalid := mediaItem
+		mutate(&invalid)
 		presentation.Media[0] = invalid
 		if _, _, err := explorationProjection(twoParagraphs, []domain.Card{card}, presentation, json.RawMessage("[]"), [][]domain.Card{{card}}); err == nil {
 			t.Fatalf("invalid media was accepted: %+v", invalid)
@@ -217,7 +229,7 @@ func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 		turn := state.Turns[0]
 		if state.Chapter != initial.Chapter || state.Scene != initial.Scene ||
 			turn.Chapter != first.Chapter || turn.Scene != first.Scene || turn.AllowSpoilers == nil || !*turn.AllowSpoilers ||
-			turn.Media == nil || len(*turn.Media) != 0 || turn.Bindings == nil || turn.FollowUps == nil || turn.StreamVersion != nil {
+			turn.Media == nil || len(*turn.Media) != 0 || turn.Bindings == nil || turn.FollowUps == nil || turn.StreamVersion == nil || *turn.StreamVersion != 1 {
 			t.Fatalf("unexpected frozen response: %s", response.Body)
 		}
 	}
@@ -548,7 +560,7 @@ func TestExplorationRuntimeTwoWorkersAndStop(t *testing.T) {
 	nextID := a.submit(t, session)
 	next := explTestWait(t, attempts)
 	var run, engine string
-	if err := a.db.QueryRow(a.ctx, q.Exploration["Interrupt"], a.reader, "tidepost", session, nextID).Scan(&run, &engine); err != nil ||
+	if err := a.db.QueryRow(a.ctx, q.Exploration["Interrupt"], a.reader, "tidepost", session, nextID).Scan(&run, &engine, nil); err != nil ||
 		run != next.turn.Job.Run || engine != "go_v1" {
 		t.Fatalf("fixture interruption failed: %s %s %v", run, engine, err)
 	}

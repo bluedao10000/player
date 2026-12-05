@@ -72,3 +72,9 @@ SELECT outcome,finished_at IS NOT NULL FROM model_calls WHERE subject=$1
 -- name: ExploreRuntimeTools
 SELECT tool,status,cards,attempt,coalesce(error_code,''),finished_at IS NOT NULL
 FROM exploration_calls WHERE run_id=$1 AND tool<>'report_progress' ORDER BY id
+
+-- name: ExploreStreamKinds
+SELECT coalesce(array_agg(event_type ORDER BY seq),ARRAY[]::text[]) FROM exploration_turn_events WHERE run_id=$1
+
+-- name: ExploreStreamDeleteEvents
+DELETE FROM exploration_turn_events WHERE run_id=$1

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { ChatComposer, ChatProgress, type ComposerContext, type ComposerControls, type ComposerStarter } from './chat-composer'
 import { Icon } from '../post/icons'
 import {
@@ -17,6 +17,7 @@ import { ReaderRequestError, refresh, request, useAccount } from '../reader/acco
 import { AnswerContent, CitedWebPages, ResearchPanel } from './answer-research'
 import { AnswerProcess, explorationProgressLabel } from './answer-process'
 import { StoryBranches } from './story-branches'
+import { openExplorationTurnStream } from './exploration-stream'
 import { WorkChat } from './work-chat'
 import './exploration.css'
 
@@ -114,6 +115,9 @@ function ExplorationPanel({
   const dock = useRef<HTMLDivElement>(null)
   const turns = session?.turns ?? noTurns
   const running = turns.find((turn) => turn.status === 'running')
+  const streamTurnId = running?.streamVersion === 1 ? running.id : undefined
+  const sessionId = session?.sessionId
+  const getRunningTurn = useEffectEvent(() => running)
   // A route gives the initial position. Once loaded, the server owns the
   // session position, including any changes made by an explicit topic.
   const currentPosition: ExplorationPosition = session
@@ -146,7 +150,7 @@ function ExplorationPanel({
   }, [])
 
   useEffect(() => {
-    if (!readerId || busy) return
+    if (!readerId || busy || streamTurnId) return
     let active = true
     let timer = 0
     const explicitPosition = Boolean(chapterSlug)
@@ -177,7 +181,7 @@ function ExplorationPanel({
         pinnedSession.current = data.sessionId
         setSession(data)
         setConnectionIssue('')
-        if (data.turns.some((turn) => turn.status === 'running'))
+        if (data.turns.some((turn) => turn.status === 'running' && turn.streamVersion !== 1))
           timer = window.setTimeout(wake, 1500)
       } catch (err) {
         if (!active || mutation.current || pinnedSession.current !== requested) return
@@ -211,7 +215,93 @@ function ExplorationPanel({
       window.removeEventListener('online', visible)
       document.removeEventListener('visibilitychange', visible)
     }
-  }, [readerId, path, chapterSlug, sceneSlug, selected, busy, load, isWorkPage])
+  }, [readerId, path, chapterSlug, sceneSlug, selected, busy, load, isWorkPage, streamTurnId])
+
+  useEffect(() => {
+    const turn = getRunningTurn()
+    if (!readerId || !sessionId || !streamTurnId || !turn) return
+    const lifecycle = new AbortController()
+    let timer: number | undefined
+    let pollRequest: AbortController | undefined
+    let fallback = false
+    const snapshotPath = explorationSessionUrl(path + '/turns/' + streamTurnId, sessionId)
+
+    function stopPolling() {
+      fallback = false
+      clearTimeout(timer)
+      pollRequest?.abort()
+    }
+
+    function schedule(delay: number) {
+      clearTimeout(timer)
+      if (fallback) timer = window.setTimeout(poll, delay)
+    }
+
+    async function poll() {
+      if (!fallback || pollRequest) return
+      const controller = new AbortController()
+      pollRequest = controller
+      let delay = 900
+      try {
+        const data: { work: string; sessionId: string; turn: ExplorationTurn } =
+          await request(snapshotPath, undefined, readerId, false, controller.signal)
+        if (controller.signal.aborted || lifecycle.signal.aborted || data.sessionId !== sessionId) return
+        stream.acceptSnapshot(data.turn)
+        setConnectionIssue('')
+      } catch (error) {
+        if (controller.signal.aborted) return
+        setConnectionIssue((error as Error).message)
+        if (error instanceof ReaderRequestError && [401, 403, 404].includes(error.status)) {
+          stopPolling()
+          // A fresh session read handles a missing link or changed account.
+          setSession(current => current?.sessionId === sessionId ? undefined : current)
+          return
+        }
+        delay = 5000
+      } finally {
+        pollRequest = undefined
+        if (!lifecycle.signal.aborted && (navigator.onLine || delay === 900)) schedule(delay)
+      }
+    }
+
+    const stream = openExplorationTurnStream({
+      work: work.slug, sessionId, readerId, turn, signal: lifecycle.signal,
+      onTurn(next) {
+        setSession(current => {
+          if (current?.sessionId !== sessionId) return current
+          const existing = current.turns.find(item => item.id === next.id)
+          if (existing?.status !== 'running') return current
+          return { ...current, turns: current.turns.map(item => item.id === next.id ? next : item) }
+        })
+      },
+      onConnection(connected, status) {
+        if (connected) {
+          stopPolling()
+          setConnectionIssue('')
+        } else {
+          if (status === 401) void refresh()
+          fallback = true
+          schedule(0)
+        }
+      },
+      onTerminal: stopPolling,
+    })
+
+    function wake(event: Event) {
+      const visible = document.visibilityState === 'visible'
+      if (!visible && event.type !== 'online') return
+      stream.reconnect()
+      if (visible && !pollRequest) schedule(0)
+    }
+    window.addEventListener('online', wake)
+    document.addEventListener('visibilitychange', wake)
+    return () => {
+      lifecycle.abort()
+      stopPolling()
+      window.removeEventListener('online', wake)
+      document.removeEventListener('visibilitychange', wake)
+    }
+  }, [readerId, path, work.slug, sessionId, streamTurnId])
 
   useEffect(() => {
     if (attempt && turns.some((turn) => turn.id === attempt.id)) {
@@ -268,7 +358,6 @@ function ExplorationPanel({
     }
   }
 
-  const sessionId = session?.sessionId
   const firstTurnId = turns[0]?.id
   useEffect(() => {
     if (!isWorkPage || !readerId || !sessionId) return

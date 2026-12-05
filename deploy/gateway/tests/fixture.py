@@ -1,6 +1,9 @@
 """Private upstream fixture for the gateway smoke test."""
 import json
+import re
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
 
 world = {
     "slug": "tidepost",
@@ -34,6 +37,11 @@ discovery = [
 ]
 
 
+stream_path = "/api/v1/reader/exploration/tidepost/turns/"
+stream_turn = "00000000-0000-4000-8000-000000000001"
+stream_session = "00000000-0000-4000-8000-000000000002"
+
+
 class Service(BaseHTTPRequestHandler):
     def reply(self, code, data, headers=None):
         self.send_response(code)
@@ -44,8 +52,31 @@ class Service(BaseHTTPRequestHandler):
         if self.command != "HEAD":
             self.wfile.write(data)
 
+    def explore_events(self, turn, query):
+        if self.headers.get("Authorization") != "Bearer " + "a" * 64:
+            return self.reply(401, b'{"code":"fixture_auth"}')
+        if turn != stream_turn or parse_qs(query).get("session") != [stream_session]:
+            return self.reply(404, b'{"code":"fixture_not_found"}')
+        if self.headers.get("Last-Event-ID") != "3" or self.headers.get("Accept") != "text/event-stream":
+            return self.reply(400, b'{"code":"fixture_cursor"}')
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.end_headers()
+        frames = (
+            (0, b'event: delta\ndata: {"delta":"first","attempt":1,"fromByte":0}\n\n'),
+            (0.3, b'id: 4\nevent: media\ndata: {"seq":"4","media":[]}\n\n'),
+            (20.7, b'id: 5\nevent: done\ndata: {"seq":"5","status":"completed"}\n\n'),
+        )
+        for delay, frame in frames:
+            time.sleep(delay)
+            self.wfile.write(frame)
+            self.wfile.flush()
+
     def do_GET(self):
-        path = self.path.split("?", 1)[0]
+        url = urlsplit(self.path)
+        path = url.path
+        if match := re.fullmatch(stream_path + r"([0-9a-f-]+)/events", path):
+            return self.explore_events(match[1], url.query)
         if path == "/api/v1/knowledge/discovery":
             data = {"items": discovery}
         elif path == "/api/v1/knowledge/worlds/tidepost/chapters/night-courier":

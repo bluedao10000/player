@@ -1,4 +1,4 @@
-import type { ExplorationTurn } from '@anime/shared/exploration'
+import { isExplorationMedia, type ExplorationMedia, type ExplorationTurn } from '@anime/shared/exploration'
 import type { WorldOverview } from '@anime/shared/knowledge'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { Icon } from '../post/icons'
@@ -41,4 +41,37 @@ export function AnswerGallery({ world, turn, linkTo }: {
       <cite><a href={linkTo(excerpt.href)}>{excerpt.title} · 阅读原文 <Icon name="forward" size={12}/></a></cite>
     </blockquote>}
   </>
+}
+
+export function AnswerMedia({ media, linkTo }: {
+  media: ExplorationMedia[]
+  linkTo: (href: string) => string | undefined
+}) {
+  return media.map(item => {
+    if (!isExplorationMedia(item)) return null
+    switch (item.kind) {
+      case 'character_card': {
+        const person = item.person
+        return <a key={item.id} className="wc-person-card" href={linkTo(person.href)}>
+          {person.portrait && <ResponsiveArtwork reference={person.portrait} alt="" width={88} height={100}
+            widths={[240,480]} sizes="88px" loading="lazy"/>}
+          <span><small>角色图鉴</small><strong>{person.name}</strong>{item.line && <span>{item.line}</span>}</span>
+          <Icon name="forward" size={17}/>
+        </a>
+      }
+      case 'cast_strip':
+        return <nav key={item.id} className="wc-cast-portraits" aria-label="回答中的角色">{item.people.map(person =>
+          <a key={person.slug} href={linkTo(person.href)}>
+            {person.portrait && <ResponsiveArtwork reference={person.portrait} alt="" width={96} height={96}
+              widths={[240]} sizes="96px" loading="lazy"/>}
+            <span>{person.name}</span>
+          </a>)}</nav>
+      case 'still':
+        return <a key={item.id} className="wc-plate" href={linkTo(item.href)}>
+          <ResponsiveArtwork reference={item.image} alt={item.caption} width={720} height={330}
+            sizes="auto, (max-width: 940px) min(94vw, 740px), min(62vw, 740px)" loading="lazy"/>
+          {item.caption && <span className="wc-plate-caption"><span>{item.caption}{item.credit && <small>{item.credit}</small>}</span></span>}
+        </a>
+    }
+  })
 }

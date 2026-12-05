@@ -7,6 +7,7 @@ import re
 import socket
 import ssl
 import sys
+import time
 from pathlib import Path
 
 http_port, https_port, image_port = map(int, sys.argv[1:4])
@@ -42,6 +43,44 @@ def admin(route, method, body=None, mime="application/json"):
         "Authorization": "Bearer test-token-of-at-least-thirty-two-characters",
         "Content-Type": mime,
     })
+
+
+# Read individual frames through the edge and production reader-api. The
+# first frame must arrive during execution and the final frame after 20 seconds.
+event_turn = "00000000-0000-4000-8000-000000000001"
+event_session = "00000000-0000-4000-8000-000000000002"
+event_route = f"/reader-auth/exploration/tidepost/turns/{event_turn}/events?session={event_session}&after=1"
+event_headers = {"Cookie": "folio_reader=" + "a" * 64, "Last-Event-ID": "3", "Accept-Encoding": "gzip"}
+assert https(site, event_route)[0] == 401
+assert https(site, event_route, "HEAD", headers=event_headers)[0] == 405
+assert https(site, event_route, "POST", headers=event_headers)[0] == 405
+wrong_session = event_route.replace(event_session, "00000000-0000-4000-8000-000000000003")
+status, headers, body = https(site, wrong_session, headers=event_headers)
+assert status == 404 and headers["content-type"] == "application/json", (status, headers)
+assert json.loads(body)["code"] == "fixture_not_found"
+
+with LocalTLS(site, https_port, context=context) as conn:
+    conn.connect()
+    conn.sock.settimeout(30)
+    start = time.monotonic()
+    conn.request("GET", event_route, headers=event_headers)
+    with conn.getresponse() as response:
+        assert response.status == 200, response.status
+        assert response.getheader("Content-Type") == "text/event-stream; charset=utf-8"
+        assert response.getheader("X-Accel-Buffering") == "no"
+        assert response.getheader("Content-Encoding") is None
+        assert response.readline() == b"event: delta\n"
+        assert time.monotonic() - start < 10, "stream buffered the first frame"
+        assert response.readline().startswith(b"data: ")
+        assert response.readline() == b"\n"
+        assert response.readline() == b"id: 4\n"
+        assert response.readline() == b"event: media\n"
+        assert response.readline().startswith(b"data: ")
+        assert response.readline() == b"\n"
+        assert response.readline() == b"id: 5\n"
+        assert time.monotonic() - start > 20, "terminal frame failed to exercise the timeout"
+        assert response.readline() == b"event: done\n"
+        assert response.read().endswith(b"\n\n")
 
 
 # A private digest is unresolvable even when its UUID has a signed URL.

@@ -98,6 +98,7 @@ export async function request(
   data?: unknown,
   reader?: string,
   keepalive = false,
+  signal?: AbortSignal,
 ) {
   const response = await fetch('/reader-auth/' + path, {
     method: data === undefined ? 'GET' : 'POST',
@@ -109,6 +110,7 @@ export async function request(
     },
     body: data === undefined ? undefined : JSON.stringify(data),
     keepalive,
+    signal,
   })
   if (!response.ok) {
     if (reader && (response.status === 401 || response.status === 409))

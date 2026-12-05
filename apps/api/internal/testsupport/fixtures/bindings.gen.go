@@ -98,6 +98,8 @@ var (
 	ExploreRuntimeModelCall             = exploration_runtimeQueries["ExploreRuntimeModelCall"]
 	ExploreRuntimeModelOutcome          = exploration_runtimeQueries["ExploreRuntimeModelOutcome"]
 	ExploreRuntimeTools                 = exploration_runtimeQueries["ExploreRuntimeTools"]
+	ExploreStreamKinds                  = exploration_runtimeQueries["ExploreStreamKinds"]
+	ExploreStreamDeleteEvents           = exploration_runtimeQueries["ExploreStreamDeleteEvents"]
 )
 
 //go:embed growth.queries

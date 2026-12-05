@@ -94,6 +94,7 @@ type exploreTurn struct {
 	Bindings      *[]AnswerBinding    `json:"bindings,omitempty"`
 	FollowUps     *[]string           `json:"followUps,omitempty"`
 	StreamVersion *int                `json:"streamVersion,omitempty"`
+	StreamAttempt *int                `json:"streamAttempt,omitempty"`
 }
 
 type exploreSession struct {
@@ -113,6 +114,8 @@ func (s service) explorationRoutes(r *gin.Engine, g *gin.RouterGroup) {
 	group := g.Group("/exploration/:work")
 	s.branchRoutes(group)
 	group.GET("", s.explorationState)
+	group.GET("/turns/:id", s.explorationTurn)
+	group.GET("/turns/:id/events", s.explorationEvents)
 	group.POST("", s.submitTurn)
 	group.POST("/position", s.saveExplorePosition)
 	group.GET("/sessions", s.explorationSessions)
@@ -246,7 +249,7 @@ func (s service) respondExploreState(c *gin.Context, sessionID string) {
 		unavailable(c)
 		return
 	}
-	rows, err := s.db.Query(ctx, q.Exploration["Turns"], reader, work, session.ID)
+	rows, err := s.db.Query(ctx, q.Exploration["Turns"], reader, work, session.ID, nil)
 	if err != nil {
 		unavailable(c)
 		return
@@ -398,7 +401,7 @@ func (s service) interruptTurn(c *gin.Context) {
 	ctx := c.Request.Context()
 	var run, engine string
 	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
-		err := tx.QueryRow(ctx, q.Exploration["Interrupt"], c.GetString("reader"), c.Param("work"), session.ID, in.ID).Scan(&run, &engine)
+		err := tx.QueryRow(ctx, q.Exploration["Interrupt"], c.GetString("reader"), c.Param("work"), session.ID, in.ID).Scan(&run, &engine, nil)
 		if errors.Is(err, pgx.ErrNoRows) {
 			return nil
 		}
@@ -417,6 +420,7 @@ func (s service) interruptTurn(c *gin.Context) {
 			go interruptAgent(run)
 		} else if s.runtime != nil {
 			s.runtime.cancelRun(run)
+			s.runtime.stream.wake(run)
 		}
 	}
 	s.respondExploreState(c, session.ID)

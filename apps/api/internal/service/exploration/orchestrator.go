@@ -35,6 +35,8 @@ type EvidenceBinding struct {
 }
 
 type TurnTools interface {
+	Stage(string) error
+	EmitPreview(delta string, fromByte int)
 	BeginTool(tool, query string) (ToolReceipt, error)
 	EndTool(id int64, cards []Card, errorCode, perspective string, storyAt *int) error
 	Lookup(context.Context, string, string) ([]Card, error)
@@ -64,7 +66,13 @@ func (o Orchestrator) Execute(ctx context.Context, question string, allowSpoiler
 			result.ErrorCode = "scope_changed"
 		}
 	}()
+	if err := tools.Stage("understand"); err != nil {
+		return TurnResult{}, err
+	}
 	policy := newLookupPolicy(question, allowSpoilers)
+	if err := tools.Stage("gather"); err != nil {
+		return TurnResult{}, err
+	}
 	terms := strings.Join(policy.terms, " ")
 	cards, err := lookupTurn(ctx, tools, policy.tool, question, terms)
 	if err != nil {
@@ -98,10 +106,16 @@ func (o Orchestrator) Execute(ctx context.Context, question string, allowSpoiler
 			outcome = "web_fallback"
 		}
 	}
+	if err := tools.Stage("compose"); err != nil {
+		return TurnResult{}, err
+	}
 	if len(excerpts) == 0 {
 		outcome, answer := "no_evidence", "这次查到的资料还不足以确认这个细节。可以换个问法，或者告诉我你想核对哪一幕。"
 		if !allowSpoilers && (!policy.public || policy.withheld) {
 			outcome, answer = "scope_consent_required", "按你现在的阅读进度，还找不到足够的依据。你可以补充想问的是哪一幕，也可以允许剧透后让我扩大查找范围。"
+		}
+		if err := tools.Stage("check"); err != nil {
+			return TurnResult{}, err
 		}
 		return TurnResult{Outcome: outcome, AnswerStatus: "gap"}, tools.Publish(answer, nil, nil)
 	}
@@ -489,6 +503,9 @@ func (a *answerSnapshot) finish(outcome string) (TurnResult, error) {
 			return TurnResult{}, err
 		}
 	}
+	if err := a.tools.Stage("check"); err != nil {
+		return TurnResult{}, err
+	}
 	if err := a.publish(); err != nil {
 		return TurnResult{}, err
 	}
@@ -586,14 +603,21 @@ func (a *answerSnapshot) append(item excerpt) error {
 		a.seen = make(map[string]bool)
 	}
 	a.seen[item.Text] = true
-	if a.answer != "" {
-		a.answer += "\n\n"
+	offset := len(a.answer)
+	delta := item.Text
+	if offset != 0 {
+		delta = "\n\n" + delta
 	}
-	a.answer += item.Text
+	a.answer += delta
 	if !slices.ContainsFunc(a.cards, func(card Card) bool { return card.ID == item.card.ID }) {
 		a.cards = append(a.cards, item.card)
 	}
 	a.bindings = append(a.bindings, EvidenceBinding{Paragraph: len(a.bindings) + 1, CardIDs: []string{item.card.ID}})
+	// Later excerpts can be previewed immediately after grounding. Commit the
+	// first excerpt before previews so an owner loss cannot restart visible text.
+	if offset != 0 {
+		a.tools.EmitPreview(delta, offset)
+	}
 	if time.Since(a.lastWrite) >= 750*time.Millisecond {
 		return a.publish()
 	}

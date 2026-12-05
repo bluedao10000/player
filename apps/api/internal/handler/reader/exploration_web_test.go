@@ -138,7 +138,7 @@ func TestSearchSnapshotAndAnswerCard(t *testing.T) {
 	defer server.Close()
 	t.Setenv("KNOWLEDGE_RESEARCH_URL", server.URL)
 	s.executeExploration(job)
-	rows, err := db.Query(ctx, q.Exploration["Turns"], reader, work, session)
+	rows, err := db.Query(ctx, q.Exploration["Turns"], reader, work, session, nil)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -1,3 +1,5 @@
+import { Fragment } from 'react'
+import { AnswerMedia } from './answer-gallery'
 import { ViewportImage } from '../../lib/viewport-image'
 import { useState } from 'react'
 import { assertionLabel, explorationContentHref, type ExplorationCard, type ExplorationTurn } from '@anime/shared/exploration'
@@ -125,8 +127,28 @@ export function CitedWebPages({ turn }: { turn: ExplorationTurn }) {
   </section>
 }
 
+function answerParagraphs(answer: string) {
+  const lines = answer.split(/\r?\n/)
+  const paragraphs: string[] = []
+  let start = 0
+  for (let index = 0; index <= lines.length; index++) {
+    // Use Unicode White_Space, as in Go's strings.TrimSpace.
+    if (index < lines.length && !/^\p{White_Space}*$/u.test(lines[index])) continue
+    if (index > start) paragraphs.push(lines.slice(start, index).join('\n'))
+    start = index + 1
+  }
+  return paragraphs
+}
+
 export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: ExplorationTurn; linkTo: LinkTo; paragraphClass?: string }) {
-  const paragraph = turn.answer && <p className={paragraphClass}>{turn.answer}</p>
+  const liveMedia = Array.isArray(turn.media) ? turn.media : []
+  const paragraph = turn.answer && (turn.streamVersion === 1
+    ? answerParagraphs(turn.answer).map((text, index) =>
+      <Fragment key={index}>
+        <p className={paragraphClass}>{text}</p>
+        <AnswerMedia media={liveMedia.filter(item => item?.afterParagraph === index + 1)} linkTo={linkTo}/>
+      </Fragment>)
+    : <p className={paragraphClass}>{turn.answer}</p>)
   const { artifact } = turn
   if (turn.status !== 'completed' || !artifact || !Object.hasOwn(cardKinds, artifact.kind)) return paragraph
   const kind = cardKinds[artifact.kind]
@@ -149,7 +171,8 @@ export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: Explorat
     card.kind === 'web' && card.publishedAt?.slice(0, 10) === item.label)
       ? item.label + ' 报道：' + item.text : item.text)
   const datedOnce = items.map((item, i) => item.text.startsWith(item.label) ? item.text : datedExcerpts[i])
-  const covered = [excerpts, datedExcerpts, datedOnce].some(rows => rows.join('\n') === turn.answer?.trim())
+  const covered = !turn.streamVersion && !turn.outcome &&
+    [excerpts, datedExcerpts, datedOnce].some(rows => rows.join('\n') === turn.answer?.trim())
   return <>{!covered && paragraph}<section className={'wc-knowledge-card wc-k-' + artifact.kind} aria-label={kind.title}>
     <header><small><Icon name={kind.icon} size={14}/>{kind.title}</small><h3>{artifact.title}</h3></header>
     <ol>{items.map((item, i) => <li key={i}>
@@ -181,7 +204,7 @@ export function ResearchPanel({ turn, linkTo }: { turn: ExplorationTurn; linkTo:
         <summary>作品里的出处 <small>{local.length} 处</small></summary>
         <ul>{local.map(c => <li key={c.id}><a {...citationLink(c, linkTo)}>{c.title}</a></li>)}</ul>
       </details></li>}
-      {searches.map((search, i) => <li key={i}>
+      {searches.map((search, i) => <li key={search.id ?? i}>
         <Icon name="compass" size={15}/><div>
           <div className="wc-search-heading"><strong>联网搜索</strong><small>{searchState(search, turn)}</small></div>
           {search.query && <p className="wc-search-query">{search.query}</p>}

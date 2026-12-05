@@ -235,7 +235,9 @@ export function WorkChat({
   const scenePage = detail && detail.work.work_id === work.work_id && detail.work.revision === work.revision &&
     detail.scene.slug === sceneSlug && detail.chapter.slug === chapter?.slug ? detail : undefined
   const followsCurrentPosition = !chapter || (lastAnswer?.chapter === chapter.slug && lastAnswer.scene === (scene?.slug ?? ''))
-  const followUps = followsCurrentPosition ? nextStoryQuestions(world, turns) : []
+  const followUps = lastAnswer?.streamVersion === 1
+    ? (lastAnswer.status === 'completed' ? lastAnswer.followUps ?? [] : [])
+    : followsCurrentPosition ? nextStoryQuestions(world, turns) : []
   const { error, setDraft } = controls
   const locked = controls.mode !== 'ready' || controls.busy
   const setting = world.reader_intro?.setting || world.world_setting
@@ -490,23 +492,13 @@ export function WorkChat({
                   <Icon name="forward" size={11}/>
                 </button>
               )}
-              {turn.answer && (gap ? (
-                <SpoilerActionCard
-                  turnCanExpand={turnCanExpand}
-                  turnScopeName={turnScopeName}
-                  fullScopeLabel={fullScopeLabel}
-                  locked={locked}
-                  hasTopics={topicGroups.length > 0}
-                  onAccept={() => askWithSpoilers(turn.question)}
-                  onEdit={() => editQuestion(turn.question)}
-                  onPickTopic={() => setTopicsOpen(true)}
-                />
-              ) : (
+              {turn.answer && (!gap || turn.streamVersion === 1) && (
                 <div className="wc-answer">
                   <AnswerContent turn={turn} linkTo={linkTo}/>
-                  <AnswerGallery world={world} turn={turn} linkTo={linkTo}/>
+                  {!turn.streamVersion && <AnswerGallery world={world} turn={turn} linkTo={linkTo}/>}
                   <CitedWebPages turn={turn}/>
-                  <LocalCitations turn={turn} linkTo={linkTo} onInspect={trigger => inspectTurn(turn, trigger)}/>
+                  {(!turn.streamVersion || turn.status !== 'running') &&
+                    <LocalCitations turn={turn} linkTo={linkTo} onInspect={trigger => inspectTurn(turn, trigger)}/>}
                   {followUps.length > 0 && turn.id === latestId && (
                     <nav className="wc-follow" aria-label="接着聊">
                       <small>接着聊</small>
@@ -531,7 +523,17 @@ export function WorkChat({
                     </nav>
                   )}
                 </div>
-              ))}
+              )}
+              {turn.answer && gap && <SpoilerActionCard
+                turnCanExpand={turnCanExpand}
+                turnScopeName={turnScopeName}
+                fullScopeLabel={fullScopeLabel}
+                locked={locked}
+                hasTopics={topicGroups.length > 0}
+                onAccept={() => askWithSpoilers(turn.question)}
+                onEdit={() => editQuestion(turn.question)}
+                onPickTopic={() => setTopicsOpen(true)}
+              />}
               {(turn.status === 'failed' || turn.status === 'interrupted') && <p className="wc-retry">
                 {turn.status === 'failed' ? '这次没能发出去' : '已停止'} <button disabled={locked} onClick={() => retry(turn)}>再问一次</button>
               </p>}

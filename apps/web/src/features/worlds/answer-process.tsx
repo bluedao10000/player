@@ -52,7 +52,7 @@ export function AnswerProcess({ turn }: { turn: ExplorationTurn }) {
   const rawSteps = (turn.process ?? []).flatMap((event, index) => {
     if (event.kind === 'stage' && Object.hasOwn(stages, event.name)) {
       const { title, detail } = stages[event.name]
-      return [{ key: index, title, detail, web: false, searching: false, failed: false }]
+      return [{ key: event.id ?? index, title, detail, web: false, searching: false, failed: false }]
     }
     if (event.kind !== 'lookup') return []
     const label = lookupLabels.get(event.name)
@@ -62,7 +62,7 @@ export function AnswerProcess({ turn }: { turn: ExplorationTurn }) {
       : event.status === 'interrupted' ? '查阅已停止'
       : event.count ? `找到 ${event.count} 条可供核对的资料` : '当前范围内没有找到匹配资料'
     return [{
-      key: index,
+      key: event.id ?? index,
       title: '查阅' + label,
       detail,
       web: event.name === 'search_web',
