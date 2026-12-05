@@ -14,12 +14,13 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 
+	"anime-agent/api/internal/netroute"
 	queries "anime-agent/api/internal/repository/queries/reader"
 )
 
 const appleIssuer = "https://appleid.apple.com"
 
-var appleKeys = oidc.NewRemoteKeySet(oidc.ClientContext(context.Background(), &http.Client{Timeout: 8 * time.Second}), appleIssuer+"/auth/keys")
+var appleKeys = oidc.NewRemoteKeySet(oidc.ClientContext(context.Background(), &http.Client{Timeout: 8 * time.Second, Transport: netroute.DefaultTransport()}), appleIssuer+"/auth/keys")
 var errNativeProof = errors.New("expired proof")
 
 func (s service) appleChallenge(c *gin.Context) {
@@ -100,7 +101,7 @@ func (s service) nativeWechat(c *gin.Context) {
 		return
 	}
 	ctx := c.Request.Context()
-	sub, union, err := exchangeWechat(ctx, &http.Client{Timeout: 8 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}, app, secret, in.Code)
+	sub, union, err := exchangeWechat(ctx, &http.Client{Timeout: 8 * time.Second, Transport: netroute.DefaultTransport(), CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}, app, secret, in.Code)
 	if err != nil {
 		fail(c, 401, "微信授权失败，请重试。")
 		return

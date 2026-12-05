@@ -15,6 +15,8 @@ import (
 	"net/textproto"
 	"os"
 	"time"
+
+	"anime-agent/api/internal/netroute"
 )
 
 func MailConfigured() bool {
@@ -44,7 +46,7 @@ func SendLoginCode(ctx context.Context, email, code string) error {
 	}
 	req.Header.Set("Authorization", "Bearer "+os.Getenv("AUTH_RESEND_API_KEY"))
 	req.Header.Set("Content-Type", "application/json")
-	res, err := (&http.Client{Timeout: 10 * time.Second}).Do(req)
+	res, err := (&http.Client{Timeout: 10 * time.Second, Transport: netroute.DefaultTransport()}).Do(req)
 	if err != nil {
 		return err
 	}

@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	"anime-agent/api/internal/netroute"
 	"anime-agent/api/internal/service/modelusage"
 )
 
@@ -63,7 +64,7 @@ func (c Client) Post(ctx context.Context, path string, input, output any, limit 
 	if c.key != "" {
 		req.Header.Set("Authorization", "Bearer "+c.key)
 	}
-	client := http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	client := http.Client{Transport: netroute.DefaultTransport(), CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
 	event := modelusage.Event{ID: modelusage.NewID(), Purpose: c.Purpose, Account: c.Account, Subject: c.Subject, Operation: strings.TrimPrefix(path, "/"), Endpoint: c.Base, Model: c.Model, Started: time.Now().UTC(), Outcome: "started"}
 	if c.Record != nil {
 		if err = c.Record(ctx, event); err != nil {

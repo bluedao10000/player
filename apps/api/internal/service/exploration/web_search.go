@@ -20,6 +20,8 @@ import (
 	"sync"
 	"time"
 	"unicode"
+
+	"anime-agent/api/internal/netroute"
 )
 
 const maxSearchResponse = 1 << 20
@@ -27,7 +29,8 @@ const maxSearchResponse = 1 << 20
 var (
 	searchSlots = make(chan struct{}, 6)
 	searchHTTP  = &http.Client{
-		Timeout:       4 * time.Second,
+		Timeout:       8 * time.Second,
+		Transport:     netroute.DefaultTransport(),
 		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 	}
 	highlight         = regexp.MustCompile(`</?span(?: [^>]{0,80})?>`)

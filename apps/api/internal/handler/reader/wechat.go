@@ -16,6 +16,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 
+	"anime-agent/api/internal/netroute"
 	queries "anime-agent/api/internal/repository/queries/reader"
 )
 
@@ -151,7 +152,7 @@ func (s service) finishWechat(c *gin.Context) {
 		return
 	}
 	app, secret, _ := wechatConfig()
-	client := &http.Client{Timeout: 10 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	client := &http.Client{Timeout: 10 * time.Second, Transport: netroute.DefaultTransport(), CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
 	subject, union, err := exchangeWechat(ctx, client, app, secret, in.Code)
 	if err != nil {
 		fail(c, 502, "微信授权未完成，请重试。")
