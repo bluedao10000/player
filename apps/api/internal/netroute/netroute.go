@@ -51,13 +51,22 @@ var (
 	shared     *http.Transport
 )
 
-// DefaultTransport returns a shared *http.Transport configured with domestic-direct
-// and overseas-proxy split routing.
-func DefaultTransport() *http.Transport {
+type splitTransport struct{}
+
+// DefaultTransport uses split routing for the standard HTTP transport. Resolve
+// custom transports at request time so clients can supply their own adapter.
+func DefaultTransport() http.RoundTripper { return splitTransport{} }
+
+func (splitTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	switch transport := http.DefaultTransport.(type) {
+	case nil, *http.Transport, splitTransport:
+	default:
+		return transport.RoundTrip(req)
+	}
 	sharedOnce.Do(func() {
 		shared = NewTransport()
 	})
-	return shared
+	return shared.RoundTrip(req)
 }
 
 // NewTransport clones http.DefaultTransport and attaches split domestic/overseas
