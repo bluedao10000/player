@@ -262,3 +262,247 @@ SELECT slug||'/'||version_id::text||'/world/setting',
  source
 FROM copy
 WHERE (setting<>'' OR premise<>'') AND nullif(source,'') IS NOT NULL
+
+-- name: FrozenPositions
+WITH input AS (
+ SELECT $1::text work,$2::bigint version,$3::text current_chapter,$4::text scene,
+  CASE WHEN $6::boolean AND $5::text='unresolved' THEN '' ELSE $5::text END anchor,$6::boolean opening,$7::jsonb members,$8::boolean spoilers,$9::boolean future_scan
+), members AS (
+ SELECT m.* FROM input i CROSS JOIN LATERAL jsonb_to_recordset(i.members)
+  AS m(chapter text, episode int, "acceptanceId" bigint)
+), chapters AS (
+ SELECT c.slug,c.episode,coalesce(c.episode,c.position) release_order,c.card,false extension,
+  '' scene_slug,'' place,'' scene_name,'{}'::jsonb scene_card,'[]'::jsonb people,
+  (m.chapter IS NOT NULL) frozen,coalesce(a.reader_copy->c.slug,'[]') copy,coalesce(a.picks,'[]') picks,
+  (c.slug=i.current_chapter AND (i.opening OR NOT i.spoilers AND (i.scene<>'' OR i.anchor<>''))) partial
+ FROM input i JOIN published_chapters c ON c.v=i.version
+ LEFT JOIN members m ON m.chapter=c.slug
+ LEFT JOIN LATERAL (
+  SELECT s.reader_copy,s.picks FROM visible_reader_scopes s
+  WHERE (s.v,s.world_slug)=(i.version,i.work) AND c.episode BETWEEN s.first_episode AND s.last_episode
+    AND (m.chapter IS NULL OR s.id=m."acceptanceId")
+  ORDER BY s.id DESC LIMIT 1
+ ) a ON true
+ WHERE m.chapter IS NOT NULL OR i.future_scan
+ UNION ALL
+ SELECT e.slug,e.first_episode,e.first_episode,e.chapter,true,e.scene_slug,e.place,e.scene_name,e.scene,e.people,
+  m.chapter IS NOT NULL,e.reader_copy->e.slug,e.picks,
+  (e.slug=i.current_chapter AND (i.opening OR NOT i.spoilers AND (i.scene<>'' OR i.anchor<>'')))
+ FROM input i JOIN published_extensions e ON (e.v,e.world_slug)=(i.version,i.work)
+ LEFT JOIN members m ON (m.chapter,m."acceptanceId")=(e.slug,e.id)
+ WHERE m.chapter IS NOT NULL OR i.future_scan
+), passages AS (
+ SELECT c.slug,p.ord,p.value->>'key' key,p.value->>'text' text,p.value->>'block' block,p.value->'anchors' anchors
+ FROM chapters c CROSS JOIN LATERAL jsonb_array_elements(c.copy) WITH ORDINALITY p(value,ord)
+), blocks AS (
+ SELECT b.chapter,b.key,b.text,row_number() OVER(PARTITION BY b.chapter ORDER BY b.position) ord,b.position
+ FROM input i JOIN chapter_blocks b ON b.v=i.version JOIN chapters c ON c.slug=b.chapter AND NOT c.extension
+), scenes AS (
+ SELECT s.chapter,s.slug,s.block,s.name,s.place,s.text,s.card,s.position scene_order,b.position block_order,
+  coalesce(
+   (SELECT min(p.ord) FROM passages p WHERE p.slug=s.chapter AND p.anchors ? ('passage-'||s.slug)),
+   (SELECT min(p.ord) FROM passages p WHERE p.slug=s.chapter AND (p.block=s.block OR p.key=s.block OR p.anchors ? ('reading-'||s.block)))) ord
+ FROM input i JOIN published_scenes s ON s.v=i.version
+ JOIN blocks b ON (b.chapter,b.key)=(s.chapter,s.block)
+ UNION ALL
+ SELECT c.slug,c.scene_slug,p.key,c.scene_name,c.place,p.text,c.scene_card,0,0,p.ord
+ FROM chapters c JOIN passages p ON p.slug=c.slug AND p.anchors ? ('passage-'||c.scene_slug)
+ WHERE c.extension
+), cutoffs AS (
+ SELECT c.slug,c.partial,i.scene,i.anchor,i.opening,
+  (SELECT min(s.scene_order) FROM scenes s WHERE (s.chapter,s.slug)=(c.slug,i.scene)) scene_order,
+  (SELECT min(s.block_order) FROM scenes s WHERE (s.chapter,s.slug)=(c.slug,i.scene)) scene_block,
+  (SELECT min(s.ord) FROM scenes s WHERE (s.chapter,s.slug)=(c.slug,i.scene)) scene_passage,
+  (SELECT min(p.ord) FROM passages p WHERE p.slug=c.slug AND
+    (p.anchors ? i.anchor OR (coalesce(jsonb_array_length(p.anchors),0)=0 AND 'reading-'||p.key=i.anchor))) anchor_passage,
+  (SELECT min(s.scene_order) FROM scenes s WHERE s.chapter=c.slug AND 'passage-'||s.slug=i.anchor) anchor_scene_order,
+  (SELECT min(b.position) FROM blocks b WHERE b.chapter=c.slug AND ('reading-'||b.key=i.anchor OR EXISTS(
+    SELECT FROM scenes s WHERE s.chapter=b.chapter AND s.block=b.key AND 'passage-'||s.slug=i.anchor))) anchor_block,
+  (SELECT CASE WHEN count(*)>2 THEN 2 ELSE 1 END FROM passages p WHERE p.slug=c.slug) opening_passages,
+  (SELECT CASE WHEN count(*)>2 THEN 2 ELSE 1 END FROM blocks b WHERE b.chapter=c.slug) opening_blocks,
+  EXISTS(SELECT FROM passages p WHERE p.slug=c.slug) has_copy
+ FROM chapters c CROSS JOIN input i
+), visible_passages AS (
+ SELECT p.* FROM passages p JOIN cutoffs c USING(slug)
+ WHERE NOT c.partial OR (c.anchor<>'unresolved'
+   AND (c.scene='' OR p.ord<=c.scene_passage)
+   AND (c.anchor='' OR p.ord<=c.anchor_passage)
+   AND (NOT c.opening OR p.ord<=c.opening_passages))
+), visible_blocks AS (
+ SELECT b.* FROM blocks b JOIN cutoffs c ON c.slug=b.chapter
+ WHERE NOT c.partial OR (c.anchor<>'unresolved'
+   AND (c.scene='' OR b.position<=c.scene_block)
+   AND (CASE WHEN c.has_copy AND (c.anchor<>'' OR c.opening) THEN EXISTS(
+      SELECT FROM visible_passages p WHERE p.slug=b.chapter AND
+       (p.key=b.key OR p.block=b.key OR p.anchors ? ('reading-'||b.key) OR EXISTS(
+        SELECT FROM scenes s WHERE s.chapter=b.chapter AND s.block=b.key AND p.anchors ? ('passage-'||s.slug))))
+     ELSE (c.anchor='' OR b.position<=c.anchor_block) AND (NOT c.opening OR b.ord<=c.opening_blocks) END))
+), visible_scenes AS (
+ SELECT s.* FROM scenes s JOIN cutoffs c ON c.slug=s.chapter JOIN chapters ch ON ch.slug=s.chapter
+ WHERE NOT c.partial OR (c.anchor<>'unresolved' AND (c.scene='' OR s.scene_order<=c.scene_order)
+   AND (c.anchor_scene_order IS NULL OR s.scene_order<=c.anchor_scene_order)
+   AND (CASE WHEN ch.extension OR c.has_copy AND (c.anchor<>'' OR c.opening) THEN EXISTS(
+     SELECT FROM visible_passages p WHERE (p.slug,p.ord)=(s.chapter,s.ord))
+    ELSE EXISTS(SELECT FROM visible_blocks b WHERE (b.chapter,b.key)=(s.chapter,s.block)) END))
+), visible_chapters AS (
+ SELECT c.* FROM chapters c CROSS JOIN input i
+ WHERE c.frozen AND (NOT i.opening OR c.slug=i.current_chapter)
+), picks AS (
+ SELECT c.slug,p.value->>'block' block,p.value->>'image' image,p.ord
+ FROM visible_chapters c CROSS JOIN LATERAL jsonb_array_elements(c.picks) WITH ORDINALITY p(value,ord)
+ WHERE p.value->>'chapter'=c.slug AND nullif(p.value->>'image','') IS NOT NULL
+ AND (EXISTS(SELECT FROM visible_blocks b WHERE (b.chapter,b.key)=(c.slug,p.value->>'block'))
+  OR EXISTS(SELECT FROM visible_passages b WHERE b.slug=c.slug AND p.value->>'block' IN (b.key,b.block)))
+)
+
+-- name: VisibleMediaPositions
+SELECT p.slug,'evidence/'||p.key FROM visible_passages p JOIN visible_chapters c ON c.slug=p.slug
+UNION ALL
+SELECT b.chapter,'evidence/block/'||b.key FROM visible_blocks b JOIN visible_chapters c ON c.slug=b.chapter
+UNION ALL
+SELECT s.chapter,'scene/'||s.slug FROM visible_scenes s JOIN visible_chapters c ON c.slug=s.chapter
+
+-- name: MediaStills
+SELECT c.slug,coalesce(c.episode,0),coalesce(c.card->>'label',''),c.partial,
+ s.slug,s.block,s.place,s.card->>'image',1 priority,coalesce(b.key,'')
+FROM visible_chapters c JOIN visible_scenes s ON s.chapter=c.slug
+LEFT JOIN visible_passages b ON (b.slug,b.ord)=(s.chapter,s.ord)
+WHERE nullif(s.card->>'image','') IS NOT NULL AND (NOT c.extension OR EXISTS(
+ SELECT FROM picks p JOIN visible_passages b ON b.slug=p.slug AND p.block IN (b.key,b.block)
+ WHERE (p.slug,p.ord,p.image,b.ord)=(c.slug,1,s.card->>'image',s.ord)))
+UNION ALL
+SELECT c.slug,coalesce(c.episode,0),coalesce(c.card->>'label',''),c.partial,coalesce(s.slug,''),p.block,coalesce(s.place,''),p.image,2,coalesce(b.key,'')
+FROM visible_chapters c JOIN picks p ON p.slug=c.slug
+LEFT JOIN visible_passages b ON b.slug=c.slug AND p.block IN (b.key,b.block)
+LEFT JOIN visible_scenes s ON s.chapter=c.slug AND (s.block=p.block OR EXISTS(
+ SELECT FROM visible_passages b WHERE (b.slug,b.ord)=(s.chapter,s.ord) AND p.block IN (b.key,b.block)))
+UNION ALL
+SELECT c.slug,coalesce(c.episode,0),coalesce(c.card->>'label',''),c.partial,'','','',c.card->>'image',3,''
+FROM visible_chapters c
+WHERE NOT c.partial AND nullif(c.card->>'image','') IS NOT NULL
+ORDER BY 1,9,5,6,8,10
+
+-- name: VisiblePeople
+SELECT p.slug,p.name,coalesce(p.original_name,''),coalesce(p.card->>'portrait',''),
+ p.card->>'href',c.slug,'' scene
+FROM input i JOIN published_characters p ON p.v=i.version
+JOIN chapter_appearances a ON (a.v,a.person)=(p.v,p.slug)
+JOIN visible_chapters c ON c.slug=a.chapter AND NOT c.partial
+UNION
+SELECT p.slug,p.name,coalesce(p.original_name,''),coalesce(p.card->>'portrait',''),
+ p.card->>'href',c.slug,s.slug
+FROM input i JOIN published_characters p ON p.v=i.version
+JOIN scene_appearances a ON (a.v,a.person)=(p.v,p.slug)
+JOIN visible_chapters c ON c.slug=a.chapter
+JOIN visible_scenes s ON (s.chapter,s.slug)=(c.slug,a.scene)
+UNION
+SELECT x.slug,x.card->>'name',coalesce(x.card->>'original_name',''),coalesce(x.card->>'portrait',''),
+ x.card->>'href',c.slug,coalesce(s.slug,'')
+FROM input i JOIN visible_chapters c ON c.extension
+JOIN published_extensions e ON (e.v,e.slug)=(i.version,c.slug)
+JOIN extension_cast x ON (x.v,x.topic)=(e.v,e.topic)
+CROSS JOIN LATERAL jsonb_array_elements(c.people) a(value)
+JOIN visible_passages b ON b.slug=c.slug AND b.ord=(a.value->>'beat')::int
+LEFT JOIN visible_scenes s ON (s.chapter,s.ord)=(c.slug,b.ord)
+WHERE x.slug=a.value->>'slug' AND x.card IS NOT NULL AND strpos(b.text,a.value->>'name')>0
+ORDER BY 1,6,7
+
+-- name: FuturePositions
+, later_chapters AS (
+ SELECT c.slug,c.episode FROM chapters c CROSS JOIN input i
+ WHERE c.release_order>(SELECT min(release_order) FROM chapters WHERE slug=i.current_chapter)
+    OR (i.opening AND c.slug<>i.current_chapter)
+), partial_chapter AS (
+ SELECT c.* FROM cutoffs c JOIN chapters ch USING(slug) CROSS JOIN input i
+ WHERE ch.frozen AND ch.slug=i.current_chapter AND c.partial AND i.anchor<>'unresolved'
+), later_passages AS (
+ SELECT p.* FROM passages p JOIN partial_chapter c USING(slug)
+ WHERE p.ord>least(c.scene_passage,c.anchor_passage,CASE WHEN c.opening THEN c.opening_passages END)
+), later_blocks AS (
+ SELECT b.* FROM blocks b JOIN partial_chapter c ON c.slug=b.chapter
+ WHERE NOT EXISTS(SELECT FROM visible_blocks v WHERE (v.chapter,v.key)=(b.chapter,b.key))
+ AND (b.position>least(c.scene_block,c.anchor_block) OR (NOT c.has_copy AND c.opening AND b.ord>c.opening_blocks)
+ OR EXISTS(SELECT FROM later_passages p WHERE p.slug=b.chapter AND
+  (p.block=b.key OR p.key=b.key OR p.anchors ? ('reading-'||b.key) OR EXISTS(
+   SELECT FROM scenes s WHERE s.chapter=b.chapter AND s.block=b.key AND p.anchors ? ('passage-'||s.slug)))))
+), later_positions AS (
+ SELECT p.slug,'evidence/'||p.key key,p.text FROM passages p WHERE p.slug IN (SELECT slug FROM later_chapters)
+ UNION ALL
+ SELECT p.slug,'evidence/'||p.key,p.text FROM later_passages p
+ UNION ALL
+ SELECT b.chapter,'evidence/block/'||b.key,b.text FROM blocks b WHERE b.chapter IN (SELECT slug FROM later_chapters)
+ UNION ALL
+ SELECT b.chapter,'evidence/block/'||b.key,b.text FROM later_blocks b
+ UNION ALL
+ SELECT s.chapter,'scene/'||s.slug,concat_ws(' ',s.name,s.place,s.text) FROM scenes s
+ WHERE s.chapter IN (SELECT slug FROM later_chapters) OR EXISTS (
+  SELECT FROM partial_chapter c WHERE c.slug=s.chapter AND NOT EXISTS(
+   SELECT FROM visible_scenes v WHERE (v.chapter,v.slug)=(s.chapter,s.slug))
+  AND (s.scene_order>least(c.scene_order,c.anchor_scene_order)
+   OR EXISTS(SELECT FROM later_passages p WHERE (p.slug,p.ord)=(s.chapter,s.ord))
+   OR EXISTS(SELECT FROM later_blocks b WHERE (b.chapter,b.key)=(s.chapter,s.block))))
+), visible_people_slugs AS (
+ SELECT a.person slug FROM input i JOIN chapter_appearances a ON a.v=i.version
+ JOIN visible_chapters c ON c.slug=a.chapter AND NOT c.partial
+ UNION
+ SELECT a.person FROM input i JOIN scene_appearances a ON a.v=i.version
+ JOIN visible_scenes s ON (s.chapter,s.slug)=(a.chapter,a.scene)
+ JOIN visible_chapters c ON c.slug=s.chapter
+ UNION
+ SELECT p.value->>'slug' slug FROM visible_chapters c
+ CROSS JOIN LATERAL jsonb_array_elements(c.people) p(value)
+ JOIN visible_passages b ON b.slug=c.slug AND b.ord=(p.value->>'beat')::int
+ WHERE strpos(b.text,p.value->>'name')>0
+), later_people AS (
+ SELECT p.name,p.original_name,p.slug FROM input i JOIN published_characters p ON p.v=i.version
+ WHERE NOT EXISTS (SELECT FROM visible_people_slugs x WHERE x.slug=p.slug)
+ AND (EXISTS (SELECT FROM chapter_appearances a JOIN later_chapters l ON l.slug=a.chapter WHERE (a.v,a.person)=(p.v,p.slug))
+  OR EXISTS (SELECT FROM scene_appearances a JOIN later_positions l ON (l.slug,l.key)=(a.chapter,'scene/'||a.scene)
+   WHERE (a.v,a.person)=(p.v,p.slug)))
+ UNION ALL
+ SELECT a.value->>'name',p.card->>'original_name',a.value->>'slug'
+ FROM chapters c CROSS JOIN input i CROSS JOIN LATERAL jsonb_array_elements(c.people) a(value)
+ LEFT JOIN extension_people p ON (p.v,p.slug)=(i.version,a.value->>'slug')
+ WHERE NOT EXISTS (SELECT FROM visible_people_slugs x WHERE x.slug=a.value->>'slug')
+ AND (c.slug IN (SELECT slug FROM later_chapters) OR (c.slug IN (SELECT slug FROM partial_chapter)
+  AND EXISTS(SELECT FROM passages p JOIN later_positions l ON (l.slug,l.key)=(p.slug,'evidence/'||p.key)
+   WHERE p.slug=c.slug AND p.ord=(a.value->>'beat')::int)))
+)
+
+-- name: FutureEvidence
+, later_facts AS (
+ SELECT text FROM later_positions
+ UNION ALL
+ SELECT coalesce(c.card->>'title',c.card->>'label') FROM chapters c JOIN later_chapters l USING(slug)
+ UNION ALL
+ SELECT a.body FROM input i JOIN story_assertions a ON a.version_id=i.version
+ WHERE a.published_xid IS NOT NULL AND pg_visible_in_snapshot(a.published_xid,$11::pg_snapshot)
+ AND NOT EXISTS (SELECT FROM story_assertions n WHERE n.supersedes=a.id
+  AND n.published_xid IS NOT NULL AND pg_visible_in_snapshot(n.published_xid,$11::pg_snapshot))
+ AND EXISTS (SELECT FROM story_citations c WHERE c.assertion_id=a.id AND c.role IN ('evidence','reveal')
+  AND (EXISTS(SELECT FROM later_chapters l WHERE l.slug=c.chapter)
+   OR EXISTS(SELECT FROM later_positions l WHERE (l.slug,l.key)=(c.chapter,c.passage_key))))
+)
+SELECT EXISTS(SELECT FROM later_chapters WHERE NOT $13::boolean AND episode=ANY($12::int[]))
+ OR EXISTS (SELECT FROM later_people p
+  CROSS JOIN LATERAL unnest(ARRAY[p.name,p.original_name,p.slug,split_part(p.name,'·',1)]) AS n(name)
+  CROSS JOIN LATERAL unnest($14::text[]) AS t(term)
+  WHERE char_length(n.name)>=2 AND strpos(t.term,lower(n.name))>0)
+ OR EXISTS (SELECT FROM later_facts f WHERE NOT $13::boolean AND f.text IS NOT NULL AND cardinality($10::text[])>0
+  AND NOT EXISTS (SELECT FROM unnest($10::text[]) AS t(term) WHERE strpos(lower(f.text),t.term)=0))
+
+-- name: CompanionScope
+SELECT 'episode',episode::text FROM visible_chapters WHERE episode>0
+UNION
+SELECT 'hidden',t.title FROM (
+ SELECT c.card->>'title' title FROM chapters c JOIN later_chapters l USING(slug)
+ UNION
+ SELECT c.card->>'label' FROM chapters c JOIN later_chapters l USING(slug)
+ UNION
+ SELECT s.name FROM scenes s JOIN later_positions l ON (l.slug,l.key)=(s.chapter,'scene/'||s.slug)
+ WHERE NOT EXISTS(SELECT FROM visible_scenes v JOIN visible_chapters c ON c.slug=v.chapter WHERE v.name=s.name)
+ UNION
+ SELECT n.name FROM later_people p
+ CROSS JOIN LATERAL unnest(ARRAY[p.name,p.original_name,p.slug,split_part(p.name,'·',1)]) n(name)
+) t WHERE char_length(t.title)>=2
+ AND NOT EXISTS (SELECT FROM visible_chapters c WHERE t.title IN (c.card->>'title',c.card->>'label'))

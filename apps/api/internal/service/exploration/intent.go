@@ -129,3 +129,7 @@ func asksForOpening(question string) bool {
 	return rule != nil && rule.Mode == "storytelling" &&
 		(explicitOpening.MatchString(question) || openingAudience.MatchString(question) && !specificNarrativeStart.MatchString(question))
 }
+
+func CompanionOpening(question string) bool {
+	return explicitOpening.MatchString(question) || asksForOpening(question)
+}

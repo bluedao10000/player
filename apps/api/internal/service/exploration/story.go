@@ -45,6 +45,7 @@ func fitsTool(tool, predicate string) bool {
 // A viewpoint requested by the reader applies to *all* callbacks for the turn.
 // An ambiguous pronoun cannot authorize the model to choose a better-informed character.
 type StoryScope struct {
+	OpeningOnly      bool
 	AllowSpoilers    bool
 	Perspective      string
 	Question         string
@@ -383,8 +384,9 @@ func lookupForPerspective(ctx context.Context, tx pgx.Tx, work, chapter, scene, 
 		return nil, err
 	}
 	sources := chapterSources{readerAssessment: tool == "get_character_state" && asksKnowledgeAssessment(scope.Question), snapshot: scope.Snapshot, storyAt: scope.StoryAt, resolved: map[int64]endpointResult{}, visible: map[string]bool{}, cards: map[string]map[string]Card{}, work: work, current: chapter, scene: scene, anchor: anchor, version: version, tx: tx}
+	opening := scope.OpeningOnly || asksForOpening(scope.Question)
 	for _, slug := range chapters {
-		sources.visible[slug] = !asksForOpening(scope.Question) || slug == chapter
+		sources.visible[slug] = !opening || slug == chapter
 	}
 	if perspective != "" {
 		list, required, err := knowledgeHorizon(ctx, tx, version, chapter, scope.Question, sources.visible)

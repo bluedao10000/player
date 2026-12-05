@@ -47,8 +47,8 @@ export function AnswerMedia({ media, linkTo }: {
   media: ExplorationMedia[]
   linkTo: (href: string) => string | undefined
 }) {
-  return media.map(item => {
-    if (!isExplorationMedia(item)) return null
+  const items = media.filter(isExplorationMedia)
+  return items.map((item, index) => {
     switch (item.kind) {
       case 'character_card': {
         const person = item.person
@@ -66,12 +66,21 @@ export function AnswerMedia({ media, linkTo }: {
               widths={[240]} sizes="96px" loading="lazy"/>}
             <span>{person.name}</span>
           </a>)}</nav>
-      case 'still':
-        return <a key={item.id} className="wc-plate" href={linkTo(item.href)}>
-          <ResponsiveArtwork reference={item.image} alt={item.caption} width={720} height={330}
-            sizes="auto, (max-width: 940px) min(94vw, 740px), min(62vw, 740px)" loading="lazy"/>
-          {item.caption && <span className="wc-plate-caption"><span>{item.caption}{item.credit && <small>{item.credit}</small>}</span></span>}
-        </a>
+      case 'still': {
+        if (items[index - 1]?.kind === 'still') return null
+        const end = items.findIndex((entry, position) => position > index && entry.kind !== 'still')
+        return <div key={item.id} className="wc-plates" aria-label="回答引用的插画">
+          {items.slice(index, end === -1 ? undefined : end).map(plate => plate.kind === 'still' &&
+            <a key={plate.id} className="wc-plate" href={linkTo(plate.href)}>
+              <ResponsiveArtwork reference={plate.image} alt={plate.caption} width={720} height={330}
+                sizes="auto, (max-width: 940px) min(94vw, 740px), min(62vw, 740px)" loading="lazy"/>
+              <div className="wc-plate-caption">
+                <span>{plate.credit && <small>{plate.credit}</small>}<strong>{plate.caption}</strong></span>
+                <Icon name="forward" size={17}/>
+              </div>
+            </a>)}
+        </div>
+      }
     }
   })
 }

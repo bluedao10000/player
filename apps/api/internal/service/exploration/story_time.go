@@ -106,6 +106,10 @@ func asksKnowledgeAssessment(question string) bool {
 // Scope no more than the first two visible passages, withholding the final passage
 // when the chapter has two or more. An existing earlier reader anchor still wins.
 func openingAnchor(ctx context.Context, tx pgx.Tx, work string, version int64, chapter, anchor string) (string, error) {
+	if anchor == "unresolved" {
+		// An explicit opening can use this bounded preview without saved progress.
+		anchor = ""
+	}
 	rows, err := tx.Query(ctx, q.Knowledge, work, version, chapter, "", "search_evidence", "", false)
 	if err != nil {
 		return "", err
@@ -153,7 +157,10 @@ func openingAnchor(ctx context.Context, tx pgx.Tx, work string, version int64, c
 		if err := scoped.Err(); err != nil {
 			return "", err
 		}
-		if n > 0 && n <= limit {
+		if n == 0 {
+			return "", nil
+		}
+		if n <= limit {
 			return anchor, nil
 		}
 	}

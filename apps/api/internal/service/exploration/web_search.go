@@ -14,6 +14,7 @@ import (
 	"net/http"
 	"net/url"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -27,8 +28,10 @@ import (
 const maxSearchResponse = 1 << 20
 
 var (
-	searchSlots = make(chan struct{}, 6)
-	searchHTTP  = &http.Client{
+	webImageExtension = regexp.MustCompile(`(?i)\.(?:jpe?g|png|webp|avif|gif)$`)
+	webUnclosedBlock  = regexp.MustCompile(`(?is)<(?:script|style|noscript|svg)\b.*$`)
+	searchSlots       = make(chan struct{}, 6)
+	searchHTTP        = &http.Client{
 		Timeout:       8 * time.Second,
 		Transport:     netroute.DefaultTransport(),
 		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
@@ -119,6 +122,9 @@ func searchWeb(ctx context.Context, client *http.Client, workTitle, edition, que
 	}
 	if len(cards) == 0 && failed > 0 {
 		return nil, errors.New("web search sources unavailable")
+	}
+	for i, card := range cards {
+		cards[i] = sanitizeWebCard(card)
 	}
 	return cards, nil
 }
@@ -326,9 +332,17 @@ func (s sourceSearch) cast(ctx context.Context, id int) ([]Card, error) {
 	if err = json.Unmarshal(b, &cast); err != nil {
 		return nil, err
 	}
+	var roster []visiblePerson
+	for i, person := range cast {
+		roster = append(roster, visiblePerson{MediaPerson: MediaPerson{Slug: strconv.Itoa(i), Name: person.Name}})
+	}
+	chosen, ambiguous := matchNamedPeople(roster, s.query)
+	if ambiguous {
+		return nil, nil
+	}
 	lines := []string{}
 	image := ""
-	for _, person := range cast {
+	for i, person := range cast {
 		if person.Name == "" {
 			continue
 		}
@@ -342,12 +356,14 @@ func (s sourceSearch) cast(ctx context.Context, id int) ([]Card, error) {
 			continue
 		}
 		line := person.Name + "（" + person.Relation + "） · 配音：" + strings.Join(names, "、")
-		if strings.Contains(s.query, person.Name) {
-			lines = []string{line}
-			image = sourceURL(person.Images.Medium, "lain.bgm.tv")
-			break
-		}
-		if len(lines) < 14 {
+		if len(chosen) > 0 {
+			if chosen[strconv.Itoa(i)] {
+				lines = append(lines, line)
+				if len(chosen) == 1 {
+					image = sourceURL(person.Images.Medium, "lain.bgm.tv")
+				}
+			}
+		} else if len(lines) < 14 {
 			lines = append(lines, line)
 		}
 	}
@@ -920,4 +936,44 @@ func compactStrings(values ...string) []string {
 		out = append(out, v)
 	}
 	return out
+}
+
+// Apply this at the result boundary as well as before recording a receipt.
+// Query-bearing thumbnails may be signed or carry tracking tokens.
+func sanitizeWebCard(card Card) Card {
+	if card.Kind != "web" {
+		return card
+	}
+	card.Title = webPlainText(card.Title, 240)
+	card.Text = webPlainText(card.Text, 1000)
+	card.Source = webPlainText(card.Source, 150)
+	u, err := url.Parse(card.Image)
+	if err != nil || u.RawQuery != "" || u.ForceQuery || u.Fragment != "" ||
+		!webImageExtension.MatchString(u.Path) || !slices.Contains([]string{"lain.bgm.tv", "upload.wikimedia.org", "bkimg.cdn.bcebos.com"}, u.Host) {
+		card.Image = ""
+	} else {
+		card.Image = sourceURL(card.Image, u.Host)
+	}
+	return card
+}
+
+func webPlainText(raw string, limit int) string {
+	raw = strings.Map(func(r rune) rune {
+		if unicode.IsSpace(r) {
+			return ' '
+		}
+		if unicode.IsControl(r) || unicode.Is(unicode.Cf, r) {
+			return -1
+		}
+		return r
+	}, html.UnescapeString(raw))
+	raw = html.UnescapeString(raw)
+	raw = htmlBlockNoise.ReplaceAllString(raw, " ")
+	raw = webUnclosedBlock.ReplaceAllString(raw, " ")
+	raw = htmlTag.ReplaceAllString(raw, " ")
+	// Unclosed executable blocks and residual markup are not text excerpts.
+	if strings.ContainsAny(raw, "<>") {
+		return ""
+	}
+	return compact(raw, limit)
 }

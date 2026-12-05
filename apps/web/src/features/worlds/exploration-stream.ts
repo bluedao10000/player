@@ -100,7 +100,7 @@ export function applyExplorationStreamEvent(state: StreamState, event: Explorati
       return explorationStreamState({
         ...turn, status: event.status, answer: event.answer, cards: event.cards, media: event.media,
         bindings: event.bindings, followUps: event.followUps, outcome: event.outcome, errorCode: event.errorCode,
-        answerStatus: event.answerStatus, usedWeb: event.usedWeb, lastTool: undefined,
+        answerStatus: event.answerStatus, usedWeb: event.usedWeb, artifact: event.artifact, lastTool: undefined,
         process: turn.process?.map(step => step.kind === 'lookup' ? { ...step, status: finishLookup(step.status) } : step),
         research: turn.research?.map(search => ({ ...search, status: finishLookup(search.status) })),
       })
@@ -222,8 +222,8 @@ function parseEvent(frame: SSEFrame): ExplorationStreamEvent {
       if (!isRecord(data.turn) || typeof data.turn.id !== 'string' || data.turn.seq !== seq ||
           typeof data.turn.answer !== 'string' || !Array.isArray(data.turn.cards) ||
           (data.turn.media !== undefined && !isMediaList(data.turn.media)) ||
-          data.turn.status !== (type === 'snapshot' ? 'running' : terminals[type])) return invalid()
-    } else if (type === 'snapshot' || data.status !== terminals[type] || !isCheckpoint(data)) {
+          !isOptionalArtifact(data.turn.artifact) || data.turn.status !== (type === 'snapshot' ? 'running' : terminals[type])) return invalid()
+    } else if (type === 'snapshot' || data.status !== terminals[type] || !isCheckpoint(data) || !isOptionalArtifact(data.artifact)) {
       return invalid()
     }
   } else if (type !== 'checkpoint' || !isCheckpoint(data)) {
@@ -235,6 +235,14 @@ function parseEvent(frame: SSEFrame): ExplorationStreamEvent {
 function isCheckpoint(data: Record<string, unknown>) {
   return typeof data.answer === 'string' && Array.isArray(data.cards) && isMediaList(data.media) &&
     Array.isArray(data.bindings) && Array.isArray(data.followUps)
+}
+
+function isOptionalArtifact(artifact: unknown) {
+  return artifact === undefined || (isRecord(artifact) && typeof artifact.title === 'string' &&
+    ['answer', 'character', 'world', 'timeline'].includes(String(artifact.kind)) &&
+    Array.isArray(artifact.items) && artifact.items.every(item => isRecord(item) &&
+      typeof item.label === 'string' && typeof item.text === 'string' && Array.isArray(item.cardIds) &&
+      item.cardIds.every(id => typeof id === 'string')))
 }
 
 type StreamOptions = {

@@ -79,7 +79,7 @@ function mediaPersonValid(value: unknown) {
     typeof person.slug === 'string' && typeof person.portrait === 'string'
 }
 
-export function isExplorationMedia(value: unknown) {
+export function isExplorationMedia(value: unknown): value is ExplorationMedia {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false
   const item = value as Partial<ExplorationMedia>
   if (!nonEmptyString(item.id) || typeof item.afterParagraph !== 'number' ||
@@ -91,7 +91,10 @@ export function isExplorationMedia(value: unknown) {
     case 'cast_strip':
       return Array.isArray(item.people) && item.people.length > 0 && item.people.every(mediaPersonValid)
     case 'still':
-      return nonEmptyString(item.image) && nonEmptyString(item.href) && nonEmptyString(item.caption) &&
+      return (item.origin === 'scene' || item.origin === 'pick' || item.origin === 'chapter') &&
+        nonEmptyString(item.chapter) && nonEmptyString(item.image) && nonEmptyString(item.href) && nonEmptyString(item.caption) &&
+        (item.scene === undefined || typeof item.scene === 'string') &&
+        (item.block === undefined || typeof item.block === 'string') &&
         (item.credit === undefined || typeof item.credit === 'string')
     default:
       return false
@@ -104,6 +107,10 @@ export type CompanionPresentation = {
   media: ExplorationMedia[]
   bindings: AnswerBinding[]
   followUps: string[]
+}
+
+export function withExplorationSpoilers(position: ExplorationPosition): ExplorationPosition {
+  return { chapter: position.chapter, scene: position.scene, allowSpoilers: true }
 }
 
 export type ExplorationTurn = ExplorationQuestion & {
@@ -127,6 +134,13 @@ export type ExplorationTurn = ExplorationQuestion & {
   cards: ExplorationCard[]
 }
 
+export function latestCompletedExplorationTurn(turns: readonly ExplorationTurn[]) {
+  for (let index = turns.length - 1; index >= 0; index--) {
+    if (turns[index].status === 'completed') return turns[index]
+  }
+  return undefined
+}
+
 export type ExplorationStreamDeltaEvent = { type: 'delta'; delta: string; attempt: number; fromByte: number }
 export type ExplorationStreamStageEvent = {
   type: 'stage'; seq: string; id: string; stage: ExplorationStage; attempt: number
@@ -143,7 +157,7 @@ type TerminalTurn = ExplorationTurn & { status: Exclude<ExplorationTurn['status'
 export type ExplorationStreamTerminalEvent = { type: 'done' | 'interrupted' | 'failed'; seq: string } & (
   | { turn: TerminalTurn }
   | (Omit<ExplorationStreamCheckpointEvent, 'type' | 'seq'> &
-    Pick<TerminalTurn, 'status' | 'outcome' | 'errorCode' | 'answerStatus' | 'usedWeb'>)
+    Pick<TerminalTurn, 'status' | 'outcome' | 'errorCode' | 'answerStatus' | 'usedWeb' | 'artifact'>)
 )
 export type ExplorationStreamEvent =
   | ExplorationStreamDeltaEvent | ExplorationStreamStageEvent | ExplorationStreamToolEvent

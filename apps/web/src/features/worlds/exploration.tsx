@@ -6,6 +6,8 @@ import {
   explorationContentHref,
   explorationSessionId,
   explorationSessionUrl,
+  latestCompletedExplorationTurn,
+  withExplorationSpoilers,
   type ExplorationPosition,
   type ExplorationQuestion,
   type ExplorationSession,
@@ -14,7 +16,7 @@ import {
 } from '@anime/shared/exploration'
 import type { ChapterCard, CharacterCard, SceneCard, WorldCard, WorldOverview } from '@anime/shared/knowledge'
 import { ReaderRequestError, refresh, request, useAccount } from '../reader/account'
-import { AnswerContent, CitedWebPages, ResearchPanel } from './answer-research'
+import { AnswerContent, CitedWebPages, OutcomeAction, ResearchPanel } from './answer-research'
 import { AnswerProcess, explorationProgressLabel } from './answer-process'
 import { StoryBranches } from './story-branches'
 import { openExplorationTurnStream } from './exploration-stream'
@@ -42,12 +44,6 @@ type Context = {
   scenes?: SceneCard[]
 }
 
-const stateLabel = {
-  running: '',
-  completed: '',
-  interrupted: '已停止',
-  failed: '这次没能发出去',
-}
 
 const cardLabel: Record<string, string> = {
   character: '角色',
@@ -114,6 +110,7 @@ function ExplorationPanel({
   const heading = useRef<HTMLHeadingElement>(null)
   const dock = useRef<HTMLDivElement>(null)
   const turns = session?.turns ?? noTurns
+  const lastCompleted = latestCompletedExplorationTurn(turns)
   const running = turns.find((turn) => turn.status === 'running')
   const streamTurnId = running?.streamVersion === 1 ? running.id : undefined
   const sessionId = session?.sessionId
@@ -331,20 +328,25 @@ function ExplorationPanel({
     }
   }
 
-  function submit(text: string, target?: ExplorationPosition) {
+  function sendQuestion(text: string, position: ExplorationPosition) {
     if (!session || running || attempt || mutation.current || !text.trim()) return
-    const position = target ?? currentPosition
-    const question = { ...position, id: crypto.randomUUID(), question: person ? `关于${person.name}：${text.trim()}` : text.trim() }
+    const question = { ...position, id: crypto.randomUUID(), question: text.trim() }
     setAttempt(question)
     heading.current?.scrollIntoView({ block: 'start' })
     void mutate('', question)
   }
 
+  function submit(text: string, target?: ExplorationPosition) {
+    if (!text.trim()) return
+    sendQuestion(person ? `关于${person.name}：${text.trim()}` : text, target ?? currentPosition)
+  }
+
+  function askWithSpoilers(turn: ExplorationTurn) {
+    sendQuestion(turn.question, withExplorationSpoilers(currentPosition))
+  }
+
   function retry(turn: ExplorationTurn) {
-    if (running || attempt || mutation.current) return
-    const question = { id: crypto.randomUUID(), question: turn.question, chapter: turn.chapter, scene: turn.scene }
-    setAttempt(question)
-    void mutate('', question)
+    sendQuestion(turn.question, { chapter: turn.chapter, scene: turn.scene, allowSpoilers: turn.allowSpoilers })
   }
 
   async function listSessions() {
@@ -489,7 +491,7 @@ function ExplorationPanel({
       contextLabel={[currentChapter?.title, currentScene?.title].filter(Boolean).join(' · ')}
       positionHref={restoredHref ? contentHref(restoredHref) : undefined}
       linkTo={contentHref} loginHref={login}
-      signedIn={Boolean(readerId)} loading={loading} controls={controls} send={submit} pending={attempt} retry={retry} />
+      signedIn={Boolean(readerId)} loading={loading} controls={controls} send={submit} position={currentPosition} pending={attempt} retry={retry} />
   }
   const fullChatHref = chapter || person
     ? explorationSessionUrl(work.href + '?explore=1', session?.sessionId ?? selected)
@@ -555,14 +557,24 @@ function ExplorationPanel({
               <AnswerProcess turn={turn}/>
               <AnswerContent turn={turn} linkTo={contentHref} paragraphClass="exploration-answer"/>
               <CitedWebPages turn={turn}/>
-              {stateLabel[turn.status] && <p className="exploration-meta">{stateLabel[turn.status]}</p>}
+              <OutcomeAction turn={turn} locked={busy || Boolean(running || attempt)}
+                onExpand={() => askWithSpoilers(turn)} onRetry={() => retry(turn)}/>
+              {turn.status === 'interrupted' && <p className="exploration-meta">已停止</p>}
+              {turn.id === lastCompleted?.id && Boolean(turn.followUps?.length) &&
+                <nav className="wc-follow" aria-label="接着聊">
+                  <small>接着聊</small>
+                  <div className="wc-follow-list">
+                    {turn.followUps?.map(question => <button type="button" key={question}
+                      disabled={busy || Boolean(running || attempt)} onClick={() => sendQuestion(question, currentPosition)}>{question}</button>)}
+                  </div>
+                </nav>}
               {!!turn.research?.length && <details className="exploration-research"><summary>看这次的出处</summary>
                 <ResearchPanel turn={turn} linkTo={contentHref}/>
               </details>}
-              {(turn.status === 'failed' || turn.status === 'interrupted') && !running && !attempt && (
+              {turn.status === 'interrupted' && !running && !attempt && (
                 <button disabled={busy} type="button" onClick={() => retry(turn)}>再问一次</button>
               )}
-              {turn.cards?.some(card => card.kind !== 'web') && <ul className="exploration-cards">
+              {(!turn.streamVersion || turn.status !== 'running') && turn.cards?.some(card => card.kind !== 'web') && <ul className="exploration-cards">
                 {turn.cards.filter(card => card.kind !== 'web').map((card) => {
                   const href = contentHref(card.href)
                   return (

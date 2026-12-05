@@ -100,6 +100,13 @@ var (
 	ExploreRuntimeTools                 = exploration_runtimeQueries["ExploreRuntimeTools"]
 	ExploreStreamKinds                  = exploration_runtimeQueries["ExploreStreamKinds"]
 	ExploreStreamDeleteEvents           = exploration_runtimeQueries["ExploreStreamDeleteEvents"]
+	SeedCompanionStills                 = exploration_runtimeQueries["SeedCompanionStills"]
+	SeedCompanionLateScene              = exploration_runtimeQueries["SeedCompanionLateScene"]
+	SeedCompanionPick                   = exploration_runtimeQueries["SeedCompanionPick"]
+	SeedCompanionPickSceneImage         = exploration_runtimeQueries["SeedCompanionPickSceneImage"]
+	SeedCompanionExtensionPick          = exploration_runtimeQueries["SeedCompanionExtensionPick"]
+	SeedCompanionExtensionAppearance    = exploration_runtimeQueries["SeedCompanionExtensionAppearance"]
+	SeedCompanionRecurringPerson        = exploration_runtimeQueries["SeedCompanionRecurringPerson"]
 )
 
 //go:embed growth.queries

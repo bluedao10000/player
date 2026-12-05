@@ -78,3 +78,78 @@ SELECT coalesce(array_agg(event_type ORDER BY seq),ARRAY[]::text[]) FROM explora
 
 -- name: ExploreStreamDeleteEvents
 DELETE FROM exploration_turn_events WHERE run_id=$1
+
+-- name: SeedCompanionStills
+INSERT INTO edition_reader_art(world_slug,kind,item_slug,image,caption,credit,source_sha256)
+VALUES
+ ('tidepost','scene','unstamped-letter','/art/phase3-mailbox.webp','Private fixture caption','Fixture',repeat('a',64)),
+ ('tidepost','scene','ferry-register','/art/phase3-ferry.webp','Private fixture caption','Fixture',repeat('b',64)),
+ ('tidepost','scene','phase3-late-scene','/art/phase3-late-scene.webp','Private fixture caption','Fixture',repeat('c',64)),
+ ('tidepost','chapter','night-courier','/art/phase3-full-cover.webp','Private fixture cover','Fixture',repeat('d',64)),
+ ('tidepost','chapter','unsent-letter','/art/phase3-unsent.webp','Private fixture caption','Fixture',repeat('e',64))
+
+-- name: SeedCompanionLateScene
+INSERT INTO work_scenes(v,slug,chapter,name,place,text,block,position,evidence)
+SELECT c.v,'phase3-late-scene','night-courier','岬角谜底','白帆港 · 红邮筒','黑珊瑚徽章落在她脚边。','departure',98,'editorial'
+FROM published_chapters c WHERE c.slug='night-courier'
+UNION ALL
+SELECT c.v,'phase3-shared-block','night-courier','暗钥藏处','白帆港 · 红邮筒','阿澪找到了暗钥。','mailbox',99,'editorial'
+FROM published_chapters c WHERE c.slug='night-courier'
+
+-- name: SeedCompanionPick
+WITH pair AS (
+ UPDATE research_runs SET
+  documents='[{"id":"doc","episode":1,"url":"https://example.test/episode-1","locator":"fixture"}]'::jsonb,
+  claims='[{"episode":1,"cites":[{"id":"doc"}]},{"episode":1,"cites":[{"id":"doc"}]},{"episode":1,"cites":[{"id":"doc"}]}]'::jsonb
+ WHERE v=$1 AND topic='bebop-tv-1998-01-02' RETURNING id
+)
+UPDATE scope_acceptances a SET
+ reader_copy='{"cb-chapter-1":[
+  {"key":"fixture","text":"A verified opening detail.","anchors":["passage-cb-scene-1"]},
+  {"key":"second","text":"A second detail."},
+  {"key":"final","text":"A final detail."}
+ ]}',
+ picks='[
+  {"slot":1,"round":1,"chapter":"cb-chapter-1","block":"fixture","image":"/art/phase3-opening-pick.webp"},
+  {"slot":2,"round":1,"chapter":"cb-chapter-1","block":"final","image":"/art/phase3-future-pick.webp"}
+ ]'
+FROM pair WHERE a.research_run=pair.id
+RETURNING a.id
+
+-- name: SeedCompanionPickSceneImage
+INSERT INTO edition_reader_art(world_slug,kind,item_slug,image,caption,credit,source_sha256)
+VALUES ('cowboy-bebop-tv','scene','cb-scene-1','/art/phase3-opening-scene.webp','Fixture caption','Fixture',repeat('a',64))
+
+-- name: SeedCompanionExtensionPick
+UPDATE scope_acceptances SET
+ reader_copy='{"phase2-extension-3":[
+  {"key":"arrival","text":"A verified opening detail."},
+  {"key":"reveal","text":"Extra A uncovers a hidden pocket watch.","anchors":["passage-phase2-extension-scene-3"]}
+ ]}',
+ picks='[
+  {"slot":1,"round":1,"chapter":"phase2-extension-3","block":"reveal","image":"/art/phase3-extension-reveal.webp"},
+  {"slot":2,"round":1,"chapter":"phase2-extension-3","block":"arrival","image":"/art/phase3-extension-opening.webp"}
+ ]'
+WHERE v=$1 AND topic='phase2-cowboy-3' RETURNING id
+
+-- name: SeedCompanionExtensionAppearance
+UPDATE episode_extensions SET people='[
+ {"slug":"phase2-extra-a","name":"Extra A","role":"Fixture role","beat":2},
+ {"slug":"spike","name":"斯派克","role":"Fixture role","beat":2}
+]' WHERE topic='phase2-cowboy-3'
+
+-- name: SeedCompanionRecurringPerson
+WITH person AS (
+ INSERT INTO work_characters(v,slug,name,role,position,evidence)
+ VALUES ($1,'spike','斯派克','Fixture role',1,'phase2-fixture')
+ ON CONFLICT (v,slug) DO UPDATE SET name=excluded.name
+ RETURNING v,slug
+), appearance AS (
+ INSERT INTO chapter_appearances(v,chapter,person,evidence)
+ SELECT v,'cb-chapter-1',slug,'phase2-fixture' FROM person
+ ON CONFLICT (v,chapter,person) DO UPDATE SET evidence=excluded.evidence
+ RETURNING v,person
+)
+INSERT INTO scene_appearances(v,chapter,scene,person,evidence)
+SELECT v,'cb-chapter-1','cb-scene-1',person,'phase2-fixture' FROM appearance
+ON CONFLICT DO NOTHING

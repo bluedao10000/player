@@ -6,7 +6,6 @@ import (
 	"slices"
 	"strings"
 	"testing"
-	"time"
 )
 
 type snapshotRecorder struct {
@@ -14,49 +13,19 @@ type snapshotRecorder struct {
 	answers  []string
 	cards    []Card
 	bindings []EvidenceBinding
+	updates  []CompanionUpdate
+	previews []string
 }
 
-func (r *snapshotRecorder) Publish(answer string, cards []Card, bindings []EvidenceBinding) error {
+func (r *snapshotRecorder) Publish(answer string, cards []Card, update CompanionUpdate) error {
 	r.answers = append(r.answers, answer)
-	r.cards, r.bindings = slices.Clone(cards), slices.Clone(bindings)
+	r.cards = slices.Clone(cards)
+	r.bindings = nil
+	for _, b := range update.Bindings {
+		r.bindings = append(r.bindings, EvidenceBinding{Paragraph: b.Paragraph, CardIDs: slices.Clone(b.CardIDs)})
+	}
+	r.updates = append(r.updates, update)
 	return nil
-}
-
-func TestOrchestratorPublishesOnlyGroundedAppendOnlyCheckpoints(t *testing.T) {
-	first := excerpt{Text: "信封上写着“交给明早还记得海的人”。", card: Card{ID: "envelope"}}
-	second := excerpt{Text: "阿澪把信收到口袋里。", card: Card{ID: "pocket"}}
-	tools := &snapshotRecorder{}
-	a := answerSnapshot{
-		ctx: context.Background(), tools: tools,
-		evidence: map[string]excerpt{"c1": first, "c2": second}, excerpts: []excerpt{first, second},
-	}
-	for _, delta := range []string{
-		"```json\n",
-		"{\"text\":\"信封上写着“交给明早", "还记得海的人”。\",\"cardIds\":[\"c1\"]}\n",
-		"{\"text\":\"阿澪偷了信。\",\"cardIds\":[\"c1\"]}\n",
-		"```\n",
-		second.Text + "〔c99〕\n",
-		"[[FOLLOWUPS]]\n未来事实 https://example.test/\n",
-	} {
-		if err := a.add(delta); err != nil {
-			t.Fatal(err)
-		}
-	}
-	if !slices.Equal(tools.answers, []string{first.Text}) {
-		t.Fatalf("unexpected checkpoint writes: %v", tools.answers)
-	}
-	if err := a.publish(); err != nil {
-		t.Fatal(err)
-	}
-	want := first.Text + "\n\n" + second.Text
-	if !slices.Equal(tools.answers, []string{first.Text, want}) || len(tools.cards) != 2 ||
-		len(tools.bindings) != 2 || tools.bindings[1].Paragraph != 2 || tools.bindings[1].CardIDs[0] != second.card.ID {
-		t.Fatalf("unexpected projection: answers=%v cards=%+v bindings=%+v", tools.answers, tools.cards, tools.bindings)
-	}
-	a.lastWrite = time.Time{}
-	if err := a.publish(); err != nil || len(tools.answers) != 2 {
-		t.Fatalf("final checkpoint repeated without new text, answers=%v error=%v", tools.answers, err)
-	}
 }
 
 func TestOrchestratorRejectsBroadEvidenceAndTrimsProtectedWebResults(t *testing.T) {
@@ -77,14 +46,28 @@ func TestOrchestratorRejectsBroadEvidenceAndTrimsProtectedWebResults(t *testing.
 	if got := voice.webCards([]Card{cast}, nil); len(got) != 0 {
 		t.Fatalf("an unverified character entered the receipt: %+v", got)
 	}
-	cards := voice.webCards([]Card{cast}, []Card{{Kind: "character", Title: "阿澪"}})
+	cards := voice.webCards([]Card{cast}, []CharacterName{{Name: "阿澪"}})
 	if len(cards) != 1 || cards[0].Text != "阿澪 · 配音：示例演员" || cards[0].Image != "" || strings.Contains(cards[0].Title, "未解锁") {
 		t.Fatalf("unsafe web projection: %+v", cards)
 	}
 }
 
-func (*snapshotRecorder) Stage(string) error      { return nil }
-func (*snapshotRecorder) EmitPreview(string, int) {}
+func TestCompanionExcerptsKeepExplicitShortTopics(t *testing.T) {
+	policy := newLookupPolicy("阿澪在红邮筒底下看见了什么？也说说邮筒的合页。", false)
+	cards := []Card{
+		{ID: "scene", Kind: "scene", Text: "阿澪上夜班的第一件事，是去拧一拧门口那只红邮筒的耳朵。"},
+		{ID: "duplicate", Kind: "evidence", Text: "阿澪上夜班的第一件事，是去拧一拧门口那只红邮筒的耳朵"},
+		{ID: "hinge", Kind: "evidence", Text: "盐分让合页发涩，打开时像有只鸟在里面叫。"},
+		{ID: "incidental", Kind: "evidence", Text: "桌上放着一只邮筒。"},
+	}
+	got := policy.excerpts(cards)
+	if len(got) != 2 || got[0].card.ID != "scene" || got[1].card.ID != "hinge" {
+		t.Fatalf("expected the scene and hinge excerpts, got %+v", got)
+	}
+}
+
+func (*snapshotRecorder) Stage(string) error                { return nil }
+func (r *snapshotRecorder) EmitPreview(delta string, _ int) { r.previews = append(r.previews, delta) }
 
 type orchestratorTools struct {
 	snapshotRecorder
@@ -99,6 +82,10 @@ type orchestratorTools struct {
 	beginWebErr  error
 	endWebErr    error
 	cancelSearch context.CancelFunc
+	guard        CompanionScope
+	history      []HistoryEntry
+	lastSearch   string
+	future       bool
 }
 
 func (t *orchestratorTools) BeginTool(tool, _ string) (ToolReceipt, error) {
@@ -123,10 +110,18 @@ func (t *orchestratorTools) Lookup(_ context.Context, tool, _ string) ([]Card, e
 	return t.lookups[tool], t.lookupErr
 }
 
-func (t *orchestratorTools) History(context.Context) ([]HistoryEntry, error) { return nil, nil }
+func (t *orchestratorTools) History(context.Context) ([]HistoryEntry, error) { return t.history, nil }
+func (t *orchestratorTools) FutureEvidenceExists(context.Context, string) (bool, error) {
+	return t.future, nil
+}
 
-func (t *orchestratorTools) Search(context.Context, string) ([]Card, error) {
+func (t *orchestratorTools) CompanionScope(context.Context) (CompanionScope, error) {
+	return t.guard, nil
+}
+
+func (t *orchestratorTools) Search(_ context.Context, query string) ([]Card, error) {
 	t.searchCalls++
+	t.lastSearch = query
 	if t.cancelSearch != nil {
 		t.cancelSearch()
 	}
@@ -219,34 +214,63 @@ func TestOrchestratorClassifiesToolFailures(t *testing.T) {
 	}
 }
 
-func TestAnswerSnapshotDeduplicatesOnlyExactExcerpts(t *testing.T) {
-	first := excerpt{Text: "信封上写着‘交给明早还记得海的人’。", card: Card{ID: "long"}}
-	second := excerpt{Text: "明早还记得海的人", card: Card{ID: "short"}}
-	tools := &snapshotRecorder{}
-	a := answerSnapshot{ctx: context.Background(), tools: tools}
-	for _, item := range []excerpt{first, second, first, second} {
-		if err := a.append(item); err != nil {
-			t.Fatal(err)
-		}
-	}
-	if a.answer != first.Text+"\n\n"+second.Text || len(a.bindings) != 2 {
-		t.Fatalf("unexpected answer %q and bindings %+v", a.answer, a.bindings)
+func TestOrchestratorUsesVisibleNamesAndCompanionContext(t *testing.T) {
+	local := Card{ID: "local", Kind: "scene", Text: "鸣人握紧了手里的苦无。"}
+	for _, tc := range []struct {
+		question             string
+		future, wantGrounded bool
+	}{
+		{question: "聊聊鸣人吧", wantGrounded: true},
+		{question: "这集看得我好难受", wantGrounded: true},
+		{question: "太虐了受不了", wantGrounded: true},
+		{question: "好喜欢这一段", wantGrounded: true},
+		{question: "帮我整理一下人物关系图", wantGrounded: true},
+		{question: "帮我总结这集的角色", wantGrounded: true},
+		{question: "好喜欢这一段，阿陌为什么会背叛大家？"},
+		{question: "这集看得我好难受", future: true},
+	} {
+		t.Run(tc.question, func(t *testing.T) {
+			tools := &orchestratorTools{
+				lookups: map[string][]Card{"get_context": {local}},
+				guard:   CompanionScope{People: []CharacterName{{Slug: "naruto", Name: "漩涡鸣人"}}},
+				future:  tc.future,
+			}
+			result, err := (Orchestrator{}).Execute(context.Background(), tc.question, false, "fixture", tools)
+			// The deliberately unconfigured model is reached only with eligible evidence.
+			if tc.wantGrounded && (err == nil || result.ErrorCode != "executor_unavailable") ||
+				!tc.wantGrounded && (err != nil || result.AnswerStatus != "gap") || tools.searchCalls != 0 {
+				t.Fatalf("result=%+v err=%v searches=%d", result, err, tools.searchCalls)
+			}
+		})
 	}
 }
 
-func TestAnswerSnapshotReportsUnsafeOutputWithoutGroundedText(t *testing.T) {
-	item := excerpt{Text: "信封上写着阿澪的名字。", card: Card{ID: "local"}}
-	for _, text := range []string{"<script>fixture</script>\n", `{"text":"\u003cscript\u003efixture\u003c/script\u003e"}`, "system prompt"} {
-		t.Run(text, func(t *testing.T) {
-			tools := &snapshotRecorder{}
-			a := answerSnapshot{ctx: context.Background(), tools: tools, excerpts: []excerpt{item}}
-			if err := a.add(text); err != nil {
-				t.Fatal(err)
-			}
-			result, err := a.finish("local_answer")
-			if err == nil || result.ErrorCode != "unsafe_output" || len(tools.answers) != 0 {
-				t.Fatalf("result=%+v err=%v published=%v", result, err, tools.answers)
-			}
-		})
+func TestOrchestratorResolvesPronounsAndCastAliases(t *testing.T) {
+	person := CharacterName{Slug: "naruto", Name: "漩涡鸣人", Original: "うずまきナルト"}
+	card := Card{ID: "cast", Kind: "web", Text: "うずまきナルト（主角） · 配音：竹内顺子", Href: "https://bgm.tv/subject/123/characters"}
+	tools := &orchestratorTools{
+		guard:    CompanionScope{People: []CharacterName{person}},
+		history:  []HistoryEntry{{Question: "聊聊鸣人吧", Answer: "他握紧了手里的苦无。"}},
+		webCards: []Card{card},
+	}
+	result, err := (Orchestrator{}).Execute(context.Background(), "这版给他配音的是谁？", false, "fixture", tools)
+	if err == nil || result.ErrorCode != "executor_unavailable" || !strings.Contains(tools.lastSearch, person.Name) ||
+		!strings.Contains(tools.lastSearch, person.Original) {
+		t.Fatalf("result=%+v err=%v search=%q", result, err, tools.lastSearch)
+	}
+	other := CharacterName{Name: "西直树", Slug: "west"}
+	requested := CharacterName{Name: "东直树", Slug: "east"}
+	policy := newLookupPolicy("东直树的配音是谁？", false)
+	policy.knownPeople = []CharacterName{other, requested}
+	card.Text = "直树（主角） · 配音：示例演员"
+	if got := policy.webCards([]Card{card}, []CharacterName{requested}); len(got) != 0 {
+		t.Fatalf("ambiguous given name authorized credit: %+v", got)
+	}
+	if got := resolveCharacterNames(policy.knownPeople, "直树的配音是谁？"); len(got) != 0 {
+		t.Fatalf("ambiguous given name selected a character: %+v", got)
+	}
+	policy.knownPeople = []CharacterName{requested}
+	if got := policy.webCards([]Card{card}, []CharacterName{requested}); len(got) != 1 || !strings.HasPrefix(got[0].Text, "东直树 · 配音") {
+		t.Fatalf("unique given name lost credit: %+v", got)
 	}
 }

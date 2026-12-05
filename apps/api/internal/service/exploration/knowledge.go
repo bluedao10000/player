@@ -3,9 +3,11 @@ package exploration
 import (
 	"context"
 	"errors"
+	"regexp"
 	"slices"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -121,7 +123,8 @@ func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, q
 	if scope.AllowSpoilers {
 		anchor = ""
 	}
-	if scene == "" && asksForOpening(scope.Question) {
+	opening := scope.OpeningOnly || asksForOpening(scope.Question)
+	if scene == "" && opening {
 		safeAnchor, err := openingAnchor(ctx, tx, work, version, chapter, anchor)
 		if err != nil || safeAnchor == "" {
 			return []Card{}, err
@@ -159,7 +162,7 @@ func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, q
 	// When browsing at chapter/work level (not locked to a single scene, unresolved
 	// anchor, or chapter-opening query), allow lookups to also inspect earlier
 	// already-visible chapters so recurring characters and plot facts remain findable.
-	if scene == "" && chapter != "" && anchor != "unresolved" && !asksForOpening(scope.Question) &&
+	if scene == "" && chapter != "" && anchor != "unresolved" && !opening &&
 		tool != "get_timeline" && (len(queryTerms(query)) > 0 || tool == "resolve_entity" || scope.AllowSpoilers) {
 		chapters, err := visibleChapters(ctx, tx, version, chapter, scope)
 		if err != nil {
@@ -293,4 +296,96 @@ func selectCards(candidates []candidate, tool, query string) []Card {
 		}
 	}
 	return cards
+}
+
+var futureTermNoise = regexp.MustCompile(`(?i)后来|之后|后面|接下来|究竟|到底|会不会|有没有|哪[里裡]|还会|发生了|是什么|是多少|是什么样|做了|分别|以及|发现|遇到|遇见|第\s*[0-9零〇一二两三四五六七八九十百千]+\s*[集话話]`)
+var futureParticles = regexp.MustCompile(`[在把被给和与跟了着过吗呢]`)
+
+// FutureEvidenceExists reports only whether the current publication contains
+// a matching later fact. The future evidence never leaves the SQL statement.
+func FutureEvidenceExists(ctx context.Context, tx pgx.Tx, scope FrozenScope, question string) (bool, error) {
+	if scope.AllowSpoilers {
+		return false, nil
+	}
+	episodeMatches := episodeMention.FindAllStringSubmatch(question, -1)
+	episodes := []int{}
+	for _, match := range episodeMatches {
+		if episode := episodeNumber(match[1] + match[2]); episode > 0 {
+			episodes = append(episodes, episode)
+		}
+	}
+	topic := questionWords.ReplaceAllString(futureTermNoise.ReplaceAllString(question, " "), " ")
+	peopleTerms := queryTerms(topic)
+	// Match names against the whole question before stop-word removal can split them.
+	if phrase := strings.Join(strings.Fields(strings.ToLower(question)), " "); phrase != "" {
+		peopleTerms = append(peopleTerms, phrase)
+	}
+	terms := queryTerms(futureParticles.ReplaceAllString(topic, " "))
+	for i, term := range terms {
+		if utf8.RuneCountInString(term) > 2 {
+			terms[i] = strings.TrimRight(term, "上里中")
+		}
+	}
+	terms = slices.DeleteFunc(terms, func(term string) bool {
+		return utf8.RuneCountInString(term) < 2 || futureQuestion.MatchString(term) ||
+			episodeMention.MatchString(term) || requestsMetadata(term)
+	})
+	if len(peopleTerms) == 0 && len(episodes) == 0 {
+		return false, nil
+	}
+	snapshot := scope.StorySnapshot
+	if snapshot == "" {
+		snapshot = "1:1:"
+	}
+	var exists bool
+	err := tx.QueryRow(ctx, queries.FrozenPositions+queries.FuturePositions+queries.FutureEvidence,
+		append(scope.positionArgs(true), terms, snapshot, episodes, PublicResearchQuestion(question) && requestsMetadata(question), peopleTerms)...).Scan(&exists)
+	return exists, err
+}
+
+// CompanionScope keeps future labels inside the server-side output guard.
+type CompanionScope struct {
+	Episodes     map[int]bool
+	HiddenLabels []string
+	People       []CharacterName
+}
+
+func ReadCompanionScope(ctx context.Context, tx pgx.Tx, scope FrozenScope) (result CompanionScope, err error) {
+	people, err := visiblePeople(ctx, tx, scope)
+	if err != nil {
+		return result, err
+	}
+	result.People = characterNames(people, nil)
+	if scope.AllowSpoilers && !CompanionOpening(scope.Question) {
+		return result, nil
+	}
+	result.Episodes = map[int]bool{}
+	rows, err := tx.Query(ctx, queries.FrozenPositions+queries.FuturePositions+queries.CompanionScope, scope.positionArgs(true)...)
+	if err != nil {
+		return result, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var kind, value string
+		if err := rows.Scan(&kind, &value); err != nil {
+			return result, err
+		}
+		if kind == "episode" {
+			result.Episodes[episodeNumber(value)] = true
+		} else {
+			result.HiddenLabels = append(result.HiddenLabels, value)
+		}
+	}
+	return result, rows.Err()
+}
+
+func (s CompanionScope) permits(text string) bool {
+	if s.Episodes != nil {
+		for _, match := range episodeMention.FindAllStringSubmatch(text, -1) {
+			if !s.Episodes[episodeNumber(match[1]+match[2])] {
+				return false
+			}
+		}
+	}
+	return !slices.ContainsFunc(s.HiddenLabels, func(label string) bool { return mentionsName(text, label) })
 }

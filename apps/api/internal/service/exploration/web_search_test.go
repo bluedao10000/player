@@ -160,3 +160,40 @@ func TestSearchWebLive(t *testing.T) {
 		}
 	}
 }
+
+func TestSanitizeWebCardFieldsAndThumbnails(t *testing.T) {
+	card := Card{Kind: "web", Title: "&lt;b&gt;配音资料&lt;/b&gt;\u202e", Text: "配音：示例演员 &amp;lt;script&amp;gt;hidden()&amp;lt;/script&amp;gt;",
+		Image: "https://lain.bgm.tv/pic/cover/m/fixture.png"}
+	clean := sanitizeWebCard(card)
+	if clean.Title != "配音资料" || clean.Text != "配音：示例演员" || clean.Image != card.Image {
+		t.Fatalf("sanitized card: %+v", clean)
+	}
+	for _, url := range []string{"http://lain.bgm.tv/fixture.png", "https://lain.bgm.tv/fixture.png?token=private",
+		"https://lain.bgm.tv/fixture.png#fragment", "https://lain.bgm.tv/unknown", "https://unverified.example.test/fixture.png",
+		"javascript:fixture", "https://name@lain.bgm.tv/fixture.png"} {
+		card.Image = url
+		if got := sanitizeWebCard(card).Image; got != "" {
+			t.Errorf("unverified thumbnail %q survived", got)
+		}
+	}
+}
+
+func TestBangumiCastMatchesUniqueGivenName(t *testing.T) {
+	roster := `[{"name":"云母坂真理奈","actors":[{"name":"示例演员"}]},{"name":"东直树","actors":[{"name":"甲"}]},{"name":"西直树","actors":[{"name":"乙"}]}]`
+	client := &http.Client{Transport: searchTransport(func(req *http.Request) (*http.Response, error) {
+		if req.URL.Path != "/v0/subjects/123/characters" {
+			return nil, fmt.Errorf("unexpected roster path %s", req.URL.Path)
+		}
+		return searchResponse(200, roster)
+	})}
+	search := sourceSearch{client: client, query: "这版真理奈由谁配音？"}
+	cards, err := search.cast(context.Background(), 123)
+	if err != nil || len(cards) != 1 || !strings.Contains(cards[0].Text, "示例演员") || strings.Contains(cards[0].Text, "直树") {
+		t.Fatalf("unique suffix: %+v, %v", cards, err)
+	}
+	search.query = "直树的配音是谁？"
+	cards, err = search.cast(context.Background(), 123)
+	if err != nil || len(cards) != 0 {
+		t.Fatalf("ambiguous suffix: %+v, %v", cards, err)
+	}
+}

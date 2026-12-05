@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"reflect"
 	"runtime/debug"
 	"slices"
 	"strconv"
@@ -67,11 +68,7 @@ func (unavailableTurnExecutor) Execute(context.Context, *TurnExecution) (TurnRes
 	return TurnResult{ErrorCode: "executor_unavailable"}, errors.New("Go exploration executor is unavailable")
 }
 
-type FrozenExploreMember struct {
-	Chapter      string `json:"chapter"`
-	Episode      int    `json:"episode"`
-	AcceptanceID *int64 `json:"acceptanceId"`
-}
+type FrozenExploreMember = domain.FrozenMember
 
 type ExplorationJob struct {
 	Run, ClientID, Reader, Work, SessionID, Question, Chapter, Scene string
@@ -369,13 +366,14 @@ var (
 // TurnExecution is bound to one lease. All mutations go through the locked
 // turn, which also serializes them with Stop and the recovery scan.
 type TurnExecution struct {
-	Job    ExplorationJob
-	db     *pgxpool.Pool
-	owner  pgtype.UUID
-	key    executionKey
-	ctx    context.Context
-	cancel context.CancelFunc
-	stream *explorationBroker
+	Job      ExplorationJob
+	db       *pgxpool.Pool
+	owner    pgtype.UUID
+	key      executionKey
+	ctx      context.Context
+	cancel   context.CancelFunc
+	stream   *explorationBroker
+	artifact *exploreArtifact
 }
 
 func (t *TurnExecution) run(executor TurnExecutor) (result TurnResult, err error) {
@@ -576,7 +574,7 @@ func (t *TurnExecution) Publish(answer string, cards []domain.Card, presentation
 		}); err != nil {
 			return err
 		}
-		if len(snapshot.Media) > len(previous.presentation.Media) {
+		if len(snapshot.Media) > 0 && !reflect.DeepEqual(snapshot.Media, previous.presentation.Media) {
 			return t.appendEvent(tx, "media", map[string]any{"media": snapshot.Media})
 		}
 		return nil
@@ -636,16 +634,7 @@ func explorationProjection(answer string, cards []domain.Card, presentation *Com
 	if projected.FollowUps == nil {
 		projected.FollowUps = []string{}
 	}
-	paragraphs := 0
-	inParagraph := false
-	for line := range strings.SplitSeq(strings.ReplaceAll(answer, "\r\n", "\n"), "\n") {
-		if strings.TrimSpace(line) == "" {
-			inParagraph = false
-		} else if !inParagraph {
-			paragraphs++
-			inParagraph = true
-		}
-	}
+	paragraphs := countAnswerParagraphs(answer)
 	valid := func(paragraph int, ids []string) bool {
 		return paragraph > 0 && paragraph <= paragraphs && len(ids) > 0 &&
 			!slices.ContainsFunc(ids, func(id string) bool { return published[id] == nil })
@@ -679,6 +668,20 @@ func explorationProjection(answer string, cards []domain.Card, presentation *Com
 	return raw, p, err
 }
 
+func countAnswerParagraphs(answer string) int {
+	paragraphs := 0
+	inParagraph := false
+	for line := range strings.SplitSeq(strings.ReplaceAll(answer, "\r\n", "\n"), "\n") {
+		if strings.TrimSpace(line) == "" {
+			inParagraph = false
+		} else if !inParagraph {
+			paragraphs++
+			inParagraph = true
+		}
+	}
+	return paragraphs
+}
+
 func explorationErrorCode(code string) string {
 	switch code {
 	case "executor_unavailable", "model_busy", "search_unavailable", "upstream_timeout",
@@ -709,10 +712,25 @@ func (t *TurnExecution) finish(ctx context.Context, result TurnResult) error {
 	} else {
 		result.ErrorCode = ""
 	}
-	return t.write(ctx, true, func(tx pgx.Tx, _ lockedExploreTurn) error {
+	return t.write(ctx, true, func(tx pgx.Tx, previous lockedExploreTurn) error {
+		var appendix []byte
+		if status == "completed" && t.artifact != nil {
+			var cards []domain.Card
+			if err := json.Unmarshal(previous.cards, &cards); err != nil {
+				return err
+			}
+			if !t.artifact.valid(cards) {
+				return errors.New("invalid exploration artifact")
+			}
+			var err error
+			appendix, err = json.Marshal(t.artifact)
+			if err != nil {
+				return err
+			}
+		}
 		var finished bool
 		err := tx.QueryRow(ctx, q.GoFinish, t.key.run, t.key.attempt, t.owner, status,
-			result.AnswerStatus, result.Outcome, result.ErrorCode).Scan(&finished, nil)
+			result.AnswerStatus, result.Outcome, result.ErrorCode, appendix).Scan(&finished, nil)
 		if err != nil {
 			return fmt.Errorf("write terminal state: %w", err)
 		}

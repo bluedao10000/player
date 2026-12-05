@@ -39,6 +39,6 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true", help="Check generated bindings without writing files")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
-    for domain in ("administration", "billing", "catalog", "knowledge", "reader", "release"):
+    for domain in ("administration", "billing", "catalog", "exploration", "knowledge", "reader", "release"):
         generate(root / domain, args.check)
     generate(root.parents[1] / "testsupport/fixtures", args.check)

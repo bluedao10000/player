@@ -411,8 +411,11 @@ test('client pauses retries while offline and honors Retry-After when reconnect 
 
 test('answer media skips malformed polling media and renders valid portraits', () => {
   const valid = { ...media, person: { ...media.person, portrait: '/i/' + 'a'.repeat(64) } }
+  const still = { ...media, kind: 'still', origin: 'scene', chapter: 'night-courier',
+    image: '/i/' + 'a'.repeat(64), href: '/work/tidepost/chapter/night-courier', caption: '本章' }
   const invalid = [null, { ...media, person: undefined }, { ...media, kind: 'cast_strip', people: [] },
-    { ...media, kind: 'cast_strip', people: [null] }, { ...media, kind: 'still', image: {} }]
+    { ...media, kind: 'cast_strip', people: [null] }, { ...still, image: {} },
+    { ...still, origin: 'unknown' }, { ...still, chapter: '' }]
   const render = items => renderToStaticMarkup(createElement(AnswerMedia, { media: items, linkTo: href => href }))
   assert.equal(render(invalid), '')
   const html = render([...invalid, valid])
@@ -434,4 +437,29 @@ test('new answers keep the prose and place streamed media only after its paragra
   const cards = [{ id: 'source-one', kind: 'scene', title: '邮局', href: '/work/example-work/scene/post' }]
   const withArtifact = render({ ...first, status: 'completed', artifact, cards, media: [] })
   assert.match(withArtifact, /^<p>灯亮了。<\/p>/)
+})
+
+test('spoiler consent preserves a precise chapter and scene', () => {
+  const saved = { chapter: 'chapter-one', scene: 'opening-scene' }
+  assert.deepEqual(shared.withExplorationSpoilers(saved), { ...saved, allowSpoilers: true })
+  assert.deepEqual(saved, { chapter: 'chapter-one', scene: 'opening-scene' })
+  assert.deepEqual(shared.withExplorationSpoilers({ chapter: '', scene: '' }), { chapter: '', scene: '', allowSpoilers: true })
+})
+
+test('replayed terminal frames carry an optional artifact after interleaved prose and stills', async () => {
+  const still = {
+    id: 'still-one', kind: 'still', origin: 'scene', image: '/art/scene.webp',
+    chapter: 'chapter-one', href: '/work/example-work/scene/scene-one', caption: '第 1 集 · 红邮筒',
+    afterParagraph: 1, cardIds: ['source-one'],
+  }
+  const artifact = { kind: 'timeline', title: '那天的时间线',
+    items: [{ label: '红邮筒', text: '灯亮了。', cardIds: ['source-one'] }] }
+  const done = {
+    ...checkpoint, type: 'done', seq: '1', status: 'completed', answer: '灯亮了。\n\n邮差走过来。', outcome: 'local_answer',
+    media: [still], artifact, cards: [{ id: 'source-one', kind: 'scene', title: '红邮筒', text: '灯亮了。', href: still.href }],
+  }
+  const state = stream.applyExplorationStreamEvent(stream.explorationStreamState(initial), done)
+  assert.deepEqual(state.turn.artifact, artifact)
+  const html = renderToStaticMarkup(createElement(AnswerContent, { turn: state.turn, linkTo: href => href }))
+  assert.match(html, /灯亮了。<\/p><div class="wc-plates"[\s\S]*第 1 集 · 红邮筒[\s\S]*邮差走过来。[\s\S]*那天的时间线/)
 })

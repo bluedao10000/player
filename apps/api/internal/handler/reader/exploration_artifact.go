@@ -1,6 +1,8 @@
 package reader
 
 import (
+	"cmp"
+	"slices"
 	"strings"
 	"unicode/utf8"
 
@@ -84,4 +86,44 @@ func excerpt(text string, limit int) string {
 		return string(runes)
 	}
 	return string(runes[:limit-1]) + "…"
+}
+
+func companionArtifact(scope domain.FrozenScope, cards []domain.Card, groundedText map[string]string) *exploreArtifact {
+	kind := domain.CompanionArtifactKind(scope.Question)
+	if kind == "" || len(cards) == 0 {
+		return nil
+	}
+	titles := map[string]string{"timeline": "时间线", "character": "角色整理", "world": "设定整理", "answer": "聊到的细节"}
+	artifact := &exploreArtifact{Kind: kind, Title: titles[kind]}
+	type entry struct {
+		exploreArtifactItem
+		release, position int
+	}
+	var entries []entry
+	for _, card := range cards {
+		label, ok := domain.CompanionArtifactText(excerpt(card.Title, 160))
+		if !ok {
+			label = "剧情片段"
+		}
+		text, ok := domain.CompanionArtifactText(excerpt(groundedText[card.ID], 360))
+		if ok {
+			entries = append(entries, entry{exploreArtifactItem{Label: label, Text: text, CardIDs: []string{card.ID}},
+				domain.CardReleaseOrder(scope, card), card.Position})
+		}
+	}
+	if kind == "timeline" {
+		slices.SortStableFunc(entries, func(a, b entry) int {
+			if a.release != b.release {
+				return cmp.Compare(a.release, b.release)
+			}
+			return cmp.Compare(a.position, b.position)
+		})
+	}
+	for _, row := range entries[:min(6, len(entries))] {
+		artifact.Items = append(artifact.Items, row.exploreArtifactItem)
+	}
+	if !artifact.valid(cards) {
+		return nil
+	}
+	return artifact
 }

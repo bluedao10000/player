@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -223,7 +224,9 @@ func TestExplorationOrchestratorGapAndSearchFailure(t *testing.T) {
 		question, want string
 		allowSpoilers  bool
 	}{
-		{"最后一集阿澪找到了什么？", "scope_consent_required", false},
+		{"最后一集阿澪找到了什么？", "spoiler_blocked", false},
+		{"有哪些最新消息？", "scope_consent_required", false},
+		{"卡兹布星球的锆石密码是多少？", "no_evidence", false},
 		{"卡兹布星球的锆石密码是多少？", "no_evidence", true},
 	} {
 		in := exploreInput{ID: eventID(), Question: test.question, Chapter: "night-courier", AllowSpoilers: test.allowSpoilers}
@@ -370,5 +373,208 @@ func TestExplorationOrchestratorPersistsScopeChangeDuringLookup(t *testing.T) {
 	state := a.state(t, in.ID)
 	if state.status != "failed" || state.code == nil || *state.code != "scope_changed" || !state.finished || state.usedWeb {
 		t.Fatalf("unexpected terminal turn: %+v", state)
+	}
+}
+
+func TestExplorationOrchestratorCompanionMediaAndFutureOutcome(t *testing.T) {
+	a := newExplorationTestAPI(t, true)
+	a.exec(t, fixture.SeedCompanionStills)
+	const mailboxQuestion = "阿澪在红邮筒底下看见了什么？也说说邮筒的合页。"
+	const voiceQuestion = "这版给她配音的是谁？"
+	const timelineQuestion = "帮我理一下时间线"
+	const first = "邮筒底下那封信，连邮票都没贴呢；阿澪上夜班那会儿，先去拧红邮筒的耳朵。"
+	const second = "开邮筒时，发涩的合页一响，听着像里头有只鸟在叫。"
+	const hook = "我看到这儿也缓了一下。"
+	const voice = "这版配音是示例演员，听着特别有辨识度。"
+	const followUp = "那封信为什么连邮票都没贴？"
+	releaseModel := make(chan struct{})
+	defer func() {
+		select {
+		case <-releaseModel:
+		default:
+			close(releaseModel)
+		}
+	}()
+	gateway := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var request struct{ Input []struct{ Content string } }
+		if err := json.NewDecoder(r.Body).Decode(&request); err != nil || len(request.Input) == 0 {
+			t.Error("missing companion input", err)
+			w.WriteHeader(400)
+			return
+		}
+		payload := request.Input[len(request.Input)-1].Content
+		var input struct {
+			Question string
+			Evidence map[string]struct{ Text string }
+		}
+		if err := json.Unmarshal([]byte(payload), &input); err != nil {
+			t.Error(err)
+			return
+		}
+		citation := func(detail string) string {
+			for i := 1; i <= len(input.Evidence); i++ {
+				key := fmt.Sprintf("c%d", i)
+				if strings.Contains(input.Evidence[key].Text, detail) {
+					return key
+				}
+			}
+			t.Errorf("missing %q in model evidence: %s", detail, payload)
+			return ""
+		}
+		if strings.Contains(payload, "湿透的童鞋") || strings.Contains(payload, "末班渡船") {
+			t.Error("later chapter entered the model input")
+		}
+		switch input.Question {
+		case mailboxQuestion:
+			letter, shift, hinge := citation("没有贴邮票"), citation("第一件事"), citation("合页发涩")
+			modelFrames(w, hook+first+"〔"+letter+", "+shift+"〕\n", false)
+			select {
+			case <-releaseModel:
+			case <-r.Context().Done():
+				return
+			}
+			modelFrames(w, second+"〔"+hinge+"〕[[followups]]："+followUp, true)
+		case voiceQuestion:
+			modelFrames(w, voice+"〔"+citation("示例演员")+"〕", true)
+		case timelineQuestion:
+			modelFrames(w, input.Evidence["c1"].Text+"〔c1〕", true)
+		default:
+			t.Errorf("unexpected model request: %q", input.Question)
+			w.WriteHeader(http.StatusBadRequest)
+		}
+	}))
+	t.Cleanup(gateway.Close)
+	executor := configuredExploration(t, a, gateway)
+	executor.search = func(ctx context.Context, title, edition, query string) ([]domain.Card, error) {
+		if !strings.Contains(query, "阿澪") || !strings.Contains(query, "配音") {
+			t.Errorf("pronoun follow-up lost the visible character: %q", query)
+		}
+		return []domain.Card{{ID: "web/cast", Kind: "web", Title: "未解锁角色", Text: "阿澪（主角） · 配音：示例演员",
+			Href: "https://bgm.tv/subject/2147483647/characters"}}, nil
+	}
+	rt := NewExplorationRuntime(a.db, 1, executor)
+	in := exploreInput{ID: eventID(), Chapter: "night-courier", Question: mailboxQuestion}
+	session := exploreTestResponse(t, a.request("POST", "tidepost", in), 200).SessionID
+	job := explTestClaim(t, a, rt)
+	run := explTestExecution(t, a, rt, job)
+	done := make(chan error, 1)
+	go func() {
+		result, err := run.run(rt.executor)
+		if err == nil {
+			err = run.finish(a.ctx, result)
+		}
+		done <- err
+	}()
+	deadline := time.Now().Add(4 * time.Second)
+	var kinds []string
+	for {
+		if err := a.db.QueryRow(a.ctx, fixture.ExploreStreamKinds, job.Run).Scan(&kinds); err != nil {
+			t.Fatal(err)
+		}
+		if slices.Contains(kinds, "media") {
+			break
+		}
+		select {
+		case err := <-done:
+			t.Fatalf("model reached a terminal state before media: %v, events %v", err, kinds)
+		default:
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("media did not arrive while the model was still streaming: %v", kinds)
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	if slices.Contains(kinds, "done") {
+		t.Fatal("media was not progressive")
+	}
+	path := "tidepost?session=" + session
+	running := exploreTestResponse(t, a.request("GET", path, exploreInput{}), 200).Turns[0]
+	if running.Media == nil || len(*running.Media) < 2 || slices.ContainsFunc(*running.Media, func(item ExplorationMedia) bool {
+		return item.AfterParagraph != 1
+	}) {
+		t.Fatalf("paragraph one media: %+v", running.Media)
+	}
+	close(releaseModel)
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	query := "?session=" + session
+	eventPath := "tidepost/turns/" + in.ID + "/events" + query
+	events := a.request("GET", eventPath, exploreInput{})
+	wire := events.Body.String()
+	mediaAt, doneAt := strings.Index(wire, "event: media"), strings.Index(wire, "event: done")
+	if events.Code != 200 || mediaAt < 0 || doneAt <= mediaAt || strings.Contains(wire, "[[FOLLOWUPS]]") {
+		t.Fatalf("SSE order: code=%d, events=%s", events.Code, wire)
+	}
+	local := exploreTestResponse(t, a.request("GET", path, exploreInput{}), 200).Turns[0]
+	if local.Answer != hook+first+"\n\n"+second || len(local.Artifact) != 0 ||
+		local.Media == nil || len(*local.Media) == 0 || local.Bindings == nil || len(*local.Bindings) != 2 ||
+		local.FollowUps == nil || len(*local.FollowUps) == 0 || (*local.FollowUps)[0] != followUp {
+		t.Fatalf("local turn %+v", local)
+	}
+
+	for _, early := range *running.Media {
+		if !slices.ContainsFunc(*local.Media, func(item ExplorationMedia) bool {
+			return early.ID == item.ID && early.AfterParagraph == item.AfterParagraph
+		}) {
+			t.Fatalf("media moved after completion: %+v / %+v", early, *local.Media)
+		}
+	}
+
+	for _, tc := range []struct{ question, outcome string }{
+		{"湿透的童鞋是什么？", "spoiler_blocked"},
+		{voiceQuestion, "web_fallback"},
+	} {
+		in := exploreInput{ID: eventID(), Chapter: "night-courier", Question: tc.question}
+		exploreTestResponse(t, a.request("POST", path, in), 200)
+		completeExploration(t, a, rt)
+		history := exploreTestResponse(t, a.request("GET", path, exploreInput{}), 200).Turns
+		turn := history[len(history)-1]
+		if turn.Outcome == nil || *turn.Outcome != tc.outcome || len(turn.Artifact) != 0 {
+			t.Fatalf("turn=%+v", turn)
+		}
+		if tc.outcome == "spoiler_blocked" {
+			frames := a.request("GET", "tidepost/turns/"+in.ID+"/events"+query, exploreInput{}).Body.String()
+			if strings.Contains(frames, "末班渡船") || strings.Contains(frames, "码头尽头") || strings.Contains(frames, "phase3-ferry") {
+				t.Fatalf("future payload reached SSE: %s", frames)
+			}
+		} else if turn.Answer != voice || turn.Media == nil || len(*turn.Media) != 1 || (*turn.Media)[0].Kind != "character_card" ||
+			(*turn.Media)[0].Person.Portrait != "/art/mio.webp" || (*turn.Media)[0].Line != "配音：示例演员" {
+			t.Fatalf("web turn did not have a local portrait: %+v", turn.Media)
+		}
+	}
+
+	explicit := exploreInput{ID: eventID(), Chapter: "night-courier", Question: timelineQuestion}
+	exploreTestResponse(t, a.request("POST", path, explicit), 200)
+	completeExploration(t, a, rt)
+	history := exploreTestResponse(t, a.request("GET", path, exploreInput{}), 200).Turns
+	last := history[len(history)-1]
+	var artifact exploreArtifact
+	var artifactCards []domain.Card
+	if last.Outcome == nil || *last.Outcome != "local_answer" ||
+		json.Unmarshal(last.Artifact, &artifact) != nil || json.Unmarshal(last.Cards, &artifactCards) != nil ||
+		artifact.Kind != "timeline" || !artifact.valid(artifactCards) {
+		t.Fatalf("explicit request did not persist a valid timeline: %s / cards=%s", last.Artifact, last.Cards)
+	}
+	frames := a.request("GET", "tidepost/turns/"+explicit.ID+"/events"+query, exploreInput{}).Body.String()
+	if terminal := strings.Index(frames, "event: done"); terminal < 0 || !strings.Contains(frames[terminal:], `"artifact":`) {
+		t.Fatalf("timeline missing from terminal frame: %s", frames)
+	}
+
+}
+
+func TestCompanionArtifactRequiresAnExplicitRequest(t *testing.T) {
+	scope := domain.FrozenScope{Question: "那一幕怎么回事？"}
+	grounded := map[string]string{"receipt": "阿澪把信放进口袋里。"}
+	cards := []domain.Card{{ID: "receipt", Title: "值得注意的是，红邮筒"}}
+	if artifact := companionArtifact(scope, cards, grounded); artifact != nil {
+		t.Fatalf("ordinary chat produced an artifact: %+v", artifact)
+	}
+	for question, kind := range map[string]string{"帮我理一下时间线": "timeline", "对比一下": "answer"} {
+		scope.Question = question
+		artifact := companionArtifact(scope, cards, grounded)
+		if artifact == nil || artifact.Kind != kind || !artifact.valid(cards) || artifact.Items[0].Label != "红邮筒" {
+			t.Fatalf("artifact for %q: %+v", question, artifact)
+		}
 	}
 }

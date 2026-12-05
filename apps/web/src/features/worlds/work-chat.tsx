@@ -3,13 +3,13 @@ import { chapterLabel, worldScene, type WorldOverview, type ChapterCard, type Sc
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { brandMark } from '../../lib/brand'
 import { siteName } from '../../site'
-import type { ExplorationPosition, ExplorationQuestion, ExplorationTurn } from '@anime/shared/exploration'
+import { latestCompletedExplorationTurn, withExplorationSpoilers, type ExplorationPosition, type ExplorationQuestion, type ExplorationTurn } from '@anime/shared/exploration'
 import { ReadingStatistics } from '../analytics/preferences'
 import { Layout, SectionHeader } from '../post/design'
 import { Icon } from '../post/icons'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerControls } from './chat-composer'
 import { getStoryGuide, readableChapters, scopeOf } from './work-chat-data'
-import { AnswerContent, CitedWebPages, LocalCitations, ResearchPanel } from './answer-research'
+import { AnswerContent, CitedWebPages, LocalCitations, OutcomeAction, ResearchPanel } from './answer-research'
 import { AnswerProcess } from './answer-process'
 import { AnswerGallery } from './answer-gallery'
 import { nextStoryQuestions } from './answer-materials'
@@ -37,6 +37,7 @@ type Props = {
   loading: boolean
   controls: ComposerControls
   send: (value: string, target?: ExplorationPosition) => void
+  position?: ExplorationPosition
   pending?: ExplorationQuestion
   retry: (turn: ExplorationTurn) => void
 }
@@ -143,14 +144,14 @@ function SpoilerActionCard({
 
 export function WorkChat({
   world, turns, navigation, onNewChat, activeSessionTitle, creative, sessionId, chapter, lockChapter, scene, contextLabel, positionHref, linkTo, loginHref, signedIn,
-  loading, controls, send, pending, retry,
+  loading, controls, send, position, pending, retry,
 }: Props) {
   const { work } = world
   const guide = getStoryGuide(world)
   const primary = guide.opening.question
   const orderedChapters = readableChapters(world)
   const chapters = new Map(orderedChapters.map(item => [item.slug, item]))
-  const latestChapter = orderedChapters.at(-1)
+  const readerPosition = position ?? { chapter: chapter?.slug ?? '', scene: scene?.slug ?? '' }
   const hasChapters = chapters.size > 0
   const workOnly = !hasChapters && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(work.work_id) &&
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(work.slug)
@@ -217,6 +218,7 @@ export function WorkChat({
   }, [hasMessages])
   const followEnd = useRef(true)
   const lastAnswer = turns.at(-1)
+  const lastCompleted = latestCompletedExplorationTurn(turns)
   const completedId = lastAnswer?.status === 'completed' ? lastAnswer.id : undefined
   const latestId = optimistic?.id ?? turns.at(-1)?.id
   const panelTurn = turns.find(turn => turn.id === selectedTurnId)
@@ -234,10 +236,10 @@ export function WorkChat({
   }, [work.slug, work.work_id, work.revision, chapter?.slug, sceneSlug])
   const scenePage = detail && detail.work.work_id === work.work_id && detail.work.revision === work.revision &&
     detail.scene.slug === sceneSlug && detail.chapter.slug === chapter?.slug ? detail : undefined
-  const followsCurrentPosition = !chapter || (lastAnswer?.chapter === chapter.slug && lastAnswer.scene === (scene?.slug ?? ''))
-  const followUps = lastAnswer?.streamVersion === 1
-    ? (lastAnswer.status === 'completed' ? lastAnswer.followUps ?? [] : [])
-    : followsCurrentPosition ? nextStoryQuestions(world, turns) : []
+  const followsCurrentPosition = !chapter || (lastCompleted?.chapter === chapter.slug && lastCompleted.scene === (scene?.slug ?? ''))
+  const followUps = lastCompleted?.followUps?.length ? lastCompleted.followUps
+    : lastCompleted === lastAnswer && !lastCompleted?.streamVersion && !lastCompleted?.outcome && followsCurrentPosition
+      ? nextStoryQuestions(world, turns) : []
   const { error, setDraft } = controls
   const locked = controls.mode !== 'ready' || controls.busy
   const setting = world.reader_intro?.setting || world.world_setting
@@ -348,11 +350,7 @@ export function WorkChat({
     const question = input.trim()
     if (!question || locked || question.length > questionLimit) return
     const effectiveTarget: ExplorationPosition | undefined = target?.allowSpoilers || allowSpoilers
-      ? {
-          chapter: latestChapter?.slug ?? target?.chapter ?? chapter?.slug ?? '',
-          scene: '',
-          allowSpoilers: true,
-        }
+      ? withExplorationSpoilers(target ?? readerPosition)
       : target
     if (!signedIn) {
       try { sessionStorage.setItem(draftKey, question) } catch { /* Login still works. */ }
@@ -364,12 +362,7 @@ export function WorkChat({
   }
 
   function askWithSpoilers(question: string) {
-    setAllowSpoilers(true)
-    ask(question, {
-      chapter: latestChapter?.slug ?? chapter?.slug ?? '',
-      scene: '',
-      allowSpoilers: true,
-    })
+    ask(question, withExplorationSpoilers(readerPosition))
   }
 
   function editQuestion(question: string) {
@@ -476,12 +469,12 @@ export function WorkChat({
       {hasMessages && <div className="wc-thread" ref={thread} tabIndex={0} aria-label="故事对话记录" role="region">
         <div role="log" aria-label="对话记录">
           {turns.map(turn => {
-            const gap = isGapTurn(turn)
+            const legacyGap = !turn.streamVersion && !turn.outcome && isGapTurn(turn)
             const turnChapter = chapters.get(turn.chapter)
             const turnScopeName = turnChapter
               ? [chapterLabel(work, turnChapter), turnChapter.title].filter(Boolean).join(' ')
               : currentScopeFull
-            const turnCanExpand = Boolean(latestChapter && (!allowSpoilers || Boolean(turn.scene) || turn.chapter !== latestChapter.slug))
+            const turnCanExpand = hasChapters && !turn.allowSpoilers
             return <article className="wc-turn" key={turn.id}>
               <p className="wc-user" aria-label="你的问题">{turn.question}</p>
               <AnswerProcess turn={turn}/>
@@ -492,14 +485,14 @@ export function WorkChat({
                   <Icon name="forward" size={11}/>
                 </button>
               )}
-              {turn.answer && (!gap || turn.streamVersion === 1) && (
+              {turn.answer && (
                 <div className="wc-answer">
                   <AnswerContent turn={turn} linkTo={linkTo}/>
-                  {!turn.streamVersion && <AnswerGallery world={world} turn={turn} linkTo={linkTo}/>}
+                  {!turn.streamVersion && !turn.outcome && !legacyGap && <AnswerGallery world={world} turn={turn} linkTo={linkTo}/>}
                   <CitedWebPages turn={turn}/>
                   {(!turn.streamVersion || turn.status !== 'running') &&
                     <LocalCitations turn={turn} linkTo={linkTo} onInspect={trigger => inspectTurn(turn, trigger)}/>}
-                  {followUps.length > 0 && turn.id === latestId && (
+                  {followUps.length > 0 && turn.id === lastCompleted?.id && (
                     <nav className="wc-follow" aria-label="接着聊">
                       <small>接着聊</small>
                       <GlideMenu className="wc-follow-list">
@@ -510,7 +503,7 @@ export function WorkChat({
                             data-menu-row
                             disabled={locked}
                             style={{ animationDelay: `${index * 80}ms` }}
-                            onClick={() => ask(q, { chapter: turn.chapter, scene: turn.scene })}
+                            onClick={() => ask(q, readerPosition)}
                           >
                             <svg className="wc-follow-return" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M9 10l-5 5 5 5" />
@@ -524,7 +517,7 @@ export function WorkChat({
                   )}
                 </div>
               )}
-              {turn.answer && gap && <SpoilerActionCard
+              {turn.answer && legacyGap && <SpoilerActionCard
                 turnCanExpand={turnCanExpand}
                 turnScopeName={turnScopeName}
                 fullScopeLabel={fullScopeLabel}
@@ -534,8 +527,10 @@ export function WorkChat({
                 onEdit={() => editQuestion(turn.question)}
                 onPickTopic={() => setTopicsOpen(true)}
               />}
-              {(turn.status === 'failed' || turn.status === 'interrupted') && <p className="wc-retry">
-                {turn.status === 'failed' ? '这次没能发出去' : '已停止'} <button disabled={locked} onClick={() => retry(turn)}>再问一次</button>
+              <OutcomeAction turn={turn} locked={locked}
+                onExpand={() => askWithSpoilers(turn.question)} onRetry={() => retry(turn)}/>
+              {turn.status === 'interrupted' && <p className="wc-retry">
+                已停止 <button type="button" disabled={locked} onClick={() => retry(turn)}>再问一次</button>
               </p>}
             </article>
           })}

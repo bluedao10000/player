@@ -24,30 +24,8 @@ type exploreInput struct {
 	Scene         string `json:"scene"`
 	AllowSpoilers bool   `json:"allowSpoilers"`
 }
-type MediaPerson struct {
-	Slug     string `json:"slug"`
-	Name     string `json:"name"`
-	Portrait string `json:"portrait"`
-	Href     string `json:"href"`
-}
-
-type ExplorationMedia struct {
-	ID             string        `json:"id"`
-	Kind           string        `json:"kind"`
-	AfterParagraph int           `json:"afterParagraph"`
-	CardIDs        []string      `json:"cardIds"`
-	Person         *MediaPerson  `json:"person,omitempty"`
-	Line           string        `json:"line,omitempty"`
-	People         []MediaPerson `json:"people,omitempty"`
-	Origin         string        `json:"origin,omitempty"`
-	Image          string        `json:"image,omitempty"`
-	Chapter        string        `json:"chapter,omitempty"`
-	Scene          string        `json:"scene,omitempty"`
-	Block          string        `json:"block,omitempty"`
-	Href           string        `json:"href,omitempty"`
-	Caption        string        `json:"caption,omitempty"`
-	Credit         string        `json:"credit,omitempty"`
-}
+type MediaPerson = domain.MediaPerson
+type ExplorationMedia = domain.ExplorationMedia
 
 type AnswerBinding struct {
 	Paragraph int      `json:"paragraph"`

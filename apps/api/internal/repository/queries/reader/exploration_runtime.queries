@@ -93,10 +93,10 @@ WHERE run_id=$1 AND attempts=$2 AND lease_owner=$3 AND engine='go_v1' AND status
 
 -- name: GoFinish
 WITH finished AS (
- UPDATE exploration_turns SET status=$4,answer_status=nullif($5,''),outcome=$6,error_code=nullif($7,''),
+ UPDATE exploration_turns SET status=$4,answer_status=nullif($5,''),outcome=$6,error_code=nullif($7,''),artifact=$8::jsonb,
   lease_until=NULL,lease_owner=NULL,finished_at=clock_timestamp(),event_seq=event_seq+1
  WHERE run_id=$1 AND attempts=$2 AND lease_owner=$3 AND engine='go_v1' AND status='running' AND lease_until>clock_timestamp()
- RETURNING run_id,event_seq,answer,cards,presentation,used_web,status,answer_status,outcome,error_code
+ RETURNING run_id,event_seq,answer,cards,presentation,used_web,status,answer_status,outcome,error_code,artifact
 ), calls AS (
  UPDATE exploration_calls c SET status='failed',error_code=coalesce(nullif($7,''),'cancelled'),finished_at=clock_timestamp()
  FROM finished f WHERE c.run_id=f.run_id AND c.status='searching'
@@ -105,6 +105,7 @@ WITH finished AS (
  SELECT run_id,event_seq,CASE WHEN status='completed' THEN 'done' ELSE 'failed' END,
   presentation || jsonb_build_object('status',status,'answer',answer,'cards',cards,'usedWeb',used_web)
    || jsonb_strip_nulls(jsonb_build_object('answerStatus',answer_status,'outcome',outcome,'errorCode',error_code))
+   || CASE WHEN artifact IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('artifact',artifact) END
  FROM finished RETURNING run_id
 )
 SELECT EXISTS(SELECT FROM events),(SELECT pg_notify('folio_exploration_event',run_id::text) FROM events)

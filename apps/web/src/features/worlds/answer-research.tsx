@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { assertionLabel, explorationContentHref, type ExplorationCard, type ExplorationTurn } from '@anime/shared/exploration'
 import { Icon } from '../post/icons'
 import type { IconName } from '../post/icons'
-import { AnswerActionBar, type SourceDrawerItem } from '../../components'
+import { ActionCard, AnswerActionBar, type SourceDrawerItem } from '../../components'
 import './answer-research.css'
 
 type LinkTo = (href: string) => string | undefined
@@ -142,7 +142,7 @@ function answerParagraphs(answer: string) {
 
 export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: ExplorationTurn; linkTo: LinkTo; paragraphClass?: string }) {
   const liveMedia = Array.isArray(turn.media) ? turn.media : []
-  const paragraph = turn.answer && (turn.streamVersion === 1
+  const paragraph = turn.answer && ((turn.streamVersion === 1 || turn.outcome)
     ? answerParagraphs(turn.answer).map((text, index) =>
       <Fragment key={index}>
         <p className={paragraphClass}>{text}</p>
@@ -185,6 +185,29 @@ export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: Explorat
   </section></>
 }
 
+export function OutcomeAction({ turn, locked, onExpand, onRetry }: {
+  turn: ExplorationTurn
+  locked: boolean
+  onExpand: () => void
+  onRetry: () => void
+}) {
+  if (turn.status === 'failed') return <p className="wc-retry">这回没聊完。 <button type="button" disabled={locked} onClick={onRetry}>再试一次</button></p>
+  if (turn.status !== 'completed') return null
+  if (turn.outcome !== 'spoiler_blocked' && turn.outcome !== 'scope_consent_required') return null
+
+  const spoiler = turn.outcome === 'spoiler_blocked'
+  return <ActionCard className="wc-gap-card" mode={spoiler ? 'spoiler' : 'web'}
+    title={spoiler ? '当前进度已锁定' : '想再往外找找吗？'}
+    body={spoiler ? '展开后会提到后面的情节。' : '我可以把全剧串起来，手头还缺的就去查公开资料。'}
+    statusLabel={spoiler ? '当前进度' : '全剧与公开资料'}
+    statusBars={2}
+    statusTone={spoiler ? 'amber' : 'green'}
+    primaryLabel={spoiler ? '放开剧透' : '放开范围并查证'}
+    acceptedLabel={spoiler ? '已放开剧透' : '已放开范围'}
+    primaryDisabled={locked}
+    onPrimary={onExpand}/>
+}
+
 function searchState(search: WebSearch, turn: ExplorationTurn) {
   if (search.status === 'searching') return turn.status === 'running' ? '搜索中' : '已结束'
   if (search.status === 'failed') return '搜索失败'
@@ -196,7 +219,7 @@ export function ResearchPanel({ turn, linkTo }: { turn: ExplorationTurn; linkTo:
   const searches = turn.research ?? []
   const cited = new Set(turn.cards.map(c => c.id))
   const local = turn.cards.filter(c => c.kind !== 'web' && citationLink(c, linkTo))
-  const card = turn.artifact && cardKinds[turn.artifact.kind]
+  const card = turn.artifact && Object.hasOwn(cardKinds, turn.artifact.kind) && cardKinds[turn.artifact.kind]
   return <section className="wc-research" aria-label="这次查过的出处">
     <header><span>这次查了什么</span><h3>{turn.question}</h3></header>
     <ol className="wc-search-log">

@@ -543,3 +543,53 @@ test('spoiler-protected gap replies render an explicit callout with a one-click 
   assert.match(html, /class="wc-center-bar"/)
   assert.doesNotMatch(html, /class="wc-head"/)
 })
+
+test('Go gap outcomes follow the answer and offer only their own actions', async () => {
+  const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
+  const chapter = bebop.overview.storylines[0].chapters[0]
+  const outcomes = [
+    ['spoiler_blocked', '放开剧透'],
+    ['scope_consent_required', '放开范围并查证'],
+    ['no_evidence', null],
+  ]
+  for (const [outcome, button] of outcomes) {
+    const answer = '我翻了翻，这一处还真没细讲。'
+    const html = renderToStaticMarkup(createElement(WorkChat, {
+      world: bebop.overview, chapter, signedIn: true, linkTo: href => href, loading: false,
+      turns: [{
+        id: outcome, question: '这一幕怎么回事？', chapter: chapter.slug, scene: '',
+        status: 'completed', answer, answerStatus: 'gap', outcome, streamVersion: 1, cards: [],
+      }],
+      controls: { draft: '', mode: 'ready' },
+    }))
+    const turn = html.match(/<article class="wc-turn">([\s\S]*?)<\/article>/)[1]
+    assert.ok(turn.indexOf(answer) >= 0)
+    if (button) {
+      assert.ok(turn.indexOf(button) > turn.indexOf(answer))
+      assert.doesNotMatch(turn, /第 2 集|Stray Dog Strut|允许剧透重答/)
+    } else {
+      assert.doesNotMatch(turn, /也可以挑个镜头|wc-gap-card|放开剧透|放开范围并查证|允许剧透重答/)
+    }
+  }
+})
+
+test('the latest completed Go turn supplies the contextual follow-ups and failed turns offer retry', async () => {
+  const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
+  const chapter = bebop.overview.storylines[0].chapters[0]
+  const turn = {
+    question: '这一幕怎么回事？', chapter: chapter.slug, scene: '',
+    status: 'completed', answer: '药瓶就放在他们中间。', outcome: 'local_answer', streamVersion: 1, cards: [],
+  }
+  const html = renderToStaticMarkup(createElement(WorkChat, {
+    world: bebop.overview, chapter, signedIn: true, linkTo: href => href, loading: false,
+    turns: [
+      { ...turn, id: 'old', followUps: ['旧问题不该露出来？'] },
+      { ...turn, id: 'new', followUps: ['阿西莫夫为什么盯着药瓶？'] },
+      { ...turn, id: 'failure', status: 'failed', outcome: 'runtime_error', answer: '' },
+    ],
+    controls: { draft: '', mode: 'ready' },
+  }))
+  assert.match(html, /aria-label="接着聊"[\s\S]*阿西莫夫为什么盯着药瓶/)
+  assert.doesNotMatch(html, /旧问题不该露出来/)
+  assert.match(html, /这回没聊完。[\s\S]*再试一次/)
+})
