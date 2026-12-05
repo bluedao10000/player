@@ -509,7 +509,7 @@ test('the selected scene offers only questions about this scene and the overview
   const welcome = html.match(/class="wc-welcome">([\s\S]*?)<\/div>/)[1]
   const shortcuts = html.match(/<nav class="wc-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)[1]
   assert.ok(welcome.includes(scene.title))
-  assert.match(shortcuts, /这场戏讲了什么/)
+  assert.match(shortcuts, /这场戏里最值得注意的细节/)
   assert.doesNotMatch(shortcuts, /换一组|第 2 集/)
   assert.ok(html.includes('chapter=' + chapter.slug + '&amp;scene=' + scene.slug + '#current-scene'))
 })

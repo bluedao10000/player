@@ -13,6 +13,7 @@ import { AnswerContent, CitedWebPages, LocalCitations, ResearchPanel } from './a
 import { AnswerProcess } from './answer-process'
 import { AnswerGallery } from './answer-gallery'
 import { nextStoryQuestions } from './answer-materials'
+import { GlideMenu } from './glide-menu'
 import { StoryClues, WorkInfo } from './work-chat-panels'
 
 const sheetLabels = { work: '目录与对话', research: '出处与依据', clues: '剧情线索', setting: '故事背景', topics: '挑个话题' }
@@ -142,33 +143,37 @@ function SpoilerActionCard({
         <div className="wc-rec-drawer-inner">
           <div className="wc-rec-drawer-list">
             <p className="wc-rec-drawer-label">其他方式</p>
-            <button
-              type="button"
-              className="wc-rec-option"
-              disabled={locked}
-              onClick={() => {
-                setDrawerOpen(false)
-                onEdit()
-              }}
-            >
-              <SignalMeter bars={2} tone="amber" />
-              <span className="wc-rec-option-main">换个问法</span>
-              <span className="wc-rec-option-sub">修改当前问题再发</span>
-            </button>
-            {hasTopics && (
+            <GlideMenu className="wc-rec-drawer-rows">
               <button
                 type="button"
+                data-menu-row
                 className="wc-rec-option"
+                disabled={locked}
                 onClick={() => {
                   setDrawerOpen(false)
-                  onPickTopic()
+                  onEdit()
                 }}
               >
-                <SignalMeter bars={3} tone="green" />
-                <span className="wc-rec-option-main">挑个话题</span>
-                <span className="wc-rec-option-sub">选一个推荐问题</span>
+                <SignalMeter bars={2} tone="amber" />
+                <span className="wc-rec-option-main">换个问法</span>
+                <span className="wc-rec-option-sub">修改当前问题再发</span>
               </button>
-            )}
+              {hasTopics && (
+                <button
+                  type="button"
+                  data-menu-row
+                  className="wc-rec-option"
+                  onClick={() => {
+                    setDrawerOpen(false)
+                    onPickTopic()
+                  }}
+                >
+                  <SignalMeter bars={3} tone="green" />
+                  <span className="wc-rec-option-main">挑个话题</span>
+                  <span className="wc-rec-option-sub">选一个推荐问题</span>
+                </button>
+              )}
+            </GlideMenu>
           </div>
         </div>
       </div>
@@ -220,29 +225,64 @@ export function WorkChat({
   const workOnly = !hasChapters && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(work.work_id) &&
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(work.slug)
   const [offset, setOffset] = useState(0)
+  const [stripOffset, setStripOffset] = useState(0)
+  const [topicsOpen, setTopicsOpen] = useState(false)
+  const [topicTab, setTopicTab] = useState(0)
   const [allowSpoilers, setAllowSpoilers] = useState(false)
   const [rightOpen, setRightOpen] = useState(true)
+  const entryWrap = useRef<HTMLDivElement>(null)
   const shortcuts = Array.from(new Set([
     ...(primary ? [primary] : []),
     ...Array.from({ length: Math.max(0, ...guide.groups.map(group => group.questions.length)) }, (_, i) =>
       guide.groups.map(group => group.questions[i]).filter(Boolean)).flat(),
   ]))
   const scopedQuestions = scene ? [
-    '这场戏讲了什么？', '这场戏里有谁？', '他们怎么会到这里来？',
-  ] : lockChapter ? ['开头讲的是哪件事？', '这段主要讲谁？', '这几件事，哪件先发生？'] : undefined
+    '这场戏里最值得注意的细节是什么？', '在场的角色各自是什么心思？', '前面发生了什么才引出这一幕？',
+  ] : lockChapter ? ['这集最关键的转折点在哪里？', '这集里谁的表现最有反差？', '帮我顺一下这集的前因后果'] : undefined
   const scopedPosition = scene ? { chapter: scene.chapter_slug, scene: scene.slug }
     : lockChapter && chapter ? { chapter: chapter.slug, scene: '' } : undefined
   const topics = guide.groups.map(group => ({
     ...group, position: undefined, questions: scopedPosition ? group.questions : group.questions.filter(q => q !== primary),
   })).filter(group => group.questions.length)
   const topicGroups = scopedQuestions ? [
-    { title: scene?.title ?? chapter?.title ?? '当前章节', questions: scopedQuestions, position: scopedPosition },
+    { title: scene ? '本幕看点' : '本集看点', questions: scopedQuestions, position: scopedPosition },
     ...topics,
   ] : topics
+  const flatQuickTopics = topicGroups.flatMap(group =>
+    group.questions.map(q => ({
+      question: q,
+      target: group.position ?? guide.positions.get(q),
+      groupTitle: group.title,
+    })),
+  )
+  const quickStripItems = flatQuickTopics.length > 0
+    ? Array.from({ length: Math.min(3, flatQuickTopics.length) }, (_, i) => flatQuickTopics[(stripOffset + i) % flatQuickTopics.length])
+    : []
+  const activeTopicGroup = topicGroups[Math.min(topicTab, Math.max(0, topicGroups.length - 1))]
   const suggestions = scopedQuestions ?? Array.from({ length: Math.min(3, shortcuts.length) }, (_, i) => shortcuts[(offset + i) % shortcuts.length])
   const optimistic = pending && !turns.some(turn => turn.id === pending.id) ? pending : undefined
   const hasMessages = Boolean(turns.length || optimistic)
-  useEffect(() => { setOffset(0) }, [sessionId])
+  useEffect(() => {
+    setOffset(0)
+    setStripOffset(0)
+    setTopicsOpen(false)
+    setTopicTab(0)
+  }, [sessionId])
+  useEffect(() => {
+    if (!topicsOpen) return
+    function onPointerDown(event: PointerEvent) {
+      if (entryWrap.current && !entryWrap.current.contains(event.target as Node)) setTopicsOpen(false)
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setTopicsOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [topicsOpen])
   const [sheet, setSheet] = useState<Sheet | null>(null)
   const [selectedTurnId, setSelectedTurnId] = useState<string>()
   const researchPane = useRef<HTMLElement>(null)
@@ -529,11 +569,13 @@ export function WorkChat({
             return <article className="wc-turn" key={turn.id}>
               <p className="wc-user" aria-label="你的问题">{turn.question}</p>
               <AnswerProcess turn={turn}/>
-              {(Boolean(turn.research?.length || turn.cards?.length) || turn.artifact) && <button className="wc-open-research" type="button"
-                aria-label={'看这次的出处：' + turn.question} onClick={event => inspectTurn(turn, event.currentTarget)}>
-                <Icon name="compass" size={15}/>{turn.cards?.length ? '看出处 · ' + turn.cards.length : '看出处'}
-                <Icon name="right" size={12}/>
-              </button>}
+              {!turn.answer && (Boolean(turn.research?.length || turn.cards?.length) || turn.artifact) && (
+                <button className="wc-open-research" type="button"
+                  aria-label={'看这次的出处：' + turn.question} onClick={event => inspectTurn(turn, event.currentTarget)}>
+                  <Icon name="compass" size={14}/>{turn.cards?.length ? '看出处 · ' + turn.cards.length : '看出处'}
+                  <Icon name="forward" size={11}/>
+                </button>
+              )}
               {turn.answer && (gap ? (
                 <SpoilerActionCard
                   turnCanExpand={turnCanExpand}
@@ -543,21 +585,37 @@ export function WorkChat({
                   hasTopics={topicGroups.length > 0}
                   onAccept={() => askWithSpoilers(turn.question)}
                   onEdit={() => editQuestion(turn.question)}
-                  onPickTopic={() => show('topics')}
+                  onPickTopic={() => setTopicsOpen(true)}
                 />
               ) : (
                 <div className="wc-answer">
                   <AnswerContent turn={turn} linkTo={linkTo}/>
                   <AnswerGallery world={world} turn={turn} linkTo={linkTo}/>
                   <CitedWebPages turn={turn}/>
-                  <LocalCitations turn={turn} linkTo={linkTo}/>
-                  {followUps.length > 0 && turn.id === latestId && <nav className="wc-follow" aria-label="接着聊">
-                    <small>接着聊</small>
-                    {followUps.map(q => <button type="button" key={q} disabled={locked}
-                      onClick={() => ask(q, { chapter: turn.chapter, scene: turn.scene })}>
-                      {q}<Icon name="forward" size={14}/>
-                    </button>)}
-                  </nav>}
+                  <LocalCitations turn={turn} linkTo={linkTo} onInspect={trigger => inspectTurn(turn, trigger)}/>
+                  {followUps.length > 0 && turn.id === latestId && (
+                    <nav className="wc-follow" aria-label="接着聊">
+                      <small>接着聊</small>
+                      <GlideMenu className="wc-follow-list">
+                        {followUps.map((q, index) => (
+                          <button
+                            type="button"
+                            key={q}
+                            data-menu-row
+                            disabled={locked}
+                            style={{ animationDelay: `${index * 80}ms` }}
+                            onClick={() => ask(q, { chapter: turn.chapter, scene: turn.scene })}
+                          >
+                            <svg className="wc-follow-return" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <path d="M9 10l-5 5 5 5" />
+                              <path d="M20 4v7a4 4 0 0 1-4 4H4" />
+                            </svg>
+                            <span>{q}</span>
+                          </button>
+                        ))}
+                      </GlideMenu>
+                    </nav>
+                  )}
                 </div>
               ))}
               {(turn.status === 'failed' || turn.status === 'interrupted') && <p className="wc-retry">
@@ -573,7 +631,7 @@ export function WorkChat({
         {creative}
       </div>}
 
-      <div className="wc-entry">
+      <div className="wc-entry" ref={entryWrap}>
         {!hasMessages && <div className="wc-welcome">
           {scene?.image && <ResponsiveArtwork className="wc-scene-thumb" reference={scene.image} widths={[240,480]}
             sizes="112px" width={112} height={70} alt={scene.image_caption || scene.title}/>}
@@ -581,18 +639,156 @@ export function WorkChat({
           <h2>{scene?.title || chapter?.title || guide.opening.title}</h2>
           <p>{scene ? '想聊哪位角色，或者哪一段细节？' : workOnly ? '角色、剧情或设定都可以直接聊。' : chapter?.intro || guide.opening.text}</p>
         </div>}
+
+        {hasMessages && quickStripItems.length > 0 && (
+          <div className="wc-topic-dock">
+            {topicsOpen && activeTopicGroup && (
+              <div className="wc-topic-popover" role="dialog" aria-label="挑个话题">
+                <div className="wc-topic-pop-head">
+                  <div className="wc-topic-tabs" role="tablist" aria-label="话题分类">
+                    {topicGroups.map((group, idx) => (
+                      <button
+                        key={group.position ? 'current' : group.title}
+                        type="button"
+                        role="tab"
+                        aria-selected={idx === Math.min(topicTab, topicGroups.length - 1)}
+                        className="wc-topic-tab"
+                        onClick={() => setTopicTab(idx)}
+                      >
+                        {group.title}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    className="wc-topic-close"
+                    aria-label="收起话题"
+                    onClick={() => setTopicsOpen(false)}
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                      <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+                <GlideMenu className="wc-topic-pop-list">
+                  {activeTopicGroup.questions.map((q, idx) => {
+                    const target = activeTopicGroup.position ?? guide.positions.get(q)
+                    const destination = chapter && target && target.chapter !== chapter.slug
+                      ? chapters.get(target.chapter) : undefined
+                    const label = destination && !q.includes(destination.title) ? destination.title + ' · ' + q : q
+                    return (
+                      <button
+                        key={q}
+                        type="button"
+                        data-menu-row
+                        className="wc-topic-pop-row"
+                        disabled={locked}
+                        style={{ animationDelay: `${idx * 45}ms` }}
+                        onClick={() => {
+                          setTopicsOpen(false)
+                          ask(q, target)
+                        }}
+                      >
+                        <Icon name={target?.scene ? 'compass' : target ? 'book' : 'spark'} size={14} />
+                        <span>{label}</span>
+                        <Icon name="forward" size={12} />
+                      </button>
+                    )
+                  })}
+                </GlideMenu>
+              </div>
+            )}
+
+            <div className="wc-topic-strip" aria-label="猜你想聊">
+              <div className="wc-topic-pills">
+                {quickStripItems.map((item, idx) => (
+                  <button
+                    key={item.question}
+                    type="button"
+                    className="wc-topic-chip"
+                    disabled={locked}
+                    style={{ animationDelay: `${idx * 55}ms` }}
+                    onClick={() => {
+                      setTopicsOpen(false)
+                      ask(item.question, item.target)
+                    }}
+                  >
+                    <Icon name={item.target?.scene ? 'compass' : item.target ? 'book' : 'spark'} size={12} />
+                    <span>{item.question}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="wc-topic-strip-actions">
+                {flatQuickTopics.length > 3 && (
+                  <button
+                    type="button"
+                    className="wc-topic-util"
+                    aria-label="换一批话题"
+                    title="换一批话题"
+                    onClick={() => setStripOffset(n => (n + 3) % flatQuickTopics.length)}
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" />
+                    </svg>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="wc-topic-more"
+                  aria-expanded={topicsOpen}
+                  onClick={() => setTopicsOpen(open => !open)}
+                >
+                  <span>更多话题</span>
+                  <svg
+                    className="wc-bar-chev"
+                    data-open={topicsOpen ? 'true' : 'false'}
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 15l6-6 6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {(primary || turns.length > 0 || hasChapters || workOnly) && <ChatComposer ref={form} controls={controls} send={ask}
           label={`关于《${work.title}》的问题`} placeholder={hasMessages ? '接着聊点什么…' : workOnly ? '关于这部作品，你想聊什么？' : '想聊哪段剧情，或者哪个角色？'}>
-          {hasMessages && !!topicGroups.length && <button type="button" className="wc-browse" aria-haspopup="dialog" onClick={() => show('topics')}><Icon name="book" size={15}/>挑个话题</button>}
+          {hasMessages && !!topicGroups.length && <button type="button" className="wc-browse" aria-expanded={topicsOpen} onClick={() => setTopicsOpen(open => !open)}><Icon name="book" size={15}/>挑个话题</button>}
           <small>{signedIn ? (allowSpoilers ? '已开启允许剧透，可聊全部已收录剧情。' : '默认防剧透，右上角可随时切换允许剧透。') : loading ? '' : '登录后就能保存对话，下次接着聊。'}</small>
         </ChatComposer>}
-        {!hasMessages && suggestions.length > 0 && <nav className="wc-shortcuts" aria-label="快捷提问">
-          {suggestions.map(q => <button type="button" key={q} disabled={locked} onClick={() => ask(q, scopedPosition ?? guide.positions.get(q))}>
-            <Icon name={guide.positions.get(q)?.scene ? 'compass' : guide.positions.has(q) ? 'book' : 'spark'} size={16}/><span>{q}</span>
-          </button>)}
-          {!scopedQuestions && shortcuts.length > 3 && <button type="button" className="wc-shuffle" onClick={() =>
-            setOffset(n => (n + 3) % shortcuts.length)}>换一组 <Icon name="forward" size={13}/></button>}
-        </nav>}
+        {!hasMessages && suggestions.length > 0 && (
+          <nav className="wc-shortcuts" aria-label="快捷提问">
+            <GlideMenu className="wc-shortcuts-nav" rowSelector="button[data-menu-row]">
+              {suggestions.map((q, idx) => (
+                <button
+                  type="button"
+                  key={q}
+                  data-menu-row
+                  disabled={locked}
+                  style={{ animationDelay: `${idx * 60}ms` }}
+                  onClick={() => ask(q, scopedPosition ?? guide.positions.get(q))}
+                >
+                  <Icon name={guide.positions.get(q)?.scene ? 'compass' : guide.positions.has(q) ? 'book' : 'spark'} size={15}/>
+                  <span>{q}</span>
+                </button>
+              ))}
+              {!scopedQuestions && shortcuts.length > 3 && (
+                <button type="button" className="wc-shuffle" onClick={() => setOffset(n => (n + 3) % shortcuts.length)}>
+                  换一组 <Icon name="forward" size={13}/>
+                </button>
+              )}
+            </GlideMenu>
+          </nav>
+        )}
       </div>
     </section>
 

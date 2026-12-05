@@ -45,10 +45,10 @@ export function nextStoryQuestions(world: WorldOverview, turns: ExplorationTurn[
   if (last?.status !== 'completed') return []
   const { scenes, people, chapter } = answerMaterials(world, last)
   const candidates = [
-    scenes[0] && `「${scenes[0].title}」这一段发生了什么？`,
-    people[0] && `${people[0].name}在这里做了什么？`,
+    scenes[0] && `「${scenes[0].title}」这场戏还藏着什么细节？`,
+    people[0] && `${people[0].name}在后面还有哪些亮眼表现？`,
     chapter && last.cards.some(c => c.href.startsWith(chapter.href + '#')) &&
-      `《${chapter.title}》里，事情是怎么发展到这一步的？`,
+      `《${chapter.title}》这一集里有哪些容易忽略的伏笔？`,
   ]
   const asked = new Set(turns.map(t => questionKey(t.question)))
   return candidates.filter((q): q is string => typeof q === 'string' && !asked.has(questionKey(q))).slice(0, 2)

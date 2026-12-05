@@ -50,19 +50,49 @@ export function mentionedCharacters(world: WorldOverview, text: string) {
 
 // The composer sends text, not hidden IDs. Keep every displayed question unambiguous,
 // even when several chapters have the same translated title or two people share a name.
-function questionsFor<T>(items: T[], limit: number, label: (item: T) => string, question: (label: string) => string,
+function questionsFor<T>(items: T[], limit: number, label: (item: T) => string, question: (label: string, index: number, item: T) => string,
   qualify: (item: T, index: number) => string, topic: (item: T, question: string) => GuideTopic): GuideTopic[] {
   const names = items.map(item => questionKey(label(item)))
   const used = new Set<string>()
   return items.slice(0, limit).map((item, i) => {
     let name = label(item)
     if (names.indexOf(names[i]) !== names.lastIndexOf(names[i])) name = `${name}（${qualify(item, i)}）`
-    while (used.has(questionKey(question(name)))) name += `（${i + 1}）`
-    const q = question(name)
+    while (used.has(questionKey(question(name, i, item)))) name += `（${i + 1}）`
+    const q = question(name, i, item)
     used.add(questionKey(q))
     return topic(item, q)
   })
 }
+
+const episodePrompts = [
+  (name: string) => `《${name}》一开场发生了什么？`,
+  (name: string) => `聊到《${name}》，最出乎意料的是哪一处？`,
+  (name: string) => `《${name}》里藏了哪些有意思的细节？`,
+  (name: string) => `《${name}》这一集的核心冲突是什么？`,
+  (name: string) => `回顾《${name}》，哪一幕最让人印象深刻？`,
+]
+
+const originalPrompts = [
+  (name: string) => `《${name}》讲了一个怎样的故事？`,
+  (name: string) => `《${name}》里最打动人的是哪一段？`,
+  (name: string) => `《${name}》中有哪些值得细看的伏笔？`,
+  (name: string) => `《${name}》的转折是怎么发生的？`,
+  (name: string) => `聊聊《${name}》里角色之间的拉扯`,
+]
+
+const characterPrompts = [
+  (name: string) => `${name}身上最反差的地方是什么？`,
+  (name: string) => `${name}在故事里扮演着怎样的位置？`,
+  (name: string) => `聊聊${name}，为什么让人印象这么深？`,
+  (name: string) => `${name}和其他角色之间的关系怎么样？`,
+  (name: string) => `${name}做过哪些最关键的决定？`,
+]
+
+const scenePrompts = [
+  (name: string) => `「${name}」这场戏最精彩的地方在哪？`,
+  (name: string) => `「${name}」里大家各自的反应是什么？`,
+  (name: string) => `事情是怎么一步步发展到「${name}」的？`,
+]
 
 function editionPlan(world: WorldOverview, chapters: ChapterCard[]) {
   const { work } = world
@@ -73,23 +103,25 @@ function editionPlan(world: WorldOverview, chapters: ChapterCard[]) {
   const text = first?.intro?.trim() || (first ? premise || `从《${first.title}》开始读。` :
     (premise || setting || world.characters.length ? `先认识《${work.title}》。` : '章节还在整理中。'))
   const chapterTopics = questionsFor(chapters, 5, c => c.title,
-    name => original ? `《${name}》讲了什么？` : `《${name}》一开场发生了什么？`,
+    (name, i) => (original ? originalPrompts : episodePrompts)[i % episodePrompts.length](name),
     (c, i) => chapterLabel(work, c) || `第 ${i + 1} 篇`, (chapter, question) => ({ kind: 'chapter', chapter, question }))
   if (chapterTopics.length && !original) chapterTopics[0].question = film ? '电影开场讲了什么？' : '这集一上来发生了什么？'
   const people = world.characters.filter(p => p.slug && p.name?.trim())
-  const characterTopics = questionsFor(people, 5, p => p.name, name => `${name}是个怎样的角色？`,
+  const characterTopics = questionsFor(people, 5, p => p.name,
+    (name, i) => characterPrompts[i % characterPrompts.length](name),
     (p, i) => p.role || `角色 ${i + 1}`, (person, question) => ({ kind: 'character', person, question }))
   const scenes = world.scenes.filter(s => s.slug && s.title?.trim() && s.place?.trim() && chapters.some(c => c.slug === s.chapter_slug))
-  const sceneTopics = questionsFor(scenes, 3, s => s.title, name => `「${name}」这一段发生了什么？`,
+  const sceneTopics = questionsFor(scenes, 3, s => s.title,
+    (name, i) => scenePrompts[i % scenePrompts.length](name),
     (s, i) => chapters.find(c => c.slug === s.chapter_slug)?.title || `场景 ${i + 1}`,
     (scene, question) => ({ kind: 'scene', scene, chapter: chapters.find(c => c.slug === scene.chapter_slug)!, question }))
   const groups: Group[] = [
-    { title: original ? '读几段故事' : film ? '聊电影' : '按集聊', topics: chapterTopics },
-    { title: '聊角色', topics: characterTopics }, { title: '看场景', topics: sceneTopics },
+    { title: original ? '故事看点' : film ? '聊电影' : '剧集看点', topics: chapterTopics },
+    { title: '聊角色', topics: characterTopics }, { title: '名场面', topics: sceneTopics },
   ]
   const info: GuideTopic[] = []
-  if (setting && setting !== text) info.push({ kind: 'info', title: '故事背景', text: setting, question: '故事的背景设定是怎样的？' })
-  if (premise && premise !== text && premise !== setting) info.push({ kind: 'info', title: '作品简介', text: premise, question: '没看过这部，大概讲了什么？' })
+  if (setting && setting !== text) info.push({ kind: 'info', title: '故事背景', text: setting, question: '这部作品的世界观和氛围是怎样的？' })
+  if (premise && premise !== text && premise !== setting) info.push({ kind: 'info', title: '作品简介', text: premise, question: '没看过这部，能用几句话安利一下吗？' })
   if (info.length) groups.push({ title: '入坑速览', topics: info })
   return {
     opening: { title: first?.title || work.title, text, characterSlugs: mentionedCharacters(world, text),

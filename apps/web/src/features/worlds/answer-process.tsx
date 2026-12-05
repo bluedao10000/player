@@ -208,12 +208,15 @@ export function AnswerProcess({ turn }: { turn: ExplorationTurn }) {
 
   const expanded = manualExpanded ?? autoExpanded
   const cited = turn.status === 'completed' ? turn.cards?.length ?? 0 : 0
+  const webLinks = (turn.cards ?? [])
+    .filter(card => card.kind === 'web' && card.href.startsWith('https://'))
+    .slice(0, 4)
 
   useLayoutEffect(() => {
     if (traceRef.current) {
       setLineHeight(traceRef.current.offsetHeight)
     }
-  }, [expanded, events.length, running, cited, turn.answerStatus])
+  }, [expanded, events.length, running, cited, turn.answerStatus, webLinks.length])
 
   if (!running && !events.length && !cited) return null
 
@@ -273,7 +276,9 @@ export function AnswerProcess({ turn }: { turn: ExplorationTurn }) {
                         <StepBadge active={isActive} web={event.web} failed={event.failed} />
                         <span className="ap-step-body">
                           <strong>{event.title}</strong>
-                          <span className="ap-step-detail">{event.detail}</span>
+                          <span className="ap-step-chip" data-kind={event.web ? 'web' : event.failed ? 'warn' : 'local'}>
+                            {event.detail}
+                          </span>
                         </span>
                       </li>
                     )
@@ -282,6 +287,34 @@ export function AnswerProcess({ turn }: { turn: ExplorationTurn }) {
               ) : running ? (
                 <p className="ap-note">正在定位问题与阅读范围…</p>
               ) : null}
+
+              {webLinks.length > 0 && (
+                <div className="ap-web-list">
+                  {webLinks.map((card, i) => {
+                    let host = ''
+                    try { host = new URL(card.href).hostname.replace(/^www\./, '') } catch { /* ignore */ }
+                    return (
+                      <a
+                        key={card.id}
+                        href={card.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="ap-web-row"
+                        style={{ animationDelay: `${i * 75}ms` }}
+                      >
+                        <span className="ap-web-dot" data-tone={i % 3} aria-hidden="true">
+                          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M3.5 12h17M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                          </svg>
+                        </span>
+                        <span className="ap-web-title">{card.title}</span>
+                        {host && <span className="ap-web-host">{host}</span>}
+                      </a>
+                    )
+                  })}
+                </div>
+              )}
 
               {cited > 0 && (
                 <p className="ap-note ap-note-cited">回答引用了 {cited} 处依据。</p>
