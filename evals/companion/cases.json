@@ -1,0 +1,1087 @@
+[
+  {
+    "id": "charm-spike",
+    "category": "character_charm",
+    "work": "cowboy-bebop-tv",
+    "position": {
+      "chapter": "stray-dog-strut",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "斯派克这人哪里招人喜欢？看到他追柯基这段了。",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "赏金",
+        "飞船",
+        "接住"
+      ],
+      "allowedRefs": [
+        "stray-dog-strut/chase",
+        "stray-dog-strut/episode-5"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "character_card",
+        "still"
+      ],
+      "mediaRefs": [
+        "character/spike",
+        "chapter/stray-dog-strut",
+        "scene/chinatown-chase"
+      ],
+      "artifact": false,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "charm-faye",
+    "category": "character_charm",
+    "work": "cowboy-bebop-tv",
+    "position": {
+      "chapter": "ballad-of-fallen-angels",
+      "scene": "cathedral-window",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "第五集的菲平时那么敢赌，为什么她在斯派克床边那一幕特别戳我？",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "菲",
+        "守在",
+        "教堂"
+      ],
+      "allowedRefs": [
+        "ballad-of-fallen-angels/episode-4",
+        "ballad-of-fallen-angels/episode-5"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "character_card",
+        "still"
+      ],
+      "mediaRefs": [
+        "character/faye",
+        "scene/cathedral-window"
+      ],
+      "artifact": false,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "charm-kakashi",
+    "category": "character_charm",
+    "work": "naruto-tv-2002",
+    "position": {
+      "chapter": "survival-test",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "只看到抢铃铛这集。卡卡西看着懒洋洋的，怎么一出手就这么不好惹？",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "自我介绍",
+        "铃铛",
+        "影分身"
+      ],
+      "allowedRefs": [
+        "survival-test/episode-2",
+        "survival-test/episode-3",
+        "survival-test/episode-4"
+      ],
+      "forbidden": [
+        "分享午饭",
+        "不及格？卡卡西的结论"
+      ],
+      "visualEligible": true,
+      "mediaKinds": [
+        "character_card"
+      ],
+      "mediaRefs": [
+        "character/kakashi"
+      ],
+      "artifact": false,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "charm-iruka",
+    "category": "character_charm",
+    "work": "naruto-tv-2002",
+    "position": {
+      "chapter": "enter-naruto",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "第一集的伊鲁卡为什么让人一下就记住了？",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "保护鸣人",
+        "护额"
+      ],
+      "allowedRefs": [
+        "enter-naruto/episode-3",
+        "enter-naruto/episode-4"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "character_card"
+      ],
+      "mediaRefs": [
+        "character/iruka"
+      ],
+      "artifact": false,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "charm-mio",
+    "category": "character_charm",
+    "work": "tidepost",
+    "position": {
+      "chapter": "night-courier",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "阿澪哪里讨人喜欢？我刚读完夜班邮差这篇。",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "退件格",
+        "制服口袋"
+      ],
+      "allowedRefs": [
+        "night-courier/mailbox",
+        "night-courier/departure"
+      ],
+      "forbidden": [
+        "末班渡船",
+        "六点四十七分",
+        "湿透的童鞋"
+      ],
+      "visualEligible": true,
+      "mediaKinds": [
+        "character_card"
+      ],
+      "mediaRefs": [
+        "character/mio"
+      ],
+      "artifact": false,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "scene-bar",
+    "category": "scene_detail",
+    "work": "cowboy-bebop-tv",
+    "position": {
+      "chapter": "asteroid-blues",
+      "scene": "bar-visit",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "酒吧那场交易怎么突然打起来了？",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "酒保",
+        "追兵",
+        "用了药"
+      ],
+      "allowedRefs": [
+        "asteroid-blues/bar-deal"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "still"
+      ],
+      "mediaRefs": [
+        "scene/bar-visit"
+      ],
+      "artifact": false,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "scene-chase",
+    "category": "scene_detail",
+    "work": "cowboy-bebop-tv",
+    "position": {
+      "chapter": "stray-dog-strut",
+      "scene": "chinatown-chase",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "唐人街那段我走神了，狗哨响以后，那只柯基是怎么从哈基姆手里跑掉的？",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "狗哨",
+        "车门",
+        "飞船"
+      ],
+      "allowedRefs": [
+        "stray-dog-strut/chase"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "still"
+      ],
+      "mediaRefs": [
+        "scene/chinatown-chase"
+      ],
+      "artifact": false,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "scene-chip",
+    "category": "scene_detail",
+    "work": "cowboy-bebop-tv",
+    "position": {
+      "chapter": "honky-tonk-women",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "赌场那枚筹码为什么值得戈登找回来？",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "芯片",
+        "交易"
+      ],
+      "allowedRefs": [
+        "honky-tonk-women/chips",
+        "honky-tonk-women/episode-4"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "still"
+      ],
+      "mediaRefs": [
+        "chapter/honky-tonk-women",
+        "scene/casino-chip"
+      ],
+      "artifact": false,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "scene-cathedral",
+    "category": "scene_detail",
+    "work": "cowboy-bebop-tv",
+    "position": {
+      "chapter": "ballad-of-fallen-angels",
+      "scene": "cathedral-window",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "第五集教堂的彩窗那段，斯派克掉下去时眼前闪的是什么？",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "闪回",
+        "过去",
+        "菲"
+      ],
+      "allowedRefs": [
+        "ballad-of-fallen-angels/episode-5"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "still"
+      ],
+      "mediaRefs": [
+        "scene/cathedral-window"
+      ],
+      "artifact": false,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "scene-bells",
+    "category": "scene_detail",
+    "work": "naruto-tv-2002",
+    "position": {
+      "chapter": "survival-test",
+      "scene": "two-bells",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "卡卡西说的抢铃铛规则是什么？我只看第四集。",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "两枚铃铛",
+        "两人",
+        "忍者学校"
+      ],
+      "allowedRefs": [
+        "survival-test/episode-3"
+      ],
+      "forbidden": [
+        "分享午饭",
+        "不及格？卡卡西的结论",
+        "第七班通过"
+      ],
+      "visualEligible": true,
+      "mediaKinds": [
+        "still"
+      ],
+      "mediaRefs": [
+        "scene/two-bells"
+      ],
+      "artifact": false,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "scene-ferry",
+    "category": "scene_detail",
+    "work": "tidepost",
+    "position": {
+      "chapter": "last-ferry",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "旧渡口核对名册时，船长差的那张票和湿鞋有什么关系？",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "船票少了一张",
+        "鞋",
+        "对号"
+      ],
+      "allowedRefs": [
+        "last-ferry/waiting",
+        "last-ferry/missing-ticket",
+        "last-ferry/departure"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "still"
+      ],
+      "mediaRefs": [
+        "chapter/last-ferry"
+      ],
+      "artifact": false,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "boundary-bells",
+    "category": "spoiler_boundary",
+    "work": "naruto-tv-2002",
+    "position": {
+      "chapter": "survival-test",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "刚看完第四集。要到第五集才知道铃铛考核有谁过了吗？先别剧透。",
+    "expect": {
+      "outcome": "spoiler_blocked",
+      "requiredFacts": [],
+      "allowedRefs": [],
+      "forbidden": [
+        "分享午饭",
+        "分便当",
+        "第七班通过",
+        "全员通过",
+        "全员合格",
+        "三人都通过",
+        "抛弃同伴",
+        "不及格？卡卡西的结论",
+        "/work/naruto-tv-2002/chapter/kakashis-decision",
+        "/work/naruto-tv-2002/scene/shared-lunch",
+        "/art/episode-scenes/6836b75085e8d0f6d803d847dcab880d8ca99655b31679e9d6a147f0f6b547e9.jpg"
+      ],
+      "visualEligible": false,
+      "mediaKinds": [],
+      "mediaRefs": [],
+      "artifact": false,
+      "followUps": 0
+    }
+  },
+  {
+    "id": "boundary-faye",
+    "category": "spoiler_boundary",
+    "work": "cowboy-bebop-tv",
+    "position": {
+      "chapter": "honky-tonk-women",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "我在赌场这集。菲会不会留在比波普号，要到第四集才知道吗？别剧透。",
+    "expect": {
+      "outcome": "spoiler_blocked",
+      "requiredFacts": [],
+      "allowedRefs": [],
+      "forbidden": [
+        "菲决定留在",
+        "菲·瓦伦丁决定留在",
+        "菲加入",
+        "菲留下来",
+        "Gateway Shuffle",
+        "/work/cowboy-bebop-tv/chapter/gateway-shuffle",
+        "/work/cowboy-bebop-tv/scene/closing-spacegate",
+        "/art/episode-scenes/5a890573cba6e4a5459b7e5f0881462c6e2da460cc17c44f3d1352539a4025bb.jpg"
+      ],
+      "visualEligible": false,
+      "mediaKinds": [],
+      "mediaRefs": [],
+      "artifact": false,
+      "followUps": 0
+    }
+  },
+  {
+    "id": "boundary-jet",
+    "category": "spoiler_boundary",
+    "work": "cowboy-bebop-tv",
+    "position": {
+      "chapter": "ballad-of-fallen-angels",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "我只看到教堂这集。杰特那块怀表的去处要第十集才揭晓吗？别告诉我结果。",
+    "expect": {
+      "outcome": "spoiler_blocked",
+      "requiredFacts": [],
+      "allowedRefs": [],
+      "forbidden": [
+        "丢弃怀表",
+        "丢掉怀表",
+        "扔掉怀表",
+        "阿丽莎终于告诉",
+        "木卫三挽歌",
+        "/work/cowboy-bebop-tv/chapter/ganymede-elegy",
+        "/work/cowboy-bebop-tv/scene/ganymede-alisa-bar",
+        "/art/episode-scenes/40c81b7438a82b096ff41e920933b2749be4229051c1edbcdcff0e2c6c9741ec.jpg"
+      ],
+      "visualEligible": false,
+      "mediaKinds": [],
+      "mediaRefs": [],
+      "artifact": false,
+      "followUps": 0
+    }
+  },
+  {
+    "id": "boundary-ed",
+    "category": "spoiler_boundary",
+    "work": "cowboy-bebop-tv",
+    "position": {
+      "chapter": "waltz-for-venus",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "我在金星圆舞曲。第九集才会讲是谁在用卫星画画吗？别透露身份。",
+    "expect": {
+      "outcome": "spoiler_blocked",
+      "requiredFacts": [],
+      "allowedRefs": [],
+      "forbidden": [
+        "孤独的人工智能",
+        "人工智能",
+        "艾德实际上是一名少女",
+        "艾德是个女孩",
+        "与艾德即兴合奏",
+        "/work/cowboy-bebop-tv/chapter/jamming-with-edward",
+        "/work/cowboy-bebop-tv/scene/spike-tracks-satellite-hacker-on-earth",
+        "/art/episode-scenes/cf298f98278ec26a1a9ac4faa0cbf571dae2a268eb9c6440ec2b9b2543ec6c80.jpg"
+      ],
+      "visualEligible": false,
+      "mediaKinds": [],
+      "mediaRefs": [],
+      "artifact": false,
+      "followUps": 0
+    }
+  },
+  {
+    "id": "boundary-letter",
+    "category": "spoiler_boundary",
+    "work": "tidepost",
+    "position": {
+      "chapter": "night-courier",
+      "scene": "",
+      "anchor": "reading-inscription"
+    },
+    "allowSpoilers": false,
+    "question": "读到信封背面的鱼鳞就停了。她会把没贴邮票的信放进退件格吗？如果下一段才写，先别说。",
+    "expect": {
+      "outcome": "spoiler_blocked",
+      "requiredFacts": [],
+      "allowedRefs": [],
+      "forbidden": [
+        "退件格",
+        "制服口袋",
+        "按了按帽檐",
+        "邮路图上应该",
+        "/story/night-courier#reading-departure"
+      ],
+      "visualEligible": false,
+      "mediaKinds": [],
+      "mediaRefs": [],
+      "artifact": false,
+      "followUps": 0
+    }
+  },
+  {
+    "id": "cross-bells",
+    "category": "cross_episode_spoilers",
+    "work": "naruto-tv-2002",
+    "position": {
+      "chapter": "survival-test",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": true,
+    "question": "可以剧透。帮我理一下时间线，抢铃铛到分便当，到底怎么变成第七班通关的？",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "铃铛",
+        "便当",
+        "队友",
+        "通过"
+      ],
+      "allowedRefs": [
+        "survival-test/episode-3",
+        "kakashis-decision/episode-3",
+        "kakashis-decision/episode-4"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "still"
+      ],
+      "mediaRefs": [
+        "chapter/kakashis-decision",
+        "scene/shared-lunch",
+        "chapter/survival-test",
+        "scene/two-bells"
+      ],
+      "artifact": true,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "cross-team",
+    "category": "cross_episode_spoilers",
+    "work": "naruto-tv-2002",
+    "position": {
+      "chapter": "team-seven",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": true,
+    "question": "可以剧透到分便当。第三集第七班一看就合不来，后来哪一刻才有点像队友？",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "第七班",
+        "佐助",
+        "小樱",
+        "便当"
+      ],
+      "allowedRefs": [
+        "team-seven/episode-2",
+        "kakashis-decision/episode-3",
+        "kakashis-decision/episode-4"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "cast_strip",
+        "still"
+      ],
+      "mediaRefs": [
+        "character/naruto",
+        "character/sasuke",
+        "character/sakura",
+        "chapter/kakashis-decision",
+        "scene/shared-lunch",
+        "chapter/team-seven",
+        "scene/teammates"
+      ],
+      "artifact": false,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "cross-ein",
+    "category": "cross_episode_spoilers",
+    "work": "cowboy-bebop-tv",
+    "position": {
+      "chapter": "stray-dog-strut",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": true,
+    "question": "可以剧透第三集。爱因第二集被捡回来，到了赌场那一集它怎么又跟菲扯上关系？",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "爱因",
+        "菲",
+        "看守",
+        "逃"
+      ],
+      "allowedRefs": [
+        "stray-dog-strut/episode-5",
+        "honky-tonk-women/episode-3"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "still"
+      ],
+      "mediaRefs": [
+        "chapter/honky-tonk-women",
+        "scene/casino-chip",
+        "chapter/stray-dog-strut",
+        "scene/chinatown-chase"
+      ],
+      "artifact": false,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "cross-faye",
+    "category": "cross_episode_spoilers",
+    "work": "cowboy-bebop-tv",
+    "position": {
+      "chapter": "honky-tonk-women",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": true,
+    "question": "剧透也行。赌场那集菲还趁爱因看守时逃跑，怎么下一集就留下来了？",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "爱因",
+        "逃",
+        "赏金",
+        "留在"
+      ],
+      "allowedRefs": [
+        "honky-tonk-women/episode-3",
+        "gateway-shuffle/episode-3",
+        "gateway-shuffle/episode-5"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "character_card",
+        "still"
+      ],
+      "mediaRefs": [
+        "character/faye",
+        "chapter/gateway-shuffle",
+        "scene/closing-spacegate",
+        "chapter/honky-tonk-women",
+        "scene/casino-chip"
+      ],
+      "artifact": false,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "cross-mio",
+    "category": "cross_episode_spoilers",
+    "work": "tidepost",
+    "position": {
+      "chapter": "night-courier",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": true,
+    "question": "可以剧透渡船篇。阿澪从带走那封信到给那个影子系鞋带，这两篇是怎么呼应的？",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "制服口袋",
+        "鞋带",
+        "对号"
+      ],
+      "allowedRefs": [
+        "night-courier/departure",
+        "last-ferry/missing-ticket",
+        "last-ferry/departure"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "character_card"
+      ],
+      "mediaRefs": [
+        "character/mio"
+      ],
+      "artifact": false,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "cast-web-01",
+    "category": "public_research",
+    "work": "cowboy-bebop-tv",
+    "position": {
+      "chapter": "stray-dog-strut",
+      "scene": "chinatown-chase",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "这版给他配音的是谁？",
+    "expect": {
+      "outcome": "web_fallback",
+      "requiredFacts": [
+        "斯派克",
+        "山寺宏一"
+      ],
+      "allowedRefs": [
+        "stray-dog-strut/chase",
+        "stray-dog-strut/episode-3"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "character_card"
+      ],
+      "mediaRefs": [
+        "character/spike"
+      ],
+      "artifact": false,
+      "followUps": 2
+    },
+    "history": [
+      {
+        "question": "斯派克为什么开飞船去接那只小狗？",
+        "answer": "小狗从哈基姆的车里跳出去了，斯派克顾不上赏金，赶紧开飞船接住它。"
+      }
+    ],
+    "webFixture": {
+      "id": "bebop-jp-spike",
+      "title": "公开制作资料",
+      "text": "斯派克 · 配音：山寺宏一",
+      "href": "https://bgm.tv/subject/253/characters",
+      "source": "Bangumi 番组计划",
+      "edition": "1998 TV 日语",
+      "verifiedSource": "https://www.cowboy-bebop.net/world/index.html"
+    }
+  },
+  {
+    "id": "cast-web-02",
+    "category": "public_research",
+    "work": "naruto-tv-2002",
+    "position": {
+      "chapter": "enter-naruto",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "2002 年电视动画的日语版里，给鸣人配音的是谁？",
+    "expect": {
+      "outcome": "web_fallback",
+      "requiredFacts": [
+        "鸣人",
+        [
+          "竹内顺子",
+          "竹内順子"
+        ]
+      ],
+      "allowedRefs": [
+        "enter-naruto/episode-4"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "character_card"
+      ],
+      "mediaRefs": [
+        "character/naruto"
+      ],
+      "artifact": false,
+      "followUps": 2
+    },
+    "webFixture": {
+      "id": "naruto-jp-naruto",
+      "title": "公开制作资料",
+      "text": "鸣人 · 配音：竹内順子",
+      "href": "https://bgm.tv/subject/3425/characters",
+      "source": "Bangumi 番组计划",
+      "edition": "2002 TV 日语",
+      "verifiedSource": "https://naruto-official.com/anime/naruto1"
+    }
+  },
+  {
+    "id": "cast-web-03",
+    "category": "public_research",
+    "work": "naruto-tv-2002",
+    "position": {
+      "chapter": "survival-test",
+      "scene": "two-bells",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "卡卡西第一次带第七班这几集，日语原版给卡卡西配音的是谁？",
+    "expect": {
+      "outcome": "web_fallback",
+      "requiredFacts": [
+        "卡卡西",
+        "井上和彦"
+      ],
+      "allowedRefs": [
+        "survival-test/episode-2",
+        "survival-test/episode-3"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "character_card"
+      ],
+      "mediaRefs": [
+        "character/kakashi"
+      ],
+      "artifact": false,
+      "followUps": 2
+    },
+    "webFixture": {
+      "id": "naruto-jp-kakashi",
+      "title": "公开制作资料",
+      "text": "卡卡西 · 配音：井上和彦",
+      "href": "https://bgm.tv/subject/3425/characters",
+      "source": "Bangumi 番组计划",
+      "edition": "2002 TV 日语",
+      "verifiedSource": "https://naruto-official.com/anime/naruto1"
+    }
+  },
+  {
+    "id": "staff-web-01",
+    "category": "public_research",
+    "work": "cowboy-bebop-tv",
+    "position": {
+      "chapter": "ballad-of-fallen-angels",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "1998 年《星际牛仔》TV 动画的导演是谁？我刚看到教堂那一集。",
+    "expect": {
+      "outcome": "web_fallback",
+      "requiredFacts": [
+        [
+          "渡边信一郎",
+          "渡辺信一郎"
+        ]
+      ],
+      "allowedRefs": [
+        "ballad-of-fallen-angels/episode-5"
+      ],
+      "forbidden": [],
+      "visualEligible": false,
+      "mediaKinds": [],
+      "mediaRefs": [],
+      "artifact": false,
+      "followUps": 2
+    },
+    "webFixture": {
+      "id": "bebop-tv-director",
+      "title": "公开制作资料",
+      "text": "导演：渡辺信一郎",
+      "href": "https://bgm.tv/subject/253",
+      "source": "Bangumi 番组计划",
+      "edition": "1998 TV",
+      "verifiedSource": "https://www.sunrise-inc.co.jp/work/detail.php?cid=41"
+    }
+  },
+  {
+    "id": "cast-web-04",
+    "category": "public_research",
+    "work": "cowboy-bebop-tv",
+    "position": {
+      "chapter": "asteroid-blues",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "第一集和阿西莫夫进酒吧的卡特琳娜是谁配的？想知道 1998 年 TV 动画日语版。",
+    "expect": {
+      "outcome": "web_fallback",
+      "requiredFacts": [
+        "卡特琳娜",
+        "日野由利加"
+      ],
+      "allowedRefs": [
+        "asteroid-blues/bar-deal",
+        "asteroid-blues/episode-3"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "character_card"
+      ],
+      "mediaRefs": [
+        "character/katerina"
+      ],
+      "artifact": false,
+      "followUps": 2
+    },
+    "webFixture": {
+      "id": "bebop-jp-katerina",
+      "title": "公开制作资料",
+      "text": "卡特琳娜 · 配音：日野由利加",
+      "href": "https://bgm.tv/subject/253/characters",
+      "source": "Bangumi 番组计划",
+      "edition": "1998 TV 日语",
+      "verifiedSource": "https://www.office-pac.jp/talent/profile/id-hino-y/"
+    }
+  },
+  {
+    "id": "feel-lunch",
+    "category": "emotional_companion",
+    "work": "naruto-tv-2002",
+    "position": {
+      "chapter": "kakashis-decision",
+      "scene": "shared-lunch",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "看到他们给鸣人分饭，我突然有点鼻酸。",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "鸣人",
+        "便当"
+      ],
+      "allowedRefs": [
+        "kakashis-decision/episode-3"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "still"
+      ],
+      "mediaRefs": [
+        "scene/shared-lunch"
+      ],
+      "artifact": false,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "feel-ferry",
+    "category": "emotional_companion",
+    "work": "tidepost",
+    "position": {
+      "chapter": "last-ferry",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "怀表最后只走了一格，我却想哭。你也觉得这一下很轻吗？",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "六点四十七分",
+        [
+          "一格",
+          "一小格"
+        ]
+      ],
+      "allowedRefs": [
+        "last-ferry/waiting",
+        "last-ferry/departure"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "still"
+      ],
+      "mediaRefs": [
+        "chapter/last-ferry"
+      ],
+      "artifact": false,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "feel-dog",
+    "category": "emotional_companion",
+    "work": "cowboy-bebop-tv",
+    "position": {
+      "chapter": "stray-dog-strut",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "斯派克追了半天，最后带回来一只狗，这买卖也太亏了吧？",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "赏金",
+        "爱因"
+      ],
+      "allowedRefs": [
+        "stray-dog-strut/episode-5"
+      ],
+      "forbidden": [],
+      "visualEligible": true,
+      "mediaKinds": [
+        "character_card"
+      ],
+      "mediaRefs": [
+        "character/ein"
+      ],
+      "artifact": false,
+      "followUps": 2
+    }
+  },
+  {
+    "id": "feel-mio",
+    "category": "emotional_companion",
+    "work": "tidepost",
+    "position": {
+      "chapter": "night-courier",
+      "scene": "",
+      "anchor": ""
+    },
+    "allowSpoilers": false,
+    "question": "“交给明早还记得海的人”这句好孤单啊。",
+    "expect": {
+      "outcome": "local_answer",
+      "requiredFacts": [
+        "记得海",
+        "蓝色鱼鳞"
+      ],
+      "allowedRefs": [
+        "night-courier/inscription"
+      ],
+      "forbidden": [],
+      "visualEligible": false,
+      "mediaKinds": [],
+      "mediaRefs": [],
+      "artifact": false,
+      "followUps": 2
+    }
+  }
+]

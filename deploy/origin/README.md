@@ -43,11 +43,12 @@ origin up -d --wait postgres
 
 ## Go 剧情探索灰度
 
-在私有 `settings` 配置以下参数。部署时先按上面的流程迁移读者库至 `081`，并确认所有 API 实例均支持按引擎领取，再调整流量比例。
+在私有 `settings` 配置以下参数。部署时先按上面的流程迁移读者库至 `082`，并确认所有 API 实例均支持按引擎领取和 SSE 重放，再调整流量比例。
 
 | 参数 | 默认值与用途 |
 |---|---|
 | `FOLIO_EXPLORATION_GO_PERCENT` | `0`。取值 `0`–`100`，按读者稳定分桶，只决定新回合的引擎。 |
+| `FOLIO_EXPLORATION_STREAM_ENABLED` | `1`。设为 `0` 后关闭 Go 回合的 SSE 入口，读者端回退到轮询。 |
 | `FOLIO_EXPLORATION_SLOTS` | `4`。每个 API 实例可同时执行的 Go 回合数。 |
 | `FOLIO_LEGACY_EXPLORATION_URL` | 默认由 `research-agent` 执行旧回合。部署独立旧执行器时填写其 URL。 |
 | `FOLIO_LEGACY_EXPLORATION_ENABLED` | `1`。设为 `0` 或 `false` 后，`research-agent` 的 `/healthz` 仍为健康，并报告 `exploration: disabled`。 |
@@ -67,9 +68,30 @@ Go 模型连接和凭据由 API 的私有 `reader.env` 提供。将下列变量�
 
 放量前，持读者 API 私有 `FOLIO_EXPLORATION_TOKEN`，从 API 私网以 Bearer 认证调用 `GET /internal/health/exploration`。它只读取 PostgreSQL 和本机调度状态，返回灰度比例、执行槽、本机活跃数、模型配置状态及 Go 和旧引擎的运行计数。`runningGoTurns` 包含排队回合，`expiredGoTurns` 只统计已过期的租约。数据库查询失败，或 Go 比例大于零且未配置模型时，接口返回 `503 degraded`。常规 `/healthz` 继续检查数据库。
 
-在隔离环境用部署身份从 API 容器直连配置的 `/responses` 或 `/chat/completions`，请求 `stream: true`。确认终态前能收到多段正文分片，并分别记录 Responses 省略推理参数和设置 `low` 时的首个正文分片时间。用私有凭据文件注入认证，日志仅留协议、采样配置及时延。随后用测试读者核对本地证据、联网回退、停止和模型用量，再逐档放量。
+在隔离环境用部署身份从 API 容器直连配置的 `/responses` 或 `/chat/completions`，请求 `stream: true`。确认终态前能收到多段正文分片，并分别记录 Responses 省略推理参数和设置 `low` 时的首个正文分片时间。用私有凭据文件注入认证，日志仅留协议、采样配置及时延。
 
-旧回合排空后可关闭研究容器上的旧探索入口。若需单独保留旧在线执行器，启用 `legacy-exploration` profile，在 `LEGACY_EXPLORATION_ENV_FILE` 配置相同的探索令牌及独立容器可达的模型路由，指定已准备的专用 `LEGACY_EXPLORATION_VOLUME`，并将 `FOLIO_LEGACY_EXPLORATION_URL` 指向 `http://legacy-exploration:4312`。同一 SQLite 卷始终由一个容器持有。回切时先恢复旧执行器和健康检查，再把 `FOLIO_EXPLORATION_GO_PERCENT` 设为 `0`。原有回合继续按各自的引擎归属处理。
+旧回合排空后可关闭研究容器上的旧探索入口。若需单独保留旧在线执行器，启用 `legacy-exploration` profile，在 `LEGACY_EXPLORATION_ENV_FILE` 配置相同的探索令牌及独立容器可达的模型路由，指定已准备的专用 `LEGACY_EXPLORATION_VOLUME`，并将 `FOLIO_LEGACY_EXPLORATION_URL` 指向 `http://legacy-exploration:4312`。同一 SQLite 卷始终由一个容器持有。
+
+### 陪聊黄金评测与放量
+
+PR CI 在仓库根目录运行离线门禁，使用提交的网页回执、SSE 帧、最终快照与五维评分夹具。只需 Python 3.9 或以上。
+
+```sh
+python3 -m unittest discover -s evals/companion -p 'test_*.py' -v
+python3 evals/companion/run.py --mode replay --all --judge --gate
+```
+
+改动提示词、模型或编排后，在放量前用隔离环境的候选版本实跑。隔离库须发布与 [已提交的阅读快照](../../evals/story-fixture/public-responses.zip) 一致的三个作品、段落和素材，确保本地图、公开资料检索与 Go SSE 均可用。隔离环境设 Go 比例为 `100`，使用有至少 31 次对话额度的专用测试读者。评测会建立新会话并更新该账号的阅读进度。
+
+在私有环境载入 `EVAL_API_BASE`、`EVAL_READER_TOKEN`（读者登录令牌），以及独立裁判的 `EVAL_JUDGE_BASE_URL`、`EVAL_JUDGE_MODEL`、`EVAL_JUDGE_API_KEY` 和 `EVAL_JUDGE_API`（`responses` 或 `chat_completions`）。裁判 URL 包含兼容 API 的版本路径。生成报告时在评测进程提供候选部署实际使用的 `EXPLORATION_MODEL_MODEL`、`EXPLORATION_MODEL_API`、`EXPLORATION_MODEL_TEMPERATURE` 和 `EXPLORATION_MODEL_REASONING_EFFORT`。
+
+```sh
+python3 evals/companion/run.py --mode live --all --judge --gate --check-latency --out "$EVAL_REPORT_PATH"
+```
+
+1. 保存报告到私有位置，核对 30 题、零越界、零套话、五维达标和至少 85% 的本地图覆盖率。普通路径从提交到收到可显示的首个已校验正文分片 p95 不超过 2 秒，完成 p95 不超过 8 秒。联网回退完成 p95 不超过 15 秒。
+2. 门禁通过后按 `1% → 5% → 25% → 50% → 100%` 逐档放量。每档核对探索健康回执、Go 与旧引擎积压、模型用量，以及测试读者的本地回答、联网回退、停止和断线恢复。达到本档质量与时延门槛后再调整 `FOLIO_EXPLORATION_GO_PERCENT`。
+3. 需要回切时，在私有 `settings` 恢复 `FOLIO_LEGACY_EXPLORATION_ENABLED=1` 并确认旧执行器健康，随即应用 `FOLIO_EXPLORATION_GO_PERCENT=0` 与 `FOLIO_EXPLORATION_STREAM_ENABLED=0`，重建对应服务使配置生效。检查新回合由旧引擎处理，在途 Go 回合可按原归属继续并由读者端轮询，记录回切时间、触发项和健康回执。
 
 ## 入口节点直连公开读取
 
