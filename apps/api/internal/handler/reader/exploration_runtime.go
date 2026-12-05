@@ -28,8 +28,7 @@ import (
 )
 
 func explorationEngine(reader string) string {
-	percent, err := strconv.Atoi(os.Getenv("FOLIO_EXPLORATION_GO_PERCENT"))
-	if err == nil && percent > 0 && percent <= 100 {
+	if percent := explorationGoPercent(); percent > 0 {
 		hash := sha256.Sum256([]byte(strings.ToLower(reader)))
 		if binary.BigEndian.Uint64(hash[:8])%100 < uint64(percent) {
 			return "go_v1"
@@ -38,18 +37,29 @@ func explorationEngine(reader string) string {
 	return "legacy_pi"
 }
 
+func explorationGoPercent() int {
+	percent, _ := strconv.Atoi(os.Getenv("FOLIO_EXPLORATION_GO_PERCENT"))
+	if percent < 0 || percent > 100 {
+		return 0
+	}
+	return percent
+}
+
+func ExplorationSlots() int {
+	slots, err := strconv.Atoi(os.Getenv("FOLIO_EXPLORATION_SLOTS"))
+	if err != nil || slots < 1 {
+		return 4
+	}
+	return slots
+}
+
 // TurnExecutor receives the frozen scope and can publish only through its attempt.
 // Execute must return when its context is cancelled.
 type TurnExecutor interface {
 	Execute(context.Context, *TurnExecution) (TurnResult, error)
 }
 
-type TurnResult struct {
-	Outcome      string
-	AnswerStatus string
-	// ErrorCode classifies a failed execution. A generic code is used when empty.
-	ErrorCode string
-}
+type TurnResult = domain.TurnResult
 
 type unavailableTurnExecutor struct{}
 
@@ -417,12 +427,7 @@ func (t *TurnExecution) write(ctx context.Context, terminal bool, change func(pg
 	return err
 }
 
-type ExplorationToolReceipt struct {
-	Dispatch bool
-	ID       int64
-	Status   string
-	Cards    []domain.Card
-}
+type ExplorationToolReceipt = domain.ToolReceipt
 
 // BeginTool records dispatch before its caller starts work. A completed web
 // receipt from a previous attempt may be reused after a new local lookup.

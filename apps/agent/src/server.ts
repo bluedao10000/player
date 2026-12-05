@@ -46,6 +46,7 @@ const appVersion = process.env.APP_VERSION ?? 'dev'
 const startedAt = new Date().toISOString()
 const executionCounters = new ExecutionCounters()
 
+const legacyExplorationEnabled = !['0', 'false'].includes((process.env.FOLIO_LEGACY_EXPLORATION_ENABLED ?? '').trim().toLowerCase())
 let exploration: ReturnType<typeof openExploration> | undefined
 let explorationDegraded = false
 
@@ -84,7 +85,7 @@ function explorationHarness() {
   return exploration
 }
 
-if (process.env.FOLIO_EXPLORATION_TOKEN) {
+if (legacyExplorationEnabled && process.env.FOLIO_EXPLORATION_TOKEN) {
   void explorationHarness().catch(() => console.error('探索运行环境暂不可用'))
 }
 
@@ -92,6 +93,14 @@ const originalScene = storySceneHandler(dirname(path))
 const server = createServer(async (req, res) => {
   if (req.method === 'POST' && req.url === '/internal/story/scene') {
     await originalScene(req, res, process.env.FOLIO_EXPLORATION_TOKEN)
+    return
+  }
+  const pathname = req.url?.split('?', 1)[0]
+  if (!legacyExplorationEnabled && (pathname === '/internal/exploration' || pathname?.startsWith('/internal/exploration/'))) {
+    res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify({
+      code: 'legacy_exploration_disabled',
+      error: 'legacy exploration worker is disabled',
+    }))
     return
   }
   if (req.method === 'POST' && (req.url === '/internal/exploration' || req.url === '/internal/exploration/interrupt')) {
@@ -128,13 +137,14 @@ const server = createServer(async (req, res) => {
     return
   }
   if (req.method === 'GET' && req.url === '/healthz') {
-    if (process.env.FOLIO_EXPLORATION_TOKEN && explorationDegraded) {
+    if (legacyExplorationEnabled && process.env.FOLIO_EXPLORATION_TOKEN && explorationDegraded) {
       res.writeHead(503, { 'Content-Type': 'application/json' })
       res.end(JSON.stringify({ service: 'agent', status: 'degraded', reason: 'exploration_storage_failed' }))
       return
     }
     res.writeHead(200, { 'Content-Type': 'application/json' })
-    res.end(JSON.stringify(health('agent')))
+    const status = health('agent')
+    res.end(JSON.stringify(legacyExplorationEnabled ? status : { ...status, exploration: 'disabled' }))
     return
   }
   if (req.method === 'GET' && req.url === '/internal/status') {

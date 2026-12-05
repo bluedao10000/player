@@ -20,6 +20,8 @@ import (
 	"anime-agent/api/internal/repository/database"
 	queries "anime-agent/api/internal/repository/queries/reader"
 	"anime-agent/api/internal/router"
+	"anime-agent/api/internal/service/aiprovider"
+	"anime-agent/api/internal/service/modelusage"
 )
 
 // Keep the retention task in the API process that owns the reader database.
@@ -54,8 +56,19 @@ func run() error {
 		return err
 	}
 	defer db.Close()
+	var executor reader.TurnExecutor
+	model, err := aiprovider.StreamConfig("EXPLORATION_MODEL")
+	if err == nil {
+		model.Purpose = "content"
+		model.Record = func(ctx context.Context, event modelusage.Event) error {
+			return modelusage.Save(ctx, db, event)
+		}
+		executor = reader.NewExplorationExecutor(model)
+	} else if !errors.Is(err, aiprovider.ErrStreamNotConfigured) {
+		return err
+	}
 	cleanup, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	runtime := reader.NewExplorationRuntime(db, 4, nil)
+	runtime := reader.NewExplorationRuntime(db, reader.ExplorationSlots(), executor)
 	runtimeDone := make(chan struct{})
 	go func() {
 		defer close(runtimeDone)

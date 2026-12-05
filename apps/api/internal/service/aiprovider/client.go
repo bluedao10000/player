@@ -9,8 +9,10 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/netip"
 	"net/url"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 
@@ -23,18 +25,60 @@ type Client struct {
 	key                       string
 	Purpose, Subject, Account string
 	Record                    func(context.Context, modelusage.Event) error
+	stream                    streamOptions
 }
 
 func Config(prefix string) (Client, error) {
-	c := Client{Base: strings.TrimRight(os.Getenv(prefix+"_BASE_URL"), "/"), Model: os.Getenv(prefix + "_MODEL"), Account: os.Getenv(prefix + "_ACCOUNT"), key: os.Getenv(prefix + "_API_KEY")}
-	return validated(c, prefix)
+	return validated(fromEnv(prefix), prefix)
 }
+func fromEnv(prefix string) Client {
+	return Client{Base: strings.TrimRight(os.Getenv(prefix+"_BASE_URL"), "/"), Model: os.Getenv(prefix + "_MODEL"), Account: os.Getenv(prefix + "_ACCOUNT"), key: os.Getenv(prefix + "_API_KEY")}
+}
+
 func validated(c Client, prefix string) (Client, error) {
-	u, err := url.Parse(c.Base)
-	if err != nil || u.Host == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" || (u.Scheme != "https" && !(u.Scheme == "http" && (u.Hostname() == "127.0.0.1" || u.Hostname() == "localhost" || u.Hostname() == "::1"))) || c.Model == "" {
+	if !validEndpoint(c.Base, false) || c.Model == "" {
 		return Client{}, fmt.Errorf("configure %s_BASE_URL and %s_MODEL (HTTPS or local loopback)", prefix, prefix)
 	}
 	return c, nil
+}
+
+func validEndpoint(base string, allowPrivateHTTP bool) bool {
+	u, err := url.Parse(base)
+	if err != nil || u.Hostname() == "" || u.User != nil || u.RawQuery != "" || u.ForceQuery || u.Fragment != "" {
+		return false
+	}
+	if port := u.Port(); port != "" {
+		n, err := strconv.ParseUint(port, 10, 16)
+		if err != nil || n == 0 {
+			return false
+		}
+	}
+	if u.Scheme == "https" {
+		return true
+	}
+	if u.Scheme != "http" {
+		return false
+	}
+	host := u.Hostname()
+	if host == "127.0.0.1" || host == "localhost" || host == "::1" {
+		return true
+	}
+	return allowPrivateHTTP && isPrivateLiteralIP(host)
+}
+
+func isPrivateLiteralIP(host string) bool {
+	ip, err := netip.ParseAddr(host)
+	if err != nil || ip.Zone() != "" || ip.Is4In6() || ip == netip.AddrFrom4([4]byte{169, 254, 169, 254}) {
+		return false
+	}
+	if ip.IsPrivate() { // RFC1918 and IPv6 ULA
+		return true
+	}
+	if !ip.Is4() {
+		return false
+	}
+	octets := ip.As4()
+	return ip.IsLinkLocalUnicast() || octets[0] == 100 && octets[1]&0xc0 == 64 // RFC6598 shared address space
 }
 func TypeSafe() (Client, error) {
 	key := os.Getenv("TYPESAFE_API_KEY")
@@ -52,6 +96,9 @@ func TypeSafe() (Client, error) {
 	return validated(Client{Base: base, Model: model, Account: os.Getenv("TYPESAFE_ACCOUNT"), key: key}, "TYPESAFE")
 }
 func (c Client) Post(ctx context.Context, path string, input, output any, limit int64) (resultErr error) {
+	if !validEndpoint(c.Base, false) {
+		return errors.New("invalid model endpoint for POST (HTTPS or local loopback required)")
+	}
 	body, err := json.Marshal(input)
 	if err != nil {
 		return err

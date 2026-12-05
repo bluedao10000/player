@@ -41,6 +41,36 @@ origin up -d --wait postgres
 7. 安装本目录 [接收包装脚本](receive.sh) 为不可由 SSH 登录身份修改的 forced command，固定 /opt/player 检出与 /etc/player-origin/settings。执行 Docker 的权限等同宿主管理权限，限制为固定命令（专用 restrict 密钥、禁 shell/端口转发，不给通用 Docker socket）。原 receiver 固定查找入口节点容器名和网络，不能直接复制。业务节点沿用[既有 timer](../../apps/sync/ops/reader-release/folio-reader-release.timer)，将配对 service 换成[业务节点发送单元](folio-reader-release.service)。sender.env 只放制作库发布身份 DATABASE_URL 与 READER_PUBLIC_URL；发送容器通过 Docker 网络读制作库及只读原件。PUBLISH_SSH_DIR 内的 ssh_config 以 folio-reader 为别名，HostName 指向仅在私有网桥开放的业务节点接收 sshd，可使用 host.docker.internal 和实际监听端口。指定 /publish 下的 IdentityFile 与 UserKnownHostsFile、IdentitiesOnly yes、StrictHostKeyChecking yes，私钥仅由发送容器 UID 65534 可读。用一次已授权定稿验证段落、iOS、图片 SHA、同定稿重复投递只产生原回执，再启用定时器。
 8. 依照[网络矩阵](../../docs/部署架构.md)接入 PostgreSQL 与图片备份。分别还原并核对发布回执、图片 SHA-256、读者订单和用量。
 
+## Go 剧情探索灰度
+
+在私有 `settings` 配置以下参数。部署时先按上面的流程迁移读者库至 `081`，并确认所有 API 实例均支持按引擎领取，再调整流量比例。
+
+| 参数 | 默认值与用途 |
+|---|---|
+| `FOLIO_EXPLORATION_GO_PERCENT` | `0`。取值 `0`–`100`，按读者稳定分桶，只决定新回合的引擎。 |
+| `FOLIO_EXPLORATION_SLOTS` | `4`。每个 API 实例可同时执行的 Go 回合数。 |
+| `FOLIO_LEGACY_EXPLORATION_URL` | 默认由 `research-agent` 执行旧回合。部署独立旧执行器时填写其 URL。 |
+| `FOLIO_LEGACY_EXPLORATION_ENABLED` | `1`。设为 `0` 或 `false` 后，`research-agent` 的 `/healthz` 仍为健康，并报告 `exploration: disabled`。 |
+
+Go 模型连接和凭据由 API 的私有 `reader.env` 提供。将下列变量写入 `READER_ENV_FILE` 指向的文件。联网检索所需的 `OVERSEAS_PROXY_URL` 也在此文件中配置。
+
+| 参数 | 默认值与用途 |
+|---|---|
+| `EXPLORATION_MODEL_BASE_URL`、`EXPLORATION_MODEL_MODEL` | 两项均留空时停用 Go 模型。启用时同时填写 API 容器可达的模型版本根路径和模型标识。 |
+| `EXPLORATION_MODEL_API_KEY`、`EXPLORATION_MODEL_ACCOUNT` | 私有网关凭据及计量账户。留空时发送无认证请求，计量账户使用 `default`。 |
+| `EXPLORATION_MODEL_API` | `responses`，也可指定 `chat_completions`。 |
+| `EXPLORATION_MODEL_REASONING_EFFORT` | Responses 默认 `low`，支持 `none`、`minimal`、`low`、`medium`、`high`。设为空或 `default` 省略该字段。 |
+| `EXPLORATION_MODEL_TEMPERATURE` | 可选，默认省略。仅在所选模型支持时设置，范围为 `0`–`2`。 |
+| `EXPLORATION_MODEL_ALLOW_PRIVATE_HTTP` | `0`。启用 `1` 后可用 RFC1918、链路本地 IPv4、CGNAT 或 IPv6 ULA 字面地址访问 HTTP 中继。云实例元数据地址禁止作为中继。 |
+
+优先使用 API 容器可达的 HTTPS 模型网关。若宿主机隧道只监听回环地址，在 `exploration-model` 网桥的宿主侧配置专用流式转发，并在防火墙仅允许 API 容器来源。将该私网监听地址和模型 API 根路径写入私有 `reader.env`，启用私网 HTTP 开关。中继保留标准 SSE 分帧并关闭代理缓冲。`model-egress` 继续由研究容器使用。
+
+放量前，持读者 API 私有 `FOLIO_EXPLORATION_TOKEN`，从 API 私网以 Bearer 认证调用 `GET /internal/health/exploration`。它只读取 PostgreSQL 和本机调度状态，返回灰度比例、执行槽、本机活跃数、模型配置状态及 Go 和旧引擎的运行计数。`runningGoTurns` 包含排队回合，`expiredGoTurns` 只统计已过期的租约。数据库查询失败，或 Go 比例大于零且未配置模型时，接口返回 `503 degraded`。常规 `/healthz` 继续检查数据库。
+
+在隔离环境用部署身份从 API 容器直连配置的 `/responses` 或 `/chat/completions`，请求 `stream: true`。确认终态前能收到多段正文分片，并分别记录 Responses 省略推理参数和设置 `low` 时的首个正文分片时间。用私有凭据文件注入认证，日志仅留协议、采样配置及时延。随后用测试读者核对本地证据、联网回退、停止和模型用量，再逐档放量。
+
+旧回合排空后可关闭研究容器上的旧探索入口。若需单独保留旧在线执行器，启用 `legacy-exploration` profile，在 `LEGACY_EXPLORATION_ENV_FILE` 配置相同的探索令牌及独立容器可达的模型路由，指定已准备的专用 `LEGACY_EXPLORATION_VOLUME`，并将 `FOLIO_LEGACY_EXPLORATION_URL` 指向 `http://legacy-exploration:4312`。同一 SQLite 卷始终由一个容器持有。回切时先恢复旧执行器和健康检查，再把 `FOLIO_EXPLORATION_GO_PERCENT` 设为 `0`。原有回合继续按各自的引擎归属处理。
+
 ## 入口节点直连公开读取
 
 使用 Docker Compose 2.33.1 或以上和支持动态上游 DNS 的 Nginx 1.27.3 或以上。先确认业务节点宿主网卡的绑定地址和 80 端口占用。业务节点安全组仅须允许入口节点公网地址的 `/32` 访问 TCP 80。此端口上的连接使用 TLS，证书 SAN 对应 `PUBLIC_READ_TLS_NAME`。准备只供此用途的证书和私钥，分别保存为 `fullchain.pem` 和 `privkey.pem`，并将可验证该证书的 CA 交给入口节点。证书轮换时先在入口节点信任新证书链，再重载业务节点 Nginx 并验证。设置 [.env.example](.env.example) 中的直连变量。

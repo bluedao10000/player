@@ -95,6 +95,9 @@ var (
 	ReplaceExploreAcceptance            = exploration_runtimeQueries["ReplaceExploreAcceptance"]
 	RemoveExploreRuntimeMigration       = exploration_runtimeQueries["RemoveExploreRuntimeMigration"]
 	InsertLegacyExploreTurn             = exploration_runtimeQueries["InsertLegacyExploreTurn"]
+	ExploreRuntimeModelCall             = exploration_runtimeQueries["ExploreRuntimeModelCall"]
+	ExploreRuntimeModelOutcome          = exploration_runtimeQueries["ExploreRuntimeModelOutcome"]
+	ExploreRuntimeTools                 = exploration_runtimeQueries["ExploreRuntimeTools"]
 )
 
 //go:embed growth.queries

@@ -48,6 +48,8 @@ var (
 	GoFinish              = exploration_runtimeQueries["GoFinish"]
 	ListenExplorationStop = exploration_runtimeQueries["ListenExplorationStop"]
 	GoWebSnapshot         = exploration_runtimeQueries["GoWebSnapshot"]
+	GoSearchWork          = exploration_runtimeQueries["GoSearchWork"]
+	ExplorationHealth     = exploration_runtimeQueries["ExplorationHealth"]
 )
 
 //go:embed growth.queries

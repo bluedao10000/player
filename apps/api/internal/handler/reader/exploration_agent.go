@@ -211,7 +211,10 @@ func callExploreAgent(ctx context.Context, path string, body any) (*http.Respons
 	if err != nil {
 		return nil, err
 	}
-	base := strings.TrimRight(os.Getenv("KNOWLEDGE_RESEARCH_URL"), "/")
+	base := strings.TrimRight(strings.TrimSpace(os.Getenv("FOLIO_LEGACY_EXPLORATION_URL")), "/")
+	if base == "" {
+		base = strings.TrimRight(os.Getenv("KNOWLEDGE_RESEARCH_URL"), "/")
+	}
 	if base == "" {
 		base = "http://127.0.0.1:4312"
 	}

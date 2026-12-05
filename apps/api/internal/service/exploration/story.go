@@ -50,6 +50,7 @@ type StoryScope struct {
 	Question         string
 	Snapshot         string
 	StoryAt          *int
+	Chapters         []string // nil uses the legacy published-chapter lookup
 	ValidateSnapshot func(context.Context, pgx.Tx) error
 }
 
@@ -377,11 +378,7 @@ func storyNames(ctx context.Context, tx pgx.Tx, version int64) (map[string]strin
 }
 
 func lookupForPerspective(ctx context.Context, tx pgx.Tx, work, chapter, scene, tool, query string, version int64, anchor string, scope StoryScope, perspective string) ([]candidate, error) {
-	rows, err := tx.Query(ctx, q.ThroughChapter, version, chapter, scope.AllowSpoilers)
-	if err != nil {
-		return nil, err
-	}
-	chapters, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	chapters, err := visibleChapters(ctx, tx, version, chapter, scope)
 	if err != nil {
 		return nil, err
 	}

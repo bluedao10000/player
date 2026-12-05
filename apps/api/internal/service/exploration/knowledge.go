@@ -114,6 +114,9 @@ func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, q
 			return nil, err
 		}
 	}
+	if scope.Chapters != nil && chapter != "" && !slices.Contains(scope.Chapters, chapter) {
+		return nil, pgx.ErrNoRows
+	}
 	scope.AllowSpoilers = scope.AllowSpoilers || anchor == "allow-spoilers"
 	if scope.AllowSpoilers {
 		anchor = ""
@@ -158,16 +161,12 @@ func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, q
 	// already-visible chapters so recurring characters and plot facts remain findable.
 	if scene == "" && chapter != "" && anchor != "unresolved" && !asksForOpening(scope.Question) &&
 		tool != "get_timeline" && (len(queryTerms(query)) > 0 || tool == "resolve_entity" || scope.AllowSpoilers) {
-		chapterRows, err := tx.Query(ctx, queries.ThroughChapter, version, chapter, scope.AllowSpoilers)
+		chapters, err := visibleChapters(ctx, tx, version, chapter, scope)
 		if err != nil {
 			return nil, err
 		}
-		visibleChapters, err := pgx.CollectRows(chapterRows, pgx.RowTo[string])
-		if err != nil {
-			return nil, err
-		}
-		for i := len(visibleChapters) - 1; i >= 0; i-- {
-			slug := visibleChapters[i]
+		for i := len(chapters) - 1; i >= 0; i-- {
+			slug := chapters[i]
 			if slug == chapter {
 				continue
 			}
@@ -189,6 +188,17 @@ func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, q
 		return nil, err
 	}
 	return selectCards(candidates, tool, query), nil
+}
+
+func visibleChapters(ctx context.Context, tx pgx.Tx, version int64, chapter string, scope StoryScope) ([]string, error) {
+	if scope.Chapters != nil {
+		return scope.Chapters, nil
+	}
+	rows, err := tx.Query(ctx, queries.ThroughChapter, version, chapter, scope.AllowSpoilers)
+	if err != nil {
+		return nil, err
+	}
+	return pgx.CollectRows(rows, pgx.RowTo[string])
 }
 
 type candidate struct {

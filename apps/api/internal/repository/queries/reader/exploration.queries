@@ -143,6 +143,8 @@ FROM (
  FROM exploration_turns t JOIN exploration_turns h
  ON (h.reader_id,h.work,h.session_id,h.version_id)=(t.reader_id,t.work,t.session_id,t.version_id)
  WHERE t.run_id=$1 AND h.status='completed' AND (h.created_at,h.run_id)<(t.created_at,t.run_id)
+ AND (t.engine IS DISTINCT FROM 'go_v1' OR
+      (h.engine='go_v1' AND h.outcome IN ('local_answer','web_fallback') AND h.frozen_members=t.frozen_members))
  AND coalesce(h.allow_spoilers,h.reading_anchor='allow-spoilers')=coalesce(t.allow_spoilers,t.reading_anchor='allow-spoilers')
  AND (coalesce(h.effective_chapter,h.chapter),coalesce(h.effective_scene,h.scene))=
      (coalesce(t.effective_chapter,t.chapter),coalesce(t.effective_scene,t.scene))

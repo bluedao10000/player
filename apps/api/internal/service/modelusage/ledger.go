@@ -36,6 +36,12 @@ type Event struct {
 	Resolved       string          `json:"resolved,omitempty"`
 	Usage          json.RawMessage `json:"usage,omitempty"`
 	Images         *int            `json:"images,omitempty"`
+	TextParameters *TextParameters `json:"text_parameters,omitempty"`
+}
+
+type TextParameters struct {
+	ReasoningEffort string   `json:"reasoning_effort,omitempty"`
+	Temperature     *float64 `json:"temperature,omitempty"`
 }
 
 func NewID() string {
@@ -92,8 +98,14 @@ func Save(ctx context.Context, db *pgxpool.Pool, e Event) error {
 		e.Account = "default"
 	}
 	var usage any
-	if raw != nil {
-		usage = usageFields(raw, 0)
+	params := e.TextParameters
+	hasTextParameters := params != nil && (params.ReasoningEffort != "" || params.Temperature != nil)
+	if raw != nil || hasTextParameters {
+		fields := usageFields(raw, 0)
+		if hasTextParameters {
+			fields["request_parameters"] = params
+		}
+		usage = fields
 	}
 	tag, err := db.Exec(ctx, queries.SaveModelCall, e.ID, e.Purpose, e.Operation, e.Subject, e.Endpoint, e.Model, e.Started, e.Finished, e.Outcome, e.Status, e.Request, e.Response, e.Resolved, usage, input, output, total, e.Images, e.Account, e.Size, e.Quality, e.IdempotencyKey)
 	if err != nil || tag.RowsAffected() > 0 {

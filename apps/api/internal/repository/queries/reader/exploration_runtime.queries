@@ -98,3 +98,12 @@ LISTEN folio_exploration_stop
 -- name: GoWebSnapshot
 SELECT id,status,cards FROM exploration_calls
 WHERE run_id=$1 AND attempt=$2 AND tool='search_web' AND query=$3
+
+-- name: GoSearchWork
+SELECT name,edition FROM published_worlds WHERE (slug,version_id)=($1,$2)
+
+-- name: ExplorationHealth
+SELECT count(*) FILTER (WHERE engine='go_v1'),
+ count(*) FILTER (WHERE engine='go_v1' AND lease_until<=statement_timestamp()),
+ count(*) FILTER (WHERE engine IS NULL OR engine='legacy_pi')
+FROM exploration_turns WHERE status='running'

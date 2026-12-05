@@ -44,6 +44,7 @@ func Register(r *gin.Engine, db *pgxpool.Pool, runtime ...*reader.ExplorationRun
 	reader.AdminRoutes(admin, db)
 	billing.PaymentRoutes(r, db)
 	reader.Routes(r, db, runtime...)
+	r.GET("/internal/health/exploration", reader.ExplorationHealth(db, runtime...))
 	knowledge.Routes(r, db)
 	workbench.Routes(r, db, operatorFromBearer)
 	if path := os.Getenv("WORKBENCH_CONTRACT_PATH"); path != "" {
