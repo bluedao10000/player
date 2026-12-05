@@ -14,7 +14,8 @@ import {
 } from '@anime/shared/exploration'
 import type { ChapterCard, CharacterCard, SceneCard, WorldCard, WorldOverview } from '@anime/shared/knowledge'
 import { ReaderRequestError, refresh, request, useAccount } from '../reader/account'
-import { AnswerContent, CitedWebPages, ResearchPanel, searchProgress } from './answer-research'
+import { AnswerContent, CitedWebPages, ResearchPanel } from './answer-research'
+import { AnswerProcess, explorationProgressLabel } from './answer-process'
 import { StoryBranches } from './story-branches'
 import { WorkChat } from './work-chat'
 import './exploration.css'
@@ -41,7 +42,7 @@ type Context = {
 }
 
 const stateLabel = {
-  running: '正在翻剧情…',
+  running: '',
   completed: '',
   interrupted: '已停止',
   failed: '这次没能发出去',
@@ -432,7 +433,7 @@ function ExplorationPanel({
   const composerContext: ComposerContext = {
     scope: dockScope,
     title: dockTitle,
-    status: running ? (searchProgress(running) || stateLabel.running) : attempt && !error ? '正在发送…' : undefined,
+    status: running ? explorationProgressLabel(running) : attempt && !error ? '正在发送…' : undefined,
     turnCount: turns.length,
     onJumpToThread: () => heading.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
     fullChatHref,
@@ -462,10 +463,10 @@ function ExplorationPanel({
           {[...turns].reverse().map((turn) => (
             <article key={turn.id}>
               <h3>{turn.question}</h3>
+              <AnswerProcess turn={turn}/>
               <AnswerContent turn={turn} linkTo={contentHref} paragraphClass="exploration-answer"/>
               <CitedWebPages turn={turn}/>
-              {turn.status === 'running' ? <ChatProgress>{searchProgress(turn) || stateLabel.running}</ChatProgress>
-                : stateLabel[turn.status] && <p className="exploration-meta">{stateLabel[turn.status]}</p>}
+              {stateLabel[turn.status] && <p className="exploration-meta">{stateLabel[turn.status]}</p>}
               {!!turn.research?.length && <details className="exploration-research"><summary>看这次的出处</summary>
                 <ResearchPanel turn={turn} linkTo={contentHref}/>
               </details>}

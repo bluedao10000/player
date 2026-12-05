@@ -1,6 +1,13 @@
 // 同源代理负责身份校验与上游认证，详见仓库 docs/api-contract.md §10。
 export const API_BASE = "/api/v1";
 export const isMockApi = import.meta.env.VITE_API_MODE === "mock";
+export const usesWorkbenchSession = import.meta.env.VITE_WORKBENCH_SESSION === "1";
+
+export function redirectIfSessionExpired(response: Response) {
+  if (usesWorkbenchSession && response.status === 401) {
+    window.location.replace("/login");
+  }
+}
 
 export interface ApiErrorPayload {
   code: string;
@@ -39,6 +46,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
     throw new ApiError(0, { code: "network_error", message: String(e) });
   }
 
+  redirectIfSessionExpired(res);
   const text = await res.text();
   const json: unknown = text ? JSON.parse(text) : null;
 

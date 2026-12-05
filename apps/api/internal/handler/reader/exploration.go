@@ -35,6 +35,7 @@ type exploreTurn struct {
 	LastTool     *string         `json:"lastTool,omitempty"`
 	Artifact     json.RawMessage `json:"artifact,omitempty"`
 	Research     json.RawMessage `json:"research,omitempty"`
+	Process      json.RawMessage `json:"process,omitempty"`
 }
 
 type exploreSession struct {

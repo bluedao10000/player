@@ -4,6 +4,7 @@
 
 | 问题 | 图 | 依据 |
 | --- | --- | --- |
+| 生产环境现在如何运行？ | [生产运维架构](production-ops.html) | 2026-12-05 杭州、广州、Cloudflare 和公网只读核查 |
 | 一集现在怎样走到读者？ | [当前分集生产链](current.html) | sync、Go 知识库服务与 Agent 的现有入口 |
 | 采集要改成什么样？ | [目标采集架构](target-collection.html) | [业务节点定时采集评审](../架构评审-业务节点定时采集.md) §4（待建设） |
 | 哪些路径能跨信任边界？ | [部署与信任边界](deployment-boundaries.html) | [部署架构](../部署架构.md)、`deploy/origin`、`deploy/gateway`（目标拓扑，现网未核对） |
@@ -15,6 +16,7 @@
 | --- | --- | --- |
 | [../architecture.mmd](../architecture.mmd) | 当前技术架构 | 现状 |
 | [deployment.mmd](deployment.mmd) | 当前网络与部署 | 现状 |
+| [production-ops.mmd](production-ops.mmd) · [production-ops-release.mmd](production-ops-release.mmd) | 生产请求路径与内容发布 | 2026-12-05 现网快照 |
 | [target-deployment.mmd](target-deployment.mmd) | 目标部署（合并到业务节点） | 目标 |
 | [media-platform.mmd](media-platform.mmd) | 目标图片架构 | 目标 |
 | [business.mmd](business.mmd) | 知识库构建流程 | 现状 |
@@ -23,7 +25,7 @@
 | [backlog.mmd](backlog.mmd) | 待开发功能 | 计划 |
 | [delivery-2026-11.mmd](delivery-2026-11.mmd) | 2026-11 交付 | 历史 |
 
-每个节点用一行 `%% 节点ID | 职责或验收含义 | 仓库相对源码路径` 记录证据。[离线检查](../check.py)检查链接及源码路径，不依赖生成物。CI 复用下方渲染环境运行 `node docs/diagrams/render.cjs --check`，用 Mermaid 的实际节点逐图核对注释，不写入 SVG、PNG 或图集。
+每个节点用一行 `%% 节点ID | 职责或验收含义 | 仓库相对源码路径` 记录证据。CI 使用[离线检查](../check.py)检查链接及源码路径。需要用 Mermaid 逐图核对实际节点时，在本地使用下方渲染环境运行 `node docs/diagrams/render.cjs --check`。
 
 ## 重绘 Mermaid
 

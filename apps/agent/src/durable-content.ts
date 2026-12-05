@@ -11,14 +11,18 @@ export class PinnedModelUnavailable extends Error {
 // Existing requests keep their model and their committed results. A new step in
 // an existing SQLite conversation can select a different generator or reviewer.
 export async function submitContentStep(harness: Harness, conversation: Conversation, models: Models,
-  agent: AgentChange, requestId: string, content: string, context: Context, guard?: (tx: Tx) => Promise<void>) {
-  let id = await conversation.commit(async tx => {
+  agent: AgentChange, requestId: string, content: string, context: Context, guard?: (tx: Tx) => Promise<void>,
+  onSubmitted?: () => Promise<void>) {
+  const {id: initialId, submitted} = await conversation.commit(async tx => {
     await guard?.(tx)
     const existing = await tx.submissionByRequest(conversation.id, requestId)
-    if (existing) return existing.id
+    if (existing) return {id: existing.id, submitted: false}
     await configure(tx, conversation.id, agent)
-    return conversation.submit(tx, {type:'input', requestId, content, whenBusy:'reject'})
+    const id = await conversation.submit(tx, {type:'input', requestId, content, whenBusy:'reject'})
+    return {id, submitted: true}
   }, context)
+  if (submitted) await onSubmitted?.()
+  let id = initialId
   for (;;) {
     const submission = await harness.submission(id, context)
     if (!submission) throw Error('Pi 请求不存在')

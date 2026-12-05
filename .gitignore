@@ -12,8 +12,14 @@ data/knowledge-archive/
 # Local operator inputs, credentials and state
 # Private domain (.local/site-domain), rendered site builds and operator state
 /.local/
+/deploy/private/
+**/secrets.local/
+**/credentials.local/
 /data/
 *.key
+*.crt
+*.cer
+*.pfx
 *.p12
 *.p8
 *.mobileprovision
@@ -53,10 +59,20 @@ tunnel-token
 !/deploy/model-gateway/
 !/deploy/pg-backup/
 !/deploy/umami/
+!/deploy/workbench/
 settings
 lane.env
 ssh_config
 known_hosts
+kubeconfig
+kubeconfig.yaml
+kubeconfig.yml
+credentials.json
+credentials.yaml
+credentials.yml
+secrets.json
+secrets.yaml
+secrets.yml
 *.local.yaml
 *.local.yml
 !/deploy/compose.local.yml

@@ -71,10 +71,19 @@ SELECT question,chapter,scene FROM exploration_turns WHERE reader_id=$1 AND work
 
 -- name: Turns
 SELECT t.client_id::text,t.question,t.status,t.answer,t.answer_status,t.cards,t.chapter,t.scene,w.revision,
- CASE WHEN t.status='running' THEN (SELECT c.tool FROM exploration_calls c WHERE c.run_id=t.run_id ORDER BY c.id DESC LIMIT 1) END,
+ CASE WHEN t.status='running' THEN (SELECT c.tool FROM exploration_calls c WHERE c.run_id=t.run_id AND c.tool<>'report_progress' ORDER BY c.id DESC LIMIT 1) END,
  t.artifact,(SELECT jsonb_agg(jsonb_build_object('tool',c.tool,'query',c.query,'cards',c.cards,'status',
    CASE WHEN c.status='searching' AND t.status<>'running' THEN CASE WHEN t.status='interrupted' THEN 'interrupted' ELSE 'failed' END ELSE c.status END)
-   ORDER BY c.id) FROM exploration_calls c WHERE c.run_id=t.run_id AND c.tool='search_web')
+   ORDER BY c.id) FROM exploration_calls c WHERE c.run_id=t.run_id AND c.tool='search_web'),
+ (SELECT jsonb_agg(jsonb_strip_nulls(jsonb_build_object('kind',p.kind,'name',p.name,'count',p.count,'status',p.status)) ORDER BY p.id)
+  FROM (SELECT c.id,CASE WHEN c.tool='report_progress' THEN 'stage' ELSE 'lookup' END AS kind,
+    CASE WHEN c.tool='report_progress' THEN c.query ELSE c.tool END AS name,
+    CASE WHEN c.tool<>'report_progress' AND jsonb_typeof(c.cards)='array' THEN jsonb_array_length(c.cards) END AS count,
+    CASE WHEN c.tool<>'report_progress' THEN
+      CASE WHEN c.status='searching' AND t.status<>'running' THEN CASE WHEN t.status='interrupted' THEN 'interrupted' ELSE 'failed' END ELSE c.status END
+    END AS status
+    FROM exploration_calls c WHERE c.run_id=t.run_id
+    ORDER BY c.id DESC LIMIT 32) p)
 FROM exploration_turns t LEFT JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
 WHERE t.reader_id=$1 AND t.work=$2 AND t.session_id=$3 ORDER BY t.created_at,t.run_id
 
@@ -101,8 +110,14 @@ WHERE run_id=$1 AND status='running'
 INSERT INTO exploration_calls(run_id,tool,query,cards,perspective,story_at)
 SELECT run_id,$2,$3,$4::jsonb,$5,$6 FROM exploration_turns WHERE run_id=$1 AND status='running'
 
+-- name: RecordProgress
+INSERT INTO exploration_calls(run_id,tool,query,cards)
+SELECT r.run_id,'report_progress',$2,'[]' FROM exploration_turns r
+WHERE r.run_id=$1 AND r.status='running' AND $2 IS DISTINCT FROM (
+ SELECT c.query FROM exploration_calls c WHERE c.run_id=r.run_id AND c.tool='report_progress' ORDER BY c.id DESC LIMIT 1)
+
 -- name: Evidence
-SELECT cards,tool,status FROM exploration_calls WHERE run_id=$1 ORDER BY id
+SELECT cards,tool,status FROM exploration_calls WHERE run_id=$1 AND tool<>'report_progress' ORDER BY id
 
 -- name: Finish
 UPDATE exploration_turns SET status=$3,answer=$4,cards=$5::jsonb,artifact=$6::jsonb,answer_status=NULLIF($7,''),lease_until=NULL
@@ -125,7 +140,7 @@ INSERT INTO exploration_calls(run_id,tool,query,cards,status)
 SELECT t.run_id,'search_web',$2,'[]','searching' FROM exploration_turns t
 JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
 WHERE t.run_id=$1 AND t.status='running' AND EXISTS(
- SELECT FROM exploration_calls c WHERE c.run_id=t.run_id AND c.tool<>'search_web' AND c.status='completed')
+ SELECT FROM exploration_calls c WHERE c.run_id=t.run_id AND c.tool NOT IN ('search_web','report_progress') AND c.status='completed')
 ON CONFLICT(run_id,query) WHERE tool='search_web' DO UPDATE SET created_at=clock_timestamp()
 WHERE exploration_calls.status='searching' AND exploration_calls.created_at<now()-interval '60 seconds'
 RETURNING id,created_at

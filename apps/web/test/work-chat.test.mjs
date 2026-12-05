@@ -145,7 +145,8 @@ test('the first submission immediately replaces shortcuts with a reply composer 
     assert.equal((html.match(/<textarea/g) ?? []).length, 1)
     assert.match(html, /placeholder="接着聊点什么…"/)
     assert.doesNotMatch(html, /class="wc-shortcuts"|class="wc-welcome"/)
-    assert.match(html, turns.length ? /正在翻剧情/ : /正在发送/)
+    assert.match(html, turns.length ? /正在理解问题/ : /正在发送/)
+    if (turns.length) assert.match(html, /思路与查证/)
   }
 })
 

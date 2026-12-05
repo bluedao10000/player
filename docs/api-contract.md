@@ -495,6 +495,8 @@ npm run dev:workbench
 
 ### 10.3 生产部署
 
+备份机 K3s 的[现网部署](../deploy/workbench/README.md)使用专用进程，直接托管静态文件并注册工作台 Gin 路由。局域网 HTTPS 入口验证运营账号后调用这些路由。
+
 `npm run build:workbench` 生成 `apps/workbench/dist/`。用独立站点托管该目录，工作台以 hash 路由处理页面切换。入口需对页面和 `/api/v1` 都执行运营身份校验，授权后由同源代理添加服务端 Bearer 头。代理应限制到工作台端点，并对 Agent SSE 关闭缓冲、保留长读取超时（如 Nginx 的 `proxy_buffering off` 和 `proxy_read_timeout 300s`）。公开的阅读网关继续封闭工作台路径。
 
 ---

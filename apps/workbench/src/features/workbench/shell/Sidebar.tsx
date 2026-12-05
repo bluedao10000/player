@@ -1,8 +1,9 @@
-import { Activity, Bot, Inbox, Library, Sun } from "lucide-react";
+import { Activity, Bot, Inbox, Library, LogOut, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Switch, SwitchThumb } from "@/ui";
 import { useTheme } from "@/theme/ThemeProvider";
 import { fetchDecisions } from "../data/api";
+import { usesWorkbenchSession } from "../data/client";
 import { useWorkbench } from "../context/WorkbenchContext";
 import type { PageId } from "../types";
 
@@ -50,6 +51,14 @@ export function Sidebar() {
         </a>
       ))}
       <div className="wb-nav-spacer" />
+      {usesWorkbenchSession && (
+        <form method="post" action="/logout">
+          <button className="wb-nav-item wb-logout" type="submit" aria-label="退出登录">
+            <LogOut aria-hidden />
+            <span className="wb-nav-label">退出登录</span>
+          </button>
+        </form>
+      )}
       <div className="wb-user">
         <div>深色主题</div>
         <Switch

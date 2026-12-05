@@ -9,7 +9,8 @@ import { Layout, SectionHeader } from '../post/design'
 import { Icon } from '../post/icons'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerControls } from './chat-composer'
 import { getStoryGuide, readableChapters, scopeOf } from './work-chat-data'
-import { AnswerContent, CitedWebPages, LocalCitations, ResearchPanel, searchProgress } from './answer-research'
+import { AnswerContent, CitedWebPages, LocalCitations, ResearchPanel } from './answer-research'
+import { AnswerProcess } from './answer-process'
 import { AnswerGallery } from './answer-gallery'
 import { nextStoryQuestions } from './answer-materials'
 import { StoryClues, WorkInfo } from './work-chat-panels'
@@ -37,15 +38,6 @@ type Props = {
   send: (value: string, target?: ExplorationPosition) => void
   pending?: ExplorationQuestion
   retry: (turn: ExplorationTurn) => void
-}
-
-const toolProgress: Record<string, string> = {
-  resolve_entity: '正在翻角色和设定…',
-  get_context: '正在翻这一段剧情…',
-  get_relations: '正在理清角色关系…',
-  get_timeline: '正在对时间线…',
-  search_evidence: '正在找对应片段…',
-  get_world_knowledge: '正在查世界观与背景…',
 }
 
 function isGapTurn(turn: ExplorationTurn) {
@@ -399,6 +391,7 @@ export function WorkChat({
             const turnCanExpand = Boolean(latestChapter && (!allowSpoilers || Boolean(turn.scene) || turn.chapter !== latestChapter.slug))
             return <article className="wc-turn" key={turn.id}>
               <p className="wc-user" aria-label="你的问题">{turn.question}</p>
+              <AnswerProcess turn={turn}/>
               {(Boolean(turn.research?.length || turn.cards?.length) || turn.artifact) && <button className="wc-open-research" type="button"
                 aria-label={'看这次的出处：' + turn.question} onClick={event => inspectTurn(turn, event.currentTarget)}>
                 <Icon name="compass" size={15}/>{turn.cards?.length ? '看出处 · ' + turn.cards.length : '看出处'}
@@ -465,8 +458,6 @@ export function WorkChat({
                   </nav>}
                 </div>
               ))}
-              {turn.status === 'running' && <ChatProgress>
-                {searchProgress(turn) || toolProgress[turn.lastTool ?? ''] || '正在翻剧情…'}</ChatProgress>}
               {(turn.status === 'failed' || turn.status === 'interrupted') && <p className="wc-retry">
                 {turn.status === 'failed' ? '这次没能发出去' : '已停止'} <button disabled={locked} onClick={() => retry(turn)}>再问一次</button>
               </p>}

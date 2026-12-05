@@ -21,7 +21,7 @@ import {
 } from '@earendil-works/pi-durable'
 import { openNodeSqliteStorage } from '@earendil-works/pi-durable/storage/sqlite/node'
 import { int, obj, opt, str } from '@earendil-works/pi-schema'
-import type { ExplorationArtifact, ExplorationCard } from '@anime/shared/exploration'
+import type { ExplorationArtifact, ExplorationCard, ExplorationStage } from '@anime/shared/exploration'
 import { allowsPublicResearch, checkedStoryParts, copiesSourcePassage, domainTools, isAssertion, rendererInput, rendererInstructions, renderSegments, reviewedChapterExcerpt, reviewedStoryFacets, sourcePassages,
   storyCriticInstructions, storyGap, storyIntent, storySegments, storySourceInstructions, type Assertion, type DomainTool, type StoryIntent } from './story-intelligence.ts'
 import { makeStoryBrief } from './story-final-brief.ts'
@@ -234,7 +234,29 @@ function createLookupTask(endpoint: URL) {
 }
 const lookups = new WeakMap<Harness, ReturnType<typeof createLookupTask>>()
 type ExplorationModels = {generate: ModelRef; review: ModelRef}
-const contentModels = new WeakMap<Harness, {models: Models; selection: ExplorationModels}>()
+const contentModels = new WeakMap<Harness, {models: Models; selection: ExplorationModels; endpoint: URL}>()
+const progressStage = new WeakMap<Exploration, ExplorationStage>()
+
+async function reportProgress(endpoint: URL, input: Exploration, stage: ExplorationStage, signal: AbortSignal) {
+  if (progressStage.get(input) === stage || signal.aborted) return
+  progressStage.set(input, stage)
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST', redirect: 'error',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + input.toolToken },
+      body: JSON.stringify({ turnId: input.turnId, tool: 'report_progress', query: stage }),
+      signal: AbortSignal.any([signal, AbortSignal.timeout(500)]),
+    })
+    await response.body?.cancel()
+  } catch { /* Progress reporting must not interrupt answering. */ }
+}
+
+function phaseProgress(request: string, role: keyof ExplorationModels): ExplorationStage {
+  if (request.endsWith('/runtime-understanding')) return 'understand'
+  if (!request || request === 'story/collect' || request.endsWith('/brief')) return 'gather'
+  if (role === 'review') return 'check'
+  return 'compose'
+}
 type CollectionSetup = (tx: Parameters<Parameters<Harness['commit']>[0]>[0], id: ConversationId, intent: StoryIntent, question: string, whole: boolean) => Promise<void>
 const configureStory = new WeakMap<Harness, CollectionSetup>()
 const collectionInstructions = [
@@ -295,7 +317,7 @@ export async function openExploration(path: string, models: Models, selection: E
     await configure(tx, id, { tools: tools.filter(t => selected.has(t.name)), instructions: whole ? collectionInstructions +
       '\n先用一个关键词调用 primary。若无匹配，用一次空 query 核实当前范围。空查询仍无结果应立即结束收集，返回 query 与 facets。不要重复同一查询或尝试猜视角标识。原问的不同子问需要不同材料时才查辅助工具。' : collectionInstructions })
   })
-  contentModels.set(harness, {models,selection})
+  contentModels.set(harness, {models,selection,endpoint})
   lookups.set(harness, lookup)
   harness.resume()
   return harness
@@ -325,11 +347,11 @@ function parseAssessment(value: unknown, cards: Map<string, Card>): Assessment |
 
 async function submitPhase(harness: Harness, conversation: Conversation, input: Exploration, requestId: string,
   content: string, signal: AbortSignal, role: keyof ExplorationModels = 'generate') {
-  const {models,selection} = contentModels.get(harness)!
+  const {models,selection,endpoint} = contentModels.get(harness)!
   const result = await submitContentStep(harness, conversation, models, {model:selection[role]}, requestId, content,
     withAbortSignal(signal, ctx), async tx => {
       if ((await tx.doc(turns, input.turnId, null)).cancelled) throw new CancelledTurn()
-    })
+    }, () => reportProgress(endpoint, input, phaseProgress(requestId.slice(input.turnId.length + 1), role), signal))
   if ((await harness.snapshot(turns, input.turnId, ctx))?.cancelled) throw new CancelledTurn()
   if (result.type === 'write' || (result.status !== 'done' && result.reason !== 'turn_limit')) throw Error('探索未完成')
   const answerEntry = result.status === 'done' ? result.answer : undefined
@@ -1014,12 +1036,13 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
   const { workTitle: _title, edition: _edition, ...identity } = scope
   const fingerprint = (value: string) => createHash('sha256').update(value).digest('hex')
   const digest = fingerprint(JSON.stringify(identity))
-  const { conversationId, intent, storyProtocol, completedStory, variant, metadata } = await harness.commit(async (tx) => {
+  const { conversationId, intent, storyProtocol, completedStory, variant, metadata, started } = await harness.commit(async (tx) => {
     const turn = await tx.doc(turns, turnId, null)
     if (turn.cancelled) throw new CancelledTurn()
     if (turn.digest && turn.digest !== digest && turn.digest !== fingerprint(content)) throw new InputError()
     turn.digest = digest
-    if (turn.conversation === null) {
+    const started = turn.conversation === null
+    if (started) {
       const created = await tx.createConversation({ ownership: { kind: 'ownerless' } })
       if (requestedIntent) {
         turn.story = requestedIntent
@@ -1035,7 +1058,7 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
     // A Pi document is a transaction-bound draft. Copy its nested tool list
     // before passing a restored plan to model and renderer conversations.
     const intent = turn.story && { ...turn.story, supporting: [...turn.story.supporting] }
-    return { conversationId: turn.conversation as ConversationId, intent, completedStory:turn.completedStory, storyProtocol:turn.storyProtocol, variant:turn.runtimeVariant ?? 'A',
+    return { conversationId: turn.conversation as ConversationId, intent, completedStory:turn.completedStory, storyProtocol:turn.storyProtocol, variant:turn.runtimeVariant ?? 'A', started,
       metadata: turn.storyMetadata && {castNames:[...turn.storyMetadata.castNames], edition:turn.storyMetadata.edition, workTitle:turn.storyMetadata.workTitle} }
   }, ctx)
   // Keep completed reader-visible paragraphs stable across later editorial updates.
@@ -1046,6 +1069,7 @@ async function answerTurn(harness: Harness, input: Exploration, signal: AbortSig
       return writingGap(!/\p{Script=Han}/u.test(input.question), saved.events)
     return saved
   }
+  if (started) await reportProgress(contentModels.get(harness)!.endpoint, input, 'understand', signal)
   let conversation = await harness.conversation(conversationId, ctx)
   if (!conversation) throw Error('探索回合不存在')
   await conversation.commit(async tx => {

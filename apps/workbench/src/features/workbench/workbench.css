@@ -74,6 +74,13 @@
   background: var(--folio-hover);
 }
 
+.wb-logout {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
 .wb-nav-item[data-active] {
   color: var(--folio-ink);
   font-weight: 550;

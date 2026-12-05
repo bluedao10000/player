@@ -23,3 +23,9 @@ npm run dev:web
 打开 [H5 首页](http://127.0.0.1:4310/)或 [知识库](http://127.0.0.1:4310/knowledge)。模型配置、端口、空库启动及恢复步骤见[运维手册](docs/运维手册.md)。
 
 数据工作台从 `apps/workbench` 独立启动。配置根目录 `.env` 的运营凭据后，运行 `npm run dev:workbench`，打开 [数据工作台](http://127.0.0.1:5199/)。离线演示、构建和联调步骤见[工作台接口契约](docs/api-contract.md#10-联调与部署)。
+
+## 提交到公开仓库
+
+公开配置使用空值、环境变量或示例域名。真实部署地址、账号和运行配置放在 `.local/`、`deploy/private/` 或服务器上，密码和密钥通过部署环境的凭据存储注入。生产专用的匹配值可各占一行写入 `.local/git-sensitive.txt`，由本机检查使用。
+
+每个克隆运行一次 `git config --local core.hooksPath .githooks` 启用提交前检查。手动检查时运行 `python3 tools/check_public_repository.py`，它只读取已暂存的内容。CI 扫描提交中的已跟踪文件。检查输出只标记位置和规则；提交前仍需检查截图、日志和其他附件中的实际信息。

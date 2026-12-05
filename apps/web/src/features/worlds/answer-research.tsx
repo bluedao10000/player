@@ -132,15 +132,6 @@ function searchState(search: WebSearch, turn: ExplorationTurn) {
   return search.cards.length ? search.cards.length + ' 条结果' : '未找到结果'
 }
 
-export function searchProgress(turn: ExplorationTurn) {
-  const search = turn.research?.at(-1)
-  if (!search) return turn.lastTool === 'search_web' ? '正在查网页…' : undefined
-  if (search.status === 'searching') return '正在查网页…'
-  if (search.status === 'failed') return '网页搜索失败'
-  if (search.status === 'interrupted') return '已停止搜索'
-  return search.cards.length ? '找到了相关网页' : '没有找到相关网页'
-}
-
 export function ResearchPanel({ turn, linkTo }: { turn: ExplorationTurn; linkTo: LinkTo }) {
   const searches = turn.research ?? []
   const cited = new Set(turn.cards.map(c => c.id))

@@ -14,6 +14,27 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
   })
   t.after(() => vite.close())
   const { WorkPage, ScenePage } = await vite.ssrLoadModule('/src/features/worlds/pages.tsx')
+  const { AnswerProcess, explorationProgressLabel } = await vite.ssrLoadModule('/src/features/worlds/answer-process.tsx')
+  const activeTurn = {
+    id: 'public-turn', question: '故事背景是怎样的？', chapter: '', scene: '', status: 'running', answer: '', cards: [],
+    lastTool: 'get_context',
+    process: [
+      { kind: 'lookup', name: 'get_world_knowledge', count: 2 },
+      { kind: 'stage', name: 'check' },
+    ],
+  }
+  assert.equal(explorationProgressLabel(activeTurn), '正在核对回答与出处…')
+  const process = renderToStaticMarkup(createElement(AnswerProcess, { turn: activeTurn }))
+  assert.match(process, /思路与查证/)
+  assert.match(process, /<details open="">/)
+  assert.match(process, /查阅世界观与背景/)
+  assert.match(process, /找到 2 条可供核对的资料/)
+  assert.doesNotMatch(process, /get_context|get_world_knowledge/)
+  const reviewed = renderToStaticMarkup(createElement(AnswerProcess, {
+    turn: { ...activeTurn, status: 'completed', answer: '已经回答', answerStatus: 'limited', cards: [{ id: 'source-1' }] },
+  }))
+  assert.doesNotMatch(reviewed, /正在核对回答|<details open=/)
+  assert.match(reviewed, /回答引用了 1 处依据/)
   const work = { slug: 'example-tv', title: '作品名称', edition_label: '电视动画版', href: '/work/example-tv' }
   const chapter = { slug: 'first-episode', title: '第一集', href: work.href + '/chapter/first-episode' }
   const scene = { slug: 'scene-one', title: '第一幕', chapter_slug: chapter.slug, place: '广场', text: '场景正文', href: work.href + '/scene/scene-one' }

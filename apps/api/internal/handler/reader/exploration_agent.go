@@ -70,6 +70,19 @@ func (s service) explorationTool(c *gin.Context) {
 		c.Status(403)
 		return
 	}
+	if in.Tool == "report_progress" {
+		switch in.Query {
+		case "understand", "gather", "compose", "check":
+			if _, err := s.db.Exec(c.Request.Context(), q.Exploration["RecordProgress"], in.TurnID, in.Query); err != nil {
+				unavailable(c)
+				return
+			}
+			c.Status(http.StatusNoContent)
+		default:
+			c.Status(http.StatusBadRequest)
+		}
+		return
+	}
 	if in.Tool == "search_web" {
 		s.searchExplorationWeb(c, in.TurnID, in.Query, domain.SearchWeb)
 		return

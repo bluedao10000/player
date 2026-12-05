@@ -35,12 +35,18 @@ async function setup(t, { storedStoryProtocol, finalStep, runtimeStep, supported
   let notifyCheckpoint
   const checkpoint = new Promise((resolve) => { notifyCheckpoint = resolve })
   const callbacks = []
+  const progress = []
   const modelCalls = []
   const server = createServer(async (req, res) => {
     if (req.url === '/internal/exploration/tools') {
       let body = ''
       for await (const chunk of req) body += chunk
       const call = JSON.parse(body)
+      if (call.tool === 'report_progress') {
+        progress.push({ body: call, authorization: req.headers.authorization })
+        res.writeHead(204).end()
+        return
+      }
       callbacks.push({ body: call, authorization: req.headers.authorization })
       if (transientLookupQuery !== undefined && call.query === transientLookupQuery) {
         transientLookupQuery = undefined
@@ -182,14 +188,14 @@ async function setup(t, { storedStoryProtocol, finalStep, runtimeStep, supported
       turn.story=intent
     },ctx)
   }
-  return { callbacks, modelCalls, checkpoint, post, reopen, seedLegacyStory,
+  return { callbacks, modelCalls, progress, checkpoint, post, reopen, seedLegacyStory,
     storyCheckpoint: turnId => storyTaskCheckpointStore(harness).load(turnId), resume: () => { holdAnswer = false } }
 }
 
 const expected = { answer: card.text, cardIds: [card.id], events: [{ tool, count: 1 }] }
 
 test('authenticated concurrent dispatches reuse one Pi run and the completed receipt survives reopen', { timeout: 10000 }, async (t) => {
-  const { post, reopen, callbacks, modelCalls } = await setup(t)
+  const { post, reopen, callbacks, modelCalls, progress } = await setup(t)
   const body = input()
   assert.equal((await post(body, { token: 'invalid' })).status, 403)
   assert.equal(modelCalls.length, 0)
@@ -205,6 +211,8 @@ test('authenticated concurrent dispatches reuse one Pi run and the completed rec
     authorization: 'Bearer ' + body.toolToken,
     body: { turnId: body.turnId, tool, query: '回到学校' },
   }])
+  assert.deepEqual(progress.map(event => event.body.query).sort(), ['check', 'gather', 'understand'])
+  assert.ok(progress.every(event => event.authorization === 'Bearer ' + body.toolToken && event.body.turnId === body.turnId))
   await reopen()
   assert.deepEqual(await (await post({ ...body, workTitle: "作品", edition: "电视动画" })).json(), expected)
   assert.equal(modelCalls.length, 3)

@@ -9,7 +9,7 @@
  * 断线策略：EventSource 不支持 POST，故用 fetch + ReadableStream 解析；
  * 中断后由调用方决定是否用 GET /agent/runs/:id/events 回放补齐（规格书 §7.6）。
  */
-import { API_BASE } from "../data/client";
+import { API_BASE, redirectIfSessionExpired } from "../data/client";
 import type { ChatArtifact, ContextTag, PageId } from "../types";
 
 export interface AgentRunRequest {
@@ -79,6 +79,7 @@ export function streamAgentRun(req: AgentRunRequest, handlers: AgentStreamHandle
         credentials: "same-origin",
         signal: ctrl.signal,
       });
+      redirectIfSessionExpired(res);
       if (!res.ok || !res.body) {
         throw new Error(`agent run failed: HTTP ${res.status}`);
       }

@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	q "anime-agent/api/internal/repository/queries/reader"
@@ -96,12 +97,37 @@ func TestSearchSnapshotAndAnswerCard(t *testing.T) {
 			t.Fatalf("search: got %d want %d, %s", res.Code, want, res.Body.String())
 		}
 	}
-	search(409)
+	const secret = "answer-card-tests-only-in-isolated-db"
+	t.Setenv("FOLIO_EXPLORATION_TOKEN", secret)
+	progress := func(stage, token string, want int) {
+		t.Helper()
+		raw, err := json.Marshal(map[string]string{"turnId": job.Run, "tool": "report_progress", "query": stage})
+		if err != nil {
+			t.Fatal(err)
+		}
+		res := httptest.NewRecorder()
+		c, _ := gin.CreateTestContext(res)
+		c.Request = httptest.NewRequest(http.MethodPost, "/internal/exploration/tools", strings.NewReader(string(raw)))
+		c.Request.Header.Set("Content-Type", "application/json")
+		c.Request.Header.Set("Authorization", "Bearer "+token)
+		s.explorationTool(c)
+		c.Writer.WriteHeaderNow()
+		if res.Code != want {
+			t.Fatalf("progress stage: got %d want %d", res.Code, want)
+		}
+	}
+	validToken := toolCredential(job.Run, secret)
+	progress("understand", "invalid", 403)
+	progress("arbitrary text", validToken, 400)
+	progress("understand", validToken, 204)
+	progress("understand", validToken, 204)
+	search(409) // A progress event must never count as local evidence for public search.
 	if _, err = db.Exec(ctx, q.Exploration["Record"], job.Run, "get_context", "邮局", []byte("[]")); err != nil {
 		t.Fatal(err)
 	}
 	search(200)
 	search(200)
+	progress("check", validToken, 204)
 	if calls != 1 {
 		t.Fatalf("made %d provider calls", calls)
 	}
@@ -111,7 +137,6 @@ func TestSearchSnapshotAndAnswerCard(t *testing.T) {
 	}))
 	defer server.Close()
 	t.Setenv("KNOWLEDGE_RESEARCH_URL", server.URL)
-	t.Setenv("FOLIO_EXPLORATION_TOKEN", "answer-card-tests-only-in-isolated-db")
 	s.executeExploration(reader, job)
 	rows, err := db.Query(ctx, q.Exploration["Turns"], reader, work, session)
 	if err != nil {
@@ -130,6 +155,14 @@ func TestSearchSnapshotAndAnswerCard(t *testing.T) {
 		json.Unmarshal(turns[0].Research, &research) != nil || len(research) != 1 || research[0].Status != "completed" || research[0].Query != "白帆港 邮局" ||
 		len(research[0].Cards) != 1 || research[0].Cards[0].ID != card.ID {
 		t.Fatalf("invalid stored turn: %+v", turns[0])
+	}
+	var process []struct{ Kind, Name string }
+	if json.Unmarshal(turns[0].Process, &process) != nil || len(process) != 4 ||
+		process[0].Kind != "stage" || process[0].Name != "understand" ||
+		process[1].Kind != "lookup" || process[1].Name != "get_context" ||
+		process[2].Kind != "lookup" || process[2].Name != "search_web" ||
+		process[3].Kind != "stage" || process[3].Name != "check" {
+		t.Fatalf("invalid public process: %s", turns[0].Process)
 	}
 	search(404)
 	fallback := sourceAnswerCard(job.Question, []domain.Card{card})

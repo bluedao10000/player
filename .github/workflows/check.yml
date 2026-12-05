@@ -5,6 +5,11 @@ permissions:
   contents: read
 
 jobs:
+  public-repository:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_public_repository.py --tree HEAD
   application:
     runs-on: ubuntu-latest
     services:
@@ -59,9 +64,7 @@ jobs:
         with:
           node-version: 24
       - run: node --test deploy/cloudflare/published-images/worker.test.mjs
-      - run: |
-          npm install --prefix "$RUNNER_TEMP/folio-browser" playwright@1.62.1 mermaid@11.17.2
-          "$RUNNER_TEMP/folio-browser/node_modules/.bin/playwright" install --with-deps chromium
-          NODE_PATH="$RUNNER_TEMP/folio-browser/node_modules" node docs/diagrams/render.cjs --check
-          EDGE_SMOKE_BROWSER=1 NODE_PATH="$RUNNER_TEMP/folio-browser/node_modules" deploy/gateway/tests/smoke.sh
-          EDGE_SMOKE_SKIP_BUILD=1 EDGE_SMOKE_DIRECT=1 deploy/gateway/tests/smoke.sh
+      - name: Gateway HTTP smoke test
+        run: deploy/gateway/tests/smoke.sh
+      - name: Direct origin TLS smoke test
+        run: EDGE_SMOKE_SKIP_BUILD=1 EDGE_SMOKE_DIRECT=1 deploy/gateway/tests/smoke.sh

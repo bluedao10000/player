@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "check": "tsc --noEmit && stylelint 'src/**/*.css' && node scripts/check-base-imports.mjs",
+    "check": "tsc --project tsconfig.check.json && stylelint 'src/**/*.css' && node scripts/check-base-imports.mjs",
     "test": "playwright test"
   },
   "dependencies": {

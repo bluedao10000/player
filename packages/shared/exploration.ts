@@ -50,9 +50,16 @@ export type ExplorationResearch = {
   cards: ExplorationCard[]
 }
 
+export type ExplorationStage = 'understand' | 'gather' | 'compose' | 'check'
+
+export type ExplorationProcess =
+  | { kind: 'stage'; name: ExplorationStage }
+  | { kind: 'lookup'; name: string; count?: number; status?: ExplorationResearch['status'] }
+
 export type ExplorationTurn = ExplorationQuestion & {
   artifact?: ExplorationArtifact
   research?: ExplorationResearch[]
+  process?: ExplorationProcess[]
   revision?: number
   lastTool?: string
   status: 'running' | 'completed' | 'interrupted' | 'failed'
