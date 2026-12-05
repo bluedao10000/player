@@ -30,12 +30,13 @@ SECRET = re.compile(
     r"-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----|"
     r"\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,}|"
     r"(?:AKIA|ASIA)[A-Z0-9]{16}|xox[baprs]-[A-Za-z0-9-]{12,}|"
-    r"sk_live_[A-Za-z0-9]{20,}|AIza[A-Za-z0-9_-]{35})\b|"
+    r"sk_(?:live|test)_[A-Za-z0-9]{20,}|sk-proj-[A-Za-z0-9_-]{32,}|"
+    r"re_[A-Za-z0-9_]{20,}|AIza[A-Za-z0-9_-]{35})\b|"
     r"\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}"
 )
 CREDENTIAL_ASSIGNMENT = re.compile(
     r"""^\s*(?:-\s*)?["']?[A-Z0-9_]*(?:PASSWORD(?:_HASH)?|PASSWD|PGPASSWORD|"""
-    r"""API_KEY|ACCESS_KEY|CLIENT_SECRET|AUTH_TOKEN|API_TOKEN|PRIVATE_KEY|PGUSER|"""
+    r"""API_KEY|ACCESS_KEY|CLIENT_SECRET|APP_SECRET|AUTH_TOKEN|API_TOKEN|PRIVATE_KEY|PGUSER|"""
     r"""SSH_USER|DEPLOY_USER|WORKBENCH_OPERATOR|KNOWLEDGE_ADMIN_OPERATOR)["']?\s*[:=]\s*(.*)$""",
     re.I,
 )
@@ -82,8 +83,8 @@ def private_path(path):
         path.startswith((".local/", "deploy/private/"))
         or any(part in {"secrets.local", "credentials.local"} for part in Path(path).parts)
         or (name.startswith(".env") and name != ".env.example")
-        or name in {"id_ed25519", "id_rsa", "kubeconfig", "known_hosts", "ssh_config", "tunnel-token", "settings"}
-        or name.endswith((".pem", ".key", ".crt", ".cer", ".p12", ".pfx", ".p8", ".dump", ".local.yaml", ".local.yml"))
+        or name in {"id_ed25519", "id_rsa", "kubeconfig", "known_hosts", "ssh_config", "tunnel-token", "settings", "proxy.env", "runtime.yaml"}
+        or name.endswith((".pem", ".key", ".crt", ".cer", ".p12", ".pfx", ".p8", ".dump", ".local.yaml", ".local.yml", ".local.env", ".local.json", ".secret", ".secrets"))
         or re.fullmatch(r"(?:secrets?|credentials?|kubeconfig)(?:\.local)?\.(?:env|json|ya?ml)", name)
     )
 

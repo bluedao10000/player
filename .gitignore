@@ -7,6 +7,7 @@ dist/
 !.env.example
 data/*.sqlite*
 apps/api/api
+apps/api/egress-proxy
 data/knowledge-archive/
 
 # Local operator inputs, credentials and state
@@ -26,6 +27,10 @@ data/knowledge-archive/
 
 *.env
 *.env.local
+*.local.env
+*.local.json
+*.secret
+*.secrets
 *.pem
 *.dump
 *.sqlite*
@@ -62,6 +67,9 @@ tunnel-token
 !/deploy/workbench/
 settings
 lane.env
+proxy.env
+runtime.yaml
+runtime.yaml.bak-*
 ssh_config
 known_hosts
 kubeconfig
