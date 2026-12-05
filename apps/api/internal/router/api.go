@@ -16,7 +16,7 @@ import (
 	"anime-agent/api/internal/handler/workbench"
 )
 
-func New(db *pgxpool.Pool, logger *zap.Logger) *gin.Engine {
+func New(db *pgxpool.Pool, logger *zap.Logger, runtime ...*reader.ExplorationRuntime) *gin.Engine {
 	engine := gin.New()
 	engine.Use(func(c *gin.Context) {
 		start := time.Now()
@@ -32,18 +32,18 @@ func New(db *pgxpool.Pool, logger *zap.Logger) *gin.Engine {
 		}
 		c.JSON(200, gin.H{"service": "api", "status": "ok"})
 	})
-	Register(engine, db)
+	Register(engine, db, runtime...)
 	return engine
 }
 
 // Register installs public, authenticated reader, and operator routes.
-func Register(r *gin.Engine, db *pgxpool.Pool) {
+func Register(r *gin.Engine, db *pgxpool.Pool, runtime ...*reader.ExplorationRuntime) {
 	admin := adminGroup(r)
 	knowledge.AdminRoutes(admin, db)
 	billing.AdminRoutes(admin, db)
 	reader.AdminRoutes(admin, db)
 	billing.PaymentRoutes(r, db)
-	reader.Routes(r, db)
+	reader.Routes(r, db, runtime...)
 	knowledge.Routes(r, db)
 	workbench.Routes(r, db, operatorFromBearer)
 	if path := os.Getenv("WORKBENCH_CONTRACT_PATH"); path != "" {

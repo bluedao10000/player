@@ -1,7 +1,9 @@
 package reader
 
 import (
+	"bytes"
 	"context"
+	"crypto/sha256"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -22,20 +24,76 @@ type exploreInput struct {
 	Scene         string `json:"scene"`
 	AllowSpoilers bool   `json:"allowSpoilers"`
 }
+type MediaPerson struct {
+	Slug     string `json:"slug"`
+	Name     string `json:"name"`
+	Portrait string `json:"portrait"`
+	Href     string `json:"href"`
+}
+
+type ExplorationMedia struct {
+	ID             string        `json:"id"`
+	Kind           string        `json:"kind"`
+	AfterParagraph int           `json:"afterParagraph"`
+	CardIDs        []string      `json:"cardIds"`
+	Person         *MediaPerson  `json:"person,omitempty"`
+	Line           string        `json:"line,omitempty"`
+	People         []MediaPerson `json:"people,omitempty"`
+	Origin         string        `json:"origin,omitempty"`
+	Image          string        `json:"image,omitempty"`
+	Chapter        string        `json:"chapter,omitempty"`
+	Scene          string        `json:"scene,omitempty"`
+	Block          string        `json:"block,omitempty"`
+	Href           string        `json:"href,omitempty"`
+	Caption        string        `json:"caption,omitempty"`
+	Credit         string        `json:"credit,omitempty"`
+}
+
+type AnswerBinding struct {
+	Paragraph int      `json:"paragraph"`
+	CardIDs   []string `json:"cardIds"`
+}
+
+type CompanionPresentation struct {
+	Media     []ExplorationMedia `json:"media"`
+	Bindings  []AnswerBinding    `json:"bindings"`
+	FollowUps []string           `json:"followUps"`
+}
+
+func (in exploreInput) requestHash() [sha256.Size]byte {
+	// Hash the caller's intent before filling in any session defaults.
+	normalized, _ := json.Marshal(struct {
+		Question      string `json:"question"`
+		Chapter       string `json:"chapter"`
+		Scene         string `json:"scene"`
+		AllowSpoilers bool   `json:"allowSpoilers"`
+	}{strings.TrimSpace(in.Question), in.Chapter, in.Scene, in.AllowSpoilers})
+	return sha256.Sum256(normalized)
+}
+
 type exploreTurn struct {
-	ID           string          `json:"id"`
-	Question     string          `json:"question"`
-	Status       string          `json:"status"`
-	Answer       string          `json:"answer"`
-	AnswerStatus *string         `json:"answerStatus,omitempty"`
-	Cards        json.RawMessage `json:"cards"`
-	Chapter      string          `json:"chapter"`
-	Scene        string          `json:"scene"`
-	Revision     *int            `json:"revision,omitempty"`
-	LastTool     *string         `json:"lastTool,omitempty"`
-	Artifact     json.RawMessage `json:"artifact,omitempty"`
-	Research     json.RawMessage `json:"research,omitempty"`
-	Process      json.RawMessage `json:"process,omitempty"`
+	ID            string              `json:"id"`
+	Question      string              `json:"question"`
+	Status        string              `json:"status"`
+	Answer        string              `json:"answer"`
+	AnswerStatus  *string             `json:"answerStatus,omitempty"`
+	Cards         json.RawMessage     `json:"cards"`
+	Chapter       string              `json:"chapter"`
+	Scene         string              `json:"scene"`
+	Revision      *int                `json:"revision,omitempty"`
+	LastTool      *string             `json:"lastTool,omitempty"`
+	Artifact      json.RawMessage     `json:"artifact,omitempty"`
+	Research      json.RawMessage     `json:"research,omitempty"`
+	Process       json.RawMessage     `json:"process,omitempty"`
+	Outcome       *string             `json:"outcome,omitempty"`
+	ErrorCode     *string             `json:"errorCode,omitempty"`
+	UsedWeb       *bool               `json:"usedWeb,omitempty"`
+	AllowSpoilers *bool               `json:"allowSpoilers,omitempty"`
+	Seq           *string             `json:"seq,omitempty"`
+	Media         *[]ExplorationMedia `json:"media,omitempty"`
+	Bindings      *[]AnswerBinding    `json:"bindings,omitempty"`
+	FollowUps     *[]string           `json:"followUps,omitempty"`
+	StreamVersion *int                `json:"streamVersion,omitempty"`
 }
 
 type exploreSession struct {
@@ -227,22 +285,38 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 		fail(c, 400, "没找到你读到的那一段。")
 		return
 	}
-	session, ok := s.requestExploreSession(c, in)
+	initial := in
+	if submit && in.AllowSpoilers {
+		initial = exploreInput{}
+	}
+	session, ok := s.requestExploreSession(c, initial)
 	if !ok {
 		return
 	}
+	hash := in.requestHash()
+	engine := explorationEngine(reader)
+	enqueued := false
 	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
 		if err := tx.QueryRow(ctx, q.Exploration["LockSession"], reader, work, session.ID).Scan(&session.ID, &session.Chapter, &session.Scene); err != nil {
 			return err
 		}
 		if submit {
 			var question, oldChapter, oldScene string
-			err := tx.QueryRow(ctx, q.Exploration["Replay"], reader, work, session.ID, in.ID).Scan(&question, &oldChapter, &oldScene)
+			var storedHash []byte
+			var oldAllowSpoilers bool
+			err := tx.QueryRow(ctx, q.Exploration["Replay"], reader, work, session.ID, in.ID).
+				Scan(&question, &oldChapter, &oldScene, &storedHash, &oldAllowSpoilers)
 			if !errors.Is(err, pgx.ErrNoRows) {
 				if err != nil {
 					return err
 				}
-				if question != in.Question || (in.Chapter != "" && oldChapter != in.Chapter) ||
+				if storedHash != nil {
+					if !bytes.Equal(hash[:], storedHash) {
+						return errTurnConflict
+					}
+					return nil
+				}
+				if question != in.Question || oldAllowSpoilers != in.AllowSpoilers || (in.Chapter != "" && oldChapter != in.Chapter) ||
 					((in.Chapter != "" || in.Scene != "") && oldScene != in.Scene) {
 					return errTurnConflict
 				}
@@ -260,23 +334,34 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 		}
 		if submit {
 			var anchor string
-			if in.AllowSpoilers {
-				anchor = "allow-spoilers"
-			} else if scene == "" {
+			if scene == "" {
 				err := tx.QueryRow(ctx, q.Exploration["ReadAnchor"], reader, work, chapter, version).Scan(&anchor)
 				if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 					return err
 				}
 			}
-			if err := readerquota.Reserve(ctx, tx, reader); err != nil {
-				return err
-			}
-			tag, err := tx.Exec(ctx, q.Exploration["Submit"], reader, work, session.ID, in.ID, in.Question, chapter, scene, version, anchor)
+			var effectiveChapter, effectiveScene string
+			var members json.RawMessage
+			err := tx.QueryRow(ctx, q.Exploration["FrozenExploreScope"], version, chapter, scene, in.AllowSpoilers, work).
+				Scan(&effectiveChapter, &effectiveScene, &members)
 			if err != nil {
 				return err
 			}
-			if tag.RowsAffected() == 0 {
+			if err := readerquota.Reserve(ctx, tx, reader); err != nil {
+				return err
+			}
+			var run string
+			err = tx.QueryRow(ctx, q.Exploration["Submit"], reader, work, session.ID, in.ID, in.Question, chapter, scene, version,
+				anchor, engine, "conservative", in.AllowSpoilers, hash[:], effectiveChapter, effectiveScene, members).Scan(&run)
+			if errors.Is(err, pgx.ErrNoRows) {
 				return errTurnConflict
+			}
+			if err != nil {
+				return err
+			}
+			enqueued = engine == "go_v1"
+			if in.AllowSpoilers {
+				return nil
 			}
 		}
 		_, err = tx.Exec(ctx, q.Exploration["Position"], reader, work, session.ID, chapter, scene)
@@ -294,6 +379,9 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 		scopeError(c, err)
 		return
 	}
+	if enqueued && s.runtime != nil {
+		s.runtime.wake()
+	}
 	s.respondExploreState(c, session.ID)
 }
 
@@ -307,13 +395,29 @@ func (s service) interruptTurn(c *gin.Context) {
 	if !ok {
 		return
 	}
-	var run string
-	err := s.db.QueryRow(c.Request.Context(), q.Exploration["Interrupt"], c.GetString("reader"), c.Param("work"), session.ID, in.ID).Scan(&run)
-	if err == nil {
-		go interruptAgent(run)
-	} else if !errors.Is(err, pgx.ErrNoRows) {
+	ctx := c.Request.Context()
+	var run, engine string
+	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
+		err := tx.QueryRow(ctx, q.Exploration["Interrupt"], c.GetString("reader"), c.Param("work"), session.ID, in.ID).Scan(&run, &engine)
+		if errors.Is(err, pgx.ErrNoRows) {
+			return nil
+		}
+		if err != nil || engine != "go_v1" {
+			return err
+		}
+		_, err = tx.Exec(ctx, q.Exploration["NotifyExplorationStop"], run)
+		return err
+	})
+	if err != nil {
 		unavailable(c)
 		return
+	}
+	if run != "" {
+		if engine == "legacy_pi" {
+			go interruptAgent(run)
+		} else if s.runtime != nil {
+			s.runtime.cancelRun(run)
+		}
 	}
 	s.respondExploreState(c, session.ID)
 }

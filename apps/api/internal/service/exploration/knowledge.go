@@ -109,8 +109,13 @@ func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, q
 	if expectedVersion != 0 && version != expectedVersion {
 		return nil, pgx.ErrNoRows
 	}
-	allowSpoilers := anchor == "allow-spoilers"
-	if allowSpoilers {
+	if scope.ValidateSnapshot != nil {
+		if err := scope.ValidateSnapshot(ctx, tx); err != nil {
+			return nil, err
+		}
+	}
+	scope.AllowSpoilers = scope.AllowSpoilers || anchor == "allow-spoilers"
+	if scope.AllowSpoilers {
 		anchor = ""
 	}
 	if scene == "" && asksForOpening(scope.Question) {
@@ -150,11 +155,10 @@ func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, q
 	}
 	// When browsing at chapter/work level (not locked to a single scene, unresolved
 	// anchor, or chapter-opening query), allow lookups to also inspect earlier
-	// already-visible chapters up through the reader's current chapter so recurring
-	// characters and earlier plot facts remain findable without crossing spoiler bounds.
+	// already-visible chapters so recurring characters and plot facts remain findable.
 	if scene == "" && chapter != "" && anchor != "unresolved" && !asksForOpening(scope.Question) &&
-		tool != "get_timeline" && (len(queryTerms(query)) > 0 || tool == "resolve_entity" || allowSpoilers) {
-		chapterRows, err := tx.Query(ctx, queries.ThroughChapter, version, chapter)
+		tool != "get_timeline" && (len(queryTerms(query)) > 0 || tool == "resolve_entity" || scope.AllowSpoilers) {
+		chapterRows, err := tx.Query(ctx, queries.ThroughChapter, version, chapter, scope.AllowSpoilers)
 		if err != nil {
 			return nil, err
 		}
@@ -163,11 +167,11 @@ func lookup(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, q
 			return nil, err
 		}
 		for i := len(visibleChapters) - 1; i >= 0; i-- {
-			earlier := visibleChapters[i]
-			if earlier == chapter {
+			slug := visibleChapters[i]
+			if slug == chapter {
 				continue
 			}
-			more, err := scanKnowledge(earlier, "", "", false, false)
+			more, err := scanKnowledge(slug, "", "", false, false)
 			if err != nil {
 				return nil, err
 			}

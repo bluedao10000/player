@@ -81,13 +81,14 @@ func TestReaderStoryBranchLifecycle(t *testing.T) {
 	call(owner, "POST", "/sessions", map[string]string{"id": eventID()}, 200, &other)
 	call(owner, "GET", path+"?session="+other.SessionID, nil, 404, nil)
 	src := eventID()
-	if _, e := db.Exec(ctx, q.Exploration["Submit"], owner.id, "tidepost", session.SessionID, src, "来源", "night-courier", "", root.Branch.Version, ""); e != nil {
+	if _, e := db.Exec(ctx, q.Exploration["Submit"], owner.id, "tidepost", session.SessionID, src, "来源", "night-courier", "", root.Branch.Version, "", nil, nil, nil, nil, nil, nil, nil); e != nil {
 		t.Fatal(e)
 	}
 	var run, question, chapter, scene, anchor, title, edition string
 	var version int64
 	var attempt int
-	if e := db.QueryRow(ctx, q.Exploration["Claim"], owner.id, "tidepost", session.SessionID).Scan(&run, &question, &chapter, &scene, &version, &anchor, &attempt, &title, &edition); e != nil {
+	var allowSpoilers bool
+	if e := db.QueryRow(ctx, q.Exploration["Claim"], owner.id, "tidepost", session.SessionID).Scan(&run, &question, &chapter, &scene, &version, &anchor, &attempt, &title, &edition, &allowSpoilers); e != nil {
 		t.Fatal(e)
 	}
 	card := exploration.Card{ID: fmt.Sprintf("tidepost/%d/night-courier/evidence/one", version), Kind: "evidence", Title: "船票", Text: "她捏紧了票。", Source: "第一章", Href: "/story/a"}

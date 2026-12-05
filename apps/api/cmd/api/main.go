@@ -2,9 +2,13 @@ package main
 
 import (
 	"context"
+	"errors"
 	"log"
 	"net"
+	"net/http"
 	"os"
+	"os/signal"
+	"syscall"
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -50,15 +54,41 @@ func run() error {
 		return err
 	}
 	defer db.Close()
-	cleanup, stop := context.WithCancel(context.Background())
-	defer stop()
+	cleanup, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	runtime := reader.NewExplorationRuntime(db, 4, nil)
+	runtimeDone := make(chan struct{})
+	go func() {
+		defer close(runtimeDone)
+		runtime.Run(cleanup)
+	}()
+	defer func() {
+		stop()
+		<-runtimeDone
+	}()
 	go reader.ResumeExplorations(cleanup, db)
 	go reader.ResumeStoryScenes(cleanup, db)
 	if os.Getenv("FOLIO_ANALYTICS_ENV") != "" {
 		go expireReaderEvents(cleanup, db, logger)
 	}
 	cfg := config.LoadAPI()
-	return router.New(db, logger).Run(net.JoinHostPort(cfg.Host, cfg.Port))
+	server := &http.Server{Addr: net.JoinHostPort(cfg.Host, cfg.Port), Handler: router.New(db, logger, runtime)}
+	done := make(chan error, 1)
+	go func() { done <- server.ListenAndServe() }()
+	select {
+	case err := <-done:
+		return err
+	case <-cleanup.Done():
+		shutdown, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		if err := server.Shutdown(shutdown); err != nil {
+			return err
+		}
+		err := <-done
+		if errors.Is(err, http.ErrServerClosed) {
+			return nil
+		}
+		return err
+	}
 }
 func main() {
 	if err := run(); err != nil {

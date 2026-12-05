@@ -56,6 +56,25 @@ export type ExplorationProcess =
   | { kind: 'stage'; name: ExplorationStage }
   | { kind: 'lookup'; name: string; count?: number; status?: ExplorationResearch['status'] }
 
+export type MediaPerson = { slug: string; name: string; portrait: string; href: string }
+
+type MediaBase = { id: string; afterParagraph: number; cardIds: string[] }
+
+export type ExplorationMedia = MediaBase & (
+  | { kind: 'character_card'; person: MediaPerson; line?: string }
+  | { kind: 'cast_strip'; people: MediaPerson[] }
+  | { kind: 'still'; origin: 'scene' | 'pick' | 'chapter'; image: string;
+      chapter: string; scene?: string; block?: string; href: string; caption: string; credit?: string }
+)
+
+export type AnswerBinding = { paragraph: number; cardIds: string[] }
+
+export type CompanionPresentation = {
+  media: ExplorationMedia[]
+  bindings: AnswerBinding[]
+  followUps: string[]
+}
+
 export type ExplorationTurn = ExplorationQuestion & {
   artifact?: ExplorationArtifact
   research?: ExplorationResearch[]
@@ -63,6 +82,14 @@ export type ExplorationTurn = ExplorationQuestion & {
   revision?: number
   lastTool?: string
   status: 'running' | 'completed' | 'interrupted' | 'failed'
+  outcome?: 'local_answer' | 'spoiler_blocked' | 'scope_consent_required' | 'web_fallback' | 'no_evidence' | 'runtime_error'
+  errorCode?: string
+  usedWeb?: boolean
+  seq?: string
+  streamVersion?: 1
+  media?: ExplorationMedia[]
+  bindings?: AnswerBinding[]
+  followUps?: string[]
   answerStatus?: 'full' | 'limited' | 'gap'
   answer: string
   cards: ExplorationCard[]

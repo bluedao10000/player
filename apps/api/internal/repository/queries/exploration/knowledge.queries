@@ -199,8 +199,8 @@ WITH chapters AS (
  UNION ALL
  SELECT slug,first_episode FROM published_extensions WHERE v=$1
 )
-SELECT c.slug FROM chapters c JOIN chapters here ON here.slug=$2
-WHERE c.ordinal < here.ordinal OR c.slug=here.slug
+SELECT c.slug FROM chapters c
+WHERE $3::boolean OR c.slug=$2 OR c.ordinal<(SELECT min(ordinal) FROM chapters WHERE slug=$2)
 ORDER BY c.ordinal,c.slug
 
 -- name: Perspective

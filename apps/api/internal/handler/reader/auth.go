@@ -23,10 +23,16 @@ import (
 	mailer "anime-agent/api/internal/service/reader"
 )
 
-type service struct{ db *pgxpool.Pool }
+type service struct {
+	db      *pgxpool.Pool
+	runtime *ExplorationRuntime
+}
 
-func Routes(r *gin.Engine, db *pgxpool.Pool) {
-	s := service{db}
+func Routes(r *gin.Engine, db *pgxpool.Pool, runtime ...*ExplorationRuntime) {
+	s := service{db: db}
+	if len(runtime) > 0 {
+		s.runtime = runtime[0]
+	}
 	g := r.Group("/api/v1/reader", func(c *gin.Context) {
 		c.Header("Cache-Control", "private, no-store")
 		c.Header("X-Robots-Tag", "noindex")

@@ -32,21 +32,20 @@ type previousAnswer struct {
 	Artifact json.RawMessage `json:"artifact,omitempty"`
 }
 type exploreJob struct {
-	Run       string           `json:"turnId"`
-	Work      string           `json:"work"`
-	WorkTitle string           `json:"workTitle,omitempty"`
-	Edition   string           `json:"edition,omitempty"`
-	CastNames []string         `json:"castNames,omitempty"`
+	Run           string           `json:"turnId"`
+	Work          string           `json:"work"`
+	WorkTitle     string           `json:"workTitle,omitempty"`
+	Edition       string           `json:"edition,omitempty"`
+	CastNames     []string         `json:"castNames,omitempty"`
 	Chapter       string           `json:"chapter"`
 	Scene         string           `json:"scene"`
 	Question      string           `json:"question"`
 	AllowSpoilers bool             `json:"allowSpoilers,omitempty"`
 	History       []previousAnswer `json:"history"`
-	ToolToken string           `json:"toolToken"`
-	version   int64
-	anchor    string
-	sessionID string
-	attempt   int
+	ToolToken     string           `json:"toolToken"`
+	version       int64
+	anchor        string
+	attempt       int
 }
 
 // Only Gin resolves the scope. The callback credential can read one running turn.
@@ -74,8 +73,13 @@ func (s service) explorationTool(c *gin.Context) {
 	if in.Tool == "report_progress" {
 		switch in.Query {
 		case "understand", "gather", "compose", "check":
-			if _, err := s.db.Exec(c.Request.Context(), q.Exploration["RecordProgress"], in.TurnID, in.Query); err != nil {
+			var active bool
+			if err := s.db.QueryRow(c.Request.Context(), q.Exploration["RecordProgress"], in.TurnID, in.Query).Scan(&active); err != nil {
 				unavailable(c)
+				return
+			}
+			if !active {
+				c.Status(http.StatusNotFound)
 				return
 			}
 			c.Status(http.StatusNoContent)
@@ -89,15 +93,24 @@ func (s service) explorationTool(c *gin.Context) {
 		return
 	}
 	ctx := c.Request.Context()
-	var version int64
-	var work, chapter, scene, anchor string
+	var job ExplorationJob
 	scope := domain.StoryScope{Perspective: in.Perspective, StoryAt: in.StoryAt}
-	err := s.db.QueryRow(ctx, q.Exploration["Scope"], in.TurnID).Scan(&work, &chapter, &scene, &version, &anchor, &scope.Question, &scope.Snapshot)
+	err := s.db.QueryRow(ctx, q.Exploration["Scope"], in.TurnID).Scan(
+		&job.Work, &job.EffectiveChapter, &job.EffectiveScene, &job.Version, &job.ReadingAnchor, &scope.Question,
+		&scope.Snapshot, &job.AllowSpoilers, &job.Chapter, &job.Scene, &job.Members,
+	)
 	if err != nil {
 		scopeError(c, err)
 		return
 	}
-	cards, err := domain.LookupStoryAt(ctx, s.db, work, chapter, scene, in.Tool, in.Query, version, anchor, scope)
+	scope.AllowSpoilers = job.AllowSpoilers
+	if job.Members != nil {
+		scope.ValidateSnapshot = func(ctx context.Context, tx pgx.Tx) error {
+			return job.validateScope(ctx, tx)
+		}
+	}
+	cards, err := domain.LookupStoryAt(ctx, s.db, job.Work, job.EffectiveChapter, job.EffectiveScene, in.Tool, in.Query,
+		job.Version, job.ReadingAnchor, scope)
 	if errors.Is(err, domain.ErrUnknownTool) {
 		c.Status(400)
 		return
@@ -137,16 +150,15 @@ func (s service) explorationTool(c *gin.Context) {
 }
 
 func (s service) dispatchTurn(ctx context.Context, reader, work, sessionID string) error {
-	job := exploreJob{Work: work, sessionID: sessionID}
-	err := s.db.QueryRow(ctx, q.Exploration["Claim"], reader, work, sessionID).Scan(&job.Run, &job.Question, &job.Chapter, &job.Scene, &job.version, &job.anchor, &job.attempt, &job.WorkTitle, &job.Edition)
+	job := exploreJob{Work: work}
+	err := s.db.QueryRow(ctx, q.Exploration["Claim"], reader, work, sessionID).Scan(&job.Run, &job.Question, &job.Chapter, &job.Scene, &job.version, &job.anchor, &job.attempt, &job.WorkTitle, &job.Edition, &job.AllowSpoilers)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil
 	}
 	if err != nil {
 		return err
 	}
-	job.AllowSpoilers = job.anchor == "allow-spoilers"
-	go s.executeExploration(reader, job)
+	go s.executeExploration(job)
 	return nil
 }
 
@@ -155,7 +167,7 @@ func ResumeExplorations(ctx context.Context, db *pgxpool.Pool) {
 	if len(os.Getenv("FOLIO_EXPLORATION_TOKEN")) < 32 {
 		return
 	}
-	s := service{db}
+	s := service{db: db}
 	ticker := time.NewTicker(5 * time.Second)
 	defer ticker.Stop()
 	for {
@@ -220,10 +232,10 @@ func interruptAgent(run string) {
 	}
 }
 
-func (s service) executeExploration(reader string, job exploreJob) {
+func (s service) executeExploration(job exploreJob) {
 	ctx, cancel := context.WithTimeout(context.Background(), 150*time.Second)
 	defer cancel()
-	reply, retry, err := s.runExploration(ctx, reader, job)
+	reply, retry, err := s.runExploration(ctx, job)
 	writeCtx, done := context.WithTimeout(context.Background(), 5*time.Second)
 	defer done()
 	if retry && job.attempt < 4 {
@@ -255,8 +267,8 @@ func (s service) executeExploration(reader string, job exploreJob) {
 	}
 }
 
-func (s service) runExploration(ctx context.Context, reader string, job exploreJob) (explorationReply, bool, error) {
-	rows, err := s.db.Query(ctx, q.Exploration["History"], reader, job.Work, job.sessionID, job.Chapter, job.Scene, job.version, job.anchor)
+func (s service) runExploration(ctx context.Context, job exploreJob) (explorationReply, bool, error) {
+	rows, err := s.db.Query(ctx, q.Exploration["History"], job.Run)
 	if err != nil {
 		return explorationReply{}, true, err
 	}

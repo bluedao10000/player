@@ -45,10 +45,12 @@ func fitsTool(tool, predicate string) bool {
 // A viewpoint requested by the reader applies to *all* callbacks for the turn.
 // An ambiguous pronoun cannot authorize the model to choose a better-informed character.
 type StoryScope struct {
-	Perspective string
-	Question    string
-	Snapshot    string
-	StoryAt     *int
+	AllowSpoilers    bool
+	Perspective      string
+	Question         string
+	Snapshot         string
+	StoryAt          *int
+	ValidateSnapshot func(context.Context, pgx.Tx) error
 }
 
 func LookupStoryAt(ctx context.Context, db *pgxpool.Pool, work, chapter, scene, tool, query string, version int64, anchor string, scope StoryScope) ([]Card, error) {
@@ -375,7 +377,7 @@ func storyNames(ctx context.Context, tx pgx.Tx, version int64) (map[string]strin
 }
 
 func lookupForPerspective(ctx context.Context, tx pgx.Tx, work, chapter, scene, tool, query string, version int64, anchor string, scope StoryScope, perspective string) ([]candidate, error) {
-	rows, err := tx.Query(ctx, q.ThroughChapter, version, chapter)
+	rows, err := tx.Query(ctx, q.ThroughChapter, version, chapter, scope.AllowSpoilers)
 	if err != nil {
 		return nil, err
 	}

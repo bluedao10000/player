@@ -27,6 +27,29 @@ var (
 	RevokeSession             = emailQueries["RevokeSession"]
 )
 
+//go:embed exploration_runtime.queries
+var exploration_runtimeSource string
+
+var exploration_runtimeQueries = resources.Statements(exploration_runtimeSource)
+
+var (
+	GoClaim               = exploration_runtimeQueries["GoClaim"]
+	GoRecoverLost         = exploration_runtimeQueries["GoRecoverLost"]
+	GoActive              = exploration_runtimeQueries["GoActive"]
+	GoRenew               = exploration_runtimeQueries["GoRenew"]
+	GoLock                = exploration_runtimeQueries["GoLock"]
+	GoStillOwned          = exploration_runtimeQueries["GoStillOwned"]
+	GoBeginTool           = exploration_runtimeQueries["GoBeginTool"]
+	GoBeginWeb            = exploration_runtimeQueries["GoBeginWeb"]
+	GoUsedWeb             = exploration_runtimeQueries["GoUsedWeb"]
+	GoEndTool             = exploration_runtimeQueries["GoEndTool"]
+	GoEvidence            = exploration_runtimeQueries["GoEvidence"]
+	GoPublish             = exploration_runtimeQueries["GoPublish"]
+	GoFinish              = exploration_runtimeQueries["GoFinish"]
+	ListenExplorationStop = exploration_runtimeQueries["ListenExplorationStop"]
+	GoWebSnapshot         = exploration_runtimeQueries["GoWebSnapshot"]
+)
+
 //go:embed growth.queries
 var growthSource string
 

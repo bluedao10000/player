@@ -78,7 +78,7 @@ func knowledgeHorizon(ctx context.Context, tx pgx.Tx, version int64, currentChap
 	if len(chapters) != 1 || !visible[chapters[0]] {
 		return nil, true, nil
 	}
-	rows, err = tx.Query(ctx, q.ThroughChapter, version, chapters[0])
+	rows, err = tx.Query(ctx, q.ThroughChapter, version, chapters[0], false)
 	if err != nil {
 		return nil, true, err
 	}

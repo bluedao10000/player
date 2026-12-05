@@ -21,7 +21,7 @@ import (
 func TestSearchSnapshotAndAnswerCard(t *testing.T) {
 	db := testsupport.Database(t)
 	ctx := context.Background()
-	s := service{db}
+	s := service{db: db}
 	const work = "empty-published-work"
 	if err := knowledge.Sweep(ctx, db, "tidepost-original", true, false); err != nil {
 		t.Fatal(err)
@@ -55,11 +55,11 @@ func TestSearchSnapshotAndAnswerCard(t *testing.T) {
 	if err = db.QueryRow(ctx, q.Exploration["InitialSession"], reader, work, chapter, "").Scan(&session, &storedChapter, &scene); err != nil {
 		t.Fatal(err)
 	}
-	job := exploreJob{Work: work, sessionID: session}
-	if _, err = db.Exec(ctx, q.Exploration["Submit"], reader, work, session, eventID(), "邮局原著作者是哪位？", chapter, "", version, ""); err != nil {
+	job := exploreJob{Work: work}
+	if _, err = db.Exec(ctx, q.Exploration["Submit"], reader, work, session, eventID(), "邮局原著作者是哪位？", chapter, "", version, "", nil, nil, nil, nil, nil, nil, nil); err != nil {
 		t.Fatal(err)
 	}
-	if err = db.QueryRow(ctx, q.Exploration["Claim"], reader, work, session).Scan(&job.Run, &job.Question, &job.Chapter, &job.Scene, &job.version, &job.anchor, &job.attempt, &job.WorkTitle, &job.Edition); err != nil {
+	if err = db.QueryRow(ctx, q.Exploration["Claim"], reader, work, session).Scan(&job.Run, &job.Question, &job.Chapter, &job.Scene, &job.version, &job.anchor, &job.attempt, &job.WorkTitle, &job.Edition, &job.AllowSpoilers); err != nil {
 		t.Fatal(err)
 	}
 	card := domain.Card{ID: "web/verified", Kind: "web", Title: "公开访谈", Text: "由港口邮局投递。", Href: "https://example.org/interview", Source: "采访记录"}
@@ -137,7 +137,7 @@ func TestSearchSnapshotAndAnswerCard(t *testing.T) {
 	}))
 	defer server.Close()
 	t.Setenv("KNOWLEDGE_RESEARCH_URL", server.URL)
-	s.executeExploration(reader, job)
+	s.executeExploration(job)
 	rows, err := db.Query(ctx, q.Exploration["Turns"], reader, work, session)
 	if err != nil {
 		t.Fatal(err)

@@ -77,6 +77,26 @@ var (
 	ReadCompletenessResults              = completenessQueries["ReadCompletenessResults"]
 )
 
+//go:embed exploration_runtime.queries
+var exploration_runtimeSource string
+
+var exploration_runtimeQueries = resources.Statements(exploration_runtimeSource)
+
+var (
+	ExploreRuntimeRun                   = exploration_runtimeQueries["ExploreRuntimeRun"]
+	ExpireExploreRuntimeLease           = exploration_runtimeQueries["ExpireExploreRuntimeLease"]
+	ExploreRuntimeReceipt               = exploration_runtimeQueries["ExploreRuntimeReceipt"]
+	ExploreRuntimeQuota                 = exploration_runtimeQueries["ExploreRuntimeQuota"]
+	ExploreRuntimeProgressReceipt       = exploration_runtimeQueries["ExploreRuntimeProgressReceipt"]
+	ExploreRuntimeAbandonedPresentation = exploration_runtimeQueries["ExploreRuntimeAbandonedPresentation"]
+	ExploreRuntimeListeners             = exploration_runtimeQueries["ExploreRuntimeListeners"]
+	ExploreSameEpisodeChapter           = exploration_runtimeQueries["ExploreSameEpisodeChapter"]
+	ExploreSiblingEvidence              = exploration_runtimeQueries["ExploreSiblingEvidence"]
+	ReplaceExploreAcceptance            = exploration_runtimeQueries["ReplaceExploreAcceptance"]
+	RemoveExploreRuntimeMigration       = exploration_runtimeQueries["RemoveExploreRuntimeMigration"]
+	InsertLegacyExploreTurn             = exploration_runtimeQueries["InsertLegacyExploreTurn"]
+)
+
 //go:embed growth.queries
 var growthSource string
 

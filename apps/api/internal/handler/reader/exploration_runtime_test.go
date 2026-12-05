@@ -1,0 +1,730 @@
+package reader
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"errors"
+	"net/http"
+	"net/http/httptest"
+	"slices"
+	"strings"
+	"sync"
+	"sync/atomic"
+	"testing"
+	"time"
+
+	"anime-agent/api/internal/repository/database"
+	q "anime-agent/api/internal/repository/queries/reader"
+	domain "anime-agent/api/internal/service/exploration"
+	"anime-agent/api/internal/service/knowledge"
+	"anime-agent/api/internal/testsupport"
+	fixture "anime-agent/api/internal/testsupport/fixtures"
+	"github.com/gin-gonic/gin"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
+)
+
+type explorationTestAPI struct {
+	db            *pgxpool.Pool
+	ctx           context.Context
+	router        *gin.Engine
+	reader, token string
+}
+
+func newExplorationTestAPI(t *testing.T, seedTidepost bool) explorationTestAPI {
+	t.Helper()
+	api := explorationTestAPI{db: testsupport.Database(t), ctx: context.Background(), router: gin.New()}
+	t.Setenv("FOLIO_EXPLORATION_GO_PERCENT", "100")
+	t.Setenv("FOLIO_EXPLORATION_TOKEN", "")
+	if seedTidepost {
+		if err := knowledge.Sweep(api.ctx, api.db, "tidepost-original", true, false); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := pgx.BeginFunc(api.ctx, api.db, func(tx pgx.Tx) error {
+		if err := tx.QueryRow(api.ctx, q.FindOrCreateReader, "runtime-fixture@example.invalid").Scan(&api.reader); err != nil {
+			return err
+		}
+		var err error
+		api.token, err = newSession(api.ctx, tx, api.reader)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	Routes(api.router, api.db)
+	return api
+}
+
+func (a explorationTestAPI) request(method, path string, in exploreInput) *httptest.ResponseRecorder {
+	data, _ := json.Marshal(in)
+	req := httptest.NewRequest(method, "/api/v1/reader/exploration/"+path, bytes.NewReader(data))
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Authorization", "Bearer "+a.token)
+	req.Header.Set("X-Reader-ID", a.reader)
+	out := httptest.NewRecorder()
+	a.router.ServeHTTP(out, req)
+	return out
+}
+
+type exploreTestSnapshot struct {
+	SessionID, Chapter, Scene string
+	Turns                     []exploreTurn
+}
+
+func exploreTestResponse(t *testing.T, w *httptest.ResponseRecorder, want int) (out exploreTestSnapshot) {
+	t.Helper()
+	if w.Code != want {
+		t.Fatalf("response %d, want %d: %s", w.Code, want, w.Body)
+	}
+	if want == 200 {
+		if err := json.Unmarshal(w.Body.Bytes(), &out); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return out
+}
+
+func (a explorationTestAPI) submit(t *testing.T, session string) string {
+	t.Helper()
+	in := exploreInput{ID: eventID(), Question: "是谁来到邮局？"}
+	exploreTestResponse(t, a.request("POST", "tidepost?session="+session, in), 200)
+	return in.ID
+}
+
+type exploreTestState struct {
+	run, engine, status, answer  string
+	owner, outcome, code, policy *string
+	attempt                      int
+	finished, usedWeb            bool
+	presentation                 *CompanionPresentation
+	leaseUntil                   *time.Time
+}
+
+func (a explorationTestAPI) state(t *testing.T, id string) (out exploreTestState) {
+	t.Helper()
+	if err := a.db.QueryRow(a.ctx, fixture.ExploreRuntimeRun, id).
+		Scan(&out.run, &out.engine, &out.attempt, &out.owner, &out.status, &out.outcome, &out.code,
+			&out.answer, &out.finished, &out.usedWeb, &out.presentation, &out.leaseUntil, &out.policy); err != nil {
+		t.Fatal(err)
+	}
+	return out
+}
+
+func (a explorationTestAPI) exec(t *testing.T, query string, args ...any) {
+	t.Helper()
+	if _, err := a.db.Exec(a.ctx, query, args...); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestExplorationRuntimeBucketingAndProjection(t *testing.T) {
+	t.Setenv("FOLIO_EXPLORATION_GO_PERCENT", "invalid")
+	if explorationEngine("fixture") != "legacy_pi" {
+		t.Fatal("invalid setting enabled the Go executor")
+	}
+	t.Setenv("FOLIO_EXPLORATION_GO_PERCENT", "50")
+	count := 0
+	for range 200 {
+		id := eventID()
+		engine := explorationEngine(id)
+		if engine != explorationEngine(strings.ToUpper(id)) {
+			t.Fatal("reader ID case changed the bucket")
+		}
+		if engine == "go_v1" {
+			count++
+		}
+	}
+	if count < 50 || count > 150 {
+		t.Fatalf("unexpected 50%% allocation: %d", count)
+	}
+	input := exploreInput{Question: "  邮局？ \n"}
+	if input.requestHash() != (exploreInput{Question: "邮局？"}).requestHash() {
+		t.Fatal("the question hash did not normalize whitespace")
+	}
+	for _, changed := range []exploreInput{
+		{Question: "渡口？"}, {Question: "邮局？", Chapter: "night-courier"},
+		{Question: "邮局？", Scene: "unstamped-letter"}, {Question: "邮局？", AllowSpoilers: true},
+	} {
+		if input.requestHash() == changed.requestHash() {
+			t.Fatalf("input changes did not change the hash: %+v", changed)
+		}
+	}
+	card := domain.Card{ID: "receipt/scene", Kind: "scene", Text: "收到一封信"}
+	presentation := &CompanionPresentation{Media: []ExplorationMedia{{ID: "still", Kind: "still", AfterParagraph: 1, CardIDs: []string{card.ID}}}}
+	_, media, err := explorationProjection("第一段。", []domain.Card{card}, presentation, json.RawMessage("[]"), [][]domain.Card{{card}})
+	if err != nil || !bytes.Contains(media, []byte(`"bindings":[],"followUps":[]`)) {
+		t.Fatalf("projection: %s, %v", media, err)
+	}
+	altered := card
+	altered.Text = "不是收据中的正文"
+	if _, _, err := explorationProjection("第一段。", []domain.Card{altered}, presentation, json.RawMessage("[]"), [][]domain.Card{{card}}); err == nil {
+		t.Fatal("a forged card was accepted")
+	}
+	if _, _, err := explorationProjection("第一段。", nil, presentation, json.RawMessage("[]"), nil); err == nil {
+		t.Fatal("media referenced an unpublished card")
+	}
+	twoParagraphs := "\r\n第一段。\r\n继续第一段。\r\n \r\n\r\n第二段。\r\n\r\n"
+	mediaItem := presentation.Media[0]
+	mediaItem.AfterParagraph = 2
+	presentation.Media[0] = mediaItem
+	if _, _, err := explorationProjection(twoParagraphs, []domain.Card{card}, presentation, json.RawMessage("[]"), [][]domain.Card{{card}}); err != nil {
+		t.Fatalf("second paragraph unavailable: %v", err)
+	}
+	for _, invalid := range []ExplorationMedia{
+		{ID: mediaItem.ID, Kind: mediaItem.Kind, AfterParagraph: 2, CardIDs: []string{}},
+		{Kind: mediaItem.Kind, AfterParagraph: 2, CardIDs: mediaItem.CardIDs},
+		{ID: mediaItem.ID, Kind: "unknown", AfterParagraph: 2, CardIDs: mediaItem.CardIDs},
+		{ID: mediaItem.ID, Kind: mediaItem.Kind, AfterParagraph: 3, CardIDs: mediaItem.CardIDs},
+	} {
+		presentation.Media[0] = invalid
+		if _, _, err := explorationProjection(twoParagraphs, []domain.Card{card}, presentation, json.RawMessage("[]"), [][]domain.Card{{card}}); err == nil {
+			t.Fatalf("invalid media was accepted: %+v", invalid)
+		}
+	}
+	for _, invalid := range []*CompanionPresentation{
+		{Bindings: []AnswerBinding{{Paragraph: 1, CardIDs: []string{}}}},
+		{FollowUps: []string{"接下来呢？"}},
+	} {
+		answer := ""
+		if len(invalid.Bindings) > 0 {
+			answer = "第一段。"
+		}
+		if _, _, err := explorationProjection(answer, nil, invalid, json.RawMessage("[]"), nil); err == nil {
+			t.Fatalf("invalid presentation was accepted: %+v", invalid)
+		}
+	}
+}
+
+func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
+	a := newExplorationTestAPI(t, true)
+	t.Setenv("FOLIO_READER_AI_QUOTA", "enabled")
+	const work = "tidepost"
+	initial := exploreTestResponse(t, a.request("GET", work, exploreInput{}), 200)
+	session := "?session=" + initial.SessionID
+	first := exploreInput{ID: eventID(), Question: "  之前发生了什么？ ", Chapter: "night-courier", Scene: "unstamped-letter", AllowSpoilers: true}
+	var replies [2]*httptest.ResponseRecorder
+	var group sync.WaitGroup
+	for i := range replies {
+		group.Go(func() { replies[i] = a.request("POST", work+session, first) })
+	}
+	group.Wait()
+	for _, response := range replies {
+		state := exploreTestResponse(t, response, 200)
+		if len(state.Turns) != 1 {
+			t.Fatalf("expected one replayed turn: %s", response.Body)
+		}
+		turn := state.Turns[0]
+		if state.Chapter != initial.Chapter || state.Scene != initial.Scene ||
+			turn.Chapter != first.Chapter || turn.Scene != first.Scene || turn.AllowSpoilers == nil || !*turn.AllowSpoilers ||
+			turn.Media == nil || len(*turn.Media) != 0 || turn.Bindings == nil || turn.FollowUps == nil || turn.StreamVersion != nil {
+			t.Fatalf("unexpected frozen response: %s", response.Body)
+		}
+	}
+	if state := a.state(t, first.ID); state.engine != "go_v1" || state.attempt != 0 ||
+		state.policy == nil || *state.policy != "conservative" {
+		t.Fatalf("unexpected queued state: %+v", state)
+	}
+	var used int
+	if err := a.db.QueryRow(a.ctx, fixture.ExploreRuntimeQuota, a.reader).Scan(&used); err != nil || used != 1 {
+		t.Fatalf("replay quota=%d err=%v", used, err)
+	}
+	for _, update := range []func(*exploreInput){
+		func(in *exploreInput) { in.AllowSpoilers = false },
+		func(in *exploreInput) { in.Chapter = "last-ferry" },
+		func(in *exploreInput) { in.Scene = "" },
+		func(in *exploreInput) { in.Question = "另一个问题" },
+	} {
+		changed := first
+		update(&changed)
+		exploreTestResponse(t, a.request("POST", work+session, changed), 409)
+	}
+
+	runtime := NewExplorationRuntime(a.db, 1, nil)
+	job := explTestClaim(t, a, runtime)
+	if !job.AllowSpoilers || job.EffectiveScene != "" || job.EffectiveChapter == first.Chapter || len(job.Members) < 2 {
+		t.Fatalf("unexpected effective scope: %+v", job)
+	}
+	turn := explTestExecution(t, a, runtime, job)
+	if err := turn.Publish("全集答复", nil, nil); err != nil {
+		t.Fatal(err)
+	}
+	if err := turn.finish(a.ctx, TurnResult{Outcome: "local_answer", AnswerStatus: "full"}); err != nil {
+		t.Fatal(err)
+	}
+
+	exploreTestResponse(t, a.request("POST", work+"/position"+session, exploreInput{Chapter: first.Chapter, Scene: first.Scene}), 200)
+	next := exploreInput{ID: eventID(), Question: "只聊我读过的地方"}
+	exploreTestResponse(t, a.request("POST", work+session, next), 200)
+	second := a.state(t, next.ID)
+	rows, err := a.db.Query(a.ctx, q.Exploration["History"], second.run)
+	if err != nil {
+		t.Fatal(err)
+	}
+	history, err := pgx.CollectRows(rows, pgx.RowToStructByPos[previousAnswer])
+	if err != nil || len(history) != 0 {
+		t.Fatalf("full range polluted protected history: %v, %v", history, err)
+	}
+	exploreTestResponse(t, a.request("POST", work+"/position"+session, exploreInput{Chapter: "last-ferry"}), 200)
+	snap := exploreTestResponse(t, a.request("POST", work+session, next), 200)
+	if snap.Chapter != "last-ferry" || snap.Turns[1].Chapter != first.Chapter || snap.Turns[1].Scene != first.Scene {
+		t.Fatalf("replay used the latest position: %+v", snap)
+	}
+}
+
+func TestExplorationRuntimeUpgradeLegacyNullRows(t *testing.T) {
+	a := newExplorationTestAPI(t, true)
+	initial := exploreTestResponse(t, a.request("GET", "tidepost", exploreInput{}), 200)
+	version, chapter, err := domain.ResolveVersion(a.ctx, a.db, "tidepost", initial.Chapter, initial.Scene)
+	if err != nil {
+		t.Fatal(err)
+	}
+	a.exec(t, fixture.RemoveExploreRuntimeMigration)
+	id := eventID()
+	a.exec(t, fixture.InsertLegacyExploreTurn, a.reader, initial.SessionID, id, version, "历史问题", chapter, initial.Scene, "历史答复", "")
+	spoilerID := eventID()
+	a.exec(t, fixture.InsertLegacyExploreTurn, a.reader, initial.SessionID, spoilerID, version, "全集问题", chapter, initial.Scene, "全集答复", "allow-spoilers")
+	upgraded, err := database.Open(a.ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	upgraded.Close()
+	path := "tidepost?session=" + initial.SessionID
+	first := exploreTestResponse(t, a.request("POST", path, exploreInput{ID: id, Question: "历史问题"}), 200)
+	if len(first.Turns) != 2 || first.Turns[0].Answer != "历史答复" || first.Turns[0].Media != nil ||
+		first.Turns[0].Outcome != nil || first.Turns[0].AllowSpoilers != nil {
+		t.Fatalf("legacy snapshot changed: %+v", first)
+	}
+	exploreTestResponse(t, a.request("POST", path, exploreInput{ID: id, Question: "改过的问题"}), 409)
+	exploreTestResponse(t, a.request("POST", path, exploreInput{ID: id, Question: "历史问题", AllowSpoilers: true}), 409)
+	exploreTestResponse(t, a.request("POST", path, exploreInput{ID: spoilerID, Question: "全集问题", AllowSpoilers: true}), 200)
+	exploreTestResponse(t, a.request("POST", path, exploreInput{ID: spoilerID, Question: "全集问题"}), 409)
+}
+
+func TestExplorationRuntimeFrozenAcceptance(t *testing.T) {
+	a := newExplorationTestAPI(t, false)
+	a.exec(t, fixture.SeedOpsSyncRuns)
+	a.exec(t, fixture.SeedOpsWorlds)
+	a.exec(t, fixture.SeedCompletenessExamples)
+	const work = "cowboy-bebop-tv"
+	var version int64
+	if err := a.db.QueryRow(a.ctx, fixture.CowboyPublishedVersion).Scan(&version); err != nil {
+		t.Fatal(err)
+	}
+	a.exec(t, fixture.ExploreSameEpisodeChapter, version)
+	a.exec(t, fixture.ExploreSiblingEvidence, version)
+	var effective, scene string
+	var members []FrozenExploreMember
+	if err := a.db.QueryRow(a.ctx, q.Exploration["FrozenExploreScope"], version, "cb-chapter-2", "", false, work).
+		Scan(&effective, &scene, &members); err != nil {
+		t.Fatal(err)
+	}
+	for _, member := range members {
+		if member.Chapter == "phase2-extension-10" {
+			t.Fatal("parallel chapter entered protected scope")
+		}
+	}
+	input := exploreInput{ID: eventID(), Question: "已经发布了什么？", Chapter: "cb-chapter-2", AllowSpoilers: true}
+	exploreTestResponse(t, a.request("POST", work, input), 200)
+	r := NewExplorationRuntime(a.db, 1, nil)
+	job := explTestClaim(t, a, r)
+	var native, extension *int64
+	for _, member := range job.Members {
+		if member.Chapter == "cb-chapter-2" && member.Episode == 10 {
+			native = member.AcceptanceID
+		}
+		if member.Chapter == "phase2-extension-10" && member.Episode == 10 {
+			extension = member.AcceptanceID
+		}
+	}
+	if native == nil || extension == nil || *native != *extension {
+		t.Fatalf("whole scope failed to freeze same-numbered members: %+v", job.Members)
+	}
+	for _, allowSpoilers := range []bool{false, true} {
+		cards, err := domain.LookupStoryAt(a.ctx, a.db, work, job.EffectiveChapter, job.EffectiveScene, "get_context",
+			"Cowboy scene 2 Same episode sibling evidence", version, "", domain.StoryScope{AllowSpoilers: allowSpoilers})
+		if err != nil {
+			t.Fatal(err)
+		}
+		hasChapter := func(slug string) bool {
+			return slices.ContainsFunc(cards, func(card domain.Card) bool { return strings.Contains(card.ID, "/"+slug+"/") })
+		}
+		if !hasChapter("cb-chapter-2") || hasChapter("phase2-extension-10") != allowSpoilers {
+			t.Fatalf("sibling lookup with spoilers=%t: %+v", allowSpoilers, cards)
+		}
+	}
+	protected := job
+	protected.AllowSpoilers, protected.EffectiveChapter, protected.EffectiveScene, protected.Members = false, effective, scene, members
+	if err := protected.validateScope(a.ctx, a.db); err != nil {
+		t.Fatalf("protected native scope did not validate: %v", err)
+	}
+	a.exec(t, fixture.ReplaceExploreAcceptance)
+	if err := protected.validateScope(a.ctx, a.db); !errors.Is(err, pgx.ErrNoRows) {
+		t.Fatalf("native publication drift was accepted: %v", err)
+	}
+	execution := explTestExecution(t, a, r, job)
+	result, err := execution.run(exploreTestExecutor(func(context.Context, *TurnExecution) (TurnResult, error) {
+		t.Error("executor received a scope with a replaced publication")
+		return TurnResult{}, nil
+	}))
+	if err == nil || result.ErrorCode != "scope_changed" {
+		t.Fatalf("publication drift was accepted: %+v %v", result, err)
+	}
+}
+
+type exploreTestExecutor func(context.Context, *TurnExecution) (TurnResult, error)
+
+func (f exploreTestExecutor) Execute(ctx context.Context, run *TurnExecution) (TurnResult, error) {
+	return f(ctx, run)
+}
+
+func explTestClaim(t *testing.T, a explorationTestAPI, r *ExplorationRuntime) ExplorationJob {
+	t.Helper()
+	rows, err := a.db.Query(a.ctx, q.GoClaim, r.owner, 1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	job, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByPos[ExplorationJob])
+	if err != nil {
+		t.Fatal(err)
+	}
+	return job
+}
+
+func explTestExecution(t *testing.T, a explorationTestAPI, r *ExplorationRuntime, job ExplorationJob) *TurnExecution {
+	t.Helper()
+	ctx, cancel := context.WithCancel(a.ctx)
+	t.Cleanup(cancel)
+	return &TurnExecution{Job: job, db: a.db, owner: r.owner, key: job.key(), ctx: ctx, cancel: cancel}
+}
+
+func explTestWait[T any](t *testing.T, ch <-chan T) T {
+	t.Helper()
+	select {
+	case value := <-ch:
+		return value
+	case <-time.After(5 * time.Second):
+		t.Fatal("timed out waiting for an exploration worker")
+		var zero T
+		return zero
+	}
+}
+
+func TestExplorationRuntimeTwoWorkersAndStop(t *testing.T) {
+	a := newExplorationTestAPI(t, true)
+	session := exploreTestResponse(t, a.request("GET", "tidepost", exploreInput{}), 200).SessionID
+	id := a.submit(t, session)
+
+	// Even a valid legacy callback credential cannot see or write a Go run.
+	queued := a.state(t, id)
+	legacy := service{db: a.db}
+	if err := legacy.recoverExplorations(a.ctx); err != nil {
+		t.Fatal(err)
+	}
+	if state := a.state(t, id); state.attempt != 0 || state.owner != nil {
+		t.Fatalf("legacy recovery acquired the Go turn: %+v", state)
+	}
+	t.Setenv("FOLIO_EXPLORATION_TOKEN", strings.Repeat("x", 32))
+	for _, tool := range []string{"report_progress", "get_context", "search_web"} {
+		in, _ := json.Marshal(map[string]string{"TurnID": queued.run, "Tool": tool, "Query": "gather"})
+		req := httptest.NewRequest("POST", "/internal/exploration/tools", bytes.NewReader(in))
+		req.Header.Set("Authorization", "Bearer "+toolCredential(queued.run, strings.Repeat("x", 32)))
+		out := httptest.NewRecorder()
+		a.router.ServeHTTP(out, req)
+		if out.Code != http.StatusNotFound {
+			t.Fatalf("legacy %s got %d: %s", tool, out.Code, out.Body)
+		}
+	}
+
+	type started struct {
+		turn    *TurnExecution
+		receipt ExplorationToolReceipt
+	}
+	attempts := make(chan started, 2)
+	canceled := make(chan error, 2)
+	var executions atomic.Int32
+	executor := exploreTestExecutor(func(ctx context.Context, turn *TurnExecution) (TurnResult, error) {
+		executions.Add(1)
+		receipt, err := turn.BeginTool("get_context", "邮局")
+		if err != nil {
+			canceled <- err
+			return TurnResult{}, err
+		}
+		attempts <- started{turn, receipt}
+		<-ctx.Done()
+		canceled <- ctx.Err()
+		return TurnResult{}, ctx.Err()
+	})
+	ownerCtx, stop := context.WithCancel(a.ctx)
+	listenCtx, stopListening := context.WithCancel(ownerCtx)
+	config := a.db.Config()
+	listenerName := "explore-stop-" + id
+	config.ConnConfig.RuntimeParams["application_name"] = listenerName
+	workerDB, err := pgxpool.NewWithConfig(a.ctx, config)
+	if err != nil {
+		stop()
+		t.Fatal(err)
+	}
+	t.Cleanup(workerDB.Close)
+	workers := []*ExplorationRuntime{
+		NewExplorationRuntime(workerDB, 1, executor),
+		NewExplorationRuntime(workerDB, 1, executor),
+	}
+	var runners sync.WaitGroup
+	for _, worker := range workers {
+		runners.Go(func() { worker.listen(listenCtx) })
+	}
+	t.Cleanup(func() {
+		stop()
+		runners.Wait()
+		for _, worker := range workers {
+			worker.workers.Wait()
+		}
+	})
+	listenerWait, cancel := context.WithTimeout(a.ctx, 5*time.Second)
+	defer cancel()
+	tick := time.NewTicker(10 * time.Millisecond)
+	defer tick.Stop()
+	for {
+		var listening int
+		if err := a.db.QueryRow(listenerWait, fixture.ExploreRuntimeListeners, listenerName, q.ListenExplorationStop).Scan(&listening); err != nil {
+			t.Fatal(err)
+		}
+		if listening == len(workers) {
+			break
+		}
+		select {
+		case <-tick.C:
+		case <-listenerWait.Done():
+			t.Fatal("workers did not start listening for Stop")
+		}
+	}
+
+	// Claim concurrently with only the listeners running, so the cancellation
+	// cannot come from the active-state scan.
+	var claims sync.WaitGroup
+	for _, worker := range workers {
+		claims.Go(func() { worker.claim(ownerCtx) })
+	}
+	claims.Wait()
+	first := explTestWait(t, attempts)
+	path := "tidepost/interrupt?session=" + session
+	deadline := time.NewTimer(500 * time.Millisecond)
+	defer deadline.Stop()
+	stopped := make(chan *httptest.ResponseRecorder, 1)
+	go func() { stopped <- a.request("POST", path, exploreInput{ID: id}) }()
+	select {
+	case err := <-canceled:
+		if !errors.Is(err, context.Canceled) {
+			t.Fatalf("remote Stop did not cancel execution: %v", err)
+		}
+	case <-deadline.C:
+		t.Fatal("LISTEN/NOTIFY did not cancel execution within 500ms")
+	}
+	snap := exploreTestResponse(t, explTestWait(t, stopped), 200)
+	if retry := exploreTestResponse(t, a.request("POST", path, exploreInput{ID: id}), 200); snap.Turns[0].Status != "interrupted" || retry.Turns[0].Status != "interrupted" {
+		t.Fatalf("Stop responses: %+v / %+v", snap, retry)
+	}
+	state := a.state(t, id)
+	if state.attempt != 1 || state.owner != nil || !state.finished || state.answer != "" || executions.Load() != 1 {
+		t.Fatalf("unexpected stopped state or duplicate claim: %+v executions=%d", state, executions.Load())
+	}
+	var status, code string
+	var finished bool
+	if err := a.db.QueryRow(a.ctx, fixture.ExploreRuntimeReceipt, first.receipt.ID).Scan(&status, &code, &finished); err != nil ||
+		status != "failed" || code != "cancelled" || !finished {
+		t.Fatalf("Stop did not close the tool: %s %s %t %v", status, code, finished, err)
+	}
+	if err := first.turn.finish(a.ctx, TurnResult{Outcome: "no_evidence"}); !errors.Is(err, ErrExplorationLeaseLost) {
+		t.Fatalf("late Finish returned %v", err)
+	}
+
+	// With the notification deliberately omitted, the active-state scan still cancels the execution.
+	stopListening()
+	runners.Wait()
+	for _, worker := range workers {
+		runners.Go(func() { worker.Run(ownerCtx) })
+	}
+	nextID := a.submit(t, session)
+	next := explTestWait(t, attempts)
+	var run, engine string
+	if err := a.db.QueryRow(a.ctx, q.Exploration["Interrupt"], a.reader, "tidepost", session, nextID).Scan(&run, &engine); err != nil ||
+		run != next.turn.Job.Run || engine != "go_v1" {
+		t.Fatalf("fixture interruption failed: %s %s %v", run, engine, err)
+	}
+	if err := explTestWait(t, canceled); !errors.Is(err, context.Canceled) {
+		t.Fatalf("active-state scan did not cancel execution: %v", err)
+	}
+}
+
+func TestExplorationRuntimeTakeoverAndFinishRace(t *testing.T) {
+	a := newExplorationTestAPI(t, true)
+	session := exploreTestResponse(t, a.request("GET", "tidepost", exploreInput{}), 200).SessionID
+	input := exploreInput{ID: eventID(), Question: "邮局的记录是什么？", AllowSpoilers: true}
+	exploreTestResponse(t, a.request("POST", "tidepost?session="+session, input), 200)
+	id := input.ID
+	first, second := NewExplorationRuntime(a.db, 1, nil), NewExplorationRuntime(a.db, 1, nil)
+	old := explTestExecution(t, a, first, explTestClaim(t, a, first))
+	card := domain.Card{ID: "web/fixture", Kind: "web", Text: "已确认的记录"}
+	progressCard := domain.Card{ID: "progress/fixture", Kind: "scene", Text: "进度已更新"}
+	progress, err := json.Marshal([]domain.Card{progressCard})
+	if err != nil {
+		t.Fatal(err)
+	}
+	a.exec(t, fixture.ExploreRuntimeProgressReceipt, old.Job.Run, old.Job.Attempt, progress)
+	blocked, err := old.BeginTool("search_web", "还没有查找本地资料")
+	if !errors.Is(err, errExplorationLocalLookupRequired) ||
+		blocked.ID != 0 || blocked.Dispatch || blocked.Status != "" || blocked.Cards != nil {
+		t.Fatalf("progress receipt allowed web search: %+v %v", blocked, err)
+	}
+	if err := old.Publish("旧进度不能当作证据", []domain.Card{progressCard}, nil); err == nil {
+		t.Fatal("progress receipt was accepted as evidence")
+	}
+	local, err := old.BeginTool("get_context", "邮局")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := old.EndTool(local.ID, nil, "", "", nil); err != nil {
+		t.Fatal(err)
+	}
+	if err := old.EndTool(local.ID, nil, "", "", nil); !errors.Is(err, ErrExplorationReceiptNotOpen) || old.ctx.Err() != nil {
+		t.Fatalf("duplicate EndTool returned %v with execution context %v", err, old.ctx.Err())
+	}
+	before := a.state(t, id)
+	tag, err := a.db.Exec(a.ctx, q.GoRenew, old.Job.Run, old.Job.Attempt, first.owner)
+	if err != nil || tag.RowsAffected() != 1 {
+		t.Fatalf("could not renew the active lease: %v %v", tag, err)
+	}
+	after := a.state(t, id)
+	if before.leaseUntil == nil || after.leaseUntil == nil || !after.leaseUntil.After(*before.leaseUntil) ||
+		after.owner == nil || before.owner == nil || *after.owner != *before.owner || after.attempt != before.attempt {
+		t.Fatalf("renewal changed ownership or failed to extend the lease: %+v / %+v", before, after)
+	}
+	web, err := old.BeginTool("search_web", "邮局  记录")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := old.EndTool(web.ID, []domain.Card{card}, "", "", nil); err != nil {
+		t.Fatal(err)
+	}
+	pending, err := old.BeginTool("search_web", "另一条查询")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if state := a.state(t, id); !state.usedWeb {
+		t.Fatal("fresh web dispatch did not mark web use")
+	}
+	a.exec(t, fixture.ExploreRuntimeAbandonedPresentation, old.Job.Run)
+	a.exec(t, fixture.ExpireExploreRuntimeLease, old.Job.Run)
+	active := explTestExecution(t, a, second, explTestClaim(t, a, second))
+	if active.Job.Run != old.Job.Run || active.Job.Attempt != 2 {
+		t.Fatalf("takeover: %+v", active.Job)
+	}
+	if state := a.state(t, id); state.usedWeb || state.presentation == nil || len(state.presentation.FollowUps) != 0 {
+		t.Fatalf("takeover retained the abandoned web flag or presentation: %+v", state)
+	}
+	if err := active.Publish("旧收据不能直接引用", []domain.Card{card}, nil); err == nil {
+		t.Fatal("a previous attempt's evidence was accepted before reattaching it")
+	}
+	if err := old.EndTool(pending.ID, nil, "", "", nil); !errors.Is(err, ErrExplorationLeaseLost) || old.ctx.Err() == nil {
+		t.Fatalf("late EndTool did not lose and cancel the lease: %v / %v", err, old.ctx.Err())
+	}
+	var status, code string
+	var finished bool
+	if err := a.db.QueryRow(a.ctx, fixture.ExploreRuntimeReceipt, pending.ID).Scan(&status, &code, &finished); err != nil ||
+		status != "failed" || code != "worker_lost" || !finished {
+		t.Fatalf("takeover did not close the old tool: %s %s %t %v", status, code, finished, err)
+	}
+	local, err = active.BeginTool("get_context", "邮局")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := active.EndTool(local.ID, nil, "", "", nil); err != nil {
+		t.Fatal(err)
+	}
+	reused, err := active.BeginTool("search_web", "  邮局 记录 ")
+	if err != nil || reused.Dispatch || reused.Status != "completed" || reused.ID != web.ID {
+		t.Fatalf("web snapshot reuse: %+v %v", reused, err)
+	}
+	if err := active.Publish("已证实的正文", []domain.Card{card}, nil); err != nil {
+		t.Fatal(err)
+	}
+	if state := a.state(t, id); !state.usedWeb {
+		t.Fatal("reattaching completed web evidence did not mark web use")
+	}
+
+	start := make(chan struct{})
+	stopped := make(chan *httptest.ResponseRecorder, 1)
+	complete := make(chan error, 1)
+	go func() {
+		<-start
+		stopped <- a.request("POST", "tidepost/interrupt?session="+session, exploreInput{ID: id})
+	}()
+	go func() {
+		<-start
+		complete <- active.finish(a.ctx, TurnResult{Outcome: "web_fallback", AnswerStatus: "full"})
+	}()
+	close(start)
+	response := exploreTestResponse(t, explTestWait(t, stopped), 200)
+	finishErr := explTestWait(t, complete)
+	final := a.state(t, id)
+	if final.status != response.Turns[0].Status || !final.finished || final.owner != nil || final.answer != "已证实的正文" ||
+		(final.status == "completed" && finishErr != nil) ||
+		(final.status == "interrupted" && !errors.Is(finishErr, ErrExplorationLeaseLost)) ||
+		(final.status != "completed" && final.status != "interrupted") {
+		t.Fatalf("Stop/Finish race: %+v finish=%v response=%+v", final, finishErr, response)
+	}
+	late := explTestExecution(t, a, second, active.Job)
+	if err := late.Publish("已证实的正文", []domain.Card{card}, &CompanionPresentation{}); !errors.Is(err, ErrExplorationLeaseLost) {
+		t.Fatalf("late presentation update: %v", err)
+	}
+
+	localInput := input
+	localInput.ID = eventID()
+	exploreTestResponse(t, a.request("POST", "tidepost?session="+session, localInput), 200)
+	abandoned := explTestExecution(t, a, first, explTestClaim(t, a, first))
+	local, err = abandoned.BeginTool("get_context", "邮局")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := abandoned.EndTool(local.ID, nil, "", "", nil); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := abandoned.BeginTool("search_web", "另一轮查询"); err != nil {
+		t.Fatal(err)
+	}
+	if state := a.state(t, localInput.ID); !state.usedWeb {
+		t.Fatal("first attempt did not mark web use")
+	}
+	a.exec(t, fixture.ExpireExploreRuntimeLease, abandoned.Job.Run)
+	localTurn := explTestExecution(t, a, second, explTestClaim(t, a, second))
+	if err := localTurn.Publish("仅用本地资料。", nil, nil); err != nil {
+		t.Fatal(err)
+	}
+	if err := localTurn.finish(a.ctx, TurnResult{Outcome: "local_answer", AnswerStatus: "full"}); err != nil {
+		t.Fatal(err)
+	}
+	if state := a.state(t, localInput.ID); state.attempt != 2 || state.status != "completed" || state.usedWeb {
+		t.Fatalf("local answer inherited an abandoned web dispatch: %+v", state)
+	}
+
+	for _, publish := range []bool{true, false} {
+		failedID := a.submit(t, session)
+		lost := explTestExecution(t, a, first, explTestClaim(t, a, first))
+		if publish {
+			if err := lost.Publish("第一句。", nil, nil); err != nil {
+				t.Fatal(err)
+			}
+		} else {
+			a.exec(t, fixture.ExpireExploreRuntimeLease, lost.Job.Run)
+			lost = explTestExecution(t, a, second, explTestClaim(t, a, second))
+		}
+		a.exec(t, fixture.ExpireExploreRuntimeLease, lost.Job.Run)
+		a.exec(t, q.GoRecoverLost)
+		outcome := a.state(t, failedID)
+		if outcome.status != "failed" || outcome.code == nil || *outcome.code != "worker_lost" ||
+			outcome.outcome == nil || *outcome.outcome != "runtime_error" || outcome.owner != nil || !outcome.finished {
+			t.Fatalf("expired execution was not finalized: %+v", outcome)
+		}
+	}
+}
