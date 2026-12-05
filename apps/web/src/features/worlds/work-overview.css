@@ -13,7 +13,7 @@
   scroll-margin-top: 90px;
 }
 
-.work-overview a {
+:where(.work-overview a) {
   color: inherit;
   text-decoration: none;
 }
@@ -143,7 +143,7 @@
     color 160ms ease;
 }
 
-.wo-primary-chat {
+.work-overview .wo-primary-chat {
   background: linear-gradient(135deg, #d7c7ff 0%, #b79eff 100%);
   color: #13111f;
   box-shadow:
@@ -151,7 +151,7 @@
     0 6px 22px rgba(176, 146, 255, 0.34);
 }
 
-.wo-primary-chat:hover {
+.work-overview .wo-primary-chat:hover {
   background: linear-gradient(135deg, #e5dbff 0%, #c8b4ff 100%);
   color: #120f1d;
   transform: translateY(-1px);
@@ -414,6 +414,34 @@
   min-width: 0;
   display: grid;
   gap: 18px;
+}
+
+.wo-opening:not(.wo-opening-card) {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #171925;
+  box-shadow: var(--shadow-card);
+}
+
+.wo-opening:not(.wo-opening-card) .wo-opening-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.wo-opening:not(.wo-opening-card) .wo-label {
+  flex-basis: 100%;
+}
+
+.wo-opening:not(.wo-opening-card) h2 {
+  margin: 0;
+  font-size: clamp(20px, 2vw, 26px);
+}
+
+.wo-opening:not(.wo-opening-card) .wo-opening-actions {
+  margin-top: 0;
 }
 
 .wo-opening-card {

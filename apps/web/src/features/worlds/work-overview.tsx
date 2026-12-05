@@ -231,7 +231,7 @@ export function WorkOverview({
   const scene = selected.scene || (!selected.chapter ? opening.scene : undefined)
   const otherScenes = world.scenes.filter((s) => s.chapter_slug === chapter?.slug && s !== scene)
   const showSceneArt = scene?.image && imageUrl(scene.image) && imageUrl(scene.image) !== imageUrl(hero)
-  const showOpeningArt = Boolean(!scene && imageUrl(chapter?.image))
+  const showOpeningArt = Boolean(!scene && imageUrl(chapter?.image) && imageUrl(chapter?.image) !== imageUrl(hero))
   const [loaded, setLoaded] = useState(initialScene)
   const detail = matchesWorkScene(work, chapter, selected.scene, loaded)
     ? loaded
@@ -285,7 +285,7 @@ export function WorkOverview({
     ? showSceneArt
       ? scene.image
       : undefined
-    : imageUrl(chapter?.image)
+    : imageUrl(chapter?.image) && imageUrl(chapter?.image) !== imageUrl(hero)
       ? chapter?.image
       : undefined
 
