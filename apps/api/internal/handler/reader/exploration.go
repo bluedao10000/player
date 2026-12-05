@@ -16,10 +16,11 @@ import (
 )
 
 type exploreInput struct {
-	ID       string `json:"id"`
-	Question string `json:"question"`
-	Chapter  string `json:"chapter"`
-	Scene    string `json:"scene"`
+	ID            string `json:"id"`
+	Question      string `json:"question"`
+	Chapter       string `json:"chapter"`
+	Scene         string `json:"scene"`
+	AllowSpoilers bool   `json:"allowSpoilers"`
 }
 type exploreTurn struct {
 	ID           string          `json:"id"`
@@ -258,7 +259,7 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 		}
 		if submit {
 			var anchor string
-			if scene == "" {
+			if scene == "" && !in.AllowSpoilers {
 				err := tx.QueryRow(ctx, q.Exploration["ReadAnchor"], reader, work, chapter, version).Scan(&anchor)
 				if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 					return err

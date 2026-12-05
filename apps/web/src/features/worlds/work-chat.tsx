@@ -1,7 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { chapterLabel, worldScene, type WorldOverview, type ChapterCard, type SceneCard, type SceneDetail } from '@anime/shared/knowledge'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
+import { brandMark } from '../../lib/brand'
+import { siteName } from '../../site'
 import type { ExplorationPosition, ExplorationQuestion, ExplorationTurn } from '@anime/shared/exploration'
+import { ReadingStatistics } from '../analytics/preferences'
 import { Layout, SectionHeader } from '../post/design'
 import { Icon } from '../post/icons'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerControls } from './chat-composer'
@@ -11,13 +14,15 @@ import { AnswerGallery } from './answer-gallery'
 import { nextStoryQuestions } from './answer-materials'
 import { StoryClues, WorkInfo } from './work-chat-panels'
 
-const sheetLabels = { work: '看作品', research: '看出处', clues: '剧情线索', setting: '故事背景', topics: '挑个话题' }
+const sheetLabels = { work: '目录与对话', research: '出处与依据', clues: '剧情线索', setting: '故事背景', topics: '挑个话题' }
 type Sheet = keyof typeof sheetLabels
 type Props = {
   world: WorldOverview
   turns: ExplorationTurn[]
   creative?: ReactNode
   navigation: ReactNode
+  onNewChat?: () => void
+  activeSessionTitle?: string
   chapter?: ChapterCard
   lockChapter?: boolean
   scene?: SceneCard
@@ -40,20 +45,54 @@ const toolProgress: Record<string, string> = {
   get_relations: '正在理清角色关系…',
   get_timeline: '正在对时间线…',
   search_evidence: '正在找对应片段…',
+  get_world_knowledge: '正在查世界观与背景…',
+}
+
+function isGapTurn(turn: ExplorationTurn) {
+  if (turn.status !== 'completed') return false
+  if (turn.answerStatus === 'gap') return true
+  if (turn.cards && turn.cards.length > 0) return false
+  return /还没讲到这一块|还没细说|暂时没法确认/.test(turn.answer)
+}
+
+function ShieldIcon({ unlocked }: { unlocked: boolean }) {
+  return unlocked ? (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="11" width="18" height="11" rx="2" />
+      <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+    </svg>
+  ) : (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+    </svg>
+  )
+}
+
+function PanelIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="3" />
+      <path d="M15 3v18" />
+    </svg>
+  )
 }
 
 export function WorkChat({
-  world, turns, navigation, creative, sessionId, chapter, lockChapter, scene, contextLabel, positionHref, linkTo, loginHref, signedIn,
+  world, turns, navigation, onNewChat, activeSessionTitle, creative, sessionId, chapter, lockChapter, scene, contextLabel, positionHref, linkTo, loginHref, signedIn,
   loading, controls, send, pending, retry,
 }: Props) {
   const { work } = world
   const guide = getStoryGuide(world)
   const primary = guide.opening.question
-  const chapters = new Map(readableChapters(world).map(item => [item.slug, item]))
+  const orderedChapters = readableChapters(world)
+  const chapters = new Map(orderedChapters.map(item => [item.slug, item]))
+  const latestChapter = orderedChapters.at(-1)
   const hasChapters = chapters.size > 0
   const workOnly = !hasChapters && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(work.work_id) &&
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(work.slug)
   const [offset, setOffset] = useState(0)
+  const [allowSpoilers, setAllowSpoilers] = useState(false)
+  const [rightOpen, setRightOpen] = useState(true)
   const shortcuts = Array.from(new Set([
     ...(primary ? [primary] : []),
     ...Array.from({ length: Math.max(0, ...guide.groups.map(group => group.questions.length)) }, (_, i) =>
@@ -118,6 +157,17 @@ export function WorkChat({
   const locked = controls.mode !== 'ready' || controls.busy
   const setting = world.reader_intro?.setting || world.world_setting
   const draftKey = 'folio.work-question.' + work.slug
+  const fullScopeLabel = scopeOf(world, orderedChapters.length) || '全已收录范围'
+  const currentScopeShort = scene
+    ? scene.title
+    : chapter
+      ? chapterLabel(work, chapter) || chapter.title
+      : fullScopeLabel
+  const currentScopeFull = scene
+    ? [chapter && chapterLabel(work, chapter), scene.title].filter(Boolean).join(' · ')
+    : chapter
+      ? [chapterLabel(work, chapter), chapter.title].filter(Boolean).join(' ')
+      : fullScopeLabel
 
   function show(name: Sheet) {
     setSheet(name)
@@ -140,6 +190,7 @@ export function WorkChat({
     if (window.matchMedia('(max-width: 940px)').matches) {
       show('research')
     } else {
+      setRightOpen(true)
       researchPane.current?.focus({ preventScroll: true })
       researchPane.current?.scrollTo({ top: 0 })
     }
@@ -211,66 +262,216 @@ export function WorkChat({
   function ask(input: string, target?: ExplorationPosition) {
     const question = input.trim()
     if (!question || locked || question.length > questionLimit) return
+    const effectiveTarget: ExplorationPosition | undefined = target?.allowSpoilers || allowSpoilers
+      ? {
+          chapter: latestChapter?.slug ?? target?.chapter ?? chapter?.slug ?? '',
+          scene: '',
+          allowSpoilers: true,
+        }
+      : target
     if (!signedIn) {
       try { sessionStorage.setItem(draftKey, question) } catch { /* Login still works. */ }
-      location.assign(loginHref(target))
+      location.assign(loginHref(effectiveTarget))
       return
     }
     if (!hasMessages) openingTop.current = form.current?.getBoundingClientRect().top
-    send(question, target)
+    send(question, effectiveTarget)
   }
+
+  function askWithSpoilers(question: string) {
+    setAllowSpoilers(true)
+    ask(question, {
+      chapter: latestChapter?.slug ?? chapter?.slug ?? '',
+      scene: '',
+      allowSpoilers: true,
+    })
+  }
+
+  function editQuestion(question: string) {
+    setDraft(question)
+    const textarea = form.current?.querySelector('textarea')
+    textarea?.focus()
+  }
+
   function toStory() {
     dialog.current?.close()
     form.current?.querySelector('textarea')?.focus()
   }
-  const info = <WorkInfo world={world} toStory={toStory} linkTo={linkTo} />
-  const firstChapter = world.storylines.flatMap(line => line.chapters)[0]
-  const clues = <StoryClues world={world} chapter={chapter ?? firstChapter} scene={scene} scenePage={scenePage}
-    openingCharacters={guide.opening.characterSlugs} linkTo={linkTo}/>
-  const sources = panelTurn && <ResearchPanel key={panelTurn.id} turn={panelTurn} linkTo={linkTo}/>
+
   const overviewHref = chapter ? work.href + '?' + new URLSearchParams({
     chapter: chapter.slug, ...(scene && { scene: scene.slug }),
   }) + '#current-scene' : work.href
-  return <div className="work-chat-shell" ref={shell}><Layout active="works"><div className="wc-layout">
-    <div className="wc-left"><aside className="wc-side" aria-label="作品导航">{info}</aside>{navigation}</div>
-    <section className={hasMessages ? "wc-center" : "wc-center wc-empty"} aria-label="作品故事">
-      <header className="wc-head"><div><h1>{work.title}</h1><small>{work.edition_label}</small></div>
-        <span className="wc-scope">{scopeOf(world) || '聊这部'}</span>
-        <nav className="wc-actions" aria-label="作品与线索">
-          <a className="wc-overview-link" href={overviewHref}><Icon name="left" size={13}/>作品概览</a>
-          <span className="wc-tools">{(['work', 'clues'] as const).map((name, i) =>
-            <button key={name} type="button" aria-haspopup="dialog" onClick={() => show(name)}><Icon name={i ? 'compass' : 'book'} size={14}/>{sheetLabels[name]}</button>)}</span>
-          {positionHref && <a href={positionHref}>{contextLabel || '接着读'}</a>}
+  const info = <WorkInfo world={world} chapterSlug={chapter?.slug} toStory={toStory} linkTo={linkTo} />
+  const firstChapter = orderedChapters[0]
+  const clues = <StoryClues world={world} chapter={chapter ?? firstChapter} scene={scene} scenePage={scenePage}
+    openingCharacters={guide.opening.characterSlugs} overviewHref={overviewHref} linkTo={linkTo}/>
+  const sources = panelTurn && <ResearchPanel key={panelTurn.id} turn={panelTurn} linkTo={linkTo}/>
+  const tabTitle = activeSessionTitle || turns[0]?.question || optimistic?.question || work.title
+
+  return <div className="work-chat-shell" ref={shell}><Layout active="works"><div className="wc-layout" data-right-open={rightOpen ? 'true' : 'false'}>
+    <div className="wc-left">
+      <div className="wc-rail-top">
+        <div className="wc-rail-brand">
+          <a className="wc-rail-logo" href="/">
+            <img src={brandMark} width="24" height="24" alt="" />
+            <b>{siteName}</b>
+          </a>
+          <a className="wc-rail-me" href="/me" aria-label="我的" title="我的">
+            <Icon name="user" size={16} />
+          </a>
+        </div>
+        <nav className="wc-rail-links" aria-label="站点导航">
+          <a href="/"><Icon name="compass" size={14}/><span>发现</span></a>
+          <a href="/works" aria-current="page"><Icon name="map" size={14}/><span>作品</span></a>
+          <a href="/characters"><Icon name="people" size={14}/><span>角色</span></a>
+          <a href="/stories"><Icon name="book" size={14}/><span>故事</span></a>
         </nav>
-      </header>
+      </div>
+      {navigation}
+      <aside className="wc-side" aria-label="作品目录">{info}</aside>
+      {import.meta.env.VITE_FOLIO_ANALYTICS === '1' && (
+        <div className="wc-rail-foot">
+          <ReadingStatistics />
+        </div>
+      )}
+    </div>
+
+    <section className={hasMessages ? "wc-center" : "wc-center wc-empty"} aria-label="作品故事">
+      <div className="wc-center-bar">
+        <div className="wc-center-tabs">
+          <span className="wc-tab" title={tabTitle}>
+            <span>{tabTitle}</span>
+          </span>
+          {onNewChat && (
+            <button type="button" className="wc-tab-add" aria-label="新对话" title="新对话" disabled={locked} onClick={onNewChat}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+          )}
+          <span className="wc-tools">
+            {(['work', 'clues'] as const).map((name, i) => (
+              <button key={name} type="button" aria-haspopup="dialog" onClick={() => show(name)}>
+                <Icon name={i ? 'compass' : 'book'} size={14}/>
+                {i ? '作品概览' : '目录'}
+              </button>
+            ))}
+          </span>
+        </div>
+
+        <div className="wc-center-controls">
+          <button
+            type="button"
+            className="wc-spoiler-toggle"
+            data-spoilers={allowSpoilers ? 'true' : 'false'}
+            aria-pressed={allowSpoilers}
+            title={allowSpoilers
+              ? `当前允许剧透（${fullScopeLabel}），点击恢复按当前章节进度防剧透`
+              : `防剧透保护开启中（当前仅参考「${currentScopeFull}」及之前内容），点击切换为允许剧透`}
+            onClick={() => setAllowSpoilers(value => !value)}
+          >
+            <ShieldIcon unlocked={allowSpoilers} />
+            <span>{allowSpoilers ? `允许剧透 · ${fullScopeLabel}` : `防剧透 · ${currentScopeShort}`}</span>
+          </button>
+
+          {!rightOpen && (
+            <button
+              type="button"
+              className="wc-pane-toggle"
+              aria-label="展开作品概览侧栏"
+              title="展开作品概览"
+              onClick={() => setRightOpen(true)}
+            >
+              <PanelIcon />
+            </button>
+          )}
+        </div>
+      </div>
+
       {hasMessages && <div className="wc-thread" ref={thread} tabIndex={0} aria-label="故事对话记录" role="region">
         <div role="log" aria-label="对话记录">
-          {turns.map(turn => <article className="wc-turn" key={turn.id}>
-            <p className="wc-user" aria-label="你的问题">{turn.question}</p>
-            {(Boolean(turn.research?.length || turn.cards?.length) || turn.artifact) && <button className="wc-open-research" type="button"
-              aria-label={'看这次的出处：' + turn.question} onClick={event => inspectTurn(turn, event.currentTarget)}>
-              <Icon name="compass" size={15}/>{turn.cards?.length ? '看出处 · ' + turn.cards.length : '看出处'}
-              <Icon name="right" size={12}/>
-            </button>}
-            {turn.answer && <div className="wc-answer">
-              <AnswerContent turn={turn} linkTo={linkTo}/>
-              <AnswerGallery world={world} turn={turn} linkTo={linkTo}/>
-              <CitedWebPages turn={turn}/>
-              <LocalCitations turn={turn} linkTo={linkTo}/>
-              {followUps.length > 0 && turn.id === latestId && <nav className="wc-follow" aria-label="接着聊">
-                <small>接着聊</small>
-                {followUps.map(q => <button type="button" key={q} disabled={locked}
-                  onClick={() => send(q, { chapter: turn.chapter, scene: turn.scene })}>
-                  {q}<Icon name="forward" size={14}/>
-                </button>)}
-              </nav>}
-            </div>}
-            {turn.status === 'running' && <ChatProgress>
-              {searchProgress(turn) || toolProgress[turn.lastTool ?? ''] || '正在翻剧情…'}</ChatProgress>}
-            {(turn.status === 'failed' || turn.status === 'interrupted') && <p className="wc-retry">
-              {turn.status === 'failed' ? '这次没能发出去' : '已停止'} <button disabled={locked} onClick={() => retry(turn)}>再问一次</button>
-            </p>}
-          </article>)}
+          {turns.map(turn => {
+            const gap = isGapTurn(turn)
+            const turnChapter = chapters.get(turn.chapter)
+            const turnScopeName = turnChapter
+              ? [chapterLabel(work, turnChapter), turnChapter.title].filter(Boolean).join(' ')
+              : currentScopeFull
+            const turnCanExpand = Boolean(latestChapter && (!allowSpoilers || Boolean(turn.scene) || turn.chapter !== latestChapter.slug))
+            return <article className="wc-turn" key={turn.id}>
+              <p className="wc-user" aria-label="你的问题">{turn.question}</p>
+              {(Boolean(turn.research?.length || turn.cards?.length) || turn.artifact) && <button className="wc-open-research" type="button"
+                aria-label={'看这次的出处：' + turn.question} onClick={event => inspectTurn(turn, event.currentTarget)}>
+                <Icon name="compass" size={15}/>{turn.cards?.length ? '看出处 · ' + turn.cards.length : '看出处'}
+                <Icon name="right" size={12}/>
+              </button>}
+              {turn.answer && (gap ? (
+                <div className="wc-gap-card" role="status">
+                  <div className="wc-gap-head">
+                    <ShieldIcon unlocked={!turnCanExpand} />
+                    <strong>
+                      {turnCanExpand
+                        ? `防剧透保护 · 这次回答停在「${turnScopeName}」`
+                        : '当前范围暂未覆盖这一处'}
+                    </strong>
+                  </div>
+                  <p className="wc-gap-copy">
+                    {turnCanExpand
+                      ? `为避免剧透后续情节，这次回答只参考了「${turnScopeName}」及之前的内容。如果你想直接看后面的内容，可以允许剧透后重新回答。`
+                      : `${turn.answer} 当前已按「${fullScopeLabel}」检索过，没有找到可直接引用的细节。`}
+                  </p>
+                  <div className="wc-gap-actions">
+                    {turnCanExpand && (
+                      <button
+                        type="button"
+                        className="wc-gap-primary"
+                        disabled={locked}
+                        onClick={() => askWithSpoilers(turn.question)}
+                      >
+                        <ShieldIcon unlocked={true} />
+                        <span>允许剧透，按全范围重答</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="wc-gap-secondary"
+                      disabled={locked}
+                      onClick={() => editQuestion(turn.question)}
+                    >
+                      换个问法
+                    </button>
+                    {!!topicGroups.length && (
+                      <button
+                        type="button"
+                        className="wc-gap-secondary"
+                        onClick={() => show('topics')}
+                      >
+                        挑个话题
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className="wc-answer">
+                  <AnswerContent turn={turn} linkTo={linkTo}/>
+                  <AnswerGallery world={world} turn={turn} linkTo={linkTo}/>
+                  <CitedWebPages turn={turn}/>
+                  <LocalCitations turn={turn} linkTo={linkTo}/>
+                  {followUps.length > 0 && turn.id === latestId && <nav className="wc-follow" aria-label="接着聊">
+                    <small>接着聊</small>
+                    {followUps.map(q => <button type="button" key={q} disabled={locked}
+                      onClick={() => ask(q, { chapter: turn.chapter, scene: turn.scene })}>
+                      {q}<Icon name="forward" size={14}/>
+                    </button>)}
+                  </nav>}
+                </div>
+              ))}
+              {turn.status === 'running' && <ChatProgress>
+                {searchProgress(turn) || toolProgress[turn.lastTool ?? ''] || '正在翻剧情…'}</ChatProgress>}
+              {(turn.status === 'failed' || turn.status === 'interrupted') && <p className="wc-retry">
+                {turn.status === 'failed' ? '这次没能发出去' : '已停止'} <button disabled={locked} onClick={() => retry(turn)}>再问一次</button>
+              </p>}
+            </article>
+          })}
           {optimistic && <article key={optimistic.id} className="wc-turn">
             <p className="wc-user" aria-label="你的问题">{optimistic.question}</p>
             {!error && <ChatProgress>正在发送…</ChatProgress>}
@@ -278,6 +479,7 @@ export function WorkChat({
         </div>
         {creative}
       </div>}
+
       <div className="wc-entry">
         {!hasMessages && <div className="wc-welcome">
           {scene?.image && <ResponsiveArtwork className="wc-scene-thumb" reference={scene.image} widths={[240,480]}
@@ -289,7 +491,7 @@ export function WorkChat({
         {(primary || turns.length > 0 || hasChapters || workOnly) && <ChatComposer ref={form} controls={controls} send={ask}
           label={`关于《${work.title}》的问题`} placeholder={hasMessages ? '接着聊点什么…' : workOnly ? '关于这部作品，你想聊什么？' : '想聊哪段剧情，或者哪个角色？'}>
           {hasMessages && !!topicGroups.length && <button type="button" className="wc-browse" aria-haspopup="dialog" onClick={() => show('topics')}><Icon name="book" size={15}/>挑个话题</button>}
-          <small>{signedIn ? '按时间线或挑个场景聊都可以。' : loading ? '' : '登录后就能保存对话，下次接着聊。'}</small>
+          <small>{signedIn ? (allowSpoilers ? '已开启允许剧透，可聊全部已收录剧情。' : '默认防剧透，右上角可随时切换允许剧透。') : loading ? '' : '登录后就能保存对话，下次接着聊。'}</small>
         </ChatComposer>}
         {!hasMessages && suggestions.length > 0 && <nav className="wc-shortcuts" aria-label="快捷提问">
           {suggestions.map(q => <button type="button" key={q} disabled={locked} onClick={() => ask(q, scopedPosition ?? guide.positions.get(q))}>
@@ -300,15 +502,42 @@ export function WorkChat({
         </nav>}
       </div>
     </section>
-    <aside className="wc-side wc-right" ref={researchPane} tabIndex={-1} aria-label={panelTurn ? sheetLabels.research : sheetLabels.clues}
-      onKeyDown={event => { if (event.key === 'Escape' && panelTurn) returnToStory() }}>
-      {panelTurn ? <><button type="button" className="wc-back-context" onClick={returnToStory}>
-        <Icon name="left" size={14}/>回到剧情线索</button>{sources}</> : clues}
-    </aside>
+
+    {rightOpen && (
+      <aside className="wc-side wc-right" ref={researchPane} tabIndex={-1} aria-label={panelTurn ? sheetLabels.research : sheetLabels.clues}
+        onKeyDown={event => { if (event.key === 'Escape' && panelTurn) returnToStory() }}>
+        <div className="wc-right-head">
+          <strong>{panelTurn ? '出处与依据' : '作品概览'}</strong>
+          <div className="wc-right-head-actions">
+            {positionHref && !panelTurn && (
+              <a className="wc-right-read-link" href={positionHref} title={contextLabel || '接着读'}>
+                接着读 <Icon name="forward" size={12}/>
+              </a>
+            )}
+            <button
+              type="button"
+              className="wc-pane-toggle"
+              aria-label="收起右侧栏"
+              title="收起右侧栏"
+              onClick={() => setRightOpen(false)}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div className="wc-right-body">
+          {panelTurn ? <><button type="button" className="wc-back-context" onClick={returnToStory}>
+            <Icon name="left" size={14}/>回到作品概览</button>{sources}</> : clues}
+        </div>
+      </aside>
+    )}
+
     <dialog ref={dialog} className={`wc-sheet${sheet === 'topics' ? ' wc-topic-sheet' : ''}`} aria-label={sheet ? sheetLabels[sheet] : undefined}
       onClose={() => { setSheet(null); if (sheet === 'research') returnToStory() }} onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>
       <div className="wc-sheet-inner"><div className="wc-sheet-head"><b>{sheet && sheetLabels[sheet]}</b><button onClick={() => dialog.current?.close()}>关闭</button></div>
-        {sheet === 'work' && info}{sheet === 'clues' && clues}{sheet === 'research' && sources}
+        {sheet === 'work' && <>{navigation}{info}</>}{sheet === 'clues' && clues}{sheet === 'research' && sources}
         {sheet === 'setting' && <p id="world-setting">{setting}</p>}
         {sheet === 'topics' && topicGroups.map(group => <section key={group.position ? "current" : group.title}><SectionHeader>{group.title}</SectionHeader>
           <div className="wc-questions">{group.questions.map(q => {

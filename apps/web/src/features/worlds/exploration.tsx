@@ -373,21 +373,28 @@ function ExplorationPanel({
     if (sessionId && !entries.some(item => item.id === sessionId)) {
       entries.unshift({ id: sessionId, title: '新对话', chapter: '', scene: '' })
     }
+    const handleNewChat = () => {
+      if (readerId) void createSession()
+      else { setDraft(''); setGuestChat(n => n + 1) }
+    }
+    const currentEntryTitle = (activeTitle || entries.find(item => item.id === activeId)?.title) ?? ''
     const navigation = <nav className="wc-chats" aria-label="作品对话">
       <button type="button" className="wc-new" disabled={accountPending || busy || Boolean(attempt)}
-        onClick={() => {
-          if (readerId) void createSession()
-          else { setDraft(''); setGuestChat(n => n + 1) }
-        }}><span aria-hidden="true">＋</span>新对话</button>
-      {entries.length > 0 && <div className="wc-chat-list">{entries.map(item => {
-        const active = item.id === activeId
-        const title = (active && activeTitle) || item.title
-        return <button type="button" key={item.id} aria-pressed={active} title={title}
-          disabled={busy || Boolean(attempt)} onClick={() => { if (!active) select(item.id) }}>{title}</button>
-      })}</div>}
+        onClick={handleNewChat}><span aria-hidden="true">＋</span>新对话</button>
+      {entries.length > 0 && <div className="wc-chat-list">
+        <span className="wc-rail-section-label">对话记录</span>
+        {entries.map(item => {
+          const active = item.id === activeId
+          const title = (active && activeTitle) || item.title
+          return <button type="button" key={item.id} aria-pressed={active} title={title}
+            disabled={busy || Boolean(attempt)} onClick={() => { if (!active) select(item.id) }}>{title}</button>
+        })}
+      </div>}
       {listError && <div role="status">{listError} <button type="button" onClick={() => setLoad(n => n + 1)}>重试</button></div>}
     </nav>
-    return <WorkChat key={guestChat} world={overview} turns={turns} navigation={navigation} creative={creative} sessionId={activeId}
+    return <WorkChat key={guestChat} world={overview} turns={turns} navigation={navigation}
+      onNewChat={handleNewChat} activeSessionTitle={currentEntryTitle}
+      creative={creative} sessionId={activeId}
       chapter={currentChapter} lockChapter={Boolean(currentChapter)} scene={currentScene}
       contextLabel={[currentChapter?.title, currentScene?.title].filter(Boolean).join(' · ')}
       positionHref={restoredHref ? contentHref(restoredHref) : undefined}

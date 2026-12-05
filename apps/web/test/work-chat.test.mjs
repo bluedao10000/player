@@ -512,3 +512,32 @@ test('the selected scene offers only questions about this scene and the overview
   assert.doesNotMatch(shortcuts, /换一组|第 2 集/)
   assert.ok(html.includes('chapter=' + chapter.slug + '&amp;scene=' + scene.slug + '#current-scene'))
 })
+
+test('spoiler-protected gap replies render an explicit callout with a one-click allow-spoilers action', async () => {
+  const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
+  const gapTurn = {
+    id: 'gap-1',
+    question: '故事的背景设定是怎样的？',
+    chapter: 'asteroid-blues',
+    scene: '',
+    status: 'completed',
+    answerStatus: 'gap',
+    answer: '你目前看到的进度里，还没讲到这一块。',
+    cards: [],
+  }
+  const html = renderToStaticMarkup(createElement(WorkChat, {
+    world: bebop.overview,
+    chapter: bebop.overview.storylines[0].chapters[0],
+    turns: [gapTurn],
+    signedIn: true,
+    linkTo: href => href,
+    loading: false,
+    controls: { draft: '', mode: 'ready' },
+  }))
+  assert.match(html, /class="wc-gap-card"/)
+  assert.match(html, /防剧透保护/)
+  assert.match(html, /允许剧透，按全范围重答/)
+  assert.match(html, /class="wc-spoiler-toggle"/)
+  assert.match(html, /class="wc-center-bar"/)
+  assert.doesNotMatch(html, /class="wc-head"/)
+})

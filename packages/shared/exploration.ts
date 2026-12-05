@@ -1,6 +1,7 @@
 export type ExplorationPosition = {
   chapter: string
   scene: string
+  allowSpoilers?: boolean
 }
 
 export type ExplorationCard = {
