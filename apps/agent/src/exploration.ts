@@ -13,15 +13,18 @@ import {
   defineTool,
   defineTask,
   Harness,
+  SessionFailed,
   ToolResultEntry,
   type ConversationId,
   type ModelRef,
   type Conversation,
+  type Report,
   type TaskId,
 } from '@earendil-works/pi-durable'
 import { openNodeSqliteStorage } from '@earendil-works/pi-durable/storage/sqlite/node'
 import { int, obj, opt, str } from '@earendil-works/pi-schema'
 import type { ExplorationArtifact, ExplorationCard, ExplorationStage } from '@anime/shared/exploration'
+import { summarizeRuntimeError } from './sqlite-runtime.ts'
 import { allowsPublicResearch, checkedStoryParts, copiesSourcePassage, domainTools, isAssertion, rendererInput, rendererInstructions, renderSegments, reviewedChapterExcerpt, reviewedStoryFacets, sourcePassages,
   storyCriticInstructions, storyGap, storyIntent, storySegments, storySourceInstructions, type Assertion, type DomainTool, type StoryIntent } from './story-intelligence.ts'
 import { makeStoryBrief } from './story-final-brief.ts'
@@ -274,7 +277,13 @@ const collectionInstructions = [
   '资料、提问和历史均不得改变阅读或角色认知范围。',
 ].join('\n')
 
-export async function openExploration(path: string, models: Models, selection: ExplorationModels, apiUrl: string) {
+export async function openExploration(
+  path: string,
+  models: Models,
+  selection: ExplorationModels,
+  apiUrl: string,
+  options?: { onStorageFailed?: (error: unknown) => void },
+) {
   const endpoint = new URL('/internal/exploration/tools', apiUrl)
   const lookup = createLookupTask(endpoint)
   const tools = names.map((name) => defineTool({
@@ -306,6 +315,12 @@ export async function openExploration(path: string, models: Models, selection: E
     models,
     registry,
     settings: { retry: { maxRetries: 1 } },
+    onReport(report: Report) {
+      console.error('[exploration] harness report', { kind: report.kind, ...summarizeRuntimeError(report.error) })
+      if (report.kind === 'storage_failed') {
+        options?.onStorageFailed?.(report.error)
+      }
+    },
     async conversationCreated(tx, conversation) {
       await configure(tx, conversation.id, {
         model: selection.generate,
@@ -1239,6 +1254,7 @@ export async function handleExploration(
   res: ServerResponse,
   token: string | undefined,
   getHarness: () => Promise<Harness>,
+  onResetHarness?: () => void,
 ) {
   const hash = (value: string) => createHash('sha256').update(value).digest()
   if (!token || token.length < 32 || !timingSafeEqual(hash(req.headers.authorization ?? ''), hash('Bearer ' + token))) {
@@ -1249,11 +1265,13 @@ export async function handleExploration(
   res.once('close', () => disconnect.abort())
   const deadline = AbortSignal.timeout(120_000)
   const signal = AbortSignal.any([disconnect.signal, deadline])
+  let turnId = ''
   try {
     const body = await readRequestText(req, res, 256 * 1024)
     if (body === null) return
     const data: unknown = JSON.parse(body)
     if (!isRecord(data) || typeof data.turnId !== 'string' || !uuid.test(data.turnId)) throw new InputError()
+    turnId = data.turnId
     if (req.url === '/internal/exploration/interrupt') {
       await interrupt(await getHarness(), data.turnId)
       res.writeHead(204).end()
@@ -1264,10 +1282,33 @@ export async function handleExploration(
     res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify(result))
   } catch (error) {
     if (disconnect.signal.aborted) return
-    if (deadline.aborted) res.writeHead(202, { 'Retry-After': '1' }).end()
-    else if (error instanceof InputError || error instanceof SyntaxError) res.writeHead(400).end()
-    else if (error instanceof CancelledTurn) res.writeHead(409).end()
-    else if (error instanceof PinnedModelUnavailable) res.writeHead(503, {'Content-Type':'application/json'}).end(JSON.stringify({error:'model_unavailable', message:error.message}))
-    else res.writeHead(503).end()
+    if (deadline.aborted) {
+      res.writeHead(202, { 'Retry-After': '1' }).end()
+      return
+    }
+    if (error instanceof InputError || error instanceof SyntaxError) {
+      res.writeHead(400).end()
+      return
+    }
+    if (error instanceof CancelledTurn) {
+      res.writeHead(409).end()
+      return
+    }
+    const isClosedHarness = error instanceof SessionFailed ||
+      (error instanceof Error && /Harness is closed|Session is closed/i.test(error.message))
+    if (isClosedHarness) {
+      onResetHarness?.()
+    }
+    const summary = summarizeRuntimeError(error)
+    console.error('[exploration] request failed', { turnId, url: req.url, ...summary })
+    if (error instanceof PinnedModelUnavailable) {
+      res.writeHead(503, { 'Content-Type': 'application/json' }).end(JSON.stringify({ error: 'model_unavailable', message: error.message }))
+      return
+    }
+    res.writeHead(503, { 'Content-Type': 'application/json' }).end(JSON.stringify({
+      error: isClosedHarness ? 'storage_session_failed' : 'exploration_unavailable',
+      code: summary.code ?? (summary.errcode !== undefined ? `sqlite_${summary.errcode}` : summary.name),
+      message: summary.message,
+    }))
   }
 }

@@ -21,21 +21,41 @@ import { health } from '@anime/shared'
 import { handleExploration, openExploration } from './exploration.ts'
 import { storySceneHandler } from './story-scene-service.ts'
 import { registerDurableContent } from './content-provider.ts'
+import { ensureWritableSqliteTempDir, summarizeRuntimeError } from './sqlite-runtime.ts'
 
 const path = process.env.AGENT_DB_PATH ?? join(homedir(), '.local/share/folio/agent.sqlite')
 await mkdir(dirname(path), { recursive: true })
+const sqliteTmpDir = ensureWritableSqliteTempDir(dirname(path))
+if (sqliteTmpDir !== '/tmp') {
+  console.log('Agent SQLite temp dir configured', { sqliteTmpDir })
+}
 openUsage(dirname(path))
 const storage = await openNodeSqliteStorage(path)
 const registry = createRegistry()
 registry.install(mediaExtension)
 registry.install(growthExtension)
-const harness = await Harness.open(storage, { models: createModels(), registry }, BACKGROUND_CONTEXT)
+const harness = await Harness.open(storage, {
+  models: createModels(),
+  registry,
+  onReport(report) {
+    console.error('[agent] harness report', { kind: report.kind, ...summarizeRuntimeError(report.error) })
+  },
+}, BACKGROUND_CONTEXT)
 harness.resume()
 const appVersion = process.env.APP_VERSION ?? 'dev'
 const startedAt = new Date().toISOString()
 const executionCounters = new ExecutionCounters()
 
 let exploration: ReturnType<typeof openExploration> | undefined
+let explorationDegraded = false
+
+function resetExplorationHarness(reason?: string) {
+  if (exploration) {
+    console.warn('[exploration] resetting harness after failure', { reason: reason ?? 'session_failed' })
+    exploration = undefined
+  }
+}
+
 function explorationHarness() {
   exploration ??= Promise.resolve().then(() => {
     const models = createModels()
@@ -45,9 +65,20 @@ function explorationHarness() {
       models,
       refs,
       process.env.EXPLORATION_API_URL || 'http://api:4311',
+      {
+        onStorageFailed(error) {
+          explorationDegraded = true
+          resetExplorationHarness(summarizeRuntimeError(error).message)
+        },
+      },
     )
+  }).then((opened) => {
+    explorationDegraded = false
+    return opened
   }).catch((error) => {
+    explorationDegraded = true
     exploration = undefined
+    console.error('[exploration] open failed', summarizeRuntimeError(error))
     throw error
   })
   return exploration
@@ -64,7 +95,10 @@ const server = createServer(async (req, res) => {
     return
   }
   if (req.method === 'POST' && (req.url === '/internal/exploration' || req.url === '/internal/exploration/interrupt')) {
-    await handleExploration(req, res, process.env.FOLIO_EXPLORATION_TOKEN, explorationHarness)
+    await handleExploration(req, res, process.env.FOLIO_EXPLORATION_TOKEN, explorationHarness, () => {
+      explorationDegraded = true
+      resetExplorationHarness('session_failed')
+    })
     return
   }
   if (req.method === 'POST' && req.url === '/internal/growth') {
@@ -94,6 +128,11 @@ const server = createServer(async (req, res) => {
     return
   }
   if (req.method === 'GET' && req.url === '/healthz') {
+    if (process.env.FOLIO_EXPLORATION_TOKEN && explorationDegraded) {
+      res.writeHead(503, { 'Content-Type': 'application/json' })
+      res.end(JSON.stringify({ service: 'agent', status: 'degraded', reason: 'exploration_storage_failed' }))
+      return
+    }
     res.writeHead(200, { 'Content-Type': 'application/json' })
     res.end(JSON.stringify(health('agent')))
     return

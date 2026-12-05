@@ -283,7 +283,13 @@ func (s service) runExploration(ctx context.Context, reader string, job exploreJ
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != 200 {
-		return explorationReply{}, resp.StatusCode == 202 || resp.StatusCode == 502 || resp.StatusCode == 503 || resp.StatusCode == 504, fmt.Errorf("agent HTTP %d", resp.StatusCode)
+		detailBytes, _ := io.ReadAll(io.LimitReader(resp.Body, 512))
+		detail := strings.TrimSpace(string(detailBytes))
+		msg := fmt.Sprintf("agent HTTP %d", resp.StatusCode)
+		if detail != "" {
+			msg = fmt.Sprintf("agent HTTP %d: %s", resp.StatusCode, detail)
+		}
+		return explorationReply{}, resp.StatusCode == 202 || resp.StatusCode == 502 || resp.StatusCode == 503 || resp.StatusCode == 504, errors.New(msg)
 	}
 	var out struct {
 		FinalReviewed bool   `json:"finalReviewed"`
