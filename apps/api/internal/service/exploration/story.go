@@ -321,7 +321,34 @@ func storyLookup(ctx context.Context, tx pgx.Tx, work, chapter, scene, tool, que
 		}
 		groups = slices.DeleteFunc(groups, func(group []candidate) bool { return i+1 >= len(group) })
 	}
+	if len(cards) == 0 && tool == "get_world_knowledge" && len(clauses) == 0 && scope.Perspective == "" && anchor != "unresolved" {
+		card, ok, err := worldSettingCard(ctx, tx, work, version)
+		if err != nil {
+			return nil, err
+		}
+		if ok {
+			return []Card{card}, nil
+		}
+	}
 	return cards, nil
+}
+
+func worldSettingCard(ctx context.Context, tx pgx.Tx, work string, version int64) (Card, bool, error) {
+	var card Card
+	err := tx.QueryRow(ctx, q.WorldSetting, work, version).Scan(&card.ID, &card.Title, &card.Text, &card.Href, &card.Source)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return Card{}, false, nil
+	}
+	if err != nil {
+		return Card{}, false, err
+	}
+	card.Kind = "assertion"
+	card.Domain = "world"
+	card.Predicate = "world.setting"
+	card.AssertionType = "fact"
+	card.Subject = work
+	card.EvidenceIDs = []string{card.ID}
+	return card, true, nil
 }
 
 func touchesChapter(a story.Assertion, chapter string) bool {

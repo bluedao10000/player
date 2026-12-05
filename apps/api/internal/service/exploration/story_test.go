@@ -98,6 +98,7 @@ func TestReaderStoryBoundaries(t *testing.T) {
 	}{
 		{"implied newcomer opening", "把这一段故事讲给一个还没看过这部作品的人听。", "", false},
 		{"explicit opening", "把第一集开场讲给一个新读者听。", "", false},
+		{"explicit opening ignores unresolved anchor", "把第一集开场讲给一个新读者听。", "unresolved", false},
 		{"specific start for a newcomer", "从没贴邮票的信开始，把这段故事讲给新读者。", "", true},
 		{"specific start keeps reader anchor", "从没贴邮票的信开始，把这段故事讲给新读者。", "reading-mailbox", false},
 	} {
@@ -111,6 +112,10 @@ func TestReaderStoryBoundaries(t *testing.T) {
 				t.Fatalf("expected ending %t, got %+v", tc.wantEnding, cards)
 			}
 		})
+	}
+	worldCards, err := exploration.LookupStoryAt(ctx, db, a.Work, "night-courier", "", "get_world_knowledge", "背景", a.Version, "", exploration.StoryScope{Question: "故事的背景设定是怎样的？"})
+	if err != nil || len(worldCards) != 1 || worldCards[0].Kind != "assertion" || worldCards[0].Domain != "world" || worldCards[0].Source == "" || len(worldCards[0].EvidenceIDs) == 0 {
+		t.Fatalf("world setting fallback=%+v err=%v", worldCards, err)
 	}
 	verifyAndPublish := func(id int64) {
 		t.Helper()

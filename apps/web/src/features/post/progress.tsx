@@ -222,9 +222,11 @@ export function ReadingProgress({
       // Scrolling back to the chapter header or its exploration history leaves
       // the last observed paragraph intact.
       if (!block && prose && prose.getBoundingClientRect().top > line) return
+      const pct = percentage()
+      if (paragraphs.length > 0 && !block && pct < 100) return
       const text = block?.textContent?.trim() ?? ''
       const excerpt = text.length > 40 ? text.slice(0, 40) + '…' : text
-      persist(percentage(), block?.id || '', excerpt)
+      persist(pct, block?.id || '', excerpt)
     }
     function visibility() {
       if (document.visibilityState === 'hidden') save()
@@ -233,7 +235,8 @@ export function ReadingProgress({
     window.addEventListener('scroll', update, { passive: true })
     window.addEventListener('pagehide', save)
     if (paragraphs.some((p) => p.id === requested)) save()
-    else persist(previous.percent, previous.anchor, previous.excerpt || '')
+    else if (previous.anchor || previous.percent > 0)
+      persist(previous.percent, previous.anchor, previous.excerpt || '')
     document.addEventListener('visibilitychange', visibility)
     return () => {
       clearTimeout(timer)

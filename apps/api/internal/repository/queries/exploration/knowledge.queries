@@ -234,3 +234,31 @@ WHERE prior.level=(SELECT max(p.level) FROM published p WHERE p.level<ref.level)
 SELECT slug,name,coalesce(original_name,'') FROM published_characters WHERE v=$1
 UNION ALL
 SELECT slug,coalesce(card->>'name',''),coalesce(card->>'original_name','') FROM extension_people WHERE v=$1
+
+-- name: WorldSetting
+WITH base AS (
+ SELECT w.slug,w.version_id,w.name,w.intro,w.card,
+  coalesce(e.uri||' · '||e.locator,s.data_url||' · '||w.slug) source,
+  editor_public_profile(editor_raw_overview(w.slug),w.slug,'world/setting') profile
+ FROM published_worlds w
+ JOIN knowledge_source_versions v ON v.id=w.version_id
+ JOIN knowledge_sources s ON s.id=v.source_id
+ LEFT JOIN world_evidence e ON (e.v,e.key)=(w.version_id,'editorial')
+ WHERE (w.slug,w.version_id)=($1,$2)
+), copy AS (
+ SELECT slug,version_id,name,card,source,
+  btrim(coalesce(profile#>>'{reader_intro,premise}',intro,'')) premise,
+  btrim(coalesce(profile#>>'{reader_intro,setting}',profile->>'world_setting','')) setting
+ FROM base
+)
+SELECT slug||'/'||version_id::text||'/world/setting',
+ name||' · 故事背景',
+ CASE
+  WHEN setting<>'' AND premise<>'' AND setting<>premise THEN premise||E'\n'||setting
+  WHEN setting<>'' THEN setting
+  ELSE premise
+ END,
+ coalesce(card->>'href','/work/'||slug)||'#world-setting',
+ source
+FROM copy
+WHERE (setting<>'' OR premise<>'') AND nullif(source,'') IS NOT NULL

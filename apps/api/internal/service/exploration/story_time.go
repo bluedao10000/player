@@ -153,7 +153,7 @@ func openingAnchor(ctx context.Context, tx pgx.Tx, work string, version int64, c
 		if err := scoped.Err(); err != nil {
 			return "", err
 		}
-		if n <= limit {
+		if n > 0 && n <= limit {
 			return anchor, nil
 		}
 	}

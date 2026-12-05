@@ -57,7 +57,7 @@ WITH chapters AS (
  UNION ALL
  SELECT e.chapter->>'href' FROM published_extensions e WHERE (e.v,e.slug)=($4,$3)
 )
-SELECT CASE WHEN p.percent<100 THEN coalesce(nullif(p.anchor,''),'unresolved') ELSE '' END
+SELECT CASE WHEN p.percent<100 THEN coalesce(nullif(p.anchor,''),CASE WHEN p.percent>0 THEN 'unresolved' ELSE '' END) ELSE '' END
 FROM reader_positions p
 WHERE p.reader_id=$1 AND (p.href='/work/'||$2||'/chapter/'||$3 OR p.href IN (SELECT href FROM chapters))
 ORDER BY p.recorded_at DESC,p.href LIMIT 1
