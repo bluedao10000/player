@@ -8,6 +8,7 @@ import socket
 import ssl
 import sys
 import time
+from contextlib import closing
 from pathlib import Path
 
 http_port, https_port, image_port = map(int, sys.argv[1:4])
@@ -59,7 +60,7 @@ status, headers, body = https(site, wrong_session, headers=event_headers)
 assert status == 404 and headers["content-type"] == "application/json", (status, headers)
 assert json.loads(body)["code"] == "fixture_not_found"
 
-with LocalTLS(site, https_port, context=context) as conn:
+with closing(LocalTLS(site, https_port, context=context)) as conn:
     conn.connect()
     conn.sock.settimeout(30)
     start = time.monotonic()
