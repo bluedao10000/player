@@ -8,12 +8,12 @@ import { readableChapters, scopeOf } from './work-chat-data'
 type LinkTo = (href: string) => string | undefined
 
 function Chapters({ chapters, work, currentSlug, linkTo }: { chapters: ChapterCard[]; work: WorldOverview['work']; currentSlug?: string; linkTo: LinkTo }) {
-  return <ul className="wc-list">{chapters.map(c => <li key={c.slug} data-active={c.slug === currentSlug ? 'true' : undefined}>
+  return <ol className="wc-list wc-chapters">{chapters.map(c => <li key={c.slug}>
     <a href={linkTo(c.href)} aria-current={c.slug === currentSlug ? 'page' : undefined}>
       <small>{chapterLabel(work, c)}</small>
       <span>{c.title}</span>
     </a>
-  </li>)}</ul>
+  </li>)}</ol>
 }
 
 function Cast({ people, linkTo }: { people: CharacterCard[]; linkTo: LinkTo }) {
@@ -101,7 +101,7 @@ export function StoryClues({ world, chapter, scene, scenePage, openingCharacters
 
     {active && <section className="wc-current"><SectionHeader>{scene ? '当前场景' : '当前章节'}</SectionHeader>
       <a href={linkTo(active.href)}>
-        {active.image && <ResponsiveArtwork reference={active.image} widths={[240,480,720]} sizes="260px"
+        {active.image && <ResponsiveArtwork reference={active.image} widths={[240, 480, 800]} sizes="(max-width: 940px) min(90vw, 380px), 270px"
           alt={active.image_caption || active.title} loading="lazy"/>}
         <span><small>{[chapter && chapterLabel(work, chapter), scene?.place].filter(Boolean).join(' · ')}</small><strong>{active.title}</strong></span>
       </a>

@@ -13,7 +13,7 @@ import { AnswerContent, CitedWebPages, LocalCitations, ResearchPanel } from './a
 import { AnswerProcess } from './answer-process'
 import { AnswerGallery } from './answer-gallery'
 import { nextStoryQuestions } from './answer-materials'
-import { GlideMenu } from './glide-menu'
+import { ActionCard, Chip, EntityChip, GlideMenu, TopicDock, type ActionAlternative, type TopicDockGroup } from '../../components'
 import { StoryClues, WorkInfo } from './work-chat-panels'
 
 const sheetLabels = { work: '目录与对话', research: '出处与依据', clues: '剧情线索', setting: '故事背景', topics: '挑个话题' }
@@ -70,16 +70,6 @@ function PanelIcon() {
   )
 }
 
-function SignalMeter({ bars, tone }: { bars: number; tone: 'amber' | 'green' }) {
-  return (
-    <span className="wc-rec-meter" data-tone={tone} aria-hidden="true">
-      {[0, 1, 2].map(index => (
-        <span key={index} className="wc-rec-bar" data-on={index < bars ? 'true' : 'false'} />
-      ))}
-    </span>
-  )
-}
-
 function SpoilerActionCard({
   turnCanExpand,
   turnScopeName,
@@ -99,115 +89,55 @@ function SpoilerActionCard({
   onEdit: () => void
   onPickTopic: () => void
 }) {
-  const [drawerOpen, setDrawerOpen] = useState(false)
-  const [accepted, setAccepted] = useState(false)
-
-  function handleAccept() {
-    if (locked) return
-    setAccepted(true)
-    setDrawerOpen(false)
-    onAccept()
-  }
+  const alternatives: ActionAlternative[] = [
+    {
+      id: 'edit',
+      label: '换个问法',
+      hint: '修改当前问题再发',
+      bars: 2,
+      tone: 'amber',
+      disabled: locked,
+      onSelect: onEdit,
+    },
+    ...(hasTopics ? [{
+      id: 'topic',
+      label: '挑个话题',
+      hint: '选一个推荐问题',
+      bars: 3 as const,
+      tone: 'green' as const,
+      onSelect: onPickTopic,
+    }] : []),
+  ]
 
   return (
-    <div className="wc-gap-card" role="status" data-mode={turnCanExpand ? 'spoiler' : 'web'}>
-      <div className="wc-rec-body">
-        <div className="wc-rec-title">
-          {turnCanExpand
-            ? '要放开防剧透保护并重新回答吗？'
-            : '要联网检索公开资料来补充回答吗？'}
-        </div>
-        <p className="wc-rec-copy">
-          {turnCanExpand ? (
-            <>
-              防剧透保护已将这次回答停在
-              <span className="wc-rec-entity">
-                <span className="wc-rec-monogram" aria-hidden="true">防</span>
-                <span>{turnScopeName}</span>
-              </span>
-              ，放开后可扩展至
-              <span className="wc-rec-pill" data-tone="green">{fullScopeLabel}</span>
-              并在需要时联网查证公开资料。
-            </>
-          ) : (
-            <>
-              本地章节里暂时没有直接写明这一处，可以按
-              <span className="wc-rec-pill" data-tone="green">{fullScopeLabel} · 联网查证</span>
-              重新检索公开百科，或换个问法继续聊。
-            </>
-          )}
-        </p>
-      </div>
-
-      <div className="wc-rec-drawer" data-open={drawerOpen ? 'true' : 'false'}>
-        <div className="wc-rec-drawer-inner">
-          <div className="wc-rec-drawer-list">
-            <p className="wc-rec-drawer-label">其他方式</p>
-            <GlideMenu className="wc-rec-drawer-rows">
-              <button
-                type="button"
-                data-menu-row
-                className="wc-rec-option"
-                disabled={locked}
-                onClick={() => {
-                  setDrawerOpen(false)
-                  onEdit()
-                }}
-              >
-                <SignalMeter bars={2} tone="amber" />
-                <span className="wc-rec-option-main">换个问法</span>
-                <span className="wc-rec-option-sub">修改当前问题再发</span>
-              </button>
-              {hasTopics && (
-                <button
-                  type="button"
-                  data-menu-row
-                  className="wc-rec-option"
-                  onClick={() => {
-                    setDrawerOpen(false)
-                    onPickTopic()
-                  }}
-                >
-                  <SignalMeter bars={3} tone="green" />
-                  <span className="wc-rec-option-main">挑个话题</span>
-                  <span className="wc-rec-option-sub">选一个推荐问题</span>
-                </button>
-              )}
-            </GlideMenu>
-          </div>
-        </div>
-      </div>
-
-      <div className="wc-rec-footer">
-        <span className="wc-rec-status">
-          <SignalMeter bars={turnCanExpand ? 2 : 3} tone={turnCanExpand ? 'amber' : 'green'} />
-          <span>{turnCanExpand ? '防剧透保护中' : '支持联网补充'}</span>
-        </span>
-        <span className="wc-rec-actions">
-          <button
-            type="button"
-            className="wc-rec-secondary"
-            aria-expanded={drawerOpen}
-            onClick={() => setDrawerOpen(open => !open)}
-          >
-            其他方式
-          </button>
-          <button
-            type="button"
-            className="wc-rec-primary"
-            data-accepted={accepted ? 'true' : 'false'}
-            disabled={locked}
-            onClick={handleAccept}
-          >
-            {accepted
-              ? '已开始重答'
-              : turnCanExpand
-                ? '允许剧透重答'
-                : '联网查证重答'}
-          </button>
-        </span>
-      </div>
-    </div>
+    <ActionCard
+      className="wc-gap-card"
+      mode={turnCanExpand ? 'spoiler' : 'web'}
+      title={turnCanExpand ? '要放开防剧透保护并重新回答吗？' : '要联网检索公开资料来补充回答吗？'}
+      body={turnCanExpand ? (
+        <>
+          防剧透保护已将这次回答停在
+          <EntityChip monogram="防" tone="amber">{turnScopeName}</EntityChip>
+          ，放开后可扩展至
+          <Chip tone="green" pill>{fullScopeLabel}</Chip>
+          并在需要时联网查证公开资料。
+        </>
+      ) : (
+        <>
+          本地章节里暂时没有直接写明这一处，可以按
+          <Chip tone="green" pill>{fullScopeLabel} · 联网查证</Chip>
+          重新检索公开百科，或换个问法继续聊。
+        </>
+      )}
+      statusLabel={turnCanExpand ? '防剧透保护中' : '支持联网补充'}
+      statusBars={turnCanExpand ? 2 : 3}
+      statusTone={turnCanExpand ? 'amber' : 'green'}
+      primaryLabel={turnCanExpand ? '允许剧透重答' : '联网查证重答'}
+      acceptedLabel="已开始重答"
+      primaryDisabled={locked}
+      onPrimary={onAccept}
+      alternatives={alternatives}
+    />
   )
 }
 
@@ -225,12 +155,9 @@ export function WorkChat({
   const workOnly = !hasChapters && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(work.work_id) &&
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(work.slug)
   const [offset, setOffset] = useState(0)
-  const [stripOffset, setStripOffset] = useState(0)
   const [topicsOpen, setTopicsOpen] = useState(false)
-  const [topicTab, setTopicTab] = useState(0)
   const [allowSpoilers, setAllowSpoilers] = useState(false)
   const [rightOpen, setRightOpen] = useState(true)
-  const entryWrap = useRef<HTMLDivElement>(null)
   const shortcuts = Array.from(new Set([
     ...(primary ? [primary] : []),
     ...Array.from({ length: Math.max(0, ...guide.groups.map(group => group.questions.length)) }, (_, i) =>
@@ -248,41 +175,28 @@ export function WorkChat({
     { title: scene ? '本幕看点' : '本集看点', questions: scopedQuestions, position: scopedPosition },
     ...topics,
   ] : topics
-  const flatQuickTopics = topicGroups.flatMap(group =>
-    group.questions.map(q => ({
-      question: q,
-      target: group.position ?? guide.positions.get(q),
-      groupTitle: group.title,
-    })),
-  )
-  const quickStripItems = flatQuickTopics.length > 0
-    ? Array.from({ length: Math.min(3, flatQuickTopics.length) }, (_, i) => flatQuickTopics[(stripOffset + i) % flatQuickTopics.length])
-    : []
-  const activeTopicGroup = topicGroups[Math.min(topicTab, Math.max(0, topicGroups.length - 1))]
+  const topicDockGroups: TopicDockGroup<{ question: string; target?: ExplorationPosition }>[] = topicGroups.map(group => ({
+    id: group.position ? 'current' : group.title,
+    title: group.title,
+    items: group.questions.map(q => {
+      const target = group.position ?? guide.positions.get(q)
+      const destination = chapter && target && target.chapter !== chapter.slug ? chapters.get(target.chapter) : undefined
+      const label = destination && !q.includes(destination.title) ? destination.title + ' · ' + q : q
+      return {
+        id: `${group.title}:${q}`,
+        label,
+        icon: <Icon name={target?.scene ? 'compass' : target ? 'book' : 'spark'} size={13} />,
+        payload: { question: q, target },
+      }
+    }),
+  }))
   const suggestions = scopedQuestions ?? Array.from({ length: Math.min(3, shortcuts.length) }, (_, i) => shortcuts[(offset + i) % shortcuts.length])
   const optimistic = pending && !turns.some(turn => turn.id === pending.id) ? pending : undefined
   const hasMessages = Boolean(turns.length || optimistic)
   useEffect(() => {
     setOffset(0)
-    setStripOffset(0)
     setTopicsOpen(false)
-    setTopicTab(0)
   }, [sessionId])
-  useEffect(() => {
-    if (!topicsOpen) return
-    function onPointerDown(event: PointerEvent) {
-      if (entryWrap.current && !entryWrap.current.contains(event.target as Node)) setTopicsOpen(false)
-    }
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') setTopicsOpen(false)
-    }
-    document.addEventListener('pointerdown', onPointerDown)
-    document.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown)
-      document.removeEventListener('keydown', onKeyDown)
-    }
-  }, [topicsOpen])
   const [sheet, setSheet] = useState<Sheet | null>(null)
   const [selectedTurnId, setSelectedTurnId] = useState<string>()
   const researchPane = useRef<HTMLElement>(null)
@@ -631,138 +545,31 @@ export function WorkChat({
         {creative}
       </div>}
 
-      <div className="wc-entry" ref={entryWrap}>
+      <div className="wc-entry">
         {!hasMessages && <div className="wc-welcome">
-          {scene?.image && <ResponsiveArtwork className="wc-scene-thumb" reference={scene.image} widths={[240,480]}
-            sizes="112px" width={112} height={70} alt={scene.image_caption || scene.title}/>}
-          {scene && <small>{[chapter && chapterLabel(work, chapter), scene.place].filter(Boolean).join(' · ')}</small>}
-          <h2>{scene?.title || chapter?.title || guide.opening.title}</h2>
-          <p>{scene ? '想聊哪位角色，或者哪一段细节？' : workOnly ? '角色、剧情或设定都可以直接聊。' : chapter?.intro || guide.opening.text}</p>
+          {scene?.image && <ResponsiveArtwork className="wc-scene-thumb" reference={scene.image}
+            sizes="(max-width: 940px) min(94vw, 740px), min(62vw, 740px)" width={740} height={240} alt={scene.image_caption || scene.title}/>}
+          <div className="wc-welcome-copy">
+            {scene && <small>{[chapter && chapterLabel(work, chapter), scene.place].filter(Boolean).join(' · ')}</small>}
+            <h2>{scene?.title || chapter?.title || guide.opening.title}</h2>
+            <p>{scene ? '想聊哪位角色，或者哪一段细节？' : workOnly ? '角色、剧情或设定都可以直接聊。' : chapter?.intro || guide.opening.text}</p>
+          </div>
         </div>}
 
-        {hasMessages && quickStripItems.length > 0 && (
-          <div className="wc-topic-dock">
-            {topicsOpen && activeTopicGroup && (
-              <div className="wc-topic-popover" role="dialog" aria-label="挑个话题">
-                <div className="wc-topic-pop-head">
-                  <div className="wc-topic-tabs" role="tablist" aria-label="话题分类">
-                    {topicGroups.map((group, idx) => (
-                      <button
-                        key={group.position ? 'current' : group.title}
-                        type="button"
-                        role="tab"
-                        aria-selected={idx === Math.min(topicTab, topicGroups.length - 1)}
-                        className="wc-topic-tab"
-                        onClick={() => setTopicTab(idx)}
-                      >
-                        {group.title}
-                      </button>
-                    ))}
-                  </div>
-                  <button
-                    type="button"
-                    className="wc-topic-close"
-                    aria-label="收起话题"
-                    onClick={() => setTopicsOpen(false)}
-                  >
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-                      <path d="M18 6L6 18M6 6l12 12" />
-                    </svg>
-                  </button>
-                </div>
-                <GlideMenu className="wc-topic-pop-list">
-                  {activeTopicGroup.questions.map((q, idx) => {
-                    const target = activeTopicGroup.position ?? guide.positions.get(q)
-                    const destination = chapter && target && target.chapter !== chapter.slug
-                      ? chapters.get(target.chapter) : undefined
-                    const label = destination && !q.includes(destination.title) ? destination.title + ' · ' + q : q
-                    return (
-                      <button
-                        key={q}
-                        type="button"
-                        data-menu-row
-                        className="wc-topic-pop-row"
-                        disabled={locked}
-                        style={{ animationDelay: `${idx * 45}ms` }}
-                        onClick={() => {
-                          setTopicsOpen(false)
-                          ask(q, target)
-                        }}
-                      >
-                        <Icon name={target?.scene ? 'compass' : target ? 'book' : 'spark'} size={14} />
-                        <span>{label}</span>
-                        <Icon name="forward" size={12} />
-                      </button>
-                    )
-                  })}
-                </GlideMenu>
-              </div>
-            )}
-
-            <div className="wc-topic-strip" aria-label="猜你想聊">
-              <div className="wc-topic-pills">
-                {quickStripItems.map((item, idx) => (
-                  <button
-                    key={item.question}
-                    type="button"
-                    className="wc-topic-chip"
-                    disabled={locked}
-                    style={{ animationDelay: `${idx * 55}ms` }}
-                    onClick={() => {
-                      setTopicsOpen(false)
-                      ask(item.question, item.target)
-                    }}
-                  >
-                    <Icon name={item.target?.scene ? 'compass' : item.target ? 'book' : 'spark'} size={12} />
-                    <span>{item.question}</span>
-                  </button>
-                ))}
-              </div>
-              <div className="wc-topic-strip-actions">
-                {flatQuickTopics.length > 3 && (
-                  <button
-                    type="button"
-                    className="wc-topic-util"
-                    aria-label="换一批话题"
-                    title="换一批话题"
-                    onClick={() => setStripOffset(n => (n + 3) % flatQuickTopics.length)}
-                  >
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" />
-                    </svg>
-                  </button>
-                )}
-                <button
-                  type="button"
-                  className="wc-topic-more"
-                  aria-expanded={topicsOpen}
-                  onClick={() => setTopicsOpen(open => !open)}
-                >
-                  <span>更多话题</span>
-                  <svg
-                    className="wc-bar-chev"
-                    data-open={topicsOpen ? 'true' : 'false'}
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M6 15l6-6 6 6" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
+        {hasMessages && topicDockGroups.length > 0 && (
+          <TopicDock
+            groups={topicDockGroups}
+            open={topicsOpen}
+            onOpenChange={setTopicsOpen}
+            onSelect={item => ask(item.payload.question, item.payload.target)}
+            disabled={locked}
+            resetKey={sessionId}
+          />
         )}
 
         {(primary || turns.length > 0 || hasChapters || workOnly) && <ChatComposer ref={form} controls={controls} send={ask}
           label={`关于《${work.title}》的问题`} placeholder={hasMessages ? '接着聊点什么…' : workOnly ? '关于这部作品，你想聊什么？' : '想聊哪段剧情，或者哪个角色？'}>
-          {hasMessages && !!topicGroups.length && <button type="button" className="wc-browse" aria-expanded={topicsOpen} onClick={() => setTopicsOpen(open => !open)}><Icon name="book" size={15}/>挑个话题</button>}
+          {hasMessages && !!topicGroups.length && <button type="button" data-topic-dock-trigger className="wc-browse" aria-expanded={topicsOpen} onClick={() => setTopicsOpen(open => !open)}><Icon name="book" size={15}/>挑个话题</button>}
           <small>{signedIn ? (allowSpoilers ? '已开启允许剧透，可聊全部已收录剧情。' : '默认防剧透，右上角可随时切换允许剧透。') : loading ? '' : '登录后就能保存对话，下次接着聊。'}</small>
         </ChatComposer>}
         {!hasMessages && suggestions.length > 0 && (

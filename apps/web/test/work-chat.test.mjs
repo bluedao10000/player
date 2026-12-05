@@ -535,7 +535,7 @@ test('spoiler-protected gap replies render an explicit callout with a one-click 
     loading: false,
     controls: { draft: '', mode: 'ready' },
   }))
-  assert.match(html, /class="wc-gap-card"/)
+  assert.match(html, /class="[^"]*\bwc-gap-card\b/)
   assert.match(html, /防剧透保护/)
   assert.match(html, /允许剧透重答/)
   assert.match(html, /其他方式/)

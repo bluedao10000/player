@@ -53,7 +53,7 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
   assert.equal((detail.match(/class="exploration-dock"/g) ?? []).length, 1)
   assert.match(detail, /聊聊《作品名称》/)
   assert.match(detail, /class="exploration-dock-card"/)
-  assert.match(detail, /class="chat-dot-matrix"/)
+  assert.match(detail, /class="[^"]*\bchat-dot-matrix\b/)
   assert.match(detail, /class="foot-inner"/)
   assert.match(detail, /class="foot-links"/)
 

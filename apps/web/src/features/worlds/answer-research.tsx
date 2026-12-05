@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { assertionLabel, explorationContentHref, type ExplorationCard, type ExplorationTurn } from '@anime/shared/exploration'
 import { Icon } from '../post/icons'
 import type { IconName } from '../post/icons'
-import { GlideMenu } from './glide-menu'
+import { AnswerActionBar, type SourceDrawerItem } from '../../components'
 import './answer-research.css'
 
 type LinkTo = (href: string) => string | undefined
@@ -80,115 +80,39 @@ export function LocalCitations({
 }) {
   const local = turn.cards?.filter(c => c.kind !== 'web') ?? []
   const hasResearch = Boolean(turn.research?.length || turn.cards?.length || turn.artifact)
-  const [open, setOpen] = useState(false)
-  const [copied, setCopied] = useState(false)
 
-  if (!local.length && !hasResearch && !turn.answer) return null
-
-  function copyAnswer() {
-    if (!turn.answer || typeof navigator === 'undefined' || !navigator.clipboard) return
-    navigator.clipboard.writeText(turn.answer).then(() => {
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 1600)
-    }).catch(() => { /* clipboard unavailable */ })
-  }
+  const sources: SourceDrawerItem[] = local.map(card => {
+    const link = citationLink(card, linkTo)
+    return {
+      id: card.id,
+      badge: assertionLabel(card) ?? localKinds[card.kind] ?? '片段',
+      title: card.title,
+      excerpt: card.text,
+      href: link?.href,
+      target: link && 'target' in link ? link.target : undefined,
+      rel: link && 'rel' in link ? link.rel : undefined,
+    }
+  })
 
   return (
-    <div className="wc-answer-foot">
-      <div className="wc-answer-bar">
-        {turn.answer && (
-          <button
-            type="button"
-            className="wc-bar-icon"
-            data-copied={copied ? 'true' : 'false'}
-            aria-label={copied ? '已复制回答' : '复制回答'}
-            title={copied ? '已复制' : '复制回答'}
-            onClick={copyAnswer}
-          >
-            {copied ? (
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M20 6L9 17l-5-5" />
-              </svg>
-            ) : (
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="12" height="12" rx="2.5" />
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-              </svg>
-            )}
-          </button>
-        )}
-
-        {local.length > 0 && (
-          <button
-            type="button"
-            className="wc-bar-sources"
-            aria-expanded={open}
-            onClick={() => setOpen(v => !v)}
-          >
-            <span className="wc-bar-dots" aria-hidden="true">
-              {local.slice(0, 3).map((card, i) => (
-                <span key={card.id} className="wc-bar-dot" data-tone={i % 3} />
-              ))}
-            </span>
-            <span>对应剧情 · {local.length}</span>
-            <svg
-              className="wc-bar-chev"
-              data-open={open ? 'true' : 'false'}
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M6 9l6 6 6-6" />
-            </svg>
-          </button>
-        )}
-
-        {hasResearch && onInspect && (
-          <button
-            className="wc-open-research"
-            type="button"
-            aria-label={'看这次的出处：' + turn.question}
-            onClick={event => onInspect(event.currentTarget)}
-          >
-            <Icon name="compass" size={13} />
-            <span>{turn.cards?.length ? '看出处 · ' + turn.cards.length : '看出处'}</span>
-            <Icon name="forward" size={11} />
-          </button>
-        )}
-      </div>
-
-      {local.length > 0 && (
-        <div className="wc-citations-drawer" data-open={open ? 'true' : 'false'}>
-          <div className="wc-citations-inner">
-            <GlideMenu className="wc-citations-box">
-              {local.map((card, i) => (
-                <a
-                  key={card.id}
-                  data-menu-row
-                  className="wc-citation-row"
-                  {...citationLink(card, linkTo)}
-                >
-                  <span className="wc-citation-badge" data-tone={i % 3}>
-                    {assertionLabel(card) ?? localKinds[card.kind] ?? '片段'}
-                  </span>
-                  <span className="wc-citation-main">
-                    <strong>{card.title}</strong>
-                    {card.text && <span className="wc-citation-text">{card.text}</span>}
-                  </span>
-                  <Icon name="forward" size={12} />
-                </a>
-              ))}
-            </GlideMenu>
-          </div>
-        </div>
-      )}
-    </div>
+    <AnswerActionBar
+      className="wc-answer-foot"
+      copyText={turn.answer || undefined}
+      sources={sources}
+      trailingIcon={<Icon name="forward" size={12} />}
+      trailingAction={hasResearch && onInspect ? (
+        <button
+          className="wc-open-research"
+          type="button"
+          aria-label={'看这次的出处：' + turn.question}
+          onClick={event => onInspect(event.currentTarget)}
+        >
+          <Icon name="compass" size={13} />
+          <span>{turn.cards?.length ? '看出处 · ' + turn.cards.length : '看出处'}</span>
+          <Icon name="forward" size={11} />
+        </button>
+      ) : undefined}
+    />
   )
 }
 

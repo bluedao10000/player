@@ -38,6 +38,16 @@
     0 18px 44px rgba(4, 5, 12, 0.62);
 }
 
+.wc-layout .chat-inputbox:focus-within {
+  border-color: var(--wc-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--wc-focus) 12%, transparent),
+    0 12px 32px rgba(4, 5, 12, 0.48);
+}
+
+.wc-layout .chat-composer :is(button, a):focus-visible {
+  outline-color: var(--wc-focus);
+}
+
 .chat-inputbox textarea {
   display: block;
   width: 100%;
@@ -288,6 +298,8 @@ button.chat-scope-trigger:hover {
 }
 
 .chat-tray-row {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -301,9 +313,9 @@ button.chat-scope-trigger:hover {
   transition: background-color 120ms ease;
 }
 
-.chat-tray-row:hover,
+.chat-tray-links .chat-tray-row:hover,
 .chat-tray-row[data-active='true'] {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .chat-tray-icon {
@@ -416,36 +428,7 @@ button.chat-scope-trigger:hover {
   font-size: 13px;
 }
 
-.chat-dot-matrix {
-  display: grid;
-  grid-template-columns: repeat(3, 3px);
-  gap: 2px;
-  flex: none;
-}
-
-.chat-dot-matrix i {
-  width: 3px;
-  height: 3px;
-  border-radius: 1px;
-  background: var(--accent);
-  opacity: 0.28;
-}
-
-.chat-shimmer {
-  font-weight: 500;
-  background: linear-gradient(
-    90deg,
-    var(--muted) 0%,
-    var(--text) 45%,
-    var(--accent) 55%,
-    var(--muted) 100%
-  );
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
+/* PixelLoader & ShimmerText styles live in components/ui.css */
 .chat-elapsed {
   font-size: 11.5px;
   color: var(--dim);
@@ -483,31 +466,9 @@ button.chat-scope-trigger:hover {
       transform: translateY(0) scale(1);
     }
   }
-  @keyframes chat-shimmer-sweep {
-    0% { background-position: 100% 0; }
-    100% { background-position: -120% 0; }
-  }
-  @keyframes chat-dot-pulse {
-    0%, 100% { opacity: 0.22; }
-    50% { opacity: 1; }
-  }
   .chat-tray {
     animation: chat-tray-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .chat-shimmer {
-    animation: chat-shimmer-sweep 1.8s linear infinite;
-  }
-  .chat-dot-matrix i {
-    animation: chat-dot-pulse 1.2s ease-in-out infinite;
-  }
-  .chat-dot-matrix i:nth-child(2) { animation-delay: 120ms; }
-  .chat-dot-matrix i:nth-child(3) { animation-delay: 240ms; }
-  .chat-dot-matrix i:nth-child(4) { animation-delay: 180ms; }
-  .chat-dot-matrix i:nth-child(5) { animation-delay: 300ms; }
-  .chat-dot-matrix i:nth-child(6) { animation-delay: 420ms; }
-  .chat-dot-matrix i:nth-child(7) { animation-delay: 360ms; }
-  .chat-dot-matrix i:nth-child(8) { animation-delay: 480ms; }
-  .chat-dot-matrix i:nth-child(9) { animation-delay: 600ms; }
 }
 
 @media (prefers-reduced-motion: reduce) {

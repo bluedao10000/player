@@ -1,6 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ExplorationStage, ExplorationTurn } from '@anime/shared/exploration'
-import './answer-process.css'
+import { ThinkingTrace, type TraceNote, type TraceStepItem, type TraceWebLink } from '../../components'
 
 const stages: Record<ExplorationStage, { title: string; current: string; detail: string }> = {
   understand: { title: '理解问题', current: '正在理解问题…', detail: '确定你想了解的内容和这次可聊的剧情范围。' },
@@ -29,108 +28,6 @@ const lookupLabels = new Map(Object.entries({
   search_web: '公开网页',
 }))
 
-/* 3x3 pixel chevron wavefront delays (ms), modeled on Beautiful UI LoadingState */
-const CHEVRON_DELAYS = Array.from({ length: 9 }, (_, i) => {
-  const r = Math.floor(i / 3)
-  const c = i % 3
-  return (c + Math.abs(r - 1)) * 90
-})
-
-function PixelLoaderGrid() {
-  return (
-    <span className="ap-pixel-grid" aria-hidden="true">
-      {CHEVRON_DELAYS.map((delay, index) => (
-        <span
-          key={index}
-          className="ap-pixel-cell"
-          style={{ animationDelay: `${delay}ms` }}
-        />
-      ))}
-    </span>
-  )
-}
-
-function SparkleIcon() {
-  return (
-    <svg className="ap-sparkle" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" />
-    </svg>
-  )
-}
-
-function ChevronIcon({ expanded }: { expanded: boolean }) {
-  return (
-    <svg
-      className="ap-chevron"
-      data-open={expanded ? 'true' : 'false'}
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M6 9l6 6 6-6" />
-    </svg>
-  )
-}
-
-function StepBadge({ active, web, failed }: { active: boolean; web: boolean; failed: boolean }) {
-  if (active) {
-    return <span className="ap-step-spinner" aria-hidden="true" />
-  }
-  if (web) {
-    return (
-      <span className="ap-step-globe" aria-hidden="true">
-        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M3.5 12h17M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
-        </svg>
-      </span>
-    )
-  }
-  if (failed) {
-    return (
-      <svg className="ap-step-warn" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-        <path d="M18 6L6 18M6 6l12 12" />
-      </svg>
-    )
-  }
-  return (
-    <svg className="ap-step-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M20 6L9 17l-5-5" />
-    </svg>
-  )
-}
-
-function useThinkingTimer(running: boolean) {
-  const startedRef = useRef<number | null>(null)
-  const [elapsed, setElapsed] = useState(0)
-  const [settledSeconds, setSettledSeconds] = useState<number | null>(null)
-
-  useEffect(() => {
-    if (running) {
-      if (startedRef.current === null) startedRef.current = performance.now()
-      const timer = window.setInterval(() => {
-        if (startedRef.current !== null) {
-          setElapsed((performance.now() - startedRef.current) / 1000)
-        }
-      }, 100)
-      return () => window.clearInterval(timer)
-    }
-    if (startedRef.current !== null) {
-      const total = (performance.now() - startedRef.current) / 1000
-      startedRef.current = null
-      if (total >= 0.3) setSettledSeconds(total)
-    }
-  }, [running])
-
-  return { elapsed, settledSeconds }
-}
-
 export function explorationProgressLabel(turn: ExplorationTurn) {
   const latest = turn.process?.at(-1)
   if ((latest?.kind === 'lookup' && latest.status === 'searching' && latest.name === 'search_web') ||
@@ -150,41 +47,9 @@ export function explorationProgressLabel(turn: ExplorationTurn) {
   return '正在理解问题…'
 }
 
-type TraceStep = {
-  key: number
-  title: string
-  detail: string
-  web: boolean
-  searching: boolean
-  failed: boolean
-}
-
 export function AnswerProcess({ turn }: { turn: ExplorationTurn }) {
   const running = turn.status === 'running'
-  const [manualExpanded, setManualExpanded] = useState<boolean | null>(null)
-  const [autoExpanded, setAutoExpanded] = useState(running)
-  const wasRunning = useRef(running)
-  const traceRef = useRef<HTMLDivElement>(null)
-  const [lineHeight, setLineHeight] = useState(0)
-  const { elapsed, settledSeconds } = useThinkingTimer(running)
-
-  useEffect(() => {
-    if (running) {
-      wasRunning.current = true
-      setAutoExpanded(true)
-      return
-    }
-    if (wasRunning.current) {
-      wasRunning.current = false
-      const settle = window.setTimeout(() => {
-        setAutoExpanded(false)
-      }, 460)
-      return () => window.clearTimeout(settle)
-    }
-    setAutoExpanded(false)
-  }, [running])
-
-  const events: TraceStep[] = (turn.process ?? []).flatMap((event, index) => {
+  const rawSteps = (turn.process ?? []).flatMap((event, index) => {
     if (event.kind === 'stage' && Object.hasOwn(stages, event.name)) {
       const { title, detail } = stages[event.name]
       return [{ key: index, title, detail, web: false, searching: false, failed: false }]
@@ -206,129 +71,50 @@ export function AnswerProcess({ turn }: { turn: ExplorationTurn }) {
     }]
   })
 
-  const expanded = manualExpanded ?? autoExpanded
   const cited = turn.status === 'completed' ? turn.cards?.length ?? 0 : 0
-  const webLinks = (turn.cards ?? [])
+  if (!running && !rawSteps.length && !cited) return null
+
+  const steps: TraceStepItem[] = rawSteps.map((event, index) => ({
+    key: event.key,
+    title: event.title,
+    detail: event.detail,
+    kind: event.web ? 'web' : event.failed ? 'warn' : 'local',
+    active: running && (event.searching || index === rawSteps.length - 1),
+    failed: event.failed,
+  }))
+
+  const webLinks: TraceWebLink[] = (turn.cards ?? [])
     .filter(card => card.kind === 'web' && card.href.startsWith('https://'))
     .slice(0, 4)
+    .map(card => {
+      let host: string | undefined
+      try { host = new URL(card.href).hostname.replace(/^www\./, '') } catch { /* ignore */ }
+      return { id: card.id, title: card.title, href: card.href, host }
+    })
 
-  useLayoutEffect(() => {
-    if (traceRef.current) {
-      setLineHeight(traceRef.current.offsetHeight)
-    }
-  }, [expanded, events.length, running, cited, turn.answerStatus, webLinks.length])
+  const summaryParts = ['思路与查证']
+  if (steps.length) summaryParts.push(`${steps.length} 步`)
+  if (cited) summaryParts.push(`${cited} 处依据`)
 
-  if (!running && !events.length && !cited) return null
-
-  const liveLabel = explorationProgressLabel(turn)
-  const doneSummaryParts = ['思路与查证']
-  if (events.length) doneSummaryParts.push(`${events.length} 步`)
-  if (cited) doneSummaryParts.push(`${cited} 处依据`)
-  if (settledSeconds !== null) doneSummaryParts.push(`${settledSeconds.toFixed(1)}s`)
+  const notes: TraceNote[] = []
+  if (cited > 0) notes.push({ key: 'cited', text: `回答引用了 ${cited} 处依据。`, tone: 'cited' })
+  if (turn.answerStatus === 'gap' && steps.length > 0) {
+    notes.push({ key: 'gap', text: '现有资料不足以确认这次提问的细节。' })
+  }
+  if (turn.answerStatus === 'limited') {
+    notes.push({ key: 'limited', text: '部分细节在目前的资料或阅读范围内无法确认。' })
+  }
 
   return (
-    <div className="answer-process" data-running={running ? 'true' : 'false'}>
-      <button
-        type="button"
-        className="ap-trigger"
-        aria-expanded={expanded}
-        onClick={() => setManualExpanded(current => !(current ?? autoExpanded))}
-      >
-        <span className="ap-icon" data-running={running ? 'true' : 'false'}>
-          {running ? <PixelLoaderGrid /> : <SparkleIcon />}
-        </span>
-
-        <span role="status" className="ap-status">
-          {running ? (
-            <>
-              <span className="ap-shimmer">{liveLabel}</span>
-              <span className="ap-meta-tag">思路与查证</span>
-              {elapsed >= 0.2 && <span className="ap-elapsed">{elapsed.toFixed(1)}s</span>}
-            </>
-          ) : (
-            <span className="ap-done-label">{doneSummaryParts.join(' · ')}</span>
-          )}
-        </span>
-
-        <ChevronIcon expanded={expanded} />
-      </button>
-
-      <div className="ap-collapse" data-open={expanded ? 'true' : 'false'}>
-        <div className="ap-collapse-inner">
-          <div className="ap-trace-wrap">
-            <span
-              aria-hidden="true"
-              className="ap-rail"
-              style={lineHeight ? { height: Math.max(0, lineHeight - 6), bottom: 'auto' } : undefined}
-            />
-            <div ref={traceRef} className="ap-trace">
-              {events.length > 0 ? (
-                <ol className="ap-steps">
-                  {events.map((event, index) => {
-                    const isActive = running && (event.searching || index === events.length - 1)
-                    return (
-                      <li
-                        key={event.key}
-                        className="ap-step"
-                        data-active={isActive ? 'true' : 'false'}
-                        style={{ animationDelay: `${Math.min(index, 6) * 70}ms` }}
-                      >
-                        <StepBadge active={isActive} web={event.web} failed={event.failed} />
-                        <span className="ap-step-body">
-                          <strong>{event.title}</strong>
-                          <span className="ap-step-chip" data-kind={event.web ? 'web' : event.failed ? 'warn' : 'local'}>
-                            {event.detail}
-                          </span>
-                        </span>
-                      </li>
-                    )
-                  })}
-                </ol>
-              ) : running ? (
-                <p className="ap-note">正在定位问题与阅读范围…</p>
-              ) : null}
-
-              {webLinks.length > 0 && (
-                <div className="ap-web-list">
-                  {webLinks.map((card, i) => {
-                    let host = ''
-                    try { host = new URL(card.href).hostname.replace(/^www\./, '') } catch { /* ignore */ }
-                    return (
-                      <a
-                        key={card.id}
-                        href={card.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="ap-web-row"
-                        style={{ animationDelay: `${i * 75}ms` }}
-                      >
-                        <span className="ap-web-dot" data-tone={i % 3} aria-hidden="true">
-                          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-                            <circle cx="12" cy="12" r="9" />
-                            <path d="M3.5 12h17M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
-                          </svg>
-                        </span>
-                        <span className="ap-web-title">{card.title}</span>
-                        {host && <span className="ap-web-host">{host}</span>}
-                      </a>
-                    )
-                  })}
-                </div>
-              )}
-
-              {cited > 0 && (
-                <p className="ap-note ap-note-cited">回答引用了 {cited} 处依据。</p>
-              )}
-              {turn.answerStatus === 'gap' && events.length > 0 && (
-                <p className="ap-note">现有资料不足以确认这次提问的细节。</p>
-              )}
-              {turn.answerStatus === 'limited' && (
-                <p className="ap-note">部分细节在目前的资料或阅读范围内无法确认。</p>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <ThinkingTrace
+      className="answer-process"
+      running={running}
+      liveLabel={explorationProgressLabel(turn)}
+      runningTag="思路与查证"
+      summaryParts={summaryParts}
+      steps={steps}
+      webLinks={webLinks}
+      notes={notes}
+    />
   )
 }

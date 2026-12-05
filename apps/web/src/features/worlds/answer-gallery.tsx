@@ -24,7 +24,7 @@ export function AnswerGallery({ world, turn, linkTo }: {
     {!!plates.length && <div className="wc-plates" aria-label="回答引用的插画">
       {plates.map(plate => <a className="wc-plate" key={plate.href + plate.image} href={linkTo(plate.href)}>
         <ResponsiveArtwork reference={plate.image} alt={plate.caption || plate.title} width={720} height={330}
-          loading="lazy" sizes="(max-width: 680px) 90vw, 580px" />
+          loading="lazy" sizes="auto, (max-width: 940px) min(94vw, 740px), min(62vw, 740px)" />
         <div className="wc-plate-caption">
           <span><small>{[chapter?.label, plate.credit].filter(Boolean).join(' · ')}</small>
             <strong>{plate.title}</strong>{plate.caption && plate.caption !== plate.title && <span>{plate.caption}</span>}</span>

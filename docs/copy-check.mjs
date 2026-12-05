@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 
 const reader = [
+  'apps/web/src/components',
   'apps/web/src/features/post',
   'apps/web/src/features/reader',
   'apps/web/src/features/worlds',

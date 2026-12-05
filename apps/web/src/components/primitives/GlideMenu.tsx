@@ -1,12 +1,12 @@
 import { useRef, useState, type ReactNode } from 'react'
 
-type GlideMenuProps = {
+export type GlideMenuProps = {
   children: ReactNode
   className?: string
   rowSelector?: string
 }
 
-/** Shared gliding hover highlight modeled on Beautiful UI GlideMenu. */
+/** Shared gliding hover/focus highlight modeled on Beautiful UI GlideMenu. */
 export function GlideMenu({
   children,
   className = '',
@@ -30,7 +30,7 @@ export function GlideMenu({
   return (
     <div
       ref={containerRef}
-      className={className ? `wc-glide-menu ${className}` : 'wc-glide-menu'}
+      className={className ? `ui-glide-menu ${className}` : 'ui-glide-menu'}
       onMouseOver={event => moveTo(event.target)}
       onMouseLeave={() => setVisible(false)}
       onFocusCapture={event => moveTo(event.target)}
@@ -40,7 +40,7 @@ export function GlideMenu({
     >
       <span
         aria-hidden="true"
-        className="wc-glide-highlight"
+        className="ui-glide-highlight"
         style={{
           top: box?.top ?? 0,
           height: box?.height ?? 0,

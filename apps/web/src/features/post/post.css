@@ -1,4 +1,5 @@
 @import './tokens.css';
+@import '../../components/ui.css';
 @import '../worlds/world.css';
 * {
   box-sizing: border-box;

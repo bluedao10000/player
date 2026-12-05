@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react'
 import { Icon, type IconName } from '../post/icons'
+import { GlideMenu, PixelLoader, ShimmerText, useElapsedSeconds } from '../../components'
 import './chat-composer.css'
 
 export const questionLimit = 600
@@ -37,38 +38,12 @@ export function submitOnEnter(event: KeyboardEvent<HTMLTextAreaElement>) {
   if (!event.repeat) event.currentTarget.form?.requestSubmit()
 }
 
-function useElapsedSeconds(active: boolean) {
-  const [elapsed, setElapsed] = useState(0)
-  useEffect(() => {
-    if (!active) {
-      setElapsed(0)
-      return
-    }
-    const started = performance.now()
-    const timer = window.setInterval(() => {
-      setElapsed((performance.now() - started) / 1000)
-    }, 100)
-    return () => clearInterval(timer)
-  }, [active])
-  return elapsed
-}
-
-function DotMatrix() {
-  return (
-    <span className="chat-dot-matrix" aria-hidden="true">
-      <i /><i /><i />
-      <i /><i /><i />
-      <i /><i /><i />
-    </span>
-  )
-}
-
 export function ChatProgress({ children }: { children: ReactNode }) {
-  const elapsed = useElapsedSeconds(true)
+  const { elapsed } = useElapsedSeconds(true)
   return (
     <p className="chat-progress" role="status">
-      <DotMatrix />
-      <span className="chat-shimmer">{children}</span>
+      <PixelLoader className="chat-dot-matrix" />
+      <ShimmerText className="chat-shimmer">{children}</ShimmerText>
       {elapsed >= 0.2 && <span className="chat-elapsed">{elapsed.toFixed(1)}s</span>}
     </p>
   )
@@ -92,7 +67,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
   const hasStarters = Boolean(starters && starters.length > 0)
   const canSend = mode === 'ready' && !busy && !!draft.trim() && draft.length <= questionLimit
   const nearLimit = draft.length > questionLimit * 0.8
-  const liveElapsed = useElapsedSeconds(Boolean(context?.status))
+  const { elapsed: liveElapsed } = useElapsedSeconds(Boolean(context?.status))
 
   useEffect(() => {
     if (!menuOpen) return
@@ -157,11 +132,12 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
       <div className="chat-shell" ref={shell}>
         {menuOpen && hasStarters && starters && (
           <div className="chat-tray" role="listbox" aria-label="快捷提问">
-            <div className="chat-tray-list">
+            <GlideMenu className="chat-tray-list">
               {starters.map((item, i) => (
                 <button
                   key={item.prompt}
                   type="button"
+                  data-menu-row
                   role="option"
                   aria-selected={i === activeIndex}
                   data-active={i === activeIndex ? 'true' : undefined}
@@ -181,7 +157,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
                   </span>
                 </button>
               ))}
-            </div>
+            </GlideMenu>
             {(context?.fullChatHref || (context?.turnCount && context.onJumpToThread)) && (
               <div className="chat-tray-links">
                 {Boolean(context.turnCount) && context.onJumpToThread && (
@@ -324,8 +300,8 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
             <div className="chat-foot-right">
               {context?.status ? (
                 <span className="chat-live-status" role="status">
-                  <DotMatrix />
-                  <span className="chat-shimmer">{context.status}</span>
+                  <PixelLoader className="chat-dot-matrix" />
+                  <ShimmerText className="chat-shimmer">{context.status}</ShimmerText>
                   {liveElapsed >= 0.2 && <span className="chat-elapsed">{liveElapsed.toFixed(1)}s</span>}
                 </span>
               ) : nearLimit ? (
