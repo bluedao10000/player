@@ -28,8 +28,8 @@ main.wrap:has(> .mio-world) {
   background: linear-gradient(
     0deg,
     var(--page) 10%,
-    rgba(13, 14, 22, 0.97) 21%,
-    rgba(13, 14, 22, 0.57) 40%,
+    color-mix(in srgb, var(--page) 97%, transparent) 21%,
+    color-mix(in srgb, var(--page) 57%, transparent) 40%,
     transparent 65%
   );
 }
@@ -39,7 +39,7 @@ main.wrap:has(> .mio-world) {
   text-align: center;
 }
 .mio-voice h1 {
-  color: #fff9fd;
+  color: var(--text);
   font: 700 clamp(64px, 17vw, 80px)/1.08 var(--display);
   letter-spacing: 0.04em;
 }
@@ -49,17 +49,17 @@ main.wrap:has(> .mio-world) {
   align-items: center;
   justify-content: center;
   gap: var(--s2);
-  color: #d9d0e9;
+  color: var(--muted);
   font-size: 13px;
   letter-spacing: 0.12em;
 }
 .mio-byline svg {
-  color: var(--accent);
+  color: var(--sky);
 }
 .mio-voice blockquote {
   margin: var(--s4) 0;
   font: 400 19px/1.6 var(--display);
-  color: #f4eef8;
+  color: var(--text);
 }
 .mio-voice .button,
 .mio-departure .button {
@@ -121,7 +121,7 @@ main.wrap:has(> .mio-world) {
 }
 .mio-trail a:hover h3,
 .mio-people a:hover {
-  color: var(--accent);
+  color: var(--sky);
 }
 .mio-scenes,
 .mio-people {
@@ -179,7 +179,7 @@ main.wrap:has(> .mio-world) {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--cyan);
+  background: var(--sky);
 }
 .mio-stops a {
   display: block;
@@ -202,12 +202,12 @@ main.wrap:has(> .mio-world) {
 .mio-departure::after {
   content: '';
   z-index: -1;
-  background: linear-gradient(90deg, #12121de6, #12121da3);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--page) 90%, transparent), color-mix(in srgb, var(--page) 64%, transparent));
 }
 .mio-departure p {
   max-width: 26em;
   margin: var(--s3) 0 var(--s5);
-  color: #f1eaf4;
+  color: var(--text);
 }
 @media (min-width: 680px) {
   .mio-arrival {
@@ -225,8 +225,8 @@ main.wrap:has(> .mio-world) {
       linear-gradient(
         90deg,
         var(--page) 4%,
-        rgba(13, 14, 22, 0.96) 11%,
-        rgba(13, 14, 22, 0.66) 29%,
+        color-mix(in srgb, var(--page) 96%, transparent) 11%,
+        color-mix(in srgb, var(--page) 66%, transparent) 29%,
         transparent 57%
       );
   }
@@ -295,6 +295,6 @@ main.wrap:has(> .mio-world) {
     padding: var(--s12);
   }
   .mio-departure::after {
-    background: linear-gradient(90deg, #12121df2, #12121dc9 45%, transparent);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--page) 95%, transparent), color-mix(in srgb, var(--page) 79%, transparent) 45%, transparent);
   }
 }

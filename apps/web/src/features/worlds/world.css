@@ -51,8 +51,8 @@
   z-index: -1;
   background: linear-gradient(
     12deg,
-    #10101dfc 4%,
-    #151726bb 32%,
+    color-mix(in srgb, var(--page) 99%, transparent) 4%,
+    color-mix(in srgb, var(--page) 73%, transparent) 32%,
     transparent 76%
   );
 }
@@ -63,7 +63,7 @@
 .world-cover-text small,
 .world-chapters small,
 .world-scene-link small {
-  color: var(--accent);
+  color: var(--sky);
   font-size: 13px;
 }
 .world-cover h1 {
@@ -73,12 +73,12 @@
 .world-cover p {
   line-height: 1.8;
   max-width: 31em;
-  color: #f0edf2;
+  color: var(--text);
   text-wrap: pretty;
 }
 .world-record {
-  background: #271a21;
-  color: #ffecd5;
+  background: var(--surface);
+  color: var(--text);
 }
 .world-record::before {
   content: '';
@@ -93,17 +93,16 @@
   background:
     radial-gradient(
       circle,
-      #221b23 0 2%,
-      #bb724f 2.2% 13%,
-      #2d242e 13.2% 13.8%,
+      var(--page) 0 2%,
+      color-mix(in srgb, var(--amber) 36%, var(--raised)) 2.2% 13%,
+      var(--surface) 13.2% 13.8%,
       transparent 14%
     ),
     repeating-radial-gradient(
       circle,
-      #362830 15px,
-      #362830 17px,
-      #634549 18px,
-      #33272e 19px
+      var(--raised) 15px 17px,
+      color-mix(in srgb, var(--sky) 18%, var(--raised)) 18px,
+      var(--surface) 19px
     );
 }
 .world-record::after {
@@ -113,13 +112,13 @@
   z-index: -1;
   background: linear-gradient(
     75deg,
-    #281c23 7%,
-    #281c23d1 35%,
+    var(--page) 7%,
+    color-mix(in srgb, var(--page) 82%, transparent) 35%,
     transparent 86%
   );
 }
 .world-record small {
-  color: #f0bc9e;
+  color: var(--sky);
 }
 .record-wordmark {
   position: absolute;
@@ -128,7 +127,7 @@
   font-size: 12px;
   letter-spacing: 0.23em;
   font-weight: 700;
-  color: #f1c5ab;
+  color: var(--amber);
 }
 .world-body {
   max-width: 940px;
@@ -158,7 +157,7 @@
 .world-chapters a > svg,
 .world-scene-link > svg:last-child {
   margin-left: auto;
-  color: var(--accent);
+  color: var(--sky);
 }
 .world-cast img {
   border-radius: 50%;
@@ -178,7 +177,7 @@
   font-size: clamp(20px, 3vw, 29px);
 }
 .world-scene-link {
-  color: var(--cyan);
+  color: var(--sky);
 }
 .world-reading {
   padding-top: 25px;
@@ -211,8 +210,8 @@
   .world-record::after {
     background: linear-gradient(
       32deg,
-      #281c23 7%,
-      #281c23dc 40%,
+      var(--page) 7%,
+      color-mix(in srgb, var(--page) 86%, transparent) 40%,
       transparent 90%
     );
   }
@@ -225,14 +224,14 @@
   margin-inline: auto;
 }
 .prose p[id^='passage-']:target {
-  border-inline-start: 2px solid var(--accent);
+  border-inline-start: 2px solid var(--sky);
   padding-inline-start: 14px;
 }
 
 .scene-passage {
   margin: 2rem 0 1rem;
   padding-inline-start: 1rem;
-  border-inline-start: 2px solid var(--accent);
+  border-inline-start: 2px solid var(--sky);
 }
 
 .chapter-thumb,
@@ -278,9 +277,9 @@
   .world-trail + .world-photo::before {
     background: linear-gradient(
       0deg,
-      #10101df8,
-      #141421bf 25%,
-      #19151d22 62%,
+      color-mix(in srgb, var(--page) 97%, transparent),
+      color-mix(in srgb, var(--page) 75%, transparent) 25%,
+      color-mix(in srgb, var(--page) 13%, transparent) 62%,
       transparent
     );
   }

@@ -140,6 +140,7 @@ export function Membership({ readerId }: { readerId: string }) {
         <h2>会员与积分</h2>
         {data && (
           <span
+            data-plan={data.plan}
             className={
               data.plan === 'free'
                 ? 'me-plan-badge'
@@ -232,6 +233,7 @@ export function Membership({ readerId }: { readerId: string }) {
                         <li
                           key={p.id}
                           className="me-plan-item"
+                          data-plan={p.id}
                           data-selected={isSelected ? 'true' : undefined}
                         >
                           <div className="me-plan-copy">
@@ -239,6 +241,9 @@ export function Membership({ readerId }: { readerId: string }) {
                               <b>{names[p.id]}</b>
                               {isCurrent && (
                                 <span className="me-current-tag">当前</span>
+                              )}
+                              {p.id === 'plus' && !isCurrent && (
+                                <span className="me-recommended-tag">推荐</span>
                               )}
                             </div>
                             <small>

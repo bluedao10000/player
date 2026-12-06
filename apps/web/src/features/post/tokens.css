@@ -1,23 +1,36 @@
 :root {
   color-scheme: dark;
-  --page: #0d0e16;
-  --surface: #161823;
-  --raised: #20212f;
-  --text: #f2f0f8;
-  --muted: #bbb9ca;
-  --dim: #9b9bad;
-  --accent: #d2c1ff;
-  --accent-tint: rgba(210, 193, 255, 0.14);
-  --link: #c9bfed;
-  --cyan: #accfd8;
-  --green: #6ce0a2;
-  --green-tint: rgba(69, 201, 134, 0.14);
-  --amber: #f2be6b;
-  --amber-tint: rgba(242, 190, 107, 0.14);
-  --hover: rgba(255, 255, 255, 0.06);
-  --hover-2: rgba(255, 255, 255, 0.1);
-  --line: rgba(208, 208, 240, 0.14);
-  --glass: rgba(23, 24, 36, 0.78);
+  --page: #0b0e1a;
+  --surface: #13182b;
+  --raised: #1c233d;
+  --text: #f4f6ff;
+  --muted: #b2bddc;
+  --dim: #7f8db0;
+  --accent: #ff8fb8;
+  --accent-hover: #ffa6c8;
+  --accent-tint: rgba(255, 143, 184, 0.14);
+  --accent-line: rgba(255, 143, 184, 0.32);
+  --on-accent: #0b0e1a;
+  --sky: #7cc8ff;
+  --sky-tint: rgba(124, 200, 255, 0.14);
+  --sky-line: rgba(124, 200, 255, 0.30);
+  --cyan: var(--sky);
+  --link: #9ad4ff;
+  --amber: #ffd37a;
+  --amber-tint: rgba(255, 211, 122, 0.14);
+  --amber-line: rgba(255, 211, 122, 0.32);
+  --green: #5ce0a8;
+  --green-tint: rgba(92, 224, 168, 0.14);
+  --danger: #ff758f;
+  --hover: rgba(164, 196, 255, 0.07);
+  --hover-2: rgba(164, 196, 255, 0.12);
+  --line: rgba(164, 196, 255, 0.13);
+  --glass: rgba(13, 17, 32, 0.82);
+  --twilight: linear-gradient(90deg, var(--accent), var(--sky));
+  --hero-glow:
+    radial-gradient(68% 95% at 14% 0%, rgba(124, 200, 255, 0.14), transparent 62%),
+    radial-gradient(62% 90% at 88% 4%, rgba(255, 143, 184, 0.13), transparent 60%);
+  --shadow-color: #050712;
   --font:
     Inter, Geist, -apple-system, BlinkMacSystemFont, 'PingFang SC',
     'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
@@ -43,18 +56,18 @@
   --pill: 999px;
   --blur: 18px;
   --inset: inset 0 0 0 1px var(--line);
-  --shadow-hairline: 0 0 0 1px rgba(255, 255, 255, 0.09);
-  --shadow-btn: 0 0 0 1px rgba(255, 255, 255, 0.11), 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-hairline: 0 0 0 1px rgba(164, 196, 255, 0.10);
+  --shadow-btn: 0 0 0 1px var(--line), 0 1px 2px rgba(5, 7, 18, 0.28);
   --shadow-card:
-    0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 2px 6px rgba(0, 0, 0, 0.22),
-    0 6px 20px rgba(0, 0, 0, 0.18);
+    0 0 0 1px rgba(164, 196, 255, 0.12),
+    0 2px 6px rgba(5, 7, 18, 0.22),
+    0 6px 20px rgba(5, 7, 18, 0.18);
   --shadow-raised:
-    0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 4px 16px rgba(0, 0, 0, 0.26);
+    0 0 0 1px rgba(164, 196, 255, 0.14),
+    0 4px 16px rgba(5, 7, 18, 0.26);
   --shadow-overlay:
-    0 0 0 1px rgba(255, 255, 255, 0.14),
-    0 12px 32px rgba(4, 5, 12, 0.56);
+    0 0 0 1px rgba(164, 196, 255, 0.15),
+    0 12px 32px rgba(5, 7, 18, 0.56);
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-link: cubic-bezier(0.16, 1, 0.3, 1);

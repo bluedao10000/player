@@ -1,30 +1,38 @@
 import SwiftUI
 
-let ink = Color(red: 0.055, green: 0.055, blue: 0.086)
-let surface = Color(red: 0.086, green: 0.086, blue: 0.133)
-let surfaceElevated = Color(red: 0.118, green: 0.118, blue: 0.180)
-let violet = Color(red: 0.82, green: 0.76, blue: 1)
-let mist = Color(red: 0.66, green: 0.84, blue: 0.85)
-let hairline = Color.white.opacity(0.08)
-let coralDanger = Color(red: 1, green: 0.45, blue: 0.45)
+let ink = Color(red: 0.043, green: 0.055, blue: 0.102)
+let surface = Color(red: 0.075, green: 0.094, blue: 0.169)
+let surfaceElevated = Color(red: 0.110, green: 0.137, blue: 0.239)
+let starlight = Color(red: 0.957, green: 0.965, blue: 1)
+let hairline = Color(red: 0.643, green: 0.769, blue: 1).opacity(0.13)
+let sakura = Color(red: 1, green: 0.561, blue: 0.722)
+let sky = Color(red: 0.486, green: 0.784, blue: 1)
+let starlightGold = Color(red: 1, green: 0.827, blue: 0.478)
+let emerald = Color(red: 0.361, green: 0.878, blue: 0.659)
+let coralDanger = Color(red: 1, green: 0.459, blue: 0.561)
+
+private let twilightGradient = LinearGradient(
+    colors: [sakura, sky], startPoint: .leading, endPoint: .trailing)
 
 extension View {
-    func editorialCard(
-        cornerRadius: CGFloat = 18, glow: Color? = nil, highlight: Color = .white.opacity(0.14)
-    ) -> some View {
+    func editorialCard(cornerRadius: CGFloat = 18, glow: Bool = false) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius)
         return background {
             shape.fill(surface)
-            if let glow {
-                shape.fill(LinearGradient(
-                    colors: [glow.opacity(0.14), .clear], startPoint: .top, endPoint: .center))
+            if glow {
+                shape.fill(EllipticalGradient(
+                    colors: [sky.opacity(0.14), .clear], center: .topLeading, endRadiusFraction: 0.8))
+                shape.fill(EllipticalGradient(
+                    colors: [sakura.opacity(0.14), .clear], center: .topTrailing, endRadiusFraction: 0.8))
             }
         }
         .clipShape(shape)
         .overlay {
-            if glow != nil {
+            if glow {
                 shape.strokeBorder(
-                    LinearGradient(colors: [highlight, .white.opacity(0.04)], startPoint: .top, endPoint: .bottom),
+                    LinearGradient(
+                        colors: [sky.opacity(0.22), sakura.opacity(0.16), hairline],
+                        startPoint: .topLeading, endPoint: .bottomTrailing),
                     lineWidth: 0.5)
                     .allowsHitTesting(false)
             } else {
@@ -36,7 +44,7 @@ extension View {
 
 struct EditorialIcon: View {
     let name: String
-    var tint = violet
+    var tint = sakura
     var size: CGFloat = 32
 
     var body: some View {
@@ -52,8 +60,9 @@ struct EditorialIcon: View {
 struct EditorialBadge: View {
     @Environment(\.dynamicTypeSize) private var textSize
     let title: String
-    var tint = violet
+    var tint = sky
     var icon: String?
+    var highlighted = false
 
     var body: some View {
         HStack(spacing: 4) {
@@ -67,7 +76,13 @@ struct EditorialBadge: View {
         .fixedSize(horizontal: !textSize.isAccessibilitySize, vertical: false)
         .foregroundStyle(tint)
         .padding(.horizontal, 10).padding(.vertical, 5)
-        .background(tint.opacity(0.12), in: Capsule())
+        .background(tint.opacity(highlighted ? 0.16 : 0.14), in: Capsule())
+        .overlay {
+            if highlighted {
+                Capsule().strokeBorder(tint.opacity(0.32), lineWidth: 0.5)
+                    .allowsHitTesting(false)
+            }
+        }
     }
 }
 
@@ -80,7 +95,7 @@ struct EditorialProgress: View {
             Capsule().fill(surfaceElevated)
                 .overlay(alignment: .leading) {
                     Capsule()
-                        .fill(LinearGradient(colors: [violet, mist], startPoint: .leading, endPoint: .trailing))
+                        .fill(twilightGradient)
                         .frame(width: geometry.size.width * min(1, max(0, fraction)))
                 }
                 .clipShape(Capsule())
@@ -108,12 +123,13 @@ struct EditorialRow: View {
     var detailAtTrailingEdge = false
     var accessory: String? = "chevron.right"
     var showsProgress = false
+    var tint = sky
 
     private var inlineDetail: Bool { detailAtTrailingEdge && !textSize.isAccessibilitySize }
 
     var body: some View {
         HStack(spacing: 10) {
-            EditorialIcon(name: icon)
+            EditorialIcon(name: icon, tint: tint)
             VStack(alignment: .leading, spacing: 3) {
                 Text(title).font(.subheadline.weight(.medium)).foregroundStyle(.primary)
                 if let detail, !inlineDetail {
@@ -131,7 +147,7 @@ struct EditorialRow: View {
                 ProgressView().controlSize(.small)
             } else if let accessory {
                 Image(systemName: accessory)
-                    .font(.caption.weight(.semibold)).foregroundStyle(violet)
+                    .font(.caption.weight(.semibold)).foregroundStyle(tint)
                     .accessibilityHidden(true)
             }
         }
@@ -146,15 +162,16 @@ struct EditorialRow: View {
 struct EditorialButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
     var prominent = false
+    var fullWidth = true
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.subheadline.weight(.semibold))
+            .font(.subheadline.weight(prominent ? .bold : .semibold))
             .multilineTextAlignment(.center)
             .padding(.horizontal, 14).padding(.vertical, 8)
-            .frame(maxWidth: .infinity, minHeight: 44)
-            .foregroundStyle(prominent ? ink : violet)
-            .background(prominent ? violet : surfaceElevated, in: .rect(cornerRadius: 14))
+            .frame(minWidth: fullWidth ? nil : 44, maxWidth: fullWidth ? .infinity : nil, minHeight: 44)
+            .foregroundStyle(prominent ? ink : sky)
+            .background(prominent ? sakura : surfaceElevated, in: .rect(cornerRadius: 14))
             .opacity(isEnabled ? (configuration.isPressed ? 0.74 : 1) : 0.5)
             .contentShape(.rect(cornerRadius: 14))
     }
@@ -193,12 +210,14 @@ struct Artwork: View {
     var body: some View {
         GeometryReader { geo in
             ZStack {
-                LinearGradient(colors: [Color.indigo.opacity(0.65), ink], startPoint: .topTrailing, endPoint: .bottomLeading)
+                LinearGradient(colors: [surfaceElevated, ink], startPoint: .top, endPoint: .bottom)
+                EllipticalGradient(colors: [sky.opacity(0.18), .clear], center: .topLeading)
+                EllipticalGradient(colors: [sakura.opacity(0.12), .clear], center: .topTrailing)
                 AsyncImage(url: LibraryAPI.image(path)) { phase in
                     if let image = phase.image {
                         image.resizable().scaledToFill()
                     } else {
-                        Image(systemName: "book.pages").font(.largeTitle).foregroundStyle(violet.opacity(0.5))
+                        Image(systemName: "book.pages").font(.largeTitle).foregroundStyle(sky.opacity(0.6))
                     }
                 }
             }.frame(width: geo.size.width, height: geo.size.height).clipped()
@@ -213,11 +232,15 @@ struct Cover: View {
     var body: some View {
         ZStack(alignment: .bottomLeading) {
             Artwork(path: path)
-            LinearGradient(colors: [.clear, .black.opacity(0.15), .black.opacity(0.92)], startPoint: .top, endPoint: .bottom)
+            LinearGradient(
+                stops: [.init(color: .clear, location: 0.25),
+                        .init(color: ink.opacity(0.20), location: 0.55),
+                        .init(color: ink, location: 1)],
+                startPoint: .top, endPoint: .bottom)
             VStack(alignment: .leading, spacing: 7) {
-                Text(label).font(.subheadline.weight(.medium)).foregroundStyle(mist)
+                Text(label).font(.subheadline.weight(.medium)).foregroundStyle(sky)
                 Text(title).font(.system(.largeTitle, design: .serif, weight: .bold))
-            }.padding(20).foregroundStyle(.white).multilineTextAlignment(.leading)
+            }.padding(20).foregroundStyle(starlight).multilineTextAlignment(.leading)
         }.frame(minHeight: height).frame(height: height).clipShape(.rect(cornerRadius: 24))
     }
 }
@@ -235,7 +258,7 @@ struct EntryRow: View {
                 if !subtitle.isEmpty { Text(subtitle).font(.subheadline).foregroundStyle(.secondary).lineLimit(2) }
             }
             Spacer(minLength: 4)
-            Image(systemName: "chevron.right").font(.caption).foregroundStyle(violet)
+            Image(systemName: "chevron.right").font(.caption).foregroundStyle(sky)
         }.padding(.vertical, 6).contentShape(Rectangle()).multilineTextAlignment(.leading)
     }
 }
@@ -251,7 +274,7 @@ struct ReaderSection<Content: View>: View {
                     .accessibilityAddTraits(.isHeader)
                 if let count {
                     Spacer(minLength: 8)
-                    EditorialBadge(title: "\(count) 章", tint: mist)
+                    EditorialBadge(title: "\(count) 章", tint: sky)
                 }
             }
             content

@@ -100,6 +100,14 @@ extension Shelf {
   var membershipTitle: String {
     membershipPlan == "free" ? "Free" : membershipPlan.capitalized + " 会员"
   }
+
+  fileprivate var membershipTint: Color {
+    switch membershipPlan {
+    case "plus": sakura
+    case "pro": starlightGold
+    default: .secondary
+    }
+  }
 }
 
 enum MembershipLinks {
@@ -154,7 +162,7 @@ struct MembershipHero: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         Button(action: openMembership) {
-          EditorialBadge(title: shelf.membershipTitle, icon: "chevron.right")
+          EditorialBadge(title: shelf.membershipTitle, tint: shelf.membershipTint, icon: "chevron.right")
             .frame(minHeight: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -179,11 +187,11 @@ struct MembershipHero: View {
         }
       } else {
         Label("会员权益生效中", systemImage: "checkmark.circle")
-          .font(.caption.weight(.medium)).foregroundStyle(mist)
+          .font(.caption.weight(.medium)).foregroundStyle(emerald)
       }
     }
     .padding(16)
-    .editorialCard(cornerRadius: 22, glow: violet)
+    .editorialCard(cornerRadius: 22, glow: true)
   }
 
   private var upgradeMessage: some View {
@@ -196,7 +204,7 @@ struct MembershipHero: View {
       Text("升级会员").font(.subheadline.bold())
         .foregroundStyle(ink)
         .padding(.horizontal, 14).padding(.vertical, 7)
-        .background(violet, in: Capsule())
+        .background(sakura, in: Capsule())
         .frame(minHeight: 44).contentShape(Rectangle())
     }
     .buttonStyle(.plain)
@@ -242,7 +250,7 @@ private struct CreditBalance: View {
       if let member, let available {
         let remaining = available.formatted(.number.precision(.fractionLength(0)).rounded(rule: .down))
         let total = member.credits.formatted()
-        let number = Text(remaining).font(.title2.bold())
+        let number = Text(remaining).font(.title2.bold()).foregroundStyle(starlight)
         let allowance = Text(" / \(total) 积分").font(.subheadline).foregroundStyle(.secondary)
         Text("\(number)\(allowance)")
           .monospacedDigit()
@@ -257,7 +265,7 @@ private struct CreditBalance: View {
     if let openDetails {
       Button(action: openDetails) {
         Text("明细").font(.subheadline.weight(.semibold))
-          .foregroundStyle(violet)
+          .foregroundStyle(sky)
           .padding(.horizontal, 14).padding(.vertical, 7)
           .background(surfaceElevated, in: Capsule())
           .frame(minHeight: 44).contentShape(Rectangle())
@@ -297,11 +305,11 @@ struct MembershipSheet: View {
   var body: some View {
     EditorialSheet(title: "会员与积分") {
       VStack(alignment: .leading, spacing: 12) {
-        EditorialBadge(title: shelf.membershipTitle)
+        EditorialBadge(title: shelf.membershipTitle, tint: shelf.membershipTint)
         CreditBalance(member: shelf.member)
       }
       .padding(16)
-      .editorialCard(cornerRadius: 22, glow: violet)
+      .editorialCard(cornerRadius: 22, glow: true)
 
       ReaderSection(title: "会员套餐") {
         ForEach(MonthlyPlan.allCases, id: \.self) { plan in
@@ -377,12 +385,12 @@ struct MembershipSheet: View {
       }
       if let credits = plan.credits(in: shelf.member) {
         Text("每月 \(credits) 积分")
-          .font(.subheadline).monospacedDigit().foregroundStyle(mist)
+          .font(.subheadline).monospacedDigit().foregroundStyle(sky)
       }
 
       if currentPlan == plan.rawValue {
         Label("当前会员", systemImage: "checkmark.circle")
-          .font(.subheadline.weight(.medium)).foregroundStyle(mist)
+          .font(.subheadline.weight(.medium)).foregroundStyle(sky)
       } else if currentPlan == "free", let product {
         Button("订阅 \(plan.rawValue.capitalized)") {
           Task { await store.buy(product, shelf: shelf) }
@@ -396,13 +404,13 @@ struct MembershipSheet: View {
     }
     .padding(16)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .editorialCard(glow: plan == .plus ? violet : nil)
+    .editorialCard(glow: plan == .plus)
   }
 
   private func planTitle(_ plan: MonthlyPlan) -> some View {
     HStack(spacing: 7) {
-      Text(plan.title).font(.headline)
-      if plan == .plus { EditorialBadge(title: "推荐") }
+      Text(plan.title).font(.headline).foregroundStyle(plan == .pro ? starlightGold : starlight)
+      if plan == .plus { EditorialBadge(title: "推荐", tint: starlightGold, highlighted: true) }
     }
   }
 
@@ -433,8 +441,10 @@ struct MembershipSheet: View {
   }
 
   @ViewBuilder private var legalLinks: some View {
-    Link("订阅条款", destination: MembershipLinks.terms).frame(minHeight: 44)
-    Link("隐私政策", destination: MembershipLinks.privacy).frame(minHeight: 44)
+    Link("订阅条款", destination: MembershipLinks.terms)
+      .foregroundStyle(.secondary).frame(minHeight: 44)
+    Link("隐私政策", destination: MembershipLinks.privacy)
+      .foregroundStyle(.secondary).frame(minHeight: 44)
   }
 
   private func purchaseRow(_ order: MemberInfo.StoreOrder) -> some View {
@@ -492,7 +502,7 @@ private struct CreditUsageCard: View {
               tint: .secondary)
             EditorialDivider(leading: 14)
           }
-          creditRow("本期额度", at: member.periodStart, value: "+" + member.credits.formatted(), tint: mist)
+          creditRow("本期额度", at: member.periodStart, value: "+" + member.credits.formatted(), tint: emerald)
         }
         .editorialCard()
       }

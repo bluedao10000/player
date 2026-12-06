@@ -62,7 +62,7 @@ svg {
   top: -90px;
   z-index: var(--z-skip);
   background: var(--accent);
-  color: var(--page);
+  color: var(--on-accent);
   padding: var(--s3);
 }
 .skip:focus {
@@ -117,7 +117,7 @@ svg {
 .shelf-link:hover,
 .section-head a:hover,
 .next-read:hover {
-  color: var(--accent);
+  color: var(--sky);
 }
 .shelf-link span {
   display: none;
@@ -156,7 +156,7 @@ svg {
   color: var(--accent);
 }
 .bottom-nav a[aria-current] svg {
-  filter: drop-shadow(0 0 6px #b39cdc75);
+  filter: drop-shadow(0 0 6px var(--accent-line));
 }
 .foot {
   position: relative;
@@ -236,7 +236,7 @@ svg {
   padding: 0 12px;
   border: 1px solid var(--line);
   border-radius: var(--pill);
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--hover);
   color: var(--muted);
   font-size: 12px;
   cursor: pointer;
@@ -251,8 +251,8 @@ svg {
 }
 .foot-stats summary:hover,
 .foot-stats[open] summary {
-  border-color: rgba(210, 193, 255, 0.36);
-  background: rgba(210, 193, 255, 0.08);
+  border-color: var(--sky-line);
+  background: var(--sky-tint);
   color: var(--text);
 }
 .foot-stats summary svg {
@@ -268,18 +268,18 @@ svg {
   background: var(--dim);
 }
 .foot-stats-dot[data-on='true'] {
-  background: var(--cyan);
-  box-shadow: 0 0 8px rgba(172, 207, 216, 0.65);
+  background: var(--sky);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--sky) 65%, transparent);
 }
 .foot-stats-panel {
   margin-top: var(--s3);
   padding: var(--s4);
-  border: 1px solid rgba(208, 208, 240, 0.16);
+  border: 1px solid var(--line);
   border-radius: var(--r-medium);
-  background: rgba(22, 24, 37, 0.94);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 12px 32px rgba(4, 5, 12, 0.48);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--shadow-color) 48%, transparent);
   max-width: 340px;
 }
 .foot-stats-panel p {
@@ -305,7 +305,7 @@ svg {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #161827;
+  background: var(--surface);
   border-radius: var(--r-large);
   margin-top: var(--s4);
 }
@@ -322,9 +322,9 @@ svg {
   inset: 0;
   background: linear-gradient(
     0deg,
-    rgba(10, 11, 24, 0.97) 0%,
-    rgba(10, 11, 24, 0.79) 26%,
-    rgba(10, 11, 24, 0.12) 68%,
+    color-mix(in srgb, var(--page) 97%, transparent) 0%,
+    color-mix(in srgb, var(--page) 79%, transparent) 26%,
+    color-mix(in srgb, var(--page) 12%, transparent) 68%,
     transparent
   );
   z-index: -1;
@@ -334,7 +334,7 @@ svg {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
-  color: #e0d4ff;
+  color: var(--sky);
 }
 .reading-cover h1 {
   font-family: var(--display);
@@ -342,10 +342,10 @@ svg {
   font-weight: 750;
   letter-spacing: 0.015em;
   margin: var(--s2) 0;
-  color: #fff8ff;
+  color: var(--text);
 }
 .reading-cover p {
-  color: #e3dfeb;
+  color: var(--muted);
   font-size: 14px;
   max-width: 26em;
   line-height: 1.8;
@@ -359,23 +359,23 @@ svg {
   padding: 9px var(--s5);
   border: 0;
   border-radius: var(--pill);
-  color: #241d35;
+  color: var(--on-accent);
   background: var(--accent);
   font-size: 14px;
   font-weight: 700;
   transition: background var(--ease);
 }
 .button:hover {
-  background: #e2d8ff;
+  background: var(--accent-hover);
 }
 .counter {
   font: 600 11px/1 var(--font);
   letter-spacing: 0.09em;
-  color: #f2edf9;
+  color: var(--text);
 }
 .counter b {
   font-weight: 400;
-  color: #c4bfd0;
+  color: var(--muted);
 }
 .section {
   margin-top: var(--s8);
@@ -416,7 +416,7 @@ svg {
 }
 .meta {
   gap: 6px;
-  color: var(--dim);
+  color: var(--sky);
   font-size: 12px;
 }
 .meta i {
@@ -456,13 +456,13 @@ svg {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(0deg, #090a16e6, transparent);
+  background: linear-gradient(0deg, color-mix(in srgb, var(--page) 90%, transparent), transparent);
 }
 .scene-preview svg {
   margin-left: auto;
 }
 .scene-preview small {
-  color: #e8dfef;
+  color: var(--sky);
 }
 .page-intro p,
 .empty p {
@@ -539,7 +539,7 @@ svg {
 .prose {
   font-size: clamp(17px, 2vw, 20px);
   line-height: 2.05;
-  color: #dfdce7;
+  color: var(--text);
   letter-spacing: 0.026em;
 }
 .prose p + p {
@@ -569,7 +569,7 @@ svg {
 .progress span {
   display: block;
   height: 100%;
-  background: var(--accent);
+  background: var(--twilight);
 }
 .next-read {
   border-bottom: 0;
@@ -662,7 +662,7 @@ svg {
   min-height: var(--touch);
   gap: var(--s2);
   margin-top: var(--s5);
-  color: var(--accent);
+  color: var(--sky);
   font-size: 14px;
 }
 @media (min-width: 680px) {
@@ -749,7 +749,7 @@ svg {
     min-height: clamp(360px, 32vw, 490px);
   }
   .reading-cover:before {
-    background: linear-gradient(0deg, #0c101cef, transparent 88%);
+    background: linear-gradient(0deg, color-mix(in srgb, var(--page) 94%, transparent), transparent 88%);
   }
   .reading-cover p {
     font-size: 16px;

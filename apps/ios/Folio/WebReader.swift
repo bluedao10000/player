@@ -26,6 +26,7 @@ private struct ReaderWebContainer: UIViewRepresentable {
   func makeCoordinator() -> Coordinator { Coordinator(self) }
   func makeUIView(context: Context) -> WKWebView {
     let view = WKWebView()
+    view.underPageBackgroundColor = UIColor(ink)
     view.navigationDelegate = context.coordinator
     view.load(URLRequest(url: LibraryAPI.origin.appending(path: "knowledge")))
     return view

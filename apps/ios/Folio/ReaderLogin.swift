@@ -91,7 +91,7 @@ struct ReaderAccountPanel: View {
       if !shelf.accountReady {
         ProgressView("正在准备账户…")
       } else if let user = shelf.user, user.pending {
-        panelTitle("同步书架与阅读进度", icon: "arrow.triangle.2.circlepath", tint: mist)
+        panelTitle("同步书架与阅读进度", icon: "arrow.triangle.2.circlepath", tint: sky)
         Text("首次登录，要带上这台设备的书架和阅读进度吗？")
           .font(.subheadline).foregroundStyle(.secondary)
         Button("合并到我的账户") { action { try await shelf.decide(true) } }
@@ -111,13 +111,11 @@ struct ReaderAccountPanel: View {
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .padding(16)
-    .editorialCard(
-      cornerRadius: 22, glow: shelf.user?.pending == true ? mist : violet,
-      highlight: shelf.user?.pending == true ? mist.opacity(0.4) : .white.opacity(0.14))
+    .editorialCard(cornerRadius: 22, glow: true)
     .disabled(busy)
   }
 
-  private func panelTitle(_ title: String, icon: String, tint: Color = violet) -> some View {
+  private func panelTitle(_ title: String, icon: String, tint: Color = sakura) -> some View {
     HStack(spacing: 10) {
       EditorialIcon(name: icon, tint: tint)
       Text(title).font(.headline).accessibilityAddTraits(.isHeader)
@@ -215,7 +213,7 @@ private struct ReaderSignInControls: View {
 
   @ViewBuilder private func linkStatus(_ linked: Bool) -> some View {
     if linked {
-      EditorialBadge(title: "已绑定", tint: .green, icon: "checkmark")
+      EditorialBadge(title: "已绑定", tint: emerald, icon: "checkmark")
         .padding(.trailing, 14)
     } else {
       Text("未绑定").font(.caption).foregroundStyle(.secondary)
@@ -285,7 +283,7 @@ private struct ReaderSignInControls: View {
           Image(systemName: emailExpanded ? "chevron.up" : "chevron.down")
             .font(.caption.weight(.semibold)).accessibilityHidden(true)
         }
-        .font(.subheadline.weight(.medium)).foregroundStyle(violet)
+        .font(.subheadline.weight(.medium)).foregroundStyle(sky)
         .padding(.horizontal, 14).padding(.vertical, 8)
         .frame(minHeight: 44).contentShape(Rectangle())
         .background(surfaceElevated, in: .rect(cornerRadius: 14))

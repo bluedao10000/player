@@ -69,7 +69,7 @@
 }
 
 .exploration a:not(.exploration-dock a) {
-  color: var(--accent);
+  color: var(--link);
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
@@ -90,8 +90,8 @@ body:has(.exploration) {
     var(--s3) max(var(--s3), env(safe-area-inset-left));
   background: linear-gradient(
     to top,
-    rgba(13, 14, 22, 0.94) 44%,
-    rgba(13, 14, 22, 0.56) 76%,
+    color-mix(in srgb, var(--page) 94%, transparent) 44%,
+    color-mix(in srgb, var(--page) 56%, transparent) 76%,
     transparent
   );
   pointer-events: none;
@@ -109,15 +109,15 @@ body:has(.exploration) {
   justify-content: space-between;
   gap: var(--s3);
   padding: 12px 14px 12px 16px;
-  border: 1px solid rgba(208, 208, 240, 0.16);
+  border: 1px solid var(--line);
   border-radius: 22px;
-  background: rgba(24, 26, 39, 0.92);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   backdrop-filter: blur(22px) saturate(135%);
   -webkit-backdrop-filter: blur(22px) saturate(135%);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
-    0 2px 6px rgba(4, 5, 12, 0.28),
-    0 14px 36px rgba(4, 5, 12, 0.48);
+    0 0 0 1px var(--line) inset,
+    0 2px 6px color-mix(in srgb, var(--shadow-color) 28%, transparent),
+    0 14px 36px color-mix(in srgb, var(--shadow-color) 48%, transparent);
   color: var(--muted);
   font-size: 14px;
 }
@@ -165,9 +165,9 @@ body:has(.exploration) {
   justify-content: center;
   height: 32px;
   padding-inline: 12px;
-  border: 1px solid rgba(210, 193, 255, 0.28);
+  border: 1px solid var(--accent-line);
   border-radius: 10px;
-  background: rgba(210, 193, 255, 0.12);
+  background: var(--accent-tint);
   color: var(--accent);
   font-size: 13px;
   font-weight: 500;
@@ -183,20 +183,19 @@ body:has(.exploration) {
   padding: 0 15px;
   border: 0;
   border-radius: 12px;
-  background: var(--text);
-  color: var(--page);
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 2px 10px rgba(242, 240, 248, 0.2);
+  box-shadow: 0 2px 10px var(--accent-tint);
   transition:
     background-color 150ms ease,
     transform 120ms ease;
 }
 
 .exploration-dock .exploration-dock-cta:hover {
-  background: var(--accent);
-  color: #161224;
+  background: var(--accent-hover);
 }
 
 .exploration-dock .exploration-dock-cta:active {

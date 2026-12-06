@@ -106,6 +106,7 @@ function documentPage(
   )
   const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e1a">
 <title data-landing>${escape(head?.meta.find((m) => m.title)?.title || (path === '/' ? title : siteTitle(title)))}</title>
 <meta data-landing name="description" content="${escape(description || title)}">
 <link data-landing rel="canonical" href="${siteOrigin + path}">

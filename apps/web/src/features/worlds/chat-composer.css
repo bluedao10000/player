@@ -14,15 +14,15 @@
   flex-direction: column;
   gap: 8px;
   padding: 12px 12px 10px 14px;
-  border: 1px solid rgba(208, 208, 240, 0.16);
+  border: 1px solid var(--line);
   border-radius: 22px;
-  background: rgba(24, 26, 39, 0.92);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   backdrop-filter: blur(22px) saturate(135%);
   -webkit-backdrop-filter: blur(22px) saturate(135%);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
-    0 2px 6px rgba(4, 5, 12, 0.28),
-    0 14px 36px rgba(4, 5, 12, 0.48);
+    0 0 0 1px var(--line) inset,
+    0 2px 6px color-mix(in srgb, var(--shadow-color) 28%, transparent),
+    0 14px 36px color-mix(in srgb, var(--shadow-color) 48%, transparent);
   transition:
     border-color 160ms ease,
     box-shadow 180ms ease,
@@ -30,22 +30,12 @@
 }
 
 .chat-inputbox:focus-within {
-  border-color: rgba(210, 193, 255, 0.48);
-  background: rgba(27, 29, 44, 0.96);
+  border-color: var(--accent-line);
+  background: color-mix(in srgb, var(--raised) 96%, transparent);
   box-shadow:
-    0 0 0 1px rgba(210, 193, 255, 0.16) inset,
-    0 0 0 3px rgba(210, 193, 255, 0.09),
-    0 18px 44px rgba(4, 5, 12, 0.62);
-}
-
-.wc-layout .chat-inputbox:focus-within {
-  border-color: var(--wc-focus);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--wc-focus) 12%, transparent),
-    0 12px 32px rgba(4, 5, 12, 0.48);
-}
-
-.wc-layout .chat-composer :is(button, a):focus-visible {
-  outline-color: var(--wc-focus);
+    0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent) inset,
+    0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent),
+    0 18px 44px color-mix(in srgb, var(--shadow-color) 62%, transparent);
 }
 
 .chat-inputbox textarea {
@@ -125,7 +115,7 @@
 
 .chat-composer .chat-plus-btn:hover:not(:disabled),
 .chat-composer .chat-plus-btn[data-open='true'] {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hover);
   color: var(--text);
 }
 
@@ -155,7 +145,7 @@
 }
 
 button.chat-scope-trigger:hover {
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--hover);
   color: var(--text);
 }
 
@@ -163,8 +153,8 @@ button.chat-scope-trigger:hover {
   flex: none;
   padding: 1px 6px;
   border-radius: 6px;
-  background: rgba(210, 193, 255, 0.12);
-  color: var(--accent);
+  background: var(--sky-tint);
+  color: var(--sky);
   font-size: 11px;
   font-weight: 600;
 }
@@ -193,7 +183,7 @@ button.chat-scope-trigger:hover {
 }
 
 .chat-thread-chip:hover {
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--hover);
   color: var(--link);
 }
 
@@ -209,7 +199,7 @@ button.chat-scope-trigger:hover {
   height: 32px;
   flex: none;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hover);
   color: var(--dim);
   transition:
     background-color 150ms ease,
@@ -219,24 +209,23 @@ button.chat-scope-trigger:hover {
 }
 
 .chat-composer .chat-send[data-ready='true'] {
-  background: var(--text);
-  color: var(--page);
-  box-shadow: 0 2px 10px rgba(242, 240, 248, 0.22);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 2px 10px var(--accent-tint);
 }
 
 .chat-composer .chat-send[data-ready='true']:hover {
-  background: var(--accent);
-  color: #161224;
+  background: var(--accent-hover);
 }
 
 .chat-composer .chat-send[data-state='running'] {
-  background: rgba(210, 193, 255, 0.18);
+  background: var(--accent-tint);
   color: var(--accent);
-  box-shadow: 0 0 0 1px rgba(210, 193, 255, 0.34) inset;
+  box-shadow: 0 0 0 1px var(--accent-line) inset;
 }
 
 .chat-composer .chat-send[data-state='running']:hover:not(:disabled) {
-  background: rgba(210, 193, 255, 0.28);
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 .chat-composer .chat-send:disabled {
@@ -261,7 +250,7 @@ button.chat-scope-trigger:hover {
 .chat-spinner {
   width: 14px;
   height: 14px;
-  border: 2px solid rgba(210, 193, 255, 0.25);
+  border: 2px solid var(--accent-line);
   border-top-color: var(--accent);
   border-radius: 50%;
   animation: chat-spin 700ms linear infinite;
@@ -275,14 +264,14 @@ button.chat-scope-trigger:hover {
   bottom: calc(100% + 10px);
   z-index: 30;
   overflow: hidden;
-  border: 1px solid rgba(208, 208, 240, 0.16);
+  border: 1px solid var(--line);
   border-radius: 18px;
-  background: rgba(22, 24, 37, 0.96);
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
-    0 16px 44px rgba(4, 5, 12, 0.62);
+    0 0 0 1px var(--line) inset,
+    0 16px 44px color-mix(in srgb, var(--shadow-color) 62%, transparent);
   transform-origin: bottom center;
 }
 
@@ -315,7 +304,7 @@ button.chat-scope-trigger:hover {
 
 .chat-tray-links .chat-tray-row:hover,
 .chat-tray-row[data-active='true'] {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hover);
 }
 
 .chat-tray-icon {
@@ -369,7 +358,7 @@ button.chat-scope-trigger:hover {
   flex: none;
   font-size: 12px;
   font-weight: 500;
-  color: var(--cyan);
+  color: var(--sky);
 }
 
 .chat-tray-foot {
@@ -379,7 +368,7 @@ button.chat-scope-trigger:hover {
   gap: 12px;
   padding: 8px 14px;
   border-top: 1px solid var(--line);
-  background: rgba(13, 14, 22, 0.45);
+  background: color-mix(in srgb, var(--page) 45%, transparent);
   color: var(--dim);
   font-size: 11.5px;
 }
@@ -398,10 +387,10 @@ button.chat-scope-trigger:hover {
   gap: 8px;
   margin-bottom: 8px;
   padding: 8px 12px;
-  border: 1px solid rgba(255, 178, 166, 0.25);
+  border: 1px solid color-mix(in srgb, var(--danger) 25%, transparent);
   border-radius: 12px;
-  background: rgba(48, 26, 32, 0.72);
-  color: #f4d6d1;
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  color: var(--text);
   font-size: 13px;
 }
 

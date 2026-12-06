@@ -23,7 +23,7 @@ struct FolioApp: App {
           MyShelf()
             .navigationDestination(for: Page.self) { Destination(page: $0) }
         }.tabItem { Label("我的", systemImage: "bookmark") }
-      }.environment(shelf).environment(store).tint(violet).preferredColorScheme(.dark)
+      }.environment(shelf).environment(store).tint(sakura).preferredColorScheme(.dark)
         .task(id: phase) {
           await shelf.loadAccountEnvironment()
           if phase == .active && shelf.token != nil {
@@ -98,7 +98,7 @@ struct DirectoryView: View {
           NavigationLink {
             ReaderWebPage()
           } label: {
-            Label("查作品", systemImage: "books.vertical").foregroundStyle(mist)
+            Label("查作品", systemImage: "books.vertical").foregroundStyle(sky)
           }
           ReaderSection(title: "作品目录") {
             if filtered.isEmpty { ContentUnavailableView.search(text: query) }
@@ -112,7 +112,7 @@ struct DirectoryView: View {
                     Artwork(path: work.image).aspectRatio(1.42, contentMode: .fit).clipShape(
                       .rect(cornerRadius: 14))
                     Text(work.title).font(.headline).lineLimit(2)
-                    Text(work.edition).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    Text(work.edition).font(.caption).foregroundStyle(sky).lineLimit(1)
                   }.frame(maxWidth: .infinity, alignment: .leading)
                 }.accessibilityIdentifier("world-" + work.slug)
               }
@@ -122,7 +122,7 @@ struct DirectoryView: View {
           Picker("按作品筛选", selection: $workFilter) {
             Text("全部作品").tag(nil as String?)
             ForEach(works) { Text($0.title).tag(Optional($0.slug)) }
-          }.pickerStyle(.menu).tint(mist)
+          }.pickerStyle(.menu).tint(sky)
           let groups = filtered.map { w in
             let entries = kind == .cast ? w.characters : w.chapters
             return (w, (entries ?? []).filter { matches($0.title) || matches(w.title) })
@@ -144,6 +144,7 @@ struct DirectoryView: View {
       }.padding(.horizontal, 18).padding(.bottom, 26)
     }
     .searchable(text: $query, prompt: kind == .discover ? "搜索作品" : "搜索\(kind.title)或作品")
+    .tint(sky)
     .buttonStyle(.plain)
   }
 }
@@ -296,7 +297,7 @@ struct MyShelf: View {
             presentedSheet = .membership
           } label: {
             EditorialRow(title: "会员与积分", icon: "sparkles", detail: shelf.membershipTitle,
-              detailAtTrailingEdge: true)
+              detailAtTrailingEdge: true, tint: sakura)
           }
           EditorialDivider(leading: 56)
           Button {
@@ -396,7 +397,7 @@ private struct FeaturedReadingCard: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 9) {
       HStack(alignment: .center, spacing: 11) {
-        EditorialIcon(name: "book.closed.fill", size: 44)
+        EditorialIcon(name: "book.closed.fill", tint: sky, size: 44)
         VStack(alignment: .leading, spacing: 4) {
           ViewThatFits(in: .horizontal) {
             HStack(spacing: 8) { workAndProgress }
@@ -407,7 +408,7 @@ private struct FeaturedReadingCard: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         Image(systemName: "arrow.right")
-          .font(.subheadline.weight(.semibold)).foregroundStyle(violet)
+          .font(.subheadline.weight(.semibold)).foregroundStyle(sakura)
           .frame(width: 32, height: 32)
           .background(surfaceElevated, in: Circle())
           .accessibilityHidden(true)
@@ -428,10 +429,10 @@ private struct FeaturedReadingCard: View {
 
   @ViewBuilder private var workAndProgress: some View {
     if !item.worldTitle.isEmpty {
-      Text(item.worldTitle).font(.caption.weight(.medium)).foregroundStyle(mist)
+      Text(item.worldTitle).font(.caption.weight(.medium)).foregroundStyle(sky)
     }
     if let percent = item.readingPercent {
-      EditorialBadge(title: "读到 \(percent)%", tint: mist)
+      EditorialBadge(title: "读到 \(percent)%", tint: sky)
     }
   }
 }

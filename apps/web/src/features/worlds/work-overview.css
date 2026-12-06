@@ -30,13 +30,13 @@
   isolation: isolate;
   overflow: hidden;
   border-radius: 24px;
-  background: radial-gradient(circle at 82% 22%, rgba(210, 193, 255, 0.16), transparent 52%), #171926;
+  background: var(--hero-glow), var(--surface);
   box-shadow: var(--shadow-card);
 }
 
 .wo-illustrated {
-  background: #141622;
-  color: #fff;
+  background: var(--page);
+  color: var(--text);
 }
 
 .wo-hero-art {
@@ -57,8 +57,9 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(105deg, rgba(11, 13, 22, 0.92) 0%, rgba(13, 15, 25, 0.78) 52%, rgba(13, 15, 25, 0.56) 100%),
-    linear-gradient(180deg, rgba(12, 14, 23, 0.12) 0%, rgba(12, 14, 23, 0.88) 100%);
+    var(--hero-glow),
+    linear-gradient(105deg, color-mix(in srgb, var(--page) 92%, transparent) 0%, color-mix(in srgb, var(--page) 78%, transparent) 52%, color-mix(in srgb, var(--page) 56%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--page) 12%, transparent) 0%, color-mix(in srgb, var(--page) 88%, transparent) 100%);
 }
 
 .wo-hero-inner {
@@ -94,12 +95,12 @@
   gap: 6px 12px;
   font-size: 13px;
   font-weight: 500;
-  color: rgba(235, 234, 248, 0.78);
+  color: var(--sky);
 }
 
 .wo-meta span {
   padding-inline-start: 12px;
-  border-inline-start: 1px solid rgba(255, 255, 255, 0.22);
+  border-inline-start: 1px solid var(--line);
 }
 
 .wo-hero h1 {
@@ -111,7 +112,7 @@
 
 .wo-deck {
   max-width: 36em;
-  color: rgba(235, 234, 248, 0.84);
+  color: var(--muted);
   font-size: clamp(14px, 1.3vw, 16px);
   line-height: 1.72;
   text-wrap: pretty;
@@ -144,32 +145,31 @@
 }
 
 .work-overview .wo-primary-chat {
-  background: linear-gradient(135deg, #d7c7ff 0%, #b79eff 100%);
-  color: #13111f;
+  background: var(--accent);
+  color: var(--on-accent);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 6px 22px rgba(176, 146, 255, 0.34);
+    0 6px 22px var(--accent-line);
 }
 
 .work-overview .wo-primary-chat:hover {
-  background: linear-gradient(135deg, #e5dbff 0%, #c8b4ff 100%);
-  color: #120f1d;
+  background: var(--accent-hover);
   transform: translateY(-1px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 10px 28px rgba(186, 158, 255, 0.44);
+    0 10px 28px var(--accent-line);
 }
 
 .wo-secondary-read {
-  background: rgba(255, 255, 255, 0.08);
-  color: #f4f3fa;
-  box-shadow: var(--shadow-btn);
+  background: var(--sky-tint);
+  color: var(--sky);
+  box-shadow: 0 0 0 1px var(--sky-line);
   backdrop-filter: blur(12px);
 }
 
 .wo-secondary-read:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: #fff;
+  background: var(--sky-line);
+  color: var(--text);
   transform: translateY(-1px);
 }
 
@@ -185,10 +185,10 @@
   overflow: hidden;
   border-radius: 16px;
   aspect-ratio: 16 / 10;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hover);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.16),
-    0 16px 40px rgba(4, 5, 14, 0.55);
+    0 0 0 1px var(--line),
+    0 16px 40px color-mix(in srgb, var(--shadow-color) 55%, transparent);
   transition:
     transform 260ms var(--ease-out-strong),
     box-shadow 220ms ease;
@@ -204,8 +204,8 @@
 .wo-hero-frame:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 0 0 1px rgba(210, 193, 255, 0.42),
-    0 20px 46px rgba(4, 5, 14, 0.65);
+    0 0 0 1px var(--sky-line),
+    0 20px 46px color-mix(in srgb, var(--shadow-color) 65%, transparent);
 }
 
 .wo-hero-frame:hover img {
@@ -221,9 +221,9 @@
   gap: 5px;
   padding: 5px 11px;
   border-radius: var(--pill);
-  background: rgba(13, 15, 24, 0.78);
+  background: color-mix(in srgb, var(--page) 78%, transparent);
   backdrop-filter: blur(12px);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 1px var(--line);
   color: var(--accent);
   font-size: 12px;
   font-weight: 500;
@@ -237,12 +237,12 @@
   margin: 0 clamp(20px, 3.2vw, 42px) clamp(20px, 2.8vw, 30px);
   padding: 12px 14px;
   border-radius: 16px;
-  background: rgba(16, 18, 29, 0.76);
+  background: color-mix(in srgb, var(--raised) 76%, transparent);
   backdrop-filter: blur(18px) saturate(135%);
   -webkit-backdrop-filter: blur(18px) saturate(135%);
   box-shadow:
-    0 0 0 1px rgba(210, 193, 255, 0.18),
-    0 10px 28px rgba(4, 5, 14, 0.36);
+    0 0 0 1px var(--accent-line),
+    0 10px 28px color-mix(in srgb, var(--shadow-color) 36%, transparent);
 }
 
 .wo-companion-trigger {
@@ -251,16 +251,16 @@
   gap: 10px;
   padding: 9px 12px;
   border-radius: 11px;
-  background: rgba(255, 255, 255, 0.045);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  background: var(--hover);
+  box-shadow: inset 0 0 0 1px var(--line);
   transition:
     background-color 150ms ease,
     box-shadow 180ms ease;
 }
 
 .wo-companion-trigger:hover {
-  background: rgba(210, 193, 255, 0.1);
-  box-shadow: inset 0 0 0 1px rgba(210, 193, 255, 0.32);
+  background: var(--accent-tint);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
 }
 
 .wo-companion-dot {
@@ -269,13 +269,13 @@
   flex: none;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(210, 193, 255, 0.18);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .wo-companion-prompt {
   flex: 1;
   min-width: 0;
-  color: rgba(235, 234, 248, 0.78);
+  color: color-mix(in srgb, var(--text) 78%, transparent);
   font-size: 14px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -289,7 +289,7 @@
   gap: 5px;
   padding: 5px 12px;
   border-radius: var(--pill);
-  background: rgba(210, 193, 255, 0.16);
+  background: var(--accent-tint);
   color: var(--accent);
   font-size: 12.5px;
   font-weight: 600;
@@ -297,8 +297,8 @@
 }
 
 .wo-companion-trigger:hover .wo-companion-go {
-  background: var(--accent);
-  color: #141222;
+  background: var(--accent-hover);
+  color: var(--on-accent);
   transform: translateX(1px);
 }
 
@@ -317,9 +317,9 @@
   height: 30px;
   padding: 0 12px;
   border-radius: var(--pill);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hover);
   box-shadow: var(--shadow-hairline);
-  color: rgba(235, 234, 248, 0.84);
+  color: color-mix(in srgb, var(--text) 84%, transparent);
   font-size: 12.5px;
   animation: ui-fade-up 320ms var(--ease-out-strong) both;
   transition:
@@ -342,9 +342,9 @@
 }
 
 .wo-starter-chip:hover {
-  background: rgba(210, 193, 255, 0.16);
-  box-shadow: 0 0 0 1px rgba(210, 193, 255, 0.34);
-  color: #fff;
+  background: var(--accent-tint);
+  box-shadow: 0 0 0 1px var(--accent-line);
+  color: var(--text);
   transform: translateY(-1px);
 }
 
@@ -404,7 +404,7 @@
   padding-top: 12px;
   border-top: 1px solid var(--line);
   border-radius: 0 0 9px 9px;
-  color: var(--accent);
+  color: var(--sky);
 }
 
 /* ── Center Flow: Illustrated Featured Chapter & Scene ──────────────────── */
@@ -419,7 +419,7 @@
 .wo-opening:not(.wo-opening-card) {
   padding: 18px 20px;
   border-radius: 16px;
-  background: #171925;
+  background: var(--surface);
   box-shadow: var(--shadow-card);
 }
 
@@ -447,7 +447,7 @@
 .wo-opening-card {
   overflow: hidden;
   border-radius: 18px;
-  background: #171925;
+  background: var(--surface);
   box-shadow: var(--shadow-card);
 }
 
@@ -456,7 +456,7 @@
   display: block;
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  background: #12141e;
+  background: var(--surface);
 }
 
 .wo-opening-art img {
@@ -476,10 +476,10 @@
   bottom: 12px;
   padding: 4px 10px;
   border-radius: var(--pill);
-  background: rgba(13, 15, 24, 0.8);
+  background: color-mix(in srgb, var(--page) 80%, transparent);
   backdrop-filter: blur(10px);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
-  color: var(--accent);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--sky);
   font-size: 12px;
   font-weight: 600;
 }
@@ -491,7 +491,7 @@
 .wo-label,
 .wo-current small {
   font-size: 12.5px;
-  color: var(--accent);
+  color: var(--sky);
 }
 
 .wo-opening h2,
@@ -541,25 +541,25 @@
 
 .wo-pill-chat {
   background: var(--accent-tint);
-  box-shadow: 0 0 0 1px rgba(210, 193, 255, 0.28);
+  box-shadow: 0 0 0 1px var(--accent-line);
   color: var(--accent);
 }
 
 .wo-pill-chat:hover {
-  background: rgba(210, 193, 255, 0.24);
-  color: #fff;
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  color: var(--text);
   transform: translateY(-1px);
 }
 
 .wo-pill-read {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hover);
   box-shadow: var(--shadow-hairline);
   color: var(--text);
 }
 
 .wo-pill-read:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: var(--hover-2);
+  color: var(--text);
   transform: translateY(-1px);
 }
 
@@ -571,7 +571,7 @@
 .wo-scene {
   border-radius: 18px;
   overflow: hidden;
-  background: #171925;
+  background: var(--surface);
   box-shadow: var(--shadow-card);
 }
 
@@ -607,12 +607,12 @@
   left: 14px;
   bottom: 12px;
   margin: 0;
-  background: rgba(13, 15, 24, 0.8);
+  background: color-mix(in srgb, var(--page) 80%, transparent);
   backdrop-filter: blur(10px);
-  color: #fff;
+  color: var(--text);
   padding: 4px 10px;
   border-radius: var(--pill);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .wo-scene-copy {
@@ -633,7 +633,7 @@
 .wo-scenes-disclosure {
   padding: 2px 16px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--hover);
   box-shadow: var(--shadow-hairline);
 }
 
@@ -657,7 +657,7 @@
 
 .wo-scene-list a:hover {
   background: var(--hover);
-  color: var(--accent);
+  color: var(--sky);
 }
 
 .wo-scene-list small {
@@ -676,7 +676,7 @@
 .wo-context > section {
   padding: 16px;
   border-radius: 16px;
-  background: #161824;
+  background: var(--surface);
   box-shadow: var(--shadow-card);
 }
 
@@ -688,11 +688,11 @@
 
 .wo-companion-aside {
   background:
-    radial-gradient(circle at 90% 10%, rgba(210, 193, 255, 0.18), transparent 60%),
-    #181a28 !important;
+    radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
+    var(--surface) !important;
   box-shadow:
-    0 0 0 1px rgba(210, 193, 255, 0.22),
-    0 8px 24px rgba(4, 5, 14, 0.32) !important;
+    0 0 0 1px var(--accent-line),
+    0 8px 24px color-mix(in srgb, var(--shadow-color) 32%, transparent) !important;
 }
 
 .wo-companion-aside-head {
@@ -724,14 +724,14 @@
   padding: 0 14px;
   border-radius: var(--pill);
   background: var(--accent);
-  color: #141222 !important;
+  color: var(--on-accent) !important;
   font-size: 13.5px;
   font-weight: 600;
   transition: transform 150ms var(--ease-out-strong), background-color 140ms ease;
 }
 
 .wo-aside-cta:hover {
-  background: #e3d7ff;
+  background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
@@ -750,7 +750,7 @@
   border-radius: 10px;
   object-fit: cover;
   margin-bottom: 4px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 0 1px var(--line);
   transition: transform 300ms var(--ease-out-strong);
 }
 
@@ -781,13 +781,13 @@
   align-items: center;
   gap: 6px;
   margin-top: 10px;
-  color: var(--accent);
+  color: var(--sky);
   font-size: 13px;
   font-weight: 500;
 }
 
 .wo-all-cast:hover {
-  color: #fff;
+  color: var(--text);
 }
 
 .wo-context dl > div {
@@ -815,7 +815,7 @@
 
 .wo-next a:hover {
   background: var(--hover);
-  color: var(--accent);
+  color: var(--sky);
 }
 
 /* ── Illustrated Episode Grid & Character Portrait Gallery ──────────────── */
@@ -889,7 +889,7 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: 14px;
-  background: #171925;
+  background: var(--surface);
   box-shadow: var(--shadow-card);
   transition:
     transform 220ms var(--ease-out-strong),
@@ -899,10 +899,10 @@
 
 .wo-directory-visual .wo-chapter-card:hover {
   transform: translateY(-2px);
-  background: #1b1e2d;
+  background: var(--raised);
   box-shadow:
-    0 0 0 1px rgba(210, 193, 255, 0.28),
-    0 10px 26px rgba(4, 5, 14, 0.34);
+    0 0 0 1px var(--sky-line),
+    0 10px 26px color-mix(in srgb, var(--shadow-color) 34%, transparent);
 }
 
 .wo-chapter-main {
@@ -916,7 +916,7 @@
   display: block;
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  background: #11131d;
+  background: var(--page);
 }
 
 .wo-chapter-thumb img {
@@ -936,10 +936,10 @@
   bottom: 8px;
   padding: 2px 8px;
   border-radius: var(--pill);
-  background: rgba(13, 15, 24, 0.8);
+  background: color-mix(in srgb, var(--page) 80%, transparent);
   backdrop-filter: blur(8px);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
-  color: #f3f2fa;
+  box-shadow: 0 0 0 1px var(--sky-line);
+  color: var(--sky);
   font-size: 11px;
   font-weight: 550;
 }
@@ -956,7 +956,7 @@
 
 .wo-chapter-copy small {
   font-size: 12px;
-  color: var(--muted);
+  color: var(--sky);
 }
 
 .wo-chapter-copy b {
@@ -993,8 +993,8 @@
 }
 
 .wo-chapter-ask:hover {
-  background: rgba(210, 193, 255, 0.25);
-  color: #fff;
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+  color: var(--text);
 }
 
 .wo-chapter-read {
@@ -1026,7 +1026,7 @@
   gap: 8px;
   padding: 10px 12px;
   border-radius: 14px;
-  background: #171925;
+  background: var(--surface);
   box-shadow: var(--shadow-card);
   transition:
     transform 200ms var(--ease-out-strong),
@@ -1036,10 +1036,10 @@
 
 .wo-cast-grid .wo-cast-card:hover {
   transform: translateY(-2px);
-  background: #1c1f2e;
+  background: var(--raised);
   box-shadow:
-    0 0 0 1px rgba(210, 193, 255, 0.28),
-    0 8px 22px rgba(4, 5, 14, 0.3);
+    0 0 0 1px var(--sky-line),
+    0 8px 22px color-mix(in srgb, var(--shadow-color) 30%, transparent);
 }
 
 .wo-cast-link {
@@ -1065,7 +1065,7 @@
   flex: none;
   object-fit: cover;
   border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .wo-cast-initial {
@@ -1121,8 +1121,8 @@
 }
 
 .wo-cast-chat:hover {
-  background: rgba(210, 193, 255, 0.28);
-  color: #fff;
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--text);
 }
 
 .wo-cast-chat:active {
@@ -1133,7 +1133,7 @@
 .wo-setting-card {
   padding: 18px 20px;
   border-radius: 16px;
-  background: #171925;
+  background: var(--surface);
   box-shadow: var(--shadow-card);
 }
 
@@ -1174,10 +1174,16 @@
   aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: 10px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-hairline);
+  transition: box-shadow var(--ease);
+}
+
+.wo-gallery-grid a:hover img {
+  box-shadow: 0 0 0 1px var(--sky-line);
 }
 
 .wo-gallery-grid figcaption {
+  color: var(--sky);
   font-size: 13.5px;
   margin-top: 6px;
 }

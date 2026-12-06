@@ -48,7 +48,7 @@ struct Destination: View {
           ExplorationEntry(context: context.inSession(session))
           NavigationLink(value: Page.chapter(work, s.chapter.slug, s.anchor, session)) {
             Label("回到章节", systemImage: "text.book.closed").frame(maxWidth: .infinity)
-          }.buttonStyle(.borderedProminent).foregroundStyle(ink)
+          }.buttonStyle(.bordered).tint(sky)
           Links(title: "本幕角色", items: s.cast) { .person(work, $0, session) }
         }.navigationTitle(s.scene.title)
           .toolbar { WorldMenu(work: work, href: s.scene.href, session: session) }
@@ -68,7 +68,9 @@ struct DetailScroll<Content: View>: View {
     ScrollView {
       VStack(alignment: .leading, spacing: 18) { content }
         .frame(maxWidth: 760).padding(18).frame(maxWidth: .infinity)
-    }.buttonStyle(.plain).navigationBarTitleDisplayMode(.inline)
+    }
+    .background(ink.ignoresSafeArea())
+    .buttonStyle(.plain).navigationBarTitleDisplayMode(.inline)
   }
 }
 
@@ -93,6 +95,7 @@ struct Prose: View {
   let text: String
   var body: some View {
     Text(text).font(.system(.body, design: .serif)).lineSpacing(8)
+      .foregroundStyle(starlight)
       .frame(maxWidth: .infinity, alignment: .leading).textSelection(.enabled)
   }
 }
@@ -136,7 +139,7 @@ struct Reader: View {
               work: work, title: data.worldTitle, edition: data.edition ?? "",
               chapter: data.chapter.slug, location: data.chapter.title, session: session
             ))
-            if let intro = data.chapter.intro { Text(intro).foregroundStyle(mist).font(.headline) }
+            if let intro = data.chapter.intro { Text(intro).foregroundStyle(sky).font(.headline) }
             ForEach(data.blocks) { block in
               Prose(text: block.text)
                 .background(
@@ -159,7 +162,7 @@ struct Reader: View {
                 StoryBranch(branch: branch, slug: data.chapter.slug)
               } label: {
                 Label("进入剧情", systemImage: "sparkles").frame(maxWidth: .infinity)
-              }.buttonStyle(.borderedProminent).foregroundStyle(ink)
+              }.buttonStyle(EditorialButtonStyle(prominent: true))
             }
             Links(title: "本章场景", items: data.scenes) { .scene(work, $0, session) }
             if let next = data.next {
@@ -197,6 +200,7 @@ struct Reader: View {
         .onDisappear { tracking = false }
       }
     }
+    .background(ink.ignoresSafeArea())
     .navigationTitle(data.chapter.title).navigationBarTitleDisplayMode(.inline)
     .buttonStyle(.plain)
     .toolbar {
@@ -253,7 +257,7 @@ private struct StoryBranch: View {
         .rect(cornerRadius: 20))
       Prose(text: branch.scene)
       if branch.options.indices.contains(selected), branch.replies.indices.contains(selected) {
-        Text(branch.options[selected]).foregroundStyle(mist)
+        Text(branch.options[selected]).foregroundStyle(sky)
         Prose(text: branch.replies[selected])
         Button("换个做法") { selected = -1 }.buttonStyle(.bordered)
       } else {

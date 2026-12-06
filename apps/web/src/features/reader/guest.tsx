@@ -97,6 +97,7 @@ export function GuestLibrary({
                     <div className="me-identity-row">
                       <h1>{displayName}</h1>
                       <span
+                        data-plan={reader.plan}
                         className={
                           reader.plan === 'free'
                             ? 'me-plan-badge'

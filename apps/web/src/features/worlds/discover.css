@@ -12,7 +12,7 @@
   display: flex;
   align-items: flex-end;
   background: var(--surface);
-  color: #fffbff;
+  color: var(--text);
 }
 .folio-lead {
   min-height: clamp(340px, 32vw, 440px);
@@ -39,8 +39,9 @@
   content: '';
   z-index: -1;
   background:
-    linear-gradient(0deg, #100e1af7, #15101da6 33%, transparent 80%),
-    linear-gradient(82deg, #110f2055, transparent 74%);
+    var(--hero-glow),
+    linear-gradient(0deg, color-mix(in srgb, var(--page) 97%, transparent), color-mix(in srgb, var(--page) 65%, transparent) 33%, transparent 80%),
+    linear-gradient(82deg, color-mix(in srgb, var(--page) 33%, transparent), transparent 74%);
 }
 .folio-copy {
   padding: clamp(24px, 3.4vw, 48px);
@@ -51,12 +52,15 @@
   align-items: center;
   gap: 9px;
   font-size: 12px;
-  color: #ece4ff;
+  color: var(--sky);
+}
+.folio-copy small svg {
+  color: var(--amber);
 }
 .folio-copy i {
   width: 20px;
   height: 1px;
-  background: #d3c4e8;
+  background: var(--sky);
 }
 .folio-copy h1 {
   font: 650 clamp(34px, 3.65vw, 59px)/1.17 var(--display);
@@ -65,7 +69,7 @@
 }
 .folio-copy p {
   font-size: 14px;
-  color: #eee8ee;
+  color: var(--text);
   line-height: 1.75;
 }
 .folio-copy .button {
@@ -83,10 +87,11 @@
   border-radius: var(--r-large);
 }
 .folio-companions a::after {
-  background: linear-gradient(0deg, #11101de8, #11101d25 85%);
+  background: var(--hero-glow),
+    linear-gradient(0deg, color-mix(in srgb, var(--page) 91%, transparent), color-mix(in srgb, var(--page) 15%, transparent) 85%);
 }
 .folio-companions small {
-  color: #eee6f1;
+  color: var(--sky);
   font-size: 12px;
 }
 .folio-companions strong {
@@ -152,7 +157,7 @@
 .folio-chapter small,
 .folio-story-group small {
   display: block;
-  color: var(--cyan);
+  color: var(--sky);
   font-size: 12px;
 }
 .folio-tile small,
@@ -243,7 +248,7 @@
 }
 .folio-index-head button {
   background: transparent;
-  color: var(--accent);
+  color: var(--sky);
   border: 0;
   padding-inline: 12px;
   flex-shrink: 0;
@@ -280,7 +285,7 @@
 @media (hover: hover) {
   :is(.folio-person, .folio-tile, .folio-chapter):hover strong,
   .folio-companions a:hover strong {
-    color: var(--accent);
+    color: var(--sky);
   }
 }
 @media (max-width: 920px) {
@@ -387,10 +392,10 @@
 .folio-scenes a::after {
   content: '';
   z-index: -1;
-  background: linear-gradient(0deg, #100f1bef, transparent 95%);
+  background: linear-gradient(0deg, color-mix(in srgb, var(--page) 94%, transparent), transparent 95%);
 }
 .folio-scenes small {
-  color: #e3dbe7;
+  color: var(--text);
   font-size: 12px;
 }
 .folio-scenes strong {
