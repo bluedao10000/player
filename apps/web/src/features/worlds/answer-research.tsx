@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { assertionLabel, explorationContentHref, type ExplorationCard, type ExplorationTurn } from '@anime/shared/exploration'
 import { Icon } from '../post/icons'
 import type { IconName } from '../post/icons'
-import { ActionCard, AnswerActionBar, type SourceDrawerItem } from '../../components'
+import { AnswerActionBar, type SourceDrawerItem } from '../../components'
 import './answer-research.css'
 
 type LinkTo = (href: string) => string | undefined
@@ -185,27 +185,12 @@ export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: Explorat
   </section></>
 }
 
-export function OutcomeAction({ turn, locked, onExpand, onRetry }: {
+export function OutcomeAction({ turn, locked, onRetry }: {
   turn: ExplorationTurn
   locked: boolean
-  onExpand: () => void
   onRetry: () => void
 }) {
-  if (turn.status === 'failed') return <p className="wc-retry">这回没聊完。 <button type="button" disabled={locked} onClick={onRetry}>再试一次</button></p>
-  if (turn.status !== 'completed') return null
-  if (turn.outcome !== 'spoiler_blocked' && turn.outcome !== 'scope_consent_required') return null
-
-  const spoiler = turn.outcome === 'spoiler_blocked'
-  return <ActionCard className="wc-gap-card" mode={spoiler ? 'spoiler' : 'web'}
-    title={spoiler ? '当前进度已锁定' : '想再往外找找吗？'}
-    body={spoiler ? '展开后会提到后面的情节。' : '我可以把全剧串起来，手头还缺的就去查公开资料。'}
-    statusLabel={spoiler ? '当前进度' : '全剧与公开资料'}
-    statusBars={2}
-    statusTone={spoiler ? 'amber' : 'green'}
-    primaryLabel={spoiler ? '放开剧透' : '放开范围并查证'}
-    acceptedLabel={spoiler ? '已放开剧透' : '已放开范围'}
-    primaryDisabled={locked}
-    onPrimary={onExpand}/>
+  return turn.status === 'failed' ? <p className="wc-retry">对话暂时加载不出来。 <button type="button" disabled={locked} onClick={onRetry}>重试</button></p> : null
 }
 
 function searchState(search: WebSearch, turn: ExplorationTurn) {

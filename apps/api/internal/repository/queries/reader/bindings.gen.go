@@ -48,7 +48,6 @@ var (
 	GoFinish                 = exploration_runtimeQueries["GoFinish"]
 	ListenExplorationStop    = exploration_runtimeQueries["ListenExplorationStop"]
 	GoWebSnapshot            = exploration_runtimeQueries["GoWebSnapshot"]
-	GoSearchWork             = exploration_runtimeQueries["GoSearchWork"]
 	ExplorationHealth        = exploration_runtimeQueries["ExplorationHealth"]
 	ListenExplorationEvents  = exploration_runtimeQueries["ListenExplorationEvents"]
 	GoRecordStage            = exploration_runtimeQueries["GoRecordStage"]

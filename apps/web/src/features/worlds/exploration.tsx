@@ -7,7 +7,7 @@ import {
   explorationSessionId,
   explorationSessionUrl,
   latestCompletedExplorationTurn,
-  withExplorationSpoilers,
+  explorationPosition,
   type ExplorationPosition,
   type ExplorationQuestion,
   type ExplorationSession,
@@ -17,7 +17,8 @@ import {
 import type { ChapterCard, CharacterCard, SceneCard, WorldCard, WorldOverview } from '@anime/shared/knowledge'
 import { ReaderRequestError, refresh, request, useAccount } from '../reader/account'
 import { AnswerContent, CitedWebPages, OutcomeAction, ResearchPanel } from './answer-research'
-import { AnswerProcess, explorationProgressLabel } from './answer-process'
+import { companionChapterLabel, companionTopics } from './work-chat-data'
+import { AnswerProcess } from './answer-process'
 import { StoryBranches } from './story-branches'
 import { openExplorationTurnStream } from './exploration-stream'
 import { WorkChat } from './work-chat'
@@ -35,6 +36,7 @@ function replaceSessionInUrl(id: string) {
 
 type Context = {
   work: WorldCard
+  workEntry?: boolean
   overview?: WorldOverview
   routeSession?: string
   chapter?: ChapterCard
@@ -79,7 +81,7 @@ export function Exploration(props: Context) {
 }
 
 function ExplorationPanel({
-  work, overview, chapter, scene, person, chapters, scenes, readerId, requestedSession, accountPending, accountError,
+  work, overview, chapter, scene, person, chapters, scenes, workEntry, readerId, requestedSession, accountPending, accountError,
 }: Context & {
   readerId?: string
   requestedSession?: string
@@ -118,14 +120,15 @@ function ExplorationPanel({
   // A route gives the initial position. Once loaded, the server owns the
   // session position, including any changes made by an explicit topic.
   const currentPosition: ExplorationPosition = session
-    ? { chapter: session.chapter, scene: session.scene }
-    : { chapter: chapterSlug, scene: sceneSlug }
-  const currentChapter = chapter?.slug === currentPosition.chapter ? chapter
+    ? explorationPosition(session.chapter, session.scene, session.contextKind)
+    : explorationPosition(chapterSlug, sceneSlug)
+  const currentChapter = currentPosition.contextKind === 'work' ? undefined : chapter?.slug === currentPosition.chapter ? chapter
     : chapters?.find(item => item.slug === currentPosition.chapter)
   const currentScene = scene?.slug === currentPosition.scene && scene.chapter_slug === currentPosition.chapter ? scene
     : scenes?.find(item => item.slug === currentPosition.scene && item.chapter_slug === currentPosition.chapter)
   const pageHref = scene?.href ?? chapter?.href ?? person?.href ?? work.href
-  const context = [work.edition_label, currentChapter?.title, currentScene?.title, person?.name].filter(Boolean).join(' · ')
+  const context = [currentChapter ? companionChapterLabel(work, currentChapter) : work.edition_label,
+    currentScene?.title, person?.name].filter(Boolean).join(' · ')
 
   useEffect(() => {
     if (new URLSearchParams(location.search).get('explore') === '1' && !location.hash)
@@ -156,16 +159,16 @@ function ExplorationPanel({
       const requested = pinnedSession.current
       try {
         let data: ExplorationSession
-        const scopedEntry = isWorkPage && explicitPosition && !requested && !positionSaved.current
+        const scopedEntry = isWorkPage && (explicitPosition || workEntry) && !requested && !positionSaved.current
         if (scopedEntry) {
           // Entering a scene from the overview starts its own conversation. Keep
           // the creation key for retries; never move a previously opened chat.
           const entry = entrySession.current ??= { id: crypto.randomUUID() }
-          entry.request ??= request(path + '/sessions', { id: entry.id, chapter: chapterSlug, scene: sceneSlug }, readerId)
+          entry.request ??= request(path + '/sessions', { id: entry.id, ...explorationPosition(chapterSlug, sceneSlug) }, readerId)
             .catch(cause => { entry.request = undefined; throw cause })
           data = await entry.request
         } else if (!isWorkPage && explicitPosition && !positionSaved.current) {
-          data = await request(explorationSessionUrl(path + '/position', requested), { chapter: chapterSlug, scene: sceneSlug }, readerId)
+          data = await request(explorationSessionUrl(path + '/position', requested), explorationPosition(chapterSlug, sceneSlug), readerId)
         } else {
           data = await request(explorationSessionUrl(path, requested), undefined, readerId)
         }
@@ -212,7 +215,7 @@ function ExplorationPanel({
       window.removeEventListener('online', visible)
       document.removeEventListener('visibilitychange', visible)
     }
-  }, [readerId, path, chapterSlug, sceneSlug, selected, busy, load, isWorkPage, streamTurnId])
+  }, [readerId, path, chapterSlug, sceneSlug, selected, busy, load, isWorkPage, workEntry, streamTurnId])
 
   useEffect(() => {
     const turn = getRunningTurn()
@@ -341,12 +344,8 @@ function ExplorationPanel({
     sendQuestion(person ? `关于${person.name}：${text.trim()}` : text, target ?? currentPosition)
   }
 
-  function askWithSpoilers(turn: ExplorationTurn) {
-    sendQuestion(turn.question, withExplorationSpoilers(currentPosition))
-  }
-
   function retry(turn: ExplorationTurn) {
-    sendQuestion(turn.question, { chapter: turn.chapter, scene: turn.scene, allowSpoilers: turn.allowSpoilers })
+    sendQuestion(turn.question, explorationPosition(turn.chapter, turn.scene, turn.contextKind))
   }
 
   async function listSessions() {
@@ -455,7 +454,8 @@ function ExplorationPanel({
     function login(target?: ExplorationPosition) {
       const entryQuery = new URLSearchParams({ explore: '1' })
       const entry = target ?? { chapter: chapterSlug, scene: sceneSlug }
-      if (!selected && entry.chapter) entryQuery.set('chapter', entry.chapter)
+      if (!selected && entry.contextKind === 'work') entryQuery.set('contextKind', 'work')
+      if (!selected && entry.contextKind !== 'work' && entry.chapter) entryQuery.set('chapter', entry.chapter)
       if (!selected && entry.scene) entryQuery.set('scene', entry.scene)
       return '/login?returnTo=' + encodeURIComponent(explorationSessionUrl(work.href + '?' + entryQuery, selected))
     }
@@ -491,40 +491,19 @@ function ExplorationPanel({
       contextLabel={[currentChapter?.title, currentScene?.title].filter(Boolean).join(' · ')}
       positionHref={restoredHref ? contentHref(restoredHref) : undefined}
       linkTo={contentHref} loginHref={login}
-      signedIn={Boolean(readerId)} loading={loading} controls={controls} send={submit} position={currentPosition} pending={attempt} retry={retry} />
+      signedIn={Boolean(readerId)} loading={loading} topicsReady={!selected || Boolean(session)} controls={controls} send={submit} position={currentPosition} pending={attempt} retry={retry} />
   }
   const fullChatHref = chapter || person
     ? explorationSessionUrl(work.href + '?explore=1', session?.sessionId ?? selected)
     : undefined
-  const detailStarters: ComposerStarter[] = person
-    ? [
-        { icon: 'user', label: '角色印象', prompt: `${person.name}是个怎样的角色？` },
-        { icon: 'book', label: '关键行动', prompt: `${person.name}在剧情里做过哪些关键的事？` },
-        { icon: 'people', label: '角色关系', prompt: `${person.name}和其他角色是什么关系？` },
-      ]
-    : scene
-      ? [
-          { icon: 'compass', label: '这一幕讲了什么', prompt: `「${scene.title}」这一段发生了什么？` },
-          { icon: 'people', label: '本幕角色', prompt: '这一幕里都有谁，各自在做什么？' },
-          { icon: 'clock', label: '前因后果', prompt: '他们是怎么走到这一幕的？' },
-        ]
-      : chapter
-        ? [
-            { icon: 'book', label: '开场速览', prompt: `《${chapter.title}》一开场发生了什么？` },
-            { icon: 'people', label: '主要角色', prompt: '这一篇主要围绕哪些角色展开？' },
-            { icon: 'clock', label: '事件顺序', prompt: '这一篇里的几件事，先后顺序是怎样的？' },
-          ]
-        : [
-            { icon: 'book', label: '快速了解', prompt: `没看过《${work.title}》，大概讲了什么？` },
-            { icon: 'people', label: '核心角色', prompt: `《${work.title}》里最核心的角色有哪些？` },
-            { icon: 'spark', label: '故事起点', prompt: '故事一开始发生了什么？' },
-          ]
+  const detailStarters: ComposerStarter[] = companionTopics(currentPosition.contextKind ?? 'work', work, currentChapter)
+    .map(prompt => ({ icon: 'spark', label: prompt, prompt }))
   const dockScope = person ? '角色' : scene ? '本幕' : chapter ? '本章' : '作品'
   const dockTitle = person?.name || scene?.title || chapter?.title || work.title
   const composerContext: ComposerContext = {
     scope: dockScope,
     title: dockTitle,
-    status: running ? explorationProgressLabel(running) : attempt && !error ? '正在发送…' : undefined,
+    status: running ? undefined : attempt && !error ? '正在发送…' : undefined,
     turnCount: turns.length,
     onJumpToThread: () => heading.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
     fullChatHref,
@@ -558,7 +537,7 @@ function ExplorationPanel({
               <AnswerContent turn={turn} linkTo={contentHref} paragraphClass="exploration-answer"/>
               <CitedWebPages turn={turn}/>
               <OutcomeAction turn={turn} locked={busy || Boolean(running || attempt)}
-                onExpand={() => askWithSpoilers(turn)} onRetry={() => retry(turn)}/>
+                onRetry={() => retry(turn)}/>
               {turn.status === 'interrupted' && <p className="exploration-meta">已停止</p>}
               {turn.id === lastCompleted?.id && Boolean(turn.followUps?.length) &&
                 <nav className="wc-follow" aria-label="接着聊">
@@ -602,7 +581,7 @@ function ExplorationPanel({
               context={composerContext}
               starters={detailStarters}
               label={person ? `关于${person.name}的问题` : scene ? '关于这个场景的问题' : '关于这部作品的问题'}
-              placeholder={person ? `关于${person.name}，你想聊什么？` : scene ? '想聊这一幕的哪一段？输入 / 可挑快捷问题' : '关于这部作品，你想聊什么？输入 / 可挑快捷问题'}
+              placeholder={person ? `关于${person.name}，你想聊什么？` : scene ? '想聊这一幕的哪一段？' : '关于这部作品，你想聊什么？'}
             />
           ) : accountPending ? (
             <div className="exploration-dock-card" role="status">

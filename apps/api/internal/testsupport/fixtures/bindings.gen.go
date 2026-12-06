@@ -108,6 +108,9 @@ var (
 	SeedCompanionExtensionPick          = exploration_runtimeQueries["SeedCompanionExtensionPick"]
 	SeedCompanionExtensionAppearance    = exploration_runtimeQueries["SeedCompanionExtensionAppearance"]
 	SeedCompanionRecurringPerson        = exploration_runtimeQueries["SeedCompanionRecurringPerson"]
+	InsertStoryBranchSource             = exploration_runtimeQueries["InsertStoryBranchSource"]
+	RemoveCompanionPacksMigration       = exploration_runtimeQueries["RemoveCompanionPacksMigration"]
+	CompanionRolePermissions            = exploration_runtimeQueries["CompanionRolePermissions"]
 )
 
 //go:embed growth.queries

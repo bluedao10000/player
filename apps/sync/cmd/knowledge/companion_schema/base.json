@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "pitch",
+    "tone",
+    "world_hooks",
+    "predecessors",
+    "characters",
+    "highlight_episodes",
+    "production",
+    "applicability",
+    "topics"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "pitch": {"type": "array", "items": {"$ref": "#/$defs/fact"}, "minItems": 1, "maxItems": 8},
+    "tone": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "\\S"},
+    "world_hooks": {"type": "array", "items": {"$ref": "#/$defs/fact"}, "minItems": 1, "maxItems": 10},
+    "predecessors": {"type": "array", "items": {"$ref": "#/$defs/predecessor"}, "minItems": 0, "maxItems": 10},
+    "characters": {"type": "array", "items": {"$ref": "#/$defs/character"}, "minItems": 0, "maxItems": 18},
+    "highlight_episodes": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "minItems": 0, "maxItems": 3},
+    "production": {"type": "array", "items": {"$ref": "#/$defs/production"}, "minItems": 0, "maxItems": 40},
+    "applicability": {"type": "string", "minLength": 1, "maxLength": 400, "pattern": "\\S"},
+    "topics": {"type": "array", "items": {"$ref": "#/$defs/topic"}, "minItems": 3, "maxItems": 5}
+  },
+  "$defs": {
+    "fact": {"type": "object", "properties": {"id": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "text": {"type": "string", "minLength": 1, "maxLength": 1600, "pattern": "\\S"}, "source_refs": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "minItems": 1, "maxItems": 12}}, "required": ["id", "text", "source_refs"], "additionalProperties": false},
+    "topic": {"type": "object", "properties": {"question": {"type": "string", "minLength": 1, "maxLength": 96, "pattern": "\\S"}, "item_ids": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "minItems": 1, "maxItems": 8}}, "required": ["question", "item_ids"], "additionalProperties": false},
+    "production": {"type": "object", "properties": {"as_of": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}, "id": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "text": {"type": "string", "minLength": 1, "maxLength": 1600, "pattern": "\\S"}, "source_refs": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "minItems": 1, "maxItems": 12}, "topic": {"enum": ["voice", "direction", "writing", "animation", "music", "adaptation", "release"]}, "entity": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "edition": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}}, "required": ["id", "text", "source_refs", "topic", "entity", "edition"], "additionalProperties": false},
+    "character": {"type": "object", "properties": {"id": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "name": {"type": "string", "minLength": 1, "maxLength": 100, "pattern": "\\S"}, "aliases": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 80, "pattern": "\\S"}, "minItems": 0, "maxItems": 15}, "pair_names": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 80, "pattern": "\\S"}, "minItems": 0, "maxItems": 15}, "facets": {"type": "array", "items": {"$ref": "#/$defs/fact"}, "minItems": 1, "maxItems": 8}, "contrast": {"type": "array", "items": {"$ref": "#/$defs/fact"}, "minItems": 1, "maxItems": 6}, "speaking_style": {"type": "string", "minLength": 1, "maxLength": 400, "pattern": "\\S"}, "portrait_ref": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}}, "required": ["id", "name", "aliases", "pair_names", "facets", "contrast", "speaking_style"], "additionalProperties": false},
+    "predecessor": {"type": "object", "properties": {"edition_id": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "season": {"type": "string", "minLength": 1, "maxLength": 100, "pattern": "\\S"}, "context": {"type": "array", "items": {"$ref": "#/$defs/fact"}, "minItems": 1, "maxItems": 12}, "relationships": {"type": "array", "items": {"$ref": "#/$defs/fact"}, "minItems": 1, "maxItems": 12}}, "required": ["edition_id", "season", "context", "relationships"], "additionalProperties": false}
+  }
+}

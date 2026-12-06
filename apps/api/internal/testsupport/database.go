@@ -2,11 +2,11 @@ package testsupport
 
 import (
 	"context"
+	"crypto/rand"
 	"fmt"
 	"net/url"
 	"os"
 	"testing"
-	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -27,7 +27,11 @@ func Database(t *testing.T) *pgxpool.Pool {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { admin.Close(ctx) })
-	ns := fmt.Sprintf("kb_test_%d", time.Now().UnixNano())
+	suffix := make([]byte, 8)
+	if _, err := rand.Read(suffix); err != nil {
+		t.Fatal(err)
+	}
+	ns := fmt.Sprintf("kb_test_%x", suffix)
 	if _, err = admin.Exec(ctx, fmt.Sprintf(sqltest.CreateSchema, pgx.Identifier{ns}.Sanitize())); err != nil {
 		t.Fatal(err)
 	}
@@ -40,6 +44,7 @@ func Database(t *testing.T) *pgxpool.Pool {
 	q.Set("search_path", ns)
 	u.RawQuery = q.Encode()
 	t.Setenv("DATABASE_URL", u.String())
+	t.Setenv("KNOWLEDGE_ARCHIVE_DIR", t.TempDir())
 	db, err := database.Open(ctx)
 	if err != nil {
 		t.Fatal(err)

@@ -27,8 +27,8 @@ try {
   await page.goto(
     origin + '/work/' + encodeURIComponent(work) + '?explore=1&session=' + encodeURIComponent(session),
   )
-  await page.getByText('我的剧情分支', { exact: true }).click()
-  const create = page.getByRole('button', { name: '新建剧情分支' })
+  await page.getByText('我的故事线', { exact: true }).click()
+  const create = page.getByRole('button', { name: '新建故事线' })
   async function createBranch() {
     const created = page.waitForResponse(
       (r) => r.request().method() === 'POST' && new URL(r.url()).pathname.endsWith('/branches'),
@@ -38,29 +38,28 @@ try {
     assert.ok(response.ok(), await response.text())
     const { branch } = await response.json()
     await page.waitForFunction(
-      (id) => document.querySelector('.story-branch-body select')?.value === id,
-      branch.id,
+      (id) => document.querySelector('.story-branch-body select')?.value === id, branch.id,
     )
     return branch.id
   }
   const first = await createBranch()
   await createBranch()
   await page.getByLabel('下一幕想发生什么？').fill('在这个港口写一封未寄出的告别信。')
-  assert.ok(await page.getByRole('button', { name: '续写一幕' }).isEnabled())
-  await page.getByLabel('对比分支').selectOption(first)
-  await page.getByRole('button', { name: '查看差异' }).click()
-  await page.getByText('两个分支的状态一致。', { exact: true }).waitFor()
-  await page.getByText('添加创作约定', { exact: true }).click()
+  assert.ok(await page.getByRole('button', { name: '续写这一幕' }).isEnabled())
+  await page.getByLabel('对比另一条故事线').selectOption(first)
+  await page.getByRole('button', { name: '看看哪里不同' }).click()
+  await page.getByText('这两条故事线目前没有差别。', { exact: true }).waitFor()
+  await page.getByText('加一条故事约定', { exact: true }).click()
   const agreement = '这条支线只写信件送达之前的事。'
-  await page.getByLabel('这个分支应遵循什么约定？').fill(agreement)
+  await page.getByLabel('这条故事线要记住什么前提？').fill(agreement)
   await page.getByRole('button', { name: '保存约定' }).click()
   await page.getByRole('heading', { name: new RegExp(agreement) }).waitFor()
-  await page.getByRole('button', { name: '查看差异' }).click()
+  await page.getByRole('button', { name: '看看哪里不同' }).click()
   await page.getByText(new RegExp('记忆 / .+' + agreement)).waitFor()
   const restored = page.waitForResponse(
     (r) => r.request().method() === 'POST' && new URL(r.url()).pathname.endsWith('/rollback'),
   )
-  await page.getByRole('button', { name: '恢复到新分支' }).click()
+  await page.getByRole('button', { name: '回到这一幕重开' }).click()
   const result = await restored
   assert.ok(result.ok(), await result.text())
   const { branch: restoredBranch } = await result.json()

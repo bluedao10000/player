@@ -43,6 +43,14 @@ func validated(c Client, prefix string) (Client, error) {
 }
 
 func validEndpoint(base string, allowPrivateHTTP bool) bool {
+	return validModelEndpoint(base, allowPrivateHTTP, false)
+}
+
+func localModelHost(host string, gateway bool) bool {
+	return host == "127.0.0.1" || host == "localhost" || host == "::1" || gateway && strings.EqualFold(host, "host.docker.internal")
+}
+
+func validModelEndpoint(base string, allowPrivateHTTP, gateway bool) bool {
 	u, err := url.Parse(base)
 	if err != nil || u.Hostname() == "" || u.User != nil || u.RawQuery != "" || u.ForceQuery || u.Fragment != "" {
 		return false
@@ -60,7 +68,7 @@ func validEndpoint(base string, allowPrivateHTTP bool) bool {
 		return false
 	}
 	host := u.Hostname()
-	if host == "127.0.0.1" || host == "localhost" || host == "::1" {
+	if localModelHost(host, gateway) {
 		return true
 	}
 	return allowPrivateHTTP && isPrivateLiteralIP(host)

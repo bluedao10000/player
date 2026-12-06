@@ -57,7 +57,7 @@ func run() error {
 	}
 	defer db.Close()
 	var executor reader.TurnExecutor
-	model, err := aiprovider.StreamConfig("EXPLORATION_MODEL")
+	model, err := aiprovider.CompanionConfig()
 	if err == nil {
 		model.Purpose = "content"
 		model.Record = func(ctx context.Context, event modelusage.Event) error {
@@ -78,7 +78,6 @@ func run() error {
 		stop()
 		<-runtimeDone
 	}()
-	go reader.ResumeExplorations(cleanup, db)
 	go reader.ResumeStoryScenes(cleanup, db)
 	if os.Getenv("FOLIO_ANALYTICS_ENV") != "" {
 		go expireReaderEvents(cleanup, db, logger)

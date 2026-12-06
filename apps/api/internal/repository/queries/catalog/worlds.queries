@@ -23,20 +23,58 @@ SELECT jsonb_build_object('items',coalesce(jsonb_agg(w.card || jsonb_build_objec
     FROM home_world_slots h JOIN published_worlds w USING(work_id)
 
 -- name: World
-SELECT editor_public_profile(p,$1,'world/setting') ||
+WITH overview AS (
+ SELECT editor_public_profile(p,$1,'world/setting') ||
  coalesce((SELECT jsonb_build_object('opening_scene',jsonb_build_object('slug',o.scene_slug,'story_order',1))
  FROM work_worlds w JOIN edition_opening_scenes o ON o.version_id=w.version_id
- WHERE w.slug=$1 AND p->'scenes' @> jsonb_build_array(jsonb_build_object('slug',o.scene_slug))),'{}')
-FROM editor_raw_overview($1) p WHERE p IS NOT NULL
+ WHERE w.slug=$1 AND p->'scenes' @> jsonb_build_array(jsonb_build_object('slug',o.scene_slug))),'{}') AS body
+ FROM editor_raw_overview($1) p WHERE p IS NOT NULL
+), batch AS (
+ SELECT s.id,s.base,w.version_id FROM published_worlds w
+ LEFT JOIN LATERAL (
+  SELECT s.* FROM companion_pack_sets s WHERE s.v=w.version_id AND s.active
+   AND s.manifest->'members'=(SELECT coalesce(jsonb_agg(jsonb_build_object(
+    'chapter',slug,'episode',episode,'position',position,'acceptanceId',acceptance_id) ORDER BY position,slug),'[]')
+    FROM companion_published_members WHERE v=w.version_id)
+ ) s ON true WHERE w.slug=$1
+), chapters AS (
+ SELECT m.slug,m.position,m.card,coalesce(companion_topic_projection(e.body),'{}') topic
+ FROM batch b JOIN companion_published_members m ON m.v=b.version_id
+ LEFT JOIN companion_episode_packs e ON (e.set_id,e.chapter)=(b.id,m.slug)
+)
+SELECT o.body || jsonb_build_object(
+ 'work',o.body->'work'||coalesce(companion_topic_projection(b.base),'{}'),
+ 'chapters',coalesce((SELECT jsonb_agg(c.card||c.topic ORDER BY c.position,c.slug) FROM chapters c),'[]'),
+ 'storylines',coalesce((
+ SELECT jsonb_agg(jsonb_set(l.value,'{chapters}',coalesce((
+  SELECT jsonb_agg(x.value||coalesce(c.topic,'{}') ORDER BY x.n)
+  FROM jsonb_array_elements(l.value->'chapters') WITH ORDINALITY x(value,n)
+  LEFT JOIN chapters c ON c.slug=x.value->>'slug'),'[]')) ORDER BY l.n)
+ FROM jsonb_array_elements(o.body->'storylines') WITH ORDINALITY l(value,n)),'[]'))
+FROM overview o CROSS JOIN batch b
 
 -- name: Character
 SELECT editor_public_profile(p,$1,'person/'||$2) FROM editor_raw_person($1,$2) p WHERE p IS NOT NULL
 
 -- name: Chapter
-SELECT editor_public_page(p,$1) FROM editor_raw_chapter($1,$2) p WHERE p IS NOT NULL
+SELECT jsonb_set(page.body,'{chapter}',page.body->'chapter'||coalesce(companion_topic_projection(e.body),'{}'))
+FROM (SELECT editor_public_page(p,$1) body FROM editor_raw_chapter($1,$2) p WHERE p IS NOT NULL) page
+JOIN published_worlds w ON w.slug=$1
+LEFT JOIN companion_pack_sets s ON s.v=w.version_id AND s.active
+ AND s.manifest->'members'=(SELECT coalesce(jsonb_agg(jsonb_build_object(
+  'chapter',slug,'episode',episode,'position',position,'acceptanceId',acceptance_id) ORDER BY position,slug),'[]')
+ FROM companion_published_members WHERE v=w.version_id)
+LEFT JOIN companion_episode_packs e ON (e.set_id,e.chapter)=(s.id,$2)
 
 -- name: Scene
-SELECT editor_public_page(p,$1) FROM editor_raw_scene($1,$2) p WHERE p IS NOT NULL
+SELECT jsonb_set(page.body,'{chapter}',page.body->'chapter'||coalesce(companion_topic_projection(e.body),'{}'))
+FROM (SELECT editor_public_page(p,$1) body FROM editor_raw_scene($1,$2) p WHERE p IS NOT NULL) page
+JOIN published_worlds w ON w.slug=$1
+LEFT JOIN companion_pack_sets s ON s.v=w.version_id AND s.active
+ AND s.manifest->'members'=(SELECT coalesce(jsonb_agg(jsonb_build_object(
+  'chapter',slug,'episode',episode,'position',position,'acceptanceId',acceptance_id) ORDER BY position,slug),'[]')
+ FROM companion_published_members WHERE v=w.version_id)
+LEFT JOIN companion_episode_packs e ON (e.set_id,e.chapter)=(s.id,page.body#>>'{chapter,slug}')
 
 -- name: SitemapEntries
 WITH chapters AS (

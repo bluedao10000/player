@@ -10,7 +10,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	packs "anime-agent/api/internal/repository/queries/companion"
 	q "anime-agent/api/internal/repository/queries/reader"
+	"anime-agent/api/internal/service/companion"
 	domain "anime-agent/api/internal/service/exploration"
 	"anime-agent/api/internal/service/readerquota"
 	"github.com/gin-gonic/gin"
@@ -23,6 +25,7 @@ type exploreInput struct {
 	Chapter       string `json:"chapter"`
 	Scene         string `json:"scene"`
 	AllowSpoilers bool   `json:"allowSpoilers"`
+	ContextKind   string `json:"contextKind,omitempty"`
 }
 type MediaPerson = domain.MediaPerson
 type ExplorationMedia = domain.ExplorationMedia
@@ -45,7 +48,8 @@ func (in exploreInput) requestHash() [sha256.Size]byte {
 		Chapter       string `json:"chapter"`
 		Scene         string `json:"scene"`
 		AllowSpoilers bool   `json:"allowSpoilers"`
-	}{strings.TrimSpace(in.Question), in.Chapter, in.Scene, in.AllowSpoilers})
+		ContextKind   string `json:"contextKind,omitempty"`
+	}{strings.TrimSpace(in.Question), in.Chapter, in.Scene, in.AllowSpoilers, in.ContextKind})
 	return sha256.Sum256(normalized)
 }
 
@@ -73,12 +77,14 @@ type exploreTurn struct {
 	FollowUps     *[]string           `json:"followUps,omitempty"`
 	StreamVersion *int                `json:"streamVersion,omitempty"`
 	StreamAttempt *int                `json:"streamAttempt,omitempty"`
+	ContextKind   *string             `json:"contextKind,omitempty"`
 }
 
 type exploreSession struct {
-	ID      string `json:"sessionId"`
-	Chapter string `json:"chapter"`
-	Scene   string `json:"scene"`
+	ID          string `json:"sessionId"`
+	Chapter     string `json:"chapter"`
+	Scene       string `json:"scene"`
+	ContextKind string `json:"contextKind"`
 }
 
 type exploreSessionSummary struct {
@@ -88,7 +94,7 @@ type exploreSessionSummary struct {
 	Scene   string `json:"scene"`
 }
 
-func (s service) explorationRoutes(r *gin.Engine, g *gin.RouterGroup) {
+func (s service) explorationRoutes(g *gin.RouterGroup) {
 	group := g.Group("/exploration/:work")
 	s.branchRoutes(group)
 	group.GET("", s.explorationState)
@@ -99,7 +105,6 @@ func (s service) explorationRoutes(r *gin.Engine, g *gin.RouterGroup) {
 	group.GET("/sessions", s.explorationSessions)
 	group.POST("/sessions", s.createExplorationSession)
 	group.POST("/interrupt", s.interruptTurn)
-	r.POST("/internal/exploration/tools", s.explorationTool)
 }
 
 func scopeError(c *gin.Context, err error) {
@@ -113,7 +118,34 @@ func scopeError(c *gin.Context, err error) {
 var errTurnConflict = errors.New("turn conflict")
 
 func validExploreLocation(work string, in exploreInput) bool {
-	return len(work) <= 160 && len(in.Chapter) <= 160 && len(in.Scene) <= 160
+	if len(work) > 160 || len(in.Chapter) > 160 || len(in.Scene) > 160 {
+		return false
+	}
+	switch in.ContextKind {
+	case "":
+		return true
+	case "work":
+		return in.Scene == ""
+	case "chapter":
+		return in.Chapter != "" && in.Scene == ""
+	case "scene":
+		return in.Scene != ""
+	default:
+		return false
+	}
+}
+
+func exploreKind(in exploreInput, fallback string) string {
+	if in.ContextKind != "" {
+		return in.ContextKind
+	}
+	if in.Scene != "" {
+		return "scene"
+	}
+	if in.Chapter != "" {
+		return "chapter"
+	}
+	return fallback
 }
 
 func (s service) requestExploreSession(c *gin.Context, in exploreInput) (exploreSession, bool) {
@@ -136,37 +168,26 @@ func (s service) requestExploreSession(c *gin.Context, in exploreInput) (explore
 
 func (s service) selectExploreSession(ctx context.Context, reader, work, requested string, create bool, in exploreInput) (exploreSession, error) {
 	var session exploreSession
-	err := s.db.QueryRow(ctx, q.Exploration["Session"], reader, work, requested).Scan(&session.ID, &session.Chapter, &session.Scene)
+	err := s.db.QueryRow(ctx, q.Exploration["Session"], reader, work, requested).Scan(&session.ID, &session.Chapter, &session.Scene, &session.ContextKind)
 	if !errors.Is(err, pgx.ErrNoRows) || !create {
 		return session, err
 	}
-	chapter, scene, err := s.initialExplorePosition(ctx, reader, work, in)
+	chapter, scene, err := s.initialExplorePosition(ctx, work, in)
+	kind := exploreKind(in, "work")
 	if err != nil {
 		return session, err
 	}
 	if requested == "" {
-		err = s.db.QueryRow(ctx, q.Exploration["InitialSession"], reader, work, chapter, scene).Scan(&session.ID, &session.Chapter, &session.Scene)
+		err = s.db.QueryRow(ctx, q.Exploration["InitialSession"], reader, work, chapter, scene, kind).Scan(&session.ID, &session.Chapter, &session.Scene, &session.ContextKind)
 	} else {
-		err = s.db.QueryRow(ctx, q.Exploration["CreateSession"], reader, work, requested, chapter, scene).Scan(&session.ID, &session.Chapter, &session.Scene)
+		err = s.db.QueryRow(ctx, q.Exploration["CreateSession"], reader, work, requested, chapter, scene, kind).Scan(&session.ID, &session.Chapter, &session.Scene, &session.ContextKind)
 	}
 	return session, err
 }
 
-func (s service) initialExplorePosition(ctx context.Context, reader, work string, in exploreInput) (string, string, error) {
-	if in.Chapter != "" || in.Scene != "" {
-		chapter, err := domain.ResolveScope(ctx, s.db, work, in.Chapter, in.Scene)
-		return chapter, in.Scene, err
-	}
-	var chapter, scene string
-	err := s.db.QueryRow(ctx, q.Exploration["SavedExplorePosition"], reader, work).Scan(&chapter, &scene)
-	if err == nil {
-		chapter, err = domain.ResolveScope(ctx, s.db, work, chapter, scene)
-	}
-	if errors.Is(err, pgx.ErrNoRows) {
-		chapter, err = domain.ResolveScope(ctx, s.db, work, "", "")
-		scene = ""
-	}
-	return chapter, scene, err
+func (s service) initialExplorePosition(ctx context.Context, work string, in exploreInput) (string, string, error) {
+	chapter, err := domain.ResolveScope(ctx, s.db, work, in.Chapter, in.Scene)
+	return chapter, in.Scene, err
 }
 
 func (s service) explorationSessions(c *gin.Context) {
@@ -218,13 +239,9 @@ func (s service) respondExploreState(c *gin.Context, sessionID string) {
 	ctx := c.Request.Context()
 	reader, work := c.GetString("reader"), c.Param("work")
 	var session exploreSession
-	err := s.db.QueryRow(ctx, q.Exploration["TouchSession"], reader, work, sessionID).Scan(&session.ID, &session.Chapter, &session.Scene)
+	err := s.db.QueryRow(ctx, q.Exploration["TouchSession"], reader, work, sessionID).Scan(&session.ID, &session.Chapter, &session.Scene, &session.ContextKind)
 	if err != nil {
 		scopeError(c, err)
-		return
-	}
-	if err = s.dispatchTurn(ctx, reader, work, session.ID); err != nil {
-		unavailable(c)
 		return
 	}
 	rows, err := s.db.Query(ctx, q.Exploration["Turns"], reader, work, session.ID, nil)
@@ -240,7 +257,7 @@ func (s service) respondExploreState(c *gin.Context, sessionID string) {
 	if turns == nil {
 		turns = []exploreTurn{}
 	}
-	response := gin.H{"work": work, "sessionId": session.ID, "chapter": session.Chapter, "scene": session.Scene, "turns": turns}
+	response := gin.H{"work": work, "sessionId": session.ID, "chapter": session.Chapter, "scene": session.Scene, "contextKind": session.ContextKind, "turns": turns}
 	if creativeEnabled() {
 		response["storyBranchesEnabled"] = true
 	}
@@ -266,19 +283,15 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 		fail(c, 400, "没找到你读到的那一段。")
 		return
 	}
-	initial := in
-	if submit && in.AllowSpoilers {
-		initial = exploreInput{}
-	}
-	session, ok := s.requestExploreSession(c, initial)
+	session, ok := s.requestExploreSession(c, in)
 	if !ok {
 		return
 	}
 	hash := in.requestHash()
-	engine := explorationEngine(reader)
+
 	enqueued := false
 	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
-		if err := tx.QueryRow(ctx, q.Exploration["LockSession"], reader, work, session.ID).Scan(&session.ID, &session.Chapter, &session.Scene); err != nil {
+		if err := tx.QueryRow(ctx, q.Exploration["LockSession"], reader, work, session.ID).Scan(&session.ID, &session.Chapter, &session.Scene, &session.ContextKind); err != nil {
 			return err
 		}
 		if submit {
@@ -297,7 +310,7 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 					}
 					return nil
 				}
-				if question != in.Question || oldAllowSpoilers != in.AllowSpoilers || (in.Chapter != "" && oldChapter != in.Chapter) ||
+				if in.ContextKind != "" || question != in.Question || oldAllowSpoilers != in.AllowSpoilers || (in.Chapter != "" && oldChapter != in.Chapter) ||
 					((in.Chapter != "" || in.Scene != "") && oldScene != in.Scene) {
 					return errTurnConflict
 				}
@@ -306,7 +319,8 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 		}
 
 		chapter, scene := in.Chapter, in.Scene
-		if submit && chapter == "" && scene == "" {
+		kind := exploreKind(in, session.ContextKind)
+		if in.ContextKind == "" && chapter == "" && scene == "" {
 			chapter, scene = session.Chapter, session.Scene
 		}
 		version, chapter, err := domain.ResolveVersion(ctx, tx, work, chapter, scene)
@@ -321,11 +335,14 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 					return err
 				}
 			}
-			var effectiveChapter, effectiveScene string
 			var members json.RawMessage
-			err := tx.QueryRow(ctx, q.Exploration["FrozenExploreScope"], version, chapter, scene, in.AllowSpoilers, work).
-				Scan(&effectiveChapter, &effectiveScene, &members)
+			err := tx.QueryRow(ctx, q.Exploration["FrozenExploreScope"], version, work, chapter, scene).Scan(&members)
 			if err != nil {
+				return err
+			}
+			var setID *int64
+			err = tx.QueryRow(ctx, packs.ActiveSet, version).Scan(&setID)
+			if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 				return err
 			}
 			if err := readerquota.Reserve(ctx, tx, reader); err != nil {
@@ -337,19 +354,16 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 			}
 			var run string
 			err = tx.QueryRow(ctx, q.Exploration["Submit"], reader, work, session.ID, in.ID, in.Question, chapter, scene, version,
-				anchor, engine, "conservative", in.AllowSpoilers, hash[:], effectiveChapter, effectiveScene, members, creditPeriod).Scan(&run)
+				anchor, "go_v1", companion.PolicyVersion, in.AllowSpoilers, hash[:], chapter, scene, members, creditPeriod, setID, kind).Scan(&run)
 			if errors.Is(err, pgx.ErrNoRows) {
 				return errTurnConflict
 			}
 			if err != nil {
 				return err
 			}
-			enqueued = engine == "go_v1"
-			if in.AllowSpoilers {
-				return nil
-			}
+			enqueued = true
 		}
-		_, err = tx.Exec(ctx, q.Exploration["Position"], reader, work, session.ID, chapter, scene)
+		_, err = tx.Exec(ctx, q.Exploration["Position"], reader, work, session.ID, chapter, scene, kind)
 		return err
 	})
 	if errors.Is(err, readerquota.ErrExhausted) {
@@ -402,9 +416,7 @@ func (s service) interruptTurn(c *gin.Context) {
 		return
 	}
 	if run != "" {
-		if engine == "legacy_pi" {
-			go interruptAgent(run)
-		} else if s.runtime != nil {
+		if s.runtime != nil {
 			s.runtime.cancelRun(run)
 			s.runtime.stream.wake(run)
 		}

@@ -1,0 +1,95 @@
+-- name: Members
+SELECT slug,episode,position,title,acceptance_id,card FROM companion_published_members
+WHERE v=$1 ORDER BY position,slug
+
+-- name: PublicChapters
+SELECT m.slug,editor_public_page(editor_raw_chapter($1,m.slug),$1) || jsonb_build_object(
+ 'scene_material',coalesce((
+ SELECT jsonb_agg((editor_public_page(editor_raw_scene($1,s.slug),$1)->'scene') ORDER BY s.position,s.slug)
+ FROM published_scenes s WHERE (s.v,s.chapter)=(m.v,m.slug)
+ ),'[]'))
+FROM companion_published_members m WHERE m.v=$2 AND m.slug=ANY($3)
+ORDER BY m.position,m.slug
+
+-- name: ActiveSet
+SELECT s.id FROM companion_pack_sets s WHERE s.v=$1 AND s.active
+ AND s.manifest->'members'=(SELECT coalesce(jsonb_agg(jsonb_build_object(
+ 'chapter',slug,'episode',episode,'position',position,'acceptanceId',acceptance_id) ORDER BY position,slug),'[]')
+ FROM companion_published_members WHERE v=$1)
+
+-- name: PackSet
+SELECT digest,manifest,base FROM companion_pack_sets WHERE id=$1 AND v=$2
+
+-- name: Episodes
+SELECT chapter,episode,position,summary,entities,search_tags,body FROM companion_episode_packs
+WHERE set_id=$1 ORDER BY position,chapter
+
+-- name: Inventory
+SELECT w.slug,w.version_id,w.name,w.edition,w.origin,k.season,k.season_year
+FROM published_worlds w JOIN works k ON k.id=w.work_id
+WHERE $1='' OR w.slug=$1 ORDER BY w.slug
+
+-- name: WorldSources
+SELECT w.name,w.edition,w.intro,editor_raw_overview(w.slug)->'characters',
+ coalesce((SELECT jsonb_agg(jsonb_build_object('provider',s.provider,'edition',s.external_id,'url',s.url)
+ ORDER BY s.provider,s.external_id,s.url) FROM work_sources s WHERE s.work_id=w.work_id),'[]'),
+ coalesce((SELECT jsonb_agg(jsonb_build_object('edition_id',k.id,'title',k.canonical_title,'season',k.season,
+ 'year',k.season_year,'synopsis',k.synopsis,'url',r.url) ORDER BY k.start_date,r.url)
+ FROM work_relations r JOIN works k ON k.id=r.related_work_id
+ WHERE r.work_id=w.work_id AND k.id<>w.work_id AND k.start_date<current.start_date),'[]')
+FROM published_worlds w JOIN works current ON current.id=w.work_id WHERE (w.slug,w.version_id)=($1,$2)
+
+-- name: Captures
+SELECT p.number,m.slug,c.documents,c.captured_at FROM episode_plans p JOIN episode_source_captures c USING(topic)
+JOIN companion_published_members m ON m.v=$2 AND (m.slug=p.spec->>'slug' OR m.topic=p.topic)
+WHERE p.world_slug=$1 ORDER BY p.number
+
+-- name: RelatedEditionMaterial
+SELECT w.slug,w.version_id,w.name,w.edition,w.intro,
+ coalesce((SELECT jsonb_agg(jsonb_build_object('chapter',m.slug,'title',m.title,'page',
+ editor_public_page(editor_raw_chapter(w.slug,m.slug),w.slug)) ORDER BY m.position,m.slug)
+ FROM companion_published_members m WHERE m.v=w.version_id),'[]')
+FROM published_worlds w WHERE w.work_id=$1 ORDER BY w.slug
+
+-- name: LockRelease
+SELECT version_id FROM work_worlds WHERE slug=$1 FOR UPDATE
+
+-- name: StageSet
+INSERT INTO companion_pack_sets(v,digest,schema_version,manifest,base) VALUES($1,$2,1,$3,$4)
+ON CONFLICT(v,digest) DO NOTHING RETURNING id
+
+-- name: SetID
+SELECT id FROM companion_pack_sets WHERE v=$1 AND digest=$2
+
+-- name: StageEpisode
+INSERT INTO companion_episode_packs(set_id,chapter,episode,position,summary,entities,search_tags,body)
+VALUES($1,$2,$3,$4,$5,$6,$7,$8)
+
+-- name: Deactivate
+UPDATE companion_pack_sets SET active=false WHERE v=$1 AND active AND id<>$2
+
+-- name: Activate
+UPDATE companion_pack_sets SET active=true WHERE v=$1 AND id=$2
+
+-- name: ReaderWorld
+SELECT w.name,w.edition,concat_ws(E'\n',coalesce(profile.body#>>'{reader_intro,premise}',w.intro),
+ coalesce(profile.body#>>'{reader_intro,setting}',profile.body->>'world_setting'))
+FROM published_worlds w
+CROSS JOIN LATERAL (SELECT editor_public_profile(editor_raw_overview(w.slug),w.slug,'world/setting') body) profile
+WHERE (w.slug,w.version_id)=($1,$2)
+
+-- name: BuildLock
+SELECT pg_advisory_lock(hashtextextended($1::text,85001))
+
+-- name: BuildUnlock
+SELECT pg_advisory_unlock(hashtextextended($1::text,85001))
+
+-- name: PublishedEvidence
+SELECT e.uri,e.locator,coalesce(m.slug,'')
+FROM world_evidence e
+LEFT JOIN companion_published_members m ON m.v=e.v AND EXISTS(
+ SELECT FROM published_chapters c WHERE (c.v,c.slug,c.evidence)=(m.v,m.slug,e.key)
+ UNION ALL SELECT FROM published_scenes s WHERE (s.v,s.chapter,s.evidence)=(m.v,m.slug,e.key)
+)
+WHERE e.v=$1 AND (e.key='editorial' OR m.slug IS NOT NULL)
+ORDER BY e.key,m.slug

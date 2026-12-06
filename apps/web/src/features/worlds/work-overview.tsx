@@ -16,7 +16,7 @@ import { Icon, type IconName } from '../post/icons'
 import { guestPositions } from '../post/progress'
 import { useAccount } from '../reader/account'
 import { useBrowserRecord } from '../reader/bookmarks'
-import { getStoryGuide, readableChapters, scopeOf } from './work-chat-data'
+import { companionTopics, readableChapters, scopeOf } from './work-chat-data'
 import { matchesWorkScene, overviewHero, workOpening, type WorkSelection } from './work-selection'
 import './work-overview.css'
 
@@ -26,6 +26,7 @@ function askHref(work: string, chapter?: ChapterCard | string, scene?: SceneCard
   const sceneSlug = typeof scene === 'string' ? scene : scene?.slug
   if (chapterSlug) query.set('chapter', chapterSlug)
   if (sceneSlug) query.set('scene', sceneSlug)
+  if (!chapterSlug && !sceneSlug) query.set('contextKind', 'work')
   return work + '?' + query
 }
 
@@ -213,7 +214,6 @@ export function WorkOverview({
 }) {
   const { work } = world
   const chapters = readableChapters(world)
-  const guide = getStoryGuide(world)
   const reader = useAccount()
   const guest = useBrowserRecord(
     useCallback(
@@ -273,12 +273,7 @@ export function WorkOverview({
   const readingLabel = resume ? '继续阅读' : '开始阅读'
   const scenePeople = detail?.scene_cast ?? []
   const previewCast = world.characters.slice(0, 4)
-  const starterQuestions = Array.from(
-    new Set([
-      ...(guide.opening.question ? [guide.opening.question] : []),
-      ...guide.groups.flatMap((group) => group.questions),
-    ]),
-  ).slice(0, 3)
+  const starterQuestions = companionTopics('work', work)
   const openScene = (s: SceneCard) =>
     work.href + '?' + new URLSearchParams({ chapter: s.chapter_slug, scene: s.slug }) + '#current-scene'
   const currentThumb = scene?.image
@@ -365,16 +360,15 @@ export function WorkOverview({
             {starterQuestions.length > 0 && (
               <div className="wo-companion-chips">
                 {starterQuestions.map((question, idx) => {
-                  const pos = guide.positions.get(question)
                   return (
                     <a
                       key={question}
                       className="wo-starter-chip"
-                      href={askHref(work.href, pos?.chapter, pos?.scene)}
+                      href={askHref(work.href)}
                       style={{ animationDelay: `${idx * 65}ms` }}
                       onClick={() => saveCompanionDraft(work.slug, question)}
                     >
-                      <Icon name={pos?.scene ? 'compass' : pos ? 'book' : 'spark'} size={12} />
+                      <Icon name="spark" size={12} />
                       <span>{question}</span>
                     </a>
                   )

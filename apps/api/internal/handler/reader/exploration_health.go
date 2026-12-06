@@ -13,7 +13,6 @@ import (
 )
 
 type explorationHealth struct {
-	GoPercent          int    `json:"goPercent"`
 	Slots              int    `json:"slots"`
 	Active             int    `json:"active"`
 	ExecutorConfigured bool   `json:"executorConfigured"`
@@ -32,7 +31,7 @@ func ExplorationHealth(db *pgxpool.Pool, runtime ...*ExplorationRuntime) gin.Han
 			return
 		}
 
-		health := explorationHealth{GoPercent: explorationGoPercent(), Slots: ExplorationSlots(), Status: "ok"}
+		health := explorationHealth{Slots: ExplorationSlots(), Status: "ok"}
 		if len(runtime) > 0 && runtime[0] != nil {
 			r := runtime[0]
 			health.Slots = r.slots
@@ -51,7 +50,7 @@ func ExplorationHealth(db *pgxpool.Pool, runtime ...*ExplorationRuntime) gin.Han
 		defer cancel()
 		err := db.QueryRow(ctx, q.ExplorationHealth).Scan(&health.RunningGoTurns, &health.ExpiredGoTurns, &health.RunningLegacyTurns)
 		status := http.StatusOK
-		if err != nil || health.GoPercent > 0 && !health.ExecutorConfigured {
+		if err != nil || !health.ExecutorConfigured {
 			health.Status = "degraded"
 			status = http.StatusServiceUnavailable
 		}

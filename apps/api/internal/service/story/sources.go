@@ -21,7 +21,7 @@ type Source struct {
 }
 
 // Sources returns whole-chapter evidence for the trusted production CLI.
-// Reader calls additionally require their fixed scene, anchor and knowledge snapshot.
+// The source IDs and digests are shared with existing published assertions.
 func Sources(ctx context.Context, tx pgx.Tx, work, chapter string) ([]Source, error) {
 	if chapter == "" {
 		return nil, fmt.Errorf("chapter is required")
@@ -31,25 +31,20 @@ func Sources(ctx context.Context, tx pgx.Tx, work, chapter string) ([]Source, er
 	if err := tx.QueryRow(ctx, exploration.Scope, work, chapter, "").Scan(&version, &resolved); err != nil {
 		return nil, err
 	}
-	rows, err := tx.Query(ctx, exploration.Knowledge, work, version, resolved, "", "search_evidence", "", false)
+	rows, err := tx.Query(ctx, exploration.ProductionEvidence, work, version, resolved)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	prefix := fmt.Sprintf("%s/%d/%s/", work, version, chapter)
 	sources := []Source{}
 	for rows.Next() {
 		var s Source
-		var id, kind, title, aliases string
-		var position int64
-		if err := rows.Scan(&id, &kind, &title, &s.Text, &s.Href, &s.Source, &aliases, &position); err != nil {
+		var key string
+		if err := rows.Scan(&key, &s.Text, &s.Source, &s.Href); err != nil {
 			return nil, err
 		}
-		key, ok := strings.CutPrefix(id, prefix)
-		if kind != "evidence" || !ok || !strings.HasPrefix(key, "evidence/") {
-			continue
-		}
 		s.Ref = Ref{chapter, key, Digest(s.Text, s.Source)}
+
 		s.Work = work
 		s.Version = version
 		sources = append(sources, s)

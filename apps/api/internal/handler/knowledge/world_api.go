@@ -33,6 +33,8 @@ func worldRoutes(g *gin.RouterGroup, db *pgxpool.Pool) {
 	g.GET("/worlds/:work", func(c *gin.Context) {
 		ctx, cancel := readContext(c)
 		defer cancel()
+		// Active companion topics can change without a release revision.
+		c.Header("Cache-Control", "no-cache")
 		body, err := reads.World(ctx, db, c.Param("work"))
 		writeJSON(c, body, err)
 	})
@@ -45,12 +47,16 @@ func worldRoutes(g *gin.RouterGroup, db *pgxpool.Pool) {
 	g.GET("/worlds/:work/chapters/:chapter", func(c *gin.Context) {
 		ctx, cancel := readContext(c)
 		defer cancel()
+		// Active companion topics can change without a release revision.
+		c.Header("Cache-Control", "no-cache")
 		body, err := reads.Chapter(ctx, db, c.Param("work"), c.Param("chapter"))
 		writeJSON(c, body, err)
 	})
 	g.GET("/worlds/:work/scenes/:scene", func(c *gin.Context) {
 		ctx, cancel := readContext(c)
 		defer cancel()
+		// Active companion topics can change without a release revision.
+		c.Header("Cache-Control", "no-cache")
 		body, err := reads.Scene(ctx, db, c.Param("work"), c.Param("scene"))
 		writeJSON(c, body, err)
 	})

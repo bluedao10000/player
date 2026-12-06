@@ -18,9 +18,7 @@ import { research } from './research.ts'
 import { ExecutionCounters, readAgentStatus } from './executions.ts'
 import { readRequestText } from './request-body.ts'
 import { health } from '@anime/shared'
-import { handleExploration, openExploration } from './exploration.ts'
 import { storySceneHandler } from './story-scene-service.ts'
-import { registerDurableContent } from './content-provider.ts'
 import { ensureWritableSqliteTempDir, summarizeRuntimeError } from './sqlite-runtime.ts'
 
 const path = process.env.AGENT_DB_PATH ?? join(homedir(), '.local/share/folio/agent.sqlite')
@@ -46,68 +44,10 @@ const appVersion = process.env.APP_VERSION ?? 'dev'
 const startedAt = new Date().toISOString()
 const executionCounters = new ExecutionCounters()
 
-const legacyExplorationEnabled = !['0', 'false'].includes((process.env.FOLIO_LEGACY_EXPLORATION_ENABLED ?? '').trim().toLowerCase())
-let exploration: ReturnType<typeof openExploration> | undefined
-let explorationDegraded = false
-
-function resetExplorationHarness(reason?: string) {
-  if (exploration) {
-    console.warn('[exploration] resetting harness after failure', { reason: reason ?? 'session_failed' })
-    exploration = undefined
-  }
-}
-
-function explorationHarness() {
-  exploration ??= Promise.resolve().then(() => {
-    const models = createModels()
-    const refs = registerDurableContent(models, 'reader', 'answer', 'exploration')
-    return openExploration(
-      join(dirname(path), 'exploration.sqlite'),
-      models,
-      refs,
-      process.env.EXPLORATION_API_URL || 'http://api:4311',
-      {
-        onStorageFailed(error) {
-          explorationDegraded = true
-          resetExplorationHarness(summarizeRuntimeError(error).message)
-        },
-      },
-    )
-  }).then((opened) => {
-    explorationDegraded = false
-    return opened
-  }).catch((error) => {
-    explorationDegraded = true
-    exploration = undefined
-    console.error('[exploration] open failed', summarizeRuntimeError(error))
-    throw error
-  })
-  return exploration
-}
-
-if (legacyExplorationEnabled && process.env.FOLIO_EXPLORATION_TOKEN) {
-  void explorationHarness().catch(() => console.error('探索运行环境暂不可用'))
-}
-
 const originalScene = storySceneHandler(dirname(path))
 const server = createServer(async (req, res) => {
   if (req.method === 'POST' && req.url === '/internal/story/scene') {
     await originalScene(req, res, process.env.FOLIO_EXPLORATION_TOKEN)
-    return
-  }
-  const pathname = req.url?.split('?', 1)[0]
-  if (!legacyExplorationEnabled && (pathname === '/internal/exploration' || pathname?.startsWith('/internal/exploration/'))) {
-    res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify({
-      code: 'legacy_exploration_disabled',
-      error: 'legacy exploration worker is disabled',
-    }))
-    return
-  }
-  if (req.method === 'POST' && (req.url === '/internal/exploration' || req.url === '/internal/exploration/interrupt')) {
-    await handleExploration(req, res, process.env.FOLIO_EXPLORATION_TOKEN, explorationHarness, () => {
-      explorationDegraded = true
-      resetExplorationHarness('session_failed')
-    })
     return
   }
   if (req.method === 'POST' && req.url === '/internal/growth') {
@@ -137,14 +77,8 @@ const server = createServer(async (req, res) => {
     return
   }
   if (req.method === 'GET' && req.url === '/healthz') {
-    if (legacyExplorationEnabled && process.env.FOLIO_EXPLORATION_TOKEN && explorationDegraded) {
-      res.writeHead(503, { 'Content-Type': 'application/json' })
-      res.end(JSON.stringify({ service: 'agent', status: 'degraded', reason: 'exploration_storage_failed' }))
-      return
-    }
     res.writeHead(200, { 'Content-Type': 'application/json' })
-    const status = health('agent')
-    res.end(JSON.stringify(legacyExplorationEnabled ? status : { ...status, exploration: 'disabled' }))
+    res.end(JSON.stringify(health('agent')))
     return
   }
   if (req.method === 'GET' && req.url === '/internal/status') {
@@ -287,7 +221,6 @@ function shutdown() {
   server.close(async () => {
     await harness.close(BACKGROUND_CONTEXT)
   })
-  void exploration?.then((running) => running.close(BACKGROUND_CONTEXT), () => {})
 }
 process.once('SIGINT', shutdown)
 process.once('SIGTERM', shutdown)

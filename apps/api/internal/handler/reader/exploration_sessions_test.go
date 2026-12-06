@@ -5,7 +5,6 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"net/http"
 	"net/http/httptest"
 	"testing"
 	"time"
@@ -42,8 +41,23 @@ func TestExplorationMultipleSessions(t *testing.T) {
 	owner := newReader("multi-session-owner@example.invalid")
 	other := newReader("multi-session-guest@example.invalid")
 
+	started := make(chan ExplorationJob, 4)
+	release := make(chan struct{})
+	runtime := NewExplorationRuntime(db, 2, exploreTestExecutor(func(ctx context.Context, t *TurnExecution) (TurnResult, error) {
+		started <- t.Job
+		select {
+		case <-release:
+		case <-ctx.Done():
+			return TurnResult{}, ctx.Err()
+		}
+		return TurnResult{Outcome: "local_answer", AnswerStatus: "full"}, t.Publish("测试回答", nil, nil)
+	}))
+	runCtx, cancel := context.WithCancel(ctx)
+	done := make(chan struct{})
+	go func() { defer close(done); runtime.Run(runCtx) }()
+	defer func() { cancel(); <-done }()
 	router := gin.New()
-	Routes(router, db)
+	Routes(router, db, runtime)
 	const path = "/api/v1/reader/exploration/tidepost"
 
 	type snapshot struct {
@@ -75,34 +89,11 @@ func TestExplorationMultipleSessions(t *testing.T) {
 		return out
 	}
 
-	t.Setenv("FOLIO_EXPLORATION_TOKEN", "test-only-exploration-token-32-characters")
-	started := make(chan exploreJob, 4)
-	release := make(chan struct{})
-	agent := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		var job exploreJob
-		if err := json.NewDecoder(r.Body).Decode(&job); err != nil {
-			w.WriteHeader(400)
-			return
-		}
-		started <- job
-		<-release
-		json.NewEncoder(w).Encode(map[string]any{"answer": "测试回答", "cardIds": []string{}})
-	}))
-	defer agent.Close()
-	defer func() {
-		select {
-		case <-release:
-		default:
-			close(release)
-		}
-	}()
-	t.Setenv("KNOWLEDGE_RESEARCH_URL", agent.URL)
-
 	if _, err := db.Exec(ctx, q.SavePosition, owner.id, "/story/night-courier", "海风里的夜班邮差", "白帆港", 25, "passage-unstamped-letter", "", time.Now().UnixMilli()); err != nil {
 		t.Fatal(err)
 	}
 	initial := request(owner, "GET", "", nil, 200)
-	if !uuid4.MatchString(initial.SessionID) || initial.Chapter != "night-courier" || initial.Scene != "unstamped-letter" {
+	if !uuid4.MatchString(initial.SessionID) || initial.Chapter != "night-courier" || initial.Scene != "" {
 		t.Fatalf("initial session=%+v", initial)
 	}
 	second := eventID()
@@ -143,18 +134,18 @@ func TestExplorationMultipleSessions(t *testing.T) {
 			t.Fatalf("isolated submission=%+v", s)
 		}
 	}
-	awaitJob := func() exploreJob {
+	awaitJob := func() ExplorationJob {
 		t.Helper()
 		select {
 		case job := <-started:
 			return job
 		case <-time.After(3 * time.Second):
 			t.Fatal("job did not dispatch")
-			return exploreJob{}
+			return ExplorationJob{}
 		}
 	}
 	a, b := awaitJob(), awaitJob()
-	if a.Run == b.Run || a.WorkTitle == "" || a.Edition == "" || b.WorkTitle != a.WorkTitle || len(a.History) != 0 || len(b.History) != 0 {
+	if a.Run == b.Run || a.Work != "tidepost" || b.Work != a.Work || a.SessionID == b.SessionID {
 		t.Fatalf("unexpected dispatches: %+v %+v", a, b)
 	}
 	close(release)
@@ -186,7 +177,7 @@ func TestExplorationMultipleSessions(t *testing.T) {
 
 	sameScope := exploreInput{ID: eventID(), Question: "相同位置的新问题", Scene: one.Scene}
 	request(owner, "POST", secondURL, sameScope, 200)
-	if job := awaitJob(); job.Scene != one.Scene || len(job.History) != 0 {
+	if job := awaitJob(); job.Scene != one.Scene {
 		t.Fatalf("same chapter and scene leaked conversation history: %+v", job)
 	}
 	for {
@@ -218,8 +209,8 @@ func TestExplorationMultipleSessions(t *testing.T) {
 		t.Fatal(err)
 	}
 	var anchor string
-	if err := db.QueryRow(ctx, sqltest.ExploreTurnReadAnchor, partialJob.Run).Scan(&anchor); err != nil || anchor != "reading-inscription" || len(partialJob.History) != 0 {
-		t.Fatalf("paragraph anchor=%q history=%+v err=%v", anchor, partialJob.History, err)
+	if err := db.QueryRow(ctx, sqltest.ExploreTurnReadAnchor, partialJob.Run).Scan(&anchor); err != nil || anchor != "reading-inscription" {
+		t.Fatalf("paragraph anchor=%q err=%v", anchor, err)
 	}
 	for {
 		s := request(owner, "GET", secondURL, nil, 200)

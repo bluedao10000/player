@@ -186,6 +186,8 @@ func (s service) submitScene(c *gin.Context) {
 	c.JSON(202, gin.H{"id": in.ID, "pending": true})
 }
 
+var storySceneClient = &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+
 func generateScene(ctx context.Context, in domain.SceneInput) (domain.Scene, error) {
 	var out domain.Scene
 	raw, err := json.Marshal(in)
@@ -202,7 +204,7 @@ func generateScene(ctx context.Context, in domain.SceneInput) (domain.Scene, err
 	}
 	req.Header.Set("Authorization", "Bearer "+os.Getenv("FOLIO_EXPLORATION_TOKEN"))
 	req.Header.Set("Content-Type", "application/json")
-	resp, err := explorationClient.Do(req)
+	resp, err := storySceneClient.Do(req)
 	if err != nil {
 		return out, err
 	}

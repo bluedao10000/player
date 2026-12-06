@@ -4,6 +4,7 @@ import SwiftUI
 struct Work: Decodable, Identifiable {
     let slug, title, edition, intro, href: String
     let image: String?
+    let companionTopics: [String]?
     let characters, chapters: [Entry]?
     var id: String { slug }
 }
@@ -11,6 +12,7 @@ struct Work: Decodable, Identifiable {
 struct Entry: Decodable, Identifiable {
     let slug, title, subtitle, href: String
     let intro, image: String?
+    let companionTopics: [String]?
     var id: String { slug }
 }
 

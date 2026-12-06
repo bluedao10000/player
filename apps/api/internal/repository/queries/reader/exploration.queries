@@ -1,23 +1,5 @@
--- name: SavedExplorePosition
-WITH chapters AS (
- SELECT c.slug,c.card->>'href' href,w.version_id
- FROM published_worlds w JOIN published_chapters c ON c.v=w.version_id WHERE w.slug=$2
- UNION ALL
- SELECT e.slug,e.chapter->>'href',w.version_id
- FROM published_worlds w JOIN published_extensions e ON e.v=w.version_id WHERE w.slug=$2
-), saved AS (
- SELECT c.slug chapter,coalesce(s.slug,'') scene,p.recorded_at
- FROM reader_positions p JOIN chapters c ON c.href=p.href
- LEFT JOIN LATERAL (
-  SELECT s.slug FROM published_scenes s WHERE (s.v,s.chapter)=(c.version_id,c.slug) AND 'passage-'||s.slug=p.anchor
-  UNION ALL
-  SELECT e.scene_slug FROM published_extensions e WHERE (e.v,e.slug)=(c.version_id,c.slug) AND 'passage-'||e.scene_slug=p.anchor
- ) s ON true WHERE p.reader_id=$1
-)
-SELECT chapter,scene FROM saved ORDER BY recorded_at DESC,chapter LIMIT 1
-
 -- name: Session
-SELECT session_id::text,chapter,scene FROM exploration_sessions
+SELECT session_id::text,chapter,scene,coalesce(context_kind,CASE WHEN scene<>'' THEN 'scene' WHEN chapter<>'' THEN 'chapter' ELSE 'work' END) FROM exploration_sessions
 WHERE reader_id=$1 AND work=$2 AND ($3='' OR session_id=nullif($3,'')::uuid)
 ORDER BY last_used_at DESC,session_id LIMIT 1
 
@@ -32,24 +14,24 @@ LEFT JOIN LATERAL (
 WHERE s.reader_id=$1 AND s.work=$2 ORDER BY s.last_used_at DESC,s.session_id
 
 -- name: InitialSession
-INSERT INTO exploration_sessions(reader_id,work,chapter,scene,is_initial) VALUES ($1,$2,$3,$4,true)
+INSERT INTO exploration_sessions(reader_id,work,chapter,scene,is_initial,context_kind) VALUES ($1,$2,$3,$4,true,$5)
 ON CONFLICT(reader_id,work) WHERE is_initial DO UPDATE SET work=excluded.work
-RETURNING session_id::text,chapter,scene
+RETURNING session_id::text,chapter,scene,coalesce(context_kind,CASE WHEN scene<>'' THEN 'scene' WHEN chapter<>'' THEN 'chapter' ELSE 'work' END)
 
 -- name: CreateSession
-INSERT INTO exploration_sessions(reader_id,work,session_id,chapter,scene) VALUES ($1,$2,$3,$4,$5)
+INSERT INTO exploration_sessions(reader_id,work,session_id,chapter,scene,context_kind) VALUES ($1,$2,$3,$4,$5,$6)
 ON CONFLICT(reader_id,work,session_id) DO UPDATE SET work=excluded.work
-RETURNING session_id::text,chapter,scene
+RETURNING session_id::text,chapter,scene,coalesce(context_kind,CASE WHEN scene<>'' THEN 'scene' WHEN chapter<>'' THEN 'chapter' ELSE 'work' END)
 
 -- name: TouchSession
 UPDATE exploration_sessions SET last_used_at=clock_timestamp() WHERE reader_id=$1 AND work=$2 AND session_id=$3
-RETURNING session_id::text,chapter,scene
+RETURNING session_id::text,chapter,scene,coalesce(context_kind,CASE WHEN scene<>'' THEN 'scene' WHEN chapter<>'' THEN 'chapter' ELSE 'work' END)
 
 -- name: LockSession
-SELECT session_id::text,chapter,scene FROM exploration_sessions WHERE reader_id=$1 AND work=$2 AND session_id=$3 FOR UPDATE
+SELECT session_id::text,chapter,scene,coalesce(context_kind,CASE WHEN scene<>'' THEN 'scene' WHEN chapter<>'' THEN 'chapter' ELSE 'work' END) FROM exploration_sessions WHERE reader_id=$1 AND work=$2 AND session_id=$3 FOR UPDATE
 
 -- name: Position
-UPDATE exploration_sessions SET chapter=$4,scene=$5 WHERE reader_id=$1 AND work=$2 AND session_id=$3
+UPDATE exploration_sessions SET chapter=$4,scene=$5,context_kind=$6 WHERE reader_id=$1 AND work=$2 AND session_id=$3
 
 -- name: ReadAnchor
 WITH chapters AS (
@@ -63,33 +45,20 @@ WHERE p.reader_id=$1 AND (p.href='/work/'||$2||'/chapter/'||$3 OR p.href IN (SEL
 ORDER BY p.recorded_at DESC,p.href LIMIT 1
 
 -- name: FrozenExploreScope
-WITH members AS (
- SELECT c.slug,coalesce(c.episode,c.position) episode,a.id acceptance
- FROM published_chapters c
- LEFT JOIN LATERAL (
-  SELECT s.id FROM visible_reader_scopes s
-  WHERE (s.v,s.world_slug)=(c.v,$5) AND c.episode BETWEEN s.first_episode AND s.last_episode
-  ORDER BY s.id DESC LIMIT 1
- ) a ON true
- WHERE c.v=$1
- UNION ALL
- SELECT e.slug,e.first_episode,e.id FROM published_extensions e WHERE e.v=$1
-), visible AS (
- SELECT * FROM members m WHERE $4::boolean OR m.slug=$2 OR m.episode<(
-  SELECT min(episode) FROM members WHERE slug=$2)
-)
-SELECT CASE WHEN $4 THEN coalesce((SELECT slug FROM members ORDER BY episode DESC,slug,acceptance LIMIT 1),'') ELSE $2 END,
- CASE WHEN $4 THEN '' ELSE $3::text END,
- coalesce((SELECT jsonb_agg(jsonb_build_object('chapter',slug,'episode',episode,'acceptanceId',acceptance)
-                           ORDER BY episode,slug,acceptance) FROM visible),'[]')
-WHERE EXISTS(SELECT FROM published_worlds WHERE version_id=$1 AND slug=$5)
+SELECT coalesce((SELECT jsonb_agg(jsonb_build_object('chapter',slug,'episode',episode,
+ 'position',position,'acceptanceId',acceptance_id) ORDER BY position,slug)
+ FROM companion_published_members WHERE v=$1),'[]')
+WHERE EXISTS(SELECT FROM published_worlds WHERE version_id=$1 AND slug=$2)
+ AND ($3='' OR EXISTS(SELECT FROM companion_published_members WHERE v=$1 AND slug=$3))
+ AND ($4='' OR EXISTS(SELECT FROM published_scenes WHERE (v,chapter,slug)=($1,$3,$4))
+ OR EXISTS(SELECT FROM published_extensions WHERE (v,slug,scene_slug)=($1,$3,$4)))
 
 -- name: Submit
 WITH submitted AS (
  INSERT INTO exploration_turns(reader_id,work,session_id,client_id,question,chapter,scene,version_id,reading_anchor,
-  engine,policy_version,allow_spoilers,request_hash,effective_chapter,effective_scene,frozen_members,presentation,credit_period_start)
+  engine,policy_version,allow_spoilers,request_hash,effective_chapter,effective_scene,frozen_members,presentation,credit_period_start,pack_set_id,context_kind)
  VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,CASE WHEN $10='go_v1' THEN $11::text END,$12,$13,$14,$15,$16,
-  CASE WHEN $10='go_v1' THEN '{"media":[],"bindings":[],"followUps":[]}'::jsonb END,$17)
+  CASE WHEN $10='go_v1' THEN '{"media":[],"bindings":[],"followUps":[]}'::jsonb END,$17,$18,$19)
  ON CONFLICT DO NOTHING RETURNING run_id,engine
 ), stage AS (
  INSERT INTO exploration_calls(run_id,tool,query,cards,status)
@@ -124,78 +93,19 @@ SELECT t.client_id::text,t.question,t.status,t.answer,t.answer_status,t.cards,t.
  coalesce(t.allow_spoilers,CASE WHEN t.reading_anchor='allow-spoilers' THEN true END),
  CASE WHEN t.engine='go_v1' THEN t.event_seq::text END,
  t.presentation->'media',t.presentation->'bindings',t.presentation->'followUps',
- CASE WHEN t.engine='go_v1' THEN 1 END,CASE WHEN t.engine='go_v1' THEN t.attempts END
+ CASE WHEN t.engine='go_v1' THEN 1 END,CASE WHEN t.engine='go_v1' THEN t.attempts END,t.context_kind
 FROM exploration_turns t LEFT JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
 WHERE t.reader_id=$1 AND t.work=$2 AND t.session_id=$3 AND ($4::uuid IS NULL OR t.client_id=$4)
 ORDER BY t.created_at,t.run_id
 
--- name: Claim
-UPDATE exploration_turns t SET lease_until=now()+interval '160 seconds',attempts=attempts+1
-WHERE reader_id=$1 AND work=$2 AND session_id=$3 AND status='running' AND (lease_until IS NULL OR lease_until<=now())
- AND (engine IS NULL OR engine='legacy_pi')
-RETURNING run_id::text,question,coalesce(effective_chapter,chapter),coalesce(effective_scene,scene),
- version_id,reading_anchor,attempts,
- coalesce((SELECT w.name FROM published_worlds w WHERE (w.slug,w.version_id)=(t.work,t.version_id)),''),
- coalesce((SELECT w.edition FROM published_worlds w WHERE (w.slug,w.version_id)=(t.work,t.version_id)),''),
- coalesce(allow_spoilers,reading_anchor='allow-spoilers')
-
 -- name: History
-SELECT question,answer,CASE WHEN count(artifact) OVER (ORDER BY created_at DESC,run_id DESC)=1 THEN artifact END
-FROM (
- SELECT h.question,h.answer,h.artifact,h.created_at,h.run_id
+SELECT question,answer FROM (
+ SELECT h.question,h.answer,h.created_at,h.run_id
  FROM exploration_turns t JOIN exploration_turns h
- ON (h.reader_id,h.work,h.session_id,h.version_id)=(t.reader_id,t.work,t.session_id,t.version_id)
- WHERE t.run_id=$1 AND h.status='completed' AND (h.created_at,h.run_id)<(t.created_at,t.run_id)
- AND (t.engine IS DISTINCT FROM 'go_v1' OR
-      (h.engine='go_v1' AND h.outcome IN ('local_answer','web_fallback') AND h.frozen_members=t.frozen_members))
- AND coalesce(h.allow_spoilers,h.reading_anchor='allow-spoilers')=coalesce(t.allow_spoilers,t.reading_anchor='allow-spoilers')
- AND (coalesce(h.effective_chapter,h.chapter),coalesce(h.effective_scene,h.scene))=
-     (coalesce(t.effective_chapter,t.chapter),coalesce(t.effective_scene,t.scene))
- AND CASE WHEN coalesce(t.allow_spoilers,t.reading_anchor='allow-spoilers')
-          THEN h.frozen_members IS NOT DISTINCT FROM t.frozen_members
-          ELSE h.reading_anchor=t.reading_anchor AND
-               (h.frozen_members IS NULL OR t.frozen_members IS NULL OR h.frozen_members=t.frozen_members) END
- ORDER BY h.created_at DESC,h.run_id DESC LIMIT 6
+ ON (h.reader_id,h.work,h.session_id)=(t.reader_id,t.work,t.session_id)
+ WHERE t.run_id=$1 AND h.status='completed' AND h.answer<>'' AND (h.created_at,h.run_id)<(t.created_at,t.run_id)
+ ORDER BY h.created_at DESC,h.run_id DESC LIMIT 5
 ) h ORDER BY created_at,run_id
-
--- name: Scope
-SELECT work,coalesce(effective_chapter,chapter),coalesce(effective_scene,scene),version_id,
- reading_anchor,question,coalesce(story_snapshot::text,'1:1:'),coalesce(allow_spoilers,reading_anchor='allow-spoilers'),
- chapter,scene,frozen_members
-FROM exploration_turns WHERE run_id=$1 AND status='running' AND (engine IS NULL OR engine='legacy_pi')
-
--- name: Record
-INSERT INTO exploration_calls(run_id,tool,query,cards)
-SELECT run_id,$2,$3,$4::jsonb FROM exploration_turns WHERE run_id=$1 AND status='running' AND (engine IS NULL OR engine='legacy_pi')
-FOR UPDATE
-
--- name: RecordScoped
-INSERT INTO exploration_calls(run_id,tool,query,cards,perspective,story_at)
-SELECT run_id,$2,$3,$4::jsonb,$5,$6 FROM exploration_turns WHERE run_id=$1 AND status='running' AND (engine IS NULL OR engine='legacy_pi')
-FOR UPDATE
-
--- name: RecordProgress
-WITH active AS (
- SELECT run_id FROM exploration_turns WHERE run_id=$1 AND status='running' AND (engine IS NULL OR engine='legacy_pi') FOR UPDATE
-), recorded AS (
- INSERT INTO exploration_calls(run_id,tool,query,cards)
- SELECT r.run_id,'report_progress',$2,'[]' FROM active r WHERE $2 IS DISTINCT FROM (
-  SELECT c.query FROM exploration_calls c WHERE c.run_id=r.run_id AND c.tool='report_progress' ORDER BY c.id DESC LIMIT 1)
-)
-SELECT EXISTS(SELECT FROM active)
-
--- name: Evidence
-SELECT c.cards,c.tool,c.status FROM exploration_calls c JOIN exploration_turns t USING(run_id)
-WHERE t.run_id=$1 AND c.tool<>'report_progress' AND (t.engine IS NULL OR t.engine='legacy_pi') ORDER BY c.id
-
--- name: Finish
-UPDATE exploration_turns SET status=$3,answer=$4,cards=$5::jsonb,artifact=$6::jsonb,answer_status=NULLIF($7,''),
- lease_until=NULL,finished_at=clock_timestamp()
-WHERE run_id=$1 AND status='running' AND attempts=$2 AND (engine IS NULL OR engine='legacy_pi')
-
--- name: Reattach
-UPDATE exploration_turns SET lease_until=now()+interval '2 seconds'
-WHERE run_id=$1 AND status='running' AND attempts=$2 AND (engine IS NULL OR engine='legacy_pi')
 
 -- name: Interrupt
 WITH stopped AS (
@@ -218,43 +128,6 @@ FROM stopped s
 -- name: NotifyExplorationStop
 SELECT pg_notify('folio_exploration_stop',$1)
 
--- name: RecoverableSessions
-SELECT reader_id::text,work,session_id::text FROM exploration_turns
-WHERE status='running' AND (lease_until IS NULL OR lease_until<=now()) AND (engine IS NULL OR engine='legacy_pi')
-ORDER BY created_at LIMIT 8
-
--- name: BeginWebSearch
-INSERT INTO exploration_calls(run_id,tool,query,cards,status)
-SELECT t.run_id,'search_web',$2,'[]','searching' FROM exploration_turns t
-JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
-WHERE t.run_id=$1 AND t.status='running' AND (t.engine IS NULL OR t.engine='legacy_pi') AND EXISTS(
- SELECT FROM exploration_calls c WHERE c.run_id=t.run_id AND c.tool NOT IN ('search_web','report_progress') AND c.status='completed')
-FOR UPDATE OF t
-ON CONFLICT(run_id,query) WHERE tool='search_web' DO UPDATE SET created_at=clock_timestamp()
-WHERE exploration_calls.status='searching' AND exploration_calls.created_at<now()-interval '60 seconds'
-RETURNING id,created_at
-
--- name: WebSearchScope
-SELECT w.name,w.edition,t.question,coalesce(t.allow_spoilers,t.reading_anchor='allow-spoilers')
-FROM exploration_turns t JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
-WHERE t.run_id=$1 AND t.status='running' AND (t.engine IS NULL OR t.engine='legacy_pi')
-
--- name: WebSearchSnapshot
-SELECT c.cards,c.status FROM exploration_calls c JOIN exploration_turns t ON t.run_id=c.run_id
-JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
-WHERE c.run_id=$1 AND c.tool='search_web' AND c.query=$2 AND t.status='running' AND (t.engine IS NULL OR t.engine='legacy_pi')
-
--- name: EndWebSearch
-WITH active AS (
- SELECT t.run_id FROM exploration_turns t JOIN exploration_calls c USING(run_id)
- JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
- WHERE c.id=$1 AND t.status='running' AND (t.engine IS NULL OR t.engine='legacy_pi') FOR UPDATE OF t
-)
-UPDATE exploration_calls c SET status=$3,cards=$4::jsonb,finished_at=clock_timestamp()
-FROM active t WHERE c.id=$1 AND c.created_at=$2 AND c.status='searching' AND c.run_id=t.run_id
-
--- name: AssertionCharacterNames
-SELECT DISTINCT name FROM (
- SELECT name FROM published_characters WHERE v=$1
- UNION ALL SELECT card->>'name' FROM extension_people WHERE v=$1
-) p WHERE nullif(name,'') IS NOT NULL
+-- name: RetireLegacy
+UPDATE exploration_turns SET status='interrupted',lease_until=NULL,lease_owner=NULL,finished_at=clock_timestamp()
+WHERE status='running' AND engine IS DISTINCT FROM 'go_v1' AND (lease_until IS NULL OR lease_until<=clock_timestamp())

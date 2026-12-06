@@ -12,19 +12,8 @@ var knowledgeSource string
 var knowledgeQueries = resources.Statements(knowledgeSource)
 
 var (
-	Scope                 = knowledgeQueries["Scope"]
-	Knowledge             = knowledgeQueries["Knowledge"]
-	ThroughChapter        = knowledgeQueries["ThroughChapter"]
-	Perspective           = knowledgeQueries["Perspective"]
-	EpisodeChapter        = knowledgeQueries["EpisodeChapter"]
-	PreviousChapter       = knowledgeQueries["PreviousChapter"]
-	StoryNames            = knowledgeQueries["StoryNames"]
-	WorldSetting          = knowledgeQueries["WorldSetting"]
-	FrozenPositions       = knowledgeQueries["FrozenPositions"]
-	VisibleMediaPositions = knowledgeQueries["VisibleMediaPositions"]
-	MediaStills           = knowledgeQueries["MediaStills"]
-	VisiblePeople         = knowledgeQueries["VisiblePeople"]
-	FuturePositions       = knowledgeQueries["FuturePositions"]
-	FutureEvidence        = knowledgeQueries["FutureEvidence"]
-	CompanionScope        = knowledgeQueries["CompanionScope"]
+	Scope              = knowledgeQueries["Scope"]
+	CompanionStills    = knowledgeQueries["CompanionStills"]
+	CompanionPeople    = knowledgeQueries["CompanionPeople"]
+	ProductionEvidence = knowledgeQueries["ProductionEvidence"]
 )

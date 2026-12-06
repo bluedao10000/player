@@ -49,7 +49,7 @@ func Routes(r *gin.Engine, db *pgxpool.Pool, runtime ...*ExplorationRuntime) {
 	g.POST("/native/wechat", s.nativeWechat)
 	g.POST("/native/store/notifications", billing.StoreNotifications(db))
 	g.Use(s.authenticate)
-	s.explorationRoutes(r, g)
+	s.explorationRoutes(g)
 	g.POST("/native/store/receipt", billing.StoreReceipt(db))
 	g.POST("/native/link/apple", s.nativeApple)
 	g.POST("/native/link/wechat", s.nativeWechat)

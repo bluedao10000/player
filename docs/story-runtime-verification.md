@@ -30,7 +30,7 @@
 ## 真实作品与复测
 
 - **历史对照**使用 34 道 Golden、7 道 Acceptance 和 10 道 Regression。历史 D 分别通过 6、0、2 道，总计 8/51。新批次从相同作品资料和阅读位置重新发起请求，按首个终态评分。报告内记录当时源码补丁、生成及外部审核模型、每题用量、耗时和失败原因。[历史回执](../evals/story-runtime/delivery-fix/README.md) · [新批次](../evals/story-runtime/foundation/reader-20261204/README.md)
-- **跨集修复**源于《星际牛仔》搭档关系题。两集中各自的段落序号不能直接比较，冻结批次因此丢弃了已取证的动作。修复后的 v2 状态将未知的叙述顺序保存为 null，保留动作的原文和来源，只有顺序可比时才允许据此校验因果。同时修正了分析题收尾误走悬念问句修稿的问题。修复后单独重跑两道题，保存其首个实际终态。[修复后回执](../evals/story-runtime/foundation/cross-chapter) · [动作与因果回归](../apps/agent/test/story-runtime-evidence.test.mjs) · [收尾回归](../apps/agent/test/story-runtime-pipeline.test.mjs) · [整篇分析修订后的第二次复测](../evals/story-runtime/foundation/analysis-revision/README.md)
+- **跨集修复**源于《星际牛仔》搭档关系题。两集中各自的段落序号不能直接比较，冻结批次因此丢弃了已取证的动作。修复后的 v2 状态将未知的叙述顺序保存为 null，保留动作的原文和来源，只有顺序可比时才允许据此校验因果。同时修正了分析题收尾误走悬念问句修稿的问题。修复后单独重跑两道题，保存其首个实际终态。[修复后回执](../evals/story-runtime/foundation/cross-chapter) · [动作与因果回归](../apps/agent/test/story-runtime-evidence.test.mjs) · [收尾回归](https://github.com/bluedao10000/player/blob/7b593f39e9d4a3189c77c4b081a03fe9eefe6a09/apps/agent/test/story-runtime-pipeline.test.mjs) · [整篇分析修订后的第二次复测](../evals/story-runtime/foundation/analysis-revision/README.md)
 - **原创分支**分别选取《星际牛仔》提华纳交易和《火影忍者》两枚铃铛的阅读位置。每部作品都从实际查证回合出发，走创建、首幕、两条不同续写、比较、回滚和父分支复核。每轮归档包括未通过的候选和两轨诊断。其多轮能力单列评估。[原创验收程序](../evals/story-runtime/foundation/creative.py) · [逐轮实测](../evals/story-runtime/foundation/creative-results)
 - **人评**使用原问、rubric、读者收到的正文和依据。回票与正文哈希绑定。三组自动读稿也保留各自回执，均由同一 ChatGPT 路由在独立会话中执行。账号计费与金额需要网关或账户方出具账单，Pi 回执可用于核对 token。[盲审工单](../evals/story-runtime/foundation/reader-20261204/human-first.json)
 

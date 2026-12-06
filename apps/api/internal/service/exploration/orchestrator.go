@@ -2,14 +2,11 @@ package exploration
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
-	"net/url"
-	"regexp"
 	"slices"
 	"strings"
 	"time"
-	"unicode"
-	"unicode/utf8"
 
 	"anime-agent/api/internal/service/aiprovider"
 )
@@ -20,540 +17,331 @@ type ToolReceipt struct {
 	Status   string
 	Cards    []Card
 }
-
 type HistoryEntry struct {
 	Question string `json:"question"`
 	Answer   string `json:"answer"`
 }
-
-type EvidenceBinding struct {
-	Paragraph int
-	CardIDs   []string
-}
-
-type TurnTools interface {
-	Stage(string) error
-	EmitPreview(delta string, fromByte int)
-	BeginTool(tool, query string) (ToolReceipt, error)
-	EndTool(id int64, cards []Card, errorCode, perspective string, storyAt *int) error
-	Lookup(context.Context, string, string) ([]Card, error)
-	History(context.Context) ([]HistoryEntry, error)
-	Search(context.Context, string) ([]Card, error)
-	FutureEvidenceExists(context.Context, string) (bool, error)
-	CompanionScope(context.Context) (CompanionScope, error)
-	Publish(string, []Card, CompanionUpdate) error
-}
-
 type TurnResult struct {
 	Outcome      string
 	AnswerStatus string
 	ErrorCode    string
 }
 
-// ErrScopeChanged indicates the turn's frozen publication is no longer current.
-var ErrScopeChanged = errors.New("exploration publication changed")
+type StreamModel interface {
+	Stream(context.Context, string, string, func(string) error) error
+}
+type TurnTools interface {
+	EmitPreview(string, int)
+	BeginTool(string, string) (ToolReceipt, error)
+	EndTool(int64, []Card, string, string, *int) error
+	Search(context.Context, string) ([]Card, error)
+	Publish(string, []Card, CompanionUpdate) error
+}
+type Orchestrator struct{ Model StreamModel }
 
-// Orchestrator keeps no turn state between calls. Only the owner-bound tools
-// can read the scope or publish an answer.
-type Orchestrator struct {
-	Model aiprovider.Client
+type modelEvidence struct {
+	Citation    string `json:"citation"`
+	Text        string `json:"text,omitempty"`
+	Passage     string `json:"same_passage_as,omitempty"`
+	Kind        string `json:"kind,omitempty"`
+	Title       string `json:"title,omitempty"`
+	URL         string `json:"url,omitempty"`
+	Publisher   string `json:"publisher,omitempty"`
+	PublishedAt string `json:"published_at,omitempty"`
 }
 
-func (o Orchestrator) Execute(ctx context.Context, question string, allowSpoilers bool, subject string, tools TurnTools) (result TurnResult, err error) {
-	defer func() {
-		if errors.Is(err, ErrScopeChanged) {
-			result.ErrorCode = "scope_changed"
+func evidenceForModel(material Context) (passages, references []modelEvidence) {
+	full := make(map[string]string, len(material.Passages))
+	for _, p := range material.Passages {
+		full[p.Card.ID] = p.Citation
+		passages = append(passages, modelEvidence{Citation: p.Citation, Text: p.Card.Text})
+	}
+	for _, r := range material.Sources {
+		card := r.Card
+		if full[card.ID] != "" {
+			continue
 		}
-	}()
-	if err := tools.Stage("understand"); err != nil {
-		return TurnResult{}, err
-	}
-	policy := newLookupPolicy(question, allowSpoilers)
-	if err := tools.Stage("gather"); err != nil {
-		return TurnResult{}, err
-	}
-	var history []HistoryEntry
-	// Opening and viewpoint turns have a narrower boundary than recent chat.
-	if !CompanionOpening(question) && !policy.perspective && !policy.withheld {
-		history, err = tools.History(ctx)
-		if err != nil {
-			return TurnResult{}, err
+		ref := modelEvidence{Citation: r.Citation, Text: card.Text, Kind: card.Kind}
+		if r.Ref != "" {
+			// Each fact's verified wording is already in its pack. Carry a short
+			// provenance excerpt alongside it and keep current passages whole.
+			ref.Text = compact(ref.Text, 180)
 		}
-	}
-	conversational := !policy.public && !policy.perspective && !policy.withheld &&
-		conversationalTurn.MatchString(strings.TrimSpace(question))
-	terms := strings.Join(policy.terms, " ")
-	if conversational {
-		// An unqualified reaction starts with the current scene or chapter.
-		policy.tool, terms = "get_context", ""
-	}
-	cards, err := lookupTurn(ctx, tools, policy.tool, question, terms)
-	if err != nil {
-		return TurnResult{}, err
-	}
-	var guard CompanionScope
-	if !policy.withheld {
-		guard, err = tools.CompanionScope(ctx)
-		if err != nil {
-			return TurnResult{}, err
-		}
-		policy.knownPeople = guard.People
-		if !policy.perspective {
-			policy.people = resolveCharacterNames(guard.People, question)
-			if len(policy.people) == 0 && pronounQuestion.MatchString(question) {
-				policy.people = historyCharacterNames(guard.People, history)
-			}
-		}
-	}
-	if !CompanionOpening(question) && !guard.permits(question) {
-		policy.withheld = true
-	}
-	excerpts := policy.excerpts(cards)
-	if len(excerpts) == 0 && policy.tool != "get_context" && !policy.perspective && !policy.withheld {
-		cards, err = lookupTurn(ctx, tools, "get_context", question, terms)
-		if err != nil {
-			return TurnResult{}, err
-		}
-		fallback := policy
-		fallback.tool = "get_context"
-		excerpts = fallback.excerpts(cards)
-	}
-	outcome := "local_answer"
-	blocked := policy.withheld
-	if len(excerpts) == 0 && !allowSpoilers && !blocked {
-		blocked, err = tools.FutureEvidenceExists(ctx, question)
-		if err != nil {
-			return TurnResult{}, err
-		}
-	}
-	if !blocked && conversational && len(excerpts) == 0 && len(cards) > 0 {
-		local := policy
-		local.terms = nil
-		local.conversational = true
-		excerpts = local.excerpts(cards)
-	}
-	canSearch := !blocked && !policy.perspective && (allowSpoilers || policy.public && requestsMetadata(question))
-	if len(excerpts) == 0 && canSearch {
-		if query := policy.searchQuery(); query != "" {
-			people := policy.people
-			if voiceQuestion(question) && len(people) > 0 {
-				for _, person := range people {
-					for _, name := range []string{person.Name, person.Original} {
-						if publicName.MatchString(name) && !mentionsName(query, name) {
-							query += " " + name
-						}
-					}
-				}
-				query = compact(query, 240)
-			}
-			webCards, code, err := searchTurn(ctx, tools, query, policy, people)
-			if err != nil {
-				return TurnResult{ErrorCode: code}, err
-			}
-			excerpts = policy.excerpts(webCards)
-			outcome = "web_fallback"
-		}
-	}
-	excerpts = slices.DeleteFunc(excerpts, func(item excerpt) bool { return !guard.permits(item.Text) })
-	if err := tools.Stage("compose"); err != nil {
-		return TurnResult{}, err
-	}
-	if len(excerpts) == 0 {
-		outcome, answer := "no_evidence", gapCopy
 		switch {
-		case blocked:
-			outcome, answer = "spoiler_blocked", spoilerCopy
-		case !allowSpoilers && !policy.perspective && !canSearch && (policy.public || CompanionArtifactKind(question) != "" || asksWiderScope.MatchString(question)):
-			outcome, answer = "scope_consent_required", consentCopy
-		}
-		if err := tools.Stage("check"); err != nil {
-			return TurnResult{}, err
-		}
-		return TurnResult{Outcome: outcome, AnswerStatus: "gap"}, tools.Publish(answer, nil, CompanionUpdate{})
-	}
-
-	client := o.Model
-	client.Subject = subject
-	return synthesize(ctx, client, tools, outcome, question, history, excerpts, guard)
-}
-
-var pronounQuestion = regexp.MustCompile(`给[他她它]|[他她它](的|是|在|当时|为|怎)|(?i:\b(?:him|her|his|their)\b)`)
-
-func historyCharacterNames(visible []CharacterName, history []HistoryEntry) []CharacterName {
-	for i := len(history) - 1; i >= 0; i-- {
-		for _, text := range []string{history[i].Question, history[i].Answer} {
-			names := resolveCharacterNames(visible, text)
-			if len(names) > 1 {
-				return nil
+		case card.Kind == "web":
+			if r.Ref == "" {
+				ref.Title, ref.URL = card.Title, card.Href
 			}
-			if len(names) == 1 {
-				return names
+			ref.Publisher, ref.PublishedAt = card.Source, card.PublishedAt
+		case strings.Contains(card.Href, "/scene/"):
+			ref.Kind = "scene"
+		default:
+			for _, id := range card.EvidenceIDs {
+				if citation := full[id]; citation != "" {
+					ref.Text, ref.Passage = "", citation
+					break
+				}
 			}
 		}
+		references = append(references, ref)
 	}
-	return nil
+	return passages, references
 }
 
-func lookupTurn(ctx context.Context, tools TurnTools, tool, question, terms string) ([]Card, error) {
-	receipt, err := tools.BeginTool(tool, question)
+// Keep narrative details and replace archive keys with the corresponding
+// response markers. Topics and ranking data have already served their purpose.
+func packForModel(value any, citations map[string]string) (json.RawMessage, error) {
+	raw, err := json.Marshal(value)
 	if err != nil {
 		return nil, err
 	}
-	cards, err := tools.Lookup(ctx, tool, terms)
-	if err != nil {
-		code := "execution_failed"
-		if errors.Is(err, ErrScopeChanged) {
-			code = "scope_changed"
-		}
-		return nil, errors.Join(err, tools.EndTool(receipt.ID, nil, code, "", nil))
+	var data any
+	if err = json.Unmarshal(raw, &data); err != nil {
+		return nil, err
 	}
-	return cards, tools.EndTool(receipt.ID, cards, "", selectedPerspectives(cards), nil)
-}
-
-func selectedPerspectives(cards []Card) string {
-	var names []string
-	for _, card := range cards {
-		if card.Perspective != "" && !slices.Contains(names, card.Perspective) {
-			names = append(names, card.Perspective)
-		}
-	}
-	return strings.Join(names, ",")
-}
-
-func searchTurn(ctx context.Context, tools TurnTools, query string, policy lookupPolicy, people []CharacterName) ([]Card, string, error) {
-	receipt, err := tools.BeginTool("search_web", query)
-	if err != nil {
-		return nil, "", err
-	}
-	if receipt.Status == "completed" {
-		return receipt.Cards, "", nil
-	}
-	if !receipt.Dispatch {
-		return nil, "", errors.New("web search receipt is not available")
-	}
-	search, cancel := context.WithTimeout(ctx, 6*time.Second)
-	cards, err := tools.Search(search, query)
-	cancel()
-	if err != nil {
-		code, receiptCode := "", "execution_failed"
-		switch {
-		case errors.Is(err, ErrScopeChanged):
-			receiptCode = "scope_changed"
-		case ctx.Err() == nil:
-			code, receiptCode = "search_unavailable", "search_unavailable"
-		}
-		if endErr := tools.EndTool(receipt.ID, nil, receiptCode, "", nil); endErr != nil {
-			return nil, "", errors.Join(err, endErr)
-		}
-		return nil, code, err
-	}
-	cards = policy.webCards(cards, people)
-	if err := tools.EndTool(receipt.ID, cards, "", "", nil); err != nil {
-		return nil, "", err
-	}
-	return cards, "", nil
-}
-
-type lookupPolicy struct {
-	question       string
-	tool           string
-	terms          []string
-	shortTerms     []string
-	public         bool
-	perspective    bool
-	allowSpoilers  bool
-	withheld       bool
-	conversational bool
-	people         []CharacterName
-	knownPeople    []CharacterName
-}
-
-var (
-	questionWords        = regexp.MustCompile(`(?i)请问|帮我|告诉我|是谁|谁是|什么是|为什么|怎么|怎么样|怎样|什么|哪一?[个位些]|哪些|能否|可以|吗|呢|的|\b(what|who|why|how|where|when|which|is|are|was|were|does|did|the|an?|of|this|that|about|me|please|tell)\b`)
-	futureQuestion       = regexp.MustCompile(`(?i)下一[集章回幕]|最后一[集章回幕]|结局|剧终|最终|\b(next episode|last episode|series finale|ending)\b`)
-	asksWiderScope       = regexp.MustCompile(`(?i)全剧|全片|全集|整部|不同版本|全作品|后续|后面|更远|whole (series|story)`)
-	organizationalFiller = regexp.MustCompile(`时间线|理一下|梳理|对比|总结|清单|整理|一览|关系图|人物|角色|世界观|设定|画个|画一[个张幅]?|这[集章部]|这一[集章]|剧情|要点|一下|全剧|全片|给我|并且|以及`)
-	organizationIntent   = regexp.MustCompile(`时间线|理一下|梳理|对比|总结|清单|整理|一览|关系图`)
-	conversationalTurn   = regexp.MustCompile(`^(?:(?:这(?:一)?[集章段幕]|刚才那段)(?:看得我|让我)?(?:真的|太|好|有点|很)?(?:难受|虐了?|感动|揪心|戳人|好看|喜欢|震撼|受不了)(?:了|啊|呀|呢|吧)*|(?:真|太|好)?(?:虐|喜欢|难受|揪心|感动|受不了)(?:了|啊|呀|呢|吧)*(?:这(?:一)?[集章段幕]|受不了)?|(?:聊聊|说说)(?:这|刚才那)(?:一)?[集章段幕](?:吧|吗)?)[。！？!?…～~ ]*$`)
-	causalQuestion       = regexp.MustCompile(`(?i)为什么|为何|怎么会|\bwhy\b`)
-)
-
-func newLookupPolicy(question string, allowSpoilers bool) lookupPolicy {
-	perspective := CharacterPerspective(question)
-	p := lookupPolicy{
-		question: question, tool: "get_context", public: !perspective && PublicResearchQuestion(question),
-		perspective: perspective, allowSpoilers: allowSpoilers,
-		withheld: !allowSpoilers && futureQuestion.MatchString(question),
-	}
-	if p.perspective {
-		p.tool = "get_character_state"
-	} else if rule := storyRule(question); rule != nil && !p.public {
-		p.tool = rule.Primary
-	} else if causalQuestion.MatchString(question) && !p.public {
-		p.tool = "get_event_causes"
-	}
-	topic := question
-	if CompanionArtifactKind(question) != "" {
-		topic = organizationalFiller.ReplaceAllString(topic, " ")
-	}
-	terms := queryTerms(questionWords.ReplaceAllString(topic, " "))
-	for _, term := range terms {
-		runes := []rune(term)
-		if len(runes) < 2 {
-			continue
-		}
-		if len(runes) == 2 {
-			p.shortTerms = append(p.shortTerms, term)
-		}
-		p.terms = append(p.terms, term)
-		for i := 0; i+1 < len(runes); i++ {
-			if unicode.Is(unicode.Han, runes[i]) && unicode.Is(unicode.Han, runes[i+1]) {
-				p.terms = append(p.terms, string(runes[i:i+2]))
+	var project func(any)
+	project = func(value any) {
+		switch value := value.(type) {
+		case []any:
+			for _, item := range value {
+				project(item)
 			}
-		}
-	}
-	seen := map[string]bool{}
-	p.terms = slices.DeleteFunc(p.terms, func(s string) bool {
-		duplicate := seen[s]
-		seen[s] = true
-		return duplicate
-	})
-	p.terms = p.terms[:min(len(p.terms), 32)]
-	return p
-}
-
-func (p lookupPolicy) searchQuery() string {
-	var query string
-	if p.public {
-		// PublicResearchQuestion also accepts formatting and personal-contact
-		// qualifiers. Only the actual research clauses go to external services.
-		var requests []string
-		for _, part := range scopeRules.boundary.Split(p.question, -1) {
-			if part = strings.TrimSpace(part); scopeRules.request.MatchString(part) {
-				requests = append(requests, part)
-			}
-		}
-		query = strings.Join(requests, " ")
-	} else {
-		query = p.question
-	}
-	return compact(query, 240)
-}
-
-type excerpt struct {
-	Text string `json:"text"`
-	card Card
-}
-
-func (p lookupPolicy) excerpts(cards []Card) []excerpt {
-	if p.withheld || !p.allowSpoilers && CompanionArtifactKind(p.question) != "" && asksWiderScope.MatchString(p.question) {
-		return nil
-	}
-	var candidates []excerpt
-	seen := map[string]bool{}
-	for _, card := range cards {
-		if card.Kind == "character" || card.Kind == "relation" || card.AssertionType == "interpretation" {
-			continue
-		}
-		for _, sentence := range sourceSentences(card.Text) {
-			if clean, ok := scrubCompanion("", sentence); ok && len(clean) <= 1200 && utf8.RuneCountInString(clean) >= 4 {
-				sentence = clean
-			} else {
-				continue
-			}
-			if !p.relevant(card, sentence) {
-				continue
-			}
-			key := strings.TrimRight(sentence, terminalPunctuation)
-			if !seen[key] {
-				seen[key] = true
-				candidates = append(candidates, excerpt{Text: sentence, card: card})
-			}
-		}
-	}
-	// Match the fact itself first. Titles can provide chapter or topic context
-	// for ranking, but never make an unrelated sentence eligible.
-	slices.SortStableFunc(candidates, func(a, b excerpt) int {
-		return matchScore(p.terms, b.Text, b.card.Title) - matchScore(p.terms, a.Text, a.card.Title)
-	})
-	return candidates[:min(len(candidates), 8)]
-}
-
-func (p lookupPolicy) relevant(card Card, text string) bool {
-	if (p.conversational || len(p.terms) == 0 && CompanionArtifactKind(p.question) != "") && !p.public && !p.perspective && card.Kind != "web" {
-		return true
-	}
-	if p.public && card.Kind != "web" {
-		return requestedMetadata(p.question, text)
-	}
-	if card.Kind == "web" {
-		if p.perspective {
-			return false
-		}
-		if !p.allowSpoilers && p.public {
-			return requestedMetadata(p.question, text)
-		}
-	}
-	if card.Predicate == "world.setting" && p.tool == "get_world_knowledge" ||
-		p.tool == "get_story_events" && CompanionOpening(p.question) {
-		return true
-	}
-	if slices.ContainsFunc(p.people, func(person CharacterName) bool {
-		return mentionsCharacter(strings.Join([]string{text, card.Title, card.Subject, card.Object}, " "), person)
-	}) {
-		return true
-	}
-	text = strings.ToLower(text)
-	// A short term the reader used directly can stand on its own.
-	if slices.ContainsFunc(p.shortTerms, func(term string) bool { return mentionsName(text, term) }) {
-		return true
-	}
-	matches := 0
-	for _, term := range p.terms {
-		if strings.Contains(text, term) {
-			matches++
-			if utf8.RuneCountInString(term) >= 3 || matches >= 2 || len(p.terms) == 1 {
-				return true
-			}
-		}
-	}
-	return false
-}
-
-var metadata = []struct {
-	labels, terms []string
-}{
-	{[]string{"配音", "声优", "声優", "聲優"}, []string{"配音", "声优", "声優", "聲優", "voice actor", "voiced"}},
-	{[]string{"导演"}, []string{"导演", "director", "directed"}},
-	{[]string{"编剧", "系列构成"}, []string{"编剧", "screenwriter", "系列构成"}},
-	{[]string{"作者", "原作"}, []string{"作者", "原作", "author"}},
-	{[]string{"音乐", "作曲"}, []string{"配乐", "作曲", "音乐", "composer", "composed"}},
-	{[]string{"动画制作", "制作公司"}, []string{"动画制作", "制作公司", "制作方", "制作团队", "制作人员"}},
-	{[]string{"条目收录的开播日期", "开播日期", "上映日期", "发行日期", "首播时间"}, []string{"发行", "上映", "开播", "release", "premiere"}},
-}
-
-func includesAny(text string, terms []string) bool {
-	return slices.ContainsFunc(terms, func(term string) bool { return strings.Contains(text, term) })
-}
-
-func requestedMetadata(question, text string) bool {
-	label, _, _ := strings.Cut(text, "：")
-	if _, castLabel, ok := strings.Cut(label, " · "); ok {
-		label = castLabel
-	}
-	question = strings.ToLower(question)
-	for _, field := range metadata {
-		if slices.Contains(field.labels, label) && includesAny(question, field.terms) {
-			return true
-		}
-	}
-	return false
-}
-
-func requestsMetadata(question string) bool {
-	question = strings.ToLower(question)
-	for _, field := range metadata {
-		if includesAny(question, field.terms) {
-			return true
-		}
-	}
-	return false
-}
-
-var publicName = regexp.MustCompile(`^[\p{L}\p{M}\p{N}・·.'’()（）/ &、-]{1,60}$`)
-var catalogPath = regexp.MustCompile(`^/subject/[0-9]+(/characters)?$`)
-
-func (p lookupPolicy) webCards(cards []Card, people []CharacterName) []Card {
-	if p.perspective {
-		return nil
-	}
-	var result []Card
-	seen := map[string]bool{}
-	for _, card := range cards {
-		card = sanitizeWebCard(card)
-		href, err := url.Parse(card.Href)
-		if card.Kind != "web" || card.ID == "" || seen[card.ID] || err != nil ||
-			href.Scheme != "https" || href.Host == "" || href.User != nil {
-			continue
-		}
-		if !p.allowSpoilers {
-			if href.Host != "bgm.tv" || !catalogPath.MatchString(href.Path) {
-				continue
-			}
-			var fields []string
-			lines := strings.Split(card.Text, "；")
-			cast := strings.HasSuffix(href.Path, "/characters")
-			allowed := map[int]string{}
-			if cast {
-				for _, person := range people {
-					index := bestCastCredit(lines, person)
-					if index >= 0 {
-						key, _, _ := strings.Cut(lines[index], " · ")
-						name, _, _ := strings.Cut(key, "（")
-						ambiguous := slices.ContainsFunc(p.knownPeople, func(other CharacterName) bool {
-							return other.Slug != person.Slug &&
-								max(castNameMatch(other.Name, name), castNameMatch(other.Original, name)) >=
-									max(castNameMatch(person.Name, name), castNameMatch(person.Original, name))
-						})
-						if !ambiguous {
-							allowed[index] = person.Name
+		case map[string]any:
+			for key, field := range value {
+				switch key {
+				case "id", "topics", "search_tags", "entities", "acceptanceId":
+					delete(value, key)
+				case "source_refs":
+					refs, _ := field.([]any)
+					var markers []string
+					for _, ref := range refs {
+						id, _ := ref.(string)
+						if citation := citations[id]; citation != "" {
+							markers = append(markers, citation)
 						}
 					}
-				}
-			}
-			for i, line := range lines {
-				key, value, ok := strings.Cut(line, "：")
-				if !ok || !requestedMetadata(p.question, line) || !publicName.MatchString(value) || scopeRules.story.MatchString(value) {
-					continue
-				}
-				if cast {
-					name := allowed[i]
-					if name == "" {
-						continue
+					if len(markers) > 0 {
+						value[key] = markers
+					} else {
+						delete(value, key)
 					}
-					key = name + " · 配音"
+				case "scene_ref", "portrait_ref":
+					id, _ := field.(string)
+					if citation := citations[id]; citation != "" {
+						value[key] = citation
+					} else {
+						delete(value, key)
+					}
+				default:
+					project(field)
 				}
-				fields = append(fields, key+"："+value)
 			}
-			if len(fields) == 0 {
+		}
+	}
+	project(data)
+	return json.Marshal(data)
+}
+
+func (o Orchestrator) Execute(ctx context.Context, question string, allowSpoilers bool, material Context, tools TurnTools) (TurnResult, error) {
+	outcome, status := "local_answer", "full"
+	if material.PackMiss {
+		status = "limited"
+	}
+	query := searchTopic(question, material)
+	if query != "" {
+		receipt, err := tools.BeginTool("search_web", query)
+		if err != nil {
+			return TurnResult{}, err
+		}
+		cards := receipt.Cards
+		if receipt.Dispatch {
+			search, cancel := context.WithTimeout(ctx, 3500*time.Millisecond)
+			cards, err = tools.Search(search, query)
+			cancel()
+			code := ""
+			if err != nil {
+				code = "search_unavailable"
+				cards = nil
+			}
+			for i, c := range cards {
+				cards[i] = sanitizeWebCard(c)
+				cards[i].Href = safeLink(c.Href)
+			}
+			if err = tools.EndTool(receipt.ID, cards, code, "", nil); err != nil {
+				return TurnResult{}, err
+			}
+		}
+		for _, c := range cards {
+			if c.Href != "" && c.Text != "" {
+				material.reference("", c)
+				outcome = "web_fallback"
+			}
+		}
+		if outcome != "web_fallback" {
+			status = "limited"
+		}
+	}
+	modelInput := material
+	modelInput.History = slices.Clone(material.History)
+	for i, h := range modelInput.History {
+		modelInput.History[i] = HistoryEntry{Question: compact(h.Question, 220), Answer: compact(h.Answer, 420)}
+	}
+	passages, references := evidenceForModel(material)
+	citations := make(map[string]string, len(material.Sources))
+	for _, ref := range material.Sources {
+		if ref.Ref != "" {
+			citations[ref.Ref] = ref.Citation
+		}
+	}
+	var base, episodes json.RawMessage
+	var err error
+	if material.Base != nil {
+		base, err = packForModel(material.Base, citations)
+		if err != nil {
+			return TurnResult{}, err
+		}
+	}
+	if len(material.Episodes) > 0 {
+		episodes, err = packForModel(material.Episodes, citations)
+		if err != nil {
+			return TurnResult{}, err
+		}
+	}
+	raw, err := json.Marshal(struct {
+		Question        string          `json:"question"`
+		RevealRequested bool            `json:"reveal_requested"`
+		Base            json.RawMessage `json:"base,omitempty"`
+		Episodes        json.RawMessage `json:"episode_packs,omitempty"`
+		Passages        []modelEvidence `json:"public_passages,omitempty"`
+		References      []modelEvidence `json:"references,omitempty"`
+		Context
+	}{question, allowSpoilers, base, episodes, passages, references, modelInput})
+	if err != nil {
+		return TurnResult{}, err
+	}
+	parser := streamParser{lineStart: true}
+	for _, r := range material.Sources {
+		parser.sources = append(parser.sources, r.Card)
+	}
+	started := false
+	var checkpoint time.Time
+	parser.preview = func(delta string, offset int) error {
+		tools.EmitPreview(delta, offset)
+		if strings.TrimSpace(parser.answer.String()) != "" && (!started || time.Since(checkpoint) >= 750*time.Millisecond) {
+			if err := tools.Publish(parser.answer.String(), boundCards(&parser), CompanionUpdate{Bindings: parser.bindings}); err != nil {
+				return err
+			}
+			started = true
+			checkpoint = time.Now()
+		}
+		return nil
+	}
+	parser.paragraphEnd = func(answer string, cards []Card, update CompanionUpdate) error {
+		checkpoint = time.Now()
+		return tools.Publish(answer, cards, update)
+	}
+	prompt := companionPrompt
+	if query != "" {
+		prompt += "\n公开补查只复述出处支持的版本、集数、日期及身份。新闻标题保留原有集号，没明写第几季就别加季别或换算集号。报道日期和活动日期要分开。没有官方公告原文时，把媒体报道按来源转述，并说明官方消息仍待核实。配音同样需要能核对的版本与角色。"
+	}
+	if err = o.Model.Stream(ctx, prompt, string(raw), func(delta string) error { return parser.consume(delta, false) }); err != nil {
+		var e *aiprovider.StreamError
+		if errors.As(err, &e) {
+			return TurnResult{ErrorCode: e.Code}, err
+		}
+		return TurnResult{}, err
+	}
+	if err = parser.consume("", true); err != nil {
+		return TurnResult{}, err
+	}
+	if !started {
+		return TurnResult{ErrorCode: "invalid_model_stream"}, errors.New("model stream has no visible text")
+	}
+	if err = tools.Publish(parser.answer.String(), boundCards(&parser), CompanionUpdate{Bindings: parser.bindings, FollowUps: parser.followUps(), Final: true}); err != nil {
+		return TurnResult{}, err
+	}
+	return TurnResult{Outcome: outcome, AnswerStatus: status}, nil
+}
+
+func boundCards(p *streamParser) []Card {
+	if len(p.bindings) == 0 {
+		return nil
+	}
+	return p.cards
+}
+
+var metadataTopics = []struct {
+	kind  string
+	words []string
+}{
+	{"voice", []string{"声优", "聲優", "配音", "voice actor", "谁配的"}},
+	{"direction", []string{"导演", "導演", "监督", "director"}},
+	{"writing", []string{"编剧", "編劇", "脚本", "screenwriter"}},
+	{"animation", []string{"作画", "作畫", "动画制作", "动画公司", "animation studio"}},
+	{"music", []string{"音乐", "音樂", "主题曲", "片头曲", "片尾曲", " op", " ed", " soundtrack"}},
+	{"adaptation", []string{"原作卷", "原作有几卷", "原著", "改编自", "manga volume"}},
+	{"release", []string{"定档", "定檔", "续作", "續作", "什么时候播", "何时播", "最近动态", "近期动态", "新动态", "最新消息", "官方公告", "新一季", "release date", "latest news"}},
+}
+
+// Outbound input is a public theme and a known cast label. Free-form reader text
+// and prior messages never become a search query.
+func searchTopic(question string, c Context) string {
+	if c.Position.Kind == "work" && len(c.Index) == 0 && len(c.Episodes) == 0 {
+		return "作品简介与版本资料"
+	}
+	q := strings.ToLower(question)
+	var topics []string
+	for _, entry := range metadataTopics {
+		matched := false
+		for _, word := range entry.words {
+			if strings.Contains(" "+q, word) {
+				matched = true
+				break
+			}
+		}
+		if !matched {
+			continue
+		}
+		entities := []string{""}
+		if c.Base != nil {
+			entities = nil
+			for _, char := range c.Base.Characters {
+				for _, alias := range append([]string{char.Name}, char.Aliases...) {
+					if lengthMatch(q, alias) {
+						entities = append(entities, char.Name)
+						break
+					}
+				}
+			}
+			if len(entities) == 0 {
+				entities = []string{""}
+			}
+		}
+		for _, entity := range entities {
+			covered := false
+			if c.Base != nil {
+				for _, fact := range c.Base.Production {
+					if fact.Topic == entry.kind && fact.Edition == c.Edition && (entity == "" || fact.Entity == entity || entry.kind == "voice" && lengthMatch(fact.Text, entity)) && fact.Text != "" && (!currentQuestion(q) || freshFact(fact.AsOf)) {
+						covered = true
+						break
+					}
+				}
+			}
+			if covered {
 				continue
 			}
-			card = Card{ID: card.ID, Kind: "web", Title: "公开制作资料", Text: strings.Join(fields, "\n"),
-				Source: "Bangumi 番组计划", Href: (&url.URL{Scheme: "https", Host: href.Host, Path: href.Path}).String(), RetrievedAt: card.RetrievedAt}
-		}
-		if len(p.excerpts([]Card{card})) != 0 {
-			seen[card.ID] = true
-			result = append(result, card)
-		}
-	}
-	return result
-}
-
-func bestCastCredit(lines []string, person CharacterName) int {
-	best, rank := -1, 0
-	for i, line := range lines {
-		key, _, _ := strings.Cut(line, " · ")
-		name, _, _ := strings.Cut(key, "（")
-		match := max(castNameMatch(person.Name, name), castNameMatch(person.Original, name))
-		if match > rank {
-			best, rank = i, match
-		} else if match != 0 && match == rank {
-			best = -1
-		}
-	}
-	return best
-}
-
-func sourceSentences(text string) []string {
-	var sentences []string
-	for line := range strings.SplitSeq(text, "\n") {
-		for line != "" {
-			end := sentenceEnd(line, true)
-			if part := strings.TrimSpace(line[:end]); part != "" {
-				sentences = append(sentences, part)
+			label := entry.words[0]
+			if entry.kind == "release" {
+				label = "续作定档与近期动态"
 			}
-			line = line[end:]
+			topics = append(topics, strings.TrimSpace(entity+" "+label))
 		}
 	}
-	return sentences
+	return strings.Join(topics, "、")
+}
+
+func freshFact(value string) bool {
+	at, err := time.Parse(time.DateOnly, value)
+	age := time.Since(at)
+	return err == nil && age >= 0 && age < 7*24*time.Hour
 }

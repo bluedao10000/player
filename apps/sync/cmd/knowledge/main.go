@@ -19,9 +19,15 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		log.Fatal("usage: knowledge quality|review|rebuild|usage-import")
+		log.Fatal("usage: knowledge quality|review|rebuild|usage-import|companion-packs")
 	}
 	ctx := context.Background()
+	if os.Args[1] == "companion-packs" {
+		if err := companionCommand(ctx, os.Args[2:]); err != nil && err != flag.ErrHelp {
+			log.Fatal(err)
+		}
+		return
+	}
 	db, err := database.Open(ctx)
 	if err != nil {
 		log.Fatal(err)

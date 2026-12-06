@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "summary",
+    "entities",
+    "search_tags",
+    "body"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "summary": {"type": "string", "minLength": 1, "maxLength": 220, "pattern": "\\S"},
+    "entities": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "minItems": 0, "maxItems": 40},
+    "search_tags": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 48, "pattern": "\\S"}, "minItems": 1, "maxItems": 30},
+    "body": {"type": "object", "properties": {"chain": {"type": "array", "items": {"$ref": "#/$defs/chain"}, "minItems": 1, "maxItems": 16}, "scenes": {"type": "array", "items": {"$ref": "#/$defs/scene"}, "minItems": 1, "maxItems": 12}, "contrasts": {"type": "array", "items": {"$ref": "#/$defs/fact"}, "minItems": 1, "maxItems": 10}, "clues": {"type": "array", "items": {"$ref": "#/$defs/clue"}, "minItems": 0, "maxItems": 14}, "topics": {"type": "array", "items": {"$ref": "#/$defs/topic"}, "minItems": 3, "maxItems": 5}}, "required": ["chain", "scenes", "contrasts", "clues", "topics"], "additionalProperties": false}
+  },
+  "$defs": {
+    "fact": {"type": "object", "properties": {"id": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "text": {"type": "string", "minLength": 1, "maxLength": 1600, "pattern": "\\S"}, "source_refs": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "minItems": 1, "maxItems": 12}}, "required": ["id", "text", "source_refs"], "additionalProperties": false},
+    "topic": {"type": "object", "properties": {"question": {"type": "string", "minLength": 1, "maxLength": 96, "pattern": "\\S"}, "item_ids": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "minItems": 1, "maxItems": 8}}, "required": ["question", "item_ids"], "additionalProperties": false},
+    "chain": {"type": "object", "properties": {"id": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "cause": {"type": "string", "minLength": 1, "maxLength": 550, "pattern": "\\S"}, "action": {"type": "string", "minLength": 1, "maxLength": 550, "pattern": "\\S"}, "consequence": {"type": "string", "minLength": 1, "maxLength": 550, "pattern": "\\S"}, "source_refs": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "minItems": 1, "maxItems": 12}}, "required": ["id", "cause", "action", "consequence", "source_refs"], "additionalProperties": false},
+    "scene": {"type": "object", "properties": {"id": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "action": {"type": "string", "minLength": 1, "maxLength": 550, "pattern": "\\S"}, "source_refs": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "minItems": 1, "maxItems": 12}, "scene_ref": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "expression": {"type": "string", "minLength": 1, "maxLength": 350, "pattern": "\\S"}, "quote": {"type": "string", "minLength": 1, "maxLength": 400, "pattern": "\\S"}, "reading": {"type": "string", "minLength": 1, "maxLength": 500, "pattern": "\\S"}}, "required": ["id", "action", "source_refs"], "additionalProperties": false},
+    "clue": {"type": "object", "properties": {"id": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "detail": {"type": "string", "minLength": 1, "maxLength": 600, "pattern": "\\S"}, "source_refs": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 150, "pattern": "\\S"}, "minItems": 1, "maxItems": 12}, "echo": {"type": "string", "minLength": 1, "maxLength": 500, "pattern": "\\S"}, "core_mystery_note": {"type": "string", "minLength": 1, "maxLength": 500, "pattern": "\\S"}}, "required": ["id", "detail", "source_refs"], "additionalProperties": false}
+  }
+}

@@ -4,7 +4,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log"
 	"slices"
+	"strings"
+	"time"
 
 	q "anime-agent/api/internal/repository/queries/reader"
 	"anime-agent/api/internal/service/aiprovider"
@@ -20,160 +23,163 @@ type explorationExecutor struct {
 func NewExplorationExecutor(model aiprovider.Client) TurnExecutor {
 	return explorationExecutor{orchestrator: domain.Orchestrator{Model: model}, search: domain.SearchWeb}
 }
-
 func (e explorationExecutor) Execute(ctx context.Context, turn *TurnExecution) (TurnResult, error) {
 	job := turn.Job
-	tools := &explorationTurnTools{TurnExecution: turn, search: e.search}
-	return e.orchestrator.Execute(ctx, job.Question, job.AllowSpoilers, fmt.Sprintf("%s/%d", job.Run, job.Attempt), tools)
+	scope := job.frozenScope()
+	position := domain.Position{Kind: job.ContextKind, Chapter: job.Chapter, Scene: job.Scene, Anchor: job.ReadingAnchor}
+	var material domain.Context
+	start := time.Now()
+	err := pgx.BeginTxFunc(ctx, turn.db, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly}, func(tx pgx.Tx) error {
+		if err := job.validateScope(ctx, tx); err != nil {
+			return err
+		}
+		var err error
+		material, err = domain.ReadContext(ctx, tx, scope, job.PackSetID, position, job.Question)
+		if err != nil {
+			return err
+		}
+		rows, err := tx.Query(ctx, q.Exploration["History"], job.Run)
+		if err != nil {
+			return err
+		}
+		material.History, err = pgx.CollectRows(rows, pgx.RowToStructByPos[domain.HistoryEntry])
+		return err
+	})
+	if errors.Is(err, pgx.ErrNoRows) {
+		return TurnResult{ErrorCode: "scope_changed"}, domain.ErrScopeChanged
+	}
+	if err != nil {
+		return TurnResult{}, err
+	}
+	log.Printf("companion run=%s pack_miss=%t queue_ms=%d context_ms=%d omitted_passages=%d", job.Run, material.PackMiss, start.Sub(job.CreatedAt).Milliseconds(), time.Since(start).Milliseconds(), material.OmittedPassages)
+	if err := turn.Stage("understand"); err != nil {
+		return TurnResult{}, err
+	}
+	if len(material.Sources) > 0 {
+		cards := make([]domain.Card, 0, len(material.Sources))
+		for _, ref := range material.Sources {
+			cards = append(cards, ref.Card)
+		}
+		receipt, err := turn.BeginTool("get_context", "")
+		if err != nil {
+			return TurnResult{}, err
+		}
+		if err = turn.EndTool(receipt.ID, cards, "", "", nil); err != nil {
+			return TurnResult{}, err
+		}
+	}
+	tools := &explorationTurnTools{TurnExecution: turn, scope: scope, material: material, search: e.search, started: time.Now()}
+	orchestrator := e.orchestrator
+	if model, ok := orchestrator.Model.(aiprovider.Client); ok {
+		model.Subject = fmt.Sprintf("%s/%d", job.Run, job.Attempt)
+		orchestrator.Model = model
+	}
+	result, err := orchestrator.Execute(ctx, job.Question, job.AllowSpoilers, material, tools)
+	if errors.Is(err, domain.ErrScopeChanged) {
+		result.ErrorCode = "scope_changed"
+	}
+	log.Printf("companion run=%s model_first_text_ms=%d done_ms=%d web_used=%t", job.Run, tools.firstTextMS, time.Since(start).Milliseconds(), tools.usedWeb)
+	return result, err
 }
 
 type explorationTurnTools struct {
 	*TurnExecution
+	scope           domain.FrozenScope
+	material        domain.Context
 	search          func(context.Context, string, string, string) ([]domain.Card, error)
 	media           []ExplorationMedia
-	mediaCards      []string
-	mediaParagraphs int
-	history         []domain.HistoryEntry
+	handledBindings int
+	pendingMedia    []<-chan []ExplorationMedia
+	started         time.Time
+	firstTextMS     int64
+	firstVisible    bool
+	usedWeb         bool
 }
 
-func (t *explorationTurnTools) Lookup(ctx context.Context, tool, query string) ([]domain.Card, error) {
-	job := t.Job
-	chapters := make([]string, 0, len(job.Members))
-	for _, member := range job.Members {
-		chapters = append(chapters, member.Chapter)
+func (t *explorationTurnTools) EmitPreview(delta string, fromByte int) {
+	if !t.firstVisible && strings.TrimSpace(delta) != "" {
+		t.firstVisible = true
+		t.firstTextMS = time.Since(t.started).Milliseconds()
 	}
-	// A missing legacy xmin snapshot deliberately sees no story assertions.
-	snapshot := "1:1:"
-	if job.StorySnapshot != nil {
-		snapshot = *job.StorySnapshot
-	}
-	scope := domain.StoryScope{
-		Question: job.Question, AllowSpoilers: job.AllowSpoilers, Snapshot: snapshot, Chapters: chapters,
-		OpeningOnly:      domain.CompanionOpening(job.Question),
-		ValidateSnapshot: func(ctx context.Context, tx pgx.Tx) error { return job.validateScope(ctx, tx) },
-	}
-	cards, err := domain.LookupStoryAt(ctx, t.db, job.Work, job.EffectiveChapter, job.EffectiveScene, tool, query, job.Version, job.ReadingAnchor, scope)
-	if errors.Is(err, pgx.ErrNoRows) {
-		return nil, domain.ErrScopeChanged
-	}
-	// Character roles are drawn from the full-series cast profile. Go resolves
-	// appearances and portraits separately, using the frozen visible scope.
-	cards = slices.DeleteFunc(cards, func(card domain.Card) bool { return card.Kind == "character" })
-	return cards, err
+	t.TurnExecution.EmitPreview(delta, fromByte)
 }
-
-func (t *explorationTurnTools) History(ctx context.Context) ([]domain.HistoryEntry, error) {
-	rows, err := t.db.Query(ctx, q.Exploration["History"], t.Job.Run)
-	if err != nil {
-		return nil, err
-	}
-	t.history, err = pgx.CollectRows(rows, func(row pgx.CollectableRow) (entry domain.HistoryEntry, err error) {
-		err = row.Scan(&entry.Question, &entry.Answer, nil)
-		return
-	})
-	return t.history, err
-}
-
 func (t *explorationTurnTools) Search(ctx context.Context, query string) ([]domain.Card, error) {
-	var title, edition string
-	if err := t.db.QueryRow(ctx, q.GoSearchWork, t.Job.Work, t.Job.Version).Scan(&title, &edition); err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
-			return nil, domain.ErrScopeChanged
-		}
-		return nil, err
-	}
-	return t.search(ctx, title, edition, query)
+	t.usedWeb = true
+	return t.search(ctx, t.material.Title, t.material.Edition, query)
 }
-
-func (t *explorationTurnTools) withFrozenScope(ctx context.Context, read func(pgx.Tx, domain.FrozenScope) error) error {
-	err := pgx.BeginTxFunc(ctx, t.db, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly}, func(tx pgx.Tx) error {
-		if err := t.Job.validateScope(ctx, tx); err != nil {
-			return err
-		}
-		return read(tx, t.Job.frozenScope())
-	})
-	if errors.Is(err, pgx.ErrNoRows) {
-		return domain.ErrScopeChanged
-	}
-	return err
-}
-
 func (job ExplorationJob) frozenScope() domain.FrozenScope {
-	scope := domain.FrozenScope{
-		Work: job.Work, Version: job.Version, EffectiveChapter: job.EffectiveChapter,
-		EffectiveScene: job.EffectiveScene, ReadingAnchor: job.ReadingAnchor,
-		AllowSpoilers: job.AllowSpoilers, Members: job.Members, Question: job.Question,
-	}
-	if job.StorySnapshot != nil {
-		scope.StorySnapshot = *job.StorySnapshot
-	}
-	return scope
+	return domain.FrozenScope{Work: job.Work, Version: job.Version, Members: job.Members}
 }
-
-func (t *explorationTurnTools) FutureEvidenceExists(ctx context.Context, question string) (exists bool, err error) {
-	err = t.withFrozenScope(ctx, func(tx pgx.Tx, scope domain.FrozenScope) error {
-		exists, err = domain.FutureEvidenceExists(ctx, tx, scope, question)
-		return err
-	})
-	return
-}
-
-func (t *explorationTurnTools) CompanionScope(ctx context.Context) (guard domain.CompanionScope, err error) {
-	err = t.withFrozenScope(ctx, func(tx pgx.Tx, scope domain.FrozenScope) error {
-		guard, err = domain.ReadCompanionScope(ctx, tx, scope)
-		return err
-	})
-	return
-}
-
 func (t *explorationTurnTools) Publish(answer string, cards []domain.Card, update domain.CompanionUpdate) error {
-	paragraphs := countAnswerParagraphs(answer)
-	if update.ResolveMedia && len(cards) > 0 {
-		ids := make([]string, 0, len(cards))
-		for _, card := range cards {
-			ids = append(ids, card.ID)
-		}
-		if !slices.Equal(ids, t.mediaCards) || paragraphs != t.mediaParagraphs {
-			var resolved []ExplorationMedia
-			subjects := []string{t.Job.Question}
-			for i := len(t.history) - 1; i >= 0; i-- {
-				subjects = append(subjects, t.history[i].Question, t.history[i].Answer)
-			}
-			subjects = append(subjects, answer)
-			err := t.withFrozenScope(t.ctx, func(tx pgx.Tx, scope domain.FrozenScope) (err error) {
-				resolved, err = domain.ResolveMedia(t.ctx, tx, scope, cards, subjects, paragraphs)
-				return err
-			})
-			if err != nil {
-				return err
-			}
-			// Preserve the placement and payload of media the reader has already seen.
-			for _, item := range resolved {
-				if slices.ContainsFunc(t.media, func(old ExplorationMedia) bool { return item.ID == old.ID }) {
-					continue
-				}
-				for _, id := range item.CardIDs {
-					for _, binding := range update.Bindings {
-						if slices.Contains(binding.CardIDs, id) {
-							item.AfterParagraph = max(item.AfterParagraph, binding.Paragraph)
-							break
-						}
-					}
-				}
-				t.media = append(t.media, item)
-			}
-			t.mediaCards, t.mediaParagraphs = ids, paragraphs
-		}
-	}
-	presentation := &CompanionPresentation{Media: t.media, FollowUps: update.FollowUps}
+	presentation := CompanionPresentation{FollowUps: update.FollowUps}
 	for _, binding := range update.Bindings {
-		presentation.Bindings = append(presentation.Bindings, AnswerBinding{Paragraph: binding.Paragraph, CardIDs: binding.CardIDs})
+		presentation.Bindings = append(presentation.Bindings, AnswerBinding{binding.Paragraph, binding.CardIDs})
 	}
-	if err := t.TurnExecution.Publish(answer, cards, presentation); err != nil {
+	t.collectMedia(false)
+	presentation.Media = t.media
+	if err := t.TurnExecution.Publish(answer, cards, &presentation); err != nil {
 		return err
 	}
+	for _, binding := range update.Bindings[t.handledBindings:] {
+		if len(t.media) == 3 || len(t.pendingMedia) == 6 {
+			break
+		}
+		var refs []domain.Card
+		for _, card := range cards {
+			if slices.Contains(binding.CardIDs, card.ID) {
+				refs = append(refs, card)
+			}
+		}
+		result := make(chan []ExplorationMedia, 1)
+		t.pendingMedia = append(t.pendingMedia, result)
+		go func(paragraph int, refs []domain.Card) {
+			ctx, cancel := context.WithTimeout(t.ctx, 180*time.Millisecond)
+			defer cancel()
+			items, err := domain.ResolveMedia(ctx, t.db, t.scope, refs, paragraph)
+			if err != nil {
+				items = nil
+			}
+			result <- items
+		}(binding.Paragraph, refs)
+	}
+	t.handledBindings = len(update.Bindings)
 	if update.Final {
-		t.TurnExecution.artifact = companionArtifact(t.Job.frozenScope(), cards, update.ArtifactText)
+		before := len(t.media)
+		t.collectMedia(true)
+		if len(t.media) > before {
+			presentation.Media = t.media
+			return t.TurnExecution.Publish(answer, cards, &presentation)
+		}
 	}
 	return nil
+}
+
+// Combine ready asset lookups in paragraph order. Text checkpoints never wait
+// on an asset query. The final snapshot can collect in-flight lookups under
+// the same short deadline after all visible text and follow-ups are durable.
+func (t *explorationTurnTools) collectMedia(final bool) {
+	for len(t.pendingMedia) > 0 && len(t.media) < 3 {
+		var items []ExplorationMedia
+		select {
+		case items = <-t.pendingMedia[0]:
+		default:
+			if !final {
+				return
+			}
+			select {
+			case items = <-t.pendingMedia[0]:
+			case <-t.ctx.Done():
+				return
+			}
+		}
+		t.pendingMedia = t.pendingMedia[1:]
+		for _, item := range items {
+			if !slices.ContainsFunc(t.media, func(other ExplorationMedia) bool { return item.ID == other.ID }) {
+				t.media = append(t.media, item)
+				if len(t.media) == 3 {
+					break
+				}
+			}
+		}
+	}
 }

@@ -1,7 +1,14 @@
+export type ExplorationContextKind = 'work' | 'chapter' | 'scene'
+
 export type ExplorationPosition = {
   chapter: string
   scene: string
+  contextKind?: ExplorationContextKind
   allowSpoilers?: boolean
+}
+
+export function explorationPosition(chapter = '', scene = '', kind?: ExplorationContextKind): ExplorationPosition {
+  return { chapter, scene, contextKind: kind ?? (scene ? 'scene' : chapter ? 'chapter' : 'work') }
 }
 
 export type ExplorationCard = {
@@ -107,10 +114,6 @@ export type CompanionPresentation = {
   media: ExplorationMedia[]
   bindings: AnswerBinding[]
   followUps: string[]
-}
-
-export function withExplorationSpoilers(position: ExplorationPosition): ExplorationPosition {
-  return { chapter: position.chapter, scene: position.scene, allowSpoilers: true }
 }
 
 export type ExplorationTurn = ExplorationQuestion & {

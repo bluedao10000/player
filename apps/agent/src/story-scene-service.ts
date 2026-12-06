@@ -77,7 +77,7 @@ export async function runScene(dir: string, input: SceneInput, digest: string, r
     if (saved) return JSON.parse(saved)
     harness.resume()
     const {phase:submit} = createStoryPiAdapter({
-      harness, models, selection, turnId: input.turnId, mode:'storytelling',
+      harness, models, selection, turnId: input.turnId,
       turn: tx => tx.doc(scenes, input.turnId, null),
       async submit(conversation, requestId, content, role) {
         const result = await submitContentStep(harness, conversation, models, {model:selection[role]}, requestId, content, deadline)

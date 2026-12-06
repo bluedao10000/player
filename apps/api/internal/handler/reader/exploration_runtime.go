@@ -4,8 +4,6 @@ import (
 	"bytes"
 	"context"
 	"crypto/rand"
-	"crypto/sha256"
-	"encoding/binary"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -27,24 +25,6 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
-
-func explorationEngine(reader string) string {
-	if percent := explorationGoPercent(); percent > 0 {
-		hash := sha256.Sum256([]byte(strings.ToLower(reader)))
-		if binary.BigEndian.Uint64(hash[:8])%100 < uint64(percent) {
-			return "go_v1"
-		}
-	}
-	return "legacy_pi"
-}
-
-func explorationGoPercent() int {
-	percent, _ := strconv.Atoi(os.Getenv("FOLIO_EXPLORATION_GO_PERCENT"))
-	if percent < 0 || percent > 100 {
-		return 0
-	}
-	return percent
-}
 
 func ExplorationSlots() int {
 	slots, err := strconv.Atoi(os.Getenv("FOLIO_EXPLORATION_SLOTS"))
@@ -77,9 +57,11 @@ type ExplorationJob struct {
 	AllowSpoilers                                                    bool
 	EffectiveChapter, EffectiveScene                                 string
 	Members                                                          []FrozenExploreMember
-	StorySnapshot                                                    *string
 	PolicyVersion                                                    string
 	Attempt                                                          int
+	PackSetID                                                        *int64
+	ContextKind                                                      string
+	CreatedAt                                                        time.Time
 }
 
 type executionKey struct {
@@ -160,6 +142,9 @@ func (r *ExplorationRuntime) Run(ctx context.Context) {
 			r.checkActive(ctx)
 			scan, cancel := context.WithTimeout(ctx, time.Second)
 			_, err := r.db.Exec(scan, q.GoRecoverLost)
+			if err == nil {
+				_, err = r.db.Exec(scan, q.Exploration["RetireLegacy"])
+			}
 			cancel()
 			if err != nil && ctx.Err() == nil {
 				log.Printf("exploration Go recovery: %v", err)
@@ -358,22 +343,21 @@ func (r *ExplorationRuntime) execute(ctx context.Context, cancel context.CancelF
 }
 
 var (
-	ErrExplorationLeaseLost           = errors.New("exploration execution no longer owns the lease")
-	ErrExplorationReceiptNotOpen      = errors.New("exploration tool receipt is not open")
-	errExplorationLocalLookupRequired = errors.New("local exploration lookup required before web search")
+	ErrExplorationLeaseLost      = errors.New("exploration execution no longer owns the lease")
+	ErrExplorationReceiptNotOpen = errors.New("exploration tool receipt is not open")
+	errExplorationSearchReceipt  = errors.New("exploration web receipt unavailable")
 )
 
 // TurnExecution is bound to one lease. All mutations go through the locked
 // turn, which also serializes them with Stop and the recovery scan.
 type TurnExecution struct {
-	Job      ExplorationJob
-	db       *pgxpool.Pool
-	owner    pgtype.UUID
-	key      executionKey
-	ctx      context.Context
-	cancel   context.CancelFunc
-	stream   *explorationBroker
-	artifact *exploreArtifact
+	Job    ExplorationJob
+	db     *pgxpool.Pool
+	owner  pgtype.UUID
+	key    executionKey
+	ctx    context.Context
+	cancel context.CancelFunc
+	stream *explorationBroker
 }
 
 func (t *TurnExecution) run(executor TurnExecutor) (result TurnResult, err error) {
@@ -397,24 +381,23 @@ func (t *TurnExecution) run(executor TurnExecutor) (result TurnResult, err error
 func (j ExplorationJob) validateScope(ctx context.Context, db interface {
 	QueryRow(context.Context, string, ...any) pgx.Row
 }) error {
-	var chapter, scene string
 	var members []FrozenExploreMember
-	err := db.QueryRow(ctx, q.Exploration["FrozenExploreScope"], j.Version, j.Chapter, j.Scene, j.AllowSpoilers, j.Work).
-		Scan(&chapter, &scene, &members)
-	if err == nil && (chapter != j.EffectiveChapter || scene != j.EffectiveScene || !slices.EqualFunc(members, j.Members, sameExploreMember)) {
+	err := db.QueryRow(ctx, q.Exploration["FrozenExploreScope"], j.Version, j.Work, j.Chapter, j.Scene).Scan(&members)
+	if err == nil && !slices.EqualFunc(members, j.Members, sameExploreMember) {
 		return pgx.ErrNoRows
 	}
 	return err
 }
 
 func sameExploreMember(a, b FrozenExploreMember) bool {
-	if a.Chapter != b.Chapter || a.Episode != b.Episode {
-		return false
+	return a.Chapter == b.Chapter && a.Position == b.Position && sameValue(a.Episode, b.Episode) && sameValue(a.AcceptanceID, b.AcceptanceID)
+}
+
+func sameValue[T comparable](a, b *T) bool {
+	if a == nil || b == nil {
+		return a == b
 	}
-	if a.AcceptanceID == nil || b.AcceptanceID == nil {
-		return a.AcceptanceID == b.AcceptanceID
-	}
-	return *a.AcceptanceID == *b.AcceptanceID
+	return *a == *b
 }
 
 type lockedExploreTurn struct {
@@ -456,15 +439,12 @@ func (t *TurnExecution) write(ctx context.Context, terminal bool, change func(pg
 type ExplorationToolReceipt = domain.ToolReceipt
 
 // BeginTool records dispatch before its caller starts work. A completed web
-// receipt from a previous attempt may be reused after a new local lookup.
+// receipt from a previous attempt may be reused.
 func (t *TurnExecution) BeginTool(tool, query string) (receipt ExplorationToolReceipt, err error) {
 	if tool == "" || tool == "report_progress" {
 		return receipt, errors.New("invalid exploration tool")
 	}
 	if tool == "search_web" {
-		if !t.Job.AllowSpoilers && !domain.PublicResearchQuestion(t.Job.Question) {
-			return receipt, errors.New("exploration request does not permit web search")
-		}
 		query = strings.Join(strings.Fields(query), " ")
 		if query == "" || utf8.RuneCountInString(query) > 240 {
 			return receipt, errors.New("invalid exploration search query")
@@ -485,7 +465,7 @@ func (t *TurnExecution) BeginTool(tool, query string) (receipt ExplorationToolRe
 			err = tx.QueryRow(t.ctx, q.GoWebSnapshot, t.key.run, t.key.attempt, query).
 				Scan(&receipt.ID, &receipt.Status, &receipt.Cards)
 			if errors.Is(err, pgx.ErrNoRows) {
-				return errExplorationLocalLookupRequired
+				return errExplorationSearchReceipt
 			}
 		} else if err == nil {
 			receipt.Dispatch = receipt.Status == "searching"
@@ -541,6 +521,12 @@ func (t *TurnExecution) Publish(answer string, cards []domain.Card, presentation
 		cards = []domain.Card{}
 	}
 	return t.write(t.ctx, false, func(tx pgx.Tx, previous lockedExploreTurn) error {
+		if err := t.Job.validateScope(t.ctx, tx); err != nil {
+			if errors.Is(err, pgx.ErrNoRows) {
+				return domain.ErrScopeChanged
+			}
+			return err
+		}
 		if !strings.HasPrefix(answer, previous.answer) {
 			return errors.New("exploration snapshot removed published text")
 		}
@@ -699,11 +685,9 @@ func (t *TurnExecution) finish(ctx context.Context, result TurnResult) error {
 		if result.AnswerStatus != "full" && result.AnswerStatus != "limited" {
 			result = TurnResult{Outcome: "runtime_error", ErrorCode: "execution_failed"}
 		}
-	case "spoiler_blocked", "scope_consent_required", "no_evidence":
-		result.AnswerStatus = "gap"
 	case "runtime_error":
 	default:
-		result = TurnResult{Outcome: "runtime_error", ErrorCode: "execution_failed"}
+		result.Outcome = "runtime_error"
 	}
 	if result.Outcome == "runtime_error" {
 		status = "failed"
@@ -713,24 +697,17 @@ func (t *TurnExecution) finish(ctx context.Context, result TurnResult) error {
 		result.ErrorCode = ""
 	}
 	return t.write(ctx, true, func(tx pgx.Tx, previous lockedExploreTurn) error {
-		var appendix []byte
-		if status == "completed" && t.artifact != nil {
-			var cards []domain.Card
-			if err := json.Unmarshal(previous.cards, &cards); err != nil {
-				return err
-			}
-			if !t.artifact.valid(cards) {
-				return errors.New("invalid exploration artifact")
-			}
-			var err error
-			appendix, err = json.Marshal(t.artifact)
-			if err != nil {
+		if status == "completed" {
+			if err := t.Job.validateScope(ctx, tx); errors.Is(err, pgx.ErrNoRows) {
+				status = "failed"
+				result = TurnResult{Outcome: "runtime_error", ErrorCode: "scope_changed"}
+			} else if err != nil {
 				return err
 			}
 		}
 		var finished bool
 		err := tx.QueryRow(ctx, q.GoFinish, t.key.run, t.key.attempt, t.owner, status,
-			result.AnswerStatus, result.Outcome, result.ErrorCode, appendix).Scan(&finished, nil)
+			result.AnswerStatus, result.Outcome, result.ErrorCode, nil).Scan(&finished, nil)
 		if err != nil {
 			return fmt.Errorf("write terminal state: %w", err)
 		}

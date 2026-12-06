@@ -20,7 +20,7 @@ try {
   const isEvents = url => url.pathname.startsWith(base + '/turns/') && url.pathname.endsWith('/events')
   const isSnapshot = url => url.pathname.startsWith(base + '/turns/') && !isEvents(url)
   const stopButton = page.getByRole('button', { name: '停止回答' })
-  const answer = page.getByText('邮局的灯亮了。', { exact: true })
+  const answer = page.locator('.wc-answer p').filter({ hasText: /^邮局的灯亮了。$/ })
   async function release(step) {
     const response = await fetch(new URL('/internal/test/exploration-stream/' + step, api), { method: 'POST' })
     assert.equal(response.status, 204)
@@ -40,9 +40,11 @@ try {
   }
   await ask('灯是谁点亮的？')
   assert.match((await connected).headers()['content-type'], /^text\/event-stream/)
-  await page.getByText('正在根据资料组织回答…', { exact: true }).first().waitFor()
+  const waiter = page.getByText('正在翻小本本对这段剧情…', { exact: true }).first()
+  await waiter.waitFor()
   await release('preview')
   await answer.waitFor()
+  await waiter.waitFor({ state: 'hidden' })
   assert.equal(await answer.count(), 1)
   assert.equal(await stopButton.isVisible(), true)
   page.on('request', countSessionPoll)

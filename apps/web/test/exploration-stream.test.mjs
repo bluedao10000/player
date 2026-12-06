@@ -439,11 +439,10 @@ test('new answers keep the prose and place streamed media only after its paragra
   assert.match(withArtifact, /^<p>灯亮了。<\/p>/)
 })
 
-test('spoiler consent preserves a precise chapter and scene', () => {
-  const saved = { chapter: 'chapter-one', scene: 'opening-scene' }
-  assert.deepEqual(shared.withExplorationSpoilers(saved), { ...saved, allowSpoilers: true })
-  assert.deepEqual(saved, { chapter: 'chapter-one', scene: 'opening-scene' })
-  assert.deepEqual(shared.withExplorationSpoilers({ chapter: '', scene: '' }), { chapter: '', scene: '', allowSpoilers: true })
+test('explicit work position survives an underlying chapter, and old positions are inferred', () => {
+  assert.deepEqual(shared.explorationPosition('first', '', 'work'), { chapter: 'first', scene: '', contextKind: 'work' })
+  assert.deepEqual(shared.explorationPosition('first', 'bar'), { chapter: 'first', scene: 'bar', contextKind: 'scene' })
+  assert.deepEqual(shared.explorationPosition('first'), { chapter: 'first', scene: '', contextKind: 'chapter' })
 })
 
 test('replayed terminal frames carry an optional artifact after interleaved prose and stills', async () => {

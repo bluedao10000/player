@@ -47,6 +47,7 @@ type streamOptions struct {
 	effort       string
 	temperature  *float64
 	allowPrivate bool
+	gateway      bool
 }
 
 // StreamConfig opts into a dedicated direct transport and its private HTTP policy.
@@ -138,9 +139,23 @@ func (c Client) Stream(ctx context.Context, instructions, input string, delta fu
 	return c.streamWithClient(ctx, streamHTTP, instructions, input, delta)
 }
 
+// StreamOffline uses a longer response budget for structured production.
+func (c Client) StreamOffline(ctx context.Context, instructions, input string, delta func(string) error) error {
+	return c.streamWithClient(ctx, offlineStreamHTTP, instructions, input, delta)
+}
+
+var offlineStreamHTTP = func() *http.Client {
+	client := *streamHTTP
+	transport := streamHTTP.Transport.(*http.Transport).Clone()
+	transport.ResponseHeaderTimeout = 45 * time.Second
+	client.Transport = transport
+	client.Timeout = 4 * time.Minute
+	return &client
+}()
+
 func (c Client) streamWithClient(ctx context.Context, client *http.Client, instructions, input string, delta func(string) error) (resultErr error) {
 	opts := c.stream
-	if opts.protocol == "" || !validEndpoint(c.Base, opts.allowPrivate) || strings.TrimSpace(c.Model) == "" || delta == nil {
+	if opts.protocol == "" || !validModelEndpoint(c.Base, opts.allowPrivate, opts.gateway) || strings.TrimSpace(c.Model) == "" || delta == nil {
 		return streamError("executor_unavailable", "invalid streaming client")
 	}
 	messages := []streamMessage{{Role: "system", Content: instructions}, {Role: "user", Content: input}}

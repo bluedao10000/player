@@ -5,7 +5,7 @@ flowchart LR
 %% CHAT | 从运营工作区提交对话与计划请求 | apps/workbench/src/main.tsx
 %% HUB | 运行 Pi Durable 的模型和工具步骤 | apps/agent/src/server.ts
 %% FREEZE | 核对验收条件并提交定稿 | apps/api/internal/service/knowledge/acceptance.go
-%% RETURN | 校验回答中的作品证据和阅读锚点 | apps/api/internal/handler/reader/exploration_agent.go
+%% RETURN | 校验回答中的作品证据和阅读锚点 | apps/api/internal/handler/reader/exploration_orchestrator.go
 %% DECIDE | 在工作台记录审批及任务状态 | apps/api/internal/handler/workbench/api.go
 %% READER | H5 与 iOS 的阅读、探索、保存进度 | apps/web/src/features/worlds/pages.tsx
 %% API | 网关、Reader API、Gin | deploy/gateway/nginx/routes.conf
@@ -58,9 +58,9 @@ flowchart LR
 %% R4 | 从场景回到对应段落 | apps/web/src/features/worlds/pages.tsx
 %% R5 | 保存读者的阅读位置 | apps/ios/Folio/ReaderAccount.swift
 %% E1 | 通过登录后的读者接口提交问题 | apps/api/internal/handler/reader/exploration.go
-%% E2 | 将工具凭证限制于当前回合 | apps/api/internal/handler/reader/exploration_agent.go
-%% E3 | 由探索 Agent 按阅读范围调用查证工具 | apps/agent/src/exploration.ts
-%% E4 | 核验回答引用并保存回合 | apps/api/internal/handler/reader/exploration_agent.go
+%% E2 | 将工具凭证限制于当前回合 | apps/api/internal/handler/reader/exploration_orchestrator.go
+%% E3 | 由探索 Agent 按阅读范围调用查证工具 | apps/api/internal/service/exploration/orchestrator.go
+%% E4 | 核验回答引用并保存回合 | apps/api/internal/handler/reader/exploration_orchestrator.go
 %% E5 | 沿回答引用打开原文 | apps/web/src/features/worlds/exploration.tsx
 %% P1 | 按作品版本和集号登记选题 | apps/sync/episode-plan.example.json
 %% P2 | 依照制作流程收集证据并生成导读 | docs/知识库构建流程.md

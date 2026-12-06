@@ -447,38 +447,15 @@
   flex: none;
 }
 
-.wc-spoiler-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 0 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--pill);
-  background: var(--hover);
+.wc-location {
   color: var(--muted);
   font-size: 12px;
   font-weight: 500;
-  transition:
-    background-color 140ms ease,
-    border-color 140ms ease,
-    color 140ms ease;
 }
 
-.wc-spoiler-toggle:hover {
-  border-color: var(--amber-line);
-  background: var(--amber-tint);
-  color: var(--text);
-}
-
-.wc-spoiler-toggle[data-spoilers='true'] {
-  border-color: var(--amber-line);
-  background: var(--amber-tint);
-  color: var(--amber);
-}
-
-.wc-spoiler-toggle[data-spoilers='true']:hover {
-  background: color-mix(in srgb, var(--amber) 22%, transparent);
+.wc-progress {
+  color: var(--muted);
+  margin: 8px 0;
 }
 
 /* Chat Transcript Area */
@@ -568,9 +545,7 @@
 }
 
 /* ActionCard & GlideMenu styles now live in components/ui.css */
-.wc-gap-card {
-  max-width: 440px;
-}
+
 
 .wc-citations {
   margin-block: 10px 16px;
@@ -809,11 +784,6 @@
   background: var(--hover);
 }
 
-.wc-shortcuts .wc-shuffle {
-  width: fit-content;
-  color: var(--muted);
-  font-size: 12px;
-}
 
 /* Right Inspector Panel: Work Overview + Current Chapter + Sources */
 .wc-right {
@@ -1087,46 +1057,14 @@
   max-height: 160px;
 }
 
-.wc-topic-sheet section {
-  padding-block: 12px;
-}
 
-.wc-questions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 12px;
-}
 
-.wc-topic-sheet .wc-questions {
-  grid-template-columns: 1fr;
-}
 
-.wc-questions button {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  min-height: 46px;
-  padding: 8px 10px;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 14px;
-}
 
-.wc-questions svg {
-  color: var(--link);
-}
 
-.wc-questions button:hover {
-  color: var(--accent);
-  background: var(--hover);
-}
 
 @media (min-width: 680px) {
-  .wc-sheet.wc-topic-sheet {
-    margin: auto;
-    border-radius: var(--r-medium);
-  }
+
 }
 
 /* Answer Illustrations & Cast Cards */
@@ -1440,9 +1378,7 @@
   }
   .wc-answer > h2,
   .wc-answer > p,
-  .wc-gap-card {
-    animation: wc-arrive 360ms var(--wc-settle) backwards;
-  }
+
   .wc-answer > p {
     animation-delay: 55ms;
   }
@@ -1523,12 +1459,6 @@
     font-size: 12.5px;
   }
 
-  .wc-spoiler-toggle span {
-    max-width: 140px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
 }
 
 @media (max-width: 679px) {
@@ -1538,10 +1468,7 @@
   .wc-thread {
     padding-top: 16px;
   }
-  .wc-questions {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
+
   .wc-entry > .chat-composer {
     padding-bottom: 8px;
   }

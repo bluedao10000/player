@@ -57,6 +57,7 @@ export function getWork(id: string) {
 }
 
 export type WorldCard = {
+  companion_topics?: string[]
   work_id: string
   slug: string
   title: string
@@ -78,6 +79,7 @@ export type CharacterCard = {
   href: string
 }
 export type ChapterCard = {
+  companion_topics?: string[]
   slug: string
   title: string
   label: string
@@ -109,6 +111,7 @@ export type EpisodeIllustration = {
   name: string; chapter: string; block: string; anchor: string; image: string
 }
 export type WorldOverview = {
+  chapters?: ChapterCard[]
   // Editorially verified against this edition's narrative order.
   opening_scene?: { slug: string; story_order: 1 }
   world_setting?: string

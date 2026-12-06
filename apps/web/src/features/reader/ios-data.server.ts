@@ -27,11 +27,13 @@ const work = ({
   edition_label,
   intro,
   hero_asset_key,
+  companion_topics,
   href,
 }: WorldCard) => ({
   slug,
   title,
   edition: edition_label,
+  companionTopics: companion_topics,
   intro,
   image: displayImage(hero_asset_key, 800),
   href,
@@ -43,10 +45,11 @@ const person = ({ slug, name, role, portrait, href }: CharacterCard, width = 360
   image: displayImage(portrait, width),
   href,
 })
-const chapter = ({ slug, title, label, intro, image, href }: ChapterCard, width = 360) => ({
+const chapter = ({ slug, title, label, intro, image, href, companion_topics }: ChapterCard, width = 360) => ({
   slug,
   title,
   subtitle: label,
+  companionTopics: companion_topics,
   intro,
   image: displayImage(image, width),
   href,

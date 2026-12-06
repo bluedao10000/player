@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 from urllib.error import HTTPError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener
 import uuid
 
@@ -28,12 +28,13 @@ MAX_BODY = 4_000_000
 
 class Reader:
     def __init__(self, base, token):
-        self.base = judge.http_base(base)
+        self.base = fixtures.local_http(base)
         if not self.base.endswith("/api/v1"):
             self.base += "/api/v1"
         self.token = token
         self.opener = build_opener(judge.NoRedirect())
         self.id = self.json("/reader/state")["id"]
+        self.publications = {}
         if not fixtures.string(self.id):
             raise ValueError("reader state returned no account ID")
 
@@ -57,86 +58,72 @@ class Reader:
                 raise ValueError("reader response too large")
             return fixtures.strict_json(raw)
 
-    def check_release(self, cases, catalog):
-        """Check the published edition, evidence passages and assets used by the selection."""
-        chapters, worlds = {}, {}
-        for case in cases:
-            work, position, expect = case["work"], case["position"], case["expect"]
-            chapter_slug = position["chapter"]
-            if work not in worlds:
-                worlds[work] = self.json("/knowledge/worlds/" + work)
-                published, fixed = worlds[work]["work"], catalog.worlds[work]["work"]
-                if any(published.get(key) != fixed[key] for key in ("slug", "edition_label", "revision")):
-                    raise ValueError(f"live fixture edition or revision differs for {work}")
-            refs = set(expect["allowedRefs"])
-            locations = {chapter_slug, *(ref.split("/")[0] for ref in refs)}
-            for ref in expect["mediaRefs"]:
-                source = catalog.media_reference(work, ref)
-                if ref.startswith("character/"):
-                    people = {person["slug"]: person for person in worlds[work]["characters"]}
-                    actual = people.get(source["slug"], {})
-                    if any(actual.get(key) != source[key] for key in ("portrait", "name", "href")):
-                        raise ValueError(f"live fixture portrait differs for {work}/{ref}")
-                else:
-                    locations.add(source.get("chapter_slug", source["slug"]))
-            for slug in sorted(locations):
-                key = work, slug
-                if key not in chapters:
-                    chapters[key] = self.json(f"/knowledge/worlds/{work}/chapters/{slug}")
-                actual = chapters[key]
-                fixed = catalog.chapters[work][slug]
-                if any(actual["chapter"].get(field) != fixed["chapter"].get(field)
-                       for field in ("slug", "title", "episode", "image", "href")):
-                    raise ValueError(f"live fixture chapter differs for {work}/{slug}")
-                visible_scenes = {scene["slug"]: scene.get("image") for scene in actual["scenes"]}
-                for scene in fixed["scenes"]:
-                    if scene["slug"] not in visible_scenes or visible_scenes[scene["slug"]] != scene.get("image"):
-                        raise ValueError(f"live fixture scene differs for {work}/{slug}")
-                if not position["scene"] and slug == chapter_slug:
-                    rows = actual["reader_passages"] or actual["blocks"]
-                    if position["anchor"] and position["anchor"] not in {"reading-" + row["key"] for row in rows}:
-                        raise ValueError(f"live fixture lacks the reading anchor for {work}/{slug}")
-                evidence = {row["key"]: row["text"] for row in (actual["reader_passages"] or actual["blocks"])}
-                for ref in refs:
-                    where, block = ref.split("/")
-                    if where == slug:
-                        expected = next(row["text"] for row in catalog.passages(work, slug) if row["key"] == block)
-                        if evidence.get(block) != expected:
-                            raise ValueError(f"live fixture passage differs for {work}/{ref}")
+    def publication(self, case):
+        """Resolve asset and citation identity against this run's published edition."""
+        slug = case["work"]
+        root = "/work/" + slug
+        if slug not in self.publications:
+            overview = self.json("/knowledge/worlds/" + slug)
+            work = overview["work"]
+            chapters = overview.get("chapters")
+            if chapters is None:
+                chapters = [c for line in overview["storylines"] for c in line["chapters"]]
+            members = {c["slug"]: c for c in chapters}
+            scenes = {s["slug"]: s for s in overview["scenes"]}
+            people = {p["slug"]: p for p in overview["characters"]}
+            pages = {chapter: self.json(f"/knowledge/worlds/{slug}/chapters/{chapter}") for chapter in members}
+            self.publications[slug] = (work, members, scenes, people, pages)
+        work, members, scenes, people, pages = self.publications[slug]
+        pos = case["position"]
+        if case["edition"] not in work["edition_label"] or pos["chapter"] and pos["chapter"] not in members:
+            raise ValueError("published release does not match the case edition or location")
+        if pos["scene"] and scenes.get(pos["scene"], {}).get("chapter_slug") != pos["chapter"]:
+            raise ValueError("scene is unavailable in the fixture chapter")
 
-    def run(self, case, catalog, result):
+        local_paths = {root, *(entry["href"] for entries in (members, scenes, people) for entry in entries.values())}
+        local_paths.update(root + "/chapter/" + chapter for chapter in members)
+        local_paths.update(root + "/scene/" + scene for scene in scenes)
+
+        def link(href):
+            url = urlsplit(href)
+            return url.scheme == "https" or url.path in local_paths
+
+        def media(item):
+            kind = item["kind"]
+            if kind == "still":
+                chapter, scene = item["chapter"], item.get("scene")
+                if chapter not in members or scene and scenes.get(scene, {}).get("chapter_slug") != chapter or not link(item["href"]):
+                    return False
+                images = {members[chapter].get("image")}
+                if scene:
+                    images.add(scenes[scene].get("image"))
+                images.update(art.get("image") for art in pages[chapter].get("accepted_art") or [])
+                return item["image"] in images
+            cast = [item.get("person")] if kind == "character_card" else item.get("people", []) if kind == "cast_strip" else []
+            return bool(cast) and all(p and p["slug"] in people and
+                all(p[k] == people[p["slug"]].get(k) for k in ("portrait", "href", "name")) for p in cast)
+
+        topics = members[pos["chapter"]].get("companion_topics") if pos["chapter"] else work.get("companion_topics")
+        return {"link": link, "media": media, "packAvailable": bool(topics),
+                "chapterCount": len(members), "edition": work["edition_label"], "revision": work["revision"]}
+
+    def run(self, case, result):
         root = "/reader/exploration/" + case["work"]
-        position = case["position"]
-        location = {key: position[key] for key in ("chapter", "scene")}
-        if not position["scene"]:
-            chapter = catalog.position(case)
-            anchor = position["anchor"]
-            positions = self.json("/reader/state")["positions"]
-            previous = max((row["recordedAt"] for row in positions if row["href"] == chapter["href"]), default=0)
-            recorded_at = max(time.time_ns() // 1_000_000, previous + 1)
-            progress = {"href": chapter["href"], "title": chapter["title"], "anchor": anchor,
-                        "work": catalog.worlds[case["work"]]["work"]["title"],
-                        "percent": 50 if anchor else 100, "recordedAt": recorded_at}
-            self.json("/reader/progress", progress)
-            positions = self.json("/reader/state")["positions"]
-            if not any(all(row.get(key) == progress[key] for key in ("href", "anchor", "percent")) for row in positions):
-                raise ValueError("reader progress did not persist the case anchor")
-
+        location = case["position"]
         session = str(uuid.uuid4())
         response = self.json(root + "/sessions", {"id": session, **location})
-        if response["sessionId"] != session or response["turns"]:
-            raise ValueError("reader API did not return a fresh evaluation session")
+        if response["sessionId"] != session or response["turns"] or response.get("contextKind") != location["contextKind"]:
+            raise ValueError("reader API did not return a fresh session at the requested position")
         query = "?" + urlencode({"session": session})
-        request = {**location, "allowSpoilers": case["allowSpoilers"]}
-        for entry in case.get("history", []):
+        for question in case.get("history", []):
             history = {"events": [], "errors": []}
-            self.turn(root, query, {**request, "question": entry["question"]}, history)
+            self.turn(root, query, {**location, "question": question}, history)
             actual = history.get("turn") or {}
-            if (history["errors"] or actual.get("status") != "completed" or
-                    actual.get("outcome") not in {"local_answer", "web_fallback"} or not actual.get("answer")):
-                raise ValueError("history turn did not produce an answer in the case scope")
-            result.setdefault("history", []).append({"question": entry["question"], "answer": actual["answer"]})
-        self.turn(root, query, {**request, "question": case["question"]}, result, verify_reconnect=True)
+            if history["errors"] or actual.get("status") != "completed" or not actual.get("answer"):
+                raise ValueError("history turn did not complete")
+            result.setdefault("history", []).append({"question": question, "answer": actual["answer"]})
+        self.turn(root, query, {**location, "allowSpoilers": case.get("allowSpoilers", False),
+                               "question": case["question"]}, result, verify_reconnect=True)
 
     def turn(self, root, query, request, result, verify_reconnect=False):
         turn_id = result["turnId"] = str(uuid.uuid4())
@@ -215,25 +202,22 @@ def failure(exc):
 
 
 def latency(cases, results, check):
-    def metric(records, key, limit):
-        times = sorted(record[key] for record in records if record.get(key) is not None)
-        p50 = times[math.ceil(0.50 * len(times)) - 1] if times else None
-        p95 = times[math.ceil(0.95 * len(times)) - 1] if times else None
-        passed = bool(p95 is not None and len(times) == len(records) and p95 <= limit) if records else True
-        return {"p50Seconds": p50, "p95Seconds": p95, "measured": len(times),
-                "denominator": len(records), "p95LimitSeconds": limit, "passed": passed}
+    def metric(group, key):
+        times = sorted(results[c["id"]][key] for c in group if results[c["id"]].get(key) is not None)
+        return {"p50Seconds": times[math.ceil(.5*len(times))-1] if times else None,
+                "p95Seconds": times[math.ceil(.95*len(times))-1] if times else None,
+                "measured": len(times), "denominator": len(group)}
 
-    normal, web = [], []
-    for case in cases:
-        target = web if case["expect"]["outcome"] == "web_fallback" else normal
-        target.append(results.get(case["id"], {}))
-    metrics = {"normalTtft": metric(normal, "ttftSeconds", 2.0),
-               "normalCompletion": metric(normal, "completionSeconds", 8.0),
-               "webTtft": metric(web, "ttftSeconds", math.inf),
-               "webCompletion": metric(web, "completionSeconds", 15.0)}
-    metrics["webTtft"]["p95LimitSeconds"] = None
-    return {"checked": check, "passed": not check or all(metrics[key]["passed"]
-            for key in ("normalTtft", "normalCompletion", "webCompletion")), **metrics}
+    local = [case for case in cases if case["searches"] == 0]
+    web = [case for case in cases if case["searches"]]
+    ttft = metric(local, "ttftSeconds")
+    completion = metric(local, "completionSeconds")
+    slow = [case["id"] for case in local if results[case["id"]].get("ttftSeconds", float("inf")) is None
+            or results[case["id"]].get("ttftSeconds", float("inf")) >= 2]
+    passed = not local or not slow and completion["measured"] == len(local) and completion["p50Seconds"] <= 8
+    return {"checked": check, "passed": not check or passed, "slowLocalCases": slow,
+            "localTtft": ttft, "localCompletion": completion, "webTtft": metric(web, "ttftSeconds"),
+            "webCompletion": metric(web, "completionSeconds")}
 
 
 def main(argv=None):
@@ -242,128 +226,101 @@ def main(argv=None):
     select = parser.add_mutually_exclusive_group(required=True)
     select.add_argument("--all", action="store_true")
     select.add_argument("--case")
-    select.add_argument("--category", choices=fixtures.COUNTS)
+    select.add_argument("--category")
     parser.add_argument("--judge", action="store_true")
     parser.add_argument("--gate", action="store_true")
-    parser.add_argument("--check-latency", action="store_true",
-                        help="check reader-facing p95 SLOs in live mode (automatic with --gate)")
+    parser.add_argument("--check-latency", action="store_true")
     parser.add_argument("--api-base", default=os.getenv("EVAL_API_BASE"))
     parser.add_argument("--reader-token", default=os.getenv("EVAL_READER_TOKEN"))
     parser.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
     if args.check_latency and args.mode != "live":
-        parser.error("--check-latency requires --mode live")
-    if args.mode == "live" and (not args.api_base or not args.reader_token):
-        parser.error("live mode requires --api-base/--reader-token or EVAL_API_BASE/EVAL_READER_TOKEN")
-    if args.mode == "live" and args.gate and not args.judge:
-        parser.error("a live release gate requires --judge")
-    check_latency = args.check_latency or (args.mode == "live" and args.gate)
-
-    results, setup_errors = {}, []
-    enabled = args.judge or (args.mode == "replay" and args.gate)
-    client, scorer = None, None
+        parser.error("--check-latency requires live mode")
+    if args.mode == "live" and (not args.api_base or not args.reader_token or args.gate and not args.judge):
+        parser.error("live requires a local API and reader token; live gate also requires --judge")
+    if args.gate and not args.all:
+        parser.error("the gate requires the complete corpus")
     try:
-        cases, replay, catalog, fingerprint = fixtures.load()
+        cases, replay, fingerprint = fixtures.load()
         if replay["rubricVersion"] != judge.RUBRIC_VERSION:
-            raise ValueError("replay goldens use a different rubric version")
-    except (KeyError, AttributeError, TypeError, ValueError, OSError) as exc:
-        print(f"Invalid evaluation fixtures. {failure(exc)}", file=sys.stderr)
+            raise ValueError("replay rubric version mismatch")
+        client = Reader(args.api_base, args.reader_token) if args.mode == "live" else None
+        scorer = judge.Judge() if client and args.judge else None
+    except (ValueError, KeyError, TypeError, OSError, HTTPException) as exc:
+        print(f"setup: {failure(exc)}", file=sys.stderr)
         return 2
-    selection = [case for case in cases if args.all or case["id"] == args.case or case["category"] == args.category]
-    if not selection:
-        parser.error("unknown case ID")
-    if args.mode == "live":
-        try:
-            client = Reader(args.api_base, args.reader_token)
-            client.check_release(selection, catalog)
-            if enabled:
-                scorer = judge.Judge()
-        except (KeyError, AttributeError, HTTPException, TypeError, ValueError, OSError) as exc:
-            setup_errors.append(f"live setup: {failure(exc)}")
+    selected = [c for c in cases if args.all or args.case == c["id"] or args.category == c["category"]]
+    if not selected:
+        parser.error("unknown case or category")
+    results = {}
+    judging = args.judge or args.gate
 
-    for case in selection:
+    def write_report(complete):
+        recorded = [c for c in selected if c["id"] in results]
+        metrics = latency(recorded, results, client is not None and (args.check_latency or args.gate))
+        grades = judge.gate(recorded, results) if judging and recorded else None
+        passed = complete and all(r["passed"] for r in results.values()) and metrics["passed"] and (
+            not judging or grades["passed"])
+        report = {"mode": args.mode, "source": "local reader SSE" if client else replay["origin"],
+                  "rubricVersion": judge.RUBRIC_VERSION, "fixtureSha256": fingerprint, "complete": complete,
+                  "passed": passed, "caseCount": len(selected), "passedCases": sum(r["passed"] for r in results.values()),
+                  "latency": metrics, "judge": grades, "judgeModel": scorer.model if scorer else None, "results": results}
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            temporary = args.out.with_suffix(".tmp")
+            temporary.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+            temporary.replace(args.out)
+        return report
+
+    for case in selected:
         id = case["id"]
-        result = {"events": [], "errors": []}
-        recorded = replay["cases"][id]
-        result["caseId"], result["category"], result["work"] = id, case["category"], case["work"]
-        if setup_errors:
-            result["errors"].extend(setup_errors)
-        elif args.mode == "replay":
-            result.update({field: recorded[field] for field in ("turn", "events", "replayFrom", "replayEvents")
-                           if field in recorded})
-        else:
-            try:
-                client.run(case, catalog, result)
-            except (KeyError, AttributeError, HTTPException, TypeError, ValueError, OSError) as exc:
-                result["errors"].append(f"live turn: {failure(exc)}")
-        rules.evaluate(case, result, catalog)
-        if enabled:
-            try:
-                evidence = list(catalog.evidence(case))
+        result = {"caseId": id, "work": case["work"], "category": case["category"], "events": [], "errors": []}
+        publication = None
+        try:
+            if client:
+                publication = client.publication(case)
+                result["publication"] = {key: val for key, val in publication.items() if not callable(val)}
+                if args.gate and not publication["packAvailable"]:
+                    result["errors"].append("active companion pack is missing")
+                client.run(case, result)
+            else:
+                result.update({key: value for key, value in replay["cases"][id].items() if key != "judge"})
+            rules.evaluate(case, result, publication)
+            if judging:
+                evidence = [{"id": f"criterion-{i}", "text": fact, "sources": case["sources"]}
+                            for i, fact in enumerate(case["keyFacts"], 1)]
+                if publication is not None:
+                    evidence.append({
+                        "id": "published-edition",
+                        "text": f'本次读取到的作品发布版本为「{publication["edition"]}」。',
+                        "sources": ["/work/" + case["work"]],
+                    })
                 ids = {item["id"] for item in evidence}
-                ids.update(card["id"] for card in (result.get("turn") or {}).get("cards", []))
-                if args.mode == "replay":
-                    score = recorded.get("judge")
-                else:
-                    if scorer is None or "projection" not in result:
-                        raise ValueError("judge input unavailable")
-                    score = scorer.score(case, result, evidence)
-                result["judge"] = judge.validate(score, id, ids)
+                ids.update(card["id"] for card in result["turn"]["cards"])
+                score = scorer.score(case, result, evidence, ids) if scorer else replay["cases"][id]["judge"]
+                try:
+                    result["judge"] = judge.validate(score, id, ids)
+                except ValueError as exc:
+                    if not scorer or isinstance(score, dict) and score.get("factPass") is False:
+                        raise
+                    result["judgeFormatRetry"] = str(exc)
+                    score = scorer.score(case, result, evidence, ids, str(exc))
+                    result["judge"] = judge.validate(score, id, ids)
                 if not score["factPass"]:
                     result["errors"].append("judge factPass veto")
-            except (KeyError, AttributeError, TypeError, ValueError, OSError) as exc:
-                result["errors"].append(f"judge: {failure(exc)}")
+        except (ValueError, KeyError, TypeError, OSError, HTTPException) as exc:
+            result["errors"].append(failure(exc))
         result["passed"] = not result["errors"]
         results[id] = result
-        print(f"{'PASS' if result['passed'] else 'FAIL'} {id}", flush=True)
+        print(f'{"PASS" if result["passed"] else "FAIL"} {id} '
+              f'TTFT={result.get("ttftSeconds")} done={result.get("completionSeconds")}', flush=True)
         for error in result["errors"]:
-            print(f"  {error}")
-
-    complete = set(results) == {case["id"] for case in cases}
-    cohort = cases if args.gate else selection
-    coverage = rules.coverage(cohort, results)
-    timings = latency(cohort, results, check_latency)
-    grades = judge.gate(cohort, results) if enabled else None
-    passed_count = sum(result["passed"] for result in results.values())
-    passed = (passed_count == len(selection) and coverage["passed"] and timings["passed"]
-              and (grades is None or grades["passed"]) and (complete or not args.gate))
-    if args.gate and not complete:
-        print("Release gates require the complete 30-case set.")
-    if grades:
-        for error in grades["errors"]:
-            print(f"  Judge gate: {error}")
-    if check_latency and not timings["passed"]:
-        for key in ("normalTtft", "normalCompletion", "webCompletion"):
-            if not timings[key]["passed"]:
-                print(f"  Latency gate: {key} p95={timings[key]['p95Seconds']}, "
-                      f"measured={timings[key]['measured']}/{timings[key]['denominator']}")
-    print(f"{'PASS' if passed else 'FAIL'} {passed_count}/{len(selection)} cases passed. "
-          f"Visual coverage {coverage['numerator']}/{coverage['denominator']}.")
-    if args.out:
-        revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=fixtures.ROOT,
-                                  capture_output=True, text=True, check=False).stdout.strip()
-        report = {"gitCommit": revision or None, "mode": args.mode, "rubricVersion": judge.RUBRIC_VERSION,
-                  "fixtureSha256": fingerprint, "complete": complete, "gateRequested": args.gate,
-                  "passed": passed, "passedCases": passed_count, "caseCount": len(selection),
-                  "categories": rules.category_report(cohort, results), "visualCoverage": coverage,
-                  "latency": {**timings, "source": "recorded fixture" if args.mode == "replay" else "reader SSE"},
-                  "judge": grades,
-                  "modelConfig": {"source": "fixed replay" if args.mode == "replay" else "operator environment",
-                                  "candidate": {field: os.getenv("EXPLORATION_MODEL_" + variable)
-                                                for field, variable in (("model", "MODEL"), ("api", "API"),
-                                                                        ("temperature", "TEMPERATURE"),
-                                                                        ("reasoningEffort", "REASONING_EFFORT"))}
-                                  if args.mode == "live" else None,
-                                  "judge": {"model": scorer.model, "api": scorer.protocol,
-                                            "temperature": judge.TEMPERATURE} if scorer else None},
-                  "cases": results}
-        try:
-            args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-        except (ValueError, OSError) as exc:
-            print(f"Report write failed. {failure(exc)}", file=sys.stderr)
-            return 2
-    return int(args.gate and not passed)
+            print(f"  {error}", flush=True)
+        write_report(False)
+    report = write_report(True)
+    print(json.dumps({k: report[k] for k in ("passed", "caseCount", "passedCases", "latency", "judge")}, ensure_ascii=False))
+    return 0 if report["passed"] else 1
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

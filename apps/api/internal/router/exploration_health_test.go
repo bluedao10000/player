@@ -41,7 +41,6 @@ func TestExplorationHealthRequiresInternalToken(t *testing.T) {
 func TestExplorationHealthDegradesWithoutDatabase(t *testing.T) {
 	token := strings.Repeat("x", 32)
 	t.Setenv("FOLIO_EXPLORATION_TOKEN", token)
-	t.Setenv("FOLIO_EXPLORATION_GO_PERCENT", "0")
 	api := New(nil, zap.NewNop())
 	req := httptest.NewRequest(http.MethodGet, explorationHealthPath, nil)
 	req.Header.Set("Authorization", "Bearer "+token)
@@ -54,36 +53,31 @@ func TestExplorationHealthDegradesWithoutDatabase(t *testing.T) {
 	}
 }
 
-func TestExplorationHealthReportsRolloutAndDatabaseFailure(t *testing.T) {
+func TestExplorationHealthReportsExecutorAndDatabaseFailure(t *testing.T) {
 	db := testsupport.Database(t)
 	token := strings.Repeat("x", 32)
 	t.Setenv("FOLIO_EXPLORATION_TOKEN", token)
 	t.Setenv("FOLIO_EXPLORATION_SLOTS", "7")
 	runtime := reader.NewExplorationRuntime(db, reader.ExplorationSlots(), nil)
 	api := New(db, zap.NewNop(), runtime)
-	check := func(percent string, wantCode int, want string) {
+	check := func(wantCode int, want string) {
 		t.Helper()
-		t.Setenv("FOLIO_EXPLORATION_GO_PERCENT", percent)
 		req := httptest.NewRequest(http.MethodGet, explorationHealthPath, nil)
 		req.Header.Set("Authorization", "Bearer "+token)
 		res := httptest.NewRecorder()
 		api.ServeHTTP(res, req)
 		var summary struct {
-			GoPercent, Slots, Active, RunningGoTurns, ExpiredGoTurns, RunningLegacyTurns int
-			ExecutorConfigured                                                           bool
-			Status                                                                       string
+			Slots, Active, RunningGoTurns, ExpiredGoTurns, RunningLegacyTurns int
+			ExecutorConfigured                                                bool
+			Status                                                            string
 		}
 		if err := json.Unmarshal(res.Body.Bytes(), &summary); err != nil || res.Code != wantCode || summary.Status != want ||
 			summary.Slots != 7 || summary.Active != 0 || summary.ExecutorConfigured || summary.RunningGoTurns != 0 ||
 			summary.ExpiredGoTurns != 0 || summary.RunningLegacyTurns != 0 || res.Header().Get("Cache-Control") != "no-store" {
 			t.Fatalf("health = %d %s / %v", res.Code, res.Body, err)
 		}
-		if expected := map[string]int{"0": 0, "42": 42}[percent]; summary.GoPercent != expected {
-			t.Fatalf("goPercent = %d, want %d", summary.GoPercent, expected)
-		}
 	}
-	check("0", 200, "ok")
-	check("42", 503, "degraded")
+	check(503, "degraded")
 	db.Close()
-	check("0", 503, "degraded")
+	check(503, "degraded")
 }

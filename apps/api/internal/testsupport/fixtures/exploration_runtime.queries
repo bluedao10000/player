@@ -156,3 +156,23 @@ WITH person AS (
 INSERT INTO scene_appearances(v,chapter,scene,person,evidence)
 SELECT v,'cb-chapter-1','cb-scene-1',person,'phase2-fixture' FROM appearance
 ON CONFLICT DO NOTHING
+
+-- name: InsertStoryBranchSource
+INSERT INTO exploration_turns(reader_id,work,session_id,client_id,question,chapter,scene,version_id,status,answer,cards)
+VALUES($1,'tidepost',$2,$3,'来源','night-courier','',$4,'completed','读到了车票。',$5)
+
+-- name: RemoveCompanionPacksMigration
+ALTER TABLE exploration_turns DROP COLUMN pack_set_id, DROP COLUMN context_kind;
+ALTER TABLE exploration_sessions DROP COLUMN context_kind;
+DROP FUNCTION companion_topic_projection(jsonb);
+DROP VIEW companion_published_members;
+DROP TABLE companion_episode_packs, companion_pack_sets;
+DELETE FROM knowledge_migrations WHERE version='085.sql';
+
+-- name: CompanionRolePermissions
+SELECT has_table_privilege('reader_app','companion_pack_sets','SELECT')
+   AND has_table_privilege('reader_app','companion_episode_packs','SELECT')
+   AND has_column_privilege('reader_app','exploration_sessions','context_kind','UPDATE')
+   AND has_column_privilege('reader_app','exploration_turns','pack_set_id','INSERT')
+   AND NOT has_table_privilege('reader_app','companion_pack_sets','INSERT')
+WHERE EXISTS(SELECT FROM pg_roles WHERE rolname='reader_app')

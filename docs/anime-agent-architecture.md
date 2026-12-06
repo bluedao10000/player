@@ -28,9 +28,9 @@ flowchart TD
 
 ## 从问题到可恢复的回答
 
-1. Gin 将作品、版本、读者、阅读位置和回合 ID 绑定到工具请求。Pi 在首次提交时记录运行时版本。基础运行时用稳定阶段 ID 执行取证、理解、推理、规划、写作和审核。重连复用原阶段及其模型回执。[入口](../apps/agent/src/exploration.ts) · [流水线](../apps/agent/src/story-runtime-pipeline.ts) · [阶段持久化](../apps/agent/src/story-runtime-pi.ts)
+1. Gin 将作品、版本、读者、阅读位置和回合 ID 绑定到工具请求。Pi 在首次提交时记录运行时版本。基础运行时用稳定阶段 ID 执行取证、理解、推理、规划、写作和审核。重连复用原阶段及其模型回执。[入口](https://github.com/bluedao10000/player/blob/7b593f39e9d4a3189c77c4b081a03fe9eefe6a09/apps/agent/src/exploration.ts) · [流水线](https://github.com/bluedao10000/player/blob/7b593f39e9d4a3189c77c4b081a03fe9eefe6a09/apps/agent/src/story-runtime-pipeline.ts) · [阶段持久化](https://github.com/bluedao10000/player/blob/7b593f39e9d4a3189c77c4b081a03fe9eefe6a09/apps/agent/src/story-runtime-pi.ts)
 2. Worldbook 在已授权资料池中按显式名称、稀疏词项及字元向量的余弦相似度排序，再沿已知关系补充条目。索引返回 ID，正文按需取用。召回上限、原作版本和资料来源共同约束进入模型的上下文。未命中的同义表达仍可能导致漏召回。[检索实现](../apps/agent/src/story-worldbook.ts)
-3. 理解快照区分已知、推断和未知，记录作品、视角、时序、出处和置信度。Context Assembler 按角色生成可见输入。Prompt Compiler 给每个阶段声明任务、输入与输出。状态校验器负责核对回执身份和可交付内容。[理解状态](../apps/agent/src/story-understanding-state.ts) · [上下文](../apps/agent/src/story-context-assembler.ts) · [提示编译](../apps/agent/src/story-prompt-compiler.ts) · [验证](../apps/agent/src/story-runtime-validation.ts)
+3. 理解快照区分已知、推断和未知，记录作品、视角、时序、出处和置信度。Context Assembler 按角色生成可见输入。Prompt Compiler 给每个阶段声明任务、输入与输出。状态校验器负责核对回执身份和可交付内容。[理解状态](../apps/agent/src/story-understanding-state.ts) · [上下文](https://github.com/bluedao10000/player/blob/7b593f39e9d4a3189c77c4b081a03fe9eefe6a09/apps/agent/src/story-context-assembler.ts) · [提示编译](https://github.com/bluedao10000/player/blob/7b593f39e9d4a3189c77c4b081a03fe9eefe6a09/apps/agent/src/story-prompt-compiler.ts) · [验证](https://github.com/bluedao10000/player/blob/7b593f39e9d4a3189c77c4b081a03fe9eefe6a09/apps/agent/src/story-runtime-validation.ts)
 
 ## 专家角色与领域工具
 

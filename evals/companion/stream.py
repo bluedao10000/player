@@ -9,7 +9,7 @@ from fixtures import strict_json
 
 TERMINALS = {"done": "completed", "interrupted": "interrupted", "failed": "failed"}
 PRESENTATION = ("answer", "cards", "media", "bindings", "followUps")
-FINAL_FIELDS = (*PRESENTATION, "status", "outcome", "artifact", "usedWeb")
+FINAL_FIELDS = (*PRESENTATION, "status", "outcome", "artifact", "errorCode", "usedWeb")
 MAX_FRAME = 2_000_000
 
 
@@ -108,13 +108,15 @@ class TurnStream:
             if (type(offset) is not int or offset < 0 or not isinstance(text, str)
                     or type(attempt) is not int or attempt < 1):
                 raise ValueError("malformed SSE delta")
-            if not self.committed or self.turn.get("streamAttempt", attempt) != attempt:
+            if self.turn.get("streamAttempt", attempt) != attempt:
                 return
             visible, delta = self.turn["answer"].encode(), text.encode()
             overlap = len(visible) - offset
             if 0 <= overlap < len(delta) and visible[offset:] == delta[:overlap]:
                 self.turn["answer"] += delta[overlap:].decode("utf-8")
                 self.turn["streamAttempt"] = attempt
+                if self.first_prose is None and self.turn["answer"].strip():
+                    self.first_prose = at
             return
 
         seq = data["seq"]

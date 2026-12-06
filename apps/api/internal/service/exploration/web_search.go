@@ -21,6 +21,7 @@ import (
 	"sync"
 	"time"
 	"unicode"
+	"unicode/utf8"
 
 	"anime-agent/api/internal/netroute"
 )
@@ -616,7 +617,7 @@ func (s sourceSearch) querySubjects() []string {
 	}
 	var out []string
 	seen := map[string]bool{}
-	for _, term := range queryTerms(raw) {
+	for _, term := range strings.FieldsFunc(raw, func(r rune) bool { return unicode.IsSpace(r) || unicode.IsPunct(r) }) {
 		if len([]rune(term)) < 2 || stop[term] || seen[term] {
 			continue
 		}
@@ -976,4 +977,125 @@ func webPlainText(raw string, limit int) string {
 		return ""
 	}
 	return compact(raw, limit)
+}
+
+type visiblePerson struct {
+	MediaPerson
+	original, chapter, scene string
+}
+
+func nameParts(name string) []string {
+	short, _, ok := strings.Cut(name, "·")
+	if ok {
+		return []string{strings.TrimSpace(name), strings.TrimSpace(short)}
+	}
+	return []string{strings.TrimSpace(name)}
+}
+
+func nameSuffix(full, short string) bool {
+	if !strings.HasSuffix(full, short) || full == short || utf8.RuneCountInString(short) < 2 {
+		return false
+	}
+	for _, r := range short {
+		if !unicode.Is(unicode.Han, r) {
+			return false
+		}
+	}
+	prefix := strings.TrimSuffix(full, short)
+	return utf8.RuneCountInString(prefix) <= 3 && !strings.ContainsFunc(prefix, func(r rune) bool { return !unicode.Is(unicode.Han, r) })
+}
+
+func castNameMatch(a, b string) int {
+	rank := 0
+	for _, left := range nameParts(a) {
+		for _, right := range nameParts(b) {
+			if left != "" && strings.EqualFold(left, right) {
+				return 2
+			}
+			if nameSuffix(left, right) || nameSuffix(right, left) {
+				rank = 1
+			}
+		}
+	}
+	return rank
+}
+
+func namedPeople(people []visiblePerson, text string) map[string]bool {
+	chosen, _ := matchNamedPeople(people, text)
+	return chosen
+}
+
+func matchNamedPeople(people []visiblePerson, text string) (map[string]bool, bool) {
+	aliases := map[string]string{}
+	add := func(name, slug string) {
+		if utf8.RuneCountInString(name) < 2 {
+			return
+		}
+		name = strings.ToLower(name)
+		if old, found := aliases[name]; found && old != slug {
+			aliases[name] = ""
+		} else {
+			aliases[name] = slug
+		}
+	}
+	for _, person := range people {
+		add(person.Slug, person.Slug)
+		for _, name := range append(nameParts(person.Name), nameParts(person.original)...) {
+			add(name, person.Slug)
+			for i := range name {
+				if i > 0 && nameSuffix(name, name[i:]) {
+					add(name[i:], person.Slug)
+				}
+			}
+		}
+	}
+
+	// A full name in the text takes priority over inferred shorter aliases
+	// contained in that same name.
+	var matched []string
+	for name := range aliases {
+		if mentionsName(text, name) {
+			matched = append(matched, name)
+		}
+	}
+	result := map[string]bool{}
+	ambiguous := false
+	for _, name := range matched {
+		if slices.ContainsFunc(matched, func(other string) bool { return len(other) > len(name) && mentionsName(other, name) }) {
+			continue
+		}
+		if slug := aliases[name]; slug != "" {
+			result[slug] = true
+		} else {
+			ambiguous = true
+		}
+	}
+	return result, ambiguous
+}
+
+func asciiWord(b byte) bool {
+	return b >= 'a' && b <= 'z' || b >= '0' && b <= '9' || b == '_'
+}
+
+func mentionsName(text, name string) bool {
+	text, name = strings.ToLower(text), strings.ToLower(name)
+	if name == "" {
+		return false
+	}
+	if !asciiWord(name[0]) {
+		return strings.Contains(text, name)
+	}
+	for offset := 0; offset < len(text); {
+		start := strings.Index(text[offset:], name)
+		if start < 0 {
+			break
+		}
+		start += offset
+		end := start + len(name)
+		if (start == 0 || !asciiWord(text[start-1])) && (end == len(text) || !asciiWord(text[end])) {
+			return true
+		}
+		offset = start + 1
+	}
+	return false
 }

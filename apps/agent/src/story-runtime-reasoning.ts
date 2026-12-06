@@ -232,16 +232,3 @@ export function reasonStoryUnderstanding(state: StoryUnderstandingState, request
     relationships,
   }
 }
-
-export function reasoningForTool(tool: import('./story-intelligence.ts').DomainTool): StoryReasoningRequest {
-  switch(tool) {
-    case 'get_relationship': return {category:'relationship'}
-    case 'get_event_causes': return {category:'causal'}
-    case 'get_style_profile': return {category:'style'}
-    case 'get_world_knowledge': return {category:'world'}
-    case 'get_character_profile':
-    case 'get_character_state':
-    case 'get_character_decision': return {category:'character'}
-    default: return {}
-  }
-}

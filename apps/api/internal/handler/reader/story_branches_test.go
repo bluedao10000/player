@@ -82,20 +82,10 @@ func TestReaderStoryBranchLifecycle(t *testing.T) {
 	call(owner, "POST", "/sessions", map[string]string{"id": eventID()}, 200, &other)
 	call(owner, "GET", path+"?session="+other.SessionID, nil, 404, nil)
 	src := eventID()
-	if _, e := db.Exec(ctx, q.Exploration["Submit"], owner.id, "tidepost", session.SessionID, src, "来源", "night-courier", "", root.Branch.Version, "", nil, nil, nil, nil, nil, nil, nil, nil); e != nil {
-		t.Fatal(e)
-	}
-	var run, question, chapter, scene, anchor, title, edition string
-	var version int64
-	var attempt int
-	var allowSpoilers bool
-	if e := db.QueryRow(ctx, q.Exploration["Claim"], owner.id, "tidepost", session.SessionID).Scan(&run, &question, &chapter, &scene, &version, &anchor, &attempt, &title, &edition, &allowSpoilers); e != nil {
-		t.Fatal(e)
-	}
+	version := root.Branch.Version
 	card := exploration.Card{ID: fmt.Sprintf("tidepost/%d/night-courier/evidence/one", version), Kind: "evidence", Title: "船票", Text: "她捏紧了票。", Source: "第一章", Href: "/story/a"}
-	cards, _ := json.Marshal([]exploration.Card{card})
-	if _, e := db.Exec(ctx, q.Exploration["Finish"], run, attempt, "completed", "读到了车票。", cards, nil, "full"); e != nil {
-		t.Fatal(e)
+	if _, err := db.Exec(ctx, fixtures.InsertStoryBranchSource, owner.id, session.SessionID, src, version, []exploration.Card{card}); err != nil {
+		t.Fatal(err)
 	}
 	const token = "test-scene-credentials-32-characters"
 	t.Setenv("FOLIO_EXPLORATION_TOKEN", token)

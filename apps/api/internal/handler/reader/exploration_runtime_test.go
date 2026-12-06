@@ -7,7 +7,6 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
-	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -35,7 +34,6 @@ type explorationTestAPI struct {
 func newExplorationTestAPI(t *testing.T, seedTidepost bool) explorationTestAPI {
 	t.Helper()
 	api := explorationTestAPI{db: testsupport.Database(t), ctx: context.Background(), router: gin.New()}
-	t.Setenv("FOLIO_EXPLORATION_GO_PERCENT", "100")
 	t.Setenv("FOLIO_EXPLORATION_TOKEN", "")
 	if seedTidepost {
 		if err := knowledge.Sweep(api.ctx, api.db, "tidepost-original", true, false); err != nil {
@@ -118,26 +116,7 @@ func (a explorationTestAPI) exec(t *testing.T, query string, args ...any) {
 	}
 }
 
-func TestExplorationRuntimeBucketingAndProjection(t *testing.T) {
-	t.Setenv("FOLIO_EXPLORATION_GO_PERCENT", "invalid")
-	if explorationEngine("fixture") != "legacy_pi" {
-		t.Fatal("invalid setting enabled the Go executor")
-	}
-	t.Setenv("FOLIO_EXPLORATION_GO_PERCENT", "50")
-	count := 0
-	for range 200 {
-		id := eventID()
-		engine := explorationEngine(id)
-		if engine != explorationEngine(strings.ToUpper(id)) {
-			t.Fatal("reader ID case changed the bucket")
-		}
-		if engine == "go_v1" {
-			count++
-		}
-	}
-	if count < 50 || count > 150 {
-		t.Fatalf("unexpected 50%% allocation: %d", count)
-	}
+func TestExplorationRuntimeHashAndProjection(t *testing.T) {
 	input := exploreInput{Question: "  邮局？ \n"}
 	if input.requestHash() != (exploreInput{Question: "邮局？"}).requestHash() {
 		t.Fatal("the question hash did not normalize whitespace")
@@ -227,14 +206,14 @@ func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 			t.Fatalf("expected one replayed turn: %s", response.Body)
 		}
 		turn := state.Turns[0]
-		if state.Chapter != initial.Chapter || state.Scene != initial.Scene ||
+		if state.Chapter != initial.Chapter || state.Scene != first.Scene ||
 			turn.Chapter != first.Chapter || turn.Scene != first.Scene || turn.AllowSpoilers == nil || !*turn.AllowSpoilers ||
 			turn.Media == nil || len(*turn.Media) != 0 || turn.Bindings == nil || turn.FollowUps == nil || turn.StreamVersion == nil || *turn.StreamVersion != 1 {
 			t.Fatalf("unexpected frozen response: %s", response.Body)
 		}
 	}
 	if state := a.state(t, first.ID); state.engine != "go_v1" || state.attempt != 0 ||
-		state.policy == nil || *state.policy != "conservative" {
+		state.policy == nil || *state.policy != "companion-pack-v1" {
 		t.Fatalf("unexpected queued state: %+v", state)
 	}
 	var used int
@@ -254,7 +233,7 @@ func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 
 	runtime := NewExplorationRuntime(a.db, 1, nil)
 	job := explTestClaim(t, a, runtime)
-	if !job.AllowSpoilers || job.EffectiveScene != "" || job.EffectiveChapter == first.Chapter || len(job.Members) < 2 {
+	if !job.AllowSpoilers || job.EffectiveScene != first.Scene || job.EffectiveChapter != first.Chapter || len(job.Members) < 2 {
 		t.Fatalf("unexpected effective scope: %+v", job)
 	}
 	turn := explTestExecution(t, a, runtime, job)
@@ -273,9 +252,9 @@ func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	history, err := pgx.CollectRows(rows, pgx.RowToStructByPos[previousAnswer])
-	if err != nil || len(history) != 0 {
-		t.Fatalf("full range polluted protected history: %v, %v", history, err)
+	history, err := pgx.CollectRows(rows, pgx.RowToStructByPos[domain.HistoryEntry])
+	if err != nil || len(history) != 1 || history[0].Answer != "全集答复" {
+		t.Fatalf("history did not follow the conversation: %v, %v", history, err)
 	}
 	exploreTestResponse(t, a.request("POST", work+"/position"+session, exploreInput{Chapter: "last-ferry"}), 200)
 	snap := exploreTestResponse(t, a.request("POST", work+session, next), 200)
@@ -357,6 +336,7 @@ func TestExplorationRuntimeUpgradeLegacyNullRows(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	a.exec(t, fixture.RemoveCompanionPacksMigration)
 	a.exec(t, fixture.RemoveExploreRuntimeMigration)
 	id := eventID()
 	a.exec(t, fixture.InsertLegacyExploreTurn, a.reader, initial.SessionID, id, version, "历史问题", chapter, initial.Scene, "历史答复", "")
@@ -366,7 +346,11 @@ func TestExplorationRuntimeUpgradeLegacyNullRows(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	upgraded.Close()
+	defer upgraded.Close()
+	var grants bool
+	if err := upgraded.QueryRow(a.ctx, fixture.CompanionRolePermissions).Scan(&grants); err != nil && !errors.Is(err, pgx.ErrNoRows) || err == nil && !grants {
+		t.Fatalf("migration reader_app grants: %t, %v", grants, err)
+	}
 	path := "tidepost?session=" + initial.SessionID
 	first := exploreTestResponse(t, a.request("POST", path, exploreInput{ID: id, Question: "历史问题"}), 200)
 	if len(first.Turns) != 2 || first.Turns[0].Answer != "历史答复" || first.Turns[0].Media != nil ||
@@ -391,54 +375,25 @@ func TestExplorationRuntimeFrozenAcceptance(t *testing.T) {
 	}
 	a.exec(t, fixture.ExploreSameEpisodeChapter, version)
 	a.exec(t, fixture.ExploreSiblingEvidence, version)
-	var effective, scene string
-	var members []FrozenExploreMember
-	if err := a.db.QueryRow(a.ctx, q.Exploration["FrozenExploreScope"], version, "cb-chapter-2", "", false, work).
-		Scan(&effective, &scene, &members); err != nil {
-		t.Fatal(err)
-	}
-	for _, member := range members {
-		if member.Chapter == "phase2-extension-10" {
-			t.Fatal("parallel chapter entered protected scope")
-		}
-	}
 	input := exploreInput{ID: eventID(), Question: "已经发布了什么？", Chapter: "cb-chapter-2", AllowSpoilers: true}
 	exploreTestResponse(t, a.request("POST", work, input), 200)
 	r := NewExplorationRuntime(a.db, 1, nil)
 	job := explTestClaim(t, a, r)
 	var native, extension *int64
 	for _, member := range job.Members {
-		if member.Chapter == "cb-chapter-2" && member.Episode == 10 {
+		if member.Chapter == "cb-chapter-2" && member.Episode != nil && *member.Episode == 10 {
 			native = member.AcceptanceID
 		}
-		if member.Chapter == "phase2-extension-10" && member.Episode == 10 {
+		if member.Chapter == "phase2-extension-10" && member.Episode != nil && *member.Episode == 10 {
 			extension = member.AcceptanceID
 		}
 	}
 	if native == nil || extension == nil || *native != *extension {
 		t.Fatalf("whole scope failed to freeze same-numbered members: %+v", job.Members)
 	}
-	for _, allowSpoilers := range []bool{false, true} {
-		cards, err := domain.LookupStoryAt(a.ctx, a.db, work, job.EffectiveChapter, job.EffectiveScene, "get_context",
-			"Cowboy scene 2 Same episode sibling evidence", version, "", domain.StoryScope{AllowSpoilers: allowSpoilers})
-		if err != nil {
-			t.Fatal(err)
-		}
-		hasChapter := func(slug string) bool {
-			return slices.ContainsFunc(cards, func(card domain.Card) bool { return strings.Contains(card.ID, "/"+slug+"/") })
-		}
-		if !hasChapter("cb-chapter-2") || hasChapter("phase2-extension-10") != allowSpoilers {
-			t.Fatalf("sibling lookup with spoilers=%t: %+v", allowSpoilers, cards)
-		}
-	}
-	protected := job
-	protected.AllowSpoilers, protected.EffectiveChapter, protected.EffectiveScene, protected.Members = false, effective, scene, members
-	if err := protected.validateScope(a.ctx, a.db); err != nil {
-		t.Fatalf("protected native scope did not validate: %v", err)
-	}
 	a.exec(t, fixture.ReplaceExploreAcceptance)
-	if err := protected.validateScope(a.ctx, a.db); !errors.Is(err, pgx.ErrNoRows) {
-		t.Fatalf("native publication drift was accepted: %v", err)
+	if err := job.validateScope(a.ctx, a.db); !errors.Is(err, pgx.ErrNoRows) {
+		t.Fatalf("publication drift was accepted: %v", err)
 	}
 	execution := explTestExecution(t, a, r, job)
 	result, err := execution.run(exploreTestExecutor(func(context.Context, *TurnExecution) (TurnResult, error) {
@@ -493,27 +448,12 @@ func TestExplorationRuntimeTwoWorkersAndStop(t *testing.T) {
 	session := exploreTestResponse(t, a.request("GET", "tidepost", exploreInput{}), 200).SessionID
 	id := a.submit(t, session)
 
-	// Even a valid legacy callback credential cannot see or write a Go run.
-	queued := a.state(t, id)
-	legacy := service{db: a.db}
-	if err := legacy.recoverExplorations(a.ctx); err != nil {
-		t.Fatal(err)
+	req := httptest.NewRequest("POST", "/internal/exploration/tools", nil)
+	response := httptest.NewRecorder()
+	a.router.ServeHTTP(response, req)
+	if response.Code != 404 {
+		t.Fatalf("retired tool callback returned %d", response.Code)
 	}
-	if state := a.state(t, id); state.attempt != 0 || state.owner != nil {
-		t.Fatalf("legacy recovery acquired the Go turn: %+v", state)
-	}
-	t.Setenv("FOLIO_EXPLORATION_TOKEN", strings.Repeat("x", 32))
-	for _, tool := range []string{"report_progress", "get_context", "search_web"} {
-		in, _ := json.Marshal(map[string]string{"TurnID": queued.run, "Tool": tool, "Query": "gather"})
-		req := httptest.NewRequest("POST", "/internal/exploration/tools", bytes.NewReader(in))
-		req.Header.Set("Authorization", "Bearer "+toolCredential(queued.run, strings.Repeat("x", 32)))
-		out := httptest.NewRecorder()
-		a.router.ServeHTTP(out, req)
-		if out.Code != http.StatusNotFound {
-			t.Fatalf("legacy %s got %d: %s", tool, out.Code, out.Body)
-		}
-	}
-
 	type started struct {
 		turn    *TurnExecution
 		receipt ExplorationToolReceipt
@@ -650,11 +590,6 @@ func TestExplorationRuntimeTakeoverAndFinishRace(t *testing.T) {
 		t.Fatal(err)
 	}
 	a.exec(t, fixture.ExploreRuntimeProgressReceipt, old.Job.Run, old.Job.Attempt, progress)
-	blocked, err := old.BeginTool("search_web", "还没有查找本地资料")
-	if !errors.Is(err, errExplorationLocalLookupRequired) ||
-		blocked.ID != 0 || blocked.Dispatch || blocked.Status != "" || blocked.Cards != nil {
-		t.Fatalf("progress receipt allowed web search: %+v %v", blocked, err)
-	}
 	if err := old.Publish("旧进度不能当作证据", []domain.Card{progressCard}, nil); err == nil {
 		t.Fatal("progress receipt was accepted as evidence")
 	}

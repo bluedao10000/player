@@ -15,7 +15,7 @@ struct ExplorationContext: Hashable {
   }
 
   var path: String { "exploration/" + work }
-  var position: [String: String] { ["chapter": chapter, "scene": scene] }
+  var position: [String: String] { ["chapter": chapter, "scene": scene, "contextKind": scene.isEmpty ? (chapter.isEmpty ? "work" : "chapter") : "scene"] }
 }
 
 private struct ExplorationCard: Decodable, Identifiable {
@@ -69,6 +69,7 @@ private struct ExplorationTurn: Decodable, Identifiable {
   let id, question, answer, chapter, scene: String
   let status: Status
   let cards: [ExplorationCard]?
+  let contextKind: String?
 
   var statusLabel: String? {
     switch status {
@@ -82,6 +83,7 @@ private struct ExplorationTurn: Decodable, Identifiable {
 
 private struct ExplorationHistory: Decodable {
   let sessionId, chapter, scene: String
+  let contextKind: String?
   let turns: [ExplorationTurn]
 }
 
@@ -95,9 +97,11 @@ private struct ExplorationSessions: Decodable {
 private struct ExplorationQuestion {
   let id = UUID().uuidString.lowercased()
   let question, chapter, scene: String
+  var contextKind: String? = nil
 
   var body: [String: String] {
-    ["id": id, "question": question, "chapter": chapter, "scene": scene]
+    ["id": id, "question": question, "chapter": chapter, "scene": scene,
+      "contextKind": contextKind ?? (scene.isEmpty ? (chapter.isEmpty ? "work" : "chapter") : "scene")]
   }
 }
 
@@ -248,7 +252,7 @@ private struct ExplorationConversation<Reading: View>: View {
           }
           if (turn.status == .interrupted || turn.status == .failed) && running == nil && attempt == nil {
             Button("再问一次") {
-              send(ExplorationQuestion(question: turn.question, chapter: turn.chapter, scene: turn.scene))
+              send(ExplorationQuestion(question: turn.question, chapter: turn.chapter, scene: turn.scene, contextKind: turn.contextKind))
             }
             .buttonStyle(.bordered)
             .disabled(busy)
@@ -330,7 +334,8 @@ private struct ExplorationConversation<Reading: View>: View {
     send(ExplorationQuestion(
       question: context.person.map { "关于\($0)：\(question)" } ?? question,
       chapter: context.chapter.isEmpty ? history.chapter : context.chapter,
-      scene: context.chapter.isEmpty ? history.scene : context.scene
+      scene: context.chapter.isEmpty ? history.scene : context.scene,
+      contextKind: context.chapter.isEmpty ? history.contextKind : nil
     ))
   }
 

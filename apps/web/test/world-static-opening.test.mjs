@@ -9,12 +9,12 @@ test('static work pages show only the opening scene illustration and keep later 
   t.after(() => vite.close())
   const { landing } = await vite.ssrLoadModule('/src/features/seo/landing.server.ts')
   const path = '/work/sample'
-  const first = { slug: 'one', title: '开场', intro: '第一次相遇', href: path + '/chapter/one' }
+  const first = { slug: 'one', episode: 1, title: '开场', intro: '第一次相遇', href: path + '/chapter/one' }
   const pic = '/i/' + '1'.repeat(64), later = '/i/' + '2'.repeat(64)
   const world = {
     work: { title: '样板', edition_label: 'TV 版', intro: '相遇的故事', origin: 'external', href: path },
     opening_scene: { slug: 'meeting', story_order: 1 },
-    characters: [], storylines: [{ chapters: [first] }], completed_scope: { first: 1, last: 2 },
+    characters: [], storylines: [{ chapters: [first, { slug: 'two', episode: 2, title: '归程' }] }], completed_scope: { first: 1, last: 2 },
     scenes: [
       { slug: 'ending', chapter_slug: 'two', title: '归程', place: '港口', image: later, href: path + '/scene/ending' },
       { slug: 'meeting', chapter_slug: 'one', title: '相遇', place: '车站', image: pic, image_caption: '车站入口', image_credit: 'AI 场景插画', href: path + '/scene/meeting' },
@@ -28,6 +28,7 @@ test('static work pages show only the opening scene illustration and keep later 
   assert.match(html, /<details><summary>更多场景<\/summary>.*\/scene\/ending/)
   assert.match(html, /可聊第 1–2 集/)
   assert.match(html, /chapter\/one">开始阅读/)
+  world.storylines[0].chapters = [first]
   world.completed_scope.last = 1
   assert.match(await render(), /可聊第 1 集/)
   world.scenes = []

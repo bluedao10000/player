@@ -21,16 +21,17 @@ services:
   api:
     build: {context: ../.., dockerfile: apps/api/Dockerfile}
     restart: unless-stopped
-    env_file: ${READER_ENV_FILE:?reader credentials}
+    env_file:
+      - path: ${CONTENT_MODEL_ENV_FILE:-/etc/player-origin/content-model.env}
+        required: false
+      - ${READER_ENV_FILE:?reader credentials}
     environment:
       <<: *database
       API_HOST: 0.0.0.0
       KNOWLEDGE_RESEARCH_URL: http://research-agent:4312
       FOLIO_READER_AI_QUOTA: ${FOLIO_READER_AI_QUOTA:-disabled}
-      FOLIO_EXPLORATION_GO_PERCENT: ${FOLIO_EXPLORATION_GO_PERCENT:-0}
       FOLIO_EXPLORATION_STREAM_ENABLED: ${FOLIO_EXPLORATION_STREAM_ENABLED:-1}
       FOLIO_EXPLORATION_SLOTS: ${FOLIO_EXPLORATION_SLOTS:-4}
-      FOLIO_LEGACY_EXPLORATION_URL: ${FOLIO_LEGACY_EXPLORATION_URL:-}
       PGDATABASE: ${READER_DB:?required}
       PGUSER: ${READER_USER:?required}
     depends_on:
@@ -72,12 +73,12 @@ services:
     restart: unless-stopped
     env_file:
       - ./compose.model-defaults
+      - path: ${CONTENT_MODEL_ENV_FILE:-/etc/player-origin/content-model.env}
+        required: false
       - ${AGENT_ENV_FILE:?gateway identities and model routes}
     environment:
       AGENT_HOST: 0.0.0.0
       AGENT_DB_PATH: /state/agent.sqlite
-      EXPLORATION_API_URL: http://api:4311
-      FOLIO_LEGACY_EXPLORATION_ENABLED: ${FOLIO_LEGACY_EXPLORATION_ENABLED:-1}
       EPISODE_CALL_BUDGET: required
       EPISODE_BUDGET_URL: http://sync:14328
     networks: [jobs, media, exploration]
@@ -105,31 +106,15 @@ services:
     user: "1000:1000"
     read_only: true
     tmpfs: [/etc/nginx/conf.d:uid=1000, /var/cache/nginx:uid=1000, /run:uid=1000]
-  legacy-exploration:
-    profiles: [legacy-exploration]
-    build: {context: ../.., dockerfile: apps/agent/Dockerfile}
-    restart: unless-stopped
-    env_file:
-      - path: ${LEGACY_EXPLORATION_ENV_FILE:-/etc/player-origin/legacy-exploration.env}
-        required: false
-    environment:
-      AGENT_HOST: 0.0.0.0
-      AGENT_DB_PATH: /state/agent.sqlite
-      EXPLORATION_API_URL: http://api:4311
-      FOLIO_LEGACY_EXPLORATION_ENABLED: "1"
-    networks: [jobs, exploration]
-    volumes: [legacy-exploration-state:/state]
-    healthcheck:
-      test: ["CMD","node","-e","fetch('http://127.0.0.1:4312/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-      interval: 5s
-      timeout: 4s
-      retries: 12
   sync: &sync
     command: ["knowledge-sync", "-episode-lane=research"]
     profiles: [workers]
     build: {context: ../.., dockerfile: apps/sync/Dockerfile}
     restart: unless-stopped
-    env_file: ${SYNC_ENV_FILE:?production database credentials}
+    env_file:
+      - path: ${CONTENT_MODEL_ENV_FILE:-/etc/player-origin/content-model.env}
+        required: false
+      - ${SYNC_ENV_FILE:?production database credentials}
     environment:
       <<: *database
       PGDATABASE: ${PRODUCTION_DB:?required}
@@ -193,7 +178,6 @@ networks:
 volumes:
   pg: {external: true, name: "${PG_VOLUME:?restored PG17 cluster}"}
   state: {external: true, name: "${AGENT_VOLUME:?drained Pi state}"}
-  legacy-exploration-state: {external: true, name: "${LEGACY_EXPLORATION_VOLUME:-player-origin-legacy-exploration}"}
   reader-archive: {external: true, name: "${READER_ARCHIVE_VOLUME:?verified published art}"}
   production-archive: {external: true, name: "${PRODUCTION_ARCHIVE_VOLUME:?production archive}"}
   media-assets: {external: true, name: "${MEDIA_VOLUME:?media asset volume}"}

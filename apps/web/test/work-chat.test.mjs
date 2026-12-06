@@ -10,32 +10,19 @@ const fixture = JSON.parse(await readFile(new URL('../../api/internal/service/kn
 const world = {
   work: { slug: fixture.world, title: fixture.title },
   completed_scope: { first: 1, last: 5, picks: [] },
-  storylines: [{ slug: 'opening', chapters: fixture.episodes.map(ep => ({ slug: ep.slug, episode: ep.number, title: ep.title })) }],
+  storylines: [{ slug: 'opening', chapters: fixture.episodes.map(ep => ({ slug: ep.slug, episode: ep.number, title: ep.title, intro: ep.number === 1 ? '鸣人与伊鲁卡在毕业考试相遇。' : '' })) }],
   characters: fixture.people.map(({ slug, name }) => ({ slug, name })),
   scenes: fixture.episodes.map(ep => ({ slug: ep.sceneSlug, chapter_slug: ep.slug })),
 }
 
-const expected = [
-  ['没看过火影，它大概讲了什么？', [1], ['鸣人', '火影', '护额']],
-  ['鸣人为什么总是一个人？', [1], ['父母', '秋千']],
-  ['忍者平时都在做些什么？', [1, 4], ['忍者学校', '演习场', '铃铛']],
-  ['木叶村是个什么样的地方？', [1], ['忍者村', '火影', '忍者学校']],
-  ['鸣人小时候经历过什么？', [1], ['分身', '水木', '封印之书']],
-  ['为什么村里的人不太愿意接近鸣人？', [1], ['九尾', '封印', '村民']],
-  ['鸣人的第一条护额，是谁给他的？', [1], ['伊鲁卡', '护额', '毕业']],
-  ['鸣人是怎么认识木叶丸的？', [2], ['忍者登记', '木叶丸', '三代火影']],
-  ['第七班是怎么组成的？', [3], ['鸣人', '佐助', '小樱', '卡卡西']],
-  ['两枚铃铛的考验后来怎么样了？', [4, 5], ['铃铛', '木桩', '便当']],
-]
-
-let vite, getStoryGuide, nextStoryQuestions, answerMaterials, publishedStoryTransport, WorkPage
+const workTopics = ['鸣人的护额为什么这么有分量？', '第七班哪一幕最能看出卡卡西的用意？']
+let vite, companionTopics, scopeOf, answerMaterials, WorkPage
 before(async () => {
   vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
     server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } })
-  ;({ getStoryGuide } = await vite.ssrLoadModule('/src/features/worlds/work-chat-data.ts'))
-  ;({ nextStoryQuestions, answerMaterials } = await vite.ssrLoadModule('/src/features/worlds/answer-materials.ts'))
+  ;({ companionTopics, scopeOf } = await vite.ssrLoadModule('/src/features/worlds/work-chat-data.ts'))
+  ;({ answerMaterials } = await vite.ssrLoadModule('/src/features/worlds/answer-materials.ts'))
   ;({ WorkPage } = await vite.ssrLoadModule('/src/features/worlds/pages.tsx'))
-  ;({ publishedStoryTransport } = await vite.ssrLoadModule('/src/features/worlds/work-chat-transport.ts'))
 })
 after(() => vite?.close())
 beforeEach(t => { t.mock.method(globalThis, 'fetch', (url) => assert.fail(`unexpected request: ${url}`)) })
@@ -60,39 +47,19 @@ async function fixtureWorld(slug, origin) {
   return { overview, details }
 }
 const bebop = await fixtureWorld('cowboy-bebop-tv', 'external'), tide = await fixtureWorld('tidepost', 'original')
-const allQuestions = world => getStoryGuide(world).groups.flatMap(g => g.questions)
-
-function serve(overview, resource, slug, body, status = 200) {
-  globalThis.fetch.mock.mockImplementation(url => {
-    assert.equal(new URL(url).pathname, `/api/v1/knowledge/worlds/${overview.work.slug}/${resource}/${slug}`)
-    return Response.json(body, { status })
-  })
-}
-
-function ask(question, overview = world, previous = []) {
-  return publishedStoryTransport.send(overview, [...previous, { question }], new AbortController().signal)
-}
-
-function checkFallback(answer) {
-  assert.ok(answer.paragraphs.length)
-  assert.deepEqual(answer.context.chapterSlugs, [])
-  assert.deepEqual(answer.context.characterSlugs, [])
-  assert.deepEqual(answer.context.sceneSlugs, [])
-}
-
 test('SSR uses the same workspace for curated, original, series and film editions without loading details', () => {
   const model = { ...world, work: { ...world.work, href: '/work/naruto-tv-2002' },
     storylines: [{ slug: 'opening', title: '开篇', chapters: [{ slug: 'enter-naruto', title: '毕业考试', href: '/work/naruto-tv-2002/chapter/enter-naruto' }] }],
     characters: [{ slug: 'naruto', name: '鸣人', href: '/work/naruto-tv-2002/character/naruto' }], scenes: [] }
   const html = renderToStaticMarkup(createElement(WorkPage, { ...model, search: '?explore=1' }))
   assert.equal(html.match(/<textarea\b/g)?.length, 1)
-  assert.ok(html.includes('忍者学校的毕业考试') && html.includes('鸣人的第一条护额，是谁给他的？'))
+  assert.doesNotMatch(html, /class="wc-shortcuts"/)
   assert.ok(html.includes('href="/work/naruto-tv-2002/chapter/enter-naruto?explore=1"'))
   assert.ok(html.includes('href="/work/naruto-tv-2002/character/naruto?explore=1"'))
   for (const overview of [bebop.overview, tide.overview, { ...model, work: { ...model.work, slug: 'another', format: 'film' } }]) {
-    const guide = getStoryGuide(overview), page = renderToStaticMarkup(createElement(WorkPage, { ...overview, search: '?explore=1' }))
+    const page = renderToStaticMarkup(createElement(WorkPage, { ...overview, search: '?explore=1' }))
     assert.equal(page.match(/<textarea\b/g)?.length, 1)
-    assert.ok(page.includes(guide.opening.question) && page.includes('想聊哪段剧情，或者哪个角色？'))
+    assert.ok(page.includes('想聊哪段剧情，或者哪个角色？'))
     assert.doesNotMatch(page, /预写故事/)
   }
   assert.equal(globalThis.fetch.mock.callCount(), 0)
@@ -112,26 +79,16 @@ test('composer submits plain Enter once, leaving line breaks and IME confirmatio
   }
 })
 
-test('the opening places three direct questions after the composer and offers another batch', async () => {
-  const html = renderToStaticMarkup(createElement(WorkPage, { ...world, search: '?explore=1' }))
-  const opening = html.match(/<div class="wc-welcome">([\s\S]*?)<\/div>/)?.[1]
-  assert.ok(opening)
-  assert.match(opening, /毕业考试/)
-  assert.match(opening, /分身/)
-  const primary = expected[6][0]
-  const shortcuts = html.match(/<nav class="wc-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)?.[1]
-  assert.ok(shortcuts && html.indexOf('<textarea') < html.indexOf(shortcuts))
-  const direct = expected.map(([q]) => q).filter(q => shortcuts.includes(q))
-  assert.equal(direct.length, 3)
-  assert.ok(direct.includes(primary))
-  assert.ok(shortcuts.includes('换一组'))
-  assert.deepEqual(getStoryGuide(world).positions.get(primary), { chapter: 'enter-naruto', scene: '' })
-  const first = await ask(primary)
-  assert.deepEqual(first.context.chapterSlugs, ['enter-naruto'])
-  assert.deepEqual(first.followUps, ['鸣人为什么总是一个人？'])
-  const next = await ask(first.followUps[0], world, [{ question: primary, answer: first }])
-  assert.ok(next.paragraphs.join('').includes('秋千'))
-  assert.ok(!next.followUps.includes(primary))
+test('the composer follows work topics and the actual published episode ranges', () => {
+  const model = { ...world, work: { ...world.work, companion_topics: workTopics }, chapters: [
+    { slug: 'one', title: '第一集', episode: 1 }, { slug: 'three', title: '第三集', episode: 3 },
+    { slug: 'four', title: '第四集', episode: 4 },
+  ] }
+  const html = renderToStaticMarkup(createElement(WorkPage, { ...model, search: '?explore=1' }))
+  assert.match(html, /可聊第 1、3–4 集/)
+  for (const q of workTopics) assert.ok(html.indexOf(q) > html.indexOf('<textarea'))
+  assert.deepEqual(companionTopics('work', model.work, { companion_topics: ['别串题？'] }), workTopics)
+  assert.equal(scopeOf(model), '可聊第 1、3–4 集')
 })
 
 test('the first submission immediately replaces shortcuts with a reply composer and one message', async () => {
@@ -139,14 +96,14 @@ test('the first submission immediately replaces shortcuts with a reply composer 
   const question = { id: 'first', chapter: 'asteroid-blues', scene: '', question: '两人去了哪里？' }
   const props = { world: bebop.overview, linkTo: href => href, signedIn: true, loading: false,
     controls: { draft: question.question, mode: 'sending', busy: true, error: '' } }
-  for (const turns of [[], [{ ...question, status: 'running', cards: [] }]]) {
+  for (const turns of [[], [{ ...question, status: 'running', answer: '', cards: [] }]]) {
     const html = renderToStaticMarkup(createElement(WorkChat, { ...props, turns, pending: question }))
     assert.equal((html.match(/class="wc-user"/g) ?? []).length, 1)
     assert.equal((html.match(/<textarea/g) ?? []).length, 1)
     assert.match(html, /placeholder="接着聊点什么…"/)
     assert.doesNotMatch(html, /class="wc-shortcuts"|class="wc-welcome"/)
-    assert.match(html, turns.length ? /正在理解问题/ : /正在发送/)
-    if (turns.length) assert.match(html, /思路与查证/)
+    assert.match(html, turns.length ? /正在翻小本本/ : /正在发送/)
+    assert.doesNotMatch(html, /思路与查证/)
   }
 })
 
@@ -167,198 +124,9 @@ test('the reference shelf keeps the version and actual opening cast visible, and
   assert.doesNotMatch(sidebar, /第七班的结成经过/)
 })
 
-test('the guide presents the ten questions in the requested groups', () => {
-  const guide = getStoryGuide(world)
-  assert.deepEqual(guide.groups.map(g => [g.title, g.questions.length]), [
-    ['第一次认识火影', 4], ['先认识鸣人', 3], ['跟着剧情往下看', 3],
-  ])
-  assert.deepEqual(guide.groups.flatMap(g => g.questions), expected.map(([question]) => question))
-  const noOpening = { ...world, completed_scope: { first: 2, last: 2, picks: [] } }
-  assert.equal(getStoryGuide(noOpening).opening.question, expected[7][0])
-  assert.deepEqual(allQuestions(noOpening), [expected[7][0]])
-  assert.equal(getStoryGuide({ ...world, storylines: [] }).opening.question, null)
-})
-
-test('each question has its own answer, with references to the relevant episodes', async t => {
-  const fetch = globalThis.fetch
-  const titles = await Promise.all(expected.map(async ([question, numbers, content]) => {
-    const answer = await ask(question)
-    const episodes = fixture.episodes.filter(ep => numbers.includes(ep.number))
-    const story = answer.paragraphs.join('')
-    for (const fact of content) assert.ok(story.includes(fact), `${question} 缺少剧情事实 ${fact}`)
-    assert.deepEqual(answer.context.chapterSlugs, episodes.map(ep => ep.slug))
-    for (const slug of answer.context.characterSlugs) assert.ok(episodes.some(ep => ep.people.some(p => p.slug === slug)))
-    for (const slug of answer.context.sceneSlugs) assert.ok(episodes.some(ep => ep.sceneSlug === slug))
-    assert.ok(answer.followUps.length)
-    for (const followUp of answer.followUps) {
-      assert.notEqual(followUp, question)
-      assert.ok(expected.some(([q]) => q === followUp))
-    }
-    return answer.title
-  }))
-  assert.equal(new Set(titles).size, expected.length)
-  assert.equal(fetch.mock.callCount(), 0)
-})
-
-test('a missing source chapter suppresses every answer that needs it', async () => {
-  await Promise.all(expected.flatMap(([question, numbers]) => numbers.map(async missing => {
-    const overview = { ...world, storylines: [{ chapters: world.storylines[0].chapters.filter(c => c.episode !== missing) }] }
-    const answer = await ask(question, overview)
-    checkFallback(answer)
-    await Promise.all(answer.followUps.map(async followUp => {
-      const next = await ask(followUp, overview, [{ question, answer }])
-      assert.ok(next.context.chapterSlugs.length)
-    }))
-  })))
-})
-
-test('both the scope and episode identity must agree with the chapter', async () => {
-  const question = expected.at(-1)[0]
-  const chapters = world.storylines[0].chapters.map(c => c.episode === 5 ? { ...c, episode: 6 } : c)
-  const [outsideScope, wrongEpisode, noScope] = await Promise.all([
-    ask(question, { ...world, completed_scope: { first: 1, last: 4, picks: [] } }),
-    ask(question, { ...world, storylines: [{ chapters }] }),
-    ask(question, { ...world, completed_scope: null }),
-  ])
-  checkFallback(outsideScope)
-  checkFallback(wrongEpisode)
-  assert.deepEqual(noScope.context.chapterSlugs, ['survival-test', 'kakashis-decision'])
-})
-
-test('a scene must belong to its specific chapter and a character must exist in this world', async () => {
-  const answer = await ask(expected.at(-1)[0], { ...world, characters: world.characters.filter(p => p.slug === 'kakashi'),
-    scenes: world.scenes.map(s => s.slug === 'shared-lunch' ? { ...s, chapter_slug: 'survival-test' } : s) })
-  assert.deepEqual(answer.context.characterSlugs, ['kakashi'])
-  assert.deepEqual(answer.context.sceneSlugs, ['two-bells'])
-})
-
-test('the newest question selects the intent, with punctuation and known paraphrases accepted', async () => {
-  const question = expected[7][0]
-  const [canonical, paraphrase, unrelated, anotherWork] = await Promise.all([
-    ask(question), ask('  鸣人和木叶丸是怎么认识的? ', world, [{ question: expected[1][0] }]),
-    ask('鸣人和木叶丸后来谁当上了火影？', world, [{ question }]),
-    ask(question, { ...world, work: { slug: 'another-world' } }),
-  ])
-  assert.equal(paraphrase.title, canonical.title)
-  checkFallback(unrelated)
-  checkFallback(anotherWork)
-  assert.ok(anotherWork.followUps.every(q => !expected.some(([question]) => q === question)))
-})
-
-test('a request is pending until delivery and can be cancelled independently', async () => {
-  const controller = new AbortController()
-  const history = [{ question: getStoryGuide(bebop.overview).opening.question }]
-  let release
-  globalThis.fetch.mock.mockImplementation(() => new Promise(resolve => { release = resolve }))
-  const pending = publishedStoryTransport.send(bebop.overview, history, controller.signal)
-  const other = ask(expected[7][0])
-  controller.abort()
-  await assert.rejects(pending, { name: 'AbortError' })
-  release(Response.json(bebop.details[0]))
-  await assert.rejects(publishedStoryTransport.send(bebop.overview, history, controller.signal), { name: 'AbortError' })
-  assert.deepEqual((await other).context.chapterSlugs, ['konohamaru'])
-})
-
-test('series and original guides open on the chapter intro and answer from real reading paragraphs', async () => {
-  for (const { overview, details: [first] } of [bebop, tide]) {
-    const guide = getStoryGuide(overview)
-    assert.deepEqual([guide.opening.title, guide.opening.text], [first.chapter.title, first.chapter.intro])
-    serve(overview, 'chapters', first.chapter.slug, { ...first, research: { paragraphs: [{ text: '草稿' }] } })
-    const answer = await ask(guide.opening.question, overview)
-    assert.deepEqual(answer.paragraphs, first.blocks.slice(0, 2).map(b => b.text))
-    assert.deepEqual(answer.context.chapterSlugs, [first.chapter.slug])
-    assert.equal(answer.followUps.length, 1)
-    const person = overview.characters.find(p => answer.followUps[0].includes(p.name))
-    assert.ok(person && answer.context.characterSlugs.includes(person.slug))
-    serve(overview, 'characters', person.slug, { work: overview.work, character: person, appearances: [first.chapter,
-      { ...first.chapter, slug: 'not-in-this-edition' }, { ...overview.storylines[0].chapters[1], episode: 999 }], intro: person.role })
-    const next = await ask(answer.followUps[0], overview, [{ question: guide.opening.question, answer }])
-    assert.deepEqual(next.context.chapterSlugs, [first.chapter.slug])
-    assert.deepEqual(next.context.characterSlugs, [person.slug])
-    assert.ok(next.paragraphs.includes(person.role))
-    assert.ok(!next.followUps.includes(guide.opening.question))
-  }
-})
-
-test('film opening uses the full-film chapter rather than the first (possibly final) scene', async () => {
-  const work = { ...bebop.overview.work, slug: 'film', title: '电影样本', format: 'film' }
-  const chapter = { ...bebop.details[0].chapter, slug: 'whole-film', title: '电影样本 · 全片导读', label: '全片', intro: '全片的故事介绍。' }
-  const overview = { ...bebop.overview, work, storylines: [{ chapters: [chapter] }], scenes: [
-    { slug: 'finale', chapter_slug: chapter.slug, title: '片尾告别', place: '站台' }], characters: [] }
-  const guide = getStoryGuide(overview)
-  assert.equal(guide.opening.text, chapter.intro)
-  assert.equal(guide.opening.question, '电影开场讲了什么？')
-  serve(overview, 'chapters', chapter.slug, { ...bebop.details[0], work, chapter,
-    reader_passages: [{ text: chapter.intro, anchors: [] }, { text: '首段正文。', anchors: [] }], blocks: [{ text: '并非定稿' }] })
-  const answer = await ask(guide.opening.question, overview)
-  assert.deepEqual(answer.paragraphs, ['首段正文。'])
-  assert.deepEqual(answer.context.sceneSlugs, [])
-  const next = await ask(answer.followUps[0], overview, [{ question: guide.opening.question, answer }])
-  assert.deepEqual(next.context.sceneSlugs, ['finale'])
-  assert.ok(next.paragraphs.join('').includes('站台'))
-})
-
-test('generic guide reads published chapters outside the illustrated range', async () => {
-  const overview = { ...bebop.overview, completed_scope: { first: 5, last: 7, picks: [] } }
-  const first = bebop.details[0]
-  serve(overview, 'chapters', first.chapter.slug, first)
-  assert.deepEqual((await ask(getStoryGuide(overview).opening.question, overview)).context.chapterSlugs, [first.chapter.slug])
-})
-
-test('missing, withdrawn and cross-edition details never expose research or raw substitutes', async () => {
-  for (const { overview, details: [page] } of [bebop, tide]) {
-    const guide = getStoryGuide(overview)
-    const cases = [{ reader_passages: [] }, { work: { ...page.work, slug: 'other-work' } },
-      { work: { ...page.work, revision: page.work.revision + 1 } }, { work: { ...page.work, work_id: 'other-id' } },
-      { chapter: { ...page.chapter, slug: 'other-chapter' } }, { chapter: { ...page.chapter, episode: 999 } }]
-    if (overview.work.origin === 'external') cases.push({ reader_passages: null }, { reader_passages: undefined })
-    for (const patch of cases) {
-      serve(overview, 'chapters', page.chapter.slug, { ...page, blocks: [{ text: '不得展示', anchors: [] }],
-        research: { paragraphs: [{ text: '不得展示' }] }, ...patch })
-      const answer = await ask(guide.opening.question, overview)
-      checkFallback(answer)
-      assert.doesNotMatch(answer.paragraphs.join(''), /不得展示/)
-    }
-    serve(overview, 'chapters', page.chapter.slug, {}, 404)
-    checkFallback(await ask(guide.opening.question, overview))
-    globalThis.fetch.mock.mockImplementation(() => Promise.reject(new TypeError('offline')))
-    await assert.rejects(ask(guide.opening.question, overview), /offline/)
-  }
-})
-
-test('ambiguous names or chapter titles do not silently select someone else', async () => {
-  const page = bebop.details[0], work = page.work
-  const characters = ['one', 'two'].map(slug => ({ slug, name: '同名', role: '领航员' }))
-  const chapters = ['one', 'two', 'three'].map((slug, i) => ({ ...page.chapter, slug, episode: i + 1, label: '同一标签' }))
-  const overview = { ...bebop.overview, work, storylines: [{ chapters }, { chapters: [chapters[0]] }], characters, scenes: [] }
-  const all = allQuestions(overview)
-  assert.equal(all.length, new Set(all).size)
-  checkFallback(await ask('同名是什么来头？', overview))
-  const personQuestions = all.filter(q => q.startsWith('同名'))
-  assert.equal(personQuestions.length, characters.length)
-  for (const [i, q] of personQuestions.entries()) {
-    const person = characters[i]
-    serve(overview, 'characters', person.slug, { character: person, work, intro: '角色资料', appearances: [] })
-    assert.deepEqual((await ask(q, overview)).context.characterSlugs, [person.slug])
-    for (const incorrect of [{ character: characters[1-i], work }, { character: person, work: { ...work, revision: 0 } }]) {
-      serve(overview, 'characters', person.slug, { ...incorrect, intro: '别人的资料', appearances: [] })
-      checkFallback(await ask(q, overview))
-    }
-  }
-  const questions = getStoryGuide(overview).groups[0].questions
-  assert.equal(questions.length, 3)
-  for (const [i, q] of questions.entries()) {
-    serve(overview, 'chapters', chapters[i].slug, { ...page, chapter: chapters[i] })
-    assert.deepEqual((await ask(q, overview)).context.chapterSlugs, [chapters[i].slug])
-  }
-})
-
 test('incomplete world fixtures have no composer; published empty worlds can ask without invented topics', async () => {
   const empty = { ...bebop.overview, work: { ...bebop.overview.work, intro: '' }, storylines: [], characters: [], scenes: [] }
-  const guide = getStoryGuide(empty)
-  assert.equal(guide.opening.question, null)
-  assert.deepEqual(guide.groups, [])
-  assert.deepEqual((await ask('随便的问题', empty)).followUps, [])
+  assert.deepEqual(companionTopics('work', empty.work), [])
   assert.doesNotMatch(renderToStaticMarkup(createElement(WorkPage, { ...empty, search: '?explore=1' })), /<textarea\b|更多问题/)
   const published = { ...empty, work: { ...empty.work, work_id: 'c2cd141e-43ac-4130-804d-afcfb7f07d15' } }
   const markup = renderToStaticMarkup(createElement(WorkPage, { ...published, search: '?explore=1' }))
@@ -367,28 +135,7 @@ test('incomplete world fixtures have no composer; published empty worlds can ask
   assert.doesNotMatch(markup, /aria-label="快捷提问"|可聊 0 篇/)
   const invalid = { ...published, work: { ...published.work, slug: 'missing/edition' } }
   assert.doesNotMatch(renderToStaticMarkup(createElement(WorkPage, { ...invalid, search: '?explore=1' })), /<textarea\b/)
-  const isolated = { ...empty, world_setting: '公开的世界设定。' }, single = getStoryGuide(isolated)
-  const answer = await ask(single.opening.question, isolated)
-  assert.notEqual(single.opening.text, isolated.world_setting)
-  assert.deepEqual(answer.paragraphs, [isolated.world_setting])
-  assert.deepEqual(answer.followUps, [])
   assert.equal(globalThis.fetch.mock.callCount(), 0)
-})
-
-test('a follow-up uses the latest cited scene or character without repeating an earlier question', () => {
-  const { overview } = bebop
-  const scene = overview.scenes[0], person = overview.characters[0]
-  const turn = { revision: overview.work.revision, answer: '', status: 'completed', question: '他们去了哪里？', chapter: scene.chapter_slug, scene: scene.slug,
-    cards: [{ kind: 'scene', href: scene.href }, { kind: 'character', href: person.href }] }
-  const follow = nextStoryQuestions(overview, [turn])
-  assert.ok(follow[0].includes(scene.title))
-  const withFollow = [turn, { ...turn, question: follow[0] }]
-  assert.ok(nextStoryQuestions(overview, withFollow)[0].includes(person.name))
-  const chapter = overview.storylines[0].chapters.find(c => c.slug === turn.chapter)
-  const passageOnly = { ...turn, cards: [{ kind: 'evidence', href: chapter.href + '#reading-first' }] }
-  assert.ok(nextStoryQuestions(overview, [passageOnly])[0].includes(chapter.title))
-  for (const patch of [{ cards: [] }, { status: 'running' }, { cards: [{ kind: 'scene', href: '/another-work' }] }])
-    assert.deepEqual(nextStoryQuestions(overview, [{ ...turn, ...patch }]), [])
 })
 
 test('answer artwork follows cited paragraph anchors, publication revision and named characters', () => {
@@ -503,74 +250,36 @@ test('source panel shows the selected turn’s actual web attempts; only cited p
 
 test('the selected scene offers only questions about this scene and the overview return preserves its position', async () => {
   const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
-  const world = bebop.overview, chapter = world.storylines[0].chapters[0], scene = world.scenes[0]
+  const world = bebop.overview, chapter = { ...world.storylines[0].chapters[0], companion_topics: ['酒吧里那瓶药为什么重要？'] }, scene = world.scenes[0]
   const html = renderToStaticMarkup(createElement(WorkChat, { world, chapter, scene, turns: [], signedIn: true,
     linkTo: href => href, loading: false, controls: { draft: '', mode: 'ready' } }))
   const welcome = html.match(/class="wc-welcome">([\s\S]*?)<\/div>/)[1]
   const shortcuts = html.match(/<nav class="wc-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)[1]
   assert.ok(welcome.includes(scene.title))
-  assert.match(shortcuts, /这场戏里最值得注意的细节/)
+  assert.match(shortcuts, /酒吧里那瓶药为什么重要/)
   assert.doesNotMatch(shortcuts, /换一组|第 2 集/)
   assert.ok(html.includes('chapter=' + chapter.slug + '&amp;scene=' + scene.slug + '#current-scene'))
 })
 
-test('spoiler-protected gap replies render an explicit callout with a one-click allow-spoilers action', async () => {
+test('historical gap prose is readable without a consent action', async () => {
   const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
-  const gapTurn = {
-    id: 'gap-1',
-    question: '故事的背景设定是怎样的？',
-    chapter: 'asteroid-blues',
-    scene: '',
-    status: 'completed',
-    answerStatus: 'gap',
-    answer: '你目前看到的进度里，还没讲到这一块。',
-    cards: [],
-  }
+  const turn = { id: 'old', chapter: '', scene: '', question: '然后呢？',
+    status: 'completed', answerStatus: 'gap', outcome: 'spoiler_blocked', answer: '留个悬念。', cards: [] }
   const html = renderToStaticMarkup(createElement(WorkChat, {
-    world: bebop.overview,
-    chapter: bebop.overview.storylines[0].chapters[0],
-    turns: [gapTurn],
-    signedIn: true,
-    linkTo: href => href,
-    loading: false,
-    controls: { draft: '', mode: 'ready' },
+    world: bebop.overview, turns: [turn], controls: { draft: '', mode: 'ready' }, linkTo: href => href,
   }))
-  assert.match(html, /class="[^"]*\bwc-gap-card\b/)
-  assert.match(html, /防剧透保护/)
-  assert.match(html, /允许剧透重答/)
-  assert.match(html, /其他方式/)
-  assert.match(html, /class="wc-spoiler-toggle"/)
-  assert.match(html, /class="wc-center-bar"/)
-  assert.doesNotMatch(html, /class="wc-head"/)
+  assert.match(html, /留个悬念/)
+  assert.doesNotMatch(html, /wc-gap-card|防剧透|放开范围|允许剧透重答/)
 })
 
-test('Go gap outcomes follow the answer and offer only their own actions', async () => {
-  const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
-  const chapter = bebop.overview.storylines[0].chapters[0]
-  const outcomes = [
-    ['spoiler_blocked', '放开剧透'],
-    ['scope_consent_required', '放开范围并查证'],
-    ['no_evidence', null],
-  ]
-  for (const [outcome, button] of outcomes) {
-    const answer = '我翻了翻，这一处还真没细讲。'
-    const html = renderToStaticMarkup(createElement(WorkChat, {
-      world: bebop.overview, chapter, signedIn: true, linkTo: href => href, loading: false,
-      turns: [{
-        id: outcome, question: '这一幕怎么回事？', chapter: chapter.slug, scene: '',
-        status: 'completed', answer, answerStatus: 'gap', outcome, streamVersion: 1, cards: [],
-      }],
-      controls: { draft: '', mode: 'ready' },
-    }))
-    const turn = html.match(/<article class="wc-turn">([\s\S]*?)<\/article>/)[1]
-    assert.ok(turn.indexOf(answer) >= 0)
-    if (button) {
-      assert.ok(turn.indexOf(button) > turn.indexOf(answer))
-      assert.doesNotMatch(turn, /第 2 集|Stray Dog Strut|允许剧透重答/)
-    } else {
-      assert.doesNotMatch(turn, /也可以挑个镜头|wc-gap-card|放开剧透|放开范围并查证|允许剧透重答/)
-    }
-  }
+test('the live waiting line follows the public lookup and disappears with the first visible text', async () => {
+  const { AnswerProcess } = await vite.ssrLoadModule('/src/features/worlds/answer-process.tsx')
+  const show = patch => renderToStaticMarkup(createElement(AnswerProcess, { turn: { answer: '', status: 'running', ...patch } }))
+  assert.match(show({}), /正在翻小本本对这段剧情/)
+  assert.match(show({ research: [{ status: 'searching', query: '配音' }] }), /正在去扒幕后花絮/)
+  assert.match(show({ research: [{ status: 'searching', query: '作品简介与版本资料' }] }), /正在找资料/)
+  assert.equal(show({ answer: '咦' }), '')
+  assert.equal(show({ status: 'completed' }), '')
 })
 
 test('the latest completed Go turn supplies the contextual follow-ups and failed turns offer retry', async () => {
@@ -591,5 +300,5 @@ test('the latest completed Go turn supplies the contextual follow-ups and failed
   }))
   assert.match(html, /aria-label="接着聊"[\s\S]*阿西莫夫为什么盯着药瓶/)
   assert.doesNotMatch(html, /旧问题不该露出来/)
-  assert.match(html, /这回没聊完。[\s\S]*再试一次/)
+  assert.match(html, /对话暂时加载不出来。[\s\S]*重试/)
 })

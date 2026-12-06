@@ -338,12 +338,10 @@ func TestExplorationStreamReplayAndStop(t *testing.T) {
 		get(local.URL, "", "", 409)
 	}
 	t.Setenv("FOLIO_EXPLORATION_STREAM_ENABLED", "")
-	t.Setenv("FOLIO_EXPLORATION_GO_PERCENT", "0")
-	legacy := a.submit(t, session)
 	historical := eventID()
 	a.exec(t, fixture.InsertLegacyExploreTurn, a.reader, session, historical, job.Version, "旧问题", job.Chapter,
 		job.Scene, "旧回答。", "")
-	for _, legacyID := range []string{legacy, historical} {
+	for _, legacyID := range []string{historical} {
 		read(legacyID, false)
 		legacyStream := openTestExploreStream(t, local.URL+"/api/v1/reader/exploration/"+work+"/turns/"+legacyID+"/events"+query,
 			a.token, a.reader, "", 409)
