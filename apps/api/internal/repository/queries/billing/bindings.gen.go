@@ -62,5 +62,8 @@ var storekitSource string
 var storekitQueries = resources.Statements(storekitSource)
 
 var (
-	RecordStorePurchase = storekitQueries["RecordStorePurchase"]
+	RecordStorePurchase    = storekitQueries["RecordStorePurchase"]
+	BindStoreSubscription  = storekitQueries["BindStoreSubscription"]
+	StoreSubscriptionOwner = storekitQueries["StoreSubscriptionOwner"]
+	RecordStoreRenewal     = storekitQueries["RecordStoreRenewal"]
 )

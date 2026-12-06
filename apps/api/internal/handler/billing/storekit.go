@@ -41,7 +41,7 @@ func StoreNotifications(db *pgxpool.Pool) gin.HandlerFunc {
 			return
 		}
 		switch n.NotificationType {
-		case "REFUND", "REVOKE", "REFUND_REVERSED", "ONE_TIME_CHARGE":
+		case "REFUND", "REVOKE", "REFUND_REVERSED", "ONE_TIME_CHARGE", "SUBSCRIBED", "DID_RENEW", "DID_CHANGE_RENEWAL_PREF", "EXPIRED":
 		default:
 			c.Status(204)
 			return
@@ -67,6 +67,16 @@ func StoreNotifications(db *pgxpool.Pool) gin.HandlerFunc {
 		if reverse || n.NotificationType == "REFUND" || n.NotificationType == "REVOKE" {
 			t.SignedDate = n.SignedDate
 		}
-		storeReply(c, domain.RecordStore(c.Request.Context(), db, t, t.AppAccountToken, reverse))
+		ctx := c.Request.Context()
+		owner, err := domain.StoreNotificationOwner(ctx, db, t)
+		if err != nil {
+			if errors.Is(err, pgx.ErrNoRows) {
+				c.Status(503) // Apple can retry after the initial receipt binds the subscription.
+				return
+			}
+			fail(c, err)
+			return
+		}
+		storeReply(c, domain.RecordStore(ctx, db, t, owner, reverse))
 	}
 }

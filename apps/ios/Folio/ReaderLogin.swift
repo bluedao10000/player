@@ -92,7 +92,9 @@ struct ReaderAccountPanel: View {
   }
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
-      if let user = shelf.user {
+      if !shelf.accountReady {
+        ProgressView("正在准备账户…")
+      } else if let user = shelf.user {
         Text(user.email ?? "读者账户").font(.headline)
         if user.pending {
           Text("首次登录，要带上这台设备的书架和阅读进度吗？")

@@ -151,9 +151,10 @@ func TestSandboxProductsApplyPlanCredits(t *testing.T) {
 			}
 			now := time.Now().UnixMilli()
 			receipt := StoreTransaction{
-				TransactionID: plan.transaction, BundleID: storeBundle, ProductID: storeBundle + "." + plan.name + ".30days",
-				Type: "Non-Renewing Subscription", AppAccountToken: reader, Environment: "Sandbox",
-				Quantity: 1, PurchaseDate: now, SignedDate: now,
+				TransactionID: plan.transaction, OriginalTransactionID: plan.transaction,
+				BundleID: storeBundle, ProductID: subscriptionProductPrefix + plan.name + ".monthly",
+				Type: "Auto-Renewable Subscription", AppAccountToken: reader, Environment: "Sandbox",
+				Quantity: 1, PurchaseDate: now, ExpiresDate: now + 120000, SignedDate: now,
 			}
 			if err := RecordStore(ctx, db, receipt, reader, false); err != nil {
 				t.Fatal(err)
@@ -166,6 +167,53 @@ func TestSandboxProductsApplyPlanCredits(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestStoreSubscriptionRenewalAndUpgrade(t *testing.T) {
+	db := testsupport.Database(t)
+	ctx := context.Background()
+	t.Setenv("STOREKIT_ENVIRONMENT", "Sandbox")
+	var owner, stranger string
+	for _, id := range []*string{&owner, &stranger} {
+		if err := db.QueryRow(ctx, sqltest.CreateStoreReader).Scan(id); err != nil {
+			t.Fatal(err)
+		}
+	}
+	now := time.Now()
+	first := StoreTransaction{TransactionID: "6001", OriginalTransactionID: "6001", BundleID: storeBundle,
+		ProductID: subscriptionProductPrefix + "plus.monthly", Type: "Auto-Renewable Subscription",
+		Environment: "Sandbox", AppAccountToken: owner, Quantity: 1,
+		PurchaseDate: now.Add(-2 * time.Hour).UnixMilli(), ExpiresDate: now.Add(-time.Hour).UnixMilli(), SignedDate: now.UnixMilli()}
+	apply := func(tn StoreTransaction, plan string, wantCredits int) {
+		t.Helper()
+		if err := RecordStore(ctx, db, tn, owner, false); err != nil {
+			t.Fatal(err)
+		}
+		var got string
+		var credits int
+		if err := db.QueryRow(ctx, sqltest.ReadPlanCredits, owner).Scan(&got, &credits); err != nil || got != plan || credits != wantCredits {
+			t.Fatalf("got %s with %d credits (%v)", got, credits, err)
+		}
+	}
+	apply(first, "free", 10)
+	renewal := first
+	renewal.TransactionID, renewal.AppAccountToken = "6002", ""
+	renewal.PurchaseDate, renewal.ExpiresDate = first.ExpiresDate, now.Add(time.Hour).UnixMilli()
+	if bound, err := StoreNotificationOwner(ctx, db, renewal); err != nil || bound != owner {
+		t.Fatal("missing renewal owner", err)
+	}
+	if err := RecordStore(ctx, db, renewal, stranger, false); err == nil {
+		t.Fatal("another reader claimed a renewal")
+	}
+	apply(renewal, "plus", 125)
+	apply(renewal, "plus", 125)
+	upgrade := renewal
+	upgrade.TransactionID, upgrade.ProductID = "6003", subscriptionProductPrefix+"pro.monthly"
+	upgrade.PurchaseDate = now.Add(-time.Minute).UnixMilli()
+	apply(upgrade, "pro", 625)
+	apply(renewal, "pro", 625)
+	upgrade.RevocationDate = now.UnixMilli()
+	apply(upgrade, "free", 10)
 }
 
 func TestLateStoreRestorePreservesBothPaidPeriods(t *testing.T) {

@@ -19,14 +19,22 @@ final class MembershipTests: XCTestCase {
         XCTAssertEqual(membership.products.map(\.id), StoreMembership.identifiers)
         let owner = UUID()
         for product in membership.products {
+            session.clearTransactions()
             let purchase = try await product.purchase(options: [.appAccountToken(owner)])
             guard case .success(.verified(let transaction)) = purchase else {
                 return XCTFail("Expected a verified local transaction for " + product.id)
             }
             XCTAssertEqual(transaction.appAccountToken, owner)
-            XCTAssertEqual(transaction.productType, .nonRenewable)
+            XCTAssertEqual(transaction.productType, .autoRenewable)
+            XCTAssertNotNil(transaction.expirationDate)
             await transaction.finish()
+            var restored: [UInt64] = []
+            for await result in Transaction.currentEntitlements {
+                if case .verified(let entitlement) = result, entitlement.appAccountToken == owner {
+                    restored.append(entitlement.id)
+                }
+            }
+            XCTAssertEqual(restored, [transaction.id])
         }
-        XCTAssertEqual(session.allTransactions().count, 2)
     }
 }

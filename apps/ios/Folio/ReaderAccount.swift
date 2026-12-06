@@ -1,5 +1,6 @@
 import Foundation
 import Security
+import StoreKit
 import SwiftUI
 
 enum AccountError: LocalizedError {
@@ -12,29 +13,23 @@ enum AccountError: LocalizedError {
 }
 
 private enum SessionVault {
-  private static var vaultSuffix: String {
-    #if FOLIO_SANDBOX
-    return ".sandbox"
-    #else
-    return ""
-    #endif
-  }
-  static var query: [String: Any] {
+  static func query(sandbox: Bool) -> [String: Any] {
     [
       kSecClass as String: kSecClassGenericPassword,
-      kSecAttrService as String: (Bundle.main.bundleIdentifier ?? "Folio") + ".reader" + vaultSuffix,
+      kSecAttrService as String: (Bundle.main.bundleIdentifier ?? "Folio") + ".reader" + (sandbox ? ".sandbox" : ""),
       kSecAttrAccount as String: "session",
     ]
   }
-  static func read() -> String? {
-    var q = query
+  static func read(sandbox: Bool) -> String? {
+    var q = query(sandbox: sandbox)
     q[kSecReturnData as String] = true
     var item: CFTypeRef?
     guard SecItemCopyMatching(q as CFDictionary, &item) == errSecSuccess, let data = item as? Data
     else { return nil }
     return String(data: data, encoding: .utf8)
   }
-  static func write(_ value: String?) throws {
+  static func write(_ value: String?, sandbox: Bool) throws {
+    let query = query(sandbox: sandbox)
     guard let value else {
       let status = SecItemDelete(query as CFDictionary)
       guard status == errSecSuccess || status == errSecItemNotFound else {
@@ -128,20 +123,36 @@ struct MemberInfo: Decodable {
   private(set) var token: String?
   var issue: String?
   private let defaults = UserDefaults.standard
-  private let guestKey = "folio.native.shelf.v1"
+  private var guestKey: String { sandbox ? "folio.native.shelf.v1.sandbox" : "folio.native.shelf.v1" }
+  private(set) var sandbox = false
+  private(set) var accountReady = false
   private var cache = Cache()
   private var syncing = false
   private var scheduled: Task<Void, Never>?
   private var membershipRequest = 0
   init() {
     records = Self.restore(Records.self, key: "folio.native.shelf.v1") ?? Records()
-    token = SessionVault.read()
+  }
+  func loadAccountEnvironment() async {
+    guard !accountReady else { return }
+    #if FOLIO_SANDBOX
+    sandbox = true
+    #elseif !FOLIO_DEV
+    if case .verified(let app) = try? await AppTransaction.shared {
+      sandbox = app.environment == .sandbox
+    }
+    #endif
+    records = Self.restore(Records.self, key: guestKey) ?? Records()
+    token = SessionVault.read(sandbox: sandbox)
+    accountReady = true
   }
   private static func restore<T: Decodable>(_ type: T.Type, key: String) -> T? {
     UserDefaults.standard.data(forKey: key).flatMap { try? JSONDecoder().decode(type, from: $0) }
   }
   func call(_ path: String, _ body: [String: Any]? = nil, explorationSession: String? = nil) async throws -> Data {
-    let url = LibraryAPI.accounts.appending(path: "ios-account/" + path)
+    guard accountReady else { throw AccountError.message("账户正在准备，请稍后重试。") }
+    let origin = sandbox ? LibraryAPI.sandboxAccounts : LibraryAPI.origin
+    let url = origin.appending(path: "ios-account/" + path)
     var req = URLRequest(url: url)
     if let explorationSession, var components = URLComponents(url: url, resolvingAgainstBaseURL: false) {
       components.queryItems = [URLQueryItem(name: "session", value: explorationSession)]
@@ -173,7 +184,7 @@ struct MemberInfo: Decodable {
       struct Grant: Decodable { let token: String }
       let value = try JSONDecoder().decode(Grant.self, from: data).token
       guard value.count == 64 else { throw URLError(.cannotParseResponse) }
-      try SessionVault.write(value)
+      try SessionVault.write(value, sandbox: sandbox)
       token = value
     }
     try await refresh()
@@ -218,7 +229,7 @@ struct MemberInfo: Decodable {
     try leave()
   }
   private func leave() throws {
-    try SessionVault.write(nil)
+    try SessionVault.write(nil, sandbox: sandbox)
     scheduled?.cancel()
     token = nil
     user = nil
@@ -226,7 +237,7 @@ struct MemberInfo: Decodable {
     cache = Cache()
     records = Self.restore(Records.self, key: guestKey) ?? Records()
   }
-  private func cacheKey(_ id: String) -> String { "folio.account." + id }
+  private func cacheKey(_ id: String) -> String { "folio.account." + (sandbox ? "sandbox." : "") + id }
   private func payload(_ item: SavedChapter) -> [String: Any] {
     [
       "href": item.canonical, "title": item.title, "work": item.worldTitle,

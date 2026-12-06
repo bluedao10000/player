@@ -1,49 +1,70 @@
 {
   "identifier": "78aa63c8-aeba-4447-b159-d057cc50ac5d",
   "products": [],
-  "nonRenewingSubscriptions": [
+  "nonRenewingSubscriptions": [],
+  "subscriptionGroups": [
     {
-      "displayPrice": "20",
-      "internalID": "334A9912",
-      "localizations": [
+      "id": "C9D04F76",
+      "name": "Folio",
+      "localizations": [],
+      "subscriptions": [
         {
-          "description": "30 天会员",
-          "displayName": "Plus",
-          "locale": "zh_CN"
+          "displayPrice": "99",
+          "internalID": "D5CC86FF",
+          "localizations": [
+            {
+              "description": "按月自动续期会员",
+              "displayName": "Pro",
+              "locale": "zh_CN"
+            },
+            {
+              "description": "Monthly auto-renewable membership",
+              "displayName": "Pro",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "anime.folio.example.pro.monthly",
+          "referenceName": "Pro",
+          "type": "RecurringSubscription",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "recurringSubscriptionPeriod": "P1M",
+          "subscriptionGroupID": "C9D04F76",
+          "adHocOffers": [],
+          "codeOffers": [],
+          "winBackOffers": [],
+          "introductoryOffer": null
         },
         {
-          "description": "30-day membership",
-          "displayName": "Plus",
-          "locale": "en_US"
+          "displayPrice": "20",
+          "internalID": "334A9912",
+          "localizations": [
+            {
+              "description": "按月自动续期会员",
+              "displayName": "Plus",
+              "locale": "zh_CN"
+            },
+            {
+              "description": "Monthly auto-renewable membership",
+              "displayName": "Plus",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "anime.folio.example.plus.monthly",
+          "referenceName": "Plus",
+          "type": "RecurringSubscription",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "recurringSubscriptionPeriod": "P1M",
+          "subscriptionGroupID": "C9D04F76",
+          "adHocOffers": [],
+          "codeOffers": [],
+          "winBackOffers": [],
+          "introductoryOffer": null
         }
-      ],
-      "productID": "com.kmszz.starWiki.plus.30days",
-      "referenceName": "Plus",
-      "type": "NonRenewingSubscription",
-      "familyShareable": false
-    },
-    {
-      "displayPrice": "99",
-      "internalID": "D5CC86FF",
-      "localizations": [
-        {
-          "description": "30 天会员",
-          "displayName": "Pro",
-          "locale": "zh_CN"
-        },
-        {
-          "description": "30-day membership",
-          "displayName": "Pro",
-          "locale": "en_US"
-        }
-      ],
-      "productID": "com.kmszz.starWiki.pro.30days",
-      "referenceName": "Pro",
-      "type": "NonRenewingSubscription",
-      "familyShareable": false
+      ]
     }
   ],
-  "subscriptionGroups": [],
   "settings": {
     "_locale": "zh_CN",
     "_storefront": "CHN",

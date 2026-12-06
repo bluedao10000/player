@@ -24,14 +24,19 @@ var appleRoot []byte
 
 const storeBundle = "com.kmszz.starWiki"
 
+const subscriptionProductPrefix = "anime.folio.example."
+
 var storePlans = map[string]string{storeBundle + ".plus.30days": "plus", storeBundle + ".pro.30days": "pro"}
+var subscriptionPlans = map[string]string{subscriptionProductPrefix + "plus.monthly": "plus", subscriptionProductPrefix + "pro.monthly": "pro"}
 var tradeNumber = regexp.MustCompile(`^[0-9]{1,64}$`)
 var uuidText = regexp.MustCompile("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
 
 type StoreTransaction struct {
 	jwt.RegisteredClaims
 	TransactionID, BundleID, ProductID, AppAccountToken, Environment, Type, Currency string
-	PurchaseDate, SignedDate, RevocationDate, Price                                  int64
+	OriginalTransactionID                                                            string
+	PurchaseDate, SignedDate, RevocationDate, ExpiresDate, Price                     int64
+	IsUpgraded                                                                       bool
 	Quantity                                                                         int
 }
 type StoreNotification struct {
@@ -112,10 +117,25 @@ func AllowedStore(bundle, env string) bool {
 	return env == "Production" && bundle == storeBundle
 }
 func (t *StoreTransaction) validEnvelope() bool {
-	return AllowedStore(t.BundleID, t.Environment) && tradeNumber.MatchString(t.TransactionID) && uuidText.MatchString(t.AppAccountToken) && t.Quantity == 1 && t.PurchaseDate > 0 && t.PurchaseDate <= t.SignedDate && t.Price >= 0
+	return AllowedStore(t.BundleID, t.Environment) && tradeNumber.MatchString(t.TransactionID) && t.Quantity == 1 && t.PurchaseDate > 0 && t.PurchaseDate <= t.SignedDate && t.Price >= 0
 }
+
+func StoreNotificationOwner(ctx context.Context, db *pgxpool.Pool, t StoreTransaction) (string, error) {
+	if t.AppAccountToken != "" || subscriptionPlans[t.ProductID] == "" {
+		return t.AppAccountToken, nil
+	}
+	var owner string
+	err := db.QueryRow(ctx, queries.StoreSubscriptionOwner, t.OriginalTransactionID).Scan(&owner)
+	return owner, err
+}
+
 func RecordStore(ctx context.Context, db *pgxpool.Pool, t StoreTransaction, owner string, reverse bool) error {
-	if !t.validEnvelope() || storePlans[t.ProductID] == "" || t.Type != "Non-Renewing Subscription" || !strings.EqualFold(owner, t.AppAccountToken) {
+	isSubscription := subscriptionPlans[t.ProductID] != "" && t.Type == "Auto-Renewable Subscription"
+	isOneTime := storePlans[t.ProductID] != "" && t.Type == "Non-Renewing Subscription"
+	if !t.validEnvelope() || !uuidText.MatchString(owner) || (!isSubscription && !isOneTime) ||
+		(t.AppAccountToken != "" && !strings.EqualFold(owner, t.AppAccountToken)) ||
+		(isOneTime && t.AppAccountToken == "") ||
+		(isSubscription && (!tradeNumber.MatchString(t.OriginalTransactionID) || t.ExpiresDate <= t.PurchaseDate)) {
 		return ErrConflict
 	}
 	return pgx.BeginFunc(ctx, db, func(tx pgx.Tx) error {
@@ -128,6 +148,29 @@ func RecordStore(ctx context.Context, db *pgxpool.Pool, t StoreTransaction, owne
 			d := time.UnixMilli(t.RevocationDate)
 			revoked = &d
 		}
+		if isSubscription {
+			if t.AppAccountToken == "" {
+				var bound string
+				if err := tx.QueryRow(ctx, queries.StoreSubscriptionOwner, t.OriginalTransactionID).Scan(&bound); err != nil || !strings.EqualFold(bound, owner) {
+					return ErrConflict
+				}
+			} else {
+				tag, err := tx.Exec(ctx, queries.BindStoreSubscription, t.OriginalTransactionID, owner)
+				if err != nil {
+					return err
+				}
+				if tag.RowsAffected() != 1 {
+					return ErrConflict
+				}
+			}
+			tag, err := tx.Exec(ctx, queries.RecordStoreRenewal, t.TransactionID, owner, t.Environment, t.BundleID,
+				t.ProductID, subscriptionPlans[t.ProductID], time.UnixMilli(t.PurchaseDate), time.UnixMilli(t.ExpiresDate), revoked,
+				time.UnixMilli(t.SignedDate), t.Currency, t.Price, reverse, t.OriginalTransactionID, t.IsUpgraded)
+			if err == nil && tag.RowsAffected() != 1 {
+				return ErrConflict
+			}
+			return err
+		}
 		tag, e := tx.Exec(ctx, queries.RecordStorePurchase, t.TransactionID, owner, t.Environment, t.BundleID, t.ProductID, storePlans[t.ProductID], time.UnixMilli(t.PurchaseDate), revoked, time.UnixMilli(t.SignedDate), t.Currency, t.Price, reverse)
 		if e == nil && tag.RowsAffected() != 1 {
 			return ErrConflict
@@ -136,4 +179,4 @@ func RecordStore(ctx context.Context, db *pgxpool.Pool, t StoreTransaction, owne
 	})
 }
 
-func IsStorePlan(id string) bool { return storePlans[id] != "" }
+func IsStorePlan(id string) bool { return storePlans[id] != "" || subscriptionPlans[id] != "" }

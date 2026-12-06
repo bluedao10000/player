@@ -105,17 +105,19 @@ WECHAT_IOS_UNIVERSAL_LINK = https:/$()/已登记域名/已登记路径/
 
 Universal Link 域名需要提供 apple-app-site-association，包含 YOUR_TEAM_ID.com.kmszz.starWiki 和登记的路径。使用 AnimeApp-Prod 签名安装，检查授权后能从微信返回。若已有网页读者账户，先用原登录方式进入并绑定移动微信或 Apple，可延续原书架与会员。
 
-### 新建 App Store 商品
+### App Store 月度订阅
 
-在 com.kmszz.starWiki 对应的 App Store Connect 记录下配置两个非续期订阅，期限由服务端从购买时间计算。中国区目标价格沿用 Web，其他商店在 App 中显示 StoreKit 的本地化价格。
+App Store Connect 的同一个订阅组提供 Plus 和 Pro 月度自动续期商品。发布副本会根据私有站点域名渲染商品 ID。成交价格和币种以 StoreKit 为准，Web 支付宝会员保留原有周期。
 
-| Product ID | 期限 | 中国区目标价 | 本期积分 |
-| --- | --- | --- | --- |
-| com.kmszz.starWiki.plus.30days | 30 天 | ¥20 | 125 |
-| com.kmszz.starWiki.pro.30days | 30 天 | ¥99 | 625 |
+| Product ID 示例 | 周期 | 本期积分 |
+| --- | --- | --- |
+| anime.folio.example.plus.monthly | 1 个月 | 125 |
+| anime.folio.example.pro.monthly | 1 个月 | 625 |
 
 
-使用 App Store Server Notifications V2，将生产通知指向 https://www.folio.example/ios-account/native/store/notifications 。沙盒需单独的可访问部署、数据库和通知地址，建议使用 ios-sandbox.folio.example 单独承接沙盒。deploy/compose.ios-sandbox.yaml 建立独立 PostgreSQL 容器、卷、数据库、网络和 API，API 绑定本机 14421。设置独立的 IOS_SANDBOX_DB_PASSWORD，使用第二个 H5 实例并将 KNOWLEDGE_API_URL 指向 http://127.0.0.1:14421 ，沙盒域名和沙盒通知地址路由到该 H5。Apple 沙盒测试使用 AnimeApp-Sandbox，保留 App Store 商品所属的正式 Bundle ID，通过独立钥匙串条目访问沙盒账户；目录和图像仍从正式内容站读取。在沙盒新建测试读者账户。生产默认只接受 Production。交易验证采用 Apple Root CA G3，检查签名链、应用、环境、商品类型和账户。设备仅在服务端入账成功后结束交易。恢复使用原始购买时间，退款和撤销退款使用已签名事件的先后顺序。
+使用 App Store Server Notifications V2。生产通知投递到正式站的 `/ios-account/native/store/notifications`，沙盒通知投递到独立沙盒域名的同一路径。`deploy/compose.ios-sandbox.yaml` 启动独立的 Reader API、Gin 和 PostgreSQL。配置独立数据库密码和测试邮件，把沙盒 HTTPS 入口的 `/ios-account/` 转发到本机端口 14420。TestFlight 和 `AnimeApp-Sandbox` 使用独立账户服务和钥匙串，目录与图像继续读取正式内容站。
+
+服务端校验 Apple 签名、环境、商品类型、读者与原始交易 ID 的绑定。每笔初购与续费按 Apple 签名的购买时间和到期时间发放当期额度。恢复和通知重放沿用同一交易 ID，退款和撤销退款按签名事件顺序处理。测试两档时用两个独立测试账户，以免订阅组的升降档时点影响单档结果。
 
 ### 本地验收范围
 

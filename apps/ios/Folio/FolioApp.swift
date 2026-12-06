@@ -24,6 +24,7 @@ struct FolioApp: App {
         }.tabItem { Label("我的", systemImage: "bookmark") }
       }.environment(shelf).environment(store).tint(violet).preferredColorScheme(.dark)
         .task(id: phase) {
+          await shelf.loadAccountEnvironment()
           if phase == .active && shelf.token != nil {
             do {
               try await shelf.flush()

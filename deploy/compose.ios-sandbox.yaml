@@ -31,5 +31,16 @@ services:
       AUTH_RESEND_API_KEY: ${IOS_SANDBOX_RESEND_KEY:-}
       AUTH_EMAIL_FROM: ${IOS_SANDBOX_EMAIL_FROM:-}
     ports: ["127.0.0.1:14421:4311"]
+  reader-api:
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      target: reader-api
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      KNOWLEDGE_API_URL: http://api:4311
+      READER_API_HOST: 0.0.0.0
+    ports: ["127.0.0.1:14420:4310"]
 volumes:
   sandbox-db:
