@@ -90,6 +90,7 @@ struct ReaderState: Codable {
 }
 struct MemberInfo: Decodable {
   let plan, periodEnd: String
+  let periodStart: String?
   let credits: Int
   struct StoreOrder: Decodable, Identifiable {
     let id, plan, purchased_at: String
@@ -99,6 +100,11 @@ struct MemberInfo: Decodable {
   }
   let storeOrders: [StoreOrder]?
   let usedMicro: Int64
+  struct CreditUsage: Decodable, Identifiable {
+    let id, reason, recordedAt: String
+    let microcredits: Int64
+  }
+  let creditUsage: [CreditUsage]?
   struct Plan: Decodable { let id: String; let credits: Int }
   let plans: [Plan]?
 }
@@ -126,6 +132,7 @@ struct MemberInfo: Decodable {
   private var cache = Cache()
   private var syncing = false
   private var scheduled: Task<Void, Never>?
+  private var membershipRequest = 0
   init() {
     records = Self.restore(Records.self, key: "folio.native.shelf.v1") ?? Records()
     token = SessionVault.read()
@@ -186,7 +193,14 @@ struct MemberInfo: Decodable {
       persist()
       schedule()
     }
-    member = try JSONDecoder().decode(MemberInfo.self, from: try await call("membership"))
+    try await refreshMembership()
+  }
+  func refreshMembership() async throws {
+    guard token != nil else { return }
+    membershipRequest += 1
+    let request = membershipRequest
+    let summary = try JSONDecoder().decode(MemberInfo.self, from: try await call("membership"))
+    if request == membershipRequest { member = summary }
   }
   func decide(_ merge: Bool) async throws {
     let guest = Self.restore(Records.self, key: guestKey) ?? Records()

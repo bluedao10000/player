@@ -100,7 +100,11 @@ func Enqueue(ctx context.Context, db *pgxpool.Pool, scope Scope, id string, in R
 		if e := readerquota.Reserve(ctx, tx, scope.Reader); e != nil {
 			return e
 		}
-		tag, e := tx.Exec(ctx, q.StoryBranches["Enqueue"], v.Branch.pk, in.ID, *in.ExpectedRevision, in.Question, in.SourceTurnID)
+		creditPeriod, e := readerquota.CreditPeriod(ctx, tx, scope.Reader)
+		if e != nil {
+			return e
+		}
+		tag, e := tx.Exec(ctx, q.StoryBranches["Enqueue"], v.Branch.pk, in.ID, *in.ExpectedRevision, in.Question, in.SourceTurnID, creditPeriod)
 		if e != nil {
 			return e
 		}

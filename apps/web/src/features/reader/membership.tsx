@@ -9,14 +9,22 @@ type Order = {
   amount_fen: number
   status: 'paid' | 'closed' | 'pending' | 'refunded'
 }
+type CreditUsage = {
+  id: string
+  reason: 'exploration' | 'story_scene'
+  microcredits: number
+  recordedAt: string
+}
 type Summary = {
   enabled: boolean
   plan: PlanId
   periodEnd: string
+  periodStart: string
   credits: number
   usedMicro: number
   plans: Plan[]
   orders: Order[]
+  creditUsage?: CreditUsage[]
 }
 const names = { free: 'Free', plus: 'Plus', pro: 'Pro' }
 const states = {
@@ -27,6 +35,11 @@ const states = {
 }
 const amount = (fen: number) =>
   '¥' + (fen / 100).toLocaleString('zh-CN', { maximumFractionDigits: 2 })
+const creditTime = new Intl.DateTimeFormat('zh-CN', {
+  dateStyle: 'short',
+  timeStyle: 'short',
+  timeZone: 'Asia/Shanghai',
+})
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -53,6 +66,7 @@ export function Membership({ readerId }: { readerId: string }) {
   const [issue, setIssue] = useState('')
   const [selected, setSelected] = useState<Plan>()
   const [plansOpen, setPlansOpen] = useState(false)
+  const [creditsOpen, setCreditsOpen] = useState(false)
   const [ordersOpen, setOrdersOpen] = useState(
     () =>
       typeof location !== 'undefined' &&
@@ -64,23 +78,28 @@ export function Membership({ readerId }: { readerId: string }) {
   useEffect(() => {
     let active = true
     let timer: ReturnType<typeof setTimeout> | undefined
+    let revision = 0
     let checks = 0
     async function load() {
+      clearTimeout(timer)
+      const current = ++revision
       try {
         const next: Summary = await request('membership')
-        if (!active) return
+        if (!active || current !== revision) return
         setData(next)
         setIssue('')
         if (next.orders.some((o) => o.status === 'pending') && checks++ < 12)
           timer = setTimeout(load, 5000)
       } catch {
-        if (active) setIssue('会员信息暂时加载不出来。')
+        if (active && current === revision) setIssue('会员信息暂时加载不出来。')
       }
     }
     void load()
+    window.addEventListener('focus', load)
     return () => {
       active = false
       clearTimeout(timer)
+      window.removeEventListener('focus', load)
     }
   }, [readerId, retry])
 
@@ -151,6 +170,45 @@ export function Membership({ readerId }: { readerId: string }) {
           </div>
 
           <div className="me-drawers">
+            <div className="me-drawer">
+              <button
+                type="button"
+                className="me-expand-trigger"
+                aria-expanded={creditsOpen}
+                onClick={() => {
+                  if (!creditsOpen) setRetry((r) => r + 1)
+                  setCreditsOpen(!creditsOpen)
+                }}
+              >
+                <span>本期积分明细</span>
+                <Chevron open={creditsOpen} />
+              </button>
+              {creditsOpen && (
+                <div className="me-drawer-body">
+                  <p className="me-credits-meta">每次成功生成的问答或续写消耗 1 积分。</p>
+                  <ul className="me-order-list">
+                    {data.creditUsage?.map((entry) => (
+                      <li key={entry.id}>
+                        <span>
+                          <b>{entry.reason === 'story_scene' ? '剧情续写' : 'AI 剧情问答'}</b>
+                          {' · '}
+                          {creditTime.format(new Date(entry.recordedAt))}
+                        </span>
+                        <span>−{(entry.microcredits / 1000000).toLocaleString('zh-CN')}</span>
+                      </li>
+                    ))}
+                    <li>
+                      <span>
+                        <b>本期额度</b>
+                        {' · '}
+                        {creditTime.format(new Date(data.periodStart))}
+                      </span>
+                      <span>+{data.credits.toLocaleString('zh-CN')}</span>
+                    </li>
+                  </ul>
+                </div>
+              )}
+            </div>
             <div className="me-drawer">
               <button
                 type="button"

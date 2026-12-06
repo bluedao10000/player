@@ -55,7 +55,7 @@ JOIN exploration_turns s ON s.run_id=t.source_run
 WHERE ($2::uuid IS NULL OR (b.id,t.id)=($2,$3::uuid)) ORDER BY o.depth DESC,t.revision
 
 -- name: Enqueue
-INSERT INTO story_scene_jobs(branch_pk,id,expected_revision,question,source_turn_id) VALUES ($1,$2,$3,$4,$5)
+INSERT INTO story_scene_jobs(branch_pk,id,expected_revision,question,source_turn_id,credit_period_start) VALUES ($1,$2,$3,$4,$5,$6)
 ON CONFLICT DO NOTHING
 
 -- name: Status

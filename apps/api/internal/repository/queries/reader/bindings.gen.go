@@ -116,8 +116,9 @@ var quotaSource string
 var quotaQueries = resources.Statements(quotaSource)
 
 var (
-	ReaderAIQuota   = quotaQueries["ReaderAIQuota"]
-	UseReaderAITurn = quotaQueries["UseReaderAITurn"]
+	ReaderAIQuota      = quotaQueries["ReaderAIQuota"]
+	UseReaderAITurn    = quotaQueries["UseReaderAITurn"]
+	ReaderCreditPeriod = quotaQueries["ReaderCreditPeriod"]
 )
 
 //go:embed wechat.queries

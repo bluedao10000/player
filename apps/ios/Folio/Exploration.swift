@@ -331,6 +331,7 @@ private struct ExplorationConversation<Reading: View>: View {
           explorationSession: history?.sessionId ?? selected ?? context.session)
         try Task.checkCancellation()
         let value = try JSONDecoder().decode(ExplorationHistory.self, from: data)
+        let runningID = running?.id
         history = value
         positionSaved = true
         if let attempt, value.turns.contains(where: { $0.id == attempt.id }) {
@@ -338,6 +339,9 @@ private struct ExplorationConversation<Reading: View>: View {
           draft = ""
         }
         if attempt == nil { issue = nil }
+        if let runningID, value.turns.contains(where: { $0.id == runningID && $0.status == .completed }) {
+          try? await shelf.refreshMembership()
+        }
         guard value.turns.contains(where: { $0.status == .running }) else { return }
         try await Task.sleep(for: .seconds(1.5))
       } catch is CancellationError {

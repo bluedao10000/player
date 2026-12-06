@@ -331,9 +331,13 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 			if err := readerquota.Reserve(ctx, tx, reader); err != nil {
 				return err
 			}
+			creditPeriod, err := readerquota.CreditPeriod(ctx, tx, reader)
+			if err != nil {
+				return err
+			}
 			var run string
 			err = tx.QueryRow(ctx, q.Exploration["Submit"], reader, work, session.ID, in.ID, in.Question, chapter, scene, version,
-				anchor, engine, "conservative", in.AllowSpoilers, hash[:], effectiveChapter, effectiveScene, members).Scan(&run)
+				anchor, engine, "conservative", in.AllowSpoilers, hash[:], effectiveChapter, effectiveScene, members, creditPeriod).Scan(&run)
 			if errors.Is(err, pgx.ErrNoRows) {
 				return errTurnConflict
 			}
@@ -350,6 +354,10 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 	})
 	if errors.Is(err, readerquota.ErrExhausted) {
 		fail(c, 429, "今天的对话次数已用完，北京时间零点恢复。")
+		return
+	}
+	if errors.Is(err, readerquota.ErrCreditsExhausted) {
+		fail(c, http.StatusPaymentRequired, "本期可用积分不足。正在生成的内容会暂占积分，可在「我的」查看余额。")
 		return
 	}
 	if errors.Is(err, errTurnConflict) {

@@ -61,6 +61,9 @@ var explorationRuntimeSchema string
 //go:embed 082_exploration_events.sql
 var explorationEventsSchema string
 
+//go:embed 083_reader_credit_usage.sql
+var readerCreditUsageSchema string
+
 func executeSQL(statement string) func(*gorm.DB) error {
 	return func(tx *gorm.DB) error { return tx.Exec(statement).Error }
 }
@@ -119,6 +122,7 @@ func versions() []migration {
 		migration{"080.sql", executeSQL(readerAIQuotaSchema)},
 		migration{"081.sql", executeSQL(explorationRuntimeSchema)},
 		migration{"082.sql", executeSQL(explorationEventsSchema)},
+		migration{"083.sql", executeSQL(readerCreditUsageSchema)},
 	)
 }
 

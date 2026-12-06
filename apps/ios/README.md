@@ -119,4 +119,6 @@ Universal Link 域名需要提供 apple-app-site-association，包含 YOUR_TEAM_
 
 ### 本地验收范围
 
+通过 Xcode 在真机运行 `AnimeApp-Sandbox` 时，可在运行方案的环境变量中设置 `FOLIO_SANDBOX_ACCOUNT_URL`，指向已部署的 HTTPS 沙盒账户服务。沙盒方案使用正式 Bundle ID 和独立的账户钥匙串。
+
 根目录运行 npm run check，并运行[运维手册中的隔离 PostgreSQL 测试](../../docs/运维手册.md#隔离回归)。测试环境保留数据库连接参数，取消本地 MATCH_AI_PROVIDER 与 TYPESAFE_API_KEY 的覆盖可使匹配测试使用其内置服务。使用 AnimeApp-Dev 连接本机 H5 和 Gin，执行 ⌘U。StoreTests 覆盖两档会员购买，检查交易绑定的读者 UUID。服务端验签、重投、退款和权益期限另有 Go / PostgreSQL 测试。本地 StoreKit 测试收据与 App Store 沙盒签名相互独立。最终真机验收需要在已登记的微信客户端、真实 Apple 账号和已配置商品的 Apple 沙盒中完成。

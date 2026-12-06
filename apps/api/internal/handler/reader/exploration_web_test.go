@@ -56,7 +56,7 @@ func TestSearchSnapshotAndAnswerCard(t *testing.T) {
 		t.Fatal(err)
 	}
 	job := exploreJob{Work: work}
-	if _, err = db.Exec(ctx, q.Exploration["Submit"], reader, work, session, eventID(), "邮局原著作者是哪位？", chapter, "", version, "", nil, nil, nil, nil, nil, nil, nil); err != nil {
+	if _, err = db.Exec(ctx, q.Exploration["Submit"], reader, work, session, eventID(), "邮局原著作者是哪位？", chapter, "", version, "", nil, nil, nil, nil, nil, nil, nil, nil); err != nil {
 		t.Fatal(err)
 	}
 	if err = db.QueryRow(ctx, q.Exploration["Claim"], reader, work, session).Scan(&job.Run, &job.Question, &job.Chapter, &job.Scene, &job.version, &job.anchor, &job.attempt, &job.WorkTitle, &job.Edition, &job.AllowSpoilers); err != nil {

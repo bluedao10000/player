@@ -82,6 +82,8 @@ import SwiftUI
 struct MembershipPanel: View {
   @Environment(Shelf.self) private var shelf
   @Environment(StoreMembership.self) private var store
+  @State private var creditsOpen = false
+  @State private var creditsIssue: String?
   // 付费档写「Plus 会员」「Pro 会员」，免费档只写「Free」。
   private var planTitle: String {
     let plan = shelf.member?.plan ?? shelf.user?.plan ?? "free"
@@ -100,6 +102,15 @@ struct MembershipPanel: View {
         if let end = try? Date(m.periodEnd, strategy: .iso8601) {
           Text("有效期至 " + end.formatted(date: .abbreviated, time: .omitted)).foregroundStyle(
             .secondary)
+        }
+        DisclosureGroup("本期积分明细", isExpanded: $creditsOpen) {
+          Text("每次成功生成的问答或续写消耗 1 积分。").font(.footnote).foregroundStyle(.secondary)
+          if let creditsIssue { Text(creditsIssue).font(.footnote).foregroundStyle(.secondary) }
+          ForEach(m.creditUsage ?? []) { entry in
+            creditRow(entry.reason == "story_scene" ? "剧情续写" : "AI 剧情问答",
+              at: entry.recordedAt, value: "−" + (Double(entry.microcredits) / 1e6).formatted())
+          }
+          creditRow("本期额度", at: m.periodStart, value: "+" + m.credits.formatted())
         }
       }
       Text(planNote).font(.footnote)
@@ -125,6 +136,30 @@ struct MembershipPanel: View {
       if let msg = store.message { Text(msg).font(.footnote) }
       if store.products.count < 2 { Button("重试") { Task { await store.load() } } }
       Button("恢复购买") { Task { await store.restore(shelf) } }.disabled(store.busy)
-    }.task { await store.load() }
+    }
+    .task { await store.load() }
+    .task(id: creditsOpen) {
+      do {
+        try await shelf.refreshMembership()
+        creditsIssue = nil
+      } catch is CancellationError {
+      } catch {
+        creditsIssue = "积分明细暂时无法刷新。"
+      }
+    }
+  }
+
+  private func creditRow(_ title: String, at timestamp: String?, value: String) -> some View {
+    HStack {
+      VStack(alignment: .leading) {
+        Text(title)
+        if let timestamp, let date = try? Date(timestamp, strategy: .iso8601) {
+          Text(date.formatted(date: .numeric, time: .shortened))
+            .font(.caption).foregroundStyle(.secondary)
+        }
+      }
+      Spacer()
+      Text(value).monospacedDigit()
+    }.frame(maxWidth: .infinity)
   }
 }

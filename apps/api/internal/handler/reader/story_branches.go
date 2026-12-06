@@ -71,6 +71,8 @@ func branchResponse(c *gin.Context, data any, err error) {
 		c.JSON(200, data)
 	case errors.Is(err, readerquota.ErrExhausted):
 		fail(c, 429, "今天的对话次数已用完，北京时间零点恢复。")
+	case errors.Is(err, readerquota.ErrCreditsExhausted):
+		fail(c, http.StatusPaymentRequired, "本期可用积分不足。正在生成的内容会暂占积分，可在「我的」查看余额。")
 	case errors.Is(err, domain.ErrNotEnabled):
 		fail(c, 403, "续写功能暂时不可用。")
 	case errors.Is(err, pgx.ErrNoRows):

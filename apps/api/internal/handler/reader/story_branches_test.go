@@ -1,6 +1,7 @@
 package reader
 
 import (
+	billingquery "anime-agent/api/internal/repository/queries/billing"
 	q "anime-agent/api/internal/repository/queries/reader"
 	"anime-agent/api/internal/service/exploration"
 	"anime-agent/api/internal/service/knowledge"
@@ -81,7 +82,7 @@ func TestReaderStoryBranchLifecycle(t *testing.T) {
 	call(owner, "POST", "/sessions", map[string]string{"id": eventID()}, 200, &other)
 	call(owner, "GET", path+"?session="+other.SessionID, nil, 404, nil)
 	src := eventID()
-	if _, e := db.Exec(ctx, q.Exploration["Submit"], owner.id, "tidepost", session.SessionID, src, "来源", "night-courier", "", root.Branch.Version, "", nil, nil, nil, nil, nil, nil, nil); e != nil {
+	if _, e := db.Exec(ctx, q.Exploration["Submit"], owner.id, "tidepost", session.SessionID, src, "来源", "night-courier", "", root.Branch.Version, "", nil, nil, nil, nil, nil, nil, nil, nil); e != nil {
 		t.Fatal(e)
 	}
 	var run, question, chapter, scene, anchor, title, edition string
@@ -174,6 +175,18 @@ func TestReaderStoryBranchLifecycle(t *testing.T) {
 	t.Setenv("FOLIO_STORY_RUNTIME_VARIANT", "foundation-v1")
 	if made.State.Understanding != nil || dispatched.Load() != 1 || made.Branch.Revision != 1 || made.State.Memories["ticket"].Quote != "凛收起车票。" {
 		t.Fatal(made)
+	}
+	var membership struct {
+		UsedMicro   int
+		CreditUsage []struct{ Reason string }
+	}
+	var summary []byte
+	if err := db.QueryRow(ctx, billingquery.PlanSummary, owner.id, false).Scan(&summary); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(summary, &membership); err != nil || membership.UsedMicro != 1000000 ||
+		len(membership.CreditUsage) != 1 || membership.CreditUsage[0].Reason != "story_scene" {
+		t.Fatalf("unexpected scene credit charge: %s (%v)", summary, err)
 	}
 	var history struct{ Turns []domain.Turn }
 	child := eventID()

@@ -136,6 +136,38 @@ func TestStoreReceiptPeriods(t *testing.T) {
 	}
 }
 
+func TestSandboxProductsApplyPlanCredits(t *testing.T) {
+	db := testsupport.Database(t)
+	ctx := context.Background()
+	t.Setenv("STOREKIT_ENVIRONMENT", "Sandbox")
+	for _, plan := range []struct {
+		name, transaction string
+		credits           int
+	}{{"plus", "123460", 125}, {"pro", "123461", 625}} {
+		t.Run(plan.name, func(t *testing.T) {
+			var reader string
+			if err := db.QueryRow(ctx, sqltest.CreateStoreReader).Scan(&reader); err != nil {
+				t.Fatal(err)
+			}
+			now := time.Now().UnixMilli()
+			receipt := StoreTransaction{
+				TransactionID: plan.transaction, BundleID: storeBundle, ProductID: storeBundle + "." + plan.name + ".30days",
+				Type: "Non-Renewing Subscription", AppAccountToken: reader, Environment: "Sandbox",
+				Quantity: 1, PurchaseDate: now, SignedDate: now,
+			}
+			if err := RecordStore(ctx, db, receipt, reader, false); err != nil {
+				t.Fatal(err)
+			}
+			var got string
+			var credits int
+			if err := db.QueryRow(ctx, sqltest.ReadPlanCredits, reader).Scan(&got, &credits); err != nil ||
+				got != plan.name || credits != plan.credits {
+				t.Fatalf("got %s with %d credits (%v)", got, credits, err)
+			}
+		})
+	}
+}
+
 func TestLateStoreRestorePreservesBothPaidPeriods(t *testing.T) {
 	db := testsupport.Database(t)
 	ctx := context.Background()

@@ -284,6 +284,72 @@ func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 	}
 }
 
+func TestExplorationCreditsAcrossSessions(t *testing.T) {
+	a := newExplorationTestAPI(t, true)
+	a.exec(t, fixture.SingleFreeCredit)
+	const work = "tidepost"
+	initial := exploreTestResponse(t, a.request("GET", work, exploreInput{}), 200)
+	second := exploreTestResponse(t, a.request("POST", work+"/sessions", exploreInput{ID: eventID()}), 200)
+	paths := []string{work + "?session=" + initial.SessionID, work + "?session=" + second.SessionID}
+	questions := []exploreInput{{ID: eventID(), Question: "第一条"}, {ID: eventID(), Question: "第二条"}}
+	var responses [2]*httptest.ResponseRecorder
+	var requests sync.WaitGroup
+	for i := range paths {
+		requests.Go(func() { responses[i] = a.request("POST", paths[i], questions[i]) })
+	}
+	requests.Wait()
+	accepted, rejected := 0, 1
+	if responses[1].Code == 200 {
+		accepted, rejected = 1, 0
+	}
+	exploreTestResponse(t, responses[accepted], 200)
+	if responses[rejected].Code != http.StatusPaymentRequired {
+		t.Fatalf("second reservation returned %d: %s", responses[rejected].Code, responses[rejected].Body)
+	}
+	assertMembership := func(used int, operation string) {
+		t.Helper()
+		req := httptest.NewRequest("GET", "/api/v1/reader/membership", nil)
+		req.Header.Set("Authorization", "Bearer "+a.token)
+		req.Header.Set("X-Reader-ID", a.reader)
+		response := httptest.NewRecorder()
+		a.router.ServeHTTP(response, req)
+		var summary struct {
+			Credits, UsedMicro int
+			CreditUsage        []struct {
+				ID, Reason   string
+				Microcredits int
+			}
+		}
+		if err := json.Unmarshal(response.Body.Bytes(), &summary); response.Code != 200 || err != nil ||
+			summary.Credits != 1 || summary.UsedMicro != used || len(summary.CreditUsage) != used/1000000 {
+			t.Fatalf("unexpected membership: %d %s (%v)", response.Code, response.Body, err)
+		}
+		if used > 0 {
+			entry := summary.CreditUsage[0]
+			if entry.ID != operation || entry.Reason != "exploration" || entry.Microcredits != used {
+				t.Fatalf("unexpected ledger entry: %+v", entry)
+			}
+		}
+	}
+	assertMembership(0, "")
+	interrupt := strings.Replace(paths[accepted], "?", "/interrupt?", 1)
+	exploreTestResponse(t, a.request("POST", interrupt, exploreInput{ID: questions[accepted].ID}), 200)
+	assertMembership(0, "")
+
+	exploreTestResponse(t, a.request("POST", paths[rejected], questions[rejected]), 200)
+	runtime := NewExplorationRuntime(a.db, 1, nil)
+	job := explTestClaim(t, a, runtime)
+	turn := explTestExecution(t, a, runtime, job)
+	if err := turn.Publish("成功回答", nil, nil); err != nil {
+		t.Fatal(err)
+	}
+	if err := turn.finish(a.ctx, TurnResult{Outcome: "local_answer", AnswerStatus: "full"}); err != nil {
+		t.Fatal(err)
+	}
+	exploreTestResponse(t, a.request("POST", paths[rejected], questions[rejected]), 200)
+	assertMembership(1000000, a.state(t, questions[rejected].ID).run)
+}
+
 func TestExplorationRuntimeUpgradeLegacyNullRows(t *testing.T) {
 	a := newExplorationTestAPI(t, true)
 	initial := exploreTestResponse(t, a.request("GET", "tidepost", exploreInput{}), 200)

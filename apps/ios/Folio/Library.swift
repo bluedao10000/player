@@ -71,6 +71,10 @@ enum LibraryAPI {
 
     static let accounts: URL = {
         #if FOLIO_SANDBOX
+        if let override = ProcessInfo.processInfo.environment["FOLIO_SANDBOX_ACCOUNT_URL"],
+           let url = URL(string: override), url.scheme == "https", url.host != nil {
+            return url
+        }
         return URL(string: "https://ios-sandbox.folio.example")!
         #else
         return origin

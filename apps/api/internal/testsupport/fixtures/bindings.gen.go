@@ -87,6 +87,7 @@ var (
 	ExpireExploreRuntimeLease           = exploration_runtimeQueries["ExpireExploreRuntimeLease"]
 	ExploreRuntimeReceipt               = exploration_runtimeQueries["ExploreRuntimeReceipt"]
 	ExploreRuntimeQuota                 = exploration_runtimeQueries["ExploreRuntimeQuota"]
+	SingleFreeCredit                    = exploration_runtimeQueries["SingleFreeCredit"]
 	ExploreRuntimeProgressReceipt       = exploration_runtimeQueries["ExploreRuntimeProgressReceipt"]
 	ExploreRuntimeAbandonedPresentation = exploration_runtimeQueries["ExploreRuntimeAbandonedPresentation"]
 	ExploreRuntimeListeners             = exploration_runtimeQueries["ExploreRuntimeListeners"]

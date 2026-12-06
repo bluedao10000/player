@@ -1,6 +1,9 @@
 -- name: PlanSummary
 SELECT jsonb_build_object('enabled',$2::boolean,'periodStart',period_start,'periodEnd',period_end,
  'plan',plan,'credits',credits,'usedMicro',coalesce((SELECT sum(microcredits) FROM reader_credit_usage WHERE reader_id=m.reader_id AND period_start=m.period_start),0),
+ 'creditUsage',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',operation_id,'microcredits',microcredits,
+    'reason',reason,'recordedAt',recorded_at) ORDER BY recorded_at DESC,operation_id DESC),'[]')
+    FROM reader_credit_usage WHERE reader_id=m.reader_id AND period_start=m.period_start),
  'plans',(SELECT jsonb_agg(jsonb_build_object('id',id,'fen',price_fen,'credits',credits) ORDER BY price_fen) FROM reader_plans),
  'storeOrders',(SELECT coalesce(jsonb_agg(to_jsonb(x) ORDER BY x.purchased_at DESC),'[]') FROM
  (SELECT transaction_id AS id,plan,purchased_at,currency,price_milli,revoked_at IS NOT NULL AS refunded
