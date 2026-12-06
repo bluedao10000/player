@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 @main
@@ -149,33 +150,288 @@ struct DirectoryView: View {
 
 struct MyShelf: View {
   @Environment(Shelf.self) private var shelf
+  @Environment(StoreMembership.self) private var store
+  @State private var presentedSheet: ProfileSheet?
+  @State private var moreReading = false
+  @State private var manageSubscriptions = false
+  @State private var pendingManageSubscriptions = false
+  @State private var confirmSignOut = false
+  @State private var signingOut = false
+  @State private var restoreMessage: String?
+
+  private enum ProfileSheet: Hashable, Identifiable {
+    case membership, credits, account(String)
+    var id: Self { self }
+  }
+
+  private var reader: ReaderState? {
+    guard let reader = shelf.user, !reader.pending else { return nil }
+    return reader
+  }
+
   var body: some View {
     ScrollView {
-      VStack(alignment: .leading, spacing: 26) {
-        ReaderAccountPanel()
-        if !shelf.records.recent.isEmpty {
-          ReaderSection(title: "继续阅读") {
-            ForEach(shelf.records.recent) { item in
+      VStack(alignment: .leading, spacing: 12) {
+        if let reader {
+          MembershipHero(reader: reader, openMembership: { presentedSheet = .membership },
+            openCredits: { presentedSheet = .credits })
+        } else {
+          ReaderAccountPanel()
+        }
+        if let latest = shelf.records.recent.first {
+          continueReading(latest)
+        }
+        bookshelf
+        settings
+      }
+      .frame(maxWidth: 600)
+      .padding(.horizontal, 18).padding(.top, 6).padding(.bottom, 36)
+      .frame(maxWidth: .infinity)
+    }
+    .navigationTitle("我的")
+    .navigationBarTitleDisplayMode(.large)
+    .background(ink.ignoresSafeArea())
+    .sheet(item: $presentedSheet, onDismiss: {
+      if pendingManageSubscriptions {
+        pendingManageSubscriptions = false
+        manageSubscriptions = true
+      }
+    }) { sheet in
+      switch sheet {
+      case .membership:
+        MembershipSheet(onManageSubscriptions: {
+          pendingManageSubscriptions = true
+          presentedSheet = nil
+        })
+      case .credits: CreditsSheet()
+      case .account(let readerID): AccountLinkingSheet(readerID: readerID)
+      }
+    }
+    .manageSubscriptionsSheet(isPresented: $manageSubscriptions)
+    .onChange(of: reader?.id) {
+      pendingManageSubscriptions = false
+      presentedSheet = nil
+      moreReading = false
+      restoreMessage = nil
+    }
+  }
+
+  private func continueReading(_ latest: SavedChapter) -> some View {
+    ReaderSection(title: "继续阅读") {
+      NavigationLink(value: latest.page) {
+        FeaturedReadingCard(item: latest)
+      }
+      .accessibilityLabel(latest.title)
+      .accessibilityValue(readingDetail(latest))
+      .accessibilityIdentifier("continue-reading")
+      .buttonStyle(.plain)
+
+      let previous = shelf.records.recent.dropFirst()
+      if !previous.isEmpty {
+        VStack(spacing: 0) {
+          Button {
+            moreReading.toggle()
+          } label: {
+            EditorialRow(title: "更多阅读记录", icon: "clock", detail: "\(previous.count) 篇",
+              detailAtTrailingEdge: true,
+              accessory: moreReading ? "chevron.up" : "chevron.down")
+          }
+          .buttonStyle(.plain)
+          .accessibilityValue(moreReading ? "已展开" : "已折叠")
+          if moreReading {
+            ForEach(previous) { item in
+              EditorialDivider(leading: 56)
               NavigationLink(value: item.page) {
-                EntryRow(title: item.title, subtitle: item.worldTitle)
-              }.accessibilityIdentifier(
-                item.id == shelf.records.recent.first?.id ? "continue-reading" : "continue-\(item.id)")
+                EditorialRow(title: item.title, icon: "book", detail: readingDetail(item))
+              }
+              .accessibilityLabel(item.title)
+              .accessibilityValue(readingDetail(item))
+              .accessibilityIdentifier("continue-\(item.id)")
+              .buttonStyle(.plain)
             }
           }
         }
-        ReaderSection(title: "我的书架") {
-          if shelf.records.saved.isEmpty {
-            Text("阅读时轻点书签，就能把章节加入书架。").foregroundStyle(.secondary)
-          }
-          ForEach(shelf.records.saved) { item in
-            let position = shelf.records.recent.first { $0.id == item.id }
+        .editorialCard()
+      }
+    }
+  }
+
+  private var bookshelf: some View {
+    let saved = shelf.records.saved
+    return ReaderSection(title: "我的书架", count: saved.isEmpty ? nil : saved.count) {
+      if saved.isEmpty {
+        VStack(spacing: 10) {
+          EditorialIcon(name: "bookmark.fill", size: 44)
+          Text("阅读时轻点书签，就能把章节加入书架。")
+            .font(.subheadline).foregroundStyle(.secondary)
+            .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 16).padding(.vertical, 20)
+        .editorialCard()
+      } else {
+        let positions = Dictionary(shelf.records.recent.map { ($0.id, $0) },
+          uniquingKeysWith: { first, _ in first })
+        VStack(spacing: 0) {
+          ForEach(saved) { item in
+            if item.id != saved.first?.id { EditorialDivider(leading: 56) }
+            let position = positions[item.id]
             NavigationLink(value: (position ?? item).page) {
-              EntryRow(title: item.title, subtitle: item.worldTitle)
+              EditorialRow(title: item.title, icon: "bookmark",
+                detail: readingDetail(item, percent: position?.readingPercent))
             }
+            .buttonStyle(.plain)
           }
         }
-      }.padding(20)
-    }.navigationTitle("我的").frame(maxWidth: .infinity, maxHeight: .infinity)
-      .background(ink).buttonStyle(.plain)
+        .editorialCard()
+      }
+    }
+  }
+
+  private var settings: some View {
+    ReaderSection(title: "账户与服务") {
+      if let reader {
+        VStack(spacing: 0) {
+          Button {
+            presentedSheet = .membership
+          } label: {
+            EditorialRow(title: "会员与积分", icon: "sparkles", detail: shelf.membershipTitle,
+              detailAtTrailingEdge: true)
+          }
+          EditorialDivider(leading: 56)
+          Button {
+            presentedSheet = .account(reader.id)
+          } label: {
+            EditorialRow(title: "账户与绑定", icon: "link",
+              detail: reader.linkedProviders.isEmpty ? "未绑定" : reader.linkedProviders.joined(separator: " · "),
+              detailAtTrailingEdge: true)
+          }
+          EditorialDivider(leading: 56)
+          Button {
+            Task {
+              restoreMessage = nil
+              await store.restore(shelf)
+              if self.reader?.id == reader.id { restoreMessage = store.message }
+            }
+          } label: {
+            EditorialRow(title: "恢复购买", icon: "arrow.clockwise", accessory: nil,
+              showsProgress: store.busy)
+          }
+          .disabled(store.busy)
+          EditorialDivider(leading: 56)
+          Button {
+            manageSubscriptions = true
+          } label: {
+            EditorialRow(title: "管理订阅", icon: "gearshape")
+          }
+        }
+        .editorialCard()
+        if let restoreMessage {
+          Text(restoreMessage).font(.footnote).foregroundStyle(.secondary)
+            .padding(.horizontal, 14)
+        }
+      }
+
+      VStack(spacing: 0) {
+        Link(destination: MembershipLinks.terms) {
+          EditorialRow(title: "订阅条款", icon: "doc.text", accessory: "arrow.up.right")
+        }
+        EditorialDivider(leading: 56)
+        Link(destination: MembershipLinks.privacy) {
+          EditorialRow(title: "隐私政策", icon: "lock.shield", accessory: "arrow.up.right")
+        }
+      }
+      .editorialCard()
+
+      if reader != nil {
+        Button(role: .destructive) {
+          confirmSignOut = true
+        } label: {
+          HStack(spacing: 8) {
+            Text("退出登录")
+            if signingOut { ProgressView().controlSize(.small) }
+          }
+          .font(.subheadline.weight(.semibold)).foregroundStyle(coralDanger)
+          .padding(.vertical, 8)
+          .frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
+        }
+        .editorialCard()
+        .opacity(signingOut ? 0.5 : 1)
+        .disabled(signingOut)
+        .confirmationDialog("退出登录？", isPresented: $confirmSignOut, titleVisibility: .visible) {
+          Button("退出登录", role: .destructive, action: signOut)
+          Button("取消", role: .cancel) {}
+        } message: {
+          Text("退出后将不再同步书架和阅读进度。")
+        }
+      }
+    }
+    .buttonStyle(.plain)
+  }
+
+  private func signOut() {
+    guard !signingOut else { return }
+    signingOut = true
+    Task {
+      defer { signingOut = false }
+      do { try await shelf.logout() }
+      catch { if !(error is CancellationError) { shelf.issue = error.localizedDescription } }
+    }
+  }
+
+  private func readingDetail(_ item: SavedChapter, percent: Int? = nil) -> String {
+    [item.worldTitle, (percent ?? item.readingPercent).map { "读到 \($0)%" }]
+      .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+  }
+}
+
+private extension SavedChapter {
+  var readingPercent: Int? { percent.map { min(100, max(0, $0)) } }
+}
+
+private struct FeaturedReadingCard: View {
+  @Environment(\.dynamicTypeSize) private var textSize
+  let item: SavedChapter
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 9) {
+      HStack(alignment: .center, spacing: 11) {
+        EditorialIcon(name: "book.closed.fill", size: 44)
+        VStack(alignment: .leading, spacing: 4) {
+          ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) { workAndProgress }
+            VStack(alignment: .leading, spacing: 4) { workAndProgress }
+          }
+          Text(item.title).font(.system(.headline, design: .serif))
+            .foregroundStyle(.primary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        Image(systemName: "arrow.right")
+          .font(.subheadline.weight(.semibold)).foregroundStyle(violet)
+          .frame(width: 32, height: 32)
+          .background(surfaceElevated, in: Circle())
+          .accessibilityHidden(true)
+      }
+      if let excerpt = item.excerpt?.trimmingCharacters(in: .whitespacesAndNewlines), !excerpt.isEmpty {
+        Text(excerpt).font(.footnote).foregroundStyle(.secondary)
+          .lineLimit(textSize.isAccessibilitySize ? nil : 1)
+      }
+      if let percent = item.readingPercent {
+        EditorialProgress(fraction: Double(percent) / 100, height: 3)
+      }
+    }
+    .multilineTextAlignment(.leading)
+    .padding(14)
+    .editorialCard()
+    .contentShape(.rect(cornerRadius: 18))
+  }
+
+  @ViewBuilder private var workAndProgress: some View {
+    if !item.worldTitle.isEmpty {
+      Text(item.worldTitle).font(.caption.weight(.medium)).foregroundStyle(mist)
+    }
+    if let percent = item.readingPercent {
+      EditorialBadge(title: "读到 \(percent)%", tint: mist)
+    }
   }
 }

@@ -95,92 +95,434 @@ import SwiftUI
     }
   }
 }
-struct MembershipPanel: View {
+extension Shelf {
+  var membershipPlan: String { member?.plan ?? user?.plan ?? "free" }
+  var membershipTitle: String {
+    membershipPlan == "free" ? "Free" : membershipPlan.capitalized + " 会员"
+  }
+}
+
+enum MembershipLinks {
+  static let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
+  static var privacy: URL { LibraryAPI.origin.appending(path: "privacy-policy") }
+}
+
+@MainActor private enum MembershipDates {
+  private static let day = formatter("yyyy年M月d日")
+  private static let dateTime = formatter("yyyy年M月d日 HH:mm")
+
+  static func text(_ timestamp: String, includesTime: Bool = false) -> String? {
+    let date = (try? Date(timestamp, strategy: Date.ISO8601FormatStyle(timeZoneSeparator: .colon)))
+      ?? (try? Date(timestamp, strategy: Date.ISO8601FormatStyle(
+        timeZoneSeparator: .colon, includingFractionalSeconds: true)))
+    return date.map { (includesTime ? dateTime : day).string(from: $0) }
+  }
+
+  private static func formatter(_ pattern: String) -> DateFormatter {
+    let formatter = DateFormatter()
+    formatter.locale = Locale(identifier: "zh_CN")
+    formatter.calendar = Calendar(identifier: .gregorian)
+    formatter.timeZone = TimeZone(identifier: "Asia/Shanghai")
+    formatter.dateFormat = pattern
+    return formatter
+  }
+}
+
+struct MembershipHero: View {
   @Environment(Shelf.self) private var shelf
-  @Environment(StoreMembership.self) private var store
-  @State private var creditsOpen = false
-  @State private var creditsIssue: String?
-  @State private var manageSubscriptions = false
-  // 付费档写「Plus 会员」「Pro 会员」，免费档只写「Free」。
-  private var planTitle: String {
-    let plan = shelf.member?.plan ?? shelf.user?.plan ?? "free"
-    return plan == "free" ? "Free" : plan.capitalized + " 会员"
-  }
-  // 档位积分以服务端会员接口为准。
-  private var planNote: String {
-    let paid = (shelf.member?.plans ?? []).filter { $0.id != "free" }
-      .map { "\($0.id.capitalized) 每期 \($0.credits) 积分" }
-    return (paid.isEmpty ? "" : paid.joined(separator: "，") + "。") + "按月自动续期，可在 Apple 账户中管理或取消订阅。"
-  }
+  @Environment(\.dynamicTypeSize) private var textSize
+  let reader: ReaderState
+  let openMembership: () -> Void
+  let openCredits: () -> Void
+
   var body: some View {
-    ReaderSection(title: planTitle) {
-      if let m = shelf.member {
-        Text("本期可用 \(max(0, Int((Double(m.credits) - Double(m.usedMicro) / 1e6).rounded(.down)))) / \(m.credits) 积分")
-        if let end = try? Date(m.periodEnd, strategy: .iso8601) {
-          Text("有效期至 " + end.formatted(date: .abbreviated, time: .omitted)).foregroundStyle(
-            .secondary)
-        }
-        DisclosureGroup("本期积分明细", isExpanded: $creditsOpen) {
-          Text("每次成功生成的问答或续写消耗 1 积分。").font(.footnote).foregroundStyle(.secondary)
-          if let creditsIssue { Text(creditsIssue).font(.footnote).foregroundStyle(.secondary) }
-          ForEach(m.creditUsage ?? []) { entry in
-            creditRow(entry.reason == "story_scene" ? "剧情续写" : "AI 剧情问答",
-              at: entry.recordedAt, value: "−" + (Double(entry.microcredits) / 1e6).formatted())
-          }
-          creditRow("本期额度", at: m.periodStart, value: "+" + m.credits.formatted())
-        }
-      }
-      Text(planNote).font(.footnote)
-        .foregroundStyle(.secondary)
-      ForEach(store.products, id: \.id) { p in
-        Button("\(p.id == StoreMembership.plus ? "Plus" : "Pro") · \(p.displayPrice) / 月") {
-          Task { await store.buy(p, shelf: shelf) }
-        }.buttonStyle(.bordered).disabled(store.busy || shelf.member?.plan != "free")
-      }
-      if let orders = shelf.member?.storeOrders, !orders.isEmpty {
-        DisclosureGroup("App Store 购买记录") {
-          ForEach(orders) { order in
-            VStack(alignment: .leading) {
-              Text(order.plan.capitalized + (order.refunded ? " · 已退款" : " · 已付款"))
-              if let price = order.price_milli, let currency = order.currency, !currency.isEmpty {
-                Text((Decimal(price) / 1000).formatted(.currency(code: currency)))
-              }
-              Text(String(order.purchased_at.prefix(10))).foregroundStyle(.secondary)
-            }.frame(maxWidth: .infinity, alignment: .leading)
+    VStack(alignment: .leading, spacing: 12) {
+      let identityLayout = textSize.isAccessibilitySize
+        ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+        : AnyLayout(HStackLayout(alignment: .center, spacing: 8))
+      identityLayout {
+        HStack(spacing: 11) {
+          EditorialIcon(name: "person.crop.circle", size: 44)
+          VStack(alignment: .leading, spacing: 4) {
+            Text(reader.email ?? "读者账户")
+              .font(.headline)
+              .lineLimit(textSize.isAccessibilitySize ? nil : 1)
+              .truncationMode(.middle)
+            Text(reader.providerStatus)
+              .font(.caption).foregroundStyle(.secondary)
           }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        Button(action: openMembership) {
+          EditorialBadge(title: shelf.membershipTitle, icon: "chevron.right")
+            .frame(minHeight: 44).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("打开会员与积分")
       }
-      if let msg = store.message { Text(msg).font(.footnote) }
-      if store.products.count < 2 { Button("重试") { Task { await store.load() } } }
-      Button("恢复购买") { Task { await store.restore(shelf) } }.disabled(store.busy)
-      Button("管理订阅") { manageSubscriptions = true }
-      Link("订阅条款", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
-      Link("隐私政策", destination: LibraryAPI.origin.appending(path: "privacy-policy"))
+
+      EditorialDivider()
+      CreditBalance(member: shelf.member, openDetails: openCredits)
+
+      EditorialDivider()
+      if shelf.membershipPlan == "free" {
+        ViewThatFits(in: .horizontal) {
+          HStack(spacing: 10) {
+            upgradeMessage
+            Spacer(minLength: 0)
+            upgradeButton
+          }
+          VStack(alignment: .leading, spacing: 6) {
+            upgradeMessage
+            upgradeButton
+          }
+        }
+      } else {
+        Label("会员权益生效中", systemImage: "checkmark.circle")
+          .font(.caption.weight(.medium)).foregroundStyle(mist)
+      }
     }
-    .manageSubscriptionsSheet(isPresented: $manageSubscriptions)
-    .task { await store.load() }
-    .task(id: creditsOpen) {
-      do {
-        try await shelf.refreshMembership()
-        creditsIssue = nil
-      } catch is CancellationError {
-      } catch {
-        creditsIssue = "积分明细暂时无法刷新。"
+    .padding(16)
+    .editorialCard(cornerRadius: 22, glow: violet)
+  }
+
+  private var upgradeMessage: some View {
+    Text("解锁更多 AI 陪聊与续写")
+      .font(.footnote).foregroundStyle(.secondary)
+  }
+
+  private var upgradeButton: some View {
+    Button(action: openMembership) {
+      Text("升级会员").font(.subheadline.bold())
+        .foregroundStyle(ink)
+        .padding(.horizontal, 14).padding(.vertical, 7)
+        .background(violet, in: Capsule())
+        .frame(minHeight: 44).contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+  }
+}
+
+private struct CreditBalance: View {
+  let member: MemberInfo?
+  var openDetails: (() -> Void)?
+
+  private var available: Double? {
+    member.map { max(0, Double($0.credits) - Double($0.usedMicro) / 1_000_000) }
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 7) {
+      ViewThatFits(in: .horizontal) {
+        HStack(alignment: .center) {
+          balance
+          Spacer(minLength: 8)
+          detailsButton
+        }
+        VStack(alignment: .leading, spacing: 4) {
+          balance
+          detailsButton
+        }
+      }
+      if let member, let available {
+        EditorialProgress(
+          fraction: member.credits > 0 ? available / Double(member.credits) : 0, height: 6)
+        if let date = MembershipDates.text(member.periodEnd) {
+          Text("有效期至 \(date)")
+            .font(.caption).foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, alignment: .trailing)
+        }
       }
     }
   }
 
-  private func creditRow(_ title: String, at timestamp: String?, value: String) -> some View {
-    HStack {
-      VStack(alignment: .leading) {
-        Text(title)
-        if let timestamp, let date = try? Date(timestamp, strategy: .iso8601) {
-          Text(date.formatted(date: .numeric, time: .shortened))
-            .font(.caption).foregroundStyle(.secondary)
+  private var balance: some View {
+    VStack(alignment: .leading, spacing: 2) {
+      Text("本期可用").font(.caption).foregroundStyle(.secondary)
+      if let member, let available {
+        let remaining = available.formatted(.number.precision(.fractionLength(0)).rounded(rule: .down))
+        let total = member.credits.formatted()
+        let number = Text(remaining).font(.title2.bold())
+        let allowance = Text(" / \(total) 积分").font(.subheadline).foregroundStyle(.secondary)
+        Text("\(number)\(allowance)")
+          .monospacedDigit()
+          .accessibilityLabel("\(remaining) 积分，共 \(total) 积分")
+      } else {
+        Text("积分待同步").font(.subheadline).foregroundStyle(.secondary)
+      }
+    }
+  }
+
+  @ViewBuilder private var detailsButton: some View {
+    if let openDetails {
+      Button(action: openDetails) {
+        Text("明细").font(.subheadline.weight(.semibold))
+          .foregroundStyle(violet)
+          .padding(.horizontal, 14).padding(.vertical, 7)
+          .background(surfaceElevated, in: Capsule())
+          .frame(minHeight: 44).contentShape(Rectangle())
+      }
+      .buttonStyle(.plain)
+      .accessibilityLabel("本期积分明细")
+    }
+  }
+}
+
+private enum MonthlyPlan: String, CaseIterable {
+  case plus, pro
+
+  @MainActor var productID: String { self == .plus ? StoreMembership.plus : StoreMembership.pro }
+  var title: String { rawValue.capitalized + " 会员" }
+
+  func credits(in membership: MemberInfo?) -> Int? {
+    membership?.plans?.first { $0.id == rawValue }?.credits
+  }
+}
+
+struct MembershipSheet: View {
+  @Environment(Shelf.self) private var shelf
+  @Environment(StoreMembership.self) private var store
+  @State private var loadingProducts = true
+  @State private var productAttempt = 0
+  let onManageSubscriptions: () -> Void
+
+  private var planNote: String {
+    let credits = MonthlyPlan.allCases.compactMap { plan in
+      plan.credits(in: shelf.member).map { "\(plan.rawValue.capitalized) 每月 \($0) 积分" }
+    }.joined(separator: "，")
+    let renewal = "订阅按月自动续期，可在 Apple 账户中管理或取消订阅。"
+    return credits.isEmpty ? renewal : credits + "。" + renewal
+  }
+
+  var body: some View {
+    EditorialSheet(title: "会员与积分") {
+      VStack(alignment: .leading, spacing: 12) {
+        EditorialBadge(title: shelf.membershipTitle)
+        CreditBalance(member: shelf.member)
+      }
+      .padding(16)
+      .editorialCard(cornerRadius: 22, glow: violet)
+
+      ReaderSection(title: "会员套餐") {
+        ForEach(MonthlyPlan.allCases, id: \.self) { plan in
+          planCard(plan)
+        }
+        if let message = store.message {
+          Text(message).font(.footnote).foregroundStyle(.secondary)
+        }
+        if loadingProducts {
+          ProgressView("正在加载会员套餐…").font(.footnote)
+        } else if store.products.count < StoreMembership.identifiers.count {
+          Button("重试") {
+            loadingProducts = true
+            productAttempt += 1
+          }
+          .buttonStyle(EditorialButtonStyle())
+        }
+        Text(planNote).font(.footnote).foregroundStyle(.secondary)
+        ViewThatFits(in: .horizontal) {
+          HStack(spacing: 8) {
+            restoreButton
+            manageButton
+          }
+          VStack(spacing: 8) {
+            restoreButton
+            manageButton
+          }
+        }
+        ViewThatFits(in: .horizontal) {
+          HStack(spacing: 14) { legalLinks }
+          VStack(spacing: 0) { legalLinks }
+        }
+        .font(.footnote)
+        .frame(maxWidth: .infinity)
+      }
+
+      ReaderSection(title: "本期积分明细") {
+        CreditUsageCard()
+      }
+      if let orders = shelf.member?.storeOrders, !orders.isEmpty {
+        ReaderSection(title: "App Store 购买记录") {
+          VStack(spacing: 0) {
+            ForEach(orders) { order in
+              if order.id != orders.first?.id { EditorialDivider(leading: 14) }
+              purchaseRow(order)
+            }
+          }
+          .editorialCard()
         }
       }
-      Spacer()
-      Text(value).monospacedDigit()
-    }.frame(maxWidth: .infinity)
+    }
+    .task(id: productAttempt) {
+      await store.load()
+      loadingProducts = false
+    }
+  }
+
+  private func planCard(_ plan: MonthlyPlan) -> some View {
+    let product = store.products.first { $0.id == plan.productID }
+    let currentPlan = shelf.membershipPlan
+
+    return VStack(alignment: .leading, spacing: 10) {
+      ViewThatFits(in: .horizontal) {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+          planTitle(plan)
+          Spacer(minLength: 4)
+          planPrice(product)
+        }
+        VStack(alignment: .leading, spacing: 6) {
+          planTitle(plan)
+          planPrice(product)
+        }
+      }
+      if let credits = plan.credits(in: shelf.member) {
+        Text("每月 \(credits) 积分")
+          .font(.subheadline).monospacedDigit().foregroundStyle(mist)
+      }
+
+      if currentPlan == plan.rawValue {
+        Label("当前会员", systemImage: "checkmark.circle")
+          .font(.subheadline.weight(.medium)).foregroundStyle(mist)
+      } else if currentPlan == "free", let product {
+        Button("订阅 \(plan.rawValue.capitalized)") {
+          Task { await store.buy(product, shelf: shelf) }
+        }
+        .buttonStyle(EditorialButtonStyle(prominent: plan == .plus))
+        .disabled(store.busy || shelf.member?.plan != "free")
+      } else if MonthlyPlan(rawValue: currentPlan) != nil {
+        Text("可在下方「管理订阅」中切换套餐。")
+          .font(.caption).foregroundStyle(.secondary)
+      }
+    }
+    .padding(16)
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .editorialCard(glow: plan == .plus ? violet : nil)
+  }
+
+  private func planTitle(_ plan: MonthlyPlan) -> some View {
+    HStack(spacing: 7) {
+      Text(plan.title).font(.headline)
+      if plan == .plus { EditorialBadge(title: "推荐") }
+    }
+  }
+
+  @ViewBuilder private func planPrice(_ product: Product?) -> some View {
+    if let product {
+      Text("\(product.displayPrice) / 月").font(.headline).monospacedDigit()
+    } else if !loadingProducts {
+      Text("暂时无法购买").font(.caption).foregroundStyle(.secondary)
+    }
+  }
+
+  private var restoreButton: some View {
+    Button {
+      Task { await store.restore(shelf) }
+    } label: {
+      HStack(spacing: 8) {
+        Text("恢复购买")
+        if store.busy { ProgressView().controlSize(.small) }
+      }
+    }
+    .buttonStyle(EditorialButtonStyle())
+    .disabled(store.busy)
+  }
+
+  private var manageButton: some View {
+    Button("管理订阅", action: onManageSubscriptions)
+      .buttonStyle(EditorialButtonStyle())
+  }
+
+  @ViewBuilder private var legalLinks: some View {
+    Link("订阅条款", destination: MembershipLinks.terms).frame(minHeight: 44)
+    Link("隐私政策", destination: MembershipLinks.privacy).frame(minHeight: 44)
+  }
+
+  private func purchaseRow(_ order: MemberInfo.StoreOrder) -> some View {
+    VStack(alignment: .leading, spacing: 4) {
+      Text(order.plan.capitalized + (order.refunded ? " · 已退款" : " · 已付款"))
+        .font(.subheadline.weight(.medium))
+      if let price = order.price_milli, let currency = order.currency, !currency.isEmpty {
+        Text((Decimal(price) / 1000).formatted(.currency(code: currency)))
+          .font(.subheadline).monospacedDigit()
+      }
+      if let date = MembershipDates.text(order.purchased_at) {
+        Text(date).font(.caption).foregroundStyle(.secondary)
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .padding(.horizontal, 14).padding(.vertical, 10)
+    .accessibilityElement(children: .combine)
+  }
+}
+
+struct CreditsSheet: View {
+  var body: some View {
+    EditorialSheet(title: "本期积分明细") {
+      CreditUsageCard()
+    }
+  }
+}
+
+private struct CreditUsageCard: View {
+  @Environment(Shelf.self) private var shelf
+  @State private var loading = true
+  @State private var issue: String?
+  @State private var attempt = 0
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 10) {
+      Text("每次成功生成的问答或续写消耗 1 积分。").font(.footnote).foregroundStyle(.secondary)
+      if loading && shelf.member == nil {
+        ProgressView("正在刷新积分…").font(.footnote)
+      }
+      if let issue {
+        Text(issue).font(.footnote).foregroundStyle(.secondary)
+        Button("重试") {
+          loading = true
+          self.issue = nil
+          attempt += 1
+        }
+        .buttonStyle(EditorialButtonStyle())
+      }
+      if let member = shelf.member {
+        VStack(spacing: 0) {
+          ForEach(member.creditUsage ?? []) { entry in
+            creditRow(entry.reason == "story_scene" ? "剧情续写" : "AI 剧情问答",
+              at: entry.recordedAt, value: "−" + (Double(entry.microcredits) / 1_000_000).formatted(),
+              tint: .secondary)
+            EditorialDivider(leading: 14)
+          }
+          creditRow("本期额度", at: member.periodStart, value: "+" + member.credits.formatted(), tint: mist)
+        }
+        .editorialCard()
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .task(id: attempt) {
+      do {
+        try await shelf.refreshMembership()
+        issue = nil
+      } catch {
+        if !Task.isCancelled { issue = "积分明细暂时无法刷新。" }
+      }
+      loading = false
+    }
+  }
+
+  private func creditRow(_ title: String, at timestamp: String?, value: String, tint: Color) -> some View {
+    HStack {
+      VStack(alignment: .leading, spacing: 4) {
+        Text(title).foregroundStyle(.primary)
+        if let timestamp, let date = MembershipDates.text(timestamp, includesTime: true) {
+          Text(date).font(.caption).foregroundStyle(.secondary)
+        }
+      }
+      Spacer(minLength: 8)
+      Text(value).monospacedDigit().foregroundStyle(tint)
+    }
+    .font(.subheadline)
+    .frame(maxWidth: .infinity, minHeight: 44)
+    .padding(.horizontal, 14).padding(.vertical, 7)
+    .accessibilityElement(children: .combine)
   }
 }

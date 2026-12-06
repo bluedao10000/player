@@ -65,13 +65,65 @@ import SwiftUI
   }
 }
 
+extension ReaderState {
+  var linkedProviders: [String] {
+    var providers: [String] = []
+    if appleLinked == true { providers.append("Apple") }
+    if mobileWechatLinked == true { providers.append("微信") }
+    if email != nil { providers.append("邮箱") }
+    return providers
+  }
+
+  var providerStatus: String {
+    if linkedProviders.isEmpty { return "尚未绑定登录方式" }
+    var statuses = linkedProviders.map { $0 == "Apple" ? "Apple 已绑定" : "\($0)已绑定" }
+    if email == nil { statuses.append("邮箱未绑定") }
+    return statuses.joined(separator: " · ")
+  }
+}
+
 struct ReaderAccountPanel: View {
   @Environment(Shelf.self) private var shelf
-  @State private var nonce: String?
-  @State private var email = ""
-  @State private var code = ""
-  @State private var sent = false
   @State private var busy = false
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 12) {
+      if !shelf.accountReady {
+        ProgressView("正在准备账户…")
+      } else if let user = shelf.user, user.pending {
+        panelTitle("同步书架与阅读进度", icon: "arrow.triangle.2.circlepath", tint: mist)
+        Text("首次登录，要带上这台设备的书架和阅读进度吗？")
+          .font(.subheadline).foregroundStyle(.secondary)
+        Button("合并到我的账户") { action { try await shelf.decide(true) } }
+          .buttonStyle(EditorialButtonStyle(prominent: true))
+        Button("跳过，仅保留在本机") { action { try await shelf.decide(false) } }
+          .buttonStyle(EditorialButtonStyle())
+      } else if shelf.user == nil && shelf.token != nil {
+        panelTitle("读者账户", icon: "person.crop.circle")
+        Button("重试登录") { action { try await shelf.refresh() } }
+          .buttonStyle(EditorialButtonStyle())
+      } else if shelf.user == nil {
+        panelTitle("登录 Folio 读者账户", icon: "person.crop.circle")
+        Text("登录后同步书架、阅读进度与 AI 陪聊")
+          .font(.subheadline).foregroundStyle(.secondary)
+        ReaderSignInControls()
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .padding(16)
+    .editorialCard(
+      cornerRadius: 22, glow: shelf.user?.pending == true ? mist : violet,
+      highlight: shelf.user?.pending == true ? mist.opacity(0.4) : .white.opacity(0.14))
+    .disabled(busy)
+  }
+
+  private func panelTitle(_ title: String, icon: String, tint: Color = violet) -> some View {
+    HStack(spacing: 10) {
+      EditorialIcon(name: icon, tint: tint)
+      Text(title).font(.headline).accessibilityAddTraits(.isHeader)
+    }
+  }
+
   private func action(_ job: @escaping @MainActor () async throws -> Void) {
     guard !busy else { return }
     busy = true
@@ -82,43 +134,98 @@ struct ReaderAccountPanel: View {
       }
     }
   }
-  private func challenge() async {
-    struct Challenge: Decodable { let nonce: String }
-    do {
-      nonce = try JSONDecoder().decode(
-        Challenge.self, from: try await shelf.call("native/challenge")
-      ).nonce
-    } catch { nonce = nil }
-  }
+}
+
+struct AccountLinkingSheet: View {
+  @Environment(Shelf.self) private var shelf
+  let readerID: String
+
   var body: some View {
-    VStack(alignment: .leading, spacing: 14) {
-      if !shelf.accountReady {
-        ProgressView("正在准备账户…")
-      } else if let user = shelf.user {
-        Text(user.email ?? "读者账户").font(.headline)
-        if user.pending {
-          Text("首次登录，要带上这台设备的书架和阅读进度吗？")
-          Button("合并到我的账户") { action { try await shelf.decide(true) } }.buttonStyle(
-            .borderedProminent)
-          Button("跳过，仅保留在本机") { action { try await shelf.decide(false) } }
-        } else {
-          MembershipPanel()
-          DisclosureGroup("账户与绑定") { signInControls }
-          Button("退出登录") { action { try await shelf.logout() } }
-        }
-      } else if shelf.token != nil {
-        Button("重试登录") { action { try await shelf.refresh() } }
-      } else {
-        Text("登录后同步书架和阅读进度").font(.headline)
-        signInControls
+    EditorialSheet(title: "账户与绑定") {
+      if let reader = shelf.user, reader.id == readerID {
+        ReaderSignInControls(reader: reader)
       }
-    }.disabled(busy)
-      .task(id: shelf.user?.id) { await challenge() }
+    }
+  }
+}
+
+private struct ReaderSignInControls: View {
+  @Environment(Shelf.self) private var shelf
+  var reader: ReaderState?
+  @State private var nonce: String?
+  @State private var challengeFailed = false
+  @State private var challengeAttempt = 0
+  @State private var emailExpanded = false
+  @State private var email = ""
+  @State private var code = ""
+  @State private var sent = false
+  @State private var busy = false
+  @State private var linkingIssue: String?
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: reader == nil ? 8 : 12) {
+      if let reader {
+        providerCard("Apple 账户", icon: "apple.logo", linked: reader.appleLinked == true) {
+          appleButton
+        }
+        if WechatLogin.configured {
+          providerCard("微信", icon: "bubble.left.and.bubble.right", linked: reader.mobileWechatLinked == true) {
+            wechatButton
+          }
+        }
+        providerCard("邮箱", icon: "envelope", linked: reader.email != nil, detail: reader.email) {
+          emailControls
+        }
+      } else {
+        appleButton
+        if WechatLogin.configured { wechatButton }
+        emailControls
+      }
+    }
+    .disabled(busy)
+    .alert("账户与绑定", isPresented: Binding(
+      get: { linkingIssue != nil }, set: { if !$0 { linkingIssue = nil } })
+    ) {
+      Button("好") { linkingIssue = nil }
+    } message: {
+      Text(linkingIssue ?? "")
+    }
   }
 
-  @ViewBuilder private var signInControls: some View {
-    if shelf.user?.appleLinked != true {
-      SignInWithAppleButton(shelf.user == nil ? .signIn : .continue) { req in
+  private func providerCard<Controls: View>(
+    _ title: String, icon: String, linked: Bool, detail: String? = nil, @ViewBuilder controls: () -> Controls
+  ) -> some View {
+    VStack(alignment: .leading, spacing: 0) {
+      ViewThatFits(in: .horizontal) {
+        HStack(spacing: 0) {
+          EditorialRow(title: title, icon: icon, detail: detail, accessory: nil)
+          linkStatus(linked)
+        }
+        VStack(alignment: .leading, spacing: 0) {
+          EditorialRow(title: title, icon: icon, detail: detail, accessory: nil)
+          linkStatus(linked).padding(.leading, 14).padding(.bottom, 8)
+        }
+      }
+      if !linked {
+        controls().padding(.horizontal, 14).padding(.bottom, 12)
+      }
+    }
+    .editorialCard()
+  }
+
+  @ViewBuilder private func linkStatus(_ linked: Bool) -> some View {
+    if linked {
+      EditorialBadge(title: "已绑定", tint: .green, icon: "checkmark")
+        .padding(.trailing, 14)
+    } else {
+      Text("未绑定").font(.caption).foregroundStyle(.secondary)
+        .padding(.trailing, 14)
+    }
+  }
+
+  private var appleButton: some View {
+    VStack(spacing: 6) {
+      SignInWithAppleButton(reader == nil ? .signIn : .continue) { req in
         if let nonce {
           req.nonce = SHA256.hash(data: Data(nonce.utf8)).map { String(format: "%02x", $0) }
             .joined()
@@ -126,45 +233,94 @@ struct ReaderAccountPanel: View {
       } onCompletion: { result in
         guard let nonce else { return }
         action {
-          defer { Task { await challenge() } }
+          defer {
+            self.nonce = nil
+            challengeAttempt += 1
+          }
           let credential = try result.get().credential as? ASAuthorizationAppleIDCredential
           guard let bytes = credential?.identityToken,
             let token = String(data: bytes, encoding: .utf8)
           else { throw AccountError.message("未收到 Apple 授权。") }
           try await shelf.login(
-            shelf.user == nil ? "native/apple" : "native/link/apple",
+            reader == nil ? "native/apple" : "native/link/apple",
             body: ["token": token, "nonce": nonce, "bundle": Bundle.main.bundleIdentifier ?? ""])
         }
-      }.signInWithAppleButtonStyle(.white).frame(height: 46).disabled(nonce == nil)
-      if nonce == nil { Button("重试 Apple 登录") { Task { await challenge() } } }
-    }
-    if WechatLogin.configured && shelf.user?.mobileWechatLinked != true {
-      Button(shelf.user == nil ? "微信登录" : "绑定微信") {
-        action {
-          let code = try await WechatLogin.shared.authorize()
-          try await shelf.login(
-            shelf.user == nil ? "native/wechat" : "native/link/wechat", body: ["code": code])
+      }
+      .signInWithAppleButtonStyle(.white)
+      .clipShape(.rect(cornerRadius: 14))
+      .frame(height: 44)
+      .disabled(nonce == nil)
+      if challengeFailed {
+        Button(reader == nil ? "重试 Apple 登录" : "重试 Apple 授权") {
+          challengeFailed = false
+          challengeAttempt += 1
         }
-      }.buttonStyle(.bordered)
+        .buttonStyle(EditorialButtonStyle())
+      }
     }
-    if shelf.user?.email == nil {
-      DisclosureGroup(shelf.user == nil ? "邮箱验证码登录" : "绑定邮箱") {
-        TextField("邮箱", text: $email).keyboardType(.emailAddress).textContentType(.emailAddress)
-          .textInputAutocapitalization(.never).disabled(sent)
+    .task(id: challengeAttempt) { await challenge() }
+  }
+
+  private var wechatButton: some View {
+    Button(reader == nil ? "微信登录" : "绑定微信") {
+      action {
+        let session = shelf.token
+        let code = try await WechatLogin.shared.authorize()
+        guard shelf.token == session else { throw CancellationError() }
+        try await shelf.login(
+          reader == nil ? "native/wechat" : "native/link/wechat", body: ["code": code])
+      }
+    }
+    .buttonStyle(EditorialButtonStyle())
+  }
+
+  private var emailControls: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      Button {
+        emailExpanded.toggle()
+      } label: {
+        HStack {
+          Text(reader == nil ? "邮箱验证码登录" : "绑定邮箱")
+          Spacer(minLength: 8)
+          Image(systemName: emailExpanded ? "chevron.up" : "chevron.down")
+            .font(.caption.weight(.semibold)).accessibilityHidden(true)
+        }
+        .font(.subheadline.weight(.medium)).foregroundStyle(violet)
+        .padding(.horizontal, 14).padding(.vertical, 8)
+        .frame(minHeight: 44).contentShape(Rectangle())
+        .background(surfaceElevated, in: .rect(cornerRadius: 14))
+      }
+      .buttonStyle(.plain)
+      .accessibilityValue(emailExpanded ? "已展开" : "已折叠")
+
+      if emailExpanded {
+        let fieldShape = RoundedRectangle(cornerRadius: 14)
+        TextField("邮箱", text: $email)
+          .keyboardType(.emailAddress).textContentType(.emailAddress)
+          .textInputAutocapitalization(.never).autocorrectionDisabled().disabled(sent)
+          .padding(.horizontal, 14).frame(minHeight: 44)
+          .background(surfaceElevated, in: fieldShape)
+          .overlay { fieldShape.strokeBorder(hairline, lineWidth: 0.5).allowsHitTesting(false) }
         if sent {
-          TextField("6 位验证码", text: $code).keyboardType(.numberPad).textContentType(.oneTimeCode)
+          TextField("6 位验证码", text: $code)
+            .keyboardType(.numberPad).textContentType(.oneTimeCode)
+            .padding(.horizontal, 14).frame(minHeight: 44)
+            .background(surfaceElevated, in: fieldShape)
+            .overlay { fieldShape.strokeBorder(hairline, lineWidth: 0.5).allowsHitTesting(false) }
           Button("确认") {
             action {
               try await shelf.login(
-                shelf.user == nil ? "verify" : "email/link", body: ["email": email, "code": code])
+                reader == nil ? "verify" : "email/link", body: ["email": email, "code": code])
               sent = false
               code = ""
             }
           }
+          .buttonStyle(EditorialButtonStyle(prominent: true))
           Button("更换邮箱或重新发送") {
             sent = false
             code = ""
           }
+          .buttonStyle(EditorialButtonStyle())
         } else {
           Button("发送验证码") {
             action {
@@ -172,7 +328,38 @@ struct ReaderAccountPanel: View {
               sent = true
             }
           }
+          .buttonStyle(EditorialButtonStyle(prominent: true))
         }
+      }
+    }
+  }
+
+  private func challenge() async {
+    struct Challenge: Decodable { let nonce: String }
+    do {
+      let result = try JSONDecoder().decode(
+        Challenge.self, from: try await shelf.call("native/challenge"))
+      if !Task.isCancelled {
+        nonce = result.nonce
+        challengeFailed = false
+      }
+    } catch {
+      if !Task.isCancelled {
+        nonce = nil
+        challengeFailed = true
+      }
+    }
+  }
+
+  private func action(_ job: @escaping @MainActor () async throws -> Void) {
+    guard !busy else { return }
+    busy = true
+    Task {
+      defer { busy = false }
+      do { try await job() } catch {
+        guard !(error is CancellationError) else { return }
+        if reader == nil { shelf.issue = error.localizedDescription }
+        else { linkingIssue = error.localizedDescription }
       }
     }
   }
