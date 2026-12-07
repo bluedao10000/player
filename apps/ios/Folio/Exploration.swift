@@ -18,11 +18,7 @@ struct ExplorationContext: Hashable {
   var position: [String: String] { ["chapter": chapter, "scene": scene, "contextKind": scene.isEmpty ? (chapter.isEmpty ? "work" : "chapter") : "scene"] }
 }
 
-private struct ExplorationCard: Decodable, Identifiable {
-  let id, kind, title, text, href, source: String
-  let assertionType: String?
-
-  func destination(in work: String, session: String) -> Page? {
+private func explorationDestination(_ href: String, in work: String, session: String) -> Page? {
     guard href.hasPrefix("/"), !href.hasPrefix("//"),
       let url = URLComponents(string: href),
       url.host == nil, url.scheme == nil, url.query == nil
@@ -47,6 +43,14 @@ private struct ExplorationCard: Decodable, Identifiable {
     case "character": .person(parts[1], parts[3], selected)
     default: nil
     }
+}
+
+private struct ExplorationCard: Decodable, Identifiable {
+  let id, kind, title, text, href, source: String
+  let assertionType: String?
+
+  func destination(in work: String, session: String) -> Page? {
+    explorationDestination(href, in: work, session: session)
   }
 
   var label: String {
@@ -64,12 +68,90 @@ private struct ExplorationCard: Decodable, Identifiable {
   }
 }
 
+private struct ExplorationMedia: Decodable, Identifiable {
+  enum Kind: String, Decodable { case person, relation, scene }
+  struct Art: Decodable {
+    let assetId, image, sourceKind, credit: String
+
+    var label: String {
+      switch sourceKind {
+      case "ai_guide": "AI 导读插画"
+      case "official_art": "官方立绘"
+      case "official_still": "官方剧照"
+      default: "编辑素材"
+      }
+    }
+  }
+  struct Person: Decodable, Identifiable {
+    let slug, name, href: String
+    let art: Art
+    var id: String { slug }
+  }
+
+  let id: String
+  let kind: Kind
+  let afterParagraph: Int
+  let sourceHref: String
+  let person: Person?
+  let people: [Person]?
+  let phase, line, quote: String?
+  let art: Art?
+
+  var displayable: Bool {
+    guard afterParagraph > 0 else { return false }
+    switch kind {
+    case .person: return person != nil && line?.isEmpty == false
+    case .relation:
+      return people?.count == 2 && people?[0].slug != people?[1].slug && phase?.isEmpty == false && line?.isEmpty == false
+    case .scene: return quote?.isEmpty == false
+    }
+  }
+}
+
+private struct ExplorationMediaItem: Decodable {
+  let value: ExplorationMedia?
+  init(from decoder: Decoder) { value = try? ExplorationMedia(from: decoder) }
+}
+
 private struct ExplorationTurn: Decodable, Identifiable {
   enum Status: String, Decodable { case running, completed, interrupted, failed }
   let id, question, answer, chapter, scene: String
   let status: Status
   let cards: [ExplorationCard]?
   let contextKind: String?
+  let media: [ExplorationMedia]
+
+  private enum CodingKeys: String, CodingKey {
+    case id, question, answer, chapter, scene, status, cards, contextKind, media
+  }
+
+  init(from decoder: Decoder) throws {
+    let box = try decoder.container(keyedBy: CodingKeys.self)
+    id = try box.decode(String.self, forKey: .id)
+    question = try box.decode(String.self, forKey: .question)
+    answer = try box.decode(String.self, forKey: .answer)
+    chapter = try box.decode(String.self, forKey: .chapter)
+    scene = try box.decode(String.self, forKey: .scene)
+    status = try box.decode(Status.self, forKey: .status)
+    cards = try box.decodeIfPresent([ExplorationCard].self, forKey: .cards)
+    contextKind = try box.decodeIfPresent(String.self, forKey: .contextKind)
+    let items = (try? box.decodeIfPresent([ExplorationMediaItem].self, forKey: .media)) ?? []
+    media = items.compactMap(\.value).filter(\.displayable)
+  }
+
+  var paragraphs: [String] {
+    var groups: [[String]] = []
+    var lines: [String] = []
+    for line in answer.replacingOccurrences(of: "\r\n", with: "\n").components(separatedBy: "\n") {
+      if line.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+        if !lines.isEmpty { groups.append(lines); lines = [] }
+      } else {
+        lines.append(line)
+      }
+    }
+    if !lines.isEmpty { groups.append(lines) }
+    return groups.map { $0.joined(separator: "\n") }
+  }
 
   var statusLabel: String? {
     switch status {
@@ -102,6 +184,76 @@ private struct ExplorationQuestion {
   var body: [String: String] {
     ["id": id, "question": question, "chapter": chapter, "scene": scene,
       "contextKind": contextKind ?? (scene.isEmpty ? (chapter.isEmpty ? "work" : "chapter") : "scene")]
+  }
+}
+
+private struct ExplorationSettingCard: View {
+  let item: ExplorationMedia
+  let work, session: String
+
+  private func artwork(_ art: ExplorationMedia.Art, width: CGFloat) -> some View {
+    VStack(spacing: 3) {
+      if let url = LibraryAPI.companionImage(art.image) {
+        AsyncImage(url: url) { image in
+          image.resizable().scaledToFit()
+        } placeholder: {
+          Color.secondary.opacity(0.12)
+        }
+        .frame(width: width, height: width)
+        .clipShape(RoundedRectangle(cornerRadius: 6))
+        .accessibilityLabel(art.label)
+      }
+      Text(art.label).font(.caption2).foregroundStyle(.secondary)
+    }
+  }
+
+  @ViewBuilder private func person(_ p: ExplorationMedia.Person) -> some View {
+    if let page = explorationDestination(p.href, in: work, session: session) {
+      NavigationLink(value: page) {
+        VStack(spacing: 3) {
+          artwork(p.art, width: 52)
+          Text(p.name).font(.caption.weight(.semibold))
+        }
+      }.buttonStyle(.plain)
+    }
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 5) {
+      switch item.kind {
+      case .person:
+        if let identity = item.person, let line = item.line {
+          HStack(alignment: .center, spacing: 12) {
+            person(identity)
+            Text(line).font(.footnote)
+          }
+        }
+      case .relation:
+        if let people = item.people, people.count == 2 {
+          HStack(alignment: .center, spacing: 10) {
+            person(people[0])
+            VStack(spacing: 3) {
+              Text(item.phase ?? "").font(.caption)
+              Divider()
+            }
+            person(people[1])
+          }
+          if let line = item.line { Text(line).font(.footnote) }
+        }
+      case .scene:
+        HStack(alignment: .center, spacing: 10) {
+          if let art = item.art { artwork(art, width: 68) }
+          if let quote = item.quote { Text(quote).font(.footnote) }
+        }
+      }
+      if let page = explorationDestination(item.sourceHref, in: work, session: session) {
+        NavigationLink(value: page) { Label("回到这一段", systemImage: "arrow.up.right").font(.caption) }
+          .buttonStyle(.plain)
+      }
+    }
+    .padding(9)
+    .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 10))
+    .accessibilityIdentifier("exploration-media-" + item.kind.rawValue)
   }
 }
 
@@ -244,8 +396,20 @@ private struct ExplorationConversation<Reading: View>: View {
         VStack(alignment: .leading, spacing: 10) {
           Text(turn.question).font(.headline)
           if !turn.answer.isEmpty {
-            Prose(text: turn.answer).accessibilityIdentifier(
-              turn.id == history?.turns.last?.id ? "exploration-latest-answer" : "exploration-answer")
+            let answerID = turn.id == history?.turns.last?.id ? "exploration-latest-answer" : "exploration-answer"
+            if turn.media.isEmpty {
+              Prose(text: turn.answer).accessibilityIdentifier(answerID)
+            } else if let history {
+              VStack(alignment: .leading, spacing: 8) {
+                ForEach(Array(turn.paragraphs.enumerated()), id: \.offset) { index, paragraph in
+                  Prose(text: paragraph)
+                  ForEach(turn.media.filter { $0.afterParagraph == index + 1 }) { item in
+                    ExplorationSettingCard(item: item, work: context.work, session: history.sessionId)
+                  }
+                }
+              }
+              .accessibilityIdentifier(answerID)
+            }
           }
           if let status = turn.statusLabel {
             Text(status).font(.footnote).foregroundStyle(turn.status == .running ? sky : coralDanger)

@@ -1,5 +1,8 @@
 -- name: RegisterArt
-INSERT INTO episode_art_jobs(world_slug,kind,slug,spec) VALUES($1,$2,$3,$4) ON CONFLICT(world_slug,kind,slug) DO UPDATE SET slug=excluded.slug RETURNING spec=$4::jsonb
+INSERT INTO episode_art_jobs(world_slug,kind,slug,spec) VALUES($1,$2,$3,$4)
+ON CONFLICT(world_slug,kind,slug) DO UPDATE SET spec=CASE
+ WHEN episode_art_jobs.spec ? 'companionBackfillOnly' THEN excluded.spec ELSE episode_art_jobs.spec END
+RETURNING spec=$4::jsonb
 
 -- name: ResolveEditionEpisodeCount
 SELECT k.episodes FROM work_sources s JOIN works k ON k.id=s.work_id WHERE s.provider=$1 AND s.external_id=$2 AND k.active AND k.type=$3 AND k.season_year=$4 AND k.status='FINISHED'
@@ -49,7 +52,8 @@ INSERT INTO media_candidates(slot,batch,position,scene,variant,stage,art_job)
  SELECT nextval('episode_candidate_slots'),'cfg-'||a.id,i,a.spec->>'title',i,'reference',a.id
  FROM episode_plans p JOIN episode_art_jobs a ON a.world_slug=p.world_slug CROSS JOIN LATERAL generate_series(1,CASE a.kind WHEN 'scene' THEN 3 ELSE 1 END)i
  WHERE p.topic=$1 AND ((a.kind='scene' AND a.slug=p.spec->>'sceneSlug') OR (a.kind='portrait' AND p.spec->'people' @> jsonb_build_array(jsonb_build_object('slug',a.slug))))
- AND NOT EXISTS(SELECT FROM media_candidates c WHERE c.art_job=a.id AND position=i) ON CONFLICT(batch,position) DO NOTHING
+ AND NOT a.spec ? 'companionBackfillOnly'
+ AND NOT EXISTS(SELECT FROM media_candidates c WHERE c.batch='cfg-'||a.id AND position=i) ON CONFLICT(batch,position) DO NOTHING
 
 -- name: ListDueAcceptances
 SELECT p.topic FROM episode_plans p JOIN research_topics t ON t.id=p.topic AND t.enabled LEFT JOIN scope_heads h ON h.topic=p.topic WHERE h.published IS NULL
@@ -63,7 +67,8 @@ SELECT pg_try_advisory_xact_lock(hashtextextended($1,72))
 -- name: AcceptanceState
 SELECT p.spec,'cfg-'||a.id,coalesce(r.stage,'queued'),coalesce(r.error,''),EXISTS(SELECT FROM scope_heads h WHERE h.topic=p.topic AND h.published IS NOT NULL)
  FROM episode_plans p JOIN episode_art_jobs a ON a.world_slug=p.world_slug AND a.kind='scene' AND a.slug=p.spec->>'sceneSlug'
- LEFT JOIN LATERAL(SELECT stage,error FROM research_runs WHERE topic=p.topic ORDER BY policy DESC,attempt DESC LIMIT 1) r ON true WHERE p.topic=$1
+ LEFT JOIN LATERAL(SELECT stage,error FROM research_runs WHERE topic=p.topic ORDER BY policy DESC,attempt DESC LIMIT 1) r ON true
+ WHERE p.topic=$1 AND NOT a.spec ? 'companionBackfillOnly'
 
 -- name: BumpResearchPolicy
 UPDATE research_topics t SET policy=t.policy+1 FROM research_runs r WHERE r.id=$1 AND (r.topic,r.policy)=(t.id,t.policy) AND t.policy<3

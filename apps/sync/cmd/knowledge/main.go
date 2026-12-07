@@ -19,11 +19,17 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		log.Fatal("usage: knowledge quality|review|rebuild|usage-import|companion-packs")
+		log.Fatal("usage: knowledge quality|review|rebuild|usage-import|companion-packs|companion-media")
 	}
 	ctx := context.Background()
 	if os.Args[1] == "companion-packs" {
 		if err := companionCommand(ctx, os.Args[2:]); err != nil && err != flag.ErrHelp {
+			log.Fatal(err)
+		}
+		return
+	}
+	if os.Args[1] == "companion-media" {
+		if err := companionMediaCommand(ctx, os.Args[2:]); err != nil && err != flag.ErrHelp {
 			log.Fatal(err)
 		}
 		return

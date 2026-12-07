@@ -22,11 +22,12 @@ CHECK = """
 let payload = FileHandle.standardInput.readDataToEndOfFile()
 private let histories = try JSONDecoder().decode([ExplorationHistory].self, from: payload)
 precondition(histories.count == 3)
-for history in histories {
+for (index, history) in histories.enumerated() {
   precondition(history.turns.count == 1)
   let turn = history.turns[0]
   precondition(turn.status == .completed && turn.answer == "灯亮了。")
   precondition(turn.cards?.count == 1 && turn.cards?.first?.id == "lamp")
+  precondition(turn.media.map(\.kind.rawValue) == (index == 2 ? ["person","relation","scene"] : []))
 }
 print("iOS ExplorationHistory decoded existing, empty and additive setting-card media; status, answer and citations match")
 """
@@ -34,7 +35,7 @@ print("iOS ExplorationHistory decoded existing, empty and additive setting-card 
 
 def main():
     text = MODEL.read_text()
-    models = text[text.index("private struct ExplorationCard:"):text.index("private struct ExplorationSessions:")]
+    models = text[text.index("private func explorationDestination("):text.index("private struct ExplorationSessions:")]
     with tempfile.TemporaryDirectory(prefix="folio-ios-media-") as folder:
         source = Path(folder) / "main.swift"
         source.write_text("import Foundation\n" + STUB + models + CHECK)
@@ -54,6 +55,7 @@ def main():
              "phase": "灯塔", "line": "守塔人教过邮差回哨。"},
             {**base, "kind": "scene", "id": "s", "chapter": "lighthouse", "block": "reply", "quote": "灯亮了。"},
             {**base, "kind": "still", "id": "legacy", "image": art["image"], "caption": "原有插画"},
+            {**base, "kind": "future-media", "id": "future", "invalid": {}},
         ]
         histories = [{"sessionId": "fixture", "chapter": turn["chapter"], "scene": "", "turns": [value]}
                      for value in (turn, {**turn, "media": []}, {**turn, "media": shapes})]

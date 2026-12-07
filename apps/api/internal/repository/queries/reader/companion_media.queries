@@ -1,0 +1,13 @@
+-- name: CompanionMediaDelivery
+SELECT d.body FROM companion_media_delivery d
+JOIN companion_media_delivery base ON base.sha=$1 AND base.slot=d.slot AND base.kind='desktop'
+WHERE d.kind=$2
+
+-- name: RecordCompanionExposure
+INSERT INTO companion_media_exposures(asset_id,observed_day,environment)
+SELECT a.public_sha,(now() AT TIME ZONE 'Asia/Shanghai')::date,$4 FROM companion_media_exposable a
+JOIN exploration_turns t ON t.reader_id=$1 AND t.client_id=$2
+WHERE a.public_sha=$3 AND t.created_at>=now()-interval '30 minutes'
+AND jsonb_path_exists(companion_visible_media(t.presentation->'media'),
+ '$.**.assetId ? (@ == $asset)',jsonb_build_object('asset',$3::text))
+ON CONFLICT DO NOTHING

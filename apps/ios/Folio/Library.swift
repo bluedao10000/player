@@ -90,6 +90,19 @@ enum LibraryAPI {
         return url
     }
 
+    static func companionImage(_ path: String) -> URL? {
+        let prefix = "/art/companion/"
+        if path.hasPrefix(prefix) && path.range(of: #"^/art/companion/[a-f0-9]{64}\.webp$"#,
+                                               options: .regularExpression) != nil {
+            let digest = path.dropFirst(prefix.count).dropLast(5)
+            return origin.appending(path: "reader-auth/companion-art/" + digest + "/thumbnail")
+        }
+        if let url = image(path) { return url }
+        guard path.range(of: #"^/art/[a-zA-Z0-9_./~-]+$"#, options: .regularExpression) != nil,
+              !path.contains("..") else { return nil }
+        return origin.appending(path: "reader-auth/companion-legacy-art/" + path.dropFirst(5))
+    }
+
     static func load<T: Decodable>(_ path: String, as: T.Type = T.self) async throws -> T {
         let url = origin.appending(path: "ios-data/v1/" + path)
         let (data, response) = try await URLSession.shared.data(from: url)

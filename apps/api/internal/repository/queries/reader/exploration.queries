@@ -92,7 +92,7 @@ SELECT t.client_id::text,t.question,t.status,t.answer,t.answer_status,t.cards,t.
  t.outcome,t.error_code,CASE WHEN t.engine='go_v1' THEN t.used_web END,
  coalesce(t.allow_spoilers,CASE WHEN t.reading_anchor='allow-spoilers' THEN true END),
  CASE WHEN t.engine='go_v1' THEN t.event_seq::text END,
- t.presentation->'media',t.presentation->'bindings',t.presentation->'followUps',
+ companion_visible_media(t.presentation->'media'),t.presentation->'bindings',t.presentation->'followUps',
  CASE WHEN t.engine='go_v1' THEN 1 END,CASE WHEN t.engine='go_v1' THEN t.attempts END,t.context_kind
 FROM exploration_turns t LEFT JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
 WHERE t.reader_id=$1 AND t.work=$2 AND t.session_id=$3 AND ($4::uuid IS NULL OR t.client_id=$4)
@@ -100,7 +100,7 @@ ORDER BY t.created_at,t.run_id
 
 -- name: History
 SELECT question,answer,CASE WHEN row_number() OVER (ORDER BY created_at DESC,run_id DESC)=1
- THEN presentation->'media' END FROM (
+ THEN companion_visible_media(presentation->'media') END FROM (
  SELECT h.question,h.answer,h.presentation,h.created_at,h.run_id
  FROM exploration_turns t JOIN exploration_turns h
  ON (h.reader_id,h.work,h.session_id)=(t.reader_id,t.work,t.session_id)

@@ -175,7 +175,7 @@ func TestMediaProviderFailureRouting(t *testing.T) {
 				t.Fatal(err)
 			}
 		}
-		rows, err := db.Query(ctx, queries.NextCandidate)
+		rows, err := db.Query(ctx, queries.NextCandidate, 0)
 		if err != nil {
 			t.Fatal(err)
 		}

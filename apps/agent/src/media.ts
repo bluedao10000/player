@@ -1,6 +1,7 @@
 import { visionConfig } from './vision-config.ts'
 import { MediaProviderError } from './media-provider-error.ts'
-import { modelJSON, profile } from './model-api.ts'
+import { companionRenditions, type CompanionRendition } from './companion-card-media.ts'
+import { modelJSON, profile, type ModelCallReceipt } from './model-api.ts'
 import { createHash, randomUUID } from 'node:crypto'
 import { constants } from 'node:fs'
 import { access, readFile, rename, rm, writeFile } from 'node:fs/promises'
@@ -38,6 +39,11 @@ type Job = {
   batch?: string
   art?: {
     kind: 'scene' | 'portrait'
+    companionCard?: boolean
+    originalWork?: boolean
+    referenceDigest?: string
+    imageModel?: string
+    references?: { asset_id: string; public_sha: string; image: string }[]
     brief: string
     series: string
     edition?: string
@@ -84,6 +90,8 @@ type Result = {
   reason?: string
   focus?: number
   checks?: Record<string, boolean>
+  receipt?: ModelCallReceipt
+  renditions?: CompanionRendition[]
 }
 const position = (j: Job) => j.position ?? j.slot
 const isPortrait = (j: Job) =>
@@ -115,6 +123,7 @@ const spikeReference = 'bebop-reference-v1.png'
 const spikeTraits =
   '斯派克·斯皮格尔，1998 TV 动画版，高挑瘦削、蓬松凌乱的深墨绿色卷发、偏长而清瘦的脸、深蓝色便西装、浅黄色衬衫与松垮的深色细领带。'
 const shaKey = (j: Job) =>
+  j.art?.companionCard ? key(j) + '-' + j.step :
   j.step === 'reference'
     ? j.art
       ? (j.art.character ? configuredRef(j) : j.batch + '-reference')
@@ -399,6 +408,79 @@ export function generationPrompt(j: Job) {
   ].filter(Boolean).join('\n')
 }
 
+async function cardReferences(j: Job): Promise<Buffer[]> {
+  return Promise.all(j.art!.references!.map(async entry => {
+    let data: Buffer
+    if (entry.image === '/art/companion/' + entry.public_sha + '.webp') {
+      const origin = process.env.COMPANION_MEDIA_REFERENCE_API
+      if (!origin) throw Error('需要设置设定卡参考图读取端点')
+      const url = new URL('/api/v1/reader/companion-art/' + entry.public_sha + '/desktop', origin)
+      const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(5000) })
+      if (!response.ok || response.headers.get('content-type') !== 'image/webp') throw Error('设定卡参考图无法读取')
+      data = Buffer.from(await response.arrayBuffer())
+    } else {
+      data = await readFile(join(dir, 'companion-reference-' + entry.public_sha + '.webp'))
+    }
+    if (data.length > 1_200_000 || hash(data) !== entry.public_sha) throw Error('设定卡参考图字节不合规')
+    return data
+  }))
+}
+
+async function generateCompanion(j: Job, onReceipt: (receipt: ModelCallReceipt) => void): Promise<Result> {
+  const route = profile('image', j.art?.originalWork === true)
+  if (!('imageProvider' in route) || route.imageProvider !== 'ark' || !j.art?.imageModel)
+    throw Error('设定卡需要配置方舟出图')
+  const p = {...route,model:j.art.imageModel}
+  const image = key(j) + '.png'
+  const manifest = join(dir, image + '.receipt.json')
+  if (await cached(manifest)) {
+    const r: Result = JSON.parse(await readFile(manifest,'utf8'))
+    if (r.sha !== hash(await readFile(join(dir,image)))) throw Error('原图与上游回执不匹配')
+    return r
+  }
+  const refs = await cardReferences(j)
+  const prompt = [
+    `为《${j.art!.series}》读者制作一幅独立的${isPortrait(j) ? '人物肖像' : '场景插画'}。`,
+    j.art!.brief, '横竖裁切都保留主体。画面只含说明需要的元素，不画文字、按钮、边框和关系线。',
+  ].join('\n')
+  const idempotency = key(j) + '-' + j.referenceSHA
+  // A durable intent survives an interrupted response. An unknown charge
+  // never causes the same slot to send a second generation request.
+  await writeFile(join(dir, image + '.requested'), idempotency, { flag:'wx', mode:0o600 })
+  let receipt: ModelCallReceipt | undefined
+  const data = await modelJSON({...p,subject:mediaSubject(j),operation:'generate',size:'2K'},
+    p.base + '/images/generations', {
+      method:'POST',headers:{Authorization:'Bearer '+p.key,'Content-Type':'application/json','Idempotency-Key':idempotency},
+      body:JSON.stringify({model:p.model,prompt,size:'2K',output_format:'png',response_format:'b64_json',watermark:true,
+        ...(refs.length>0 && {image:refs.length===1 ? 'data:image/webp;base64,'+refs[0].toString('base64') :
+          refs.map(b=>'data:image/webp;base64,'+b.toString('base64'))})}),
+      signal:AbortSignal.timeout(240000),
+    }, value => { receipt=value; onReceipt(value) })
+  if (data.data?.length !== 1 || !data.data[0].b64_json || !receipt || receipt.outcome !== 'ok')
+    throw Error('方舟未返回单张可核验原图')
+  const bytes = Buffer.from(data.data[0].b64_json,'base64')
+  const meta = await sharp(bytes,{limitInputPixels:12_000_000}).metadata()
+  if (meta.format !== 'png' || !meta.width || !meta.height || Math.min(meta.width,meta.height)<512) throw Error('方舟原图格式或尺寸不符')
+  const result = {image,sha:hash(bytes),reference_sha:j.referenceSHA,model:p.model,receipt}
+  await save(image,bytes)
+  await writeFile(manifest,JSON.stringify(result),{mode:0o600})
+  return result
+}
+
+async function companionReview(j: Job) {
+  const name = key(j) + '.png'
+  const saved: Result = JSON.parse(await readFile(join(dir,name+'.receipt.json'),'utf8'))
+  const original = await readFile(join(dir,name))
+  if (!saved.sha || !saved.receipt || !saved.receipt.request && !saved.receipt.response)
+    throw Error('方舟原图缺少可追溯回执')
+  const renditions = await companionRenditions(original,saved.sha,j.slot,j.round,isPortrait(j),
+    saved.receipt.response || saved.receipt.request!)
+  const phone = key(j) + '-labeled-phone.webp'
+  await save(phone,Buffer.from(renditions.find(r=>r.kind==='phone')!.body,'base64'))
+  const result = await review(j)
+  return {...result,phone,sha:saved.sha,...(result.decision==='pass' && {renditions})}
+}
+
 async function generate(j: Job) {
   await access(dir, constants.W_OK)
   const name = key(j) + '.png'
@@ -572,15 +654,17 @@ async function review(j: Job): Promise<Result> {
   // generation receipt written by an older worker.
   const phone = cropName(j)
   let artifacts: Pick<Result, 'phone' | 'desktop' | 'review_preview'> = { phone }
-  if (j.art?.placement && !isPortrait(j)) {
+  if (j.art?.placement && !j.art.companionCard && !isPortrait(j)) {
     const names = layoutNames(phone)
     const files = await Promise.all(Object.values(names).map(name => cached(join(dir, name))))
     artifacts = files.every(Boolean) ? names : await crop(j)
   }
+  const isCard = j.art?.companionCard
+  const references = isCard ? await cardReferences(j) : [await ref(j)]
   const input = [
-    await ref(j),
+    ...references,
     await readFile(join(dir, key(j) + '.png')),
-    await readFile(join(dir, (artifacts.review_preview ?? artifacts.phone)!)),
+    await readFile(join(dir, isCard ? key(j)+'-labeled-phone.webp' : (artifacts.review_preview ?? artifacts.phone)!)),
   ]
   const images = await Promise.all(
     input.map(async (b) => ({
@@ -600,11 +684,13 @@ async function review(j: Job): Promise<Result> {
   const fields = ['identity', 'scene', 'anatomy', 'clean', 'crop']
   async function judge(model: string, operation: string) {
     const content = [
-      { type: 'input_text', text: reviewPrompt(j) },
+      { type: 'input_text', text: isCard
+        ? `按下列五项验收设定卡：identity（主体与说明或提供的参考相符）、scene（地点、动作和道具正确）、anatomy（人物若出现形体自然）、clean（图面无多余文字和界面，允许交付图角标）、crop（手机图主体完整且角标可读）。任务：${j.art!.brief}。前 ${references.length} 张为参考，最后两张为原图与手机图。只输出 JSON {"violations":[{"field":"scene","detail":"具体问题"}],"reason":"说明","focus":40}，无问题时 violations 为空。`
+        : reviewPrompt(j) },
       ...images.flatMap((image, i) => [
         {
           type: 'input_text',
-          text: ['第一图：参考立绘', '第二图：候选原图', '第三图：H5 效果'][i],
+          text: i < references.length ? '参考图' : i === references.length ? '候选原图' : '手机效果',
         },
         image,
       ]),
@@ -693,10 +779,17 @@ const task = defineTask<Job, { phase: 'run' }, Result>({
   initial: () => ({ phase: 'run' }),
   phases: {
     run: async (t, r, c) => {
+      let receipt: ModelCallReceipt | undefined
       try {
         const j = t.input
         let result: Result
-        if (j.step === 'reference')
+        if (j.art?.companionCard) {
+          if (j.step === 'reference') {
+            await cardReferences(j)
+            result = {reference_sha:j.art.referenceDigest}
+          } else if (j.step === 'generate') result = await generateCompanion(j, value => { receipt=value })
+          else result = await companionReview(j)
+        } else if (j.step === 'reference')
           result = j.art
             ? await configuredReference(j)
             : isPortrait(j)
@@ -725,6 +818,13 @@ const task = defineTask<Job, { phase: 'run' }, Result>({
           c,
         )
       } catch (e) {
+        const detail = {
+          ...(e instanceof MediaProviderError && {provider_error: e.detail}),
+          ...(receipt && {receipt: {
+            id: receipt.id, outcome: receipt.outcome, status: receipt.status ?? null,
+            request: receipt.request ?? null, response: receipt.response ?? null,
+          }}),
+        }
         await r.commit(
           () => ({
             status: 'terminal',
@@ -732,7 +832,7 @@ const task = defineTask<Job, { phase: 'run' }, Result>({
               status: 'failed',
               error: {
                 message: e instanceof Error ? e.message : '图片任务失败',
-                ...(e instanceof MediaProviderError && { detail: { provider_error: e.detail } }),
+                ...(Object.keys(detail).length > 0 && {detail}),
               },
             },
           }),
@@ -750,6 +850,11 @@ export const mediaExtension = defineExtension({
 })
 
 function validArt(a: NonNullable<Job['art']>, batch: string | undefined) {
+  if (a.companionCard) {
+    return /^companion-[1-9]\d*$/.test(batch ?? '') && ['scene','portrait'].includes(a.kind) &&
+      /^[a-f0-9]{64}$/.test(a.referenceDigest ?? '') && Array.isArray(a.references) && a.references.length <= 2 &&
+      a.references.every(r=>/^[a-f0-9]{64}$/.test(r.public_sha)) && typeof a.brief==='string' && a.brief.trim().length>0
+  }
   if (!/^cfg-[1-9]\d*$/.test(batch ?? '') || !['scene', 'portrait'].includes(a.kind)) return false
   if (a.placement !== undefined &&
       (!Object.hasOwn(artPlacements, a.placement) || (a.kind === 'portrait') !== (a.placement === 'portrait'))) return false
@@ -790,6 +895,7 @@ export async function mediaStatus(harness: Harness, j: Job) {
       return (
         shaKey(v) === shaKey(j) &&
         (v.reviewVersion ?? 1) === (j.reviewVersion ?? 1) &&
+        (!j.art?.companionCard || v.slot === j.slot && v.referenceSHA === j.referenceSHA) &&
         (v.attempt ?? 1) === (j.attempt ?? 1)
       )
     }

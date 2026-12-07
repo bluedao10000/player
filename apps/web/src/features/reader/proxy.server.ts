@@ -1,6 +1,7 @@
 import { explorationRequestAllowed, explorationTurnEventsPath, explorationUpstream, isExplorationSequence } from '@anime/shared/exploration'
 import { copyCounter } from '../analytics/umami.server'
 import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
+import { imageUrl } from '../../lib/images'
 import { readBody } from '../../lib/request-body.server'
 
 export async function authRequest(request: Request, path: string) {
@@ -15,7 +16,15 @@ export async function authRequest(request: Request, path: string) {
   const url = new URL(request.url)
   const post = request.method === 'POST'
   if (!post && request.method !== 'GET') return reply(405)
+  const oldArt = !post && /^companion-legacy-art\/([a-zA-Z0-9_./~-]+)$/.exec(path)
+  if (oldArt) {
+    const destination = !oldArt[1].includes('..') && imageUrl('/art/' + oldArt[1])
+    if (!destination) return reply(404)
+    headers.set('Location', destination)
+    return reply(302)
+  }
   const events = !post && explorationTurnEventsPath(path)
+  const companionArt = !post && /^companion-art\/[a-f0-9]{64}\/(phone|desktop|thumbnail)$/.test(path)
   const callback = !post && path === 'callback/wechat'
   const start = post && ['wechat/start', 'wechat/link'].includes(path)
   if (
@@ -23,6 +32,7 @@ export async function authRequest(request: Request, path: string) {
     (post
       ? ![
           'analytics',
+          'companion-exposure',
           'code',
           'verify',
           'logout',
@@ -34,7 +44,7 @@ export async function authRequest(request: Request, path: string) {
           'wechat/start',
           'wechat/link',
         ].includes(path)
-      : !callback && !['state', 'methods', 'membership'].includes(path))
+      : !callback && !companionArt && !['state', 'methods', 'membership'].includes(path))
   )
     return reply(404)
   if (
@@ -48,7 +58,7 @@ export async function authRequest(request: Request, path: string) {
     ?.match(/(?:^|;\s*)folio_reader=([a-f0-9]{64})(?:;|$)/)?.[1]
   if (
     !token &&
-    !callback &&
+    !callback && !companionArt &&
     !['analytics', 'methods', 'wechat/start', 'code', 'verify'].includes(path)
   )
     return path === 'state' ? reply(200, 'null') : reply(401)
@@ -100,7 +110,9 @@ export async function authRequest(request: Request, path: string) {
           Authorization: token ? 'Bearer ' + token : '',
           ...(events ? { Accept: 'text/event-stream' } : {}),
           ...(cursor !== null ? { 'Last-Event-ID': cursor } : {}),
-          ...(path === 'analytics' ? { 'User-Agent': request.headers.get('user-agent') || '' } : {}),
+          ...(['analytics', 'companion-exposure'].includes(path) ? { 'User-Agent': request.headers.get('user-agent') || '' } : {}),
+          ...(path === 'companion-exposure' ? { 'Sec-Purpose': request.headers.get('sec-purpose') ?? '',
+            Purpose: request.headers.get('purpose') ?? '' } : {}),
           'X-Reader-ID': request.headers.get('x-reader-id') ?? '',
         },
         redirect: 'error',
@@ -121,6 +133,15 @@ export async function authRequest(request: Request, path: string) {
       headers.set('Content-Type', 'text/event-stream; charset=utf-8')
       headers.set('Cache-Control', 'private, no-store, no-transform')
       headers.set('X-Accel-Buffering', 'no')
+      return reply(200, upstream.body)
+    }
+    if (companionArt && upstream.status === 200) {
+      if (upstream.headers.get('content-type') !== 'image/webp') {
+        await upstream.body?.cancel()
+        return reply(502)
+      }
+      headers.set('Content-Type', 'image/webp')
+      headers.set('Cache-Control', 'no-store, no-transform')
       return reply(200, upstream.body)
     }
     if (path === 'analytics' && upstream.status === 201) {

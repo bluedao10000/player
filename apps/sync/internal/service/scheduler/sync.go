@@ -5,6 +5,7 @@ import (
 	"errors"
 	"log"
 	"os"
+	"strconv"
 	"sync"
 	"time"
 
@@ -116,6 +117,30 @@ func Run(ctx context.Context, db *pgxpool.Pool, cfg config.Sync, options Options
 				addCycleError(ctx, &cycleErr, "episode acceptance", knowledge.AcceptEpisodeScope(ctx, db))
 				addCycleError(ctx, &cycleErr, "incremental acceptance", knowledge.AcceptThirdEpisode(ctx, db))
 				reporter.record(ctx, cycleErr, nil)
+				select {
+				case <-ctx.Done():
+					return
+				case <-ticker.C:
+				}
+			}
+		})
+	}
+	if !options.Once && !options.Research && cfg.MediaEnabled && os.Getenv("COMPANION_MEDIA_BACKFILL_ENABLED") == "1" {
+		jobs.Go(func() {
+			reporter := newLoopReporter(db, node, "sync", "companion-media-scan", 24*time.Hour, false)
+			ticker := time.NewTicker(24 * time.Hour)
+			defer ticker.Stop()
+			for ctx.Err() == nil {
+				maxJobs, _ := strconv.Atoi(os.Getenv("COMPANION_MEDIA_DAILY_JOBS"))
+				maxMicros, _ := strconv.ParseInt(os.Getenv("COMPANION_MEDIA_DAILY_MICROS"), 10, 64)
+				result, err := knowledge.ScanCompanionMedia(ctx, db, knowledge.CompanionScanOptions{
+					MaxJobs: maxJobs, MaxMicros: maxMicros, Model: os.Getenv("ARK_IMAGE_MODEL"),
+					DryRun: os.Getenv("COMPANION_MEDIA_BACKFILL_DRY_RUN") != "0",
+				})
+				for _, item := range result {
+					log.Printf("companion media scan work=%s target=%s reason=%s slot=%d", item.Work, item.Target, item.Reason, item.Slot)
+				}
+				reportLoop(ctx, reporter, "companion media scan", err)
 				select {
 				case <-ctx.Done():
 					return

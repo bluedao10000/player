@@ -2,9 +2,10 @@ use crate::ApiError;
 use libvips::{bindings, ops, VipsApp, VipsImage};
 use serde::{Deserialize, Serialize};
 use std::ffi::{CStr, CString};
+use std::io::{Read, Seek, SeekFrom};
 use std::path::Path;
 
-pub const RECIPE: &str = "folio-v1";
+pub const RECIPE: &str = "folio-v2";
 pub const MAX_DIMENSION: u32 = 4096;
 
 pub fn init(threads: i32) -> Result<String, libvips::error::Error> {
@@ -331,6 +332,11 @@ impl Recipe {
         watermark: Option<(&Path, Format)>,
         output: &Path,
     ) -> Result<(), ApiError> {
+        if format == Format::Webp && has_aigc_xmp(source).map_err(ApiError::internal)? {
+            return Err(ApiError::bad(
+                "labeled WebP must use the published, verified rendition",
+            ));
+        }
         let source = format
             .load(path_str(source)?, false)
             .map_err(ApiError::internal)?;
@@ -383,6 +389,38 @@ impl Recipe {
         }
         self.format.save(&image, output, self.q)
     }
+}
+
+// An image carrying a generation label can be served verbatim, but a
+// generic transform cannot promise that the raster badge survives its crop.
+fn has_aigc_xmp(path: &Path) -> std::io::Result<bool> {
+    let mut file = std::fs::File::open(path)?;
+    let end = file.metadata()?.len();
+    file.seek(SeekFrom::Start(12))?;
+    let mut header = [0; 8];
+    while file.stream_position()?.saturating_add(8) <= end {
+        file.read_exact(&mut header)?;
+        let len = u32::from_le_bytes(header[4..8].try_into().expect("four bytes")) as u64;
+        let next = file
+            .stream_position()?
+            .saturating_add(len)
+            .saturating_add(len % 2);
+        if next > end {
+            break;
+        }
+        if &header[..4] == b"XMP " {
+            if len > 128 * 1024 {
+                return Ok(true);
+            }
+            let mut packet = vec![0; len as usize];
+            file.read_exact(&mut packet)?;
+            if packet.windows(4).any(|part| part == b"AIGC") {
+                return Ok(true);
+            }
+        }
+        file.seek(SeekFrom::Start(next))?;
+    }
+    Ok(false)
 }
 
 // Crop before scaling so cover never creates an oversized intermediate for a narrow source.

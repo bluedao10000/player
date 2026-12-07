@@ -73,6 +73,9 @@ var companionPacksSchema string
 //go:embed 086_companion_media_catalog.sql
 var companionMediaSchema string
 
+//go:embed 087_companion_media_backfill.sql
+var companionMediaBackfillSchema string
+
 func executeSQL(statement string) func(*gorm.DB) error {
 	return func(tx *gorm.DB) error { return tx.Exec(statement).Error }
 }
@@ -135,6 +138,7 @@ func versions() []migration {
 		migration{"084.sql", executeSQL(storeSubscriptionsSchema)},
 		migration{"085.sql", executeSQL(companionPacksSchema)},
 		migration{"086.sql", executeSQL(companionMediaSchema)},
+		migration{"087.sql", executeSQL(companionMediaBackfillSchema)},
 	)
 }
 

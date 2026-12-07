@@ -57,6 +57,8 @@ curl -fsS -H "Authorization: Bearer $IMAGE_API_TOKEN" \
 
 `preset=thumb` 生成 320×320 WebP，`preset=reader` 生成 1280×1920 范围内的 WebP。可用 `blur`、`sharpen` 和 `wm=<公开资产 UUID>` 调节效果或叠加右下水印。预热调用适合在公布阅读 URL 前执行。衍生图写入专用缓存，按源摘要、配方、编码版本和水印摘要去重。磁盘缓存按先写先淘汰，默认上限 2 GiB 和 10000 项。转换与解码在阻塞线程池共享 2 个许可证，libvips 默认每项使用 1 个工作线程。管理请求、转换未命中和上传分别限流或限并发。容量不足返回 429，可按 Retry-After 重试。
 
+带 AIGC XMP 的 WebP 可原样读取。对这类图片请求缩放、裁切或转码会返回 400，以保留图内标识和文件元数据。设定卡的手机、桌面和缩略图由媒体队列分别生成、验收并通过 Reader 接口按原字节分发。
+
 ## AI
 
 火山方舟出图使用 `ARK_API_KEY` 和 `MEDIA_AI_MODE=ark`，默认模型 `doubao-seedream-5-5-261028`，可用 `ARK_IMAGE_MODEL` 指定。未设置模式且只有方舟出图密钥时会自动选方舟。生成与参考图编辑都向北京方舟的图像生成接口发送 JSON，参考图以资产的 MIME 和 Base64 数据传入。省略 `size` 时为 `1024x1024`，也可传 `1024x1536`、`1536x1024` 或 `1K`、`1.5K`、`2K`。方舟编辑仅接收完整参考图，提交 `mask_id` 会返回 HTTP 400。[方舟图片生成 API](https://console.volcengine.com/ark/region%3Acn-beijing/docs/image-generation-api)

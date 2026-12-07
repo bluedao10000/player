@@ -106,6 +106,7 @@ function ExplorationPanel({
   const [connectionIssue, setConnectionIssue] = useState('')
   const [busy, setBusy] = useState(false)
   const [load, setLoad] = useState(0)
+  const submittedTurn = useRef<string | undefined>(undefined)
   const mutation = useRef(false)
   const positionSaved = useRef(false)
   const entrySession = useRef<{ id: string; request?: Promise<ExplorationSession> } | undefined>(undefined)
@@ -179,7 +180,14 @@ function ExplorationPanel({
         }
         positionSaved.current = true
         pinnedSession.current = data.sessionId
-        setSession(data)
+        setSession(current => {
+          if (current?.sessionId !== data.sessionId) return data
+          const live = current.turns.find(turn => turn.id === submittedTurn.current)
+          if (!live?.liveMediaExposure?.length) return data
+          return { ...data, turns: data.turns.map(turn => turn.id === live.id
+            ? { ...turn, liveMediaExposure: live.liveMediaExposure }
+            : turn) }
+        })
         setConnectionIssue('')
         if (data.turns.some((turn) => turn.status === 'running' && turn.streamVersion !== 1))
           timer = window.setTimeout(wake, 1500)
@@ -266,6 +274,7 @@ function ExplorationPanel({
 
     const stream = openExplorationTurnStream({
       work: work.slug, sessionId, readerId, turn, signal: lifecycle.signal,
+      measureLiveMedia: submittedTurn.current === turn.id,
       onTurn(next) {
         setSession(current => {
           if (current?.sessionId !== sessionId) return current
@@ -334,6 +343,7 @@ function ExplorationPanel({
   function sendQuestion(text: string, position: ExplorationPosition) {
     if (!session || running || attempt || mutation.current || !text.trim()) return
     const question = { ...position, id: crypto.randomUUID(), question: text.trim() }
+    submittedTurn.current = question.id
     setAttempt(question)
     heading.current?.scrollIntoView({ block: 'start' })
     void mutate('', question)

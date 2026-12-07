@@ -84,7 +84,7 @@ WITH input AS MATERIALIZED (
   OR (a.usage='scene' AND EXISTS (SELECT FROM bound_passages p WHERE p.chapter=split_part(a.target_id,'/',1)
    AND (split_part(a.target_id,'/',2)='' OR p.scene=split_part(a.target_id,'/',2))
    AND (split_part(a.target_id,'/',3)='' OR p.block=split_part(a.target_id,'/',3))
-   AND (a.slot IS NULL OR EXISTS (
+   AND (a.slot IS NULL OR a.image LIKE '/art/companion/%' OR EXISTS (
     SELECT FROM relevant m JOIN visible_reader_scopes scope ON (scope.v,scope.id)=(m.v,m.acceptance_id)
     CROSS JOIN LATERAL jsonb_array_elements(scope.picks) pick
     WHERE m.slug=p.chapter AND pick->>'chapter'=p.chapter AND pick->>'block'=p.block

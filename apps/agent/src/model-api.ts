@@ -213,6 +213,7 @@ export async function modelJSON(
   meta: Meta,
   url: string,
   init: RequestInit,
+  onReceipt?: (receipt: ModelCallReceipt) => void,
 ): Promise<Receipt> {
   if (meta.imageProvider === 'ark' && url !== arkImageBase + '/images/generations')
     throw Error('方舟图片请求地址与官方端点不一致')
@@ -252,7 +253,8 @@ export async function modelJSON(
       if (!meta.subject.startsWith('media:') || !res || (res.ok && !arkError)) throw error
       console.warn('图片请求结算待核对', meta.subject, res.status)
     } finally {
-      finish(res, body, complete, body?.status === 'failed' || Boolean(body?.error) || Boolean(arkError))
+      const receipt = finish(res, body, complete, body?.status === 'failed' || Boolean(body?.error) || Boolean(arkError))
+      onReceipt?.(receipt)
     }
   }
 }

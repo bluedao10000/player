@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -62,7 +63,7 @@ func pollMedia(ctx context.Context, base string, j mediaJob) (mediaReply, error)
 	if resp.StatusCode != 200 {
 		return out, fmt.Errorf("Pi media HTTP %d", resp.StatusCode)
 	}
-	err = json.NewDecoder(io.LimitReader(resp.Body, 32000)).Decode(&out)
+	err = json.NewDecoder(io.LimitReader(resp.Body, 5<<20)).Decode(&out)
 	return out, err
 }
 
@@ -70,6 +71,15 @@ func advanceMedia(ctx context.Context, conn *pgx.Conn, j mediaJob, reply mediaRe
 	var r struct {
 		Decision, Reason, Image, Phone, SHA, Reference_SHA string
 		Focus                                              int
+	}
+	var art struct {
+		Kind          string
+		CompanionCard bool
+	}
+	if len(j.Art) > 0 {
+		if err := json.Unmarshal(j.Art, &art); err != nil {
+			return err
+		}
 	}
 	next, round, focus, reason := "", j.Round, j.Focus, j.Reason
 	attempt := 1
@@ -82,6 +92,7 @@ func advanceMedia(ctx context.Context, conn *pgx.Conn, j mediaJob, reply mediaRe
 		var diagnostic struct {
 			ProviderError struct {
 				Action string `json:"action"`
+				Status int    `json:"status"`
 			} `json:"provider_error"`
 		}
 		if len(reply.Result) > 0 {
@@ -97,7 +108,9 @@ func advanceMedia(ctx context.Context, conn *pgx.Conn, j mediaJob, reply mediaRe
 		legacyTransient := action == "" && (reason == "模型服务 HTTP 429" ||
 			(len(reason) == len("模型服务 HTTP 500") && strings.HasPrefix(reason, "模型服务 HTTP 5")))
 
-		if j.Attempt < 3 && (action == "retry" || legacyTransient) || j.Attempt == 1 && strings.HasPrefix(reason, "EACCES:") {
+		retryReview := art.CompanionCard && j.Step == "review" && j.Attempt == 1 &&
+			action == "retry" && diagnostic.ProviderError.Status == http.StatusTooManyRequests
+		if retryReview || !art.CompanionCard && (j.Attempt < 3 && (action == "retry" || legacyTransient) || j.Attempt == 1 && strings.HasPrefix(reason, "EACCES:")) {
 			next = j.Step
 			attempt = j.Attempt + 1
 			reason = j.Reason
@@ -114,7 +127,8 @@ func advanceMedia(ctx context.Context, conn *pgx.Conn, j mediaJob, reply mediaRe
 			next = "generate"
 			j.ReferenceSHA = r.Reference_SHA
 		case "generate":
-			if r.Image == "" || r.Phone == "" || len(r.SHA) != 64 || len(r.Reference_SHA) != 64 || (j.ReferenceSHA != "" && j.ReferenceSHA != r.Reference_SHA) {
+			if r.Image == "" || (!art.CompanionCard && r.Phone == "") || len(r.SHA) != 64 ||
+				len(r.Reference_SHA) != 64 || (j.ReferenceSHA != "" && j.ReferenceSHA != r.Reference_SHA) {
 				return fmt.Errorf("missing generated image manifest")
 			}
 			next = "review"
@@ -128,6 +142,8 @@ func advanceMedia(ctx context.Context, conn *pgx.Conn, j mediaJob, reply mediaRe
 			switch {
 			case r.Decision == "pass":
 				next = "passed"
+			case art.CompanionCard && (r.Decision == "redraw" || r.Decision == "recrop"):
+				next = "held"
 			case r.Decision == "recrop" && j.Step == "review" && r.Focus != j.Focus && r.Focus >= 0 && r.Focus <= 100:
 				next = "recrop"
 				focus = r.Focus
@@ -149,13 +165,23 @@ func advanceMedia(ctx context.Context, conn *pgx.Conn, j mediaJob, reply mediaRe
 		if err != nil {
 			return err
 		}
-		var art struct{ Kind string }
-		if len(j.Art) > 0 {
-			if err := json.Unmarshal(j.Art, &art); err != nil {
+		if art.CompanionCard && j.Step == "generate" {
+			if _, err = tx.Exec(ctx, queries.CompanionMediaGenerationReceipt, j.Slot, reply.Result); err != nil {
 				return err
 			}
 		}
-		if next == "passed" && (j.Batch == "bebop-portrait" || art.Kind == "portrait") {
+		if next == "passed" && art.CompanionCard {
+			err = pgx.BeginFunc(ctx, tx, func(publication pgx.Tx) error {
+				return publishCompanionRenditions(ctx, publication, j, art.Kind == "portrait", reply)
+			})
+			if errors.Is(err, errCompanionArtifactRejected) {
+				next, reason = "held", err.Error()
+				_, err = tx.Exec(ctx, queries.FinishMediaStep, j.Slot, j.Round, j.Step, reply.Result, reason, j.Attempt)
+			}
+			if err != nil {
+				return err
+			}
+		} else if next == "passed" && (j.Batch == "bebop-portrait" || art.Kind == "portrait") {
 			// Publish the derivative for this reviewed round in the same commit as
 			// the pass. The source PNG and rejected rounds remain private.
 			tag, err := tx.Exec(ctx, queries.PublishPortrait, j.Slot, j.Step, j.Attempt)
@@ -194,6 +220,17 @@ func ResumeCorrectedImage(ctx context.Context, db *pgxpool.Pool, slot int) error
 // The advisory lock serializes admission across worker replicas. Polling reuses
 // the Pi task identity even if the worker exits before committing its result.
 func SyncMedia(ctx context.Context, db *pgxpool.Pool, base string) error {
+	return syncMedia(ctx, db, base, 0)
+}
+
+func SyncCompanionMediaSlot(ctx context.Context, db *pgxpool.Pool, base string, slot int) error {
+	if slot <= 0 {
+		return fmt.Errorf("companion slot is required")
+	}
+	return syncMedia(ctx, db, base, slot)
+}
+
+func syncMedia(ctx context.Context, db *pgxpool.Pool, base string, slot int) error {
 	pc, err := db.Acquire(ctx)
 	if err != nil {
 		return err
@@ -204,7 +241,7 @@ func SyncMedia(ctx context.Context, db *pgxpool.Pool, base string) error {
 		return err
 	}
 	defer pc.Exec(context.Background(), queries.UnlockMedia)
-	rows, err := pc.Query(ctx, queries.NextCandidate)
+	rows, err := pc.Query(ctx, queries.NextCandidate, slot)
 	if err != nil {
 		return err
 	}

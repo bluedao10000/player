@@ -119,6 +119,45 @@ async fn publish(router: &Router, id: &str) {
 }
 
 #[tokio::test]
+async fn audited_companion_webp_is_delivered_verbatim_and_never_transformed() {
+    let Some(fixtures) = std::env::var_os("COMPANION_MEDIA_DRILL_DIR") else {
+        return;
+    };
+    let fixtures = std::path::PathBuf::from(fixtures);
+    let directory = tempfile::tempdir().unwrap();
+    let mut settings = config(directory.path());
+    settings.max_upload = 1_200_000;
+    let service = service(settings).await.unwrap();
+    let router = &service.router;
+    for variant in ["phone", "desktop", "thumbnail"] {
+        let bytes = std::fs::read(fixtures.join(format!("{variant}.webp"))).unwrap();
+        let response = upload(
+            router,
+            &format!("name={variant}.webp"),
+            "image/webp",
+            bytes.clone(),
+        )
+        .await;
+        assert_eq!(response.status(), StatusCode::CREATED);
+        let asset = data(response).await;
+        let id = asset["id"].as_str().unwrap();
+        publish(router, id).await;
+        let path = format!("/i/{id}");
+        let response = get(router, &path).await;
+        assert_eq!(response.status(), StatusCode::OK);
+        assert_eq!(response.headers()[header::CONTENT_TYPE], "image/webp");
+        assert_eq!(
+            to_bytes(response.into_body(), 1_200_000).await.unwrap(),
+            bytes
+        );
+        assert_eq!(
+            get(router, &format!("{path}?preset=thumb")).await.status(),
+            StatusCode::BAD_REQUEST,
+        );
+    }
+}
+
+#[tokio::test]
 async fn asset_download_range_validator_and_durable_publication() {
     let directory = tempfile::tempdir().unwrap();
     let service = app(&directory).await;

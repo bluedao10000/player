@@ -6,6 +6,16 @@ import _ "embed"
 
 import resources "anime-agent/api/internal/repository/queries"
 
+//go:embed companion_media.queries
+var companion_mediaSource string
+
+var companion_mediaQueries = resources.Statements(companion_mediaSource)
+
+var (
+	CompanionMediaDelivery  = companion_mediaQueries["CompanionMediaDelivery"]
+	RecordCompanionExposure = companion_mediaQueries["RecordCompanionExposure"]
+)
+
 //go:embed email.queries
 var emailSource string
 

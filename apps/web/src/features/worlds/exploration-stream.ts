@@ -259,6 +259,7 @@ type StreamOptions = {
   readerId: string
   turn: ExplorationTurn
   signal: AbortSignal
+  measureLiveMedia?: boolean
   onTurn(turn: ExplorationTurn): void
   onConnection(connected: boolean, status?: number): void
   onTerminal(turn: ExplorationTurn): void
@@ -314,6 +315,7 @@ export function openExplorationTurnStream(options: StreamOptions) {
   }
 
   async function run() {
+    let firstConnection = true
     let delay = 500
     let retryAt = 0
     while (active()) {
@@ -327,6 +329,9 @@ export function openExplorationTurnStream(options: StreamOptions) {
         continue
       }
       connection = new AbortController()
+      const measure = firstConnection && options.measureLiveMedia
+      firstConnection = false
+      let sawProse = false
       const abort = () => connection?.abort()
       signal.addEventListener('abort', abort, { once: true })
       let timer: ReturnType<typeof setTimeout> | undefined
@@ -361,7 +366,17 @@ export function openExplorationTurnStream(options: StreamOptions) {
         onConnection(true)
         await readExplorationSSE(response.body, frame => {
           if (signal.aborted || state.turn.status !== 'running') return false
-          update(applyExplorationStreamEvent(state, parseEvent(frame)))
+          const event = parseEvent(frame)
+          const next = applyExplorationStreamEvent(state, event)
+          if (measure && event.type === 'delta' && next !== state && event.delta.trim()) sawProse = true
+          if (measure && sawProse && event.type === 'media' && next !== state) {
+            next.turn.liveMediaExposure = event.media.flatMap(item => {
+              if (item.kind === 'person') return [item.person.art.assetId]
+              if (item.kind === 'relation') return item.people.map(person => person.art.assetId)
+              return item.kind === 'scene' && item.art ? [item.art.assetId] : []
+            })
+          }
+          update(next)
           delay = 500
           return state.turn.status === 'running'
         }, () => deadline(35000))

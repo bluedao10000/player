@@ -14,6 +14,7 @@ import (
 	"anime-agent/api/internal/service/aiprovider"
 	"anime-agent/api/internal/service/companion"
 	domain "anime-agent/api/internal/service/exploration"
+	"anime-agent/api/internal/service/knowledge"
 	"github.com/jackc/pgx/v5"
 )
 
@@ -204,7 +205,21 @@ func (t *explorationTurnTools) Publish(answer string, cards []domain.Card, updat
 	}
 	presentation.Media = domain.PickMedia(t.Job.Question, batches, t.previousMedia)
 	if len(presentation.Media) > 0 {
-		return t.TurnExecution.PublishMedia(answer, cards, &presentation)
+		if err := t.TurnExecution.PublishMedia(answer, cards, &presentation); err != nil {
+			return err
+		}
+		for _, card := range presentation.Media {
+			if card.Kind == "scene" && card.Art == nil {
+				target := strings.Join([]string{card.Chapter, card.Scene, card.Block}, "/")
+				go func() {
+					ctx, cancel := context.WithTimeout(context.WithoutCancel(t.ctx), time.Second)
+					defer cancel()
+					if err := knowledge.RecordCompanionSceneGap(ctx, t.db, t.scope.Version, target); err != nil {
+						log.Printf("companion run=%s media gap: %v", t.Job.Run, err)
+					}
+				}()
+			}
+		}
 	}
 	return nil
 }

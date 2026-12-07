@@ -152,7 +152,8 @@ export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: Explorat
     ? answerParagraphs(turn.answer).map((text, index) =>
       <Fragment key={index}>
         <p className={paragraphClass}>{text}</p>
-        <AnswerMedia media={liveMedia.get(index + 1) ?? []} linkTo={linkTo}/>
+        <AnswerMedia media={liveMedia.get(index + 1) ?? []} linkTo={linkTo}
+          exposure={turn.liveMediaExposure ? { turn: turn.id, assets: turn.liveMediaExposure } : undefined}/>
       </Fragment>)
     : <p className={paragraphClass}>{turn.answer}</p>)
   const { artifact } = turn

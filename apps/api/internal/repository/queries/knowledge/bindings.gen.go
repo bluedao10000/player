@@ -49,6 +49,28 @@ var (
 	ListReviewCandidates = cliQueries["ListReviewCandidates"]
 )
 
+//go:embed companion_media.queries
+var companion_mediaSource string
+
+var companion_mediaQueries = resources.Statements(companion_mediaSource)
+
+var (
+	CompanionMediaRegister            = companion_mediaQueries["CompanionMediaRegister"]
+	CompanionMediaObserveGap          = companion_mediaQueries["CompanionMediaObserveGap"]
+	CompanionMediaScanLock            = companion_mediaQueries["CompanionMediaScanLock"]
+	CompanionMediaBudget              = companion_mediaQueries["CompanionMediaBudget"]
+	CompanionMediaScan                = companion_mediaQueries["CompanionMediaScan"]
+	CompanionMediaAdmit               = companion_mediaQueries["CompanionMediaAdmit"]
+	CompanionMediaFindRevoked         = companion_mediaQueries["CompanionMediaFindRevoked"]
+	CompanionMediaRevoke              = companion_mediaQueries["CompanionMediaRevoke"]
+	CompanionMediaRestore             = companion_mediaQueries["CompanionMediaRestore"]
+	CompanionMediaClearRevokedPointer = companion_mediaQueries["CompanionMediaClearRevokedPointer"]
+	CompanionMediaSaveRendition       = companion_mediaQueries["CompanionMediaSaveRendition"]
+	CompanionMediaPublish             = companion_mediaQueries["CompanionMediaPublish"]
+	CompanionMediaCost                = companion_mediaQueries["CompanionMediaCost"]
+	CompanionMediaGenerationReceipt   = companion_mediaQueries["CompanionMediaGenerationReceipt"]
+)
+
 //go:embed completeness.queries
 var completenessSource string
 

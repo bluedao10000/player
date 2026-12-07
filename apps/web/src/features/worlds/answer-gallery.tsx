@@ -1,3 +1,6 @@
+import { useEffect, useRef } from 'react'
+import { consent } from '../analytics/events'
+import { useAccount } from '../reader/account'
 import { isExplorationMedia, type ExplorationMedia, type ExplorationTurn, type MediaArt, type MediaIdentity } from '@anime/shared/exploration'
 import type { WorldOverview } from '@anime/shared/knowledge'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
@@ -47,22 +50,74 @@ const sourceNames = {
   official_still: '官方剧照', official_art: '官方立绘', editorial: '编辑素材', ai_guide: 'AI 导读插画',
 } as const
 
-function SettingArtwork({ art, size }: { art: MediaArt; size: number }) {
+const measuredAssets = new Set<string>()
+type SettingExposure = { turn: string; assets: string[] }
+
+function GeneratedSettingArtwork({ asset, size, exposureTurn }: { asset: string; size: number; exposureTurn?: string }) {
+  const ref = useRef<HTMLImageElement>(null)
+  const account = useAccount()
+  const reader = account && account !== 'error' ? account.id : undefined
+  const path = '/reader-auth/companion-art/' + asset + '/'
+  useEffect(() => {
+    const image = ref.current
+    if (!image || !reader || !exposureTurn || import.meta.env.VITE_FOLIO_ANALYTICS !== '1' ||
+        typeof IntersectionObserver === 'undefined' || measuredAssets.has(asset) || navigator.webdriver) return
+    let entered = false
+    const report = () => {
+      if (!entered || document.visibilityState !== 'visible' || !image.complete ||
+          image.naturalWidth === 0 || measuredAssets.has(asset)) return
+      const since = consent()
+      if (!since) return
+      measuredAssets.add(asset)
+      // This event sends no analytics visitor ID or question text.
+      void fetch('/reader-auth/companion-exposure', {
+        credentials:'same-origin', method:'POST', keepalive:true, referrerPolicy:'no-referrer',
+        headers:{'Content-Type':'application/json','X-Reader-ID':reader},
+        body:JSON.stringify({asset_id:asset,turn_id:exposureTurn,consent_since:since}),
+      }).then(response => {
+        if (!response.ok) measuredAssets.delete(asset)
+      }).catch(() => { measuredAssets.delete(asset) })
+    }
+    const observer = new IntersectionObserver(entries => {
+      const entry = entries[0]
+      entered = entry?.isIntersecting === true && entry.intersectionRatio > 0
+      report()
+    })
+    observer.observe(image)
+    image.addEventListener('load', report)
+    document.addEventListener('visibilitychange', report)
+    window.addEventListener('folio-analytics-choice', report)
+    return () => {
+      observer.disconnect()
+      image.removeEventListener('load', report)
+      document.removeEventListener('visibilitychange', report)
+      window.removeEventListener('folio-analytics-choice', report)
+    }
+  }, [asset, exposureTurn, reader])
+  return <img ref={ref} src={path + 'thumbnail'} loading="lazy" decoding="async"
+    width={size} height={size} alt="AI 导读插画" style={{objectFit:'contain'}}/>
+}
+
+function SettingArtwork({ art, size, exposure }: { art: MediaArt; size: number; exposure?: SettingExposure }) {
+  const labeled = /^\/art\/companion\/([a-f0-9]{64})\.webp$/.exec(art.image)
+  const exposureTurn = exposure?.assets.includes(art.assetId) ? exposure.turn : undefined
+  if (labeled?.[1] === art.assetId) return <GeneratedSettingArtwork asset={art.assetId} size={size} exposureTurn={exposureTurn}/>
   return <ResponsiveArtwork reference={art.image} alt={sourceNames[art.sourceKind]}
     title={[sourceNames[art.sourceKind], art.credit].join(' · ')}
     width={size} height={size} widths={[240]} sizes={size + 'px'} loading="lazy"/>
 }
 
-function SettingPerson({ person, href }: { person: MediaIdentity; href?: string }) {
+function SettingPerson({ person, href, exposure }: { person: MediaIdentity; href?: string; exposure?: SettingExposure }) {
   return <a className="wc-setting-identity" href={href}>
-    <SettingArtwork art={person.art} size={52}/>
+    <SettingArtwork art={person.art} size={52} exposure={exposure}/>
     <strong>{person.name}</strong>
     <small title={person.art.credit}>{sourceNames[person.art.sourceKind]}</small>
   </a>
 }
 
-export function AnswerMedia({ media, linkTo }: {
+export function AnswerMedia({ media, linkTo, exposure }: {
   media: ExplorationMedia[]
+  exposure?: SettingExposure
   linkTo: (href: string) => string | undefined
 }) {
   const items = media.filter(isExplorationMedia)
@@ -70,21 +125,21 @@ export function AnswerMedia({ media, linkTo }: {
     switch (item.kind) {
       case 'person':
         return <aside className="wc-setting wc-setting-person" key={item.id}>
-          <SettingPerson person={item.person} href={linkTo(item.person.href)}/>
+          <SettingPerson person={item.person} href={linkTo(item.person.href)} exposure={exposure}/>
           <div><p>{item.line}</p><a href={linkTo(item.sourceHref)}>回到这一段</a></div>
         </aside>
       case 'relation':
         return <aside className="wc-setting wc-setting-relation" key={item.id}>
           <div className="wc-setting-pair">
-            <SettingPerson person={item.people[0]} href={linkTo(item.people[0].href)}/>
+            <SettingPerson person={item.people[0]} href={linkTo(item.people[0].href)} exposure={exposure}/>
             <span className="wc-setting-phase">{item.phase}</span>
-            <SettingPerson person={item.people[1]} href={linkTo(item.people[1].href)}/>
+            <SettingPerson person={item.people[1]} href={linkTo(item.people[1].href)} exposure={exposure}/>
           </div>
           <p>{item.line}</p><a href={linkTo(item.sourceHref)}>回到这一段</a>
         </aside>
       case 'scene':
         return <aside className="wc-setting wc-setting-scene" key={item.id}>
-          {item.art && <figure><SettingArtwork art={item.art} size={68}/>
+          {item.art && <figure><SettingArtwork art={item.art} size={68} exposure={exposure}/>
             <figcaption title={item.art.credit}>{sourceNames[item.art.sourceKind]}</figcaption>
           </figure>}
           <div><blockquote>{item.quote}</blockquote><a href={linkTo(item.sourceHref)}>回到这一段</a></div>
