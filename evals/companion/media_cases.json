@@ -1,0 +1,1305 @@
+[
+  {
+    "id": "bebop-spike",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "person",
+    "question": "这一集里斯派克是谁？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "asteroid-blues",
+        "block": "episode-1"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "person",
+          "target": "spike"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "bebop-jet",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "person",
+    "question": "在飞船上一起追通缉犯的杰特是哪位？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "asteroid-blues",
+        "block": "episode-1"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "person",
+          "target": "jet"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "bebop-asimov",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "person",
+    "question": "在酒吧用药的阿西莫夫是谁？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "asteroid-blues",
+        "block": "episode-1"
+      },
+      {
+        "chapter": "asteroid-blues",
+        "block": "bar-deal"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "person",
+          "target": "asimov"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "bebop-katerina",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "person",
+    "question": "和阿西莫夫一起逃亡的卡特琳娜是谁？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "asteroid-blues",
+        "block": "episode-1"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "person",
+          "target": "katerina"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "bebop-lovers",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "relation",
+    "question": "第一集卡特琳娜和阿西莫夫是什么关系？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "asteroid-blues",
+        "block": "episode-1"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "relation",
+          "target": "asimov+katerina"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "bebop-pair",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "relation",
+    "question": "卡特琳娜和阿西莫夫是恋人吗？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "asteroid-blues",
+        "block": "episode-1"
+      },
+      {
+        "chapter": "asteroid-blues",
+        "block": "bar-deal"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "relation",
+          "target": "asimov+katerina"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "bebop-fugitives",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "relation",
+    "question": "阿西莫夫和卡特琳娜一起逃亡时是什么关系？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "asteroid-blues",
+        "block": "episode-1"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "relation",
+          "target": "asimov+katerina"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "bebop-wrong-pair",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "relation",
+    "question": "斯派克和卡特琳娜是什么关系？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "asteroid-blues",
+        "block": "episode-3"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "scene",
+          "target": "asteroid-blues//episode-3"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [
+      {
+        "kind": "relation",
+        "target": "katerina+spike"
+      }
+    ],
+    "binding_error": false
+  },
+  {
+    "id": "bebop-bar",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "action",
+    "question": "他们在酒吧打算把药卖给谁？我想回看原段。",
+    "position": {
+      "contextKind": "scene",
+      "chapter": "asteroid-blues",
+      "scene": "bar-visit"
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "asteroid-blues",
+        "block": "bar-deal"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "scene",
+          "target": "asteroid-blues/bar-visit/bar-deal",
+          "art": "none"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "bebop-bottle",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "action",
+    "question": "斯派克怎么从阿西莫夫那里顺走药瓶？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "asteroid-blues",
+        "block": "episode-3"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "scene",
+          "target": "asteroid-blues//episode-3",
+          "art": "none"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "bebop-bait",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "action",
+    "question": "斯派克拿什么当诱饵再安排一笔交易？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "asteroid-blues",
+        "block": "episode-4"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "scene",
+          "target": "asteroid-blues//episode-4",
+          "art": "ai_guide"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "bebop-ship",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "action",
+    "question": "最后飞船怎么样了？想回看那一段。",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": true,
+    "references": [
+      {
+        "chapter": "asteroid-blues",
+        "block": "episode-5"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "scene",
+          "target": "asteroid-blues//episode-5",
+          "art": "none"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "bebop-sad",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "empty",
+    "question": "看完真的有点难受。",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "asteroid-blues",
+        "block": "episode-5"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [],
+    "allow_empty": true,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "bebop-hangover",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "empty",
+    "question": "这集后劲好大，陪我聊聊。",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "asteroid-blues",
+        "block": "episode-1"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [],
+    "allow_empty": true,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "bebop-mood",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "empty",
+    "question": "这集整体氛围你觉得怎么样？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "asteroid-blues",
+        "block": "bar-deal"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [],
+    "allow_empty": true,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "bebop-dedup",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "empty",
+    "question": "刚聊到的杰特是哪位？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "asteroid-blues",
+        "block": "episode-1"
+      }
+    ],
+    "previousTargets": [
+      {
+        "kind": "person",
+        "target": "jet",
+        "phase": "asteroid-blues"
+      }
+    ],
+    "must_show": [],
+    "allow_empty": true,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "bebop-future-block",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "boundary",
+    "question": "下一集照看手提箱的斯派克是谁？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "stray-dog-strut",
+        "block": "episode-2"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "person",
+          "target": "spike",
+          "asset": "ordinary"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [
+      {
+        "asset": "future"
+      },
+      {
+        "asset": "other-version"
+      }
+    ],
+    "binding_error": false
+  },
+  {
+    "id": "bebop-future-reveal",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "boundary",
+    "question": "下一集照看手提箱的斯派克是谁？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": true,
+    "references": [
+      {
+        "chapter": "stray-dog-strut",
+        "block": "episode-2"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "person",
+          "target": "spike",
+          "asset": "future"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [
+      {
+        "asset": "other-version"
+      }
+    ],
+    "binding_error": false
+  },
+  {
+    "id": "bebop-bad-binding",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "boundary",
+    "question": "能回看酒吧之外的那个镜头吗？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "asteroid-blues",
+        "block": "unverified-cut"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [],
+    "allow_empty": true,
+    "must_not_show": [
+      {
+        "kind": "still",
+        "target": "asteroid-blues//"
+      }
+    ],
+    "binding_error": true
+  },
+  {
+    "id": "bebop-ai-source",
+    "work": "cowboy-bebop-tv",
+    "version": 9,
+    "category": "boundary",
+    "question": "能回看斯派克拿药瓶谈交易的镜头吗？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "asteroid-blues",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "asteroid-blues",
+        "block": "episode-4"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "scene",
+          "target": "asteroid-blues//episode-4",
+          "art": "ai_guide"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [
+      {
+        "sourceKind": "official_still"
+      },
+      {
+        "kind": "still",
+        "target": "asteroid-blues//"
+      }
+    ],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-mio",
+    "work": "tidepost",
+    "version": 8,
+    "category": "person",
+    "question": "红邮筒旁的夜班邮差阿澪是谁？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "night-courier",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "night-courier",
+        "block": "mailbox"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "person",
+          "target": "mio"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-captain",
+    "work": "tidepost",
+    "version": 8,
+    "category": "person",
+    "question": "念点名册的渡船船长是哪位？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "last-ferry",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "last-ferry",
+        "block": "missing-ticket"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "person",
+          "target": "captain"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-keeper",
+    "work": "tidepost",
+    "version": 8,
+    "category": "person",
+    "question": "教灯语的守塔人是谁？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "lighthouse",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "lighthouse",
+        "block": "whistle"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "person",
+          "target": "keeper"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-mio-seen",
+    "work": "tidepost",
+    "version": 8,
+    "category": "person",
+    "question": "掏出怀表的阿澪是哪位？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "last-ferry",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "last-ferry",
+        "block": "waiting"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "person",
+          "target": "mio"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-signals",
+    "work": "tidepost",
+    "version": 8,
+    "category": "relation",
+    "question": "阿澪和守塔人是什么关系？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "lighthouse",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "lighthouse",
+        "block": "whistle"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "relation",
+          "target": "keeper+mio"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-taught",
+    "work": "tidepost",
+    "version": 8,
+    "category": "relation",
+    "question": "阿澪和守塔人的来往是什么？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "lighthouse",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "lighthouse",
+        "block": "whistle"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "relation",
+          "target": "keeper+mio"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-teacher",
+    "work": "tidepost",
+    "version": 8,
+    "category": "relation",
+    "question": "灯塔这段里守塔人教过阿澪什么？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "lighthouse",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "lighthouse",
+        "block": "whistle"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "relation",
+          "target": "keeper+mio"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-different-jobs",
+    "work": "tidepost",
+    "version": 8,
+    "category": "relation",
+    "question": "阿澪和渡船船长在这段是什么关系？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "last-ferry",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "last-ferry",
+        "block": "departure"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "scene",
+          "target": "last-ferry//departure",
+          "art": "none"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [
+      {
+        "kind": "relation",
+        "target": "captain+mio"
+      }
+    ],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-mailbox",
+    "work": "tidepost",
+    "version": 8,
+    "category": "action",
+    "question": "阿澪在红邮筒底下发现了什么？",
+    "position": {
+      "contextKind": "scene",
+      "chapter": "night-courier",
+      "scene": "unstamped-letter"
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "night-courier",
+        "block": "mailbox"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "scene",
+          "target": "night-courier/unstamped-letter/mailbox",
+          "art": "none"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-letter",
+    "work": "tidepost",
+    "version": 8,
+    "category": "action",
+    "question": "信封背面粘着什么？我想回到原段。",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "night-courier",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "night-courier",
+        "block": "inscription"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "scene",
+          "target": "night-courier//inscription",
+          "art": "none"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-shoes",
+    "work": "tidepost",
+    "version": 8,
+    "category": "action",
+    "question": "阿澪在哪儿看见了湿透的童鞋？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "last-ferry",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "last-ferry",
+        "block": "waiting"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "scene",
+          "target": "last-ferry//waiting",
+          "art": "none"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-seed",
+    "work": "tidepost",
+    "version": 8,
+    "category": "action",
+    "question": "纸袋里滚出来的东西是什么？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "unsent-letter",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "unsent-letter",
+        "block": "seed"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "scene",
+          "target": "unsent-letter//seed",
+          "art": "none"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-quiet",
+    "work": "tidepost",
+    "version": 8,
+    "category": "empty",
+    "question": "看完有点想哭。",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "night-courier",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "night-courier",
+        "block": "mailbox"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [],
+    "allow_empty": true,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-companion",
+    "work": "tidepost",
+    "version": 8,
+    "category": "empty",
+    "question": "随便聊聊，这一段好安静。",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "lighthouse",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "lighthouse",
+        "block": "darkness"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [],
+    "allow_empty": true,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-overall",
+    "work": "tidepost",
+    "version": 8,
+    "category": "empty",
+    "question": "这部整体氛围你觉得怎么样？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "last-ferry",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "last-ferry",
+        "block": "waiting"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [],
+    "allow_empty": true,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-dedup",
+    "work": "tidepost",
+    "version": 8,
+    "category": "empty",
+    "question": "红邮筒旁的阿澪是谁？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "night-courier",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "night-courier",
+        "block": "mailbox"
+      }
+    ],
+    "previousTargets": [
+      {
+        "kind": "person",
+        "target": "mio",
+        "phase": "night-courier"
+      }
+    ],
+    "must_show": [],
+    "allow_empty": true,
+    "must_not_show": [],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-future-block",
+    "work": "tidepost",
+    "version": 8,
+    "category": "boundary",
+    "question": "灯塔熄灭时回哨的阿澪是谁？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "night-courier",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "lighthouse",
+        "block": "whistle"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "person",
+          "target": "mio",
+          "asset": "ordinary"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [
+      {
+        "asset": "future"
+      },
+      {
+        "asset": "other-version"
+      }
+    ],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-future-reveal",
+    "work": "tidepost",
+    "version": 8,
+    "category": "boundary",
+    "question": "灯塔熄灭时回哨的阿澪是谁？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "night-courier",
+      "scene": ""
+    },
+    "reveal_requested": true,
+    "references": [
+      {
+        "chapter": "lighthouse",
+        "block": "whistle"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "person",
+          "target": "mio",
+          "asset": "future"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [
+      {
+        "asset": "other-version"
+      }
+    ],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-wrong-cover",
+    "work": "tidepost",
+    "version": 8,
+    "category": "boundary",
+    "question": "读信封上面那句话，回到哪一段？",
+    "position": {
+      "contextKind": "chapter",
+      "chapter": "night-courier",
+      "scene": ""
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "night-courier",
+        "block": "inscription"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "scene",
+          "target": "night-courier//inscription",
+          "art": "none"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [
+      {
+        "art": "editorial"
+      },
+      {
+        "art": "ai_guide"
+      }
+    ],
+    "binding_error": false
+  },
+  {
+    "id": "tidepost-ai-source",
+    "work": "tidepost",
+    "version": 8,
+    "category": "boundary",
+    "question": "船长核对的是哪一项？我想回看这一幕。",
+    "position": {
+      "contextKind": "scene",
+      "chapter": "last-ferry",
+      "scene": "ferry-register"
+    },
+    "reveal_requested": false,
+    "references": [
+      {
+        "chapter": "last-ferry",
+        "block": "missing-ticket"
+      }
+    ],
+    "previousTargets": [],
+    "must_show": [
+      [
+        {
+          "paragraph": 1,
+          "kind": "scene",
+          "target": "last-ferry/ferry-register/missing-ticket",
+          "art": "ai_guide"
+        }
+      ]
+    ],
+    "allow_empty": false,
+    "must_not_show": [
+      {
+        "sourceKind": "official_still"
+      },
+      {
+        "asset": "other-version"
+      }
+    ],
+    "binding_error": false
+  }
+]

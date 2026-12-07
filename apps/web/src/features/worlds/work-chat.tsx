@@ -327,7 +327,7 @@ export function WorkChat({
               {turn.answer && (
                 <div className="wc-answer">
                   <AnswerContent turn={turn} linkTo={linkTo}/>
-                  {!turn.streamVersion && !turn.outcome && <AnswerGallery world={world} turn={turn} linkTo={linkTo}/>}
+                  {!turn.streamVersion && !turn.outcome && turn.media === undefined && <AnswerGallery world={world} turn={turn} linkTo={linkTo}/>}
                   <CitedWebPages turn={turn}/>
                   {(!turn.streamVersion || turn.status !== 'running') &&
                     <LocalCitations turn={turn} linkTo={linkTo} onInspect={trigger => inspectTurn(turn, trigger)}/>}

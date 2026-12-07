@@ -99,3 +99,65 @@
 }
 .exploration-research { margin-block: 10px; }
 .exploration-research > summary { color: var(--link); cursor: pointer; }
+
+.wc-setting {
+  margin-block: .5rem .8rem;
+  padding: .65rem .8rem;
+  max-inline-size: 32rem;
+  border: 1px solid color-mix(in srgb, currentColor 17%, transparent);
+  border-radius: .85rem;
+  font-size: .875rem;
+}
+
+.wc-setting-person,
+.wc-setting-scene,
+.wc-setting-pair {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.wc-setting-identity,
+.wc-setting figure {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.wc-setting img {
+  display: block;
+  object-fit: cover;
+  border-radius: .5rem;
+}
+
+.wc-setting small,
+.wc-setting figcaption,
+.wc-setting-phase {
+  font-size: .7rem;
+}
+
+.wc-setting-phase {
+  display: grid;
+  flex: 1;
+  text-align: center;
+  gap: .25rem;
+}
+
+.wc-setting-phase::after {
+  content: '';
+  border-block-end: 1px solid currentColor;
+  opacity: .35;
+}
+
+.wc-setting p,
+.wc-setting blockquote {
+  margin: .2rem 0;
+  overflow-wrap: anywhere;
+}
+
+.wc-setting a:not(.wc-setting-identity) {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}

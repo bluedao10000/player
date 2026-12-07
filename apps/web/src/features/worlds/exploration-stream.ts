@@ -190,8 +190,13 @@ function isAttempt(value: unknown): value is number {
   return isNonNegativeInteger(value) && value >= 1
 }
 
-function isMediaList(value: unknown) {
-  return Array.isArray(value) && value.every(isExplorationMedia)
+function compatibleMedia(value: unknown) {
+  if (!Array.isArray(value)) return undefined
+  // Unknown future variants can coexist with cards understood by this reader.
+  // A malformed payload for a known variant still signals a corrupted frame.
+  const known = value.filter(item => !isRecord(item) || typeof item.kind !== 'string' ||
+    ['still', 'character_card', 'cast_strip', 'person', 'relation', 'scene'].includes(item.kind))
+  return known.every(isExplorationMedia) ? known : undefined
 }
 
 function parseEvent(frame: SSEFrame): ExplorationStreamEvent {
@@ -216,24 +221,27 @@ function parseEvent(frame: SSEFrame): ExplorationStreamEvent {
         !toolStatuses.has(data.status) || !isAttempt(data.attempt) ||
         !isNonNegativeInteger(data.count) || (data.cards !== undefined && !Array.isArray(data.cards))) return invalid()
   } else if (type === 'media') {
-    if (!isMediaList(data.media)) return invalid()
+    data.media = compatibleMedia(data.media) ?? invalid()
   } else if (type === 'snapshot' || type === 'done' || type === 'interrupted' || type === 'failed') {
     if ('turn' in data) {
       if (!isRecord(data.turn) || typeof data.turn.id !== 'string' || data.turn.seq !== seq ||
           typeof data.turn.answer !== 'string' || !Array.isArray(data.turn.cards) ||
-          (data.turn.media !== undefined && !isMediaList(data.turn.media)) ||
           !isOptionalArtifact(data.turn.artifact) || data.turn.status !== (type === 'snapshot' ? 'running' : terminals[type])) return invalid()
+      if (data.turn.media !== undefined) data.turn.media = compatibleMedia(data.turn.media) ?? invalid()
     } else if (type === 'snapshot' || data.status !== terminals[type] || !isCheckpoint(data) || !isOptionalArtifact(data.artifact)) {
       return invalid()
     }
   } else if (type !== 'checkpoint' || !isCheckpoint(data)) {
     return invalid()
   }
+  if (type === 'checkpoint' || type in terminals && !('turn' in data)) {
+    data.media = compatibleMedia(data.media) ?? invalid()
+  }
   return { ...data, type, seq } as ExplorationStreamEvent
 }
 
 function isCheckpoint(data: Record<string, unknown>) {
-  return typeof data.answer === 'string' && Array.isArray(data.cards) && isMediaList(data.media) &&
+  return typeof data.answer === 'string' && Array.isArray(data.cards) && Array.isArray(data.media) &&
     Array.isArray(data.bindings) && Array.isArray(data.followUps)
 }
 

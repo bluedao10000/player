@@ -151,6 +151,19 @@ var (
 	SceneFixtureGaps        = mediaQueries["SceneFixtureGaps"]
 )
 
+//go:embed media_replay.queries
+var media_replaySource string
+
+var media_replayQueries = resources.Statements(media_replaySource)
+
+var (
+	MediaReplayCatalog          = media_replayQueries["MediaReplayCatalog"]
+	MediaReplayPortrait         = media_replayQueries["MediaReplayPortrait"]
+	MediaReplayScene            = media_replayQueries["MediaReplayScene"]
+	MediaReplaySetFixtureStatus = media_replayQueries["MediaReplaySetFixtureStatus"]
+	MediaReplayDelay            = media_replayQueries["MediaReplayDelay"]
+)
+
 //go:embed migrations.queries
 var migrationsSource string
 

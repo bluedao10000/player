@@ -17,43 +17,98 @@ WHERE ($2='' OR c.slug=$2)
 ORDER BY c.position,c.slug
 LIMIT 1
 
--- name: CompanionStills
-WITH members AS (
- SELECT * FROM companion_published_members WHERE v=$1 AND slug=ANY($2)
-), picks AS (
- SELECT m.*,p FROM members m JOIN visible_reader_scopes s ON (s.v,s.id)=(m.v,m.acceptance_id)
- CROSS JOIN LATERAL jsonb_array_elements(s.picks) p WHERE p->>'chapter'=m.slug
-)
-SELECT m.slug,coalesce(m.episode,0),coalesce(m.card->>'label',''),s.slug,s.block,s.place,s.card->>'image',1,s.block
-FROM members m JOIN published_scenes s ON (s.v,s.chapter)=(m.v,m.slug)
-WHERE nullif(s.card->>'image','') IS NOT NULL
-UNION ALL
-SELECT m.slug,coalesce(m.episode,0),coalesce(m.card->>'label',''),e.scene_slug,coalesce(e.scene->>'block',''),
- coalesce(e.scene->>'place',''),e.scene->>'image',1,''
-FROM members m JOIN published_extensions e ON (e.v,e.id)=(m.v,m.acceptance_id)
-WHERE nullif(e.scene->>'image','') IS NOT NULL
-UNION ALL
-SELECT m.slug,coalesce(m.episode,0),coalesce(m.card->>'label',''),coalesce(s.slug,''),p->>'block',
- coalesce(s.place,''),p->>'image',2,coalesce(x->>'key','')
-FROM picks m LEFT JOIN published_scenes s ON (s.v,s.chapter,s.block)=(m.v,m.slug,p->>'block')
-LEFT JOIN visible_reader_scopes a ON (a.v,a.id)=(m.v,m.acceptance_id)
-LEFT JOIN LATERAL jsonb_array_elements(a.reader_copy->m.slug) x ON p->>'block' IN (x->>'key',x->>'block')
-WHERE nullif(p->>'image','') IS NOT NULL AND nullif(p->>'block','') IS NOT NULL
-UNION ALL
-SELECT slug,coalesce(episode,0),coalesce(card->>'label',''),'','','',card->>'image',3,''
-FROM members WHERE nullif(card->>'image','') IS NOT NULL
-ORDER BY 8,1,4,5,7
-
--- name: CompanionPeople
-SELECT DISTINCT ON (slug) slug,card->>'name',card->>'portrait',card->>'href' FROM (
- SELECT p.slug,p.card,0 priority FROM published_characters p
- WHERE p.v=$1 AND (p.slug=ANY($2) OR EXISTS(SELECT FROM chapter_appearances a WHERE (a.v,a.person)=(p.v,p.slug) AND a.chapter=ANY($3))
- OR EXISTS(SELECT FROM scene_appearances a WHERE (a.v,a.person)=(p.v,p.slug) AND a.chapter=ANY($3)))
+-- name: MediaCandidates
+WITH input AS MATERIALIZED (
+ SELECT * FROM jsonb_to_recordset($4::jsonb) AS l(chapter text,scene text,block text)
+), members AS MATERIALIZED (
+ SELECT m.* FROM companion_published_members m
+ JOIN published_worlds w ON (w.slug,w.version_id)=($1,m.v)
+ WHERE m.v=$2 AND m.slug=ANY($3::text[])
+), relevant AS MATERIALIZED (
+ SELECT m.* FROM members m WHERE m.slug IN (SELECT i.chapter FROM input i)
+), published_passages AS MATERIALIZED (
+ SELECT m.slug AS chapter,m.position AS chapter_position,m.title,m.card->>'href' AS chapter_href,
+  p.value->>'key' AS block,p.value->>'text' AS text,p.value->'anchors' AS anchors,p.ordinality::int AS passage_position
+ FROM relevant m
+ JOIN visible_reader_scopes a ON (a.v,a.id)=(m.v,m.acceptance_id)
+ CROSS JOIN LATERAL jsonb_array_elements(a.reader_copy->m.slug) WITH ORDINALITY p
+ WHERE nullif(p.value->>'key','') IS NOT NULL AND nullif(p.value->>'text','') IS NOT NULL
+), passages AS MATERIALIZED (
+ SELECT * FROM published_passages
  UNION ALL
- SELECT p.slug,p.card,1 FROM extension_people p JOIN published_extensions e ON (e.v,e.id)=(p.v,p.id)
- WHERE p.v=$1 AND (p.slug=ANY($2) OR e.slug=ANY($3))
-) p WHERE nullif(card->>'portrait','') IS NOT NULL AND nullif(card->>'href','') IS NOT NULL
-ORDER BY slug,priority,card
+ SELECT m.slug,m.position,m.title,m.card->>'href',b.key,b.text,'[]',b.position+1
+ FROM relevant m JOIN chapter_blocks b ON (b.v,b.chapter)=(m.v,m.slug)
+ WHERE NOT EXISTS (SELECT FROM published_passages p WHERE p.chapter=m.slug)
+), scenes AS MATERIALIZED (
+ SELECT m.slug AS chapter,s.slug AS scene,s.block,s.card->>'href' AS href,s.text,s.position+1 AS scene_position
+ FROM relevant m JOIN published_scenes s ON (s.v,s.chapter)=(m.v,m.slug)
+ UNION ALL
+ SELECT m.slug,e.scene_slug,NULL,e.scene->>'href',NULL,1
+ FROM relevant m JOIN published_extensions e ON (e.id,e.v,e.slug)=(m.acceptance_id,m.v,m.slug)
+ WHERE NOT EXISTS (SELECT FROM published_scenes s WHERE (s.v,s.slug)=(e.v,e.scene_slug))
+), bound_passages AS MATERIALIZED (
+ SELECT DISTINCT p.chapter,p.block,coalesce(s.scene,'') AS scene,p.text,p.title,p.chapter_href,
+  p.chapter_position,p.passage_position,coalesce(p.anchors->>0,'') AS anchor,coalesce(s.href,'') AS scene_href,
+  coalesce(s.scene_position,0) AS scene_position
+ FROM input i JOIN passages p ON p.chapter=i.chapter
+ LEFT JOIN scenes s ON s.chapter=p.chapter AND (
+  coalesce(p.anchors ? ('passage-'||s.scene),false) OR s.block=p.block)
+ WHERE (i.scene='' OR i.scene=s.scene) AND (i.block='' OR i.block=p.block)
+ UNION
+ SELECT s.chapter,s.block,s.scene,s.text,m.title,m.card->>'href',m.position,s.scene_position,'',s.href,s.scene_position
+ FROM input i JOIN scenes s ON (s.chapter,s.scene)=(i.chapter,i.scene)
+ JOIN relevant m ON m.slug=s.chapter
+ WHERE i.block='' AND nullif(s.text,'') IS NOT NULL
+ AND NOT EXISTS (SELECT FROM passages p WHERE p.chapter=s.chapter
+  AND (p.block=s.block OR coalesce(p.anchors ? ('passage-'||s.scene),false)))
+), people AS MATERIALIZED (
+ SELECT DISTINCT ON (slug) slug,name,href,role FROM (
+  SELECT p.slug,p.name,p.card->>'href' href,p.role,0 priority
+  FROM published_characters p WHERE p.v=$2 AND (
+   p.slug=ANY($5::text[])
+   OR EXISTS (SELECT FROM chapter_appearances a JOIN relevant m ON m.slug=a.chapter WHERE (a.v,a.person)=(p.v,p.slug))
+  )
+  UNION ALL
+  SELECT p.slug,p.card->>'name',p.card->>'href',p.card->>'role',1
+  FROM extension_people p
+  WHERE p.v=$2 AND (p.slug=ANY($5::text[]) OR p.chapter_slug IN (SELECT m.slug FROM relevant m))
+ ) p ORDER BY slug,priority
+ LIMIT 150
+), target_assets AS MATERIALIZED (
+ SELECT a.*,m.position AS first_position,
+  coalesce((SELECT s.position+1 FROM published_scenes s WHERE (s.v,s.chapter,s.slug)=(a.work_version_id,a.earliest_chapter,a.earliest_scene)),
+   (SELECT 1 FROM published_extensions e WHERE (e.v,e.slug,e.scene_slug)=(a.work_version_id,a.earliest_chapter,a.earliest_scene)),0) AS first_scene_position
+ FROM companion_published_media a LEFT JOIN members m ON m.slug=a.earliest_chapter
+ WHERE a.work_version_id=$2 AND (a.earliest_chapter='' OR m.slug IS NOT NULL) AND (
+  (a.usage='portrait' AND a.target_id IN (SELECT p.slug FROM people p))
+  OR (a.usage='scene' AND EXISTS (SELECT FROM bound_passages p WHERE p.chapter=split_part(a.target_id,'/',1)
+   AND (split_part(a.target_id,'/',2)='' OR p.scene=split_part(a.target_id,'/',2))
+   AND (split_part(a.target_id,'/',3)='' OR p.block=split_part(a.target_id,'/',3))
+   AND (a.slot IS NULL OR EXISTS (
+    SELECT FROM relevant m JOIN visible_reader_scopes scope ON (scope.v,scope.id)=(m.v,m.acceptance_id)
+    CROSS JOIN LATERAL jsonb_array_elements(scope.picks) pick
+    WHERE m.slug=p.chapter AND pick->>'chapter'=p.chapter AND pick->>'block'=p.block
+    AND pick->>'slot'=a.slot::text AND pick->>'round'=a.round::text
+    AND pick->>'sha'=a.asset_digest AND pick->>'image'=a.image))))
+ )
+)
+SELECT
+ coalesce((SELECT jsonb_agg(to_jsonb(p) - 'chapter_href' - 'scene_href' - 'anchor' || jsonb_build_object(
+  'href', CASE WHEN p.scene<>'' THEN p.scene_href ELSE p.chapter_href||'#'||CASE WHEN p.anchor ~ '^[a-zA-Z0-9_-]+$' THEN p.anchor ELSE 'reading-'||p.block END END,
+  'people',ARRAY(SELECT a.person FROM scene_appearances a
+   WHERE (a.v,a.chapter,a.scene)=($2,p.chapter,p.scene) ORDER BY a.person))
+  ORDER BY p.chapter_position,p.passage_position,p.scene,p.block) FROM bound_passages p),'[]'),
+ coalesce((SELECT jsonb_agg(p ORDER BY p.slug) FROM people p),'[]'),
+ coalesce((SELECT jsonb_agg(jsonb_build_object(
+  'usage',a.usage,'target',a.target_id,'assetId',a.asset_digest,'image',a.image,'sourceKind',a.source_kind,
+  'credit',a.credit,'earliestChapter',a.earliest_chapter,'earliestScene',a.earliest_scene,
+  'firstPosition',a.first_position,'firstScenePosition',a.first_scene_position,'reveals',a.reveals
+ ) ORDER BY a.first_position DESC NULLS LAST,a.first_scene_position DESC,a.asset_digest) FROM target_assets a),'[]'),
+ coalesce((SELECT jsonb_agg(r ORDER BY r.slug,r.name,r.role) FROM (
+  SELECT p.slug,p.name,p.role FROM published_characters p WHERE p.v=$2
+  UNION
+  SELECT p.slug,p.card->>'name',p.card->>'role' FROM extension_people p WHERE p.v=$2
+ ) r),'[]')
 
 -- name: ProductionEvidence
 WITH native AS (

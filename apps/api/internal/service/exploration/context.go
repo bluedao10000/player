@@ -192,6 +192,15 @@ func (c *Context) reference(ref string, card Card) Reference {
 	return r
 }
 
+func readerChapterHref(work, chapter string, raw json.RawMessage) string {
+	var card struct{ Href string }
+	_ = json.Unmarshal(raw, &card)
+	if card.Href == "/story/"+chapter {
+		return card.Href
+	}
+	return "/work/" + work + "/chapter/" + chapter
+}
+
 func safeLink(href string) string {
 	u, err := url.Parse(href)
 	if err != nil || u.User != nil || strings.ContainsAny(href, "\\<>\r\n\t") {
@@ -282,16 +291,18 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 		if strings.HasPrefix(href, "https://") {
 			kind = "web"
 		}
-		if source.Chapter != "" && slices.ContainsFunc(members, func(m companion.Member) bool { return m.Chapter == source.Chapter }) {
-			id = fmt.Sprintf("%s/%d/%s/evidence/companion-%s", scope.Work, scope.Version, source.Chapter, ref)
-			evidenceIDs = append(evidenceIDs, fmt.Sprintf("%s/%d/%s/evidence/%s", scope.Work, scope.Version, source.Chapter, source.Block))
-			href = "/work/" + scope.Work + "/chapter/" + source.Chapter
-			if source.Scene != "" {
-				evidenceIDs = append(evidenceIDs, fmt.Sprintf("%s/%d/%s/scene/%s", scope.Work, scope.Version, source.Chapter, source.Scene))
-				href = "/work/" + scope.Work + "/scene/" + source.Scene
-			}
-			if source.Scene == "" && source.Block != "" {
+		member := slices.IndexFunc(members, func(m companion.Member) bool { return m.Chapter == source.Chapter })
+		if kind != "web" && member >= 0 && source.Edition == fmt.Sprintf("%s@%d", scope.Work, scope.Version) {
+			prefix := fmt.Sprintf("%s/%d/%s/", scope.Work, scope.Version, source.Chapter)
+			id = prefix + "evidence/companion-" + ref
+			href = readerChapterHref(scope.Work, source.Chapter, members[member].Card)
+			if mediaBlock.MatchString(source.Block) {
+				evidenceIDs = append(evidenceIDs, prefix+"evidence/block/"+source.Block)
 				href += "#reading-" + source.Block
+			}
+			if mediaSlug.MatchString(source.Scene) {
+				evidenceIDs = append(evidenceIDs, prefix+"scene/"+source.Scene)
+				href = "/work/" + scope.Work + "/scene/" + source.Scene
 			}
 			kind = "evidence"
 		}
@@ -326,7 +337,7 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 				anchor = p.Anchors[0]
 			}
 			card := Card{ID: fmt.Sprintf("%s/%d/%s/evidence/%s", scope.Work, scope.Version, ch.Slug, p.Key),
-				Kind: "evidence", Title: ch.Slug, Text: p.Text, Href: safeLink("/work/" + scope.Work + "/chapter/" + ch.Slug + "#" + anchor), Source: c.Edition}
+				Kind: "evidence", Title: ch.Slug, Text: p.Text, Href: safeLink(readerChapterHref(scope.Work, ch.Slug, ch.Card) + "#" + anchor), Source: c.Edition}
 			ref := c.reference("", card)
 			c.Passages = append(c.Passages, ref)
 		}

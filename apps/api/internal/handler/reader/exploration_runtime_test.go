@@ -248,11 +248,7 @@ func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 	next := exploreInput{ID: eventID(), Question: "只聊我读过的地方"}
 	exploreTestResponse(t, a.request("POST", work+session, next), 200)
 	second := a.state(t, next.ID)
-	rows, err := a.db.Query(a.ctx, q.Exploration["History"], second.run)
-	if err != nil {
-		t.Fatal(err)
-	}
-	history, err := pgx.CollectRows(rows, pgx.RowToStructByPos[domain.HistoryEntry])
+	history, _, err := readExplorationHistory(a.ctx, a.db, second.run)
 	if err != nil || len(history) != 1 || history[0].Answer != "全集答复" {
 		t.Fatalf("history did not follow the conversation: %v, %v", history, err)
 	}

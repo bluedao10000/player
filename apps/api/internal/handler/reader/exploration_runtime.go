@@ -517,6 +517,14 @@ func (t *TurnExecution) EndTool(id int64, cards []domain.Card, errorCode, perspe
 // Publish stores a verified snapshot. The executor owns fact and media
 // verification. This boundary enforces the attempt and published references.
 func (t *TurnExecution) Publish(answer string, cards []domain.Card, presentation *CompanionPresentation) error {
+	return t.publish(answer, cards, presentation, false)
+}
+
+func (t *TurnExecution) PublishMedia(answer string, cards []domain.Card, presentation *CompanionPresentation) error {
+	return t.publish(answer, cards, presentation, true)
+}
+
+func (t *TurnExecution) publish(answer string, cards []domain.Card, presentation *CompanionPresentation, mediaOnly bool) error {
 	if cards == nil {
 		cards = []domain.Card{}
 	}
@@ -542,6 +550,16 @@ func (t *TurnExecution) Publish(answer string, cards []domain.Card, presentation
 		if err != nil {
 			return err
 		}
+		snapshot := previous.presentation
+		if projected != nil {
+			if err := json.Unmarshal(projected, &snapshot); err != nil {
+				return err
+			}
+		}
+		if mediaOnly && (answer != previous.answer || !reflect.DeepEqual(snapshot.Bindings, previous.presentation.Bindings) ||
+			!reflect.DeepEqual(snapshot.FollowUps, previous.presentation.FollowUps) || len(previous.presentation.Media) > 0) {
+			return errors.New("exploration media cannot change the final text checkpoint")
+		}
 		tag, err := tx.Exec(t.ctx, q.GoPublish, t.key.run, t.key.attempt, t.owner, answer, raw, projected)
 		if err != nil {
 			return err
@@ -549,11 +567,8 @@ func (t *TurnExecution) Publish(answer string, cards []domain.Card, presentation
 		if tag.RowsAffected() == 0 {
 			return ErrExplorationLeaseLost
 		}
-		snapshot := previous.presentation
-		if projected != nil {
-			if err := json.Unmarshal(projected, &snapshot); err != nil {
-				return err
-			}
+		if mediaOnly {
+			return t.appendEvent(tx, "media", map[string]any{"media": snapshot.Media})
 		}
 		if err := t.appendEvent(tx, "checkpoint", explorationCheckpoint{
 			Answer: answer, Cards: cards, CompanionPresentation: snapshot,
@@ -625,10 +640,26 @@ func explorationProjection(answer string, cards []domain.Card, presentation *Com
 		return paragraph > 0 && paragraph <= paragraphs && len(ids) > 0 &&
 			!slices.ContainsFunc(ids, func(id string) bool { return published[id] == nil })
 	}
+	bound := make(map[int]map[string]bool)
+	for _, b := range projected.Bindings {
+		if !valid(b.Paragraph, b.CardIDs) {
+			return nil, nil, errors.New("exploration binding references an unpublished paragraph or card")
+		}
+		if bound[b.Paragraph] == nil {
+			bound[b.Paragraph] = make(map[string]bool)
+		}
+		for _, id := range b.CardIDs {
+			bound[b.Paragraph][id] = true
+		}
+	}
 	validPerson := func(person MediaPerson) bool { return person.Name != "" && person.Href != "" }
 	for _, m := range projected.Media {
 		validShape := false
 		switch m.Kind {
+		case "person", "relation", "scene":
+			validShape = domain.ValidSettingMedia(m) && !slices.ContainsFunc(m.CardIDs, func(id string) bool {
+				return !bound[m.AfterParagraph][id]
+			})
 		case "character_card":
 			validShape = m.Person != nil && validPerson(*m.Person)
 		case "cast_strip":
@@ -645,25 +676,27 @@ func explorationProjection(answer string, cards []domain.Card, presentation *Com
 			return nil, nil, errors.New("exploration media references an unpublished paragraph or card")
 		}
 	}
-	for _, b := range projected.Bindings {
-		if !valid(b.Paragraph, b.CardIDs) {
-			return nil, nil, errors.New("exploration binding references an unpublished paragraph or card")
-		}
-	}
 	p, err := json.Marshal(projected)
 	return raw, p, err
 }
 
-func countAnswerParagraphs(answer string) int {
-	paragraphs := 0
-	inParagraph := false
+func countAnswerParagraphs(answer string) int { return len(answerParagraphs(answer)) }
+
+func answerParagraphs(answer string) []string {
+	var paragraphs []string
+	var lines []string
 	for line := range strings.SplitSeq(strings.ReplaceAll(answer, "\r\n", "\n"), "\n") {
 		if strings.TrimSpace(line) == "" {
-			inParagraph = false
-		} else if !inParagraph {
-			paragraphs++
-			inParagraph = true
+			if len(lines) > 0 {
+				paragraphs = append(paragraphs, strings.Join(lines, "\n"))
+				lines = lines[:0]
+			}
+		} else {
+			lines = append(lines, line)
 		}
+	}
+	if len(lines) > 0 {
+		paragraphs = append(paragraphs, strings.Join(lines, "\n"))
 	}
 	return paragraphs
 }

@@ -462,3 +462,42 @@ test('replayed terminal frames carry an optional artifact after interleaved pros
   const html = renderToStaticMarkup(createElement(AnswerContent, { turn: state.turn, linkTo: href => href }))
   assert.match(html, /灯亮了。<\/p><div class="wc-plates"[\s\S]*第 1 集 · 红邮筒[\s\S]*邮差走过来。[\s\S]*那天的时间线/)
 })
+
+test('a resumed turn keeps known setting and legacy cards and skips unfamiliar variants', async (t) => {
+  const art = { assetId: 'mio-original', image: '/art/mio.webp', sourceKind: 'editorial', credit: 'Folio' }
+  const identity = { slug: 'mio', name: '阿澪', href: '/character/mio', art }
+  const other = { slug: 'keeper', name: '守塔人', href: '/character/keeper',
+    art: { assetId: 'keeper-guide', image: '/art/keeper.webp', sourceKind: 'ai_guide', credit: 'Folio' } }
+  const sourceHref = '/story/lighthouse#reading-whistle'
+  const common = { afterParagraph: 1, cardIds: ['source-one'], sourceHref }
+  const person = { ...common, kind: 'person', id: 'setting-person', person: identity, line: '阿澪在回哨。' }
+  const relation = { ...common, kind: 'relation', id: 'setting-relation', people: [identity, other],
+    phase: '灯塔熄灭的七分钟', line: '守塔人教过邮差这套回哨。' }
+  const scene = { ...common, kind: 'scene', id: 'setting-scene', chapter: 'lighthouse', block: 'whistle', quote: '阿澪也吹了两声。' }
+  const illustrated = { ...scene, id: 'setting-scene-illustrated', art: other.art }
+  const known = [person, relation, scene, illustrated, media]
+  assert.ok(known.every(shared.isExplorationMedia))
+  assert.equal(shared.isExplorationMedia({ ...relation, people: [identity, identity] }), false)
+  assert.equal(shared.isExplorationMedia({ ...scene, sourceHref: '//other.example.test/story/lighthouse' }), false)
+  const terminal = Promise.withResolvers()
+  const mixed = [...known, { kind: 'unknown_card' }]
+  const body = wire('checkpoint', { seq: '1', ...checkpoint }) + wire('media', { seq: '2', media: mixed }) +
+    wire('done', { seq: '3', status: 'completed', ...checkpoint, media: mixed })
+  t.mock.method(globalThis, 'fetch', async () => new Response(bodyFrom(body), { headers: { 'Content-Type': 'text/event-stream' } }))
+  const controller = new AbortController()
+  stream.openExplorationTurnStream({
+    work: 'example-work', sessionId, readerId: 'reader-fixture', signal: controller.signal,
+    turn: initial, onTurn() {}, onConnection() {}, onTerminal: terminal.resolve,
+  })
+  const turn = await terminal.promise
+  controller.abort()
+  assert.deepEqual(turn.media, known)
+  const render = items => renderToStaticMarkup(createElement(AnswerMedia, { media: items, linkTo: href => href }))
+  assert.match(render([person]), /href="\/character\/mio".*阿澪在回哨。.*href="\/story\/lighthouse#reading-whistle"/)
+  const paired = render([relation])
+  assert.equal((paired.match(/<img/g) || []).length, 2)
+  assert.match(paired, /灯塔熄灭的七分钟/)
+  assert.match(paired, /AI 导读插画/)
+  assert.doesNotMatch(render([scene]), /<img/)
+  assert.match(render([illustrated]), /AI 导读插画/)
+})

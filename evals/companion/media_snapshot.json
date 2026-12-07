@@ -1,0 +1,14 @@
+{
+  "cowboy-bebop-tv": {
+    "version": 9,
+    "pack_digest": "c5dc8a19f9c4cc410d2d1f6e7b196b8df48441c970214b5510fcdb4d11daae52",
+    "catalog_digest": "37d0d6917208bdb440aefd1c607b193758fc237a9c3e68bc816b306dade4faad",
+    "source_digest": "9c62c8e45a5befd6f5fd3cd69f5b0ad8e49b3a6b4b18cb79f559e27776d99a79"
+  },
+  "tidepost": {
+    "version": 8,
+    "pack_digest": "f28e8bb8cadd999df83afbbfa56eb7bd65ad120e4304e4a20214cea03c302658",
+    "catalog_digest": "5b4de2e14b5d17f8545d3b75f1be03e5daa0e12a841d1e439b419652513d3d82",
+    "source_digest": "9cb710e54eac2dff53819a1edb91cfbc42b86ad537c89ef4c9e01ee2ef528a75"
+  }
+}

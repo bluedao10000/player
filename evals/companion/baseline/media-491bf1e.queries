@@ -1,0 +1,38 @@
+-- name: CompanionStills
+WITH members AS (
+ SELECT * FROM companion_published_members WHERE v=$1 AND slug=ANY($2)
+), picks AS (
+ SELECT m.*,p FROM members m JOIN visible_reader_scopes s ON (s.v,s.id)=(m.v,m.acceptance_id)
+ CROSS JOIN LATERAL jsonb_array_elements(s.picks) p WHERE p->>'chapter'=m.slug
+)
+SELECT m.slug,coalesce(m.episode,0),coalesce(m.card->>'label',''),s.slug,s.block,s.place,s.card->>'image',1,s.block
+FROM members m JOIN published_scenes s ON (s.v,s.chapter)=(m.v,m.slug)
+WHERE nullif(s.card->>'image','') IS NOT NULL
+UNION ALL
+SELECT m.slug,coalesce(m.episode,0),coalesce(m.card->>'label',''),e.scene_slug,coalesce(e.scene->>'block',''),
+ coalesce(e.scene->>'place',''),e.scene->>'image',1,''
+FROM members m JOIN published_extensions e ON (e.v,e.id)=(m.v,m.acceptance_id)
+WHERE nullif(e.scene->>'image','') IS NOT NULL
+UNION ALL
+SELECT m.slug,coalesce(m.episode,0),coalesce(m.card->>'label',''),coalesce(s.slug,''),p->>'block',
+ coalesce(s.place,''),p->>'image',2,coalesce(x->>'key','')
+FROM picks m LEFT JOIN published_scenes s ON (s.v,s.chapter,s.block)=(m.v,m.slug,p->>'block')
+LEFT JOIN visible_reader_scopes a ON (a.v,a.id)=(m.v,m.acceptance_id)
+LEFT JOIN LATERAL jsonb_array_elements(a.reader_copy->m.slug) x ON p->>'block' IN (x->>'key',x->>'block')
+WHERE nullif(p->>'image','') IS NOT NULL AND nullif(p->>'block','') IS NOT NULL
+UNION ALL
+SELECT slug,coalesce(episode,0),coalesce(card->>'label',''),'','','',card->>'image',3,''
+FROM members WHERE nullif(card->>'image','') IS NOT NULL
+ORDER BY 8,1,4,5,7
+
+-- name: CompanionPeople
+SELECT DISTINCT ON (slug) slug,card->>'name',card->>'portrait',card->>'href' FROM (
+ SELECT p.slug,p.card,0 priority FROM published_characters p
+ WHERE p.v=$1 AND (p.slug=ANY($2) OR EXISTS(SELECT FROM chapter_appearances a WHERE (a.v,a.person)=(p.v,p.slug) AND a.chapter=ANY($3))
+ OR EXISTS(SELECT FROM scene_appearances a WHERE (a.v,a.person)=(p.v,p.slug) AND a.chapter=ANY($3)))
+ UNION ALL
+ SELECT p.slug,p.card,1 FROM extension_people p JOIN published_extensions e ON (e.v,e.id)=(p.v,p.id)
+ WHERE p.v=$1 AND (p.slug=ANY($2) OR e.slug=ANY($3))
+) p WHERE nullif(card->>'portrait','') IS NOT NULL AND nullif(card->>'href','') IS NOT NULL
+ORDER BY slug,priority,card
+

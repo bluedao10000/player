@@ -13,7 +13,6 @@ var knowledgeQueries = resources.Statements(knowledgeSource)
 
 var (
 	Scope              = knowledgeQueries["Scope"]
-	CompanionStills    = knowledgeQueries["CompanionStills"]
-	CompanionPeople    = knowledgeQueries["CompanionPeople"]
+	MediaCandidates    = knowledgeQueries["MediaCandidates"]
 	ProductionEvidence = knowledgeQueries["ProductionEvidence"]
 )

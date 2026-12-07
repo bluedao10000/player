@@ -1,4 +1,4 @@
-import { isExplorationMedia, type ExplorationMedia, type ExplorationTurn } from '@anime/shared/exploration'
+import { isExplorationMedia, type ExplorationMedia, type ExplorationTurn, type MediaArt, type MediaIdentity } from '@anime/shared/exploration'
 import type { WorldOverview } from '@anime/shared/knowledge'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { Icon } from '../post/icons'
@@ -43,6 +43,24 @@ export function AnswerGallery({ world, turn, linkTo }: {
   </>
 }
 
+const sourceNames = {
+  official_still: '官方剧照', official_art: '官方立绘', editorial: '编辑素材', ai_guide: 'AI 导读插画',
+} as const
+
+function SettingArtwork({ art, size }: { art: MediaArt; size: number }) {
+  return <ResponsiveArtwork reference={art.image} alt={sourceNames[art.sourceKind]}
+    title={[sourceNames[art.sourceKind], art.credit].join(' · ')}
+    width={size} height={size} widths={[240]} sizes={size + 'px'} loading="lazy"/>
+}
+
+function SettingPerson({ person, href }: { person: MediaIdentity; href?: string }) {
+  return <a className="wc-setting-identity" href={href}>
+    <SettingArtwork art={person.art} size={52}/>
+    <strong>{person.name}</strong>
+    <small title={person.art.credit}>{sourceNames[person.art.sourceKind]}</small>
+  </a>
+}
+
 export function AnswerMedia({ media, linkTo }: {
   media: ExplorationMedia[]
   linkTo: (href: string) => string | undefined
@@ -50,6 +68,27 @@ export function AnswerMedia({ media, linkTo }: {
   const items = media.filter(isExplorationMedia)
   return items.map((item, index) => {
     switch (item.kind) {
+      case 'person':
+        return <aside className="wc-setting wc-setting-person" key={item.id}>
+          <SettingPerson person={item.person} href={linkTo(item.person.href)}/>
+          <div><p>{item.line}</p><a href={linkTo(item.sourceHref)}>回到这一段</a></div>
+        </aside>
+      case 'relation':
+        return <aside className="wc-setting wc-setting-relation" key={item.id}>
+          <div className="wc-setting-pair">
+            <SettingPerson person={item.people[0]} href={linkTo(item.people[0].href)}/>
+            <span className="wc-setting-phase">{item.phase}</span>
+            <SettingPerson person={item.people[1]} href={linkTo(item.people[1].href)}/>
+          </div>
+          <p>{item.line}</p><a href={linkTo(item.sourceHref)}>回到这一段</a>
+        </aside>
+      case 'scene':
+        return <aside className="wc-setting wc-setting-scene" key={item.id}>
+          {item.art && <figure><SettingArtwork art={item.art} size={68}/>
+            <figcaption title={item.art.credit}>{sourceNames[item.art.sourceKind]}</figcaption>
+          </figure>}
+          <div><blockquote>{item.quote}</blockquote><a href={linkTo(item.sourceHref)}>回到这一段</a></div>
+        </aside>
       case 'character_card': {
         const person = item.person
         return <a key={item.id} className="wc-person-card" href={linkTo(person.href)}>

@@ -2,6 +2,7 @@ package reader
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"log"
@@ -11,6 +12,7 @@ import (
 
 	q "anime-agent/api/internal/repository/queries/reader"
 	"anime-agent/api/internal/service/aiprovider"
+	"anime-agent/api/internal/service/companion"
 	domain "anime-agent/api/internal/service/exploration"
 	"github.com/jackc/pgx/v5"
 )
@@ -28,6 +30,7 @@ func (e explorationExecutor) Execute(ctx context.Context, turn *TurnExecution) (
 	scope := job.frozenScope()
 	position := domain.Position{Kind: job.ContextKind, Chapter: job.Chapter, Scene: job.Scene, Anchor: job.ReadingAnchor}
 	var material domain.Context
+	var previousMedia []ExplorationMedia
 	start := time.Now()
 	err := pgx.BeginTxFunc(ctx, turn.db, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly}, func(tx pgx.Tx) error {
 		if err := job.validateScope(ctx, tx); err != nil {
@@ -38,11 +41,7 @@ func (e explorationExecutor) Execute(ctx context.Context, turn *TurnExecution) (
 		if err != nil {
 			return err
 		}
-		rows, err := tx.Query(ctx, q.Exploration["History"], job.Run)
-		if err != nil {
-			return err
-		}
-		material.History, err = pgx.CollectRows(rows, pgx.RowToStructByPos[domain.HistoryEntry])
+		material.History, previousMedia, err = readExplorationHistory(ctx, tx, job.Run)
 		return err
 	})
 	if errors.Is(err, pgx.ErrNoRows) {
@@ -68,7 +67,7 @@ func (e explorationExecutor) Execute(ctx context.Context, turn *TurnExecution) (
 			return TurnResult{}, err
 		}
 	}
-	tools := &explorationTurnTools{TurnExecution: turn, scope: scope, material: material, search: e.search, started: time.Now()}
+	tools := &explorationTurnTools{TurnExecution: turn, scope: scope, material: material, search: e.search, previousMedia: previousMedia, started: time.Now()}
 	orchestrator := e.orchestrator
 	if model, ok := orchestrator.Model.(aiprovider.Client); ok {
 		model.Subject = fmt.Sprintf("%s/%d", job.Run, job.Attempt)
@@ -82,14 +81,36 @@ func (e explorationExecutor) Execute(ctx context.Context, turn *TurnExecution) (
 	return result, err
 }
 
+func readExplorationHistory(ctx context.Context, db companion.Queryer, run string) ([]domain.HistoryEntry, []ExplorationMedia, error) {
+	rows, err := db.Query(ctx, q.Exploration["History"], run)
+	if err != nil {
+		return nil, nil, err
+	}
+	defer rows.Close()
+	var history []domain.HistoryEntry
+	var media []ExplorationMedia
+	for rows.Next() {
+		var entry domain.HistoryEntry
+		var raw json.RawMessage
+		if err := rows.Scan(&entry.Question, &entry.Answer, &raw); err != nil {
+			return nil, nil, err
+		}
+		history = append(history, entry)
+		if len(raw) > 0 {
+			_ = json.Unmarshal(raw, &media)
+		}
+	}
+	return history, media, rows.Err()
+}
+
 type explorationTurnTools struct {
 	*TurnExecution
 	scope           domain.FrozenScope
 	material        domain.Context
 	search          func(context.Context, string, string, string) ([]domain.Card, error)
-	media           []ExplorationMedia
+	previousMedia   []ExplorationMedia
 	handledBindings int
-	pendingMedia    []<-chan []ExplorationMedia
+	pendingMedia    []mediaLookup
 	started         time.Time
 	firstTextMS     int64
 	firstVisible    bool
@@ -110,19 +131,28 @@ func (t *explorationTurnTools) Search(ctx context.Context, query string) ([]doma
 func (job ExplorationJob) frozenScope() domain.FrozenScope {
 	return domain.FrozenScope{Work: job.Work, Version: job.Version, Members: job.Members}
 }
+
+type mediaLookup struct {
+	ctx    context.Context
+	cancel context.CancelFunc
+	result <-chan domain.MediaResult
+}
+
 func (t *explorationTurnTools) Publish(answer string, cards []domain.Card, update domain.CompanionUpdate) error {
 	presentation := CompanionPresentation{FollowUps: update.FollowUps}
 	for _, binding := range update.Bindings {
 		presentation.Bindings = append(presentation.Bindings, AnswerBinding{binding.Paragraph, binding.CardIDs})
 	}
-	t.collectMedia(false)
-	presentation.Media = t.media
 	if err := t.TurnExecution.Publish(answer, cards, &presentation); err != nil {
 		return err
 	}
+	var paragraphs []string
+	if t.handledBindings < len(update.Bindings) {
+		paragraphs = answerParagraphs(answer)
+	}
 	for _, binding := range update.Bindings[t.handledBindings:] {
-		if len(t.media) == 3 || len(t.pendingMedia) == 6 {
-			break
+		if binding.Paragraph < 1 || binding.Paragraph > len(paragraphs) {
+			continue
 		}
 		var refs []domain.Card
 		for _, card := range cards {
@@ -130,56 +160,51 @@ func (t *explorationTurnTools) Publish(answer string, cards []domain.Card, updat
 				refs = append(refs, card)
 			}
 		}
-		result := make(chan []ExplorationMedia, 1)
-		t.pendingMedia = append(t.pendingMedia, result)
-		go func(paragraph int, refs []domain.Card) {
-			ctx, cancel := context.WithTimeout(t.ctx, 180*time.Millisecond)
-			defer cancel()
-			items, err := domain.ResolveMedia(ctx, t.db, t.scope, refs, paragraph)
-			if err != nil {
-				items = nil
+		if len(t.pendingMedia) >= 12 {
+			log.Printf("companion run=%s media_paragraph=%d reason=binding_limit", t.Job.Run, binding.Paragraph)
+			continue
+		}
+		input := domain.MediaInput{Scope: t.scope, Position: t.material.Position, Question: t.Job.Question,
+			Text: paragraphs[binding.Paragraph-1], Paragraph: binding.Paragraph, Cards: refs,
+			Base: t.material.Base, Reveal: t.Job.AllowSpoilers}
+		queued := time.Now()
+		ctx, cancel := context.WithDeadline(t.ctx, queued.Add(domain.MediaDeadline))
+		result := make(chan domain.MediaResult, 1)
+		t.pendingMedia = append(t.pendingMedia, mediaLookup{ctx, cancel, result})
+		go func() {
+			items, err := domain.ResolveMedia(ctx, t.db, input)
+			if errors.Is(err, context.DeadlineExceeded) || errors.Is(ctx.Err(), context.DeadlineExceeded) {
+				items = domain.MediaResult{Reasons: []string{"query_timeout"}}
+			} else if err != nil {
+				items = domain.MediaResult{Reasons: []string{"query_error"}}
 			}
+			log.Printf("companion run=%s client_turn=%s media_paragraph=%d media_ms=%d reasons=%v", t.Job.Run, t.Job.ClientID,
+				input.Paragraph, time.Since(queued).Milliseconds(), items.Reasons)
 			result <- items
-		}(binding.Paragraph, refs)
+		}()
 	}
 	t.handledBindings = len(update.Bindings)
-	if update.Final {
-		before := len(t.media)
-		t.collectMedia(true)
-		if len(t.media) > before {
-			presentation.Media = t.media
-			return t.TurnExecution.Publish(answer, cards, &presentation)
+	if !update.Final {
+		return nil
+	}
+	var batches []domain.MediaResult
+	for _, lookup := range t.pendingMedia {
+		// Completed candidates survive their deadline while the last words stream.
+		select {
+		case items := <-lookup.result:
+			batches = append(batches, items)
+		default:
+			select {
+			case items := <-lookup.result:
+				batches = append(batches, items)
+			case <-lookup.ctx.Done():
+			}
 		}
+		lookup.cancel()
+	}
+	presentation.Media = domain.PickMedia(t.Job.Question, batches, t.previousMedia)
+	if len(presentation.Media) > 0 {
+		return t.TurnExecution.PublishMedia(answer, cards, &presentation)
 	}
 	return nil
-}
-
-// Combine ready asset lookups in paragraph order. Text checkpoints never wait
-// on an asset query. The final snapshot can collect in-flight lookups under
-// the same short deadline after all visible text and follow-ups are durable.
-func (t *explorationTurnTools) collectMedia(final bool) {
-	for len(t.pendingMedia) > 0 && len(t.media) < 3 {
-		var items []ExplorationMedia
-		select {
-		case items = <-t.pendingMedia[0]:
-		default:
-			if !final {
-				return
-			}
-			select {
-			case items = <-t.pendingMedia[0]:
-			case <-t.ctx.Done():
-				return
-			}
-		}
-		t.pendingMedia = t.pendingMedia[1:]
-		for _, item := range items {
-			if !slices.ContainsFunc(t.media, func(other ExplorationMedia) bool { return item.ID == other.ID }) {
-				t.media = append(t.media, item)
-				if len(t.media) == 3 {
-					break
-				}
-			}
-		}
-	}
 }

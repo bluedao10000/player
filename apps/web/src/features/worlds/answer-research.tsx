@@ -141,12 +141,18 @@ function answerParagraphs(answer: string) {
 }
 
 export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: ExplorationTurn; linkTo: LinkTo; paragraphClass?: string }) {
-  const liveMedia = Array.isArray(turn.media) ? turn.media : []
-  const paragraph = turn.answer && ((turn.streamVersion === 1 || turn.outcome)
+  const liveMedia = new Map<number, NonNullable<ExplorationTurn['media']>>()
+  for (const item of Array.isArray(turn.media) ? turn.media : []) {
+    if (!item) continue
+    const group = liveMedia.get(item.afterParagraph) ?? []
+    group.push(item)
+    liveMedia.set(item.afterParagraph, group)
+  }
+  const paragraph = turn.answer && ((turn.streamVersion === 1 || turn.outcome || Array.isArray(turn.media))
     ? answerParagraphs(turn.answer).map((text, index) =>
       <Fragment key={index}>
         <p className={paragraphClass}>{text}</p>
-        <AnswerMedia media={liveMedia.filter(item => item?.afterParagraph === index + 1)} linkTo={linkTo}/>
+        <AnswerMedia media={liveMedia.get(index + 1) ?? []} linkTo={linkTo}/>
       </Fragment>)
     : <p className={paragraphClass}>{turn.answer}</p>)
   const { artifact } = turn

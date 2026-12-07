@@ -99,6 +99,31 @@ class Reader:
                     images.add(scenes[scene].get("image"))
                 images.update(art.get("image") for art in pages[chapter].get("accepted_art") or [])
                 return item["image"] in images
+            if kind in {"person", "relation", "scene"}:
+                source = item.get("sourceHref", "")
+                if not source.startswith("/") or not link(source):
+                    return False
+                if kind == "scene":
+                    scene = scenes.get(item.get("scene"))
+                    chapter = item.get("chapter")
+                    if chapter not in pages or (scene and scene.get("chapter_slug") != chapter):
+                        return False
+                    passages = pages[chapter].get("reader_passages") or pages[chapter].get("blocks") or []
+                    quote = item.get("quote")
+                    if not quote or not any(quote in p["text"] and (p["key"] == item.get("block") or
+                            "passage-" + item.get("scene", "") in p.get("anchors", ())) for p in passages):
+                        return False
+                    art = item.get("art")
+                    if not art:
+                        return True
+                    image = art.get("image")
+                    return (bool(scene and image == scene.get("image")) or
+                            any(image == pick.get("image") and item.get("block") == pick.get("block")
+                                for pick in pages[chapter].get("accepted_art") or []))
+                cast = [item.get("person")] if kind == "person" else item.get("people", [])
+                return (len(cast) == (1 if kind == "person" else 2) and all(p and p["slug"] in people and
+                        p["name"] == people[p["slug"]].get("name") and p["href"] == people[p["slug"]].get("href")
+                        and p.get("art", {}).get("image") == people[p["slug"]].get("portrait") for p in cast))
             cast = [item.get("person")] if kind == "character_card" else item.get("people", []) if kind == "cast_strip" else []
             return bool(cast) and all(p and p["slug"] in people and
                 all(p[k] == people[p["slug"]].get(k) for k in ("portrait", "href", "name")) for p in cast)

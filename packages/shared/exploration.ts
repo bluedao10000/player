@@ -66,9 +66,16 @@ export type ExplorationProcess =
 
 export type MediaPerson = { slug: string; name: string; portrait: string; href: string }
 
+export type MediaSourceKind = 'official_still' | 'official_art' | 'editorial' | 'ai_guide'
+export type MediaArt = { assetId: string; image: string; sourceKind: MediaSourceKind; credit: string }
+export type MediaIdentity = { slug: string; name: string; href: string; art: MediaArt }
+
 type MediaBase = { id: string; afterParagraph: number; cardIds: string[] }
 
 export type ExplorationMedia = MediaBase & (
+  | { kind: 'person'; sourceHref: string; person: MediaIdentity; line: string }
+  | { kind: 'relation'; sourceHref: string; people: [MediaIdentity, MediaIdentity]; phase: string; line: string }
+  | { kind: 'scene'; sourceHref: string; chapter: string; scene?: string; block?: string; quote: string; art?: MediaArt }
   | { kind: 'character_card'; person: MediaPerson; line?: string }
   | { kind: 'cast_strip'; people: MediaPerson[] }
   | { kind: 'still'; origin: 'scene' | 'pick' | 'chapter'; image: string;
@@ -86,6 +93,27 @@ function mediaPersonValid(value: unknown) {
     typeof person.slug === 'string' && typeof person.portrait === 'string'
 }
 
+function mediaArtValid(value: unknown): value is MediaArt {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false
+  const art = value as Partial<MediaArt>
+  return nonEmptyString(art.assetId) && typeof art.image === 'string' &&
+    /^\/art\/[a-zA-Z0-9_./~-]+$/.test(art.image) && !art.image.includes('..') &&
+    (art.sourceKind === 'official_still' || art.sourceKind === 'official_art' ||
+      art.sourceKind === 'editorial' || art.sourceKind === 'ai_guide') && nonEmptyString(art.credit)
+}
+
+function mediaIdentityValid(value: unknown): value is MediaIdentity {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false
+  const person = value as Partial<MediaIdentity>
+  return nonEmptyString(person.slug) && nonEmptyString(person.name) && typeof person.href === 'string' &&
+    /^\/(?:work\/[a-z0-9-]+\/)?character\/[a-z0-9-]+$/.test(person.href) && person.href.endsWith('/' + person.slug) &&
+    mediaArtValid(person.art) && person.art.sourceKind !== 'official_still'
+}
+
+function mediaSourceValid(value: unknown) {
+  return typeof value === 'string' && /^\/(?:work\/[a-z0-9-]+\/scene\/[a-z0-9-]+|(?:work\/[a-z0-9-]+\/chapter|story)\/[a-z0-9-]+#[a-zA-Z0-9_-]+)$/.test(value)
+}
+
 export function isExplorationMedia(value: unknown): value is ExplorationMedia {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false
   const item = value as Partial<ExplorationMedia>
@@ -93,6 +121,18 @@ export function isExplorationMedia(value: unknown): value is ExplorationMedia {
       !Number.isSafeInteger(item.afterParagraph) || item.afterParagraph < 1 ||
       !Array.isArray(item.cardIds) || !item.cardIds.length || !item.cardIds.every(nonEmptyString)) return false
   switch (item.kind) {
+    case 'person':
+      return mediaSourceValid(item.sourceHref) && mediaIdentityValid(item.person) && nonEmptyString(item.line)
+    case 'relation':
+      return mediaSourceValid(item.sourceHref) && nonEmptyString(item.line) && nonEmptyString(item.phase) &&
+        Array.isArray(item.people) && item.people.length === 2 && item.people.every(mediaIdentityValid) &&
+        item.people[0].slug !== item.people[1].slug && item.people[0].art.assetId !== item.people[1].art.assetId
+    case 'scene':
+      return mediaSourceValid(item.sourceHref) && nonEmptyString(item.chapter) && nonEmptyString(item.quote) &&
+        (nonEmptyString(item.scene) || nonEmptyString(item.block)) &&
+        (item.scene === undefined || typeof item.scene === 'string') &&
+        (item.block === undefined || typeof item.block === 'string') &&
+        (item.art === undefined || mediaArtValid(item.art) && item.art.sourceKind !== 'official_art')
     case 'character_card':
       return mediaPersonValid(item.person) && (item.line === undefined || typeof item.line === 'string')
     case 'cast_strip':
