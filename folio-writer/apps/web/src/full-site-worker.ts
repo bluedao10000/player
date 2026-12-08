@@ -1,3 +1,4 @@
+import type { TranslationService } from './features/translations/service.server'
 import { isAppLocale, isPublishedLocale } from './features/i18n/registry'
 import { readerRouting } from './features/global/reader-routing.server'
 import { validateReaderAssetTags } from './features/seo/asset-tags.server'
@@ -74,7 +75,7 @@ async function image(request: Request, url: URL, imageOrigin: string) {
   }
 }
 
-async function dispatch(request: Request, url: URL, settings: FullSiteSettings, assets: WorkerAssets) {
+async function dispatch(request: Request, url: URL, settings: FullSiteSettings, assets: WorkerAssets, translations?: TranslationService) {
   const { pathname } = url
   const { siteOrigin, contentOrigin, imageOrigin } = settings
   const host = request.headers.get('Host')
@@ -88,9 +89,9 @@ async function dispatch(request: Request, url: URL, settings: FullSiteSettings, 
     ? new Response(`User-agent: *\nAllow: /\n\nSitemap: ${siteOrigin}/sitemap.xml\n`)
     : allowRead()
   if (pathname === '/sitemap.xml') return read
-    ? (settings.localeRouting ? localizedSitemap(contentOrigin, siteOrigin) : publicSitemap(contentOrigin, siteOrigin))
+    ? (settings.localeRouting ? localizedSitemap(contentOrigin, siteOrigin, undefined, translations, undefined, settings.sitemapSubrequestBudget) : publicSitemap(contentOrigin, siteOrigin))
     : allowRead()
-  if (pathname.startsWith('/api/v1/knowledge/')) return publicKnowledge(request, url, contentOrigin)
+  if (pathname.startsWith('/api/v1/knowledge/')) return publicKnowledge(request, url, contentOrigin, translations)
   if (pathname.startsWith(readerAuthPrefix)) return publicReaderAuth(request, url, settings)
   if (pathname.startsWith('/i/')) {
     if (!imageDeliveryPath.test(pathname)) return missing()
@@ -98,17 +99,19 @@ async function dispatch(request: Request, url: URL, settings: FullSiteSettings, 
   }
   if (settings.localeRouting) {
     const first = pathname.split('/')[1]
-    if (isAppLocale(first) && pathname === `/${first}/sitemap.xml`) {
+    const map = /^\/[a-z]+\/(?:sitemap|sitemaps\/([a-z0-9]+(?:-[a-z0-9]+)*))\.xml$/.exec(pathname)
+    if (isAppLocale(first) && map && (!map[1] || translations)) {
       if (!isPublishedLocale(first)) return missing()
-      return read ? localizedSitemap(contentOrigin, siteOrigin, first) : allowRead()
+      return read ? localizedSitemap(contentOrigin, siteOrigin, first, translations, map[1], settings.sitemapSubrequestBudget) : allowRead()
     }
     const routing = readerRouting(request, url, siteOrigin)
     if (routing?.response) return routing.response
     if (routing?.page) {
-      const { page, view } = routing
+      const { page } = routing
+      const view = { ...routing.view, overlay: Boolean(translations) }
       return publicReaderPage(page)
-        ? landing(url, { contentOrigin, page, view, loadAssetTags: () => loadAssetTags(assets, url) })
-        : indexShell(url, page, view, req => assets.fetch(req))
+        ? landing(url, { contentOrigin, page, view, translations, loadAssetTags: () => loadAssetTags(assets, url) })
+        : indexShell(url, page, view, req => assets.fetch(req), translations, contentOrigin)
     }
     if (isAppLocale(first)) return missing()
   }
@@ -125,8 +128,8 @@ async function dispatch(request: Request, url: URL, settings: FullSiteSettings, 
   return missing()
 }
 
-export async function fullSite(request: Request, url: URL, settings: FullSiteSettings, assets: WorkerAssets) {
-  const response = await dispatch(request, url, settings, assets)
+export async function fullSite(request: Request, url: URL, settings: FullSiteSettings, assets: WorkerAssets, translations?: TranslationService) {
+  const response = await dispatch(request, url, settings, assets, translations)
   if (request.method !== 'HEAD') return response
   discardBody(response)
   return new Response(null, { status: response.status, statusText: response.statusText, headers: response.headers })

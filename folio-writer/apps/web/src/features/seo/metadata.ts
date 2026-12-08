@@ -1,16 +1,17 @@
 import { originPath, pageHref, publicReaderPage, type PageId } from '../global/paths'
 import { messagesFor } from '../i18n/catalog'
-import { publishedLocales, registry, type Bcp47Locale, type PublishedLocale, type ReaderView } from '../i18n/registry'
+import { publishedLocales, registry, type AppLocale, type Bcp47Locale, type ReaderView } from '../i18n/registry'
 
 export type Coverage = {
+  active?: boolean
   source: Bcp47Locale
-  reviewedLocales?: readonly PublishedLocale[]
+  reviewedLocales?: readonly AppLocale[]
   title?: string
   description?: string
 }
 export const sourceCoverage = { source: 'zh-CN' } as const
 
-export function usesSourceFallback(locale: PublishedLocale, coverage: Coverage) {
+export function usesSourceFallback(locale: AppLocale, coverage: Coverage) {
   return coverage.source !== registry[locale].tag && !coverage.reviewedLocales?.includes(locale)
 }
 
@@ -33,7 +34,7 @@ export function pageMetadata(view: ReaderView, page: PageId, coverage: Coverage,
     href: origin + pageHref(page, id),
   })) : []
   const xDefault = page.kind === 'home' ? alternates.find(alternate => alternate.locale === 'en')?.href : undefined
-  return { tag, ogLocale, brand, title, description, canonical, fallback, indexable, alternates, xDefault }
+  return { active: coverage.active, tag, ogLocale, brand, title, description, canonical, fallback, indexable, alternates, xDefault }
 }
 
 export function metadataHead(meta: ReturnType<typeof pageMetadata>) {
@@ -54,7 +55,7 @@ export function metadataHead(meta: ReturnType<typeof pageMetadata>) {
       { property: 'og:locale', content: meta.ogLocale },
       ...meta.alternates.filter(alternate => alternate.ogLocale !== meta.ogLocale)
         .map(alternate => ({ property: 'og:locale:alternate', content: alternate.ogLocale })),
-      ...(!meta.indexable ? [{ name: 'robots', content: 'noindex,follow' }] : []),
+      ...(!meta.indexable || meta.active ? [{ name: 'robots', content: meta.indexable ? 'index,follow' : 'noindex,follow' }] : []),
     ],
   }
 }

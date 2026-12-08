@@ -942,3 +942,359 @@ test('localized callbacks preserve separate upstream cookies and SSE stays byte-
   assert.equal(await stream.text(), frame)
   assert.equal(fetch.mock.callCount(), 3)
 })
+
+test('translation overlay uses compiled packs, live source and local representation validators', async t => {
+  const { syntheticSources, translationFixture } = await import('./translation-fixtures.mjs')
+  const model = syntheticSources()
+  const fixture = await translationFixture(model)
+  t.after(fixture.close)
+  const selectors = '?locale=en&folio_meta=1'
+  const url = knowledge + 'worlds/' + model.work.slug
+  const api = { ...model.works[model.work.slug] }
+  const catalog = structuredClone(model.listings.discovery)
+  let sourceError
+  let promote
+  let malformed = false
+  let kvReads = []
+  const configuration = {
+    assets: assetTags, FOLIO_LOCALE_ROUTING: 'true', FOLIO_TRANSLATION_OVERLAY: 'true',
+    TRANSLATIONS_KV: { get(key) { kvReads.push(key); return fixture.binding.get(key) } },
+  }
+  const origin = t.mock.method(globalThis, 'fetch', async (input, init) => {
+    const outgoing = new URL(input instanceof Request ? input.url : input)
+    assert.equal(outgoing.origin, contentOrigin)
+    assert.ok(!outgoing.searchParams.has('locale') && !outgoing.searchParams.has('folio_meta'))
+    if (outgoing.pathname === '/sitemap.xml') {
+      const paths = ['/', '/works', '/characters', '/stories', model.work.href, model.chapterDetail.chapter.href,
+        model.characterDetail.character.href, model.sceneDetail.scene.href]
+      return new Response('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+        paths.map(path => '<url><loc>' + contentOrigin + path + '</loc></url>').join('') + '</urlset>',
+      { headers: { 'Content-Type': 'application/xml' } })
+    }
+    if (outgoing.pathname === knowledge + 'discovery') return Response.json(catalog)
+    if (outgoing.pathname === knowledge + 'worlds') return Response.json(model.listings.home)
+    if (outgoing.pathname === url) {
+      assert.equal(new Headers(init.headers).get('If-None-Match'), null)
+      if (sourceError) return new Response(null, { status: sourceError, headers: { 'Retry-After': '8' } })
+      if (malformed) return new Response('{"bad"', { headers: { 'Content-Type': 'application/json' } })
+      return Response.json(api.world, { headers: { ETag: '"origin-zh"', Vary: 'Accept-Encoding', 'Last-Modified': 'Thu, 01 Jan 1970 00:00:00 GMT' } })
+    }
+    for (const [kind, slug] of [['chapter', 'opening'], ['scene', 'station'], ['character', 'guide']]) {
+      if (outgoing.pathname === url + '/' + kind + 's/' + slug) {
+        if (kind === 'scene' && promote) {
+          fixture.map.set('tr/v1/current', promote)
+          promote = undefined
+        }
+        return Response.json(api[kind + '/' + slug])
+      }
+    }
+    return new Response(null, { status: 404 })
+  })
+  const sendActive = (path, init) => send(path, init, configuration)
+  for (const [query, status] of [['?locale=en&locale=zh', 400], ['?locale=xx', 400], ['?locale=ja', 404], ['?locale=ko', 404], ['?folio_meta=1', 400]]) {
+    const response = await sendActive(url + query)
+    assert.equal(response.status, status)
+    assert.equal(response.headers.get('Cache-Control'), 'no-store')
+  }
+  assert.equal(origin.mock.callCount(), 0)
+  const english = await sendActive(url + '?first=%2f&locale=en&next=+&folio_meta=1&first=%2F', {
+    headers: { Cookie: 'folio_locale=zh-CN', 'Accept-Language': 'zh', 'If-None-Match': '"origin-zh"' },
+  })
+  assert.equal(new URL(origin.mock.calls.at(-1).arguments[0]).search, '?first=%2f&next=+&first=%2F')
+  assert.equal(english.headers.get('Content-Language'), 'en, zh-CN')
+  assert.equal(english.headers.get('Last-Modified'), null)
+  assert.equal(english.headers.get('Vary'), 'Accept-Encoding')
+  const resolved = await english.json()
+  assert.equal(resolved._i18n.release, fixture.report.release)
+  assert.equal(resolved.translation_status, 'complete')
+  assert.equal(resolved.work._i18n.fields['/title'].state, 'reviewed')
+  const normal = await sendActive(url + selectors)
+  const etag = normal.headers.get('ETag')
+  assert.match(etag, /^W\//)
+  for (const method of ['GET', 'HEAD']) {
+    const cached = await sendActive(url + selectors, { method, headers: { 'If-None-Match': '"other", ' + etag.slice(2) } })
+    assert.equal(cached.status, 304)
+    assert.equal(cached.headers.get('ETag'), etag)
+    assert.equal(await cached.text(), '')
+  }
+  const head = await sendActive(url + selectors, { method: 'HEAD' })
+  assert.equal(head.headers.get('ETag'), etag)
+  assert.equal(await head.text(), '')
+  assert.equal((await sendActive(url + selectors, { method: 'POST' })).status, 405)
+  const chinese = await (await sendActive(url + '?locale=zh&folio_meta=1')).json()
+  assert.equal(chinese.work.title, model.work.title)
+  assert.deepEqual(chinese.reviewedLocales, ['en', 'ja', 'ko'])
+  kvReads = []
+  const raw = await (await sendActive(url + '?locale=zh')).json()
+  assert.deepEqual(raw, model.world)
+  assert.deepEqual(kvReads, [])
+  const rolledBack = await (await send(url + selectors, undefined, { ...configuration, FOLIO_TRANSLATION_OVERLAY: 'false' })).json()
+  assert.equal(rolledBack.work.title, model.work.title)
+  assert.equal(rolledBack._i18n, undefined)
+  assert.equal((await (await send(url + selectors, undefined, { ...configuration, TRANSLATIONS_KV: undefined })).json())._i18n, undefined)
+  assert.equal((await (await sendActive(knowledge + 'worlds?placement=home' + selectors.replace('?', '&'))).json()).items[0].translation_status, 'complete')
+
+  for (const path of ['/', '/works', '/characters', '/stories', '/anime/fixture-world',
+    '/anime/fixture-world/chapter/opening', '/anime/fixture-world/character/guide', '/anime/fixture-world/scene/station']) {
+    for (const locale of ['en', 'zh']) {
+      const response = await sendActive('/' + locale + path)
+      assert.equal(response.status, 200)
+      const html = await response.text()
+      assert.match(html, /name="robots" content="index,follow"/)
+      assert.match(html, /hreflang="en"/)
+      assert.match(html, /hreflang="zh-Hans"/)
+      assert.match(html, /property="og:locale:alternate"/)
+      assert.doesNotMatch(html, /class="reader-source-notice"/)
+      if (path === '/') assert.match(html, /hreflang="x-default"/)
+      if (path === '/anime/fixture-world' && locale === 'en') {
+        assert.ok(html.includes('<h1>' + resolved.work.title + '</h1>'))
+        assert.ok(html.includes('"inLanguage":"en"'))
+      }
+    }
+  }
+  const next = await translationFixture({ ...model, locales: ['en'], target(locale, id, field) {
+    if (id.page === 'scene/station' && field.path === '/scene/text') return 'New generation scene text'
+  } })
+  t.after(next.close)
+  for (const [key, value] of next.map) if (key !== 'tr/v1/current') fixture.map.set(key, value)
+  const oldPointer = fixture.map.get('tr/v1/current')
+  promote = next.map.get('tr/v1/current')
+  kvReads = []
+  const pinned = await (await sendActive('/en/anime/fixture-world?chapter=opening&scene=station')).text()
+  assert.match(pinned, /Reviewed fixture-world scene\/station \/scene\/text/)
+  assert.doesNotMatch(pinned, /New generation scene text/)
+  assert.equal(kvReads.filter(key => key === 'tr/v1/current').length, 1)
+  const promoted = await (await sendActive(url + '/scenes/station' + selectors)).json()
+  assert.equal(promoted.scene.text, 'New generation scene text')
+  assert.equal(promoted._i18n.release, next.report.release)
+  fixture.map.set('tr/v1/current', oldPointer)
+
+  const initialSitemap = await (await sendActive('/en/sitemap.xml')).text()
+  assert.match(initialSitemap, /\/en\/anime\/fixture-world\/chapter\/opening/)
+  catalog.items[1].intro = '更新過的來源，不變更版本。'
+  api['chapter/opening'] = { ...model.chapterDetail, blocks: [{ ...model.chapterDetail.blocks[0], text: '改寫的段落。' }] }
+  for (const path of ['/', '/anime/fixture-world/chapter/opening']) {
+    for (const locale of ['en', 'zh']) {
+      const html = await (await sendActive('/' + locale + path)).text()
+      assert.doesNotMatch(html, /hreflang=|og:locale:alternate/)
+      if (locale === 'en') {
+        assert.match(html, /noindex,follow/)
+        assert.equal([...html.matchAll(/class="reader-source-notice"/g)].length, 1)
+      }
+    }
+  }
+  const staleSitemap = await (await sendActive('/en/sitemap.xml')).text()
+  assert.doesNotMatch(staleSitemap, /\/en\/anime\/fixture-world\/chapter\/opening|\/en\/works/)
+  assert.match(staleSitemap, /\/en\/anime\/fixture-world<\/loc>/)
+  const mixed = await (await sendActive(knowledge + 'discovery' + selectors)).json()
+  assert.equal(mixed.translation_status, 'partial')
+  assert.equal(mixed.items[0].translation_status, 'complete')
+  assert.equal(mixed.items[1].translation_status, 'untranslated')
+  const key = 'tr/v1/r/' + fixture.report.release + '/en/work/fixture-world'
+  fixture.map.set(key, '{}')
+  const corrupt = await sendActive(url + selectors)
+  assert.equal(corrupt.headers.get('Cache-Control'), 'no-store')
+  assert.equal((await corrupt.json()).work.title, model.work.title)
+  fixture.map.delete(key)
+  assert.equal((await (await sendActive(url + selectors)).json()).translation_status, 'untranslated')
+  for (const status of [404, 429, 503]) {
+    sourceError = status
+    const response = await sendActive(url + selectors)
+    assert.equal(response.status, status)
+    assert.equal(response.headers.get('Retry-After'), '8')
+  }
+  sourceError = undefined
+  malformed = true
+  const invalid = await sendActive(url + selectors)
+  assert.equal(invalid.status, 502)
+  assert.equal(invalid.headers.get('Cache-Control'), 'no-store')
+})
+
+test('root sitemap uses overview-first validation and fails closed at a strict external origin budget', async t => {
+  const { pilotSources, translationFixture } = await import('./translation-fixtures.mjs')
+  const model = pilotSources()
+  const fixture = await translationFixture(model)
+  t.after(fixture.close)
+  const candidates = new Map()
+  const paths = ['/', '/works', '/characters', '/stories']
+  for (const [work, records] of Object.entries(model.works)) {
+    // Match origin XML ordering where the detail entries can precede the overview.
+    for (const [page, body] of Object.entries(records).reverse().filter(([page]) => page !== 'world')) {
+      const [kind, slug] = page.split('/')
+      candidates.set(knowledge + 'worlds/' + work + '/' + kind + 's/' + slug, body)
+      paths.push(body[kind].href)
+    }
+    const body = records.world
+    candidates.set(knowledge + 'worlds/' + work, body)
+    paths.push(body.work.href)
+  }
+  const lastDetail = [...candidates.keys()].filter(path => path.split('/').length > 6).at(-1)
+  let ceiling, valid, reads
+  t.mock.method(globalThis, 'fetch', async input => {
+    const { pathname } = new URL(input)
+    reads.push(pathname)
+    if (reads.length > ceiling) throw new Error('Mock external fetch ceiling exceeded')
+    if (pathname === '/sitemap.xml') return new Response('<urlset xmlns="' + namespace + '">' +
+      paths.map(path => '<url><loc>' + contentOrigin + path + '</loc></url>').join('') + '</urlset>',
+    { headers: { 'Content-Type': 'application/xml' } })
+    if (pathname === knowledge + 'discovery') return Response.json({ items: model.listings.discovery.items.map(item =>
+      valid === 'all' ? item : { ...item, revision: item.revision + 1 }) })
+    const body = candidates.get(pathname)
+    assert.ok(body, pathname)
+    return Response.json(valid === 'all' || valid === pathname ? body : { ...body, work: { ...body.work, revision: body.work.revision + 1 } })
+  })
+  const warn = t.mock.method(console, 'warn', () => {})
+  const request = (path, limit, eligible) => {
+    ceiling = limit
+    valid = eligible
+    reads = []
+    return send(path, undefined, {
+      FOLIO_LOCALE_ROUTING: 'true', FOLIO_TRANSLATION_OVERLAY: 'true',
+      TRANSLATIONS_KV: fixture.binding, ...(limit === 50 ? {} : { FOLIO_SITEMAP_SUBREQUEST_BUDGET: String(limit) }),
+    })
+  }
+  const healthy = await request('/sitemap.xml', 50, 'all')
+  assert.equal(healthy.status, 200)
+  assert.equal(reads.length, 5)
+  assert.ok(reads.slice(2).every(path => path.split('/').length === 6))
+  const healthyXml = await healthy.text()
+  for (const work of Object.keys(model.works)) assert.match(healthyXml, new RegExp('/en/sitemaps/' + work + '\\.xml'))
+  assert.match(await (await request('/en/sitemaps/tidepost.xml', 50, 'all')).text(), /<urlset/)
+  assert.match(await (await request('/en/sitemap.xml', 50, 'all')).text(), /<urlset/)
+
+  const allStale = await request('/sitemap.xml', 100)
+  assert.equal(allStale.status, 200)
+  assert.equal(reads.length, 63)
+  assert.doesNotMatch(await allStale.text(), /\/en\//)
+  const lastValid = await request('/sitemap.xml', 100, lastDetail)
+  assert.equal(lastValid.status, 200)
+  assert.equal(reads.at(-1), lastDetail)
+  assert.equal(reads.length, 63)
+  assert.match(await lastValid.text(), /\/en\/sitemaps\/tidepost\.xml/)
+  const limited = await request('/sitemap.xml', 50)
+  assert.equal(limited.status, 503)
+  assert.equal(limited.headers.get('Cache-Control'), 'no-store')
+  assert.equal(reads.length, 50)
+  assert.deepEqual(warn.mock.calls.at(-1).arguments, ['localized-sitemap', {
+    reason: 'external-subrequest-budget', budget: 50, externalFetches: 50, locale: 'root', shard: undefined,
+  }])
+})
+
+test('Tidepost ETags are stable across reversed editorial shard latency and HEAD preserves JSON error headers', async t => {
+  const { pilotSources, translationFixture } = await import('./translation-fixtures.mjs')
+  const { canonical, digest: sha } = await import('../src/features/translations/core.ts')
+  const { editorialDependencies } = await import('../src/features/translations/editorial.ts')
+  const model = pilotSources()
+  const page = 'chapter/night-courier'
+  const chapter = model.works.tidepost[page]
+  chapter.chapter.title = 'Original English Title'
+  chapter.attribution = [{ uri: 'https://catalog.example/source', locator: '第一節の原典' },
+    { uri: 'https://catalog.example/other-source', locator: '原典' }]
+  const fixture = await translationFixture({ ...model, locales: ['en', 'ja', 'ko'], originals(locale, id, field) {
+    if (id.page === page && field.path === '/chapter/title') return 'en'
+    if (id.page === page && field.path === '/attribution/0/locator') return 'ja'
+    if (id.page === page && field.path === '/attribution/1/locator') return locale === 'ja' ? 'zh-cn' : 'ja'
+  } })
+  t.after(fixture.close)
+  const originalPrefix = 'tr/v1/r/' + fixture.report.release + '/'
+  const manifest = JSON.parse(fixture.map.get(originalPrefix + 'manifest'))
+  const pack = JSON.parse(fixture.map.get(originalPrefix + 'en/work/tidepost'))
+  const dependencies = editorialDependencies('tidepost', page)
+  const stores = new Map(Object.keys(manifest.artifacts).map(artifact => [artifact, fixture.map.get(originalPrefix + artifact)]))
+  for (const dep of dependencies) {
+    const key = 'en/work/tidepost/' + dep
+    const raw = canonical({ [dep]: pack[dep] }, false)
+    manifest.inventory['en/tidepost/' + dep].artifact = key
+    stores.set(key, raw)
+    manifest.artifacts[key] = await sha(raw)
+  }
+  const manifestBytes = canonical(manifest)
+  const release = await sha(manifestBytes)
+  const prefix = 'tr/v1/r/' + release + '/'
+  let order = [...dependencies]
+  let completed = []
+  const binding = { async get(key) {
+    if (key === 'tr/v1/current') return JSON.stringify({ release })
+    if (key === prefix + 'manifest') return manifestBytes
+    const name = key.slice(prefix.length)
+    const dep = dependencies.find(page => name === 'en/work/tidepost/' + page)
+    if (dep) {
+      await new Promise(resolve => setTimeout(resolve, 20 * order.indexOf(dep)))
+      completed.push(dep)
+    }
+    return stores.get(name) ?? null
+  } }
+  let rateLimited = false
+  t.mock.method(globalThis, 'fetch', async () => rateLimited
+    ? Response.json({ message: 'Too many requests' }, { status: 429, headers: { 'Retry-After': '8', Vary: 'Accept' } })
+    : Response.json(chapter))
+  const options = { assets: assetTags, FOLIO_LOCALE_ROUTING: 'true', FOLIO_TRANSLATION_OVERLAY: 'true', TRANSLATIONS_KV: binding }
+  const path = knowledge + 'worlds/tidepost/chapters/night-courier?locale=en'
+  const get = await send(path, undefined, options)
+  assert.equal(get.status, 200)
+  assert.equal(get.headers.get('Content-Language'), 'en, ja')
+  const etag = get.headers.get('ETag')
+  const result = await get.json()
+  assert.deepEqual(result.chapter._i18n.fields['/title'], { lang: 'en', state: 'original' })
+  assert.deepEqual(Object.keys(result._folio_editorial), dependencies)
+  assert.deepEqual(completed, dependencies)
+  order.reverse()
+  completed = []
+  const cached = await send(path, { method: 'HEAD', headers: { 'If-None-Match': etag } }, options)
+  assert.deepEqual(completed, order)
+  assert.equal(cached.status, 304)
+  assert.equal(cached.headers.get('ETag'), etag)
+  assert.equal(cached.body, null)
+
+  const source = await send(path.replace('locale=en', 'locale=zh&folio_meta=1'), undefined, options)
+  assert.equal(source.status, 200)
+  assert.equal(source.headers.get('Content-Language'), 'zh-CN, en, ja')
+  const chinese = await source.json()
+  assert.equal(chinese.chapter.title, chapter.chapter.title)
+  assert.deepEqual(chinese.chapter._i18n.fields['/title'], { lang: 'en', state: 'original' })
+  assert.deepEqual(chinese.attribution.map(({ locator }) => locator), chapter.attribution.map(({ locator }) => locator))
+  assert.deepEqual(chinese._i18n.fields['/attribution/0/locator'], { lang: 'ja', state: 'original' })
+  assert.deepEqual(chinese._i18n.fields['/attribution/1/locator'], { lang: 'zh-CN', state: 'original' })
+  const chineseHtml = await (await send('/zh/anime/tidepost/chapter/night-courier', undefined, options)).text()
+  const { textLanguages } = await import('./chrome-assertion.mjs')
+  const chineseBody = chineseHtml.slice(chineseHtml.indexOf('<body'))
+  assert.deepEqual(textLanguages(chineseBody, 'Original English Title'), ['en'])
+  assert.deepEqual(textLanguages(chineseBody, '第一節の原典'), ['ja'])
+
+  const html = await (await send('/en/anime/tidepost/chapter/night-courier', undefined, options)).text()
+  assert.match(html, /<span lang="en" data-source-text="">Original English Title<\/span>/)
+  const brokenArtifact = manifest.inventory['en/tidepost/' + dependencies[0]].artifact
+  stores.set(brokenArtifact, '{}')
+  const mixed = await (await send('/en/anime/tidepost/chapter/night-courier', undefined, options)).text()
+  assert.match(mixed, /noindex,follow/)
+  assert.doesNotMatch(mixed, /hreflang=/)
+  assert.match(mixed, /"headline":"Original English Title".*?"inLanguage":"en"/)
+
+  rateLimited = true
+  const error = await send(path, undefined, options)
+  const head = await send(path, { method: 'HEAD' }, options)
+  assert.equal(error.status, 429)
+  assert.equal(head.status, error.status)
+  assert.deepEqual([...head.headers], [...error.headers])
+  assert.equal(head.headers.get('Content-Type'), 'application/json')
+  assert.equal(head.body, null)
+  assert.deepEqual(await error.json(), { message: 'Too many requests' })
+})
+
+test('empty canonical directory shares ineligibility between HTML and sitemap', async t => {
+  const { syntheticSources, translationFixture } = await import('./translation-fixtures.mjs')
+  const model = syntheticSources()
+  model.listings.discovery.items[0].characters = []
+  const fixture = await translationFixture({ ...model, locales: ['en'] })
+  t.after(fixture.close)
+  t.mock.method(globalThis, 'fetch', async input => new URL(input).pathname === '/sitemap.xml'
+    ? new Response('<urlset xmlns="' + namespace + '"><url><loc>' + contentOrigin + '/characters</loc></url><url><loc>' +
+      contentOrigin + '/stories</loc></url></urlset>', { headers: { 'Content-Type': 'application/xml' } })
+    : Response.json(model.listings.discovery))
+  const options = { assets: assetTags, FOLIO_LOCALE_ROUTING: 'true', FOLIO_TRANSLATION_OVERLAY: 'true', TRANSLATIONS_KV: fixture.binding }
+  assert.match(await (await send('/en/characters', undefined, options)).text(), /noindex,follow/)
+  assert.match(await (await send('/en/stories', undefined, options)).text(), /index,follow/)
+  const xml = await (await send('/en/sitemap.xml', undefined, options)).text()
+  assert.doesNotMatch(xml, /\/en\/characters/)
+  assert.match(xml, /\/en\/stories/)
+})

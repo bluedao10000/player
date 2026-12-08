@@ -1,0 +1,21 @@
+{
+  "page": {
+    "work": {
+      "slug": "portable-fixture",
+      "work_id": "00000000-0000-4000-8000-000000000001",
+      "revision": 3,
+      "href": "/work/portable-fixture",
+      "title": "原作"
+    },
+    "other": {
+      "label": ["Nested string", ["Still not portable"], {"label": "物件標籤"}],
+      "items": ["ignored", {"caption": "插圖"}]
+    },
+    "topics": ["看故事"]
+  },
+  "portable": {
+    "原作": "Original work",
+    "物件標籤": "Object label",
+    "插圖": "Illustration"
+  }
+}

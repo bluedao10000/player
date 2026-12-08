@@ -1,13 +1,13 @@
-import { SourceText } from '../global/reader-view'
+import { FieldText } from '../global/reader-view'
 import { useMessages } from '../i18n/provider'
 import type { ReactNode } from 'react'
 import { Icon } from './icons'
 
-export function Narration({ children }: { children: ReactNode }) {
-  return <p><SourceText>{children}</SourceText></p>
+export function Narration({ children, owner, index }: { children: ReactNode; owner?: unknown; index: number }) {
+  return <p><FieldText owner={owner} field={"replies/" + index}>{children}</FieldText></p>
 }
-export function Dialogue({ text }: { text: string }) {
-  return <p className="standfirst"><SourceText>{text}</SourceText></p>
+export function Dialogue({ text, owner }: { text: string; owner?: unknown }) {
+  return <p className="standfirst"><FieldText owner={owner} field="scene">{text}</FieldText></p>
 }
 export function ChoiceButton({
   children,
@@ -26,10 +26,12 @@ export function ChoiceButton({
   )
 }
 export function RoleplayComposer({
+  owner,
   options,
   ready,
   onChoose,
 }: {
+  owner?: unknown
   options: readonly string[]
   ready: boolean
   onChoose: (index: number) => void
@@ -42,11 +44,11 @@ export function RoleplayComposer({
       <div className="choices">
         {options.map((label, i) => (
           <ChoiceButton
-            key={label}
+            key={i}
             disabled={!ready}
             onClick={() => onChoose(i)}
           >
-            <SourceText>{label}</SourceText>
+            <FieldText owner={owner} field={"options/" + i}>{label}</FieldText>
           </ChoiceButton>
         ))}
       </div>

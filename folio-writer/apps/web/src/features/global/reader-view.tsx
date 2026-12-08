@@ -1,3 +1,5 @@
+import { createContext, useContext } from 'react'
+import { fieldAttributes } from '../translations/provenance'
 import { useRouter } from '@tanstack/react-router'
 import type { ComponentPropsWithRef, ReactNode } from 'react'
 import { displayHref } from './paths'
@@ -17,8 +19,19 @@ export function ReaderLink({ href, ...props }: ComponentPropsWithRef<'a'>) {
 
 export function SourceText({ children, lang = 'zh-CN' }: { children: ReactNode; lang?: string }) {
   const view = useReaderView()
-  return view.localized ? <span lang={lang} data-source-text="">{children}</span> : children
+  return view.localized || lang !== 'zh-CN' ? <span lang={lang} data-source-text="">{children}</span> : children
 }
+
+export function FieldText({ owner, field, children }: { owner: unknown; field: string; children: ReactNode }) {
+  const attrs = useFieldAttributes(owner, field)
+  return attrs.lang ? <span {...attrs}>{children}</span> : children
+}
+
+export function useFieldAttributes(owner: unknown, field: string) {
+  return fieldAttributes(owner, field, useReaderView().localized)
+}
+
+export const RouteCoverage = createContext<Coverage>(sourceCoverage)
 
 export function LanguageSwitcher() {
   const view = useReaderView()
@@ -46,8 +59,9 @@ function LocalizedLanguageSwitcher() {
   )
 }
 
-export function SourceNotice({ coverage = sourceCoverage }: { coverage?: Coverage }) {
+export function SourceNotice({ coverage }: { coverage?: Coverage }) {
+  const routeCoverage = useContext(RouteCoverage)
   const view = useReaderView()
   const { t } = useMessages()
-  return view.localized && usesSourceFallback(view.locale, coverage) ? <p className="reader-source-notice">{t('source.notice')}</p> : null
+  return view.localized && usesSourceFallback(view.locale, coverage ?? routeCoverage) ? <p className="reader-source-notice">{t('source.notice')}</p> : null
 }

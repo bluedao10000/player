@@ -1,6 +1,9 @@
+import type { Localized } from '@anime/shared/translation-types'
+import { fieldAttributes, fieldLanguage, knowledgeView, projectFields, sameRelease } from '../translations/provenance'
+import { mediaIdentity } from '../translations/core'
 import { DisplayChapterLabel } from '../reader/chapter-label'
 import type { ReactNode } from 'react'
-import { SourceText, ReaderLink } from '../global/reader-view'
+import { FieldText, SourceText, ReaderLink } from '../global/reader-view'
 import { useReaderView, useMessages } from '../i18n/provider'
 import { chapterFormat } from '../i18n/reader-labels'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -18,11 +21,11 @@ import { imageUrl, thumbnailWidths } from '../../lib/images'
 import { Chip, GlideMenu } from '../../components'
 import { Layout } from '../post/design'
 import { Icon, type IconName } from '../post/icons'
-import { guestPositions } from '../post/progress'
-import { useAccount } from '../reader/account'
+import { guestPositions, readingSource } from '../post/progress'
+import { positionLanguage, useAccount } from '../reader/account'
 import { useBrowserRecord } from '../reader/bookmarks'
 import { companionTopics, readableChapters, scopeOf } from './work-chat-data'
-import { matchesWorkScene, overviewHero, workOpening, type WorkSelection } from './work-selection'
+import { distinctArtwork, matchesWorkScene, overviewHero, workOpening, type WorkSelection } from './work-selection'
 import './work-overview.css'
 
 function askHref(work: string, chapter?: ChapterCard | string, scene?: SceneCard | string) {
@@ -74,12 +77,12 @@ function Cast({
                 />
               ) : (
                 <span className="wo-cast-initial" aria-hidden="true">
-                  <SourceText>{person.name.slice(0, 1)}</SourceText>
+                  <FieldText owner={person} field="name">{person.name.slice(0, 1)}</FieldText>
                 </span>
               )}
               <span className="wo-cast-copy">
-                <b><SourceText>{person.name}</SourceText></b>
-                {person.role && <small><SourceText>{person.role}</SourceText></small>}
+                <b><FieldText owner={person} field="name">{person.name}</FieldText></b>
+                {person.role && <small><FieldText owner={person} field="role">{person.role}</FieldText></small>}
               </span>
               {compact && <Icon name="right" size={14} />}
             </ReaderLink>
@@ -101,7 +104,7 @@ function Cast({
   )
 }
 
-type GalleryShot = { image: string; title: string; href: string; credit?: string }
+type GalleryShot = Localized & { image: string; title: string; href: string; credit?: string; interfaceCredit?: boolean }
 
 function GalleryChapter({
   chapter,
@@ -114,6 +117,7 @@ function GalleryChapter({
 }) {
   const { t: copy } = useMessages()
 
+  const { localized } = useReaderView()
   const disclosure = useRef<HTMLDetailsElement>(null)
   const [loadImages, setLoadImages] = useState(false)
   // Native disclosure and destinations work even when a reader clicks before
@@ -132,7 +136,7 @@ function GalleryChapter({
     >
       <summary>
         <span>
-          {label} · <SourceText>{chapter.title}</SourceText>
+          {label} · <FieldText owner={chapter} field="title">{chapter.title}</FieldText>
         </span>
         <small>{shots.length}{' '}{copy('overview.images')}</small>
       </summary>
@@ -143,18 +147,18 @@ function GalleryChapter({
               <figure>
                 <ResponsiveArtwork
                   reference={shot.image}
-                  lang="zh-CN" data-source-text="" alt={shot.title}
+                  {...fieldAttributes(shot, "title", localized)} alt={shot.title}
                   sizes="(max-width: 620px) 42vw, 260px"
                   loading="lazy"
                 />
                 <figcaption>
-                  <SourceText>{shot.title}</SourceText>
-                  {shot.credit && <small><SourceText>{shot.credit}</SourceText></small>}
+                  <FieldText owner={shot} field="title">{shot.title}</FieldText>
+                  {shot.credit && <small>{shot.interfaceCredit ? shot.credit : <FieldText owner={shot} field="credit">{shot.credit}</FieldText>}</small>}
                 </figcaption>
               </figure>
             ) : (
               <span>
-                <SourceText>{chapter.title}</SourceText>{' '}{copy('overview.illustration')}{' '}{index + 1}
+                <FieldText owner={chapter} field="title">{chapter.title}</FieldText>{' '}{copy('overview.illustration')}{' '}{index + 1}
               </span>
             )}
           </ReaderLink>
@@ -175,6 +179,8 @@ function Gallery({ world, chapters }: { world: WorldOverview; chapters: ChapterC
           ...(world.completed_scope?.picks ?? [])
             .filter((pic) => pic.chapter === chapter.slug && pic.image && pic.anchor)
             .map((pic) => ({
+              ...projectFields([pic, { title: "name" }]),
+              interfaceCredit: true,
               image: pic.image,
               title: pic.name,
               href: chapter.href + '#illustration-' + pic.anchor,
@@ -183,6 +189,7 @@ function Gallery({ world, chapters }: { world: WorldOverview; chapters: ChapterC
           ...world.scenes
             .filter((s) => s.chapter_slug === chapter.slug && s.image)
             .map((s) => ({
+              ...projectFields([s, { title: s.image_caption ? "image_caption" : "title", credit: "image_credit" }]),
               image: s.image!,
               title: s.image_caption || s.title,
               href: s.href,
@@ -191,6 +198,7 @@ function Gallery({ world, chapters }: { world: WorldOverview; chapters: ChapterC
           ...(chapter.image
             ? [
                 {
+                  ...projectFields([chapter, { title: chapter.image_caption ? "image_caption" : "title", credit: "image_credit" }]),
                   image: chapter.image,
                   title: chapter.image_caption || chapter.title,
                   href: chapter.href,
@@ -199,7 +207,13 @@ function Gallery({ world, chapters }: { world: WorldOverview; chapters: ChapterC
               ]
             : []),
         ]
-        const unique = shots.filter((shot, i) => shots.findIndex((s) => s.image === shot.image) === i)
+        const identities = new Set<string | null>()
+        const unique = shots.filter(shot => {
+          const identity = mediaIdentity(imageUrl(shot.image) ?? shot.image)
+          if (identities.has(identity)) return false
+          identities.add(identity)
+          return true
+        })
         if (!unique.length) return null
         return (
           <GalleryChapter
@@ -223,7 +237,8 @@ export function WorkOverview({
   selected: WorkSelection
   initialScene?: SceneDetail
 }) {
-  const { locale } = useReaderView()
+  const view = useReaderView()
+  const { locale } = view
   const { t: copy } = useMessages()
 
   const { work } = world
@@ -231,7 +246,10 @@ export function WorkOverview({
   const reader = useAccount()
   const guest = useBrowserRecord(
     useCallback(
-      () => guestPositions(readableChapters(world).map((c) => ({ ...c, work: work.title }))),
+      () => guestPositions(readableChapters(world).map((c) => ({
+        ...c, titleLang: fieldLanguage(c, 'title'), work: work.title, workLang: fieldLanguage(work, 'title'),
+        sourceTitle: readingSource(c, 'title', c.title), sourceWork: readingSource(work, 'title', work.title),
+      }))),
       [world, work.title],
     ),
   )
@@ -244,28 +262,30 @@ export function WorkOverview({
   const chapter = selected.chapter || opening.chapter || chapters[0]
   const scene = selected.scene || (!selected.chapter ? opening.scene : undefined)
   const otherScenes = world.scenes.filter((s) => s.chapter_slug === chapter?.slug && s !== scene)
-  const showSceneArt = scene?.image && imageUrl(scene.image) && imageUrl(scene.image) !== imageUrl(hero)
-  const showOpeningArt = Boolean(!scene && imageUrl(chapter?.image) && imageUrl(chapter?.image) !== imageUrl(hero))
+  const showSceneArt = distinctArtwork(imageUrl(scene?.image), imageUrl(hero))
+  const showOpeningArt = !scene && distinctArtwork(imageUrl(chapter?.image), imageUrl(hero))
   const [loaded, setLoaded] = useState(initialScene)
-  const detail = matchesWorkScene(work, chapter, selected.scene, loaded)
+  const detail = loaded && sameRelease(world, loaded) && matchesWorkScene(work, chapter, selected.scene, loaded)
     ? loaded
-    : matchesWorkScene(work, chapter, selected.scene, initialScene)
+    : initialScene && sameRelease(world, initialScene) && matchesWorkScene(work, chapter, selected.scene, initialScene)
       ? initialScene
       : undefined
   useEffect(() => {
     if (!selected.scene || detail) return
     let current = true
-    worldScene(work.slug, selected.scene.slug)
-      .then((data) => {
-        if (current) setLoaded(data)
-      })
+    const slug = selected.scene.slug
+    const read = () => worldScene(work.slug, slug, knowledgeView(view))
+    read().then(async data => {
+      if (current && !sameRelease(world, data)) data = await read()
+      if (current && sameRelease(world, data)) setLoaded(data)
+    })
       .catch(() => {
         // The published scene and chapter links remain usable during a detail outage.
       })
     return () => {
       current = false
     }
-  }, [work.slug, selected.scene?.slug, detail])
+  }, [work.slug, work.work_id, work.revision, selected.scene?.slug, detail, view, world._i18n?.release])
   const scope = scopeOf(world, chapters.length, locale)
   const setting = world.reader_intro?.setting || world.world_setting
   const hasGallery = chapters.some(
@@ -294,7 +314,7 @@ export function WorkOverview({
     ? showSceneArt
       ? scene.image
       : undefined
-    : imageUrl(chapter?.image) && imageUrl(chapter?.image) !== imageUrl(hero)
+    : distinctArtwork(imageUrl(chapter?.image), imageUrl(hero))
       ? chapter?.image
       : undefined
 
@@ -317,13 +337,13 @@ export function WorkOverview({
                 <Chip tone="accent" pill>
                   <Icon name="spark" size={12} />{copy('overview.aiCompanionSpoilerProtectionOn')}</Chip>
                 <p className="wo-meta">
-                  <SourceText>{work.edition_label}</SourceText>
+                  <FieldText owner={work} field="edition_label">{work.edition_label}</FieldText>
                   {scope && <span>{scope}</span>}
                 </p>
               </div>
-              <h1><SourceText>{work.title}</SourceText></h1>
+              <h1><FieldText owner={work} field="title">{work.title}</FieldText></h1>
               {(world.reader_intro?.premise || work.intro) && (
-                <p className="wo-deck"><SourceText>{world.reader_intro?.premise || work.intro}</SourceText></p>
+                <p className="wo-deck"><FieldText owner={world.reader_intro?.premise ? world.reader_intro : work} field={world.reader_intro?.premise ? "premise" : "intro"}>{world.reader_intro?.premise || work.intro}</FieldText></p>
               )}
               <div className="wo-actions">
                 <ReaderLink className="wo-primary wo-primary-chat" href={askHref(work.href, chapter, scene)}>
@@ -420,9 +440,9 @@ export function WorkOverview({
                     <small className="wo-label">{label === copy('overview.fullFilm') ? copy('overview.filmGuide') : <DisplayChapterLabel work={work} chapter={chapter} fallback={copy('overview.currentChapter')} />}</small>
                   )}
                   <h2>
-                    <ReaderLink href={chapter.href}><SourceText>{chapter.title}</SourceText></ReaderLink>
+                    <ReaderLink href={chapter.href}><FieldText owner={chapter} field="title">{chapter.title}</FieldText></ReaderLink>
                   </h2>
-                  {(selected.chapter || opening.chapter) && chapter.intro && <p><SourceText>{chapter.intro}</SourceText></p>}
+                  {(selected.chapter || opening.chapter) && chapter.intro && <p><FieldText owner={chapter} field="intro">{chapter.intro}</FieldText></p>}
                   {!scene && (
                     <div className="wo-opening-actions">
                       <ReaderLink className="wo-pill-chat" href={askHref(work.href, chapter)}>
@@ -442,28 +462,28 @@ export function WorkOverview({
             {scene && (
               <section id="current-scene" className="wo-scene">
                 <ReaderLink className="wo-scene-art" href={openScene(scene)}>
-                  {showSceneArt && (
+                  {showSceneArt && scene.image && (
                     <ResponsiveArtwork
                       key={scene.image}
                       reference={scene.image}
                       sizes="(max-width: 760px) 100vw, (max-width: 1100px) 55vw, 650px"
-                      lang="zh-CN" data-source-text="" alt={scene.image_caption || scene.title}
+                      {...fieldAttributes(scene, scene.image_caption ? "image_caption" : "title", view.localized)} alt={scene.image_caption || scene.title}
                       loading="lazy"
                     />
                   )}
                   <span className="wo-place">
                     <Icon name="pin" size={13} />
-                    <SourceText>{scene.place}</SourceText>
+                    <FieldText owner={scene} field="place">{scene.place}</FieldText>
                   </span>
                 </ReaderLink>
                 <div className="wo-scene-copy">
                   <h2>
-                    <ReaderLink href={openScene(scene)}><SourceText>{scene.title}</SourceText></ReaderLink>
+                    <ReaderLink href={openScene(scene)}><FieldText owner={scene} field="title">{scene.title}</FieldText></ReaderLink>
                   </h2>
-                  {detail?.scene.text && <p><SourceText>{detail.scene.text}</SourceText></p>}
+                  {detail?.scene.text && <p><FieldText owner={detail.scene} field="text">{detail.scene.text}</FieldText></p>}
                   {showSceneArt && scene.image_credit && (
                     <small className="wo-credit">
-                      <SourceText>{[scene.image_credit, scene.image_caption].filter(Boolean).join(' · ')}</SourceText>
+                      {scene.image_credit && <FieldText owner={scene} field="image_credit">{scene.image_credit}</FieldText>}{scene.image_credit && scene.image_caption && ' · '}{scene.image_caption && <FieldText owner={scene} field="image_caption">{scene.image_caption}</FieldText>}
                     </small>
                   )}
                   <div className="wo-scene-actions">
@@ -484,8 +504,8 @@ export function WorkOverview({
                   {otherScenes.map((s) => (
                     <li key={s.slug}>
                       <ReaderLink href={openScene(s)}>
-                        <span><SourceText>{s.title}</SourceText></span>
-                        {s.place && <small><SourceText>{s.place}</SourceText></small>}
+                        <span><FieldText owner={s} field="title">{s.title}</FieldText></span>
+                        {s.place && <small><FieldText owner={s} field="place">{s.place}</FieldText></small>}
                       </ReaderLink>
                     </li>
                   ))}
@@ -523,13 +543,13 @@ export function WorkOverview({
                     />
                   )}
                   <small>
-                    <DisplayChapterLabel work={work} chapter={chapter} /> · <SourceText>{chapter.title}</SourceText>
+                    <DisplayChapterLabel work={work} chapter={chapter} /> · <FieldText owner={chapter} field="title">{chapter.title}</FieldText>
                   </small>
-                  <b><SourceText>{scene?.title || chapter.title}</SourceText></b>
+                  <b><FieldText owner={scene?.title ? scene : chapter} field="title">{scene?.title || chapter.title}</FieldText></b>
                   {scene?.place && (
                     <span>
                       <Icon name="pin" size={13} />
-                      <SourceText>{scene.place}</SourceText>
+                      <FieldText owner={scene} field="place">{scene.place}</FieldText>
                     </span>
                   )}
                 </ReaderLink>
@@ -557,7 +577,7 @@ export function WorkOverview({
               <dl>
                 <div>
                   <dt>{copy('overview.edition')}</dt>
-                  <dd><SourceText>{work.edition_label || work.title}</SourceText></dd>
+                  <dd><FieldText owner={work} field={work.edition_label ? "edition_label" : "title"}>{work.edition_label || work.title}</FieldText></dd>
                 </div>
                 {scope && (
                   <div>
@@ -570,7 +590,7 @@ export function WorkOverview({
                     <dt>{copy('overview.readingProgress')}</dt>
                     <dd>
                       <ReaderLink href={readingHref}>
-                        <SourceText>{resume.title}</SourceText> · {resume.percent}%
+                        <SourceText lang={positionLanguage(resume.title, resume.titleLang)}>{resume.title}</SourceText> · {resume.percent}%
                       </ReaderLink>
                     </dd>
                   </div>
@@ -582,7 +602,7 @@ export function WorkOverview({
               <h2>{copy('overview.keepExploring')}</h2>
               <div className="wo-next">
                 {scene && (
-                  <ReaderLink href={askHref(work.href, chapter, scene)}>{copy('overview.discuss')}<SourceText>{scene.title}</SourceText>{locale === 'en' ? copy('exploration.discussSuffix') : '」'}<Icon name="arrow" size={14} />
+                  <ReaderLink href={askHref(work.href, chapter, scene)}>{copy('overview.discuss')}<FieldText owner={scene} field="title">{scene.title}</FieldText>{locale === 'en' ? copy('exploration.discussSuffix') : '」'}<Icon name="arrow" size={14} />
                   </ReaderLink>
                 )}
                 {setting && (
@@ -590,11 +610,11 @@ export function WorkOverview({
                   </ReaderLink>
                 )}
                 {scenePeople[0] ? (
-                  <ReaderLink href={scenePeople[0].href}>{copy('overview.meet')}<SourceText>{scenePeople[0].name}</SourceText>
+                  <ReaderLink href={scenePeople[0].href}>{copy('overview.meet')}<FieldText owner={scenePeople[0]} field="name">{scenePeople[0].name}</FieldText>
                     <Icon name="arrow" size={14} />
                   </ReaderLink>
                 ) : (
-                  <ReaderLink href={askHref(work.href)}>{copy('overview.discuss2')}<SourceText>{work.title}</SourceText>{copy('exploration.discussSuffix')}<Icon name="arrow" size={14} />
+                  <ReaderLink href={askHref(work.href)}>{copy('overview.discuss2')}<FieldText owner={work} field="title">{work.title}</FieldText>{copy('exploration.discussSuffix')}<Icon name="arrow" size={14} />
                   </ReaderLink>
                 )}
               </div>
@@ -629,7 +649,7 @@ export function WorkOverview({
                           )}
                           <span className="wo-chapter-copy">
                             {!hasThumb && chLabel && <small><DisplayChapterLabel work={work} chapter={c} /></small>}
-                            <b><SourceText>{c.title}</SourceText></b>
+                            <b><FieldText owner={c} field="title">{c.title}</FieldText></b>
                           </span>
                           {!hasThumb && <Icon name="arrow" size={16} />}
                         </ReaderLink>
@@ -666,7 +686,7 @@ export function WorkOverview({
               <section id="world-setting" className="wo-section">
                 <h2>{copy('overview.world')}</h2>
                 <div className="wo-setting-card">
-                  <p><SourceText>{setting}</SourceText></p>
+                  <p><FieldText owner={world.reader_intro?.setting ? world.reader_intro : world} field={world.reader_intro?.setting ? "setting" : "world_setting"}>{setting}</FieldText></p>
                 </div>
               </section>
             )}

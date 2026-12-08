@@ -1,4 +1,4 @@
-import { ReaderLink, SourceText } from '../global/reader-view'
+import { FieldText, ReaderLink } from '../global/reader-view'
 import { useMessages } from '../i18n/provider'
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react'
 import { Icon, type IconName } from '../post/icons'
@@ -27,7 +27,7 @@ export type ComposerStarter = {
 
 export type ComposerContext = {
   scope: string
-  title: string
+  title: { text: string; owner: unknown; field: string }
   status?: string
   turnCount?: number
   onJumpToThread?: () => void
@@ -72,6 +72,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
   const canSend = mode === 'ready' && !busy && !!draft.trim() && draft.length <= questionLimit
   const nearLimit = draft.length > questionLimit * 0.8
   const { elapsed: liveElapsed } = useElapsedSeconds(Boolean(context?.status))
+  const contextTitle = context && <FieldText owner={context.title.owner} field={context.title.field}>{context.title.text}</FieldText>
 
   useEffect(() => {
     if (!menuOpen) return
@@ -197,7 +198,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
               </div>
             )}
             <div className="chat-tray-foot">
-              <span>{context ? <>{context.scope} · <SourceText>{context.title}</SourceText></> : copy('composer.suggestedQuestions2')}</span>
+              <span>{context ? <>{context.scope} · {contextTitle}</> : copy('composer.suggestedQuestions2')}</span>
               <small>{copy('composer.selectEnterSendEscClose')}</small>
             </div>
           </div>
@@ -283,7 +284,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
                     }}
                   >
                     <span className="chat-scope-kind">{context.scope}</span>
-                    <span className="chat-scope-title"><SourceText>{context.title}</SourceText></span>
+                    <span className="chat-scope-title">{contextTitle}</span>
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="m6 9 6 6 6-6" />
                     </svg>
@@ -291,7 +292,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
                 ) : (
                   <span className="chat-scope-trigger">
                     <span className="chat-scope-kind">{context.scope}</span>
-                    <span className="chat-scope-title"><SourceText>{context.title}</SourceText></span>
+                    <span className="chat-scope-title">{contextTitle}</span>
                   </span>
                 )
               )}

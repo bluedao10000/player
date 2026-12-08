@@ -1,4 +1,6 @@
-import { SourceText, ReaderLink, useDisplayHref } from '../global/reader-view'
+import { fieldAttributes, fieldLanguage, pageCoverage } from '../translations/provenance'
+import { useReaderView } from '../i18n/provider'
+import { FieldText, ReaderLink, useDisplayHref } from '../global/reader-view'
 import { ChapterLabelText } from '../reader/chapter-label'
 import { useMessages } from '../i18n/provider'
 import { useState } from 'react'
@@ -60,8 +62,8 @@ function WorkTile({ work, sizes }: { work: DiscoverCard; sizes?: string }) {
       <div className="folio-cover">
         <DiscoverImage reference={work.image} sizes={sizes} loading="lazy" />
       </div>
-      <small><SourceText>{work.edition}</SourceText></small>
-      <strong><SourceText>{work.title}</SourceText></strong>
+      <small><FieldText owner={work} field="edition">{work.edition}</FieldText></small>
+      <strong><FieldText owner={work} field="title">{work.title}</FieldText></strong>
       <p>{copy('discover.storiesToRead', { count: work.chapters })}</p>
     </ReaderLink>
   )
@@ -76,9 +78,9 @@ function PortraitTile({ person, sizes }: { person: Portrait; sizes?: string }) {
           <Icon name="people" size={36} />
         )}
       </div>
-      <small><SourceText>{person.work}</SourceText></small>
-      <strong><SourceText>{person.title}</SourceText></strong>
-      <p><SourceText>{person.subtitle}</SourceText></p>
+      <small><FieldText owner={person} field="work">{person.work}</FieldText></small>
+      <strong><FieldText owner={person} field="title">{person.title}</FieldText></strong>
+      <p><FieldText owner={person} field="subtitle">{person.subtitle}</FieldText></p>
     </ReaderLink>
   )
 }
@@ -90,10 +92,10 @@ function ChapterRow({ story, sizes }: { story: StoryEntry; sizes?: string }) {
       </div>
       <div>
         <small>
-          <SourceText>{story.work}</SourceText> · <ChapterLabelText label={{ kind: story.labelKind ?? 'authored', text: story.label }} />
+          <FieldText owner={story} field="work">{story.work}</FieldText> · <ChapterLabelText owner={story} label={{ kind: story.labelKind ?? 'authored', text: story.label }} />
         </small>
-        <strong><SourceText>{story.title}</SourceText></strong>
-        <p><SourceText>{story.subtitle}</SourceText></p>
+        <strong><FieldText owner={story} field="title">{story.title}</FieldText></strong>
+        <p><FieldText owner={story} field="subtitle">{story.subtitle}</FieldText></p>
       </div>
     </ReaderLink>
   )
@@ -107,7 +109,7 @@ export function DiscoverHome({
 
   const [lead, ...features] = page.featured
   return (
-    <Layout active="discover">
+    <Layout active="discover" coverage={pageCoverage(page, "home")}>
       {lead ? (
         <section className="folio-feature" aria-label={copy('discover.featuredWorks')}>
           <article className="folio-lead">
@@ -121,12 +123,12 @@ export function DiscoverHome({
             />
             <div className="folio-copy">
               <small>
-                <Icon name="spark" size={15} />{copy('discover.featured')}{' '}<i /> <SourceText>{lead.edition}</SourceText>
+                <Icon name="spark" size={15} />{copy('discover.featured')}{' '}<i /> <FieldText owner={lead} field="edition">{lead.edition}</FieldText>
               </small>
               <h1>
-                <ReaderLink href={lead.href}><SourceText>{lead.title}</SourceText></ReaderLink>
+                <ReaderLink href={lead.href}><FieldText owner={lead} field="title">{lead.title}</FieldText></ReaderLink>
               </h1>
-              <p><SourceText>{lead.intro}</SourceText></p>
+              <p><FieldText owner={lead} field="intro">{lead.intro}</FieldText></p>
               <ReaderLink className="button" href={lead.href}>{copy('discover.openWork')}{' '}<Icon name="arrow" size={16} />
               </ReaderLink>
             </div>
@@ -142,8 +144,8 @@ export function DiscoverHome({
                     fetchPriority="low"
                   />
                   <div>
-                    <small><SourceText>{w.edition}</SourceText></small>
-                    <strong><SourceText>{w.title}</SourceText></strong>
+                    <small><FieldText owner={w} field="edition">{w.edition}</FieldText></small>
+                    <strong><FieldText owner={w} field="title">{w.title}</FieldText></strong>
                   </div>
                   <Icon name="forward" size={20} />
                 </ReaderLink>
@@ -196,9 +198,9 @@ export function DiscoverHome({
                 <DiscoverImage reference={scene.image} sizes={sceneSizes} loading="lazy" />
                 <div>
                   <small>
-                    <SourceText>{scene.work}</SourceText> · <SourceText>{scene.place}</SourceText>
+                    <FieldText owner={scene} field="work">{scene.work}</FieldText> · <FieldText owner={scene} field="place">{scene.place}</FieldText>
                   </small>
-                  <strong><SourceText>{scene.title}</SourceText></strong>
+                  <strong><FieldText owner={scene} field="title">{scene.title}</FieldText></strong>
                 </div>
               </ReaderLink>
             ))}
@@ -229,6 +231,7 @@ export function DirectoryPage({
   const { groups, options } = page
   const isCast = kind === 'characters',
     isWorks = kind === 'works'
+  const { localized } = useReaderView()
   const count = groups.reduce(
     (n, g) =>
       n + (isWorks ? 1 : isCast ? g.portraits.length : g.stories.length),
@@ -243,7 +246,7 @@ export function DirectoryPage({
       ? copy('discover.searchForACharacterOrWork')
       : copy('discover.searchForAChapterOrWork')
   return (
-    <Layout active={isWorks ? 'works' : isCast ? 'cast' : 'stories'}>
+    <Layout coverage={pageCoverage(page, kind)} active={isWorks ? 'works' : isCast ? 'cast' : 'stories'}>
       <header className="folio-index-head">
         <h1>{titles[kind]}</h1>
         <form action={display('/' + kind)} method="get" key={JSON.stringify(search)}>
@@ -255,11 +258,12 @@ export function DirectoryPage({
               onChange={(e) => e.currentTarget.form?.requestSubmit()}
             >
               <option value="">{copy('discover.allWorks')}</option>
-              {options.map((w) => (
-                <option lang="zh-CN" data-source-text="" key={w.slug} value={w.slug}>
-                  {w.title} · {w.edition}
+              {options.map((w) => {
+                const showEdition = w.edition && (!localized || fieldLanguage(w, 'title') === fieldLanguage(w, 'edition'))
+                return <option {...fieldAttributes(w, 'title', localized)} key={w.slug} value={w.slug}>
+                  {showEdition ? w.title + ' · ' + w.edition : w.title}
                 </option>
-              ))}
+              })}
             </select>
           )}
           <div className="folio-search">
@@ -302,10 +306,10 @@ export function DirectoryPage({
         groups.map((g) => (
           <section className="folio-story-group" key={g.work.slug}>
             <header>
-              <small><SourceText>{g.work.edition}</SourceText></small>
+              <small><FieldText owner={g.work} field="edition">{g.work.edition}</FieldText></small>
               <h2>
                 <ReaderLink href={g.work.href}>
-                  <SourceText>{g.work.title}</SourceText> <Icon name="forward" size={16} />
+                  <FieldText owner={g.work} field="title">{g.work.title}</FieldText> <Icon name="forward" size={16} />
                 </ReaderLink>
               </h2>
             </header>

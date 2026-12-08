@@ -203,9 +203,9 @@ export function GuestLibrary({
                   {last ? (
                     <>
                       <small>
-                        {copy('library.continueReading')} · <SourceText>{recent?.work ?? last.work}</SourceText>
+                        {copy('library.continueReading')} · <SourceText lang={last.workLang || undefined}>{last.work}</SourceText>
                       </small>
-                      <h2><SourceText>{recent?.title ?? last.title}</SourceText></h2>
+                      <h2><SourceText lang={last.titleLang || undefined}>{last.title}</SourceText></h2>
                       <div className="me-progress-block">
                         <div className="me-progress-meta">
                           <span>
@@ -221,7 +221,7 @@ export function GuestLibrary({
                           />
                         </div>
                       </div>
-                      {last.excerpt && <blockquote><SourceText>{last.excerpt}</SourceText></blockquote>}
+                      {last.excerpt && <blockquote><SourceText lang={last.excerptLang || undefined}>{last.excerpt}</SourceText></blockquote>}
                       {canResume ? (
                         <Button href={last.resume}>{copy('library.keepReading')}</Button>
                       ) : (

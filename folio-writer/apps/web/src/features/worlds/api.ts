@@ -1,3 +1,5 @@
+import type { ReaderView } from '../i18n/registry'
+import { knowledgeView } from '../translations/provenance'
 import { notFound } from '@tanstack/react-router'
 import {
   getWorld,
@@ -17,7 +19,7 @@ async function read<T>(fn: () => Promise<T>) {
   }
 }
 type Child = { work: string; slug: string }
-export const overview = ({ data }: { data: string }) => read(() => getWorld(data))
-export const character = ({ data }: { data: Child }) => read(() => worldCharacter(data.work, data.slug))
-export const chapter = ({ data }: { data: Child }) => read(() => worldChapter(data.work, data.slug))
-export const scene = ({ data }: { data: Child }) => read(() => worldScene(data.work, data.slug))
+export const overview = ({ data, view }: { data: string; view?: ReaderView }) => read(() => getWorld(data, knowledgeView(view)))
+export const character = ({ data, view }: { data: Child; view?: ReaderView }) => read(() => worldCharacter(data.work, data.slug, knowledgeView(view)))
+export const chapter = ({ data, view }: { data: Child; view?: ReaderView }) => read(() => worldChapter(data.work, data.slug, knowledgeView(view)))
+export const scene = ({ data, view }: { data: Child; view?: ReaderView }) => read(() => worldScene(data.work, data.slug, knowledgeView(view)))

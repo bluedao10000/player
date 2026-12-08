@@ -24,7 +24,7 @@ test('static work pages show only the opening scene illustration and keep later 
   const render = async () => (await landing(new URL('https://example.org' + path))).text()
   const html = await render()
   assert.ok(html.includes(pic) && !html.includes(later))
-  assert.match(html, /车站入口 · AI 场景插画/)
+  assert.match(html, /<figcaption><span lang="zh-CN" data-source-text="">车站入口 · AI 场景插画<\/span><\/figcaption>/)
   assert.match(html, /<details><summary>更多场景<\/summary>.*\/scene\/ending/)
   assert.match(html, /可聊第 1–2 集/)
   assert.match(html, /chapter\/one">开始阅读/)

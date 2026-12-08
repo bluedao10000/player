@@ -326,3 +326,27 @@ test('reviewed and original public pages share reciprocal alternate metadata on 
     }
   }
 })
+
+test('a localized work keeps reviewed and fallback field markers separate', async t => {
+  const { createElement } = await import('react')
+  const { renderToStaticMarkup } = await import('react-dom/server')
+  const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
+    server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  t.after(() => vite.close())
+  const { WorkPage } = await vite.ssrLoadModule('/src/features/worlds/pages.tsx')
+  const { ReaderProvider } = await vite.ssrLoadModule('/src/features/i18n/provider.tsx')
+  const { RouteCoverage } = await vite.ssrLoadModule('/src/features/global/reader-view.tsx')
+  const { pageCoverage } = await vite.ssrLoadModule('/src/features/translations/provenance.ts')
+  const { syntheticSources } = await import('./translation-fixtures.mjs')
+  const { world } = syntheticSources()
+  world.work = { ...world.work, title: 'Reviewed work sentinel', _i18n: {
+    locale: 'en', source: 'zh-CN', release: 'a'.repeat(64),
+    fields: { '/title': { lang: 'en', state: 'reviewed' } },
+  } }
+  world._i18n = { ...world.work._i18n, reviewedLocales: [] }
+  const html = renderToStaticMarkup(createElement(ReaderProvider, { view: { localized: true, overlay: true, locale: 'en' } },
+    createElement(RouteCoverage.Provider, { value: pageCoverage(world) }, createElement(WorkPage, world))))
+  assert.match(html, /<h1>Reviewed work sentinel<\/h1>/)
+  assert.match(html, /<span lang="zh-CN" data-source-text="">故事大綱<\/span>/)
+  assert.equal([...html.matchAll(/class="reader-source-notice"/g)].length, 1)
+})

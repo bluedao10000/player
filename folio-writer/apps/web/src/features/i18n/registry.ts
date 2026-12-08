@@ -1,4 +1,8 @@
-export type AppLocale = 'en' | 'zh' | 'ja' | 'ko'
+import type { TranslationLocale } from '@anime/shared/translation-types'
+
+export type AppLocale = TranslationLocale
+export type SourceLocale = 'zh'
+export type TargetLocale = Exclude<AppLocale, SourceLocale>
 export type Bcp47Locale = 'en' | 'zh-CN' | 'ja' | 'ko'
 type LocaleMeta<L extends AppLocale> = {
   id: L
@@ -17,7 +21,7 @@ export const registry = {
 } as const satisfies { [L in AppLocale]: LocaleMeta<L> }
 
 export type PublishedLocale = { [L in AppLocale]: (typeof registry)[L]['published'] extends true ? L : never }[AppLocale]
-export type ReaderView = { locale: PublishedLocale; localized: boolean }
+export type ReaderView = { locale: PublishedLocale; localized: boolean; overlay?: boolean }
 export const domesticView: ReaderView = { locale: 'zh', localized: false }
 export const supportedLocales = Object.keys(registry) as AppLocale[]
 

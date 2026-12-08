@@ -1,3 +1,6 @@
+import { KnowledgeError } from '@anime/shared/knowledge'
+import { digest } from '../translations/core'
+import { overlaySelectors, representationLanguage, type TranslationService } from '../translations/service.server'
 import { localizedCallback } from './return-path'
 import { explorationTurnEventsPath } from '@anime/shared/exploration'
 import { readBody } from '../../lib/request-body.server'
@@ -16,12 +19,18 @@ function relay(response: Response, headers: Headers) {
   return new Response(response.body, { status: response.status, headers })
 }
 
-export async function publicKnowledge(request: Request, url: URL, contentOrigin: string) {
+export async function publicKnowledge(request: Request, url: URL, contentOrigin: string, translations?: TranslationService) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
   }
   // Encoded separators could be decoded by the upstream ingress before routing.
   if (/%(?:2f|5c|25)|\/\//i.test(url.pathname)) return gatewayFailure(404)
+  const selection = overlaySelectors(url, Boolean(translations))
+  if (selection?.error !== undefined) return gatewayFailure(selection.error)
+  if (translations && selection?.project) {
+    return localizedKnowledge(request, selection.source, selection.locale, translations)
+  }
+  if (selection) url = selection.source
   try {
     const upstream = await fetch(upstreamUrl(contentOrigin, url), {
       method: request.method,
@@ -48,6 +57,42 @@ export async function publicKnowledge(request: Request, url: URL, contentOrigin:
     return relay(upstream, headers)
   } catch {
     return gatewayFailure(503)
+  }
+}
+
+async function localizedKnowledge(request: Request, source: URL, locale: Parameters<TranslationService['read']>[1], translations: TranslationService) {
+  try {
+    const { body, response } = await translations.read(source, locale, true, request.headers.get('Accept'))
+    const headers = pickHeaders(response.headers, ['Cache-Control', 'Vary', 'Retry-After'])
+    headers.set('X-Content-Type-Options', 'nosniff')
+    if (response.status === 204) return new Response(null, { status: 204, headers })
+    const cache = headers.get('Cache-Control') ?? ''
+    headers.set('Cache-Control', translations.degraded() ? 'no-store'
+      : /(?:^|,)\s*no-store\b/i.test(cache) ? cache : ['no-cache', 'must-revalidate', cache].filter(Boolean).join(', '))
+    headers.set('Content-Type', 'application/json; charset=utf-8')
+    headers.set('Content-Language', representationLanguage(body, locale))
+    const json = JSON.stringify(body)
+    const etag = '"' + await digest(JSON.stringify([locale, body._i18n?.release, source.pathname + rawQuery(source), json])) + '"'
+    headers.set('ETag', 'W/' + etag)
+    const provided = request.headers.get('If-None-Match')
+    const matches = provided?.trim() === '*' ||
+      [...(provided ?? '').matchAll(/(?:^|,)\s*(?:W\/)?("[^"]*")\s*(?=,|$)/g)].some(match => match[1] === etag)
+    return new Response(matches || request.method === 'HEAD' ? null : json, { status: matches ? 304 : 200, headers })
+  } catch (error) {
+    if (!(error instanceof KnowledgeError)) return gatewayFailure(503)
+    const { upstream } = error
+    if (!upstream) return gatewayFailure(error.status)
+    const headers = pickHeaders(upstream.headers, ['Retry-After', 'Vary'])
+    headers.set('Cache-Control', 'no-store')
+    headers.set('X-Content-Type-Options', 'nosniff')
+    const type = mediaType(upstream.headers)
+    const jsonError = upstream.status === error.status && (type === 'application/json' || type.endsWith('+json'))
+    if (jsonError) headers.set('Content-Type', upstream.headers.get('Content-Type')!)
+    if (request.method === 'HEAD' || !jsonError) {
+      discardBody(upstream)
+      return new Response(null, { status: error.status, headers })
+    }
+    return new Response(upstream.body, { status: error.status, headers })
   }
 }
 

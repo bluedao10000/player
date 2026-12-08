@@ -10,7 +10,7 @@ import { useWechatAvailability, WechatButton } from './wechat'
 import { Layout } from '../post/design'
 import { Icon } from '../post/icons'
 import { guestPositions } from '../post/progress'
-import { identityChanged, readerError, refresh, request, useAccount } from './account'
+import { identityChanged, legacyReaderText, progressPayload, readerError, refresh, request, useAccount } from './account'
 import { readBookmarks } from './bookmarks'
 import './guest.css'
 
@@ -109,11 +109,12 @@ export function ReaderLogin({
       choice === 'merge'
         ? {
             choice,
-            bookmarks: localBookmarks.map(({ order, ...b }) => ({
-              ...b,
-              recordedAt: order,
-            })),
-            positions,
+            bookmarks: localBookmarks.map(({ href, order, title, work }) => {
+              const source = chapters.find(chapter => chapter.href === href)
+              return { href, recordedAt: order, title: legacyReaderText(source?.title ?? title) || '章节',
+                work: legacyReaderText(source?.work ?? work) || '作品' }
+            }),
+            positions: positions.map(progressPayload),
           }
         : { choice }
     await request('merge', data, reader.id)

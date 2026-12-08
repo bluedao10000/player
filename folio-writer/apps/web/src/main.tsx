@@ -7,7 +7,7 @@ import { routeTree } from './routeTree.public.gen.js'
 const localeRouting = document.documentElement.dataset.folioLocalized === 'true'
 const router = createRouter({
   routeTree, scrollRestoration: true, trailingSlash: 'preserve',
-  context: { localeRouting, view: domesticView },
+  context: { localeRouting, view: domesticView, overlay: document.documentElement.dataset.folioOverlay === 'true' },
 })
 
 function syncLanguage(pathname: string) {

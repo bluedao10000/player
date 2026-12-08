@@ -1,7 +1,8 @@
+import { fieldLanguage, pageCoverage } from '../translations/provenance'
 import { displayHref, parseReaderHref } from '../global/paths'
 import { domesticView, type ReaderView } from '../i18n/registry'
 import { messagesFor } from '../i18n/catalog'
-import { metadataHead, pageMetadata, sourceCoverage, type Coverage } from './metadata'
+import { metadataHead, pageMetadata, type Coverage } from './metadata'
 import { imageUrl } from '../../lib/images'
 import type { ChapterDetail, CharacterDetail, SceneDetail, WorldOverview } from '@anime/shared/knowledge'
 import { overviewHero } from '../worlds/work-selection'
@@ -29,9 +30,14 @@ function worldEntity(work: WorldOverview['work'], image?: string) {
     url: publicUrl(work.href),
     name: work.title,
     description: work.intro,
-    inLanguage: language,
+    inLanguage: entityLanguage([work, 'title', work.title], [work, 'intro', work.intro]),
     image,
   }
+}
+
+function entityLanguage(...fields: [unknown, string, string][]) {
+  const languages = [...new Set(fields.filter(([, , text]) => text).map(([owner, field]) => fieldLanguage(owner, field)))]
+  return languages.length > 1 ? languages : languages[0] ?? language
 }
 
 type WorldHeadMeta = { title?: string; name?: string; property?: string; content?: string; 'script:ld+json'?: object }
@@ -101,7 +107,7 @@ function pageHead(
   }
 }
 
-export function workHead(world: WorldOverview, view = domesticView, origin = siteOrigin, coverage: Coverage = sourceCoverage) {
+export function workHead(world: WorldOverview, view = domesticView, origin = siteOrigin, coverage: Coverage = pageCoverage(world)) {
   const { work, reader_intro } = world
   const description = reader_intro?.premise || work.intro
   const image = publicImage(overviewHero(world))
@@ -109,7 +115,8 @@ export function workHead(world: WorldOverview, view = domesticView, origin = sit
     [{ name: work.title, href: work.href }], worldEntity(work, image), image, view, origin, work.title, coverage)
 }
 
-export function characterHead({ work, character, intro }: CharacterDetail, view = domesticView, origin = siteOrigin, coverage: Coverage = sourceCoverage) {
+export function characterHead(data: CharacterDetail, view = domesticView, origin = siteOrigin, coverage: Coverage = pageCoverage(data)) {
+  const { work, character, intro } = data
   const description = intro || character.role
   const image = publicImage(character.portrait)
   return pageHead(character.href, siteTitle(character.name + ' · ' + work.title), description,
@@ -118,12 +125,14 @@ export function characterHead({ work, character, intro }: CharacterDetail, view 
       ...ref(character.href + '#character'),
       name: character.name,
       description,
+      inLanguage: entityLanguage([character, 'name', character.name], [intro ? data : character, intro ? 'intro' : 'role', description]),
       image,
       subjectOf: ref(work.href + '#work'),
     }, image, view, origin, character.name, coverage)
 }
 
-export function chapterHead({ work, chapter, accepted_art }: ChapterDetail, view = domesticView, origin = siteOrigin, coverage: Coverage = sourceCoverage) {
+export function chapterHead(data: ChapterDetail, view = domesticView, origin = siteOrigin, coverage: Coverage = pageCoverage(data)) {
+  const { work, chapter, accepted_art } = data
   const image = publicImage(accepted_art?.[0]?.image || chapter.image)
   return pageHead(chapter.href, siteTitle(chapter.title + ' · ' + work.title), chapter.intro,
     [{ name: work.title, href: work.href }, { name: chapter.title, href: chapter.href }], {
@@ -131,18 +140,20 @@ export function chapterHead({ work, chapter, accepted_art }: ChapterDetail, view
       ...ref(chapter.href + '#article'),
       headline: chapter.title,
       description: chapter.intro,
-      inLanguage: language,
+      inLanguage: entityLanguage([chapter, 'title', chapter.title], [chapter, 'intro', chapter.intro]),
       image,
       about: chapter.episode ? {
         '@type': 'Episode',
         name: chapter.title,
+        inLanguage: fieldLanguage(chapter, 'title'),
         episodeNumber: chapter.episode,
         partOfSeries: ref(work.href + '#work'),
       } : ref(work.href + '#work'),
     }, image, view, origin, chapter.title, coverage)
 }
 
-export function sceneHead({ work, chapter, scene, return_to }: SceneDetail, view = domesticView, origin = siteOrigin, coverage: Coverage = sourceCoverage) {
+export function sceneHead(data: SceneDetail, view = domesticView, origin = siteOrigin, coverage: Coverage = pageCoverage(data)) {
+  const { work, chapter, scene, return_to } = data
   const image = publicImage(scene.image)
   return pageHead(scene.href, siteTitle(scene.title + ' · ' + work.title), scene.text,
     [
@@ -154,7 +165,7 @@ export function sceneHead({ work, chapter, scene, return_to }: SceneDetail, view
       ...ref(scene.href + '#scene'),
       name: scene.title,
       description: scene.text,
-      inLanguage: language,
+      inLanguage: entityLanguage([scene, 'title', scene.title], [scene, 'text', scene.text]),
       image,
       isPartOf: ref(chapter.href + '#article'),
       about: ref(work.href + '#work'),

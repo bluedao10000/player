@@ -1,5 +1,7 @@
+import { fieldAttributes, knowledgeView, narrowCoverage, pageCoverage, sameRelease } from '../translations/provenance'
+import { matchesWorkScene } from './work-selection'
 import { DisplayChapterLabel } from '../reader/chapter-label'
-import { SourceText, ReaderLink, useDisplayHref, LanguageSwitcher } from '../global/reader-view'
+import { FieldText, SourceText, ReaderLink, useDisplayHref, LanguageSwitcher } from '../global/reader-view'
 import { useReaderView, useMessages } from '../i18n/provider'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { worldScene, type WorldOverview, type ChapterCard, type SceneCard, type SceneDetail } from '@anime/shared/knowledge'
@@ -30,6 +32,7 @@ type Props = {
   lockChapter?: boolean
   scene?: SceneCard
   sessionId?: string
+  sessionPending?: boolean
   contextLabel: string
   positionHref?: string
   linkTo: (href: string) => string | undefined
@@ -55,9 +58,10 @@ function PanelIcon() {
 
 export function WorkChat({
   world, turns, navigation, onNewChat, activeSessionTitle, creative, sessionId, chapter, lockChapter, scene, contextLabel, positionHref, linkTo, loginHref, signedIn,
-  loading, topicsReady = true, controls, send, position, pending, retry,
+  loading, topicsReady = true, controls, send, position, pending, retry, sessionPending,
 }: Props) {
-  const { locale } = useReaderView()
+  const view = useReaderView()
+  const { locale } = view
   const display = useDisplayHref()
   const { t: copy } = useMessages()
   const sheetLabels = { work: copy('chat.chaptersAndConversations'), research: copy('chat.sourcesAndEvidence'), clues: copy('chat.storyClues'), setting: copy('landing.setting') }
@@ -113,16 +117,18 @@ export function WorkChat({
   const [detail, setDetail] = useState<SceneDetail>()
   const sceneSlug = scene?.slug
   useEffect(() => {
+    setDetail(undefined)
     if (!sceneSlug) return
     let current = true
-    worldScene(work.slug, sceneSlug).then(result => {
-      if (current && result.work.work_id === work.work_id && result.work.revision === work.revision &&
-          result.scene.slug === sceneSlug && result.chapter.slug === chapter?.slug) setDetail(result)
+    const read = () => worldScene(work.slug, sceneSlug, knowledgeView(view))
+    read().then(async result => {
+      if (current && !sameRelease(world, result)) result = await read()
+      if (current && sameRelease(world, result) && matchesWorkScene(work, chapter, scene, result)) setDetail(result)
     }).catch(() => { /* The scene title and its published link remain usable. */ })
     return () => { current = false }
-  }, [work.slug, work.work_id, work.revision, chapter?.slug, sceneSlug])
-  const scenePage = detail && detail.work.work_id === work.work_id && detail.work.revision === work.revision &&
-    detail.scene.slug === sceneSlug && detail.chapter.slug === chapter?.slug ? detail : undefined
+  }, [work.slug, work.work_id, work.revision, chapter?.slug, sceneSlug, view, world._i18n?.release])
+  const scenePage = detail && sameRelease(world, detail) && matchesWorkScene(work, chapter, scene, detail) ? detail : undefined
+  const coverage = pageCoverage(sessionPending || scene || readerPosition.scene ? narrowCoverage(world, scenePage) : world)
   const followUps = lastCompleted?.followUps ?? []
   const { error, setDraft } = controls
   const locked = controls.mode !== 'ready' || controls.busy
@@ -248,9 +254,10 @@ export function WorkChat({
   const clues = <StoryClues world={world} chapter={chapter ?? firstChapter} scene={scene} scenePage={scenePage}
     openingCharacters={opening.characterSlugs} overviewHref={overviewHref} linkTo={linkTo}/>
   const sources = panelTurn && <ResearchPanel key={panelTurn.id} turn={panelTurn} linkTo={linkTo}/>
-  const tabTitle = activeSessionTitle || turns[0]?.question || optimistic?.question || work.title
+  const historyTitle = activeSessionTitle || turns[0]?.question || optimistic?.question
+  const tabTitle = historyTitle || work.title
 
-  return <div className="work-chat-shell" ref={shell}><Layout active="works"><div className="wc-layout" data-right-open={rightOpen ? 'true' : 'false'}>
+  return <div className="work-chat-shell" ref={shell}><Layout active="works" coverage={coverage}><div className="wc-layout" data-right-open={rightOpen ? 'true' : 'false'}>
     <div className="wc-left">
       <div className="wc-rail-top">
         <div className="wc-rail-brand">
@@ -283,7 +290,7 @@ export function WorkChat({
       <div className="wc-center-bar">
         <div className="wc-center-tabs">
           <span className="wc-tab" title={locale === 'en' ? undefined : tabTitle}>
-            <span><SourceText>{tabTitle}</SourceText></span>
+            <span>{historyTitle ? <SourceText>{historyTitle}</SourceText> : <FieldText owner={work} field="title">{work.title}</FieldText>}</span>
           </span>
           {onNewChat && (
             <button type="button" className="wc-tab-add" aria-label={copy('chat.newConversation')} title={copy('chat.newConversation')} disabled={locked} onClick={onNewChat}>
@@ -380,11 +387,11 @@ export function WorkChat({
       <div className="wc-entry">
         {!hasMessages && <div className="wc-welcome">
           {scene?.image && <ResponsiveArtwork className="wc-scene-thumb" reference={scene.image}
-            sizes="(max-width: 940px) min(94vw, 740px), min(62vw, 740px)" width={740} height={240} lang="zh-CN" data-source-text="" alt={scene.image_caption || scene.title}/>}
+            sizes="(max-width: 940px) min(94vw, 740px), min(62vw, 740px)" width={740} height={240} {...fieldAttributes(scene, scene.image_caption ? "image_caption" : "title", view.localized)} alt={scene.image_caption || scene.title}/>}
           <div className="wc-welcome-copy">
-            {scene && <small>{chapter && <DisplayChapterLabel work={work} chapter={chapter} />} · <SourceText>{scene.place}</SourceText></small>}
-            <h2><SourceText>{scene?.title || chapter?.title || opening.title}</SourceText></h2>
-            <p>{scene ? copy('chat.whichCharacterOrStoryDetailWouldYouLikeTo') : workOnly ? copy('chat.askAboutCharactersPlotOrTheSetting') : <SourceText>{chapter?.intro || opening.text}</SourceText>}</p>
+            {scene && <small>{chapter && <DisplayChapterLabel work={work} chapter={chapter} />} · <FieldText owner={scene} field="place">{scene.place}</FieldText></small>}
+            <h2><FieldText owner={scene?.title ? scene : chapter?.title ? chapter : work} field="title">{scene?.title || chapter?.title || opening.title}</FieldText></h2>
+            <p>{scene ? copy('chat.whichCharacterOrStoryDetailWouldYouLikeTo') : workOnly ? copy('chat.askAboutCharactersPlotOrTheSetting') : <FieldText owner={chapter?.intro ? chapter : world.reader_intro?.premise ? world.reader_intro : work} field={chapter?.intro ? "intro" : world.reader_intro?.premise ? "premise" : "intro"}>{chapter?.intro || opening.text}</FieldText>}</p>
           </div>
         </div>}
 
@@ -460,7 +467,7 @@ export function WorkChat({
       onClose={() => { setSheet(null); if (sheet === 'research') returnToStory() }} onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>
       <div className="wc-sheet-inner"><div className="wc-sheet-head"><b>{sheet && sheetLabels[sheet]}</b><button onClick={() => dialog.current?.close()}>{copy('chat.close')}</button></div>
         {sheet === 'work' && <>{navigation}{info}</>}{sheet === 'clues' && clues}{sheet === 'research' && sources}
-        {sheet === 'setting' && <p id="world-setting"><SourceText>{setting}</SourceText></p>}
+        {sheet === 'setting' && <p id="world-setting"><FieldText owner={world.reader_intro?.setting ? world.reader_intro : world} field={world.reader_intro?.setting ? "setting" : "world_setting"}>{setting}</FieldText></p>}
 
       </div>
     </dialog>

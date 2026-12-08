@@ -1,4 +1,6 @@
-import { ReaderLink, SourceText } from '../global/reader-view'
+import { mio } from './editorial-source'
+import { editorialValue } from '../translations/editorial'
+import { ReaderLink, FieldText } from '../global/reader-view'
 import { DisplayChapterLabel } from '../reader/chapter-label'
 import { useMessages } from '../i18n/provider'
 import { ViewportImage } from '../../lib/viewport-image'
@@ -18,30 +20,8 @@ import { Icon } from './icons'
 import type { CharacterDetail } from '@anime/shared/knowledge'
 import { WorldTrail } from '../worlds/pages'
 
-const [ferry, letter, lighthouse] = stories
 const opening = '/play/' + feature.slug
-const connections = {
-  captain:
-    '船长掌着旧渡口的末班船。只要看见阿澪还在栈桥上跑，他总愿意再等一会儿。',
-  keeper:
-    '守塔人教过阿澪用铜哨回应灯语。即使隔着一片黑漆漆的海，两个人也能认出对方的回音。',
-}
-const stops = [
-  {
-    story: letter,
-    detail: '夜班从分拣信件开始。有些寄不出去的信，要等窗台上的花先开。',
-  },
-  {
-    story: ferry,
-    detail: '到了渡口，她会数一数船上的人，看看还有谁没赶上回家的船。',
-  },
-  {
-    story: lighthouse,
-    detail: '九点的灯光扫过邮局二楼，就是北岬向阿澪报平安的时候。',
-  },
-]
-
-function CharacterHero({ name, role }: { name: string; role: string }) {
+function CharacterHero({ character, authored }: { character: CharacterDetail['character']; authored: typeof mio }) {
   const { t: copy } = useMessages()
 
   return (
@@ -55,39 +35,40 @@ function CharacterHero({ name, role }: { name: string; role: string }) {
         fetchPriority="high"
       />
       <div className="mio-voice">
-        <h1 id="mio-name"><SourceText>{name}</SourceText></h1>
+        <h1 id="mio-name"><FieldText owner={character} field="name">{character.name}</FieldText></h1>
         <p className="mio-byline">
           <Icon name="moon" size={15} />
-          <SourceText>{role}</SourceText>
+          <FieldText owner={character} field="role">{character.role}</FieldText>
         </p>
-        <blockquote><SourceText>
-          “寄丢的信，<br />总得有人帮它找到收信人。”
-        </SourceText></blockquote>
+        <blockquote><FieldText owner={authored} field="quote">{authored.quote}</FieldText></blockquote>
         <Button href={opening}>{copy('character.startTheStory')}</Button>
       </div>
     </header>
   )
 }
 
-export function Character({
-  work,
-  character,
-  appearances,
-  intro,
-  scene_previews,
-}: CharacterDetail) {
+export function Character(page: CharacterDetail) {
+  const { work, character, appearances, intro, scene_previews } = page
   const { t: copy } = useMessages()
 
+  const authored = editorialValue(page._folio_editorial, 'editorial/shared/mio', mio)
+  const translate = (story: typeof feature) => editorialValue(page._folio_editorial, 'editorial/story/' + story.slug, story)
+  const [ferry, letter, lighthouse] = stories.map(translate)
+  const openingStory = translate(feature)
+  const stops = authored.stops.flatMap(stop => {
+    const story = [ferry, letter, lighthouse].find(item => item.slug === stop.story)
+    return story ? [{ story, stop }] : []
+  })
   return (
     <Layout active="cast">
       <article className="mio-world">
         <WorldTrail work={work} />
-        <CharacterHero name={character.name} role={character.role} />
+        <CharacterHero character={character} authored={authored} />
         <div className="mio-trail">
           <Exploration work={work} person={character} chapters={appearances} />
           <section aria-label={copy('character.chapterAppearances')}>
             <h2>{copy('character.chapterAppearances')}</h2>
-            {intro && <p id="character-intro" className="mio-intro"><SourceText>{intro}</SourceText></p>}
+            {intro && <p id="character-intro" className="mio-intro"><FieldText owner={page} field="intro">{intro}</FieldText></p>}
             <div className="mio-stories">
               {appearances.map((story) => (
                 <ReaderLink key={story.slug} href={story.href}>
@@ -100,7 +81,7 @@ export function Character({
                   />
                   <div>
                     <small><DisplayChapterLabel work={work} chapter={story} /></small>
-                    <h3><SourceText>{story.title}</SourceText></h3>
+                    <h3><FieldText owner={story} field="title">{story.title}</FieldText></h3>
                   </div>
                   <Icon name="forward" size={15} />
                 </ReaderLink>
@@ -122,14 +103,14 @@ export function Character({
           <section id="relationships" aria-label={copy('character.characterRelationships')}>
             <SectionHeader>{copy('character.peopleAlongTheMailRoute')}</SectionHeader>
             <div className="mio-people">
-              {people.map((p) =>
+              {people.map(person => editorialValue(page._folio_editorial, "editorial/person/" + person.id, person)).map((p) =>
                 p.id === 'mio' ? null : (
                   <article id={p.id} key={p.id}>
                     <Avatar image={p.image} />
                     <div>
-                      <h3><SourceText>{p.name}</SourceText></h3>
-                      <p><SourceText>{connections[p.id]}</SourceText></p>
-                      <ReaderLink href={'/story/' + p.story}>{copy('character.readAboutMioAnd')}<SourceText>{p.name}</SourceText>{copy('character.punctuation')}{' '}<Icon name="arrow" size={15} />
+                      <h3><FieldText owner={p} field="name">{p.name}</FieldText></h3>
+                      <p><FieldText owner={authored.connections} field={p.id}>{authored.connections[p.id]}</FieldText></p>
+                      <ReaderLink href={'/story/' + p.story}>{copy('character.readAboutMioAnd')}<FieldText owner={p} field="name">{p.name}</FieldText>{copy('character.punctuation')}{' '}<Icon name="arrow" size={15} />
                       </ReaderLink>
                     </div>
                   </article>
@@ -140,11 +121,11 @@ export function Character({
           <section aria-labelledby="mio-port">
             <h2 id="mio-port">{copy('character.nightMailRouteThroughWhiteSailHarbor')}</h2>
             <ol className="mio-stops">
-              {stops.map(({ story, detail }) => (
+              {stops.map(({ story, stop }) => (
                 <li key={story.slug}>
                   <ReaderLink href={storyUrl(story)}>
-                    <h3><SourceText>{story.location}</SourceText></h3>
-                    <p><SourceText>{detail}</SourceText></p>
+                    <h3><FieldText owner={story} field="location">{story.location}</FieldText></h3>
+                    <p><FieldText owner={stop} field="detail">{stop.detail}</FieldText></p>
                   </ReaderLink>
                 </li>
               ))}
@@ -154,7 +135,7 @@ export function Character({
             <ViewportImage src={artUrl(letter)} alt="" loading="lazy" />
             <div>
               <h2>{copy('character.aLetterWithoutAStamp')}</h2>
-              <p><SourceText>{feature.scene}</SourceText></p>
+              <p><FieldText owner={openingStory} field="scene">{openingStory.scene}</FieldText></p>
               <Button href={opening}>{copy('character.deliverTheMailWithMio')}</Button>
             </div>
           </section>

@@ -120,6 +120,9 @@ func baselineStep(version string) migration {
 //go:embed 091_site_knowledge.sql
 var siteKnowledgeSchema string
 
+//go:embed 092_reader_position_languages.sql
+var readerPositionLanguagesSchema string
+
 func versions() []migration {
 	var steps []migration
 	for i := 1; i <= 48; i++ {
@@ -158,6 +161,7 @@ func versions() []migration {
 		migration{"089.sql", executeSQL(globalWalletManagementSchema)},
 		migration{"090.sql", executeSQL(retireWorkbenchSchema)},
 		migration{"091.sql", executeSQL(siteKnowledgeSchema)},
+		migration{"092.sql", executeSQL(readerPositionLanguagesSchema)},
 	)
 }
 

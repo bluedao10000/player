@@ -16,6 +16,7 @@
     "SITE_URL": "https://reader.example",
     "KNOWLEDGE_API_URL": "https://api.example",
     "FOLIO_WORKER_FULL_SITE": "false",
+    "FOLIO_TRANSLATION_OVERLAY": "false",
     "FOLIO_GLOBAL_PUBLIC_ONLY": "true",
     "FOLIO_GLOBAL_READER": "true",
     "WALLET_CHAIN_ID": "84532",

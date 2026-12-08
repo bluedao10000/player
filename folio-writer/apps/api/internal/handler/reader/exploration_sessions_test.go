@@ -89,7 +89,7 @@ func TestExplorationMultipleSessions(t *testing.T) {
 		return out
 	}
 
-	if _, err := db.Exec(ctx, q.SavePosition, owner.id, "/story/night-courier", "海风里的夜班邮差", "白帆港", 25, "passage-unstamped-letter", "", time.Now().UnixMilli()); err != nil {
+	if _, err := db.Exec(ctx, q.SavePosition, owner.id, "/story/night-courier", "海风里的夜班邮差", "白帆港", 25, "passage-unstamped-letter", "", time.Now().UnixMilli(), "", "", ""); err != nil {
 		t.Fatal(err)
 	}
 	initial := request(owner, "GET", "", nil, 200)
@@ -192,20 +192,20 @@ func TestExplorationMultipleSessions(t *testing.T) {
 	}
 
 	progressAt := time.Now().UnixMilli()
-	if _, err := db.Exec(ctx, q.SavePosition, owner.id, "/story/night-courier", "海风里的夜班邮差", "白帆港", 0, "", "", progressAt-1); err != nil {
+	if _, err := db.Exec(ctx, q.SavePosition, owner.id, "/story/night-courier", "海风里的夜班邮差", "白帆港", 0, "", "", progressAt-1, "", "", ""); err != nil {
 		t.Fatal(err)
 	}
 	var zeroAnchor string
 	if err := db.QueryRow(ctx, q.Exploration["ReadAnchor"], owner.id, "tidepost", "night-courier", int64(1)).Scan(&zeroAnchor); err == nil && zeroAnchor != "" {
 		t.Fatalf("0%% empty anchor should not resolve to %q", zeroAnchor)
 	}
-	if _, err := db.Exec(ctx, q.SavePosition, owner.id, "/story/night-courier", "海风里的夜班邮差", "白帆港", 50, "reading-inscription", "", progressAt); err != nil {
+	if _, err := db.Exec(ctx, q.SavePosition, owner.id, "/story/night-courier", "海风里的夜班邮差", "白帆港", 50, "reading-inscription", "", progressAt, "", "", ""); err != nil {
 		t.Fatal(err)
 	}
 	partial := exploreInput{ID: eventID(), Question: "目前读到的线索", Chapter: "night-courier"}
 	request(owner, "POST", secondURL, partial, 200)
 	partialJob := awaitJob()
-	if _, err := db.Exec(ctx, q.SavePosition, owner.id, "/story/night-courier", "海风里的夜班邮差", "白帆港", 95, "reading-departure", "", progressAt+1); err != nil {
+	if _, err := db.Exec(ctx, q.SavePosition, owner.id, "/story/night-courier", "海风里的夜班邮差", "白帆港", 95, "reading-departure", "", progressAt+1, "", "", ""); err != nil {
 		t.Fatal(err)
 	}
 	var anchor string

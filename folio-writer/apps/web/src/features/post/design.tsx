@@ -1,9 +1,11 @@
-import { ReaderLink, LanguageSwitcher, SourceNotice, SourceText } from '../global/reader-view'
+import { ReaderLink, FieldText, LanguageSwitcher, SourceNotice } from '../global/reader-view'
 import { useMessages } from '../i18n/provider'
 import { ViewportImage } from '../../lib/viewport-image'
 import { ReadingStatistics } from '../analytics/preferences'
 import { storyImage } from '../../lib/images'
 import { brandMark } from '../../lib/brand'
+import type { Coverage } from '../seo/metadata'
+import { people } from './editorial-source'
 import type { SceneCard } from '@anime/shared/knowledge'
 import type { ReactNode } from 'react'
 import { artUrl, storyUrl } from './catalog'
@@ -48,10 +50,12 @@ export function BottomNavigation({ active }: { active?: NavKey }) {
 }
 export function Layout({
   active,
+  coverage,
   children,
 }: {
   active?: NavKey
   children: ReactNode
+  coverage?: Coverage
 }) {
   const { t: copy } = useMessages()
 
@@ -82,7 +86,7 @@ export function Layout({
         </div>
       </header>
       <main id="main" className="wrap">
-        <SourceNotice />
+        <SourceNotice coverage={coverage} />
         {children}
       </main>
       <footer className="wrap foot">
@@ -151,32 +155,7 @@ export function SectionHeader({
     </header>
   )
 }
-export const people = [
-  {
-    id: 'mio',
-    name: '阿澪',
-    role: '夜班邮差',
-    image: 'mio',
-    href: '/character/mio',
-    story: 'night-courier',
-  },
-  {
-    id: 'captain',
-    name: '渡船船长',
-    role: '旧渡口的老船长',
-    image: 'captain',
-    href: '/work/tidepost/character/captain',
-    story: 'last-ferry',
-  },
-  {
-    id: 'keeper',
-    name: '守塔人',
-    role: '北岬的守塔人',
-    image: 'keeper',
-    href: '/character/mio#keeper',
-    story: 'lighthouse',
-  },
-] as const
+export { people } from './editorial-source'
 export function Avatar({ image }: { image: string }) {
   return (
     <ViewportImage
@@ -188,10 +167,10 @@ export function Avatar({ image }: { image: string }) {
     />
   )
 }
-export function CharacterChip() {
+export function CharacterChip({ person = people[0] }: { person?: { name: string } }) {
   return (
     <ReaderLink className="chip" href="/character/mio">
-      <Avatar image="mio" /><SourceText>阿澪</SourceText><Icon name="forward" size={13} />
+      <Avatar image="mio" /><FieldText owner={person} field="name">{person.name}</FieldText><Icon name="forward" size={13} />
     </ReaderLink>
   )
 }
@@ -201,7 +180,7 @@ export function ContentMeta({ story }: { story: Story }) {
   return (
     <span className="meta">
       <Icon name="pin" size={14} />
-      <SourceText>{story.location}</SourceText>
+      <FieldText owner={story} field="location">{story.location}</FieldText>
       <i />{copy('nav.about1Minute')}</span>
   )
 }
@@ -219,8 +198,8 @@ export function ScenePreview({
     >
       <ViewportImage src={artUrl(story)} alt="" loading="lazy" />
       <div>
-        <small><SourceText>{story.location}</SourceText></small>
-        <h3><SourceText>{scene?.title ?? story.title}</SourceText></h3>
+        <small><FieldText owner={story} field="location">{story.location}</FieldText></small>
+        <h3><FieldText owner={scene ?? story} field="title">{scene?.title ?? story.title}</FieldText></h3>
       </div>
       <Icon name="forward" />
     </ReaderLink>

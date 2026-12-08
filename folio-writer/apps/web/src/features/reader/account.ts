@@ -10,10 +10,42 @@ import {
 } from './bookmarks'
 
 export type Position = Bookmark & {
+  titleLang?: string
+  workLang?: string
+  excerptLang?: string
+  sourceTitle?: string
+  sourceWork?: string
+  sourceExcerpt?: string
   anchor: string
   percent: number
   excerpt: string
   recordedAt: number
+}
+
+export function positionLanguage(text: string, lang?: string) {
+  return lang || (/\p{Script=Han}/u.test(text) ? 'zh-CN' : 'und')
+}
+
+export function legacyReaderText(text: string, lang?: string) {
+  return positionLanguage(text, lang) === 'zh-CN' && /\p{Script=Han}/u.test(text) &&
+    !/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(text) ? text : ''
+}
+
+export function progressPayload(position: Position) {
+  const { title, work, excerpt, titleLang, workLang, excerptLang, sourceTitle, sourceWork, sourceExcerpt, ...location } = position
+  // Old reader APIs store only the top-level fields. The updated API uses the
+  // nested text and its languages together, even during a mixed rollout.
+  return {
+    ...location,
+    title: (sourceTitle === undefined ? legacyReaderText(title, titleLang) : legacyReaderText(sourceTitle)) || '章节',
+    work: (sourceWork === undefined ? legacyReaderText(work, workLang) : legacyReaderText(sourceWork)) || '作品',
+    excerpt: sourceExcerpt === undefined ? legacyReaderText(excerpt, excerptLang) : legacyReaderText(sourceExcerpt),
+    localized: {
+      title, work, excerpt,
+      titleLang: positionLanguage(title, titleLang), workLang: positionLanguage(work, workLang),
+      excerptLang: positionLanguage(excerpt, excerptLang),
+    },
+  }
 }
 type Reader = {
   id: string
@@ -171,6 +203,7 @@ export function accountSnapshot() {
 export function lastPosition(reader: Reader) {
   const last = reader.positions[0]
   return last
-    ? { ...last, resume: last.href + '#' + (last.anchor || 'resume') }
+    ? { ...last, titleLang: positionLanguage(last.title, last.titleLang), workLang: positionLanguage(last.work, last.workLang),
+        excerptLang: positionLanguage(last.excerpt, last.excerptLang), resume: last.href + '#' + (last.anchor || 'resume') }
     : null
 }

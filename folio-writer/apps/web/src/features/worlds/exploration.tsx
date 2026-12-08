@@ -1,5 +1,5 @@
 import { readerError } from '../reader/account'
-import { SourceText, ReaderLink } from '../global/reader-view'
+import { FieldText, SourceText, ReaderLink } from '../global/reader-view'
 import { useReaderView, useMessages } from '../i18n/provider'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { ChatComposer, ChatProgress, type ComposerContext, type ComposerControls, type ComposerStarter } from './chat-composer'
@@ -135,7 +135,11 @@ function ExplorationPanel({
   const currentScene = scene?.slug === currentPosition.scene && scene.chapter_slug === currentPosition.chapter ? scene
     : scenes?.find(item => item.slug === currentPosition.scene && item.chapter_slug === currentPosition.chapter)
   const pageHref = scene?.href ?? chapter?.href ?? person?.href ?? work.href
-  const sourceContext = [!currentChapter && work.edition_label, currentScene?.title, person?.name].filter(Boolean).join(' · ')
+  const sourceContext = [
+    !currentChapter && work.edition_label && { owner: work, field: 'edition_label', text: work.edition_label },
+    currentScene && { owner: currentScene, field: 'title', text: currentScene.title },
+    person && { owner: person, field: 'name', text: person.name },
+  ].filter(part => part && part.text)
 
   useEffect(() => {
     if (new URLSearchParams(location.search).get('explore') === '1' && !location.hash)
@@ -476,7 +480,7 @@ function ExplorationPanel({
       if (readerId) void createSession()
       else { setDraft(''); setGuestChat(n => n + 1) }
     }
-    const currentEntryTitle = (activeTitle || entries.find(item => item.id === activeId)?.title) ?? ''
+    const currentEntryTitle = (activeTitle || sessions?.find(item => item.id === activeId)?.title) ?? ''
     const navigation = <nav className="wc-chats" aria-label={copy('exploration.workConversation')}>
       <button type="button" className="wc-new" disabled={accountPending || busy || Boolean(attempt)}
         onClick={handleNewChat}><span aria-hidden="true">＋</span>{copy('exploration.newConversation')}</button>
@@ -486,7 +490,9 @@ function ExplorationPanel({
           const active = item.id === activeId
           const title = (active && activeTitle) || item.title
           return <button type="button" key={item.id} aria-pressed={active} title={locale === 'en' ? undefined : title}
-            disabled={busy || Boolean(attempt)} onClick={() => { if (!active) select(item.id) }}><SourceText>{title}</SourceText></button>
+            disabled={busy || Boolean(attempt)} onClick={() => { if (!active) select(item.id) }}>
+            {title === copy('exploration.newConversation') ? title : <SourceText>{title}</SourceText>}
+          </button>
         })}
       </div>}
       {listError && <div role="status">{listError} <button type="button" onClick={() => setLoad(n => n + 1)}>{copy('exploration.retry')}</button></div>}
@@ -495,6 +501,7 @@ function ExplorationPanel({
       onNewChat={handleNewChat} activeSessionTitle={currentEntryTitle}
       creative={creative} sessionId={activeId}
       chapter={currentChapter} lockChapter={Boolean(currentChapter)} scene={currentScene}
+      sessionPending={Boolean(selected && !session)}
       contextLabel={[currentChapter?.title, currentScene?.title].filter(Boolean).join(' · ')}
       positionHref={restoredHref ? contentHref(restoredHref) : undefined}
       linkTo={contentHref} loginHref={login}
@@ -506,7 +513,8 @@ function ExplorationPanel({
   const detailStarters: ComposerStarter[] = companionTopics(currentPosition.contextKind ?? 'work', work, currentChapter, locale)
     .map(prompt => ({ icon: 'spark', label: prompt, prompt }))
   const dockScope = person ? copy('nav.characters') : scene ? copy('exploration.thisScene') : chapter ? copy('exploration.thisChapter') : copy('nav.works')
-  const dockTitle = person?.name || scene?.title || chapter?.title || work.title
+  const dockTitle = person?.name ? { owner: person, field: 'name', text: person.name }
+    : { owner: scene?.title ? scene : chapter?.title ? chapter : work, field: 'title', text: scene?.title || chapter?.title || work.title }
   const composerContext: ComposerContext = {
     scope: dockScope,
     title: dockTitle,
@@ -520,8 +528,8 @@ function ExplorationPanel({
     <section className="exploration" aria-labelledby="exploration">
       <header>
         <div>
-          <h2 id="exploration" ref={heading}>{copy('exploration.discuss')}<SourceText>{work.title}</SourceText>{copy('exploration.discussSuffix')}</h2>
-          <p>{currentChapter && <CompanionChapterLabel work={work} chapter={currentChapter} />}{currentChapter && sourceContext ? ' · ' : ''}<SourceText>{sourceContext}</SourceText></p>
+          <h2 id="exploration" ref={heading}>{copy('exploration.discuss')}<FieldText owner={work} field="title">{work.title}</FieldText>{copy('exploration.discussSuffix')}</h2>
+          <p>{currentChapter && <CompanionChapterLabel work={work} chapter={currentChapter} />}{sourceContext.map((part, index) => part && <FieldText key={part.field} owner={part.owner} field={part.field}>{currentChapter || index ? ' · ' : ''}{part.text}</FieldText>)}</p>
         </div>
         {fullChatHref ? (
           <ReaderLink href={fullChatHref}>{copy('exploration.backToWorkConversation')}</ReaderLink>
@@ -603,7 +611,7 @@ function ExplorationPanel({
             <div className="exploration-dock-card exploration-dock-guest">
               <div className="exploration-dock-guest-copy">
                 <span className="chat-scope-kind">{dockScope}</span>
-                <strong><SourceText>{dockTitle}</SourceText></strong>
+                <strong><FieldText owner={dockTitle.owner} field={dockTitle.field}>{dockTitle.text}</FieldText></strong>
                 <span>{copy('exploration.signInToDiscussThisPartOfTheStory')}</span>
               </div>
               <ReaderLink className="exploration-dock-cta" href={loginReturnHref}>{copy('exploration.signInToStartChatting')}<Icon name="arrow" size={14} />

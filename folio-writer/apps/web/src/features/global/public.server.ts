@@ -64,7 +64,7 @@ function links(settings: GlobalSettings, title: string | undefined, entries: { h
   return items.length ? `<section>${title ? `<h2>${escape(title)}</h2>` : ''}<ul>${items.join('')}</ul></section>` : ''
 }
 
-function source(content: string, status?: 'complete' | 'partial') {
+function source(content: string, status?: 'complete' | 'partial' | 'untranslated') {
   if (status === 'complete') return content
   if (status === 'partial') return content ? '<p class="source-note">Some text is shown in its original language.</p>' + content : ''
   return content ? `<p class="source-note">${t('source')}</p><div lang="">${content}</div>` : ''

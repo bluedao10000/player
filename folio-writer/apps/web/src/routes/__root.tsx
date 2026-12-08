@@ -8,7 +8,7 @@ import { messagesFor } from '../features/i18n/catalog'
 import { ReaderProvider } from '../features/i18n/provider'
 import type { ReaderView } from '../features/i18n/registry'
 
-export type ReaderRouterContext = { localeRouting: boolean; view: ReaderView }
+export type ReaderRouterContext = { localeRouting: boolean; view: ReaderView; overlay?: boolean }
 
 function ReaderStatus({ message }: { message: 'status.loading' | 'status.missing' | 'status.unavailable' }) {
   const context = Route.useRouteContext()

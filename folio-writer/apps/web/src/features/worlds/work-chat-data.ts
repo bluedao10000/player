@@ -1,3 +1,4 @@
+import { fieldMeta, sourceValue } from '../translations/provenance'
 import { messagesFor } from '../i18n/catalog'
 import { chapterFormat } from '../i18n/reader-labels'
 import type { PublishedLocale } from '../i18n/registry'
@@ -43,7 +44,11 @@ export function companionTopics(kind: ExplorationContextKind, work: { companion_
   const unique = Array.isArray(topics) ? [...new Set(topics.filter(q => typeof q === 'string' && q.trim()))] : []
   if (locale !== 'en') return unique
   const { t } = messagesFor(locale)
-  const English = unique.filter(topic => !/\p{Script=Han}/u.test(topic))
+  const owner = kind === 'work' ? work : chapter
+  const metadata = fieldMeta(owner)
+  const English = metadata
+    ? unique.filter(topic => metadata.fields['/companion_topics/' + topics?.indexOf(topic)]?.state === 'reviewed')
+    : unique.filter(topic => !/\p{Script=Han}/u.test(topic))
   if (English.length) return English
   return kind === 'work' ? [t('topics.work'), t('topics.character')]
     : [t(kind === 'scene' ? 'topics.scene' : 'topics.chapter'), t('topics.character')]
@@ -63,8 +68,9 @@ export function companionChapterLabel(work: WorldCard, chapter: ChapterCard, loc
 }
 
 export function mentionedCharacters(world: WorldOverview, text: string) {
-  return world.characters.filter(p => p.name?.trim() && text.includes(p.name) &&
-    world.characters.filter(other => other.name === p.name).length === 1).map(p => p.slug)
+  const names = (person: WorldOverview['characters'][number]) => [...new Set([person.name, sourceValue(person, 'name', person.name)])]
+  return world.characters.filter(person => names(person).some(name => name?.trim() && text.includes(name) &&
+    world.characters.filter(other => names(other).includes(name)).length === 1)).map(person => person.slug)
 }
 
 

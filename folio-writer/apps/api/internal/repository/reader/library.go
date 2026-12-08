@@ -13,7 +13,8 @@ import (
 )
 
 func SavePosition(ctx context.Context, tx pgx.Tx, id string, e model.Entry) error {
-	_, err := tx.Exec(ctx, queries.SavePosition, id, e.Href, e.Title, e.Work, e.Percent, e.Anchor, e.Excerpt, min(e.RecordedAt, time.Now().UnixMilli()))
+	_, err := tx.Exec(ctx, queries.SavePosition, id, e.Href, e.Title, e.Work, e.Percent, e.Anchor, e.Excerpt,
+		min(e.RecordedAt, time.Now().UnixMilli()), e.TitleLang, e.WorkLang, e.ExcerptLang)
 	return err
 }
 

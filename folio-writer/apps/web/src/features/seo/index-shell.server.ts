@@ -1,3 +1,8 @@
+import { KnowledgeError, worldChapter } from '@anime/shared/knowledge'
+import { editorialValue } from '../translations/editorial'
+import { entityCoverage } from '../translations/provenance'
+import { catalog } from '../post/editorial-source'
+import type { TranslationService } from '../translations/service.server'
 import { html as htmlNamespace, parse, type DefaultTreeAdapterTypes } from 'parse5'
 import type { PageId } from '../global/paths'
 import type { ReaderView } from '../i18n/registry'
@@ -43,8 +48,19 @@ function inspectShell(source: string, headSlot: RegExpExecArray) {
   return mount
 }
 
-export async function indexShell(url: URL, page: PageId, view: ReaderView, fetchAsset: (request: Request) => Promise<Response>) {
-  const meta = pageMetadata(view, page, sourceCoverage, url.origin)
+export async function indexShell(url: URL, page: PageId, view: ReaderView, fetchAsset: (request: Request) => Promise<Response>, translations?: TranslationService, contentOrigin?: string) {
+  const story = page.kind === 'play' && catalog.find(story => story.slug === page.slug)
+  let coverage = sourceCoverage as ReturnType<typeof entityCoverage>
+  if (translations && story) {
+    try {
+      const chapter = await worldChapter('tidepost', story.slug, { origin: contentOrigin, transport: translations.transport, locale: view.locale })
+      const localized = editorialValue(chapter._folio_editorial, 'editorial/story/' + story.slug, story)
+      coverage = entityCoverage(localized, view.locale)
+    } catch (error) {
+      if (error instanceof KnowledgeError && error.status === 404) return new Response(null, { status: 404, headers: { 'Cache-Control': 'private, no-store' } })
+    }
+  }
+  const meta = pageMetadata(view, page, coverage, url.origin)
   const { t } = messagesFor(view.locale)
   const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Content-Language': meta.tag, 'Cache-Control': 'private, no-store' }
   try {
@@ -67,7 +83,7 @@ export async function indexShell(url: URL, page: PageId, view: ReaderView, fetch
     const controls = `<div id="app"><noscript><main class="wrap"${page.kind === 'me' ? ' id="account"' : ''}><h1>${escapeHtml(meta.title)}</h1>${fallback}${htmlLanguageForm(view, next)}</main></noscript></div>`
     const withControls = template.slice(0, mount.startOffset) + controls + template.slice(mount.endOffset)
     return new Response(withControls.replace(head, () => htmlMetadata(meta))
-      .replace(html, `<html lang="${meta.tag}" data-folio-localized="true">`), { headers })
+      .replace(html, `<html lang="${meta.tag}" data-folio-localized="true"${translations ? ' data-folio-overlay="true"' : ''}>`), { headers })
   } catch {
     return new Response(t('status.unavailable'), {
       status: 503, headers: { ...headers, 'Content-Type': 'text/plain; charset=utf-8', 'Retry-After': '60' },

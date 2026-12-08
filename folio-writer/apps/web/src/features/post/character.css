@@ -57,6 +57,7 @@ main.wrap:has(> .mio-world) {
   color: var(--sky);
 }
 .mio-voice blockquote {
+  white-space: pre-line;
   margin: var(--s4) 0;
   font: 400 19px/1.6 var(--display);
   color: var(--text);

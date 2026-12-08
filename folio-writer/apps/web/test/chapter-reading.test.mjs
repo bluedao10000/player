@@ -42,8 +42,8 @@ test('chapter selection preserves H5 reading markup and anchors', async (t) => {
   }
 
   const original = read({ reader_passages: [frozen], research }, 'night-courier')
-  assert.match(original.html, /RAW TEXT/)
-  assert.doesNotMatch(original.html, /FINAL TEXT|FIRST GUIDE/)
+  assert.match(original.html, /FINAL TEXT/)
+  assert.doesNotMatch(original.html, /RAW TEXT|FIRST GUIDE/)
 
   // Historical responses can omit both selection fields.
   const sceneArt = { ...art, block: scene.key }
