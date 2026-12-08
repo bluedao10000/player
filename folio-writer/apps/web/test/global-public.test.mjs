@@ -25,7 +25,7 @@ test('English public pages reuse published identities and render without a reade
     ['sitemap-entries', { items: [...[work, work, person, chapter, scene], { href: '/story/other' }] }],
     ['worlds/cowboy-bebop', { work, characters: [person], chapters: [chapter], scenes: [scene] }],
     ['worlds/cowboy-bebop/characters/spike', { work, character: person, intro: '人物紹介', appearances: [chapter] }],
-    ['worlds/cowboy-bebop/chapters/asteroid-blues', { work, chapter, blocks: [{ text: '原文段落', anchors: ['passage-opening'] }], scenes: [scene] }],
+    ['worlds/cowboy-bebop/chapters/asteroid-blues', { work, chapter, blocks: [{ key: 'opening', text: '原文段落', anchors: ['passage-opening'] }], scenes: [scene] }],
     ['worlds/cowboy-bebop/scenes/opening', { work, chapter, scene, scene_cast: [person], return_to: { href: chapter.href + '#passage-opening' } }],
   ])
   t.mock.method(globalThis, 'fetch', async (url, options) => {
@@ -70,7 +70,9 @@ test('English public pages reuse published identities and render without a reade
     assert.ok((await response.text()).includes(text))
   }
 
-  assert.match(await (await request(enPath + '/chapter/asteroid-blues')).text(), /id="passage-opening"/)
+  const chapterHtml = await (await request(enPath + '/chapter/asteroid-blues')).text()
+  assert.match(chapterHtml, /id="passage-opening"/)
+  assert.match(chapterHtml, /id="reading-opening"/)
   assert.ok((await (await request(enPath + '/scene/opening')).text()).includes('/chapter/asteroid-blues#passage-opening'))
 
   const sitemap = await request('/en/sitemap.xml')

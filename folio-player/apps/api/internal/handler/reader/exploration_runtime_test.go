@@ -249,8 +249,8 @@ func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 	exploreTestResponse(t, a.request("POST", work+session, next), 200)
 	second := a.state(t, next.ID)
 	history, _, err := readExplorationHistory(a.ctx, a.db, second.run)
-	if err != nil || len(history) != 1 || history[0].Answer != "全集答复" {
-		t.Fatalf("history did not follow the conversation: %v, %v", history, err)
+	if err != nil || len(history) != 0 {
+		t.Fatalf("history exposed a previous spoiler turn: %v, %v", history, err)
 	}
 	exploreTestResponse(t, a.request("POST", work+"/position"+session, exploreInput{Chapter: "last-ferry"}), 200)
 	snap := exploreTestResponse(t, a.request("POST", work+session, next), 200)

@@ -37,13 +37,16 @@ func (e explorationExecutor) Execute(ctx context.Context, turn *TurnExecution) (
 		if err := job.validateScope(ctx, tx); err != nil {
 			return err
 		}
-		var err error
-		material, err = domain.ReadContext(ctx, tx, scope, job.PackSetID, position, job.Question)
+		history, media, err := readExplorationHistory(ctx, tx, job.Run)
 		if err != nil {
 			return err
 		}
-		material.History, previousMedia, err = readExplorationHistory(ctx, tx, job.Run)
-		return err
+		previousMedia = media
+		material, err = domain.ReadContext(ctx, tx, scope, job.PackSetID, position, job.Question, history, job.AllowSpoilers)
+		if err != nil {
+			return err
+		}
+		return tx.QueryRow(ctx, q.Exploration["AskedQuestions"], job.Run).Scan(&material.AskedQuestions)
 	})
 	if errors.Is(err, pgx.ErrNoRows) {
 		return TurnResult{ErrorCode: "scope_changed"}, domain.ErrScopeChanged
@@ -167,7 +170,7 @@ func (t *explorationTurnTools) Publish(answer string, cards []domain.Card, updat
 		}
 		input := domain.MediaInput{Scope: t.scope, Position: t.material.Position, Question: t.Job.Question,
 			Text: paragraphs[binding.Paragraph-1], Paragraph: binding.Paragraph, Cards: refs,
-			Base: t.material.Base, Reveal: t.Job.AllowSpoilers}
+			Base: t.material.Base}
 		queued := time.Now()
 		ctx, cancel := context.WithDeadline(t.ctx, queued.Add(domain.MediaDeadline))
 		result := make(chan domain.MediaResult, 1)

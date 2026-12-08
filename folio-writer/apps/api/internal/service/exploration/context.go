@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	core "folio.local/agent/exploration"
 	"net/url"
 	"regexp"
 	"slices"
@@ -160,7 +161,7 @@ func safeLink(href string) string {
 }
 
 // ReadContext reads the frozen pack generation and public pages from one publication snapshot.
-func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, setID *int64, position Position, question string) (Context, error) {
+func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, setID *int64, position Position, question string, history []core.HistoryEntry, consent bool) (Context, error) {
 	c := Context{Position: position, PackMiss: setID == nil}
 	if err := db.QueryRow(ctx, q.ReaderWorld, scope.Work, scope.Version).Scan(&c.Title, &c.Edition, &c.Intro); err != nil {
 		return c, err
@@ -183,6 +184,38 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 			return c, err
 		}
 	}
+	members = core.VisibleMembers(members, position)
+	c.Visibility = core.NewVisibility(members, packs, manifest.Sources, position, question, history, consent)
+	c.History = slices.DeleteFunc(slices.Clone(history), func(h core.HistoryEntry) bool {
+		return core.ExplicitReveal(h.Question) || !c.Visibility.Text(h.Question) || !c.Visibility.Text(h.Answer)
+	})
+	if !c.Visibility.Text(c.Intro) {
+		c.Intro = ""
+	}
+	if c.Base != nil {
+		raw, err := c.Visibility.Project(c.Base, manifest.Sources)
+		if err != nil {
+			return c, err
+		}
+		c.Base = &companion.Base{}
+		if err := json.Unmarshal(raw, c.Base); err != nil {
+			return c, err
+		}
+	}
+	for i := range packs {
+		p := &packs[i]
+		if !c.Visibility.Summary(p.Chapter, p.EpisodeData.Summary) {
+			p.EpisodeData.Summary = ""
+		}
+		body, err := c.Visibility.Project(p.EpisodeData.Body, manifest.Sources)
+		if err != nil {
+			return c, err
+		}
+		p.EpisodeData.Body = companion.EpisodeBody{}
+		if err := json.Unmarshal(body, &p.EpisodeData.Body); err != nil {
+			return c, err
+		}
+	}
 	byChapter := map[string]companion.EpisodePack{}
 	for _, p := range packs {
 		byChapter[p.Chapter] = p
@@ -192,7 +225,9 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 		if summary == "" {
 			var card struct{ Intro, Title string }
 			_ = json.Unmarshal(m.Card, &card)
-			summary = card.Intro
+			if c.Visibility.Summary(m.Chapter, card.Intro) {
+				summary = card.Intro
+			}
 		}
 		relevant := position.Kind == "work" || i > 0 && members[i-1].Chapter == position.Chapter ||
 			i+1 < len(members) && members[i+1].Chapter == position.Chapter
@@ -204,7 +239,8 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 			c.Index = append(c.Index, EpisodeIndex{Chapter: m.Chapter, Episode: m.Episode, Title: m.Title, Summary: compact(summary, limit)})
 		}
 	}
-	selected := selectEpisodes(question, position, members, packs, c.Base)
+	retrieval := core.RetrievalQuestion(question, c.History)
+	selected := selectEpisodes(retrieval, position, members, packs, c.Base)
 	selectedRefs := map[string]bool{}
 	var rawChapters []string
 	for _, slug := range selected {
@@ -214,12 +250,35 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 		} else {
 			c.PackMiss = true
 		}
-		if position.Kind != "work" && slug == position.Chapter || byChapter[slug].Chapter == "" {
-			rawChapters = append(rawChapters, slug)
-		}
+		rawChapters = append(rawChapters, slug)
 	}
 	if c.Base != nil {
 		collectSourceRefs(c.Base, selectedRefs)
+	}
+	chapters, err := companion.Chapters(ctx, db, scope.Work, scope.Version, rawChapters)
+	if err != nil {
+		return c, err
+	}
+	anchors := map[[2]string]string{}
+	hrefs := map[string]string{}
+	sceneBlocks := map[[2]string]string{}
+	for _, ch := range chapters {
+		hrefs[ch.Slug] = "/work/" + scope.Work + "/chapter/" + ch.Slug
+		for _, passage := range ch.Passages() {
+			if !c.Visibility.Passage(ch.Slug, passage.Key, passage.Text) {
+				continue
+			}
+			anchor := "reading-" + passage.Key
+			if len(passage.Anchors) > 0 {
+				anchor = passage.Anchors[0]
+			}
+			anchors[[2]string{ch.Slug, passage.Key}] = anchor
+			for _, marker := range passage.Anchors {
+				if scene, ok := strings.CutPrefix(marker, "passage-"); ok {
+					sceneBlocks[[2]string{ch.Slug, scene}] = passage.Key
+				}
+			}
+		}
 	}
 	keys := make([]string, 0, len(selectedRefs))
 	for ref := range selectedRefs {
@@ -228,7 +287,7 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 	slices.Sort(keys)
 	for _, ref := range keys {
 		source, ok := manifest.Sources[ref]
-		if !ok {
+		if !ok || !c.Visibility.Source(ref, source) {
 			continue
 		}
 		id := fmt.Sprintf("%s/%d/source/%s", scope.Work, scope.Version, ref)
@@ -238,54 +297,68 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 		if strings.HasPrefix(href, "https://") {
 			kind = "web"
 		}
-		if source.Chapter != "" && slices.ContainsFunc(members, func(m companion.Member) bool { return m.Chapter == source.Chapter }) {
-			id = fmt.Sprintf("%s/%d/%s/evidence/companion-%s", scope.Work, scope.Version, source.Chapter, ref)
-			evidenceIDs = append(evidenceIDs, fmt.Sprintf("%s/%d/%s/evidence/%s", scope.Work, scope.Version, source.Chapter, source.Block))
-			href = "/work/" + scope.Work + "/chapter/" + source.Chapter
-			if source.Scene != "" {
-				evidenceIDs = append(evidenceIDs, fmt.Sprintf("%s/%d/%s/scene/%s", scope.Work, scope.Version, source.Chapter, source.Scene))
-				href = "/work/" + scope.Work + "/scene/" + source.Scene
+		if source.Chapter != "" && source.Edition == fmt.Sprintf("%s@%d", scope.Work, scope.Version) {
+			block := source.Block
+			if block == "" {
+				block = sceneBlocks[[2]string{source.Chapter, source.Scene}]
 			}
-			if source.Scene == "" && source.Block != "" {
-				href += "#reading-" + source.Block
+			anchor := anchors[[2]string{source.Chapter, block}]
+			if anchor == "" {
+				continue
 			}
+			prefix := fmt.Sprintf("%s/%d/%s/", scope.Work, scope.Version, source.Chapter)
+			id = prefix + "evidence/companion-" + ref
+			evidenceIDs = append(evidenceIDs, prefix+"evidence/"+block)
+			href = hrefs[source.Chapter] + "#" + anchor
 			kind = "evidence"
 		}
 		if href != "" {
 			c.AddReference(ref, Card{ID: id, Kind: kind, EvidenceIDs: evidenceIDs, Title: title, Text: compact(source.Text, 350), Href: href, Source: source.Edition, Subject: source.Person, RetrievedAt: source.RetrievedAt})
 		}
 	}
-	chapters, err := companion.Chapters(ctx, db, scope.Work, scope.Version, rawChapters)
-	if err != nil {
-		return c, err
+	type rankedPassage struct {
+		card  Card
+		score int
 	}
-	budget := 6400
+	var candidates []rankedPassage
 	for _, ch := range chapters {
 		if ch.Slug == position.Chapter && position.Scene != "" {
 			for _, raw := range append(slices.Clone(ch.SceneMaterial), ch.Scenes...) {
 				var scene struct{ Slug string }
-				if json.Unmarshal(raw, &scene) == nil && scene.Slug == position.Scene {
+				if json.Unmarshal(raw, &scene) == nil && scene.Slug == position.Scene && c.Visibility.Scene(ch.Slug, scene.Slug) && c.Visibility.Text(string(raw)) {
 					c.Focus = raw
 					break
 				}
 			}
 		}
 		for _, p := range ch.Passages() {
-			focus := ch.Slug == position.Chapter && position.Scene != "" && slices.Contains(p.Anchors, "passage-"+position.Scene)
-			if !focus && len([]rune(p.Text)) > budget {
-				c.OmittedPassages++
+			anchor := anchors[[2]string{ch.Slug, p.Key}]
+			if anchor == "" {
 				continue
 			}
-			budget -= len([]rune(p.Text))
-			anchor := "reading-" + p.Key
-			if len(p.Anchors) > 0 {
-				anchor = p.Anchors[0]
-			}
 			card := Card{ID: fmt.Sprintf("%s/%d/%s/evidence/%s", scope.Work, scope.Version, ch.Slug, p.Key),
-				Kind: "evidence", Title: ch.Slug, Text: p.Text, Href: safeLink("/work/" + scope.Work + "/chapter/" + ch.Slug + "#" + anchor), Source: c.Edition}
-			ref := c.AddReference("", card)
-			c.Passages = append(c.Passages, ref)
+				Kind: "evidence", Title: ch.Slug, Text: p.Text, Href: safeLink(hrefs[ch.Slug] + "#" + anchor), Source: c.Edition}
+			score := core.PassageScore(question, retrieval, p.Text)
+			if ch.Slug == position.Chapter {
+				score += 4
+				if anchor == position.Anchor || p.Key == position.Anchor || position.Scene != "" && slices.Contains(p.Anchors, "passage-"+position.Scene) {
+					score += 10000
+				}
+			}
+			candidates = append(candidates, rankedPassage{card, score})
 		}
+	}
+	slices.SortStableFunc(candidates, func(a, b rankedPassage) int { return b.score - a.score })
+	budget := 4096
+	for _, candidate := range candidates {
+		if budget <= 0 || len(c.Passages) == 12 {
+			c.OmittedPassages++
+			continue
+		}
+		card := candidate.card
+		card.Text = compact(card.Text, min(1000, budget))
+		budget -= len([]rune(card.Text))
+		c.Passages = append(c.Passages, c.AddReference("", card))
 	}
 	return c, nil
 }

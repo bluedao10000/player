@@ -33,8 +33,8 @@ func TestCompanionParserEmitsPartialWordsAndKeepsNaturalText(t *testing.T) {
 	if err := parser.consume("", true); err != nil {
 		t.Fatal(err)
 	}
-	if updates != 1 || preview.String() != "猫猫那眼，我笑了！\n\n没图也照聊。\n" || len(parser.followUps()) != 1 {
-		t.Fatalf("answer=%q updates=%d followups=%v", preview.String(), updates, parser.followUps())
+	if updates != 1 || preview.String() != "猫猫那眼，我笑了！\n\n没图也照聊。\n" || len(parser.followUps(nil, func(string) bool { return true })) != 1 {
+		t.Fatalf("answer=%q updates=%d followups=%v", preview.String(), updates, parser.followUps(nil, func(string) bool { return true }))
 	}
 }
 

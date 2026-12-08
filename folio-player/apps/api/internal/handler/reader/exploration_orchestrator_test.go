@@ -209,3 +209,70 @@ func TestCompanionWithdrawalDuringStreamStopsPublication(t *testing.T) {
 		t.Fatalf("saved state=%+v", state)
 	}
 }
+
+func TestCompanionScopedMultiTurnAndPassageCitation(t *testing.T) {
+	a := newExplorationTestAPI(t, true)
+	const work = "tidepost"
+	const reveal = "渡船其实藏着未来的密信"
+	session := exploreTestResponse(t, a.request("GET", work, exploreInput{}), 200)
+	version, _, err := domain.ResolveVersion(a.ctx, a.db, work, "", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	members, err := companion.Members(a.ctx, a.db, version)
+	if err != nil || len(members) < 2 {
+		t.Fatalf("published members: %v, %v", members, err)
+	}
+	topics := []companion.Topic{{Question: "这一章说了什么？"}, {Question: "邮差准备去哪里？"}, {Question: "谁留下了这封信？"}}
+	var set int64
+	if err = a.db.QueryRow(a.ctx, q.StageSet, version, strings.Repeat("8", 64), companion.Manifest{Members: members}, companion.Base{Tone: "fixture", Topics: topics}).Scan(&set); err != nil {
+		t.Fatal(err)
+	}
+	for index, m := range members {
+		body := companion.EpisodeBody{Topics: topics}
+		summary := "之后的一集才会出现的线索"
+		if index == 0 {
+			body.Clues = []companion.Clue{{ID: "first-clue", Detail: "票根上的记号", CoreMysteryNote: reveal}}
+			summary = reveal
+		}
+		if _, err = a.db.Exec(a.ctx, q.StageEpisode, set, m.Chapter, m.Episode, m.Position, summary, []string{}, []string{}, body); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err = a.db.Exec(a.ctx, q.Activate, version, set); err != nil {
+		t.Fatal(err)
+	}
+	calls := 0
+	executor := explorationExecutor{orchestrator: domain.Orchestrator{Model: fakeCompanionStream(func(_ context.Context, _, input string, emit func(string) error) error {
+		calls++
+		var payload domain.Context
+		if err := json.Unmarshal([]byte(input), &payload); err != nil {
+			return err
+		}
+		if strings.Contains(input, reveal) || strings.Contains(input, "之后的一集才会出现的线索") || len(payload.Passages) == 0 {
+			t.Fatalf("unexpected visibility or missing citations: %s", input)
+		}
+		if calls == 2 && (len(payload.History) != 1 || payload.History[0].Question != "票根上写了什么？") {
+			t.Fatalf("follow-up lost its history: %+v", payload.History)
+		}
+		return emit("可以回去看这一段。〔" + payload.Passages[0].Citation + "〕\n\n[[FOLLOWUPS]]\n票根上写了什么!\n她接下来对谁提起了这张票？")
+	})}}
+	path := work + "?session=" + session.SessionID
+	runtime := NewExplorationRuntime(a.db, 1, executor)
+	for _, question := range []string{"票根上写了什么？", "她为什么这么做？"} {
+		exploreTestResponse(t, a.request("POST", path, exploreInput{ID: eventID(), Question: question, Chapter: members[0].Chapter}), 200)
+		completeExploration(t, a, runtime)
+	}
+	snapshot := exploreTestResponse(t, a.request("GET", path, exploreInput{}), 200)
+	if len(snapshot.Turns) != 2 {
+		t.Fatalf("want two completed turns, got %d", len(snapshot.Turns))
+	}
+	for _, turn := range snapshot.Turns {
+		var cards []domain.Card
+		if err := json.Unmarshal(turn.Cards, &cards); err != nil || len(cards) != 1 ||
+			!strings.Contains(cards[0].Href, members[0].Chapter+"#") || turn.Bindings == nil ||
+			len(*turn.Bindings) != 1 || turn.FollowUps == nil || len(*turn.FollowUps) != 1 {
+			t.Fatalf("citation or follow-up was not persisted correctly: %+v, %v", turn, err)
+		}
+	}
+}

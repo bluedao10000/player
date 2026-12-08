@@ -105,8 +105,24 @@ SELECT question,answer,CASE WHEN row_number() OVER (ORDER BY created_at DESC,run
  FROM exploration_turns t JOIN exploration_turns h
  ON (h.reader_id,h.work,h.session_id)=(t.reader_id,t.work,t.session_id)
  WHERE t.run_id=$1 AND h.status='completed' AND h.answer<>'' AND (h.created_at,h.run_id)<(t.created_at,t.run_id)
- ORDER BY h.created_at DESC,h.run_id DESC LIMIT 5
+   AND h.version_id=t.version_id AND h.pack_set_id IS NOT DISTINCT FROM t.pack_set_id
+   AND NOT coalesce(h.allow_spoilers,h.reading_anchor='allow-spoilers',false)
+   AND (t.context_kind='work' OR h.context_kind IS DISTINCT FROM 'work' AND
+        (h.effective_chapter=t.effective_chapter OR EXISTS (
+         SELECT 1 FROM companion_published_members previous
+         JOIN companion_published_members current ON current.v=previous.v
+         WHERE previous.v=t.version_id AND previous.slug=h.effective_chapter AND current.slug=t.effective_chapter
+           AND previous.position<=current.position)))
+ ORDER BY h.created_at DESC,h.run_id DESC LIMIT 4
 ) h ORDER BY created_at,run_id
+
+-- name: AskedQuestions
+SELECT ARRAY(
+ SELECT h.question FROM exploration_turns t
+ JOIN exploration_turns h ON (h.reader_id,h.work,h.session_id)=(t.reader_id,t.work,t.session_id)
+ WHERE t.run_id=$1 AND (h.created_at,h.run_id)<(t.created_at,t.run_id)
+ ORDER BY h.created_at DESC,h.run_id DESC
+)
 
 -- name: Interrupt
 WITH stopped AS (

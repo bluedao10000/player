@@ -198,8 +198,8 @@ export async function globalPublic(request: Request) {
       const detail = await worldChapter(work, slug, contentOrigin(), 'en')
       const passages = detail.reader_passages?.length ? detail.reader_passages : detail.blocks
       const blocks = passages.map(block => {
-        const ids = block.anchors
-          .filter(anchor => /^passage-[a-z0-9-]+$/.test(anchor))
+        const ids = [...new Set([`reading-${block.key}`, ...block.anchors])]
+          .filter(anchor => /^(?:passage|reading)-[a-z0-9_-]+$/.test(anchor))
           .map(anchor => `<span id="${anchor}"></span>`).join('')
         return ids + paragraph(block.text)
       }).join('')

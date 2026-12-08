@@ -141,6 +141,18 @@ function answerParagraphs(answer: string) {
 }
 
 export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: ExplorationTurn; linkTo: LinkTo; paragraphClass?: string }) {
+  const cardsByID = new Map((turn.cards ?? []).map((card, index) => [card.id, { card, number: index + 1 }]))
+  function paragraphCitations(paragraph: number) {
+    const ids = new Set(turn.bindings?.filter(binding => binding.paragraph === paragraph).flatMap(binding => binding.cardIds))
+    return [...ids].flatMap(id => {
+      const source = cardsByID.get(id)
+      const link = source && citationLink(source.card, linkTo)
+      if (!source || !link) return []
+      return [<sup key={id}>{' '}
+        <a {...link} aria-label={'出处 ' + source.number + ' · ' + source.card.title}>[{source.number}]</a>
+      </sup>]
+    })
+  }
   const liveMedia = new Map<number, NonNullable<ExplorationTurn['media']>>()
   for (const item of Array.isArray(turn.media) ? turn.media : []) {
     if (!item) continue
@@ -151,7 +163,7 @@ export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: Explorat
   const paragraph = turn.answer && ((turn.streamVersion === 1 || turn.outcome || Array.isArray(turn.media))
     ? answerParagraphs(turn.answer).map((text, index) =>
       <Fragment key={index}>
-        <p className={paragraphClass}>{text}</p>
+        <p className={paragraphClass}>{text}{paragraphCitations(index + 1)}</p>
         <AnswerMedia media={liveMedia.get(index + 1) ?? []} linkTo={linkTo}
           exposure={turn.liveMediaExposure ? { turn: turn.id, assets: turn.liveMediaExposure } : undefined}/>
       </Fragment>)

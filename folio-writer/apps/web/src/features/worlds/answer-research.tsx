@@ -141,11 +141,23 @@ function answerParagraphs(answer: string) {
 }
 
 export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: ExplorationTurn; linkTo: LinkTo; paragraphClass?: string }) {
+  const cardsByID = new Map((turn.cards ?? []).map((card, index) => [card.id, { card, number: index + 1 }]))
+  function paragraphCitations(paragraph: number) {
+    const ids = new Set(turn.bindings?.filter(binding => binding.paragraph === paragraph).flatMap(binding => binding.cardIds))
+    return [...ids].flatMap(id => {
+      const source = cardsByID.get(id)
+      const link = source && citationLink(source.card, linkTo)
+      if (!source || !link) return []
+      return [<sup key={id}>{' '}
+        <a {...link} aria-label={'出处 ' + source.number + ' · ' + source.card.title}>[{source.number}]</a>
+      </sup>]
+    })
+  }
   const liveMedia = Array.isArray(turn.media) ? turn.media : []
   const paragraph = turn.answer && ((turn.streamVersion === 1 || turn.outcome)
     ? answerParagraphs(turn.answer).map((text, index) =>
       <Fragment key={index}>
-        <p className={paragraphClass}>{text}</p>
+        <p className={paragraphClass}>{text}{paragraphCitations(index + 1)}</p>
         <AnswerMedia media={liveMedia.filter(item => item?.afterParagraph === index + 1)} linkTo={linkTo}/>
       </Fragment>)
     : <p className={paragraphClass}>{turn.answer}</p>)

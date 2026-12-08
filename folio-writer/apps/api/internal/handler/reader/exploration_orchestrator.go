@@ -37,17 +37,19 @@ func (e explorationExecutor) Execute(ctx context.Context, turn *TurnExecution) (
 		if err := job.validateScope(ctx, tx); err != nil {
 			return err
 		}
-		var err error
-		material, err = domain.ReadContext(ctx, tx, scope, job.PackSetID, position, job.Question)
-		if err != nil {
-			return err
-		}
 		rows, err := tx.Query(ctx, q.Exploration["History"], job.Run)
 		if err != nil {
 			return err
 		}
-		material.History, err = pgx.CollectRows(rows, pgx.RowToStructByPos[domain.HistoryEntry])
-		return err
+		history, err := pgx.CollectRows(rows, pgx.RowToStructByPos[domain.HistoryEntry])
+		if err != nil {
+			return err
+		}
+		material, err = domain.ReadContext(ctx, tx, scope, job.PackSetID, position, job.Question, history, job.AllowSpoilers)
+		if err != nil {
+			return err
+		}
+		return tx.QueryRow(ctx, q.Exploration["AskedQuestions"], job.Run).Scan(&material.AskedQuestions)
 	})
 	if errors.Is(err, pgx.ErrNoRows) {
 		return TurnResult{ErrorCode: "scope_changed"}, domain.ErrScopeChanged

@@ -143,12 +143,15 @@ func packForModel(value any, citations map[string]string) (json.RawMessage, erro
 	return json.Marshal(data)
 }
 
-func (o Orchestrator) Execute(ctx context.Context, question string, allowSpoilers bool, material Context, tools TurnTools) (TurnResult, error) {
+func (o Orchestrator) Execute(ctx context.Context, question string, _ bool, material Context, tools TurnTools) (TurnResult, error) {
 	outcome, status := "local_answer", "full"
 	if material.PackMiss {
 		status = "limited"
 	}
 	query := searchTopic(question, material)
+	if ExplicitReveal(question) || !material.Visibility.Text(question) {
+		query = ""
+	}
 	if query != "" {
 		receipt, err := tools.BeginTool("search_web", query)
 		if err != nil {
@@ -173,7 +176,7 @@ func (o Orchestrator) Execute(ctx context.Context, question string, allowSpoiler
 			}
 		}
 		for _, c := range cards {
-			if c.Href != "" && c.Text != "" {
+			if c.Href != "" && c.Text != "" && material.Visibility.Text(c.Text) && material.Visibility.Text(c.Title) {
 				material.AddReference("", c)
 				outcome = "web_fallback"
 			}
@@ -183,7 +186,7 @@ func (o Orchestrator) Execute(ctx context.Context, question string, allowSpoiler
 		}
 	}
 	modelInput := material
-	modelInput.History = slices.Clone(material.History)
+	modelInput.History = slices.Clone(material.History[max(0, len(material.History)-4):])
 	for i, h := range modelInput.History {
 		modelInput.History[i] = HistoryEntry{Question: compact(h.Question, 220), Answer: compact(h.Answer, 420)}
 	}
@@ -209,14 +212,13 @@ func (o Orchestrator) Execute(ctx context.Context, question string, allowSpoiler
 		}
 	}
 	raw, err := json.Marshal(struct {
-		Question        string          `json:"question"`
-		RevealRequested bool            `json:"reveal_requested"`
-		Base            json.RawMessage `json:"base,omitempty"`
-		Episodes        json.RawMessage `json:"episode_packs,omitempty"`
-		Passages        []modelEvidence `json:"public_passages,omitempty"`
-		References      []modelEvidence `json:"references,omitempty"`
+		Question   string          `json:"question"`
+		Base       json.RawMessage `json:"base,omitempty"`
+		Episodes   json.RawMessage `json:"episode_packs,omitempty"`
+		Passages   []modelEvidence `json:"public_passages,omitempty"`
+		References []modelEvidence `json:"references,omitempty"`
 		Context
-	}{question, allowSpoilers, base, episodes, passages, references, modelInput})
+	}{question, base, episodes, passages, references, modelInput})
 	if err != nil {
 		return TurnResult{}, err
 	}
@@ -261,7 +263,7 @@ func (o Orchestrator) Execute(ctx context.Context, question string, allowSpoiler
 	if !started {
 		return TurnResult{ErrorCode: "invalid_model_stream"}, errors.New("model stream has no visible text")
 	}
-	if err = tools.Publish(parser.answer.String(), boundCards(&parser), CompanionUpdate{Bindings: parser.bindings, FollowUps: parser.followUps(), Final: true}); err != nil {
+	if err = tools.Publish(parser.answer.String(), boundCards(&parser), CompanionUpdate{Bindings: parser.bindings, FollowUps: parser.followUps(append(slices.Clone(material.AskedQuestions), question), material.Visibility.Text), Final: true}); err != nil {
 		return TurnResult{}, err
 	}
 	return TurnResult{Outcome: outcome, AnswerStatus: status}, nil
