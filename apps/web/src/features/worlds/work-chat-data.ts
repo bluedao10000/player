@@ -53,3 +53,46 @@ export function storyOpening(world: WorldOverview, chapter = readableChapters(wo
   const text = chapter?.intro?.trim() || world.reader_intro?.premise?.trim() || world.work.intro?.trim() || ''
   return { title: chapter?.title || world.work.title, text, characterSlugs: mentionedCharacters(world, text) }
 }
+
+export type SessionSummaryEntry = {
+  id: string
+  title: string
+  chapter: string
+  scene: string
+}
+
+export function normalizeSessionTitle(title?: string) {
+  const trimmed = (title ?? '').trim()
+  return !trimmed || trimmed === '新的探索' ? '新对话' : trimmed
+}
+
+export function formatSessionEntries(
+  entries: SessionSummaryEntry[],
+  world: WorldOverview,
+  activeId?: string,
+  activeTitle?: string,
+) {
+  const chapters = new Map(readableChapters(world).map(c => [c.slug, c]))
+  const baseLabels = entries.map(item => {
+    const normalized = normalizeSessionTitle(item.id === activeId && activeTitle ? activeTitle : item.title)
+    const chapter = item.chapter ? chapters.get(item.chapter) : undefined
+    const prefix = chapter
+      ? (world.work.origin === 'original' ? chapter.title : chapterLabel(world.work, chapter) || chapter.title)
+      : ''
+    if (prefix && !normalized.startsWith(prefix)) {
+      return `${prefix} · ${normalized}`
+    }
+    return normalized
+  })
+  const totals = new Map<string, number>()
+  for (const label of baseLabels) totals.set(label, (totals.get(label) ?? 0) + 1)
+  const seen = new Map<string, number>()
+  return entries.map((item, index) => {
+    const base = baseLabels[index]
+    const total = totals.get(base) ?? 1
+    if (total <= 1) return { ...item, displayTitle: base }
+    const count = (seen.get(base) ?? 0) + 1
+    seen.set(base, count)
+    return { ...item, displayTitle: count === 1 ? base : `${base}（${count}）` }
+  })
+}

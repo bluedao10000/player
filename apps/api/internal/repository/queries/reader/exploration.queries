@@ -4,7 +4,7 @@ WHERE reader_id=$1 AND work=$2 AND ($3='' OR session_id=nullif($3,'')::uuid)
 ORDER BY last_used_at DESC,session_id LIMIT 1
 
 -- name: Sessions
-SELECT s.session_id::text,coalesce(t.title,'新的探索'),s.chapter,s.scene
+SELECT s.session_id::text,coalesce(t.title,'新对话'),s.chapter,s.scene
 FROM exploration_sessions s
 LEFT JOIN LATERAL (
  SELECT left(question,36) title FROM exploration_turns

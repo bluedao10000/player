@@ -1011,6 +1011,10 @@
   margin: 0 auto 8px;
 }
 
+.ui-topic-dock[data-strip='false'] {
+  margin-bottom: 0;
+}
+
 .ui-topic-strip {
   display: flex;
   align-items: center;

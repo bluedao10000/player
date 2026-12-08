@@ -81,7 +81,10 @@ export function LocalCitations({
   onInspect?: (trigger: HTMLButtonElement) => void
 }) {
   const local = turn.cards?.filter(c => c.kind !== 'web') ?? []
-  const hasResearch = Boolean(turn.research?.length || turn.cards?.length || turn.artifact)
+  const hasExternalResearch = Boolean(
+    turn.research?.length || turn.cards?.some(c => c.kind === 'web') || turn.artifact,
+  )
+  const showInspect = Boolean(onInspect && (hasExternalResearch || (!local.length && turn.cards?.length)))
 
   const sources: SourceDrawerItem[] = local.map(card => {
     const link = citationLink(card, linkTo)
@@ -96,13 +99,19 @@ export function LocalCitations({
     }
   })
 
+  const inspectLabel = local.length > 0
+    ? '查证记录'
+    : turn.cards?.length
+      ? '看出处 · ' + turn.cards.length
+      : '看出处'
+
   return (
     <AnswerActionBar
       className="wc-answer-foot"
       copyText={turn.answer || undefined}
       sources={sources}
       trailingIcon={<Icon name="forward" size={12} />}
-      trailingAction={hasResearch && onInspect ? (
+      trailingAction={showInspect && onInspect ? (
         <button
           className="wc-open-research"
           type="button"
@@ -110,7 +119,7 @@ export function LocalCitations({
           onClick={event => onInspect(event.currentTarget)}
         >
           <Icon name="compass" size={13} />
-          <span>{turn.cards?.length ? '看出处 · ' + turn.cards.length : '看出处'}</span>
+          <span>{inspectLabel}</span>
           <Icon name="forward" size={11} />
         </button>
       ) : undefined}

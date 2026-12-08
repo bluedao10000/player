@@ -302,3 +302,39 @@ test('the latest completed Go turn supplies the contextual follow-ups and failed
   assert.doesNotMatch(html, /旧问题不该露出来/)
   assert.match(html, /对话暂时加载不出来。[\s\S]*重试/)
 })
+
+test('local-only citations avoid duplicate inspect buttons and hide the topic strip when follow-ups exist', async () => {
+  const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
+  const { formatSessionEntries } = await vite.ssrLoadModule('/src/features/worlds/work-chat-data.ts')
+  const chapter = { ...bebop.overview.storylines[0].chapters[0], companion_topics: ['药瓶里装的到底是什么？', '法耶在这集出场了吗？'] }
+  const localCard = { id: 'c1', kind: 'scene', title: '酒吧对峙', text: '两人隔着桌子对视。', href: chapter.href + '#scene-1' }
+  const webCard = { id: 'w1', kind: 'web', title: '官方公告', text: '制作说明', source: '官网', href: 'https://news.example/post' }
+  const props = { world: bebop.overview, chapter, lockChapter: true, signedIn: true, linkTo: href => href, loading: false, controls: { draft: '', mode: 'ready' } }
+
+  const localTurn = {
+    id: 'local-only', question: '这一幕有什么暗线？', chapter: chapter.slug, scene: '',
+    status: 'completed', answer: '他们都在试探彼此。', outcome: 'local_answer', streamVersion: 1,
+    cards: [localCard], followUps: ['阿西莫夫为什么一直盯着门口？'],
+  }
+  const localHtml = renderToStaticMarkup(createElement(WorkChat, { ...props, turns: [localTurn] }))
+  assert.match(localHtml, /对应剧情 · 1/)
+  assert.doesNotMatch(localHtml, /wc-open-research|看出处/)
+  assert.match(localHtml, /aria-label="接着聊"/)
+  assert.doesNotMatch(localHtml, /class="ui-topic-strip"/)
+  assert.match(localHtml, /挑个话题/)
+
+  const mixedTurn = { ...localTurn, id: 'mixed', cards: [localCard, webCard], followUps: [] }
+  const mixedHtml = renderToStaticMarkup(createElement(WorkChat, { ...props, turns: [mixedTurn] }))
+  assert.match(mixedHtml, /对应剧情 · 1/)
+  assert.match(mixedHtml, /class="wc-open-research"[^>]*>[\s\S]*查证记录/)
+  assert.match(mixedHtml, /class="ui-topic-strip"/)
+
+  const formatted = formatSessionEntries([
+    { id: 's1', title: '帮我顺一下这集的前因后果', chapter: chapter.slug, scene: '' },
+    { id: 's2', title: '帮我顺一下这集的前因后果', chapter: chapter.slug, scene: '' },
+    { id: 's3', title: '新的探索', chapter: '', scene: '' },
+  ], bebop.overview)
+  assert.equal(formatted[0].displayTitle, '第 1 集 · 帮我顺一下这集的前因后果')
+  assert.equal(formatted[1].displayTitle, '第 1 集 · 帮我顺一下这集的前因后果（2）')
+  assert.equal(formatted[2].displayTitle, '新对话')
+})

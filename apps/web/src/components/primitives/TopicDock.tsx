@@ -21,6 +21,7 @@ export type TopicDockProps<T = unknown> = {
   onOpenChange: (open: boolean) => void
   onSelect: (item: TopicDockItem<T>) => void
   disabled?: boolean
+  showStrip?: boolean
   stripCount?: number
   moreLabel?: string
   stripAriaLabel?: string
@@ -36,6 +37,7 @@ export function TopicDock<T = unknown>({
   onOpenChange,
   onSelect,
   disabled = false,
+  showStrip = true,
   stripCount = 3,
   moreLabel = '更多话题',
   stripAriaLabel = '猜你想聊',
@@ -79,7 +81,7 @@ export function TopicDock<T = unknown>({
   }, [open, onOpenChange])
 
   const allItems = groups.flatMap(group => group.items)
-  if (!allItems.length) return null
+  if (!allItems.length || (!open && !showStrip)) return null
 
   const quickItems = Array.from(
     { length: Math.min(stripCount, allItems.length) },
@@ -89,7 +91,7 @@ export function TopicDock<T = unknown>({
   const tabOptions = groups.map(group => ({ value: group.id, label: group.title }))
 
   return (
-    <div ref={dockRef} className={className ? `ui-topic-dock ${className}` : 'ui-topic-dock'}>
+    <div ref={dockRef} data-strip={showStrip ? 'true' : 'false'} className={className ? `ui-topic-dock ${className}` : 'ui-topic-dock'}>
       {open && activeGroup && (
         <div className="ui-topic-popover" role="dialog" aria-label={popoverAriaLabel}>
           <div className="ui-topic-pop-head">
@@ -135,7 +137,7 @@ export function TopicDock<T = unknown>({
         </div>
       )}
 
-      <div className="ui-topic-strip" aria-label={stripAriaLabel}>
+      {showStrip && <div className="ui-topic-strip" aria-label={stripAriaLabel}>
         <div className="ui-topic-pills">
           {quickItems.map((item, idx) => (
             <button
@@ -192,7 +194,7 @@ export function TopicDock<T = unknown>({
             </svg>
           </button>
         </div>
-      </div>
+      </div>}
     </div>
   )
 }

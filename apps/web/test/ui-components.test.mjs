@@ -119,4 +119,13 @@ test('primitives render GlideMenu, Collapsible, ThinkingTrace, ActionCard, Answe
   assert.match(dock, /class="ui-topic-popover"/)
   assert.match(dock, /class="ui-segmented"/)
   assert.match(dock, /这集最精彩的地方在哪？/)
+
+  const hiddenDock = renderToStaticMarkup(createElement(ui.TopicDock, {
+    groups: [{ id: 'story', title: '按剧情', items: [{ id: 'q1', label: '这集最精彩的地方在哪？', payload: 'q1' }] }],
+    open: false,
+    showStrip: false,
+    onOpenChange: () => {},
+    onSelect: () => {},
+  }))
+  assert.equal(hiddenDock, '')
 })

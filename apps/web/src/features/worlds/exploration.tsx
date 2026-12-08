@@ -17,7 +17,7 @@ import {
 import type { ChapterCard, CharacterCard, SceneCard, WorldCard, WorldOverview } from '@anime/shared/knowledge'
 import { ReaderRequestError, refresh, request, useAccount } from '../reader/account'
 import { AnswerContent, CitedWebPages, OutcomeAction, ResearchPanel } from './answer-research'
-import { companionChapterLabel, companionTopics } from './work-chat-data'
+import { companionChapterLabel, companionTopics, formatSessionEntries, normalizeSessionTitle } from './work-chat-data'
 import { AnswerProcess } from './answer-process'
 import { StoryBranches } from './story-branches'
 import { openExplorationTurnStream } from './exploration-stream'
@@ -438,7 +438,7 @@ function ExplorationPanel({
         {sessions?.map((item) => (
           <button key={item.id} type="button" aria-pressed={item.id === session?.sessionId}
             disabled={busy || Boolean(attempt) || item.id === session?.sessionId} onClick={() => select(item.id)}>
-            {item.title}
+            {normalizeSessionTitle(item.title)}
           </button>
         ))}
       </div>
@@ -473,23 +473,24 @@ function ExplorationPanel({
     const activeTitle = turns[0]?.question ?? attempt?.question
     const entries = (sessions ?? []).slice()
     if (sessionId && !entries.some(item => item.id === sessionId)) {
-      entries.unshift({ id: sessionId, title: '新对话', chapter: '', scene: '' })
+      entries.unshift({ id: sessionId, title: '新对话', chapter: currentPosition.chapter ?? '', scene: currentPosition.scene ?? '' })
     }
+    const formattedEntries = formatSessionEntries(entries, overview, activeId, activeTitle)
     const handleNewChat = () => {
       if (readerId) void createSession()
       else { setDraft(''); setGuestChat(n => n + 1) }
     }
-    const currentEntryTitle = (activeTitle || entries.find(item => item.id === activeId)?.title) ?? ''
+    const rawCurrentTitle = activeTitle || entries.find(item => item.id === activeId)?.title
+    const currentEntryTitle = rawCurrentTitle ? normalizeSessionTitle(rawCurrentTitle) : ''
     const navigation = <nav className="wc-chats" aria-label="作品对话">
       <button type="button" className="wc-new" disabled={accountPending || busy || Boolean(attempt)}
         onClick={handleNewChat}><span aria-hidden="true">＋</span>新对话</button>
-      {entries.length > 0 && <div className="wc-chat-list">
+      {formattedEntries.length > 0 && <div className="wc-chat-list">
         <span className="wc-rail-section-label">对话记录</span>
-        {entries.map(item => {
+        {formattedEntries.map(item => {
           const active = item.id === activeId
-          const title = (active && activeTitle) || item.title
-          return <button type="button" key={item.id} aria-pressed={active} title={title}
-            disabled={busy || Boolean(attempt)} onClick={() => { if (!active) select(item.id) }}>{title}</button>
+          return <button type="button" key={item.id} aria-pressed={active} title={item.displayTitle}
+            disabled={busy || Boolean(attempt)} onClick={() => { if (!active) select(item.id) }}>{item.displayTitle}</button>
         })}
       </div>}
       {listError && <div role="status">{listError} <button type="button" onClick={() => setLoad(n => n + 1)}>重试</button></div>}

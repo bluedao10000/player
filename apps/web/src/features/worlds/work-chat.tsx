@@ -385,6 +385,7 @@ export function WorkChat({
           <TopicDock
             groups={topicDockGroups}
             open={topicsOpen}
+            showStrip={followUps.length === 0}
             onOpenChange={setTopicsOpen}
             onSelect={item => ask(item.payload.question, item.payload.target)}
             disabled={locked}
