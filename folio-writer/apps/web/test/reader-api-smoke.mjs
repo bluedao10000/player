@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { readFile } from 'node:fs/promises'
+import { createServer } from 'node:http'
+import { test } from 'node:test'
+import { setTimeout as delay } from 'node:timers/promises'
+import { fileURLToPath } from 'node:url'
+
+const entry = fileURLToPath(new URL('../dist/reader-api/reader-api.js', import.meta.url))
+const host = '127.0.0.1'
+const imagePath = '/art/bebop/spike.webp'
+
+async function listen(server) {
+  server.listen(0, host)
+  await once(server, 'listening')
+  return server.address().port
+}
+
+async function withReaderApi(overrides, verify) {
+  const probe = createServer()
+  const port = await listen(probe)
+  await new Promise((resolve, reject) => probe.close(error => error ? reject(error) : resolve()))
+  const server = spawn(process.execPath, [entry], {
+    stdio: ['ignore', 'pipe', 'pipe'],
+    env: {
+      ...process.env,
+      SITE_URL: undefined,
+      GLOBAL_IMAGE_ORIGIN: undefined,
+      GLOBAL_CONTENT_API_URL: undefined,
+      FOLIO_GLOBAL_PUBLIC_ONLY: 'false',
+      FOLIO_GLOBAL_READER: 'false',
+      READER_API_TRUSTED_PROXY_IP: undefined,
+      READER_API_HOST: host,
+      READER_API_PORT: String(port),
+      ...overrides,
+    },
+  })
+  const closed = once(server, 'close')
+  let output = ''
+  for (const stream of [server.stdout, server.stderr]) stream.on('data', chunk => { output += chunk })
+
+  try {
+    const url = 'http://' + host + ':' + port
+    let ready = false
+    for (let attempt = 0; attempt < 50 && !ready && server.exitCode === null; attempt++) {
+      try {
+        const health = await fetch(url + '/healthz', { signal: AbortSignal.timeout(250) })
+        ready = health.ok && (await health.text()) === 'ok\n'
+      } catch {
+        await delay(50)
+      }
+    }
+    assert.ok(ready, 'Built reader API did not start:\n' + output)
+    await verify(url)
+  } finally {
+    const forceExit = setTimeout(() => server.kill('SIGKILL'), 3000)
+    server.kill('SIGTERM')
+    try {
+      const [code, signal] = await closed
+      assert.equal(signal, null, 'Reader API failed to shut down gracefully:\n' + output)
+      assert.equal(code, 0, output)
+    } finally {
+      clearTimeout(forceExit)
+    }
+  }
+}
+
+test('built Node entry serves health, domestic and mixed sitemap routes, and bundled Global WebP', async t => {
+  const seen = []
+  const fixture = createServer((request, response) => {
+    seen.push(request.url)
+    if (request.url !== '/api/v1/knowledge/sitemap-entries') {
+      response.writeHead(404).end()
+      return
+    }
+    response.setHeader('Content-Type', 'application/json').end(JSON.stringify({
+      items: [{ href: '/work/cowboy-bebop', lastmod: '2026-01-01' }],
+    }))
+  })
+  const upstreamPort = await listen(fixture)
+  t.after(() => new Promise(resolve => fixture.close(resolve)))
+  const knowledge = 'http://' + host + ':' + upstreamPort
+
+  await withReaderApi({ SITE_URL: 'http://reader.example', KNOWLEDGE_API_URL: knowledge }, async url => {
+    const domestic = await fetch(url + '/sitemap.xml')
+    assert.equal(domestic.status, 200)
+    assert.equal(domestic.headers.get('Cache-Control'), 'public, max-age=300')
+    assert.match(await domestic.text(), /<loc>https:\/\/www\.folio\.example\/work\/cowboy-bebop<\/loc>/)
+    const english = await fetch(url + '/en/sitemap.xml')
+    assert.equal(english.status, 200)
+    assert.match(await english.text(), /<loc>http:\/\/reader\.example\/en\/anime\/cowboy-bebop<\/loc>/)
+    assert.equal((await fetch(url + imagePath)).status, 404)
+  })
+
+  await withReaderApi({
+    SITE_URL: 'https://reader.example', FOLIO_GLOBAL_PUBLIC_ONLY: 'true', KNOWLEDGE_API_URL: knowledge,
+  }, async url => {
+    const image = await fetch(url + imagePath)
+    assert.equal(image.status, 200)
+    assert.equal(image.headers.get('Content-Type'), 'image/webp')
+    const expected = await readFile(new URL('../public' + imagePath, import.meta.url))
+    assert.deepEqual(Buffer.from(await image.arrayBuffer()), expected)
+    const head = await fetch(url + imagePath, { method: 'HEAD' })
+    assert.equal(head.status, 200)
+    assert.equal(head.headers.get('Content-Type'), 'image/webp')
+    assert.equal(head.body, null)
+  })
+  assert.deepEqual(seen, Array(2).fill('/api/v1/knowledge/sitemap-entries'))
+})

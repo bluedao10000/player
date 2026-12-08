@@ -1,3 +1,9 @@
+export type GlobalBindings = Partial<Record<
+  'SITE_URL' | 'KNOWLEDGE_API_URL' | 'GLOBAL_CONTENT_API_URL' | 'GLOBAL_IMAGE_ORIGIN' |
+  'FOLIO_GLOBAL_PUBLIC_ONLY' | 'FOLIO_GLOBAL_READER' | 'WALLET_CHAIN_ID' | 'GLOBAL_TEST_PAYMENT_ENABLED',
+  string
+>>
+
 function parseOrigin(value: string, setting: string) {
   const url = new URL(value)
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password ||
@@ -7,11 +13,62 @@ function parseOrigin(value: string, setting: string) {
   return url.origin
 }
 
-export function globalSiteOrigin() {
-  return parseOrigin(process.env.SITE_URL ?? 'https://global.folio.example', 'SITE_URL')
+export function globalSiteOrigin({ SITE_URL }: GlobalBindings = process.env) {
+  return parseOrigin(SITE_URL ?? 'https://global.folio.example', 'SITE_URL')
 }
 
-export function globalImageOrigin() {
-  const value = process.env.GLOBAL_IMAGE_ORIGIN
-  return value ? parseOrigin(value, 'GLOBAL_IMAGE_ORIGIN') : undefined
+export function globalImageOrigin({ GLOBAL_IMAGE_ORIGIN }: GlobalBindings = process.env) {
+  return GLOBAL_IMAGE_ORIGIN ? parseOrigin(GLOBAL_IMAGE_ORIGIN, 'GLOBAL_IMAGE_ORIGIN') : undefined
+}
+
+// The standalone route helpers retain their own validation timing.
+export function globalSettings({
+  SITE_URL, KNOWLEDGE_API_URL, GLOBAL_CONTENT_API_URL, GLOBAL_IMAGE_ORIGIN,
+  FOLIO_GLOBAL_PUBLIC_ONLY, FOLIO_GLOBAL_READER, WALLET_CHAIN_ID, GLOBAL_TEST_PAYMENT_ENABLED,
+}: GlobalBindings = process.env) {
+  const businessOrigin = KNOWLEDGE_API_URL ?? 'http://127.0.0.1:4322'
+  const walletEnabled = WALLET_CHAIN_ID === '84532'
+  return Object.freeze({
+    globalEnabled: Boolean(SITE_URL),
+    globalOnly: FOLIO_GLOBAL_PUBLIC_ONLY === 'true',
+    globalReader: FOLIO_GLOBAL_READER === 'true',
+    walletEnabled,
+    testPaymentEnabled: walletEnabled && GLOBAL_TEST_PAYMENT_ENABLED === 'true',
+    get siteOrigin() { return globalSiteOrigin({ SITE_URL }) },
+    get imageOrigin() { return globalImageOrigin({ GLOBAL_IMAGE_ORIGIN }) },
+    businessOrigin,
+    contentOrigin: GLOBAL_CONTENT_API_URL ?? businessOrigin,
+  })
+}
+
+export type GlobalSettings = ReturnType<typeof globalSettings>
+
+export function parseReaderApiSettings(bindings: GlobalBindings, { requireHttpsKnowledgeOrigin = false } = {}): GlobalSettings {
+  const settings = globalSettings(bindings)
+  if (settings.globalOnly && !settings.globalEnabled) throw new Error('SITE_URL is required in Global public mode')
+  const siteOrigin = settings.globalEnabled ? settings.siteOrigin : undefined
+  const imageOrigin = settings.globalEnabled ? settings.imageOrigin : undefined
+  if (settings.globalReader && (!settings.globalOnly || !siteOrigin?.startsWith('https://'))) {
+    throw new Error('Global reader authentication requires Global public mode and an HTTPS SITE_URL')
+  }
+  let { businessOrigin, contentOrigin } = settings
+  if (requireHttpsKnowledgeOrigin) {
+    businessOrigin = bindings.KNOWLEDGE_API_URL ? parseOrigin(businessOrigin, 'KNOWLEDGE_API_URL') : ''
+    if (!businessOrigin.startsWith('https://')) {
+      throw new Error('An explicit HTTPS KNOWLEDGE_API_URL is required')
+    }
+    contentOrigin = bindings.GLOBAL_CONTENT_API_URL === undefined
+      ? businessOrigin : parseOrigin(contentOrigin, 'GLOBAL_CONTENT_API_URL')
+  }
+  return Object.freeze({
+    globalEnabled: settings.globalEnabled,
+    globalOnly: settings.globalOnly,
+    globalReader: settings.globalReader,
+    walletEnabled: settings.walletEnabled,
+    testPaymentEnabled: settings.testPaymentEnabled,
+    siteOrigin: siteOrigin ?? globalSiteOrigin({}),
+    imageOrigin,
+    businessOrigin,
+    contentOrigin,
+  })
 }

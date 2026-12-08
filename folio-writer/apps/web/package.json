@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "node generate-images.mjs --check && vite build --config vite.static.config.ts",
     "check": "tsc --noEmit && node --test test/*.test.mjs",
-    "build:reader-api": "node generate-images.mjs --check && vite build --config vite.reader-api.config.ts"
+    "build:reader-api": "node generate-images.mjs --check && vite build --config vite.reader-api.config.ts",
+    "build:worker": "node generate-images.mjs --check && vite build --config vite.cloudflare.config.ts && node stage-worker-assets.mjs"
   },
   "dependencies": {
     "@anime/shared": "*",

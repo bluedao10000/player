@@ -13,6 +13,9 @@ data/knowledge-archive/
 # Local operator inputs, credentials and state
 # Private domain (.local/site-domain), rendered site builds and operator state
 /.local/
+.wrangler/
+.dev.vars
+.dev.vars.*
 **/secrets.local/
 **/credentials.local/
 /data/

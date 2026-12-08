@@ -1,10 +1,9 @@
-import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
 import { readBody } from '../../lib/request-body.server'
 import { translate as t } from './locale'
 import { escape } from './markup'
 import { globalHome } from './paths'
-import { globalPage } from './public.server'
-import { globalSiteOrigin } from './site.server'
+import { renderGlobalPage } from './public.server'
+import { globalSettings, type GlobalSettings } from './site.server'
 import walletDiscovery from './wallet-discovery.js?raw'
 import walletScript from './wallet-client.js?raw'
 import paymentScript from './test-payment-client.js?raw'
@@ -20,15 +19,15 @@ const sessionPattern = /^[0-9a-f]{64}$/
 const readerPattern = /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/
 
 export function globalWalletEnabled() {
-  return process.env.WALLET_CHAIN_ID === baseSepolia
+  return globalSettings().walletEnabled
 }
 
 export function globalTestPaymentEnabled() {
-  return globalWalletEnabled() && process.env.GLOBAL_TEST_PAYMENT_ENABLED === 'true'
+  return globalSettings().testPaymentEnabled
 }
 
-function testPaymentPanel(id: string) {
-  if (!globalTestPaymentEnabled()) return ''
+function testPaymentPanel(settings: GlobalSettings, id: string) {
+  if (!settings.testPaymentEnabled) return ''
   return `<section class="account-card" id="test-payment" data-reader="${id}" tabindex="-1" aria-labelledby="test-payment-title">
 <h2 id="test-payment-title">Buy Plus on Base Sepolia</h2>
 <p>One month of Plus in this test environment. Pay with test USDC from a linked wallet.</p>
@@ -64,11 +63,11 @@ function testPaymentPanel(id: string) {
 <script src="${testPaymentPath}/client.js" type="module"></script></section>`
 }
 
-function accountPage(body: string, status = 200) {
-  const picker = globalWalletEnabled() ? `<dialog id="wallet-picker" aria-labelledby="wallet-picker-title">
+function accountPage(settings: GlobalSettings, body: string, status = 200) {
+  const picker = settings.walletEnabled ? `<dialog id="wallet-picker" aria-labelledby="wallet-picker-title">
 <h2 id="wallet-picker-title">Choose a wallet</h2><p role="status"></p><ul></ul>
 <form method="dialog"><button class="ui-btn" autofocus>Cancel</button></form></dialog>` : ''
-  const response = globalPage(accountPath, t('account'), `<div class="account-layout">${body}</div>${picker}`, status, undefined, false)
+  const response = renderGlobalPage(settings, accountPath, t('account'), `<div class="account-layout">${body}</div>${picker}`, status, undefined, false)
   response.headers.set('Cache-Control', 'private, no-store')
   response.headers.set('Referrer-Policy', 'no-referrer')
   return response
@@ -88,8 +87,8 @@ ${link ? `<input type="hidden" name="reader" value="${reader}">` : ''}
 ${verify ? `<button class="ui-btn" name="action" value="${issue}" formnovalidate>${t('sendCode')}</button>` : ''}</form>`
 }
 
-function walletPanel(wallets?: unknown, reader?: string) {
-  if (!globalWalletEnabled()) return ''
+function walletPanel(settings: GlobalSettings, wallets?: unknown, reader?: string) {
+  if (!settings.walletEnabled) return ''
   const walletList = Array.isArray(wallets) ? wallets.flatMap(value =>
     typeof value === 'string' && /^0x[0-9a-f]{40}$/.test(value)
       ? [`<li><span>${value}</span> <button class="ui-btn" type="button" data-unlink-wallet="${value}">Unlink</button></li>`] : []) : []
@@ -102,8 +101,8 @@ ${walletList.length ? `<ul>${walletList.join('')}</ul>` : ''}
 <script src="${walletPath}client.js" type="module"></script></section>`
 }
 
-function form(email = '', status = 200, message?: string, verify = false, reader?: string) {
-  return accountPage(`${!reader && !verify ? walletPanel() : ''}<section class="account-card"><h2>${reader ? 'Link email' : t('emailSignIn')}</h2>
+function form(settings: GlobalSettings, email = '', status = 200, message?: string, verify = false, reader?: string) {
+  return accountPage(settings, `${!reader && !verify ? walletPanel(settings) : ''}<section class="account-card"><h2>${reader ? 'Link email' : t('emailSignIn')}</h2>
 ${message ? `<p role="status">${escape(message)}</p>` : ''}${emailFields(email, verify, reader)}</section>`, status)
 }
 
@@ -122,8 +121,8 @@ function redirect(token: string, maxAge: number) {
   })
 }
 
-function upstream(action: string, token?: string, payload?: object, reader?: string) {
-  return fetch(new URL('/api/v1/global-reader/' + action, serverKnowledgeApiUrl()), {
+function upstream(settings: GlobalSettings, action: string, token?: string, payload?: object, reader?: string) {
+  return fetch(new URL('/api/v1/global-reader/' + action, settings.businessOrigin), {
     method: action === 'session' ? 'GET' : 'POST',
     headers: {
       ...(token ? { Authorization: 'Bearer ' + token } : {}),
@@ -143,36 +142,36 @@ function readCookie(request: Request, name: string) {
   return value && sessionPattern.test(value) ? value : undefined
 }
 
-export async function globalAccount(request: Request) {
+export async function globalAccount(request: Request, settings = globalSettings()) {
   const token = readCookie(request, cookieName)
   if (request.method === 'GET' || request.method === 'HEAD') {
-    if (!token) return form()
+    if (!token) return form(settings)
     try {
-      const session = await upstream('session', token)
+      const session = await upstream(settings, 'session', token)
       if (session.status === 401) return redirect('', 0)
-      if (!session.ok) return form('', 503, t('authUnavailable'))
+      if (!session.ok) return form(settings, '', 503, t('authUnavailable'))
       const { id, membership, has_email: hasEmail, wallets } = await session.json()
-      if (typeof id !== 'string' || !readerPattern.test(id)) return form('', 503, t('authUnavailable'))
+      if (typeof id !== 'string' || !readerPattern.test(id)) return form(settings, '', 503, t('authUnavailable'))
       const tier = membership?.tier === 'plus' ? 'Plus (test)' : 'Free'
       const creditUnits = typeof membership?.credits === 'string' && /^-?[0-9]{1,30}$/.test(membership.credits)
         ? new Intl.NumberFormat('en').format(BigInt(membership.credits)) : '0'
       const end = typeof membership?.ends_at === 'string' ? new Date(membership.ends_at) : undefined
       const renews = end && Number.isFinite(end.getTime())
         ? `<p>Access through ${new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(end)} UTC</p>` : ''
-      return accountPage(`<section class="account-card"><h2>Membership</h2><dl class="payment-quote">
+      return accountPage(settings, `<section class="account-card"><h2>Membership</h2><dl class="payment-quote">
 <div><dt>Current plan</dt><dd>${tier}</dd></div>
 <div><dt>Credit balance</dt><dd>${creditUnits}</dd></div>
-</dl>${renews}${globalTestPaymentEnabled() ? `<a class="ui-btn" data-variant="primary" data-size="md" href="#test-payment">${tier === 'Free' ? 'Upgrade to Plus' : 'Extend Plus'}</a>` : ''}
-</section>${walletPanel(wallets, id)}${testPaymentPanel(id)}
+</dl>${renews}${settings.testPaymentEnabled ? `<a class="ui-btn" data-variant="primary" data-size="md" href="#test-payment">${tier === 'Free' ? 'Upgrade to Plus' : 'Extend Plus'}</a>` : ''}
+</section>${walletPanel(settings, wallets, id)}${testPaymentPanel(settings, id)}
 ${hasEmail === false ? `<section class="account-card"><h2>Add a recovery email</h2>${emailFields('', false, id)}</section>` : ''}
 <form method="post" action="${accountPath}"><input type="hidden" name="reader" value="${id}">
 <button class="ui-btn" name="action" value="logout">${t('signOut')}</button></form>`)
     } catch {
-      return form('', 503, t('authUnavailable'))
+      return form(settings, '', 503, t('authUnavailable'))
     }
   }
   if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD, POST' } })
-  if (request.headers.get('origin') !== globalSiteOrigin() ||
+  if (request.headers.get('origin') !== settings.siteOrigin ||
       request.headers.get('content-type')?.split(';')[0] !== 'application/x-www-form-urlencoded')
     return new Response(null, { status: 403, headers: { 'Cache-Control': 'private, no-store' } })
   let params: URLSearchParams
@@ -186,41 +185,41 @@ ${hasEmail === false ? `<section class="account-card"><h2>Add a recovery email</
     if (action === 'logout') {
       if (!token) return redirect('', 0)
       const reader = params.get('reader') ?? ''
-      if (!readerPattern.test(reader)) return form('', 400, t('authUnavailable'))
-      const res = await upstream('logout', token, undefined, reader)
-      return res.ok || res.status === 401 ? redirect('', 0) : form('', 503, t('authUnavailable'))
+      if (!readerPattern.test(reader)) return form(settings, '', 400, t('authUnavailable'))
+      const res = await upstream(settings, 'logout', token, undefined, reader)
+      return res.ok || res.status === 401 ? redirect('', 0) : form(settings, '', 503, t('authUnavailable'))
     }
     const link = action === 'link-email' || action === 'link-code'
-    if (action !== 'code' && action !== 'verify' && !link) return form('', 400, t('emailInvalid'))
+    if (action !== 'code' && action !== 'verify' && !link) return form(settings, '', 400, t('emailInvalid'))
     const reader = link ? params.get('reader') ?? '' : undefined
     const verifying = action === 'verify' || action === 'link-email'
-    if (link && (!token || !reader || !readerPattern.test(reader))) return form('', 403, t('authUnavailable'))
+    if (link && (!token || !reader || !readerPattern.test(reader))) return form(settings, '', 403, t('authUnavailable'))
     if (token && !link) return redirect(token, 2592000)
     const email = params.get('email')?.trim().slice(0, 255) ?? ''
-    if (!email || email.length > 254) return form('', 400, t('emailInvalid'), verifying, reader)
+    if (!email || email.length > 254) return form(settings, '', 400, t('emailInvalid'), verifying, reader)
     const code = params.get('code') ?? ''
-    if (verifying && !/^[0-9]{6}$/.test(code)) return form(email, 400, t('codeInvalid'), true, reader)
-    const res = await upstream(verifying ? (link ? 'email/link' : 'verify') : 'code',
+    if (verifying && !/^[0-9]{6}$/.test(code)) return form(settings, email, 400, t('codeInvalid'), true, reader)
+    const res = await upstream(settings, verifying ? (link ? 'email/link' : 'verify') : 'code',
       link ? token : undefined, verifying ? { email, code } : { email }, reader)
-    if (res.status === 400) return form(email, 400, t(verifying ? 'codeInvalid' : 'emailInvalid'), verifying, reader)
-    if (res.status === 409 && link) return form(email, 409, 'This email is already linked to an account.', true, reader)
+    if (res.status === 400) return form(settings, email, 400, t(verifying ? 'codeInvalid' : 'emailInvalid'), verifying, reader)
+    if (res.status === 409 && link) return form(settings, email, 409, 'This email is already linked to an account.', true, reader)
     if (res.status === 429) {
-      const response = form(email, 429, t('tryLater'), true, reader)
+      const response = form(settings, email, 429, t('tryLater'), true, reader)
       response.headers.set('Retry-After', '60')
       return response
     }
-    if (!res.ok) return form(email, 503, t('authUnavailable'), verifying, reader)
-    if (!verifying) return form(email, 200, t('codeSent'), true, reader)
+    if (!res.ok) return form(settings, email, 503, t('authUnavailable'), verifying, reader)
+    if (!verifying) return form(settings, email, 200, t('codeSent'), true, reader)
     if (link && token) return redirect(token, 2592000)
     const result = await res.json()
-    if (typeof result.token !== 'string' || !sessionPattern.test(result.token)) return form(email, 503, t('authUnavailable'), true)
+    if (typeof result.token !== 'string' || !sessionPattern.test(result.token)) return form(settings, email, 503, t('authUnavailable'), true)
     return redirect(result.token, 2592000)
   } catch {
-    return form('', 503, t('authUnavailable'))
+    return form(settings, '', 503, t('authUnavailable'))
   }
 }
 
-export async function globalWallet(request: Request, action: string) {
+export async function globalWallet(request: Request, action: string, settings = globalSettings()) {
   const headers = new Headers({ 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' })
   const reply = (status: number) => new Response(null, { status, headers })
   if (['client.js', 'discovery.js'].includes(action) && ['GET', 'HEAD'].includes(request.method)) {
@@ -232,7 +231,7 @@ export async function globalWallet(request: Request, action: string) {
   const verify = action === 'verify' || action === 'link/verify'
   if (action !== 'challenge' && action !== 'verify' && !link && !unlink) return reply(404)
   if (request.method !== 'POST') return reply(405)
-  if (request.headers.get('origin') !== globalSiteOrigin() ||
+  if (request.headers.get('origin') !== settings.siteOrigin ||
       request.headers.get('content-type')?.split(';')[0] !== 'application/json') return reply(403)
   const token = readCookie(request, cookieName)
   const reader = request.headers.get('x-reader-id') ?? ''
@@ -252,7 +251,7 @@ export async function globalWallet(request: Request, action: string) {
   try {
     const input = unlink ? { address: payload.address } :
       verify ? { nonce, signature: payload.signature } : { address: payload.address, chainId: payload.chainId }
-    const res = await upstream('wallet/' + action, token, input, (link || unlink) ? reader : undefined)
+    const res = await upstream(settings, 'wallet/' + action, token, input, (link || unlink) ? reader : undefined)
     if (res.status === 429) headers.set('Retry-After', '60')
     if (!res.ok) return reply([400, 401, 409, 429].includes(res.status) ? res.status : 503)
     if (unlink || (verify && link)) {
@@ -275,7 +274,7 @@ export async function globalWallet(request: Request, action: string) {
   }
 }
 
-export async function globalTestPayment(request: Request, path: string) {
+export async function globalTestPayment(request: Request, path: string, settings = globalSettings()) {
   const headers = new Headers({
     'Cache-Control': 'private, no-store',
     'X-Content-Type-Options': 'nosniff',
@@ -295,7 +294,7 @@ export async function globalTestPayment(request: Request, path: string) {
     : method === 'GET' && (path === '' || path === '/offer' || (readerPattern.test(id) && path === '/' + id))
   if (!allowed) return reply(404)
   const reader = request.headers.get('x-reader-id') ?? ''
-  if (post && (request.headers.get('origin') !== globalSiteOrigin() ||
+  if (post && (request.headers.get('origin') !== settings.siteOrigin ||
     request.headers.get('content-type')?.split(';')[0] !== 'application/json' || !readerPattern.test(reader))) return reply(403)
   let body: string | undefined
   if (post) {
@@ -306,7 +305,7 @@ export async function globalTestPayment(request: Request, path: string) {
     }
   }
   try {
-    const upstream = await fetch(new URL('/api/v1/global-reader/test-payment-orders' + path, serverKnowledgeApiUrl()), {
+    const upstream = await fetch(new URL('/api/v1/global-reader/test-payment-orders' + path, settings.businessOrigin), {
       method,
       headers: {
         Authorization: 'Bearer ' + token,

@@ -16,25 +16,20 @@ import { defaultLocale, translate as t } from './locale'
 import { globalHome, globalSitemap, localizedPath, localizedWorld } from './paths'
 import { escape } from './markup'
 import { imageUrl } from '../../lib/images'
-import { globalImageOrigin, globalSiteOrigin } from './site.server'
+import { globalSettings, type GlobalSettings } from './site.server'
 
-function image(reference?: string | null, featured = false, className = featured ? 'featured-art' : 'card-art') {
+function image(settings: GlobalSettings, reference?: string | null, featured = false, className = featured ? 'featured-art' : 'card-art') {
   const published = imageUrl(reference)
   if (!published) return ''
   let src = published
   if (!published.startsWith('/')) {
-    const origin = globalImageOrigin()
     const { pathname, search } = new URL(published)
-    src = (origin ?? '') + pathname + search
+    src = (settings.imageOrigin ?? '') + pathname + search
   }
   return `<img class="${className}" src="${escape(src)}" alt="" ${featured ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" referrerpolicy="no-referrer">`
 }
 
-function contentOrigin() {
-  return process.env.GLOBAL_CONTENT_API_URL
-}
-
-function discoverLayout(items: Awaited<ReturnType<typeof discoveryCatalog>>['items']) {
+function discoverLayout(settings: GlobalSettings, items: Awaited<ReturnType<typeof discoveryCatalog>>['items']) {
   const page = arrangeDiscoverHome(items.filter(item => localizedPath(item.href)).map(item => ({
     ...item, edition_label: item.edition_label ?? '', intro: item.intro ?? '',
     chapters: item.chapters ?? [], characters: item.characters ?? [],
@@ -44,14 +39,14 @@ function discoverLayout(items: Awaited<ReturnType<typeof discoveryCatalog>>['ite
     <h2>${t('discover')}</h2><p>${t('empty')}</p></div></article></section>`
   const card = (item: { href: string; title: string; image?: string | null }, kind: string) => {
     const href = localizedPath(item.href)
-    return href ? `<a class="${kind}" href="${href}">${image(item.image, false, kind === 'folio-companion' ? 'folio-art' : 'card-art')}<div><strong>${escape(item.title)}</strong></div></a>` : ''
+    return href ? `<a class="${kind}" href="${href}">${image(settings, item.image, false, kind === 'folio-companion' ? 'folio-art' : 'card-art')}<div><strong>${escape(item.title)}</strong></div></a>` : ''
   }
   const shelf = (title: string, entries: Parameters<typeof card>[0][], layout: string, kind: string) => {
     const content = entries.map(item => card(item, kind)).join('')
     return content ? `<section class="folio-section"><h2>${title}</h2><div class="${layout}">${content}</div></section>` : ''
   }
   return `<section class="folio-feature" aria-label="Featured works"><article class="folio-lead">
-    ${image(lead.image, true, 'folio-art')}<div class="folio-copy"><small>Featured work</small>
+    ${image(settings, lead.image, true, 'folio-art')}<div class="folio-copy"><small>Featured work</small>
     <h2><a href="${localizedPath(lead.href)}">${escape(lead.title)}</a></h2>
     ${source(paragraph(lead.intro))}<a class="ui-btn" data-variant="primary" data-size="md" href="${localizedPath(lead.href)}">Explore work</a>
     </div></article>${other.length ? `<div class="folio-companions">${other.map(item => card(item, 'folio-companion')).join('')}</div>` : ''}</section>
@@ -61,10 +56,10 @@ function discoverLayout(items: Awaited<ReturnType<typeof discoveryCatalog>>['ite
     ${shelf('Explore scenes', page.scenes, 'folio-scenes', '')}`
 }
 
-function links(title: string | undefined, entries: { href: string; title: string; image?: string | null }[]) {
+function links(settings: GlobalSettings, title: string | undefined, entries: { href: string; title: string; image?: string | null }[]) {
   const items = entries.flatMap(entry => {
     const path = localizedPath(entry.href)
-    return path ? [`<li><a href="${path}">${image(entry.image)}${escape(entry.title)}</a></li>`] : []
+    return path ? [`<li><a href="${path}">${image(settings, entry.image)}${escape(entry.title)}</a></li>`] : []
   })
   return items.length ? `<section>${title ? `<h2>${escape(title)}</h2>` : ''}<ul>${items.join('')}</ul></section>` : ''
 }
@@ -80,8 +75,12 @@ function paragraph(text: string | null | undefined) {
 }
 
 export function globalPage(path: string, heading: string, body: string, status = 200, parent?: { path: string; title: string }, index = status === 200) {
+  return renderGlobalPage(globalSettings(), path, heading, body, status, parent, index)
+}
+
+export function renderGlobalPage(settings: GlobalSettings, path: string, heading: string, body: string, status = 200, parent?: { path: string; title: string }, index = status === 200) {
   const title = escape(`${heading} · ${t('brand')}`)
-  const origin = globalSiteOrigin()
+  const origin = settings.siteOrigin
   const canonical = origin + path
   const crumbs = [
     { path: globalHome, title: t('brand') },
@@ -136,7 +135,7 @@ header, main{max-width:var(--max-width)} .folio-art{object-fit:cover}
 .folio-section a{min-width:0}.folio-section img.card-art{object-fit:cover}
 .folio-copy .ui-btn{margin-top:var(--s3)}` : ''}
 </style></head>
-<body><header><a href="${globalHome}">${t('brand')}</a>${process.env.FOLIO_GLOBAL_PUBLIC_ONLY === 'true' && process.env.FOLIO_GLOBAL_READER === 'true' ? `<a href="${globalHome}account">${t('account')}</a>` : ''}</header>
+<body><header><a href="${globalHome}">${t('brand')}</a>${settings.globalOnly && settings.globalReader ? `<a href="${globalHome}account">${t('account')}</a>` : ''}</header>
 <main>${parent ? `<nav aria-label="Breadcrumb"><a href="${parent.path}">${escape(parent.title)}</a></nav>` : ''}
 <h1>${escape(heading)}</h1>${body}</main></body></html>`, {
     status,
@@ -149,21 +148,21 @@ header, main{max-width:var(--max-width)} .folio-art{object-fit:cover}
   })
 }
 
-async function sitemap() {
-  const { items } = await sitemapEntries(contentOrigin())
+async function sitemap(settings: GlobalSettings) {
+  const { items } = await sitemapEntries(settings.contentOrigin)
   const paths = new Set([globalHome])
   for (const item of items) {
     const path = localizedPath(item.href)
     if (path) paths.add(path)
   }
-  const origin = globalSiteOrigin()
+  const origin = settings.siteOrigin
   const itemsXml = [...paths].map(path => `<url><loc>${origin + path}</loc></url>`).join('\n')
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${itemsXml}\n</urlset>\n`, {
     headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
   })
 }
 
-export async function globalPublic(request: Request) {
+export async function globalPublic(request: Request, settings = globalSettings()) {
   const url = new URL(request.url)
   const requestPath = url.pathname
   const path = requestPath === globalHome.slice(0, -1) ? globalHome : requestPath
@@ -171,31 +170,31 @@ export async function globalPublic(request: Request) {
     if (requestPath !== path || (path.endsWith('/') && localizedWorld(path.slice(0, -1)))) {
       return new Response(null, { status: 308, headers: { Location: (requestPath !== path ? path : path.slice(0, -1)) + url.search } })
     }
-    if (path === globalSitemap) return await sitemap()
+    if (path === globalSitemap) return await sitemap(settings)
     if (path === globalHome) {
-      const { items } = await discoveryCatalog(contentOrigin())
-      return globalPage(path, t('discover'), discoverLayout(items))
+      const { items } = await discoveryCatalog(settings.contentOrigin)
+      return renderGlobalPage(settings, path, t('discover'), discoverLayout(settings, items))
     }
     const entity = localizedWorld(path)
-    if (!entity) return globalPage(path, t('missing'), '', 404)
+    if (!entity) return renderGlobalPage(settings, path, t('missing'), '', 404)
     const { work, kind, slug } = entity
     const parentPath = globalHome + 'anime/' + work
     if (!kind) {
-      const overview = await getWorld(work, contentOrigin(), 'en')
-      return globalPage(path, overview.work.title,
-        image(overview.work.hero_asset_key, true) +
+      const overview = await getWorld(work, settings.contentOrigin, 'en')
+      return renderGlobalPage(settings, path, overview.work.title,
+        image(settings, overview.work.hero_asset_key, true) +
         source(paragraph(overview.reader_intro?.premise || overview.work.intro) + paragraph(overview.reader_intro?.setting || overview.world_setting), overview.translation_status) +
-        links(t('characters'), overview.characters.map(c => ({ href: c.href, title: c.name, image: c.portrait }))) +
-        links(t('chapters'), overview.chapters ?? []) + links(t('scenes'), overview.scenes))
+        links(settings, t('characters'), overview.characters.map(c => ({ href: c.href, title: c.name, image: c.portrait }))) +
+        links(settings, t('chapters'), overview.chapters ?? []) + links(settings, t('scenes'), overview.scenes))
     }
     if (kind === 'character') {
-      const detail = await worldCharacter(work, slug, contentOrigin(), 'en')
-      return globalPage(path, detail.character.name,
-        image(detail.character.portrait, true) + source(paragraph(detail.intro ?? detail.character.role), detail.translation_status) + links(t('appearances'), detail.appearances),
+      const detail = await worldCharacter(work, slug, settings.contentOrigin, 'en')
+      return renderGlobalPage(settings, path, detail.character.name,
+        image(settings, detail.character.portrait, true) + source(paragraph(detail.intro ?? detail.character.role), detail.translation_status) + links(settings, t('appearances'), detail.appearances),
         200, { path: parentPath, title: detail.work.title })
     }
     if (kind === 'chapter') {
-      const detail = await worldChapter(work, slug, contentOrigin(), 'en')
+      const detail = await worldChapter(work, slug, settings.contentOrigin, 'en')
       const passages = detail.reader_passages?.length ? detail.reader_passages : detail.blocks
       const blocks = passages.map(block => {
         const ids = [...new Set([`reading-${block.key}`, ...block.anchors])]
@@ -203,20 +202,20 @@ export async function globalPublic(request: Request) {
           .map(anchor => `<span id="${anchor}"></span>`).join('')
         return ids + paragraph(block.text)
       }).join('')
-      return globalPage(path, detail.chapter.title, source(blocks || paragraph(detail.chapter.intro), detail.translation_status) + links(t('scenes'), detail.scenes),
+      return renderGlobalPage(settings, path, detail.chapter.title, source(blocks || paragraph(detail.chapter.intro), detail.translation_status) + links(settings, t('scenes'), detail.scenes),
         200, { path: parentPath, title: detail.work.title })
     }
-    const detail = await worldScene(work, slug, contentOrigin(), 'en')
+    const detail = await worldScene(work, slug, settings.contentOrigin, 'en')
     const chapterPath = localizedPath(detail.chapter.href)
     const anchor = detail.return_to?.href.split('#')[1]
     const returnPath = chapterPath && anchor && /^passage-[a-z0-9-]+$/.test(anchor)
       ? chapterPath + '#' + anchor : chapterPath
-    return globalPage(path, detail.scene.title, image(detail.scene.image, true) + source(paragraph(detail.scene.text), detail.translation_status) +
+    return renderGlobalPage(settings, path, detail.scene.title, image(settings, detail.scene.image, true) + source(paragraph(detail.scene.text), detail.translation_status) +
       (returnPath ? `<p><a href="${returnPath}">${t('chapter')}</a></p>` : '') +
-      links(t('characters'), detail.scene_cast.map(c => ({ href: c.href, title: c.name, image: c.portrait }))),
+      links(settings, t('characters'), detail.scene_cast.map(c => ({ href: c.href, title: c.name, image: c.portrait }))),
       200, { path: parentPath, title: detail.work.title })
   } catch (error) {
-    if (error instanceof KnowledgeError && error.status === 404) return globalPage(path, t('missing'), '', 404)
+    if (error instanceof KnowledgeError && error.status === 404) return renderGlobalPage(settings, path, t('missing'), '', 404)
     console.error('Global catalog read failed', error)
     return new Response(t('unavailable') + '\n', {
       status: 503, headers: { 'Cache-Control': 'no-store', 'Retry-After': '60', 'Content-Type': 'text/plain; charset=utf-8' },
