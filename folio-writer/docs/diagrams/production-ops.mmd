@@ -1,0 +1,40 @@
+flowchart LR
+    USERS["读者 · H5 / iOS"]
+    subgraph CF["Cloudflare"]
+        DNS["DNS · 公网 HTTPS"]
+        WORKER["图片 Worker"]
+        R2[("私有 R2 · WebP / PDF")]
+        DNS -->|"img.folio.example"| WORKER
+        WORKER -->|"命中对象"| R2
+    end
+    subgraph HZ["杭州 · 公网入口"]
+        EDGE["Tunnel · Nginx 静态站点"]
+    end
+    subgraph GZ["广州 · 业务与数据"]
+        PUBLIC["Nginx · 公开读取"]
+        API["Reader API · Gin"]
+        IMAGE["图片服务 · 原图与变换"]
+        DB[("PostgreSQL · 读者库 / 制作库")]
+        JOBS["systemd · 制作、发布、导出"]
+        PUBLIC --> API
+        API --> DB
+        JOBS --> DB
+        JOBS --> IMAGE
+    end
+    USERS --> DNS
+    DNS -->|"www.folio.example"| EDGE
+    WORKER -->|"回源"| EDGE
+    EDGE -->|"匿名读 · TCP 80 上的 TLS"| PUBLIC
+    EDGE -->|"登录 / iOS / 支付 · Mesh"| API
+    EDGE -->|"图片回源 · Mesh"| IMAGE
+    JOBS -->|"发布 WebP"| R2
+%% USERS | H5 和 iOS 使用正式读者业务入口。 | docs/部署架构.md
+%% 历史来源 DNS | deploy/cloudflare/README.md
+%% 历史来源 WORKER | deploy/cloudflare/published-images/worker.mjs
+%% 历史来源 R2 | deploy/cloudflare/published-images/README.md
+%% 历史来源 EDGE | deploy/gateway/nginx/routes.conf
+%% 历史来源 PUBLIC | deploy/origin/public-read.conf.template
+%% 历史来源 API | deploy/origin/README.md
+%% 历史来源 IMAGE | apps/image/README.md
+%% 历史来源 DB | deploy/origin/README.md
+%% 历史来源 JOBS | apps/sync/ops/production/folio-episode-dispatch.timer

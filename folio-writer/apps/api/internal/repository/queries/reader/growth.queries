@@ -1,0 +1,21 @@
+-- name: RecordEvent
+WITH actor AS (
+ SELECT r.id,s.analytics_ref,s.issued_at,r.created_at
+ FROM reader_sessions s JOIN reader_identities r ON r.id=s.reader_id
+ WHERE s.digest=$1 AND s.expires_at>now()
+), events AS (
+ SELECT $2::uuid AS id,$5::text AS name,now() AS at UNION ALL
+ SELECT analytics_ref,'login_complete',issued_at FROM actor
+ WHERE issued_at BETWEEN greatest(now()-interval '5 minutes',$16::timestamptz) AND now()
+ UNION ALL
+ SELECT gen_random_uuid(),'signup_complete',created_at FROM actor
+ WHERE issued_at=created_at AND issued_at BETWEEN greatest(now()-interval '5 minutes',$16::timestamptz) AND now()
+)
+INSERT INTO reader_events(event_id,anonymous_id,session_id,user_id,event_name,page_type,work_id,content_id,
+ source,medium,campaign,device_type,environment,traffic_type,milestone,event_time)
+SELECT id,$3,$4,(SELECT actor.id FROM actor),name,$6,$7,$8,$9,$10,$11,$12,$13,$14,
+ CASE WHEN name=$5 THEN $15::smallint ELSE 0 END,at FROM events
+ON CONFLICT DO NOTHING RETURNING event_name
+
+-- name: ExpireEvents
+DELETE FROM reader_events WHERE event_time < now()-interval '90 days'

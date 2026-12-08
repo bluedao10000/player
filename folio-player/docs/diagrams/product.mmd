@@ -1,0 +1,27 @@
+flowchart TB
+    discovery["首页发现 · 作品搜索"] -->|选择版本| world["作品世界 · 可读范围"]
+    world --> cast["角色与出场章节"]
+    cast --> chapter["章节正文与插画"]
+    chapter --> scene["场景与在场人物"]
+    scene -->|回到原段| chapter
+    chapter -->|原创故事| play["预设剧情"]
+    play -.-> future["待开发 · 自由多轮角色扮演"]
+    catalog["作品知识库"] -->|提供已发布内容| world
+    discovery --> shelf["我的 · 跨设备书架与进度"]
+    shelf -->|继续阅读| chapter
+    catalog -->|已验收且登记上线| release["正式站自动发布"]
+    release -->|H5 与原生 iOS| world
+    catalog --> safeguard["制作数据每日备份与恢复校验"]
+    classDef pending fill:#f4eaf2,stroke:#926581,stroke-dasharray:5 4
+    class future pending
+%% discovery | 从首页作品栏或别名搜索确定要读的作品版本。 | apps/web/src/features/post/editorial.tsx
+%% world | 读取作品关系图和当前连续完成的集数。 | apps/api/internal/handler/knowledge/world_api.go
+%% cast | 角色页按作品版本列出人物实际出场的章节。 | apps/web/src/features/worlds/pages.tsx
+%% chapter | 定稿正文保存章节 slug、段落与插图的稳定锚点。 | apps/api/internal/service/knowledge/acceptance.go
+%% scene | 场景携带 return_to.href，可以回到故事中对应的段落。 | apps/api/internal/handler/knowledge/world_api.go
+%% play | 原创故事有预设行动，进度与收藏保存在浏览器。 | apps/web/src/features/post/roleplay-controls.tsx
+%% future | 预设分支之外的开放多轮剧情仍待实现。 | docs/产品架构.md
+%% catalog | 目录、已清洗身份、作品世界和范围定稿在 PostgreSQL 中分别建模。 | database/migrations/init.sql
+%% shelf | 访客可以保留本机进度，登录后按读者选择同步书架。 | apps/ios/Folio/ReaderAccount.swift
+%% release | 投递回执区分制作库验收和正式站已验证，H5 与 iOS 复用定稿正文与入选图。 | https://github.com/bluedao10000/player/blob/70e3d8bf0e525b6584d3f9e2c7f89bc43e3fe8ad/apps/sync/cmd/reader-release/send.go
+%% safeguard | 运营可以按最近七份成功快照恢复制作数据，任务状态在备份集群查看。 | deploy/pg-backup/backup.sh

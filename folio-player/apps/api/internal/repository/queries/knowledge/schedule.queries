@@ -1,0 +1,98 @@
+-- name: MatchEdition
+SELECT EXISTS(SELECT FROM work_worlds w JOIN works k ON k.id=w.work_id
+   JOIN work_sources s ON s.work_id=k.id WHERE w.slug=$1 AND s.provider=$2 AND s.external_id=$3 AND k.type=$4 AND k.season_year=$5)
+
+-- name: SavePolicy
+INSERT INTO episode_policies VALUES($1,$2,$3,$4,$5,$6,$7) ON CONFLICT(world_slug) DO UPDATE SET
+   first_episode=excluded.first_episode,last_episode=excluded.last_episode,priority=excluded.priority,
+   max_episodes=excluded.max_episodes,token_budget=excluded.token_budget,reserve_tokens=excluded.reserve_tokens
+
+-- name: PauseUnadmittedTopics
+UPDATE research_topics t SET enabled=false FROM episode_plans p WHERE t.id=p.topic AND p.world_slug=$1
+    AND NOT EXISTS(SELECT FROM scope_heads WHERE topic=p.topic AND published IS NOT NULL)
+    AND NOT EXISTS(SELECT FROM episode_admissions WHERE topic=p.topic)
+    AND NOT EXISTS(SELECT FROM research_runs WHERE topic=p.topic)
+
+-- name: AdmitEpisode
+WITH next AS (SELECT topic,reserve_tokens FROM episode_policy_queue WHERE status_code='awaiting_admission'
+    ORDER BY priority DESC,number,world_slug LIMIT 1), admitted AS (
+    INSERT INTO episode_admissions(topic,reserve_tokens) SELECT * FROM next ON CONFLICT DO NOTHING RETURNING topic)
+    UPDATE research_topics SET enabled=true FROM admitted WHERE id=admitted.topic
+
+-- name: LockCaptureQueue
+SELECT pg_advisory_xact_lock(82045126)
+
+-- name: ExpireCaptureLeases
+UPDATE episode_capture_attempts SET finished_at=now(),error='采集租约到期' WHERE finished_at IS NULL AND started_at<now()-interval '10 minutes'
+
+-- name: ClaimCaptureLease
+WITH next AS (SELECT p.* FROM episode_plans p JOIN research_topics t ON t.id=p.topic
+    LEFT JOIN episode_policies pol ON pol.world_slug=p.world_slug LEFT JOIN scope_heads h ON h.topic=p.topic
+    LEFT JOIN episode_source_captures c ON c.topic=p.topic
+    WHERE t.enabled AND h.published IS NULL
+    AND NOT EXISTS (SELECT FROM episode_request_specs s JOIN episode_production_requests r ON r.id=s.request_id
+    WHERE s.world_slug=p.world_slug AND s.number=p.number AND r.operator_paused) AND (c.topic IS NULL OR c.spec<>p.spec OR c.captured_at<now()-interval '12 hours')
+    AND NOT EXISTS (SELECT FROM research_runs WHERE topic=p.topic AND stage='ready' AND policy=t.policy)
+    AND NOT EXISTS(SELECT FROM episode_capture_attempts a WHERE a.topic=p.topic AND (a.finished_at IS NULL OR a.finished_at>now()-interval '15 minutes'))
+    ORDER BY pol.priority DESC NULLS LAST,p.number,p.world_slug LIMIT 1), lease AS (
+    INSERT INTO episode_capture_attempts(topic) SELECT topic FROM next RETURNING id)
+    SELECT jsonb_build_object('lease',lease.id,'world',next.world_slug,'spec',next.spec) FROM next,lease
+
+-- name: InspectPlanInventory
+WITH candidate AS (SELECT * FROM episode_production_requests WHERE stage='inventory' AND NOT operator_paused AND (paused_reason IS NULL OR paused_reason IN ('缺少有效作品盘点','范围内没有已确认的分集缺口')) ORDER BY created_at LIMIT 1 FOR UPDATE SKIP LOCKED),
+inventory AS (SELECT works FROM episode_inventory_snapshots WHERE checked_at>=now()-interval '48 hours' ORDER BY checked_at DESC LIMIT 1),
+scope AS (SELECT r.id,w.item,ARRAY(SELECT n FROM generate_series(r.first_episode,r.last_episode)n
+WHERE w.item->'missing' @> to_jsonb(ARRAY[n])
+AND NOT EXISTS (SELECT FROM visible_reader_scopes p WHERE p.world_slug=r.world AND n BETWEEN p.first_episode AND p.last_episode)
+AND NOT EXISTS (SELECT FROM work_worlds ww JOIN work_chapters cc ON cc.v=ww.version_id WHERE ww.slug=r.world AND cc.episode=n)
+ORDER BY n) AS gaps FROM candidate r
+LEFT JOIN LATERAL (SELECT item FROM inventory,jsonb_array_elements(works)item WHERE item->>'slug'=r.world)w ON true)
+UPDATE episode_production_requests r SET gaps=s.gaps,updated_at=now(),
+stage=CASE WHEN s.item IS NULL OR cardinality(s.gaps)=0 THEN 'blocked' ELSE 'planning' END,
+paused_reason=CASE WHEN s.item IS NULL THEN '缺少有效作品盘点' WHEN cardinality(s.gaps)=0 THEN '范围内没有已确认的分集缺口' END
+FROM scope s WHERE r.id=s.id AND r.paused_reason IS DISTINCT FROM 'token_limit_reached'
+
+-- name: ClaimPlanDraft
+WITH job AS (SELECT * FROM episode_production_requests WHERE stage='planning' AND NOT operator_paused AND paused_reason IS NULL ORDER BY created_at LIMIT 1 FOR UPDATE SKIP LOCKED),
+reservation AS MATERIALIZED (SELECT job.*,gen_random_uuid() AS call FROM job),
+claimed AS (SELECT *,reserve_episode_call(id,call,'planning',16000) AS ok FROM reservation)
+SELECT id,revision,call,gaps,jsonb_build_object('world',world,'gaps',gaps,'production_policy',production_policy,'instructions',
+(SELECT jsonb_agg(instruction ORDER BY revision) FROM episode_plan_messages WHERE request_id=id))
+FROM claimed WHERE ok
+
+-- name: MarkPlanDrafting
+UPDATE episode_production_requests SET stage='drafting_plan',updated_at=now() WHERE id=$1
+
+-- name: SettlePlanDraft
+SELECT settle_episode_call($1,$2,$3)
+
+-- name: SavePlanDraft
+UPDATE episode_production_requests SET stage=$3,plan_brief=$4,updated_at=now()
+WHERE id=$1 AND revision=$2 AND stage='drafting_plan'
+
+-- name: ReserveSubject
+SELECT CASE WHEN split_part($1::text,':',1)='media' AND EXISTS (
+ SELECT FROM companion_media_orders o WHERE o.slot::text=split_part($1,':',2)
+) THEN 'unmanaged' ELSE reserve_episode_subject($1,$2,$3,$4) END
+
+-- name: ResumeBudgetWait
+WITH candidate AS (
+ SELECT c.slot,c.round,s.step,s.attempt FROM episode_request_specs p JOIN episode_production_requests r ON r.id=p.request_id
+ JOIN episode_art_jobs j ON j.world_slug=p.world_slug AND j.kind='scene' AND j.slug=p.spec->>'sceneSlug'
+ JOIN media_candidates c ON c.art_job=j.id
+ JOIN LATERAL (SELECT step,attempt,error FROM media_steps WHERE slot=c.slot AND round=c.round ORDER BY started_at DESC LIMIT 1)s ON s.error=c.reason
+ WHERE c.stage='failed' AND c.reason='分集预算未获预留 HTTP 429' AND r.paused_reason IS NULL
+ AND NOT EXISTS (SELECT FROM companion_media_orders o WHERE o.slot=c.slot)
+ AND NOT r.operator_paused AND r.reserved=0 AND s.attempt<100
+ AND r.token_limit-r.consumed>=CASE WHEN s.step IN ('review','recheck') THEN 1024 ELSE 16000 END
+ ORDER BY c.updated_at LIMIT 1 FOR UPDATE OF c SKIP LOCKED)
+UPDATE media_candidates c SET stage=k.step,attempt=k.attempt+1,reason='',updated_at=now()
+FROM candidate k WHERE c.slot=k.slot AND k.step IN ('generate','review','recheck')
+
+-- name: CompleteReleasedPlans
+UPDATE episode_production_requests r SET stage='published',updated_at=now()
+WHERE stage='executing' AND reserved=0 AND cardinality(gaps)>0 AND NOT EXISTS (
+ SELECT FROM unnest(r.gaps)n WHERE NOT EXISTS (
+ SELECT FROM episode_request_specs s JOIN episode_plans p ON p.world_slug=s.world_slug AND p.number=s.number
+ JOIN reader_release_attempts receipt ON receipt.topic=p.topic AND receipt.target_id IS NOT NULL
+ WHERE s.request_id=r.id AND s.number=n))

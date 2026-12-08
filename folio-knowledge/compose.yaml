@@ -1,0 +1,50 @@
+name: folio-knowledge
+x-database: &database
+  DATABASE_URL: postgresql:///?sslmode=disable
+  PGHOST: postgres
+  PGUSER: knowledge
+  PGDATABASE: story_knowledge
+  PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+  KNOWLEDGE_ARCHIVE_DIR: /var/lib/knowledge/archive
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: story_knowledge
+      POSTGRES_USER: knowledge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U knowledge -d story_knowledge"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  sync:
+    build: {context: ., dockerfile: apps/sync/Dockerfile}
+    image: ${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}
+    environment:
+      <<: *database
+      OPS_NODE_NAME: knowledge
+      KNOWLEDGE_RESEARCH_URL: http://agent:4312
+      EPISODE_BUDGET_BIND: 0.0.0.0:14328
+    volumes:
+      - archive:/var/lib/knowledge/archive
+      - ${KNOWLEDGE_EXPORT_DIR:-./.local/releases}:/exports
+    depends_on:
+      postgres: {condition: service_healthy}
+  agent:
+    image: ${FOLIO_AGENT_IMAGE:-folio-agent:0.1.0}
+    environment:
+      FOLIO_AGENT_PROFILE: producer
+      AGENT_HOST: 0.0.0.0
+      AGENT_DB_PATH: /state/agent.sqlite
+      EPISODE_BUDGET_URL: http://sync:14328
+    env_file:
+      - path: .agent.env
+        required: false
+    volumes: [agent-state:/state, media:/media]
+volumes:
+  data:
+  archive:
+  agent-state:
+  media:

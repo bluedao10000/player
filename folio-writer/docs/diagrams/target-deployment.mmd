@@ -1,0 +1,43 @@
+flowchart TB
+  reader["公网 H5 / iOS / 支付通知"] -->|HTTPS 443| edge["DNS · www 与 img"]
+  subgraph edgeHost["入口节点 · 无业务数据"]
+    gw["Nginx · 双域名及 API 白名单"] --> site["静态 HTML / JS / CSS"]
+  end
+  edge -->|HTTPS| gw
+  subgraph originHost["业务节点 · 私有业务主节点"]
+    origin["Mesh 连接器 · 按来源和端口放行"]
+    origin --> web["Reader API · 认证、支付与 iOS"]
+    web -->|Docker DNS| api["Gin · 读者 API"]
+    origin -->|只读 API| api
+    api --> readerdb[("PostgreSQL · 读者库")]
+    origin -->|公开图及签名读取| image["Axum / libvips · 图片卷"]
+    sync["Sync · 研究、媒体验收及受限发布"] --> proddb[("PostgreSQL · 制作库")]
+    sync -->|定稿事务| readerdb
+    sync --> pi["Agent / Pi Durable · 检查点"]
+    pi -->|授权读写| image
+    pi --> domestic["国内模型出口"]
+  end
+  gw -->|私有 Mesh · 三个后端端口| origin
+  web -->|历史订单兼容| legacy["Folio 账户站"]
+  pi -->|Mesh · 双向 TLS| media["媒体节点 · Model Gateway"]
+  media -->|HTTPS · 供应商密钥| provider["境外模型供应商"]
+  backup["局域网 K3s · 异机恢复校验"] -->|Mesh · 只读导出| proddb
+  backup -->|读者库快照| readerdb
+  backup -->|Mesh · 只读备份包| image
+%% 历史来源 reader | deploy/gateway/nginx/routes.conf
+%% edge | 公开原件与静态资源遵循源缓存头，预览与签名请求绕过缓存。 | docs/部署架构.md
+%% site | 静态目录随同一 Nginx 镜像交付。 | apps/web/Dockerfile
+%% 历史来源 gw | deploy/gateway/nginx/routes.conf
+%% 历史来源 origin | deploy/gateway/mesh/reader-origin.conf.template
+%% 历史来源 web | deploy/origin/compose.yaml
+%% api | 公开查询由 Gin 连接读者库，管理路由仅供内网。 | apps/api/internal/router/api.go
+%% 历史来源 readerdb | deploy/origin/README.md
+%% 历史来源 image | apps/image/compose.yaml
+%% 历史来源 sync | apps/sync/ops/reader-release/README.md
+%% 历史来源 proddb | deploy/pg-backup/source-grants.psql
+%% pi | 检查点、素材与用量待送回执随任务迁移。 | https://github.com/bluedao10000/player/blob/70e3d8bf0e525b6584d3f9e2c7f89bc43e3fe8ad/apps/agent/src/model-api.ts
+%% domestic | 通过原有模型配置对接国内路由。 | https://github.com/bluedao10000/player/blob/70e3d8bf0e525b6584d3f9e2c7f89bc43e3fe8ad/apps/agent/src/model-api.ts
+%% legacy | 历史 Folio 订单使用旧账户站验签。 | apps/web/src/routes/api.billing.alipay.notify.ts
+%% 历史来源 media | deploy/model-gateway/mesh-ingress.conf.template
+%% provider | 供应商凭据由媒体节点模型服务管理。 | docs/部署架构.md
+%% 历史来源 backup | apps/image/ops/backup.sh

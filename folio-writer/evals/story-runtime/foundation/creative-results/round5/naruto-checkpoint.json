@@ -1,0 +1,27 @@
+{
+  "mainBranch": "c3744ecc-5525-4c09-8396-7dba4b3fab24",
+  "forkBranch": "a340ae1a-019e-4ca8-bbf8-6c10eb70a4b0",
+  "committedTurn": "b94f0bf1-270e-48ac-b127-769249812116",
+  "mainRevisionAfterFailedContinuation": 1,
+  "committedSceneSHA256": "2004e010095611e02d8ce2d1d1dd4a6ee5d87224b344aba12135d204ffc1de32",
+  "forkRevision": 0,
+  "forkStateSHA256": "681f62d151d86d309d0e457ad6cf068cd21a568e909ec138c0b3463560ba0ba9",
+  "rollbacks": [
+    {
+      "sourceRevision": 1,
+      "newBranch": "ace4d193-e0a7-4256-ac63-e4c3eaba0a03",
+      "newRevision": 0,
+      "stateSHA256": "681f62d151d86d309d0e457ad6cf068cd21a568e909ec138c0b3463560ba0ba9",
+      "replayedIdentically": true
+    },
+    {
+      "sourceRevision": 0,
+      "newBranch": "fecd7f1a-45fc-4cd9-a96a-70f4d27571f9",
+      "newRevision": 0,
+      "stateSHA256": "8b82eee994d1702a02b1175b0ee533e7b153d14e06bcb4c7ed64ec8206ab989f",
+      "replayedIdentically": true
+    }
+  ],
+  "mainStateSHA256": "681f62d151d86d309d0e457ad6cf068cd21a568e909ec138c0b3463560ba0ba9",
+  "mainUnchangedAfterRollbacks": true
+}

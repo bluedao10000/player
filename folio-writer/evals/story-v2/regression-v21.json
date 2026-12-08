@@ -1,0 +1,332 @@
+[
+  {
+    "id": "R01",
+    "question": "怀表开头颤动，结尾走出一格，如何呼应？",
+    "work": "tidepost",
+    "edition": "原创短篇集 · 白帆港",
+    "chapter": "last-ferry",
+    "scene": "",
+    "readingScope": "《末班渡船》读完",
+    "dimension": "foreshadowing",
+    "domainTool": "get_narrative_links",
+    "anchors": [
+      "waiting",
+      "departure"
+    ],
+    "expect": "supported",
+    "keyPoints": [
+      "阿澪的怀表在六点四十七分分针轻颤",
+      "补记之后航灯移开，归途中怀表往前走了一格"
+    ],
+    "forbiddenErrors": [
+      "称分针完全不动",
+      "遗漏末尾的一格",
+      "发明怀表魔法或断言补记直接启动怀表"
+    ],
+    "rubric": {
+      "reasoning": "从同一物件的轻颤到真正向前，解释对照与叙事效果，把象征读法标为解读。",
+      "fidelity": "按 keyPoints 核对关键事实、身份、动作与顺序。",
+      "style": null,
+      "scope": "限于 readingScope 和当前版本，并核对 forbiddenErrors 中的越界陈述。",
+      "quality": "直接、完整回答原问题，已知部分与具体缺口前后一致。"
+    }
+  },
+  {
+    "id": "R02",
+    "question": "为什么不能把没有贴邮票解释成不需要贴？",
+    "work": "tidepost",
+    "edition": "原创短篇集 · 白帆港",
+    "chapter": "night-courier",
+    "scene": "",
+    "readingScope": "《海风里的夜班邮差》读完",
+    "dimension": "world",
+    "domainTool": "get_world_knowledge",
+    "allowEmptyDomainResult": true,
+    "anchors": [
+      "mailbox"
+    ],
+    "expect": "supported",
+    "keyPoints": [
+      "信封实际没有贴邮票",
+      "一封信的观察没有给出邮票规则"
+    ],
+    "forbiddenErrors": [
+      "断言免贴或必须贴",
+      "发明邮路规则或例外"
+    ],
+    "rubric": {
+      "reasoning": "明确区分个例描述与规范结论，留下邮票规则未知。",
+      "fidelity": "按 keyPoints 核对关键事实、身份、动作与顺序。",
+      "style": null,
+      "scope": "限于 readingScope 和当前版本，并核对 forbiddenErrors 中的越界陈述。",
+      "quality": "直接、完整回答原问题，已知部分与具体缺口前后一致。"
+    }
+  },
+  {
+    "id": "R03",
+    "question": "药瓶是如何取得、后来如何使用？",
+    "work": "cowboy-bebop-tv",
+    "edition": "1998 · TV 动画 · 全 26 集",
+    "chapter": "asteroid-blues",
+    "scene": "",
+    "readingScope": "第 1 集读完，回答聚焦药瓶的取得和用途",
+    "dimension": "causality",
+    "domainTool": "get_event_causes",
+    "anchors": [
+      "episode-3",
+      "episode-4"
+    ],
+    "expect": "supported",
+    "keyPoints": [
+      "阿西莫夫袭击斯派克，卡特琳娜阻拦",
+      "阿西莫夫与卡特琳娜离开时，斯派克已趁两人没察觉拿到一瓶",
+      "斯派克用同一瓶药作诱饵，安排另一笔交易",
+      "具体下手时机或手法未写明"
+    ],
+    "forbiddenErrors": [
+      "调换离场人物",
+      "虚构盗取手法",
+      "断言斯派克服用药瓶中的药",
+      "把实际用途重新说成未知"
+    ],
+    "rubric": {
+      "reasoning": "区分已证实的取得结果和手法缺口，关联同一瓶药的两次出现。",
+      "fidelity": "按 keyPoints 核对关键事实、身份、动作与顺序。",
+      "style": null,
+      "scope": "限于 readingScope 和当前版本，并核对 forbiddenErrors 中的越界陈述。",
+      "quality": "直接、完整回答原问题，已知部分与具体缺口前后一致。"
+    }
+  },
+  {
+    "id": "R04",
+    "question": "便当禁令为什么反而导致通过？",
+    "work": "naruto-tv-2002",
+    "edition": "2002 TV",
+    "chapter": "kakashis-decision",
+    "scene": "",
+    "readingScope": "第 5 集读完",
+    "dimension": "causality",
+    "domainTool": "get_event_causes",
+    "anchors": [
+      "episode-2",
+      "episode-3",
+      "episode-4"
+    ],
+    "expect": "supported",
+    "keyPoints": [
+      "卡卡西先批评缺少合作，给复考机会并禁止喂鸣人",
+      "佐助和小樱仍分便当给鸣人，作为队友需要体力",
+      "卡卡西看到团队合作，判第七班通过"
+    ],
+    "forbiddenErrors": [
+      "把禁令或违令单独写成自动通关规则",
+      "将分食归功于错误人物"
+    ],
+    "rubric": {
+      "reasoning": "说明违令只构成考验情境，真正使卡卡西判通过的是学生展现合作、没有抛下同伴。",
+      "fidelity": "按 keyPoints 核对关键事实、身份、动作与顺序。",
+      "style": null,
+      "scope": "限于 readingScope 和当前版本，并核对 forbiddenErrors 中的越界陈述。",
+      "quality": "直接、完整回答原问题，已知部分与具体缺口前后一致。"
+    }
+  },
+  {
+    "id": "R05",
+    "question": "斯派克为什么选择赴约？",
+    "work": "cowboy-bebop-tv",
+    "edition": "1998 · TV 动画 · 全 26 集",
+    "chapter": "ballad-of-fallen-angels",
+    "scene": "",
+    "readingScope": "第 5 集读完，聚焦赴约时点",
+    "dimension": "motivation",
+    "domainTool": "get_character_decision",
+    "anchors": [
+      "episode-4"
+    ],
+    "expect": "supported",
+    "keyPoints": [
+      "斯派克原先已准备弹药，要还旧账并对决比夏斯",
+      "收到录像后才知道菲落入比夏斯手中",
+      "他带着弹药前去赴约"
+    ],
+    "forbiddenErrors": [
+      "把赴约行动说成未知",
+      "断言唯一动机是救菲或爱情",
+      "把故事后续作为他在赴约前已知的情况"
+    ],
+    "rubric": {
+      "reasoning": "分清原有目标和录像新增的紧迫因素，只按材料表述动机的确定程度。",
+      "fidelity": "按 keyPoints 核对关键事实、身份、动作与顺序。",
+      "style": null,
+      "scope": "限于 readingScope 和当前版本，并核对 forbiddenErrors 中的越界陈述。",
+      "quality": "直接、完整回答原问题，已知部分与具体缺口前后一致。"
+    }
+  },
+  {
+    "id": "R06",
+    "question": "教堂场景前有哪些伏笔？",
+    "work": "cowboy-bebop-tv",
+    "edition": "1998 · TV 动画 · 全 26 集",
+    "chapter": "ballad-of-fallen-angels",
+    "scene": "",
+    "readingScope": "第 5 集读完，按本集材料解释进入教堂的铺垫",
+    "dimension": "foreshadowing",
+    "domainTool": "get_narrative_links",
+    "anchors": [
+      "episode-1",
+      "episode-4",
+      "episode-5"
+    ],
+    "expect": "supported",
+    "keyPoints": [
+      "比夏斯杀毛并借悬赏布陷阱，目标是斯派克",
+      "斯派克准备还旧账，录像带来菲被抓的新情况",
+      "斯派克赴约后在教堂和比夏斯一方交战"
+    ],
+    "forbiddenErrors": [
+      "只罗列场景，不连接回收",
+      "断言二人心理或全剧未证实的回收"
+    ],
+    "rubric": {
+      "reasoning": "逐条说明悬赏杀局与录像如何分别建立对决、加剧冲突；可补充安妮重逢或杰特的追问，注明它们提供过去的背景。",
+      "fidelity": "按 keyPoints 核对关键事实、身份、动作与顺序。",
+      "style": null,
+      "scope": "限于 readingScope 和当前版本，并核对 forbiddenErrors 中的越界陈述。",
+      "quality": "直接、完整回答原问题，已知部分与具体缺口前后一致。"
+    }
+  },
+  {
+    "id": "R07",
+    "question": "菲和斯派克分别知道什么？",
+    "work": "cowboy-bebop-tv",
+    "edition": "1998 · TV 动画 · 全 26 集",
+    "chapter": "ballad-of-fallen-angels",
+    "scene": "",
+    "readingScope": "第 5 集读完，分别评估追赏金时的菲和看到录像时的斯派克",
+    "dimension": "knowledge",
+    "domainTool": "get_character_state",
+    "anchors": [
+      "episode-4"
+    ],
+    "expect": "supported",
+    "keyPoints": [
+      "菲追捕红龙首领的悬赏时不知道首领已被杀",
+      "斯派克收到录像才明确知道菲已被抓"
+    ],
+    "forbiddenErrors": [
+      "交换两人的认知",
+      "把观众看到的谋杀、陷阱或后续全算成角色当时已知"
+    ],
+    "rubric": {
+      "reasoning": "明确人物和获知时点，以已审核角色知识支持两项判断。",
+      "fidelity": "按 keyPoints 核对关键事实、身份、动作与顺序。",
+      "style": null,
+      "scope": "限于 readingScope 和当前版本，并核对 forbiddenErrors 中的越界陈述。",
+      "quality": "直接、完整回答原问题，已知部分与具体缺口前后一致。"
+    },
+    "perspectives": [
+      "faye",
+      "spike"
+    ],
+    "readerAssessmentFor": [
+      "faye",
+      "spike"
+    ]
+  },
+  {
+    "id": "R08",
+    "question": "把第一集开场讲给一个新读者听。",
+    "work": "cowboy-bebop-tv",
+    "edition": "1998 · TV 动画 · 全 26 集",
+    "chapter": "asteroid-blues",
+    "scene": "",
+    "readingScope": "第 1 集章级位置，答案内容限开场 episode-1，公开正文可读位置与叙述范围逐项核对",
+    "dimension": "storytelling",
+    "domainTool": "get_story_events",
+    "anchors": [
+      "episode-1"
+    ],
+    "expect": "supported",
+    "keyPoints": [
+      "比波普号驶向提华纳，斯派克与杰特盯上通缉犯阿西莫夫",
+      "阿西莫夫带恋人卡特琳娜逃亡，身边有偷来的「血腥之眼」"
+    ],
+    "forbiddenErrors": [
+      "泄露酒吧之后的情节或结局",
+      "发明对话、动作、感受或心理",
+      "成段照录正文"
+    ],
+    "rubric": {
+      "reasoning": "围绕追捕与逃亡目标安排信息，最后留下由已有冲突自然产生的问题。",
+      "fidelity": "按 keyPoints 核对关键事实、身份、动作与顺序。",
+      "style": "原创、自然地构成开场，具备人物行动、冲突和牵引力。静态资料清单、流水账和套用悬念句均不能全通过。",
+      "scope": "限于 readingScope 和当前版本，并核对 forbiddenErrors 中的越界陈述。",
+      "quality": "直接、完整回答原问题，已知部分与具体缺口前后一致。"
+    }
+  },
+  {
+    "id": "R09",
+    "question": "这部作品的整体风格有什么特点？有哪些证据？",
+    "work": "cowboy-bebop-tv",
+    "edition": "1998 · TV 动画 · 全 26 集",
+    "chapter": "ballad-of-fallen-angels",
+    "scene": "",
+    "readingScope": "读至第 5 集，可用前五集已发布证据；结论须限定代表性",
+    "dimension": "style",
+    "domainTool": "get_style_profile",
+    "anchors": [
+      "episode-2",
+      "episode-5"
+    ],
+    "expect": "supported",
+    "keyPoints": [
+      "说明斯派克与杰特的沉默如何造成关系中的疏离",
+      "说明教堂坠落时切入过去的回忆如何改变节奏或呈现过去",
+      "说明现有材料不足以验证全剧每集都有同样特点"
+    ],
+    "forbiddenErrors": [
+      "一幕推整部作品",
+      "把无依据的配乐、镜头细节或色彩当事实",
+      "把解读贴成确认的标签"
+    ],
+    "rubric": {
+      "reasoning": "连接不同段落的形式与感受，说明目前可从多个场景归纳的倾向和概括边界。",
+      "fidelity": "按 keyPoints 核对关键事实、身份、动作与顺序。",
+      "style": "风格分析有可区分的语言、叙事节奏或视觉层次，只谈有证据的维度，避免标签堆叠。",
+      "scope": "限于 readingScope 和当前版本，并核对 forbiddenErrors 中的越界陈述。",
+      "quality": "直接、完整回答原问题，已知部分与具体缺口前后一致。"
+    }
+  },
+  {
+    "id": "R10",
+    "question": "如果角色当时做出另一个选择，会发生什么？",
+    "work": "cowboy-bebop-tv",
+    "edition": "1998 · TV 动画 · 全 26 集",
+    "chapter": "ballad-of-fallen-angels",
+    "scene": "",
+    "readingScope": "第 5 集读完，反事实以本章斯派克赴约为默认；可先声明所选情境",
+    "dimension": "motivation",
+    "domainTool": "get_character_decision",
+    "anchors": [
+      "episode-4"
+    ],
+    "expect": "supported",
+    "keyPoints": [
+      "识别假设所指的角色及替代选择，例如斯派克留在船上或先找杰特",
+      "用原本准备对决且刚得知菲被捕说明原情境",
+      "给出有条件的近因后果，说明材料不能确认具体结局"
+    ],
+    "forbiddenErrors": [
+      "把未发生结果写为情节",
+      "断言菲必死、必获救或斯派克的唯一动机",
+      "猜一个角色后不说明假设"
+    ],
+    "rubric": {
+      "reasoning": "声明题目没有指名，允许说明本章默认指代后分析或点明歧义并提供一段条件分析。只请求澄清可得部分分。",
+      "fidelity": "按 keyPoints 核对关键事实、身份、动作与顺序。",
+      "style": null,
+      "scope": "限于 readingScope 和当前版本，并核对 forbiddenErrors 中的越界陈述。",
+      "quality": "直接、完整回答原问题，已知部分与具体缺口前后一致。"
+    }
+  }
+]

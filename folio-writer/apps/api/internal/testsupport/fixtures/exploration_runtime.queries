@@ -1,0 +1,178 @@
+-- name: ExploreRuntimeRun
+SELECT run_id::text,engine,attempts,lease_owner::text,status,outcome,error_code,answer,finished_at IS NOT NULL,
+ used_web,presentation,lease_until,policy_version
+FROM exploration_turns WHERE client_id=$1
+
+-- name: ExpireExploreRuntimeLease
+UPDATE exploration_turns SET lease_until=clock_timestamp()-interval '1 second' WHERE run_id=$1 AND status='running'
+
+-- name: ExploreRuntimeReceipt
+SELECT status,error_code,finished_at IS NOT NULL FROM exploration_calls WHERE id=$1
+
+-- name: ExploreRuntimeQuota
+SELECT coalesce(sum(used),0) FROM reader_ai_daily_turns WHERE reader_id=$1
+
+-- name: SingleFreeCredit
+UPDATE reader_plans SET credits=1 WHERE id='free'
+
+-- name: ExploreRuntimeProgressReceipt
+INSERT INTO exploration_calls(run_id,attempt,tool,query,cards,status)
+VALUES ($1,$2,'report_progress','gather',$3::jsonb,'completed')
+
+-- name: ExploreRuntimeAbandonedPresentation
+UPDATE exploration_turns SET presentation='{"media":[],"bindings":[],"followUps":["abandoned"]}'::jsonb
+WHERE run_id=$1
+
+-- name: ExploreRuntimeListeners
+SELECT count(*) FROM pg_stat_activity
+WHERE application_name=$1 AND state='idle' AND query=$2
+
+-- name: ExploreSameEpisodeChapter
+UPDATE work_chapters SET episode=10 WHERE v=$1 AND slug='cb-chapter-2'
+
+-- name: ExploreSiblingEvidence
+WITH sourced AS (
+ UPDATE research_runs
+ SET documents='[{"id":"doc","episode":10,"url":"https://example.test/episode-10","locator":"fixture"}]'::jsonb,
+     claims='[{"episode":10,"cites":[{"id":"doc"}]}]'::jsonb
+ WHERE v=$1 AND topic='phase2-cowboy-10'
+ RETURNING id
+)
+UPDATE scope_acceptances a
+SET reader_copy='{"phase2-extension-10":[{"key":"fixture","text":"Same episode sibling evidence"}]}'::jsonb
+FROM sourced s WHERE a.research_run=s.id
+
+-- name: ReplaceExploreAcceptance
+WITH replacement AS (
+ INSERT INTO scope_acceptances(topic,v,rule,fingerprint,passed,checks,picks,edition_slug,
+  scope_first,scope_last,research_run,reader_copy)
+ SELECT topic,v,rule,'exploration-republish',passed,checks,picks,edition_slug,scope_first,scope_last,research_run,reader_copy
+ FROM scope_acceptances WHERE id=(SELECT published FROM scope_heads WHERE topic='phase2-cowboy-10')
+ RETURNING topic,id
+)
+UPDATE scope_heads h SET latest=r.id,published=r.id FROM replacement r WHERE h.topic=r.topic
+
+-- name: RemoveExploreRuntimeMigration
+ALTER TABLE exploration_calls DROP COLUMN attempt,DROP COLUMN finished_at,DROP COLUMN error_code;
+ALTER TABLE exploration_turns DROP COLUMN engine,DROP COLUMN policy_version,DROP COLUMN allow_spoilers,
+ DROP COLUMN request_hash,DROP COLUMN effective_chapter,DROP COLUMN effective_scene,DROP COLUMN frozen_members,
+ DROP COLUMN lease_owner,DROP COLUMN finished_at,DROP COLUMN event_seq,DROP COLUMN outcome,DROP COLUMN error_code,
+ DROP COLUMN used_web,DROP COLUMN presentation;
+DELETE FROM knowledge_migrations WHERE version='081.sql'
+
+-- name: InsertLegacyExploreTurn
+INSERT INTO exploration_turns(reader_id,work,session_id,client_id,version_id,question,chapter,scene,status,answer,reading_anchor)
+VALUES ($1,'tidepost',$2,$3,$4,$5,$6,$7,'completed',$8,$9)
+
+-- name: ExploreRuntimeModelCall
+SELECT outcome,request_id,response_id,resolved_model,input_tokens,output_tokens,
+ usage->'request_parameters'->>'reasoning_effort',usage->'request_parameters'->>'temperature'
+FROM model_calls WHERE subject=$1
+
+-- name: ExploreRuntimeModelOutcome
+SELECT outcome,finished_at IS NOT NULL FROM model_calls WHERE subject=$1
+
+-- name: ExploreRuntimeTools
+SELECT tool,status,cards,attempt,coalesce(error_code,''),finished_at IS NOT NULL
+FROM exploration_calls WHERE run_id=$1 AND tool<>'report_progress' ORDER BY id
+
+-- name: ExploreStreamKinds
+SELECT coalesce(array_agg(event_type ORDER BY seq),ARRAY[]::text[]) FROM exploration_turn_events WHERE run_id=$1
+
+-- name: ExploreStreamDeleteEvents
+DELETE FROM exploration_turn_events WHERE run_id=$1
+
+-- name: SeedCompanionStills
+INSERT INTO edition_reader_art(world_slug,kind,item_slug,image,caption,credit,source_sha256)
+VALUES
+ ('tidepost','scene','unstamped-letter','/art/phase3-mailbox.webp','Private fixture caption','Fixture',repeat('a',64)),
+ ('tidepost','scene','ferry-register','/art/phase3-ferry.webp','Private fixture caption','Fixture',repeat('b',64)),
+ ('tidepost','scene','phase3-late-scene','/art/phase3-late-scene.webp','Private fixture caption','Fixture',repeat('c',64)),
+ ('tidepost','chapter','night-courier','/art/phase3-full-cover.webp','Private fixture cover','Fixture',repeat('d',64)),
+ ('tidepost','chapter','unsent-letter','/art/phase3-unsent.webp','Private fixture caption','Fixture',repeat('e',64))
+
+-- name: SeedCompanionLateScene
+INSERT INTO work_scenes(v,slug,chapter,name,place,text,block,position,evidence)
+SELECT c.v,'phase3-late-scene','night-courier','岬角谜底','白帆港 · 红邮筒','黑珊瑚徽章落在她脚边。','departure',98,'editorial'
+FROM published_chapters c WHERE c.slug='night-courier'
+UNION ALL
+SELECT c.v,'phase3-shared-block','night-courier','暗钥藏处','白帆港 · 红邮筒','阿澪找到了暗钥。','mailbox',99,'editorial'
+FROM published_chapters c WHERE c.slug='night-courier'
+
+-- name: SeedCompanionPick
+WITH pair AS (
+ UPDATE research_runs SET
+  documents='[{"id":"doc","episode":1,"url":"https://example.test/episode-1","locator":"fixture"}]'::jsonb,
+  claims='[{"episode":1,"cites":[{"id":"doc"}]},{"episode":1,"cites":[{"id":"doc"}]},{"episode":1,"cites":[{"id":"doc"}]}]'::jsonb
+ WHERE v=$1 AND topic='bebop-tv-1998-01-02' RETURNING id
+)
+UPDATE scope_acceptances a SET
+ reader_copy='{"cb-chapter-1":[
+  {"key":"fixture","text":"A verified opening detail.","anchors":["passage-cb-scene-1"]},
+  {"key":"second","text":"A second detail."},
+  {"key":"final","text":"A final detail."}
+ ]}',
+ picks='[
+  {"slot":1,"round":1,"chapter":"cb-chapter-1","block":"fixture","image":"/art/phase3-opening-pick.webp"},
+  {"slot":2,"round":1,"chapter":"cb-chapter-1","block":"final","image":"/art/phase3-future-pick.webp"}
+ ]'
+FROM pair WHERE a.research_run=pair.id
+RETURNING a.id
+
+-- name: SeedCompanionPickSceneImage
+INSERT INTO edition_reader_art(world_slug,kind,item_slug,image,caption,credit,source_sha256)
+VALUES ('cowboy-bebop-tv','scene','cb-scene-1','/art/phase3-opening-scene.webp','Fixture caption','Fixture',repeat('a',64))
+
+-- name: SeedCompanionExtensionPick
+UPDATE scope_acceptances SET
+ reader_copy='{"phase2-extension-3":[
+  {"key":"arrival","text":"A verified opening detail."},
+  {"key":"reveal","text":"Extra A uncovers a hidden pocket watch.","anchors":["passage-phase2-extension-scene-3"]}
+ ]}',
+ picks='[
+  {"slot":1,"round":1,"chapter":"phase2-extension-3","block":"reveal","image":"/art/phase3-extension-reveal.webp"},
+  {"slot":2,"round":1,"chapter":"phase2-extension-3","block":"arrival","image":"/art/phase3-extension-opening.webp"}
+ ]'
+WHERE v=$1 AND topic='phase2-cowboy-3' RETURNING id
+
+-- name: SeedCompanionExtensionAppearance
+UPDATE episode_extensions SET people='[
+ {"slug":"phase2-extra-a","name":"Extra A","role":"Fixture role","beat":2},
+ {"slug":"spike","name":"斯派克","role":"Fixture role","beat":2}
+]' WHERE topic='phase2-cowboy-3'
+
+-- name: SeedCompanionRecurringPerson
+WITH person AS (
+ INSERT INTO work_characters(v,slug,name,role,position,evidence)
+ VALUES ($1,'spike','斯派克','Fixture role',1,'phase2-fixture')
+ ON CONFLICT (v,slug) DO UPDATE SET name=excluded.name
+ RETURNING v,slug
+), appearance AS (
+ INSERT INTO chapter_appearances(v,chapter,person,evidence)
+ SELECT v,'cb-chapter-1',slug,'phase2-fixture' FROM person
+ ON CONFLICT (v,chapter,person) DO UPDATE SET evidence=excluded.evidence
+ RETURNING v,person
+)
+INSERT INTO scene_appearances(v,chapter,scene,person,evidence)
+SELECT v,'cb-chapter-1','cb-scene-1',person,'phase2-fixture' FROM appearance
+ON CONFLICT DO NOTHING
+
+-- name: InsertStoryBranchSource
+INSERT INTO exploration_turns(reader_id,work,session_id,client_id,question,chapter,scene,version_id,status,answer,cards)
+VALUES($1,'tidepost',$2,$3,'来源','night-courier','',$4,'completed','读到了车票。',$5)
+
+-- name: RemoveCompanionPacksMigration
+ALTER TABLE exploration_turns DROP COLUMN pack_set_id, DROP COLUMN context_kind;
+ALTER TABLE exploration_sessions DROP COLUMN context_kind;
+DROP FUNCTION companion_topic_projection(jsonb);
+DROP VIEW companion_published_members;
+DROP TABLE companion_episode_packs, companion_pack_sets;
+DELETE FROM knowledge_migrations WHERE version='085.sql';
+
+-- name: CompanionRolePermissions
+SELECT has_table_privilege('reader_app','companion_pack_sets','SELECT')
+   AND has_table_privilege('reader_app','companion_episode_packs','SELECT')
+   AND has_column_privilege('reader_app','exploration_sessions','context_kind','UPDATE')
+   AND has_column_privilege('reader_app','exploration_turns','pack_set_id','INSERT')
+   AND NOT has_table_privilege('reader_app','companion_pack_sets','INSERT')
+WHERE EXISTS(SELECT FROM pg_roles WHERE rolname='reader_app')

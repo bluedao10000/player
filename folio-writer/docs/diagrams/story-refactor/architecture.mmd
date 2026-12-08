@@ -1,0 +1,23 @@
+flowchart TB
+  subgraph P["独立知识底座 · folio-knowledge"]
+    SY["sync 采集、生成与验收"] --> KB["知识母库与素材归档"]
+    KB --> PK["按作品及市场生成版本化发布包"]
+  end
+  subgraph A["独立 Agent 项目 · folio-agent"]
+    AG["Go 探索核心与 TypeScript 运行时"]
+  end
+  AG -.->|生产实例| SY
+  subgraph C["国内站 · folio-player"]
+    CT["国内订阅与导入"] --> CK["国内知识读库与媒体"]
+    CK --> CA["App、本站 API 与 Agent 实例"]
+    CA --> CU["国内账号、支付与私有数据"]
+  end
+  subgraph G["海外站 · folio-writer"]
+    GT["海外订阅、翻译与审校"] --> GK["海外多语言读库与媒体"]
+    GK --> GA["H5、本站 API 与 Agent 实例"]
+    GA --> GU["海外账号、支付与私有数据"]
+  end
+  PK -.->|独立订阅| CT
+  PK -.->|独立订阅| GT
+  AG -.->|国内选择版本| CA
+  AG -.->|海外选择版本| GA

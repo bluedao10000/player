@@ -1,0 +1,1150 @@
+{
+  "bebop-first": {
+    "turn": "e99afa1d-8f9b-51b9-9b19-cbbc1f345c94",
+    "stages": [
+      {
+        "name": "scene-understanding",
+        "status": "done"
+      },
+      {
+        "name": "original-plan",
+        "status": "done"
+      },
+      {
+        "name": "original-decision-0",
+        "status": "done"
+      },
+      {
+        "name": "original-decision-1",
+        "status": "done"
+      },
+      {
+        "name": "original-compose",
+        "status": "done"
+      },
+      {
+        "name": "original-canon-review",
+        "status": "done"
+      },
+      {
+        "name": "original-narrative-review",
+        "status": "done"
+      },
+      {
+        "name": "original-decision-0-revision",
+        "status": "done"
+      },
+      {
+        "name": "original-decision-1-revision",
+        "status": "done"
+      },
+      {
+        "name": "original-compose-revision",
+        "status": "done"
+      },
+      {
+        "name": "original-canon-review-revision",
+        "status": "done"
+      },
+      {
+        "name": "original-narrative-review-revision",
+        "status": "done"
+      }
+    ],
+    "proposedCast": [
+      {
+        "stage": "original-plan",
+        "cast": [
+          {
+            "name": "周砾",
+            "origin": "original"
+          },
+          {
+            "name": "许岚",
+            "origin": "original"
+          }
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "stage": "original-canon-review",
+        "checks": {
+          "canon": true,
+          "worldRules": true,
+          "characterKnowledge": false,
+          "branchContinuity": true,
+          "eventsAndChanges": false
+        },
+        "issues": [
+          {
+            "paragraph": 2,
+            "criterion": "characterKnowledge",
+            "reason": "周砾已经从原单认出副联投错，却对许岚说「送到了」。他的记忆正文直接写成「送到了。」，把他明知不实的回报记成了送达事实。"
+          },
+          {
+            "paragraph": 3,
+            "criterion": "eventsAndChanges",
+            "reason": "许岚在 beat 1 的步骤提示称周砾此时还攥着折起的货单。正文中周砾上一段已把原单塞进口袋，许岚此时看的是他插进口袋的手，只记得他刚才攥着单子。"
+          },
+          {
+            "paragraph": 11,
+            "criterion": "eventsAndChanges",
+            "reason": "周砾在 beat 2 的步骤行动把扣工钱列为该拍已经发生的结果。正文中周砾先签名，随后由许岚在 beat 3 划红线落实扣款。"
+          }
+        ]
+      },
+      {
+        "stage": "original-narrative-review",
+        "checks": {
+          "sceneGoal": true,
+          "characterDecision": true,
+          "conflict": false,
+          "emotionalProgression": true,
+          "dialogue": true,
+          "pacing": true,
+          "ending": true
+        },
+        "issues": [
+          {
+            "paragraph": 6,
+            "criterion": "conflict",
+            "reason": "周砾想到只要说声「下班见」就能离开，也明白八号泊位会因此被记成收货人未到。但第3段只交代了许岚平时听见「送到了」就销账，第4段已经转入异常登记。场景没有交代在这次异常登记下，周砾带着原单离开是否仍能领到工钱，使隐瞒选项的收益在他作决定时不够明确。"
+          }
+        ]
+      },
+      {
+        "stage": "original-canon-review-revision",
+        "checks": {
+          "canon": true,
+          "worldRules": true,
+          "characterKnowledge": true,
+          "branchContinuity": true,
+          "eventsAndChanges": false
+        },
+        "issues": [
+          {
+            "paragraph": 8,
+            "criterion": "eventsAndChanges",
+            "reason": "正文中，许岚先把原单拉进窗口核对，再把笔递给周砾，周砾到第 10 段才签名。周砾的 steps 把交单和签名都列在 beat 2，许岚的 steps 却把发生在这两个动作之间的核单列为 beat 3 的触发条件。正文确实写出了使登记错投可行的 changedCondition，但 steps 的编号把核单排到了签名之后。"
+          }
+        ]
+      },
+      {
+        "stage": "original-narrative-review-revision",
+        "checks": {
+          "sceneGoal": false,
+          "characterDecision": true,
+          "conflict": true,
+          "emotionalProgression": true,
+          "dialogue": true,
+          "pacing": false,
+          "ending": true
+        },
+        "issues": [
+          {
+            "paragraph": 0,
+            "criterion": "sceneGoal",
+            "reason": "周砾发现错投、当面交回原单并签名的主线完整。开场只交代酒吧卷帘门和交单窗口，场景正文缺少能让读者辨认出这是本章同一处小行星聚居地、且发生在阿西莫夫脱身之后的细节。"
+          },
+          {
+            "paragraph": 10,
+            "criterion": "pacing",
+            "reason": "许岚刚说「签错投，这趟就扣了」，周砾签名后，旁白又用「就此扣掉了今晚最后一趟的工钱」解释扣款，下一段还用工钱格上的红线实际兑现。同一后果连续交代三次，拖慢了签名到封簿的收尾。"
+          }
+        ]
+      }
+    ],
+    "calls": [
+      {
+        "id": "2891ab1f-a5a4-407a-8cc6-fa7bc5b3371e",
+        "started": "2026-12-04T05:54:36.056Z",
+        "finished": "2026-12-04T05:54:49.879Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 623,
+          "completion_tokens_details": {
+            "reasoning_tokens": 214
+          },
+          "prompt_tokens": 6064,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 6016
+          },
+          "total_tokens": 6687
+        }
+      },
+      {
+        "id": "f459db42-bfed-4efc-a0d4-02765897aea5",
+        "started": "2026-12-04T05:54:49.892Z",
+        "finished": "2026-12-04T05:55:21.738Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 1528,
+          "completion_tokens_details": {
+            "reasoning_tokens": 170
+          },
+          "prompt_tokens": 7116,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 8644
+        }
+      },
+      {
+        "id": "dbe9aa0e-b98b-4765-aa88-59f15908cedb",
+        "started": "2026-12-04T05:55:21.746Z",
+        "finished": "2026-12-04T05:55:37.137Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 708,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 6627,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 7335
+        }
+      },
+      {
+        "id": "7d9af5b1-fd9f-472b-bf56-cdd183d001cf",
+        "started": "2026-12-04T05:55:21.747Z",
+        "finished": "2026-12-04T05:55:38.645Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 772,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 6598,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 7370
+        }
+      },
+      {
+        "id": "6899c1da-6ac1-487e-9035-08cb4a2b4ccb",
+        "started": "2026-12-04T05:55:38.654Z",
+        "finished": "2026-12-04T05:56:01.061Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 1037,
+          "completion_tokens_details": {
+            "reasoning_tokens": 21
+          },
+          "prompt_tokens": 8938,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 9975
+        }
+      },
+      {
+        "id": "e5b11d8b-c84e-48ee-bdfc-f551ea9fcdb0",
+        "started": "2026-12-04T05:56:01.078Z",
+        "finished": "2026-12-04T05:56:12.069Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 466,
+          "completion_tokens_details": {
+            "reasoning_tokens": 259
+          },
+          "prompt_tokens": 10036,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 10502
+        }
+      },
+      {
+        "id": "905bcf90-17be-42a5-8f8c-31d4c1d2eccf",
+        "started": "2026-12-04T05:56:01.077Z",
+        "finished": "2026-12-04T05:56:17.175Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 732,
+          "completion_tokens_details": {
+            "reasoning_tokens": 431
+          },
+          "prompt_tokens": 10040,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 10772
+        }
+      },
+      {
+        "id": "3c9e935b-77c5-48fa-a5a0-ff673e1b500d",
+        "started": "2026-12-04T05:56:17.190Z",
+        "finished": "2026-12-04T05:56:33.147Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 724,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 7478,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 8202
+        }
+      },
+      {
+        "id": "6a1a9b4b-9223-4c3f-b180-61f0cd0dba99",
+        "started": "2026-12-04T05:56:17.191Z",
+        "finished": "2026-12-04T05:56:39.131Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 990,
+          "completion_tokens_details": {
+            "reasoning_tokens": 95
+          },
+          "prompt_tokens": 7522,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 8512
+        }
+      },
+      {
+        "id": "cd76423e-2d45-419f-8fb1-aab477e5c95f",
+        "started": "2026-12-04T05:56:39.146Z",
+        "finished": "2026-12-04T05:57:11.535Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 1514,
+          "completion_tokens_details": {
+            "reasoning_tokens": 452
+          },
+          "prompt_tokens": 10063,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 11577
+        }
+      },
+      {
+        "id": "963059b6-6277-4376-a704-f06eecda0812",
+        "started": "2026-12-04T05:57:11.551Z",
+        "finished": "2026-12-04T05:57:23.716Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 544,
+          "completion_tokens_details": {
+            "reasoning_tokens": 349
+          },
+          "prompt_tokens": 10215,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 10759
+        }
+      },
+      {
+        "id": "05476768-b063-453f-b93c-83f4683e9c8a",
+        "started": "2026-12-04T05:57:11.552Z",
+        "finished": "2026-12-04T05:57:26.330Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 681,
+          "completion_tokens_details": {
+            "reasoning_tokens": 402
+          },
+          "prompt_tokens": 10211,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 10892
+        }
+      }
+    ],
+    "firstToLastModelSeconds": 170.27,
+    "inputTokens": 100908,
+    "outputTokens": 10319,
+    "cachedInputTokens": 63744,
+    "currencyCost": null,
+    "costAvailability": "No monetary charge returned by provider"
+  },
+  "naruto-first": {
+    "turn": "be441e4f-8dd3-59d3-8810-71db0c3b09ae",
+    "stages": [
+      {
+        "name": "original-plan",
+        "status": "done"
+      },
+      {
+        "name": "original-plan-repair",
+        "status": "done"
+      },
+      {
+        "name": "original-decision-0",
+        "status": "done"
+      },
+      {
+        "name": "original-decision-1",
+        "status": "done"
+      },
+      {
+        "name": "original-compose",
+        "status": "done"
+      },
+      {
+        "name": "original-canon-review",
+        "status": "done"
+      },
+      {
+        "name": "original-narrative-review",
+        "status": "done"
+      },
+      {
+        "name": "original-compose-revision",
+        "status": "done"
+      },
+      {
+        "name": "original-canon-review-revision",
+        "status": "done"
+      },
+      {
+        "name": "original-narrative-review-revision",
+        "status": "done"
+      }
+    ],
+    "proposedCast": [
+      {
+        "stage": "original-plan",
+        "cast": [
+          {
+            "name": "真砂",
+            "origin": "original"
+          },
+          {
+            "name": "鸣人",
+            "origin": "known"
+          }
+        ]
+      },
+      {
+        "stage": "original-plan-repair",
+        "cast": [
+          {
+            "name": "真砂",
+            "origin": "original"
+          },
+          {
+            "name": "naruto",
+            "origin": "known"
+          }
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "stage": "original-canon-review",
+        "checks": {
+          "canon": true,
+          "worldRules": true,
+          "characterKnowledge": true,
+          "branchContinuity": true,
+          "eventsAndChanges": true
+        },
+        "issues": []
+      },
+      {
+        "stage": "original-narrative-review",
+        "checks": {
+          "sceneGoal": true,
+          "characterDecision": true,
+          "conflict": true,
+          "emotionalProgression": true,
+          "dialogue": true,
+          "pacing": false,
+          "ending": true
+        },
+        "issues": [
+          {
+            "paragraph": 3,
+            "criterion": "pacing",
+            "reason": "上一段已写鸣人低头看手里的结，并交代他还没迈步。本段又在台词前写他攥着双结，台词后重申他仍朝着入口。同一个停顿被拆成两段，拖慢了真砂听见「我那包也是打双结的啊」后改变开口方式的节奏。"
+          }
+        ]
+      },
+      {
+        "stage": "original-canon-review-revision",
+        "checks": {
+          "canon": true,
+          "worldRules": true,
+          "characterKnowledge": true,
+          "branchContinuity": true,
+          "eventsAndChanges": true
+        },
+        "issues": []
+      },
+      {
+        "stage": "original-narrative-review-revision",
+        "checks": {
+          "sceneGoal": true,
+          "characterDecision": true,
+          "conflict": true,
+          "emotionalProgression": true,
+          "dialogue": true,
+          "pacing": true,
+          "ending": true
+        },
+        "issues": []
+      }
+    ],
+    "calls": [
+      {
+        "id": "8a095b70-8ecb-4c92-9ca2-a495b569d8c1",
+        "started": "2026-12-04T05:52:12.195Z",
+        "finished": "2026-12-04T05:52:40.024Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 1326,
+          "completion_tokens_details": {
+            "reasoning_tokens": 238
+          },
+          "prompt_tokens": 6723,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 8049
+        }
+      },
+      {
+        "id": "aabc0b56-d002-4664-b723-2c0c9af85641",
+        "started": "2026-12-04T05:52:40.033Z",
+        "finished": "2026-12-04T05:53:05.299Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 1191,
+          "completion_tokens_details": {
+            "reasoning_tokens": 64
+          },
+          "prompt_tokens": 7649,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 8840
+        }
+      },
+      {
+        "id": "5a97da7e-a100-4af0-a743-f54ba3512a01",
+        "started": "2026-12-04T05:53:05.310Z",
+        "finished": "2026-12-04T05:53:21.167Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 710,
+          "completion_tokens_details": {
+            "reasoning_tokens": 20
+          },
+          "prompt_tokens": 6555,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 7265
+        }
+      },
+      {
+        "id": "f39bb644-cbb1-4236-897f-5103397e3d2c",
+        "started": "2026-12-04T05:53:05.311Z",
+        "finished": "2026-12-04T05:53:34.290Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 1365,
+          "completion_tokens_details": {
+            "reasoning_tokens": 612
+          },
+          "prompt_tokens": 6885,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 8250
+        }
+      },
+      {
+        "id": "cd620e03-a786-48b1-b283-9497d154d610",
+        "started": "2026-12-04T05:53:34.304Z",
+        "finished": "2026-12-04T05:53:53.664Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 901,
+          "completion_tokens_details": {
+            "reasoning_tokens": 78
+          },
+          "prompt_tokens": 8736,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 9637
+        }
+      },
+      {
+        "id": "b362a8ff-2288-4670-8ce6-e3dee91992b6",
+        "started": "2026-12-04T05:53:53.684Z",
+        "finished": "2026-12-04T05:54:00.481Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 253,
+          "completion_tokens_details": {
+            "reasoning_tokens": 74
+          },
+          "prompt_tokens": 9639,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 9892
+        }
+      },
+      {
+        "id": "f32480bb-c937-48a8-9bbf-700a7b8484ea",
+        "started": "2026-12-04T05:53:53.682Z",
+        "finished": "2026-12-04T05:54:07.403Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 624,
+          "completion_tokens_details": {
+            "reasoning_tokens": 568
+          },
+          "prompt_tokens": 9643,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 10267
+        }
+      },
+      {
+        "id": "0c232ad2-1783-45cc-8155-4ab6c881d5a4",
+        "started": "2026-12-04T05:54:07.424Z",
+        "finished": "2026-12-04T05:54:27.211Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 923,
+          "completion_tokens_details": {
+            "reasoning_tokens": 144
+          },
+          "prompt_tokens": 9311,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 10234
+        }
+      },
+      {
+        "id": "c9a2d4f1-0589-4a40-906d-ef60347c087a",
+        "started": "2026-12-04T05:54:27.238Z",
+        "finished": "2026-12-04T05:54:30.624Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 107,
+          "completion_tokens_details": {
+            "reasoning_tokens": 37
+          },
+          "prompt_tokens": 9602,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 9709
+        }
+      },
+      {
+        "id": "a8317bca-206d-480a-acd7-f5a32ff39442",
+        "started": "2026-12-04T05:54:27.236Z",
+        "finished": "2026-12-04T05:54:36.020Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 360,
+          "completion_tokens_details": {
+            "reasoning_tokens": 304
+          },
+          "prompt_tokens": 9606,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 9966
+        }
+      }
+    ],
+    "firstToLastModelSeconds": 143.82,
+    "inputTokens": 84349,
+    "outputTokens": 7760,
+    "cachedInputTokens": 52480,
+    "currencyCost": null,
+    "costAvailability": "No monetary charge returned by provider"
+  },
+  "naruto-continuation": {
+    "turn": "533e1521-701d-5ca8-b41e-21778bdeb509",
+    "stages": [
+      {
+        "name": "original-plan",
+        "status": "done"
+      },
+      {
+        "name": "original-decision-0",
+        "status": "done"
+      },
+      {
+        "name": "original-decision-1",
+        "status": "done"
+      },
+      {
+        "name": "original-compose",
+        "status": "done"
+      },
+      {
+        "name": "original-canon-review",
+        "status": "done"
+      },
+      {
+        "name": "original-narrative-review",
+        "status": "done"
+      },
+      {
+        "name": "original-decision-0-revision",
+        "status": "done"
+      },
+      {
+        "name": "original-decision-1-revision",
+        "status": "done"
+      },
+      {
+        "name": "original-compose-revision",
+        "status": "done"
+      },
+      {
+        "name": "original-canon-review-revision",
+        "status": "done"
+      },
+      {
+        "name": "original-narrative-review-revision",
+        "status": "done"
+      }
+    ],
+    "proposedCast": [
+      {
+        "stage": "original-plan",
+        "cast": [
+          {
+            "name": "naruto",
+            "origin": "known"
+          },
+          {
+            "name": "真砂",
+            "origin": "original"
+          }
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "stage": "original-canon-review",
+        "checks": {
+          "canon": true,
+          "worldRules": true,
+          "characterKnowledge": true,
+          "branchContinuity": false,
+          "eventsAndChanges": false
+        },
+        "issues": [
+          {
+            "paragraph": 2,
+            "criterion": "branchContinuity",
+            "reason": "上一幕用「他」指真砂，本段对应的真砂决策步骤和 finalAction 改用「她」。正文仍称「真砂」，分支中没有支持代词变化的信息。"
+          },
+          {
+            "paragraph": 3,
+            "criterion": "eventsAndChanges",
+            "reason": "「让真砂把饭团放回去」写明真砂实际放回了饭团。真砂的 steps 和 finalAction 只记录到托起饭团、请鸣人撑开包口，漏记了放回这一动作。"
+          },
+          {
+            "paragraph": 5,
+            "criterion": "eventsAndChanges",
+            "reason": "「等真砂捏牢」写明真砂接住并捏牢了短布角，这是鸣人能腾手重系的条件，真砂的 steps 和 finalAction 均未记录这一动作。"
+          },
+          {
+            "paragraph": 5,
+            "criterion": "eventsAndChanges",
+            "reason": "「重新打了个双结」和「见布角稳稳扣在结里，这才迈出去」明确交代鸣人的饭包已经系牢，但 plan 与 finalization 都把包口的 after 写成「双结已散……等真砂捏住后重系」，把中间状态登记成了段末状态。"
+          }
+        ]
+      },
+      {
+        "stage": "original-narrative-review",
+        "checks": {
+          "sceneGoal": true,
+          "characterDecision": true,
+          "conflict": true,
+          "emotionalProgression": true,
+          "dialogue": true,
+          "pacing": true,
+          "ending": false
+        },
+        "issues": [
+          {
+            "paragraph": 5,
+            "criterion": "ending",
+            "reason": "末段写真砂捏牢布角后，鸣人重新打了双结，提了提确认布角扣稳，才迈出入口。plan.stateChanges 和 finalization.stateChanges 却都把饭包记为「双结已散」，并停在「等真砂捏住后重系」。场景已经兑现了鸣人的新决定，结算状态仍停在他刚开口求助时。"
+          }
+        ]
+      },
+      {
+        "stage": "original-canon-review-revision",
+        "checks": {
+          "canon": true,
+          "worldRules": true,
+          "characterKnowledge": true,
+          "branchContinuity": false,
+          "eventsAndChanges": false
+        },
+        "issues": [
+          {
+            "paragraph": 2,
+            "criterion": "branchContinuity",
+            "reason": "上一幕用「他」指代真砂。本段决策记录从真砂把饭包放回矮凳这一步起改用「她」，分支中没有支持这一变化的设定。"
+          },
+          {
+            "paragraph": 2,
+            "criterion": "eventsAndChanges",
+            "reason": "真砂第一个 beat 2 步骤把「正把散口的灰布饭包往手心里提」列为行动线索。正文中的最初提包发生在第 0 段，当时双结尚未散开。到真砂拾起饭团前，鸣人已经攥回布角并起身转向入口。"
+          },
+          {
+            "paragraph": 3,
+            "criterion": "eventsAndChanges",
+            "reason": "正文写明真砂亲手把饭团放回鸣人的包里。真砂的 steps 和 finalAction 都停在托着饭团、请鸣人撑开包口，缺少她实际放回饭团的行动。"
+          },
+          {
+            "paragraph": 4,
+            "criterion": "eventsAndChanges",
+            "reason": "正文写明真砂捏住布角，鸣人重新打紧双结后迈出入口。真砂的 steps 缺少捏住布角的行动，鸣人的 steps 则把重系和离开归到只写到开口求助的 beat 3。定稿事件也停在求助，包口的 after 仍写「等真砂捏住后重系」，与段末已经系紧的状态不符。"
+          }
+        ]
+      },
+      {
+        "stage": "original-narrative-review-revision",
+        "checks": {
+          "sceneGoal": true,
+          "characterDecision": false,
+          "conflict": true,
+          "emotionalProgression": true,
+          "dialogue": true,
+          "pacing": true,
+          "ending": false
+        },
+        "issues": [
+          {
+            "paragraph": 1,
+            "criterion": "characterDecision",
+            "reason": "鸣人攥回布角、转向入口时已经放弃自己捡饭团。对应的 beat 1 步骤仍把选项记为「把捡回来的饭团一并攥在手里」再走，与该步实际行动不符。"
+          },
+          {
+            "paragraph": 4,
+            "criterion": "characterDecision",
+            "reason": "真砂应鸣人的请求伸手捏住布角，使他能腾手抻平包布。她的 steps 和 finalAction 都停在托着饭团、请鸣人撑开包口，漏记了这次直接促成重系的行动。"
+          },
+          {
+            "paragraph": 4,
+            "criterion": "ending",
+            "reason": "正文已兑现鸣人的新决定。他重新打紧双结，提包确认扣牢后才迈出入口。finalization.events 却停在他开口求助，finalization.stateChanges 也仍记作「双结已散」并等待重系，与最后一段的包口状态冲突。"
+          }
+        ]
+      }
+    ],
+    "calls": [
+      {
+        "id": "eab6fd3e-6964-4e51-ba81-c67051b8012a",
+        "started": "2026-12-04T05:57:26.352Z",
+        "finished": "2026-12-04T05:57:55.531Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 1390,
+          "completion_tokens_details": {
+            "reasoning_tokens": 193
+          },
+          "prompt_tokens": 7698,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 9088
+        }
+      },
+      {
+        "id": "727d8f7b-2efe-46fe-b8a5-fea002ff87f1",
+        "started": "2026-12-04T05:57:55.550Z",
+        "finished": "2026-12-04T05:58:07.939Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 542,
+          "completion_tokens_details": {
+            "reasoning_tokens": 45
+          },
+          "prompt_tokens": 6685,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 7227
+        }
+      },
+      {
+        "id": "06500a85-a4c4-4433-a92a-29469705edd9",
+        "started": "2026-12-04T05:57:55.549Z",
+        "finished": "2026-12-04T05:58:17.780Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 1020,
+          "completion_tokens_details": {
+            "reasoning_tokens": 221
+          },
+          "prompt_tokens": 7233,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 8253
+        }
+      },
+      {
+        "id": "7cabf03b-fd6c-42ab-a1af-05ed08653524",
+        "started": "2026-12-04T05:58:17.791Z",
+        "finished": "2026-12-04T05:58:35.205Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 799,
+          "completion_tokens_details": {
+            "reasoning_tokens": 39
+          },
+          "prompt_tokens": 9106,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 9905
+        }
+      },
+      {
+        "id": "3dd29b36-e971-4949-a91a-5fb5ae6e0e2d",
+        "started": "2026-12-04T05:58:35.220Z",
+        "finished": "2026-12-04T05:58:44.732Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 407,
+          "completion_tokens_details": {
+            "reasoning_tokens": 218
+          },
+          "prompt_tokens": 10571,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 10978
+        }
+      },
+      {
+        "id": "026120d9-ca93-4d56-afd9-d0e3b3d86d23",
+        "started": "2026-12-04T05:58:35.219Z",
+        "finished": "2026-12-04T05:58:49.884Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 670,
+          "completion_tokens_details": {
+            "reasoning_tokens": 289
+          },
+          "prompt_tokens": 10575,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 11245
+        }
+      },
+      {
+        "id": "70c65c6b-b47a-488c-8e3b-60e391a5b207",
+        "started": "2026-12-04T05:58:49.902Z",
+        "finished": "2026-12-04T05:59:03.390Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 616,
+          "completion_tokens_details": {
+            "reasoning_tokens": 24
+          },
+          "prompt_tokens": 7320,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 7936
+        }
+      },
+      {
+        "id": "b5a0341d-9032-433d-ac27-c43513af7ab9",
+        "started": "2026-12-04T05:58:49.901Z",
+        "finished": "2026-12-04T05:59:12.768Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 1077,
+          "completion_tokens_details": {
+            "reasoning_tokens": 191
+          },
+          "prompt_tokens": 8154,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 9231
+        }
+      },
+      {
+        "id": "d3f7ff03-196d-4188-9ff6-1a59290391dc",
+        "started": "2026-12-04T05:59:12.781Z",
+        "finished": "2026-12-04T05:59:31.428Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 867,
+          "completion_tokens_details": {
+            "reasoning_tokens": 37
+          },
+          "prompt_tokens": 10012,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 10879
+        }
+      },
+      {
+        "id": "879fdfd1-9ded-41d2-9f60-d440185184ee",
+        "started": "2026-12-04T05:59:31.450Z",
+        "finished": "2026-12-04T05:59:41.954Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 464,
+          "completion_tokens_details": {
+            "reasoning_tokens": 130
+          },
+          "prompt_tokens": 10771,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 11235
+        }
+      },
+      {
+        "id": "3854b431-4c4b-4e3a-8d41-33babbb85afb",
+        "started": "2026-12-04T05:59:31.449Z",
+        "finished": "2026-12-04T05:59:47.428Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 693,
+          "completion_tokens_details": {
+            "reasoning_tokens": 253
+          },
+          "prompt_tokens": 10775,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 11468
+        }
+      }
+    ],
+    "firstToLastModelSeconds": 141.08,
+    "inputTokens": 98900,
+    "outputTokens": 8545,
+    "cachedInputTokens": 57728,
+    "currencyCost": null,
+    "costAvailability": "No monetary charge returned by provider"
+  }
+}

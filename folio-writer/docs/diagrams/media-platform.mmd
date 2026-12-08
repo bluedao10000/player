@@ -1,0 +1,24 @@
+flowchart TB
+  reader["H5 / iOS"] -->|读图或取章节| gw["Nginx · www / img"]
+  gw -->|Mesh · 公开业务| api["业务节点 Gin"]
+  gw -->|Mesh · 图片读取| img["业务节点 Axum 图片服务"]
+  api -->|发布指针| db[("PostgreSQL")]
+  img -->|资产与目录| index[("SQLite 资产目录")]
+  img -->|原件及衍生件| disk[("业务节点图片卷")]
+  img -->|受限规格| vips["libvips · 裁切与转码"]
+  img -.未来存储适配.-> r2[("Cloudflare R2")]
+  worker["业务节点数据服务"] -->|异步任务| pi["业务节点 Pi Durable"]
+  pi -->|读取输入与登记结果图| img
+  pi -->|按路由取描述、OCR、生成或编辑| model["国内模型 / 媒体节点模型出口"]
+%% reader | 目标方案：H5 / iOS | docs/图片库架构.md
+%% gw | 按域名和方法分流，公开图可缓存。 | docs/图片库架构.md
+%% api | 目标方案：业务节点 Gin | docs/图片库架构.md
+%% img | 目标方案：验签、查资产可见性、流式读取并处理图片。 | docs/图片库架构.md
+%% 历史来源 index | apps/image/src/schema.sql
+%% db | 读者库由业务事务维护发布指针。 | docs/图片库架构.md
+%% disk | 目标方案：业务节点图片卷 | docs/图片库架构.md
+%% vips | 目标方案：libvips · 裁切与转码 | docs/图片库架构.md
+%% r2 | 目标方案：可接入对象存储读写。 | docs/图片库架构.md
+%% worker | 目标方案：业务节点数据服务 | docs/图片库架构.md
+%% pi | 目标方案：业务节点 Pi Durable | docs/图片库架构.md
+%% model | 目标方案：国内模型 / 媒体节点模型出口 | docs/图片库架构.md

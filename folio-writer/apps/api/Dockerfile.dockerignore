@@ -1,0 +1,17 @@
+**
+!database/
+!database/go.mod
+!database/go.sum
+!database/migrations/
+!database/migrations/**
+!apps/
+!apps/api/
+!apps/api/go.mod
+!apps/api/go.sum
+!apps/api/internal/
+!apps/api/internal/**
+!apps/api/cmd/
+!apps/api/cmd/**
+
+!apps/api/third_party/
+!apps/api/third_party/**

@@ -1,0 +1,100 @@
+-- name: SetReviewStage
+UPDATE media_candidates SET stage='review' WHERE slot=1
+
+-- name: CandidateAttempt
+SELECT attempt,slot,round,stage,focus,reason FROM media_candidates WHERE slot=1
+
+-- name: InsertReviewStep
+INSERT INTO media_steps(slot,round,step) VALUES(1,$1,$2)
+
+-- name: CandidateFocus
+SELECT stage,round,focus FROM media_candidates WHERE slot=1
+
+-- name: BebopReferenceCandidate
+SELECT slot,position,batch,stage,round,attempt,focus FROM media_candidates WHERE batch='bebop' AND position=1
+
+-- name: InsertReferenceStep
+INSERT INTO media_steps(slot,round,step) VALUES($1,1,'reference')
+
+-- name: CandidateReference
+SELECT stage,reference_sha FROM media_candidates WHERE slot=$1
+
+-- name: MioStage
+SELECT stage FROM media_candidates WHERE batch='mio' AND position=1
+
+-- name: PrepareJetPortrait
+UPDATE media_candidates SET stage='review',reference_sha=$1 WHERE slot=19
+
+-- name: InsertPortraitRender
+INSERT INTO media_steps(slot,round,step,finished_at,result) VALUES
+		(19,1,'generate',now(),jsonb_build_object('phone','crop.jpg','reference_sha',$1::text,'public_sha',$1::text,'sha',$1::text)),
+		(19,1,'review',NULL,NULL)
+
+-- name: CountJetPortraits
+SELECT count(*) FROM edition_reader_art WHERE item_slug='jet'
+
+-- name: PublishedPortrait
+SELECT a.image,c.stage FROM edition_reader_art a JOIN media_candidates c ON a.item_slug=c.character_slug WHERE c.slot=19
+
+-- name: OnlyProviderTestSlots
+UPDATE media_candidates SET stage='held' WHERE slot NOT IN (2,3)
+
+-- name: AgeProviderRetry
+UPDATE media_steps SET finished_at=now()-interval '31 seconds' WHERE slot=3 AND step='generate' AND attempt=1
+
+-- name: PauseBuiltinMedia
+UPDATE media_candidates SET stage='held' WHERE art_job IS NULL
+
+-- name: FinishedConfiguredMedia
+SELECT count(*) FROM media_candidates WHERE art_job IS NOT NULL AND stage IN ('passed','failed','held')
+
+-- name: ConfiguredMediaStates
+SELECT coalesce(jsonb_agg(jsonb_build_array(batch,position,stage,reason) ORDER BY slot),'[]') FROM media_candidates WHERE art_job IS NOT NULL
+
+-- name: SceneFixtureAcceptance
+SELECT v.id,v.picks FROM visible_reader_scopes v WHERE v.topic=$1
+
+-- name: SceneFixtureGaps
+SELECT a.checks FROM scope_heads h JOIN scope_acceptances a ON a.id=h.latest WHERE h.topic=$1
+-- name: CompanionDrillTurn
+WITH turn AS (
+ UPDATE exploration_turns SET engine='go_v1',status='completed',answer='红邮筒里有一封没贴邮票的信。',
+ presentation=$2,finished_at=now(),lease_until=NULL,lease_owner=NULL,event_seq=2,attempts=1,
+ outcome='local_answer',answer_status='full'
+ WHERE client_id=$1 RETURNING run_id,presentation
+)
+INSERT INTO exploration_turn_events(run_id,seq,event_type,payload)
+SELECT run_id,1,'media',jsonb_build_object('attempt',1,'media',presentation->'media') FROM turn
+UNION ALL
+SELECT run_id,2,'done',jsonb_build_object('attempt',1,'media',presentation->'media','status','completed') FROM turn
+
+-- name: CompanionDrillPresentation
+UPDATE exploration_turns SET presentation=$2 WHERE client_id=$1
+
+-- name: CompanionDrillCatalog
+INSERT INTO companion_media_catalog(work_version_id,usage,target_id,asset_digest,image,source_href,credit,source_kind,
+ display_basis,reference_basis,earliest_chapter,earliest_scene,status)
+SELECT version_id,$1,$2,$3,'/art/letter.webp','/work/tidepost/scene/unstamped-letter','Fixture','editorial',
+ 'isolated test fixture','isolated test fixture',$4,$5,'published'
+FROM published_worlds WHERE slug='tidepost'
+
+-- name: CompanionDrillCounts
+SELECT (SELECT count(*) FROM companion_media_orders),
+ (SELECT count(*) FROM companion_media_exposures WHERE environment='test'),
+ (SELECT count(*) FROM companion_media_exposures WHERE environment='production'),
+ (SELECT count(*) FROM media_withdrawals)
+
+-- name: CompanionDrillReinstateFixturePointer
+INSERT INTO companion_media_active(work_version_id,usage,target_id,asset_digest)
+SELECT work_version_id,usage,target_id,public_sha FROM companion_media_orders WHERE slot=$1
+
+-- name: CompanionDrillActiveAsset
+SELECT asset_digest FROM companion_media_active p JOIN companion_media_orders o USING(work_version_id,usage,target_id)
+WHERE o.slot=$1
+
+-- name: CompanionDrillRetryReview
+UPDATE media_candidates SET stage='review',attempt=attempt+1
+WHERE slot=$1 AND stage='held' AND reason LIKE '%five-field review receipt%'
+AND NOT EXISTS(SELECT FROM companion_media_renditions d WHERE d.slot=$1)
+AND NOT EXISTS(SELECT FROM companion_media_orders o WHERE o.slot=$1 AND o.published_at IS NOT NULL)
+RETURNING slot

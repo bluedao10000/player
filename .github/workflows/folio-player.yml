@@ -1,0 +1,75 @@
+name: folio-player checks
+on: [push, pull_request]
+
+defaults:
+  run:
+    working-directory: folio-player
+
+permissions:
+  contents: read
+
+jobs:
+  public-repository:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_public_repository.py --tree HEAD
+  application:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: local-test-only
+        ports:
+          - 5432/tcp
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: folio-player/package-lock.json
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: folio-player/apps/api/go.mod
+          cache-dependency-path: 'folio-player/**/go.sum'
+      - name: Check Go formatting
+        run: |
+          unformatted=$(gofmt -l apps/api database)
+          if [ -n "$unformatted" ]; then
+            echo "$unformatted"
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run check
+        env:
+          KNOWLEDGE_TEST_DATABASE_URL: postgres://postgres:local-test-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres?sslmode=disable
+          GOFLAGS: -p=1
+      - run: python3 docs/check.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: folio-player-static-site
+          path: folio-player/apps/web/dist/site/
+          if-no-files-found: error
+  gateway:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate local and deployment Compose entry points
+        env:
+          POSTGRES_PASSWORD: local-test-only
+          OPS_NODE_NAME: ci
+        run: |
+          docker compose config --quiet
+          docker compose -f deploy/docker-compose.yml config --quiet
+      - run: docker build --target test apps/image
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test deploy/cloudflare/published-images/worker.test.mjs
+      - name: Gateway HTTP smoke test
+        run: deploy/gateway/tests/smoke.sh
+      - name: Direct origin TLS smoke test
+        run: EDGE_SMOKE_SKIP_BUILD=1 EDGE_SMOKE_DIRECT=1 deploy/gateway/tests/smoke.sh

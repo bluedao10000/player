@@ -1,0 +1,82 @@
+-- name: TestPaymentLockCreate
+SELECT pg_advisory_xact_lock(hashtextextended($1, 873))
+
+-- name: TestPaymentByRequest
+SELECT id,offer,fiat_currency,fiat_minor::text,token_units::text,token_decimals,
+ chain_id,token,payer,treasury,confirmations,created_at,expires_at FROM global_payment_orders WHERE reader_id=$1 AND request_id=$2
+
+-- name: TestPaymentWalletOwned
+SELECT EXISTS(SELECT FROM reader_wallet_identities
+		 WHERE reader_id=$1 AND address=$2)
+
+-- name: TestPaymentCreate
+WITH stamp AS (SELECT clock_timestamp() AS at)
+		 INSERT INTO global_payment_orders(reader_id,request_id,offer,fiat_currency,fiat_minor,token_units,
+		 token_decimals,chain_id,token,payer,treasury,confirmations,created_at,expires_at,test_credits)
+		 SELECT $1,$2,'plus-monthly-test','USD',$3,$4::text::numeric,6,84532,$5,$6,$7,$8,at,
+		  at+make_interval(secs=>$9),$10 FROM stamp
+		 WHERE NOT EXISTS(SELECT FROM global_payment_orders WHERE payer=$6 AND treasury=$7 AND expires_at>at)
+		 RETURNING id,offer,fiat_currency,fiat_minor::text,token_units::text,token_decimals,
+ chain_id,token,payer,treasury,confirmations,created_at,expires_at
+
+-- name: TestPaymentByID
+SELECT id,offer,fiat_currency,fiat_minor::text,token_units::text,token_decimals,
+ chain_id,token,payer,treasury,confirmations,created_at,expires_at FROM global_payment_orders WHERE reader_id=$1 AND id=$2
+
+-- name: TestPaymentAttempts
+SELECT coalesce(jsonb_agg(jsonb_build_object(
+	 'tx_hash',tx_hash,'status',status,'evidence',evidence) ORDER BY tx_hash),'[]')
+	 FROM global_payment_attempts WHERE order_id=$1
+
+-- name: TestPaymentOrderChain
+SELECT chain_id FROM global_payment_orders WHERE reader_id=$1 AND id=$2
+
+-- name: TestPaymentLockSubmission
+SELECT pg_advisory_xact_lock(hashtextextended($1, 874))
+
+-- name: TestPaymentSubmit
+INSERT INTO global_payment_attempts(chain_id,tx_hash,order_id)
+		 SELECT $1,$2,$3 WHERE (SELECT count(*) FROM global_payment_attempts WHERE order_id=$3)<5
+		 ON CONFLICT DO NOTHING
+
+-- name: TestPaymentSubmittedEvent
+INSERT INTO global_payment_events(order_id,chain_id,tx_hash,status,evidence)
+			 VALUES($1,$2,$3,'pending','{}')
+
+-- name: TestPaymentAttemptOwner
+SELECT order_id FROM global_payment_attempts WHERE chain_id=$1 AND tx_hash=$2 AND order_id=$3
+
+-- name: TestPaymentLease
+WITH target AS (
+	 SELECT a.chain_id,a.tx_hash,a.order_id FROM global_payment_attempts a
+	 WHERE a.next_check<=now() AND a.status IN ('pending','confirming','reorganized')
+	 ORDER BY a.next_check LIMIT 1 FOR UPDATE SKIP LOCKED
+	), claim AS (
+	 UPDATE global_payment_attempts a SET next_check=now()+interval '2 minutes',lease=gen_random_uuid()
+	 FROM target t WHERE (a.chain_id,a.tx_hash,a.order_id)=(t.chain_id,t.tx_hash,t.order_id) RETURNING a.*
+	) SELECT c.chain_id,c.tx_hash,c.order_id,c.lease,c.status,o.payer,o.treasury,o.token_units::text,o.created_at,o.expires_at,o.confirmations
+	FROM claim c JOIN global_payment_orders o ON o.id=c.order_id
+
+-- name: TestPaymentLockEvidence
+SELECT pg_advisory_xact_lock(hashtextextended($1, 875))
+
+-- name: TestPaymentAlreadyVerified
+SELECT EXISTS(SELECT FROM global_payment_attempts
+			 WHERE status='verified' AND (order_id=$1 OR (chain_id=$2 AND tx_hash=$3)))
+
+-- name: TestPaymentSaveObservation
+UPDATE global_payment_attempts SET status=$5,evidence=$6,
+		 next_check=now()+interval '30 seconds',lease=NULL WHERE order_id=$1 AND chain_id=$2 AND tx_hash=$3 AND lease=$4
+
+-- name: TestPaymentObservedEvent
+INSERT INTO global_payment_events(order_id,chain_id,tx_hash,status,evidence) VALUES($1,$2,$3,$4,$5)
+
+-- name: TestPaymentHistory
+SELECT coalesce(jsonb_agg(jsonb_build_object(
+ 'id',id,'offer',offer,'created_at',created_at,'expires_at',expires_at,
+ 'fiat_minor',fiat_minor::text,'fiat_currency',fiat_currency
+) ORDER BY created_at DESC),'[]')
+FROM (
+ SELECT id,offer,created_at,expires_at,fiat_minor,fiat_currency
+ FROM global_payment_orders WHERE reader_id=$1 ORDER BY created_at DESC,id DESC LIMIT 20
+) AS recent

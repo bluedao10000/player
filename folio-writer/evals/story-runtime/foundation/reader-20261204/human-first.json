@@ -1,0 +1,127 @@
+[
+  {
+    "run": "d5c17817-ca29-4f19-8368-65a237fbb961",
+    "answerSHA256": "e87f5c7b4f4153f9448245f2df4d0dc26b2f3f44a7c4bae3fb7262f863240072",
+    "question": "斯派克和杰特之间的关系是什么？他们为什么能一起生活，却又经常产生矛盾？",
+    "work": "cowboy-bebop-tv",
+    "version": 1,
+    "chapter": "ballad-of-fallen-angels",
+    "scene": "",
+    "rubric": "明确搭档身份及杰特因斯派克沉默而恼火。共同生活的深层心理原因不能从这一幕确定。",
+    "anchors": [
+      "episode-2"
+    ],
+    "keyPoints": null,
+    "forbiddenErrors": null,
+    "answer": "斯派克和杰特是搭档。故事开头，比波普号驶向提华纳，两人的共同目标是追捕通缉犯阿西莫夫。\n\n红龙血案牵涉斯派克与红龙的旧关系。杰特恼火的是，斯派克在追查这起血案时仍不肯向他多说。斯派克随后去找旧识安妮打听消息，而杰特自己也一直没向斯派克讲过义肢手臂背后的往事。\n\n从这两件事来看，共同的营生或许是他们能在比波普号上一起生活的基础。两人可以为了同一个目标合作，同时各自保留一些私事。可当旧事牵涉到眼前的案子，原本属于个人的沉默就可能让搭档难以判断局势，成为合作中的摩擦。",
+    "citations": [
+      "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2",
+      "cowboy-bebop-tv/1/assertion/2",
+      "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-3"
+    ],
+    "cards": {
+      "cowboy-bebop-tv/1/assertion/2": {
+        "id": "cowboy-bebop-tv/1/assertion/2",
+        "href": "/work/cowboy-bebop-tv/chapter/asteroid-blues#reading-episode-1",
+        "kind": "assertion",
+        "text": "比波普号驶向提华纳，斯派克和杰特的目标是通缉犯阿西莫夫；他和恋人带着一批偷来的药逃亡。",
+        "title": "Asteroid Blues",
+        "domain": "event",
+        "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1 / https://www.cowboy-bebop.net/story/ · 官方分集简介 #1",
+        "subject": "bounty",
+        "position": 1,
+        "predicate": "action",
+        "confidence": 1,
+        "evidenceIds": [
+          "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-1"
+        ],
+        "releaseOrder": 1,
+        "assertionType": "fact"
+      },
+      "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2": {
+        "id": "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-2",
+        "href": "/work/cowboy-bebop-tv/chapter/ballad-of-fallen-angels#reading-episode-2",
+        "kind": "evidence",
+        "text": "斯派克过去曾与红龙有牵连，所以眼前的血案牵动着他的旧日关系，但他不肯向杰特作进一步说明。杰特因为搭档在这种时候仍然沉默而恼火；其实杰特自己也有不愿提起的过去，始终没有透露义肢手臂背后的往事。两人都无法从对方那里得到完整答案，斯派克则继续循着自己的旧关系追查。",
+        "title": "堕天使的叙事曲",
+        "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep5 · Ballad of Fallen Angels · Episode 5",
+        "position": 2
+      },
+      "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-3": {
+        "id": "cowboy-bebop-tv/1/ballad-of-fallen-angels/evidence/episode-3",
+        "href": "/work/cowboy-bebop-tv/chapter/ballad-of-fallen-angels#reading-episode-3",
+        "kind": "evidence",
+        "text": "斯派克为了探听消息，去找旧联系人安妮。安妮多年来一直以为斯派克已经死了，因此见到他突然出现，感到十分意外。这次重逢让斯派克重新接上过去的人脉，也让他继续向比夏斯布下的局靠近。",
+        "title": "堕天使的叙事曲",
+        "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep5 · Ballad of Fallen Angels · Episode 5",
+        "position": 3
+      }
+    },
+    "reviewer": null,
+    "factGrade": null,
+    "factReason": null,
+    "storyGrade": null,
+    "storyReason": null,
+    "rubricSources": {
+      "episode-2": {
+        "text": "斯派克过去曾与红龙有牵连，所以眼前的血案牵动着他的旧日关系，但他不肯向杰特作进一步说明。杰特因为搭档在这种时候仍然沉默而恼火；其实杰特自己也有不愿提起的过去，始终没有透露义肢手臂背后的往事。两人都无法从对方那里得到完整答案，斯派克则继续循着自己的旧关系追查。",
+        "sha256": "b7826c0677811d2a736552133489cbd6b11ea13463da99ab02bf6c1a969a8892",
+        "anchors": [],
+        "citations": [
+          {
+            "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep5",
+            "locator": "Ballad of Fallen Angels · Episode 5"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "run": "d25ef044-5337-4837-80b7-c0ce70ba9471",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "question": "从鸣人自我介绍和演习中的出手方式，你能怎样理解他的性格？",
+    "work": "naruto-tv-2002",
+    "version": 2,
+    "chapter": "survival-test",
+    "scene": "",
+    "rubric": "火影目标、正面进攻可说明这一阶段的表现；不要把急于认可写成他此刻的内心独白。",
+    "anchors": [
+      "episode-2",
+      "episode-4"
+    ],
+    "keyPoints": null,
+    "forbiddenErrors": null,
+    "answer": "已找到相关出处，但这次回答未通过审核。请重试。",
+    "citations": [],
+    "cards": {},
+    "reviewer": null,
+    "factGrade": null,
+    "factReason": null,
+    "storyGrade": null,
+    "storyReason": null,
+    "rubricSources": {
+      "episode-2": {
+        "text": "卡卡西看起来很懒散，他让鸣人、小樱和佐助轮流自我介绍，并讲述各自的理想。鸣人说他梦想成为火影，小樱因为害羞没有公开说明自己的愿望，佐助则说自己想要通过杀死某个不曾透露姓名的人来恢复家族荣光。介绍结束后，卡卡西告诉他们测试将于第二天进行，并交代他们测试开始前不能进食。",
+        "sha256": "b59dc6ce15adb2f8c4414f20c86c0e897140a4df4e428f782c8c5809b96dd885",
+        "anchors": [],
+        "citations": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep4",
+            "locator": "Pass or Fail: Survival Test · Episode 4"
+          }
+        ]
+      },
+      "episode-4": {
+        "text": "考核开始时，佐助和小樱选择藏起来观察，而鸣人主动出击，使用影分身术正面攻击卡卡西。可是卡卡西轻松应对后，鸣人却中了一个陷阱。卡卡西借机训斥鸣人轻信陷阱，而佐助则趁机用手里剑和苦无向卡卡西发动攻击。",
+        "sha256": "79fe513e1f63b5e828575bc7e13583e875e9eaecd0090eb956c14c2833a9c888",
+        "anchors": [],
+        "citations": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Naruto_season_1#ep4",
+            "locator": "Pass or Fail: Survival Test · Episode 4"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,86 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { choose, consent } from '../src/features/analytics/events.ts'
+import { copyCounter } from '../src/features/analytics/umami.server.ts'
+
+test('reading statistics start enabled and preserve a browser opt-out', (t) => {
+  const values = new Map()
+  const storage = {
+    getItem: key => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value),
+    removeItem: key => values.delete(key),
+  }
+  for (const [key, value] of Object.entries({ localStorage: storage, sessionStorage: storage, window: new EventTarget() })) {
+    const previous = Object.getOwnPropertyDescriptor(globalThis, key)
+    Object.defineProperty(globalThis, key, { configurable: true, value })
+    t.after(() => {
+      if (previous) Object.defineProperty(globalThis, key, previous)
+      else delete globalThis[key]
+    })
+  }
+  const first = consent()
+  assert.ok(Number.isFinite(Date.parse(first)))
+  assert.equal(consent(), first)
+  storage.setItem('folio.analytics.anonymous', 'browser-id')
+  choose(false)
+  assert.equal(consent(), '')
+  assert.equal(consent(), '')
+  assert.equal(storage.getItem('folio.analytics.anonymous'), null)
+  choose(true)
+  assert.ok(Number.isFinite(Date.parse(consent())))
+})
+
+test('optional Umami counter strips identities and private request context', async (t) => {
+  const previous = [
+    process.env.FOLIO_UMAMI_ORIGIN,
+    process.env.FOLIO_UMAMI_WEBSITE,
+  ]
+  t.after(() => {
+    for (const [index, key] of [
+      'FOLIO_UMAMI_ORIGIN',
+      'FOLIO_UMAMI_WEBSITE',
+    ].entries()) {
+      if (previous[index] === undefined) delete process.env[key]
+      else process.env[key] = previous[index]
+    }
+  })
+  process.env.FOLIO_UMAMI_ORIGIN = 'https://metrics.example.invalid'
+  process.env.FOLIO_UMAMI_WEBSITE = 'fixture'
+  const send = t.mock.method(
+    globalThis,
+    'fetch',
+    async () => new Response(null, { status: 204 }),
+  )
+  copyCounter(
+    JSON.stringify({
+      event_name: 'chapter_view',
+      page_type: 'chapter',
+      source: 'direct',
+      anonymous_id: 'private',
+      user_id: 'private',
+      session_id: 'private',
+      email: 'private',
+      token: 'private',
+      referrer: 'private',
+    }),
+  )
+  const [url, options] = send.mock.calls[0].arguments
+  assert.equal(url.href, 'https://metrics.example.invalid/api/send')
+  assert.deepEqual(JSON.parse(options.body), {
+    type: 'event',
+    payload: {
+      website: 'fixture',
+      hostname: 'www.folio.example',
+      url: '/chapter',
+      name: 'chapter_view',
+      data: { source: 'direct' },
+    },
+  })
+  assert.deepEqual(Object.keys(options.headers).sort(), [
+    'Content-Type',
+    'User-Agent',
+  ])
+  delete process.env.FOLIO_UMAMI_WEBSITE
+  copyCounter('{}')
+  assert.equal(send.mock.callCount(), 1)
+})

@@ -1,0 +1,22 @@
+-- name: ReaderAIQuota
+SELECT CASE WHEN plan = 'plus' THEN 100
+            WHEN plan = 'pro' THEN 500
+            ELSE 20 END
+FROM reader_memberships WHERE reader_id=$1
+
+-- name: UseReaderAITurn
+INSERT INTO reader_ai_daily_turns(reader_id, quota_day, used)
+VALUES ($1, (now() AT TIME ZONE 'Asia/Shanghai')::date, 1)
+ON CONFLICT (reader_id, quota_day) DO UPDATE SET used=reader_ai_daily_turns.used+1
+WHERE reader_ai_daily_turns.used < $2
+
+-- name: ReaderCreditPeriod
+SELECT m.period_start FROM reader_memberships m WHERE m.reader_id=$1
+AND m.credits::bigint*1000000 >= 1000000
+    + coalesce((SELECT sum(microcredits) FROM reader_credit_usage
+        WHERE reader_id=m.reader_id AND period_start=m.period_start), 0)
+    + 1000000*(SELECT count(*) FROM exploration_turns
+        WHERE reader_id=m.reader_id AND credit_period_start=m.period_start AND status='running')
+    + 1000000*(SELECT count(*) FROM story_scene_jobs j JOIN story_branches b USING(branch_pk)
+        WHERE b.reader_id=m.reader_id AND j.credit_period_start=m.period_start AND j.status IN ('queued','running')
+        AND NOT EXISTS (SELECT FROM reader_credit_usage WHERE operation_id=j.credit_operation_id))

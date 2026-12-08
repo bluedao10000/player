@@ -1,0 +1,166 @@
+-- name: GoClaim
+WITH ready AS (
+ SELECT run_id FROM exploration_turns
+ WHERE engine='go_v1' AND policy_version='companion-pack-v1' AND status='running' AND (lease_until IS NULL OR lease_until<=clock_timestamp())
+  AND attempts<2 AND answer='' AND cards='[]'
+ ORDER BY lease_until NULLS FIRST,created_at,run_id LIMIT $2 FOR UPDATE SKIP LOCKED
+), claimed AS (
+ UPDATE exploration_turns t SET lease_owner=$1,lease_until=clock_timestamp()+interval '15 seconds',attempts=t.attempts+1,
+  used_web=false,presentation='{"media":[],"bindings":[],"followUps":[]}'::jsonb
+ FROM ready WHERE t.run_id=ready.run_id
+ RETURNING t.*
+), abandoned AS (
+ UPDATE exploration_calls c SET status='failed',error_code='worker_lost',finished_at=clock_timestamp()
+ FROM claimed t WHERE c.run_id=t.run_id AND c.attempt<t.attempts AND c.status='searching'
+), notified AS MATERIALIZED (
+ SELECT claimed.*, pg_notify('folio_exploration_event',run_id::text) FROM claimed
+)
+SELECT run_id::text,client_id::text,reader_id::text,work,session_id::text,question,chapter,scene,version_id,
+ reading_anchor,allow_spoilers,effective_chapter,effective_scene,frozen_members,policy_version,attempts,pack_set_id,coalesce(context_kind,'work'),created_at
+FROM notified
+
+-- name: GoRecoverLost
+WITH expired AS (
+ SELECT run_id FROM exploration_turns WHERE engine='go_v1' AND status='running'
+  AND ((policy_version IS DISTINCT FROM 'companion-pack-v1' AND (lease_until IS NULL OR lease_until<=clock_timestamp()))
+    OR (lease_until<=clock_timestamp() AND (attempts>=2 OR answer<>'' OR cards<>'[]')))
+ ORDER BY lease_until NULLS FIRST,created_at,run_id LIMIT 32 FOR UPDATE SKIP LOCKED
+), failed AS (
+ UPDATE exploration_turns t SET status='failed',outcome='runtime_error',error_code='worker_lost',
+  lease_owner=NULL,lease_until=NULL,finished_at=clock_timestamp(),event_seq=t.event_seq+1
+ FROM expired WHERE t.run_id=expired.run_id
+ RETURNING t.run_id,t.event_seq,t.answer,t.cards,t.presentation,t.used_web
+), calls AS (
+ UPDATE exploration_calls c SET status='failed',error_code='worker_lost',finished_at=clock_timestamp()
+ FROM failed f WHERE c.run_id=f.run_id AND c.status='searching'
+), events AS (
+ INSERT INTO exploration_turn_events(run_id,seq,event_type,payload)
+ SELECT run_id,event_seq,'failed',presentation || jsonb_build_object(
+  'status','failed','outcome','runtime_error','errorCode','worker_lost','answer',answer,'cards',cards,'usedWeb',used_web)
+ FROM failed RETURNING run_id
+)
+SELECT pg_notify('folio_exploration_event',run_id::text) FROM events
+
+-- name: GoActive
+SELECT run_id::text,attempts FROM exploration_turns
+WHERE engine='go_v1' AND status='running' AND lease_owner=$1 AND run_id=ANY($2::text[]::uuid[]) AND lease_until>clock_timestamp()
+
+-- name: GoRenew
+UPDATE exploration_turns SET lease_until=clock_timestamp()+interval '15 seconds'
+WHERE run_id=$1 AND attempts=$2 AND lease_owner=$3 AND engine='go_v1' AND status='running' AND lease_until>clock_timestamp()
+
+-- name: GoLock
+SELECT answer,cards,presentation FROM exploration_turns
+WHERE run_id=$1 AND attempts=$2 AND lease_owner=$3 AND engine='go_v1' AND status='running' AND lease_until>clock_timestamp()
+FOR UPDATE
+
+-- name: GoStillOwned
+SELECT EXISTS(SELECT FROM exploration_turns
+ WHERE run_id=$1 AND attempts=$2 AND lease_owner=$3 AND engine='go_v1' AND status='running' AND lease_until>clock_timestamp())
+
+-- name: GoBeginTool
+INSERT INTO exploration_calls(run_id,attempt,tool,query,cards,status)
+VALUES ($1,$2,$3,$4,'[]','searching') RETURNING id
+
+-- name: GoBeginWeb
+INSERT INTO exploration_calls(run_id,attempt,tool,query,cards,status)
+SELECT $1,$2,'search_web',$3,'[]','searching'
+ON CONFLICT(run_id,query) WHERE tool='search_web' DO UPDATE SET
+ attempt=excluded.attempt,
+ status=CASE WHEN exploration_calls.status='completed' THEN 'completed' ELSE 'searching' END,
+ cards=CASE WHEN exploration_calls.status='completed' THEN exploration_calls.cards ELSE '[]' END,
+ finished_at=CASE WHEN exploration_calls.status='completed' THEN exploration_calls.finished_at END,
+ error_code=NULL
+WHERE exploration_calls.attempt<excluded.attempt
+RETURNING id,status,cards
+
+-- name: GoUsedWeb
+UPDATE exploration_turns SET used_web=true
+WHERE run_id=$1 AND attempts=$2 AND lease_owner=$3 AND engine='go_v1' AND status='running' AND lease_until>clock_timestamp()
+
+-- name: GoEndTool
+UPDATE exploration_calls SET status=$4,cards=$5::jsonb,error_code=nullif($6,''),finished_at=clock_timestamp(),
+ perspective=$7,story_at=$8
+WHERE run_id=$1 AND attempt=$2 AND id=$3 AND status='searching'
+RETURNING tool,query
+
+-- name: GoEvidence
+SELECT cards FROM exploration_calls WHERE run_id=$1 AND attempt=$2 AND tool<>'report_progress' AND status='completed' ORDER BY id
+
+-- name: GoPublish
+UPDATE exploration_turns SET answer=$4,cards=$5::jsonb,presentation=coalesce($6::jsonb,presentation)
+WHERE run_id=$1 AND attempts=$2 AND lease_owner=$3 AND engine='go_v1' AND status='running' AND lease_until>clock_timestamp()
+
+-- name: GoFinish
+WITH finished AS (
+ UPDATE exploration_turns SET status=$4,answer_status=nullif($5,''),outcome=$6,error_code=nullif($7,''),artifact=$8::jsonb,
+  lease_until=NULL,lease_owner=NULL,finished_at=clock_timestamp(),event_seq=event_seq+1
+ WHERE run_id=$1 AND attempts=$2 AND lease_owner=$3 AND engine='go_v1' AND status='running' AND lease_until>clock_timestamp()
+ RETURNING run_id,event_seq,answer,cards,presentation,used_web,status,answer_status,outcome,error_code,artifact
+), calls AS (
+ UPDATE exploration_calls c SET status='failed',error_code=coalesce(nullif($7,''),'cancelled'),finished_at=clock_timestamp()
+ FROM finished f WHERE c.run_id=f.run_id AND c.status='searching'
+), events AS (
+ INSERT INTO exploration_turn_events(run_id,seq,event_type,payload)
+ SELECT run_id,event_seq,CASE WHEN status='completed' THEN 'done' ELSE 'failed' END,
+  presentation || jsonb_build_object('status',status,'answer',answer,'cards',cards,'usedWeb',used_web)
+   || jsonb_strip_nulls(jsonb_build_object('answerStatus',answer_status,'outcome',outcome,'errorCode',error_code))
+   || CASE WHEN artifact IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('artifact',artifact) END
+ FROM finished RETURNING run_id
+)
+SELECT EXISTS(SELECT FROM events),(SELECT pg_notify('folio_exploration_event',run_id::text) FROM events)
+
+-- name: ListenExplorationStop
+LISTEN folio_exploration_stop
+
+-- name: GoWebSnapshot
+SELECT id,status,cards FROM exploration_calls
+WHERE run_id=$1 AND attempt=$2 AND tool='search_web' AND query=$3
+
+-- name: ExplorationHealth
+SELECT count(*) FILTER (WHERE engine='go_v1'),
+ count(*) FILTER (WHERE engine='go_v1' AND lease_until<=statement_timestamp()),
+ count(*) FILTER (WHERE engine IS NULL OR engine='legacy_pi')
+FROM exploration_turns WHERE status='running'
+
+-- name: ListenExplorationEvents
+LISTEN folio_exploration_event
+
+-- name: GoRecordStage
+INSERT INTO exploration_calls(run_id,attempt,tool,query,cards,status,finished_at)
+VALUES ($1,$2,'report_progress',$3,'[]','completed',clock_timestamp()) RETURNING id
+
+-- name: GoAppendEvent
+WITH advanced AS (
+ UPDATE exploration_turns SET event_seq=event_seq+1 WHERE run_id=$1
+ RETURNING run_id,event_seq
+), events AS (
+ INSERT INTO exploration_turn_events(run_id,seq,event_type,payload)
+ SELECT run_id,event_seq,$2,$3::jsonb FROM advanced RETURNING run_id
+)
+SELECT pg_notify('folio_exploration_event',run_id::text) FROM events
+
+-- name: ExploreStreamScope
+SELECT run_id::text,engine FROM exploration_turns
+WHERE reader_id=$1 AND work=$2 AND session_id=$3 AND client_id=$4
+
+-- name: ExploreStreamRead
+SELECT t.status,t.attempts,t.event_seq,coalesce(e.events,'[]'::jsonb)
+FROM exploration_turns t
+LEFT JOIN LATERAL (
+ SELECT jsonb_agg(jsonb_build_object('seq',seq,'type',event_type,'payload',payload) ORDER BY seq) AS events
+ FROM (SELECT seq,event_type,payload FROM exploration_turn_events
+       WHERE run_id=t.run_id AND seq>$2 ORDER BY seq LIMIT 64) batch
+) e ON true
+WHERE t.run_id=$1
+
+-- name: GoPruneExplorationEvents
+WITH expired AS (
+ SELECT e.run_id,e.seq FROM exploration_turn_events e
+ JOIN exploration_turns t USING(run_id)
+ WHERE e.created_at<statement_timestamp()-interval '24 hours'
+  AND t.finished_at<statement_timestamp()-interval '24 hours'
+ ORDER BY e.created_at LIMIT 1000 FOR UPDATE OF e SKIP LOCKED
+)
+DELETE FROM exploration_turn_events e USING expired
+WHERE (e.run_id,e.seq)=(expired.run_id,expired.seq)

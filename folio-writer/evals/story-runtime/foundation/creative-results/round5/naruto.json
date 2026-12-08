@@ -1,0 +1,253 @@
+{
+  "work": "naruto-tv-2002",
+  "chapter": "survival-test",
+  "scene": "two-bells",
+  "ids": {
+    "session": "b0f87231-2e08-4c6d-a855-65e5e990e8e7",
+    "source": "47bfba4e-c1b1-44b5-80dd-eec73ac036da",
+    "branch": "c3744ecc-5525-4c09-8396-7dba4b3fab24",
+    "fork": "a340ae1a-019e-4ca8-bbf8-6c10eb70a4b0",
+    "first": "b94f0bf1-270e-48ac-b127-769249812116",
+    "continuation": "cdad9433-a466-4a7f-9b29-ecbb78b865c0",
+    "alternative": "7ae58a31-e158-4645-899f-9bfd6c12f056",
+    "rollback": "ef772e91-ebdb-4cdf-8292-de9645dfc320"
+  },
+  "observations": {
+    "source": {
+      "id": "47bfba4e-c1b1-44b5-80dd-eec73ac036da",
+      "status": "completed",
+      "answerStatus": "limited",
+      "answer": "不能。到宣布两枚铃铛这一幕为止，鸣人只听到了抢铃铛的规则，还没听到自己或队友的考核结果，因此无法确认自己已经被淘汰。",
+      "cards": [
+        {
+          "id": "naruto-tv-2002/2/assertion/13/as/naruto",
+          "href": "/work/naruto-tv-2002/chapter/survival-test#passage-two-bells",
+          "kind": "assertion",
+          "text": "此时鸣人听到的是抢铃铛的规则，还没有听到自己或队友的考核结果。",
+          "title": "考验！求生的演练",
+          "domain": "character",
+          "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep4 · Pass or Fail: Survival Test · Episode 4 / https://naruto-official.com/en/anime/naruto1/list/01_228 · Pass or Fail: Survival Test · Episode 4",
+          "subject": "naruto",
+          "position": 3,
+          "predicate": "knowledge",
+          "confidence": 1,
+          "evidenceIds": [
+            "naruto-tv-2002/2/survival-test/evidence/episode-3"
+          ],
+          "perspective": "naruto",
+          "releaseOrder": 4,
+          "assertionType": "fact",
+          "knowledgeScope": "character"
+        }
+      ],
+      "question": "只到宣布两枚铃铛的这幕，鸣人能确认自己已经被淘汰了吗？"
+    },
+    "first": {
+      "turn": {
+        "branchId": "c3744ecc-5525-4c09-8396-7dba4b3fab24",
+        "id": "b94f0bf1-270e-48ac-b127-769249812116",
+        "revision": 1,
+        "question": "在本章的练习场附近写一幕原创支线。一个见习忍者发现同伴误拿自己的午饭；让他决定怎样开口，不预言演习结果。",
+        "scene": "抢铃铛的规则刚讲完，真砂才想起搁在练习场边的午饭。他朝木桩旁的矮凳望过去，正瞧见鸣人提着一只打了双结的灰布饭包，转向入口，脚还没迈出去。\n\n真砂认出包角上自己早晨补的三针蓝线，急得抬起手，差点把「你怎么拿我的饭包」问出口。再磨蹭一会儿，他就得追上去了。\n\n鸣人瞥见矮凳靠木桩的那头还搁着一只灰布包，低头看了眼手里的双结，嘀咕了一声「我那包也是打双结的啊」。\n\n真砂这才看清，凳上那包也打着双结。他咽回到了嘴边的质问。\n\n「鸣人，等一下。」真砂指着鸣人手里垂下来的布角，放轻声音问道，「这儿有我补的三针蓝线，咱们一起看看凳上那包？」\n\n他放下手，等鸣人答话。\n\n鸣人收住脚，翻过手里的包角，拇指蹭了蹭那三针蓝线，又俯身捏起凳上那包的布角看了一眼。那块布角上没有蓝线。\n\n「还真拿反了。」鸣人挠了挠脸颊。「我摸到双结就提起来了。」\n\n鸣人把缝着蓝线的饭包递回真砂手里，拎起凳上自己的那包，松了口气，朝入口走去。到了入口，他低头把自己的饭包往手心里提了提。",
+        "finalization": {
+          "events": [
+            {
+              "text": "真砂认出包角上自己早晨补的三针蓝线，急得抬起手，差点把「你怎么拿我的饭包」问出口。"
+            },
+            {
+              "text": "鸣人瞥见矮凳靠木桩的那头还搁着一只灰布包，低头看了眼手里的双结，嘀咕了一声「我那包也是打双结的啊」。"
+            },
+            {
+              "text": "真砂指着鸣人手里垂下来的布角，放轻声音问道，「这儿有我补的三针蓝线，咱们一起看看凳上那包？」"
+            },
+            {
+              "text": "鸣人把缝着蓝线的饭包递回真砂手里，拎起凳上自己的那包，松了口气，朝入口走去。"
+            }
+          ],
+          "stateChanges": [
+            {
+              "subject": "world",
+              "key": "真砂饭包的位置",
+              "before": "",
+              "after": "真砂手中"
+            },
+            {
+              "subject": "world",
+              "key": "鸣人饭包的位置",
+              "before": "",
+              "after": "鸣人手中"
+            }
+          ],
+          "relationshipChanges": [],
+          "memories": [
+            {
+              "id": "81b9dadebeea890d179d1847eee66f2e",
+              "scope": "character",
+              "subject": "真砂",
+              "text": "认出包角上自己早晨补的三针蓝线",
+              "quote": "认出包角上自己早晨补的三针蓝线",
+              "action": "memorize",
+              "related": []
+            },
+            {
+              "id": "93e364e90915221f98b88d042accf380",
+              "scope": "character",
+              "subject": "naruto",
+              "text": "我那包也是打双结的啊",
+              "quote": "我那包也是打双结的啊",
+              "action": "memorize",
+              "related": []
+            },
+            {
+              "id": "76320cf269ce18f7bc71cca4501aaf00",
+              "scope": "character",
+              "subject": "真砂",
+              "text": "这儿有我补的三针蓝线，咱们一起看看凳上那包？",
+              "quote": "这儿有我补的三针蓝线，咱们一起看看凳上那包？",
+              "action": "memorize",
+              "related": []
+            },
+            {
+              "id": "509bd36dc5c9195252d446a188653336",
+              "scope": "character",
+              "subject": "naruto",
+              "text": "把缝着蓝线的饭包递回真砂手里，拎起凳上自己的那包",
+              "quote": "把缝着蓝线的饭包递回真砂手里，拎起凳上自己的那包",
+              "action": "memorize",
+              "related": []
+            }
+          ],
+          "unresolvedQuestions": [],
+          "evidenceReferences": [
+            "naruto-tv-2002/2/assertion/13/as/naruto"
+          ]
+        },
+        "sourceTurnId": "47bfba4e-c1b1-44b5-80dd-eec73ac036da"
+      },
+      "state": {
+        "characters": {},
+        "world": {
+          "真砂饭包的位置": "真砂手中",
+          "鸣人饭包的位置": "鸣人手中"
+        },
+        "relationships": {},
+        "memories": {
+          "509bd36dc5c9195252d446a188653336": {
+            "id": "509bd36dc5c9195252d446a188653336",
+            "scope": "character",
+            "subject": "naruto",
+            "text": "把缝着蓝线的饭包递回真砂手里，拎起凳上自己的那包",
+            "quote": "把缝着蓝线的饭包递回真砂手里，拎起凳上自己的那包",
+            "action": "memorize",
+            "related": [],
+            "turn": "b94f0bf1-270e-48ac-b127-769249812116",
+            "revision": 1,
+            "evidenceReferences": [
+              "naruto-tv-2002/2/assertion/13/as/naruto"
+            ]
+          },
+          "76320cf269ce18f7bc71cca4501aaf00": {
+            "id": "76320cf269ce18f7bc71cca4501aaf00",
+            "scope": "character",
+            "subject": "真砂",
+            "text": "这儿有我补的三针蓝线，咱们一起看看凳上那包？",
+            "quote": "这儿有我补的三针蓝线，咱们一起看看凳上那包？",
+            "action": "memorize",
+            "related": [],
+            "turn": "b94f0bf1-270e-48ac-b127-769249812116",
+            "revision": 1,
+            "evidenceReferences": [
+              "naruto-tv-2002/2/assertion/13/as/naruto"
+            ]
+          },
+          "81b9dadebeea890d179d1847eee66f2e": {
+            "id": "81b9dadebeea890d179d1847eee66f2e",
+            "scope": "character",
+            "subject": "真砂",
+            "text": "认出包角上自己早晨补的三针蓝线",
+            "quote": "认出包角上自己早晨补的三针蓝线",
+            "action": "memorize",
+            "related": [],
+            "turn": "b94f0bf1-270e-48ac-b127-769249812116",
+            "revision": 1,
+            "evidenceReferences": [
+              "naruto-tv-2002/2/assertion/13/as/naruto"
+            ]
+          },
+          "93e364e90915221f98b88d042accf380": {
+            "id": "93e364e90915221f98b88d042accf380",
+            "scope": "character",
+            "subject": "naruto",
+            "text": "我那包也是打双结的啊",
+            "quote": "我那包也是打双结的啊",
+            "action": "memorize",
+            "related": [],
+            "turn": "b94f0bf1-270e-48ac-b127-769249812116",
+            "revision": 1,
+            "evidenceReferences": [
+              "naruto-tv-2002/2/assertion/13/as/naruto"
+            ]
+          }
+        },
+        "unresolvedQuestions": [],
+        "lastScene": "抢铃铛的规则刚讲完，真砂才想起搁在练习场边的午饭。他朝木桩旁的矮凳望过去，正瞧见鸣人提着一只打了双结的灰布饭包，转向入口，脚还没迈出去。\n\n真砂认出包角上自己早晨补的三针蓝线，急得抬起手，差点把「你怎么拿我的饭包」问出口。再磨蹭一会儿，他就得追上去了。\n\n鸣人瞥见矮凳靠木桩的那头还搁着一只灰布包，低头看了眼手里的双结，嘀咕了一声「我那包也是打双结的啊」。\n\n真砂这才看清，凳上那包也打着双结。他咽回到了嘴边的质问。\n\n「鸣人，等一下。」真砂指着鸣人手里垂下来的布角，放轻声音问道，「这儿有我补的三针蓝线，咱们一起看看凳上那包？」\n\n他放下手，等鸣人答话。\n\n鸣人收住脚，翻过手里的包角，拇指蹭了蹭那三针蓝线，又俯身捏起凳上那包的布角看了一眼。那块布角上没有蓝线。\n\n「还真拿反了。」鸣人挠了挠脸颊。「我摸到双结就提起来了。」\n\n鸣人把缝着蓝线的饭包递回真砂手里，拎起凳上自己的那包，松了口气，朝入口走去。到了入口，他低头把自己的饭包往手心里提了提。"
+      },
+      "latencySeconds": 146.45
+    }
+  },
+  "status": "incomplete",
+  "failure": {
+    "stage": "continuation",
+    "error": "HTTP Error 422: Unprocessable Entity",
+    "elapsedSeconds": 311.01,
+    "httpStatus": 422,
+    "response": {
+      "diagnostic": {
+        "stage": "review",
+        "issues": [
+          "review fact[2].branchContinuity 上一幕用「他」指真砂，本段对应的真砂决策步骤和 finalAction 改用「她」。正文仍称「真砂」，分支中没有支持代词变化的信息。",
+          "review fact[3].eventsAndChanges 「让真砂把饭团放回去」写明真砂实际放回了饭团。真砂的 steps 和 finalAction 只记录到托起饭团、请鸣人撑开包口，漏记了放回这一动作。",
+          "review fact[5].eventsAndChanges 「等真砂捏牢」写明真砂接住并捏牢了短布角，这是鸣人能腾手重系的条件，真砂的 steps 和 finalAction 均未记录这一动作。",
+          "review fact[5].eventsAndChanges 「重新打了个双结」和「见布角稳稳扣在结里，这才迈出去」明确交代鸣人的饭包已经系牢，但 plan 与 finalization 都把包口的 after 写成「双结已散……等真砂捏住后重系」，把中间状态登记成了段末状态。",
+          "review narrative[5].ending 末段写真砂捏牢布角后，鸣人重新打了双结，提了提确认布角扣稳，才迈出入口。plan.stateChanges 和 finalization.stateChanges 却都把饭包记为「双结已散」，并停在「等真砂捏住后重系」。场景已经兑现了鸣人的新决定，结算状态仍停在他刚开口求助时。",
+          "review-revision fact[2].branchContinuity 上一幕用「他」指代真砂。本段决策记录从真砂把饭包放回矮凳这一步起改用「她」，分支中没有支持这一变化的设定。",
+          "review-revision fact[2].eventsAndChanges 真砂第一个 beat 2 步骤把「正把散口的灰布饭包往手心里提」列为行动线索。正文中的最初提包发生在第 0 段，当时双结尚未散开。到真砂拾起饭团前，鸣人已经攥回布角并起身转向入口。",
+          "review-revision fact[3].eventsAndChanges 正文写明真砂亲手把饭团放回鸣人的包里。真砂的 steps 和 finalAction 都停在托着饭团、请鸣人撑开包口，缺少她实际放回饭团的行动。",
+          "review-revision fact[4].eventsAndChanges 正文写明真砂捏住布角，鸣人重新打紧双结后迈出入口。真砂的 steps 缺少捏住布角的行动，鸣人的 steps 则把重系和离开归到只写到开口求助的 beat 3。定稿事件也停在求助，包口的 after 仍写「等真砂捏住后重系」，与段末已经系紧的状态不符。",
+          "review-revision narrative[1].characterDecision 鸣人攥回布角、转向入口时已经放弃自己捡饭团。对应的 beat 1 步骤仍把选项记为「把捡回来的饭团一并攥在手里」再走，与该步实际行动不符。",
+          "review-revision narrative[4].characterDecision 真砂应鸣人的请求伸手捏住布角，使他能腾手抻平包布。她的 steps 和 finalAction 都停在托着饭团、请鸣人撑开包口，漏记了这次直接促成重系的行动。",
+          "review-revision narrative[4].ending 正文已兑现鸣人的新决定。他重新打紧双结，提包确认扣牢后才迈出入口。finalization.events 却停在他开口求助，finalization.stateChanges 也仍记作「双结已散」并等待重系，与最后一段的包口状态冲突。"
+        ]
+      },
+      "error": "场景未通过校验。"
+    }
+  },
+  "failedAttempts": [
+    {
+      "stage": "continuation",
+      "error": "HTTP Error 422: Unprocessable Entity",
+      "elapsedSeconds": 311.01,
+      "httpStatus": 422,
+      "response": {
+        "diagnostic": {
+          "stage": "review",
+          "issues": [
+            "review fact[2].branchContinuity 上一幕用「他」指真砂，本段对应的真砂决策步骤和 finalAction 改用「她」。正文仍称「真砂」，分支中没有支持代词变化的信息。",
+            "review fact[3].eventsAndChanges 「让真砂把饭团放回去」写明真砂实际放回了饭团。真砂的 steps 和 finalAction 只记录到托起饭团、请鸣人撑开包口，漏记了放回这一动作。",
+            "review fact[5].eventsAndChanges 「等真砂捏牢」写明真砂接住并捏牢了短布角，这是鸣人能腾手重系的条件，真砂的 steps 和 finalAction 均未记录这一动作。",
+            "review fact[5].eventsAndChanges 「重新打了个双结」和「见布角稳稳扣在结里，这才迈出去」明确交代鸣人的饭包已经系牢，但 plan 与 finalization 都把包口的 after 写成「双结已散……等真砂捏住后重系」，把中间状态登记成了段末状态。",
+            "review narrative[5].ending 末段写真砂捏牢布角后，鸣人重新打了双结，提了提确认布角扣稳，才迈出入口。plan.stateChanges 和 finalization.stateChanges 却都把饭包记为「双结已散」，并停在「等真砂捏住后重系」。场景已经兑现了鸣人的新决定，结算状态仍停在他刚开口求助时。",
+            "review-revision fact[2].branchContinuity 上一幕用「他」指代真砂。本段决策记录从真砂把饭包放回矮凳这一步起改用「她」，分支中没有支持这一变化的设定。",
+            "review-revision fact[2].eventsAndChanges 真砂第一个 beat 2 步骤把「正把散口的灰布饭包往手心里提」列为行动线索。正文中的最初提包发生在第 0 段，当时双结尚未散开。到真砂拾起饭团前，鸣人已经攥回布角并起身转向入口。",
+            "review-revision fact[3].eventsAndChanges 正文写明真砂亲手把饭团放回鸣人的包里。真砂的 steps 和 finalAction 都停在托着饭团、请鸣人撑开包口，缺少她实际放回饭团的行动。",
+            "review-revision fact[4].eventsAndChanges 正文写明真砂捏住布角，鸣人重新打紧双结后迈出入口。真砂的 steps 缺少捏住布角的行动，鸣人的 steps 则把重系和离开归到只写到开口求助的 beat 3。定稿事件也停在求助，包口的 after 仍写「等真砂捏住后重系」，与段末已经系紧的状态不符。",
+            "review-revision narrative[1].characterDecision 鸣人攥回布角、转向入口时已经放弃自己捡饭团。对应的 beat 1 步骤仍把选项记为「把捡回来的饭团一并攥在手里」再走，与该步实际行动不符。",
+            "review-revision narrative[4].characterDecision 真砂应鸣人的请求伸手捏住布角，使他能腾手抻平包布。她的 steps 和 finalAction 都停在托着饭团、请鸣人撑开包口，漏记了这次直接促成重系的行动。",
+            "review-revision narrative[4].ending 正文已兑现鸣人的新决定。他重新打紧双结，提包确认扣牢后才迈出入口。finalization.events 却停在他开口求助，finalization.stateChanges 也仍记作「双结已散」并等待重系，与最后一段的包口状态冲突。"
+          ]
+        },
+        "error": "场景未通过校验。"
+      }
+    }
+  ]
+}

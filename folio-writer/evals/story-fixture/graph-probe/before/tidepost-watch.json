@@ -1,0 +1,101 @@
+{
+  "run": "f0e1654c-0123-4d4e-88d0-474c75a668c7",
+  "client": "555cfe13-dae3-418d-9828-1d7d298214ab",
+  "work": "tidepost",
+  "version": 3,
+  "knowledgeSnapshot": "8146:8148:",
+  "question": "渡船这一夜前后两次写到阿澪的怀表，结尾那一下跟开头是怎样呼应的？",
+  "chapter": "last-ferry",
+  "scene": "",
+  "anchor": "",
+  "status": "completed",
+  "answer": "一种有依据的读法是，这两处用同一个动作细节接住首尾：开头的分针只是颤动，结尾才真正走出一格，让渡船这一夜从将动未动写到时间重新向前。",
+  "calls": [
+    {
+      "tool": "get_narrative_links",
+      "query": "阿澪 怀表",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": [
+        "tidepost/3/assertion/26"
+      ]
+    }
+  ],
+  "citations": [
+    "tidepost/3/assertion/26"
+  ],
+  "cards": {
+    "tidepost/3/assertion/26": {
+      "id": "tidepost/3/assertion/26",
+      "href": "/work/tidepost/chapter/last-ferry#reading-waiting",
+      "kind": "assertion",
+      "text": "开头怀表的分针颤动了一下；结尾向前走了一格。同一个动作细节接住了故事的首尾。",
+      "title": "末班渡船",
+      "domain": "narrative",
+      "object": "watch-moves",
+      "source": "local:worlddata/tidepost.json · manifest · last-ferry/waiting / local:worlddata/tidepost.json · manifest · last-ferry/departure",
+      "subject": "watch-pauses",
+      "position": 1,
+      "predicate": "payoff",
+      "confidence": 0.8,
+      "evidenceIds": [
+        "tidepost/3/last-ferry/evidence/block/waiting",
+        "tidepost/3/last-ferry/evidence/block/departure"
+      ],
+      "assertionType": "interpretation"
+    }
+  },
+  "case": "tidepost-watch",
+  "pi": {
+    "models": [
+      "volcengine/kimi-k3.1-pro"
+    ],
+    "phases": [
+      {
+        "phase": "story/collect",
+        "status": "done"
+      },
+      {
+        "phase": "story/render",
+        "status": "done"
+      },
+      {
+        "phase": "story/check",
+        "status": "done"
+      }
+    ],
+    "toolCalls": [],
+    "errors": []
+  },
+  "publishedGraphAtTurnSnapshot": {
+    "visibleHeads": 28,
+    "edges": []
+  },
+  "readerResponse": {
+    "id": "555cfe13-dae3-418d-9828-1d7d298214ab",
+    "status": "completed",
+    "answer": "一种有依据的读法是，这两处用同一个动作细节接住首尾：开头的分针只是颤动，结尾才真正走出一格，让渡船这一夜从将动未动写到时间重新向前。",
+    "cards": [
+      {
+        "id": "tidepost/3/assertion/26",
+        "href": "/work/tidepost/chapter/last-ferry#reading-waiting",
+        "kind": "assertion",
+        "text": "开头怀表的分针颤动了一下；结尾向前走了一格。同一个动作细节接住了故事的首尾。",
+        "title": "末班渡船",
+        "domain": "narrative",
+        "object": "watch-moves",
+        "source": "local:worlddata/tidepost.json · manifest · last-ferry/waiting / local:worlddata/tidepost.json · manifest · last-ferry/departure",
+        "subject": "watch-pauses",
+        "position": 1,
+        "predicate": "payoff",
+        "confidence": 0.8,
+        "evidenceIds": [
+          "tidepost/3/last-ferry/evidence/block/waiting",
+          "tidepost/3/last-ferry/evidence/block/departure"
+        ],
+        "assertionType": "interpretation"
+      }
+    ]
+  }
+}

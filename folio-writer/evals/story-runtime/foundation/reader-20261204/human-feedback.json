@@ -1,0 +1,21 @@
+{
+  "type": "human-batch-feedback",
+  "scope": "whole-pack",
+  "reviewer": "Bruce（本次聊天用户）",
+  "verbatim": "Pass",
+  "recordedAtUTC": "2026-12-04T05:48:33.915691+00:00",
+  "pack": "human-first.json",
+  "packSHA256": "eba8548e0c211985da4d4f552e5355c065194f3a8330ff05487e3464513d7bfd",
+  "turns": [
+    {
+      "run": "d5c17817-ca29-4f19-8368-65a237fbb961",
+      "answerSHA256": "e87f5c7b4f4153f9448245f2df4d0dc26b2f3f44a7c4bae3fb7262f863240072"
+    },
+    {
+      "run": "d25ef044-5337-4837-80b7-c0ce70ba9471",
+      "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947"
+    }
+  ],
+  "individualFactAndStoryVotes": [],
+  "reasonProvided": false
+}

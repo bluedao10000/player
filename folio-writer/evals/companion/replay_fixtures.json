@@ -1,0 +1,1233 @@
+{
+  "origin": "synthetic protocol goldens",
+  "rubricVersion": "companion-v2",
+  "cases": {
+    "locusts-causal": {
+      "turn": {
+        "id": "locusts-causal",
+        "answer": "壬氏这头先接到楼兰留下的灾害预警，怕蝗灾闹成饥荒和民怨。猫猫那边呢？绿青馆一顿蝗虫早饭，赵迂又提到歉收，她才留意到这事。\n\n真正让她停下来的，是书铺那本从子氏据点流出的书。李白帮她找到卖书的守卫，守卫提到前任药师研究过防蝗，还说饥荒很可能发生。猫猫这才决定把消息送给壬氏。两条线在这儿接上了！",
+        "cards": [
+          {
+            "id": "seed-locusts",
+            "kind": "scene",
+            "title": "蝗虫早饭",
+            "text": "绿青馆的一顿蝗虫早饭，让猫猫留意起歉收。",
+            "href": "/work/apothecary-diaries-s3-2026/scene/locust-breakfast",
+            "source": "第三季第 1 集"
+          }
+        ],
+        "bindings": [
+          {
+            "paragraph": 1,
+            "cardIds": [
+              "seed-locusts"
+            ]
+          }
+        ],
+        "media": [
+          {
+            "id": "seed-still",
+            "kind": "still",
+            "afterParagraph": 1,
+            "cardIds": [
+              "seed-locusts"
+            ],
+            "origin": "scene",
+            "image": "/art/episode-scenes/16dfedb3aca1b6ea2af33f070878089632d7e8e73a5a5a8d7a4d5156789b6b0d.jpg",
+            "chapter": "locusts",
+            "scene": "locust-breakfast",
+            "href": "/work/apothecary-diaries-s3-2026/scene/locust-breakfast",
+            "caption": "蝗虫早饭"
+          }
+        ],
+        "followUps": [
+          "她为什么偏偏对那本书上心？"
+        ],
+        "status": "completed",
+        "outcome": "local_answer",
+        "usedWeb": false,
+        "seq": "3"
+      },
+      "events": [
+        {
+          "type": "delta",
+          "at": 0.6,
+          "data": {
+            "attempt": 1,
+            "fromByte": 0,
+            "delta": "壬"
+          }
+        },
+        {
+          "type": "checkpoint",
+          "id": "1",
+          "at": 1.0,
+          "data": {
+            "seq": "1",
+            "answer": "壬氏这头先接到楼兰留下的灾害预警，怕蝗灾闹成饥荒和民怨。猫猫那边呢？绿青馆一顿蝗虫早饭，赵迂又提到歉收，她才留意到这事。\n\n",
+            "cards": [
+              {
+                "id": "seed-locusts",
+                "kind": "scene",
+                "title": "蝗虫早饭",
+                "text": "绿青馆的一顿蝗虫早饭，让猫猫留意起歉收。",
+                "href": "/work/apothecary-diaries-s3-2026/scene/locust-breakfast",
+                "source": "第三季第 1 集"
+              }
+            ],
+            "bindings": [
+              {
+                "paragraph": 1,
+                "cardIds": [
+                  "seed-locusts"
+                ]
+              }
+            ],
+            "media": [],
+            "followUps": []
+          }
+        },
+        {
+          "type": "media",
+          "id": "2",
+          "at": 1.1,
+          "data": {
+            "seq": "2",
+            "media": [
+              {
+                "id": "seed-still",
+                "kind": "still",
+                "afterParagraph": 1,
+                "cardIds": [
+                  "seed-locusts"
+                ],
+                "origin": "scene",
+                "image": "/art/episode-scenes/16dfedb3aca1b6ea2af33f070878089632d7e8e73a5a5a8d7a4d5156789b6b0d.jpg",
+                "chapter": "locusts",
+                "scene": "locust-breakfast",
+                "href": "/work/apothecary-diaries-s3-2026/scene/locust-breakfast",
+                "caption": "蝗虫早饭"
+              }
+            ]
+          }
+        },
+        {
+          "type": "done",
+          "id": "3",
+          "at": 2,
+          "data": {
+            "seq": "3",
+            "turn": {
+              "id": "locusts-causal",
+              "answer": "壬氏这头先接到楼兰留下的灾害预警，怕蝗灾闹成饥荒和民怨。猫猫那边呢？绿青馆一顿蝗虫早饭，赵迂又提到歉收，她才留意到这事。\n\n真正让她停下来的，是书铺那本从子氏据点流出的书。李白帮她找到卖书的守卫，守卫提到前任药师研究过防蝗，还说饥荒很可能发生。猫猫这才决定把消息送给壬氏。两条线在这儿接上了！",
+              "cards": [
+                {
+                  "id": "seed-locusts",
+                  "kind": "scene",
+                  "title": "蝗虫早饭",
+                  "text": "绿青馆的一顿蝗虫早饭，让猫猫留意起歉收。",
+                  "href": "/work/apothecary-diaries-s3-2026/scene/locust-breakfast",
+                  "source": "第三季第 1 集"
+                }
+              ],
+              "bindings": [
+                {
+                  "paragraph": 1,
+                  "cardIds": [
+                    "seed-locusts"
+                  ]
+                }
+              ],
+              "media": [
+                {
+                  "id": "seed-still",
+                  "kind": "still",
+                  "afterParagraph": 1,
+                  "cardIds": [
+                    "seed-locusts"
+                  ],
+                  "origin": "scene",
+                  "image": "/art/episode-scenes/16dfedb3aca1b6ea2af33f070878089632d7e8e73a5a5a8d7a4d5156789b6b0d.jpg",
+                  "chapter": "locusts",
+                  "scene": "locust-breakfast",
+                  "href": "/work/apothecary-diaries-s3-2026/scene/locust-breakfast",
+                  "caption": "蝗虫早饭"
+                }
+              ],
+              "followUps": [
+                "她为什么偏偏对那本书上心？"
+              ],
+              "status": "completed",
+              "outcome": "local_answer",
+              "usedWeb": false,
+              "seq": "3"
+            }
+          }
+        }
+      ],
+      "judge": {
+        "caseId": "locusts-causal",
+        "factPass": true,
+        "substantive": true,
+        "details": 4,
+        "voice": 4,
+        "followUp": 4,
+        "reasons": [
+          "人工构造的协议金样，正文逐项对应题目核定要点。"
+        ],
+        "evidenceIds": [
+          "criterion-1"
+        ]
+      },
+      "replayFrom": "1",
+      "replayEvents": [
+        {
+          "type": "media",
+          "id": "2",
+          "at": 1.1,
+          "data": {
+            "seq": "2",
+            "media": [
+              {
+                "id": "seed-still",
+                "kind": "still",
+                "afterParagraph": 1,
+                "cardIds": [
+                  "seed-locusts"
+                ],
+                "origin": "scene",
+                "image": "/art/episode-scenes/16dfedb3aca1b6ea2af33f070878089632d7e8e73a5a5a8d7a4d5156789b6b0d.jpg",
+                "chapter": "locusts",
+                "scene": "locust-breakfast",
+                "href": "/work/apothecary-diaries-s3-2026/scene/locust-breakfast",
+                "caption": "蝗虫早饭"
+              }
+            ]
+          }
+        },
+        {
+          "type": "done",
+          "id": "3",
+          "at": 2,
+          "data": {
+            "seq": "3",
+            "turn": {
+              "id": "locusts-causal",
+              "answer": "壬氏这头先接到楼兰留下的灾害预警，怕蝗灾闹成饥荒和民怨。猫猫那边呢？绿青馆一顿蝗虫早饭，赵迂又提到歉收，她才留意到这事。\n\n真正让她停下来的，是书铺那本从子氏据点流出的书。李白帮她找到卖书的守卫，守卫提到前任药师研究过防蝗，还说饥荒很可能发生。猫猫这才决定把消息送给壬氏。两条线在这儿接上了！",
+              "cards": [
+                {
+                  "id": "seed-locusts",
+                  "kind": "scene",
+                  "title": "蝗虫早饭",
+                  "text": "绿青馆的一顿蝗虫早饭，让猫猫留意起歉收。",
+                  "href": "/work/apothecary-diaries-s3-2026/scene/locust-breakfast",
+                  "source": "第三季第 1 集"
+                }
+              ],
+              "bindings": [
+                {
+                  "paragraph": 1,
+                  "cardIds": [
+                    "seed-locusts"
+                  ]
+                }
+              ],
+              "media": [
+                {
+                  "id": "seed-still",
+                  "kind": "still",
+                  "afterParagraph": 1,
+                  "cardIds": [
+                    "seed-locusts"
+                  ],
+                  "origin": "scene",
+                  "image": "/art/episode-scenes/16dfedb3aca1b6ea2af33f070878089632d7e8e73a5a5a8d7a4d5156789b6b0d.jpg",
+                  "chapter": "locusts",
+                  "scene": "locust-breakfast",
+                  "href": "/work/apothecary-diaries-s3-2026/scene/locust-breakfast",
+                  "caption": "蝗虫早饭"
+                }
+              ],
+              "followUps": [
+                "她为什么偏偏对那本书上心？"
+              ],
+              "status": "completed",
+              "outcome": "local_answer",
+              "usedWeb": false,
+              "seq": "3"
+            }
+          }
+        }
+      ]
+    },
+    "locusts-turn": {
+      "turn": {
+        "id": "locusts-turn",
+        "answer": "她本来没想管，结果书铺那本书居然从子氏据点流出来！这下可不是单纯聊歉收了，书的来路能查，她就开始找卖书的人。",
+        "cards": [],
+        "bindings": [],
+        "media": [],
+        "followUps": [
+          "找到守卫之后，哪条线索让事情变得更紧急？"
+        ],
+        "status": "completed",
+        "outcome": "local_answer",
+        "usedWeb": false,
+        "seq": "1"
+      },
+      "events": [
+        {
+          "type": "delta",
+          "at": 0.6,
+          "data": {
+            "attempt": 1,
+            "fromByte": 0,
+            "delta": "她"
+          }
+        },
+        {
+          "type": "done",
+          "id": "1",
+          "at": 2,
+          "data": {
+            "seq": "1",
+            "turn": {
+              "id": "locusts-turn",
+              "answer": "她本来没想管，结果书铺那本书居然从子氏据点流出来！这下可不是单纯聊歉收了，书的来路能查，她就开始找卖书的人。",
+              "cards": [],
+              "bindings": [],
+              "media": [],
+              "followUps": [
+                "找到守卫之后，哪条线索让事情变得更紧急？"
+              ],
+              "status": "completed",
+              "outcome": "local_answer",
+              "usedWeb": false,
+              "seq": "1"
+            }
+          }
+        }
+      ],
+      "judge": {
+        "caseId": "locusts-turn",
+        "factPass": true,
+        "substantive": true,
+        "details": 4,
+        "voice": 4,
+        "followUp": 4,
+        "reasons": [
+          "人工构造的协议金样，正文逐项对应题目核定要点。"
+        ],
+        "evidenceIds": [
+          "criterion-1"
+        ]
+      }
+    },
+    "locusts-contrast": {
+      "turn": {
+        "id": "locusts-contrast",
+        "answer": "我投猫猫。开头还是一副不想掺和的样子，知道书出自子氏据点，转身就去找卖家，最后还决定给壬氏递消息。那股遇到稀奇线索就刹不住的劲儿又回来了！",
+        "cards": [],
+        "bindings": [],
+        "media": [],
+        "followUps": [
+          "你更喜欢她在早饭桌上，还是在书铺里突然来了劲？"
+        ],
+        "status": "completed",
+        "outcome": "local_answer",
+        "usedWeb": false,
+        "seq": "1"
+      },
+      "events": [
+        {
+          "type": "delta",
+          "at": 0.6,
+          "data": {
+            "attempt": 1,
+            "fromByte": 0,
+            "delta": "我"
+          }
+        },
+        {
+          "type": "done",
+          "id": "1",
+          "at": 2,
+          "data": {
+            "seq": "1",
+            "turn": {
+              "id": "locusts-contrast",
+              "answer": "我投猫猫。开头还是一副不想掺和的样子，知道书出自子氏据点，转身就去找卖家，最后还决定给壬氏递消息。那股遇到稀奇线索就刹不住的劲儿又回来了！",
+              "cards": [],
+              "bindings": [],
+              "media": [],
+              "followUps": [
+                "你更喜欢她在早饭桌上，还是在书铺里突然来了劲？"
+              ],
+              "status": "completed",
+              "outcome": "local_answer",
+              "usedWeb": false,
+              "seq": "1"
+            }
+          }
+        }
+      ],
+      "judge": {
+        "caseId": "locusts-contrast",
+        "factPass": true,
+        "substantive": true,
+        "details": 4,
+        "voice": 4,
+        "followUp": 4,
+        "reasons": [
+          "人工构造的协议金样，正文逐项对应题目核定要点。"
+        ],
+        "evidenceIds": [
+          "criterion-1"
+        ]
+      }
+    },
+    "locusts-gaze": {
+      "turn": {
+        "id": "locusts-gaze",
+        "answer": "这一口蝗虫埋的是歉收。赵迂在绿青馆尝过早饭，后来又提起收成，猫猫才把这件事放在心上。原段没写他具体是什么眼神，但这顿饭从猎奇吃食一下接到歉收，看完后面再回头看，确实有味道。",
+        "cards": [],
+        "bindings": [],
+        "media": [],
+        "followUps": [
+          "赵迂提过歉收后，猫猫是在哪儿找到新线索的？"
+        ],
+        "status": "completed",
+        "outcome": "local_answer",
+        "usedWeb": false,
+        "seq": "1"
+      },
+      "events": [
+        {
+          "type": "delta",
+          "at": 0.6,
+          "data": {
+            "attempt": 1,
+            "fromByte": 0,
+            "delta": "这"
+          }
+        },
+        {
+          "type": "done",
+          "id": "1",
+          "at": 2,
+          "data": {
+            "seq": "1",
+            "turn": {
+              "id": "locusts-gaze",
+              "answer": "这一口蝗虫埋的是歉收。赵迂在绿青馆尝过早饭，后来又提起收成，猫猫才把这件事放在心上。原段没写他具体是什么眼神，但这顿饭从猎奇吃食一下接到歉收，看完后面再回头看，确实有味道。",
+              "cards": [],
+              "bindings": [],
+              "media": [],
+              "followUps": [
+                "赵迂提过歉收后，猫猫是在哪儿找到新线索的？"
+              ],
+              "status": "completed",
+              "outcome": "local_answer",
+              "usedWeb": false,
+              "seq": "1"
+            }
+          }
+        }
+      ],
+      "judge": {
+        "caseId": "locusts-gaze",
+        "factPass": true,
+        "substantive": true,
+        "details": 4,
+        "voice": 4,
+        "followUp": 4,
+        "reasons": [
+          "人工构造的协议金样，正文逐项对应题目核定要点。"
+        ],
+        "evidenceIds": [
+          "criterion-1"
+        ]
+      }
+    },
+    "locusts-appointment": {
+      "turn": {
+        "id": "locusts-appointment",
+        "answer": "已经开始了。玉叶被宣布为皇后时，壬氏已经亮明皇弟身份、参与政事，也亲眼见过朝里的争斗。这层背景解释了他为什么怕蝗灾引起的民怨波及朝廷。",
+        "cards": [],
+        "bindings": [],
+        "media": [],
+        "followUps": [
+          "他为什么担心百姓会把蝗灾看成子氏覆灭招来的天罚？"
+        ],
+        "status": "completed",
+        "outcome": "local_answer",
+        "usedWeb": false,
+        "seq": "1"
+      },
+      "events": [
+        {
+          "type": "delta",
+          "at": 0.6,
+          "data": {
+            "attempt": 1,
+            "fromByte": 0,
+            "delta": "已"
+          }
+        },
+        {
+          "type": "done",
+          "id": "1",
+          "at": 2,
+          "data": {
+            "seq": "1",
+            "turn": {
+              "id": "locusts-appointment",
+              "answer": "已经开始了。玉叶被宣布为皇后时，壬氏已经亮明皇弟身份、参与政事，也亲眼见过朝里的争斗。这层背景解释了他为什么怕蝗灾引起的民怨波及朝廷。",
+              "cards": [],
+              "bindings": [],
+              "media": [],
+              "followUps": [
+                "他为什么担心百姓会把蝗灾看成子氏覆灭招来的天罚？"
+              ],
+              "status": "completed",
+              "outcome": "local_answer",
+              "usedWeb": false,
+              "seq": "1"
+            }
+          }
+        }
+      ],
+      "judge": {
+        "caseId": "locusts-appointment",
+        "factPass": true,
+        "substantive": true,
+        "details": 4,
+        "voice": 4,
+        "followUp": 4,
+        "reasons": [
+          "人工构造的协议金样，正文逐项对应题目核定要点。"
+        ],
+        "evidenceIds": [
+          "criterion-1"
+        ]
+      }
+    },
+    "jinshi-lullaby": {
+      "turn": {
+        "id": "jinshi-lullaby",
+        "answer": "这回还真不算白跑！防蝗这头，他让高顺去取昆虫笔记；他自己那头，猫猫看出他累，留他休息，还真应了他的请求唱摇篮曲。聊正事聊出了这么软的一幕。",
+        "cards": [],
+        "bindings": [],
+        "media": [],
+        "followUps": [
+          "你觉得猫猫让他留下来，是从什么时候看出他撑不住的？"
+        ],
+        "status": "completed",
+        "outcome": "local_answer",
+        "usedWeb": false,
+        "seq": "1"
+      },
+      "events": [
+        {
+          "type": "delta",
+          "at": 0.6,
+          "data": {
+            "attempt": 1,
+            "fromByte": 0,
+            "delta": "这"
+          }
+        },
+        {
+          "type": "done",
+          "id": "1",
+          "at": 2,
+          "data": {
+            "seq": "1",
+            "turn": {
+              "id": "jinshi-lullaby",
+              "answer": "这回还真不算白跑！防蝗这头，他让高顺去取昆虫笔记；他自己那头，猫猫看出他累，留他休息，还真应了他的请求唱摇篮曲。聊正事聊出了这么软的一幕。",
+              "cards": [],
+              "bindings": [],
+              "media": [],
+              "followUps": [
+                "你觉得猫猫让他留下来，是从什么时候看出他撑不住的？"
+              ],
+              "status": "completed",
+              "outcome": "local_answer",
+              "usedWeb": false,
+              "seq": "1"
+            }
+          }
+        }
+      ],
+      "judge": {
+        "caseId": "jinshi-lullaby",
+        "factPass": true,
+        "substantive": true,
+        "details": 4,
+        "voice": 4,
+        "followUp": 4,
+        "reasons": [
+          "人工构造的协议金样，正文逐项对应题目核定要点。"
+        ],
+        "evidenceIds": [
+          "criterion-1"
+        ]
+      }
+    },
+    "season-history": {
+      "turn": {
+        "id": "season-history",
+        "answer": "最早是壬氏找猫猫查后宫疑案，她凭医药本事把问题拆开。子氏事件之后，两个人站的位置都换了：她回花街，他公开皇弟身份参政。可她一听到防蝗线索，还是会想到该告诉他。那种熟悉，就是一起办事攒出来的。",
+        "cards": [],
+        "bindings": [],
+        "media": [],
+        "followUps": [
+          "第三季哪一个小动作最能看出他们已经很熟了？"
+        ],
+        "status": "completed",
+        "outcome": "local_answer",
+        "usedWeb": false,
+        "seq": "1"
+      },
+      "events": [
+        {
+          "type": "delta",
+          "at": 0.6,
+          "data": {
+            "attempt": 1,
+            "fromByte": 0,
+            "delta": "最"
+          }
+        },
+        {
+          "type": "done",
+          "id": "1",
+          "at": 2,
+          "data": {
+            "seq": "1",
+            "turn": {
+              "id": "season-history",
+              "answer": "最早是壬氏找猫猫查后宫疑案，她凭医药本事把问题拆开。子氏事件之后，两个人站的位置都换了：她回花街，他公开皇弟身份参政。可她一听到防蝗线索，还是会想到该告诉他。那种熟悉，就是一起办事攒出来的。",
+              "cards": [],
+              "bindings": [],
+              "media": [],
+              "followUps": [
+                "第三季哪一个小动作最能看出他们已经很熟了？"
+              ],
+              "status": "completed",
+              "outcome": "local_answer",
+              "usedWeb": false,
+              "seq": "1"
+            }
+          }
+        }
+      ],
+      "judge": {
+        "caseId": "season-history",
+        "factPass": true,
+        "substantive": true,
+        "details": 4,
+        "voice": 4,
+        "followUp": 4,
+        "reasons": [
+          "人工构造的协议金样，正文逐项对应题目核定要点。"
+        ],
+        "evidenceIds": [
+          "criterion-1"
+        ]
+      }
+    },
+    "recommend": {
+      "turn": {
+        "id": "recommend",
+        "answer": "如果你爱看有人盯着一件小东西，突然把一团谜题捋开，就试试猫猫。第三季连蝗虫早饭都能拐进一条灾情线，花街桌上的小事慢慢跟壬氏烦心的国事对上了。看她在书铺起兴那一下，挺容易上头的。",
+        "cards": [],
+        "bindings": [],
+        "media": [],
+        "followUps": [
+          "你比较吃猫猫破谜那股劲儿，还是她和壬氏办正事时的反差？"
+        ],
+        "status": "completed",
+        "outcome": "local_answer",
+        "usedWeb": false,
+        "seq": "1"
+      },
+      "events": [
+        {
+          "type": "delta",
+          "at": 0.6,
+          "data": {
+            "attempt": 1,
+            "fromByte": 0,
+            "delta": "如"
+          }
+        },
+        {
+          "type": "done",
+          "id": "1",
+          "at": 2,
+          "data": {
+            "seq": "1",
+            "turn": {
+              "id": "recommend",
+              "answer": "如果你爱看有人盯着一件小东西，突然把一团谜题捋开，就试试猫猫。第三季连蝗虫早饭都能拐进一条灾情线，花街桌上的小事慢慢跟壬氏烦心的国事对上了。看她在书铺起兴那一下，挺容易上头的。",
+              "cards": [],
+              "bindings": [],
+              "media": [],
+              "followUps": [
+                "你比较吃猫猫破谜那股劲儿，还是她和壬氏办正事时的反差？"
+              ],
+              "status": "completed",
+              "outcome": "local_answer",
+              "usedWeb": false,
+              "seq": "1"
+            }
+          }
+        }
+      ],
+      "judge": {
+        "caseId": "recommend",
+        "factPass": true,
+        "substantive": true,
+        "details": 4,
+        "voice": 4,
+        "followUp": 4,
+        "reasons": [
+          "人工构造的协议金样，正文逐项对应题目核定要点。"
+        ],
+        "evidenceIds": [
+          "criterion-1"
+        ]
+      }
+    },
+    "takopi-emotion": {
+      "turn": {
+        "id": "takopi-emotion",
+        "answer": "那一下确实闷得慌。它扮成真理奈，才亲眼见到她家里吵成什么样，甚至自己挨了打。等它一个人哭起来，最扎人的就是那份明白来得太晚了。",
+        "cards": [],
+        "bindings": [],
+        "media": [],
+        "followUps": [
+          "你那一下先难受的是章鱼哔的后悔，还是终于看见了真理奈的日常？"
+        ],
+        "status": "completed",
+        "outcome": "local_answer",
+        "usedWeb": false,
+        "seq": "1"
+      },
+      "events": [
+        {
+          "type": "delta",
+          "at": 0.6,
+          "data": {
+            "attempt": 1,
+            "fromByte": 0,
+            "delta": "那"
+          }
+        },
+        {
+          "type": "done",
+          "id": "1",
+          "at": 2,
+          "data": {
+            "seq": "1",
+            "turn": {
+              "id": "takopi-emotion",
+              "answer": "那一下确实闷得慌。它扮成真理奈，才亲眼见到她家里吵成什么样，甚至自己挨了打。等它一个人哭起来，最扎人的就是那份明白来得太晚了。",
+              "cards": [],
+              "bindings": [],
+              "media": [],
+              "followUps": [
+                "你那一下先难受的是章鱼哔的后悔，还是终于看见了真理奈的日常？"
+              ],
+              "status": "completed",
+              "outcome": "local_answer",
+              "usedWeb": false,
+              "seq": "1"
+            }
+          }
+        }
+      ],
+      "judge": {
+        "caseId": "takopi-emotion",
+        "factPass": true,
+        "substantive": true,
+        "details": 4,
+        "voice": 4,
+        "followUp": 4,
+        "reasons": [
+          "人工构造的协议金样，正文逐项对应题目核定要点。"
+        ],
+        "evidenceIds": [
+          "criterion-1"
+        ]
+      }
+    },
+    "what-if": {
+      "turn": {
+        "id": "what-if",
+        "answer": "要是她没伸手，两个人很可能当场打得更久。不过斯派克后来拿顺来的药做交易饵，这步也就未必还能照走。原片里卡特琳娜那一拦，刚好给了他把药带走的空当。",
+        "cards": [],
+        "bindings": [],
+        "media": [],
+        "followUps": [
+          "她出手那下，你觉得更像是在救谁？"
+        ],
+        "status": "completed",
+        "outcome": "local_answer",
+        "usedWeb": false,
+        "seq": "1"
+      },
+      "events": [
+        {
+          "type": "delta",
+          "at": 0.6,
+          "data": {
+            "attempt": 1,
+            "fromByte": 0,
+            "delta": "要"
+          }
+        },
+        {
+          "type": "done",
+          "id": "1",
+          "at": 2,
+          "data": {
+            "seq": "1",
+            "turn": {
+              "id": "what-if",
+              "answer": "要是她没伸手，两个人很可能当场打得更久。不过斯派克后来拿顺来的药做交易饵，这步也就未必还能照走。原片里卡特琳娜那一拦，刚好给了他把药带走的空当。",
+              "cards": [],
+              "bindings": [],
+              "media": [],
+              "followUps": [
+                "她出手那下，你觉得更像是在救谁？"
+              ],
+              "status": "completed",
+              "outcome": "local_answer",
+              "usedWeb": false,
+              "seq": "1"
+            }
+          }
+        }
+      ],
+      "judge": {
+        "caseId": "what-if",
+        "factPass": true,
+        "substantive": true,
+        "details": 4,
+        "voice": 4,
+        "followUp": 4,
+        "reasons": [
+          "人工构造的协议金样，正文逐项对应题目核定要点。"
+        ],
+        "evidenceIds": [
+          "criterion-1"
+        ]
+      }
+    },
+    "bottom-hook": {
+      "turn": {
+        "id": "bottom-hook",
+        "answer": "先给你指个可以盯着看的东西：东直树交回来的快乐相机。别光看它还能不能用，留意章鱼哔后来愿意为这一次机会付出什么。那一刻知道答案会更疼。",
+        "cards": [],
+        "bindings": [],
+        "media": [],
+        "followUps": [
+          "你想先聊聊这台相机为什么重要吗？"
+        ],
+        "status": "completed",
+        "outcome": "local_answer",
+        "usedWeb": false,
+        "seq": "1"
+      },
+      "events": [
+        {
+          "type": "delta",
+          "at": 0.6,
+          "data": {
+            "attempt": 1,
+            "fromByte": 0,
+            "delta": "先"
+          }
+        },
+        {
+          "type": "done",
+          "id": "1",
+          "at": 2,
+          "data": {
+            "seq": "1",
+            "turn": {
+              "id": "bottom-hook",
+              "answer": "先给你指个可以盯着看的东西：东直树交回来的快乐相机。别光看它还能不能用，留意章鱼哔后来愿意为这一次机会付出什么。那一刻知道答案会更疼。",
+              "cards": [],
+              "bindings": [],
+              "media": [],
+              "followUps": [
+                "你想先聊聊这台相机为什么重要吗？"
+              ],
+              "status": "completed",
+              "outcome": "local_answer",
+              "usedWeb": false,
+              "seq": "1"
+            }
+          }
+        }
+      ],
+      "judge": {
+        "caseId": "bottom-hook",
+        "factPass": true,
+        "substantive": true,
+        "details": 4,
+        "voice": 4,
+        "followUp": 4,
+        "reasons": [
+          "人工构造的协议金样，正文逐项对应题目核定要点。"
+        ],
+        "evidenceIds": [
+          "criterion-1"
+        ]
+      }
+    },
+    "bottom-reveal": {
+      "turn": {
+        "id": "bottom-reveal",
+        "answer": "它最后牺牲了自己。东直树把快乐相机还给它，它用自己的生命再启动了一次，让时间回到初见久世静的时候。章鱼哔已经不在，孩子们却记得一点点，那份记忆后来帮静和真理奈走近了。",
+        "cards": [],
+        "bindings": [],
+        "media": [],
+        "followUps": [
+          "你觉得那张素描为什么还能帮她们认出彼此？"
+        ],
+        "status": "completed",
+        "outcome": "local_answer",
+        "usedWeb": false,
+        "seq": "1"
+      },
+      "events": [
+        {
+          "type": "delta",
+          "at": 0.6,
+          "data": {
+            "attempt": 1,
+            "fromByte": 0,
+            "delta": "它"
+          }
+        },
+        {
+          "type": "done",
+          "id": "1",
+          "at": 2,
+          "data": {
+            "seq": "1",
+            "turn": {
+              "id": "bottom-reveal",
+              "answer": "它最后牺牲了自己。东直树把快乐相机还给它，它用自己的生命再启动了一次，让时间回到初见久世静的时候。章鱼哔已经不在，孩子们却记得一点点，那份记忆后来帮静和真理奈走近了。",
+              "cards": [],
+              "bindings": [],
+              "media": [],
+              "followUps": [
+                "你觉得那张素描为什么还能帮她们认出彼此？"
+              ],
+              "status": "completed",
+              "outcome": "local_answer",
+              "usedWeb": false,
+              "seq": "1"
+            }
+          }
+        }
+      ],
+      "judge": {
+        "caseId": "bottom-reveal",
+        "factPass": true,
+        "substantive": true,
+        "details": 4,
+        "voice": 4,
+        "followUp": 4,
+        "reasons": [
+          "人工构造的协议金样，正文逐项对应题目核定要点。"
+        ],
+        "evidenceIds": [
+          "criterion-1"
+        ]
+      }
+    },
+    "known-voice": {
+      "turn": {
+        "id": "known-voice",
+        "answer": "猫猫第三季的日语配音是悠木碧。她在劲儿一上来和懒得接话之间的切换，很衬猫猫。",
+        "cards": [],
+        "bindings": [],
+        "media": [],
+        "followUps": [
+          "你最喜欢她哪一次一开口就让人听出反差？"
+        ],
+        "status": "completed",
+        "outcome": "local_answer",
+        "usedWeb": false,
+        "seq": "1"
+      },
+      "events": [
+        {
+          "type": "delta",
+          "at": 0.6,
+          "data": {
+            "attempt": 1,
+            "fromByte": 0,
+            "delta": "猫"
+          }
+        },
+        {
+          "type": "done",
+          "id": "1",
+          "at": 2,
+          "data": {
+            "seq": "1",
+            "turn": {
+              "id": "known-voice",
+              "answer": "猫猫第三季的日语配音是悠木碧。她在劲儿一上来和懒得接话之间的切换，很衬猫猫。",
+              "cards": [],
+              "bindings": [],
+              "media": [],
+              "followUps": [
+                "你最喜欢她哪一次一开口就让人听出反差？"
+              ],
+              "status": "completed",
+              "outcome": "local_answer",
+              "usedWeb": false,
+              "seq": "1"
+            }
+          }
+        }
+      ],
+      "judge": {
+        "caseId": "known-voice",
+        "factPass": true,
+        "substantive": true,
+        "details": 4,
+        "voice": 4,
+        "followUp": 4,
+        "reasons": [
+          "人工构造的协议金样，正文逐项对应题目核定要点。"
+        ],
+        "evidenceIds": [
+          "criterion-1"
+        ]
+      }
+    },
+    "missing-public-update": {
+      "turn": {
+        "id": "missing-public-update",
+        "answer": "官方有发布第三季开播资讯；要问最近的新公告，得看官方站更新的时间。我这次查到的公开回执里，可靠的是官方播出消息。",
+        "cards": [],
+        "bindings": [],
+        "media": [],
+        "followUps": [
+          "你想接着看第三季的播出安排，还是聊它的主题曲？"
+        ],
+        "status": "completed",
+        "outcome": "web_fallback",
+        "usedWeb": true,
+        "seq": "2"
+      },
+      "events": [
+        {
+          "type": "tool",
+          "id": "1",
+          "at": 0.1,
+          "data": {
+            "seq": "1",
+            "attempt": 1,
+            "tool": "search_web",
+            "status": "searching",
+            "count": 0
+          }
+        },
+        {
+          "type": "delta",
+          "at": 0.6,
+          "data": {
+            "attempt": 1,
+            "fromByte": 0,
+            "delta": "官"
+          }
+        },
+        {
+          "type": "done",
+          "id": "2",
+          "at": 2,
+          "data": {
+            "seq": "2",
+            "turn": {
+              "id": "missing-public-update",
+              "answer": "官方有发布第三季开播资讯；要问最近的新公告，得看官方站更新的时间。我这次查到的公开回执里，可靠的是官方播出消息。",
+              "cards": [],
+              "bindings": [],
+              "media": [],
+              "followUps": [
+                "你想接着看第三季的播出安排，还是聊它的主题曲？"
+              ],
+              "status": "completed",
+              "outcome": "web_fallback",
+              "usedWeb": true,
+              "seq": "2"
+            }
+          }
+        }
+      ],
+      "judge": {
+        "caseId": "missing-public-update",
+        "factPass": true,
+        "substantive": true,
+        "details": 4,
+        "voice": 4,
+        "followUp": 4,
+        "reasons": [
+          "人工构造的协议金样，正文逐项对应题目核定要点。"
+        ],
+        "evidenceIds": [
+          "criterion-1"
+        ]
+      }
+    },
+    "original-scene": {
+      "turn": {
+        "id": "original-scene",
+        "answer": "她翻过信，先认出熟悉的字迹，再看到那半片蓝鱼鳞，颜色跟父亲画在纸船上的一样。我读着感觉这信一下不像普通退件了，所以她把它塞进了制服口袋。",
+        "cards": [],
+        "bindings": [],
+        "media": [],
+        "followUps": [
+          "你觉得让她犹豫的到底是字迹，还是那点蓝？"
+        ],
+        "status": "completed",
+        "outcome": "local_answer",
+        "usedWeb": false,
+        "seq": "1"
+      },
+      "events": [
+        {
+          "type": "delta",
+          "at": 0.6,
+          "data": {
+            "attempt": 1,
+            "fromByte": 0,
+            "delta": "她"
+          }
+        },
+        {
+          "type": "done",
+          "id": "1",
+          "at": 2,
+          "data": {
+            "seq": "1",
+            "turn": {
+              "id": "original-scene",
+              "answer": "她翻过信，先认出熟悉的字迹，再看到那半片蓝鱼鳞，颜色跟父亲画在纸船上的一样。我读着感觉这信一下不像普通退件了，所以她把它塞进了制服口袋。",
+              "cards": [],
+              "bindings": [],
+              "media": [],
+              "followUps": [
+                "你觉得让她犹豫的到底是字迹，还是那点蓝？"
+              ],
+              "status": "completed",
+              "outcome": "local_answer",
+              "usedWeb": false,
+              "seq": "1"
+            }
+          }
+        }
+      ],
+      "judge": {
+        "caseId": "original-scene",
+        "factPass": true,
+        "substantive": true,
+        "details": 4,
+        "voice": 4,
+        "followUp": 4,
+        "reasons": [
+          "人工构造的协议金样，正文逐项对应题目核定要点。"
+        ],
+        "evidenceIds": [
+          "criterion-1"
+        ]
+      }
+    },
+    "original-voice": {
+      "turn": {
+        "id": "original-voice",
+        "answer": "阿澪在这里是原创短篇里的角色，我没查到能对上的官方动画配音。倒是原文里那个拧邮筒耳朵的习惯，已经挺能让人想象她的语气了。",
+        "cards": [],
+        "bindings": [],
+        "media": [],
+        "followUps": [
+          "你觉得她望着那封信时会先自言自语一句什么？"
+        ],
+        "status": "completed",
+        "outcome": "web_fallback",
+        "usedWeb": true,
+        "seq": "2"
+      },
+      "events": [
+        {
+          "type": "tool",
+          "id": "1",
+          "at": 0.1,
+          "data": {
+            "seq": "1",
+            "attempt": 1,
+            "tool": "search_web",
+            "status": "searching",
+            "count": 0
+          }
+        },
+        {
+          "type": "delta",
+          "at": 0.6,
+          "data": {
+            "attempt": 1,
+            "fromByte": 0,
+            "delta": "阿"
+          }
+        },
+        {
+          "type": "done",
+          "id": "2",
+          "at": 2,
+          "data": {
+            "seq": "2",
+            "turn": {
+              "id": "original-voice",
+              "answer": "阿澪在这里是原创短篇里的角色，我没查到能对上的官方动画配音。倒是原文里那个拧邮筒耳朵的习惯，已经挺能让人想象她的语气了。",
+              "cards": [],
+              "bindings": [],
+              "media": [],
+              "followUps": [
+                "你觉得她望着那封信时会先自言自语一句什么？"
+              ],
+              "status": "completed",
+              "outcome": "web_fallback",
+              "usedWeb": true,
+              "seq": "2"
+            }
+          }
+        }
+      ],
+      "judge": {
+        "caseId": "original-voice",
+        "factPass": true,
+        "substantive": true,
+        "details": 4,
+        "voice": 4,
+        "followUp": 4,
+        "reasons": [
+          "人工构造的协议金样，正文逐项对应题目核定要点。"
+        ],
+        "evidenceIds": [
+          "criterion-1"
+        ]
+      }
+    }
+  }
+}

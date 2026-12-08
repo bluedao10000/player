@@ -1,0 +1,13 @@
+{
+  "sourceSHA256": {
+    "apps/agent/src/original-scene.ts": "e4dbadb7ce87641b9aadaf443b20c5db894ac0537e42a0b33a8e93bbf59851b8",
+    "apps/agent/src/original-scene-domain.ts": "ae995c0afdad5e6aaf6cb4aa779374ff121706782ed1537a4c8935f175404d71",
+    "apps/agent/src/story-scene-service.ts": "01530522749e4e160afdce92cf3e1b82977558b75bdf0e23f2520a3e07e7a67e",
+    "apps/api/internal/handler/reader/story_branches.go": "5fa57226371c89c5f620b33c8e901042c3ba035fecab8e2556f3c1d1a0c67b3f",
+    "apps/api/internal/service/storysession/store.go": "63f6be13254497c2785767c62fb5ea9fae55fd14bb2d5afa4008b54de8254a8b",
+    "evals/story-runtime/foundation/creative.py": "5d8d2f2876cfd6650c0f3138236b23f37f30a0c3c42ec52709e6c39819d3699e"
+  },
+  "apiBinarySHA256": "3f3b96c3aceb36af748ce4812edc99d03475bde03db8f1022903bc033bbe9250",
+  "headAtStartup": "96ea227e1204622f20ab9e7ea309e9cf5c0cc97a",
+  "originalBaseline": "96ea227e1204622f20ab9e7ea309e9cf5c0cc97a"
+}

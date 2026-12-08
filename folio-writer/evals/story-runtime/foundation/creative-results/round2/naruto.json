@@ -1,0 +1,87 @@
+{
+  "work": "naruto-tv-2002",
+  "chapter": "survival-test",
+  "scene": "two-bells",
+  "ids": {
+    "session": "b0f87231-2e08-4c6d-a855-65e5e990e8e7",
+    "source": "47bfba4e-c1b1-44b5-80dd-eec73ac036da",
+    "branch": "1043ee19-fde8-481d-b9ed-b819695e6a99",
+    "fork": "a7acb69c-c39a-4323-988a-9b4107c317c8",
+    "first": "89c8186d-e41e-4c28-bb99-672711910fd1",
+    "continuation": "a3f086f5-c6ad-441b-b011-f37f55095afc",
+    "alternative": "c185222b-02cb-4670-b0ae-5be4ec5de9f0",
+    "rollback": "e6a06253-263e-408a-b968-7acf8320dcd0"
+  },
+  "observations": {
+    "source": {
+      "id": "47bfba4e-c1b1-44b5-80dd-eec73ac036da",
+      "status": "completed",
+      "answerStatus": "limited",
+      "answer": "不能。到宣布两枚铃铛这一幕为止，鸣人只听到了抢铃铛的规则，还没听到自己或队友的考核结果，因此无法确认自己已经被淘汰。",
+      "cards": [
+        {
+          "id": "naruto-tv-2002/2/assertion/13/as/naruto",
+          "href": "/work/naruto-tv-2002/chapter/survival-test#passage-two-bells",
+          "kind": "assertion",
+          "text": "此时鸣人听到的是抢铃铛的规则，还没有听到自己或队友的考核结果。",
+          "title": "考验！求生的演练",
+          "domain": "character",
+          "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep4 · Pass or Fail: Survival Test · Episode 4 / https://naruto-official.com/en/anime/naruto1/list/01_228 · Pass or Fail: Survival Test · Episode 4",
+          "subject": "naruto",
+          "position": 3,
+          "predicate": "knowledge",
+          "confidence": 1,
+          "evidenceIds": [
+            "naruto-tv-2002/2/survival-test/evidence/episode-3"
+          ],
+          "perspective": "naruto",
+          "releaseOrder": 4,
+          "assertionType": "fact",
+          "knowledgeScope": "character"
+        }
+      ],
+      "question": "只到宣布两枚铃铛的这幕，鸣人能确认自己已经被淘汰了吗？"
+    }
+  },
+  "status": "incomplete",
+  "failure": {
+    "stage": "first",
+    "error": "HTTP Error 422: Unprocessable Entity",
+    "elapsedSeconds": 90.27,
+    "httpStatus": 422,
+    "response": {
+      "diagnostic": {
+        "stage": "review",
+        "issues": [
+          "review fact[7].characterKnowledge 小满的角色记忆逐字收录了叙述者对她外表的描写“小满耳根微红”。本段没有写她感到耳根发热或以其他方式察觉自己脸红。递还和换回饭盒是她亲手做的，可以写入她的记忆。",
+          "review fact[7].eventsAndChanges 小满的决策条目只记录了“先带着手里的饭盒去集合，等有空再回来核对”。第 4 段写出了这个初步打算，但第 6 段她当场停步核对，第 7 段便归还饭盒并折回木凳换回自己的那包。决策记录遗漏了她改变主意并当场换回饭盒的选择。",
+          "review narrative[7].characterDecision 小满看过散线后，当场还了饭盒并折回木凳。决策记录只写了她起初打算先去集合，漏掉了她看到散线后改为当场换回饭盒的决定。",
+          "review narrative[4].dialogue 青井只说了“小满，等一下”，小满就答“到场边再看吧”，提前回应了下一段才提出的查看布角请求。“我拿的是离我最近的那包”也复述了开头的叙述，此时青井还没提到饭盒。",
+          "review-revision narrative[4].characterDecision 小满先说“我先过去，待会儿再看”，看到线头搭在袖口后改口说“等等，我看一眼”，下一段随即停下核对并换回饭盒。决策记录只把“先带着手里的饭盒去集合，等有空再回来核对”列为她的选择，漏记了由线头触发、实际促成归还的决定。"
+        ]
+      },
+      "error": "场景未通过校验。"
+    }
+  },
+  "failedAttempts": [
+    {
+      "stage": "first",
+      "error": "HTTP Error 422: Unprocessable Entity",
+      "elapsedSeconds": 90.27,
+      "httpStatus": 422,
+      "response": {
+        "diagnostic": {
+          "stage": "review",
+          "issues": [
+            "review fact[7].characterKnowledge 小满的角色记忆逐字收录了叙述者对她外表的描写“小满耳根微红”。本段没有写她感到耳根发热或以其他方式察觉自己脸红。递还和换回饭盒是她亲手做的，可以写入她的记忆。",
+            "review fact[7].eventsAndChanges 小满的决策条目只记录了“先带着手里的饭盒去集合，等有空再回来核对”。第 4 段写出了这个初步打算，但第 6 段她当场停步核对，第 7 段便归还饭盒并折回木凳换回自己的那包。决策记录遗漏了她改变主意并当场换回饭盒的选择。",
+            "review narrative[7].characterDecision 小满看过散线后，当场还了饭盒并折回木凳。决策记录只写了她起初打算先去集合，漏掉了她看到散线后改为当场换回饭盒的决定。",
+            "review narrative[4].dialogue 青井只说了“小满，等一下”，小满就答“到场边再看吧”，提前回应了下一段才提出的查看布角请求。“我拿的是离我最近的那包”也复述了开头的叙述，此时青井还没提到饭盒。",
+            "review-revision narrative[4].characterDecision 小满先说“我先过去，待会儿再看”，看到线头搭在袖口后改口说“等等，我看一眼”，下一段随即停下核对并换回饭盒。决策记录只把“先带着手里的饭盒去集合，等有空再回来核对”列为她的选择，漏记了由线头触发、实际促成归还的决定。"
+          ]
+        },
+        "error": "场景未通过校验。"
+      }
+    }
+  ]
+}

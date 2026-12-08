@@ -1,0 +1,17 @@
+name: folio-player
+services:
+  postgres:
+    extends: {file: compose.services.yml, service: postgres}
+  api:
+    extends: {file: compose.services.yml, service: api}
+  research-agent:
+    extends: {file: compose.services.yml, service: research-agent}
+  knowledge-import:
+    extends: {file: compose.services.yml, service: knowledge-import}
+  knowledge-subscription:
+    extends: {file: compose.services.yml, service: knowledge-subscription}
+volumes:
+  knowledge-data:
+  research-state:
+  media-assets:
+  knowledge-archive:

@@ -1,0 +1,743 @@
+{
+  "bebop-first": {
+    "turn": "8e03e9b5-0ffd-57e8-8515-0b783410167f",
+    "stages": [
+      {
+        "name": "scene-understanding",
+        "status": "done"
+      },
+      {
+        "name": "original-plan",
+        "status": "done"
+      },
+      {
+        "name": "original-plan-repair",
+        "status": "done"
+      },
+      {
+        "name": "original-decision-0",
+        "status": "done"
+      },
+      {
+        "name": "original-decision-1",
+        "status": "done"
+      },
+      {
+        "name": "original-compose",
+        "status": "done"
+      },
+      {
+        "name": "original-canon-review",
+        "status": "done"
+      },
+      {
+        "name": "original-narrative-review",
+        "status": "done"
+      },
+      {
+        "name": "original-compose-revision",
+        "status": "done"
+      },
+      {
+        "name": "original-canon-review-revision",
+        "status": "done"
+      },
+      {
+        "name": "original-narrative-review-revision",
+        "status": "done"
+      }
+    ],
+    "proposedCast": [
+      {
+        "stage": "original-plan",
+        "cast": [
+          {
+            "name": "卢安",
+            "origin": "original"
+          },
+          {
+            "name": "乔岚",
+            "origin": "original"
+          }
+        ]
+      },
+      {
+        "stage": "original-plan-repair",
+        "cast": [
+          {
+            "name": "卢安",
+            "origin": "original"
+          },
+          {
+            "name": "乔岚",
+            "origin": "original"
+          }
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "stage": "original-canon-review",
+        "checks": {
+          "canon": true,
+          "worldRules": true,
+          "characterKnowledge": true,
+          "branchContinuity": true,
+          "eventsAndChanges": false
+        },
+        "issues": [
+          {
+            "paragraph": 13,
+            "criterion": "eventsAndChanges",
+            "reason": "乔岚的决策记录把误投登记并扣除奖金的选项标为不可行，但第 12 段卢安已在误投栏签名，本段乔岚取出了奖金，第 14 段她又把原单夹进十七号重送夹。关闸期间，这些操作均已完成，她先前让卢安照领奖金的决定也已被改写。"
+          },
+          {
+            "paragraph": 9,
+            "criterion": "eventsAndChanges",
+            "reason": "第三个 beat 写卢安交回原单后接笔签名，但此处乔岚先签了通道关闭的退回登记，并交出了含奖金的工资袋。卢安退回工资袋并要求另记误投后，才在第 12 段接笔签名。"
+          },
+          {
+            "paragraph": 14,
+            "criterion": "eventsAndChanges",
+            "reason": "乔岚补写了退回登记中的原单位置，并核对两处签名后合账，说明她在第 9 段签下的退回登记仍然有效。最终状态记录了误投登记，却漏记了这条同时保留的退回登记。"
+          }
+        ]
+      },
+      {
+        "stage": "original-narrative-review",
+        "checks": {
+          "sceneGoal": true,
+          "characterDecision": false,
+          "conflict": true,
+          "emotionalProgression": false,
+          "dialogue": false,
+          "pacing": true,
+          "ending": true
+        },
+        "issues": [
+          {
+            "paragraph": 12,
+            "criterion": "characterDecision",
+            "reason": "乔岚的决定记录把「让卢安在误投栏签名……并按规定扣掉奖金」标为不可行，但她在本段把账簿和笔交给卢安，随后扣掉奖金，并在第14段把原单夹进重送夹。关闸影响的是何时能重送，正文已经写明登记、扣款和留单都能当班完成。"
+          },
+          {
+            "paragraph": 6,
+            "criterion": "emotionalProgression",
+            "reason": "上一段刚让卢安确信「今晚没人会问他敲过哪扇门」，这一段他就抽回了货单。抽单的动作清楚，但两段之间缺少让他改变主意的可感知契机。「往后各签各的账」直到第8段才由乔岚的回忆带出。"
+          },
+          {
+            "paragraph": 9,
+            "criterion": "dialogue",
+            "reason": "「十七号关了」重复了窗外挂出的告示，「这张我签退回，早班看退回登记」又逐项预告紧接着写出的登记动作。卢安刚当面承认跑错泊位，乔岚这句却听起来像在照念办事流程。"
+          }
+        ]
+      },
+      {
+        "stage": "original-canon-review-revision",
+        "checks": {
+          "canon": true,
+          "worldRules": true,
+          "characterKnowledge": true,
+          "branchContinuity": true,
+          "eventsAndChanges": false
+        },
+        "issues": [
+          {
+            "paragraph": 14,
+            "criterion": "eventsAndChanges",
+            "reason": "乔岚的决策把让卢安签误投栏并将原单放入十七号重送夹的方案标为不可行，理由是通道关闭。第8段卢安已签名，第14段乔岚在闸门仍关闭时照样将原单放入重送夹，等待早班处理。"
+          },
+          {
+            "paragraph": 13,
+            "criterion": "eventsAndChanges",
+            "reason": "乔岚确实签了通道关闭退回记录，也曾足额递出工资袋，但她的决策把「让卢安照领奖金」写成最终结果。第12段卢安主动退回奖金，第13段乔岚应他要求取出硬币，第14段工资账也记为本人退回。计划中的按规定扣款与正文中的主动退回是两种不同的结算方式。"
+          }
+        ]
+      },
+      {
+        "stage": "original-narrative-review-revision",
+        "checks": {
+          "sceneGoal": true,
+          "characterDecision": false,
+          "conflict": true,
+          "emotionalProgression": false,
+          "dialogue": false,
+          "pacing": false,
+          "ending": true
+        },
+        "issues": [
+          {
+            "paragraph": 14,
+            "criterion": "characterDecision",
+            "reason": "乔岚的决策记录把「让卢安签误投栏、将原单夹进十七号重送夹并扣掉奖金」标为不可行，理由是通道关闭。正文第8段已完成误投签名，第14段也完成了入夹。关闸只阻止当班送达，决策记录没有交代它为何会阻止按误投扣款。"
+          },
+          {
+            "paragraph": 10,
+            "criterion": "emotionalProgression",
+            "reason": "卢安签完误投栏后，乔岚看了一眼铁闸就决定给足奖金。第5段的追问显示她在意卢安实际去了哪里，第5段之后也交代了两人「各签各的账」的约定，但她看闸和停笔的动作只交代了对关闸的顾虑，缺少她为何改变误投处理方式的线索。"
+          },
+          {
+            "paragraph": 12,
+            "criterion": "dialogue",
+            "reason": "「我知道你给我算了」复述了乔岚刚说的「奖金给你算上」和足额递袋的动作。「你当着我的面拿出来吧」又把紧接着会发生的动作完整说了一遍，使卢安主动退回奖金的对白听起来像在提示下一步动作。"
+          },
+          {
+            "paragraph": 13,
+            "criterion": "pacing",
+            "reason": "第12段已经通过转回袋口和开口拒领作出了第二次选择，第13段单独复述取币和递袋，第14段又接连写入退回登记和轻了一枚硬币的工资袋。连续三段集中确认同一笔奖金的去向，拖慢了末班铃响后的收束。"
+          }
+        ]
+      }
+    ],
+    "calls": [
+      {
+        "id": "779b2081-fb5b-4721-8a7e-eacd3719399d",
+        "started": "2026-12-04T05:37:59.616Z",
+        "finished": "2026-12-04T05:38:12.727Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 564,
+          "completion_tokens_details": {
+            "reasoning_tokens": 148
+          },
+          "prompt_tokens": 6064,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 6016
+          },
+          "total_tokens": 6628
+        }
+      },
+      {
+        "id": "2609ba89-ce66-4e4e-b772-971857550172",
+        "started": "2026-12-04T05:38:12.737Z",
+        "finished": "2026-12-04T05:38:40.203Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 1316,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 6952,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 8268
+        }
+      },
+      {
+        "id": "f390a8f4-64d2-4dfb-8609-e5cf0e3789b2",
+        "started": "2026-12-04T05:38:40.217Z",
+        "finished": "2026-12-04T05:39:09.209Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 1377,
+          "completion_tokens_details": {
+            "reasoning_tokens": 46
+          },
+          "prompt_tokens": 8070,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 9447
+        }
+      },
+      {
+        "id": "32c80986-c7bd-4613-8c52-77c2a55cde19",
+        "started": "2026-12-04T05:39:09.225Z",
+        "finished": "2026-12-04T05:39:18.094Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 306,
+          "completion_tokens_details": {
+            "reasoning_tokens": 24
+          },
+          "prompt_tokens": 5764,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 6070
+        }
+      },
+      {
+        "id": "9fd8338b-e3ab-4bd1-a6f3-8cd04974988e",
+        "started": "2026-12-04T05:39:09.223Z",
+        "finished": "2026-12-04T05:39:18.673Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 313,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 5763,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 6076
+        }
+      },
+      {
+        "id": "5a0f9f87-dfad-41a2-940b-946ace3d2b45",
+        "started": "2026-12-04T05:39:18.681Z",
+        "finished": "2026-12-04T05:39:41.890Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 1093,
+          "completion_tokens_details": {
+            "reasoning_tokens": 79
+          },
+          "prompt_tokens": 7611,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 8704
+        }
+      },
+      {
+        "id": "04f926c2-1b27-406d-961d-07499bf538e4",
+        "started": "2026-12-04T05:39:41.906Z",
+        "finished": "2026-12-04T05:39:56.492Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 540,
+          "completion_tokens_details": {
+            "reasoning_tokens": 151
+          },
+          "prompt_tokens": 9341,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 9881
+        }
+      },
+      {
+        "id": "9cf6dc5b-c5ee-4095-8cd5-c6fe04dbc02c",
+        "started": "2026-12-04T05:39:41.905Z",
+        "finished": "2026-12-04T05:39:59.612Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 670,
+          "completion_tokens_details": {
+            "reasoning_tokens": 310
+          },
+          "prompt_tokens": 9340,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 10010
+        }
+      },
+      {
+        "id": "c9fbbb85-d217-4147-8d3e-40834f87fc01",
+        "started": "2026-12-04T05:39:59.626Z",
+        "finished": "2026-12-04T05:40:24.677Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 1177,
+          "completion_tokens_details": {
+            "reasoning_tokens": 156
+          },
+          "prompt_tokens": 8962,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 10139
+        }
+      },
+      {
+        "id": "445e965b-d885-48c1-a730-6391b03a9747",
+        "started": "2026-12-04T05:40:24.694Z",
+        "finished": "2026-12-04T05:40:37.257Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 564,
+          "completion_tokens_details": {
+            "reasoning_tokens": 283
+          },
+          "prompt_tokens": 9322,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 9886
+        }
+      },
+      {
+        "id": "02576c08-e61a-4ebe-a3df-75e972435c5f",
+        "started": "2026-12-04T05:40:24.696Z",
+        "finished": "2026-12-04T05:40:39.475Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 655,
+          "completion_tokens_details": {
+            "reasoning_tokens": 147
+          },
+          "prompt_tokens": 9323,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 9978
+        }
+      }
+    ],
+    "firstToLastModelSeconds": 159.86,
+    "inputTokens": 86512,
+    "outputTokens": 8575,
+    "cachedInputTokens": 58496,
+    "currencyCost": null,
+    "costAvailability": "No monetary charge returned by provider"
+  },
+  "naruto-first": {
+    "turn": "b4faf471-b5b4-5370-a316-a214a1479139",
+    "stages": [
+      {
+        "name": "original-plan",
+        "status": "done"
+      },
+      {
+        "name": "original-decision-0",
+        "status": "done"
+      },
+      {
+        "name": "original-decision-1",
+        "status": "done"
+      },
+      {
+        "name": "original-compose",
+        "status": "done"
+      },
+      {
+        "name": "original-canon-review",
+        "status": "done"
+      },
+      {
+        "name": "original-narrative-review",
+        "status": "done"
+      },
+      {
+        "name": "original-compose-revision",
+        "status": "done"
+      },
+      {
+        "name": "original-canon-review-revision",
+        "status": "done"
+      },
+      {
+        "name": "original-narrative-review-revision",
+        "status": "done"
+      }
+    ],
+    "proposedCast": [
+      {
+        "stage": "original-plan",
+        "cast": [
+          {
+            "name": "青井",
+            "origin": "original"
+          },
+          {
+            "name": "小满",
+            "origin": "original"
+          }
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "stage": "original-canon-review",
+        "checks": {
+          "canon": true,
+          "worldRules": true,
+          "characterKnowledge": false,
+          "branchContinuity": true,
+          "eventsAndChanges": false
+        },
+        "issues": [
+          {
+            "paragraph": 7,
+            "criterion": "characterKnowledge",
+            "reason": "小满的角色记忆逐字收录了叙述者对她外表的描写“小满耳根微红”。本段没有写她感到耳根发热或以其他方式察觉自己脸红。递还和换回饭盒是她亲手做的，可以写入她的记忆。"
+          },
+          {
+            "paragraph": 7,
+            "criterion": "eventsAndChanges",
+            "reason": "小满的决策条目只记录了“先带着手里的饭盒去集合，等有空再回来核对”。第 4 段写出了这个初步打算，但第 6 段她当场停步核对，第 7 段便归还饭盒并折回木凳换回自己的那包。决策记录遗漏了她改变主意并当场换回饭盒的选择。"
+          }
+        ]
+      },
+      {
+        "stage": "original-narrative-review",
+        "checks": {
+          "sceneGoal": true,
+          "characterDecision": false,
+          "conflict": true,
+          "emotionalProgression": true,
+          "dialogue": false,
+          "pacing": true,
+          "ending": true
+        },
+        "issues": [
+          {
+            "paragraph": 7,
+            "criterion": "characterDecision",
+            "reason": "小满看过散线后，当场还了饭盒并折回木凳。决策记录只写了她起初打算先去集合，漏掉了她看到散线后改为当场换回饭盒的决定。"
+          },
+          {
+            "paragraph": 4,
+            "criterion": "dialogue",
+            "reason": "青井只说了“小满，等一下”，小满就答“到场边再看吧”，提前回应了下一段才提出的查看布角请求。“我拿的是离我最近的那包”也复述了开头的叙述，此时青井还没提到饭盒。"
+          }
+        ]
+      },
+      {
+        "stage": "original-canon-review-revision",
+        "checks": {
+          "canon": true,
+          "worldRules": true,
+          "characterKnowledge": true,
+          "branchContinuity": true,
+          "eventsAndChanges": true
+        },
+        "issues": []
+      },
+      {
+        "stage": "original-narrative-review-revision",
+        "checks": {
+          "sceneGoal": true,
+          "characterDecision": false,
+          "conflict": true,
+          "emotionalProgression": true,
+          "dialogue": true,
+          "pacing": true,
+          "ending": true
+        },
+        "issues": [
+          {
+            "paragraph": 4,
+            "criterion": "characterDecision",
+            "reason": "小满先说“我先过去，待会儿再看”，看到线头搭在袖口后改口说“等等，我看一眼”，下一段随即停下核对并换回饭盒。决策记录只把“先带着手里的饭盒去集合，等有空再回来核对”列为她的选择，漏记了由线头触发、实际促成归还的决定。"
+          }
+        ]
+      }
+    ],
+    "calls": [
+      {
+        "id": "4267e300-0b37-4abd-9de0-e048bbaf9b22",
+        "started": "2026-12-04T05:36:32.082Z",
+        "finished": "2026-12-04T05:36:54.337Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 1046,
+          "completion_tokens_details": {
+            "reasoning_tokens": 136
+          },
+          "prompt_tokens": 6554,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 7600
+        }
+      },
+      {
+        "id": "bdf8302b-6720-44c2-b103-6485657ecdc2",
+        "started": "2026-12-04T05:36:54.357Z",
+        "finished": "2026-12-04T05:37:02.351Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 254,
+          "completion_tokens_details": {
+            "reasoning_tokens": 18
+          },
+          "prompt_tokens": 5725,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 5979
+        }
+      },
+      {
+        "id": "efe6931d-aa79-4bca-a644-c715f7adf21d",
+        "started": "2026-12-04T05:36:54.355Z",
+        "finished": "2026-12-04T05:37:02.945Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 302,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 5755,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 6057
+        }
+      },
+      {
+        "id": "55faaee3-dcb8-4b2d-892c-9b203c25d186",
+        "started": "2026-12-04T05:37:02.953Z",
+        "finished": "2026-12-04T05:37:18.971Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 690,
+          "completion_tokens_details": {
+            "reasoning_tokens": 89
+          },
+          "prompt_tokens": 7311,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 8001
+        }
+      },
+      {
+        "id": "b3ee68d8-b4f8-45ad-88cb-013bab5f2f52",
+        "started": "2026-12-04T05:37:18.990Z",
+        "finished": "2026-12-04T05:37:27.000Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 331,
+          "completion_tokens_details": {
+            "reasoning_tokens": 88
+          },
+          "prompt_tokens": 8467,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 8798
+        }
+      },
+      {
+        "id": "28d034e9-e57c-4944-b2a2-d280367370b2",
+        "started": "2026-12-04T05:37:18.988Z",
+        "finished": "2026-12-04T05:37:31.802Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 560,
+          "completion_tokens_details": {
+            "reasoning_tokens": 282
+          },
+          "prompt_tokens": 8466,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 9026
+        }
+      },
+      {
+        "id": "1908955a-01b2-4bde-b7c6-41edaf82b6d6",
+        "started": "2026-12-04T05:37:31.810Z",
+        "finished": "2026-12-04T05:37:50.839Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 740,
+          "completion_tokens_details": {
+            "reasoning_tokens": 103
+          },
+          "prompt_tokens": 8083,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 8823
+        }
+      },
+      {
+        "id": "049323a2-ff40-4823-ad8d-c9d3cec32f31",
+        "started": "2026-12-04T05:37:50.859Z",
+        "finished": "2026-12-04T05:37:58.153Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 303,
+          "completion_tokens_details": {
+            "reasoning_tokens": 112
+          },
+          "prompt_tokens": 8516,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 8819
+        }
+      },
+      {
+        "id": "f180396f-655d-43a8-be12-f7d30e968bed",
+        "started": "2026-12-04T05:37:50.857Z",
+        "finished": "2026-12-04T05:37:59.600Z",
+        "outcome": "ok",
+        "model": "codex/gpt-6.2-sol",
+        "resolved": "codex/gpt-6.2-sol",
+        "usage": {
+          "completion_tokens": 367,
+          "completion_tokens_details": {
+            "reasoning_tokens": 311
+          },
+          "prompt_tokens": 8515,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5248
+          },
+          "total_tokens": 8882
+        }
+      }
+    ],
+    "firstToLastModelSeconds": 87.52,
+    "inputTokens": 67392,
+    "outputTokens": 4593,
+    "cachedInputTokens": 47232,
+    "currencyCost": null,
+    "costAvailability": "No monetary charge returned by provider"
+  }
+}

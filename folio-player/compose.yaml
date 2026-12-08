@@ -1,0 +1,3 @@
+name: folio-player
+include:
+  - deploy/compose.services.yml

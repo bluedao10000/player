@@ -1,0 +1,172 @@
+import { explorationRequestAllowed, explorationTurnEventsPath, explorationUpstream, isExplorationSequence } from '@anime/shared/exploration'
+import { copyCounter } from '../analytics/umami.server'
+import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
+import { readBody } from '../../lib/request-body.server'
+
+export async function authRequest(request: Request, path: string) {
+  const headers = new Headers({
+    'Cache-Control': 'private, no-store',
+    'X-Robots-Tag': 'noindex',
+    'Content-Type': 'application/json',
+    'X-Content-Type-Options': 'nosniff',
+  })
+  const reply = (status: number, body: BodyInit | null = null) =>
+    new Response(body, { status, headers })
+  const url = new URL(request.url)
+  const post = request.method === 'POST'
+  if (!post && request.method !== 'GET') return reply(405)
+  const events = !post && explorationTurnEventsPath(path)
+  const callback = !post && path === 'callback/wechat'
+  const start = post && ['wechat/start', 'wechat/link'].includes(path)
+  if (
+    !explorationRequestAllowed(path, post) &&
+    (post
+      ? ![
+          'analytics',
+          'code',
+          'verify',
+          'logout',
+          'merge',
+          'bookmark',
+          'progress',
+          'email/link',
+          'membership/checkout',
+          'wechat/start',
+          'wechat/link',
+        ].includes(path)
+      : !callback && !['state', 'methods', 'membership'].includes(path))
+  )
+    return reply(404)
+  if (
+    post &&
+    (request.headers.get('origin') !== url.origin ||
+      request.headers.get('content-type')?.split(';')[0] !== 'application/json')
+  )
+    return reply(403)
+  const token = request.headers
+    .get('cookie')
+    ?.match(/(?:^|;\s*)folio_reader=([a-f0-9]{64})(?:;|$)/)?.[1]
+  if (
+    !token &&
+    !callback &&
+    !['analytics', 'methods', 'wechat/start', 'code', 'verify'].includes(path)
+  )
+    return path === 'state' ? reply(200, 'null') : reply(401)
+  const cursor = events ? request.headers.get('last-event-id') : null
+  const after = events ? url.searchParams.get('after') : null
+  if (events && (cursor !== null ? !isExplorationSequence(cursor) : after !== null && !isExplorationSequence(after)))
+    return reply(400, JSON.stringify({ error: '这个回答的进度无效。' }))
+  const secure =
+    url.protocol === 'https:' ||
+    !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)
+  const cookie = (value: string, ttl: number) =>
+    `folio_reader=${value}; Path=/reader-auth; Max-Age=${ttl}; HttpOnly; SameSite=Lax${secure ? '; Secure' : ''}`
+  const flowCookie = (v: string, ttl: number) =>
+    `folio_flow=${v}; Path=/reader-auth; Max-Age=${ttl}; HttpOnly; SameSite=Lax${secure ? '; Secure' : ''}`
+  const back = (path: string) => {
+    headers.set('Location', path)
+    headers.set('Referrer-Policy', 'no-referrer')
+    headers.append('Set-Cookie', flowCookie('', 0))
+    return reply(303)
+  }
+  let body: string | undefined
+  try {
+    if (callback) {
+      const proof = request.headers
+        .get('cookie')
+        ?.match(/(?:^|;\s*)folio_flow=([a-f0-9]{64})(?:;|$)/)?.[1]
+      if (!proof) return back('/login?wechat=expired')
+      body = JSON.stringify({
+        proof,
+        state: url.searchParams.get('state'),
+        code: url.searchParams.get('code') || '',
+      })
+    }
+    if (post)
+      body = await readBody(request, path === 'merge' ? 512 * 1024 : 8192)
+  } catch {
+    return reply(413)
+  }
+  const headerController = events ? new AbortController() : undefined
+  const headerTimer = headerController && setTimeout(() => headerController.abort(), 15000)
+  try {
+    const upstream = await fetch(
+      explorationUpstream(callback ? 'wechat/finish' : path, request.url, serverKnowledgeApiUrl()),
+      {
+        method: callback ? 'POST' : request.method,
+        body,
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: token ? 'Bearer ' + token : '',
+          ...(events ? { Accept: 'text/event-stream' } : {}),
+          ...(cursor !== null ? { 'Last-Event-ID': cursor } : {}),
+          ...(path === 'analytics' ? { 'User-Agent': request.headers.get('user-agent') || '' } : {}),
+          'X-Reader-ID': request.headers.get('x-reader-id') ?? '',
+        },
+        redirect: 'error',
+        cache: 'no-store',
+        signal: headerController ? AbortSignal.any([request.signal, headerController.signal]) : AbortSignal.timeout(20000),
+      },
+    )
+    clearTimeout(headerTimer)
+    if (events && (upstream.status === 429 || upstream.status === 503)) {
+      const retryAfter = upstream.headers.get('Retry-After')
+      if (retryAfter !== null) headers.set('Retry-After', retryAfter)
+    }
+    if (events && upstream.status === 200) {
+      if (!upstream.body || upstream.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'text/event-stream') {
+        await upstream.body?.cancel()
+        return reply(502)
+      }
+      headers.set('Content-Type', 'text/event-stream; charset=utf-8')
+      headers.set('Cache-Control', 'private, no-store, no-transform')
+      headers.set('X-Accel-Buffering', 'no')
+      return reply(200, upstream.body)
+    }
+    if (path === 'analytics' && upstream.status === 201) {
+      copyCounter(await upstream.text())
+      return reply(204)
+    }
+    if (start && upstream.ok) {
+      const { url, proof } = await upstream.json()
+      if (
+        !/^[a-f0-9]{64}$/.test(proof) ||
+        new URL(url).origin !== 'https://open.weixin.qq.com'
+      )
+        return reply(502)
+      headers.set('Set-Cookie', flowCookie(proof, 600))
+      return reply(200, JSON.stringify({ url }))
+    }
+    if (callback) {
+      if (!upstream.ok)
+        return back(
+          '/login?wechat=' +
+            (upstream.status === 409
+              ? 'conflict'
+              : url.searchParams.has('code')
+                ? 'failed'
+                : 'cancelled'),
+        )
+      const { token, returnTo } = await upstream.json()
+      if (token) {
+        if (!/^[a-f0-9]{64}$/.test(token)) return back('/login?wechat=failed')
+        headers.set('Set-Cookie', cookie(token, 2592000))
+      }
+      return back('/login?returnTo=' + encodeURIComponent(returnTo))
+    }
+    if (path === 'verify' && upstream.ok) {
+      const { token } = await upstream.json()
+      if (typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token))
+        return reply(502)
+      headers.set('Set-Cookie', cookie(token, 2592000))
+      return reply(204)
+    }
+    if (path === 'logout' && upstream.ok)
+      headers.set('Set-Cookie', cookie('', 0))
+    if (upstream.status === 401 && path === 'state') return reply(200, 'null')
+    return reply(upstream.status, upstream.body)
+  } catch {
+    clearTimeout(headerTimer)
+    return callback ? back('/login?wechat=failed') : reply(503)
+  }
+}

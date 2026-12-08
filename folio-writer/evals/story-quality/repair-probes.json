@@ -1,0 +1,119 @@
+{
+  "scope": "Independent diagnostics, excluded from all suite totals",
+  "causalProofReplay": [
+    {
+      "suite": "trial3",
+      "count": 103,
+      "turns": 41,
+      "oldAccepted": 59,
+      "newAccepted": 59,
+      "extra": 0,
+      "changed": 0,
+      "details": []
+    },
+    {
+      "suite": "confirm",
+      "count": 111,
+      "turns": 40,
+      "oldAccepted": 71,
+      "newAccepted": 70,
+      "extra": 0,
+      "changed": 1,
+      "details": [
+        {
+          "name": "R05",
+          "stage": "excerpt-recheck",
+          "a": {
+            "issues": [],
+            "calls": 1
+          },
+          "b": {
+            "issues": [
+              "第 1 段的“斯派克赴约有两个明确因素”：原文“斯派克原已准备去找比夏斯算旧账；录像让他在赴约前又得知菲已被抓。”已有这项打算。“知道菲·瓦伦丁被卷了进来，于是他带着弹药前去赴约”只能证明新消息先于行动。保留原计划、新知和实际行动；若要认定消息增加了动机，请直接引用本段能明确证明这一点或改变决定的原话。",
+              "第 2 段的“这不能否定录像是在赴约前促使他前往的一个明确因素”：原文“斯派克原已准备去找比夏斯算旧账；录像让他在赴约前又得知菲已被抓。”已有这项打算。“知道菲·瓦伦丁被卷了进来，于是他带着弹药前去赴约”只能证明新消息先于行动。保留原计划、新知和实际行动；若要认定消息增加了动机，请直接引用本段能明确证明这一点或改变决定的原话。"
+            ],
+            "calls": 1
+          }
+        }
+      ]
+    }
+  ],
+  "R05": {
+    "readerRun": "9a57fb45-b5c2-4c9c-8c76-87f1f5081260",
+    "independentRewrite": {
+      "model": "deepseek-flash",
+      "calls": [
+        {
+          "stage": "rewrite",
+          "ms": 4213,
+          "input": 1680,
+          "output": 583
+        },
+        {
+          "stage": "check-causality",
+          "ms": 21330,
+          "input": 1134,
+          "output": 3547
+        },
+        {
+          "stage": "independent-final",
+          "ms": 8533,
+          "input": 812,
+          "output": 1394
+        }
+      ],
+      "answer": {
+        "segments": [
+          {
+            "type": "fact",
+            "text": "斯派克原本已回到比波普号准备带足弹药，去找比夏斯偿还旧账、与比夏斯对决。赴约前他收到一段录像，得知菲·瓦伦丁已被对方抓住；所谓悬赏其实是抹杀他的陷阱，录像让他知道菲被卷了进来。原文只以“于是”接他带着弹药前去赴约，能确定新消息先于行动，但没有明写录像是否改变或增加了赴约动机。",
+            "sources": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "causal": [],
+      "full": {
+        "accepted": true,
+        "issues": []
+      },
+      "rawFull": {
+        "approved": true,
+        "checks": {
+          "identity": true,
+          "order": true,
+          "coverage": true,
+          "support": true
+        },
+        "proofs": [
+          {
+            "index": 0,
+            "sources": [
+              0,
+              1
+            ]
+          }
+        ],
+        "issues": []
+      }
+    }
+  },
+  "thirdRunSubjectReplay": {
+    "completed": 51,
+    "skipped": [
+      "tidepost-fan-theory",
+      "bebop-false-scene"
+    ],
+    "cases": 49,
+    "oldGates": 90,
+    "storedContinuityReviews": 48,
+    "outcomes": {
+      "pass": 69,
+      "reject": 21
+    },
+    "diffs": [],
+    "baselineMismatch": []
+  }
+}

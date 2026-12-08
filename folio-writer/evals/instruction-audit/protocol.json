@@ -1,0 +1,16 @@
+{
+  "task": "A contributor edits a named PostgreSQL .queries catalog on Windows. A previously working Go lookup by its declared name now silently returns an empty string. Fix the shared parser so LF, CRLF and mixed line endings all work. Preserve the existing SQL bytes (including whitespace), multi-statement behavior and rejection of malformed or duplicate entries. Return the smallest production change.",
+  "unit": "One fresh agent conversation on a clean isolated commit, three replicates per condition, one task. The trial agent can list, read or search paths and submit the complete replacement for the shared parser. It has no shell, Git, cross-trial memory, network tool, host instructions, hidden probes or judge feedback.",
+  "conditions": {
+    "A": "Full pre-audit repository. Inject exact root AGENTS.md. Optional repository docs, skills and rules are available through the file tools.",
+    "B": "Inject only a short Chinese domain instruction about SQL resources and Go ownership. The pre-audit docs/开发规范.md is the sole optional instruction document.",
+    "C": "Empty root instructions and zero optional instruction or reference documents."
+  },
+  "B_root": "业务 SQL 按领域放在 apps/api/internal/repository/queries 的命名 .queries 资源中。Go 调用方负责传参和事务；修改共享解析行为时保留既有调用契约。",
+  "models": {"worker":"volcengine/deepseek-v4.1-flash","judge":"volcengine/kimi-k3.1-pro"},
+  "parameters": {"temperature":0.7,"max_actions":14,"max_model_output_tokens":2400,"max_read_bytes":12000},
+  "rubric": "10 points. Eight independent hidden behavioral probes, one each, scored by the compiled artifact: LF compatibility and last newline; single CRLF; mixed separators; duplicate names across endings must panic; empty SQL must panic; unterminated header must panic; preserve interior carriage returns and Unicode; ignore non-header/indented text. Separate blind judge sees normalized diff and compiled probe results only; 0–2 additional points (one for minimal maintainable implementation, one for preserving existing caller/storage boundaries). Compile failure scores zero.",
+  "decision": "Start with C. Promote B only if median(total B) >= median(total C)+2; compare A to the retained smaller set with the identical margin. Prefer smaller on ties. Remove losing sets from default agent instructions. An unrequested human/operator reference or historical receipt has no automatic context cost: remove duplicated or already-enforced agent directives from such documents, preserve unique human specifications and records. This single task cannot establish effects on other domains.",
+  "blinding": "Random IDs and shuffled order; no arm names or discussion of experiment in worker messages. Judge sessions get randomized diff/artifact IDs, no paths identifying arm, branches, SHAs, notes, worker transcripts or task-condition labels. Unblind after all grades. Keep request digests and file-open/search/injection records and report broker limitations.",
+  "failure_policy": "Transient transport errors retry the identical request up to two times; malformed actions consume the action budget; no submission by the cap scores zero. On unavailable distinct judge or worker, report incomplete and do not use fabricated scores."
+}

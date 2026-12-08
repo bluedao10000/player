@@ -1,0 +1,59 @@
+{
+  "historicalArchiveCommit": "08d4a72ac727c3de4001c9c529a331090f70e521",
+  "items": [
+    {
+      "file": "evals/story-v2/golden.json",
+      "historical": "36598daffeec559ffdab63bfd9e78dd6ef6b0b096eb3fffb59705ad9502f4061",
+      "candidate": "36598daffeec559ffdab63bfd9e78dd6ef6b0b096eb3fffb59705ad9502f4061",
+      "identical": true
+    },
+    {
+      "file": "evals/story-v2/acceptance.json",
+      "historical": "bf1caf978955cdd5a5ab66c689458efa4b40e27d0a05dc258dbab8a2af037f68",
+      "candidate": "bf1caf978955cdd5a5ab66c689458efa4b40e27d0a05dc258dbab8a2af037f68",
+      "identical": true
+    },
+    {
+      "file": "evals/story-v2/regression-v21.json",
+      "historical": "1fff4122b37075a56a8ce701635aef31ff265da65ac3ea7e4cdc1ab2c3037026",
+      "candidate": "1fff4122b37075a56a8ce701635aef31ff265da65ac3ea7e4cdc1ab2c3037026",
+      "identical": true
+    },
+    {
+      "file": "evals/story-v2/published.json",
+      "historical": "1270730cd1dba066f71dc482dd7ec12400ac4d240dbdb8ef805403e18656899e",
+      "candidate": "1270730cd1dba066f71dc482dd7ec12400ac4d240dbdb8ef805403e18656899e",
+      "identical": true
+    },
+    {
+      "file": "evals/story-v2/candidates.json",
+      "historical": "5867c3f90f18051edf52ce3e547ff619554a5fea09fc939d3076254398311ac7",
+      "candidate": "5867c3f90f18051edf52ce3e547ff619554a5fea09fc939d3076254398311ac7",
+      "identical": true
+    },
+    {
+      "file": "evals/story-v2/revisions.json",
+      "historical": "9038de76b1b5ae4cdc7a3360fb06f2236f31525b3e1c5d09dab15bd4602d97ad",
+      "candidate": "9038de76b1b5ae4cdc7a3360fb06f2236f31525b3e1c5d09dab15bd4602d97ad",
+      "identical": true
+    },
+    {
+      "file": "evals/story-v2/audit.py",
+      "historical": "8fd46f4e87710de6c4c9f698295e48caf4a0e766774016d8fad4201675f922e0",
+      "candidate": "8fd46f4e87710de6c4c9f698295e48caf4a0e766774016d8fad4201675f922e0",
+      "identical": true
+    },
+    {
+      "file": "evals/story-v2/regression_v21.py",
+      "historical": "21fcb4620996a5898968dc4544c87a7789d9a934eb79b8476f8221b4fc006eac",
+      "candidate": "21fcb4620996a5898968dc4544c87a7789d9a934eb79b8476f8221b4fc006eac",
+      "identical": true
+    },
+    {
+      "file": "evals/story-v2/benchmark.py",
+      "historical": "aec6a71e1c8fe3ae0954f57ddd889b535a9da83d83ceb4bf879453c50dc4667f",
+      "candidate": "aec6a71e1c8fe3ae0954f57ddd889b535a9da83d83ceb4bf879453c50dc4667f",
+      "identical": true
+    }
+  ]
+}

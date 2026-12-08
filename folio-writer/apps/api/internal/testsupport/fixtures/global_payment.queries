@@ -1,0 +1,15 @@
+-- name: ExpireTestWalletChallenge
+UPDATE reader_wallet_challenges
+SET issued_at=now()-interval '6 minutes',expires_at=now()-interval '1 minute'
+WHERE nonce=$1
+
+-- name: SeedTestPaymentReader
+WITH reader AS (INSERT INTO reader_identities DEFAULT VALUES RETURNING id)
+INSERT INTO reader_wallet_identities(address,reader_id)
+SELECT $1,id FROM reader RETURNING reader_id
+
+-- name: MakeTestPaymentRetryable
+UPDATE global_payment_attempts SET next_check=now()-interval '1 second' WHERE order_id=$1
+
+-- name: CountTestPaymentEvents
+SELECT count(*) FROM global_payment_events WHERE order_id=$1

@@ -1,0 +1,32 @@
+{
+  "name": "folio-writer",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24.13.0 <25"
+  },
+  "scripts": {
+    "dev": "dotenv -e .env -- concurrently --kill-others --names web,api,agent \"npm run dev:web\" \"npm run dev:api\" \"npm run dev:agent\"",
+    "dev:web": "dotenv -e .env -- npm run dev -w @anime/web",
+    "dev:api": "dotenv -e .env -- go -C apps/api run ./cmd/api",
+    "dev:agent": "dotenv -e .env -- node --input-type=module -e \"process.env.FOLIO_AGENT_PROFILE='reader'; process.env.AGENT_DB_PATH??='.local/agent/state.sqlite'; process.env.AGENT_PORT??='4332'; await import('@anime/agent/server')\"",
+    "build:web": "npm run build -w @anime/web",
+    "check:copy": "node docs/copy-check.mjs",
+    "check:imports": "node docs/check-imports.mjs",
+    "check:sql-bindings": "python3 apps/api/internal/repository/queries/generate.py --check",
+    "check": "npm run check:sql-bindings && npm run check:copy && npm run check:imports && npm run build:web && npm run check --workspaces --if-present && go -C database vet ./... && go -C database test ./... && go -C apps/api vet ./... && go -C apps/api test ./...",
+    "knowledge:import": "docker compose run --rm -T knowledge-import"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "concurrently": "^9.2.1",
+    "dotenv-cli": "^10.0.0",
+    "typescript": "~5.9.3"
+  },
+  "dependencies": {
+    "@anime/agent": "file:vendor/anime-agent-0.1.0.tgz"
+  }
+}
