@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -65,6 +66,13 @@ func TestHTTPContractValidationAndAuthorization(t *testing.T) {
 		err := jsonResponse[object](t, r, "GET", path, "", 400)["error"].(object)
 		if err["code"] != "invalid_argument" || err["details"].(object)["field"] == nil {
 			t.Fatalf("%s: %v", path, err)
+		}
+	}
+	const input = `{"intent":"fixture","context":{"page":"knowledge"}}`
+	for _, body := range []string{input + strings.Repeat(" ", 32<<10), input + `{}`} {
+		err := jsonResponse[object](t, r, "POST", "/agent/runs", body, 400)["error"].(object)
+		if err["details"].(object)["field"] != "body" {
+			t.Fatalf("invalid request body: %v", err)
 		}
 	}
 }
@@ -344,8 +352,22 @@ func TestAgentPlanApprovalAndCancellation(t *testing.T) {
 	if _, err := db.Exec(ctx, fixtures.Workbench["PriceFixture"]); err != nil {
 		t.Fatal(err)
 	}
+	const upstreamKey = "fixture-workbench-producer-xxxxxxxxxxxxxxxx"
+	const firstIntent = "为潮汐邮局制定计划"
+	const failedIntent = "模拟上游失败"
+	const split = 18
+	const wantSummary = "已核对资料。[redacted]，继续。"
 	upstreamStopped := make(chan struct{}, 1)
+	release := make(chan struct{})
+	var releaseOnce sync.Once
+	releaseUpstream := func() { releaseOnce.Do(func() { close(release) }) }
 	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Authorization") != "" || r.Header.Get("X-Folio-Agent-Token") != upstreamKey ||
+			!strings.HasPrefix(r.URL.Path, "/internal/workbench/runs/") {
+			t.Error("upstream route or authentication is incorrect")
+			w.WriteHeader(http.StatusForbidden)
+			return
+		}
 		var input struct {
 			Intent string
 			Works  []struct {
@@ -358,11 +380,31 @@ func TestAgentPlanApprovalAndCancellation(t *testing.T) {
 			w.WriteHeader(400)
 			return
 		}
-		io.WriteString(w, "{\"type\":\"token\",\"t\":\"已核对资料。\"}\n")
+		text := "已核对资料。"
+		echo := input.Intent == firstIntent || input.Intent == failedIntent
+		if echo {
+			text += upstreamKey[:split]
+		}
+		encoder := json.NewEncoder(w)
+		encoder.Encode(object{"type": "token", "t": text})
 		w.(http.Flusher).Flush()
+		if input.Intent == firstIntent {
+			select {
+			case <-release:
+			case <-r.Context().Done():
+				return
+			}
+		}
 		if input.Intent == "停止测试" {
 			<-r.Context().Done()
 			upstreamStopped <- struct{}{}
+			return
+		}
+		if echo {
+			encoder.Encode(object{"type": "token", "t": upstreamKey[split:] + "，继续。"})
+		}
+		if input.Intent == failedIntent {
+			encoder.Encode(object{"type": "error"})
 			return
 		}
 		if len(input.Works) != 1 {
@@ -370,10 +412,13 @@ func TestAgentPlanApprovalAndCancellation(t *testing.T) {
 			return
 		}
 		io.WriteString(w, "{\"type\":\"artifact\",\"artifact\":{\"type\":\"coverage-matrix\",\"ref\":\"discard-unverified-reference\"}}\n")
-		fmt.Fprintf(w, `{"type":"plan","plan":{"work_id":%q,"title":"补全计划","objective":"核对角色出处","tasks":[{"title":"检查已有引用","priority":"high"}]}}`+"\n", input.Works[0].Work.ID)
+		encoder.Encode(object{"type": "plan", "plan": object{
+			"work_id": input.Works[0].Work.ID, "title": "补全计划 " + upstreamKey, "objective": "核对角色出处 " + upstreamKey,
+			"tasks": []object{{"title": "检查已有引用 " + upstreamKey, "priority": "high"}},
+		}})
 		runID := r.URL.Path[strings.LastIndex(r.URL.Path, "/")+1:]
 		clock := time.Now().UTC().Format(time.RFC3339Nano)
-		json.NewEncoder(w).Encode(object{
+		encoder.Encode(object{
 			"type": "done", "input_tokens": 20, "output_tokens": 9,
 			"receipt": object{"id": runID, "subject": "workbench:" + runID, "account": "fixture",
 				"endpoint": "http://workbench-model.test", "model": "folio-test", "purpose": "content",
@@ -382,17 +427,56 @@ func TestAgentPlanApprovalAndCancellation(t *testing.T) {
 		})
 	}))
 	defer upstream.Close()
-	t.Setenv("KNOWLEDGE_RESEARCH_URL", upstream.URL)
+	defer releaseUpstream()
+	t.Setenv("FOLIO_AGENT_PRODUCER_URL", upstream.URL)
+	t.Setenv("FOLIO_AGENT_PRODUCER_TOKEN_PRODUCER", upstreamKey)
 	r := gin.New()
 	router.Register(r, db)
-	w := httptest.NewRecorder()
-	r.ServeHTTP(w, request("POST", "/agent/runs", `{"intent":"为潮汐邮局制定计划","model":"folio-agent","context":{"page":"knowledge"}}`))
-	if w.Code != 200 || w.Header().Get("Content-Type") != "text/event-stream" {
-		t.Fatalf("%d %s", w.Code, w.Body)
+	web := httptest.NewServer(r)
+	defer web.Close()
+	streamCtx, stopStream := context.WithTimeout(ctx, 10*time.Second)
+	defer stopStream()
+	streamReq, err := http.NewRequestWithContext(streamCtx, "POST", web.URL+apiPrefix+"/agent/runs",
+		strings.NewReader(`{"intent":"为潮汐邮局制定计划","model":"folio-agent","context":{"page":"knowledge"}}`))
+	if err != nil {
+		t.Fatal(err)
 	}
-	events := frames(t, w.Body)
+	streamReq.Header.Set("Authorization", "Bearer "+operatorToken)
+	streamReq.Header.Set("Content-Type", "application/json")
+	stream, err := web.Client().Do(streamReq)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer stream.Body.Close()
+	if stream.StatusCode != 200 || stream.Header.Get("Content-Type") != "text/event-stream" {
+		t.Fatalf("unexpected SSE response: %d", stream.StatusCode)
+	}
+	var events []object
+	var streamed strings.Builder
+	scanner := bufio.NewScanner(stream.Body)
+	for scanner.Scan() {
+		data, ok := strings.CutPrefix(scanner.Text(), "data: ")
+		if !ok {
+			continue
+		}
+		var frame object
+		if err := json.Unmarshal([]byte(data), &frame); err != nil {
+			t.Fatal(err)
+		}
+		events = append(events, frame)
+		if frame["type"] == "token" {
+			streamed.WriteString(frame["t"].(string))
+			releaseUpstream()
+		}
+	}
+	if err := scanner.Err(); err != nil {
+		t.Fatalf("SSE token or completion did not arrive: %v", err)
+	}
 	if len(events) < 7 || events[0]["type"] != "run_started" || events[len(events)-1]["type"] != "done" {
 		t.Fatal(events)
+	}
+	if streamed.String() != wantSummary {
+		t.Fatal("unexpected SSE text after redaction")
 	}
 	id := events[0]["run_id"].(string)
 	conversation := events[0]["conversation_id"].(string)
@@ -423,10 +507,21 @@ func TestAgentPlanApprovalAndCancellation(t *testing.T) {
 	if plan["status"] != "pending_approval" || plan["estimated_cost"] != nil || len(plan["tasks"].([]any)) != 1 {
 		t.Fatal(plan)
 	}
+	if plan["title"] != "补全计划 [redacted]" || plan["objective"] != "核对角色出处 [redacted]" ||
+		plan["tasks"].([]any)[0].(object)["title"] != "检查已有引用 [redacted]" {
+		t.Fatal("plan text was not redacted")
+	}
+	decision := jsonResponse[object](t, r, "GET", decisionPath, "", 200)
+	if decision["title"] != "审批知识计划 · 补全计划 [redacted]" || decision["description"] != "核对角色出处 [redacted]" {
+		t.Fatal("decision text was not redacted")
+	}
 	runPath := "/agent/runs/" + id
 	run := jsonResponse[object](t, r, "GET", runPath, "", 200)
 	if run["status"] != "waiting_approval" || run["input_tokens"] != float64(20) || run["related_decision_id"] != artifacts["approval"] {
 		t.Fatal(run)
+	}
+	if run["result_summary"] != wantSummary {
+		t.Fatal("unexpected stored run summary after redaction")
 	}
 	if events[len(events)-1]["usage"].(object)["cost_usd"] != 0.000029 ||
 		run["usage"].(object)["cost_usd"] != 0.000029 || run["currency"] != "USD" {
@@ -445,8 +540,21 @@ func TestAgentPlanApprovalAndCancellation(t *testing.T) {
 		t.Fatal(trend)
 	}
 	jsonResponse[object](t, r, "POST", "/agent/runs/missing/cancel", "", 404)
-	if replay := jsonResponse[[]object](t, r, "GET", "/runs/"+id+"/events", "", 200); len(replay) != len(events) {
+	replay := jsonResponse[[]object](t, r, "GET", "/runs/"+id+"/events", "", 200)
+	if len(replay) != len(events) {
 		t.Fatalf("replay=%v events=%v", replay, events)
+	}
+	for i, event := range events {
+		if event["type"] == "token" && event["t"] != replay[i]["summary"] {
+			t.Fatal("unexpected stored token event after redaction")
+		}
+	}
+	failed := httptest.NewRecorder()
+	r.ServeHTTP(failed, request("POST", "/agent/runs", `{"intent":"`+failedIntent+`","model":"folio-agent"}`))
+	failedEvents := frames(t, failed.Body)
+	failedRun := jsonResponse[object](t, r, "GET", "/agent/runs/"+failedEvents[0]["run_id"].(string), "", 200)
+	if failedRun["status"] != "failed" || failedRun["result_summary"] != wantSummary {
+		t.Fatal("unexpected failed-run summary after redaction")
 	}
 
 	results := make(chan int, 2)

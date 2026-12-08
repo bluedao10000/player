@@ -5,11 +5,10 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"io"
 	"net/http"
-	"strings"
 	"time"
 
+	"anime-agent/api/internal/agentclient"
 	q "anime-agent/api/internal/repository/queries/knowledge"
 	"anime-agent/api/internal/service/knowledge"
 	"anime-agent/api/internal/service/modelusage"
@@ -17,14 +16,20 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
+const configurationInputTooLarge = "分集配置请求超过大小限制"
+
 type configurationJob struct {
 	Request, Call, World, Brief string
 	Revision, Number            int
 	Previous                    json.RawMessage
 }
 
-func prepareConfiguration(ctx context.Context, db *pgxpool.Pool, agent string) error {
+func prepareConfiguration(ctx context.Context, db *pgxpool.Pool, agent agentclient.Target) error {
+	if !agent.Configured() {
+		return agentclient.ErrNotConfigured
+	}
 	var job configurationJob
+	var input []byte
 	err := pgx.BeginFunc(ctx, db, func(tx pgx.Tx) error {
 		if _, err := tx.Exec(ctx, q.Configuration["Expire"]); err != nil {
 			return err
@@ -37,11 +42,17 @@ func prepareConfiguration(ctx context.Context, db *pgxpool.Pool, agent string) e
 			return err
 		}
 		call := modelusage.NewID()
+		var reason string
 		if len(job.Previous) == 0 {
+			reason = "缺少可复用的同版来源配置"
+		} else {
+			input, reason = configurationPayload(job)
+		}
+		if reason != "" {
 			if _, err = tx.Exec(ctx, q.Configuration["Start"], call, job.Request, job.Revision, job.Number); err != nil {
 				return err
 			}
-			if _, err = tx.Exec(ctx, q.Configuration["Finish"], call, "缺少可复用的同版来源配置", false); err != nil {
+			if _, err = tx.Exec(ctx, q.Configuration["Finish"], call, reason, false); err != nil {
 				return err
 			}
 			_, err = tx.Exec(ctx, q.Configuration["Stage"], job.Request, job.Revision, "blocked")
@@ -59,7 +70,7 @@ func prepareConfiguration(ctx context.Context, db *pgxpool.Pool, agent string) e
 		return err
 	}
 
-	result, usage, reason := generateConfiguration(ctx, agent, job)
+	result, usage, reason := generateConfiguration(ctx, agent, agentclient.UUID(job.Call), input)
 	finishCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 15*time.Second)
 	defer cancel()
 	return pgx.BeginFunc(finishCtx, db, func(tx pgx.Tx) error {
@@ -79,7 +90,7 @@ func prepareConfiguration(ctx context.Context, db *pgxpool.Pool, agent string) e
 				return knowledge.RegisterEpisodeConfiguration(finishCtx, registration, job.Request, job.Revision, job.Number, job.Previous, result)
 			})
 			if err != nil {
-				reason = err.Error()
+				reason = "分集配置结果未能登记"
 			}
 		}
 		var recordedError *string
@@ -107,32 +118,43 @@ func prepareConfiguration(ctx context.Context, db *pgxpool.Pool, agent string) e
 	})
 }
 
-func generateConfiguration(ctx context.Context, agent string, job configurationJob) (knowledge.EpisodeConfiguration, *int64, string) {
+func configurationPayload(job configurationJob) ([]byte, string) {
+	input, err := json.Marshal(map[string]any{"previous": job.Previous, "number": job.Number, "brief": job.Brief})
+	if err != nil {
+		return nil, "无法构造分集配置请求"
+	}
+	if agentclient.CheckBody(agentclient.Configuration, input) != nil {
+		return nil, configurationInputTooLarge
+	}
+	return input, ""
+}
+
+func generateConfiguration(ctx context.Context, agent agentclient.Target, call agentclient.UUID, input []byte) (knowledge.EpisodeConfiguration, *int64, string) {
 	var result struct {
 		knowledge.EpisodeConfiguration
 		Tokens *int64 `json:"tokens"`
 		Error  string `json:"error"`
 	}
-	input, err := json.Marshal(map[string]any{"previous": job.Previous, "number": job.Number, "brief": job.Brief})
+	response, err := agentclient.Do(ctx, agent, agentclient.Configuration, agentclient.Args{ID: call}, input)
 	if err != nil {
-		return result.EpisodeConfiguration, nil, "无法构造分集配置请求"
-	}
-	request, err := http.NewRequestWithContext(ctx, http.MethodPost, strings.TrimRight(agent, "/")+"/internal/episode-configuration/"+job.Call, bytes.NewReader(input))
-	if err != nil {
-		return result.EpisodeConfiguration, nil, "分集配置接口地址不可用"
-	}
-	client := http.Client{Timeout: 3 * time.Minute, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
-	response, err := client.Do(request)
-	if err != nil {
-		return result.EpisodeConfiguration, nil, "分集配置调用中断，等待用量对账"
+		return knowledge.EpisodeConfiguration{}, nil, "分集配置调用中断，等待用量对账"
 	}
 	defer response.Body.Close()
-	if response.StatusCode != 200 || json.NewDecoder(io.LimitReader(response.Body, 128<<10)).Decode(&result) != nil ||
+	if response.StatusCode != http.StatusOK || agentclient.ReadJSON(response.Body, 128<<10, &result) != nil ||
 		result.Tokens == nil || *result.Tokens < 0 {
-		return result.EpisodeConfiguration, nil, "分集配置调用缺少可核对的用量回执"
+		return knowledge.EpisodeConfiguration{}, nil, "分集配置调用缺少可核对的用量回执"
 	}
-	if result.Error == "" && (*result.Tokens == 0 || (len(result.Spec) == 0) == (len(result.Outline) == 0)) {
-		return result.EpisodeConfiguration, result.Tokens, "分集配置结果不完整"
+	if result.Error != "" {
+		return knowledge.EpisodeConfiguration{}, result.Tokens, "分集配置生成失败"
 	}
-	return result.EpisodeConfiguration, result.Tokens, result.Error
+	selected := bytes.TrimSpace(result.Spec)
+	if len(result.Spec) == 0 {
+		selected = bytes.TrimSpace(result.Outline)
+	}
+	// ReadJSON has already validated syntax. The selected value must be an object.
+	if *result.Tokens == 0 || (len(result.Spec) == 0) == (len(result.Outline) == 0) ||
+		len(selected) == 0 || selected[0] != '{' {
+		return knowledge.EpisodeConfiguration{}, result.Tokens, "分集配置结果不完整"
+	}
+	return result.EpisodeConfiguration, result.Tokens, ""
 }

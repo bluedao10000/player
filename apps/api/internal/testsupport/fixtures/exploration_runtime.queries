@@ -176,3 +176,13 @@ SELECT has_table_privilege('reader_app','companion_pack_sets','SELECT')
    AND has_column_privilege('reader_app','exploration_turns','pack_set_id','INSERT')
    AND NOT has_table_privilege('reader_app','companion_pack_sets','INSERT')
 WHERE EXISTS(SELECT FROM pg_roles WHERE rolname='reader_app')
+
+-- name: SceneJobLease
+SELECT status,attempts,failures,extract(epoch from lease_until-now())::float8,coalesce(diagnostic->>'stage','')
+FROM story_scene_jobs WHERE id=$1
+
+-- name: ExpireSceneJobLease
+UPDATE story_scene_jobs SET lease_until=now()-interval '1 second' WHERE id=$1
+
+-- name: SceneJobDiagnostic
+SELECT diagnostic::text FROM story_scene_jobs WHERE id=$1

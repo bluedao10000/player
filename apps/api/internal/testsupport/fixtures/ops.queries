@@ -439,3 +439,7 @@ DROP TABLE ops_daily_snapshots;
 DROP TABLE ops_media_batch_worlds;
 DROP TABLE ops_stages;
 DELETE FROM knowledge_migrations WHERE version IN ('059.sql','060.sql','062.sql')
+
+-- name: AgentHeartbeatRows
+SELECT worker_id,loop,role,version,executions
+FROM ops_worker_heartbeats WHERE node=$1 ORDER BY worker_id

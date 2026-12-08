@@ -24,11 +24,16 @@ services:
     env_file:
       - path: ${CONTENT_MODEL_ENV_FILE:-/etc/player-origin/content-model.env}
         required: false
+      # Set FOLIO_AGENT_READER_LANE to reader-cn or reader-global. In this
+      # file, pair that lane's FOLIO_AGENT_<LANE>_URL and _TOKEN_READER_SCENE
+      # with the matching FOLIO_EXPLORATION_TOKEN. An API with its own lane
+      # needs its own reader database and queue. Replicas share one lane.
+      # Add FOLIO_AGENT_PRODUCER_URL and _TOKEN_PRODUCER for split workbench.
       - ${READER_ENV_FILE:?reader credentials}
     environment:
       <<: *database
       API_HOST: 0.0.0.0
-      KNOWLEDGE_RESEARCH_URL: http://research-agent:4312
+      KNOWLEDGE_RESEARCH_URL: ${KNOWLEDGE_RESEARCH_URL-http://research-agent:4312}
       FOLIO_READER_AI_QUOTA: ${FOLIO_READER_AI_QUOTA:-disabled}
       FOLIO_EXPLORATION_STREAM_ENABLED: ${FOLIO_EXPLORATION_STREAM_ENABLED:-1}
       FOLIO_EXPLORATION_SLOTS: ${FOLIO_EXPLORATION_SLOTS:-4}
@@ -114,12 +119,19 @@ services:
     env_file:
       - path: ${CONTENT_MODEL_ENV_FILE:-/etc/player-origin/content-model.env}
         required: false
+      # Set FOLIO_AGENT_PRODUCER_URL and FOLIO_AGENT_PRODUCER_TOKEN_PRODUCER.
+      # For each owned monitoring lane, provide FOLIO_AGENT_<LANE>_URL and
+      # its _TOKEN_USAGE and _TOKEN_STATUS. Set FOLIO_AGENT_MONITOR_TARGETS
+      # to the lanes the research worker monitors.
+      # Sync requires routes for status, usage, ACK and producer work.
+      # Scope cleartext HTTP to protected mesh or loopback relays, with
+      # verified TLS elsewhere. The producer needs a budget callback route.
       - ${SYNC_ENV_FILE:?production database credentials}
-    environment:
+    environment: &sync-environment
       <<: *database
       PGDATABASE: ${PRODUCTION_DB:?required}
       PGUSER: ${PRODUCTION_USER:?required}
-      KNOWLEDGE_RESEARCH_URL: http://research-agent:4312
+      KNOWLEDGE_RESEARCH_URL: ${KNOWLEDGE_RESEARCH_URL-http://research-agent:4312}
       EPISODE_BUDGET_BIND: 0.0.0.0:14328
       EPISODE_PLAN_DIR: /episode-plans
     networks: [db, jobs]
@@ -135,6 +147,10 @@ services:
   sync-media:
     <<: *sync
     command: ["knowledge-sync", "-episode-lane=media"]
+    environment:
+      <<: *sync-environment
+      # Override the shared env_file so the research worker owns monitoring.
+      FOLIO_AGENT_MONITOR_TARGETS: none
   release-sender:
     profiles: [release]
     build: {context: ../.., dockerfile: apps/sync/Dockerfile}

@@ -16,6 +16,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"anime-agent/api/internal/agentclient"
+	"anime-agent/api/internal/config"
 	catalog "anime-agent/api/internal/model/knowledge"
 	"anime-agent/api/internal/repository/database"
 	q "anime-agent/api/internal/repository/queries/workbench"
@@ -24,7 +26,8 @@ import (
 var beijing = time.FixedZone("Asia/Shanghai", 8*60*60)
 
 type handler struct {
-	db *pgxpool.Pool
+	db    *pgxpool.Pool
+	agent agentclient.Target
 }
 
 type apiError struct {
@@ -63,6 +66,11 @@ func apiFailure(c *gin.Context, err error) {
 }
 
 func Routes(r *gin.Engine, db *pgxpool.Pool, authenticate func(string) string) {
+	agent, _ := config.LoadWorkbenchAgent()
+	RoutesWithAgent(r, db, authenticate, agent)
+}
+
+func RoutesWithAgent(r *gin.Engine, db *pgxpool.Pool, authenticate func(string) string, agent agentclient.Target) {
 	g := r.Group("/api/v1", func(c *gin.Context) {
 		c.Header("Cache-Control", "private, no-store")
 		operator := authenticate(c.GetHeader("Authorization"))
@@ -78,7 +86,7 @@ func Routes(r *gin.Engine, db *pgxpool.Pool, authenticate func(string) string) {
 		}
 		c.Abort()
 	}))
-	h := handler{db: db}
+	h := handler{db: db, agent: agent}
 	g.GET("/briefing", h.briefing)
 	g.GET("/decisions", h.decisions)
 	g.GET("/decisions/:id", h.uuidRead("Decision"))

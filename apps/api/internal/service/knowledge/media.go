@@ -1,19 +1,17 @@
 package knowledge
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
-	"io"
 	"net/http"
 	"strings"
-	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"anime-agent/api/internal/agentclient"
 	queries "anime-agent/api/internal/repository/queries/knowledge"
 )
 
@@ -36,7 +34,9 @@ type mediaReply struct {
 	Error  string
 }
 
-func pollMedia(ctx context.Context, base string, j mediaJob) (mediaReply, error) {
+const mediaInputTooLarge = "媒体请求超过大小限制，请缩减输入后重试"
+
+func pollMedia(ctx context.Context, target agentclient.Target, j mediaJob) (mediaReply, error) {
 	var out mediaReply
 	payload := struct {
 		mediaJob
@@ -49,22 +49,32 @@ func pollMedia(ctx context.Context, base string, j mediaJob) (mediaReply, error)
 			payload.ReviewVersion = 3
 		}
 	}
-	body, _ := json.Marshal(payload)
-	req, err := http.NewRequestWithContext(ctx, "POST", strings.TrimRight(base, "/")+"/internal/media", bytes.NewReader(body))
+	body, err := json.Marshal(payload)
 	if err != nil {
-		return out, err
+		return out, errors.New("invalid agent media request")
 	}
-	req.Header.Set("Content-Type", "application/json")
-	resp, err := (&http.Client{Timeout: 12 * time.Second}).Do(req)
+	resp, err := agentclient.Do(ctx, target, agentclient.Media, agentclient.Args{}, body)
 	if err != nil {
 		return out, err
 	}
 	defer resp.Body.Close()
-	if resp.StatusCode != 200 {
-		return out, fmt.Errorf("Pi media HTTP %d", resp.StatusCode)
+	if resp.StatusCode == http.StatusRequestEntityTooLarge {
+		return out, agentclient.ErrTooLarge
 	}
-	err = json.NewDecoder(io.LimitReader(resp.Body, 5<<20)).Decode(&out)
-	return out, err
+	if resp.StatusCode != http.StatusOK {
+		return out, agentclient.HTTPError(target, agentclient.Media, resp.StatusCode)
+	}
+	if err = agentclient.ReadJSON(resp.Body, 5<<20, &out); err != nil {
+		return out, err
+	}
+	if out.State != "running" && out.State != "done" && out.State != "failed" {
+		return out, agentclient.ErrInvalidReply
+	}
+	out.Error = target.Redact(out.Error)
+	if len(out.Result) > 0 && (out.State == "failed" || j.Step == "review" || j.Step == "recheck") {
+		out.Result = target.RedactJSON(out.Result)
+	}
+	return out, nil
 }
 
 func advanceMedia(ctx context.Context, conn *pgx.Conn, j mediaJob, reply mediaReply) error {
@@ -219,18 +229,21 @@ func ResumeCorrectedImage(ctx context.Context, db *pgxpool.Pool, slot int) error
 
 // The advisory lock serializes admission across worker replicas. Polling reuses
 // the Pi task identity even if the worker exits before committing its result.
-func SyncMedia(ctx context.Context, db *pgxpool.Pool, base string) error {
-	return syncMedia(ctx, db, base, 0)
+func SyncMedia(ctx context.Context, db *pgxpool.Pool, target agentclient.Target) error {
+	return syncMedia(ctx, db, target, 0)
 }
 
-func SyncCompanionMediaSlot(ctx context.Context, db *pgxpool.Pool, base string, slot int) error {
+func SyncCompanionMediaSlot(ctx context.Context, db *pgxpool.Pool, target agentclient.Target, slot int) error {
 	if slot <= 0 {
 		return fmt.Errorf("companion slot is required")
 	}
-	return syncMedia(ctx, db, base, slot)
+	return syncMedia(ctx, db, target, slot)
 }
 
-func syncMedia(ctx context.Context, db *pgxpool.Pool, base string, slot int) error {
+func syncMedia(ctx context.Context, db *pgxpool.Pool, target agentclient.Target, slot int) error {
+	if !target.Configured() {
+		return agentclient.ErrNotConfigured
+	}
 	pc, err := db.Acquire(ctx)
 	if err != nil {
 		return err
@@ -259,8 +272,13 @@ func syncMedia(ctx context.Context, db *pgxpool.Pool, base string, slot int) err
 		if _, err = pc.Exec(ctx, queries.StartMediaStep, j.Slot, j.Round, j.Step, j.Attempt); err != nil {
 			return err
 		}
-		reply, e := pollMedia(ctx, base, j)
-		if e != nil {
+		reply, e := pollMedia(ctx, target, j)
+		if errors.Is(e, agentclient.ErrTooLarge) {
+			reply = mediaReply{
+				State: "failed", Error: mediaInputTooLarge,
+				Result: json.RawMessage(`{"provider_error":{"action":"correct_input"}}`),
+			}
+		} else if e != nil {
 			return e
 		}
 		if e = advanceMedia(ctx, pc.Conn(), j, reply); e != nil {

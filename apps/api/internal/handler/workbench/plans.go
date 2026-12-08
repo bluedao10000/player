@@ -16,7 +16,7 @@ import (
 	"anime-agent/api/internal/service/modelusage"
 )
 
-func (plan proposedPlan) validate(workID string) (string, string, []gin.H, error) {
+func (plan proposedPlan) validate(workID string, redact func(string) string) (string, string, []gin.H, error) {
 	title, objective := strings.TrimSpace(plan.Title), strings.TrimSpace(plan.Objective)
 	if workID == "" || !strings.EqualFold(workID, plan.WorkID) || title == "" || len(title) > 360 ||
 		objective == "" || len(objective) > 1600 || len(plan.Tasks) == 0 || len(plan.Tasks) > 12 {
@@ -28,14 +28,14 @@ func (plan proposedPlan) validate(workID string) (string, string, []gin.H, error
 		if label == "" || len(label) > 480 || !oneOf(task.Priority, "high", "mid", "low") {
 			return "", "", nil, errors.New("invalid agent plan task")
 		}
-		tasks = append(tasks, gin.H{"task_id": fmt.Sprintf("t-%d", i+1), "title": label,
+		tasks = append(tasks, gin.H{"task_id": fmt.Sprintf("t-%d", i+1), "title": redact(label),
 			"priority": task.Priority, "estimated_cost": nil, "status": "pending", "dependencies": []string{}})
 	}
-	return title, objective, tasks, nil
+	return redact(title), redact(objective), tasks, nil
 }
 
-func savePlan(ctx context.Context, tx pgx.Tx, runID string, plan *proposedPlan, workID string) ([]gin.H, error) {
-	title, objective, tasks, err := plan.validate(workID)
+func savePlan(ctx context.Context, tx pgx.Tx, runID string, plan *proposedPlan, workID string, redact func(string) string) ([]gin.H, error) {
+	title, objective, tasks, err := plan.validate(workID, redact)
 	if err != nil {
 		return nil, err
 	}
@@ -59,7 +59,7 @@ func (s *agentStream) finish(state, message string, input agentInput, result age
 	if receipt := result.receipt; receipt != nil && receipt.Purpose == "content" &&
 		receipt.Operation == "conversation" && receipt.Subject == "workbench:"+s.id && receipt.Finished != nil {
 		if err := modelusage.Save(ctx, s.handler.db, *receipt); err != nil {
-			log.Printf("workbench model receipt %s: %v", s.id, err)
+			log.Printf("workbench run %s: model receipt could not be recorded", s.id)
 		}
 	}
 	finish := func(status, reason string) ([]gin.H, error) {
@@ -89,7 +89,7 @@ func (s *agentStream) finish(state, message string, input agentInput, result age
 			}
 			if status == "completed" && result.plan != nil {
 				var err error
-				events, err = savePlan(ctx, tx, s.id, result.plan, input.PlanWorkID)
+				events, err = savePlan(ctx, tx, s.id, result.plan, input.PlanWorkID, s.handler.agent.Redact)
 				if err != nil {
 					return err
 				}
@@ -138,12 +138,12 @@ func (s *agentStream) finish(state, message string, input agentInput, result age
 	}
 	events, err := finish(state, message)
 	if err != nil && state == "completed" {
-		log.Printf("workbench plan or run %s: %v", s.id, err)
+		log.Printf("workbench plan or run %s: %s", s.id, s.handler.agent.Redact(err.Error()))
 		state = "failed"
 		events, err = finish(state, "Agent 结果暂时无法保存。")
 	}
 	if err != nil {
-		log.Printf("workbench run %s finalization: %v", s.id, err)
+		log.Printf("workbench run %s finalization: %s", s.id, s.handler.agent.Redact(err.Error()))
 		if state != "cancelled" {
 			_ = s.send(gin.H{"type": "error", "code": "upstream_unavailable", "message": "执行记录暂时无法保存。", "retryable": true})
 		}

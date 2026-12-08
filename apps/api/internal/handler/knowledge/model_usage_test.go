@@ -9,11 +9,13 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
 	"github.com/gin-gonic/gin"
 
+	"anime-agent/api/internal/agentclient"
 	routing "anime-agent/api/internal/router"
 	"anime-agent/api/internal/service/knowledge"
 	"anime-agent/api/internal/service/modelusage"
@@ -38,29 +40,72 @@ func TestProviderUsageReconciliation(t *testing.T) {
 	later.Response = "resp"
 	later.Started = start.Add(24 * time.Hour)
 	later.Finished = &later.Started
-	sequence := []modelusage.Delivery{{ID: "s", Event: initial}, {ID: "f", Event: done}, {ID: "another-attempt", Event: later}}
-	attempts := 0
+	sequence := []modelusage.Delivery{{ID: modelusage.NewID(), Event: initial}, {ID: modelusage.NewID(), Event: done}, {ID: modelusage.NewID(), Event: later}}
+	badReplay := done
+	badReplay.Subject = "media:unexpected"
+	conflictBatch := []modelusage.Delivery{sequence[0], {ID: modelusage.NewID(), Event: badReplay}, sequence[2]}
+	var sendConflict atomic.Bool
+	sendConflict.Store(true)
+	var attempts atomic.Int32
+	const key = "fixture-usage-reconciliation-xxxxxxxxxxxxxxxx"
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Method == "GET" {
-			json.NewEncoder(w).Encode(sequence)
+		if r.Header.Get("X-Folio-Agent-Token") != key || r.Header.Get("Authorization") != "" {
+			t.Error("unexpected usage credentials")
+			w.WriteHeader(http.StatusForbidden)
 			return
 		}
-		attempts++
-		if attempts == 1 {
-			w.WriteHeader(503)
+		switch r.Method + " " + r.URL.Path {
+		case "GET /internal/model-usage":
+			if sendConflict.Load() {
+				json.NewEncoder(w).Encode(conflictBatch)
+			} else {
+				json.NewEncoder(w).Encode(sequence)
+			}
+			return
+		case "POST /internal/model-usage/ack":
+		default:
+			t.Error("unexpected usage route")
+			w.WriteHeader(http.StatusNotFound)
 			return
 		}
 		var ack []string
-		if json.NewDecoder(r.Body).Decode(&ack) != nil || len(ack) != 3 {
+		if json.NewDecoder(r.Body).Decode(&ack) != nil || len(ack) != 3 ||
+			ack[0] != sequence[0].ID || ack[1] != sequence[1].ID || ack[2] != sequence[2].ID {
 			t.Error("bad ack")
+		}
+		if attempts.Add(1) == 1 {
+			conn, _, err := w.(http.Hijacker).Hijack()
+			if err != nil {
+				t.Error(err)
+				return
+			}
+			conn.Close()
+			return
 		}
 		w.WriteHeader(204)
 	}))
 	defer server.Close()
-	if e := modelusage.Pull(ctx, db, server.URL); e == nil {
+	target, err := agentclient.NewTarget(agentclient.Producer, server.URL, "", map[agentclient.Scope]string{agentclient.UsageScope: key})
+	if err != nil {
+		t.Fatal(err)
+	}
+	check := func(wantN, wantUsage int) {
+		t.Helper()
+		var n, total int
+		err := db.QueryRow(ctx, sqltest.ReceiptTotals).Scan(&n, &total)
+		if err != nil || n != wantN || total != wantUsage {
+			t.Fatal(n, total, err)
+		}
+	}
+	if err := modelusage.Pull(ctx, db, target); err == nil || attempts.Load() != 0 {
+		t.Fatalf("conflicting delivery reached ACK: %v", err)
+	}
+	check(1, 0)
+	sendConflict.Store(false)
+	if e := modelusage.Pull(ctx, db, target); e == nil {
 		t.Fatal("expected ack failure")
 	}
-	if e := modelusage.Pull(ctx, db, server.URL); e != nil {
+	if e := modelusage.Pull(ctx, db, target); e != nil {
 		t.Fatal(e)
 	}
 	save := func(e modelusage.Event) {
@@ -70,17 +115,7 @@ func TestProviderUsageReconciliation(t *testing.T) {
 		}
 	}
 	save(initial) // Late start cannot undo a receipt.
-	check := func(wantN, wantUsage int) {
-		t.Helper()
-		var n, total int
-		err := db.QueryRow(ctx, sqltest.ReceiptTotals).Scan(&n, &total)
-		if err != nil || n != wantN || total != wantUsage {
-			t.Fatal(n, total, err)
-		}
-	}
 	check(2, 10)
-	badReplay := done
-	badReplay.Subject = "media:unexpected"
 	if err := modelusage.Save(ctx, db, badReplay); err == nil {
 		t.Fatal("accepted conflicting event identity")
 	}
@@ -119,7 +154,7 @@ func TestProviderUsageReconciliation(t *testing.T) {
 	partial.Usage = json.RawMessage(`{"prompt_tokens":3}`)
 	save(partial)
 	var explicitZero, partialUsage int
-	err := db.QueryRow(ctx, sqltest.PartialReceipts).Scan(&explicitZero, &partialUsage)
+	err = db.QueryRow(ctx, sqltest.PartialReceipts).Scan(&explicitZero, &partialUsage)
 	if err != nil || explicitZero != 1 || partialUsage != 1 {
 		t.Fatal(explicitZero, partialUsage, err)
 	}

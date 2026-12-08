@@ -3,14 +3,80 @@ package knowledge
 import (
 	"context"
 	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"sync/atomic"
 	"testing"
 
 	"github.com/jackc/pgx/v5"
 
+	"anime-agent/api/internal/agentclient"
 	queries "anime-agent/api/internal/repository/queries/knowledge"
 	"anime-agent/api/internal/testsupport"
 	sqltest "anime-agent/api/internal/testsupport/fixtures"
 )
+
+func TestMediaOversizeDoesNotBlockNextSlot(t *testing.T) {
+	for _, name := range []string{"local limit", "upstream 413"} {
+		t.Run(name, func(t *testing.T) {
+			db := testsupport.Database(t)
+			ctx := t.Context()
+			reason := ""
+			if name == "local limit" {
+				reason = strings.Repeat("x", 4<<10)
+			}
+			if _, err := db.Exec(ctx, sqltest.PrepareMediaSizeTest, reason); err != nil {
+				t.Fatal(err)
+			}
+			var first, second atomic.Int32
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				var job mediaJob
+				if err := json.NewDecoder(r.Body).Decode(&job); err != nil {
+					t.Error(err)
+					w.WriteHeader(http.StatusBadRequest)
+					return
+				}
+				switch job.Slot {
+				case 1:
+					first.Add(1)
+					http.Error(w, "upstream response text", http.StatusRequestEntityTooLarge)
+				case 2:
+					second.Add(1)
+					sha := strings.Repeat("a", 64)
+					fmt.Fprintf(w, `{"state":"done","result":{"image":"fixture.png","phone":"fixture.jpg","sha":%q,"reference_sha":%q}}`, sha, sha)
+				default:
+					t.Errorf("unexpected media slot %d", job.Slot)
+					w.WriteHeader(http.StatusBadRequest)
+				}
+			}))
+			defer server.Close()
+			target, err := agentclient.NewTarget(agentclient.Legacy, server.URL, "", nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err = SyncMedia(ctx, db, target); err != nil {
+				t.Fatal(err)
+			}
+			var wantFirst int32
+			if name == "upstream 413" {
+				wantFirst = 1
+			}
+			if first.Load() != wantFirst || second.Load() != 1 {
+				t.Fatalf("unexpected dispatches for slots 1 and 2: %d, %d", first.Load(), second.Load())
+			}
+			var stage, failure, stepError, action, reference string
+			if err = db.QueryRow(ctx, sqltest.MediaSizeFailure).Scan(&stage, &failure, &stepError, &action); err != nil ||
+				stage != "failed" || failure != mediaInputTooLarge || stepError != failure || action != "correct_input" {
+				t.Fatalf("size failure: %s %q %q %q (%v)", stage, failure, stepError, action, err)
+			}
+			if err = db.QueryRow(ctx, sqltest.CandidateReference, 2).Scan(&stage, &reference); err != nil || stage != "review" {
+				t.Fatalf("healthy slot stage: %s (%v)", stage, err)
+			}
+		})
+	}
+}
 
 // Reframing a valid original keeps the original version. An unfixable defect
 // gets one new original; a second rejection is held with its review reason.

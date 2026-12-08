@@ -23,9 +23,12 @@ type explorationHealth struct {
 }
 
 func ExplorationHealth(db *pgxpool.Pool, runtime ...*ExplorationRuntime) gin.HandlerFunc {
+	return ExplorationHealthWithToken(db, os.Getenv("FOLIO_EXPLORATION_TOKEN"), runtime...)
+}
+
+func ExplorationHealthWithToken(db *pgxpool.Pool, token string, runtime ...*ExplorationRuntime) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		c.Header("Cache-Control", "no-store")
-		token := os.Getenv("FOLIO_EXPLORATION_TOKEN")
 		if len(token) < 32 || subtle.ConstantTimeCompare([]byte(c.GetHeader("Authorization")), []byte("Bearer "+token)) != 1 {
 			c.Status(http.StatusForbidden)
 			return

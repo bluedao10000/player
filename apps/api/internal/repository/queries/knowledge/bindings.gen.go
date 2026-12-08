@@ -248,6 +248,7 @@ var (
 	ClaimCaptureLease     = scheduleQueries["ClaimCaptureLease"]
 	InspectPlanInventory  = scheduleQueries["InspectPlanInventory"]
 	ClaimPlanDraft        = scheduleQueries["ClaimPlanDraft"]
+	ReservePlanDraft      = scheduleQueries["ReservePlanDraft"]
 	MarkPlanDrafting      = scheduleQueries["MarkPlanDrafting"]
 	SettlePlanDraft       = scheduleQueries["SettlePlanDraft"]
 	SavePlanDraft         = scheduleQueries["SavePlanDraft"]

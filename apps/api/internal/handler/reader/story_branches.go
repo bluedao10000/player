@@ -5,14 +5,18 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"io"
 	"log"
 	"net/http"
 	"os"
+	"regexp"
 	"sort"
 	"strings"
 	"time"
+	"unicode/utf16"
+	"unicode/utf8"
 
+	"anime-agent/api/internal/agentclient"
+	"anime-agent/api/internal/config"
 	"anime-agent/api/internal/service/readerquota"
 	domain "anime-agent/api/internal/service/storysession"
 	"github.com/gin-gonic/gin"
@@ -173,7 +177,7 @@ func (s service) submitScene(c *gin.Context) {
 		fail(c, 400, "请先选好接在哪段剧情后面，再写下一幕的想法。")
 		return
 	}
-	if len(os.Getenv("FOLIO_EXPLORATION_TOKEN")) < 32 {
+	if !s.agents.SceneReady() {
 		unavailable(c)
 		return
 	}
@@ -186,51 +190,74 @@ func (s service) submitScene(c *gin.Context) {
 	c.JSON(202, gin.H{"id": in.ID, "pending": true})
 }
 
-var storySceneClient = &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+var sceneWork = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
 
-func generateScene(ctx context.Context, in domain.SceneInput) (domain.Scene, error) {
+func sceneGenerator(target agentclient.Target, now func() time.Time) domain.Generator {
+	return func(ctx context.Context, in domain.SceneInput) (domain.Scene, error) {
+		return generateScene(ctx, target, now, in)
+	}
+}
+
+func strictSceneInput(in domain.SceneInput) bool {
+	const maxSafeInteger = 1<<53 - 1
+	if !agentclient.UUID(in.TurnID).Valid() || !agentclient.UUID(in.SessionID).Valid() ||
+		!agentclient.UUID(in.BranchID).Valid() || (in.UnderstandingAncestorID != "" && !agentclient.UUID(in.UnderstandingAncestorID).Valid()) ||
+		!sceneWork.MatchString(in.Work) || in.Version < 1 || in.Version > maxSafeInteger ||
+		in.Revision < 0 || in.Revision > maxSafeInteger || in.Cards == nil || len(in.Cards) > 16 ||
+		len(in.CastNames) > 128 || strings.TrimSpace(in.Question) == "" || utf8.RuneCountInString(in.Question) > 1500 {
+		return false
+	}
+	for _, name := range in.CastNames {
+		if strings.TrimSpace(name) == "" || len(utf16.Encode([]rune(name))) > 500 {
+			return false
+		}
+	}
+	return true
+}
+
+func generateScene(ctx context.Context, target agentclient.Target, now func() time.Time, in domain.SceneInput) (domain.Scene, error) {
 	var out domain.Scene
+	if target.Strict() && !strictSceneInput(in) {
+		return out, domain.ErrInvalid
+	}
 	raw, err := json.Marshal(in)
 	if err != nil {
-		return out, err
+		return out, domain.ErrInvalid
 	}
-	base := strings.TrimRight(os.Getenv("KNOWLEDGE_RESEARCH_URL"), "/")
-	if base == "" {
-		base = "http://127.0.0.1:4312"
+	resp, err := agentclient.Do(ctx, target, agentclient.Scene, agentclient.Args{}, raw)
+	if errors.Is(err, agentclient.ErrTooLarge) {
+		return out, domain.ErrInvalid
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, base+"/internal/story/scene", bytes.NewReader(raw))
-	if err != nil {
-		return out, err
-	}
-	req.Header.Set("Authorization", "Bearer "+os.Getenv("FOLIO_EXPLORATION_TOKEN"))
-	req.Header.Set("Content-Type", "application/json")
-	resp, err := storySceneClient.Do(req)
 	if err != nil {
 		return out, err
 	}
 	defer resp.Body.Close()
 	switch resp.StatusCode {
-	case 200:
-	case 202:
-		return out, domain.ErrPending
-	case 422:
+	case http.StatusOK:
+	case http.StatusAccepted:
+		if !target.Strict() {
+			return out, domain.ErrPending
+		}
+		return out, domain.ErrUnavailable
+	case http.StatusUnprocessableEntity:
 		var rejected domain.Diagnostic
-		if json.NewDecoder(io.LimitReader(resp.Body, 64<<10)).Decode(&rejected) == nil {
-			return out, domain.NewDiagnostic(rejected.Stage, rejected.Issues)
+		if err = agentclient.ReadJSON(resp.Body, 64<<10, &rejected); err == nil {
+			return out, domain.RedactedDiagnostic(rejected.Stage, rejected.Issues, target.Redact)
+		}
+		if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+			return out, err
 		}
 		return out, domain.ErrInvalid
-	case 400, 409:
+	case http.StatusBadRequest, http.StatusConflict, http.StatusRequestEntityTooLarge:
 		return out, domain.ErrInvalid
+	case http.StatusTooManyRequests:
+		return out, &domain.BusyError{Delay: retryAfter(resp.Header.Get("Retry-After"), now())}
+	case http.StatusUnauthorized, http.StatusForbidden:
+		return out, &domain.AuthError{Lane: target.Lane(), Status: resp.StatusCode}
+	case http.StatusGatewayTimeout:
+		return out, domain.ErrDeadline
 	default:
-		return out, domain.ErrUnavailable
-	}
-	const max = 512 << 10
-	raw, err = io.ReadAll(io.LimitReader(resp.Body, max+1))
-	if err != nil {
-		return out, err
-	}
-	if len(raw) > max {
-		return out, domain.ErrInvalid
+		return out, agentclient.HTTPError(target, agentclient.Scene, resp.StatusCode)
 	}
 	var envelope struct {
 		Understanding                   *domain.Understanding
@@ -238,7 +265,13 @@ func generateScene(ctx context.Context, in domain.SceneInput) (domain.Scene, err
 		FactReviewed, NarrativeReviewed bool
 		Finalization                    json.RawMessage
 	}
-	if json.Unmarshal(raw, &envelope) != nil {
+	if err = agentclient.ReadJSON(resp.Body, 512<<10, &envelope); err != nil {
+		if errors.Is(err, agentclient.ErrInvalidReply) {
+			return out, domain.ErrInvalid
+		}
+		return out, err
+	}
+	if len(envelope.Finalization) == 0 || bytes.Equal(envelope.Finalization, []byte("null")) {
 		return out, domain.ErrInvalid
 	}
 	d := json.NewDecoder(bytes.NewReader(envelope.Finalization))
@@ -253,14 +286,39 @@ func generateScene(ctx context.Context, in domain.SceneInput) (domain.Scene, err
 	return out, nil
 }
 
-func ResumeStoryScenes(ctx context.Context, db *pgxpool.Pool) {
-	if len(os.Getenv("FOLIO_EXPLORATION_TOKEN")) < 32 {
+func retryAfter(value string, now time.Time) int {
+	value = strings.TrimSpace(value)
+	if value != "" && strings.Trim(value, "0123456789") == "" {
+		seconds := 0
+		for _, digit := range value {
+			seconds = seconds*10 + int(digit-'0')
+			if seconds >= 300 {
+				return 300
+			}
+		}
+		return max(2, seconds)
+	}
+	if at, err := http.ParseTime(value); err == nil {
+		delay := at.Sub(now)
+		if delay >= 300*time.Second {
+			return 300
+		}
+		if delay > 0 {
+			return max(2, int((delay+time.Second-1)/time.Second))
+		}
+	}
+	return 2
+}
+
+func ResumeStoryScenes(ctx context.Context, db *pgxpool.Pool, agents config.AgentSettings) {
+	if !agents.SceneReady() {
 		return
 	}
+	generate := sceneGenerator(agents.Scene(), time.Now)
 	ticker := time.NewTicker(2 * time.Second)
 	defer ticker.Stop()
 	for ctx.Err() == nil {
-		did, err := domain.RunOne(ctx, db, generateScene)
+		did, err := domain.RunOne(ctx, db, generate)
 		if err != nil && ctx.Err() == nil {
 			log.Printf("story scene recovery: %v", err)
 		}

@@ -4,8 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"fmt"
-	"io"
 	"log"
 	"net/http"
 	"os"
@@ -14,6 +12,7 @@ import (
 	"sync"
 	"time"
 
+	"anime-agent/api/internal/agentclient"
 	ops "anime-agent/api/internal/repository/queries/ops"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -118,61 +117,72 @@ func addCycleError(ctx context.Context, result *error, label string, err error) 
 }
 
 type agentStatus struct {
-	Version    string         "json:\"version\""
-	StartedAt  string         "json:\"startedAt\""
-	Executions map[string]int "json:\"executions\""
+	Version    string         `json:"version"`
+	StartedAt  string         `json:"startedAt"`
+	Executions map[string]int `json:"executions"`
 }
 
-func fetchAgentStatus(ctx context.Context, base string) (agentStatus, error) {
+var statusVersion = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._+/-]{0,127}$`)
+var statusLabel = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]{0,62}$`)
+
+func fetchAgentStatus(ctx context.Context, target agentclient.Target) (agentStatus, error) {
 	var result agentStatus
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, strings.TrimRight(base, "/")+"/internal/status", nil)
-	if err != nil {
-		return result, err
-	}
-	resp, err := (&http.Client{Timeout: 5 * time.Second}).Do(req)
+	resp, err := agentclient.Do(ctx, target, agentclient.Status, agentclient.Args{}, nil)
 	if err != nil {
 		return result, err
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		return result, fmt.Errorf("Agent status HTTP %d", resp.StatusCode)
+		return result, agentclient.HTTPError(target, agentclient.Status, resp.StatusCode)
 	}
-	body, err := io.ReadAll(io.LimitReader(resp.Body, 64<<10))
-	if err != nil {
+	var wire struct {
+		Version, StartedAt, InstanceID, Profile string
+		Executions                              map[string]*int
+	}
+	if err = agentclient.ReadJSON(resp.Body, 64<<10, &wire); err != nil {
 		return result, err
 	}
-	if err := json.Unmarshal(body, &result); err != nil {
-		return result, err
+	if !statusVersion.MatchString(wire.Version) || target.Redact(wire.Version) != wire.Version ||
+		wire.StartedAt == "" || target.Redact(wire.StartedAt) != wire.StartedAt || wire.Executions == nil {
+		return result, errors.New("agent status metadata is invalid")
 	}
-	if result.Version == "" || result.StartedAt == "" || result.Executions == nil {
-		return result, errors.New("Agent status response is incomplete")
-	}
-	for kind, count := range result.Executions {
-		if count < 0 {
-			return result, fmt.Errorf("Agent status has a negative %s execution count", kind)
+	if target.Strict() {
+		profile := "reader"
+		if target.Lane() == agentclient.Producer {
+			profile = "producer"
 		}
+		if wire.InstanceID != string(target.Lane()) || wire.Profile != profile {
+			return result, errors.New("agent status identity does not match the configured lane and profile")
+		}
+	} else if (wire.InstanceID != "" && (!statusLabel.MatchString(wire.InstanceID) || target.Redact(wire.InstanceID) != wire.InstanceID)) ||
+		(wire.Profile != "" && wire.Profile != "reader" && wire.Profile != "producer") {
+		return result, errors.New("legacy agent status identity is invalid")
+	}
+	result = agentStatus{Version: wire.Version, StartedAt: wire.StartedAt, Executions: make(map[string]int, len(wire.Executions))}
+	for kind, count := range wire.Executions {
+		if count == nil || *count < 0 || !statusLabel.MatchString(kind) || target.Redact(kind) != kind {
+			return agentStatus{}, errors.New("agent status execution count or label is invalid")
+		}
+		result.Executions[kind] = *count
 	}
 	return result, nil
 }
 
-func startAgentStatusLoop(ctx context.Context, db *pgxpool.Pool, node, base string, jobs *sync.WaitGroup) {
+func agentStatusReporter(db *pgxpool.Pool, node string, target agentclient.Target) *loopReporter {
+	reporter := newLoopReporter(db, node, "agent", "agent", 30*time.Second, true)
+	if target.Strict() {
+		reporter.beat.WorkerID += "/" + string(target.Lane())
+	}
+	return reporter
+}
+
+func startAgentStatusLoop(ctx context.Context, db *pgxpool.Pool, node string, target agentclient.Target, jobs *sync.WaitGroup) {
 	jobs.Go(func() {
-		reporter := newLoopReporter(db, node, "agent", "agent", 30*time.Second, true)
+		reporter := agentStatusReporter(db, node, target)
 		ticker := time.NewTicker(30 * time.Second)
 		defer ticker.Stop()
 		for ctx.Err() == nil {
-			status, err := fetchAgentStatus(ctx, base)
-			if err != nil {
-				reportLoop(ctx, reporter, "agent status", err)
-			} else {
-				reporter.beat.Version = status.Version
-				executions, marshalErr := json.Marshal(status.Executions)
-				if marshalErr != nil {
-					reportLoop(ctx, reporter, "agent status", marshalErr)
-				} else {
-					reporter.record(ctx, nil, executions)
-				}
-			}
+			reportAgentStatus(ctx, reporter, target)
 			select {
 			case <-ctx.Done():
 				return
@@ -180,6 +190,21 @@ func startAgentStatusLoop(ctx context.Context, db *pgxpool.Pool, node, base stri
 			}
 		}
 	})
+}
+
+func reportAgentStatus(ctx context.Context, reporter *loopReporter, target agentclient.Target) {
+	status, err := fetchAgentStatus(ctx, target)
+	if err != nil {
+		reportLoop(ctx, reporter, "agent status "+string(target.Lane()), err)
+		return
+	}
+	reporter.beat.Version = status.Version
+	executions, err := json.Marshal(status.Executions)
+	if err != nil {
+		reportLoop(ctx, reporter, "agent status "+string(target.Lane()), err)
+		return
+	}
+	reporter.record(ctx, nil, executions)
 }
 
 func startDailySnapshotLoop(ctx context.Context, db *pgxpool.Pool, node, role string, jobs *sync.WaitGroup) {

@@ -1,10 +1,19 @@
 package knowledge
 
 import (
+	"bytes"
+	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
+	"net/http"
+	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
+
+	"anime-agent/api/internal/agentclient"
 )
 
 // The model supplies only sentence numbers. It cannot inject a link, an excerpt
@@ -63,5 +72,84 @@ func TestResearchEvidenceBoundaries(t *testing.T) {
 	docs[0].SHA = strings.TrimPrefix(digest([]byte(docs[0].Text)), "sha256:")
 	if err := validateDocuments(docs); err == nil || !strings.Contains(err.Error(), "句子索引") {
 		t.Fatalf("oversized sentence index accepted: %v", err)
+	}
+}
+
+func TestProducerResearchAndMediaWire(t *testing.T) {
+	const id agentclient.UUID = "12345678-1234-4123-8765-123456789abc"
+	const key = "fixture-producer-key-xxxxxxxxxxxxxxxxxxxxx"
+	for _, tc := range []struct {
+		name, path, reply   string
+		phase               agentclient.Phase
+		status, payloadSize int
+		wantErr             bool
+	}{
+		{"collect", "/internal/research/" + string(id) + "/collect", `{"model":"fixture","documents":[{"id":"official-1"}]}`, agentclient.Collect, 200, 0, false},
+		{"write", "/internal/research/" + string(id) + "/write", `{"model":"fixture","claims":[{"episode":1}]}`, agentclient.Write, 200, 0, false},
+		{"research denied", "/internal/research/" + string(id) + "/collect", `{"error":"` + key + `"}`, agentclient.Collect, 403, 0, true},
+		{"research upstream too large", "/internal/research/" + string(id) + "/write", key, agentclient.Write, 413, 0, true},
+		{"research request preflight", "", "", agentclient.Collect, 0, (160 << 10) + 1, true},
+		{"research oversized response", "/internal/research/" + string(id) + "/collect", "{}" + strings.Repeat(" ", 256<<10), agentclient.Collect, 200, 0, true},
+		{"media done", "/internal/media", `{"state":"done","result":{"decision":"pass"}}`, "", 200, 0, false},
+		{"media running", "/internal/media", `{"state":"running"}`, "", 200, 0, false},
+		{"media failed", "/internal/media", `{"state":"failed","error":"` + key + `","result":{"provider_error":{"action":"retry","detail":"` + key + `"}}}`, "", 200, 0, false},
+		{"media upstream too large", "/internal/media", key, "", 413, 0, true},
+		{"media request preflight", "", "", "", 0, 4097, true},
+		{"media oversize response", "/internal/media", `{"state":"running"}` + strings.Repeat(" ", 5<<20), "", 200, 0, true},
+		{"media trailing data", "/internal/media", `{"state":"running"}{}`, "", 200, 0, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var calls atomic.Int32
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				calls.Add(1)
+				if r.Method != "POST" || r.URL.Path != tc.path || r.Header.Get("X-Folio-Agent-Token") != key ||
+					r.Header.Get("Authorization") != "" || r.Header.Get("Content-Type") != "application/json" {
+					t.Error("producer request failed route or credential check")
+				}
+				if tc.phase == "" {
+					var job struct {
+						ReviewVersion int
+						Slot          int
+						Attempt       int
+					}
+					if json.NewDecoder(r.Body).Decode(&job) != nil || job.ReviewVersion != 3 || job.Slot != 17 || job.Attempt != 2 {
+						t.Error("media identity or review version changed")
+					}
+				}
+				w.WriteHeader(tc.status)
+				io.WriteString(w, tc.reply)
+			}))
+			defer server.Close()
+			target, err := agentclient.NewTarget(agentclient.Producer, server.URL, "", map[agentclient.Scope]string{agentclient.ProducerScope: key})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if tc.phase != "" {
+				body := []byte(`{"catalog":[]}`)
+				if tc.payloadSize != 0 {
+					body = bytes.Repeat([]byte(" "), tc.payloadSize)
+				}
+				var reply researchResult
+				reply, err = callResearch(t.Context(), target, id, tc.phase, body)
+				if !tc.wantErr && (reply.Model != "fixture" ||
+					tc.phase == agentclient.Collect && len(reply.Documents) != 1 || tc.phase == agentclient.Write && len(reply.Claims) != 1) {
+					t.Fatal("research envelope not preserved")
+				}
+			} else {
+				job := mediaJob{Step: "review", Slot: 17, Attempt: 2, Art: json.RawMessage(`{"placement":"scene"}`)}
+				job.Reason = strings.Repeat("x", tc.payloadSize)
+				var reply mediaReply
+				reply, err = pollMedia(t.Context(), target, job)
+				if !tc.wantErr && reply.State == "" || strings.Contains(reply.Error, key) || strings.Contains(string(reply.Result), key) {
+					t.Fatal("media envelope invalid or unsanitized")
+				}
+			}
+			if (err != nil) != tc.wantErr || err != nil && strings.Contains(err.Error(), key) {
+				t.Fatalf("producer response: %v", err)
+			}
+			if tc.payloadSize != 0 && (calls.Load() != 0 || !errors.Is(err, agentclient.ErrTooLarge)) {
+				t.Fatal("oversized request reached producer")
+			}
+		})
 	}
 }

@@ -2,7 +2,6 @@ package workbench
 
 import (
 	"bufio"
-	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -10,8 +9,6 @@ import (
 	"io"
 	"log"
 	"net/http"
-	"net/url"
-	"os"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -19,6 +16,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 
+	"anime-agent/api/internal/agentclient"
 	catalog "anime-agent/api/internal/model/knowledge"
 	"anime-agent/api/internal/repository/database"
 	q "anime-agent/api/internal/repository/queries/workbench"
@@ -26,10 +24,6 @@ import (
 )
 
 var errAgentCancelled = errors.New("workbench run cancelled")
-
-var agentHTTP = &http.Client{
-	CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
-}
 
 type agentMention struct {
 	Kind string `json:"kind"`
@@ -140,7 +134,8 @@ func shorten(s string, n int) string {
 func (h handler) agentRun(c *gin.Context) {
 	var request agentRequest
 	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 32<<10)
-	if c.ShouldBindJSON(&request) != nil {
+	publicBody, err := c.GetRawData()
+	if err != nil || !utf8.Valid(publicBody) || json.Unmarshal(publicBody, &request) != nil {
 		apiFailure(c, invalid("body"))
 		return
 	}
@@ -171,17 +166,15 @@ func (h handler) agentRun(c *gin.Context) {
 			return
 		}
 	}
-	base := os.Getenv("KNOWLEDGE_RESEARCH_URL")
-	endpoint, err := url.Parse(base)
-	if err != nil || endpoint.Host == "" || endpoint.User != nil || endpoint.RawQuery != "" || endpoint.Fragment != "" || !oneOf(endpoint.Scheme, "http", "https") {
+	if !h.agent.Configured() {
 		apiFailure(c, &apiError{503, "upstream_unavailable", "Agent 服务尚不可用。", nil})
 		return
 	}
 
-	ctx, cancel := context.WithTimeout(c.Request.Context(), 4*time.Minute)
+	ctx, cancel := context.WithTimeout(c.Request.Context(), agentclient.WorkbenchTimeout(h.agent))
 	defer cancel()
 	setup, stopSetup := context.WithTimeout(ctx, 10*time.Second)
-	input, conversation, runID, err := h.prepareAgent(setup, request, c.GetString("operator"))
+	input, body, conversation, runID, err := h.prepareAgent(setup, request, c.GetString("operator"))
 	stopSetup()
 	if err != nil {
 		apiFailure(c, err)
@@ -195,7 +188,7 @@ func (h handler) agentRun(c *gin.Context) {
 	start := gin.H{"type": "run_started", "run_id": runID, "conversation_id": conversation}
 	var result agentResult
 	if err = stream.send(start); err == nil {
-		result, err = stream.infer(ctx, endpoint.JoinPath("internal", "workbench", "runs", runID).String(), input)
+		result, err = stream.infer(ctx, input, body)
 	}
 	cancel()
 	state, message := "completed", ""
@@ -210,11 +203,12 @@ func (h handler) agentRun(c *gin.Context) {
 	stream.finish(state, message, input, result)
 }
 
-func (h handler) prepareAgent(ctx context.Context, request agentRequest, operator string) (agentInput, string, string, error) {
+func (h handler) prepareAgent(ctx context.Context, request agentRequest, operator string) (agentInput, []byte, string, string, error) {
 	input := agentInput{Intent: request.Intent, Page: request.Context.Page, Scope: request.Context.Scope, History: json.RawMessage("[]"), Works: []workFacts{}, runRefs: make(map[string]bool)}
 	workIDs := make(map[string]bool)
 	selected := []string{}
 	var conversation, runID string
+	var encoded []byte
 	err := pgx.BeginFunc(ctx, h.db, func(tx pgx.Tx) error {
 		if request.ConversationID != nil {
 			if err := tx.QueryRow(ctx, q.Read["Conversation"], *request.ConversationID, operator).Scan(&conversation); err != nil {
@@ -312,6 +306,14 @@ func (h handler) prepareAgent(ctx context.Context, request agentRequest, operato
 			input.briefing = body
 			input.Records = append(input.Records, body)
 		}
+		body, marshalErr := json.Marshal(input)
+		if marshalErr != nil {
+			return marshalErr
+		}
+		if agentclient.CheckBody(agentclient.Workbench, body) != nil {
+			return invalid("context")
+		}
+		encoded = body
 		if err := tx.QueryRow(ctx, q.Write["StartRun"], conversation, primary, shorten(request.Intent, 100)).Scan(&runID); err != nil {
 			return err
 		}
@@ -326,7 +328,7 @@ func (h handler) prepareAgent(ctx context.Context, request agentRequest, operato
 		}
 		return nil
 	})
-	return input, conversation, runID, err
+	return input, encoded, conversation, runID, err
 }
 
 type agentResult struct {
@@ -339,7 +341,7 @@ type agentResult struct {
 	receipt   *modelusage.Event
 }
 
-func (s *agentStream) infer(ctx context.Context, endpoint string, input agentInput) (agentResult, error) {
+func (s *agentStream) infer(ctx context.Context, input agentInput, body []byte) (agentResult, error) {
 	var result agentResult
 	if err := s.emit(ctx, gin.H{"type": "thinking_step", "id": "context", "label": "已读取工作台上下文"}); err != nil {
 		return result, err
@@ -350,18 +352,19 @@ func (s *agentStream) infer(ctx context.Context, endpoint string, input agentInp
 		}
 		result.toolCount++
 	}
-	body, err := json.Marshal(input)
-	if err != nil {
-		return result, err
-	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint, bytes.NewReader(body))
-	if err != nil {
-		return result, err
-	}
-	req.Header.Set("Content-Type", "application/json")
+	ctx, cancel := context.WithCancel(ctx)
 	events := make(chan upstreamEvent)
 	failure := make(chan error, 1)
-	go readAgentEvents(req, events, failure)
+	finished := make(chan struct{})
+	go func() {
+		defer close(finished)
+		defer close(events)
+		failure <- readAgentEvents(ctx, s.handler.agent, agentclient.UUID(s.id), body, events)
+	}()
+	defer func() {
+		cancel()
+		<-finished
+	}()
 	heartbeat := time.NewTicker(15 * time.Second)
 	defer heartbeat.Stop()
 	cancelPoll := time.NewTicker(500 * time.Millisecond)
@@ -389,9 +392,6 @@ func (s *agentStream) infer(ctx context.Context, endpoint string, input agentInp
 			}
 			switch event.Type {
 			case "token":
-				if event.Text == "" {
-					continue
-				}
 				if result.text.Len()+len(event.Text) > 48<<10 {
 					return result, errors.New("agent response exceeds limit")
 				}
@@ -416,41 +416,63 @@ func (s *agentStream) infer(ctx context.Context, endpoint string, input agentInp
 	}
 }
 
-func readAgentEvents(req *http.Request, events chan<- upstreamEvent, failure chan<- error) {
-	defer close(events)
-	resp, err := agentHTTP.Do(req)
+func readAgentEvents(ctx context.Context, target agentclient.Target, id agentclient.UUID, body []byte, events chan<- upstreamEvent) error {
+	resp, err := agentclient.Do(ctx, target, agentclient.Workbench, agentclient.Args{ID: id}, body)
 	if err != nil {
-		failure <- err
-		return
+		return err
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		failure <- fmt.Errorf("agent HTTP %d", resp.StatusCode)
-		return
+		return agentclient.HTTPError(target, agentclient.Workbench, resp.StatusCode)
 	}
-	lines := bufio.NewScanner(io.LimitReader(resp.Body, 256<<10))
+	send := func(event upstreamEvent) error {
+		select {
+		case events <- event:
+			return nil
+		case <-ctx.Done():
+			return ctx.Err()
+		}
+	}
+	redactor := target.StreamRedactor()
+	var terminal upstreamEvent
+	limited := &io.LimitedReader{R: resp.Body, N: (256 << 10) + 1}
+	lines := bufio.NewScanner(limited)
 	lines.Buffer(make([]byte, 4096), 64<<10)
 	for lines.Scan() {
 		var event upstreamEvent
-		if err := json.Unmarshal(lines.Bytes(), &event); err != nil {
-			failure <- err
-			return
+		if limited.N == 0 || !utf8.Valid(lines.Bytes()) || json.Unmarshal(lines.Bytes(), &event) != nil {
+			break
 		}
-		select {
-		case events <- event:
-		case <-req.Context().Done():
-			failure <- req.Context().Err()
-			return
+		if event.Type == "token" {
+			event.Text = redactor.Push(event.Text)
+			if event.Text == "" {
+				continue
+			}
 		}
 		if oneOf(event.Type, "done", "error") {
-			failure <- nil
-			return
+			terminal = event
+			break
+		}
+		if err := send(event); err != nil {
+			return err
 		}
 	}
-	if err = lines.Err(); err == nil {
-		err = io.ErrUnexpectedEOF
+	if tail := redactor.Flush(); tail != "" {
+		if err := send(upstreamEvent{Type: "token", Text: tail}); err != nil {
+			return err
+		}
 	}
-	failure <- err
+	if terminal.Type != "" {
+		return send(terminal)
+	}
+	err = lines.Err()
+	if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) || errors.Is(err, agentclient.ErrReadReply) {
+		return err
+	}
+	if ctx.Err() != nil {
+		return ctx.Err()
+	}
+	return agentclient.ErrInvalidReply
 }
 
 func nonnegative(value *int64) *int64 {

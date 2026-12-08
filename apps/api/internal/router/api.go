@@ -10,6 +10,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"go.uber.org/zap"
 
+	"anime-agent/api/internal/config"
 	"anime-agent/api/internal/handler/billing"
 	"anime-agent/api/internal/handler/knowledge"
 	"anime-agent/api/internal/handler/reader"
@@ -17,6 +18,11 @@ import (
 )
 
 func New(db *pgxpool.Pool, logger *zap.Logger, runtime ...*reader.ExplorationRuntime) *gin.Engine {
+	agents, _ := config.LoadAPIAgents()
+	return NewWithAgents(db, logger, agents, runtime...)
+}
+
+func NewWithAgents(db *pgxpool.Pool, logger *zap.Logger, agents config.AgentSettings, runtime ...*reader.ExplorationRuntime) *gin.Engine {
 	engine := gin.New()
 	engine.Use(func(c *gin.Context) {
 		start := time.Now()
@@ -32,21 +38,26 @@ func New(db *pgxpool.Pool, logger *zap.Logger, runtime ...*reader.ExplorationRun
 		}
 		c.JSON(200, gin.H{"service": "api", "status": "ok"})
 	})
-	Register(engine, db, runtime...)
+	RegisterWithAgents(engine, db, agents, runtime...)
 	return engine
 }
 
 // Register installs public, authenticated reader, and operator routes.
 func Register(r *gin.Engine, db *pgxpool.Pool, runtime ...*reader.ExplorationRuntime) {
+	agents, _ := config.LoadAPIAgents()
+	RegisterWithAgents(r, db, agents, runtime...)
+}
+
+func RegisterWithAgents(r *gin.Engine, db *pgxpool.Pool, agents config.AgentSettings, runtime ...*reader.ExplorationRuntime) {
 	admin := adminGroup(r)
 	knowledge.AdminRoutes(admin, db)
 	billing.AdminRoutes(admin, db)
 	reader.AdminRoutes(admin, db)
 	billing.PaymentRoutes(r, db)
-	reader.Routes(r, db, runtime...)
-	r.GET("/internal/health/exploration", reader.ExplorationHealth(db, runtime...))
+	reader.RoutesWithAgents(r, db, agents, runtime...)
+	r.GET("/internal/health/exploration", reader.ExplorationHealthWithToken(db, agents.Bearer(), runtime...))
 	knowledge.Routes(r, db)
-	workbench.Routes(r, db, operatorFromBearer)
+	workbench.RoutesWithAgent(r, db, operatorFromBearer, agents.Producer())
 	if path := os.Getenv("WORKBENCH_CONTRACT_PATH"); path != "" {
 		r.Match([]string{"GET", "HEAD"}, "/docs/api-contract.md", func(c *gin.Context) {
 			c.Header("Content-Type", "text/plain; charset=utf-8")

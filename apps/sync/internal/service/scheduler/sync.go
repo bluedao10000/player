@@ -14,7 +14,6 @@ import (
 	"anime-agent/api/internal/config"
 	queries "anime-agent/api/internal/repository/queries/knowledge"
 	"anime-agent/api/internal/service/knowledge"
-	"anime-agent/api/internal/service/modelusage"
 )
 
 type Options struct {
@@ -33,13 +32,15 @@ func Run(ctx context.Context, db *pgxpool.Pool, cfg config.Sync, options Options
 			return err
 		}
 		startDailySnapshotLoop(ctx, db, node, "sync", &jobs)
-		if cfg.AgentURL != "" {
-			startAgentStatusLoop(ctx, db, node, cfg.AgentURL, &jobs)
+		targets := cfg.Agents.Monitors()
+		for _, target := range targets {
+			startAgentStatusLoop(ctx, db, node, target, &jobs)
 		}
+		startUsageLoops(ctx, db, node, "sync", targets, true, &jobs)
 	}
+	producer := cfg.Agents.Producer()
 	if !options.Once && !options.Research {
-		base := cfg.AgentURL
-		if base != "" && os.Getenv("EPISODE_BUDGET_BIND") != "" {
+		if producer.Configured() && os.Getenv("EPISODE_BUDGET_BIND") != "" {
 			jobs.Go(func() {
 				if err := serveBudget(ctx, db); err != nil && ctx.Err() == nil {
 					log.Printf("episode budget server: %v", err)
@@ -53,8 +54,8 @@ func Run(ctx context.Context, db *pgxpool.Pool, cfg config.Sync, options Options
 					var cycleErr error
 					_, err := db.Exec(ctx, queries.InspectPlanInventory)
 					addCycleError(ctx, &cycleErr, "episode inventory", err)
-					addCycleError(ctx, &cycleErr, "episode planner", draftPlan(ctx, db, base))
-					addCycleError(ctx, &cycleErr, "episode configuration", prepareConfiguration(ctx, db, base))
+					addCycleError(ctx, &cycleErr, "episode planner", draftPlan(ctx, db, producer))
+					addCycleError(ctx, &cycleErr, "episode configuration", prepareConfiguration(ctx, db, producer))
 					_, err = db.Exec(ctx, queries.ResumeBudgetWait)
 					addCycleError(ctx, &cycleErr, "episode budget retry", err)
 					_, err = db.Exec(ctx, queries.Configuration["ObserveLocalAcceptance"])
@@ -69,23 +70,6 @@ func Run(ctx context.Context, db *pgxpool.Pool, cfg config.Sync, options Options
 			})
 		}
 		jobs.Go(func() {
-			reporter := newLoopReporter(db, node, "sync", "usage", 5*time.Second, false)
-			for ctx.Err() == nil {
-				var cycleErr error
-				addCycleError(ctx, &cycleErr, "model receipt recovery", modelusage.ReplayConfigured(ctx, db))
-				if base != "" {
-					addCycleError(ctx, &cycleErr, "model usage sync", modelusage.Pull(ctx, db, base))
-				}
-				reporter.record(ctx, cycleErr, nil)
-				select {
-				case <-ctx.Done():
-					return
-				case <-time.After(5 * time.Second):
-				}
-			}
-		})
-
-		jobs.Go(func() {
 			reporter := newLoopReporter(db, node, "sync", "episode-plans", 45*time.Second, false)
 			for ctx.Err() == nil {
 				reportLoop(ctx, reporter, "episode plans", knowledge.LoadEpisodePlans(ctx, db))
@@ -99,7 +83,7 @@ func Run(ctx context.Context, db *pgxpool.Pool, cfg config.Sync, options Options
 		jobs.Go(func() {
 			reporter := newLoopReporter(db, node, "sync", "research", 8*time.Second, false)
 			for ctx.Err() == nil {
-				reportLoop(ctx, reporter, "episode research", knowledge.ResearchIfDue(ctx, db, false))
+				reportLoop(ctx, reporter, "episode research", knowledge.ResearchIfDue(ctx, db, producer, false))
 				select {
 				case <-ctx.Done():
 					return
@@ -155,7 +139,7 @@ func Run(ctx context.Context, db *pgxpool.Pool, cfg config.Sync, options Options
 			ticker := time.NewTicker(4 * time.Second)
 			defer ticker.Stop()
 			for {
-				reportLoop(ctx, reporter, "media", knowledge.SyncMedia(ctx, db, cfg.AgentURL))
+				reportLoop(ctx, reporter, "media", knowledge.SyncMedia(ctx, db, producer))
 				select {
 				case <-ctx.Done():
 					return
@@ -165,10 +149,10 @@ func Run(ctx context.Context, db *pgxpool.Pool, cfg config.Sync, options Options
 		})
 	}
 	if options.Research {
-		if cfg.AgentURL == "" {
-			return errors.New("KNOWLEDGE_RESEARCH_URL is required")
+		if !producer.Configured() {
+			return errors.New("FOLIO_AGENT_PRODUCER_URL or KNOWLEDGE_RESEARCH_URL is required")
 		}
-		return knowledge.ResearchIfDue(ctx, db, true)
+		return knowledge.ResearchIfDue(ctx, db, producer, true)
 	}
 	sourceReporter := newLoopReporter(db, node, "sync", "source-sync", time.Minute, false)
 	qualityReporter := newLoopReporter(db, node, "sync", "quality-scan", time.Minute, false)

@@ -53,12 +53,13 @@ paused_reason=CASE WHEN s.item IS NULL THEN '缺少有效作品盘点' WHEN card
 FROM scope s WHERE r.id=s.id AND r.paused_reason IS DISTINCT FROM 'token_limit_reached'
 
 -- name: ClaimPlanDraft
-WITH job AS (SELECT * FROM episode_production_requests WHERE stage='planning' AND NOT operator_paused AND paused_reason IS NULL ORDER BY created_at LIMIT 1 FOR UPDATE SKIP LOCKED),
-reservation AS MATERIALIZED (SELECT job.*,gen_random_uuid() AS call FROM job),
-claimed AS (SELECT *,reserve_episode_call(id,call,'planning',16000) AS ok FROM reservation)
-SELECT id,revision,call,gaps,jsonb_build_object('world',world,'gaps',gaps,'production_policy',production_policy,'instructions',
+WITH job AS (SELECT * FROM episode_production_requests WHERE stage='planning' AND NOT operator_paused AND paused_reason IS NULL ORDER BY created_at LIMIT 1 FOR UPDATE SKIP LOCKED)
+SELECT id,revision,gen_random_uuid(),gaps,jsonb_build_object('world',world,'gaps',gaps,'production_policy',production_policy,'instructions',
 (SELECT jsonb_agg(instruction ORDER BY revision) FROM episode_plan_messages WHERE request_id=id))
-FROM claimed WHERE ok
+FROM job
+
+-- name: ReservePlanDraft
+SELECT reserve_episode_call($1,$2,'planning',16000)
 
 -- name: MarkPlanDrafting
 UPDATE episode_production_requests SET stage='drafting_plan',updated_at=now() WHERE id=$1
@@ -68,7 +69,7 @@ SELECT settle_episode_call($1,$2,$3)
 
 -- name: SavePlanDraft
 UPDATE episode_production_requests SET stage=$3,plan_brief=$4,updated_at=now()
-WHERE id=$1 AND revision=$2 AND stage='drafting_plan'
+WHERE id=$1 AND revision=$2 AND stage=$5
 
 -- name: ReserveSubject
 SELECT CASE WHEN split_part($1::text,':',1)='media' AND EXISTS (

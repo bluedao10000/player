@@ -10,6 +10,8 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"anime-agent/api/internal/agentclient"
+	"anime-agent/api/internal/config"
 	queries "anime-agent/api/internal/repository/queries/knowledge"
 	"anime-agent/api/internal/service/knowledge"
 	"anime-agent/api/internal/service/modelusage"
@@ -17,9 +19,10 @@ import (
 
 // Split the episode scheduler by the location of its model gateway and artwork.
 // Existing single-node deployments retain their original scheduler.
-func RunLane(ctx context.Context, db *pgxpool.Pool, lane, agent string) error {
-	if agent == "" || (lane != "research" && lane != "media") {
-		return errors.New("episode lane requires a local Pi URL and research or media role")
+func RunLane(ctx context.Context, db *pgxpool.Pool, lane string, cfg config.Sync) error {
+	agent := cfg.Agents.Producer()
+	if !agent.Configured() || (lane != "research" && lane != "media") {
+		return errors.New("episode lane requires a producer endpoint and research or media role")
 	}
 	node, err := requireNodeName()
 	if err != nil {
@@ -28,15 +31,22 @@ func RunLane(ctx context.Context, db *pgxpool.Pool, lane, agent string) error {
 	role := lane + "-lane"
 	var jobs sync.WaitGroup
 	defer jobs.Wait()
-	startAgentStatusLoop(ctx, db, node, agent, &jobs)
+	targets := cfg.Agents.Monitors()
+	for _, target := range targets {
+		startAgentStatusLoop(ctx, db, node, target, &jobs)
+	}
+	replay := lane == "research" && os.Getenv(modelusage.LegacyOutboxEnv) != ""
+	if cfg.Agents.IndependentMonitors() {
+		startUsageLoops(ctx, db, node, role, targets, replay, &jobs)
+	}
 	if lane == "research" {
 		startDailySnapshotLoop(ctx, db, node, role, &jobs)
 	}
-	go func() {
+	jobs.Go(func() {
 		if err := serveBudget(ctx, db); err != nil && ctx.Err() == nil {
 			log.Printf("episode budget server: %v", err)
 		}
-	}()
+	})
 	maintenanceReporter := newLoopReporter(db, node, role, "maintenance", time.Minute, false)
 	workLoop := "research"
 	if lane == "media" {
@@ -70,12 +80,18 @@ func RunLane(ctx context.Context, db *pgxpool.Pool, lane, agent string) error {
 			addCycleError(ctx, &workErr, "episode configuration", prepareConfiguration(ctx, db, agent))
 			_, err = db.Exec(ctx, queries.Configuration["ObserveLocalAcceptance"])
 			addCycleError(ctx, &workErr, "observe local acceptance", err)
-			addCycleError(ctx, &workErr, "research", knowledge.ResearchIfDue(ctx, db, false))
+			addCycleError(ctx, &workErr, "research", knowledge.ResearchIfDue(ctx, db, agent, false))
 		} else {
 			addCycleError(ctx, &workErr, "media", knowledge.SyncMedia(ctx, db, agent))
 		}
 		workReporter.record(ctx, workErr, nil)
-		reportLoop(ctx, usageReporter, "usage", syncLaneUsage(ctx, db, lane, agent))
+		if !cfg.Agents.IndependentMonitors() {
+			var legacy agentclient.Target
+			if len(targets) > 0 {
+				legacy = targets[0]
+			}
+			reportLoop(ctx, usageReporter, "usage", syncLaneUsage(ctx, db, lane, legacy))
+		}
 		select {
 		case <-ctx.Done():
 			return nil
@@ -85,11 +101,43 @@ func RunLane(ctx context.Context, db *pgxpool.Pool, lane, agent string) error {
 	return nil
 }
 
-func syncLaneUsage(ctx context.Context, db *pgxpool.Pool, lane, agent string) error {
-	pullErr := modelusage.Pull(ctx, db, agent)
+func syncLaneUsage(ctx context.Context, db *pgxpool.Pool, lane string, target agentclient.Target) error {
+	var pullErr error
+	if target.Configured() {
+		pullErr = modelusage.Pull(ctx, db, target)
+	}
 	// The two lanes share an archive. Only an opted-in research lane consumes its files.
 	if lane == "research" && os.Getenv(modelusage.LegacyOutboxEnv) != "" {
 		return errors.Join(pullErr, modelusage.ReplayConfigured(ctx, db))
 	}
 	return pullErr
+}
+
+// Each instance owns a serial polling loop and a separate cancellation budget.
+func startUsageLoops(ctx context.Context, db *pgxpool.Pool, node, role string, targets []agentclient.Target, replay bool, jobs *sync.WaitGroup) {
+	const period = 5 * time.Second
+	start := func(loop, label string, collect func() error) {
+		jobs.Go(func() {
+			reporter := newLoopReporter(db, node, role, loop, period, false)
+			for ctx.Err() == nil {
+				reportLoop(ctx, reporter, label, collect())
+				select {
+				case <-ctx.Done():
+					return
+				case <-time.After(period):
+				}
+			}
+		})
+	}
+	if replay {
+		start("usage", "model receipt recovery", func() error {
+			return modelusage.ReplayConfigured(ctx, db)
+		})
+	}
+	for _, target := range targets {
+		lane := string(target.Lane())
+		start("usage/"+lane, "model usage "+lane, func() error {
+			return modelusage.Pull(ctx, db, target)
+		})
+	}
 }

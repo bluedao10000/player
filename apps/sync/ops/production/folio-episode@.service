@@ -7,6 +7,12 @@ Wants=network-online.target
 User=folio-worker
 WorkingDirectory=/srv/folio-data
 EnvironmentFile=/srv/folio-data/database.env
+# In lane.env, set FOLIO_AGENT_PRODUCER_URL and FOLIO_AGENT_PRODUCER_TOKEN_PRODUCER.
+# For each owned lane, provide FOLIO_AGENT_<LANE>_URL and the matching
+# _TOKEN_USAGE and _TOKEN_STATUS. Set FOLIO_AGENT_MONITOR_TARGETS to the
+# owned lanes or none. Use caller-reachable TLS origins or protected relays.
+# Retain an explicit KNOWLEDGE_RESEARCH_URL while legacy traffic remains.
+# Producer budgeting needs a reachable return path to /reserve and /settle.
 EnvironmentFile=-/srv/folio-data/lane.env
 Environment=KNOWLEDGE_RESEARCH_URL=http://127.0.0.1:4312
 Environment=KNOWLEDGE_ARCHIVE_DIR=/srv/folio-data/archive

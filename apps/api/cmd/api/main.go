@@ -44,6 +44,10 @@ func expireReaderEvents(ctx context.Context, db *pgxpool.Pool, logger *zap.Logge
 }
 
 func run() error {
+	agents, err := config.LoadAPIAgents()
+	if err != nil {
+		return err
+	}
 	logger, closeLog, err := observability.NewLogger("api")
 	if err != nil {
 		return err
@@ -74,16 +78,21 @@ func run() error {
 		defer close(runtimeDone)
 		runtime.Run(cleanup)
 	}()
+	scenesDone := make(chan struct{})
+	go func() {
+		defer close(scenesDone)
+		reader.ResumeStoryScenes(cleanup, db, agents)
+	}()
 	defer func() {
 		stop()
 		<-runtimeDone
+		<-scenesDone
 	}()
-	go reader.ResumeStoryScenes(cleanup, db)
 	if os.Getenv("FOLIO_ANALYTICS_ENV") != "" {
 		go expireReaderEvents(cleanup, db, logger)
 	}
 	cfg := config.LoadAPI()
-	server := &http.Server{Addr: net.JoinHostPort(cfg.Host, cfg.Port), Handler: router.New(db, logger, runtime)}
+	server := &http.Server{Addr: net.JoinHostPort(cfg.Host, cfg.Port), Handler: router.NewWithAgents(db, logger, agents, runtime)}
 	done := make(chan error, 1)
 	go func() { done <- server.ListenAndServe() }()
 	select {

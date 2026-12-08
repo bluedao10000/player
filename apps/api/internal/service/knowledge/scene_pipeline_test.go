@@ -1,6 +1,7 @@
 package knowledge
 
 import (
+	"anime-agent/api/internal/agentclient"
 	"bufio"
 	"bytes"
 	"context"
@@ -204,8 +205,10 @@ func TestConfiguredSceneMediaPipeline(t *testing.T) {
 		t.Fatal(ctx.Err())
 	}
 
+	target, err := agentclient.NewTarget(agentclient.Legacy, agentURL, "", nil)
+	check(err)
 	for {
-		check(SyncMedia(ctx, db, agentURL))
+		check(SyncMedia(ctx, db, target))
 		var count int
 		check(db.QueryRow(ctx, sqltest.FinishedConfiguredMedia).Scan(&count))
 		if count == 5 {

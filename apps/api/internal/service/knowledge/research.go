@@ -1,12 +1,10 @@
 package knowledge
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
-	"io"
 	"net/http"
 	"net/url"
 	"os"
@@ -17,6 +15,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"anime-agent/api/internal/agentclient"
 	queries "anime-agent/api/internal/repository/queries/knowledge"
 )
 
@@ -142,37 +141,24 @@ func validateEpisodeClaims(claims []researchClaim, docs []researchDocument, firs
 	return nil
 }
 
-func callResearch(ctx context.Context, base, id, phase string, catalog []byte) (researchResult, error) {
+func callResearch(ctx context.Context, target agentclient.Target, id agentclient.UUID, phase agentclient.Phase, catalog []byte) (researchResult, error) {
 	var out researchResult
-	req, err := http.NewRequestWithContext(ctx, "POST", strings.TrimRight(base, "/")+"/internal/research/"+id+"/"+phase, bytes.NewReader(catalog))
-	if err != nil {
-		return out, err
-	}
-	req.Header.Set("Content-Type", "application/json")
-	// One write request waits for both drafting and review in the durable session.
-	res, err := (&http.Client{Timeout: 8 * time.Minute}).Do(req)
+	res, err := agentclient.Do(ctx, target, agentclient.Research, agentclient.Args{ID: id, Phase: phase}, catalog)
 	if err != nil {
 		return out, err
 	}
 	defer res.Body.Close()
-	body, err := io.ReadAll(io.LimitReader(res.Body, 256<<10))
-	if err != nil {
-		return out, err
+	if res.StatusCode != http.StatusOK {
+		return out, agentclient.HTTPError(target, agentclient.Research, res.StatusCode)
 	}
-	if res.StatusCode != 200 {
-		var problem struct{ Error string }
-		_ = json.Unmarshal(body, &problem)
-		return out, fmt.Errorf("Pi %s HTTP %d %s", phase, res.StatusCode, problem.Error)
-	}
-	err = json.Unmarshal(body, &out)
+	err = agentclient.ReadJSON(res.Body, 256<<10, &out)
 	return out, err
 }
 
 // Each sweep owns a session advisory lock. A restarted worker resumes the same
 // phase/request ID. Model or source failures get at most three recorded attempts.
-func ResearchIfDue(ctx context.Context, db *pgxpool.Pool, retryNow bool) error {
-	base := os.Getenv("KNOWLEDGE_RESEARCH_URL")
-	if base == "" {
+func ResearchIfDue(ctx context.Context, db *pgxpool.Pool, target agentclient.Target, retryNow bool) error {
+	if !target.Configured() {
 		return nil
 	}
 	pc, err := db.Acquire(ctx)
@@ -217,10 +203,10 @@ func ResearchIfDue(ctx context.Context, db *pgxpool.Pool, retryNow bool) error {
 			return ctx.Err()
 		}
 		e := pgx.BeginFunc(ctx, conn, func(tx pgx.Tx) error {
-			if _, e := tx.Exec(ctx, queries.FailResearch, id, cause.Error()); e != nil {
+			if _, e := tx.Exec(ctx, queries.FailResearch, id, target.Redact(cause.Error())); e != nil {
 				return e
 			}
-			return researchEvent(ctx, tx, id, cause.Error())
+			return researchEvent(ctx, tx, id, target.Redact(cause.Error()))
 		})
 		return errors.Join(cause, e)
 	}
@@ -234,7 +220,7 @@ func ResearchIfDue(ctx context.Context, db *pgxpool.Pool, retryNow bool) error {
 	}
 	var docs []researchDocument
 	if phase == "collect" {
-		result, e := callResearch(ctx, base, id, "collect", catalog)
+		result, e := callResearch(ctx, target, agentclient.UUID(id), agentclient.Collect, catalog)
 		if e != nil {
 			return fail(e)
 		}
@@ -247,7 +233,7 @@ func ResearchIfDue(ctx context.Context, db *pgxpool.Pool, retryNow bool) error {
 				return e
 			}
 			for _, d := range docs {
-				if e := researchEvent(ctx, tx, id, "取得快照 · "+d.Locator); e != nil {
+				if e := researchEvent(ctx, tx, id, "取得快照 · "+target.Redact(d.Locator)); e != nil {
 					return e
 				}
 			}
@@ -257,9 +243,9 @@ func ResearchIfDue(ctx context.Context, db *pgxpool.Pool, retryNow bool) error {
 			return err
 		}
 	} else if err = json.Unmarshal(stored, &docs); err != nil {
-		return fail(err)
+		return fail(errors.New("无法读取已保存的分集来源"))
 	}
-	result, err := callResearch(ctx, base, id, "write", catalog)
+	result, err := callResearch(ctx, target, agentclient.UUID(id), agentclient.Write, catalog)
 	if err != nil {
 		return fail(err)
 	}

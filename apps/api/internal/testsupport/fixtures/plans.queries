@@ -57,3 +57,26 @@ FROM episode_call_reservations c WHERE r.id=c.request_id AND r.world='naruto-tv-
 SELECT r.token_limit-r.consumed-r.reserved,c.actual FROM episode_production_requests r
 JOIN episode_call_reservations c ON r.id=c.request_id AND c.settled_at IS NULL
 WHERE r.world='naruto-tv-2002' AND r.first_episode=6
+
+-- name: SeedOversizedPlanningRequest
+INSERT INTO episode_production_requests(id,world,first_episode,last_episode,token_limit,stage,gaps,production_policy)
+VALUES($1,'tidepost',901,901,60000,'planning',ARRAY[901],jsonb_build_object('fixture',repeat('x',100000)))
+
+-- name: SeedOversizedConfigurationRequest
+WITH template AS (
+ INSERT INTO research_topics(id,world_slug,first_episode,last_episode,enabled)
+ VALUES('fixture-configuration-template','tidepost',900,900,false) RETURNING id
+), plan AS (
+ INSERT INTO episode_plans(topic,world_slug,number,spec)
+ SELECT id,'tidepost',900,'{"sourceRules":{"guide":"wiki-episode"},"people":[],"art":{}}' FROM template
+)
+INSERT INTO episode_production_requests(id,world,first_episode,last_episode,token_limit,stage,gaps,plan_brief)
+VALUES($1,'tidepost',901,901,60000,'plan_validated',ARRAY[901],repeat('x',65536))
+
+-- name: LocalProductionInputFailure
+SELECT r.stage,r.reserved,r.paused_reason,
+       (SELECT count(*) FROM episode_call_reservations c WHERE c.request_id=r.id),
+       CASE WHEN $2::boolean THEN r.plan_brief ELSE (
+         SELECT error FROM episode_configuration_attempts a
+         WHERE a.request_id=r.id AND a.finished_at IS NOT NULL AND NOT a.registered) END
+FROM episode_production_requests r WHERE r.id=$1

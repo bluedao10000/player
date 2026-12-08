@@ -35,6 +35,11 @@ spec:
           env:
             - name: KNOWLEDGE_RESEARCH_URL
               value: http://127.0.0.1:15199
+          # For a scoped producer, set FOLIO_AGENT_PRODUCER_URL in
+          # workbench-settings and FOLIO_AGENT_PRODUCER_TOKEN_PRODUCER in
+          # workbench-runtime. The origin must be reachable inside this Pod.
+          # The workbench relay allows the workbench route. Sync requires a
+          # separate authorized route for status, usage, ACK and producer work.
           envFrom:
             - configMapRef:
                 name: workbench-settings

@@ -18,6 +18,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"golang.org/x/crypto/bcrypt"
 
+	"anime-agent/api/internal/config"
 	"anime-agent/api/internal/handler/billing"
 	queries "anime-agent/api/internal/repository/queries/reader"
 	mailer "anime-agent/api/internal/service/reader"
@@ -26,10 +27,16 @@ import (
 type service struct {
 	db      *pgxpool.Pool
 	runtime *ExplorationRuntime
+	agents  config.AgentSettings
 }
 
 func Routes(r *gin.Engine, db *pgxpool.Pool, runtime ...*ExplorationRuntime) {
-	s := service{db: db}
+	agents, _ := config.LoadAPIAgents()
+	RoutesWithAgents(r, db, agents, runtime...)
+}
+
+func RoutesWithAgents(r *gin.Engine, db *pgxpool.Pool, agents config.AgentSettings, runtime ...*ExplorationRuntime) {
+	s := service{db: db, agents: agents}
 	if len(runtime) > 0 {
 		s.runtime = runtime[0]
 	}

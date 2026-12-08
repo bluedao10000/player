@@ -73,8 +73,11 @@ WITH picked AS (
 SELECT b.reader_id::text,b.work,b.session_id::text,b.id::text,c.branch_pk,c.id::text,c.expected_revision,c.question,c.source_turn_id::text,c.attempts,c.failures
 FROM claimed c JOIN story_branches b USING(branch_pk)
 
+-- name: FenceJob
+SELECT 1 FROM story_scene_jobs WHERE branch_pk=$1 AND id=$2 AND attempts=$3 AND status='running' FOR UPDATE
+
 -- name: FinishJob
-UPDATE story_scene_jobs SET status=$4,error_code=$5,failures=$6,diagnostic=$7,lease_until=CASE WHEN $4='queued' THEN now()+interval '2 seconds' END
+UPDATE story_scene_jobs SET status=$4,error_code=$5,failures=$6,diagnostic=$7,lease_until=CASE WHEN $4='queued' THEN now()+$8::int*interval '1 second' END
 WHERE branch_pk=$1 AND id=$2 AND attempts=$3 AND status='running'
 
 -- name: Pending

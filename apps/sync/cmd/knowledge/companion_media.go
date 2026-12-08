@@ -7,10 +7,10 @@ import (
 	"flag"
 	"fmt"
 	"io"
-	"net/url"
 	"os"
 	"time"
 
+	"anime-agent/api/internal/config"
 	"anime-agent/api/internal/repository/database"
 	"anime-agent/api/internal/service/knowledge"
 	"anime-agent/api/internal/service/modelusage"
@@ -19,6 +19,9 @@ import (
 func companionMediaCommand(ctx context.Context, args []string) error {
 	if len(args) == 0 {
 		return errors.New("usage: knowledge companion-media register|scan|step|revoke|cost")
+	}
+	if args[0] == "step" {
+		return companionMediaStep(ctx, args[1:])
 	}
 	db, err := database.Open(ctx)
 	if err != nil {
@@ -56,21 +59,6 @@ func companionMediaCommand(ctx context.Context, args []string) error {
 			return err
 		}
 		return out.Encode(result)
-	case "step":
-		slot := flags.Int("slot", 0, "exact companion slot")
-		agent := flags.String("agent", "", "local media agent")
-		if err = flags.Parse(args[1:]); err != nil {
-			return err
-		}
-		u, err := url.Parse(*agent)
-		if err != nil || u.Scheme != "http" || (u.Hostname() != "127.0.0.1" && u.Hostname() != "localhost" && u.Hostname() != "::1") ||
-			u.User != nil || u.Fragment != "" || u.RawQuery != "" || (u.Path != "" && u.Path != "/") {
-			return errors.New("step requires a loopback HTTP agent")
-		}
-		if err = knowledge.SyncCompanionMediaSlot(ctx, db, *agent, *slot); err != nil {
-			return err
-		}
-		return modelusage.Pull(ctx, db, *agent)
 	case "revoke":
 		slot := flags.Int("slot", 0, "slot of the published candidate")
 		round := flags.Int("round", 0, "published candidate round")
@@ -103,4 +91,34 @@ func companionMediaCommand(ctx context.Context, args []string) error {
 	default:
 		return fmt.Errorf("unknown companion-media command %q", args[0])
 	}
+}
+
+func companionMediaStep(ctx context.Context, args []string) error {
+	flags := flag.NewFlagSet("companion-media step", flag.ContinueOnError)
+	slot := flags.Int("slot", 0, "exact companion slot")
+	override := flags.String("agent", "", "agent endpoint override")
+	if err := flags.Parse(args); err != nil {
+		return err
+	}
+	explicit := false
+	flags.Visit(func(f *flag.Flag) { explicit = explicit || f.Name == "agent" })
+	if explicit && *override == "" {
+		return errors.New("step agent endpoint is empty")
+	}
+	target, err := config.LoadCompanionAgent(*override)
+	if err != nil {
+		return err
+	}
+	if *slot <= 0 {
+		return errors.New("companion slot is required")
+	}
+	db, err := database.Open(ctx)
+	if err != nil {
+		return err
+	}
+	defer db.Close()
+	if err = knowledge.SyncCompanionMediaSlot(ctx, db, target, *slot); err != nil {
+		return err
+	}
+	return modelusage.Pull(ctx, db, target)
 }

@@ -23,14 +23,20 @@ func main() {
 	refresh := flag.Bool("refresh", false, "with -once: revalidate and reconcile the current snapshot")
 	correctedImage := flag.Int("resume-corrected-image", 0, "resume one candidate after correcting its reported input error")
 	resumeImages := flag.String("resume-image-work", "", "requeue failed image provider requests for one work after upstream recovery")
-	lane := flag.String("episode-lane", "", "run the research or media episode scheduler against its local Pi")
+	lane := flag.String("episode-lane", "", "run the research or media episode scheduler")
 	flag.Parse()
 	_, closeLog, err := observability.NewLogger("sync")
 	if err != nil {
 		log.Fatal(err)
 	}
 	defer closeLog()
-	cfg := config.LoadSync()
+	var cfg config.Sync
+	if *lane != "" || (*correctedImage == 0 && *resumeImages == "" && !*accept) {
+		cfg, err = config.LoadSync(*lane, *once, *research)
+		if err != nil {
+			log.Fatal(err)
+		}
+	}
 	if *refresh && !*once {
 		log.Fatal("-refresh requires -once")
 	}
@@ -42,7 +48,7 @@ func main() {
 	}
 	defer db.Close()
 	if *lane != "" {
-		if err := scheduler.RunLane(ctx, db, *lane, cfg.AgentURL); err != nil {
+		if err := scheduler.RunLane(ctx, db, *lane, cfg); err != nil {
 			log.Fatal(err)
 		}
 		return

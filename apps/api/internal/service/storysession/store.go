@@ -184,6 +184,10 @@ func inputID(scope Scope, b Branch, r Request) string {
 // outside the lock. Competing drafts are checked against the immutable input
 // revision, and exact replays return the original snapshot.
 func Finalize(ctx context.Context, db *pgxpool.Pool, scope Scope, id string, in Request, generate Generator) (Result, error) {
+	return finalize(ctx, db, scope, id, in, generate, nil)
+}
+
+func finalize(ctx context.Context, db *pgxpool.Pool, scope Scope, id string, in Request, generate Generator, attempt *int) (Result, error) {
 	if in.ExpectedRevision == nil || *in.ExpectedRevision < 0 || !word(in.Question, 1500) {
 		return Result{}, ErrInvalid
 	}
@@ -248,6 +252,16 @@ func Finalize(ctx context.Context, db *pgxpool.Pool, scope Scope, id string, in 
 		}
 		if current.Branch.Revision != *in.ExpectedRevision {
 			return ErrConflict
+		}
+		if attempt != nil {
+			var locked int
+			e = tx.QueryRow(ctx, q.StoryBranches["FenceJob"], current.Branch.pk, in.ID, *attempt).Scan(&locked)
+			if errors.Is(e, pgx.ErrNoRows) {
+				return errStaleJob
+			}
+			if e != nil {
+				return e
+			}
 		}
 		revision := current.Branch.Revision + 1
 		if _, e = tx.Exec(ctx, q.StoryBranches["Append"], current.Branch.pk, in.ID, revision, in.Question, draft.Scene, draft.Finalization, sourceRun, next, nil); e != nil {

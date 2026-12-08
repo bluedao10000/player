@@ -111,6 +111,9 @@ var (
 	InsertStoryBranchSource             = exploration_runtimeQueries["InsertStoryBranchSource"]
 	RemoveCompanionPacksMigration       = exploration_runtimeQueries["RemoveCompanionPacksMigration"]
 	CompanionRolePermissions            = exploration_runtimeQueries["CompanionRolePermissions"]
+	SceneJobLease                       = exploration_runtimeQueries["SceneJobLease"]
+	ExpireSceneJobLease                 = exploration_runtimeQueries["ExpireSceneJobLease"]
+	SceneJobDiagnostic                  = exploration_runtimeQueries["SceneJobDiagnostic"]
 )
 
 //go:embed growth.queries
@@ -143,6 +146,8 @@ var (
 	CountJetPortraits                     = mediaQueries["CountJetPortraits"]
 	PublishedPortrait                     = mediaQueries["PublishedPortrait"]
 	OnlyProviderTestSlots                 = mediaQueries["OnlyProviderTestSlots"]
+	PrepareMediaSizeTest                  = mediaQueries["PrepareMediaSizeTest"]
+	MediaSizeFailure                      = mediaQueries["MediaSizeFailure"]
 	AgeProviderRetry                      = mediaQueries["AgeProviderRetry"]
 	PauseBuiltinMedia                     = mediaQueries["PauseBuiltinMedia"]
 	FinishedConfiguredMedia               = mediaQueries["FinishedConfiguredMedia"]
@@ -235,6 +240,7 @@ var (
 	OpsMigrationState                = opsQueries["OpsMigrationState"]
 	OpsExistingMediaCandidateCount   = opsQueries["OpsExistingMediaCandidateCount"]
 	ResetOpsMigration059             = opsQueries["ResetOpsMigration059"]
+	AgentHeartbeatRows               = opsQueries["AgentHeartbeatRows"]
 )
 
 //go:embed plans.queries
@@ -257,6 +263,9 @@ var (
 	SeedUnreconciledSourceReservation = plansQueries["SeedUnreconciledSourceReservation"]
 	AuthorizeRemainingSourceBudget    = plansQueries["AuthorizeRemainingSourceBudget"]
 	RemainingSourceBudget             = plansQueries["RemainingSourceBudget"]
+	SeedOversizedPlanningRequest      = plansQueries["SeedOversizedPlanningRequest"]
+	SeedOversizedConfigurationRequest = plansQueries["SeedOversizedConfigurationRequest"]
+	LocalProductionInputFailure       = plansQueries["LocalProductionInputFailure"]
 )
 
 //go:embed quota.queries

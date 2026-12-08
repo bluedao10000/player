@@ -1,19 +1,38 @@
 package storysession
 
 import (
-	q "anime-agent/api/internal/repository/queries/reader"
-	"anime-agent/api/internal/service/readerquota"
 	"context"
 	"errors"
-	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgxpool"
+	"fmt"
 	"strings"
 	"time"
+
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
+
+	"anime-agent/api/internal/agentclient"
+	q "anime-agent/api/internal/repository/queries/reader"
+	"anime-agent/api/internal/service/readerquota"
 )
 
 var ErrNotEnabled = errors.New("new scene generation is disabled")
 var ErrUnavailable = errors.New("scene generator temporarily unavailable")
 var ErrPending = errors.New("scene generation pending")
+var ErrDeadline = errors.New("scene generator stage deadline exceeded")
+var errStaleJob = errors.New("scene job lease was superseded")
+
+type BusyError struct{ Delay int }
+
+func (*BusyError) Error() string { return "scene generator busy" }
+
+type AuthError struct {
+	Lane   agentclient.Lane
+	Status int
+}
+
+func (e *AuthError) Error() string {
+	return fmt.Sprintf("agent %s scene authentication denied: HTTP %d", e.Lane, e.Status)
+}
 
 // Diagnostic is private to the requesting reader. It is retained even when
 // no scene or state transition was accepted.
@@ -25,11 +44,23 @@ type Diagnostic struct {
 func (d *Diagnostic) Error() string { return d.Stage + ": " + strings.Join(d.Issues, "; ") }
 func (d *Diagnostic) Unwrap() error { return ErrInvalid }
 func NewDiagnostic(stage string, issues []string) *Diagnostic {
+	return newDiagnostic(stage, issues, nil)
+}
+
+// RedactedDiagnostic bounds private upstream diagnostics after removing credentials.
+func RedactedDiagnostic(stage string, issues []string, redact func(string) string) *Diagnostic {
+	return newDiagnostic(redact(stage), issues, redact)
+}
+
+func newDiagnostic(stage string, issues []string, redact func(string) string) *Diagnostic {
 	truncate := func(s string, n int) string { v := []rune(strings.TrimSpace(s)); return string(v[:min(n, len(v))]) }
 	result := &Diagnostic{Stage: truncate(stage, 96), Issues: []string{}}
 	for _, s := range issues {
 		if len(result.Issues) >= 16 {
 			break
+		}
+		if redact != nil {
+			s = redact(s)
 		}
 		if msg := truncate(s, 512); msg != "" {
 			result.Issues = append(result.Issues, msg)
@@ -76,6 +107,9 @@ func Enqueue(ctx context.Context, db *pgxpool.Pool, scope Scope, id string, in R
 				}
 				return ErrInvalid
 			case "unavailable":
+				if diagnostic != nil && diagnostic.Stage == "agent_auth" {
+					return ErrUnavailable
+				}
 				if diagnostic != nil {
 					return diagnostic
 				}
@@ -133,40 +167,70 @@ func RunOne(ctx context.Context, db *pgxpool.Pool, generate Generator) (bool, er
 	}
 	in.ExpectedRevision = &expected
 	run, cancel := context.WithTimeout(ctx, 8*time.Minute)
-	_, e := Finalize(run, db, scope, id, in, generate)
+	_, e := finalize(run, db, scope, id, in, generate, &attempt)
 	cancel()
-	status := "done"
-	var code *string
-	var diagnostic *Diagnostic
-	if e != nil {
-		reason := "unavailable"
-		switch {
-		case errors.Is(e, ErrConflict):
-			reason = "conflict"
-		case errors.Is(e, ErrInvalid), errors.Is(e, pgx.ErrNoRows):
-			reason = "invalid"
-			if !errors.As(e, &diagnostic) {
-				diagnostic = NewDiagnostic("finalize", []string{e.Error()})
-			}
-		case errors.Is(e, ErrPending):
-			status = "queued"
-		default:
-			failures++
-			if failures < 4 {
-				status = "queued"
-			}
-		}
-		if status != "queued" {
-			if reason == "unavailable" {
-				diagnostic = NewDiagnostic("generation", []string{"Scene model service was unavailable after repeated attempts"})
-			}
-			status = "failed"
-			code = &reason
-		}
+	if errors.Is(e, errStaleJob) {
+		return true, nil
 	}
+	outcome := settleJob(e, failures, ctx.Err() != nil)
 	// Complete even if the model attachment or shutdown context expired.
 	finish, stop := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
 	defer stop()
-	_, err = db.Exec(finish, q.StoryBranches["FinishJob"], pk, in.ID, attempt, status, code, failures, diagnostic)
+	tag, err := db.Exec(finish, q.StoryBranches["FinishJob"], pk, in.ID, attempt, outcome.status,
+		outcome.code, outcome.failures, outcome.diagnostic, outcome.delay)
+	if err == nil && tag.RowsAffected() == 1 && outcome.operatorError != nil {
+		return true, outcome.operatorError
+	}
 	return true, err
+}
+
+type jobOutcome struct {
+	status          string
+	code            *string
+	failures, delay int
+	diagnostic      *Diagnostic
+	operatorError   error
+}
+
+func settleJob(err error, failures int, shutdown bool) jobOutcome {
+	out := jobOutcome{status: "done", failures: failures}
+	if err == nil {
+		return out
+	}
+	var busy *BusyError
+	var auth *AuthError
+	reason := "unavailable"
+	out.status = "failed"
+	switch {
+	case errors.As(err, &auth):
+		out.diagnostic = NewDiagnostic("agent_auth", []string{"Scene model service authentication failed"})
+		out.operatorError = auth
+	case errors.Is(err, ErrConflict):
+		reason = "conflict"
+	case errors.Is(err, ErrInvalid), errors.Is(err, pgx.ErrNoRows):
+		reason = "invalid"
+		if !errors.As(err, &out.diagnostic) {
+			out.diagnostic = NewDiagnostic("finalize", []string{err.Error()})
+		}
+	case errors.As(err, &busy):
+		out.status, out.delay = "queued", min(300, max(2, busy.Delay))
+	case errors.Is(err, ErrPending), shutdown && (errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded)):
+		out.status, out.delay = "queued", 2
+	default:
+		// An interrupted response can be reattached using the same durable turn.
+		out.failures++
+		if out.failures < 4 {
+			out.status, out.delay = "queued", 2
+			if errors.Is(err, ErrDeadline) || errors.Is(err, context.DeadlineExceeded) {
+				out.delay = 15 << (out.failures - 1)
+			}
+		}
+	}
+	if out.status == "failed" {
+		out.code = &reason
+		if reason == "unavailable" && out.diagnostic == nil {
+			out.diagnostic = NewDiagnostic("generation", []string{"Scene model service was unavailable after repeated attempts"})
+		}
+	}
+	return out
 }

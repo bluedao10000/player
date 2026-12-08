@@ -39,6 +39,16 @@ SELECT a.image,c.stage FROM edition_reader_art a JOIN media_candidates c ON a.it
 -- name: OnlyProviderTestSlots
 UPDATE media_candidates SET stage='held' WHERE slot NOT IN (2,3)
 
+-- name: PrepareMediaSizeTest
+UPDATE media_candidates
+SET stage=CASE WHEN slot IN (1,2) THEN 'queued' ELSE 'held' END,
+    reason=CASE WHEN slot=1 THEN $1 ELSE '' END,round=1,attempt=1
+
+-- name: MediaSizeFailure
+SELECT c.stage,c.reason,s.error,s.result->'provider_error'->>'action'
+FROM media_candidates c JOIN media_steps s USING(slot,round,attempt)
+WHERE c.slot=1 AND s.step='generate' AND s.finished_at IS NOT NULL
+
 -- name: AgeProviderRetry
 UPDATE media_steps SET finished_at=now()-interval '31 seconds' WHERE slot=3 AND step='generate' AND attempt=1
 

@@ -16,6 +16,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"golang.org/x/crypto/bcrypt"
 
+	appconfig "anime-agent/api/internal/config"
 	"anime-agent/api/internal/handler/workbench"
 )
 
@@ -26,6 +27,10 @@ func main() {
 }
 
 func run() error {
+	agent, err := appconfig.LoadWorkbenchAgent()
+	if err != nil {
+		return err
+	}
 	addr, err := netip.ParseAddrPort(os.Getenv("WORKBENCH_LISTEN"))
 	if err != nil || !addr.Addr().Is4() || !addr.Addr().IsPrivate() || addr.Port() == 0 {
 		return errors.New("WORKBENCH_LISTEN must be a private IPv4 address and port")
@@ -60,7 +65,7 @@ func run() error {
 
 	gin.SetMode(gin.ReleaseMode)
 	api := gin.New()
-	workbench.Routes(api, db, func(string) string { return operator })
+	workbench.RoutesWithAgent(api, db, func(string) string { return operator }, agent)
 	mux := http.NewServeMux()
 	mux.Handle("/api/v1/", api)
 	mux.HandleFunc("/api/", http.NotFound)

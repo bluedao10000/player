@@ -1,6 +1,7 @@
 package reader
 
 import (
+	"anime-agent/api/internal/agentclient"
 	"bytes"
 	"context"
 	"crypto/sha256"
@@ -133,11 +134,13 @@ await writeFile(join(dir,'receipt.json'), JSON.stringify({sha,renditions}))
 		_ = json.NewEncoder(w).Encode(map[string]any{"state": "done", "result": json.RawMessage(result)})
 	}))
 	defer agent.Close()
-	must(knowledge.SyncCompanionMediaSlot(a.ctx, a.db, agent.URL, job.Slot))
-	must(knowledge.SyncCompanionMediaSlot(a.ctx, a.db, agent.URL, job.Slot))
+	agentTarget, err := agentclient.NewTarget(agentclient.Legacy, agent.URL, "", nil)
+	must(err)
+	must(knowledge.SyncCompanionMediaSlot(a.ctx, a.db, agentTarget, job.Slot))
+	must(knowledge.SyncCompanionMediaSlot(a.ctx, a.db, agentTarget, job.Slot))
 	var heldSlot int
 	must(a.db.QueryRow(a.ctx, fixture.CompanionDrillRetryReview, job.Slot).Scan(&heldSlot))
-	must(knowledge.SyncCompanionMediaSlot(a.ctx, a.db, agent.URL, job.Slot))
+	must(knowledge.SyncCompanionMediaSlot(a.ctx, a.db, agentTarget, job.Slot))
 	if strings.Join(stages, ",") != "generate,review,review" {
 		t.Fatalf("worker stages: %v", stages)
 	}
