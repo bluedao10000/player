@@ -39,6 +39,10 @@ const directoryTitles = {
   stories: '故事书库',
 }
 type Head = ReturnType<typeof chapterHead>
+type LandingOptions = {
+  contentOrigin?: string
+  loadAssetTags?: () => Promise<string>
+}
 
 // The static gateway also serves readers with JavaScript disabled. Use the
 // published opening only; later scenes stay behind intentional navigation.
@@ -83,7 +87,8 @@ function skeleton(path: string) {
 <div class="folio-loading-wrap" aria-hidden="true">${path === '/' ? home : detail}</div></div>`
 }
 
-function documentPage(
+async function documentPage(
+  loadAssetTags: LandingOptions['loadAssetTags'],
   path: string,
   title: string,
   description: string,
@@ -92,6 +97,7 @@ function documentPage(
   body = '',
   home?: Awaited<ReturnType<typeof discoverHome>>,
 ) {
+  const assetTags = loadAssetTags ? await loadAssetTags() : '<!--# include virtual="/folio-assets.html" -->'
   const graph = head?.meta.find((m) => m['script:ld+json'])?.['script:ld+json']
   const openGraph = head?.meta.flatMap(m => m.property && m.content
     ? [`<meta data-landing property="${escape(m.property)}" content="${escape(m.content)}">`]
@@ -115,7 +121,7 @@ ${graph ? '<script data-landing type="application/ld+json">' + JSON.stringify(gr
 ${home ? '<script data-landing id="folio-home-data" type="application/json">' + JSON.stringify(home).replace(/</g, '\\u003c') + '</script>' : ''}
 <style>${skeletonStyle}</style>
 <noscript><style>.folio-loading{display:none}.folio-loading~.folio-landing-content{display:block}</style></noscript>
-<!--# include virtual="/folio-assets.html" --></head><body><div id="app">
+${assetTags}</head><body><div id="app">
 ${skeleton(path)}
 <main class="wrap folio-landing-content">
 <h1>${escape(title)}</h1><p>${escape(description)}</p>${body}
@@ -138,12 +144,14 @@ const alias = (href: string, url: URL) => {
     headers: { Location: href + url.search },
   })
 }
-export async function landing(url: URL): Promise<Response> {
+export async function landing(url: URL, { contentOrigin, loadAssetTags }: LandingOptions = {}): Promise<Response> {
   const path = url.pathname.replace(/\/$/, '') || '/'
+  const page = documentPage.bind(undefined, loadAssetTags)
+  const server = contentOrigin ? { origin: contentOrigin, redirect: 'manual' as const } : undefined
   try {
     if (path === '/') {
-      const home = await discoverHome()
-      return documentPage(
+      const home = await discoverHome(server)
+      return await page(
         '/',
         'Folio 时光 · 作品与剧情导读',
         '找一部想追的番，翻翻喜欢的角色出场的那几集，也读读原创短篇。',
@@ -166,12 +174,13 @@ export async function landing(url: URL): Promise<Response> {
     const kind = path.slice(1)
     if (kind === 'works' || kind === 'characters' || kind === 'stories') {
       const { groups } = await discoverDirectory({
+        server,
         data: {
           kind,
           ...discoverySearch(Object.fromEntries(url.searchParams)),
         },
       })
-      return documentPage(
+      return await page(
         path,
         directoryTitles[kind],
         {
@@ -193,7 +202,7 @@ export async function landing(url: URL): Promise<Response> {
     const work = root === 'work' ? slug : 'tidepost'
     const content = root === 'work' ? id : slug
     if (root === 'story' || child === 'chapter') {
-      const p = await worldChapter(work, content)
+      const p = await worldChapter(work, content, server)
       if (p.chapter.href !== path) return alias(p.chapter.href, url)
       const read = chapterReading(p)
       const blocks =
@@ -210,7 +219,7 @@ export async function landing(url: URL): Promise<Response> {
             `<p id="${escape(b.anchors[0] || 'reading-' + b.key)}">${escape(b.text)}</p>`,
         )
         .join('')
-      return documentPage(
+      return await page(
         path,
         p.chapter.title,
         p.chapter.intro,
@@ -220,9 +229,9 @@ export async function landing(url: URL): Promise<Response> {
       )
     }
     if (root === 'character' || child === 'character') {
-      const p = await worldCharacter(work, content)
+      const p = await worldCharacter(work, content, server)
       if (p.character.href !== path) return alias(p.character.href, url)
-      return documentPage(
+      return await page(
         path,
         p.character.name,
         p.intro || p.character.role,
@@ -231,8 +240,8 @@ export async function landing(url: URL): Promise<Response> {
       )
     }
     if (child === 'scene') {
-      const p = await worldScene(work, content)
-      return documentPage(
+      const p = await worldScene(work, content, server)
+      return await page(
         path,
         p.scene.title,
         p.scene.text,
@@ -244,13 +253,13 @@ export async function landing(url: URL): Promise<Response> {
         sceneHead(p),
       )
     }
-    const p = await getWorld(work)
+    const p = await getWorld(work, server)
     const search = url.searchParams
     const exploration = search.get('explore') === '1' || explorationSessionId(search.get('session'))
     const selected = exploration ? {} : workSelection(p, search)
     const { scene, chapter } = selected
-    const detail = scene && await worldScene(work, scene.slug).catch(() => undefined)
-    return documentPage(path, p.work.title, p.reader_intro?.premise || p.work.intro, [], workHead(p),
+    const detail = scene && await worldScene(work, scene.slug, server).catch(() => undefined)
+    return await page(path, p.work.title, p.reader_intro?.premise || p.work.intro, [], workHead(p),
       publicWorkBody(p, selected, detail && matchesWorkScene(p.work, chapter, scene, detail) ? detail : undefined))
   } catch (error) {
     const missing = error instanceof KnowledgeError && error.status === 404

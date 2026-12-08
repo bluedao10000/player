@@ -6,6 +6,7 @@ import { createServer } from 'node:http'
 import { test } from 'node:test'
 import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
+import { createServer as createViteServer } from 'vite'
 
 const entry = fileURLToPath(new URL('../dist/reader-api/reader-api.js', import.meta.url))
 const host = '127.0.0.1'
@@ -107,4 +108,57 @@ test('built Node entry serves health, domestic and mixed sitemap routes, and bun
     assert.equal(head.body, null)
   })
   assert.deepEqual(seen, Array(2).fill('/api/v1/knowledge/sitemap-entries'))
+})
+
+test('Worker forwards percent-encoded Unicode branch memory history through the built Node gateway', async t => {
+  const token = 'a'.repeat(64)
+  const branch = 'exploration/tidepost/branches/00000000-0000-4000-8000-000000000001/memories/'
+  const session = '00000000-0000-4000-8000-000000000002'
+  const history = `${branch}${encodeURIComponent('码头')}/history?session=${session}`
+  const seen = []
+  const fixture = createServer((request, response) => {
+    seen.push([request.url, request.headers.authorization])
+    response.setHeader('Content-Type', 'application/json').end(JSON.stringify({ items: ['码头'] }))
+  })
+  const upstreamPort = await listen(fixture)
+  t.after(() => new Promise(resolve => fixture.close(resolve)))
+
+  const vite = await createViteServer({
+    root: fileURLToPath(new URL('..', import.meta.url)),
+    configFile: false,
+    server: { middlewareMode: true, ws: false, hmr: false, watch: null },
+    optimizeDeps: { noDiscovery: true },
+  })
+  t.after(() => vite.close())
+  const { default: worker } = await vite.ssrLoadModule('/src/cloudflare-worker.ts')
+  const { siteOrigin } = await vite.ssrLoadModule('/src/site.ts')
+  const { imageOrigin } = await vite.ssrLoadModule('/src/lib/images.ts')
+  const businessOrigin = 'https://business.example'
+  const bindings = {
+    SITE_URL: siteOrigin,
+    GLOBAL_IMAGE_ORIGIN: imageOrigin,
+    KNOWLEDGE_API_URL: businessOrigin,
+    FOLIO_WORKER_FULL_SITE: 'true',
+    ASSETS: { fetch: () => assert.fail('Unexpected asset lookup') },
+  }
+  const init = { headers: { Cookie: 'folio_reader=' + token } }
+  await withReaderApi({ KNOWLEDGE_API_URL: 'http://' + host + ':' + upstreamPort }, async nodeOrigin => {
+    const realFetch = globalThis.fetch
+    const bridge = t.mock.method(globalThis, 'fetch', (url, options) => {
+      assert.equal(url.origin, businessOrigin)
+      return realFetch(nodeOrigin + url.pathname + url.search, options)
+    })
+    const send = action => worker.fetch(new Request(siteOrigin + '/reader-auth/' + action, init), bindings)
+    const response = await send(history)
+    assert.equal(response.status, 200)
+    assert.deepEqual(await response.json(), { items: ['码头'] })
+    assert.equal(bridge.mock.calls[0].arguments[0].href, businessOrigin + '/reader-auth/' + history)
+
+    for (const action of [branch + '码%2F头/history', branch + '码%5C头/history', branch + '%E7/history', 'callback%2Fwechat']) {
+      assert.equal((await send(action)).status, 404)
+      assert.equal((await realFetch(nodeOrigin + '/reader-auth/' + action, init)).status, 404)
+    }
+    assert.equal(bridge.mock.callCount(), 1)
+    assert.deepEqual(seen, [['/api/v1/reader/' + history, 'Bearer ' + token]])
+  })
 })

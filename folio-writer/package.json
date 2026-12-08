@@ -14,6 +14,7 @@
     "dev:api": "dotenv -e .env -- go -C apps/api run ./cmd/api",
     "dev:agent": "dotenv -e .env -- node --input-type=module -e \"process.env.FOLIO_AGENT_PROFILE='reader'; process.env.AGENT_DB_PATH??='.local/agent/state.sqlite'; process.env.AGENT_PORT??='4332'; await import('@anime/agent/server')\"",
     "build:web": "npm run build -w @anime/web",
+    "build:worker": "npm run build:web && npm run build:worker -w @anime/web",
     "check:copy": "node docs/copy-check.mjs",
     "check:imports": "node docs/check-imports.mjs",
     "check:sql-bindings": "python3 apps/api/internal/repository/queries/generate.py --check",

@@ -1,11 +1,11 @@
 import { bundledImages } from './images.generated'
 
 const previousImageOrigin = 'https://img.folio.example'
-const imageOrigin = import.meta.env.VITE_FOLIO_IMAGE_ORIGIN || previousImageOrigin
+export const imageOrigin = import.meta.env.VITE_FOLIO_IMAGE_ORIGIN || previousImageOrigin
 
 // PostgreSQL keeps archive references for publication and checksum verification.
 const archivedImage = /^\/art\/(?:episode-scenes\/([a-f0-9]{64})\.jpg|portraits\/([a-f0-9]{64})\.webp)$/
-const deliveryPath = /^\/i\/(?:[a-f0-9]{64}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/
+export const imageDeliveryPath = /^\/i\/(?:[a-f0-9]{64}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/
 
 export function imageUrl(reference: string | null | undefined): string | undefined {
   if (!reference) return undefined
@@ -18,7 +18,7 @@ export function imageUrl(reference: string | null | undefined): string | undefin
       !reference.startsWith(previousImageOrigin + '/i/')) return undefined
   try {
     const url = new URL(reference, imageOrigin)
-    if (deliveryPath.test(url.pathname) && !url.hash) return imageOrigin + url.pathname + url.search
+    if (imageDeliveryPath.test(url.pathname) && !url.hash) return imageOrigin + url.pathname + url.search
   } catch {
     return undefined
   }

@@ -1,5 +1,5 @@
 import { chapterLabel, discoveryCatalog } from '@anime/shared/knowledge'
-import type { DiscoveryWork } from '@anime/shared/knowledge'
+import type { DiscoveryWork, KnowledgeServer } from '@anime/shared/knowledge'
 
 export type Directory = 'works' | 'characters' | 'stories'
 export function discoverySearch(input: Record<string, unknown>) {
@@ -56,8 +56,8 @@ function recentEditions(works: DiscoveryWork[]) {
     Number(work.edition_label.match(/\b(?:19|20)\d{2}\b/)?.[0] ?? 0)
   return [...works].sort((a, b) => year(b) - year(a))
 }
-export const discoverHome = async () => {
-  const { items } = await discoveryCatalog()
+export const discoverHome = async (server?: KnowledgeServer) => {
+  const { items } = await discoveryCatalog(server)
   return arrangeDiscoverHome(items)
 }
 
@@ -114,8 +114,8 @@ export function arrangeDiscoverHome(items: DiscoveryWork[]) {
   }
 }
 
-export const discoverDirectory = async ({ data }: { data: Search & { kind: Directory } }) => {
-  const { items } = await discoveryCatalog()
+export const discoverDirectory = async ({ data, server }: { data: Search & { kind: Directory }; server?: KnowledgeServer }) => {
+  const { items } = await discoveryCatalog(server)
   const works = recentEditions(items)
   const query = data.q?.toLocaleLowerCase() ?? ''
   const matches = (...words: string[]) =>

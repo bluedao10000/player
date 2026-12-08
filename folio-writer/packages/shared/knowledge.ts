@@ -37,9 +37,13 @@ export function serverKnowledgeApiUrl(): string {
   return process.env.KNOWLEDGE_API_URL ?? 'http://127.0.0.1:4322'
 }
 
-async function request<T>(path: string, serverOrigin?: string): Promise<T> {
-  const base = typeof window === 'undefined' ? (serverOrigin ?? serverKnowledgeApiUrl()) : window.location.origin
+export type KnowledgeServer = string | { origin: string; redirect: RequestRedirect }
+
+async function request<T>(path: string, server?: KnowledgeServer): Promise<T> {
+  const origin = typeof server === 'object' ? server.origin : server
+  const base = typeof window === 'undefined' ? (origin ?? serverKnowledgeApiUrl()) : window.location.origin
   const response = await fetch(new URL('/api/v1/knowledge/' + path, base), {
+    ...(typeof server === 'object' ? { redirect: server.redirect } : {}),
     signal: AbortSignal.timeout(12000),
   })
   if (!response.ok) throw new KnowledgeError(response.status)
@@ -168,16 +172,16 @@ function worldKey(key: string) {
 }
 export type DiscoveryWork = WorldCard & { chapters: ChapterCard[]; characters: CharacterCard[]; scene: SceneCard | null }
 export const sitemapEntries = (serverOrigin?: string) => request<{ items: { href: string; lastmod: string | null }[] }>('sitemap-entries', serverOrigin)
-export const discoveryCatalog = (serverOrigin?: string) => request<{ items: DiscoveryWork[] }>('discovery', serverOrigin)
+export const discoveryCatalog = (serverOrigin?: KnowledgeServer) => request<{ items: DiscoveryWork[] }>('discovery', serverOrigin)
 export const homeWorlds = () =>
   request<{ items: HomeWorld[] }>('worlds?placement=home')
-export const getWorld = (work: string, serverOrigin?: string, locale?: 'en') =>
+export const getWorld = (work: string, serverOrigin?: KnowledgeServer, locale?: 'en') =>
   request<WorldOverview & { translation_status?: 'complete' | 'partial' }>('worlds/' + worldKey(work) + (locale ? '?locale=en' : ''), serverOrigin)
-export const worldCharacter = (work: string, slug: string, serverOrigin?: string, locale?: 'en') =>
+export const worldCharacter = (work: string, slug: string, serverOrigin?: KnowledgeServer, locale?: 'en') =>
   request<CharacterDetail & { translation_status?: 'complete' | 'partial' }>(
     `worlds/${worldKey(work)}/characters/${worldKey(slug)}` + (locale ? '?locale=en' : ''), serverOrigin,
   )
-export const worldChapter = (work: string, slug: string, serverOrigin?: string, locale?: 'en') =>
+export const worldChapter = (work: string, slug: string, serverOrigin?: KnowledgeServer, locale?: 'en') =>
   request<ChapterDetail & { translation_status?: 'complete' | 'partial' }>(`worlds/${worldKey(work)}/chapters/${worldKey(slug)}` + (locale ? '?locale=en' : ''), serverOrigin)
-export const worldScene = (work: string, slug: string, serverOrigin?: string, locale?: 'en') =>
+export const worldScene = (work: string, slug: string, serverOrigin?: KnowledgeServer, locale?: 'en') =>
   request<SceneDetail & { translation_status?: 'complete' | 'partial' }>(`worlds/${worldKey(work)}/scenes/${worldKey(slug)}` + (locale ? '?locale=en' : ''), serverOrigin)

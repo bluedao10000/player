@@ -1,6 +1,9 @@
+import { httpsOrigin } from '../../lib/https-origin'
+
 export type GlobalBindings = Partial<Record<
   'SITE_URL' | 'KNOWLEDGE_API_URL' | 'GLOBAL_CONTENT_API_URL' | 'GLOBAL_IMAGE_ORIGIN' |
-  'FOLIO_GLOBAL_PUBLIC_ONLY' | 'FOLIO_GLOBAL_READER' | 'WALLET_CHAIN_ID' | 'GLOBAL_TEST_PAYMENT_ENABLED',
+  'FOLIO_GLOBAL_PUBLIC_ONLY' | 'FOLIO_GLOBAL_READER' | 'WALLET_CHAIN_ID' | 'GLOBAL_TEST_PAYMENT_ENABLED' |
+  'FOLIO_WORKER_FULL_SITE' | 'FOLIO_WORKER_WECHAT',
   string
 >>
 
@@ -12,6 +15,27 @@ function parseOrigin(value: string, setting: string) {
   }
   return url.origin
 }
+
+export function parseFullSiteSettings(bindings: GlobalBindings) {
+  if (bindings.FOLIO_GLOBAL_PUBLIC_ONLY === 'true' || bindings.FOLIO_GLOBAL_READER === 'true') {
+    throw new Error('Full-site Worker mode conflicts with Global public and Global reader modes')
+  }
+  const siteOrigin = httpsOrigin(bindings.SITE_URL, 'SITE_URL')
+  const businessOrigin = httpsOrigin(bindings.KNOWLEDGE_API_URL, 'KNOWLEDGE_API_URL')
+  const contentOrigin = bindings.GLOBAL_CONTENT_API_URL === undefined
+    ? businessOrigin : httpsOrigin(bindings.GLOBAL_CONTENT_API_URL, 'GLOBAL_CONTENT_API_URL')
+  const imageOrigin = httpsOrigin(bindings.GLOBAL_IMAGE_ORIGIN, 'GLOBAL_IMAGE_ORIGIN')
+  const hostname = new URL(siteOrigin).hostname.replace(/\.$/, '')
+  for (const origin of [businessOrigin, contentOrigin, imageOrigin]) {
+    const host = new URL(origin).hostname.replace(/\.$/, '')
+    if (host === hostname || host === 'www.' + hostname) {
+      throw new Error('Full-site upstreams must use a different host from SITE_URL and its www alias')
+    }
+  }
+  return { siteOrigin, contentOrigin, businessOrigin, imageOrigin, wechatEnabled: bindings.FOLIO_WORKER_WECHAT === 'true' }
+}
+
+export type FullSiteSettings = ReturnType<typeof parseFullSiteSettings>
 
 export function globalSiteOrigin({ SITE_URL }: GlobalBindings = process.env) {
   return parseOrigin(SITE_URL ?? 'https://global.folio.example', 'SITE_URL')

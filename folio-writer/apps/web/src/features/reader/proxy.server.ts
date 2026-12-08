@@ -1,7 +1,8 @@
-import { explorationRequestAllowed, explorationTurnEventsPath, explorationUpstream, isExplorationSequence } from '@anime/shared/exploration'
+import { explorationTurnEventsPath, explorationUpstream, isExplorationSequence } from '@anime/shared/exploration'
 import { copyCounter } from '../analytics/umami.server'
 import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
 import { readBody } from '../../lib/request-body.server'
+import { readerAuthActionAllowed } from './auth-path.server'
 
 export async function authRequest(request: Request, path: string) {
   const headers = new Headers({
@@ -18,25 +19,7 @@ export async function authRequest(request: Request, path: string) {
   const events = !post && explorationTurnEventsPath(path)
   const callback = !post && path === 'callback/wechat'
   const start = post && ['wechat/start', 'wechat/link'].includes(path)
-  if (
-    !explorationRequestAllowed(path, post) &&
-    (post
-      ? ![
-          'analytics',
-          'code',
-          'verify',
-          'logout',
-          'merge',
-          'bookmark',
-          'progress',
-          'email/link',
-          'membership/checkout',
-          'wechat/start',
-          'wechat/link',
-        ].includes(path)
-      : !callback && !['state', 'methods', 'membership'].includes(path))
-  )
-    return reply(404)
+  if (!readerAuthActionAllowed(path, post)) return reply(404)
   if (
     post &&
     (request.headers.get('origin') !== url.origin ||

@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { isIP } from 'node:net'
 import { serve } from 'srvx/node'
+import { readerAuthAction, readerAuthPrefix } from './features/reader/auth-path.server'
 import { authRequest } from './features/reader/proxy.server'
 import { billingNotification } from './features/reader/billing.server'
 import { landing } from './features/seo/landing.server'
@@ -27,9 +28,9 @@ function domesticFallback(request: Request) {
   if (pathname === '/sitemap.xml') return read ? sitemap() : allowed('GET, HEAD')
   if (pathname === '/api/billing/alipay/notify')
     return post ? billingNotification(request) : allowed('POST')
-  if (pathname.startsWith('/reader-auth/'))
+  if (pathname.startsWith(readerAuthPrefix))
     return request.method === 'GET' || post
-      ? authRequest(request, pathname.slice('/reader-auth/'.length))
+      ? authRequest(request, readerAuthAction(pathname))
       : allowed('GET, POST')
   return new Response(null, { status: 404 })
 }
