@@ -1,3 +1,4 @@
+import type { VisionCountClient } from './episode-vision-count.ts'
 import { visionConfig } from './vision-config.ts'
 import { modelEndpoint } from './model-endpoint.ts'
 import { contentConfig } from './content-config.ts'
@@ -6,6 +7,7 @@ import { existsSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
 import { join } from 'node:path'
+import { validateStateDatabase } from './sqlite-runtime.ts'
 
 const arkImageBase = 'https://ark.cn-beijing.volces.com/api/v3'
 
@@ -70,21 +72,38 @@ type Receipt = {
   data?: { b64_json?: string; url?: string; error?: unknown }[]
   output?: { content?: { text?: string }[] }[]
 }
-let db: DatabaseSync
-export function openUsage(dir: string) {
+let db: DatabaseSync | undefined
+export function closeUsage() {
   db?.close()
-  db = new DatabaseSync(join(dir, 'model-usage.sqlite'))
-  db.exec(`PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;
-    CREATE TABLE IF NOT EXISTS outbox (event_id TEXT PRIMARY KEY, payload TEXT NOT NULL)`)
+  db = undefined
+}
+
+export function openUsage(dir: string) {
+  const path = join(dir, 'model-usage.sqlite')
+  validateStateDatabase(path)
+  closeUsage()
+  db = new DatabaseSync(path)
+  try {
+    db.exec(`PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;
+      CREATE TABLE IF NOT EXISTS outbox (event_id TEXT PRIMARY KEY, payload TEXT NOT NULL)`)
+  } catch (error) {
+    closeUsage()
+    throw error
+  }
+}
+
+function usageDb() {
+  if (!db) throw Error('Usage outbox is closed')
+  return db
 }
 function append(payload: object) {
-  db.prepare('INSERT INTO outbox VALUES(?,?)').run(
+  usageDb().prepare('INSERT INTO outbox VALUES(?,?)').run(
     randomUUID(),
     JSON.stringify(payload),
   )
 }
 export function pendingUsage() {
-  return db
+  return usageDb()
     .prepare('SELECT event_id,payload FROM outbox ORDER BY rowid LIMIT 50')
     .all()
     .map((r) => ({
@@ -93,6 +112,7 @@ export function pendingUsage() {
     }))
 }
 export function acknowledgeUsage(ids: string[]) {
+  const db = usageDb()
   const del = db.prepare('DELETE FROM outbox WHERE event_id=?')
   db.exec('BEGIN')
   try {
@@ -141,7 +161,7 @@ function start(m: Meta, idempotencyKey?: string | null) {
     started: new Date().toISOString(),
   }
   append({ ...event, outcome: 'started' })
-  return (
+  const finish = (
     res?: Response,
     body?: Receipt,
     complete = true,
@@ -162,34 +182,62 @@ function start(m: Meta, idempotencyKey?: string | null) {
       request: res && mediaRequestId(res, m.imageProvider === 'ark'),
       response: typeof body?.id === 'string' ? body.id : undefined,
       resolved: typeof body?.model === 'string' ? body.model : undefined,
-      usage: counters(body?.usage),
-      images: imageCount(m, body),
+      usage: complete ? counters(body?.usage) : undefined,
+      images: complete ? imageCount(m, body) : undefined,
     }
     append(result)
     return result
   }
+  return Object.assign(finish, { id: event.id })
 }
 
-async function budgetDispatch(meta:Meta, init:RequestInit) {
+let configuredCount: { client: VisionCountClient; lifetime: AbortController } | undefined
+export function configureVisionCount(client: VisionCountClient | undefined) {
+  const previous = configuredCount
+  configuredCount = undefined
+  previous?.lifetime.abort()
+  if (!client) return
+  const lifetime = new AbortController()
+  configuredCount = {
+    lifetime,
+    async client(body, parent) {
+      const signal = parent ? AbortSignal.any([parent, lifetime.signal]) : lifetime.signal
+      signal.throwIfAborted()
+      const count = await client(body, signal)
+      signal.throwIfAborted()
+      return count
+    },
+  }
+}
+
+type BudgetOptions = { countClient?: VisionCountClient; countEnabled?: () => boolean }
+
+async function budgetDispatch(meta: Meta, init: RequestInit, options?: BudgetOptions) {
+  const signal = init.signal ?? undefined
+  signal?.throwIfAborted()
   const noop = async (_body?:Receipt, _complete?:boolean) => {}
   if((process.env.EPISODE_CALL_BUDGET !== 'required' && !existsSync('/state/episode-budget.required')) || !/^(research|media):/.test(meta.subject))return noop
   const call=randomUUID()
   const endpoint=process.env.EPISODE_BUDGET_URL || 'http://127.0.0.1:14328'
-  const post=(path:string,body:unknown)=>fetch(endpoint+path,{method:'POST',body:JSON.stringify(body),signal:AbortSignal.timeout(10000)})
+  const post = (path: string, body: unknown, parent?: AbortSignal) => {
+    const timeout = AbortSignal.timeout(10000)
+    return fetch(endpoint + path, { method: 'POST', body: JSON.stringify(body),
+      signal: parent ? AbortSignal.any([parent, timeout]) : timeout })
+  }
   const text=typeof init.body==='string'?init.body:''
   const episodeWriting=meta.subject.startsWith('research:') && ['write','review'].includes(meta.operation)
   const limit=meta.purpose==='vision'?1024:episodeWriting?1536:4096
   let allowance=meta.purpose==='content'?Buffer.byteLength(text)+limit+1024:16000
-  if (meta.purpose === 'vision' && meta.visionProvider !== 'deepseek' && existsSync('/state/episode-vision-count.enabled')) {
+  const client = options && 'countClient' in options ? options.countClient : configuredCount?.client
+  const enabled = options?.countEnabled ?? (() => existsSync('/state/episode-vision-count.enabled'))
+  if (meta.purpose === 'vision' && meta.visionProvider !== 'deepseek' && client && enabled()) {
     try {
-      const response = await fetch('http://127.0.0.1:4312/internal/episode-vision-input-count', {
-        method: 'POST', body: text, signal: AbortSignal.timeout(22000),
-      })
-      const count = response.ok ? (await response.json()).input_tokens : undefined
-      if (Number.isSafeInteger(count) && count > 0) allowance = count + limit + 128
+      const count = await client(text, signal)
+      if (typeof count === 'number' && Number.isSafeInteger(count) && count > 0) allowance = count + limit + 128
     } catch { /* A failed count uses the existing full reservation. */ }
   }
-  const result=await post('/reserve',{subject:meta.subject,call,step:meta.operation,allowance})
+  signal?.throwIfAborted()
+  const result=await post('/reserve',{subject:meta.subject,call,step:meta.operation,allowance},signal)
   if(!result.ok)throw Error('分集预算未获预留 HTTP '+result.status)
   const owner=await result.json()
   if(owner==='unmanaged')return noop
@@ -214,16 +262,18 @@ export async function modelJSON(
   url: string,
   init: RequestInit,
   onReceipt?: (receipt: ModelCallReceipt) => void,
+  budget?: BudgetOptions,
 ): Promise<Receipt> {
   if (meta.imageProvider === 'ark' && url !== arkImageBase + '/images/generations')
     throw Error('方舟图片请求地址与官方端点不一致')
-  const settle=await budgetDispatch(meta,init)
+  const settle=await budgetDispatch(meta,init,budget)
   const finish = start(meta, new Headers(init.headers).get('idempotency-key'))
   let res: Response | undefined,
     body: Receipt | undefined,
     complete = false
   let arkError: unknown
   try {
+    init.signal?.throwIfAborted()
     res = await fetch(url, { ...init, redirect: 'error' })
     if (!res.ok) {
       body = await res.json().catch(() => undefined)
@@ -265,7 +315,18 @@ export type ModelCallReceipt = ReturnType<ReturnType<typeof start>>
 // 单次规划调用预留 16000 token、输出上限 2048。日文与中文正文约每字 3 字节、每字不超过 1 token，
 // 40000 字节仍在预留之内，同时容得下两份各 6000 字的分集来源。
 const planInputBytes = 40000
-export function streamFetch(meta: Meta, onReceipt?: (receipt: ModelCallReceipt) => void): typeof fetch {
+const pendingStreams = new Set<{ signal?: AbortSignal; promise: Promise<void> }>()
+
+export async function waitForStreamUsage(signal?: AbortSignal) {
+  await Promise.all([...pendingStreams].filter(dispatch => !signal || dispatch.signal === signal).map(dispatch => dispatch.promise))
+}
+
+export function streamFetch(
+  meta: Meta,
+  onReceipt?: (receipt: ModelCallReceipt) => void,
+  stageSignal?: AbortSignal,
+  budget?: BudgetOptions,
+): typeof fetch {
   let sent = false
   return async (input, init) => {
     if (meta.subject.startsWith('plan:')) {
@@ -282,38 +343,75 @@ export function streamFetch(meta: Meta, onReceipt?: (receipt: ModelCallReceipt) 
     const url = new URL(input instanceof Request ? input.url : String(input))
     if (url.origin !== new URL(meta.base).origin)
       throw Error('模型请求地址与配置不一致')
-    init={...init}
-    const settle=await budgetDispatch(meta,init)
+    const signals = [stageSignal, init?.signal, input instanceof Request ? input.signal : undefined]
+      .filter((signal): signal is AbortSignal => Boolean(signal))
+    const signal = signals.length ? AbortSignal.any(signals) : undefined
+    init = { ...init, signal }
+    const settle = await budgetDispatch(meta, init, budget)
     const finish = start(meta)
+    let finalized!: () => void
+    const promise = new Promise<void>(resolve => { finalized = resolve })
+    const dispatch = { signal: stageSignal, promise }
+    pendingStreams.add(dispatch)
+    let finalizing: Promise<void> | undefined
+    let settlementFailure: unknown
+    function finalize(res?: Response, receipt?: Receipt, complete = false, providerFailed = false, publish = false) {
+      return finalizing ??= Promise.resolve().then(async () => {
+        try {
+          await settle(receipt, complete)
+        } catch (error) {
+          settlementFailure = error
+          console.warn('[agent] usage settlement failed', { callId: finish.id })
+          throw error
+        } finally {
+          const recorded = finish(res, receipt, complete, providerFailed)
+          if (publish) onReceipt?.(recorded)
+        }
+      }).finally(() => {
+        pendingStreams.delete(dispatch)
+        finalized()
+      })
+    }
+
+    async function finalizeAfterError(error: unknown, result: Promise<void>) {
+      try {
+        await result
+      } catch (failure) {
+        if (failure !== error && failure !== settlementFailure) {
+          return new AggregateError([error, failure], 'Provider and usage finalization failed')
+        }
+      }
+      return error
+    }
+
     let res: Response
     try {
+      signal?.throwIfAborted()
       res = await fetch(input, { ...init, redirect: 'error' })
-    } catch (e) {
-      await settle(undefined,false)
-      finish(undefined, undefined, false)
-      throw e
+    } catch (error) {
+      throw await finalizeAfterError(error, finalize())
     }
     if (!res.ok) {
-      const body = await res
-        .clone()
-        .json()
-        .catch(() => undefined)
-      await settle(body)
-      finish(res, body)
+      let body: Receipt | undefined
+      try { body = await res.clone().json() } catch { /* HTTP status is authoritative. */ }
+      await finalize(res, body, true)
       return res
     }
     if (!res.body) {
-      await settle(undefined,false)
-      finish(res, undefined, false)
+      await finalize(res)
       return res
     }
-    const reader = res.body.getReader(),
-      decoder = new TextDecoder()
-    let line = '',
-      receipt: Receipt | undefined,
-      terminal = false,
-      closed = false,
-      providerFailed = false
+    let reader: ReadableStreamDefaultReader<Uint8Array>
+    try {
+      reader = res.body.getReader()
+    } catch (error) {
+      throw await finalizeAfterError(error, finalize(res))
+    }
+    let decoder: TextDecoder | undefined
+    let line = ''
+    let receipt: Receipt | undefined
+    let terminal = false
+    let providerFailed = false
     function observe(data: string) {
       if (!data.startsWith('data:')) return
       const s = data.slice(5).trim()
@@ -332,12 +430,13 @@ export function streamFetch(meta: Meta, onReceipt?: (receipt: ModelCallReceipt) 
             model: b.model ?? receipt?.model,
             usage: obj.type ? undefined : b.usage,
           }
-        if (obj.type === 'response.failed' || obj.error) providerFailed = true
+        if (obj.type === 'response.failed' || obj.type === 'error' || obj.error) providerFailed = true
         if (
           [
             'response.completed',
             'response.incomplete',
             'response.failed',
+            'error',
           ].includes(obj.type)
         ) {
           receipt = b
@@ -347,42 +446,60 @@ export function streamFetch(meta: Meta, onReceipt?: (receipt: ModelCallReceipt) 
         /* Truncated SSE frames have no authoritative usage. */
       }
     }
-    async function end() {
-      if (!closed) {
-        closed = true
-        await settle(receipt,terminal)
-        const recorded = finish(res, receipt, terminal, providerFailed)
-        if (terminal) onReceipt?.(recorded)
-      }
+    const end = () => finalize(res, receipt, terminal, providerFailed, terminal)
+    const abort = () => {
+      // Wakes a stalled read even when the transport returns a custom response body.
+      void reader.cancel(signal?.reason).catch(() => {})
+      void end().catch(() => {})
     }
+    const detach = () => signal?.removeEventListener('abort', abort)
     const body = new ReadableStream<Uint8Array>({
-      async pull(c) {
+      start() {
+        if (signal?.aborted) abort()
+        else signal?.addEventListener('abort', abort, { once: true })
+      },
+      async pull(controller) {
+        let item: ReadableStreamReadResult<Uint8Array>
         try {
-          const { done, value } = await reader.read()
-          if (done) {
+          signal?.throwIfAborted()
+          item = await reader.read()
+          signal?.throwIfAborted()
+        } catch (error) {
+          detach()
+          controller.error(await finalizeAfterError(error, end()))
+          return
+        }
+        try {
+          decoder ??= new TextDecoder()
+          if (item.done) {
             observe(line + decoder.decode())
             await end()
-            c.close()
+            detach()
+            controller.close()
             return
           }
-          const lines = (line + decoder.decode(value, { stream: true })).split(
-            '\n',
-          )
+          const lines = (line + decoder.decode(item.value, { stream: true })).split('\n')
           line = lines.pop()!
-          for (const l of lines) observe(l)
+          for (const value of lines) observe(value)
           if (terminal) await end()
-          c.enqueue(value)
-        } catch (e) {
-          await end()
-          c.error(e)
+          controller.enqueue(item.value)
+        } catch (error) {
+          detach()
+          void reader.cancel(error).catch(() => {})
+          controller.error(await finalizeAfterError(error, finalizing ?? finalize(res, receipt)))
         }
       },
       async cancel(reason) {
+        detach()
+        const result = end()
+        // Attach immediately while the upstream cancellation is pending.
+        void result.catch(() => {})
         try {
           await reader.cancel(reason)
-        } finally {
-          await end()
+        } catch (error) {
+          throw await finalizeAfterError(error, result)
         }
+        await result
       },
     })
     return new Response(body, {

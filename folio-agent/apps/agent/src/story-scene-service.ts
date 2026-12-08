@@ -1,22 +1,25 @@
-import { createHash, timingSafeEqual } from 'node:crypto'
+import { createHash } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
+import { awaitWithContext } from '@earendil-works/chord/context'
 import { join } from 'node:path'
-import { BACKGROUND_CONTEXT, withAbortSignal } from '@earendil-works/chord/context'
 import { createModels } from '@earendil-works/pi-ai/models'
-import { AssistantEntry, createRegistry, defineDocFamily, Harness } from '@earendil-works/pi-durable'
-import { openNodeSqliteStorage } from '@earendil-works/pi-durable/storage/sqlite/node'
+import { AssistantEntry, createRegistry, defineDocFamily } from '@earendil-works/pi-durable'
 import type { ExplorationCard } from '@anime/shared/exploration'
 import { registerDurableContent } from './content-provider.ts'
 import { submitContentStep } from './durable-content.ts'
 import { createAnimeDomainService } from './anime-domain-service.ts'
 import { OriginalSceneError } from './original-scene.ts'
 import { isRecord } from './record.ts'
-import { readRequestText } from './request-body.ts'
+import { readRequestText, jsonResponse, agentError } from './request-body.ts'
 import { createStoryPiAdapter } from './story-pi-adapter.ts'
 import { buildRuntimeUnderstanding, collectRuntimeEvidence } from './story-runtime-evidence.ts'
 import { readPriorUnderstanding, understandingDigest, type WorkUnderstandingProjection } from './story-work-understanding.ts'
 import type { RuntimePhase } from './story-runtime-review.ts'
 import { sceneEvidence } from './story-worldbook.ts'
+import { uuid, validBearer } from './internal-auth.ts'
+import { createAdmission, type Admission } from './admission.ts'
+import { sceneTimeout } from './agent-config.ts'
+import { closeStageHarness, openStageHarness, stageDeadline, StageDeadlineError, type StageDeadline } from './stage-deadline.ts'
 
 type SceneInput = {
   turnId: string; sessionId: string; branchId: string; work: string; version: number; revision: number
@@ -25,7 +28,6 @@ type SceneInput = {
 }
 class InvalidRequest extends Error {}
 class RequestConflict extends Error {}
-const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/
 const scenes = defineDocFamily<{digest?:string; wholePhases?:Record<string,number>; phaseBindings?:Record<string,string>; result?:string; resultDigest?:string; understandingRevision?:string; expertTrace?:string; diagnostics?:{stage:string;issues:string[]}[]}, null>({
   kind:'folio.story.original-scene', version:1, family:true, scope:'session', initial:()=>({}), checkpointWhen:()=>true,
 })
@@ -59,13 +61,16 @@ function fingerprint(input: SceneInput) {
     isRecord(value) ? Object.fromEntries(Object.entries(value).sort(([a],[b])=>a < b ? -1 : a > b ? 1 : 0)) : value)).digest('hex')
 }
 
-export async function runScene(dir: string, input: SceneInput, digest: string, register = registerDurableContent) {
+export async function runScene(dir: string, input: SceneInput, digest: string, register = registerDurableContent,
+  deadline = stageDeadline(sceneTimeout())) {
+  deadline.check()
+  const { context: ctx, signal } = deadline
   const models = createModels()
-  const selection = register(models, input.turnId, 'original-scene', 'story', true)
-  const ctx = BACKGROUND_CONTEXT
-  const harness = await Harness.open(await openNodeSqliteStorage(join(dir, 'scene-' + input.turnId + '.sqlite')), {models, registry:createRegistry()}, ctx)
-  const deadline = withAbortSignal(AbortSignal.timeout(8 * 60_000), ctx)
+  const selection = register(models, input.turnId, 'original-scene', 'story', true, signal)
+  const path = join(dir, 'scene-' + input.turnId + '.sqlite')
+  const harness = await openStageHarness(path, {models, registry:createRegistry()}, deadline)
   try {
+    deadline.check()
     const saved = await harness.commit(async tx => {
       const doc = await tx.doc(scenes, input.turnId, null)
       if (doc.digest && doc.digest !== digest) throw new RequestConflict()
@@ -74,13 +79,14 @@ export async function runScene(dir: string, input: SceneInput, digest: string, r
         throw new Error('Stored scene approval receipt differs from the completed turn')
       return doc.result
     }, ctx)
+    deadline.check()
     if (saved) return JSON.parse(saved)
     harness.resume()
     const {phase:submit} = createStoryPiAdapter({
       harness, models, selection, turnId: input.turnId,
       turn: tx => tx.doc(scenes, input.turnId, null),
       async submit(conversation, requestId, content, role) {
-        const result = await submitContentStep(harness, conversation, models, {model:selection[role]}, requestId, content, deadline)
+        const result = await submitContentStep(harness, conversation, models, {model:selection[role]}, requestId, content, ctx)
         if (result.type === 'write' || result.status !== 'done') throw Error('Scene model step incomplete')
         const answer = await conversation.commit(tx => tx.entry(AssistantEntry, result.answer), ctx)
         const message = answer?.model?.[0]
@@ -88,8 +94,9 @@ export async function runScene(dir: string, input: SceneInput, digest: string, r
         const raw = message.content.flatMap(item => item.type === 'text' ? item.text : []).join('').trim()
         try { return {parsed:JSON.parse(raw.replace(/^```(?:json)?\s*|\s*```$/gi,'')),raw} } catch { return {parsed:null,raw} }
       },
-    })
+    }, ctx)
     const phase:RuntimePhase = async (stage,instructions,role,payload) => {
+      deadline.check()
       const fingerprint = understandingDigest([instructions,role,payload])
       const key = await harness.commit(async tx => bindScenePhase(await tx.doc(scenes,input.turnId,null),stage,fingerprint),ctx)
       return submit(key,instructions,role,payload)
@@ -118,40 +125,80 @@ export async function runScene(dir: string, input: SceneInput, digest: string, r
         doc.resultDigest = understandingDigest([digest,doc.result])
         doc.expertTrace = JSON.stringify(service.trace())
       },ctx)
+      deadline.check()
       return result
     } catch (error) {
+      deadline.check()
       await harness.commit(async tx => { (await tx.doc(scenes,input.turnId,null)).expertTrace = JSON.stringify(service.trace()) },ctx)
       throw error
     }
+  } catch (error) {
+    deadline.check()
+    throw error
   } finally {
-    await harness.close(ctx)
+    await closeStageHarness(path, harness, deadline)
   }
 }
 
-export function storySceneHandler(dir: string, execute = runScene) {
-  const active = new Map<string,{digest:string; promise:ReturnType<typeof runScene>}>()
-  const hash = (value:string) => createHash('sha256').update(value).digest()
+export function storySceneHandler(dir: string, execute = runScene,
+  admission: Admission = createAdmission(2, 2), timeoutMs?: number) {
+  const active = new Map<string, { digest: string; promise: ReturnType<typeof runScene>; deadline: StageDeadline }>()
   return async (req: IncomingMessage, res: ServerResponse, token: string | undefined) => {
-    if (!token || token.length < 32 || !timingSafeEqual(hash(req.headers.authorization ?? ''), hash('Bearer '+token))) {
-      res.writeHead(403).end()
+    res.setHeader('Cache-Control', 'no-store')
+    if (!token || token.length < 32 || !validBearer(req, token)) {
+      agentError(res, 403, 'forbidden')
       return
     }
+    let input: SceneInput
     try {
-      const raw = await readRequestText(req,res,1024*1024)
+      const raw = await readRequestText(req, res, 1024 * 1024)
       if (raw === null) return
-      const input = readScene(JSON.parse(raw))
-      const digest = fingerprint(input)
-      const current = active.get(input.turnId)
-      if (current && current.digest !== digest) throw new RequestConflict()
-      const promise = current?.promise ?? execute(dir,input,digest).finally(() => active.delete(input.turnId))
-      if (!current) active.set(input.turnId,{digest,promise})
-      const result = await promise
-      res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify(result))
+      input = readScene(JSON.parse(raw))
+    } catch {
+      agentError(res, 400, 'invalid_request')
+      return
+    }
+    const digest = fingerprint(input)
+    let current = active.get(input.turnId)
+    if (current && current.digest !== digest) {
+      agentError(res, 409, 'scene_conflict')
+      return
+    }
+    if (!current) {
+      const duration = timeoutMs ?? sceneTimeout()
+      const release = admission.tryAcquire('scene')
+      if (!release) {
+        agentError(res, 429, 'busy')
+        return
+      }
+      const deadline = stageDeadline(duration)
+      const promise = Promise.resolve().then(async () => {
+        try {
+          deadline.check()
+          const result = await execute(dir, input, digest, undefined, deadline)
+          deadline.check()
+          return result
+        } catch (error) {
+          deadline.check()
+          throw error
+        } finally {
+          active.delete(input.turnId)
+          release()
+        }
+      })
+      current = { digest, promise, deadline }
+      active.set(input.turnId, current)
+    }
+    try {
+      const result = await awaitWithContext(current.promise, current.deadline.context)
+      current.deadline.check()
+      jsonResponse(res, 200, result)
     } catch (error) {
-      if (error instanceof OriginalSceneError) res.writeHead(422,{'Content-Type':'application/json'}).end(JSON.stringify({stage:error.stage,issues:error.issues}))
-      else if (error instanceof RequestConflict) res.writeHead(409).end()
-      else if (error instanceof InvalidRequest || error instanceof SyntaxError) res.writeHead(400).end()
-      else res.writeHead(503).end()
+      if (current.deadline.signal.aborted || error instanceof StageDeadlineError) agentError(res, 504, 'deadline_exceeded')
+      else if (error instanceof OriginalSceneError) jsonResponse(res, 422, {stage:error.stage, issues:error.issues})
+      else if (error instanceof RequestConflict) agentError(res, 409, 'scene_conflict')
+      else if (error instanceof InvalidRequest) agentError(res, 400, 'invalid_request')
+      else agentError(res, 503, 'unavailable')
     }
   }
 }

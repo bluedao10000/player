@@ -16,10 +16,10 @@ type PiStorySession = {
 
 /** Each task owns one Pi conversation. Pi persists the conversation and its
  * submissions under the original keys so old turns can reattach after restart. */
-export function createStoryPiAdapter(session: PiStorySession) {
+export function createStoryPiAdapter(session: PiStorySession, context = BACKGROUND_CONTEXT) {
   const { harness, turnId } = session
-  const context = BACKGROUND_CONTEXT
   const phase: RuntimePhase = async (stage, instructions, role, payload) => {
+    context.abortSignal?.throwIfAborted()
     const route = role === 'verifier' ? 'review' : 'generate'
     const id = await harness.commit(async tx => {
       const turn = await session.turn(tx)

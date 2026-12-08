@@ -1,8 +1,12 @@
+import { setTimeout as delay } from 'node:timers/promises'
+import { productionTimeout } from './agent-config.ts'
+import { stageDeadline } from './stage-deadline.ts'
 import { compileEpisode, locateEpisode, type Template } from './episode-config.ts'
 import { runProductionModel } from './production-model.ts'
 import { page } from './research.ts'
 import { createHash } from 'node:crypto'
 import { episodeOutline, readEpisodeDocuments } from './episode-plan.ts'
+import { readSourcePair } from './source-fetch.ts'
 
 export function configurationSentence(doc: { id: string, sentences: { number: number, text: string }[] } | undefined, pointer: unknown) {
   if (!doc) return
@@ -80,7 +84,9 @@ export async function prepareEpisodeConfiguration(dir: string, call: string, inp
   previous: Template & {configurationOutline?: {fingerprint:string; draft:Outline; refreshed?:boolean}}
   number: number
   brief: string
-}) {
+}, deadline = stageDeadline(productionTimeout())) {
+  deadline.check()
+  const { signal } = deadline
   const { previous, number, brief } = input
   let located: Parameters<typeof compileEpisode>[1]
   try {
@@ -89,11 +95,12 @@ export async function prepareEpisodeConfiguration(dir: string, call: string, inp
       const guide = source.sourceRules?.guide
       if (source.number !== number || (guide !== 'paired' && guide !== 'official_only')) throw Error('分集与已核对的来源不一致')
       try {
-        located = { source, docs: await readEpisodeDocuments(source, page) }
+        located = { source, docs: await readEpisodeDocuments(source, page, undefined, signal) }
       } catch (error) {
+        deadline.check()
         if (!(error instanceof Error) || error.message !== '来源标题未唯一命中目标分集') throw error
-        await new Promise(resolve => setTimeout(resolve, 1000))
-        located = { source, docs: await readEpisodeDocuments(source, page) }
+        await delay(1000, undefined, { signal })
+        located = { source, docs: await readEpisodeDocuments(source, page, undefined, signal) }
       }
     } else {
       const official = new URL(previous.official)
@@ -103,12 +110,18 @@ export async function prepareEpisodeConfiguration(dir: string, call: string, inp
           previous.sourceRules?.guide !== 'wiki-episode' || !Number.isSafeInteger(number) || number < 1) {
         throw Error('尚无可用于自动定位的官方页与分集指南')
       }
-      const [site, recap] = await Promise.all([page(official.href), page(guide.origin + guide.pathname)])
+      const [site, recap] = await readSourcePair(
+        child => page(official.href, child),
+        child => page(guide.origin + guide.pathname, child),
+        signal,
+      )
       located = await locateEpisode(previous, number, site, recap)
     }
   } catch (err) {
+    deadline.check()
     return { tokens: 0, error: err instanceof Error ? err.message : '分集来源定位失败' }
   }
+  deadline.check()
   const narrative = located.docs.find(doc => doc.id.startsWith('guide-')) ?? located.docs[0]
   if (narrative.sentences.length < 4) {
     return { tokens: 0, error: '指南正文不足以定位四个独立剧情节点，需要完整分集文章' }
@@ -131,7 +144,8 @@ export async function prepareEpisodeConfiguration(dir: string, call: string, inp
     const output = await runProductionModel(dir, call, 1, 1, 'configuration', JSON.stringify({
       phase:'cast', title:saved.draft.title, place:saved.draft.place, sceneSlug:saved.draft.sceneSlug, menu, people:previous.people.map(({slug,name})=>({slug,name})),
       portraitSlugs:Object.keys(previous.portraitReferences ?? {}), brief,
-    }))
+    }), deadline)
+    deadline.check()
     try {
       const cast = bindCastEvidence(previous, menu, output.value)
       return {tokens:output.tokens, spec:compileEpisode(previous, located, {...saved.draft,...cast}), documents:located.docs}
@@ -142,7 +156,8 @@ export async function prepareEpisodeConfiguration(dir: string, call: string, inp
   if (saved?.refreshed) return {tokens:0,error:'来源快照连续变化，需重新核对分集来源'}
   const output = await runProductionModel(dir, call, 1, 1, 'configuration', JSON.stringify({
     phase:'outline', brief, title:located.source.guideTitle, sources,
-  }))
+  }), deadline)
+  deadline.check()
   try {
     const guide = sources.find(doc => doc.id.startsWith('guide-')) ?? sources[0]
     const official = sources.find(doc => doc.id.startsWith('official-'))

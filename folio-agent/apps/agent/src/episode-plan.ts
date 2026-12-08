@@ -5,7 +5,7 @@ import { defineTool } from '@earendil-works/pi-durable'
 import { obj } from '@earendil-works/pi-schema'
 import type { CheerioAPI } from 'cheerio'
 import { checkIndependentSources, extractEpisodeSource } from './episode-source-rules.ts'
-import { fetchSourceText } from './source-fetch.ts'
+import { fetchSourceText, readSourcePair } from './source-fetch.ts'
 
 export interface EpisodePlan {
   sourceRules?: SourceRules
@@ -26,8 +26,9 @@ export interface EpisodePlan {
 type Doc = { id: string; sentences: string[] }
 export function episodeSources(
   p: EpisodePlan,
-  page: (url: string) => Promise<CheerioAPI>,
+  page: (url: string, signal?: AbortSignal) => Promise<CheerioAPI>,
   capture?: Awaited<ReturnType<typeof readEpisodeDocuments>>,
+  signal?: AbortSignal,
 ) {
   return defineTool({
     name: 'read_episode_sources',
@@ -35,7 +36,7 @@ export function episodeSources(
       '读取选题指定的官方分集与独立分集资料，校验标题和集号并保存原文句子。',
     parameters: obj({}),
     async execute(_, api) {
-      const docs = capture ?? await readEpisodeDocuments(p, page)
+      const docs = capture ?? await readEpisodeDocuments(p, page, undefined, signal)
       api.output(JSON.stringify(docs))
       return {}
     },
@@ -46,16 +47,19 @@ export async function readEpisodeDocuments(
     EpisodePlan,
     'official' | 'guide' | 'number' | 'sourceNumber' | 'officialTitle' | 'guideTitle' | 'guideParagraphs' | 'sourceRules'
   >,
-  page: (url: string) => Promise<CheerioAPI>,
+  page: (url: string, signal?: AbortSignal) => Promise<CheerioAPI>,
   rawPage = fetchSourceText,
+  signal?: AbortSignal,
 ) {
+  signal?.throwIfAborted()
   if (p.sourceRules?.guide === 'paired') {
     const rules = p.sourceRules
     const number = p.sourceNumber ?? p.number
-    const [official, guide] = await Promise.all([
-      rawPage(p.official).then((raw) => extractEpisodeSource(raw, rules.officialRule, { number, title: p.officialTitle })),
-      rawPage(p.guide).then((raw) => extractEpisodeSource(raw, rules.guideRule, { number, title: p.guideTitle })),
-    ])
+    const [official, guide] = await readSourcePair(
+      child => rawPage(p.official, child).then((raw) => extractEpisodeSource(raw, rules.officialRule, { number, title: p.officialTitle })),
+      child => rawPage(p.guide, child).then((raw) => extractEpisodeSource(raw, rules.guideRule, { number, title: p.guideTitle })),
+      signal,
+    )
     checkIndependentSources(official, guide)
     return [sourceDocument(p.official, official, 'official', p.officialTitle, p.number, number, 'ja'),
       sourceDocument(p.guide, guide, 'guide', p.guideTitle, p.number, number, 'ja')]
@@ -63,13 +67,14 @@ export async function readEpisodeDocuments(
   if (p.sourceRules?.guide === 'official_only') {
     const rules = p.sourceRules
     const number = p.sourceNumber ?? p.number
-    const official = await rawPage(p.official).then((raw) => extractEpisodeSource(raw, rules.officialRule, { number, title: p.officialTitle }))
+    const official = await rawPage(p.official, signal).then((raw) => extractEpisodeSource(raw, rules.officialRule, { number, title: p.officialTitle }))
     return [sourceDocument(p.official, official, 'official', p.officialTitle, p.number, number, 'ja')]
   }
-  const [site, wiki] = await Promise.all([
-    page(p.official),
-    page(p.guide.split('#')[0]),
-  ])
+  const [site, wiki] = await readSourcePair(
+    child => page(p.official, child),
+    child => page(p.guide.split('#')[0], child),
+    signal,
+  )
   const bebop = !p.sourceRules && p.official === "https://www.cowboy-bebop.net/story/"
   const fromTbs = new URL(p.official).hostname === 'www.tbs.co.jp'
   const film = !p.sourceRules && p.official === 'https://lookback-anime.com/'

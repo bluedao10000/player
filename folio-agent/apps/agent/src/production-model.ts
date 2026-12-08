@@ -1,12 +1,11 @@
 import { join } from 'node:path'
-import { BACKGROUND_CONTEXT as ctx } from '@earendil-works/chord/context'
 import { createModels } from '@earendil-works/pi-ai/models'
 import {
-  Harness,
   AssistantEntry,
   createRegistry,
 } from '@earendil-works/pi-durable'
-import { openNodeSqliteStorage } from '@earendil-works/pi-durable/storage/sqlite/node'
+import { productionTimeout } from './agent-config.ts'
+import { closeStageHarness, openStageHarness, stageDeadline } from './stage-deadline.ts'
 import { submitContentStep } from './durable-content.ts'
 import { registerDurableContent } from './content-provider.ts'
 import { extractionPrompt } from './story-extraction.ts'
@@ -21,27 +20,31 @@ export async function runProductionModel(
   attempt: number,
   stage: 'planning' | 'configuration' | 'source_rule' | 'story',
   input: string,
+  deadline = stageDeadline(productionTimeout()),
 ) {
+  deadline.check()
+  const { context: ctx, signal } = deadline
   // Keep the persisted SQLite and request identities for existing production jobs.
   const phase = stage === 'configuration' ? JSON.parse(input).phase : undefined
   const indexedConfiguration = stage === 'configuration' && Array.isArray(JSON.parse(input).sources?.[0]?.sentences)
   const name = `editor-${id}-${round}-${attempt}-${stage}`
-  if (active.has(name)) throw Error('任务正在执行')
-  active.add(name)
+  const path = join(dir, name + '.sqlite')
+  if (active.has(path)) throw Error('任务正在执行')
+  active.add(path)
   try {
     const models = createModels()
-    const refs = registerDurableContent(models, id, stage, 'plan', true)
-    const storage = await openNodeSqliteStorage(join(dir, name + '.sqlite'))
-    const harness = await Harness.open(
-      storage,
+    const refs = registerDurableContent(models, id, stage, 'plan', true, signal)
+    const harness = await openStageHarness(
+      path,
       {
         models,
         registry: createRegistry(),
         settings: { retry: { maxRetries: 1 } },
       },
-      ctx,
+      deadline,
     )
     try {
+      deadline.check()
       const root = await harness.root(ctx, {
         agent: {
           model: refs.generate,
@@ -50,6 +53,7 @@ export async function runProductionModel(
           maxTurns: 1,
         },
       })
+      deadline.check()
       harness.resume()
       const result = await submitContentStep(harness, root, models, {model:refs.generate}, name,
               (stage === 'story' ? extractionPrompt : stage === 'source_rule' ? sourceRulePrompt : stage === 'configuration'
@@ -81,11 +85,15 @@ export async function runProductionModel(
       if (!text || msg.stopReason === 'length')
         throw Error('内容模型未返回完整结果，终止原因：' + msg.stopReason)
       const value = JSON.parse(text.replace(/^`{3}(?:json)?\s*|\s*`{3}$/g, ''))
+      deadline.check()
       return { value, model: msg.model, tokens: msg.usage?.totalTokens }
     } finally {
-      await harness.close(ctx)
+      await closeStageHarness(path, harness, deadline)
     }
+  } catch (error) {
+    deadline.check()
+    throw error
   } finally {
-    active.delete(name)
+    active.delete(path)
   }
 }

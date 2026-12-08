@@ -7,6 +7,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createModels } from '@earendil-works/pi-ai/models'
 import { contentProvider } from '../src/content-provider.ts'
+import { createAdmission } from '../src/admission.ts'
+import { closeAgentListener } from '../src/agent-http.ts'
 import {
   profile,
   modelJSON,
@@ -14,6 +16,8 @@ import {
   openUsage,
   pendingUsage,
   acknowledgeUsage,
+  configureVisionCount,
+  waitForStreamUsage,
 } from '../src/model-api.ts'
 
 test('Pi transports and image/vision calls retain independent, replayable provider receipts', async (t) => {
@@ -295,4 +299,378 @@ test('media HTTP errors retain actionable diagnostics without echoing private in
   assert.equal(failure(429,{code:'insufficient_quota'}).action,'inspect')
   assert.equal(failure(429,{}).action,'retry')
   assert.equal(failure(503,{}).action,'retry')
+})
+
+const { closeUsage } = await import('../src/model-api.ts')
+const { createVisionCountClient } = await import('../src/episode-vision-count.ts')
+const sse = value => 'data: ' + JSON.stringify(value) + '\n\n'
+const completeFrame = sse({ type: 'response.completed', response: {
+  id: 'response-known', model: 'provider-model', usage: { input_tokens: 7, output_tokens: 5, total_tokens: 12 },
+} })
+const contentBody = '{"model":"fixture","input":[{"role":"user","content":[]}]}'
+
+function setEnv(t, values) {
+  for (const [key, value] of Object.entries(values)) {
+    const saved = process.env[key]
+    t.after(() => saved === undefined ? delete process.env[key] : process.env[key] = saved)
+    process.env[key] = value
+  }
+}
+
+async function loopback(t, handler) {
+  const server = createServer(handler)
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  t.after(() => new Promise(resolve => { server.close(resolve); server.closeAllConnections() }))
+  return { server, base: 'http://127.0.0.1:' + server.address().port }
+}
+
+async function budgetFixture(t) {
+  const dir = await mkdtemp(join(tmpdir(), 'folio-budget-fixture-'))
+  openUsage(dir)
+  t.after(async () => { closeUsage(); await rm(dir, { recursive: true, force: true }) })
+  const calls = []
+  const budget = { reserveStatus: 200, settleStatus: 200 }
+  const { base } = await loopback(t, async (req, res) => {
+    let raw = ''
+    for await (const bytes of req) raw += bytes
+    calls.push({ path: req.url, headers: req.headers, body: JSON.parse(raw) })
+    res.writeHead(req.url === '/reserve' ? budget.reserveStatus : budget.settleStatus).end('"fixture-owner"')
+  })
+  setEnv(t, { EPISODE_CALL_BUDGET: 'required', EPISODE_BUDGET_URL: base })
+  const meta = { purpose: 'content', account: 'fixture', base: 'https://provider.example/v1',
+    model: 'requested', subject: 'research:fixture', operation: 'write' }
+  const warnings = []
+  t.mock.method(console, 'warn', (...args) => warnings.push(args))
+  return { dir, calls, budget, meta, warnings }
+}
+
+function assertDeliveries(rows, outcome, usage, extra = {}) {
+  assert.equal(rows.length, 2)
+  const [start, final] = rows
+  assert.notEqual(start.event_id, final.event_id)
+  assert.equal(start.event.id, final.event.id)
+  assert.equal(start.event.outcome, 'started')
+  assert.equal(final.event.outcome, outcome)
+  assert.deepEqual(final.event.usage, usage)
+  for (const [key, val] of Object.entries(extra)) assert.equal(final.event[key], val)
+  return final.event.id
+}
+
+test('terminal SSE persists authoritative delivery and publishes once when settlement responds 503 or rejects', async t => {
+  const { dir, calls, budget, meta, warnings } = await budgetFixture(t)
+  const native = globalThis.fetch
+  const timeout = new DOMException('fixture timeout', 'TimeoutError')
+  let mode = 'http'
+  const attempted = []
+  budget.settleStatus = 503
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    if (String(url).startsWith(meta.base)) {
+      return new Response(completeFrame, { headers: { 'x-request-id': 'request-known' } })
+    }
+    if (String(url).endsWith('/settle')) {
+      attempted.push(JSON.parse(init.body))
+      assert.ok(init.signal instanceof AbortSignal)
+      if (mode === 'rejected') throw new TypeError('fixture budget transport')
+      if (mode === 'timeout') throw timeout
+    }
+    return native(url, init)
+  })
+  for (const outcome of ['http', 'rejected', 'timeout']) {
+    mode = outcome
+    const observed = []
+    const response = await streamFetch(meta, receipt => observed.push(receipt))(meta.base + '/responses', { method: 'POST', body: contentBody })
+    await assert.rejects(response.text(), outcome === 'http' ? /结算失败/ : outcome === 'timeout' ? timeout : /budget transport/)
+    const rows = pendingUsage()
+    const callId = assertDeliveries(rows, 'ok', { input_tokens: 7, output_tokens: 5, total_tokens: 12 },
+      { response: 'response-known', request: 'request-known', status: 200, resolved: 'provider-model' })
+    assert.deepEqual(warnings.at(-1), ['[agent] usage settlement failed', { callId }])
+    assert.equal(observed.length, 1)
+    assert.equal(observed[0].id, callId)
+    openUsage(dir)
+    assert.deepEqual(pendingUsage(), rows)
+    acknowledgeUsage(rows.map(row => row.event_id))
+  }
+  assert.equal(calls.filter(call => call.path === '/reserve').length, 3)
+  assert.equal(calls.filter(call => call.path === '/settle').length, 1)
+  assert.deepEqual(attempted.map(row => row.tokens), [12, 12, 12])
+})
+
+test('cancel during delayed terminal settlement shares the same rejected finalizer without a second callback', async t => {
+  const { dir, calls, meta, warnings } = await budgetFixture(t)
+  const pending = Promise.withResolvers()
+  const settling = Promise.withResolvers()
+  const failure = new Error('delayed settlement rejection')
+  const native = globalThis.fetch
+  let issued = 0, cancelCalls = 0
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    if (String(url).endsWith('/settle')) {
+      issued++
+      settling.resolve(JSON.parse(init.body))
+      return pending.promise
+    }
+    if (String(url).startsWith(meta.base)) return new Response(new ReadableStream({
+      start(controller) { controller.enqueue(Buffer.from(completeFrame)) },
+      cancel() { cancelCalls++ },
+    }))
+    return native(url, init)
+  })
+  const callbacks = []
+  const response = await streamFetch(meta, receipt => callbacks.push(receipt))(meta.base + '/responses', { method: 'POST', body: contentBody })
+  assert.equal((await settling.promise).tokens, 12)
+  const canceled = response.body.cancel('fixture disconnect')
+  const rejected = assert.rejects(canceled, failure)
+  pending.reject(failure)
+  await rejected
+  const rows = pendingUsage()
+  assertDeliveries(rows, 'ok', { input_tokens: 7, output_tokens: 5, total_tokens: 12 }, { response: 'response-known' })
+  assert.equal(callbacks.length, 1)
+  assert.equal(issued, 1)
+  assert.equal(warnings.length, 1)
+  assert.equal(cancelCalls, 1)
+  assert.deepEqual(calls.map(row => row.path), ['/reserve'])
+  openUsage(dir)
+  assert.deepEqual(pendingUsage(), rows)
+})
+
+test('authoritative EOF, provider or HTTP failure and unknown stream exits settle once with the right usage', async t => {
+  const { calls, budget, meta, warnings } = await budgetFixture(t)
+  const native = globalThis.fetch
+  const receipt = { input_tokens: 7, output_tokens: 5, total_tokens: 12 }
+  const transportFailure = new Error('provider fetch failure')
+  const readFailure = new Error('provider read failure')
+  const provisional = sse({ id: 'provisional', model: 'provider-model', usage: receipt })
+  let provider
+  t.mock.method(globalThis, 'fetch', (url, init) =>
+    String(url).startsWith(meta.base) ? Promise.resolve().then(provider) : native(url, init))
+  const failures = [
+    ['terminal-at-eof', () => new Response(completeFrame.trimEnd()), 'ok', receipt, 12, 1],
+    ['terminal-failed', () => new Response(sse({ type: 'response.failed', response: { usage: receipt } })), 'provider_error', receipt, 12, 1],
+    ['error-event', () => new Response(sse({ type: 'error', code: 'server_error', message: 'unavailable' })), 'provider_error', undefined, null, 1],
+    ['truncated', () => new Response(provisional), 'unknown', undefined, null, 0],
+    ['http', () => Response.json({ id: 'http-error', usage: receipt }, { status: 500 }), 'http_error', receipt, 12, 0],
+    ['bodyless', () => new Response(null, { status: 204 }), 'unknown', undefined, null, 0],
+    ['read', () => new Response(new ReadableStream({ start(controller) { controller.error(readFailure) } })), 'unknown', undefined, null, 0, readFailure],
+    ['fetch', () => { throw transportFailure }, 'unknown', undefined, null, 0, transportFailure],
+  ]
+  for (const [name, serve, outcome, usage, tokens, callbacks, error] of failures) {
+    provider = serve
+    budget.settleStatus = error ? 503 : 200
+    const published = []
+    const dispatch = async () => {
+      const response = await streamFetch(meta, data => published.push(data))(meta.base + '/responses', { method: 'POST', body: contentBody })
+      if (response.body) await response.text()
+    }
+    if (error) await assert.rejects(dispatch(), reason => reason === error, name)
+    else await dispatch()
+    const rows = pendingUsage()
+    assertDeliveries(rows, outcome, usage)
+    assert.equal(published.length, callbacks)
+    assert.deepEqual(calls.slice(-2).map(row => row.path), ['/reserve', '/settle'])
+    assert.equal(calls.at(-1).body.tokens, tokens)
+    acknowledgeUsage(rows.map(row => row.event_id))
+  }
+  assert.equal(calls.length, failures.length * 2)
+  assert.equal(warnings.length, 2)
+})
+
+test('decoder failure writes unknown usage and releases the stage drain', { timeout: 5000 }, async t => {
+  const { calls, meta } = await budgetFixture(t)
+  const nativeFetch = globalThis.fetch
+  const nativeDecode = TextDecoder.prototype.decode
+  const bytes = Buffer.from(completeFrame)
+  const failure = new Error('fixture decoder failure')
+  const canceled = []
+  t.mock.method(TextDecoder.prototype, 'decode', function (input, options) {
+    if (input === bytes) throw failure
+    return nativeDecode.call(this, input, options)
+  })
+  t.mock.method(globalThis, 'fetch', (url, init) => String(url).startsWith(meta.base)
+    ? Promise.resolve(new Response(new ReadableStream({
+      start(controller) { controller.enqueue(bytes) },
+      cancel(reason) { canceled.push(reason) },
+    })))
+    : nativeFetch(url, init))
+
+  const signal = new AbortController().signal
+  const admission = createAdmission(1, 1)
+  const release = admission.tryAcquire('producer')
+  assert.ok(release)
+  const dispatch = async () => {
+    try {
+      const response = await streamFetch(meta, () => assert.fail('unknown usage was published'), signal)(
+        meta.base + '/responses', { method: 'POST', body: contentBody })
+      await response.text()
+    } finally {
+      await waitForStreamUsage(signal)
+      release()
+    }
+  }
+  await Promise.all([assert.rejects(dispatch(), reason => reason === failure), admission.waitForIdle()])
+  assert.deepEqual(canceled, [failure])
+  assertDeliveries(pendingUsage(), 'unknown', undefined, { status: 200 })
+  assert.deepEqual(calls.map(row => row.path), ['/reserve', '/settle'])
+  assert.equal(calls.at(-1).body.tokens, null)
+})
+
+test('failure to append a terminal delivery reaches the stream consumer', async t => {
+  const { dir, meta } = await budgetFixture(t)
+  const native = globalThis.fetch
+  t.mock.method(globalThis, 'fetch', (url, init) => {
+    if (String(url).endsWith('/settle')) closeUsage()
+    return String(url).startsWith(meta.base) ? Promise.resolve(new Response(completeFrame)) : native(url, init)
+  })
+  let published = 0
+  const response = await streamFetch(meta, () => { published++ })(meta.base + '/responses', { method: 'POST', body: contentBody })
+  await assert.rejects(response.text(), /outbox is closed/)
+  assert.equal(published, 0)
+  openUsage(dir)
+  assert.equal(pendingUsage().length, 1)
+})
+
+test('budgeted vision reserves from a private keyed count or conservatively falls back without leaking credentials', async t => {
+  const { meta, calls, budget } = await budgetFixture(t)
+  const serviceKey = 'z'.repeat(32)
+  const native = globalThis.fetch
+  const counted = []
+  let mode = 'counted'
+  const { server, base } = await loopback(t, (req, res) => {
+    counted.push({ path: req.url, headers: req.headers })
+    if (mode === 'redirect') res.writeHead(302, { Location: '/must-not-follow' }).end()
+    else res.end(JSON.stringify({ input_tokens: mode === 'invalid' ? '42' : 42 }))
+  })
+  const requests = []
+  const count = createVisionCountClient(server.address(), serviceKey, (url, init) => {
+    assert.equal(url, base + '/internal/episode-vision-input-count')
+    assert.equal(init.redirect, 'error')
+    if (mode === 'timeout') return Promise.reject(new DOMException('fixture count timeout', 'TimeoutError'))
+    return native(url, init)
+  })
+  t.mock.method(globalThis, 'fetch', (url, init) => {
+    if (!String(url).startsWith(meta.base)) return native(url, init)
+    requests.push(init)
+    return Promise.resolve(Response.json({ id: 'actual', usage: { total_tokens: 14 } }))
+  })
+  const model = (visionProvider, client = count, enabled = true) => modelJSON({
+    ...meta, purpose: 'vision', visionProvider, subject: 'media:fixture', operation: 'review',
+  }, meta.base + '/responses', { method: 'POST', headers: { Authorization: 'Bearer provider-only' }, body: contentBody },
+  undefined, { countClient: client, countEnabled: () => enabled })
+  for (const value of ['counted', 'invalid', 'redirect', 'timeout']) {
+    mode = value
+    await model('openai')
+  }
+  await model('deepseek')
+  const missing = createVisionCountClient(server.address(), undefined)
+  assert.equal(missing, undefined)
+  await model('openai', null)
+  await model('openai', count, false)
+  assert.deepEqual(calls.filter(row => row.path === '/reserve').map(row => row.body.allowance),
+    [42 + 1024 + 128, 16000, 16000, 16000, 16000, 16000, 16000])
+  assert.equal(counted.length, 3)
+  assert.ok(counted.every(row => row.headers['x-folio-agent-token'] === serviceKey
+    && row.headers['content-type'] === 'application/json' && !row.headers.authorization))
+  assert.ok(requests.every(init => new Headers(init.headers).get('authorization') === 'Bearer provider-only'
+    && !new Headers(init.headers).has('x-folio-agent-token')))
+  assert.doesNotMatch(JSON.stringify([calls, pendingUsage()]), new RegExp(serviceKey))
+  budget.reserveStatus = 403
+  const before = requests.length
+  await assert.rejects(model('openai', null), /403/)
+  assert.equal(requests.length, before)
+  assert.equal(calls.at(-1).path, '/reserve')
+})
+
+test('listener shutdown aborts an in-flight self-count and a draining review reserves the full amount', { timeout: 5000 }, async t => {
+  const { meta, calls } = await budgetFixture(t)
+  const native = globalThis.fetch
+  const started = Promise.withResolvers()
+  let countRequests = 0
+  let listeningAtAbort
+  const { server } = await loopback(t, () => { started.resolve() })
+  configureVisionCount(createVisionCountClient(server.address(), 'z'.repeat(32), (url, init) => {
+    countRequests++
+    init.signal.addEventListener('abort', () => { listeningAtAbort = server.listening }, { once: true })
+    return native(url, init)
+  }))
+  t.after(() => configureVisionCount(undefined))
+  t.mock.method(globalThis, 'fetch', (url, init) => String(url).startsWith(meta.base)
+    ? Promise.resolve(Response.json({ usage: { total_tokens: 14 } }))
+    : native(url, init))
+
+  const model = () => modelJSON({ ...meta, purpose: 'vision', visionProvider: 'openai', subject: 'media:fixture', operation: 'review' },
+    meta.base + '/responses', { method: 'POST', body: contentBody }, undefined, { countEnabled: () => true })
+  const review = (async () => { await model(); await model() })()
+  await Promise.race([started.promise, review.then(() => assert.fail('review finished before the count started'))])
+  await Promise.all([closeAgentListener(server), review])
+  assert.equal(listeningAtAbort, true)
+  assert.equal(countRequests, 1)
+  assert.deepEqual(calls.filter(row => row.path === '/reserve').map(row => row.body.allowance), [16000, 16000])
+})
+
+test('count self-client normalizes wildcard and IPv6 binds and skips concrete public addresses', async () => {
+  const urls = []
+  const transport = async (url, init) => {
+    urls.push(url)
+    assert.ok(init.signal instanceof AbortSignal)
+    return Response.json({ input_tokens: 8 })
+  }
+  for (const [address, family] of [['0.0.0.0', 'IPv4'], ['::', 'IPv6'], ['fd00::2', 'IPv6'], ['100.96.0.2', 'IPv4']]) {
+    assert.equal(await createVisionCountClient({ address, family, port: 52991 }, 'x'.repeat(32), transport)('{}'), 8)
+  }
+  assert.deepEqual(urls, ['127.0.0.1', '[::1]', '[fd00::2]', '100.96.0.2']
+    .map(host => 'http://' + host + ':52991/internal/episode-vision-input-count'))
+  assert.equal(createVisionCountClient({ address: '8.8.8.8', port: 52991, family: 'IPv4' }, 'x'.repeat(32)), undefined)
+})
+
+test('stream dispatch combines Request and stage signals with reserve, while settlement has its own timeout', async t => {
+  const { meta, calls } = await budgetFixture(t)
+  const native = globalThis.fetch
+  let providerCalls = 0
+  const stage = new AbortController()
+  const requestSignal = new AbortController()
+  const initialized = new AbortController()
+  let abortOnReserve = false
+  let reserved
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    if (String(url).startsWith(meta.base) || url instanceof Request) {
+      providerCalls++
+      const signal = init.signal
+      assert.ok(signal instanceof AbortSignal)
+      assert.notEqual(signal, requestSignal.signal)
+      assert.notEqual(signal, stage.signal)
+      return new Response(new ReadableStream({}))
+    }
+    if (String(url).endsWith('/reserve')) {
+      reserved = init.signal
+      const result = await native(url, init)
+      if (abortOnReserve) return {
+        ok: true,
+        async json() {
+          const owner = await result.json()
+          stage.abort(new Error('deadline before provider'))
+          return owner
+        },
+      }
+      return result
+    }
+    assert.notEqual(init.signal, reserved)
+    assert.equal(init.signal.aborted, false)
+    return native(url, init)
+  })
+  const dispatch = streamFetch(meta, undefined, stage.signal)
+  const req = new Request(meta.base + '/responses', { signal: requestSignal.signal })
+  const response = await dispatch(req, { method: 'POST', body: contentBody, signal: initialized.signal })
+  const failure = assert.rejects(response.text(), /request canceled/)
+  requestSignal.abort(new Error('request canceled'))
+  await failure
+  assert.equal(reserved.aborted, true)
+  assert.equal(calls.at(-1).body.tokens, null)
+  assert.equal(providerCalls, 1)
+
+  abortOnReserve = true
+  await assert.rejects(dispatch(meta.base + '/responses', { method: 'POST', body: contentBody }), /deadline before provider/)
+  assert.equal(providerCalls, 1)
+  assert.equal(calls.at(-1).body.tokens, null)
+  const previous = calls.length
+  await assert.rejects(dispatch(meta.base + '/responses', { method: 'POST', body: contentBody }), /deadline before provider/)
+  assert.equal(calls.length, previous)
 })

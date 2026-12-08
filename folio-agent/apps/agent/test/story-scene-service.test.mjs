@@ -113,3 +113,61 @@ test('a changed candidate, reviewer policy, or unbound historical conversation r
   assert.equal(bindScenePhase(state,stage,receipt('Draft B','check')),changed)
   assert.notEqual(bindScenePhase({wholePhases:{[stage]:1}},stage,first),stage)
 })
+
+test('a full scene pool still joins, detects conflict and keeps disconnected work until it settles', async t => {
+  const { createAdmission } = await import('../src/admission.ts')
+  const { mkdtemp, readdir, rm } = await import('node:fs/promises')
+  const { tmpdir } = await import('node:os')
+  const { join } = await import('node:path')
+  const dir = await mkdtemp(join(tmpdir(), 'folio-scene-admission-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const admission = createAdmission(1, 1)
+  const token = 't'.repeat(32)
+  const hold = Promise.withResolvers()
+  const began = Promise.withResolvers()
+  let calls = 0
+  const deadlines = []
+  const handler = storySceneHandler(dir, async (_dir, _input, _digest, _register, deadline) => {
+    deadlines.push(deadline)
+    if (++calls === 1) {
+      began.resolve()
+      return hold.promise
+    }
+    if (calls === 2) throw new Error('fixture')
+    return { ok: true }
+  }, admission, 2000)
+  const server = createServer((req, res) => handler(req, res, token))
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
+  t.after(() => new Promise(resolve => { server.close(resolve); server.closeAllConnections() }))
+  const endpoint = 'http://127.0.0.1:' + server.address().port
+  const body = { sessionId: randomUUID(), turnId: randomUUID(), branchId: randomUUID(), version: 1,
+    revision: 0, work: 'work', question: 'Continue?', state: { b: 2, a: 1 }, cards: [] }
+  const post = (input, signal) => fetch(endpoint, { method: 'POST', headers: { Authorization: 'Bearer ' + token }, body: JSON.stringify(input), signal })
+  const client = new AbortController()
+  const first = post(body, client.signal)
+  const disconnected = assert.rejects(first, { name: 'AbortError' })
+  await began.promise
+  const second = post({ ...body, state: { a: 1, b: 2 } })
+  const conflict = await post({ ...body, question: 'Different?' })
+  assert.equal(conflict.status, 409)
+  assert.deepEqual(await conflict.json(), { error: 'scene_conflict' })
+  const busy = await post({ ...body, turnId: randomUUID() })
+  assert.equal(busy.status, 429)
+  assert.equal(busy.headers.get('retry-after'), '2')
+  assert.equal(busy.headers.get('cache-control'), 'no-store')
+  assert.deepEqual(await busy.json(), { error: 'busy' })
+  assert.deepEqual(await readdir(dir), [])
+  client.abort()
+  await disconnected
+  const third = post(body)
+  // Keep the shared execution pending until the third request is dispatched.
+  assert.equal((await post({ ...body, revision: 1 })).status, 409)
+  hold.resolve({ ok: true })
+  for (const result of await Promise.all([second, third])) assert.deepEqual(await result.json(), { ok: true })
+  assert.equal(calls, 1)
+  assert.equal((await post(body)).status, 503)
+  assert.equal((await post(body)).status, 200)
+  assert.equal(calls, 3)
+  assert.equal(new Set(deadlines).size, 3)
+  await admission.waitForIdle()
+})

@@ -8,7 +8,7 @@ import { openAICompletionsApi } from '@earendil-works/pi-ai/api/openai-completio
 import { contentConfig } from './content-config.ts'
 import { streamFetch, type ModelCallReceipt } from './model-api.ts'
 
-export function contentProvider(run: string, phase: string, scope = 'research', structured = false, onReceipt?: (receipt: ModelCallReceipt) => void) {
+export function contentProvider(run: string, phase: string, scope = 'research', structured = false, onReceipt?: (receipt: ModelCallReceipt) => void, stageSignal?: AbortSignal) {
   const p = contentConfig()
   const deepseek = p.connection === 'deepseek'
   const native = deepseek ? deepseekProvider() : openaiProvider()
@@ -32,9 +32,10 @@ export function contentProvider(run: string, phase: string, scope = 'research', 
   })
   const transports = new Map(models.map(({id}) => [id, streamFetch({
     ...p, model: id, subject: scope + ':' + run, operation: phase,
-  }, onReceipt)]))
+  }, onReceipt, stageSignal)]))
   const transport = <T extends StreamOptions>(id: string, options?: T) => ({
     ...options,
+    ...(stageSignal && { signal: options?.signal ? AbortSignal.any([stageSignal, options.signal]) : stageSignal }),
     fetch: transports.get(id)!,
     ...(p.gateway && (id === 'volcengine/kimi-k3.1-pro' || id === 'volcengine/deepseek-v4.1-flash') ? {
       onPayload: async (payload: unknown, selected: Parameters<NonNullable<StreamOptions['onPayload']>>[1]) => ({
@@ -58,9 +59,9 @@ export function contentProvider(run: string, phase: string, scope = 'research', 
 // only from the operator's unchanged legacy settings. New checkpoints also
 // bind the endpoint, protocol and billing account, including on compatible
 // hosts that deliberately expose identical model names. Keys may be rotated.
-export function registerDurableContent(models: MutableModels, run: string, phase: string, scope: string, structured = false) {
+export function registerDurableContent(models: MutableModels, run: string, phase: string, scope: string, structured = false, stageSignal?: AbortSignal) {
   const config = contentConfig()
-  const provider = contentProvider(run, phase, scope, structured)
+  const provider = contentProvider(run, phase, scope, structured, undefined, stageSignal)
   const identity = [config.connection, config.base, config.protocol, config.account]
   const route = config.connection + '@' + createHash('sha256').update(JSON.stringify(identity)).digest('hex').slice(0,24)
   const allowLegacy = provider.id === 'openai' && !process.env.CONTENT_AI_PROVIDER

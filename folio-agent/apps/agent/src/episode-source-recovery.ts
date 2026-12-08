@@ -1,3 +1,4 @@
+import { leaseCliState } from './sqlite-runtime.ts'
 import { normalizedTitle } from './episode-source-rules.ts'
 import { readFileSync, existsSync, writeFileSync, renameSync } from 'node:fs'
 import { createHash, randomUUID } from 'node:crypto'
@@ -10,6 +11,7 @@ import { contentProvider } from './content-provider.ts'
 import { officialOpenAIConfig } from './content-config.ts'
 import { modelJSON, openUsage } from './model-api.ts'
 import { validateEpisodeSourceProposal } from './episode-source-task.ts'
+import { parseStateConfig } from './agent-config.ts'
 
 import { discoverRegisteredCandidates } from './episode-source-candidates.ts'
 import { guideBodySelectors, linkedGuideIdentity, siblingOfficial } from './episode-source-discovery.ts'
@@ -29,12 +31,14 @@ const domains = [...new Set([...input.domains,...guideDomains])]
 const stateDir = process.env.AGENT_DB_PATH ? dirname(process.env.AGENT_DB_PATH) : '/state'
 const sourceIdentity = createHash('sha256').update(JSON.stringify([input.work,input.target,input.sample,Boolean(input.alternateGuide)])).digest('hex')
 const ruleCache = join(stateDir, 'source-rule-' + sourceIdentity + '.json')
+let writableDir: string | undefined
+const writableState = () => writableDir ??= leaseCliState(parseStateConfig(process.env, undefined, '/state'))
 let usageOpen = false
 let tokens: number | null = 0
 let sourcePairReady = false
 function ensureUsage() {
   if (!usageOpen) {
-    openUsage(stateDir)
+    openUsage(writableState())
     usageOpen = true
   }
 }
@@ -59,9 +63,10 @@ async function ask(operation: string, prompt: string, search: boolean) {
     // Compatible chat APIs have no Responses retrieval endpoint. Preserve a
     // local copy for the same source pair and revalidate it on every reuse.
     if (responseId) {
-      const pending = ruleCache + '.' + randomUUID()
+      const cache = join(writableState(), 'source-rule-' + sourceIdentity + '.json')
+      const pending = cache + '.' + randomUUID()
       writeFileSync(pending, JSON.stringify({ responseId, value }), { mode: 0o600 })
-      renameSync(pending, ruleCache)
+      renameSync(pending, cache)
     }
     return value
   }
@@ -194,8 +199,10 @@ async function recover() {
   }
   sourcePairReady = !hint
   if (!hint && !index && !usableDiscovery(cached)) {
-    writeFileSync(cache + '.' + input.call, JSON.stringify(found), { mode: 0o600 })
-    renameSync(cache + '.' + input.call, cache)
+    const destination = join(writableState(), 'source-discovery-' + sourceIdentity + '.json')
+    const pending = destination + '.' + randomUUID()
+    writeFileSync(pending, JSON.stringify(found), { mode: 0o600 })
+    renameSync(pending, destination)
   }
   const target = { ...input.target }
   const adjacent = { ...input.sample }

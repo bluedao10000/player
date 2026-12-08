@@ -1,9 +1,7 @@
 // Pipe a knowledge story-sources JSON array to this command, then send its one
 // candidate to knowledge story-propose. SQLite restores an identical model step.
 import { createHash } from 'node:crypto'
-import { mkdir } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
-import { homedir } from 'node:os'
+import { leaseCliState } from './sqlite-runtime.ts'
 import { openUsage, profile } from './model-api.ts'
 import { runProductionModel } from './production-model.ts'
 import { bindExtraction, extractionInput, promptVersion } from './story-extraction.ts'
@@ -21,8 +19,7 @@ const target={domain,subject,predicate,key,...(object && {object})}
 const task=JSON.stringify(extractionInput(sources,target))
 const model=profile('content').model
 const id=createHash('sha256').update(JSON.stringify([promptVersion,model,task])).digest('hex')
-const dir=dirname(process.env.AGENT_DB_PATH??join(homedir(),'.local/share/folio/agent.sqlite'))
-await mkdir(dir,{recursive:true})
+const dir=leaseCliState()
 openUsage(dir)
 const completed=await runProductionModel(dir,id,1,1,'story',task)
 console.log(JSON.stringify(bindExtraction(sources,target,completed.value,completed.model)))

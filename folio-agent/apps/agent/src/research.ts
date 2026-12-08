@@ -1,6 +1,5 @@
 import { createHash } from 'node:crypto'
 import { join } from 'node:path'
-import { BACKGROUND_CONTEXT as ctx } from '@earendil-works/chord/context'
 import { createModels } from '@earendil-works/pi-ai/models'
 import { submitContentStep } from './durable-content.ts'
 import { registerDurableContent } from './content-provider.ts'
@@ -9,13 +8,13 @@ import {
   createRegistry,
   defineExtension,
   defineTool,
-  Harness,
   ToolResultEntry,
 } from '@earendil-works/pi-durable'
-import { openNodeSqliteStorage } from '@earendil-works/pi-durable/storage/sqlite/node'
+import { researchTimeout } from './agent-config.ts'
+import { closeStageHarness, openStageHarness, stageDeadline } from './stage-deadline.ts'
 import { obj } from '@earendil-works/pi-schema'
 import { load } from 'cheerio'
-import { fetchSourceText } from './source-fetch.ts'
+import { fetchSourceText, readSourcePair } from './source-fetch.ts'
 import { resolveBeats } from './bebop-scope.ts'
 
 import {
@@ -29,18 +28,18 @@ const guide = 'https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes'
 const titles = ['Asteroid Blues', 'Stray Dog Strut', 'Honky Tonk Women']
 const normalized = (s: string) => s.replace(/\s+/g, ' ').trim()
 
-export async function page(url: string) {
-  return load(await fetchSourceText(url))
+export async function page(url: string, signal?: AbortSignal) {
+  return load(await fetchSourceText(url, signal))
 }
 
-const sourceTool = (first: number, last: number) =>
+const sourceTool = (first: number, last: number, signal: AbortSignal) =>
   defineTool({
     name: 'read_bebop_episode_sources',
     description:
       '联网读取 1998 TV 版选定集数的官方分集页和补充分集资料，返回有定位和摘要指纹的原文。',
     parameters: obj({}),
     async execute(_, api) {
-      const [site, wiki] = await Promise.all([page(official), page(guide)])
+      const [site, wiki] = await readSourcePair(child => page(official, child), child => page(guide, child), signal)
       const documents = titles.slice(first - 1, last).flatMap((title, i) => {
         const ep = i + first
         const box = site('.storybox').filter(
@@ -94,35 +93,33 @@ export async function research(
   run: string,
   phase: string,
   catalog: string,
+  deadline = stageDeadline(researchTimeout()),
 ) {
-  if (busy.has(run)) throw Error('取证会话正在执行')
-  busy.add(run)
+  deadline.check()
+  const { context: ctx, signal } = deadline
+  const path = join(dir, 'research-' + run + '.sqlite')
+  if (busy.has(path)) throw Error('取证会话正在执行')
+  busy.add(path)
   try {
     const models = createModels()
     const registry = createRegistry()
     const { source_documents, ...selection } = JSON.parse(catalog)
     const third = selection.first_episode === 3
     const plan: EpisodePlan | undefined = selection.plan
-    const refs = registerDurableContent(models, run, phase, 'research', Boolean(plan) && phase === 'write')
+    const refs = registerDurableContent(models, run, phase, 'research', Boolean(plan) && phase === 'write', signal)
     const captured = plan && Array.isArray(source_documents) && source_documents.length === 2
       ? source_documents
       : undefined
     if (phase === 'collect' && captured) return { model: refs.generate.modelId, documents: captured }
     const collect = plan
-      ? episodeSources(plan, page)
-      : sourceTool(third ? 3 : 1, third ? 3 : 2)
+      ? episodeSources(plan, page, undefined, signal)
+      : sourceTool(third ? 3 : 1, third ? 3 : 2, signal)
     registry.install(
       defineExtension({ name: 'episode-research', tools: [collect] }),
     )
-    const storage = await openNodeSqliteStorage(
-      join(dir, 'research-' + run + '.sqlite'),
-    )
-    const harness = await Harness.open(
-      storage,
-      { models, registry, settings: { retry: { maxRetries: 1 } } },
-      ctx,
-    )
+    const harness = await openStageHarness(path, { models, registry, settings: { retry: { maxRetries: 1 } } }, deadline)
     try {
+      deadline.check()
       const root = await harness.root(ctx, {
         agent: {
           model: refs.generate,
@@ -131,7 +128,8 @@ export async function research(
         },
       })
       const existingReview = await root.commit(tx => tx.submissionByRequest(root.id, 'check-sources'), ctx)
-      if (existingReview) registerDurableContent(models, run, 'review', 'research', Boolean(plan))
+      deadline.check()
+      if (existingReview) registerDurableContent(models, run, 'review', 'research', Boolean(plan), signal)
       harness.resume()
       async function documents() {
         const history = await root.entries({}, 24, undefined, ctx)
@@ -181,8 +179,9 @@ export async function research(
           revision_notes: selection.revision_notes,
         } : selection)
       const draft = await submitContentStep(harness, root, models, {model:refs.generate, tools:[]}, 'write', prompt, ctx)
+      deadline.check()
       if (draft.status !== 'done') throw Error('Pi 剧情串联未完成')
-      registerDurableContent(models, run, 'review', 'research', Boolean(plan))
+      registerDurableContent(models, run, 'review', 'research', Boolean(plan), signal)
       const reviewPrompt = plan
         ? '逐段依据上一步的原句复核动作、世界规则和因果，确保每个问题提到的人物以指定中文名出现，有出处的细节才能保留。面向初次观看的读者，自然讲故事，不要点评。不返回引用，只返回 JSON 对象 {"paragraphs":[{"n":1,"text":"…"}]}，按原顺序写完全部段落。'
         : third
@@ -222,11 +221,15 @@ export async function research(
           cites: b.evidence.map(({ id, sentence }) => ({ id, sentence })),
         }
       })
+      deadline.check()
       return { model: msg.model, claims }
     } finally {
-      await harness.close(ctx)
+      await closeStageHarness(path, harness, deadline)
     }
+  } catch (error) {
+    deadline.check()
+    throw error
   } finally {
-    busy.delete(run)
+    busy.delete(path)
   }
 }
