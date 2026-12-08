@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "page": "scene/chinatown-chase",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "en",
+  "source_hash": "a13844070390a4951f99c9d167477dee15ecb52164784a04179cbe1671f28ae7",
+  "review_status": "reviewed",
+  "extras": {
+    "/chapter/image_caption": {
+      "source": "宠物店里，手提箱中探出一只柯基",
+      "target": "A corgi peeks out of a briefcase in a pet shop."
+    },
+    "/chapter/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene/image_caption": {
+      "source": "追逐开始前，斯派克牵着爱因穿过唐人街",
+      "target": "Spike walks Ein through Chinatown before the chase begins."
+    },
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/attribution/0/locator",
+      "source": "Stray Dog Strut · episode summary",
+      "lang": "en"
+    },
+    {
+      "path": "/attribution/1/locator",
+      "source": "storybox #2 .storytxt",
+      "lang": "en"
+    },
+    {
+      "path": "/chapter/original_name",
+      "source": "野良犬のストラット Stray Dog Strut",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "Stray Dog Strut",
+      "lang": "en"
+    },
+    {
+      "path": "/scene_cast/0/original_name",
+      "source": "スパイク・スピーゲル",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/1/original_name",
+      "source": "アイン",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/2/original_name",
+      "source": "アブドゥル・ハキム",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "d0a710f3813ce4784cb17d59363b448f9c28a4c5da32c1c6426c73bb2bd548ba"
+}

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "page": "editorial/story/night-courier",
+  "public_revision": 1,
+  "revision_domain": "bundled-editorial",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "en",
+  "source_hash": "92798a49332cd68256773ab6a6a19e0b674df787731e63679165e2191aefcb0e",
+  "review_status": "reviewed",
+  "extras": {
+    "/alt": {
+      "source": "邮差阿澪抱着一摞信，站在海滨邮筒旁",
+      "target": "Mio the courier holding a stack of letters beside a seaside postbox"
+    },
+    "/category": {
+      "source": "角色手记",
+      "target": "Character journal"
+    },
+    "/intro": {
+      "source": "白帆港寄丢的信，最后多半会落到阿澪手里。",
+      "target": "Most letters that go astray in White Sail Harbor end up in Mio’s hands."
+    },
+    "/location": {
+      "source": "白帆港",
+      "target": "White Sail Harbor"
+    },
+    "/options/0": {
+      "source": "陪她去渡口问问",
+      "target": "Go with her to ask at the ferry landing"
+    },
+    "/options/1": {
+      "source": "看看信背面的鱼鳞",
+      "target": "Look at the fish scale on the back of the letter"
+    },
+    "/replies/0": {
+      "source": "你们赶到渡口时，船长还没收起跳板。他看了一眼信封，悄悄从驾驶室取出一本旧航海日志。",
+      "target": "When you reach the landing, the Captain still has the gangway down. He glances at the envelope and quietly brings an old ship’s log out of the wheelhouse."
+    },
+    "/replies/1": {
+      "source": "蓝色鱼鳞在落日中变得透明。阿澪把信举到眼前，你和她同时读出一个藏在纸纹里的地名。",
+      "target": "The blue scale turns translucent in the setting sun. Mio lifts the letter to the light, and you both make out a place name hidden in the grain of the paper."
+    },
+    "/scene": {
+      "source": "阿澪在红邮筒旁停下，把没有邮票的信翻给你看。“你觉得，我们该先去哪里？”",
+      "target": "Mio stops by the red postbox and turns the unstamped letter over for you to see. “Where do you think we should go first?”"
+    },
+    "/title": {
+      "source": "海风里的夜班邮差",
+      "target": "Night Courier"
+    }
+  },
+  "originals": [],
+  "review_digest": "41532aba91c6e7d74ec704d9f3a038293aed740a481f91848c0f5ee03b8cef11"
+}

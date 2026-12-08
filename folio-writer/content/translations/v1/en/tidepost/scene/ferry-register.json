@@ -1,0 +1,22 @@
+{
+  "work": "tidepost",
+  "page": "scene/ferry-register",
+  "locale": "en",
+  "revision": 1,
+  "strings": {
+    "潮水退去之前，码头上还有最后一位乘客。": "Before the tide goes out, one last passenger is still waiting at the pier.",
+    "短篇故事": "Short story",
+    "末班渡船": "Last Ferry",
+    "白帆港 · 旧渡口": "White Sail Harbor · Old Ferry Landing",
+    "“船票少了一张。”船长对着点名册说。阿澪把鞋拎到舷梯边，一个瘦小的影子慢慢从水里的倒影站起来。它说自己只是回去取鞋，耽误了整整一个夏天。": "“We’re one ticket short,” the Captain said, looking down at the register. Mio carried the shoes to the gangway. A slight figure rose slowly out of its reflection in the water. It said it had only gone back for its shoes, and a whole summer had slipped by.",
+    "旧渡口核对名册": "Checking the Ferry Register",
+    "阿澪": "Mio",
+    "白帆港的夜班邮差": "White Sail Harbor’s night courier",
+    "渡船船长": "Captain",
+    "旧渡口的掌舵人": "At the helm of the old ferry",
+    "港口人物": "People of the Harbor",
+    "原创短篇集 · 白帆港": "Original short fiction · White Sail Harbor",
+    "跟着夜班邮差阿澪，从街角的红邮筒走到最后一班渡船。": "Follow Mio, the night courier, from the red postbox on the corner to the last ferry out.",
+    "潮汐邮局": "Tidepost"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "page": "scene/locust-breakfast",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "en",
+  "source_hash": "20f3bd1d3fd8dd9c9fb96768d90271dfee44fb10c549006fc8e677738c3c414a",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [],
+  "review_digest": "d25cb209c1ebe9e338e77a450b8216f6a3aad3cd2feeea415b80874e8392b6d7"
+}

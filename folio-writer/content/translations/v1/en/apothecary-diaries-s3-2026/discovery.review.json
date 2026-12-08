@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "en",
+  "source_hash": "06cd63813e27c9a969e319057cb72bd66d3a56fe681da9be41807e47afda429e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [],
+  "title_attribution": "English series and episode titles from Crunchyroll.",
+  "review_digest": "d189bde2475b3f1c58d86f088ac4d90b8025eb1dfa186b8e2062041db161116f"
+}

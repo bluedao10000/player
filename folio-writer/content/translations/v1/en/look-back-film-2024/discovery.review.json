@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "look-back-film-2024",
+  "work_id": "05f66b9e-6f41-4193-97e0-97b72e53e9f1",
+  "locale": "en",
+  "source_hash": "383490661bf4e476d16a2f60c3f8b09152770d94141e289e4b7c60e82e3ff25a",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [],
+  "review_digest": "663fd3d5b9a2660e21fe04994e668de748d67ebff1bfa1cb527bc429880c263b"
+}

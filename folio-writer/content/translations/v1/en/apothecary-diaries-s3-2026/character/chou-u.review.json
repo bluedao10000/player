@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "page": "character/chou-u",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "en",
+  "source_hash": "737504f3a78cd739157df3ecd5dd7d55a26a642fbd9db06f64560daeea83191f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [],
+  "review_digest": "5a7ac5ef6f6f6c54948f8799efbdd2d855a1b34660e94d906a1a67c24026ec13"
+}

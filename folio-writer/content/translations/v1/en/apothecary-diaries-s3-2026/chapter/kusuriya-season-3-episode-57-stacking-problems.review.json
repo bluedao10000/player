@@ -1,0 +1,500 @@
+{
+  "schema": 1,
+  "page": "chapter/kusuriya-season-3-episode-57-stacking-problems",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "en",
+  "source_hash": "855b9d858d3da92c503a7894480722a596ea95cf41a64a510a39700890d00e15",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『薬屋のひとりごと』第3期の第57話「積み重なる問題」は、盗賊の襲撃を受けた阿多と里樹妃が、壬氏たちと同じく西都の会合へ向かう途中だったと分かるところから話が動き出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "阿多によれば、その会合は皇弟、つまり壬氏の奥方選びも兼ねていて、里樹妃も候補の一人に数えられているらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "本人の気持ちとは関係なく、周りの思惑だけが先に進んでいく。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "ただ、相手が問題だ」という言葉が、この回全体の空気をよく表していたと思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "その夜、猫猫のもとを里樹妃が訪ねてくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "猫猫の心の声は「めんどくせえ」と正直だが、すぐに「悪い妃じゃないんだが」と続くのが猫猫らしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "毎回おびえられて地味に傷ついていたという猫猫が、少しは慣れてくれたかと様子をうかがうところも微笑ましい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "積み重なる問題 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 盗賊に襲撃された阿多、里樹妃は、壬氏たちと同じく、西都で行われる会合に向かう道中だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "あなたは親子が本当に親子かどうか」、「その判別できませんか」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "そして「卯柳が私の父かどうか」と続ける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "薬や毒の相談なら慣れっこの猫猫も、さすがにこれには面食らったように見えた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "香を焚いて気持ちを落ち着かせながら、里樹妃は自分の身の上を少しずつ語り始める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "「私本当は後宮に戻るはずではなかったの」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "先帝が亡くなったあとは寺で過ごすはずだったのに、父からは有力者のもとへ嫁ぐよう言われた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "相手は年配で、ほかにも多くの女性を抱えている人物だったという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "積み重なる問題 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "その夜、猫猫は当の里樹妃からある相談を持ち掛けられる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "もしそうなら、「帝の娘と帝の弟である壬氏様では」、「近親婚ってことになる」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "里樹妃が奥方選びを素直に喜べない理由が、ここでようやく見えてくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "壬氏のことを素敵な方だと思っていても、自分の生まれに疑いがある以上、話を進めるわけにはいかない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "家の事情に振り回され続けてきた里樹妃が、自分の意思で真実を確かめようとしている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "その姿は、これまでの守られるばかりの印象とは少し違って見えた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "猫猫の本音は「正直調べたくない」だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "それでも「でもできないというのは悔しい」、「聞いてしまった以上気にもなる」と続いてしまうのが、薬屋としての猫猫の性分だろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "積み重なる問題 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "阿多によるとその会合は皇弟、すなわち壬氏の奥方選びも兼ねており、どうやら里樹妃も候補の1人であるらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "負傷した護衛の様子を見に行った猫猫が「綺麗に縫えてる我慢してくれたおかげだ」と傷を確かめ、解熱剤を分けてほしいと頼まれて材料を取りに行こうとしたところへ、馬借が「ちょっといい薬があるもんですからどうか",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "盗賊対策に雇われたはずの馬借と同じ村の出身で、このままでは村の同業者まで信用を失うという焦りもあったのだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "差し出された薬を見た瞬間、猫猫と翠苓の顔色が変わった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "「使ったことはありますか」と尋ねると、馬借は「えっと実は使い方がわからないもんで」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "猫猫の「それは幸運でしたね」、「使っていたら今ほどちゃんと働けていたか分かりませんよ」という返しが怖い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "それはアヘンだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "猫猫は「他にもあれば全て買い取ります」と言って、入手した経緯を聞き出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "積み重なる問題 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "さらにその後、盗賊騒ぎで負傷した護衛を治療していた猫猫と翠苓のもとに、馬借が痛み止めだと言って持ってきた薬が、とんでもない危険性を秘めたものだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "白い髪、そして蛇。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "盗賊たちがつけていた紐は、もとは白い紐で、蛇の交尾を模してねじったものだったと後から分かる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "しかも「盗賊たちは皆アヘン中毒者だった」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "問題は積み重なる」、「そして妙なところで接点が出てくる」という猫猫の語りどおり、ばらばらに見えていた出来事が、謎の仙女の影の下で一本につながり始めた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "前の回で耳にした白蛇の言い伝えまで思い出され、ぞくりとする場面だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "旅はその後も続き、「昼と夜の寒暖差は想定以上だ」という土地を、猫猫は翠苓と過ごす時間が多くなる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "夜にはサソリや毒虫が出るからと虫よけの香が焚かれるのに、猫猫だけは「むしろ出てくれていいのに」と残念そうだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "積み重なる問題 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "その薬には、白蛇のごとき謎の仙女の影がふたたびちらつき...。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "副題どおり、この回は問題がひたすら積み重なっていく回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "里樹妃の出自の疑い、異母姉からの仕打ち、アヘンを広める白い髪の娘の影、そして皇弟の奥方選び。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "どれも一つだけでも重いのに、それが西都という一つの場所に集まろうとしている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "猫猫は鑑定ができないことを悔しがりながらも、毒味役として里樹妃のそばにいることを選んだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "答えの出ない問題を前にしても、目の前の人を守るためにできることから手をつける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "その姿勢が、猫猫の一番の魅力だと改めて感じた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "そして締めくくりは、馬閃の大失敗。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第57話「積み重なる問題」感想｜里樹妃の親子疑惑 · Episode 57",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "重い話が続いた回の最後に、思わず笑ってしまう場面を持ってくるのが心憎い。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "ff5d01f4c46d5ce75660753e2b5aab2541bb34e38754bce72419cc4c06b1a927"
+}

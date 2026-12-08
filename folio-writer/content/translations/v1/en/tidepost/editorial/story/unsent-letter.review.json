@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "page": "editorial/story/unsent-letter",
+  "public_revision": 1,
+  "revision_domain": "bundled-editorial",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "en",
+  "source_hash": "8bb0d23e0c02327334213536813749967c949cf3c349dd9382045eb020d3a306",
+  "review_status": "reviewed",
+  "extras": {
+    "/alt": {
+      "source": "阳光下的木桌上放着一封火漆封口的旧信",
+      "target": "An old letter with a wax seal on a sunlit wooden table"
+    },
+    "/category": {
+      "source": "角色手记",
+      "target": "Character journal"
+    },
+    "/intro": {
+      "source": "一封搁了三年的旧信，在午后的分拣台上露出线索。",
+      "target": "An old letter yields a clue on the afternoon sorting table, three years after it was set aside."
+    },
+    "/location": {
+      "source": "邮局分拣室",
+      "target": "Post Office Sorting Room"
+    },
+    "/options/0": {
+      "source": "把纸袋对着光",
+      "target": "Hold the paper packet up to the light"
+    },
+    "/options/1": {
+      "source": "去看看窗台的花盆",
+      "target": "Take a look at the flowerpot on the windowsill"
+    },
+    "/replies/0": {
+      "source": "光穿过牛皮纸，照出一粒种子的影子。阿澪找来放大镜，纸袋内侧竟印着花店旧址。",
+      "target": "Light shines through the brown paper, revealing the shadow of a seed. Mio finds a magnifying glass and discovers the old flower shop’s address printed inside."
+    },
+    "/replies/1": {
+      "source": "空花盆的底座压着一枚铜钥匙。你把它递给阿澪，她认出了旧花店卷门锁的形状。",
+      "target": "There’s a brass key under the empty flowerpot. You hand it to Mio, and she recognizes it as the kind that fits the old flower shop’s roll-up door."
+    },
+    "/scene": {
+      "source": "午后的分拣台铺满阳光。阿澪将纸袋轻轻递过来：“你听，里面好像有什么在动。”",
+      "target": "Afternoon sunlight spills across the sorting table. Mio gently hands you the paper packet. “Listen. It sounds like something’s moving in there.”"
+    },
+    "/title": {
+      "source": "没有地址的春天",
+      "target": "Unsent Letter"
+    }
+  },
+  "originals": [],
+  "review_digest": "e9d1ccdcb149a215d9448ce779f5c1a77a39d5ec4ab94bf647f6ead37c9e80cd"
+}

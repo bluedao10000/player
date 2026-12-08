@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "en",
+  "source_hash": "43c0b16b17f823cd1247cc16105ee3584adf38a671a64e2d5ee7ba882b199328",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [],
+  "review_digest": "5c64393c930c0e077343a6df67f8db12373ac39f655626a6f2f8715c2435bc45"
+}

@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "page": "chapter/locusts",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "en",
+  "source_hash": "edbb17c2be3bc93b35c5780a120d724f512fbd567686f2d1d2392644721b4a73",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "Locusts · Episode 49",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "Concerns about a possible locust plague and bad harvest weight on Jinshi following Loulan's warning,",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "Locusts · Episode 49",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "His identity already revealed, Jinshi takes part in court and witnesses its rivalries during Gyokuyo",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "第49話「蝗」 · Episode 49",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "一方、皇弟であることを公にした壬氏は正式に政ごとに参加し、楼蘭から最後に託された≪国を襲う災害の予兆≫に頭を悩ませていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "Locusts · Episode 49",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "In the month since Maomao's return to the Verdigris, the effects of bad harvests are felt as they ha",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "Locusts · Episode 49",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "During an errand, Chou-u further comments on bad harvests, drawing Maomao's attention.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "第49話「蝗」 · Episode 49",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ある日の朝、猫猫と趙迂は緑⻘館のやり手婆から朝餉として蝗の煮つけを振る舞われ、それをひと口食べた趙迂が気になることを言い出して...。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "Locusts · Episode 49",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "Initially against getting involved, she becomes intrigued when she finds a book from the Shi Clan's ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "Locusts · Episode 49",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "Through Lihaku's help, she tracks down the seller--the guard who freed her from the snake pit.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "Locusts · Episode 49",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "He also took a volume on insects, having taken an interest while delivering food to its author, the ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "Locusts · Episode 49",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "His comments on the likelihood of a famine convince Maomao to inform Jinshi, aware of the importance",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "9298ff3986248a9d7b0fa5ff996966f92241b3e4343c8bd83ebf5671b36afb76"
+}

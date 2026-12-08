@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "romelia-war-chronicle-tv-2026",
+  "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
+  "locale": "en",
+  "source_hash": "fc06bc81ac74723064a5bf503e18f0ac01de4ded0028b557d48650786f7c69ae",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [],
+  "title_attribution": "English anime title from Crunchyroll.",
+  "review_digest": "9fc9664c74b10230a094a60f6579cf52f52f43a051af1b86e6a323a1c2371663"
+}
