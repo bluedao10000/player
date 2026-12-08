@@ -1,6 +1,8 @@
+import { returnPath } from './return-path'
+import { useMessages, useReaderView } from '../i18n/provider'
 import { useState, useEffect, useCallback } from 'react'
 import { Icon } from '../post/icons'
-import { request } from './account'
+import { request, readerError } from './account'
 
 export type WechatAvailability = 'checking' | 'enabled' | 'disabled' | 'error'
 
@@ -63,6 +65,9 @@ export function WechatButton({
   availability?: WechatAvailability
   onRetry?: () => void
 }) {
+  const { t: copy } = useMessages()
+  const view = useReaderView()
+
   const own = useWechatAvailability(externalAvailability === undefined)
   const availability = externalAvailability ?? own.availability
   const retry = onRetry ?? own.retry
@@ -71,37 +76,34 @@ export function WechatButton({
 
   if (!visible || availability === 'disabled') return null
 
-  const label = readerId ? '绑定微信' : '使用微信扫码登录'
+  const label = readerId ? copy('auth.linkWechat') : copy('auth.signInWithWechatQrCode')
 
   if (availability === 'error') {
     return (
       <div className={variant === 'inline' ? 'wechat-inline-wrap' : 'wechat-action'}>
-        <p className="wechat-status-note" role="status">
-          暂时查不到微信登录状态。
-        </p>
+        <p className="wechat-status-note" role="status">{copy('auth.couldNotCheckWechatSignInStatus')}</p>
         <button
           type="button"
           className={variant === 'inline' ? 'me-pill-btn' : 'login-secondary-btn'}
           onClick={retry}
-        >
-          重试微信登录
-        </button>
+        >{copy('auth.retryWechatSignIn')}</button>
       </div>
     )
   }
 
   async function startWechat() {
+
     setError('')
     setBusy(true)
     try {
       const res = await request(
         readerId ? 'wechat/link' : 'wechat/start',
-        { returnTo },
+        { returnTo: returnPath(returnTo, view) },
         readerId,
       )
       location.assign(res.url)
     } catch (e) {
-      setError(e instanceof Error ? e.message : '打开微信失败，请重试。')
+      setError(readerError(e, copy, 'auth.couldNotOpenWechatTryAgain'))
       setBusy(false)
     }
   }
@@ -115,7 +117,7 @@ export function WechatButton({
           disabled={busy || availability === 'checking'}
           onClick={() => void startWechat()}
         >
-          {busy ? '正在打开…' : availability === 'checking' ? '检查中…' : label}
+          {busy ? copy('auth.opening') : availability === 'checking' ? copy('auth.checking') : label}
         </button>
         {error && (
           <p className="me-inline-error" role="alert">
@@ -137,9 +139,9 @@ export function WechatButton({
         <WechatIcon size={20} />
         <span>
           {busy
-            ? '正在打开微信…'
+            ? copy('auth.openingWechat')
             : availability === 'checking'
-              ? '正在准备微信登录…'
+              ? copy('auth.preparingWechatSignIn')
               : label}
         </span>
         {!busy && availability === 'enabled' && <Icon name="arrow" size={16} />}
@@ -154,6 +156,8 @@ export function WechatButton({
 }
 
 export function LinkEmail({ readerId }: { readerId: string }) {
+  const { t: copy } = useMessages()
+
   const [open, setOpen] = useState(false)
   const [email, setEmail] = useState('')
   const [code, setCode] = useState('')
@@ -169,8 +173,8 @@ export function LinkEmail({ readerId }: { readerId: string }) {
             <Icon name="mail" size={16} />
           </span>
           <div>
-            <strong>邮箱</strong>
-            <small>未绑定，可用于备用登录</small>
+            <strong>{copy('auth.email')}</strong>
+            <small>{copy('auth.linkForAnotherWayToSignIn')}</small>
           </div>
         </div>
         <button
@@ -182,7 +186,7 @@ export function LinkEmail({ readerId }: { readerId: string }) {
             setError('')
           }}
         >
-          {open ? '收起' : '去绑定'}
+          {open ? copy('auth.collapse') : copy('auth.link')}
         </button>
       </div>
 
@@ -202,14 +206,14 @@ export function LinkEmail({ readerId }: { readerId: string }) {
                 setSent(true)
               }
             } catch (err) {
-              setError(err instanceof Error ? err.message : '绑定邮箱失败，请重试。')
+              setError(readerError(err, copy, 'auth.couldNotLinkYourEmailTryAgain'))
             } finally {
               setBusy(false)
             }
           }}
         >
           <label>
-            <span>邮箱地址</span>
+            <span>{copy('auth.emailAddress')}</span>
             <input
               required
               type="email"
@@ -222,7 +226,7 @@ export function LinkEmail({ readerId }: { readerId: string }) {
           </label>
           {sent && (
             <label>
-              <span>6 位验证码</span>
+              <span>{copy('auth.6DigitCode')}</span>
               <input
                 required
                 autoFocus
@@ -232,7 +236,7 @@ export function LinkEmail({ readerId }: { readerId: string }) {
                 inputMode="numeric"
                 pattern="[0-9]{6}"
                 maxLength={6}
-                placeholder="输入 6 位数字"
+                placeholder={copy('auth.enter6Digits')}
                 onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
               />
             </label>
@@ -242,7 +246,7 @@ export function LinkEmail({ readerId }: { readerId: string }) {
               className="me-form-submit"
               disabled={busy || (sent && code.length !== 6)}
             >
-              {busy ? '处理中…' : sent ? '确认绑定' : '获取验证码'}
+              {busy ? copy('auth.working') : sent ? copy('auth.confirmLink') : copy('auth.getACode')}
             </button>
             {sent && (
               <button
@@ -254,9 +258,7 @@ export function LinkEmail({ readerId }: { readerId: string }) {
                   setCode('')
                   setError('')
                 }}
-              >
-                返回填写邮箱
-              </button>
+              >{copy('auth.backToEmailAddress')}</button>
             )}
           </div>
           {error && (

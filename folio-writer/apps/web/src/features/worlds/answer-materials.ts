@@ -1,3 +1,5 @@
+import type { PublishedLocale } from '../i18n/registry'
+import { messagesFor } from '../i18n/catalog'
 import type { ExplorationTurn } from '@anime/shared/exploration'
 import type { WorldOverview } from '@anime/shared/knowledge'
 import { mentionedCharacters, readableChapters } from './work-chat-data'
@@ -8,10 +10,13 @@ type Illustration = {
   title: string
   caption: string
   credit: string
+  creditOrigin: 'authored' | 'generated'
   href: string
 }
 
-export function answerMaterials(world: WorldOverview, turn: ExplorationTurn) {
+export function answerMaterials(world: WorldOverview, turn: ExplorationTurn, locale: PublishedLocale = 'zh') {
+  const { t: copy } = messagesFor(locale)
+
   const plates: Illustration[] = []
   const cards = turn.cards?.filter(card => card.kind !== 'web') ?? []
   const chapter = readableChapters(world).find(c => c.slug === turn.chapter)
@@ -24,13 +29,14 @@ export function answerMaterials(world: WorldOverview, turn: ExplorationTurn) {
     const passage = chapter && cards.find(c => c.href === chapter.href + '#passage-' + scene.slug)
     const citation = passage ?? cards.find(c => c.href === scene.href)
     if (scene.image) plates.push({ position: citation?.position, image: scene.image, title: scene.title,
-      caption: scene.image_caption || scene.place, credit: scene.image_credit || '', href: passage?.href || scene.href })
+      caption: scene.image_caption || scene.place, credit: scene.image_credit || '', creditOrigin: 'authored', href: passage?.href || scene.href })
   }
   for (const pick of world.completed_scope?.picks ?? []) {
     if (!chapter || pick.chapter !== chapter.slug || plates.some(p => p.image === pick.image)) continue
     const passage = cards.find(c => c.kind === 'evidence' && c.href.startsWith(chapter.href + '#') &&
       (c.href === chapter.href + '#reading-' + pick.block || c.id.endsWith('/evidence/' + pick.block)))
-    if (passage) plates.push({ position: passage.position, image: pick.image, title: pick.name, caption: chapter.title, credit: '场景插画', href: passage.href })
+    if (passage) plates.push({ position: passage.position, image: pick.image, title: pick.name, caption: chapter.title,
+      credit: copy('answer.sceneIllustration'), creditOrigin: 'generated', href: passage.href })
   }
   plates.sort((a, b) => (a.position ?? Infinity) - (b.position ?? Infinity))
 

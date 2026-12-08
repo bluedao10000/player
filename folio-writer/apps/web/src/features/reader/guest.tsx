@@ -1,3 +1,7 @@
+import { LanguageSwitcher, ReaderLink, SourceText } from '../global/reader-view'
+import { originPath, parseReaderHref } from '../global/paths'
+import { useMessages } from '../i18n/provider'
+import { ChapterLabelText } from './chapter-label'
 import { ViewportImage } from '../../lib/viewport-image'
 import { imageUrl } from '../../lib/images'
 import { Membership } from './membership'
@@ -11,10 +15,14 @@ import type { libraryCatalog } from './library'
 import './guest.css'
 
 type Catalog = Awaited<ReturnType<typeof libraryCatalog>>
+const identityKey = (href: string) => {
+  const parsed = parseReaderHref(href)
+  return parsed ? originPath(parsed.page) : href
+}
 const workKey = (href: string) =>
   href.startsWith('/story/') ? 'tidepost' : href.split('/')[2]
 
-const planLabel = { free: 'Free', plus: 'Plus 会员', pro: 'Pro 会员' } as const
+
 
 export function GuestLibrary({
   catalog,
@@ -23,17 +31,20 @@ export function GuestLibrary({
   catalog: Catalog
   full?: boolean
 }) {
+  const { t: copy } = useMessages()
+  const planLabel = { free: 'Free', plus: copy('library.plusMembership'), pro: copy('library.proMembership') } as const
+
   const { items: saved, save, reader } = useShelf()
   const last = useLastChapter()
   const [filter, setFilter] = useState('')
   const [error, setError] = useState('')
   const [copiedId, setCopiedId] = useState(false)
-  const published = new Map(catalog?.map((c) => [c.href, c]))
-  const recent = last && published.get(last.href)
+  const published = new Map(catalog?.map((c) => [identityKey(c.href), c]))
+  const recent = last && published.get(identityKey(last.href))
   const canResume = last && (recent || !catalog)
   const works = new Map(
     saved?.map((b) => {
-      const chapter = published.get(b.href)
+      const chapter = published.get(identityKey(b.href))
       return [
         workKey(b.href),
         chapter ? chapter.work + ' · ' + chapter.edition : b.work,
@@ -48,7 +59,7 @@ export function GuestLibrary({
   const heroImage = recent?.image || (!last && backdrop?.image)
   const signedIn = !!reader && reader !== 'error'
   const displayName = signedIn
-    ? reader.email || (reader.wechatLinked ? '微信读者' : '读者账户')
+    ? reader.email || (reader.wechatLinked ? copy('library.wechatReader') : copy('library.readerAccount'))
     : ''
 
   async function copyReaderId(id: string) {
@@ -64,20 +75,19 @@ export function GuestLibrary({
       <div className={full ? 'guest-library guest-library-shelf' : 'guest-library'}>
         {full ? (
           <header className="shelf-heading">
-            <a className="login-back" href="/me">
+            <ReaderLink className="login-back" href="/me">
               <Icon name="back" size={15} />
-              <span>我的</span>
-            </a>
+              <span>{copy('page.me.title')}</span>
+            </ReaderLink>
             <div className="shelf-title-row">
-              <h1>我的书架</h1>
+              <h1>{copy('page.shelf.title')}</h1>
               {saved && saved.length > 0 && (
                 <span className="me-count-pill">{saved.length}</span>
               )}
             </div>
             {reader === null && (
-              <p className="shelf-subtitle">
-                还没登录，书架只保存在这个浏览器里。{' '}
-                <a href="/login?returnTo=%2Fshelf">登录同步记录 →</a>
+              <p className="shelf-subtitle">{copy('library.signInToSyncYourShelfAcrossDevicesRight')}{' '}
+                <ReaderLink href="/login?returnTo=%2Fshelf">{copy('library.signInToSync')}</ReaderLink>
               </p>
             )}
           </header>
@@ -110,17 +120,13 @@ export function GuestLibrary({
                     <div className="me-identity-tags">
                       {reader.wechatLinked && (
                         <span className="me-tag-dot">
-                          <i aria-hidden="true" />
-                          微信已绑定
-                        </span>
+                          <i aria-hidden="true" />{copy('library.wechatLinked')}</span>
                       )}
                       {reader.email && (
-                        <span className="me-tag-muted">邮箱已绑定</span>
+                        <span className="me-tag-muted">{copy('library.emailLinked')}</span>
                       )}
                       {reader.pending && (
-                        <a className="me-pending-link" href="/login">
-                          有本机记录待合并 →
-                        </a>
+                        <ReaderLink className="me-pending-link" href="/login">{copy('library.reviewReadingRecordsOnThisDevice')}</ReaderLink>
                       )}
                     </div>
                   </div>
@@ -135,36 +141,34 @@ export function GuestLibrary({
                       await identityChanged()
                       setError('')
                     } catch {
-                      setError('退出失败，请重试。')
+                      setError(copy('library.signOutFailedTryAgain'))
                     }
                   }}
-                >
-                  退出登录
-                </button>
+                >{copy('library.signOut')}</button>
               </div>
             ) : reader === null ? (
               <div className="me-guest-banner">
                 <div>
-                  <h1>我的</h1>
-                  <p>还没登录，书架和阅读进度只保存在这个浏览器里。</p>
+                  <h1>{copy('page.me.title')}</h1>
+                  <p>{copy('library.yourShelfAndReadingProgressAreSavedInThis')}</p>
                 </div>
-                <a
+                <ReaderLink
                   className="me-sync-cta"
                   href="/login?returnTo=%2Fme"
                 >
                   <WechatIcon size={17} />
-                  <span>登录同步记录</span>
+                  <span>{copy('library.signInToSyncReadingRecords')}</span>
                   <Icon name="arrow" size={15} />
-                </a>
+                </ReaderLink>
               </div>
             ) : (
               <div className="me-topbar me-topbar-simple">
                 <div>
-                  <h1>我的</h1>
+                  <h1>{copy('page.me.title')}</h1>
                   <p className="me-header-status" role="status">
                     {reader === 'error'
-                      ? '账户暂时加载不出来。'
-                      : '正在加载读者账户…'}
+                      ? copy('library.yourAccountCouldNotBeLoaded')
+                      : copy('library.loadingYourReaderAccount')}
                   </p>
                 </div>
                 {reader === 'error' && (
@@ -172,9 +176,7 @@ export function GuestLibrary({
                     type="button"
                     className="me-pill-btn"
                     onClick={() => void refresh()}
-                  >
-                    重试
-                  </button>
+                  >{copy('library.retry')}</button>
                 )}
               </div>
             )}
@@ -182,9 +184,7 @@ export function GuestLibrary({
         )}
 
         {catalog === null && (
-          <p className="guest-notice" role="status">
-            作品目录暂时没加载出来，书架里的章节还能读。
-          </p>
+          <p className="guest-notice" role="status">{copy('library.theDirectoryCouldNotBeLoadedYouCanStill')}</p>
         )}
 
         {error && (
@@ -195,25 +195,21 @@ export function GuestLibrary({
 
         <div className={!full && signedIn ? 'me-grid' : 'me-single'}>
           <div className="me-main">
+            {!full && <div id="account"><LanguageSwitcher /></div>}
             {!full && last !== undefined && (
-              <section className="guest-feature" aria-label="继续阅读">
+              <section className="guest-feature" aria-label={copy('library.continueReading')}>
                 {heroImage && <img src={imageUrl(heroImage)} alt="" />}
                 <div className="guest-feature-body">
                   {last ? (
                     <>
                       <small>
-                        {['继续阅读', recent?.work ?? last.work]
-                          .filter(Boolean)
-                          .join(' · ')}
+                        {copy('library.continueReading')} · <SourceText>{recent?.work ?? last.work}</SourceText>
                       </small>
-                      <h2>{recent?.title ?? last.title}</h2>
+                      <h2><SourceText>{recent?.title ?? last.title}</SourceText></h2>
                       <div className="me-progress-block">
                         <div className="me-progress-meta">
                           <span>
-                            {recent && !last.title.includes(recent.label)
-                              ? recent.label + ' · '
-                              : ''}
-                            已读 {last.percent}%
+                            {recent && !last.title.includes(recent.label.text) && <><ChapterLabelText label={recent.label} /> · </>}{copy('library.read')}{' '}{last.percent}%
                           </span>
                         </div>
                         <div className="me-progress-track" aria-hidden="true">
@@ -225,45 +221,41 @@ export function GuestLibrary({
                           />
                         </div>
                       </div>
-                      {last.excerpt && <blockquote>{last.excerpt}</blockquote>}
+                      {last.excerpt && <blockquote><SourceText>{last.excerpt}</SourceText></blockquote>}
                       {canResume ? (
-                        <Button href={last.resume}>接着读</Button>
+                        <Button href={last.resume}>{copy('library.keepReading')}</Button>
                       ) : (
-                        <p>这篇暂时读不了。</p>
+                        <p>{copy('library.thisStoryIsTemporarilyUnavailable')}</p>
                       )}
                     </>
                   ) : (
                     <>
-                      <small>继续阅读</small>
-                      <h2>挑一部想追的作品</h2>
-                      <p>读到哪儿，下次就从这里接着读。</p>
-                      <Button href="/works">去挑作品</Button>
+                      <small>{copy('library.continueReading')}</small>
+                      <h2>{copy('library.findAWorkToFollow')}</h2>
+                      <p>{copy('library.youCanPickUpWhereYouLeftOffNext')}</p>
+                      <Button href="/works">{copy('library.browseWorks')}</Button>
                     </>
                   )}
                 </div>
               </section>
             )}
 
-            <section className="me-shelf-section" aria-label="我的书架">
+            <section className="me-shelf-section" aria-label={copy('page.shelf.title')}>
               {!full && (
-                <SectionHeader href="/shelf" link="查看全部">
-                  我的书架
-                  {saved && saved.length > 0 && (
+                <SectionHeader href="/shelf" link={copy('library.viewAll')}>{copy('page.shelf.title')}{saved && saved.length > 0 && (
                     <span className="me-count-pill">{saved.length}</span>
                   )}
                 </SectionHeader>
               )}
 
               {full && works.size > 0 && (
-                <label className="guest-filter">
-                  按作品筛选
-                  <select
+                <label className="guest-filter">{copy('library.filterByWork')}<select
                     value={selected}
                     onChange={(e) => setFilter(e.target.value)}
                   >
-                    <option value="">全部作品</option>
+                    <option value="">{copy('library.allWorks')}</option>
                     {Array.from(works, ([key, title]) => (
-                      <option key={key} value={key}>
+                      <option lang="zh-CN" data-source-text="" key={key} value={key}>
                         {title}
                       </option>
                     ))}
@@ -272,26 +264,23 @@ export function GuestLibrary({
               )}
 
               {shown === undefined ? (
-                <p className="me-card-status" role="status">
-                  正在加载书架…
-                </p>
+                <p className="me-card-status" role="status">{copy('library.loadingYourShelf')}</p>
               ) : shown.length === 0 ? (
                 <div className="guest-empty">
                   <span className="guest-empty-icon">
                     <Icon name="bookmark" size={22} />
                   </span>
                   <div>
-                    <strong>书架还空着</strong>
-                    <p>遇到想再读的章节，点「加入书架」就能留下。</p>
-                    <a className="return" href="/stories">
-                      去找故事 <Icon name="arrow" size={16} />
-                    </a>
+                    <strong>{copy('library.yourShelfIsEmpty')}</strong>
+                    <p>{copy('library.addAChapterToYourShelfToFindIt')}</p>
+                    <ReaderLink className="return" href="/stories">{copy('library.browseStories')}{' '}<Icon name="arrow" size={16} />
+                    </ReaderLink>
                   </div>
                 </div>
               ) : (
                 <ul className="guest-books">
                   {shown.map((b) => {
-                    const chapter = published.get(b.href)
+                    const chapter = published.get(identityKey(b.href))
                     const accessible = !!chapter || !catalog
                     const title = chapter?.title ?? b.title
                     const content = (
@@ -305,14 +294,12 @@ export function GuestLibrary({
                         )}
                         <span className="me-book-copy">
                           <small>
-                            {chapter?.work ?? b.work}
-                            {chapter && ' · ' + chapter.label}
+                            <SourceText>{chapter?.work ?? b.work}</SourceText>
+                            {chapter && <> · <ChapterLabelText label={chapter.label} /></>}
                           </small>
-                          <strong>{title}</strong>
+                          <strong><SourceText>{title}</SourceText></strong>
                           {!accessible && (
-                            <small className="me-book-unavailable">
-                              暂不可读
-                            </small>
+                            <small className="me-book-unavailable">{copy('library.unavailable')}</small>
                           )}
                         </span>
                       </>
@@ -320,7 +307,7 @@ export function GuestLibrary({
                     return (
                       <li key={b.href} className="me-book-card">
                         {accessible ? (
-                          <a href={b.href}>{content}</a>
+                          <ReaderLink href={chapter?.href ?? b.href}>{content}</ReaderLink>
                         ) : (
                           <div>{content}</div>
                         )}
@@ -328,17 +315,15 @@ export function GuestLibrary({
                           <button
                             type="button"
                             className="guest-remove"
-                            aria-label={'把《' + title + '》移出书架'}
+                            aria-label={copy('library.remove2')}
                             onClick={async () =>
                               setError(
                                 (await save(b, false))
                                   ? ''
-                                  : '移出书架失败，请重试。',
+                                  : copy('library.couldNotRemoveThisItemTryAgain'),
                               )
                             }
-                          >
-                            移出
-                          </button>
+                          >{copy('library.remove2')}</button>
                         )}
                       </li>
                     )
@@ -348,32 +333,30 @@ export function GuestLibrary({
             </section>
 
             {!full && (
-              <section className="guest-characters" aria-label="剧情互动">
-                <SectionHeader>剧情互动</SectionHeader>
-                <a className="me-interactive-card" href="/character/mio">
+              <section className="guest-characters" aria-label={copy('page.play.title')}>
+                <SectionHeader>{copy('page.play.title')}</SectionHeader>
+                <ReaderLink className="me-interactive-card" href="/character/mio">
                   <span className="me-interactive-badge" aria-hidden="true">
                     <Icon name="spark" size={18} />
                   </span>
                   <span className="me-interactive-copy">
-                    <strong>阿澪</strong>
-                    <small>潮汐邮局 · 进入剧情</small>
+                    <strong><SourceText>阿澪</SourceText></strong>
+                    <small>{copy('library.tidepostStartTheStory')}</small>
                   </span>
-                  <span className="me-interactive-go">
-                    进入
-                    <Icon name="arrow" size={16} />
+                  <span className="me-interactive-go">{copy('library.open')}<Icon name="arrow" size={16} />
                   </span>
-                </a>
+                </ReaderLink>
               </section>
             )}
           </div>
 
           {!full && signedIn && (
-            <aside className="me-rail" aria-label="会员与账户管理">
+            <aside className="me-rail" aria-label={copy('library.membershipAndAccount')}>
               <Membership key={reader.id} readerId={reader.id} />
 
-              <section className="me-card me-account" aria-label="登录方式与账户">
+              <section className="me-card me-account" aria-label={copy('library.signInMethodsAndAccount')}>
                 <div className="me-card-head">
-                  <h2>登录方式与账户</h2>
+                  <h2>{copy('library.signInMethodsAndAccount')}</h2>
                 </div>
 
                 <div className="me-bind-list">
@@ -383,19 +366,17 @@ export function GuestLibrary({
                         <WechatIcon size={16} />
                       </span>
                       <div>
-                        <strong>微信</strong>
+                        <strong>{copy('library.wechat')}</strong>
                         <small>
                           {reader.wechatLinked
-                            ? '已开启扫码快捷登录'
-                            : '绑定后可扫码快捷登录'}
+                            ? copy('library.scanAQrCodeToSignIn')
+                            : copy('library.linkWechatToSignInByQrCode')}
                         </small>
                       </div>
                     </div>
                     {reader.wechatLinked ? (
                       <span className="me-status-pill me-status-ok">
-                        <Icon name="check" size={12} />
-                        已绑定
-                      </span>
+                        <Icon name="check" size={12} />{copy('library.linked')}</span>
                     ) : (
                       <WechatButton
                         readerId={reader.id}
@@ -412,13 +393,13 @@ export function GuestLibrary({
                           <Icon name="mail" size={16} />
                         </span>
                         <div>
-                          <strong>邮箱</strong>
+                          <strong>{copy('library.email')}</strong>
                           <small className="me-bind-email-val">
                             {reader.email}
                           </small>
                         </div>
                       </div>
-                      <span className="me-status-pill">已绑定</span>
+                      <span className="me-status-pill">{copy('library.linked')}</span>
                     </div>
                   ) : (
                     <LinkEmail readerId={reader.id} />
@@ -426,11 +407,11 @@ export function GuestLibrary({
                 </div>
 
                 <div className="me-account-foot">
-                  <span>读者编号</span>
+                  <span>{copy('library.readerId')}</span>
                   <button
                     type="button"
                     className="me-id-copy"
-                    title="点击复制完整读者编号"
+                    title={copy('library.copyFullReaderId')}
                     onClick={() => void copyReaderId(reader.id)}
                   >
                     <code>
@@ -438,7 +419,7 @@ export function GuestLibrary({
                         ? reader.id.slice(0, 8) + '…' + reader.id.slice(-4)
                         : reader.id}
                     </code>
-                    <span>{copiedId ? '已复制' : '复制'}</span>
+                    <span>{copiedId ? copy('library.copied') : copy('library.copy')}</span>
                   </button>
                 </div>
               </section>

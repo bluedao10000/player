@@ -1,3 +1,4 @@
+import { messagesFor } from '../features/i18n/catalog'
 import { createFileRoute } from '@tanstack/react-router'
 import { siteOrigin, siteTitle } from '../site'
 import { DirectoryPage } from '../features/worlds/discover-pages'
@@ -11,8 +12,8 @@ export const Route = createFileRoute('/stories')({
   head: () => ({
     links: [{ rel: 'canonical', href: siteOrigin + '/stories' }],
     meta: [
-      { title: siteTitle('故事书库') },
-      { name: 'description', content: '汇集各作品的分集导读与原创短篇，随时挑一篇接着读。' },
+      { title: siteTitle(messagesFor('zh').t('page.stories.title')) },
+      { name: 'description', content: messagesFor('zh').t('page.stories.description') },
     ],
   }),
   component: () => (

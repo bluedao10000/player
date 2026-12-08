@@ -1,4 +1,6 @@
-import { chapterLabel, discoveryCatalog } from '@anime/shared/knowledge'
+import { chapterFormat } from '../i18n/reader-labels'
+import type { PublishedLocale } from '../i18n/registry'
+import { chapterLabelDetails, discoveryCatalog } from '@anime/shared/knowledge'
 import type { DiscoveryWork, KnowledgeServer } from '@anime/shared/knowledge'
 
 export type Directory = 'works' | 'characters' | 'stories'
@@ -38,15 +40,20 @@ function portraits(w: DiscoveryWork) {
       work: w.title,
     }))
 }
-function stories(w: DiscoveryWork) {
-  return w.chapters.map((c) => ({
-    title: c.title,
-    href: c.href,
-    subtitle: c.intro,
-    label: chapterLabel(w, c),
-    image: c.image,
-    work: w.title,
-  }))
+function stories(w: DiscoveryWork, locale?: PublishedLocale) {
+  const format = locale ? chapterFormat(locale) : undefined
+  return w.chapters.map((c) => {
+    const label = chapterLabelDetails(w, c, format)
+    return {
+      title: c.title,
+      href: c.href,
+      subtitle: c.intro,
+      label: label.text,
+      ...(locale ? { labelKind: label.kind, sourceLabel: c.label } : {}),
+      image: c.image,
+      work: w.title,
+    }
+  })
 }
 export type Portrait = ReturnType<typeof portraits>[number]
 export type StoryEntry = ReturnType<typeof stories>[number]
@@ -56,12 +63,12 @@ function recentEditions(works: DiscoveryWork[]) {
     Number(work.edition_label.match(/\b(?:19|20)\d{2}\b/)?.[0] ?? 0)
   return [...works].sort((a, b) => year(b) - year(a))
 }
-export const discoverHome = async (server?: KnowledgeServer) => {
+export const discoverHome = async (server?: KnowledgeServer, locale?: PublishedLocale) => {
   const { items } = await discoveryCatalog(server)
-  return arrangeDiscoverHome(items)
+  return arrangeDiscoverHome(items, locale)
 }
 
-export function arrangeDiscoverHome(items: DiscoveryWork[]) {
+export function arrangeDiscoverHome(items: DiscoveryWork[], locale?: PublishedLocale) {
   const ordered = recentEditions(items)
   const lead = ordered[0]
   const classic = items.find(
@@ -109,12 +116,12 @@ export function arrangeDiscoverHome(items: DiscoveryWork[]) {
       })
       .slice(0, 2),
     stories: [...others, ...featured]
-      .flatMap((w) => stories(w).slice(0, 1))
+      .flatMap((w) => stories(w, locale).slice(0, 1))
       .slice(0, 4),
   }
 }
 
-export const discoverDirectory = async ({ data, server }: { data: Search & { kind: Directory }; server?: KnowledgeServer }) => {
+export const discoverDirectory = async ({ data, server, locale }: { data: Search & { kind: Directory }; server?: KnowledgeServer; locale?: PublishedLocale }) => {
   const { items } = await discoveryCatalog(server)
   const works = recentEditions(items)
   const query = data.q?.toLocaleLowerCase() ?? ''
@@ -130,7 +137,7 @@ export const discoverDirectory = async ({ data, server }: { data: Search & { kin
           : [],
       stories:
         data.kind === 'stories'
-          ? stories(w).filter((c) => matches(w.title, c.title, c.label))
+          ? stories(w, locale).filter((c) => matches(w.title, c.title, c.label, c.sourceLabel ?? ''))
           : [],
     }))
     .filter((g) =>

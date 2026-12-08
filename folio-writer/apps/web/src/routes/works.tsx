@@ -1,3 +1,4 @@
+import { messagesFor } from '../features/i18n/catalog'
 import { createFileRoute } from '@tanstack/react-router'
 import { siteOrigin, siteTitle } from '../site'
 import { DirectoryPage } from '../features/worlds/discover-pages'
@@ -10,10 +11,10 @@ export const Route = createFileRoute('/works')({
   head: () => ({
     links: [{ rel: 'canonical', href: siteOrigin + '/works' }],
     meta: [
-      { title: siteTitle('作品目录') },
+      { title: siteTitle(messagesFor('zh').t('page.works.title')) },
       {
         name: 'description',
-        content: '按作品名或版本查找番剧与原创作品，翻看角色档案和分集导读。',
+        content: messagesFor('zh').t('page.works.description'),
       },
     ],
   }),

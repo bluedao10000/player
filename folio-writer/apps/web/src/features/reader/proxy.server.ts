@@ -1,10 +1,12 @@
+import { localizedCallback } from './return-path'
+import { messagesFor } from '../i18n/catalog'
 import { explorationTurnEventsPath, explorationUpstream, isExplorationSequence } from '@anime/shared/exploration'
 import { copyCounter } from '../analytics/umami.server'
 import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
 import { readBody } from '../../lib/request-body.server'
 import { readerAuthActionAllowed } from './auth-path.server'
 
-export async function authRequest(request: Request, path: string) {
+export async function authRequest(request: Request, path: string, localeRouting = false) {
   const headers = new Headers({
     'Cache-Control': 'private, no-store',
     'X-Robots-Tag': 'noindex',
@@ -38,7 +40,7 @@ export async function authRequest(request: Request, path: string) {
   const cursor = events ? request.headers.get('last-event-id') : null
   const after = events ? url.searchParams.get('after') : null
   if (events && (cursor !== null ? !isExplorationSequence(cursor) : after !== null && !isExplorationSequence(after)))
-    return reply(400, JSON.stringify({ error: '这个回答的进度无效。' }))
+    return reply(400, JSON.stringify({ error: messagesFor('zh').t('auth.invalidProgress') }))
   const secure =
     url.protocol === 'https:' ||
     !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)
@@ -47,7 +49,7 @@ export async function authRequest(request: Request, path: string) {
   const flowCookie = (v: string, ttl: number) =>
     `folio_flow=${v}; Path=/reader-auth; Max-Age=${ttl}; HttpOnly; SameSite=Lax${secure ? '; Secure' : ''}`
   const back = (path: string) => {
-    headers.set('Location', path)
+    headers.set('Location', localeRouting ? localizedCallback(path, request.headers.get('Cookie')) ?? '/en/login' : path)
     headers.set('Referrer-Policy', 'no-referrer')
     headers.append('Set-Cookie', flowCookie('', 0))
     return reply(303)

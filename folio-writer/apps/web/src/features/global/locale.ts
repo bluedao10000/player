@@ -1,6 +1,6 @@
 export const defaultLocale = 'en'
-export const supportedLocales = [defaultLocale] as const
-export type GlobalLocale = (typeof supportedLocales)[number]
+export * from '../i18n/registry'
+type GlobalLocale = typeof defaultLocale
 
 const messages = {
   en: {

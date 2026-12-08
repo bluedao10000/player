@@ -1,9 +1,12 @@
+import { DisplayChapterLabel } from '../reader/chapter-label'
+import type { ReactNode } from 'react'
+import { SourceText, ReaderLink } from '../global/reader-view'
+import { useMessages } from '../i18n/provider'
 import { chapterReading } from '../reader/chapter-reading'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { thumbnailWidths } from '../../lib/images'
 import { Icon } from '../post/icons'
 import { Button, Layout, SectionHeader } from '../post/design'
-import { chapterLabel } from '@anime/shared/knowledge'
 import type {
   EpisodeIllustration,
   ChapterCard,
@@ -25,11 +28,13 @@ import { WorkOverview } from './work-overview'
 import { workSelection } from './work-selection'
 
 export function WorldTrail({ work }: { work: WorldCard }) {
+  const { t: copy } = useMessages()
+
   return (
-    <nav className="world-trail" aria-label="作品导航">
-      <a href="/">发现</a>
+    <nav className="world-trail" aria-label={copy('world.workNavigation')}>
+      <ReaderLink href="/">{copy('world.discover')}</ReaderLink>
       <Icon name="right" size={12} />
-      <a href={work.href}>{work.title}</a>
+      <ReaderLink href={work.href}><SourceText>{work.title}</SourceText></ReaderLink>
     </nav>
   )
 }
@@ -38,7 +43,7 @@ function PeopleList({ people }: { people: CharacterCard[] }) {
   return (
     <div className="world-cast">
       {people.map((person) => (
-        <a key={person.slug} href={person.href}>
+        <ReaderLink key={person.slug} href={person.href}>
           {person.portrait && (
             <ResponsiveArtwork
               reference={person.portrait}
@@ -51,11 +56,11 @@ function PeopleList({ people }: { people: CharacterCard[] }) {
             />
           )}
           <span>
-            <strong>{person.name}</strong>
-            <small>{person.role}</small>
+            <strong><SourceText>{person.name}</SourceText></strong>
+            <small><SourceText>{person.role}</SourceText></small>
           </span>
           <Icon name="forward" size={16} />
-        </a>
+        </ReaderLink>
       ))}
     </div>
   )
@@ -65,7 +70,7 @@ function ChapterList({ work, chapters }: { work: WorldCard; chapters: ChapterCar
   return (
     <div className="world-chapters">
       {chapters.map((chapter) => (
-        <a key={chapter.slug} href={chapter.href}>
+        <ReaderLink key={chapter.slug} href={chapter.href}>
           {chapter.image && (
             <ResponsiveArtwork
               className="chapter-thumb"
@@ -77,20 +82,22 @@ function ChapterList({ work, chapters }: { work: WorldCard; chapters: ChapterCar
             />
           )}
           <div>
-            <small>{chapterLabel(work, chapter)}</small>
-            <h3>{chapter.title}</h3>
-            <p>{chapter.intro}</p>
+            <small><DisplayChapterLabel work={work} chapter={chapter} /></small>
+            <h3><SourceText>{chapter.title}</SourceText></h3>
+            <p><SourceText>{chapter.intro}</SourceText></p>
           </div>
           <Icon name="arrow" size={18} />
-        </a>
+        </ReaderLink>
       ))}
     </div>
   )
 }
 
 export function SceneLink({ scene }: { scene: SceneCard }) {
+  const { t: copy } = useMessages()
+
   return (
-    <a className="world-scene-link" href={scene.href}>
+    <ReaderLink className="world-scene-link" href={scene.href}>
       {scene.image ? (
         <ResponsiveArtwork
           className="scene-thumb"
@@ -104,11 +111,11 @@ export function SceneLink({ scene }: { scene: SceneCard }) {
         <Icon name="compass" />
       )}
       <span>
-        <small>看场景 · {scene.place}</small>
-        <strong>{scene.title}</strong>
+        <small>{copy('world.viewScene')}{' '}<SourceText>{scene.place}</SourceText></small>
+        <strong><SourceText>{scene.title}</SourceText></strong>
       </span>
       <Icon name="arrow" />
-    </a>
+    </ReaderLink>
   )
 }
 
@@ -122,7 +129,7 @@ export function Hero({
 }: {
   work: WorldCard
   title: string
-  label: string
+  label: ReactNode
   summary?: string
   image?: string
   focus?: number
@@ -144,8 +151,8 @@ export function Hero({
       )}
       <div className="world-cover-text">
         <small>{label}</small>
-        <h1>{title}</h1>
-        {summary && <p>{summary}</p>}
+        <h1><SourceText>{title}</SourceText></h1>
+        {summary && <p><SourceText>{summary}</SourceText></p>}
       </div>
       {!image && work.slug === 'cowboy-bebop-tv' && (
         <span className="record-wordmark" aria-hidden="true">
@@ -166,7 +173,7 @@ function IllustratedOpening({
 }: {
   image: string
   title: string
-  label: string
+  label: ReactNode
   summary?: string
   caption?: string
   credit?: string
@@ -177,21 +184,21 @@ function IllustratedOpening({
         <ResponsiveArtwork
           reference={image}
           sizes="(max-width: 680px) calc(100vw - 32px), min(54vw, 728px)"
-          alt={caption || title}
+          lang="zh-CN" data-source-text="" alt={caption || title}
           fetchPriority="high"
           width="1440"
           height="960"
         />
         {(credit || caption) && (
           <figcaption>
-            {[credit, caption].filter(Boolean).join(' · ')}
+            <SourceText>{[credit, caption].filter(Boolean).join(' · ')}</SourceText>
           </figcaption>
         )}
       </figure>
       <div>
         <small className="world-kicker">{label}</small>
-        <h1>{title}</h1>
-        {summary && <p>{summary}</p>}
+        <h1><SourceText>{title}</SourceText></h1>
+        {summary && <p><SourceText>{summary}</SourceText></p>}
       </div>
     </header>
   )
@@ -215,6 +222,8 @@ export function PersonPage({
   appearances,
   intro,
 }: CharacterDetail) {
+  const { t: copy } = useMessages()
+
   return (
     <Layout active="cast">
       <WorldTrail work={work} />
@@ -224,21 +233,21 @@ export function PersonPage({
             reference={character.portrait}
             sizes="(max-width: 600px) min(calc(100vw - 32px), 430px), min(42vw, 350px)"
             widths={thumbnailWidths}
-            alt={character.name}
+            lang="zh-CN" data-source-text="" alt={character.name}
             fetchPriority="high"
           />
         )}
         <div>
-          <small className="world-kicker">{work.title} · 角色</small>
-          <h1>{character.name}</h1>
-          <p className="person-role">{character.role}</p>
+          <small className="world-kicker"><SourceText>{work.title}</SourceText>{' '}{copy('world.characters')}</small>
+          <h1><SourceText>{character.name}</SourceText></h1>
+          <p className="person-role"><SourceText>{character.role}</SourceText></p>
           {intro && <p id="character-intro">{intro}</p>}
         </div>
       </header>
       <div className="world-body">
         <Exploration work={work} person={character} chapters={appearances} />
-        <section className="world-section" aria-label="出场章节">
-          <SectionHeader>出场章节</SectionHeader>
+        <section className="world-section" aria-label={copy('world.chapterAppearances')}>
+          <SectionHeader>{copy('world.chapterAppearances')}</SectionHeader>
           <ChapterList work={work} chapters={appearances} />
         </section>
       </div>
@@ -261,7 +270,7 @@ export function ReadingBlocks({
             <span key={id} id={id} aria-hidden="true" />
           ))}
           <p id={block.anchors[0] ?? `reading-${block.key}`} data-block={block.key}>
-            {block.text}
+            <SourceText>{block.text}</SourceText>
           </p>
           {illustrations
             .filter((pic) => pic.block === block.key)
@@ -274,12 +283,12 @@ export function ReadingBlocks({
                 <ResponsiveArtwork
                   reference={pic.image}
                   sizes="auto, min(calc(100vw - 32px), 690px)"
-                  alt={pic.name}
+                  lang="zh-CN" data-source-text="" alt={pic.name}
                   width="1536"
                   height="1024"
                   loading="lazy"
                 />
-                <figcaption>{pic.name}</figcaption>
+                <figcaption><SourceText>{pic.name}</SourceText></figcaption>
               </figure>
             ))}
         </Fragment>
@@ -289,6 +298,8 @@ export function ReadingBlocks({
 }
 
 function Sources({ items }: { items: ChapterDetail['attribution'] }) {
+  const { t: copy } = useMessages()
+
   const links = [
     ...new Set(
       items.map((p) => p.uri).filter((uri) => uri.startsWith('https://')),
@@ -297,19 +308,18 @@ function Sources({ items }: { items: ChapterDetail['attribution'] }) {
   return (
     <>
       {links.map((url) => (
-        <a key={url} className="world-source" href={url}>
-          查看出处 · {new URL(url).hostname} ↗
-        </a>
+        <ReaderLink key={url} className="world-source" href={url}>{copy('world.viewSource')}{' '}{new URL(url).hostname} ↗
+        </ReaderLink>
       ))}
     </>
   )
 }
 
 export function ChapterPage(page: ChapterDetail) {
+  const { t: copy } = useMessages()
+
   const { work, chapter, research, accepted_art, next_chapter, scenes, attribution } = page
   const reading = chapterReading(page)
-  const label = chapterLabel(work, chapter)
-  const guideLabel = isFeatureFilm(work) ? (label === '全片' ? '全片导读' : label) : label + ' · 本集导读'
   return (
     <Layout active="stories">
       <WorldTrail work={work} />
@@ -317,10 +327,11 @@ export function ChapterPage(page: ChapterDetail) {
       {accepted_art?.length ? (
         <header className="column episode-heading">
           <small className="world-kicker">
-            {work.title} · {guideLabel}
+            <SourceText>{work.title}</SourceText> · <DisplayChapterLabel work={work} chapter={chapter} filmLabel={copy('world.filmGuide')} />
+            {!isFeatureFilm(work) && copy('world.episodeGuideLeading')}
           </small>
-          <h1>{chapter.title}</h1>
-          <p>{chapter.intro}</p>
+          <h1><SourceText>{chapter.title}</SourceText></h1>
+          <p><SourceText>{chapter.intro}</SourceText></p>
         </header>
       ) : chapter.image && work.origin === 'external' ? (
         <IllustratedOpening
@@ -328,14 +339,14 @@ export function ChapterPage(page: ChapterDetail) {
           caption={chapter.image_caption}
           credit={chapter.image_credit}
           title={chapter.title}
-          label={label}
+          label={<DisplayChapterLabel work={work} chapter={chapter} />}
           summary={chapter.intro}
         />
       ) : (
         <Hero
           work={work}
           title={chapter.title}
-          label={label}
+          label={<DisplayChapterLabel work={work} chapter={chapter} />}
           summary={chapter.intro}
           image={chapter.image}
         />
@@ -345,16 +356,16 @@ export function ChapterPage(page: ChapterDetail) {
         <Save href={chapter.href} title={chapter.title} work={work.title} />
         {reading.kind === 'research' ? (
           <>
-            <section className="episode-guide" aria-label="本集剧情">
+            <section className="episode-guide" aria-label={copy('world.episodeStory')}>
               <div className="prose">
                 {reading.paragraphs.map((p, i) => (
-                  <p key={p.key} id={`reading-${p.key}`} data-block={i + 1}>{p.text}</p>
+                  <p key={p.key} id={`reading-${p.key}`} data-block={i + 1}><SourceText>{p.text}</SourceText></p>
                 ))}
               </div>
             </section>
             {reading.blocks.map((b) => (
               <aside className="scene-passage" key={b.key}>
-                <small>{scenes.find((s) => b.anchors.includes('passage-' + s.slug))?.title}</small>
+                <small><SourceText>{scenes.find((s) => b.anchors.includes('passage-' + s.slug))?.title}</SourceText></small>
                 <ReadingBlocks blocks={[b]} />
               </aside>
             ))}
@@ -370,8 +381,7 @@ export function ChapterPage(page: ChapterDetail) {
           <SceneLink key={s.slug} scene={s} />
         ))}
         {next_chapter && research && (
-          <Button href={next_chapter.href}>
-            下一集 · {next_chapter.title}
+          <Button href={next_chapter.href}>{copy('world.nextEpisode')}{' '}<SourceText>{next_chapter.title}</SourceText>
           </Button>
         )}
         {!research && <Sources items={attribution} />}
@@ -387,6 +397,8 @@ export function ScenePage({
   return_to,
   attribution,
 }: SceneDetail) {
+  const { t: copy } = useMessages()
+
   return (
     <Layout active="stories">
       <WorldTrail work={work} />
@@ -394,7 +406,7 @@ export function ScenePage({
         <IllustratedOpening
           image={scene.image}
           title={scene.title}
-          label={'场景 · ' + scene.place}
+          label={<>{copy('world.sceneTrailing')} <SourceText>{scene.place}</SourceText></>}
           caption={scene.image_caption}
           credit={scene.image_credit}
         />
@@ -402,20 +414,20 @@ export function ScenePage({
         <Hero
           work={work}
           title={scene.title}
-          label={'场景 · ' + scene.place}
+          label={<>{copy('world.sceneTrailing')} <SourceText>{scene.place}</SourceText></>}
           image={chapter.image}
         />
       )}
       <article className="column world-reading">
         <small className="world-kicker">
-          {chapterLabel(work, chapter)} · {chapter.title}
+          <DisplayChapterLabel work={work} chapter={chapter} /> · <SourceText>{chapter.title}</SourceText>
         </small>
         <div className="prose">
-          <p>{scene.text}</p>
+          <p><SourceText>{scene.text}</SourceText></p>
         </div>
-        <Button href={return_to.href}>回到章节 · {chapter.title}</Button>
+        <Button href={return_to.href}>{copy('world.backToChapter')}{' '}<SourceText>{chapter.title}</SourceText></Button>
         <section className="world-section">
-          <SectionHeader>出场角色</SectionHeader>
+          <SectionHeader>{copy('world.charactersInThisScene')}</SectionHeader>
           <PeopleList people={scene_cast} />
         </section>
         <Exploration work={work} chapter={chapter} scene={scene} />

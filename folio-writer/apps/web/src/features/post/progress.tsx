@@ -1,3 +1,5 @@
+import { SourceText, ReaderLink } from '../global/reader-view'
+import { useMessages } from '../i18n/provider'
 import { useEffect, useState } from 'react'
 import {
   chapterPath,
@@ -106,6 +108,8 @@ export function ReadingProgress({
   work: string
   containerId?: string
 }) {
+  const { t: copy } = useMessages()
+
   const [value, setValue] = useState(0)
   const reader = useAccount()
   const actor =
@@ -183,7 +187,10 @@ export function ReadingProgress({
       )
     const span = () => Math.max(1, prose.offsetHeight)
     const requested = location.hash.slice(1)
-    if (
+    const requestedTarget = requested && document.getElementById(requested)
+    if (requestedTarget && prose.contains(requestedTarget)) {
+      requestedTarget.scrollIntoView()
+    } else if (
       requested === 'resume' ||
       (requested &&
         requested === previous.anchor &&
@@ -253,14 +260,12 @@ export function ReadingProgress({
         <button
           className="reader-retry"
           onClick={() => window.dispatchEvent(new Event('scroll'))}
-        >
-          阅读进度同步失败 · 重试
-        </button>
+        >{copy('progress.progressCouldNotSyncRetry')}</button>
       )}
       <div
         className="progress"
         role="progressbar"
-        aria-label="阅读进度"
+        aria-label={copy('progress.readingProgress')}
         aria-valuenow={value}
         aria-valuemin={0}
         aria-valuemax={100}
@@ -271,17 +276,19 @@ export function ReadingProgress({
   )
 }
 export function ContinueReading() {
+  const { t: copy } = useMessages()
+
   const last = useLastChapter()
   if (!last) return null
   return (
-    <a className="continue" href={last.resume}>
+    <ReaderLink className="continue" href={last.resume}>
       <Icon name="bookmark" />
       <div>
-        <small>{['继续阅读', last.work].filter(Boolean).join(' · ')}</small>
-        <strong>{last.title}</strong>
+        <small>{copy('progress.continueReading')}{last.work && <> · <SourceText>{last.work}</SourceText></>}</small>
+        <strong><SourceText>{last.title}</SourceText></strong>
       </div>
       <span>{last.percent}%</span>
       <Icon name="arrow" />
-    </a>
+    </ReaderLink>
   )
 }

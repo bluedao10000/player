@@ -302,3 +302,109 @@ test('the latest completed Go turn supplies the contextual follow-ups and failed
   assert.doesNotMatch(html, /旧问题不该露出来/)
   assert.match(html, /对话暂时加载不出来。[\s\S]*重试/)
 })
+
+test('English work chat labels stay separate from authored Chinese questions and answers', async () => {
+  const { ReaderProvider } = await vite.ssrLoadModule('/src/features/i18n/provider.tsx')
+  const { OutcomeAction, AnswerContent } = await vite.ssrLoadModule('/src/features/worlds/answer-research.tsx')
+  const { englishChrome } = await import('./chrome-assertion.mjs')
+  const turn = { answer: '一封寄丢的信。', cards: [], status: 'failed', question: '为什么？' }
+  const html = renderToStaticMarkup(createElement(ReaderProvider, { view: { locale: 'en', localized: true } },
+    createElement(AnswerContent, { turn, linkTo: href => href }),
+    createElement(OutcomeAction, { turn, locked: false, onRetry() {} }),
+  ))
+  assert.match(html, /lang="zh-CN" data-source-text="">一封寄丢的信/)
+  assert.match(englishChrome(html), /Retry/)
+})
+
+test('both English chat headers preserve the language of padded authored labels and generic episodes', async () => {
+  const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
+  const { Exploration } = await vite.ssrLoadModule('/src/features/worlds/exploration.tsx')
+  const { ReaderProvider } = await vite.ssrLoadModule('/src/features/i18n/provider.tsx')
+  const { textLanguages } = await import('./chrome-assertion.mjs')
+  const world = bebop.overview
+  const render = (Component, props) => renderToStaticMarkup(createElement(ReaderProvider,
+    { view: { locale: 'en', localized: true } }, createElement(Component, props)))
+  for (const [label, text, lang] of [[' 渡口序曲 ', '渡口序曲', 'zh-CN'], ['第 1 集', 'Episode 1', 'en']]) {
+    const chapter = { ...world.storylines[0].chapters[0], label }
+    const chat = render(WorkChat, { world, chapter, lockChapter: true, turns: [], linkTo: href => href,
+      controls: { draft: '', mode: 'ready' } })
+    const exploration = render(Exploration, { work: world.work, chapter })
+    for (const header of [chat.match(/<div class="wc-center-controls">[\s\S]*?<\/div>/)?.[0],
+      exploration.match(/<header>[\s\S]*?<\/header>/)?.[0]]) {
+      assert.ok(header)
+      const html = `<html lang="en">${header}</html>`
+      assert.deepEqual(textLanguages(html, text), [lang])
+      assert.deepEqual(textLanguages(html, 'Discussing '), ['en'])
+    }
+  }
+})
+
+test('English answer credits and question retry use their respective languages and action labels', async () => {
+  const { AnswerGallery } = await vite.ssrLoadModule('/src/features/worlds/answer-gallery.tsx')
+  const { ChatComposer } = await vite.ssrLoadModule('/src/features/worlds/chat-composer.tsx')
+  const { ReaderProvider } = await vite.ssrLoadModule('/src/features/i18n/provider.tsx')
+  const { messagesFor } = await vite.ssrLoadModule('/src/features/i18n/catalog.ts')
+  const { textLanguages } = await import('./chrome-assertion.mjs')
+  const world = bebop.overview, chapter = world.storylines[0].chapters[0]
+  const scene = { ...world.scenes.find(s => s.chapter_slug === chapter.slug),
+    image: '/art/bebop/old-town.webp', image_credit: '渡口畫作' }
+  const pick = { chapter: chapter.slug, block: 'dock', name: '渡口夜景', image: '/art/bebop/chinatown.webp' }
+  const turn = { chapter: chapter.slug, revision: world.work.revision, question: '', answer: '', cards: [
+    { href: scene.href, text: '' }, { kind: 'evidence', href: chapter.href + '#reading-dock', text: '' },
+  ] }
+  const html = renderToStaticMarkup(createElement('html', { lang: 'en' }, createElement('body', null,
+    createElement(ReaderProvider, { view: { locale: 'en', localized: true } },
+      createElement(AnswerGallery, { world: { ...world, scenes: [scene], completed_scope: { picks: [pick] } }, turn, linkTo: href => href }),
+      createElement(ChatComposer, { controls: { draft: '', mode: 'retry', error: 'Try again.' } })))))
+  assert.deepEqual(textLanguages(html, scene.image_credit), ['zh-CN'])
+  assert.deepEqual(textLanguages(html, 'Scene illustration'), ['en'])
+  assert.match(html, /<button type="button">Resend question<\/button>/)
+  assert.equal(messagesFor('en').t('auth.resendCode'), 'Resend code')
+})
+
+test('completed work chat preserves citation identity and applies the language of each label', async () => {
+  const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
+  const { ReaderProvider } = await vite.ssrLoadModule('/src/features/i18n/provider.tsx')
+  const { explorationContentHref, explorationSessionUrl } = await vite.ssrLoadModule('@anime/shared/exploration')
+  const { englishChrome, textLanguages } = await import('./chrome-assertion.mjs')
+  const world = bebop.overview
+  const chapter = { ...world.storylines[0].chapters[0], label: '第 1 集' }
+  const passage = chapter.href + '#passage-dock'
+  const session = '60000000-0000-4000-a000-000000000001'
+  const citation = { id: 'citation', kind: 'evidence', href: passage, title: '渡口证词', text: '他在那里等船。' }
+  const question = '邮差在等什么？'
+  const itemLabel = '邮差的目的'
+  const turn = {
+    id: 'completed', chapter: chapter.slug, question, status: 'completed', answer: '他在等末班船。',
+    outcome: 'local_answer', streamVersion: 1, cards: [citation],
+    bindings: [{ paragraph: 1, cardIds: [citation.id] }],
+    artifact: { kind: 'answer', title: '渡口的线索', items: [{ label: itemLabel, text: citation.text, cardIds: [citation.id] }] },
+  }
+  const resolved = []
+  const render = (locale, lang) => renderToStaticMarkup(createElement('html', { lang },
+    createElement('body', null, createElement(ReaderProvider, { view: { locale, localized: true } },
+      createElement(WorkChat, {
+        world, chapter, turns: [turn], signedIn: true, controls: { draft: '', mode: 'ready' },
+        linkTo(href) {
+          if (href === passage) resolved.push(href)
+          const content = explorationContentHref(href)
+          return content && explorationSessionUrl(content, session)
+        },
+      })))))
+  const chinese = render('zh', 'zh-CN')
+  const drawer = chinese.match(/<a[^>]*class="ui-source-row"[^>]*>/)?.[0]
+  assert.ok(drawer?.includes(`href="/zh${chapter.href.replace('/work/', '/anime/')}?explore=1&amp;session=${session}#passage-dock"`), drawer)
+  assert.ok(resolved.includes(passage))
+  assert.equal(citation.href, passage)
+
+  const english = render('en', 'en')
+  assert.match(english, /class="wc-open-research"[^>]*aria-label="View sources"/)
+  assert.match(englishChrome(english), /Key points/)
+  assert.deepEqual(textLanguages(english, 'Key points'), ['en'])
+  for (const text of [question, itemLabel, citation.title]) {
+    const languages = textLanguages(english, text)
+    assert.ok(languages.length)
+    assert.ok(languages.every(lang => lang === 'zh-CN'), text)
+  }
+  assert.match(english, /Read “<span[^>]*>[^<]+<\/span>”/)
+})

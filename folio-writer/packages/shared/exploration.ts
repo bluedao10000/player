@@ -247,9 +247,11 @@ export function explorationUpstream(path: string, requestUrl: string, origin: st
   return url
 }
 
-export function assertionLabel(card: ExplorationCard) {
+export type AssertionLabelFormat = (kind: 'interpretation' | 'fact' | 'related') => string
+
+export function assertionLabel(card: ExplorationCard, format?: AssertionLabelFormat) {
   if (card.kind !== 'assertion') return undefined
-  if (card.assertionType === 'interpretation') return '延伸理解'
-  if (card.assertionType === 'fact') return '剧情片段'
-  return '相关内容'
+  if (card.assertionType === 'interpretation') return format?.('interpretation') ?? '延伸理解'
+  if (card.assertionType === 'fact') return format?.('fact') ?? '剧情片段'
+  return format?.('related') ?? '相关内容'
 }

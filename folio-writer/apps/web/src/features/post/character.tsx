@@ -1,3 +1,6 @@
+import { ReaderLink, SourceText } from '../global/reader-view'
+import { DisplayChapterLabel } from '../reader/chapter-label'
+import { useMessages } from '../i18n/provider'
 import { ViewportImage } from '../../lib/viewport-image'
 import { Exploration } from '../worlds/exploration'
 import { imageUrl } from '../../lib/images'
@@ -39,6 +42,8 @@ const stops = [
 ]
 
 function CharacterHero({ name, role }: { name: string; role: string }) {
+  const { t: copy } = useMessages()
+
   return (
     <header className="mio-arrival" aria-labelledby="mio-name">
       <img
@@ -46,21 +51,19 @@ function CharacterHero({ name, role }: { name: string; role: string }) {
         src={imageUrl("/art/mio-invitation.webp")}
         width="1672"
         height="941"
-        alt="白帆港的夜色里，阿澪站在亮着灯的邮局门前，向你递出一封信。"
+        alt={copy('character.mioOffersYouALetterOutsideTheLitPost')}
         fetchPriority="high"
       />
       <div className="mio-voice">
-        <h1 id="mio-name">{name}</h1>
+        <h1 id="mio-name"><SourceText>{name}</SourceText></h1>
         <p className="mio-byline">
           <Icon name="moon" size={15} />
-          {role}
+          <SourceText>{role}</SourceText>
         </p>
-        <blockquote>
-          “寄丢的信，
-          <br />
-          总得有人帮它找到收信人。”
-        </blockquote>
-        <Button href={opening}>进入剧情</Button>
+        <blockquote><SourceText>
+          “寄丢的信，<br />总得有人帮它找到收信人。”
+        </SourceText></blockquote>
+        <Button href={opening}>{copy('character.startTheStory')}</Button>
       </div>
     </header>
   )
@@ -73,6 +76,8 @@ export function Character({
   intro,
   scene_previews,
 }: CharacterDetail) {
+  const { t: copy } = useMessages()
+
   return (
     <Layout active="cast">
       <article className="mio-world">
@@ -80,12 +85,12 @@ export function Character({
         <CharacterHero name={character.name} role={character.role} />
         <div className="mio-trail">
           <Exploration work={work} person={character} chapters={appearances} />
-          <section aria-label="出场章节">
-            <h2>出场章节</h2>
-            {intro && <p id="character-intro" className="mio-intro">{intro}</p>}
+          <section aria-label={copy('character.chapterAppearances')}>
+            <h2>{copy('character.chapterAppearances')}</h2>
+            {intro && <p id="character-intro" className="mio-intro"><SourceText>{intro}</SourceText></p>}
             <div className="mio-stories">
               {appearances.map((story) => (
-                <a key={story.slug} href={story.href}>
+                <ReaderLink key={story.slug} href={story.href}>
                   <ViewportImage
                     src={imageUrl(story.image)}
                     alt=""
@@ -94,16 +99,16 @@ export function Character({
                     loading="lazy"
                   />
                   <div>
-                    <small>{story.label}</small>
-                    <h3>{story.title}</h3>
+                    <small><DisplayChapterLabel work={work} chapter={story} /></small>
+                    <h3><SourceText>{story.title}</SourceText></h3>
                   </div>
                   <Icon name="forward" size={15} />
-                </a>
+                </ReaderLink>
               ))}
             </div>
           </section>
-          <section aria-label="相关场景">
-            <SectionHeader>阿澪的夜班路上</SectionHeader>
+          <section aria-label={copy('character.relatedScenes')}>
+            <SectionHeader>{copy('character.mioSNightShift')}</SectionHeader>
             <div className="mio-scenes">
               <ScenePreview
                 story={ferry}
@@ -114,19 +119,18 @@ export function Character({
               <ScenePreview story={lighthouse} />
             </div>
           </section>
-          <section id="relationships" aria-label="角色关系">
-            <SectionHeader>邮路上的熟人</SectionHeader>
+          <section id="relationships" aria-label={copy('character.characterRelationships')}>
+            <SectionHeader>{copy('character.peopleAlongTheMailRoute')}</SectionHeader>
             <div className="mio-people">
               {people.map((p) =>
                 p.id === 'mio' ? null : (
                   <article id={p.id} key={p.id}>
                     <Avatar image={p.image} />
                     <div>
-                      <h3>{p.name}</h3>
-                      <p>{connections[p.id]}</p>
-                      <a href={'/story/' + p.story}>
-                        看阿澪和{p.name}的故事 <Icon name="arrow" size={15} />
-                      </a>
+                      <h3><SourceText>{p.name}</SourceText></h3>
+                      <p><SourceText>{connections[p.id]}</SourceText></p>
+                      <ReaderLink href={'/story/' + p.story}>{copy('character.readAboutMioAnd')}<SourceText>{p.name}</SourceText>{copy('character.punctuation')}{' '}<Icon name="arrow" size={15} />
+                      </ReaderLink>
                     </div>
                   </article>
                 ),
@@ -134,24 +138,24 @@ export function Character({
             </div>
           </section>
           <section aria-labelledby="mio-port">
-            <h2 id="mio-port">白帆港的夜间邮路</h2>
+            <h2 id="mio-port">{copy('character.nightMailRouteThroughWhiteSailHarbor')}</h2>
             <ol className="mio-stops">
               {stops.map(({ story, detail }) => (
                 <li key={story.slug}>
-                  <a href={storyUrl(story)}>
-                    <h3>{story.location}</h3>
-                    <p>{detail}</p>
-                  </a>
+                  <ReaderLink href={storyUrl(story)}>
+                    <h3><SourceText>{story.location}</SourceText></h3>
+                    <p><SourceText>{detail}</SourceText></p>
+                  </ReaderLink>
                 </li>
               ))}
             </ol>
           </section>
-          <section className="mio-departure" aria-label="与阿澪开始剧情">
+          <section className="mio-departure" aria-label={copy('character.startTheStoryWithMio')}>
             <ViewportImage src={artUrl(letter)} alt="" loading="lazy" />
             <div>
-              <h2>一封没有邮票的信</h2>
-              <p>{feature.scene}</p>
-              <Button href={opening}>陪阿澪去送信</Button>
+              <h2>{copy('character.aLetterWithoutAStamp')}</h2>
+              <p><SourceText>{feature.scene}</SourceText></p>
+              <Button href={opening}>{copy('character.deliverTheMailWithMio')}</Button>
             </div>
           </section>
         </div>

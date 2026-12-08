@@ -1,3 +1,4 @@
+import { messagesFor } from '../features/i18n/catalog'
 import { createFileRoute } from '@tanstack/react-router'
 import { siteTitle } from '../site'
 import { GuestLibrary } from '../features/reader/guest'
@@ -11,7 +12,7 @@ export const Route = createFileRoute('/shelf')({
   }),
   head: () => ({
     meta: [
-      { title: siteTitle('我的书架') },
+      { title: siteTitle(messagesFor('zh').t('page.shelf.title')) },
       { name: 'robots', content: 'noindex' },
     ],
   }),

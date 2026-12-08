@@ -1,3 +1,4 @@
+import { messagesFor } from '../features/i18n/catalog'
 import { createFileRoute } from '@tanstack/react-router'
 import { ReaderLogin, returnPath } from '../features/reader/login'
 import { libraryCatalog } from '../features/reader/library'
@@ -19,7 +20,7 @@ export const Route = createFileRoute('/login')({
   }),
   head: () => ({
     meta: [
-      { title: siteTitle('读者登录') },
+      { title: siteTitle(messagesFor('zh').t('page.login.title')) },
       { name: 'robots', content: 'noindex' },
     ],
   }),

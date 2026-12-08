@@ -1,3 +1,5 @@
+import { originPath, parseReaderHref } from '../global/paths'
+import { isPublishedLocale } from '../i18n/registry'
 // Only public route identifiers and enumerated acquisition labels leave this module.
 const prefix = 'folio.analytics.'
 const consentKey = prefix + 'consent'
@@ -35,8 +37,11 @@ export function choose(enabled: boolean) {
     /* Reading remains available when storage is disabled. */
   }
 }
-function page(path: string) {
-  const parts = path.replace(/^\/|\/$/g, '').split('/')
+export function analyticsPage(path: string) {
+  const parsed = parseReaderHref(path)
+  if (parsed?.locale && !isPublishedLocale(parsed.locale)) return
+  const pathname = parsed?.locale ? originPath(parsed.page) : path.split(/[?#]/, 1)[0]
+  const parts = pathname.replace(/^\/|\/$/g, '').split('/')
   const [root, slug, kind, item] = parts
   const valid = (s: string) =>
     !!s && s.length <= 128 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s)
@@ -182,7 +187,7 @@ export function track(
   try {
     if (import.meta.env.VITE_FOLIO_ANALYTICS !== '1') return
     const since = consent()
-    const route = page(path)
+    const route = analyticsPage(path)
     if (!since || !route) return
     let anonymous = localStorage.getItem(prefix + 'anonymous')
     if (!anonymous) {
@@ -247,7 +252,7 @@ export function view(path: string) {
   const signature = JSON.stringify([path, history.state?.__TSR_key, consent()])
   if (signature === lastView) return
   lastView = signature
-  const type = page(path)?.page_type
+  const type = analyticsPage(path)?.page_type
   track('page_view', path)
   if (
     type === 'work' ||

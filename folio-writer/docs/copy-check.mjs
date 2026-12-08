@@ -6,15 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 
-const reader = [
-  'apps/web/src/components',
-  'apps/web/src/features/post',
-  'apps/web/src/features/reader',
-  'apps/web/src/features/worlds',
-  'apps/web/src/features/seo',
-  'apps/web/src/routes',
-  'apps/web/src/site.ts',
-]
+const reader = ['apps/web/src/features/i18n/zh-CN.ts']
 
 // [pattern, what to write instead]
 const readerTerms = [

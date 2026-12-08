@@ -1,3 +1,5 @@
+import { SourceText } from '../../features/global/reader-view'
+import { useMessages } from '../../features/i18n/provider'
 import { useState, type ReactNode } from 'react'
 import { CopyButton } from '../atoms/CopyButton'
 import { Collapsible } from './Collapsible'
@@ -31,6 +33,8 @@ export function AnswerActionBar({
   trailingIcon,
   className = '',
 }: AnswerActionBarProps) {
+  const { t: copy } = useMessages()
+
   const [open, setOpen] = useState(false)
 
   if (!copyText && !sources.length && !trailingAction) return null
@@ -38,7 +42,7 @@ export function AnswerActionBar({
   return (
     <div className={className ? `ui-answer-foot ${className}` : 'ui-answer-foot'}>
       <div className="ui-answer-bar">
-        {copyText && <CopyButton text={copyText} label="复制回答" copiedLabel="已复制回答" />}
+        {copyText && <CopyButton text={copyText} label={copy('answer.copyAnswer')} copiedLabel={copy('answer.answerCopied')} />}
 
         {sources.length > 0 && (
           <button
@@ -52,7 +56,7 @@ export function AnswerActionBar({
                 <span key={item.id} className="ui-sources-dot" data-tone={i % 3} />
               ))}
             </span>
-            <span>{sourcesLabel ?? `对应剧情 · ${sources.length}`}</span>
+            <span>{sourcesLabel ?? copy('answer.evidenceCount', { count: sources.length })}</span>
             <svg
               className="ui-chevron"
               data-open={open ? 'true' : 'false'}
@@ -90,8 +94,8 @@ export function AnswerActionBar({
                   {item.badge}
                 </span>
                 <span className="ui-source-main">
-                  <strong>{item.title}</strong>
-                  {item.excerpt && <span className="ui-source-text">{item.excerpt}</span>}
+                  <strong><SourceText>{item.title}</SourceText></strong>
+                  {item.excerpt && <span className="ui-source-text"><SourceText>{item.excerpt}</SourceText></span>}
                 </span>
                 {trailingIcon ?? (
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

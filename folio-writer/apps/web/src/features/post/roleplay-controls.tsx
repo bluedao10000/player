@@ -1,11 +1,13 @@
+import { SourceText } from '../global/reader-view'
+import { useMessages } from '../i18n/provider'
 import type { ReactNode } from 'react'
 import { Icon } from './icons'
 
 export function Narration({ children }: { children: ReactNode }) {
-  return <p>{children}</p>
+  return <p><SourceText>{children}</SourceText></p>
 }
 export function Dialogue({ text }: { text: string }) {
-  return <p className="standfirst">{text}</p>
+  return <p className="standfirst"><SourceText>{text}</SourceText></p>
 }
 export function ChoiceButton({
   children,
@@ -32,9 +34,11 @@ export function RoleplayComposer({
   ready: boolean
   onChoose: (index: number) => void
 }) {
+  const { t: copy } = useMessages()
+
   return (
     <>
-      <h2>你打算怎么做？</h2>
+      <h2>{copy('play.whatWillYouDo')}</h2>
       <div className="choices">
         {options.map((label, i) => (
           <ChoiceButton
@@ -42,7 +46,7 @@ export function RoleplayComposer({
             disabled={!ready}
             onClick={() => onChoose(i)}
           >
-            {label}
+            <SourceText>{label}</SourceText>
           </ChoiceButton>
         ))}
       </div>

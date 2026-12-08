@@ -1,7 +1,9 @@
-import { chapterLabel, discoveryCatalog } from '@anime/shared/knowledge'
+import { chapterFormat } from '../i18n/reader-labels'
+import { domesticView } from '../i18n/registry'
+import { chapterLabelDetails, discoveryCatalog } from '@anime/shared/knowledge'
 
 // The shelf reads public chapter metadata; the guest's list stays on-device.
-export const libraryCatalog = async () => {
+export const libraryCatalog = async (view = domesticView) => {
   try {
     const { items } = await discoveryCatalog()
     return items.flatMap((w) =>
@@ -10,7 +12,7 @@ export const libraryCatalog = async () => {
         title: c.title,
         work: w.title,
         edition: w.edition_label,
-        label: chapterLabel(w, c),
+        label: chapterLabelDetails(w, c, view.localized ? chapterFormat(view.locale) : undefined),
         image: c.image || w.hero_asset_key,
       })),
     )

@@ -1,3 +1,6 @@
+import { SourceText, ReaderLink } from '../global/reader-view'
+import { DisplayChapterLabel } from '../reader/chapter-label'
+import { useMessages } from '../i18n/provider'
 import { Exploration } from '../worlds/exploration'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { catalog, feature, storyUrl } from './catalog'
@@ -21,8 +24,11 @@ import {
 } from '../worlds/pages'
 
 const nightImage = '/art/night-post.webp'
-const nightAlt = '夜班邮差阿澪提着灯，回望月光下的白帆港'
+
 export function Reader({ page }: { page: ChapterDetail }) {
+  const { t: copy } = useMessages()
+  const nightAlt = copy('editorial.mioHoldsALanternAndLooksBackAtWhite')
+
   const { chapter, work, blocks, scenes } = page
   const story = catalog.find((s) => s.slug === chapter.slug)
   if (!story) return <ChapterPage {...page} />
@@ -45,16 +51,16 @@ export function Reader({ page }: { page: ChapterDetail }) {
           <ResponsiveArtwork
             reference={isFeature ? nightImage : chapter.image}
             sizes="min(calc(100vw - 32px), 1280px)"
-            alt={isFeature ? nightAlt : story.alt}
+            lang={isFeature ? undefined : "zh-CN"} data-source-text={isFeature ? undefined : ""} alt={isFeature ? nightAlt : story.alt}
             fetchPriority="high"
           />
           <div>
             <div className="eyebrow">
               <Icon name="book" size={15} />
-              {chapter.label}
+              <DisplayChapterLabel work={work} chapter={chapter} />
             </div>
-            <h1>{chapter.title}</h1>
-            <p>{chapter.intro}</p>
+            <h1><SourceText>{chapter.title}</SourceText></h1>
+            <p><SourceText>{chapter.intro}</SourceText></p>
           </div>
         </header>
         <div className="column">
@@ -72,20 +78,20 @@ export function Reader({ page }: { page: ChapterDetail }) {
             <GlassSurface>
               <div className="eyebrow">
                 <Icon name="compass" size={16} />
-                {story.location}
+                <SourceText>{story.location}</SourceText>
               </div>
-              <h2>这一幕怎么走？</h2>
-              <p>{story.scene}</p>
-              <Button href={'/play/' + story.slug}>进入剧情</Button>
+              <h2>{copy('editorial.whatHappensInThisScene')}</h2>
+              <p><SourceText>{story.scene}</SourceText></p>
+              <Button href={'/play/' + story.slug}>{copy('editorial.startTheStory')}</Button>
             </GlassSurface>
           </section>
-          <a className="next-read" href={storyUrl(next)}>
+          <ReaderLink className="next-read" href={storyUrl(next)}>
             <div>
-              <small>接着读</small>
-              <h3>{next.title}</h3>
+              <small>{copy('editorial.keepReading')}</small>
+              <h3><SourceText>{next.title}</SourceText></h3>
             </div>
             <Icon name="arrow" />
-          </a>
+          </ReaderLink>
         </div>
       </article>
     </Layout>

@@ -784,3 +784,26 @@ svg {
     scroll-behavior: auto !important;
   }
 }
+
+.reader-languages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.reader-languages button {
+  padding: 0.3rem 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.reader-languages button[aria-current="true"] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+.reader-source-notice {
+  margin: 0.5rem 0;
+  font-size: 0.875rem;
+}

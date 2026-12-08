@@ -94,10 +94,20 @@ export type ChapterCard = {
   image_credit?: string
   href: string
 }
-export function chapterLabel(work: Pick<WorldCard, 'format'>, chapter: Pick<ChapterCard, 'label'>) {
+export type ChapterLabelFormat = { film: () => string; episode: (episode: number) => string }
+
+export function chapterLabel(work: Pick<WorldCard, 'format'>, chapter: Pick<ChapterCard, 'label'>, format?: ChapterLabelFormat) {
+  return chapterLabelDetails(work, chapter, format).text
+}
+
+export function chapterLabelDetails(work: Pick<WorldCard, 'format'>, chapter: Pick<ChapterCard, 'label'>, format?: ChapterLabelFormat) {
   const label = chapter.label?.trim() || ''
-  if (work.format === 'film' && (!label || /^第\s*[0-9０-９]+\s*集$/u.test(label))) return '全片'
-  return label
+  const episode = /^第\s*([0-9]+)\s*集$/u.exec(label.normalize('NFKC'))
+  if (work.format === 'film' && (!label || episode || label === '全片')) {
+    return { kind: 'film', text: format?.film() ?? '全片' } as const
+  }
+  if (episode) return { kind: 'episode', text: format?.episode(Number(episode[1])) ?? label } as const
+  return { kind: 'authored', text: label } as const
 }
 export type SceneCard = {
   slug: string

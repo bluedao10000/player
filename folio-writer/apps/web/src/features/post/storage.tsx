@@ -1,8 +1,12 @@
+import { ReaderLink } from '../global/reader-view'
+import { useMessages } from '../i18n/provider'
 import { useState } from 'react'
 import { Icon } from './icons'
 import type { Bookmark } from '../reader/bookmarks'
 import { useShelf } from '../reader/account'
 export function Save(item: Bookmark) {
+  const { t: copy } = useMessages()
+
   const { items, save, reader } = useShelf()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
@@ -20,10 +24,10 @@ export function Save(item: Bookmark) {
         }}
       >
         <Icon name={saved ? 'check' : 'bookmark'} />
-        {error ? '重试' : saved ? '已加入书架' : '加入书架'}
+        {error ? copy('shelf.retry') : saved ? copy('shelf.addedToShelf') : copy('shelf.addToShelf')}
       </button>
       {reader === null && saved && (
-        <a
+        <ReaderLink
           className="return"
           href={
             '/login?returnTo=' +
@@ -32,9 +36,7 @@ export function Save(item: Bookmark) {
                 (typeof window !== 'undefined' ? window.location.hash : ''),
             )
           }
-        >
-          登录同步书架
-        </a>
+        >{copy('shelf.signInToSyncYourShelf')}</ReaderLink>
       )}
     </>
   )

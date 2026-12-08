@@ -1,3 +1,5 @@
+import { messagesFor } from './src/features/i18n/catalog'
+import { registry } from './src/features/i18n/registry'
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { defineConfig } from 'vite'
@@ -15,6 +17,11 @@ export default defineConfig({
     react(),
     {
       name: 'folio-reader-assets',
+      transformIndexHtml(html) {
+        return html.replace(/<html lang="[^"]+">/, `<html lang="${registry.zh.tag}">`)
+          .replace(/<!--folio-head-->.*?<!--\/folio-head-->/,
+            `<!--folio-head--><title>${messagesFor('zh').t('brand.name')}</title><!--/folio-head-->`)
+      },
       async writeBundle({ dir }) {
         if (!dir) throw new Error('Missing site output')
         const html = await readFile(join(dir, 'index.html'), 'utf8')

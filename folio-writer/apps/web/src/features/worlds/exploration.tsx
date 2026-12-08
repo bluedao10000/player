@@ -1,3 +1,6 @@
+import { readerError } from '../reader/account'
+import { SourceText, ReaderLink } from '../global/reader-view'
+import { useReaderView, useMessages } from '../i18n/provider'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { ChatComposer, ChatProgress, type ComposerContext, type ComposerControls, type ComposerStarter } from './chat-composer'
 import { Icon } from '../post/icons'
@@ -17,11 +20,12 @@ import {
 import type { ChapterCard, CharacterCard, SceneCard, WorldCard, WorldOverview } from '@anime/shared/knowledge'
 import { ReaderRequestError, refresh, request, useAccount } from '../reader/account'
 import { AnswerContent, CitedWebPages, OutcomeAction, ResearchPanel } from './answer-research'
-import { companionChapterLabel, companionTopics } from './work-chat-data'
+import { companionTopics } from './work-chat-data'
 import { AnswerProcess } from './answer-process'
 import { StoryBranches } from './story-branches'
 import { openExplorationTurnStream } from './exploration-stream'
 import { WorkChat } from './work-chat'
+import { CompanionChapterLabel } from './work-chat-panels'
 import './exploration.css'
 
 const noTurns: ExplorationTurn[] = []
@@ -47,15 +51,7 @@ type Context = {
 }
 
 
-const cardLabel: Record<string, string> = {
-  character: '角色',
-  person: '角色',
-  scene: '场景',
-  relation: '关系',
-  evidence: '片段',
-  chapter: '章节',
-  work: '版本',
-}
+
 
 export function Exploration(props: Context) {
   const reader = useAccount()
@@ -88,6 +84,18 @@ function ExplorationPanel({
   accountPending: boolean
   accountError: boolean
 }) {
+  const { locale } = useReaderView()
+  const { t: copy } = useMessages()
+  const cardLabel: Record<string, string> = {
+    character: copy('nav.characters'),
+    person: copy('nav.characters'),
+    scene: copy('exploration.scene'),
+    relation: copy('exploration.relationship'),
+    evidence: copy('exploration.passage'),
+    chapter: copy('exploration.chapter'),
+    work: copy('exploration.edition'),
+  }
+
   const isWorkPage = Boolean(overview)
   const path = 'exploration/' + work.slug
   const chapterSlug = chapter?.slug ?? ''
@@ -127,8 +135,7 @@ function ExplorationPanel({
   const currentScene = scene?.slug === currentPosition.scene && scene.chapter_slug === currentPosition.chapter ? scene
     : scenes?.find(item => item.slug === currentPosition.scene && item.chapter_slug === currentPosition.chapter)
   const pageHref = scene?.href ?? chapter?.href ?? person?.href ?? work.href
-  const context = [currentChapter ? companionChapterLabel(work, currentChapter) : work.edition_label,
-    currentScene?.title, person?.name].filter(Boolean).join(' · ')
+  const sourceContext = [!currentChapter && work.edition_label, currentScene?.title, person?.name].filter(Boolean).join(' · ')
 
   useEffect(() => {
     if (new URLSearchParams(location.search).get('explore') === '1' && !location.hash)
@@ -193,7 +200,7 @@ function ExplorationPanel({
           setConnectionIssue('')
           return
         }
-        setConnectionIssue((err as Error).message)
+        setConnectionIssue(readerError((err as Error), copy, 'status.unavailable'))
         if (navigator.onLine) timer = window.setTimeout(wake, 5000)
       }
     }
@@ -250,7 +257,7 @@ function ExplorationPanel({
         setConnectionIssue('')
       } catch (error) {
         if (controller.signal.aborted) return
-        setConnectionIssue((error as Error).message)
+        setConnectionIssue(readerError((error as Error), copy, 'status.unavailable'))
         if (error instanceof ReaderRequestError && [401, 403, 404].includes(error.status)) {
           stopPolling()
           // A fresh session read handles a missing link or changed account.
@@ -324,7 +331,7 @@ function ExplorationPanel({
         setDraft('')
       }
     } catch (err) {
-      setError((err as Error).message)
+      setError(readerError((err as Error), copy, 'status.unavailable'))
     } finally {
       mutation.current = false
       setBusy(false)
@@ -341,7 +348,7 @@ function ExplorationPanel({
 
   function submit(text: string, target?: ExplorationPosition) {
     if (!text.trim()) return
-    sendQuestion(person ? `关于${person.name}：${text.trim()}` : text, target ?? currentPosition)
+    sendQuestion(person ? copy('exploration.aboutCharacter', { name: person.name, question: text.trim() }) : text, target ?? currentPosition)
   }
 
   function retry(turn: ExplorationTurn) {
@@ -355,7 +362,7 @@ function ExplorationPanel({
       const list: ExplorationSessionList = await request(path + '/sessions', undefined, readerId)
       setSessions(list.sessions)
     } catch (err) {
-      setListError((err as Error).message)
+      setListError(readerError((err as Error), copy, 'status.unavailable'))
     }
   }
 
@@ -365,7 +372,7 @@ function ExplorationPanel({
     let active = true
     request(path + '/sessions', undefined, readerId).then((list: ExplorationSessionList) => {
       if (active) { setSessions(list.sessions); setListError('') }
-    }).catch((err: Error) => { if (active) setListError(err.message) })
+    }).catch((err: Error) => { if (active) setListError(readerError(err, copy, 'status.unavailable')) })
     return () => { active = false }
   }, [isWorkPage, readerId, sessionId, firstTurnId, path, load])
 
@@ -399,7 +406,7 @@ function ExplorationPanel({
       select(data.sessionId, data)
       if (!overview) await listSessions()
     } catch (err) {
-      setListError((err as Error).message)
+      setListError(readerError((err as Error), copy, 'status.unavailable'))
     } finally {
       mutation.current = false
       setBusy(false)
@@ -420,19 +427,19 @@ function ExplorationPanel({
     <details className="exploration-sessions" open={overview ? true : undefined} onToggle={(event) => {
       if (event.currentTarget.open) void listSessions()
     }}>
-      <summary>我的对话</summary>
+      <summary>{copy('exploration.myConversations')}</summary>
       <div>
         <button type="button" disabled={busy || Boolean(attempt)} onClick={() => void createSession()}>
-          {createAttempt.current ? '重试' : '开新对话'}
+          {createAttempt.current ? copy('exploration.retry') : copy('exploration.startANewConversation')}
         </button>
         {sessions?.map((item) => (
           <button key={item.id} type="button" aria-pressed={item.id === session?.sessionId}
             disabled={busy || Boolean(attempt) || item.id === session?.sessionId} onClick={() => select(item.id)}>
-            {item.title}
+            <SourceText>{item.title}</SourceText>
           </button>
         ))}
       </div>
-      {listError && <div role="status">{listError} <button type="button" onClick={() => void listSessions()}>重试</button></div>}
+      {listError && <div role="status">{listError} <button type="button" onClick={() => void listSessions()}>{copy('exploration.retry')}</button></div>}
     </details>
   )
   const creative = readerId && sessionId && session?.storyBranchesEnabled ? <StoryBranches key={readerId+'/'+sessionId} work={work.slug} session={sessionId} reader={readerId} turns={turns}/> : null
@@ -440,7 +447,7 @@ function ExplorationPanel({
   const controls: ComposerControls = {
     draft, setDraft, busy,
     mode: running ? 'running' : attempt ? (error && !busy ? 'retry' : 'sending') : loading || busy ? 'unavailable' : 'ready',
-    error: error || connectionIssue || (accountError ? '账户暂时没连上。' : ''),
+    error: error || connectionIssue || (accountError ? copy('exploration.couldNotConnectToYourAccount') : ''),
     retrySend: () => attempt && void mutate('', attempt),
     edit: () => {
       if (attempt && overview) setDraft(attempt.question)
@@ -463,26 +470,26 @@ function ExplorationPanel({
     const activeTitle = turns[0]?.question ?? attempt?.question
     const entries = (sessions ?? []).slice()
     if (sessionId && !entries.some(item => item.id === sessionId)) {
-      entries.unshift({ id: sessionId, title: '新对话', chapter: '', scene: '' })
+      entries.unshift({ id: sessionId, title: copy('exploration.newConversation'), chapter: '', scene: '' })
     }
     const handleNewChat = () => {
       if (readerId) void createSession()
       else { setDraft(''); setGuestChat(n => n + 1) }
     }
     const currentEntryTitle = (activeTitle || entries.find(item => item.id === activeId)?.title) ?? ''
-    const navigation = <nav className="wc-chats" aria-label="作品对话">
+    const navigation = <nav className="wc-chats" aria-label={copy('exploration.workConversation')}>
       <button type="button" className="wc-new" disabled={accountPending || busy || Boolean(attempt)}
-        onClick={handleNewChat}><span aria-hidden="true">＋</span>新对话</button>
+        onClick={handleNewChat}><span aria-hidden="true">＋</span>{copy('exploration.newConversation')}</button>
       {entries.length > 0 && <div className="wc-chat-list">
-        <span className="wc-rail-section-label">对话记录</span>
+        <span className="wc-rail-section-label">{copy('exploration.conversationHistory')}</span>
         {entries.map(item => {
           const active = item.id === activeId
           const title = (active && activeTitle) || item.title
-          return <button type="button" key={item.id} aria-pressed={active} title={title}
-            disabled={busy || Boolean(attempt)} onClick={() => { if (!active) select(item.id) }}>{title}</button>
+          return <button type="button" key={item.id} aria-pressed={active} title={locale === 'en' ? undefined : title}
+            disabled={busy || Boolean(attempt)} onClick={() => { if (!active) select(item.id) }}><SourceText>{title}</SourceText></button>
         })}
       </div>}
-      {listError && <div role="status">{listError} <button type="button" onClick={() => setLoad(n => n + 1)}>重试</button></div>}
+      {listError && <div role="status">{listError} <button type="button" onClick={() => setLoad(n => n + 1)}>{copy('exploration.retry')}</button></div>}
     </nav>
     return <WorkChat key={guestChat} world={overview} turns={turns} navigation={navigation}
       onNewChat={handleNewChat} activeSessionTitle={currentEntryTitle}
@@ -496,14 +503,14 @@ function ExplorationPanel({
   const fullChatHref = chapter || person
     ? explorationSessionUrl(work.href + '?explore=1', session?.sessionId ?? selected)
     : undefined
-  const detailStarters: ComposerStarter[] = companionTopics(currentPosition.contextKind ?? 'work', work, currentChapter)
+  const detailStarters: ComposerStarter[] = companionTopics(currentPosition.contextKind ?? 'work', work, currentChapter, locale)
     .map(prompt => ({ icon: 'spark', label: prompt, prompt }))
-  const dockScope = person ? '角色' : scene ? '本幕' : chapter ? '本章' : '作品'
+  const dockScope = person ? copy('nav.characters') : scene ? copy('exploration.thisScene') : chapter ? copy('exploration.thisChapter') : copy('nav.works')
   const dockTitle = person?.name || scene?.title || chapter?.title || work.title
   const composerContext: ComposerContext = {
     scope: dockScope,
     title: dockTitle,
-    status: running ? undefined : attempt && !error ? '正在发送…' : undefined,
+    status: running ? undefined : attempt && !error ? copy('exploration.sending') : undefined,
     turnCount: turns.length,
     onJumpToThread: () => heading.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
     fullChatHref,
@@ -513,63 +520,63 @@ function ExplorationPanel({
     <section className="exploration" aria-labelledby="exploration">
       <header>
         <div>
-          <h2 id="exploration" ref={heading}>聊聊《{work.title}》</h2>
-          <p>{context}</p>
+          <h2 id="exploration" ref={heading}>{copy('exploration.discuss')}<SourceText>{work.title}</SourceText>{copy('exploration.discussSuffix')}</h2>
+          <p>{currentChapter && <CompanionChapterLabel work={work} chapter={currentChapter} />}{currentChapter && sourceContext ? ' · ' : ''}<SourceText>{sourceContext}</SourceText></p>
         </div>
         {fullChatHref ? (
-          <a href={fullChatHref}>回到作品对话</a>
+          <ReaderLink href={fullChatHref}>{copy('exploration.backToWorkConversation')}</ReaderLink>
         ) : restoredHref ? (
-          <a href={contentHref(restoredHref) ?? restoredHref}>接着读</a>
+          <ReaderLink href={contentHref(restoredHref) ?? restoredHref}>{copy('exploration.keepReading')}</ReaderLink>
         ) : null}
       </header>
       {sessionMenu}
       {creative}
       {readerId && (
-        <div className="exploration-turns" role="log" aria-label="对话记录">
+        <div className="exploration-turns" role="log" aria-label={copy('exploration.conversationHistory')}>
           {attempt && !turns.some(turn => turn.id === attempt.id) && <article key={attempt.id}>
-            <h3>{attempt.question}</h3>
-            {!error && <ChatProgress>正在发送…</ChatProgress>}
+            <h3><SourceText>{attempt.question}</SourceText></h3>
+            {!error && <ChatProgress>{copy('exploration.sending')}</ChatProgress>}
           </article>}
           {[...turns].reverse().map((turn) => (
             <article key={turn.id}>
-              <h3>{turn.question}</h3>
+              <h3><SourceText>{turn.question}</SourceText></h3>
               <AnswerProcess turn={turn}/>
               <AnswerContent turn={turn} linkTo={contentHref} paragraphClass="exploration-answer"/>
               <CitedWebPages turn={turn}/>
               <OutcomeAction turn={turn} locked={busy || Boolean(running || attempt)}
                 onRetry={() => retry(turn)}/>
-              {turn.status === 'interrupted' && <p className="exploration-meta">已停止</p>}
+              {turn.status === 'interrupted' && <p className="exploration-meta">{copy('exploration.stopped')}</p>}
               {turn.id === lastCompleted?.id && Boolean(turn.followUps?.length) &&
-                <nav className="wc-follow" aria-label="接着聊">
-                  <small>接着聊</small>
+                <nav className="wc-follow" aria-label={copy('exploration.keepChatting')}>
+                  <small>{copy('exploration.keepChatting')}</small>
                   <div className="wc-follow-list">
                     {turn.followUps?.map(question => <button type="button" key={question}
-                      disabled={busy || Boolean(running || attempt)} onClick={() => sendQuestion(question, currentPosition)}>{question}</button>)}
+                      disabled={busy || Boolean(running || attempt)} onClick={() => sendQuestion(question, currentPosition)}><SourceText>{question}</SourceText></button>)}
                   </div>
                 </nav>}
-              {!!turn.research?.length && <details className="exploration-research"><summary>看这次的出处</summary>
+              {!!turn.research?.length && <details className="exploration-research"><summary>{copy('exploration.viewSourcesForThisAnswer')}</summary>
                 <ResearchPanel turn={turn} linkTo={contentHref}/>
               </details>}
               {turn.status === 'interrupted' && !running && !attempt && (
-                <button disabled={busy} type="button" onClick={() => retry(turn)}>再问一次</button>
+                <button disabled={busy} type="button" onClick={() => retry(turn)}>{copy('exploration.askAgain')}</button>
               )}
               {(!turn.streamVersion || turn.status !== 'running') && turn.cards?.some(card => card.kind !== 'web') && <ul className="exploration-cards">
                 {turn.cards.filter(card => card.kind !== 'web').map((card) => {
                   const href = contentHref(card.href)
                   return (
                     <li key={card.id}>
-                      <small>{assertionLabel(card) ?? cardLabel[card.kind] ?? '相关内容'}</small>
-                      <strong>{href ? <a href={href}>{card.title || '查看原文'}</a> : card.title}</strong>
-                      {card.text && <p>{card.text}</p>}
-                      {card.source && <small>{card.source}</small>}
+                      <small>{assertionLabel(card, kind => copy(`labels.${kind}`)) ?? cardLabel[card.kind] ?? copy('exploration.relatedMaterial')}</small>
+                      <strong>{href ? <ReaderLink href={href}>{card.title ? <SourceText>{card.title}</SourceText> : copy('exploration.viewOriginal')}</ReaderLink> : <SourceText>{card.title}</SourceText>}</strong>
+                      {card.text && <p><SourceText>{card.text}</SourceText></p>}
+                      {card.source && <small><SourceText>{card.source}</SourceText></small>}
                     </li>
                   )
                 })}
               </ul>}
             </article>
           ))}
-          {!session && !connectionIssue && <p className="exploration-meta">正在加载对话…</p>}
-          {session && !attempt && turns.length === 0 && <p className="exploration-meta">你想聊哪段剧情，或是哪个角色？</p>}
+          {!session && !connectionIssue && <p className="exploration-meta">{copy('exploration.loadingConversation')}</p>}
+          {session && !attempt && turns.length === 0 && <p className="exploration-meta">{copy('exploration.whichPartOfTheStoryOrCharacterWouldYou')}</p>}
         </div>
       )}
       <div className="exploration-dock" ref={dock}>
@@ -580,29 +587,27 @@ function ExplorationPanel({
               send={submit}
               context={composerContext}
               starters={detailStarters}
-              label={person ? `关于${person.name}的问题` : scene ? '关于这个场景的问题' : '关于这部作品的问题'}
-              placeholder={person ? `关于${person.name}，你想聊什么？` : scene ? '想聊这一幕的哪一段？' : '关于这部作品，你想聊什么？'}
+              label={person ? copy('chat.characterComposerLabel') : scene ? copy('exploration.questionAboutThisScene') : copy('exploration.questionAboutThisWork')}
+              placeholder={person ? copy('chat.characterPlaceholder') : scene ? copy('exploration.whatWouldYouLikeToDiscussAboutThisScene') : copy('exploration.whatWouldYouLikeToDiscussAboutThisWork')}
             />
           ) : accountPending ? (
             <div className="exploration-dock-card" role="status">
-              <ChatProgress>正在加载读者账户…</ChatProgress>
+              <ChatProgress>{copy('exploration.loadingYourReaderAccount')}</ChatProgress>
             </div>
           ) : accountError ? (
             <div className="exploration-dock-card" role="status">
-              <span>账户暂时没连上。</span>
-              <button type="button" className="exploration-dock-retry" onClick={() => void refresh()}>重试</button>
+              <span>{copy('exploration.couldNotConnectToYourAccount')}</span>
+              <button type="button" className="exploration-dock-retry" onClick={() => void refresh()}>{copy('exploration.retry')}</button>
             </div>
           ) : (
             <div className="exploration-dock-card exploration-dock-guest">
               <div className="exploration-dock-guest-copy">
                 <span className="chat-scope-kind">{dockScope}</span>
-                <strong>{dockTitle}</strong>
-                <span>登录后就能顺着这段剧情接着聊</span>
+                <strong><SourceText>{dockTitle}</SourceText></strong>
+                <span>{copy('exploration.signInToDiscussThisPartOfTheStory')}</span>
               </div>
-              <a className="exploration-dock-cta" href={loginReturnHref}>
-                登录开始聊
-                <Icon name="arrow" size={14} />
-              </a>
+              <ReaderLink className="exploration-dock-cta" href={loginReturnHref}>{copy('exploration.signInToStartChatting')}<Icon name="arrow" size={14} />
+              </ReaderLink>
             </div>
           )}
         </div>

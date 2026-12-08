@@ -1,3 +1,4 @@
+import { useMessages } from '../../features/i18n/provider'
 import { useState, type ReactNode } from 'react'
 import { Button } from '../atoms/Button'
 import { SignalMeter } from '../atoms/SignalMeter'
@@ -38,14 +39,18 @@ export function ActionCard({
   statusBars = 3,
   statusTone = 'green',
   primaryLabel,
-  acceptedLabel = '已执行',
+  acceptedLabel: providedAcceptedLabel,
   primaryDisabled = false,
   onPrimary,
-  alternativesLabel = '其他方式',
+  alternativesLabel: providedAlternativesLabel,
   alternatives = [],
   mode,
   className = '',
 }: ActionCardProps) {
+  const { t: copy } = useMessages()
+  const acceptedLabel = providedAcceptedLabel ?? copy('actions.applied')
+  const alternativesLabel = providedAlternativesLabel ?? copy('actions.otherOptions')
+
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [accepted, setAccepted] = useState(false)
 

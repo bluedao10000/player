@@ -1,9 +1,18 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { choose, consent } from '../src/features/analytics/events.ts'
+import { createServer } from 'vite'
+import { fileURLToPath } from 'node:url'
 import { copyCounter } from '../src/features/analytics/umami.server.ts'
 
-test('reading statistics start enabled and preserve a browser opt-out', (t) => {
+async function analytics(t) {
+  const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
+    server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  t.after(() => vite.close())
+  return vite.ssrLoadModule('/src/features/analytics/events.ts')
+}
+
+test('reading statistics start enabled and preserve a browser opt-out', async t => {
+  const { choose, consent } = await analytics(t)
   const values = new Map()
   const storage = {
     getItem: key => values.get(key) ?? null,
@@ -83,4 +92,13 @@ test('optional Umami counter strips identities and private request context', asy
   delete process.env.FOLIO_UMAMI_WEBSITE
   copyCounter('{}')
   assert.equal(send.mock.callCount(), 1)
+})
+
+test('localized analytics routes retain enumerated origin IDs without private suffixes', async t => {
+  const { analyticsPage } = await analytics(t)
+  const original = analyticsPage('/story/last-ferry')
+  assert.deepEqual(analyticsPage('/en/anime/tidepost/chapter/last-ferry?q=%E7%A7%98%E5%AF%86#passage-example'), original)
+  assert.deepEqual(original, { page_type: 'chapter', work_id: 'tidepost', content_id: 'last-ferry' })
+  assert.deepEqual(analyticsPage('/zh/account?email=fixture#private'), { page_type: 'me', work_id: '', content_id: '' })
+  assert.equal(analyticsPage('/ja/works'), undefined)
 })

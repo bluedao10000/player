@@ -1,22 +1,24 @@
+import { DisplayChapterLabel } from '../reader/chapter-label'
+import { SourceText, ReaderLink, useDisplayHref, LanguageSwitcher } from '../global/reader-view'
+import { useReaderView, useMessages } from '../i18n/provider'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { chapterLabel, worldScene, type WorldOverview, type ChapterCard, type SceneCard, type SceneDetail } from '@anime/shared/knowledge'
+import { worldScene, type WorldOverview, type ChapterCard, type SceneCard, type SceneDetail } from '@anime/shared/knowledge'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { brandMark } from '../../lib/brand'
-import { siteName } from '../../site'
 import { latestCompletedExplorationTurn, explorationPosition, type ExplorationPosition, type ExplorationQuestion, type ExplorationTurn } from '@anime/shared/exploration'
 import { ReadingStatistics } from '../analytics/preferences'
 import { Layout } from '../post/design'
 import { Icon } from '../post/icons'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerControls } from './chat-composer'
-import { companionChapterLabel, companionTopics, readableChapters, scopeOf, storyOpening } from './work-chat-data'
+import { companionTopics, readableChapters, scopeOf, storyOpening } from './work-chat-data'
 import { AnswerContent, CitedWebPages, LocalCitations, OutcomeAction, ResearchPanel } from './answer-research'
 import { AnswerProcess } from './answer-process'
 import { AnswerGallery } from './answer-gallery'
 import { GlideMenu, TopicDock } from '../../components'
-import { StoryClues, WorkInfo } from './work-chat-panels'
+import { CompanionChapterLabel, StoryClues, WorkInfo } from './work-chat-panels'
 
-const sheetLabels = { work: '目录与对话', research: '出处与依据', clues: '剧情线索', setting: '故事背景' }
-type Sheet = keyof typeof sheetLabels
+
+type Sheet = 'work' | 'research' | 'clues' | 'setting'
 type Props = {
   world: WorldOverview
   turns: ExplorationTurn[]
@@ -55,6 +57,11 @@ export function WorkChat({
   world, turns, navigation, onNewChat, activeSessionTitle, creative, sessionId, chapter, lockChapter, scene, contextLabel, positionHref, linkTo, loginHref, signedIn,
   loading, topicsReady = true, controls, send, position, pending, retry,
 }: Props) {
+  const { locale } = useReaderView()
+  const display = useDisplayHref()
+  const { t: copy } = useMessages()
+  const sheetLabels = { work: copy('chat.chaptersAndConversations'), research: copy('chat.sourcesAndEvidence'), clues: copy('chat.storyClues'), setting: copy('landing.setting') }
+
   const { work } = world
   const orderedChapters = readableChapters(world)
   const readerPosition = explorationPosition(position?.chapter ?? chapter?.slug, position?.scene ?? scene?.slug,
@@ -66,10 +73,10 @@ export function WorkChat({
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(work.slug)
   const [topicsOpen, setTopicsOpen] = useState(false)
   const [rightOpen, setRightOpen] = useState(true)
-  const suggestions = topicsReady ? companionTopics(kind, work, chapter) : []
+  const suggestions = topicsReady ? companionTopics(kind, work, chapter, locale) : []
   const topicDockGroups = [{
     id: kind,
-    title: kind === 'work' ? '聊这部' : '这一集',
+    title: kind === 'work' ? copy('chat.discussThisWork') : copy('chat.thisEpisode'),
     items: suggestions.map(question => ({ id: question, label: question, icon: <Icon name="spark" size={13}/>,
       payload: { question, target: readerPosition } })),
   }]
@@ -121,9 +128,9 @@ export function WorkChat({
   const locked = controls.mode !== 'ready' || controls.busy
   const setting = world.reader_intro?.setting || world.world_setting
   const draftKey = 'folio.work-question.' + work.slug
-  const locationLabel = kind === 'work' ? scopeOf(world, orderedChapters.length) || '聊这部'
-    : chapter ? companionChapterLabel(work, chapter)
-    : scene?.title || '聊这部'
+  const locationLabel = kind === 'work' ? scopeOf(world, orderedChapters.length, locale) || copy('chat.discussThisWork')
+    : chapter ? <CompanionChapterLabel work={work} chapter={chapter} />
+    : scene?.title || copy('chat.discussThisWork')
 
   function show(name: Sheet) {
     setSheet(name)
@@ -221,7 +228,7 @@ export function WorkChat({
     const effectiveTarget = target ?? readerPosition
     if (!signedIn) {
       try { sessionStorage.setItem(draftKey, question) } catch { /* Login still works. */ }
-      location.assign(loginHref(effectiveTarget))
+      location.assign(display(loginHref(effectiveTarget)))
       return
     }
     if (!hasMessages) openingTop.current = form.current?.getBoundingClientRect().top
@@ -247,23 +254,24 @@ export function WorkChat({
     <div className="wc-left">
       <div className="wc-rail-top">
         <div className="wc-rail-brand">
-          <a className="wc-rail-logo" href="/">
+          <ReaderLink className="wc-rail-logo" href="/">
             <img src={brandMark} width="24" height="24" alt="" />
-            <b>{siteName}</b>
-          </a>
-          <a className="wc-rail-me" href="/me" aria-label="我的" title="我的">
+            <b>{copy('brand.name')}</b>
+          </ReaderLink>
+          <ReaderLink className="wc-rail-me" href="/me" aria-label={copy('page.me.title')} title={copy('page.me.title')}>
             <Icon name="user" size={16} />
-          </a>
+          </ReaderLink>
         </div>
-        <nav className="wc-rail-links" aria-label="站点导航">
-          <a href="/"><Icon name="compass" size={14}/><span>发现</span></a>
-          <a href="/works" aria-current="page"><Icon name="map" size={14}/><span>作品</span></a>
-          <a href="/characters"><Icon name="people" size={14}/><span>角色</span></a>
-          <a href="/stories"><Icon name="book" size={14}/><span>故事</span></a>
+        <nav className="wc-rail-links" aria-label={copy('chat.siteNavigation')}>
+          <ReaderLink href="/"><Icon name="compass" size={14}/><span>{copy('chat.discover')}</span></ReaderLink>
+          <ReaderLink href="/works" aria-current="page"><Icon name="map" size={14}/><span>{copy('nav.works')}</span></ReaderLink>
+          <ReaderLink href="/characters"><Icon name="people" size={14}/><span>{copy('nav.characters')}</span></ReaderLink>
+          <ReaderLink href="/stories"><Icon name="book" size={14}/><span>{copy('nav.stories')}</span></ReaderLink>
         </nav>
+        <LanguageSwitcher />
       </div>
       {navigation}
-      <aside className="wc-side" aria-label="作品目录">{info}</aside>
+      <aside className="wc-side" aria-label={copy('page.works.title')}>{info}</aside>
       {import.meta.env.VITE_FOLIO_ANALYTICS === '1' && (
         <div className="wc-rail-foot">
           <ReadingStatistics />
@@ -271,14 +279,14 @@ export function WorkChat({
       )}
     </div>
 
-    <section className={hasMessages ? "wc-center" : "wc-center wc-empty"} aria-label="作品故事">
+    <section className={hasMessages ? "wc-center" : "wc-center wc-empty"} aria-label={copy('chat.storiesInThisWork')}>
       <div className="wc-center-bar">
         <div className="wc-center-tabs">
-          <span className="wc-tab" title={tabTitle}>
-            <span>{tabTitle}</span>
+          <span className="wc-tab" title={locale === 'en' ? undefined : tabTitle}>
+            <span><SourceText>{tabTitle}</SourceText></span>
           </span>
           {onNewChat && (
-            <button type="button" className="wc-tab-add" aria-label="新对话" title="新对话" disabled={locked} onClick={onNewChat}>
+            <button type="button" className="wc-tab-add" aria-label={copy('chat.newConversation')} title={copy('chat.newConversation')} disabled={locked} onClick={onNewChat}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 5v14M5 12h14" />
               </svg>
@@ -288,7 +296,7 @@ export function WorkChat({
             {(['work', 'clues'] as const).map((name, i) => (
               <button key={name} type="button" aria-haspopup="dialog" onClick={() => show(name)}>
                 <Icon name={i ? 'compass' : 'book'} size={14}/>
-                {i ? '作品概览' : '目录'}
+                {i ? copy('chat.overview') : copy('chat.directory')}
               </button>
             ))}
           </span>
@@ -301,8 +309,8 @@ export function WorkChat({
             <button
               type="button"
               className="wc-pane-toggle"
-              aria-label="展开作品概览侧栏"
-              title="展开作品概览"
+              aria-label={copy('chat.expandWorkOverviewSidebar')}
+              title={copy('chat.expandWorkOverview')}
               onClick={() => setRightOpen(true)}
             >
               <PanelIcon />
@@ -311,16 +319,16 @@ export function WorkChat({
         </div>
       </div>
 
-      {hasMessages && <div className="wc-thread" ref={thread} tabIndex={0} aria-label="故事对话记录" role="region">
-        <div role="log" aria-label="对话记录">
+      {hasMessages && <div className="wc-thread" ref={thread} tabIndex={0} aria-label={copy('chat.storyConversationHistory')} role="region">
+        <div role="log" aria-label={copy('chat.conversationHistory')}>
           {turns.map(turn => {
             return <article className="wc-turn" key={turn.id}>
-              <p className="wc-user" aria-label="你的问题">{turn.question}</p>
+              <p className="wc-user" aria-label={copy('chat.yourQuestion')}><SourceText>{turn.question}</SourceText></p>
               <AnswerProcess turn={turn}/>
               {!turn.answer && (Boolean(turn.research?.length || turn.cards?.length) || turn.artifact) && (
                 <button className="wc-open-research" type="button"
-                  aria-label={'看这次的出处：' + turn.question} onClick={event => inspectTurn(turn, event.currentTarget)}>
-                  <Icon name="compass" size={14}/>{turn.cards?.length ? '看出处 · ' + turn.cards.length : '看出处'}
+                  aria-label={locale === 'en' ? copy('chat.viewSources') : copy('chat.viewSourcesFor') + turn.question} onClick={event => inspectTurn(turn, event.currentTarget)}>
+                  <Icon name="compass" size={14}/>{turn.cards?.length ? copy('chat.viewSourcesTrailing') + turn.cards.length : copy('chat.viewSources')}
                   <Icon name="forward" size={11}/>
                 </button>
               )}
@@ -332,8 +340,8 @@ export function WorkChat({
                   {(!turn.streamVersion || turn.status !== 'running') &&
                     <LocalCitations turn={turn} linkTo={linkTo} onInspect={trigger => inspectTurn(turn, trigger)}/>}
                   {followUps.length > 0 && turn.id === lastCompleted?.id && (
-                    <nav className="wc-follow" aria-label="接着聊">
-                      <small>接着聊</small>
+                    <nav className="wc-follow" aria-label={copy('chat.keepChatting')}>
+                      <small>{copy('chat.keepChatting')}</small>
                       <GlideMenu className="wc-follow-list">
                         {followUps.map((q, index) => (
                           <button
@@ -348,7 +356,7 @@ export function WorkChat({
                               <path d="M9 10l-5 5 5 5" />
                               <path d="M20 4v7a4 4 0 0 1-4 4H4" />
                             </svg>
-                            <span>{q}</span>
+                            <span><SourceText>{q}</SourceText></span>
                           </button>
                         ))}
                       </GlideMenu>
@@ -357,14 +365,13 @@ export function WorkChat({
                 </div>
               )}
               <OutcomeAction turn={turn} locked={locked} onRetry={() => retry(turn)}/>
-              {turn.status === 'interrupted' && <p className="wc-retry">
-                已停止 <button type="button" disabled={locked} onClick={() => retry(turn)}>再问一次</button>
+              {turn.status === 'interrupted' && <p className="wc-retry">{copy('chat.stopped')}{' '}<button type="button" disabled={locked} onClick={() => retry(turn)}>{copy('chat.askAgain')}</button>
               </p>}
             </article>
           })}
           {optimistic && <article key={optimistic.id} className="wc-turn">
-            <p className="wc-user" aria-label="你的问题">{optimistic.question}</p>
-            {!error && <ChatProgress>正在发送…</ChatProgress>}
+            <p className="wc-user" aria-label={copy('chat.yourQuestion')}><SourceText>{optimistic.question}</SourceText></p>
+            {!error && <ChatProgress>{copy('chat.sending')}</ChatProgress>}
           </article>}
         </div>
         {creative}
@@ -373,11 +380,11 @@ export function WorkChat({
       <div className="wc-entry">
         {!hasMessages && <div className="wc-welcome">
           {scene?.image && <ResponsiveArtwork className="wc-scene-thumb" reference={scene.image}
-            sizes="(max-width: 940px) min(94vw, 740px), min(62vw, 740px)" width={740} height={240} alt={scene.image_caption || scene.title}/>}
+            sizes="(max-width: 940px) min(94vw, 740px), min(62vw, 740px)" width={740} height={240} lang="zh-CN" data-source-text="" alt={scene.image_caption || scene.title}/>}
           <div className="wc-welcome-copy">
-            {scene && <small>{[chapter && chapterLabel(work, chapter), scene.place].filter(Boolean).join(' · ')}</small>}
-            <h2>{scene?.title || chapter?.title || opening.title}</h2>
-            <p>{scene ? '想聊哪位角色，或者哪一段细节？' : workOnly ? '角色、剧情或设定都可以直接聊。' : chapter?.intro || opening.text}</p>
+            {scene && <small>{chapter && <DisplayChapterLabel work={work} chapter={chapter} />} · <SourceText>{scene.place}</SourceText></small>}
+            <h2><SourceText>{scene?.title || chapter?.title || opening.title}</SourceText></h2>
+            <p>{scene ? copy('chat.whichCharacterOrStoryDetailWouldYouLikeTo') : workOnly ? copy('chat.askAboutCharactersPlotOrTheSetting') : <SourceText>{chapter?.intro || opening.text}</SourceText>}</p>
           </div>
         </div>}
 
@@ -393,12 +400,12 @@ export function WorkChat({
         )}
 
         {(turns.length > 0 || hasChapters || workOnly) && <ChatComposer ref={form} controls={controls} send={ask}
-          label={`关于《${work.title}》的问题`} placeholder={hasMessages ? '接着聊点什么…' : workOnly ? '关于这部作品，你想聊什么？' : '想聊哪段剧情，或者哪个角色？'}>
-          {hasMessages && suggestions.length > 0 && <button type="button" data-topic-dock-trigger className="wc-browse" aria-expanded={topicsOpen} onClick={() => setTopicsOpen(open => !open)}><Icon name="book" size={15}/>挑个话题</button>}
-          {!signedIn && !loading && <small>登录后就能保存对话，下次接着聊。</small>}
+          label={copy('chat.composerLabel')} placeholder={hasMessages ? copy('chat.whatWouldYouLikeToDiscussNext') : workOnly ? copy('chat.whatWouldYouLikeToDiscussAboutThisWork') : copy('chat.whichPartOfTheStoryOrCharacterWouldYou')}>
+          {hasMessages && suggestions.length > 0 && <button type="button" data-topic-dock-trigger className="wc-browse" aria-expanded={topicsOpen} onClick={() => setTopicsOpen(open => !open)}><Icon name="book" size={15}/>{copy('chat.pickATopic')}</button>}
+          {!signedIn && !loading && <small>{copy('chat.signInToSaveThisConversationAndContinueNext')}</small>}
         </ChatComposer>}
         {!hasMessages && suggestions.length > 0 && (
-          <nav className="wc-shortcuts" aria-label="快捷提问">
+          <nav className="wc-shortcuts" aria-label={copy('chat.suggestedQuestions')}>
             <GlideMenu className="wc-shortcuts-nav" rowSelector="button[data-menu-row]">
               {suggestions.map((q, idx) => (
                 <button
@@ -423,18 +430,17 @@ export function WorkChat({
       <aside className="wc-side wc-right" ref={researchPane} tabIndex={-1} aria-label={panelTurn ? sheetLabels.research : sheetLabels.clues}
         onKeyDown={event => { if (event.key === 'Escape' && panelTurn) returnToStory() }}>
         <div className="wc-right-head">
-          <strong>{panelTurn ? '出处与依据' : '作品概览'}</strong>
+          <strong>{panelTurn ? copy('chat.sourcesAndEvidence') : copy('chat.overview')}</strong>
           <div className="wc-right-head-actions">
             {positionHref && !panelTurn && (
-              <a className="wc-right-read-link" href={positionHref} title={contextLabel || '接着读'}>
-                接着读 <Icon name="forward" size={12}/>
-              </a>
+              <ReaderLink className="wc-right-read-link" href={positionHref} title={locale === 'en' ? copy('chat.keepReading') : contextLabel || copy('chat.keepReading')}>{copy('chat.keepReading')}{' '}<Icon name="forward" size={12}/>
+              </ReaderLink>
             )}
             <button
               type="button"
               className="wc-pane-toggle"
-              aria-label="收起右侧栏"
-              title="收起右侧栏"
+              aria-label={copy('chat.collapseRightSidebar')}
+              title={copy('chat.collapseRightSidebar')}
               onClick={() => setRightOpen(false)}
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -445,16 +451,16 @@ export function WorkChat({
         </div>
         <div className="wc-right-body">
           {panelTurn ? <><button type="button" className="wc-back-context" onClick={returnToStory}>
-            <Icon name="left" size={14}/>回到作品概览</button>{sources}</> : clues}
+            <Icon name="left" size={14}/>{copy('chat.backToWorkOverview2')}</button>{sources}</> : clues}
         </div>
       </aside>
     )}
 
     <dialog ref={dialog} className={`wc-sheet`} aria-label={sheet ? sheetLabels[sheet] : undefined}
       onClose={() => { setSheet(null); if (sheet === 'research') returnToStory() }} onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>
-      <div className="wc-sheet-inner"><div className="wc-sheet-head"><b>{sheet && sheetLabels[sheet]}</b><button onClick={() => dialog.current?.close()}>关闭</button></div>
+      <div className="wc-sheet-inner"><div className="wc-sheet-head"><b>{sheet && sheetLabels[sheet]}</b><button onClick={() => dialog.current?.close()}>{copy('chat.close')}</button></div>
         {sheet === 'work' && <>{navigation}{info}</>}{sheet === 'clues' && clues}{sheet === 'research' && sources}
-        {sheet === 'setting' && <p id="world-setting">{setting}</p>}
+        {sheet === 'setting' && <p id="world-setting"><SourceText>{setting}</SourceText></p>}
 
       </div>
     </dialog>

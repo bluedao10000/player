@@ -1,3 +1,5 @@
+import { messagesFor } from '../i18n/catalog'
+import type { PlainMessageKey } from '../i18n/schema'
 import { resetAnalyticsIdentity, track } from '../analytics/events'
 import { useEffect, useSyncExternalStore } from 'react'
 import {
@@ -93,6 +95,19 @@ export class ReaderRequestError extends Error {
     super(message)
   }
 }
+export function readerError(
+  error: unknown,
+  t: ReturnType<typeof messagesFor>['t'],
+  fallback: PlainMessageKey,
+  action?: 'verify' | 'code',
+) {
+  if (!(error instanceof ReaderRequestError)) return t(fallback)
+  if (error.status === 429) return t('auth.tryLater')
+  if (error.status === 401) return t('billing.authRequired')
+  if (action && error.status === 400) return t(action === 'verify' ? 'auth.invalidCode' : 'auth.invalidEmail')
+  return t(fallback)
+}
+
 export async function request(
   path: string,
   data?: unknown,
@@ -117,7 +132,7 @@ export async function request(
       void refresh()
     const result = await response.json().catch(() => ({}))
     const issues = result?.diagnostic?.issues
-    throw new ReaderRequestError(result?.error || '账户暂时连不上，请重试。', response.status, result?.code,
+    throw new ReaderRequestError(result?.error || messagesFor('zh').t('auth.accountUnavailable'), response.status, result?.code,
       response.status === 422 && Array.isArray(issues) && issues.every(item => typeof item === 'string') ? issues : undefined)
   }
   if (path === 'logout') resetAnalyticsIdentity()

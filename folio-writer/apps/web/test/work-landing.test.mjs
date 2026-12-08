@@ -176,3 +176,153 @@ test('series overview renders episode-1 hero artwork, illustrated episode cards,
   assert.match(html, /聊 TA/)
   assert.doesNotMatch(html, /<textarea/)
 })
+
+test('localized landing keeps passage anchors and navigation while identifying original fields', async t => {
+  const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
+    server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  t.after(() => vite.close())
+  const { landing } = await vite.ssrLoadModule('/src/features/seo/landing.server.ts')
+  const { englishChrome } = await import('./chrome-assertion.mjs')
+  const chapter = { slug: 'last-ferry', href: '/story/last-ferry', title: '末班船', intro: '潮汐邮局的故事' }
+  const work = { slug: 'tidepost', href: '/work/tidepost', title: '潮汐邮局', intro: '港口' }
+  t.mock.method(globalThis, 'fetch', async () => Response.json({
+    chapter, work, scenes: [], blocks: [{ key: 'ferry', anchors: ['passage-ferry'], text: '最后一艘渡船。' }],
+  }))
+  const page = { kind: 'detail', detail: 'chapter', work: 'tidepost', slug: 'last-ferry' }
+  const response = await landing(new URL('https://reader.example/en/anime/tidepost/chapter/last-ferry'), { view: { locale: 'en', localized: true }, page })
+  const html = await response.text()
+  assert.equal(response.status, 200)
+  assert.match(englishChrome(html), /Some material is shown in its original language/)
+  assert.match(html, /<title data-landing>末班船 · Folio<\/title>/)
+  assert.match(html, /content="Read the chapter and explore its characters and scenes\."/)
+  assert.match(html, /id="passage-ferry"/)
+  assert.match(html, /href="\/en\/anime\/tidepost"/)
+})
+
+test('chapter surfaces render generic labels in English and authored labels in source language', async t => {
+  const { createElement } = await import('react')
+  const { renderToStaticMarkup } = await import('react-dom/server')
+  const { textLanguages, englishChrome } = await import('./chrome-assertion.mjs')
+  const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
+    server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  t.after(() => vite.close())
+  const { ReaderProvider } = await vite.ssrLoadModule('/src/features/i18n/provider.tsx')
+  const { Reader } = await vite.ssrLoadModule('/src/features/post/editorial.tsx')
+  const { Character } = await vite.ssrLoadModule('/src/features/post/character.tsx')
+  const { AnswerGallery } = await vite.ssrLoadModule('/src/features/worlds/answer-gallery.tsx')
+  const { ChapterPage } = await vite.ssrLoadModule('/src/features/worlds/pages.tsx')
+  const { discoverDirectory, arrangeDiscoverHome } = await vite.ssrLoadModule('/src/features/worlds/discover.ts')
+  const { DirectoryPage, DiscoverHome } = await vite.ssrLoadModule('/src/features/worlds/discover-pages.tsx')
+  const work = { slug: 'tidepost', href: '/work/tidepost', title: '潮汐邮局', intro: '港口的邮局',
+    edition_label: '2026', format: 'series', revision: 1, origin: 'original' }
+  const person = { slug: 'mio', href: '/character/mio', name: '阿澪', role: '邮差' }
+  const chapter = { slug: 'last-ferry', href: '/story/last-ferry', title: '末班船', intro: '渡船驶离港口。' }
+  const scene = { slug: 'dock', chapter_slug: chapter.slug, image: '/art/night-post.webp',
+    href: '/work/tidepost/scene/dock', title: '渡口的灯', place: '夜渡口' }
+  const artwork = { image: scene.image }
+  const discovery = { ...work, chapters: [], characters: [], scene }
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ items: [discovery] }))
+  const render = (Component, props) => renderToStaticMarkup(createElement('html', { lang: 'en' },
+    createElement('body', null, createElement(ReaderProvider, { view: { locale: 'en', localized: true } },
+      createElement(Component, props)))))
+
+  for (const [label, text, lang] of [['第 1 集', 'Episode 1', 'en'], ['渡口序曲', '渡口序曲', 'zh-CN']]) {
+    const entry = { ...chapter, label }
+    const chapterPage = { work, chapter: entry, blocks: [], scenes: [], attribution: [] }
+    discovery.chapters = [entry]
+    const stories = await discoverDirectory({ data: { kind: 'stories' }, locale: 'en' })
+    for (const html of [
+      render(Reader, { page: chapterPage }),
+      render(Character, { work, character: person, appearances: [entry], scene_previews: [] }),
+      render(ChapterPage, { ...chapterPage, accepted_art: [artwork] }),
+      render(DirectoryPage, { kind: 'stories', page: stories, search: {} }),
+      render(DiscoverHome, { page: arrangeDiscoverHome([discovery], 'en') }),
+      render(AnswerGallery, {
+        world: { work, chapters: [entry], scenes: [scene], characters: [] },
+        turn: { chapter: entry.slug, revision: work.revision, question: '', answer: '', cards: [{ href: scene.href, text: '' }] },
+        linkTo: href => href,
+      }),
+    ]) {
+      const languages = textLanguages(html, text)
+      assert.ok(languages.length && languages.every(language => language === lang), label)
+      englishChrome(html)
+    }
+  }
+  const works = await discoverDirectory({ data: { kind: 'works' }, locale: 'en' })
+  const directory = englishChrome(render(DirectoryPage, { kind: 'works', page: works, search: {} }))
+  assert.match(directory, /\b1 work\b/)
+  assert.match(directory, /\b1 story to read\b/)
+  assert.match(englishChrome(render(DiscoverHome, { page: arrangeDiscoverHome([discovery], 'en') })), /\bAll 1 work\b/)
+})
+
+test('the home loader renders chapter labels from a legacy domestic payload', async t => {
+  const { createElement } = await import('react')
+  const { renderToStaticMarkup } = await import('react-dom/server')
+  const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
+    server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  t.after(() => vite.close())
+  const { loadHome } = await vite.ssrLoadModule('/src/features/worlds/route-data.ts')
+  const { DiscoverHome } = await vite.ssrLoadModule('/src/features/worlds/discover-pages.tsx')
+  const legacy = { total: 1, featured: [], covers: [], portraits: [], scenes: [], stories: [
+    { title: '夜班邮差', href: '/story/night-courier', subtitle: '夜渡口', label: '第 1 集', work: '潮汐邮局' },
+  ] }
+  t.mock.method(globalThis, 'fetch', () => assert.fail('Unexpected discovery request'))
+  globalThis.document = { getElementById: id => {
+    assert.equal(id, 'folio-home-data')
+    return { textContent: JSON.stringify(legacy) }
+  } }
+  let page
+  try {
+    page = await loadHome()
+  } finally {
+    delete globalThis.document
+  }
+  const html = renderToStaticMarkup(createElement(DiscoverHome, { page }))
+  assert.match(html, /<small>潮汐邮局 · 第 1 集<\/small>/)
+})
+
+test('reviewed and original public pages share reciprocal alternate metadata on both delivery paths', async t => {
+  const { createElement } = await import('react')
+  const { renderToStaticMarkup } = await import('react-dom/server')
+  const { createRouter, createRootRoute, createMemoryHistory, HeadContent, RouterProvider } = await import('@tanstack/react-router')
+  const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
+    server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  t.after(() => vite.close())
+  const { sourceCoverage, pageMetadata, metadataHead } = await vite.ssrLoadModule('/src/features/seo/metadata.ts')
+  const { workHead } = await vite.ssrLoadModule('/src/features/seo/world.ts')
+  const { landing } = await vite.ssrLoadModule('/src/features/seo/landing.server.ts')
+  const origin = 'https://reader.example'
+  const page = { kind: 'home' }
+  const work = { slug: 'tidepost', title: '潮汐邮局', href: '/work/tidepost', intro: '港口' }
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ items: [] }))
+  for (const coverage of [sourceCoverage, { ...sourceCoverage, reviewedLocales: ['en'] }]) {
+    for (const [locale, alternateOg] of [['en', 'zh_CN'], ['zh', 'en_US']]) {
+      const view = { locale, localized: true }
+      const assertHead = html => {
+        if (coverage.reviewedLocales) {
+          assert.match(html, /hreflang="en"/i)
+          assert.match(html, /hreflang="zh-Hans"/i)
+          assert.match(html, /hreflang="x-default"/i)
+          assert.match(html, new RegExp(`property="og:locale:alternate" content="${alternateOg}"`))
+          assert.doesNotMatch(html, /noindex/)
+        } else {
+          assert.doesNotMatch(html, /hreflang=|og:locale:alternate/i)
+          assert.equal(html.includes('noindex,follow'), locale === 'en')
+        }
+      }
+      const url = new URL(`/${locale}/`, origin)
+      assertHead(await (await landing(url, { page, view, coverage })).text())
+      const routeTree = createRootRoute({
+        head: () => metadataHead(pageMetadata(view, page, coverage, origin)),
+        component: () => createElement(HeadContent),
+      })
+      const router = createRouter({ routeTree, history: createMemoryHistory({ initialEntries: ['/'] }) })
+      await router.load()
+      assertHead(renderToStaticMarkup(createElement(RouterProvider, { router })))
+      const entityHead = workHead({ work, characters: [], chapters: [], scenes: [] }, view, origin, coverage)
+      assert.match(entityHead.meta.find(meta => meta.title).title, /^潮汐邮局 · Folio/)
+      assert.deepEqual(entityHead.links.filter(link => link.rel === 'alternate').map(link => [link.hrefLang, link.href]),
+        coverage.reviewedLocales ? [['en', origin + '/en/anime/tidepost'], ['zh-Hans', origin + '/zh/anime/tidepost']] : [])
+    }
+  }
+})

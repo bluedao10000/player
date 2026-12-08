@@ -1,3 +1,4 @@
+import { messagesFor } from '../features/i18n/catalog'
 import { createFileRoute } from '@tanstack/react-router'
 import { siteOrigin, siteTitle } from '../site'
 import { DirectoryPage } from '../features/worlds/discover-pages'
@@ -11,10 +12,10 @@ export const Route = createFileRoute('/characters')({
   head: () => ({
     links: [{ rel: 'canonical', href: siteOrigin + '/characters' }],
     meta: [
-      { title: siteTitle('角色图鉴') },
+      { title: siteTitle(messagesFor('zh').t('page.characters.title')) },
       {
         name: 'description',
-        content: '按角色或作品查找角色档案，顺着出场集数重温经典片段。',
+        content: messagesFor('zh').t('page.characters.description'),
       },
     ],
   }),

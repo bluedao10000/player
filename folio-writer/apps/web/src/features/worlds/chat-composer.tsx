@@ -1,3 +1,5 @@
+import { ReaderLink, SourceText } from '../global/reader-view'
+import { useMessages } from '../i18n/provider'
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react'
 import { Icon, type IconName } from '../post/icons'
 import { GlideMenu, PixelLoader, ShimmerText, useElapsedSeconds } from '../../components'
@@ -59,6 +61,8 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
   children?: ReactNode
   ref?: Ref<HTMLFormElement>
 }) {
+  const { t: copy } = useMessages()
+
   const { draft, setDraft, mode, busy, error, retrySend, edit, reconnect, stop } = controls
   const input = useRef<HTMLTextAreaElement>(null)
   const shell = useRef<HTMLDivElement>(null)
@@ -131,7 +135,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
     >
       <div className="chat-shell" ref={shell}>
         {menuOpen && hasStarters && starters && (
-          <div className="chat-tray" role="listbox" aria-label="快捷提问">
+          <div className="chat-tray" role="listbox" aria-label={copy('composer.suggestedQuestions')}>
             <GlideMenu className="chat-tray-list">
               {starters.map((item, i) => (
                 <button
@@ -173,28 +177,28 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
                       <Icon name="clock" size={15} />
                     </span>
                     <span className="chat-tray-copy">
-                      <strong>查看当前对话</strong>
-                      <span>已聊 {context.turnCount} 轮</span>
+                      <strong>{copy('composer.viewCurrentConversation')}</strong>
+                      <span>{copy('composer.conversation')}{' '}{context.turnCount}{' '}{copy('composer.turns')}</span>
                     </span>
                   </button>
                 )}
                 {context.fullChatHref && (
-                  <a className="chat-tray-row" href={context.fullChatHref}>
+                  <ReaderLink className="chat-tray-row" href={context.fullChatHref}>
                     <span className="chat-tray-icon" aria-hidden="true">
                       <Icon name="compass" size={15} />
                     </span>
                     <span className="chat-tray-copy">
-                      <strong>打开完整作品对话</strong>
-                      <span>切到三栏对话页，查看出处与历史记录</span>
+                      <strong>{copy('composer.openFullConversation')}</strong>
+                      <span>{copy('composer.seeSourcesAndHistoryInTheFullConversationView')}</span>
                     </span>
-                    <span className="chat-tray-badge">打开 ↗</span>
-                  </a>
+                    <span className="chat-tray-badge">{copy('composer.open')}</span>
+                  </ReaderLink>
                 )}
               </div>
             )}
             <div className="chat-tray-foot">
-              <span>{context ? `${context.scope} · ${context.title}` : '快捷问题'}</span>
-              <small>↑↓ 选择 · Enter 发送 · Esc 关闭</small>
+              <span>{context ? <>{context.scope} · <SourceText>{context.title}</SourceText></> : copy('composer.suggestedQuestions2')}</span>
+              <small>{copy('composer.selectEnterSendEscClose')}</small>
             </div>
           </div>
         )}
@@ -205,19 +209,17 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
             <span className="chat-notice-actions">
               {mode === 'retry' ? (
                 <>
-                  <button type="button" onClick={retrySend}>重新发送</button>
+                  <button type="button" onClick={retrySend}>{copy('composer.resendQuestion')}</button>
                   <button
                     type="button"
                     onClick={() => {
                       edit()
                       input.current?.focus()
                     }}
-                  >
-                    继续编辑
-                  </button>
+                  >{copy('composer.keepEditing')}</button>
                 </>
               ) : (
-                <button type="button" disabled={busy} onClick={reconnect}>重试</button>
+                <button type="button" disabled={busy} onClick={reconnect}>{copy('composer.retry')}</button>
               )}
             </span>
           </div>
@@ -253,7 +255,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
                 <button
                   type="button"
                   className="chat-plus-btn"
-                  aria-label="展开快捷提问与选项"
+                  aria-label={copy('composer.showSuggestedQuestionsAndOptions')}
                   aria-expanded={menuOpen}
                   aria-haspopup="listbox"
                   data-open={menuOpen ? 'true' : undefined}
@@ -281,7 +283,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
                     }}
                   >
                     <span className="chat-scope-kind">{context.scope}</span>
-                    <span className="chat-scope-title">{context.title}</span>
+                    <span className="chat-scope-title"><SourceText>{context.title}</SourceText></span>
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="m6 9 6 6 6-6" />
                     </svg>
@@ -289,7 +291,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
                 ) : (
                   <span className="chat-scope-trigger">
                     <span className="chat-scope-kind">{context.scope}</span>
-                    <span className="chat-scope-title">{context.title}</span>
+                    <span className="chat-scope-title"><SourceText>{context.title}</SourceText></span>
                   </span>
                 )
               )}
@@ -313,13 +315,9 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
                   type="button"
                   className="chat-thread-chip"
                   onClick={context.onJumpToThread}
-                >
-                  已聊 {context.turnCount} 轮
-                </button>
+                >{copy('composer.conversation')}{' '}{context.turnCount}{' '}{copy('composer.turns')}</button>
               ) : context?.fullChatHref ? (
-                <a className="chat-thread-chip" href={context.fullChatHref}>
-                  完整对话 ↗
-                </a>
+                <ReaderLink className="chat-thread-chip" href={context.fullChatHref}>{copy('composer.fullConversation')}</ReaderLink>
               ) : null}
 
               {mode === 'running' ? (
@@ -327,7 +325,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
                   className="chat-send"
                   data-state="running"
                   type="button"
-                  aria-label="停止回答"
+                  aria-label={copy('composer.stopAnswer')}
                   disabled={busy}
                   onClick={stop}
                 >
@@ -338,7 +336,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
                   className="chat-send"
                   data-state="sending"
                   type="button"
-                  aria-label="正在发送"
+                  aria-label={copy('composer.sending')}
                   disabled
                 >
                   <span className="chat-spinner" aria-hidden="true" />
@@ -348,7 +346,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
                   className="chat-send"
                   data-ready={canSend ? 'true' : undefined}
                   type="submit"
-                  aria-label="发送问题"
+                  aria-label={copy('composer.sendQuestion')}
                   disabled={!canSend}
                 >
                   <Icon name="arrow" size={16} />

@@ -3,7 +3,7 @@ import { httpsOrigin } from '../../lib/https-origin'
 export type GlobalBindings = Partial<Record<
   'SITE_URL' | 'KNOWLEDGE_API_URL' | 'GLOBAL_CONTENT_API_URL' | 'GLOBAL_IMAGE_ORIGIN' |
   'FOLIO_GLOBAL_PUBLIC_ONLY' | 'FOLIO_GLOBAL_READER' | 'WALLET_CHAIN_ID' | 'GLOBAL_TEST_PAYMENT_ENABLED' |
-  'FOLIO_WORKER_FULL_SITE' | 'FOLIO_WORKER_WECHAT',
+  'FOLIO_WORKER_FULL_SITE' | 'FOLIO_WORKER_WECHAT' | 'FOLIO_LOCALE_ROUTING',
   string
 >>
 
@@ -32,7 +32,11 @@ export function parseFullSiteSettings(bindings: GlobalBindings) {
       throw new Error('Full-site upstreams must use a different host from SITE_URL and its www alias')
     }
   }
-  return { siteOrigin, contentOrigin, businessOrigin, imageOrigin, wechatEnabled: bindings.FOLIO_WORKER_WECHAT === 'true' }
+  return {
+    siteOrigin, contentOrigin, businessOrigin, imageOrigin,
+    wechatEnabled: bindings.FOLIO_WORKER_WECHAT === 'true',
+    localeRouting: bindings.FOLIO_LOCALE_ROUTING === 'true',
+  }
 }
 
 export type FullSiteSettings = ReturnType<typeof parseFullSiteSettings>

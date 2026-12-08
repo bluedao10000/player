@@ -1,3 +1,4 @@
+import { useMessages } from '../../features/i18n/provider'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Chip } from '../atoms/Chip'
 import { PixelLoader } from '../atoms/PixelLoader'
@@ -85,10 +86,13 @@ export function ThinkingTrace({
   summaryParts,
   steps,
   webLinks = [],
-  emptyRunningText = '正在定位问题与阅读范围…',
+  emptyRunningText: providedEmptyRunningText,
   notes = [],
   className = '',
 }: ThinkingTraceProps) {
+  const { t: copy } = useMessages()
+  const emptyRunningText = providedEmptyRunningText ?? copy('trace.findingTheRelevantPartOfTheStory')
+
   const [manualExpanded, setManualExpanded] = useState<boolean | null>(null)
   const [autoExpanded, setAutoExpanded] = useState(running)
   const wasRunning = useRef(running)

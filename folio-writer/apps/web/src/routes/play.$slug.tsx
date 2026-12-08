@@ -1,17 +1,13 @@
+import { messagesFor } from '../features/i18n/catalog'
 import { siteTitle } from '../site'
-import { createFileRoute, notFound } from '@tanstack/react-router'
-import { catalog } from '../features/post/catalog'
-import { Play } from '../features/post/ui'
+import { createFileRoute } from '@tanstack/react-router'
+import { Play, loadPlay } from '../features/post/ui'
 
 export const Route = createFileRoute('/play/$slug')({
-  loader: ({ params }) => {
-    const story = catalog.find((item) => item.slug === params.slug)
-    if (!story) throw notFound()
-    return story
-  },
+  loader: ({ params }) => loadPlay(params.slug),
   head: ({ loaderData }) => ({
     meta: [
-      { title: siteTitle((loaderData?.title ?? '未找到故事') + ' · 剧情互动') },
+      { title: siteTitle((loaderData?.title ?? messagesFor('zh').t('route.storyNotFound')) + messagesFor('zh').t('route.interactiveStoryLeading')) },
       { name: 'description', content: loaderData?.intro },
       { name: 'robots', content: 'noindex' },
     ],

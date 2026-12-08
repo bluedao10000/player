@@ -1,21 +1,28 @@
+import { SourceText } from '../global/reader-view'
+import type { PlainMessageKey } from '../i18n/schema'
+import type { PublishedLocale } from '../i18n/registry'
+import { messagesFor } from '../i18n/catalog'
+import { useMessages, useReaderView } from '../i18n/provider'
 import { useEffect, useRef, useState } from 'react'
 import { explorationSessionUrl, type ExplorationTurn } from '@anime/shared/exploration'
-import { ReaderRequestError, request } from '../reader/account'
+import { ReaderRequestError, readerError, request } from '../reader/account'
 
 type Branch = { id: string; revision: number; parentId?: string; parentRevision?: number }
 type StoryTurn = { id: string; revision: number; question: string; scene: string }
 type SceneRequest = { id: string; expectedRevision: number; sourceTurnId: string; question: string }
 type Pending = { branch: string; body: SceneRequest }
-const stateLabels: Record<string, string> = {
-  characters: '角色',
-  world: '世界',
-  relationships: '角色关系',
-  memories: '记忆',
-  unresolvedQuestions: '待解问题',
-  lastScene: '上一幕',
+const stateLabels: Partial<Record<string, PlainMessageKey>> = {
+  characters: 'nav.characters',
+  world: 'branches.world',
+  relationships: 'branches.relationships',
+  memories: 'branches.memory',
+  unresolvedQuestions: 'branches.openQuestions',
+  lastScene: 'branches.lastScene',
 }
-function differenceText(value: unknown): string {
-  if (value == null) return '未记录'
+function differenceText(value: unknown, locale: PublishedLocale = 'zh'): string {
+  const { t: copy } = messagesFor(locale)
+
+  if (value == null) return copy('branches.noRecord')
   if (typeof value === 'string') return value
   if (typeof value === 'object' && 'text' in value && typeof value.text === 'string') return value.text
   return JSON.stringify(value)
@@ -35,6 +42,9 @@ export function StoryBranches({
   reader: string
   turns: ExplorationTurn[]
 }) {
+  const { t: copy } = useMessages()
+  const { locale } = useReaderView()
+
   const sources = turns.filter(
     (turn) =>
       turn.status === 'completed' &&
@@ -78,7 +88,7 @@ export function StoryBranches({
         select((previous) => previous || data.branches?.[0]?.id || '')
       })
       .catch((cause) => {
-        if (active) setError(cause.message)
+        if (active) setError(readerError(cause, copy, 'status.unavailable'))
       })
     return () => {
       active = false
@@ -96,7 +106,7 @@ export function StoryBranches({
         if (active) setHistory(data.turns ?? [])
       })
       .catch((cause) => {
-        if (active) setError(cause.message)
+        if (active) setError(readerError(cause, copy, 'status.unavailable'))
       })
     return () => {
       active = false
@@ -145,7 +155,7 @@ export function StoryBranches({
       } catch (cause) {
         if (!active) return
         const details = cause instanceof ReaderRequestError ? cause.issues : undefined
-        setError([(cause as Error).message, ...(details ?? [])].join('\n'))
+        setError(locale === 'zh' ? [readerError(cause, copy, 'status.unavailable'), ...(details ?? [])].join('\n') : readerError(cause, copy, 'status.unavailable'))
         if (cause instanceof ReaderRequestError && cause.status < 500) {
           setPending(undefined)
           setQuestion(job.body.question)
@@ -187,7 +197,7 @@ export function StoryBranches({
       setComparison('')
       setRefresh((n) => n + 1)
     } catch (cause) {
-      setError((cause as Error).message)
+      setError(readerError(cause, copy, 'status.unavailable'))
     } finally {
       setBusy(false)
     }
@@ -256,7 +266,7 @@ export function StoryBranches({
       setAgreement('')
       setRefresh((n) => n + 1)
     } catch (cause) {
-      setError((cause as Error).message)
+      setError(readerError(cause, copy, 'status.unavailable'))
     } finally {
       setBusy(false)
     }
@@ -275,32 +285,30 @@ export function StoryBranches({
           ({ path, before, after }: { path: string[]; before: unknown; after: unknown }) => {
             const [group, ...fields] = path
             return (
-              [stateLabels[group] ?? group, ...fields].join(' / ') +
+              [stateLabels[group] ? copy(stateLabels[group]) : group, ...fields].join(' / ') +
               ' · ' +
-              differenceText(before) +
+              differenceText(before, locale) +
               ' → ' +
-              differenceText(after)
+              differenceText(after, locale)
             )
           },
         ),
       )
     } catch (cause) {
-      setError((cause as Error).message)
+      setError(readerError(cause, copy, 'status.unavailable'))
     } finally {
       setBusy(false)
     }
   }
   const label = (item: Branch, index: number) =>
-    item.revision > 0 ? `故事线 ${index + 1} · 第 ${item.revision} 幕` : `故事线 ${index + 1}`
+    item.revision > 0 ? copy('branches.sequence', { number: index + 1, revision: item.revision }) : copy('branches.sequence', { number: index + 1, revision: 0 })
   return (
     <details className="story-branches" onToggle={(event) => setOpen(event.currentTarget.open)}>
-      <summary>我的故事线</summary>
+      <summary>{copy('branches.myStoryBranches')}</summary>
       {open && (
         <div className="story-branch-body">
           {branches.length > 0 && (
-            <label>
-              选择故事线
-              <select
+            <label>{copy('branches.selectAStoryBranch')}<select
                 value={selected}
                 disabled={lock}
                 onChange={(e) => {
@@ -316,24 +324,20 @@ export function StoryBranches({
               </select>
             </label>
           )}
-          <button type="button" disabled={lock || !sources.length} onClick={() => void create('create')}>
-            新建故事线
-          </button>
+          <button type="button" disabled={lock || !sources.length} onClick={() => void create('create')}>{copy('branches.newStoryBranch')}</button>
           {branch && (
             <>
               {history.map((turn) => (
                 <article key={turn.id}>
                   <h4>
-                    {turn.scene ? '这一幕' : '故事约定'} · {turn.question}
+                    {turn.scene ? copy('branches.thisScene') : copy('branches.storyRules')} · <SourceText>{turn.question}</SourceText>
                   </h4>
                   {turn.scene && <p>{turn.scene}</p>}
                 </article>
               ))}
               {branch.revision > 0 && (
                 <div>
-                  <label>
-                    从哪一幕另写
-                    <input
+                  <label>{copy('branches.chooseWhereToBranch')}<input
                       type="number"
                       min="0"
                       max={branch.revision}
@@ -341,30 +345,24 @@ export function StoryBranches({
                       onChange={(e) => setRevision(Number(e.target.value))}
                     />
                   </label>
-                  <button type="button" disabled={lock || !validRevision} onClick={() => void create('fork')}>
-                    从这一幕另写
-                  </button>
+                  <button type="button" disabled={lock || !validRevision} onClick={() => void create('fork')}>{copy('branches.branchFromThisScene')}</button>
                   <button
                     type="button"
                     disabled={lock || !validRevision}
                     onClick={() => void create('restore')}
-                  >
-                    回到这一幕重开
-                  </button>
+                  >{copy('branches.restartFromThisScene')}</button>
                 </div>
               )}
               {branches.length > 1 && (
                 <div>
-                  <label>
-                    对比另一条故事线
-                    <select
+                  <label>{copy('branches.compareAnotherBranch')}<select
                       value={comparison}
                       onChange={(e) => {
                         setComparison(e.target.value)
                         setDiff(undefined)
                       }}
                     >
-                      <option value="">挑另一条故事线</option>
+                      <option value="">{copy('branches.chooseAnotherBranch')}</option>
                       {branches
                         .map((b, index) => ({ b, index }))
                         .filter(({ b }) => b.id !== selected)
@@ -375,10 +373,8 @@ export function StoryBranches({
                         ))}
                     </select>
                   </label>
-                  <button type="button" disabled={lock || !comparison} onClick={() => void compare()}>
-                    看看哪里不同
-                  </button>
-                  {diff && <p>{diff.join('\n') || '这两条故事线目前没有差别。'}</p>}
+                  <button type="button" disabled={lock || !comparison} onClick={() => void compare()}>{copy('branches.compareBranches')}</button>
+                  {diff && <p>{diff.join('\n') || copy('branches.theTwoBranchesMatchSoFar')}</p>}
                 </div>
               )}
               {sources.length > 0 && (
@@ -388,19 +384,15 @@ export function StoryBranches({
                     submit()
                   }}
                 >
-                  <label>
-                    接在哪段剧情后面
-                    <select disabled={lock} value={sourceId} onChange={(e) => setSource(e.target.value)}>
+                  <label>{copy('branches.chooseThePrecedingStorySegment')}<select disabled={lock} value={sourceId} onChange={(e) => setSource(e.target.value)}>
                       {sources.map((turn) => (
-                        <option key={turn.id} value={turn.id}>
+                        <option lang="zh-CN" data-source-text="" key={turn.id} value={turn.id}>
                           {turn.question}
                         </option>
                       ))}
                     </select>
                   </label>
-                  <label>
-                    下一幕想发生什么？
-                    <textarea
+                  <label>{copy('branches.whatShouldHappenInTheNextScene')}<textarea
                       required
                       maxLength={1500}
                       disabled={lock}
@@ -408,30 +400,26 @@ export function StoryBranches({
                       onChange={(e) => setQuestion(e.target.value)}
                     />
                   </label>
-                  <button disabled={lock || !question.trim()}>续写这一幕</button>
+                  <button disabled={lock || !question.trim()}>{copy('branches.continueThisScene')}</button>
                 </form>
               )}
               {sources.length > 0 && (
                 <details>
-                  <summary>加一条故事约定</summary>
-                  <label>
-                    这条故事线要记住什么前提？
-                    <textarea
+                  <summary>{copy('branches.addAStoryRule')}</summary>
+                  <label>{copy('branches.whatShouldThisBranchRemember')}<textarea
                       value={agreement}
                       maxLength={1200}
                       disabled={lock}
                       onChange={(e) => setAgreement(e.target.value)}
                     />
                   </label>
-                  <button type="button" disabled={lock || !agreement.trim()} onClick={() => void remember()}>
-                    保存约定
-                  </button>
+                  <button type="button" disabled={lock || !agreement.trim()} onClick={() => void remember()}>{copy('branches.saveRule')}</button>
                 </details>
               )}
             </>
           )}
-          {!sources.length && <p>先在对话里聊出一段剧情，就能从那里接着往下写。</p>}
-          {pending && <p role="status">正在写这一幕…</p>}
+          {!sources.length && <p>{copy('branches.writeASceneInTheConversationFirstYouCan')}</p>}
+          {pending && <p role="status">{copy('branches.writingThisScene')}</p>}
           {error && <p role="alert">{error}</p>}
         </div>
       )}

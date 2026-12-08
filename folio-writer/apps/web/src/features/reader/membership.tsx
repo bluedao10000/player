@@ -1,5 +1,6 @@
+import { useMessages } from '../i18n/provider'
 import { useEffect, useState } from 'react'
-import { request } from './account'
+import { request, readerError, ReaderRequestError } from './account'
 
 type PlanId = 'free' | 'plus' | 'pro'
 type Plan = { id: PlanId; fen: number; credits: number }
@@ -27,19 +28,6 @@ type Summary = {
   creditUsage?: CreditUsage[]
 }
 const names = { free: 'Free', plus: 'Plus', pro: 'Pro' }
-const states = {
-  paid: '已付款',
-  closed: '已关闭',
-  pending: '待付款',
-  refunded: '已退款',
-}
-const amount = (fen: number) =>
-  '¥' + (fen / 100).toLocaleString('zh-CN', { maximumFractionDigits: 2 })
-const creditTime = new Intl.DateTimeFormat('zh-CN', {
-  dateStyle: 'short',
-  timeStyle: 'short',
-  timeZone: 'Asia/Shanghai',
-})
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -62,6 +50,18 @@ function Chevron({ open }: { open: boolean }) {
 }
 
 export function Membership({ readerId }: { readerId: string }) {
+  const { t: copy, format } = useMessages()
+  const amount = (fen: number) => format.currency(fen / 100, 'CNY')
+  const creditTime = (value: string) => format.date(new Date(value), 'Asia/Shanghai', {
+    dateStyle: 'short', timeStyle: 'short',
+  })
+  const states = {
+    paid: copy('billing.paid'),
+    closed: copy('billing.closed'),
+    pending: copy('billing.awaitingPayment'),
+    refunded: copy('billing.refunded'),
+  }
+
   const [data, setData] = useState<Summary>()
   const [issue, setIssue] = useState('')
   const [selected, setSelected] = useState<Plan>()
@@ -81,6 +81,7 @@ export function Membership({ readerId }: { readerId: string }) {
     let revision = 0
     let checks = 0
     async function load() {
+
       clearTimeout(timer)
       const current = ++revision
       try {
@@ -91,7 +92,7 @@ export function Membership({ readerId }: { readerId: string }) {
         if (next.orders.some((o) => o.status === 'pending') && checks++ < 12)
           timer = setTimeout(load, 5000)
       } catch {
-        if (active && current === revision) setIssue('会员信息暂时加载不出来。')
+        if (active && current === revision) setIssue(copy('billing.membershipInformationCouldNotBeLoaded'))
       }
     }
     void load()
@@ -104,6 +105,7 @@ export function Membership({ readerId }: { readerId: string }) {
   }, [readerId, retry])
 
   async function pay() {
+
     if (!selected || busy) return
     setBusy(true)
     setIssue('')
@@ -118,10 +120,10 @@ export function Membership({ readerId }: { readerId: string }) {
         url.origin !== 'https://openapi.alipay.com' ||
         url.pathname !== '/gateway.do'
       )
-        throw new Error('支付宝支付页暂时打不开，请重试。')
+        throw new Error(copy('billing.couldNotOpenAlipayTryAgain'))
       location.assign(url.href)
     } catch (e) {
-      setIssue(e instanceof Error ? e.message : '下单失败，请重试。')
+      setIssue(e instanceof ReaderRequestError ? readerError(e, copy, 'billing.couldNotPlaceTheOrderTryAgain') : copy('billing.couldNotOpenAlipayTryAgain'))
       setBusy(false)
     }
   }
@@ -135,9 +137,9 @@ export function Membership({ readerId }: { readerId: string }) {
       : 0
 
   return (
-    <section className="me-card me-membership" aria-label="会员权益">
+    <section className="me-card me-membership" aria-label={copy('billing.membershipBenefits')}>
       <div className="me-card-head">
-        <h2>会员与积分</h2>
+        <h2>{copy('billing.membershipAndCredits')}</h2>
         {data && (
           <span
             data-plan={data.plan}
@@ -147,7 +149,7 @@ export function Membership({ readerId }: { readerId: string }) {
                 : 'me-plan-badge me-plan-badge-paid'
             }
           >
-            {data.plan === 'free' ? 'Free' : names[data.plan] + ' 会员'}
+            {data.plan === 'free' ? 'Free' : names[data.plan] + copy('billing.membershipLeading')}
           </span>
         )}
       </div>
@@ -156,17 +158,14 @@ export function Membership({ readerId }: { readerId: string }) {
         <>
           <div className="me-credits">
             <div className="me-credits-row">
-              <strong>{remaining.toLocaleString('zh-CN')}</strong>
-              <span>/ {data.credits.toLocaleString('zh-CN')} 积分</span>
+              <strong>{format.number(remaining)}</strong>
+              <span>/ {format.number(data.credits)}{' '}{copy('billing.credits')}</span>
             </div>
             <div className="me-meter" aria-hidden="true">
               <span className="me-meter-fill" style={{ width: ratio + '%' }} />
             </div>
-            <p className="me-credits-meta">
-              本期可用至{' '}
-              {new Date(data.periodEnd).toLocaleDateString('zh-CN', {
-                timeZone: 'Asia/Shanghai',
-              })}
+            <p className="me-credits-meta">{copy('billing.currentPeriodEnds')}{' '}
+              {format.date(new Date(data.periodEnd), 'Asia/Shanghai')}
             </p>
           </div>
 
@@ -181,30 +180,30 @@ export function Membership({ readerId }: { readerId: string }) {
                   setCreditsOpen(!creditsOpen)
                 }}
               >
-                <span>本期积分明细</span>
+                <span>{copy('billing.creditActivityThisPeriod')}</span>
                 <Chevron open={creditsOpen} />
               </button>
               {creditsOpen && (
                 <div className="me-drawer-body">
-                  <p className="me-credits-meta">每次成功生成的问答或续写消耗 1 积分。</p>
+                  <p className="me-credits-meta">{copy('billing.eachCompletedAnswerOrStoryContinuationCosts1Credit')}</p>
                   <ul className="me-order-list">
                     {data.creditUsage?.map((entry) => (
                       <li key={entry.id}>
                         <span>
-                          <b>{entry.reason === 'story_scene' ? '剧情续写' : 'AI 剧情问答'}</b>
+                          <b>{entry.reason === 'story_scene' ? copy('billing.storyContinuation') : copy('billing.aiStoryDiscussion')}</b>
                           {' · '}
-                          {creditTime.format(new Date(entry.recordedAt))}
+                          {creditTime(entry.recordedAt)}
                         </span>
-                        <span>−{(entry.microcredits / 1000000).toLocaleString('zh-CN')}</span>
+                        <span>−{format.number(entry.microcredits / 1000000)}</span>
                       </li>
                     ))}
                     <li>
                       <span>
-                        <b>本期额度</b>
+                        <b>{copy('billing.creditsThisPeriod')}</b>
                         {' · '}
-                        {creditTime.format(new Date(data.periodStart))}
+                        {creditTime(data.periodStart)}
                       </span>
-                      <span>+{data.credits.toLocaleString('zh-CN')}</span>
+                      <span>+{format.number(data.credits)}</span>
                     </li>
                   </ul>
                 </div>
@@ -218,7 +217,7 @@ export function Membership({ readerId }: { readerId: string }) {
                 onClick={() => setPlansOpen((open) => !open)}
               >
                 <span>
-                  {data.plan === 'free' ? '查看套餐与升级' : '查看会员权益'}
+                  {data.plan === 'free' ? copy('billing.viewPlansAndUpgrades') : copy('billing.viewMembershipBenefits')}
                 </span>
                 <Chevron open={plansOpen} />
               </button>
@@ -240,17 +239,17 @@ export function Membership({ readerId }: { readerId: string }) {
                             <div>
                               <b>{names[p.id]}</b>
                               {isCurrent && (
-                                <span className="me-current-tag">当前</span>
+                                <span className="me-current-tag">{copy('billing.current')}</span>
                               )}
                               {p.id === 'plus' && !isCurrent && (
-                                <span className="me-recommended-tag">推荐</span>
+                                <span className="me-recommended-tag">{copy('billing.recommended')}</span>
                               )}
                             </div>
                             <small>
-                              {p.credits} 积分 ·{' '}
+                              {p.credits}{' '}{copy('billing.credits2')}{' '}
                               {p.id === 'free'
-                                ? '免费 · 每月重置'
-                                : amount(p.fen) + ' / 30 天'}
+                                ? copy('billing.freeResetsMonthly')
+                                : amount(p.fen) + copy('billing.30DaysLeading')}
                             </small>
                           </div>
                           {p.id !== 'free' &&
@@ -263,8 +262,7 @@ export function Membership({ readerId }: { readerId: string }) {
                                   setSelected(p)
                                   setIssue('')
                                 }}
-                              >
-                                购买 {names[p.id]}
+                              >{copy('billing.buy')}{' '}{names[p.id]}
                               </button>
                             )}
                         </li>
@@ -275,9 +273,7 @@ export function Membership({ readerId }: { readerId: string }) {
                   {selected && data.plan === 'free' && (
                     <div className="me-checkout-box">
                       <p>
-                        {names[selected.id]} · {selected.credits} 积分，有效期 30
-                        天。单次付款，到期不自动续费。
-                      </p>
+                        {names[selected.id]} · {selected.credits}{' '}{copy('billing.creditsFor30DaysPayOnceWithNoAutomatic')}</p>
                       <div className="me-checkout-actions">
                         <button
                           className="me-form-submit"
@@ -286,17 +282,15 @@ export function Membership({ readerId }: { readerId: string }) {
                           onClick={() => void pay()}
                         >
                           {busy
-                            ? '正在前往支付宝…'
-                            : '去支付宝支付 ' + amount(selected.fen)}
+                            ? copy('billing.openingAlipay')
+                            : copy('billing.payWithAlipayTrailing') + amount(selected.fen)}
                         </button>
                         <button
                           className="me-text-btn"
                           type="button"
                           disabled={busy}
                           onClick={() => setSelected(undefined)}
-                        >
-                          取消
-                        </button>
+                        >{copy('billing.cancel')}</button>
                       </div>
                     </div>
                   )}
@@ -312,9 +306,7 @@ export function Membership({ readerId }: { readerId: string }) {
                   aria-expanded={ordersOpen}
                   onClick={() => setOrdersOpen((open) => !open)}
                 >
-                  <span className="me-order-summary">
-                    会员订单
-                    <span
+                  <span className="me-order-summary">{copy('billing.membershipOrders')}<span
                       className="me-order-state"
                       data-status={data.orders[0].status}
                     >
@@ -342,9 +334,7 @@ export function Membership({ readerId }: { readerId: string }) {
                       type="button"
                       className="me-text-btn"
                       onClick={() => setRetry((r) => r + 1)}
-                    >
-                      刷新到账状态
-                    </button>
+                    >{copy('billing.refreshPaymentStatus')}</button>
                   </div>
                 )}
               </div>
@@ -354,9 +344,7 @@ export function Membership({ readerId }: { readerId: string }) {
       )}
 
       {!data && !issue && (
-        <p className="me-card-status" role="status">
-          正在加载会员权益…
-        </p>
+        <p className="me-card-status" role="status">{copy('billing.loadingMembershipBenefits')}</p>
       )}
       {issue && (
         <div className="me-inline-error-row" role="alert">
@@ -366,7 +354,7 @@ export function Membership({ readerId }: { readerId: string }) {
             className="me-text-btn"
             onClick={() => setRetry((r) => r + 1)}
           >
-            {data ? '刷新' : '重试'}
+            {data ? copy('billing.refresh') : copy('billing.retry')}
           </button>
         </div>
       )}

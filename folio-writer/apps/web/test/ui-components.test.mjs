@@ -120,3 +120,13 @@ test('primitives render GlideMenu, Collapsible, ThinkingTrace, ActionCard, Answe
   assert.match(dock, /class="ui-segmented"/)
   assert.match(dock, /这集最精彩的地方在哪？/)
 })
+
+test('English controls have localized accessible names and action labels', async () => {
+  const { ReaderProvider } = await vite.ssrLoadModule('/src/features/i18n/provider.tsx')
+  const { englishChrome } = await import('./chrome-assertion.mjs')
+  const node = createElement(ui.CopyButton, { text: '原文' })
+  const html = renderToStaticMarkup(createElement(ReaderProvider, { view: { locale: 'en', localized: true } }, node))
+  assert.match(englishChrome(html), /Copy content/)
+  const chinese = renderToStaticMarkup(createElement(ReaderProvider, { view: { locale: 'zh', localized: true } }, node))
+  assert.match(chinese, /复制内容/)
+})

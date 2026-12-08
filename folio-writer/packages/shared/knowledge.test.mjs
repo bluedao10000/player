@@ -35,3 +35,17 @@ test('branch proxy forwards only scoped reader operations and recognized query k
   assert.equal(result.searchParams.get('session'),id)
   assert.equal(result.searchParams.has('reader'),false)
 })
+
+test('shared display formatters keep authored labels and default Chinese', async () => {
+  const { chapterLabel } = await import('./knowledge.ts')
+  const { assertionLabel } = await import('./exploration.ts')
+  const format = { film: () => 'Full film', episode: episode => 'Episode ' + episode }
+  assert.equal(chapterLabel({ format: 'film' }, { label: '第 １ 集' }), '全片')
+  assert.equal(chapterLabel({ format: 'film' }, { label: '第 １ 集' }, format), 'Full film')
+  assert.equal(chapterLabel({ format: 'series' }, { label: '第 １２ 集' }, format), 'Episode 12')
+  assert.equal(chapterLabel({ format: 'film' }, { label: '序幕' }, format), '序幕')
+  assert.equal(assertionLabel({ kind: 'assertion', assertionType: 'fact' }), '剧情片段')
+  assert.equal(assertionLabel({ kind: 'assertion', assertionType: 'interpretation' }, kind => kind), 'interpretation')
+  assert.equal(assertionLabel({ kind: 'assertion' }, kind => kind), 'related')
+  assert.equal(assertionLabel({ kind: 'web' }, () => assert.fail('unexpected callback')), undefined)
+})

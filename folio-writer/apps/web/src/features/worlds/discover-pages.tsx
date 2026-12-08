@@ -1,3 +1,6 @@
+import { SourceText, ReaderLink, useDisplayHref } from '../global/reader-view'
+import { ChapterLabelText } from '../reader/chapter-label'
+import { useMessages } from '../i18n/provider'
 import { useState } from 'react'
 import { canResizeImage, imageUrl, imageVariant, thumbnailWidths } from '../../lib/images'
 import { useImageVisibility } from '../../lib/viewport-image'
@@ -50,20 +53,22 @@ function DiscoverImage({ reference, sizes, widths = thumbnailWidths, loading = '
 }
 
 function WorkTile({ work, sizes }: { work: DiscoverCard; sizes?: string }) {
+  const { t: copy } = useMessages()
+
   return (
-    <a className="folio-tile" href={work.href}>
+    <ReaderLink className="folio-tile" href={work.href}>
       <div className="folio-cover">
         <DiscoverImage reference={work.image} sizes={sizes} loading="lazy" />
       </div>
-      <small>{work.edition}</small>
-      <strong>{work.title}</strong>
-      <p>{work.chapters} 篇可读</p>
-    </a>
+      <small><SourceText>{work.edition}</SourceText></small>
+      <strong><SourceText>{work.title}</SourceText></strong>
+      <p>{copy('discover.storiesToRead', { count: work.chapters })}</p>
+    </ReaderLink>
   )
 }
 function PortraitTile({ person, sizes }: { person: Portrait; sizes?: string }) {
   return (
-    <a className="folio-person" href={person.href}>
+    <ReaderLink className="folio-person" href={person.href}>
       <div className="folio-portrait">
         {person.image ? (
           <DiscoverImage reference={person.image} sizes={sizes} loading="lazy" />
@@ -71,26 +76,26 @@ function PortraitTile({ person, sizes }: { person: Portrait; sizes?: string }) {
           <Icon name="people" size={36} />
         )}
       </div>
-      <small>{person.work}</small>
-      <strong>{person.title}</strong>
-      <p>{person.subtitle}</p>
-    </a>
+      <small><SourceText>{person.work}</SourceText></small>
+      <strong><SourceText>{person.title}</SourceText></strong>
+      <p><SourceText>{person.subtitle}</SourceText></p>
+    </ReaderLink>
   )
 }
 function ChapterRow({ story, sizes }: { story: StoryEntry; sizes?: string }) {
   return (
-    <a className="folio-chapter" href={story.href}>
+    <ReaderLink className="folio-chapter" href={story.href}>
       <div className="folio-thumb">
         <DiscoverImage reference={story.image} sizes={sizes} loading="lazy" />
       </div>
       <div>
         <small>
-          {story.work} · {story.label}
+          <SourceText>{story.work}</SourceText> · <ChapterLabelText label={{ kind: story.labelKind ?? 'authored', text: story.label }} />
         </small>
-        <strong>{story.title}</strong>
-        <p>{story.subtitle}</p>
+        <strong><SourceText>{story.title}</SourceText></strong>
+        <p><SourceText>{story.subtitle}</SourceText></p>
       </div>
-    </a>
+    </ReaderLink>
   )
 }
 export function DiscoverHome({
@@ -98,11 +103,13 @@ export function DiscoverHome({
 }: {
   page: Awaited<ReturnType<typeof discoverHome>>
 }) {
+  const { t: copy } = useMessages()
+
   const [lead, ...features] = page.featured
   return (
     <Layout active="discover">
       {lead ? (
-        <section className="folio-feature" aria-label="精选作品">
+        <section className="folio-feature" aria-label={copy('discover.featuredWorks')}>
           <article className="folio-lead">
             <DiscoverImage
               reference={lead.image}
@@ -114,22 +121,20 @@ export function DiscoverHome({
             />
             <div className="folio-copy">
               <small>
-                <Icon name="spark" size={15} />
-                本期精选 <i /> {lead.edition}
+                <Icon name="spark" size={15} />{copy('discover.featured')}{' '}<i /> <SourceText>{lead.edition}</SourceText>
               </small>
               <h1>
-                <a href={lead.href}>{lead.title}</a>
+                <ReaderLink href={lead.href}><SourceText>{lead.title}</SourceText></ReaderLink>
               </h1>
-              <p>{lead.intro}</p>
-              <a className="button" href={lead.href}>
-                进入作品 <Icon name="arrow" size={16} />
-              </a>
+              <p><SourceText>{lead.intro}</SourceText></p>
+              <ReaderLink className="button" href={lead.href}>{copy('discover.openWork')}{' '}<Icon name="arrow" size={16} />
+              </ReaderLink>
             </div>
           </article>
           {features.length > 0 && (
             <div className="folio-companions">
               {features.map((w) => (
-                <a href={w.href} key={w.href}>
+                <ReaderLink href={w.href} key={w.href}>
                   <DiscoverImage
                     reference={w.image}
                     className="folio-art"
@@ -137,23 +142,21 @@ export function DiscoverHome({
                     fetchPriority="low"
                   />
                   <div>
-                    <small>{w.edition}</small>
-                    <strong>{w.title}</strong>
+                    <small><SourceText>{w.edition}</SourceText></small>
+                    <strong><SourceText>{w.title}</SourceText></strong>
                   </div>
                   <Icon name="forward" size={20} />
-                </a>
+                </ReaderLink>
               ))}
             </div>
           )}
         </section>
       ) : (
-        <h1>发现作品</h1>
+        <h1>{copy('discover.discoverWorks')}</h1>
       )}
       <ContinueReading />
       <section className="folio-section" id="world">
-        <SectionHeader href="/works" link={'全部 ' + page.total + ' 部作品'}>
-          挑部作品
-        </SectionHeader>
+        <SectionHeader href="/works" link={copy('discover.allWorksCount', { count: page.total })}>{copy('discover.findAWork')}</SectionHeader>
         {page.covers.length > 0 ? (
           <div className="folio-strip">
             {page.covers.map((w) => (
@@ -161,14 +164,12 @@ export function DiscoverHome({
             ))}
           </div>
         ) : (
-          <a href="/works">全部作品</a>
+          <ReaderLink href="/works">{copy('discover.allWorks')}</ReaderLink>
         )}
       </section>
       {page.portraits.length > 0 && (
         <section className="folio-section">
-          <SectionHeader href="/characters" link="全部角色">
-            认识角色
-          </SectionHeader>
+          <SectionHeader href="/characters" link={copy('discover.allCharacters')}>{copy('discover.meetTheCharacters')}</SectionHeader>
           <div className="folio-strip">
             {page.portraits.map((p) => (
               <PortraitTile person={p} sizes={stripSizes} key={p.href} />
@@ -178,9 +179,7 @@ export function DiscoverHome({
       )}
       {page.stories.length > 0 && (
         <section className="folio-section">
-          <SectionHeader href="/stories" link="全部章节">
-            挑一篇读
-          </SectionHeader>
+          <SectionHeader href="/stories" link={copy('discover.allChapters')}>{copy('discover.pickAStory')}</SectionHeader>
           <div className="folio-chapters">
             {page.stories.map((c) => (
               <ChapterRow story={c} sizes={chapterSizes} key={c.href} />
@@ -190,18 +189,18 @@ export function DiscoverHome({
       )}
       {page.scenes.length > 0 && (
         <section className="folio-section">
-          <SectionHeader>剧情片段</SectionHeader>
+          <SectionHeader>{copy('discover.storyScenes')}</SectionHeader>
           <div className="folio-scenes">
             {page.scenes.map((scene) => (
-              <a href={scene.href} key={scene.href}>
+              <ReaderLink href={scene.href} key={scene.href}>
                 <DiscoverImage reference={scene.image} sizes={sceneSizes} loading="lazy" />
                 <div>
                   <small>
-                    {scene.work} · {scene.place}
+                    <SourceText>{scene.work}</SourceText> · <SourceText>{scene.place}</SourceText>
                   </small>
-                  <strong>{scene.title}</strong>
+                  <strong><SourceText>{scene.title}</SourceText></strong>
                 </div>
-              </a>
+              </ReaderLink>
             ))}
           </div>
         </section>
@@ -209,11 +208,7 @@ export function DiscoverHome({
     </Layout>
   )
 }
-const titles = {
-  works: '作品目录',
-  characters: '角色图鉴',
-  stories: '故事书库',
-}
+
 export function DirectoryPage({
   kind,
   page,
@@ -223,6 +218,14 @@ export function DirectoryPage({
   page: Awaited<ReturnType<typeof discoverDirectory>>
   search: ReturnType<typeof discoverySearch>
 }) {
+  const display = useDisplayHref()
+  const { t: copy } = useMessages()
+  const titles = {
+    works: copy('page.works.title'),
+    characters: copy('page.characters.title'),
+    stories: copy('page.stories.title'),
+  }
+
   const { groups, options } = page
   const isCast = kind === 'characters',
     isWorks = kind === 'works'
@@ -235,25 +238,25 @@ export function DirectoryPage({
     .flatMap((g) => g.portraits.map((person, index) => ({ person, index })))
     .sort((a, b) => a.index - b.index)
   const label = isWorks
-    ? '搜索作品名或版本'
+    ? copy('discover.searchForAWorkOrEdition')
     : isCast
-      ? '搜索角色名或作品名'
-      : '搜索章节名或作品名'
+      ? copy('discover.searchForACharacterOrWork')
+      : copy('discover.searchForAChapterOrWork')
   return (
     <Layout active={isWorks ? 'works' : isCast ? 'cast' : 'stories'}>
       <header className="folio-index-head">
         <h1>{titles[kind]}</h1>
-        <form action={'/' + kind} method="get" key={JSON.stringify(search)}>
+        <form action={display('/' + kind)} method="get" key={JSON.stringify(search)}>
           {!isWorks && (
             <select
-              aria-label="按作品筛选"
+              aria-label={copy('discover.filterByWork')}
               name="work"
               defaultValue={search.work ?? ''}
               onChange={(e) => e.currentTarget.form?.requestSubmit()}
             >
-              <option value="">全部作品</option>
+              <option value="">{copy('discover.allWorks')}</option>
               {options.map((w) => (
-                <option key={w.slug} value={w.slug}>
+                <option lang="zh-CN" data-source-text="" key={w.slug} value={w.slug}>
                   {w.title} · {w.edition}
                 </option>
               ))}
@@ -268,20 +271,20 @@ export function DirectoryPage({
               aria-label={label}
               placeholder={label}
             />
-            <button type="submit">搜索</button>
+            <button type="submit">{copy('discover.search')}</button>
           </div>
         </form>
       </header>
       <div className="folio-results">
         <span>
-          {count} {isWorks ? '部作品' : isCast ? '位角色' : '篇故事'}
+          {copy(isWorks ? 'discover.works' : isCast ? 'discover.characters' : 'discover.stories', { count })}
         </span>
-        {(search.q || search.work) && <a href={'/' + kind}>清除筛选</a>}
-        {isWorks && <a href="/knowledge">查作品 →</a>}
+        {(search.q || search.work) && <ReaderLink href={'/' + kind}>{copy('discover.clearFilters')}</ReaderLink>}
+        {isWorks && <ReaderLink href="/knowledge">{copy('discover.workLookup')}</ReaderLink>}
       </div>
       {count === 0 ? (
         <p className="folio-empty">
-          {search.q || search.work ? '没找到。可以换个名字搜，或清除筛选。' : `这里还没有${isWorks ? '作品' : isCast ? '角色' : '章节'}。`}
+          {search.q || search.work ? copy('discover.noMatchesTryADifferentNameOrClearThe') : copy(isWorks ? 'discover.emptyWork' : isCast ? 'discover.emptyCast' : 'discover.emptyChapter')}
         </p>
       ) : isWorks ? (
         <div className="folio-grid">
@@ -299,11 +302,11 @@ export function DirectoryPage({
         groups.map((g) => (
           <section className="folio-story-group" key={g.work.slug}>
             <header>
-              <small>{g.work.edition}</small>
+              <small><SourceText>{g.work.edition}</SourceText></small>
               <h2>
-                <a href={g.work.href}>
-                  {g.work.title} <Icon name="forward" size={16} />
-                </a>
+                <ReaderLink href={g.work.href}>
+                  <SourceText>{g.work.title}</SourceText> <Icon name="forward" size={16} />
+                </ReaderLink>
               </h2>
             </header>
             <div className="folio-chapters">

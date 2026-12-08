@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 
 test('English public pages reuse published identities and render without a reader session', async t => {
-  t.mock.property(process, 'env', { ...process.env, GLOBAL_IMAGE_ORIGIN: 'https://images.global.example.test', GLOBAL_CONTENT_API_URL: 'https://content.global.example.test' })
+  t.mock.property(process, 'env', { ...process.env, FOLIO_WORKER_FULL_SITE: 'false', FOLIO_LOCALE_ROUTING: 'true', GLOBAL_IMAGE_ORIGIN: 'https://images.global.example.test', GLOBAL_CONTENT_API_URL: 'https://content.global.example.test' })
   const vite = await createServer({
     root: fileURLToPath(new URL('..', import.meta.url)),
     configFile: false,

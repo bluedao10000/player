@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 
 const businessOrigin = 'https://business.example'
 const contentOrigin = 'https://catalog.example'
@@ -68,7 +70,7 @@ test('full-site opt-in keeps the existing mixed and Global Worker routing isolat
   const fetch = rejectFetch(t)
   const mixed = await send('/', undefined, { FOLIO_WORKER_FULL_SITE: undefined })
   assert.equal(mixed.status, 404)
-  const global = await send('/', undefined, { FOLIO_WORKER_FULL_SITE: 'false', FOLIO_GLOBAL_PUBLIC_ONLY: 'true' })
+  const global = await send('/', undefined, { FOLIO_WORKER_FULL_SITE: 'false', FOLIO_GLOBAL_PUBLIC_ONLY: 'true', FOLIO_LOCALE_ROUTING: 'true' })
   assert.equal(global.status, 308)
   assert.equal(global.headers.get('Location'), '/en/')
   for (const flag of ['FOLIO_GLOBAL_PUBLIC_ONLY', 'FOLIO_GLOBAL_READER']) {
@@ -156,7 +158,8 @@ test('home and directory SSR use current asset tags, escaped home data and the b
     assert.equal(options.redirect, 'manual')
     return Response.json({ items: [{
       title: '潮汐邮局 </script>', href: '/work/tidepost', slug: 'tidepost', origin: 'original',
-      edition_label: '2026', intro: '港口', chapters: [], characters: [],
+      edition_label: '2026', intro: '港口', characters: [],
+      chapters: [{ slug: 'night-courier', title: '夜班邮差', href: '/story/night-courier', intro: '夜渡口', label: '第 1 集' }],
     }] })
   })
   const assets = t.mock.fn(assetTags)
@@ -170,7 +173,11 @@ test('home and directory SSR use current asset tags, escaped home data and the b
   assert.match(html, /id="app"/)
   const data = html.match(/id="folio-home-data" type="application\/json">([^<]*)<\/script>/)[1]
   assert.match(data, /\\u003c\/script>/)
-  assert.equal(JSON.parse(data).featured[0].title, '潮汐邮局 </script>')
+  const home = JSON.parse(data)
+  assert.equal(home.featured[0].title, '潮汐邮局 </script>')
+  assert.deepEqual(home.stories, [{ title: '夜班邮差', href: '/story/night-courier', subtitle: '夜渡口',
+    label: '第 1 集', work: '潮汐邮局 </script>' }])
+  assert.equal(renderToStaticMarkup(createElement('small', null, home.stories[0].label)), '<small>第 1 集</small>')
   for (const directory of ['works', 'characters', 'stories']) {
     const page = await send('/' + directory + '/?q=%E6%B8%AF', undefined, { assets })
     assert.equal(page.status, 200)
@@ -603,6 +610,7 @@ test('callback preserves both cookie fields and rebases only expected local 303 
   for (const [target, status] of [
     ['https://elsewhere.example/login', 303], ['//business.example/login', 303],
     [businessOrigin + '//elsewhere.example/login', 303], ['/./../..//elsewhere.example/login', 303],
+    ['/works/../login', 303], [businessOrigin + '/%2e/login', 303], ['/lo%67in', 303],
     ['//elsewhere.example/login', 303], ['/\\outside.example/login', 303], ['login', 303], ['/login', 302],
   ]) {
     fetch.mock.mockImplementation(async () => new Response(null, { status, headers: { Location: target, 'Set-Cookie': 'folio_reader=' + token } }))
@@ -734,4 +742,203 @@ test('SSE enforces a header deadline and preserves failure status and Retry-Afte
   assert.ok(cancelled)
   fetch.mock.mockImplementation(async () => new Response(null, { headers: { 'Content-Type': 'text/event-stream' } }))
   privateResponse(await send(events), 502)
+})
+
+const localeFlag = { FOLIO_LOCALE_ROUTING: 'true' }
+const localeSend = (path, init, options) => send(path, init, { ...localeFlag, ...options })
+
+test('locale rollout negotiates only at home, preserves raw aliases, and rejects reserved lookalikes', async t => {
+  const fetch = rejectFetch(t)
+  const negotiated = await localeSend('/?x=%2f&x=+', { headers: { 'Accept-Language': 'ja, zh-Hans;q=0.9, en;q=0.5' } })
+  assert.equal(negotiated.status, 302)
+  assert.equal(negotiated.headers.get('Location'), '/zh/?x=%2f&x=+')
+  assert.equal(negotiated.headers.get('Vary'), 'Cookie, Accept-Language')
+  assert.equal(negotiated.headers.get('Cache-Control'), 'private, no-store')
+  assert.equal(negotiated.headers.get('Set-Cookie'), null)
+  for (const [path, location] of [
+    ['/works?', '/en/works?'],
+    ['/en', '/en/'],
+    ['/zh/character/mio/?x=%2f&x=+', '/zh/anime/tidepost/character/mio?x=%2f&x=+'],
+    ['/en/account', '/en/me'],
+    ['/en/story/last-ferry', '/en/anime/tidepost/chapter/last-ferry'],
+  ]) {
+    const response = await localeSend(path, { method: 'HEAD', headers: { Cookie: 'folio_locale=zh-CN' } })
+    assert.equal(response.status, 302, path)
+    assert.equal(response.headers.get('Location'), location)
+    assert.equal(response.body, null)
+  }
+  for (const path of ['/ja/', '/ko/works', '/ja/sitemap.xml', '/xx/works', '/en//works',
+    '/en/anime/tidepost/chapter/%78', '/en/account/test-payment-orders', '/en/works/extra']) {
+    assert.equal((await localeSend(path)).status, 404, path)
+  }
+  const wrongHost = await localeSend('/', { headers: { Host: 'foreign.example' } })
+  assert.equal(wrongHost.status, 421)
+  const wrongMethod = await localeSend('/en/works', post())
+  assert.equal(wrongMethod.status, 405)
+  assert.equal(wrongMethod.headers.get('Allow'), 'GET, HEAD')
+  assert.equal((await send('/en/account', post(), { FOLIO_LOCALE_ROUTING: 'false' })).headers.get('Location'), '/me')
+  assert.equal(fetch.mock.callCount(), 0)
+})
+
+test('locale switch validates exact form and issues a host-only preference cookie', async t => {
+  const fetch = rejectFetch(t)
+  const form = (next, to = 'zh', headers = {}) => ({
+    method: 'POST', headers: { Origin: siteOrigin, 'Content-Type': 'application/x-www-form-urlencoded', ...headers },
+    body: new URLSearchParams({ to, next }).toString(),
+  })
+  const next = '/en/anime/tidepost/chapter/night-courier?x=%2f&x=+#passage-dock'
+  const changed = await localeSend('/locale/switch', form(next))
+  assert.equal(changed.status, 303)
+  assert.equal(changed.headers.get('Location'), '/zh/anime/tidepost/chapter/night-courier?x=%2f&x=+#passage-dock')
+  assert.equal(changed.headers.get('Cache-Control'), 'private, no-store')
+  assert.equal(changed.headers.get('Set-Cookie'), 'folio_locale=zh-CN; Path=/; Max-Age=31536000; Secure; HttpOnly; SameSite=Lax')
+  const samePage = await localeSend('/en/me?x=%2f&x=+', form('/en/me?x=%2f&x=+'))
+  assert.equal(samePage.status, 303)
+  assert.equal(samePage.headers.get('Location'), '/zh/me?x=%2f&x=+')
+  assert.equal((await localeSend('/en/me?x=1', form('/en/me?x=2'))).status, 400)
+  const wrongMethod = await localeSend('/locale/switch')
+  assert.equal(wrongMethod.status, 405)
+  assert.equal(wrongMethod.headers.get('Allow'), 'POST')
+  for (const [init, status] of [
+    [form(next, 'ja'), 400], [form('/ko/me'), 400], [form('//evil.example/me'), 400],
+    [form('/en/../me'), 400], [form('/en/%2e/works'), 400], [form('/reader-auth/state'), 400],
+    [form('/en/me?' + 'x'.repeat(16_384)), 413], [form(next, 'zh', { Origin: 'https://other.example' }), 403],
+    [form(next, 'zh', { 'Content-Type': 'application/json' }), 415],
+    [{ ...form(next), body: 'to=en&to=zh&next=%2Fme' }, 400],
+    [{ ...form(next), body: 'to=en&next=%2Fme&extra=x' }, 400],
+  ]) {
+    const response = await localeSend('/locale/switch', init)
+    assert.equal(response.status, status)
+    assert.equal(response.headers.get('Set-Cookie'), null)
+  }
+  assert.equal(fetch.mock.callCount(), 0)
+})
+
+test('localized private shells use clean assets and first-byte metadata and form', async t => {
+  const fetch = rejectFetch(t)
+  const mount = '<div id="app"><!--folio-noscript--></div>'
+  const html = '<!doctype html><html lang="zh-CN"><head><!--folio-head--><title>Folio 时光</title><!--/folio-head-->' +
+    tags + '</head><body>' + mount + '</body></html>'
+  const assets = request => {
+    assert.equal(request.url, siteOrigin + '/index.html')
+    assert.equal(request.method, 'GET')
+    assert.equal(request.headers.get('Cookie'), null)
+    assert.equal(request.headers.get('If-None-Match'), null)
+    return new Response(html, { headers: { 'Content-Type': 'text/html', 'Content-Length': '3', ETag: '"fixture"' } })
+  }
+  const [en, zh] = await Promise.all([
+    localeSend('/en/me?x=%2f&x=+', { headers: { Cookie: 'folio_locale=zh-CN', 'If-None-Match': '"fixture"' } }, { assets }),
+    localeSend('/zh/shelf', undefined, { assets }),
+  ])
+  assert.equal(en.status, 200)
+  assert.equal(en.headers.get('Content-Language'), 'en')
+  assert.equal(en.headers.get('Cache-Control'), 'private, no-store')
+  assert.equal(en.headers.get('ETag'), null)
+  assert.equal(en.headers.get('Content-Length'), null)
+  const english = await en.text()
+  assert.match(english, /<html lang="en" data-folio-localized="true">/)
+  assert.match(english, /content="noindex,follow"/)
+  assert.match(english, /property="og:locale" content="en_US"/)
+  assert.ok(english.includes(siteOrigin + '/en/me"'))
+  assert.match(english, /<form[^>]+method="post"[^>]*>/)
+  assert.match(english, /value="\/en\/me\?x=%2f&amp;x=\+"/)
+  assert.match(english, /name="to" value="en" lang="en" aria-current="true"/)
+  assert.ok(english.includes(tags))
+  assert.equal(zh.headers.get('Content-Language'), 'zh-CN')
+  assert.match(await zh.text(), /<html lang="zh-CN"[^>]*>[\s\S]*我的书架/)
+  const head = await localeSend('/en/me', { method: 'HEAD' }, { assets })
+  assert.equal(head.status, 200)
+  assert.equal(head.body, null)
+  for (const broken of [
+    shell,
+    html.replace(mount, '<template>' + mount + '</template>'),
+    html.replace(mount, '<noscript>' + mount + '</noscript>'),
+    html.replace(mount, '<section inert>' + mount + '</section>'),
+    html.replace(mount, '<div id="app"></div>' + mount),
+    html.replace(mount, '<template id="app"></template>' + mount),
+    html.replace(mount, '<div id="not-app"><!--folio-noscript--></div>'),
+    html.replace(tags, ''),
+    html.replace(tags, '<!--' + tags + '-->'),
+    html.replace(tags, '').replace('<!--/folio-head-->', tags + '<!--/folio-head-->'),
+    html.replace('/assets/index-fixture.js', 'https://elsewhere.example/index.js'),
+  ]) {
+    const malformed = await localeSend('/en/me', undefined, { assets: () => new Response(broken, { headers: { 'Content-Type': 'text/html' } }) })
+    assert.equal(malformed.status, 503)
+    assert.equal(malformed.headers.get('Retry-After'), '60')
+  }
+  assert.equal(fetch.mock.callCount(), 0)
+})
+
+test('localized public content and locale sitemaps share indexability and canonical identity', async t => {
+  const work = { slug: 'tidepost', href: '/work/tidepost', title: '潮汐邮局', intro: '港口的邮局', origin: 'original' }
+  const chapter = { slug: 'night-courier', href: '/story/night-courier', title: '夜班邮差', intro: '渡口', label: '第 1 集' }
+  const xml = paths => '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+    paths.map(path => '<url><loc>' + contentOrigin + path + '</loc></url>').join('') + '</urlset>'
+  const sitemap = () => new Response(xml(['/', '/works', work.href, chapter.href, '/work/tidepost/chapter/night-courier']), {
+    headers: { 'Content-Type': 'application/xml' },
+  })
+  const fetch = t.mock.method(globalThis, 'fetch', async url => {
+    if (url.pathname === '/sitemap.xml') return sitemap()
+    if (url.pathname.endsWith('/discovery')) return Response.json({ items: [{ ...work, edition_label: '2026', chapters: [], characters: [] }] })
+    assert.equal(url.pathname, knowledge + 'worlds/tidepost/chapters/night-courier')
+    return Response.json({ work, chapter, scenes: [], blocks: [{ key: 'a', text: '她递出一封信。', anchors: ['reading-a', 'passage-dock'] }] })
+  })
+  const path = '/en/anime/tidepost/chapter/night-courier'
+  const response = await localeSend(path + '?x=%2f', undefined, { assets: assetTags })
+  assert.equal(response.status, 200)
+  const html = await response.text()
+  const { englishChrome } = await import('./chrome-assertion.mjs')
+  assert.match(englishChrome(html), /Some material is shown in its original language/)
+  assert.match(html, /id="passage-dock"/)
+  assert.match(html, /"inLanguage":"en"/)
+  assert.match(html, /"inLanguage":"zh-CN"/)
+  assert.ok(html.includes(siteOrigin + path + '"'))
+  assert.match(html, /noindex,follow/)
+  assert.match(html, /<title data-landing>夜班邮差 · Folio<\/title>/)
+  assert.doesNotMatch(html, /hreflang=|og:locale:alternate/)
+  const head = await localeSend(path, { method: 'HEAD' }, { assets: assetTags })
+  assert.equal(head.status, 200)
+  assert.equal(head.body, null)
+  const home = await (await localeSend('/en/', undefined, { assets: assetTags })).text()
+  assert.equal(JSON.parse(home.match(/id="folio-home-data" type="application\/json">([^<]+)/)[1]).pathname, '/en/')
+  const chinese = await (await localeSend('/zh/sitemap.xml')).text()
+  assert.equal((chinese.match(/\/zh\/anime\/tidepost\/chapter\/night-courier/g) ?? []).length, 1)
+  assert.doesNotMatch(await (await localeSend('/en/sitemap.xml')).text(), /<loc>/)
+  const index = await (await localeSend('/sitemap.xml')).text()
+  assert.match(index, /<sitemapindex/)
+  assert.match(index, /\/zh\/sitemap.xml/)
+  assert.doesNotMatch(index, /\/en\/sitemap.xml/)
+  fetch.mock.mockImplementation(async () => new Response(xml(['/reader-auth/state']), { headers: { 'Content-Type': 'application/xml' } }))
+  const invalid = await localeSend('/en/sitemap.xml')
+  assert.equal(invalid.status, 503)
+  assert.equal(invalid.headers.get('Retry-After'), '60')
+})
+
+test('localized callbacks preserve separate upstream cookies and SSE stays byte-identical', async t => {
+  const frame = 'id: 7\nevent: delta\ndata: {"text":"片段"}\n\n'
+  let returnTo = '/zh/works?x=%2f&x=+'
+  const fetch = t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(options.headers.get('Cookie'), 'folio_reader=' + token)
+    if (url.pathname.endsWith('/events')) {
+      assert.equal(options.headers.get('Last-Event-ID'), '6')
+      return new Response(frame, { headers: { 'Content-Type': 'text/event-stream' } })
+    }
+    const headers = new Headers({ Location: '/login?' + new URLSearchParams({ returnTo }) })
+    headers.append('Set-Cookie', 'folio_reader=' + token + '; Path=/')
+    headers.append('Set-Cookie', 'folio_flow=; Max-Age=0')
+    return new Response(null, { status: 303, headers })
+  })
+  const Cookie = 'folio_locale=en; folio_reader=' + token
+  const callback = await localeSend(auth + 'callback/wechat?code=fixture', { headers: { Cookie } }, { FOLIO_WORKER_WECHAT: 'true' })
+  assert.equal(callback.status, 303)
+  assert.equal(callback.headers.get('Location'), '/zh/login?returnTo=%2Fzh%2Fworks%3Fx%3D%252f%26x%3D%2B')
+  assert.equal(callback.headers.getSetCookie().length, 2)
+  returnTo = '/zh/works?invalid=\\'
+  const invalid = await localeSend(auth + 'callback/wechat?code=fixture', { headers: { Cookie } }, { FOLIO_WORKER_WECHAT: 'true' })
+  assert.equal(invalid.status, 303)
+  assert.equal(invalid.headers.get('Location'), '/en/login?returnTo=%2Fen%2Fme')
+  const stream = await localeSend(events, { headers: { Cookie, 'Last-Event-ID': '6' } })
+  assert.equal(stream.headers.get('Cache-Control'), 'private, no-store, no-transform')
+  assert.equal(await stream.text(), frame)
+  assert.equal(fetch.mock.callCount(), 3)
 })

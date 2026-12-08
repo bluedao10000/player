@@ -1,6 +1,7 @@
+import { localizedCallback } from './return-path'
 import { explorationTurnEventsPath } from '@anime/shared/exploration'
 import { readBody } from '../../lib/request-body.server'
-import { discardBody, mediaType, pickHeaders, upstreamUrl, validators } from '../../lib/worker-http'
+import { discardBody, mediaType, pickHeaders, rawQuery, upstreamUrl, validators } from '../../lib/worker-http'
 import type { FullSiteSettings } from '../global/site.server'
 import { readerAuthAction, readerAuthActionAllowed } from './auth-path.server'
 
@@ -67,10 +68,13 @@ function appendReaderCookies(headers: Headers, upstream: Headers) {
 function callbackLocation(location: string | null, origin: string) {
   if (!location || /[\\\s]/.test(location)) return
   const local = location.startsWith('/') && !location.startsWith('//')
-  if (!local && !location.startsWith('https://')) return
+  const absolute = /^https:\/\/[^/?#]+([^?#]*)/.exec(location)
+  if (!local && !absolute) return
+  const rawPath = local ? location.split(/[?#]/, 1)[0] : absolute?.[1] || '/'
+  if (/%|\/\/|(?:^|\/)\.{1,2}(?:\/|$)|[\x00-\x1f\x7f]/.test(rawPath)) return
   const target = URL.parse(location, origin)
   if (!target || target.origin !== origin || target.username || target.password || target.pathname.startsWith('//')) return
-  return target.pathname + target.search + target.hash
+  return target.pathname + rawQuery(target) + target.hash
 }
 
 export async function publicReaderAuth(request: Request, url: URL, settings: FullSiteSettings) {
@@ -144,7 +148,9 @@ export async function publicReaderAuth(request: Request, url: URL, settings: Ful
     discardBody(upstream)
     const location = callback && upstream.status === 303 && callbackLocation(upstream.headers.get('Location'), settings.businessOrigin)
     if (!location) return reply(502)
-    headers.set('Location', location)
+    const target = settings.localeRouting ? localizedCallback(location, request.headers.get('Cookie')) : location
+    if (!target) return reply(502)
+    headers.set('Location', target)
     appendReaderCookies(headers, upstream.headers)
     return reply(303)
   }

@@ -1,3 +1,8 @@
+import { DisplayChapterLabel } from '../reader/chapter-label'
+import type { ReactNode } from 'react'
+import { SourceText, ReaderLink } from '../global/reader-view'
+import { useReaderView, useMessages } from '../i18n/provider'
+import { chapterFormat } from '../i18n/reader-labels'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   chapterLabel,
@@ -47,13 +52,15 @@ function Cast({
   workSlug: string
   compact?: boolean
 }) {
+  const { t: copy } = useMessages()
+
   return (
     <ul className={compact ? 'wo-cast wo-cast-compact' : 'wo-cast wo-cast-grid'}>
       {people.map((person) => {
-        const prompt = `${person.name}身上最反差的地方是什么？`
+        const prompt = copy('overview.characterPrompt', { name: person.name })
         return (
           <li key={person.slug} className="wo-cast-card">
-            <a className="wo-cast-link" href={person.href}>
+            <ReaderLink className="wo-cast-link" href={person.href}>
               {person.portrait ? (
                 <ResponsiveArtwork
                   className="wo-cast-avatar"
@@ -67,25 +74,25 @@ function Cast({
                 />
               ) : (
                 <span className="wo-cast-initial" aria-hidden="true">
-                  {person.name.slice(0, 1)}
+                  <SourceText>{person.name.slice(0, 1)}</SourceText>
                 </span>
               )}
               <span className="wo-cast-copy">
-                <b>{person.name}</b>
-                {person.role && <small>{person.role}</small>}
+                <b><SourceText>{person.name}</SourceText></b>
+                {person.role && <small><SourceText>{person.role}</SourceText></small>}
               </span>
               {compact && <Icon name="right" size={14} />}
-            </a>
+            </ReaderLink>
             {!compact && (
-              <a
+              <ReaderLink
                 className="wo-cast-chat"
                 href={askHref(workHref)}
-                aria-label={`聊${person.name}`}
+                aria-label={copy('overview.characterChatLabel')}
                 onClick={() => saveCompanionDraft(workSlug, prompt)}
               >
                 <Icon name="spark" size={12} />
-                <span>聊 TA</span>
-              </a>
+                <span>{copy('overview.discussCharacter')}</span>
+              </ReaderLink>
             )}
           </li>
         )
@@ -102,9 +109,11 @@ function GalleryChapter({
   shots,
 }: {
   chapter: ChapterCard
-  label: string
+  label: ReactNode
   shots: GalleryShot[]
 }) {
+  const { t: copy } = useMessages()
+
   const disclosure = useRef<HTMLDetailsElement>(null)
   const [loadImages, setLoadImages] = useState(false)
   // Native disclosure and destinations work even when a reader clicks before
@@ -123,32 +132,32 @@ function GalleryChapter({
     >
       <summary>
         <span>
-          {label} · {chapter.title}
+          {label} · <SourceText>{chapter.title}</SourceText>
         </span>
-        <small>{shots.length} 张</small>
+        <small>{shots.length}{' '}{copy('overview.images')}</small>
       </summary>
       <div className="wo-gallery-grid">
         {shots.map((shot, index) => (
-          <a key={shot.image} href={shot.href}>
+          <ReaderLink key={shot.image} href={shot.href}>
             {loadImages ? (
               <figure>
                 <ResponsiveArtwork
                   reference={shot.image}
-                  alt={shot.title}
+                  lang="zh-CN" data-source-text="" alt={shot.title}
                   sizes="(max-width: 620px) 42vw, 260px"
                   loading="lazy"
                 />
                 <figcaption>
-                  {shot.title}
-                  {shot.credit && <small>{shot.credit}</small>}
+                  <SourceText>{shot.title}</SourceText>
+                  {shot.credit && <small><SourceText>{shot.credit}</SourceText></small>}
                 </figcaption>
               </figure>
             ) : (
               <span>
-                {chapter.title} · 插画 {index + 1}
+                <SourceText>{chapter.title}</SourceText>{' '}{copy('overview.illustration')}{' '}{index + 1}
               </span>
             )}
-          </a>
+          </ReaderLink>
         ))}
       </div>
     </details>
@@ -156,9 +165,11 @@ function GalleryChapter({
 }
 
 function Gallery({ world, chapters }: { world: WorldOverview; chapters: ChapterCard[] }) {
+  const { t: copy } = useMessages()
+
   return (
     <section id="gallery" className="wo-section">
-      <h2>图集</h2>
+      <h2>{copy('overview.gallery')}</h2>
       {chapters.map((chapter) => {
         const shots = [
           ...(world.completed_scope?.picks ?? [])
@@ -167,7 +178,7 @@ function Gallery({ world, chapters }: { world: WorldOverview; chapters: ChapterC
               image: pic.image,
               title: pic.name,
               href: chapter.href + '#illustration-' + pic.anchor,
-              credit: '场景插画',
+              credit: copy('overview.sceneIllustration'),
             })),
           ...world.scenes
             .filter((s) => s.chapter_slug === chapter.slug && s.image)
@@ -194,7 +205,7 @@ function Gallery({ world, chapters }: { world: WorldOverview; chapters: ChapterC
           <GalleryChapter
             key={chapter.slug}
             chapter={chapter}
-            label={chapterLabel(world.work, chapter) || '章节'}
+            label={<DisplayChapterLabel work={world.work} chapter={chapter} fallback={copy('overview.chapter')} />}
             shots={unique}
           />
         )
@@ -212,6 +223,9 @@ export function WorkOverview({
   selected: WorkSelection
   initialScene?: SceneDetail
 }) {
+  const { locale } = useReaderView()
+  const { t: copy } = useMessages()
+
   const { work } = world
   const chapters = readableChapters(world)
   const reader = useAccount()
@@ -252,7 +266,7 @@ export function WorkOverview({
       current = false
     }
   }, [work.slug, selected.scene?.slug, detail])
-  const scope = scopeOf(world, chapters.length)
+  const scope = scopeOf(world, chapters.length, locale)
   const setting = world.reader_intro?.setting || world.world_setting
   const hasGallery = chapters.some(
     (c) =>
@@ -261,19 +275,19 @@ export function WorkOverview({
       world.completed_scope?.picks.some((p) => p.chapter === c.slug && p.image && p.anchor),
   )
   const film = work.format === 'film'
-  const label = chapter ? chapterLabel(work, chapter) : ''
-  const navigation: [string, string, IconName][] = [['overview', '概览', 'compass']]
-  if (chapters.length) navigation.push(['chapters', film ? '片段' : '章节', 'book'])
-  if (world.characters.length) navigation.push(['characters', '角色', 'people'])
-  if (setting) navigation.push(['world-setting', '世界观', 'map'])
-  if (hasGallery) navigation.push(['gallery', '图集', 'spark'])
+  const label = chapter ? chapterLabel(work, chapter, chapterFormat(locale)) : ''
+  const navigation: [string, string, IconName][] = [['overview', copy('overview.overview'), 'compass']]
+  if (chapters.length) navigation.push(['chapters', film ? copy('overview.passage') : copy('overview.chapter'), 'book'])
+  if (world.characters.length) navigation.push(['characters', copy('nav.characters'), 'people'])
+  if (setting) navigation.push(['world-setting', copy('overview.world'), 'map'])
+  if (hasGallery) navigation.push(['gallery', copy('overview.gallery'), 'spark'])
   const readingHref = resume
     ? resume.href + '#' + (/^[a-zA-Z0-9_-]+$/.test(resume.anchor) ? resume.anchor : 'resume')
     : chapter?.href
-  const readingLabel = resume ? '继续阅读' : '开始阅读'
+  const readingLabel = resume ? copy('overview.continueReading') : copy('landing.read')
   const scenePeople = detail?.scene_cast ?? []
   const previewCast = world.characters.slice(0, 4)
-  const starterQuestions = companionTopics('work', work)
+  const starterQuestions = companionTopics('work', work, undefined, locale)
   const openScene = (s: SceneCard) =>
     work.href + '?' + new URLSearchParams({ chapter: s.chapter_slug, scene: s.slug }) + '#current-scene'
   const currentThumb = scene?.image
@@ -301,37 +315,35 @@ export function WorkOverview({
             <div className="wo-hero-copy">
               <div className="wo-hero-badges">
                 <Chip tone="accent" pill>
-                  <Icon name="spark" size={12} />
-                  AI 陪聊 · 默认防剧透
-                </Chip>
+                  <Icon name="spark" size={12} />{copy('overview.aiCompanionSpoilerProtectionOn')}</Chip>
                 <p className="wo-meta">
-                  {work.edition_label}
+                  <SourceText>{work.edition_label}</SourceText>
                   {scope && <span>{scope}</span>}
                 </p>
               </div>
-              <h1>{work.title}</h1>
+              <h1><SourceText>{work.title}</SourceText></h1>
               {(world.reader_intro?.premise || work.intro) && (
-                <p className="wo-deck">{world.reader_intro?.premise || work.intro}</p>
+                <p className="wo-deck"><SourceText>{world.reader_intro?.premise || work.intro}</SourceText></p>
               )}
               <div className="wo-actions">
-                <a className="wo-primary wo-primary-chat" href={askHref(work.href, chapter, scene)}>
+                <ReaderLink className="wo-primary wo-primary-chat" href={askHref(work.href, chapter, scene)}>
                   <Icon name="spark" size={16} />
-                  <span>聊这部</span>
-                </a>
+                  <span>{copy('overview.discussThisWork')}</span>
+                </ReaderLink>
                 {readingHref && (
-                  <a className="wo-secondary-read" href={readingHref}>
+                  <ReaderLink className="wo-secondary-read" href={readingHref}>
                     <Icon name="book" size={16} />
                     <span>{readingLabel}</span>
-                  </a>
+                  </ReaderLink>
                 )}
               </div>
             </div>
 
             {hero && (
-              <a
+              <ReaderLink
                 className="wo-hero-frame"
                 href={askHref(work.href, chapter, scene)}
-                aria-label={`进入《${work.title}》AI 陪聊`}
+                aria-label={copy('overview.workChatLabel')}
               >
                 <ResponsiveArtwork
                   reference={hero}
@@ -340,28 +352,23 @@ export function WorkOverview({
                   alt=""
                 />
                 <span className="wo-hero-frame-tag">
-                  <Icon name="spark" size={12} />
-                  边看边聊
-                </span>
-              </a>
+                  <Icon name="spark" size={12} />{copy('overview.readAndDiscuss')}</span>
+              </ReaderLink>
             )}
           </div>
 
-          <div className="wo-companion-bar" aria-label="AI 剧情陪聊入口">
-            <a className="wo-companion-trigger" href={askHref(work.href, chapter, scene)}>
+          <div className="wo-companion-bar" aria-label={copy('overview.aiStoryCompanion')}>
+            <ReaderLink className="wo-companion-trigger" href={askHref(work.href, chapter, scene)}>
               <span className="wo-companion-dot" aria-hidden="true" />
-              <span className="wo-companion-prompt">
-                想聊哪段剧情、哪位角色，或者刚才没看懂的伏笔？
+              <span className="wo-companion-prompt">{copy('overview.askAboutASceneCharacterOrPlotPointYou')}</span>
+              <span className="wo-companion-go">{copy('overview.openConversation')}{' '}<Icon name="arrow" size={14} />
               </span>
-              <span className="wo-companion-go">
-                进入陪聊 <Icon name="arrow" size={14} />
-              </span>
-            </a>
+            </ReaderLink>
             {starterQuestions.length > 0 && (
               <div className="wo-companion-chips">
                 {starterQuestions.map((question, idx) => {
                   return (
-                    <a
+                    <ReaderLink
                       key={question}
                       className="wo-starter-chip"
                       href={askHref(work.href)}
@@ -370,7 +377,7 @@ export function WorkOverview({
                     >
                       <Icon name="spark" size={12} />
                       <span>{question}</span>
-                    </a>
+                    </ReaderLink>
                   )
                 })}
               </div>
@@ -379,18 +386,16 @@ export function WorkOverview({
         </header>
 
         <div className="wo-columns">
-          <nav className="wo-nav" aria-label="作品内容">
+          <nav className="wo-nav" aria-label={copy('overview.workContent')}>
             <GlideMenu className="wo-nav-menu" rowSelector="a[data-menu-row]">
               {navigation.map(([id, navLabel, icon]) => (
-                <a key={id} data-menu-row href={'#' + id}>
+                <ReaderLink key={id} data-menu-row href={'#' + id}>
                   <Icon name={icon} size={17} />
                   {navLabel}
-                </a>
+                </ReaderLink>
               ))}
-              <a data-menu-row className="wo-history" href={askHref(work.href)}>
-                <Icon name="clock" size={17} />
-                我的对话
-              </a>
+              <ReaderLink data-menu-row className="wo-history" href={askHref(work.href)}>
+                <Icon name="clock" size={17} />{copy('overview.myConversations')}</ReaderLink>
             </GlideMenu>
           </nav>
 
@@ -398,7 +403,7 @@ export function WorkOverview({
             {chapter && (
               <section className={showOpeningArt ? 'wo-opening wo-opening-card' : 'wo-opening'}>
                 {showOpeningArt && chapter.image && (
-                  <a className="wo-opening-art" href={chapter.href}>
+                  <ReaderLink className="wo-opening-art" href={chapter.href}>
                     <ResponsiveArtwork
                       reference={chapter.image}
                       sizes="(max-width: 760px) 100vw, (max-width: 1100px) 55vw, 680px"
@@ -406,28 +411,28 @@ export function WorkOverview({
                       loading="lazy"
                     />
                     <span className="wo-opening-badge">
-                      {label === '全片' ? '全片导读' : label || '当前章节'}
+                      {label === copy('overview.fullFilm') ? copy('overview.filmGuide') : <DisplayChapterLabel work={work} chapter={chapter} fallback={copy('overview.currentChapter')} />}
                     </span>
-                  </a>
+                  </ReaderLink>
                 )}
                 <div className="wo-opening-body">
                   {!showOpeningArt && (
-                    <small className="wo-label">{label === '全片' ? '全片导读' : label || '当前章节'}</small>
+                    <small className="wo-label">{label === copy('overview.fullFilm') ? copy('overview.filmGuide') : <DisplayChapterLabel work={work} chapter={chapter} fallback={copy('overview.currentChapter')} />}</small>
                   )}
                   <h2>
-                    <a href={chapter.href}>{chapter.title}</a>
+                    <ReaderLink href={chapter.href}><SourceText>{chapter.title}</SourceText></ReaderLink>
                   </h2>
-                  {(selected.chapter || opening.chapter) && chapter.intro && <p>{chapter.intro}</p>}
+                  {(selected.chapter || opening.chapter) && chapter.intro && <p><SourceText>{chapter.intro}</SourceText></p>}
                   {!scene && (
                     <div className="wo-opening-actions">
-                      <a className="wo-pill-chat" href={askHref(work.href, chapter)}>
+                      <ReaderLink className="wo-pill-chat" href={askHref(work.href, chapter)}>
                         <Icon name="spark" size={14} />
-                        <span>{film ? '聊这部电影' : '聊这一集'}</span>
-                      </a>
-                      <a className="wo-pill-read" href={chapter.href}>
-                        <span>{film ? '看导读' : '读本集'}</span>
+                        <span>{film ? copy('overview.discussThisFilm') : copy('overview.discussThisEpisode')}</span>
+                      </ReaderLink>
+                      <ReaderLink className="wo-pill-read" href={chapter.href}>
+                        <span>{film ? copy('overview.readTheGuide') : copy('overview.readThisEpisode')}</span>
                         <Icon name="arrow" size={14} />
-                      </a>
+                      </ReaderLink>
                     </div>
                   )}
                 </div>
@@ -436,39 +441,37 @@ export function WorkOverview({
 
             {scene && (
               <section id="current-scene" className="wo-scene">
-                <a className="wo-scene-art" href={openScene(scene)}>
+                <ReaderLink className="wo-scene-art" href={openScene(scene)}>
                   {showSceneArt && (
                     <ResponsiveArtwork
                       key={scene.image}
                       reference={scene.image}
                       sizes="(max-width: 760px) 100vw, (max-width: 1100px) 55vw, 650px"
-                      alt={scene.image_caption || scene.title}
+                      lang="zh-CN" data-source-text="" alt={scene.image_caption || scene.title}
                       loading="lazy"
                     />
                   )}
                   <span className="wo-place">
                     <Icon name="pin" size={13} />
-                    {scene.place}
+                    <SourceText>{scene.place}</SourceText>
                   </span>
-                </a>
+                </ReaderLink>
                 <div className="wo-scene-copy">
                   <h2>
-                    <a href={openScene(scene)}>{scene.title}</a>
+                    <ReaderLink href={openScene(scene)}><SourceText>{scene.title}</SourceText></ReaderLink>
                   </h2>
-                  {detail?.scene.text && <p>{detail.scene.text}</p>}
+                  {detail?.scene.text && <p><SourceText>{detail.scene.text}</SourceText></p>}
                   {showSceneArt && scene.image_credit && (
                     <small className="wo-credit">
-                      {[scene.image_credit, scene.image_caption].filter(Boolean).join(' · ')}
+                      <SourceText>{[scene.image_credit, scene.image_caption].filter(Boolean).join(' · ')}</SourceText>
                     </small>
                   )}
                   <div className="wo-scene-actions">
-                    <a className="wo-pill-chat" href={askHref(work.href, chapter, scene)}>
-                      <Icon name="spark" size={15} />
-                      聊这一幕
-                    </a>
-                    <a className="wo-pill-read" href={detail?.return_to.href || scene.href}>
-                      {detail ? '读这一段' : '进入场景'} <Icon name="arrow" size={15} />
-                    </a>
+                    <ReaderLink className="wo-pill-chat" href={askHref(work.href, chapter, scene)}>
+                      <Icon name="spark" size={15} />{copy('overview.discussThisScene')}</ReaderLink>
+                    <ReaderLink className="wo-pill-read" href={detail?.return_to.href || scene.href}>
+                      {detail ? copy('overview.readThisPassage') : copy('overview.openScene')} <Icon name="arrow" size={15} />
+                    </ReaderLink>
                   </div>
                 </div>
               </section>
@@ -476,14 +479,14 @@ export function WorkOverview({
 
             {otherScenes.length > 0 && (
               <details className="wo-gallery-row wo-scenes-disclosure">
-                <summary>{scene ? '本篇其他场景' : '本篇场景'}</summary>
+                <summary>{scene ? copy('overview.otherScenesInThisChapter') : copy('overview.scenesInThisChapter')}</summary>
                 <ul className="wo-scene-list">
                   {otherScenes.map((s) => (
                     <li key={s.slug}>
-                      <a href={openScene(s)}>
-                        <span>{s.title}</span>
-                        {s.place && <small>{s.place}</small>}
-                      </a>
+                      <ReaderLink href={openScene(s)}>
+                        <span><SourceText>{s.title}</SourceText></span>
+                        {s.place && <small><SourceText>{s.place}</SourceText></small>}
+                      </ReaderLink>
                     </li>
                   ))}
                 </ul>
@@ -491,26 +494,24 @@ export function WorkOverview({
             )}
           </div>
 
-          <aside className="wo-context" aria-label="当前阅读与相关入口">
+          <aside className="wo-context" aria-label={copy('overview.readingAndRelatedLinks')}>
             <section className="wo-companion-aside">
               <div className="wo-companion-aside-head">
                 <Icon name="spark" size={15} />
-                <h2>AI 陪聊搭子</h2>
+                <h2>{copy('overview.aiReadingCompanion')}</h2>
               </div>
-              <p className="wo-companion-aside-desc">
-                按你看到哪一集聊剧情，不会提前剧透；卡壳的伏笔和角色关系也能随时查。
-              </p>
-              <a className="wo-aside-cta" href={askHref(work.href, chapter, scene)}>
+              <p className="wo-companion-aside-desc">{copy('overview.discussTheStoryUpToTheEpisodeYouHave')}</p>
+              <ReaderLink className="wo-aside-cta" href={askHref(work.href, chapter, scene)}>
                 <Icon name="spark" size={14} />
-                <span>打开三栏陪聊</span>
+                <span>{copy('overview.openFullConversation')}</span>
                 <Icon name="arrow" size={14} />
-              </a>
+              </ReaderLink>
             </section>
 
             {chapter && (
               <section>
-                <h2>{scene ? '当前场景' : '当前章节'}</h2>
-                <a className="wo-current" href={scene?.href || chapter.href}>
+                <h2>{scene ? copy('landing.currentScene') : copy('overview.currentChapter')}</h2>
+                <ReaderLink className="wo-current" href={scene?.href || chapter.href}>
                   {currentThumb && (
                     <ResponsiveArtwork
                       className="wo-current-thumb"
@@ -522,56 +523,55 @@ export function WorkOverview({
                     />
                   )}
                   <small>
-                    {label} · {chapter.title}
+                    <DisplayChapterLabel work={work} chapter={chapter} /> · <SourceText>{chapter.title}</SourceText>
                   </small>
-                  <b>{scene?.title || chapter.title}</b>
+                  <b><SourceText>{scene?.title || chapter.title}</SourceText></b>
                   {scene?.place && (
                     <span>
                       <Icon name="pin" size={13} />
-                      {scene.place}
+                      <SourceText>{scene.place}</SourceText>
                     </span>
                   )}
-                </a>
+                </ReaderLink>
               </section>
             )}
 
             {scenePeople.length > 0 ? (
               <section>
-                <h2>本幕角色</h2>
+                <h2>{copy('overview.charactersInThisScene')}</h2>
                 <Cast people={scenePeople} workHref={work.href} workSlug={work.slug} compact />
               </section>
             ) : (
               world.characters.length > 0 && (
                 <section>
-                  <h2>作品角色</h2>
+                  <h2>{copy('overview.charactersInThisWork')}</h2>
                   <Cast people={previewCast} workHref={work.href} workSlug={work.slug} compact />
-                  <a className="wo-all-cast" href="#characters">
-                    查看角色图鉴 · {world.characters.length} 位<Icon name="arrow" size={14} />
-                  </a>
+                  <ReaderLink className="wo-all-cast" href="#characters">{copy('overview.browseCharacters')}{' '}{world.characters.length}{' '}{copy('overview.characters')}<Icon name="arrow" size={14} />
+                  </ReaderLink>
                 </section>
               )
             )}
 
             <section>
-              <h2>作品档案</h2>
+              <h2>{copy('overview.workOverview')}</h2>
               <dl>
                 <div>
-                  <dt>版本</dt>
-                  <dd>{work.edition_label || work.title}</dd>
+                  <dt>{copy('overview.edition')}</dt>
+                  <dd><SourceText>{work.edition_label || work.title}</SourceText></dd>
                 </div>
                 {scope && (
                   <div>
-                    <dt>可聊范围</dt>
+                    <dt>{copy('overview.discussionCoverage')}</dt>
                     <dd>{scope}</dd>
                   </div>
                 )}
                 {resume && (
                   <div>
-                    <dt>阅读进度</dt>
+                    <dt>{copy('overview.readingProgress')}</dt>
                     <dd>
-                      <a href={readingHref}>
-                        {resume.title} · {resume.percent}%
-                      </a>
+                      <ReaderLink href={readingHref}>
+                        <SourceText>{resume.title}</SourceText> · {resume.percent}%
+                      </ReaderLink>
                     </dd>
                   </div>
                 )}
@@ -579,28 +579,23 @@ export function WorkOverview({
             </section>
 
             <section>
-              <h2>继续看</h2>
+              <h2>{copy('overview.keepExploring')}</h2>
               <div className="wo-next">
                 {scene && (
-                  <a href={askHref(work.href, chapter, scene)}>
-                    聊聊「{scene.title}」<Icon name="arrow" size={14} />
-                  </a>
+                  <ReaderLink href={askHref(work.href, chapter, scene)}>{copy('overview.discuss')}<SourceText>{scene.title}</SourceText>{locale === 'en' ? copy('exploration.discussSuffix') : '」'}<Icon name="arrow" size={14} />
+                  </ReaderLink>
                 )}
                 {setting && (
-                  <a href="#world-setting">
-                    看看故事背景
-                    <Icon name="arrow" size={14} />
-                  </a>
+                  <ReaderLink href="#world-setting">{copy('overview.exploreTheStorySetting')}<Icon name="arrow" size={14} />
+                  </ReaderLink>
                 )}
                 {scenePeople[0] ? (
-                  <a href={scenePeople[0].href}>
-                    认识{scenePeople[0].name}
+                  <ReaderLink href={scenePeople[0].href}>{copy('overview.meet')}<SourceText>{scenePeople[0].name}</SourceText>
                     <Icon name="arrow" size={14} />
-                  </a>
+                  </ReaderLink>
                 ) : (
-                  <a href={askHref(work.href)}>
-                    聊聊《{work.title}》<Icon name="arrow" size={14} />
-                  </a>
+                  <ReaderLink href={askHref(work.href)}>{copy('overview.discuss2')}<SourceText>{work.title}</SourceText>{copy('exploration.discussSuffix')}<Icon name="arrow" size={14} />
+                  </ReaderLink>
                 )}
               </div>
             </section>
@@ -610,16 +605,16 @@ export function WorkOverview({
             {chapters.length > 0 && (
               <section id="chapters" className="wo-section">
                 <div className="wo-section-head">
-                  <h2>{film ? '片段' : '章节'}</h2>
-                  <small>{chapters.length} 篇</small>
+                  <h2>{film ? copy('overview.passage') : copy('overview.chapter')}</h2>
+                  <small>{chapters.length}{' '}{copy('overview.entries')}</small>
                 </div>
                 <ul className={chapters.some((c) => imageUrl(c.image)) ? 'wo-directory wo-directory-visual' : 'wo-directory'}>
                   {chapters.map((c) => {
-                    const chLabel = chapterLabel(work, c)
+                    const chLabel = chapterLabel(work, c, chapterFormat(locale))
                     const hasThumb = Boolean(imageUrl(c.image))
                     return (
                       <li key={c.slug} className="wo-chapter-card">
-                        <a className="wo-chapter-main" href={c.href}>
+                        <ReaderLink className="wo-chapter-main" href={c.href}>
                           {hasThumb && c.image && (
                             <span className="wo-chapter-thumb">
                               <ResponsiveArtwork
@@ -629,25 +624,25 @@ export function WorkOverview({
                                 alt=""
                                 loading="lazy"
                               />
-                              {chLabel && <span className="wo-chapter-badge">{chLabel}</span>}
+                              {chLabel && <span className="wo-chapter-badge"><DisplayChapterLabel work={work} chapter={c} /></span>}
                             </span>
                           )}
                           <span className="wo-chapter-copy">
-                            {!hasThumb && chLabel && <small>{chLabel}</small>}
-                            <b>{c.title}</b>
+                            {!hasThumb && chLabel && <small><DisplayChapterLabel work={work} chapter={c} /></small>}
+                            <b><SourceText>{c.title}</SourceText></b>
                           </span>
                           {!hasThumb && <Icon name="arrow" size={16} />}
-                        </a>
+                        </ReaderLink>
                         {hasThumb && (
                           <div className="wo-chapter-foot">
-                            <a className="wo-chapter-ask" href={askHref(work.href, c)}>
+                            <ReaderLink className="wo-chapter-ask" href={askHref(work.href, c)}>
                               <Icon name="spark" size={12} />
-                              <span>{film ? '聊这段' : '聊这集'}</span>
-                            </a>
-                            <a className="wo-chapter-read" href={c.href}>
-                              <span>阅读</span>
+                              <span>{film ? copy('overview.discussThisPassage') : copy('overview.discussThisEpisode2')}</span>
+                            </ReaderLink>
+                            <ReaderLink className="wo-chapter-read" href={c.href}>
+                              <span>{copy('overview.read')}</span>
                               <Icon name="arrow" size={12} />
-                            </a>
+                            </ReaderLink>
                           </div>
                         )}
                       </li>
@@ -660,8 +655,8 @@ export function WorkOverview({
             {world.characters.length > 0 && (
               <section id="characters" className="wo-section">
                 <div className="wo-section-head">
-                  <h2>角色图鉴</h2>
-                  <small>{world.characters.length} 位</small>
+                  <h2>{copy('page.characters.title')}</h2>
+                  <small>{world.characters.length}{' '}{copy('overview.characters')}</small>
                 </div>
                 <Cast people={world.characters} workHref={work.href} workSlug={work.slug} />
               </section>
@@ -669,9 +664,9 @@ export function WorkOverview({
 
             {setting && (
               <section id="world-setting" className="wo-section">
-                <h2>世界观</h2>
+                <h2>{copy('overview.world')}</h2>
                 <div className="wo-setting-card">
-                  <p>{setting}</p>
+                  <p><SourceText>{setting}</SourceText></p>
                 </div>
               </section>
             )}

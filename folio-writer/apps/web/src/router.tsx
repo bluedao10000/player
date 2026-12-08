@@ -1,8 +1,12 @@
 import { createRouter } from '@tanstack/react-router'
-import { routeTree } from './routeTree.gen'
+import { domesticView } from './features/i18n/registry'
+import { routeTree } from './routeTree.localized.gen'
 
 export function getRouter() {
-  return createRouter({ routeTree, scrollRestoration: true })
+  return createRouter({
+    routeTree, scrollRestoration: true, trailingSlash: 'preserve',
+    context: { localeRouting: Boolean(import.meta.env.FOLIO_LOCALE_ROUTING), view: domesticView },
+  })
 }
 
 declare module '@tanstack/react-router' {

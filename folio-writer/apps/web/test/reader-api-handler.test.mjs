@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 
 const site = 'https://reader.example'
-const globalBindings = { SITE_URL: site, FOLIO_GLOBAL_PUBLIC_ONLY: 'true' }
+const globalBindings = { SITE_URL: site, FOLIO_GLOBAL_PUBLIC_ONLY: 'true', FOLIO_WORKER_FULL_SITE: 'false', FOLIO_LOCALE_ROUTING: 'true' }
 const rejectAsset = () => assert.fail('Unexpected asset lookup')
 let vite
 let createReaderApiHandler

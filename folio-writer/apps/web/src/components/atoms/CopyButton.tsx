@@ -1,3 +1,4 @@
+import { useMessages } from '../../features/i18n/provider'
 import { useEffect, useRef, useState } from 'react'
 
 export type CopyButtonProps = {
@@ -10,10 +11,14 @@ export type CopyButtonProps = {
 /** Tactile clipboard button with check-morph confirmation, modeled on Beautiful UI StreamingText. */
 export function CopyButton({
   text,
-  label = '复制内容',
-  copiedLabel = '已复制',
+  label: providedLabel,
+  copiedLabel: providedCopiedLabel,
   className = '',
 }: CopyButtonProps) {
+  const { t: copy } = useMessages()
+  const label = providedLabel ?? copy('copy.copyContent')
+  const copiedLabel = providedCopiedLabel ?? copy('copy.copied')
+
   const [copied, setCopied] = useState(false)
   const timerRef = useRef<number | undefined>(undefined)
 
