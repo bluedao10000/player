@@ -62,6 +62,7 @@ type ExplorationJob struct {
 	PackSetID                                                        *int64
 	ContextKind                                                      string
 	CreatedAt                                                        time.Time
+	ResponseLocale                                                   string
 }
 
 type executionKey struct {

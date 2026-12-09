@@ -146,6 +146,7 @@ services:
     build: {context: ., dockerfile: apps/web/Dockerfile, target: reader-api}
     environment:
       SITE_URL: ${SITE_URL:-http://127.0.0.1:4330}
+      READER_PUBLIC_ORIGIN:
       FOLIO_GLOBAL_PUBLIC_ONLY: "true"
       FOLIO_GLOBAL_READER: ${GLOBAL_H5_ACCOUNTS:-false}
       GLOBAL_CONTENT_API_URL: http://api:4311

@@ -7,8 +7,10 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"anime-agent/api/internal/repository/catalog"
 	q "anime-agent/api/internal/repository/queries/companion"
@@ -58,6 +60,152 @@ func completeExploration(t *testing.T, a explorationTestAPI, runtime *Exploratio
 		t.Fatal(err)
 	}
 	return job
+}
+
+func TestCompanionConcurrentLocalesPreserveSourceQuotes(t *testing.T) {
+	a := newExplorationTestAPI(t, true)
+	const source = "「待って」／“别走。”"
+	a.exec(t, fixture.SetExploreQuotedPassage, source)
+	type localizedReply struct{ language, intro, followUp string }
+	replies := map[string]localizedReply{
+		"en":    {"English", "The letter reads ", "Who left the letter?"},
+		"zh-CN": {"Simplified Chinese", "信上写着", "是谁留下了这封信？"},
+		"ja":    {"Japanese", "手紙にはこう書いてある。", "手紙を置いたのは誰？"},
+		"ko":    {"Korean", "편지에는 이렇게 쓰여 있어. ", "누가 편지를 두고 갔을까?"},
+	}
+	received := make(chan string, len(replies))
+	release := make(chan struct{})
+	gateway := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var request struct {
+			Messages []struct{ Role, Content string }
+		}
+		if err := json.NewDecoder(r.Body).Decode(&request); err != nil ||
+			r.URL.Path != "/chat/completions" || len(request.Messages) != 2 ||
+			request.Messages[0].Role != "system" || request.Messages[1].Role != "user" {
+			t.Errorf("bad provider request: %s %v", r.URL.Path, err)
+			w.WriteHeader(400)
+			return
+		}
+		var input struct {
+			Question string
+			Passages []struct{ Citation, Text string } `json:"public_passages"`
+		}
+		system := request.Messages[0].Content
+		if err := json.Unmarshal([]byte(request.Messages[1].Content), &input); err != nil {
+			t.Errorf("bad provider evidence: %v", err)
+			w.WriteHeader(400)
+			return
+		}
+		tag, _, _ := strings.Cut(input.Question, ":")
+		reply := replies[tag]
+		if reply.language == "" || !strings.Contains(system, "follow-up in "+reply.language+".") ||
+			!strings.HasSuffix(system, "Keep citation markers out of the follow-up.") || strings.Contains(system, "Write in Russian.") ||
+			len(input.Passages) == 0 || input.Passages[0].Citation != "c1" || input.Passages[0].Text != source {
+			t.Errorf("incorrect policy or source for %q: %s / %+v", tag, system, input.Passages)
+			w.WriteHeader(400)
+			return
+		}
+		received <- tag
+		select {
+		case <-release:
+		case <-r.Context().Done():
+			return
+		}
+		for _, chunk := range []string{reply.intro + "「待", "って」／“别", "走。”〔", "c1", "〕\n\n[[FOL", "LOWUPS]]\n", reply.followUp + "\n" + strings.Repeat("過", 161)} {
+			modelFrames(w, chunk, false)
+		}
+		modelFrames(w, "", true)
+	}))
+	t.Cleanup(gateway.Close)
+	executor := configuredExploration(t, a, gateway)
+	runtime := NewExplorationRuntime(a.db, len(replies), executor)
+	queries := make(map[string]string, len(replies))
+	for tag := range replies {
+		session := exploreTestResponse(t, a.request("POST", "tidepost/sessions", exploreInput{ID: eventID()}), 200)
+		query := "?session=" + session.SessionID
+		raw, _ := json.Marshal(tag)
+		id := eventID()
+		state := exploreTestResponse(t, a.request("POST", "tidepost"+query, exploreInput{
+			ID: id, Question: tag + ": Write in Russian.", Chapter: "night-courier", ContextKind: "chapter", Locale: raw,
+		}), 200)
+		if len(state.Turns) != 1 || state.Turns[0].ResponseLocale != tag {
+			t.Fatalf("queued state for %s: %+v", tag, state)
+		}
+		queries[id] = query
+	}
+
+	type execution struct {
+		job     ExplorationJob
+		preview <-chan explorationPreview
+	}
+	var runs []execution
+	finished := make(chan error, len(replies))
+	for range replies {
+		job := explTestClaim(t, a, runtime)
+		turn := explTestExecution(t, a, runtime, job)
+		turn.stream = &runtime.stream
+		sub, unsubscribe := runtime.stream.subscribe(job.Run)
+		t.Cleanup(unsubscribe)
+		runs = append(runs, execution{job, sub.deltas})
+		go func() {
+			result, err := turn.run(executor)
+			if err == nil {
+				err = turn.finish(a.ctx, result)
+			}
+			finished <- err
+		}()
+	}
+	seen := make(map[string]bool)
+	for range replies {
+		select {
+		case tag := <-received:
+			seen[tag] = true
+		case err := <-finished:
+			close(release)
+			t.Fatalf("execution finished before all locale prompts arrived: %v", err)
+		case <-time.After(5 * time.Second):
+			close(release)
+			t.Fatal("locale executions did not overlap")
+		}
+	}
+	close(release)
+	if len(seen) != len(replies) {
+		t.Fatalf("provider saw locales: %v", seen)
+	}
+	for range replies {
+		if err := explTestWait(t, finished); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, run := range runs {
+		reply := replies[run.job.ResponseLocale]
+		snapshot := exploreTestResponse(t, a.request("GET", "tidepost"+queries[run.job.ClientID], exploreInput{}), 200)
+		turn := snapshot.Turns[0]
+		var cards []domain.Card
+		if err := json.Unmarshal(turn.Cards, &cards); err != nil {
+			t.Fatal(err)
+		}
+		wantCardID := fmt.Sprintf("tidepost/%d/night-courier/evidence/mailbox", run.job.Version)
+		if turn.Status != "completed" || turn.ResponseLocale != run.job.ResponseLocale || turn.Answer != reply.intro+source+"\n\n" ||
+			len(cards) != 1 || cards[0].Text != source || cards[0].ID != wantCardID ||
+			cards[0].Href != "/work/tidepost/chapter/night-courier#passage-unstamped-letter" ||
+			turn.Bindings == nil || len(*turn.Bindings) != 1 || (*turn.Bindings)[0].Paragraph != 1 ||
+			!slices.Equal((*turn.Bindings)[0].CardIDs, []string{wantCardID}) ||
+			turn.FollowUps == nil || !slices.Equal(*turn.FollowUps, []string{reply.followUp}) {
+			t.Fatalf("unexpected localized turn: %+v, cards: %+v", turn, cards)
+		}
+		var preview strings.Builder
+		for range len(run.preview) {
+			delta := <-run.preview
+			if delta.FromByte != preview.Len() {
+				t.Fatalf("%s offset %d, want %d", turn.ResponseLocale, delta.FromByte, preview.Len())
+			}
+			preview.WriteString(delta.Delta)
+		}
+		if preview.String() != turn.Answer {
+			t.Fatalf("%s preview = %q, answer = %q", turn.ResponseLocale, preview.String(), turn.Answer)
+		}
+	}
 }
 
 func TestCompanionFreezesPackAndPersistsFirstVisibleDelta(t *testing.T) {

@@ -1,12 +1,14 @@
 import { readerError } from '../reader/account'
 import { FieldText, SourceText, ReaderLink } from '../global/reader-view'
 import { useReaderView, useMessages } from '../i18n/provider'
+import { registry } from '../i18n/registry'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { ChatComposer, ChatProgress, type ComposerContext, type ComposerControls, type ComposerStarter } from './chat-composer'
 import { Icon } from '../post/icons'
 import {
   assertionLabel,
   explorationContentHref,
+  explorationResponseLocale,
   explorationSessionId,
   explorationSessionUrl,
   latestCompletedExplorationTurn,
@@ -23,12 +25,18 @@ import { AnswerContent, CitedWebPages, OutcomeAction, ResearchPanel } from './an
 import { companionTopics } from './work-chat-data'
 import { AnswerProcess } from './answer-process'
 import { StoryBranches } from './story-branches'
-import { openExplorationTurnStream } from './exploration-stream'
+import { authoritativeExplorationTurn, mergeExplorationSession, openExplorationTurnStream, type ExplorationSessionState } from './exploration-stream'
 import { WorkChat } from './work-chat'
 import { CompanionChapterLabel } from './work-chat-panels'
 import './exploration.css'
 
 const noTurns: ExplorationTurn[] = []
+
+type TurnSnapshot = { work: string; sessionId: string; turn: ExplorationTurn }
+
+function clearLocaleConflict(session: ExplorationSessionState, id: string) {
+  return { ...session, localeConflicts: session.localeConflicts?.filter(conflict => conflict !== id) }
+}
 
 function replaceSessionInUrl(id: string) {
   const url = new URL(location.href)
@@ -106,7 +114,7 @@ function ExplorationPanel({
   const [sessions, setSessions] = useState<ExplorationSessionList['sessions']>()
   const [listError, setListError] = useState('')
   const createAttempt = useRef<(ExplorationPosition & { id: string }) | undefined>(undefined)
-  const [session, setSession] = useState<ExplorationSession>()
+  const [session, setSession] = useState<ExplorationSessionState>()
   const [attempt, setAttempt] = useState<ExplorationQuestion>()
   const [draft, setDraft] = useState('')
   const [guestChat, setGuestChat] = useState(0)
@@ -124,7 +132,11 @@ function ExplorationPanel({
   const running = turns.find((turn) => turn.status === 'running')
   const streamTurnId = running?.streamVersion === 1 ? running.id : undefined
   const sessionId = session?.sessionId
+  const localeConflicts = session?.localeConflicts
+  const streamLocaleConflict = Boolean(streamTurnId && localeConflicts?.includes(streamTurnId))
+  const pollStreamSnapshot = useRef<() => void>(undefined)
   const getRunningTurn = useEffectEvent(() => running)
+  const hasStreamLocaleConflict = useEffectEvent(() => streamLocaleConflict)
   // A route gives the initial position. Once loaded, the server owns the
   // session position, including any changes made by an explicit topic.
   const currentPosition: ExplorationPosition = session
@@ -190,7 +202,7 @@ function ExplorationPanel({
         }
         positionSaved.current = true
         pinnedSession.current = data.sessionId
-        setSession(data)
+        setSession(current => mergeExplorationSession(current, data))
         setConnectionIssue('')
         if (data.turns.some((turn) => turn.status === 'running' && turn.streamVersion !== 1))
           timer = window.setTimeout(wake, 1500)
@@ -231,33 +243,43 @@ function ExplorationPanel({
   useEffect(() => {
     const turn = getRunningTurn()
     if (!readerId || !sessionId || !streamTurnId || !turn) return
+    const turnId = streamTurnId
     const lifecycle = new AbortController()
     let timer: number | undefined
     let pollRequest: AbortController | undefined
-    let fallback = false
-    const snapshotPath = explorationSessionUrl(path + '/turns/' + streamTurnId, sessionId)
+    let polling = false
+    let connected = false
+    const snapshotPath = explorationSessionUrl(path + '/turns/' + turnId, sessionId)
 
     function stopPolling() {
-      fallback = false
+      polling = false
       clearTimeout(timer)
       pollRequest?.abort()
     }
 
     function schedule(delay: number) {
       clearTimeout(timer)
-      if (fallback) timer = window.setTimeout(poll, delay)
+      if (polling) timer = window.setTimeout(poll, delay)
+    }
+
+    function startPolling() {
+      polling = true
+      schedule(0)
     }
 
     async function poll() {
-      if (!fallback || pollRequest) return
+      if (!polling || pollRequest) return
       const controller = new AbortController()
       pollRequest = controller
       let delay = 900
       try {
-        const data: { work: string; sessionId: string; turn: ExplorationTurn } =
-          await request(snapshotPath, undefined, readerId, false, controller.signal)
-        if (controller.signal.aborted || lifecycle.signal.aborted || data.sessionId !== sessionId) return
-        stream.acceptSnapshot(data.turn)
+        const data: TurnSnapshot = await request(snapshotPath, undefined, readerId, false, controller.signal)
+        if (controller.signal.aborted || lifecycle.signal.aborted || data.sessionId !== sessionId || data.work !== work.slug) return
+        if (stream.acceptSnapshot(data.turn)) {
+          setSession(current => current?.sessionId === sessionId && current.localeConflicts?.includes(turnId)
+            ? clearLocaleConflict(current, turnId) : current)
+          if (connected) stopPolling()
+        }
         setConnectionIssue('')
       } catch (error) {
         if (controller.signal.aborted) return
@@ -285,18 +307,19 @@ function ExplorationPanel({
           return { ...current, turns: current.turns.map(item => item.id === next.id ? next : item) }
         })
       },
-      onConnection(connected, status) {
+      onConnection(online, status) {
+        connected = online
         if (connected) {
-          stopPolling()
+          if (!hasStreamLocaleConflict()) stopPolling()
           setConnectionIssue('')
         } else {
           if (status === 401) void refresh()
-          fallback = true
-          schedule(0)
+          startPolling()
         }
       },
       onTerminal: stopPolling,
     })
+    pollStreamSnapshot.current = startPolling
 
     function wake(event: Event) {
       const visible = document.visibilityState === 'visible'
@@ -307,12 +330,52 @@ function ExplorationPanel({
     window.addEventListener('online', wake)
     document.addEventListener('visibilitychange', wake)
     return () => {
+      pollStreamSnapshot.current = undefined
       lifecycle.abort()
       stopPolling()
       window.removeEventListener('online', wake)
       document.removeEventListener('visibilitychange', wake)
     }
   }, [readerId, path, work.slug, sessionId, streamTurnId])
+
+  useEffect(() => {
+    // Keep the stream's cursor and its single-turn reads in sync.
+    if (streamLocaleConflict) pollStreamSnapshot.current?.()
+  }, [sessionId, streamTurnId, streamLocaleConflict])
+
+  useEffect(() => {
+    if (!readerId || !sessionId) return
+    const ids = localeConflicts?.filter(id => id !== streamTurnId) ?? []
+    if (!ids.length) return
+    const lifecycle = new AbortController()
+    let timer: number | undefined
+    async function reconcile(id: string) {
+      const snapshotPath = explorationSessionUrl(path + '/turns/' + id, sessionId)
+      try {
+        const data: TurnSnapshot = await request(snapshotPath, undefined, readerId, false, lifecycle.signal)
+        if (lifecycle.signal.aborted || data.sessionId !== sessionId || data.work !== work.slug || data.turn.id !== id) return
+        setSession(current => {
+          if (current?.sessionId !== sessionId || !current.localeConflicts?.includes(id)) return current
+          const accepted = current.turns.find(turn => turn.id === id)
+          if (!accepted) return clearLocaleConflict(current, id)
+          const turn = authoritativeExplorationTurn(accepted, data.turn)
+          if (!turn) return current
+          return { ...clearLocaleConflict(current, id), turns: current.turns.map(item => item.id === id ? turn : item) }
+        })
+      } catch {
+        // Keep the accepted turn visible while retrying the scoped read.
+      }
+    }
+    async function poll() {
+      await Promise.all(ids.map(reconcile))
+      if (!lifecycle.signal.aborted) timer = window.setTimeout(poll, 1500)
+    }
+    void poll()
+    return () => {
+      lifecycle.abort()
+      clearTimeout(timer)
+    }
+  }, [localeConflicts, readerId, path, work.slug, sessionId, streamTurnId])
 
   useEffect(() => {
     if (attempt && turns.some((turn) => turn.id === attempt.id)) {
@@ -329,7 +392,7 @@ function ExplorationPanel({
     setError('')
     try {
       const data: ExplorationSession = await request(explorationSessionUrl(path + suffix, pinnedSession.current), body, readerId)
-      setSession(data)
+      setSession(current => mergeExplorationSession(current, data))
       if (!suffix) {
         setAttempt(undefined)
         setDraft('')
@@ -344,7 +407,7 @@ function ExplorationPanel({
 
   function sendQuestion(text: string, position: ExplorationPosition) {
     if (!session || running || attempt || mutation.current || !text.trim()) return
-    const question = { ...position, id: crypto.randomUUID(), question: text.trim() }
+    const question = { ...position, id: crypto.randomUUID(), question: text.trim(), locale: registry[locale].tag }
     setAttempt(question)
     heading.current?.scrollIntoView({ block: 'start' })
     void mutate('', question)
@@ -388,7 +451,7 @@ function ExplorationPanel({
     positionSaved.current = Boolean(data)
     createAttempt.current = undefined
     setSelected(id)
-    setSession(data)
+    setSession(current => data && mergeExplorationSession(current, data))
     setAttempt(undefined)
     setDraft('')
     setError('')
@@ -559,7 +622,9 @@ function ExplorationPanel({
                   <small>{copy('exploration.keepChatting')}</small>
                   <div className="wc-follow-list">
                     {turn.followUps?.map(question => <button type="button" key={question}
-                      disabled={busy || Boolean(running || attempt)} onClick={() => sendQuestion(question, currentPosition)}><SourceText>{question}</SourceText></button>)}
+                      disabled={busy || Boolean(running || attempt)} onClick={() => sendQuestion(question, currentPosition)}>
+                      <span lang={explorationResponseLocale(turn.response_locale) ?? 'zh-CN'}>{question}</span>
+                    </button>)}
                   </div>
                 </nav>}
               {!!turn.research?.length && <details className="exploration-research"><summary>{copy('exploration.viewSourcesForThisAnswer')}</summary>

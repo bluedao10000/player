@@ -442,6 +442,18 @@ test('image variants stream raw query, validators, range data and allowed metada
   assert.equal(redirect.headers.get('Location'), null)
 })
 
+test('knowledge denies internal and unlisted paths without contacting the content origin', async t => {
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ items: [] }))
+  for (const prefix of ['sitemap-entries', '%73itemap-entries', 'worlds/tidepost/private']) {
+    for (const method of ['GET', 'HEAD']) {
+      const response = await send(knowledge + prefix, { method })
+      assert.equal(response.status, 404)
+      assert.equal(response.body, null)
+    }
+  }
+  assert.equal(fetch.mock.callCount(), 0)
+})
+
 test('knowledge forwards only public headers and query, retains JSON status/cache and rejects successful HTML', async t => {
   const path = knowledge + 'works?limit=1&name=a%2fb&name=+'
   const fetch = t.mock.method(globalThis, 'fetch', async (url, options) => {
@@ -501,6 +513,8 @@ test('auth rejects invalid methods, Origin, media types and oversized writes bef
   assert.equal(head.headers.get('Allow'), 'GET, POST')
   assert.equal(head.body, null)
   privateResponse(await send(auth + 'code', post('é'.repeat(4097))), 413)
+  privateResponse(await send(exploration, post('{"locale":"ja"}', { Origin: 'https://other.example' })), 403)
+  privateResponse(await send(exploration, post(' '.repeat(8193))), 413)
   privateResponse(await send(auth + 'merge', post('é'.repeat(256 * 1024 + 1))), 413)
   assert.equal(fetch.mock.callCount(), 0)
 })
@@ -508,19 +522,20 @@ test('auth rejects invalid methods, Origin, media types and oversized writes bef
 test('auth relays normal turns, sessions, branch queries and allowed identity headers without retrying writes', async t => {
   const branch = exploration + '/branches/' + uuid
   const turn = exploration + '?session=' + uuid + '&opaque=a%2Fb'
+  const question = '{ "question":"港口", "locale":"ja" }'
   const fetch = t.mock.method(globalThis, 'fetch', async (url, options) => {
     assert.equal(url.href, businessOrigin + turn)
     assert.equal(options.method, 'POST')
     assert.equal(options.redirect, 'manual')
     assert.equal(options.cache, 'no-store')
-    assert.equal(options.body, '{"question":"港口"}')
+    assert.equal(options.body, question)
     assert.deepEqual(Object.fromEntries(options.headers), {
       origin: businessOrigin, 'content-type': 'application/json; charset=utf-8',
       accept: 'application/json', 'x-reader-id': uuid, cookie: 'folio_reader=' + token + '; folio_flow=' + proof,
     })
     return Response.json({ error: 'quota' }, { status: 402, headers: { 'Cache-Control': 'public, max-age=100' } })
   })
-  const response = await send(turn, post('{"question":"港口"}', {
+  const response = await send(turn, post(question, {
     'Content-Type': 'application/json; charset=utf-8', Accept: 'application/json', 'X-Reader-ID': uuid,
     Cookie: 'unrelated=1; folio_reader=' + token + '; folio_flow=invalid; folio_flow=' + proof,
     Authorization: 'Bearer private', Referer: siteOrigin + '/login', 'X-Forwarded-Host': 'elsewhere.example',

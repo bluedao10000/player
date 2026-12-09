@@ -17,4 +17,6 @@ type Orchestrator = core.Orchestrator
 type EvidenceBinding = core.EvidenceBinding
 type CompanionUpdate = core.CompanionUpdate
 
+const DefaultResponseLocale = core.DefaultResponseLocale
+
 var SearchWeb = core.SearchWeb

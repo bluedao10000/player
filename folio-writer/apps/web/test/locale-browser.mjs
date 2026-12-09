@@ -89,6 +89,74 @@ function saveLegacyPosition(entry) {
 }
 const readerId = '00000000-0000-4000-8000-000000000002'
 const sessionId = '00000000-0000-4000-8000-000000000003'
+const readerToken = 'a'.repeat(64)
+const companionAnswers = {
+  'zh-CN': ['她在关门前停了一下。', '他回头时看到了什么？'],
+  en: ['She paused before the door closed.', 'What did he see when he turned around?'],
+  ja: ['扉が閉まる前に、彼女は立ち止まった。', '振り返った彼には何が見えた？'],
+  ko: ['문이 닫히기 전에 그녀가 잠깐 멈췄다.', '뒤돌아본 그는 무엇을 보았을까?'],
+}
+const citationAnchor = 'reading-' + pages['chapter/' + chapter.slug].blocks[0].key
+const citation = { id: 'door', kind: 'evidence', href: chapter.href + '#' + citationAnchor,
+  title: '门边的原文', text: '她停在门边。', source: '原文' }
+let companion
+
+function companionOrigin(url, init) {
+  assert.equal(init.headers.get('Cookie'), 'folio_reader=' + readerToken)
+  assert.equal(init.headers.get('X-Reader-ID'), readerId)
+  const session = () => Response.json({
+    work: work.slug, sessionId, turns: companion.bulkTurns ?? companion.turns,
+    chapter: chapter.slug, scene: scene.slug, contextKind: 'scene',
+  })
+  if (url.pathname.endsWith('/sessions')) return Response.json({ sessions: [] })
+  if (url.pathname.endsWith('/position')) return session()
+  if (init.method === 'POST') {
+    assert.equal(init.headers.get('Origin'), businessOrigin)
+    assert.equal(url.searchParams.get('session'), sessionId)
+    const input = JSON.parse(init.body)
+    companion.submissions.push(input)
+    const { id, question, chapter, scene, contextKind } = input
+    companion.turns.push({ id, question, chapter, scene, contextKind, status: 'running',
+      streamVersion: 1, streamAttempt: 1, seq: '0', answer: '', cards: [] })
+    return session()
+  }
+  const match = /\/turns\/([^/]+)(\/events)?$/.exec(url.pathname)
+  if (!match) return session()
+  const turn = companion.turns.find(item => item.id === match[1])
+  assert.ok(turn)
+  assert.equal(url.searchParams.get('session'), sessionId)
+  if (!match[2]) return Promise.resolve(companion.readTurn ? companion.readTurn(turn) : turn)
+    .then(turn => Response.json({ work: work.slug, sessionId, turn }))
+  if (companion.events) return companion.events(url, init)
+  assert.equal(url.searchParams.get('after'), '0')
+  assert.equal(init.headers.get('Accept-Encoding'), 'identity')
+  const locale = companion.echo
+  const [preview, followUp] = companionAnswers[locale ?? 'zh-CN']
+  const metadata = locale ? { response_locale: locale } : {}
+  const encoder = new TextEncoder()
+  const body = new ReadableStream({
+    start(controller) {
+      const send = (event, data) => controller.enqueue(encoder.encode(
+        (data.seq ? `id: ${data.seq}\n` : '') + `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`,
+      ))
+      send('delta', { delta: preview, attempt: 1, fromByte: 0, ...metadata })
+      const content = { answer: preview, cards: [citation], media: [], followUps: [followUp],
+        bindings: [{ paragraph: 1, cardIds: [citation.id] }] }
+      companion.checkpoint = () => {
+        Object.assign(turn, content, metadata, { seq: '1' })
+        send('checkpoint', { seq: '1', ...content, ...metadata })
+      }
+      companion.finish = () => {
+        const terminal = { status: 'completed', outcome: 'local_answer', answerStatus: 'full', seq: '2' }
+        Object.assign(turn, terminal)
+        send('done', { ...terminal, ...content, ...metadata })
+        controller.close()
+      }
+    },
+  })
+  return new Response(body, { headers: { 'Content-Type': 'text/event-stream' } })
+}
+
 const knowledge = { id: work.work_id, canonical_title: work.title, world_href: work.href, type: 'TV', season_year: 2026,
   status: 'FINISHED', episodes: 2, titles: [{ lang: 'zh-Hans', title: work.title }], studios: ['白帆港'],
   provenance: [{ source: '公开目录', repository: 'https://catalog.example', license: 'CC BY 4.0', version: '2026' }] }
@@ -125,6 +193,7 @@ globalThis.fetch = async (input, init) => {
     return new Response(null, { status: 404 })
   }
   if (url.origin === businessOrigin) {
+    if (signedIn && companion && url.pathname.includes('/exploration/tidepost')) return companionOrigin(url, init)
     if (url.pathname.endsWith('/verify')) return Response.json({ error: '验证码无效。' }, { status: 400 })
     if (signedIn && url.pathname.endsWith('/state')) return Response.json({
       id: readerId, email: null, plan: 'free', pending: pendingImport, bookmarks: [],
@@ -390,7 +459,156 @@ try {
       assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex,follow')
       assert.equal(await page.locator('link[hreflang]').count(), 0)
       staleScene = false
+
+      companion = { turns: [], submissions: [] }
+      await context.addCookies([{ name: 'folio_reader', value: readerToken, url: origin }])
+      const detail = origin + '/en' + path + '?explore=1&session=' + sessionId
+      const chatAnswer = page.locator('.wc-answer')
+      const detailAnswer = page.locator('.exploration-answer')
+      const chips = page.locator('.wc-follow')
+      const assertLanguage = async (container, text, language) => {
+        const found = container.getByText(text, { exact: true }).first()
+        await found.waitFor({ state: 'attached' })
+        assert.deepEqual(await effectiveLang(found, text), [language], text)
+        return found
+      }
+      const submitQuestion = async question => {
+        const composer = page.locator('.chat-inputbox textarea')
+        await composer.fill(question)
+        await page.locator('.chat-send[type=submit]').click()
+      }
+      async function checkLive(answerContainer, echoed, requestTag, submit) {
+        const language = echoed ?? 'zh-CN'
+        const [preview, followUp] = companionAnswers[language]
+        companion.echo = echoed
+        companion.checkpoint = companion.finish = undefined
+        await submit()
+        const live = await assertLanguage(answerContainer, preview, language)
+        assert.equal(typeof companion.finish, 'function', 'first delta is visible before the origin closes')
+        assert.equal(companion.submissions.at(-1).locale, requestTag)
+        assert.match(companion.submissions.at(-1).id, /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/)
+        companion.checkpoint()
+        await live.locator('..').locator('sup a').waitFor({ state: 'attached' })
+        await assertLanguage(answerContainer, preview, language)
+        companion.finish()
+        await assertLanguage(chips, followUp, language)
+      }
+
+      await page.goto(sessionPage)
+      await loaded()
+      await checkLive(chatAnswer, undefined, 'en', () => submitQuestion('What does she do at the door?'))
+      await page.goto(detail)
+      await loaded()
+      await assertLanguage(detailAnswer, companionAnswers['zh-CN'][0], 'zh-CN')
+      const oldChip = await assertLanguage(chips, companionAnswers['zh-CN'][1], 'zh-CN')
+      await checkLive(detailAnswer, 'en', 'en', () => oldChip.click())
+      assert.equal(companion.submissions[1].question, companionAnswers['zh-CN'][1])
+      assert.notEqual(companion.submissions[0].id, companion.submissions[1].id)
+
+      await page.goto(sessionPage)
+      await loaded()
+      const englishChip = await assertLanguage(chips, companionAnswers.en[1], 'en')
+      const localCitation = chatAnswer.filter({ hasText: companionAnswers.en[0] }).locator('sup a')
+      const citationUrl = new URL(await localCitation.getAttribute('href'), origin)
+      assert.equal(citationUrl.pathname, '/en' + path)
+      assert.equal(citationUrl.searchParams.get('session'), sessionId)
+      assert.equal(citationUrl.hash, '#' + citationAnchor)
+      await localCitation.click()
+      await page.waitForURL(citationUrl.toString())
+      await page.locator('#' + citationAnchor).waitFor({ state: 'attached' })
+      await assertLanguage(page.locator('.exploration-cards'), citation.text, 'zh-CN')
+      await assertLanguage(chips, companionAnswers.en[1], 'en')
+
+      await page.goto(sessionPage)
+      await loaded()
+      await checkLive(chatAnswer, 'ja', 'en', () => englishChip.click())
+      await page.goto(detail.replace('/en/', '/zh/'))
+      await loaded()
+      await assertLanguage(chips, companionAnswers.ja[1], 'ja')
+      await checkLive(detailAnswer, 'ko', 'zh-CN', () => submitQuestion('门外发生了什么？'))
+      await page.reload()
+      await loaded()
+      for (const [language, [answer]] of Object.entries(companionAnswers)) {
+        await assertLanguage(detailAnswer, answer, language)
+      }
+      await assertLanguage(chips, companionAnswers.ko[1], 'ko')
+      await assertLanguage(page.locator('.exploration-turns h3'), '门外发生了什么？', 'zh-CN')
+
+      const cached = {
+        ...companion.turns.find(turn => turn.response_locale === 'ja'),
+        seq: '5', streamVersion: 1, streamAttempt: 2,
+      }
+      const korean = {
+        ...cached, seq: '4', response_locale: 'ko', answer: companionAnswers.ko[0], followUps: [companionAnswers.ko[1]],
+      }
+      const stopAnswer = page.locator('.chat-stop')
+      const snapshotEvent = (event, turn) => new Response(
+        `id: ${turn.seq}\nevent: ${event}\ndata: ${JSON.stringify({ seq: turn.seq, turn })}\n\n`,
+        { headers: { 'Content-Type': 'text/event-stream' } },
+      )
+      for (const status of ['running', 'completed']) {
+        const reset = { ...korean, status }
+        const release = Promise.withResolvers()
+        const finish = Promise.withResolvers()
+        const cursors = []
+        companion = {
+          turns: [{ ...cached, status: 'running' }],
+          readTurn: () => release.promise,
+          async events(url, init) {
+            const after = url.searchParams.get('after')
+            assert.equal(init.headers.get('Last-Event-ID'), after)
+            cursors.push(after)
+            if (cursors.length === 1) return snapshotEvent(status === 'running' ? 'snapshot' : 'done', reset)
+            assert.equal(status, 'running')
+            await finish.promise
+            const completed = { ...reset, status: 'completed', seq: '5' }
+            companion.turns = [completed]
+            return snapshotEvent('done', completed)
+          },
+        }
+        const turnRead = page.waitForRequest(request => new URL(request.url()).pathname.endsWith('/turns/' + cached.id))
+        await page.goto(sessionPage)
+        await loaded()
+        assert.equal(new URL((await turnRead).url()).searchParams.get('session'), sessionId)
+        await assertLanguage(chatAnswer, cached.answer, 'ja')
+        await stopAnswer.waitFor()
+        companion.turns = [reset]
+        const reconnect = status === 'running' && page.waitForRequest(request =>
+          new URL(request.url()).pathname.endsWith('/turns/' + cached.id + '/events'))
+        release.resolve(reset)
+        await assertLanguage(chatAnswer, reset.answer, 'ko')
+        if (status === 'running') {
+          assert.equal(new URL((await reconnect).url()).searchParams.get('after'), '4')
+          assert.equal(await stopAnswer.isVisible(), true)
+          finish.resolve()
+        }
+        await stopAnswer.waitFor({ state: 'hidden' })
+        await assertLanguage(chips, companionAnswers.ko[1], 'ko')
+        assert.deepEqual(cursors, status === 'running' ? ['5', '4'] : ['5'])
+      }
+
+      const releaseBulkRead = Promise.withResolvers()
+      companion = { turns: [cached], readTurn: () => releaseBulkRead.promise }
+      await page.goto(sessionPage)
+      await loaded()
+      await assertLanguage(chatAnswer, cached.answer, 'ja')
+      companion.bulkTurns = [{ ...korean, status: 'completed' }]
+      const bulkRead = page.waitForRequest(request => new URL(request.url()).pathname.endsWith('/turns/' + cached.id))
+      await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+      assert.equal(new URL((await bulkRead).url()).searchParams.get('session'), sessionId)
+      await assertLanguage(chatAnswer, cached.answer, 'ja')
+      assert.equal(await chatAnswer.getByText(korean.answer, { exact: true }).count(), 0)
+      const verified = { ...korean, status: 'completed', seq: '5' }
+      companion.turns = [verified]
+      companion.bulkTurns = undefined
+      releaseBulkRead.resolve(verified)
+      await assertLanguage(chatAnswer, verified.answer, 'ko')
+
+      assert.equal((await fetch(origin + '/ja/')).status, 404)
+      assert.equal((await fetch(origin + '/ko/')).status, 404)
+      companion = undefined
       signedIn = false
+      await context.clearCookies({ name: 'folio_reader' })
 
       for (const [item, textLang] of [[chapter, 'en'], [chapters[1], 'zh-CN']]) {
         const body = pages['chapter/' + item.slug]
@@ -485,6 +703,7 @@ try {
       pendingImport = true
       await page.goto(origin + '/en/login')
       await Promise.all([page.waitForResponse(response => response.url() === origin + '/reader-auth/merge' && response.status() === 204),
+        page.waitForURL(origin + '/en/me'),
         page.locator('.login-merge-card button').first().click()])
       for (const item of [chapter, chapters[1]]) {
         const record = legacyPositions.get(item.href)
@@ -601,7 +820,7 @@ try {
     }
     await context.close()
   }
-  console.log('PASS mobile Worker with JavaScript enabled and disabled, baseline and reviewed overlays, source drift, fragment links, release mismatch, late scenes, Mio, and all Tidepost choices')
+  console.log('PASS mobile Worker locale routes, reviewed overlays, source drift, reading progress, companion streams, history and locale recovery, citation anchors, and Tidepost choices')
 } finally {
   await browser?.close()
   await mixedDirectory?.close()

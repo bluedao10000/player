@@ -6,7 +6,7 @@ import { Fragment } from 'react'
 import { AnswerMedia } from './answer-gallery'
 import { ViewportImage } from '../../lib/viewport-image'
 import { useState } from 'react'
-import { assertionLabel, explorationContentHref, type ExplorationCard, type ExplorationTurn } from '@anime/shared/exploration'
+import { assertionLabel, explorationContentHref, explorationResponseLocale, type ExplorationCard, type ExplorationTurn } from '@anime/shared/exploration'
 import { Icon } from '../post/icons'
 import type { IconName } from '../post/icons'
 import { AnswerActionBar, type SourceDrawerItem } from '../../components'
@@ -150,6 +150,7 @@ function answerParagraphs(answer: string) {
 export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: ExplorationTurn; linkTo: LinkTo; paragraphClass?: string }) {
   const { locale } = useReaderView()
   const { t: copy } = useMessages()
+  const answerLang = explorationResponseLocale(turn.response_locale) ?? 'zh-CN'
 
   const cardKinds = {
     answer: { title: copy('research.keyPoints'), icon: 'book' },
@@ -174,10 +175,10 @@ export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: Explorat
   const paragraph = turn.answer && ((turn.streamVersion === 1 || turn.outcome)
     ? answerParagraphs(turn.answer).map((text, index) =>
       <Fragment key={index}>
-        <p className={paragraphClass}><SourceText>{text}</SourceText>{paragraphCitations(index + 1)}</p>
+        <p className={paragraphClass}><span lang={answerLang}>{text}</span>{paragraphCitations(index + 1)}</p>
         <AnswerMedia media={liveMedia.filter(item => item?.afterParagraph === index + 1)} linkTo={linkTo}/>
       </Fragment>)
-    : <p className={paragraphClass}><SourceText>{turn.answer}</SourceText></p>)
+    : <p className={paragraphClass} lang={answerLang}>{turn.answer}</p>)
   const { artifact } = turn
   if (turn.status !== 'completed' || !artifact || !Object.hasOwn(cardKinds, artifact.kind)) return paragraph
   const kind = cardKinds[artifact.kind]
@@ -200,12 +201,16 @@ export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: Explorat
     card.kind === 'web' && card.publishedAt?.slice(0, 10) === item.label)
       ? item.label + messagesFor('zh').t('research.reportLeading') + item.text : item.text)
   const datedOnce = items.map((item, i) => item.text.startsWith(item.label) ? item.text : datedExcerpts[i])
-  const covered = !turn.streamVersion && !turn.outcome &&
+  const legacy = !turn.streamVersion && !turn.outcome
+  const covered = legacy &&
     [excerpts, datedExcerpts, datedOnce].some(rows => rows.join('\n') === turn.answer?.trim())
   return <>{!covered && paragraph}<section className={'wc-knowledge-card wc-k-' + artifact.kind} aria-label={kind.title}>
-    <header><small><Icon name={kind.icon} size={14}/>{kind.title}</small><h3><SourceText>{artifact.title}</SourceText></h3></header>
+    <header><small><Icon name={kind.icon} size={14}/>{kind.title}</small><h3>{legacy
+      ? <SourceText>{artifact.title}</SourceText> : <span lang={answerLang}>{artifact.title}</span>}</h3></header>
     <ol>{items.map((item, i) => <li key={i}>
-      <strong><SourceText>{item.label}</SourceText></strong><p><SourceText>{item.text}</SourceText></p>
+      <strong>{legacy ? <SourceText>{item.label}</SourceText> : <span lang={answerLang}>{item.label}</span>}</strong>
+      {covered || item.sources.some(({ card }) => card.text === item.text)
+        ? <p><SourceText>{item.text}</SourceText></p> : <p lang={answerLang}>{item.text}</p>}
       <div className="wc-item-citations">{item.sources.map(({ card, number, link }) =>
         <ReaderLink key={card.id} {...link} title={locale === 'en' ? undefined : card.title} aria-label={locale === 'en' ? copy('research.viewSources') : copy('research.viewSource') + card.title}>
           <Icon name={card.kind === 'web' ? 'compass' : 'book'} size={12}/>{number} · {card.kind === 'web' ? webUrl(card.href)?.hostname : <SourceText>{card.title}</SourceText>}

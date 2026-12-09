@@ -19,3 +19,9 @@ DELETE FROM knowledge_migrations WHERE version='049.sql'
 
 -- name: Count049
 SELECT count(*)::text FROM knowledge_migrations WHERE version='049.sql'
+
+-- name: DropExploreResponseLocale
+ALTER TABLE exploration_turns DROP COLUMN response_locale
+
+-- name: Forget093
+DELETE FROM knowledge_migrations WHERE version='093.sql'

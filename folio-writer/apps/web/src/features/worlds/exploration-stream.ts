@@ -1,9 +1,11 @@
 import {
+  explorationResponseLocale,
   explorationSessionUrl,
   isExplorationMedia,
   isExplorationSequence,
   type ExplorationProcess,
   type ExplorationResearch,
+  type ExplorationSession,
   type ExplorationStreamDeltaEvent,
   type ExplorationStreamEvent,
   type ExplorationTurn,
@@ -16,7 +18,63 @@ type StreamState = {
 }
 
 export function explorationStreamState(turn: ExplorationTurn): StreamState {
-  return { turn, authoritativeAnswer: turn.answer, previewSuffix: '' }
+  return { turn: retainExplorationTurnLocale(turn), authoritativeAnswer: turn.answer, previewSuffix: '' }
+}
+
+export function retainExplorationTurnLocale(turn: ExplorationTurn, previous?: ExplorationTurn): ExplorationTurn {
+  const locale = explorationResponseLocale(turn.response_locale) ??
+    explorationResponseLocale(previous?.id === turn.id ? previous.response_locale : undefined)
+  return locale === turn.response_locale ? turn : { ...turn, response_locale: locale }
+}
+
+function conflictingExplorationLocales(previous: unknown, incoming: unknown) {
+  const before = explorationResponseLocale(previous)
+  const after = explorationResponseLocale(incoming)
+  return Boolean(before && after && before !== after)
+}
+
+export type ExplorationSessionState = ExplorationSession & { localeConflicts?: string[] }
+
+export function mergeExplorationSession(current: ExplorationSessionState | undefined, incoming: ExplorationSession): ExplorationSessionState {
+  const sameSession = current?.sessionId === incoming.sessionId ? current : undefined
+  const previous = new Map(sameSession?.turns.map(turn => [turn.id, turn]))
+  let localeConflicts = sameSession?.localeConflicts
+  const turns = incoming.turns.map(turn => {
+    const accepted = previous.get(turn.id)
+    if (!accepted) return retainExplorationTurnLocale(turn)
+    if (localeConflicts?.includes(turn.id)) return accepted
+    if (conflictingExplorationLocales(accepted.response_locale, turn.response_locale)) {
+      localeConflicts = [...(localeConflicts ?? []), turn.id]
+      return accepted
+    }
+    return retainExplorationTurnLocale(turn, accepted)
+  })
+  return { ...incoming, turns, localeConflicts }
+}
+
+type SnapshotWatermark = { seq: string; attempt?: number }
+
+class ResponseLocaleConflict extends Error {
+  constructor(readonly watermark?: SnapshotWatermark) {
+    super('Exploration stream changed response language')
+  }
+}
+
+function streamResponseLocale(turn: ExplorationTurn, value: unknown, watermark?: SnapshotWatermark) {
+  if (conflictingExplorationLocales(turn.response_locale, value)) {
+    throw new ResponseLocaleConflict(watermark)
+  }
+  return explorationResponseLocale(value) ?? explorationResponseLocale(turn.response_locale)
+}
+
+export function authoritativeExplorationTurn(current: ExplorationTurn, turn: ExplorationTurn, watermark?: SnapshotWatermark) {
+  if (turn.id !== current.id) return
+  const seq = watermark?.seq ?? current.seq
+  if ((turn.seq !== undefined && !isExplorationSequence(turn.seq)) ||
+      (isExplorationSequence(seq) && (!isExplorationSequence(turn.seq) || BigInt(turn.seq) < BigInt(seq)))) return
+  const attempt = turn.streamAttempt ?? current.streamAttempt
+  if (!isNonNegativeInteger(attempt ?? 0) || (attempt ?? 0) < Math.max(current.streamAttempt ?? 0, watermark?.attempt ?? 0)) return
+  return retainExplorationTurnLocale({ ...turn, streamAttempt: attempt }, current)
 }
 
 function upsert<T extends { id?: string }>(items: T[] | undefined, item: T) {
@@ -40,7 +98,8 @@ function applyPreview(state: StreamState, event: ExplorationStreamDeltaEvent): S
   const suffix = decodeUtf8.decode(delta.subarray(overlap))
   return {
     ...state,
-    turn: { ...state.turn, streamAttempt: event.attempt, answer: state.turn.answer + suffix },
+    turn: { ...state.turn, streamAttempt: event.attempt, answer: state.turn.answer + suffix,
+      response_locale: streamResponseLocale(state.turn, event.response_locale) },
     previewSuffix: state.previewSuffix + suffix,
   }
 }
@@ -51,7 +110,12 @@ export function applyExplorationStreamEvent(state: StreamState, event: Explorati
   // A snapshot can reset a cursor from a truncated or expired event history.
   if ('turn' in event) {
     if (event.turn.id !== state.turn.id) throw new Error('Exploration snapshot belongs to another turn')
-    return explorationStreamState(event.turn)
+    const attempt = event.turn.streamAttempt ?? state.turn.streamAttempt
+    if (!isNonNegativeInteger(attempt ?? 0) || (attempt ?? 0) < (state.turn.streamAttempt ?? 0)) return state
+    return explorationStreamState({
+      ...event.turn, streamAttempt: attempt,
+      response_locale: streamResponseLocale(state.turn, event.turn.response_locale, { seq: event.seq, attempt }),
+    })
   }
 
   const current = BigInt(state.turn.seq ?? '0')
@@ -88,6 +152,7 @@ export function applyExplorationStreamEvent(state: StreamState, event: Explorati
       return explorationStreamState({
         ...turn, answer: event.answer, cards: event.cards, media: event.media,
         bindings: event.bindings, followUps: event.followUps,
+        response_locale: streamResponseLocale(state.turn, event.response_locale),
       })
     case 'media':
       return { ...state, turn: { ...turn, media: event.media } }
@@ -100,6 +165,7 @@ export function applyExplorationStreamEvent(state: StreamState, event: Explorati
       return explorationStreamState({
         ...turn, status: event.status, answer: event.answer, cards: event.cards, media: event.media,
         bindings: event.bindings, followUps: event.followUps, outcome: event.outcome, errorCode: event.errorCode,
+        response_locale: streamResponseLocale(state.turn, event.response_locale),
         answerStatus: event.answerStatus, usedWeb: event.usedWeb, artifact: event.artifact, lastTool: undefined,
         process: turn.process?.map(step => step.kind === 'lookup' ? { ...step, status: finishLookup(step.status) } : step),
         research: turn.research?.map(search => ({ ...search, status: finishLookup(search.status) })),
@@ -202,7 +268,8 @@ function parseEvent(frame: SSEFrame): ExplorationStreamEvent {
   if (type === 'delta') {
     if (frame.id !== undefined || typeof data.delta !== 'string' || !isAttempt(data.attempt) ||
         !isNonNegativeInteger(data.fromByte)) return invalid()
-    return { type, delta: data.delta, attempt: data.attempt, fromByte: data.fromByte }
+    return { type, delta: data.delta, attempt: data.attempt, fromByte: data.fromByte,
+      response_locale: explorationResponseLocale(data.response_locale) }
   }
   const seq = data.seq
   if (!isExplorationSequence(seq) ||
@@ -273,6 +340,7 @@ export function openExplorationTurnStream(options: StreamOptions) {
   let state = explorationStreamState(options.turn)
   let connection: AbortController | undefined
   let wake: (() => void) | undefined
+  let snapshotRecovery: { watermark?: SnapshotWatermark } | undefined
   const path = explorationSessionUrl(
     '/reader-auth/exploration/' + work + '/turns/' + state.turn.id + '/events', sessionId,
   )
@@ -309,7 +377,7 @@ export function openExplorationTurnStream(options: StreamOptions) {
     let delay = 500
     let retryAt = 0
     while (active()) {
-      if (isOffline()) {
+      if (isOffline() || snapshotRecovery) {
         await waitForRetry()
         continue
       }
@@ -357,7 +425,10 @@ export function openExplorationTurnStream(options: StreamOptions) {
           delay = 500
           return state.turn.status === 'running'
         }, () => deadline(35000))
-      } catch {
+      } catch (error) {
+        if (error instanceof ResponseLocaleConflict) {
+          snapshotRecovery = { watermark: error.watermark }
+        }
         // Network failure and malformed or truncated streams take the same
         // snapshot fallback. Only durable terminal events settle a turn.
       } finally {
@@ -369,6 +440,7 @@ export function openExplorationTurnStream(options: StreamOptions) {
       if (!active()) return
       if (state.previewSuffix) update(explorationStreamState({ ...state.turn, answer: state.authoritativeAnswer }))
       onConnection(false, status)
+      if (snapshotRecovery) continue
       if (!isOffline()) await waitForRetry(Math.max(retryAt - Date.now(), delay * (0.5 + Math.random() * 0.5)))
       delay = Math.min(delay * 2, 5000)
     }
@@ -376,15 +448,22 @@ export function openExplorationTurnStream(options: StreamOptions) {
   void run()
   return {
     acceptSnapshot(turn: ExplorationTurn) {
-      if (turn.id !== state.turn.id || !isExplorationSequence(turn.seq)) return
-      const currentSeq = isExplorationSequence(state.turn.seq) ? state.turn.seq : '0'
-      if (BigInt(turn.seq) < BigInt(currentSeq)) return
-      if (turn.status === 'running' && turn.seq === state.turn.seq) {
-        if ((turn.streamAttempt ?? 0) < (state.turn.streamAttempt ?? 0)) return
-        if (turn.streamAttempt === state.turn.streamAttempt &&
-            (state.previewSuffix || turn.answer === state.authoritativeAnswer)) return
+      if (!active() || !isExplorationSequence(turn.seq)) return
+      const snapshot = authoritativeExplorationTurn(state.turn, turn, snapshotRecovery?.watermark)
+      if (!snapshot) return
+      if (!snapshotRecovery && turn.status === 'running' && turn.seq === state.turn.seq &&
+          snapshot.streamAttempt === state.turn.streamAttempt && (state.previewSuffix || turn.answer === state.authoritativeAnswer)) {
+        if (snapshot.response_locale === state.turn.response_locale) return true
+        if (!state.turn.response_locale) {
+          update({ ...state, turn: { ...state.turn, response_locale: snapshot.response_locale } })
+          return true
+        }
       }
-      update(explorationStreamState(turn))
+      const resume = Boolean(snapshotRecovery)
+      snapshotRecovery = undefined
+      update(explorationStreamState(snapshot))
+      if (resume) wake?.()
+      return true
     },
     reconnect() { wake?.() },
   }

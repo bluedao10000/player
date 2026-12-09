@@ -194,6 +194,28 @@ test('reducer reconciles UTF-8 previews, checkpoints, milestones, media and term
   assert.deepEqual(state.turn.research, [])
 })
 
+test('turn language only changes through accepted answer frames or an authoritative turn read', () => {
+  const { applyExplorationStreamEvent: apply, explorationStreamState, retainExplorationTurnLocale } = stream
+  const delta = { type: 'delta', delta: '灯', fromByte: 0, attempt: 1, response_locale: 'ja' }
+  const queued = explorationStreamState({ ...initial, response_locale: 'JA' })
+  assert.equal(queued.turn.response_locale, undefined)
+  assert.equal(apply(queued, { ...delta, fromByte: 22 }), queued)
+  assert.equal(apply(queued, { ...delta, attempt: 2 }), queued)
+  const preview = apply(queued, delta)
+  assert.equal(preview.turn.response_locale, 'ja')
+  const durable = apply(preview, { type: 'checkpoint', seq: '1', ...checkpoint })
+  assert.equal(durable.turn.response_locale, 'ja')
+  assert.equal(apply(durable, { type: 'checkpoint', seq: '1', ...checkpoint, response_locale: 'ko' }), durable)
+  assert.throws(() => apply(durable, { type: 'snapshot', seq: '1', turn: { ...initial, id: 'different', response_locale: 'ko' } }), /another turn/)
+  assert.equal(apply(durable, { type: 'snapshot', seq: '1', turn: { ...initial, streamAttempt: 0, response_locale: 'ko' } }), durable)
+  assert.equal(apply(durable, { type: 'snapshot', seq: '1', turn: { ...initial, streamAttempt: '2', response_locale: 'ko' } }), durable)
+  const snapshot = apply(durable, { type: 'snapshot', seq: '1', turn: { ...initial, ...checkpoint, seq: '1' } })
+  assert.equal(snapshot.turn.response_locale, 'ja')
+  assert.equal(retainExplorationTurnLocale(initial, snapshot.turn).response_locale, 'ja')
+  assert.equal(retainExplorationTurnLocale({ ...initial, id: 'different' }, snapshot.turn).response_locale, undefined)
+  assert.equal(apply(snapshot, { type: 'done', status: 'completed', seq: '2', ...checkpoint }).turn.response_locale, 'ja')
+})
+
 function bodyFrom(text, chunkSize = 1) {
   const bytes = encoder.encode(text)
   return new ReadableStream({
@@ -283,7 +305,7 @@ test('client accepts the first attempt preview before receiving any durable stag
   t.after(() => controller.abort())
   const terminal = Promise.withResolvers()
   const turns = []
-  const text = wire('delta', { attempt: 1, fromByte: 0, delta: checkpoint.answer }) +
+  const text = wire('delta', { attempt: 1, fromByte: 0, delta: checkpoint.answer, response_locale: 'zh-CN' }) +
     wire('done', { seq: '1', status: 'completed', ...checkpoint })
   const fetch = t.mock.method(globalThis, 'fetch', async () =>
     new Response(bodyFrom(text), { headers: { 'Content-Type': 'text/event-stream' } }))
@@ -296,6 +318,82 @@ test('client accepts the first attempt preview before receiving any durable stag
     ['running', 1, checkpoint.answer], ['completed', 1, checkpoint.answer],
   ])
   assert.match(fetch.mock.calls[0].arguments[0], /\/events\?after=0$/)
+  assert.deepEqual(turns.map(turn => turn.response_locale), ['zh-CN', 'zh-CN'])
+})
+
+test('valid conflicting locales pause the stream for an authoritative turn refetch', { timeout: 5000 }, async (t) => {
+  const controller = new AbortController()
+  t.after(() => controller.abort())
+  const fallback = Promise.withResolvers()
+  const terminal = Promise.withResolvers()
+  const turns = []
+  const text = wire('delta', { attempt: 1, fromByte: 0, delta: '灯', response_locale: 'ja' }) +
+    wire('checkpoint', { seq: '1', ...checkpoint, response_locale: 'ko' })
+  const fetch = t.mock.method(globalThis, 'fetch', async () =>
+    new Response(bodyFrom(text), { headers: { 'Content-Type': 'text/event-stream' } }))
+  const client = stream.openExplorationTurnStream({
+    work: 'example-work', sessionId, readerId: 'reader-fixture', signal: controller.signal, turn: initial,
+    onConnection(connected) { if (!connected) fallback.resolve() },
+    onTurn: turn => turns.push(turn), onTerminal: terminal.resolve,
+  })
+  await fallback.promise
+  client.reconnect()
+  await Promise.resolve()
+  assert.equal(fetch.mock.callCount(), 1)
+  assert.deepEqual(turns.map(turn => [turn.response_locale, turn.answer]), [['ja', '灯'], ['ja', '']])
+  client.acceptSnapshot({ ...initial, ...checkpoint, seq: '1', status: 'completed', response_locale: 'ko' })
+  assert.equal((await terminal.promise).response_locale, 'ko')
+})
+
+for (const status of ['running', 'completed']) {
+  test(`a conflicting ${status} reset accepts a scoped read at its lower watermark`, { timeout: 5000 }, async (t) => {
+    const controller = new AbortController()
+    t.after(() => controller.abort())
+    const fallback = Promise.withResolvers()
+    const terminal = Promise.withResolvers()
+    const reconnected = Promise.withResolvers()
+    const turns = []
+    const cached = { ...initial, seq: '5', streamAttempt: 2, response_locale: 'ja' }
+    const reset = { ...cached, ...checkpoint, status, seq: '4', response_locale: 'ko' }
+    const text = wire(status === 'running' ? 'snapshot' : 'done', { seq: reset.seq, turn: reset })
+    const fetch = t.mock.method(globalThis, 'fetch', async (url, { headers }) => {
+      const after = new URL(url, browserUrl).searchParams.get('after')
+      assert.equal(headers['Last-Event-ID'], after)
+      if (after === '5') return new Response(bodyFrom(text), { headers: { 'Content-Type': 'text/event-stream' } })
+      reconnected.resolve(after)
+      return new Response(null, { status: 409 })
+    })
+    const client = stream.openExplorationTurnStream({
+      work: 'example-work', sessionId, readerId: 'reader-fixture', signal: controller.signal, turn: cached,
+      onConnection(connected) { if (!connected) fallback.resolve() },
+      onTurn: turn => turns.push(turn), onTerminal: terminal.resolve,
+    })
+    assert.equal(client.acceptSnapshot(reset), undefined, 'ordinary polls cannot rewind the cursor')
+    await fallback.promise
+    for (const invalid of [{ seq: '3' }, { streamAttempt: 1 }, { id: sessionId }]) {
+      assert.equal(client.acceptSnapshot({ ...reset, ...invalid }), undefined)
+    }
+    assert.deepEqual(turns, [])
+    assert.equal(fetch.mock.callCount(), 1)
+    assert.equal(client.acceptSnapshot(reset), true)
+    assert.deepEqual(turns, [reset])
+    if (status === 'running') assert.equal(await reconnected.promise, '4')
+    else assert.deepEqual(await terminal.promise, reset)
+  })
+}
+
+test('bulk session merges retain a conflicting turn until a fresh single-turn read can verify it', () => {
+  const cached = { ...initial, ...checkpoint, status: 'completed', seq: '5', response_locale: 'ja' }
+  const conflicting = { ...cached, seq: '4', answer: '다른 답변', response_locale: 'ko' }
+  const current = { sessionId, turns: [cached] }
+  const merged = stream.mergeExplorationSession(current, { ...current, turns: [conflicting] })
+  assert.equal(merged.turns[0], cached)
+  assert.deepEqual(merged.localeConflicts, [cached.id])
+  const repeated = stream.mergeExplorationSession(merged, { ...current, turns: [{ ...conflicting, response_locale: undefined }] })
+  assert.equal(repeated.turns[0], cached)
+  assert.equal(repeated.localeConflicts, merged.localeConflicts)
+  assert.equal(stream.authoritativeExplorationTurn(cached, conflicting), undefined)
+  assert.deepEqual(stream.authoritativeExplorationTurn(cached, { ...conflicting, seq: '5' }), { ...conflicting, seq: '5' })
 })
 
 test('client rejects malformed media across event types and rejects attempt zero previews', async (t) => {
@@ -429,14 +527,14 @@ test('new answers keep the prose and place streamed media only after its paragra
   assert.doesNotMatch(render(first), /阿澪/)
   const answer = '灯亮了。\r\n继续。\r\n\u0085\u2003\r\n她走进邮局。'
   const prose = render({ ...initial, answer })
-  assert.equal(prose, '<p>灯亮了。\n继续。</p><p>她走进邮局。</p>')
+  assert.equal(prose, '<p><span lang="zh-CN">灯亮了。\n继续。</span></p><p><span lang="zh-CN">她走进邮局。</span></p>')
   const complete = render({ ...first, answer, media: [null, media] })
   assert.ok(complete.startsWith(prose))
   assert.match(complete, /她走进邮局。.*阿澪/)
   const artifact = { kind: 'answer', title: '测试摘要', items: [{ label: '依据', text: first.answer, cardIds: ['source-one'] }] }
   const cards = [{ id: 'source-one', kind: 'scene', title: '邮局', href: '/work/example-work/scene/post' }]
   const withArtifact = render({ ...first, status: 'completed', artifact, cards, media: [] })
-  assert.match(withArtifact, /^<p>灯亮了。<\/p>/)
+  assert.match(withArtifact, /^<p><span lang="zh-CN">灯亮了。<\/span><\/p>/)
 })
 
 test('explicit work position survives an underlying chapter, and old positions are inferred', () => {
@@ -460,5 +558,5 @@ test('replayed terminal frames carry an optional artifact after interleaved pros
   const state = stream.applyExplorationStreamEvent(stream.explorationStreamState(initial), done)
   assert.deepEqual(state.turn.artifact, artifact)
   const html = renderToStaticMarkup(createElement(AnswerContent, { turn: state.turn, linkTo: href => href }))
-  assert.match(html, /灯亮了。<\/p><div class="wc-plates"[\s\S]*第 1 集 · 红邮筒[\s\S]*邮差走过来。[\s\S]*那天的时间线/)
+  assert.match(html, /灯亮了。<\/span><\/p><div class="wc-plates"[\s\S]*第 1 集 · 红邮筒[\s\S]*邮差走过来。[\s\S]*那天的时间线/)
 })

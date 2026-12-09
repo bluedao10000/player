@@ -123,6 +123,9 @@ var siteKnowledgeSchema string
 //go:embed 092_reader_position_languages.sql
 var readerPositionLanguagesSchema string
 
+//go:embed 093_exploration_response_locale.sql
+var explorationResponseLocaleSchema string
+
 func versions() []migration {
 	var steps []migration
 	for i := 1; i <= 48; i++ {
@@ -162,6 +165,7 @@ func versions() []migration {
 		migration{"090.sql", executeSQL(retireWorkbenchSchema)},
 		migration{"091.sql", executeSQL(siteKnowledgeSchema)},
 		migration{"092.sql", executeSQL(readerPositionLanguagesSchema)},
+		migration{"093.sql", executeSQL(explorationResponseLocaleSchema)},
 	)
 }
 

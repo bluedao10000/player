@@ -10,6 +10,8 @@ import { readerAuthAction, readerAuthActionAllowed } from './auth-path.server'
 
 const cookiePattern = /^(folio_reader|folio_flow)=([a-f0-9]{64}|)$/
 const eventsHeaderTimeout = 4500
+// Match the public knowledge routes in the ingress configuration.
+const publicKnowledgePath = /^\/api\/v1\/knowledge\/(?:discovery|works(?:\/[0-9a-fA-F-]{36})?|worlds(?:\/[a-z0-9-]+(?:\/(?:characters|chapters|scenes)\/[a-z0-9-]+)?)?)$/
 
 function gatewayFailure(status: number) {
   return new Response(null, { status, headers: { 'Cache-Control': 'no-store' } })
@@ -20,11 +22,10 @@ function relay(response: Response, headers: Headers) {
 }
 
 export async function publicKnowledge(request: Request, url: URL, contentOrigin: string, translations?: TranslationService) {
+  if (!publicKnowledgePath.test(url.pathname)) return gatewayFailure(404)
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
   }
-  // Encoded separators could be decoded by the upstream ingress before routing.
-  if (/%(?:2f|5c|25)|\/\//i.test(url.pathname)) return gatewayFailure(404)
   const selection = overlaySelectors(url, Boolean(translations))
   if (selection?.error !== undefined) return gatewayFailure(selection.error)
   if (translations && selection?.project) {

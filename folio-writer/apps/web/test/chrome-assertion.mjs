@@ -3,17 +3,19 @@ import { parse } from 'parse5'
 
 export function englishChrome(html) {
   const chrome = []
-  function inspect(node) {
+  function inspect(node, conversation = false) {
     if (['script', 'style', 'code'].includes(node.tagName)) return
     if (node.tagName === 'title' && node.parentNode?.tagName === 'head') return
     const attrs = Object.fromEntries((node.attrs ?? []).map(({ name, value }) => [name, value]))
+    conversation ||= attrs.class?.split(/\s+/).some(name => name === 'wc-answer' || name === 'exploration-turns')
     if ('data-source-text' in attrs && attrs.lang) return
+    if (conversation && attrs.lang) return
     if (node.tagName === 'button' && node.parentNode?.tagName === 'form' && attrs.name === 'to' && attrs.lang) return
     if (node.nodeName === '#text') chrome.push(node.value)
     for (const [name, value] of Object.entries(attrs)) {
       if (/^(alt|title|placeholder|aria-label|aria-description|aria-valuetext)$/.test(name)) chrome.push(value)
     }
-    for (const child of node.childNodes ?? []) inspect(child)
+    for (const child of node.childNodes ?? []) inspect(child, conversation)
   }
   inspect(parse(html, { scriptingEnabled: false }))
   const copy = chrome.join('\n')

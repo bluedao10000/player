@@ -217,7 +217,7 @@ test('an answer appears once when its entire text is present in the visible, cit
     { ...base, cards: [] },
     { ...timeline, artifact: { ...timeline.artifact, items: [rows[0], { ...rows[1], cardIds: ['missing'] }] } },
   ]) {
-    assert.ok(reading(turn).includes('<p class="exploration-answer">' + turn.answer + '</p>'))
+    assert.ok(reading(turn).includes('<p class="exploration-answer" lang="zh-CN">' + turn.answer + '</p>'))
   }
 })
 
@@ -309,10 +309,10 @@ test('English work chat labels stay separate from authored Chinese questions and
   const { englishChrome } = await import('./chrome-assertion.mjs')
   const turn = { answer: '一封寄丢的信。', cards: [], status: 'failed', question: '为什么？' }
   const html = renderToStaticMarkup(createElement(ReaderProvider, { view: { locale: 'en', localized: true } },
-    createElement(AnswerContent, { turn, linkTo: href => href }),
+    createElement('div', { className: 'wc-answer' }, createElement(AnswerContent, { turn, linkTo: href => href })),
     createElement(OutcomeAction, { turn, locked: false, onRetry() {} }),
   ))
-  assert.match(html, /lang="zh-CN" data-source-text="">一封寄丢的信/)
+  assert.match(html, /lang="zh-CN">一封寄丢的信/)
   assert.match(englishChrome(html), /Retry/)
 })
 

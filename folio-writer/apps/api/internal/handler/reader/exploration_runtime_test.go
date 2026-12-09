@@ -7,6 +7,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -121,6 +122,9 @@ func TestExplorationRuntimeHashAndProjection(t *testing.T) {
 	if input.requestHash() != (exploreInput{Question: "邮局？"}).requestHash() {
 		t.Fatal("the question hash did not normalize whitespace")
 	}
+	if input.requestHash() != (exploreInput{Question: input.Question, Locale: json.RawMessage(`"ja"`)}).requestHash() {
+		t.Fatal("locale changed the legacy request hash")
+	}
 	for _, changed := range []exploreInput{
 		{Question: "渡口？"}, {Question: "邮局？", Chapter: "night-courier"},
 		{Question: "邮局？", Scene: "unstamped-letter"}, {Question: "邮局？", AllowSpoilers: true},
@@ -187,6 +191,27 @@ func TestExplorationRuntimeHashAndProjection(t *testing.T) {
 	}
 }
 
+func TestExplorationRejectsInvalidLocaleBeforeWrites(t *testing.T) {
+	a := newExplorationTestAPI(t, true)
+	t.Setenv("FOLIO_READER_AI_QUOTA", "enabled")
+	for _, invalid := range []string{`""`, `" en"`, `"ja "`, `"EN"`, `"zh-cn"`, `"en-US"`, `"zh-Hans"`, `"fr"`, `null`, `false`, `0`, `[]`, `{}`} {
+		in := exploreInput{ID: eventID(), Question: "What arrived?", Locale: json.RawMessage(invalid)}
+		response := a.request("POST", "tidepost", in)
+		var problem map[string]string
+		if response.Code != 400 || json.Unmarshal(response.Body.Bytes(), &problem) != nil ||
+			problem["code"] != "invalid_locale" || problem["error"] != "Unsupported response language." {
+			t.Fatalf("locale %s: %d %s", invalid, response.Code, response.Body)
+		}
+	}
+	var sessions, turns, used int
+	if err := a.db.QueryRow(a.ctx, fixture.ExploreRuntimeSubmissionCounts, a.reader).Scan(&sessions, &turns); err != nil || sessions != 0 || turns != 0 {
+		t.Fatalf("invalid requests created sessions=%d turns=%d: %v", sessions, turns, err)
+	}
+	if err := a.db.QueryRow(a.ctx, fixture.ExploreRuntimeQuota, a.reader).Scan(&used); err != nil || used != 0 {
+		t.Fatalf("invalid requests reserved quota=%d: %v", used, err)
+	}
+}
+
 func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 	a := newExplorationTestAPI(t, true)
 	t.Setenv("FOLIO_READER_AI_QUOTA", "enabled")
@@ -197,7 +222,13 @@ func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 	var replies [2]*httptest.ResponseRecorder
 	var group sync.WaitGroup
 	for i := range replies {
-		group.Go(func() { replies[i] = a.request("POST", work+session, first) })
+		group.Go(func() {
+			in := first
+			if i == 1 {
+				in.Locale = json.RawMessage(`"zh"`)
+			}
+			replies[i] = a.request("POST", work+session, in)
+		})
 	}
 	group.Wait()
 	for _, response := range replies {
@@ -208,10 +239,17 @@ func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 		turn := state.Turns[0]
 		if state.Chapter != initial.Chapter || state.Scene != first.Scene ||
 			turn.Chapter != first.Chapter || turn.Scene != first.Scene || turn.AllowSpoilers == nil || !*turn.AllowSpoilers ||
-			turn.Media == nil || len(*turn.Media) != 0 || turn.Bindings == nil || turn.FollowUps == nil || turn.StreamVersion == nil || *turn.StreamVersion != 1 {
+			turn.Media == nil || len(*turn.Media) != 0 || turn.Bindings == nil || turn.FollowUps == nil || turn.StreamVersion == nil || *turn.StreamVersion != 1 ||
+			turn.ResponseLocale != "zh-CN" {
 			t.Fatalf("unexpected frozen response: %s", response.Body)
 		}
 	}
+	canonical := first
+	canonical.Locale = json.RawMessage(`"zh-CN"`)
+	exploreTestResponse(t, a.request("POST", work+session, canonical), 200)
+	conflict := first
+	conflict.Locale = json.RawMessage(`"en"`)
+	exploreTestResponse(t, a.request("POST", work+session, conflict), 409)
 	if state := a.state(t, first.ID); state.engine != "go_v1" || state.attempt != 0 ||
 		state.policy == nil || *state.policy != "companion-pack-v1" {
 		t.Fatalf("unexpected queued state: %+v", state)
@@ -233,7 +271,7 @@ func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 
 	runtime := NewExplorationRuntime(a.db, 1, nil)
 	job := explTestClaim(t, a, runtime)
-	if !job.AllowSpoilers || job.EffectiveScene != first.Scene || job.EffectiveChapter != first.Chapter || len(job.Members) < 2 {
+	if !job.AllowSpoilers || job.EffectiveScene != first.Scene || job.EffectiveChapter != first.Chapter || len(job.Members) < 2 || job.ResponseLocale != "zh-CN" {
 		t.Fatalf("unexpected effective scope: %+v", job)
 	}
 	turn := explTestExecution(t, a, runtime, job)
@@ -245,7 +283,7 @@ func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 	}
 
 	exploreTestResponse(t, a.request("POST", work+"/position"+session, exploreInput{Chapter: first.Chapter, Scene: first.Scene}), 200)
-	next := exploreInput{ID: eventID(), Question: "只聊我读过的地方"}
+	next := exploreInput{ID: eventID(), Question: "What happened in the part I read?", Locale: json.RawMessage(`"en"`)}
 	exploreTestResponse(t, a.request("POST", work+session, next), 200)
 	second := a.state(t, next.ID)
 	rows, err := a.db.Query(a.ctx, q.Exploration["History"], second.run)
@@ -258,7 +296,8 @@ func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 	}
 	exploreTestResponse(t, a.request("POST", work+"/position"+session, exploreInput{Chapter: "last-ferry"}), 200)
 	snap := exploreTestResponse(t, a.request("POST", work+session, next), 200)
-	if snap.Chapter != "last-ferry" || snap.Turns[1].Chapter != first.Chapter || snap.Turns[1].Scene != first.Scene {
+	if snap.Chapter != "last-ferry" || snap.Turns[1].Chapter != first.Chapter || snap.Turns[1].Scene != first.Scene ||
+		snap.Turns[0].ResponseLocale != "zh-CN" || snap.Turns[1].ResponseLocale != "en" {
 		t.Fatalf("replay used the latest position: %+v", snap)
 	}
 }
@@ -358,9 +397,104 @@ func TestExplorationRuntimeUpgradeLegacyNullRows(t *testing.T) {
 		t.Fatalf("legacy snapshot changed: %+v", first)
 	}
 	exploreTestResponse(t, a.request("POST", path, exploreInput{ID: id, Question: "改过的问题"}), 409)
+	exploreTestResponse(t, a.request("POST", path, exploreInput{ID: id, Question: "历史问题", Locale: json.RawMessage(`"zh"`)}), 200)
+	exploreTestResponse(t, a.request("POST", path, exploreInput{ID: id, Question: "历史问题", Locale: json.RawMessage(`"ja"`)}), 409)
 	exploreTestResponse(t, a.request("POST", path, exploreInput{ID: id, Question: "历史问题", AllowSpoilers: true}), 409)
 	exploreTestResponse(t, a.request("POST", path, exploreInput{ID: spoilerID, Question: "全集问题", AllowSpoilers: true}), 200)
 	exploreTestResponse(t, a.request("POST", path, exploreInput{ID: spoilerID, Question: "全集问题"}), 409)
+}
+
+func TestExplorationResponseLocaleUpgradeFrom092(t *testing.T) {
+	a := newExplorationTestAPI(t, true)
+	initial := exploreTestResponse(t, a.request("GET", "tidepost", exploreInput{}), 200)
+	version, chapter, err := domain.ResolveVersion(a.ctx, a.db, "tidepost", initial.Chapter, initial.Scene)
+	if err != nil {
+		t.Fatal(err)
+	}
+	a.exec(t, fixture.DropExploreResponseLocale)
+	a.exec(t, fixture.Forget093)
+	id := eventID()
+	a.exec(t, fixture.InsertLegacyExploreTurn, a.reader, initial.SessionID, id, version, "历史问题", chapter, initial.Scene, "历史答复", "")
+	for range 2 {
+		upgraded, err := database.Open(a.ctx)
+		if err != nil {
+			t.Fatal(err)
+		}
+		upgraded.Close()
+	}
+	snapshot := exploreTestResponse(t, a.request("GET", "tidepost?session="+initial.SessionID, exploreInput{}), 200)
+	if len(snapshot.Turns) != 1 || snapshot.Turns[0].ResponseLocale != "zh-CN" || snapshot.Turns[0].Answer != "历史答复" {
+		t.Fatalf("legacy answer changed: %+v", snapshot)
+	}
+}
+
+func TestExplorationLocaleRestrictedReaderRole(t *testing.T) {
+	a := newExplorationTestAPI(t, true)
+	var grants bool
+	if err := a.db.QueryRow(a.ctx, fixture.CompanionRolePermissions).Scan(&grants); errors.Is(err, pgx.ErrNoRows) {
+		t.Skip("create reader_app in the isolated PostgreSQL cluster for this check")
+	} else if err != nil || !grants {
+		t.Fatalf("migration reader_app grants: %t, %v", grants, err)
+	}
+	initial := exploreTestResponse(t, a.request("GET", "tidepost", exploreInput{}), 200)
+	a.exec(t, fixture.DropExploreResponseLocale)
+	a.exec(t, fixture.Forget093)
+	a.exec(t, fixture.GrantRestrictedReaderFixture)
+	upgraded, err := database.Open(a.ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	upgraded.Close()
+
+	config, err := pgxpool.ParseConfig(os.Getenv("DATABASE_URL"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	config.AfterConnect = func(ctx context.Context, conn *pgx.Conn) error {
+		_, err := conn.Exec(ctx, fixture.SetRestrictedReaderRole)
+		return err
+	}
+	a.db, err = pgxpool.NewWithConfig(a.ctx, config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(a.db.Close)
+	if err := a.db.QueryRow(a.ctx, fixture.RestrictedReaderFixtureActive).Scan(&grants); err != nil || !grants {
+		t.Fatalf("expected a column-scoped reader_app connection: %t, %v", grants, err)
+	}
+	a.router = gin.New()
+	Routes(a.router, a.db)
+	path := "tidepost?session=" + initial.SessionID
+	input := exploreInput{ID: eventID(), Question: "誰が来ましたか？", Locale: json.RawMessage(`"ja"`)}
+	for _, method := range []string{http.MethodPost, http.MethodGet} {
+		snapshot := exploreTestResponse(t, a.request(method, path, input), 200)
+		if len(snapshot.Turns) != 1 || snapshot.Turns[0].ID != input.ID || snapshot.Turns[0].ResponseLocale != "ja" {
+			t.Fatalf("%s under reader_app returned %+v", method, snapshot)
+		}
+	}
+	job := explTestClaim(t, a, NewExplorationRuntime(a.db, 1, nil))
+	if job.ClientID != input.ID || job.ResponseLocale != "ja" {
+		t.Fatalf("claim under reader_app returned %+v", job)
+	}
+	for _, revision := range []int64{1, 2} {
+		a.exec(t, q.SavePosition, a.reader, "/story/night-courier", "Title", "Work", 0, "", "Excerpt", revision, "en", "ja", "ko")
+	}
+	var state json.RawMessage
+	if err := a.db.QueryRow(a.ctx, q.State, a.reader, "").Scan(&state); err != nil {
+		t.Fatal(err)
+	}
+	var library struct {
+		Positions []struct {
+			RecordedAt                       int64
+			TitleLang, WorkLang, ExcerptLang string
+		}
+	}
+	if err := json.Unmarshal(state, &library); err != nil || len(library.Positions) != 1 {
+		t.Fatalf("position state under reader_app: %s (%v)", state, err)
+	}
+	if pos := library.Positions[0]; pos.RecordedAt != 2 || pos.TitleLang != "en" || pos.WorkLang != "ja" || pos.ExcerptLang != "ko" {
+		t.Fatalf("position upsert under reader_app returned %+v", pos)
+	}
 }
 
 func TestExplorationRuntimeFrozenAcceptance(t *testing.T) {

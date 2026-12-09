@@ -29,6 +29,7 @@ async function withReaderApi(overrides, verify) {
       SITE_URL: undefined,
       GLOBAL_IMAGE_ORIGIN: undefined,
       GLOBAL_CONTENT_API_URL: undefined,
+      READER_PUBLIC_ORIGIN: undefined,
       FOLIO_GLOBAL_PUBLIC_ONLY: 'false',
       FOLIO_GLOBAL_READER: 'false',
       READER_API_TRUSTED_PROXY_IP: undefined,
@@ -69,10 +70,15 @@ async function withReaderApi(overrides, verify) {
 
 test('built Node entry serves health, domestic and mixed sitemap routes, and bundled Global WebP', async t => {
   const seen = []
+  let sitemapAvailable = true
   const fixture = createServer((request, response) => {
     seen.push(request.url)
     if (request.url !== '/api/v1/knowledge/sitemap-entries') {
       response.writeHead(404).end()
+      return
+    }
+    if (!sitemapAvailable) {
+      response.writeHead(503).end()
       return
     }
     response.setHeader('Content-Type', 'application/json').end(JSON.stringify({
@@ -83,7 +89,7 @@ test('built Node entry serves health, domestic and mixed sitemap routes, and bun
   t.after(() => new Promise(resolve => fixture.close(resolve)))
   const knowledge = 'http://' + host + ':' + upstreamPort
 
-  await withReaderApi({ SITE_URL: 'http://reader.example', KNOWLEDGE_API_URL: knowledge }, async url => {
+  await withReaderApi({ NODE_ENV: 'development', SITE_URL: 'http://reader.example', KNOWLEDGE_API_URL: knowledge }, async url => {
     const domestic = await fetch(url + '/sitemap.xml')
     assert.equal(domestic.status, 200)
     assert.equal(domestic.headers.get('Cache-Control'), 'public, max-age=300')
@@ -94,9 +100,52 @@ test('built Node entry serves health, domestic and mixed sitemap routes, and bun
     assert.equal((await fetch(url + imagePath)).status, 404)
   })
 
+  await withReaderApi({ NODE_ENV: 'production', SITE_URL: 'https://reader.example', KNOWLEDGE_API_URL: knowledge }, async url => {
+    const calls = seen.length
+    for (const path of ['/sitemap.xml', '/robots.txt']) {
+      for (const method of ['GET', 'HEAD']) {
+        const result = await fetch(url + path, { method })
+        assert.equal(result.status, 503)
+        assert.equal(result.headers.get('Cache-Control'), 'no-store')
+        if (method === 'HEAD') assert.equal(result.body, null)
+        else assert.doesNotMatch(await result.text(), /folio\.example|reader\.example/)
+      }
+    }
+    assert.equal(seen.length, calls)
+  })
+
   await withReaderApi({
-    SITE_URL: 'https://reader.example', FOLIO_GLOBAL_PUBLIC_ONLY: 'true', KNOWLEDGE_API_URL: knowledge,
+    NODE_ENV: 'production', SITE_URL: 'https://reader.example', READER_PUBLIC_ORIGIN: 'https://CATALOG.example:443/', KNOWLEDGE_API_URL: knowledge,
   }, async url => {
+    const sitemap = await fetch(url + '/sitemap.xml')
+    assert.equal(sitemap.status, 200)
+    assert.match(sitemap.headers.get('Content-Type'), /^application\/xml/)
+    assert.deepEqual([...((await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g))].map(([, loc]) => loc),
+      ['/', '/works', '/characters', '/stories', '/work/cowboy-bebop'].map(path => 'https://catalog.example' + path))
+    const head = await fetch(url + '/sitemap.xml', { method: 'HEAD' })
+    assert.equal(head.status, 200)
+    assert.equal(head.headers.get('Cache-Control'), sitemap.headers.get('Cache-Control'))
+    assert.equal(head.headers.get('Content-Type'), sitemap.headers.get('Content-Type'))
+    assert.equal(head.body, null)
+    assert.match(await (await fetch(url + '/robots.txt')).text(), /Sitemap: https:\/\/catalog.example\/sitemap.xml/)
+    assert.equal((await fetch(url + '/api/v1/knowledge/sitemap-entries')).status, 404)
+    sitemapAvailable = false
+    for (const method of ['GET', 'HEAD']) {
+      const failure = await fetch(url + '/sitemap.xml', { method })
+      assert.equal(failure.status, 503)
+      assert.equal(failure.headers.get('Cache-Control'), 'no-store')
+      assert.equal(failure.headers.get('Retry-After'), '60')
+      if (method === 'HEAD') assert.equal(failure.body, null)
+      else assert.match(await failure.text(), /temporarily unavailable/)
+    }
+  })
+
+  await withReaderApi({
+    NODE_ENV: 'production', SITE_URL: 'https://reader.example', FOLIO_GLOBAL_PUBLIC_ONLY: 'true', KNOWLEDGE_API_URL: knowledge,
+  }, async url => {
+    const robots = await fetch(url + '/robots.txt')
+    assert.equal(robots.status, 200)
+    assert.match(await robots.text(), /Sitemap: https:\/\/reader\.example\/en\/sitemap.xml/)
     const image = await fetch(url + imagePath)
     assert.equal(image.status, 200)
     assert.equal(image.headers.get('Content-Type'), 'image/webp')
@@ -107,7 +156,7 @@ test('built Node entry serves health, domestic and mixed sitemap routes, and bun
     assert.equal(head.headers.get('Content-Type'), 'image/webp')
     assert.equal(head.body, null)
   })
-  assert.deepEqual(seen, Array(2).fill('/api/v1/knowledge/sitemap-entries'))
+  assert.deepEqual(seen, Array(6).fill('/api/v1/knowledge/sitemap-entries'))
 })
 
 test('Worker forwards percent-encoded Unicode branch memory history through the built Node gateway', async t => {

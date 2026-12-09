@@ -184,7 +184,8 @@ func TestExplorationStreamReplayAndStop(t *testing.T) {
 	remote := httptest.NewServer(replicaRouter)
 	t.Cleanup(remote.Close)
 
-	id := a.submit(t, session)
+	id := eventID()
+	exploreTestResponse(t, a.request("POST", work+query, exploreInput{ID: id, Question: "何が届いた？", Locale: json.RawMessage(`"ja"`)}), 200)
 	job := explTestClaim(t, a, owner)
 	run := explTestExecution(t, a, owner, job)
 	run.stream = &owner.stream
@@ -228,7 +229,9 @@ func TestExplorationStreamReplayAndStop(t *testing.T) {
 		t.Fatal(err)
 	}
 	explTestWait(t, notice.wakeup)
-	live.event(t, "stage", "1")
+	if stage := live.event(t, "stage", "1"); stage["response_locale"] != nil {
+		t.Fatalf("unexpected locale on stage: %v", stage)
+	}
 	cross.event(t, "stage", "1")
 	receipt, err := run.BeginTool("get_context", "第一幕")
 	if err != nil {
@@ -243,7 +246,8 @@ func TestExplorationStreamReplayAndStop(t *testing.T) {
 		t.Fatalf("unexpected tool result: %v", tool)
 	}
 	run.EmitPreview(card.Text, 0)
-	if preview := live.event(t, "delta", ""); preview["delta"] != card.Text || preview["attempt"] != float64(1) {
+	if preview := live.event(t, "delta", ""); preview["delta"] != card.Text || preview["attempt"] != float64(1) ||
+		preview["fromByte"] != float64(0) || preview["response_locale"] != "ja" {
 		t.Fatalf("unexpected preview: %v", preview)
 	}
 	presentation := &CompanionPresentation{
@@ -256,33 +260,41 @@ func TestExplorationStreamReplayAndStop(t *testing.T) {
 	if err := run.Publish(card.Text, []domain.Card{card}, presentation); err != nil {
 		t.Fatal(err)
 	}
-	if checkpoint := live.event(t, "checkpoint", "4"); checkpoint["answer"] != card.Text {
+	if checkpoint := live.event(t, "checkpoint", "4"); checkpoint["answer"] != card.Text || checkpoint["response_locale"] != "ja" {
 		t.Fatalf("unexpected checkpoint: %v", checkpoint)
 	}
-	live.event(t, "media", "5")
+	if media := live.event(t, "media", "5"); media["response_locale"] != nil {
+		t.Fatalf("unexpected locale on media: %v", media)
+	}
 	if err := run.finish(a.ctx, TurnResult{Outcome: "local_answer", AnswerStatus: "full"}); err != nil {
 		t.Fatal(err)
 	}
-	if done := live.event(t, "done", "6"); done["answer"] != card.Text || done["status"] != "completed" {
+	if done := live.event(t, "done", "6"); done["answer"] != card.Text || done["status"] != "completed" || done["response_locale"] != "ja" {
 		t.Fatalf("unexpected terminal event: %v", done)
 	}
 	live.eof(t)
 	cross.event(t, "tool", "2")
 	cross.event(t, "tool", "3")
-	cross.event(t, "checkpoint", "4")
+	if checkpoint := cross.event(t, "checkpoint", "4"); checkpoint["response_locale"] != "ja" {
+		t.Fatalf("missing locale on replica: %v", checkpoint)
+	}
 	cross.event(t, "media", "5")
 	cross.event(t, "done", "6")
 	cross.eof(t)
 
 	replay := get(remote.URL, "&after=0", "4", 200)
 	replay.event(t, "media", "5")
-	replay.event(t, "done", "6")
+	if done := replay.event(t, "done", "6"); done["response_locale"] != "ja" {
+		t.Fatalf("missing locale on replay: %v", done)
+	}
 	replay.eof(t)
 	replay = get(remote.URL, "&after=5", "", 200)
 	replay.event(t, "done", "6")
 	replay.eof(t)
 	replay = get(remote.URL, "&after=6", "", 200)
-	replay.event(t, "done", "")
+	if frame := replay.event(t, "done", ""); frame["turn"].(map[string]any)["response_locale"] != "ja" {
+		t.Fatalf("unexpected terminal snapshot: %v", frame)
+	}
 	replay.eof(t)
 	var kinds []string
 	if err := a.db.QueryRow(a.ctx, fixture.ExploreStreamKinds, job.Run).Scan(&kinds); err != nil ||
@@ -291,7 +303,7 @@ func TestExplorationStreamReplayAndStop(t *testing.T) {
 	}
 	a.exec(t, fixture.ExploreStreamDeleteEvents, job.Run)
 	replay = get(remote.URL, "&after=1", "", 200)
-	if frame := replay.event(t, "done", "6"); frame["turn"] == nil {
+	if frame := replay.event(t, "done", "6"); frame["turn"].(map[string]any)["response_locale"] != "ja" {
 		t.Fatalf("missing authoritative fallback: %+v", frame)
 	}
 	replay.eof(t)
@@ -300,8 +312,13 @@ func TestExplorationStreamReplayAndStop(t *testing.T) {
 	stoppedRun := explTestExecution(t, a, owner, explTestClaim(t, a, owner))
 	stoppedStream := openTestExploreStream(t, remote.URL+"/api/v1/reader/exploration/"+work+"/turns/"+stopped+"/events"+query,
 		a.token, a.reader, "", 200)
-	exploreTestResponse(t, a.request("POST", work+"/interrupt"+query, exploreInput{ID: stopped}), 200)
-	stoppedStream.event(t, "interrupted", "1")
+	stoppedState := exploreTestResponse(t, a.request("POST", work+"/interrupt"+query, exploreInput{ID: stopped}), 200)
+	if stoppedState.Turns[0].ResponseLocale != "ja" || stoppedState.Turns[1].ResponseLocale != "zh-CN" {
+		t.Fatalf("unexpected interrupt state: %+v", stoppedState)
+	}
+	if event := stoppedStream.event(t, "interrupted", "1"); event["response_locale"] != "zh-CN" {
+		t.Fatalf("unexpected interrupt event: %v", event)
+	}
 	stoppedStream.eof(t)
 	if err := stoppedRun.Publish("late", nil, nil); !errors.Is(err, ErrExplorationLeaseLost) {
 		t.Fatalf("late checkpoint after Stop: %v", err)
@@ -316,33 +333,34 @@ func TestExplorationStreamReplayAndStop(t *testing.T) {
 	a.exec(t, q.GoRecoverLost)
 	lostStream := openTestExploreStream(t, remote.URL+"/api/v1/reader/exploration/"+work+"/turns/"+lost+"/events"+query,
 		a.token, a.reader, "1", 200)
-	if event := lostStream.event(t, "failed", "2"); event["errorCode"] != "worker_lost" || event["answer"] != card.Text {
+	if event := lostStream.event(t, "failed", "2"); event["errorCode"] != "worker_lost" || event["answer"] != card.Text || event["response_locale"] != "zh-CN" {
 		t.Fatalf("lost worker did not preserve the checkpoint: %v", event)
 	}
 	lostStream.eof(t)
 
-	read := func(id string, wantVersion bool) {
+	read := func(id, locale string, wantVersion bool) {
 		t.Helper()
 		response := a.request("GET", work+"/turns/"+id+query, exploreInput{})
 		var data struct{ Turn exploreTurn }
 		if response.Code != 200 || response.Header().Get("Cache-Control") != "private, no-store" ||
-			json.Unmarshal(response.Body.Bytes(), &data) != nil || data.Turn.ID != id ||
+			json.Unmarshal(response.Body.Bytes(), &data) != nil || data.Turn.ID != id || data.Turn.ResponseLocale != locale ||
 			(wantVersion && (data.Turn.StreamVersion == nil || *data.Turn.StreamVersion != 1)) ||
 			(!wantVersion && data.Turn.StreamVersion != nil) {
 			t.Fatalf("unexpected turn snapshot %d: %s", response.Code, response.Body)
 		}
 	}
-	read(id, true)
+	read(id, "ja", true)
 	for _, disabled := range []string{"0", " FaLsE \t"} {
 		t.Setenv("FOLIO_EXPLORATION_STREAM_ENABLED", disabled)
 		get(local.URL, "", "", 409)
+		read(id, "ja", true)
 	}
 	t.Setenv("FOLIO_EXPLORATION_STREAM_ENABLED", "")
 	historical := eventID()
 	a.exec(t, fixture.InsertLegacyExploreTurn, a.reader, session, historical, job.Version, "旧问题", job.Chapter,
 		job.Scene, "旧回答。", "")
 	for _, legacyID := range []string{historical} {
-		read(legacyID, false)
+		read(legacyID, "zh-CN", false)
 		legacyStream := openTestExploreStream(t, local.URL+"/api/v1/reader/exploration/"+work+"/turns/"+legacyID+"/events"+query,
 			a.token, a.reader, "", 409)
 		if data, _ := io.ReadAll(legacyStream.reader); !strings.Contains(string(data), "stream_unavailable") {
@@ -419,7 +437,10 @@ func TestExplorationStreamTakeoverDiscardsStalePreviews(t *testing.T) {
 	t.Setenv("FOLIO_EXPLORATION_STREAM_ENABLED", "1")
 	const work = "tidepost"
 	session := exploreTestResponse(t, a.request("GET", work, exploreInput{}), 200).SessionID
-	id := a.submit(t, session)
+	id := eventID()
+	exploreTestResponse(t, a.request("POST", work+"?session="+session, exploreInput{
+		ID: id, Question: "무엇이 도착했어?", Locale: json.RawMessage(`"ko"`),
+	}), 200)
 	first := NewExplorationRuntime(a.db, 1, nil)
 	old := explTestExecution(t, a, first, explTestClaim(t, a, first))
 
@@ -440,7 +461,7 @@ func TestExplorationStreamTakeoverDiscardsStalePreviews(t *testing.T) {
 	assertAttempt := func(snapshot map[string]any, attempt int) {
 		t.Helper()
 		turn, ok := snapshot["turn"].(map[string]any)
-		if !ok || turn["streamAttempt"] != float64(attempt) {
+		if !ok || turn["streamAttempt"] != float64(attempt) || turn["response_locale"] != "ko" {
 			t.Fatalf("snapshot did not identify attempt %d: %v", attempt, snapshot)
 		}
 	}
@@ -467,13 +488,13 @@ func TestExplorationStreamTakeoverDiscardsStalePreviews(t *testing.T) {
 	t.Cleanup(func() { cancel(); next.workers.Wait() })
 	next.claim(ctx)
 	current := explTestWait(t, started)
-	if current.Job.Run != old.Job.Run || current.Job.Attempt != 2 {
+	if current.Job.Run != old.Job.Run || current.Job.Attempt != 2 || current.Job.ResponseLocale != "ko" {
 		t.Fatalf("unexpected takeover job: %+v", current.Job)
 	}
 	explTestWait(t, local.wakeup)
 	old.EmitPreview("迟到的预览", 0)
 	current.EmitPreview("新预览", 0)
-	if preview := live.event(t, "delta", ""); preview["attempt"] != float64(2) || preview["delta"] != "新预览" {
+	if preview := live.event(t, "delta", ""); preview["attempt"] != float64(2) || preview["delta"] != "新预览" || preview["response_locale"] != "ko" {
 		t.Fatalf("unexpected takeover preview: %v", preview)
 	}
 	wait, stop := context.WithTimeout(a.ctx, time.Second)

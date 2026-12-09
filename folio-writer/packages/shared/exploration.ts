@@ -1,4 +1,15 @@
 export type ExplorationContextKind = 'work' | 'chapter' | 'scene'
+export type ExplorationResponseLocale = 'en' | 'zh-CN' | 'ja' | 'ko'
+
+export function explorationResponseLocale(value: unknown): ExplorationResponseLocale | undefined {
+  switch (value) {
+    case 'en':
+    case 'zh-CN':
+    case 'ja':
+    case 'ko':
+      return value
+  }
+}
 
 export type ExplorationPosition = {
   chapter: string
@@ -42,6 +53,7 @@ export type ExplorationCard = {
 export type ExplorationQuestion = ExplorationPosition & {
   id: string
   question: string
+  locale?: ExplorationResponseLocale | 'zh'
 }
 
 export type ExplorationArtifact = {
@@ -116,7 +128,8 @@ export type CompanionPresentation = {
   followUps: string[]
 }
 
-export type ExplorationTurn = ExplorationQuestion & {
+export type ExplorationTurn = Omit<ExplorationQuestion, 'locale'> & {
+  response_locale?: ExplorationResponseLocale
   artifact?: ExplorationArtifact
   research?: ExplorationResearch[]
   process?: ExplorationProcess[]
@@ -144,7 +157,9 @@ export function latestCompletedExplorationTurn(turns: readonly ExplorationTurn[]
   return undefined
 }
 
-export type ExplorationStreamDeltaEvent = { type: 'delta'; delta: string; attempt: number; fromByte: number }
+export type ExplorationStreamDeltaEvent = {
+  type: 'delta'; delta: string; attempt: number; fromByte: number; response_locale?: ExplorationResponseLocale
+}
 export type ExplorationStreamStageEvent = {
   type: 'stage'; seq: string; id: string; stage: ExplorationStage; attempt: number
 }
@@ -154,6 +169,7 @@ export type ExplorationStreamToolEvent = {
 }
 export type ExplorationStreamCheckpointEvent = CompanionPresentation & {
   type: 'checkpoint'; seq: string; answer: string; cards: ExplorationCard[]
+  response_locale?: ExplorationResponseLocale
 }
 export type ExplorationStreamMediaEvent = { type: 'media'; seq: string; media: ExplorationMedia[] }
 type TerminalTurn = ExplorationTurn & { status: Exclude<ExplorationTurn['status'], 'running'> }

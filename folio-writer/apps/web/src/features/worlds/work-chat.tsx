@@ -7,7 +7,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { worldScene, type WorldOverview, type ChapterCard, type SceneCard, type SceneDetail } from '@anime/shared/knowledge'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { brandMark } from '../../lib/brand'
-import { latestCompletedExplorationTurn, explorationPosition, type ExplorationPosition, type ExplorationQuestion, type ExplorationTurn } from '@anime/shared/exploration'
+import { latestCompletedExplorationTurn, explorationPosition, explorationResponseLocale, type ExplorationPosition, type ExplorationQuestion, type ExplorationTurn } from '@anime/shared/exploration'
 import { ReadingStatistics } from '../analytics/preferences'
 import { Layout } from '../post/design'
 import { Icon } from '../post/icons'
@@ -363,7 +363,7 @@ export function WorkChat({
                               <path d="M9 10l-5 5 5 5" />
                               <path d="M20 4v7a4 4 0 0 1-4 4H4" />
                             </svg>
-                            <span><SourceText>{q}</SourceText></span>
+                            <span lang={explorationResponseLocale(turn.response_locale) ?? 'zh-CN'}>{q}</span>
                           </button>
                         ))}
                       </GlideMenu>

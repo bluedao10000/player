@@ -5,8 +5,7 @@ import { readerAuthAction, readerAuthPrefix } from './features/reader/auth-path.
 import { authRequest } from './features/reader/proxy.server'
 import { billingNotification } from './features/reader/billing.server'
 import { landing } from './features/seo/landing.server'
-import { sitemap } from './features/seo/sitemap.server'
-import { siteOrigin } from './site'
+import { robots, sitemap } from './features/seo/domestic-sitemap.server'
 import { createReaderApiHandler } from './reader-api-handler'
 import { parseReaderApiSettings } from './features/global/site.server'
 
@@ -24,8 +23,8 @@ function domesticFallback(request: Request) {
   if (pathname === '/' || /^\/(?:works|characters|stories)\/?$/.test(pathname) || /^\/(?:work|story|character)\//.test(pathname))
     return read ? landing(url) : allowed('GET, HEAD')
   if (pathname === '/robots.txt')
-    return read ? new Response(`User-agent: *\nAllow: /\n\nSitemap: ${siteOrigin}/sitemap.xml\n`) : allowed('GET, HEAD')
-  if (pathname === '/sitemap.xml') return read ? sitemap() : allowed('GET, HEAD')
+    return read ? robots(request.method === 'HEAD') : allowed('GET, HEAD')
+  if (pathname === '/sitemap.xml') return read ? sitemap(request.method === 'HEAD') : allowed('GET, HEAD')
   if (pathname === '/api/billing/alipay/notify')
     return post ? billingNotification(request) : allowed('POST')
   if (pathname.startsWith(readerAuthPrefix))

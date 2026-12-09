@@ -87,6 +87,8 @@ var (
 	ExpireExploreRuntimeLease           = exploration_runtimeQueries["ExpireExploreRuntimeLease"]
 	ExploreRuntimeReceipt               = exploration_runtimeQueries["ExploreRuntimeReceipt"]
 	ExploreRuntimeQuota                 = exploration_runtimeQueries["ExploreRuntimeQuota"]
+	ExploreRuntimeSubmissionCounts      = exploration_runtimeQueries["ExploreRuntimeSubmissionCounts"]
+	SetExploreQuotedPassage             = exploration_runtimeQueries["SetExploreQuotedPassage"]
 	SingleFreeCredit                    = exploration_runtimeQueries["SingleFreeCredit"]
 	ExploreRuntimeProgressReceipt       = exploration_runtimeQueries["ExploreRuntimeProgressReceipt"]
 	ExploreRuntimeAbandonedPresentation = exploration_runtimeQueries["ExploreRuntimeAbandonedPresentation"]
@@ -111,6 +113,9 @@ var (
 	InsertStoryBranchSource             = exploration_runtimeQueries["InsertStoryBranchSource"]
 	RemoveCompanionPacksMigration       = exploration_runtimeQueries["RemoveCompanionPacksMigration"]
 	CompanionRolePermissions            = exploration_runtimeQueries["CompanionRolePermissions"]
+	GrantRestrictedReaderFixture        = exploration_runtimeQueries["GrantRestrictedReaderFixture"]
+	RestrictedReaderFixtureActive       = exploration_runtimeQueries["RestrictedReaderFixtureActive"]
+	SetRestrictedReaderRole             = exploration_runtimeQueries["SetRestrictedReaderRole"]
 )
 
 //go:embed global_payment.queries
@@ -169,11 +174,13 @@ var migrationsSource string
 var migrationsQueries = resources.Statements(migrationsSource)
 
 var (
-	BackupAttemptDefinition = migrationsQueries["BackupAttemptDefinition"]
-	DropBackupAttempts      = migrationsQueries["DropBackupAttempts"]
-	AppliedAt049            = migrationsQueries["AppliedAt049"]
-	Forget049               = migrationsQueries["Forget049"]
-	Count049                = migrationsQueries["Count049"]
+	BackupAttemptDefinition   = migrationsQueries["BackupAttemptDefinition"]
+	DropBackupAttempts        = migrationsQueries["DropBackupAttempts"]
+	AppliedAt049              = migrationsQueries["AppliedAt049"]
+	Forget049                 = migrationsQueries["Forget049"]
+	Count049                  = migrationsQueries["Count049"]
+	DropExploreResponseLocale = migrationsQueries["DropExploreResponseLocale"]
+	Forget093                 = migrationsQueries["Forget093"]
 )
 
 //go:embed ops.queries

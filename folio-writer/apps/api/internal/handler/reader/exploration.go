@@ -20,13 +20,34 @@ import (
 )
 
 type exploreInput struct {
-	ID            string `json:"id"`
-	Question      string `json:"question"`
-	Chapter       string `json:"chapter"`
-	Scene         string `json:"scene"`
-	AllowSpoilers bool   `json:"allowSpoilers"`
-	ContextKind   string `json:"contextKind,omitempty"`
+	ID            string          `json:"id"`
+	Question      string          `json:"question"`
+	Chapter       string          `json:"chapter"`
+	Scene         string          `json:"scene"`
+	AllowSpoilers bool            `json:"allowSpoilers"`
+	ContextKind   string          `json:"contextKind,omitempty"`
+	Locale        json.RawMessage `json:"locale,omitempty"`
 }
+
+// An empty result denotes an explicitly unsupported request value.
+func explorationResponseLocale(raw json.RawMessage) string {
+	if len(raw) == 0 {
+		return domain.DefaultResponseLocale
+	}
+	var locale string
+	if json.Unmarshal(raw, &locale) != nil {
+		return ""
+	}
+	switch locale {
+	case "zh", domain.DefaultResponseLocale:
+		return domain.DefaultResponseLocale
+	case "en", "ja", "ko":
+		return locale
+	default:
+		return ""
+	}
+}
+
 type MediaPerson = domain.MediaPerson
 type ExplorationMedia = domain.ExplorationMedia
 
@@ -54,30 +75,31 @@ func (in exploreInput) requestHash() [sha256.Size]byte {
 }
 
 type exploreTurn struct {
-	ID            string              `json:"id"`
-	Question      string              `json:"question"`
-	Status        string              `json:"status"`
-	Answer        string              `json:"answer"`
-	AnswerStatus  *string             `json:"answerStatus,omitempty"`
-	Cards         json.RawMessage     `json:"cards"`
-	Chapter       string              `json:"chapter"`
-	Scene         string              `json:"scene"`
-	Revision      *int                `json:"revision,omitempty"`
-	LastTool      *string             `json:"lastTool,omitempty"`
-	Artifact      json.RawMessage     `json:"artifact,omitempty"`
-	Research      json.RawMessage     `json:"research,omitempty"`
-	Process       json.RawMessage     `json:"process,omitempty"`
-	Outcome       *string             `json:"outcome,omitempty"`
-	ErrorCode     *string             `json:"errorCode,omitempty"`
-	UsedWeb       *bool               `json:"usedWeb,omitempty"`
-	AllowSpoilers *bool               `json:"allowSpoilers,omitempty"`
-	Seq           *string             `json:"seq,omitempty"`
-	Media         *[]ExplorationMedia `json:"media,omitempty"`
-	Bindings      *[]AnswerBinding    `json:"bindings,omitempty"`
-	FollowUps     *[]string           `json:"followUps,omitempty"`
-	StreamVersion *int                `json:"streamVersion,omitempty"`
-	StreamAttempt *int                `json:"streamAttempt,omitempty"`
-	ContextKind   *string             `json:"contextKind,omitempty"`
+	ID             string              `json:"id"`
+	Question       string              `json:"question"`
+	Status         string              `json:"status"`
+	Answer         string              `json:"answer"`
+	AnswerStatus   *string             `json:"answerStatus,omitempty"`
+	Cards          json.RawMessage     `json:"cards"`
+	Chapter        string              `json:"chapter"`
+	Scene          string              `json:"scene"`
+	Revision       *int                `json:"revision,omitempty"`
+	LastTool       *string             `json:"lastTool,omitempty"`
+	Artifact       json.RawMessage     `json:"artifact,omitempty"`
+	Research       json.RawMessage     `json:"research,omitempty"`
+	Process        json.RawMessage     `json:"process,omitempty"`
+	Outcome        *string             `json:"outcome,omitempty"`
+	ErrorCode      *string             `json:"errorCode,omitempty"`
+	UsedWeb        *bool               `json:"usedWeb,omitempty"`
+	AllowSpoilers  *bool               `json:"allowSpoilers,omitempty"`
+	Seq            *string             `json:"seq,omitempty"`
+	Media          *[]ExplorationMedia `json:"media,omitempty"`
+	Bindings       *[]AnswerBinding    `json:"bindings,omitempty"`
+	FollowUps      *[]string           `json:"followUps,omitempty"`
+	StreamVersion  *int                `json:"streamVersion,omitempty"`
+	StreamAttempt  *int                `json:"streamAttempt,omitempty"`
+	ContextKind    *string             `json:"contextKind,omitempty"`
+	ResponseLocale string              `json:"response_locale"`
 }
 
 type exploreSession struct {
@@ -274,6 +296,14 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 		fail(c, 400, "这次请求没有发好，请重试。")
 		return
 	}
+	var responseLocale string
+	if submit {
+		responseLocale = explorationResponseLocale(in.Locale)
+		if responseLocale == "" {
+			c.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"code": "invalid_locale", "error": "Unsupported response language."})
+			return
+		}
+	}
 	in.Question = strings.TrimSpace(in.Question)
 	if submit && (!uuid4.MatchString(in.ID) || in.Question == "" || utf8.RuneCountInString(in.Question) > 1500) {
 		fail(c, 400, "问题没发出去，请检查内容再试。")
@@ -295,14 +325,17 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 			return err
 		}
 		if submit {
-			var question, oldChapter, oldScene string
+			var question, oldChapter, oldScene, oldLocale string
 			var storedHash []byte
 			var oldAllowSpoilers bool
 			err := tx.QueryRow(ctx, q.Exploration["Replay"], reader, work, session.ID, in.ID).
-				Scan(&question, &oldChapter, &oldScene, &storedHash, &oldAllowSpoilers)
+				Scan(&question, &oldChapter, &oldScene, &storedHash, &oldAllowSpoilers, &oldLocale)
 			if !errors.Is(err, pgx.ErrNoRows) {
 				if err != nil {
 					return err
+				}
+				if responseLocale != oldLocale {
+					return errTurnConflict
 				}
 				if storedHash != nil {
 					if !bytes.Equal(hash[:], storedHash) {
@@ -354,7 +387,7 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 			}
 			var run string
 			err = tx.QueryRow(ctx, q.Exploration["Submit"], reader, work, session.ID, in.ID, in.Question, chapter, scene, version,
-				anchor, "go_v1", companion.PolicyVersion, in.AllowSpoilers, hash[:], chapter, scene, members, creditPeriod, setID, kind).Scan(&run)
+				anchor, "go_v1", companion.PolicyVersion, in.AllowSpoilers, hash[:], chapter, scene, members, creditPeriod, setID, kind, responseLocale).Scan(&run)
 			if errors.Is(err, pgx.ErrNoRows) {
 				return errTurnConflict
 			}
