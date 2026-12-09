@@ -1,12 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { siteOrigin } from '../site'
+import { robots } from '../features/seo/sitemap.server'
 
 export const Route = createFileRoute('/robots.txt')({
-  server: {
-    handlers: {
-      GET: () => new Response(`User-agent: *\nAllow: /\n\nSitemap: ${siteOrigin}/sitemap.xml\n`, {
-        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-      }),
-    },
-  },
+  server: { handlers: { GET: () => robots() } },
 })

@@ -12,6 +12,13 @@ SELECT status,error_code,finished_at IS NOT NULL FROM exploration_calls WHERE id
 -- name: ExploreRuntimeQuota
 SELECT coalesce(sum(used),0) FROM reader_ai_daily_turns WHERE reader_id=$1
 
+-- name: ExploreRuntimeSubmissionCounts
+SELECT (SELECT count(*) FROM exploration_sessions WHERE reader_id=$1),
+       (SELECT count(*) FROM exploration_turns WHERE reader_id=$1)
+
+-- name: SetExploreQuotedPassage
+UPDATE chapter_blocks SET text=$1 WHERE chapter='night-courier' AND key='mailbox'
+
 -- name: SingleFreeCredit
 UPDATE reader_plans SET credits=1 WHERE id='free'
 
@@ -174,8 +181,50 @@ SELECT has_table_privilege('reader_app','companion_pack_sets','SELECT')
    AND has_table_privilege('reader_app','companion_episode_packs','SELECT')
    AND has_column_privilege('reader_app','exploration_sessions','context_kind','UPDATE')
    AND has_column_privilege('reader_app','exploration_turns','pack_set_id','INSERT')
+   AND has_column_privilege('reader_app','exploration_turns','response_locale','SELECT')
+   AND has_column_privilege('reader_app','exploration_turns','response_locale','INSERT')
+   AND NOT EXISTS (
+    SELECT FROM (VALUES ('title_lang'),('work_lang'),('excerpt_lang')) AS lang(column_name)
+    CROSS JOIN (VALUES ('SELECT'),('INSERT'),('UPDATE')) AS access(privilege)
+    WHERE NOT has_column_privilege('reader_app','reader_positions',lang.column_name,access.privilege)
+   )
    AND NOT has_table_privilege('reader_app','companion_pack_sets','INSERT')
 WHERE EXISTS(SELECT FROM pg_roles WHERE rolname='reader_app')
+
+-- name: ReaderAppRoleExists
+SELECT EXISTS(SELECT FROM pg_roles WHERE rolname='reader_app')
+
+-- name: CreateReaderAppRole
+CREATE ROLE reader_app NOLOGIN
+
+-- name: DropReaderAppRole
+DROP ROLE reader_app
+
+-- name: GrantLegacyReaderLanguagePermissions
+DO $$
+DECLARE turn_columns text;
+BEGIN
+ EXECUTE format('GRANT USAGE ON SCHEMA %I TO reader_app', current_schema());
+ SELECT string_agg(quote_ident(attname), ',' ORDER BY attnum) INTO turn_columns
+ FROM pg_attribute WHERE attrelid='exploration_turns'::regclass AND attnum>0 AND NOT attisdropped;
+ EXECUTE format('GRANT SELECT (%1$s), INSERT (%1$s) ON exploration_turns TO reader_app', turn_columns);
+END $$;
+GRANT UPDATE (lease_owner,lease_until,attempts,used_web,presentation) ON exploration_turns TO reader_app;
+GRANT SELECT (reader_id,href,title,work,percent,anchor,excerpt,recorded_at),
+ INSERT (reader_id,href,title,work,percent,anchor,excerpt,recorded_at),
+ UPDATE (title,work,percent,anchor,excerpt,recorded_at) ON reader_positions TO reader_app;
+GRANT SELECT ON published_worlds,published_chapters,published_scenes,published_extensions,
+ reader_sessions,reader_bookmarks,reader_wechat,reader_apple,reader_memberships,reader_identities,
+ reader_credit_usage,story_scene_jobs,story_branches,exploration_sessions,exploration_calls TO reader_app;
+GRANT UPDATE (id) ON reader_identities TO reader_app;
+GRANT UPDATE (last_used_at,chapter,scene) ON exploration_sessions TO reader_app;
+GRANT INSERT, UPDATE ON exploration_calls TO reader_app;
+GRANT USAGE ON SEQUENCE exploration_calls_id_seq TO reader_app;
+
+-- name: ReaderAppUsesColumnPermissions
+SELECT current_user='reader_app'
+   AND NOT has_table_privilege('exploration_turns','SELECT,INSERT,UPDATE')
+   AND NOT has_table_privilege('reader_positions','SELECT,INSERT,UPDATE')
 
 -- name: SceneJobLease
 SELECT status,attempts,failures,extract(epoch from lease_until-now())::float8,coalesce(diagnostic->>'stage','')

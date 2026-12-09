@@ -15,6 +15,7 @@ WORKDIR /app
 COPY --from=reader-build /app/node_modules/srvx ./node_modules/srvx
 COPY --from=reader-build /app/apps/web/dist/reader-api/reader-api.js ./reader-api.mjs
 ENV READER_API_HOST=0.0.0.0
+ENV NODE_ENV=production
 USER node
 CMD ["node", "reader-api.mjs"]
 

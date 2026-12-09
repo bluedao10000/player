@@ -55,7 +55,9 @@ func (s service) progress(c *gin.Context) {
 		return
 	}
 	ctx := c.Request.Context()
-	if err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error { return library.SavePosition(ctx, tx, c.GetString("reader"), e) }); err != nil {
+	if err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
+		return library.SavePosition(ctx, tx, c.GetString("reader"), e.WithLocalizedText())
+	}); err != nil {
 		unavailable(c)
 		return
 	}
@@ -78,6 +80,9 @@ func (s service) merge(c *gin.Context) {
 				return
 			}
 		}
+	}
+	for i, e := range in.Positions {
+		in.Positions[i] = e.WithLocalizedText()
 	}
 	ctx := c.Request.Context()
 	id := c.GetString("reader")

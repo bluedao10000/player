@@ -228,9 +228,9 @@ func (s service) explorationEvents(c *gin.Context) {
 		return
 	}
 	ctx := c.Request.Context()
-	var run string
+	var run, responseLocale string
 	var engine *string
-	err = s.db.QueryRow(ctx, q.ExploreStreamScope, scope.reader, scope.work, scope.session, scope.id).Scan(&run, &engine)
+	err = s.db.QueryRow(ctx, q.ExploreStreamScope, scope.reader, scope.work, scope.session, scope.id).Scan(&run, &engine, &responseLocale)
 	if err != nil {
 		scopeError(c, err)
 		return
@@ -293,6 +293,7 @@ func (s service) explorationEvents(c *gin.Context) {
 		return
 	}
 
+	localeJSON := json.RawMessage(strconv.Quote(responseLocale))
 	var attempt int
 	advanceAttempt := func(next int) {
 		if next > attempt {
@@ -326,6 +327,10 @@ func (s service) explorationEvents(c *gin.Context) {
 					break
 				}
 				event.Payload["seq"] = json.RawMessage(strconv.Quote(strconv.FormatInt(event.Seq, 10)))
+				switch event.Type {
+				case "checkpoint", "done", "failed", "interrupted":
+					event.Payload["response_locale"] = localeJSON
+				}
 				if write(event.Type, &event.Seq, event.Payload) != nil {
 					return false
 				}
@@ -401,7 +406,11 @@ func (s service) explorationEvents(c *gin.Context) {
 			default:
 			}
 			if delta.Attempt == attempt {
-				if write("delta", nil, delta) != nil {
+				payload := struct {
+					explorationPreview
+					ResponseLocale string `json:"response_locale"`
+				}{delta, responseLocale}
+				if write("delta", nil, payload) != nil {
 					return
 				}
 			}

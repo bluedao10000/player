@@ -19,3 +19,12 @@ DELETE FROM knowledge_migrations WHERE version='049.sql'
 
 -- name: Count049
 SELECT count(*)::text FROM knowledge_migrations WHERE version='049.sql'
+
+-- name: RemoveReaderLanguageMigrations
+ALTER TABLE reader_positions DROP COLUMN title_lang,DROP COLUMN work_lang,DROP COLUMN excerpt_lang;
+ALTER TABLE exploration_turns DROP COLUMN response_locale;
+DELETE FROM knowledge_migrations WHERE version IN ('088.sql','089.sql')
+
+-- name: InsertLegacyReaderPosition
+INSERT INTO reader_positions(reader_id,href,title,work,percent,anchor,excerpt,recorded_at)
+VALUES ($1,'/story/night-courier','夜班邮差','白帆港',25,'passage-letter','邮局的灯亮了。',1234)

@@ -16,7 +16,7 @@ WITH ready AS (
  SELECT claimed.*, pg_notify('folio_exploration_event',run_id::text) FROM claimed
 )
 SELECT run_id::text,client_id::text,reader_id::text,work,session_id::text,question,chapter,scene,version_id,
- reading_anchor,allow_spoilers,effective_chapter,effective_scene,frozen_members,policy_version,attempts,pack_set_id,coalesce(context_kind,'work'),created_at
+ reading_anchor,allow_spoilers,effective_chapter,effective_scene,frozen_members,policy_version,attempts,pack_set_id,coalesce(context_kind,'work'),created_at,response_locale
 FROM notified
 
 -- name: GoRecoverLost
@@ -141,7 +141,7 @@ WITH advanced AS (
 SELECT pg_notify('folio_exploration_event',run_id::text) FROM events
 
 -- name: ExploreStreamScope
-SELECT run_id::text,engine FROM exploration_turns
+SELECT run_id::text,engine,response_locale FROM exploration_turns
 WHERE reader_id=$1 AND work=$2 AND session_id=$3 AND client_id=$4
 
 -- name: ExploreStreamRead

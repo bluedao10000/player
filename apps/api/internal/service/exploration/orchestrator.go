@@ -37,7 +37,10 @@ type TurnTools interface {
 	Search(context.Context, string) ([]Card, error)
 	Publish(string, []Card, CompanionUpdate) error
 }
-type Orchestrator struct{ Model StreamModel }
+type Orchestrator struct {
+	Model  StreamModel
+	Locale string
+}
 
 type modelEvidence struct {
 	Citation    string `json:"citation"`
@@ -244,6 +247,7 @@ func (o Orchestrator) Execute(ctx context.Context, question string, allowSpoiler
 	if query != "" {
 		prompt += "\n公开补查只复述出处支持的版本、集数、日期及身份。新闻标题保留原有集号，没明写第几季就别加季别或换算集号。报道日期和活动日期要分开。没有官方公告原文时，把媒体报道按来源转述，并说明官方消息仍待核实。配音同样需要能核对的版本与角色。"
 	}
+	prompt += "\n\n" + companionLocaleInstructions(o.Locale)
 	if err = o.Model.Stream(ctx, prompt, string(raw), func(delta string) error { return parser.consume(delta, false) }); err != nil {
 		var e *aiprovider.StreamError
 		if errors.As(err, &e) {

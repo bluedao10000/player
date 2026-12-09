@@ -76,6 +76,12 @@ var companionMediaSchema string
 //go:embed 087_companion_media_backfill.sql
 var companionMediaBackfillSchema string
 
+//go:embed 088_reader_position_languages.sql
+var readerPositionLanguagesSchema string
+
+//go:embed 089_exploration_response_locale.sql
+var explorationResponseLocaleSchema string
+
 func executeSQL(statement string) func(*gorm.DB) error {
 	return func(tx *gorm.DB) error { return tx.Exec(statement).Error }
 }
@@ -139,6 +145,8 @@ func versions() []migration {
 		migration{"085.sql", executeSQL(companionPacksSchema)},
 		migration{"086.sql", executeSQL(companionMediaSchema)},
 		migration{"087.sql", executeSQL(companionMediaBackfillSchema)},
+		migration{"088.sql", executeSQL(readerPositionLanguagesSchema)},
+		migration{"089.sql", executeSQL(explorationResponseLocaleSchema)},
 	)
 }
 

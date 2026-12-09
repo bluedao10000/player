@@ -68,3 +68,13 @@ func TestCompanionParserBindsGroupedCitations(t *testing.T) {
 		}
 	}
 }
+
+func TestCompanionParserRejectsCitationsInFollowUps(t *testing.T) {
+	parser := streamParser{lineStart: true}
+	if err := parser.consume("[[FOLLOWUPS]]\nWhat did she see?〔c1〕", true); err != nil {
+		t.Fatal(err)
+	}
+	if followUps := parser.followUps(); len(followUps) != 0 {
+		t.Fatalf("follow-ups with citations: %v", followUps)
+	}
+}

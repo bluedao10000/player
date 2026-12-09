@@ -40,6 +40,7 @@ services:
     depends_on: [api]
     environment:
       KNOWLEDGE_API_URL: http://api:4311
+      READER_PUBLIC_ORIGIN: "https://${PUBLIC_HOST:?public content hostname required}"
       READER_API_HOST: 0.0.0.0
     ports: ["127.0.0.1:14420:4310"]
 volumes:

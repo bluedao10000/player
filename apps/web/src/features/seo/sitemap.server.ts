@@ -1,9 +1,22 @@
 import { sitemapEntries } from '@anime/shared/knowledge'
-import { siteOrigin } from '../../site'
-
+import { readerPublicOrigin } from './public-origin.server'
 import { publicDetail } from './public-path'
 
-export async function sitemap() {
+function missingPublicOrigin() {
+  console.error('READER_PUBLIC_ORIGIN is required in production')
+  return new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } })
+}
+
+export function robots() {
+  if (!readerPublicOrigin) return missingPublicOrigin()
+  return new Response(`User-agent: *\nAllow: /\n\nSitemap: ${readerPublicOrigin}/sitemap.xml\n`, {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  })
+}
+
+export async function sitemap(head = false) {
+  if (!readerPublicOrigin) return missingPublicOrigin()
+  const xmlOrigin = readerPublicOrigin.replaceAll('&', '&amp;')
   try {
     const { items } = await sitemapEntries()
     const pages = ['/', '/works', '/characters', '/stories'].map((href) => ({
@@ -21,24 +34,26 @@ export async function sitemap() {
             ? '<lastmod>' + new Date(time).toISOString() + '</lastmod>'
             : ''
         return (
-          '  <url><loc>' + siteOrigin + href + '</loc>' + modified + '</url>'
+          '  <url><loc>' + xmlOrigin + href + '</loc>' + modified + '</url>'
         )
       })
       .join('\n')
-    return new Response(
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`,
-      {
-        headers: {
-          'Content-Type': 'application/xml; charset=utf-8',
-          'Cache-Control': 'public, max-age=300',
-        },
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`
+    return new Response(head ? null : xml, {
+      headers: {
+        'Content-Type': 'application/xml; charset=utf-8',
+        'Cache-Control': 'public, max-age=300',
       },
-    )
+    })
   } catch (error) {
     console.error('Sitemap could not read published works', error)
-    return new Response('Sitemap temporarily unavailable\n', {
+    return new Response(head ? null : 'Sitemap temporarily unavailable\n', {
       status: 503,
-      headers: { 'Cache-Control': 'no-store', 'Retry-After': '60' },
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'Retry-After': '60',
+      },
     })
   }
 }

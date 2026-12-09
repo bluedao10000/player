@@ -5,8 +5,7 @@ import { authRequest } from './features/reader/proxy.server'
 import { billingNotification } from './features/reader/billing.server'
 import { iosAccountRequest } from './features/reader/ios-account.server'
 import { landing } from './features/seo/landing.server'
-import { sitemap } from './features/seo/sitemap.server'
-import { siteOrigin } from './site'
+import { robots, sitemap } from './features/seo/sitemap.server'
 
 const proxyIP = process.env.READER_API_TRUSTED_PROXY_IP
 if (proxyIP && !isIP(proxyIP)) throw new Error('READER_API_TRUSTED_PROXY_IP must be a single IP address')
@@ -21,8 +20,8 @@ async function dispatch(request: Request): Promise<Response> {
     return read ? landing(new URL(request.url)) : allowed('GET, HEAD')
   if (pathname === '/healthz') return read ? new Response('ok\n') : allowed('GET, HEAD')
   if (pathname === '/robots.txt')
-    return read ? new Response(`User-agent: *\nAllow: /\n\nSitemap: ${siteOrigin}/sitemap.xml\n`) : allowed('GET, HEAD')
-  if (pathname === '/sitemap.xml') return read ? sitemap() : allowed('GET, HEAD')
+    return read ? robots() : allowed('GET, HEAD')
+  if (pathname === '/sitemap.xml') return read ? sitemap(request.method === 'HEAD') : allowed('GET, HEAD')
   if (pathname === '/api/billing/alipay/notify')
     return post ? billingNotification(request) : allowed('POST')
   if (pathname.startsWith('/reader-auth/'))

@@ -70,6 +70,7 @@ func (e explorationExecutor) Execute(ctx context.Context, turn *TurnExecution) (
 	}
 	tools := &explorationTurnTools{TurnExecution: turn, scope: scope, material: material, search: e.search, previousMedia: previousMedia, started: time.Now()}
 	orchestrator := e.orchestrator
+	orchestrator.Locale = job.ResponseLocale
 	if model, ok := orchestrator.Model.(aiprovider.Client); ok {
 		model.Subject = fmt.Sprintf("%s/%d", job.Run, job.Attempt)
 		orchestrator.Model = model

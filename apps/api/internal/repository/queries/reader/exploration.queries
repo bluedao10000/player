@@ -56,9 +56,9 @@ WHERE EXISTS(SELECT FROM published_worlds WHERE version_id=$1 AND slug=$2)
 -- name: Submit
 WITH submitted AS (
  INSERT INTO exploration_turns(reader_id,work,session_id,client_id,question,chapter,scene,version_id,reading_anchor,
-  engine,policy_version,allow_spoilers,request_hash,effective_chapter,effective_scene,frozen_members,presentation,credit_period_start,pack_set_id,context_kind)
+  engine,policy_version,allow_spoilers,request_hash,effective_chapter,effective_scene,frozen_members,presentation,credit_period_start,pack_set_id,context_kind,response_locale)
  VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,CASE WHEN $10='go_v1' THEN $11::text END,$12,$13,$14,$15,$16,
-  CASE WHEN $10='go_v1' THEN '{"media":[],"bindings":[],"followUps":[]}'::jsonb END,$17,$18,$19)
+  CASE WHEN $10='go_v1' THEN '{"media":[],"bindings":[],"followUps":[]}'::jsonb END,$17,$18,$19,$20)
  ON CONFLICT DO NOTHING RETURNING run_id,engine
 ), stage AS (
  INSERT INTO exploration_calls(run_id,tool,query,cards,status)
@@ -67,7 +67,7 @@ WITH submitted AS (
 SELECT run_id::text FROM submitted
 
 -- name: Replay
-SELECT question,chapter,scene,request_hash,coalesce(allow_spoilers,reading_anchor='allow-spoilers') FROM exploration_turns
+SELECT question,chapter,scene,request_hash,coalesce(allow_spoilers,reading_anchor='allow-spoilers'),response_locale FROM exploration_turns
 WHERE reader_id=$1 AND work=$2 AND session_id=$3 AND client_id=$4
 
 -- name: Turns
@@ -93,7 +93,7 @@ SELECT t.client_id::text,t.question,t.status,t.answer,t.answer_status,t.cards,t.
  coalesce(t.allow_spoilers,CASE WHEN t.reading_anchor='allow-spoilers' THEN true END),
  CASE WHEN t.engine='go_v1' THEN t.event_seq::text END,
  companion_visible_media(t.presentation->'media'),t.presentation->'bindings',t.presentation->'followUps',
- CASE WHEN t.engine='go_v1' THEN 1 END,CASE WHEN t.engine='go_v1' THEN t.attempts END,t.context_kind
+ CASE WHEN t.engine='go_v1' THEN 1 END,CASE WHEN t.engine='go_v1' THEN t.attempts END,t.context_kind,t.response_locale
 FROM exploration_turns t LEFT JOIN published_worlds w ON (w.slug,w.version_id)=(t.work,t.version_id)
 WHERE t.reader_id=$1 AND t.work=$2 AND t.session_id=$3 AND ($4::uuid IS NULL OR t.client_id=$4)
 ORDER BY t.created_at,t.run_id

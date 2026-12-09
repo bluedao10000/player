@@ -53,6 +53,7 @@ services:
     restart: unless-stopped
     environment:
       KNOWLEDGE_API_URL: http://api:4311
+      READER_PUBLIC_ORIGIN: "https://${PUBLIC_HOST:?public content hostname required}"
       READER_API_TRUSTED_PROXY_IP: ${ORIGIN_EDGE_BRIDGE_IP:?Mesh connector address on dedicated edge bridge}
       FOLIO_R2_IMAGES: ${FOLIO_R2_IMAGES:-0}
     depends_on:
