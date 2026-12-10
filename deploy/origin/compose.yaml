@@ -81,6 +81,9 @@ services:
       GLOBAL_SITE_URL: ${GLOBAL_SITE_URL-}
       GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI-}
       READER_PUBLIC_ORIGIN: "https://${PUBLIC_HOST:?public content hostname required}"
+      # Public image origin for og:image, JSON-LD and <noscript> artwork.
+      # Empty falls back to the built-in placeholder.
+      IMAGE_PUBLIC_ORIGIN: ${IMAGE_PUBLIC_ORIGIN:-}
       READER_API_TRUSTED_PROXY_IP: ${ORIGIN_EDGE_BRIDGE_IP:?Mesh connector address on dedicated edge bridge}
       FOLIO_R2_IMAGES: ${FOLIO_R2_IMAGES:-0}
     depends_on:

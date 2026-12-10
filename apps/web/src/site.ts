@@ -7,9 +7,11 @@ const developmentOrigin = 'https://www.folio.example'
 
 // Canonical links, og:url and JSON-LD are rendered during SSR, where the
 // runtime environment is readable. In the browser bundle this falls back to
-// the placeholder so client-side navigation never throws.
+// the placeholder so client-side navigation never throws. An empty value
+// counts as unset.
 function configuredOrigin() {
-  return typeof process === 'undefined' ? undefined : process.env.READER_PUBLIC_ORIGIN
+  if (typeof process === 'undefined') return undefined
+  return process.env.READER_PUBLIC_ORIGIN || undefined
 }
 
 export const siteOrigin = configuredOrigin() ?? developmentOrigin

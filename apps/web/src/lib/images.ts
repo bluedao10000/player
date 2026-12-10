@@ -1,6 +1,19 @@
 import { bundledImages } from './images.generated'
 
-export const imageOrigin = 'https://img.folio.example'
+// Reserved documentation placeholder, also the value deploy/prepare-site.py
+// rewrites for operators who build from a prepared copy. Production instead
+// supplies IMAGE_PUBLIC_ORIGIN; see deploy/origin/compose.yaml.
+const developmentOrigin = 'https://img.folio.example'
+
+// Image URLs are rendered during SSR, where the runtime environment is
+// readable. In the browser bundle this falls back to the placeholder so
+// client-side rendering never throws. An empty value counts as unset.
+function configuredOrigin() {
+  if (typeof process === 'undefined') return undefined
+  return process.env.IMAGE_PUBLIC_ORIGIN || undefined
+}
+
+export const imageOrigin = configuredOrigin() ?? developmentOrigin
 
 // PostgreSQL keeps archive references for publication and checksum verification.
 const archivedImage = /^\/art\/(?:episode-scenes\/([a-f0-9]{64})\.jpg|portraits\/([a-f0-9]{64})\.webp)$/
@@ -30,7 +43,8 @@ export const thumbnailWidths = [240, 360, 480, 640, 800, 1280] as const
 export const leadWidths = [480, 800, 1200, 1280, 1600] as const
 
 export function canResizeImage(src: string): boolean {
-  return /^https:\/\/img\.folio\.example\/i\/[a-f0-9]{64}$/.test(src)
+  const prefix = imageOrigin + '/i/'
+  return src.startsWith(prefix) && /^[a-f0-9]{64}$/.test(src.slice(prefix.length))
 }
 
 export function imageVariant(src: string, width: number): string {
