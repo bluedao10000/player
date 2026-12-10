@@ -1,3 +1,4 @@
+import AuthenticationServices
 import StoreKit
 import SwiftUI
 
@@ -34,6 +35,10 @@ struct FolioApp: App {
           }
         }
         .task(id: shelf.user?.id) { await store.observe(shelf) }
+        .onReceive(NotificationCenter.default.publisher(
+          for: ASAuthorizationAppleIDProvider.credentialRevokedNotification)) { _ in
+          Task { await shelf.handleAppleRevocation() }
+        }
         .onOpenURL { WechatLogin.shared.handle($0) }
         .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { WechatLogin.shared.handle($0) }
         .alert(
@@ -159,6 +164,11 @@ struct MyShelf: View {
   @State private var confirmSignOut = false
   @State private var signingOut = false
   @State private var restoreMessage: String?
+  @State private var confirmDeletion = false
+  @State private var deletionTarget: String?
+  @State private var deleting = false
+  @State private var accountDeleted = false
+  @State private var appleAuthorizationWasLinked = false
 
   private enum ProfileSheet: Hashable, Identifiable {
     case membership, credits, account(String)
@@ -178,6 +188,18 @@ struct MyShelf: View {
             openCredits: { presentedSheet = .credits })
         } else {
           ReaderAccountPanel()
+        }
+        if accountDeleted && shelf.user == nil {
+          VStack(alignment: .leading, spacing: 6) {
+            Text("账户已删除。").font(.subheadline.weight(.semibold))
+            if appleAuthorizationWasLinked {
+              Link("在 Apple 账户中管理登录授权", destination: URL(string: "https://account.apple.com/")!)
+                .font(.footnote)
+            }
+          }
+          .padding(14)
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .editorialCard()
         }
         if let latest = shelf.records.recent.first {
           continueReading(latest)
@@ -209,7 +231,11 @@ struct MyShelf: View {
       }
     }
     .manageSubscriptionsSheet(isPresented: $manageSubscriptions)
-    .onChange(of: reader?.id) {
+    .onChange(of: shelf.user?.id) {
+      if shelf.user != nil {
+        accountDeleted = false
+        appleAuthorizationWasLinked = false
+      }
       pendingManageSubscriptions = false
       presentedSheet = nil
       moreReading = false
@@ -358,7 +384,7 @@ struct MyShelf: View {
         }
         .editorialCard()
         .opacity(signingOut ? 0.5 : 1)
-        .disabled(signingOut)
+        .disabled(signingOut || deleting)
         .confirmationDialog("退出登录？", isPresented: $confirmSignOut, titleVisibility: .visible) {
           Button("退出登录", role: .destructive, action: signOut)
           Button("取消", role: .cancel) {}
@@ -366,8 +392,47 @@ struct MyShelf: View {
           Text("退出后将不再同步书架和阅读进度。")
         }
       }
+
+      if let account = shelf.user {
+        Button(role: .destructive) {
+          deletionTarget = account.id
+          confirmDeletion = true
+        } label: {
+          HStack(spacing: 8) {
+            Text("删除账户")
+            if deleting { ProgressView().controlSize(.small) }
+          }
+          .font(.subheadline.weight(.semibold)).foregroundStyle(coralDanger)
+          .frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
+        }
+        .editorialCard()
+        .disabled(signingOut || deleting)
+        .accessibilityIdentifier("delete-reader-account")
+        .confirmationDialog("永久删除账户？", isPresented: $confirmDeletion, titleVisibility: .visible) {
+          Button("永久删除", role: .destructive, action: deleteAccount)
+          Button("管理 App Store 订阅") { manageSubscriptions = true }
+          Button("取消", role: .cancel) {}
+        } message: {
+          Text("收藏、阅读进度和作品对话将被删除，所有设备都会退出登录。删除账户不会取消 App Store 订阅。")
+        }
+      }
     }
     .buttonStyle(.plain)
+  }
+
+  private func deleteAccount() {
+    guard !deleting, !signingOut, let id = deletionTarget, let user = shelf.user, user.id == id else { return }
+    deleting = true
+    Task {
+      defer { deleting = false }
+      do {
+        try await shelf.deleteAccount(expectedReader: id)
+        appleAuthorizationWasLinked = user.appleLinked == true
+        accountDeleted = true
+      } catch {
+        if !(error is CancellationError) { shelf.issue = error.localizedDescription }
+      }
+    }
   }
 
   private func signOut() {

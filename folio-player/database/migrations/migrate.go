@@ -125,6 +125,9 @@ var globalReaderSchema string
 //go:embed 096_paypal_compat.sql
 var payPalSchema string
 
+//go:embed 097_reader_account_deletion.sql
+var readerAccountDeletionSchema string
+
 //go:embed upgrade_checks.sql
 var upgradeChecks string
 
@@ -181,6 +184,7 @@ func versions() []migration {
 		migration{"094.sql", installMissingSchema(explorationResponseLocaleSchema, migrationSection(upgradeChecks, "explorationResponseLocale"))},
 		migration{"095.sql", installMissingSchema(globalReaderSchema, migrationSection(upgradeChecks, "globalReader"))},
 		migration{"096.sql", installMissingSchema(payPalSchema, migrationSection(upgradeChecks, "payPal"))},
+		migration{"097.sql", executeSQL(readerAccountDeletionSchema)},
 	)
 }
 

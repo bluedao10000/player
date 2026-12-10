@@ -4,7 +4,7 @@ import { readBody } from '../../lib/request-body.server'
 
 const gets = ['state', 'membership', 'native/challenge']
 const posts = ['code', 'verify', 'logout', 'email/link', 'bookmark', 'progress', 'merge', 'native/apple', 'native/wechat',
-  'native/link/apple', 'native/link/wechat', 'native/store/receipt', 'native/store/notifications']
+  'native/link/apple', 'native/link/wechat', 'native/store/receipt', 'native/store/notifications', 'native/account/delete']
 
 export async function iosAccountRequest(request: Request, path: string) {
   const headers = {'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex', 'Content-Type': 'application/json'}

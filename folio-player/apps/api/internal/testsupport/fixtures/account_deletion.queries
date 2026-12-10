@@ -1,0 +1,18 @@
+-- name: AddAccountDeletionHistory
+INSERT INTO reader_bookmarks(reader_id,href,title,work,recorded_at)
+VALUES ($1,'/story/night-courier','邮差','潮汐邮局',1)
+
+-- name: AddAccountDeletionSession
+INSERT INTO exploration_sessions(reader_id,work,chapter,scene,context_kind) VALUES ($1,'tidepost','','','work')
+
+-- name: AddAccountDeletionPayment
+INSERT INTO reader_plan_orders(reader_id,plan,amount_fen,credits,app_id,seller_id)
+VALUES ($1,'plus',100,125,'fixture-app','fixture-seller')
+
+-- name: AccountDeletionOutcome
+SELECT i.deleted_at IS NOT NULL AND i.email IS NULL,
+ (SELECT count(*) FROM reader_sessions WHERE reader_id=i.id),
+ (SELECT count(*) FROM reader_bookmarks WHERE reader_id=i.id),
+ (SELECT count(*) FROM exploration_sessions WHERE reader_id=i.id),
+ (SELECT count(*) FROM reader_plan_orders WHERE reader_id=i.id)
+FROM reader_identities i WHERE i.id=$1

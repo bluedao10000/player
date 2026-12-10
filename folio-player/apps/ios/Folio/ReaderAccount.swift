@@ -228,14 +228,30 @@ struct MemberInfo: Decodable {
     if token != nil { _ = try await call("logout", [:]) }
     try leave()
   }
+  func handleAppleRevocation() async {
+    guard user?.appleLinked == true, let active = token else { return }
+    _ = try? await call("logout", [:])
+    if token == active { try? leave() }
+  }
+
+  func deleteAccount(expectedReader: String) async throws {
+    guard token != nil, user?.id == expectedReader else { throw CancellationError() }
+    let key = cacheKey(expectedReader)
+    _ = try await call("native/account/delete", ["confirm": true])
+    defaults.removeObject(forKey: key)
+    try leave()
+  }
+
   private func leave() throws {
+    defer {
+      scheduled?.cancel()
+      token = nil
+      user = nil
+      member = nil
+      cache = Cache()
+      records = Self.restore(Records.self, key: guestKey) ?? Records()
+    }
     try SessionVault.write(nil, sandbox: sandbox)
-    scheduled?.cancel()
-    token = nil
-    user = nil
-    member = nil
-    cache = Cache()
-    records = Self.restore(Records.self, key: guestKey) ?? Records()
   }
   private func cacheKey(_ id: String) -> String { "folio.account." + (sandbox ? "sandbox." : "") + id }
   private func payload(_ item: SavedChapter) -> [String: Any] {

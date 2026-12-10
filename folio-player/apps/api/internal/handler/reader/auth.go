@@ -80,6 +80,7 @@ func (s service) routes(r *gin.Engine, runtime ...*ExplorationRuntime) {
 	g.POST("/companion-exposure", s.companionExposure)
 	s.explorationRoutes(g)
 	g.POST("/native/store/receipt", billing.StoreReceipt(s.db))
+	g.POST("/native/account/delete", s.deleteAccount)
 	g.POST("/native/link/apple", s.nativeApple)
 	g.POST("/native/link/wechat", s.nativeWechat)
 	billing.PlanRoutes(g, s.db, s.globalMembership)
@@ -318,4 +319,23 @@ func (s service) logout(c *gin.Context) {
 		return
 	}
 	c.Status(204)
+}
+
+func (s service) deleteAccount(c *gin.Context) {
+	var input struct{ Confirm bool }
+	if c.ShouldBindJSON(&input) != nil || !input.Confirm {
+		fail(c, http.StatusBadRequest, "请确认删除账户。")
+		return
+	}
+	var deleted bool
+	err := s.db.QueryRow(c.Request.Context(), queries.DeleteReaderAccount, c.MustGet("digest")).Scan(&deleted)
+	if err != nil {
+		unavailable(c)
+		return
+	}
+	if !deleted {
+		fail(c, http.StatusUnauthorized, "登录状态已过期，请重新登录。")
+		return
+	}
+	c.Status(http.StatusNoContent)
 }

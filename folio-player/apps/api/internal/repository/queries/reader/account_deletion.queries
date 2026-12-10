@@ -1,0 +1,2 @@
+-- name: DeleteReaderAccount
+SELECT delete_reader_account($1)

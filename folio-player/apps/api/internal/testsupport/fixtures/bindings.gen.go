@@ -23,6 +23,18 @@ var (
 	CountPublishedExtensions   = acceptanceQueries["CountPublishedExtensions"]
 )
 
+//go:embed account_deletion.queries
+var account_deletionSource string
+
+var account_deletionQueries = resources.Statements(account_deletionSource)
+
+var (
+	AddAccountDeletionHistory = account_deletionQueries["AddAccountDeletionHistory"]
+	AddAccountDeletionSession = account_deletionQueries["AddAccountDeletionSession"]
+	AddAccountDeletionPayment = account_deletionQueries["AddAccountDeletionPayment"]
+	AccountDeletionOutcome    = account_deletionQueries["AccountDeletionOutcome"]
+)
+
 //go:embed alipay.queries
 var alipaySource string
 

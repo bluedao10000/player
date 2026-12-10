@@ -6,6 +6,15 @@ import _ "embed"
 
 import resources "anime-agent/api/internal/repository/queries"
 
+//go:embed account_deletion.queries
+var account_deletionSource string
+
+var account_deletionQueries = resources.Statements(account_deletionSource)
+
+var (
+	DeleteReaderAccount = account_deletionQueries["DeleteReaderAccount"]
+)
+
 //go:embed companion_media.queries
 var companion_mediaSource string
 
