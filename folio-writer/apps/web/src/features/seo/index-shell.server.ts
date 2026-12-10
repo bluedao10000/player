@@ -71,7 +71,9 @@ export async function indexShell(url: URL, page: PageId, view: ReaderView, fetch
     }
     const template = await asset.text()
     const head = /<!--folio-head-->[\s\S]*?<!--\/folio-head-->/g
-    const html = /<html lang="zh-CN">/g
+    const html = view.sitePolicy === 'global'
+      ? /<html lang="zh-CN" data-folio-site-policy="global">/g
+      : /<html lang="zh-CN">/g
     const headSlots = [...template.matchAll(head)]
     if (headSlots.length !== 1 || [...template.matchAll(html)].length !== 1 ||
         template.split('<!--folio-head-->').length !== 2 ||
@@ -83,7 +85,7 @@ export async function indexShell(url: URL, page: PageId, view: ReaderView, fetch
     const controls = `<div id="app"><noscript><main class="wrap"${page.kind === 'me' ? ' id="account"' : ''}><h1>${escapeHtml(meta.title)}</h1>${fallback}${htmlLanguageForm(view, next)}</main></noscript></div>`
     const withControls = template.slice(0, mount.startOffset) + controls + template.slice(mount.endOffset)
     return new Response(withControls.replace(head, () => htmlMetadata(meta))
-      .replace(html, `<html lang="${meta.tag}" data-folio-localized="true"${translations ? ' data-folio-overlay="true"' : ''}>`), { headers })
+      .replace(html, `<html lang="${meta.tag}" data-folio-localized="true"${view.sitePolicy === 'global' ? ' data-folio-site-policy="global"' : ''}${translations ? ' data-folio-overlay="true"' : ''}>`), { headers })
   } catch {
     return new Response(t('status.unavailable'), {
       status: 503, headers: { ...headers, 'Content-Type': 'text/plain; charset=utf-8', 'Retry-After': '60' },

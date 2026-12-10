@@ -1,6 +1,8 @@
 package reader
 
 import (
+	"encoding/json"
+	"errors"
 	"os"
 	"time"
 
@@ -14,7 +16,15 @@ import (
 )
 
 func (s service) state(c *gin.Context) {
-	result, err := library.State(c.Request.Context(), s.db, c.GetString("reader"), os.Getenv("WECHAT_APP_ID"))
+	ctx := c.Request.Context()
+	id := c.GetString("reader")
+	var result json.RawMessage
+	var err error
+	if account.Global(ctx) {
+		err = s.db.QueryRow(ctx, queries.GlobalState, id, account.GlobalChain(ctx)).Scan(&result)
+	} else {
+		result, err = library.State(ctx, s.db, id, os.Getenv("WECHAT_APP_ID"))
+	}
 	if err != nil {
 		unavailable(c)
 		return
@@ -36,11 +46,15 @@ func (s service) bookmark(c *gin.Context) {
 	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
 		if *in.Saved {
 			in.RecordedAt = time.Now().UnixMilli()
-			return library.SaveBookmark(ctx, tx, id, in.Entry)
+			return account.SaveBookmark(ctx, tx, id, in.Entry)
 		}
 		_, err := tx.Exec(ctx, queries.DeleteBookmark, id, in.Href)
 		return err
 	})
+	if errors.Is(err, account.ErrShelfFull) {
+		fail(c, 409, "shelf_full")
+		return
+	}
 	if err != nil {
 		unavailable(c)
 		return

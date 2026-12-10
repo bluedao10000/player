@@ -15,6 +15,62 @@ export type MessageArgs = {
   'auth.positionCount': { count: number }
   'overview.characterPrompt': { name: string }
   'exploration.aboutCharacter': { name: string; question: string }
+  'web3.google.signIn': undefined
+  'web3.google.label': undefined
+  'web3.google.confirmEmail': undefined
+  'web3.google.conflict': undefined
+  'web3.google.cancelled': undefined
+  'web3.google.expired': undefined
+  'web3.google.failed': undefined
+  'web3.google.try_again': undefined
+  'web3.signInWallet': undefined
+  'web3.linkWallet': undefined
+  'web3.unlinkWallet': undefined
+  'web3.linkedWallet': undefined
+  'web3.selectWallet': undefined
+  'web3.injectedWallet': undefined
+  'web3.noWallets': undefined
+  'web3.signMessage': undefined
+  'web3.walletMissing': undefined
+  'web3.walletRejected': undefined
+  'web3.walletChanged': undefined
+  'web3.walletNetwork': undefined
+  'web3.invalidQuote': undefined
+  'web3.conflict': undefined
+  'web3.notFound': undefined
+  'web3.failed': undefined
+  'web3.membership': undefined
+  'web3.unavailable': undefined
+  'web3.mainnet': undefined
+  'web3.sepolia': undefined
+  'web3.plan': undefined
+  'web3.network': undefined
+  'web3.amount': undefined
+  'web3.treasury': undefined
+  'web3.payer': undefined
+  'web3.selectPayer': undefined
+  'web3.linkToPay': undefined
+  'web3.expiry': undefined
+  'web3.gas': undefined
+  'web3.thirtyDays': undefined
+  'web3.reviewPayment': undefined
+  'web3.confirmation': undefined
+  'web3.sendUSDC': undefined
+  'web3.txHash': undefined
+  'web3.submitHash': undefined
+  'web3.openOrder': undefined
+  'web3.awaitingTransfer': undefined
+  'web3.quoteExpired': undefined
+  'web3.status.pending': undefined
+  'web3.status.confirming': undefined
+  'web3.status.verified': undefined
+  'web3.status.failed': undefined
+  'web3.status.mismatch': undefined
+  'web3.status.underpaid': undefined
+  'web3.status.overpaid': undefined
+  'web3.status.outside_window': undefined
+  'web3.status.reorganized': undefined
+  'web3.status.review': undefined
   'billing.authRequired': undefined
   'auth.tryLater': undefined
   'auth.invalidCode': undefined

@@ -148,7 +148,7 @@ async function documentPage(
 <link data-landing rel="canonical" href="${siteOrigin + path}">
 ${openGraph}`
   const payload = home && localized ? { locale: view.locale, pathname: url.pathname, data: home, ...(view.overlay ? { page: "home", release: home._i18n?.release, coverage } : {}) } : home
-  const html = `<!doctype html><html lang="${localized?.tag ?? 'zh-CN'}"${localized ? ' data-folio-localized="true"' : ''}${localized && view.overlay ? ' data-folio-overlay="true"' : ''}${view.overlay && home?._i18n ? ` data-folio-release="${escape(home._i18n.release ?? '')}"` : ''}><head><meta charset="utf-8">
+  const html = `<!doctype html><html lang="${localized?.tag ?? 'zh-CN'}"${view.sitePolicy === 'global' ? ' data-folio-site-policy="global"' : ''}${localized ? ' data-folio-localized="true"' : ''}${localized && view.overlay ? ' data-folio-overlay="true"' : ''}${view.overlay && home?._i18n ? ` data-folio-release="${escape(home._i18n.release ?? '')}"` : ''}><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0e1a">
 ${localized ? htmlMetadata(localized) : legacyHead}

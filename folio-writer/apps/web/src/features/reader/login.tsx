@@ -5,13 +5,15 @@ import { useMessages, useReaderView } from '../i18n/provider'
 import { ViewportImage } from '../../lib/viewport-image'
 import { imageUrl } from '../../lib/images'
 import { brandMark } from '../../lib/brand'
+import { useGlobalMethods, WalletAuth } from './wallet-controls'
 import { useEffect, useState } from 'react'
 import { useWechatAvailability, WechatButton } from './wechat'
 import { Layout } from '../post/design'
 import { Icon } from '../post/icons'
 import { guestPositions } from '../post/progress'
-import { identityChanged, legacyReaderText, progressPayload, readerError, refresh, request, useAccount } from './account'
+import { ReaderRequestError, identityChanged, legacyReaderText, progressPayload, readerError, refresh, request, useAccount } from './account'
 import { readBookmarks } from './bookmarks'
+import { type GoogleResult } from './route-data'
 import './guest.css'
 
 type Challenge = { email: string; expires: number; resend: number }
@@ -26,18 +28,25 @@ function remember(c: Challenge | null) {
 export function ReaderLogin({
   returnTo,
   chapters,
-  wechat,
+  wechat: wechatQuery,
+  google: googleQuery,
 }: {
   returnTo: string
   wechat?: string
+  google?: GoogleResult
   chapters: { href: string; work: string; title: string; image: string }[]
 }) {
   const { t: copy } = useMessages()
   const view = useReaderView()
+  const global = view.sitePolicy === 'global'
+  const wechat = global ? undefined : wechatQuery
+  const google = global ? googleQuery : undefined
+  const confirmEmail = google === 'confirm-email'
+  const methods = useGlobalMethods(global)
 
   const reader = useAccount()
   const { availability: wechatAvailability, retry: retryWechat } =
-    useWechatAvailability(true)
+    useWechatAvailability(!global)
   const [emailMode, setEmailMode] = useState(false)
   const [email, setEmail] = useState('')
   const [code, setCode] = useState('')
@@ -80,7 +89,9 @@ export function ReaderLogin({
     try {
       await fn()
     } catch (err) {
-      setError(readerError(err, copy, 'auth.theActionFailedTryAgain', action))
+      if (confirmEmail && err instanceof ReaderRequestError && err.message === 'expired')
+        setError(copy('web3.google.expired'))
+      else setError(readerError(err, copy, 'auth.theActionFailedTryAgain', action))
     } finally {
       setBusy(false)
     }
@@ -125,9 +136,11 @@ export function ReaderLogin({
     ? Math.max(0, Math.ceil((challenge.resend - time) / 1000))
     : 0
   const expired = !!challenge && time >= challenge.expires
-  const wechatAvailable = wechatAvailability !== 'disabled'
+  const wechatAvailable = !global && wechatAvailability !== 'disabled'
   const showEmailForm =
-    emailMode || !!challenge || wechatAvailability === 'disabled'
+    global || emailMode || !!challenge || wechatAvailability === 'disabled'
+  const guest = global ? !reader || reader === 'error' : reader === null
+  const googleHref = '/reader-auth/google/start?' + new URLSearchParams({ locale: view.locale, returnTo })
 
   return (
     <Layout active="me">
@@ -223,7 +236,37 @@ export function ReaderLogin({
             </div>
           )}
 
-          {reader === null && showEmailForm && (
+          {google && google !== 'confirm-email' && (
+            <p className="reader-alert" role="alert">{copy(`web3.google.${google}`)}</p>
+          )}
+          {guest && global && (methods?.google || methods?.wallet) && (
+            <div className="login-methods">
+              {methods.google && <a className="login-secondary-btn" href={googleHref}>{copy('web3.google.signIn')}</a>}
+              {methods.wallet && !confirmEmail && <WalletAuth />}
+            </div>
+          )}
+          {guest && confirmEmail && (
+            <form className="login-email-form" onSubmit={event => {
+              event.preventDefault()
+              void run(async () => {
+                await request('google/confirm-email', { code })
+                remember(null)
+                setCode('')
+                await identityChanged()
+              }, 'verify')
+            }}>
+              <p>{copy('web3.google.confirmEmail')}</p>
+              <label>
+                <span>{copy('auth.6DigitCode')}</span>
+                <input className="login-otp-input" autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{6}"
+                  required maxLength={6} value={code} onChange={event => setCode(event.target.value.replace(/\D/g, ''))} />
+              </label>
+              <button className="reader-primary" disabled={busy || code.length !== 6}>
+                {copy(busy ? 'auth.verifying' : 'auth.confirmSignIn')}
+              </button>
+            </form>
+          )}
+          {guest && showEmailForm && !confirmEmail && (
             <form
               className="login-email-form"
               onSubmit={(e) => {
@@ -338,7 +381,7 @@ export function ReaderLogin({
 
           {pending && (
             <div className="login-merge-card">
-              <p>{copy('auth.mergeDescription', { identity: reader.email || copy('auth.wechat') })}</p>
+              <p>{copy('auth.mergeDescription', { identity: reader.email || (global ? reader.googleVerifiedEmail || reader.wallets?.[0] || copy('library.readerAccount') : copy('auth.wechat')) })}</p>
               <div className="login-merge-stats">
                 <span>{copy('shelf.itemCount', { count: localBookmarks.length })}</span>
                 <span>{copy('auth.positionCount', { count: positions.length })}</span>

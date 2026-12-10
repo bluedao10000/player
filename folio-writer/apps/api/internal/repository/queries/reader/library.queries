@@ -23,3 +23,23 @@ SELECT jsonb_build_object('id',r.id,'email',r.email,'pending',r.import_choice IS
 
 -- name: ChooseImport
 UPDATE reader_identities SET import_choice=$2 WHERE id=$1 AND import_choice IS NULL
+
+-- name: GlobalState
+SELECT jsonb_build_object('id',r.id,'email',r.email,'pending',r.import_choice IS NULL,
+ 'plan',m.plan,'planUntil',m.valid_until,'shelfLimit',m.shelf_limit,
+ 'googleLinked',r.google_sub IS NOT NULL,'googleVerifiedEmail',r.google_verified_email,
+ 'wallets',ARRAY(SELECT address FROM reader_wallet_identities WHERE reader_id=r.id ORDER BY created_at,address),
+ 'bookmarks',COALESCE((SELECT jsonb_agg(jsonb_build_object('href',href,'title',title,'work',work,'recordedAt',recorded_at) ORDER BY recorded_at DESC,href) FROM reader_bookmarks WHERE reader_id=r.id),'[]'),
+ 'positions',COALESCE((SELECT jsonb_agg(jsonb_build_object('href',href,'title',title,'work',work,'percent',percent,'anchor',anchor,
+ 'excerpt',excerpt,'recordedAt',recorded_at,'titleLang',title_lang,'workLang',work_lang,'excerptLang',excerpt_lang)
+ ORDER BY recorded_at DESC,href) FROM reader_positions WHERE reader_id=r.id),'[]'))
+ FROM reader_identities r JOIN global_reader_memberships m ON m.reader_id=r.id WHERE r.id=$1 AND m.chain_id=$2
+
+-- name: SaveGlobalBookmark
+INSERT INTO reader_bookmarks(reader_id,href,title,work,recorded_at)
+SELECT $1,$2,$3,$4,$5 FROM global_reader_memberships m WHERE m.reader_id=$1 AND m.chain_id=$6
+ AND (SELECT count(*) FROM reader_bookmarks WHERE reader_id=$1)<m.shelf_limit
+ON CONFLICT(reader_id,href) DO NOTHING
+
+-- name: HasBookmark
+SELECT EXISTS(SELECT FROM reader_bookmarks WHERE reader_id=$1 AND href=$2)

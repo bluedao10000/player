@@ -3,7 +3,7 @@ SELECT pg_advisory_xact_lock(hashtextextended($1, 873))
 
 -- name: TestPaymentByRequest
 SELECT id,offer,fiat_currency,fiat_minor::text,token_units::text,token_decimals,
- chain_id,token,payer,treasury,confirmations,created_at,expires_at FROM global_payment_orders WHERE reader_id=$1 AND request_id=$2
+ chain_id,token,payer,treasury,confirmations,created_at,expires_at FROM global_payment_orders WHERE reader_id=$1 AND request_id=$2 AND plan IS NULL
 
 -- name: TestPaymentWalletOwned
 SELECT EXISTS(SELECT FROM reader_wallet_identities
@@ -15,13 +15,14 @@ WITH stamp AS (SELECT clock_timestamp() AS at)
 		 token_decimals,chain_id,token,payer,treasury,confirmations,created_at,expires_at,test_credits)
 		 SELECT $1,$2,'plus-monthly-test','USD',$3,$4::text::numeric,6,84532,$5,$6,$7,$8,at,
 		  at+make_interval(secs=>$9),$10 FROM stamp
-		 WHERE NOT EXISTS(SELECT FROM global_payment_orders WHERE payer=$6 AND treasury=$7 AND expires_at>at)
-		 RETURNING id,offer,fiat_currency,fiat_minor::text,token_units::text,token_decimals,
+		 WHERE NOT EXISTS(SELECT FROM global_payment_orders WHERE chain_id=84532 AND payer=$6 AND treasury=$7 AND expires_at>at)
+		 ON CONFLICT (reader_id,request_id) DO NOTHING
+RETURNING id,offer,fiat_currency,fiat_minor::text,token_units::text,token_decimals,
  chain_id,token,payer,treasury,confirmations,created_at,expires_at
 
 -- name: TestPaymentByID
 SELECT id,offer,fiat_currency,fiat_minor::text,token_units::text,token_decimals,
- chain_id,token,payer,treasury,confirmations,created_at,expires_at FROM global_payment_orders WHERE reader_id=$1 AND id=$2
+ chain_id,token,payer,treasury,confirmations,created_at,expires_at FROM global_payment_orders WHERE reader_id=$1 AND id=$2 AND plan IS NULL
 
 -- name: TestPaymentAttempts
 SELECT coalesce(jsonb_agg(jsonb_build_object(
@@ -29,7 +30,7 @@ SELECT coalesce(jsonb_agg(jsonb_build_object(
 	 FROM global_payment_attempts WHERE order_id=$1
 
 -- name: TestPaymentOrderChain
-SELECT chain_id FROM global_payment_orders WHERE reader_id=$1 AND id=$2
+SELECT chain_id FROM global_payment_orders WHERE reader_id=$1 AND id=$2 AND plan IS NULL
 
 -- name: TestPaymentLockSubmission
 SELECT pg_advisory_xact_lock(hashtextextended($1, 874))
@@ -50,10 +51,11 @@ SELECT order_id FROM global_payment_attempts WHERE chain_id=$1 AND tx_hash=$2 AN
 WITH target AS (
 	 SELECT a.chain_id,a.tx_hash,a.order_id FROM global_payment_attempts a
 	 WHERE a.next_check<=now() AND a.status IN ('pending','confirming','reorganized')
+ AND EXISTS(SELECT FROM global_payment_orders WHERE id=a.order_id AND plan IS NULL)
 	 ORDER BY a.next_check LIMIT 1 FOR UPDATE SKIP LOCKED
 	), claim AS (
 	 UPDATE global_payment_attempts a SET next_check=now()+interval '2 minutes',lease=gen_random_uuid()
-	 FROM target t WHERE (a.chain_id,a.tx_hash,a.order_id)=(t.chain_id,t.tx_hash,t.order_id) RETURNING a.*
+	 FROM target t WHERE (a.chain_id,a.tx_hash,a.order_id)=(t.chain_id,t.tx_hash,t.order_id) RETURNING a.chain_id,a.tx_hash,a.order_id,a.lease,a.status
 	) SELECT c.chain_id,c.tx_hash,c.order_id,c.lease,c.status,o.payer,o.treasury,o.token_units::text,o.created_at,o.expires_at,o.confirmations
 	FROM claim c JOIN global_payment_orders o ON o.id=c.order_id
 
@@ -78,5 +80,5 @@ SELECT coalesce(jsonb_agg(jsonb_build_object(
 ) ORDER BY created_at DESC),'[]')
 FROM (
  SELECT id,offer,created_at,expires_at,fiat_minor,fiat_currency
- FROM global_payment_orders WHERE reader_id=$1 ORDER BY created_at DESC,id DESC LIMIT 20
+ FROM global_payment_orders WHERE reader_id=$1 AND plan IS NULL ORDER BY created_at DESC,id DESC LIMIT 20
 ) AS recent

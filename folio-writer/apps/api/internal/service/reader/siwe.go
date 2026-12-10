@@ -12,7 +12,10 @@ import (
 	"golang.org/x/crypto/sha3"
 )
 
-const BaseSepolia = 84532
+const (
+	BaseMainnet = 8453
+	BaseSepolia = 84532
+)
 
 var evmAddress = regexp.MustCompile(`^0x[0-9a-fA-F]{40}$`)
 
@@ -40,13 +43,13 @@ func checksumAddress(address string) string {
 	return "0x" + string(value)
 }
 
-func SIWEMessage(origin *url.URL, address, nonce string, chain int64, issued, expires time.Time, linking bool) string {
+func SIWEMessage(origin *url.URL, path, address, nonce string, chain int64, issued, expires time.Time, linking bool) string {
 	statement := "Sign in to Folio Global."
 	if linking {
 		statement = "Link this wallet to your signed-in Folio Global reader account."
 	}
-	return fmt.Sprintf("%s wants you to sign in with your Ethereum account:\n%s\n\n%s\n\nURI: %s/en/account\nVersion: 1\nChain ID: %d\nNonce: %s\nIssued At: %s\nExpiration Time: %s",
-		origin.Host, checksumAddress(address), statement, origin.String(), chain, nonce,
+	return fmt.Sprintf("%s wants you to sign in with your Ethereum account:\n%s\n\n%s\n\nURI: %s%s\nVersion: 1\nChain ID: %d\nNonce: %s\nIssued At: %s\nExpiration Time: %s",
+		origin.Host, checksumAddress(address), statement, origin.String(), path, chain, nonce,
 		issued.UTC().Format(time.RFC3339), expires.UTC().Format(time.RFC3339))
 }
 

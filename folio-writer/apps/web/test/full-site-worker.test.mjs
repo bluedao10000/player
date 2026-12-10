@@ -17,7 +17,8 @@ const auth = '/reader-auth/'
 const exploration = auth + 'exploration/tidepost'
 const events = exploration + '/turns/' + uuid + '/events'
 const tags = '<script type="module" crossorigin src="/assets/index-fixture.js"></script>\n<link rel="stylesheet" href="/assets/index-fixture.css">'
-const shell = '<!doctype html><div id="app"></div><script type="module" src="/assets/index-fixture.js"></script>'
+const policyMarker = '<!--folio-site-policy:global-->\n'
+const shell = '<!doctype html><html lang="zh-CN" data-folio-site-policy="global"><div id="app"></div><script type="module" src="/assets/index-fixture.js"></script>'
 const digest = '1'.repeat(64)
 let vite, worker, siteOrigin, imageOrigin, bindings
 
@@ -65,7 +66,7 @@ function assetTags(request) {
   assert.equal(request.url, siteOrigin + '/folio-assets.html')
   assert.equal(request.method, 'GET')
   assert.equal(request.headers.get('If-None-Match'), null)
-  return new Response(tags)
+  return new Response(policyMarker + tags)
 }
 
 test('full-site opt-in keeps the existing mixed and Global Worker routing isolated', async t => {
@@ -192,7 +193,7 @@ test('home and directory SSR use current asset tags, escaped home data and the b
   assert.equal(fetch.mock.callCount(), 5)
 
   const newer = tags.replace('index-fixture.js', 'index-next.js')
-  const next = await send('/', undefined, { assets: async () => new Response(newer) })
+  const next = await send('/', undefined, { assets: async () => new Response(policyMarker + newer) })
   assert.ok((await next.text()).includes(newer))
 })
 
@@ -342,7 +343,7 @@ test('SPA paths refresh through the index asset and private namespaces never fal
   }
   const head = await send('/me', { method: 'HEAD' }, { assets })
   assert.equal(head.body, null)
-  assert.equal(assets.mock.calls.at(-1).arguments[0].method, 'HEAD')
+  assert.equal(assets.mock.calls.at(-1).arguments[0].method, 'GET')
   assert.equal((await send('/me', post(), { assets })).status, 405)
   for (const path of ['/shelf/deeper', '/play', '/play/a%2fb', '/knowledge/a/b', '/unknown', '//', '/api/private', '/api/v1/reader/state', '/api/billing/alipay/notify']) {
     assert.equal((await send(path, undefined, { assets })).status, 404, path)
@@ -366,6 +367,7 @@ test('missing files under SPA paths return 404 for GET and HEAD without an index
 test('static assets preserve original requests, 206, 304, misses and HEAD behavior', async () => {
   const assets = request => {
     const path = new URL(request.url).pathname
+    if (path === '/folio-assets.html') return assetTags(request)
     const headers = { 'Content-Type': 'text/javascript', ETag: '"chunk"' }
     if (request.headers.get('If-None-Match') === '"chunk"') return new Response(null, { status: 304, headers })
     if (request.headers.get('Range')) return new Response('abc', { status: 206, headers: { ...headers, 'Content-Range': 'bytes 0-2/6' } })
@@ -374,7 +376,7 @@ test('static assets preserve original requests, 206, 304, misses and HEAD behavi
   }
   const original = new Request(siteOrigin + '/assets/app.js?raw=%2f', { headers: { Range: 'bytes=0-2' } })
   const partial = await worker.fetch(original, { ...bindings, ASSETS: { fetch(request) {
-    assert.equal(request, original)
+    if (!request.url.endsWith('/folio-assets.html')) assert.equal(request, original)
     return assets(request)
   } } })
   assert.equal(partial.status, 206)
@@ -388,10 +390,10 @@ test('static assets preserve original requests, 206, 304, misses and HEAD behavi
   assert.equal(await miss.text(), 'asset missing')
   for (const path of ['/art/bebop/spike.webp', '/brand/folio-plane.png', '/index.html', '/root-file.svg', '/assets/missing.js']) {
     const head = await send(path, { method: 'HEAD' }, { assets: request => {
-      assert.equal(request.method, 'HEAD')
+      if (!request.url.endsWith('/folio-assets.html')) assert.equal(request.method, 'HEAD')
       return assets(request)
     } })
-    assert.equal(head.status, path.endsWith('missing.js') ? 404 : 200)
+    assert.equal(head.status, path.endsWith('missing.js') || path === '/index.html' ? 404 : 200)
     assert.equal(head.body, null)
   }
   const favicon = await send('/favicon.ico')
@@ -533,13 +535,13 @@ test('auth relays normal turns, sessions, branch queries and allowed identity he
     assert.equal(options.body, question)
     assert.deepEqual(Object.fromEntries(options.headers), {
       origin: businessOrigin, 'content-type': 'application/json; charset=utf-8',
-      accept: 'application/json', 'x-reader-id': uuid, cookie: 'folio_reader=' + token + '; folio_flow=' + proof,
+      accept: 'application/json', 'x-reader-id': uuid, cookie: 'folio_reader=' + token,
     })
     return Response.json({ error: 'quota' }, { status: 402, headers: { 'Cache-Control': 'public, max-age=100' } })
   })
   const response = await send(turn, post(question, {
     'Content-Type': 'application/json; charset=utf-8', Accept: 'application/json', 'X-Reader-ID': uuid,
-    Cookie: 'unrelated=1; folio_reader=' + token + '; folio_flow=invalid; folio_flow=' + proof,
+    Cookie: 'unrelated=1; folio_reader=' + token + '; folio_flow=' + proof,
     Authorization: 'Bearer private', Referer: siteOrigin + '/login', 'X-Forwarded-Host': 'elsewhere.example',
     Host: new URL(siteOrigin).host, 'User-Agent': 'fixture', 'Last-Event-ID': '33',
   }))
@@ -553,7 +555,6 @@ test('auth relays normal turns, sessions, branch queries and allowed identity he
     [branch + '/memories?q=%E6%B8%AF&scope=work', undefined],
     [branch + '/memories/%E7%A0%81%E5%A4%B4/history?session=' + uuid, undefined],
     [auth + 'email/link', '{}'], [auth + 'progress', '{}'], [auth + 'bookmark', '{}'],
-    [auth + 'membership/checkout', '{}'], [auth + 'membership', undefined],
     [auth + 'merge', ' '.repeat(512 * 1024 - 2) + '{}'], [auth + 'code', ' '.repeat(8190) + '{}'],
     [auth + 'analytics', '{}'],
   ]) {
@@ -600,73 +601,115 @@ test('verification and logout relay only scoped host cookies, with expiry and de
   assert.deepEqual(logout.headers.getSetCookie(), ['folio_reader=; Path=/reader-auth; Secure; HttpOnly; SameSite=Lax; Max-Age=0'])
 })
 
-test('callback preserves both cookie fields and rebases only expected local 303 destinations', async t => {
-  const path = auth + 'callback/wechat?state=a%2fb&code=hello+there'
-  const location = '/login?returnTo=%2Fshelf'
-  const fetch = t.mock.method(globalThis, 'fetch', async (url, options) => {
-    assert.equal(url.href, businessOrigin + path)
-    assert.equal(options.method, 'GET')
-    assert.equal(options.redirect, 'manual')
-    assert.equal(options.headers.get('Cookie'), 'folio_flow=' + proof)
-    return new Response(null, { status: 303, headers: [
-      ['Location', businessOrigin + location],
-      ['Set-Cookie', 'folio_reader=' + token + '; Domain=.business.example; Path=/'],
-      ['Set-Cookie', 'folio_flow=; Domain=.business.example; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT'],
+test('Google navigation validates both redirects and reissues only action-scoped cookies', async t => {
+  const options = { GOOGLE_CLIENT_ID: 'fixture', GLOBAL_RELAY_SECRET: 'fixture-relay', FOLIO_LOCALE_ROUTING: 'true' }
+  const google = new URL('https://accounts.google.com/o/oauth2/v2/auth')
+  google.searchParams.set('client_id', options.GOOGLE_CLIENT_ID)
+  google.searchParams.set('redirect_uri', siteOrigin + auth + 'google/callback')
+  const startPath = auth + 'google/start?locale=ja&returnTo=%2Fja%2Fme'
+  const callbackPath = auth + 'google/callback?code=fixture'
+  const fetch = t.mock.method(globalThis, 'fetch', async (url, upstream) => {
+    assert.equal(url.href, businessOrigin + startPath)
+    assert.equal(upstream.redirect, 'manual')
+    assert.equal(upstream.headers.get('X-Global-Relay-Secret'), 'fixture-relay')
+    assert.equal(upstream.headers.get('Cookie'), null)
+    return new Response(null, { status: 302, headers: [
+      ['Location', google.href],
+      ['Set-Cookie', 'folio_google_flow=' + proof + '; Domain=business.example; Max-Age=600'],
+      ['Set-Cookie', 'folio_reader=' + token],
     ] })
   })
-  const callback = await send(path, { headers: { Cookie: 'folio_flow=' + proof } })
+  const start = await send(startPath, { headers: { 'X-Global-Relay-Secret': 'forged', Cookie: 'folio_google_flow=' + proof } }, options)
+  privateResponse(start, 302)
+  assert.equal(start.headers.get('Location'), google.href)
+  assert.equal(start.headers.get('Referrer-Policy'), 'no-referrer')
+  assert.deepEqual(start.headers.getSetCookie(), [
+    'folio_google_flow=' + proof + '; Path=/reader-auth; Secure; HttpOnly; SameSite=Lax; Max-Age=600',
+  ])
+  for (const target of [google.href.replace('/v2/auth', '/v2/auth/'), google.href.replace('client_id=fixture', 'client_id=other'),
+    google.href.replace('client_id=fixture', 'client_id=fixture&client_id=fixture'), google.href.replace('accounts.google.com', 'other.example'),
+    google.href.replace(encodeURIComponent(siteOrigin), encodeURIComponent('https://elsewhere.example'))]) {
+    fetch.mock.mockImplementation(async () => new Response(null, { status: 302, headers: { Location: target, 'Set-Cookie': 'folio_google_flow=' + proof } }))
+    const invalid = await send(startPath, undefined, options)
+    privateResponse(invalid, 502)
+    assert.deepEqual(invalid.headers.getSetCookie(), [])
+  }
+  const location = '/ja/login?returnTo=%2Fja%2Fme&google=confirm-email'
+  fetch.mock.mockImplementation(async (url, upstream) => {
+    assert.equal(url.href, businessOrigin + callbackPath)
+    assert.equal(upstream.headers.get('Cookie'), 'folio_google_flow=' + proof)
+    return new Response(null, { status: 303, headers: [
+      ['Location', location],
+      ['Set-Cookie', 'folio_google_flow=; Max-Age=0'],
+      ['Set-Cookie', 'folio_google_continuation=' + proof + '; Max-Age=300'],
+      ['Set-Cookie', 'folio_wallet_flow=' + proof],
+    ] })
+  })
+  const callback = await send(callbackPath, { headers: { Cookie: 'folio_google_flow=' + proof + '; folio_wallet_flow=' + proof } }, options)
   privateResponse(callback, 303)
   assert.equal(callback.headers.get('Location'), location)
   assert.equal(callback.headers.get('Referrer-Policy'), 'no-referrer')
   assert.deepEqual(callback.headers.getSetCookie(), [
-    'folio_reader=' + token + '; Path=/reader-auth; Secure; HttpOnly; SameSite=Lax',
-    'folio_flow=; Path=/reader-auth; Secure; HttpOnly; SameSite=Lax; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT',
+    'folio_google_flow=; Path=/reader-auth; Secure; HttpOnly; SameSite=Lax; Max-Age=0',
+    'folio_google_continuation=' + proof + '; Path=/reader-auth; Secure; HttpOnly; SameSite=Lax; Max-Age=300',
   ])
-  fetch.mock.mockImplementation(async () => new Response(null, { status: 303, headers: { Location: '/login?wechat=expired' } }))
-  assert.equal((await send(path)).headers.get('Location'), '/login?wechat=expired')
   for (const [target, status] of [
-    ['https://elsewhere.example/login', 303], ['//business.example/login', 303],
-    [businessOrigin + '//elsewhere.example/login', 303], ['/./../..//elsewhere.example/login', 303],
-    ['/works/../login', 303], [businessOrigin + '/%2e/login', 303], ['/lo%67in', 303],
-    ['//elsewhere.example/login', 303], ['/\\outside.example/login', 303], ['login', 303], ['/login', 302],
+    [businessOrigin + location, 303], ['//business.example/ja/login', 303], ['/ja/lo%67in', 303], ['/ja/me', 303],
+    [location, 302], [location + '&returnTo=https://outside.example', 303],
+    ['/ja/login?returnTo=%2F%2Foutside.example', 303], ['/ja/login?returnTo=%2Fja%2Flogin', 303],
   ]) {
     fetch.mock.mockImplementation(async () => new Response(null, { status, headers: { Location: target, 'Set-Cookie': 'folio_reader=' + token } }))
-    const rejected = await send(path)
+    const rejected = await send(callbackPath, undefined, options)
     privateResponse(rejected, 502)
     assert.equal(rejected.headers.get('Location'), null)
     assert.deepEqual(rejected.headers.getSetCookie(), [])
   }
-  fetch.mock.mockImplementation(async () => new Response(null, { status: 303, headers: { Location: '/login' } }))
-  privateResponse(await send(auth + 'state'), 502)
+  const calls = fetch.mock.callCount()
+  privateResponse(await send(callbackPath, { headers: { Cookie: 'folio_google_flow=' + proof + '; folio_google_flow=' + proof } }, options), 400)
+  assert.equal(fetch.mock.callCount(), calls)
 })
 
-test('disabled WeChat methods stay local and guest state and exploration preserve the upstream gate', async t => {
+test('full-site auth blocks domestic actions and fails closed on old or malformed capabilities and membership', async t => {
   const fetch = rejectFetch(t)
-  for (const flag of ['false', undefined]) {
-    const methods = await send(auth + 'methods', undefined, { FOLIO_WORKER_WECHAT: flag })
-    privateResponse(methods, 200)
-    assert.deepEqual(await methods.json(), { wechat: false })
-    for (const action of ['wechat/start', 'wechat/link']) {
-      privateResponse(await send(auth + action, post(), { FOLIO_WORKER_WECHAT: flag }), 404)
-    }
+  for (const flag of ['true', undefined]) {
+    await assert.rejects(send(auth + 'methods', undefined, { FOLIO_WORKER_WECHAT: flag }), /FOLIO_WORKER_WECHAT=false/)
   }
+  for (const [action, init] of [
+    ['wechat/start', post()], ['wechat/link', post()], ['callback/wechat', undefined], ['wechat/callback', undefined],
+    ['membership/checkout', post()], ['%77echat/start', post()], ['callback/%77echat', undefined],
+    ['membership/%63heckout', post()], ['membership%2Fcheckout', post()],
+  ]) privateResponse(await send(auth + action, init), 404)
   assert.equal(fetch.mock.callCount(), 0)
-  fetch.mock.mockImplementation(async (url, options) => {
+  for (const [data, version] of [[{ wechat: true }, ''], [{ wechat: false, google: 'true', wallet: true }, '1']]) {
+    fetch.mock.mockImplementation(async () => Response.json(data, { headers: { 'X-Global-Reader-Version': version } }))
+    const methods = await send(auth + 'methods')
+    privateResponse(methods, 200)
+    assert.deepEqual(await methods.json(), { wechat: false, google: false, wallet: false })
+  }
+  fetch.mock.mockImplementation(async () => Response.json({ wechat: false, google: true, wallet: true, extra: true },
+    { headers: { 'X-Global-Reader-Version': '1' } }))
+  assert.deepEqual(await (await send(auth + 'methods')).json(), { wechat: false, google: true, wallet: true })
+  const summary = {
+    plan: 'free', periodStart: '2026-12-01T00:00:00Z', periodEnd: '2027-01-01T00:00:00Z',
+    credits: 10, usedMicro: 1000000, creditUsage: [], wallets: [], paymentAvailable: false, offers: [],
+  }
+  for (const version of ['', '2', '1']) {
+    fetch.mock.mockImplementation(async () => Response.json({ ...summary, fen: 20, alipay: true },
+      { headers: { 'X-Global-Reader-Version': version } }))
+    const membership = await (await send(auth + 'membership')).json()
+    assert.equal(membership.credits, version === '1' ? 10 : 0)
+    assert.equal(membership.paymentAvailable, false)
+    assert.equal('alipay' in membership || 'fen' in membership, false)
+  }
+  fetch.mock.mockImplementation(async (url, upstream) => {
     assert.equal(url.origin, businessOrigin)
-    assert.equal(options.headers.get('Cookie'), null)
-    if (url.pathname === auth + 'methods') return Response.json({ wechat: true })
+    assert.equal(upstream.headers.get('Cookie'), null)
     if (url.pathname === auth + 'state') return Response.json(null)
     return Response.json({ error: 'login' }, { status: 401 })
   })
-  const enabled = await send(auth + 'methods', undefined, { FOLIO_WORKER_WECHAT: 'true' })
-  assert.deepEqual(await enabled.json(), { wechat: true })
-  const state = await send(auth + 'state')
-  privateResponse(state, 200)
-  assert.equal(await state.json(), null)
+  assert.equal(await (await send(auth + 'state')).json(), null)
   for (const path of [exploration, exploration + '/sessions', events + '?after=0']) {
-    const guest = await send(path, { headers: { Cookie: 'folio_reader=invalid' } })
-    privateResponse(guest, 401)
-    assert.deepEqual(await guest.json(), { error: 'login' })
+    privateResponse(await send(path), 401)
   }
 })
 
@@ -858,7 +901,7 @@ test('locale switch validates exact form and issues a host-only preference cooki
 test('localized private shells use clean assets and first-byte metadata and form', async t => {
   const fetch = rejectFetch(t)
   const mount = '<div id="app"><!--folio-noscript--></div>'
-  const html = '<!doctype html><html lang="zh-CN"><head><!--folio-head--><title>Folio 时光</title><!--/folio-head-->' +
+  const html = '<!doctype html><html lang="zh-CN" data-folio-site-policy="global"><head><!--folio-head--><title>Folio 时光</title><!--/folio-head-->' +
     tags + '</head><body>' + mount + '</body></html>'
   const assets = request => {
     assert.equal(request.url, siteOrigin + '/index.html')
@@ -877,7 +920,7 @@ test('localized private shells use clean assets and first-byte metadata and form
   assert.equal(en.headers.get('ETag'), null)
   assert.equal(en.headers.get('Content-Length'), null)
   const english = await en.text()
-  assert.match(english, /<html lang="en" data-folio-localized="true">/)
+  assert.match(english, /<html lang="en" data-folio-localized="true" data-folio-site-policy="global">/)
   assert.match(english, /content="noindex,follow"/)
   assert.match(english, /property="og:locale" content="en_US"/)
   assert.ok(english.includes(siteOrigin + '/en/me"'))
@@ -970,32 +1013,29 @@ test('localized public content and locale sitemaps share indexability and canoni
   assert.equal(invalid.headers.get('Retry-After'), '60')
 })
 
-test('localized callbacks preserve separate upstream cookies and SSE stays byte-identical', async t => {
+test('localized Google callbacks preserve all four local return paths and SSE stays byte-identical', async t => {
   const frame = 'id: 7\nevent: delta\ndata: {"text":"片段"}\n\n'
-  let returnTo
+  let location
   const fetch = t.mock.method(globalThis, 'fetch', async (url, options) => {
     assert.equal(options.headers.get('Cookie'), 'folio_reader=' + token)
     if (url.pathname.endsWith('/events')) {
       assert.equal(options.headers.get('Last-Event-ID'), '6')
       return new Response(frame, { headers: { 'Content-Type': 'text/event-stream' } })
     }
-    const headers = new Headers({ Location: '/login?' + new URLSearchParams({ returnTo }) })
+    const headers = new Headers({ Location: location })
     headers.append('Set-Cookie', 'folio_reader=' + token + '; Path=/')
-    headers.append('Set-Cookie', 'folio_flow=; Max-Age=0')
+    headers.append('Set-Cookie', 'folio_google_flow=; Max-Age=0')
     return new Response(null, { status: 303, headers })
   })
   const Cookie = 'folio_locale=en; folio_reader=' + token
-  for (const locale of ['zh', 'ja', 'ko']) {
-    returnTo = '/' + locale + '/works?x=%2f&x=+'
-    const callback = await localeSend(auth + 'callback/wechat?code=fixture', { headers: { Cookie } }, { FOLIO_WORKER_WECHAT: 'true' })
+  for (const locale of ['en', 'zh', 'ja', 'ko']) {
+    const returnTo = '/' + locale + '/works?x=%2B&x=+'
+    location = '/' + locale + '/login?' + new URLSearchParams({ returnTo })
+    const callback = await localeSend(auth + 'google/callback?code=fixture', { headers: { Cookie } })
     assert.equal(callback.status, 303)
-    assert.equal(callback.headers.get('Location'), '/' + locale + '/login?' + new URLSearchParams({ returnTo }))
+    assert.equal(callback.headers.get('Location'), location)
     assert.equal(callback.headers.getSetCookie().length, 2)
   }
-  returnTo = '/zh/works?invalid=\\'
-  const invalid = await localeSend(auth + 'callback/wechat?code=fixture', { headers: { Cookie } }, { FOLIO_WORKER_WECHAT: 'true' })
-  assert.equal(invalid.status, 303)
-  assert.equal(invalid.headers.get('Location'), '/en/login?returnTo=%2Fen%2Fme')
   const stream = await localeSend(events, { headers: { Cookie, 'Last-Event-ID': '6' } })
   assert.equal(stream.headers.get('Cache-Control'), 'private, no-store, no-transform')
   assert.equal(await stream.text(), frame)

@@ -1,4 +1,4 @@
-// Package payment independently verifies Base Sepolia testnet ERC-20 receipts.
+// Package payment independently verifies Base Mainnet and Base Sepolia USDC receipts.
 package payment
 
 import (
@@ -15,13 +15,29 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"anime-agent/api/internal/netroute"
+	account "anime-agent/api/internal/service/reader"
 )
 
 const (
-	BaseSepolia     = 84532
+	BaseMainnet     = account.BaseMainnet
+	BaseSepolia     = account.BaseSepolia
+	BaseMainnetUSDC = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
 	BaseSepoliaUSDC = "0x036cbd53842c5426634e7929541ec2318f3dcf7e"
 	transferTopic   = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
 )
+
+func USDCToken(chain int64) string {
+	switch chain {
+	case BaseMainnet:
+		return BaseMainnetUSDC
+	case BaseSepolia:
+		return BaseSepoliaUSDC
+	default:
+		return ""
+	}
+}
 
 type Status string
 
@@ -38,6 +54,7 @@ const (
 )
 
 type Quote struct {
+	Chain                   int64
 	Payer, Treasury, Amount string
 	CreatedAt, ExpiresAt    time.Time
 	Confirmations           uint64
@@ -45,6 +62,7 @@ type Quote struct {
 
 type Observation struct {
 	Status         Status  `json:"status"`
+	Provisional    Status  `json:"provisional_status,omitempty"`
 	BlockHash      string  `json:"block_hash,omitempty"`
 	LogIndex       string  `json:"log_index,omitempty"`
 	Observed       string  `json:"observed_token_units,omitempty"`
@@ -103,6 +121,31 @@ func (rpc rpcClient) call(ctx context.Context, method string, params []any, resu
 	return nil
 }
 
+func dialRPC(endpoint string, loopback bool) (rpcClient, error) {
+	parsed, err := url.Parse(endpoint)
+	if err != nil || parsed.Hostname() == "" || parsed.User != nil || strings.Contains(endpoint, "#") ||
+		(parsed.Scheme != "https" && !(loopback && parsed.Scheme == "http" &&
+			(parsed.Hostname() == "127.0.0.1" || parsed.Hostname() == "::1" || parsed.Hostname() == "localhost"))) {
+		return rpcClient{}, errors.New("invalid RPC endpoint")
+	}
+	return rpcClient{endpoint: parsed.String(), client: &http.Client{
+		Timeout: 8 * time.Second, Transport: netroute.DefaultTransport(),
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+	}}, nil
+}
+
+func (rpc rpcClient) checkChain(ctx context.Context, expected int64) error {
+	var raw string
+	if err := rpc.call(ctx, "eth_chainId", nil, &raw); err != nil {
+		return err
+	}
+	chain, err := quantity(raw)
+	if err != nil || chain != uint64(expected) {
+		return errors.New("unexpected RPC chain")
+	}
+	return nil
+}
+
 func quantity(raw string) (uint64, error) {
 	digits, ok := strings.CutPrefix(raw, "0x")
 	if !ok || digits == "" || (len(digits) > 1 && digits[0] == '0') {
@@ -146,23 +189,20 @@ func Observe(ctx context.Context, endpoint, hash string, quote Quote) (Observati
 	if quoteAmount.BitLen() > 256 {
 		return Observation{}, errors.New("token amount exceeds uint256")
 	}
-	rpcURL, err := url.Parse(endpoint)
-	if err != nil || rpcURL.Hostname() == "" || rpcURL.User != nil || rpcURL.Fragment != "" ||
-		(rpcURL.Scheme != "https" && !(rpcURL.Scheme == "http" &&
-			(rpcURL.Hostname() == "127.0.0.1" || rpcURL.Hostname() == "::1" || rpcURL.Hostname() == "localhost"))) {
-		return Observation{}, errors.New("RPC endpoint must use HTTPS or loopback HTTP")
+	// Calls made by the original Sepolia adapter leave Chain unset.
+	if quote.Chain == 0 {
+		quote.Chain = BaseSepolia
 	}
-	rpc := rpcClient{endpoint: rpcURL.String(), client: &http.Client{
-		Timeout:       8 * time.Second,
-		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
-	}}
-	var chainValue string
-	if err := rpc.call(ctx, "eth_chainId", nil, &chainValue); err != nil {
+	token := USDCToken(quote.Chain)
+	if token == "" {
+		return Observation{}, errors.New("unsupported payment chain")
+	}
+	rpc, err := dialRPC(endpoint, true)
+	if err != nil {
 		return Observation{}, err
 	}
-	chain, err := quantity(chainValue)
-	if err != nil || chain != BaseSepolia {
-		return Observation{}, errors.New("RPC endpoint is not Base Sepolia")
+	if err := rpc.checkChain(ctx, quote.Chain); err != nil {
+		return Observation{}, err
 	}
 	var tx *receipt
 	if err := rpc.call(ctx, "eth_getTransactionReceipt", []any{hash}, &tx); err != nil {
@@ -189,58 +229,24 @@ func Observe(ctx context.Context, endpoint, hash string, quote Quote) (Observati
 	if err != nil || canonicalHeight != height {
 		return Observation{}, errors.New("canonical block height is invalid")
 	}
-	result := Observation{BlockHash: strings.ToLower(tx.BlockHash)}
-	if tx.Status == "0x0" {
-		result.Status = Failed
-		return result, nil
+	result := Observation{BlockHash: strings.ToLower(tx.BlockHash), ReceiptBlock: &height}
+	if err := transferEvidence(tx, hash, token, quote, quoteAmount, &result); err != nil {
+		return Observation{}, err
 	}
-	if tx.Status != "0x1" {
-		return Observation{}, errors.New("invalid receipt status")
-	}
-	result.Status = Mismatch
-	if !strings.EqualFold(tx.From, quote.Payer) || !strings.EqualFold(tx.To, BaseSepoliaUSDC) {
-		return result, nil
-	}
-	from, to := addressTopic(quote.Payer), addressTopic(quote.Treasury)
-	for _, log := range tx.Logs {
-		if log.Removed || !strings.EqualFold(log.Address, BaseSepoliaUSDC) || len(log.Topics) != 3 ||
-			!strings.EqualFold(log.Topics[0], transferTopic) || !strings.EqualFold(log.Topics[1], from) ||
-			!strings.EqualFold(log.Topics[2], to) {
-			continue
+	if result.Status == Confirming {
+		timestamp, err := quantity(canonical.Timestamp)
+		if err != nil || timestamp > uint64(1<<63-1) {
+			return Observation{}, errors.New("invalid canonical block timestamp")
 		}
-		if result.LogIndex != "" {
-			return Observation{Status: Mismatch, BlockHash: result.BlockHash}, nil
-		}
-		if !strings.EqualFold(log.TransactionHash, hash) || !strings.EqualFold(log.BlockHash, tx.BlockHash) ||
-			!hashPattern.MatchString(strings.ToLower(log.Data)) {
-			return Observation{}, errors.New("invalid transfer log evidence")
-		}
-		if _, err := quantity(log.LogIndex); err != nil {
-			return Observation{}, err
-		}
-		result.LogIndex = log.LogIndex
-		seen, _ := new(big.Int).SetString(log.Data[2:], 16)
-		result.Observed = seen.String()
-		switch seen.Cmp(quoteAmount) {
-		case -1:
-			result.Status = Underpaid
-		case 1:
-			result.Status = Overpaid
-		default:
-			result.Status = Confirming
+		paidAt := time.Unix(int64(timestamp), 0)
+		if paidAt.Before(quote.CreatedAt) || !paidAt.Before(quote.ExpiresAt) {
+			result.Status = OutsideWindow
 		}
 	}
-	if result.Status != Confirming {
-		return result, nil
-	}
-	timestamp, err := quantity(canonical.Timestamp)
-	if err != nil || timestamp > uint64(1<<63-1) {
-		return Observation{}, errors.New("invalid canonical block timestamp")
-	}
-	paidAt := time.Unix(int64(timestamp), 0)
-	if paidAt.Before(quote.CreatedAt) || !paidAt.Before(quote.ExpiresAt) {
-		result.Status = OutsideWindow
-		return result, nil
+	outcome := result.Status
+	result.Status = Confirming
+	if outcome != Confirming {
+		result.Provisional = outcome
 	}
 	var latestValue string
 	if err := rpc.call(ctx, "eth_blockNumber", nil, &latestValue); err != nil {
@@ -250,7 +256,6 @@ func Observe(ctx context.Context, endpoint, hash string, quote Quote) (Observati
 	if err != nil {
 		return Observation{}, err
 	}
-	result.ReceiptBlock = &height
 	result.LatestBlock = &latest
 	if latest >= height && latest-height >= quote.Confirmations-1 {
 		var finalized *block
@@ -271,9 +276,63 @@ func Observe(ctx context.Context, endpoint, hash string, quote Quote) (Observati
 				if recheck == nil || !strings.EqualFold(recheck.Hash, tx.BlockHash) {
 					return Observation{Status: Reorganized}, nil
 				}
-				result.Status = Verified
+				recheckHeight, err := quantity(recheck.Number)
+				if err != nil || recheckHeight != height {
+					return Observation{}, errors.New("invalid final canonical block height")
+				}
+				result.Provisional = ""
+				result.Status = outcome
+				if outcome == Confirming {
+					result.Status = Verified
+				}
 			}
 		}
 	}
 	return result, nil
+}
+
+func transferEvidence(tx *receipt, hash, token string, quote Quote, amount *big.Int, result *Observation) error {
+	switch tx.Status {
+	case "0x0":
+		result.Status = Failed
+		return nil
+	case "0x1":
+	default:
+		return errors.New("invalid receipt status")
+	}
+	result.Status = Mismatch
+	if !strings.EqualFold(tx.From, quote.Payer) || !strings.EqualFold(tx.To, token) {
+		return nil
+	}
+	from, to := addressTopic(quote.Payer), addressTopic(quote.Treasury)
+	for _, log := range tx.Logs {
+		if log.Removed || !strings.EqualFold(log.Address, token) || len(log.Topics) != 3 ||
+			!strings.EqualFold(log.Topics[0], transferTopic) || !strings.EqualFold(log.Topics[1], from) ||
+			!strings.EqualFold(log.Topics[2], to) {
+			continue
+		}
+		if result.LogIndex != "" {
+			result.Status = Mismatch
+			return nil
+		}
+		if !strings.EqualFold(log.TransactionHash, hash) || !strings.EqualFold(log.BlockHash, tx.BlockHash) ||
+			!hashPattern.MatchString(strings.ToLower(log.Data)) {
+			return errors.New("invalid transfer log evidence")
+		}
+		if _, err := quantity(log.LogIndex); err != nil {
+			return err
+		}
+		result.LogIndex = log.LogIndex
+		seen, _ := new(big.Int).SetString(log.Data[2:], 16)
+		result.Observed = seen.String()
+		switch seen.Cmp(amount) {
+		case -1:
+			result.Status = Underpaid
+		case 1:
+			result.Status = Overpaid
+		default:
+			result.Status = Confirming
+		}
+	}
+	return nil
 }

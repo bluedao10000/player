@@ -1583,3 +1583,49 @@
     padding: 24px 18px 14px;
   }
 }
+
+.web3-fields {
+  display: grid;
+  gap: .75rem;
+  margin-block: .75rem;
+}
+
+.web3-fields label {
+  display: grid;
+  gap: .3rem;
+  min-width: 0;
+}
+
+.web3-fields select,
+.web3-fields input {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+}
+
+.web3-quote {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .4rem 1rem;
+}
+
+.web3-quote dd {
+  margin: 0;
+}
+
+.web3-membership code,
+.web3-wallet-row code,
+.me-identity-row h1 {
+  overflow-wrap: anywhere;
+}
+
+.web3-wallet-row > div {
+  min-width: 0;
+  display: grid;
+  gap: .25rem;
+}
+
+.web3-membership details > summary {
+  cursor: pointer;
+  padding-block: .65rem;
+}

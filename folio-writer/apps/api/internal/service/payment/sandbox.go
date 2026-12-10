@@ -6,7 +6,6 @@ import (
 	"errors"
 	"math/big"
 	"os"
-	"regexp"
 	"strconv"
 	"strings"
 	"time"
@@ -16,13 +15,6 @@ import (
 
 	queries "anime-agent/api/internal/repository/queries/billing"
 	"anime-agent/api/internal/service/membership"
-)
-
-var (
-	ErrConflict = errors.New("payment order conflict")
-	ErrNotFound = errors.New("payment order not found")
-	ErrInvalid  = errors.New("invalid payment request")
-	orderID     = regexp.MustCompile(`^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$`)
 )
 
 type Sandbox struct {

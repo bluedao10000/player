@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { isIP } from 'node:net'
 import { serve } from 'srvx/node'
+import type { ServerRequest } from 'srvx'
 import { readerAuthAction, readerAuthPrefix } from './features/reader/auth-path.server'
 import { authRequest } from './features/reader/proxy.server'
 import { billingNotification } from './features/reader/billing.server'
@@ -13,7 +14,7 @@ const settings = parseReaderApiSettings(process.env)
 const proxyIP = process.env.READER_API_TRUSTED_PROXY_IP
 if (proxyIP && !isIP(proxyIP)) throw new Error('READER_API_TRUSTED_PROXY_IP must be a single IP address')
 
-function domesticFallback(request: Request) {
+function domesticFallback(request: ServerRequest) {
   const url = new URL(request.url)
   const { pathname } = url
   const read = request.method === 'GET' || request.method === 'HEAD'
@@ -29,7 +30,7 @@ function domesticFallback(request: Request) {
     return post ? billingNotification(request) : allowed('POST')
   if (pathname.startsWith(readerAuthPrefix))
     return request.method === 'GET' || post
-      ? authRequest(request, readerAuthAction(pathname))
+      ? authRequest(request, readerAuthAction(pathname), false, request.runtime?.node?.req.url?.split('?', 1)[0])
       : allowed('GET, POST')
   return new Response(null, { status: 404 })
 }

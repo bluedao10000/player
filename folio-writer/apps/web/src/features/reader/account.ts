@@ -52,7 +52,10 @@ type Reader = {
   email: string | null
   plan: 'free' | 'plus' | 'pro'
   planUntil: string | null
-  wechatLinked: boolean
+  wechatLinked?: boolean
+  googleLinked?: boolean
+  googleVerifiedEmail?: string
+  wallets?: string[]
   pending: boolean
   bookmarks: Bookmark[]
   positions: Position[]
@@ -168,7 +171,12 @@ export async function request(
       response.status === 422 && Array.isArray(issues) && issues.every(item => typeof item === 'string') ? issues : undefined)
   }
   if (path === 'logout') resetAnalyticsIdentity()
-  return response.status === 204 ? null : response.json()
+  if (response.status === 204) return null
+  if (response.status === 202) {
+    const body = await response.text()
+    return body ? JSON.parse(body) : null
+  }
+  return response.json()
 }
 export function useShelf() {
   const reader = useAccount()

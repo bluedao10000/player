@@ -7,9 +7,9 @@ import { readerViewFor } from '../features/global/route-view'
 import { messagesFor } from '../features/i18n/catalog'
 import { ReaderProvider } from '../features/i18n/provider'
 import { ReaderHead } from '../features/seo/reader-head'
-import type { ReaderView } from '../features/i18n/registry'
+import type { ReaderView, SitePolicy } from '../features/i18n/registry'
 
-export type ReaderRouterContext = { localeRouting: boolean; view: ReaderView; overlay?: boolean }
+export type ReaderRouterContext = { localeRouting: boolean; view: ReaderView; overlay?: boolean; sitePolicy?: SitePolicy }
 
 function ReaderStatus({ message }: { message: 'status.loading' | 'status.missing' | 'status.unavailable' }) {
   const context = Route.useRouteContext()
@@ -23,7 +23,7 @@ export const Route = createRootRouteWithContext<ReaderRouterContext>()({
     location: { pathname: string }
     serverContext?: { readerRequestHref?: string }
   }) => ({
-    view: readerViewFor(location.pathname, context.localeRouting),
+    view: { ...readerViewFor(location.pathname, context.localeRouting), sitePolicy: context.sitePolicy, overlay: context.overlay },
     readerRequestHref: serverContext?.readerRequestHref,
   }),
   head: ({ match }) => {

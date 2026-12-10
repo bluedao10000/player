@@ -1,4 +1,7 @@
-import { useMessages } from '../i18n/provider'
+import { GlobalMembership } from './global-membership'
+import { CreditActivity, CreditBalance } from './membership-credits'
+import type { BaseChain, CreditUsage } from './web3-contract'
+import { useMessages, useReaderView } from '../i18n/provider'
 import { useEffect, useState } from 'react'
 import { request, readerError, ReaderRequestError } from './account'
 
@@ -9,12 +12,6 @@ type Order = {
   plan: PlanId
   amount_fen: number
   status: 'paid' | 'closed' | 'pending' | 'refunded'
-}
-type CreditUsage = {
-  id: string
-  reason: 'exploration' | 'story_scene'
-  microcredits: number
-  recordedAt: string
 }
 type Summary = {
   enabled: boolean
@@ -49,12 +46,18 @@ function Chevron({ open }: { open: boolean }) {
   )
 }
 
-export function Membership({ readerId }: { readerId: string }) {
+export function Membership({ readerId, onWalletChain }: {
+  readerId: string
+  onWalletChain?: (chain: BaseChain | undefined) => void
+}) {
+  return useReaderView().sitePolicy === 'global'
+    ? <GlobalMembership readerId={readerId} onWalletChain={onWalletChain} />
+    : <DomesticMembership readerId={readerId} />
+}
+
+function DomesticMembership({ readerId }: { readerId: string }) {
   const { t: copy, format } = useMessages()
   const amount = (fen: number) => format.currency(fen / 100, 'CNY')
-  const creditTime = (value: string) => format.date(new Date(value), 'Asia/Shanghai', {
-    dateStyle: 'short', timeStyle: 'short',
-  })
   const states = {
     paid: copy('billing.paid'),
     closed: copy('billing.closed'),
@@ -128,14 +131,6 @@ export function Membership({ readerId }: { readerId: string }) {
     }
   }
 
-  const remaining = data
-    ? Math.floor(Math.max(0, data.credits - data.usedMicro / 1000000))
-    : 0
-  const ratio =
-    data && data.credits > 0
-      ? Math.max(0, Math.min(100, Math.round((remaining / data.credits) * 100)))
-      : 0
-
   return (
     <section className="me-card me-membership" aria-label={copy('billing.membershipBenefits')}>
       <div className="me-card-head">
@@ -156,18 +151,7 @@ export function Membership({ readerId }: { readerId: string }) {
 
       {data && (
         <>
-          <div className="me-credits">
-            <div className="me-credits-row">
-              <strong>{format.number(remaining)}</strong>
-              <span>/ {format.number(data.credits)}{' '}{copy('billing.credits')}</span>
-            </div>
-            <div className="me-meter" aria-hidden="true">
-              <span className="me-meter-fill" style={{ width: ratio + '%' }} />
-            </div>
-            <p className="me-credits-meta">{copy('billing.currentPeriodEnds')}{' '}
-              {format.date(new Date(data.periodEnd), 'Asia/Shanghai')}
-            </p>
-          </div>
+          <CreditBalance period={data} />
 
           <div className="me-drawers">
             <div className="me-drawer">
@@ -185,27 +169,7 @@ export function Membership({ readerId }: { readerId: string }) {
               </button>
               {creditsOpen && (
                 <div className="me-drawer-body">
-                  <p className="me-credits-meta">{copy('billing.eachCompletedAnswerOrStoryContinuationCosts1Credit')}</p>
-                  <ul className="me-order-list">
-                    {data.creditUsage?.map((entry) => (
-                      <li key={entry.id}>
-                        <span>
-                          <b>{entry.reason === 'story_scene' ? copy('billing.storyContinuation') : copy('billing.aiStoryDiscussion')}</b>
-                          {' · '}
-                          {creditTime(entry.recordedAt)}
-                        </span>
-                        <span>−{format.number(entry.microcredits / 1000000)}</span>
-                      </li>
-                    ))}
-                    <li>
-                      <span>
-                        <b>{copy('billing.creditsThisPeriod')}</b>
-                        {' · '}
-                        {creditTime(data.periodStart)}
-                      </span>
-                      <span>+{format.number(data.credits)}</span>
-                    </li>
-                  </ul>
+                  <CreditActivity period={data} />
                 </div>
               )}
             </div>

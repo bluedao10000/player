@@ -1,14 +1,34 @@
 import { KnowledgeError } from '@anime/shared/knowledge'
 import { digest } from '../translations/core'
 import { overlaySelectors, representationLanguage, type TranslationService } from '../translations/service.server'
-import { localizedCallback } from './return-path'
 import { explorationTurnEventsPath } from '@anime/shared/exploration'
 import { readBody } from '../../lib/request-body.server'
 import { discardBody, mediaType, pickHeaders, rawQuery, upstreamUrl, validators } from '../../lib/worker-http'
 import type { FullSiteSettings } from '../global/site.server'
-import { readerAuthAction, readerAuthActionAllowed } from './auth-path.server'
+import {
+  globalReaderActionAllowed, globalRelayHeader, globalReturnPath, globalVersion, globalVersionHeader,
+  readerAuthAction, readerLocale, validGoogleAuthorization,
+} from './auth-path.server'
+import { globalMembership, unavailableMembership } from './web3-contract'
 
-const cookiePattern = /^(folio_reader|folio_flow)=([a-f0-9]{64}|)$/
+const sessionCookie = 'folio_reader'
+const credentialNames = new Set([sessionCookie, 'folio_flow', 'folio_google_flow', 'folio_google_continuation',
+  'folio_wallet_flow', 'folio_wallet_link_flow'])
+const proofFor: Record<string, string> = {
+  'google/callback': 'folio_google_flow', 'google/confirm-email': 'folio_google_continuation',
+  'wallet/verify': 'folio_wallet_flow', 'wallet/link/verify': 'folio_wallet_link_flow',
+}
+const cookieWrites: Record<string, string[]> = {
+  verify: [sessionCookie], logout: [sessionCookie],
+  'google/start': ['folio_google_flow'],
+  'google/callback': ['folio_google_flow', 'folio_google_continuation', sessionCookie],
+  'google/confirm-email': ['folio_google_continuation', sessionCookie],
+  'wallet/challenge': ['folio_wallet_flow'], 'wallet/verify': ['folio_wallet_flow', sessionCookie],
+  'wallet/link/challenge': ['folio_wallet_link_flow'], 'wallet/link/verify': ['folio_wallet_link_flow'],
+}
+const token = /^[a-f0-9]{64}$/
+const blockedActions = new Set(['wechat/start', 'wechat/link', 'wechat/callback', 'callback/wechat', 'membership/checkout'])
+const googleResults = new Set(['confirm-email', 'cancelled', 'expired', 'conflict', 'failed', 'try_again'])
 const eventsHeaderTimeout = 4500
 // Match the public knowledge routes in the ingress configuration.
 const publicKnowledgePath = /^\/api\/v1\/knowledge\/(?:discovery|works(?:\/[0-9a-fA-F-]{36})?|worlds(?:\/[a-z0-9-]+(?:\/(?:characters|chapters|scenes)\/[a-z0-9-]+)?)?)$/
@@ -97,33 +117,62 @@ async function localizedKnowledge(request: Request, source: URL, locale: Paramet
   }
 }
 
-function appendReaderCookies(headers: Headers, upstream: Headers) {
+function readerCookies(raw: string | null, action: string) {
+  const seen = new Set<string>()
+  const cookies = []
+  for (const field of (raw ?? '').split(';')) {
+    const cookie = field.trim()
+    const [name, ...parts] = cookie.split('=')
+    if (!credentialNames.has(name)) continue
+    if (seen.has(name)) return null
+    seen.add(name)
+    if (name !== sessionCookie && name !== proofFor[action]) continue
+    if (parts.length !== 1 || !token.test(parts[0])) return null
+    cookies.push(cookie)
+  }
+  return cookies.join('; ')
+}
+
+function appendReaderCookies(headers: Headers, upstream: Headers, action: string) {
   const fields = 'getAll' in upstream && typeof upstream.getAll === 'function'
     ? upstream.getAll('Set-Cookie') as string[] : upstream.getSetCookie()
+  const allowed = cookieWrites[action] ?? []
+  const cookies: string[] = []
+  const seen = new Set<string>()
   for (const field of fields) {
     const [cookie, ...attributes] = field.split(';').map(part => part.trim())
-    if (!cookiePattern.test(cookie)) continue
-    const lifetime = attributes.filter(attribute =>
-      /^Max-Age=-?\d+$/i.test(attribute) ||
-      (/^Expires=/i.test(attribute) && Number.isFinite(Date.parse(attribute.slice(8)))),
-    )
-    headers.append('Set-Cookie', [cookie, 'Path=/reader-auth', 'Secure', 'HttpOnly', 'SameSite=Lax', ...lifetime].join('; '))
+    const [name, ...parts] = cookie.split('=')
+    if (!allowed.includes(name)) continue
+    if (seen.has(name)) return false
+    seen.add(name)
+    const value = parts[0]
+    const age = attributes.find(attribute => /^Max-Age=-?\d+$/i.test(attribute))
+    if (parts.length !== 1 || (value === '' ? age?.toLowerCase() !== 'max-age=0' : !token.test(value))) continue
+    const expires = attributes.find(attribute => /^Expires=/i.test(attribute) && Number.isFinite(Date.parse(attribute.slice(8))))
+    const lifetime = [...(age ? ['Max-Age=' + age.slice(8)] : []), ...(expires ? ['Expires=' + expires.slice(8)] : [])]
+    cookies.push([cookie, 'Path=/reader-auth', 'Secure', 'HttpOnly', 'SameSite=Lax', ...lifetime].join('; '))
   }
+  for (const cookie of cookies) headers.append('Set-Cookie', cookie)
+  return true
 }
 
-function callbackLocation(location: string | null, origin: string) {
-  if (!location || /[\\\s]/.test(location)) return
-  const local = location.startsWith('/') && !location.startsWith('//')
-  const absolute = /^https:\/\/[^/?#]+([^?#]*)/.exec(location)
-  if (!local && !absolute) return
-  const rawPath = local ? location.split(/[?#]/, 1)[0] : absolute?.[1] || '/'
-  if (/%|\/\/|(?:^|\/)\.{1,2}(?:\/|$)|[\x00-\x1f\x7f]/.test(rawPath)) return
-  const target = URL.parse(location, origin)
-  if (!target || target.origin !== origin || target.username || target.password || target.pathname.startsWith('//')) return
-  return target.pathname + rawQuery(target) + target.hash
+function googleCallbackTarget(raw: string | null, origin: string, localeRouting: boolean) {
+  if (!raw || !/^\/(?:en|zh|ja|ko)\/login\?/.test(raw) || /[\\\s]/.test(raw)) return
+  const url = new URL(raw, origin)
+  const locale = readerLocale(url.pathname.split('/')[1])
+  if (url.origin !== origin || url.pathname !== `/${locale}/login` || url.hash) return
+  const { searchParams: query } = url
+  if ([...query.keys()].some(key => key !== 'returnTo' && key !== 'google') ||
+    query.getAll('returnTo').length !== 1 || query.getAll('google').length > 1) return
+  const target = query.get('returnTo')
+  const result = query.get('google')
+  if (target !== globalReturnPath(target, locale) || (result !== null && !googleResults.has(result))) return
+  if (localeRouting) return url.pathname + rawQuery(url)
+  query.set('returnTo', target.slice(locale.length + 1).replace(/^\/anime\//, '/work/'))
+  return '/login?' + query
 }
 
-export async function publicReaderAuth(request: Request, url: URL, settings: FullSiteSettings) {
+export async function publicReaderAuth(request: Request, url: URL, settings: FullSiteSettings, testGoogleEndpoint?: URL) {
   const headers = new Headers({
     'Cache-Control': 'private, no-store',
     'X-Robots-Tag': 'noindex',
@@ -131,19 +180,32 @@ export async function publicReaderAuth(request: Request, url: URL, settings: Ful
     'X-Content-Type-Options': 'nosniff',
   })
   const reply = (status: number, body?: BodyInit) => new Response(body, { status, headers })
+  const action = readerAuthAction(url.pathname)
+  if (!action || blockedActions.has(action)) return reply(404)
   const post = request.method === 'POST'
   if (!post && request.method !== 'GET') {
     headers.set('Allow', 'GET, POST')
     return reply(405)
   }
-  const action = readerAuthAction(url.pathname)
-  if (!readerAuthActionAllowed(action, post)) return reply(404)
+  if (!globalReaderActionAllowed(action, post)) return reply(404)
   if (post && (request.headers.get('Origin') !== settings.siteOrigin ||
       request.headers.get('Content-Type')?.split(';')[0] !== 'application/json')) return reply(403)
-  if (!settings.wechatEnabled) {
-    if (action === 'methods') return reply(200, '{"wechat":false}')
-    if (action === 'wechat/start' || action === 'wechat/link') return reply(404)
+  const googleStart = action === 'google/start'
+  const googleCallback = action === 'google/callback'
+  if (googleStart || googleCallback) headers.set('Referrer-Policy', 'no-referrer')
+  if (googleStart) {
+    if (url.searchParams.getAll('locale').length > 1 || url.searchParams.getAll('returnTo').length > 1) return reply(400)
+    const locale = readerLocale(url.searchParams.get('locale'))
+    const returnTo = globalReturnPath(url.searchParams.get('returnTo'), locale)
+    url = new URL(url)
+    url.search = new URLSearchParams({ locale, returnTo }).toString()
   }
+  const capability = action === 'methods'
+  const membership = action === 'membership'
+  const unavailable = () => reply(200, JSON.stringify(capability
+    ? { wechat: false, google: false, wallet: false } : unavailableMembership))
+  const cookies = readerCookies(request.headers.get('Cookie'), action)
+  if (cookies === null) return reply(400)
 
   let body: string | undefined
   try {
@@ -152,8 +214,6 @@ export async function publicReaderAuth(request: Request, url: URL, settings: Ful
     return reply(413)
   }
 
-  const callback = action === 'callback/wechat'
-  if (callback) headers.set('Referrer-Policy', 'no-referrer')
   const events = explorationTurnEventsPath(action)
   const outgoing = pickHeaders(request.headers, ['Accept', 'X-Reader-ID'])
   if (post) {
@@ -164,9 +224,8 @@ export async function publicReaderAuth(request: Request, url: URL, settings: Ful
     const agent = request.headers.get('User-Agent')
     if (agent !== null) outgoing.set('User-Agent', agent)
   }
-  const cookies = request.headers.get('Cookie')?.split(';').map(part => part.trim())
-    .filter(cookie => cookiePattern.test(cookie) && !cookie.endsWith('='))
-  if (cookies?.length) outgoing.set('Cookie', cookies.join('; '))
+  if (cookies) outgoing.set('Cookie', cookies)
+  if (settings.relaySecret) outgoing.set(globalRelayHeader, settings.relaySecret)
   if (events) {
     outgoing.set('Accept', 'text/event-stream')
     outgoing.set('Accept-Encoding', 'identity')
@@ -183,22 +242,48 @@ export async function publicReaderAuth(request: Request, url: URL, settings: Ful
       signal: AbortSignal.any([request.signal, deadline.signal]),
     })
   } catch {
-    return reply(503)
+    return capability || membership ? unavailable() : reply(503)
   } finally {
     clearTimeout(timer)
   }
 
   const retryAfter = upstream.headers.get('Retry-After')
   if (retryAfter !== null) headers.set('Retry-After', retryAfter)
+  if (capability || membership) {
+    if (!upstream.ok || upstream.headers.get(globalVersionHeader) !== globalVersion ||
+      mediaType(upstream.headers) !== 'application/json') {
+      discardBody(upstream)
+      return unavailable()
+    }
+    try {
+      const parsed: unknown = JSON.parse(await readBody(upstream, 256 * 1024))
+      if (capability) {
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return unavailable()
+        const methods = parsed as Record<string, unknown>
+        if (methods.wechat !== false || typeof methods.google !== 'boolean' || typeof methods.wallet !== 'boolean') return unavailable()
+        return reply(200, JSON.stringify({ wechat: false, google: methods.google, wallet: methods.wallet }))
+      }
+      const summary = globalMembership(parsed)
+      return summary ? reply(200, JSON.stringify(summary)) : unavailable()
+    } catch {
+      return unavailable()
+    }
+  }
   if (upstream.status >= 300 && upstream.status < 400) {
     discardBody(upstream)
-    const location = callback && upstream.status === 303 && callbackLocation(upstream.headers.get('Location'), settings.businessOrigin)
-    if (!location) return reply(502)
-    const target = settings.localeRouting ? localizedCallback(location, request.headers.get('Cookie')) : location
-    if (!target) return reply(502)
+    const raw = upstream.headers.get('Location')
+    const endpoint = testGoogleEndpoint?.protocol === 'http:' &&
+      ['127.0.0.1', 'localhost', '[::1]'].includes(testGoogleEndpoint.hostname)
+      ? testGoogleEndpoint.origin + testGoogleEndpoint.pathname : undefined
+    const target = googleStart && upstream.status === 302 && validGoogleAuthorization(raw, settings.siteOrigin, settings.googleClientId, endpoint)
+      ? raw : googleCallback && upstream.status === 303 && googleCallbackTarget(raw, settings.siteOrigin, settings.localeRouting)
+    if (!target || !appendReaderCookies(headers, upstream.headers, action)) return reply(502)
     headers.set('Location', target)
-    appendReaderCookies(headers, upstream.headers)
-    return reply(303)
+    return reply(upstream.status)
+  }
+  if (googleStart || googleCallback) {
+    discardBody(upstream)
+    return reply(502)
   }
   if (events && upstream.status === 200) {
     if (!upstream.body || mediaType(upstream.headers) !== 'text/event-stream') {
@@ -209,6 +294,9 @@ export async function publicReaderAuth(request: Request, url: URL, settings: Ful
     headers.set('Cache-Control', 'private, no-store, no-transform')
     headers.set('X-Accel-Buffering', 'no')
   }
-  appendReaderCookies(headers, upstream.headers)
+  if (upstream.ok && !appendReaderCookies(headers, upstream.headers, action)) {
+    discardBody(upstream)
+    return reply(502)
+  }
   return relay(upstream, headers)
 }

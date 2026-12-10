@@ -16,6 +16,8 @@
     "SITE_URL": "https://reader.example",
     "KNOWLEDGE_API_URL": "https://api.example",
     "FOLIO_WORKER_FULL_SITE": "false",
+    "FOLIO_WORKER_WECHAT": "false",
+    // Set GOOGLE_CLIENT_ID when Google OAuth is enabled. Set GLOBAL_RELAY_SECRET with Wrangler secrets.
     "FOLIO_TRANSLATION_OVERLAY": "false",
     "FOLIO_GLOBAL_PUBLIC_ONLY": "true",
     "FOLIO_GLOBAL_READER": "true",

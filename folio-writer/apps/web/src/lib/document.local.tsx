@@ -8,7 +8,8 @@ export function Document({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: state => state.location.pathname })
   const view = readerViewFor(pathname, Boolean(import.meta.env.FOLIO_LOCALE_ROUTING))
   return (
-    <html lang={registry[view.locale].tag} data-folio-localized={view.localized || undefined}>
+    <html lang={registry[view.locale].tag} data-folio-localized={view.localized || undefined}
+      data-folio-site-policy={import.meta.env.FOLIO_SITE_POLICY === 'global' ? 'global' : undefined}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

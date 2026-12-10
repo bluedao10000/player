@@ -99,8 +99,16 @@ func run(seedDemo bool) error {
 		defer close(runtimeDone)
 		runtime.Run(cleanup)
 	}()
+	verifierDone := make(chan struct{})
+	go func() {
+		defer close(verifierDone)
+		payment.New(db).Run(cleanup, func(err error) {
+			logger.Warn("USDC payment verification", zap.Error(err))
+		})
+	}()
 	defer func() {
 		stop()
+		<-verifierDone
 		<-runtimeDone
 	}()
 	go reader.ResumeStoryScenes(cleanup, db)

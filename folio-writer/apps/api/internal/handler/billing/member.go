@@ -15,15 +15,20 @@ import (
 	queries "anime-agent/api/internal/repository/queries/billing"
 	"anime-agent/api/internal/repository/queries/reader"
 	domain "anime-agent/api/internal/service/billing"
+	account "anime-agent/api/internal/service/reader"
 )
 
 var planOrderNumber = regexp.MustCompile("^MP[0-9a-f]{32}$")
 var errPendingPlan = errors.New("another plan awaits payment")
 
 // PlanRoutes is registered inside the authenticated reader group.
-func PlanRoutes(g *gin.RouterGroup, db *pgxpool.Pool) {
+func PlanRoutes(g *gin.RouterGroup, db *pgxpool.Pool, global gin.HandlerFunc) {
 	m, _ := configuredMerchant()
 	g.GET("/membership", func(c *gin.Context) {
+		if account.Global(c.Request.Context()) {
+			global(c)
+			return
+		}
 		jsonRow(c, db, queries.PlanSummary, c.GetString("reader"), m != nil)
 	})
 	g.POST("/membership/checkout", func(c *gin.Context) {

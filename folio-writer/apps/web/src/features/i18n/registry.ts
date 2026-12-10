@@ -21,7 +21,8 @@ export const registry = {
 } as const satisfies { [L in AppLocale]: LocaleMeta<L> }
 
 export type PublishedLocale = { [L in AppLocale]: (typeof registry)[L]['published'] extends true ? L : never }[AppLocale]
-export type ReaderView = { locale: PublishedLocale; localized: boolean; overlay?: boolean }
+export type SitePolicy = 'domestic' | 'global'
+export type ReaderView = { locale: PublishedLocale; localized: boolean; overlay?: boolean; sitePolicy?: SitePolicy }
 export const domesticView: ReaderView = { locale: 'zh', localized: false }
 export const supportedLocales = Object.keys(registry) as AppLocale[]
 

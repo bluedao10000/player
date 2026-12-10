@@ -8,7 +8,11 @@ const localized = process.env.FOLIO_LOCALE_ROUTING === 'true' &&
   process.env.FOLIO_GLOBAL_PUBLIC_ONLY !== 'true' && process.env.FOLIO_GLOBAL_READER !== 'true'
 
 export default defineConfig({
-  define: { 'import.meta.env.FOLIO_LOCALE_ROUTING': JSON.stringify(localized) },
+  define: {
+    'import.meta.env.FOLIO_LOCALE_ROUTING': JSON.stringify(localized),
+    'import.meta.env.FOLIO_WALLET_CHAIN': JSON.stringify(process.env.WALLET_CHAIN_ID ?? ''),
+    'import.meta.env.FOLIO_SITE_POLICY': JSON.stringify(process.env.FOLIO_WORKER_FULL_SITE === 'true' ? 'global' : 'domestic'),
+  },
   resolve: {
     alias: [
       { find: '../lib/document', replacement: fileURLToPath(new URL('./src/lib/document.local.tsx', import.meta.url)) },

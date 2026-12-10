@@ -5,9 +5,11 @@ import { domesticView, registry } from './features/i18n/registry'
 import { routeTree } from './routeTree.public.gen.js'
 
 const localeRouting = document.documentElement.dataset.folioLocalized === 'true'
+const sitePolicy = import.meta.env.FOLIO_SITE_POLICY === 'global' ||
+  document.documentElement.dataset.folioSitePolicy === 'global' ? 'global' : 'domestic'
 const router = createRouter({
   routeTree, scrollRestoration: true, trailingSlash: 'preserve',
-  context: { localeRouting, view: domesticView, overlay: document.documentElement.dataset.folioOverlay === 'true' },
+  context: { localeRouting, sitePolicy, view: { ...domesticView, sitePolicy }, overlay: document.documentElement.dataset.folioOverlay === 'true' },
 })
 
 function syncLanguage(pathname: string) {

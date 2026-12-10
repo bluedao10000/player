@@ -85,6 +85,9 @@ var globalTestMembershipSchema string
 //go:embed 089_global_wallet_management.sql
 var globalWalletManagementSchema string
 
+//go:embed 094_global_reader.sql
+var globalReaderSchema string
+
 //go:embed 090_retire_workbench.sql
 var retireWorkbenchSchema string
 
@@ -166,6 +169,7 @@ func versions() []migration {
 		migration{"091.sql", executeSQL(siteKnowledgeSchema)},
 		migration{"092.sql", executeSQL(readerPositionLanguagesSchema)},
 		migration{"093.sql", executeSQL(explorationResponseLocaleSchema)},
+		migration{"094.sql", executeSQL(globalReaderSchema)},
 	)
 }
 

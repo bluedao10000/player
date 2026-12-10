@@ -24,20 +24,18 @@ var errWalletOwnership = errors.New("wallet belongs to another reader")
 type walletConfig struct {
 	origin *url.URL
 	chain  int64
+	legacy bool
 }
 
 func walletConfiguration() (walletConfig, bool) {
 	chain, err := strconv.ParseInt(os.Getenv("WALLET_CHAIN_ID"), 10, 64)
-	if err != nil || chain != walletIdentity.BaseSepolia {
+	if err != nil || (chain != walletIdentity.BaseSepolia && chain != walletIdentity.BaseMainnet) {
 		return walletConfig{}, false
 	}
-	origin, err := url.Parse(os.Getenv("SITE_URL"))
-	if err != nil || origin.Scheme != "https" || origin.Hostname() == "" || origin.User != nil ||
-		(origin.Path != "" && origin.Path != "/") || origin.RawQuery != "" || origin.Fragment != "" || origin.ForceQuery {
+	origin := walletIdentity.GlobalOrigin()
+	if origin == nil {
 		return walletConfig{}, false
 	}
-	origin.Host = strings.ToLower(origin.Host)
-	origin.Path, origin.RawPath = "", ""
 	return walletConfig{origin: origin, chain: chain}, true
 }
 
@@ -62,6 +60,16 @@ func (s service) issueWallet(cfg walletConfig) gin.HandlerFunc {
 			fail(c, http.StatusServiceUnavailable, "Wallet sign-in unavailable.")
 			return
 		}
+		var proof string
+		var digest []byte
+		if !cfg.legacy {
+			proof, err = randomToken()
+			if err != nil {
+				unavailable(c)
+				return
+			}
+			digest = tokenDigest(proof)
+		}
 		issuedAt := time.Now().UTC().Truncate(time.Second)
 		expiresAt := issuedAt.Add(5 * time.Minute)
 		ctx := c.Request.Context()
@@ -72,7 +80,7 @@ func (s service) issueWallet(cfg walletConfig) gin.HandlerFunc {
 			if _, err := tx.Exec(ctx, queries.PurgeWalletChallenges); err != nil {
 				return err
 			}
-			inserted, err := tx.Exec(ctx, queries.IssueWalletChallenge, nonce, address, cfg.origin.String(), cfg.chain, issuedAt, expiresAt, owner)
+			inserted, err := tx.Exec(ctx, queries.IssueWalletChallenge, nonce, address, cfg.origin.String(), cfg.chain, issuedAt, expiresAt, owner, digest)
 			if err == nil && inserted.RowsAffected() != 1 {
 				return errWalletChallenge
 			}
@@ -87,7 +95,11 @@ func (s service) issueWallet(cfg walletConfig) gin.HandlerFunc {
 			fail(c, http.StatusServiceUnavailable, "Wallet sign-in unavailable.")
 			return
 		}
-		c.JSON(http.StatusCreated, gin.H{"nonce": nonce, "message": walletIdentity.SIWEMessage(cfg.origin, address, nonce, cfg.chain, issuedAt, expiresAt, owner != "")})
+		result := gin.H{"nonce": nonce, "message": cfg.message(address, nonce, issuedAt, expiresAt, owner != "")}
+		if proof != "" {
+			result["proof"] = proof
+		}
+		c.JSON(http.StatusCreated, result)
 	}
 }
 
@@ -95,11 +107,16 @@ func (s service) verifyWallet(cfg walletConfig) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var in struct {
 			Nonce     string
+			Proof     string
 			Signature string
 		}
-		if c.ShouldBindJSON(&in) != nil || !walletNonce.MatchString(in.Nonce) {
+		if c.ShouldBindJSON(&in) != nil || !walletNonce.MatchString(in.Nonce) || (!cfg.legacy && !walletNonce.MatchString(in.Proof)) {
 			fail(c, http.StatusBadRequest, "Invalid wallet signature.")
 			return
+		}
+		var digest []byte
+		if !cfg.legacy {
+			digest = tokenDigest(in.Proof)
 		}
 		ctx := c.Request.Context()
 		var token string
@@ -109,7 +126,7 @@ func (s service) verifyWallet(cfg walletConfig) gin.HandlerFunc {
 			var address, origin, challengeOwner string
 			var chain int64
 			var issued, expires time.Time
-			err := tx.QueryRow(ctx, queries.WalletChallenge, in.Nonce).Scan(&address, &origin, &chain, &issued, &expires, &challengeOwner)
+			err := tx.QueryRow(ctx, queries.WalletChallenge, in.Nonce, digest).Scan(&address, &origin, &chain, &issued, &expires, &challengeOwner)
 			if errors.Is(err, pgx.ErrNoRows) {
 				return errWalletChallenge
 			}
@@ -117,10 +134,10 @@ func (s service) verifyWallet(cfg walletConfig) gin.HandlerFunc {
 				return err
 			}
 			if challengeOwner != owner || origin != cfg.origin.String() || chain != cfg.chain ||
-				!walletIdentity.VerifySIWE(walletIdentity.SIWEMessage(cfg.origin, address, in.Nonce, chain, issued, expires, owner != ""), address, in.Signature) {
+				!walletIdentity.VerifySIWE(cfg.message(address, in.Nonce, issued, expires, owner != ""), address, in.Signature) {
 				return errWalletChallenge
 			}
-			consumed, err := tx.Exec(ctx, queries.ConsumeWalletChallenge, in.Nonce)
+			consumed, err := tx.Exec(ctx, queries.ConsumeWalletChallenge, in.Nonce, digest)
 			if err != nil {
 				return err
 			}
@@ -198,7 +215,7 @@ func (s service) unlinkWallet(c *gin.Context) {
 		if _, err := tx.Exec(ctx, queries.LockReader, owner); err != nil {
 			return err
 		}
-		tag, err := tx.Exec(ctx, queries.UnlinkWalletReader, owner, address)
+		tag, err := tx.Exec(ctx, queries.UnlinkWalletReader, owner, address, s.google != nil)
 		if err != nil {
 			return err
 		}
@@ -220,4 +237,47 @@ func (s service) unlinkWallet(c *gin.Context) {
 		return
 	}
 	c.Status(http.StatusNoContent)
+}
+
+func legacyWalletConfiguration() (walletConfig, bool) {
+	chain, err := strconv.ParseInt(os.Getenv("WALLET_CHAIN_ID"), 10, 64)
+	if err != nil || chain != walletIdentity.BaseSepolia {
+		return walletConfig{}, false
+	}
+	origin, err := url.Parse(os.Getenv("SITE_URL"))
+	if err != nil || origin.Scheme != "https" || origin.Hostname() == "" || origin.User != nil ||
+		(origin.Path != "" && origin.Path != "/") || origin.RawQuery != "" || origin.Fragment != "" || origin.ForceQuery {
+		return walletConfig{}, false
+	}
+	origin.Host = strings.ToLower(origin.Host)
+	origin.Path, origin.RawPath = "", ""
+	return walletConfig{origin: origin, chain: chain, legacy: true}, true
+}
+
+func (cfg walletConfig) message(address, nonce string, issued, expires time.Time, linking bool) string {
+	path := "/reader-auth/"
+	if cfg.legacy {
+		path = "/en/account"
+	}
+	return walletIdentity.SIWEMessage(cfg.origin, path, address, nonce, cfg.chain, issued, expires, linking)
+}
+
+// The original standalone Sepolia adapter owns its browser proof. The relay
+// uses the bound challenge shared with the full-site API.
+func (s service) walletProtocol(guest gin.HandlerFunc, handler func(walletConfig) gin.HandlerFunc) gin.HandlerFunc {
+	config, standalone := legacyWalletConfiguration()
+	modern := handler(s.wallet)
+	return func(c *gin.Context) {
+		if standalone && GlobalMode() && c.GetHeader(globalContextHeader) != "global-v1" {
+			handler(config)(c)
+			return
+		}
+		if guest != nil {
+			guest(c)
+			if c.IsAborted() {
+				return
+			}
+		}
+		modern(c)
+	}
 }

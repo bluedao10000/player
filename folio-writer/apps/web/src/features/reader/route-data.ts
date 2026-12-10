@@ -9,8 +9,15 @@ export const knowledgeSearch = (s: Record<string, unknown>) => ({
         : undefined,
   })
 
+const googleResults = ['confirm-email', 'conflict', 'cancelled', 'expired', 'failed', 'try_again'] as const
+export type GoogleResult = typeof googleResults[number]
+export function googleSearch(value: unknown) {
+  return googleResults.find(result => result === value)
+}
+
 export function loginSearch(search: Record<string, unknown>) {
   return {
+    google: googleSearch(search.google),
     returnTo: typeof search.returnTo === 'string' ? search.returnTo : undefined,
     wechat: typeof search.wechat === 'string' &&
       ['conflict', 'cancelled', 'expired', 'failed'].includes(search.wechat) ? search.wechat : undefined,

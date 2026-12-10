@@ -4,7 +4,7 @@ export type GlobalBindings = Partial<Record<
   'SITE_URL' | 'KNOWLEDGE_API_URL' | 'GLOBAL_CONTENT_API_URL' | 'GLOBAL_IMAGE_ORIGIN' |
   'FOLIO_GLOBAL_PUBLIC_ONLY' | 'FOLIO_GLOBAL_READER' | 'WALLET_CHAIN_ID' | 'GLOBAL_TEST_PAYMENT_ENABLED' |
   'FOLIO_WORKER_FULL_SITE' | 'FOLIO_WORKER_WECHAT' | 'FOLIO_LOCALE_ROUTING' | 'FOLIO_TRANSLATION_OVERLAY' |
-  'FOLIO_SITEMAP_SUBREQUEST_BUDGET',
+  'FOLIO_SITEMAP_SUBREQUEST_BUDGET' | 'GLOBAL_RELAY_SECRET' | 'GOOGLE_CLIENT_ID',
   string
 >>
 
@@ -20,6 +20,9 @@ function parseOrigin(value: string, setting: string) {
 export function parseFullSiteSettings(bindings: GlobalBindings) {
   if (bindings.FOLIO_GLOBAL_PUBLIC_ONLY === 'true' || bindings.FOLIO_GLOBAL_READER === 'true') {
     throw new Error('Full-site Worker mode conflicts with Global public and Global reader modes')
+  }
+  if (bindings.FOLIO_WORKER_WECHAT !== 'false') {
+    throw new Error('Full-site Worker requires FOLIO_WORKER_WECHAT=false')
   }
   const siteOrigin = httpsOrigin(bindings.SITE_URL, 'SITE_URL')
   const businessOrigin = httpsOrigin(bindings.KNOWLEDGE_API_URL, 'KNOWLEDGE_API_URL')
@@ -39,7 +42,9 @@ export function parseFullSiteSettings(bindings: GlobalBindings) {
   }
   return {
     siteOrigin, contentOrigin, businessOrigin, imageOrigin,
-    wechatEnabled: bindings.FOLIO_WORKER_WECHAT === 'true',
+    sitePolicy: 'global' as const,
+    relaySecret: bindings.GLOBAL_RELAY_SECRET,
+    googleClientId: bindings.GOOGLE_CLIENT_ID ?? '',
     localeRouting: bindings.FOLIO_LOCALE_ROUTING === 'true',
     translationOverlay: bindings.FOLIO_TRANSLATION_OVERLAY === 'true',
     sitemapSubrequestBudget: Number(budget),

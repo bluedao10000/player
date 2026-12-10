@@ -1,5 +1,5 @@
 import type { TranslationService } from './features/translations/service.server'
-import { isAppLocale, isPublishedLocale } from './features/i18n/registry'
+import { domesticView, isAppLocale, isPublishedLocale } from './features/i18n/registry'
 import { readerRouting } from './features/global/reader-routing.server'
 import { validateReaderAssetTags } from './features/seo/asset-tags.server'
 import { indexShell } from './features/seo/index-shell.server'
@@ -49,7 +49,9 @@ async function loadAssetTags(assets: WorkerAssets, url: URL) {
     throw new Error('Missing reader asset tags')
   }
   const tags = await asset.text()
-  return validateReaderAssetTags(tags)
+  const marker = '<!--folio-site-policy:global-->\n'
+  if (!tags.startsWith(marker)) throw new Error('Reader assets require global site policy')
+  return validateReaderAssetTags(tags.slice(marker.length))
 }
 
 async function image(request: Request, url: URL, imageOrigin: string) {
@@ -108,7 +110,7 @@ async function dispatch(request: Request, url: URL, settings: FullSiteSettings, 
     if (routing?.response) return routing.response
     if (routing?.page) {
       const { page } = routing
-      const view = { ...routing.view, overlay: Boolean(translations) }
+      const view = { ...routing.view, sitePolicy: settings.sitePolicy, overlay: Boolean(translations) }
       return publicReaderPage(page)
         ? landing(url, { contentOrigin, page, view, translations, loadAssetTags: () => loadAssetTags(assets, url) })
         : indexShell(url, page, view, req => assets.fetch(req), translations, contentOrigin)
@@ -117,14 +119,32 @@ async function dispatch(request: Request, url: URL, settings: FullSiteSettings, 
   }
   const path = withoutTrailingSlash(pathname)
   if (!settings.localeRouting && publicLanding(path)) return read
-    ? landing(url, { contentOrigin, loadAssetTags: () => loadAssetTags(assets, url) })
+    ? landing(url, { contentOrigin, view: { ...domesticView, sitePolicy: settings.sitePolicy }, loadAssetTags: () => loadAssetTags(assets, url) })
     : allowRead()
   if (pathname === '/favicon.ico') return read
     ? new Response(null, { status: 302, headers: { Location: '/brand/folio-square.png' } })
     : allowRead()
-  if (staticPath.test(pathname)) return read ? assets.fetch(request) : allowRead()
-  if (!settings.localeRouting && spaPath(path)) return read
-    ? assets.fetch(new Request(new URL('/index.html', url), request)) : allowRead()
+  if (pathname === '/index.html' || pathname === '/folio-assets.html') return missing()
+  if (staticPath.test(pathname)) {
+    if (!read) return allowRead()
+    if (pathname.startsWith('/assets/')) {
+      try { await loadAssetTags(assets, url) } catch { return new Response(null, { status: 503 }) }
+    }
+    return assets.fetch(request)
+  }
+  if (!settings.localeRouting && spaPath(path)) {
+    if (!read) return allowRead()
+    const asset = await assets.fetch(new Request(new URL('/index.html', url)))
+    if (asset.status !== 200) return asset
+    const html = await asset.text()
+    if (!/^<!doctype html>\s*<html lang="zh-CN" data-folio-site-policy="global">/i.test(html)) {
+      return new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } })
+    }
+    const headers = pickHeaders(asset.headers, ['Content-Type'])
+    headers.set('Cache-Control', 'private, no-store')
+    headers.set('X-Robots-Tag', 'noindex')
+    return new Response(html, { headers })
+  }
   return missing()
 }
 

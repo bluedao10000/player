@@ -1,6 +1,6 @@
 import { LanguageSwitcher, ReaderLink, SourceText } from '../global/reader-view'
 import { originPath, parseReaderHref } from '../global/paths'
-import { useMessages } from '../i18n/provider'
+import { useMessages, useReaderView } from '../i18n/provider'
 import { ChapterLabelText } from './chapter-label'
 import { ViewportImage } from '../../lib/viewport-image'
 import { imageUrl } from '../../lib/images'
@@ -10,6 +10,8 @@ import { useState } from 'react'
 import { Button, Layout, SectionHeader } from '../post/design'
 import { Icon } from '../post/icons'
 import { useLastChapter } from '../post/progress'
+import type { BaseChain } from './web3-contract'
+import { useGlobalMethods, WalletAuth, web3Error } from './wallet-controls'
 import { useShelf, identityChanged, refresh, request } from './account'
 import type { libraryCatalog } from './library'
 import './guest.css'
@@ -32,6 +34,10 @@ export function GuestLibrary({
   full?: boolean
 }) {
   const { t: copy } = useMessages()
+  const global = useReaderView().sitePolicy === 'global'
+  const methods = useGlobalMethods(global && !full)
+  const [walletBusy, setWalletBusy] = useState(false)
+  const [walletChain, setWalletChain] = useState<BaseChain>()
   const planLabel = { free: 'Free', plus: copy('library.plusMembership'), pro: copy('library.proMembership') } as const
 
   const { items: saved, save, reader } = useShelf()
@@ -59,7 +65,8 @@ export function GuestLibrary({
   const heroImage = recent?.image || (!last && backdrop?.image)
   const signedIn = !!reader && reader !== 'error'
   const displayName = signedIn
-    ? reader.email || (reader.wechatLinked ? copy('library.wechatReader') : copy('library.readerAccount'))
+    ? reader.email || (global ? reader.googleVerifiedEmail || reader.wallets?.[0] || copy('library.readerAccount')
+      : reader.wechatLinked ? copy('library.wechatReader') : copy('library.readerAccount'))
     : ''
 
   async function copyReaderId(id: string) {
@@ -118,7 +125,7 @@ export function GuestLibrary({
                       </span>
                     </div>
                     <div className="me-identity-tags">
-                      {reader.wechatLinked && (
+                      {!global && reader.wechatLinked && (
                         <span className="me-tag-dot">
                           <i aria-hidden="true" />{copy('library.wechatLinked')}</span>
                       )}
@@ -156,7 +163,7 @@ export function GuestLibrary({
                   className="me-sync-cta"
                   href="/login?returnTo=%2Fme"
                 >
-                  <WechatIcon size={17} />
+                  {global ? <Icon name="user" size={17} /> : <WechatIcon size={17} />}
                   <span>{copy('library.signInToSyncReadingRecords')}</span>
                   <Icon name="arrow" size={15} />
                 </ReaderLink>
@@ -352,7 +359,7 @@ export function GuestLibrary({
 
           {!full && signedIn && (
             <aside className="me-rail" aria-label={copy('library.membershipAndAccount')}>
-              <Membership key={reader.id} readerId={reader.id} />
+              <Membership key={reader.id} readerId={reader.id} onWalletChain={setWalletChain} />
 
               <section className="me-card me-account" aria-label={copy('library.signInMethodsAndAccount')}>
                 <div className="me-card-head">
@@ -360,7 +367,7 @@ export function GuestLibrary({
                 </div>
 
                 <div className="me-bind-list">
-                  <div className="me-bind-row">
+                  {!global && <div className="me-bind-row">
                     <div className="me-bind-info">
                       <span className="me-bind-icon me-bind-icon-wechat">
                         <WechatIcon size={16} />
@@ -384,7 +391,15 @@ export function GuestLibrary({
                         variant="inline"
                       />
                     )}
-                  </div>
+                  </div>}
+
+                  {global && reader.googleLinked && <div className="me-bind-row">
+                    <div className="me-bind-info"><div>
+                      <strong>{copy('web3.google.label')}</strong>
+                      <small>{reader.googleVerifiedEmail ?? reader.email}</small>
+                    </div></div>
+                    <span className="me-status-pill">{copy('library.linked')}</span>
+                  </div>}
 
                   {reader.email ? (
                     <div className="me-bind-row">
@@ -404,6 +419,19 @@ export function GuestLibrary({
                   ) : (
                     <LinkEmail readerId={reader.id} />
                   )}
+                  {global && reader.wallets?.map(address => <div className="me-bind-row web3-wallet-row" key={address}>
+                    <div><strong>{copy('web3.linkedWallet')}</strong><code>{address}</code></div>
+                    <button type="button" className="me-text-btn" disabled={walletBusy} onClick={async () => {
+                      setWalletBusy(true)
+                      setError('')
+                      try {
+                        await request('wallet/unlink', { address }, reader.id)
+                        await refresh()
+                      } catch (error) { setError(web3Error(error, copy)) }
+                      finally { setWalletBusy(false) }
+                    }}>{copy('web3.unlinkWallet')}</button>
+                  </div>)}
+                  {global && methods?.wallet && <WalletAuth readerId={reader.id} configuredChain={walletChain} />}
                 </div>
 
                 <div className="me-account-foot">

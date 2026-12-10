@@ -13,6 +13,6 @@ export const Route = createFileRoute('/$locale/login')({
 })
 
 function Login() {
-  const { returnTo, wechat } = Route.useSearch()
-  return <ReaderLogin wechat={wechat} returnTo={returnPath(returnTo, Route.useRouteContext().view)} chapters={Route.useLoaderData() ?? []} />
+  const { returnTo, wechat, google } = Route.useSearch()
+  return <ReaderLogin wechat={wechat} google={google} returnTo={returnPath(returnTo, Route.useRouteContext().view)} chapters={Route.useLoaderData() ?? []} />
 }

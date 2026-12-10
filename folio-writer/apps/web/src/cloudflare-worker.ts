@@ -20,7 +20,7 @@ export default {
       url.port = canonical.port
       return new Response(null, { status: 308, headers: { Location: url.href } })
     }
-    if ('wechatEnabled' in settings) {
+    if ('sitePolicy' in settings) {
       if (settings.siteOrigin !== siteOrigin || settings.imageOrigin !== imageOrigin) {
         throw new Error('Full-site SITE_URL and GLOBAL_IMAGE_ORIGIN must match the SPA and Worker build origins')
       }

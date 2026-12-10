@@ -1,4 +1,4 @@
-export async function readBody(request: Request, limit = 16_384) {
+export async function readBody(request: Request | Response, limit = 16_384) {
   const reader = request.body?.getReader()
   if (!reader) return ''
   const chunks: Uint8Array[] = []
