@@ -33,7 +33,7 @@ test('reader locale registry, tags and published bundle contract', () => {
   }
   for (const token of ['constructor', '__proto__', 'ZH', 'zh-CN', '']) assert.equal(registry.isAppLocale(token), false)
   const keys = Object.keys(messages.bundles.en).sort()
-  assert.equal(keys.length, 616)
+  assert.equal(keys.length, 644)
   for (const { id } of registry.publishedLocales()) assert.deepEqual(Object.keys(messages.bundles[id]).sort(), keys, id)
 })
 
@@ -71,6 +71,13 @@ test('messages format named substitutions, plural forms, ISO currency and billin
   assert.equal(zh.t('shelf.itemCount', { count: 2 }), '2 项书架记录')
   assert.match(en.format.currency(10.5, 'CNY'), /CN¥10\.50/)
   assert.match(zh.format.currency(10.5, 'CNY'), /¥10\.50/)
+  for (const { id } of registry.publishedLocales()) {
+    const { t } = messages.messagesFor(id)
+    const date = '2026-12-01 17:00 UTC'
+    assert.ok(t('paypal.scheduled', { date }).includes(date), id)
+    assert.ok(t('paypal.oneTime').length)
+    assert.ok(t('billing.paymentsUnavailable').length)
+  }
   const now = new Date('2026-12-01T17:00:00Z')
   assert.equal(en.format.date(now, 'Asia/Shanghai'), '12/2/2026')
   assert.equal(en.format.date(now, 'UTC'), '12/1/2026')

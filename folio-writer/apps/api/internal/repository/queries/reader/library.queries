@@ -43,3 +43,6 @@ ON CONFLICT(reader_id,href) DO NOTHING
 
 -- name: HasBookmark
 SELECT EXISTS(SELECT FROM reader_bookmarks WHERE reader_id=$1 AND href=$2)
+
+-- name: SetPayPalSandbox
+SELECT set_config('folio.paypal_sandbox',$1,true)

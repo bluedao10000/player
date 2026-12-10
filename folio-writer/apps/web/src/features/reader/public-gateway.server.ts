@@ -9,6 +9,7 @@ import {
   globalReaderActionAllowed, globalRelayHeader, globalReturnPath, globalVersion, globalVersionHeader,
   googleCallbackPath, readerAuthAction, readerAuthPrefix, readerLocale, validGoogleAuthorization,
 } from './auth-path.server'
+import { forwardPayPalWebhook, paypalWebhookAction } from './paypal-webhook.server'
 import { globalMembership, unavailableMembership } from './web3-contract'
 
 const sessionCookie = 'folio_reader'
@@ -173,6 +174,16 @@ function googleCallbackTarget(raw: string | null, origin: string, localeRouting:
   return '/login?' + query
 }
 
+export const paypalWebhookPath = '/api/billing/paypal/webhook'
+
+export function publicPayPalWebhook(request: Request, settings: FullSiteSettings) {
+  return forwardPayPalWebhook(request, {
+    target: new URL(readerAuthPrefix + paypalWebhookAction, settings.businessOrigin),
+    headers: settings.relaySecret ? { [globalRelayHeader]: settings.relaySecret } : undefined,
+    timeout: 22_000,
+  })
+}
+
 export async function publicReaderAuth(request: Request, url: URL, settings: FullSiteSettings, testGoogleEndpoint?: URL) {
   const headers = new Headers({
     'Cache-Control': 'private, no-store',
@@ -186,7 +197,7 @@ export async function publicReaderAuth(request: Request, url: URL, settings: Ful
     : url.pathname === readerAuthPrefix + 'google/callback'
       ? ''
       : readerAuthAction(url.pathname)
-  if (!action || blockedActions.has(action)) return reply(404)
+  if (!action || action === paypalWebhookAction || blockedActions.has(action)) return reply(404)
   const post = request.method === 'POST'
   if (!post && request.method !== 'GET') {
     headers.set('Allow', 'GET, POST')

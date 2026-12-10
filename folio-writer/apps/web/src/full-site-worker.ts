@@ -6,7 +6,7 @@ import { indexShell } from './features/seo/index-shell.server'
 import { localizedWorld, publicReaderPage } from './features/global/paths'
 import type { FullSiteSettings } from './features/global/site.server'
 import { googleCallbackPath, readerAuthPrefix } from './features/reader/auth-path.server'
-import { publicKnowledge, publicReaderAuth } from './features/reader/public-gateway.server'
+import { paypalWebhookPath, publicKnowledge, publicPayPalWebhook, publicReaderAuth } from './features/reader/public-gateway.server'
 import { landing } from './features/seo/landing.server'
 import { publicLanding } from './features/seo/public-path'
 import { localizedSitemap, publicSitemap } from './features/seo/sitemap.server'
@@ -84,6 +84,7 @@ async function dispatch(request: Request, url: URL, settings: FullSiteSettings, 
   if (url.origin !== siteOrigin || (host !== null && host.toLowerCase() !== url.host)) {
     return new Response(null, { status: 421, headers: { 'Cache-Control': 'no-store' } })
   }
+  if (pathname === paypalWebhookPath) return publicPayPalWebhook(request, settings)
   if (!settings.localeRouting && (pathname === '/en' || pathname.startsWith('/en/'))) return localizedRedirect(url)
   const read = request.method === 'GET' || request.method === 'HEAD'
   if (pathname === '/healthz') return read ? new Response('ok\n') : allowRead()

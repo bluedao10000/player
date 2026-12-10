@@ -3,10 +3,11 @@ import { messagesFor } from '../i18n/catalog'
 import { explorationTurnEventsPath, explorationUpstream, isExplorationSequence } from '@anime/shared/exploration'
 import { copyCounter } from '../analytics/umami.server'
 import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
+import { forwardPayPalWebhook, paypalWebhookAction } from './paypal-webhook.server'
 import { readBody } from '../../lib/request-body.server'
 import {
   globalActionOnly, globalReaderActionAllowed, globalReturnPath, globalVersion, globalVersionHeader,
-  googleCallbackPath, readerAuthAction, readerAuthActionAllowed, readerLocale, validGoogleAuthorization,
+  googleCallbackPath, readerAuthAction, readerAuthActionAllowed, readerAuthPrefix, readerLocale, validGoogleAuthorization,
 } from './auth-path.server'
 import { trustedGlobalRelay } from './relay-secret.server'
 
@@ -25,7 +26,7 @@ function globalCredential(request: Request, name: string) {
   return values.length === 1 && hexToken.test(value) ? value : null
 }
 
-export async function authRequest(request: Request, path: string, localeRouting = false, rawPathname?: string) {
+export async function authRequest(request: Request, path: string, localeRouting = false, rawTarget?: string) {
   const headers = new Headers({
     'Cache-Control': 'private, no-store',
     'X-Robots-Tag': 'noindex',
@@ -35,10 +36,21 @@ export async function authRequest(request: Request, path: string, localeRouting 
   const reply = (status: number, body: BodyInit | null = null) =>
     new Response(body, { status, headers })
   const url = new URL(request.url)
+  const rawPathname = rawTarget?.split('?', 1)[0] ?? url.pathname
+  const trusted = trustedGlobalRelay(request.headers)
+  const paypalReaderAPI = (process.env.FOLIO_READER_API_UPSTREAM_GLOBAL ?? process.env.FOLIO_GLOBAL_READER) === 'true' ? 'global-reader' : 'reader'
+  if (path === paypalWebhookAction) {
+    if (rawPathname !== readerAuthPrefix + paypalWebhookAction || !trusted) return reply(404)
+    return forwardPayPalWebhook(request, {
+      target: new URL('/api/v1/' + paypalReaderAPI + '/' + paypalWebhookAction, serverKnowledgeApiUrl()),
+      headers: { 'X-Reader-Site-Context': 'global-v1' },
+      hasQuery: rawTarget?.includes('?') ?? false,
+      timeout: 20_000,
+    })
+  }
   const post = request.method === 'POST'
   if (!post && request.method !== 'GET') return reply(405)
-  const trusted = trustedGlobalRelay(request.headers)
-  if ((trusted || globalActionOnly(path)) && readerAuthAction(rawPathname ?? url.pathname) !== path) return reply(404)
+  if ((trusted || globalActionOnly(path)) && readerAuthAction(rawPathname) !== path) return reply(404)
   if (globalActionOnly(path) && !trusted) return reply(404)
   const events = !post && explorationTurnEventsPath(path)
   const callback = !post && path === 'callback/wechat'
@@ -145,7 +157,9 @@ export async function authRequest(request: Request, path: string, localeRouting 
   const headerTimer = headerController && setTimeout(() => headerController.abort(), 15000)
   try {
     const upstream = await fetch(
-      explorationUpstream(callback ? 'wechat/finish' : googleCallback ? 'google/finish' : path, request.url, serverKnowledgeApiUrl()),
+      path.startsWith('paypal/')
+        ? new URL('/api/v1/' + paypalReaderAPI + '/' + path, serverKnowledgeApiUrl())
+        : explorationUpstream(callback ? 'wechat/finish' : googleCallback ? 'google/finish' : path, request.url, serverKnowledgeApiUrl()),
       {
         method: callback || googleStart || googleCallback ? 'POST' : request.method,
         body,

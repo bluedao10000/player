@@ -1509,3 +1509,121 @@ test('empty canonical directory shares ineligibility between HTML and sitemap', 
     assert.deepEqual(entries, [siteOrigin + '/' + locale + '/stories'])
   }
 })
+
+const paypalPath = '/api/billing/paypal/webhook'
+const paypalBody = new TextEncoder().encode(' {\r\n  "id": "fixture-event", "name": "日本語 <&> 🦊"\n}\n')
+const paypalHeaders = {
+  'Content-Type': 'application/json; charset=utf-8',
+  'PAYPAL-AUTH-ALGO': 'fixture-algorithm',
+  'PAYPAL-CERT-URL': 'https://cert.example.test/certificate',
+  'PAYPAL-TRANSMISSION-ID': 'fixture-transmission',
+  'PAYPAL-TRANSMISSION-SIG': 'fixture-signature',
+  'PAYPAL-TRANSMISSION-TIME': '2026-12-01T00:00:00Z',
+}
+const paypalRelay = { GLOBAL_RELAY_SECRET: 'fixture-worker-relay', KNOWLEDGE_API_URL: 'https://relay.example.test' }
+
+test('full-site forwards PayPal signature headers and bytes only on the dedicated webhook path', async t => {
+  const fetch = t.mock.method(globalThis, 'fetch', (url, init) => {
+    assert.equal(url.href, 'https://relay.example.test/reader-auth/paypal/webhook')
+    assert.equal(init.method, 'POST')
+    assert.equal(init.redirect, 'manual')
+    assert.deepEqual(init.body, paypalBody)
+    assert.deepEqual(Object.fromEntries(init.headers), Object.fromEntries(new Headers({
+      ...paypalHeaders, 'X-Global-Relay-Secret': paypalRelay.GLOBAL_RELAY_SECRET,
+    })))
+    return new Response(null, { status: 204, headers: { 'Set-Cookie': 'ignored=value', Location: '/ignored' } })
+  })
+  const response = await send(paypalPath, {
+    method: 'POST', body: paypalBody,
+    headers: { ...paypalHeaders, Cookie: 'folio_reader=' + token, Authorization: 'fake',
+      'X-Global-Relay-Secret': 'fake', 'X-Reader-Site-Context': 'fake', 'X-Reader-ID': 'fake',
+      Origin: 'https://other.example.test' },
+  }, paypalRelay)
+  privateResponse(response, 204)
+  assert.equal(await response.text(), '')
+  assert.equal(response.headers.get('Location'), null)
+  assert.deepEqual(response.headers.getSetCookie(), [])
+  assert.equal(fetch.mock.callCount(), 1)
+
+  fetch.mock.mockImplementation(async () => new Response(null, { status: 307, headers: { Location: '/fixture' } }))
+  const init = { method: 'POST', body: paypalBody, headers: paypalHeaders }
+  const redirect = await send(paypalPath, init, paypalRelay)
+  privateResponse(redirect, 502)
+  assert.equal(redirect.headers.get('Location'), null)
+  fetch.mock.mockImplementation(async () => { throw new DOMException('Timed out', 'TimeoutError') })
+  privateResponse(await send(paypalPath, init, paypalRelay), 503)
+})
+
+test('full-site rejects invalid or alternate PayPal webhook requests', async t => {
+  const fetch = rejectFetch(t)
+  const init = { method: 'POST', headers: paypalHeaders, body: paypalBody }
+  const missing = { ...paypalHeaders }
+  delete missing['PAYPAL-CERT-URL']
+  for (const [path, request, options, status] of [
+    [paypalPath, init, { ...paypalRelay, origin: 'https://other.example.test' }, 421],
+    [paypalPath, init, { ...paypalRelay, FOLIO_WORKER_FULL_SITE: 'false' }, 404],
+    [paypalPath, init, {}, 503],
+    [paypalPath, { method: 'GET' }, paypalRelay, 405],
+    [paypalPath + '?', init, paypalRelay, 400],
+    [paypalPath + '?fixture=1', init, paypalRelay, 400],
+    [paypalPath + '/', init, paypalRelay, 404],
+    ['/api/billing/paypal/%77ebhook', init, paypalRelay, 404],
+    [auth + 'paypal/webhook', init, paypalRelay, 404],
+    [auth + 'paypal/orders', init, paypalRelay, 403],
+    [paypalPath, { ...init, headers: missing }, paypalRelay, 400],
+    [paypalPath, { ...init, headers: { ...paypalHeaders, 'paypal-transmission-sig': 'duplicate' } }, paypalRelay, 400],
+    [paypalPath, { ...init, headers: { ...paypalHeaders, 'Content-Length': '262145' } }, paypalRelay, 413],
+    [paypalPath, { ...init, headers: { ...paypalHeaders, 'Content-Type': 'text/plain' } }, paypalRelay, 415],
+    [paypalPath, { ...init, headers: { ...paypalHeaders, 'Content-Encoding': 'gzip' } }, paypalRelay, 415],
+    [paypalPath, { ...init, body: 'null' }, paypalRelay, 400],
+    [paypalPath, { ...init, body: new Uint8Array([0x7b, 0xc0, 0x7d]) }, paypalRelay, 400],
+  ]) assert.equal((await send(path, request, options)).status, status, path)
+
+  let cancelled = false
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new Uint8Array(262_144))
+      controller.enqueue(new Uint8Array(1))
+    },
+    cancel() { cancelled = true },
+  })
+  privateResponse(await send(paypalPath, { ...init, body, duplex: 'half' }, paypalRelay), 413)
+  assert.equal(cancelled, true)
+  assert.equal(fetch.mock.callCount(), 0)
+})
+
+test('full-site projects PayPal offers and relays order requests through the browser trust boundary', async t => {
+  const offer = { plan: 'plus', currency: 'USD', amountMinor: 499, credits: 125, termHours: 720, environment: 'sandbox' }
+  const pro = { ...offer, plan: 'pro', amountMinor: 1999, credits: 625 }
+  let paypalOffers = [{ ...offer, ignored: 'fixture' }, pro]
+  const fetch = t.mock.method(globalThis, 'fetch', async (url, init) => {
+    assert.equal(url.origin, 'https://relay.example.test')
+    assert.equal(init.headers.get('X-Global-Relay-Secret'), paypalRelay.GLOBAL_RELAY_SECRET)
+    if (url.pathname === auth + 'membership') return Response.json({
+      plan: 'plus', periodStart: '2026-12-01T00:00:00Z', periodEnd: '2026-12-31T00:00:00Z',
+      credits: 125, usedMicro: 0, creditUsage: [], wallets: [], paymentAvailable: false, offers: [],
+      paypalAvailable: true, paypalOffers,
+    }, { headers: { 'X-Global-Reader-Version': '1' } })
+    assert.match(url.pathname, /^\/reader-auth\/paypal\/orders(?:\/ORDER1\/capture)?$/)
+    assert.equal(init.headers.get('Origin'), 'https://relay.example.test')
+    assert.equal(init.headers.get('X-Reader-ID'), uuid)
+    assert.equal(init.headers.get('Authorization'), null)
+    assert.equal(init.headers.get('Cookie'), 'folio_reader=' + token)
+    assert.equal(init.body, '{}')
+    return Response.json({})
+  })
+  const read = () => send(auth + 'membership', undefined, paypalRelay).then(response => response.json())
+  assert.deepEqual((await read()).paypalOffers, [offer, pro])
+  paypalOffers = [offer, { ...pro, environment: 'live' }]
+  const summary = await read()
+  assert.equal(summary.plan, 'plus')
+  assert.deepEqual(summary.paypalOffers, [])
+  assert.equal(summary.paypalAvailable, false)
+  const headers = { Cookie: 'unrelated=ignored; folio_reader=' + token, Authorization: 'ignored', 'X-Reader-ID': uuid }
+  for (const path of ['paypal/orders', 'paypal/orders/ORDER1/capture']) {
+    privateResponse(await send(auth + path, post('{}', { ...headers, Origin: 'https://other.example.test' }), paypalRelay), 403)
+    privateResponse(await send(auth + path, post(JSON.stringify({ value: 'x'.repeat(8192) }), headers), paypalRelay), 413)
+    privateResponse(await send(auth + path, post('{}', headers), paypalRelay), 200)
+  }
+  assert.equal(fetch.mock.callCount(), 4)
+})

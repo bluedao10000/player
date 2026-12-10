@@ -33,6 +33,7 @@ type service struct {
 	wallet         walletConfig
 	sepoliaSandbox bool
 	payments       *payment.Engine
+	paypal         *payment.PayPal
 	mailReady      func() bool
 	sendCode       func(context.Context, string, string) error
 }
@@ -41,7 +42,7 @@ type service struct {
 func GlobalMode() bool { return os.Getenv("FOLIO_GLOBAL_READER") == "true" }
 
 func Routes(r *gin.Engine, db *pgxpool.Pool, runtime ...*ExplorationRuntime) {
-	s := service{db: db, payments: payment.New(db), mailReady: mailer.MailConfigured, sendCode: mailer.SendLoginCode}
+	s := service{db: db, payments: payment.New(db), paypal: payment.NewPayPal(db, nil), mailReady: mailer.MailConfigured, sendCode: mailer.SendLoginCode}
 	if google := mailer.GoogleConfiguration(); google != nil {
 		s.google = google
 	}
@@ -50,15 +51,19 @@ func Routes(r *gin.Engine, db *pgxpool.Pool, runtime ...*ExplorationRuntime) {
 	s.routes(r, runtime...)
 }
 
+func readerAPIPrefix() string {
+	if GlobalMode() {
+		return "/api/v1/global-reader"
+	}
+	return "/api/v1/reader"
+}
+
 func (s service) routes(r *gin.Engine, runtime ...*ExplorationRuntime) {
 	if len(runtime) > 0 {
 		s.runtime = runtime[0]
 	}
-	prefix := "/api/v1/reader"
+	prefix := readerAPIPrefix()
 	global := GlobalMode()
-	if global {
-		prefix = "/api/v1/global-reader"
-	}
 	g := r.Group(prefix, func(c *gin.Context) {
 		c.Header("Cache-Control", "private, no-store")
 		c.Header("X-Robots-Tag", "noindex")

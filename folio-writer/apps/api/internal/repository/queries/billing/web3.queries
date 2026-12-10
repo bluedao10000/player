@@ -97,6 +97,9 @@ WITH term AS (
   UNION ALL
   SELECT ends_at FROM reader_paid_periods WHERE reader_id=$2 AND $3=8453
   UNION ALL
+  SELECT ends_at FROM paypal_payment_orders WHERE reader_id=$2 AND $3=84532 AND environment='sandbox'
+   AND captured_at IS NOT NULL AND refunded_at IS NULL
+  UNION ALL
   SELECT plan_until FROM reader_identities WHERE id=$2 AND $3=8453 AND plan<>'free' AND plan_until>now()
  ) paid
 )

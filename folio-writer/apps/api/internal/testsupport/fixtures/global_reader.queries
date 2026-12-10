@@ -7,6 +7,18 @@ END $$;
 
 -- name: RemoveGlobalReaderMigration
 DROP VIEW global_reader_memberships;
+CREATE OR REPLACE VIEW reader_paid_periods AS
+ SELECT reader_id,plan,credits,starts_at,ends_at FROM reader_plan_orders
+ WHERE paid_at IS NOT NULL AND refunded_at IS NULL
+ UNION ALL
+ SELECT s.reader_id,s.plan,s.credits,s.starts_at,s.ends_at FROM reader_store_purchases s
+ WHERE s.revoked_at IS NULL AND NOT s.upgraded AND NOT EXISTS (
+   SELECT 1 FROM reader_store_purchases later
+   WHERE later.original_transaction_id=s.original_transaction_id
+     AND later.starts_at>s.starts_at AND later.starts_at<s.ends_at
+ )
+;
+DROP TABLE paypal_webhook_events,paypal_payment_orders;
 DROP TABLE web3_membership_grants,google_email_continuations,google_oauth_flows;
 ALTER TABLE reader_identities DROP COLUMN google_sub,DROP COLUMN google_verified_email;
 ALTER TABLE reader_wallet_challenges DROP COLUMN proof_digest;
@@ -21,7 +33,7 @@ CREATE INDEX global_payment_orders_window ON global_payment_orders(payer,treasur
 ALTER TABLE global_membership_entitlements DROP CONSTRAINT global_entitlement_tier,ADD CHECK (tier='plus');
 REVOKE SELECT (reader_id,ends_at) ON reader_paid_periods FROM reader_app;
 REVOKE SELECT (plan,plan_until) ON reader_identities FROM reader_app;
-DELETE FROM knowledge_migrations WHERE version='094.sql'
+DELETE FROM knowledge_migrations WHERE version IN ('094.sql','095.sql')
 
 -- name: GlobalReaderLegacyPermissions
 DO $$ BEGIN
@@ -34,12 +46,16 @@ GRANT SELECT,INSERT,DELETE ON reader_sessions,reader_email_codes TO reader_app;
 GRANT UPDATE (issued_at,digest,attempts) ON reader_email_codes TO reader_app;
 GRANT SELECT ON reader_memberships,reader_bookmarks,reader_positions,reader_credit_usage,
  exploration_turns,story_scene_jobs,story_branches TO reader_app;
+GRANT SELECT ON reader_wechat,reader_apple TO reader_app;
+GRANT INSERT (reader_id,href,title,work,recorded_at) ON reader_bookmarks TO reader_app;
+GRANT SELECT (reader_id,quota_day,used),INSERT (reader_id,quota_day,used),UPDATE (used) ON reader_ai_daily_turns TO reader_app;
 GRANT SELECT ON knowledge_migrations TO reader_app;
 GRANT INSERT (reader_id,operation_id,period_start,microcredits,reason) ON reader_credit_usage TO reader_app
 
 -- name: GlobalReaderMigrationPresent
-SELECT to_regclass('web3_membership_grants') IS NOT NULL AND EXISTS (
- SELECT FROM knowledge_migrations WHERE version='094.sql')
+SELECT to_regclass('web3_membership_grants') IS NOT NULL
+ AND to_regclass('paypal_payment_orders') IS NOT NULL AND to_regclass('paypal_webhook_events') IS NOT NULL
+ AND (SELECT count(*) FROM knowledge_migrations WHERE version IN ('094.sql','095.sql'))=2
 
 -- name: GlobalReaderLegacyEmail
 INSERT INTO reader_identities(email) VALUES($1) RETURNING id

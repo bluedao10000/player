@@ -88,6 +88,9 @@ var globalWalletManagementSchema string
 //go:embed 094_global_reader.sql
 var globalReaderSchema string
 
+//go:embed 095_paypal_payments.sql
+var paypalPaymentsSchema string
+
 //go:embed 090_retire_workbench.sql
 var retireWorkbenchSchema string
 
@@ -170,6 +173,7 @@ func versions() []migration {
 		migration{"092.sql", executeSQL(readerPositionLanguagesSchema)},
 		migration{"093.sql", executeSQL(explorationResponseLocaleSchema)},
 		migration{"094.sql", executeSQL(globalReaderSchema)},
+		migration{"095.sql", executeSQL(paypalPaymentsSchema)},
 	)
 }
 

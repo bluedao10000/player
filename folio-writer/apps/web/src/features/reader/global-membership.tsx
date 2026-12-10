@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useMessages } from '../i18n/provider'
 import { refresh, request } from './account'
 import { CreditActivity, CreditBalance } from './membership-credits'
+import { PayPalMembership } from './paypal-membership'
 import { broadcastOnce, displayUSDC, recoveredTransactions, rememberTransaction, WalletError } from './wallet-browser'
 import { useWalletPicker, WalletPicker, web3Error } from './wallet-controls'
 import {
-  baseNetworks, isTxHash, receiptStatuses, unavailableMembership, validOrder,
+  baseNetworks, globalMembership, isTxHash, receiptStatuses, unavailableMembership, validOrder,
   type BaseChain, type GlobalMembership as Summary, type Offer, type Order, type ReceiptStatus,
 } from './web3-contract'
 
@@ -35,7 +36,7 @@ export function GlobalMembership({ readerId, onWalletChain }: {
   const inFlight = useRef(false)
   const picker = useWalletPicker(summary?.paymentAvailable === true)
   const at = (date: string) => format.date(new Date(date), 'UTC', { dateStyle: 'short', timeStyle: 'short' })
-  const reload = () => setRevision(value => value + 1)
+  const reload = useCallback(() => setRevision(value => value + 1), [setRevision])
 
   useEffect(() => {
     try {
@@ -49,9 +50,9 @@ export function GlobalMembership({ readerId, onWalletChain }: {
     let checks = 0
     const get = (path: string) => request(path, undefined, undefined, false, abort.signal)
     void get('membership').then(data => {
-      if (!abort.signal.aborted) setSummary(data)
+      if (!abort.signal.aborted) setSummary(previous => globalMembership(data) ?? previous ?? unavailableMembership)
     }).catch(() => {
-      if (!abort.signal.aborted) setSummary(unavailableMembership)
+      if (!abort.signal.aborted) setSummary(previous => previous ?? unavailableMembership)
     })
     const verified = new Set<string>()
     async function readOrders() {
@@ -71,7 +72,7 @@ export function GlobalMembership({ readerId, onWalletChain }: {
         if (changed) {
           const data = await get('membership')
           if (abort.signal.aborted) return
-          setSummary(data)
+          setSummary(previous => globalMembership(data) ?? previous ?? unavailableMembership)
           void refresh()
         }
         if (active && checks++ < 12) timer = setTimeout(readOrders, 5000)
@@ -165,7 +166,8 @@ export function GlobalMembership({ readerId, onWalletChain }: {
         <CreditActivity period={period} timezone="UTC" />
       </details>
     </>}
-    {summary && !summary.paymentAvailable && <p role="status">{t('web3.unavailable')}</p>}
+    <PayPalMembership key={readerId} readerId={readerId} offers={summary?.paypalOffers} revision={revision} reload={reload} />
+    {summary && !summary.paymentAvailable && !summary.paypalAvailable && <p role="status">{t('billing.paymentsUnavailable')}</p>}
     {summary?.paymentAvailable && <div className="web3-fields">
       {summary.wallets.length > 0 ? <label>
         <span>{t('web3.payer')}</span>
@@ -186,7 +188,7 @@ export function GlobalMembership({ readerId, onWalletChain }: {
         </li>)}
       </ul>
     </div>}
-    {selectedOrder && <div className="me-checkout-box">
+    {summary?.paymentAvailable && selectedOrder && <div className="me-checkout-box">
       <h3>{t('web3.confirmation')}</h3>
       <dl className="web3-quote">
         <dt>{t('web3.plan')}</dt><dd>{planName[selectedOrder.plan]}</dd>
@@ -228,7 +230,7 @@ export function GlobalMembership({ readerId, onWalletChain }: {
             {order.attempts?.map(row => <p key={row.tx_hash}><code>{row.tx_hash}</code> · {status(row.status)}</p>)}
             {!order.attempts?.length && <p>{t(Date.now() < Date.parse(order.expires_at) ? 'web3.awaitingTransfer' : 'web3.quoteExpired')}</p>}
           </div>
-          <button type="button" className="me-pill-btn" disabled={busy} onClick={() => select(order)}>{t('web3.openOrder')}</button>
+          {summary?.paymentAvailable && <button type="button" className="me-pill-btn" disabled={busy} onClick={() => select(order)}>{t('web3.openOrder')}</button>}
         </li>)}
       </ul>
       <button type="button" className="me-text-btn" onClick={reload}>{t('billing.refreshPaymentStatus')}</button>

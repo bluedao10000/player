@@ -30,7 +30,16 @@ func (s service) globalContext(c *gin.Context) {
 	case "/methods", "/membership", "/state":
 		c.Header("X-Global-Reader-Version", "1")
 	}
-	c.Request = c.Request.WithContext(account.WithGlobal(c.Request.Context(), s.sepoliaSandbox))
+	ctx := account.WithGlobal(c.Request.Context(), s.sepoliaSandbox)
+	if !strings.HasPrefix(path, "/paypal/") {
+		sandbox, err := s.paypal.Sandbox(ctx)
+		if err != nil {
+			unavailable(c)
+			return
+		}
+		ctx = account.WithPayPalSandbox(ctx, sandbox)
+	}
+	c.Request = c.Request.WithContext(ctx)
 }
 
 func globalOnly(c *gin.Context) {
@@ -63,6 +72,7 @@ func (s service) requireGuest(c *gin.Context) {
 
 func (s service) globalAuth(g *gin.RouterGroup) {
 	global := g.Group("", globalOnly)
+	global.Any("/paypal/webhook", s.payPalWebhook)
 	if s.google != nil {
 		global.POST("/google/start", s.requireGuest, s.googleStart)
 		global.POST("/google/finish", s.googleFinish)
@@ -75,6 +85,9 @@ func (s service) globalAuth(g *gin.RouterGroup) {
 }
 
 func (s service) globalAccount(g *gin.RouterGroup) {
+	g.POST("/paypal/orders", s.payPalCreate)
+	g.GET("/paypal/orders", s.payPalHistory)
+	g.POST("/paypal/orders/:id/capture", s.payPalCapture)
 	if s.wallet.origin != nil {
 		g.POST("/wallet/link/challenge", s.walletProtocol(nil, s.issueWallet))
 		g.POST("/wallet/link/verify", s.walletProtocol(nil, s.verifyWallet))
@@ -97,7 +110,9 @@ func (s service) methods(c *gin.Context) {
 func (s service) globalMembership(c *gin.Context) {
 	ctx := c.Request.Context()
 	var summary gin.H
-	if err := s.db.QueryRow(ctx, billing.GlobalPlanSummary, c.GetString("reader"), account.GlobalChain(ctx)).Scan(&summary); err != nil {
+	if err := account.WithGlobalView(ctx, s.db, func(tx pgx.Tx) error {
+		return tx.QueryRow(ctx, billing.GlobalPlanSummary, c.GetString("reader"), account.GlobalChain(ctx)).Scan(&summary)
+	}); err != nil {
 		unavailable(c)
 		return
 	}
@@ -111,6 +126,13 @@ func (s service) globalMembership(c *gin.Context) {
 	}
 	summary["paymentAvailable"] = len(offers) > 0
 	summary["offers"] = offers
+	paypalOffers, err := s.paypal.Offers(ctx)
+	if err != nil {
+		unavailable(c)
+		return
+	}
+	summary["paypalAvailable"] = len(paypalOffers) != 0
+	summary["paypalOffers"] = paypalOffers
 	c.JSON(200, summary)
 }
 

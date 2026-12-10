@@ -3,6 +3,7 @@ import { isIP } from 'node:net'
 import { serve } from 'srvx/node'
 import type { ServerRequest } from 'srvx'
 import { readerAuthAction, readerAuthPrefix } from './features/reader/auth-path.server'
+import { paypalWebhookAction } from './features/reader/paypal-webhook.server'
 import { authRequest } from './features/reader/proxy.server'
 import { billingNotification } from './features/reader/billing.server'
 import { landing } from './features/seo/landing.server'
@@ -28,14 +29,16 @@ function domesticFallback(request: ServerRequest) {
   if (pathname === '/sitemap.xml') return read ? sitemap(request.method === 'HEAD') : allowed('GET, HEAD')
   if (pathname === '/api/billing/alipay/notify')
     return post ? billingNotification(request) : allowed('POST')
-  if (pathname.startsWith(readerAuthPrefix))
-    return request.method === 'GET' || post
-      ? authRequest(request, readerAuthAction(pathname), false, request.runtime?.node?.req.url?.split('?', 1)[0])
+  if (pathname.startsWith(readerAuthPrefix)) {
+    const action = readerAuthAction(pathname)
+    return action === paypalWebhookAction || request.method === 'GET' || post
+      ? authRequest(request, action, false, request.runtime?.node?.req.url)
       : allowed('GET, POST')
+  }
   return new Response(null, { status: 404 })
 }
 
-const fetch = createReaderApiHandler({
+const serveReader = createReaderApiHandler({
   settings,
   async bundledAsset(request, pathname) {
     const data = await readFile(new URL('.' + pathname, import.meta.url))
@@ -49,5 +52,11 @@ serve({
   port: Number(process.env.READER_API_PORT ?? 4310),
   trustProxy: proxyIP ? [proxyIP] : 'loopback',
   gracefulShutdown: true,
-  fetch,
+  fetch(request: ServerRequest) {
+    const action = readerAuthAction(new URL(request.url).pathname)
+    if (settings.globalOnly && action.startsWith('paypal/')) {
+      return authRequest(request, action, false, request.runtime?.node?.req.url)
+    }
+    return serveReader(request)
+  },
 })

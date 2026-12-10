@@ -13,13 +13,14 @@ const writes = new Set([
   'email/link', 'membership/checkout', 'wechat/start', 'wechat/link',
 ])
 
-const globalReads = new Set(['google/start', 'google/callback', 'payment-orders'])
+const globalReads = new Set(['google/start', 'google/callback', 'payment-orders', 'paypal/orders'])
 const globalWrites = new Set([
   'google/confirm-email', 'wallet/challenge', 'wallet/verify', 'wallet/link/challenge',
-  'wallet/link/verify', 'wallet/unlink', 'payment-orders',
+  'wallet/link/verify', 'wallet/unlink', 'payment-orders', 'paypal/orders',
 ])
-const globalOnly = /^(?:google|wallet|payment-orders)(?:\/|$)/
+const globalOnly = /^(?:google|wallet|payment-orders|paypal)(?:\/|$)/
 const paymentOrder = /^payment-orders\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
+const paypalCapture = /^paypal\/orders\/[A-Z0-9]{1,36}\/capture$/
 const sharedReads = new Set(['methods', 'state', 'membership'])
 const sharedWrites = new Set(['analytics', 'companion-exposure', 'code', 'verify', 'logout', 'merge', 'bookmark', 'progress', 'email/link'])
 
@@ -45,7 +46,7 @@ export function globalActionOnly(path: string) {
 }
 
 export function globalReaderActionAllowed(path: string, post: boolean) {
-  return (post ? globalWrites.has(path) || (path.endsWith('/transactions') && paymentOrder.test(path.slice(0, -13)))
+  return (post ? globalWrites.has(path) || paypalCapture.test(path) || (path.endsWith('/transactions') && paymentOrder.test(path.slice(0, -13)))
     : globalReads.has(path) || paymentOrder.test(path)) ||
     (post ? sharedWrites : sharedReads).has(path) || explorationRequestAllowed(path, post)
 }

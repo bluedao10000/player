@@ -85,10 +85,12 @@ export type GlobalMembership = {
   walletChainId?: BaseChain
   paymentAvailable: boolean
   offers: Offer[]
+  paypalAvailable: boolean
+  paypalOffers: PayPalOffer[]
 }
 export const unavailableMembership: GlobalMembership = {
   plan: 'free', periodStart: null, periodEnd: null, credits: 0, usedMicro: 0,
-  creditUsage: [], wallets: [], paymentAvailable: false, offers: [],
+  creditUsage: [], wallets: [], paymentAvailable: false, offers: [], paypalAvailable: false, paypalOffers: [],
 }
 
 export function globalMembership(value: unknown): GlobalMembership | undefined {
@@ -112,5 +114,124 @@ export function globalMembership(value: unknown): GlobalMembership | undefined {
   return {
     plan: m.plan, periodStart: m.periodStart, periodEnd: m.periodEnd, credits: m.credits, usedMicro: m.usedMicro,
     creditUsage, wallets: m.wallets, offers, paymentAvailable: m.paymentAvailable, walletChainId: m.walletChainId,
+    ...payPalMembership(m),
   }
+}
+
+export type PayPalEnvironment = 'sandbox' | 'live'
+export type PayPalOffer = {
+  plan: 'plus' | 'pro'
+  currency: 'USD'
+  amountMinor: number
+  credits: number
+  termHours: 720
+  environment: PayPalEnvironment
+}
+const paypalStatuses = ['pending', 'paid', 'refunded', 'failed', 'cancelled'] as const
+export type PayPalOrder = PayPalOffer & {
+  id: string
+  orderId: string | null
+  status: typeof paypalStatuses[number]
+  createdAt: string
+  capturedAt: string | null
+  startsAt: string | null
+  endsAt: string | null
+  refundedAt: string | null
+}
+
+export const isPayPalOrderId = (id: unknown): id is string =>
+  typeof id === 'string' && /^[A-Z0-9]{1,36}$/.test(id)
+
+function payPalOffer(value: unknown): PayPalOffer | undefined {
+  const o = record(value)
+  if (!o || (o.plan !== 'plus' && o.plan !== 'pro') || o.currency !== 'USD' ||
+    !whole(o.amountMinor) || o.amountMinor < 1 || o.amountMinor > 99_999_999 ||
+    !whole(o.credits) || o.credits !== (o.plan === 'plus' ? 125 : 625) || o.termHours !== 720 ||
+    (o.environment !== 'sandbox' && o.environment !== 'live')) return
+  const { plan, currency, amountMinor, credits, termHours, environment } = o
+  return { plan, currency, amountMinor, credits, termHours, environment }
+}
+
+function payPalMembership(m: Record<string, unknown>) {
+  if (m.paypalAvailable === true && Array.isArray(m.paypalOffers) && m.paypalOffers.length === 2) {
+    const [first, second] = m.paypalOffers.map(payPalOffer)
+    if (first && second && first.plan !== second.plan && first.environment === second.environment) {
+      return { paypalAvailable: true, paypalOffers: [first, second] }
+    }
+  }
+  return { paypalAvailable: false, paypalOffers: [] }
+}
+
+function payPalStatus(value: unknown): value is PayPalOrder['status'] {
+  return paypalStatuses.some(status => status === value)
+}
+
+const isoUTC = (value: unknown): value is string => typeof value === 'string' &&
+  /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,9})?Z$/.test(value) && validDate(value) &&
+  new Date(value).toISOString().slice(0, 19) === value.slice(0, 19)
+const nullableUTC = (value: unknown): value is string | null => value === null || isoUTC(value)
+
+function payPalOrder(value: unknown): PayPalOrder | undefined {
+  const o = record(value)
+  const offer = payPalOffer(o)
+  if (!o || !offer) return
+  const { id, orderId, status, createdAt, capturedAt, startsAt, endsAt, refundedAt } = o
+  if (!isOrderId(id) || (orderId !== null && !isPayPalOrderId(orderId)) || !payPalStatus(status) ||
+    !isoUTC(createdAt) || !nullableUTC(capturedAt) || !nullableUTC(startsAt) ||
+    !nullableUTC(endsAt) || !nullableUTC(refundedAt)) return
+  if ((status === 'refunded') !== (refundedAt !== null) ||
+    (status === 'paid' && capturedAt === null) ||
+    (capturedAt === null) !== (startsAt === null) ||
+    (startsAt === null) !== (endsAt === null)) return
+  if (startsAt && endsAt && (!orderId || (status !== 'paid' && status !== 'refunded') ||
+    Date.parse(endsAt) - Date.parse(startsAt) !== offer.termHours * 3_600_000 ||
+    startsAt.slice(20, -1).padEnd(9, '0') !== endsAt.slice(20, -1).padEnd(9, '0'))) return
+  return { ...offer, id, orderId, status, createdAt, capturedAt, startsAt, endsAt, refundedAt }
+}
+
+export function payPalHistory(value: unknown): PayPalOrder[] | undefined {
+  const rows = record(value)?.orders
+  if (!Array.isArray(rows) || rows.length > 20) return
+  const orders: PayPalOrder[] = []
+  const ids = new Set<string>()
+  for (const row of rows) {
+    const order = payPalOrder(row)
+    if (!order || ids.has(order.id) || (orders.length && orders[0].environment !== order.environment)) return
+    orders.push(order)
+    ids.add(order.id)
+  }
+  return orders
+}
+
+export function payPalCapture(value: unknown, expectedId: string) {
+  const order = payPalOrder(record(value)?.order)
+  if (order?.orderId !== expectedId || (order.status !== 'pending' && order.status !== 'paid')) return
+  return order
+}
+
+const approvalOrigins: Readonly<Record<PayPalEnvironment, string>> = {
+  sandbox: '909de0df0f80541729a3f0474251859e84c1a9d336c4fc6f9065df16298004d1',
+  live: '05303377d5ee8601bd54c0679141db61c5af81bcc9f20812f194dcff81850e11',
+}
+
+export async function payPalApproval(
+  value: unknown,
+  environment: PayPalEnvironment,
+  digests = approvalOrigins,
+) {
+  const response = record(value)
+  const raw = response?.approveUrl
+  if (!isPayPalOrderId(response?.orderId) || typeof raw !== 'string' || raw.length > 4096 ||
+    /[\\#\s\x00-\x1f\x7f-\x9f]/.test(raw)) return
+  const origin = /^https:\/\/[^/?]+/.exec(raw)?.[0]
+  if (!origin) return
+  try {
+    const url = new URL(raw)
+    if (url.origin !== origin || url.username || url.password || /[\\\x00-\x1f\x7f-\x9f]/.test(decodeURIComponent(url.pathname))) return
+    const tokens = url.searchParams.getAll('token')
+    if (tokens.length && (tokens.length !== 1 || tokens[0] !== response.orderId)) return
+    const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(url.origin))
+    const digest = Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join('')
+    if (digest === digests[environment]) return raw
+  } catch {}
 }

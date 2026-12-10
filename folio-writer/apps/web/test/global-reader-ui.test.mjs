@@ -33,12 +33,21 @@ before(async () => {
         if (id.endsWith('/features/reader/global-membership.tsx')) {
           return source
             .replace('useState<Summary>()', 'useState<Summary>(globalThis.membershipFixture)')
-            .replace('useState<Order[]>([])', 'useState<Order[]>(globalThis.checkoutFixture ? [globalThis.checkoutFixture.order] : [])')
+            .replace('useState<Order[]>([])', 'useState<Order[]>(globalThis.checkoutFixture ? [globalThis.checkoutFixture.order] : globalThis.web3HistoryFixture ?? [])')
             .replace('useState<Order>()', 'useState<Order>(globalThis.checkoutFixture?.order)')
             .replace("const [hash, setHash] = useState('')", "const [hash, setHash] = useState(globalThis.checkoutFixture?.hash ?? '')")
             .replace('const [revision, setRevision] = useState(0)', 'const [revision, setRevision] = globalThis.checkoutFixture?.revision ?? useState(0)')
             .replace('const picker = useWalletPicker(summary?.paymentAvailable === true)', 'const picker = globalThis.checkoutFixture?.picker ?? useWalletPicker(summary?.paymentAvailable === true)')
             .replace('useEffect(() => {\n    const abort', 'const useOrderEffect = globalThis.checkoutFixture?.orderEffect ?? useEffect\n  useOrderEffect(() => {\n    const abort')
+        }
+        if (id.endsWith('/features/reader/paypal-membership.tsx')) {
+          return source
+            .replace('useState<PayPalOrder[]>([])', 'useState<PayPalOrder[]>(globalThis.paypalHistoryFixture ?? [])')
+            .replace('const [retry, setRetry] = useState(0)', 'const [retry, setRetry] = globalThis.paypalRetryFixture ?? useState(0)')
+            .replace('const [notice, setNotice] = useState<Notice>()',
+              'const [notice, setNotice] = globalThis.paypalNoticeFixture ?? useState<Notice>()')
+            .replace('useEffect(() => {\n    const url = new URL(window.location.href)',
+              'const useReturnEffect = globalThis.paypalEffectFixture ?? useEffect\n  useReturnEffect(() => {\n    const url = new URL(window.location.href)')
         }
         if (id.endsWith('/features/reader/membership.tsx')) {
           return source.replace('useState<Summary>()', 'useState<Summary>(globalThis.membershipFixture)')
@@ -103,7 +112,7 @@ test('localized routes retain global policy through beforeLoad and their reader 
   assert.equal('orders' in globalThis.membershipFixture, false)
   const me = await render('/en/me')
   assert.match(me, /class="me-card me-membership web3-membership"/)
-  assert.ok(me.includes(messagesFor('en').t('web3.unavailable')))
+  assert.ok(me.includes(messagesFor('en').t('billing.paymentsUnavailable')))
   assert.doesNotMatch(me, noDomestic)
 })
 
@@ -262,7 +271,7 @@ test('global login, library and membership exclude domestic UI across all first-
     globalThis.membershipFixture = contract.unavailableMembership
     const me = render(GuestLibrary, { catalog: [] })
     assert.doesNotMatch(me, noDomestic)
-    for (const text of ['google@example.test', 'mail@example.test', payer, copy('web3.unavailable')]) assert.ok(me.includes(text))
+    for (const text of ['google@example.test', 'mail@example.test', payer, copy('billing.paymentsUnavailable')]) assert.ok(me.includes(text))
     assert.doesNotMatch(render(ReaderLogin, login), noDomestic)
     globalThis.membershipFixture = {
       ...contract.unavailableMembership, walletChainId: 8453, wallets: [payer], paymentAvailable: true,
@@ -360,4 +369,179 @@ test('USDC checkout validates both contracts, guards account and chain changes, 
     assert.equal(calls.filter(call => call.method === 'eth_sendTransaction').length, 1)
     assert.deepEqual(helpers.recoveredTransactions(storage, 'another-reader', chain), {})
   }
+})
+
+const plusPass = { plan: 'plus', currency: 'USD', amountMinor: 499, credits: 125, termHours: 720, environment: 'sandbox' }
+const proPass = { ...plusPass, plan: 'pro', amountMinor: 1999, credits: 625 }
+const start = '2026-12-01T00:00:00Z'
+const end = '2026-12-31T00:00:00Z'
+const paidPass = { ...plusPass, id, orderId: 'ORDER1', status: 'paid',
+  createdAt: start, capturedAt: start, startsAt: start, endsAt: end, refundedAt: null }
+const pendingPass = { ...paidPass, status: 'pending', capturedAt: null, startsAt: null, endsAt: null }
+const wireMembership = () => ({ ...contract.unavailableMembership, plan: 'plus', periodStart: start, periodEnd: end, credits: 125, walletChainId: undefined })
+
+test('normalizes old, valid, and malformed PayPal projections and bounded order histories', () => {
+  const old = wireMembership()
+  delete old.paypalAvailable
+  delete old.paypalOffers
+  assert.deepEqual(contract.globalMembership(old), wireMembership())
+  const enabled = { ...old, paypalAvailable: true, paypalOffers: [{ ...plusPass, extra: 'ignored' }, proPass] }
+  assert.deepEqual(contract.globalMembership(enabled).paypalOffers, [plusPass, proPass])
+  for (const malformed of [
+    { paypalAvailable: true }, { paypalAvailable: 'true', paypalOffers: [plusPass, proPass] },
+    { paypalAvailable: true, paypalOffers: [plusPass, plusPass] },
+    { paypalAvailable: true, paypalOffers: [plusPass, { ...proPass, environment: 'live' }] },
+    { paypalAvailable: true, paypalOffers: [plusPass, { ...proPass, amountMinor: Infinity }] },
+    { paypalAvailable: false, paypalOffers: [plusPass, proPass] },
+  ]) assert.deepEqual(contract.globalMembership({ ...old, ...malformed }), wireMembership())
+
+  const history = Array.from({ length: 20 }, (_, index) => ({
+    ...paidPass, id: id.slice(0, -2) + String(index).padStart(2, '0'), orderId: 'ORDER' + index,
+  }))
+  assert.deepEqual(contract.payPalHistory({ orders: history }), history)
+  assert.equal(contract.payPalHistory({ orders: [...history, paidPass] }), undefined)
+  assert.deepEqual(contract.payPalCapture({ order: pendingPass }, 'ORDER1'), pendingPass)
+  assert.equal(contract.payPalCapture({ order: paidPass }, 'ORDER2'), undefined)
+  for (const invalid of [
+    { endsAt: start }, { startsAt: null }, { orderId: null }, { amountMinor: 0 },
+    { currency: 'EUR' }, { refundedAt: end }, { status: 'cancelled' }, { createdAt: 'not a date' },
+  ]) assert.equal(contract.payPalCapture({ order: { ...paidPass, ...invalid } }, 'ORDER1'), undefined)
+})
+
+test('checks the complete PayPal approval origin and token before allowing navigation', async () => {
+  const origin = 'https://checkout.sandbox.example.test'
+  const digest = Buffer.from(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(origin))).toString('hex')
+  const digests = { sandbox: digest, live: '' }
+  const approveUrl = origin + '/checkout?token=ORDER1'
+  const verify = (url, environment = 'sandbox') => contract.payPalApproval({ orderId: 'ORDER1', approveUrl: url }, environment, digests)
+  assert.equal(await verify(approveUrl), approveUrl)
+  assert.equal(await contract.payPalApproval({ orderId: 'ORDER1', approveUrl }, 'sandbox'), undefined)
+  assert.equal(await verify(approveUrl, 'live'), undefined)
+  for (const invalid of [
+    'http://checkout.sandbox.example.test/checkout', '//checkout.sandbox.example.test/checkout',
+    'https://user@checkout.sandbox.example.test/checkout', origin + ':443/checkout',
+    origin + '.invalid/checkout', origin + '/checkout#', origin + '\\checkout',
+    origin + '/checkout?token=ORDER2', approveUrl + '&token=ORDER1', 'javascript:void(0)',
+  ]) assert.equal(await verify(invalid), undefined, invalid)
+})
+
+test('renders only available payment methods and shows localized PayPal passes and history', async t => {
+  const { ReaderProvider } = await vite.ssrLoadModule('/src/features/i18n/provider.tsx')
+  const { GlobalMembership } = await vite.ssrLoadModule('/src/features/reader/global-membership.tsx')
+  const { messagesFor } = await vite.ssrLoadModule('/src/features/i18n/catalog.ts')
+  t.after(() => {
+    for (const key of ['membershipFixture', 'web3HistoryFixture', 'paypalHistoryFixture']) delete globalThis[key]
+  })
+  function render(locale = 'en') {
+    return renderToStaticMarkup(createElement(ReaderProvider, { view: { locale, localized: true, sitePolicy: 'global' } },
+      createElement(GlobalMembership, { readerId: id })))
+  }
+  globalThis.membershipFixture = wireMembership()
+  assert.match(render(), /Payments are temporarily unavailable/)
+  globalThis.web3HistoryFixture = [quote(8453)]
+  const history = render()
+  assert.match(history, /web3-history/)
+  assert.doesNotMatch(history, /web3-fields|web3-quote|paypal-membership/)
+  delete globalThis.web3HistoryFixture
+
+  globalThis.membershipFixture = { ...wireMembership(), paymentAvailable: true, offers: [quote(8453)], wallets: [payer] }
+  assert.match(render(), /web3-fields/)
+  assert.doesNotMatch(render(), /paypal-membership|Payments are temporarily unavailable/)
+
+  globalThis.membershipFixture = { ...wireMembership(), paypalAvailable: true, paypalOffers: [plusPass, proPass] }
+  globalThis.paypalHistoryFixture = [paidPass]
+  for (const locale of ['en', 'zh', 'ja', 'ko']) {
+    const { t: copy } = messagesFor(locale)
+    const html = render(locale)
+    for (const key of ['paypal.title', 'paypal.sandbox', 'paypal.oneTime', 'paypal.pass.plus', 'paypal.pass.pro', 'paypal.pay', 'paypal.history', 'paypal.status.paid']) {
+      assert.ok(html.includes(copy(key)), locale + ': ' + key)
+    }
+    assert.match(html, /4\.99.*USD/)
+    assert.match(html, /UTC/)
+    assert.doesNotMatch(html, /web3-fields|web3-history/)
+    assert.ok(!html.includes(copy('billing.paymentsUnavailable')))
+  }
+})
+
+test('return controller survives effect replay, retries a pending order and preserves unrelated URL state', async t => {
+  const { ReaderProvider } = await vite.ssrLoadModule('/src/features/i18n/provider.tsx')
+  const { PayPalMembership } = await vite.ssrLoadModule('/src/features/reader/paypal-membership.tsx')
+  const { payPalReturn } = await vite.ssrLoadModule('/src/features/reader/paypal-return.ts')
+  const origin = 'https://reader.example.test'
+  let current = new URL('/en/me?view=credits&paypal=return&token=ORDER1&PayerID=ignored#usage', origin)
+  const historyState = { saved: true }
+  globalThis.window = {
+    get location() { return current },
+    history: { state: historyState, replaceState(state, _, url) {
+      assert.equal(state, historyState)
+      current = new URL(url)
+    } },
+  }
+  t.after(() => {
+    for (const key of ['window', 'paypalNoticeFixture', 'paypalEffectFixture', 'paypalRetryFixture']) delete globalThis[key]
+  })
+  const captures = []
+  let finishCapture
+  t.mock.method(globalThis, 'fetch', async (path, init) => {
+    if (path === '/reader-auth/state') return Response.json({ id })
+    captures.push(path)
+    assert.equal(path, '/reader-auth/paypal/orders/ORDER1/capture')
+    assert.equal(init.headers['X-Reader-ID'], id)
+    assert.deepEqual(JSON.parse(init.body), {})
+    return new Promise(resolve => { finishCapture = resolve })
+  })
+  const notices = []
+  let effect
+  let reloads = 0
+  globalThis.paypalNoticeFixture = [undefined, notice => notices.push(notice)]
+  globalThis.paypalEffectFixture = callback => { effect = callback }
+  renderToStaticMarkup(createElement(ReaderProvider, { view: { locale: 'en', localized: true, sitePolicy: 'global' } },
+    createElement(PayPalMembership, { readerId: id, revision: 0, reload: () => { reloads++ } })))
+  const drain = () => new Promise(resolve => setImmediate(resolve))
+  const first = effect()
+  first()
+  const replay = effect()
+  assert.equal(captures.length, 1)
+  finishCapture(Response.json({ order: pendingPass }, { status: 202 }))
+  await drain()
+  assert.deepEqual(notices.at(-1), { key: 'paypal.pending', retryToken: 'ORDER1' })
+  replay()
+  assert.equal(payPalReturn(current).token, 'ORDER1')
+
+  // The explicit retry reuses the order ID and may receive a pass fulfilled by a webhook.
+  let tree
+  let clean
+  let captureEffect
+  globalThis.paypalNoticeFixture = [notices.at(-1), notice => notices.push(notice)]
+  globalThis.paypalEffectFixture = callback => { captureEffect = callback }
+  globalThis.paypalRetryFixture = [0, () => { clean = captureEffect() }]
+  function CapturePayPal() {
+    tree = PayPalMembership({ readerId: id, revision: 0, reload: () => { reloads++ } })
+    return null
+  }
+  renderToStaticMarkup(createElement(ReaderProvider, { view: { locale: 'en', localized: true, sitePolicy: 'global' } },
+    createElement(CapturePayPal)))
+  const notice = tree.props.children[1]
+  notice.props.children[1].props.onClick()
+  assert.equal(captures.length, 2)
+  const future = '2099-01-01T00:00:00Z'
+  finishCapture(Response.json({ order: { ...paidPass, startsAt: future, endsAt: '2099-01-31T00:00:00Z' } }))
+  await drain()
+  clean()
+  assert.equal(captures.length, 2)
+  assert.deepEqual(notices.at(-1), { key: 'paypal.scheduled', startsAt: future })
+  assert.equal(current.href, origin + '/en/me?view=credits#usage')
+  assert.equal(captureEffect(), undefined)
+  assert.equal(reloads, 1)
+
+  current = new URL('/ko/me?paypal=cancel&token=ORDER1', origin)
+  captureEffect()
+  assert.equal(notices.at(-1).key, 'paypal.cancelled')
+  assert.equal(current.href, origin + '/ko/me')
+  current = new URL('/ja/me?paypal=return&token=ORDER1&token=ORDER2', origin)
+  captureEffect()
+  assert.equal(notices.at(-1).key, 'paypal.error.invalidReturn')
+  assert.equal(current.href, origin + '/ja/me')
+  assert.equal(captures.length, 2)
+  assert.equal(payPalReturn(new URL('/en/login?paypal=return&token=ORDER1', origin)), undefined)
 })

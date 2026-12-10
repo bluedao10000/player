@@ -35,7 +35,8 @@ function setup(t, fetcher) {
     GLOBAL_RELAY_PREVIOUS_SECRET: oldSecret,
     GLOBAL_SITE_URL: globalSite,
     GOOGLE_CLIENT_ID: 'fixture-client',
-    KNOWLEDGE_API_URL: 'http://api:4311',
+    KNOWLEDGE_API_URL: 'https://api.example.test',
+    FOLIO_GLOBAL_READER: 'false',
   }
   for (const [key, value] of Object.entries(env)) {
     const previous = process.env[key]
@@ -306,4 +307,160 @@ test('the Worker and Node relay carry Google OTP, the pending library and logout
   assert.equal(jar.size, 0)
   assert.equal(await (await browser('state')).json(), null)
   assert.equal(activeSession, false)
+})
+
+const webhookPath = 'paypal/webhook'
+const eventBytes = Buffer.from(' {\n  "id": "fixture-event", "name": "日本語 <&> 🦊"\n}\r\n')
+const paypalHeaders = Object.fromEntries([
+  'PAYPAL-AUTH-ALGO', 'PAYPAL-CERT-URL', 'PAYPAL-TRANSMISSION-ID',
+  'PAYPAL-TRANSMISSION-SIG', 'PAYPAL-TRANSMISSION-TIME',
+].map((name, i) => [name, 'field-' + i]))
+
+function webhook({
+  path = webhookPath, rawTarget, method = 'POST', query = '', relay = secret,
+  body = eventBytes, type = 'application/json; charset=utf-8', headers = paypalHeaders,
+} = {}) {
+  const target = domestic + '/reader-auth/' + path + query
+  return proxy(new Request(target, {
+    method,
+    headers: { 'Content-Type': type, ...(relay ? { [relayHeader]: relay } : {}), ...headers },
+    ...(method === 'GET' ? {} : { body, duplex: 'half' }),
+  }), path, false, rawTarget)
+}
+
+test('relays the verified PayPal path with verbatim bytes and five headers', async t => {
+  let calls = 0
+  setup(t, (url, init) => {
+    calls++
+    assert.equal(url.href, 'https://api.example.test/api/v1/reader/paypal/webhook')
+    assert.equal(init.method, 'POST')
+    assert.equal(init.redirect, 'manual')
+    assert.deepEqual(Buffer.from(init.body), eventBytes)
+    assert.deepEqual(Object.fromEntries(new Headers(init.headers)), Object.fromEntries(new Headers({
+      ...paypalHeaders, 'Content-Type': 'application/json; charset=utf-8', [forwarded]: 'global-v1',
+    })))
+    return new Response(null, { status: 204, headers: { 'Set-Cookie': 'ignored=value', Location: '/ignored' } })
+  })
+  for (const [relay, headers] of [
+    [secret, paypalHeaders],
+    [oldSecret, {
+      ...paypalHeaders, Cookie: 'folio_reader=' + token, Authorization: 'fake',
+      Origin: 'https://elsewhere.example.test', [forwarded]: 'attacker', 'X-Reader-ID': 'fake',
+    }],
+  ]) {
+    const res = await webhook({ relay, headers })
+    assert.equal(res.status, 204)
+    assert.equal(await res.text(), '')
+    assert.equal(res.headers.get('cache-control'), 'private, no-store')
+    assert.equal(res.headers.get('location'), null)
+    assert.equal(res.headers.get('set-cookie'), null)
+  }
+  assert.equal(calls, 2)
+})
+
+test('rejects invalid PayPal webhook requests before forwarding', async t => {
+  setup(t, () => assert.fail('invalid request reached the private API'))
+  const withoutSignature = { ...paypalHeaders }
+  delete withoutSignature['PAYPAL-TRANSMISSION-SIG']
+  for (const [input, status] of [
+    [{ relay: '' }, 404],
+    [{ relay: 'forged', headers: { ...paypalHeaders, [forwarded]: 'global-v1' } }, 404],
+    [{ relay: secret + ', ' + oldSecret }, 404],
+    [{ method: 'GET' }, 405],
+    [{ method: 'PUT' }, 405],
+    [{ query: '?tracking=1' }, 400],
+    [{ rawTarget: '/reader-auth/paypal/webhook?' }, 400],
+    [{ path: 'paypal/webhook/' }, 404],
+    [{ path: 'paypal//webhook' }, 404],
+    [{ path: 'paypal/%77ebhook' }, 404],
+    [{ rawTarget: '/reader-auth/other/../paypal/webhook' }, 404],
+    [{ rawTarget: '/reader-auth/paypal/%77ebhook' }, 404],
+    [{ rawTarget: '/api/billing/paypal/webhook' }, 404],
+    [{ type: 'text/plain' }, 415],
+    [{ headers: { ...paypalHeaders, 'Content-Encoding': 'gzip' } }, 415],
+    [{ headers: withoutSignature }, 400],
+    [{ headers: { ...paypalHeaders, 'paypal-transmission-sig': 'duplicate' } }, 400],
+    [{ headers: { ...paypalHeaders, 'PAYPAL-TRANSMISSION-SIG': ' ' } }, 400],
+    [{ headers: { ...paypalHeaders, 'PAYPAL-TRANSMISSION-SIG': 'x'.repeat(4097) } }, 400],
+    [{ headers: { ...paypalHeaders, 'PAYPAL-TRANSMISSION-SIG': 'good\tbad' } }, 400],
+    [{ headers: { ...paypalHeaders, 'Content-Length': '262145' } }, 413],
+    [{ headers: { ...paypalHeaders, 'Content-Length': '12, 12' } }, 400],
+    [{ body: '' }, 400],
+    [{ body: '[]' }, 400],
+    [{ body: '{} {}' }, 400],
+    [{ body: Buffer.from([0x7b, 0xc0, 0x7d]) }, 400],
+  ]) {
+    assert.equal((await webhook(input)).status, status, JSON.stringify(input).slice(0, 160))
+  }
+
+  let cancelled = false
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new Uint8Array(262_144))
+      controller.enqueue(new Uint8Array(1))
+    },
+    cancel() { cancelled = true },
+  })
+  assert.equal((await webhook({ body })).status, 413)
+  assert.equal(cancelled, true)
+  delete process.env.GLOBAL_RELAY_SECRET
+  delete process.env.GLOBAL_RELAY_PREVIOUS_SECRET
+  assert.equal((await webhook()).status, 404)
+})
+
+test('PayPal order routes require the browser Origin and session', async t => {
+  let calls = 0
+  setup(t, (url, init) => {
+    calls++
+    assert.match(url.pathname, /^\/api\/v1\/reader\/paypal\/orders(?:\/ORDER1\/capture)?$/)
+    const headers = new Headers(init.headers)
+    assert.equal(headers.get('authorization'), 'Bearer ' + token)
+    assert.equal(headers.get('x-reader-id'), 'reader-id')
+    assert.equal(headers.get(forwarded), 'global-v1')
+    assert.equal(headers.get(relayHeader), null)
+    return Response.json({})
+  })
+  assert.equal(paths.globalReaderActionAllowed(webhookPath, true), false)
+  for (const path of ['paypal/orders', 'paypal/orders/ORDER1/capture']) {
+    const request = new Request(domestic + '/reader-auth/' + path, {
+      method: 'POST', headers: { ...signedIn, 'Content-Type': 'application/json' }, body: '{}',
+    })
+    assert.equal((await proxy(request, path)).status, 403)
+    assert.equal((await call(path, { method: 'POST', headers: globalHeaders, body: {} })).status, 401)
+    assert.equal((await call(path, { method: 'POST', headers: { Cookie: signedIn.Cookie }, body: {} })).status, 404)
+    assert.equal((await call(path, { method: 'POST', headers: signedIn, body: { value: 'a'.repeat(8192) } })).status, 413)
+    assert.equal((await call(path, { method: 'POST', headers: signedIn, body: {} })).status, 200)
+  }
+  assert.equal((await call('paypal/orders', { headers: globalHeaders })).status, 401)
+  assert.equal((await call('paypal/orders', { headers: signedIn })).status, 200)
+  for (const path of ['paypal/orders/order/capture', 'paypal/orders/ORDER1%2Fcapture', 'paypal/orders/ORDER1/capture/']) {
+    assert.equal((await call(path, { method: 'POST', headers: signedIn, body: {} })).status, 404)
+  }
+  assert.equal(calls, 3)
+})
+
+test('fails the dedicated PayPal relay closed on redirects and timeouts', async t => {
+  let response = new Response(null, { status: 307, headers: { Location: 'https://other.example.test' } })
+  setup(t, () => {
+    if (!response) throw new DOMException('Timed out', 'TimeoutError')
+    return response
+  })
+  const redirected = await webhook()
+  assert.equal(redirected.status, 502)
+  assert.equal(redirected.headers.get('Location'), null)
+  response = undefined
+  assert.equal((await webhook()).status, 503)
+})
+
+test('selects the Folio global Go prefix for order and webhook relays', async t => {
+  const calls = []
+  setup(t, (url, init) => {
+    calls.push(url.pathname)
+    assert.equal(new Headers(init.headers).get(forwarded), 'global-v1')
+    return url.pathname.endsWith('/webhook') ? new Response(null, { status: 204 }) : Response.json({ orders: [] })
+  })
+  process.env.FOLIO_GLOBAL_READER = 'true'
+  assert.equal((await call('paypal/orders', { headers: signedIn })).status, 200)
+  assert.equal((await webhook()).status, 204)
+  assert.deepEqual(calls, ['/api/v1/global-reader/paypal/orders', '/api/v1/global-reader/paypal/webhook'])
 })

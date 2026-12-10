@@ -548,6 +548,34 @@ export type MessageArgs = {
   'billing.membershipBenefits': undefined
   'billing.membershipAndCredits': undefined
   'billing.membershipLeading': undefined
+  'paypal.title': undefined
+  'paypal.oneTime': undefined
+  'paypal.sandbox': undefined
+  'paypal.pass.plus': undefined
+  'paypal.pass.pro': undefined
+  'paypal.duration': undefined
+  'paypal.pay': undefined
+  'paypal.creating': undefined
+  'paypal.confirming': undefined
+  'paypal.pending': undefined
+  'paypal.active': undefined
+  'paypal.scheduled': { date: string }
+  'paypal.cancelled': undefined
+  'paypal.retry': undefined
+  'paypal.history': undefined
+  'paypal.status.pending': undefined
+  'paypal.status.paid': undefined
+  'paypal.status.refunded': undefined
+  'paypal.status.failed': undefined
+  'paypal.status.cancelled': undefined
+  'paypal.error.create': undefined
+  'paypal.error.capture': undefined
+  'paypal.error.declined': undefined
+  'paypal.error.notApproved': undefined
+  'paypal.error.invalidReturn': undefined
+  'paypal.error.refunded': undefined
+  'paypal.error.unavailable': undefined
+  'billing.paymentsUnavailable': undefined
   'billing.credits': undefined
   'billing.currentPeriodEnds': undefined
   'billing.creditActivityThisPeriod': undefined

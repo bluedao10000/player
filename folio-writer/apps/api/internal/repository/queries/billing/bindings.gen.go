@@ -35,6 +35,28 @@ var (
 	ActivatePaidPeriod  = membershipQueries["ActivatePaidPeriod"]
 )
 
+//go:embed paypal.queries
+var paypalSource string
+
+var paypalQueries = resources.Statements(paypalSource)
+
+var (
+	PayPalCreate        = paypalQueries["PayPalCreate"]
+	PayPalByRequest     = paypalQueries["PayPalByRequest"]
+	PayPalByOwner       = paypalQueries["PayPalByOwner"]
+	PayPalFindOrder     = paypalQueries["PayPalFindOrder"]
+	PayPalLockOrder     = paypalQueries["PayPalLockOrder"]
+	PayPalHistory       = paypalQueries["PayPalHistory"]
+	PayPalLinkOrder     = paypalQueries["PayPalLinkOrder"]
+	PayPalPeriodStart   = paypalQueries["PayPalPeriodStart"]
+	PayPalGrant         = paypalQueries["PayPalGrant"]
+	PayPalRefund        = paypalQueries["PayPalRefund"]
+	PayPalFinalize      = paypalQueries["PayPalFinalize"]
+	PayPalLinkCapture   = paypalQueries["PayPalLinkCapture"]
+	PayPalWebhookEvent  = paypalQueries["PayPalWebhookEvent"]
+	PayPalInsertWebhook = paypalQueries["PayPalInsertWebhook"]
+)
+
 //go:embed queries.queries
 var queriesSource string
 
