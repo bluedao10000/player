@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "character/kakashi",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "naruto-tv-2002",
+  "work_id": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+  "locale": "en",
+  "source_hash": "bf59efc50e102f3ff969645fdd7d97835c9aa5b44782ce86675992e33d7499e0",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "665cd61b64926325063868d52748bcacf44f3b4bad3bbc61c1846c0dc330d798"
+}

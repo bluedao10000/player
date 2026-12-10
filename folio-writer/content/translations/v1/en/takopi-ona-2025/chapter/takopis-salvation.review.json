@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "page": "chapter/takopis-salvation",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "takopi-ona-2025",
+  "work_id": "f29cc938-1afd-4a49-861e-a37d72885280",
+  "locale": "en",
+  "source_hash": "41e28a581fe75568a7413d0db33d9af5d08fe745c3fa5dd05e01e635be066503",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "\"Takopi's Salvation\" · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "Shizuka takes her pet dog Chappy out on a walk with Takopi.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "\"Takopi's Salvation\" · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "Marina suddenly confronts them and attacks Shizuka, causing Chappy to bite Marina back and be taken ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "タコピーの救済 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "仲直りの第一歩かもと喜ぶタコピーだったが、その晩、飼い犬のチャッピーの散歩をしているところにまりなが現れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "\"Takopi's Salvation\" · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "Realizing the altercation leads to Shizuka's suicide and is unavoidable despite numerous time loops,",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "\"Takopi's Salvation\" · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "Takopi urges her to attend school the next day, where she is still bullied by Marina, though Naoki A",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "\"Takopi's Salvation\" · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "After school, Marina decides to meet with Shizuka at a forest, causing Takopi to think they will now",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "\"Takopi's Salvation\" · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "However, Takopi finds Marina ruthlessly beating up Shizuka, blaming her for her family's problems an",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "\"Takopi's Salvation\" · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "Unable to handle Shizuka's abuse anymore, Takopi accidentally murders Marina with the Happy Camera.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "\"Takopi's Salvation\" · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "Takopi attempts to turn back time to rectify the mistake, only to discover that the camera no longer",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "\"Takopi's Salvation\" · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "Shizuka reacts with joy and thanks an unnerved Takopi for killing Marina, calming him.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "\"Takopi's Salvation\" · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "She and Takopi leave Marina's body behind, as Takopi remarks there is no going back.",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "4f6bee79255e3606930560daa3050c770a08b509bf54831b877e4644074e77d9"
+}

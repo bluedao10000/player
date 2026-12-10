@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "page": "chapter/bark-mad-dog",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ko",
+  "source_hash": "2579b93e46ba0310a53f3e2c0830dbfb63739abaf990a4ff30dbfff5dc9d47bf",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "無職転生Ⅲ第2話「吠えよ狂犬」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "ルーデウスに相応しい存在となるためにエリスが剣の聖地に来てから2年が経過。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "無職転生Ⅲ第2話「吠えよ狂犬」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "エリスからルーデウスの名を聞いたニナは、その実在を確かめようと街に向かう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "無職転生Ⅲ第2話「吠えよ狂犬」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "一方、剣の聖地には水神レイダと弟子のイゾルテが来訪。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "無職転生Ⅲ第2話「吠えよ狂犬」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "エリス、ニナ、イゾルテの3人は合同で稽古を行うことになる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "第2話「吠えよ狂犬」あらすじ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "ルーデウスに相応しい存在となるためにエリスが剣の聖地に来てから2年が経過。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "無職転生Ⅲ第2話「吠えよ狂犬」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "どうしてもエリスの話を信じられないニナが、ラノア魔法大学に単身乗り込み、ルーデウスの実力を目撃するくだりは本話最大の見せ場のひとつ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "無職転生Ⅲ第2話「吠えよ狂犬」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "獣族の戦士たちを一気に相手取るバーディガーディに勝利するルーデウスの姿を見て、ニナの認識が大きく変わっていきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "無職転生Ⅲ第2話「吠えよ狂犬」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "水神レイダの弟子イゾルテを加えた3人の合同稽古では、エリスはニナに勝てるがイゾルテには歯が立たず、ニナはエリスに勝てないがイゾルテを一瞬で倒し、イゾルテはエリスを圧倒するがニナには勝てないという見事な",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "無職転生Ⅲ第2話「吠えよ狂犬」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "互いの反省会でアドバイスし合う関係性も魅力的です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "第2話「吠えよ狂犬」あらすじ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "エリス、ニナ、イゾルテの3人は合同で稽古を行うことになる。(",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "無職転生Ⅲ第2話「吠えよ狂犬」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "イゾルテから「殺気を出しすぎ」と指摘されたエリスに、ニナが授けたアドバイスは「大好きな彼のことを考えながら寝てみたら」というもの。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "無職転生Ⅲ第2話「吠えよ狂犬」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "実際にルーデウスを想うと殺気が消えるという事実が、彼女の内面の変化を象徴する名場面になっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "無職転生Ⅲ第2話「吠えよ狂犬」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "このアドバイスを受けたエリスは、終盤のイゾルテとの立ち合いで早速一撃を入れることに成功し、何かを掴んだ様子の笑顔を見せて第2話は幕を閉じます。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "1f4cf7b7b0fc42a4d5ef34ce6fee02cd9cba047868efa9fe309896c3ecc1f091"
+}

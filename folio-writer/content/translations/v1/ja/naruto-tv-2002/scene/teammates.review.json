@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/teammates",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "naruto-tv-2002",
+  "work_id": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+  "locale": "ja",
+  "source_hash": "afc38bc12d3e97c2a9135690a2e4577cbfd7e108a347a0d3852610d58ba95120",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "review_digest": "91ab6d24a58af764f9fb4fe613bfe443c33fc7e856977f6645ba41ab9a45c3e6"
+}

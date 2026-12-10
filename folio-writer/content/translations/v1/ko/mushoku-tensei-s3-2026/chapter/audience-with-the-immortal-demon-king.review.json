@@ -1,0 +1,425 @@
+{
+  "schema": 1,
+  "page": "chapter/audience-with-the-immortal-demon-king",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ko",
+  "source_hash": "0caec3edad1bd6e77d99a2d4d98661822d05e0798ded29f65a501030fab0cb38",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/next_chapter/title",
+      "source": "ターニングポイント4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "ドライン病治療の糸口を求める一行の前に、これまでにない強者との緊迫した対峙が描かれます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "📢 PR 🎬 無職転生III第10話を今すぐ視聴!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "dアニメストア 最新話の配信はもちろん、1期・2期も月額550円・初月無料で見放題。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "アトーフェラトーフェとの対峙の行方をリアルタイムで見届けましょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "▶ 初月無料!",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "dアニメストアで見る ※無料期間終了後は月額550円(税込)が自動更新。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "解約はいつでも可能です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 「ドライン病」の治療手段を知るべく魔大陸に飛んだルーデウスたちは、キシリカを見つけ出した。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "無職転生III第10話は、そのキシリカとともに行動する中で、彼女を狙う新たな強者・不死魔王アトーフェラトーフェが立ちはだかる展開です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "「ドライン病」の治療手段を知るべく魔大陸に飛んだルーデウスたちは、キシリカを見つけ出した。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "しかし、キシリカを狙う不死魔王アトーフェラトーフェの親衛隊にキシリカと共に連れて行かれてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "アトーフェラトーフェと対峙したルーデウスは彼女の親衛隊へと誘われるが......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "※公式サイト発表のあらすじを要約して掲載しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "今話最大の見どころは、なんといっても不死魔王アトーフェラトーフェの初登場シーンです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "台詞回しから佇まいまで只者ではない空気を纏っており、原作を知らない人でも「これは重要なキャラだ」と一目で伝わる強烈な存在感を放っていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "しかし、キシリカを狙う不死魔王アトーフェラトーフェの親衛隊にキシリカと共に連れて行かれてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "彼女が率いる親衛隊がキシリカを連行する冒頭の展開は、無職転生III第10話の緊張感を一気に高めるシーンです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ナナホシの命に関わるシリアスな展開が続く中、連行される立場になりながらもどこか飄々としたキシリカの言動が、画面を暗くしすぎない絶妙なバランスを生んでいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "井口裕香さんならではの飄々とした演技が、緊迫した空気の中に独特の緩急を与えている点も無職転生III第10話の見どころです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "アトーフェラトーフェと対峙したルーデウスに、彼女は自らの親衛隊に加わるよう誘いをかけます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "これまで基本的に「家族を守るため」に動いてきたルーデウスが、外部からの勧誘にどう向き合うのか——彼の成長を測る上でも重要な分岐点となるシーンで、無職転生III第10話における緊張感の核になっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "空中城塞編の開放感のある空とは対照的に、魔大陸パートは陰影を強く効かせた画作りが多く、アトーフェラトーフェ登場シーンの緊張感を高める演出意図が見て取れます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "こうした細部の作り込みも、シリーズを長く追ってきたファンほど楽しめる無職転生III第10話のポイントです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "しかし、キシリカを狙う不死魔王アトーフェラトーフェの親衛隊にキシリカと共に連れて行かれてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "無職転生III第10話から登場するアトーフェラトーフェは、”不死魔王”の異名を持つ魔族で、キシリカを狙って親衛隊を差し向けるほどの実力と勢力を持つ人物として描かれます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ルーデウスにも親衛隊入りを打診するなど、序盤から強烈な存在感を放っており、原作既読勢の間でも初登場シーンは屈指の見どころとして語られるキャラクターです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "また、前話でキシリカについて「魔王である姉・アトーフェも探している」という情報が明かされていたことから、キシリカとアトーフェラトーフェが姉妹関係にある可能性も浮かび上がります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "魔大陸の勢力図や姉妹の因縁を含め、今後の掘り下げに注目が集まりそうです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "📢 PR 📦 Amazon Prime Videoでも視聴できます 最速配信対応のAmazon Prime Videoなら、1期・2期もまとめて見放題。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "アトーフェラトーフェとキシリカの関係を予習してから見るのもおすすめです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "▶ Amazon Prime Videoで見る 無職転生III第10話のタイトル「不死魔王との謁見」が示す通り、今話の核心はルーデウスとアトーフェラトーフェという新旧の強者が初めて言葉を交わす”謁見”",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "ケイオスブレイカー編はここまで一貫して「長命種」と「時間」がテーマの軸になっており、”不死”の異名を持つアトーフェラトーフェの正体も、この流れの延長線上にあると見て良さそうです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "キシリカを狙って親衛隊を差し向け、ルーデウスにも親衛隊入りを打診するなど、強烈な存在感を放っています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "Q2.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "アトーフェラトーフェの声優は誰?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "A.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "森なな子さんが演じています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "Q3.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "キシリカとアトーフェラトーフェはどんな関係?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "不死魔王との謁見 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "アトーフェラトーフェと対峙したルーデウスは彼女の親衛隊へと誘われるが...。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "32dfb49bb5e2260ad1bde389d6de7c3aec5d3738eaea2a1f4b31c623718743ab"
+}

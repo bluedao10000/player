@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/ranoa-graduation-and-fourth-stage",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "ccf72117a68038d67865a0b051776f59311d2ebbb58d720e241bc1939f7e5114",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "第四段階",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "甲龙王之名揭示",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "22ba3b11c2a586372dcee08c91d13f7fd01bfde3f6effcff55c271901360ca58"
+}

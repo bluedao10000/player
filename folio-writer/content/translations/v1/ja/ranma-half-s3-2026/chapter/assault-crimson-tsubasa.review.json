@@ -1,0 +1,520 @@
+{
+  "schema": 1,
+  "page": "chapter/assault-crimson-tsubasa",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ja",
+  "source_hash": "5d4e785f33f2dd29b750e556126063266674b31f6bc19c87c1c779fe44a27077",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "邮便ポスト突撃乱马",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "突撃！紅つばさ",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "良牙 家に帰る",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "果たし状がまた来たのかとあきれる面々の中で、あかねは乱馬がどこかで何かやらかしたのではと疑ってかかる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "泥棒に食い逃げに結婚詐欺と、次々に疑いをかけられる乱馬。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "普段の行いを考えると、あかねがそう思うのも無理はない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "早乙女親子ならどれも似たようなことをしていそうだと思わせるあたり、これまでの積み重ねがよく効いている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "冒頭ではクレイアニメ風の映像も差し込まれ、いつものらんまとはひと味違う手ざわりで物語が転がり出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "こういう遊び心のある演出は、リメイクならではの楽しみだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "果たし状の主を探すまでもなく、相手は向こうからやってきた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> ある日、らんまの元に 「近日中にお命頂戴に参ります」と書かれた果たし状が届く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "道ばたにあったはずの郵便ポストが、乱馬めがけて突撃してくるのだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "何度よけてもしつこく追ってくるポストに、あかねは乱馬が郵便ポストに何をしたのかと問い詰め、乱馬は「あんなもんに恨まれる覚えはねえ」と叫ぶしかない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "郵便ポストに命を狙われるという、字面だけで笑ってしまう展開だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "しかも中から現れたのは、オレンジの髪をなびかせた女の子。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "いきなりのことにぽかんとする乱馬とあかねの表情も含めて、つかみとしては満点の幕開けだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "ここであかねが、また誰かといい加減な結婚の約束でもしたのではと乱馬をにらむのもおかしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "これまで乱馬のまわりに押しかけてきた婚約者や求婚者の多さを思えば、あかねの疑いにもちゃんと根拠がある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "差出人の紅つばさという名前にらんまは全く思い当たる節がないようだが、突然現れた郵便ポストに命を狙われるらんま。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "騒ぎを聞きつけて現れたのは右京だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "つばさの姿を見た右京は顔色を変え、そそくさと逃げ出してしまう。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "まさかここまで追ってくるやなんて」とうろたえる右京によれば、つばさは以前の学校の同級生なのだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "右京はここに来るまで男として通してきた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "そのため、つばさは右京を男の子だと思い込み、熱烈に恋をしてしまったらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "右京が転校したあとも恋文を送り続けるつばさに、右京はとうとう乱馬の写真を同封して「ランちゃんの写真同封して絶縁状叩きつけたったんや」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "しかも送ったのは女の姿のらんまの写真だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "右京の知り合いのようだが、紅つばさの正体とは...?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "右京をめぐり、つばさは乱馬に勝負を挑む。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "これで勝負よ」と持ち出したのは、昼休みのお好み焼き即売決戦だ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "たくさん売った方の勝ちよ」というルールで、右京の出張店を舞台に、二人の売り子が売り上げを競うことになる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "勝手に広告まで出されて怒る右京だったが、店が儲かるのだからと結局は乗ってしまうのがたくましい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "放送部の実況も入り、「ハートも胃袋も奪い合い」と会場は大盛り上がり。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "乱馬が「負けても泣くんじゃねーぞ」と挑発すれば、つばさは「誰が負けるってのよブス」と返す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "ブスと呼ばれ続けた乱馬は「二度とブスなんて言わせねえからな」と、女の姿の美貌で売りまくる気満々だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "女の子として扱われることを普段あれほど嫌がっている乱馬が、ブスと言われると本気で腹を立てる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "どうしてそこまで男をけぎらいするんだ」と問う乱馬に、つばさは「男なんか相手にしてたまるか」、「俺は、かわいい女の子と付き合いたいんだ」と叫ぶ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "そう、つばさは女の子ではなかったのだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "右京によれば、前の学校はなんと男子校。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "前の学校は男子校やったって」、「誰も聞かんから分かってるんかと思って」とけろりとしている右京に、あかねは「分かるわけないでしょ」と突っ込む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "つばさ本人も「変装好きなごく普通の男の子だよ」と悪びれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "自分がデートで口説いていた相手が男だったと知った乱馬のダメージは計り知れない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "それでもつばさは「同じ趣味の仲間じゃないの」と、変装つながりで乱馬を仲間扱いする始末。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "最後の最後まで突撃をやめないつばさのしぶとさに、笑いながらも感心してしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "第8話は、紅つばさという強烈な新キャラクターが、乱馬と右京とあかねをまとめて振り回した回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "郵便ポストに化けての突撃から始まり、お好み焼き即売決戦、デート作戦、そして衝撃の正体まで、息つく暇もないドタバタが続いた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "印象に残ったのは、つばさの「あんまり可愛いから いじめたくなっちゃったんだ」という言葉だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "ブスと言い続けたのは、実は乱馬の可愛さを認めていたからだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "素直になれずに意地悪をしてしまう気持ちは、乱馬とあかねの関係にもどこか重なる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "好きな相手にほど憎まれ口をたたいてしまうのは、この作品の登場人物たちに共通する不器用さなのだと思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "男として通していた右京、女の子と付き合いたい男の子のつばさ、そして水をかぶれば女の子になる乱馬。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "突撃！紅つばさ · Episode 32",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "この回は、性別をめぐる勘違いが何重にも重なって笑いを生んでいた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "邮便ポスト突撃乱马",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "a5560f08fb1c6e56bcdf99a73af01cc7bcdc98d3010b764c995c269f2fbac39f"
+}

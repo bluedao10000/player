@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "page": "chapter/takopis-confession",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "takopi-ona-2025",
+  "work_id": "f29cc938-1afd-4a49-861e-a37d72885280",
+  "locale": "ja",
+  "source_hash": "ce362fbccf3f27c715be9886e9ff98f1bff30781514bf47508fd622aa6f4500e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "\"Takopi's Confession\" · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "Naoki, worried for Shizuka's wellbeing, encounters her and Takopi before discovering Marina's corpse",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "\"Takopi's Confession\" · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "Naoki demands that Shizuka turn herself in, but after she guilt trips him and he craves her affectio",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "タコピーの告解 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "そんな中、しずかを心配して様子を見に来た東が、地面に横たわるまりなに気づいてしまう……。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "\"Takopi's Confession\" · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "The trio bonds over time, with Naoki planning out their trip to Tokyo to visit Chappy.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "\"Takopi's Confession\" · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "Takopi assists Naoki in stealing the ring of his older brother Junya when Shizuka encourages them, b",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "\"Takopi's Confession\" · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "Naoki is tearfully reminded of being deprived of affection by his mother, who constantly compares hi",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "\"Takopi's Confession\" · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "Takopi is also tasked to mimic Marina at school and at home, allowing him to witness her parents arg",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "\"Takopi's Confession\" · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "As Takopi wonders about his original intentions of arriving to Earth, he agrees to join Marina's fat",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "\"Takopi's Confession\" · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "Marina's mother later lashes out and abuses the disguised Takopi for failing to take her side, deman",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "\"Takopi's Confession\" · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "Takopi privately breaks down in tears and voices regret for killing Marina upon reflecting on his ac",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "4570f281765420de54f467c0ef0abb2fea93dbf9cfb94fa9a07e9a00cfb853f5"
+}

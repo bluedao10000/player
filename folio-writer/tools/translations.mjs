@@ -22,6 +22,7 @@ const collections = ['chapters', 'scenes', 'characters']
 const profiles = {
   'slice-2.2': ['en'],
   'slice-2.4': ['en', 'ja', 'ko'],
+  catalog: ['en', 'ja', 'ko'],
   synthetic: null,
 }
 const profileName = profile => profile.replace(/^slice-/, 'Slice ')
@@ -125,7 +126,9 @@ async function capture(dir, profile, editorial) {
     for (const [index, collection] of collections.entries()) {
       const children = body[collection]
       assert(Array.isArray(children), 'Missing ' + work + '/' + collection)
-      if (complete) assert(children.length === pilots[work]?.[index], 'Inventory mismatch ' + work + '/' + collection)
+      // The catalog profile accepts whatever the public capture contains; the
+      // fixed pilot inventories stay pinned for the frozen slice releases.
+      if (profile === 'slice-2.4') assert(children.length === pilots[work]?.[index], 'Inventory mismatch ' + work + '/' + collection)
       const kind = collection.slice(0, -1)
       for (const child of children) {
         assert(typeof child.slug === 'string' && slugPattern.test(child.slug), 'Invalid child slug ' + work + '/' + collection)
@@ -154,7 +157,7 @@ async function capture(dir, profile, editorial) {
       }
     }
     assert(Array.isArray(body.storylines), 'Missing storylines for ' + work)
-    if (complete) assert(body.storylines.length === pilots[work]?.[3], 'Storyline count mismatch for ' + work)
+    if (profile === 'slice-2.4') assert(body.storylines.length === pilots[work]?.[3], 'Storyline count mismatch for ' + work)
     counts.storylines += body.storylines.length
     if (work === 'tidepost' && editorial) {
       for (const page of editorialPages) {
@@ -171,11 +174,19 @@ async function capture(dir, profile, editorial) {
     }
   }
   if (complete) {
-    assert(Object.keys(pilots).every(work => coveredWorks.has(work)) && coveredWorks.size === 3 &&
-      counts.home === 25 && counts.discovery === 25 && counts.homeScenePreviews === 4 &&
-      counts.apiPages === 61 && counts.storylines === 19 && counts.editorialPages === 8 &&
-      counts.interactiveStories === 4 && counts.choiceBranches === 8,
+    assert(Object.keys(pilots).every(work => coveredWorks.has(work)) && counts.home === 25 &&
+      counts.discovery === 25 && counts.homeScenePreviews === 4, profileName(profile) + ' inventory mismatch')
+  }
+  if (profile === 'slice-2.2' || profile === 'slice-2.4') {
+    assert(coveredWorks.size === 3 && counts.apiPages === 61 && counts.storylines === 19 &&
+      counts.editorialPages === 8 && counts.interactiveStories === 4 && counts.choiceBranches === 8,
     profileName(profile) + ' inventory mismatch')
+  }
+  if (profile === 'catalog') {
+    // The catalog profile grows with the public capture: the three pilots stay
+    // mandatory, every other work is accepted as captured.
+    assert(counts.apiPages >= 61 && counts.editorialPages === 8 && counts.interactiveStories === 4 &&
+      counts.choiceBranches === 8, profileName(profile) + ' inventory mismatch')
   }
   return { inventory, counts }
 }
@@ -239,7 +250,7 @@ async function reviews(dir, source, locale, profile) {
       if (entry) pageRecords.push(entry.record)
       else missing.push(target + '/' + key)
     }
-    if (profile === 'slice-2.4' && !locale) {
+    if ((profile === 'slice-2.4' || profile === 'catalog') && !locale) {
       for (const [path, language] of agreedOriginalLanguages(pageRecords)) {
         if (language === null) failures.push(key + ' — conflicting original languages at ' + path)
       }
@@ -456,8 +467,8 @@ async function main() {
   assert(command !== 'publish' || requiredLocales, 'Publishing requires a complete release profile')
   assert(!requiredLocales || values.editorial === 'bundled', 'A complete release profile requires bundled editorial')
   assert(!requiredLocales || !hasLocale || requiredLocales.includes(values.locale), 'Target locale is not part of ' + profileName(values.profile))
-  assert(values.profile !== 'slice-2.4' || !hasLocale || !['build', 'publish'].includes(command),
-    '--locale is not allowed for slice-2.4 build or publish')
+  assert(!(requiredLocales && requiredLocales.length > 1) || !hasLocale || !['build', 'publish'].includes(command),
+    '--locale is not allowed for ' + profileName(values.profile) + ' build or publish')
   const sourceDir = resolve(values['source-dir'])
   const dir = values.out && resolve(values.out)
   assert(!dir || (dir !== sourceDir && !dir.startsWith(sourceDir + '/')), 'Output must be outside the immutable source capture')

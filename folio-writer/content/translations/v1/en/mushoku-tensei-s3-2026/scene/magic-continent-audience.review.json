@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/magic-continent-audience",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "en",
+  "source_hash": "880c56e69fb1395f402bcc709b66f71759520e4c94dcde17a0d0cc14fb93305a",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "1c28c1c08b05e9a041d16a8ebbe9954f73b61bfc94866384f7405c00b7564c29"
+}

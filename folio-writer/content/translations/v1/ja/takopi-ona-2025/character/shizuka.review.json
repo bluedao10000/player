@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "page": "character/shizuka",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "takopi-ona-2025",
+  "work_id": "f29cc938-1afd-4a49-861e-a37d72885280",
+  "locale": "ja",
+  "source_hash": "3d17717e7ec4d1bea770b34cfd865641cb71fc434e68c1e9020570265075ad52",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "review_digest": "ded4c7759f6c207b56957bf052cd703424d90bd48dce3ab4760beef30f71adc9"
+}

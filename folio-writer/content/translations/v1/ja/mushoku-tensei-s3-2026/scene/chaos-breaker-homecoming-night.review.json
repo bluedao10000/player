@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/chaos-breaker-homecoming-night",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "7cac1d8a719bfeef15dcdc01c551adb3d74b7fff63f96ee799bf7eee142d0823",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "ターニングポイント4",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "归家之夜的人神建议",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "363af2fe7fe771e71d6a9abb91155b6ddc39879e13e45b7cb8b7c13cb6ca8147"
+}

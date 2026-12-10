@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "page": "chapter/the-breaking-point",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "en",
+  "source_hash": "36f887733e1a59ff6c5629c9e91c880d3722e78ed8a8a994b5f7d50d8e5af8a2",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『らんま1/2【新作】第3期』第26話 · Episode 26",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "前回、乱馬に完敗した良牙は、コロンの指導のもとで修行を続けていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『らんま1/2【新作】第3期』第26話 · Episode 26",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "何度言ったら分かるんじゃ、ずぼっと突くんじゃよ、と叱られ、失敗すればまた岩を探してくるところからやり直し。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『らんま1/2【新作】第3期』第26話 · Episode 26",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "木に吊るされながらの特訓は過酷そのものだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "第26話「爆砕点穴」 · Episode 26",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "一方、乱馬への復讐に燃える良牙もコロンと共に修行に精を出していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『らんま1/2【新作】第3期』第26話 · Episode 26",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "そんな良牙のもとへ、乱馬がふらりと姿を見せる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『らんま1/2【新作】第3期』第26話 · Episode 26",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "なんじゃ婿殿、偵察に来たのか、とコロンに言われても、別に、とそっけない乱馬。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『らんま1/2【新作】第3期』第26話 · Episode 26",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "良牙を心配するあかねの姿を前に、帰ろう、と言いかけるものの、本当は許婚を迎えに来たんじゃろ、と見透かされてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "第26話「爆砕点穴」 · Episode 26",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "乱馬と玄馬の修行に同行したあかね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『らんま1/2【新作】第3期』第26話 · Episode 26",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "乱馬の側も、爆砕点穴を封じるための修行を終えていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『らんま1/2【新作】第3期』第26話 · Episode 26",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "なんてことねえよ、こんなもん、と言いながら、あの野郎がちゃんと技を物にしているかどうかを気にかける乱馬。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『らんま1/2【新作】第3期』第26話 · Episode 26",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ライバルの成長を誰よりも意識しているのは、やはり乱馬自身なのだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『らんま1/2【新作】第3期』第26話 · Episode 26",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ところが、勝負の場にはなぜか景品のように扱われるあかねの姿があった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『らんま1/2【新作】第3期』第26話 · Episode 26",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "褒美があった方が張り合いが出ると思ってな、と悪びれないコロン。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『らんま1/2【新作】第3期』第26話 · Episode 26",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "良牙が勝てばあかねと交際し、婿殿はシャンプーと結婚できる、という勝手な取り決めに、そんな勝手なこと言われても困ります、とあかねが抗議するのも当然だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "第26話「爆砕点穴」 · Episode 26",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "そして、あかねを巻き込んでの乱馬と良牙の勝負の行方は...!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『らんま1/2【新作】第3期』第26話 · Episode 26",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "激闘の末に勝負がつき、残念残念、と笑うコロン。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『らんま1/2【新作】第3期』第26話 · Episode 26",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "良牙みてえな単純ばかに危ねえ技を仕込みやがって、と詰め寄る乱馬に、コロンはあっさりと明かす。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『らんま1/2【新作】第3期』第26話 · Episode 26",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "爆砕点穴は土木作業の岩石破壊のためだけに開発された技で、人体には無効なのだと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "『らんま1/2【新作】第3期』第26話 · Episode 26",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "あれほど恐れていた技の正体がこれ、というオチには大笑いした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "『らんま1/2【新作】第3期』第26話 · Episode 26",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "今回のところは潔く負けを認めてやる、あかねさんによろしくな、と身を引くかと思いきや、すぐに子ブタの姿で戻ってくる良牙。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "『らんま1/2【新作】第3期』第26話 · Episode 26",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "どこまでも締まらない良牙の愛すべき姿で幕を閉じるのも、この作品らしい終わり方だった。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "ce28b4f8ed00a84f3c84733942ad29a754848647ec8cd0d235fb6ac0fd6e4629"
+}

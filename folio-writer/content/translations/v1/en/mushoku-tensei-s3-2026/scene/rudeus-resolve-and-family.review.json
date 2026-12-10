@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/rudeus-resolve-and-family",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "en",
+  "source_hash": "653a827e0934d621728fa2c07574434d1e08d1e0452f9e4f118ca3b04ab5de6c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "b6950687c3aa772c35be25443fda8d5677ea26f6a66b63bb639150d4e10e5be1"
+}

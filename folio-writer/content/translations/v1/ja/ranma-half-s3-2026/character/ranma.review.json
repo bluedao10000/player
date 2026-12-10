@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "page": "character/ranma",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ja",
+  "source_hash": "cec783de66a56ed7ee63c4e45f25eff9addbcdd78eb7dc58f3474b6e6dc6b5db",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/2/title",
+      "source": "海边惚れ药风波",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "格斗茶道的离谱婚事",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/4/title",
+      "source": "黑玫瑰曲奇",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/5/title",
+      "source": "全部吃掉吧",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/6/title",
+      "source": "突撃！紅つばさ",
+      "lang": "ja"
+    },
+    {
+      "path": "/character/name",
+      "source": "早乙女乱马",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "修行地的碰面",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "邮便ポスト突撃乱马",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "c5e03e609cb51a88e74f51ce37c223ef849ae083ab393f909376bbf764e4ca1a"
+}

@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "page": "character/gal",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "c94966efbce5637fdb6045357c05da5fcc60ff2a9753b733c34409a98a693c9d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/1/title",
+      "source": "水王級魔術師",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/2/title",
+      "source": "お祝い",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "第四段階",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "主要演员信息展示",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/2/title",
+      "source": "甲龙王之名揭示",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "12a4b7d4a2263fb28187b92d2e77a528d8dda7662ecce67523cb9ad49ff83892"
+}

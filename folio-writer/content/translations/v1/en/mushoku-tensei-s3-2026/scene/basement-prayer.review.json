@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/basement-prayer",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "en",
+  "source_hash": "13b2292280dbbe03660e931976ca8ceb63195b4b23a90435d635eadc8abeda88",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "7276d210ea3cb8eac633e88791cc433d47c12d9fe74713f783feb0dee0e1a4e4"
+}

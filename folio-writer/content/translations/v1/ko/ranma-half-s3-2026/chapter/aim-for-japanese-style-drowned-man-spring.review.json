@@ -1,0 +1,500 @@
+{
+  "schema": 1,
+  "page": "chapter/aim-for-japanese-style-drowned-man-spring",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ko",
+  "source_hash": "4e550fd919abd866a4c76fc5233be28934907625a4de182d4328b65dbf954c1d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "冒頭、久しぶりにあかねの前に現れた良牙は、すぐにまた旅立たなければならないと告げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "訳は言えないが、「今度会うとき俺は」、「完全な男に戻っている」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "その先の言葉を言おうとして、どうしても口ごもってしまうのがいかにも良牙らしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "結局お土産を渡すだけで精一杯で、あかねからはいつも優しい人だと思われて終わる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "この報われなさこそ、良牙というキャラクターの愛すべきところだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "良牙にとって、男に戻ることはあかねに思いを伝えるための前提条件のようなものなのだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "Pちゃんとしてあかねのそばにいる秘密を抱えたままでは、まっすぐ向き合えない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> また旅に出るという良牙は、乱馬にもうすぐPちゃんともお別れだと告げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "乱馬の前に現れた良牙は、Pちゃんとはもうすぐお別れだと宣言する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "その理由が、和風男溺泉の地図だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "その昔、武蔵の国では人々がキツネの悪さに困り果てていた」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "中国から来た高僧が杖で地面を突くと泉が湧き、「この泉に浸かったキツネは、なんとみんな男の姿になってしまったのだ」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "おかげで悪さをするキツネは一匹もいなくなったが」、「人々はもっと迷惑したという」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "昔話のオチまできっちり笑わせてくれる語り口が楽しい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "男の姿になる泉なら、女の体になってしまう乱馬にとっても願ってもない話だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "その地図は和風男溺泉の地図だった!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "抜け駆けしようとする良牙と、ただ乗りするなと怒る乱馬が言い争いながら歩数を数えていくと、行き着いた先は女子更衣室の真下だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "一方そのころ、あかねたちは毎日のようにちょっかいを出しに来るスケベなおじいさんに頭を抱えていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "体育の授業の前に何か策を練ったらしいあかねは、今度こそ徹底抗戦だと女子たちと気合いを入れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "よりによって、乱馬たちが更衣室に潜り込もうとしているその日に、女子更衣室は鉄壁の守りを固めていたのだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "「くそ、どんな邪魔が入ろうと」、「このまま引き下がるわけにはいかねえ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "ところが正面から乗り込もうとした乱馬を止めたのは良牙だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "あの中ではあかねさんが着替えているかもしれない、と。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "男に戻るため和風男溺泉を探す乱馬と良牙だったが、地図が示す先は風林館高校女子更衣室だった...!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ところが良牙は、水をかぶってPちゃんの姿に。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "更衣室に迷い込んだPちゃんは、あかねにどこに行ってたのと抱きしめられ、すっかり骨抜きになってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "鼻血を出して幸せそうなPちゃんに、乱馬は泉と目の前の幸せのどっちが大事なんだと詰め寄るが、返ってきたのは「目先の幸せ」という正直すぎる答えだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "男に戻るという大きな目標が、あかねの腕の中というささやかな幸せにあっさり負けてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "この落差こそ良牙らしさであり、思わず笑いながらも少しだけ同情したくなる場面だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "さらに良牙は、乱馬が覗きをしていたと聞かされると、あかねの前で「俺に任せてくれ!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "同じ男として見過ごしにできん!」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "と正義感をむき出しにする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "変装した乱馬もあっさり見破られ、「完璧な変装だと思ったのに」と悔しがる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "一方の良牙は、メガネの女の子から「メガネの女の子嫌いですか」と迫られ、「俺には好きな人が」としどろもどろ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "そこへあかねが現れて、またしても誤解を招いてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "次から次へと仕掛けが飛び出し、そのたびに誰かが誤解され、誰かが怒る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "どこを切り取ってもコントのような展開が、テンポよく積み重ねられていくのが気持ちいい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "女子更衣室という一つの場所だけで、ここまで多彩なドタバタを描き切る構成は見事だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "下着が欲しいのねと詰め寄るあかねは、どうせおとりで用意したものだから全部あげると言い放つ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "もうこれ以上」、「犯罪行為を重ねないで」、「信じてたのに」、「さよなら」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "ところが、浸かったはずの乱馬は男に戻らない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "そこにあったのは、和風男溺泉はすでに閉店したという貼り紙だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "あのな、風呂屋じゃねえだろ!」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "という乱馬のつっこみが見事に決まり、さらに水道管を壊した犯人として乱馬の名前が挙がるところまで、オチが二重三重に重なっていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "最後に乱馬は、元気のないPちゃんに「おめえはやっぱりこのまんまのほうが幸せだよ」と声をかける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "あかねのそばにいられるPちゃんの姿は、皮肉にも良牙にとって一番幸せな形なのかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "男に戻りたい乱馬と、戻りたいのに今の姿でいる方が得をしている良牙。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "めざせ、和風男溺泉 · Episode 31",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "同じ呪いを抱えた二人の違いが、最後の一言にしっかり表れていた。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "b55d260568489f754c1dc45bfbe24448e117cf07981973071817a9a8013c6f07"
+}

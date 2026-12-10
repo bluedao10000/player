@@ -373,6 +373,68 @@ test('Japanese and Korean release screening validates each translated occurrence
   assert.throws(() => validateTargets({ ...label, identity: { ...label.identity, page: 'discovery' } }, approved), /exact editorial approval/)
 })
 
+test('catalog profile accepts captured works beyond the pilots and enforces tri-locale agreement', async t => {
+  const model = pilotSources(['en', 'ja', 'ko'])
+  const work = { slug: 'catalog-extra', work_id: '00000000-0000-4000-8000-000000000401', revision: 1,
+    title: '擷取作品', intro: '擷取作品的大綱', cast_title: '人物', edition_label: '2026 版本',
+    origin: 'external', format: 'series', href: '/work/catalog-extra' }
+  const chapter = { slug: 'first-light', href: work.href + '/chapter/first-light', title: '第一章', intro: '黎明。', label: '第 1 集', episode: 1 }
+  const person = { slug: 'guide', href: work.href + '/character/guide', name: '嚮導', role: '引路人' }
+  const scene = { slug: 'harbor', href: work.href + '/scene/harbor', chapter_slug: chapter.slug, title: '港口', place: '碼頭' }
+  model.works[work.slug] = {
+    world: { work, chapters: [chapter], characters: [person], scenes: [scene],
+      storylines: [{ slug: 'main', title: '主線', chapters: [chapter] }], completed_scope: null, reader_intro: null },
+    'chapter/first-light': { work, chapter, next_chapter: null, scenes: [scene],
+      blocks: [{ key: 'dawn', anchors: ['passage-harbor'], text: '天亮了。' }] },
+    'character/guide': { work, character: person, intro: '嚮導抵達港口。', appearances: [chapter], scene_previews: [scene] },
+    'scene/harbor': { work, chapter, scene: { ...scene, text: '潮聲響起。' }, scene_cast: [person], attribution: [],
+      return_to: { block_key: 'dawn', href: chapter.href + '#passage-harbor' } },
+  }
+  // Swap one empty fixture card for the captured work so the catalog keeps 25 rows.
+  for (const page of ['home', 'discovery']) {
+    model.listings[page].items = model.listings[page].items.filter(item => item.slug !== 'fixture-4')
+  }
+  model.listings.home.items.push({ ...work, scene_previews: [] })
+  model.listings.discovery.items.push({ ...work, chapters: [chapter], characters: [person], scene })
+  const built = await translationFixture(model)
+  t.after(built.close)
+  const args = ['--profile', 'catalog', '--source-dir', built.sourcePath, '--reviews', built.reviewPath]
+  const run = (command, ...rest) => JSON.parse(execFileSync(process.execPath, [built.cli, command, ...args, ...rest], {
+    encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
+  }))
+  const validated = run('validate')
+  assert.equal(validated.reviewed, 369)
+  assert.deepEqual(validated.missing, [])
+  assert.equal(validated.apiPages, 65)
+  assert.throws(() => run('build', '--locale', 'ja'), /--locale is not allowed/)
+  const catalog = join(built.output, '..', 'catalog')
+  const compiled = run('build', '--out', catalog)
+  assert.equal(compiled.objects, 16)
+  const manifest = JSON.parse(await readFile(join(catalog, 'manifest.json'), 'utf8'))
+  assert.equal(Object.keys(manifest.artifacts).length, 15)
+  assert.equal(Object.keys(manifest.inventory).length, 369)
+  assert.ok(manifest.artifacts['ja/work/catalog-extra'])
+
+  const page = join(built.reviewPath, 'ko', work.slug, 'chapter', 'first-light')
+  const portable = await readFile(page + '.json', 'utf8')
+  const sidecar = await readFile(page + '.review.json', 'utf8')
+  await unlink(page + '.json')
+  await unlink(page + '.review.json')
+  assert.throws(() => run('validate'), /Missing ko\/catalog-extra\/chapter\/first-light/)
+  await writeFile(page + '.json', portable)
+  await writeFile(page + '.review.json', sidecar)
+  assert.deepEqual(run('validate').missing, [])
+
+  // Only the catalog profile screens the whole tri-locale set for a single
+  // declared original language per field.
+  const conflicting = await translationFixture({ ...model,
+    originals: (locale, id, field) => id.work === work.slug && field.path === '/work/title' && locale !== 'en' ? locale : undefined })
+  t.after(conflicting.close)
+  assert.throws(() => JSON.parse(execFileSync(process.execPath, [conflicting.cli, 'validate', '--profile', 'catalog',
+    '--source-dir', conflicting.sourcePath, '--reviews', conflicting.reviewPath], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })),
+  /conflicting original languages at \/work\/title/)
+})
+
 test('Slice 2.4 requires all three reviewed inventories and verifies immutable objects before pointer promotion', async t => {
   const model = pilotSources(['en', 'ja', 'ko'])
   const world = model.works.tidepost['chapter/night-courier']

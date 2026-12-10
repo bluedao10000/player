@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/after-the-practice",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ko",
+  "source_hash": "12360ad9caa4f4eb74d75f698674bf0e09ec1c1d6882070365b8714ad766a150",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "review_digest": "9413e2241af554d736cf898e426b7661e476f90d1f28cb1fb4c61c20eee71722"
+}

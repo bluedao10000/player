@@ -1,0 +1,460 @@
+{
+  "schema": 1,
+  "page": "chapter/happy-and-cologne",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ja",
+  "source_hash": "407865aa9ff646554554bb8be0e3c94a8c2e4546d60a338942844770e02db2f2",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "茜误饮惚れ药后的海边对峙",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "海边惚れ药风波",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "格斗茶道的离谱婚事",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "女の子を追い回す八宝斉をなんとかしようと、乱馬はガールフレンドを紹介すると持ちかける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "八宝斉は宝箱から取り出した腕輪をプレゼントすると言い、好みは目がぱっちりしたロングヘアーの子だと語る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "それを聞いた乱馬は、シャンプーを紹介するつもりなのかとあかねに疑われるが、本人は意外と相性がいいかもしれないと自信満々だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "女の子を追い回すのをやめさせるために、いっそガールフレンドを作らせればいい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "単純だけれど理にかなった作戦は、乱馬らしい発想だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "そこに突如現れ、やりたい放題に振る舞う八宝斉に乱馬とシャンプーはガールフレンドを紹介しようと画策する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "ところが、シャンプーが連れてきたのは祖母のコロン。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "目がぱっちりしたロングヘアー、という条件にはたしかにぴったりだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "同世代だしベストカップル、と盛り上がる周囲と、うれし泣きどころではない八宝斉の顔の対比に、思わず吹き出してしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "あとは年寄りに任せて、という声とともに、若い二人はさっさとデートへ向かおうとする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "コロンもまんざらでもない様子で八宝斉の前に立ち、年長者同士の思わぬ組み合わせが、ここから物語の核心へとつながっていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "コロンが目をつけたのは、八宝斉が持っていた腕輪だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "どこかから持ち逃げしてきたのではないかと疑われた八宝斉は、「わしの愛と青春のメモリーじゃ」と語り始める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "18歳で修行のため中国大陸に渡ったとき、ある村で美しい娘と出会い、恋をした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "けれど修行の身に女は禁物。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "娘は「この腕輪を私の代わりに連れてって」と言い残し、二人はそれきりになったという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "修行のために恋をあきらめた若者、という筋書きだけを聞けば、まるで古い映画のような美しい話だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "なかなかの悲恋ではないか、と聞いていたコロンは、自分たちの村にも似た話があったと返す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "家宝の腕輪をめぐって、何やら因縁がありそうな八宝斉とコロンだが...!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "久しぶりじゃのう、ハッピー」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ハッピーとは八宝斉の若き日の通り名で、腕輪はコロンの家の家宝だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "まさか知り合いだったとは、と乱馬も驚く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "逃げ出した八宝斉を追いながら、コロンは腕輪の秘密に気づかれる前に取り返せとシャンプーに命じる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "手遅れになれば、この世は地獄と化すと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "若き日の通り名がハッピーというのも、今の八宝斉のイメージとのギャップがあっておかしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "長い年月を経ての再会が、まさかこんな形になるとは誰も思わなかっただろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "腕輪にはめ込まれていたのは、惚れ薬だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "それを飲むと最初に見た異性に一目惚れしてしまうのじゃ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "八宝斉がこの秘密を知ったらどうなるか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "確かに地獄だな、という乱馬の言葉に深くうなずいてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "しかもその話を、当の八宝斉がしっかり聞いていたのだから始末が悪い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "惚れ薬という一つの小道具が、八宝斉、コロン、シャンプー、乱馬、あかねを次々と巻き込んでいく展開の速さは、この新作シリーズのテンポのよさをよく表していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "八宝斉が落としていった惚れ薬を、ひょんなことから乱馬が飲んでしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "最初に目に入ったのはコロンだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "今度は、残った惚れ薬のひとつをあかねが飲んでしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "最初に見た異性に惚れてしまうと分かっているからこそ、誰を見るかは自分で決めると言い張るあかね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "コロンが一日玉だと言ったので、一日男を見なければいいんでしょ、と強がって目を閉じる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "乱馬は「俺で手を打たねえか」と持ちかけるが、素直になれない二人の言い合いはいつも通りだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "目をつぶって男を見ないようにするあかねの意地っ張りぶりは、いかにもあかねらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "乱馬の提案に素直に乗れないのも、相手が乱馬だからこそなのだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "途中、溺れていた子ブタのPちゃんまで騒動に加わり、海辺はますます混沌としていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "ハッピーとコロン · Episode 27",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "ところがコロンは、間違えていた、あかねが飲んだのは一生玉だと言い出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "茜误饮惚れ药后的海边对峙",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "a908d1a23a044f7ff61d263b83b8f3214a5d1c8910bb7271a68aa73b55957189"
+}

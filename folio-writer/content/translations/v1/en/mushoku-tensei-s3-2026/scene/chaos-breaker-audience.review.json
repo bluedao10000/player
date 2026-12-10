@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/chaos-breaker-audience",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "en",
+  "source_hash": "8800000a366e1cd9233b7e3d476423a29eeec07dcdf69626d8f97eec48333358",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "8fec2753b95815b27dc97a003483b443acdf139d9445544cea5560a6a0cf468e"
+}

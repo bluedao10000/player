@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/akane-love-pill-seaside",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ko",
+  "source_hash": "ea07815825a34479475e3e836ec35265f0a3a0b41b8a4c9db8e49ba60b69123e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "review_digest": "aa19934359471bbddcd2232741a9ae8d2232441892a73586a858a22252c89058"
+}

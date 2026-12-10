@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/shirokuro-puppies-homecoming",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "en",
+  "source_hash": "995dac18b22ef1dbc75e562c3393d7cf75acd85a2f67347fe5d0522424d20c09",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "ba7b964e458846f6db5ceaad4c5bf782491daea6a5904b817b471809a8741dd3"
+}

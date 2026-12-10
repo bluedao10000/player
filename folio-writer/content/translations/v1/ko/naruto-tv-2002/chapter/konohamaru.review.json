@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "page": "chapter/konohamaru",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "naruto-tv-2002",
+  "work_id": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+  "locale": "ko",
+  "source_hash": "5f973ad0db81b56f4ca6eeefc849662a35b31d25a82745cf4d41d9ac7f8e1c74",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "My Name Is Konohamaru! · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "While Naruto gets into an argument with Hiruzen over how he wanted to present himself on the photo o",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "My Name is Konohamaru! · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "Well, at least that what he tells Konohamaru, the Village elder’s pint-size grandson.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "My Name Is Konohamaru! · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "While following Naruto, who is the first person to not see him solely as the Hokage's grandson, Kono",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "My Name Is Konohamaru! · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "In the process, Konohamaru reveals his own reasons for wanting to become Hokage and his desire to be",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "My Name Is Konohamaru! · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "The two are eventually found by Konohamaru's mentor Ebisu, who sees Naruto as a bad influence on Kon",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "My Name Is Konohamaru! · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "Through Naruto's guidance, Konohamaru is able to accept that he cannot follow in his grandfather's f",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "5c56954417fb65d0f35b93f19e48f61b47aee59af58dda86799b6d7006f0c7e9"
+}

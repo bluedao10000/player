@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "page": "character/akane",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ja",
+  "source_hash": "d929e5dce95bf1d3ae135595b0c4ddf4b71e4499a2557ae1f2b418b051424e76",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/2/title",
+      "source": "海边惚れ药风波",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "格斗茶道的离谱婚事",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/4/title",
+      "source": "黑玫瑰曲奇",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/5/title",
+      "source": "全部吃掉吧",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/character/name",
+      "source": "天道茜",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "茜准备咖喱",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "茜误饮惚れ药后的海边对峙",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_previews/2/title",
+      "source": "茜闯入大文字宅邸",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/3/title",
+      "source": "茜闯入九能家",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/4/title",
+      "source": "茜闯入小太刀房间",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "8b071ffb37e3954c3eaee40dcf6c57a3bcfde34710404c528a404c4b979a5c1a"
+}

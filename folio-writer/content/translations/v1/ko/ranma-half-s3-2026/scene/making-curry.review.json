@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/making-curry",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ko",
+  "source_hash": "08fb45260770097e23e2e49b7f3d39fcad33ce3f1cabf38a8c7cbf08822176f0",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "review_digest": "e6d488234d196c124281a3536c3c4037632aa0f7530c7ab8344eb646dc76a491"
+}

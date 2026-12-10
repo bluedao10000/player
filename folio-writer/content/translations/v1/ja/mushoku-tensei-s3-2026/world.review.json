@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "938d70cfeab1b7dadbaf773b1471fb033d40e0b8f11e0c44f421715bebe1e1e1",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/8/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/9/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/10/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/11/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/12/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/13/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/2/title",
+      "source": "帰ってきた日常",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/3/title",
+      "source": "水王級魔術師",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "お祝い",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "修羅場、再び?",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "第四段階",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "空中城塞",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "慟哭",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/9/title",
+      "source": "不死魔王との謁見",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/10/title",
+      "source": "ターニングポイント4",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/11/title",
+      "source": "終わりと始まり",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/12/title",
+      "source": "日記",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/13/title",
+      "source": "覚悟",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/0/name",
+      "source": "艾莉丝",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/1/name",
+      "source": "一次合练结束之后",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/2/name",
+      "source": "地下室的祈祷余韵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/4/name",
+      "source": "主要演员信息展示",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/5/name",
+      "source": "艾莉丝夺得剑王称号",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/6/name",
+      "source": "甲龙王之名揭示",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/8/name",
+      "source": "鲁迪乌斯请求协助七星",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/10/name",
+      "source": "归家之夜的人神建议",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/11/name",
+      "source": "鲁迪乌斯用老鼠验证警告",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/12/name",
+      "source": "鲁迪乌斯打开日记",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/13/name",
+      "source": "鲁迪乌斯整理今后方针",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/1/title",
+      "source": "一次合练结束之后",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/2/title",
+      "source": "地下室的祈祷余韵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/4/title",
+      "source": "主要演员信息展示",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/5/title",
+      "source": "艾莉丝夺得剑王称号",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/6/title",
+      "source": "甲龙王之名揭示",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/8/title",
+      "source": "鲁迪乌斯请求协助七星",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/10/title",
+      "source": "归家之夜的人神建议",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/11/title",
+      "source": "鲁迪乌斯用老鼠验证警告",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/12/title",
+      "source": "鲁迪乌斯打开日记",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/13/title",
+      "source": "鲁迪乌斯整理今后方针",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/1/title",
+      "source": "一次合练结束之后",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/chapters/0/title",
+      "source": "帰ってきた日常",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/2/title",
+      "source": "地下室的祈祷余韵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/3/chapters/0/title",
+      "source": "水王級魔術師",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/4/chapters/0/title",
+      "source": "お祝い",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/4/title",
+      "source": "主要演员信息展示",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/5/chapters/0/title",
+      "source": "修羅場、再び?",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/5/title",
+      "source": "艾莉丝夺得剑王称号",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/6/chapters/0/title",
+      "source": "第四段階",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/6/title",
+      "source": "甲龙王之名揭示",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/7/chapters/0/title",
+      "source": "空中城塞",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/8/chapters/0/title",
+      "source": "慟哭",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/8/title",
+      "source": "鲁迪乌斯请求协助七星",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/9/chapters/0/title",
+      "source": "不死魔王との謁見",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/10/chapters/0/title",
+      "source": "ターニングポイント4",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/10/title",
+      "source": "归家之夜的人神建议",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/11/chapters/0/title",
+      "source": "終わりと始まり",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/11/title",
+      "source": "鲁迪乌斯用老鼠验证警告",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/12/chapters/0/title",
+      "source": "日記",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/12/title",
+      "source": "鲁迪乌斯打开日记",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/13/chapters/0/title",
+      "source": "覚悟",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/13/title",
+      "source": "鲁迪乌斯整理今后方针",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "c3bda1ca9d72e24b1402efff4151a6f8ab5643476b794aae0591f01405d878b1"
+}

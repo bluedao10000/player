@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "page": "chapter/dokoku",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ko",
+  "source_hash": "b383514fe89fac3d68b721274121c46c62051a1a7c59d779bea1d2feaca9cd1d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "第8話「空中城塞」では、甲龍王ペルギウスへの謁見が描かれ、ラストでナナホシが突如吐血して倒れるという衝撃的な引きで幕を閉じました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "詳しい振り返りは無職転生III第8話「空中城塞」の記事で解説しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ケイオスブレイカーで突如吐血し、倒れたナナホシ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "無職転生III第9話は、そのナナホシの病の正体が明らかになり、彼女を救うためにルーデウスが動き出す展開です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "ケイオスブレイカーで突如吐血し、倒れたナナホシ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "原因は7000年前に根絶したはずの病「ドライン病」だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "絶望するナナホシ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "ルーデウスは彼女の力になりたいとペルギウスに申し出る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "そして「ドライン病」を知っている可能性のある人物を探すことに......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "※公式サイト発表のあらすじを要約して掲載しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "これは人の魔力が今より少なかった太古の病であり、体内に入る魔力を中和できないと例外なく命を落としたと言われているそう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "魔術も使えず、老いすらしない身体でこの世界に8年も囚われ続けてきたナナホシ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "こんな変な世界でこのまま死にたくない」と号泣するシーンは、無職転生III第9話で最も心を揺さぶられる場面です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "転生者であるルーデウスとは異なる、召喚されてきた者ならではの孤独と理不尽さが痛切に描かれています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "この理不尽に、ナナホシはこんな変な世界でこのまま死にたくないと号泣。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ナナホシの涙を見たルーデウスが、家族との日常の大切さを理解しているからこそ彼女に共感し、自らペルギウスに協力を申し出るシーンは、これまでのシリーズの積み重ねが活きる名場面です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ザノバ・エリナリーゼ・クリフも同行を申し出るなど、仲間たちの結束も無職転生III第9話の見どころのひとつです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "けれど今なら何気ない家族との日常の大切さを理解しているので、失った日常を取り戻したいと足掻くナナホシに共感したようで......!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "「7000年前」というキーワードから、ルーデウスがかつて予見眼を授けてくれた”魔界大帝”キシリカ・キシリスの存在を思い出すくだりから、魔大陸への旅が始まります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "町でお腹をすかせたフード姿の少女として現れ、「なんでも願いを言うがよい!」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "とド派手に登場するキシリカの姿は、無職転生III第9話最後の大きな引きです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "無職転生III第9話終盤に登場するキシリカ・キシリスは、第一次人魔大戦の頃から生きているとされる長命の存在で、以前ルーデウスに”予見眼”を授けた人物でもあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "7000年前の出来事まで知っている可能性がある数少ないキャラクターとして、ドライン病の治療法を探る旅の重要な鍵になると期待されています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "また、彼女を魔王である姉・アトーフェも探しているという情報も明かされており、姉妹関係を含めた魔大陸の勢力図にも今後注目が集まりそうです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "📢 PR 📦 Amazon Prime Videoでも視聴できます 最速配信対応のAmazon Prime Videoなら、1期・2期もまとめて見放題。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "ペルギウスはこれに不可能だと返答して「7000年前の病のことまでは知るまい」と語るのですが、この“7000年前”というワードでルーデウスはある人物のことを思い出しました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "無職転生III第9話のラストで再会を果たしたキシリカとの対話が、ナナホシを救う鍵になるのか注目です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "あらすじ・先行カットの解禁後にあらためて詳しくお伝えします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "Q1.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "ドライン病とはどんな病気?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "A.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "人の魔力が今より少なかった太古の時代の病で、体内に入る魔力を中和できないと命を落とすとされています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "7000年ほど前に人の魔力が強くなったことで根絶されたはずでしたが、ナナホシがこの病にかかってしまいました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "慟哭 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "そして、そのフードの中身であるキシリカが、ご飯を恵んでくれたクリフの前で「なんでも願いを言うがよい!」",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "b92ad1c4751e5e0e0a65e4ad59e56ce23a6ad7805ec1873cc447b2ff5388eed9"
+}

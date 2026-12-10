@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/tsubasa-first-assault",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ko",
+  "source_hash": "6ea7c26ee81b9732427075f1902db330e932e3631f2f27b89d33d153773c7711",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "review_digest": "2c8416727c5f709d462e5155767eaf0267c7b44bbfae2536baac62394320f48e"
+}
