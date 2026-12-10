@@ -6,6 +6,7 @@ export const globalRelayHeader = 'X-Global-Relay-Secret'
 export const globalVersionHeader = 'X-Global-Reader-Version'
 export const globalVersion = '1'
 export const googleAuthorization = 'https://accounts.google.com/o/oauth2/v2/auth'
+export const googleCallbackPath = '/api/auth/google/callback'
 
 const globalReads = new Set(['google/start', 'google/callback', 'payment-orders'])
 const globalWrites = new Set([
@@ -67,15 +68,36 @@ export function globalReturnPath(raw: unknown, locale: string) {
   return readerPath.test(path) ? `/${locale}${path}${suffix}` : fallback
 }
 
+export function googleCallbackUrl(siteOrigin: string, redirectUri?: string) {
+  try {
+    const site = new URL(siteOrigin)
+    if (site.protocol !== 'https:' || site.pathname !== '/' || site.username || site.password || site.search || site.hash) {
+      return ''
+    }
+    const raw = redirectUri?.trim()
+    if (raw) {
+      const target = new URL(raw)
+      if (target.protocol !== 'https:' || target.pathname !== googleCallbackPath || target.username || target.password || target.search || target.hash) {
+        return ''
+      }
+      if (target.host !== site.host && target.host !== 'www.' + site.host) return ''
+      return target.origin + googleCallbackPath
+    }
+    const host = site.host.startsWith('www.') ? site.host : 'www.' + site.host
+    return `https://${host}${googleCallbackPath}`
+  } catch {
+    return ''
+  }
+}
+
 export function validGoogleAuthorization(raw: unknown) {
   if (typeof raw !== 'string') return false
   try {
     const url = new URL(raw)
-    const site = new URL(process.env.GLOBAL_SITE_URL || process.env.SITE_URL || '')
-    return url.origin + url.pathname === googleAuthorization && !url.username && !url.password && !url.hash &&
-      site.protocol === 'https:' && site.pathname === '/' && !site.username && !site.password && !site.search && !site.hash &&
+    const expected = googleCallbackUrl(process.env.GLOBAL_SITE_URL || process.env.SITE_URL || '', process.env.GOOGLE_REDIRECT_URI)
+    return !!expected && url.origin + url.pathname === googleAuthorization && !url.username && !url.password && !url.hash &&
       url.searchParams.getAll('redirect_uri').length === 1 &&
-      url.searchParams.get('redirect_uri') === site.origin + '/reader-auth/google/callback'
+      url.searchParams.get('redirect_uri') === expected
   } catch {
     return false
   }

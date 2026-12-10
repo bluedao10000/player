@@ -23,7 +23,7 @@ func TestGoogleOIDC(t *testing.T) {
 		t.Fatal(err)
 	}
 	const client, secret, nonce, proof, challenge = "client", "secret", "test-nonce", "server-pkce-verifier", "ktdNBSP4d6N-NFVXBbRh8HYMs_FkHIkCNjheA2St9dk"
-	const callback = "https://reader.example.test/reader-auth/google/callback"
+	const callback = "https://www.reader.example.test/api/auth/google/callback"
 	var issuer string
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -130,5 +130,29 @@ func TestGoogleOIDC(t *testing.T) {
 				t.Fatal("invalid provider response was accepted")
 			}
 		})
+	}
+}
+
+func TestGoogleConfigurationRedirectURL(t *testing.T) {
+	t.Setenv("GLOBAL_SITE_URL", "https://reader.example.test")
+	t.Setenv("GOOGLE_CLIENT_ID", "client-id")
+	t.Setenv("GOOGLE_CLIENT_SECRET", "client-secret")
+	t.Setenv("GOOGLE_REDIRECT_URI", "")
+	cfg := GoogleConfiguration()
+	if cfg == nil || cfg.oauth.RedirectURL != "https://www.reader.example.test/api/auth/google/callback" {
+		t.Fatalf("unexpected default redirect URL: %+v", cfg)
+	}
+	t.Setenv("GOOGLE_REDIRECT_URI", "https://reader.example.test/api/auth/google/callback")
+	cfg = GoogleConfiguration()
+	if cfg == nil || cfg.oauth.RedirectURL != "https://reader.example.test/api/auth/google/callback" {
+		t.Fatalf("unexpected explicit apex redirect URL: %+v", cfg)
+	}
+	t.Setenv("GOOGLE_REDIRECT_URI", "https://evil.example.test/api/auth/google/callback")
+	if GoogleConfiguration() != nil {
+		t.Fatal("accepted foreign redirect host")
+	}
+	t.Setenv("GOOGLE_REDIRECT_URI", "https://www.reader.example.test/reader-auth/google/callback")
+	if GoogleConfiguration() != nil {
+		t.Fatal("accepted non-canonical callback path")
 	}
 }

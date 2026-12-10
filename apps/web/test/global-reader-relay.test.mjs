@@ -139,7 +139,7 @@ test('maps the Google navigation and proof cookies across the private adapter', 
       case '/api/v1/reader/google/start':
         assert.deepEqual(body, { locale: 'ja', returnTo: '/ja/me' })
         return Response.json({ url: paths.googleAuthorization + '?redirect_uri=' +
-          encodeURIComponent(globalSite + '/reader-auth/google/callback'), proof })
+          encodeURIComponent(paths.googleCallbackUrl(globalSite)), proof })
       case '/api/v1/reader/google/finish':
         assert.deepEqual(body, { proof, state, code: 'provider-code', denied: false })
         assert.equal(url.search, '')
@@ -156,7 +156,7 @@ test('maps the Google navigation and proof cookies across the private adapter', 
   assert.ok(start.headers.get('Location').startsWith(paths.googleAuthorization + '?'))
   assert.equal(start.headers.get('Referrer-Policy'), 'no-referrer')
   assert.deepEqual(start.headers.getSetCookie(), [
-    `folio_google_flow=${proof}; Path=/reader-auth; Max-Age=600; HttpOnly; SameSite=Lax; Secure`,
+    `folio_google_flow=${proof}; Path=/api/auth/google/callback; Max-Age=600; HttpOnly; SameSite=Lax; Secure`,
   ])
   const callback = () => call('google/callback', {
     headers: { ...globalHeaders, Cookie: 'folio_google_flow=' + proof },

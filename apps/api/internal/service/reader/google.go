@@ -6,6 +6,7 @@ import (
 	"encoding/base64"
 	"errors"
 	"net/http"
+	"net/url"
 	"os"
 	"strings"
 	"sync"
@@ -21,7 +22,28 @@ const (
 	googleIssuer        = "https://accounts.google.com"
 	GoogleAuthorization = googleIssuer + "/o/oauth2/v2/auth"
 	googleToken         = "https://oauth2.googleapis.com/token"
+	googleCallbackPath  = "/api/auth/google/callback"
 )
+
+func googleRedirectURL(site *url.URL) string {
+	if raw := strings.TrimSpace(os.Getenv("GOOGLE_REDIRECT_URI")); raw != "" {
+		parsed, err := url.Parse(raw)
+		if err != nil || parsed.Scheme != "https" || parsed.User != nil || parsed.RawQuery != "" ||
+			parsed.ForceQuery || strings.Contains(raw, "#") || parsed.EscapedPath() != googleCallbackPath {
+			return ""
+		}
+		host := strings.TrimSuffix(strings.ToLower(parsed.Host), ":443")
+		if host != site.Host && host != "www."+site.Host {
+			return ""
+		}
+		return "https://" + host + googleCallbackPath
+	}
+	host := site.Host
+	if !strings.HasPrefix(host, "www.") {
+		host = "www." + host
+	}
+	return "https://" + host + googleCallbackPath
+}
 
 var errGoogleClaims = errors.New("invalid Google credentials")
 
@@ -40,10 +62,14 @@ func GoogleConfiguration() *Google {
 	if site == nil || strings.TrimSpace(id) == "" || strings.TrimSpace(secret) == "" {
 		return nil
 	}
+	redirect := googleRedirectURL(site)
+	if redirect == "" {
+		return nil
+	}
 	return &Google{
 		issuer: googleIssuer,
 		oauth: oauth2.Config{
-			ClientID: id, ClientSecret: secret, RedirectURL: site.String() + "/reader-auth/google/callback",
+			ClientID: id, ClientSecret: secret, RedirectURL: redirect,
 			Scopes:   []string{"openid", "email"},
 			Endpoint: oauth2.Endpoint{AuthURL: GoogleAuthorization, TokenURL: googleToken, AuthStyle: oauth2.AuthStyleInParams},
 		},

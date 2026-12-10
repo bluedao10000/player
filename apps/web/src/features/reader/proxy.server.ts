@@ -5,7 +5,7 @@ import { imageUrl } from '../../lib/images'
 import { readBody } from '../../lib/request-body.server'
 import {
   globalActionOnly, globalReaderActionAllowed, globalReturnPath, globalVersion, globalVersionHeader,
-  readerAuthAction, readerLocale, trustedGlobalRelay, validGoogleAuthorization,
+  googleCallbackPath, readerAuthAction, readerLocale, trustedGlobalRelay, validGoogleAuthorization,
 } from './auth-path.server'
 
 const hexToken = /^[a-f0-9]{64}$/
@@ -109,7 +109,7 @@ export async function authRequest(request: Request, path: string, rawPathname?: 
     return reply(303)
   }
   const globalCookie = (name: string, value: string, maxAge: number) =>
-    `${name}=${value}; Path=/reader-auth; Max-Age=${maxAge}; HttpOnly; SameSite=Lax; Secure`
+    `${name}=${value}; Path=${name === googleFlow ? googleCallbackPath : '/reader-auth'}; Max-Age=${maxAge}; HttpOnly; SameSite=Lax; Secure`
   const googleBack = (locale: string, target: unknown, error?: string) => {
     const query = new URLSearchParams({ returnTo: globalReturnPath(target, locale) })
     if (error) query.set('google', error)
