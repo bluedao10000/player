@@ -78,7 +78,7 @@ enum LibraryAPI {
             return url
         }
         #endif
-        return URL(string: "https://ios-sandbox.folio.example")!
+        return URL(string: "https://ios-sandbox.codeiy.com")!
     }()
 
     static func image(_ path: String?) -> URL? {
