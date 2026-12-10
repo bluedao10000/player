@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "page": "chapter/ganymede-elegy",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ko",
+  "source_hash": "bf9bf6ad7a10ec32c455e83064f6fe6b6a9dac8a5f728e7909f7e88f6219bf82",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "Ganymede Elegy · Episode 10",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "Jet is even more taciturn than usual as the Bebop lands on Ganymede, his last post before leaving th",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "Ganymede Elegy · Episode 10",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "He visits his ex-girlfriend, Alisa, at her bar.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "ガニメデ慕情 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ある日突然、自分のもとから去って行った、かつての恋人アリサのことを昔馴染みから聞かされたジェットは、一人で故郷ガニメデに向かう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "Ganymede Elegy · Episode 10",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "She is planning to leave with her boyfriend, Rhint, since the bar is going to be foreclosed and she ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ガニメデ慕情 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "ガニメデに到着し、アリサと再会したジェットだったが、アリサには新たな恋人リントがいた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "Ganymede Elegy · Episode 10",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "Jet holds no animosity towards Alisa but wants to know why she left him with just a pocketwatch and ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "Ganymede Elegy · Episode 10",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "She brushes him off, offering platitudes, and doesn't explain until the end.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "ガニメデ慕情 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ある日突然、自分のもとから去って行った、かつての恋人アリサのことを昔馴染みから聞かされたジェットは、一人で故郷ガニメデに向かう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "Ganymede Elegy · Episode 10",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "After Spike gets a tip about a bounty on the head of Alisa's boyfriend, Jet tells him to leave it, v",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "Ganymede Elegy · Episode 10",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "He corners them both and Alisa says her boyfriend only has a bounty on his head because he killed a ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ガニメデ慕情 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "だが、リントは賞金首だったのだ……。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "Ganymede Elegy · Episode 10",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "She finally tells Jet she broke up with him because she never got a chance to make her own choices o",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "Ganymede Elegy · Episode 10",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "Although Rhint does get arrested, Jet thinks he may get out on self defense charges.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "ガニメデ慕情 · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "だが、リントは賞金首だったのだ……。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "Ganymede Elegy · Episode 10",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "As Jet leaves his planet and his former love, he tosses the broken pocketwatch, heeding Alisa's word",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "cd62cf5f62b5bdab8767175ae898f0d2d585300a4383396d9b47725841bafb17"
+}

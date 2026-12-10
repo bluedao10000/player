@@ -4,6 +4,8 @@ import { normalizeText, targetTextIssue } from '../apps/web/src/features/transla
 // its token so the rest of the approved line still has to pass screening.
 const approvals = new Map([
   ['ja/apothecary-diaries-s3-2026/world/work/cast_title', { target: '登場人物' }],
+  ['ko/magical-explorer-tv-2026/discovery/title', { target: '매지컬★익스플로러', token: '★' }],
+  ['ko/magical-explorer-tv-2026/home/title', { target: '매지컬★익스플로러', token: '★' }],
 ])
 
 const han = /\p{Script=Han}/u

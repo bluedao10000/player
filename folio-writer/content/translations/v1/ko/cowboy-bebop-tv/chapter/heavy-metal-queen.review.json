@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "page": "chapter/heavy-metal-queen",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ko",
+  "source_hash": "230cf180243ccc5a69d764a7a16a6a1fdaa2489955692c5ab595e823b4b60dbf",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "Heavy Metal Queen · Episode 7",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "The crew of the Bebop split up to look for a bounty named Decker with a dragon tattoo on his arm.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "Heavy Metal Queen · Episode 7",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "Spike nurses a hangover and looks for him at a bar but inadvertently finds himself helping a cargo h",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "Heavy Metal Queen · Episode 7",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "Spike soon gets outed as a bounty hunter himself, earning VT's disgust.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ヘヴィ・メタル・クイーン · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "爆発物のスペシャリストで賞金首のデッカーを追っている最中、スパイクは女トラッカーのVTと出会う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "Heavy Metal Queen · Episode 7",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "Meanwhile, Faye is in a family friendly restaurant where Decker ends up going to but he quickly esca",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ヘヴィ・メタル・クイーン · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "一方、賞金を一人占めしようと別行動でデッカーを探していたフェイは、一度は発見するが取り逃がしてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "Heavy Metal Queen · Episode 7",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "VT reluctantly helps out Spike and Faye but they all get trapped in an asteroid mine, barely survivi",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "Heavy Metal Queen · Episode 7",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "Using the illegal explosives Decker had in his ship, they make it out.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ヘヴィ・メタル・クイーン · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "それを知ったVTは、トラック仲間からの情報でデッカーが乗った機体の追跡を開始するが……。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "Heavy Metal Queen · Episode 7",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "Spike recognizes VT as the wife of an old bounty hunter (now deceased) but declines the money she ha",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "75a271f24baef249945cea0cbf68eb5be090df84bb7d9349bc30037c511aa6e7"
+}

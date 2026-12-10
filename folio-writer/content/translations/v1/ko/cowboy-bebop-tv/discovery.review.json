@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ko",
+  "source_hash": "818b7384a0422bbe4bed9d6fe81d5c4624ec79378b57e102721818cd2d4e530a",
+  "review_status": "reviewed",
+  "extras": {
+    "/chapters/0/image_caption": {
+      "source": "斯派克带着药瓶赴约",
+      "target": "약병을 들고 약속 장소로 향하는 스파이크"
+    },
+    "/chapters/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/chapters/1/image_caption": {
+      "source": "宠物店里，手提箱中探出一只柯基",
+      "target": "반려동물 가게에서 가방 밖으로 고개를 내민 코기"
+    },
+    "/chapters/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene/image_caption": {
+      "source": "酒吧所在的小镇，提华纳",
+      "target": "바가 있는 마을 티후아나"
+    },
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/0/original_name",
+      "source": "アステロイド・ブルース Asteroid Blues",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/0/title",
+      "source": "Asteroid Blues",
+      "lang": "en"
+    },
+    {
+      "path": "/chapters/1/original_name",
+      "source": "野良犬のストラット Stray Dog Strut",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/1/title",
+      "source": "Stray Dog Strut",
+      "lang": "en"
+    },
+    {
+      "path": "/chapters/2/title",
+      "source": "Honky Tonk Women",
+      "lang": "en"
+    },
+    {
+      "path": "/chapters/3/title",
+      "source": "Gateway Shuffle",
+      "lang": "en"
+    },
+    {
+      "path": "/characters/0/original_name",
+      "source": "スパイク・スピーゲル",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/1/original_name",
+      "source": "ジェット・ブラック",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/2/original_name",
+      "source": "アシモフ・ソーレンサン",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/3/original_name",
+      "source": "カテリーナ",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/4/original_name",
+      "source": "アイン",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/5/original_name",
+      "source": "アブドゥル・ハキム",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "d8a3cbd11200cd13581f889873b4bd4660274f502e32427a40fbc71dd29efbb5",
+  "title_attribution": "한국어 작품명은 넷플릭스 표기를 따릅니다. https://www.netflix.com/kr/title/80001305 이 페이지에 쓰인 영문 원제에 대응하는 한국어 제목은 ‘아스테로이드 블루스’, ‘떠돌이 개의 스트럿’, ‘홍키 통크 우먼’, ‘게이트웨이 셔플’입니다."
+}

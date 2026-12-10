@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "page": "scene/maomao-challenges-the-landlord",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "ko",
+  "source_hash": "dec6909042d1ff3907bd34b38d6ec1bc8b238fbd090eb06c1cbd3cde6a2d8a38",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [],
+  "review_digest": "fca6dcf9936e945a33bef2fb1d6d303a170b06142799a4ab858876b25abb612c"
+}

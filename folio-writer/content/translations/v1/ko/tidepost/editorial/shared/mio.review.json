@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "page": "editorial/shared/mio",
+  "public_revision": 1,
+  "revision_domain": "bundled-editorial",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ko",
+  "source_hash": "4661b8170f6119450eff780526fba156e926f2e97effd25cd28aaa42be792dc4",
+  "review_status": "reviewed",
+  "extras": {
+    "/connections/captain": {
+      "source": "船长掌着旧渡口的末班船。只要看见阿澪还在栈桥上跑，他总愿意再等一会儿。",
+      "target": "선장은 옛 나루터에서 떠나는 마지막 연락선의 키를 잡는다. 잔교를 달려오는 미오가 보이면 언제나 조금 더 기다려 준다."
+    },
+    "/connections/keeper": {
+      "source": "守塔人教过阿澪用铜哨回应灯语。即使隔着一片黑漆漆的海，两个人也能认出对方的回音。",
+      "target": "등대지기는 등불 신호에 황동 호루라기로 답하는 법을 미오에게 가르쳐 주었다. 칠흑같이 어두운 바다를 사이에 두고도 둘은 서로의 응답을 알아듣는다."
+    },
+    "/quote": {
+      "source": "“寄丢的信，\n总得有人帮它找到收信人。”",
+      "target": "“길을 잃은 편지라면,\n누군가는 받을 사람을 찾아 줘야지.”"
+    },
+    "/stops/0/detail": {
+      "source": "夜班从分拣信件开始。有些寄不出去的信，要等窗台上的花先开。",
+      "target": "야간 근무는 편지를 분류하는 일부터 시작한다. 부치지 못한 편지 중에는 창턱에 꽃이 먼저 피기를 기다려야 하는 것도 있다."
+    },
+    "/stops/1/detail": {
+      "source": "到了渡口，她会数一数船上的人，看看还有谁没赶上回家的船。",
+      "target": "나루터에 닿으면 미오는 배에 오른 사람을 헤아린다. 집으로 가는 마지막 배에 아직 타지 못한 이가 있는지 살피는 것이다."
+    },
+    "/stops/2/detail": {
+      "source": "九点的灯光扫过邮局二楼，就是北岬向阿澪报平安的时候。",
+      "target": "아홉 시 불빛이 우체국 이층을 훑고 가면, 북쪽 곶에서 미오에게 무사하다고 소식을 전하는 때다."
+    }
+  },
+  "originals": [],
+  "review_digest": "521f8c5244d6513ff742941881036853e73bd6b5bd13d6365b3e8b4d95cf7599"
+}

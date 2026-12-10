@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "page": "character/gordon",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ko",
+  "source_hash": "fd2bd6f49fad0250b6ffde8fc896e58c6c55d2ced1afa7f5d562afb0429ab5bb",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "Honky Tonk Women",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "426978b5349a96bfede334f5b3d998dd625d4f79c9b2748b519170bae9bd4ad2",
+  "title_attribution": "이 페이지에 쓰인 영문 원제에 대응하는 한국어 제목은 ‘홍키 통크 우먼’입니다."
+}

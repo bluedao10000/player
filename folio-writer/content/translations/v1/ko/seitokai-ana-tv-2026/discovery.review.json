@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "ko",
+  "source_hash": "f1ad54318d507a878a134c069ea1686c3abc61eb54ec3c9584bb64816e3de94c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [],
+  "review_digest": "3aa9306cda9ee43dc1c2c42a0ecb16f9bb5c4cdc35d215359f5deee9b2089d07",
+  "title_attribution": "한국어 작품명과 인물명은 애플 TV의 표기를 따릅니다."
+}
