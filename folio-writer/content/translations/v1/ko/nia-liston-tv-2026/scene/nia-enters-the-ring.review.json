@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/nia-enters-the-ring",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "ko",
+  "source_hash": "c8667bb89ea3892912cfa9db7e942ade7a51c1ae0e6ffef50b99c9c84057ca75",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene/title",
+      "source": "倪亚走向擂台",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "c928b068c0e56092a604244bd453bdb00ad31d53c9493c673e66654941472a68"
+}

@@ -1,0 +1,520 @@
+{
+  "schema": 1,
+  "page": "chapter/nya-wa-saishukai-demo-yani-o-suu-nya",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "en",
+  "source_hash": "ddd9f2b64c5bd86b96646d9d68d6fda43ca91b56234bc1fbc59e5fe427ba5362",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "尼古喵抱怨穴掘りバイト",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "ニャーは最終回でもヤニを吸うにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "公式アカウントが告知した第12話の副題は「ニャーは最終回でもヤニを吸うにゃ」で、最終回であることを題そのものが言ってしまっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "公式のあらすじは、打ち切り、クビ、理不尽な穴掘りバイトと、アパートの住人たちに次々と限界が訪れる回だと書いている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "最終回だからこそ全員の限界を一度に並べる、という思い切った作りである。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "副題のとおり、最終回だからといって話の調子が変わるわけではない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "しんみりした締めくくりを期待させる言葉を一つも置かず、いつもどおりの騒ぎで一話を使い切る宣言になっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "放送後には、監督が全12話を放送できたことへの礼を述べ、アニメ化できていない面白い話がまだ原作にあると書いている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "制作スタジオからも、住人たちがそろったファンアートが届いている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "このたび、第12話(最終話)「ニャーは最終回でもヤニを吸うにゃ」のあらすじ&先行カット&予告映像が公開されました!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "公式のあらすじが書く「限界」は、ここで順番に訪れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "最初に描かれるのは、連載の打ち切りである。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "周りからは「打ち切りなんて 慣れっこじゃないですか」と声をかけられるが、慣れているから平気というわけではない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "ギャグの顔をしたまま、創作で食べていく人の痛いところを最初に突いてくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "誰が打ち切られたのかをくどく説明せず、周りの軽い一言だけで状況を伝えてしまう入り方も手際がいい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "ヤク子はバットを振り回し、ぐるぐる回ったあとで強い酒を流し込む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "画面は派手な色に染まり、「はい効いた〜」「ストロング猫」と叫ぶ場面になる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "住人たちに次々と限界が訪れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "資料集めという真面目な目的が、あっという間に別の騒ぎへすり替わっていくのが、この回の中盤の流れである。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "資料のために呼び出されたのは春蘭だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "着替えさせられた春蘭を前に、大家は興奮などしないと言い張る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "本人は大家のために頑張ったのに、という温度差がそのまま笑いになっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "春蘭本人は気合いを入れて臨んでいるので、空回りの可笑しさがいっそう際立つ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "春蘭は唐突に、天の川銀河の中心は「ラム酒の香りがするんですよ」と話し始め、大家は面食らう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "かみ合わない会話を、かみ合わないまま次へ進めていくのがこの作品の呼吸である。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "騒ぎの合間に、この回でいちばんまっすぐな場面が置かれている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ヤニねこは「バイトでずっと穴を掘らされたにゃ」「明日はその穴を埋めるにゃ」とこぼし、それを今週は繰り返すという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "全身が痛いとこぼす姿にも、いつもの余裕はない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "意味のない労働をそのまま言葉にした一行が、ギャグなのに妙に重い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "ほうきで庭を掃いている大家を見て、ヤニねこは暇そうだと決めつける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "家賃を催促した大家の「暇してるとろくな人間にならねえぞ」を、ヤニねこはそのまま「暇してるとろくな人間にならないにゃ」と言い返し、大家の手間を増やしたうえで「仕事増やしてやったにゃ」と言う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "相手の説教をそっくり返して仕事を増やすという、最悪にして筋の通った反撃である。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "公式のあらすじによれば、この後は電子レンジが飛び交う、アパート史上最大のけんかになる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "満身創痍のヤニねこは、のんきな大家に怒りを爆発させ、電子レンジが飛び交うアパート史上最大のハゲキャットファイトが勃起(おこ)ってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "最終回の山場が、世界の危機でも別れでもなく、大家とのけんかだというのが清々しい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "騒ぎのあと、部屋に戻ったヤニねこは、どれが灰皿でどれが飲み物か分からなくなる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "けんかの熱が冷めたあとに、また身勝手な小さな事件が待っているという順番がこの作品らしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "灰皿代わりにしていた缶と飲みかけの缶が混ざり、ヤニねこは高いビールだから捨てたくないと迷う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "かつて静江が吸い殻入りのジュースを飲んで肺に穴が開いた、という話まで思い出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "危ないと分かっていながら手を伸ばすところまでが、この主人公の生き方そのものになっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "その回想で登場した静江は、放送の字幕によれば「こんなのが 最後の出番だなんて」と嘆いている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "脇役にまで最終回の自覚を持たせて、自分でそれを嘆かせるのがこの作品のやり方である。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "第12話は、住人たちの限界を並べておいて、そのどれも解決しないまま、いつもの一日に戻って終わる最終回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "大きな事件も感動的な別れもないが、それが物足りなさにならず、むしろこの作品の完成形に見えるのが面白い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "打ち切りも、クビも、穴掘りバイトも、最後まで何一つ片付かない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "それでも住人たちは同じアパートで同じように暮らし続けていて、その変わらなさこそがこの作品の救いになっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "妹ちゃんへの「無駄じゃないよ」は、この作品には珍しいほどまっすぐな言葉だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "下品さと騒がしさで埋め尽くされた最終回の中で、一か所だけ置かれた本気の励ましが強く残る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "先生自身もしょっちゅうネタに詰まると認めたうえでの言葉なので、慰めではなく実感として届く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "ニャーは最終回でもヤニを吸うにゃ · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "なんもねえけど、とりあえずみんな生きてるからいいってことにしようや。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "尼古喵抱怨穴掘りバイト",
+      "lang": "ja"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "80d55f52e663c576bdbcdce2764c861f451475e230070a6fd4d1d376e5bc8060"
+}

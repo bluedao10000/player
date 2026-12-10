@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "page": "chapter/economic-indicators-are-important",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "ja",
+  "source_hash": "27c4aac3f74d283e38c63c5f9b53a367d719c385ccee1af3531aee8a27dcfd90",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "久留美盯着手机交易",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "強制ロスカットなんてヤダもん……",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "今回の話は、芽吹の取引を中心に描かれ、これまでくるみを師匠として成功を続けていた彼女ですが、常にあったその危うさが爆発してしまうお話といった感じでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "芽吹の提案で始まった「スーパー投資バトル」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "今回彼女が遭遇したのは、経済指標の発表。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "経済指標の発表で大きな含み益を得るのだが......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "くるみのように最低限の知識をつけてすらいない彼女からすれば、全くの未知の状況に何の準備もなくいつもの調子で飛び込んでしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "それによって相場が大きく荒れることを知らないまま、大きな失敗に直面してしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "だが、言うことを聞かず100枚を全力ロング!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "以前のくるみのように、ここで損を切っておけばどうにかなったかもしれない場面で、まだ上がるかもしれないという希望的観測を持ってしまったことで、より大きな損を被ってしまうというのが実に生々しい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "なまじ一瞬止まったり、上がりそうな気配を見せたりするが故に、まだ助かるかもしれないという期待を持ってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "そんな状況が続き、見ている側としても常に胃がキリキリしていくような描写でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "しかし、今回の芽吹、これまでにない規模の損失を出しつつも、ひとまずこれまで稼いでいた分で相殺できたようですが、今度はいよいよ奨学金に手を付けることになってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "ここでやめておけばいいのに、と思ってしまう状況ですが、一度成功した以上、また同じように成功できると思ってしまうのもわからないではない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "最後には相場から目をそらしてしまった彼女は、以前のくるみと重なるものの、くるみがそれで助かったのは運がよかったから、でしかない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "奨学金という実質は借金であるお金に手を付けて挑んでいく彼女ですが、次は勝てるという保証も、理屈もない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "行けると思っている作戦の根拠は彼女の直感だけで、結局それは失敗に終わってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "今回、スマホを見るくるみの目を異様な様相で描いていたり、萌智子からすれば異常なレバレッジをかけて取引に臨む彼女が、それを当たり前のように語っている場面も印象的でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "一方、くるみはユーロドルのショートで40万円以上も勝っていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "くるみ自身はうまくやれているつもりでも、周囲から見ればかなり危うい状態。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "経済指標には注目ですっ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "芽吹の失敗を見ていると、次に泥沼にはまっていくのは彼女なのではないかと思わせる描写でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "久留美盯着手机交易",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "1bd7a16ba6426d6e2ed6341c744fd6e3c85e6cebe490fe23fc60ef76dac348fb"
+}

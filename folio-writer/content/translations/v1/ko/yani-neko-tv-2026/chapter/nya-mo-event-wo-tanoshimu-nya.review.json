@@ -1,0 +1,465 @@
+{
+  "schema": 1,
+  "page": "chapter/nya-mo-event-wo-tanoshimu-nya",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "ko",
+  "source_hash": "20b7974075cf46548d7619116502dbc565635ee22cac98437b050ced48cc5860",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "尼古喵递出包裹",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "ニャーもイベントを楽しむにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "ニャーたち in 京都にゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "行き先を聞かれて、ハメちゃん海行きたーい、と言い、だから水車の滝だよ、神奈川の、これ言うの3回目だぞお前、と返される。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "行き先の話が三回目になっている時点で、二人の話はもう噛み合っていない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ヤクねこの目的は、滝がパワースポットらしくてさ、最近ちょっとカリカリしてっから、癒されたくて、というものだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "ハメねこは、照れ屋だから撮ると怒るんだよね、と茶化す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "苛立ちを癒すために出かけたドライブが、その苛立ちの原因と一緒の車で始まっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "お前トイレ行かねえの、この先トイレもコンビニもないぞ、と念を押されても、ハメねこは、行かなーい、ハメちゃん、ヤクと違ってトイレしないもん、と言い張る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "返事は、あっそう、死ね、の一言だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 気分転換を求めて、ヤクねことハメねこはパワースポットの滝へドライブに出かける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "公式のあらすじが書いた、我が儘に耐えかねたヤクねこの仕返しは、ここから始まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "ほら、そこの草むらで、と車を止めたあと、ヤクねこはハメねこを置いて車を出してしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "置いていかれたハメねこは、知らない人の車に乗る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "どうしよう、この人さっきから全然喋んない、と怯え、あとはその、歩いて帰るね、と降りようとしたところで、口の中を見せろと迫られる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "仕返しの行き着いた先が、誰にとっても笑えない怖さになっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "合流したヤクねこは、悪かったよ、ちょっと楽しくなっちゃって、とりあえず乗れよ、と謝る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "徒歩にしては結構移動してたな、もしかしてヒッチハイクとかしてたりして、と聞かれて、ハメねこは、してない、と答える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "しかし、道中でハメねこの我が儘に耐えかねたヤクねこは、とんでもない仕返しを思いつき......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ヤニねこは、これやるにゃ、今日あの日だったにゃ、と包みを差し出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "大家は、お前似合わないことして、と照れ、ありがたくいただくかな、と受け取る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "大家は「あの日」を、贈り物の日のことだと受け取っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "そんなに欲しいにゃ、と聞かれて、大家は、欲しくないって言ったら嘘になるかな、と答え、俺も歳を考えて節制しなきゃとは思ってるんだが、甘いものは大好きだからやめられないな、と続ける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "強面の大家が、甘いものの前では正直になっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "この素直さが、次の場面で裏目に出る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "見た目への疑いを、大家は、このしっとり具合、手作りの生チョコか、と好意的に読み替える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "ヤニねこは中身をそのまま言い当ててみせるが、大家は、でもちょっとベタだったな、と笑って流し、今花粉症で鼻詰まってるから味よくわからんかもだけど、と口に運んでしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "後半の大家は、家賃を取り立てに部屋を回る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "そこで出くわすのは、呼び方と中身がずれたものばかりだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "締め切り三日前の漫画家の達郎は、もうやだ、こんな才能椅子取りゲームみたいな世界、とこぼし、やめたい、でも田舎には帰りたくないよ、でも締め切りが、と行き詰まっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "漫画をやめたいのに、やめた先の居場所がないという迷い方になっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "達郎は、手元の衣装を着て、これ着て一体何と戦うのよ、と自分に突っ込み、漫画で食えなきゃ、いっそこっちで食べていけないかな、と考える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "そこへ、先生いるかい、と家賃の件で大家が顔を出し、私こんなふざけた格好で、と固まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "やめたい仕事の逃げ道として考えた格好を、よりによって取り立ての相手に見られてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "別の部屋では、見知らぬ男が、人々が独占をやめ、手を取り合い生きていくことが、この不安定な世を渡る生き方だと僕は思う、と語りながら、他人の冷蔵庫を開けている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ここからは、嘘が次々に重ねられていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "ヤニねこは、話があるにゃ、と切り出し、ニャーは癌で余命1年にゃ、と打ち明ける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "カンサイねこは、ネタは禁止や、もっとおもろいのを持ってこい、と突き返す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "最初の嘘は、冗談にしてはいけない種類の嘘として、はっきり退けられる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "次にヤニねこが出したのは、はい、じゃあ禁煙するにゃ、だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "ヘビースモーカーのヤニねこにとっては、禁煙の宣言がそのまま一番わかりやすい嘘になる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "だったら関西、見本見せろにゃ、と今度はカンサイねこに振る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "カンサイねこは、せやけど、ま、自分がそこまで言うんやったら、うちとしてもやぶさかでないっちゅうか、と乗り、写真を見せて、うち、子供2人おんねん、と言う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "公式のあらすじが最後に書いた、そんな綺麗な言葉で誤魔化したい、何もかもを、は、この一話全体への一番正確な要約になっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "ニャーもイベントを楽しむにゃ · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "そんな綺麗な言葉で誤魔化したい、何もかもを。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "尼古喵递出包裹",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "1231e490da97dc9db96996786679a35d94f057290bc9577215b50e21347d709a"
+}

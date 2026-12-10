@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/nia-intervenes-against-kenki",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "en",
+  "source_hash": "f8c6641b2458a249e7f0b8eb8370025cca841a63b4cc4a044d64a350f81d1fb1",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "剣鬼の魔剣",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "倪亚闯入生死危局",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "7788630efdbd72bdc2334e23f4664cea9d768440aa80debfde5d98c7ec2ca468"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/sister-gifts-toilet-and-common-sense-app",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "en",
+  "source_hash": "108f4d092ab58a066575fd69eec6e6abc2ee9bcc105eb0ad7355b4dccfc6e31e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "ニャーの妹ちゃんはモテモテにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "尼古喵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "dff0099e8381784e49d30b32f4aed0225f4516cb8de24cb8ac9d565b71335762"
+}

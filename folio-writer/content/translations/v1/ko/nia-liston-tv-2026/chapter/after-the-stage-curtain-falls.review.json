@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "page": "chapter/after-the-stage-curtain-falls",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "ko",
+  "source_hash": "66a76fc117581e57cf73c793137b17dcaea6d35ade3e717d908f4cf0eae768dc",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "舞台落幕后调查",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "舞台落幕后",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "少女たちの出会い",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "舞台の成功を喜ぶ人々の裏側で、ニアは新たな謎に気づきました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 王都での舞台公演を大成功させたニア。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "舞台に関わる人物たちの様子が、どこか不自然なのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ニアは、武人としての勘を働かせ、舞台の裏側で起きていることを調べ始めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "リノキスも、ニアの調査を手伝いながら、舞台の関係者たちに話を聞いていきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "調査を進めるうちに、舞台の関係者たちが、それぞれ隠された思惑を抱えていることが分かってきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "表向きは華やかな舞台ですが、その裏では、様々な思惑が交錯していました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "ニアは、関係者たちの思惑を見抜きながら、問題の核心に迫っていきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "令嬢としての立場を利用し、巧みに情報を引き出していくニアの姿は、武人とはまた異なる、知的な一面を見せています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "やがて、舞台の幕が下りた後に起きていた真実が明らかになります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "それは、弱い者たちを巻き込む、許しがたいものだったのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "ニアは、真実を知った上で、どうするかを決断しなければなりませんでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "ニアの決断は、武人として、弱者を守るために力を振るうことでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "舞台の裏側で、ニアの剣が再び冴えわたります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "問題が解決した後、ニアは新たな舞台への予感を感じます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "今回の出来事を通して、ニアの周りには、ますます多くの人々が集まるようになりました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "第3話のラストでは、ニアが次の舞台へ向かう姿が描かれました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "新たな出会いや、新たな敵が待ち受けていることを予感させる締めくくりでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "第3話で印象的だったのは、舞台の華やかさと、その裏側で起きている出来事の対比です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "舞台の幕が下りた後 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "表向きの華やかさと、裏側の思惑。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "舞台落幕后调查",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "538e1bbe41a323f3128ea13c9721cd9660f66d0e7fc9e841ace50149b6621b34"
+}

@@ -1,0 +1,515 @@
+{
+  "schema": 1,
+  "page": "chapter/nya-tachi-mo-shiwasu-wa-hashiru-nya",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "en",
+  "source_hash": "c8b705d4c1e97e78901dbd00978919f8be373746be237835e4bcd385f2b8cb55",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "尼古喵介绍身边人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "ニャーたちも師走は走るにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "ニャーの妹ちゃんはモテモテにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "妹子が用意したプレゼントは「お姉ちゃんぬいぐるみ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "姉の毛を材料にしたので「こんなにそっくりに作れます」という理屈だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ここは前回を見ていた人だけが分かる仕掛けになっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "第7話の締めは換毛期のブラッシングで、山になった抜け毛を前にした「これ、もう一人ヤニねこちゃん作れるんじゃない?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "が最後の一言だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "その冗談を、妹が本当に作って持ってきている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "祝ってくれる人なんていない――と思いきや、実は妹子たちがサプライズパーティーを計画していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "パーティーの段取りを見せたあと、提供のアイキャッチでヤニねこ本人が「今日はニャーの周りにいるやつらを紹介するにゃ」と語り出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "内容がひどい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ヤクねこは「しょっちゅう仕事クビになってるにゃ」「昔なんかやったにゃ」、ハメねこは「人が変わってこえーにゃ」、カンサイねこは「本当につまんないやつにゃ」「関西人の面汚しにゃ」、アルねこは「酒ばっか飲ん",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "妹子だけが「このかわいい子が妹ちゃんにゃ」で済んでいる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "自分のために集まってくれた面々を、本人は全員けなしている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "この落差は後半でもう一度効いてくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "公式のキャラクター紹介には、全員の本名が書いてある(※2)。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "しかし、肝心の本人への連絡ミスが発覚しちゃって......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "その同じ回で、一年に一度だけ本音を書く機会に選んだ言葉が「みんなと」だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "しかも欲しいものは喫煙所ではなく、喫煙所で誰かと一緒にいる時間のほうだと裏面が言っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "第7話で大家がペンペンねこに「知らねえ仲じゃなし、もう家族みたいなもんじゃねえか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "お前もみんなも」と言った台詞と、この裏面は同じことを別の角度から言っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "この作品は、いい話をいい話の顔で出してこない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "手紙の表を冗談で埋めてからでないと、裏の一行を書かせてもらえない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "漫画家の部屋では、原稿を挟んで別の会話が進む。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "あの時はほんと助かったよ」「確実に締め切り落としてたからね」という礼に対して、後輩は「おかげでこうしてプロの現場に遊びに来れるようになったんですから」と返す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "俺がつき、お前は水を餅にかけてこねる係だ」という配置で、相方はヤニねこ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "報酬にタバコもらったんじゃないっすか?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "と言われるほど機嫌がいい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "一周目。",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "高速餅つきの最中にヤニねこが姿を消し、「知らん、逃げたんちゃうの?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "で片付けられる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "そのまま型取りに移り、「よもぎは魔除けの意味合いがあってな。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "さらに冬のアパートでは、なぜか大家が恐怖の「お正月餅つきループ」に囚われてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "そして画面には、繰り返した回数が数字で出る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "18回、36回、そして88回の三枚だけだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "この独白が入るのが36回目なので、「決まって誰かが死を迎え」と言った時点で、この人はもう三十六回ぶんそれを見ていることになる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "そして脱出が88回目。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "つまりここから五十回以上、方法を探し続けている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "その五十回は一枚も映らない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "大家がこの日から出られない原因は、厄除けの餅ではなく、餅をつきに来る住人たちのほうにある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "大家が出した結論は、住人を臼に近づけないことだった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "誰も臼に近づかなくても餅つきが終わる形に、工程のほうを作り替えたのだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "つく人がいて、こねる人がいて、型を取る人がいて、焼く人がいるから、誰かが臼のそばに立つことになる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "その全部を自分ひとりで引き受けて、最後の配りかたを投擲にしてしまえば、住人は一歩も動かなくていい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "餅を受け取らなかったのがヤニねこだけ、というのも理屈が通っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "この人は毎回「俺がつき、お前は水を餅にかけてこねる係だ」で指名される相方で、はじめから臼のそばにいる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "遠ざける対象のリストに、そもそも入っていない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "ループの死因は毎回タバコがらみで、しかも全部臼のまわりで起きていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "ニャーたちも師走は走るにゃ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "円環の理に抗って運命を変えるため――立ち上がれ、大家!",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "尼古喵介绍身边人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "f13a854c8c93dbeb4e4c7842fc3b2ba571bc15c31df4903620c313510dc95407"
+}

@@ -1,0 +1,25 @@
+{
+  "work": "fx-fighter-kurumi-tv-2026",
+  "page": "chapter/loss-cut-crisis",
+  "locale": "en",
+  "revision": 1,
+  "strings": {
+    "久留美盯着上下波动的图表": "Kurumi stares at the chart as it rises and falls.",
+    "久留美害怕账户触发强制平仓，最终动用了父亲郁夫柜中存放的300万现金并存入账户，暂时避开了危机。强制平仓是指亏损扩大到一定程度时，系统会强制结束持仓；久留美正是因为害怕这种情况发生，才把父亲留下的现金拿来补进交易账户。": "Afraid that her account will trigger automatic liquidation, Kurumi ends up taking the three million yen in cash her father Ikuo kept in a cabinet and depositing it into her account, narrowly averting the crisis for the time being. Automatic liquidation is when the system forcibly closes a position once losses grow to a certain level; it is precisely because Kurumi feared this would happen that she took the cash her father had left and put it into her trading account.",
+    "亏损出现后，久留美仍抱着“也许还会上涨”的希望，没有马上承认损失。她原本有自己定下的策略，但当账户里的钱不断减少时，她越来越难守住那些规则，只能在希望中继续等待，渐渐放弃了最初的做法。": "After losses appear, Kurumi still clings to the hope that “maybe it will go up again” and does not immediately accept the loss. She had a strategy of her own, but as the money in her account keeps shrinking, it becomes harder and harder to stick to those rules; she can only keep waiting in hope and gradually abandons her original approach.",
+    "久留美不想把亏损真正确定下来，于是开始回避止损。她想着现在卖掉的话，之后价格也许就会上涨，自己会因此后悔；这种念头越强，止损的选择就离她越远。为了不承认眼前的亏损，她失去了本该用来压低损失的判断，交易局面也变得更危险。": "Kurumi does not want to lock in the loss, so she begins to avoid stop-loss. She thinks that if she sells now, the price might rise afterward and she will regret it; the stronger this thought becomes, the further the choice to stop-loss slips away. To avoid acknowledging the loss in front of her, she loses the judgment that should have limited her losses, and her trading situation grows more dangerous.",
+    "本集的核心场面里，图表不断上下波动，福贺久留美只能持续盯着画面。她眼前减少的不只是自己赚来的钱，还有父亲留下的柜中现金；她擅自把这笔钱投入交易后，这次亏损便不再只是她个人的失败。随着画面上的数字起伏，她像过去瞒着父亲做FX并失败的母亲一样，被卷进了同样的风险之中。": "In this episode’s central scene, the chart keeps fluctuating up and down, and Kurumi Fukuga can only keep staring at the screen. What dwindles before her eyes is not only the money she earned herself, but also the cash her father left in the cabinet; after she put that money into her trades without permission, this loss is no longer just her own failure. As the numbers on the screen rise and fall, she is drawn into the same risk as her mother, who once traded FX behind her father’s back and failed.",
+    "久留美怀着“下次可能会上涨”的期待，在行情持续下跌时继续投入资金，并转向进攻，追加做多。可是价格仍然往下走，父亲的300万现金也几乎要被全部亏掉。她被巨大的损失逼到无法面对现实，关掉显示器逃开了画面；偏偏就在这之后行情反弹，她因此取得收益，勉强保住了局面。": "Hoping that “it might go up next time,” Kurumi keeps putting in more money as the market continues to fall, goes on the offensive, and adds to her long position. But the price keeps moving down, and her father’s three million yen in cash is nearly wiped out entirely. The huge loss drives her to the point where she cannot face reality, so she turns off the monitor and flees from the screen; yet right after that, the market rebounds, and she ends up with a profit and barely salvages the situation.",
+    "这一次，久留美并不是靠自己的判断摆脱危机，而是几乎只靠运气暂时获救。她在最后取得收益后，反而可能把这次危险交易的结果当成成功的信号。萌智子看着她，表面上像是在鼓励和支持，但她真正想看到的更像是久留美在FX里失败、走向破灭；久留美信任这样的朋友，也让之后的处境更加危险。": "This time, Kurumi does not escape the crisis through her own judgment; she is saved for the moment by almost nothing but luck. After ending up with a profit, she may instead take the result of this dangerous trade as a sign of success. Moeko watches her and appears on the surface to be encouraging and supporting her, but what she really seems to want to see is Kurumi failing at FX and heading toward ruin; Kurumi trusting a friend like this makes her situation afterward even more dangerous.",
+    "第3集《損切りしなきゃ、だめ......？》围绕福贺久留美在强制平仓危机前的选择展开：她动用了父亲郁夫留下的柜中现金，却在亏损扩大时难以执行自己定下的止损规则。": "With her position close to automatic liquidation, Kurumi uses cash her father Ikuo kept in a cabinet. As losses mount, she finds it harder to follow the stop-loss rule she set herself.",
+    "第 3 集": "Episode 3",
+    "第4集围绕福贺久留美短暂摆脱亏损后的松懈、300万日元被发现、向父亲坦白FX以及一度决心退出的过程展开。": "A brief recovery puts Kurumi at ease. When the missing three million yen comes to light, she tells her father about her forex trading and resolves to quit.",
+    "第 4 集": "Episode 4",
+    "没有账面亏损也太爽了": "It Feels Great to Have No Paper Losses",
+    "久留美看盘交易的室内": "Interior: Kurumi watching the market and trading.",
+    "登场人物": "Characters",
+    "2026 · TV 动画": "2026 TV anime",
+    "福贺久留美从家里一场意外的亏损认识了外汇交易。多年以后，她坐到屏幕前，才真正面对数字波动带来的压力。": "Kurumi Fukuga learns about forex from an unexpected loss at home. It’s only years later, watching the numbers move on her own screen, that she feels what it costs to have money on the line.",
+    "FX战士久留美": "FX Fighter Kurumi-chan"
+  }
+}

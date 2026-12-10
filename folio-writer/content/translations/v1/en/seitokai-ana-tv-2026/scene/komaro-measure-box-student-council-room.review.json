@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/komaro-measure-box-student-council-room",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "en",
+  "source_hash": "4eb5f4ce3a7788dced82271f6d35ba9fcc16ab61ce289ad82d9a6c681c86d4b4",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/name",
+      "source": "陆奥小麻吕",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/1/name",
+      "source": "照井有栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "b790f9b1982254a0dda6e4e949028cd372d699ad111c5b391d46330eef1c649e"
+}

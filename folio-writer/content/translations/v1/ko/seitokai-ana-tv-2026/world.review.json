@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "ko",
+  "source_hash": "c160663ab552fd041cc5e6d71123fd42df99d622d0d6620406332faf9fb74653",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/2/title",
+      "source": "泳池清扫与久别重逢",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "生徒会合宿与照井先辈的秘密",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "やっちゃった／梅と先生／こまろの世界",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "こまろの挑戦",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "第8話「さとみの世界／おそうじとおっぱい／痛いの痛いのとんでいけ！／梅のチャラ男疑惑／たんのたくらみ／みんなで集えば」",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/0/name",
+      "source": "照井有栖",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/1/name",
+      "source": "古都吹寿子",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/2/name",
+      "source": "陆奥小麻吕",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/3/name",
+      "source": "尾鸟丹",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/4/name",
+      "source": "水之江梅",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/1/name",
+      "source": "校园夜巡",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/4/name",
+      "source": "有栖返回行李旁",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/5/name",
+      "source": "小麻吕清晨独自上学",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/6/name",
+      "source": "小麻吕提出成本价饭团",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/7/name",
+      "source": "たん分发手套",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/1/title",
+      "source": "校园夜巡",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/4/title",
+      "source": "有栖返回行李旁",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/5/title",
+      "source": "小麻吕清晨独自上学",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/6/title",
+      "source": "小麻吕提出成本价饭团",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/7/title",
+      "source": "たん分发手套",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/1/title",
+      "source": "校园夜巡",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/chapters/0/title",
+      "source": "泳池清扫与久别重逢",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/4/chapters/0/title",
+      "source": "生徒会合宿与照井先辈的秘密",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/4/title",
+      "source": "有栖返回行李旁",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/5/chapters/0/title",
+      "source": "やっちゃった／梅と先生／こまろの世界",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/5/title",
+      "source": "小麻吕清晨独自上学",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/6/chapters/0/title",
+      "source": "こまろの挑戦",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/6/title",
+      "source": "小麻吕提出成本价饭团",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/7/chapters/0/title",
+      "source": "第8話「さとみの世界／おそうじとおっぱい／痛いの痛いのとんでいけ！／梅のチャラ男疑惑／たんのたくらみ／みんなで集えば」",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/7/title",
+      "source": "たん分发手套",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "3b748eefdd74ef396d790faa38391c42c8dec44e639f096bc6a42c81785bcd86"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/episode-3-park-apartment-cabbage-field",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "ja",
+  "source_hash": "c2022769821db55eae18e98151ba959d4986650f69a460f6d37bf0c67b06c9ca",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "ニャーはボケよりツッコミ寄りにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "尼古喵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "7acb2c99f1886bdc2d8397cc43c9107ffa48e24dd26e2414412ceeca00fdd80f"
+}

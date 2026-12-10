@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/tan-gloves-and-winter-gathering",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "ko",
+  "source_hash": "afbdf1f437e5b028f5917e14526108a16b4c6231788aca6215b06df03221a350",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "第8話「さとみの世界／おそうじとおっぱい／痛いの痛いのとんでいけ！／梅のチャラ男疑惑／たんのたくらみ／みんなで集えば」",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "たん分发手套",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "尾鸟丹",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "85c98d5738bbee247302c106adb124d227db4427db8252daea92bf5b796a627d"
+}

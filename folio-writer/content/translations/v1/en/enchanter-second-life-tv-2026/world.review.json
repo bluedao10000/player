@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "en",
+  "source_hash": "38ce324832ec9235e3f42ee8e36c7c021e27450364a677d635f2eec2fac092b8",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/0/title",
+      "source": "失业后的新公会",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/1/title",
+      "source": "雷恩第一次找到搭档",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/2/title",
+      "source": "莉莉与玛格丽特的旧怨再燃",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "あのパン屋には一度も行ったことが無かったのでこれを機にメロンパンでも頬張って犬の散歩にでも行くかワフッ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/0/name",
+      "source": "莉莉",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/1/name",
+      "source": "雷恩",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/0/name",
+      "source": "街上试验防具",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/2/name",
+      "source": "莉莉决定再赴ガドレーザ",
+      "lang": "ja"
+    },
+    {
+      "path": "/completed_scope/picks/3/name",
+      "source": "光龙遗迹洞窟崩塌",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/4/name",
+      "source": "莉莉取回记忆拔剑",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/6/name",
+      "source": "雷恩留在青之水晶",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/7/name",
+      "source": "寻找新冒险成员",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "街上试验防具",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/2/title",
+      "source": "莉莉决定再赴ガドレーザ",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/3/title",
+      "source": "光龙遗迹洞窟崩塌",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/4/title",
+      "source": "莉莉取回记忆拔剑",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/6/title",
+      "source": "雷恩留在青之水晶",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/7/title",
+      "source": "寻找新冒险成员",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/chapters/0/title",
+      "source": "失业后的新公会",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/title",
+      "source": "街上试验防具",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/1/chapters/0/title",
+      "source": "雷恩第一次找到搭档",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/chapters/0/title",
+      "source": "莉莉与玛格丽特的旧怨再燃",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/title",
+      "source": "莉莉决定再赴ガドレーザ",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/3/title",
+      "source": "光龙遗迹洞窟崩塌",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/4/chapters/0/title",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/4/title",
+      "source": "莉莉取回记忆拔剑",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/6/chapters/0/title",
+      "source": "あのパン屋には一度も行ったことが無かったのでこれを機にメロンパンでも頬張って犬の散歩にでも行くかワフッ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/6/title",
+      "source": "雷恩留在青之水晶",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/7/chapters/0/title",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/7/title",
+      "source": "寻找新冒险成员",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "63dcc3505641e7e6786103de6fdefaedbfa92aadd70a083b90318558091f44e2"
+}

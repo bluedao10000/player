@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "ja",
+  "source_hash": "98527e781af9a7d765f4846a6d129a97f45a9f58873e68e6dc3ab932e2eac5cf",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/8/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/2/title",
+      "source": "止损危机中的久留美",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "ロング？ショート？どっちにする？",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "強制ロスカットなんてヤダもん……",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "金融緩和は狂乱パーティ♪",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "上限金利でお願いね♡",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/0/name",
+      "source": "福贺久留美",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/0/name",
+      "source": "屏幕前的第一次亏损",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/3/name",
+      "source": "久留美在父亲面前掉落札束",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/5/name",
+      "source": "久留美盯着手机交易",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/6/name",
+      "source": "中间报告会上久留美获利",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "屏幕前的第一次亏损",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/3/title",
+      "source": "久留美在父亲面前掉落札束",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/5/title",
+      "source": "久留美盯着手机交易",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/6/title",
+      "source": "中间报告会上久留美获利",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/title",
+      "source": "屏幕前的第一次亏损",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/chapters/0/title",
+      "source": "止损危机中的久留美",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/3/title",
+      "source": "久留美在父亲面前掉落札束",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/4/chapters/0/title",
+      "source": "ロング？ショート？どっちにする？",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/5/title",
+      "source": "久留美盯着手机交易",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/6/chapters/0/title",
+      "source": "強制ロスカットなんてヤダもん……",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/6/title",
+      "source": "中间报告会上久留美获利",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/7/chapters/0/title",
+      "source": "金融緩和は狂乱パーティ♪",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/8/chapters/0/title",
+      "source": "上限金利でお願いね♡",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "5de555e8ae415700715afe1cd1c8ec02eb004aab8ab0457d9cbb58546b20f8cd"
+}

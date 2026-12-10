@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "page": "chapter/night-patrol-and-komaro",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "ja",
+  "source_hash": "70704d8577c7445d28f1293c220ddb8f2e155a6a36358ed5ae07614e0c6feca0",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "校园夜巡",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "泳池清扫与久别重逢",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "1本目「メシアたん」は、たんが主役の話です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "校内に貼られていたのは、たんが自分を大きく載せたポスター。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "その貼りかえの最中に、たんは照井先輩をからかって、壁に頭からめりこむほどのお仕置きを受けます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "いつもの光景ですが、照井先輩は本当は梅と仲よくなりたくて、こわい顔でしかるのも、本人としては親しみをこめたつもり。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "このずれも、照井先輩らしいかわいさです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "本題はここからでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "水泳部のミスで急に必要になった合宿のしおりを、会長がひとりで引き受けて、抱えこんでしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "途中で会長の検索履歴がうっかり見られてしまい、必死に言い訳する一幕も。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "そこへ、いちばんに帰ったはずのたんが戻ってきて、新しいパソコンでしおりを一気に仕上げてしまうのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "まさにサブタイトルどおりの“救世主”でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "2本目は、夜の校舎の見回りです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "梅はびくびくしながら暗い廊下を進み、メンバーは学校の七不思議の話で盛りあがります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "照井先輩が、小さいころはパパがいないと眠れなかったとうっかり明かし、それをからかったたんがまたお仕置きされる流れも、すっかりおなじみです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "青く沈んだ夜の校舎の色づかいは、昼の生徒会室とはまったく違う空気をつくっていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "七不思議のひとつの正体も明かされ、ホラーのふりをしたコメディとしてきれいにまとまります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "ふだんは強い照井先輩が、実はこわがりな一面を見せるところも、この話の見どころだと考えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "3本目で、ついにこまろが登場します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "登校中に車にはねられてしまったこまろは、それでも学校へやってきて、朝早く生徒会室に寄った梅に、血まみれの姿で見つかります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "それなのに驚くほど頑丈で、しかもまったく警戒心がない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "実は梅と同じクラスで、すぐに梅になついてしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "「メシアたん」 「七不思議と夜のお仕事」 「こまろ現る！！」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "朝早く、用事のついでに生徒会室に寄った梅。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "そして会長は、先生が梅を生徒会に入れたのはこまろの相方にするためだったのでは、と受け取り、梅を取られてしまうと早とちりして泣いてしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "アニメ【生徒会にも穴はある】2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "むっつりで不器用な会長の、まっすぐな気持ちがこぼれた瞬間でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "校园夜巡",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "b723702c71f46bbb62950668c48efe61bc29b67fd111b4a4863b65ad5c29f596"
+}

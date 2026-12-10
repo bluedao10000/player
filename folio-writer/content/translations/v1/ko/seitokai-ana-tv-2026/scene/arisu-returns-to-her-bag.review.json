@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/arisu-returns-to-her-bag",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "ko",
+  "source_hash": "0adcfa4fdfdc65f7e40a54b5bb5a96a12207cf42b6b9c26c5eebefec51346e00",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "生徒会合宿与照井先辈的秘密",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "有栖返回行李旁",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "照井有栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "c436fa6987c7a69a5b74b6272197ca88e054a9f6a41282043ce52069746bb047"
+}

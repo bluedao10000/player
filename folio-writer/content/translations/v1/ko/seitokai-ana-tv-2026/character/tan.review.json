@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "page": "character/tan",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "ko",
+  "source_hash": "ccd531bc53b1b0f85b54c75cfd39fa5046a20dc2de24e6a3d270eaec71fe4405",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/2/title",
+      "source": "泳池清扫与久别重逢",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/4/title",
+      "source": "生徒会合宿与照井先辈的秘密",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/5/title",
+      "source": "第8話「さとみの世界／おそうじとおっぱい／痛いの痛いのとんでいけ！／梅のチャラ男疑惑／たんのたくらみ／みんなで集えば」",
+      "lang": "ja"
+    },
+    {
+      "path": "/character/name",
+      "source": "尾鸟丹",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "たん分发手套",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "42f7eccf360500bf9dd689f0a50afe13d8ef8c5eb0fd57178e9d7f92fcd9b59d"
+}

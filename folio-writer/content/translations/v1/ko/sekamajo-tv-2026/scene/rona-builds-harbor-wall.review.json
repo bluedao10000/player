@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/rona-builds-harbor-wall",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "sekamajo-tv-2026",
+  "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
+  "locale": "ko",
+  "source_hash": "6197cebafc5f21251079951a2ec3f1977f4db7e606fcf4d12eb167d7a375f0f6",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "罗娜在港町造防壁",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "罗娜在港町阿库亚斯准备防卫",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗娜",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "71108fe64b902394ad896ebe2bf5469bf769b71b43880fbd16e6a5d9ef433c48"
+}

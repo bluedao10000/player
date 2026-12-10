@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-4-light-dragon-ruins",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "ja",
+  "source_hash": "e8aefb0bb88bddf10bad9391b60d0019fe7ab4947a4d968835f8c3749f2a12ae",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "光龙遗迹洞窟崩塌",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "リリィへの復讐を狙うマーガレットのお話が描かれる今回。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "冒頭は当然、前回ラストの「COOL DORAGON」のくだりから始まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 「みんなで生きて帰るために」 武器や防具への強化付与が解除されたことを知った「王獣の牙」は、ギルドの弱体化を恐れてレインを強制的に連れ戻そうと画策する",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "そんな今回、話の軸となる部分は、マーガレットがリリィへの復讐を企てるという緊張感のある展開なのですが、そんな物騒な話の中にも当たり前のように妙なギャグが挟み込まれるのが、実に本作らしいところです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "姉の復讐というマーガレットの目的自体は非常にまじめな話なのに、レインが絡むとどうにも話が妙な方向へ進んでしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "この独特の温度差が、今回も序盤からしっかり発揮されていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "そして、こうしたギャグの積み重ねによって、いつの間にやらリリィとマーガレットの二人が共にレインをいじる側に回っていくのも面白いところ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "本来ならば、リリィに復讐しようとしているマーガレットと、復讐される側のリリィという関係のはず。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "その混乱に乗じて、コーネリアスは暗殺者・ミラベルを雇い、「王獣の牙」副ギルドマスター・グレンダの殺害を計画。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "しかし、レインを間に挟むことで、二人の間に妙な連帯感が生まれていくのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "もちろん、それだけで二人の関係が解決するわけではありませんが、マーガレットのリリィに対する気持ちが少しずつ緩んでいくようにも見えるのが興味深いところ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "復讐を軸にした話でありながら、レインの言動が思わぬ形で二人の関係に影響しているのが印象的でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "とはいえ、当のレインは二人を仲良くさせようなどと考えて動いているわけではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "作中でも触れられている通り、ついふざけてしまう自分が少しでも真面目にやろうとした結果、あのような流れになっているというのが何とも絶妙です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "レイン本人はふざけているつもりがなく、真面目にやろうとしているのに、周囲から見るとどうにもおかしなことになってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "このズレが本作の面白さの一つであり、今回もその魅力がしっかり描かれていたと思います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "それぞれの思惑が交錯する中、レインとリリィ、マーガレット、そしてコーネリアスとミラベルは光竜の遺跡に足を踏み入れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "マーガレットが復讐に向けて算段を巡らせる一方で、レインの強化付与能力の強さにも改めて触れられています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "さらに、コーネリアスとミラベルによるレインを狙う動きも描かれ、物語の裏側では着実に不穏な状況が進んでいる様子。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "レインの能力は、単に冒険を便利に進めるためのものではなく、周囲の人間からすれば脅威にもなり得るもの。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "本人がどう考えているかにかかわらず、その力を巡ってさまざまな思惑が動いているのが分かります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "こうして見ると、作中の世界は実際のところかなり殺伐としているんですはずなのに、レインの周りだけはどこかほんわかしている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "復讐や陰謀といった物騒な話が進んでいるはずなのに、レインが登場すると妙なギャグが始まり、いつの間にか周囲の人間までその空気に巻き込まれてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "どんぐりに噛まれしまったり、二人に引っ張られ服が破れてしまったり、何だろうこれは、と思ってしまう緩さが常にある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "凶悪なゴブリンたちの攻撃を切り抜け、少しずつ打ち解けるリリィとマーガレットだったが、遺跡内で謎の遺書を拾って――!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "そして、今回はいよいよダンジョンへ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "原作でもかなり印象深かったゴブリンとのくだりが、ついにアニメで描かれることになりました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "それぞれの思惑が交錯する中、レインとリリィ、マーガレット、そしてコーネリアスとミラベルは光竜の遺跡に足を踏み入れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "ゴブリンを攻撃したレインは、勢い余って岩までぶった切り、そのまま洞窟が崩落。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "敵を倒そうとしただけなのに、周囲まで巻き込んでしまうあたり、レインの強化付与の規格外さがよく分かる場面です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "ただ、今回の見どころはそんなレインの強さが描かれた点ではない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "肝になっているのは、洞窟が崩落する中で描かれる、ゴブリンの最後のワンシーン。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "漫画で読んだ際にも、なぜそれをわざわざ描いたのかと思ってしまうような、何とも言い難い空気が流れる展開でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "ダンジョンの崩落という命の危機の中、なぜか一匹逃げるゴブリンの姿へと視線が誘導される。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "先ほどまで命を狙ってきた相手にレインは小さく一撃を与え、そのままゴブリンは何とも言えない表情のまま崩落に飲み込まれていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "ここまで二回も全裸になってしまった俺だからこそ分かったことがひとつあるんだ…全裸は二度噛まれるってね。 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "凶悪なゴブリンたちの攻撃を切り抜け、少しずつ打ち解けるリリィとマーガレットだったが、遺跡内で謎の遺書を拾って――!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "光龙遗迹洞窟崩塌",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "abac2c780e651106f449d0909f7d136cca209887006e8b4110832d20f2030024"
+}

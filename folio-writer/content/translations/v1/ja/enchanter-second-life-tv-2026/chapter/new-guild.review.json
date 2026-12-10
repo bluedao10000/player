@@ -1,0 +1,330 @@
+{
+  "schema": 1,
+  "page": "chapter/new-guild",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "ja",
+  "source_hash": "7c788bf6d798e3fbeece9c7d7fdc493d7383a7fc713bac022dcb6efecc9f0bff",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "街上试验防具",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "失业后的新公会",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "雷恩第一次找到搭档",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "レインは冒険者ギルド「王獣の牙」で、戦闘には参加せず、仲間の武器や防具を強化付与する仕事を続けていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "討伐から戻った冒険者たちの装備も、彼が強化したものです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "レインは戦闘経験こそないものの、仲間の活躍を支えていると考えていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "ギルドマスターのバリオスは、別のギルドで追放が流行っていると聞き、経費を減らせるとして自分のギルドでも実行。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "呼び出されたレインに、装備が揃った今は用済みで、強化付与しかできず戦えないからクビだと告げます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "給料が上がるのではと期待していたレインは、突然の通告に納得できません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "第1話「何も上手くいかない時って誰だってあると思うんだけどそんな時俺はどうするかって？ 決まってるさただひたすらに叫びながら走るんだよおああああッ！」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "「よっしゃ!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "落ち込んでも仕方がないと考えたレインは、王獣の牙に所属する冒険者512人の武器や防具に付与した効果を一斉に解除します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "強化ポイントは回収できるため、手元の銅の剣に1万ポイント、布の服に3033ポイントを割り振り、自分の装備を作り上げました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "装備の力で戦えると考え、冒険者として活動した後は自由に暮らすことを目指します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "別のギルドを探して町を歩く途中、レインは男たちに金を要求されます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ニーナが止めに入ると、レインは助けに感謝しつつ、強化した服の防御力を試そうと自分への腹パンを促します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "男が殴ると手を痛めて逃げ出し、レインは服に強化ポイントを込めたと説明。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "ニーナは、受付をしているギルド「青の水晶」へ案内します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "青の水晶は、レインが想像した大きなギルドとは違う小さな施設でしたが、王獣の牙を抜けたと聞いたギルドマスターのエルシーは新規加入を喜びます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "受付のニーナから仲介料や報酬の説明を受けたレインは、書類に署名して冒険者登録を済ませます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "そこへ、以前の仕事に不満がある男たちが現れ、金を払うか建物を壊されるか、あるいはレインを渡せと迫りました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "レインは相手を外へ連れ出し、ポイントを1万付与した小さな剣を振ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "男たちはその威力に驚いて逃げ、レインは周囲を巻き込まなかったことを確認します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "ただし、道路や建物の修復には金貨1000枚が必要になり、青の水晶が支払うことに。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "エルシーは仕事をしながら返せばよいと話し、レインは返済できる依頼を尋ねます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ニーナは経験のないレインには荷が重いと、長く放置されていたドラゴン討伐の依頼を心配します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "エルシーは依頼人を待たせているとして話を進め、レインは自分の剣と防具の強化を根拠に引き受ける姿勢を見せます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "そこへリリィ・フラムベルが現れ、防具の性能を確かめて鋼の鎧以上だと認めました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "ニーナが止める間もなく、リリィは自分が同行すると決め、レインと出発します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "リリィは史上最年少でS級冒険者になり、ドラゴン討伐で知られる剣士でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "レインは彼女の経歴を語りますが、リリィは自分のことを放っておくよう突き放します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "現地へ向かう道中、被害状況から中級ドラゴンの仕業と見抜いた後、リリィは体調が悪そうな様子を見せます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "追放されたレイン、強化ポイントを回収し新ギルドへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "レインが休もうと促すと、彼女は過去二年間は何もしていなかったと明かし、レインが知らなかった彼女の空白が示されます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "街上试验防具",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "e4283f2e2404c75d6486620c636874d1683ad6daf2a09d595259b2c828c8a480"
+}

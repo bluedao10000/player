@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/tidying-the-room",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "ja",
+  "source_hash": "d83e85a3168102c7f2de6bc3866e0577128db29fb0fe19eb717ba28422b5d608",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "我就是尼古喵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "屋里该怎么拍",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "尼古喵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "9ec92c963912fb027e5dd38206d91651c2c53846fe15f52c8f890b6a30c96892"
+}

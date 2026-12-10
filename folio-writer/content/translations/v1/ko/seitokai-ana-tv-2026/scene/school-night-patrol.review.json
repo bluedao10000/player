@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/school-night-patrol",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "ko",
+  "source_hash": "bfd61966265d9ffb87f7b3642ed6347ff0a1c77e7ed721e194ce6385f49dec2b",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene/title",
+      "source": "校园夜巡",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "照井有栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "3e64e15952ee6917676ec5b41e40b09a66bf8f71d6922f98b091262fca4c7fd5"
+}

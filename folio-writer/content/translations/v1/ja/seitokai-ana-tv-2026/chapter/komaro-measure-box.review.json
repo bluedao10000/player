@@ -1,0 +1,315 @@
+{
+  "schema": 1,
+  "page": "chapter/komaro-measure-box",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "ja",
+  "source_hash": "01499a852484535eba0194d04421888881129dded38cc267bc0ede7f7dc9984c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/next_chapter/title",
+      "source": "生徒会合宿与照井先辈的秘密",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "生徒会の新しい仕事として目安箱が置かれ、学食でのお昼、軽音部をめぐる苦情、体育倉庫でのトラブルと、にぎやかな出来事が続きます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "今回はオープニングなしで本編が始まり、最後にはエンディングの映像も新しくなりました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "第4話 「こまろと目安箱」 「照 井 先 輩 の 秘 密 ♪」 「こうきちゃんと軽音部」 「体 育 倉 庫 で ラ ン デ ブ ー ! !」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "1本目は、照井先輩がこまろのために用意した目安箱の仕事です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "張り切るこまろの横で、たんは自分の妄想の番組を始めてしまい、照井先輩に止められます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "そして野球部のボールがこまろに当たると、照井先輩は激怒。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "その迫力に、野球部まで協力することになりました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "ここが4話の見どころだと考えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "照井先輩の怒りは、炎のような大げさな表現ではなく、まわりの空気がゆがむような静かな演出で描かれます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "こまろの仕事をわざわざ作ってあげたのも、こまろが傷つけられたときに本気で怒ったのも、照井先輩です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "きびしい会計の顔の下にある、仲間を守りたい気持ちが、1本目からはっきり見えていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "2本目は、会長のおごりで生徒会が学食へ行く話です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "健康的な定食を選んだはずの会長は、結局ご飯を大盛りにされ、こまろのオムライスには旗が付いていない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "3本目は、軽音部への苦情の話です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "英国式の作法で紅茶を楽しむ茶道部から、音がうるさいと苦情が入り、生徒会が調べに行きます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "そこで登場するのが軽音部のこうきちゃん。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "弾き語りの場面では、挿入歌「ミスト」が流れました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "部室の証拠を前に苦しい言い訳が続いたあと、最後は梅がギターを教わる形で話がまとまります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "苦情を言う側も言われる側も、どこかずれているのがこの作品らしいところです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "だれかを一方的に悪者にせず、最後は梅のお人よしでまるく収める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "茶道部(英国式)から「隣の軽音部がうるさい」と、相談を受けた生徒会。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "最後はロボ研の部長がとんでもない誤解をして、話は大混乱のまま終わります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "ここでも中心にいるのは、こまろです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "1本目の目安箱から、4本目の体育倉庫まで、4話はこまろがかわいそうな目にあいながらも、そのたびにだれかが手を差しのべる回でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "たんも照井先輩も、こまろに対しては手加減する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "役に立つかどうかではなく、守りたい子として大事にされているのが、こまろなのだと考えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "エンディングのあとには、もう1つ短い場面が用意されていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "生徒会室で居眠りをする梅に、会長がまるで奥さんのような一言をかけ、合宿の話になると顔から湯気を出してしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "こまろと目安箱 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "ここで生徒会の温泉合宿が決まり、5話の1本目へとつながります。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "9b3f23934f488b2329e55843d718368b97eb510e81072fa6e22d5ab52d3ad5f7"
+}

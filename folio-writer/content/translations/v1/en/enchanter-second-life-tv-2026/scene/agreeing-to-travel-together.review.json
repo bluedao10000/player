@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/agreeing-to-travel-together",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "en",
+  "source_hash": "5f8122398c9e463106cfe4240d64188308b081deaa70b56c61c78fde2e03f904",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "雷恩第一次找到搭档",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "雷恩",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "7bdc2e2cecaaf2e5842791efedbad8f63f49ea257b9d1a7e7973e955ee305831"
+}

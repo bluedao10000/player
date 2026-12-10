@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/truth-reconciliation-and-dragon-battle",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "ko",
+  "source_hash": "1d084b27be057133059d141ad983168ccb27ed3b59025e9a6cbdcbb2c7f88638",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "莉莉取回记忆拔剑",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "莉莉",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "1e39f45404fe8b95930fe8eb5b7c50cb5519c7427f09b137849e1d816be7f9a9"
+}

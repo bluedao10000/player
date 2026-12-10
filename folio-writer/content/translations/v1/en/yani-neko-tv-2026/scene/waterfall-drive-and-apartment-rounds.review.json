@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/waterfall-drive-and-apartment-rounds",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "en",
+  "source_hash": "0fd191601b3cd854a94248f2c768c808cf9c588182cabed16ba3a88724758bf6",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "ニャーもイベントを楽しむにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "尼古喵递出包裹",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "尼古喵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "fb77ef7ba6595edcddff3c5d2365ff8a43562ccc278ff8ab5865515b369bfb62"
+}

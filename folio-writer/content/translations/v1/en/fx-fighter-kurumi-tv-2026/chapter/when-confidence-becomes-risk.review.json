@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "page": "chapter/when-confidence-becomes-risk",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "en",
+  "source_hash": "adc9d0e38ad5bf85ef6039ef0e7bcbed9f48d3588646dbd01849326672235d6f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/next_chapter/title",
+      "source": "止损危机中的久留美",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『FX戦士くるみちゃん』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "第1話で大きな含み損を抱えたくるみは、相場の反転に救われて利益確定します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『FX戦士くるみちゃん』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "その後およそ3か月、取引は順調。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『FX戦士くるみちゃん』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "負けて反省するどころか、「自分はやれる」という材料が増えていきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "レバレッジあるから大丈夫ぅ♪ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "初めてのFX取引で大きな含み損を抱えたくるみだったが、奇跡的に相場が反転し、利益確定に成功!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『FX戦士くるみちゃん』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "投資仲間の小金萌智子から、母も取引していた豪ドル円を勧められる流れも強烈です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『FX戦士くるみちゃん』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "母が2000万円を失った市場へ、今度は娘が「取り返せる側」として入っていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『FX戦士くるみちゃん』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "嫌な因果が綺麗につながりました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "レバレッジあるから大丈夫ぅ♪ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "それから約3ヶ月、着実に利益を積み上げたくるみは、大学の投資友達・小金萌智子から、母がかつて取引していた「豪ドル円」を勧められる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『FX戦士くるみちゃん』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "この瞬間が第2話の肝です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『FX戦士くるみちゃん』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "利益が出たから利確するのではなく、利益が出たからもっと欲しくなる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『FX戦士くるみちゃん』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ところが相場が逆へ向くと、今度は「戻るまで待ちたい」に変わる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『FX戦士くるみちゃん』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "上がっても閉じない、下がっても閉じない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『FX戦士くるみちゃん』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "萌智子から300万円を貸すという話が出ても危険ですが、くるみはさらに父が家に貯めていた300万円へ手を伸ばします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『FX戦士くるみちゃん』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ここでFXの問題が、口座内の数字から家族の信頼へ踏み込みました。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "f169c0d213a21a790c383e4108f11df9f267bb56525b7e71251e401a738e6e51"
+}

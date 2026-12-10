@@ -1,0 +1,25 @@
+{
+  "work": "fx-fighter-kurumi-tv-2026",
+  "page": "chapter/long-short-which-way",
+  "locale": "en",
+  "revision": 1,
+  "strings": {
+    "久留美再次挑战FX": "Kurumi Challenges FX Again",
+    "在父亲劝阻之后，くるみ一度想要离开FX，但她没能真正断开联系。芽吹初次交易获利后的两周里，继续向くるみ咨询，账户余额也顺利增加；这里的「FX口座」指用于进行FX交易、存放资金并显示余额的交易账户。随后，くるみ又被萌智子交付了教芽子FX的任务，因此她虽然想抽身，却仍被卷在交易判断和指导之中，最终没有彻底切断与FX的关系。": "After her father tries to stop her, Kurumi wants to walk away from FX for a while, but she cannot truly sever the connection. In the two weeks after Mebuki's first trade turns a profit, Mebuki keeps consulting Kurumi, and her account balance rises steadily; here, \"FX account\" means a trading account used for FX trading that holds funds and displays the balance. Then Moeko assigns Kurumi the job of teaching Meiko FX, so even though Kurumi wants out, she is still drawn into trading decisions and instruction, and in the end she never completely cuts her ties to FX.",
+    "芽子曾问くるみ，如果真的想辞掉，为什么不把账户解约。这个问题揭开了くるみ心里仍有留恋：她想离开FX，却没有把能重新开始的入口关掉。上一次她在极限处侥幸成功的经历还留在心里，所以每当自己的判断又一次命中，她都会动摇，忍不住想到如果自己也在交易就好了。": "Meiko once asked Kurumi why, if she really wanted to quit, she did not just close her account. The question exposed the attachment still in Kurumi's heart: she wanted to leave FX, but she had not shut the door that would let her start again. The memory of her last narrow, lucky success still lingered, so whenever her own call hit again, she wavered and could not help thinking that it would be nice if she were trading too.",
+    "くるみ一边指导芽子，一边看着交易不断成功。芽子顺利赚钱，くるみ却没有从中得到实际收益，只能看着对方凭自己的判断增加资金。她明明已经离开交易，却不断看见自己的判断可以带来利润；即使去寻找新的兴趣，脑中也摆脱不了行情，于是重新被FX吸引。": "As Kurumi coaches Meiko, she watches trade after trade succeed. Meiko makes money smoothly, while Kurumi gains nothing tangible from it and can only watch the other woman grow her funds on the calls Kurumi herself had given. She has supposedly left trading, yet she keeps seeing that her judgment can produce profits; even when she looks for new interests, she cannot get the market out of her head, and FX draws her back in.",
+    "福贺久留美再次选择挑战FX，是因为指导芽子的过程让她反复感受到自己的判断能够变成金钱。那份成功体验虽然没有给她带来一分钱，却足以让她再次动心；她也知道FX失败的可怕，但曾经尝到的成功感和“也许还能挽回”的期待，让父亲此前劝她停手的心意逐渐被她抛在脑后。后来，她被“另一个自己”指出FX口座里又有了钱，注意力便转向下一次交易，最终又回到了FX。": "Kurumi Fukuga chooses to challenge FX again because coaching Meiko repeatedly shows her that her own judgment can turn into money. That experience of success did not earn her a single yen, yet it was enough to stir her again; she knows how terrifying an FX loss can be, but the taste of success she once had and the hope that \"maybe I can still recover it\" gradually push her father's earlier plea for her to stop out of her mind. Later, when \"another self\" points out that there is money in her FX account again, her attention shifts to the next trade, and she ends up returning to FX.",
+    "另一边，やす子也被带回到这条线里。她曾因为上一次失败而一度辞掉FX，而这次剧情揭示她其实是芽子的熟人。随着这层关系出现，芽子的成功不只影响くるみ，也成了让やす子重新接近FX的契机。": "On the other side, Yasuko is pulled back into this storyline as well. She had once quit FX after her last failure, and this episode reveals that she is actually an acquaintance of Meiko. With that connection established, Meiko's success does not just affect Kurumi; it also becomes the catalyst that brings Yasuko back toward FX.",
+    "やす子听说芽子成功后，决定重新开始FX。她上一次交易虽然失败，但做法看起来相对稳健，并没有走向特别鲁莽的方向；可是当身边熟人赚到钱时，她很容易觉得自己也许也能赚钱。于是她以偏稳健的方式回到交易里，虽然不像くるみ那样凭势头去做大的胜负，但FX并不会因为手法稳健就保证获利，やす子也可能因此再次被卷入市场的起伏。": "After Yasuko hears that Meiko succeeded, she decides to start FX again. Her last trade ended in failure, but her approach looked relatively cautious and never veered into anything especially reckless; still, when someone close to her makes money, she easily starts thinking that maybe she can make money too. So she returns to trading in a fairly cautious way. She may not chase big wins or losses on momentum like Kurumi, but FX does not guarantee profits just because your approach is cautious, and Yasuko, too, could be swept up in the market's swings again.",
+    "第5集制作库提纲：仅依据官方 episodes.json 与独立指南页面中已取证内容，围绕くるみ在指导芽子期间被成功体验重新拉回 FX、やす子也因身边成功案例而复归的剧情动因与转折整理。": "Teaching a newcomer brings Kurumi back to forex when a trade goes her way. Seeing someone close to her succeed is enough to draw Yasuko back in too.",
+    "第 5 集": "Episode 5",
+    "第6集围绕芽吹在“超级投资大战”中的外汇交易展开：她无准备地遭遇经济指标发布，在希望与亏损之间越陷越深；同时安子和久留美的交易也呈现出不同风险。": "An economic release catches Mebuki unprepared in the Super Investment Battle. As she swings between hope and mounting losses, Yasuko and Kurumi face risks of their own.",
+    "第 6 集": "Episode 6",
+    "经济指标要注意！": "Watch Those Economic Releases!",
+    "待补证": "Pending verification",
+    "登场人物": "Characters",
+    "2026 · TV 动画": "2026 TV anime",
+    "福贺久留美从家里一场意外的亏损认识了外汇交易。多年以后，她坐到屏幕前，才真正面对数字波动带来的压力。": "Kurumi Fukuga learns about forex from an unexpected loss at home. It’s only years later, watching the numbers move on her own screen, that she feels what it costs to have money on the line.",
+    "FX战士久留美": "FX Fighter Kurumi-chan"
+  }
+}

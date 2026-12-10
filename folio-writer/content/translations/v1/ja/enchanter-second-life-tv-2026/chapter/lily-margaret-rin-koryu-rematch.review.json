@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "page": "chapter/lily-margaret-rin-koryu-rematch",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "ja",
+  "source_hash": "a8cc8cd068febf160537e5240fb655d82e05af1e3a746f4a27412d4675476bd6",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "莉莉决定再赴ガドレーザ",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "莉莉与玛格丽特的旧怨再燃",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "そこから続く今回は、リリィとマーガレットの間にある確執を描くお話となっていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "今回は話が話なだけに、OPで描かれている通りの真面目なファンタジー作品的な空気が強く出たお話となっていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "街に戻ったレインとリリィは、「皇帝の盾」の冒険者・マーガレットに出会う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "作中の描写も、かつての燐光竜との戦いの場面は、容赦なく人が死んでいく姿が描かれ、絵に力を入れているが故のシリアスさがしっかりと出ている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "また、リリィとマーガレットの間の因縁に絡む話もしっかりと進み、マーガレットからすれば一人逃げ帰ってきたリリィが許せず、リリィからすれば、自分がどうして生きているのかもわからないが故に、ひたすらにマーガ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "2年前、リリィとマーガレットの姉、その仲間たちは伝説の剣・レファイドを求めてガドレーザ・光竜の遺跡のクエストに挑んだが失敗。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "最終的にリリィはレインと共に燐光竜との戦いに再び赴くという話をマーガレットにしたため、彼女はそれを受け入れてくれはしたものの、その態度はわざとらしいぐらいの朗らかさ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "言葉は穏やかで、顔は笑っていても、明らかに底が見えない態度を見せるマーガレット。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "リリィから離れお茶を沸かす際の異常な火力からその本心が透けて見え、彼女が何を考えていたのかが明かされる流れは、ちょっとしたホラーのような様相でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "過去の真実を確かめるため、リリィはレインと共に再びガドレーザに挑むことを決意する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "裏にあるのはリリィに対する復讐心のみで、今の彼女は、かつてリリィがしたように仲間を裏切ることができるとまで語る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "最近の原作のお話からは想像もできないような昔の彼女を思い出させるお話となっていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "また、レインはレインで、S級冒険者であったリリィで勝てなかった燐光竜に自分が勝てるのか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "という不安を胸に抱えている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "その独特のノリでただの変人に見えることも多いレインですが、態度があれなだけで内面の繊細さをしっかりと持っているのが良いところ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "そんな彼の一面が良く見えるお話となっていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "と、これまでにないぐらいシリアスな空気で話が進んだ今回のお話ですが、最後の最後にレインがそれを一気にぶっ壊していくのが本作らしいところ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "姉や仲間を見捨てたとリリィを憎むマーガレットも、同行を希望するが――!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "最後の最後、前回のリリィの私服を馬鹿にできないようなCOOL DORAGONの奇抜な衣装をまとったレインの登場は、わかっていてもなかなか衝撃的。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "あれだけリリィを憎んで殺すことだけを考えていたマーガレットですらも、その装いについツッコミに回ってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "過去の真実を確かめるため、リリィはレインと共に再びガドレーザに挑むことを決意する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "レイン相手にリリィとマーガレットの二人が言いたい放題する状況となったうえ、そのままEDに突入と勢いのまま終わるというなかなかのラストを迎えることになりました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "この落差こそが本作の一番の魅力なのですが、映像がしっかり作られていることがそのあたりをより強調しているように思えますね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "そんな今回ですが、OP前のアバンにも小ネタが挟み込まれており、レインとリリィのじゃれ合いあが描かれる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "特に全体的にシリアスな空気で進むこのあたりのお話だからこそ、いつもの緩さを提供してくれるこのあたりのパートが、本作らしさを保ってくれていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "二年間引きこもってた仲間の謝罪に同行したら案外うさぎりんご出してくれたからもう許すってことだと思うんだ。 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "ちなみに、この冒頭の小ネタは単行本3巻のカバー裏の書下ろしのアニメ化となっており、相変わらずの力の入ったアニメ化を感じさせてきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "莉莉决定再赴ガドレーザ",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "d961bf1e124ee16fe1f0fc742173a964e0890e62c8c3ea5c5138049eb7dcf14e"
+}

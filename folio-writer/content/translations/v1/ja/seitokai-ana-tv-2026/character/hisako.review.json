@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "character/hisako",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "ja",
+  "source_hash": "2f62dbef1d06712a68afcef705c6440d00d46648ea34767cd06c98c8733ee06e",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "path": "/appearances/2/title",
+      "source": "泳池清扫与久别重逢",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/4/title",
+      "source": "生徒会合宿与照井先辈的秘密",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/character/name",
+      "source": "古都吹寿子",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "004b31ef1afa32a4accf002faec64cfcf1a64bf1837530bacc9596b035bcc56d"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/fx-reentry-after-success",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "ja",
+  "source_hash": "a84f838650a17b31852e1bb89aa67ffc9ba1536165b7ec3d185e4d32db0c7005",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "ロング？ショート？どっちにする？",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "福贺久留美",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "78c9476f823b1be7aa7317ea25156c290ca5b88f1239275fbaff86744db26c92"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/magic-vision-report",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "ko",
+  "source_hash": "d7102243aed795eef99e9c297c047e35f48b39cbc7c410c2c976316bbd62abd0",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene/title",
+      "source": "镜头前的康复消息",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "fc225434ba9c2be3d4936a89c001fba29c05bf7a2f351907359d49c21009d945"
+}

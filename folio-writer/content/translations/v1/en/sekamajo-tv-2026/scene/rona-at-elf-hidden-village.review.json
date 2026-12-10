@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/rona-at-elf-hidden-village",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "sekamajo-tv-2026",
+  "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
+  "locale": "en",
+  "source_hash": "86e76a5181231ed62690c50d65cb3ae2837bf082aa9b7d21342222698d9dd4ad",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "阻止野望",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗娜",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "e2b1a0297588c82b837e5b0e977357ba38b683d0bcb428a687e1802fc1657aee"
+}
