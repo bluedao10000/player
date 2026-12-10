@@ -1,0 +1,118 @@
+-- name: Web3LockCreate
+SELECT pg_advisory_xact_lock(hashtextextended($1,873))
+
+-- name: Web3ByRequest
+SELECT id,plan,fiat_minor::text,token_units::text,token_decimals,
+ chain_id,token,payer,treasury,confirmations,credits,term_hours,created_at,expires_at
+ FROM web3_payment_orders WHERE reader_id=$1 AND request_id=$2
+
+-- name: Web3WalletOwned
+SELECT EXISTS(SELECT FROM reader_wallets WHERE reader_id=$1 AND address=$2)
+
+-- name: Web3Create
+WITH stamp AS (SELECT clock_timestamp() AS at)
+INSERT INTO web3_payment_orders(reader_id,request_id,plan,fiat_minor,token_units,token_decimals,
+ chain_id,token,payer,treasury,confirmations,credits,term_hours,created_at,expires_at)
+SELECT $1,$2,p.id,$4,$4::bigint*10000,6,$5,$6,$7,$8,$9,p.credits,720,at,at+make_interval(secs=>$10)
+FROM stamp,reader_plans p WHERE p.id=$3 AND p.credits>0
+ AND NOT EXISTS(SELECT FROM web3_payment_orders WHERE chain_id=$5 AND payer=$7 AND treasury=$8 AND expires_at>at)
+RETURNING id,plan,fiat_minor::text,token_units::text,token_decimals,
+ chain_id,token,payer,treasury,confirmations,credits,term_hours,created_at,expires_at
+
+-- name: Web3ByID
+SELECT id,plan,fiat_minor::text,token_units::text,token_decimals,
+ chain_id,token,payer,treasury,confirmations,credits,term_hours,created_at,expires_at
+ FROM web3_payment_orders WHERE reader_id=$1 AND id=$2
+
+-- name: Web3Attempts
+SELECT coalesce(jsonb_agg(jsonb_build_object('tx_hash',tx_hash,'status',status,'evidence',evidence)
+ ORDER BY tx_hash),'[]')
+FROM web3_payment_attempts WHERE order_id=$1
+
+-- name: Web3History
+SELECT coalesce(jsonb_agg(jsonb_build_object(
+ 'id',o.id,'plan',o.plan,'fiat_currency','USD','fiat_minor',o.fiat_minor::text,'token_units',o.token_units::text,
+ 'token_decimals',o.token_decimals,'token',o.token,'chain_id',o.chain_id,'payer',o.payer,'treasury',o.treasury,
+ 'confirmations',o.confirmations,'credits',o.credits,'term_hours',o.term_hours,
+ 'created_at',o.created_at,'expires_at',o.expires_at,'starts_at',g.starts_at,'ends_at',g.ends_at,'attempts',
+ (SELECT coalesce(jsonb_agg(jsonb_build_object('tx_hash',a.tx_hash,'status',a.status,'evidence',a.evidence)
+  ORDER BY a.tx_hash),'[]') FROM web3_payment_attempts a WHERE a.order_id=o.id))
+ ORDER BY o.created_at DESC,o.id DESC),'[]')
+FROM (SELECT id,plan,fiat_minor,token_units,token_decimals,token,chain_id,payer,treasury,
+ confirmations,credits,term_hours,created_at,expires_at FROM web3_payment_orders
+ WHERE reader_id=$1 ORDER BY created_at DESC,id DESC LIMIT 20) o
+LEFT JOIN web3_membership_grants g ON g.order_id=o.id
+
+-- name: Web3OrderChain
+SELECT chain_id FROM web3_payment_orders WHERE reader_id=$1 AND id=$2
+
+-- name: Web3LockOrder
+SELECT pg_advisory_xact_lock(hashtextextended($1,874))
+
+-- name: Web3Submit
+INSERT INTO web3_payment_attempts(chain_id,tx_hash,order_id)
+ SELECT $1,$2,$3 WHERE (SELECT count(*) FROM web3_payment_attempts WHERE order_id=$3)<5
+ AND NOT EXISTS(SELECT FROM web3_payment_attempts WHERE order_id=$3 AND status='verified')
+ ON CONFLICT DO NOTHING
+
+-- name: Web3AttemptExists
+SELECT EXISTS(SELECT FROM web3_payment_attempts WHERE order_id=$1 AND chain_id=$2 AND tx_hash=$3)
+
+-- name: Web3Lease
+WITH target AS (
+ SELECT a.chain_id,a.tx_hash,a.order_id FROM web3_payment_attempts a
+ WHERE a.next_check<=now() AND a.status IN ('pending','confirming','reorganized') AND a.chain_id=ANY($1::bigint[])
+ ORDER BY a.next_check,a.order_id,a.tx_hash LIMIT 1 FOR UPDATE SKIP LOCKED
+), claim AS (
+ UPDATE web3_payment_attempts a SET next_check=now()+interval '2 minutes',lease=gen_random_uuid()
+ FROM target t WHERE (a.chain_id,a.tx_hash,a.order_id)=(t.chain_id,t.tx_hash,t.order_id)
+ RETURNING a.chain_id,a.tx_hash,a.order_id,a.lease,a.status,a.checks
+)
+SELECT c.chain_id,c.tx_hash,c.order_id,c.lease,c.status,c.checks,o.payer,o.treasury,o.token_units::text,
+ o.created_at,o.expires_at,o.confirmations,o.reader_id
+FROM claim c JOIN web3_payment_orders o ON o.id=c.order_id
+
+-- name: Web3LockHash
+SELECT pg_advisory_xact_lock(hashtextextended($1,875))
+
+-- name: Web3AlreadyVerified
+SELECT EXISTS(SELECT FROM web3_payment_attempts
+ WHERE status='verified' AND (order_id=$1 OR (chain_id=$2 AND tx_hash=$3)))
+
+-- name: Web3SaveObservation
+UPDATE web3_payment_attempts SET status=$5,evidence=coalesce($6::jsonb,evidence),checks=checks+1,
+ next_check=now()+make_interval(secs=>$7),lease=NULL
+WHERE order_id=$1 AND chain_id=$2 AND tx_hash=$3 AND lease=$4 AND next_check>clock_timestamp()
+
+-- name: Web3Event
+INSERT INTO web3_payment_events(order_id,chain_id,tx_hash,status,evidence) VALUES($1,$2,$3,$4,$5)
+
+-- name: Web3Grant
+WITH term AS (
+ SELECT greatest(clock_timestamp(),max(ends_at)) AS starts_at
+ FROM (
+  SELECT ends_at FROM web3_membership_grants WHERE reader_id=$2 AND chain_id=$3
+  UNION ALL
+  SELECT ends_at FROM reader_paid_periods WHERE reader_id=$2 AND $3=8453
+  UNION ALL
+  SELECT plan_until FROM reader_identities WHERE id=$2 AND $3=8453 AND plan<>'free' AND plan_until>now()
+ ) paid
+)
+INSERT INTO web3_membership_grants(order_id,reader_id,chain_id,tx_hash,plan,credits,starts_at,ends_at)
+SELECT o.id,o.reader_id,o.chain_id,$4,o.plan,o.credits,t.starts_at,t.starts_at+o.term_hours*interval '1 hour'
+FROM web3_payment_orders o CROSS JOIN term t WHERE o.id=$1 AND o.reader_id=$2 AND o.chain_id=$3
+
+-- name: GlobalPlanSummary
+SELECT jsonb_build_object('periodStart',period_start,'periodEnd',period_end,'plan',plan,'credits',credits,
+ 'usedMicro',coalesce((SELECT sum(microcredits) FROM reader_credit_usage WHERE reader_id=m.reader_id AND period_start=m.period_start),0),
+ 'creditUsage',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',operation_id,'microcredits',microcredits,
+    'reason',reason,'recordedAt',recorded_at) ORDER BY recorded_at DESC,operation_id DESC),'[]')
+    FROM reader_credit_usage WHERE reader_id=m.reader_id AND period_start=m.period_start),
+ 'wallets',ARRAY(SELECT address FROM reader_wallets WHERE reader_id=m.reader_id ORDER BY created_at,address))
+FROM global_reader_memberships m WHERE reader_id=$1 AND m.chain_id=$2
+
+-- name: Web3OfferCredits
+SELECT id,credits FROM reader_plans WHERE id IN ('plus','pro') AND credits>0 ORDER BY id
+
+-- name: Web3OrderTerm
+SELECT starts_at,ends_at FROM web3_membership_grants WHERE order_id=$1

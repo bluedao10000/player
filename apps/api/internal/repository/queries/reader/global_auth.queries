@@ -1,0 +1,93 @@
+-- name: LockGoogleIssuer
+SELECT pg_advisory_xact_lock(82045200)
+
+-- name: PurgeGoogleFlows
+DELETE FROM google_oauth_flows WHERE expires_at<=now()
+
+-- name: IssueGoogleFlow
+INSERT INTO google_oauth_flows(state_digest,proof_digest,nonce,verifier,locale,return_to,expires_at)
+SELECT $1,$2,$3,$4,$5,$6,now()+interval '10 minutes'
+WHERE (SELECT count(*) FROM google_oauth_flows)<1000
+
+-- name: ConsumeGoogleFlow
+DELETE FROM google_oauth_flows WHERE state_digest=$1 AND proof_digest=$2 AND expires_at>now()
+RETURNING nonce,verifier,locale,return_to
+
+-- name: LockGoogleSubject
+SELECT pg_advisory_xact_lock(hashtextextended($1,82045200))
+
+-- name: FindGoogleReader
+SELECT id FROM reader_identities WHERE google_sub=$1 FOR UPDATE
+
+-- name: CreateGoogleReader
+INSERT INTO reader_identities(email,google_sub,google_verified_email) VALUES($1,$2,$1)
+ON CONFLICT DO NOTHING RETURNING id
+
+-- name: FindGoogleEmailOwner
+SELECT id,coalesce(google_sub,'') FROM reader_identities WHERE email=$1 FOR UPDATE
+
+-- name: BindGoogleReader
+UPDATE reader_identities SET google_sub=$2,google_verified_email=$3
+WHERE id=$1 AND google_sub IS NULL AND email=$3
+
+-- name: PurgeGoogleContinuations
+DELETE FROM google_email_continuations WHERE expires_at<=now()
+
+-- name: IssueGoogleContinuation
+INSERT INTO google_email_continuations(proof_digest,google_sub,email,otp_digest,expires_at)
+VALUES($1,$2,$3,$4,now()+interval '5 minutes')
+
+-- name: GoogleContinuation
+SELECT google_sub,email,otp_digest FROM google_email_continuations WHERE proof_digest=$1 AND expires_at>now()
+
+-- name: ConsumeGoogleContinuation
+DELETE FROM google_email_continuations WHERE proof_digest=$1 AND expires_at>now()
+
+-- name: AttemptGoogleCode
+UPDATE reader_email_codes SET attempts=attempts+1
+WHERE email=$1 AND digest=$2 AND attempts<5 AND issued_at>now()-interval '5 minutes' RETURNING digest
+
+-- name: LockWalletIssuer
+SELECT pg_advisory_xact_lock(82045186)
+
+-- name: PurgeWalletChallenges
+DELETE FROM wallet_challenges WHERE expires_at<=now()
+
+-- name: IssueWalletChallenge
+INSERT INTO wallet_challenges(nonce,address,origin,chain_id,issued_at,expires_at,reader_id,proof_digest)
+SELECT $1,$2,$3,$4,$5,$6,NULLIF($7,'')::uuid,$8
+WHERE (SELECT count(*) FROM wallet_challenges WHERE address=$2 AND issued_at>now()-interval '1 minute')<5
+AND (SELECT count(*) FROM wallet_challenges WHERE issued_at>now()-interval '1 minute')<100
+
+-- name: WalletChallenge
+SELECT address,origin,chain_id,issued_at,expires_at,coalesce(reader_id::text,'') FROM wallet_challenges
+WHERE nonce=$1 AND proof_digest=$2 AND consumed_at IS NULL AND issued_at<=now() AND expires_at>now()
+
+-- name: ConsumeWalletChallenge
+UPDATE wallet_challenges SET consumed_at=now()
+WHERE nonce=$1 AND proof_digest=$2 AND consumed_at IS NULL AND issued_at<=now() AND expires_at>now()
+
+-- name: LockWalletIdentity
+SELECT pg_advisory_xact_lock(hashtextextended($1,82045186))
+
+-- name: FindWalletReader
+SELECT reader_id FROM reader_wallets WHERE address=$1
+
+-- name: CreateWalletReader
+INSERT INTO reader_identities(email) VALUES(NULL) RETURNING id
+
+-- name: BindWalletReader
+INSERT INTO reader_wallets(address,reader_id) VALUES($1,$2)
+
+-- name: WalletEvent
+INSERT INTO reader_wallet_events(reader_id,address,action) VALUES($1,$2,$3)
+
+-- name: UnlinkWalletReader
+DELETE FROM reader_wallets w USING reader_identities r
+WHERE w.reader_id=r.id AND r.id=$1 AND w.address=$2 AND (
+ r.email IS NOT NULL OR ($3::boolean AND r.google_sub IS NOT NULL)
+ OR EXISTS (SELECT FROM reader_wallets x WHERE x.reader_id=r.id AND x.address<>w.address)
+)
+
+-- name: RevokeOtherReaderSessions
+DELETE FROM reader_sessions WHERE reader_id=$1 AND digest<>$2

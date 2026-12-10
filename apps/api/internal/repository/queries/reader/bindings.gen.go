@@ -67,6 +67,40 @@ var (
 	GoPruneExplorationEvents = exploration_runtimeQueries["GoPruneExplorationEvents"]
 )
 
+//go:embed global_auth.queries
+var global_authSource string
+
+var global_authQueries = resources.Statements(global_authSource)
+
+var (
+	LockGoogleIssuer          = global_authQueries["LockGoogleIssuer"]
+	PurgeGoogleFlows          = global_authQueries["PurgeGoogleFlows"]
+	IssueGoogleFlow           = global_authQueries["IssueGoogleFlow"]
+	ConsumeGoogleFlow         = global_authQueries["ConsumeGoogleFlow"]
+	LockGoogleSubject         = global_authQueries["LockGoogleSubject"]
+	FindGoogleReader          = global_authQueries["FindGoogleReader"]
+	CreateGoogleReader        = global_authQueries["CreateGoogleReader"]
+	FindGoogleEmailOwner      = global_authQueries["FindGoogleEmailOwner"]
+	BindGoogleReader          = global_authQueries["BindGoogleReader"]
+	PurgeGoogleContinuations  = global_authQueries["PurgeGoogleContinuations"]
+	IssueGoogleContinuation   = global_authQueries["IssueGoogleContinuation"]
+	GoogleContinuation        = global_authQueries["GoogleContinuation"]
+	ConsumeGoogleContinuation = global_authQueries["ConsumeGoogleContinuation"]
+	AttemptGoogleCode         = global_authQueries["AttemptGoogleCode"]
+	LockWalletIssuer          = global_authQueries["LockWalletIssuer"]
+	PurgeWalletChallenges     = global_authQueries["PurgeWalletChallenges"]
+	IssueWalletChallenge      = global_authQueries["IssueWalletChallenge"]
+	WalletChallenge           = global_authQueries["WalletChallenge"]
+	ConsumeWalletChallenge    = global_authQueries["ConsumeWalletChallenge"]
+	LockWalletIdentity        = global_authQueries["LockWalletIdentity"]
+	FindWalletReader          = global_authQueries["FindWalletReader"]
+	CreateWalletReader        = global_authQueries["CreateWalletReader"]
+	BindWalletReader          = global_authQueries["BindWalletReader"]
+	WalletEvent               = global_authQueries["WalletEvent"]
+	UnlinkWalletReader        = global_authQueries["UnlinkWalletReader"]
+	RevokeOtherReaderSessions = global_authQueries["RevokeOtherReaderSessions"]
+)
+
 //go:embed growth.queries
 var growthSource string
 
@@ -83,11 +117,14 @@ var librarySource string
 var libraryQueries = resources.Statements(librarySource)
 
 var (
-	DeleteBookmark = libraryQueries["DeleteBookmark"]
-	SavePosition   = libraryQueries["SavePosition"]
-	SaveBookmark   = libraryQueries["SaveBookmark"]
-	State          = libraryQueries["State"]
-	ChooseImport   = libraryQueries["ChooseImport"]
+	DeleteBookmark     = libraryQueries["DeleteBookmark"]
+	SavePosition       = libraryQueries["SavePosition"]
+	SaveBookmark       = libraryQueries["SaveBookmark"]
+	State              = libraryQueries["State"]
+	ChooseImport       = libraryQueries["ChooseImport"]
+	GlobalState        = libraryQueries["GlobalState"]
+	SaveGlobalBookmark = libraryQueries["SaveGlobalBookmark"]
+	HasBookmark        = libraryQueries["HasBookmark"]
 )
 
 //go:embed native.queries
@@ -125,9 +162,11 @@ var quotaSource string
 var quotaQueries = resources.Statements(quotaSource)
 
 var (
-	ReaderAIQuota      = quotaQueries["ReaderAIQuota"]
-	UseReaderAITurn    = quotaQueries["UseReaderAITurn"]
-	ReaderCreditPeriod = quotaQueries["ReaderCreditPeriod"]
+	ReaderAIQuota            = quotaQueries["ReaderAIQuota"]
+	UseReaderAITurn          = quotaQueries["UseReaderAITurn"]
+	ReaderCreditPeriod       = quotaQueries["ReaderCreditPeriod"]
+	GlobalReaderCreditPeriod = quotaQueries["GlobalReaderCreditPeriod"]
+	GlobalReaderAIQuota      = quotaQueries["GlobalReaderAIQuota"]
 )
 
 //go:embed wechat.queries

@@ -123,6 +123,25 @@ var (
 	SceneJobDiagnostic                   = exploration_runtimeQueries["SceneJobDiagnostic"]
 )
 
+//go:embed global_reader.queries
+var global_readerSource string
+
+var global_readerQueries = resources.Statements(global_readerSource)
+
+var (
+	RemoveGlobalReaderMigration   = global_readerQueries["RemoveGlobalReaderMigration"]
+	GlobalReaderLegacyPermissions = global_readerQueries["GlobalReaderLegacyPermissions"]
+	GlobalReaderMigrationPresent  = global_readerQueries["GlobalReaderMigrationPresent"]
+	GlobalReaderLegacyEmail       = global_readerQueries["GlobalReaderLegacyEmail"]
+	GlobalReaderSessionMatches    = global_readerQueries["GlobalReaderSessionMatches"]
+	GlobalReaderTryReprice        = global_readerQueries["GlobalReaderTryReprice"]
+	GlobalReaderTryAdminPlan      = global_readerQueries["GlobalReaderTryAdminPlan"]
+	GlobalReaderTryDeleteGrant    = global_readerQueries["GlobalReaderTryDeleteGrant"]
+	GlobalReaderPrepareOldOrder   = global_readerQueries["GlobalReaderPrepareOldOrder"]
+	GlobalReaderGrantCount        = global_readerQueries["GlobalReaderGrantCount"]
+	GlobalReaderUsage             = global_readerQueries["GlobalReaderUsage"]
+)
+
 //go:embed growth.queries
 var growthSource string
 

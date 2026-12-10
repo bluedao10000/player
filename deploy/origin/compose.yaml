@@ -37,6 +37,27 @@ services:
       FOLIO_READER_AI_QUOTA: ${FOLIO_READER_AI_QUOTA:-disabled}
       FOLIO_EXPLORATION_STREAM_ENABLED: ${FOLIO_EXPLORATION_STREAM_ENABLED:-1}
       FOLIO_EXPLORATION_SLOTS: ${FOLIO_EXPLORATION_SLOTS:-4}
+      # Google and wallet use the public global HTTPS origin. The Go HTTP
+      # clients honor OVERSEAS_PROXY_URL from READER_ENV_FILE.
+      GLOBAL_SITE_URL: ${GLOBAL_SITE_URL-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET-}
+      WALLET_CHAIN_ID: ${WALLET_CHAIN_ID-}
+      WEB3_PAYMENT_ENABLED: ${WEB3_PAYMENT_ENABLED-}
+      # Use sepolia-sandbox only against a dedicated staging reader database.
+      WEB3_MEMBERSHIP_MODE: ${WEB3_MEMBERSHIP_MODE-}
+      TREASURY_ADDRESS: ${TREASURY_ADDRESS-}
+      WALLET_RPC_URL: ${WALLET_RPC_URL-}
+      WALLET_RPC_FALLBACK_URL: ${WALLET_RPC_FALLBACK_URL-}
+      WEB3_PLUS_USD_MINOR: ${WEB3_PLUS_USD_MINOR-}
+      WEB3_PRO_USD_MINOR: ${WEB3_PRO_USD_MINOR-}
+      PAYMENT_CONFIRMATIONS: ${PAYMENT_CONFIRMATIONS-}
+      PAYMENT_ORDER_TTL: ${PAYMENT_ORDER_TTL-}
+      # Retain old-chain verification endpoints when changing the offer chain.
+      WEB3_BASE_MAINNET_RPC_URL: ${WEB3_BASE_MAINNET_RPC_URL-}
+      WEB3_BASE_MAINNET_RPC_URL_FALLBACK: ${WEB3_BASE_MAINNET_RPC_URL_FALLBACK-}
+      WEB3_BASE_SEPOLIA_RPC_URL: ${WEB3_BASE_SEPOLIA_RPC_URL-}
+      WEB3_BASE_SEPOLIA_RPC_URL_FALLBACK: ${WEB3_BASE_SEPOLIA_RPC_URL_FALLBACK-}
       PGDATABASE: ${READER_DB:?required}
       PGUSER: ${READER_USER:?required}
     depends_on:
@@ -53,6 +74,10 @@ services:
     restart: unless-stopped
     environment:
       KNOWLEDGE_API_URL: http://api:4311
+      # The global Worker presents the same secret over HTTPS.
+      GLOBAL_RELAY_SECRET: ${GLOBAL_RELAY_SECRET-}
+      GLOBAL_RELAY_PREVIOUS_SECRET: ${GLOBAL_RELAY_PREVIOUS_SECRET-}
+      GLOBAL_SITE_URL: ${GLOBAL_SITE_URL-}
       READER_PUBLIC_ORIGIN: "https://${PUBLIC_HOST:?public content hostname required}"
       READER_API_TRUSTED_PROXY_IP: ${ORIGIN_EDGE_BRIDGE_IP:?Mesh connector address on dedicated edge bridge}
       FOLIO_R2_IMAGES: ${FOLIO_R2_IMAGES:-0}

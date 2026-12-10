@@ -82,6 +82,9 @@ var readerPositionLanguagesSchema string
 //go:embed 089_exploration_response_locale.sql
 var explorationResponseLocaleSchema string
 
+//go:embed 090_global_reader.sql
+var globalReaderSchema string
+
 func executeSQL(statement string) func(*gorm.DB) error {
 	return func(tx *gorm.DB) error { return tx.Exec(statement).Error }
 }
@@ -147,6 +150,7 @@ func versions() []migration {
 		migration{"087.sql", executeSQL(companionMediaBackfillSchema)},
 		migration{"088.sql", executeSQL(readerPositionLanguagesSchema)},
 		migration{"089.sql", executeSQL(explorationResponseLocaleSchema)},
+		migration{"090.sql", executeSQL(globalReaderSchema)},
 	)
 }
 

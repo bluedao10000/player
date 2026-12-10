@@ -22,6 +22,7 @@ import (
 	"anime-agent/api/internal/router"
 	"anime-agent/api/internal/service/aiprovider"
 	"anime-agent/api/internal/service/modelusage"
+	"anime-agent/api/internal/service/payment"
 )
 
 // Keep the retention task in the API process that owns the reader database.
@@ -83,8 +84,16 @@ func run() error {
 		defer close(scenesDone)
 		reader.ResumeStoryScenes(cleanup, db, agents)
 	}()
+	verifierDone := make(chan struct{})
+	go func() {
+		defer close(verifierDone)
+		payment.New(db).Run(cleanup, func(err error) {
+			logger.Warn("USDC payment verification", zap.Error(err))
+		})
+	}()
 	defer func() {
 		stop()
+		<-verifierDone
 		<-runtimeDone
 		<-scenesDone
 	}()

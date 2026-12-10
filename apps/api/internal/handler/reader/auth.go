@@ -10,6 +10,7 @@ import (
 	"math/big"
 	"net/http"
 	"net/mail"
+	"os"
 	"strings"
 
 	"github.com/gin-gonic/gin"
@@ -21,13 +22,20 @@ import (
 	"anime-agent/api/internal/config"
 	"anime-agent/api/internal/handler/billing"
 	queries "anime-agent/api/internal/repository/queries/reader"
+	"anime-agent/api/internal/service/payment"
 	mailer "anime-agent/api/internal/service/reader"
 )
 
 type service struct {
-	db      *pgxpool.Pool
-	runtime *ExplorationRuntime
-	agents  config.AgentSettings
+	db             *pgxpool.Pool
+	runtime        *ExplorationRuntime
+	agents         config.AgentSettings
+	google         googleProvider
+	wallet         walletConfig
+	sepoliaSandbox bool
+	payments       *payment.Engine
+	mailReady      func() bool
+	sendCode       func(context.Context, string, string) error
 }
 
 func Routes(r *gin.Engine, db *pgxpool.Pool, runtime ...*ExplorationRuntime) {
@@ -36,7 +44,16 @@ func Routes(r *gin.Engine, db *pgxpool.Pool, runtime ...*ExplorationRuntime) {
 }
 
 func RoutesWithAgents(r *gin.Engine, db *pgxpool.Pool, agents config.AgentSettings, runtime ...*ExplorationRuntime) {
-	s := service{db: db, agents: agents}
+	s := service{db: db, agents: agents, payments: payment.New(db), mailReady: mailer.MailConfigured, sendCode: mailer.SendLoginCode}
+	if google := mailer.GoogleConfiguration(); google != nil {
+		s.google = google
+	}
+	s.wallet, _ = walletConfiguration()
+	s.sepoliaSandbox = os.Getenv("WEB3_MEMBERSHIP_MODE") == "sepolia-sandbox" && s.wallet.chain == mailer.BaseSepolia
+	s.routes(r, runtime...)
+}
+
+func (s service) routes(r *gin.Engine, runtime ...*ExplorationRuntime) {
 	if len(runtime) > 0 {
 		s.runtime = runtime[0]
 	}
@@ -44,25 +61,27 @@ func RoutesWithAgents(r *gin.Engine, db *pgxpool.Pool, agents config.AgentSettin
 		c.Header("Cache-Control", "private, no-store")
 		c.Header("X-Robots-Tag", "noindex")
 		c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 512<<10)
-	})
+	}, s.globalContext)
 	g.POST("/analytics", s.analytics)
 	g.GET("/companion-art/:asset/:variant", s.companionArt)
 	g.POST("/code", s.issue)
 	g.POST("/verify", s.verify)
-	g.GET("/methods", func(c *gin.Context) { c.JSON(200, gin.H{"wechat": wechatEnabled()}) })
+	g.GET("/methods", s.methods)
+	s.globalAuth(g)
 	g.POST("/wechat/start", s.startWechat)
 	g.POST("/wechat/finish", s.finishWechat)
 	g.GET("/native/challenge", s.appleChallenge)
 	g.POST("/native/apple", s.nativeApple)
 	g.POST("/native/wechat", s.nativeWechat)
-	g.POST("/native/store/notifications", billing.StoreNotifications(db))
+	g.POST("/native/store/notifications", billing.StoreNotifications(s.db))
+	s.globalAccount(g.Group("", globalOnly, s.authenticate))
 	g.Use(s.authenticate)
 	g.POST("/companion-exposure", s.companionExposure)
 	s.explorationRoutes(g)
-	g.POST("/native/store/receipt", billing.StoreReceipt(db))
+	g.POST("/native/store/receipt", billing.StoreReceipt(s.db))
 	g.POST("/native/link/apple", s.nativeApple)
 	g.POST("/native/link/wechat", s.nativeWechat)
-	billing.PlanRoutes(g, db)
+	billing.PlanRoutes(g, s.db, s.globalMembership)
 	g.POST("/wechat/link", s.startWechat)
 	g.POST("/email/link", s.verify)
 	g.GET("/state", s.state)
@@ -88,13 +107,52 @@ func identity(c *gin.Context) (string, string, bool) {
 }
 
 func normalizedEmail(c *gin.Context, address string) (string, bool) {
-	email := strings.ToLower(strings.TrimSpace(address))
-	addr, err := mail.ParseAddress(email)
-	if err != nil || addr.Address != email || len(email) > 254 || strings.ContainsAny(email, "\r\n") {
+	email, ok := parseEmail(address)
+	if !ok {
 		fail(c, 400, "邮箱格式不正确。")
 		return "", false
 	}
 	return email, true
+}
+
+var errCodeLimited = errors.New("cooldown")
+
+func generateCode() (string, []byte, error) {
+	number, err := rand.Int(rand.Reader, big.NewInt(1000000))
+	if err != nil {
+		return "", nil, err
+	}
+	code := fmt.Sprintf("%06d", number.Int64())
+	hash, err := bcrypt.GenerateFromPassword([]byte(code), bcrypt.DefaultCost)
+	return code, hash, err
+}
+
+func reserveCode(ctx context.Context, tx pgx.Tx, email string, hash []byte) error {
+	// Serialize reservations so cooldowns and the shared mail budget hold across replicas.
+	if _, err := tx.Exec(ctx, queries.LockCodeIssuer); err != nil {
+		return err
+	}
+	if _, err := tx.Exec(ctx, queries.PurgeOldCodes); err != nil {
+		return err
+	}
+	var busy bool
+	if err := tx.QueryRow(ctx, queries.CodeQuotaReached).Scan(&busy); err != nil {
+		return err
+	}
+	if busy {
+		return errCodeLimited
+	}
+	tag, err := tx.Exec(ctx, queries.IssueCode, email, hash)
+	if err == nil && tag.RowsAffected() == 0 {
+		return errCodeLimited
+	}
+	return err
+}
+
+func parseEmail(address string) (string, bool) {
+	email := strings.ToLower(strings.TrimSpace(address))
+	addr, err := mail.ParseAddress(email)
+	return email, err == nil && addr.Address == email && len(email) <= 254 && !strings.ContainsAny(email, "\r\n")
 }
 
 func (s service) issue(c *gin.Context) {
@@ -107,40 +165,13 @@ func (s service) issue(c *gin.Context) {
 		return
 	}
 	ctx := c.Request.Context()
-	number, err := rand.Int(rand.Reader, big.NewInt(1000000))
+	code, hash, err := generateCode()
 	if err != nil {
 		unavailable(c)
 		return
 	}
-	code := fmt.Sprintf("%06d", number.Int64())
-	hash, err := bcrypt.GenerateFromPassword([]byte(code), bcrypt.DefaultCost)
-	if err != nil {
-		unavailable(c)
-		return
-	}
-	limited := errors.New("cooldown")
-	err = pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
-		// Serialize reservations so cooldowns and the shared mail budget hold across replicas.
-		if _, err := tx.Exec(ctx, queries.LockCodeIssuer); err != nil {
-			return err
-		}
-		if _, err := tx.Exec(ctx, queries.PurgeOldCodes); err != nil {
-			return err
-		}
-		var busy bool
-		if err := tx.QueryRow(ctx, queries.CodeQuotaReached).Scan(&busy); err != nil {
-			return err
-		}
-		if busy {
-			return limited
-		}
-		tag, err := tx.Exec(ctx, queries.IssueCode, email, hash)
-		if err == nil && tag.RowsAffected() == 0 {
-			return limited
-		}
-		return err
-	})
-	if errors.Is(err, limited) {
+	err = pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error { return reserveCode(ctx, tx, email, hash) })
+	if errors.Is(err, errCodeLimited) {
 		c.Header("Retry-After", "60")
 		fail(c, 429, "请稍后再获取验证码。")
 		return
@@ -233,22 +264,32 @@ func randomToken() (string, error) {
 	return hex.EncodeToString(raw), err
 }
 
+func tokenDigest(token string) []byte {
+	digest := sha256.Sum256([]byte(token))
+	return digest[:]
+}
+
 func newSession(ctx context.Context, tx pgx.Tx, id string) (string, error) {
 	token, err := randomToken()
 	if err != nil {
 		return "", err
 	}
-	digest := sha256.Sum256([]byte(token))
+	digest := tokenDigest(token)
 	if _, err = tx.Exec(ctx, queries.PurgeSessions); err != nil {
 		return "", err
 	}
-	_, err = tx.Exec(ctx, queries.CreateSession, digest[:], id)
+	_, err = tx.Exec(ctx, queries.CreateSession, digest, id)
 	return token, err
 }
 
-func (s service) authenticate(c *gin.Context) {
+func bearer(c *gin.Context) (string, bool) {
 	token, ok := strings.CutPrefix(c.GetHeader("Authorization"), "Bearer ")
-	if !ok || len(token) != 64 {
+	return token, ok && len(token) == 64
+}
+
+func (s service) authenticate(c *gin.Context) {
+	token, ok := bearer(c)
+	if !ok {
 		fail(c, 401, "请先登录。")
 		return
 	}
