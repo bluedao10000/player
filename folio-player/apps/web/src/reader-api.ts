@@ -6,6 +6,7 @@ import { readerAuthPrefix } from './features/reader/auth-path.server'
 import { authRequest } from './features/reader/proxy.server'
 import { billingNotification } from './features/reader/billing.server'
 import { iosAccountRequest } from './features/reader/ios-account.server'
+import { appleAppSiteAssociation, associationPaths, privacyPolicyResponse } from './features/legal/mobile-public.server'
 import { landing } from './features/seo/landing.server'
 import { robots, sitemap } from './features/seo/sitemap.server'
 
@@ -21,18 +22,9 @@ async function dispatch(request: ServerRequest): Promise<Response> {
   if (pathname === '/' || /^\/(?:works|characters|stories)\/?$/.test(pathname) || /^\/(?:work|story|character)\//.test(pathname))
     return read ? landing(new URL(request.url)) : allowed('GET, HEAD')
   if (pathname === '/healthz') return read ? new Response('ok\n') : allowed('GET, HEAD')
-  if (pathname === '/privacy-policy') {
-    if (!read) return allowed('GET, HEAD')
-    const policy = URL.canParse(process.env.PRIVACY_POLICY_URL ?? '')
-      ? new URL(process.env.PRIVACY_POLICY_URL!) : null
-    if (!policy || policy.protocol !== 'https:' || policy.username || policy.password ||
-      policy.pathname.replace(/\/+$/, '') === pathname && policy.host === new URL(request.url).host) {
-      return new Response('隐私政策暂不可用。', {
-        status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
-      })
-    }
-    return new Response(null, { status: 302, headers: { Location: policy.href, 'Cache-Control': 'no-store' } })
-  }
+  if (pathname === '/privacy-policy') return read ? privacyPolicyResponse() : allowed('GET, HEAD')
+  if (associationPaths.has(pathname))
+    return read ? appleAppSiteAssociation(new URL(request.url)) : allowed('GET, HEAD')
   if (pathname === '/robots.txt')
     return read ? robots() : allowed('GET, HEAD')
   if (pathname === '/sitemap.xml') return read ? sitemap(request.method === 'HEAD') : allowed('GET, HEAD')

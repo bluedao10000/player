@@ -3,13 +3,13 @@ import SwiftUI
 
 @MainActor @Observable final class StoreMembership {
   private static func productID(_ key: String, sandboxID: String) -> String {
+    #if FOLIO_DEV
+    return sandboxID
+    #else
     if let value = Bundle.main.object(forInfoDictionaryKey: key) as? String,
        !value.isEmpty, !value.hasPrefix("$(") {
       return value
     }
-    #if FOLIO_DEV || FOLIO_SANDBOX
-    return sandboxID
-    #else
     return ""
     #endif
   }
@@ -129,7 +129,7 @@ extension Shelf {
 
 enum MembershipLinks {
   static let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
-  static var privacy: URL { LibraryAPI.origin.appending(path: "privacy-policy") }
+  static let privacy = URL(string: "https://www.codeiy.com/privacy-policy")!
 }
 
 @MainActor private enum MembershipDates {

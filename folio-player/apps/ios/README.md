@@ -95,7 +95,7 @@ xcodebuild -xctestrun "$folio_test_run" -destination "id=$FOLIO_SIMULATOR_ID" \
 
 ### 微信移动应用
 
-使用微信开放平台登记到正式 Bundle ID 的移动应用。在项目根目录的本地 .env 写入 WECHAT_IOS_APP_ID 与 WECHAT_IOS_APP_SECRET，并重新创建 API 容器。将公开字段分别写入 apps/ios/Config/WeChat.local.xcconfig 的 WECHAT_IOS_APP_ID、WECHAT_IOS_LINK_HOST 和 WECHAT_IOS_UNIVERSAL_LINK。xcconfig 中的 https 地址按下面的形式转义双斜线。用已登记域名和完整路径替换示例。
+用微信开放平台为正式 Bundle ID `com.kmszz.starWiki` 登记的移动应用。将 `WECHAT_IOS_APP_ID` 和 `WECHAT_IOS_APP_SECRET` 写入广州 Gin 的私有读者环境文件。iOS 签名构建只需要公开配置，写入被 Git 忽略的 `apps/ios/Config/WeChat.local.xcconfig`。正式配置为 `wxcf77aeaebb6754e5` 和 `https://www.codeiy.com/`，已经写入发布构建的默认值。后台若改为专用目录，App 和 Reader API 要同步更新。
 
 ~~~xcconfig
 WECHAT_IOS_APP_ID = wx应用标识
@@ -103,19 +103,20 @@ WECHAT_IOS_LINK_HOST = 已登记域名
 WECHAT_IOS_UNIVERSAL_LINK = https:/$()/已登记域名/已登记路径/
 ~~~
 
-Universal Link 域名需要提供 apple-app-site-association，包含 YOUR_TEAM_ID.com.kmszz.starWiki 和登记的路径。使用 AnimeApp-Prod 签名安装，检查授权后能从微信返回。若已有网页读者账户，先用原登录方式进入并绑定移动微信或 Apple，可延续原书架与会员。
+在 Reader API 环境中设置同一个 `WECHAT_IOS_UNIVERSAL_LINK` 和正式签名的 `FOLIO_APPLE_TEAM_ID`。通过入口实测相同主机的 `/.well-known/apple-app-site-association` 返回 200 JSON、无跳转，并且包含正式 App。当前登记的是站点根路径，关联文件会将普通站点页面和隐私政策排除在外。使用签名的 AnimeApp-Prod 或 TestFlight 在已安装微信的 iPhone 上分别验收授权登录、取消、从微信返回、登录后绑定原账户以及未安装微信时不会出现入口。原网页读者可先用已有登录方式进入并绑定微信，延续书架和会员。
 
 ### App Store 月度订阅
 
 App Store Connect 的同一个订阅组提供 Plus 和 Pro 月度自动续期商品。商品 ID 以 App Store Connect 中的实际登记值为准。成交价格和币种以 StoreKit 为准，Web 支付宝会员保留原有周期。
 
-正式构建从 `Config/WeChat.local.xcconfig` 或发布构建参数读取 `STOREKIT_PLUS_MONTHLY_ID`、`STOREKIT_PRO_MONTHLY_ID`。Gin 使用相同的两个环境变量验单。下表 ID 只用于本地 StoreKit 和未配置正式商品的沙盒构建。上线前将 `PRIVACY_POLICY_URL` 设置为已审核的 HTTPS 政策地址，检查站点 `/privacy-policy`。
-
-| Product ID 示例 | 周期 | 本期积分 |
+| App Store Connect 商品 ID | 周期 | 本期积分 |
 | --- | --- | --- |
-| anime.folio.example.plus.monthly | 1 个月 | 125 |
-| anime.folio.example.pro.monthly | 1 个月 | 625 |
+| anime.codeiy.com.plus.monthly | 1 个月 | 125 |
+| anime.codeiy.com.pro.monthly | 1 个月 | 625 |
 
+正式构建和广州验单使用表中两个 ID。Dev 方案自带本地 StoreKit 测试商品。Sandbox/TestFlight 使用正式登记的商品 ID，由沙盒账户和沙盒 Gin 处理验单。
+
+公开隐私政策地址使用 `https://www.codeiy.com/privacy-policy`。在发布之前核对网页正文、账号与第三方处理说明及 App Store Connect 中的链接。将新 App 版本、首个订阅群组和 Plus/Pro 两个商品加入同一送审草稿。
 
 使用 App Store Server Notifications V2。生产通知投递到正式站的 `/ios-account/native/store/notifications`，沙盒通知投递到独立沙盒域名的同一路径。`deploy/compose.ios-sandbox.yaml` 启动独立的 Reader API、Gin 和 PostgreSQL。配置独立数据库密码和测试邮件，把沙盒 HTTPS 入口的 `/ios-account/` 转发到本机端口 14420。TestFlight 和 `AnimeApp-Sandbox` 使用独立账户服务和钥匙串，目录与图像继续读取正式内容站。
 

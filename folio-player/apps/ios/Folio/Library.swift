@@ -62,7 +62,7 @@ enum LibraryAPI {
         #if FOLIO_DEV
         let fallback = "http://127.0.0.1:4310"
         #else
-        let fallback = "https://www.folio.example"
+        let fallback = "https://www.codeiy.com"
         #endif
         if let override = ProcessInfo.processInfo.environment["FOLIO_SITE_URL"],
            let url = URL(string: override), url.host != nil, ["https", "http"].contains(url.scheme) {

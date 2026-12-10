@@ -35,12 +35,18 @@ func subscriptionPlan(id string) string {
 	plus := strings.TrimSpace(os.Getenv("STOREKIT_PLUS_MONTHLY_ID"))
 	pro := strings.TrimSpace(os.Getenv("STOREKIT_PRO_MONTHLY_ID"))
 	if os.Getenv("STOREKIT_ENVIRONMENT") == "Sandbox" {
-		if plus == "" {
-			plus = subscriptionProductPrefix + "plus.monthly"
+		switch id {
+		case subscriptionProductPrefix + "plus.monthly":
+			return "plus"
+		case subscriptionProductPrefix + "pro.monthly":
+			return "pro"
 		}
-		if pro == "" {
-			pro = subscriptionProductPrefix + "pro.monthly"
-		}
+	}
+	if plus == "" {
+		plus = "anime.codeiy.com.plus.monthly"
+	}
+	if pro == "" {
+		pro = "anime.codeiy.com.pro.monthly"
 	}
 	if id == plus && id != pro {
 		return "plus"

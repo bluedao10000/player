@@ -5,11 +5,28 @@ import SwiftUI
 
 @MainActor final class WechatLogin: NSObject, @preconcurrency WXApiDelegate {
   static let shared = WechatLogin()
-  static var configured: Bool {
-    let id = Bundle.main.object(forInfoDictionaryKey: "FolioWechatAppID") as? String
-    let link = Bundle.main.object(forInfoDictionaryKey: "FolioWechatLink") as? String
-    return id?.hasPrefix("wx") == true && link?.hasPrefix("https://") == true
+  private var registered = false
+
+  private static var registration: (appID: String, link: URL)? {
+    guard let app = Bundle.main.object(forInfoDictionaryKey: "FolioWechatAppID") as? String,
+      app.range(of: #"^wx[a-zA-Z0-9]+$"#, options: .regularExpression) != nil,
+      let value = Bundle.main.object(forInfoDictionaryKey: "FolioWechatLink") as? String,
+      let link = URL(string: value), link.scheme == "https", link.host != nil,
+      link.user == nil, link.password == nil, link.query == nil, link.fragment == nil,
+      link.path.range(of: #"^/(?:[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*)?/?$"#, options: .regularExpression) != nil,
+      value.hasSuffix("/")
+    else { return nil }
+    return (app, link)
   }
+
+  private func registerIfNeeded() -> Bool {
+    if registered { return true }
+    guard let configuration = Self.registration else { return false }
+    registered = WXApi.registerApp(configuration.appID, universalLink: configuration.link.absoluteString)
+    return registered
+  }
+
+  var available: Bool { registerIfNeeded() && WXApi.isWXAppInstalled() }
   private var response: CheckedContinuation<String, Error>?
   private var state: String?
   private var timeout: Task<Void, Never>?
@@ -22,13 +39,7 @@ import SwiftUI
   }
   func authorize() async throws -> String {
     guard response == nil else { throw AccountError.message("微信授权正在进行中。") }
-    guard let app = Bundle.main.object(forInfoDictionaryKey: "FolioWechatAppID") as? String,
-      app.hasPrefix("wx"),
-      let link = Bundle.main.object(forInfoDictionaryKey: "FolioWechatLink") as? String,
-      link.hasPrefix("https://"),
-      WXApi.registerApp(app, universalLink: link)
-    else { throw AccountError.message("微信登录暂不可用。") }
-    guard WXApi.isWXAppInstalled() else { throw AccountError.message("请在这台 iPhone 上安装微信后重试。") }
+    guard available else { throw AccountError.message("微信登录暂不可用。") }
     let challenge = UUID().uuidString
     let req = SendAuthReq()
     req.scope = "snsapi_userinfo"
@@ -53,14 +64,33 @@ import SwiftUI
   }
   func onResp(_ resp: BaseResp) {
     guard let auth = resp as? SendAuthResp, response != nil else { return }
-    guard auth.errCode == 0, auth.state == state, let code = auth.code, !code.isEmpty else {
-      finish(.failure(AccountError.message("微信授权已取消或无效。")))
+    if let callbackState = auth.state, !callbackState.isEmpty, callbackState != state { return }
+    guard auth.errCode == 0 else {
+      finish(.failure(AccountError.message("微信授权未完成。")))
+      return
+    }
+    guard auth.state == state, let code = auth.code, !code.isEmpty else {
+      finish(.failure(AccountError.message("微信授权已失效，请重试。")))
       return
     }
     finish(.success(code))
   }
-  func handle(_ url: URL) { _ = WXApi.handleOpen(url, delegate: self) }
+
+  func handle(_ url: URL) {
+    guard response != nil, let configuration = Self.registration,
+      url.scheme == configuration.appID, registerIfNeeded()
+    else { return }
+    _ = WXApi.handleOpen(url, delegate: self)
+  }
+
   func handle(_ activity: NSUserActivity) {
+    guard response != nil, let url = activity.webpageURL,
+      let configuration = Self.registration,
+      url.scheme == configuration.link.scheme, url.host == configuration.link.host,
+      url.port == configuration.link.port,
+      url.absoluteString.hasPrefix(configuration.link.absoluteString),
+      registerIfNeeded()
+    else { return }
     _ = WXApi.handleOpenUniversalLink(activity, delegate: self)
   }
 }
@@ -166,7 +196,7 @@ private struct ReaderSignInControls: View {
         providerCard("Apple 账户", icon: "apple.logo", linked: reader.appleLinked == true) {
           appleButton
         }
-        if WechatLogin.configured {
+        if WechatLogin.shared.available {
           providerCard("微信", icon: "bubble.left.and.bubble.right", linked: reader.mobileWechatLinked == true) {
             wechatButton
           }
@@ -176,7 +206,7 @@ private struct ReaderSignInControls: View {
         }
       } else {
         appleButton
-        if WechatLogin.configured { wechatButton }
+        if WechatLogin.shared.available { wechatButton }
         emailControls
       }
     }

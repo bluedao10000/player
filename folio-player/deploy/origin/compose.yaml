@@ -32,8 +32,9 @@ services:
       - ${READER_ENV_FILE:?reader credentials}
     environment:
       <<: *database
-      STOREKIT_PLUS_MONTHLY_ID: ${STOREKIT_PLUS_MONTHLY_ID:-}
-      STOREKIT_PRO_MONTHLY_ID: ${STOREKIT_PRO_MONTHLY_ID:-}
+      WECHAT_IOS_APP_ID: ${WECHAT_IOS_APP_ID:-wxcf77aeaebb6754e5}
+      STOREKIT_PLUS_MONTHLY_ID: ${STOREKIT_PLUS_MONTHLY_ID:-anime.codeiy.com.plus.monthly}
+      STOREKIT_PRO_MONTHLY_ID: ${STOREKIT_PRO_MONTHLY_ID:-anime.codeiy.com.pro.monthly}
       API_HOST: 0.0.0.0
       KNOWLEDGE_RESEARCH_URL: ${KNOWLEDGE_RESEARCH_URL-http://research-agent:4312}
       FOLIO_READER_AI_QUOTA: ${FOLIO_READER_AI_QUOTA:-disabled}
@@ -92,7 +93,8 @@ services:
       GLOBAL_RELAY_PREVIOUS_SECRET: ${GLOBAL_RELAY_PREVIOUS_SECRET-}
       GLOBAL_SITE_URL: ${GLOBAL_SITE_URL-}
       GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI-}
-      PRIVACY_POLICY_URL: ${PRIVACY_POLICY_URL:-}
+      WECHAT_IOS_UNIVERSAL_LINK: ${WECHAT_IOS_UNIVERSAL_LINK:-}
+      FOLIO_APPLE_TEAM_ID: ${FOLIO_APPLE_TEAM_ID:-}
       READER_PUBLIC_ORIGIN: "https://${PUBLIC_HOST:?public content hostname required}"
       # Public image origin for og:image, JSON-LD and <noscript> artwork.
       # Empty falls back to the built-in placeholder.
