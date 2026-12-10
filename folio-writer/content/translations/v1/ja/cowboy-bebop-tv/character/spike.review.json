@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "page": "character/spike",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ja",
+  "source_hash": "de97819223a6aeba601a9d3daf367836e6c98c283cbfeda1cd5c72a6e9be8bc8",
+  "review_status": "reviewed",
+  "extras": {
+    "/appearances/0/image_caption": {
+      "source": "斯派克带着药瓶赴约",
+      "target": "スパイクが薬の瓶を手に取引に向かう"
+    },
+    "/appearances/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/appearances/1/image_caption": {
+      "source": "宠物店里，手提箱中探出一只柯基",
+      "target": "ペットショップでトランクから顔を出すコーギー"
+    },
+    "/appearances/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/0/image_caption": {
+      "source": "追逐开始前，斯派克牵着爱因穿过唐人街",
+      "target": "追跡が始まる前、スパイクはアインを連れてチャイナタウンを歩く。"
+    },
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/8/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/original_name",
+      "source": "アステロイド・ブルース Asteroid Blues",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/0/title",
+      "source": "Asteroid Blues",
+      "lang": "en"
+    },
+    {
+      "path": "/appearances/1/original_name",
+      "source": "野良犬のストラット Stray Dog Strut",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/1/title",
+      "source": "Stray Dog Strut",
+      "lang": "en"
+    },
+    {
+      "path": "/appearances/2/title",
+      "source": "Honky Tonk Women",
+      "lang": "en"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "Gateway Shuffle",
+      "lang": "en"
+    },
+    {
+      "path": "/character/original_name",
+      "source": "スパイク・スピーゲル",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "37e200b655463358ecdea3e18437c59a73c4046be3a85841cc39d5d5dfa88397",
+  "title_attribution": "原題表記に対応する日本語版のサブタイトルは「アステロイド・ブルース」、「野良犬のストラット」、「ホンキィ・トンク・ウィメン」、「ゲイトウェイ・シャッフル」。"
+}

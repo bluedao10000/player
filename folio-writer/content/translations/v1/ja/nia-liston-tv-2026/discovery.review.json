@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "ja",
+  "source_hash": "beef745de0a342ef6221db1677d01dd869d85bdb496c445263d2bc02f6a7affb",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/3/title",
+      "source": "少女たちの出会い",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "魔法映像普及活動会議",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "剣鬼の魔剣",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "8df77c4f77146d5b0153b838598ff9660a9b9f50d95349733fe147f7abce3895",
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://kyoranreijo-pr.com/"
+}

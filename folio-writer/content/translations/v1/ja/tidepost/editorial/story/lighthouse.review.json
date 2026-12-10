@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "page": "editorial/story/lighthouse",
+  "public_revision": 1,
+  "revision_domain": "bundled-editorial",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ja",
+  "source_hash": "6790907e315e9e84355bdb3d464721bb067f880bf187bfb9062ecd5dcc596c23",
+  "review_status": "reviewed",
+  "extras": {
+    "/alt": {
+      "source": "夜色里，岬角的灯塔向海面投下一束金光",
+      "target": "夜の岬。灯台から金色の光が海へ伸びている。"
+    },
+    "/category": {
+      "source": "剧情片段",
+      "target": "物語のひとこま"
+    },
+    "/intro": {
+      "source": "灯塔暗下去的那七分钟里，整个港口都静了下来。",
+      "target": "灯台が消えていた七分間、港じゅうが静まり返った。"
+    },
+    "/location": {
+      "source": "北岬灯塔",
+      "target": "北岬の灯台"
+    },
+    "/options/0": {
+      "source": "向海面吹两声哨",
+      "target": "海に向かって笛を二度吹く"
+    },
+    "/options/1": {
+      "source": "和阿澪提灯上山",
+      "target": "ミオと灯を手に坂を上る"
+    },
+    "/replies/0": {
+      "source": "铜哨的回音越过防波堤。岬角的黑暗里亮起一个小小的光点，向你们慢慢画圆。",
+      "target": "真鍮の笛の音が防波堤を越えていく。岬の闇に小さな一点の光がともり、二人に向かってゆっくり円を描いた。"
+    },
+    "/replies/1": {
+      "source": "石阶尽头的门开着。守塔人正在换灯芯，他指着海面说，刚刚有条船迷了航。",
+      "target": "石段の先の扉は開いている。灯心を取り替えていた灯台守が、海を指した。ついさっき、一隻が航路を見失ったのだという。"
+    },
+    "/scene": {
+      "source": "北岬灯塔暗了下来。阿澪从抽屉取出一只铜哨，把它递给你：“有人在那边等回音。”",
+      "target": "北岬の灯台の明かりが消えた。ミオは引き出しから真鍮の笛を取り出し、あなたに差し出した。「向こうで、誰かが返事を待ってる」"
+    },
+    "/title": {
+      "source": "灯塔熄灭的七分钟",
+      "target": "灯台（とうだい）"
+    }
+  },
+  "originals": [],
+  "review_digest": "36d1bc7af307ce8f2bfa22cd0cc25dd03caf43359d1c8e39586a48373bb1d799"
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "ja",
+  "source_hash": "e1ded04d0f099c95fa0d922c4324b220e40143e643197906fd84ded9b90efaf3",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/2/title",
+      "source": "空飛ぶイケメンが現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/3/title",
+      "source": "鍛冶王ミザール",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "十二星天サジタリウスが現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "『魔物』が現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "吸血姫ベネトナシュが現れた！",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "3469627eafbeacd7552d8c34f153e5a63695433fe8b4e0cecd4ef38bc5a23527",
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://www.lastboss-anime.com/"
+}

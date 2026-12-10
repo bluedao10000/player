@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "page": "chapter/gateway-shuffle",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ja",
+  "source_hash": "dd0853d11c2251d481d69508277c8cf0bcbc6fbfa7b82442a830b270c228d7c8",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "Gateway Shuffle",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "Gateway Shuffle · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "After gambling away all the money she obtained, Faye finds a mysterious suitcase aboard a derelict s",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "Gateway Shuffle · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "Meanwhile, Spike and Jet bump into Twinkle Maria Murdoch, leader of the Space Warriors, a group of e",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "Gateway Shuffle · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "Faced with the threat by Murdoch's followers to release the virus on heavily-populated Ganymede if s",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ゲイトウェイ・シャッフル · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "過激な環境保護団体「スペース・ウォリアーズ」の女リーダー、トゥインクルを捕えたスパイクだが、換金しようとした矢先、彼女の賞金が突然取り消されてしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "Gateway Shuffle · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "When Murdoch and her men renege on the deal and launch the virus anyway, Spike and Faye pursue her t",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ゲイトウェイ・シャッフル · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "渋々トゥインクルを解放するスパイク。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "Gateway Shuffle · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "They destroy two of the three virus-laden missiles, but miss the third, prompting the Ganymede gover",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "Gateway Shuffle · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "Spike and Faye narrowly escape the gate before it closes, but Murdoch and her followers are trapped.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "Gateway Shuffle · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "A container of the virus that Faye recovered from the suitcase and was subsequently slipped into Mur",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "Gateway Shuffle · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "With the bounty lost, Faye decides to stay on the Bebop with Spike and Jet.",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "34d9cffe12135ecf933c0ef0b067b466e6b60a373424079989d862f5d0d8817e",
+  "title_attribution": "原題表記に対応する日本語版のサブタイトルは「ゲイトウェイ・シャッフル」。"
+}

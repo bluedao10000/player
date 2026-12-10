@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/secondhand-clothing-shop",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "ja",
+  "source_hash": "325d1ceefb55e206b351e7fae149ffbba2ebc5e440c0cb6ccb08ab7334704fe8",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/name",
+      "source": "猫猫",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "737c0dcfc1eb5d7cc87b89779f9f4338d552b1239126e4e2e19574872365e9e4"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "naruto-tv-2002",
+  "work_id": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+  "locale": "ja",
+  "source_hash": "d54a6268d20ecdcaaa9234735991eff4aac42e457e1b72501968d26363730a03",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [],
+  "review_digest": "d32d92fd56286e9e74c8c9ee7de1691797c76a584631e74a3b71653ed987bf69",
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://naruto-official.com/anime/naruto1"
+}

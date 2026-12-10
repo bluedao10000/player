@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/cathedral-window",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ja",
+  "source_hash": "1d8f787cf4a7d62f958c7d00095fb70a1fe1525df23eedcfc204819719d22b9e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/original_name",
+      "source": "スパイク・スピーゲル",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "f59e1f075d7e307f860587ec97aa8e76a9254d7335a9d753aef7378bb4ecb101"
+}

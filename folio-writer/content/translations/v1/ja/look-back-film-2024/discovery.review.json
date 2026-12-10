@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "look-back-film-2024",
+  "work_id": "05f66b9e-6f41-4193-97e0-97b72e53e9f1",
+  "locale": "ja",
+  "source_hash": "383490661bf4e476d16a2f60c3f8b09152770d94141e289e4b7c60e82e3ff25a",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/characters/0/name",
+      "source": "藤野",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/1/name",
+      "source": "京本",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "afacbfa0da30e5bbddc7b7318791b76f3bb1fd2c41be1244227ed596b7d35944",
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://lookback-anime.com/"
+}

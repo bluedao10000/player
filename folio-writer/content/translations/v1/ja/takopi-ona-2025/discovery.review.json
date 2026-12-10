@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "takopi-ona-2025",
+  "work_id": "f29cc938-1afd-4a49-861e-a37d72885280",
+  "locale": "ja",
+  "source_hash": "cc3afa2e9243866f73101e5c135464aff0ef65101aba5b4e9135fb7109acf552",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [],
+  "review_digest": "452eae459e6162e92d2078ad79df68a39cdbfa736c5c28b90999f0dcf2f13a9c",
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://www.tbs.co.jp/anime/takopi_project/series/"
+}

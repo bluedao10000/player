@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "ja",
+  "source_hash": "f1ad54318d507a878a134c069ea1686c3abc61eb54ec3c9584bb64816e3de94c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/5/title",
+      "source": "やっちゃった／梅と先生／こまろの世界",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "こまろの挑戦",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/0/name",
+      "source": "照井有栖",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/1/name",
+      "source": "古都吹寿子",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/4/name",
+      "source": "水之江梅",
+      "lang": "ja"
+    }
+  ],
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://nama-anaru.com/",
+  "review_digest": "0aa91d8b1b01c1f37617605266675e000f16884bbc20ece5b5dea4a40273e4fb"
+}

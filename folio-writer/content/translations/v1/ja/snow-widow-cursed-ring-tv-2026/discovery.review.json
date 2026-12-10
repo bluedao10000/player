@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "snow-widow-cursed-ring-tv-2026",
+  "work_id": "7a5d26e6-e072-4542-87a8-26c62d14aceb",
+  "locale": "ja",
+  "source_hash": "2888e2804c4f833428acb7d39d1fe37b39f9d439920dfe53699c67891857dc80",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/2/title",
+      "source": "荷物",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "呪蝕",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "巫女",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "解呪",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/0/name",
+      "source": "雪乃深冬",
+      "lang": "ja"
+    }
+  ],
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://anime-yukionna.af-original.com/",
+  "review_digest": "3710dc2524cea477bbf3108cdefb4befe27c6582084f629d381676e7d2d60932"
+}

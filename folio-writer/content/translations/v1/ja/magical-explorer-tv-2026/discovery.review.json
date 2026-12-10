@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "ja",
+  "source_hash": "43c0b16b17f823cd1247cc16105ee3584adf38a671a64e2d5ee7ba882b199328",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/4/title",
+      "source": "ごきげんよう、ツクヨミ魔法学園",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "風雲！ギョブリン城",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "それはピンクの爆弾",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "三強 水守雪音",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/1/name",
+      "source": "花邑毬乃",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "36838e4df35b350fc6b14b9d87c901470c2e0eb0e906c6c8edbd12365870d748",
+  "title_attribution": "公式表記は「マジカル★エクスプローラー」。 https://majieku.com/"
+}

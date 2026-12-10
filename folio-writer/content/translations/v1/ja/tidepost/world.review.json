@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ja",
+  "source_hash": "9a25a9e9e40e221fc9c391f162800c8a08b8e97b80d3e301a9bcee579cd6d254",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [],
+  "title_attribution": "邦題と各章の表記はFolioの編集用語集に準拠。",
+  "review_digest": "d8790990b6c317d3781414bf05162dce2886fb1ac86a3c250d17f12384b6f08e"
+}

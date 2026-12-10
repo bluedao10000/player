@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "ja",
+  "source_hash": "db6d84bbf400b830cecb7128dc59e16ffb86d51ac608ff337a861900c1594f90",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/4/title",
+      "source": "ロング？ショート？どっちにする？",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "強制ロスカットなんてヤダもん……",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "金融緩和は狂乱パーティ♪",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "上限金利でお願いね♡",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "02fd8d17018d1eb331f3d51b9136cb0451d13d66d402f91470b44c4094950f08",
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://fxkurumi-info.com/"
+}
