@@ -4,7 +4,7 @@ export type GlobalBindings = Partial<Record<
   'SITE_URL' | 'KNOWLEDGE_API_URL' | 'GLOBAL_CONTENT_API_URL' | 'GLOBAL_IMAGE_ORIGIN' |
   'FOLIO_GLOBAL_PUBLIC_ONLY' | 'FOLIO_GLOBAL_READER' | 'WALLET_CHAIN_ID' | 'GLOBAL_TEST_PAYMENT_ENABLED' |
   'FOLIO_WORKER_FULL_SITE' | 'FOLIO_WORKER_WECHAT' | 'FOLIO_LOCALE_ROUTING' | 'FOLIO_TRANSLATION_OVERLAY' |
-  'FOLIO_SITEMAP_SUBREQUEST_BUDGET' | 'GLOBAL_RELAY_SECRET' | 'GOOGLE_CLIENT_ID',
+  'FOLIO_SITEMAP_SUBREQUEST_BUDGET' | 'GLOBAL_RELAY_SECRET' | 'GOOGLE_CLIENT_ID' | 'GOOGLE_REDIRECT_URI',
   string
 >>
 
@@ -45,6 +45,7 @@ export function parseFullSiteSettings(bindings: GlobalBindings) {
     sitePolicy: 'global' as const,
     relaySecret: bindings.GLOBAL_RELAY_SECRET,
     googleClientId: bindings.GOOGLE_CLIENT_ID ?? '',
+    googleRedirectUri: bindings.GOOGLE_REDIRECT_URI ?? '',
     localeRouting: bindings.FOLIO_LOCALE_ROUTING === 'true',
     translationOverlay: bindings.FOLIO_TRANSLATION_OVERLAY === 'true',
     sitemapSubrequestBudget: Number(budget),

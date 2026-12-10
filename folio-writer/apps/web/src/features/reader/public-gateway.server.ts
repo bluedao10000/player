@@ -7,7 +7,7 @@ import { discardBody, mediaType, pickHeaders, rawQuery, upstreamUrl, validators 
 import type { FullSiteSettings } from '../global/site.server'
 import {
   globalReaderActionAllowed, globalRelayHeader, globalReturnPath, globalVersion, globalVersionHeader,
-  readerAuthAction, readerLocale, validGoogleAuthorization,
+  googleCallbackPath, readerAuthAction, readerAuthPrefix, readerLocale, validGoogleAuthorization,
 } from './auth-path.server'
 import { globalMembership, unavailableMembership } from './web3-contract'
 
@@ -150,7 +150,8 @@ function appendReaderCookies(headers: Headers, upstream: Headers, action: string
     if (parts.length !== 1 || (value === '' ? age?.toLowerCase() !== 'max-age=0' : !token.test(value))) continue
     const expires = attributes.find(attribute => /^Expires=/i.test(attribute) && Number.isFinite(Date.parse(attribute.slice(8))))
     const lifetime = [...(age ? ['Max-Age=' + age.slice(8)] : []), ...(expires ? ['Expires=' + expires.slice(8)] : [])]
-    cookies.push([cookie, 'Path=/reader-auth', 'Secure', 'HttpOnly', 'SameSite=Lax', ...lifetime].join('; '))
+    const cookiePath = name === 'folio_google_flow' ? googleCallbackPath : '/reader-auth'
+    cookies.push([cookie, 'Path=' + cookiePath, 'Secure', 'HttpOnly', 'SameSite=Lax', ...lifetime].join('; '))
   }
   for (const cookie of cookies) headers.append('Set-Cookie', cookie)
   return true
@@ -180,7 +181,11 @@ export async function publicReaderAuth(request: Request, url: URL, settings: Ful
     'X-Content-Type-Options': 'nosniff',
   })
   const reply = (status: number, body?: BodyInit) => new Response(body, { status, headers })
-  const action = readerAuthAction(url.pathname)
+  const action = url.pathname === googleCallbackPath
+    ? 'google/callback'
+    : url.pathname === readerAuthPrefix + 'google/callback'
+      ? ''
+      : readerAuthAction(url.pathname)
   if (!action || blockedActions.has(action)) return reply(404)
   const post = request.method === 'POST'
   if (!post && request.method !== 'GET') {
@@ -236,8 +241,11 @@ export async function publicReaderAuth(request: Request, url: URL, settings: Ful
   const deadline = new AbortController()
   const timer = setTimeout(() => deadline.abort(), events ? eventsHeaderTimeout : 20000)
   let upstream: Response
+  const upstreamTarget = googleCallback
+    ? new URL(readerAuthPrefix + 'google/callback' + rawQuery(url), url.origin)
+    : url
   try {
-    upstream = await fetch(upstreamUrl(settings.businessOrigin, url), {
+    upstream = await fetch(upstreamUrl(settings.businessOrigin, upstreamTarget), {
       method: request.method, headers: outgoing, body, redirect: 'manual', cache: 'no-store',
       signal: AbortSignal.any([request.signal, deadline.signal]),
     })
@@ -275,7 +283,7 @@ export async function publicReaderAuth(request: Request, url: URL, settings: Ful
     const endpoint = testGoogleEndpoint?.protocol === 'http:' &&
       ['127.0.0.1', 'localhost', '[::1]'].includes(testGoogleEndpoint.hostname)
       ? testGoogleEndpoint.origin + testGoogleEndpoint.pathname : undefined
-    const target = googleStart && upstream.status === 302 && validGoogleAuthorization(raw, settings.siteOrigin, settings.googleClientId, endpoint)
+    const target = googleStart && upstream.status === 302 && validGoogleAuthorization(raw, settings.siteOrigin, settings.googleClientId, endpoint, settings.googleRedirectUri)
       ? raw : googleCallback && upstream.status === 303 && googleCallbackTarget(raw, settings.siteOrigin, settings.localeRouting)
     if (!target || !appendReaderCookies(headers, upstream.headers, action)) return reply(502)
     headers.set('Location', target)

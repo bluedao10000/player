@@ -140,7 +140,7 @@ test('maps the Google navigation and proof cookies across the private adapter', 
       case '/api/v1/reader/google/start':
         assert.deepEqual(body, { locale: 'ja', returnTo: '/ja/me' })
         return Response.json({ url: paths.googleAuthorization + '?client_id=fixture-client&redirect_uri=' +
-          encodeURIComponent(globalSite + '/reader-auth/google/callback'), proof })
+          encodeURIComponent(paths.googleCallbackUrl(globalSite)), proof })
       case '/api/v1/reader/google/finish':
         assert.deepEqual(body, { proof, state, code: 'provider-code', denied: false })
         assert.equal(url.search, '')
@@ -157,7 +157,7 @@ test('maps the Google navigation and proof cookies across the private adapter', 
   assert.ok(start.headers.get('Location').startsWith(paths.googleAuthorization + '?'))
   assert.equal(start.headers.get('Referrer-Policy'), 'no-referrer')
   assert.deepEqual(start.headers.getSetCookie(), [
-    `folio_google_flow=${proof}; Path=/reader-auth; Max-Age=600; HttpOnly; SameSite=Lax; Secure`,
+    `folio_google_flow=${proof}; Path=/api/auth/google/callback; Max-Age=600; HttpOnly; SameSite=Lax; Secure`,
   ])
   const callback = () => call('google/callback', {
     headers: { ...globalHeaders, Cookie: 'folio_google_flow=' + proof },
@@ -239,7 +239,7 @@ test('the Worker and Node relay carry Google OTP, the pending library and logout
       case '/api/v1/reader/google/start': {
         assert.deepEqual(JSON.parse(init.body), { locale: 'en', returnTo })
         const provider = new URL(paths.googleAuthorization)
-        provider.search = new URLSearchParams({ client_id: 'fixture-client', redirect_uri: globalSite + '/reader-auth/google/callback' })
+        provider.search = new URLSearchParams({ client_id: 'fixture-client', redirect_uri: paths.googleCallbackUrl(globalSite) })
         return Response.json({ url: provider.href, proof })
       }
       case '/api/v1/reader/google/finish':
@@ -268,7 +268,7 @@ test('the Worker and Node relay carry Google OTP, the pending library and logout
   })
 
   async function browser(path, body) {
-    const url = new URL('/reader-auth/' + path, globalSite)
+    const url = new URL(path.startsWith('/') ? path : '/reader-auth/' + path, globalSite)
     const request = new Request(url, {
       method: body ? 'POST' : 'GET',
       headers: {
@@ -279,9 +279,10 @@ test('the Worker and Node relay carry Google OTP, the pending library and logout
     })
     const response = await publicReaderAuth(request, url, settings)
     for (const cookie of response.headers.getSetCookie()) {
-      assert.match(cookie, /; Path=\/reader-auth; Secure; HttpOnly; SameSite=Lax;/)
-      assert.doesNotMatch(cookie, /Domain=/i)
       const [name, value] = cookie.split(';')[0].split('=')
+      const expectedPath = name === 'folio_google_flow' ? '/api/auth/google/callback' : '/reader-auth'
+      assert.ok(cookie.includes(`; Path=${expectedPath}; Secure; HttpOnly; SameSite=Lax;`), cookie)
+      assert.doesNotMatch(cookie, /Domain=/i)
       if (value) jar.set(name, value)
       else jar.delete(name)
     }
@@ -292,7 +293,7 @@ test('the Worker and Node relay carry Google OTP, the pending library and logout
   const start = await browser('google/start?locale=en&returnTo=' + encodeURIComponent(returnTo))
   assert.equal(start.status, 302)
   assert.deepEqual([...jar.keys()], ['folio_google_flow'])
-  const callback = await browser('google/callback?code=authorization-code&state=' + state)
+  const callback = await browser('/api/auth/google/callback?code=authorization-code&state=' + state)
   assert.equal(callback.status, 303)
   assert.equal(callback.headers.get('Location'), '/en/login?returnTo=%2Fen%2Fanime%2Ftidepost&google=confirm-email')
   assert.deepEqual([...jar.keys()], ['folio_google_continuation'])

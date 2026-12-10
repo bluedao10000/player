@@ -604,10 +604,13 @@ test('verification and logout relay only scoped host cookies, with expiry and de
 test('Google navigation validates both redirects and reissues only action-scoped cookies', async t => {
   const options = { GOOGLE_CLIENT_ID: 'fixture', GLOBAL_RELAY_SECRET: 'fixture-relay', FOLIO_LOCALE_ROUTING: 'true' }
   const google = new URL('https://accounts.google.com/o/oauth2/v2/auth')
+  const callbackOrigin = siteOrigin.startsWith('https://www.') ? siteOrigin : siteOrigin.replace('https://', 'https://www.')
+  const wwwAlias = siteOrigin.replace('https://', 'https://www.')
   google.searchParams.set('client_id', options.GOOGLE_CLIENT_ID)
-  google.searchParams.set('redirect_uri', siteOrigin + auth + 'google/callback')
+  google.searchParams.set('redirect_uri', callbackOrigin + '/api/auth/google/callback')
   const startPath = auth + 'google/start?locale=ja&returnTo=%2Fja%2Fme'
-  const callbackPath = auth + 'google/callback?code=fixture'
+  const callbackPath = '/api/auth/google/callback?code=fixture'
+  const upstreamCallbackPath = auth + 'google/callback?code=fixture'
   const fetch = t.mock.method(globalThis, 'fetch', async (url, upstream) => {
     assert.equal(url.href, businessOrigin + startPath)
     assert.equal(upstream.redirect, 'manual')
@@ -624,11 +627,21 @@ test('Google navigation validates both redirects and reissues only action-scoped
   assert.equal(start.headers.get('Location'), google.href)
   assert.equal(start.headers.get('Referrer-Policy'), 'no-referrer')
   assert.deepEqual(start.headers.getSetCookie(), [
-    'folio_google_flow=' + proof + '; Path=/reader-auth; Secure; HttpOnly; SameSite=Lax; Max-Age=600',
+    'folio_google_flow=' + proof + '; Path=/api/auth/google/callback; Secure; HttpOnly; SameSite=Lax; Max-Age=600',
   ])
+  const legacyCallback = await send(upstreamCallbackPath, { headers: { Cookie: 'folio_google_flow=' + proof } }, options)
+  privateResponse(legacyCallback, 404)
+  const wwwCallback = await worker.fetch(new Request(wwwAlias + callbackPath), {
+    SITE_URL: siteOrigin, KNOWLEDGE_API_URL: businessOrigin, GLOBAL_IMAGE_ORIGIN: imageOrigin,
+    FOLIO_WORKER_FULL_SITE: 'true', FOLIO_WORKER_WECHAT: 'false', ASSETS: { fetch: async () => new Response(null, { status: 404 }) },
+  })
+  assert.equal(wwwCallback.status, 307)
+  assert.equal(wwwCallback.headers.get('Location'), siteOrigin + callbackPath)
+  assert.equal(wwwCallback.headers.get('Cache-Control'), 'private, no-store')
+  assert.equal(wwwCallback.headers.get('Referrer-Policy'), 'no-referrer')
   for (const target of [google.href.replace('/v2/auth', '/v2/auth/'), google.href.replace('client_id=fixture', 'client_id=other'),
     google.href.replace('client_id=fixture', 'client_id=fixture&client_id=fixture'), google.href.replace('accounts.google.com', 'other.example'),
-    google.href.replace(encodeURIComponent(siteOrigin), encodeURIComponent('https://elsewhere.example'))]) {
+    google.href.replace(encodeURIComponent(callbackOrigin), encodeURIComponent('https://elsewhere.example'))]) {
     fetch.mock.mockImplementation(async () => new Response(null, { status: 302, headers: { Location: target, 'Set-Cookie': 'folio_google_flow=' + proof } }))
     const invalid = await send(startPath, undefined, options)
     privateResponse(invalid, 502)
@@ -636,7 +649,7 @@ test('Google navigation validates both redirects and reissues only action-scoped
   }
   const location = '/ja/login?returnTo=%2Fja%2Fme&google=confirm-email'
   fetch.mock.mockImplementation(async (url, upstream) => {
-    assert.equal(url.href, businessOrigin + callbackPath)
+    assert.equal(url.href, businessOrigin + upstreamCallbackPath)
     assert.equal(upstream.headers.get('Cookie'), 'folio_google_flow=' + proof)
     return new Response(null, { status: 303, headers: [
       ['Location', location],
@@ -650,7 +663,7 @@ test('Google navigation validates both redirects and reissues only action-scoped
   assert.equal(callback.headers.get('Location'), location)
   assert.equal(callback.headers.get('Referrer-Policy'), 'no-referrer')
   assert.deepEqual(callback.headers.getSetCookie(), [
-    'folio_google_flow=; Path=/reader-auth; Secure; HttpOnly; SameSite=Lax; Max-Age=0',
+    'folio_google_flow=; Path=/api/auth/google/callback; Secure; HttpOnly; SameSite=Lax; Max-Age=0',
     'folio_google_continuation=' + proof + '; Path=/reader-auth; Secure; HttpOnly; SameSite=Lax; Max-Age=300',
   ])
   for (const [target, status] of [
@@ -1031,7 +1044,7 @@ test('localized Google callbacks preserve all four local return paths and SSE st
   for (const locale of ['en', 'zh', 'ja', 'ko']) {
     const returnTo = '/' + locale + '/works?x=%2B&x=+'
     location = '/' + locale + '/login?' + new URLSearchParams({ returnTo })
-    const callback = await localeSend(auth + 'google/callback?code=fixture', { headers: { Cookie } })
+    const callback = await localeSend('/api/auth/google/callback?code=fixture', { headers: { Cookie } })
     assert.equal(callback.status, 303)
     assert.equal(callback.headers.get('Location'), location)
     assert.equal(callback.headers.getSetCookie().length, 2)

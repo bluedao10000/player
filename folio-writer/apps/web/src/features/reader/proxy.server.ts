@@ -6,7 +6,7 @@ import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
 import { readBody } from '../../lib/request-body.server'
 import {
   globalActionOnly, globalReaderActionAllowed, globalReturnPath, globalVersion, globalVersionHeader,
-  readerAuthAction, readerAuthActionAllowed, readerLocale, validGoogleAuthorization,
+  googleCallbackPath, readerAuthAction, readerAuthActionAllowed, readerLocale, validGoogleAuthorization,
 } from './auth-path.server'
 import { trustedGlobalRelay } from './relay-secret.server'
 
@@ -84,7 +84,7 @@ export async function authRequest(request: Request, path: string, localeRouting 
     return reply(303)
   }
   const globalCookie = (name: string, value: string, maxAge: number) =>
-    `${name}=${value}; Path=/reader-auth; Max-Age=${maxAge}; HttpOnly; SameSite=Lax; Secure`
+    `${name}=${value}; Path=${name === googleFlow ? googleCallbackPath : '/reader-auth'}; Max-Age=${maxAge}; HttpOnly; SameSite=Lax; Secure`
   const googleBack = (locale: string, target: unknown, error?: string) => {
     const query = new URLSearchParams({ returnTo: globalReturnPath(target, locale) })
     if (error) query.set('google', error)
@@ -178,7 +178,7 @@ export async function authRequest(request: Request, path: string, localeRouting 
         return googleBack(locale, target, upstream.status === 409 ? 'conflict' : upstream.status === 429 ? 'try_again' : 'failed')
       }
       const { url: authorization, proof } = await upstream.json()
-      if (typeof proof !== 'string' || !hexToken.test(proof) || !validGoogleAuthorization(authorization, process.env.GLOBAL_SITE_URL || process.env.SITE_URL || '', process.env.GOOGLE_CLIENT_ID || ''))
+      if (typeof proof !== 'string' || !hexToken.test(proof) || !validGoogleAuthorization(authorization, process.env.GLOBAL_SITE_URL || process.env.SITE_URL || '', process.env.GOOGLE_CLIENT_ID || '', undefined, process.env.GOOGLE_REDIRECT_URI))
         return googleBack(locale, target, 'failed')
       headers.set('Referrer-Policy', 'no-referrer')
       headers.set('Location', authorization)

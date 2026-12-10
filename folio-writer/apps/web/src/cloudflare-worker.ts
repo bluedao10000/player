@@ -1,6 +1,7 @@
 import { translationService, type TranslationKV } from './features/translations/service.server'
 import { createReaderApiHandler } from './reader-api-handler'
 import { parseFullSiteSettings, parseReaderApiSettings, type GlobalBindings } from './features/global/site.server'
+import { googleCallbackPath } from './features/reader/auth-path.server'
 import { fullSite, type WorkerAssets } from './full-site-worker'
 import { imageOrigin } from './lib/images'
 import { siteOrigin } from './site'
@@ -18,7 +19,14 @@ export default {
       url.host = canonical.host
       // A host assignment without a port leaves the incoming port in place.
       url.port = canonical.port
-      return new Response(null, { status: 308, headers: { Location: url.href } })
+      const callback = url.pathname === googleCallbackPath
+      return new Response(null, {
+        status: callback ? 307 : 308,
+        headers: {
+          Location: url.href,
+          ...(callback ? { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' } : {}),
+        },
+      })
     }
     if ('sitePolicy' in settings) {
       if (settings.siteOrigin !== siteOrigin || settings.imageOrigin !== imageOrigin) {

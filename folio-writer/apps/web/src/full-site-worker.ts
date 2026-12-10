@@ -5,7 +5,7 @@ import { validateReaderAssetTags } from './features/seo/asset-tags.server'
 import { indexShell } from './features/seo/index-shell.server'
 import { localizedWorld, publicReaderPage } from './features/global/paths'
 import type { FullSiteSettings } from './features/global/site.server'
-import { readerAuthPrefix } from './features/reader/auth-path.server'
+import { googleCallbackPath, readerAuthPrefix } from './features/reader/auth-path.server'
 import { publicKnowledge, publicReaderAuth } from './features/reader/public-gateway.server'
 import { landing } from './features/seo/landing.server'
 import { publicLanding } from './features/seo/public-path'
@@ -94,7 +94,7 @@ async function dispatch(request: Request, url: URL, settings: FullSiteSettings, 
     ? (settings.localeRouting ? localizedSitemap(contentOrigin, siteOrigin, undefined, translations, undefined, settings.sitemapSubrequestBudget) : publicSitemap(contentOrigin, siteOrigin))
     : allowRead()
   if (pathname.startsWith('/api/v1/knowledge/')) return publicKnowledge(request, url, contentOrigin, translations)
-  if (pathname.startsWith(readerAuthPrefix)) return publicReaderAuth(request, url, settings)
+  if (pathname === googleCallbackPath || pathname.startsWith(readerAuthPrefix)) return publicReaderAuth(request, url, settings)
   if (pathname.startsWith('/i/')) {
     if (!imageDeliveryPath.test(pathname)) return missing()
     return read ? image(request, url, imageOrigin) : allowRead()
