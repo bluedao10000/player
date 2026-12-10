@@ -1,0 +1,480 @@
+{
+  "schema": 1,
+  "page": "chapter/dark-summoner-and-mysterious-avenger",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "dark-summoner-on-air-2026",
+  "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
+  "locale": "ja",
+  "source_hash": "71f46833a186013dd9847edb935f0d59f824b8aaf0766cb7b251960661f69853",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "地下城中递出遗物",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "ダークサモナーと謎の復讐者",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "黑暗召唤师与哥布圈公主",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『ダークサモナーとデキている』第6話「ダークサモナーと謎の復讐者」は、樹海の中に佇む古いダンジョンから始まる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "ダンジョンの奥にある宝を回収してほしいって依頼だったな」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "いかにも何も残っていなさそうな場所だが、「ダンジョンでは少しの油断が命取りになる」、「みんな気を引き締めていこう」と気を引き締めて進んでいく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "樹海の中に佇むダンジョンの奥にある宝を回収してほしいという依頼を受けたアモナ達。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "その背後では、一行を見つめる何者かが、自分からすべてを奪った「元凶め」とつぶやいていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "冒頭から不穏な影が差し込み、今回のクエストがただの宝探しでは終わらないことを予感させる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "依頼された宝探しのはずが、実は誰かの思惑によって仕組まれたものかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "そんな不穏さを最初に提示しておくことで、ダンジョンでのドタバタ劇にも一本の緊張の糸が通っていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "ダンジョンに入ると、アモナはすぐに異変に気づく。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "このダンジョン 悪魔が呼ばれた跡がある」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "悪魔を崇拝する者たちの拠点だったのかもしれないと話す仲間たちに、アモナは「私も少し前までそのネズミだったからな」と自嘲気味に返した。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "そのダンジョンには何やら不穏な痕跡が。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "アモナのことは知ったつもりでいたけど」、「過去や経歴は全く知らない」、「どうしてダークサモナーになったのか」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "親しくなったはずの相手について、実は何も知らないことに気づく瞬間は、誰にでも覚えがあるものだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "それでもロニは疑うことをやめ、「僕がこんなだからアモナも話さないんだ」、「アモナが僕を信じてくれた時」、「おのずと話してくれるだろう」と自分に言い聞かせる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "かつてはアモナの加入に反対していたロニが、ここまで彼女のことを考えるようになった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "その変化こそが、この作品のもう一つの見どころだと改めて思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "相手の過去を無理に聞き出すのではなく、話してくれる日まで待つ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "それは簡単なようでいて、実はとても難しいことだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "ロニのこの決意は、アモナとの関係が体だけではなく心のつながりへと育ち始めていることを示しているように思えた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "大事なもの...",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "なんだろう」と差し出すロニに、アモナは「ありがとう」と答え、それが師匠の形見だったことを明かす。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "ロニがアモナを信じて待とうと決めた直後に、アモナの過去の一端が明かされる流れが心地よい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "師匠の形見という言葉には、ダークサモナーとして歩んできた彼女の人生の重みが込められている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "何も聞かずに大切なものを取り戻してくれたロニに、アモナが少しだけ心を開いた瞬間だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "形見を守るために危険を顧みず触手の中へ飛び込んだロニの行動は、口先だけではない彼の思いを何よりも雄弁に物語っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "かつて堅物と呼ばれた神官見習いが、ここまで誰かのために動けるようになったことが感慨深い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "なんとか宝を見つけるも、そこにいたのは謎の人物。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "このクエストを依頼したのは俺だ」、「お前をここに引きずり出すためにな」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "そして「お前のせいで俺は」と怒りをぶつけるその姿に、思わず「美少女じゃん」という声が上がる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "一年前、凄腕のトレジャーハンターとして名をはせていたというその人物は、このダンジョンで悪魔が守る宝に手を出してしまったのだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "ところが宝箱の中にあったのは、なんと悪魔が昔作った同人誌。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "1000部刷って3部しか売れなかったという「俺の黒歴史を見ちゃったね」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "黒歴史を見られた腹いせに呪いをかけられ、「女の姿に変えられた」というのだから、とんだとばっちりである。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "シリアスな復讐劇の幕開けかと思わせておいて、その原因が売れなかった同人誌だったという落差には完全にやられた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "その人物はアモナになにやら恨みを持っている様子で...",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "復讐者は「呪いを解くまで」、「追い続けてやる」、「こいつといれば」、「待っているのは」、「破滅だぞ」と言い残して去っていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "そして最後には「この世には」、「何よりも価値のある宝があるんだよ」、「それは仲間同士の信頼」という、騒動の元凶を思えばどの口が言うのかと突っ込みたくなる締めの言葉が飛び出した。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "第6話は、触手だらけのヌルヌルパークというお約束の展開を楽しみつつ、アモナの過去の一端やロニの心の変化が描かれた回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "新たに現れた復讐者は、インプの呪いによって人生を狂わされた被害者でもある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "追い続けると宣言した彼女が、今後どんな形でアモナたちの前に立ちはだかるのかが気になるところだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "呪いを解いてもらうために執念を燃やす復讐者は、ある意味でこの作品で最も気の毒な人物かもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "それでもどこか憎めない存在として描かれているので、再登場が今から楽しみだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "ダークサモナーと謎の復讐者 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "♂♀!?",
+      "lang": "en"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "地下城中递出遗物",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "68639a69c81d9a673076901ddd5b09137d0d81bdfb600203f09ece5e4a119a4a"
+}

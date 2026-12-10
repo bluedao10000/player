@@ -1,5 +1,0 @@
-name: tidepost-knowledge
-include:
-  - path:
-      - deploy/compose.services.yml
-      - deploy/compose.local.yml

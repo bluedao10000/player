@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/furinkan-girls-changing-room",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ja",
+  "source_hash": "70af8619e8a29a740dec7a5dc54f68038c3e126948d19c7b7b6a9b21ec729e56",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "めざせ、和風男溺泉",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "响良牙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "83faa2ee827bc0e9e6ec40fa06d1ce0efd764b1e638e04c329c1750a957d529b"
+}

@@ -1,0 +1,9 @@
+# Internationalization
+
+English is the initial UI locale. Reserve ja, ko, zh-Hans and zh-Hant for translated releases. A locale registry should expose only published UI bundles. Use typed message keys with ICU or Intl plural and date formatting. Put the active locale in router context and derive SSR metadata and document language from it. Use Accept-Language only at a neutral entry point. Explicit routes take precedence over preferences. Store a deliberate language selection in a cookie readable during SSR.
+
+Use /en/ and /en/anime/{work}. Scope nested character, chapter and scene slugs by work because current slugs are not globally unique. Map the same entity IDs to equivalent locale routes. Advertise hreflang only for actual equivalents, use self-canonical paths and omit unavailable locales from sitemap. Preserve existing incoming content links through managed aliases.
+
+Store translated fields with stable entity and revision references. Record publication state, provenance and translator review. Keep source-script titles and official localized names separately. If approved English content is unavailable, preserve the published source content with an explicit fallback indicator. Format currencies in presentation code and keep UTC timestamps with explicit user time zones.
+
+The first release slice adds an English public page renderer shared by TanStack Start and the existing production reader API. Routes expose discovery, work, character, chapter and scene data without session state. The current catalog contract has no translated text status, so descriptive content is explicitly rendered as source text. Self-canonical metadata and a per-locale sitemap cover this slice. UI selection, locale negotiation, translation storage and localized interactive reading remain implementation work.

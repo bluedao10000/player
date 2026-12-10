@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/camp-test-to-demon-battle",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "romelia-war-chronicle-tv-2026",
+  "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
+  "locale": "ko",
+  "source_hash": "54f05708062db0b5d1c047fea7750b66427b6eff15780151d498a8cb38501eb4",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "青年の苦悩",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗梅莉亚",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "罗梅莉亚战记",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "c40bf7c90861144c38fd8866d8f02e93430cae0184a08a2f4f3c4d1e8cecb608"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/bringing-porridge-to-tan",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "ja",
+  "source_hash": "567beecc9e02e4d7ee1fd8a259bca948a6dcfdd43f8cfddc095e88ae06d3b360",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "泳池清扫与久别重逢",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "水之江梅",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "bbae1ced13de3127db05a90dab6b90c9fe75b1ba15c0136fb493aa977aa40ce5"
+}

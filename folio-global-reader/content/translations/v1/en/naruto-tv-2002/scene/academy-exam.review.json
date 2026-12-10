@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/academy-exam",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "naruto-tv-2002",
+  "work_id": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+  "locale": "en",
+  "source_hash": "64cb24e17191e5af03e55305f380aa447d37f1e016491900abf715d6c8fb365c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "3ab2622e1c895d78e96d33568bfe6f583502e7dc5837bb4cd679e13f0f8468cc"
+}

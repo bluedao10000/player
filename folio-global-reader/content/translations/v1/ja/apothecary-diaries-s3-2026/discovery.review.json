@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "ja",
+  "source_hash": "06cd63813e27c9a969e319057cb72bd66d3a56fe681da9be41807e47afda429e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/7/title",
+      "source": "麻と民間信仰",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/1/name",
+      "source": "壬氏",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/2/name",
+      "source": "猫猫",
+      "lang": "ja"
+    }
+  ],
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://kusuriyanohitorigoto.jp/",
+  "review_digest": "d34990e112fbe5a496dca10731acf1fd7d4a083f9d357485435b5a7b52b9eb4d"
+}

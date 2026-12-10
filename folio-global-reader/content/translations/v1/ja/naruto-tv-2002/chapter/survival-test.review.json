@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "page": "chapter/survival-test",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "naruto-tv-2002",
+  "work_id": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+  "locale": "ja",
+  "source_hash": "baf7852d9b9c85ee7c782a5948f299fda95f97ccce301ea581eab77189521ffe",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "Pass or Fail: Survival Test · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "As their classmates gradually all meet up with their Jonin instructors who will decide whether they ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "Pass or Fail: Survival Test · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "Eventually, after Naruto sets up a juvenile trap, he and his group meet their instructor: Kakashi Ha",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "Pass or Fail: Survival Test · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "Now that Naruto, Sasuke and Sakura are a team, they meet with their sensei, the enigmatic and aloof ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "Pass or Fail: Survival Test · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "Appearing to be a slacker, Kakashi takes the day to let his students each introduce themselves and t",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "Pass or Fail: Survival Test · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "With the introductions over, Kakashi tells Team 7 that their test will begin tomorrow and that they ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "Pass or Fail: Survival Test · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "The next day, after forcing Team 7 to wait for him again, Kakashi explains that the test entails the",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "Pass or Fail: Survival Test · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "He presents to them a survival challenge where only two of them will pass, sending the failing stude",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "Pass or Fail: Survival Test · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "While Sasuke and Sakura hide themselves away as the test begins, Naruto attempts to face Kakashi hea",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "Pass or Fail: Survival Test · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "Taking advantage of Kakashi lecturing Naruto about falling for obvious traps, Sasuke seemingly takes",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "496abf007b224a288b01b77152afa31a3cb8cf14e867837f9d11ded45e3181ad"
+}

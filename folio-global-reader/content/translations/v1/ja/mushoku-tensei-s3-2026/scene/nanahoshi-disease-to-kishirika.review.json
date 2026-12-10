@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/nanahoshi-disease-to-kishirika",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "979a31077e7a5fb300617eb038ac3cbc0e6cc6f8bdbd1dc4c5698a6a5585065d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "慟哭",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "鲁迪乌斯请求协助七星",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "c03d3916178785e710ac95a19623c801a3be841f45a6581765f48c7f75dd8239"
+}

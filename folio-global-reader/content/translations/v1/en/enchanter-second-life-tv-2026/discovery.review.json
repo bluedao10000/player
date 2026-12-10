@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "en",
+  "source_hash": "cdf11d980b28db7a7e46999b90826855a9b5d6de446dfe2203c78caa4fd682bf",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [],
+  "title_attribution": "English anime release title.",
+  "review_digest": "c4e900cc25e246e77db3fc507ead2b8f777f40259cd041e302b889dda2e979df"
+}

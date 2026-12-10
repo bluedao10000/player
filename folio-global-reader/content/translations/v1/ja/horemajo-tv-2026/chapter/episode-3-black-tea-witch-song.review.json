@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-3-black-tea-witch-song",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "ja",
+  "source_hash": "1f0933fc173e8f7da84d8f072e45122c52cc3ecb80093384ceaa5c94fb43183b",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "哈里朱造访罗泽的小屋",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "第3集：紅茶の香る魔女の歌",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "魔女も知らない騎士の任",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "惚れ魔女)第3話「紅茶の香る魔女の歌」では、ラウラ王女の切実な依頼から始まり、ハリージュがロゼの小屋に通い続ける理由と、二人の距離が縮まっていく過程が丁寧に描かれました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "惚れ薬という不穏な依頼を背負いながら、森で過ごす時間はどこまでも穏やかで、だからこそ後に訪れる痛みの予感が胸に刺さります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "孤独だったロゼに「日常」が生まれる瞬間と、その日常を支える者たちの深い愛情――第3話はそうした物語でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "王宮に暮らすビッラウラ王女は、長年そばで仕えてきた騎士ハリージュに頼み事をします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 王宮のビッラウラ王女は、長く仕えるハリージュにある頼みごとをする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "その願いを果たすため、ハリージュは湖の魔女が住む庵へと向かいました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "そこで出会った魔女は、普通の若い娘でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "魔女の正体を知ったハリージュは、ふと目にした質素すぎる食事が気になってしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "ハリージュがロゼの小屋に通い始め、カビた茶葉を制止したり、タルトタタンを差し入れたりする中で、二人の距離は少しずつ縮まっていきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "ロゼが口ずさむ紅茶の歌をハリージュも知っていたこと、祖母の遺言の真意をハリージュが言葉にしてくれたこと――そうした積み重ねの中で、ロゼは「今、すごく幸せだ」と静かに呟くのでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "「どうか惚れ薬を手に入れてほしい」 3話の冒頭、ラウラ王女がハリージュに懇願する声は、これまでの彼女からは想像できないほど切実でした。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "理由など言わずとも知れておるだろう」と続ける彼女の言葉には、言い訳する余地すら許さない覚悟が滲んでいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "それを叶えるために出向いた先が“湖の魔女”の庵だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "「邪魔するぞ」 ハリージュはそう言って、タルトタタンの入ったカゴを手にロゼの小屋へ入ってきました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "まるで何年も通い慣れた場所のように。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ロゼが紅茶を淹れようとカビの生えた茶葉の缶を取り出したとき、ハリージュは「待って!」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "と声を上げました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "この反応は、前話で彼女の生活ぶりを目の当たりにした者だからこその自然な制止です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "「茶葉は明日持ってこよう」 彼はそう言いました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "そしてロゼが「明日も来るんですか?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "と尋ねると、「ああ、好みはあるか?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "と返す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "ロゼの「頻繁にいらっしゃるのでご都合は大丈夫なのか」という遠慮がちな問いかけに対し、ハリージュの答えは彼女の想像を超えていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "彼女は客として礼儀正しく振る舞おうとしています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "けれど相手は、もうそんな距離感で接してはいないのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "紅茶の香る魔女の歌 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "「問題ない、たまには休暇を取れと同僚がうるさくてな」",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "哈里朱造访罗泽的小屋",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "a53571d1a75f905868a3a5b3c401dea531f15400ce32ff27812590c6d87a549d"
+}

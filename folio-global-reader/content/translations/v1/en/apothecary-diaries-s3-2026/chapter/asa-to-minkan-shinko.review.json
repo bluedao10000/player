@@ -1,0 +1,490 @@
+{
+  "schema": 1,
+  "page": "chapter/asa-to-minkan-shinko",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "en",
+  "source_hash": "5d483faa512e03260b4e8d1cb82ab5ba81d6eb21a690ac4afa83c5d4bf55e1f8",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "毒見役が必要だと渋る馬閃を言いくるめ、壬氏は二つ返事で猫猫の同行を了承したことも語られる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "父親としての心配と、主に仕える者としての冷静な判断が入りまじった語りが、高順らしかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "都では、旅の目的に触れる会話も交わされていた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "あやつも大変だろうね」、「どんな花たちがたかってくるか」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "虫になぞらえると怒るだろうさ」という軽口には、壬氏を案じる気持ちと、どこか面白がっているような余裕の両方がある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "この時点ではまだ何の話か分からないが、最後まで見るとこの会話の意味がはっきりしてくる仕掛けになっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "語りの中で、蝗の害が西から流れてくることも改めて示される。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "西からバッタが来るということは」、「西でも被害がある可能性が高い」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "そして「人は飢えると荒れる」、「過去、戦の原因がそれであったことも多い」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "第3期の始まりから続いてきた蝗の問題が、国と国との関係にまでつながっていく。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "もしも戦が始まれば 西は要となる」という言葉からも、今回の旅が単なる視察ではないことが伝わってくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "一方の馬車の中では、馬閃が猫猫に複雑な国際情勢や政治の事情を延々と説明していた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "その場に北亜連と関係がある者も来るんだぞ」と熱心に話す馬閃に、退屈しきった猫猫。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "って聞いてるのか」、「聞いてます」というやり取りがいかにもこの二人らしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "熱心に教える側と、ほとんど聞き流している側の温度差が笑える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "宿場町に着くと、馬閃は「今日はこの村で宿を取る」、「うろうろするなよ」と釘を刺す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ところが猫猫は「食料買ってきます」とさっさと出かけてしまい、壬氏まで「ついていきます」とついてくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "気苦労の絶えない馬閃が少しかわいそうになるが、壬氏の楽しそうな様子を見ると、この旅を一番満喫しているのは壬氏なのかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "この地方は麻の栽培が盛んで、通りには麻の衣服が並び、パンにも麻の実がのっている。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "獣の毛皮が合わせられています」、「油を使っているみたいです」と、猫猫は町の暮らしを細かく観察していく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "そんな中で猫猫が気にしたのが、町の人々の様子だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "吸いすぎではないかと思いまして」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "麻と民間信仰 · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "道中、馬閃から複雑な国際情勢や政治事情について散々聞かされ退屈した猫猫は、宿場町に着いてすぐに壬氏とともに食料の調達へ出かける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "少量なら薬として使われるが、「日常的に吸うと依存性があります」、「そして大量なら毒となります」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "「毒と聞けば何でも食いつくわけではないのだな」と意外そうな壬氏に、猫猫は「依存性があるものは恐ろしいですよ」、「毒は抜こうとして抜けるものではありません」と言い切る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "そしてそのたとえが「やめようと思っても冬の朝の布団よりもずっと誘惑が大きいのですから」なのが猫猫らしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "毒にはどこまでも好奇心を向ける猫猫が、依存性のあるものには手を出さない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "薬師としての線引きがはっきりしていて、そこに猫猫の職業意識の高さを感じた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "ところが壬氏の返事は「部屋が暖かければそれほど問題ないぞ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "冬の朝の布団の誘惑すら知らない壬氏に、猫猫は心の中で「しまったこいつに庶民的価値観は無理だった」とあきれる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "麻と民間信仰 · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "この地域一帯は麻の栽培が盛んなようで、麻の衣服、麻の実を使った食べ物などが通りには並んでいた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "白い髪と赤い目をした少女の影が、この西の地にちらつく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "さらに店の人は「最近西の街道では盗賊が多いみたいだからね」、「商人も避けてるくらいだ」と教えてくれる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "商人が来なくなって食料が余っていたからこそ、安く分けてくれた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "サービスがいいわけだ」と納得する猫猫の観察眼が光る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "宿に戻ると、盗賊の話は馬閃たちの耳にも入っていた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "いわゆる通行料を取る類だそうです」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "万が一出会っても、話の分かる者がいれば「荷物の何割かで見逃してくれると」いう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "麻と民間信仰 · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "この町では、白蛇を神とする信仰も根付いており、白い髪と赤い目をした少女の存在がちらついていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "前を行く別の馬車が盗賊に襲われたらしい。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "寝てただろ」、「何のことでしょうか」ととぼける猫猫がおかしいが、襲われたのが阿多の一行だと分かって空気が変わる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "しかも里樹も一緒だと聞き、猫猫は「なぜだろう急激に不安が増す」と身構える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "里樹の不幸体質を思えば、無理もない心配だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "現場に着くと、盗賊たちは見事に打ち倒されていた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "どう抵抗したらこんなにボキボキに折れるものだろうか」と猫猫があきれるほどだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "『薬屋のひとりごと 第3期【第1クール】』第56話「麻と民間信仰」感想｜壬氏の奥方選び · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "一行の側からは「一応荷物を差し出すつもりでいたが」、「女は売り払うと言われてな」、「うちのは預かり物なのでさすがに困る」と淡々と説明される。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "麻と民間信仰 · Episode 56",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "さらに買い出しをしていると、住民から「西の街道に盗賊が出る」と教えられ...。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "c88fdbb2e24ba4b21d6b9fbf06f76833ad60070943995ae35e4b2a79ed5a441b"
+}

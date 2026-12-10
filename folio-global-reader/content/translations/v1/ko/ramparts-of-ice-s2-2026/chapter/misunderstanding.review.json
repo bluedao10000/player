@@ -1,0 +1,485 @@
+{
+  "schema": 1,
+  "page": "chapter/misunderstanding",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "ko",
+  "source_hash": "caf97111c3247c8275d1449537a5f36b1456e049723f9e807a348b1f44ff73bb",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "無理解",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "移り目",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『氷の城壁 第2期』第21話「無理解」は、「たくさん準備と練習をした文化祭も」、「本番はあっという間に終わり」というモノローグから始まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "その翌日、桃香は小雪を呼び出していた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "コユン先輩と話がしたくて」という桃香に、小雪は「うん私も」と応じる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "向かい合った二人の間で、桃香はためらわずに切り出した。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 湊と付き合って「彼女」になってからも、小雪の存在に不安を感じてしまう桃香。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "単刀直入に言います」、「湊と距離を置いてください」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "桃香の心の中では、ずっと押し殺してきた感情が渦巻いていた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "脅威じゃないと自分に言い聞かせながら」、「この人の存在が嫌で仕方がなかった」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "そして「だって嫌いなんだもん」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "結局湊のことが好きなら」、「掴んで離さなければよかったのに」という言葉には、自分が湊の彼女になった今もなお、小雪の存在に脅かされ続けている不安が表れていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "ところが小雪の答えは、拍子抜けするほどあっさりしていた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "わかった」、「雨宮君と距離を置く」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "文化祭で小雪と湊の親し気な姿を目撃した桃香は、翌日に小雪を呼び出し、湊と距離を置くように牽制する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "小雪は「私と雨宮くんは」「友達でしかない」と言い切り、「桃香ちゃんが嫌がる限り」、「私は雨宮くんに近づかない」と約束する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "そのうえで最後に添えたのが「雨宮くんのことは」「信じてあげて」という一言だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "自分のことよりも、湊と桃香の関係を気にかけている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "ここに小雪のまっすぐさがよく表れていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "それでも桃香は引き下がらない。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "なんで好きなのかって聞かれて否定しない時点で答えじゃないですか」と詰め寄りながら、心の中では「なんで私の方がたしなめられてるんだろう」、「とどめを刺しに来たのは私なのに」と戸惑っている。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "付き合ってるって言ったって結婚みたいな契約も何もない」、「口約束でしかないじゃないですか」という言葉は、桃香の不安の正体をそのまま言い当てていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "桃香の言葉を受けて、小雪は__?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "そして小雪は「どうでもいいとどう扱ってもいいは違うって」、「今日それだけは」「桃香ちゃんに伝えておきたかった」と結ぶ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "恋のさや当てになるかと思われた場面が、人との向き合い方についての真剣な忠告に変わっていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "この転換こそが第21話の前半の白眉だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "桃香は「すごい恨まれてますね」、「女の子に嫌われるのは慣れてるんですけど」と皮肉で返す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "けれど小雪は「桃香ちゃんそのものが嫌いなわけじゃない」、「嫌いになるほど多分まだちゃんと知らないでしょ」「お互い」と否定した。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "私は桃香ちゃんの行動に肯定できない部分があるだけだよ」という線の引き方が、とても小雪らしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "桃香は「自分を幸せにできるのって結局自分の行動次第じゃないですか」、「全員に等しく優しくみんなに配慮なんて私多分できないです」、「性格悪いんで」と開き直る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "小雪は「私だってそんなことできない」と認めたうえで、「自分のことばかり考えて行動してたら」、「足りない部分にばっか目が行って」、「結局心は不幸になると思う」と返した。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "湊は「コユンちゃんは友達だよ」、「ミキとかヨウタたちと同じで好きの区分が違うよ」と答え、もし小雪が湊を好きだと言っても「選ばないよ今桃香と付き合ってるんだから」と言い切った。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "けれど桃香の心には、「付き合ってるから」という言葉の引っかかりと、「何が足りないんだろう」、「できることは全部してるつもりでも」という焦りが残る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "湊は「何がそんなに不安」、「不安にさせてごめん」、「どうすれば不安なくなる」と問いかける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "けれど桃香が求めていたのは答えではなかった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "そういう論理的な話じゃなくて」、「感情の話」、「湊の感情の優先度」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "そして「距離感が嫌」、「二人が仲良くしてるのが嫌」と訴える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "それに対する湊の返事は「分かった」、「けど距離ってどのくらい」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "続く「一緒に遊んだりしてたのが嫌だったってことだよね」、「それとも完全に縁を切ってほしいってこと」という言葉は、昼間に小雪が返したものとほとんど同じだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "桃香と小雪の話し合いで小雪が語った「どうでもいいとどう扱ってもいいは違う」という言葉と、兄が湊に残した「自分をわかってねえと人と向き合うこともできねえからな」という言葉。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "この二つは、他人と向き合うことと自分と向き合うことが、本当は同じ一つのことなのだと教えてくれるように響き合っていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "かつて小雪は、人を遠ざけるために心に城壁を築いていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "湊はその城壁を少しずつ崩してきた存在だったが、第21話で明らかになったのは、湊自身もまた別の形の城壁を抱えていたという事実だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "人に近づき、誰にでも優しくすることで、本当の自分に触れさせない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "小雪とは正反対の方法で、湊も自分を守ってきたのだと気づかされる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "湊がたどり着いた結論は、桃香にとって痛みを伴うものになるかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "無理解 · Episode 21",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "けれど、自分を偽ったまま関係を続けるよりも、ずっと誠実な選択でもある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "d8155d16edd57a3d898daa4d083d0fbc6ad6476d131d294967c50d0b353f96fc"
+}

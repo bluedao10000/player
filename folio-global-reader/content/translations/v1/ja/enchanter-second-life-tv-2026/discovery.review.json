@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "ja",
+  "source_hash": "cdf11d980b28db7a7e46999b90826855a9b5d6de446dfe2203c78caa4fd682bf",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/4/title",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "あのパン屋には一度も行ったことが無かったのでこれを機にメロンパンでも頬張って犬の散歩にでも行くかワフッ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！",
+      "lang": "ja"
+    }
+  ],
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://sh-anime.shochiku.co.jp/chiifuyo-anime/",
+  "review_digest": "aac71bef19ef84fcb7a403c5407b018c216b59c39fbadd7f827dc8541cf63341"
+}

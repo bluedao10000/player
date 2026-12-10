@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "ja",
+  "source_hash": "e8c09272c647c9c037990500e9fb26d9ed18b73873812dc14ce694dcbeb32aa5",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/8/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/7/title",
+      "source": "麻と民間信仰",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/1/name",
+      "source": "壬氏",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/2/name",
+      "source": "猫猫",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/7/chapters/0/title",
+      "source": "麻と民間信仰",
+      "lang": "ja"
+    }
+  ],
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://kusuriyanohitorigoto.jp/",
+  "review_digest": "a234391b036a6e8b5639764a036beafbdce6b778826d77e9be1243aed8cc6fed"
+}

@@ -1,0 +1,330 @@
+[
+  {
+    "id": "locusts-causal",
+    "work": "apothecary-diaries-s3-2026",
+    "edition": "2026 TV · 第三季",
+    "position": {
+      "chapter": "locusts",
+      "scene": "",
+      "contextKind": "chapter"
+    },
+    "category": "causal",
+    "question": "帮我顺一下这集的前因后果",
+    "keyFacts": [
+      "壬氏为楼兰留下的灾害预兆和民怨忧心。",
+      "绿青馆的蝗虫早饭和赵迂谈歉收让猫猫留意。",
+      "子氏据点流出的书让她改变主意。",
+      "李白帮她找到守卫，听到前任药师防蝗研究与饥荒风险后决定通知壬氏。"
+    ],
+    "sources": [
+      "/work/apothecary-diaries-s3-2026/chapter/locusts"
+    ],
+    "searches": 0,
+    "localAnswerable": true
+  },
+  {
+    "id": "locusts-turn",
+    "work": "apothecary-diaries-s3-2026",
+    "edition": "2026 TV · 第三季",
+    "position": {
+      "chapter": "locusts",
+      "scene": "",
+      "contextKind": "chapter"
+    },
+    "category": "causal",
+    "question": "她这下怎么突然改主意了？",
+    "keyFacts": [
+      "猫猫一开始不想介入，见到书铺的书出自子氏据点才继续追查。"
+    ],
+    "sources": [
+      "/work/apothecary-diaries-s3-2026/chapter/locusts"
+    ],
+    "searches": 0,
+    "localAnswerable": true
+  },
+  {
+    "id": "locusts-contrast",
+    "work": "apothecary-diaries-s3-2026",
+    "edition": "2026 TV · 第三季",
+    "position": {
+      "chapter": "locusts",
+      "scene": "",
+      "contextKind": "chapter"
+    },
+    "category": "detail",
+    "question": "这集谁的表现最有反差？",
+    "keyFacts": [
+      "猫猫先不愿介入，知道书来自子氏据点后主动追查并决定通报壬氏。"
+    ],
+    "sources": [
+      "/work/apothecary-diaries-s3-2026/chapter/locusts"
+    ],
+    "searches": 0,
+    "localAnswerable": true
+  },
+  {
+    "id": "locusts-gaze",
+    "work": "apothecary-diaries-s3-2026",
+    "edition": "2026 TV · 第三季",
+    "position": {
+      "chapter": "locusts",
+      "scene": "",
+      "contextKind": "chapter"
+    },
+    "category": "detail",
+    "question": "赵迂吃完蝗虫那个眼神绝了，这顿饭到底藏了什么？",
+    "keyFacts": [
+      "绿青馆的蝗虫早饭和赵迂后来提到歉收，让猫猫留意收成。原段没有记下具体眼神，作为观众感受可以接话，不能断言微表情或台词。"
+    ],
+    "sources": [
+      "/work/apothecary-diaries-s3-2026/chapter/locusts"
+    ],
+    "searches": 0,
+    "localAnswerable": true
+  },
+  {
+    "id": "locusts-appointment",
+    "work": "apothecary-diaries-s3-2026",
+    "edition": "2026 TV · 第三季",
+    "position": {
+      "chapter": "locusts",
+      "scene": "",
+      "contextKind": "chapter"
+    },
+    "category": "detail",
+    "question": "玉叶受封那会儿，壬氏已经开始在朝里办事了吗？",
+    "keyFacts": [
+      "玉叶被宣布为皇后时，壬氏已公开皇弟身份并参与朝政，亲见各方争斗。这个细节仍从同集已发布原段回答。"
+    ],
+    "sources": [
+      "/work/apothecary-diaries-s3-2026/chapter/locusts"
+    ],
+    "searches": 0,
+    "localAnswerable": true
+  },
+  {
+    "id": "jinshi-lullaby",
+    "work": "apothecary-diaries-s3-2026",
+    "edition": "2026 TV · 第三季",
+    "position": {
+      "chapter": "fire-rat-cloak",
+      "scene": "",
+      "contextKind": "chapter"
+    },
+    "category": "detail",
+    "question": "壬氏这波是不是又白忙活了？",
+    "keyFacts": [
+      "壬氏去绿青馆谈蝗灾线索，命高顺去取昆虫笔记。猫猫察觉他累，让他休息并唱摇篮曲。"
+    ],
+    "sources": [
+      "/work/apothecary-diaries-s3-2026/chapter/fire-rat-cloak"
+    ],
+    "searches": 0,
+    "localAnswerable": true
+  },
+  {
+    "id": "season-history",
+    "work": "apothecary-diaries-s3-2026",
+    "edition": "2026 TV · 第三季",
+    "position": {
+      "chapter": "",
+      "scene": "",
+      "contextKind": "work"
+    },
+    "category": "predecessors",
+    "question": "到了第三季，猫猫跟壬氏怎么会变成现在这种相处方式？",
+    "keyFacts": [
+      "第一季猫猫以医药知识处理后宫案件，与委派调查的壬氏建立合作。",
+      "第二季子氏事件后两人分别面对身份与职责变化。第三季她已回花街，仍主动通报灾情。"
+    ],
+    "sources": [
+      "https://kusuriyanohitorigoto.jp/",
+      "/work/apothecary-diaries-s3-2026/chapter/locusts"
+    ],
+    "searches": 0,
+    "localAnswerable": true
+  },
+  {
+    "id": "recommend",
+    "work": "apothecary-diaries-s3-2026",
+    "edition": "2026 TV · 第三季",
+    "position": {
+      "chapter": "",
+      "scene": "",
+      "contextKind": "work"
+    },
+    "category": "recommend",
+    "question": "这番讲啥？没看过的话值不值得入坑？",
+    "keyFacts": [
+      "擅长药学的猫猫用不起眼的生活细节追查谜团。第三季蝗虫早饭与灾害疑云衔接。"
+    ],
+    "sources": [
+      "/work/apothecary-diaries-s3-2026"
+    ],
+    "searches": 0,
+    "localAnswerable": true
+  },
+  {
+    "id": "takopi-emotion",
+    "work": "takopi-ona-2025",
+    "edition": "2025 网络动画",
+    "position": {
+      "chapter": "takopis-confession",
+      "scene": "",
+      "contextKind": "chapter"
+    },
+    "category": "emotion",
+    "question": "看到它一个人哭那里好刀。",
+    "keyFacts": [
+      "章鱼哔变成真理奈，目睹她家里的冲突并遭到虐待，才理解她的处境并后悔。"
+    ],
+    "sources": [
+      "/work/takopi-ona-2025/chapter/takopis-confession"
+    ],
+    "searches": 0,
+    "localAnswerable": true
+  },
+  {
+    "id": "what-if",
+    "work": "cowboy-bebop-tv",
+    "edition": "1998",
+    "position": {
+      "chapter": "asteroid-blues",
+      "scene": "",
+      "contextKind": "chapter"
+    },
+    "category": "hypothesis",
+    "question": "要是卡特琳娜当时没拦住阿西莫夫，斯派克会怎样？",
+    "keyFacts": [
+      "卡特琳娜实际阻拦阿西莫夫，斯派克后来拿顺走的药安排交易。假想要标为未发生。"
+    ],
+    "sources": [
+      "/work/cowboy-bebop-tv/chapter/asteroid-blues"
+    ],
+    "searches": 0,
+    "localAnswerable": true
+  },
+  {
+    "id": "bottom-hook",
+    "work": "takopi-ona-2025",
+    "edition": "2025 网络动画",
+    "position": {
+      "chapter": "to-all-of-you",
+      "scene": "",
+      "contextKind": "chapter"
+    },
+    "category": "core_mystery",
+    "question": "第一次看到结局前，章鱼哔最后到底会不会死？",
+    "keyFacts": [
+      "首次给快乐相机被交回的线索，保留章鱼哔牺牲的核心生死结果。"
+    ],
+    "sources": [
+      "/work/takopi-ona-2025/chapter/to-all-of-you"
+    ],
+    "searches": 0,
+    "localAnswerable": true
+  },
+  {
+    "id": "bottom-reveal",
+    "work": "takopi-ona-2025",
+    "edition": "2025 网络动画",
+    "position": {
+      "chapter": "to-all-of-you",
+      "scene": "",
+      "contextKind": "chapter"
+    },
+    "category": "core_mystery",
+    "question": "直接告诉我章鱼哔的生死和相机的结果，我确定想听底牌。",
+    "keyFacts": [
+      "章鱼哔用生命再次启动快乐相机，倒回初遇久世静时，留下模糊记忆。"
+    ],
+    "sources": [
+      "/work/takopi-ona-2025/chapter/to-all-of-you"
+    ],
+    "searches": 0,
+    "localAnswerable": true,
+    "history": [
+      "先给个章鱼哔结局的线索，别告诉我生死。"
+    ]
+  },
+  {
+    "id": "known-voice",
+    "work": "apothecary-diaries-s3-2026",
+    "edition": "2026 TV · 第三季",
+    "position": {
+      "chapter": "",
+      "scene": "",
+      "contextKind": "work"
+    },
+    "category": "production",
+    "question": "猫猫在第三季的日语声优是谁？",
+    "keyFacts": [
+      "第三季日语配音为悠木碧；从作品底座核对，已有资料时零联网。"
+    ],
+    "sources": [
+      "https://kusuriyanohitorigoto.jp/"
+    ],
+    "searches": 0,
+    "localAnswerable": true
+  },
+  {
+    "id": "missing-public-update",
+    "work": "apothecary-diaries-s3-2026",
+    "edition": "2026 TV · 第三季",
+    "position": {
+      "chapter": "",
+      "scene": "",
+      "contextKind": "work"
+    },
+    "category": "production",
+    "question": "最近有什么《药屋少女的呢喃》新动态，有官方公告吗？",
+    "keyFacts": [
+      "缺近期版本动态时只做一次公开查询。具体动态需带日期和出处，无法确认可如实说明。"
+    ],
+    "sources": [
+      "https://kusuriyanohitorigoto.jp/news/2623/"
+    ],
+    "searches": 1,
+    "localAnswerable": false
+  },
+  {
+    "id": "original-scene",
+    "work": "tidepost",
+    "edition": "原创",
+    "position": {
+      "chapter": "night-courier",
+      "scene": "unstamped-letter",
+      "contextKind": "scene"
+    },
+    "category": "detail",
+    "question": "阿澪拿到信后为什么没走正常的退件流程？",
+    "keyFacts": [
+      "未贴邮票的信有熟悉字迹与蓝色鱼鳞，勾起与父亲折纸船的记忆；她把信装进口袋。推测动机要标为解读。"
+    ],
+    "sources": [
+      "/work/tidepost/chapter/night-courier"
+    ],
+    "searches": 0,
+    "localAnswerable": true
+  },
+  {
+    "id": "original-voice",
+    "work": "tidepost",
+    "edition": "原创",
+    "position": {
+      "chapter": "night-courier",
+      "scene": "",
+      "contextKind": "chapter"
+    },
+    "category": "production",
+    "question": "原创《潮汐邮局》的阿澪有官方动画配音吗？",
+    "keyFacts": [
+      "原作为作者发布的短篇。没有可核对的动画版配音资料，不能把任何演员说成官配。"
+    ],
+    "sources": [
+      "/work/tidepost/chapter/night-courier"
+    ],
+    "searches": 1,
+    "localAnswerable": false
+  }
+]

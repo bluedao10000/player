@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "sekamajo-tv-2026",
+  "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
+  "locale": "ko",
+  "source_hash": "94bd5430807c235879c78257d67856330b245b7b4bbd360f6feab4a5ff08d96d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [],
+  "review_digest": "28eed239c7922895715b56d1b55b4e263a1a332be36e0a14fb5923ec777afa26",
+  "title_attribution": "한국어 작품명은 엔딩 주제가 공식 발표의 표기를 따릅니다. https://rokudenashi-official.com/news/detail/88394?lang=ko"
+}

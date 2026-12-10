@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "page": "home",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "en",
+  "source_hash": "534d43a9cc2c7ff7cadb3a73ca0813537efd2b24166a0ab8f43ad808e1fdc2cb",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_caption": {
+      "source": "酒吧所在的小镇，提华纳",
+      "target": "Tijuana, the town where the bar stands"
+    },
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/1/image_caption": {
+      "source": "追逐开始前，斯派克牵着爱因穿过唐人街",
+      "target": "Spike walks Ein through Chinatown before the chase begins."
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [],
+  "title_attribution": "English series title and session names from the English release.",
+  "review_digest": "2e2c2d20a0a63f20c5c6ac8fb9fa1de0dbf917cb29ed0363e2064e88d56a7f0f"
+}

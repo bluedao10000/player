@@ -1,0 +1,405 @@
+{
+  "schema": 1,
+  "page": "chapter/opium-that-is-not-steroids",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "ja",
+  "source_hash": "ee30133eda18a76b1aaa9a1f87d838729eb684dd154de1a5a8587bd1ac6832f9",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "寻找新冒险成员",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "今回本格的に登場となった暗殺の母。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "陰口に関するセリフは、結構インパクトのある内容だけに、アニメでどのように表現するのか気になっていましたが、今回はサブタイトルにその内容を押し込み、その直前のセリフから繋げることで、本人に直接喋らせずと",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "この表現、直接口に出して語らせるのではなく、あえて間接的に表現することで、かえってその内容が強く印象に残る形になっていたように思えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "聞こえてくるセリフの方はちょっとノイズがかかった音になっていたのも、規制がかかった感がちょっと出ていて少し笑ってしまいました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "とはいえ、そんな彼女のお話の本題は、ミラベルへ向ける執着と、その独りよがりな会話っぷり。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 「ママ、私もう暗殺はしたくない」 「青の水晶」の借金返済を目指して立ち上がったレインとリリィは、高額報酬クエストに備えて新たな冒険のメンバーを探し始め",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "彼女を心配している、気遣っているように見せながらも、自分が被害者であるかのように振る舞い、都合よくミラベルを操ろうとしているだけ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "原作を読んでいた時にも感じた理不尽さや、会話が成立しているようで実のところ全く成立していない、こちらの話を聞く気などなく、自分の都合ばかりを押し付けてくる嫌な感じがしっかりと表現されていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "こういうキャラクターの怖さというのは、一見すると普通に会話ができているように見えるところにある気がします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "相手を理解するような話ぶりをし、心配しているような言葉も口にする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "しかし、よく聞いていると相手の気持ちを理解しようとしているわけではなく、最初から自分の中にある結論に相手を当てはめようとしているだけ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "少し話しているだけなら、気が強くて少々面倒なおばちゃんという程度にも見えるのですが、会話を続けていくと、他の誰かを気にかけているような様子などなく、ひたすら自分自身の言葉を押し付けていることがわかって",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "相手の反応によって考えを変えることもなく、こちらが何を言おうと結局は自分の都合のいい方向に話を持っていこうとする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "ふたりは冒険に誘うためミラベルのもとを訪れるが、そこで目にしたのは暗殺の母とミラベルの歪な親子関係だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "また、最後に指を折りながら損得勘定を数えていく場面も、彼女の本質がよく表れていた部分。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "あれだけ大事な存在であるかのように語っていたミラベルですら、自分にとって割に合わないと判断すれば、あっさりと切り捨ててしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ここまでの会話で見せていた心配するような態度が、結局は自分の利益のためのものだったことが改めて浮き彫りになります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "ミラベルを大切にしているという言葉も、彼女自身の価値観の中で都合よく利用できる間だけのものだったというのが、何とも嫌なところ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "それまでの会話では、いかにも自分が正しいことを言っているかのように振る舞っていたのに、最後には非常に現実的な損得勘定を始める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "この切り替わりもまた、彼女の怖さを強調していたように思えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "一見すると、どこにでもいそうな気の強いおばちゃん。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "しかし暗殺の母の冷酷な損得勘定から、ミラベルはあっさり捨てられてしまうのだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "今回は、マーガレットが青の水晶に入ることができずにいる一方で、ホットドッグ屋に転職したバリオスの背中を押すエピソードも挟まれました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "こちらは、漫画の時点でも少し不思議な演出だった、あの会話のくだりがそのままアニメ化されており、相変わらず原作の細かな部分まで丁寧に拾っている印象。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "アニメとして見ても、あの独特なやり取りがそのまま残されていたのはちょっと面白かったです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "ただ、単にバリオスの転職を描くためだけの話というわけではなく、マーガレット自身が今の状況から一歩踏み出すためのきっかけにもなっているのが大事なところ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "自分の中で迷いを抱え、なかなか前に進めずにいるマーガレットに対して、別の道を選んだバリオスの姿を見せることで、彼女がどうするべきかを考えるきっかけになっているように思えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "これまでのマーガレットは、青の水晶に入ることができないという状況もあって、どうしても立ち止まってしまっている印象がありました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "そんな中で、バリオスがホットドッグ屋という新しい道を選んでいることは、彼女にとっても一つの刺激になったはず。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "一方、「王獣の牙」を畳み公園でアメリカンドッグのキッチンカーを営むバリオスは、思い込みから素直になれず、心を閉ざしたマーガレットに「青の水晶」へ入るよう説得するが―—!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "また、今回の話はマーガレット周りのエピソードだけでなく、ここからレインの強化付与の価値に半グレたちが気付いていくという、今後の展開にも繋がっていく部分。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "これまではレインの能力が周囲にどう評価されていくのかという部分も、物語の中で少しずつ描かれてきましたが、今回の流れから、今後改めてそれが本人の知らないところでも大きな意味を持ち始めることになっていきま",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "ただ、このあたりまで描くとなると、仮に今回のアニメが1クール構成だとすると、残りの話数を考えた時に、どこまで描き切れるのかは少し気になるところ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "グレたちがレインの能力に目を付けていく流れまで進めるとなると、割と尺が必要になりそうです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "ここまでの構成を見ると、原作のエピソードを丁寧に拾っている印象もあるだけに、少し尺が足りない気がします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "もしかすると分割2クールのような構成もあるのかもしれませんが、果たしてどうなるのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "マーガレット周りのエピソードが今後どのようにレインの物語に繋がっていくのかも含めて、続きが気になるところです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "寻找新冒险成员",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "dce1345a21edd90a0e521ac09481099ffc792a5c96fe317ee6a64ba60c601830"
+}

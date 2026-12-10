@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/tokyo-door",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "takopi-ona-2025",
+  "work_id": "f29cc938-1afd-4a49-861e-a37d72885280",
+  "locale": "ko",
+  "source_hash": "46dd5f87eb70f6387833b53b098803537fd00b3f29687ea75022de5b5dc3e21d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "review_digest": "015de784212100ef45b2931cc5c4ff649a51d7e7603ea5de68d48491869dd5a6"
+}

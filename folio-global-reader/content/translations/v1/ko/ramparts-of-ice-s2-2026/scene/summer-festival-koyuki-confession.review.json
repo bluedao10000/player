@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/summer-festival-koyuki-confession",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "ko",
+  "source_hash": "5efe91093da2057275668db1de35852ead1dcc2b269ee7e1bb4f80f8b043a0ae",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "本心",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "夏祭中小雪直面苦涩心意",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "冰川小雪",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "362a33468e39459fa08f1b8585673dc8aac74af05c4daae4a9b819818029abfb"
+}

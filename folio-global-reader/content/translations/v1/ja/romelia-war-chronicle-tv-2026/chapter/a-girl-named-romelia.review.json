@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "page": "chapter/a-girl-named-romelia",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "romelia-war-chronicle-tv-2026",
+  "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
+  "locale": "ja",
+  "source_hash": "547f85acec9689ead94acdb2d181b1717552d188dd409294370925ecab87b607",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "不参加凯旋的人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "名叫罗梅莉亚的少女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "卡尔鲁斯堡的讨伐队",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『ロメリア戦記』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "いきなり魔王ゼルギスとの決戦から始まるので、「そこからやるのか」とまず驚きました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『ロメリア戦記』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "アンリ王子の独断的な突撃で戦況が厳しくなり、それでも仲間の連携で魔王を倒す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『ロメリア戦記』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "普通の冒険譚なら、ここから凱旋して大団円でもおかしくありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "ロメリアという少女 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "魔王ゼルギス討伐に赴いたロメリア一行は、アンリ王子の独断的な突撃により激戦となるが、仲間の連携でなんとか魔王を討ち取った。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『ロメリア戦記』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "ところが『ロメリア戦記』は、そこをスタート地点にしてきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『ロメリア戦記』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "戦闘に直接加わらなかったロメリアは足手まとい扱いされ、アンリから婚約破棄まで告げられる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『ロメリア戦記』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "この切り替わりの速さが容赦ない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "ロメリアという少女 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "しかしその戦いの後、戦闘に直接加わらなかったとしてロメリアはパーティ一行から足手まといだと断罪され、アンリから一方的に婚約を破棄されてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『ロメリア戦記』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "第1話で一番刺さったのは、ロメリアだけが勝利の先に残る問題を見ているように感じられたこと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『ロメリア戦記』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "魔王を倒した。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『ロメリア戦記』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "だから全部終わり――ではない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『ロメリア戦記』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "荒れた土地も、人々の暮らしも、残った魔族の脅威も、その瞬間に消えてくれるわけではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『ロメリア戦記』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "凱旋への参加すら許されず実家へ戻り、商人からも軽く見られ、母からも失望を向けられる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『ロメリア戦記』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ここまで続くとかなり胃が痛い展開ですが、ロメリアの芯は折れないんですよね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『ロメリア戦記』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "周囲からの評価が落ちても、自分が次にやるべきことまで見失わない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『ロメリア戦記』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "この主人公像がかなり好みでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『ロメリア戦記』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "派手な戦闘能力を見せて相手を黙らせるタイプではなく、状況を見て次の一手を考える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『ロメリア戦記』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "第1話だけでも「この子は、評価されなくても必要なことをやる人なんだな」と伝わってきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "ロメリアという少女 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "凱旋に参加することも許されず、実家に帰ることとなったロメリアを迎えたのは、周囲の冷たい反応だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "不参加凯旋的人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "罗梅莉亚战记",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "36afed1998f60ffc9e0602e61203664c464b601c2cb454df05ffcddd8365ceea"
+}

@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "page": "chapter/if-there-is-no-bread",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "ko",
+  "source_hash": "a2fbb83526fe29bc5b51bc190aa2dcd56b3061ad9858a23547a4b06bb730ecd5",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "Let Them Eat Cake · Episode 51",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "A villager summons Maomao to treat his malnourished daughter, who displays dilated pupils and discol",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "第51話「麺麭がなければ」 · Episode 51",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "緑⻘館の男衆頭・右叫と共に、花街近くの路地裏に立つあばら屋に案内された猫猫。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "Let Them Eat Cake · Episode 51",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "She discovers the girl ate an unusual sweet containing an abortifacient ingredient, which also cause",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "Let Them Eat Cake · Episode 51",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "Ukyou discovers that the family's neighbor lost his fingers after having the same sweet, learning he",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "第51話「麺麭がなければ」 · Episode 51",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "話を聞くと、姉は物乞いでもらった焼き菓子を妹に食べさせたという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "Let Them Eat Cake · Episode 51",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "Maomao takes the girl home for rehabilitation with Chou-u's help.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "Let Them Eat Cake · Episode 51",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "The girl's older sister, tired of their abusive gambling-addicted father, wants to become a courtesa",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "Let Them Eat Cake · Episode 51",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "Maomao agrees to introduce them to the Verdigris house.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "Let Them Eat Cake · Episode 51",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "Their father fails to reclaim them.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "Let Them Eat Cake · Episode 51",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "Jinshi receives reports from the Mi clan of spies about suspicious drugs circulating in the streets,",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "Let Them Eat Cake · Episode 51",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "They must, however, catch the culprits in the act due to lack of evidence.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "Let Them Eat Cake · Episode 51",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "Basen delivers the recovered insect volume Maomao requested, but there is no locust information on t",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "Let Them Eat Cake · Episode 51",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "She thinks Sazen deceived her, but he points out that there is a missing third volume, which he spec",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "Let Them Eat Cake · Episode 51",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "Maomao seeks out Suirei, who now lives with Ah-Duo under the name \"Rei\", for answers.",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "2961acd3e1d0d30d8040a7ae345ea2af6a4c2a1eb652ae090d3c5ce1b4a6d8f9"
+}

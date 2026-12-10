@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "page": "chapter/becoming-an-adventurer",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "sekamajo-tv-2026",
+  "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
+  "locale": "ja",
+  "source_hash": "e6043896129d3ad98aaf28184e3dca71e8d8a8818c9a46c1713c2580cec17539",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/next_chapter/title",
+      "source": "掲示板を見てみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『世界最強の魔女、始めました』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "第2話の出発点からして、ローナはもう普通の冒険者候補ではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『世界最強の魔女、始めました』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "公式あらすじでも「猪突のブーツ」で爆走してイフォネの町へ到着するとされており、便利アイテムを得たらまず全力で使う、この少女のブレーキのなさが実に分かりやすいです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "冒険者になってみた！ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "『猪突のブーツ』で爆走しイフォネの町に到着したローナは、膝の負傷で冒険者を諦めた衛兵・ラインハルテと出会う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『世界最強の魔女、始めました』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "町の門番ラインハルテは、かつて「疾風迅雷」の異名を持つ凄腕冒険者だったものの、膝の負傷で冒険者を引退した青年。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『世界最強の魔女、始めました』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "そんな彼が抱える問題を、ローナはあっという間に解決してしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "冒険者になってみた！ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "彼が抱える問題をあっという間に解決し 、念願の冒険者ギルドへ向かう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『世界最強の魔女、始めました』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "第2話で一番おいしいのは、やはりギルドマスターのエリミナです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『世界最強の魔女、始めました』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ググレカース家の命令を受け、ローナを痛めつける側として待ち構えていたはずが、規格外すぎる魔力を前に立場がひっくり返っていきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "冒険者になってみた！ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "そこにはググレカース家に命じられ、ローナを痛めつけようとするギルドマスターのエリミナが待ち構えていたが......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『世界最強の魔女、始めました』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "そこで今回は、ローナの自己認識と周囲の評価のズレを前面に出した。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『世界最強の魔女、始めました』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ローナは冒険者として普通に振る舞っているつもりなのに、ラインハルテの人生を動かし、エリミナを震え上がらせる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『世界最強の魔女、始めました』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "そのズレが会話のテンポを生み、戦闘以外でも主人公のチート性を楽しめる形になっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "冒険者になってみた！ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "ローナの規格外すぎる魔力を前にエリートな魔法使い・エリミナの背筋に激震が走る!",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "5cda42f3f549984d9f95249dc754387d59b8146cfc200178bcbf4fedec5c6986"
+}

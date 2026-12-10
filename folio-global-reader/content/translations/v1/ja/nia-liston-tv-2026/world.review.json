@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "ja",
+  "source_hash": "77634498914eea2aab859e8ce3d3d826030b32e742a8f849a347848232ed5317",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/1/title",
+      "source": "王都的工作",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/2/title",
+      "source": "舞台落幕后",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/3/title",
+      "source": "少女たちの出会い",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "魔法映像普及活動会議",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "学院武斗大会开播",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "剣鬼の魔剣",
+      "lang": "ja"
+    },
+    {
+      "path": "/completed_scope/picks/0/name",
+      "source": "镜头前的康复消息",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/1/name",
+      "source": "镜头前的排练",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/2/name",
+      "source": "舞台落幕后调查",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/3/name",
+      "source": "倪亚入学来到王都",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/6/name",
+      "source": "倪亚走向擂台",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/7/name",
+      "source": "倪亚闯入生死危局",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "镜头前的康复消息",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/1/title",
+      "source": "镜头前的排练",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/2/title",
+      "source": "舞台落幕后调查",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/3/title",
+      "source": "倪亚入学来到王都",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/6/title",
+      "source": "倪亚走向擂台",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/7/title",
+      "source": "倪亚闯入生死危局",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/title",
+      "source": "镜头前的康复消息",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/1/chapters/0/title",
+      "source": "王都的工作",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/1/title",
+      "source": "镜头前的排练",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/chapters/0/title",
+      "source": "舞台落幕后",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/title",
+      "source": "舞台落幕后调查",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/3/chapters/0/title",
+      "source": "少女たちの出会い",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/3/title",
+      "source": "倪亚入学来到王都",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/4/chapters/0/title",
+      "source": "魔法映像普及活動会議",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/5/chapters/0/title",
+      "source": "学院武斗大会开播",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/6/title",
+      "source": "倪亚走向擂台",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/7/chapters/0/title",
+      "source": "剣鬼の魔剣",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/7/title",
+      "source": "倪亚闯入生死危局",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "ff3766e9ef69e328a45fcc58fbd1450a1616e835b2dd2596880408edfbb121e4"
+}

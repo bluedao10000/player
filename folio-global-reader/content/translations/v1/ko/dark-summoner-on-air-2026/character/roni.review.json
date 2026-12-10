@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "page": "character/roni",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "dark-summoner-on-air-2026",
+  "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
+  "locale": "ko",
+  "source_hash": "9cd92ddfe026bffdb56c64246914e9e4c2998d3b5a1be6a4f4b035fd115a2471",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "暗黑召唤师与顽固神官",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/1/title",
+      "source": "走不出去的房间",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/2/title",
+      "source": "第3集：ダークサモナーと〇ーメン怪盗",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "ダークサモナーと",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/4/title",
+      "source": "ダークサモナーとエルフの過去",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/5/title",
+      "source": "ダークサモナーと謎の復讐者",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/6/title",
+      "source": "黑暗召唤师与哥布圈公主",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/7/title",
+      "source": "ダークサモナーと教会の審問官",
+      "lang": "ja"
+    },
+    {
+      "path": "/character/name",
+      "source": "罗尼",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "药铺外的等候",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/2/title",
+      "source": "夜晚修道院特训",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/3/title",
+      "source": "罗尼冲向奥克巢穴救阿莫娜",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/4/title",
+      "source": "罗尼逐渐敞开心扉",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/5/title",
+      "source": "地下城中递出遗物",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/6/title",
+      "source": "罗尼看信傻笑",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "e3fcaa60233f154ffaef6e52088920fe3748c80d7d079f3eacc7c63f219fb068"
+}

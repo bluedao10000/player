@@ -1,0 +1,435 @@
+{
+  "schema": 1,
+  "page": "chapter/nyas-little-sister-is-popular",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "ko",
+  "source_hash": "2748f6938314fb888352b9f145ed24fde9f0ff8cf079b965e6a7379df74685fe",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "ニャーの妹ちゃんはモテモテにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "ニャーもイベントを楽しむにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "あらすじの一行目が謝罪から始まっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "一本目から並べる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ニャーがヤニねこにゃ、ニャーの後輩たちにゃ、ニャーはボケよりツッコミ寄りにゃ、ニャーのまわりは変人ばかりにゃ、ニャーたち秘境に行くにゃ、ニャーの夏が始まって終わるにゃ、ニャーも親から生まれたにゃ、ニャ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "九本すべてが同じ型で、しかも全部が姉本人の口ぶりで書かれている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "今回だけは題の主語が妹のほうにあるのだが、それでも語り手は姉のままである。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "第9話のあらすじは、常識改変アプリの説明のあとに、ちなみに清潔感には一切の変化がない、と付け足す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "そして最後が、そこも改変しといてよ、である。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 下品な話で申し訳ないんだけど、今回は駅のトイレやアパートの自室で、ヤニねこのアカン「トイレ事情」が周囲を巻き込む大騒動に。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "ところが、その二つとも姉を経由して起きている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "近づく理由も、外す理由も、姉のほうにある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "教室の会話が、妹子はどういう子か、というところから始まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "お姉ちゃん子だよね、なんだかんだ好きだね、かわいい、まではいい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "そこからでも、そのお姉ちゃんってのがクセモノらしくてさ、とにかくだらしないって聞くねになり、外で用を足す、という話まで出てくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "姉の噂が、妹の人物像として組み立て直されていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "聞かされた側は、その一言を額面どおりに受け取って、素直に怖がる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "一方、学校では密かに妹子に想いを寄せる王子様系女子からプレゼントフォー妹子。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "中身については公式のあらすじが、またもやトイレ周りのアレ、と書いている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "残された一言が何がいけなかったのかしらで、本人には最後まで分かっていない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "もう一人は、屋上で本を読んでいる級友である。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "妹子のほうから、小論文がすごい苦手で教えてほしいの、と頼みに行く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "切り出し方がお姉ちゃんから聞いたんだけど、小説書いてるんだよねだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "学年の成績も運動も自分で持っている妹子が、人に近づくときの材料だけは姉から受け取っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "姉の話は出るのに、姉本人は妹の場面に現れない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "でもその中身は、またもやトイレ周りのアレになってまして...。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "今からあなたはタバコが吸いたくなくなる、どんどん好きじゃなくなる、と唱えさせる形になっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "先輩で試してみたら、すんごい効いちゃいましてと本人が笑っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "効きすぎたことの後始末は誰も考えていない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "すぐに、なんで歯磨きしとんの、と突っ込まれる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "答えが物を咥える欲求は消えないみたいっすだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "タバコへの欲求だけを消したので、口に何か入れておきたい部分がそのまま残っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "改変されたのは対象であって、癖ではない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "さらに、ヤクねこが手に入れた「常識改変アプリ」によって、ヤニねこが過激な嫌煙家に大変身!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "公式のあらすじも、清潔感には一切の変化がない、と書いていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "最後の一本は母の話である。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "妹子ちゃんがお友達のお家でお泊まりでひとりきり、せっかくだから楽しまなくっちゃ、から始まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "用意するのが紅茶とクッキーで、そこに一本が加わる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "紅茶と甘いものにタバコって、すごく合うのよねである。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "家では吸わない体裁で通してきた人の、留守番の使い方になっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "寝落ちして、今何時かしら、と起きると部屋が白い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "ニャーの妹ちゃんはモテモテにゃ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "ちなみに清潔感には一切の変化がない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "e25896dfa2376c227c7c707483480aa23d072eacbe8246cbdb6dc77960aa260f"
+}

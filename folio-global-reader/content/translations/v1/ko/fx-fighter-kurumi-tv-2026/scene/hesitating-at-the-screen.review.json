@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/hesitating-at-the-screen",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "ko",
+  "source_hash": "3b5aaf39e4240cba68d6078859d353f5ef6a49d9bbe9e5c830c7d42d70fd42b9",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/name",
+      "source": "福贺久留美",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "49462c40daea5d9b2dd6d66c7c750eb59a37312a2bad58c58d179c8152e11fb4"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/rudeus-sara-reunion-and-sword-king-duel",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "fccf60275a9f0a2963166969d67b085a9f9e2ec463f73fb69f96b9a540b01cc5",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "修羅場、再び?",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "艾莉丝夺得剑王称号",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "艾莉丝",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "d36425dc1afb9ef2da87a759833d27ad72633b94a99db0aa87f56e4b01ab1123"
+}

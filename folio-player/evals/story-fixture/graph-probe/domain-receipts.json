@@ -1,0 +1,393 @@
+{
+  "baselineAssertions": 28,
+  "candidateSHA256": "c66a7d18dfc4b1bf2d2c2fb2855d30a40ffbd92979734760dfecdef2cef09bbc",
+  "publishedSHA256": "1270730cd1dba066f71dc482dd7ec12400ac4d240dbdb8ef805403e18656899e",
+  "stage": "observe",
+  "works": [
+    {
+      "work": "cowboy-bebop-tv",
+      "chapter": "asteroid-blues",
+      "edgeKey": "probe-vial-obtained",
+      "targetKey": "probe-vial-bait-exchange",
+      "targetRevision": 30,
+      "edgeRevision": 33,
+      "beforeAnchor": "reading-episode-3",
+      "afterAnchor": "reading-episode-4",
+      "observations": [
+        {
+          "tool": "get_event_causes",
+          "query": "probe-vial-obtained",
+          "anchor": "reading-episode-3",
+          "cards": null
+        },
+        {
+          "tool": "search_evidence",
+          "query": "",
+          "anchor": "reading-episode-3",
+          "cards": [
+            {
+              "id": "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-1",
+              "kind": "evidence",
+              "title": "Asteroid Blues",
+              "text": "比波普号驶向小行星殖民地提华纳。斯派克和杰特盯上了一个叫阿西莫夫的通缉犯。他带着恋人卡特琳娜四处逃亡，身边还有一批偷来的药，叫「血腥之眼」。",
+              "href": "/work/cowboy-bebop-tv/chapter/asteroid-blues#reading-episode-1",
+              "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1 / https://www.cowboy-bebop.net/story/ · 官方分集简介 #1",
+              "position": 1
+            },
+            {
+              "id": "cowboy-bebop-tv/1/asteroid-blues/evidence/bar-deal",
+              "kind": "evidence",
+              "title": "Asteroid Blues",
+              "text": "两人走进酒吧，打算把药卖给酒保。生意还没做成，追兵先到了。阿西莫夫当场用了药，硬是从围攻中杀出一条路。",
+              "href": "/work/cowboy-bebop-tv/chapter/asteroid-blues#passage-bar-visit",
+              "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1",
+              "position": 2
+            },
+            {
+              "id": "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-3",
+              "kind": "evidence",
+              "title": "Asteroid Blues",
+              "text": "后来斯派克碰上卡特琳娜，直说自己是为赏金而来。阿西莫夫突然袭击他，幸亏卡特琳娜出手阻拦。两人离开时，谁也没留意到斯派克已经顺走了一瓶药。",
+              "href": "/work/cowboy-bebop-tv/chapter/asteroid-blues#reading-episode-3",
+              "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1",
+              "position": 3
+            }
+          ]
+        },
+        {
+          "tool": "get_story_events",
+          "query": "probe-vial-bait-exchange",
+          "anchor": "reading-episode-3",
+          "cards": null
+        },
+        {
+          "tool": "get_event_causes",
+          "query": "probe-vial-obtained",
+          "anchor": "reading-episode-4",
+          "cards": [
+            {
+              "links": [
+                {
+                  "kind": "effect",
+                  "targetId": "cowboy-bebop-tv/1/assertion/30",
+                  "evidenceId": "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-4"
+                }
+              ],
+              "subject": "spike",
+              "object": "probe-vial-bait-exchange",
+              "domain": "event",
+              "predicate": "precondition",
+              "assertionType": "fact",
+              "evidenceIds": [
+                "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-3",
+                "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-4"
+              ],
+              "confidence": 1,
+              "releaseOrder": 1,
+              "id": "cowboy-bebop-tv/1/assertion/33",
+              "kind": "assertion",
+              "title": "Asteroid Blues",
+              "text": "阿西莫夫和卡特琳娜离开时，斯派克已经顺走了一瓶药。后来他拿这瓶药作饵，安排了另一笔交易。",
+              "href": "/work/cowboy-bebop-tv/chapter/asteroid-blues#reading-episode-3",
+              "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1",
+              "position": 3
+            }
+          ]
+        },
+        {
+          "tool": "get_story_events",
+          "query": "probe-vial-bait-exchange",
+          "anchor": "reading-episode-4",
+          "cards": [
+            {
+              "subject": "spike",
+              "domain": "event",
+              "predicate": "action",
+              "assertionType": "fact",
+              "evidenceIds": [
+                "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-4"
+              ],
+              "confidence": 1,
+              "releaseOrder": 1,
+              "id": "cowboy-bebop-tv/1/assertion/30",
+              "kind": "assertion",
+              "title": "Asteroid Blues",
+              "text": "斯派克把药瓶当作诱饵，安排了另一笔交易。",
+              "href": "/work/cowboy-bebop-tv/chapter/asteroid-blues#reading-episode-4",
+              "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1",
+              "position": 4
+            },
+            {
+              "links": [
+                {
+                  "kind": "effect",
+                  "targetId": "cowboy-bebop-tv/1/assertion/30",
+                  "evidenceId": "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-4"
+                }
+              ],
+              "subject": "spike",
+              "object": "probe-vial-bait-exchange",
+              "domain": "event",
+              "predicate": "precondition",
+              "assertionType": "fact",
+              "evidenceIds": [
+                "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-3",
+                "cowboy-bebop-tv/1/asteroid-blues/evidence/episode-4"
+              ],
+              "confidence": 1,
+              "releaseOrder": 1,
+              "id": "cowboy-bebop-tv/1/assertion/33",
+              "kind": "assertion",
+              "title": "Asteroid Blues",
+              "text": "阿西莫夫和卡特琳娜离开时，斯派克已经顺走了一瓶药。后来他拿这瓶药作饵，安排了另一笔交易。",
+              "href": "/work/cowboy-bebop-tv/chapter/asteroid-blues#reading-episode-3",
+              "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1",
+              "position": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work": "naruto-tv-2002",
+      "chapter": "kakashis-decision",
+      "edgeKey": "probe-share-food-as-team",
+      "targetKey": "probe-team-admitted",
+      "targetRevision": 31,
+      "edgeRevision": 34,
+      "beforeAnchor": "passage-shared-lunch",
+      "afterAnchor": "reading-episode-4",
+      "observations": [
+        {
+          "tool": "get_event_causes",
+          "query": "probe-share-food-as-team",
+          "anchor": "passage-shared-lunch",
+          "cards": null
+        },
+        {
+          "tool": "search_evidence",
+          "query": "",
+          "anchor": "passage-shared-lunch",
+          "cards": [
+            {
+              "id": "naruto-tv-2002/2/kakashis-decision/evidence/episode-1",
+              "kind": "evidence",
+              "title": "不及格？卡卡西的结论",
+              "text": "佐助在试图偷袭卡卡西失败后，被卡卡西埋到只露出脑袋。小樱遭遇了卡卡西施放的幻术，幻觉中看到佐助流血几乎死去。鸣人则因为偷吃其他同伴的便当被卡卡西注意到。三人在生存考核中，虽然各自努力，但缺乏有效合作。",
+              "href": "/work/naruto-tv-2002/chapter/kakashis-decision#reading-episode-1",
+              "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://naruto-official.com/en/anime/naruto1/list/01_229 · You Failed! Kakashi’s Final Decision · Episode 5",
+              "position": 1
+            },
+            {
+              "id": "naruto-tv-2002/2/kakashis-decision/evidence/episode-2",
+              "kind": "evidence",
+              "title": "不及格？卡卡西的结论",
+              "text": "考核时间结束，鸣人被绑在木桩上，卡卡西宣布三人未能通过。他指出失败的主要原因是不懂团队合作，认为考核几乎不可能通过。于是卡卡西给他们一个复考的机会，并要求他们不得给鸣人喂食，考察他们能否遵守这一命令。",
+              "href": "/work/naruto-tv-2002/chapter/kakashis-decision#reading-episode-2",
+              "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5",
+              "position": 2
+            },
+            {
+              "id": "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+              "kind": "evidence",
+              "title": "不及格？卡卡西的结论",
+              "text": "虽然卡卡西禁止给鸣人食物，佐助和小樱还是决定把自己的便当分给鸣人，以保证他的体力能应付后续考核。此时卡卡西回到场上，准备处罚他们，但佐助和小樱向卡卡西说明他们喂食鸣人是因为他是他们的队友，表现出团队中的互助精神。",
+              "href": "/work/naruto-tv-2002/chapter/kakashis-decision#passage-shared-lunch",
+              "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5",
+              "position": 3
+            }
+          ]
+        },
+        {
+          "tool": "get_story_events",
+          "query": "probe-team-admitted",
+          "anchor": "passage-shared-lunch",
+          "cards": null
+        },
+        {
+          "tool": "get_event_causes",
+          "query": "probe-share-food-as-team",
+          "anchor": "reading-episode-4",
+          "cards": [
+            {
+              "links": [
+                {
+                  "kind": "effect",
+                  "targetId": "naruto-tv-2002/2/assertion/31",
+                  "evidenceId": "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+                }
+              ],
+              "subject": "team-seven",
+              "object": "probe-team-admitted",
+              "domain": "event",
+              "predicate": "cause",
+              "assertionType": "fact",
+              "evidenceIds": [
+                "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+                "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+              ],
+              "confidence": 1,
+              "releaseOrder": 5,
+              "id": "naruto-tv-2002/2/assertion/34",
+              "kind": "assertion",
+              "title": "不及格？卡卡西的结论",
+              "text": "佐助和小樱把便当分给鸣人，并向卡卡西说明鸣人是队友。卡卡西从中看到三人的合作，决定让他们通过。",
+              "href": "/work/naruto-tv-2002/chapter/kakashis-decision#passage-shared-lunch",
+              "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://naruto-official.com/en/anime/naruto1/list/01_229 · You Failed! Kakashi’s Final Decision · Episode 5",
+              "position": 3
+            }
+          ]
+        },
+        {
+          "tool": "get_story_events",
+          "query": "probe-team-admitted",
+          "anchor": "reading-episode-4",
+          "cards": [
+            {
+              "links": [
+                {
+                  "kind": "effect",
+                  "targetId": "naruto-tv-2002/2/assertion/31",
+                  "evidenceId": "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+                }
+              ],
+              "subject": "team-seven",
+              "object": "probe-team-admitted",
+              "domain": "event",
+              "predicate": "cause",
+              "assertionType": "fact",
+              "evidenceIds": [
+                "naruto-tv-2002/2/kakashis-decision/evidence/episode-3",
+                "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+              ],
+              "confidence": 1,
+              "releaseOrder": 5,
+              "id": "naruto-tv-2002/2/assertion/34",
+              "kind": "assertion",
+              "title": "不及格？卡卡西的结论",
+              "text": "佐助和小樱把便当分给鸣人，并向卡卡西说明鸣人是队友。卡卡西从中看到三人的合作，决定让他们通过。",
+              "href": "/work/naruto-tv-2002/chapter/kakashis-decision#passage-shared-lunch",
+              "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://naruto-official.com/en/anime/naruto1/list/01_229 · You Failed! Kakashi’s Final Decision · Episode 5",
+              "position": 3
+            },
+            {
+              "subject": "kakashi",
+              "domain": "event",
+              "predicate": "outcome",
+              "assertionType": "fact",
+              "evidenceIds": [
+                "naruto-tv-2002/2/kakashis-decision/evidence/episode-4"
+              ],
+              "confidence": 1,
+              "releaseOrder": 5,
+              "id": "naruto-tv-2002/2/assertion/31",
+              "kind": "assertion",
+              "title": "不及格？卡卡西的结论",
+              "text": "卡卡西看到三人的团队合作后，决定让第七班通过考核。",
+              "href": "/work/naruto-tv-2002/chapter/kakashis-decision#reading-episode-4",
+              "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep5 · You Failed! Kakashi's Final Decision · Episode 5 / https://naruto-official.com/en/anime/naruto1/list/01_229 · You Failed! Kakashi’s Final Decision · Episode 5",
+              "position": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work": "tidepost",
+      "chapter": "last-ferry",
+      "edgeKey": "probe-watch-framing",
+      "targetKey": "probe-watch-advances",
+      "targetRevision": 32,
+      "edgeRevision": 35,
+      "beforeAnchor": "reading-waiting",
+      "afterAnchor": "reading-departure",
+      "observations": [
+        {
+          "tool": "get_narrative_links",
+          "query": "probe-watch-framing",
+          "anchor": "reading-waiting",
+          "cards": null
+        },
+        {
+          "tool": "search_evidence",
+          "query": "",
+          "anchor": "reading-waiting",
+          "cards": [
+            {
+              "id": "tidepost/3/last-ferry/evidence/block/waiting",
+              "kind": "evidence",
+              "title": "末班渡船",
+              "text": "广播响过三次，末班船依然没有开。阿澪从口袋里取出怀表，看见分针在六点四十七分轻轻颤了一下。码头尽头的长椅上，有人留了一双湿透的童鞋。",
+              "href": "/work/tidepost/chapter/last-ferry#reading-waiting",
+              "source": "local:worlddata/tidepost.json · manifest · last-ferry/waiting",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "tool": "get_story_events",
+          "query": "probe-watch-advances",
+          "anchor": "reading-waiting",
+          "cards": null
+        },
+        {
+          "tool": "get_narrative_links",
+          "query": "probe-watch-framing",
+          "anchor": "reading-departure",
+          "cards": [
+            {
+              "links": [
+                {
+                  "kind": "payoff",
+                  "targetId": "tidepost/3/assertion/32",
+                  "evidenceId": "tidepost/3/last-ferry/evidence/block/departure"
+                }
+              ],
+              "subject": "pocket-watch",
+              "object": "probe-watch-advances",
+              "domain": "narrative",
+              "predicate": "setup",
+              "assertionType": "interpretation",
+              "evidenceIds": [
+                "tidepost/3/last-ferry/evidence/block/waiting",
+                "tidepost/3/last-ferry/evidence/block/departure"
+              ],
+              "confidence": 0.8,
+              "id": "tidepost/3/assertion/35",
+              "kind": "assertion",
+              "title": "末班渡船",
+              "text": "开场的分针在六点四十七分颤了一下，结尾的怀表向前走了一格。这两处怀表的描写构成了首尾呼应。",
+              "href": "/work/tidepost/chapter/last-ferry#reading-waiting",
+              "source": "local:worlddata/tidepost.json · manifest · last-ferry/waiting / local:worlddata/tidepost.json · manifest · last-ferry/departure",
+              "position": 1
+            }
+          ]
+        },
+        {
+          "tool": "get_story_events",
+          "query": "probe-watch-advances",
+          "anchor": "reading-departure",
+          "cards": [
+            {
+              "subject": "pocket-watch",
+              "domain": "event",
+              "predicate": "action",
+              "assertionType": "fact",
+              "evidenceIds": [
+                "tidepost/3/last-ferry/evidence/block/departure"
+              ],
+              "confidence": 1,
+              "id": "tidepost/3/assertion/32",
+              "kind": "assertion",
+              "title": "末班渡船",
+              "text": "回去的路上，怀表向前走了一格。",
+              "href": "/work/tidepost/chapter/last-ferry#reading-departure",
+              "source": "local:worlddata/tidepost.json · manifest · last-ferry/departure",
+              "position": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

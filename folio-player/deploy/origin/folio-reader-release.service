@@ -1,0 +1,10 @@
+[Unit]
+Description=Deliver one authorized episode between origin production and reader databases
+After=docker.service
+Requires=docker.service
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/player/folio-player
+ExecStart=/usr/bin/docker compose --env-file /etc/player-origin/settings -f deploy/origin/compose.yaml run --rm --no-deps -T release-sender
+NoNewPrivileges=yes
+PrivateTmp=yes

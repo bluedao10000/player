@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "sekamajo-tv-2026",
+  "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
+  "locale": "en",
+  "source_hash": "04bd3702736eab793f4d91c4029d46eabd036be3dc84e2aa2f633990d0ed06dc",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/2/title",
+      "source": "掲示板を見てみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/3/title",
+      "source": "阻止野望",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "救世主をやめてみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "罗娜在港町造防壁",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "秘密兵器を作ってみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "転移してみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/0/name",
+      "source": "罗娜",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/0/name",
+      "source": "森林里的攻略",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/2/name",
+      "source": "黄昏地下神殿的掲示板攻略",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/4/name",
+      "source": "雨宿りの廃墟での遭遇",
+      "lang": "ja"
+    },
+    {
+      "path": "/completed_scope/picks/5/name",
+      "source": "罗娜在港町阿库亚斯准备防卫",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/6/name",
+      "source": "罗娜准备秘密兵器",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/7/name",
+      "source": "罗娜用快速旅行返回伊佛内镇",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "森林里的攻略",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/2/title",
+      "source": "黄昏地下神殿的掲示板攻略",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/4/title",
+      "source": "雨宿りの廃墟での遭遇",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/5/title",
+      "source": "罗娜在港町阿库亚斯准备防卫",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/6/title",
+      "source": "罗娜准备秘密兵器",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/7/title",
+      "source": "罗娜用快速旅行返回伊佛内镇",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/title",
+      "source": "森林里的攻略",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/chapters/0/title",
+      "source": "掲示板を見てみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/2/title",
+      "source": "黄昏地下神殿的掲示板攻略",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/3/chapters/0/title",
+      "source": "阻止野望",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/4/chapters/0/title",
+      "source": "救世主をやめてみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/4/title",
+      "source": "雨宿りの廃墟での遭遇",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/5/chapters/0/title",
+      "source": "罗娜在港町造防壁",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/5/title",
+      "source": "罗娜在港町阿库亚斯准备防卫",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/6/chapters/0/title",
+      "source": "秘密兵器を作ってみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/6/title",
+      "source": "罗娜准备秘密兵器",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/7/chapters/0/title",
+      "source": "転移してみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/7/title",
+      "source": "罗娜用快速旅行返回伊佛内镇",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "1e6a63ad1c63df7867f21924bbc62eca7a254ec0be689da8aa89c2def0a8eacc"
+}

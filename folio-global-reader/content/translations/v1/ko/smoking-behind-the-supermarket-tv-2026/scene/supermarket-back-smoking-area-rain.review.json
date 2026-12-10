@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/supermarket-back-smoking-area-rain",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "ko",
+  "source_hash": "af0f32fca6508061f7d284ca44c9083cc8d5386f6dcd0a1b06852f45fc3165f7",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "スーパーの裏でかけるふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "雨中等待佐佐木",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "df40e6591b98ef8a79009e279ea24167c32c4ca76681fcb53e459c2cbcfee109"
+}

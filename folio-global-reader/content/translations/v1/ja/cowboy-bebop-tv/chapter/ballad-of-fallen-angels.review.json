@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "page": "chapter/ballad-of-fallen-angels",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ja",
+  "source_hash": "129da8852fbe0b85037a5218f574515751eb11e1f1ea9b9b29b323961a3e689f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "Ballad of Fallen Angels · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "Rivals of two Martian crime syndicates form a truce that is interrupted when a man named Vicious com",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "堕天使たちのバラッド · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "マオを殺し、罠を仕掛けたのはかつての相棒、ビシャス。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "Ballad of Fallen Angels · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "Spike has past ties to one of the aforementioned crime syndicates, the Red Dragon, but refuses to ex",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "Ballad of Fallen Angels · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "Spike tries to get information from an old contact named Annie, who had thought him dead for years.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "Ballad of Fallen Angels · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "Returning to the Bebop for enough ammo to \"pay back a debt\" and face off against Vicious, Spike gets",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "堕天使たちのバラッド · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "だがそれは、スパイク抹殺のための罠だった……。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "Ballad of Fallen Angels · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "An impressive fight at a cathedral results in Spike being flung out a window, seeing his past life f",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "6bf99ac5d8fd296d8c6095d27dc3df9905dd1743d587a740bff02ba085987fb7"
+}

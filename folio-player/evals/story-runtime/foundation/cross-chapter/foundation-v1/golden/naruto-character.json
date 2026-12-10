@@ -1,0 +1,606 @@
+{
+  "run": "7ab31042-fa08-435b-bcfb-8adc28686220",
+  "client": "868251bc-79dd-4e72-91e2-ce9d38f6a85b",
+  "work": "naruto-tv-2002",
+  "version": 2,
+  "knowledgeSnapshot": "9039:9039:",
+  "question": "从鸣人自我介绍和演习中的出手方式，你能怎样理解他的性格？",
+  "chapter": "survival-test",
+  "scene": "",
+  "anchor": "",
+  "status": "completed",
+  "answerStatus": "gap",
+  "answer": "已找到相关出处，但这次回答未通过审核。请重试。",
+  "calls": [
+    {
+      "tool": "get_character_profile",
+      "query": "鸣人",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": [
+        "naruto-tv-2002/2/assertion/13",
+        "naruto-tv-2002/2/assertion/11"
+      ]
+    },
+    {
+      "tool": "get_character_decision",
+      "query": "正面迎战",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": [
+        "naruto-tv-2002/2/assertion/11"
+      ]
+    },
+    {
+      "tool": "get_context",
+      "query": "鸣人 自我介绍 成为火影 求生演习 主动正面迎战",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": [
+        "naruto-tv-2002/2/survival-test/evidence/episode-2",
+        "naruto-tv-2002/2/survival-test/evidence/episode-1",
+        "naruto-tv-2002/2/survival-test/evidence/episode-4",
+        "naruto-tv-2002/2/survival-test/evidence/episode-3",
+        "naruto-tv-2002/2/survival-test/scene/two-bells"
+      ]
+    },
+    {
+      "tool": "get_character_profile",
+      "query": "演习中的出手方式",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": []
+    },
+    {
+      "tool": "get_character_profile",
+      "query": "你能怎样理解他的性格",
+      "status": "completed",
+      "perspective": "",
+      "storyAt": null,
+      "ids": []
+    }
+  ],
+  "citations": [],
+  "cards": {
+    "naruto-tv-2002/2/assertion/13": {
+      "id": "naruto-tv-2002/2/assertion/13",
+      "href": "/work/naruto-tv-2002/chapter/survival-test#passage-two-bells",
+      "kind": "assertion",
+      "text": "此时鸣人听到的是抢铃铛的规则，还没有听到自己或队友的考核结果。",
+      "title": "考验！求生的演练",
+      "domain": "character",
+      "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep4 · Pass or Fail: Survival Test · Episode 4 / https://naruto-official.com/en/anime/naruto1/list/01_228 · Pass or Fail: Survival Test · Episode 4",
+      "subject": "naruto",
+      "position": 3,
+      "predicate": "knowledge",
+      "confidence": 1,
+      "evidenceIds": [
+        "naruto-tv-2002/2/survival-test/evidence/episode-3"
+      ],
+      "releaseOrder": 4,
+      "assertionType": "fact"
+    },
+    "naruto-tv-2002/2/assertion/11": {
+      "id": "naruto-tv-2002/2/assertion/11",
+      "href": "/work/naruto-tv-2002/chapter/survival-test#reading-episode-2",
+      "kind": "assertion",
+      "text": "鸣人把成为火影说成自己的目标。演习开始后，他选择主动正面迎战。",
+      "title": "考验！求生的演练",
+      "domain": "character",
+      "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep4 · Pass or Fail: Survival Test · Episode 4",
+      "subject": "naruto",
+      "position": 2,
+      "predicate": "goals",
+      "confidence": 1,
+      "evidenceIds": [
+        "naruto-tv-2002/2/survival-test/evidence/episode-2",
+        "naruto-tv-2002/2/survival-test/evidence/episode-4"
+      ],
+      "releaseOrder": 4,
+      "assertionType": "fact"
+    },
+    "naruto-tv-2002/2/survival-test/evidence/episode-2": {
+      "id": "naruto-tv-2002/2/survival-test/evidence/episode-2",
+      "href": "/work/naruto-tv-2002/chapter/survival-test#reading-episode-2",
+      "kind": "evidence",
+      "text": "卡卡西看起来很懒散，他让鸣人、小樱和佐助轮流自我介绍，并讲述各自的理想。鸣人说他梦想成为火影，小樱因为害羞没有公开说明自己的愿望，佐助则说自己想要通过杀死某个不曾透露姓名的人来恢复家族荣光。介绍结束后，卡卡西告诉他们测试将于第二天进行，并交代他们测试开始前不能进食。",
+      "title": "考验！求生的演练",
+      "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep4 · Pass or Fail: Survival Test · Episode 4",
+      "position": 2
+    },
+    "naruto-tv-2002/2/survival-test/evidence/episode-1": {
+      "id": "naruto-tv-2002/2/survival-test/evidence/episode-1",
+      "href": "/work/naruto-tv-2002/chapter/survival-test#reading-episode-1",
+      "kind": "evidence",
+      "text": "同班的同学们陆续找到自己的上忍导师，而第七班的鸣人、小樱和佐助只能等待他们的导师出现。等了一段时间后，鸣人设置了一个简单的陷阱，随后三人终于见到了他们的导师卡卡西。",
+      "title": "考验！求生的演练",
+      "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep4 · Pass or Fail: Survival Test · Episode 4 / https://naruto-official.com/en/anime/naruto1/list/01_228 · Pass or Fail: Survival Test · Episode 4",
+      "position": 1
+    },
+    "naruto-tv-2002/2/survival-test/evidence/episode-4": {
+      "id": "naruto-tv-2002/2/survival-test/evidence/episode-4",
+      "href": "/work/naruto-tv-2002/chapter/survival-test#reading-episode-4",
+      "kind": "evidence",
+      "text": "考核开始时，佐助和小樱选择藏起来观察，而鸣人主动出击，使用影分身术正面攻击卡卡西。可是卡卡西轻松应对后，鸣人却中了一个陷阱。卡卡西借机训斥鸣人轻信陷阱，而佐助则趁机用手里剑和苦无向卡卡西发动攻击。",
+      "title": "考验！求生的演练",
+      "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep4 · Pass or Fail: Survival Test · Episode 4",
+      "position": 4
+    },
+    "naruto-tv-2002/2/survival-test/evidence/episode-3": {
+      "id": "naruto-tv-2002/2/survival-test/evidence/episode-3",
+      "href": "/work/naruto-tv-2002/chapter/survival-test#passage-two-bells",
+      "kind": "evidence",
+      "text": "第二天，卡卡西再次让第七班等他一会儿，然后说明这次的考核是抢夺他身上的两枚铃铛中的一枚。规定只有两人能通过考试，成功者将成为正式忍者，而第三个人则会被送回忍者学校。",
+      "title": "考验！求生的演练",
+      "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep4 · Pass or Fail: Survival Test · Episode 4 / https://naruto-official.com/en/anime/naruto1/list/01_228 · Pass or Fail: Survival Test · Episode 4",
+      "position": 3
+    },
+    "naruto-tv-2002/2/survival-test/scene/two-bells": {
+      "id": "naruto-tv-2002/2/survival-test/scene/two-bells",
+      "href": "/work/naruto-tv-2002/scene/two-bells",
+      "kind": "scene",
+      "text": "木叶演习场 · 第二天，卡卡西再次让第七班等他一会儿，然后说明这次的考核是抢夺他身上的两枚铃铛中的一枚。规定只有两人能通过考试，成功者将成为正式忍者，而第三个人则会被送回忍者学校。",
+      "title": "两枚铃铛",
+      "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep4 · Pass or Fail: Survival Test · Episode 4 / https://naruto-official.com/en/anime/naruto1/list/01_228 · Pass or Fail: Survival Test · Episode 4",
+      "position": 3
+    }
+  },
+  "case": "naruto-character",
+  "pi": {
+    "models": [
+      "codex/gpt-6.2-sol"
+    ],
+    "phases": [
+      {
+        "phase": "story/collect",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-understanding",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-plan",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-compose",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-0-facts",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-0-story-editor",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-0-story-reader",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-0-causality",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-repair-0-1",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-repair-0-2",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-1-facts",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-1-story-editor",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-1-story-reader",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-repair-1-1",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-repair-1-2",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-2-facts",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-2-story-editor",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-review-2-story-reader",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-limited",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-limited-review-facts",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-limited-review-story-editor",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-limited-review-story-reader",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-prior-limited-review-facts",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-prior-limited-review-story-editor",
+        "status": "done"
+      },
+      {
+        "phase": "story/final/runtime-prior-limited-review-story-reader",
+        "status": "done"
+      }
+    ],
+    "toolCalls": [
+      {
+        "tool": "get_character_profile",
+        "query": "鸣人",
+        "perspective": null
+      },
+      {
+        "tool": "get_character_profile",
+        "query": "鸣人",
+        "perspective": null
+      },
+      {
+        "tool": "get_character_decision",
+        "query": "正面迎战",
+        "perspective": null
+      }
+    ],
+    "errors": []
+  },
+  "source": {
+    "runtimeSourceSHA256": "1cbeb298aa6fe74e09b8596b41085242bd8286638d2bce553a057819b7be5d84",
+    "model": "codex/gpt-6.2-sol",
+    "account": "ChatGPT",
+    "sample": "targeted retest after cross-chapter event and analysis-ending fixes",
+    "knowledgeFixtureSHA256": "c2bfb3599c2c91075f6ca354b7e26d96dcd17f7a2fa94d2a41f65175f971a192"
+  },
+  "measurement": {
+    "assistantMessages": 28,
+    "meteredMessages": 28,
+    "pricedMessages": 0,
+    "providerErrorMessages": 0,
+    "reportedTokens": 281252,
+    "reportedCacheReadTokens": 151552,
+    "piTariffUSD": null,
+    "piElapsedMs": 119872,
+    "snapshotShape": {
+      "evidence": 6,
+      "events": 4,
+      "observations": 7,
+      "knowledge": 6,
+      "interpretations": 0,
+      "narrative_meanings": 0,
+      "relationships": 0
+    }
+  },
+  "stageDiagnostics": {
+    "checkpointSHA256": "79ae77073ec6415d5f4c668953b4ce209a7c4b39c6bc4da6fc6f8334942088dc",
+    "checkpointVersion": 2,
+    "stages": [
+      {
+        "stage": "retrieval",
+        "kind": "output",
+        "attempt": 1
+      },
+      {
+        "stage": "evidence",
+        "kind": "output",
+        "attempt": 1
+      },
+      {
+        "stage": "understanding",
+        "kind": "output",
+        "attempt": 1
+      },
+      {
+        "stage": "reasoning",
+        "kind": "output",
+        "attempt": 1
+      },
+      {
+        "stage": "planning",
+        "kind": "output",
+        "attempt": 1
+      },
+      {
+        "stage": "composition",
+        "kind": "output",
+        "attempt": 1
+      },
+      {
+        "stage": "review",
+        "kind": "output",
+        "attempt": 1
+      }
+    ],
+    "evidenceReliable": false,
+    "snapshotSchema": 2,
+    "workVersion": "naruto-tv-2002/2",
+    "snapshotCounts": {
+      "events": 4,
+      "evidence": 6,
+      "interpretations": 0,
+      "knowledge": 6,
+      "narrative_meanings": 0,
+      "observations": 7,
+      "relationships": 0
+    },
+    "failureReasons": [
+      "抢铃铛的通过名额和鸣人尚未听到考核结果，都没有用于解释他为何显得主动或冒进。这两句打断了从自我介绍到演习表现的分析。",
+      "前两句分别用“不避讳让别人听见自己的抱负”和“这个选择显出他的主动”重述首段的判断，并再次提到上一段已经交代的正面进攻。可以把分析集中在出手时机上，用队友先观察和鸣人立即进攻的对比说明他的主动，再用中陷阱说明他这次出手欠谨慎。",
+      "铃铛规则可以交代考核压力，但补述鸣人还没听到考核结果，打断了从规则公布到主动出手的推进，也没有帮助解释他的性格。",
+      "再次按公开理想、队友观察、正面进攻、中了陷阱的顺序复述前两段已经交代的内容，拖慢了从事例到性格判断的节奏。",
+      "演习两句沿用原文先对照队友与鸣人的行动、再写卡卡西应对和鸣人中陷阱的句式骨架，措辞也较接近原文。插入“读者接着看到”又让叙述显得生硬。",
+      "第二段补充了影分身术这一细节，但其余内容主要重述首段已提到的公开理想和主动出手。段落停在复述上，直到第三段才说明这种出手方式如何体现鸣人的性格。",
+      "第三段写到鸣人中陷阱，已经把主动出击和欠谨慎联系起来。末句又转向他为何急于出手、平时是否也如此，把收尾的重心移到了题目未要求追究的问题上。",
+      "本段标为事实。所引证据明确记载鸣人用影分身术正面攻击卡卡西，但“施展忍术的方式也透着一股直来直去的劲儿”是对这一行动的性格解读，应标为解读。",
+      "第二段先交代鸣人用影分身术正面迎战，随后用“直来直去”重述了正面出击的特点。“施展忍术的方式”也容易让读者误以为分析针对的是术的施展方法，而这里体现性格的是他主动选择正面交锋。",
+      "影分身术是新增细节，但这一段又回到首段已经提出的直率和主动，直到第三段写到攻势被化解、鸣人中招，分析才进一步说明他为什么显得冒进。",
+      "“施展忍术的方式也透着一股直来直去的劲儿”容易让人误以为材料描述了影分身术的具体施展方式。能体现鸣人性格的细节是他选择用影分身术正面进攻卡卡西。",
+      "本段确认鸣人公开说出成为火影的梦想，但没有回答这一表现如何帮助理解他的性格，例如他敢于公开表达远大的目标。",
+      "本段复述鸣人主动正面出击和随后中陷阱的经过，但没有分析他在这次演习中表现出的主动、直接，也没有结合自我介绍归纳这两处表现所体现的性格。",
+      "开头交代了鸣人公开说出火影梦想，却没有直接回答这个举动体现了怎样的性格，例如他敢于当众表达自己的抱负。",
+      "第二句的“他公开说出的目标”重复了首句的信息，随后转向题目未问的动机和长期信念，挤占了分析公开表达这一举动的篇幅。",
+      "本段主要复述正面出击和中陷阱的经过，没有说明这些细节如何体现鸣人敢于主动出手、却欠缺观察和谨慎。",
+      "末句再次以“仍无法确定”收尾，没有把自我介绍和演习中的表现联系起来，归纳这两个场景共同呈现的性格。",
+      "写到卡卡西轻松化解进攻、鸣人随后中陷阱，已经形成转折，下一句却重复第0段先确认事实、再列举未知的写法，打断了从行动后果转入性格分析的节奏。",
+      "公开说出想当火影的事实交代清楚，但本段把重点放在动机和信念能否确定上，漏掉了这一举动本身体现出的直率和敢于表达抱负。",
+      "末句停在出击动机和平时表现无法确定，没把主动迎战与随后中陷阱联系起来，归纳鸣人在这场演习中表现出的敢于行动和欠缺谨慎。",
+      "本段交代了鸣人的火影理想和开场使用影分身术，但遗漏了他主动正面攻击卡卡西这一出手特点，也没有结合他公开说出远大目标和主动迎战的表现，回答这些细节体现了怎样的性格。",
+      "首句复述鸣人想成为火影，尚未直接回答这一自我介绍体现了怎样的性格。",
+      "第二句只交代鸣人用了影分身术，略过了他主动正面迎战这一更能体现性格的出手选择，也没有解释这个例子说明了什么。",
+      "全文停在招式名称上，缺少把自我介绍与演习表现联系起来的性格判断。",
+      "演习只写到鸣人用了影分身术，省略了他主动正面进攻卡卡西、随后掉进陷阱的转折，读者难以从中看出他既敢出手又有些冒进。",
+      "末句停在招式名称上，没有把他敢于说出火影理想和演习中抢先出手联系起来，未回答这些表现体现了怎样的性格。"
+    ],
+    "rounds": [
+      {
+        "stage": "runtime-review-0",
+        "pass": false,
+        "fact": {
+          "pass": true,
+          "issues": []
+        },
+        "story": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 1,
+              "criterion": "pace",
+              "reason": "抢铃铛的通过名额和鸣人尚未听到考核结果，都没有用于解释他为何显得主动或冒进。这两句打断了从自我介绍到演习表现的分析。"
+            },
+            {
+              "paragraph": 2,
+              "criterion": "expression",
+              "reason": "前两句分别用“不避讳让别人听见自己的抱负”和“这个选择显出他的主动”重述首段的判断，并再次提到上一段已经交代的正面进攻。可以把分析集中在出手时机上，用队友先观察和鸣人立即进攻的对比说明他的主动，再用中陷阱说明他这次出手欠谨慎。"
+            },
+            {
+              "paragraph": 1,
+              "criterion": "pace",
+              "reason": "铃铛规则可以交代考核压力，但补述鸣人还没听到考核结果，打断了从规则公布到主动出手的推进，也没有帮助解释他的性格。"
+            },
+            {
+              "paragraph": 2,
+              "criterion": "pace",
+              "reason": "再次按公开理想、队友观察、正面进攻、中了陷阱的顺序复述前两段已经交代的内容，拖慢了从事例到性格判断的节奏。"
+            },
+            {
+              "paragraph": 1,
+              "criterion": "expression",
+              "reason": "演习两句沿用原文先对照队友与鸣人的行动、再写卡卡西应对和鸣人中陷阱的句式骨架，措辞也较接近原文。插入“读者接着看到”又让叙述显得生硬。"
+            }
+          ],
+          "votes": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "stage": "runtime-review-1",
+        "pass": false,
+        "fact": {
+          "pass": true,
+          "issues": []
+        },
+        "story": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 1,
+              "criterion": "pace",
+              "reason": "第二段补充了影分身术这一细节，但其余内容主要重述首段已提到的公开理想和主动出手。段落停在复述上，直到第三段才说明这种出手方式如何体现鸣人的性格。"
+            },
+            {
+              "paragraph": 2,
+              "criterion": "ending",
+              "reason": "第三段写到鸣人中陷阱，已经把主动出击和欠谨慎联系起来。末句又转向他为何急于出手、平时是否也如此，把收尾的重心移到了题目未要求追究的问题上。"
+            }
+          ],
+          "votes": [
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "stage": "runtime-review-2",
+        "pass": false,
+        "fact": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 1,
+              "criterion": "accuracy",
+              "reason": "本段标为事实。所引证据明确记载鸣人用影分身术正面攻击卡卡西，但“施展忍术的方式也透着一股直来直去的劲儿”是对这一行动的性格解读，应标为解读。"
+            }
+          ]
+        },
+        "story": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 1,
+              "criterion": "expression",
+              "reason": "第二段先交代鸣人用影分身术正面迎战，随后用“直来直去”重述了正面出击的特点。“施展忍术的方式”也容易让读者误以为分析针对的是术的施展方法，而这里体现性格的是他主动选择正面交锋。"
+            },
+            {
+              "paragraph": 1,
+              "criterion": "pace",
+              "reason": "影分身术是新增细节，但这一段又回到首段已经提出的直率和主动，直到第三段写到攻势被化解、鸣人中招，分析才进一步说明他为什么显得冒进。"
+            },
+            {
+              "paragraph": 1,
+              "criterion": "expression",
+              "reason": "“施展忍术的方式也透着一股直来直去的劲儿”容易让人误以为材料描述了影分身术的具体施展方式。能体现鸣人性格的细节是他选择用影分身术正面进攻卡卡西。"
+            }
+          ],
+          "votes": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "stage": "runtime-limited-review",
+        "pass": false,
+        "fact": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 0,
+              "criterion": "coverage",
+              "reason": "本段确认鸣人公开说出成为火影的梦想，但没有回答这一表现如何帮助理解他的性格，例如他敢于公开表达远大的目标。"
+            },
+            {
+              "paragraph": 1,
+              "criterion": "coverage",
+              "reason": "本段复述鸣人主动正面出击和随后中陷阱的经过，但没有分析他在这次演习中表现出的主动、直接，也没有结合自我介绍归纳这两处表现所体现的性格。"
+            }
+          ]
+        },
+        "story": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 0,
+              "criterion": "opening",
+              "reason": "开头交代了鸣人公开说出火影梦想，却没有直接回答这个举动体现了怎样的性格，例如他敢于当众表达自己的抱负。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "expression",
+              "reason": "第二句的“他公开说出的目标”重复了首句的信息，随后转向题目未问的动机和长期信念，挤占了分析公开表达这一举动的篇幅。"
+            },
+            {
+              "paragraph": 1,
+              "criterion": "expression",
+              "reason": "本段主要复述正面出击和中陷阱的经过，没有说明这些细节如何体现鸣人敢于主动出手、却欠缺观察和谨慎。"
+            },
+            {
+              "paragraph": 1,
+              "criterion": "ending",
+              "reason": "末句再次以“仍无法确定”收尾，没有把自我介绍和演习中的表现联系起来，归纳这两个场景共同呈现的性格。"
+            },
+            {
+              "paragraph": 1,
+              "criterion": "pace",
+              "reason": "写到卡卡西轻松化解进攻、鸣人随后中陷阱，已经形成转折，下一句却重复第0段先确认事实、再列举未知的写法，打断了从行动后果转入性格分析的节奏。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "expression",
+              "reason": "公开说出想当火影的事实交代清楚，但本段把重点放在动机和信念能否确定上，漏掉了这一举动本身体现出的直率和敢于表达抱负。"
+            },
+            {
+              "paragraph": 1,
+              "criterion": "ending",
+              "reason": "末句停在出击动机和平时表现无法确定，没把主动迎战与随后中陷阱联系起来，归纳鸣人在这场演习中表现出的敢于行动和欠缺谨慎。"
+            }
+          ],
+          "votes": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "stage": "runtime-prior-limited-review",
+        "pass": false,
+        "fact": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 0,
+              "criterion": "coverage",
+              "reason": "本段交代了鸣人的火影理想和开场使用影分身术，但遗漏了他主动正面攻击卡卡西这一出手特点，也没有结合他公开说出远大目标和主动迎战的表现，回答这些细节体现了怎样的性格。"
+            }
+          ]
+        },
+        "story": {
+          "pass": false,
+          "issues": [
+            {
+              "paragraph": 0,
+              "criterion": "opening",
+              "reason": "首句复述鸣人想成为火影，尚未直接回答这一自我介绍体现了怎样的性格。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "expression",
+              "reason": "第二句只交代鸣人用了影分身术，略过了他主动正面迎战这一更能体现性格的出手选择，也没有解释这个例子说明了什么。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "ending",
+              "reason": "全文停在招式名称上，缺少把自我介绍与演习表现联系起来的性格判断。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "conflict",
+              "reason": "演习只写到鸣人用了影分身术，省略了他主动正面进攻卡卡西、随后掉进陷阱的转折，读者难以从中看出他既敢出手又有些冒进。"
+            },
+            {
+              "paragraph": 0,
+              "criterion": "ending",
+              "reason": "末句停在招式名称上，没有把他敢于说出火影理想和演习中抢先出手联系起来，未回答这些表现体现了怎样的性格。"
+            }
+          ],
+          "votes": [
+            false,
+            false
+          ]
+        }
+      }
+    ]
+  },
+  "harnessWallMs": 120057
+}

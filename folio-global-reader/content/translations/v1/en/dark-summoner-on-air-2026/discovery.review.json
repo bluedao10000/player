@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "dark-summoner-on-air-2026",
+  "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
+  "locale": "en",
+  "source_hash": "4b44b23866c91930c408af2ec25e57611e5e2d36b5ea23c6c90524c6217cc17b",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [],
+  "title_attribution": "English title from J-Novel Club.",
+  "review_digest": "b80c2829b172cd05c4802d109ed97d601b1912d987bcbd5ad908a460183b1f7a"
+}

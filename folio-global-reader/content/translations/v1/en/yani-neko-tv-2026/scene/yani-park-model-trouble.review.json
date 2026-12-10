@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/yani-park-model-trouble",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "en",
+  "source_hash": "860ad5a501ae27958cee00a3f820c0b159ac8f4583261fc6683adc7949cf4d03",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "尼古喵身边尽是怪人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "尼古喵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "d74b35fe73c01259e5203ee9ee9286fbed42cae96833486401fd62ef458ab148"
+}

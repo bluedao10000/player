@@ -1,0 +1,221 @@
+-- name: CompanionMediaRegister
+INSERT INTO companion_media_targets(work_version_id,usage,target_id,job_slug,chapter,scene,block,source_href,
+ display_basis,reference_basis,refs,recipe_version,spec,reserved_micros,required,reveals,output_reference_basis)
+SELECT w.version_id,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17
+FROM published_worlds w WHERE w.slug=$1
+AND NOT EXISTS (
+ WITH RECURSIVE dependencies(usage,target_id) AS (
+  SELECT ref->>'usage',ref->>'target' FROM jsonb_array_elements($11::jsonb) ref
+  UNION
+  SELECT ref->>'usage',ref->>'target' FROM dependencies d
+  JOIN companion_media_targets t ON (t.work_version_id,t.usage,t.target_id)=(w.version_id,d.usage,d.target_id)
+  CROSS JOIN LATERAL jsonb_array_elements(t.refs) ref
+ )
+ SELECT FROM dependencies WHERE (usage,target_id)=($2,$3)
+)
+AND (
+ ($2='portrait' AND EXISTS (SELECT FROM published_characters p WHERE (p.v,p.slug)=(w.version_id,$3)
+   UNION ALL SELECT FROM extension_people p WHERE (p.v,p.slug)=(w.version_id,$3)))
+ OR ($2='scene' AND EXISTS (
+   SELECT FROM published_scenes s WHERE (s.v,s.chapter,s.slug,s.block)=(w.version_id,$5,$6,$7)
+   UNION ALL SELECT FROM chapter_blocks b JOIN companion_published_members m ON (m.v,m.slug)=(b.v,b.chapter)
+    WHERE (b.v,b.chapter,b.key)=(w.version_id,$5,$7) AND $6=''
+   UNION ALL SELECT FROM published_extensions e CROSS JOIN LATERAL jsonb_array_elements(e.reader_copy->e.slug) p
+    WHERE (e.v,e.slug,p->>'key')=(w.version_id,$5,$7) AND ($6='' OR ($6=e.scene_slug AND p->'anchors' ? ('passage-'||$6)))
+ ))
+)
+ON CONFLICT (work_version_id,usage,target_id) DO UPDATE SET
+ source_href=excluded.source_href,display_basis=excluded.display_basis,reference_basis=excluded.reference_basis,
+ refs=excluded.refs,recipe_version=excluded.recipe_version,spec=excluded.spec,reserved_micros=excluded.reserved_micros,
+ required=excluded.required,reveals=excluded.reveals,output_reference_basis=excluded.output_reference_basis
+
+-- name: CompanionMediaObserveGap
+INSERT INTO companion_media_gaps(work_version_id,usage,target_id)
+SELECT work_version_id,usage,target_id FROM companion_media_targets
+WHERE (work_version_id,usage,target_id)=($1,$2,$3) AND required
+ON CONFLICT (work_version_id,usage,target_id) DO UPDATE SET
+ observations=companion_media_gaps.observations+1,last_seen=clock_timestamp()
+
+-- name: CompanionMediaScanLock
+SELECT pg_advisory_xact_lock(87015021)
+
+-- name: CompanionMediaBudget
+SELECT count(*),coalesce(sum(reserved_micros),0)::bigint
+FROM companion_media_orders WHERE budget_day=(now() AT TIME ZONE 'Asia/Shanghai')::date
+
+-- name: CompanionMediaScan
+WITH targets AS (
+ SELECT t.*,w.slug,w.name,w.edition,w.origin,m.position,m.episode,
+  coalesce(g.observations,0) AS observations,coalesce(m.position=latest.position,false) AS new_chapter,
+  coalesce(r.items,'[]'::jsonb) AS resolved_refs,
+  r.n=jsonb_array_length(t.refs) AS reference_ready,
+  EXISTS (SELECT FROM companion_published_media a WHERE (a.work_version_id,a.usage,a.target_id)=(t.work_version_id,t.usage,t.target_id)
+   AND (a.earliest_chapter='' OR a.earliest_chapter=t.chapter OR t.usage='portrait' AND EXISTS (
+    SELECT FROM companion_published_members before WHERE (before.v,before.slug)=(a.work_version_id,a.earliest_chapter)
+    AND before.position<=m.position))
+   AND (a.earliest_scene='' OR a.earliest_scene=t.scene)
+   AND (NOT a.reveals OR t.reveals)) AS has_asset
+ FROM companion_media_targets t JOIN published_worlds w ON w.version_id=t.work_version_id
+ LEFT JOIN companion_media_gaps g USING(work_version_id,usage,target_id)
+ LEFT JOIN companion_published_members m ON (m.v,m.slug)=(t.work_version_id,t.chapter)
+ LEFT JOIN LATERAL (SELECT max(p.position) AS position FROM companion_published_members p WHERE p.v=t.work_version_id) latest ON true
+ LEFT JOIN LATERAL (
+  SELECT count(a.asset_digest) n,jsonb_agg(jsonb_build_object('asset_id',a.asset_digest,
+   'public_sha',CASE WHEN a.image LIKE '/art/companion/%' THEN a.asset_digest ELSE ref->>'public_sha' END,'image',a.image) ORDER BY ord)
+   FILTER(WHERE a.asset_digest IS NOT NULL) AS items
+  FROM jsonb_array_elements(t.refs) WITH ORDINALITY f(ref,ord)
+  LEFT JOIN LATERAL (
+   SELECT a.* FROM companion_published_media a
+   WHERE (a.work_version_id,a.usage,a.target_id)=(t.work_version_id,ref->>'usage',ref->>'target')
+    AND a.reference_basis IS NOT NULL AND (a.earliest_chapter='' OR a.earliest_chapter=t.chapter OR EXISTS (
+     SELECT FROM companion_published_members before WHERE (before.v,before.slug)=(a.work_version_id,a.earliest_chapter)
+     AND before.position<=m.position))
+    AND (a.earliest_scene='' OR a.earliest_scene=t.scene) AND (NOT a.reveals OR t.reveals)
+    AND (a.image LIKE '/art/companion/%' OR (a.asset_digest=ref->>'asset_id' AND (ref->>'public_sha') ~ '^[a-f0-9]{64}$'))
+   ORDER BY a.asset_digest LIMIT 1
+  ) a ON true
+ ) r ON true
+ WHERE ($1='' OR w.slug=$1) AND ($2='' OR t.target_id=$2)
+), prepared AS (
+ SELECT t.*,
+  encode(sha256(convert_to(coalesce((SELECT jsonb_agg(jsonb_build_array(x->>'asset_id',x->>'public_sha') ORDER BY ord)
+   FROM jsonb_array_elements(t.resolved_refs) WITH ORDINALITY AS refs(x,ord)),'[]')::text,'UTF8')),'hex') AS ref_digest
+ FROM targets t
+)
+SELECT p.work_version_id,p.slug,p.usage,p.target_id,p.job_slug,p.chapter,p.scene,p.block,p.source_href,p.display_basis,
+ coalesce(p.reference_basis,''),p.recipe_version,p.ref_digest,p.reserved_micros,
+ p.spec || jsonb_build_object('series',p.name,'edition',p.edition,'episode',coalesce(p.episode,0),
+  'companionCard',true,'originalWork',p.origin='original','references',p.resolved_refs,'referenceDigest',p.ref_digest,
+  'referenceSelection',p.refs,'outputReferenceBasis',p.output_reference_basis,
+  'earliestChapter',p.chapter,'earliestScene',p.scene,'reveals',p.reveals),
+ coalesce(o.slot,0),CASE
+  WHEN NOT p.required THEN 'text_sufficient'
+  WHEN p.chapter<>'' AND p.position IS NULL THEN 'binding_invalid'
+  WHEN NOT p.reference_ready OR (jsonb_array_length(p.refs)>0 AND p.reference_basis IS NULL) THEN 'rights_unverified'
+  WHEN o.slot IS NOT NULL THEN 'existing'
+  WHEN p.has_asset AND NOT changed.yes THEN 'suitable_asset'
+  WHEN changed.yes THEN 'reference_changed'
+  WHEN p.new_chapter THEN 'new_chapter'
+  WHEN p.observations>0 THEN 'observed_gap'
+  ELSE 'approved_gap'
+ END
+FROM prepared p
+LEFT JOIN companion_media_orders o ON (o.work_version_id,o.usage,o.target_id,o.ref_digest,o.recipe_version)=
+ (p.work_version_id,p.usage,p.target_id,p.ref_digest,p.recipe_version)
+CROSS JOIN LATERAL (
+ SELECT EXISTS(SELECT FROM companion_media_orders prior WHERE (prior.work_version_id,prior.usage,prior.target_id)=
+  (p.work_version_id,p.usage,p.target_id) AND prior.public_sha IS NOT NULL AND prior.revoked_at IS NULL
+  AND (prior.ref_digest,prior.recipe_version)<>(p.ref_digest,p.recipe_version)) AS yes
+) changed
+ORDER BY changed.yes DESC,p.new_chapter DESC,p.observations DESC,(p.usage='portrait') DESC,p.slug,p.target_id
+
+-- name: CompanionMediaAdmit
+WITH original AS (
+ INSERT INTO episode_art_jobs(world_slug,kind,slug,spec)
+ VALUES($2,$3,$5,'{"companionBackfillOnly":true}') ON CONFLICT(world_slug,kind,slug) DO NOTHING RETURNING id
+), job AS (
+ SELECT id FROM original UNION ALL
+ SELECT id FROM episode_art_jobs WHERE (world_slug,kind,slug)=($2,$3,$5) LIMIT 1
+), slot_id AS (SELECT nextval('episode_candidate_slots')::int AS slot),
+ candidate AS (
+ INSERT INTO media_candidates(slot,scene,variant,stage,batch,position,reference_sha,art_job)
+ SELECT slot,$2||'/'||$4,slot,CASE WHEN jsonb_array_length($11::jsonb->'references')=0 THEN 'generate' ELSE 'reference' END,
+  'companion-'||slot,1,$6,job.id FROM job CROSS JOIN slot_id
+ RETURNING slot,art_job
+)
+INSERT INTO companion_media_orders(work_version_id,usage,target_id,ref_digest,recipe_version,art_job,slot,batch,
+ budget_day,reserved_micros,spec,source_href,display_basis,reference_basis,model)
+SELECT $1,$7,$4,$6,$8,art_job,slot,coalesce(nullif($9,''),to_char(now() AT TIME ZONE 'Asia/Shanghai','YYYY-MM-DD')||'/'||$2),
+ (now() AT TIME ZONE 'Asia/Shanghai')::date,$10,$11::jsonb||jsonb_build_object('imageModel',$15::text),$12,$13,nullif($14,''),$15 FROM candidate RETURNING slot
+
+-- name: CompanionMediaFindRevoked
+SELECT slot FROM companion_media_orders
+WHERE ($1::int > 0 AND slot=$1 AND accepted_round=$2 OR $3<>'' AND public_sha=$3)
+ AND published_at IS NOT NULL FOR UPDATE
+
+-- name: CompanionMediaRevoke
+WITH revoked AS (
+ UPDATE companion_media_orders SET revoked_at=coalesce(revoked_at,clock_timestamp()) WHERE slot=$1 RETURNING *
+)
+UPDATE companion_media_catalog SET status='withdrawn' FROM revoked WHERE companion_media_catalog.slot=revoked.slot
+
+-- name: CompanionMediaRestore
+WITH target AS (
+ SELECT work_version_id,usage,target_id,public_sha FROM companion_media_orders WHERE slot=$1
+), replacement AS (
+ SELECT a.work_version_id,a.usage,a.target_id,a.asset_digest
+ FROM target t JOIN companion_media_catalog a USING(work_version_id,usage,target_id)
+ LEFT JOIN companion_media_orders o ON o.slot=a.slot
+ WHERE a.status='published' AND (o.slot IS NULL OR o.published_at IS NOT NULL AND o.revoked_at IS NULL)
+ AND NOT EXISTS (SELECT FROM media_withdrawals x WHERE (x.slot,x.round)=(a.slot,a.round))
+ ORDER BY o.published_at DESC NULLS LAST,a.asset_digest LIMIT 1
+)
+UPDATE companion_media_active a SET asset_digest=r.asset_digest FROM replacement r,target t
+WHERE (a.work_version_id,a.usage,a.target_id,a.asset_digest)=(t.work_version_id,t.usage,t.target_id,t.public_sha)
+AND (r.work_version_id,r.usage,r.target_id)=(a.work_version_id,a.usage,a.target_id)
+
+-- name: CompanionMediaClearRevokedPointer
+DELETE FROM companion_media_active a USING companion_media_orders o
+WHERE o.slot=$1 AND (a.work_version_id,a.usage,a.target_id,a.asset_digest)=(o.work_version_id,o.usage,o.target_id,o.public_sha)
+
+-- name: CompanionMediaSaveRendition
+INSERT INTO companion_media_renditions(sha,slot,kind,width,height,body,metadata)
+VALUES($1,$2,$3,$4,$5,$6,$7)
+
+-- name: CompanionMediaPublish
+WITH accepted AS (
+ UPDATE companion_media_orders o SET original_sha=$5,public_sha=$6,published_at=clock_timestamp(),accepted_round=$2
+ FROM companion_media_authorized_orders auth, media_steps r
+ WHERE o.slot=$1 AND o.slot=auth.slot AND o.published_at IS NULL
+ AND NOT EXISTS (SELECT FROM companion_media_orders newer WHERE
+   (newer.work_version_id,newer.usage,newer.target_id)=(o.work_version_id,o.usage,o.target_id) AND newer.slot>o.slot)
+ AND (r.slot,r.round,r.step,r.attempt)=($1,$2,$3,$4) AND r.finished_at IS NOT NULL
+ AND r.result->>'decision'='pass' AND r.result->'checks' @> '{"identity":true,"scene":true,"anatomy":true,"clean":true,"crop":true}'
+ AND EXISTS (SELECT FROM media_steps g WHERE (g.slot,g.round,g.step)=($1,$2,'generate')
+   AND g.finished_at IS NOT NULL AND g.error IS NULL AND g.result->>'sha'=$5
+   AND g.result->>'reference_sha'=o.ref_digest AND g.result->>'model'=o.model)
+ AND (SELECT count(*) FROM companion_media_renditions d WHERE d.slot=o.slot)=3
+ RETURNING o.*
+), catalog AS (
+ INSERT INTO companion_media_catalog(work_version_id,usage,target_id,asset_digest,image,source_href,credit,source_kind,
+ display_basis,reference_basis,earliest_chapter,earliest_scene,reveals,status,slot,round)
+ SELECT work_version_id,usage,target_id,public_sha,'/art/companion/'||public_sha||'.webp',source_href,'Folio · 方舟','ai_guide',
+ display_basis,spec->>'outputReferenceBasis',coalesce(spec->>'earliestChapter',''),coalesce(spec->>'earliestScene',''),
+ coalesce((spec->>'reveals')::boolean,false),'published',slot,accepted_round FROM accepted
+ RETURNING work_version_id,usage,target_id,asset_digest
+)
+INSERT INTO companion_media_active(work_version_id,usage,target_id,asset_digest) SELECT * FROM catalog
+ON CONFLICT(work_version_id,usage,target_id) DO UPDATE SET asset_digest=excluded.asset_digest
+
+-- name: CompanionMediaCost
+WITH orders AS (
+ SELECT * FROM companion_media_orders WHERE batch=$1
+), calls AS (
+ SELECT c.* FROM orders o JOIN model_calls c ON split_part(c.subject,':',1)='media'
+   AND split_part(c.subject,':',2)=o.slot::text AND c.started_at >= $2 AND c.started_at < $3
+), prices AS (
+ SELECT c.*,r.cost_micros FROM calls c
+ LEFT JOIN LATERAL (
+  SELECT cost_micros FROM billing_daily_costs((c.started_at AT TIME ZONE 'UTC')::date,'CNY')
+  WHERE call_id=c.id AND NOT multiple_subjects
+ ) r ON true
+), totals AS (
+ SELECT count(*) AS calls,count(cost_micros) AS priced,coalesce(sum(cost_micros),0) AS known_cost FROM prices
+)
+SELECT jsonb_build_object('batch',$1::text,'from',$2::timestamptz,'to',$3::timestamptz,
+ 'request_count',totals.calls,'priced_count',totals.priced,'known_cost_micros',totals.known_cost,
+ 'qualified',count(o.public_sha),'exposed',count(o.public_sha) FILTER(WHERE shown.yes),
+ 'exposure_environment',$4::text,
+ 'cost_by_step',coalesce((SELECT jsonb_object_agg(operation,jsonb_build_object('calls',n,'known_cost_micros',cost))
+  FROM (SELECT operation,count(*) n,coalesce(sum(cost_micros),0) cost FROM prices GROUP BY operation) report),'{}'),
+ 'cost_by_outcome',coalesce((SELECT jsonb_object_agg(outcome,jsonb_build_object('calls',n,'known_cost_micros',cost))
+  FROM (SELECT outcome,count(*) n,coalesce(sum(cost_micros),0) cost FROM prices GROUP BY outcome) report),'{}'))
+FROM totals LEFT JOIN orders o ON true
+CROSS JOIN LATERAL (SELECT EXISTS (SELECT FROM companion_media_exposures e WHERE e.asset_id=o.public_sha
+ AND e.environment=$4 AND e.observed_at >= $2 AND e.observed_at < $3) AS yes) shown
+GROUP BY totals.calls,totals.priced,totals.known_cost
+
+
+-- name: CompanionMediaGenerationReceipt
+UPDATE companion_media_orders SET request_receipt=coalesce($2::jsonb->'receipt',$2::jsonb,'{}'::jsonb)
+WHERE slot=$1

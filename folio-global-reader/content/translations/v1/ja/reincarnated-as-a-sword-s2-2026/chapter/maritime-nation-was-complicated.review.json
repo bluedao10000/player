@@ -1,0 +1,345 @@
+{
+  "schema": 1,
+  "page": "chapter/maritime-nation-was-complicated",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "ja",
+  "source_hash": "0e558ac1cc45c7920f755c4a0e4caa2c5ac8fcf53b1cce50e01c9aa35ae9c0f9",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "芙兰同行前往海盗据点",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "海洋国家はフクザツでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "にしても敵は無茶苦茶 話し合いの余地が皆無とは恐ろしい 普通、他国王族や他国筆頭商会を敵に回すなど正気の沙汰とは思えないものの もしやガチで脳筋国家なのか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "シードランは海賊が建国し、強さを重んじる国柄から馬鹿王が即位 典型的な悪政に対し、妹姫二人が反乱 フランは妹姫側に付くことに あれよあれよとお家騒動に巻き込まれた!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "レイドスはフルト達のフィリアースを侵略 しかし同国に苦戦 特に王族と契約した神剣が厄介だと それでフルト達は妙に待遇がいいのか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "序列下位でも神剣と親和性が高いのかね その名の通り悪魔が宿る剣と判明 どこが神やねん 果たして悪辣や愉快なやつか 師匠のとこの魔狼もいい奴っぽいし......?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "レイドスはシードランと交渉 シードランの決戦兵器・水竜艦が狙い 姫様たちは、レイドスはシードラン侵略を謀って交渉しているだけだと推測 最終的に姫様が新王に?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "レイドス包囲網を作っていくのか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "話についていけないフランも可愛いぜ!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "シードランはレイドスと交渉中 しかし水竜艦は渡したくない そこでレイドスに、彼らと敵対し「神剣」と契約する王族フルト達を引き渡そうと契約 格好の取引材料にされたわけか にしても師匠はおそらく魔狼剣 そ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "アナウンスさんの件といい?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "※トップに戻る 襲ってきた海賊を返り討ちにしたフラン 良かった歯向かう者はいなかったんだ これも師匠が鑑定で見抜いた為 やはり悪党ではなかった 声からしてコミカルでしたものねえ 海賊せざるを得ぬ国情 ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "この一帯、民が領主と共に海賊に まさかの領主ぐるみの海賊堕ち 国王代替わりによる悪政ゆえだと 生きる為に海賊になった 無論、奪われる側にとっては迷惑な行為でしかないものの 国政破綻の度合いが異常 王一",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 海賊の正体を暴いたフランたちは、彼らの拠点に同行する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "続いて現れたのはシードラン海国正規海軍!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "なんとフラン達全員を海賊認定へ リーダーは提督、艦隊を率いる司令 通常は複数人いるものの この国だと海軍の実質トップなのかも ヤバすぎるのを同行させていますし 横暴、シードラン艦隊 いくら国交がない言",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "メタ的に見て面白い 強くなりすぎたフランに絶妙な敵ですわ シードラン海軍提督は、王子と王女を捕縛 庇った護衛も躊躇なく殺害 国際問題まったなし にしてもシビアな流れとなりました また師匠が反応し、提督",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "これでも政治的に動いているという事か 師匠は分断も、極小サイズとなりフランに合流 形態変化便利がすぎる 危うくフランに狩られかけるケースも このサイズならアクセサリにも もっとも魔力浪費で常用は不可か",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "だが、到着するやいなやシードラン海軍が接近。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "王子がフラン達を売り命乞いしたと吐く提督 フランたちは奴隷落ちだと呵々大笑 無論、師匠は嘘混じりだと分析 敵の分断工作か わざわざ嘘をつき、フランたちの敵意を王子らに向ける狙いですかね 仲間割れさせ脱",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "珍しく異世界生活を満喫する師匠であった 幸いどう察知したのか救援が到着 シードラン非主流派王族が協力に 実戦部隊ミリアム姫 指導者セリメア姫 一行はフルト達と離れ、セリメアが隠匿する前王が残した隠れ家",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "悪政を強いる現王スアレス 新王のせいで辛い生活を、強いられているんだ!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "兄王子スアレス即位で暴政に 領主単位の反乱まで招いたと 提督が悪辣なのも納得か ただあくまで現王と敵対する妹姫陣営視点の話 視点を変えれば違ってくるのか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "話に食いつくフランも可愛いなぁ!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "強者を前にフランすら身動きできず、身柄を拘束されてしまい......!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "前回の脅威度Aに対し、Bを誇る水竜戦闘艦 王族と契約した戦略兵器がある 問題はレイドスがそれを欲している事 また現シードラン王国、あの青猫族を通じて奴隷をレイドスに送っていたことが判明 レイドスに貢ぎ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "実際に悪魔と戦ったフランならでは フルト王子達フィリアースはレイドスと戦争中 レイドスの侵略から防戦中 そこでシードランは、レイドスとの交渉材料にフルト王子たちを狙ってきたわけですね その要が神剣 ど",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "中でも特異なら好待遇も納得 継承順は低くとも使える能力が高いパターン?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "師匠、信頼している事がうかがえますね さっそく王子たちのいる監獄へ潜入 メタ的な問題はサルート先導な事 彼の裏切りを示唆する演出がいくつか それともミスリードか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "ただ彼が裏切ってた場合、王子たちが奴隷商に捕まってたのも納得なんですよね 二人はサルートの目を盗み抜け出した そしてたまたま・・・・奴隷商に 彼が裏切ってたなら話に筋が通りますから 道中、フランと仲良",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "あまりに呆気ない それともまだ息があるのか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "或いは、部下を平気で売る男だとサルートの悪辣さを演出する流れ?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "海洋国家はフクザツでした · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "次回、第9話「救出作戦は予想外でした」 やはり裏切りですかい?",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "芙兰同行前往海盗据点",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "814eb195fa19d830911a7ac96b0f647c9a7673438d52dffecfecd16c7722ee05"
+}

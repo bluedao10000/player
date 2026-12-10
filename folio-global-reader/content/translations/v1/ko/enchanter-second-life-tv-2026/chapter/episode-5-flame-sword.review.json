@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-5-flame-sword",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "ko",
+  "source_hash": "1b0b8c9ba20fe55f9e9ec1d58b0aeb47e285506516724ddd96f600726a87bd89",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "莉莉取回记忆拔剑",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "遺書にはリリィが自分たちを殺したと書かれており、マーガレットが激昂するのも無理はない展開。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 「あたしはここに真実を探しに来た」 「リリィ・フラムベルが我々を殺した」と書かれた遺書を読み、激昂するマーガレット。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "もっとも、これはコーネリアスが仲を引き裂くために作った偽物だったことが判明し、事態はひとまず収束します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "ただ、今回良かったのは、単に偽物だったから一件落着というだけではなく、マーガレットが抱えていた事情や、彼女がなぜコーネリアスに協力していたのかという部分もしっかり描かれていたこと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "しかしその遺書は偽物で、三人を引き裂こうとするコーネリアスの策略だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "姉の死に関する真実を知りたいという気持ちがあったからこそ、彼女もあのような行動を取っていたわけで、そこには彼女なりの事情があったことがわかります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "もちろん、これまでの行動がすべて許されるわけではありませんが、レインやリリィが彼女を受け入れる流れも含めて、三人の関係が改めてまとまったのが良かったですね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "本作は容赦ない部分では本当に容赦ないからこそ、こうした人間関係のシリアスな部分もしっかりと印象に残る作品になっているように思えました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "そして今回のもう一つの見どころが、燐光竜との戦い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "これまでのレインたちの戦いとはまた違う、強大な相手との戦闘が始まりました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "真実を知ったマーガレットは、復讐のためコーネリアスに協力したことを打ち明けるが、レインとリリィはそれを許し、マーガレットを仲間として受け入れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "マーガレットとのわだかまりが解消され、三人の関係がまとまった直後に、今度は全員で立ち向かわなければならない強敵が現れるという流れも良いですね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "そして、信頼が深まった三人の前に、ついに最凶の敵・燐光竜が現れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "暗殺者のミラベルも加わり、それぞれが協力して戦うことになりますが、燐光竜の力はやはり強大。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "レインの強化付与があるからといって簡単に解決できる相手ではなく、これまでとは違った緊張感があります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "そんな戦いの中で重要になったのが、リリィが過去の記憶を取り戻す展開。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "暗殺者・ミラベルと共闘して燐光竜に立ち向かうが、その強大な力を前に圧倒される一行。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "自らが仲間を見捨てたのではないか、という恐怖により戦えなくなっていた彼女ですが、今回忘れていた記憶、自らは最後まで燐光竜に立ち向かっていた事を思い出し剣を抜く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "自らの過去を悔やみ、マーガレットへの申し訳なさをずっと抱えていたことが描かれ続けていた彼女が、新たな一歩を踏み出すお話となっていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "また、冒頭のマーガレットのやり取りを見ていて思うのは、このテンションの緩急のすさまじさこそが、まさに本作の魅力だという事。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "今回の話は本作のそんな部分がよく出ている回でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "リリィの剣への強化付与のシーンなんかも、剣から炎を出しながら抜き放つリリィがかっこよく決める場面から一転するような、ゆるーい感じの強化付与が行われたりと、格好良い場面なのかギャグなのかよくわからない雰",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "せっかくの戦闘シーンなのに、どこか気の抜けた空気が漂っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "この独特のノリが、本作の戦闘を普通のファンタジー作品とは違ったものにしているように思えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "絶望的な戦闘の最中、リリィは過去の記憶を取り戻して――!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "莉莉取回记忆拔剑",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "b6074f776385e3543251319fd1c531de920888b87970febcfeb9ce7a38b1ec9d"
+}

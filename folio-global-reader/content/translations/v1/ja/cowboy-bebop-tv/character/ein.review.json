@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "page": "character/ein",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ja",
+  "source_hash": "9663c1a54f5c1c69fdcb3daca23819beb10536b0fb63c46f0c512beb5fd64f94",
+  "review_status": "reviewed",
+  "extras": {
+    "/appearances/0/image_caption": {
+      "source": "宠物店里，手提箱中探出一只柯基",
+      "target": "ペットショップでトランクから顔を出すコーギー"
+    },
+    "/appearances/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/0/image_caption": {
+      "source": "追逐开始前，斯派克牵着爱因穿过唐人街",
+      "target": "追跡が始まる前、スパイクはアインを連れてチャイナタウンを歩く。"
+    },
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/original_name",
+      "source": "野良犬のストラット Stray Dog Strut",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/0/title",
+      "source": "Stray Dog Strut",
+      "lang": "en"
+    },
+    {
+      "path": "/appearances/1/title",
+      "source": "Honky Tonk Women",
+      "lang": "en"
+    },
+    {
+      "path": "/character/original_name",
+      "source": "アイン",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "78f5db43f215a626e9b148e0a6bd2e8e1518bec6dc21598e5e3ec31004c33569",
+  "title_attribution": "原題表記に対応する日本語版のサブタイトルは「野良犬のストラット」、「ホンキィ・トンク・ウィメン」。"
+}

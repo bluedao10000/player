@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/chapter-7-anti-space-pirate-independent-fleet",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "ja",
+  "source_hash": "81186a34adb517fc40b1f785aaa5a535c86c027bf6a8a927ebae7f3ea7545007",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "対宙賊独立艦隊",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "希罗",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "e7837164c88fd841606d981d26ce4d22df6ccc4eec30f13afef087a572072244"
+}

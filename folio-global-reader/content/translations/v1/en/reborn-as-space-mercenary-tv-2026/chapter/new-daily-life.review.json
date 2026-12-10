@@ -1,0 +1,460 @@
+{
+  "schema": 1,
+  "page": "chapter/new-daily-life",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "en",
+  "source_hash": "04f1606da62914d03c6d9093e0aae8e27b27b1695fd6412da4d21b15a7f5307f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "克里希纳号三人体制",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "新的日常",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "歌う水晶",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』第4話「新しい日常」で私がいちばん好きなのは、ヒロがミミに賞金を渡すくだりです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "宙賊相手の戦闘と謎のデータというSFらしい引きもありつつ、物語の重心は「一緒に暮らす」から「一緒に働く」への変化。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "タイトルどおり、クリシュナの中に新しい日常が生まれてきました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "※この記事は2026年10月26日に更新されました 今回のポイント エルマがクルーに加わったことで、クリシュナはヒロ、ミミ、エルマの三人体制に。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "宙賊狩りで稼いだ報酬を二人に分けようとすると、ミミは遠慮してしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "この小さなやり取りが、今回の良さを凝縮しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "ミミは身寄りを失い、ヒロに助けられた身です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "荒稼ぎした賞金を2人にも分配しようとするが、ミミは遠慮してしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "ここでヒロは、報酬は正当な取り分であり、仲間である証だと説明します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "相手の遠慮を美徳として放置せず、仕事への対価をきちんと払う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "これ、地味ですが大事ですよ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "危険な宙賊相手に稼ぐ船長が、船内の人間関係をただの善意で済ませないのは好感が持てます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "ミミへの報酬は施しではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "ヒロが彼女をクルーとして認めた証拠です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "口では何とでも言えるけれど、報酬に反映させるのは責任を伴う行動。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "だが、ヒロにこれは正当な報酬であり仲間である証だと言われ、受け取るのだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "第4話では、買い物を通じて「宇宙の食べ物を全部食べる」という新しい目標を見つけます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "保護される立場の少女が、少しずつ自分の進む方向を持ち始める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "そこに私はいちばん期待しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "宇宙船の強さや賞金額を盛るだけの作品なら、ヒロの華々しい戦果を並べて終わりでも成立するでしょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "でも、それではミミの存在が単なる「助けた美少女」に留まってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "生活の手触りを描いたことで、彼女にも物語の主導権が生まれています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "ミミ役・稲垣好さんが演じる、遠慮がちな彼女の印象と、新しい世界へ踏み出そうとする流れの対比も楽しみどころです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "ターメーンプライムでの買い物を楽しんだミミは、そこで自分なりの新たな目標を見つける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "先輩傭兵のエルマが正式に加わったのも大きな変化です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "前話では賠償金の問題を抱えていた彼女が、今度は一緒に稼ぐ側へ回る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "ヒロが一人で無敵の船を動かす構図とは、楽しみ方が変わってきました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "ミミはこれから役割を身につける立場、エルマは傭兵として経験のある立場。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "この二人が並ぶことで、同じクルーでも能力も考え方も違うと分かる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "チームに必要なのは全員が万能であることではなく、違う得意分野を持ち寄ることです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "一方で、主人公の戦闘能力が圧倒的なのは長所であり弱点でもあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> エルマを新たなクルーに加え、ヒロの宙賊狩りはますます絶好調。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "順調に宙賊狩りを続けるヒロですが、怪しげな船を討伐した結果、重要そうなデータを手に入れます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "そんな中、ヒロは怪しげな宙賊船を討伐し、重大なデータを入手。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "そしてその価値を確かめるため、ある伝手を頼る流れに。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "日常回と思わせておいて、最後に外の世界との接点を増やしてくるのがうまい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "ここで好きなのは、宇宙船が強いだけでは情報の価値まで判定できない点です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "ヒロの愛機クリシュナが無敵級でも、政治や利権、情報の扱いまで力押しで解決できるとは限らない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "SF冒険ものとして面白くなる余地は、むしろその外側にあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "「傭兵として稼ぎ、一戸建てを買って自由に暮らす」という夢は魅力的ですが、宇宙でお金を稼げば厄介事からも逃げられるとは限らない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "怪しいデータが何を引き寄せるのか、次回以降の展開に期待したいところです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "新しい日常 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "その価値を確かめるため、ある伝手を頼ることになる",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "克里希纳号三人体制",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "dcc8021933eb97b799b98117e32bfb02afe4b4a0b61b2b8db1914a7eba13cf9f"
+}

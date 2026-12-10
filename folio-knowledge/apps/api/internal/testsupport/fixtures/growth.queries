@@ -1,0 +1,15 @@
+-- name: GrowthCounts
+SELECT (SELECT count(*) FROM reader_events),count(*),count(DISTINCT reader_key),
+ count(*) FILTER(WHERE event_name='signup_complete'),count(*) FILTER(WHERE event_name='login_complete')
+ FROM growth_reader_activity
+
+-- name: SeedGrowthPurchases
+WITH person AS (INSERT INTO reader_identities DEFAULT VALUES RETURNING id),
+orders AS (INSERT INTO reader_plan_orders(reader_id,plan,amount_fen,credits,app_id,seller_id,trade_no,paid_at,starts_at,ends_at)
+SELECT id,'plus',990,1,'app','seller',trade,paid,paid,paid+interval '30 days'
+FROM person CROSS JOIN (VALUES ('test-trade',now()),(NULL,NULL::timestamptz)) AS sample(trade,paid))
+INSERT INTO reader_store_purchases(transaction_id,reader_id,environment,bundle_id,product_id,plan,credits,purchased_at,starts_at,ends_at,signed_at,currency,price_milli)
+SELECT env,id,env,'bundle','product','plus',1,now(),now(),now()+interval '30 days',now(),'CNY',12300 FROM person CROSS JOIN (VALUES ('Sandbox'),('Production')) sample(env)
+
+-- name: GrowthPurchaseTotals
+SELECT count(*),sum(amount)::float8 FROM growth_membership_purchases

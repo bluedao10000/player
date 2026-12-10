@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/smartphone-lesson-behind-supermarket",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "en",
+  "source_hash": "6017bab5a7aa9851c9ba60f91d883d599c082c03dd082be755dd193d0e029758",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "スーパーの裏で学ぶひとり",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "佐佐木",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "bcab08abf7f54debbfbea2a7d00dc8fca1175a6eff8297a6d30af92abdb9d880"
+}

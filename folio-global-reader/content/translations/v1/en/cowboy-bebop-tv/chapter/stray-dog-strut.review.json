@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "page": "chapter/stray-dog-strut",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "en",
+  "source_hash": "3ff3c2a33c9ebee821474efa69f7a59b6d3cce054139ff8ccaec66e1807dd332",
+  "review_status": "reviewed",
+  "extras": {
+    "/chapter/image_caption": {
+      "source": "宠物店里，手提箱中探出一只柯基",
+      "target": "A corgi peeks out of a briefcase in a pet shop."
+    },
+    "/chapter/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/0/image_caption": {
+      "source": "追逐开始前，斯派克牵着爱因穿过唐人街",
+      "target": "Spike walks Ein through Chinatown before the chase begins."
+    },
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/attribution/0/locator",
+      "source": "episode id=7027",
+      "lang": "en"
+    },
+    {
+      "path": "/attribution/1/locator",
+      "source": "Stray Dog Strut · episode summary",
+      "lang": "en"
+    },
+    {
+      "path": "/attribution/2/locator",
+      "source": "storybox #2 .storytxt",
+      "lang": "en"
+    },
+    {
+      "path": "/chapter/original_name",
+      "source": "野良犬のストラット Stray Dog Strut",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "Stray Dog Strut",
+      "lang": "en"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "Honky Tonk Women",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "Stray Dog Strut · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "A bounty takes Spike and Jet to Mars, where their target, Abdul Hakim, is wanted for stealing a valu",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "Stray Dog Strut · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "To avoid capture, Hakim has had plastic surgery to change his appearance.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "官方分集简介 #2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "なぜかスパイクたちだけでなく、動物研究所もその男の行方を追っていた……。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "Stray Dog Strut · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "At a bar, Hakim's briefcase containing the animal is stolen.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "Stray Dog Strut · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "Spike discovers the thief attempting to sell the animal at a pet store and, assuming him to be Hakim",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "Stray Dog Strut · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "The case contains a Welsh Corgi.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "Stray Dog Strut · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "As Spike leaves the store, Hakim attempts to take the dog back, but it escapes, prompting Hakim, Spi",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "Stray Dog Strut · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "Spike loses Hakim but gains possession of the dog.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "Stray Dog Strut · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "Jet puts a collar with a tracking device on the dog so he can pinpoint Hakim's location once he stea",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "Stray Dog Strut · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "Spike takes the dog for a walk in order to flush out Hakim.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "Stray Dog Strut · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "The scientists activate a dog whistle to find their \"data dog\", resulting in the corgi escaping from",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "Stray Dog Strut · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "All the dogs in the city, including the corgi, chase after the scientists' truck, attracting Hakim's",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "Stray Dog Strut · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "Hakim steals a car, pursues, and grabs the dog, while Spike and the scientists pursue him.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "Stray Dog Strut · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "The dog is able to manipulate the car door and jumps out.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "Stray Dog Strut · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "Spike reluctantly lets Hakim go in order to save the dog by catching it with his ship.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "Stray Dog Strut · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "The scientists use a harpoon on the truck to shoot Hakim's vehicle, causing both to lose control and",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "Stray Dog Strut · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "The bounty hunter show \"Big Shot\" announces that Hakim has turned himself in and provide more inform",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "Stray Dog Strut · Episode 2",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "Jet decides to bring the dog, which he names Ein, to live on the Bebop, much to Spike's chagrin.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "官方分集简介 #2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "第1話から一転、コミカルタッチで描かれたビバップ号の愛犬となるアインの登場秘話。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "7cb0dbb177ff8da9e257a48c30e176936b48a6cce5deb863c045432d03a94471"
+}

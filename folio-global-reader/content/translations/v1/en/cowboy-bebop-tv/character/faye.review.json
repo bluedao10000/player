@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "character/faye",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "en",
+  "source_hash": "c0c6699b4b02f78a94400916236072af621fa0487e5fa034fd16963581ba8562",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "Honky Tonk Women",
+      "lang": "en"
+    },
+    {
+      "path": "/appearances/1/title",
+      "source": "Gateway Shuffle",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "97c60e230c89ff43a8488cb8b2052584d651c990ba1498ea1215ffee2fd21d57"
+}

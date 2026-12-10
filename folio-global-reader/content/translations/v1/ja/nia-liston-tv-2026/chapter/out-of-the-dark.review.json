@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "page": "chapter/out-of-the-dark",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "ja",
+  "source_hash": "5264e7734967b589f855f19c5b6326658895dd78a26e56beb3bbaf3394b5cbf5",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "镜头前的康复消息",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "王都的工作",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『凶乱令嬢ニア・リストン』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "物語は、自分より強い相手との死闘を渇望した英雄の魂が、余命わずかなニア・リストンに宿るところから始まります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『凶乱令嬢ニア・リストン』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "公式あらすじでも、ニアは魂に刻まれた「氣」の力で病魔をねじ伏せ、周囲を驚かせるほど回復したと説明されています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "第1話「闇より浮かびて」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "自分より強い相手との死闘を渇望した英雄の魂が、余命わずかな令嬢ニア・リストンに宿った。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『凶乱令嬢ニア・リストン』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "回復したニアは木剣を両断するほどの戦闘力を見せます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『凶乱令嬢ニア・リストン』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "4歳の少女としては完全に異常ですが、本人にとって武は新しく得た才能ではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『凶乱令嬢ニア・リストン』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "だから「すごい力を手に入れた」とはしゃぐより、この身体でどこまで動けるか確かめる感覚に近い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『凶乱令嬢ニア・リストン』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ニアの両親は、治療法を国中から募るため革新的な魔法映像「マジックビジョン」を使っていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『凶乱令嬢ニア・リストン』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ニアが回復すると、生存報告として番組へ出演。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『凶乱令嬢ニア・リストン』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "一躍人気者となり、家業のマジックビジョン普及を助けるためタレント活動を始めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "第1話「闇より浮かびて」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "両親が革新的な魔法映像(マジックビジョン)を通じて国中に治療法を募っていたことから、生存報告として番組に出演。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『凶乱令嬢ニア・リストン』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "「異世界にテレビっぽい魔法があります」で終わらず、それが家業と宣伝とニアの仕事へ直結するのがいい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『凶乱令嬢ニア・リストン』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "本人の願いは強者との戦いなのに、現実はタレント活動へ向かう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『凶乱令嬢ニア・リストン』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "このズレが、戦闘以外でもニアを動かす仕掛けになっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "第1話「闇より浮かびて」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "一躍人気者となったニアは、家業であるマジックビジョン普及を助けるため、タレント活動を始める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "镜头前的康复消息",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "41fe05723d15d8ca31d44f95aeeba6963fc28d6048aea3f67f6898896c37533b"
+}

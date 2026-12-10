@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/magic-continent-audience",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "880c56e69fb1395f402bcc709b66f71759520e4c94dcde17a0d0cc14fb93305a",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "不死魔王との謁見",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "486de3c3c63d3899ed6e7784677a4c0785973caa48b95dcb5ea113511b6f62c7"
+}

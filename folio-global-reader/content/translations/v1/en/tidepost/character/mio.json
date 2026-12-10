@@ -1,0 +1,30 @@
+{
+  "work": "tidepost",
+  "page": "character/mio",
+  "locale": "en",
+  "revision": 1,
+  "strings": {
+    "在白帆港，每一封迷路的信，都有一位等它靠岸的邮差。": "In White Sail Harbor, every letter that loses its way has a courier waiting for it to come ashore.",
+    "角色手记": "Character journal",
+    "海风里的夜班邮差": "Night Courier",
+    "潮水退去之前，码头上还有最后一位乘客。": "Before the tide goes out, one last passenger is still waiting at the pier.",
+    "短篇故事": "Short story",
+    "末班渡船": "Last Ferry",
+    "一封搁了三年的信，在午后的分拣台上开出花来。": "A letter left for three years comes into bloom on the sorting table one afternoon.",
+    "没有地址的春天": "Unsent Letter",
+    "当光束消失，整座港口第一次听见了海的回音。": "When the beam goes out, the whole harbor hears the sea answer for the first time.",
+    "剧情片段": "Story excerpt",
+    "灯塔熄灭的七分钟": "Lighthouse",
+    "阿澪": "Mio",
+    "白帆港的夜班邮差": "White Sail Harbor’s night courier",
+    "阿澪熟悉港口的每一盏航灯。她的制服口袋里总装着潮汐表和一枚铜哨，偶尔还有一封舍不得退回的信。": "Mio knows every running light in the harbor. In her uniform pocket she carries a tide table, a brass whistle, and sometimes a letter she can’t bring herself to send back.",
+    "白帆港 · 旧渡口": "White Sail Harbor · Old Ferry Landing",
+    "旧渡口核对名册": "Checking the Ferry Register",
+    "白帆港 · 红邮筒": "White Sail Harbor · Red Postbox",
+    "红邮筒里的来信": "The Letter in the Red Postbox",
+    "港口人物": "People of the Harbor",
+    "原创短篇集 · 白帆港": "Original short fiction · White Sail Harbor",
+    "跟着夜班邮差阿澪，从街角的红邮筒走到最后一班渡船。": "Follow Mio, the night courier, from the red postbox on the corner to the last ferry out.",
+    "潮汐邮局": "Tidepost"
+  }
+}

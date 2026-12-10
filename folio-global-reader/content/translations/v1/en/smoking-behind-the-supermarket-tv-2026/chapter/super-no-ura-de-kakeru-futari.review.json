@@ -1,0 +1,440 @@
+{
+  "schema": 1,
+  "page": "chapter/super-no-ura-de-kakeru-futari",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "en",
+  "source_hash": "b8c2610969dec26762f61ad21ac30575c70a9b32b4fe63881ecb45576535558d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "雨中等待佐佐木",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "スーパーの裏でかけるふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "スーパーの裏に残る匂い",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "雨の中で佐々木を待つ田山を見た瞬間、もうダメでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "こういう「好き」と言わないまま、行動だけで全部バレるヒロインにオタクは弱いんですよ(笑)。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "『スーパーの裏でヤニ吸うふたり』第5話「スーパーの裏でかけるふたり」は、佐々木と田山の関係が「会えば煙草を吸う相手」から「会えないと寂しい相手」へ一段進んだ回でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "そして、たばこ占いの「気づく/気づかない」は、田山が抱える最大の秘密――山田と田山が同一人物であること――を意識させる言葉として強く響きます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "※この記事は2026年8月7日に更新されました スーパー裏を掃除していた後藤に水を掛けられ、服が乾くまで喫煙所で過ごすことになった佐々木。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "いつもの場所、いつもの二人なのに、帰る理由がなくなった途端に妙な緊張感が戻ってきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "この作品、本当に大事件を起こさないんですよ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> スーパー裏の掃除をしていた後藤に水を掛けられ、服が乾くまで喫煙所で待つことになった佐々木は、初めて出会った日の緊張感を再び味わっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "田山さん、その待ち方はもうただの喫煙仲間じゃない(笑)。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "第5話で印象的だった、たばこ占いの「気づく/気づかない」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "田山が何に「気づいて」ほしいのかと考えると、まず浮かぶのは「田山=山田」であることです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "佐々木が憧れているスーパーのレジ店員・山田と、裏の喫煙所で煙草を吸っている田山は同一人物。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "しかし佐々木は、第5話の時点でもその事実に気づいていません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "ここで大事なのは、田山が単に「正体当てをしてほしい」わけではないことです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "佐々木にとって山田は、疲れた仕事帰りに笑顔で迎えてくれる癒やしの存在。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "一方の田山とは、煙草を吸いながら冗談を言い、からかわれ、ときには弱った姿まで見せています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "田山からすれば、同じ自分なのに佐々木から向けられている感情は違って見える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "そんな中、思いがけず田山との関係の話になり...。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "第5話タイトル「スーパーの裏でかけるふたり」の「かける」も、この場面を踏まえると「賭ける」という意味が自然に重なります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "田山は、佐々木がいつか自分で気づくことに賭けているようにも見えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "答えはかなりシンプルです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "佐々木に会いたかったから。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "ここを「いつもの喫煙相手だから」で薄める必要はありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "佐々木が来ると約束したわけでもないのに、田山は雨の中で待っています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "これまで二人は、あくまでスーパー裏で偶然会う関係でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "約束して会うわけではない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "煙草を一本吸えば終わる関係だったはずなのに、いつの間にか相手が来ない時間まで気になるようになっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "第5話で一番刺さったのは、そこでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "「気づいて」と思いながら自分では正体を言えない田山。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "そして、その気持ちにも正体にもまだ気づかない佐々木。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "鈍い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "だが、この鈍さがあるから二人の一服がこんなに尊い(笑)。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "雨のスーパー裏で待つ田山を見てしまった以上、もう二人をただの喫煙仲間とは呼べません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "佐々木がいつ山田と田山を一人の女性として見るのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "その瞬間まで、このじれったさを存分に味わいたいです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "【公式サイト・引用・参照】 最後まで読んでいただきありがとうございます!『",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "ヤニすう』5話は、たばこ占いの「気づく・気づかない」が刺さる回でしたね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "雨の中で佐々木を待つ田山、もう好きって言ってるようなものにゃ!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "鈍すぎる佐々木はアホにゃ!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "スーパーの裏でかけるふたり · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "田山=山田にいつ気づくのか、じれったさも最高です!",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "雨中等待佐佐木",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "51dfa76a78ec4223d505212f0db8cfaabd738860f1e1491385f3a5a2db2ccded"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/repetition-at-the-dojo",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "en",
+  "source_hash": "9f49d6b10969bd524af88446c4d0f2d0f15b18c842be5bcfe0d65da6dcb79189",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "1078ebb664a701883472b4f53136611a9af0df600a8b4d25a39c800537862df0"
+}

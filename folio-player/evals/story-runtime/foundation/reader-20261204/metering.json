@@ -1,0 +1,23 @@
+{
+  "generationProviderAttempts": {
+    "attempts": 1246,
+    "httpAndOutcomeCounts": {
+      "200": 1246
+    },
+    "receiptsWithUsage": 1246,
+    "firstStarted": "2026-12-04T05:28:44.023Z",
+    "lastFinished": "2026-12-04T06:00:34.610Z"
+  },
+  "piElapsedMs": {
+    "measured": 51,
+    "p50": 150870,
+    "p95NearestRank": 288558
+  },
+  "generationAssistantMessages": 1246,
+  "generationMeteredMessages": 1246,
+  "externalReviewMessages": 153,
+  "externalReviewInput": 122668,
+  "externalReviewOutput": 16796,
+  "externalReviewCacheRead": 805760,
+  "externalReviewPricedMessages": 0
+}

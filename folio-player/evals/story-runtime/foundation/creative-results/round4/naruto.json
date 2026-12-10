@@ -1,0 +1,87 @@
+{
+  "work": "naruto-tv-2002",
+  "chapter": "survival-test",
+  "scene": "two-bells",
+  "ids": {
+    "session": "b0f87231-2e08-4c6d-a855-65e5e990e8e7",
+    "source": "47bfba4e-c1b1-44b5-80dd-eec73ac036da",
+    "branch": "95431e60-63fc-4daf-a2f2-af635a2aa598",
+    "fork": "70db3b8c-f92e-42f0-a087-88f01a2862e4",
+    "first": "ec679aee-4bb2-45f6-afe4-f0af246d5dbf",
+    "continuation": "61107bd4-2508-4295-9990-24c735c499d5",
+    "alternative": "843a313c-0ac5-4ed1-94ea-a2317d4bec08",
+    "rollback": "94881442-8298-4c6e-9657-b9a3d2f28b58"
+  },
+  "observations": {
+    "source": {
+      "id": "47bfba4e-c1b1-44b5-80dd-eec73ac036da",
+      "status": "completed",
+      "answerStatus": "limited",
+      "answer": "不能。到宣布两枚铃铛这一幕为止，鸣人只听到了抢铃铛的规则，还没听到自己或队友的考核结果，因此无法确认自己已经被淘汰。",
+      "cards": [
+        {
+          "id": "naruto-tv-2002/2/assertion/13/as/naruto",
+          "href": "/work/naruto-tv-2002/chapter/survival-test#passage-two-bells",
+          "kind": "assertion",
+          "text": "此时鸣人听到的是抢铃铛的规则，还没有听到自己或队友的考核结果。",
+          "title": "考验！求生的演练",
+          "domain": "character",
+          "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep4 · Pass or Fail: Survival Test · Episode 4 / https://naruto-official.com/en/anime/naruto1/list/01_228 · Pass or Fail: Survival Test · Episode 4",
+          "subject": "naruto",
+          "position": 3,
+          "predicate": "knowledge",
+          "confidence": 1,
+          "evidenceIds": [
+            "naruto-tv-2002/2/survival-test/evidence/episode-3"
+          ],
+          "perspective": "naruto",
+          "releaseOrder": 4,
+          "assertionType": "fact",
+          "knowledgeScope": "character"
+        }
+      ],
+      "question": "只到宣布两枚铃铛的这幕，鸣人能确认自己已经被淘汰了吗？"
+    }
+  },
+  "status": "incomplete",
+  "failure": {
+    "stage": "first",
+    "error": "HTTP Error 422: Unprocessable Entity",
+    "elapsedSeconds": 144.53,
+    "httpStatus": 422,
+    "response": {
+      "diagnostic": {
+        "stage": "review",
+        "issues": [
+          "review fact[7].eventsAndChanges 小凪起初被标为不可行的核对选项在本段实现。第 5 段中，鸣人指着布角说明「这两针是我昨晚缝的」，并问她自己的布上是否也有，这使她能够按补线核对。小凪在 beat 3 的查看步骤仅以 option「new」记录，cue 只写了她已有的怀疑和布角露出的白线，缺少对应这句台词的 changedCondition。",
+          "review narrative[3].dialogue 鸣人只说了“喂，你……”，还没提自己的便当或蓝布。小凪此时说“我那份也是蓝布包的”，其中的“也”缺少明确的比较对象，却成了下一段两人停手的转折点。这句对白提前说出了尚未进入对话的比较。",
+          "review-revision fact[6].eventsAndChanges 小凪起初被标为不可行的选项「松开包结，先查看鸣人指出的补线，再决定是否把便当递给他」实际发生了。正文写明触发条件：「听鸣人说那两针是他缝的，小凪顺着他指的方向低下头，这才留意到布角露出的白线。」但她在 beat 3 查看补线和归还便当的两条步骤都标为「new」，没有关联原选项，也没有用 changedCondition 记录这项条件变化。",
+          "review-revision narrative[2].dialogue 小凪说「这包裹的是蓝布，我那份也是蓝布包的」，连续两次说明眼前可见的布色。「这包裹的是蓝布」听起来像在为下一段的「也是」铺垫，削弱了她原本笃定、随手要拆包的口吻。",
+          "review-revision narrative[6].pacing 段首「听鸣人说那两针是他缝的，小凪顺着他指的方向低下头」重述了第 4 段刚写过的指认和解释。此时鸣人已经停下来等她核对，这层复述拖慢了小凪翻起布角确认归属的动作。"
+        ]
+      },
+      "error": "场景未通过校验。"
+    }
+  },
+  "failedAttempts": [
+    {
+      "stage": "first",
+      "error": "HTTP Error 422: Unprocessable Entity",
+      "elapsedSeconds": 144.53,
+      "httpStatus": 422,
+      "response": {
+        "diagnostic": {
+          "stage": "review",
+          "issues": [
+            "review fact[7].eventsAndChanges 小凪起初被标为不可行的核对选项在本段实现。第 5 段中，鸣人指着布角说明「这两针是我昨晚缝的」，并问她自己的布上是否也有，这使她能够按补线核对。小凪在 beat 3 的查看步骤仅以 option「new」记录，cue 只写了她已有的怀疑和布角露出的白线，缺少对应这句台词的 changedCondition。",
+            "review narrative[3].dialogue 鸣人只说了“喂，你……”，还没提自己的便当或蓝布。小凪此时说“我那份也是蓝布包的”，其中的“也”缺少明确的比较对象，却成了下一段两人停手的转折点。这句对白提前说出了尚未进入对话的比较。",
+            "review-revision fact[6].eventsAndChanges 小凪起初被标为不可行的选项「松开包结，先查看鸣人指出的补线，再决定是否把便当递给他」实际发生了。正文写明触发条件：「听鸣人说那两针是他缝的，小凪顺着他指的方向低下头，这才留意到布角露出的白线。」但她在 beat 3 查看补线和归还便当的两条步骤都标为「new」，没有关联原选项，也没有用 changedCondition 记录这项条件变化。",
+            "review-revision narrative[2].dialogue 小凪说「这包裹的是蓝布，我那份也是蓝布包的」，连续两次说明眼前可见的布色。「这包裹的是蓝布」听起来像在为下一段的「也是」铺垫，削弱了她原本笃定、随手要拆包的口吻。",
+            "review-revision narrative[6].pacing 段首「听鸣人说那两针是他缝的，小凪顺着他指的方向低下头」重述了第 4 段刚写过的指认和解释。此时鸣人已经停下来等她核对，这层复述拖慢了小凪翻起布角确认归属的动作。"
+          ]
+        },
+        "error": "场景未通过校验。"
+      }
+    }
+  ]
+}

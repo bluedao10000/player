@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "character/yota",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "en",
+  "source_hash": "5f0c28fdf6bc586f04b13b4fc55e6153858d522114b872c017ab9881ec97b2be",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/character/name",
+      "source": "日野阳太",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "快餐店里的碰面",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "d188f2ab0fd266ef38a0806e1921f8b38cbced6af4d3b56bef0a65c22ce175b7"
+}

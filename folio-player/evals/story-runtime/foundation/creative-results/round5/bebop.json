@@ -1,0 +1,80 @@
+{
+  "work": "cowboy-bebop-tv",
+  "chapter": "asteroid-blues",
+  "scene": "",
+  "ids": {
+    "session": "c2397c44-d9d3-4f09-8690-057cc58fc0d3",
+    "source": "42f9715f-e928-4e66-8fc6-2545a3f00caf",
+    "branch": "3eb24d63-f47b-4084-b095-62f8d66af97f",
+    "fork": "2ef939bd-8501-4eea-93fc-d190fd3491d1",
+    "first": "dbb8accd-0cdf-4c1d-8a5d-ce40136ae406",
+    "continuation": "84f46d93-e809-4eb4-8a4b-b86e0885bcd9",
+    "alternative": "a0541a48-86bc-4a0d-8d1a-dc88cb20e238",
+    "rollback": "b667c02a-db36-42c8-99e2-d0f03b60ad29"
+  },
+  "observations": {
+    "source": {
+      "id": "42f9715f-e928-4e66-8fc6-2545a3f00caf",
+      "status": "completed",
+      "answerStatus": null,
+      "answer": "生意还没做成，追兵先到了。",
+      "cards": [
+        {
+          "id": "cowboy-bebop-tv/1/asteroid-blues/evidence/bar-deal",
+          "href": "/work/cowboy-bebop-tv/chapter/asteroid-blues#passage-bar-visit",
+          "kind": "evidence",
+          "text": "两人走进酒吧，打算把药卖给酒保。生意还没做成，追兵先到了。阿西莫夫当场用了药，硬是从围攻中杀出一条路。",
+          "title": "Asteroid Blues",
+          "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1",
+          "position": 2
+        }
+      ],
+      "question": "提华纳开场的交易遇到了什么阻碍？"
+    }
+  },
+  "status": "incomplete",
+  "failure": {
+    "stage": "first",
+    "error": "HTTP Error 422: Unprocessable Entity",
+    "elapsedSeconds": 316.99,
+    "httpStatus": 422,
+    "response": {
+      "diagnostic": {
+        "stage": "review",
+        "issues": [
+          "review fact[2].characterKnowledge 周砾已经从原单认出副联投错，却对许岚说「送到了」。他的记忆正文直接写成「送到了。」，把他明知不实的回报记成了送达事实。",
+          "review fact[3].eventsAndChanges 许岚在 beat 1 的步骤提示称周砾此时还攥着折起的货单。正文中周砾上一段已把原单塞进口袋，许岚此时看的是他插进口袋的手，只记得他刚才攥着单子。",
+          "review fact[11].eventsAndChanges 周砾在 beat 2 的步骤行动把扣工钱列为该拍已经发生的结果。正文中周砾先签名，随后由许岚在 beat 3 划红线落实扣款。",
+          "review narrative[6].conflict 周砾想到只要说声「下班见」就能离开，也明白八号泊位会因此被记成收货人未到。但第3段只交代了许岚平时听见「送到了」就销账，第4段已经转入异常登记。场景没有交代在这次异常登记下，周砾带着原单离开是否仍能领到工钱，使隐瞒选项的收益在他作决定时不够明确。",
+          "review-revision fact[8].eventsAndChanges 正文中，许岚先把原单拉进窗口核对，再把笔递给周砾，周砾到第 10 段才签名。周砾的 steps 把交单和签名都列在 beat 2，许岚的 steps 却把发生在这两个动作之间的核单列为 beat 3 的触发条件。正文确实写出了使登记错投可行的 changedCondition，但 steps 的编号把核单排到了签名之后。",
+          "review-revision narrative[0].sceneGoal 周砾发现错投、当面交回原单并签名的主线完整。开场只交代酒吧卷帘门和交单窗口，场景正文缺少能让读者辨认出这是本章同一处小行星聚居地、且发生在阿西莫夫脱身之后的细节。",
+          "review-revision narrative[10].pacing 许岚刚说「签错投，这趟就扣了」，周砾签名后，旁白又用「就此扣掉了今晚最后一趟的工钱」解释扣款，下一段还用工钱格上的红线实际兑现。同一后果连续交代三次，拖慢了签名到封簿的收尾。"
+        ]
+      },
+      "error": "场景未通过校验。"
+    }
+  },
+  "failedAttempts": [
+    {
+      "stage": "first",
+      "error": "HTTP Error 422: Unprocessable Entity",
+      "elapsedSeconds": 316.99,
+      "httpStatus": 422,
+      "response": {
+        "diagnostic": {
+          "stage": "review",
+          "issues": [
+            "review fact[2].characterKnowledge 周砾已经从原单认出副联投错，却对许岚说「送到了」。他的记忆正文直接写成「送到了。」，把他明知不实的回报记成了送达事实。",
+            "review fact[3].eventsAndChanges 许岚在 beat 1 的步骤提示称周砾此时还攥着折起的货单。正文中周砾上一段已把原单塞进口袋，许岚此时看的是他插进口袋的手，只记得他刚才攥着单子。",
+            "review fact[11].eventsAndChanges 周砾在 beat 2 的步骤行动把扣工钱列为该拍已经发生的结果。正文中周砾先签名，随后由许岚在 beat 3 划红线落实扣款。",
+            "review narrative[6].conflict 周砾想到只要说声「下班见」就能离开，也明白八号泊位会因此被记成收货人未到。但第3段只交代了许岚平时听见「送到了」就销账，第4段已经转入异常登记。场景没有交代在这次异常登记下，周砾带着原单离开是否仍能领到工钱，使隐瞒选项的收益在他作决定时不够明确。",
+            "review-revision fact[8].eventsAndChanges 正文中，许岚先把原单拉进窗口核对，再把笔递给周砾，周砾到第 10 段才签名。周砾的 steps 把交单和签名都列在 beat 2，许岚的 steps 却把发生在这两个动作之间的核单列为 beat 3 的触发条件。正文确实写出了使登记错投可行的 changedCondition，但 steps 的编号把核单排到了签名之后。",
+            "review-revision narrative[0].sceneGoal 周砾发现错投、当面交回原单并签名的主线完整。开场只交代酒吧卷帘门和交单窗口，场景正文缺少能让读者辨认出这是本章同一处小行星聚居地、且发生在阿西莫夫脱身之后的细节。",
+            "review-revision narrative[10].pacing 许岚刚说「签错投，这趟就扣了」，周砾签名后，旁白又用「就此扣掉了今晚最后一趟的工钱」解释扣款，下一段还用工钱格上的红线实际兑现。同一后果连续交代三次，拖慢了签名到封簿的收尾。"
+          ]
+        },
+        "error": "场景未通过校验。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "page": "editorial/person/mio",
+  "public_revision": 1,
+  "revision_domain": "bundled-editorial",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ko",
+  "source_hash": "5b5dfaed6e8a04bd2855308fd9de35d19fbe8d5dfe01a2d7044808491e20bfa3",
+  "review_status": "reviewed",
+  "extras": {
+    "/name": {
+      "source": "阿澪",
+      "target": "미오"
+    },
+    "/role": {
+      "source": "夜班邮差",
+      "target": "야간 우편 배달부"
+    }
+  },
+  "originals": [],
+  "review_digest": "4e6c19c1b2ea85f51ba5bdcd04fc7a12634476bb2aca86398c9db93e98ef05fc"
+}

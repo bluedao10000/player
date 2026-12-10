@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ja",
+  "source_hash": "8ce4d62d3b68ae7cb2abc02aafa9c6761bb9ffce2130dfed014e69b254eb5498",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/8/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/2/title",
+      "source": "海边惚れ药风波",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/3/title",
+      "source": "格斗茶道的离谱婚事",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "黑玫瑰曲奇",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "全部吃掉吧",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "めざせ、和風男溺泉",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "突撃！紅つばさ",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "良牙 家に帰る",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/0/name",
+      "source": "天道茜",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/1/name",
+      "source": "早乙女乱马",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/2/name",
+      "source": "响良牙",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/0/name",
+      "source": "茜准备咖喱",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/1/name",
+      "source": "修行地的碰面",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/2/name",
+      "source": "茜误饮惚れ药后的海边对峙",
+      "lang": "ja"
+    },
+    {
+      "path": "/completed_scope/picks/3/name",
+      "source": "茜闯入大文字宅邸",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/4/name",
+      "source": "茜闯入九能家",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/5/name",
+      "source": "茜闯入小太刀房间",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/7/name",
+      "source": "邮便ポスト突撃乱马",
+      "lang": "ja"
+    },
+    {
+      "path": "/completed_scope/picks/8/name",
+      "source": "良牙决定回家",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "茜准备咖喱",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/1/title",
+      "source": "修行地的碰面",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/2/title",
+      "source": "茜误饮惚れ药后的海边对峙",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/3/title",
+      "source": "茜闯入大文字宅邸",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/4/title",
+      "source": "茜闯入九能家",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/5/title",
+      "source": "茜闯入小太刀房间",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/7/title",
+      "source": "邮便ポスト突撃乱马",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/8/title",
+      "source": "良牙决定回家",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/title",
+      "source": "茜准备咖喱",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/1/title",
+      "source": "修行地的碰面",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/chapters/0/title",
+      "source": "海边惚れ药风波",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/2/title",
+      "source": "茜误饮惚れ药后的海边对峙",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/3/chapters/0/title",
+      "source": "格斗茶道的离谱婚事",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/3/title",
+      "source": "茜闯入大文字宅邸",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/4/chapters/0/title",
+      "source": "黑玫瑰曲奇",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/4/title",
+      "source": "茜闯入九能家",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/5/chapters/0/title",
+      "source": "全部吃掉吧",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/5/title",
+      "source": "茜闯入小太刀房间",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/6/chapters/0/title",
+      "source": "めざせ、和風男溺泉",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/7/chapters/0/title",
+      "source": "突撃！紅つばさ",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/7/title",
+      "source": "邮便ポスト突撃乱马",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/8/chapters/0/title",
+      "source": "良牙 家に帰る",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/8/title",
+      "source": "良牙决定回家",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "fcb65205b7c3b33c8e78cf8375f26236efa760e4729568cb214cca3597aa02ab"
+}

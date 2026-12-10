@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "chapter/unsent-letter",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ko",
+  "source_hash": "c9018decc862d50569e85ba05236f3b8e090bfc3806e1cec6ee0b56f7caa4f20",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "path": "/attribution/0/locator",
+      "source": "manifest",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "b4b272b2eb01fc699eab2f59017fe8a21ea79cbed6dc3ab2c5125ef454b2ec9b"
+}

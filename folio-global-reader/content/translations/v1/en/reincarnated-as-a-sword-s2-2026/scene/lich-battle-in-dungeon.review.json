@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/lich-battle-in-dungeon",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "en",
+  "source_hash": "da1373a3ea1d52b93d0d1fc9650589fc518f52442b31d1465eca50fcdcd77fe6",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "死霊の王は絶望でした",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "2ed222175307b37a07bbf005791cf315eb9e5d57e57896b3c549109e68a67361"
+}

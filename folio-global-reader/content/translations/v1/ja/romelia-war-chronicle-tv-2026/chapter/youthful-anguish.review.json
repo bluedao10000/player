@@ -1,0 +1,470 @@
+{
+  "schema": 1,
+  "page": "chapter/youthful-anguish",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "romelia-war-chronicle-tv-2026",
+  "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
+  "locale": "ja",
+  "source_hash": "a5e91ec61f7087f99a2eba1c8b2423622edb3ed8b030b6890e88157428347b51",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "青年の苦悩",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "レイに風、アルに炎の魔法適性が見つかる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "ここだけなら王道の成長イベントなのに、第4話「青年の苦悩」はその希望をあっさり戦場の厳しさへひっくり返してきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "今回とくに刺さったのは、強くなりたいレイの思いが、仲間を守るための判断を狂わせる皮肉。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "ロメリアが築いてきた部隊の信頼も、一人の焦りで揺らぐ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "その苦さこそ『戦記』の面白さです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "※この記事は2026年10月25日に更新されました 野営地での魔法適性検査は、部隊が一段上へ進む希望を感じさせる場面です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "レイには風、アルには炎の適性。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 辺境で討伐を重ねるロメ隊は、野営地で魔法適性の検査を行い、レイには風の魔法の才能、アルには炎の魔法の才能があることが判明する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "才能の発見をゴールにせず、ここから積み重ねなければ使い物にならないと示すのは好印象。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "軍隊ものとして地に足がついています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "前回の猿鬼戦では、相手を殺すことにためらいを見せたレイ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "今度は役に立ちたい気持ちが先走り、指示を外れて動いてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "その結果、彼を守ろうとしたアルまで傷つく展開が重い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "レイを単純な臆病者にも勇敢な少年にもしていないのが好きです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "誰かを助けたいという優しさは本物。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "期待と焦りを抱えたレイは無謀な行動に走り、ロメリアは厳しく戒めつつも、兵一人ひとりの働きを正当に評価し、隊は信頼を深めていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "でも、それを証明したい一心で部隊の約束を破れば、守りたい相手を危険にさらす。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "軍では一人の失敗が一人分で済まない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ロメリアが厳しく戒めるのも当然でしょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "レイに必要なのは勇気を振り絞る場面を増やすことより、命令の意味を理解すること。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "可哀想だから許す、では彼もアルも次の戦闘で死にかねません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "期待と焦りを抱えたレイは無謀な行動に走り、ロメリアは厳しく戒めつつも、兵一人ひとりの働きを正当に評価し、隊は信頼を深めていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ロメリアは目立つ戦果だけで兵を測りません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "誰が何を担い、何が隊の勝利に貢献したのかを言葉にして認める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "槍を振るう者だけでなく、部隊を支えた働きに目を向けるのが実に彼女らしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "身分で兵士を動かすのではなく、成果を正当に扱って信頼を積み上げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "前回の宴から続く、この地味な積み重ねが好きなんですよね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "敵を前に陣形を切り替える兵士たちの反応にも、鍛えられてきた成果が出ています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "根本優奈さんが演じるロメリアの号令は、慌てず明瞭で、戦場に必要な重みがあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "村の修復や支援にも尽力する彼女の姿勢は兵士たちの結束を強めるが、次なる討伐で魔族と遭遇し、想定外の強敵に追い詰められる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "アルの負傷とレイの失策が響く状況で、ロメリアは仲間を生かす決断を迫られます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "最後に爆発が起こり、部隊の安否が分からなくなる幕引きには、きっちり胃をつかまれました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "作戦がうまい指揮官でも、部下の経験不足と敵の戦力差までは消せない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "それでも戦術で道を開こうとするのがロメリアです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "ここで奇跡の一発逆転に逃げず、選択の代償を描き切ってほしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "10月24日に公開された海外掲示板Redditの第4話感想スレッドでは、少人数の部隊でも陣形と指示の徹底で戦う描写を評価する声が見られました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "ロメリアの統率力を、剣や魔法に頼らない強さとして好意的に受け止める反応です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "仲間を守るため決断を迫られるロメリアと、成長の途上にある兵士たち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "格上の魔族が姿を現した終盤には、部隊の犠牲を心配する投稿もありました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "これまでの相手とは違う訓練された魔族兵の強さに注目する声もあり、戦闘の緊張感が大きく増しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "魔法適性の発見を素直に喜ばせず、レイの未熟さとロメリアの責任に結び付けた第4話。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "アルとロメ隊がこの窮地をどう切り抜けるのか、次回は彼らの勝ち方以上に、その後に残るものが気になります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "【公式サイト・引用・参照】",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "青年の苦悩 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "爆発とともに戦場は混迷し、彼らの行く末は闇に包まれて......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/work/title",
+      "source": "罗梅莉亚战记",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "f846deb764452e12190e8aa28f8c78079a4cbf06ccfb6128575a3274985ba1cc"
+}

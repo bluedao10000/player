@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "page": "chapter/student-council-training-camp",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "en",
+  "source_hash": "488e610b85fd9fda0f2c91a2f301759b6ac34a704ef072a666c1d1e5c89f45e1",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "有栖返回行李旁",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "生徒会合宿与照井先辈的秘密",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "やっちゃった／梅と先生／こまろの世界",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "顧問の平塚先生がまさかの寝坊をし、先生の運転でこまろは車に酔い、一行は予定から大きく遅れて宿に着きます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "出だしから予定がくずれていくのが、この生徒会らしいところです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "第5話 「生徒会合宿!!」",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "温泉では、照井先輩が湯気にふくまれた日本酒で酔ったようになり、会長は仕切りの穴にひとりでどきどきします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "けれど、だれも見向きもしません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "夜は会長と梅が同じ部屋になり、寝ぼけた会長が梅の布団に入ってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "期待させるだけ期待させて、結局なにも起きない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "この“外し方”こそ、5話のいちばんの笑いどころだと考えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "そして、この合宿の場面は絵の力がすごい回でもありました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "湯の明かりで色をのせたような温泉の場面や、遠近を大きく使った夕食の構図に、作画をほめる声が多く集まっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "お色気の場面なのに、まず「きれい」と感じさせる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "2本目では、梅とたんが照井先輩の弱みをさがそうと、こっそり日常をのぞきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "「かさでかさなるあめとうめ」 謎多き有栖の正体を探るため、隠れてその日常を覗くことにした梅とたん。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "荷物を調べていたところへ本人が戻ってきて、2人は大あわて。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "上機嫌に鼻歌を歌う照井先輩の姿は、いつものきびしい会計とはまるで別人でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "隙を見て荷物を漁っていたら、急に有栖が戻ってきちゃった!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "やがてわかった照井先輩の弱みは、生徒会のみんなのことが大好きだということでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "弱みをにぎって優位に立つつもりが、出てきたのはやさしすぎる秘密。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "たんとの古い縁も見えてきて、照井先輩がたんにきびしいのは、気にかけているからこそだとわかる流れです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "弱みが「みんなが大好き」だったという結末にこそ、この作品の芯があると考えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "下ネタやお色気で笑わせながら、最後に残るのは、生徒会の仲のよさです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "照井先輩というキャラクターを、いちばん好きになれる2本目だったと考えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "3本目は、雨の帰り道です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "家族のごはんを作るために早く帰りたい会長と、傘をめぐる梅とのやりとりが描かれます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "いい雰囲気になりかけたところで、木に引っかかったこまろが現れて、すべてが吹き飛ぶ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "ラブコメの見せ場を、全力のギャグでひっくり返すテンポのよさが光る1本でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "会長の家族思いな一面が見えたのも、この話の小さなうれしさです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "4本目は、ロボット研究会が手芸部の部室を手に入れてしまうさわぎです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "照井先輩が出ていくように求めると、ロボ研の部長は思わぬ手段まで持ち出して抵抗しますが、照井先輩の迫力の前に、こわさのあまりたいへんなことになってしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "最後は梅が、別の部屋を使えるようにかけあうと申し出て、その場をまるく収めました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "大げさに動くくずした絵と、照井先輩のこわさ、梅のお人よしぶりがそろった、にぎやかな締めくくりです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "生徒会合宿！！ · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "きびしく言いながらも、梅のことを見る照井先輩の声がやさしかったのも、2本目とつながる大事なところだと考えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "有栖返回行李旁",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "5bd9f64af216a3e22c64f4e74a6e6c6a0ff55e2cde271ba407165a1f4845ce67"
+}

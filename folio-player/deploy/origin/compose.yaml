@@ -1,0 +1,244 @@
+name: player-origin
+x-db: &database
+  PGHOST: postgres
+  PGPORT: 5432
+  DATABASE_URL: postgresql:///?sslmode=disable
+  KNOWLEDGE_VERIFY_SCHEMA_ONLY: "true"
+  KNOWLEDGE_ARCHIVE_DIR: /archive
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?bootstrap credential required}
+    networks: [db]
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  api:
+    build: {context: ../.., dockerfile: apps/api/Dockerfile}
+    restart: unless-stopped
+    env_file:
+      - path: ${CONTENT_MODEL_ENV_FILE:-/etc/player-origin/content-model.env}
+        required: false
+      # Set FOLIO_AGENT_READER_LANE to reader-cn or reader-global. In this
+      # file, pair that lane's FOLIO_AGENT_<LANE>_URL and _TOKEN_READER_SCENE
+      # with the matching FOLIO_EXPLORATION_TOKEN. An API with its own lane
+      # needs its own reader database and queue. Replicas share one lane.
+      # Add FOLIO_AGENT_PRODUCER_URL and _TOKEN_PRODUCER for split workbench.
+      - ${READER_ENV_FILE:?reader credentials}
+    environment:
+      <<: *database
+      STOREKIT_PLUS_MONTHLY_ID: ${STOREKIT_PLUS_MONTHLY_ID:-}
+      STOREKIT_PRO_MONTHLY_ID: ${STOREKIT_PRO_MONTHLY_ID:-}
+      API_HOST: 0.0.0.0
+      KNOWLEDGE_RESEARCH_URL: ${KNOWLEDGE_RESEARCH_URL-http://research-agent:4312}
+      FOLIO_READER_AI_QUOTA: ${FOLIO_READER_AI_QUOTA:-disabled}
+      FOLIO_EXPLORATION_STREAM_ENABLED: ${FOLIO_EXPLORATION_STREAM_ENABLED:-1}
+      FOLIO_EXPLORATION_SLOTS: ${FOLIO_EXPLORATION_SLOTS:-4}
+      # Google and wallet use the public global HTTPS origin. The Go HTTP
+      # clients honor OVERSEAS_PROXY_URL from READER_ENV_FILE.
+      GLOBAL_SITE_URL: ${GLOBAL_SITE_URL-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET-}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI-}
+      WALLET_CHAIN_ID: ${WALLET_CHAIN_ID-}
+      # Supply PAYPAL_* alongside GLOBAL_SITE_URL and GOOGLE_* with Compose
+      # --env-file /etc/player-gz/global-auth.env, after the base --env-file.
+      # These ${PAYPAL_*-} entries override values supplied only by api.env_file.
+      PAYPAL_ENABLED: ${PAYPAL_ENABLED-}
+      PAYPAL_ENV: ${PAYPAL_ENV-}
+      PAYPAL_CLIENT_ID: ${PAYPAL_CLIENT_ID-}
+      PAYPAL_CLIENT_SECRET: ${PAYPAL_CLIENT_SECRET-}
+      PAYPAL_WEBHOOK_ID: ${PAYPAL_WEBHOOK_ID-}
+      PAYPAL_PLUS_USD_MINOR: ${PAYPAL_PLUS_USD_MINOR-}
+      PAYPAL_PRO_USD_MINOR: ${PAYPAL_PRO_USD_MINOR-}
+      WEB3_PAYMENT_ENABLED: ${WEB3_PAYMENT_ENABLED-}
+      # Use sepolia-sandbox only against a dedicated staging reader database.
+      WEB3_MEMBERSHIP_MODE: ${WEB3_MEMBERSHIP_MODE-}
+      TREASURY_ADDRESS: ${TREASURY_ADDRESS-}
+      WALLET_RPC_URL: ${WALLET_RPC_URL-}
+      WALLET_RPC_FALLBACK_URL: ${WALLET_RPC_FALLBACK_URL-}
+      WEB3_PLUS_USD_MINOR: ${WEB3_PLUS_USD_MINOR-}
+      WEB3_PRO_USD_MINOR: ${WEB3_PRO_USD_MINOR-}
+      PAYMENT_CONFIRMATIONS: ${PAYMENT_CONFIRMATIONS-}
+      PAYMENT_ORDER_TTL: ${PAYMENT_ORDER_TTL-}
+      # Retain old-chain verification endpoints when changing the offer chain.
+      WEB3_BASE_MAINNET_RPC_URL: ${WEB3_BASE_MAINNET_RPC_URL-}
+      WEB3_BASE_MAINNET_RPC_URL_FALLBACK: ${WEB3_BASE_MAINNET_RPC_URL_FALLBACK-}
+      WEB3_BASE_SEPOLIA_RPC_URL: ${WEB3_BASE_SEPOLIA_RPC_URL-}
+      WEB3_BASE_SEPOLIA_RPC_URL_FALLBACK: ${WEB3_BASE_SEPOLIA_RPC_URL_FALLBACK-}
+      PGDATABASE: ${READER_DB:?required}
+      PGUSER: ${READER_USER:?required}
+    depends_on:
+      postgres: {condition: service_healthy}
+    networks: [db, reader, edge, exploration, exploration-model]
+    volumes: [reader-archive:/archive:ro]
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:4311/healthz"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+  reader-api:
+    build: {context: ../.., dockerfile: apps/web/Dockerfile, target: reader-api}
+    restart: unless-stopped
+    environment:
+      KNOWLEDGE_API_URL: http://api:4311
+      # The global Worker presents the same secret over HTTPS.
+      GLOBAL_RELAY_SECRET: ${GLOBAL_RELAY_SECRET-}
+      GLOBAL_RELAY_PREVIOUS_SECRET: ${GLOBAL_RELAY_PREVIOUS_SECRET-}
+      GLOBAL_SITE_URL: ${GLOBAL_SITE_URL-}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI-}
+      PRIVACY_POLICY_URL: ${PRIVACY_POLICY_URL:-}
+      READER_PUBLIC_ORIGIN: "https://${PUBLIC_HOST:?public content hostname required}"
+      # Public image origin for og:image, JSON-LD and <noscript> artwork.
+      # Empty falls back to the built-in placeholder.
+      IMAGE_PUBLIC_ORIGIN: ${IMAGE_PUBLIC_ORIGIN:-}
+      READER_API_TRUSTED_PROXY_IP: ${ORIGIN_EDGE_BRIDGE_IP:?Mesh connector address on dedicated edge bridge}
+      FOLIO_R2_IMAGES: ${FOLIO_R2_IMAGES:-0}
+    depends_on:
+      api: {condition: service_healthy}
+    networks: [reader, edge]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4310/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+  image:
+    extends: {file: ../../apps/image/compose.yaml, service: image}
+    env_file: !override ["${IMAGE_ENV_FILE:?image credentials}"]
+    ports: !reset []
+    networks: [edge, media]
+    volumes:
+      - image-data:/data
+    environment:
+      IMAGE_AI_WORKERS: "0"
+  research-agent:
+    profiles: [workers]
+    image: ${FOLIO_AGENT_IMAGE:-folio-agent:0.1.0}
+    restart: unless-stopped
+    env_file:
+      - ./compose.model-defaults
+      - path: ${CONTENT_MODEL_ENV_FILE:-/etc/player-origin/content-model.env}
+        required: false
+      - ${AGENT_ENV_FILE:?gateway identities and model routes}
+    environment:
+      AGENT_HOST: 0.0.0.0
+      AGENT_DB_PATH: /state/agent.sqlite
+      EPISODE_CALL_BUDGET: required
+      EPISODE_BUDGET_URL: http://sync:14328
+    networks: [jobs, media, exploration]
+    volumes:
+      - state:/state
+      - media-assets:/media
+      - ../../apps/web/public/art/mio-invitation.webp:/mio-reference.webp:ro
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4312/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  model-egress:
+    profiles: [workers]
+    image: nginx:stable-alpine@sha256:caf4e1e032a20f9c3c5e28fc7f25ffd768ad8677b4975c54193075997b3a97e3
+    restart: unless-stopped
+    network_mode: service:research-agent
+    environment:
+      MEDIA_TLS_NAME: ${MEDIA_TLS_NAME:?model gateway certificate DNS name}
+      NGINX_ENVSUBST_FILTER: ^MEDIA_TLS_NAME$
+    volumes:
+      - ./model-egress.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ${MODEL_TLS_DIR:?client cert key and server CA}:/tls:ro
+      - ${MODEL_SOCKET_DIR:?private Mesh relay directory}:/relay:ro
+    user: "1000:1000"
+    read_only: true
+    tmpfs: [/etc/nginx/conf.d:uid=1000, /var/cache/nginx:uid=1000, /run:uid=1000]
+  sync: &sync
+    command: ["knowledge-sync", "-episode-lane=research"]
+    profiles: [workers]
+    image: ${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}
+    restart: unless-stopped
+    env_file:
+      - path: ${CONTENT_MODEL_ENV_FILE:-/etc/player-origin/content-model.env}
+        required: false
+      # Set FOLIO_AGENT_PRODUCER_URL and FOLIO_AGENT_PRODUCER_TOKEN_PRODUCER.
+      # For each owned monitoring lane, provide FOLIO_AGENT_<LANE>_URL and
+      # its _TOKEN_USAGE and _TOKEN_STATUS. Set FOLIO_AGENT_MONITOR_TARGETS
+      # to the lanes the research worker monitors.
+      # Sync requires routes for status, usage, ACK and producer work.
+      # Scope cleartext HTTP to protected mesh or loopback relays, with
+      # verified TLS elsewhere. The producer needs a budget callback route.
+      - ${SYNC_ENV_FILE:?production database credentials}
+    environment: &sync-environment
+      <<: *database
+      PGDATABASE: ${PRODUCTION_DB:?required}
+      PGUSER: ${PRODUCTION_USER:?required}
+      KNOWLEDGE_RESEARCH_URL: ${KNOWLEDGE_RESEARCH_URL-http://research-agent:4312}
+      EPISODE_BUDGET_BIND: 0.0.0.0:14328
+      EPISODE_PLAN_DIR: /episode-plans
+    networks: [db, jobs]
+    depends_on:
+      postgres: {condition: service_healthy}
+      research-agent: {condition: service_healthy}
+      model-egress: {condition: service_started}
+    volumes:
+      - production-archive:/archive
+      - media-assets:/media:ro
+      - ${EPISODE_PLAN_DIR:?production plans}:/episode-plans:ro
+      - ../../apps/web/public/art:/reader-art:ro
+  sync-media:
+    <<: *sync
+    command: ["knowledge-sync", "-episode-lane=media"]
+    environment:
+      <<: *sync-environment
+      # Override the shared env_file so the research worker owns monitoring.
+      FOLIO_AGENT_MONITOR_TARGETS: none
+  release-sender:
+    profiles: [release]
+    image: ${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}
+    command: [reader-release, send]
+    env_file: ${SENDER_ENV_FILE:?publication DSN and public reader URL}
+    environment:
+      READER_SSH_CONFIG: /publish/ssh_config
+      KNOWLEDGE_ARCHIVE_DIR: /archive
+    volumes:
+      - production-archive:/archive:ro
+      - ${PUBLISH_SSH_DIR:?restricted sender identity}:/publish:ro
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    networks: [db, jobs]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  release-receiver:
+    profiles: [release]
+    image: ${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}
+    command: [reader-release, receive]
+    env_file:
+      - ${RELEASE_ENV_FILE:?reader publication role DSN and IMAGE_API_TOKEN}
+      - path: ${R2_IMAGE_ENV_FILE:-/etc/player-origin/r2-publish.env}
+        required: false
+    environment:
+      KNOWLEDGE_ARCHIVE_DIR: /archive
+      IMAGE_ADMIN_URL: http://image:14580
+    volumes: [reader-archive:/archive]
+    networks: [db, media]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+networks:
+  db: {internal: true}
+  exploration: {internal: true}
+  exploration-model: {internal: true}
+  edge: {external: true, name: "${ORIGIN_EDGE_NETWORK:?dedicated Mesh to origin bridge}"}
+  reader: {}
+  media: {}
+  jobs: {}
+volumes:
+  pg: {external: true, name: "${PG_VOLUME:?restored PG17 cluster}"}
+  state: {external: true, name: "${AGENT_VOLUME:?drained Pi state}"}
+  reader-archive: {external: true, name: "${READER_ARCHIVE_VOLUME:?verified published art}"}
+  production-archive: {external: true, name: "${PRODUCTION_ARCHIVE_VOLUME:?production archive}"}
+  media-assets: {external: true, name: "${MEDIA_VOLUME:?media asset volume}"}
+  image-data: {external: true, name: "${IMAGE_VOLUME:?restored independent image volume}"}

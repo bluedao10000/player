@@ -1,0 +1,143 @@
+-- name: Discovery
+WITH legacy(page) AS (
+WITH chapters AS (
+			SELECT v,position,card FROM published_chapters
+			UNION ALL SELECT v,first_episode,chapter FROM published_extensions
+		), scenes AS (
+			SELECT s.v,c.position AS chapter,s.position,s.card FROM published_scenes s
+			JOIN published_chapters c ON (c.v,c.slug)=(s.v,s.chapter)
+			UNION ALL SELECT v,first_episode,0,scene FROM published_extensions
+		), people AS (
+			SELECT v,0 AS source,position,slug,card FROM published_characters
+			UNION ALL SELECT v,1,0,slug,card FROM extension_people
+		)
+		SELECT jsonb_build_object('items',coalesce(jsonb_agg(w.card || jsonb_build_object(
+			'chapters',coalesce(ch.cards,'[]'), 'characters',coalesce(p.cards,'[]'), 'scene',s.card
+		) ORDER BY h.position),'[]'))
+		FROM home_world_slots h JOIN published_worlds w USING(work_id)
+		LEFT JOIN (SELECT DISTINCT ON (v) v,card FROM scenes ORDER BY v,chapter,position,card->>'slug') s ON s.v=w.version_id
+		LEFT JOIN (SELECT v,jsonb_agg(card ORDER BY position,card->>'slug') cards FROM chapters GROUP BY v) ch ON ch.v=w.version_id
+		LEFT JOIN (SELECT v,jsonb_agg(card ORDER BY source,position,slug) cards FROM people GROUP BY v) p ON p.v=w.version_id
+)
+SELECT jsonb_build_object('items',coalesce(jsonb_agg(coalesce(h.pages->'discovery',entry) ORDER BY ord),'[]'))
+FROM legacy CROSS JOIN jsonb_array_elements(page->'items') WITH ORDINALITY e(entry,ord)
+LEFT JOIN site_knowledge_heads h ON h.work=entry->>'slug'
+WHERE h.work IS NULL OR h.pages ? 'discovery'
+
+-- name: HomeWorlds
+WITH legacy(page) AS (
+SELECT jsonb_build_object('items',coalesce(jsonb_agg(w.card || jsonb_build_object('scene_previews',coalesce((SELECT jsonb_agg(x.card ORDER BY x.slug) FROM (SELECT s.card,s.slug FROM published_scenes s WHERE s.v=w.version_id ORDER BY s.slug LIMIT 4)x),'[]')) ORDER BY h.position),'[]'))
+    FROM home_world_slots h JOIN published_worlds w USING(work_id)
+)
+SELECT jsonb_build_object('items',coalesce(jsonb_agg(coalesce(h.pages->'home',entry) ORDER BY ord),'[]'))
+FROM legacy CROSS JOIN jsonb_array_elements(page->'items') WITH ORDINALITY e(entry,ord)
+LEFT JOIN site_knowledge_heads h ON h.work=entry->>'slug'
+WHERE h.work IS NULL OR h.pages ? 'home'
+
+-- name: World
+WITH subscribed AS (SELECT pages FROM site_knowledge_heads WHERE work=$1),
+legacy(page) AS (
+WITH overview AS (
+ SELECT editor_public_profile(p,$1,'world/setting') ||
+ coalesce((SELECT jsonb_build_object('opening_scene',jsonb_build_object('slug',o.scene_slug,'story_order',1))
+ FROM work_worlds w JOIN edition_opening_scenes o ON o.version_id=w.version_id
+ WHERE w.slug=$1 AND p->'scenes' @> jsonb_build_array(jsonb_build_object('slug',o.scene_slug))),'{}') AS body
+ FROM editor_raw_overview($1) p WHERE p IS NOT NULL
+), batch AS (
+ SELECT s.id,s.base,w.version_id FROM published_worlds w
+ LEFT JOIN LATERAL (
+  SELECT s.* FROM companion_pack_sets s WHERE s.v=w.version_id AND s.active
+   AND s.manifest->'members'=(SELECT coalesce(jsonb_agg(jsonb_build_object(
+    'chapter',slug,'episode',episode,'position',position,'acceptanceId',acceptance_id) ORDER BY position,slug),'[]')
+    FROM companion_published_members WHERE v=w.version_id)
+ ) s ON true WHERE w.slug=$1
+), chapters AS (
+ SELECT m.slug,m.position,m.card,coalesce(companion_topic_projection(e.body),'{}') topic
+ FROM batch b JOIN companion_published_members m ON m.v=b.version_id
+ LEFT JOIN companion_episode_packs e ON (e.set_id,e.chapter)=(b.id,m.slug)
+)
+SELECT o.body || jsonb_build_object(
+ 'work',o.body->'work'||coalesce(companion_topic_projection(b.base),'{}'),
+ 'chapters',coalesce((SELECT jsonb_agg(c.card||c.topic ORDER BY c.position,c.slug) FROM chapters c),'[]'),
+ 'storylines',coalesce((
+ SELECT jsonb_agg(jsonb_set(l.value,'{chapters}',coalesce((
+  SELECT jsonb_agg(x.value||coalesce(c.topic,'{}') ORDER BY x.n)
+  FROM jsonb_array_elements(l.value->'chapters') WITH ORDINALITY x(value,n)
+  LEFT JOIN chapters c ON c.slug=x.value->>'slug'),'[]')) ORDER BY l.n)
+ FROM jsonb_array_elements(o.body->'storylines') WITH ORDINALITY l(value,n)),'[]'))
+FROM overview o CROSS JOIN batch b
+)
+SELECT pages->('world') FROM subscribed WHERE pages ? ('world')
+UNION ALL SELECT page FROM legacy WHERE NOT EXISTS (SELECT FROM subscribed)
+
+-- name: Character
+WITH subscribed AS (SELECT pages FROM site_knowledge_heads WHERE work=$1),
+legacy(page) AS (
+SELECT editor_public_profile(p,$1,'person/'||$2) FROM editor_raw_person($1,$2) p WHERE p IS NOT NULL
+)
+SELECT pages->('character/'||$2) FROM subscribed WHERE pages ? ('character/'||$2)
+UNION ALL SELECT page FROM legacy WHERE NOT EXISTS (SELECT FROM subscribed)
+
+-- name: Chapter
+WITH subscribed AS (SELECT pages FROM site_knowledge_heads WHERE work=$1),
+legacy(page) AS (
+SELECT jsonb_set(page.body,'{chapter}',page.body->'chapter'||coalesce(companion_topic_projection(e.body),'{}'))
+FROM (SELECT editor_public_page(p,$1) body FROM editor_raw_chapter($1,$2) p WHERE p IS NOT NULL) page
+JOIN published_worlds w ON w.slug=$1
+LEFT JOIN companion_pack_sets s ON s.v=w.version_id AND s.active
+ AND s.manifest->'members'=(SELECT coalesce(jsonb_agg(jsonb_build_object(
+  'chapter',slug,'episode',episode,'position',position,'acceptanceId',acceptance_id) ORDER BY position,slug),'[]')
+ FROM companion_published_members WHERE v=w.version_id)
+LEFT JOIN companion_episode_packs e ON (e.set_id,e.chapter)=(s.id,$2)
+)
+SELECT pages->('chapter/'||$2) FROM subscribed WHERE pages ? ('chapter/'||$2)
+UNION ALL SELECT page FROM legacy WHERE NOT EXISTS (SELECT FROM subscribed)
+
+-- name: Scene
+WITH subscribed AS (SELECT pages FROM site_knowledge_heads WHERE work=$1),
+legacy(page) AS (
+SELECT jsonb_set(page.body,'{chapter}',page.body->'chapter'||coalesce(companion_topic_projection(e.body),'{}'))
+FROM (SELECT editor_public_page(p,$1) body FROM editor_raw_scene($1,$2) p WHERE p IS NOT NULL) page
+JOIN published_worlds w ON w.slug=$1
+LEFT JOIN companion_pack_sets s ON s.v=w.version_id AND s.active
+ AND s.manifest->'members'=(SELECT coalesce(jsonb_agg(jsonb_build_object(
+  'chapter',slug,'episode',episode,'position',position,'acceptanceId',acceptance_id) ORDER BY position,slug),'[]')
+ FROM companion_published_members WHERE v=w.version_id)
+LEFT JOIN companion_episode_packs e ON (e.set_id,e.chapter)=(s.id,page.body#>>'{chapter,slug}')
+)
+SELECT pages->('scene/'||$2) FROM subscribed WHERE pages ? ('scene/'||$2)
+UNION ALL SELECT page FROM legacy WHERE NOT EXISTS (SELECT FROM subscribed)
+
+-- name: SitemapEntries
+WITH legacy(page) AS (
+WITH chapters AS (
+ SELECT v,slug,card FROM published_chapters
+ UNION ALL SELECT v,slug,chapter FROM published_extensions
+), urls(href,lastmod) AS (
+ SELECT card->>'href',NULL::timestamptz FROM published_worlds
+ UNION ALL SELECT card->>'href',NULL FROM published_characters
+ UNION ALL SELECT card->>'href',NULL FROM extension_people
+ UNION ALL SELECT card->>'href',NULL FROM published_scenes
+ UNION ALL SELECT scene->>'href',NULL FROM published_extensions
+ UNION ALL
+ SELECT c.card->>'href',t.published_at FROM chapters c
+ JOIN published_worlds w ON w.version_id=c.v
+ LEFT JOIN editor_heads h ON h.world=w.slug AND h.chapter=c.slug
+ LEFT JOIN editor_tasks t ON t.id=h.task AND t.status='published' AND t.published_at>=w.published_at
+)
+SELECT jsonb_build_object('items',coalesce(jsonb_agg(jsonb_build_object('href',href,'lastmod',lastmod) ORDER BY href),'[]'))
+FROM (SELECT href,max(lastmod) lastmod FROM urls GROUP BY href) entries
+), links AS (
+ SELECT x->>'href' AS href,x->>'lastmod' AS lastmod FROM legacy,jsonb_array_elements(page->'items') x
+ UNION ALL
+ SELECT CASE WHEN p.key='world' THEN p.value#>>'{work,href}'
+  ELSE p.value->split_part(p.key,'/',1)->>'href' END,NULL
+ FROM site_knowledge_heads h,jsonb_each(h.pages) p
+ WHERE p.key='world' OR p.key LIKE '%/%'
+)
+SELECT jsonb_build_object('items',coalesce(jsonb_agg(jsonb_build_object('href',href,'lastmod',lastmod) ORDER BY href),'[]'))
+FROM (SELECT href,max(lastmod) AS lastmod FROM links WHERE href IS NOT NULL GROUP BY href) urls
+
+-- name: PublishedFeedAsset
+SELECT mime,body FROM site_knowledge_assets a WHERE digest=$1
+ AND EXISTS(SELECT FROM site_knowledge_asset_refs r WHERE r.digest=a.digest)

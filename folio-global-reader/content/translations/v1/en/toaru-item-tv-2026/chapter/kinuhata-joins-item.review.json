@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "page": "chapter/kinuhata-joins-item",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "en",
+  "source_hash": "d83de836b72a4d7902fe731fef2235cbb83f2f78ad4d75eb273c435d92c2b50b",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "新人的第一件衣服",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "華野超美",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "研究施設の証拠隠滅という真っ黒な仕事、冷凍睡眠から目覚めた絹旗最愛、そして新入りを迎えたにぎやかなショッピング。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "暗部らしい非情さと、少女たちの何気ない日常が同居する一話になっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "第2話「絹旗最愛（しんいり）」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "第十七学区のとある研究施設で行われていた実験――第一位の能力再現を目指した『暗闇の五月計画』の証拠隠滅のため、施設の破壊を尽くす⻨野たち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "暗闇の五月計画は、学園都市第1位の思考パターンを後から移植された人造の能力者たちを生み出すプロジェクトだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "もし反射だけでも持っていれば幸運だ、と麦野は言う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "プロジェクトで一番の成功作は、どちらもレベル4の2人。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "窒素で防御する絹旗最愛と、窒素で攻撃する黒夜海鳥だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "第2話「絹旗最愛（しんいり）」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "もののついでとばかりに、被験者たちからアイテムに不足している盾役の能力者――絹旗最愛を見繕い、他の被験者たちを犯人役に仕立てあげて逃亡する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "一方、絹旗はフレンダたちとショッピングへ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "開店前の1時間だけ、マンションの住人が特権的に買い物できる秘密の時間だという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "自分のお下がりがぶかぶかになる子が出てくるとは、と胸の話でいじられる絹旗。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "後ろ暗い仕事をこなす犯罪者集団がこんなところで買い物をしていいのかと戸惑う絹旗に、大きな仕事を片づけたばかりで報酬は即日振り込みだから心配いらないと胸を張った。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "第2話「絹旗最愛（しんいり）」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "アイテムの「新人」にされてしまった絹旗は、アイテム伝統の、先輩からの洗礼を受けることに――。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "絹旗が気に入ったのは、アイテムにこれまでなかった系統の服だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "値札を気にする絹旗をよそに、どこからか取り出したはさみで、フレンダはタグを切ってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "新入りを迎える先輩たちの、少し乱暴で温かい洗礼だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "けれど会計の段になって、カードが使えないことが判明する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "連結された口座が凍結されているらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "新人的第一件衣服",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "623f36e6126573fdd3e33889889b081c4020cf690f27ad14e6099e674328d59f"
+}

@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "page": "chapter/the-bet",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "en",
+  "source_hash": "4bbd98202dda218e7842f9d7a02b9918656241b4958a409c25d073ae247c1a81",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "The Bet · Episode 55",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "Jinshi visits Maomao in her room to discuss the region's rice harvest and his plans to protect the p",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "The Bet · Episode 55",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "During the meeting with the landlord, Maomao discovers that he intends to exploit an allegedly inval",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "賭け · Episode 55",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "その発端には蝗害対策として行われた穀物の増税も関わっているようで、猫猫と壬氏は両者の話し合いの場に同席し、この諍いの行方を見守ることにする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "The Bet · Episode 55",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "She challenges him to a drinking contest and, after winning, exposes his slandering about the paperm",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "賭け · Episode 55",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "必死に交渉しようとする虞淵の家族に対し、地主は滅茶苦茶な要求を突きつけるばかりで取り付く島もない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "The Bet · Episode 55",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "The landlord's daughter eventually intervenes, revealing that her father's hostility toward outsider",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "The Bet · Episode 55",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "In the end, Guen's family secures a five-year repayment arrangement, while Maomao claims a decade's ",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "95dd9ca713597776990d6355c8399c41ec3c41137f45e02f1d787e8b65f6a889"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "scene/ferry-register",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "en",
+  "source_hash": "7c9f9a6d97ea9a602f45343a80972481668d12fc46a0acea72be7dcfb426bf17",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "path": "/attribution/0/locator",
+      "source": "manifest",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "b73b04810c95344eb1b33ef6289165723d40301b984a113d18991430fc2c6776"
+}

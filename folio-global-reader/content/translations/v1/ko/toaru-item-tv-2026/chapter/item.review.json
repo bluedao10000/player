@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "page": "chapter/item",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "ko",
+  "source_hash": "583672e84c9d943350166d1818e571a4cf42a4d556154118ac70f0052a5c46dd",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "道具",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『とある暗部の少女共棲』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "公式あらすじでは、4人が「電話の声」から新たな依頼を押し付けられ、難病治療を隠れ蓑に非人道的な能力開発を行うNPOの本拠地へ乗り込む流れが示されています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『とある暗部の少女共棲』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "敵側には「無敵の盾」を持つ能力者もいるという、初回からずいぶん物騒な案件です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "アイテム · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "彼女たちは学園都市の闇、暗部の精鋭部隊である。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『とある暗部の少女共棲』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "ここで面白いのは、レベル5の麦野ひとりに全部やらせないこと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『とある暗部の少女共棲』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "滝壺が標的を追い、フレンダが能力に頼らない戦闘と爆発物で崩し、絹旗が盾になる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『とある暗部の少女共棲』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "4人の専門分野を順番に見せることで、「精鋭部隊」という設定が説明ではなく動きとして入ってきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『とある暗部の少女共棲』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "麦野は学園都市第四位の超能力者(レベル5)で、能力は「原子崩し(メルトダウナー)」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "『とある暗部の少女共棲』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "公式キャラクター紹介でも、作戦立案と前衛を担うリーダーとして説明されています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『とある暗部の少女共棲』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "滝壺理后の「能力追跡(AIMストーカー)」は、対象のAIM拡散力場を追跡する能力。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『とある暗部の少女共棲』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "派手な破壊役ではありませんが、逃げる能力者を探せる時点で暗部仕事との相性がかなりエグいです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『とある暗部の少女共棲』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "絹旗最愛はレベル4の「窒素装甲(オフェンスアーマー)」で盾役を担当。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『とある暗部の少女共棲』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "麦野とフレンダが前へ出る一方で、絹旗が防御を受け持つことで部隊の形が一気に整います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『とある暗部の少女共棲』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "フレンダは無能力者(レベル0)。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『とある暗部の少女共棲』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "それでも公式設定では、格闘戦に加えて爆発物を使ったトラップを得意とする前衛です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『とある暗部の少女共棲』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "能力者だらけの学園都市で、能力なしの少女が暗部の精鋭に食い込んでいる時点で普通ではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『とある暗部の少女共棲』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "そして頑張ったあとに待っているのが不憫オチ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『とある暗部の少女共棲』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "先行上映後の公開投稿でも、「仕事をしたのにお仕置きされるフレンダ」「不憫ポジションが健在」といった反応が確認できました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『とある暗部の少女共棲』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "成果よりオチが優先される女、あまりにもフレンダ(笑)。",
+      "lang": "ja"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "b41859130d369d4ac069dace0e276b088f1eb1aab80e10297f79b1125f2a0172"
+}

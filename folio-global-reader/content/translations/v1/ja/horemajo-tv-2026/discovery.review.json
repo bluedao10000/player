@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "ja",
+  "source_hash": "9d58b12c8b72cb419779f1809f384831e0e24417ed073192c1728c7b9568447f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/3/title",
+      "source": "魔女も知らない騎士の任",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "魔女と約束の惚れ薬",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "眠れる森の魔女",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "魔女と婚礼の祝祭",
+      "lang": "ja"
+    }
+  ],
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://horemajo-anime.com/",
+  "review_digest": "23000c5821e4069fc27f9b80efa0c2925b04317670df0458be52e7d523728847"
+}

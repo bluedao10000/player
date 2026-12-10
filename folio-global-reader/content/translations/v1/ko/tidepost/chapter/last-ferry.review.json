@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "chapter/last-ferry",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ko",
+  "source_hash": "aea869067d1921fdcc21e90f73242b43d7a6c478a1890280262052ba903502da",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "path": "/attribution/0/locator",
+      "source": "manifest",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "3870f0fa6ca147ada733b1ec823d7c3be50c9132b817bc303c131c652d950a35"
+}

@@ -1,0 +1,510 @@
+{
+  "schema": 1,
+  "page": "chapter/monster-appears-castor",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "ko",
+  "source_hash": "a577aca488ec42327be2c3375f19154ecb09cc9d7672c8877bf220652563c0d1",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "卡斯托尔展示阿姆丽塔",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "『魔物』が現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "吸血姫ベネトナシュが現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "七王の一人メルクリウスを退け、エリクサーを持ち帰った瀬衣たちは、国から報酬と名誉を手に入れた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "けれど実際にはほとんど何もしていない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ルファスからは「そんなのはいらんからウィルゴと山分けしておけ」と言われたものの、「本人公認の横取りだけど気分的にあまり良くない」という瀬衣の本音には共感してしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "皇帝に呼ばれて、「危うく公女様と結婚させられそうになったりと」大変な目にもあったらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "勇者として扱われることに慣れていない瀬衣の、真面目さと居心地の悪さがよく出た導入だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "守護竜の病を治すため、一行は森の奥へ向かう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "森を楽しそうに歩くウィルゴは、「ウィルゴでいいですよ」、「さんづけはくすぐったいので」と笑い、「なので森の方が落ち着きます」と話す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "『魔物』が現れた！ · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "メルクリウスを討ち、エリクサーを手に入れた瀬衣たちは、ドラウプニル皇帝から多額の報酬と名誉を与えられる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "ところが天翼族は本来、マナのあふれる森をあまり好まないはずだという。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "親が多くのマナを取り込んでいた場合」、天翼族の中にもまれにマナを嫌わない者が現れるという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "その例として挙げられたのがルファスだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "ウィルゴの翼は真っ白だが、マナによる変化が外見に現れるとは限らない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "拾われて育ったウィルゴの本当の両親とは誰なのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "さりげない会話の中に、大きな謎が置かれていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "森の先で一行が目にしたのは、深い傷を負って倒れた守護竜だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "そこにいたのは、「おや、こんな森の中にお客さんとは珍しい」と笑う魔物たち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "守護竜を傷つけたのは彼らだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "魔物と呼ばれた彼らは、自分たちの言い分を語る。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "俺たちは今の世界では魔物だ」、「そう区分されてしまっている」、「だが俺たちとお前たちとで」、「一体何が違うというのだ」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "俺たちはこうして言葉も通じる」、「見た目が違うだけでお前たちと同じなんだ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "サブタイトルの『魔物』にかぎかっこが付いている意味が、ここでようやく分かった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "「そう言い続けて何百年も無視されてきたから決起したんだろう」、「私らを救えるのはレオン様だけだ」、「もう人類に期待するべきじゃない」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "『魔物』が現れた！ · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "そんな中、守護竜の治療のため森を訪れた一行は、深手を負い瀕死の守護竜と、「獅子」のレオンの配下を名乗る魔物たちに遭遇する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "守護竜を襲ったことは許されないが、彼らをここまで追い込んだのは人類のほうでもある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "単純な悪役として描かれていないのが、この作品らしかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "彼らが慕うのは、十二星天最強にして魔物の頂点に立つ獅子のレオン。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "今のレオンは十二星天を離れ、レベルも1000に戻っているという。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "そんなレオン様が本気になれば人類も魔人族も蹴散らして」、「私たちの時代が来るんだから」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "守護竜を狙ったのは、世界の変革を望む者たちの宣戦布告だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "戦いになると、人類最強の剣聖と呼ばれる仲間までもが簡単に倒されてしまう。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "レオン様が言ってた通り今の人類ってマジ弱いじゃん」という言葉が、この世界の人類の置かれた立場を残酷に示していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "そこへ割って入ったのが、一人の男だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "ちょっとしたアクシデントでこの付近に墜落しただけの」、「情けない男さ」と名乗りながらも、その強さは本物。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "あえて命は奪わなかった。」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "という余裕を見せつけ、魔物たちは「目的はもう果たした」と言い残して引き上げていった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "窮地を救われた一行だが、守護竜の傷は深い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "回復魔法をかけても「傷が、癒えない」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "最後の望みはエリクサーだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "瀬衣はありったけのエリクサーを守護竜に注ぐ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "絶望の中、謎の男がウィルゴに「君はルファス様の知り合いなのか」と尋ね、取り出したのが「アムリタだよ」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "その効果はエリクサーをも上回り」、「死後短時間のうちに使えば死者の蘇生すら可能とする」、「ルファス様をして少量しか生産できなかった一品だ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "アムリタを注がれた守護竜は、再び目を開けて空へと首をもたげる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "これはささやかながら」、「私からの祝いとでも思ってほしい」、「どうやら君は私の新たな同志のようだからな」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "エリクサーよりも貴重な薬を、ためらいもなく差し出す気前のよさ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "絶望から一転して希望へと変わる展開が気持ちよかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "「あなたは我が国の恩人だ」と感謝され、男はようやく名乗る。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第20話「『魔物』が現れた！」感想｜カストール参上 · Episode 20",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "自己紹介が遅れてすまない」、その名はジェミニのカストール。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "卡斯托尔展示阿姆丽塔",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "b4bfaa9f54631167405d65fa4964794b528d6a4dab336d4e6d73ef7509f1d4e1"
+}

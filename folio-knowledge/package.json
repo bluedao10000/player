@@ -1,0 +1,18 @@
+{
+  "name": "folio-knowledge",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/workbench",
+    "packages/shared"
+  ],
+  "scripts": {
+    "build:workbench": "npm run build -w @anime/workbench",
+    "dev:workbench": "npm run dev -w @anime/workbench",
+    "check": "npm run check -w @anime/workbench && go -C apps/sync test ./... && go -C apps/api test ./..."
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/node": "^24.0.0"
+  }
+}

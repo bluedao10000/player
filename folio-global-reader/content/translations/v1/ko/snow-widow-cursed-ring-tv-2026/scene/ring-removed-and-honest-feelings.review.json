@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/ring-removed-and-honest-feelings",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "snow-widow-cursed-ring-tv-2026",
+  "work_id": "7a5d26e6-e072-4542-87a8-26c62d14aceb",
+  "locale": "ko",
+  "source_hash": "b31dd6cf12319e8b59ba2b24128678cb0b5f7736e1926e7075c290fb3c6fd8ed",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "解呪",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "雪乃深冬",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "不擅交际的未亡人雪女与诅咒戒指",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "ceacb1f9dc69344d929422c6e8e239a40e49698ed27c647dd25a5871ba9fa089"
+}

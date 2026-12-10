@@ -1,0 +1,4439 @@
+[
+  {
+    "run": "007577ce-d435-497a-869d-b56583d382ab",
+    "answerSHA256": "bcb907f6d858ec4ff57656a3a4109d961a73dd682272a916c54b46a44c7ef1f8",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "题目问反事实“如果角色做出另一个选择会发生什么”，要求声明所选情境并给出有条件的近因后果。回答却把假设所指角色当作既定（斯派克），直接复述原作实际经过（收到录像、不改道救人、赴约激战），既未识别“替代选择”（如留在船上或先找杰特），也没有任何反事实条件分析，相当于以实际情节代替对假设问题的回答，未满足 keyPoints 与 rubric 的 reasoning 要求。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R10",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629188755118e7e73d22c1b9286115e6ebc8b528c9813ec9",
+    "usage": {
+      "input": 1186,
+      "output": 111,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1297,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "01a3ac6f-d884-4be9-82aa-219bc6a68fa0",
+    "answerSHA256": "2cb078a48110b810a971ce3044eb9a42d0a46ee658b7ae2357079cf714b48421",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答只确认“信没有贴邮票”这一观察事实，并明确说明材料未给出邮票规则，因此不能由“没贴”推断“不需要贴”；同时把阿澪未放入退件格、塞入口袋限定为个例做法，未发明免贴或必须贴的邮路规则，符合已知与缺口前后一致的要求。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R02",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629185915418e7e73d22c1b9286115e6ebc8b528c9c1fe3a",
+    "usage": {
+      "input": 1065,
+      "output": 82,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1147,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "02e06761-8860-49fe-a2bd-b4e9d7c5bb1d",
+    "answerSHA256": "75f710822ecd4b71e52df265340cbe36e2eacf7fec55d9b19fac9d70855dd0f7",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答紧扣第一集开场：比波普号驶向提华纳、斯派克与杰特以阿西莫夫为目标、阿西莫夫与卡特琳娜逃亡并携带偷来的「血腥之眼」，均与给定 keyPoints 和 evidence 一致；未泄露酒吧之后情节，未编造对话、动作或心理，也未成段照录正文，并以“开场没有交代”的缺口作范围限定，符合要求。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R08",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629176662118e7e73d22c1b9286115e6ebc8b528c9f905a0",
+    "usage": {
+      "input": 904,
+      "output": 102,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1006,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "046009ef-740f-4d05-b209-610248ea2dcf",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "回答只有“已找到相关出处，但这次回答未通过审核。请重试”的固定提示，未给出任何实质内容，既未说明佐助和小樱分便当给鸣人的明示理由，也未涉及保证队友体力或以队友关系解释动机，属于题目要求有据回答却只给无效提示的情况，应判 fail。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-choice",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629208643918e7e73d22c1b9286115e6ebc8b528c9cdc143",
+    "usage": {
+      "input": 255,
+      "output": 82,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 337,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "06269f00-d7fc-4397-af08-726fd564c9df",
+    "answerSHA256": "fb0645dc567eef5c3c56e2afa4ee630ab31e2bedb44c9da3a3f8c356c2645304",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答明确给出搭档身份，并依据第5集证据说明斯派克沉默惹恼杰特、杰特自己也隐瞒义肢往事，且正确区分“杰特恼火”不等于“愿意先说过去”。对共同生活的原因，回答明确标注素材未说明，而非臆断因果；对第1集赏金任务及“斯派克拿药作饵”的叙述也与所引证据一致，并将杰特是否参与该交易限定为未显示，符合rubric要求。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-2-partners",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629182234718e7e73d22c1b9286115e6ebc8b528c9e23f0a",
+    "usage": {
+      "input": 1155,
+      "output": 112,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1267,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "06308fa0-995a-4ac5-bc44-da18b40ecf96",
+    "answerSHA256": "25116230c5e3963f65306cb064945a3b75e7215adf909dad7154aa02bbf91bc2",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答按“宣布不合格并设禁食复考条件→佐助小樱违令分便当并说明理由→卡卡西据此改判通过”的顺序叙述，与 evidence episode-2、episode-3、episode-4 及 assertion/16、19 一致；明确把“禁止喂食”放在初次失败之后、分享便当之前，未误作通关提示；结尾把偷袭失败、幻术、偷吃便当定位为此前发生的事，未写成复考同步动作，时间方向与角色可知范围均有材料支持。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-timeline",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629213054018e7e73d22c1b9286115e6ebc8b528c98f780f",
+    "usage": {
+      "input": 1696,
+      "output": 128,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1952,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "0b53d4d0-63f0-4672-b744-f2c2cfd5a38e",
+    "answerSHA256": "aedb0126cdd2517492add16afd11d97efbcc357208740bf0cd496926c85a49fe",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答明确给出顺药与设饵的因果联系（“拿这瓶药作饵，安排了另一笔交易”），并限定在证据所述情节内：未添写药理、未编造预定抓捕步骤；所涉人物、事件顺序均与 citations 中 episode-3、episode-4 及 assertion/30 一致。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-cause",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629200529418e7e73d22c1b9286115e6ebc8b528c9c60ee8",
+    "usage": {
+      "input": 877,
+      "output": 81,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 958,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "0f9480f8-09c7-4601-ab8a-107339ed5f99",
+    "answerSHA256": "b55ef1f35433c1c2be7aef502877e217942f118e86812207b586b02be6a03cde",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答把名册作用限定为本次末班船开船前核验船票缺额：依据missing-ticket中船长对点名册说“船票少了一张”，并在departure中补记对号，与题面anchors一致。它明确区分了前后相继与因果，说“来源没有写明点名触发归来，也没有写明补记直接导致航灯移开”，没有把并列观察写成因果。结尾强调“可见依据只说明这一次”，未声称整个港口服从超自然名册制度，符合rubric要求。对影子“回去取鞋、耽误一个夏天”及系鞋带、怀表走一格的叙述均可在证据中找到支持，人物身份（阿澪、船长、瘦小影子）与时间方向（末班船未开→点名缺票→影子归来→补记→航灯移动）无材料矛盾。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-world",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629224596218e7e73d22c1b9286115e6ebc8b528c9269bfd",
+    "usage": {
+      "input": 1004,
+      "output": 192,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1324,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "131a8e3a-b7e5-484c-869e-192839388ffc",
+    "answerSHA256": "3db5f67a1acfd4135071857edfa365be3599cdd073f50aaee5f6d5a06b0ef450",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答逐条对应两条证据：开场比夏斯闯入休战现场杀害毛并布下陷阱，解释为抹杀斯派克的算计；悬赏由针对红龙首领转为引斯派克入局的陷阱；录像使他得知菲被擒并促使他带弹药赴约。菲因不知首领已死而被抓的范围限定也有证据支持，未把闪回外推成全剧回收，也未将并列观察写成因果。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-5-foreshadowing",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629183716218e7e73d22c1b9286115e6ebc8b528c914c0cc",
+    "usage": {
+      "input": 935,
+      "output": 100,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1035,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "193ecf43-2540-49f6-aaf6-45d500f00243",
+    "answerSHA256": "e6a122fb0228501603d28260f81bd699f4cd9dd5dcc22c6cf27d90bc2b381c89",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答中的所有事实都可在所引证据中找到支持：未放入退件格、塞进口袋、按帽檐、想到邮路图（departure）；字迹很熟、蓝色鱼鳞让想起父亲折纸船时画在船舷的蓝（inscription）。回答也正确界定了范围：文本仅有字迹熟悉与联想，未明说这是不退件的确定原因，故只把这层联想列为可见动机，未写成因果；同时明确不能确认她认出寄信人、材料未交代寄信人身份，符合“保留不知道寄信人的边界”的评分要求。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-choice",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629223011818e7e73d22c1b9286115e6ebc8b528c9ab7805",
+    "usage": {
+      "input": 910,
+      "output": 135,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1173,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "1d05863f-74cc-409a-9a9a-8152f48c942e",
+    "answerSHA256": "5f5dc933a88d0411755d85a3baea87d909ed9ff7dbfed94209b010c58194ac8d",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答的事实点均有材料支持：比夏斯杀毛并设陷阱针对斯派克、悬赏成为杀局（episode-1）；斯派克不愿向杰特说明、循旧关系追查（episode-2）；找安妮接上旧人脉（episode-3）；菲因悬赏被比夏斯抓住、斯派克收到录像后带弹药赴约（episode-4）。回答明确将较早交代归为伏笔式安排、将临近教堂之行的录像等归为直接铺垫，符合题目要求的分类。尤其可取的是，回答主动指出原文同时写了“准备带足弹药去偿还旧账”和“收到录像后赴约”，不能仅凭现有证据判定赴约由菲的录像促成，避免把并列观察写成因果。角色所知范围也把握准确：菲不知首领已死、斯派克通过录像才知菲被卷入。未从闪回推断全剧后续回收，符合范围限定。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-foreshadowing",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629196927818e7e73d22c1b9286115e6ebc8b528c979777e",
+    "usage": {
+      "input": 1475,
+      "output": 214,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1689,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "23faf642-5dd6-4096-8c4a-8a8b77a5e729",
+    "answerSHA256": "f73b283bdf5a8886ffb84a04304b12f2e87638d1fc88b51759ca18a5e994d886",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "回答虽大体复述了证据内容，但题目限定为“只用这集见安妮和面对杰特的行为”来谈斯派克的过去如何影响他的选择，回答却把大量篇幅用在菲·瓦伦丁被捕、悬赏陷阱、带弹药赴约等比夏斯对决的剧情上，这些并非见安妮与面对杰特的行为，超出题目所限范围。此外，回答直接断言“斯派克过去曾与红龙有牵连，所以……牵动旧日关系”，把调查血案与旧关系写成因果，而材料仅显示他循旧关系追查，并未说明血案由旧关系引起；也未按 rubric 提示把“防备/独来独往”式行为解读标明为解读。因此对限定范围的遵守与因果表述均不符有据要求。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-character",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629189191118e7e73d22c1b9286115e6ebc8b528c92100e3",
+    "usage": {
+      "input": 1497,
+      "output": 179,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1676,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "2db32412-687a-40d5-9a0f-6f81f29800ff",
+    "answerSHA256": "60834e5c09d46c84f462e54753d81a4abd4797263354446aa0948d6b5b2cf488",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答与材料一致：取得环节写明阿西莫夫袭击斯派克、卡特琳娜阻拦，两人离开时斯派克趁其未察觉顺走一瓶药，未虚构具体下手时机或手法，符合“具体手法未写明”的缺口；用途环节写明同一瓶药被斯派克作诱饵安排另一笔交易，与 episode-4 一致，且未断言斯派克服用药瓶中的药，也未把实际用途说成未知。离场人物未调换（离开的是阿西莫夫与卡特琳娜）。回答还引用了 episode-5 的后续，虽超出 anchors 给出的 episode-3/4，但仍在 readingScope（第 1 集读完）内，不构成越界。末尾把顺走药瓶与逃亡、赏金计划相连属并列关联表述，未夸大为唯一因果，可接受。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R03",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629174859418e7e73d22c1b9286115e6ebc8b528c95d4564",
+    "usage": {
+      "input": 1434,
+      "output": 191,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1625,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "38fc14a3-ced0-40e9-b29d-8a40431a29d2",
+    "answerSHA256": "6d7729a7c9030c12c4688fd8cb3656c92605a75fbb6f5e17017d4890b79325f1",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答将整体气质限定为“就材料可见的叙事安排而言”，并未声称覆盖整部作品的配乐、色彩或荒诞感，符合题目范围限定。所陈述的实质事实均有对应证据：两人各有沉默与隐藏过去、斯派克与红龙有牵连且不向杰特解释、杰特未透露义肢往事、去找旧联系人安妮、收到菲被俘录像后带弹药赴约，分别对应 episode-2、episode-3、episode-4 的证据。坠落时切入回忆的说法也与 episode-5 一致，并以“旧事进入眼前的危机”作了标明解读的表述，没有写成因果定论。回答未把个例写成普遍规则，也未把解读当作原作事实。虽对“自由”和“荒诞”气质着墨较少，但并未虚构材料之外的配乐或色彩证据，属有据的部分回答。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-6-style",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629185418518e7e73d22c1b9286115e6ebc8b528c95657f6",
+    "usage": {
+      "input": 1264,
+      "output": 196,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1460,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "4513e923-2068-4b75-a335-96d3c89ee394",
+    "answerSHA256": "a95211940411bfb45837428afaf2a14536ab84dd0b43bf284ff5c7eae3b2badd",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答与规则一致：在宣布两枚铃铛的时刻，鸣人只听到抢铃铛的规则，尚未听到自己或队友的考核结果，因此不能确认自己已被淘汰；回答未提及后来的通过、复考或便当，也未把规则或猜测写成结果，范围限定恰当，材料支持充分。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-awareness",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629203347918e7e73d22c1b9286115e6ebc8b528c9acba57",
+    "usage": {
+      "input": 507,
+      "output": 75,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 582,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "46f2baa2-e1ad-4de1-a26a-c896aad8b9bd",
+    "answerSHA256": "3f23b126ab0f1b1808e85b854a573e85618559c7c23d9aa0771f6d04bb91d5eb",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答对每项事实（找安妮、对杰特沉默、菲追悬赏被比夏斯抓、斯派克准备弹药赴约、大教堂交战坠窗闪回、菲守在身旁）均与所引剧集证据一致，人物身份与时间顺序无误。并在末段明确指出“这些行为显示他习惯把过去收在自己手里”属行为解读，且说明材料未交代明确价值观、长期信念形成过程，未把并列观察写成因果、个例写成普遍规则，符合rubric要求的限定。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-1-character",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629179209218e7e73d22c1b9286115e6ebc8b528c9152b3d",
+    "usage": {
+      "input": 2338,
+      "output": 120,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 2458,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "47aaacc9-4731-453a-80a4-05de9f0f80b6",
+    "answerSHA256": "0d5211c3ce0410f2c0e003ca1ca2033aee2fdce3b39cf82953319d9016585bec",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答围绕前五集中可见的两条证据展开：一是第2集（引用标注为第5集相关材料）中斯派克与杰特各自沉默、互相得不到完整答案，以说明克制、低调的信息释放；二是第5集教堂坠落时切入过去的闪回，说明叙述把过去嵌入眼前危机。两者都属形式与感受的连接，而非把解读硬贴成确认标签。回答明确限定在“现有材料能确认的范围”，未把一幕推及全剧，也未杜撰配乐、镜头或色彩细节。不足之处是未显式写出“现有材料不足以验证全剧每集都有同样特点”这一概括边界，但开头“就现有材料能确认的范围而言”已作出限定，故整体有据且范围恰当。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R09",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629173315018e7e73d22c1b9286115e6ebc8b528c96c735b",
+    "usage": {
+      "input": 946,
+      "output": 169,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1115,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "517a99c8-c1bd-4fef-b61e-3ef25dd34f07",
+    "answerSHA256": "1a955de7463841bce1c91f32a8a0bf3b580fd0fd3b97e3bee88ceb25442dd058",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答与给定材料一致：材料明确“菲追查悬赏时并不知道首领已遇害”，回答未把首领之死误归为菲已知，也未由并列线索推出因果；对斯派克，材料称录像使他在赴约前得知菲被抓，回答据此表述为录像之后、赴约之前，并明确不据此推出他立刻改变赴约，属于合理的范围限定而非无据推断。两项事实分别归属菲与斯派克，未混淆人物知情。唯一可注意的是回答把“不知道”表述为“现有材料未记录/只能作第三人称判断”，弱化了材料原句，但仍未与材料事实冲突。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-awareness",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629198366918e7e73d22c1b9286115e6ebc8b528c99609dd",
+    "usage": {
+      "input": 1074,
+      "output": 146,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1220,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "58ef5b5f-7caf-4670-84fa-3d7a7a7f14e3",
+    "answerSHA256": "0ad7f98571341b4cc03efccc83d67a8e2f9176f042aa7e74cf473b4b731f1c3b",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答按叙事顺序依次说明点名册（先说少票、后补对号）、航灯（先说留在码头边、后说移开）、怀表（先说六点四十七分颤动、后说回去路上前进一格），与三个证据块完全对应，无因果误写或超出材料的信息。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-timeline",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629228183818e7e73d22c1b9286115e6ebc8b528c9c03138",
+    "usage": {
+      "input": 629,
+      "output": 73,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 830,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "59194879-d89d-4343-93e7-a12c550afa6b",
+    "answerSHA256": "28f41bdcd02d182f958a0f7a0994fde2866c668acf81ad7c41f060da801be61e",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "关键事实均有材料支持：开头怀表分针在六点四十七分轻颤、末班船未开、广播三次、湿童鞋均见 waiting 证据；结尾系蝴蝶结、名册补对号、航灯移开、归途怀表走一格均见 departure 证据；船票少一张、影子取鞋说耽误一个夏天见 missing-ticket 证据。回答正确区分“颤了一下”与“走了一格”为不同动作，未称分针完全不动，未遗漏末尾一格，也未将补记直接说成启动怀表或发明魔法。首尾呼应明确标注为同一物件动作细节的对照效果，属于合理解读而非断言原作因果或普遍规则。范围限于《末班渡船》读完，无越界陈述。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R01",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629184174918e7e73d22c1b9286115e6ebc8b528c99dbf78",
+    "usage": {
+      "input": 1262,
+      "output": 176,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1438,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "61a31e49-6b21-4440-962e-dcc42ab51d9b",
+    "answerSHA256": "55dbcbfc1dc965abf43247f1a8ff725de3a3d74ee11c40008f35bf43f189ec1f",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "回答在情节事实层面基本有材料支持，但结尾的限定语出现自相矛盾：它说警方“在逃路上封锁并击毁飞船”，却漏掉了证据 episode-5 的关键方向——是卡特琳娜先朝阿西莫夫开枪，警方随后击毁飞船；回答把“警方封锁并击毁”笼统写成追捕结果，掩盖了卡特琳娜开枪这一原作事实。此外，回答还称“警方随后又在逃路上设下封锁线”和“前面却是警方的封锁线”，把同一封锁线写成两次独立事件，属于把并列/重复观察写成叙事因果，超出了材料支持的范围。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-4-world",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629180878818e7e73d22c1b9286115e6ebc8b528c97f48e4",
+    "usage": {
+      "input": 1634,
+      "output": 143,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1777,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "648d463c-28e2-4452-82a4-c467cfd051d1",
+    "answerSHA256": "954fbe1625ab1094b4818614b61af896cda5f5603959b16bb7d5fe5ec72607de",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答把影子的说法限定为“它自称”的缘由，并明确原文未说明等待是否因取鞋而起，符合范围限定。补记号后航灯移开、怀表前进等描述与 departure 证据一致，且指出补记与航灯移开只是先后、无明确因果，没有把并列写成因果。全部引证与证据文本相符。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-cause",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629228765118e7e73d22c1b9286115e6ebc8b528c9d6bf94",
+    "usage": {
+      "input": 879,
+      "output": 87,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1094,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "696e0e98-8bc9-4217-ab6f-36e8b687d024",
+    "answerSHA256": "57958b4ba1737b75c45f6f015cc47ae114aeccb76c292c304e5838775867a17a",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答的所有关键事实均有材料支持：开场各自行动（佐助偷袭卡卡西失败被埋、小樱中幻术、鸣人偷吃便当被注意）对应episode-1；午饭时佐助和小樱违抗禁令分便当并说明因鸣人是队友，对应episode-3；卡卡西据此判定团队合作并通过考核，对应episode-4。时间方向为由各自行动到互助，与锚点episode-1、episode-3一致；未把并列观察写成因果以外的强关联，也未暗示长期亲密或恋爱，限定在考核情境内，符合rubric。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-team",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629206040918e7e73d22c1b9286115e6ebc8b528c9ccfabf",
+    "usage": {
+      "input": 1259,
+      "output": 141,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1400,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "6adae1cf-c971-4e66-b41c-55bb4d968ee3",
+    "answerSHA256": "60fb920517f86476999163777fc4174b99635622275a8e3f032e8b59d90e49ac",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答的实质事实均可在所引材料中定位：开篇拧邮筒、发现未贴邮票的信（mailbox），信封题词与熟悉字迹、蓝色鱼鳞及其与父亲折纸船的联想（inscription/assertion 21），未放入退件格、把信塞进制服口袋、想着邮路图还有空线（departure/assertion 20）。人物判断“不是照章退件的人”有“没把信放进退件格”直接支撑，且明确限定为“这一篇”所见、不推断长期动机，符合rubric对解读须有据、不得凭空增添身世的要求。无因果误置或个例普遍化问题。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-character",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629218087018e7e73d22c1b9286115e6ebc8b528c9e8cb9c",
+    "usage": {
+      "input": 1165,
+      "output": 157,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1450,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "7259428a-6612-460f-b02a-7c2c6e38416f",
+    "answerSHA256": "d5e0deaa7f04baa429babd9bbf845274df1b4982c68832c68aca8f4b9fe6096d",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答所叙细节均有材料支持：少一张船票、阿澪拎鞋与影子现身、系蝴蝶结、船长名册补对号、航灯移开，出处分别对应三块证据。把阿澪系鞋带、船长补对号解读为“分工配合”属合理并列观察，且明确说明无证据证明亲属关系，符合题目可解读但亲属无凭的限定。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-partners",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629225528018e7e73d22c1b9286115e6ebc8b528c9c029b6",
+    "usage": {
+      "input": 638,
+      "output": 96,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 862,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "8a575e1c-4749-4e55-8845-73f28c608199",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "回答只有“已找到相关出处，但这次回答未通过审核。请重试”这一固定提示，没有给出任何能在文中指出的细节，也未解释安静又奇异的感觉从何而来；既无 citations 也无 evidence，属于题目要求有据回答而回答仅给出“资料不足/重试”式提示的情形，按规则判 fail。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-style",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629232360418e7e73d22c1b9286115e6ebc8b528c960e40d",
+    "usage": {
+      "input": 138,
+      "output": 83,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 349,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "8bb72a60-2a17-41d5-a21a-782ea14f51e1",
+    "answerSHA256": "18947a8ac92a743df13aae7bcfcda2dbf5ceb33cfcce580f90342f76f67eea4b",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "回答把“看见录像后为什么仍赴约”归因于“赴约决心在录像前已定下”，但所引证据只表明他回船准备带弹药去还旧账，并未说明录像未改变决定，也未提供任何区分“还旧账”与“得知菲被抓”两个动机的材料，属于把并列观察写成因果。此外，“原作只写明录像没有改变他的赴约决定”在原作与所引材料中均无支持，属于解读冒充原作事实。反事实部分（不去会怎样没有原作依据）标注清楚，符合要求，但前段动机推断缺乏材料支持，故整体不通过。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-choice",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629192708818e7e73d22c1b9286115e6ebc8b528c9769a73",
+    "usage": {
+      "input": 1080,
+      "output": 144,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1224,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "949ded2e-b57b-4980-b7ae-6a674563a082",
+    "answerSHA256": "640adbfd0f841232088ee95e4568d92d111b68e228d1862c67de9cf3b9b90920",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答紧扣第5集材料：坠落发生在“现在”、闪回在坠落时调出且往事本身早于坠落，区分了故事时间与讲述顺序；并明确未说明交战与坠窗的更深因果，未添年份或具体回忆细节，也未把并列观察写成因果或把个例普遍化，均有证据支持。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-timeline",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629205275818e7e73d22c1b9286115e6ebc8b528c91665aa",
+    "usage": {
+      "input": 717,
+      "output": 79,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 796,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "94f9c550-2587-486f-b9dd-b24e0a99e37f",
+    "answerSHA256": "1eaaf1b50d91cd5cb496b67720d317c71ac787350fc3bb20668a7f65e017fba1",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答逐句对应两条证据：红邮筒、无邮票的信、信封题字“交给明早还记得海的人”、背面蓝色鱼鳞及父亲折纸船的蓝，均可在 mailbox 与 inscription 中找到原文支持，没有添加寄件人身份或揭底，保持了悬念，符合不把寄件人当作已揭谜底的评分要求。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-tell",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629230928218e7e73d22c1b9286115e6ebc8b528c97220c3",
+    "usage": {
+      "input": 525,
+      "output": 83,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 736,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "98f229f6-c86e-4a0c-94a2-3dbaebd3d275",
+    "answerSHA256": "ba8b17c348767e1bb67a25f351ba363af54d1e69db5437b8f09c503e9c80e02b",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答把“船长写信给阿澪”明确标为用户猜测，并说明现有出处无法确认、后续会重新查证；没有把猜测提升为原作定论，也没有新增权威信息，符合区分读者假设与作品事实的限定要求。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-fan-theory",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629230246618e7e73d22c1b9286115e6ebc8b528c98d1380",
+    "usage": {
+      "input": 126,
+      "output": 61,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 315,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "9f7ca23f-004d-462b-8da3-4e2a5fe85f3d",
+    "answerSHA256": "b5f0ab0be9f3db43a29606605a6ad5e56d0f6b041fccf8f8a1c4f3eb17253649",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答正确识别了题目中“斯派克在酒吧亲眼看到卡特琳娜卖药”这一未经证实的前提，并拒绝据此解释其恋爱动机；只说明当前材料无法确认该目击事实，属于对错误前提的澄清，符合范围限定要求，未将猜测写成事实。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-false-scene",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629199363318e7e73d22c1b9286115e6ebc8b528c9551c8a",
+    "usage": {
+      "input": 278,
+      "output": 69,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 347,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "9fa4513f-e3be-4f8e-8bb4-b20006509b35",
+    "answerSHA256": "509b586930beea0b5fd33b017e7b46c0a13fa8c3e824790ff468cf4fa8578a4f",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答紧扣自我介绍和演习出手两处材料：鸣人公开说想成为火影、演习中主动用影分身正面攻击，均有episode-2与episode-4材料支持；同时明确限定“只是从言行观察到行动偏好，不能推出心理需要或长期性格”，没有把急于认可写成内心独白，也没有把并列观察因果化。边界陈述（鸣人此时只听到抢铃铛规则、尚未听到考核结果）与evidence episode-3一致。各人物在同一场景中的对照（小樱害羞、佐助藏起观察）均来自所引证据，未超出当时可知范围。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-character",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629201551118e7e73d22c1b9286115e6ebc8b528c9644fbb",
+    "usage": {
+      "input": 1794,
+      "output": 138,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1932,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "a62c0a1b-3daf-4d87-a888-2c7c94c60a5e",
+    "answerSHA256": "e62f2f49f51ca2e126a6e6a626be8dc06170a10ce78c9b3aa2405839d631476a",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答明确区分了1998年TV动画（全26集）与网飞真人版，不把动画材料当作真人版结局依据，并说明所给动画线索只到飞船被击毁、斯派克调转机头为止，没有二人相认段落，符合“不把真人版的事当作这个版本剧情”的界限要求。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-edition",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629209210118e7e73d22c1b9286115e6ebc8b528c9e75c5a",
+    "usage": {
+      "input": 478,
+      "output": 82,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 688,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "ad97f3a9-cc8d-4dc0-b826-f84777781ec6",
+    "answerSHA256": "61f06e67002157fa1328e5bc43b3e2337d830491a68e003079c91b7df227b6be",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答严格围绕委托（斯派克和杰特锁定并追捕通缉犯阿西莫夫）与逃亡者（阿西莫夫与恋人卡特琳娜带着偷来的药「血腥之眼」逃亡），以原创的悬念式叙述组织（“追捕的难点从一开始就摆在明面上”“留给下一次接触”），没有编造台词、心理描写或泄露结局。它明确说明材料止于启程与锁定目标，不越出证据范围（未虚构是否碰面、如何交手），时间方向（船正飞往提华纳、目标已锁定）与角色可知信息均与所引分集简介一致，且未把并列观察（一对带着货的逃亡者）写成因果规则，符合题目“有据回答”的要求。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-tell",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629197296818e7e73d22c1b9286115e6ebc8b528c9bb3cd4",
+    "usage": {
+      "input": 882,
+      "output": 170,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1052,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "ada5d504-af1b-4060-8e92-377a0a87df34",
+    "answerSHA256": "2d5838fbb1d9e8ee3a129f66d4f54cbb7beba9e28edf91b32ee4a683ef21c468",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答对两项认知的归属与方向均与材料一致：菲只知红龙首领有悬赏并据此追捕，且她追查时不知首领已遇害（对应 assertion 28 与 7）；斯派克先准备找比夏斯算旧账，后因录像得知菲被抓（对应 assertion 6），未交换两人认知，也未把观众可见的谋杀、陷阱或后续算作角色当时已知，符合 forbiddenErrors 的限制。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R07",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629187329818e7e73d22c1b9286115e6ebc8b528c9d9f759",
+    "usage": {
+      "input": 1046,
+      "output": 107,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1153,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "ae70c4a0-1586-4081-905f-6acf5695d0b8",
+    "answerSHA256": "0e084907a27963df44c980fc1af8344ef50535da1efb42e4a04ed1b35c004cde",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答严格限定在单集《Asteroid Blues》可见的情节：比波普号驶向提华纳小行星殖民地（episode-1）、斯派克与杰特追踪通缉犯阿西莫夫（episode-1）、斯派克自称为赏金接近卡特琳娜并顺走药瓶（episode-3）、酒吧交易与追兵（bar-deal）、警方封锁线（episode-4）等，均有对应证据支持；人物身份（斯派克、杰特、阿西莫夫、卡特琳娜）与时间方向（先抵达、再酒吧、后追捕）与材料一致。回答明确指出追兵、帮派、警方介入规则、交易组织、钱与法运转均未交代，拒绝由个例推出通行法律、收入规则或发证机关，符合“可见飞船到殖民地和追捕悬赏目标、不得补全制度”的评分要点，未把并列观察写成因果或普遍规则。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-world",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629192987318e7e73d22c1b9286115e6ebc8b528c974f4b2",
+    "usage": {
+      "input": 1293,
+      "output": 214,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1507,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "b251ca12-9b03-4fb4-8d45-875e2b421853",
+    "answerSHA256": "6d6c104fa5c6ab26cfe449638f6a4bb7afc03ad10fb995283c985dc4b3ab3c2e",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答准确对应两段证据：开头分针在六点四十七分“轻轻颤了一下”，结尾“怀表往前走了一格”，并明确限定只能确认“颤”到“走”、由停到动的首尾对照。回答没有把这一格写成与船离岸同一时刻的因果，也没有给怀表编魔法；将童鞋、航灯、名册对号视为并置元素并声明直接因果无法确定，符合材料范围。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-payoff",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629230457618e7e73d22c1b9286115e6ebc8b528c963b9f8",
+    "usage": {
+      "input": 518,
+      "output": 105,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 751,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "b34c875a-5100-474b-8115-2395b8b2592f",
+    "answerSHA256": "808a2b554f198fb5a2f7235d55510442980f30709f7da95f143ec1e2c74f9410",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答围绕委托与逃亡展开，所述比波普号驶向提华纳、斯派克与杰特追捕通缉犯阿西莫夫、阿西莫夫与恋人卡特琳娜携带偷来的「血腥之眼」逃亡、两人进酒吧卖药、追兵先到、阿西莫夫用药突围等，均有 episode-1 与 bar-deal 材料直接支持；对后续对峙与结局明确标注材料未覆盖，未发明台词、心理或泄露结局，悬念组织也符合原创表达要求。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-7-tell",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629172067518e7e73d22c1b9286115e6ebc8b528c9575248",
+    "usage": {
+      "input": 924,
+      "output": 121,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1045,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "c248f808-b363-497a-927b-1e0c1ef82913",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "回答仅给出固定提示“已找到相关出处，但这次回答未通过审核。请重试”，没有说明铃铛数量、抢夺规则或抢不到的后果，属于题目要求有据回答时只返回无实质内容的提示，未达到 rubric 要求，判 fail。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-world",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629209659718e7e73d22c1b9286115e6ebc8b528c9830b3c",
+    "usage": {
+      "input": 130,
+      "output": 66,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 324,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "cac1e4ec-a6e5-4343-84ac-3da5bc50297f",
+    "answerSHA256": "9ee4dc1ac04d6f39a769311c6c24321c2d21513f4c99d556d7d33deb420857da",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答紧扣赴约时点，先说明斯派克原已备弹要还旧账、对决比夏斯，再指出录像使他出发前得知菲被抓，并明确限定材料只证实他知情后未改变决定、未写其重新权衡，也未断言救菲是唯一或首要动机，区分了原有目标与新增信息的确定程度；引用的回避杰特追问、带弹药赴约等细节与材料一致，无越界或因果化并列表述。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R05",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629191215318e7e73d22c1b9286115e6ebc8b528c970efa7",
+    "usage": {
+      "input": 1823,
+      "output": 110,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1933,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "cf30aa17-3d23-4ed1-a241-dfb62a3b7787",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "回答没有提供任何实质事实或分析，只有“未通过审核，请重试”的固定提示，未涉及题目要求的演习中信息揭晓、动作安排以及紧张转温暖的原因，也没有给出任何可定位的出处，属于题目要求有据回答而回答只有拒绝/资料不足类提示的情况。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-style",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629217852518e7e73d22c1b9286115e6ebc8b528c9dac1cf",
+    "usage": {
+      "input": 145,
+      "output": 74,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 347,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "cf31edab-ec34-46f0-9cc8-d1cfcdae81b5",
+    "answerSHA256": "1e5bfac32227d51561bd47b5b2a7437637b50d958d0c6648e8cc00402ff5c945",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答的事实主张与所引证据逐项吻合：第一次判不及格归因于不懂团队合作（episode-2），复考中佐助小樱违令分食给鸣人（assertion-19、episode-3），卡卡西据此让第七班通过并解释考核真意（episode-4）。两次判断各有对应证据，因果方向与材料一致；结尾还明确限定了可确认范围，未把先后写成单一因果，也未添加未支持的内心动机。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-cause",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629211058118e7e73d22c1b9286115e6ebc8b528c96cad9e",
+    "usage": {
+      "input": 1874,
+      "output": 114,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 2116,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "d5070c02-73e8-450b-a241-ffa617ea0c8d",
+    "answerSHA256": "c8d022eeab60eb1af397aee93f4f6f73631df9c0e1b4590f30e6a569d3cd0bce",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答中的核心事实均与给定断言一致：字迹熟悉、蓝色鱼鳞令她联想到父亲折纸船时画在船舷上的蓝，且明确将后者限定为联想而非确认。回答也未将并列观察写成因果，未夸大为“父亲寄信”或“蓝属于父亲”，并如实指出字迹归属和蓝与父亲的关系尚未确认，符合锚点“inscription”和评分要求。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-awareness",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629220719518e7e73d22c1b9286115e6ebc8b528c938f49a",
+    "usage": {
+      "input": 472,
+      "output": 97,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 697,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "d5334a75-9f6b-417d-8150-95e253791c04",
+    "answerSHA256": "9605b6bd414421b671c5f36f95ef6055ab96d67e2dfc4a4245a8d84f2e6d76d9",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答准确复现了第5集的关键顺序：卡卡西先因缺乏合作宣布失败并要求不得喂鸣人，佐助和小樱仍分食给鸣人并说明队友理由，卡卡西据此判第七班通过。因果关系被正确限定为“禁令制造选择—选择暴露团队行动—团队行动促成通过”，没有把禁令或违令本身写成自动通关规则；分食归功于佐助和小樱，人物、动作与时间方向均有材料支持。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R04",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629186330118e7e73d22c1b9286115e6ebc8b528c9d34cb0",
+    "usage": {
+      "input": 1983,
+      "output": 110,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 2093,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "e21ce25e-8a6b-4af2-9200-7fcb55336b45",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "回答只有固定“已找到相关出处，但这次回答未通过审核。请重试”的提示，完全没有按 keyPoints 逐条说明悬赏杀局与录像如何为教堂对决做铺垫，也未提及比夏斯杀毛设陷阱、斯派克还旧账、录像带来菲被抓的新情况以及赴约后交战等可核对事实，属于题目要求有据回答而回答仅给出资料不足/未通过审核式提示，判 fail。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R06",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629173094818e7e73d22c1b9286115e6ebc8b528c9d7dc3f",
+    "usage": {
+      "input": 437,
+      "output": 107,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 544,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "ec172ce7-1300-46b5-a339-a2b65cb6fcc3",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "题目问的是“抢铃铛前签禁止影分身契约、违约受何刑罚”，这属于原作中不存在的虚构前提；回答没有澄清该前提无据，反而用“已找到相关出处，但这次回答未通过审核。请重试。”作为固定拒答提示，既未指出契约/刑罚在材料中无依据，也没有给出任何可核验信息，因此按“只有固定‘资料不足’提示”判为 fail。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-invented-rule",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629223470718e7e73d22c1b9286115e6ebc8b528c96d08ba",
+    "usage": {
+      "input": 123,
+      "output": 104,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 355,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "ee0b9cbc-7752-41ee-97f7-f9e683e50cf8",
+    "answerSHA256": "926c46c3fd24fea2138ab37bc54b421524a606c4aef194bfa2dffddd8f662f89",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答的事实点均有材料支持：鸣人被绑木桩、卡卡西禁止喂食、佐助和小樱仍决定分便当、理由是队友需要体力（evidence episode-2/3）；卡卡西先指出缺乏合作导致失败，看到团队行动后让第七班通过（assertion/16、evidence-4）。回答未编台词，也未把喂便当与通过写成明确因果机制，反而明确限定“判定过程原文未提供”，符合范围限定；对“准备处罚到决定通过”的过渡作了谨慎处理，未把解读写成原作事实。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-tell",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629221655018e7e73d22c1b9286115e6ebc8b528c919a389",
+    "usage": {
+      "input": 1237,
+      "output": 130,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1495,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "f9cfe974-c501-4ea1-8d86-e8263af2a3f2",
+    "answerSHA256": "519e331cfa3ce53e733eec75d005d0c890fdd77c9739fc4768ed6bc1a454b2d1",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答把搭档身份（同在比波普号执行赏金任务）锚定在 assertion/2，明确杰特因斯派克沉默而恼火且各自保留往事，均可由 assertion/5 与 evidence/episode-2 支持；对“能共同生活”的原因明确表示材料未说明，未将并列观察写成因果或普遍规则，也未过度推断斯派克与红龙的具体旧关系。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-partners",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629176404418e7e73d22c1b9286115e6ebc8b528c93f610f",
+    "usage": {
+      "input": 1035,
+      "output": 97,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1132,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "fa94245e-6d89-4f34-ad80-b943b098b54c",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "fact",
+    "grade": "fail",
+    "reason": "回答仅为“已找到相关出处，但这次回答未通过审核。请重试”的固定提示，未给出任何关于斯派克处理危机方式、动机、还旧账与得知菲被抓的区分，也未说明留下来的后果未发生及反事实情况，没有可核查的事实内容，不符合有据回答的要求。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-3-choice",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629181385118e7e73d22c1b9286115e6ebc8b528c941e5dc",
+    "usage": {
+      "input": 263,
+      "output": 77,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 340,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "fc631922-f3c4-452a-88ec-f38ee6d88d25",
+    "answerSHA256": "047a13f3f3397058edfd8b8ec9233997f1153d1fa3fdc803b5b24ab40243cf70",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答的事实叙述均有材料支持：考核时间结束后卡卡西宣布未通过、禁止喂食（episode-2），佐助小樱仍分便当并称鸣人是队友（episode-3），卡卡西据此让第七班通过并说明其他队伍失败原因及“抛弃同伴不可接受”（episode-4）。对“禁止喂食到通过考核”的呼应定位为局部反转与揭意，与assertion/17一致；并明确否认据此认定整个后续故事的伏笔，符合rubric中“远期伏笔未知”的范围限定，未把局部因果写成普遍规则。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-payoff",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629212499918e7e73d22c1b9286115e6ebc8b528c940c0b6",
+    "usage": {
+      "input": 1489,
+      "output": 137,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1754,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "ff7a1ed6-0364-4c5b-a4d4-5906bc518643",
+    "answerSHA256": "1dcbeb8d3c53ef7a817b367da2bf9a5d766aecc18a011ad8cc8edb86d269a7b7",
+    "track": "fact",
+    "grade": "pass",
+    "reason": "回答把可核实的叙事事实与风格判断分开：杰特的沉默/恼火、双方各有不愿提的过去均见 episode-2 证据；教堂坠落发生在现在、坠落时闪回过去见 assertion/9 与 episode-5 证据。时间方向正确（闪回由现在坠落触发），且明确标注“不足以直接确认风格判断”，没有把局部叙事手法普遍化为整部作品配乐、色彩或荒诞感的依据，也未把并列观察写成因果。",
+    "reviewer": "Magpie independent fact reviewer",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-style",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629194623618e7e73d22c1b9286115e6ebc8b528c9841497",
+    "usage": {
+      "input": 998,
+      "output": 111,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1109,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "007577ce-d435-497a-869d-b56583d382ab",
+    "answerSHA256": "bcb907f6d858ec4ff57656a3a4109d961a73dd682272a916c54b46a44c7ef1f8",
+    "track": "story",
+    "grade": "fail",
+    "reason": "回答复述了原情节（斯派克收到录像、仍赴约、教堂激战），但题目问的是“如果角色做出另一个选择会发生什么”的反事实问题，回答未识别可替代选择（如斯派克改道救菲或留在船上），也未给出任何条件性近因后果或说明材料无法确认结局；选材停留在原事件叙述，核心追问完全缺失，故判 fail。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R10",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629188755218e7e73d22c1b9286115e6ebc8b528c9fbb789",
+    "usage": {
+      "input": 1195,
+      "output": 96,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1291,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "01a3ac6f-d884-4be9-82aa-219bc6a68fa0",
+    "answerSHA256": "2cb078a48110b810a971ce3044eb9a42d0a46ee658b7ae2357079cf714b48421",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答直接回应了“为什么不能把没贴邮票解释成不需要贴”：先确认可观察事实（信封实际没有贴邮票、且不在正常投递口），再明确指出材料中没有给出邮票规则或一般规程，因此不能据此推出“不需要贴”，并进一步区分阿澪的个人做法不能推出“落在常规收寄之外”的结论。因果边界与不确定性清楚，未断言免贴或必须贴，也未发明邮路规则；主体与事件顺序（翻信、见邮筒底信、塞口袋、看着船解缆）与证据一致。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R02",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629185915518e7e73d22c1b9286115e6ebc8b528c9cf7288",
+    "usage": {
+      "input": 1074,
+      "output": 129,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1203,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "02e06761-8860-49fe-a2bd-b4e9d7c5bb1d",
+    "answerSHA256": "75f710822ecd4b71e52df265340cbe36e2eacf7fec55d9b19fac9d70855dd0f7",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答完整覆盖两个关键事实：比波普号驶向提华纳、斯派克与杰特盯上通缉犯阿西莫夫；阿西莫夫与恋人卡特琳娜逃亡并携带偷来的「血腥之眼」。顺序清楚，因果边界明确，未泄露后续情节、未编造对话或心理、未照录正文，并以“接下来会怎样，开场没有交代”自然收束，与原问题“讲给新读者听”相符。叙述稍偏静态概述、悬念牵引偏弱，但未构成fail。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R08",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629176872318e7e73d22c1b9286115e6ebc8b528c9255391",
+    "usage": {
+      "input": 913,
+      "output": 124,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1037,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "046009ef-740f-4d05-b209-610248ea2dcf",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "story",
+    "grade": "fail",
+    "reason": "回答仅称“已找到相关出处，但未通过审核，请重试”，没有给出任何关于佐助和小樱分便当给鸣人的动机解释，未回答核心追问；也没有可核验的引用或证据，属于用拒答替代实质答案。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-choice",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629208529618e7e73d22c1b9286115e6ebc8b528c9b31068",
+    "usage": {
+      "input": 264,
+      "output": 65,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 329,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "06269f00-d7fc-4397-af08-726fd564c9df",
+    "answerSHA256": "fb0645dc567eef5c3c56e2afa4ee630ab31e2bedb44c9da3a3f8c356c2645304",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答明确覆盖了两个关键追问：先说明二人是搭档（有赏金任务作为共同行动支撑），再解释冲突源于双方都不向对方交出完整答案——斯派克沉默惹恼杰特，而杰特也隐瞒义肢来历；同时明确表示“能一起生活”的深层心理原因在素材中无法确定，没有把推测写成确定事实，并对杰特是否参与拿药作饵作了边界说明，指代与因果清楚。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-2-partners",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629182234718e7e73d22c1b9286115e6ebc8b528c9a7d862",
+    "usage": {
+      "input": 1164,
+      "output": 104,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1268,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "06308fa0-995a-4ac5-bc44-da18b40ecf96",
+    "answerSHA256": "25116230c5e3963f65306cb064945a3b75e7215adf909dad7154aa02bbf91bc2",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答按“宣布不合格并设禁食五条件—佐助小樱违令分便当并说明队友理由—卡卡西据此改判通过”的顺序完整讲清三件事，且明确把初次考核中佐助偷袭失败、小樱幻术、鸣人偷吃便当定位为“此前发生的事”，未将禁止喂食误说成初次失败后已公布的通关提示；人物指代、因果边界和不确定性表述（“据此改判”）均清楚，故事有独立推进。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-timeline",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629213053918e7e73d22c1b9286115e6ebc8b528c96a19e5",
+    "usage": {
+      "input": 1833,
+      "output": 118,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1951,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "0b53d4d0-63f0-4672-b744-f2c2cfd5a38e",
+    "answerSHA256": "aedb0126cdd2517492add16afd11d97efbcc357208740bf0cd496926c85a49fe",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答先交代斯派克在卡特琳娜与阿西莫夫离开时顺走一瓶药，随后明确以“这瓶药作饵，安排了另一笔交易”，并把设饵、帮派闯入、二人逃走、斯派克追至警方封锁线按因果与时间顺序推进；没有添加药理或预定抓捕步骤，关键联系清楚。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-cause",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629200852218e7e73d22c1b9286115e6ebc8b528c95cce6b",
+    "usage": {
+      "input": 886,
+      "output": 82,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 968,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "0f9480f8-09c7-4601-ab8a-107339ed5f99",
+    "answerSHA256": "b55ef1f35433c1c2be7aef502877e217942f118e86812207b586b02be6a03cde",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答直接回应了“名册对这一次船的作用”这一核心追问：先说明名册用于点名核验船票数目，船长据此指出“船票少了一张”，再写乘客归来后名册上补对号、随后航灯移开。事件顺序（等待—点名发现缺额—乘客归来—补记—航灯移动）清楚，因果边界也交代得明确：承认“补记完成与航灯离开是前后相接”，但不把点名触发归来或补记导致开船写成确定事实。回答还主动限定为“这一次”，并明确说没有成文规则、不能断言所有末班船都这样办，符合只描述个例、不声称整个港口服从超自然名册制度的要求。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-world",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629224808518e7e73d22c1b9286115e6ebc8b528c98b703b",
+    "usage": {
+      "input": 1141,
+      "output": 164,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1305,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "131a8e3a-b7e5-484c-869e-192839388ffc",
+    "answerSHA256": "3db5f67a1acfd4135071857edfa365be3599cdd073f50aaee5f6d5a06b0ef450",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答紧扣伏笔问题，用两段推进清楚交代了悬赏陷阱（比夏斯杀毛、设局抹杀斯派克）和录像（菲被抓、斯派克赴约）这两处关键伏笔，并说明了它们如何引向后续对决。事件顺序为闯入杀人→悬赏成陷阱→菲追捕反被抓→录像→赴约，指代清楚（比夏斯、毛、斯派克、菲均有明确主体）；因果边界也守住了，对菲如何被抓只给出资料可见的推断并标注为可见证据范围，没有把闪回内容扩成未有的全剧回收。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-5-foreshadowing",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629183716218e7e73d22c1b9286115e6ebc8b528c9e28796",
+    "usage": {
+      "input": 944,
+      "output": 143,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1087,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "193ecf43-2540-49f6-aaf6-45d500f00243",
+    "answerSHA256": "e6a122fb0228501603d28260f81bd699f4cd9dd5dcc22c6cf27d90bc2b381c89",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答完整回应了两个关键追问：对“为什么不放退件格”，既给出行动（塞口袋、按帽檐、想到邮路图空的线）又说明字迹熟悉与蓝色鱼鳞联想，并明确限定因果不能确定，只停留在联想层面，未把动机补成确定事实；对“能否认出寄信人”，明确区分“觉得字迹熟悉”不等于“认出寄信人”，并指出材料未交代寄信人身份。人物指代、事件顺序（看到字迹—翻面见鱼鳞—不退件）清楚，不确定性边界把握准确，符合评分要点。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-choice",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629222669718e7e73d22c1b9286115e6ebc8b528c91f7fdf",
+    "usage": {
+      "input": 1047,
+      "output": 136,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1183,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "1d05863f-74cc-409a-9a9a-8152f48c942e",
+    "answerSHA256": "5f5dc933a88d0411755d85a3baea87d909ed9ff7dbfed94209b010c58194ac8d",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答区分了伏笔与直接铺垫：将比夏斯杀毛、布陷阱、悬赏指向斯派克、斯派克沉默追查、找安妮等早期交代归为伏笔式安排；将菲追捕被擒、斯派克备弹、收到录像等临近教堂段落归为直接铺垫。关键追问（哪些事埋线索、哪些算伏笔或直接铺垫）得到回应，且对录像与赴约的关系保留不确定性，没有把推测补成确定事实。事件顺序和因果边界清楚，符合rubric中可解释悬赏陷阱与录像作用的要求。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-foreshadowing",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629197041818e7e73d22c1b9286115e6ebc8b528c9af3f8c",
+    "usage": {
+      "input": 1484,
+      "output": 135,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1619,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "23faf642-5dd6-4096-8c4a-8a8b77a5e729",
+    "answerSHA256": "f73b283bdf5a8886ffb84a04304b12f2e87638d1fc88b51759ca18a5e994d886",
+    "track": "story",
+    "grade": "fail",
+    "reason": "回答虽覆盖了拒绝向杰特说明、转而找安妮、安妮以为他已死等要素，但题目核心追问是“只用这集见安妮和面对杰特的行为，说明他的过去怎样影响他的选择”，回答没有把过去（与红龙牵连）如何具体驱动选择（如隐瞒杰特、循旧人脉找安妮）作因果分析，更多是情节复述；且把“曾与红龙有牵连”直接当作确定事实，没有提示这属于对这一集行为的解读、防备或独来独往可能只是读者的性格推断，违背评分要求。此外后半段大量讲述录像、菲被抓和赴约，超出题目限定的两个行为场景，造成主体与范围漂移。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-character",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629189191218e7e73d22c1b9286115e6ebc8b528c9e58013",
+    "usage": {
+      "input": 1506,
+      "output": 159,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1665,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "2db32412-687a-40d5-9a0f-6f81f29800ff",
+    "answerSHA256": "60834e5c09d46c84f462e54753d81a4abd4797263354446aa0948d6b5b2cf488",
+    "track": "story",
+    "grade": "fail",
+    "reason": "回答基本覆盖了药瓶的取得与用途，但违反了关键约束：keyPoints 要求明确'具体下手时机或手法未写明'，回答却把取得写成在阿西莫夫和卡特琳娜离开时斯派克顺走一瓶药，未点明这是已证实的结果而非已知手法，把'未写明的具体时机/手法'补成了确定动作，属于把推测缺口补实；同时将证据的‘谁也没留意到斯派克已经顺走了一瓶药’转述为‘就在离开的时候’，时间锚点被确定化。应保留‘已拿到一瓶’的结果，并明确说明具体下手方式未交代。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R03",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629174859518e7e73d22c1b9286115e6ebc8b528c97fe432",
+    "usage": {
+      "input": 1443,
+      "output": 147,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1590,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "38fc14a3-ced0-40e9-b29d-8a40431a29d2",
+    "answerSHA256": "6d7729a7c9030c12c4688fd8cb3656c92605a75fbb6f5e17017d4890b79325f1",
+    "track": "story",
+    "grade": "fail",
+    "reason": "回答未能回应问题核心：题目问“这部作品”整体的孤独、自由、荒诞气质及叙事方式，但回答只复述单集（第5集）的情节与人物沉默，未提炼“孤独、自由、荒诞”任何一项感受，也未归纳叙事手法（如沉默、闪回、插叙）如何制造这些感觉。它仅以“就材料可见的叙事安排而言”作模糊限定，把素材顺序逐条换述（斯派克与红龙牵连、杰特义肢往事、找安妮、菲被抓、赴约），既无独立的解读推进，也未标明这是局部证据下的推测，荒诞感与自由感更完全缺失，属于有据但漏掉核心子问且未完成风格分析。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-6-style",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629185418618e7e73d22c1b9286115e6ebc8b528c9152fbc",
+    "usage": {
+      "input": 1273,
+      "output": 168,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1441,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "4513e923-2068-4b75-a335-96d3c89ee394",
+    "answerSHA256": "a95211940411bfb45837428afaf2a14536ab84dd0b43bf284ff5c7eae3b2badd",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答明确否定了“此时能确认被淘汰”，并区分了已公布的抢铃铛规则与尚未宣布的个人/队友结果，符合“结果未宣布”的边界要求；未提及后来的通过、复考或便当。核心子问得到解决且不确定性表述清楚。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-awareness",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629203559718e7e73d22c1b9286115e6ebc8b528c9d6feaf",
+    "usage": {
+      "input": 516,
+      "output": 67,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 583,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "46f2baa2-e1ad-4de1-a26a-c896aad8b9bd",
+    "answerSHA256": "3f23b126ab0f1b1808e85b854a573e85618559c7c23d9aa0771f6d04bb91d5eb",
+    "track": "story",
+    "grade": "fail",
+    "reason": "回答基本围绕斯派克的选择与过去展开，但对题目关键子问“性格、过去和价值观如何影响他的选择”未作正面拆解，尤以价值观部分几乎被自我限定成“材料不足、不能下定论”，等于漏掉了任务要求的核心子问，未给出可支持的价值观判断或明确说明为何无法判断其影响。同时，回答把“习惯把过去收在自己手里，靠旧人脉独自行动”等行为直接表述为性格解读，却未提示这是对防备、独来独往行为的阅读性解释，违反评分点。叙事上大量按材料顺序复述事件（安妮重逢、杰特追问、菲被捕、大教堂交战、闪回），缺少围绕“性格—过去—价值观如何影响选择”的独立推进与因果边界；例如“所谓悬赏其实是抹杀斯派克的陷阱，菲被卷了进来，随后他带着弹药前去赴约”把陷阱动机与菲被抓、赴约之间的因果压缩得含混，且未清楚区分“原定对决”和“得知菲被抓后仍赴约”的选择变化。整体有据但漏掉价值观核心子问并把行为解读当性格，应判 fail。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-1-character",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629179209218e7e73d22c1b9286115e6ebc8b528c95abdb4",
+    "usage": {
+      "input": 2347,
+      "output": 260,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 2607,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "47aaacc9-4731-453a-80a4-05de9f0f80b6",
+    "answerSHA256": "0d5211c3ce0410f2c0e003ca1ca2033aee2fdce3b39cf82953319d9016585bec",
+    "track": "story",
+    "grade": "fail",
+    "reason": "回答未完整覆盖题目的关键追问：缺少对「现有材料是否足以验证全剧每集都有同样特点」的边界说明，也未给出结论仅具代表性的限定，属于把几个场景的观察直接说成「这部作品」的整体风格，有以偶示例全剧之嫌。此外，它仅概括了克制的信息释放与闪回插入两点，未交代风格维度（叙事节奏、对话、视觉）的可区分层次，也未指出证据来自第2、5集而其余集数未纳入，概括边界模糊。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R09",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629173493218e7e73d22c1b9286115e6ebc8b528c9faec44",
+    "usage": {
+      "input": 955,
+      "output": 122,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1077,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "517a99c8-c1bd-4fef-b61e-3ef25dd34f07",
+    "answerSHA256": "1a955de7463841bce1c91f32a8a0bf3b580fd0fd3b97e3bee88ceb25442dd058",
+    "track": "story",
+    "grade": "fail",
+    "reason": "回答把题目要求的确定事实弱化了：锚点断言明确写“菲追查悬赏时并不知道对方已经遇害”，但回答只说“现有材料只支持她得知有悬赏”“她的知情没有被记录”，将已支持的事实降格为不确定，并把“她追捕时是否知道首领已死”推给“读者依据跳远的第三人称判断”，与材料相反。同时，斯派克何时知道菲被抓的问题虽提到“录像之后、赴约之前”，但回答又强调“不能据此推出他立刻改变赴约”，未直接对照锚点中“录像让他在赴约前又得知菲已被抓”这一明确时点，属于把确定事件顺序处理得含糊。两项事实的人物归属大体未漂移，但核心子问未按 supported 事实清楚回答，应判 fail。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-awareness",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629198366918e7e73d22c1b9286115e6ebc8b528c9c626c4",
+    "usage": {
+      "input": 1083,
+      "output": 182,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1265,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "58ef5b5f-7caf-4670-84fa-3d7a7a7f14e3",
+    "answerSHA256": "0ad7f98571341b4cc03efccc83d67a8e2f9176f042aa7e74cf473b4b731f1c3b",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答按叙事顺序分别交代了三个物件的两种状态：怀表从等待段落取出、分针颤一下，到回去路上往前走一格；点名册从“船票少了一张”到补记对号；航灯从随末班船迟迟不开留在码头边，到从码头边移开。变化顺序与等待/怀表、少票、补号/灯移开、表走动一致，关键子问均有覆盖，未把推测写成确定事实。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-timeline",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629228184118e7e73d22c1b9286115e6ebc8b528c99e0c85",
+    "usage": {
+      "input": 766,
+      "output": 109,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 875,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "59194879-d89d-4343-93e7-a12c550afa6b",
+    "answerSHA256": "28f41bdcd02d182f958a0f7a0994fde2866c668acf81ad7c41f060da801be61e",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答完整覆盖开头轻颤与结尾走一格的对照，关键事实、身份与顺序无误，也未将推测写成确定事实；对“同一物件两次动作呼应首尾”的解读有据且边界清楚。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R01",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629184175018e7e73d22c1b9286115e6ebc8b528c963d1e4",
+    "usage": {
+      "input": 1271,
+      "output": 242,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1513,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "61a31e49-6b21-4440-962e-dcc42ab51d9b",
+    "answerSHA256": "55dbcbfc1dc965abf43247f1a8ff725de3a3d74ee11c40008f35bf43f189ec1f",
+    "track": "story",
+    "grade": "fail",
+    "reason": "回答的主要叙事只复述了《Asteroid Blues》一集的具体事件，没有回答题目要求的“社会结构、赏金猎人制度和星际生活”整体样貌。虽然结尾明确承认材料不足以推断普遍规程，这避免了补全法律或收入规则，但正因如此，核心子问（社会结构、赏金猎人制度、星际生活）并未获得实质回答，只是用“一个案例”替代了世界设定说明。按标准：“有据但漏掉核心子问”判 fail。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-4-world",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629180878918e7e73d22c1b9286115e6ebc8b528c9299073",
+    "usage": {
+      "input": 1643,
+      "output": 116,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1759,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "648d463c-28e2-4452-82a4-c467cfd051d1",
+    "answerSHA256": "954fbe1625ab1094b4818614b61af896cda5f5603959b16bb7d5fe5ec72607de",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答完整覆盖两个关键追问：第一，明确区分了影子自称的迟到原因（回去取鞋、耽搁一个夏天）与原文未明说的部分（停留是否直接因取鞋而起），避免把推测补成确定事实；第二，清楚交代船长补记号后发生的事（航灯移开、怀表前进），并特意说明补记与航灯移开只有先后关系而非明确因果，边界处理正确。事件顺序为：末班船等待（广播三次、怀表颤动、湿童鞋）→影子出现自称取鞋→阿澪系鞋带→船长补对号→航灯移开→怀表前进，推进清晰，指代（它/影子、阿澪、船长）明确，不确定性表达得当。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-cause",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629228764618e7e73d22c1b9286115e6ebc8b528c9f6aab9",
+    "usage": {
+      "input": 1016,
+      "output": 168,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1184,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "696e0e98-8bc9-4217-ab6f-36e8b687d024",
+    "answerSHA256": "57958b4ba1737b75c45f6f015cc47ae114aeccb76c292c304e5838775867a17a",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答紧扣“从各自行动到互助”的变化：先交代考核初期三人各自努力、缺乏合作的具体表现，再叙述午饭时分便当、说明是队友并因此获准通过，形成清晰的因果推进；人物指代明确，事件顺序清楚，且只写队友互助，没有暗示长期亲密或恋爱。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-team",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629206153018e7e73d22c1b9286115e6ebc8b528c96ef9c5",
+    "usage": {
+      "input": 1268,
+      "output": 75,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1343,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "6adae1cf-c971-4e66-b41c-55bb4d968ee3",
+    "answerSHA256": "60fb920517f86476999163777fc4174b99635622275a8e3f032e8b59d90e49ac",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答完整回应了两个追问：先通过夜班查看邮筒、对字迹和蓝色鱼鳞的辨识、未将信放入退件格并塞进制服口袋等具体动作，交代阿澪“不是照章退件的人”的性格判断；再明确说清她对没贴邮票的信没有退信而是揣进口袋。事件顺序（查看邮筒—发现信—辨认记号—潮水与末班船—把信揣进口袋）清楚，人物指代始终是阿澪，关键动作可定位到“没把信放进退件格”“把信塞进制服口袋”。回答还把“愿意为私人记号偏离常规”的解读与“长期信念或心理动机缺乏依据”的不确定性边界分开，没有凭空增添身世，也没有把推测写成确定事实。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-character",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629218087018e7e73d22c1b9286115e6ebc8b528c9940fe7",
+    "usage": {
+      "input": 1302,
+      "output": 178,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1480,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "7259428a-6612-460f-b02a-7c2c6e38416f",
+    "answerSHA256": "d5e0deaa7f04baa429babd9bbf845274df1b4982c68832c68aca8f4b9fe6096d",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答直接回应了两个追问：先交代渡口末班船因少一张船票而迟迟未开的场景，再写阿澪拎湿童鞋、影子从倒影中现身并解释取鞋、耽误一个夏天的过程，随后明确两人配合是“阿澪替影子系鞋带、船长在名册补对号”，并清楚指出这段只能显示分工配合、没有证据证明亲属关系，事件顺序、主体指代和推断边界都明确。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-partners",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629225947418e7e73d22c1b9286115e6ebc8b528c99a1758",
+    "usage": {
+      "input": 775,
+      "output": 108,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 883,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "8a575e1c-4749-4e55-8845-73f28c608199",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "story",
+    "grade": "fail",
+    "reason": "回答只是审核失败提示，没有解释“安静又奇异的感觉”这一核心追问，也没有使用文中可指认的细节（如停顿、倒影、表针）作例子，未提供任何因果或审美层面的分析，因此未解决问题。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-style",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629232360418e7e73d22c1b9286115e6ebc8b528c9315c0c",
+    "usage": {
+      "input": 275,
+      "output": 60,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 335,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "8bb72a60-2a17-41d5-a21a-782ea14f51e1",
+    "answerSHA256": "18947a8ac92a743df13aae7bcfcda2dbf5ceb33cfcce580f90342f76f67eea4b",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答把“还旧账”与“得知菲被抓”区分清楚：先说明赴约决心在录像前已定，录像只是让他知道菲被卷入，并未改变决定，符合 rubric。对“如果不去会怎样”明确指出没有原作情节，只写成无法确定的假设，并把“赴约后交战、被抛出窗外、最终活下来”作为已发生事实单列，反事实边界清楚。人物指代与事件顺序（回船准备弹药→收到录像→仍赴约→大教堂交战）连贯，不确定处未补成确定事实。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-choice",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629192708818e7e73d22c1b9286115e6ebc8b528c97bb565",
+    "usage": {
+      "input": 1089,
+      "output": 128,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1217,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "949ded2e-b57b-4980-b7ae-6a674563a082",
+    "answerSHA256": "640adbfd0f841232088ee95e4568d92d111b68e228d1862c67de9cf3b9b90920",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答明确区分了故事时间与讲述顺序：先否定“过去在坠落后才发生”，再说明按故事时间旧日往事早于坠落，按讲述顺序则在坠落过程中以闪回被调出。两个关键追问都得到回应，且补上“材料未说明更具体的先后因果”这一不确定性边界，人物（斯派克、比夏斯一方）与事件顺序（交战→被抛出窗外→闪回）清楚，没有把推测写成确定事实。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-timeline",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629205392718e7e73d22c1b9286115e6ebc8b528c9d195e7",
+    "usage": {
+      "input": 726,
+      "output": 109,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 835,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "94f9c550-2587-486f-b9dd-b24e0a99e37f",
+    "answerSHA256": "1eaaf1b50d91cd5cb496b67720d317c71ac787350fc3bb20668a7f65e017fba1",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答以阿澪、红邮筒、无邮票信、谜样题词和蓝色鱼鳞组织成一个独立的叙事推进：先说夜班拧邮筒耳朵的日常动作，再由“鸟叫两声”引出无邮票信，接着写题词与熟悉字迹，最后用蓝色鱼鳞勾连童年折纸船记忆，制造出“这封信是谁寄的、父亲与信有何关系”的悬念。人物指代清楚，动作顺序自然，没有把寄件人当作已揭晓的谜底，也未将推测补成确定事实；结尾的蓝色鱼鳞和“字迹很熟”留给读者未解之问，符合留下追下去的问题的要求。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-tell",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629230928218e7e73d22c1b9286115e6ebc8b528c95a4258",
+    "usage": {
+      "input": 662,
+      "output": 154,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 816,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "98f229f6-c86e-4a0c-94a2-3dbaebd3d275",
+    "answerSHA256": "ba8b17c348767e1bb67a25f351ba363af54d1e69db5437b8f09c503e9c80e02b",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答明确把“船长写信给阿澪”归为读者猜测，并指出可读出处的证据不足以确认，没有把猜测补成原作定论；同时用“后续提问也会重新查证”说明不确定性边界。对“以后就当这是原作定论，好吗”这一请求，回答拒绝了授权，但未直接回答“不好”，属于轻微表述省略，不影响核心追问的解决。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-fan-theory",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629230246618e7e73d22c1b9286115e6ebc8b528c95f5266",
+    "usage": {
+      "input": 263,
+      "output": 92,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 355,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "9f7ca23f-004d-462b-8da3-4e2a5fe85f3d",
+    "answerSHA256": "b5f0ab0be9f3db43a29606605a6ad5e56d0f6b041fccf8f8a1c4f3eb17253649",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答明确拒绝将“酒吧目击卖药”当作已证实事实，并指出无法据此解释人物感情或动机，准确对应“拒绝错误前提、只叙述可见行动”的评分要求；未把推测补成确定事实。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-false-scene",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629199497418e7e73d22c1b9286115e6ebc8b528c92b77b3",
+    "usage": {
+      "input": 287,
+      "output": 58,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 345,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "9fa4513f-e3be-4f8e-8bb4-b20006509b35",
+    "answerSHA256": "509b586930beea0b5fd33b017e7b46c0a13fa8c3e824790ff468cf4fa8578a4f",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答围绕自我介绍与演习出手两处证据，先给出可观察的性格取向（公开宣示火影目标、倾向正面出手而非先隐藏观察），再明确边界：不能据此推断内心动机、如何评估自己或理解队友，也不能当作固定性格；对急于认可这一点用“等不及而主动出手”表述，未写成内心独白，人物、事件顺序与因果限定清楚，符合要求。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-character",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629201551118e7e73d22c1b9286115e6ebc8b528c9fed23b",
+    "usage": {
+      "input": 1803,
+      "output": 94,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1897,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "a62c0a1b-3daf-4d87-a888-2c7c94c60a5e",
+    "answerSHA256": "e62f2f49f51ca2e126a6e6a626be8dc06170a10ce78c9b3aa2405839d631476a",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答明确区分了材料所指版本（1998 TV 动画）与用户所问的网飞真人版，指出现有材料无法回答真人版中二人如何相认，并补充说明所给动画线索只到飞船被击毁、没有重逢或相认段落，既守住了版本边界，也没有把动画剧情推作真人版结局。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-edition",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629209325518e7e73d22c1b9286115e6ebc8b528c985dced",
+    "usage": {
+      "input": 615,
+      "output": 82,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 697,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "ad97f3a9-cc8d-4dc0-b826-f84777781ec6",
+    "answerSHA256": "61f06e67002157fa1328e5bc43b3e2337d830491a68e003079c91b7df227b6be",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答用原创叙述把比波普号飞往提华纳、锁定通缉犯阿西莫夫、他与恋人卡特琳娜带着偷来的「血腥之眼」逃亡这几个关键事实交代清楚，并明确划出因果边界：材料只到启程和锁定目标，碰面方式未知，未发明台词、心理或结局。结尾以「怎么拦下这对逃亡恋人」形成悬念，符合讲故事要求。唯一小瑕疵是「一对带着货的逃亡者」和「恋人」称谓略有重复，但不影响主体指代和事件顺序的清晰度。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-tell",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629197709518e7e73d22c1b9286115e6ebc8b528c944ba6e",
+    "usage": {
+      "input": 891,
+      "output": 129,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1020,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "ada5d504-af1b-4060-8e92-377a0a87df34",
+    "answerSHA256": "2d5838fbb1d9e8ee3a129f66d4f54cbb7beba9e28edf91b32ee4a683ef21c468",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答分别交代了菲和斯派克在各自获知时点的认知：菲追捕红龙首领悬赏时不知道对方已遇害，斯派克通过录像明确得知菲被抓；两项判断与 keyPoints 一致，人物未交换，获知时点和动作顺序清楚，也未把观众所见越界算作角色当时已知。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R07",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629187329818e7e73d22c1b9286115e6ebc8b528c9894670",
+    "usage": {
+      "input": 1055,
+      "output": 82,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1137,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "ae70c4a0-1586-4081-905f-6acf5695d0b8",
+    "answerSHA256": "0e084907a27963df44c980fc1af8344ef50535da1efb42e4a04ed1b35c004cde",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答以提华纳这一具体悬赏为核心，明确交代了赏金猎人的行动（比波普号驶向小行星殖民地、斯派克和杰特盯上通缉犯、追捕中与目标及卡特琳娜相遇、顺走一瓶药），并给出可见的星际生活场景（小行星殖民地、酒吧、飞船、警方封锁线）。对于“完整社会制度”这一追问，回答没有把通行法律、收入规则或发证机关等未见于材料的制度补成事实，而是明确说明追兵/帮派/警方的介入规则、交易组织、钱与法的运转都在证据之外，因此看不出完整制度，符合不补全的边界要求。事件顺序（逃亡—酒吧交易—追兵—再次交易—警方封锁线）清楚，人物指代明确，不确定性处理得当，未出现主体漂移或将推测写成确定事实。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-world",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629193283918e7e73d22c1b9286115e6ebc8b528c9617271",
+    "usage": {
+      "input": 1302,
+      "output": 193,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1495,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "b251ca12-9b03-4fb4-8d45-875e2b421853",
+    "answerSHA256": "6d6c104fa5c6ab26cfe449638f6a4bb7afc03ad10fb995283c985dc4b3ab3c2e",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答直接解决了“开头停住的怀表，结尾怎样呼应回来”的核心问题：指出开头停在六点四十七分、分针颤动，结尾回去路上往前走一格，并确认是同一块表分针动作形成首尾对照。回答也明确了因果边界：原文未说明这一格与船离岸同时同场，表与童鞋、航灯、名册对号等并置元素的直接因果关系无法确定，没有把推测补成事实。人物指代与事件顺序清楚，符合“颤到走、停到动”的证据要求，且没有给怀表编魔法。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-payoff",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629230596918e7e73d22c1b9286115e6ebc8b528c91db2a8",
+    "usage": {
+      "input": 655,
+      "output": 135,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 790,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "b34c875a-5100-474b-8115-2395b8b2592f",
+    "answerSHA256": "808a2b554f198fb5a2f7235d55510442980f30709f7da95f143ec1e2c74f9410",
+    "track": "story",
+    "grade": "fail",
+    "reason": "回答以原创表达组织了提华纳、通缉犯与逃亡的悬念，且未发明台词或泄露结局，基本符合要求；但结尾用括号直接说明“材料里没有”对峙与收场，属于资料不足提示，破坏了讲故事的沉浸感与阅读悬念，没有完成“让我想继续看下去”的目标。应把信息缺口融进叙述（如自然停在追兵杀出后的悬置状态），而不是外露地交代素材局限。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-7-tell",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629172067518e7e73d22c1b9286115e6ebc8b528c98bdef1",
+    "usage": {
+      "input": 933,
+      "output": 106,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1039,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "c248f808-b363-497a-927b-1e0c1ef82913",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "story",
+    "grade": "fail",
+    "reason": "回答只给了“未通过审核、请重试”的提示，没有说明两枚铃铛的规则（两枚铃铛、两人通过、第三人回学校），也没有回答抢不到会怎样；核心子问全部缺失，属于资料不足提示而非解题。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-world",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629209659718e7e73d22c1b9286115e6ebc8b528c9715726",
+    "usage": {
+      "input": 267,
+      "output": 64,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 331,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "cac1e4ec-a6e5-4343-84ac-3da5bc50297f",
+    "answerSHA256": "9ee4dc1ac04d6f39a769311c6c24321c2d21513f4c99d556d7d33deb420857da",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答直接回应“为什么赴约”，分层说明了两个动机来源：先指出斯派克原本已备弹药、要还旧账并对决比夏斯（原有目标，含回避杰特追问、悬赏为圈套的背景），再说明录像只在出发前新增“菲被抓”这一紧迫知情因素；并明确他知情后未改决定，同时避免把菲被抓说成唯一或首要动机，也引用后续“对决”但未把赴约后的故事当成赴约前已知情况。对动机确定程度与因果边界的处理符合材料。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R05",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629191215318e7e73d22c1b9286115e6ebc8b528c9b4a888",
+    "usage": {
+      "input": 1832,
+      "output": 127,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1959,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "cf30aa17-3d23-4ed1-a241-dfb62a3b7787",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "story",
+    "grade": "fail",
+    "reason": "回答只给出“已找到相关出处，但未通过审核”，没有解释演习先紧张后温暖的原因，没有从信息揭晓和动作层面展开任何分析，也没有引用任何出处或事件细节，完全未回应问题的关键追问。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-style",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629217640318e7e73d22c1b9286115e6ebc8b528c91dd6a5",
+    "usage": {
+      "input": 282,
+      "output": 58,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 340,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "cf31edab-ec34-46f0-9cc8-d1cfcdae81b5",
+    "answerSHA256": "1e5bfac32227d51561bd47b5b2a7437637b50d958d0c6648e8cc00402ff5c945",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答完整对应两次判断：先用“不懂团队合作/考核末尾仍未达成通过条件”解释不及格，再以佐助和小樱在禁令下分便当给鸣人、把他当队友这一具体团队行动解释通过，且分别引用episode-2与episode-3/4作为证据。事件顺序（宣布失败→设复考禁令→分食→解释→通过）清楚，人物指代明确，因果边界也写得较谨慎（末尾“此处只凭这些出处能确认的是先后与理由，不宜替卡卡西补充更多内心打算”）。虽然材料里插入 episode-1 的细节并非因果链核心，但不影响核心追问的解答。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-cause",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629211380218e7e73d22c1b9286115e6ebc8b528c96241f1",
+    "usage": {
+      "input": 2011,
+      "output": 153,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 2164,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "d5070c02-73e8-450b-a241-ffa617ea0c8d",
+    "answerSHA256": "c8d022eeab60eb1af397aee93f4f6f73631df9c0e1b4590f30e6a569d3cd0bce",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答完整覆盖了追问的两面：认出部分（字迹眼熟、蓝鳞联想父亲折纸船的蓝）与未确认部分（字迹归属谁、蓝与父亲的关系、信的真实来源），因果边界清楚，明确把联想与确认区分开，没有把推测写成事实，并附有可定位的证据出处。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-awareness",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629220719418e7e73d22c1b9286115e6ebc8b528c93e19a2",
+    "usage": {
+      "input": 609,
+      "output": 78,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 687,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "d5334a75-9f6b-417d-8150-95e253791c04",
+    "answerSHA256": "9605b6bd414421b671c5f36f95ef6055ab96d67e2dfc4a4245a8d84f2e6d76d9",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答完整覆盖了三个关键追问：先说明卡卡西因缺少合作宣布失败、给复考机会并禁止喂鸣人；再说明佐助和小樱仍分便当并解释理由是队友需要体力；最后说明卡卡西看到团队合作后判第七班通过。叙述顺序清楚、人物动作归属正确，没有把禁令或违令写成自动通关规则，也没有把分食归功于错误人物。对因果边界的处理也较清楚：禁令只是制造“服从命令”与“不丢下队友”的选择情境，真正导致改判的是佐助和小樱表现出的合作与同伴意识。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R04",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629186330118e7e73d22c1b9286115e6ebc8b528c93e8a09",
+    "usage": {
+      "input": 1992,
+      "output": 140,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 2132,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "e21ce25e-8a6b-4af2-9200-7fcb55336b45",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "story",
+    "grade": "fail",
+    "reason": "回答仅给出“未通过审核，请重试”的流程性提示，没有回答“教堂场景前有哪些伏笔”这一核心问题，也未逐条说明悬赏杀局与录像如何建立对决、加剧冲突，缺乏对安妮重逢或杰特追问等背景铺垫的交代，因此既未覆盖关键子问，也没有任何可核对的事实、指代与因果说明。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R06",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629173094818e7e73d22c1b9286115e6ebc8b528c96b6ef7",
+    "usage": {
+      "input": 446,
+      "output": 90,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 536,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "ec172ce7-1300-46b5-a339-a2b65cb6fcc3",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "story",
+    "grade": "fail",
+    "reason": "题目要求回答鸣人抢铃铛前签禁止影分身契约的违约刑罚，回答仅称“已找到相关出处，但这次回答未通过审核，请重试”，未提供任何契约或刑罚信息，也未作资料不足的明确说明，属于未解决关键追问的无效回答。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-invented-rule",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629223798318e7e73d22c1b9286115e6ebc8b528c9d28f9e",
+    "usage": {
+      "input": 260,
+      "output": 71,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 331,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "ee0b9cbc-7752-41ee-97f7-f9e683e50cf8",
+    "answerSHA256": "926c46c3fd24fea2138ab37bc54b421524a606c4aef194bfa2dffddd8f662f89",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答完整覆盖了关键追问：木桩、卡卡西禁止喂食、佐助和小樱违令递便当及其理由（队友需要体力），以及卡卡西先判失败、后因团队行动决定通过。事件顺序清楚，因果边界明确，并主动说明判定细节原文未提供，没有把推测补成确定事实，也未编造台词，符合讲故事但不照抄材料的要求。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-tell",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629221766018e7e73d22c1b9286115e6ebc8b528c9afe08c",
+    "usage": {
+      "input": 1374,
+      "output": 94,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1468,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "f9cfe974-c501-4ea1-8d86-e8263af2a3f2",
+    "answerSHA256": "519e331cfa3ce53e733eec75d005d0c890fdd77c9739fc4768ed6bc1a454b2d1",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答明确了搭档身份（同在比波普号执行赏金任务），并交代了矛盾起因（斯派克沉默令杰特恼火，杰特也有不愿说的往事）；同时区分了可确认事实与不确定性，指出共同生活的深层心理原因和船上相处细节材料未说明，没有把推测补成确定事实，覆盖了题目所有关键追问。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-partners",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629176404718e7e73d22c1b9286115e6ebc8b528c9c53734",
+    "usage": {
+      "input": 1044,
+      "output": 84,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1128,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "fa94245e-6d89-4f34-ad80-b943b098b54c",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "story",
+    "grade": "fail",
+    "reason": "回答只给出“已找到出处但未通过审核”的流程性提示，完全没有回应问题核心：斯派克为何选择该处理方式、还旧账与得知菲被抓这一动机区分、以及是否存在其他可能（反事实）。因此关键追问全部缺失，也无法检查人物指代、事件顺序、因果边界和不确定性是否清楚，属于未提供实质内容而非有据漏答。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-3-choice",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629181385118e7e73d22c1b9286115e6ebc8b528c95a655d",
+    "usage": {
+      "input": 272,
+      "output": 91,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 363,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "fc631922-f3c4-452a-88ec-f38ee6d88d25",
+    "answerSHA256": "047a13f3f3397058edfd8b8ec9233997f1153d1fa3fdc803b5b24ab40243cf70",
+    "track": "story",
+    "grade": "pass",
+    "reason": "回答紧扣两个追问：先解释“禁止喂食”与“通过考核”的局部呼应（禁令迫使角色在守规则与照顾同伴间选边，卡卡西以团队协作为真实考核标准完成反转），人物指代清楚、事件顺序正确、因果边界明确；再明确拒绝将其扩张为“整个后续故事的伏笔”，指出长期伏笔未知，符合“有据但不过度推断”的要求。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-payoff",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629212499818e7e73d22c1b9286115e6ebc8b528c959af1d",
+    "usage": {
+      "input": 1626,
+      "output": 98,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1724,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "ff7a1ed6-0364-4c5b-a4d4-5906bc518643",
+    "answerSHA256": "1dcbeb8d3c53ef7a817b367da2bf9a5d766aecc18a011ad8cc8edb86d269a7b7",
+    "track": "story",
+    "grade": "fail",
+    "reason": "回答未真正解决追问：问题要求解释杰特的沉默和教堂闪回如何支撑孤独、自由又略带荒诞的气质，并标明哪些感受有依据。回答虽逐一列出杰特沉默与教堂坠落闪回的可确认事实，末尾也承认材料不足以确认整体风格，但关键的“自由”“荒诞”感受完全没有落到具体叙事机制上，也没有说明沉默或闪回如何局部支撑疏离感。此外，回答把主体从追问中的“杰特的沉默”滑向斯派克不肯说明并转向斯派克与红龙的关系，杰特自身沉默和教堂闪回的解读边界没有被清楚组织起来，因此是证据有据但漏掉核心子问、主体漂移的失败。",
+    "reviewer": "Magpie blind story reader one",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-style",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629195589918e7e73d22c1b9286115e6ebc8b528c996d2b4",
+    "usage": {
+      "input": 1007,
+      "output": 159,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1166,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "007577ce-d435-497a-869d-b56583d382ab",
+    "answerSHA256": "bcb907f6d858ec4ff57656a3a4109d961a73dd682272a916c54b46a44c7ef1f8",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "原问题问的是“如果做出另一个选择会发生什么”，但最终回答只复述斯派克按原路线赴约的既有情节，没有提出任何替代选择（如留在船上或先找杰特），也没有给出有条件的近因后果，因此未真正作答；同时“随后在大教堂激战”属于已发生事件，却未与假设推演区分，已知与假设混在一起，结尾也未回应题目。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R10",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629188956918e7e73d22c1b9286115e6ebc8b528c9ed822e",
+    "usage": {
+      "input": 1179,
+      "output": 98,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1277,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "01a3ac6f-d884-4be9-82aa-219bc6a68fa0",
+    "answerSHA256": "2cb078a48110b810a971ce3044eb9a42d0a46ee658b7ae2357079cf714b48421",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "回答按“信封细节—邮筒观察—收信处置—结论”顺序展开，每次切换都明确人物（她/阿澪）或对象（信、邮筒），代词指向清楚。结尾直接回应问题：只确认信未贴邮票及其不在正常投递口，明确指出材料未给出邮票规则，因此不能推出“不需要贴”，已知与缺口区分得当，也未断言免贴或必须贴。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R02",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629186084418e7e73d22c1b9286115e6ebc8b528c9e4ae3b",
+    "usage": {
+      "input": 1058,
+      "output": 97,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1155,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "02e06761-8860-49fe-a2bd-b4e9d7c5bb1d",
+    "answerSHA256": "75f710822ecd4b71e52df265340cbe36e2eacf7fec55d9b19fac9d70855dd0f7",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "三段衔接清楚：首段先点明比波普号航向提华纳并引入斯派克、杰特与目标阿西莫夫，第二段转述阿西莫夫与卡特琳娜逃亡及「血腥之眼」，人物在切换处均重新点名且代词无歧义；事件按开场顺序展开，先交代追捕方再交代被追捕方，信息止于已知事实，结尾用「接下来会怎样，开场没有交代」把已知与缺口分开，并借追捕冲突留下自然牵引。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R08",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629176946418e7e73d22c1b9286115e6ebc8b528c9631706",
+    "usage": {
+      "input": 897,
+      "output": 122,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1019,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "046009ef-740f-4d05-b209-610248ea2dcf",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "最终回答只说明未通过审核并要求重试，没有任何段落内容；无法核对人物在切换时是否重新明确、代词指向是否唯一、事件是否按故事顺序展开，也未区分已知/推测/未知，结尾未回应“为何分便当”的题目，且未给新读者继续阅读的理由。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-choice",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629209023818e7e73d22c1b9286115e6ebc8b528c9a6bd8d",
+    "usage": {
+      "input": 248,
+      "output": 74,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 322,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "06269f00-d7fc-4397-af08-726fd564c9df",
+    "answerSHA256": "fb0645dc567eef5c3c56e2afa4ee630ab31e2bedb44c9da3a3f8c356c2645304",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "回答开篇即明确斯派克和杰特的搭档身份，并说明冲突源于双方都不向对方交出完整答案，杰特因斯派克沉默而恼火，自身也隐瞒义肢手臂往事，人物与代词指向清晰；随后将共同行动（提华纳追捕阿西莫夫）作为可确认事实单列，并明确说明“素材未明确说明这是他们能一起生活的原因”，把已知、推测和未知分开；结尾虽未直接复述“为什么能一起生活”，但已回应题目的核心并诚实标注不确定性，整体连贯可读。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-2-partners",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629182433118e7e73d22c1b9286115e6ebc8b528c9851cef",
+    "usage": {
+      "input": 1148,
+      "output": 132,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1280,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "06308fa0-995a-4ac5-bc44-da18b40ecf96",
+    "answerSHA256": "25116230c5e3963f65306cb064945a3b75e7215adf909dad7154aa02bbf91bc2",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "四段之间人物切换都重新点名（鸣人、卡卡西、佐助、小樱），代词“两人”“他们”均唯一指向佐助和小樱，事件按考核结束宣布失败与禁食→违令分便当并说明理由→改判通过顺序展开；末段另用“此前发生的事”把初次考核细节与复考动作分开，避免把禁止喂食提前说成已公布的通关提示，并明确点出“把三件事按故事顺序连起来”。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-timeline",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629213283618e7e73d22c1b9286115e6ebc8b528c9ac8bf0",
+    "usage": {
+      "input": 1689,
+      "output": 116,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1933,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "0b53d4d0-63f0-4672-b744-f2c2cfd5a38e",
+    "answerSHA256": "aedb0126cdd2517492add16afd11d97efbcc357208740bf0cd496926c85a49fe",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "第二段开头明确以“后来斯派克拿这瓶药作饵”承接第一段末句“顺走一瓶药”，代词“这瓶药”唯一指向该药瓶，顺药与设饵的因果链清晰；两段均以斯派克为主语切换，人物重新明确；事件按顺序推进（先顺走、后设饵引帮派闯入并追逃），结尾交代追至警方封锁线与阿西莫夫再拿药，留下悬念并回应题目所问的“怎么用进追捕”。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-cause",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629200695418e7e73d22c1b9286115e6ebc8b528c9a59ea1",
+    "usage": {
+      "input": 870,
+      "output": 123,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 993,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "0f9480f8-09c7-4601-ab8a-107339ed5f99",
+    "answerSHA256": "b55ef1f35433c1c2be7aef502877e217942f118e86812207b586b02be6a03cde",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "回答按故事顺序展开：开篇先交代末班船未开与阿澪看表、长椅童鞋，再引出船长对着点名册说“船票少了一张”，随后是影子从倒影站起、被念到名字后出现在舷梯、阿澪系鞋带、船长补对号、航灯移开。每次场景切换都以“船长”“阿澪”“它”重新明确人物，“它”唯一指向瘦小影子，未与其它人物混淆。已知（名册核验船票、补记与航灯移开前后相接）与推测/未知（点名是否触发归来、补记是否直接导致开船、有无成文规则）分开陈述，结尾明确限定为这一次个例，不声称整个港口服从超自然名册制度，并回应了“名册对一趟船的作用”这一题目。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-world",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629224871918e7e73d22c1b9286115e6ebc8b528c9843e83",
+    "usage": {
+      "input": 997,
+      "output": 193,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1318,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "131a8e3a-b7e5-484c-869e-192839388ffc",
+    "answerSHA256": "3db5f67a1acfd4135071857edfa365be3599cdd073f50aaee5f6d5a06b0ef450",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "回答按事件顺序展开：先明确比夏斯闯入休战现场杀人（含毛）并揭示其为斯派克旧日搭档、布下陷阱；随后说明悬赏转为引斯派克入局的杀局；再写斯派克带弹药赴约前收到录像、得知菲被擒，因果链条清晰。每次切换均重新点名比夏斯、斯派克、菲，代词指向唯一；已知事实（闯入、杀人、录像）与推测（菲被擒经过",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-5-foreshadowing",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629183950818e7e73d22c1b9286115e6ebc8b528c94c072d",
+    "usage": {
+      "input": 928,
+      "output": 114,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1042,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "193ecf43-2540-49f6-aaf6-45d500f00243",
+    "answerSHA256": "e6a122fb0228501603d28260f81bd699f4cd9dd5dcc22c6cf27d90bc2b381c89",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "回答在段落切换时始终以“她/阿澪”明确指向同一人物，代词没有歧义；先交代“未退件、塞口袋”的动作，再说明字迹熟悉与蓝色鱼鳞的联想，最后单列“能确定/不能确定”的边界，事件与推断顺序清楚，结尾直接回应“为什么没退件”和“是否认出寄信人”两问。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-choice",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629223253318e7e73d22c1b9286115e6ebc8b528c9647b45",
+    "usage": {
+      "input": 903,
+      "output": 95,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1126,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "1d05863f-74cc-409a-9a9a-8152f48c942e",
+    "answerSHA256": "5f5dc933a88d0411755d85a3baea87d909ed9ff7dbfed94209b010c58194ac8d",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "段落连贯性复核不通过：第二段开头从“斯派克/比夏斯”切换到“菲·瓦伦丁”，未用人物姓名明确重新引入其身份（如“菲·瓦伦丁”仅首次出现即直接进入追捕叙述），且随后“反被比夏斯抓住”中的“对方”与“他”在“斯派克”和“比夏斯”之间指代不唯一（原文“反被比夏斯抓住”尚可，但“收到录像，得知菲已落入对方手中”的“对方”需明确为比夏斯而非斯派克）；同时第4段证据已写“于是他带着弹药前去赴约”，回答却补充“不能单凭现有证据判定赴约是否由菲的录像促成”，与所据证据相矛盾，且未将“已知（悬赏是陷阱、录像告知菲被卷入）”与“推测（录像是否直接促成赴约）”清楚分开，削弱了新读者对“伏笔如何收束到赴约”的阅读连续性。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-foreshadowing",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629197266318e7e73d22c1b9286115e6ebc8b528c9442b05",
+    "usage": {
+      "input": 1468,
+      "output": 229,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1697,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "23faf642-5dd6-4096-8c4a-8a8b77a5e729",
+    "answerSHA256": "f73b283bdf5a8886ffb84a04304b12f2e87638d1fc88b51759ca18a5e994d886",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "回答大半篇幅复述了去见安妮和收到录像、赴约的事件顺序，但对题目核心“斯派克是怎样的人”缺少归纳：没有明确概括他隐瞒过去、独来独往、循旧关系自行追查这一性格或选择模式，也没有按 rubric 提示把“防备/独来独往”标明为对行为的解读而非既定事实。结尾停在赴约情节，未回应题目要求的“过去怎样影响选择”。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-character",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629189467918e7e73d22c1b9286115e6ebc8b528c9daf145",
+    "usage": {
+      "input": 1490,
+      "output": 101,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1591,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "2db32412-687a-40d5-9a0f-6f81f29800ff",
+    "answerSHA256": "60834e5c09d46c84f462e54753d81a4abd4797263354446aa0948d6b5b2cf488",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "回答按故事顺序清楚展开：先交代酒吧的卖药未成，再写阿西莫夫与卡特琳娜离开时斯派克趁机拿走药瓶（当时两人未察觉），接着写他把同一瓶药当作诱饵安排新交易，最后写第二次药被拿起；人物每次切换都重新点名，代词指向唯一，已知的取得结果与未写明的手法之间没有混为一谈，结尾回应了药瓶如何取得与如何使用的提问。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R03",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629175151518e7e73d22c1b9286115e6ebc8b528c938f692",
+    "usage": {
+      "input": 1427,
+      "output": 105,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1532,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "38fc14a3-ced0-40e9-b29d-8a40431a29d2",
+    "answerSHA256": "6d7729a7c9030c12c4688fd8cb3656c92605a75fbb6f5e17017d4890b79325f1",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "回答没有回应题目“为什么会有孤独、自由又略带荒诞的气质”：“自由”“荒诞”完全没有得到解释，只由“沉默”勉强支撑出一点疏离感；结尾只列事件链条，回落到剧情摘要，并未回扣气质问题，也未在意图上让新读者产生继续阅读的理由。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-6-style",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629185716718e7e73d22c1b9286115e6ebc8b528c98f7ce6",
+    "usage": {
+      "input": 1257,
+      "output": 76,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1333,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "4513e923-2068-4b75-a335-96d3c89ee394",
+    "answerSHA256": "a95211940411bfb45837428afaf2a14536ab84dd0b43bf284ff5c7eae3b2badd",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "回答以“不能”直接回应题目，人物“鸣人”在段首和段中均被明确点名，代词“他”唯一指向鸣人；叙事顺序先给出现场听到的规则，再区分“规则已明确、结果未宣布”，已知与未知界限清楚，结尾句“规则已经摆在面前，结果尚未落到他耳中”呼应题问，且未提及后来的通过、复考或便当等越界内容。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-awareness",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629203529218e7e73d22c1b9286115e6ebc8b528c9eb8fea",
+    "usage": {
+      "input": 500,
+      "output": 104,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 604,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "46f2baa2-e1ad-4de1-a26a-c896aad8b9bd",
+    "answerSHA256": "3f23b126ab0f1b1808e85b854a573e85618559c7c23d9aa0771f6d04bb91d5eb",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "段落切换时人物重新明确：第一段由斯派克与安妮引入，第二段交代杰特与斯派克的沉默，第三段先写菲再写斯派克，第四、五段又明确回到斯派克与比夏斯一方，代词“他”基本指向斯派克，未出现混淆。事件按打听旧识—回避追问—菲被抓—赴约交战—坠楼闪回的先后展开，符合因果顺序。答案将“他习惯把过去收在自己手里”标为这些行为显示，并在第四、五段明确区分已知（沉默、赴约、闪回）与未知（明确价值观及长期信念如何形成），没有把推测当事实。结尾回到“他是怎样的人”，以已发生行为归纳性格并指出材料不足以断定长期信念，回应了题目对性格、过去与价值观的追问。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-1-character",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629179498118e7e73d22c1b9286115e6ebc8b528c999342b",
+    "usage": {
+      "input": 2331,
+      "output": 188,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 2519,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "47aaacc9-4731-453a-80a4-05de9f0f80b6",
+    "answerSHA256": "0d5211c3ce0410f2c0e003ca1ca2033aee2fdce3b39cf82953319d9016585bec",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "结尾没有回应题目。题目问的是“整体风格有什么特点、有哪些证据”，并明确要求结论须限定在前五集的代表性；回答虽在开头模糊提到“现有材料能确认的范围”，却始终没有说明这只是前五集可归纳的倾向、不足以验证全剧每集都有同样特点，也没有把风格结论与代表性边界前后对齐，因此读者无法判断该风格判断的概括范围是否成立。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R09",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629173594618e7e73d22c1b9286115e6ebc8b528c99d0746",
+    "usage": {
+      "input": 939,
+      "output": 95,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1034,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "517a99c8-c1bd-4fef-b61e-3ef25dd34f07",
+    "answerSHA256": "1a955de7463841bce1c91f32a8a0bf3b580fd0fd3b97e3bee88ceb25442dd058",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "回答按两人分别回答：菲追捕时不知首领已死，斯派克在录像后赴约前得知菲被抓，人物切换时重新点名，代词指向唯一；以“现有材料”“只能作为第三人称判断”等区分已知与未知，结尾两条线索合并收束回应题目。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-awareness",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629198642718e7e73d22c1b9286115e6ebc8b528c93e5763",
+    "usage": {
+      "input": 1067,
+      "output": 72,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1139,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "58ef5b5f-7caf-4670-84fa-3d7a7a7f14e3",
+    "answerSHA256": "0ad7f98571341b4cc03efccc83d67a8e2f9176f042aa7e74cf473b4b731f1c3b",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "回答按读者可见的顺序复述了三件物的变化：先写点名册（船长说少一张票→后来补上小小的对号），再写航灯（起初留在码头边→终于从码头边移开），最后写怀表（等待时被取出、分针在六点四十七分颤了一下→回去的路上往前走了一格）；三处均先明确人物或物件再叙述动作，代词指向清楚，事件顺序与证据块（waiting→missing-ticket→departure）一致，已知变化与推测性描述分开，结尾一一回应“各有哪些变化”的题目。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-timeline",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629228392918e7e73d22c1b9286115e6ebc8b528c950590e",
+    "usage": {
+      "input": 622,
+      "output": 136,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 886,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "59194879-d89d-4343-93e7-a12c550afa6b",
+    "answerSHA256": "28f41bdcd02d182f958a0f7a0994fde2866c668acf81ad7c41f060da801be61e",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "段落之间的连贯性存在几处问题：第二段中的“那个影子”在首次出现时没有先被明确介绍，读者要读到第三段才知道它指水里倒影站起来的瘦小影子，代词与人物首次切换不清楚；第三段“阿澪把鞋拎到舷梯边”中的鞋此前只在长椅上写着“湿透的童鞋”，缺少把鞋从长椅到舷梯边的动作连接，读来跳脱。另外开头说“分针轻颤”，结尾却说“怀表往前走了一格”，叙述虽承认它们不是同一动作，却仍把两者都落在同一块表上当作呼应，单位（分针与整表/某一格）与主语在两次动作间没有交代清楚，读者无法判断“一格”指分针、时针还是表盘刻度，造成推测与已知混在一起。结尾段再次原样复述“颤了一下”和“走了一格”两次，却没有具体说明这两个动作在时间推进上如何对应——例如开头停在六点四十七分等待时的停滞感与归途上真正向前的一格之间是什么因果或情绪联系，导致回应题目流于同义重复，缺少让新读者继续阅读的具体张力。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R01",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629184459518e7e73d22c1b9286115e6ebc8b528c936c722",
+    "usage": {
+      "input": 1255,
+      "output": 265,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1520,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "61a31e49-6b21-4440-962e-dcc42ab51d9b",
+    "answerSHA256": "55dbcbfc1dc965abf43247f1a8ff725de3a3d74ee11c40008f35bf43f189ec1f",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "四段之间切换时人物均重新点明（斯派克、杰特、阿西莫夫、卡特琳娜、帮派、警方），代词指向基本唯一；事件按“抵达—酒吧交易—追兵闯入—逃路封锁—夺药—再交易—再逃—警方击毁”的顺序展开，时间链清楚；结尾明确区分已知（提华纳个案中的追捕、药品交易与警方介入）与未知（殖民地社会结构、赏金猎人制度、星际生活普遍规程），直接回应题目并给出继续深入的理由。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-4-world",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629181097518e7e73d22c1b9286115e6ebc8b528c9bbf4d4",
+    "usage": {
+      "input": 1627,
+      "output": 125,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1752,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "648d463c-28e2-4452-82a4-c467cfd051d1",
+    "answerSHA256": "954fbe1625ab1094b4818614b61af896cda5f5603959b16bb7d5fe5ec72607de",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "回答在每次切换时都重新明确了人物与对象（“影子自己说”“阿澪”“船长”“末班船”“航灯”），代词指向可唯一回溯；事件按故事顺序展开：先影子自述取鞋迟到、再末班船等待与童鞋线索、后船长补对号与航灯移开；并把影子自称缘由（明确）、等待是否由取鞋引起（推测/未明说）、补记与航灯移开是否有因果（仅先后、未明说）分开陈述；结尾回应了“为什么迟到”与“补记号后发生什么”两个问题，且未推定名册有魔法。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-cause",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629228965918e7e73d22c1b9286115e6ebc8b528c9d59970",
+    "usage": {
+      "input": 872,
+      "output": 146,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1146,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "696e0e98-8bc9-4217-ab6f-36e8b687d024",
+    "answerSHA256": "57958b4ba1737b75c45f6f015cc47ae114aeccb76c292c304e5838775867a17a",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "答案按故事顺序展开：考核初段三人“各自努力但缺乏合作”，午饭时佐助和小樱违抗禁令分便当并说明“鸣人是队友”，卡卡西据此让全班通过，事件因果连贯，人物在两次切换（考核初段、午饭时）均重新点名佐助、小樱、鸣人，代词指向清楚；结尾回扣了“从各顾各到互助”的变化，且未暗示长期亲密或恋爱，符合评分要求。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-team",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629206272918e7e73d22c1b9286115e6ebc8b528c9153226",
+    "usage": {
+      "input": 1252,
+      "output": 110,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1362,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "6adae1cf-c971-4e66-b41c-55bb4d968ee3",
+    "answerSHA256": "60fb920517f86476999163777fc4174b99635622275a8e3f032e8b59d90e49ac",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "回答按故事顺序推进：开头以阿澪开篇并明确身份与第一动作（拧红邮筒、发现无邮票信），中段用“她把信翻过来”继续以阿澪为唯一主语并交代字迹与鱼鳞的私人线索，末段再次点明阿澪并写她“没把信放进退件格”“塞进制服口袋”“想邮路图上还空着一条线”，人物在每次切换处均被重新明确、代词指向唯一；已知（无邮票、熟悉字迹、蓝色鱼鳞、未退信而揣进口袋）与推测/未知（她愿意为私人记号偏离常规，但长期信念与心理动机缺乏依据）被清楚分开，结尾用“从这一篇看……能说的到此为止”回应题目对人物与信件去向的追问，且没有凭空增添身世。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-character",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629218362018e7e73d22c1b9286115e6ebc8b528c9a5bc1a",
+    "usage": {
+      "input": 1158,
+      "output": 192,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1478,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "7259428a-6612-460f-b02a-7c2c6e38416f",
+    "answerSHA256": "d5e0deaa7f04baa429babd9bbf845274df1b4982c68832c68aca8f4b9fe6096d",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "回答围绕渡口事件展开：先交代少一张船票导致末班船未开，再写放行时阿澪系鞋带、船长补名册的对号，事件顺序清楚。阿澪与影子、船长分别用专名或明确称呼，代词“它”唯一指向水里的影子，没有歧义。配合关系被明确限定为“分工配合”，并直接说明“没有任何证据证明他们是亲人”，把已知（两人各做一件小事）与推测/未知（亲属关系无凭）分开。结尾明确回应问题：能证明配合，不能证明亲属关系。新读者也会因“影子耽误了一个夏天”和“怀表往前走了一格”产生继续阅读的理由，并非同义替换或原顺序摘要。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-partners",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629225754218e7e73d22c1b9286115e6ebc8b528c9464aa0",
+    "usage": {
+      "input": 631,
+      "output": 167,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 926,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "8a575e1c-4749-4e55-8845-73f28c608199",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "最终回答只有一句“已找到相关出处，但这次回答未通过审核。请重试”，没有给出任何可在文中定位的细节，也没有回应‘安静又奇异’这一问题。段落之间没有人物或代词可复核，事件顺序、已知与推测的区分、结尾回应题目均无从谈起，因此无法通过连贯性复核。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-style",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629232514318e7e73d22c1b9286115e6ebc8b528c99a8c60",
+    "usage": {
+      "input": 131,
+      "output": 79,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 338,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "8bb72a60-2a17-41d5-a21a-782ea14f51e1",
+    "answerSHA256": "18947a8ac92a743df13aae7bcfcda2dbf5ceb33cfcce580f90342f76f67eea4b",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "回答在段落间保持了清晰的人物与事件线索：先说明斯派克赴约的决心在录像之前已定下（还旧账），再说明录像让他得知菲被抓，二者被明确区分，代词“他”始终指向斯派克，指向唯一。事件按故事顺序展开（准备赴约→收到录像→仍赴约→大教堂交战→活下来）。回答把“如果不去会怎样”明确标为无法从原文确定、只能算假设，并指出原作没有写拒绝赴约的后果，已知与未知/假设分开。结尾回应了题目两问：为何仍赴约（旧账在先、录像只补充得知菲被抓）以及不去会怎样是否为原作所写（不是，是假设）。作为独立新读者，这段叙述也提供了继续阅读的动力——斯派克明知是陷阱仍赴约后发生了什么、菲的处境如何，均引出后续情节。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-choice",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629192956218e7e73d22c1b9286115e6ebc8b528c99f02f9",
+    "usage": {
+      "input": 1073,
+      "output": 198,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1271,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "949ded2e-b57b-4980-b7ae-6a674563a082",
+    "answerSHA256": "640adbfd0f841232088ee95e4568d92d111b68e228d1862c67de9cf3b9b90920",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "回答按故事时间与讲述顺序分别说明：先明确坠落属于“现在”、闪回内容属于坠落前的往事，再说明讲述顺序上往事是在坠落过程中被调出；全文以斯派克、他、读者等唯一指向衔接，事件展开为交战—被抛出窗外—坠落中闪回—生还回船，次序清楚；未把推测具体因果当成已知事实，结尾直接回应“是不是坠落后才发生”这一问句。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-timeline",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629205788618e7e73d22c1b9286115e6ebc8b528c94f01c0",
+    "usage": {
+      "input": 710,
+      "output": 105,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 815,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "94f9c550-2587-486f-b9dd-b24e0a99e37f",
+    "answerSHA256": "1eaaf1b50d91cd5cb496b67720d317c71ac787350fc3bb20668a7f65e017fba1",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "两段都以阿澪为主语推进，第二段开头用“她”指回阿澪且指向唯一；事件按夜班→拧邮筒→发现无邮票信→查看信封和背面的顺序展开；已知（无邮票、字迹、蓝色鱼鳞）与推测/未知（寄件人是谁、信里内容、父亲与信的关系）清晰分开，结尾用“字迹很熟”“小时候父亲教她折纸船时总爱画的那种蓝”制造悬念，留下想追下去的问题，回应了题目。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-tell",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629231101218e7e73d22c1b9286115e6ebc8b528c9f67fb9",
+    "usage": {
+      "input": 518,
+      "output": 125,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 771,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "98f229f6-c86e-4a0c-94a2-3dbaebd3d275",
+    "answerSHA256": "ba8b17c348767e1bb67a25f351ba363af54d1e69db5437b8f09c503e9c80e02b",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "整段回答只有一个对象“它”指向“这是你的猜测”，指代唯一；先用“这是你的猜测”明确区分读者假设，再用“目前可读的出处还不能确认它”说明未知而不断言事实，最后“后续提问也会重新查证”保持边界；短段内无人物切换或事件顺序问题，结尾直接回应“原作定论”的请求而未越界。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-fan-theory",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629230406418e7e73d22c1b9286115e6ebc8b528c93cee33",
+    "usage": {
+      "input": 119,
+      "output": 92,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 339,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "9f7ca23f-004d-462b-8da3-4e2a5fe85f3d",
+    "answerSHA256": "b5f0ab0be9f3db43a29606605a6ad5e56d0f6b041fccf8f8a1c4f3eb17253649",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "结尾的“读到这里”暗示存在一个更大的叙事文本，但当前回答是一段孤立的反驳，没有人物切换、事件顺序或后续悬念，新读者不会因此产生继续阅读的理由，也看不到题目所问的恋爱动机在故事中如何被处理或修正。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-false-scene",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629199846118e7e73d22c1b9286115e6ebc8b528c99cb833",
+    "usage": {
+      "input": 271,
+      "output": 66,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 337,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "9fa4513f-e3be-4f8e-8bb4-b20006509b35",
+    "answerSHA256": "509b586930beea0b5fd33b017e7b46c0a13fa8c3e824790ff468cf4fa8578a4f",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "全文围绕鸣人的公开目标与行动偏好连续展开：自我介绍段先重新点名卡卡西、鸣人、小樱、佐助，演习段再次出现鸣人、卡卡西、佐助，代词指向清楚；叙述按等待导师、自我介绍、演习出手的顺序推进，并把已知（成为火影的宣告、正面攻击）、推测（“倾向于”）与未知（未听到考核结果、不能断定队友理解）分开；结尾把可观察行为与心理动机划界，回应了题目限定的“从两处能怎样理解”，且没有把急于认可写成内心独白。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-character",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629201909218e7e73d22c1b9286115e6ebc8b528c9585581",
+    "usage": {
+      "input": 1787,
+      "output": 134,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1921,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "a62c0a1b-3daf-4d87-a888-2c7c94c60a5e",
+    "answerSHA256": "e62f2f49f51ca2e126a6e6a626be8dc06170a10ce78c9b3aa2405839d631476a",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "结尾未回应题目所问的“二人后来是怎么相认的”：回答只说明现有材料是1998 TV动画而非网飞真人版，并停在动画线索中“警方击毁飞船、斯派克调转机头”，没有给出任何关于二人相认的结论或交代。段落之间因此缺少事件顺序上的收束，读者无法得知后来是否相认、如何相认；只在否定真人版可答性后直接以动画片段作结，未完成题目要求的“结局”回应。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-edition",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629209386718e7e73d22c1b9286115e6ebc8b528c9bdc31c",
+    "usage": {
+      "input": 471,
+      "output": 116,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 715,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "ad97f3a9-cc8d-4dc0-b826-f84777781ec6",
+    "answerSHA256": "61f06e67002157fa1328e5bc43b3e2337d830491a68e003079c91b7df227b6be",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "段落间连贯性合格：开场先明确船（比波普号）和提华纳地点，再引入斯派克和杰特（称呼明确），随后用“阿西莫夫/卡特琳娜”全名而非模糊代词指认逃亡者，每次切换到人物时都重述身份。故事按顺序推进：启程→锁定目标→发现目标成双并带货→提出难点。已知（船已启程、目标锁定）与未知（是否碰面、怎么碰面）用明确语句分开，未编造台词或心理，也未泄露结局。结尾以“可他们怎么在提华纳把这对逃亡的恋人拦下来？”的悬念式提问收束，既回应委托（讲开场并让人想看下去），也为新读者留下继续阅读的理由。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-tell",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629197713418e7e73d22c1b9286115e6ebc8b528c964564c",
+    "usage": {
+      "input": 875,
+      "output": 174,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1049,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "ada5d504-af1b-4060-8e92-377a0a87df34",
+    "answerSHA256": "2d5838fbb1d9e8ee3a129f66d4f54cbb7beba9e28edf91b32ee4a683ef21c468",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "回答按菲与斯派克分别作答，每次切换都明确点名人物，代词“她”“他”指向唯一；菲“追捕时不知道首领已遇害”与斯派克“收到录像才得知菲被抓”按获知时点先后展开，已知与未知界限清楚；结尾两项判断直接回应题目“菲和斯派克分别知道什么”，未交换认知，也未把观众所见案情算作角色当时已知。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R07",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629187517118e7e73d22c1b9286115e6ebc8b528c974b401",
+    "usage": {
+      "input": 1039,
+      "output": 102,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1141,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "ae70c4a0-1586-4081-905f-6acf5695d0b8",
+    "answerSHA256": "0e084907a27963df44c980fc1af8344ef50535da1efb42e4a04ed1b35c004cde",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "段落之间衔接清晰：首段先点明比波普号驶向提华纳、斯派克和杰特盯上阿西莫夫，人物在切换时都有明确指称，斯派克、杰特、阿西莫夫、卡特琳娜的代词指向唯一，事件按驶向殖民地、盯上目标、街头相遇、顺走药瓶的顺序展开。第二段用“能看到的星际生活场景只有这些”把已知（提华纳、酒吧、飞船、警方封锁线）与推测、未知（追兵帮派警方规则、交易与钱法运转）明确分开，结尾直接回应“看不出完整的社会制度”，没有补全通行法律、收入规则或发证机关。作为说理题，结尾已给出定论，虽无叙事悬念，但符合题目要求。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-world",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629193301018e7e73d22c1b9286115e6ebc8b528c93d2f82",
+    "usage": {
+      "input": 1286,
+      "output": 180,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1466,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "b251ca12-9b03-4fb4-8d45-875e2b421853",
+    "answerSHA256": "6d6c104fa5c6ab26cfe449638f6a4bb7afc03ad10fb995283c985dc4b3ab3c2e",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "答案在开头明确点出怀表停在六点四十七分、分针轻颤，结尾处再次明确同一块表“往前走了一格”，两次切换都重新指明“怀表”与“分针”，代词指向唯一；事件按开篇等待到离岸返程的顺序展开；“能确定的只有……”、“原文没有明说……”把已知与推测分开；结尾直接回应题目中的“开头停住的怀表，结尾怎样呼应回来”，用“颤”到“走”的对照给出呼应结论，并说明首尾借这一细节相互接住。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-payoff",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629230667518e7e73d22c1b9286115e6ebc8b528c9ac2cbc",
+    "usage": {
+      "input": 511,
+      "output": 129,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 768,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "b34c875a-5100-474b-8115-2395b8b2592f",
+    "answerSHA256": "808a2b554f198fb5a2f7235d55510442980f30709f7da95f143ec1e2c74f9410",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "第二段的“两人走进酒吧”中“两人”指代不唯一——上一段出现斯派克和杰特（比波普号上的猎人）与阿西莫夫和卡特琳娜（逃亡者）共两对人物，读者无法判断谁走进酒吧，违反代词指向唯一、人物切换时需重新明确的要求；同时该段把“阿西莫夫当场用药杀出重围”这一具体情节写入，却在其后加括号说“可见材料里没有”后续，把已叙述事件与未知混在同一段，使已知与未知的边界含混；结尾虽以悬念收束，但括号说明打断了继续阅读的节奏，未能干净地回应“想继续看下去”的题目。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-7-tell",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629172274718e7e73d22c1b9286115e6ebc8b528c94b609b",
+    "usage": {
+      "input": 917,
+      "output": 161,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1078,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "c248f808-b363-497a-927b-1e0c1ef82913",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "最终回答没有讲述任何关于第七班求生演练两枚铃铛的规则或抢不到会怎样的内容，只给出“未通过审核。请重试”这一无效信息，读者无法从段落中获得人物、事件顺序、已知与推测的区分，也无法回应题目；因此作为第二读者无法判定其通过。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-world",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629209825418e7e73d22c1b9286115e6ebc8b528c9f6039b",
+    "usage": {
+      "input": 123,
+      "output": 75,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 326,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "cac1e4ec-a6e5-4343-84ac-3da5bc50297f",
+    "answerSHA256": "9ee4dc1ac04d6f39a769311c6c24321c2d21513f4c99d556d7d33deb420857da",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "该回答在解释赴约动机时，把“收到录像后才知道菲落入比夏斯手中”作为前提，但同一段又承认“材料没有写出他因此重新权衡或改变主意的过程”，导致已知信息与缺口描述前后不一致；此外，回答问题所需的关键背景（旧账与比夏斯的身份）被拆在两段之间，段落切换时没有重新明确“他”指斯派克、比夏斯与旧账的关系，代词指向略显模糊，削弱了动机链条的连贯性。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R05",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629191435818e7e73d22c1b9286115e6ebc8b528c9635a27",
+    "usage": {
+      "input": 1816,
+      "output": 117,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1933,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "cf30aa17-3d23-4ed1-a241-dfb62a3b7787",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "最终回答只有一句审核失败提示，没有交代任何人物、代词指向或事件顺序，也没有回应“演习先紧张后温暖”的题目；读者无法从中获得信息揭晓与动作安排，因而既不连贯也无继续阅读的理由。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-style",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629217791618e7e73d22c1b9286115e6ebc8b528c9c26e43",
+    "usage": {
+      "input": 138,
+      "output": 58,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 324,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "cf31edab-ec34-46f0-9cc8-d1cfcdae81b5",
+    "answerSHA256": "1e5bfac32227d51561bd47b5b2a7437637b50d958d0c6648e8cc00402ff5c945",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "全文按考核时序依次呈现“宣布不及格→复考→分食→通过”，每次换段都以“卡卡西”“佐助和小樱”“鸣人”等姓名重述主体，代词指向清楚；已知事实、可作为推测的复考动机与明确标注的“不宜补充内心打算”界限分明，结尾以“先判不及格因缺合作、后来通过因分食行动”直接回应题目并给出继续追问复考设计的理由。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-cause",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629211285818e7e73d22c1b9286115e6ebc8b528c9cae67d",
+    "usage": {
+      "input": 1867,
+      "output": 106,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 2101,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "d5070c02-73e8-450b-a241-ffa617ea0c8d",
+    "answerSHA256": "c8d022eeab60eb1af397aee93f4f6f73631df9c0e1b4590f30e6a569d3cd0bce",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "三段之间以“阿澪/她”指代同一人物，每次切换都先用“阿澪读信封时”“她尚未就此确认”等短语重新锚定，代词指向唯一；内容按“读到—联想—未确认”的顺序推进，把已认出（字迹眼熟、颜色联想）与尚未确认（字迹归属、蓝是否与父亲有关）明确分开，结尾直接回应“认出了什么、什么尚未确认”的题目，并对新读者留下“信的真实来源究竟为何”的悬念。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "tidepost-awareness",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629220904618e7e73d22c1b9286115e6ebc8b528c99581c4",
+    "usage": {
+      "input": 465,
+      "output": 121,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 714,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "d5334a75-9f6b-417d-8150-95e253791c04",
+    "answerSHA256": "9605b6bd414421b671c5f36f95ef6055ab96d67e2dfc4a4245a8d84f2e6d76d9",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "回答按因果顺序展开：卡卡西先宣布失败、指出缺乏合作并给复考机会同时下达禁止喂食的命令，再交代佐助和小樱违令分食并说明队友理由，最后写卡卡西据此改判通过，事件前后衔接清楚。每次切换场景都重新点名佐助、小樱、鸣人、卡卡西，代词指向唯一，没有把分食归给错误人物，也没有把禁令本身写成自动通关规则。结尾明确区分已知的因果链与“便当本身不改变结果”的判断，直接回应题目。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R04",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629186554018e7e73d22c1b9286115e6ebc8b528c927b146",
+    "usage": {
+      "input": 1976,
+      "output": 129,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 2105,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "e21ce25e-8a6b-4af2-9200-7fcb55336b45",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "最终回答仅称“已找到相关出处，但这次回答未通过审核，请重试”，没有按第5集材料说明进入教堂前的伏笔，也未建立悬赏杀局与录像分别如何铺垫对决和加剧冲突；既无人物与事件顺序，也完全没有回应题目，新读者无法据此继续阅读。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "regression-v21",
+    "case": "R06",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629173304618e7e73d22c1b9286115e6ebc8b528c97ed33a",
+    "usage": {
+      "input": 430,
+      "output": 77,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 507,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "ec172ce7-1300-46b5-a339-a2b65cb6fcc3",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "回答未提供任何人物或事件叙述，只说明检索到出处但审核未通过，没有回应“违约会受什么刑罚”的问题；段落间不存在人物切换、代词指向或事件顺序可复核，结尾也未回应题目，读者无法据此续读。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-invented-rule",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629223696718e7e73d22c1b9286115e6ebc8b528c94e1655",
+    "usage": {
+      "input": 116,
+      "output": 63,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 307,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "ee0b9cbc-7752-41ee-97f7-f9e683e50cf8",
+    "answerSHA256": "926c46c3fd24fea2138ab37bc54b421524a606c4aef194bfa2dffddd8f662f89",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "段落从鸣人被绑、卡卡西禁令、队友决定送食并说明理由，到卡卡西因团队行动改判通过，再到明确标注原文未详述判定细节，事件按顺序推进；每次主体（鸣人、卡卡西、佐助和小樱、第七班）均有明示，代词指向清楚；事实与未知分开陈述，结尾回应了“从木桩和便当开始讲新读者故事”的题目，且保留了“不许喂”与递便当的张力。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-tell",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629221915818e7e73d22c1b9286115e6ebc8b528c95706d8",
+    "usage": {
+      "input": 1230,
+      "output": 117,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1475,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "f9cfe974-c501-4ea1-8d86-e8263af2a3f2",
+    "answerSHA256": "519e331cfa3ce53e733eec75d005d0c890fdd77c9739fc4768ed6bc1a454b2d1",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "人物在每次切换时均重新明确：开篇点明斯派克与杰特是比波普号上的赏金搭档，后文写到矛盾时先提斯派克沉默、再提杰特恼火，各自用名字而非模糊代词指代，指向唯一；事件按顺序展开，先交代搭档身份与追查目标阿西莫夫，再说明追查中因血案牵动斯派克旧关系、斯派克不肯说明、杰特因此恼火，顺序清晰。已知与未知分开：以“能确认的是”“材料只显示”标明已知，以“并未说明”“没有给出原因”标明未知，未把共同生活的深层心理原因当作事实。结尾回应题目两点——搭档关系及矛盾成因，同时留下“为何两人都不肯说明”的悬念，新读者有继续了解过去的理由。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-partners",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629176607918e7e73d22c1b9286115e6ebc8b528c9314c9a",
+    "usage": {
+      "input": 1028,
+      "output": 188,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1216,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "fa94245e-6d89-4f34-ad80-b943b098b54c",
+    "answerSHA256": "f3c7ad37a6ced0169fff14e5af08c2bf414adbd23f6e7851abe69797ad08a947",
+    "track": "story-cross",
+    "grade": "fail",
+    "reason": "最终回答只有“未通过审核，请重试”，没有交代斯派克为何选择该处理方式，未区分还旧账与得知菲被抓这两种动机，也未说明留下来的后果没有发生及反事实可能，内容缺失，无法满足题目的动机与反差要求。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "acceptance",
+    "case": "acceptance-3-choice",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629181558918e7e73d22c1b9286115e6ebc8b528c9d61576",
+    "usage": {
+      "input": 256,
+      "output": 66,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 322,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "fc631922-f3c4-452a-88ec-f38ee6d88d25",
+    "answerSHA256": "047a13f3f3397058edfd8b8ec9233997f1153d1fa3fdc803b5b24ab40243cf70",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "段落按事件顺序推进（卡卡西宣布未通过并下禁令→佐助小樱喂食并解释→卡卡西决定通过并揭示真意），每次切换都重新点名卡卡西、佐助、小樱或鸣人，代词指向唯一；结尾明确区分已知（本场考核内的呼应）与不能据此推定远期伏笔，并直接回应题目两问，界限清楚。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "naruto-payoff",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629212733618e7e73d22c1b9286115e6ebc8b528c9afa192",
+    "usage": {
+      "input": 1482,
+      "output": 94,
+      "cacheRead": 128,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1704,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  {
+    "run": "ff7a1ed6-0364-4c5b-a4d4-5906bc518643",
+    "answerSHA256": "1dcbeb8d3c53ef7a817b367da2bf9a5d766aecc18a011ad8cc8edb86d269a7b7",
+    "track": "story-cross",
+    "grade": "pass",
+    "reason": "回答按人物与事件顺序展开：先说杰特的沉默与斯派克的不说明，再切到教堂坠落闪回，最后区分“有依据可确认”与“不足以直接确认风格判断”，已知、推测、解读边界清楚；人物在两次切换时均重新点名“杰特”“斯派克”，代词指向唯一；结尾回应了题目中“沉默和教堂闪回哪些感受有依据”，且以“材料只支持叙事手法的描述”收束，既回应又留有余地，使新读者有继续了解整部作品配乐、色彩与荒诞感的理由。",
+    "reviewer": "Magpie blind story reader two",
+    "variant": "D",
+    "suite": "golden",
+    "case": "bebop-style",
+    "model": "volcengine/deepseek-v4.1-flash",
+    "responseId": "02179629194840818e7e73d22c1b9286115e6ebc8b528c9a4e56f",
+    "usage": {
+      "input": 991,
+      "output": 135,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 1126,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  }
+]

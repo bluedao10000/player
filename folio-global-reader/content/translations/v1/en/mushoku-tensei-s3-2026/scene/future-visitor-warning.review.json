@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/future-visitor-warning",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "en",
+  "source_hash": "cc16e079d578339270b03deda39429d1750b97cf99a0bf20139329786df5893f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "45362dc2b9fe03008bfcf961378ff91f7d4c8f2f997b7137ac004ed0d6a65847"
+}

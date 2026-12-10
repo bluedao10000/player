@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "ko",
+  "source_hash": "db6d84bbf400b830cecb7128dc59e16ffb86d51ac608ff337a861900c1594f90",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [],
+  "review_digest": "308ff7fac81b4b1fde5170e0f6f1db4b4b0f06deb4df70fdd8a62f2eaeaa24c1"
+}

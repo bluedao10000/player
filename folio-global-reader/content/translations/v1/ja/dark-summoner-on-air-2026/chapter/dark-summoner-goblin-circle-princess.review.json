@@ -1,0 +1,440 @@
+{
+  "schema": 1,
+  "page": "chapter/dark-summoner-goblin-circle-princess",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "dark-summoner-on-air-2026",
+  "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
+  "locale": "ja",
+  "source_hash": "0a8a056800fab3db4405f8a9f8f40189ef8f9e51d453ec5a70e63f1b9354e1a6",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "哥布林跪拜阿莫娜",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "黑暗召唤师与哥布圈公主",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "ダークサモナーと教会の審問官",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "そんなゴブリンの討伐依頼を受けたアモナは、「こんな簡単なクエスト 私らがやるもんじゃないだろう」と不満げだ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "つーかお前が考えなしに受けまくるからだろが」というツッコミからは、いつものパーティーのにぎやかさが伝わってくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "それでも油断は禁物だと、仲間は注意を促す。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "ゴブリンには稀に魔法を使える知能の高い個体が出てくる」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "そうした個体が指揮を取れば、中級パーティーでも苦戦することがあるのだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "アモナは「わかってるけどあいつらギャーギャーうるさいから嫌いなんだよ」とぼやき、インプも「僕もゴブリンは嫌いだな」と同調する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "その理由が「昔はあだ名がゴブリンだったから」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "依頼を受け、ゴブリンの討伐に動きだしたアモナ達。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "武器を捨て、アモナの前でひれ伏すゴブリンたち。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "どういう状況だこれ」というアモナの困惑ぶりが、視聴者の気持ちをそのまま代弁していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "人の言葉を話せるゴブリンによれば、「俺らの血に伝わる伝説」に、角を携えた人間の姿の女神が降臨するという言い伝えがあるのだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "武器を捨て、土下座をしだすゴブリンたち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "角を持つアモナは、まさにその伝説どおりの姿だったのだ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "女神って呼ぶな」と嫌がるアモナだが、ゴブリンたちの勢いは止まらない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "悪魔召喚士として恐れられることには慣れていても、崇められることには慣れていないアモナの戸惑いがかわいらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "それにしても、伝説の女神の特徴が角を持つ人間の姿というのは、アモナにとって皮肉な巡り合わせだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "普段は人から距離を置かれる原因にもなりかねない角が、ゴブリンたちの前では崇拝の対象になる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "見る者が変われば、同じ特徴がまったく違う意味を持つ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "ギャグの形を借りながらも、そんな視点の面白さがさりげなく込められていたように思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "なにやらアモナのことをゴブサーの姫だと思っているようで...!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "議論は収まらず、ついにゴブリンたちは「オレたちの女神様守るために 薄汚な野郎から引き離さねば」とロニに矛先を向ける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "そこで立ち上がったのがインプだった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "不届きなゴブリン諸君!」、「それは大きな間違いだ」、「ではこちらの映像をご覧ください」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "ゴブリンの群れが出現し、戦闘態勢に入るアモナ達だが、ゴブリンの様子がおかしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "インプが流したのは、なんとアモナとロニの二人きりの時間を隠し撮りした映像だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "映像の中のアモナは、ロニのためにいつもと違う服を着て、照れながらも素直になろうとしていた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "女の私がこんな格好までしてんだぞ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "見せつけられたゴブリンたちは崩れ落ち、長老にいたっては完全に打ちのめされてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "当のアモナはといえば、映像を流された恥ずかしさで「消せ」のひと言。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "隠し撮りに編集まで済ませているインプの手際の良さが、むしろ恐ろしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "信じていた女神様に恋人がいたと知り、すっかり意気消沈したゴブリンたちに、「森の奥で 静かに暮らしなさい」、「人間の前に 二度と現れないようにね」という言葉がかけられる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "ゴブリンの群れが出現し、戦闘態勢に入るアモナ達だが、ゴブリンの様子がおかしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "その純粋さに、ゴブリンたちは新たな女神を見いだしてしまう。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "真の女神様!」、「俺たちの救世主!」、「純真無垢な穢れなき体!」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "あっという間に乗り換えるゴブリンたちの変わり身の早さには、もはや感心するしかない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "しかも、ゴブリンたちはアモナに向かって「前みたいな中古じゃない!」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "と言い放ってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "さんざん崇めておきながら、最後にこの仕打ち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "アモナが怒り心頭になるのも無理はない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "ダークサモナーとゴブサーの姫 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "なにやらアモナのことをゴブサーの姫だと思っているようで...!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "哥布林跪拜阿莫娜",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "3475ff959ed37733fc1a33f03cd4ca9dc28dac2488e32f354459871426bca101"
+}

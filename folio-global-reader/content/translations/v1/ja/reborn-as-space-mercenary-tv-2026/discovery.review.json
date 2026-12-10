@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "ja",
+  "source_hash": "54250f23f9a0c5f1eeddb51b7942417697f7be2f5f436c1846971cab9217d8a1",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/4/title",
+      "source": "歌う水晶",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "アレイン星系にて",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "対宙賊独立艦隊",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "眠り姫",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "海洋リゾート惑星シエラⅢ",
+      "lang": "ja"
+    }
+  ],
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://saikyosoubi.com/",
+  "review_digest": "5dbae3dd352e987572f583b35b9cf2b27afc9d899fb56d2b38a4d8c94ee38cc4"
+}

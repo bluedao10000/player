@@ -1,0 +1,490 @@
+{
+  "schema": 1,
+  "page": "chapter/girls-encounter",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "ko",
+  "source_hash": "5f8fd20d4e2be2ac60d97d8512018bd2aefa7390b181981d2cf13e507ed26102",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "倪亚入学来到王都",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "少女たちの出会い",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "魔法映像普及活動会議",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "前回から1年が経ち、6歳になったニアはアルトワール学院へ入学します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "そこで待っていたのは、第三王女ヒルデトーラと、ニアを一方的にライバル視する令嬢レリアレッド。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "しかも2人ともマジックビジョンの番組に出演する同業者でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "王女の壮大な野望に、武人の心はどう動くのでしょうか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "この記事では、第4話のあらすじと感想、そして見逃し配信で見る方法までまとめて紹介します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "第4話までの内容でまとめているので、5話以降の展開が気になる方も安心してお読みください。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "なお、本記事は第4話までの内容をもとに作成しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 六歳になったニアは、アルトワール学院入学のため、侍女リノキスと共に王都にやってくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "アルトワール王国では、6歳から12歳までの小学部を王立の学び舎で過ごすのが義務なのだそうです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "勉強は苦手でも頭突きなら得意、というニアらしい心の声は健在でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "学院では兄とも再会し、その紳士的なエスコートぶりに、内心で舌を巻く場面も。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "寮では、ニアの生存報告の放送を見ていたという寮長に温かく迎えられます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "一方で、学院に魔晶板は置かれておらず、マジックビジョンを知らない子のほうが多い現実も目の当たりにします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "魔法映像を広める道のりは、想像以上に遠いものでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "学院で声をかけてきたのは、アルトワール王国の第三王女ヒルデトーラでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "彼女は王都の放送局のマジックビジョンに出演する人気者で、もう1人、シルヴァー家の令嬢レリアレッドにも話があったといいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "レリアレッドもまた、シルヴァー領の放送局の番組に出演するタレント。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "つまり3人は、マジックビジョンの同業者同士だったのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "迎賓館に場所を移し、ヒルデトーラが語ったのは壮大な構想でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "かつて栄華を誇った天空帝国は、飛行船による市民の大量亡命で消滅した。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "学院で第三王女ヒルデトーラ、一方的なライバル心を燃やす貴族令嬢レリアと出会うが、なんと二人もマジックビジョンの番組に出演する同業者だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "王族や貴人の権威がいずれ必要とされなくなる時代に、王国の栄光を取り戻すには、マジックビジョンを世界中に普及させ、その仕組みを握ること。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "それが彼女の目指す「世界の覇権」でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "稼がなければならないリストン家の事情もあり、ニアはこの誘いに共鳴します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "ところが、肝心の広め方を尋ねると、ヒルデトーラは言葉に詰まってしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "方法はこれからみんなで考える、というまさかの無計画ぶりでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "残されたニアとレリアレッドの会話は、早くも火花を散らします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "放送局の建設費用を心配するニアに食ってかかるレリアレッドでしたが、シルヴァー家も浮島を担保に借金をしたり投資を受けたりと、台所事情は決して楽ではないようです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "マジックビジョン普及で世界の覇権を握るというヒルデの野望に共鳴し、行動を共にすることを約束する三人。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "仲がいいところを早めに見せておけば今後やりやすい、という打算もありつつ、手をつないで撮影に臨む2人の姿は、新しい関係の始まりを感じさせました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "撮影の後の昼食では、レリアレッドの姉たちとも顔を合わせます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "その1人は天破流の門下生で、去年の中学部の武闘大会で準優勝したほどの腕前なのだとか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "しかしニアの目には、その程度で準優勝なのかと、むしろ大会の水準を心配してしまうほどに映ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "さらにレリアレッドは、明日のクラブ見学に自分の師匠が来ると明かします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "若いため師範代代理という立場ながら、その実力は師範をも上回ると言われているのだとか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "その言葉に、ニアの目はらんと輝きます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "早速、ニアとレリアは制服姿で入学準備の模様を撮影する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "一方その夜、リノキスはレリアレッドの侍女との「お嬢様の可愛さ」を巡る論争に決着をつける日を誓い、ニアは天破流の師匠との手合わせに思いを馳せる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "主従そろって、それぞれの戦いに心躍らせる夜となりました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "次に、凶乱令嬢ニア・リストン4話を実際に見た感想を述べます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "第4話で強烈な印象を残したのが、第三王女ヒルデトーラでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "マジックビジョンの普及で世界の覇権を握る、という発想は、武力でも領土でもなく「情報と人気」を押さえにいく、とても現代的な野心です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "それだけに、肝心の方法は「これから考える」という無計画ぶりのギャップがたまりません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "壮大な夢と年相応の抜け感の同居が、この王女を一気に親しみやすい存在にしていたと思います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "少女たちの出会い · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "レリアレッドの一方的なライバル心も、いい味を出していました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "倪亚入学来到王都",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "9ff649eb3988e2b074370f014dc0f9f27f8cf7607480e6c4c398cd078b54d5b1"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/akane-enters-kuno-house",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ja",
+  "source_hash": "f051f6fb2c1056ac3f175e6572bd00b46071e08694c10f6c2bb1619d3838396e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "黑玫瑰曲奇",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "茜闯入九能家",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "天道茜",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "d5778eaad331ffc4e33077a08cb44623b94427ac4c8dd2c23bdec172d74f3f54"
+}

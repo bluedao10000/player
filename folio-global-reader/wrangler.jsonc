@@ -1,0 +1,27 @@
+{
+  "name": "folio-global-reader",
+  "main": "apps/web/dist/cloudflare/worker.mjs",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env", "enable_request_signal"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "apps/web/dist/site",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "vars": {
+    "SITE_URL": "https://reader.example",
+    "KNOWLEDGE_API_URL": "https://api.example",
+    "FOLIO_WORKER_FULL_SITE": "false",
+    "FOLIO_WORKER_WECHAT": "false",
+    // Set GOOGLE_CLIENT_ID when Google OAuth is enabled. Set GLOBAL_RELAY_SECRET with Wrangler secrets.
+    "FOLIO_TRANSLATION_OVERLAY": "false",
+    "FOLIO_GLOBAL_PUBLIC_ONLY": "true",
+    "FOLIO_GLOBAL_READER": "true",
+    "WALLET_CHAIN_ID": "84532",
+    "GLOBAL_TEST_PAYMENT_ENABLED": "false"
+  }
+}

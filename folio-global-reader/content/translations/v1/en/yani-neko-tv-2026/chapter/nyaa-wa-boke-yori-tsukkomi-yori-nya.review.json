@@ -1,0 +1,345 @@
+{
+  "schema": 1,
+  "page": "chapter/nyaa-wa-boke-yori-tsukkomi-yori-nya",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "en",
+  "source_hash": "eb1851b8fc66950f4648ebb3c1fffc9a150a8dc09acd4cc5db72d24e46962ed7",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "ニャーはボケよりツッコミ寄りにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "尼古喵身边尽是怪人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "第3話は、ヤニねこが公園で子供たちのストリートサッカーに「ニャーも仲間に入れてくれニャー」と混ざる場面から。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "ところが走り出して2分ですっかりバテてしまい、「これが老いってやつなのかニャー」とダウン。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "タバコ吸ったら回復するニャー」と言い張る始末だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 公園で子供たちのサッカーに参加したヤニねこだったが、不審者として通報されてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "挙句、その姿は通行人に「不審者が子供を追いかけ回している」と誤解され、警官に通報されてしまう。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "ここがニャー神原(相模原)だからいいようなものの」と釘を刺されるが、当のヤニねこに反省の色はない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "子供たちに交じって遊ぶフリーダムぶりが、そのまま騒動になるいつもの調子である。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "アパートに戻れば、待っているのは大家との攻防だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "タバコの害を「発汗性物質は70種類以上」「脳卒中のリスクは2倍」と滔々と説き、禁煙セミナーのパンフレットまで勧めてくる大家。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "だがヤニねこは聞く耳を持たず、あろうことか大家の顔面に“ちょっかい”を仕掛ける始末。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "口は悪いが面倒見のいい大家が、思わず「言い過ぎたかもしれん」と反省してしまうほどの傍若無人ぶりだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "アパートに戻っても、今日も大家にキレられ、説教され、禁煙を言いつけられる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "家賃を待ってもらう代わりに、ヤニねこは大家の敷地の草むしりを引き受けることになる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ところが始めて5分でタバコをすばすば、即座に2本目に着火。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "舐めてんのか」と呆れる大家に「はいにゃ」と気のない返事を繰り返すばかり。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "おまけに吸い殻を撒き散らし、大家に「家賃滞納およびしけもく散布罪だ、バカヤロー」と怒鳴られる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "労働の合間にヤニねこがつまんでいたのは、なんと地面から生えたつくし。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "お腹すいてたから」と悪びれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "日雇いバイト暮らしゆえか、そのへんの野草にまで手を伸ばす食いしん坊ぶりが、次の悲劇への布石になる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "結局家賃の代わりに草むしりをすることになるが、ヤニカスの視線は大家のキャベツ畑に向いていて...",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "草むしりの最中、ヤニねこの視線はずっと畑に向いていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "守りたかったからではない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "大家の心のオアシスを胃袋に収めてしまうという、ヤニねこらしい最悪のオチだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "差し出された菓子には「今お腹いっぱいだから持ち帰るにゃ」と、どこまでもマイペースなのだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "賃貸でのタバコによる壁紙の変色を指摘されても、ヤニねこは「にゃーの部屋の壁紙はクリーム色にゃ、きっと元からこの色にゃ」ととぼける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "さらに部屋に貼られた謎のポスターや、壁から聞こえる“ラップ音”——「うちが自己(事故)物件だ」というボケも飛び出し、ヤニねこの住まいがなにやら曰くつきであることが匂わされる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "だらしない生活の細部まで笑いに変えていくのが、この作品の持ち味。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "タバコがあろうがなかろうが、ヤニねこを放っておくとろくなことにならない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "公園の通報に始まり、キャベツ畑の全滅、危険な酒、そして町内放送の大惨事。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "よくもこれだけ一話に詰め込んだと思うが、その突き抜けたダメ人間ぶりに笑ってしまう——ヤニねこはこれでいい、と思わせてくれる一話だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "ニャーはボケよりツッコミ寄りにゃ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "これが今回の教訓(適当)。",
+      "lang": "ja"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "545f72b9f7ae2e9754d9f35564ce2285cdbdcda5b5281a155f8ba7f859ef6882"
+}

@@ -1,0 +1,330 @@
+{
+  "schema": 1,
+  "page": "chapter/full-film",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "look-back-film-2024",
+  "work_id": "05f66b9e-6f41-4193-97e0-97b72e53e9f1",
+  "locale": "ja",
+  "source_hash": "7fda3c4ba3b32fd0c4dfd1b66fcf730e50c22b88eecfdc8b5f2609b9b9620170",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "Ayumu Fujino (藤野 歩, Fujino Ayumu) is an elementary schooler with a talent for drawing manga, publish",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "One day, however, her teacher asks her to give one of her strips over to Kyomoto (京本, Kyōmoto), a sh",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "Fujino reluctantly agrees but discovers that Kyomoto is a professionally skilled background illustra",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "Envying Kyomoto's abilities, Fujino throws herself into improving her art skills, which leads to her",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "Over the course of a year, despite improvements, Fujino fails to meet Kyomoto's standards and eventu",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "劇場アニメ「ルックバック」 · 2024 电影版",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "学年新聞で４コマ漫画を連載している小学４年生の藤野。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "When her class graduates from middle school, Fujino is tasked with delivering Kyomoto's diploma to h",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "Fujino enters Kyomoto's house and finds piles of sketchbooks.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "Finding a slip of paper, she draws a yonkoma mocking Kyomoto, but it inadvertently slips under the d",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "Though a remorseful Fujino tries to flee, Kyomoto—recognizing the artwork—comes out of her room to m",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "When Kyomoto asks why she quit, Fujino—flattered by Kyomoto's enthusiastic idolization of her—claims",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "On her way home, however, she finds her creative spark reinvigorated and decides to actually start d",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "劇場アニメ「ルックバック」 · 2024 电影版",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "しかし、小学校卒業の日、教師に頼まれて京本に卒業証書を届けに行った藤野は、そこで初めて対面した京本から「ずっとファンだった」と告げられる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "Through high school years, she even invites Kyomoto to draw on the manga with her, and their eventua",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "Having become friends from this experience, Fujino uses some of the prize money to take Kyomoto on a",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "After graduating from high school, they are given a chance to be serialized in Weekly Shōnen Jump, b",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "Upset at this decision, Fujino continues without her, working on her manga Shark Kick as Kyo Fujino.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "Though it becomes very popular, publishing eleven tankōbon volumes and receiving an anime adaptation",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "On January 10, 2016, a man who accused Tohoku of plagiarizing his work commits mass murder there wit",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "Devastated after receiving the news, Fujino puts Shark Kick on hiatus and returns home to attend the",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "Convincing herself that she had indirectly led Kyomoto to her death by inspiring her to pursue an ar",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "A scrap slips under Kyomoto's door, and seemingly, time travels to the day when the two met.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "This time, Kyomoto is too alarmed by the scrap to exit her room, preventing her from meeting Fujino.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "Despite this, she still develops an interest in an art career and attends Tohoku.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "When the killer arrives, however, this reality's Fujino, who had continued to pursue athletics as he",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "As Fujino is loaded into an ambulance for injuries, the two meet similarly to the way they originall",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "Returning home, Kyomoto draws a yonkoma, titled \"Look Back\", of Fujino saving her in Fujino's childh",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "A gust of wind blows the strip out of the room and into the view of Fujino back in the original time",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "Shocked by the strip, Fujino enters Kyomoto's room, finding multiple tankōbon and merchandise of Sha",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "Still despairing over her life choices, Fujino complains that she hates drawing, only for Kyomoto's ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "Plot · 2024 电影版",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "Finally coming to terms with Kyomoto's death, Fujino decides to return and continue drawing manga, t",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "2a21b90c1c358a58f1a7cbf105ef768d28e33e10bf301195b65bfa3644dad526"
+}

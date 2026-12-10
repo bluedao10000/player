@@ -1,0 +1,260 @@
+{
+  "schema": 1,
+  "page": "chapter/what-is-fx",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "ko",
+  "source_hash": "8bf0417fc58180a555ba6ca07e6f5b03c627f2508f34d7bc6f816a97c33d4d7c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "屏幕前的第一次亏损",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "中学3年生の福賀くるみは、ある日、母・梢がFXで2000万円を失ったことを知ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "父に知られたら家族がばらばらになってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "そう考えたくるみは、自分もFXを学んで、母のお金を取り返そうと思い始めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "時がたち、大学生になったくるみは、アルバイトで貯めた30万円を元手に、ついに相場という“戦場”へ足を踏み入れます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "第一話「ＦＸって、なぁに？」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "中学3年生の福賀くるみは、ある日、母・梢がFXで2000万円を失ったことを知る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "時間は、くるみが中学3年生だったころにさかのぼります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "家の中は少しずつ荒れていき、母は取り乱すようになっていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "母がFXで2000万円を失ったと知ったくるみは、遠くで働く父に知られたら家族が壊れてしまう、と考えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "母は働いて穴を埋めようとしながら、日に日に疲れていきました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "父は単身赴任で家を離れていて、何も知りません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "追いつめられても、母はくるみに当たり散らすことはなかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "だからこそ、ひとりで抱えこんでしまったのだろう、と母を思いやる声も見られました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "くるみは、帰ってくる父にすべてを打ち明けるべきだと母に言います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "けれど、母は書き置きを残して、命を落としてしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "作品はこの場面をくわしく描きすぎず、残された家族の静けさで重さを伝えていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "母のトレード日誌を見つけたくるみに、父は、FXなんてしなくても人は幸せになれる、という意味の言葉をかけます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "それでもくるみは、いつか自分の手で2000万円を取り返すと心に決めるのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "大学生になったくるみは、アルバイトで貯めた30万円を元手に、FXを始めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "初めての取引では、一時は利益が出たものの、決済をためらった直後に相場が急落。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "いきなり大きな損を抱え、くるみが悲鳴を上げたところで1話は終わります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "後半はほとんど、チャートと数字と、くるみのひとり言だけで進みます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "画面の数字が動くたびに、それがアルバイトで働いた何時間ぶんなのかが頭をよぎる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "アニメ【FX戦士くるみちゃん】1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "大金が一瞬で動く興奮と怖さを、言葉ではなく時間の重さで見せる作りでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "屏幕前的第一次亏损",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "9610d8e6c29179338c21499f55be6114843160fbb9dc1125e95bfd2c444e4bb5"
+}

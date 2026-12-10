@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/sierra-iii-vacation",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "en",
+  "source_hash": "5c5adfa109b56ff15c72a2e477e746d9f231200d14ecaf8e4862ab34f9a3bb0c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "海洋リゾート惑星シエラⅢ",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "希罗设计理想女仆机器人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "希罗",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "b65fbf0128a867df7374f199efa2558cf33374ed3bd7986772f3e50fe4bb8be5"
+}

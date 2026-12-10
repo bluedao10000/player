@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "page": "character/mifuyu",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "snow-widow-cursed-ring-tv-2026",
+  "work_id": "7a5d26e6-e072-4542-87a8-26c62d14aceb",
+  "locale": "ko",
+  "source_hash": "4647fc674c8f1a1945fcc677c0e56c68607f9743b8baca776a276bf9906c713d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "戒指",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/1/title",
+      "source": "雪女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/2/title",
+      "source": "解呪",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/character/name",
+      "source": "雪乃深冬",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "不擅交际的未亡人雪女与诅咒戒指",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "01a0c02c512cb2679676a8a4563a3485ee6c6b49f88988f3106bbf61d66bfc02"
+}

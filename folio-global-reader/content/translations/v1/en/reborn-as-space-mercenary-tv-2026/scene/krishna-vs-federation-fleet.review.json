@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/krishna-vs-federation-fleet",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "en",
+  "source_hash": "ea9d66569694a8fc90d91ac5b56c4f7a0731bfcb5907f437129c7a9f16ddd93d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "歌う水晶",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "残骸掩护下接近敌舰队",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "希罗",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "9fd2e38b7b97117986adf061f613473bee3bb9c62168d9813e77b8bfc994de1e"
+}

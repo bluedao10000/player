@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/two-bells",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "naruto-tv-2002",
+  "work_id": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+  "locale": "ja",
+  "source_hash": "23326a100c893f7f836baca3df8f48f2fef3508d77ba27fb4da085b8ff166fb2",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "review_digest": "472d58233da8892225868522b3a2e32fecef965c1950d0e3030f15e032108424"
+}

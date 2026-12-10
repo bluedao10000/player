@@ -1,0 +1,69 @@
+flowchart LR
+%% 仓库 main / f29fb5f，2026-12-01
+%% 历史来源 TOPIC | apps/sync/episode-plan.example.json
+%% ASK | 将作品和阅读位置交给探索服务 | apps/api/internal/handler/reader/exploration.go
+%% 历史来源 CHAT | apps/workbench/src/main.tsx
+%% HUB | 运行 Pi Durable 的模型和工具步骤 | https://github.com/bluedao10000/player/blob/70e3d8bf0e525b6584d3f9e2c7f89bc43e3fe8ad/apps/agent/src/server.ts
+%% FREEZE | 核对验收条件并提交定稿 | ../folio-knowledge/apps/api/internal/service/knowledge/acceptance.go
+%% RETURN | 校验回答中的作品证据和阅读锚点 | apps/api/internal/handler/reader/exploration_orchestrator.go
+%% 历史来源 DECIDE | apps/api/internal/handler/workbench/api.go
+%% READER | H5 与 iOS 的阅读、探索、保存进度 | apps/web/src/features/worlds/pages.tsx
+%% 历史来源 API | deploy/gateway/nginx/routes.conf
+%% READERDB | 公开投影、账户与探索回合 | database/migrations/migrate.go
+%% OPS | 核对选题与治理事项 | docs/产品架构.md
+%% 历史来源 WORKBENCH | apps/api/internal/handler/workbench/api.go
+%% PRODUCTIONDB | 来源、候选、验收与发布指针 | ../folio-knowledge/apps/api/internal/service/knowledge/acceptance.go
+%% 历史来源 SOURCES | apps/sync/episode-plan.example.json
+%% 历史来源 SYNC | apps/sync/cmd/sync/main.go
+%% PI | 取证、写作、媒体、问答与 SQLite 检查点 | https://github.com/bluedao10000/player/blob/70e3d8bf0e525b6584d3f9e2c7f89bc43e3fe8ad/apps/agent/src/server.ts
+  subgraph CORE["产品架构 · Pi 连接制作、探索与运营"]
+    TOPIC["内容制作 · 分集选题"] -->|Go 委派研究与媒体任务| HUB["Pi Agent 智能执行核心"]
+    ASK["读者探索 · 作品与场景问题"] -->|Gin 限定查证范围| HUB
+    CHAT["运营工作区 · 对话与计划"] -->|Pi 模型流式调用| HUB
+    HUB -->|候选导读与图片| FREEZE["Go 验收并按授权发布"]
+    HUB -->|回答与证据卡| RETURN["Gin 核验引用，读者回到原段"]
+    HUB -->|回复与计划建议| DECIDE["工作台记录决策与执行"]
+  end
+  subgraph READ["读者 · 发现、阅读、提问与回访"]
+    READER["H5 与 iOS"] -->|阅读与账户请求| API["读者服务"]
+    API -->|读写发布与账户| READERDB[("读者 PostgreSQL")]
+  end
+  subgraph ADMIN["运营 · 查看制作进度、审批与治理"]
+    OPS["内容运营与数据维护"] -->|审批与治理| WORKBENCH["数据工作台与 Gin"]
+    WORKBENCH -->|读写制作状态| PRODUCTIONDB[("制作 PostgreSQL")]
+  end
+  subgraph PIPELINE["制作 · 补档案、编写导读与生成图片"]
+    SOURCES["来源与分集配置"] -->|同步与登记| SYNC["Go 数据服务"]
+    SYNC -. 委派模型任务 .-> PI["Pi Durable Agent"]
+  end
+  API -. 查证问答 .-> PI
+  SYNC -->|步骤、验收与定稿| PRODUCTIONDB
+  PRODUCTIONDB -. 定稿投递 .-> READERDB
+
+  subgraph JOURNEYS["核心业务流程"]
+    direction TB
+    subgraph BOOK["阅读与回访"]
+      R1["发现作品"] --> R2["打开章节"] --> R3["查看场景"] --> R4["回到原段"] --> R5["保存后续读"]
+    end
+    subgraph QA["带证据的作品问答"]
+      E1["登录并提问"] --> E2["限定阅读范围"] --> E3["查找证据"] --> E4["核验并保存回答"] --> E5["沿证据继续读"]
+    end
+    subgraph RELEASE["制作与发布一集"]
+      P1["登记选题"] --> P2["取证并编写导读"] --> P3["制作并核验图片"] --> P4["通过五维并定稿"] --> P5["投递并确认上线"]
+    end
+  end
+%% R1 | 在首页发现已发布作品 | apps/web/src/features/worlds/discover-pages.tsx
+%% R2 | 加载已发布章节 | apps/web/src/features/worlds/pages.tsx
+%% R3 | 查看章节内的场景 | apps/web/src/features/worlds/pages.tsx
+%% R4 | 从场景回到对应段落 | apps/web/src/features/worlds/pages.tsx
+%% 历史来源 R5 | apps/ios/Folio/ReaderAccount.swift
+%% E1 | 通过登录后的读者接口提交问题 | apps/api/internal/handler/reader/exploration.go
+%% E2 | 将工具凭证限制于当前回合 | apps/api/internal/handler/reader/exploration_orchestrator.go
+%% E3 | 由探索 Agent 按阅读范围调用查证工具 | apps/api/internal/service/exploration/orchestrator.go
+%% E4 | 核验回答引用并保存回合 | apps/api/internal/handler/reader/exploration_orchestrator.go
+%% E5 | 沿回答引用打开原文 | apps/web/src/features/worlds/exploration.tsx
+%% 历史来源 P1 | apps/sync/episode-plan.example.json
+%% P2 | 依照制作流程收集证据并生成导读 | docs/知识库构建流程.md
+%% P3 | 处理图片候选和视觉验收回执 | ../folio-knowledge/apps/api/internal/service/knowledge/media.go
+%% P4 | 校验五维结果后推进定稿 | ../folio-knowledge/apps/api/internal/service/knowledge/acceptance.go
+%% 历史来源 P5 | apps/sync/cmd/reader-release/send.go

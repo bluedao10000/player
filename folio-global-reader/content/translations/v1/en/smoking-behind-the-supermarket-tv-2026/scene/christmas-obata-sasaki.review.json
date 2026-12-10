@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/christmas-obata-sasaki",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "en",
+  "source_hash": "48feb88a567865b463cafcaaa30a095b1581b56bff3e8d4927f04657623ba661",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "スーパーの裏で光るふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "圣诞喧闹中的橘子",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "佐佐木",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "ff268ff855f24d9e3c18b09da8d86d2bf1e0a45b0a8c8f101a5e6a9a273acbe4"
+}

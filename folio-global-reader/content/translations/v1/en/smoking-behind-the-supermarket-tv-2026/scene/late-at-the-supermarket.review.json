@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/late-at-the-supermarket",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "en",
+  "source_hash": "ff2e1b87782f417757386db92fd578cfeeb10ff0bb59800be2889fc0e80ad254",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "下班后的超市",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "下班后那盏灯",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "佐佐木",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "dc2e0cc81aa9428bd2ef326bc3cdf6f0bfe9aabf299ae0c281eac44382523647"
+}

@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "page": "chapter/jeans-dungeon-expedition",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "ja",
+  "source_hash": "0b25ee1234c24f76c908c821c90b081de8fbf84135e4afb46916f654fdbd83d8",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "浮岛迷宫里的遗迹",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "アンデッドはガチガチでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "転生したら剣でしたII 2期 第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "「怨念」が渦巻く浮遊島の迷宮に挑むフランたち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "転生したら剣でしたII 2期 第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "新たなスキルを手に入れながら順調に進んでいくが、 死霊魔獣を喰らう死霊魔獣である「死霊喰らい」に遭遇し......!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "第2話「ジャン・ドゥービーは優秀でした」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "「怨念」が渦巻く浮遊島の迷宮に挑むフランたち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "転生したら剣でしたII 2期 第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "ジャンに色々バレたおかげで、ならばと鑑定偽装スキルについて教えられました",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "転生したら剣でしたII 2期 第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "彼が罠を解除、また解除不能なら自ら喰らって潰してくれるというアンデッド",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "第2話「ジャン・ドゥービーは優秀でした」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "新たなスキルを手に入れながら順調に進んでいくが、死霊魔獣(アンデッド)を喰らう死霊魔獣である「死霊喰らい」に遭遇し......!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "転生したら剣でしたII 2期 第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "またやはり浮遊島は、名無したちを苦しめたアンデッド研究施設の成れの果てでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "転生したら剣でしたII 2期 第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "やはり「名無し」がいた研究所と同じだ、と痕跡を視聴者に見せてくれました",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "転生したら剣でしたII 2期 第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "死霊を喰らう死霊、ジャンが倒せずフラン達に協力依頼する原因となったアンデッド",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "転生したら剣でしたII 2期 第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "どうも「名無し」は大量の怨念で、強大な悪霊系モンスターになり果てていたらしい",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "転生したら剣でしたII 2期 第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "ジャン『ステファンには死霊耐性、吸収耐性、浸食融合のスキルのみを持たせておいた』",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "転生したら剣でしたII 2期 第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "ステファンは顛末を知らず、巨大悪霊を乗っ取ったら「名無し」の姿になったというだけ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "第2話「ジャン・ドゥービーは優秀でした」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "新たなスキルを手に入れながら順調に進んでいくが、死霊魔獣(アンデッド)を喰らう死霊魔獣である「死霊喰らい」に遭遇し......!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "浮岛迷宫里的遗迹",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "dc0b0fe50dc2c902a98109ae2c1c5f8f193674e4f4cf4af9cef605d87a7e4b89"
+}

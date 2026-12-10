@@ -1,0 +1,79 @@
+-- name: PayPalCreate
+INSERT INTO paypal_payment_orders(reader_id,request_id,environment,plan,amount_minor,credits,locale)
+SELECT $1,$2,$3,p.id,$5,p.credits,$6
+FROM reader_plans p WHERE p.id=$4 AND p.credits=$7
+RETURNING id
+
+-- name: PayPalByRequest
+SELECT id,reader_id,environment,plan,amount_minor,credits,locale,created_at,paypal_order_id,
+ capture_id,approve_url,status,captured_at,starts_at,ends_at,refunded_at
+FROM paypal_payment_orders WHERE reader_id=$1 AND request_id=$2
+
+-- name: PayPalByOwner
+SELECT id,reader_id,environment,plan,amount_minor,credits,locale,created_at,paypal_order_id,
+ capture_id,approve_url,status,captured_at,starts_at,ends_at,refunded_at
+FROM paypal_payment_orders WHERE reader_id=$1 AND environment=$2 AND paypal_order_id=$3
+
+-- name: PayPalFindOrder
+SELECT id,reader_id,environment,plan,amount_minor,credits,locale,created_at,paypal_order_id,
+ capture_id,approve_url,status,captured_at,starts_at,ends_at,refunded_at
+FROM paypal_payment_orders
+WHERE environment=$1 AND (id=$2 OR paypal_order_id=$3 OR capture_id=$4)
+
+-- name: PayPalLockOrder
+SELECT id,reader_id,environment,plan,amount_minor,credits,locale,created_at,paypal_order_id,
+ capture_id,approve_url,status,captured_at,starts_at,ends_at,refunded_at
+FROM paypal_payment_orders WHERE id=$1 AND environment=$2 FOR UPDATE
+
+-- name: PayPalHistory
+SELECT id,reader_id,environment,plan,amount_minor,credits,locale,created_at,paypal_order_id,
+ capture_id,approve_url,status,captured_at,starts_at,ends_at,refunded_at
+FROM paypal_payment_orders WHERE reader_id=$1 AND environment=$2
+ORDER BY created_at DESC,id DESC LIMIT 20
+
+-- name: PayPalLinkOrder
+UPDATE paypal_payment_orders SET paypal_order_id=$2,approve_url=coalesce(approve_url,$3)
+WHERE id=$1 AND status='pending' AND (paypal_order_id IS NULL OR paypal_order_id=$2)
+RETURNING approve_url
+
+-- name: PayPalPeriodStart
+SELECT greatest(clock_timestamp(),max(ends_at))
+FROM (
+ SELECT ends_at FROM reader_paid_periods WHERE $2='live' AND reader_id=$1
+ UNION ALL
+ SELECT plan_until FROM reader_identities WHERE $2='live' AND id=$1 AND plan<>'free' AND plan_until>now()
+ UNION ALL
+ SELECT ends_at FROM web3_membership_grants
+ WHERE reader_id=$1 AND chain_id=CASE WHEN $2='live' THEN 8453 ELSE 84532 END
+ UNION ALL
+ SELECT ends_at FROM paypal_payment_orders WHERE $2='sandbox' AND reader_id=$1 AND environment='sandbox'
+ AND captured_at IS NOT NULL AND refunded_at IS NULL
+) paid
+
+-- name: PayPalGrant
+UPDATE paypal_payment_orders
+SET paypal_order_id=$2,capture_id=$3,status='paid',captured_at=coalesce($4,clock_timestamp()),
+ starts_at=$5,ends_at=$5::timestamptz+interval '720 hours'
+WHERE id=$1 AND status='pending' AND refunded_at IS NULL
+RETURNING captured_at,starts_at,ends_at
+
+-- name: PayPalRefund
+UPDATE paypal_payment_orders
+SET paypal_order_id=coalesce(paypal_order_id,$2),capture_id=coalesce(capture_id,$3),
+ status='refunded',refunded_at=coalesce(refunded_at,clock_timestamp())
+WHERE id=$1 RETURNING refunded_at
+
+-- name: PayPalFinalize
+UPDATE paypal_payment_orders SET paypal_order_id=coalesce(paypal_order_id,$2),status=$3
+WHERE id=$1 AND status='pending' AND captured_at IS NULL
+
+-- name: PayPalLinkCapture
+UPDATE paypal_payment_orders SET paypal_order_id=$2,capture_id=$3
+WHERE id=$1 AND status='pending'
+
+-- name: PayPalWebhookEvent
+SELECT environment,event_type,order_id FROM paypal_webhook_events WHERE event_id=$1
+
+-- name: PayPalInsertWebhook
+INSERT INTO paypal_webhook_events(event_id,environment,event_type,order_id)
+VALUES($1,$2,$3,$4) ON CONFLICT(event_id) DO NOTHING RETURNING event_id

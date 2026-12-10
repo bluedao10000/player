@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "character/fujino",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "look-back-film-2024",
+  "work_id": "05f66b9e-6f41-4193-97e0-97b72e53e9f1",
+  "locale": "en",
+  "source_hash": "b507e4520cbc0f1a9f5ba7ae8e1e637970020c046d57c910c3b84e5dd8444f99",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "a11104eb9b60233bbced3f03483d1e816c20857058242f7c05a1cff11e574a7a"
+}

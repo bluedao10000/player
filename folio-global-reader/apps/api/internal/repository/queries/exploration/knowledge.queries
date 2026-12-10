@@ -1,0 +1,106 @@
+-- name: Scope
+WITH world AS (
+ SELECT version_id FROM published_worlds WHERE slug=$1
+), chapters AS (
+ SELECT m.slug,m.position FROM companion_published_members m JOIN world w ON w.version_id=m.v
+), scenes AS (
+ SELECT h.pages#>>ARRAY['scene/'||$3,'chapter','slug'] AS chapter FROM site_knowledge_heads h WHERE h.work=$1
+ UNION ALL
+ SELECT s.chapter FROM published_scenes s JOIN world w ON w.version_id=s.v WHERE s.slug=$3 AND NOT EXISTS (SELECT FROM site_knowledge_heads WHERE work=$1)
+ UNION ALL
+ SELECT e.slug FROM published_extensions e JOIN world w ON w.version_id=e.v WHERE e.scene_slug=$3 AND NOT EXISTS (SELECT FROM site_knowledge_heads WHERE work=$1)
+)
+SELECT w.version_id,coalesce(c.slug,'')
+FROM world w LEFT JOIN chapters c ON true
+WHERE ($2='' OR c.slug=$2)
+ AND ($3='' OR EXISTS (SELECT FROM scenes s WHERE s.chapter=c.slug))
+ORDER BY c.position,c.slug
+LIMIT 1
+
+-- name: CompanionStills
+WITH members AS (
+ SELECT * FROM companion_published_members WHERE v=$1 AND slug=ANY($2)
+), picks AS (
+ SELECT m.*,p FROM members m JOIN visible_reader_scopes s ON (s.v,s.id)=(m.v,m.acceptance_id)
+ CROSS JOIN LATERAL jsonb_array_elements(s.picks) p WHERE p->>'chapter'=m.slug
+)
+SELECT m.slug,coalesce(m.episode,0),coalesce(m.card->>'label',''),s.slug,s.block,s.place,s.card->>'image',1,s.block
+FROM members m JOIN published_scenes s ON (s.v,s.chapter)=(m.v,m.slug)
+WHERE nullif(s.card->>'image','') IS NOT NULL
+UNION ALL
+SELECT m.slug,coalesce(m.episode,0),coalesce(m.card->>'label',''),e.scene_slug,coalesce(e.scene->>'block',''),
+ coalesce(e.scene->>'place',''),e.scene->>'image',1,''
+FROM members m JOIN published_extensions e ON (e.v,e.id)=(m.v,m.acceptance_id)
+WHERE nullif(e.scene->>'image','') IS NOT NULL
+UNION ALL
+SELECT m.slug,coalesce(m.episode,0),coalesce(m.card->>'label',''),coalesce(s.slug,''),p->>'block',
+ coalesce(s.place,''),p->>'image',2,coalesce(x->>'key','')
+FROM picks m LEFT JOIN published_scenes s ON (s.v,s.chapter,s.block)=(m.v,m.slug,p->>'block')
+LEFT JOIN visible_reader_scopes a ON (a.v,a.id)=(m.v,m.acceptance_id)
+LEFT JOIN LATERAL jsonb_array_elements(a.reader_copy->m.slug) x ON p->>'block' IN (x->>'key',x->>'block')
+WHERE nullif(p->>'image','') IS NOT NULL AND nullif(p->>'block','') IS NOT NULL
+UNION ALL
+SELECT slug,coalesce(episode,0),coalesce(card->>'label',''),'','','',card->>'image',3,''
+FROM members WHERE nullif(card->>'image','') IS NOT NULL
+ORDER BY 8,1,4,5,7
+
+-- name: CompanionPeople
+SELECT DISTINCT ON (slug) slug,card->>'name',card->>'portrait',card->>'href' FROM (
+ SELECT p.slug,p.card,0 priority FROM published_characters p
+ WHERE p.v=$1 AND (p.slug=ANY($2) OR EXISTS(SELECT FROM chapter_appearances a WHERE (a.v,a.person)=(p.v,p.slug) AND a.chapter=ANY($3))
+ OR EXISTS(SELECT FROM scene_appearances a WHERE (a.v,a.person)=(p.v,p.slug) AND a.chapter=ANY($3)))
+ UNION ALL
+ SELECT p.slug,p.card,1 FROM extension_people p JOIN published_extensions e ON (e.v,e.id)=(p.v,p.id)
+ WHERE p.v=$1 AND (p.slug=ANY($2) OR e.slug=ANY($3))
+) p WHERE nullif(card->>'portrait','') IS NOT NULL AND nullif(card->>'href','') IS NOT NULL
+ORDER BY slug,priority,card
+
+-- name: ProductionEvidence
+WITH native AS (
+ SELECT c.* FROM published_chapters c WHERE (c.v,c.slug)=($2,$3)
+), scope AS (
+ SELECT c.slug,c.episode,c.name,c.card->>'href' href,a.research_run,a.reader_copy->c.slug passages
+ FROM native c LEFT JOIN LATERAL (
+  SELECT s.research_run,s.reader_copy FROM visible_reader_scopes s
+  WHERE (s.v,s.world_slug)=(c.v,$1) AND c.episode BETWEEN s.first_episode AND s.last_episode
+  ORDER BY s.id DESC LIMIT 1
+ ) a ON true
+ UNION ALL
+ SELECT e.slug,e.first_episode,e.title,e.chapter->>'href',e.research_run,e.reader_copy->e.slug
+ FROM published_extensions e WHERE (e.v,e.slug)=($2,$3)
+), claims AS (
+ SELECT p.item,r.documents,s.episode,row_number() OVER (ORDER BY p.ord) position
+ FROM scope s JOIN research_runs r ON r.id=s.research_run AND r.v=$2 AND r.stage='ready'
+ CROSS JOIN LATERAL jsonb_array_elements(r.claims) WITH ORDINALITY p(item,ord)
+ WHERE (p.item->>'episode')::int=s.episode
+), verified_passages AS (
+ SELECT 'evidence/'||(p.value->>'key') id,p.value->>'text' text,
+  s.href||'#'||coalesce(p.value->'anchors'->>0,'reading-'||(p.value->>'key')) href,c.source,p.ordinality position
+ FROM scope s CROSS JOIN LATERAL jsonb_array_elements(s.passages) WITH ORDINALITY p
+ JOIN claims cl ON cl.position=p.ordinality
+ CROSS JOIN LATERAL (
+  SELECT string_agg(DISTINCT label,' / ' ORDER BY label) source
+  FROM (
+   SELECT (doc->>'url')||' · '||(doc->>'locator') label
+   FROM jsonb_array_elements(cl.item->'cites') citation
+   JOIN jsonb_array_elements(cl.documents) doc ON doc->>'id'=citation->>'id'
+   WHERE (doc->>'episode')::int=cl.episode AND doc->>'url' <> '' AND doc->>'locator' <> ''
+  ) sources
+ ) c
+ WHERE jsonb_array_length(s.passages)=(SELECT count(*) FROM claims) AND c.source IS NOT NULL
+), evidence AS (
+ SELECT * FROM verified_passages
+ UNION ALL
+ SELECT 'evidence/block/'||b.key,b.text,
+  coalesce((SELECT s.card->>'href' FROM published_scenes s
+    JOIN world_evidence e ON (e.v,e.key)=(s.v,s.evidence)
+    WHERE (s.v,s.chapter,s.block)=(b.v,b.chapter,b.key) ORDER BY s.position LIMIT 1),
+    '/work/'||$1||'/chapter/'||c.slug||'#reading-'||b.key),
+  e.uri||' · '||e.locator||' · '||c.slug||'/'||b.key,b.position+1
+ FROM native c JOIN chapter_blocks b ON (b.v,b.chapter)=(c.v,c.slug)
+ JOIN world_evidence e ON (e.v,e.key)=(c.v,'editorial')
+ WHERE NOT EXISTS (SELECT FROM verified_passages)
+)
+SELECT id,text,source,href FROM evidence
+WHERE nullif(text,'') IS NOT NULL AND nullif(href,'') IS NOT NULL AND nullif(source,'') IS NOT NULL
+ORDER BY position,id

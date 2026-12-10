@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/first-look-at-blutgang",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "ja",
+  "source_hash": "7ba4002ae236deb6365cd84c911a6f83923bb0522149e8bfb71136d184a2ce3f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/name",
+      "source": "露法斯",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "9db4da44afd66c31222aeb945ad849939fb5b2d96ac93f6d6e2196cdd360237a"
+}

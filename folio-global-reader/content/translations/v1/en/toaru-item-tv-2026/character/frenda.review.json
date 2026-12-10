@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "character/frenda",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "en",
+  "source_hash": "399072bb55a621a115dfd52e027c2c38ec3764f2becd0c364a88970632818980",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "道具",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/character/name",
+      "source": "芙兰达",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "8112be55ecd77a5b54943304858fb4e4c41614b7924b9eeae40befc6a9f3c85d"
+}

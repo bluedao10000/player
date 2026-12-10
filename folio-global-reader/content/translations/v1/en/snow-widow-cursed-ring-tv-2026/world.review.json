@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "snow-widow-cursed-ring-tv-2026",
+  "work_id": "7a5d26e6-e072-4542-87a8-26c62d14aceb",
+  "locale": "en",
+  "source_hash": "f750e6d159df0233a5d65952fa5f559d778efb565dd4033a562ac2a44f8c321d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/0/title",
+      "source": "戒指",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/1/title",
+      "source": "雪女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/2/title",
+      "source": "荷物",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "呪蝕",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "巫女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "解呪",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/0/name",
+      "source": "雪乃深冬",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/1/name",
+      "source": "高桥悟",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/0/name",
+      "source": "父亲留下的戒指",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/1/name",
+      "source": "送来的房租补助申请",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/2/name",
+      "source": "误送包裹后的随口邀请",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/3/name",
+      "source": "告白前指轮消失",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/4/name",
+      "source": "山道上诅咒加深",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/5/name",
+      "source": "高桥悟拜访鬼龙院楓",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "父亲留下的戒指",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/1/title",
+      "source": "送来的房租补助申请",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/2/title",
+      "source": "误送包裹后的随口邀请",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/3/title",
+      "source": "告白前指轮消失",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/4/title",
+      "source": "山道上诅咒加深",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/5/title",
+      "source": "高桥悟拜访鬼龙院楓",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/chapters/0/title",
+      "source": "戒指",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/title",
+      "source": "父亲留下的戒指",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/1/chapters/0/title",
+      "source": "雪女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/1/title",
+      "source": "送来的房租补助申请",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/chapters/0/title",
+      "source": "荷物",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/title",
+      "source": "误送包裹后的随口邀请",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/3/title",
+      "source": "告白前指轮消失",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/4/chapters/0/title",
+      "source": "呪蝕",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/4/title",
+      "source": "山道上诅咒加深",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/5/chapters/0/title",
+      "source": "巫女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/5/title",
+      "source": "高桥悟拜访鬼龙院楓",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/6/chapters/0/title",
+      "source": "解呪",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "不擅交际的未亡人雪女与诅咒戒指",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "859bd4f8f06cb7cc231b5e6e433899754c5c63098f531fd7887066b569ace6ba"
+}

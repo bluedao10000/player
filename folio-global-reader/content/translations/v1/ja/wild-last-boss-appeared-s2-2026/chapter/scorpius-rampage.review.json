@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "page": "chapter/scorpius-rampage",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "ja",
+  "source_hash": "4aa7a783949c8bbabd1c61efee9ac1b7d62d5377f063cc12d65b956ee2438c5c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "露法斯站在要塞平台",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "空飛ぶイケメンが現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第14話 · Episode 14",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "ブルートガングに迫る魔物の大軍を、ルファスは方々から回収した武器で一掃する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第14話 · Episode 14",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "これでウィルゴはレベルアップできるはず、と考えたものの、ルファスの目には、飛んでいくマナが見えていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第14話 · Episode 14",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "以前は見えなかったものが、ルファスとの同調が進んだことで見えるようになったらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "暴走するスコルピウスが現れた！ · Episode 14",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "覇道十二星天「蠍」のスコルピウス率いる魔物の大軍が「ブルートガング」へ迫るなか、ルファスは要塞都市の内部で「蟹」のカルキノスと再会する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第14話 · Episode 14",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "再会したスコルピウスとの戦いが始まると、ルファスの中の戦闘本能が顔を出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第14話 · Episode 14",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "さあ、次は何を見せてくれる、二百年間ただ遊んでいたわけではあるまい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第14話 · Episode 14",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "そう昂ぶったところで、いや待て、落ち着け俺、これじゃただの戦闘狂だ、と自分を引き戻す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "暴走するスコルピウスが現れた！ · Episode 14",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "200年後も変わらぬ忠誠を誓い十二星天への復帰を果たしたカルキノスと供に、一行は豹変したスコルピウスと対峙する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第14話 · Episode 14",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "スコルピウスの本来の姿が現れると、その力は時間とともに増していく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第14話 · Episode 14",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "まだ女神補正が上がり続けているのか、と気づいたルファスは、その仕組みを冷静に見抜いていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第14話 · Episode 14",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "相手が死なないようHPを調整しながらの戦いは面倒なものだ、とぼやきつつ、少し痛いぞ、我慢しろよ、と流星の一撃でスコルピウスを制する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第14話 · Episode 14",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "けれど、単純に気絶させても終わりにはならない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第14話 · Episode 14",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "女神の思考誘導を解く方法、その鍵としてルファスが名を呼んだのは、ディーナだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第14話 · Episode 14",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ルファスは、ディーナに女神の思考誘導の解除を頼む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第14話 · Episode 14",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "調べてみると、スコルピウスのルファスへの独占欲が無理やり伸ばされていたらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第14話 · Episode 14",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "本来は意中の相手には決して攻撃を加えない良識的なヤンデレのようですね、という分析に、ヤンデレに良識もクソもないだろう、と返すルファスのツッコミが冴えていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "露法斯站在要塞平台",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "91251845890a7754902f4d2c91251bfb3c4b33286a1b3aa8b6ddb9a516c225fb"
+}

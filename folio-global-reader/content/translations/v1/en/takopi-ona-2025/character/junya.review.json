@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "character/junya",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "takopi-ona-2025",
+  "work_id": "f29cc938-1afd-4a49-861e-a37d72885280",
+  "locale": "en",
+  "source_hash": "355e265c0d36a3896fb0f9a444f83f28f76bbb8ef20f0089534c701da0589df9",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "09c71d5629ee51c09974ab6ca96fb0a90344e2b28dca1ca982ecc85ca5033a7c"
+}

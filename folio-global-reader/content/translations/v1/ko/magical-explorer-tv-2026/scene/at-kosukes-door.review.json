@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/at-kosukes-door",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "ko",
+  "source_hash": "dbb30c0ac06a93a0e0e93077b32761846acab305a51f60f676a1a205241deb96",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "配角也能走自己的路",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "到访的学园长",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "花邑毬乃",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "4943675ec9e3c8d4dbdcdc633ce0fd818af740f43121a234afdfd651e5b93d8e"
+}

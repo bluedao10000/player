@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/roni-amona-beluel-inquiry",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "dark-summoner-on-air-2026",
+  "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
+  "locale": "en",
+  "source_hash": "a7ef48363866e0f99bff1bfe832983e62bafa4b778cc00620537c008dbb1fc1f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "ダークサモナーと教会の審問官",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "罗尼看信傻笑",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗尼",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "893acbb56d1906bf413b976c809167e041d363cd4f80b4c08e1acfa906de44a8"
+}

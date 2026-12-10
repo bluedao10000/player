@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "scene/unstamped-letter",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "en",
+  "source_hash": "9934126c1b423c41dc249e9693f4cc41383316d465af585b9601d5033a4f7176",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "path": "/attribution/0/locator",
+      "source": "manifest",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "84c692e17cb4fd8383d66d5a6c33c9989c7ec63a4dd8174f51b1edc8ba383e93"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/episode-4-girls-encounter",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "ja",
+  "source_hash": "4e0ea01a631bc9bd30fd9088b0780755bbe964df21be90db0e3e7bb6605d064a",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "少女たちの出会い",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "倪亚入学来到王都",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "050cf3710f5d85533c2d2773791085a10883f00dfb27f27c3a3db4998d653ca1"
+}

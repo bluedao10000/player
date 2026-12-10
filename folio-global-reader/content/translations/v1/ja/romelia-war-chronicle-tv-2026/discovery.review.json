@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "romelia-war-chronicle-tv-2026",
+  "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
+  "locale": "ja",
+  "source_hash": "fc06bc81ac74723064a5bf503e18f0ac01de4ded0028b557d48650786f7c69ae",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/3/title",
+      "source": "青年の苦悩",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "目指す先",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "未来の話",
+      "lang": "ja"
+    }
+  ],
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://romelia-senki.com/",
+  "review_digest": "4a12c4e88a6f67a0bc58b0085e2e89f901e3bb708a4b4c617fc2f0c30b534d83"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/forest-meeting",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "takopi-ona-2025",
+  "work_id": "f29cc938-1afd-4a49-861e-a37d72885280",
+  "locale": "ja",
+  "source_hash": "f48ec4f97abdef8e6065744ad3b4009509024d125bfb8d1981964622eb6c2ada",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "review_digest": "cf6890b77e058f1b8673bdd56ad35f021faa41ef9688833aef3ff6886d739184"
+}

@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "page": "chapter/the-white-snake-immortal",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "ja",
+  "source_hash": "d6b6dd8531d310f09162c8608a30600e9abb504bceda9eb157d853fd93e6f03e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "The White-Snake Immortal · Episode 53",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "Lahan invites Maomao to investigate the rumored White Lady, an albino performer who can supposedly p",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "第53話「白蛇仙女」 · Episode 53",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "白蛇のごとき白い髪と赤い目を持ち、仙術を使うと言われている“謎の仙女”がちまたを賑わせていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "The White-Snake Immortal · Episode 53",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "During the show, Maomao witnesses her guessing hidden numbers, transforming copper into gold, and pe",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "The White-Snake Immortal · Episode 53",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "She later exposes the tricks as clever uses of heat-sensitive plating, salt-treated ink, sound, vapo",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "The White-Snake Immortal · Episode 53",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "However, Maomao says the liquid the White Lady drinks during the performance is mercury, a poison.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "The White-Snake Immortal · Episode 53",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "Days later, the White Lady's Show mysteriously disappears, leaving behind reports of mercury poisoni",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "The White-Snake Immortal · Episode 53",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "With all that, Maomao wonders what is the White Lady aiming to accomplish.",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "48561c951531e4f05a15b592a761cc72e58029ebaf71c69d819105bd6454cb8c"
+}

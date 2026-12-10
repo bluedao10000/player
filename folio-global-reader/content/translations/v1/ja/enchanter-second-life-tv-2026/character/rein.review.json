@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "page": "character/rein",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "ja",
+  "source_hash": "89c3def56b199a38416ddcadeb9846b4529b213e80b9e0e2780f74983c38c03b",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "失业后的新公会",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/1/title",
+      "source": "雷恩第一次找到搭档",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/2/title",
+      "source": "莉莉与玛格丽特的旧怨再燃",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/5/title",
+      "source": "あのパン屋には一度も行ったことが無かったのでこれを機にメロンパンでも頬張って犬の散歩にでも行くかワフッ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/6/title",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！",
+      "lang": "ja"
+    },
+    {
+      "path": "/character/name",
+      "source": "雷恩",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "街上试验防具",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/2/title",
+      "source": "莉莉决定再赴ガドレーザ",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_previews/3/title",
+      "source": "光龙遗迹洞窟崩塌",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/4/title",
+      "source": "雷恩留在青之水晶",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/5/title",
+      "source": "寻找新冒险成员",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "7d096bc65f63d5bf415a78ac2748c04fe788f198e61721f95504e67a8025b89d"
+}

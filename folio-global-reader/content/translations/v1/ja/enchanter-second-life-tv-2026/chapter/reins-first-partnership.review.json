@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "page": "chapter/reins-first-partnership",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "ja",
+  "source_hash": "395cc19e482066017970d30894e7a74954a3133d6ae3c5eea938c8d956c4fa0d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "雷恩第一次找到搭档",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "莉莉与玛格丽特的旧怨再燃",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "ドラゴンを前にしたリリィは、二年前のクエスト失敗で殺されかけて以来、戦闘を想像するだけで息が乱れ、剣も握れないと打ち明けます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "それでもレインと現場に来た彼女の前にドラゴンが現れ、レインは強化した服で炎を受け止めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "彼は剣で攻撃を試みますが、リリィは相手を引きつけて攻撃を待つよう指示。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "レインは彼女の助言を信じ、炎を服で防ぎながら機をうかがいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "リリィは恐怖にとらわれつつも状況を見極め、攻撃の好機を告げ、レインが一撃を加えてドラゴンを倒しました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "第2話「強化した服を着ていたら痛恨の一撃で破壊されトラウマを抱えたプライベートコーデ女子に渾身の一撃を食らう。」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "戦えないリリィと冒険初心者のレインの前にドラゴンが襲い掛かるが、リリィの経験とレインの強化付与によって、なんとか危機を打開する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "討伐後、リリィは強化で威力を上げても武器や服の耐久力は上がらないと指摘します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "剣や服が限界を迎えたことが分かり、レインは自分が戦って勝てたことに驚きます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "戦いのあと、レインはリリィがS級冒険者の同行で討伐が失敗しても青の水晶への非難を避け、自分の命を投げ出すつもりだったのではないかと推し量ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "リリィはその見立てを寝言扱いしつつ、戦えなくなった自分を受け入れてくれた青の水晶のため、何かしたかったと明かして謝罪。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "いつか必ず再び戦えるようになると誓い、この日のことは内緒にしてほしいと頼みます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "第2話「強化した服を着ていたら痛恨の一撃で破壊されトラウマを抱えたプライベートコーデ女子に渾身の一撃を食らう。」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "討伐後、クエストに同行した真意を見抜かれたリリィは、レインに本音を吐露する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "レインは承諾し、自分には強化付与の技術はあっても戦闘経験がないとして、共に冒険してほしいと提案。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "リリィも応じ、二人は組むことになります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ドラゴン討伐でレインは700ポイントを得ますが、日が暮れるため帰還せず泊まることに。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "火を囲むレインが冒険者になれた喜びを語る姿を見て、リリィは何かに納得します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "第2話「強化した服を着ていたら痛恨の一撃で破壊されトラウマを抱えたプライベートコーデ女子に渾身の一撃を食らう。」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "レインはそれを受け止め、改めてリリィを冒険に誘うのだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "移動中、二人は王獣の牙の冒険者たちと遭遇します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "レインは、自分が追放された場にいなかった者たちなので、まだ元仲間として認識しているかもしれないと考えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "リリィは揉め事を避けるため私服で町娘を装いますが、コーネリアスはレインに声をかけ、連れがリリィ・フラムベルに似ていると疑います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "リリィは本人を嫌っている町娘だと偽り、やり過ごそうとします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "第2話「強化した服を着ていたら痛恨の一撃で破壊されトラウマを抱えたプライベートコーデ女子に渾身の一撃を食らう。」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "帰路、ふたりは「王獣の牙」の冒険者・コーネリアス一行と遭遇する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "その後、コーネリアスはレインの連れであるリリィを渡せば許すと迫ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "レインは拒み、自分はもう王獣の牙の仲間ではなく、仲間たちの武器への強化付与も解除したと明かします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "リリィが恐怖を越えてドラゴン討伐、レインは王獣の牙と対峙する · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "手にした小石に強化付与を施して投げつけ、さらに踏めば痛手を負う仕掛けになると示すと、コーネリアスたちはその場を去りました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "第2話「強化した服を着ていたら痛恨の一撃で破壊されトラウマを抱えたプライベートコーデ女子に渾身の一撃を食らう。」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "コーネリアスにリリィを奪われそうになったレインは、「王獣の牙」メンバーの武器や防具への強化付与を全て解除したことを告げ、一行と真っ向から対立する――!",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "f73d7b9df7e48b1cb3c01248319e4dff00346059ce1014c3a8c90fb2de5e5958"
+}

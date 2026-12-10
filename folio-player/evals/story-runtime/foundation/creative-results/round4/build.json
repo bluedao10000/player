@@ -1,0 +1,13 @@
+{
+  "originalBaseline": "96ea227e1204622f20ab9e7ea309e9cf5c0cc97a",
+  "headAtStartup": "1ce51113d89143af6ee458d9cdf7dcfb2007573d",
+  "sourceSHA256": {
+    "apps/agent/src/original-scene.ts": "ab3512e712fd019b52852f3b5eadbf1d41e6071f280693559b762d7b43f3d7a3",
+    "apps/agent/src/original-scene-domain.ts": "b586599378b52e5a3abd856259af9a364373c2b986cc6d85489eec809f1006c2",
+    "apps/agent/src/story-scene-service.ts": "cec01feab943fbbd1d58e12743493874af8e01cfafd5be672d037d291584c91e",
+    "apps/api/internal/handler/reader/story_branches.go": "a6f5eb658fc8739dd4ab47308d682569b83773f448070306640abfe4554ca493",
+    "apps/api/internal/service/storysession/store.go": "63f6be13254497c2785767c62fb5ea9fae55fd14bb2d5afa4008b54de8254a8b",
+    "evals/story-runtime/foundation/creative.py": "66afd7785c731edcfcfe3ce61524dad5ae40403bf830a3b2260be4db34122fd0"
+  },
+  "apiBinarySHA256": "653fb0fc2c2337093edd2227a14fdb0e08d6dd865109165801f9e1100a62f13e"
+}

@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "page": "chapter/my-juniors",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "ja",
+  "source_hash": "6235b7c718452eced57d59ea6a252a56d3aa19accf415561d8240109330af133",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "公寓屋顶的闲谈",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "ニャーはボケよりツッコミ寄りにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『ヤニねこ』2話で何が起きた？ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "公式に公開された第2話のあらすじでも、ヤニ切れを起こしたヤニねこが、隣人であり後輩でもあるヤクねこへ一本分けてもらおうとするところから物語が始まると説明されています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『ヤニねこ』2話で何が起きた？ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "やがてヤクねこから仕事を勧められたヤニねこが、「自由な生き方」を語る流れへ進んでいきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『ヤニねこ』2話で何が起きた？ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "アニメイトタイムズ+1 第1話だけを見ると、ヤニねこは社会から少し外れたところで勝手に生きている孤独な獣人にも見えました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『ヤニねこ』2話で何が起きた？ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "でも第2話を見れば、ちゃんと後輩がいて、くだらない話をして、一緒に街を歩いて、火を貸してもらうような関係がある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "第2話「ニャーの後輩たちにゃ」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "ヤニ切れしちゃったヤニねこは、隣人の後輩・ヤクねこに一本せびりに行く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『ヤニねこ』2話で何が起きた？ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "そしてカーテンの向こうから見えた煙をきっかけに、ヤニねこは隣室のヤクねこの存在に気づきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『ヤニねこ』2話で何が起きた？ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "夜の街を歩くヤニねことヤクねこは、路地裏で占い師の老婆に声をかけられます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『ヤニねこ』2話で何が起きた？ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "第2話でもっとも『ヤニねこ』らしい場面の一つが、アパートの屋根で交わされるヤクねことの会話です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『ヤニねこ』2話で何が起きた？ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "腹を空かせたヤニねこを見たヤクねこは、自分が働いている日当制のバイトを紹介しようとします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『ヤニねこ』2話で何が起きた？ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "そして空に浮かぶ雲を見ながら、何にも縛られず、雲のように自由に生きるという自分なりの価値観を語ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『ヤニねこ』2話で何が起きた？ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "その言葉を聞いたヤクねこは、先輩をまぶしそうに見上げます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『ヤニねこ』2話で何が起きた？ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "アニメイトタイムズ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "第2話「ニャーの後輩たちにゃ」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "そんな中、バイトを勧められたヤニねこは、ヤクねこに「自由な生き方」を語り始める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "公寓屋顶的闲谈",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "11463a3e4c646bd8cebf8c8c61577007e871dc960d9ec207241848e85d7dfba9"
+}

@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "page": "chapter/the-last-volume",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "ko",
+  "source_hash": "91565731d28eaba3d879a40e265a316d30976b9d54b8c6b870fa68522a85fb74",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "The Last Volume · Episode 52",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "At Ah-Duo's villa, Suirei confirms that Maomao is missing one encyclopedia volume, and reveals her t",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "第52話「最後の一冊」 · Episode 52",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "その行方を知るかもしれない翠苓に会うため、猫猫は元四夫人・阿多の屋敷を訪問する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "The Last Volume · Episode 52",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "Convinced of Shisui's smarts, Ah-Duo suggests she left contingencies, leading Maomao to realize the ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "第52話「最後の一冊」 · Episode 52",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "話をするうちに、猫猫は“ある人物”が残していた手掛かりに気づく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "The Last Volume · Episode 52",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "Jinshi retrieves it from the confiscated clinic contents and hands it to Maomao.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "The Last Volume · Episode 52",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "The book details distinguishing traits of plague locusts, suggests limiting their numbers by elimina",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "The Last Volume · Episode 52",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "A small plague is considered a precursor to a larger plague.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "The Last Volume · Episode 52",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "The situation may have deteriorated over the Shi clan's violation of the Empress Regnant's logging b",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "The Last Volume · Episode 52",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "Maomao suggests banning sparrow hunting and promoting grasshopper dishes.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "The Last Volume · Episode 52",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "The three Verdigris princesses discuss a \"white sorceress\" whose performances of mind-reading, creat",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "The Last Volume · Episode 52",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "Maomao, believing it is a scam, thinks it is an immediate concern for Jinshi, as many in the sorcere",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "8cb262105381e95864a41c9b13fc15e449401fa36efdebf428ca21c260724b0a"
+}

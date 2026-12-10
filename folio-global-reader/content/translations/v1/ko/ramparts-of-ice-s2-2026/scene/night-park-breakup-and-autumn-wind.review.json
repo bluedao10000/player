@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/night-park-breakup-and-autumn-wind",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "ko",
+  "source_hash": "3811a35352eb65946214df6b08549a8a92edbe7a26845f70b11b22c37866d3fd",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "移り目",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "夜晚公园分手",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "雨宫湊",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "be6f81e9f14111f8c8cef39e99169c90bd7335a0c4b9a7463dd271a485a4f249"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/searching-the-forest",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "sekamajo-tv-2026",
+  "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
+  "locale": "en",
+  "source_hash": "08e59082ea768d11c8e3fdd80f78c34be6e31681bb8a1858232a6f852ff495ad",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene/title",
+      "source": "森林里的攻略",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗娜",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "26341fb8cab32f049273fbd5163c2bbf9ad1a30a174610b517d67017d11fd791"
+}

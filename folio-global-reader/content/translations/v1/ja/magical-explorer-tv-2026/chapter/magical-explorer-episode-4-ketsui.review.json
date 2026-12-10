@@ -1,0 +1,445 @@
+{
+  "schema": 1,
+  "page": "chapter/magical-explorer-episode-4-ketsui",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "ja",
+  "source_hash": "2c25ff23c8a63801d4122499c9d826b1e98e70e77dc1d71de99eb4961ade15cc",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "薄明的岫与七海加入",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "ごきげんよう、ツクヨミ魔法学園",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "第4話「決意」は、強くなることを急ぐ幸助がソロ専用ダンジョン「薄明の岫」に挑み、そこでメイドナイトのななみと出会う回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "花邑家に新しい住人が増える大騒ぎを経て、物語はついにツクヨミ魔法学園の入学式へ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ゲームの本編が始まる直前の、にぎやかで少し胸が高鳴る一話を振り返っていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "みんなをハッピーエンドに導くと決めた幸助には、やるべきことがある。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "それはなるべく早く強くなること」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "本作のゲームには「時間制限のあるイベント」があり、自分の成長が遅れたせいでヒロインを助けられなかった、という事態だけは避けなければならない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "冒頭のモノローグだけで、第3話の誓いが本気だったことがよく伝わってくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "決意 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "決意 一刻も早く強くなるため、ソロ専用ダンジョン「薄明の岫」を攻略する幸助。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "毎日身体強化をかけて刀を振り続けた幸助は、「この技だけは物にしてみせる」と「抜刀術」を放つ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "才能がなくても努力で一つの技を磨き上げる、という幸助の姿勢は、この作品の大事な芯になっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "雪音先輩の稽古の場面は短いながらも、第3話で結ばれた師弟のような関係が今も続いていることを感じさせてくれた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "刀を手渡す先輩の得意げな様子は、ダンジョンの緊張感とは違う穏やかさがあって印象に残る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "幸助が一人で強くなろうとしているようでいて、実際には先輩や姉さんたちに支えられながら成長していることが、こうした何気ない場面から伝わってくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "ダンジョンの最奥で幸助を待っていたのは、「天使のはしご」と呼ばれるのも納得の光が差し込む美しい場所と、ゲームとは見た目の違う封印結晶だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "主人公がしていたように魔力を込めるが、桁違いに増やしたはずの魔力でもなかなか足りない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "寝るとき以外はエンチャントを維持し、模擬戦では限界まで魔力を使い切る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "幸助のゲーム知識がはじめて通用しない場面であり、ここから先は攻略本のない世界を歩いていくことになるのだと感じさせた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ホムンクルスのような存在なのかと尋ねる幸助に、彼女は「いえ私は天使であります」と答える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ゲームで仲間にできる初期ヒロインに天使はいなかったというから、天型を選んだことで物語が少しずつずれ始めているのかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "名前は識別番号のセブンスリーから取って、ななみに決まった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "安直だと文句を言いながら、結局はまんざらでもなさそうに受け入れるやり取りがかわいらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "付属のコスチュームを広げて見せられた幸助の「なんでスクール水着なんだ」、呼び方のデフォルトが下等生物だと知っての「デフォルトひでえな」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "ななみのボケは止まらず、ついには「誰かツッコミ変わってくれ」と幸助が音を上げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "真顔でとんでもないことを言い続けるななみと、全力でツッコむ幸助。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ななみが加わったことで、花邑家の会話のテンポががらりと変わったのがよく分かる場面だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ななみのボケは一見すると突拍子もないものばかりだが、よく見ると相手の反応をきちんと確かめながら言葉を選んでいるようにも見える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "リュディを奥様と呼んで動揺させ、はつみを同じく奥様と呼んで味方につける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "初対面の家でここまで場の空気を読み切ってしまうあたり、ただの面白いメイドではなく、かなり頭の回る仲間なのだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "これからの戦いで、その賢さがどう生きてくるのかも楽しみだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "もっとも、全員がすんなり受け入れたわけではない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "リュディを守る立場からは「得体が知れません」と、はっきり反対の声が上がる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "何かあってからでは遅いという心配はもっともで、浮かれた空気の中にきちんと慎重な視点が置かれているのがいい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ゲームの知識で先回りしながらも、天型のメイドナイトという予想外の存在を仲間にしたことで、幸助の物語は確実にゲームの筋書きから外れ始めている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "知っているはずの世界が少しずつ知らない姿を見せていく、そのわくわく感がこの回の大きな魅力だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "ななみの加入で花邑家はぐっとにぎやかになり、リュディやはつみの新しい表情もたくさん見られた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "ギャグの比重が大きい回でありながら、幸助の努力と誠実さがきちんと描かれていたのもうれしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "いよいよ学園生活が始まり、ゲームの本編に足を踏み入れた幸助が、知識と努力でどこまで運命を動かしていけるのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "これからの学園での日々を見届けたいと思わせる第4話だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "振り返ってみると、第4話は幸助が一人で積み上げてきた努力が、ななみという仲間の形になって返ってきた回でもあった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "決意 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "ダンジョン内の巨大な卵から誕生させた高性能メイドナイトシリーズ ななみを仲間に加え、準備は整った。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第4話「決意」感想｜メイドナイトななみと始まる新生活 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "一人で強くなろうとしていた幸助の隣に、並んで歩く仲間が加わったことの意味は、きっとこれからの物語で大きく効いてくるはずだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "薄明的岫与七海加入",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "a0d2c3b64ed915db1ac1f95308d7f9261ce76705bde61b0f398818e64cf9942f"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "snow-widow-cursed-ring-tv-2026",
+  "work_id": "7a5d26e6-e072-4542-87a8-26c62d14aceb",
+  "locale": "en",
+  "source_hash": "2888e2804c4f833428acb7d39d1fe37b39f9d439920dfe53699c67891857dc80",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [],
+  "title_attribution": "English anime title from OceanVeil.",
+  "review_digest": "abbdc6574ee66febcf83b287af1b60ec767cfe9c7c49ff3abe884ce8c365d7b8"
+}

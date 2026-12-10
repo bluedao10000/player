@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/back-at-the-desk",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "look-back-film-2024",
+  "work_id": "05f66b9e-6f41-4193-97e0-97b72e53e9f1",
+  "locale": "ja",
+  "source_hash": "0cb5f95b4317465da61750e9a22d70d2fe478c379aa55749271d7425839a1a9d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "review_digest": "f8fbcd4961185d6aef724fdaf4e2c2d52a8bb9424536b7ab06179d6100b3ea83"
+}

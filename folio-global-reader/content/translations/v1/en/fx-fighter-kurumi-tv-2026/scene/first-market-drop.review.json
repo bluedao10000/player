@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/first-market-drop",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "en",
+  "source_hash": "b19a89cf05052c61aca9d4be9887496a142acc352c6de0e382f836146d1c95ce",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene/title",
+      "source": "屏幕前的第一次亏损",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "福贺久留美",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "3bfac3828a57d5fa31629dbdef9dc17cea5e2ffe7e64913d9c56aa72632e28e1"
+}

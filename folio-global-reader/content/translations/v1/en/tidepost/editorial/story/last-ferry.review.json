@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "page": "editorial/story/last-ferry",
+  "public_revision": 1,
+  "revision_domain": "bundled-editorial",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "en",
+  "source_hash": "5f49df1578bb39bec76fc04b868143b8caaf83394df55874c24a02999b236258",
+  "review_status": "reviewed",
+  "extras": {
+    "/alt": {
+      "source": "夕阳下，一艘渡船停靠在白帆港码头",
+      "target": "A ferry moored at the White Sail Harbor pier at sunset"
+    },
+    "/category": {
+      "source": "短篇故事",
+      "target": "Short story"
+    },
+    "/intro": {
+      "source": "潮水退去之前，码头上还有最后一位乘客。",
+      "target": "Before the tide goes out, one last passenger is still waiting at the pier."
+    },
+    "/location": {
+      "source": "旧渡口",
+      "target": "Old Ferry Landing"
+    },
+    "/options/0": {
+      "source": "沿着水迹寻找",
+      "target": "Follow the wet footprints"
+    },
+    "/options/1": {
+      "source": "去船上核对名册",
+      "target": "Check the register aboard the ferry"
+    },
+    "/replies/0": {
+      "source": "水迹一直延伸到售票亭。你们在窗台发现半张褪色的儿童船票，背后写着一个夏天的日期。",
+      "target": "The wet footprints lead all the way to the ticket booth. On the sill, you find half a faded child’s ticket, with a date from one summer written on the back."
+    },
+    "/replies/1": {
+      "source": "旧名册里夹着一张儿童票存根。阿澪把日期对上潮汐表，发现今晚恰好是同一次大潮。",
+      "target": "A child’s ticket stub is tucked into the old register. Mio checks its date against the tide table and realizes that tonight’s spring tide matches the one on the ticket."
+    },
+    "/scene": {
+      "source": "末班船将要解缆。阿澪指着长椅下的水迹问：“刚才那双鞋，是谁放在这里的？”",
+      "target": "The last ferry is about to cast off. Mio points to the wet marks under the bench. “Who left those shoes here just now?”"
+    },
+    "/title": {
+      "source": "末班渡船",
+      "target": "Last Ferry"
+    }
+  },
+  "originals": [],
+  "review_digest": "84c4a7e28c027251503201dbcc06e9240dd29930eaafdba016297d30600c6463"
+}

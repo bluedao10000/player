@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "sekamajo-tv-2026",
+  "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
+  "locale": "ja",
+  "source_hash": "94bd5430807c235879c78257d67856330b245b7b4bbd360f6feab4a5ff08d96d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/2/title",
+      "source": "掲示板を見てみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "救世主をやめてみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "秘密兵器を作ってみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "転移してみた！",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "16b3fb4a4782b7a01ba3a03416be368532ea7076d304c6a1e4ec6b1f0d0f577a",
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://sekamajo-anime.com/"
+}

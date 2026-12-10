@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/lake-hut-royal-marriage-mission",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "en",
+  "source_hash": "cb43988a2a32ae20b26cdc518adf69c8f201f86a25afb76556f7a294699cce70",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "魔女も知らない騎士の任",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "哈里朱来到湖边庵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "哈里朱",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "b5f4e9ae905bd3a66a6e39539ecab35e79db5b009b0c8622952f0b026a534b95"
+}

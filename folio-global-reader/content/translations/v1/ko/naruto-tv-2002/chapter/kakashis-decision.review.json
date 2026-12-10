@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "page": "chapter/kakashis-decision",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "naruto-tv-2002",
+  "work_id": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+  "locale": "ko",
+  "source_hash": "9c33bac4a7a4761f41963e18814b10648f1ae447b49d899aac37c08acdef0172",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "You Failed! Kakashi's Final Decision · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "After his sneak attack failed, Sasuke attempts to fight Kakashi before being buried up to his neck u",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "You Failed! Kakashi's Final Decision · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "From there, Kakashi subjects Sakura to a genjutsu of Sasuke bleeding to death before dealing with Na",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "You Failed! Kakashi’s Final Decision · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "With the threat of failure hanging over their heads, Naruto, Sasuke and Sakura do everything they kn",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "You Failed! Kakashi's Final Decision · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "Once the time limit for the test is reached, Naruto is tied to a pole, and Kakashi deems all members",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "You Failed! Kakashi's Final Decision · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "From there, Kakashi offers to give Team 7 one final chance and leaves them with a single order to fo",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "You Failed! Kakashi's Final Decision · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "However, knowing that they need Naruto at full strength for what Kakashi has in store for a make-up ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "You Failed! Kakashi's Final Decision · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "Having watched the entire event, Kakashi dramatically appears before them.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "You Failed! Kakashi's Final Decision · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "As Kakashi apparently prepares to punish them all, Sakura and Sasuke stand up to him, explaining tha",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "You Failed! Kakashi's Final Decision · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "Ultimately, finding a group who actually met his test's standards, Kakashi decides to pass Team 7 an",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "You Failed! Kakashi's Final Decision · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "From there, Kakashi reveals that the other teams he tested failed not because of their failures in t",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "You Failed! Kakashi's Final Decision · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "He explains the essential need for ninja groups to work as a unit, as well as stating his own ideal ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "You Failed! Kakashi’s Final Decision · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "But it will take some wise advice from Kakashi to teach these selfish ninja a thing or two about tea",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "f7da71a30333b85b911918d54a06c7210c71233350c525c44809bebd4c2c67fd"
+}

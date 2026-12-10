@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "page": "chapter/undead-was-hard",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "ja",
+  "source_hash": "8cdd537ace6c59000af7f4d47596ca478014367c3c7834964cde47dca3e0a3f3",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "芙兰承受重击受伤",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "アンデッドはガチガチでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "死霊の王は絶望でした",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "あまりにイケボなリッチと最終決戦 まるで勇者かガンダムMk-IIIの声!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "ただ問題は、隻眼スケルトンが「特殊だった」という事でしょうか 今度のはあれほど強くない?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "レベルアップと装備で対応できる?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "また名無したちについて未だ謎 ステファンの使命といいどう明かすのか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 地下九層で待ち構えていたのは、因縁の骸骨騎士だった!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "エクストラスキル潜在能力解放が猛威 解放後は、その剣を受けるだけで足が骨ごと断裂するほど桁外れの膂力に あれはモンスターとしての固有スキル?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "それとも素体となった青年の力?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "いずれにせよ素体の青年は執念が強かった とても仲間想いだった その執念がスペックを引き出していた とすると他はあれほど強くない?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "格上の敵を前に、師匠とフランは苦戦を強いられる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "師匠はスキルで単独行動が出来る 今回そのスキルによって、使い手・フラン側の動きを強引に補正する新技を開発 フラン自身の最強剣技と連携 技で生じる隙を、強引に消して勝利 応用性が非常に高い技ですね です",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ジャンの見立てでは技量でフラン完敗 その分師匠が補っている この後の展開への前振りだったか また今期、フランのステータスは未開示 敵と比べ難いのがもどかしい 数値化は興ざめも起こるからでしょうか ジリ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ますます攻めあぐねる二人 早々に決着をつけねばならないのに、攻めにくいスキルを多数搭載している 敵ながら見事なコーディネイトですわ 見えた勝ち筋 自動攻撃対策で魔力障壁を限界に 今回だいぶポイント使い",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "この個体の特殊性もあったようですが 具体的なステータス数値は表示されず 師匠の想定外は、敵が動揺のあまりエクストラスキルを発動させてしまった事 使用者により様々なデメリットを負うスキル 本来使いたくな",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "四肢断裂の激戦 あまりに重い一撃に、受け止めただけで足が千切れてしまったフラン 肉が千切れ、折れた骨が露出 一瞬といえどグロ画像 ホントよく描いてくれました グロでしたが、これは無理だと思える絶望感 ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "次は切り札も持ち出しますし 現状、今後は幅を増やしていけるのか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "師匠はスキル奪取を図り失敗 通じない事例を知る というか絶対有効だったら、スキルスティール持ちが有利すぎるから仕方ない 誤解が解けただけめっけもん さすがにそんな便利なスキルはない!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "剣聖フラン 師匠でもLv5までで手一杯だったらしい 剣聖技アップで技量では優位へ 流れを変えたのは、剣聖スキルに費やして一気に底上げした事 前期で得た剣術の上位スキル その引き上げは劇的 スペックで負",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "中身は世紀末!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "どんな子に成長していくのか 魔剣を貰うフランかわいい 先の女ゾンビはメイドに、ダークナイトは自身の装備に改造しようとワクワクのジャン やはり彼、名無しとは別人なのか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "また即死魔剣はフランに サブ武器がまた一つ にしてもジャンが名無しに託した使命とは?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "なんとか核となる魔石の位置を探り当てるが......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ダークナイトは特別「執念」が強かった 馬を殺され仲間の仇だと奮起 あれは仲間想いな青年の残滓だった 名無したちを思う青年の残滓 強い思いの賜物 なら他個体より格上だったんでしょうか CV三木さんが楽し",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "しかしジャンがカレーと欲張りセットを所望したのでフランも要求 カレーと合うからね 仕方ないね 今週も「かわいい」が摂取できた!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "フランとウルシ、Lv向上 フラン12歳はLv28まで上昇 ウルシは1から6へ 今はフラン職業「魔剣士」 ジャンの決意 ジャン、リスクを負う秘密兵器の「杖」 フランもレベル、スキルが向上 これまでとは戦",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "強制転移され一気にダンジョンコアの間へ 次々死んでいく仲間達 ここまでやると幻か と思ったら、恐怖で恐慌状態にするリッチの能力を喰らっただけだったらしい なんていい声のリッチ!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "もちろん偽装、偽ステータスになっていた 迷宮モンスターの上位互換 彼を倒せばどれほどのものが得られるか ただ魔術師系だと合わない?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "バランスブレイカー師匠がそれ言う?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "死霊魔獣(アンデッド)でありながら死霊魔獣を喰らう「死霊喰らい」に自身を喰わせ、その体を乗っ取った。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "危険を感じ転移アイテムで離脱を選択 しかし転移阻害で失敗 逃げられない!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "無論、ステータス偽装で「強く見せている」可能性もありえない訳じゃないものの 師匠の印象からすると違うのか 死霊王のパーティーバトル 逃げ道を塞ぎ更に上位アンデッド随伴 八層ボス同格が三体 九層ボス同格",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "ちょっと欲張り過ぎなのでは!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "アンデッドはガチガチでした · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "次回、第4話「死霊の王は絶望でした」 ※トップに戻る 転生したら剣でした 第1話「モフ耳が出会ったのは剣でした」 転生したら剣でした 第2話「冒険者ギルドに行ったら鬼試験官でした」 転生したら剣でした",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "芙兰承受重击受伤",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "cf23061e4cc8a50721b6f0371302db892414840b1e8d5c47d510bb42d4925a3a"
+}

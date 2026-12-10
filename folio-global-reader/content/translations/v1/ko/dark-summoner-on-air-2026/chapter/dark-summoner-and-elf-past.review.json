@@ -1,0 +1,520 @@
+{
+  "schema": 1,
+  "page": "chapter/dark-summoner-and-elf-past",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "dark-summoner-on-air-2026",
+  "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
+  "locale": "ko",
+  "source_hash": "afa296a13d6dbd3ea639b25592c929e3a46267ba34f937982eca3331a9a2d0ba",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "罗尼逐渐敞开心扉",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "ダークサモナーとエルフの過去",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "ダークサモナーと謎の復讐者",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "第5話「ダークサモナーとエルフの過去」は、クエスト達成を祝う酒場での打ち上げから始まる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "クエストお疲れ様」の声とともに杯を交わし、話題はエウリィが冒険者になった理由へ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ところが話が盛り上がりかけたところで、「そろそろ酔いすぎたので自分の部屋に戻ります」と、アモナとロニがそそくさと席を立ってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "二人の様子を見送ったエウリィの「よくもまあ飽きずにやれるもんだな」というぼやきに、思わず笑ってしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "パーティーの取りまとめ役として、二人の関係を誰よりも早く察してきたエウリィ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "今回は、その気苦労が一気に噴き出す回になる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "これまでの話では、アモナとロニの関係はもっぱら二人の視点で描かれてきた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "アモナ達は、クエスト達成の打ち上げを楽しんでいた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "「なんでそれを私に言うんだよ」、「本人に直接注意しろって」と抗議するエウリィだが、マスターは「こういうのって仲間からやんわり伝えたほうがいいんじゃないか」、「ハルちゃんはそういうの疎いだろうし」、「頼",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "こうして「あんまり期待するなよ」と渋々引き受けたところから、あらすじにあるエウリィの苦悩が始まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "頼まれた内容は、言ってしまえばただの苦情の伝言だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "けれど相手は大切な仲間で、しかも話題が話題だけに切り出し方が難しい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "パーティーのまとめ役というのは、戦闘の指揮よりもこうした人間関係の調整のほうがよほど骨が折れるのかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "マスターがわざわざエウリィを選んだのも納得だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "ハルは天真爛漫で、こうした話にはまるで疎い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "あの二人もう少し声静かにするよう言ってくれないか?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "酒場の制服姿で現れたアモナは、「サモナーの道具はいちいち金がかかるんだ」、「だから暇なときは店の手伝いして賄ってる」と、意外にも堅実な一面を見せる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ところが本題に入ると「あれは腕相撲勝負してるだけで」と苦しい言い訳を始め、エウリィに「無理あるだろ」と一蹴される。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "言い訳が通じないと分かるや、開き直ったように赤裸々な話を始めるアモナに、エウリィは頭を抱えるばかり。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "照れるでもなく堂々としているアモナと、聞かされる側のエウリィの温度差がそのまま笑いになっていて、テンポのいい掛け合いが楽しかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "一方で、サモナーの道具代を稼ぐために酒場で働いているという話は、アモナという人物の印象を少し変えるものだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "悪魔の力を扱う強力な魔法使いでありながら、その裏では地道に働いて自分の生活を支えている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "奔放に見えるアモナの、意外な堅実さと努力がのぞいた場面でもあった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "続いてロニ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ここから語られるのが、副題にもあるエルフの過去だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "かつてのエウリィは「リリララの森から来ました」、「弓と簡単な妖精魔法なら使えます」と自己紹介する、初々しいエルフの少女だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "仲間と握手しただけで「男の人と触れ合うの初めてで緊張しちゃって」と顔を赤らめる姿は、今のさばさばしたエウリィからは想像もできない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "そして始まったパーティー生活は「とても充実した青春の日々だった」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "あいつが来るまでは」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "新たに加わったのは「魔法使いのクララです」と名乗る少女だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "回復魔法は使えないがマッサージが得意だという彼女の加入をきっかけに、「その後の私の青春は無残なものだった」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "仲間の男たちがクララを巡って争い始め、「クララちゃんの彼氏は僕だぞ」と言い合う修羅場に発展してしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "かつて恋愛のもつれでいくつものパーティーが崩壊するのを見てきたエウリィにとって、二人の関係はむしろ仲間の結束を強めるものになっていた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "パーティーの結束が高まったなら」と、少しは大目に見てやろうと考えるあたりに、エウリィの面倒見のよさがにじむ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "握手さえ拒んでいたころのロニを思えば、今の変わりようは驚くほどだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "他人を寄せつけなかった神官見習いが、アモナと出会ったことで少しずつ心を開き、仲間とも打ち解けていった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "二人の関係はパーティーにとって悩みの種であると同時に、ロニを変えたきっかけでもある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "そう考えると、エウリィが説教をためらう気持ちもよく分かる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "もっとも、そんな寛大な気持ちも長くは続かない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "もう一度アモナに声をかけに行ったエウリィは、再び二人のペースに振り回されることになる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "第5話は、アモナとロニの関係を外から見守るエウリィの視点で描かれた回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "冒険者としての活躍の裏で、仲間の人間関係に気を配り続ける苦労人のエウリィ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "その過去と夢が明かされたことで、パーティーの中でも特に愛すべき人物になったように思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "いつかエウリィ自身の恋が報われる日が来ることを願いたい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "恋に振り回される仲間たちを見守る側に回り続けてきたエウリィだが、かつては誰よりも恋に憧れて森を飛び出した少女だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "その夢がどこかで形を変え、今の面倒見のいいまとめ役につながっているのだとしたら、なんとも味わい深い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "アモナとロニの関係を通して、エウリィ自身の物語も少しずつ動き出していくのかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "ダークサモナーとエルフの過去 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "エウリィの苦悩が始まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "罗尼逐渐敞开心扉",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "af0cee6948b455d4236427f4403a9b127f2d28605c0bc8fe255b6502feeac560"
+}

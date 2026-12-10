@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/kurumi-watches-the-chart",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "ja",
+  "source_hash": "ac8ca0f1e7b82fdd19613f4b6db009f4a4770711471137f74e851c9fe04980a5",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "止损危机中的久留美",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "福贺久留美",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "b2c839951daf8190bde72a4bf1a677fd4ced616b5078c3ee1d4ec3a2e772e385"
+}

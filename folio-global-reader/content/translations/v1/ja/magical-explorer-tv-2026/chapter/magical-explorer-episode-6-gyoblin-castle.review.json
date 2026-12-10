@@ -1,0 +1,510 @@
+{
+  "schema": 1,
+  "page": "chapter/magical-explorer-episode-6-gyoblin-castle",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "ja",
+  "source_hash": "0973b8969cbaa9466f3f9f7d4b80bd46ceab007a4f49d42544c70aee7e8a71ef",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "風雲！ギョブリン城",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "二人でも十分という評価だが、リュディの不安も分かるということで、監督役として雪音が、さらに「母様からの推薦でななみも」加わることになった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "道中、リュディの魔法を見た幸助は「やっぱリュディの魔法は うらやましいよな」とこぼす。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "俺は放出系の魔法がうまく使えない体質なんだ」、「だから距離を取られるとつらい」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "前世のゲーム知識で何でもこなしているように見える幸助にも、はっきりとした弱点があることが分かる場面だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "遠距離から魔法を放てない幸助が、それでもここまで強くなれたのは、限られた手札を工夫と鍛錬で磨き上げてきたからだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "ないものねだりをしつつも、すぐに気持ちを切り替えて自分の戦い方に集中する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "その切り替えの早さこそが、幸助の一番の武器なのかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "風雲！ギョブリン城 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "ギョブリン城 すでに他生徒を圧倒する実力を持つ幸助たちは、初回講習では特別ダンジョン「ギョブリン城」に挑むことに。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "待ち受けていたのは、浴びるとエッチな気分になってしまうローションのトラップの数々。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "変態紳士淑女たちが求めたダンジョンからは、逃げられるわけがない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "用意された体操着に着替えた一行だが、なぜか幸助だけがふんどし姿だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "ていうかなんで俺だけふんどしなの?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "と抗議する幸助に、ななみは「ふんどしとご主人様のどちらが本体か分からないくらいに」と真顔で返す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "雪音は「まあまあ 男らしくて私は好きだぞ」とフォローするが、リュディは「私は気分が沈んで冗談すら言えないわ」とげんなり。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "よくこんなことを思いつくものだという幸助の開発者へのぼやきは、見ている側の気持ちそのものだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "風雲！ギョブリン城 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "中級魔法を使えるリュディに、監督役としての雪音とななみまでついてきて盤石の体制かと思いきや、そこでは世にも恐ろしいローショントラップの数々が待ち受けていた――",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ここはご主人様と私のコンビネーションで参りましょう」と張り切るななみの下で、幸助は「やっぱり俺が下だよな」と覚悟を決める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "乗られ心地を尋ねるななみと、困惑する幸助の掛け合いが早くもおかしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ところが前方には、かけ流しのローションが待ち構えていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "浴びなければ通れず、浴びればエッチな気分になってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "勢いが止まらない中、幸助はふんどしを伸ばしてしのごうとする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "全員が体を張る展開に、この作品の振り切ったノリが存分に詰まっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "ローションまみれになりながらも必死にステージをクリアしようとする一行の姿は、まるで深夜のバラエティ番組を見ているようだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "真面目な顔で全力を出すほど、状況のばかばかしさが際立つ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "最後のステージは、ハンターから逃げ切って扉に金の玉をはめればクリア。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "幸助は「ここは俺が足止めします!」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "と名乗り出て、雪音に金の玉を託す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "そして「最後に一生のお願いです!」、「少しの間 情けない格好の俺を見ないでください!」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "ハンターを道連れに、ローションの中へと落ちていった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "雪音の「お前の思い 無駄にはしない」、「お前は情けなくなんかない」、「立派な男だ」という言葉は、状況さえ違えば感動の名場面だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "あっぱれ あっぱれ」とたたえられ、攻略は見事成功。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "ところがご褒美として渡されたのは、「ローションですね」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ローションの海に消えていく姿は情けなくても、その心意気は本物だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "だからこそ雪音の言葉が、笑いと一緒にちょっとした感動も運んでくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "翌日、学食で幸助と伊織が顔を合わせる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "伊織は初心者ダンジョンを攻略したことや、魔人族が出現したものの、ほとんどモニカ会長のおかげで討伐できたことを話す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "そんな二人に、離れた席から冷たい視線が向けられていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "リュディを慕うLLLの面々だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "リュディと親しくしている幸助を、あわよくば学園から追い出したいと考えているらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "前半の大騒ぎから一転して、後半は学園での幸助の立場という少しシリアスな話題に移る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "周りに何を言われても、幸助の目標は最初から変わらない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "この学園で最強になること。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "そのために必要なのは周囲の評判ではなく、毎日の積み重ねだと分かっているからこそ、嫉妬の視線にも動じないのだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "そのまっすぐさが、かえってヒロインたちの心を引きつけているのかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "一方、リュディたちは幸助の評判を心配していた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "要するに 嫉妬よ 嫉妬」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "風紀会の知り合いいわく、幸助は「常軌を逸した努力家と絶賛していました」というが、「僕にはドン引きしているようにも聞こえるんだけど」という伊織の突っ込みが的確すぎて笑ってしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "『マジカル★エクスプローラー』第6話「風雲!!ギョブリン城」感想｜体を張った幸助 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "心配するリュディに、雪音は「よっぽどのことを起こすまでは 放置しておいたほうがいい」と助言する。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "8084f72667f0b8ecf7bcdad44570c32e856ebad4f21e971b5a7166fe1bef8675"
+}

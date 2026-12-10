@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/chapter-6-medical-checkup",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "ja",
+  "source_hash": "64e36474e3b561f2d907e75d2f0c9951205e9dbccde6f1b6be7915fdc7c382e9",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "アレイン星系にて",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "健康诊断后的详细检查",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "希罗",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "ed5e6d5f7fe6833fb3eba293623c3cb583d23325d1a73e6f401db20543e182c1"
+}

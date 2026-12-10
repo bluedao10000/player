@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-6-lily-flamberge-decision",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "en",
+  "source_hash": "681aa739029abac449c4fba06e24e5b468706d5ce521c578964e1a2c19a30b3c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/next_chapter/title",
+      "source": "あのパン屋には一度も行ったことが無かったのでこれを機にメロンパンでも頬張って犬の散歩にでも行くかワフッ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "リリィの記憶も燐光竜に奪われていたものだという事が判明し、これまでのリリィの苦しみの元凶も燐光竜だったことが判明する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "これまでのリリィの行動や、彼女が抱えていた悩みを考えると、今回の真相はなかなか重いもの。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "自分自身の過去に関わる記憶を奪われていたというだけでなく、その苦しみの元凶が目の前にいる燐光竜だったというのは、彼女にとっても大きな意味を持つ展開でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "とはいえ、そんな苦しむ描写があったからこそ、レインと一緒に馬鹿をやっていられる今の彼女の楽しそうな姿もより際立って描かれるように思え、今回特に目立った、燐光竜を前にしてのあのバカみたいな騒ぎっぷりも、",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "そんな今回のお話で特に印象に残ったのは、やはり真面目なパートと徹底的にふざけ抜くパートの温度差。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "リリィとの蟠りも消えたことで、マーガレットまでレインたちのやり取りに合流。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "燐光竜との決着に向けて話が進んでいるはずなのに、会話のテンションだけを見ると本当に今から強大な敵と戦うところなのか疑問に思えてしまうほど。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "やはり、普通に考えれば緊張感が必要な場面でも、突然普段通りの調子で会話が進んでいくのが面白いところ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "真面目な話をしていると思ったら、いつの間にかとんでもない方向へ話が転がっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "しかも、そのふざけたやり取りが何事もなかったかのように物語の本筋へ戻っていくので、見ている側としても感情の切り替えが追いつかない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "そんな中、燐光竜との決着の場面では、あまりにも唐突にウージーが出てくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "そもそも、なぜそんなものを持っているのかという疑問もありますが、こういうところで急にぶっ飛んだ要素を持ち込んでくるのがチー付与らしいところ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ただ、後々の展開まで考えると、ここでウージーを隠し持っていた方の燐光竜についても、こんなものを持っていたからこそ、あんな風になってしまったのではないか......",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "と、少し考えてしまう部分もありました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "一方で、ミラベルとコーネリアスの会話は、今回の中でもかなり真面目な展開。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "リリィとマーガレットの攻撃によってダメージを負った燐光竜に、レインが強化付与した短剣の一撃が炸裂する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "レインたちを信じようとするミラベルに対して、何とか彼女を言いくるめ、レインたちを殺す方向へ持っていきたいコーネリアス。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ここだけを切り取れば、両者の考え方の違いや、今後の展開にも関わってくる重要なやり取りなはず。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "ミラベルとしては、レインたちの行動やこれまでの経緯を踏まえて、彼らを信じようとしている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "一方のコーネリアスは、そんな彼女の考えを変えさせようとしているわけで、二人の会話自体は決して軽いものではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "しかし、そんな会話が進んでいる裏で、レインたちは相変わらずのテンションでやり取りを続けている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "本来ならば緊張感のある場面として見ていたいところなのですが、合間合間に挟まるレインたちの会話があまりにも独特で、どうしてもそちらに意識が持っていかれてしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "とはいえ、だからこそミラベルもいつも変わらないレインたちを信じれたともとれるわけで、このふざけた態度そのものが、ある意味で誰かにとっての救いになってもいるのかなと思わせるお話でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "ED後のCパートでは、髪をほどくと別人になってしまうマーガレットが描かれていましたが、表情どころか演技までもすっかり別人というアニメ化ならではの変化がみられたのもよかったですね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "しつこい小娘だなぁ…何も変わらん小娘がお前は今回も何もできぬ…それでもあたしはリリィ・フラムベルだあああ！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "レインの言葉と行動に、母から刷り込まれてきた「人間は全て無価値」という価値観を大きく揺さぶられるミラベル。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "e4522b53883237e156d3918ed130ba4df13fd463b2b440098b3f7f68c528f777"
+}

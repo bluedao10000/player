@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/episode-5-elf-village-farewell-ruins",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "sekamajo-tv-2026",
+  "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
+  "locale": "ja",
+  "source_hash": "4c22672d48e85208524c812d1520d686e07834a515d7748523ea634b48cc9faa",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "救世主をやめてみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "雨宿りの廃墟での遭遇",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗娜",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "c012c05cba1d188e3ee4ed93ffc5faacd2e9bd5f6311f86018c930e348a2d798"
+}

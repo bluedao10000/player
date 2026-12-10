@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "page": "chapter/water-king-class-magician",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "en",
+  "source_hash": "3dc3b74174cd82e812d74fc82862d83b0df34023a299bea049751a0c5b7bf97f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "ルーデウスはザノバとクリフの協力で新たな左手となる「ザリフの義手」を手に入れた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "しかし、いつかまた迫るかもしれない家族への危険。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> ルーデウスはザノバとクリフの協力で新たな左手となる「ザリフの義手」を手に入れた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "もう誰も失いたくない」という想いのもと研究を進めるルーデウスは、ついにロキシーへ水王級魔術を教えてほしいと頼み込む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "※公式サイト発表のあらすじを要約して掲載しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "もう誰も失いたくない」という想いのもと研究を進めるルーデウスは、ついにロキシーへ水王級魔術を教えてほしいと頼み込む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "冒頭、シャリーアを発つギースとタルハンドがパウロの墓前で軽口を交わしながら酒盛りをする場面から無職転生III第4話は始まります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "原作の地の文をひとつの場面として立ち上げたアニメオリジナルの演出で、旅立ちの挨拶とパウロへの弔いを同時に描く、静かながら印象に残るシーンです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "アイシャの部屋で見つかった動く植物型の魔物「トゥレント」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "危険だから焼こうとするルーデウスに対し、アイシャが見せる機転が光るコミカルなパートです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "地下室の祭壇をネタに交渉するアイシャの姿は、無職転生III第4話ならではの緩急を生んでいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "1期第2話「師匠」の卒業試験を彷彿させる、ロキシーとルーデウスの魔術シーンが本話最大の見せ場です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "水聖級の詠唱を完成させずに次の詠唱を積み重ね、雲を一点に圧縮して落とすという水王級魔術の理屈を、台詞と映像だけで自然に理解させる巧みな演出になっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "夕日の帰り道、ロキシーが漏らす「今でもあの迷宮の中で死ぬ間際に幸せな夢を見ているだけなんじゃないか」という独白は、無職転生III第4話屈指の名台詞です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "転移の迷宮で死んでいてもおかしくなかった彼女だからこその重みが込められています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "無職転生III第4話で描かれる水王級魔術は、水聖級の詠唱を完成させないまま次の詠唱を重ね、暴れる魔力を安定させずに雲を圧縮して落とすという高度な技術です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "位階が上がるほど扱いが難しく、杖を使ってようやく一度成功させるロキシーに対し、ルーデウスは一発で成功させてしまうという実力差も見どころのひとつです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "この魔術理論は無職転生IIIの世界観を支える重要な要素で、パウロが遺した吸魔石の研究とも今後関わってくる可能性があります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "📢 PR 📦 Amazon Prime Videoでも視聴できます 最速配信対応のAmazon Prime Videoなら、1期・2期もまとめて見放題。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "1期「師匠」回とあわせて一気見するのにもおすすめです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "▶ Amazon Prime Videoで見る 無職転生III第4話のタイトルは「水王級魔術師」ですが、本題は魔術そのものではなく、ルーデウスが「もう誰も失いたくない」という想いを行動に移していく過程",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "ロキシーに連れ出してもらったから外に出られた、シルフィが許してくれたからこそ今の幸せがある――そうした感謝を言葉だけでなく行動で示そうとする決意が、水王級魔術の習得という形で描かれているのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "パウロを失った悲しみを抱えながらも前を向くルーデウスの姿勢は、第3話の「帰ってきた日常」というテーマの延長線上にあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "シリーズ全体の背景をさらに知りたい方はアニメ公式サイトもあわせてご覧ください。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "🔍 主要キャスト ルーデウス・グレイラット:内山夕実 ロキシー・ミグルディア・グレイラット:小原好美 シルフィエット・グレイラット:茅野愛衣 アイシャ・グレイラット:高田憂希 ザノバ・シーローン:鶴岡",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "監督は渋谷亮介さん、アニメーション制作はスタジオバインドです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "1期第2話「師匠」の卒業試験シーンとあわせて見返すと、ロキシーとルーデウスの十二年越しの関係の深まりがより味わえます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "水王級魔術師 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "✏️ ruru的コメント 無職転生III第4話は、コミカルなアイシャのトゥレント騒動から一転、後半の水王級魔術シーンで一気に引き込まれる構成が見事でした。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "67534006a2908ff2b49a45aa632c545051a38c8b580514eb0f7196480b0fd48c"
+}

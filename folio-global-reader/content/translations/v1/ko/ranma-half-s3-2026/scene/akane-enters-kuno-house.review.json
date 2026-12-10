@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/akane-enters-kuno-house",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ko",
+  "source_hash": "f051f6fb2c1056ac3f175e6572bd00b46071e08694c10f6c2bb1619d3838396e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "review_digest": "36f2cc20470cc370cc1a9e1277ab381ddbfba2bee7e6bd71002d173f7a3aa310"
+}

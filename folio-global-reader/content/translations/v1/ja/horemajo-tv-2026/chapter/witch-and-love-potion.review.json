@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "page": "chapter/witch-and-love-potion",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "ja",
+  "source_hash": "9e39166cf30a19a8c274ad1b435f17c4ce6391bc9f65875e1d1d0d96d231250c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/next_chapter/title",
+      "source": "湖畔的善良魔女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "湖の小島で薬を作りながら暮らす魔女・ロゼのもとへ、エリート騎士のハリージュがやってくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "ここまではファンタジー恋愛ものらしい出会いですが、依頼内容が強烈です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "彼が求めたのは「惚れ薬」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "しかもハリージュは、ロゼがずっと片思いしている相手でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "第1話「魔女と失恋の惚れ薬」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "湖の小島で薬を作りながら暮らす魔女・ロゼのもとに、エリート騎士のハリージュがやってくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "公式イントロダクションでは、ロゼは「彼が想っているのは、自分ではない誰か」と受け止め、その場で失恋します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "ハリージュに悪意があるわけではないからこそ余計につらい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "本人は普通に依頼をしているだけなのに、ロゼ側だけが静かに致命傷を食らっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "第1話「魔女と失恋の惚れ薬」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "彼の求めているものが惚れ薬と知り、密かにショックを受けるロゼ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "それでもロゼは依頼を断りません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "公式の作品紹介でも、惚れ薬が完成するまでの間だけでもハリージュと一緒にいられたらと願う彼女の気持ちが示されています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ここが第1話で一番刺さりました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "普通なら傷つかないために距離を置きたい場面なのに、ロゼは逆を選ぶ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "薬を完成させれば、この依頼でつながった時間はいずれ終わる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "それでも失恋を確定させるかもしれない仕事を、好きな人ともう少し関わるために引き受けるんです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "惚れ薬を作る時間は、ロゼにとってハリージュと関われる時間でもある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "最初から幸せいっぱいの恋ではなく、「この時間はいずれ終わるかもしれない」という痛みを抱えて始まるからこそ、今後ほんの少し距離が縮まるだけでも効きそうです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "静かですが、かなり強い恋愛もののスタートでした。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "4ff2d0f3d97376633282cded11f26fa98e062145aee3d69579d0733bff041734"
+}

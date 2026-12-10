@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/dungeon-rescue",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "ja",
+  "source_hash": "91f1ffa221444fd31775e9d566504b9ce26a1eb3eef7ec7b1119d6d05ad78b16",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "第3集：エロゲには必ずあるもの",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "リュディ救出的地下城突入",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "泷音幸助",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "fadfa92df4d0a6472ac6465fa1ef825f718c7bcba8151d7c7db59c748dfa1c82"
+}

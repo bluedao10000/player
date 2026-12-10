@@ -1,0 +1,13 @@
+flowchart LR
+  Reader["浏览器"] --> Web["Folio H5"]
+  Web --> API["Go / Gin API"]
+  API --> PG["PostgreSQL"]
+  API --> Model["探索模型"]
+  API --> Pi["Pi Agent"]
+  Pi --> SQLite["SQLite 检查点"]
+  Web --> Art["H5 静态图片 / 外部已发布图片"]
+%% Web | H5 路由 | apps/web/src/routes
+%% API | 作品与读者服务 | apps/api/cmd/api/main.go
+%% PG | 数据库迁移 | database/migrations/migrate.go
+%% Pi | 私有故事分支执行 | https://github.com/bluedao10000/player/blob/70e3d8bf0e525b6584d3f9e2c7f89bc43e3fe8ad/apps/agent/src/server.ts
+%% Art | H5 图片地址解析 | apps/web/src/lib/images.ts

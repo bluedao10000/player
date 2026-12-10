@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/invitation-to-the-krishna",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "ko",
+  "source_hash": "1f51f037003c41b8b6ca123caf32314d7b2352160e975636480200f3a591b1ce",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "少女米米",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "希罗邀请新成员登船",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "希罗",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "08c3527ec680ad1abbff6f3263480b5830d7eb39350b8164dcf8121c68f1f39e"
+}

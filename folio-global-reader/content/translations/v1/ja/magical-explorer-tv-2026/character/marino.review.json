@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "page": "character/marino",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "ja",
+  "source_hash": "5b5fd61e2348be86014a8c1cb680c580eb82e50c476b6f6ced3a0628d95de6f0",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "配角也能走自己的路",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/1/title",
+      "source": "来自精灵之国的问候",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/character/name",
+      "source": "花邑毬乃",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "到访的学园长",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "花邑毬乃招呼来客",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "c6a3c337acc87231735ab223686fdd5cdeee31424bfc87ec6b3d19bf15d5b237"
+}

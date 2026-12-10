@@ -1,0 +1,520 @@
+{
+  "schema": 1,
+  "page": "chapter/hunting-festival-virgo-and-sei",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "ja",
+  "source_hash": "86c97415c8036dcb425b1bd47855edd1a393b064bf2b3d6f6d136cec5db85fa5",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "斯科尔皮乌斯黏着露法斯",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "狩猎祭中的自信与相遇",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "十二星天サジタリウスが現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "第2期』第17話は、前回仲間に戻ったスコルピウスが、ルファスの腕にべったりとくっついている場面から始まる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "ルファス様のためなら、わらわは血の果てまでお供しますわ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "寂しい思いをさせて暴走までさせてしまった手前、ルファスも強くは言えない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "そこへ割って入るのがリーブラだ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "マスターの迷惑となっております」、「これ以上は私が許しません」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "ルファスをめぐって火花を散らす二人に、「やめよそなたら」と止めに入るルファス。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "女神の影響が解けたからか、再会で憎悪が晴れたからか、レベル800に戻ったスコルピウスの元気さが頼もしくもあり、騒がしくもある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "機械らしい冷静な口調で「戦えば粉々になるのはあなたの方です」と言い返すリーブラと、スクラップにしてやると息巻くスコルピウス。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "一行が向かう先にあるのが、七英雄のドゥーベが皇帝として建国した獣人の国ドラウプニル。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "種類の多い獣人を一つにまとめるため、王ではなく皇帝を名乗っているのだという。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ルファス様が築き上げた統治を横取りしただけだと断言します」と言い切る容赦のなさに、「お前本当にミザール以外の七英雄には容赦ないね」とツッコミが入るのも笑える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "そして、近々この国で狩猟祭が開かれるという情報をもたらしたのはスコルピウスだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "捕獲した魔物を一斉に放ち、誰が一番多く狩れるかを競う祭り。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "なぜそんなに詳しいのかと思えば、「攻め込む予定だったんですもの」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "ルファスの「やべえスコルピウス回収してマジ正解だった」という心の声に、思わず吹き出してしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "ルファス一行は次なる目的地「アルフヘイム」への道中、「七英雄」獣王・ドゥーベが建国した獣人の国「ドラウプニル」へ立ち寄る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "狩猟祭の話を聞いたルファスは、「ウィルゴ参加してみるといい」と背中を押す。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "そなたはあのパルテノスが見出した後継なのだ」、「気楽にやるといい」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "仲間の実力を一番よく知っているからこそ、自信をつけさせる場を用意してあげるルファスの優しさがうれしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "解説役のディーナが出番を奪われていた点も含めて、微笑ましい導入だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "一方、勇者の南十字瀬衣は、ルファス・マファールに会うためドラウプニルを目指していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "その前に、ある人物から語られたのが、急速にレベルを上げる方法の正体だ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "それはアイテムとして存在する」、「黄金のリンゴだ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "そして、それを生み出せるのは「ルファス・マファールだけだ」という。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "いよいよ狩猟祭が開幕する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ルールは単純で、放たれた魔物を狩り、強さに応じたポイントを制限時間内に最も多く集めた者が優勝。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "ルファスから剣を託されたウィルゴは、「もしかしてこの狩猟祭のモンスターってすごく弱い」と気づき、次々とポイントを重ねていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "観客席からは、「その調子ですよー」と声援が飛び、物騒な作戦を口にする仲間たちもいて、応援の仕方まで一行らしい。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "現在そのトップを独走するのはウィルゴ選手」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "会場がざわつく中、同じく出場していたセイも「あの子は俺より圧倒的に格上だ」と、ウィルゴの強さに目を見張る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "一方で、ほかの出場者にもなかなか濃いメンツがそろっていた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "そこで開催される狩猟祭にウィルゴを参加させ、その様子を観戦するルファスは出場者の中に勇者・南十字瀬衣を発見するが......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ところが、狩猟祭の最中に、ターゲットではない巨大な恐竜が乱入するアクシデントが起きる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "恐竜いんのかよ この世界」というツッコミも束の間、出場者たちが次々と倒され、セイはひとりで足止めをすることになる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "俺はあの子に比べたら弱いけど」、「何もできないわけじゃない」、「援護くらいはできる」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "自分の力を冷静に見極めたうえで、できることを全力でやる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "セイの援護を受けたウィルゴが恐竜を倒し、二人は初めて言葉を交わす。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "あなたの援護すごく助かったよ」、「そう言ってもらえると嬉しいよ」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "俺はセイ」、「南十字セイだ」と名乗るセイに、「私はウィルゴ」と返すウィルゴ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "勇者とルファスの仲間という立場を知らないまま出会った二人の、少し照れくさいやり取りがかわいらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "第17話は、自信を持てなかったウィルゴが狩猟祭で優勝をつかみ、少しだけ胸を張れるようになる回だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "これでウィルゴも少しは自分に自信が持てるだろう」というルファスの言葉どおり、仲間たちの祝福の中で笑うウィルゴの姿が本当にまぶしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "一方で、恐竜を仕留めたのはリーブラの弾丸ではなく、何者かが放った矢だったことも明らかになる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "何者かが放った矢が対象の頭部を貫きました」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "遠距離攻撃に特化した射手座のサジタリウスが近くにいるのではないかという推測は、十二星天の新たな合流を予感させる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "人間と戦っているはずの彼が、なぜ狩猟祭の場でウィルゴたちを助けるような一矢を放ったのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "その意図も含めて、気になる要素が一気に増えた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "狩猟祭の参加者達が現れた！ · Episode 17",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "黄金のリンゴと黒い翼の謎、ディーナへの疑い、そして皇帝からの呼び出し。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "斯科尔皮乌斯黏着露法斯",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "4a1ce86675cdd8eeedad176851168b3920b80e26f6217c5897a6d51de48cb5bc"
+}

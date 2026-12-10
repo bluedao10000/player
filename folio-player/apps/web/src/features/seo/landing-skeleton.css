@@ -1,0 +1,119 @@
+/* Inline in landing documents, before the browser requests the app bundle. */
+.folio-loading {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--page, #0b0e1a);
+  --loading-gutter: 16px;
+  --loading-tile: var(--surface, #13182b);
+  --loading-line: var(--raised, #1c233d);
+}
+.folio-loading-wrap {
+  width: min(calc(100% - 2 * var(--loading-gutter)), 1280px);
+  margin-inline: auto;
+}
+.folio-loading-header {
+  border-bottom: 1px solid var(--line, rgba(164, 196, 255, 0.13));
+}
+.folio-loading-header > div {
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.folio-loading i {
+  display: block;
+  border-radius: 999px;
+  height: 12px;
+  background: var(--loading-line);
+}
+.folio-loading-header i:first-child { width: 112px; height: 24px; }
+.folio-loading-header i:nth-child(2) { width: 28%; display: none; }
+.folio-loading-header i:last-child { width: 42px; }
+.folio-loading-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-top: clamp(16px, 2.4vw, 30px);
+}
+.folio-loading-lead,
+.folio-loading-companions > div,
+.folio-loading-strip span,
+.folio-loading-detail {
+  background: var(--loading-tile);
+}
+.folio-loading-lead {
+  box-sizing: border-box;
+  min-height: clamp(340px, 32vw, 440px);
+  border-radius: 32px;
+  padding: clamp(22px, 3.4vw, 48px);
+  display: grid;
+  align-content: end;
+  gap: 15px;
+}
+.folio-loading-lead i:first-child { width: 26%; }
+.folio-loading-lead i:nth-child(2) { width: 58%; height: 32px; }
+.folio-loading-lead i:last-child { width: 46%; }
+.folio-loading-companions { display: grid; grid-auto-rows: 1fr; gap: 14px; }
+.folio-loading-companions > div { border-radius: 20px; }
+.folio-loading-strip { margin-top: clamp(32px, 4vw, 58px); }
+.folio-loading-strip > i { width: 104px; height: 22px; margin-bottom: 16px; }
+.folio-loading-strip > div { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+.folio-loading-strip span { aspect-ratio: 3 / 2; border-radius: 12px; }
+.folio-loading-detail {
+  box-sizing: border-box;
+  max-width: 940px;
+  margin: 32px auto;
+  padding: clamp(24px, 6vw, 72px);
+  border-radius: 24px;
+}
+.folio-loading-detail i + i { margin-top: 24px; }
+.folio-loading-detail i:first-child { width: 55%; height: 30px; margin-bottom: 42px; }
+.folio-loading-detail i:last-child { width: 70%; }
+.folio-loading ~ .folio-landing-content { display: none; }
+.folio-landing-content { padding-block: 24px; line-height: 1.7; }
+.folio-landing-content h1 { margin: 0 0 16px; }
+.folio-landing-content p { margin: 0 0 12px; }
+.folio-landing-content nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+}
+.folio-landing-content nav p { margin: 0; }
+.folio-landing-content nav a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface, #13182b);
+}
+@media (min-width: 680px) {
+  .folio-loading { --loading-gutter: 32px; }
+  .folio-loading-header > div { height: 72px; }
+  .folio-loading-header i:nth-child(2) { display: block; }
+}
+@media (min-width: 1050px) {
+  .folio-loading { --loading-gutter: 56px; }
+  .folio-loading-header > div { height: 78px; }
+}
+@media (max-width: 650px) {
+  .folio-loading-feature { grid-template-columns: 1fr; gap: 9px; }
+  .folio-loading-lead { min-height: 325px; border-radius: 24px; }
+  .folio-loading-companions { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .folio-loading-companions > div { min-height: 106px; border-radius: 14px; }
+  .folio-loading-strip > div { grid-template-columns: repeat(3, 42%); gap: 12px; }
+  .folio-loading-strip span:nth-child(n + 4) { display: none; }
+}
+.folio-static-world {
+  width: min(100%, 72ch);
+  margin-inline: auto;
+}
+.folio-static-world :is(section, details) { margin-block: 1.25rem; }
+.folio-static-world a { text-underline-offset: 0.18em; }
+.folio-static-world figure { margin: 0 0 0.5rem; }
+.folio-static-world img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.folio-static-world .folio-static-hero { aspect-ratio: 12 / 5; object-fit: cover; }
+.folio-static-world summary { cursor: pointer; }

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/backstage-after-performance",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "ja",
+  "source_hash": "e99b0d5851da51db45a24babfed91c53736cb9f72da34953d877df30386ea844",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "舞台落幕后",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "舞台落幕后调查",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "6233962267208b01e86c3704ca722365264b9f4bb23faae918c96a0a621eea6f"
+}

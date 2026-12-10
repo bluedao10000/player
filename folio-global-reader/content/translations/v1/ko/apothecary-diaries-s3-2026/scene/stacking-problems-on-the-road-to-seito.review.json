@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "page": "scene/stacking-problems-on-the-road-to-seito",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "ko",
+  "source_hash": "1e2e02bd20e426a97a2f8bb7922fb96a29997e230af3e0f09c10d76ccaf083e0",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [],
+  "review_digest": "6c0e3614a47ed94e21b02b9b47ccf5151e2a40b3a51170a90111f2b9b4a215e3"
+}

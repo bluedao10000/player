@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "dark-summoner-on-air-2026",
+  "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
+  "locale": "ja",
+  "source_hash": "4b44b23866c91930c408af2ec25e57611e5e2d36b5ea23c6c90524c6217cc17b",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/4/title",
+      "source": "ダークサモナーとエルフの過去",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "ダークサモナーと謎の復讐者",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "ダークサモナーと教会の審問官",
+      "lang": "ja"
+    }
+  ],
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://darksummoner.deregula.com/",
+  "review_digest": "3e99554ffeb92a18a3c121ff64a38a2f0ab06a53680b91a7d503b8f50b2039a1"
+}

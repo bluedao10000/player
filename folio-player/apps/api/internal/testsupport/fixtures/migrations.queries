@@ -1,0 +1,30 @@
+-- name: BackupAttemptDefinition
+SELECT jsonb_build_array(
+		(SELECT jsonb_agg(jsonb_build_array(attname,format_type(atttypid,atttypmod),attnotnull,atthasdef) ORDER BY attnum)
+		 FROM pg_attribute WHERE attrelid='backup_failed_attempts'::regclass AND attnum>0 AND NOT attisdropped),
+		(SELECT jsonb_agg(jsonb_build_array(conname,pg_get_constraintdef(oid)) ORDER BY conname)
+		 FROM pg_constraint WHERE conrelid='backup_failed_attempts'::regclass),
+		(SELECT jsonb_agg(pg_get_indexdef(indexrelid) ORDER BY indexrelid::regclass::text)
+		 FROM pg_index WHERE indrelid='backup_failed_attempts'::regclass)
+	)::text
+
+-- name: DropBackupAttempts
+DROP TABLE backup_failed_attempts
+
+-- name: AppliedAt049
+SELECT applied_at::text FROM knowledge_migrations WHERE version='049.sql'
+
+-- name: Forget049
+DELETE FROM knowledge_migrations WHERE version='049.sql'
+
+-- name: Count049
+SELECT count(*)::text FROM knowledge_migrations WHERE version='049.sql'
+
+-- name: RemoveReaderLanguageMigrations
+ALTER TABLE reader_positions DROP COLUMN title_lang,DROP COLUMN work_lang,DROP COLUMN excerpt_lang;
+ALTER TABLE exploration_turns DROP COLUMN response_locale;
+DELETE FROM knowledge_migrations WHERE version IN ('093.sql','094.sql')
+
+-- name: InsertLegacyReaderPosition
+INSERT INTO reader_positions(reader_id,href,title,work,percent,anchor,excerpt,recorded_at)
+VALUES ($1,'/story/night-courier','夜班邮差','白帆港',25,'passage-letter','邮局的灯亮了。',1234)

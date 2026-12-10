@@ -1,0 +1,102 @@
+-- name: EnsureGlobalReaderAppRole
+DO $$ BEGIN
+ IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname='reader_app') THEN
+   CREATE ROLE reader_app NOLOGIN;
+ END IF;
+END $$;
+
+-- name: RemoveGlobalReaderMigration
+DROP VIEW global_reader_memberships;
+CREATE OR REPLACE VIEW reader_paid_periods AS
+ SELECT reader_id,plan,credits,starts_at,ends_at FROM reader_plan_orders
+ WHERE paid_at IS NOT NULL AND refunded_at IS NULL
+ UNION ALL
+ SELECT s.reader_id,s.plan,s.credits,s.starts_at,s.ends_at FROM reader_store_purchases s
+ WHERE s.revoked_at IS NULL AND NOT s.upgraded AND NOT EXISTS (
+   SELECT 1 FROM reader_store_purchases later
+   WHERE later.original_transaction_id=s.original_transaction_id
+     AND later.starts_at>s.starts_at AND later.starts_at<s.ends_at
+ )
+;
+DROP TABLE paypal_webhook_events,paypal_payment_orders;
+DROP TABLE web3_membership_grants,google_email_continuations,google_oauth_flows;
+ALTER TABLE reader_identities DROP COLUMN google_sub,DROP COLUMN google_verified_email;
+ALTER TABLE reader_wallet_challenges DROP COLUMN proof_digest;
+ALTER TABLE global_payment_attempts DROP COLUMN checks,DROP CONSTRAINT global_payment_attempt_order_chain,
+ ADD CHECK (chain_id=84532),ADD FOREIGN KEY(order_id) REFERENCES global_payment_orders(id);
+ALTER TABLE global_payment_orders DROP COLUMN plan,DROP COLUMN credits,DROP COLUMN term_hours,
+ DROP CONSTRAINT global_payment_order_chain,DROP CONSTRAINT global_payment_usdc_chain,
+ ADD CHECK (offer='plus-monthly-test'),ADD CHECK (chain_id=84532);
+DROP INDEX global_payment_orders_history;
+DROP INDEX global_payment_orders_window;
+CREATE INDEX global_payment_orders_window ON global_payment_orders(payer,treasury,expires_at);
+ALTER TABLE global_membership_entitlements DROP CONSTRAINT global_entitlement_tier,ADD CHECK (tier='plus');
+REVOKE SELECT (reader_id,ends_at) ON reader_paid_periods FROM reader_app;
+REVOKE SELECT (plan,plan_until) ON reader_identities FROM reader_app;
+DELETE FROM knowledge_migrations WHERE version IN ('094.sql','095.sql')
+
+-- name: GlobalReaderLegacyPermissions
+DO $$ BEGIN
+ EXECUTE format('GRANT USAGE ON SCHEMA %I TO reader_app',current_schema());
+END $$;
+GRANT SELECT (id,email,import_choice),INSERT (email),UPDATE (email,import_choice) ON reader_identities TO reader_app;
+GRANT SELECT (id,credits,shelf_limit,price_fen) ON reader_plans TO reader_app;
+GRANT SELECT ON reader_plan_orders,reader_store_purchases TO reader_app;
+GRANT SELECT,INSERT,DELETE ON reader_sessions,reader_email_codes TO reader_app;
+GRANT UPDATE (issued_at,digest,attempts) ON reader_email_codes TO reader_app;
+GRANT SELECT ON reader_memberships,reader_bookmarks,reader_positions,reader_credit_usage,
+ exploration_turns,story_scene_jobs,story_branches TO reader_app;
+GRANT SELECT ON reader_wechat,reader_apple TO reader_app;
+GRANT INSERT (reader_id,href,title,work,recorded_at) ON reader_bookmarks TO reader_app;
+GRANT SELECT (reader_id,quota_day,used),INSERT (reader_id,quota_day,used),UPDATE (used) ON reader_ai_daily_turns TO reader_app;
+GRANT SELECT ON knowledge_migrations TO reader_app;
+GRANT INSERT (reader_id,operation_id,period_start,microcredits,reason) ON reader_credit_usage TO reader_app
+
+-- name: GlobalReaderMigrationPresent
+SELECT to_regclass('web3_membership_grants') IS NOT NULL
+ AND to_regclass('paypal_payment_orders') IS NOT NULL AND to_regclass('paypal_webhook_events') IS NOT NULL
+ AND (SELECT count(*) FROM knowledge_migrations WHERE version IN ('094.sql','095.sql'))=2
+
+-- name: GlobalReaderLegacyEmail
+INSERT INTO reader_identities(email) VALUES($1) RETURNING id
+
+-- name: GlobalReaderSessionMatches
+SELECT count(*)=1 FROM reader_sessions WHERE digest=$1 AND reader_id=$2
+
+-- name: GlobalReaderTryReprice
+UPDATE global_payment_orders SET fiat_minor=fiat_minor+1 WHERE id=$1
+
+-- name: GlobalReaderTryAdminPlan
+UPDATE reader_identities SET plan='pro' WHERE id=$1
+
+-- name: GlobalReaderTryDeleteGrant
+DELETE FROM web3_membership_grants WHERE order_id=$1
+
+-- name: GlobalReaderPrepareOldOrder
+UPDATE global_payment_orders SET created_at=date_trunc('second',now())-interval '5 minutes',
+ expires_at=date_trunc('second',now())-interval '3 minutes' WHERE id=$1
+
+-- name: GlobalReaderGrantCount
+SELECT count(*),min(starts_at),max(ends_at) FROM web3_membership_grants WHERE reader_id=$1 AND chain_id=$2
+
+-- name: GlobalReaderUsage
+INSERT INTO reader_credit_usage(reader_id,operation_id,period_start,microcredits,reason)
+VALUES($1,gen_random_uuid(),$2,1000000,'exploration')
+
+-- name: GlobalReaderRoleReady
+SELECT has_column_privilege('reader_app','reader_identities','google_sub','SELECT')
+
+
+-- name: GlobalReaderLegacyQuote
+INSERT INTO global_payment_orders(reader_id,request_id,offer,fiat_currency,fiat_minor,token_units,
+ token_decimals,chain_id,token,payer,treasury,confirmations,created_at,expires_at)
+VALUES($1,gen_random_uuid(),'plus-monthly-test','USD',100,1000000,6,84532,
+ '0x036cbd53842c5426634e7929541ec2318f3dcf7e','0x'||repeat('1',40),'0x'||repeat('2',40),2,now(),now()+interval '2 minutes')
+RETURNING id
+
+-- name: GlobalReaderLegacyQuotePresent
+SELECT count(*)=1 FROM global_payment_orders WHERE id=$1 AND offer='plus-monthly-test'
+ AND chain_id=84532 AND token_units=1000000 AND test_credits IS NULL AND plan IS NULL AND credits IS NULL AND term_hours IS NULL
+
+-- name: GlobalReaderLegacyEmailAccount
+SELECT email FROM reader_identities WHERE id=$1 AND google_sub IS NULL

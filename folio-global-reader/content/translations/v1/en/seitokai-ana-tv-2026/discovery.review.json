@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "en",
+  "source_hash": "f1ad54318d507a878a134c069ea1686c3abc61eb54ec3c9584bb64816e3de94c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [],
+  "title_attribution": "English anime title from OceanVeil.",
+  "review_digest": "372165dd5e065fc6f2f765c316005f60448f05ffa8417f2aefca45110e9f31cf"
+}

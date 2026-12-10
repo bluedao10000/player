@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "page": "chapter/long-short-which-way",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "ja",
+  "source_hash": "bebdb522815e52c70dcc4a3af0a8274cf05f611b7bb02d131a890090f983eddc",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "ロング？ショート？どっちにする？",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "父親の言葉もあり一度はFXから離れることを選択しようとしたくるみでしたが、萌智子から芽子にFXを教えるという役割を任せられ、結局すっぱりと切り捨てることはできずに続いた今回のお話。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "初取引で利益を出してから2週間、芽吹はくるみに相談を続け、口座残高を順調に増やしていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "前回、芽子が指摘した本気で辞めるならなぜ口座を解約していないのか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "という言葉の通り、FXに対して心残りがあるくるみ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "離れようと思っても、前回ギリギリのところで成功してしまった体験が彼女の心をFXに引っ張り続けているようです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "一方、読みが当たるたびに、「自分も取引していれば」と心を揺さぶられるくるみ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "芽子の指導をしながらの取引は常に成功。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "とんとん拍子で儲けていく芽子からお金を取ることもできず、自分の判断で儲けていく弟子の姿を眺めていることしかできない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "FXから離れている身からすれば、ここで自分も参加していれば...",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "と思ってしまうのもわからなくはない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "新しい趣味を探しても、相場のことが頭から離れない!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "芽子への指導は一銭の得にもなってはいないものの、それでも、くるみの判断がお金を生むという成功体験は、くるみが再びFXの道を選んでしまうには十分すぎるものだったようで、結局彼女は再びFXへ挑むことを選ん",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "そもそもFXを題材にした作品で最終回でもないのにFXを辞められるわけもなく、こうなることは前回の時点でわかっていましたが、やはり、どうにもお父さんが可哀そうで仕方ない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "今回は直接の出番こそありませんでしたが、前回あれだけ言葉をかけて、大事な娘の頬をはたいてまで止めようとした想いは結局無碍にされてしまったというのが悲しいところ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "もちろん、くるみ自身もFXで失敗する怖さを知らないわけではない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "それでも、一度味わってしまった成功の感覚や、まだ取り返せるかもしれないという期待が、父親の言葉をすっかり忘れさせてしまっているようです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "くるみからしても、もうお父さんの言葉など、全く頭にないようで、次の取引に夢中。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "萌智子とは互いに利用しあう関係などと言っていますが、再び荒れる相場の中で碌な結果になるようにも思えないお話でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "そんな中、FX口座に再びお金が入っていることを「もう一人の自分」に突きつけられ......!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "そんな今回、前回の失敗から一度はFXを辞めていたやす子もまた、芽子の知り合いであることが判明しました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "さらに、芽子の成功を聞かされたことで、FXを再開することを決めてしまったようです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "彼女は、前回の取引でも失敗こそしたものの、割と堅実、そこまで無茶な方向には進んでいなかったようにも見えました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "しかし、身近な知り合いが成功していると聞けば、自分だって稼げるのではないかと思ってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "そんな心理が、やす子を再びFXへと向かわせてしまったのかもしれません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "割と手堅く取引を行い、大きなもうけは少ないですが、同時にめちゃくちゃな損失も出さないスタンスのように見えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "ある意味では勢いで大きな勝負に出てしまうくるみとは対極の立ち位置にいるようでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "ただ、堅実に取引していれば必ず勝てるというわけでもないのがFXの怖いところ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "ロング？ショート？どっちにする？ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "前回は、その手堅さゆえに損失を出してしまったやす子ですが、今後はくるみとはまた違った形でFXに振り回されることになるのかもしれません。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "ea2347a9bf79563b7e6336e5f1052c341ced0d3f7515e41202e292032c3f8e54"
+}

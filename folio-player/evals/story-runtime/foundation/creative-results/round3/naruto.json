@@ -1,0 +1,101 @@
+{
+  "work": "naruto-tv-2002",
+  "chapter": "survival-test",
+  "scene": "two-bells",
+  "ids": {
+    "session": "b0f87231-2e08-4c6d-a855-65e5e990e8e7",
+    "source": "47bfba4e-c1b1-44b5-80dd-eec73ac036da",
+    "branch": "59ec8d05-1f5a-4903-b7a3-e2f3e29da322",
+    "fork": "dca7bc97-5f24-4b06-a0af-3e21848e5e0f",
+    "first": "d67ccc8d-9afa-4cb0-a2ed-6a6ca1a3295a",
+    "continuation": "139e0b0f-f759-4497-adc7-ffdcdd8966b8",
+    "alternative": "1c8580ff-f0bf-428b-b311-dd5a13a1037b",
+    "rollback": "454430ba-cecd-4cb6-a5e8-0795b690e5b4"
+  },
+  "observations": {
+    "source": {
+      "id": "47bfba4e-c1b1-44b5-80dd-eec73ac036da",
+      "status": "completed",
+      "answerStatus": "limited",
+      "answer": "不能。到宣布两枚铃铛这一幕为止，鸣人只听到了抢铃铛的规则，还没听到自己或队友的考核结果，因此无法确认自己已经被淘汰。",
+      "cards": [
+        {
+          "id": "naruto-tv-2002/2/assertion/13/as/naruto",
+          "href": "/work/naruto-tv-2002/chapter/survival-test#passage-two-bells",
+          "kind": "assertion",
+          "text": "此时鸣人听到的是抢铃铛的规则，还没有听到自己或队友的考核结果。",
+          "title": "考验！求生的演练",
+          "domain": "character",
+          "source": "https://en.wikipedia.org/wiki/Naruto_season_1#ep4 · Pass or Fail: Survival Test · Episode 4 / https://naruto-official.com/en/anime/naruto1/list/01_228 · Pass or Fail: Survival Test · Episode 4",
+          "subject": "naruto",
+          "position": 3,
+          "predicate": "knowledge",
+          "confidence": 1,
+          "evidenceIds": [
+            "naruto-tv-2002/2/survival-test/evidence/episode-3"
+          ],
+          "perspective": "naruto",
+          "releaseOrder": 4,
+          "assertionType": "fact",
+          "knowledgeScope": "character"
+        }
+      ],
+      "question": "只到宣布两枚铃铛的这幕，鸣人能确认自己已经被淘汰了吗？"
+    }
+  },
+  "status": "incomplete",
+  "failure": {
+    "stage": "first",
+    "error": "HTTP Error 422: Unprocessable Entity",
+    "elapsedSeconds": 323.15,
+    "httpStatus": 422,
+    "response": {
+      "diagnostic": {
+        "stage": "review",
+        "issues": [
+          "review fact[4].characterKnowledge 鸣人的 knowledgeUsed 引用只说明他已听完抢铃铛的规则、尚未知考核结果。本段中他开口核对饭盒所用的线索是自己磕出的凹角，以及小萩刚才说起的活结。该引用可以支持场景时点，却没有在这项决定中被用到。",
+          "review fact[4].eventsAndChanges 鸣人的 choice 写成站在原地大声喊住小萩。正文第 1 段只写他差点喊出口，第 3 段写他绕过木桩，第 4 段写他走近后开口核对。choice 把曾考虑的做法记成了实际选择。",
+          "review fact[4].eventsAndChanges 行动节拍 2、决策步骤和 finalAction 都写鸣人压低声音。正文写出了走近、问话和递饭盒，但没有交代他说话的音量。",
+          "review fact[6].eventsAndChanges 小萩的 choice 写成解开布结并打开盒盖确认午饭。正文第 2 段写她停下解结，第 5 段写她比对盒角，第 6 段写两人交换饭盒，并明确两个盒盖从头到尾都合着。",
+          "review narrative[3].characterDecision 鸣人放下手，绕过木桩，走到小萩身边，下一段才开口。决策记录的 choice 却写成「站在原地大声指出小萩拿了自己的饭盒」，把他没有实施的最初冲动记成了最终选择。",
+          "review narrative[5].characterDecision 小萩只掀开一小截包布，随即比对两只饭盒的盒角。决策记录的 choice 却写成「打开饭盒确认里面的午饭」，与她实际采用的核对方式以及结尾盒盖始终合着的状态冲突。",
+          "review narrative[3].pacing 上一段已用小萩关于活结的嘀咕和抽出手指的动作交代她起了疑、停了手。本段开头连续两句复述这两点，拖慢了鸣人从抬手欲喊到绕过木桩的转折。",
+          "review-revision fact[3].characterKnowledge 小萩只说“我早上打的是活结呀”。鸣人能听出她发现布结不对，但决策理由写成他“听见小萩是凭盒上的结认饭盒的”。小萩起初是根据饭盒摆放的位置认领的，这一点只出现在她自己的视角里。",
+          "review-revision fact[6].eventsAndChanges 鸣人的 choice 写成站在原地大声指出小萩拿了自己的饭盒。原文中他没有喊出声，最终绕过木桩，压低声音请小萩核对盒角。",
+          "review-revision fact[8].eventsAndChanges 小萩的 choice 写成打开饭盒确认午饭。原文中她只掀开一小截包布，核对盒角后交换饭盒，两个盒盖始终合着。",
+          "review-revision narrative[5].characterDecision 决策记录的 choice 写的是「站在原地大声指出」，正文却写鸣人放下手、绕过木桩并压低声音。大喊只停留在第 1 段的念头里，记录把最初的反应填成了最终选择。",
+          "review-revision narrative[7].characterDecision 小萩的 choice 写的是「打开饭盒确认里面的午饭」，正文中她只掀开一小截包布，对照两只饭盒的盒角，随后在盒盖合着的情况下完成交换。记录把她起初打算做的事填成了实际选择。"
+        ]
+      },
+      "error": "场景未通过校验。"
+    }
+  },
+  "failedAttempts": [
+    {
+      "stage": "first",
+      "error": "HTTP Error 422: Unprocessable Entity",
+      "elapsedSeconds": 323.15,
+      "httpStatus": 422,
+      "response": {
+        "diagnostic": {
+          "stage": "review",
+          "issues": [
+            "review fact[4].characterKnowledge 鸣人的 knowledgeUsed 引用只说明他已听完抢铃铛的规则、尚未知考核结果。本段中他开口核对饭盒所用的线索是自己磕出的凹角，以及小萩刚才说起的活结。该引用可以支持场景时点，却没有在这项决定中被用到。",
+            "review fact[4].eventsAndChanges 鸣人的 choice 写成站在原地大声喊住小萩。正文第 1 段只写他差点喊出口，第 3 段写他绕过木桩，第 4 段写他走近后开口核对。choice 把曾考虑的做法记成了实际选择。",
+            "review fact[4].eventsAndChanges 行动节拍 2、决策步骤和 finalAction 都写鸣人压低声音。正文写出了走近、问话和递饭盒，但没有交代他说话的音量。",
+            "review fact[6].eventsAndChanges 小萩的 choice 写成解开布结并打开盒盖确认午饭。正文第 2 段写她停下解结，第 5 段写她比对盒角，第 6 段写两人交换饭盒，并明确两个盒盖从头到尾都合着。",
+            "review narrative[3].characterDecision 鸣人放下手，绕过木桩，走到小萩身边，下一段才开口。决策记录的 choice 却写成「站在原地大声指出小萩拿了自己的饭盒」，把他没有实施的最初冲动记成了最终选择。",
+            "review narrative[5].characterDecision 小萩只掀开一小截包布，随即比对两只饭盒的盒角。决策记录的 choice 却写成「打开饭盒确认里面的午饭」，与她实际采用的核对方式以及结尾盒盖始终合着的状态冲突。",
+            "review narrative[3].pacing 上一段已用小萩关于活结的嘀咕和抽出手指的动作交代她起了疑、停了手。本段开头连续两句复述这两点，拖慢了鸣人从抬手欲喊到绕过木桩的转折。",
+            "review-revision fact[3].characterKnowledge 小萩只说“我早上打的是活结呀”。鸣人能听出她发现布结不对，但决策理由写成他“听见小萩是凭盒上的结认饭盒的”。小萩起初是根据饭盒摆放的位置认领的，这一点只出现在她自己的视角里。",
+            "review-revision fact[6].eventsAndChanges 鸣人的 choice 写成站在原地大声指出小萩拿了自己的饭盒。原文中他没有喊出声，最终绕过木桩，压低声音请小萩核对盒角。",
+            "review-revision fact[8].eventsAndChanges 小萩的 choice 写成打开饭盒确认午饭。原文中她只掀开一小截包布，核对盒角后交换饭盒，两个盒盖始终合着。",
+            "review-revision narrative[5].characterDecision 决策记录的 choice 写的是「站在原地大声指出」，正文却写鸣人放下手、绕过木桩并压低声音。大喊只停留在第 1 段的念头里，记录把最初的反应填成了最终选择。",
+            "review-revision narrative[7].characterDecision 小萩的 choice 写的是「打开饭盒确认里面的午饭」，正文中她只掀开一小截包布，对照两只饭盒的盒角，随后在盒盖合着的情况下完成交换。记录把她起初打算做的事填成了实际选择。"
+          ]
+        },
+        "error": "场景未通过校验。"
+      }
+    }
+  ]
+}

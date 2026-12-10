@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "page": "editorial/person/captain",
+  "public_revision": 1,
+  "revision_domain": "bundled-editorial",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ja",
+  "source_hash": "445d5d1ac1da12fa2aedb1caa99a90c75073f69ed036c99dd2cc6ac8c1d057b8",
+  "review_status": "reviewed",
+  "extras": {
+    "/name": {
+      "source": "渡船船长",
+      "target": "連絡船の船長"
+    },
+    "/role": {
+      "source": "旧渡口的老船长",
+      "target": "旧船着き場の老船長"
+    }
+  },
+  "originals": [],
+  "review_digest": "5f82f2fac8ae03aba60893cee40c6ceb018a6d21ce15c11323f650b5be06fcf2"
+}

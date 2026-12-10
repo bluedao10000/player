@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/brothers-talk",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "takopi-ona-2025",
+  "work_id": "f29cc938-1afd-4a49-861e-a37d72885280",
+  "locale": "en",
+  "source_hash": "ca9a6267d34b8f64da92174e8504da696f6098dd7458f6a31f56e4fae6d2fa70",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "9adc665106523914b43ab85cae1b1e83a77b1e21b5a156f55ffea28496541516"
+}

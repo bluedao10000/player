@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "page": "chapter/to-you-in-2022",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "takopi-ona-2025",
+  "work_id": "f29cc938-1afd-4a49-861e-a37d72885280",
+  "locale": "ko",
+  "source_hash": "269e87bff0a1182173e22492509e3817f41fa3d6bd59108596f22a7c7ceb84cc",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "\"To You in 2022\" · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "Takopi and Shizuka arrive in Tokyo, only to discover that her father started a new family and Chappy",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "\"To You in 2022\" · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "Thinking the family ate Chappy, Shizuka resolves to murder them to retrieve his remains.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "\"To You in 2022\" · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "Takopi begs her to stop, but she sees this as betrayal and knocks Takopi unconscious.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "2022年のきみへ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "父親に引き取られたというチャッピーに会うため、東京に向かうタコピーとしずか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "\"To You in 2022\" · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "As Takopi is unconscious, he recalls his forgotten past: in 2022, he befriended a teenage Marina, wh",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "\"To You in 2022\" · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "Marina dated Naoki, but his attention shifted towards Shizuka after she reappeared, leaving Marina e",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "\"To You in 2022\" · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "When Naoki did not show up one day, Marina's mother, suspecting their relationship, abused Marina ag",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "\"To You in 2022\" · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "Blaming Shizuka for everything, Takopi decided to kill her, and Marina committed suicide.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "\"To You in 2022\" · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "To fix things, Takopi used the Big Happy Clock of the Happy Planet to travel back in time; the plane",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "\"To You in 2022\" · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "Regaining consciousness, Takopi is overwhelmed by confusion after remembering Marina's suffering and",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "\"To You in 2022\" · Episode 5",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "Takopi returns to the spot where he first met Shizuka and Marina, reflecting on morality and the pai",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "cb19110593e71add6876fdf9fdc7156a898b31e24d587a75cc5abf0381a062bc"
+}

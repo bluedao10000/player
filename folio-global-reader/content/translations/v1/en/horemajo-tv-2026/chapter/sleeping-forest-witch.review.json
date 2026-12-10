@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "page": "chapter/sleeping-forest-witch",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "en",
+  "source_hash": "65d26e403187664393fb849e934381601451965999b49b76380c168bcacb0d9c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "翌晨准备早餐",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "眠れる森の魔女",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "魔女と婚礼の祝祭",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "王女ビッラウラ(ラウ様)を城へ送り届けたハリージュは、その日のうちにロゼの庵へ戻ってきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "ブーツをめぐるやりとりでは、ロゼの申し出に対し、ハリージュが「手配する」の一点張りで譲りません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "二人は月明かりの湖で惚れ薬の材料を採取し、ロゼは初めて彼の前で魔法を使います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "庵に戻ると、夜中でも来訪者を知らせる鐘が鳴る仕組みが明かされます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "ロゼの薬作りに付き合ったハリージュは、魔女の庵には夜の来訪者が多く、満足に眠れないのが当たり前の生活だと知ることになります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> ロゼの薬作りにつき合い、魔女の庵には夜の来訪者も多いことを知ったハリージュ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ハリージュはロゼに「寝ろ」と告げ、半ば強引に休ませます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "翌朝、ロゼの前には彼が用意した豪華な朝食が並んでいました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ハリージュから追加で頼まれていた惚れ薬も、思いがけず早く完成します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "ハリージュはひとまずロゼを休ませると、翌朝には豪華な朝食を用意する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ところが城で窃盗事件が起き、警備兵が庵を訪れて家宅捜索を始めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "嘘をつけないはずの魔女ロゼは、ハリージュをかばって初めての嘘を口にし、激しい体調不良に襲われます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "そこへハリージュが姿を現し、身分を明かします。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "私は男で、彼女は女だ」と告げて警備兵を退かせたあと、ロゼは完成したばかりの惚れ薬の瓶を投げつけ、彼を庵から追い出しました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "「寝ろ」――命令口調の奥にあるもの布団をかけながら、ハリージュは「寝ている女性に手を出すような卑劣な真似はしない」と言い切ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "ここで注目してほしいのは、口調の強さと手つきの丁寧さが噛み合っていない点です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "彼は誰のために「寝ろ」と言ったのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "考察でさらに深掘りします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "萎れるバラ――初めての嘘が残した痕警備兵の前でロゼが嘘を口にした直後、彼女の体は崩れ、萎れていくバラの姿が映し出されます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "見逃せないのは、「嘘をつけない」という魔女の掟が、目に見える代償として描かれたことです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "眠れる森の魔女 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "この花が何を示しているのかは、後半で読み解きます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "翌晨准备早餐",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "8df6154ac985a6808b16d878337a2a6c5c655ff04bba0d53c53824d441ac696c"
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/birthday-party-and-mochi-loop",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "ko",
+  "source_hash": "0465c109e8b1d324ad871b01bdef08ba7d47dea36d3a9f74722105e3cec19aba",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "ニャーたちも師走は走るにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "尼古喵介绍身边人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "尼古喵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "592f9437bdb59b0741a695b328f7e49b17f96479730c279708f76e1ad2e3907f"
+}

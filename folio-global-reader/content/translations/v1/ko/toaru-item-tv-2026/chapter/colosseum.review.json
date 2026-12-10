@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "page": "chapter/colosseum",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "ko",
+  "source_hash": "3404e400f8ed08468313d2b47d85fe69e309437576509cf672fd3dff5e934c71",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "Colosseum.",
+      "lang": "en"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "アイテムvsアイテム",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "四人と華野は、人を捜す道中で七夕限定のアイスを売る屋台に立ち寄る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "五人が歩く場面で、フレンダが皆に笑顔を向けるよう声をかける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "緑の看板を掲げた店の前で一行は立ち止まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "麦野の食べ物への反応も調査に割り込む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "入手した保険会社の情報から保険金の流れをたどり、コロシアムの出場者のひとりに目星をつけたアイテム。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "夕暮れの露店には色の異なるパラソルが並ぶ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "追跡の途中で、姿を変える市場の性質が語られる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "パラソル街では正式な売り出し前の商品まで見つかる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "普段とは違う流通がそこにある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "五人は街を進みながら、コロシアムが隠れて続く仕組みを考える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "カロリー革命を起こすシャケ弁や誘惑多きパラソル街の露店群を抜け、長い追跡の先にたどり着いたコロシアムの会場は、閉館時間を迎えた図書館だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "閉館の時間を迎えた図書館にたどり着く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "中では清掃と本の扱いを気にする会話がある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "カロリー革命を起こすシャケ弁や誘惑多きパラソル街の露店群を抜け、長い追跡の先にたどり着いたコロシアムの会場は、閉館時間を迎えた図書館だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "館内のリング、照明、客席。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "館内に設置されたリングと観客席、それを囲む何台もの中継用の大型カメラ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "実際の設備を見て、投じられた金の大きさがわかる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "コロシアムの空気とは対照的な部屋で、向こうの側の言葉が聞こえてくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "薄暗い会場でアイテムは、カードに姿を変えた金の意味にも踏み込む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "莫大な金額が動いていることを裏付けるその光景に、麦野は笑みを浮かべ、行動を開始する――!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "Colosseum. · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "霧のような暗がりに声が響き、麦野が異なる立場から名指しされる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "7c48ac8251e546b403e8daa06c69bd74f9d741ef39cb118801f6f614ffcdfc67"
+}

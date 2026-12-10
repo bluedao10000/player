@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "page": "chapter/princess-potion-witch",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "en",
+  "source_hash": "ae6f378ab0363284e032669016bdca6c51e7b8665c73465353daa0a38e7f38db",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "比拉乌拉来到罗泽庵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "王女到访魔女庵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "眠れる森の魔女",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "「効きます」 王宮でハリージュが王女へ渡した惚れ薬。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "彼は薬の用法や注意事項を書面で渡し、効き目を保証しました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "「絶対に、効きます」 この台詞から、ハリージュがロゼの技術を信頼していることが分かります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "けれど、ビッラウラは信じきれませんでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "作り手の顔も名前も知らない薬が、本当に自分の心を変えてくれるのか――。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "ハリージュから惚れ薬を受け取ったビッラウラは、作り手を知らない薬が本当に効くのか信じきれずにいた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "冬のある日、ロゼは庵で冬支度を進めていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "そこへ、ひとりで訪ねてきた客がいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "そんなある冬の日、ロゼのもとにビッラウラがお忍びでやってくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ビッラウラは王女であることを伏せ、「ラウー」と呼んでほしいと頼みました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "彼女が語ったのは「誰かと話したかった」という言葉。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "最初から相談するつもりだったのか、それとも話せる相手を探していただけなのか――その境界は、曖昧なままです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ハリージュは王女を捜すために庵を訪れます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ロゼが失せ物を捜す薬や占いを尋ねられると、王女が見つかったため「たった今必要なくなった」と答えました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ビッラウラは「悔いのないように、今日という日を過ごしてみたかった」と語ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "これは冒頭でハリージュがかけた「悔いのないよう」という言葉を、自分の一日に引き取る場面でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "王女は庵で、役割を外した時間を手に入れたのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "「わらわは王の娘として生まれた瞬間から、覚悟を備えておくべきだった」 ビッラウラは、政略結婚に反抗しているわけではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "王女として嫁ぐこと自体は、生まれたときから決まっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "役割を拒んではいない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "それでも、その先にある自分の感情だけが追いついていないのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "覚悟は、頭で決められます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "感情は、頭で動かせない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "ビッラウラが怯えていたのは、その境界線でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "お姫様に魔法をかけるのは魔女 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "「相手を籠絡するために使うのではない」 ロゼが聞いた言葉は、そこで終わりません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "比拉乌拉来到罗泽庵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "17f30af77c02b5b7a7cd5b9ab59ac12fe99bd6e66ea6c54ef83c1ff9b2e4adbd"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/spike-tracks-satellite-hacker-on-earth",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "en",
+  "source_hash": "09f27f973745c69dbd1592afb2c402e0580a0f3a90720e4e09b4aaf3d5c63edd",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/original_name",
+      "source": "スパイク・スピーゲル",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "4d0d7688033da482c799f5e423f61ac6ad7299f99e9063e34df34583fabf8dc9"
+}

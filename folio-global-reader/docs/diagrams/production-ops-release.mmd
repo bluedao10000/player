@@ -1,0 +1,23 @@
+flowchart LR
+    DISPATCH["广州 systemd · 每半小时调度"]
+    QUEUE["制作库 · 盘点与入队"]
+    AGENTS["研究 / 媒体任务 · 生成与验收"]
+    APPROVAL{"定稿获准发布？"}
+    WAIT["留在制作侧"]
+    RELEASE["发布接收器 · 校验定稿与图片"]
+    VARIANTS["广州原图 · R2 WebP"]
+    COMMIT["读者库 · 正式版本与回执"]
+    LIVE["H5 / iOS · 读到新内容"]
+    DISPATCH --> QUEUE --> AGENTS --> APPROVAL
+    APPROVAL -->|"未获准"| WAIT
+    APPROVAL -->|"获准"| RELEASE
+    RELEASE --> VARIANTS --> COMMIT --> LIVE
+%% 历史来源 DISPATCH | apps/sync/ops/production/folio-episode-dispatch.timer
+%% 历史来源 QUEUE | apps/sync/internal/service/scheduler/production.go
+%% 历史来源 AGENTS | deploy/origin/README.md
+%% 历史来源 APPROVAL | apps/sync/ops/reader-release/README.md
+%% 历史来源 WAIT | apps/sync/ops/reader-release/README.md
+%% 历史来源 RELEASE | deploy/origin/README.md
+%% 历史来源 VARIANTS | deploy/cloudflare/published-images/README.md
+%% 历史来源 COMMIT | apps/sync/ops/reader-release/receiver.psql
+%% LIVE | 网页和原生客户端从公开入口读取。 | docs/部署架构.md

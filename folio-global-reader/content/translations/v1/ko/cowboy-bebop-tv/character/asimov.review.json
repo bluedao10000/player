@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "page": "character/asimov",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ko",
+  "source_hash": "13da500543c1e264859a2c38ad945393fc381d3b087ece19adb80a8cf687cbe4",
+  "review_status": "reviewed",
+  "extras": {
+    "/appearances/0/image_caption": {
+      "source": "斯派克带着药瓶赴约",
+      "target": "약병을 들고 약속 장소로 향하는 스파이크"
+    },
+    "/appearances/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/0/image_caption": {
+      "source": "酒吧所在的小镇，提华纳",
+      "target": "바가 있는 마을 티후아나"
+    },
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/original_name",
+      "source": "アステロイド・ブルース Asteroid Blues",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/0/title",
+      "source": "Asteroid Blues",
+      "lang": "en"
+    },
+    {
+      "path": "/character/original_name",
+      "source": "アシモフ・ソーレンサン",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "1b1937cbb2f6c81acd3fe4e22da5a6930942b1ea9105be66b355cb2c0203faae",
+  "title_attribution": "이 페이지에 쓰인 영문 원제에 대응하는 한국어 제목은 ‘아스테로이드 블루스’입니다."
+}

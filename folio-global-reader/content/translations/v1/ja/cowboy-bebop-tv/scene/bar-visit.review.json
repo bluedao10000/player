@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "page": "scene/bar-visit",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ja",
+  "source_hash": "8641b76a7e663a7678dac6bbaf929b13d68ab56756e4658b97a52065cf68ebc4",
+  "review_status": "reviewed",
+  "extras": {
+    "/chapter/image_caption": {
+      "source": "斯派克带着药瓶赴约",
+      "target": "スパイクが薬の瓶を手に取引に向かう"
+    },
+    "/chapter/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene/image_caption": {
+      "source": "酒吧所在的小镇，提华纳",
+      "target": "バーのあるティファナの町"
+    },
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/attribution/0/locator",
+      "source": "storybox #1 .storytxt",
+      "lang": "en"
+    },
+    {
+      "path": "/chapter/original_name",
+      "source": "アステロイド・ブルース Asteroid Blues",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "Asteroid Blues",
+      "lang": "en"
+    },
+    {
+      "path": "/scene_cast/0/original_name",
+      "source": "アシモフ・ソーレンサン",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/1/original_name",
+      "source": "カテリーナ",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "702b598a99291ec7e1f2b2d37b7285f592753f44f1ba1b1b51cc44cbd879a211",
+  "title_attribution": "原題表記に対応する日本語版のサブタイトルは「アステロイド・ブルース」。"
+}

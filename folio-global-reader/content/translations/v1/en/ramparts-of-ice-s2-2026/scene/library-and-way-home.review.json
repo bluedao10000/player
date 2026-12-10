@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/library-and-way-home",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "en",
+  "source_hash": "ae19aa5ce820136aabc30077ce3d6fc458f8fad9f9020a1638d81af024cd7264",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "混線",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "独自回家",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "雨宫湊",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "c17b3bdec79c7a9e90d50cce9678ee35dd1935bc7db85678698ff1c54c5e71ad"
+}

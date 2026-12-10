@@ -1,0 +1,88 @@
+{
+  "work": "cowboy-bebop-tv",
+  "chapter": "asteroid-blues",
+  "scene": "",
+  "ids": {
+    "session": "c2397c44-d9d3-4f09-8690-057cc58fc0d3",
+    "source": "42f9715f-e928-4e66-8fc6-2545a3f00caf",
+    "branch": "9add1f62-179f-4bde-ad2d-3861f1cd7e4c",
+    "fork": "4b7342ba-cba9-41d3-a63b-99f3506be54a",
+    "first": "3a47dc23-fca6-44e0-a369-0bafa5424441",
+    "continuation": "9ad0f976-24c8-42cc-bde0-485b0d6d8722",
+    "alternative": "604e79ee-dcc6-41b4-99ef-b9927582c81e",
+    "rollback": "3efa9c48-0d20-424f-80e4-a1faf6603573"
+  },
+  "observations": {
+    "source": {
+      "id": "42f9715f-e928-4e66-8fc6-2545a3f00caf",
+      "status": "completed",
+      "answerStatus": null,
+      "answer": "生意还没做成，追兵先到了。",
+      "cards": [
+        {
+          "id": "cowboy-bebop-tv/1/asteroid-blues/evidence/bar-deal",
+          "href": "/work/cowboy-bebop-tv/chapter/asteroid-blues#passage-bar-visit",
+          "kind": "evidence",
+          "text": "两人走进酒吧，打算把药卖给酒保。生意还没做成，追兵先到了。阿西莫夫当场用了药，硬是从围攻中杀出一条路。",
+          "title": "Asteroid Blues",
+          "source": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes#ep1 · Asteroid Blues · Episode 1",
+          "position": 2
+        }
+      ],
+      "question": "提华纳开场的交易遇到了什么阻碍？"
+    }
+  },
+  "status": "incomplete",
+  "failure": {
+    "stage": "first",
+    "error": "HTTP Error 422: Unprocessable Entity",
+    "elapsedSeconds": 180.59,
+    "httpStatus": 422,
+    "response": {
+      "diagnostic": {
+        "stage": "review",
+        "issues": [
+          "review fact[4].eventsAndChanges 梁渡在 beat 2 的理由写成怕货物「赶不上这次卸货」。本段写的是缺单会迫使搬运工把货从栈桥抬回去，梁渡交回货单是为了避免退卸和次日重排。",
+          "review fact[7].eventsAndChanges 梁渡的 choice 写成领钱并隐瞒错投。本段中他承认错投，将货单与回执一并推过窗口，请闻岑撤销原结算。领钱隐瞒是他起初的打算，归还单据才是实际选择。",
+          "review fact[7].eventsAndChanges 梁渡的 dialogue 把「回执上是九号，货单上是六号。劳烦把原来那笔撤了，把货单转到六号」写成直接引语。本段只直接引用了「是我投错了」，复述泊位和请求撤销均以叙述交代。",
+          "review fact[8].eventsAndChanges 闻岑的 choice 写成按原回执支付工钱并记为完成。本段中她作废回执、划掉工钱、收回零钱，并将货单改投六号夹。推钱到窗沿只是备付，最终执行的是撤销和改投。",
+          "review narrative[7].characterDecision 正文中，梁渡交回两张单据后，闻岑作废回执、收回零钱并把货单插进六号夹。这些动作已经落实了两人的最终选择，但两人的 decisions.choice 仍分别写成藏单领钱和照原回执结算，且 cost 都记录了照原回执结算的风险，和实际发生的决定及代价不一致。",
+          "review narrative[3].dialogue 闻岑对内窗同事念的“六号还差一张货单，结算铃一响，那边的搬运工就得把已经抬上栈桥的货卸回去，等明早重排”一次讲完了缺单、期限、返工和次日安排。内窗同事没有接话或采取行动，这句对白主要承担了向梁渡和读者交代后果的任务，调度交接缺少互动。",
+          "review-revision fact[4].eventsAndChanges 第 1 个 beat（从零起）把栈桥上的货况都归入闻岑照调度便条念出的内容。正文中，“货已经抬上栈桥了”由内窗同事说出，闻岑随后说明铃响仍缺单就得把货抬回去。",
+          "review-revision fact[6].eventsAndChanges 梁渡在第 2 个 beat 的决策理由写成怕货“赶不上六号这次卸货”，隐瞒选项的代价也写成“耽误卸货”。正文中，他想到的是若继续隐瞒，铃响时六号仍缺单，搬运工就得把已经抬上栈桥的货搬回去。",
+          "review-revision narrative[8].characterDecision 梁渡已把回执和货单一并推过窗口，请求撤销结算，决策记录的 choice 却仍写着领钱并藏起货单，把他起初的打算记成了实际选择。",
+          "review-revision narrative[6].characterDecision 正文写明梁渡想到缺单会让搬运工把货重新扛回去，决策记录却把他收手的原因写成怕货物「赶不上六号这次卸货」，写反了他想阻止的后果。",
+          "review-revision narrative[9].characterDecision 闻岑核对编号后作废回执、扣除工钱并改投货单，决策记录的 choice 却仍写着按原回执结算并记为完成。"
+        ]
+      },
+      "error": "场景未通过校验。"
+    }
+  },
+  "failedAttempts": [
+    {
+      "stage": "first",
+      "error": "HTTP Error 422: Unprocessable Entity",
+      "elapsedSeconds": 180.59,
+      "httpStatus": 422,
+      "response": {
+        "diagnostic": {
+          "stage": "review",
+          "issues": [
+            "review fact[4].eventsAndChanges 梁渡在 beat 2 的理由写成怕货物「赶不上这次卸货」。本段写的是缺单会迫使搬运工把货从栈桥抬回去，梁渡交回货单是为了避免退卸和次日重排。",
+            "review fact[7].eventsAndChanges 梁渡的 choice 写成领钱并隐瞒错投。本段中他承认错投，将货单与回执一并推过窗口，请闻岑撤销原结算。领钱隐瞒是他起初的打算，归还单据才是实际选择。",
+            "review fact[7].eventsAndChanges 梁渡的 dialogue 把「回执上是九号，货单上是六号。劳烦把原来那笔撤了，把货单转到六号」写成直接引语。本段只直接引用了「是我投错了」，复述泊位和请求撤销均以叙述交代。",
+            "review fact[8].eventsAndChanges 闻岑的 choice 写成按原回执支付工钱并记为完成。本段中她作废回执、划掉工钱、收回零钱，并将货单改投六号夹。推钱到窗沿只是备付，最终执行的是撤销和改投。",
+            "review narrative[7].characterDecision 正文中，梁渡交回两张单据后，闻岑作废回执、收回零钱并把货单插进六号夹。这些动作已经落实了两人的最终选择，但两人的 decisions.choice 仍分别写成藏单领钱和照原回执结算，且 cost 都记录了照原回执结算的风险，和实际发生的决定及代价不一致。",
+            "review narrative[3].dialogue 闻岑对内窗同事念的“六号还差一张货单，结算铃一响，那边的搬运工就得把已经抬上栈桥的货卸回去，等明早重排”一次讲完了缺单、期限、返工和次日安排。内窗同事没有接话或采取行动，这句对白主要承担了向梁渡和读者交代后果的任务，调度交接缺少互动。",
+            "review-revision fact[4].eventsAndChanges 第 1 个 beat（从零起）把栈桥上的货况都归入闻岑照调度便条念出的内容。正文中，“货已经抬上栈桥了”由内窗同事说出，闻岑随后说明铃响仍缺单就得把货抬回去。",
+            "review-revision fact[6].eventsAndChanges 梁渡在第 2 个 beat 的决策理由写成怕货“赶不上六号这次卸货”，隐瞒选项的代价也写成“耽误卸货”。正文中，他想到的是若继续隐瞒，铃响时六号仍缺单，搬运工就得把已经抬上栈桥的货搬回去。",
+            "review-revision narrative[8].characterDecision 梁渡已把回执和货单一并推过窗口，请求撤销结算，决策记录的 choice 却仍写着领钱并藏起货单，把他起初的打算记成了实际选择。",
+            "review-revision narrative[6].characterDecision 正文写明梁渡想到缺单会让搬运工把货重新扛回去，决策记录却把他收手的原因写成怕货物「赶不上六号这次卸货」，写反了他想阻止的后果。",
+            "review-revision narrative[9].characterDecision 闻岑核对编号后作废回执、扣除工钱并改投货单，决策记录的 choice 却仍写着按原回执结算并记为完成。"
+          ]
+        },
+        "error": "场景未通过校验。"
+      }
+    }
+  ]
+}

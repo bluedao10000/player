@@ -1,0 +1,7 @@
+{
+  "decision": "approved",
+  "sha256": "c66a7d18dfc4b1bf2d2c2fb2855d30a40ffbd92979734760dfecdef2cef09bbc",
+  "publishedSha256": "1270730cd1dba066f71dc482dd7ec12400ac4d240dbdb8ef805403e18656899e",
+  "reviewer": "independent-graph-evidence-review",
+  "reason": "独立逐段复核三项目标事件与三条有向关系。《星际牛仔》asteroid-blues 的 episode-3 记载两人离开时斯派克已经取药，episode-4 明指他拿同一瓶药作饵安排交易，支持从取药到设饵的事实联系。《火影忍者》kakashis-decision 的 episode-3 写佐助和小樱分便当并向卡卡西说明缘由，episode-4 写卡卡西看见团队合作后决定让第七班通过，支持这一次考核的事实因果。《潮汐邮局》last-ferry 的 waiting 写六点四十七分分针颤动，departure 写回程怀表向前走了一格，支持标为 interpretation 的首尾呼应。三项目标均可由 after 单段证实。审批限于这两个摘要对应的隔离探针，揭晓位于 after，角色认知表为空。"
+}

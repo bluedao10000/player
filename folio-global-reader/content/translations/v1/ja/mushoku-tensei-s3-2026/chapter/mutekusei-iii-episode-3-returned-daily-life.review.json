@@ -1,0 +1,390 @@
+{
+  "schema": 1,
+  "page": "chapter/mutekusei-iii-episode-3-returned-daily-life",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "5f06ddbfe5aa9412f0264dfbcafd83fbc112dbe583fecf0bf3d7a2c9aea1aab5",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "地下室的祈祷余韵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "帰ってきた日常",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "水王級魔術師",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "ロキシーを第二の妻として迎え、第一の妻シルフィエットと娘のルーシー、妹のノルン、アイシャたち家族と穏やかな日常を過ごし始め、ラノア魔法大学にも復帰したルーデウス。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "同大学でロキシーが教壇に立つことにもなり、妻として彼女を皆に紹介をする中、クリフは信教上それを許せず......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "※公式サイト発表のあらすじを要約して掲載しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "本稿では、そんな本作の第3話「帰ってきた日常」を振り返りつつ、今後の見どころやキャラクターたちの動きを整理していきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "父パウロを失い、左腕を失い、それでも前を向いたルーデウス一家。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "ロキシーとの朝を迎えるシーンから始まり、シルフィエットや娘のルーシー、ノルン、アイシャたちとの何気ないやり取りを通じて、無職転生III第3話は「帰ってきた日常」というタイトル通りの空気を丁寧に描いてい",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "大きなものを失ったグレイラット家の面々ですが、それでも新たな一歩を踏み出した様子。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ラノア魔法大学に復帰したルーデウスの紹介で、ロキシーが教員として働くことに。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "かつて確執のあった教頭ジーナスとの和解シーンや、クラスメイトへの自己紹介で「妻である」ことが明かされる場面は、無職転生III第3話の大きな見どころです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "自動人形の解析から生まれた魔道具の手袋は、「土よ我が腕となれ」と唱えることでルーデウスの思い通りに動く義手に。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "クリフを避けていた理由を説明しようとしたところで、ロキシーが新たなこのクラスの担任としてやってきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "指先の感覚まで再現し、魔術も使用できるという優れもので、ザノバとクリフの名前から「ザリフの義手」と命名されました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "左腕を失ったルーデウスにとって大きな一歩となる名エピソードです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "賑やかな一日の終わり、ひとりベッドを抜け出したルーデウスが向かったのは地下室。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "そこに用意された神棚と、祀られた光り輝く御神体へ祈りを捧げる場面で無職転生III第3話は幕を閉じます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "穏やかな日常の裏にある不穏な余韻を残す、意味深なラストシーンです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "無職転生III第3話でクリフがルーデウスにお説教をする背景にあるのが、この世界の宗教「ミリス教」です。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "ひとりの相手を愛するべき」という教義を持ち、ルーデウスの母ゼニスや妹ノルンも信者。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "この手袋は以前発見した自動人形を解析する中で生まれた魔道具で、「土よ我が腕となれ」唱えることで自分の思い通りに動く義手になるという優れもの。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ナナホシの体調不良や、エンディング映像がエリスにフォーカスした演出に切り替わったことも、今後エリスとルーデウスがどう再会するのかという伏線として注目されています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "エリス修行編と本編がどのタイミングで合流するのか、シリーズ全体の構成が気になる方はアニメ公式サイトもあわせてご覧ください。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "🔍 主要キャスト ルーデウス・グレイラット:内山夕実 シルフィエット・グレイラット:茅野愛衣 ロキシー・ミグルディア・グレイラット:小原好美 ノルン・グレイラット:会沢紗弥 ザノバ・シーローン:鶴岡聡",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "監督は渋谷亮介さん、アニメーション制作はスタジオバインドです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "今回からエンディング「祈り、終われば」(中島美嘉)の映像がエリスにフォーカスした内容に切り替わったのもポイントです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "✏️ ruru的コメント 無職転生III第3話は、エリス修行編の血なまぐさい世界から一転、グレイラット家の温かい日常に癒やされる回でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "ザリフの義手のくだりはコミカルさもありつつ、ルーデウスが前を向いて生きていることを実感させてくれる名場面だったと思います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "また、そんなオルステッドと行動を共にしていたナナホシの体調が優れなさそうな点も注目です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "一方で、ラストの地下室の祈りシーンには不穏さも漂っていて、今後の展開が気になるところです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "第4話「水王級魔術師」でどんな物語が展開するのか、引き続き注目していきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "次回、第4話「水王級魔術師」が予定されています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "無職転生III第3話で描かれたグレイラット家の日常がどう続いていくのか、あらすじ・先行カットの解禁後にあらためて詳しくお伝えします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "Q1.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "無職転生III第3話はエリス修行編とどうつながっている?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "A.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "帰ってきた日常 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "そしてその夜、ひとりベッドを抜け出したルーデウスは地下室へ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "地下室的祈祷余韵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "a1f5e25263fd1ad390e5ee5ffaf502aac6c2dba2bcac531432cfc1b76c343971"
+}

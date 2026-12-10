@@ -1,0 +1,24 @@
+-- name: TestEntitlementReader
+SELECT reader_id,test_credits FROM global_payment_orders WHERE id=$1
+
+-- name: TestEntitlementGrant
+WITH effective AS (
+ SELECT greatest(now(),coalesce(max(ends_at),now())) AS start
+ FROM global_membership_entitlements WHERE reader_id=$2 AND revoked_at IS NULL
+), entitlement AS (
+ INSERT INTO global_membership_entitlements(order_id,reader_id,tier,starts_at,ends_at)
+ SELECT $1,$2,'plus',start,((start AT TIME ZONE 'UTC') + interval '1 month') AT TIME ZONE 'UTC' FROM effective
+ ON CONFLICT(order_id) DO NOTHING
+ RETURNING order_id,reader_id,starts_at,ends_at
+)
+INSERT INTO global_credit_ledger(reader_id,order_id,kind,credits,valid_from,expires_at)
+SELECT reader_id,order_id,'grant',$3,starts_at,ends_at FROM entitlement
+
+-- name: TestMembershipSummary
+SELECT coalesce(e.tier,'free'),e.ends_at,
+ coalesce((SELECT sum(credits)::text FROM global_credit_ledger WHERE reader_id=$1 AND valid_from<=now() AND expires_at>now()),'0')
+FROM (SELECT 1) AS singleton
+LEFT JOIN LATERAL (
+ SELECT tier,ends_at FROM global_membership_entitlements WHERE reader_id=$1
+ AND starts_at<=now() AND ends_at>now() AND revoked_at IS NULL ORDER BY ends_at DESC LIMIT 1
+) e ON true

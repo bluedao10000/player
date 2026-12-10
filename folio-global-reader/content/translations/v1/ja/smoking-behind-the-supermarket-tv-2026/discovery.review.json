@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "ja",
+  "source_hash": "40f42fae968dec029ab2c057e747f16d26c8d10659d02afc9992d8141a46e50c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/2/title",
+      "source": "スーパーの裏で贈るふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/3/title",
+      "source": "スーパーの裏で学ぶひとり",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "スーパーの裏でかけるふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "スーパーの裏に残る匂い",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "スーパーの裏と夏の終わり",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "スーパーの裏から見つけるふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "スーパーの裏で触れるひとり",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/9/title",
+      "source": "スーパーの裏で光るふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/10/title",
+      "source": "スーパーの裏で迎える声",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/11/title",
+      "source": "スーパーの裏で続くふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/1/name",
+      "source": "山田／田山",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "f8a7593f984d21ad155cd808e5d965448474e0318bdf3100be1c6d9b0077dd15",
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://yanisuu.com/"
+}

@@ -1,0 +1,400 @@
+{
+  "schema": 1,
+  "page": "chapter/sleeping-princess",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "en",
+  "source_hash": "9f92d05780ffd5a335c2486c78c1a038f7b1f96b8a65ea54cb7f8427149bac2d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "希罗宣言守护克莉丝",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "眠り姫",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "海洋リゾート惑星シエラⅢ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "第8話「眠り姫」は、休暇へ向かうはずだったヒロが、宇宙を漂う伯爵令嬢クリスを救ったことで、思いがけず「騎士」の役目を引き受ける回です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "最強装備で敵を倒すだけではなく、救った相手をどう守るかに踏み込んだ展開がいい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ミミとエルマの軽妙なやり取りに和まされながらも、クリスが背負った悲劇と貴族の権力争いには容赦がありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "気楽な宇宙旅行と人命の重さが同じ船内に同居するのが、今回の面白さでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "※この記事は2026年11月23日に更新されました 今回のポイント シエラ星系の宙賊と交戦した後、ヒロたちが残骸の中から見つけたのは、漂流するコールドスリープポッドでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> シエラ星系に到着したヒロたちは、宙賊との戦闘後、残骸が漂う宙域でコールドスリープポッドを回収する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "救難信号装置には人為的に壊された跡があり、ただの遭難としては済まされない空気が漂います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "宇宙船クリシュナの圧倒的な性能に頼って戦う場面なら、ヒロの手際の良さはすでに見慣れたものです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ところが今回は、戦いの後に残された一人の命を見過ごせないというところから、新しい話が始まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "ここが好きです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "敵を撃破すれば仕事は終わり、という合理的な傭兵の論理は、目の前に助けを求める相手がいる状況では通用しません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "賞金や依頼がなくても手を差し伸べるヒロの性格が、冒険の方向そのものを変えてしまうのが実に彼らしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "クリシュナを駆るヒロたちの旅と、宇宙を舞台にした物語の雰囲気は、アニプレックスが公開した作品全体のメインPVでも紹介されています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "救難信号装置には、何者かに壊された跡があった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "権力があれば安全だと思いきや、その権力を奪う側が親族にいるのだから救いがない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "宇宙を漂う一つのポッドに、そんな残酷な事情が押し込められている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "クリスは単に保護されるだけの存在として見るには、立場も背負うものも複雑です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "菱川花菜さんが担当するキャラクターとして発表された際にも、彼女の度胸や誠実さが紹介されていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "少女の弱さだけでなく、これから自分の意思をどう示すかにも目が向きます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "叔父の陰謀で両親を失い、命を狙われているという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "伯爵家から迎えが来るまで、ヒロはクリスを守る「騎士」になると約束します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "請け負った任務に忠実なだけでなく、相手の不安を受け止めるために自分の立場を言葉にする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "普段の軽い口ぶりとの落差が効いていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "そもそもヒロの目標は、どこかで庭付き一戸建てを買って自由に暮らすこと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "厄介な貴族の事情に深入りしないほうが、その願いにはずっと近いはずです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "それでも彼は、困っている相手を置き去りにして手に入れる自由を選ばない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "このちぐはぐさこそ主人公の魅力でしょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "伯爵家の迎えが来るまで「騎士」として彼女を守り抜くと宣言したヒロは、ミミやエルマと共に護衛の策を練る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "護衛の相談を始めたヒロたちには、不審な尾行者の存在まで迫ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "相手が貴族の権力争いに関わるなら、宇宙船を撃ち落とすだけで片づく問題でもありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "守る対象と敵の狙いを同時に考える必要があります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "おかしいのは、ヒロがずっと休暇を求めていたことです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "第7話のパワーアーマー戦を終えて、ようやく息をつこうとすると、今度は救助した少女の事情が飛び込んでくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "本人には気の毒ですが、この「休みたいのに良心と能力が放っておいてくれない」構図は笑ってしまう(笑)。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "ただ、ここで守る相手ができたからこそ、いつもの観光や寄り道にも別の意味が生まれます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "眠り姫 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "だが不審な尾行者が現れ、クリスを狙う危険はすぐそこまで迫っていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "希罗宣言守护克莉丝",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "dedd299f041ee11242f24174d352f88670f2552e70059eb2e58af069812b6430"
+}

@@ -1,0 +1,430 @@
+{
+  "schema": 1,
+  "page": "chapter/honshin-episode-17-koyuki",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "en",
+  "source_hash": "496ae56a86a5209a9f7ee2a4e6c011648f9b0d21bd01eae6d583758b624e7e3f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "夏祭中小雪直面苦涩心意",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "本心",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『氷の城壁 第2期』第17話「本心」は、湊と桃香が付き合っていると知った小雪が、ようやく自分の気持ちに向き合う回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "今のままの関係がちょうどいいと言い聞かせてきた自分への後悔、優希に連れ出された先で聞いた秋音の過去、そして友達の範囲を必死に守ろうとする夏祭りの夜。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "胸が締めつけられる場面の多い一話を、順に振り返っていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "物語は、学校へ向かう小雪の重い足取りから始まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "足取りも気持ちも、黒くて、暗くて、重たい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "それでも一人きりになるのではなく、誰かとしゃべったり作業に没頭したりしていたい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "文化祭の準備に早めに顔を出した小雪は、月子に声をかけて手伝いを申し出る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 湊と桃香が付き合っていることを知り、ショックを受ける小雪。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "自分を守るために選んだはずの距離が、いちばん自分を傷つける結果になってしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "感情を表に出さない小雪だからこそ、心の中で繰り返されるこの言葉の重さが際立つ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "何も選ばないこともまた一つの選択だったと、遅れて突きつけられる苦しさが冒頭からひしひしと伝わってきた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "一方、湊が桃香と付き合ったことに納得できないのが美姫だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "意味が分からないと詰め寄る美姫に、湊は相手の気持ちをちゃんと理解して向き合えばいいと答える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "美姫が問いただしたのは、湊自身の意思だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "桃香のことが好きだったのかと聞かれ、湊ははっきり言い切らないでよと返す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "今のままの関係がちょうどいい」と言い訳をして一歩踏み出さずにいたことを後悔してしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "それでもふいに笑ってしまった湊の顔を見た瞬間、小雪の心に浮かんだのは「好きだ」という、まっすぐな一言だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "選択肢があったときはいろいろ考えて逃げていたのに、可能性が断たれた途端、もっと素直になっていたら、逃げなかったら、だめでも気持ちを伝えていたらと、失った選択肢がどうしようもなく惜しくなる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "そして小雪は「今さら自分の本心に気づいてしまった」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "サブタイトルの「本心」という言葉が、ここで静かに意味を持つ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "言い訳を重ねて守ってきた心の城壁が、ペンキを拭うというささいな出来事で崩れてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "大きな事件ではなく、何気ない優しさに触れたときに本当の気持ちがあふれ出すという描き方が、この作品らしくて本当に切なかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "そんな小雪の前に、突然現れたのが優希だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ちょっと話したいことがあると言うなり、半ば強引に小雪を抱えて連れ出していく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "湊にごめん、もらうねと告げて去っていくあたり、優希らしい勢いだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "もっとも、話があるのは優希ではなく、秋音が小雪と話したいのだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "秋音の口から出た質問は、安曇くんは小雪さんのことが好きなんじゃないのか、というものだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "優希の答えはあっさりしていて、好きだけど「家族みたいなもんじゃん」、「妹的な」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "結婚するようなことを言っていたのも、小雪が将来結婚したくないと言うから、「お互い最終的に一人だったら結婚しよう」と約束しただけなのだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "優希と小雪は恋仲ではない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "そんな中、小雪は優希によって半ば強引に連れ出されるが、向かった先で待っていたのは__?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "月子ちゃん、「私どうしたらいいんだろう」、「すごく苦しい」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "誰にも見せてこなかった本心を、初めて言葉にした瞬間だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "第17話は、小雪が自分の気持ちから逃げられなくなる回だったと思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "今のままがちょうどいいと言い訳してきた心の城壁は、湊の何気ない優しさと、桃香という名前の重みによって崩れていった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "一方で、秋音にかけた言葉や月子への打ち明けからは、小雪が人と関わる中で確かに変わってきたことも伝わってくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "誰かに弱さを見せられるようになったことは、彼女にとって大きな一歩だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "タイトルの「本心」は、小雪だけのものではない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "本心 · Episode 17",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "湊の言葉に納得できない美姫、優希への憧れを恋ではないと言い張る秋音、そして桃香との関係を育てようとする湊。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "夏祭中小雪直面苦涩心意",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "ed7122883f90c1f4923628c1a1c59c4a326607ca07cb1a123c2b9e1211e1f0c1"
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "page": "character/ryoga",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ko",
+  "source_hash": "4ac5f3b493675fc1f4b9eefdf9209d5a7612fcce21681aa02837d55922eb9362",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "review_digest": "0bf351c6f287a12ff5a0f5e8c0377e7dce04b4f143c53278c5f3ece91fbe24ff"
+}

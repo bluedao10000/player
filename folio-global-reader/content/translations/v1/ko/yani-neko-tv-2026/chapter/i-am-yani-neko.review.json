@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "page": "chapter/i-am-yani-neko",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "ko",
+  "source_hash": "8dfc0257734ea22cb58df40d336027ac8032a15af27dd9cf251859dbb9d9affe",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "屋里该怎么拍",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "我就是尼古喵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『ヤニねこ』アニメ1話を解説 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "第1話は、古びたアパートと、生活用品や吸い殻が散乱したヤニねこの部屋から始まります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『ヤニねこ』アニメ1話を解説 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "大家は家賃を求めてやって来ますが、ヤニねこは悪びれる様子をほとんど見せません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『ヤニねこ』アニメ1話を解説 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "手元のタバコを切らしたヤニねこは、道端に残された吸い殻にまで目を向けます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "「ニャーがヤニねこにゃ」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "ヘビー中のヘビースモーカーであるコイツは、今日も吸い殻を拾い、バイト中に禁断症状を起こし、なけなしの金でヤニに手を伸ばす...。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『ヤニねこ』アニメ1話を解説 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "そんなヤニねこへ、妹子から連絡が入ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『ヤニねこ』アニメ1話を解説 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "妹子が求めたのは、姉が暮らしている部屋の写真でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『ヤニねこ』アニメ1話を解説 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ヤニねこは片づけを始めようとしますが、あまりの物量と汚れに圧倒されます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『ヤニねこ』アニメ1話を解説 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "掃除を始める前から気力を失い、状況を改善するどころか、さらに惨状を広げてしまいました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "「ニャーがヤニねこにゃ」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "家賃も払わずタバコ代に溶かす猫耳住人に、大家も最早はち切れんばかり。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『ヤニねこ』アニメ1話を解説 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "妹子とのやり取りを経て、ヤニねこは禁煙を意識し始めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『ヤニねこ』アニメ1話を解説 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "風呂上がりの過ごし方も含めて体調管理を怠った結果、ヤニねこは風邪をひきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『ヤニねこ』アニメ1話を解説 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "そこへ、妹子が姉の様子を見に訪れます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『ヤニねこ』アニメ1話を解説 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "妹子は姉の部屋の衛生状態を警戒し、厳重な格好で現れます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "『ヤニねこ』アニメ1話を解説 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "それでも、最終的にはヤニねこを放置せず、食事や看病を通じて支えました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『ヤニねこ』アニメ1話を解説 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "体調を崩したヤニねこは、自分の健康に関する悪夢を見ます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『ヤニねこ』アニメ1話を解説 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "夢の中で将来への恐怖を突きつけられたことで、ようやく本気らしい表情を見せ、妹子に禁煙する意思を伝えました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『ヤニねこ』アニメ1話を解説 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "しかし、その直後にライターの音が響きます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『ヤニねこ』アニメ1話を解説 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "ヤニねこは禁煙を誓ったばかりなのに、再びタバコへ火をつけていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "屋里该怎么拍",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "3bdee4a71ff6392a23ed1d0bc323b42a690be8bd6d59725015c2811f3a44fd70"
+}

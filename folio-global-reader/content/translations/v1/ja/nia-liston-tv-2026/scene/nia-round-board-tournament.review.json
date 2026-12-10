@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/nia-round-board-tournament",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "ja",
+  "source_hash": "dcba6ac896d5b4a0a5a48353ebbd707798140778b3715367aa403abf623dfb81",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "学院武斗大会开播",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "ce9b8ed0506dd729969050ff277b843a1bf324a271e4d6f6e598f57ba076d8ab"
+}

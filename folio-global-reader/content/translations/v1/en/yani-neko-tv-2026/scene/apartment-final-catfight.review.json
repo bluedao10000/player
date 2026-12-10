@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/apartment-final-catfight",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "en",
+  "source_hash": "fb4face7d897f929055dc65e3d1dcdb2e6bdb4f6d7badb7ce45d91ae93cd6457",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "ニャーは最終回でもヤニを吸うにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "尼古喵抱怨穴掘りバイト",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "尼古喵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "46227c0cfd4a4e3cd3867c406a7dc034458cf345838ee698687922c7cd13b7ec"
+}

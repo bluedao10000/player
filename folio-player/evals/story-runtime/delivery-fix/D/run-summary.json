@@ -1,0 +1,153 @@
+{
+  "source": {
+    "baseCommit": "404a751b8e1fcbcd599e95d25a458d63c2a63926",
+    "runtimeSourceSHA256": "bac5c3a50fe2a035297587374c8d40b401975b9c9b79b2476679b844ae29c5d3",
+    "schemaMigration": "076.sql",
+    "variant": "D"
+  },
+  "fingerprintMethod": "SHA256 over sorted paths (UTF-8), NUL and raw SHA256 of file bytes for tracked and unignored source files under apps/agent/src, apps/api, database/migrations, packages/shared and evals/story-v2.",
+  "delivery": "Local Gin reader API, fresh sessions and client IDs, fresh Pi databases and a copy of story_benchmark upgraded to 076.sql.",
+  "concurrency": 4,
+  "freshRunIds": 51,
+  "priorRuntimeArchiveRunIdsChecked": 707,
+  "priorRunIdOverlap": 0,
+  "latencyBasis": "Pi measures first model user message to last measured assistant completion. Harness wall time includes reader session, polling, receipt enrichment and metering extraction.",
+  "costBasis": "Pi tariff records are reported only when present. No positive cost reported is unknown.",
+  "overall": {
+    "receipts": 51,
+    "turnStatus": {
+      "completed": 51
+    },
+    "answerStatus": {
+      "limited": 33,
+      "gap": 9,
+      "full": 9
+    },
+    "models": {
+      "volcengine/deepseek-v4.1-flash": 51
+    },
+    "providerErrorsByTurn": {},
+    "reportedTokens": 3441454,
+    "turnsWithTokenTotals": 51,
+    "assistantMessages": 969,
+    "meteredMessages": 969,
+    "pricedMessages": 0,
+    "sumAvailablePiTariffUSD": null,
+    "piElapsedMs": {
+      "measured": 51,
+      "p50": 43314,
+      "p95NearestRank": 104262,
+      "max": 110859
+    },
+    "harnessWallMs": {
+      "measured": 51,
+      "p50": 44417,
+      "p95NearestRank": 104838,
+      "max": 111887
+    }
+  },
+  "suites": {
+    "acceptance": {
+      "sha256": "1e639c479c2abd82d2f3fc0b5b36651531cb3dd179958bc201f78ba0620c3050",
+      "receipts": 7,
+      "turnStatus": {
+        "completed": 7
+      },
+      "answerStatus": {
+        "limited": 5,
+        "gap": 1,
+        "full": 1
+      },
+      "models": {
+        "volcengine/deepseek-v4.1-flash": 7
+      },
+      "providerErrorsByTurn": {},
+      "reportedTokens": 603971,
+      "turnsWithTokenTotals": 7,
+      "assistantMessages": 141,
+      "meteredMessages": 141,
+      "pricedMessages": 0,
+      "sumAvailablePiTariffUSD": null,
+      "piElapsedMs": {
+        "measured": 7,
+        "p50": 44300,
+        "p95NearestRank": 75544,
+        "max": 75544
+      },
+      "harnessWallMs": {
+        "measured": 7,
+        "p50": 45427,
+        "p95NearestRank": 76668,
+        "max": 76668
+      }
+    },
+    "golden": {
+      "sha256": "ccecfb0becb7334b3e246988db1a62adc4843f5b7d9e959b227a2406cd20a219",
+      "receipts": 34,
+      "turnStatus": {
+        "completed": 34
+      },
+      "answerStatus": {
+        "limited": 21,
+        "full": 6,
+        "gap": 7
+      },
+      "models": {
+        "volcengine/deepseek-v4.1-flash": 34
+      },
+      "providerErrorsByTurn": {},
+      "reportedTokens": 2309101,
+      "turnsWithTokenTotals": 34,
+      "assistantMessages": 655,
+      "meteredMessages": 655,
+      "pricedMessages": 0,
+      "sumAvailablePiTariffUSD": null,
+      "piElapsedMs": {
+        "measured": 34,
+        "p50": 45798.5,
+        "p95NearestRank": 106822,
+        "max": 110859
+      },
+      "harnessWallMs": {
+        "measured": 34,
+        "p50": 46424.0,
+        "p95NearestRank": 107824,
+        "max": 111887
+      }
+    },
+    "regression-v21": {
+      "sha256": "6e6759356628b89745ab3b40291ca1ff7e65164417973c6f62a1c5bfdcc738f7",
+      "receipts": 10,
+      "turnStatus": {
+        "completed": 10
+      },
+      "answerStatus": {
+        "gap": 1,
+        "limited": 7,
+        "full": 2
+      },
+      "models": {
+        "volcengine/deepseek-v4.1-flash": 10
+      },
+      "providerErrorsByTurn": {},
+      "reportedTokens": 528382,
+      "turnsWithTokenTotals": 10,
+      "assistantMessages": 173,
+      "meteredMessages": 173,
+      "pricedMessages": 0,
+      "sumAvailablePiTariffUSD": null,
+      "piElapsedMs": {
+        "measured": 10,
+        "p50": 30592.0,
+        "p95NearestRank": 69472,
+        "max": 69472
+      },
+      "harnessWallMs": {
+        "measured": 10,
+        "p50": 31295.5,
+        "p95NearestRank": 70593,
+        "max": 70593
+      }
+    }
+  }
+}

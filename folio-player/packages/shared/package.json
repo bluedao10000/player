@@ -1,0 +1,14 @@
+{
+  "name": "@anime/shared",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --test knowledge.test.mjs"
+  },
+  "exports": {
+    ".": "./health.ts",
+    "./knowledge": "./knowledge.ts",
+    "./media": "./media.ts",
+    "./exploration": "./exploration.ts"
+  }
+}

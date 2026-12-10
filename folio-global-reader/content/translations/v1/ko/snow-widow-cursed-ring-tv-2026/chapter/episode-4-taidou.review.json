@@ -1,0 +1,430 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-4-taidou",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "snow-widow-cursed-ring-tv-2026",
+  "work_id": "7a5d26e6-e072-4542-87a8-26c62d14aceb",
+  "locale": "ko",
+  "source_hash": "69d451fd25cf3919e48293d53b0d08b1a48df0cf08b4d1b9ebc5f670914fc258",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "告白前指轮消失",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "呪蝕",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」は、さとるがついに指輪の力に頼らず、自分の言葉で雪乃さんに気持ちを伝えようとする回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "雪乃さんの好物のシュークリーム、二人きりで過ごす穏やかな時間、そして勇気を出した告白。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ところが、その先で待っていたのは思いもよらない展開だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "短い本編の中で大きく動いた二人の関係を、場面ごとに振り返っていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "胎動 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "さとるは思い悩んでいた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "冒頭は、さとるが指輪の力をあらためて整理するところから始まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "この指輪は、視界に入った妖怪の「感情を増幅させることができる」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "けれど、その力で距離が縮まったとしても、雪乃さんはそのときのことを覚えていない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "第2話で明らかになったこの性質が、さとるをずっと悩ませてきた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "だからこそ、さとるは一つの答えにたどり着く。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "指輪を使わずに気持ちを伝えるしかない」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "関係をちゃんと進めたいなら、指輪に頼るのではなく、自分自身の言葉で向き合うしかない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "胎動 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "指輪を使う限り、いくら愛し合っても深冬は憶えていない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "第2話の終わりに、こんな関係を望んでいたわけではない、真剣に恋人として向き合いたいと気づいたさとるにとって、これは避けて通れない決断だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "とはいえ、どうやって切り出せばいいのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "悩んだ末にさとるが思いついたのが、「例のシュークリーム」だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "第2話で雪乃さんが好きだと話していた、すぐに売り切れてしまうお店のシュークリーム。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "胎動 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "関係を進展させるためにはやはり自分の気持ちを直接伝えるしかないのだが、きっかけが......",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "あれなら食べながら自然に話ができるかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "昼の暑さが苦手な雪乃さんのために、自分が買いに行く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "いかにもさとるらしい、まっすぐな作戦だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "さっそく買いに出ようとしたさとるは、その前に、うっかり指輪の力を発動させないよう外しておこうとする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "胎動 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "とその時、深冬が食べたいと言っていたシュークリームを持っていって一緒に食べる口実にすることを思いつく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ところが、肝心の指輪が「ない」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "いつ外したっけ」と首をかしげるさとる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "大事な告白の前に、あの指輪がどこにも見当たらないのだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "指輪を使わずに気持ちを伝えると決めた矢先に、その指輪が消えてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "都合がいいと言えば都合がいいが、あれほど扱いに困っていた指輪が、ふっと姿を消すのはどこか不気味でもある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "この時点では、さとるもまだ深く気にしてはいない様子だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "告白のことで頭がいっぱいのさとるにとって、指輪が見当たらないことは、むしろ好都合にさえ思えたのかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "胎動 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "その際、この間のようにうっかり発動しないよう予め外しておこうとしたさとるだったが、なぜか指から指輪が消えていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "つまり、今の雪乃さんの言葉や態度は、指輪の力によって増幅された感情だったのかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "指輪を使わずに気持ちを伝えると決めて、実際に指輪なしで告白したつもりだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "それなのに、知らないうちに指輪は発動していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "さとるにとって、これほど皮肉な展開はないだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "指輪の力に流されるまま、二人の時間は思わぬ方向へと進んでしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "そのあと、くたくたになったさとるがつぶやいたのは、「こんなはずじゃなかったのにな」という一言だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "魅力的な雪乃さんを前にして、自分を止められなかった後悔。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第4話「胎動」感想｜告白と指輪の異変 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "そして、せっかくの告白が指輪の力に塗りつぶされてしまったかもしれないという無念さ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "告白前指轮消失",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "不擅交际的未亡人雪女与诅咒戒指",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "8dd15be8210c26866f46443ccbb9157517bddb319f65436f58f99aefbc3c3d8d"
+}

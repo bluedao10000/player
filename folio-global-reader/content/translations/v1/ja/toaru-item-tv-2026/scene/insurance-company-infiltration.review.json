@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/insurance-company-infiltration",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "ja",
+  "source_hash": "8f22dd3980de89e06ce1a0ddd45302503c8c64b74044b73c0a508f05bd9362e1",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "潜入",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "麦野制定服务器追查计划",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "麦野沈利",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "d11e0c1b8db765c807e57eaf7949c19abde3a1015e216a464f48d60eb0ffc63f"
+}

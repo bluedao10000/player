@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "page": "chapter/oiwai",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ko",
+  "source_hash": "baabc173517986ccecb5230d34a19f9a358935db447e1a798466172e241c8fe6",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "クリフとエリナリーゼの結婚式から始まり、ノルンとアイシャのサプライズ誕生会まで、グレイラット家と仲間たちの幸せな時間がぎゅっと詰まった構成になっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "オープニング映像もこの結婚式の様子を描いた特別バージョンです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "📢 PR 🎬 無職転生III第5話を今すぐ視聴!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "dアニメストア 最新話の配信はもちろん、1期・2期も月額550円・初月無料で見放題。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "幸せいっぱいの「お祝い」回をリアルタイムで楽しみましょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "▶ 初月無料!",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "dアニメストアで見る ※無料期間終了後は月額550円(税込)が自動更新。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> クリフとエリナリーゼの結婚式が聖ミリス教会で執り行われ、ルーデウスたちは二人を祝福する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "第4話「水王級魔術師」では、パウロの墓前での別れのシーンに始まり、ルーデウスがロキシーから水王級魔術「ライトニング」を教わり、「もう誰も失いたくない」という決意を新たにする姿が描かれました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "詳しい振り返りは無職転生III第4話「水王級魔術師」の記事で解説しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "無職転生III第5話は、そんな第4話の余韻を受け継ぎつつ、家族や仲間たちとの絆を祝う明るいエピソードになっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "クリフとエリナリーゼの結婚式が聖ミリス教会で執り行われ、ルーデウスたちは二人を祝福する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "そんな中、ノルンとアイシャの十歳のお祝いをしていないことに気づいたルーデウスは、二人へのプレゼントを買うためにシルフィエット、ロキシーと共に街に繰り出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "そして、ついにルーデウスの念願が......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "※公式サイト発表のあらすじを要約して掲載しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "ミリス教の首飾りをかけて誓いの口づけを交わすクリフとエリナリーゼ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "無職転生III第5話のオープニングもこの結婚式を描く特別映像に切り替わっており、参列したグレイラット家の面々の反応も含めて幸せなムードに包まれています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "そんな中、ノルンとアイシャの十歳のお祝いをしていないことに気づいたルーデウスは、二人へのプレゼントを買うためにシルフィエット、ロキシーと共に街に繰り出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "結婚式に触発されたロキシーやシルフィがルーデウスにキスをねだる場面から始まり、照れながらも実際にキスされるノルン、飛びついてキスするアイシャなど、グレイラット家の姉妹たちとの仲の良さが伝わる微笑ましい",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "転移事件の影響で祝えていなかったノルンとアイシャの誕生日を、ルーデウスが川釣りとサプライズパーティで祝う後半パート。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "魚を電撃で獲ろうとして反則負けになるコミカルな展開もありつつ、家族の温かさがしっかり描かれる無職転生III第5話の中心エピソードです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "記憶を失ったままのゼニスが、ノルンとアイシャの頭を優しく撫で、リーリャの手を握り返すシーン。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "会話こそできないものの、家族の絆を確かに感じ取っている様子が伝わってくる、無職転生III第5話屈指の感動シーンです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "無職転生III第5話で描かれるクリフとエリナリーゼの結婚式は、聖ミリス教会で執り行われ、ミリス教の首飾りをかけて誓いの口づけを交わすという様式が採用されています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "第3話で描かれたクリフの「ひとりの相手を愛するべき」という教義とあわせて見ると、ミリス教徒であるクリフにとってこの結婚がどれほど大切な意味を持つかがより深く理解できます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "ルーデウスとシルフィも、自分たちの結婚式を思い出しながら「温かみがあって良かった」と振り返っており、シリーズを通じたグレイラット家の結婚観の積み重ねが感じられる場面です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "▶ Amazon Prime Videoで見る 無職転生III第5話のラスト、パウロの剣に酒を供えながらルーデウスたちが「ノルンとアイシャが15歳になったらまた盛大にお祝いをしよう」と誓うシーンは、第",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "悲しみを乗り越えた先に「お祝い」という前向きな行動があるという構成は、シリーズ全体を通じたルーデウスの成長を象徴していると言えるでしょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "一方で、次回のタイトルが「修羅場、再び?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "であることから、この穏やかな日々に一波乱訪れることも示唆されています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "シリーズ全体の展開が気になる方はアニメ公式サイトもあわせてご覧ください。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "🔍 主要キャスト ルーデウス・グレイラット:内山夕実 シルフィエット・グレイラット:茅野愛衣 ロキシー・ミグルディア・グレイラット:小原好美 クリフ・グリモル:逢坂良太 エリナリーゼ・ドラゴンロード:",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "お酒を飲みながらの収録という「お祝い」らしい企画で、本編視聴後にあわせてチェックするとより楽しめます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "お祝い · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "監督は渋谷亮介さん、アニメーション制作はスタジオバインドです。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "c978592afd2818a4acf16d3156c28d209f498844294a48b7b7a8af697cea1004"
+}

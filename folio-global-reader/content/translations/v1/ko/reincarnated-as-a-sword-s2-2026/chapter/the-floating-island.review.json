@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "page": "chapter/the-floating-island",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "ko",
+  "source_hash": "0e15860192322bad8dbcabe3a55c6028940ac9c4a43b684a024d4759c38e0006",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "天空中的岛",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "飘在空中的是座岛",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "転生したら剣でしたII 2期 第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "実はフラン、奴隷時代によく見てた",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "転生したら剣でしたII 2期 第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "そこで効率良く飛ぶ為、単独飛行する師匠にフランを乗せる形となることに",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "第1話「空に浮かんでるのは島でした」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "港町ダーズを目指す師匠とフランは、道中で発見した浮遊島(ふゆうとう)に接近する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "転生したら剣でしたII 2期 第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "警戒域に入り、守護者「レジェンダリースケルトン・ダークナイト」が愛馬と出現",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "転生したら剣でしたII 2期 第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "幸い、真下にあった小屋のおかげで生存",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "第1話「空に浮かんでるのは島でした」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "しかし骸骨騎士に迎撃され、あえなく墜落。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "転生したら剣でしたII 2期 第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "続いて主、ジャン・ドュービーが登場",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "転生したら剣でしたII 2期 第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ジャンは上位鑑定スキル持ちで、師匠が魂を持つ武器だとも看破",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "第1話「空に浮かんでるのは島でした」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "落下した先で、死霊術師ジャン・ドゥービーに出会う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "転生したら剣でしたII 2期 第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ジャンも冒険者で、依頼を通じ発見した「死霊術師の浮遊島」ダンジョン攻略が目的",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "転生したら剣でしたII 2期 第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "要はそいつをフラン達に倒して欲しいと",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "天空中的岛",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "59b0acdf27c546ef82927764baf9a71ef850d7b4a847bee630bd203cb5a32d46"
+}

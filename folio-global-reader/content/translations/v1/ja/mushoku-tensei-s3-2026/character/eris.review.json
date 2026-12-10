@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "page": "character/eris",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "452a927f4d504fcd25022d2f8756b3e791236ae9cb30724908d8167cb61b49ff",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/2/title",
+      "source": "帰ってきた日常",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "修羅場、再び?",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/4/title",
+      "source": "空中城塞",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/character/name",
+      "source": "艾莉丝",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "一次合练结束之后",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/2/title",
+      "source": "地下室的祈祷余韵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/3/title",
+      "source": "艾莉丝夺得剑王称号",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "bf246fdc82b800db7666be64dcf38810e2ee05a487d280e110d53030c7e379fe"
+}
