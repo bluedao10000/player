@@ -1,0 +1,455 @@
+{
+  "schema": 1,
+  "page": "chapter/romelia-episode-3-miracle-name",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "romelia-war-chronicle-tv-2026",
+  "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
+  "locale": "en",
+  "source_hash": "f9d59bd7dd5d3fd76984aacf709a6da0e55d46f7c97c1369e99c0224496dd49f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "村庄救援指挥",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "第3集《その奇跡の名は》",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "青年の苦悩",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "※この記事は2026年10月18日に更新されました カシュー守備隊が救援に向かった村では、猿鬼が火を使い、新兵たちは恐怖で足を止めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "前話までの訓練や報酬の話が、ここでようやく「死ぬかもしれない実戦」に接続しました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "この崩れ方が良いです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "初陣の兵が敵の異様さを見て平然としていたら、軍隊ものとしては逆に軽い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "怖がる、止まる、それでも立て直す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> ロメリア率いるカシュー守備隊は、猿鬼に襲われた村の救援に赴く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "その順番を踏んだからこそ、アルの檄とロメリアの指示が効いてきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "ロメリアは剣豪タイプの主人公ではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "だからこそ、アルの檄で持ち直した新兵へ的確に指示を通し、恐怖で止まった集団をもう一度動かす役割が似合う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "派手な無双ではなく、弱い兵をどう戦わせるか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "ここで作品タイトルの「戦記」が本気を出してきました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "アルはロメリアを伯爵令嬢のお遊びだと疑っていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "新兵中心の討伐隊は恐怖に怯むが、アルの檄とロメリアの的確な指揮で立て直し、知能を持ち火を操る猿鬼に向かって走り出した。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ところが第3話では、ロメリア自身が先陣に近い位置で猿鬼に向き合い、口だけではないことを見せます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "アルの視線が変わるのは当然です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ここで好きなのは、ロメリアが「信じてください」と説得しないこと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "信頼を要求せず、戦場で結果を積む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "こういう指揮官は強いです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "部下からすると胃は痛いでしょうが(笑)、少なくとも安全圏から命令だけ飛ばす上司よりは背中を預けやすい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "アルも単純に心酔したわけではなく、ロメリアがなぜそこまで前に出るのかを気にし始めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "ただの伯爵令嬢のお遊びだとロメリアに不信感を抱いていたアルだったが、先陣を切り猿鬼に立ち向かっていく姿に、彼女を見る目が少しずつ変わり始める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "一方のレイは、傷ついた猿鬼を前にして最後の一撃をためらいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "人を助ける側の技術や優しさを持つ彼にとって、「動けない相手を殺す」行為は、戦闘中の勢いでは越えられない壁でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "ロメリアはそこで情に流されません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "一方、初陣で魔物を殺せず動揺するレイは、ロメリアから現実の残酷さを突きつけられ、己の無力さを自覚し始めて......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "村を襲い、人を害した魔物を逃がせば、次の被害が出る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "兵士として連れていくなら、敵を殺せないことは本人だけでなく隣の仲間も危険にさらします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "厳しいですが、指揮官としては筋が通っています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "優しい人間を優しいまま兵士にすることはできても、「敵を殺さなくていい兵士」にはできない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "第3話はそこを誤魔化しませんでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "レイの迷いを未熟さとして笑わず、しかし美徳として持ち上げもしない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "この苦さが『ロメリア戦記』の持ち味だと思います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "第3話ではロメリアの周囲で起きる“幸運”が、彼女の力と結びついて見えてきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "村の戦いの裏では、王宮側と魔族側でも新しい動きが始まります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "ロメリアたちがようやく一隊として形になり始めたところへ、もっと大きな政治と戦争の影が伸びてくる構図です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "この作品、婚約破棄から始まったので一見すると令嬢ものの入口ですが、3話まで来るとかなり明確に軍事と政治の話へ舵を切っています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "ロメリアの個人的な名誉回復より、「魔王を倒した後も世界は全然片付いていない」というタイトル通りの面倒くささが前に出てきました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "作品全体の空気を確認したい人には、公式PV第II弾も相性がいいです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "婚約破棄の後から軍を組織し、魔族との戦いへ踏み込んでいく「その後の戦記」という立ち位置が短くまとまっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "2026年10月18日時点では、TOKYO MXなどの第3話放送は10月19日予定です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "その奇跡の名は · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "目の前の試練に四苦八苦するロメリアたちだが、その裏では、王宮と魔族の双方で、新たな陰謀と脅威が静かに動き始めていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "村庄救援指挥",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "罗梅莉亚战记",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "69d6884c54405e58ab6fbb18cdfb0a330510427a4a81f344c443ea74550097a7"
+}

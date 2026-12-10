@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "page": "chapter/the-good-witch-of-the-lake",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "ja",
+  "source_hash": "d0f91c966ff044045b7e198ea70c742035b6f349c15bb62bdc50033ea950142d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "送到湖边的面包",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "湖畔的善良魔女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "第3集：紅茶の香る魔女の歌",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "最初に刺さったのは、薬の買い取りに来た商人ティエンへロゼが新しいローブを求める場面です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "普段は身なりに無頓着なロゼが急に服を気にし始めた時点で、長い付き合いのティエンには理由までほぼ見抜かれている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "第2話「湖の善き魔女」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "薬の買い取りにやってきた馴染みの商人・ティエンに、ロゼは新しいローブがないか尋ねる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "第2話で重要なのは、ロゼがなぜ四年もハリージュを想い続けているのかが見えることです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "祖母を亡くした後、魔女への偏見に晒されるロゼに対して、ハリージュは「魔女」という肩書だけで人を決めつけなかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "さらに動揺したロゼは、まだ本人から聞いていない「ハリージュ」という名前を口にしてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "騎士として警戒した彼に問い詰められ、四年前から知っていたことまで答え、最後には「魔女は魔法以外の嘘をつけない」という秘密まで明かしてしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "この設定が面白いのは、ロゼの無表情や人との距離の取り方まで一本につながるところです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "愛想がないのではなく、真実を悟られないために表情と言葉を抑えてきた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "大きなローブも身体だけでなく、真実を隠すための防具だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "さらに彼が昼間に訪ねてきた本当の理由は、前回見たロゼの貧弱な食生活を心配し、パンを届けるためでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "惚れ薬の進捗確認ではなく、ロゼ本人を気にして来た。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "ここはかなり大きい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "そこへハリージュが入り、食べ物を置くためにテーブルを片付けさせ、持参したクロスまで広げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "誰かと食べるために生活空間が整う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『どうも、好きな人に惚れ薬を依頼された魔女です。』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "この変化が地味に尊い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "送到湖边的面包",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "87a72841793499c860e68d15067a0c5dc64eab851f53b923c07f2224917f2969"
+}

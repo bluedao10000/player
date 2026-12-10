@@ -1,0 +1,400 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-3-omen-kaitou",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "dark-summoner-on-air-2026",
+  "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
+  "locale": "en",
+  "source_hash": "dea869731d4ea42a645952d39e65b216f2db0cbe7c3a453d8007c18b629a1d3f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "夜晚修道院特训",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "第3集：ダークサモナーと〇ーメン怪盗",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "ダークサモナーと",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『ダークサモナーとデキている』第3話「ダークサモナーと〇ーメン怪盗」は、久々のオフを楽しむパーティのもとに、怪盗からの予告状が届くところから始まる回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "狙われたのはロニ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "街を騒がせる怪盗の正体を追う特別騎士ゲーツ、修道院でロニを待っていた幼なじみのシスター、そして最後まで素直になれないアモナ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "くだらなさ全開のギャグと、名作アニメへの愛あるパロディが詰め込まれた、笑いっぱなしの一話だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "冒頭、クエストもない久々のオフに、パーティはオープンカフェで団らんしていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "神のご加護のおかげでこうして安らかな日々が過ごせる、と穏やかに語るロニのもとへ、突然一本の矢が飛んでくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "オープンカフェテラスで団らんしていると、ロニのロニに弓矢が!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "間一髪で直撃は避けたものの、矢に添えられていたのは、今宵ロニ・ガーディーハウスの大切なものを頂きに参る、という怪盗からの予告状だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "平和な日常が一瞬でひっくり返る導入の勢いに、まず笑ってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "現れたのは、怪盗の事件を担当している特別騎士のゲーツ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "帽子とコート姿で事件を追う彼の姿は、どこからどう見ても名作アニメの警部そのもので、パロディへの本気度がうかがえる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "奴は今、街を騒がせている指名手配犯で正体は不明、分かっているのはその目的だけ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "素朴な少年をターゲットにする怪盗から、我々が必ず君の純潔を守ってみせる、と力強く宣言するゲーツに対し、こいつほど汚れている神官はいないだろ、とつい口を滑らせるアモナ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "思わず自爆した、というツッコミまで含めて、序盤からテンポのよい掛け合いが続く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "ロニの〇ーメンは盗まれてしまうのか!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "夜の修道院では、ゲーツ指導のもと、ロニが怪盗に打ち勝つための特訓が始まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ハルがチアガールのように応援する中、ひたすら我慢を強いられるロニの姿は、はたから見ればほとんど拷問だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "これは精神力を鍛え自分を守るための特訓だ、と大真面目なゲーツに、怪盗より恐ろしいです、とこぼすロニ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "この温度差が実にくだらなくて最高だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "ハルの元気いっぱいの応援が、かえってロニを追い詰めていくのもおかしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "そこへ現れたのが、見張りの人たちにお茶を入れて回っていたリリアーヌ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "これを飲めば落ち着けます、頑張ってくださいね、と差し出されたお茶を飲んだ直後、ロニは窓の外に怪しい人影を見つける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "逃がさぬぞ、と追いかけたゲーツたちが追い詰めた怪盗の正体は、なんと冴えないおじさんだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "追い詰められたリリアーヌは、自分の行いは救済だと言い張る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ロニは昔から異性が苦手だったから狙っていたのに、まさかあなたとできているなんて、と悔しがるリリアーヌに、アモナはあいにく私とこいつはそんなんじゃない、と答える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "けれどその直後に続けたのが、それでもロニのことは誰にも渡さない、という意味の宣言だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "恋人ではないと言いながら、誰にも渡すつもりはない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "アモナの独占欲が思わずこぼれた瞬間で、この回でいちばん胸がときめいた場面だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "幼なじみのシスターという強力なライバルが現れたことで、アモナは初めて自分の気持ちを言葉にせざるを得なくなった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "恋人ではないと言い張りながら、他の誰かに奪われることだけは絶対に許さない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "その矛盾こそが、アモナのロニへの思いの大きさを何よりも雄弁に物語っていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "その様子をインプが楽しそうに茶化すのも無理はない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "とはいえ怪盗はそう簡単には捕まらない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "一度狙った獲物は必ず盗む、と言い残して姿を消すリリアーヌ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "ロニは大丈夫かと心配する仲間たちに、何も盗まれていない、と答えるロニだったが、ゲーツは真顔でこう告げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "ダークサモナーと〇ーメン怪盗 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "奴はとんでもないものを盗んでいきました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "夜晚修道院特训",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "6545366f4d7844ccd1e0f8dbc67f1e77e8daf4a8a5ea61f08147045fea61af13"
+}

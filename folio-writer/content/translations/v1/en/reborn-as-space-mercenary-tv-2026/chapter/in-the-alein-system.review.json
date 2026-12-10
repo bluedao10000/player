@@ -1,0 +1,480 @@
+{
+  "schema": 1,
+  "page": "chapter/in-the-alein-system",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "en",
+  "source_hash": "cf990868e1574d5be49c53e087cb3ef0817b35189ac600a4fd13d7c2442d931e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "健康诊断后的详细检查",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "アレイン星系にて",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "対宙賊独立艦隊",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "※この記事は2026年11月9日に更新されました 今回のポイント 新たな星系へ向かう途中、ヒロたちは宙賊に襲われている客船に遭遇します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "クリシュナを駆るヒロたちが救助に動き、その船が大手バイオ企業・イナガワテクノロジーの所属だと分かるところから、新しい出会いが始まります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ヒロは最強装備を持つ主人公ですが、私はその強さ以上に「強い宇宙船をどう使うか」に注目しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "敵を倒せる性能があることと、他人の危機に介入する判断ができることは別です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "救助へ動く姿には、彼なりの傭兵の流儀が感じられます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 新たな星系へ向かう途中、ヒロたちは宙賊に襲われた客船を救助する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "報酬を受け取るところまでが仕事なのも、この作品の好きなところ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "善意だけで宇宙を渡っているわけではなく、目標はあくまで自由な暮らしと一戸建てです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ロマンだけでなく、生活を維持するためのお金が物語の足元にある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "ただし、救助した相手が巨大企業だったことで、いつもの仕事が予想外の方向へ転がり始める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "力の強さより人脈や企業との関係がものを言う場面もあるのが、宇宙を舞台にした冒険の面白さです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "ヒロたちは救助報酬の受け取りに合わせて健康診断も受けることになります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "戦闘後の補給や整備ではなく、身体を詳しく調べるという展開が面白い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "それは、大手バイオ企業・イナガワテクノロジーの所属船だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "これまで宇宙船の性能に目が行きがちだったところで、物語は急にヒロ本人へ焦点を当てます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "考えてみれば、ゲームによく似た宇宙で目覚めたヒロは、自分がなぜここにいるのかを十分には説明できません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "高性能な宇宙船も、操縦技術も、本人の出自については答えをくれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "そこへ最新鋭の医療設備を持つ企業が現れるのですから、落ち着かない状況です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "私はこういう、普段は当たり前のように動いている主人公が、別分野の専門家と出会って立場を変える展開が好きです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "戦闘ならヒロの土俵でも、医学や研究の領域では主導権を握れるとは限らない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "力の種類が変わると、強者の表情も変わります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "ヒロたちは救助の報酬を受け取る際、併せて健康診断も受けることになる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "彼女が登場すると、これまでと会話の緊張感が変わります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ヒロにしてみれば、詳しく調べられること自体が落ち着かないはず。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "ゲーム世界に似た場所で生きているという感覚と、ここにいる身体を検査される現実が、突然同じテーブルに並ぶからです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "ショーコの好奇心は、研究者らしい魅力でもあり、相手の事情を置いて走り出してしまう危うさでもあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "私には、この距離感が新しいタイプの強敵のように映りました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "武器で脅す相手ではなく、知りたいという欲求で踏み込んでくる相手です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "ショーコを演じる植田佳奈さんの起用にも惹かれます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "そこでヒロが出会ったのは、ショーコという好奇心旺盛な女医。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "救助から報酬、検査へと進んだ流れが、そこで一転する構成です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "たまたま手を貸したことが、新しい騒動の入口になるのは傭兵ものらしい展開ですね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "前話は大艦隊相手にクリシュナの機動力と武装を活かす戦いが中心でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "それに対して今回は、企業の事情やヒロ本人の素性が焦点となる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "毎回同じ種類の敵を大火力で片づけるだけではないところに、シリーズの広がりを感じます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "もちろん、強い主人公が強いままでいるのもこの作品の楽しさです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "それでも、情報を持つ相手や予想外のトラブルの前では、戦闘力の高さだけでは心許ない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "彼女はヒロの素性や記憶喪失に強い興味を示し、最新鋭の設備で詳しく調べ始める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "宇宙での仕事が思わぬ騒動へつながりました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "SNSでシェアする際は、印象に残ったやり取りも教えてください。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "アニメオタク歴25年、年間150本以上を視聴するアニメ好き。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "新作アニメの感想から、過去の名作・隠れた良作、考察、ランキング、マンガまで、「アニメをもっと好きになる」情報を発信中。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "「世界に誇るアニメ・マンガ・ゲーム文化を、世界遺産級のカルチャーとして未来に残したい」「過去の名作を埋もれさせたくない」という思いで活動しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "アレイン星系にて · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "だが検査後、ヒロたちは思わぬ事件に巻き込まれていくことになる 脚本:山田靖智 絵コンテ:おぎ原まこと 演出:ウヱノ史博 総作画監督:山本善哉・千葉孝幸",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "健康诊断后的详细检查",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "8bd686eb618e246a467bbbf00c919b6bf8b3e6897aea8a6790db55ef79537611"
+}

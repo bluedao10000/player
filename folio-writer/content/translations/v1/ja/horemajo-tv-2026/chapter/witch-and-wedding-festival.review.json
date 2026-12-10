@@ -1,0 +1,315 @@
+{
+  "schema": 1,
+  "page": "chapter/witch-and-wedding-festival",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "ja",
+  "source_hash": "ef852f544db33fea9444d3a46001886e291e2132b6f4097c8b6a16c7723a1e6a",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "婚礼祝祭街道目送行列",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "魔女と婚礼の祝祭",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "第9話「魔女と婚礼の祝祭」で、ロゼとハリージュは一度も言葉を交わしません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 妹の婚姻を素直に喜べない第二王子のヤシュムに代わり、ビッラウラの茶会相手を務めたハリージュ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "けれど、届けられる食材の包みや屋台の噂話、そして祭りで見た騎兵姿が、彼の恋心の輪郭を外側から描き出していきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "結論から言えば、今回は「二人が会えなかった回」ではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ロゼの知らない場所で、恋が祝福された回です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "湖のほとりで止まった馬車。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "杉木立の向こうに細く立ちのぼる煙。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "そして、深く下げられた王女の頭。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "その祝福は、いつ、どこで交わされたのでしょうか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "ロゼに対するハリージュの想いに気づいていたビッラウラは、その語らいの場で、二人の幸せを願っていることを伝える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "一方、湖の森で暮らすロゼのもとには、警護で寝る間もないハリージュに代わって、老執事サフィーナが連日食材を届けに来ます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "王女の輿入れを祝う祭りの日、サフィーナに夕方の外出をすすめられたロゼは、街で輿入れの行列を見送り、その中に騎兵姿のハリージュを見つけます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "――扉を開けると、そこにいるのはいつもの騎士ではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "警護で寝る間もないハリージュに代わり、食材の包みを抱えて庵を訪ねてきたのは老執事サフィーナでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "本人が来られない日にも、届け物は途切れません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "「毎日欠かさず買ってってくれる顔の良いご仁」――屋台のおかみが噂するその客が誰なのか、視聴者にはすぐにわかります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "サフィーナもまた、「旦那様がこのようなわがままを使用人におっしゃったのは初めて」と、主の変化を隠しきれずにいました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "几帳面というより、もはや執念の域です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "ここで注目したいのは、本人が不在であるほど、彼の存在感がかえって濃くなっていく描き方です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "同じ頃、茶会の席でビッラウラは、ハリージュの胸の内にいる人物の存在をすでに見抜いていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "ロゼが馬上の彼を見上げていたとき、彼の心がどこを向いていたのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "それを知っていたのはロゼではなく、輿入れを控えた王女のほうだったと読むこともできそうです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "二人は、ほとんど顔を合わせません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "それでも視聴者のあいだでは、ハリージュの恋心が妙にはっきり伝わってくる回だったという受け止め方が広がっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "その理由は、恋の証拠がすべて第三者の手を通して提示されている点にあるように見えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "この回で彼の想いを示したものを整理すると、次のようになります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "本人の口からは何ひとつ語られていないのに、周囲の人々の言葉や行動が、彼の想いを裏付けていく構図です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "魔女と婚礼の祝祭 · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "外側から証明された恋だからこそ、いつか彼女の前に揃ったとき、否定しようのない重みを持つのではないでしょうか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "婚礼祝祭街道目送行列",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "a23800d89d401b74ced681bbb901528e3510dcd2fdd0ca6d190bd57d2021c659"
+}

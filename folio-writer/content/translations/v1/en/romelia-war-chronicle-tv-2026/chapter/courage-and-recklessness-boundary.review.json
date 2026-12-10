@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "page": "chapter/courage-and-recklessness-boundary",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "romelia-war-chronicle-tv-2026",
+  "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
+  "locale": "en",
+  "source_hash": "df0f81fe5c376bee59879dab5132fd4a5e45105555db87cd4ec4276bc7a462cb",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "罗梅莉亚支撑负伤的罗梅队",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "※この記事は2026年11月1日に更新されました 魔王軍に追われるロメ隊は、山中を移動しながら負傷者を守らなければなりません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 追撃する魔王軍から逃れるロメ隊は、負傷者を抱え山中を進む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "とりわけアルは満身創痍。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "戦闘に強い人間が傷ついた途端、集団全体の選択肢が狭くなる厳しさが前面に出ています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "戦記ものの面白さは、敵を倒す派手な一撃だけではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "負傷者がいる、移動速度が落ちる、疲労と恐怖が判断を鈍らせる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "そうした事情によって、理想的な戦術が実行できなくなるところにこそ、戦場の実感があります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "前回までロメ隊が積み上げてきた経験は確かにあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "しかし経験を得たからといって、次の敵がこちらの成長を待ってくれるわけではない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "満身創痍な状態になったアルをはじめ、傷ついた兵士たちは恐怖と罪悪感に揺れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ロメリアは負傷者を見捨てず、隊を支えながら指示を送り続けます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "部下の命を守ると明言することで、隊員たちの信頼を少しずつ得ていく流れは、とてもロメリアらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ここで惹かれるのは、彼女が突出した武力で全員を守っているわけではない点です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "自分自身が万能の戦闘要員ではなくても、判断と責任の取り方によって仲間を動かせる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "主人公の強さを腕力以外に置いた物語ならではの面白さがあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "ただし、全員を守るという約束には重さもあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "誰も犠牲にしないために隊全体を危険へ近づけるなら、その決断が本当に正しいのかという問題は残る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "そんな中、ロメリアはなんとか指示を送り、隊を支えようと奮闘していた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "逃走するだけでは追撃を振り切れないと判断したロメ隊が選ぶのは、狭い道での迎撃作戦です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "広い場所で正面からぶつかれば不利でも、戦う場所を選ぶことで敵の動きを制限できる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "こうした地形の利用は、戦記ファンタジーの醍醐味でしょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "兵の連携を成立させるには、個々の能力だけでなく全員が同じ判断を共有している必要があります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "ロメリアの指示に従って連携する兵士たちの行動は、これまで育ててきた部隊が一つの集団になっていく過程とも重なります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "とはいえ、作戦が正しくても勝利が約束されるわけではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "魔王軍の襲撃からなんとか生き延びるために一同が選んだのは、狭道での迎撃作戦。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "公式あらすじが示すのは、魔王軍の戦力がロメ隊の想定を上回るという厳しい現実です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "戦術が機能することと、戦闘で相手を圧倒できることは別問題なのだと思い知らされます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "ここは敵が強いから盛り上がるという単純な話ではなく、指揮官が自分の読みの限界にどう向き合うかという見せ場でもあります。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "勇気と無謀の境界線」というサブタイトルが、ロメリアにも兵士たちにも突き付けられているようです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "アルとレイには、それぞれ戦う力や才能があります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "しかし、その力を自分のためだけに使えば、部隊の判断と衝突してしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "前話で浮かび上がった若さや焦りを踏まえると、今回の苦境には単なる戦闘以上の意味があります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "勇気と無謀の境界線 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "ロメリアの作戦通りに連携する兵士たちだったが、魔王軍の力は一同の想像を絶するほど強大で......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "罗梅莉亚支撑负伤的罗梅队",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "罗梅莉亚战记",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "8eff52aa67a527f4ce3b3b284e4f8d1887d44dac7ea203bafd8151a50f92466e"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/sierra-rescue-and-escort",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "ja",
+  "source_hash": "447ce01cc6d8f9076380233870ef821477de44ae5421837aa48dbdd020b1ba38",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "眠り姫",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "希罗宣言守护克莉丝",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "希罗",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "48fcf4871273cf116e954676a6948dece40b73b952e4dff2e41becfc889a1149"
+}

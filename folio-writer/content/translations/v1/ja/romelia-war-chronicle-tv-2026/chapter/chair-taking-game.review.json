@@ -1,0 +1,435 @@
+{
+  "schema": 1,
+  "page": "chapter/chair-taking-game",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "romelia-war-chronicle-tv-2026",
+  "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
+  "locale": "ja",
+  "source_hash": "dc756fc3bebb936dfdb0cf07bab3e85ffd96a7f07b14ab3b3596c2bee3120a21",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "罗梅莉亚返回卡尔尔斯砦",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "椅子争夺游戏",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "目指す先",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "ロメリア戦記』第6話ネタバレ感想|双子の不信と「守るべき指揮官」の意味 カルルス砦へ戻ったロメリアは、長く砦を仕切ってきた代官セルベクの不正を暴きます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "武力を誇示するより、相手が築いた立場そのものを崩す展開が気持ちいい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "セルベクは単なる『嫌な奴』ではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "現場の人員や物資を動かせる地位に居座り、組織の仕組みを自分のために使っていた人物です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "その相手を排除するなら、声を荒げるだけでは足りない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "退場に際してなおロメリアを非難するセルベクの姿に、言い訳で立場を守ってきた人間の往生際の悪さを感じます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> ロメリアは討伐隊を率い、アルとレイという信頼できる部下と共に、腐敗した代官セルベクの不正を暴きにカルルス砦に帰還した。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "王都から来た人物の目がある状況で、彼の振る舞いが自らの首を絞めるところも皮肉でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "私が面白いと思うのは、ロメリア自身の表情や態度が、単純な勝利者のそれではない点です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "相手に厳しくできることと、支配的になることは違う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "彼女は次に誰が何を引き受けるのかまで考えているから、処分で浮かれないのでしょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "冷静だが非情にも見えるロメリアに、カルルス砦を長きにわたり運営してきた役人たちは戸惑いを見せる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "セルベクが失脚すると、砦の運営と再建がロメリアの肩へ乗ってきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ここでようやく『勝つこと』と『守り続けること』の距離がはっきりします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "兵士たちを食べさせ、装備をそろえ、損耗を補うには予算が必要。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "敵を倒せる指揮官が、そのまま良い行政官とは限りません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "けれどロメリアは、そこから逃げる主人公ではないのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "砦の資金難と、峡谷に向かう討伐隊の話が結びつくのも嫌なリアリティがあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "海外の視聴者の中には、かつての遠征を食い扶持を減らすための手段として受け取った人もいました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "セルベク失脚後、砦再建という重責を一身に背負うロメリアに対し、ロメ隊一同は少しずつ得てきた自信を糧に砦内での地位を確立していくが、ロメリアは、そんな彼らがやがておごりたかぶってしまうのではと警戒してい",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "アルやレイをはじめ、ロメ隊の兵士たちは以前より自信を持ち、砦の中で自分たちの立ち位置を得ていきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "彼らが認められることは、序盤から見てきた流れを思えば素直にうれしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "セルベク失脚後、砦再建という重責を一身に背負うロメリアに対し、ロメ隊一同は少しずつ得てきた自信を糧に砦内での地位を確立していくが、ロメリアは、そんな彼らがやがておごりたかぶってしまうのではと警戒してい",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "それでもロメリアは、その自信が思い上がりに変わることを恐れています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "これを『せっかく育った部下に水を差す』と捉えるのは、少し違う気がします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "実戦を生き延びると、人はその成功を自分の実力だけで説明したくなる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "ですが、これまでの勝利には地形、判断、仲間の働き、そして運も絡んでいました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "何がうまくいったかを冷静に振り返らなければ、次の戦いで同じ判断が通用する保証はありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "第6話までに描かれた『ロメリアを信じる部隊』が、今度は『自分たちの強さを過信しない部隊』になれるのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "指揮官への忠誠の先に、組織としての成熟が問われているのだと思います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "セルベク失脚後、砦再建という重責を一身に背負うロメリアに対し、ロメ隊一同は少しずつ得てきた自信を糧に砦内での地位を確立していくが、ロメリアは、そんな彼らがやがておごりたかぶってしまうのではと警戒してい",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "危険を避けたいロメリアと、前へ進もうとする仲間たち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "勇気と無謀をどこで分けるかという問題です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "ロメリアは戦略や補給を考える側ですが、最前線で危険を負うのは仲間たち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "だから、彼女の慎重さは臆病さよりも『自分の判断が他人の命を左右する』という責任感に近いと感じます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "ただ、慎重な案がいつでも正解とは限りません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "危険を引き受けなければ道が開けない局面もある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "その緊張を見せるから、昔の仲間との関係が単純な善悪の対立にならず、苦いのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "椅子取りゲーム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "船の場面では、嵐の危険を告げるロメリアの進言が通らず、荒れる海へ投げ出されてしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "罗梅莉亚返回卡尔尔斯砦",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "罗梅莉亚战记",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "d635460e633446da9aba7d8315d29bf8e367da1f5cc4c369ebdfecea4e8059bb"
+}

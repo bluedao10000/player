@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "page": "chapter/the-snow-woman",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "snow-widow-cursed-ring-tv-2026",
+  "work_id": "7a5d26e6-e072-4542-87a8-26c62d14aceb",
+  "locale": "ja",
+  "source_hash": "d4672a9fa613ad8988000e2dca2c928ce3750e65afa407c6bb33c9d524ec610c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "送来的房租补助申请",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "雪女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "荷物",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "雪乃さんを見かけたさとるは、昨日のことなんですけどと話しかける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "ところが雪乃さんはきょとんとして、昨日と聞き返すばかり。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "何も覚えてない」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "その反応にさとるは気づく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "もしかして、指輪を使ったら記憶に残らないのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "第1話で指輪の力を借りて部屋に上げてもらい、仲直りできたと思っていたあの出来事は、雪乃さんの中ではなかったことになっていたのだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "雪女 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "具体的には『使用者に対して妖怪が持つ感情を増幅させる』という指輪。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "さとるは改めて、無神経なことを言ってすみませんでしたと頭を下げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "でも元気を出してほしいのも本当で、と言葉を探すさとるに、雪乃さんも「私も少し言い過ぎました」と謝り返す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "気にかけてもらったことへのお礼を口にし、本当は自分もこのままではいけないと思っていると打ち明ける雪乃さん。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "指輪の力を使わなくても、二人はちゃんと言葉で仲直りできたのだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "後日、さとるは先日話した家賃補助の申請書を持って雪乃さんを訪ねる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "そこで話題になったのが、雪乃さんの仕事探しだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "雪女は厨房のような暑いところでは働けないため、ホテルのフロアで働いていたが、客から縁起が悪いとクレームが入ってしまったという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "雪女に関わると不幸になる、そんな言い伝えがあるからだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "雪女 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "それでも、嫌われてはいないのだからとめげずに生活再建を手助けするさとる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "さとるは、雪乃さんは人慣れしていないだけだと言い切る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "そして「まずは僕が友達になることで」協力させてくれませんかと申し出る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "しまった、さすがに気持ち悪がられたかと焦るさとるだったが、雪乃さんの答えはオーケー。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "管理人と住人という関係から、友達へ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "小さいけれど確かな一歩だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "けれどさとるは踏みとどまる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "違う、「俺が望んでいたのはこんな関係じゃない」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "真剣に、雪乃さんと恋人として。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "指輪の力で引き出された感情に流されるのではなく、雪乃さん自身が覚えていられる形で関係を築きたい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "第2話 感想 · Episode 2",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "その決意が、この回で一番大切な場面だったと思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "送来的房租补助申请",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "不擅交际的未亡人雪女与诅咒戒指",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "6f2494ea40ec034a1e9cc423cd24a08439d96e91ebcec75e1e182ed52fe102ba"
+}

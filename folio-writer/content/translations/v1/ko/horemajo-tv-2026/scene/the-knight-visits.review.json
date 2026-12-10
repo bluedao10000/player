@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/the-knight-visits",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "ko",
+  "source_hash": "e710e5be92f3920fc733ae840a81e7116d4c5f2ac9363ea8ff93fd8b81514da9",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗泽",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "64a23bea6b01146a3c9db84eb91f4399c20e35025fb1c21c09cea21ce9fadf85"
+}

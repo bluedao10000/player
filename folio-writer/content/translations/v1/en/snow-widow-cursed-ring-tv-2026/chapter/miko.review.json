@@ -1,0 +1,475 @@
+{
+  "schema": 1,
+  "page": "chapter/miko",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "snow-widow-cursed-ring-tv-2026",
+  "work_id": "7a5d26e6-e072-4542-87a8-26c62d14aceb",
+  "locale": "en",
+  "source_hash": "bb5a72da0a339976d328005f840467625b7808717596730daa647c7c3e83f047",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "高桥悟拜访鬼龙院楓",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "巫女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "解呪",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第6話「巫女」では、指輪の呪いを解くために訪ねた先で、さとるの幼なじみが本格的に登場する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "鬼の中でも特に強い霊力を持つことで知られる鬼龍院家の血を受け継ぐ巫女、鬼龍院楓だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "前回の最後に出迎えてくれた女性の正体が、ここでようやく明らかになった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "解呪のため、幼なじみであり鬼の中でも強い霊力を持つことで知られる鬼龍院家の血を受け継ぐ巫女・鬼龍院楓のもとにやってきたさとる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "楓は千里眼の力を持ち、さまざまなものを見通すことができるという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "そんな彼女は、さとるのことを家族同然で、自分にとってとても大切な存在なのだと語る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "呪いに命を吸われ続けているさとるにとって、頼れる幼なじみがいることは何よりの救いだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "楓の登場によって、物語の空気は一気に華やかになった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "これまでは、さとると雪乃さんの二人の静かなやり取りが中心だっただけに、遠慮なく昔話を持ち出す楓の存在は新鮮だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "同時に、さとるの過去を知る人物が現れたことで、雪乃さんの心にも小さなさざ波が立ち始める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "楓は、さとるの幼い頃の思い出を楽しそうに語り始める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "千里眼の力を持つ楓は付き添いで来た深冬が心に秘めているものを感じ取り、ある言葉を投げかける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "さとるが席を外したことで、楓と雪乃さんが二人きりで向き合う時間が生まれた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "滝で身を清めるという段取りは、いかにも本格的な儀式の始まりを予感させる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "鬼の巫女による解呪がどんなものになるのか、見ている側の期待も自然と高まっていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "一方で、雪乃さんには温泉で待つように勧める楓の気遣いからは、客人をもてなす家の主としての落ち着きも感じられた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "からかい好きな幼なじみとしての顔と、霊力を受け継ぐ巫女としての顔。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "その両方を自然に使い分ける楓の姿が印象的だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "二人きりになったところで、楓は雪乃さんに「まだ怖いですか」と問いかける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "雪乃さんは、最初は不安だったけれど、さとるはなんとかなりそうだと答える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "いよいよ始まった解呪の儀式。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "神妙な面持ちで待つさとるの前に、楓が取り出したのは一本の金槌だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "これで払います」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "思わず「もっと霊的な力で払うんじゃないの」、「それ物理じゃ」と突っ込むさとる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "霊力の強い鬼の巫女による解呪と聞けば、誰だって神秘的な儀式を想像するはずだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "楓は「失礼ね」と言い返し、「これはうちの一族の家宝として受け継がれているありがたい金槌なの」と堂々と言い切る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "そして、解呪の儀式が始まった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ところが、実は呪いの品のお祓いをするのはこれが初めてだという。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "まあ大丈夫よね」、「なんかこうガッてやれば」という言葉に、さとるならずとも不安になってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "頼りになる巫女かと思いきや、意外と大雑把な一面をのぞかせる楓。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "そのギャップがなんとも楽しい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "震えが止まらないさとるに、楓は指輪に宿るものが恐怖を感じていると言うが、さとるの答えは「それは俺の恐怖」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "この掛け合いのテンポの良さに、思わず笑ってしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "霊力を持つ巫女が物理的な道具で呪いを払うという発想は、この作品らしいユーモアにあふれている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "鬼龍院の力をもってすれば容易いかと思われたが、実は楓は呪物のお祓いが初めて。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "うそ何これ」という声があがるほどの事態が起こり、さとるの身に異変が走る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "我に返ったさとるは、ひとまず無事だったことにほっとする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "けれど安堵したのもつかの間、楓は「まだ体内に邪気が残っています」、「それを全部吐き出さないと」と告げる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "ど、どうやって」と尋ねるさとるに、楓は「それは」と言いかけたまま、場面は温泉へと切り替わる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "その方法が何なのかは、意味深な沈黙の向こうに隠されたままだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "第6話は、解呪の儀式という表のストーリーの裏で、雪乃さんの心の問題が静かに浮かび上がる回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "温泉の場面で「いいお湯かげ」という声が聞こえた後に、楓の「もう大事なものは作らないおつもりなんでしょうか」という言葉がもう一度響く演出が印象的だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "巫女 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "さらに儀式は意外な展開を見せてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "高桥悟拜访鬼龙院楓",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "不擅交际的未亡人雪女与诅咒戒指",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "ad18ecf65b0bddfe2de01daf8367c63e8b3b090c03bb58285c31808890266b22"
+}

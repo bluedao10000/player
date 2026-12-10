@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "romelia-war-chronicle-tv-2026",
+  "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
+  "locale": "ja",
+  "source_hash": "b2218c22a6f6f6ec7370992839821cec996a24c4f578b6f8dfe009df48666ef2",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/8/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/0/title",
+      "source": "名叫罗梅莉亚的少女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/1/title",
+      "source": "卡尔鲁斯堡的讨伐队",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/2/title",
+      "source": "第3集《その奇跡の名は》",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/3/title",
+      "source": "青年の苦悩",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "椅子争夺游戏",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "目指す先",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "未来の話",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/0/name",
+      "source": "罗梅莉亚",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/0/name",
+      "source": "不参加凯旋的人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/2/name",
+      "source": "村庄救援指挥",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/4/name",
+      "source": "罗梅莉亚支撑负伤的罗梅队",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/5/name",
+      "source": "密命归路遭袭",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/6/name",
+      "source": "罗梅莉亚返回卡尔尔斯砦",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/7/name",
+      "source": "以ギリエ金矿作为交易筹码",
+      "lang": "ja"
+    },
+    {
+      "path": "/completed_scope/picks/8/name",
+      "source": "罗梅莉亚前往卡莱萨修道院",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "不参加凯旋的人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/2/title",
+      "source": "村庄救援指挥",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/4/title",
+      "source": "罗梅莉亚支撑负伤的罗梅队",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/5/title",
+      "source": "密命归路遭袭",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/6/title",
+      "source": "罗梅莉亚返回卡尔尔斯砦",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/7/title",
+      "source": "以ギリエ金矿作为交易筹码",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/8/title",
+      "source": "罗梅莉亚前往卡莱萨修道院",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/chapters/0/title",
+      "source": "名叫罗梅莉亚的少女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/title",
+      "source": "不参加凯旋的人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/1/chapters/0/title",
+      "source": "卡尔鲁斯堡的讨伐队",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/chapters/0/title",
+      "source": "第3集《その奇跡の名は》",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/2/title",
+      "source": "村庄救援指挥",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/3/chapters/0/title",
+      "source": "青年の苦悩",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/4/title",
+      "source": "罗梅莉亚支撑负伤的罗梅队",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/5/title",
+      "source": "密命归路遭袭",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/6/chapters/0/title",
+      "source": "椅子争夺游戏",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/6/title",
+      "source": "罗梅莉亚返回卡尔尔斯砦",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/7/chapters/0/title",
+      "source": "目指す先",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/7/title",
+      "source": "以ギリエ金矿作为交易筹码",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/8/chapters/0/title",
+      "source": "未来の話",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/8/title",
+      "source": "罗梅莉亚前往卡莱萨修道院",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "罗梅莉亚战记",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "be6839265abe3a356018b67739a4d536489f5efdbefb7116e389894760c09af9"
+}

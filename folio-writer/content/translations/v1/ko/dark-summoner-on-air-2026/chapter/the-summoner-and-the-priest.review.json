@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "page": "chapter/the-summoner-and-the-priest",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "dark-summoner-on-air-2026",
+  "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
+  "locale": "ko",
+  "source_hash": "dd44ec4652b49a7f0d4afe55f1aa7023d3e5b83c4c7e11cf26acc67ff208e43b",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "药铺外的等候",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "暗黑召唤师与顽固神官",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "走不出去的房间",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『ダークサモナーとデキている』がついに始まった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "剣と魔法の世界パラスティアで、魔物退治を請け負うパーティーに一人のダークサモナーが加わる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "第1話の副題は「ダークサモナーと堅物神官」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "聖と邪、正反対の二人が、思いもよらない形で距離を縮めてしまう、にぎやかなラブコメディの幕開けだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "ダークサモナーと堅物神官 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "剣と魔法の世界パラスティア。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "パーティーのリーダーで剣士のハルは、悪魔の力を使うダークサモナー、アモナの実力にすっかりほれ込んでいた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "アモナが加われば、もっと上のクエストも受けられる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ところが、神官のロニはただ一人「僕は反対です」と声を上げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "悪魔の力を使うなど「神への冒涜」にほかならない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "しかもアモナは、悪魔の生まれ変わりといわれる種族だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "ダークサモナーと堅物神官 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "その世界のクソ真面目な神官・ロニのパーティーに新しく加入してきたのは、悪魔の力を使う美しきダークサモナーのアモナ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "翌朝、仲間たちの前に現れたロニとアモナの様子は、前日とはまるで違っていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "荷物を持とうかと気づかうロニと、あまりベタベタするなと照れるアモナ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "どうしてこうなったのかと首をかしげるハルに対し、エルフの弓使いエウリィは一目で二人の関係の変化を見抜いてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "犬猿の仲に見えた二人は、加入初日の夜に一線を越えてしまっていたのだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "ダークサモナーと堅物神官 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "聖と邪、人間と亜人。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "傷薬を買いに来たアモナを、ロニは店の外で待っていた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "待っててくれたのか」と言うアモナに、ロニは「別に待ってない」とそっぽを向く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "けれど、言い合いの中身はすっかり恋人同士のそれになっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "神官としての身だしなみを持ち出してごまかそうとするロニに、アモナはあきれ顔だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "そこへ、湖にスライムが現れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "体にまとわりついてくる魔物に、仲間たちは苦戦する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "駆けつけたロニは、こんなときでも学者のように知識を披露し始めた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "アモナの種族が悪魔の生まれ変わりというのは俗説で、最近では生まれ持った高い魔力による「突然変異」と考えられているのだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "出会ったときには、アモナを悪魔の生まれ変わりと呼んで拒んでいたロニ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "そのロニが、今は同じ知識を使ってアモナの種族をかばうように説明している。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "たった一晩で、彼の中の見方がこれほど変わったのかと思うと、それだけで二人の関係の深まりが伝わってきた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "素直になれないアモナが、それでもロニのために少しだけ歩み寄る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "その不器用な優しさが、口の悪さの裏に隠れたアモナの本当の気持ちを物語っていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "『ダークサモナーとデキている』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "ツンケンした態度とのギャップが、彼女の魅力をいっそう引き立てている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "药铺外的等候",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "8fa29d132c8378d4f456c98b1c5860523edcb2b833fe9b6cdd0687285fb1d62b"
+}

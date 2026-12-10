@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/witch-hut-night-and-morning",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "en",
+  "source_hash": "38109729833f89aa8a0ab986979e358c8f32c4f8628051dcc4857536fc8ea934",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "眠れる森の魔女",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "翌晨准备早餐",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "哈里朱",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "2e22175144b1dcafa5b6d355e135cd670ccea294f006ac448b9b974ddaa73305"
+}

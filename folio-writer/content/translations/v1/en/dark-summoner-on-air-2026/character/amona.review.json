@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "page": "character/amona",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "dark-summoner-on-air-2026",
+  "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
+  "locale": "en",
+  "source_hash": "304e78d29969f811b561fcaa3a119a895c11fd57da8bc226f8290c0f1ef32edb",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "暗黑召唤师与顽固神官",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/1/title",
+      "source": "走不出去的房间",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/2/title",
+      "source": "黑暗召唤师与哥布圈公主",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/character/name",
+      "source": "阿莫娜",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "哥布林跪拜阿莫娜",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "8856a6399c94b52d8675b9825f881c9c6e118c3da9ae20f413c9392a09ab2d05"
+}

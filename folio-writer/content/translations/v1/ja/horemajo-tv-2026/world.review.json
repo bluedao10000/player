@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "ja",
+  "source_hash": "eb95086af27285c593ba51a0d3eb1b8c1530ad5832c760fac78e9bfeb480ac75",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/8/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/1/title",
+      "source": "湖畔的善良魔女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/2/title",
+      "source": "第3集：紅茶の香る魔女の歌",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/3/title",
+      "source": "魔女も知らない騎士の任",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "魔女と約束の惚れ薬",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "王女到访魔女庵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "眠れる森の魔女",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "魔女と婚礼の祝祭",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/0/name",
+      "source": "哈里朱",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/1/name",
+      "source": "罗泽",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/1/name",
+      "source": "送到湖边的面包",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/2/name",
+      "source": "哈里朱造访罗泽的小屋",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/3/name",
+      "source": "哈里朱来到湖边庵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/4/name",
+      "source": "罗泽拒绝哈里朱更多帮助",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/5/name",
+      "source": "庵中试饮惚れ药",
+      "lang": "ja"
+    },
+    {
+      "path": "/completed_scope/picks/6/name",
+      "source": "比拉乌拉来到罗泽庵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/7/name",
+      "source": "翌晨准备早餐",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/8/name",
+      "source": "婚礼祝祭街道目送行列",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/1/title",
+      "source": "送到湖边的面包",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/2/title",
+      "source": "哈里朱造访罗泽的小屋",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/3/title",
+      "source": "哈里朱来到湖边庵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/4/title",
+      "source": "罗泽拒绝哈里朱更多帮助",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/5/title",
+      "source": "庵中试饮惚れ药",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/6/title",
+      "source": "比拉乌拉来到罗泽庵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/7/title",
+      "source": "翌晨准备早餐",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/8/title",
+      "source": "婚礼祝祭街道目送行列",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/1/chapters/0/title",
+      "source": "湖畔的善良魔女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/1/title",
+      "source": "送到湖边的面包",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/chapters/0/title",
+      "source": "第3集：紅茶の香る魔女の歌",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/2/title",
+      "source": "哈里朱造访罗泽的小屋",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/3/chapters/0/title",
+      "source": "魔女も知らない騎士の任",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/3/title",
+      "source": "哈里朱来到湖边庵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/4/title",
+      "source": "罗泽拒绝哈里朱更多帮助",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/5/chapters/0/title",
+      "source": "魔女と約束の惚れ薬",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/5/title",
+      "source": "庵中试饮惚れ药",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/6/chapters/0/title",
+      "source": "王女到访魔女庵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/6/title",
+      "source": "比拉乌拉来到罗泽庵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/7/chapters/0/title",
+      "source": "眠れる森の魔女",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/7/title",
+      "source": "翌晨准备早餐",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/8/chapters/0/title",
+      "source": "魔女と婚礼の祝祭",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/8/title",
+      "source": "婚礼祝祭街道目送行列",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "def2bb63fc2b2c745c045df22baa9e829148c5a7ef4eb734c6c9aac44e4bb6fc"
+}

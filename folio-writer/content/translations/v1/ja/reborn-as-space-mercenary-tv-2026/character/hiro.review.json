@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "page": "character/hiro",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "ja",
+  "source_hash": "0e6988e900820dedbbb70c17c4d9b2ce56f3135e22d09a9b1f7c99289d04e315",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "初访太空殖民地",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/1/title",
+      "source": "少女米米",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/2/title",
+      "source": "新的日常",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "歌う水晶",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/4/title",
+      "source": "アレイン星系にて",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/5/title",
+      "source": "対宙賊独立艦隊",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/6/title",
+      "source": "眠り姫",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/7/title",
+      "source": "海洋リゾート惑星シエラⅢ",
+      "lang": "ja"
+    },
+    {
+      "path": "/character/name",
+      "source": "希罗",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "克里希纳号靠港",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "希罗邀请新成员登船",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/2/title",
+      "source": "克里希纳号三人体制",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/3/title",
+      "source": "残骸掩护下接近敌舰队",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/4/title",
+      "source": "健康诊断后的详细检查",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/6/title",
+      "source": "希罗宣言守护克莉丝",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/7/title",
+      "source": "希罗设计理想女仆机器人",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "d8e9301b1c564e5fcf3aa782846b9151c97240bfaaa74e4733a6f5cb963eb088"
+}

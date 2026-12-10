@@ -1,0 +1,460 @@
+{
+  "schema": 1,
+  "page": "chapter/singing-crystal",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "ja",
+  "source_hash": "c481a187972dac22c2b6ee5388a08d5baf01f41a76c0f5453cabf749bae1e441",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "残骸掩护下接近敌舰队",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "歌う水晶",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "アレイン星系にて",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "※この記事は2026年11月2日に更新されました 今回のポイント ベレベレム連邦の侵攻を止めるため、ヒロたちは敵艦隊の出現地点へ先回り。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "クリシュナ一隻で旗艦を狙う作戦は、いかにも無茶です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "数の暴力に対して頼れるのは性能と操縦だけ、という状況が実にいい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "手順も乱暴な正面突破ではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "サーマルステルスで熱源を隠し、デブリに紛れ、艦隊の間を抜けて接近する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> ベレベレム連邦艦隊の侵攻を阻止するため、ヒロたちはクリシュナ単艦で敵の出現地点へ先回りする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "ゲーム的な高性能機でも、敵に発見されて集中砲火を浴びれば危険だと分かるから、接敵までの過程に緊張感が生まれます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "私は「最強装備」という言葉が、戦いを自動的に片付ける免罪符になる作品には少し物足りなさを感じます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "その点、この回は性能の高さより、その性能をどう使うかを見せている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "デブリを盾と隠れ場所にする発想から、対艦反応魚雷を撃ち込む機会を探る判断まで、ヒロの熟練者らしさが作戦全体に出ていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "砲撃をかいくぐりながら敵の中心へ切り込む構図も、宇宙戦ものが好きな人間にはたまりません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "巨大艦隊の物量と、小型船の機動性。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "この対照があるだけで戦闘の目的と難度が伝わる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "サーマルステルスでデブリに紛れ、無数の軍艦の間を縫って接近するという無謀な作戦に、ミミとエルマも覚悟を決めて同行する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "勝てる力を持っているのに、戦い方には知恵が要る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "それが面白いんです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ヒロ、ミミ、エルマら登場人物の紹介や作品全体の雰囲気は、アニプレックス公式のEDテーマ解禁PVでも楽しめます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "次々と襲い来る砲撃を紙一重でかわしながら、ヒロは切り札の対艦反応魚雷を叩き込む機会をうかがう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "危険な旗艦攻撃に対し、ミミとエルマは覚悟を決めて同行します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "この場面があることで、クリシュナはヒロだけの便利な乗り物ではなく、3人で危険を引き受ける居場所に見えてきました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "圧倒的な力を持つ主人公の周囲にヒロインが集まるのは、このジャンルでは珍しくありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "でも、私が惹かれるのは二人の意思が描かれるところ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "守られるだけの存在ではなく、自分で選んで同じ船に乗る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "そういう一歩が加わると、戦闘の重みまで変わります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "ヒロもまた、強敵を倒す手柄だけを追う人物ではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "大艦隊を相手に、ヒロたちの無謀なジャイアントキリングが始まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "戦闘の後には、セレナ・ホールズによるヒロの勧誘と、それを拒むヒロの姿が描かれます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "艦隊を相手に手柄を立てれば組織から目をかけられるのも当然。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "それでも本人が望んでいるのは、軍の肩書ではなく自由な傭兵生活です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "ここは作品の長いタイトルが効いてくる場面でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "ヒロの目的は「軍人として出世すること」ではなく、惑星に庭付き一戸建てを持つこと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "壮大な宇宙戦争を乗り越えても、人生の目標は案外生活感にあふれている(笑)。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "そのずれが本作の魅力です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "セレナの誘いを断って別の星系へ向かう判断にも、しっかり主人公の性格が出ています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "その選択に、作品が掲げる「自由に生きたい」という言葉の実感がありました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "戦闘で勝って終わりではなく、ヒロたちの旅はここからまた広がっていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "次の星系で何が待っているのか気になるなら、原作コミックで冒険を追うのも楽しそうです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "原作コミック第1巻から、ヒロの宇宙傭兵生活を読んでみる 第5話については、放送後に公開された個人ブログの感想で、結晶生命体を利用した戦い方と、その結果が大きすぎるのではないかという意見が見られました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "勝ち方を痛快に感じるか、戦力差をひっくり返す仕掛けが強すぎると感じるかで、受け止め方が変わる回でもあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "「せい☆どく」の第5話感想では、歌う水晶を使う展開を予想していた一方で、結晶生物を介した戦果が想像以上に大きかった点に驚きが語られています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "作戦としての面白さと、敵艦隊が一気に壊滅する展開への違和感が同時に示されているのが印象的です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "歌う水晶 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "同記事では、ヒロが大きな手柄を立てたことで軍から勧誘される流れや、作戦に使った品の危険性にも言及されています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "残骸掩护下接近敌舰队",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "31478ffc3d705c06e360e072194a411e4ae6e66d4459ee3fed30487e08db4998"
+}

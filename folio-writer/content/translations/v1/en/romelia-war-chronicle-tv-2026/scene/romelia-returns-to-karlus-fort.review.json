@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/romelia-returns-to-karlus-fort",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "romelia-war-chronicle-tv-2026",
+  "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
+  "locale": "en",
+  "source_hash": "137a486bebe136cbacb98fbfc990ef2b94a8c7aefdd65d084d5864a938db67ae",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "椅子争夺游戏",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "罗梅莉亚返回卡尔尔斯砦",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗梅莉亚",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "罗梅莉亚战记",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "c401fdf932d1ade61b55ff3749d4b0231ecb12de3b8481b52ea1e8b5ea83b88b"
+}

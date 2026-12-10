@@ -1,0 +1,415 @@
+{
+  "schema": 1,
+  "page": "chapter/ocean-resort-planet-sierra-iii",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "ko",
+  "source_hash": "8f5735f22b7fe69dc2b90f7ddb2feaf06f10b1f017192b4eb4af0daa6534e384",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "希罗设计理想女仆机器人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "海洋リゾート惑星シエラⅢ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "宇宙船で敵を撃退した後、島を丸ごと借りてバカンス!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "この豪快な生活こそ、ヒロの目指す自由な傭兵稼業の醍醐味ですね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "第9話「海洋リゾート惑星シエラIII」は、最強の宇宙船で勝つ爽快感以上に、仲間に安心して過ごせる時間を与えるヒロの強さが魅力的な回でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "※この記事は2026年11月30日に更新されました 前回、コールドスリープポッドから救出された伯爵令嬢クリス。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "叔父の陰謀によって両親を失った彼女を守るため、ヒロはミミとエルマと共に追手への対策を講じます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> クリスを狙う追手をあえて誘い出すため、ヒロたちは大胆な策に出る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "今回は追跡される側でありながら、ヒロたちが自分から敵を引き寄せて迎撃し、その後の追跡を難しくする工作まで行います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "強力なクリシュナを持っているからこそ選べる手段ですが、船の性能任せではないところが好きです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "護衛任務は敵を倒せば勝ちという単純なものではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "守るべき人物の安全を確保した状態で任務を続けなければならない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "戦いに勝った後のことも考えているヒロは、随分と頼もしい傭兵になりました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "以前のヒロはゲームの知識を頼りに宇宙で生きることを選んだ会社員でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "今では同じ船に乗る仲間の命も預かっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "敵を返り討ちにし、偽装工作で敵の目をくらましながら海洋惑星シエラIIIへ降り立つ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ミミにとっては惑星の地上も海も初めてです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "海に行くというだけで、ミミのこれまでの生活と今の生活の差が伝わってくるのがいいですね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "交易コロニーで行き場を失っていた彼女が、今は仲間と海で遊ぶことができる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "なんとも嬉しい変化です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "宇宙を舞台にした作品はメカや異星人、艦隊戦に目が向きやすいですが、宇宙で暮らす人にとって何が珍しいのかを考えるのも楽しい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "海や地面は地球出身のヒロには馴染み深くても、ミミには未知の景色なのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "ミミが喜ぶ姿を描くことで、惑星に降り立つ行為自体が一つの冒険になります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "そこで待っていたのは管理AI・ミロの案内と、島一つを貸し切った豪華なバカンスだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "海での休暇はミミたちだけでなく、クリスにも大きな意味があります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "家族を失い、追われる立場になった彼女が、ようやく笑顔を見せられるようになるからです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "ヒロが前回、自分を騎士として彼女を守ると宣言したことを思い出します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "言葉にした約束を、敵の撃退だけでなく日常の安心にまでつなげているのが格好いい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "クリスは守られる対象ではありますが、護衛の都合でどこかに閉じ込めておけばいい存在ではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "悲しみの中で楽しいことを経験できる時間を持つのも、彼女にとって必要なことです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "戦いに勝つ場面と、勝ったことで守られた日常を同じ回に描く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "初めての地上と海にミミは大はしゃぎし、クリスも笑顔を取り戻していく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "管理AIのミロがいるリゾートで、ヒロはメイドロイドに興味を持ち、自分好みの一体を設計します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "宇宙で最強の宇宙船を手に入れた男が、今度は理想のメイドを作るのか(笑)。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "第9話の海外実況では、黒髪や眼鏡、クラシカルなメイド服など、ヒロが好みを細かく指定する場面に注目した投稿もありました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "ゲームのキャラクター作成と違って、ここで生まれるのは実際に生活を共にする存在です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "とはいえ、機械が生活を支えるだけでなく、人格を持つ存在として人とどう関わるかという話もこの世界にはあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "リゾートの管理を任せられるミロと、個人のためのメイドロイドでは、距離の近さも求められる役割も違います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "ミミはヒロのメイドロイドへの関心を素直には歓迎していない、という実況の指摘もありました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "海洋リゾート惑星シエラⅢ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "そんな中、メイドロイドに興味を持ったヒロは、理想を詰め込んだ一体を試しに設計する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "希罗设计理想女仆机器人",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "b0fb3498cbcb7b5cc17e050e69ea67eb57b3a03a8ee16e7aeb5864932c3e5a48"
+}

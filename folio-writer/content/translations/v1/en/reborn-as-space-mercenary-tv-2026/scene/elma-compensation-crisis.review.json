@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/elma-compensation-crisis",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "en",
+  "source_hash": "2dd1822e4c1278f8a69404301f71c045fbc04163d7ed217a7b4c1501725a99c9",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "艾尔玛的赔偿危机",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "艾尔玛被赔偿金逼入窘境",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "艾尔玛",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "a7d9001664ee67441572ba75ebadb96ebbd400bac05fc18774fe8116bdd57771"
+}

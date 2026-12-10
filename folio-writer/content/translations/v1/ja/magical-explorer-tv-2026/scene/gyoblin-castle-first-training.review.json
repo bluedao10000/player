@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/gyoblin-castle-first-training",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "ja",
+  "source_hash": "17167b0aca0416a4f5274524db4448bb140d6899c9b2b8e31a9d99b17d518de7",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "風雲！ギョブリン城",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "泷音幸助",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "4cd3744bfa07c7c23921df4302ee959018f20d690d1a8271149263a59e6a06d3"
+}

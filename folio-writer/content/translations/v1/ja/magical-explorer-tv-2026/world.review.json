@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "ja",
+  "source_hash": "82e4ffeaafa8c853894d644684b31abc8a804d17dadaeaaebab016e379ce1965",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/8/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/0/title",
+      "source": "配角也能走自己的路",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/1/title",
+      "source": "来自精灵之国的问候",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/2/title",
+      "source": "第3集：エロゲには必ずあるもの",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "ごきげんよう、ツクヨミ魔法学園",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "風雲！ギョブリン城",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "それはピンクの爆弾",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/0/name",
+      "source": "泷音幸助",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/1/name",
+      "source": "花邑毬乃",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/0/name",
+      "source": "到访的学园长",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/1/name",
+      "source": "花邑毬乃招呼来客",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/2/name",
+      "source": "リュディ救出的地下城突入",
+      "lang": "ja"
+    },
+    {
+      "path": "/completed_scope/picks/3/name",
+      "source": "薄明的岫与七海加入",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/6/name",
+      "source": "洞窟出发前的薪水交付",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/7/name",
+      "source": "幸助逃课去迷宫被抓",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "到访的学园长",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/1/title",
+      "source": "花邑毬乃招呼来客",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/2/title",
+      "source": "リュディ救出的地下城突入",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/3/title",
+      "source": "薄明的岫与七海加入",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/6/title",
+      "source": "洞窟出发前的薪水交付",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/7/title",
+      "source": "幸助逃课去迷宫被抓",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/chapters/0/title",
+      "source": "配角也能走自己的路",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/title",
+      "source": "到访的学园长",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/1/chapters/0/title",
+      "source": "来自精灵之国的问候",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/1/title",
+      "source": "花邑毬乃招呼来客",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/chapters/0/title",
+      "source": "第3集：エロゲには必ずあるもの",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/2/title",
+      "source": "リュディ救出的地下城突入",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/3/title",
+      "source": "薄明的岫与七海加入",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/4/chapters/0/title",
+      "source": "ごきげんよう、ツクヨミ魔法学園",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/5/chapters/0/title",
+      "source": "風雲！ギョブリン城",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/6/chapters/0/title",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/6/title",
+      "source": "洞窟出发前的薪水交付",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/7/chapters/0/title",
+      "source": "それはピンクの爆弾",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/7/title",
+      "source": "幸助逃课去迷宫被抓",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "91f7aa2d8568c7325e5647a84627bb48d3e85eda81b52fe2cc538e3f6776207c"
+}

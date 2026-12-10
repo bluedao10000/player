@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "page": "character/kosuke",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "ko",
+  "source_hash": "c6be69135744df647af17e6e5e810c047bf162f623daa435f1b01aa5655afddf",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "配角也能走自己的路",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/1/title",
+      "source": "来自精灵之国的问候",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/2/title",
+      "source": "第3集：エロゲには必ずあるもの",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/4/title",
+      "source": "ごきげんよう、ツクヨミ魔法学園",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/5/title",
+      "source": "風雲！ギョブリン城",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/6/title",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/7/title",
+      "source": "それはピンクの爆弾",
+      "lang": "ja"
+    },
+    {
+      "path": "/character/name",
+      "source": "泷音幸助",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "リュディ救出的地下城突入",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "薄明的岫与七海加入",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/4/title",
+      "source": "洞窟出发前的薪水交付",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/5/title",
+      "source": "幸助逃课去迷宫被抓",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "82743a9514e4263075f348e709a16af6b1139eac265563e2e9fb5f4d8f14325a"
+}

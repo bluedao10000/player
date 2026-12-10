@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/orc-rescue",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "dark-summoner-on-air-2026",
+  "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
+  "locale": "en",
+  "source_hash": "90de8900008319a8bfaf0474eadf2ac5ef30050f995dff0e4bb4de6a0351f72e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "ダークサモナーと",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "罗尼冲向奥克巢穴救阿莫娜",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗尼",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "de69ba3c3243449f26801131e1a2a27aa8724e9fb21c7dea1a1ef31bac4418e2"
+}

@@ -1,0 +1,525 @@
+{
+  "schema": 1,
+  "page": "chapter/jushoku",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "snow-widow-cursed-ring-tv-2026",
+  "work_id": "7a5d26e6-e072-4542-87a8-26c62d14aceb",
+  "locale": "en",
+  "source_hash": "e0aa56bca7ed65bb9169be27f7163e9bd5a840494fd58f48dce7f39ed0aa5db4",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "山道上诅咒加深",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "呪蝕",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "巫女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第5話「呪蝕」は、病院で目を覚ますさとるの場面から始まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "外そうとした時には隠れるように姿を消していた指輪が再び現れ、ついにはさとるの指を侵食し始めた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "気を失って倒れたさとるは、雪乃さんに見つけられて病院へ運ばれていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "医師は「あと少し発見が遅れていたら危ないところでしたよ」と告げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "そして鏡を見たさとるは、「俺が映っていない」と愕然とする。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "呪いですよ」、「あなたは今指輪に命を吸われ続けている」、「存在が薄れて鏡に映らないほど危険な状態です」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "これまでどこか不穏な影として描かれてきた指輪が、はっきりと牙をむいた瞬間だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "気を失い倒れたさとるだが、運良く深冬に発見され、搬送先の病院で目覚める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "指に食い込んで一体化しようとする指輪は、もはや外せない装飾品ではなく、さとるの存在を奪おうとする異物になってしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "タイトル通りの不気味さが、短い時間の中にしっかりと詰め込まれていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "目覚めたさとるに、雪乃さんは「よかったです」、「その、目覚めないかと」と安堵の声をかける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "医師によれば、雪乃さんは「一晩中指輪を凍らせてくれたんですよ」、「それはもう心配されて」という。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "雪女の力で指輪の侵食を食い止めようと、夜通しそばにいてくれたのだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "心配していたことを明かされて、照れくささからか慌てて言葉を濁す雪乃さんの様子が可愛らしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "さとるが「どうして俺の部屋に」と尋ねると、「それが私にもよくわからないんです」、「気がついたら目の前に管理人さんが倒れていて」と答える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "それが再び姿を現し、ついにはさとるの指を侵食、一体化し始めた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "さとるは「先生、これ手術で取れませんか」、「指を切るとか」と必死に尋ねるが、答えは「無理です」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "呪物やまじないは医者の専門外でして」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "医師が「昔はよく巫女さんにお願いしたもんですが」と口にしたことで、さとるは「それなら僕の知り合いに一人」と思い当たる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "指を切ってでも外したいと口にするほど、さとるは追い詰められていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "自分の命が今この瞬間も吸われ続けていると告げられて、冷静でいられる人などいないだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "命を吸われ続け、存在が消えかけている恐怖は計り知れない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "それでもすぐに解決の糸口を探そうとするところに、管理人として住人たちと向き合ってきたさとるの芯の強さがのぞく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "応急処置で一命は取り留めたものの医師によると指輪の呪いによって今も命を吸われている状態で、実際、さとるの姿は鏡に映らなくなってしまっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "巫女のもとへ向かう山道で、さとるは「少しずつ手の感覚がなくなってきてる」と呪いの進行を感じていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "一方で、一緒に来てくれた雪乃さんは「すみません」、「少し待ってください」と何度も足を止める。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "ついさっきも休憩したような」という一言に、思わずくすりと笑ってしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "呪いで手の感覚を失いつつあるさとるより、雪乃さんの方が先に音を上げてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "この緊張感と脱力感の落差が、この作品らしいところだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "人とあまり出歩かずに暮らしてきた雪乃さんにとって、山道はそれだけで大変なのだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "それでも文句を言わずについてくる姿に、彼女の健気さがにじんでいた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "何度も休憩を挟みながらも、雪乃さんは引き返そうとはしなかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "さとるは「こんな山奥まで付き添ってくれて」、「ありがとうございます」と頭を下げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "雪乃さんは「付き添ってくれそうな相手もいなさそうですし」、「かわいそうだからついてきただけです」と素直になれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "それでもさとるは「それでも嬉しかったです」と笑った。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "「恥ずかしい話ですけど」、「正直一人じゃ怖かったので」、「雪乃さんが一緒にいてくれてすごく安心しています」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "弱さを隠さずに打ち明けるさとるの言葉は、強がるよりもずっとまっすぐに雪乃さんの心に届いたはずだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "人付き合いが苦手な二人だからこそ、こうした飾らない言葉のやりとりが心に沁みる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "かわいそうだからついてきただけ、という雪乃さんの言葉は、照れ隠しであると同時に、彼女なりの精いっぱいの距離の取り方なのだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "素直になれない雪乃さんと、弱さを隠さないさとる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "縁切りという言葉が、指輪の呪いとどう結びつくのかが気になって仕方がない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "縁切りの場所というのは、指輪とさとるの縁を断ち切るという意味なのだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "けれど、思いの供養という言葉には別の響きもある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "夫を亡くした雪乃さんにとって、亡き人への思いをどう抱えていくのかは避けて通れないテーマだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "この場所が、呪いを解くだけでなく、雪乃さん自身の心にも何かをもたらすのではないかと想像させる締めくくりだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "雪乃さんはこれまで、亡き夫との思い出を大切に抱えながら生きてきた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "その彼女が、思いの供養という言葉を聞いた時に何を感じたのかは描かれていない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "呪蝕 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "対抗する術は......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "山道上诅咒加深",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "不擅交际的未亡人雪女与诅咒戒指",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "a0dfc6b3ab93127d2ae5b3be812953ef811458c70ed157c2272f97c60964abaa"
+}
