@@ -17,18 +17,29 @@ export function ReaderLink({ href, ...props }: ComponentPropsWithRef<'a'>) {
   return <a {...props} href={href === undefined ? undefined : display(href)} />
 }
 
+const ParentLanguage = createContext<string | undefined>(undefined)
+
 export function SourceText({ children, lang = 'zh-CN' }: { children: ReactNode; lang?: string }) {
   const view = useReaderView()
-  return view.localized || lang !== 'zh-CN' ? <span lang={lang} data-source-text="">{children}</span> : children
+  const parentLang = useContext(ParentLanguage)
+  return view.localized || lang !== 'zh-CN' || (parentLang !== undefined && parentLang !== lang)
+    ? <span lang={lang} data-source-text=""><ParentLanguage.Provider value={lang}>{children}</ParentLanguage.Provider></span>
+    : children
 }
 
-export function FieldText({ owner, field, children }: { owner: unknown; field: string; children: ReactNode }) {
-  const attrs = useFieldAttributes(owner, field)
-  return attrs.lang ? <span {...attrs}>{children}</span> : children
+export function FieldText({ owner, field, children, inheritedLang }: { owner: unknown; field: string; children: ReactNode; inheritedLang?: string }) {
+  const parentLang = useContext(ParentLanguage)
+  const attrs = useFieldAttributes(owner, field, inheritedLang)
+  return attrs.lang ? <span {...attrs}><ParentLanguage.Provider value={attrs.lang}>{children}</ParentLanguage.Provider></span>
+    : inheritedLang !== undefined && inheritedLang !== parentLang
+      ? <ParentLanguage.Provider value={inheritedLang}>{children}</ParentLanguage.Provider>
+      : children
 }
 
-export function useFieldAttributes(owner: unknown, field: string) {
-  return fieldAttributes(owner, field, useReaderView().localized)
+export function useFieldAttributes(owner: unknown, field: string, inheritedLang?: string) {
+  const view = useReaderView()
+  const parentLang = useContext(ParentLanguage)
+  return fieldAttributes(owner, field, view.localized && view.locale, inheritedLang ?? parentLang)
 }
 
 export const RouteCoverage = createContext<Coverage>(sourceCoverage)
@@ -52,7 +63,7 @@ function LocalizedLanguageSwitcher() {
       }}>
       <input type="hidden" name="next" value={href.split('#')[0]} readOnly />
       {publishedLocales().map(({ id: locale, tag, nativeName }) => (
-        <button key={locale} name="to" value={locale} lang={tag}
+        <button type="submit" key={locale} name="to" value={locale} lang={tag}
           aria-current={locale === view.locale ? 'true' : undefined}>{nativeName}</button>
       ))}
     </form>

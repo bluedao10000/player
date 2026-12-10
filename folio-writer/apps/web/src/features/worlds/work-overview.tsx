@@ -117,7 +117,7 @@ function GalleryChapter({
 }) {
   const { t: copy } = useMessages()
 
-  const { localized } = useReaderView()
+  const view = useReaderView()
   const disclosure = useRef<HTMLDetailsElement>(null)
   const [loadImages, setLoadImages] = useState(false)
   // Native disclosure and destinations work even when a reader clicks before
@@ -147,7 +147,7 @@ function GalleryChapter({
               <figure>
                 <ResponsiveArtwork
                   reference={shot.image}
-                  {...fieldAttributes(shot, "title", localized)} alt={shot.title}
+                  {...fieldAttributes(shot, "title", view.localized && view.locale)} alt={shot.title}
                   sizes="(max-width: 620px) 42vw, 260px"
                   loading="lazy"
                 />
@@ -467,7 +467,7 @@ export function WorkOverview({
                       key={scene.image}
                       reference={scene.image}
                       sizes="(max-width: 760px) 100vw, (max-width: 1100px) 55vw, 650px"
-                      {...fieldAttributes(scene, scene.image_caption ? "image_caption" : "title", view.localized)} alt={scene.image_caption || scene.title}
+                      {...fieldAttributes(scene, scene.image_caption ? "image_caption" : "title", view.localized && view.locale)} alt={scene.image_caption || scene.title}
                       loading="lazy"
                     />
                   )}
@@ -602,7 +602,7 @@ export function WorkOverview({
               <h2>{copy('overview.keepExploring')}</h2>
               <div className="wo-next">
                 {scene && (
-                  <ReaderLink href={askHref(work.href, chapter, scene)}>{copy('overview.discuss')}<FieldText owner={scene} field="title">{scene.title}</FieldText>{locale === 'en' ? copy('exploration.discussSuffix') : '」'}<Icon name="arrow" size={14} />
+                  <ReaderLink href={askHref(work.href, chapter, scene)}>{copy('overview.discuss')}<FieldText owner={scene} field="title">{scene.title}</FieldText>{locale === 'zh' ? '」' : copy('exploration.discussSuffix')}<Icon name="arrow" size={14} />
                   </ReaderLink>
                 )}
                 {setting && (

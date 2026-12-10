@@ -80,7 +80,8 @@ export function StoryClues({ world, chapter, scene, scenePage, openingCharacters
   overviewHref: string
   linkTo: LinkTo
 }) {
-  const { locale, localized } = useReaderView()
+  const view = useReaderView()
+  const { locale, localized } = view
   const { t: copy } = useMessages()
 
   const { work } = world
@@ -118,7 +119,7 @@ export function StoryClues({ world, chapter, scene, scenePage, openingCharacters
     {active && <section className="wc-current"><SectionHeader>{scene ? copy('landing.currentScene') : copy('chat.currentChapter')}</SectionHeader>
       <ReaderLink href={linkTo(active.href)}>
         {active.image && <ResponsiveArtwork reference={active.image} widths={[240, 480, 800]} sizes="(max-width: 940px) min(90vw, 380px), 270px"
-          {...fieldAttributes(active, active.image_caption ? "image_caption" : "title", localized)} alt={active.image_caption || active.title} loading="lazy"/>}
+          {...fieldAttributes(active, active.image_caption ? "image_caption" : "title", localized && locale)} alt={active.image_caption || active.title} loading="lazy"/>}
         <span><small>{chapter && <DisplayChapterLabel work={work} chapter={chapter} />}{scene?.place && <> · <FieldText owner={scene} field="place">{scene.place}</FieldText></>}</small><strong><FieldText owner={active} field="title">{active.title}</FieldText></strong></span>
       </ReaderLink>
       {detail?.return_to && <ReaderLink className="wc-read-passage" href={linkTo(detail.return_to.href)}>{copy('chat.readThisPassage')}{' '}<Icon name="forward" size={13}/></ReaderLink>}

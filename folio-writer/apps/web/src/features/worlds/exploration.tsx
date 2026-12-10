@@ -502,7 +502,7 @@ function ExplorationPanel({
         {sessions?.map((item) => (
           <button key={item.id} type="button" aria-pressed={item.id === session?.sessionId}
             disabled={busy || Boolean(attempt) || item.id === session?.sessionId} onClick={() => select(item.id)}>
-            <SourceText>{item.title}</SourceText>
+            <SourceText lang="">{item.title}</SourceText>
           </button>
         ))}
       </div>
@@ -552,9 +552,9 @@ function ExplorationPanel({
         {entries.map(item => {
           const active = item.id === activeId
           const title = (active && activeTitle) || item.title
-          return <button type="button" key={item.id} aria-pressed={active} title={locale === 'en' ? undefined : title}
+          return <button type="button" key={item.id} aria-pressed={active} title={locale === 'zh' ? title : undefined}
             disabled={busy || Boolean(attempt)} onClick={() => { if (!active) select(item.id) }}>
-            {title === copy('exploration.newConversation') ? title : <SourceText>{title}</SourceText>}
+            {title === copy('exploration.newConversation') ? title : <SourceText lang="">{title}</SourceText>}
           </button>
         })}
       </div>}
@@ -605,12 +605,12 @@ function ExplorationPanel({
       {readerId && (
         <div className="exploration-turns" role="log" aria-label={copy('exploration.conversationHistory')}>
           {attempt && !turns.some(turn => turn.id === attempt.id) && <article key={attempt.id}>
-            <h3><SourceText>{attempt.question}</SourceText></h3>
+            <h3><SourceText lang="">{attempt.question}</SourceText></h3>
             {!error && <ChatProgress>{copy('exploration.sending')}</ChatProgress>}
           </article>}
           {[...turns].reverse().map((turn) => (
             <article key={turn.id}>
-              <h3><SourceText>{turn.question}</SourceText></h3>
+              <h3><SourceText lang="">{turn.question}</SourceText></h3>
               <AnswerProcess turn={turn}/>
               <AnswerContent turn={turn} linkTo={contentHref} paragraphClass="exploration-answer"/>
               <CitedWebPages turn={turn}/>

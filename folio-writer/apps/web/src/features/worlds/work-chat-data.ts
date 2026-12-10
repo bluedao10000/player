@@ -40,16 +40,18 @@ export function scopeOf(world: WorldOverview, chapterCount = readableChapters(wo
 }
 
 export function companionTopics(kind: ExplorationContextKind, work: { companion_topics?: string[] }, chapter?: ChapterCard, locale: PublishedLocale = 'zh') {
-  const topics = (kind === 'work' ? work : chapter)?.companion_topics
-  const unique = Array.isArray(topics) ? [...new Set(topics.filter(q => typeof q === 'string' && q.trim()))] : []
-  if (locale !== 'en') return unique
-  const { t } = messagesFor(locale)
   const owner = kind === 'work' ? work : chapter
+  const topics = owner?.companion_topics
   const metadata = fieldMeta(owner)
-  const English = metadata
-    ? unique.filter(topic => metadata.fields['/companion_topics/' + topics?.indexOf(topic)]?.state === 'reviewed')
-    : unique.filter(topic => !/\p{Script=Han}/u.test(topic))
-  if (English.length) return English
+  const unique = Array.isArray(topics) ? [...new Set(topics.filter((topic, index) => {
+    if (typeof topic !== 'string' || !topic.trim()) return false
+    if (locale === 'zh') return true
+    if (metadata?.locale === locale)
+      return metadata.fields['/companion_topics/' + index]?.state === 'reviewed'
+    return locale === 'en' && !metadata && !/\p{Script=Han}/u.test(topic)
+  }))] : []
+  if (locale === 'zh' || unique.length) return unique
+  const { t } = messagesFor(locale)
   return kind === 'work' ? [t('topics.work'), t('topics.character')]
     : [t(kind === 'scene' ? 'topics.scene' : 'topics.chapter'), t('topics.character')]
 }
@@ -57,7 +59,7 @@ export function companionTopics(kind: ExplorationContextKind, work: { companion_
 export function companionChapterLabel(work: WorldCard, chapter: ChapterCard, locale: PublishedLocale = 'zh') {
   const { t } = messagesFor(locale)
   const label = chapterLabelDetails(work, chapter, chapterFormat(locale))
-  if (label.kind === 'authored' && !label.text && locale === 'en')
+  if (label.kind === 'authored' && !label.text && locale !== 'zh')
     return { prefix: t('labels.discussingThisChapter') }
   return {
     prefix: t('labels.discussingPrefix'),

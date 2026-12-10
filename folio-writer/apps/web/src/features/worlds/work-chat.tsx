@@ -289,8 +289,8 @@ export function WorkChat({
     <section className={hasMessages ? "wc-center" : "wc-center wc-empty"} aria-label={copy('chat.storiesInThisWork')}>
       <div className="wc-center-bar">
         <div className="wc-center-tabs">
-          <span className="wc-tab" title={locale === 'en' ? undefined : tabTitle}>
-            <span>{historyTitle ? <SourceText>{historyTitle}</SourceText> : <FieldText owner={work} field="title">{work.title}</FieldText>}</span>
+          <span className="wc-tab" title={locale === 'zh' ? tabTitle : undefined}>
+            <span>{historyTitle ? <SourceText lang="">{historyTitle}</SourceText> : <FieldText owner={work} field="title">{work.title}</FieldText>}</span>
           </span>
           {onNewChat && (
             <button type="button" className="wc-tab-add" aria-label={copy('chat.newConversation')} title={copy('chat.newConversation')} disabled={locked} onClick={onNewChat}>
@@ -330,11 +330,11 @@ export function WorkChat({
         <div role="log" aria-label={copy('chat.conversationHistory')}>
           {turns.map(turn => {
             return <article className="wc-turn" key={turn.id}>
-              <p className="wc-user" aria-label={copy('chat.yourQuestion')}><SourceText>{turn.question}</SourceText></p>
+              <p className="wc-user" aria-label={copy('chat.yourQuestion')}><SourceText lang="">{turn.question}</SourceText></p>
               <AnswerProcess turn={turn}/>
               {!turn.answer && (Boolean(turn.research?.length || turn.cards?.length) || turn.artifact) && (
                 <button className="wc-open-research" type="button"
-                  aria-label={locale === 'en' ? copy('chat.viewSources') : copy('chat.viewSourcesFor') + turn.question} onClick={event => inspectTurn(turn, event.currentTarget)}>
+                  aria-label={locale === 'zh' ? copy('chat.viewSourcesFor') + turn.question : copy('chat.viewSources')} onClick={event => inspectTurn(turn, event.currentTarget)}>
                   <Icon name="compass" size={14}/>{turn.cards?.length ? copy('chat.viewSourcesTrailing') + turn.cards.length : copy('chat.viewSources')}
                   <Icon name="forward" size={11}/>
                 </button>
@@ -377,7 +377,7 @@ export function WorkChat({
             </article>
           })}
           {optimistic && <article key={optimistic.id} className="wc-turn">
-            <p className="wc-user" aria-label={copy('chat.yourQuestion')}><SourceText>{optimistic.question}</SourceText></p>
+            <p className="wc-user" aria-label={copy('chat.yourQuestion')}><SourceText lang="">{optimistic.question}</SourceText></p>
             {!error && <ChatProgress>{copy('chat.sending')}</ChatProgress>}
           </article>}
         </div>
@@ -387,7 +387,7 @@ export function WorkChat({
       <div className="wc-entry">
         {!hasMessages && <div className="wc-welcome">
           {scene?.image && <ResponsiveArtwork className="wc-scene-thumb" reference={scene.image}
-            sizes="(max-width: 940px) min(94vw, 740px), min(62vw, 740px)" width={740} height={240} {...fieldAttributes(scene, scene.image_caption ? "image_caption" : "title", view.localized)} alt={scene.image_caption || scene.title}/>}
+            sizes="(max-width: 940px) min(94vw, 740px), min(62vw, 740px)" width={740} height={240} {...fieldAttributes(scene, scene.image_caption ? "image_caption" : "title", view.localized && view.locale)} alt={scene.image_caption || scene.title}/>}
           <div className="wc-welcome-copy">
             {scene && <small>{chapter && <DisplayChapterLabel work={work} chapter={chapter} />} · <FieldText owner={scene} field="place">{scene.place}</FieldText></small>}
             <h2><FieldText owner={scene?.title ? scene : chapter?.title ? chapter : work} field="title">{scene?.title || chapter?.title || opening.title}</FieldText></h2>
@@ -440,7 +440,7 @@ export function WorkChat({
           <strong>{panelTurn ? copy('chat.sourcesAndEvidence') : copy('chat.overview')}</strong>
           <div className="wc-right-head-actions">
             {positionHref && !panelTurn && (
-              <ReaderLink className="wc-right-read-link" href={positionHref} title={locale === 'en' ? copy('chat.keepReading') : contextLabel || copy('chat.keepReading')}>{copy('chat.keepReading')}{' '}<Icon name="forward" size={12}/>
+              <ReaderLink className="wc-right-read-link" href={positionHref} title={(locale === 'zh' && contextLabel) || copy('chat.keepReading')}>{copy('chat.keepReading')}{' '}<Icon name="forward" size={12}/>
               </ReaderLink>
             )}
             <button

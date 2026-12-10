@@ -31,13 +31,13 @@ test('legacy Start owns Global English while both localized trees own the full r
   assert.ok(legacy.routesById['/en/$'])
   assert.equal(legacy.routesById['/$locale'], undefined)
   for (const tree of ['localized.gen.ts', 'public.gen.js']) {
-    for (const [path, id] of [
-      ['/en/', '/$locale/'], ['/zh/', '/$locale/'], ['/en/me', '/$locale/me'],
-      ['/zh/anime/tidepost/chapter/night-courier', '/$locale/anime/$work/$kind/$slug'],
-      ['/en/anime/tidepost/scene/dock?session=example&scene=dock', '/$locale/anime/$work/$kind/$slug'],
-      ['/zh/anime/tidepost/character/mio', '/$locale/anime/$work/$kind/$slug'],
+    for (const locale of ['en', 'zh', 'ja', 'ko']) for (const [path, id] of [
+      ['/', '/$locale/'], ['/me', '/$locale/me'], ['/works', '/$locale/works'],
+      ['/anime/tidepost/chapter/night-courier', '/$locale/anime/$work/$kind/$slug'],
+      ['/anime/tidepost/scene/dock?session=example&scene=dock', '/$locale/anime/$work/$kind/$slug'],
+      ['/anime/tidepost/character/mio', '/$locale/anime/$work/$kind/$slug'],
     ]) {
-      const router = routerFor(tree, path, true)
+      const router = routerFor(tree, '/' + locale + path, true)
       assert.equal(router.routesById['/en/'], undefined)
       const matches = router.matchRoutes(router.state.location)
       assert.equal(matches.at(-1).routeId, id)
@@ -46,9 +46,9 @@ test('legacy Start owns Global English while both localized trees own the full r
   }
 })
 
-test('unpublished locale and invalid detail parameters stop before source data', async t => {
+test('unknown locale and invalid detail parameters stop before source data', async t => {
   const fetch = t.mock.method(globalThis, 'fetch', () => assert.fail('invalid match must not load'))
-  for (const path of ['/ja/works', '/ko/me', '/xx/', '/en/anime/INVALID/scene/dock', '/zh/anime/tidepost/action/dock']) {
+  for (const path of ['/ja/anime/INVALID/chapter/dock', '/ko/anime/tidepost/action/dock', '/xx/', '/en/anime/INVALID/scene/dock', '/zh/anime/tidepost/action/dock']) {
     const router = routerFor('localized.gen.ts', path, true)
     await router.load()
     assert.ok(router.state.matches.some(match => match.error?.isNotFound), path)

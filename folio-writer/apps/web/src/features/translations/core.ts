@@ -322,6 +322,11 @@ export const recordKey = (locale: TargetLocale, work: string, page: string) => `
 export const reviewDigest = ({ review_digest: _digest, review_status: _status, ...record }: RecordData) =>
   digest('folio.tr.review.v1\n' + canonical({ ...record, public_revision: String(record.public_revision) }))
 
+export function targetTextIssue(target: unknown, locale: TargetLocale) {
+  if (typeof target !== 'string' || !target.trim()) return 'Invalid target text'
+  if (locale === 'en' && /\p{Script=Han}/u.test(target)) return 'Unexpected Han script in English target'
+}
+
 export function checkMappings(source: Source, record: RecordData) {
   if (record.schema !== schema || !targetLocales.includes(record.locale) || record.review_status !== 'reviewed' ||
       record.source_hash !== source.hash || Object.entries(source.identity).some(([key, value]) => record[key as keyof Identity] !== value) ||
@@ -349,8 +354,7 @@ export function checkMappings(source: Source, record: RecordData) {
     portableTexts.set(field.raw, occurrences)
   }
   const extraPaths = new Map(source.fields.filter(field => field.kind === 'extra' && field.raw).map(field => [field.path, field.raw]))
-  const validTarget = (target: unknown): target is string => typeof target === 'string' && !!target.trim() &&
-    (record.locale !== 'en' || !/\p{Script=Han}/u.test(target))
+  const validTarget = (target: unknown): target is string => !targetTextIssue(target, record.locale)
   const sameWords = (raw: string, target: string) => normalizeText(raw) === normalizeText(target) && /\p{Letter}/u.test(raw)
   const normalized = new Map<string, string>()
   for (const [raw, target] of Object.entries(record.strings)) {

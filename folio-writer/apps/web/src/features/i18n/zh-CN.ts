@@ -505,7 +505,7 @@ export const zhCN = defineCatalog({
   'billing.credits2': "积分 ·",
   'billing.freeResetsMonthly': "免费 · 每月重置",
   'billing.30DaysLeading': " / 30 天",
-  'billing.buy': "购买",
+  'billing.buy': ({ plan }) => `开通 ${plan}`,
   'billing.creditsFor30DaysPayOnceWithNoAutomatic': "积分，有效期 30 天。单次付款，到期不自动续费。",
   'billing.openingAlipay': "正在前往支付宝…",
   'billing.payWithAlipayTrailing': "去支付宝支付 ",

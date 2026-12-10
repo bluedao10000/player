@@ -73,7 +73,6 @@ export function Layout({
               <NavLink key={item[0]} item={item} active={active} />
             ))}
           </nav>
-          <LanguageSwitcher />
           <ReaderLink
             className="shelf-link"
             aria-label={copy('page.me.title')}
@@ -83,6 +82,7 @@ export function Layout({
             <Icon name="user" size={17} />
             <span>{copy('page.me.title')}</span>
           </ReaderLink>
+          <LanguageSwitcher />
         </div>
       </header>
       <main id="main" className="wrap">

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { Readable } from 'node:stream'
 import { readFile } from 'node:fs/promises'
-import { englishChrome, textLanguages } from './chrome-assertion.mjs'
+import { assertMobileSwitcher, englishChrome, localizedChrome, readerLocales, textLanguages } from './chrome-assertion.mjs'
 
 const { chromium } = await import(process.env.FOLIO_BROWSER_PLAYWRIGHT ?? 'playwright')
 const { default: worker } = await import('../dist/cloudflare/worker.mjs')
@@ -49,9 +49,19 @@ for (const item of scenes) {
 const originalChapter = pages['chapter/' + chapters[2].slug]
 originalChapter.chapter = { ...originalChapter.chapter, title: 'Original English Title' }
 originalChapter.attribution[0].locator = '第一節の原典'
+const localeIds = Object.keys(readerLocales)
+const translations = {
+  en: { title: 'Reviewed Tidepost', name: 'Reviewed Mio', quote: 'Every letter belongs somewhere.',
+    choice: 'choice', outcome: 'outcome', retry: 'Try another choice' },
+  ja: { title: '潮の郵便局', name: 'ミオ', quote: 'どの手紙にも、届く先がある。',
+    choice: '選ぶ', outcome: 'そのあと', retry: '別の行動を選ぶ' },
+  ko: { title: '밀물 우체국', name: '미오', quote: '모든 편지에는 닿을 곳이 있어.',
+    choice: '선택', outcome: '그 뒤', retry: '다른 선택 해 보기' },
+}
+const storyText = (locale, slug, key, index) => slug + ' ' + translations[locale][key] + ' ' + index
 const translationConfig = {
   listings: { discovery, home: { items: [{ ...work, scene_previews: scenes }] } },
-  works: { tidepost: pages }, locales: ['en'],
+  works: { tidepost: pages }, locales: Object.keys(translations),
   originals(locale, identity, field) {
     if (identity.page !== 'chapter/' + originalChapter.chapter.slug) return
     if (field.path === '/chapter/title') return 'en'
@@ -61,13 +71,13 @@ const translationConfig = {
     return identity.page === 'chapter/' + chapters[1].slug && field.path === '/blocks/0/text'
   },
   target(locale, identity, field) {
-    if (identity.page === 'world' && field.raw === work.title) return 'Reviewed Tidepost'
-    if (identity.page === 'character/mio' && field.path === '/character/name') return 'Reviewed Mio'
-    if (identity.page === 'editorial/shared/mio' && field.path === '/quote') return 'Every letter belongs somewhere.'
+    if (identity.page === 'world' && field.raw === work.title) return translations[locale].title
+    if (identity.page === 'character/mio' && field.path === '/character/name') return translations[locale].name
+    if (identity.page === 'editorial/shared/mio' && field.path === '/quote') return translations[locale].quote
     if (identity.page.startsWith('editorial/story/')) {
       const slug = identity.page.split('/').at(-1)
-      if (field.path.startsWith('/options/')) return slug + ' choice ' + field.path.at(-1)
-      if (field.path.startsWith('/replies/')) return slug + ' outcome ' + field.path.at(-1)
+      if (field.path.startsWith('/options/')) return storyText(locale, slug, 'choice', field.path.at(-1))
+      if (field.path.startsWith('/replies/')) return storyText(locale, slug, 'outcome', field.path.at(-1))
     }
   },
 }
@@ -267,9 +277,12 @@ try {
     executablePath: process.env.FOLIO_BROWSER_CHROME ?? '/usr/bin/google-chrome',
     args: ['--no-sandbox', '--disable-dev-shm-usage'],
   })
-  const [english, chinese] = await Promise.all(['/en/', '/zh/'].map(path => fetch(origin + path)))
-  assert.equal(english.headers.get('Content-Language'), 'en')
-  assert.equal(chinese.headers.get('Content-Language'), 'zh-CN')
+  for (const [id, { tag }] of Object.entries(readerLocales)) {
+    const response = await fetch(origin + '/' + id + '/')
+    assert.equal(response.status, 200)
+    assert.equal(response.headers.get('Content-Language'), tag)
+    await response.text()
+  }
   const path = '/anime/tidepost/chapter/' + chapter.slug
   const query = '?x=%2f&x=+'
   const fragment = '#passage-' + scene.slug
@@ -298,7 +311,7 @@ try {
       assert.equal(await page.locator('head link[rel=canonical]').count(), 1)
       assert.equal(await page.locator('head meta[property="og:locale"]').count(), 1)
       assert.equal(await page.locator('head meta[property="og:locale"]').getAttribute('content'), ogLocale)
-      assert.equal(await page.locator('head meta[name=robots]').count(), tag === 'en' || page.url().includes('/me') ? 1 : 0)
+      assert.equal(await page.locator('head meta[name=robots]').count(), tag !== 'zh-CN' || page.url().includes('/me') ? 1 : 0)
     }
     await page.goto(origin + '/en' + path + query + fragment)
     await mounted()
@@ -309,9 +322,16 @@ try {
       return position && position.top >= -1 && position.top < window.innerHeight
     }, fragment.slice(1))
     englishChrome(await page.content())
-    assert.equal(await form().locator('[name=to][value=en]').getAttribute('aria-current'), 'true')
-    await Promise.all([page.waitForURL(origin + '/zh' + path + query + fragment),
-      form().locator('[name=to][value=zh]').click()])
+    await assertMobileSwitcher(form(), 'en')
+    const [posted] = await Promise.all([
+      page.waitForResponse(response => response.request().method() === 'POST'),
+      page.waitForURL(origin + '/zh' + path + query + fragment),
+      form().locator('[name=to][value=zh]').click(),
+    ])
+    const formData = new URLSearchParams(posted.request().postData())
+    assert.equal(formData.get('next'), '/en' + path + query + (javaScriptEnabled ? fragment : ''))
+    assert.equal(posted.status(), 303)
+    assert.equal(posted.headers().location, '/zh' + path + query + (javaScriptEnabled ? fragment : ''))
     await mounted()
     await checkHead('zh-CN', 'zh_CN')
     assert.equal(await page.locator(fragment).count(), 1)
@@ -336,10 +356,13 @@ try {
     await page.goto(origin + '/zh/me' + query + '#account')
     await mounted()
     if (javaScriptEnabled) assert.equal(await page.locator('main form.reader-languages').count(), 1)
-    await Promise.all([page.waitForURL(origin + '/en/me' + query + '#account'),
-      form().locator('[name=to][value=en]').click()])
-    await mounted()
-    await checkHead('en', 'en_US')
+    for (const [from, to] of [['zh', 'ja'], ['ja', 'ko'], ['ko', 'en']]) {
+      await assertMobileSwitcher(form(), from)
+      await Promise.all([page.waitForURL(origin + '/' + to + '/me' + query + '#account'),
+        form().locator('[name=to][value=' + to + ']').click()])
+      await mounted()
+      await checkHead(readerLocales[to].tag, readerLocales[to].og)
+    }
     assert.equal(await page.locator('#account').count(), 1)
     englishChrome(await page.content())
     assert.equal((await context.cookies()).find(cookie => cookie.name === 'folio_locale')?.value, 'en')
@@ -377,21 +400,35 @@ try {
     page.setDefaultTimeout(10_000)
     await page.route('**/*', route => route.request().url().startsWith(origin + '/') ? route.continue() : route.abort())
     const loaded = () => page.locator(javaScriptEnabled ? 'header.mast form.reader-languages' : 'main form.reader-languages').first().waitFor()
-    await page.goto(origin + '/en/')
-    await loaded()
-    assert.equal(await page.locator('head link[hreflang="x-default"]').count(), 1)
-    await page.goto(origin + '/en/anime/tidepost')
-    await loaded()
-    const title = page.getByRole('heading', { name: 'Reviewed Tidepost', exact: true })
-    await title.waitFor()
-    assert.equal(await title.locator('[data-source-text]').count(), 0)
-    assert.equal(await page.locator('.reader-source-notice').count(), 0)
-    assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'index,follow')
-    await page.goto(origin + '/en/anime/tidepost/character/mio#captain')
-    await loaded()
-    await page.getByRole('heading', { name: 'Reviewed Mio' }).waitFor()
-    await page.getByText('Every letter belongs somewhere.').waitFor()
-    assert.equal(await page.locator('#captain').count(), 1)
+    for (const [locale, { tag, og }] of Object.entries(readerLocales)) {
+      for (const suffix of ['/', '/works', '/characters', '/stories']) {
+        await page.goto(origin + '/' + locale + suffix)
+        await loaded()
+        assert.equal(await page.locator('html').getAttribute('lang'), tag)
+        assert.equal(await page.locator('head link[rel=canonical]').getAttribute('href'), siteOrigin + '/' + locale + suffix)
+        assert.deepEqual(await page.locator('head link[hreflang]').evaluateAll(links => links.map(link => [link.hreflang, link.href])),
+          [...Object.entries(readerLocales).map(([id, { hreflang }]) => [hreflang, siteOrigin + '/' + id + suffix]),
+            ...(suffix === '/' ? [['x-default', siteOrigin + '/en/']] : [])])
+        assert.deepEqual(await page.locator('head meta[property="og:locale:alternate"]').evaluateAll(nodes => nodes.map(node => node.content)),
+          Object.values(readerLocales).map(value => value.og).filter(value => value !== og))
+      }
+      await assertMobileSwitcher(page.locator(javaScriptEnabled ? 'header.mast form.reader-languages' : 'main form.reader-languages').first(), locale)
+      if (locale === 'zh') continue
+      const copy = translations[locale]
+      await page.goto(origin + '/' + locale + '/anime/tidepost')
+      await loaded()
+      const title = page.getByRole('heading', { name: copy.title, exact: true })
+      await title.waitFor()
+      assert.equal(await title.locator('[data-source-text]').count(), 0)
+      assert.equal(await page.locator('.reader-source-notice').count(), 0)
+      assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'index,follow')
+      assert.ok(localizedChrome(await page.content(), locale).includes(readerLocales[locale].form))
+      await page.goto(origin + '/' + locale + '/anime/tidepost/character/mio#captain')
+      await loaded()
+      await page.getByRole('heading', { name: copy.name, exact: true }).waitFor()
+      await page.getByText(copy.quote).waitFor()
+      assert.equal(await page.locator('#captain').count(), 1)
+    }
     stale = true
     await page.goto(origin + '/en' + path + fragment)
     await loaded()
@@ -406,21 +443,29 @@ try {
     await page.reload()
     await loaded()
     assert.equal(await page.locator('link[hreflang="zh-Hans"]').count(), 1)
-    await page.goto(origin + '/zh/anime/tidepost/chapter/' + originalChapter.chapter.slug)
-    await loaded()
-    assert.equal(await page.locator('h1 [lang=en]').textContent(), 'Original English Title')
-    assert.equal(await page.getByText('第一節の原典', { exact: true }).getAttribute('lang'), 'ja')
-    if (javaScriptEnabled) {
-      const effectiveLang = (locator, text) => locator.evaluate((node, expected) => {
-        const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT)
-        const languages = new Set()
-        for (let leaf; (leaf = walker.nextNode());) {
-          if (leaf.textContent.trim() && (!expected || leaf.textContent.includes(expected))) {
-            languages.add(leaf.parentElement.closest('[lang]')?.getAttribute('lang'))
-          }
+    const effectiveLang = (locator, text) => locator.evaluate((node, expected) => {
+      const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT)
+      const languages = new Set()
+      for (let leaf; (leaf = walker.nextNode());) {
+        if (leaf.textContent.trim() && (!expected || leaf.textContent.includes(expected))) {
+          languages.add(leaf.parentElement.closest('[lang]')?.getAttribute('lang'))
         }
-        return [...languages]
-      }, text)
+      }
+      return [...languages]
+    }, text)
+    for (const locale of localeIds) {
+      await page.goto(origin + '/' + locale + '/anime/tidepost/chapter/' + originalChapter.chapter.slug)
+      await loaded()
+      const locator = page.locator('a[href="https://catalog.example/reference"]').filter({ hasText: '第一節の原典' })
+      await locator.waitFor()
+      assert.deepEqual(await effectiveLang(locator, '第一節の原典'), ['ja'])
+      assert.equal(await locator.locator('span[lang=ja][data-source-text]').count(), locale === 'ja' ? 0 : 1)
+      const title = page.locator('h1')
+      await title.waitFor()
+      assert.equal(await title.textContent(), 'Original English Title')
+      assert.equal(await title.locator('[lang=en][data-source-text]').count(), locale === 'en' ? 0 : 1)
+    }
+    if (javaScriptEnabled) {
       const chapterTitle = 'Reviewed tidepost chapter/' + chapter.slug + ' /chapter/title'
       await page.goto(origin + '/en' + path)
       await loaded()
@@ -448,13 +493,12 @@ try {
       const sessionPage = origin + '/en/anime/tidepost?explore=1&session=' + sessionId
       await page.goto(sessionPage)
       await loaded()
-      const tab = page.locator('.wc-tab')
-      await tab.waitFor({ state: 'attached' })
-      assert.equal(await tab.textContent(), 'Reviewed Tidepost')
-      assert.deepEqual(await effectiveLang(tab), ['en'])
       const drifted = page.locator('.wc-right').getByText('同版變更的人物', { exact: true }).first()
       await drifted.waitFor({ state: 'attached' })
       assert.deepEqual(await effectiveLang(drifted), ['zh-CN'])
+      const tab = page.locator('.wc-tab')
+      assert.equal(await tab.textContent(), 'Reviewed Tidepost')
+      assert.deepEqual(await effectiveLang(tab), ['en'])
       assert.equal(await page.locator('.reader-source-notice').count(), 1)
       assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex,follow')
       assert.equal(await page.locator('link[hreflang]').count(), 0)
@@ -604,8 +648,6 @@ try {
       releaseBulkRead.resolve(verified)
       await assertLanguage(chatAnswer, verified.answer, 'ko')
 
-      assert.equal((await fetch(origin + '/ja/')).status, 404)
-      assert.equal((await fetch(origin + '/ko/')).status, 404)
       companion = undefined
       signedIn = false
       await context.clearCookies({ name: 'folio_reader' })
@@ -660,7 +702,7 @@ try {
       }
       const checkReplay = async (readerPage, item) => {
         const anchor = 'reading-' + pages['chapter/' + item.slug].blocks[0].key
-        for (const locale of ['en', 'zh']) {
+        for (const [index, locale] of localeIds.entries()) {
           const feature = readerPage.locator('.guest-feature')
           await feature.locator('blockquote').waitFor()
           for (const [selector, text] of [['h2', item.title], ['small span[lang]', work.title], ['blockquote', progressExcerpt(item)]]) {
@@ -670,9 +712,10 @@ try {
             assert.deepEqual(await effectiveLang(field.first()), ['zh-CN'])
           }
           assert.equal(await feature.locator('a[href="/' + locale + '/anime/tidepost/chapter/' + item.slug + '#' + anchor + '"]').count(), 1)
-          if (locale === 'en') {
-            await Promise.all([readerPage.waitForURL(origin + '/zh/me'),
-              readerPage.locator('header.mast form.reader-languages [name=to][value=zh]').click()])
+          const next = localeIds[index + 1]
+          if (next) {
+            await Promise.all([readerPage.waitForURL(origin + '/' + next + '/me'),
+              readerPage.locator('header.mast form.reader-languages [name=to][value=' + next + ']').click()])
           }
         }
       }
@@ -773,23 +816,28 @@ try {
       assert.deepEqual(await effectiveLang(option), ['en'])
       await mixedDirectory.close()
       mixedDirectory = undefined
-      for (const { slug } of chapters) {
-        await page.goto(origin + '/en/play/' + slug)
+      for (const locale of Object.keys(translations)) for (const { slug } of chapters) {
+        await page.goto(origin + '/' + locale + '/play/' + slug)
         await loaded()
         assert.equal(await page.locator('.reader-source-notice').count(), 0)
         assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex,follow')
+        const retry = page.getByRole('button', { name: translations[locale].retry, exact: true })
+        if (locale !== 'en') {
+          await page.getByText(storyText(locale, slug, 'outcome', 1), { exact: true }).waitFor()
+          await retry.click()
+        }
         for (const index of [0, 1]) {
-          const choice = page.getByRole('button', { name: slug + ' choice ' + index, exact: true })
+          const choice = page.getByRole('button', { name: storyText(locale, slug, 'choice', index), exact: true })
           assert.equal(await choice.locator('[data-source-text]').count(), 0)
           await choice.click()
-          const outcome = page.getByText(slug + ' outcome ' + index, { exact: true })
+          const outcome = page.getByText(storyText(locale, slug, 'outcome', index), { exact: true })
           await outcome.waitFor()
           assert.equal(await outcome.getAttribute('data-source-text'), null)
           if (index === 1) {
             await page.reload()
             await loaded()
             await outcome.waitFor()
-          } else await page.getByRole('button', { name: 'Try another choice' }).click()
+          } else await retry.click()
         }
       }
       const media = '/i/' + 'a'.repeat(64)

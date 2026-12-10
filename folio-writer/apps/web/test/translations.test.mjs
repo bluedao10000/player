@@ -128,7 +128,7 @@ test('original designations bind exact source and language to the signed review'
 test('CLI emits deterministic multilingual artifacts and rejects changed review copy', async t => {
   const model = syntheticSources()
   const built = await translationFixture({ ...model, partial: (locale, id) => locale === 'ko' && id.page === 'world',
-    target: (locale, id) => locale === 'ko' && id.page === 'world' ? '검토됨 漢字' : undefined })
+    target: (locale, id) => locale === 'ko' && id.page === 'world' ? '검토된 답변' : undefined })
   t.after(built.close)
   assert.deepEqual(built.build(), built.report)
   const prefix = 'tr/v1/r/' + built.report.release
@@ -318,4 +318,146 @@ if (command === 'bulk' && action === 'put') {
   await writeFile(storePath, JSON.stringify(store))
   assert.deepEqual(run('rollback', '--release', publishedA.release, ...remoteArgs), { release: publishedA.release, promoted: true })
   assert.equal(JSON.parse(await current()).release, publishedA.release)
+})
+
+test('Japanese and Korean release screening validates each translated occurrence and leaves originals intact', async () => {
+  const { validateTargets } = await import('../../../tools/translation-editorial.mjs')
+  const model = syntheticSources()
+  model.world.work.intro = '港口的故事從這裡開始，夜班郵差走過白帆港。'
+  model.world.work.companion_topics = ['这个故事讲述了港口的往事。']
+  model.world.work.title = '猫猫'
+  model.world.characters[0].name = '猫猫'
+  model.world.chapters[0].title = '第57話「港口の物語」'
+  model.world.chapters[0].label = '16:9'
+  const source = await extract(model.world, 'world')
+  const raw = model.world.work.intro
+  const extra = '/work/companion_topics/0'
+  const extraSource = model.world.work.companion_topics[0]
+  const testText = (locale, target) => () => validateTargets(source, { locale, strings: { [raw]: target }, extras: {} })
+  for (const [locale, target] of [
+    ['ja', '薬屋のひとりごと'], ['ja', '国と体についての物語です。'],
+    ['ja', '２０２６年の第１話！'], ['ja', '気温は20°Cです。'], ['ko', '비밥호의 승무원'],
+    ['ja', '厚さは10㎛です。'], ['ko', '저항은 10Ω이에요.'],
+    ['ko', 'KBS에서 12화가 공개됐어요.'], ['ko', '기온이 20°C로 올랐어요.'],
+  ]) assert.doesNotThrow(testText(locale, target))
+  assert.doesNotThrow(() => validateTargets(source, { locale: 'ko', strings: { '16:9': '１６：９' } }))
+  assert.throws(() => validateTargets(source, { locale: 'ja',
+    strings: { '第57話「港口の物語」': 'これは第５７話・「港口の物語」の紹介です。' },
+  }), /Copied Chinese source text/)
+  for (const [locale, target] of [
+    ['ja', '这个故事讲述了'], ['ja', '物語です。この話は、这 个 故 事 讲 述 了…'],
+    ['ja', ' 港口的故事從這裡開始！ 夜班郵差走過白帆港 … '], ['ja', 'これは夜班郵差走過白帆港の話です。'],
+    ['ja', '登場人物'], ['ja', 'Placeholder'], ['ja', 'Ｔ Ｏ Ｄ Ｏ'],
+    ['ja', 'ここで、谁也没留意到。'], ['ja', 'これはまだＴ．Ｂ．Ｄ．です'], ['ja', '1'],
+    ['ko', '港口的故事從這裡開始。'], ['ko', '승무원 这个故事讲述了'], ['ko', '검토됨 漢字'],
+    ['ko', '漢字'], ['ko', 'CBC'], ['ko', '번역 필요'], ['ko', '1'], ['ko', '16:9'],
+  ]) assert.throws(testText(locale, target), new RegExp(locale + ' /work/intro'))
+
+  const record = { locale: 'ja', strings: {}, extras: { [extra]: { source: extraSource, target: 'この港にはどんな歴史がありますか？' } },
+    originals: [{ path: '/work/title', source: '猫猫', lang: 'ja' }] }
+  assert.doesNotThrow(() => validateTargets(source, record))
+  assert.throws(() => validateTargets(source, { ...record, strings: { 猫猫: '猫猫 ' } }), /ja \/characters\/0\/name — Copied source text/)
+  for (const [locale, target] of [
+    ['ja', '物語です。这个故事讲述了'], ['ko', '승무원 这个故事讲述了'],
+    ['ja', 'これはまだＴ．Ｂ．Ｄ．です'], ['ko', '메모 · Ｔ．Ｂ．Ｄ．'], ['ko', '1'],
+  ]) {
+    assert.throws(() => validateTargets(source, { ...record, locale, extras: { [extra]: { source: extraSource, target } } }),
+      new RegExp(locale + ' ' + extra))
+  }
+
+  const pilot = pilotSources().works['apothecary-diaries-s3-2026'].world
+  pilot.work.cast_title = '登场人物'
+  const label = await extract(pilot, 'world')
+  const approved = { locale: 'ja', strings: { 登场人物: '登場人物' }, extras: {} }
+  assert.doesNotThrow(() => validateTargets(label, approved))
+  assert.throws(() => validateTargets({ ...label, identity: { ...label.identity, page: 'discovery' } }, approved), /exact editorial approval/)
+})
+
+test('Slice 2.4 requires all three reviewed inventories and verifies immutable objects before pointer promotion', async t => {
+  const model = pilotSources(['en', 'ja', 'ko'])
+  const world = model.works.tidepost['chapter/night-courier']
+  world.attribution = [{ uri: 'https://source.example/edition', locator: '原典を参照' }]
+  const built = await translationFixture({ ...model, originals: (_, id, field) => id.work === 'tidepost' &&
+    id.page === 'chapter/night-courier' && field.path === '/attribution/0/locator' ? 'ja' : undefined })
+  t.after(built.close)
+  const releaseArgs = ['--profile', 'slice-2.4', '--source-dir', built.sourcePath, '--reviews', built.reviewPath]
+  const run = (command, ...args) => JSON.parse(execFileSync(process.execPath, [built.cli, command, ...releaseArgs, ...args], {
+    encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
+  }))
+  assert.equal(run('validate').reviewed, 357)
+  for (const locale of model.locales) {
+    const result = run('validate', '--locale', locale)
+    assert.equal(result.reviewed, 119)
+    assert.deepEqual(result.missing, [])
+  }
+  assert.throws(() => run('validate', '--locale', 'zh'), /Unknown target locale/)
+  assert.throws(() => run('validate', '--locale='), /Unknown target locale/)
+  assert.throws(() => run('build', '--locale', 'ja'), /--locale is not allowed/)
+  assert.throws(() => run('publish', '--locale', 'ko', '--dry-run'), /--locale is not allowed/)
+  assert.throws(() => run('publish', '--locale=', '--dry-run'), /Unknown target locale/)
+  assert.throws(() => run('validate', '--editorial', 'none'), /requires bundled editorial/)
+
+  const manifest = JSON.parse(await readFile(join(built.output, 'manifest.json'), 'utf8'))
+  assert.deepEqual(manifest.locales, model.locales)
+  assert.equal(Object.keys(manifest.inventory).length, 357)
+  assert.equal(Object.keys(manifest.artifacts).length, 12)
+  const one = join(built.output, '..', 'one')
+  const two = join(built.output, '..', 'two')
+  const compiled = run('build', '--out', one)
+  assert.deepEqual(run('build', '--out', two), compiled)
+  assert.deepEqual(await readFile(join(one, 'objects-0001.json')), await readFile(join(two, 'objects-0001.json')))
+  assert.equal(compiled.objects, 13)
+  const dryRun = run('publish', '--dry-run')
+  assert.equal(dryRun.release, compiled.release)
+  assert.equal(dryRun.batches, 1)
+  const objects = JSON.parse(await readFile(join(one, 'objects-0001.json'), 'utf8'))
+  assert.deepEqual(objects.map(({ key }) => key.split('/').slice(4).join('/')).sort(),
+    ['manifest', ...model.locales.flatMap(locale => [
+      locale + '/catalog', ...Object.keys(model.works).map(work => locale + '/work/' + work),
+    ])].sort())
+
+  const records = new Map()
+  for (const { key, value } of objects) {
+    if (key.endsWith('/manifest')) continue
+    const pages = Object.values(JSON.parse(value))
+    const rows = key.endsWith('/catalog') ? pages.flatMap(Object.values) : pages
+    for (const record of rows) records.set([record.locale, record.work, record.page].join('/'), { record, status: 'complete' })
+  }
+  const limit = 2 * Math.max(...objects.map(({ value }) => Buffer.byteLength(value)))
+  for (const key of ['ja/tidepost/world', 'ja/tidepost/chapter/night-courier']) {
+    records.get(key).record.strings.padding = 'x'.repeat(Math.ceil(limit * 0.6))
+  }
+  assert.ok((await compile({ records, missing: [] }, limit)).report.objects > 13)
+  await assert.rejects(compile({ records, missing: [] }, limit, 'slice-2.4'), /requires exactly 13 objects/)
+
+  const incomplete = join(built.output, '..', 'incomplete')
+  for (const locale of ['en', 'ja']) await cp(join(built.reviewPath, locale), join(incomplete, locale), { recursive: true })
+  assert.throws(() => run('validate', '--reviews', incomplete), /Missing ko\/.*\/home/)
+  assert.equal(run('validate', '--reviews', incomplete, '--locale', 'ja').reviewed, 119)
+  const nested = join(built.reviewPath, 'ja', 'tidepost', 'chapter', 'night-courier')
+  const sidecarFile = nested + '.review.json'
+  const validSidecar = await readFile(sidecarFile, 'utf8')
+  const sidecar = JSON.parse(validSidecar)
+  const { strings } = JSON.parse(await readFile(nested + '.json', 'utf8'))
+  delete sidecar.originals
+  sidecar.review_digest = await reviewDigest({ ...sidecar, strings })
+  await writeFile(sidecarFile, JSON.stringify(sidecar))
+  assert.throws(() => run('validate', '--locale', 'ja'), /Missing original language at \/attribution\/0\/locator/)
+  await writeFile(sidecarFile, validSidecar)
+
+  const wrangler = join(built.output, '..', 'bad-readback')
+  await writeFile(wrangler, `#!${process.execPath}
+const fs = require('node:fs')
+const [, , scope, command, verb, file] = process.argv
+if (scope !== 'kv') process.exit(2)
+if (command === 'bulk' && verb === 'put') {
+  const rows = JSON.parse(fs.readFileSync(file, 'utf8'))
+  if (rows.some(({ key }) => key === 'tr/v1/current')) fs.writeFileSync(__filename + '.promoted', '')
+} else if (command === 'key' && verb === 'get') {
+  process.stdout.write('corrupt\\n')
+} else process.exit(2)
+`, { mode: 0o700 })
+  assert.throws(() => run('publish', '--out', one, '--wrangler', wrangler, '--namespace-id', 'b'.repeat(32),
+    '--promotion-lock-dir', one), /Readback mismatch/)
+  await assert.rejects(readFile(wrangler + '.promoted'), { code: 'ENOENT' })
 })

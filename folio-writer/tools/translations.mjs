@@ -6,10 +6,11 @@ import { dirname, isAbsolute, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { execFileSync } from 'node:child_process'
 import {
-  applyRecord, canonical, capturedSceneParent, checkMappings, digest, digestPattern, extract, object, parseStrict,
+  agreedOriginalLanguages, applyRecord, canonical, capturedSceneParent, checkMappings, digest, digestPattern, extract, object, parseStrict,
   recordKey, reviewDigest, schema, slugPattern, targetLocales, validManifest,
 } from '../apps/web/src/features/translations/core.ts'
 import { bundledEditorial, editorialDependencies, editorialPages, editorialSource } from '../apps/web/src/features/translations/editorial.ts'
+import { validateTargets } from './translation-editorial.mjs'
 
 const decoder = new TextDecoder('utf-8', { fatal: true })
 const pilots = {
@@ -18,6 +19,12 @@ const pilots = {
   tidepost: [4, 2, 3, 1],
 }
 const collections = ['chapters', 'scenes', 'characters']
+const profiles = {
+  'slice-2.2': ['en'],
+  'slice-2.4': ['en', 'ja', 'ko'],
+  synthetic: null,
+}
+const profileName = profile => profile.replace(/^slice-/, 'Slice ')
 const portableMax = 4 * 1024 * 1024
 const valueMax = 25 * 1024 * 1024
 // Leave room beneath Wrangler and provider request limits for encoded bulk data.
@@ -58,6 +65,7 @@ async function save(file, value) {
 }
 
 async function capture(dir, profile, editorial) {
+  const complete = profiles[profile] !== null
   const catalog = new Map()
   const inventory = new Map()
   const counts = { works: 0, home: 0, discovery: 0, homeScenePreviews: 0, chapters: 0, scenes: 0, characters: 0,
@@ -80,7 +88,7 @@ async function capture(dir, profile, editorial) {
   for (const [page, file] of [['home', 'worlds.json'], ['discovery', 'discovery.json']]) {
     const { items } = await json(join(dir, file))
     assert(Array.isArray(items) && items.length > 0, 'Empty ' + file)
-    if (profile === 'slice-2.2') assert(items.length === 25, file + ' requires 25 rows')
+    if (complete) assert(items.length === 25, file + ' requires 25 rows')
     const ids = new Set()
     for (const body of items) {
       const source = await extract(body, page)
@@ -117,7 +125,7 @@ async function capture(dir, profile, editorial) {
     for (const [index, collection] of collections.entries()) {
       const children = body[collection]
       assert(Array.isArray(children), 'Missing ' + work + '/' + collection)
-      if (profile === 'slice-2.2') assert(children.length === pilots[work]?.[index], 'Inventory mismatch ' + work + '/' + collection)
+      if (complete) assert(children.length === pilots[work]?.[index], 'Inventory mismatch ' + work + '/' + collection)
       const kind = collection.slice(0, -1)
       for (const child of children) {
         assert(typeof child.slug === 'string' && slugPattern.test(child.slug), 'Invalid child slug ' + work + '/' + collection)
@@ -146,7 +154,7 @@ async function capture(dir, profile, editorial) {
       }
     }
     assert(Array.isArray(body.storylines), 'Missing storylines for ' + work)
-    if (profile === 'slice-2.2') assert(body.storylines.length === pilots[work]?.[3], 'Storyline count mismatch for ' + work)
+    if (complete) assert(body.storylines.length === pilots[work]?.[3], 'Storyline count mismatch for ' + work)
     counts.storylines += body.storylines.length
     if (work === 'tidepost' && editorial) {
       for (const page of editorialPages) {
@@ -162,19 +170,14 @@ async function capture(dir, profile, editorial) {
       }
     }
   }
-  if (profile === 'slice-2.2') {
+  if (complete) {
     assert(Object.keys(pilots).every(work => coveredWorks.has(work)) && coveredWorks.size === 3 &&
       counts.home === 25 && counts.discovery === 25 && counts.homeScenePreviews === 4 &&
       counts.apiPages === 61 && counts.storylines === 19 && counts.editorialPages === 8 &&
       counts.interactiveStories === 4 && counts.choiceBranches === 8,
-    'Slice 2.2 inventory mismatch')
+    profileName(profile) + ' inventory mismatch')
   }
   return { inventory, counts }
-}
-
-function validateTarget(target, locale) {
-  assert(typeof target === 'string' && target.trim() && !/\b(?:TODO|TBD|FIXME|PLACEHOLDER)\b/i.test(target), 'Invalid target text')
-  if (locale === 'en') assert(!/\p{Script=Han}/u.test(target), 'Unexpected Han script in English target')
 }
 
 async function reviews(dir, source, locale, profile) {
@@ -182,13 +185,14 @@ async function reviews(dir, source, locale, profile) {
   const records = new Map()
   const missing = []
   const failures = []
-  const complete = profile === 'slice-2.2'
+  const requiredLocales = profiles[profile]
+  const complete = requiredLocales !== null
   for (const relative of files.filter(file => file.endsWith('.json') && !file.endsWith('.review.json'))) {
     const [target, folder, ...rest] = relative.split('/')
     if (locale && target !== locale) continue
     try {
       assert(targetLocales.includes(target), 'Unknown target locale')
-      if (complete) assert(target === 'en', 'Only English may ship in the Slice 2.2 profile')
+      if (complete) assert(requiredLocales.includes(target), 'Unexpected target locale for ' + profileName(profile))
       const stem = rest.join('/').slice(0, -5)
       const entry = source.inventory.get(folder + '/' + stem)
       assert(entry, 'Page absent from source inventory')
@@ -204,11 +208,10 @@ async function reviews(dir, source, locale, profile) {
       assert(Object.keys(sidecar).every(key => allowed.has(key)), 'Unknown review field')
       if (sidecar.title_attribution !== undefined) assert(typeof sidecar.title_attribution === 'string' && sidecar.title_attribution.trim(), 'Invalid title attribution')
       const record = { ...sidecar, strings: portable.strings }
-      const values = [...Object.values(record.strings), ...Object.values(record.extras ?? {}).map(extra => extra?.target)]
-      values.forEach(value => validateTarget(value, target))
+      validateTargets(entry.source, record)
       assert(checkMappings(entry.source, record), 'Invalid source hash, revision, review, original or field mapping')
       assert(record.review_digest === await reviewDigest(record), 'Review digest mismatch')
-      assert(values.length || record.originals?.length, 'Empty review')
+      assert(Object.keys(record.strings).length || Object.keys(record.extras).length || record.originals?.length, 'Empty review')
       const output = applyRecord(entry.body, entry.source, target, null, record)
       if (complete) {
         const approved = new Set(record.originals?.map(original => original.path))
@@ -228,16 +231,27 @@ async function reviews(dir, source, locale, profile) {
   for (const file of files.filter(file => file.endsWith('.review.json') && (!locale || file.startsWith(locale + '/')))) {
     if (!files.includes(file.replace(/\.review\.json$/, '.json'))) failures.push(file + ' — missing portable file')
   }
-  const targets = complete ? ['en'] : (locale ? [locale] : [...new Set([...records.values()].map(({ record }) => record.locale))])
-  for (const target of targets) {
-    for (const key of source.inventory.keys()) if (!records.has(target + '/' + key)) missing.push(target + '/' + key)
+  const targets = locale ? [locale] : requiredLocales ?? [...new Set([...records.values()].map(({ record }) => record.locale))]
+  for (const key of source.inventory.keys()) {
+    const pageRecords = []
+    for (const target of targets) {
+      const entry = records.get(target + '/' + key)
+      if (entry) pageRecords.push(entry.record)
+      else missing.push(target + '/' + key)
+    }
+    if (profile === 'slice-2.4' && !locale) {
+      for (const [path, language] of agreedOriginalLanguages(pageRecords)) {
+        if (language === null) failures.push(key + ' — conflicting original languages at ' + path)
+      }
+    }
   }
+  missing.sort(compare)
   assert(!failures.length && (!complete || !missing.length), [...failures, ...(complete ? missing.map(key => 'Missing ' + key) : [])].join('\n'))
   assert(records.size > 0, 'No reviewed records')
   return { records, missing }
 }
 
-export async function compile({ records, missing }, maxValueBytes = valueMax) {
+export async function compile({ records, missing }, maxValueBytes = valueMax, profile) {
   assert(Number.isSafeInteger(maxValueBytes) && maxValueBytes > 0 && maxValueBytes <= valueMax, 'Invalid KV value limit')
   const manifest = { schema, locales: [], inventory: {}, artifacts: {} }
   const packs = new Map()
@@ -279,7 +293,15 @@ export async function compile({ records, missing }, maxValueBytes = valueMax) {
   const value = canonical(manifest)
   const release = await digest(value)
   assert(bytes(value) <= maxValueBytes, 'Oversized manifest')
-  const objects = [...artifacts, { key: 'manifest', value }].map(object => ({ ...object, key: `tr/v1/r/${release}/${object.key}` }))
+  const entries = [...artifacts, { key: 'manifest', value }]
+  if (profile === 'slice-2.4') {
+    const expected = new Set(['manifest', ...profiles[profile].flatMap(locale => [
+      locale + '/catalog', ...Object.keys(pilots).map(work => locale + '/work/' + work),
+    ])])
+    assert(entries.length === expected.size && entries.every(({ key }) => expected.delete(key)),
+      'Slice 2.4 requires exactly 13 objects: the manifest, three catalogs and nine pilot work packs')
+  }
+  const objects = entries.map(object => ({ ...object, key: `tr/v1/r/${release}/${object.key}` }))
   const pointer = { key: 'tr/v1/current', value: encode({ release }) }
   const batches = []
   let batch = []
@@ -426,10 +448,16 @@ async function main() {
   }
   assert(['extract', 'validate', 'build', 'publish'].includes(command) && values['source-dir'],
     'Use extract, validate, build or publish with --source-dir, or rollback with --release')
-  assert(['slice-2.2', 'synthetic'].includes(values.profile), 'Unknown profile')
+  assert(Object.hasOwn(profiles, values.profile), 'Unknown profile')
+  const requiredLocales = profiles[values.profile]
+  const hasLocale = values.locale !== undefined
   assert(['bundled', 'none'].includes(values.editorial), 'Unknown editorial source')
-  assert(!values.locale || targetLocales.includes(values.locale), 'Unknown target locale')
-  assert(command !== 'publish' || values.profile === 'slice-2.2', 'Publishing requires the complete Slice 2.2 profile')
+  assert(!hasLocale || targetLocales.includes(values.locale), 'Unknown target locale')
+  assert(command !== 'publish' || requiredLocales, 'Publishing requires a complete release profile')
+  assert(!requiredLocales || values.editorial === 'bundled', 'A complete release profile requires bundled editorial')
+  assert(!requiredLocales || !hasLocale || requiredLocales.includes(values.locale), 'Target locale is not part of ' + profileName(values.profile))
+  assert(values.profile !== 'slice-2.4' || !hasLocale || !['build', 'publish'].includes(command),
+    '--locale is not allowed for slice-2.4 build or publish')
   const sourceDir = resolve(values['source-dir'])
   const dir = values.out && resolve(values.out)
   assert(!dir || (dir !== sourceDir && !dir.startsWith(sourceDir + '/')), 'Output must be outside the immutable source capture')
@@ -448,7 +476,7 @@ async function main() {
     return
   }
   assert(dir || (command === 'publish' && values['dry-run']), 'Supply --out')
-  const compiled = await compile(result)
+  const compiled = await compile(result, undefined, values.profile)
   const deltas = values['previous-manifest'] ? manifestDeltas(await json(values['previous-manifest'], valueMax), compiled.manifest) : null
   if (dir) await writeBuild(dir, compiled)
   if (command === 'publish' && !values['dry-run']) await publish(compiled, values)

@@ -121,12 +121,27 @@ test('primitives render GlideMenu, Collapsible, ThinkingTrace, ActionCard, Answe
   assert.match(dock, /这集最精彩的地方在哪？/)
 })
 
-test('English controls have localized accessible names and action labels', async () => {
+test('reader controls have localized accessible names and action labels', async () => {
   const { ReaderProvider } = await vite.ssrLoadModule('/src/features/i18n/provider.tsx')
-  const { englishChrome } = await import('./chrome-assertion.mjs')
+  const { localizedChrome } = await import('./chrome-assertion.mjs')
   const node = createElement(ui.CopyButton, { text: '原文' })
-  const html = renderToStaticMarkup(createElement(ReaderProvider, { view: { locale: 'en', localized: true } }, node))
-  assert.match(englishChrome(html), /Copy content/)
-  const chinese = renderToStaticMarkup(createElement(ReaderProvider, { view: { locale: 'zh', localized: true } }, node))
-  assert.match(chinese, /复制内容/)
+  for (const [locale, label] of [['en', 'Copy content'], ['zh', '复制内容'], ['ja', '内容をコピー'], ['ko', '내용 복사']]) {
+    const html = renderToStaticMarkup(createElement(ReaderProvider, { view: { locale, localized: true } }, node))
+    assert.ok(localizedChrome(html, locale).includes(label))
+    assert.ok(html.includes('aria-label="' + label + '"'))
+  }
+})
+
+test('verified originals inherit the language of the nearest source wrapper', async () => {
+  const { ReaderProvider } = await vite.ssrLoadModule('/src/features/i18n/provider.tsx')
+  const { FieldText, SourceText } = await vite.ssrLoadModule('/src/features/global/reader-view.tsx')
+  for (const [locale, outerLang, text] of [['ja', 'en', '原典の箇所'], ['en', 'ja', 'Original passage']]) {
+    const view = { locale, localized: true }
+    const owner = { _i18n: { fields: { '/locator': { state: 'original', lang: locale } } } }
+    const field = createElement(FieldText, { owner, field: 'locator' }, text)
+    const render = node => renderToStaticMarkup(createElement(ReaderProvider, { view }, node))
+    assert.equal(render(field), text)
+    assert.equal(render(createElement(SourceText, { lang: outerLang }, field)),
+      `<span lang="${outerLang}" data-source-text=""><span lang="${locale}" data-source-text="">${text}</span></span>`)
+  }
 })

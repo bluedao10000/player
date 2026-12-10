@@ -506,7 +506,7 @@ export type MessageArgs = {
   'billing.credits2': undefined
   'billing.freeResetsMonthly': undefined
   'billing.30DaysLeading': undefined
-  'billing.buy': undefined
+  'billing.buy': { plan: string }
   'billing.creditsFor30DaysPayOnceWithNoAutomatic': undefined
   'billing.openingAlipay': undefined
   'billing.payWithAlipayTrailing': undefined

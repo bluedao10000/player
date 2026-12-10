@@ -46,12 +46,12 @@ type LandingOptions = {
   translations?: TranslationService
 }
 
-function sourceAttrs(owner: unknown, field: string) {
-  const attrs = fieldAttributes(owner, field)
+function sourceAttrs(view: ReaderView, owner: unknown, field: string) {
+  const attrs = fieldAttributes(owner, field, view.locale)
   return attrs.lang ? ` lang="${escape(attrs.lang)}" data-source-text=""` : ''
 }
-function sourceText(value: string, owner?: unknown, field = '') {
-  const attrs = sourceAttrs(owner, field)
+function sourceText(view: ReaderView, value: string, owner?: unknown, field = '') {
+  const attrs = sourceAttrs(view, owner, field)
   return attrs ? `<span${attrs}>${escape(value)}</span>` : escape(value)
 }
 
@@ -60,7 +60,7 @@ function sourceText(value: string, owner?: unknown, field = '') {
 function publicWorkBody(world: WorldOverview, selected: WorkSelection, detail: SceneDetail | undefined, view: ReaderView) {
   const { t } = messagesFor(view.locale)
   const href = (path: string) => escape(displayHref(path, view))
-  const source = sourceText
+  const source = sourceText.bind(undefined, view)
   const { work } = world
   const chapters = readableChapters(world)
   const opening = workOpening(world)
@@ -80,7 +80,7 @@ function publicWorkBody(world: WorldOverview, selected: WorkSelection, detail: S
     const caption = view.overlay
       ? [scene.image_caption && source(scene.image_caption, scene, 'image_caption'), scene.image_credit && source(scene.image_credit, scene, 'image_credit')].filter(Boolean).join(' · ')
       : joinedCaption && source(joinedCaption, undefined, 'image_caption')
-    const figure = sceneImage && distinctArtwork(sceneImage, hero) ? `<noscript><figure><img src="${escape(imageVariant(sceneImage, 640))}" loading="lazy" width="640" height="360" ${sourceAttrs(scene, scene.image_caption ? "image_caption" : "place")} alt="${escape(scene.image_caption || scene.place)}">${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure></noscript>` : ''
+    const figure = sceneImage && distinctArtwork(sceneImage, hero) ? `<noscript><figure><img src="${escape(imageVariant(sceneImage, 640))}" loading="lazy" width="640" height="360" ${sourceAttrs(view, scene, scene.image_caption ? "image_caption" : "place")} alt="${escape(scene.image_caption || scene.place)}">${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure></noscript>` : ''
     slice = `<section><h2>${selected.scene ? t('landing.currentScene') : t('landing.opening')}</h2><a href="${href(scene.href)}">${figure}${source(scene.title, scene, 'title')}</a><p>${source(scene.place, scene, 'place')}</p>${detail?.scene.text ? `<p>${source(detail.scene.text, detail.scene, 'text')}</p>` : ''}</section>`
   }
   function directory(label: string, entries: Card[]) {
@@ -122,7 +122,7 @@ async function documentPage(
   const sourceBackedDetail = page?.kind === 'work' || page?.kind === 'detail'
   const coverage = sourceBackedDetail ? { title, description, ...routeCoverage } : routeCoverage
   const localized = view.localized && page ? pageMetadata(view, page, coverage, url.origin) : undefined
-  const source = sourceText
+  const source = sourceText.bind(undefined, view)
   const contentTitle = localized && page && (page.kind === 'work' || page.kind === 'detail') ? source(title, fields?.title, "title")
     : escape(localized ? (page?.kind === 'home' ? t('page.home.title') : title) : title)
   const contentDescription = localized ? localized.description : (description || title)
@@ -263,7 +263,7 @@ export async function landing(url: URL, {
             [...new Set([...b.anchors.slice(1), "reading-" + b.key])].filter(a => a !== (b.anchors[0] ?? "reading-" + b.key))
               .map((a) => `<span id="${escape(a)}"></span>`)
               .join('') +
-            `<p id="${escape(b.anchors[0] || 'reading-' + b.key)}">${view.localized ? sourceText(b.text, b, "text") : escape(b.text)}</p>`,
+            `<p id="${escape(b.anchors[0] || 'reading-' + b.key)}">${view.localized ? sourceText(view, b.text, b, "text") : escape(b.text)}</p>`,
         )
         .join('')
       const story = catalog.find(entry => entry.slug === p.chapter.slug && work === 'tidepost')
@@ -271,10 +271,10 @@ export async function landing(url: URL, {
       const editorial = view.localized && story && next ? (() => {
         const value = editorialValue(p._folio_editorial, 'editorial/story/' + story.slug, story)
         const linked = editorialValue(p._folio_editorial, 'editorial/story/' + next.slug, next)
-        return `<section id="scene"><p>${sourceText(value.location, value, 'location')}</p><p>${sourceText(value.scene, value, 'scene')}</p><a href="${escape(displayHref('/play/' + value.slug, view))}">${escape(t('editorial.startTheStory'))}</a></section><p><a href="${escape(displayHref('/story/' + linked.slug, view))}">${sourceText(linked.title, linked, 'title')}</a></p>`
+        return `<section id="scene"><p>${sourceText(view, value.location, value, 'location')}</p><p>${sourceText(view, value.scene, value, 'scene')}</p><a href="${escape(displayHref('/play/' + value.slug, view))}">${escape(t('editorial.startTheStory'))}</a></section><p><a href="${escape(displayHref('/story/' + linked.slug, view))}">${sourceText(view, linked.title, linked, 'title')}</a></p>`
       })() : ''
       const locators = view.overlay ? originalLocators(p.attribution).map(item =>
-        `<p><a href="${escape(item.uri)}">${sourceText(item.locator, item, 'locator')}</a></p>`).join('') : ''
+        `<p><a href="${escape(item.uri)}">${sourceText(view, item.locator, item, 'locator')}</a></p>`).join('') : ''
       const reviewed = coverageFor(p)
       return await page(
         path,
@@ -294,9 +294,9 @@ export async function landing(url: URL, {
       const reviewed = coverageFor(p)
       const editorial = view.localized && p.character.href === '/character/mio' ? (() => {
         const details = editorialValue(p._folio_editorial, 'editorial/shared/mio', mio)
-        return `<blockquote>${sourceText(details.quote, details, 'quote')}</blockquote><section id="relationships">${authoredPeople.filter(person => person.id !== 'mio').map(person => {
+        return `<blockquote>${sourceText(view, details.quote, details, 'quote')}</blockquote><section id="relationships">${authoredPeople.filter(person => person.id !== 'mio').map(person => {
           const value = editorialValue(p._folio_editorial, 'editorial/person/' + person.id, person)
-          return `<article id="${person.id}"><h2>${sourceText(value.name, value, 'name')}</h2><p>${sourceText(details.connections[person.id as keyof typeof mio.connections], details.connections, person.id)}</p></article>`
+          return `<article id="${person.id}"><h2>${sourceText(view, value.name, value, 'name')}</h2><p>${sourceText(view, details.connections[person.id as keyof typeof mio.connections], details.connections, person.id)}</p></article>`
         }).join('')}</section>`
       })() : ''
       return await page(

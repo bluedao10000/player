@@ -231,7 +231,8 @@ export function DirectoryPage({
   const { groups, options } = page
   const isCast = kind === 'characters',
     isWorks = kind === 'works'
-  const { localized } = useReaderView()
+  const view = useReaderView()
+  const { localized } = view
   const count = groups.reduce(
     (n, g) =>
       n + (isWorks ? 1 : isCast ? g.portraits.length : g.stories.length),
@@ -260,7 +261,7 @@ export function DirectoryPage({
               <option value="">{copy('discover.allWorks')}</option>
               {options.map((w) => {
                 const showEdition = w.edition && (!localized || fieldLanguage(w, 'title') === fieldLanguage(w, 'edition'))
-                return <option {...fieldAttributes(w, 'title', localized)} key={w.slug} value={w.slug}>
+                return <option {...fieldAttributes(w, 'title', view.localized && view.locale)} key={w.slug} value={w.slug}>
                   {showEdition ? w.title + ' · ' + w.edition : w.title}
                 </option>
               })}

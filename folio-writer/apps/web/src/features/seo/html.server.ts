@@ -19,6 +19,6 @@ export function htmlMetadata(meta: ReturnType<typeof pageMetadata>) {
 export function htmlLanguageForm(view: ReaderView, next: string) {
   const { t } = messagesFor(view.locale)
   return `<form class="reader-languages" method="post" aria-label="${escapeHtml(t('nav.language'))}"><input type="hidden" name="next" value="${escapeHtml(next)}">${publishedLocales().map(({ id: locale, tag, nativeName }) => {
-    return `<button name="to" value="${locale}" lang="${tag}"${locale === view.locale ? ' aria-current="true"' : ''}>${escapeHtml(nativeName)}</button>`
+    return `<button type="submit" name="to" value="${locale}" lang="${tag}"${locale === view.locale ? ' aria-current="true"' : ''}>${escapeHtml(nativeName)}</button>`
   }).join('')}</form>`
 }

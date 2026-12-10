@@ -75,7 +75,7 @@ export async function translationFixture({ listings, works, locales = ['en', 'ja
     binding: { async get(key) { return map.get(key) ?? null } }, close: () => rm(dir, { recursive: true, force: true }) }
 }
 
-export function pilotSources() {
+export function pilotSources(locales = ['en']) {
   const dimensions = [
     ['apothecary-diaries-s3-2026', 9, 9, 3, 9],
     ['cowboy-bebop-tv', 10, 10, 8, 9],
@@ -127,7 +127,7 @@ export function pilotSources() {
     home.push({ ...work, scene_previews: [] })
     discovery.push({ ...work, chapters: [], characters: [], scene: null })
   }
-  return { listings: { home: { items: home }, discovery: { items: discovery } }, works: worlds, locales: ['en'] }
+  return { listings: { home: { items: home }, discovery: { items: discovery } }, works: worlds, locales }
 }
 
 export function syntheticSources() {

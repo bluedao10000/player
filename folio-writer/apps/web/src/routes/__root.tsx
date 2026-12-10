@@ -1,4 +1,4 @@
-import { createRootRouteWithContext, HeadContent, Outlet, useRouterState } from '@tanstack/react-router'
+import { createRootRouteWithContext, Outlet, useRouterState } from '@tanstack/react-router'
 import '../features/post/post.css'
 import { Document } from '../lib/document'
 import { brandMark } from '../lib/brand'
@@ -6,6 +6,7 @@ import { imageUrl } from '../lib/images'
 import { readerViewFor } from '../features/global/route-view'
 import { messagesFor } from '../features/i18n/catalog'
 import { ReaderProvider } from '../features/i18n/provider'
+import { ReaderHead } from '../features/seo/reader-head'
 import type { ReaderView } from '../features/i18n/registry'
 
 export type ReaderRouterContext = { localeRouting: boolean; view: ReaderView; overlay?: boolean }
@@ -39,5 +40,5 @@ export const Route = createRootRouteWithContext<ReaderRouterContext>()({
   pendingComponent: () => <ReaderStatus message="status.loading" />,
   errorComponent: () => <ReaderStatus message="status.unavailable" />,
   notFoundComponent: () => <ReaderStatus message="status.missing" />,
-  component: () => <ReaderProvider view={Route.useRouteContext().view}><HeadContent /><Outlet /></ReaderProvider>,
+  component: () => <ReaderProvider view={Route.useRouteContext().view}><ReaderHead /><Outlet /></ReaderProvider>,
 })

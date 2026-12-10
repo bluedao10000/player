@@ -266,7 +266,7 @@ export function ReadingBlocks({
   blocks: ReadingBlock[]
   illustrations?: EpisodeIllustration[]
 }) {
-  const { localized } = useReaderView()
+  const view = useReaderView()
   return (
     <div id="prose" className="prose">
       {blocks.map((block) => (
@@ -289,7 +289,7 @@ export function ReadingBlocks({
                 <ResponsiveArtwork
                   reference={pic.image}
                   sizes="auto, min(calc(100vw - 32px), 690px)"
-                  {...fieldAttributes(pic, "name", localized)} alt={pic.name}
+                  {...fieldAttributes(pic, "name", view.localized && view.locale)} alt={pic.name}
                   width="1536"
                   height="1024"
                   loading="lazy"

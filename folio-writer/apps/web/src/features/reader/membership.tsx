@@ -262,7 +262,7 @@ export function Membership({ readerId }: { readerId: string }) {
                                   setSelected(p)
                                   setIssue('')
                                 }}
-                              >{copy('billing.buy')}{' '}{names[p.id]}
+                              >{copy('billing.buy', { plan: names[p.id] })}
                               </button>
                             )}
                         </li>

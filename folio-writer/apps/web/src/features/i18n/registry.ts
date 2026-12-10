@@ -16,8 +16,8 @@ type LocaleMeta<L extends AppLocale> = {
 export const registry = {
   en: { id: 'en', tag: 'en', ogLocale: 'en_US', nativeName: 'English', ranges: ['en'], published: true },
   zh: { id: 'zh', tag: 'zh-CN', ogLocale: 'zh_CN', nativeName: '简体中文', ranges: ['zh', 'zh-CN', 'zh-SG', 'zh-Hans'], published: true },
-  ja: { id: 'ja', tag: 'ja', ogLocale: 'ja_JP', nativeName: '日本語', ranges: ['ja'], published: false },
-  ko: { id: 'ko', tag: 'ko', ogLocale: 'ko_KR', nativeName: '한국어', ranges: ['ko'], published: false },
+  ja: { id: 'ja', tag: 'ja', ogLocale: 'ja_JP', nativeName: '日本語', ranges: ['ja'], published: true },
+  ko: { id: 'ko', tag: 'ko', ogLocale: 'ko_KR', nativeName: '한국어', ranges: ['ko'], published: true },
 } as const satisfies { [L in AppLocale]: LocaleMeta<L> }
 
 export type PublishedLocale = { [L in AppLocale]: (typeof registry)[L]['published'] extends true ? L : never }[AppLocale]

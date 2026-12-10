@@ -284,45 +284,57 @@ test('the home loader renders chapter labels from a legacy domestic payload', as
 test('reviewed and original public pages share reciprocal alternate metadata on both delivery paths', async t => {
   const { createElement } = await import('react')
   const { renderToStaticMarkup } = await import('react-dom/server')
-  const { createRouter, createRootRoute, createMemoryHistory, HeadContent, RouterProvider } = await import('@tanstack/react-router')
+  const { createRouter, createRootRoute, createMemoryHistory, RouterProvider } = await import('@tanstack/react-router')
   const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
     server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } })
   t.after(() => vite.close())
   const { sourceCoverage, pageMetadata, metadataHead } = await vite.ssrLoadModule('/src/features/seo/metadata.ts')
+  const { ReaderHead } = await vite.ssrLoadModule('/src/features/seo/reader-head.tsx')
   const { workHead } = await vite.ssrLoadModule('/src/features/seo/world.ts')
   const { landing } = await vite.ssrLoadModule('/src/features/seo/landing.server.ts')
   const origin = 'https://reader.example'
   const page = { kind: 'home' }
   const work = { slug: 'tidepost', title: '潮汐邮局', href: '/work/tidepost', intro: '港口' }
   t.mock.method(globalThis, 'fetch', async () => Response.json({ items: [] }))
-  for (const coverage of [sourceCoverage, { ...sourceCoverage, reviewedLocales: ['en'] }]) {
-    for (const [locale, alternateOg] of [['en', 'zh_CN'], ['zh', 'en_US']]) {
+  const { parse } = await import('parse5')
+  const { readerLocales } = await import('./chrome-assertion.mjs')
+  const locales = Object.keys(readerLocales)
+  const headElements = html => {
+    const head = parse(html).childNodes.find(node => node.tagName === 'html').childNodes.find(node => node.tagName === 'head')
+    return head.childNodes.map(node => Object.fromEntries((node.attrs ?? []).map(({ name, value }) => [name, value])))
+  }
+  for (const reviewed of [[], ['en'], ['ja'], ['en', 'ko'], ['en', 'ja', 'ko']]) {
+    const coverage = { ...sourceCoverage, reviewedLocales: reviewed }
+    for (const [locale, { og }] of Object.entries(readerLocales)) {
       const view = { locale, localized: true }
+      const eligible = locales.filter(id => id === 'zh' || reviewed.includes(id))
+      const indexable = eligible.includes(locale)
+      const alternate = indexable && eligible.length > 1 ? eligible : []
+      const pairs = suffix => alternate.map(id => [readerLocales[id].hreflang, origin + '/' + id + suffix])
+      const homeLinks = pairs('/')
+      if (alternate.includes('en')) homeLinks.push(['x-default', origin + '/en/'])
+      const peerOg = alternate.filter(id => id !== locale).map(id => readerLocales[id].og)
       const assertHead = html => {
-        if (coverage.reviewedLocales) {
-          assert.match(html, /hreflang="en"/i)
-          assert.match(html, /hreflang="zh-Hans"/i)
-          assert.match(html, /hreflang="x-default"/i)
-          assert.match(html, new RegExp(`property="og:locale:alternate" content="${alternateOg}"`))
-          assert.doesNotMatch(html, /noindex/)
-        } else {
-          assert.doesNotMatch(html, /hreflang=|og:locale:alternate/i)
-          assert.equal(html.includes('noindex,follow'), locale === 'en')
-        }
+        const tags = headElements(html)
+        assert.deepEqual(tags.filter(tag => tag.rel === 'canonical').map(tag => tag.href), [origin + '/' + locale + '/'])
+        assert.deepEqual(tags.filter(tag => tag.rel === 'alternate').map(tag => [tag.hreflang, tag.href]), homeLinks)
+        assert.deepEqual(tags.filter(tag => tag.property === 'og:locale').map(tag => tag.content), [og])
+        assert.deepEqual(tags.filter(tag => tag.property === 'og:locale:alternate').map(tag => tag.content), peerOg)
+        assert.equal(tags.some(tag => tag.name === 'robots' && tag.content === 'noindex,follow'), !indexable)
       }
       const url = new URL(`/${locale}/`, origin)
       assertHead(await (await landing(url, { page, view, coverage })).text())
       const routeTree = createRootRoute({
         head: () => metadataHead(pageMetadata(view, page, coverage, origin)),
-        component: () => createElement(HeadContent),
+        component: ReaderHead,
       })
       const router = createRouter({ routeTree, history: createMemoryHistory({ initialEntries: ['/'] }) })
       await router.load()
       assertHead(renderToStaticMarkup(createElement(RouterProvider, { router })))
       const entityHead = workHead({ work, characters: [], chapters: [], scenes: [] }, view, origin, coverage)
       assert.match(entityHead.meta.find(meta => meta.title).title, /^潮汐邮局 · Folio/)
-      assert.deepEqual(entityHead.links.filter(link => link.rel === 'alternate').map(link => [link.hrefLang, link.href]),
-        coverage.reviewedLocales ? [['en', origin + '/en/anime/tidepost'], ['zh-Hans', origin + '/zh/anime/tidepost']] : [])
+      assert.deepEqual(entityHead.meta.filter(meta => meta.property === 'og:locale:alternate').map(meta => meta.content), peerOg)
+      assert.deepEqual(entityHead.links.filter(link => link.rel === 'alternate').map(link => [link.hrefLang, link.href]), pairs('/anime/tidepost'))
     }
   }
 })

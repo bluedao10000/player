@@ -15,6 +15,14 @@ function checkMessageTypes() {
   defineCatalog({ ...bundles.en, extra: '' })
   // @ts-expect-error published locales must have a dictionary
   const invalid: Bundles = { ...bundles, en: null }
-  return invalid
+  // @ts-expect-error published Japanese must have a dictionary
+  const invalidJapanese: Bundles = { ...bundles, ja: null }
+  // @ts-expect-error published Korean must have a dictionary
+  const invalidKorean: Bundles = { ...bundles, ko: null }
+  // @ts-expect-error Japanese substitutions are required
+  messagesFor('ja').t('labels.episode')
+  // @ts-expect-error Korean substitutions must use the declared type
+  messagesFor('ko').t('shelf.itemCount', { count: '3' })
+  return [invalid, invalidJapanese, invalidKorean]
 }
 void checkMessageTypes

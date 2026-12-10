@@ -167,7 +167,7 @@ export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: Explorat
       const link = source && citationLink(source.card, linkTo)
       if (!source || !link) return []
       return [<sup key={id}>{' '}
-        <ReaderLink {...link} aria-label={copy('research.sourcesTrailing') + source.number + (locale === 'en' ? '' : ' · ' + source.card.title)}>[{source.number}]</ReaderLink>
+        <ReaderLink {...link} aria-label={copy('research.sourcesTrailing') + source.number + (locale === 'zh' ? ' · ' + source.card.title : '')}>[{source.number}]</ReaderLink>
       </sup>]
     })
   }
@@ -212,7 +212,7 @@ export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: Explorat
       {covered || item.sources.some(({ card }) => card.text === item.text)
         ? <p><SourceText>{item.text}</SourceText></p> : <p lang={answerLang}>{item.text}</p>}
       <div className="wc-item-citations">{item.sources.map(({ card, number, link }) =>
-        <ReaderLink key={card.id} {...link} title={locale === 'en' ? undefined : card.title} aria-label={locale === 'en' ? copy('research.viewSources') : copy('research.viewSource') + card.title}>
+        <ReaderLink key={card.id} {...link} title={locale === 'zh' ? card.title : undefined} aria-label={locale === 'zh' ? copy('research.viewSource') + card.title : copy('research.viewSources')}>
           <Icon name={card.kind === 'web' ? 'compass' : 'book'} size={12}/>{number} · {card.kind === 'web' ? webUrl(card.href)?.hostname : <SourceText>{card.title}</SourceText>}
         </ReaderLink>)}</div>
     </li>)}</ol>

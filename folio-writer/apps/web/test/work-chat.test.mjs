@@ -91,6 +91,32 @@ test('the composer follows work topics and the actual published episode ranges',
   assert.equal(scopeOf(model), '可聊第 1、3–4 集')
 })
 
+test('Japanese and Korean chat use reviewed topics or native starters and label their controls', async () => {
+  const { companionChapterLabel } = await vite.ssrLoadModule('/src/features/worlds/work-chat-data.ts')
+  const { AnswerContent } = await vite.ssrLoadModule('/src/features/worlds/answer-research.tsx')
+  const { ReaderProvider } = await vite.ssrLoadModule('/src/features/i18n/provider.tsx')
+  const source = '读到这里该注意什么？'
+  for (const [locale, reviewed, starter, chapterLabel, sources] of [
+    ['ja', 'この場面の伏線は何ですか？', 'この物語はどんな世界が舞台ですか？', 'この章について話す', '出典を見る'],
+    ['ko', '이 장면에 어떤 복선이 있나요?', '이 이야기는 어떤 세계를 배경으로 하나요?', '이 장에 대해 이야기하기', '출처 보기'],
+  ]) {
+    const owner = { companion_topics: [source, reviewed], _i18n: { locale, fields: {
+      '/companion_topics/0': { state: 'fallback', lang: 'zh-CN' }, '/companion_topics/1': { state: 'reviewed', lang: locale },
+    } } }
+    assert.deepEqual(companionTopics('work', owner, undefined, locale), [reviewed])
+    assert.equal(companionTopics('work', { companion_topics: [source] }, undefined, locale)[0], starter)
+    assert.equal(companionTopics('work', { ...owner, _i18n: { ...owner._i18n, locale: 'en' } }, undefined, locale)[0], starter)
+    assert.deepEqual(companionChapterLabel({ origin: 'original' }, { title: source, label: '' }, locale), { prefix: chapterLabel })
+    const card = { id: 'local', kind: 'evidence', href: '/work/tidepost/chapter/night-courier', title: source, text: source }
+    const turn = { status: 'completed', answer: reviewed, cards: [card],
+      artifact: { kind: 'answer', title: reviewed, items: [{ label: reviewed, text: reviewed, cardIds: [card.id] }] } }
+    const markup = renderToStaticMarkup(createElement(ReaderProvider, { view: { locale, localized: true } },
+      createElement(AnswerContent, { turn, linkTo: href => href })))
+    assert.ok(markup.includes('aria-label="' + sources + '"'))
+    assert.doesNotMatch(markup, /(?:aria-label|title)="[^"]*读到这里/)
+  }
+})
+
 test('the first submission immediately replaces shortcuts with a reply composer and one message', async () => {
   const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
   const question = { id: 'first', chapter: 'asteroid-blues', scene: '', question: '两人去了哪里？' }
@@ -104,6 +130,25 @@ test('the first submission immediately replaces shortcuts with a reply composer 
     assert.doesNotMatch(html, /class="wc-shortcuts"|class="wc-welcome"/)
     assert.match(html, turns.length ? /正在翻小本本/ : /正在发送/)
     assert.doesNotMatch(html, /思路与查证/)
+  }
+})
+
+test('native chat questions and session titles render without a Chinese source tag', async () => {
+  const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
+  const { ReaderProvider } = await vite.ssrLoadModule('/src/features/i18n/provider.tsx')
+  for (const locale of ['ja', 'ko']) {
+    const [starter] = companionTopics('work', bebop.overview.work, undefined, locale)
+    const question = { id: 'first', question: starter }
+    const turn = { ...question, status: 'running', answer: '', cards: [] }
+    const props = { world: bebop.overview, linkTo: href => href, signedIn: true, loading: false,
+      controls: { draft: '', mode: 'sending', busy: true, error: '' }, activeSessionTitle: starter }
+    for (const [readerLocale, turns, pending] of [[locale, [], question], ['en', [turn], undefined]]) {
+      const html = renderToStaticMarkup(createElement(ReaderProvider, { view: { locale: readerLocale, localized: true } },
+        createElement(WorkChat, { ...props, turns, pending })))
+      const questionText = '<span lang="" data-source-text="">' + starter + '</span>'
+      assert.equal(html.match(/<p class="wc-user"[^>]*>(.*?)<\/p>/)?.[1], questionText)
+      assert.ok(html.includes('<span class="wc-tab"><span>' + questionText + '</span></span>'))
+    }
   }
 })
 
@@ -401,7 +446,8 @@ test('completed work chat preserves citation identity and applies the language o
   assert.match(english, /class="wc-open-research"[^>]*aria-label="View sources"/)
   assert.match(englishChrome(english), /Key points/)
   assert.deepEqual(textLanguages(english, 'Key points'), ['en'])
-  for (const text of [question, itemLabel, citation.title]) {
+  assert.deepEqual(textLanguages(english, question), ['', ''])
+  for (const text of [itemLabel, citation.title]) {
     const languages = textLanguages(english, text)
     assert.ok(languages.length)
     assert.ok(languages.every(lang => lang === 'zh-CN'), text)

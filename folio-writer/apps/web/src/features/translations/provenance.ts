@@ -1,6 +1,6 @@
 import type { Localized, TranslationMeta } from '@anime/shared/translation-types'
 import type { KnowledgeServer } from '@anime/shared/knowledge'
-import { isAppLocale, type AppLocale, type ReaderView } from '../i18n/registry'
+import { isAppLocale, registry, type AppLocale, type ReaderView } from '../i18n/registry'
 import type { Coverage } from '../seo/metadata'
 
 export function knowledgeView(view?: ReaderView): KnowledgeServer | undefined {
@@ -31,10 +31,13 @@ export const fieldSourceLanguage = (owner: unknown, field: string) => {
 
 export const hasOriginalLanguage = (owner: unknown, field: string) => fieldSourceLanguage(owner, field) !== 'zh-CN'
 
-export function fieldAttributes(owner: unknown, field: string, localized = true) {
-  if (!localized) return {}
+export function fieldAttributes(owner: unknown, field: string, locale: AppLocale | false, inheritedLang?: string) {
+  if (!locale) return {}
+  const parentLang = inheritedLang ?? registry[locale].tag
   const fieldData = fieldMeta(owner)?.fields['/' + field]
-  return fieldData?.state === 'reviewed' ? {} : { lang: fieldData?.lang ?? 'zh-CN', 'data-source-text': '' }
+  if (fieldData?.state === 'reviewed') return fieldData.lang === parentLang ? {} : { lang: fieldData.lang }
+  if (fieldData?.state === 'original' && fieldData.lang === parentLang) return {}
+  return { lang: fieldData?.lang ?? 'zh-CN', 'data-source-text': '' }
 }
 
 export function projectFields(...sources: [unknown, Record<string, string>][]): Localized {

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { createServer as httpServer } from 'node:http'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
+import { assertMobileSwitcher, readerLocales } from './chrome-assertion.mjs'
 
 const canonical = 'https://reader.example'
 const paths = ['/', '/works', '/work/tidepost', '/story/night-courier', '/work/tidepost/chapter/night-courier']
@@ -51,21 +52,21 @@ try {
   assert.equal(china.status, 200)
   assert.deepEqual([...(await china.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]),
     ['/zh/', '/zh/works', '/zh/anime/tidepost', '/zh/anime/tidepost/chapter/night-courier'].map(path => canonical + path))
-  const english = await get('/en/sitemap.xml')
-  assert.equal(english.status, 200)
-  const englishXml = await english.text()
-  assert.match(englishXml, /<urlset/)
-  assert.doesNotMatch(englishXml, /<loc>/)
-  assert.equal((await get('/ja/sitemap.xml')).status, 404)
-  assert.equal((await get('/ko/sitemap.xml')).status, 404)
+  for (const locale of ['en', 'ja', 'ko']) {
+    const sitemap = await get('/' + locale + '/sitemap.xml')
+    assert.equal(sitemap.status, 200)
+    const xml = await sitemap.text()
+    assert.match(xml, /<urlset/)
+    assert.doesNotMatch(xml, /<loc>/)
+  }
   assert.equal((await get('/zh/sitemap.xml', 'POST')).status, 405)
-  assert.equal(sitemapRequests, 3)
+  assert.equal(sitemapRequests, 5)
   const head = await get('/zh/sitemap.xml', 'HEAD')
   assert.equal(head.status, 200)
   assert.equal(head.headers.get('Content-Type'), china.headers.get('Content-Type'))
   assert.equal(await head.text(), '')
   brokenSitemap = true
-  for (const path of ['/sitemap.xml', '/zh/sitemap.xml', '/en/sitemap.xml']) {
+  for (const path of ['/sitemap.xml', '/zh/sitemap.xml', '/en/sitemap.xml', '/ja/sitemap.xml', '/ko/sitemap.xml']) {
     const unavailable = await get(path)
     assert.equal(unavailable.status, 503, path)
     assert.equal(unavailable.headers.get('Retry-After'), '60')
@@ -80,11 +81,14 @@ try {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
   const page = await context.newPage()
   await page.route('**/*', route => route.request().url().startsWith(origin + '/') ? route.continue() : route.abort())
-  for (const [from, to, lang, query] of [['en', 'zh', 'zh-CN', '?x=%2f&x=+'], ['zh', 'en', 'en', '?']]) {
+  for (const [from, to, query] of [
+    ['en', 'zh', '?x=%2f&x=+'], ['zh', 'ja', '?'], ['ja', 'ko', '?x=%2f&x=%2F&x=+'], ['ko', 'en', '?'],
+  ]) {
     const next = `/${from}/me${query}`
     const navigation = await page.goto(origin + next + '#account')
     assert.equal(navigation.status(), 200)
     const form = page.locator('header.mast form.reader-languages')
+    await assertMobileSwitcher(form, from)
     assert.equal(await form.getAttribute('action'), null)
     assert.equal(await form.locator('[name=next]').getAttribute('value'), next)
     const posted = page.waitForResponse(response => response.request().method() === 'POST')
@@ -93,10 +97,10 @@ try {
     assert.equal(switched.status(), 303)
     assert.equal(switched.headers().location, `/${to}/me${query}`)
     await page.waitForURL(origin + `/${to}/me${query}#account`)
-    assert.equal(await page.locator('html').getAttribute('lang'), lang)
+    assert.equal(await page.locator('html').getAttribute('lang'), readerLocales[to].tag)
   }
   await context.close()
-  console.log('Localized Start passed sitemap policy and both native raw-query switches in mobile Chrome.')
+  console.log('Localized Start passed sitemap policy and four native raw-query switches in mobile Chrome.')
 } finally {
   await browser?.close()
   await vite?.close()

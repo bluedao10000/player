@@ -100,5 +100,8 @@ test('localized analytics routes retain enumerated origin IDs without private su
   assert.deepEqual(analyticsPage('/en/anime/tidepost/chapter/last-ferry?q=%E7%A7%98%E5%AF%86#passage-example'), original)
   assert.deepEqual(original, { page_type: 'chapter', work_id: 'tidepost', content_id: 'last-ferry' })
   assert.deepEqual(analyticsPage('/zh/account?email=fixture#private'), { page_type: 'me', work_id: '', content_id: '' })
-  assert.equal(analyticsPage('/ja/works'), undefined)
+  for (const locale of ['ja', 'ko']) {
+    assert.deepEqual(analyticsPage('/' + locale + '/works?session=private#reading-1'), analyticsPage('/works'))
+  }
+  assert.equal(analyticsPage('/xx/works'), undefined)
 })

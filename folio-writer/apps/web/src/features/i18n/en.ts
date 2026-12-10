@@ -505,7 +505,7 @@ export const en = defineCatalog({
   'billing.credits2': "credits ·",
   'billing.freeResetsMonthly': "Free · resets monthly",
   'billing.30DaysLeading': " / 30 days",
-  'billing.buy': "Buy",
+  'billing.buy': ({ plan }) => `Buy ${plan}`,
   'billing.creditsFor30DaysPayOnceWithNoAutomatic': "credits for 30 days. Pay once with no automatic renewal.",
   'billing.openingAlipay': "Opening Alipay…",
   'billing.payWithAlipayTrailing': "Pay with Alipay ",
