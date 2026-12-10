@@ -34,6 +34,7 @@ type service struct {
 	wallet         walletConfig
 	sepoliaSandbox bool
 	payments       *payment.Engine
+	paypal         *payment.PayPal
 	mailReady      func() bool
 	sendCode       func(context.Context, string, string) error
 }
@@ -44,7 +45,7 @@ func Routes(r *gin.Engine, db *pgxpool.Pool, runtime ...*ExplorationRuntime) {
 }
 
 func RoutesWithAgents(r *gin.Engine, db *pgxpool.Pool, agents config.AgentSettings, runtime ...*ExplorationRuntime) {
-	s := service{db: db, agents: agents, payments: payment.New(db), mailReady: mailer.MailConfigured, sendCode: mailer.SendLoginCode}
+	s := service{db: db, agents: agents, payments: payment.New(db), paypal: payment.NewPayPal(db, nil), mailReady: mailer.MailConfigured, sendCode: mailer.SendLoginCode}
 	if google := mailer.GoogleConfiguration(); google != nil {
 		s.google = google
 	}

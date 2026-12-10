@@ -125,6 +125,7 @@ var (
 	GlobalState        = libraryQueries["GlobalState"]
 	SaveGlobalBookmark = libraryQueries["SaveGlobalBookmark"]
 	HasBookmark        = libraryQueries["HasBookmark"]
+	SetPayPalSandbox   = libraryQueries["SetPayPalSandbox"]
 )
 
 //go:embed native.queries

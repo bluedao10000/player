@@ -28,8 +28,8 @@ async function dispatch(request: ServerRequest): Promise<Response> {
     return post ? billingNotification(request) : allowed('POST')
   if (pathname.startsWith(readerAuthPrefix)) {
     const path = pathname.slice(readerAuthPrefix.length)
-    const rawPath = request.runtime?.node?.req.url?.split('?', 1)[0] ?? pathname
-    return request.method === 'GET' || post ? authRequest(request, path, rawPath) : allowed('GET, POST')
+    const rawPath = request.runtime?.node?.req.url ?? pathname
+    return path === 'paypal/webhook' || request.method === 'GET' || post ? authRequest(request, path, rawPath) : allowed('GET, POST')
   }
   if (pathname.startsWith('/ios-account/'))
     return request.method === 'GET' || post

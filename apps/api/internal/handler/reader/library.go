@@ -21,7 +21,9 @@ func (s service) state(c *gin.Context) {
 	var result json.RawMessage
 	var err error
 	if account.Global(ctx) {
-		err = s.db.QueryRow(ctx, queries.GlobalState, id, account.GlobalChain(ctx)).Scan(&result)
+		err = account.WithGlobalView(ctx, s.db, func(tx pgx.Tx) error {
+			return tx.QueryRow(ctx, queries.GlobalState, id, account.GlobalChain(ctx)).Scan(&result)
+		})
 	} else {
 		result, err = library.State(ctx, s.db, id, os.Getenv("WECHAT_IOS_APP_ID"), os.Getenv("WECHAT_APP_ID"))
 	}

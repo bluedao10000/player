@@ -22,6 +22,9 @@ func SaveBookmark(ctx context.Context, tx pgx.Tx, id string, e model.Entry) erro
 	if _, err := tx.Exec(ctx, queries.LockReader, id); err != nil {
 		return err
 	}
+	if err := SetPayPalSandbox(ctx, tx); err != nil {
+		return err
+	}
 	return saveGlobalBookmark(ctx, tx, id, e)
 }
 
@@ -52,6 +55,11 @@ func ImportLibrary(ctx context.Context, db *pgxpool.Pool, id, choice string, boo
 		tag, err := tx.Exec(ctx, queries.ChooseImport, id, choice)
 		if err != nil || tag.RowsAffected() == 0 || choice == "skip" {
 			return err
+		}
+		if global {
+			if err := SetPayPalSandbox(ctx, tx); err != nil {
+				return err
+			}
 		}
 		for _, e := range bookmarks {
 			var err error

@@ -6,6 +6,10 @@ import (
 	"os"
 	"regexp"
 	"strings"
+
+	q "anime-agent/api/internal/repository/queries/reader"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type globalContextKey struct{}
@@ -28,11 +32,39 @@ func Global(ctx context.Context) bool {
 	return GlobalChain(ctx) != 0
 }
 
+type paypalSandboxKey struct{}
+
+func WithPayPalSandbox(ctx context.Context, enabled bool) context.Context {
+	return context.WithValue(ctx, paypalSandboxKey{}, enabled)
+}
+
+func SetPayPalSandbox(ctx context.Context, tx pgx.Tx) error {
+	setting := "off"
+	if enabled, _ := ctx.Value(paypalSandboxKey{}).(bool); enabled && Global(ctx) {
+		setting = "on"
+	}
+	_, err := tx.Exec(ctx, q.SetPayPalSandbox, setting)
+	return err
+}
+
+func WithGlobalView(ctx context.Context, db *pgxpool.Pool, read func(pgx.Tx) error) error {
+	return pgx.BeginTxFunc(ctx, db, pgx.TxOptions{AccessMode: pgx.ReadOnly}, func(tx pgx.Tx) error {
+		if err := SetPayPalSandbox(ctx, tx); err != nil {
+			return err
+		}
+		return read(tx)
+	})
+}
+
 func GlobalOrigin() *url.URL {
 	raw := os.Getenv("GLOBAL_SITE_URL")
 	if raw == "" {
 		raw = os.Getenv("SITE_URL")
 	}
+	return ParseGlobalOrigin(raw)
+}
+
+func ParseGlobalOrigin(raw string) *url.URL {
 	origin, err := url.Parse(raw)
 	if err != nil || origin.Scheme != "https" || origin.Hostname() == "" || origin.User != nil ||
 		(origin.EscapedPath() != "" && origin.EscapedPath() != "/") || origin.RawQuery != "" ||

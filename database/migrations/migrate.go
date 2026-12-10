@@ -85,6 +85,9 @@ var explorationResponseLocaleSchema string
 //go:embed 090_global_reader.sql
 var globalReaderSchema string
 
+//go:embed 091_paypal_payments.sql
+var paypalPaymentsSchema string
+
 func executeSQL(statement string) func(*gorm.DB) error {
 	return func(tx *gorm.DB) error { return tx.Exec(statement).Error }
 }
@@ -151,6 +154,7 @@ func versions() []migration {
 		migration{"088.sql", executeSQL(readerPositionLanguagesSchema)},
 		migration{"089.sql", executeSQL(explorationResponseLocaleSchema)},
 		migration{"090.sql", executeSQL(globalReaderSchema)},
+		migration{"091.sql", executeSQL(paypalPaymentsSchema)},
 	)
 }
 

@@ -2,10 +2,10 @@ import { explorationRequestAllowed, explorationTurnEventsPath, explorationUpstre
 import { copyCounter } from '../analytics/umami.server'
 import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
 import { imageUrl } from '../../lib/images'
-import { readBody } from '../../lib/request-body.server'
+import { BodyTooLargeError, readBody, readBodyBytes } from '../../lib/request-body.server'
 import {
   globalActionOnly, globalReaderActionAllowed, globalReturnPath, globalVersion, globalVersionHeader,
-  googleCallbackPath, readerAuthAction, readerLocale, trustedGlobalRelay, validGoogleAuthorization,
+  googleCallbackPath, readerAuthAction, readerAuthPrefix, readerLocale, trustedGlobalRelay, validGoogleAuthorization,
 } from './auth-path.server'
 
 const hexToken = /^[a-f0-9]{64}$/
@@ -23,7 +23,58 @@ function globalCredential(request: Request, name: string) {
   return values.length === 1 && hexToken.test(value) ? value : null
 }
 
-export async function authRequest(request: Request, path: string, rawPathname?: string) {
+const paypalWebhook = 'paypal/webhook'
+const paypalWebhookLimit = 262_144
+const paypalSignatureHeaders = [
+  'PAYPAL-AUTH-ALGO', 'PAYPAL-CERT-URL', 'PAYPAL-TRANSMISSION-ID',
+  'PAYPAL-TRANSMISSION-SIG', 'PAYPAL-TRANSMISSION-TIME',
+]
+
+async function relayPayPalWebhook(request: Request, reply: (status: number, body?: BodyInit | null) => Response) {
+  const type = request.headers.get('content-type') ?? ''
+  const encoding = request.headers.get('content-encoding')?.toLowerCase()
+  if (!/^application\/json(?:\s*;\s*charset\s*=\s*(?:[\w-]+|"[\w-]+"))?$/i.test(type) ||
+    (encoding !== undefined && encoding !== 'identity')) return reply(415)
+  const length = request.headers.get('content-length')
+  if (length !== null) {
+    if (!/^\d+$/.test(length)) return reply(400)
+    if (Number(length) > paypalWebhookLimit) {
+      void request.body?.cancel().catch(() => {})
+      return reply(413)
+    }
+  }
+  const headers = new Headers({ 'Content-Type': type, 'X-Reader-Site-Context': 'global-v1' })
+  for (const name of paypalSignatureHeaders) {
+    const value = request.headers.get(name)
+    if (!value || Buffer.byteLength(value) > 4096 || /[,\x00-\x1f\x7f-\x9f]/.test(value)) return reply(400)
+    headers.set(name, value)
+  }
+
+  let body
+  try {
+    body = await readBodyBytes(request, paypalWebhookLimit)
+    const parsed: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(body))
+    if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) return reply(400)
+  } catch (error) {
+    return reply(error instanceof BodyTooLargeError ? 413 : 400)
+  }
+
+  try {
+    const upstream = await fetch(new URL('/api/v1/reader/paypal/webhook', serverKnowledgeApiUrl()), {
+      method: 'POST', headers, body, cache: 'no-store', redirect: 'manual',
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(20_000)]),
+    })
+    if (upstream.status >= 300 && upstream.status < 400) {
+      void upstream.body?.cancel().catch(() => {})
+      return reply(502)
+    }
+    return reply(upstream.status, upstream.body)
+  } catch {
+    return reply(503)
+  }
+}
+
+export async function authRequest(request: Request, path: string, rawTarget?: string) {
   const headers = new Headers({
     'Cache-Control': 'private, no-store',
     'X-Robots-Tag': 'noindex',
@@ -33,10 +84,20 @@ export async function authRequest(request: Request, path: string, rawPathname?: 
   const reply = (status: number, body: BodyInit | null = null) =>
     new Response(body, { status, headers })
   const url = new URL(request.url)
+  const rawPathname = rawTarget?.split('?', 1)[0] ?? url.pathname
+  const trusted = trustedGlobalRelay(request.headers)
+  if (path === paypalWebhook) {
+    if (rawPathname !== readerAuthPrefix + paypalWebhook || !trusted) return reply(404)
+    if (request.method !== 'POST') {
+      headers.set('Allow', 'POST')
+      return reply(405)
+    }
+    if (rawTarget?.includes('?') || request.url.includes('?')) return reply(400)
+    return relayPayPalWebhook(request, reply)
+  }
   const post = request.method === 'POST'
   if (!post && request.method !== 'GET') return reply(405)
-  const trusted = trustedGlobalRelay(request.headers)
-  if ((trusted || globalActionOnly(path)) && readerAuthAction(rawPathname ?? url.pathname) !== path) return reply(404)
+  if ((trusted || globalActionOnly(path)) && readerAuthAction(rawPathname) !== path) return reply(404)
   if (globalActionOnly(path) && !trusted) return reply(404)
   const oldArt = !post && /^companion-legacy-art\/([a-zA-Z0-9_./~-]+)$/.exec(path)
   if (oldArt) {

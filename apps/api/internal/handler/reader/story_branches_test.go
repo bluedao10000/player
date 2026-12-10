@@ -523,7 +523,8 @@ func TestReaderStoryBranchLifecycle(t *testing.T) {
 	if err := db.QueryRow(ctx, billingquery.PlanSummary, owner.id, false).Scan(&summary); err != nil {
 		t.Fatal(err)
 	}
-	if err := json.Unmarshal(summary, &membership); err != nil || membership.UsedMicro != 4000000 {
+	// The original scene, public fork, and three recovered jobs each cost one credit.
+	if err := json.Unmarshal(summary, &membership); err != nil || membership.UsedMicro != 5_000_000 {
 		t.Fatalf("scene retries changed the debit total: %d (%v)", membership.UsedMicro, err)
 	}
 

@@ -44,6 +44,16 @@ services:
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET-}
       GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI-}
       WALLET_CHAIN_ID: ${WALLET_CHAIN_ID-}
+      # Supply PAYPAL_* alongside GLOBAL_SITE_URL and GOOGLE_* with Compose
+      # --env-file /etc/player-gz/global-auth.env, after the base --env-file.
+      # These ${PAYPAL_*-} entries override values supplied only by api.env_file.
+      PAYPAL_ENABLED: ${PAYPAL_ENABLED-}
+      PAYPAL_ENV: ${PAYPAL_ENV-}
+      PAYPAL_CLIENT_ID: ${PAYPAL_CLIENT_ID-}
+      PAYPAL_CLIENT_SECRET: ${PAYPAL_CLIENT_SECRET-}
+      PAYPAL_WEBHOOK_ID: ${PAYPAL_WEBHOOK_ID-}
+      PAYPAL_PLUS_USD_MINOR: ${PAYPAL_PLUS_USD_MINOR-}
+      PAYPAL_PRO_USD_MINOR: ${PAYPAL_PRO_USD_MINOR-}
       WEB3_PAYMENT_ENABLED: ${WEB3_PAYMENT_ENABLED-}
       # Use sepolia-sandbox only against a dedicated staging reader database.
       WEB3_MEMBERSHIP_MODE: ${WEB3_MEMBERSHIP_MODE-}

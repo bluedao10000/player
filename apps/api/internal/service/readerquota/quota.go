@@ -23,6 +23,9 @@ func CreditPeriod(ctx context.Context, tx pgx.Tx, reader string) (time.Time, err
 	}
 	var err error
 	if chain := account.GlobalChain(ctx); chain != 0 {
+		if err := account.SetPayPalSandbox(ctx, tx); err != nil {
+			return period, err
+		}
 		err = tx.QueryRow(ctx, q.GlobalReaderCreditPeriod, reader, chain).Scan(&period)
 	} else {
 		err = tx.QueryRow(ctx, q.ReaderCreditPeriod, reader).Scan(&period)
@@ -42,6 +45,9 @@ func Reserve(ctx context.Context, tx pgx.Tx, reader string) error {
 	var limit int
 	var err error
 	if chain := account.GlobalChain(ctx); chain != 0 {
+		if err := account.SetPayPalSandbox(ctx, tx); err != nil {
+			return err
+		}
 		err = tx.QueryRow(ctx, q.GlobalReaderAIQuota, reader, chain).Scan(&limit)
 	} else {
 		err = tx.QueryRow(ctx, q.ReaderAIQuota, reader).Scan(&limit)
