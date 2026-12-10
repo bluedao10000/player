@@ -10,7 +10,12 @@ function missingPublicOrigin() {
 export function robots() {
   if (!readerPublicOrigin) return missingPublicOrigin()
   return new Response(`User-agent: *\nAllow: /\n\nSitemap: ${readerPublicOrigin}/sitemap.xml\n`, {
-    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      // Without an explicit policy Cloudflare falls back to a 4h edge TTL,
+      // which left a stale Sitemap line cached after the origin changed.
+      'Cache-Control': 'public, max-age=300',
+    },
   })
 }
 
