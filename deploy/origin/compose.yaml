@@ -42,6 +42,7 @@ services:
       GLOBAL_SITE_URL: ${GLOBAL_SITE_URL-}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET-}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI-}
       WALLET_CHAIN_ID: ${WALLET_CHAIN_ID-}
       WEB3_PAYMENT_ENABLED: ${WEB3_PAYMENT_ENABLED-}
       # Use sepolia-sandbox only against a dedicated staging reader database.
@@ -78,6 +79,7 @@ services:
       GLOBAL_RELAY_SECRET: ${GLOBAL_RELAY_SECRET-}
       GLOBAL_RELAY_PREVIOUS_SECRET: ${GLOBAL_RELAY_PREVIOUS_SECRET-}
       GLOBAL_SITE_URL: ${GLOBAL_SITE_URL-}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI-}
       READER_PUBLIC_ORIGIN: "https://${PUBLIC_HOST:?public content hostname required}"
       READER_API_TRUSTED_PROXY_IP: ${ORIGIN_EDGE_BRIDGE_IP:?Mesh connector address on dedicated edge bridge}
       FOLIO_R2_IMAGES: ${FOLIO_R2_IMAGES:-0}
