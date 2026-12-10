@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/unexpected-meeting",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "en",
+  "source_hash": "fa2745c3ec4c1c1938d6206c8b1f968f28dbef35df6acb3b20174464631d0bba",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene/title",
+      "source": "快餐店里的碰面",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "日野阳太",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "d06dab5f1e227a187f92486ee3dd754ad8e3b54bd6e568fa770f788a9f67e0af"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/barbora-sea-route",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "en",
+  "source_hash": "01f9b65592a954da12c7d38be54ece21776c49041c732a841f9cbe342ce50c22",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "海の魔獣はデカすぎでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "芙兰迎击海贼船团",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "芙兰",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "8208c0f011cfcf14aa922d0e58ae059390680aace661ce8de6bbab84de3f1c82"
+}

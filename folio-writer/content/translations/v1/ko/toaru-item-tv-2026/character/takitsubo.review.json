@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "character/takitsubo",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "ko",
+  "source_hash": "dbd8079b2f5e989c0c6b4b222826bc88b309c312aa8cfd5cd6d1abcf8d51aeb4",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "道具",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/character/name",
+      "source": "滝壶理后",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "6e54a0c661d40a182ca2aa8e7aba17f023776c6d02729b31dbba1b8288b48a38"
+}

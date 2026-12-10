@@ -1,0 +1,525 @@
+{
+  "schema": 1,
+  "page": "chapter/bunkasai",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "ja",
+  "source_hash": "d9b10d207fd9bd6df1c1bd5badf8f1cf15686089335032541c131a052a771968",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "文化祭上被问及幸福的湊",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "文化祭",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "無理解",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "第20話は、夏休みを終えて迎えた文化祭当日の物語だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "クラスで準備してきたアラジンと魔法のランプの劇は無事に成功を収める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "けれど、その華やかな一日の裏で、小雪と湊の微妙な距離感はそのまま残り、湊自身もまた、自分の内側にある小さな違和感に気づき始める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "楽しいはずの文化祭が、静かに次の揺れを運んでくる回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "「なんかあっという間に夏休み終わっちゃったね」、「今年はいろいろありすぎたから時間の感覚がよくわからない」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "いろいろなことがあった夏を越えて、クラスは文化祭に向けて最後の準備に取りかかる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "来年はみんな別々のクラスになるかもしれないし」、「このクラスで絶対優勝するぞ」と盛り上がる中、「優勝とかあるの?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 文化祭当日。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "終演後には「劇見たよ、面白かった」、「魔人とじゅうたんが踊ってるとことか最高だったよ」と声をかけられ、美姫と陽太の息の合った踊りもしっかり評判になっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "小さな子どもたちと写真を撮ったり、小道具のランプを持ってポーズを決めたりと、劇のあとの時間もにぎやかだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "背景の移動を担当していた小雪に湊が「お疲れ様」と声をかけ、小雪も「かっこよかった」と返す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "何気ないやり取りに見えて、2人の間に流れる空気の柔らかさと、どこか慎重な距離感が同時に伝わってくる場面だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "最後には文化祭の総合優勝が2年2組に決まり、クラスの頑張りはきちんと報われた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "夏休みを使って準備してきた大道具や衣装、何度も合わせた台詞。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "その積み重ねが一つの結果になったことが、見ていて素直にうれしかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "準備してきた劇は無事成功を収めるが、小雪と湊の微妙な距離感に美姫たちは歯がゆさを感じる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ミナトは今幸せなのって」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "湊の答えは、「幸せって基準とかなくない」、「人それぞれじゃん」、そして「だったら幸せなんじゃない」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "言い切らずに濁すような返事に、「そこで言い切れないとことか」、「自分で何が幸せかがわからないのは問題なんじゃない」という言葉が重なる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "軽い調子のやり取りなのに、湊の一番柔らかいところに触れてしまったような空気があった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "湊はこれまでずっと、目の前の人がどんな気持ちでいるのかを考えて動いてきた人だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "だからこそ、自分自身が幸せかどうかという問いには、すぐに答えられなかったのかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "誰かのための正解はわかっても、自分のための正解はわからない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "一方、優希から「今幸せか」を問われた湊は、「幸せなんじゃない?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "その直後から、湊の身体には小さな異変が起き始める。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "皮膚の下に虫がいるみたいな」、「自分がここに立ってないみたいな」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "友人に「立ちくらみ?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "夏バテちゃう?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "と心配されても、湊自身にも何が起きているのかわからない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "文化祭で桃香と合流し、一緒に写真を撮り、穏やかに時間を過ごしているはずなのに、「食べ物が飲み込みにくい」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "心の揺れが、言葉になる前に身体のほうに出てしまっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "だが、身体の内側に小さな違和感を覚え始めて__。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "全員が喜ぶ行動なんてないんだろうけど」、「救われる人はいると思う」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "そして小雪は、今伝えるべきなのは好きだという気持ちではないと決める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "昔の自分なら好きになっていなかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "ものの見方や考え方、接し方を変えようと思ったきっかけがあって、一緒に過ごした時間があって、気づいたら生まれていた気持ちだから。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "友達になってくれてありがとう」、「変わるきっかけをくれて」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "湊の「俺の方こそ」、「ありがとう」という返事に、小雪は「これでもう終われる気がする」と心の中で静かに区切りをつける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "恋心をなかったことにするのではなく、その気持ちが生まれた理由ごと、まっすぐに感謝として渡す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "小雪らしい、とても誠実な答えだったと思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "美姫は、陽太のことを新しい目で見始めた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "そして桃香は、聞いてしまった会話によって、また不安の中に引き戻される。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "誰かにとっての終わりが、別の誰かにとっての始まりになってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "その連鎖が、この作品の人間関係の繊細さを改めて感じさせた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "文化祭という一番楽しいはずの一日に、それぞれの心がこれほど細かく揺れ動いていた第20話。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "劇の成功の明るさと、その裏で動き出した感情の重さ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "その両方を丁寧に描いた回だったと思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "文化祭 · Episode 20",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "4人の関係がこの先どう変わっていくのか、それぞれの気持ちに寄り添いながら静かに見守りたい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "文化祭上被问及幸福的湊",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "fb52fdcd88b9c4c9fb4a58092030f10b41133aa0733523aeb38e32a87df8adb1"
+}

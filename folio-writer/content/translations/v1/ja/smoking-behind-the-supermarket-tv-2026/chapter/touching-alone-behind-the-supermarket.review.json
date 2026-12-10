@@ -1,0 +1,490 @@
+{
+  "schema": 1,
+  "page": "chapter/touching-alone-behind-the-supermarket",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "ja",
+  "source_hash": "46f28e5d13cb8ab2f88d1a1013f09795f82c27dae1f569507ced0a2867c42167",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "喫煙所での冷たい再会",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "スーパーの裏で触れるひとり",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "スーパーの裏で光るふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『スーパーの裏でヤニ吸うふたり』第9話「スーパーの裏で触れるひとり」は、佐々木の既婚疑惑を使って、田山の気持ちを一気に表へ引っ張り出した回です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "結論から言えば、佐々木は独身で、指輪は結婚指輪ではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "では誰の指輪なのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "なぜ田山は急に冷たくなったのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "そして佐々木が言う「左手の大切なもの」は何だったのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "全部つなげると、第9話のすれ違いがきれいに一本になります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "※この記事は2026年9月4日に更新されました 第9話で一番ニマニマしたのは、田山が佐々木への好意を隠せなくなったことでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 藤、前澤、大野との飲み会で浮上した「佐々木の左手に指輪がある」という噂。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "後藤、前澤、大野との飲み会で出たのが、「佐々木の左手に指輪がある」という噂。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "公式あらすじでも、田山はショックを隠せず、喫煙所で佐々木へ冷たい態度を取ってしまうとされています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "前回は元気をなくした田山を佐々木が気遣いました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "その直後に「佐々木には奥さんがいるのでは」と突きつけられる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "やっと自分の中で大きくなってきた存在に、突然「既婚者」の札が貼られたようなものです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "放送後も「ヤキモチを焼く田山が可愛い」「勘違いする田山が可愛い」という反応が目立ちました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "そりゃそうです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "ショックを隠せない田山は、喫煙所で再会した佐々木に思わず冷たい態度をとってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "佐々木は既婚者ではなく独身です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "左手につけていた指輪は、三重から来ていた妹が新しい指輪を買い、佐々木に試しにつけさせたものでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "前澤が見た状況だけなら、誤解するのも無理はありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "佐々木はきれいな女性とスーパーに来ていて、左手には指輪まである。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "奥さんと買い物に来た既婚男性」に見える材料がきれいにそろっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "しかし、一緒にいた女性は妻ではなく妹。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "指輪も佐々木の私物ではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "すれ違う二人の想いと、指輪に隠された意外な真実とは――。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "妹が買った新しい指輪を、その場でつけさせられていただけです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "この騒動は原作コミックス第3巻に収録された「佐々木の既婚疑惑」にあたり、スクウェア・エニックスの公式書籍紹介でも第3巻の大きな出来事として「予想だにしない佐々木の既婚疑惑」と紹介されています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "面白いのは、噂の材料自体に嘘がないことです。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "女性と一緒だった」「左手に指輪があった」は本当。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "見たものは正しいのに、意味だけが全部違う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "だから田山も簡単に笑い飛ばせなかったんですよ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "そして誤解が解けた瞬間の安心ぶりを見ると、指輪の正体以上に田山の気持ちの方がよく分かる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "既婚疑惑はフェイクでしたが、嫉妬は完全に本物でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "田山は「左手」と「大切なもの」を聞いて結婚指輪だと思い込み、さらに誤解を深めました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "佐々木本人にとって指輪は、妹に一時的につけさせられただけのもの。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "大切な私物ではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "佐々木が大事にしているのは、左腕につける腕時計の方でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "田山の頭の中では「奥さんとの結婚指輪」、佐々木の頭の中では「先輩からもらった腕時計」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "同じ会話をしているのに、見えている景色がまるで違う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "ここまで綺麗にすれ違うと、もう芸術です(笑)。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "すれ違う二人の想いと、指輪に隠された意外な真実とは――。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "第9話は佐々木の結婚疑惑を描いた回でありながら、実際に露呈したのは田山の恋心でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "指輪は借り物。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "でも田山の動揺だけは借り物じゃない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "こういう遠回りを延々見せてくれるから、この二人はヤバいほど可愛いんですよ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "スーパーの裏で触れるひとり · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "【公式サイト・引用・参照】",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "喫煙所での冷たい再会",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "90467389d4f3fcf8a36916a6bc38d0ee03b17b603086a5aea80bd31d1a6b2625"
+}

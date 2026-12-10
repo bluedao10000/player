@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "page": "chapter/cloud-and-rain",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "ja",
+  "source_hash": "81393a7658e0df048035db970e730aea509eb68c23f6d2f8aeb63a46add84150",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "快餐店里的碰面",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "物語は、しっとりとした雨の空気をまとって始まります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "告白を断った翌朝、美姫はどんな顔で陽太に会えばいいのかを悩み抜いています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ところが陽太は、拍子抜けするほどいつも通りに接してきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "その優しさが、美姫にはかえって重くのしかかる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "優しすぎる」という気持ちは、断った側だけが抱える痛みなのだと、静かな演出で伝わってきました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "第15話「曇雨天」あらすじ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "思い悩みながらも陽太の告白を断った美姫。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "美姫を心配して声をかけた湊は、彼女の話に耳を傾けるうちに、自分の中にある気持ちを見つめ直すことになります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "美姫と陽太のすれ違いは、「好き」の形がそろわないことの難しさそのもの。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "それを間近で聞いた湊が、小雪との関係に不安を覚えるのは自然な流れです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "距離を詰めるのが得意だった湊が、初めて立ち止まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "この変化は、2期の大きな軸になりそうです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "第15話「曇雨天」あらすじ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "湊は美姫を心配して声をかけるが、話を聞くうちに自分の小雪への気持ちに不安を抱き始める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "小雪は陽太から、告白がどうなったのかを直接聞かされます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "1期では陽太が小雪の気持ちを受け止める側にもなっていたので、二人の間には独特の信頼があります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "だからこそ、陽太が結果を打ち明ける場面は重い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "小雪はそのまま美姫と話をしようと動きますが、親友の気持ちに踏み込むことにも怖さがあるはずです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "人との間に壁を作ってきた小雪が、自分から話をしに行こうとすること自体が、1話目から描かれる彼女の成長でもあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "15話の山場は、美姫と話そうとした小雪の前に、湊と陽太が偶然居合わせてしまう場面です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ハンバーガーショップという日常的な空間で、告白の事実を知る全員が顔をそろえる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "この気まずさの作り方が絶妙でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "陽太が湊に、小雪への特別な気持ちについて問いかける流れもあり、返事を待つ小雪の緊張が、音の演出を通じて伝わってきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "第15話「曇雨天」あらすじ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "小雪は美姫と話をしようとするが、そこに偶然湊と陽太が居合わせて――?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "エピソードの終盤、小雪は自室でひとり涙を流します。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "大丈夫」と言い聞かせているようにも、気持ちを持て余しているようにも見える姿が切ない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "誰にも壁を壊されたくないはずだった彼女が、いつのまにか壁の内側に特別な誰かを置いていたのだと、あらためて思い知らされるシーンです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "【氷の城壁2期】第15話「曇雨天」 · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "1話の締めくくりとして、続きが気になって仕方がない余韻を残してくれました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "快餐店里的碰面",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "0975409229342026275ab8987d968bcd71e028632bde3fa366a5033a058a4383"
+}

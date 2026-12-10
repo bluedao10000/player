@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "page": "character/yamada",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "en",
+  "source_hash": "60fbb07abe81831e5b22288988ad2f1a3efc2c0ab254ac523be8416d2c461326",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "下班后的超市",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/2/title",
+      "source": "スーパーの裏でかけるふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "スーパーの裏で触れるひとり",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "雨中等待佐佐木",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "喫煙所での冷たい再会",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "b1e1f5b04abc37ec30b00e28cd3d4f57cd39729e6cbfd0bfdab310030167e43e"
+}

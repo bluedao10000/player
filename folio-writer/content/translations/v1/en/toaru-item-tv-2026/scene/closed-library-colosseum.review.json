@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/closed-library-colosseum",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "en",
+  "source_hash": "57e484871d62d3bc9cd12ddecb0c12556dc194a61e0848c8506cb0881256855f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "Colosseum.",
+      "lang": "en"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "麦野沈利",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "41c492a73681433027cc62904869e340a58e8c8e2f70ae16309b88897a0f3112"
+}

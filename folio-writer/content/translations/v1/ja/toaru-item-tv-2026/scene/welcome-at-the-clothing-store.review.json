@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/welcome-at-the-clothing-store",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "ja",
+  "source_hash": "77eed79f48913380022a25196aa3916cc1cb45c54e78b0888605a7d7a5fbc702",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene/title",
+      "source": "新人的第一件衣服",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "263d17fe800b0b75cccb189301b1f8d7016f40cb0c46eadeae3465734da5e147"
+}

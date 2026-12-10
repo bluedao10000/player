@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/blutgang-mizar-reunion",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "en",
+  "source_hash": "f65741a95e15acf1fdf19641ad329419133569d7bc6cd613e5fa96b522ff8ff7",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "鍛冶王ミザール",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "露法斯与锻冶王重逢",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "露法斯",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "497360114e2aa8312ca8f14849c4ed7056463e832619dfa54ac4c7699baa869f"
+}

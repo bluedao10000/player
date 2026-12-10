@@ -1,0 +1,495 @@
+{
+  "schema": 1,
+  "page": "chapter/vampire-princess-benetonash-appears",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "ja",
+  "source_hash": "446ff07d4d593a28baeb1b26bf8f163ce1d3d69f50e2feb92f8550987e142c25",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "露法斯抵达常夜国",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "吸血姫ベネトナシュが現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "魔人族の生存圏に近いのに侵略されずにいるのは、すぐ近くにベネトナシュの治める国があるからだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "ルファスは心の中で「会いたくないな」とつぶやき、「話を聞く限り俺相手だと絶対撤退なんてしないだろうし」とぼやくが、その願いはあっさりと裏切られる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "真っ赤な月を背に現れたベネトナシュは、ルファスを見るなり「200年と4ヶ月ぶりか」、「生きていてくれて嬉しいぞ」と言う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "日付を細かく数えているあたりに、この再会をどれほど待っていたのかがにじむ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "あの時から私の時間は止まったままだ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "新たに「双子」の片割れ・カストールを仲間に加えたルファスは、瀬衣たち勇者一行にカストールとウィルゴを同行させ、「射手」のサジタリウスの故郷を探すよう命じる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "200年前、決着を目前にして天の力に割り込まれ、ルファスは「決着は次の機会としよう」、「その時まで牙を磨いておくとよい」と言い残して去った。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "そして貴様は戻っては来なかった」という言葉の重さが、ただの好戦的な吸血鬼ではない彼女の一面を見せていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "割って入ろうとする十二星天にも、ベネトナシュはまったく動じない。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "今の私は珍しく上機嫌だ」、「死にたくなければ隅で震えていろ」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "私と戦えるのは貴様しかおらんよ」と言い切ったうえで、「私の望みはただ一つ」、「今度こそ誰の邪魔も入らぬところで」、「貴様と一対一で完全な決着をつけたい」と告げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "それを伝えるためだけに現れたという潔さが、いかにも七英雄らしかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "ルファスは「せっかくの旧友の誘いだ」、「ありがたくお招きに預かるよ」と受けて立つ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "一方、レオンの暴走を止めるべく本拠地「ティルヴィング」へ向かうルファスたちは、かつての仲間である「七英雄」吸血姫・ベネトナシュから決闘を申し込まれる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "一方、瀬衣たち勇者一行は、カストールとウィルゴを伴ってケンタウロスの里へ向かう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "里で警戒されないように、カストールは「この魔法薬を飲めば」、「3時間ほど姿が変わったように見せることができる」と貴重な魔法薬を差し出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ところが変身してみると、見た目はとんでもない姿に。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "すまない どうやら 間違えたようだ」、「あれは パーティー用の お遊びアイテムだ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "真面目な顔でとんでもない失敗をするカストールが可愛らしく、「布でも かぶせておくか」という雑な解決策まで含めて笑いが止まらなかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "「私は妖精だから 飲む必要はないんだ」と涼しい顔のカストールに、見た目はまるっきり人間なのにそれでいいのかと突っ込みたくなる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "その横で、ウィルゴの抱える猫の姿もなんとも和む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "シリアスな戦いが続く中で、こういう肩の力の抜けた場面があるのがこの作品のいいところだと思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "レオンはサジタリウスに、従わなければこの里を滅ぼすと脅しをかけたのだ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "自分の無力さが憎いわい」という言葉に、里の人たちの悔しさが詰まっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "しかも長老は、足音から一行が見た目どおりの種族ではないことを見抜いていた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "さすがは森の賢者」と認めたうえで、一行は本当の目的を明かす。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "サジタリウスがなぜレオンに協力しているのかを調べるために来たこと、そしてその目的はすでに果たされたこと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "あとは里の人たちを解放するだけだと告げられ、長老は「いつまでもわしらのせいでサジタリウス様を縛り続けるわけにはいかんのじゃ」と協力を申し出る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "誰かを守りたい気持ちが、逆に大切な人を縛ってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "その構図が切なかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ところが、敗北を前にしたレオンに謎の声がささやく。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "力が欲しいですか」、「望むならばあなたに力を与えましょう」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "力さえあれば誰にも負けない」、「ルファスにだって届く」と応じたレオンに、声は「いいでしょう」と答える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "力だけを信じてきた獅子が、決して手を出してはいけない力に手を伸ばしてしまった瞬間だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "ここで印象に残ったのは、レオンの執着の向かう先がずっとルファスだということだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "力こそすべてと言いながら、その力で届きたい相手はただ一人。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "ベネトナシュが200年待ち続けた相手もルファスで、レオンが力を求める理由もルファスにある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "同じ一人の存在が、まったく違う形で二人の強者を縛っている構図が見えてくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "仲間たちが死闘を繰り広げているころ、ルファスはというと、ベネトナシュの治める常しえの夜の国ミョルニルに到着していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "そこで口にしたのが「少し観光してみるか」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "城でずっと待っていたベネトナシュが痺れを切らして現れ、観光とはずいぶん余裕だなとにらむのも当然だろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "それでもルファスは「ところでおすすめの観光スポットはあるか」、「土産屋も探しているのだが見つからなくてな」と悪びれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "性格が軽くなったかと問われて「よく言われる」と返すルファスに、ベネトナシュのペースは完全に崩される。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "せっかくの再会なのにすぐに殺し合って終わりではつまらんだろう」という言葉に、最後には「もう帰ろうかな」とまで言われて、ベネトナシュが結局案内役を引き受けてしまう流れがたまらなく可愛い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "殺し合いを望みながら、旧友との時間を手放せない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "吸血姫ベネトナシュが現れた！ · Episode 21",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "冒頭の重さとの落差が、ベネトナシュという人物をぐっと身近にしてくれた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "露法斯抵达常夜国",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "122f673f227bbf1df24955e2d317526b24929091ddd5a8ed199fad3424195dc7"
+}

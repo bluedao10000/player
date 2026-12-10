@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "en",
+  "source_hash": "bdd35eb66bd6034fdcbdbe9eed057b59ee0f195e6e5f16c61c8499257209a4fc",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/8/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/2/title",
+      "source": "本心",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "変遷",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "文化祭",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "無理解",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "移り目",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "混線",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/0/name",
+      "source": "冰川小雪",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/1/name",
+      "source": "安昙美姬",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/2/name",
+      "source": "雨宫湊",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/3/name",
+      "source": "日野阳太",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/0/name",
+      "source": "快餐店里的碰面",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/2/name",
+      "source": "夏祭中小雪直面苦涩心意",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/3/name",
+      "source": "小雪回想中学时代的五十嵐",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/5/name",
+      "source": "文化祭上被问及幸福的湊",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/7/name",
+      "source": "夜晚公园分手",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/8/name",
+      "source": "独自回家",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "快餐店里的碰面",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/2/title",
+      "source": "夏祭中小雪直面苦涩心意",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/3/title",
+      "source": "小雪回想中学时代的五十嵐",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/5/title",
+      "source": "文化祭上被问及幸福的湊",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/7/title",
+      "source": "夜晚公园分手",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/8/title",
+      "source": "独自回家",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/title",
+      "source": "快餐店里的碰面",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/chapters/0/title",
+      "source": "本心",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/title",
+      "source": "夏祭中小雪直面苦涩心意",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/3/title",
+      "source": "小雪回想中学时代的五十嵐",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/4/chapters/0/title",
+      "source": "変遷",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/5/chapters/0/title",
+      "source": "文化祭",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/5/title",
+      "source": "文化祭上被问及幸福的湊",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/6/chapters/0/title",
+      "source": "無理解",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/7/chapters/0/title",
+      "source": "移り目",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/7/title",
+      "source": "夜晚公园分手",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/8/chapters/0/title",
+      "source": "混線",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/8/title",
+      "source": "独自回家",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "4d4faaa817379bd4366de3a17067e64896f05c782950e01384ec3c5c91a0128e"
+}

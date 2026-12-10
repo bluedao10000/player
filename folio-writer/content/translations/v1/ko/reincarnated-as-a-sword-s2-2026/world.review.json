@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "ko",
+  "source_hash": "6b257777a4d545074982e1ebfeeb7b19b3766cbba9c3d1ad6dfb55720b648e89",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/0/title",
+      "source": "飘在空中的是座岛",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/2/title",
+      "source": "アンデッドはガチガチでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/3/title",
+      "source": "死霊の王は絶望でした",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "別れの時は笑顔でした",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "初めての砂浜は塩味でした",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "海の魔獣はデカすぎでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "海洋国家はフクザツでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/0/name",
+      "source": "芙兰",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/0/name",
+      "source": "天空中的岛",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/1/name",
+      "source": "浮岛迷宫里的遗迹",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/2/name",
+      "source": "芙兰承受重击受伤",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/4/name",
+      "source": "芙兰被怨念逼入绝境",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/5/name",
+      "source": "夕暮れ路地",
+      "lang": "ja"
+    },
+    {
+      "path": "/completed_scope/picks/6/name",
+      "source": "芙兰迎击海贼船团",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/7/name",
+      "source": "芙兰同行前往海盗据点",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "天空中的岛",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/1/title",
+      "source": "浮岛迷宫里的遗迹",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/2/title",
+      "source": "芙兰承受重击受伤",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/4/title",
+      "source": "芙兰被怨念逼入绝境",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/5/title",
+      "source": "夕暮れ路地",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/6/title",
+      "source": "芙兰迎击海贼船团",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/7/title",
+      "source": "芙兰同行前往海盗据点",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/chapters/0/title",
+      "source": "飘在空中的是座岛",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/title",
+      "source": "天空中的岛",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/1/title",
+      "source": "浮岛迷宫里的遗迹",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/chapters/0/title",
+      "source": "アンデッドはガチガチでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/2/title",
+      "source": "芙兰承受重击受伤",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/3/chapters/0/title",
+      "source": "死霊の王は絶望でした",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/4/chapters/0/title",
+      "source": "別れの時は笑顔でした",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/4/title",
+      "source": "芙兰被怨念逼入绝境",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/5/chapters/0/title",
+      "source": "初めての砂浜は塩味でした",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/5/title",
+      "source": "夕暮れ路地",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/6/chapters/0/title",
+      "source": "海の魔獣はデカすぎでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/6/title",
+      "source": "芙兰迎击海贼船团",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/7/chapters/0/title",
+      "source": "海洋国家はフクザツでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/7/title",
+      "source": "芙兰同行前往海盗据点",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "313a3bf96bf6fc87aedd1c02d9f7cd69a16f20d16000915602a7d08dbd18d464"
+}

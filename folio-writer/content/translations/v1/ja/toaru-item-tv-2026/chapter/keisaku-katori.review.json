@@ -1,0 +1,485 @@
+{
+  "schema": 1,
+  "page": "chapter/keisaku-katori",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "ja",
+  "source_hash": "132f9f3dda1e37dd39960419fc9c633c60c93e19e81b3c9b3de7e08a11b8bc3b",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "追查保险公司常务",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "警策看取",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "潜入",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "この記事の作品: 『とある暗部の少女共棲(アイテム)』第4話は、液体金属を操る少女との戦いに決着がつき、アイテムがコロシアムの手がかりを追う回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "死体に化けた華野の一刺しと麦野の素直なほめ言葉、敵の少女が語った奪われた過去、そして七夕の短冊に込めた願いまで、暗部の非情さと少女たちの何気ない日常が並んだ第4話を、場面ごとに順番に振り返っていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "『とある暗部の少女共棲(アイテム)』第4話は、前回から続く液体金属の少女との戦いから幕を開ける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "液体金属で作った人形の群れを前に、華野は「ど どうすればいいんですか」と震えるばかり。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "少女は「護衛対象を安全に逃がしつつ」、アイテムもここで残らず殲滅すると言い切り、「むしろ悲惨な防衛戦になるのはそっちかな」と余裕を見せる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "▼ ネットの反応 #とある暗部の少女共棲#アイテムリアタイ 気弱なのに躊躇なく人刺せるのやっぱり暗部の人間 元のツイートを見る 能力だけに頼らない戦い方も厄介だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "手札は能力だけだと思う」と隠し持った武器を次々に繰り出し、星5つの激レア扱いされる高位の能力者たちにも臆さない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "第4話 警策看取リキッドシャドウ アイテムの口座凍結を仕掛けた相手は、非合法イベント・コロシアムの運営に関わっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "劣勢の中で麦野が見抜いたのは、液体金属という珍しいものを操るということは、逆に言えば操れる幅が狭いのではないかという弱点だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "特定の金属分子しか操れないなら、大量の電子を注入して分子の性質を変えてしまえばいい。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "溶けたアメを 砂場に落としちまうようなもんさ」というたとえが分かりやすい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "そんなことができるのかと驚く相手に、麦野は「ここは学園都市だぞ」、「この程度で思考止めんな」と言い放つ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "対する少女も、上空1万メートルに待機させている武器はまだまだあると切り札をちらつかせる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "窓のないビルを本気で倒すなら4桁の戦力でも全然足りないという言葉から、彼女が見据えている相手の大きさがうかがえた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "▼ ネットの反応 とある暗部の少女共棲 4話なんだかんだ活躍している華野一応人を刺せるちゃんと暗部の人間だった理由があれば拷問もできちゃいます華野、絹旗になら拷問もご褒美 ちゃんと褒めて伸ばせる麦野麦",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "立ちふさがったのは護衛の能力者・警策看取。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "少女はありったけの攻撃をぶちまけ、その隙に撤退していく。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "撤退の仕方まで よく考えてやがる」という声が上がる中、追跡するかと聞かれた麦野は、「お金にならないし」とあっさり切り上げた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "そして華野に向けたのが、「さっきの一発 よくやったな」、「スカッとした」という言葉。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "何か気に障ることをしたかとおびえていた華野の驚いた顔と、麦野の素直なほめ言葉の組み合わせが、この回で一番好きな場面だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "▼ ネットの反応 ⠀⠀⠀⠀\\ / /TVアニメ『#とある暗部の少女共棲』️⠀ ・・ にて第4話放送中!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "/ / ⠀⠀⠀⠀\\⠀感想は #とある暗部の少女共棲 で⠀#少女共棲 #アイテム #とある 元のツイートを見る 一方、撤退した少女は、アイテムのチーム戦という言葉に怒りを募らせていた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "何がチーム戦だ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "液体金属を自在に操り、一般人を巻き込むことも厭わない警策に、チーム戦で立ち向かい、なんとか常務を手にしたものの、コロシアムヘとたどり着く情報は不足していて――。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "元のツイートを見る 常務の口から語られたのは、コロシアムの仕組みだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "保険会社の高額な死亡保険を利用し、「優勝者以外全員の保険金を束ねる形で」優勝賞金を確保している。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "不自然な契約は本店の中央サーバーで自動的に検知されるはずだが、常務が内部から設定をいじっていたのだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "しかし常務もまた、黒幕に脅迫されていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "表沙汰にできないからこそ暗部に依頼し、同じネタで脅迫が続かないよう、すべてを話せなかったという。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "何も知らない家族を守りたかった」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "さっきまで偉そうにしていた男の本音が、守りたい家族だったというのが皮肉だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "イベントの資金源は参加選手にかけられた生命保険。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "コロシアムの資金の流れは見えてきたものの、肝心の開催場所や黒幕にはまだ届かない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "ここから先はアイテム自身の手で道を切り開くしかないという流れが、物語の次の段階をはっきりと示していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "翌朝、麦野が目を覚ますと、隣には滝壺が潜り込んでいた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "理由は「ベッドが足りないから」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "新入りが二人増えたうえに軍資金も凍結され、新しい家具を買うのも難しい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "早朝ジョギングをすると言っていたのにすでに日が高く、「起こすのもう3度目だよ」と言われる麦野の寝起きの悪さには笑ってしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "▼ ネットの反応 #とある暗部の少女共棲 4話視聴終了死体に化けるとは華野、やるじゃないですかその華野を褒める麦野の優しさよやっぱり、頑張ったら褒めるそれがリーダーのあるべき姿ですよねベッドに潜り込む",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "その保険を請け負っている会社と、キーパーソンとなる常務を特定した麦野たちは、情報を得るために襲撃を企てる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "手詰まりのコロシアム調査で、華野の変装がどう生かされるのか見届けたい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "敵として現れた液体金属の少女も、窓のないビルを狙う理由を抱えていて、アイテムとの因縁はこの先も続いていきそうだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "▼ ネットの反応 ⠀⠀⠀⠀\\ / /TVアニメ『#とある暗部の少女共棲』️⠀ ・・ にて第4話放送中!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "警策看取 · Episode 4",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "/ / ⠀⠀⠀⠀\\⠀感想は #とある暗部の少女共棲 で⠀#少女共棲 #アイテム #とある 元のツイートを見る 関連作品:",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "追查保险公司常务",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "a2a6e10a80dbed1d9eaad448d80e69e47987b5eba87cccb16695d8e006a5c0ea"
+}

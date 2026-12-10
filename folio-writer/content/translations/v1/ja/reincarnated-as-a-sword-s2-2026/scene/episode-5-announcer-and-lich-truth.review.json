@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/episode-5-announcer-and-lich-truth",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "ja",
+  "source_hash": "be0c68ee3bcd5b37fd8dcf681e4143b68eedc486630946a33a10158c7d409d96",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "別れの時は笑顔でした",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "芙兰被怨念逼入绝境",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "芙兰",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "c547026fe669693b8f9acbf755f8bdcb05f98fafa4c2b464fdf6b7f313ef9726"
+}

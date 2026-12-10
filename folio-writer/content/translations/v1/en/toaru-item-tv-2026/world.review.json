@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "en",
+  "source_hash": "3be26b37412083f077827344a1697970af67792f5fd88d9cf208bc9791143c42",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/0/title",
+      "source": "道具",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/2/title",
+      "source": "華野超美",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/3/title",
+      "source": "警策看取",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "潜入",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "Colosseum.",
+      "lang": "en"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "アイテムvsアイテム",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/0/name",
+      "source": "芙兰达",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/2/name",
+      "source": "麦野沈利",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/3/name",
+      "source": "滝壶理后",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/1/name",
+      "source": "新人的第一件衣服",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/2/name",
+      "source": "麦野决定绑走委托方常务",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/3/name",
+      "source": "追查保险公司常务",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/4/name",
+      "source": "麦野制定服务器追查计划",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/1/title",
+      "source": "新人的第一件衣服",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/2/title",
+      "source": "麦野决定绑走委托方常务",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/3/title",
+      "source": "追查保险公司常务",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/4/title",
+      "source": "麦野制定服务器追查计划",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/chapters/0/title",
+      "source": "道具",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/1/title",
+      "source": "新人的第一件衣服",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/chapters/0/title",
+      "source": "華野超美",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/title",
+      "source": "麦野决定绑走委托方常务",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/3/chapters/0/title",
+      "source": "警策看取",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/3/title",
+      "source": "追查保险公司常务",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/4/chapters/0/title",
+      "source": "潜入",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/4/title",
+      "source": "麦野制定服务器追查计划",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/5/chapters/0/title",
+      "source": "Colosseum.",
+      "lang": "en"
+    },
+    {
+      "path": "/storylines/6/chapters/0/title",
+      "source": "アイテムvsアイテム",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/7/chapters/0/title",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム",
+      "lang": "ja"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "87bc82927928312dc5514595a430247329a87e40354ae5cfddc64c97dd685f40"
+}

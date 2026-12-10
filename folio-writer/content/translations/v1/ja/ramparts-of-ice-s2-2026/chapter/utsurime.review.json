@@ -1,0 +1,505 @@
+{
+  "schema": 1,
+  "page": "chapter/utsurime",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "ja",
+  "source_hash": "cfedc33a8e4f470a40640de305809c6c7ae027acb7410a0ba42d16e4301f8849",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "夜晚公园分手",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "移り目",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "混線",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "けれど「なんて、強気に返しちゃったけど」、「距離ってどのくらい」なのか、「結局その部分ちゃんと話し合ってなかった」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "誕生日プレゼントは絶対にだめ、「おめでとう」くらいなら軽く送ってもいいのか、と一人で悩み続ける姿がかわいらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "「けどもらった分ぐらいはお返ししたいな」と思いつつ、先週末に学校を休んでいた湊を心配しても、「私はそういうポジションの人間じゃない」とブレーキをかけてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "相手のためを思うからこそ動けない小雪のもどかしさが伝わってきて、見ていて少し苦しくなった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "その湊は、桃香に別れを切り出す決心をしていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "モノローグでは、これまでの自分が振り返られる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "相手がそれを望んでいるなら仕方ないって割り切っていたのは」、「決断を人に任せてる方が楽だからで」、「自分の選択じゃなかったら」、「自分の失敗にはならない」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "振られた側だから傷つけた側ではない」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "人が望むことに応えていれば」、「加害者にも悪者にもならない」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "そういう責任感のなさゆえの行動だった」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "前回、兄の言葉を受けて自分の弱さに気づいた湊が、ここでははっきりと自分の過去を言葉にしている。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "空っぽな自分を他人で埋めてただけなのに」という言葉はかなり痛いが、それを自分で認められたこと自体が、湊にとっては大きな一歩なのだと思う。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "別れを切り出す側ってこんなに気が重いんだ」というつぶやきに、湊がようやく相手と同じ場所に立ったことが表れていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "今まで「振られる側」でいたのは、悪者にならないために決断を人任せにしていた自分の無責任さ故だと気がつく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "夜の公園で、湊は「別れよう」と告げる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "私と別れて本命の人と付き合うの」と聞く桃香に、湊は「違う」、「そんな目的じゃない」、「俺自身の問題」と答えた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "幸せでいてほしいって思う」、「けど」、「その横にいるのは」、「俺じゃなくていい」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "そして「幸せにしたいじゃなくて」、「なってほしい」、「この気持ちは」、「恋愛じゃない」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "桃香の返事は、ずっと抱えてきた本音だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "好きなんじゃなくて付き合った義務感で演じてくれてるってずっと気づいてた」、「ずっとずっと辛かった」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "湊が謝ろうとすると、「付き合わなければよかったなんて言わないでよ」、「そこまで全部を否定しないでよ」と遮る。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "決意とともに、湊は桃香を夜の公園に呼び出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "一人になった桃香は「終わった終わった終わっちゃった」とつぶやき、「正直もう悩まなくていいと思うと少しほっとしてる」と自分に言い聞かせる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "けれど写真を消そうとスマホを見返すうちに、「この映画私が見たいって言ったのを覚えてくれてたんだよな」、「ここも行きたかった場所」、「通話もしたいって言ったら夜中まで付き合ってくれて」と、思い出があふれ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "好きなところを聞いたときに返ってきた「ポジティブで強くて賢いとこ」という答え。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "人形やアクセサリーのように扱われることが嫌だった桃香にとって、湊は「ちゃんと見ようとしてくれてた」、「知ろうとしてくれてた」人だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "その上で」、「私じゃなかった」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "なんで終わった今になって」、「いいとこばかり見えてくるんだろう」という言葉が、ただ静かに刺さる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "前回、小雪に言われた「結局心は不幸になると思う」という言葉の意味を、桃香はここでようやく受け止めたのだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "学校では、湊が自分から振ったといううわさが広がっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "帰り道、二人きりになった美姫は「私だけ、普通じゃない感じ」、「自然にできない、この感じ」、「昔は全然平気だったのに」と戸惑う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "ところが、動物を見かけた気がして草むらを確かめに行くと、出てきたのは丸い枯れ草のかたまり。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "西部劇でしか見ないやつじゃん」、「なんか愛着湧いてきたかも」と二人で笑い合ううちに、美姫は気づく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "「やっぱり私」、「ヨータといる時間が好き」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "恋愛とか友情とか関係なく」、「人として大好き」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "こんなシンプルなことなのに」、「なんで今は」、「こんなに考えすぎちゃうんだろう」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "そして帰り際、ふいに吹いた風に、陽太が「この風好き」、「秋が来る時って」、「なんかワクワクするよね」と言う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "冒頭で美姫が話していたのと、まったく同じ言葉だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "湊は初めて自分から別れを告げ、その重さを知った。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "桃香は別れたあとで湊の優しさに気づき、それでも前を向いて「そういう女になるもん」と宣言した。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "そして美姫は、ずっとそばにいた陽太への気持ちが恋だったことに気づいた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "湊と桃香の場面が、一緒にいるほど苦しくなっていく関係だったとすれば、美姫と陽太の場面は、一緒にいるだけで楽しくなる関係として描かれている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "この対比が一つの回の中に並べられていることで、二つの関係の違いがよりはっきりと伝わってきた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "桃香が求めていたのも、きっと美姫が陽太の隣で感じたような、自分を好きでいられる時間だったのだと思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "そして、湊の誕生日は目前だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "移り目 · Episode 22",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "距離を置くと約束した小雪、サプライズを準備する仲間たち、恋を自覚したばかりの美姫、そして変わらずそばで笑う陽太。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "夜晚公园分手",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "386da0a7dac64e7d899c73200d254560402ec16515a591b86a28cfc1efe14d81"
+}

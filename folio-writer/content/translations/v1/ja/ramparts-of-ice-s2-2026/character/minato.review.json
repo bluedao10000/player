@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "page": "character/minato",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "ja",
+  "source_hash": "7f36f1111be7a5afbe48814a3d38a54d4d3aa05379a95013b00cc4499c299f4d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/2/title",
+      "source": "変遷",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "文化祭",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/4/title",
+      "source": "移り目",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/5/title",
+      "source": "混線",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/character/name",
+      "source": "雨宫湊",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "文化祭上被问及幸福的湊",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/2/title",
+      "source": "夜晚公园分手",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/3/title",
+      "source": "独自回家",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "c47e3801e211216cef4bbf4ea78828234e4c6c374970f97b607d7a439827687e"
+}

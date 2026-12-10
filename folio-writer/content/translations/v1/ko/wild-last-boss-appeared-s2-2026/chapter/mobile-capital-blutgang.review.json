@@ -1,0 +1,330 @@
+{
+  "schema": 1,
+  "page": "chapter/mobile-capital-blutgang",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "ko",
+  "source_hash": "c6193571c1514f25d19baaed834cfc416caf35f99872e9f8d1b049e85dff10aa",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "そこでルファスが見つけた最大の目的が、「この世界にいたルファスの目的と真意を探り」、女神を引きずり出してその真意を問うことだった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "俺を巻き込んだ女神への逆襲だ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "配下を集める旅が、世界の仕組みそのものに挑む旅へと変わったことを、第2期の最初にはっきり示す導入になっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "一方で、公式のあらすじにもあるとおり、ルファスは自分の意識が本来のルファスに呑まれつつあることを自覚している。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "最近は穏やかになっていたはずの表情が、ふと昔のルファスのように見える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "その変化に、仲間が気づき始めていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "機動王都ブルートガングが現れた！ · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "しかし、自身の意識が本来のルファスに呑まれつつあることを自覚する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "一緒に行けないことを詫びる声とともに、ルファスに託されたのはウィルゴだった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "しかしご安心を」「代わりにウィルゴをつけましょう」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ウィルゴ本人も「森に残ってもおばあちゃんに追い出されるだけですし」と言いながら、「これからよろしくお願いします」と一行に加わる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "おばあちゃんじゃあねー」「ルファス様を頼んだぞー」という別れのやり取りが、なんとも微笑ましい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "機動王都ブルートガングが現れた！ · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "新たな「乙女」ウィルゴを仲間に加え、一行は覇道十二星天「蠍」スコルピウスの標的・機動王都ブルートガングを目指す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "七英雄の鍛冶王ミザールが建国した、工業の盛んなドワーフの国。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "その正体は、ミザール最後にして最大の作品とされる巨大なゴーレムだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "目の前に現れた機動王都の姿に、ルファスは思わず叫ぶ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "おいミザール」「お前だけ世界観間違えてないか」「なんでファンタジーで超巨大戦艦作ってるんだよ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "店主の正体は、十二星天の蟹のカルキノスだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ルファスの腰に手を回すカルキノスに、リーブラは「許可なくマスターの腰に手を回すのは」「グレーです」と即座に反応する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "軽薄なカルキノスと堅物なリーブラの掛け合いは、200年たっても変わらない関係を感じさせてくれた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "それでも、人間の中に紛れて暮らし、店を曲がりなりにも成功させた動機は、すべてルファスのためだった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "余は十二星天を手元に戻す旅をしている」「そなたは五人目だ」という呼びかけに、カルキノスは「変わらぬ忠誠をあなたに捧げましょう」と応える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "おバカだけれど、忠誠心は本物。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "カルキノスの愛すべきキャラクターがよく伝わる場面だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "そのとき、ブルートガングに緊急の放送が流れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "スコルピウスとの戦闘が始まったのだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "ルファスは「いよいよだな」とつぶやく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "一方のスコルピウスは、ルファスへの想いを口にしながら、閉ざされた国の中では毒の回りも早いだろうと笑みを浮かべていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "追い詰められたブルートガングは、ついに「天秤部隊を出す」「奴に対抗できるのはそれしかない」と切り札を投入する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "同じころ、国の内部には魔神族が侵入していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "ルファスはアイゴケロスに侵入者を追わせ、アリエスとリーブラを内部に残し、「ウィルゴは魔物の大群で一気にレベル上げといくか」とディーナ、カルキノス、ウィルゴを連れて外へ向かう。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第13話 · Episode 13",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "スコルピウスを止めるぞ」。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "81a8b079399d73b6d5951354d4e71e793bd934c27bfbff670aa5e4ebf392b968"
+}

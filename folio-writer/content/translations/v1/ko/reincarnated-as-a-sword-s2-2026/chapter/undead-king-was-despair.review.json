@@ -1,0 +1,420 @@
+{
+  "schema": 1,
+  "page": "chapter/undead-king-was-despair",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "ko",
+  "source_hash": "367d78cea31664986df4436d80da44194f71720d92013d01fc65d713047e4199",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "死霊の王は絶望でした",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "別れの時は笑顔でした",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "時空魔術奪取後は一気呵成 ジャンが命を削って浄化をかけた賜物か 思った以上に一気に決着でしたね リッチは数万もの怨霊を吸い、暴走してしまったらしい 切り抜ければフラン達の勝利 フランの潜在能力を引き出",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "未だ謎な師匠も潜在能力を?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "リッチは王国への復讐が動機 奇妙なのはその怨念に、どうも「名無し」も同調していたらしいことでした 彼と「名無し」の声が重なっていた 最悪、リッチも名無しと同一人物だと?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "すると実験施設は王国の?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "浮遊島は三国いずれにも属さない それを利用した脱法施設だった?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "主犯「王国」が今後フランの敵に?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "リッチは称号・大罪人と復讐者 彼の逆恨みという線も ですが思うに王国の研究犠牲者が合体、生まれたのがリッチだったんでしょうか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> ダンジョンマスターである死霊の王リッチには、物理攻撃も属性攻撃も効果がなかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "確かに、これを使わねば普通に殺されたかもしれないと思えば安い しかしやはり安くない代償ですわ リッチ、フランの攻撃がすり抜け効かない 幾度攻撃しても当たらない 魔法攻撃も当たらない なお剣への付与によ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "物理攻撃「できる」なら幻影ではない そのカラクリは?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ある意味定番ギミックですが、どうやって対応すべきかまるで見えませんね 通常の対幽体スキルは使用済み 専門家ジャンにも解らない アンデッドに精通している彼でさえ!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "とまれリッチ、数で押す戦術に変更 無尽蔵のアンデッド召喚へ やはり切り札を潰したのが効いたか と思いましたが、後から思えばそうでもなかったって感じでしたね 切り札でもあったのでしょうが 戦術変更、その",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "無論即座に治療 ですが前回での折れた骨露出といい 傷付き戦う姿を丁寧に描いていきますね 絶望再び ここに至り、冒頭で浄化したのと同型召喚 振り出しに戻した!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "徹底して心を折りにくるリッチ 目当ては身体 無抵抗にさせたい故の見せ札か 「隻眼のスケルトン」同格との乱戦 しかしフラン、隻眼同格クラスを圧倒 もちろん満身創痍 しかし単騎で八層、九層ボス同格をあっと",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "ハリウッド映画ムーブしてた!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "さらに無尽蔵の魔力を持ち、フランたちは徐々に疲弊。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "実は迷宮の炉を狙っていた 漂う怨念を魔力変換する装置 元々ジャンが想定し、期せずステファンと再会したことで彼女に託したというところか 迷宮を熟知する彼女のおかげだった?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "キャスト欄、「名無し」と声が重なった?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "彼も王国への復讐を願っていたと?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "炉の破壊で厄介さが増した!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "供給が絶たれても元魔力が膨大 貯蔵は十分だった 何より怒り狂った事で、手の付けられない大暴れを始めてしまいます もう遺体を使おうとは思わない むしろフラン達を傷めつけようと暴走 怒りに任せた大暴れか ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "とまれステータスはやはり桁外れ スキルも膨大に保有していた また後から思えば、膨大すぎて「見えるが気付きにくい」状態だったんですね 師匠ほどじゃあないにせよ リッチの精兵 リッチは金、銀のデュラハンを",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "師匠、一度は刀身とフランごと心を折られかけたものの 彼女が無言で剣を握った事で決意へ その種族、黒猫族は進化出来ない 進化し汚名を晴らしたい 差別を覆したい 特に宿敵、青猫族に蔑まれた一族 その誓いに",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "念話でジャンと作戦を打ち合せした師匠 フランを治療し反転攻勢へ 師匠の刀身も修復 だいぶ致命的っぽかったも治る!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "砕けても再生 やっぱり再生できますよねえ師匠!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "反転攻勢、パーティーアタック 微妙に意味深に応えた理由は?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "死霊術師に何をと?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "それとも致命傷、或いは死亡済み?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "ジャンが死霊喰らいステファンを召喚し反撃 彼女を軸に金さん銀さんを撃破 ステファン強い!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "フラン『絶望って、何?』",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "最後までフランの心は折れる事はなかった またステファン、リッチを「自分の創造主=マスター」という認識は保ったまま だが主はジャンだと分けて思考 この点、リッチ自身とも関わる事?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "リッチ、暴走 リッチは怨念を直接吸収し暴走 エクストラスキル「不浄の理8」 本来なら怨念を炉に通し、魔力に変換してから効率よく吸収して戦うスタイルでした しかし膨大な怨念を直接吸収 処理しきれず暴走 ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "師匠、ひとまず盾形状となってフランを防御 時間を稼いで閃いた おそらくリストにあった「潜在能力解放」で逆転を期す狙いでしょうか リスクを負い能力を引き出すスキル フラン、師匠の潜在能力といえば どれに",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "潜在能力解放は、隻眼では強化スキル ですが目的の進化に関わる事?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "フランに眠っている、今後到達できるかもしれない力を引き出すという事 疑似進化を果たせるか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "次回で「進化できること」を実証?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "また敵は王国だと?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "新たな冒険へ、道標となるエピソード?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "死霊の王は絶望でした · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "絶体絶命の危機に陥ってしまう。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "181cd186d9816a460832788fe54abc388d79cadee00558495122ff8421736bcd"
+}

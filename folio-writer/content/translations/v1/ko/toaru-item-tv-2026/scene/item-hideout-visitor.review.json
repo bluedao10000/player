@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/item-hideout-visitor",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "ko",
+  "source_hash": "1fd6c44d1a3d2e293b0d64fb420c00a793dd3914ba89da6cfab7738cc0dcfd32",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "華野超美",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "麦野决定绑走委托方常务",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "麦野沈利",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "04642159f62d535eaea0fd6091e134cea8b64cc2719c6b819a49c9acffe218d3"
+}

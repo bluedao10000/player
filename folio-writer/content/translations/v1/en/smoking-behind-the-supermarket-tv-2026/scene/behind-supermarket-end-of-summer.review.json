@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/behind-supermarket-end-of-summer",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "en",
+  "source_hash": "e9c36d4b329c6d0bc3a43d11a850593399b54cd788cbbab2c21debdd24d1cec4",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "スーパーの裏と夏の終わり",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "收银台前的担心",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "佐佐木",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "32745771a02ae490d9e56acb51db9920f860fb6ec7c4c38f0ff37ff3ac46aabb"
+}

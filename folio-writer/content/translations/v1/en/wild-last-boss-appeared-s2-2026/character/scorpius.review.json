@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "character/scorpius",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "en",
+  "source_hash": "3468eb269956912154307fa79529aeefd40ca8299ed2522a5d65a6c58dcb6cfa",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/2/title",
+      "source": "狩猎祭中的自信与相遇",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/character/name",
+      "source": "斯科尔皮乌斯",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "斯科尔皮乌斯黏着露法斯",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "496e5689cb3273a1298205a636dd7e889afe7ce8fc6c109d74800905f66d68f7"
+}

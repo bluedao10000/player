@@ -1,0 +1,490 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-19-mercurius-appears",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "ko",
+  "source_hash": "c039a0188b32d8bdecb27da6b7be1965312678dda348fd519caa5a2632668dae",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "第19話「七曜のメルクリウスが現れた！」",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "『魔物』が現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "第19話は、七曜のメルクリウスの独白から始まり、霊峰での決戦、十二星天の勢ぞろい、そしてルファスと勇者・瀬衣の初めての対面までが一気に描かれる回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "派手な見せ場が続く一方で、全編を貫いていたのは人形という言葉。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "敵として倒されるだけの存在が、それでも何かを守ろうとする姿が、この回を単なる勝利の話にしていなかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "冒頭のメルクリウスの語りは重い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "魔神族は理由もなく人類と敵対し、敵対をやめればマナに変わって死ぬ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "役目を終えた魔法のように」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "第16話で明かされた、魔神族は女神から放たれた攻撃魔法だという事実を、当事者の側から語り直したような独白だ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "七曜のメルクリウスが現れた！ · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "エリクサーを巡り、メルクリウスとの激闘を繰り広げるウィルゴと瀬衣たち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "人類を殺さねば消えてしまうのだから」、人類がいなくなれば自分たちもただ消えるだけ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "勝っても負けても行き止まりの宿命を、メルクリウスははっきりと自覚していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "そんな重い独白の直後に、人間の姿に化けたルーナが現れるのがうまい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "潜入のためだと言い張るルーナに、メルクリウスは「普段から変装する意味はないと思うが」と冷静に返しつつ、「人間はあまり好きではないが悪くない」と褒めてやる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "照れるルーナとのやりとりは微笑ましく、メルクリウスにとってルーナがどういう存在なのかが、短い会話だけで伝わってくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "その後、メルクリウスは陛下と呼ぶ相手に、天へ至る鍵を一度だけ使ってほしいと願い出る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "その「正式名称GMキー」という響きが、この世界がゲームの延長にあることを改めて突きつけてくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "願いは、魔神族を宿命から解放すること。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "聖地の結界の中で七曜も弱体化しているうえ、勇者一行は魔力を斬るスキルで流動体の体にも傷を与えていく。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "判断を誤ったか」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "この山なら水魔法で勇者たちを押し流せると踏んでいたが」、「まさか魔法無効スキル持ちがいるとは」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "さらにウィルゴのせいで、「ダメージをいくら与えても回復される」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "第18話で自信を持てと言われたウィルゴが、今回は仲間を支える側として敵の計算を狂わせているのが頼もしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "追い詰められたメルクリウスの叫びが、この回のいちばんの見どころだった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "私は負けん」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "七曜のメルクリウスが現れた！ · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "息の合った連携でメルクリウスを追い詰めたに思えたその時、胸に秘めた願いを叶えるため女神の誘いを受け入れ、さらなる力を得たメルクリウスが捨て身の攻撃を仕掛ける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "これをやってしまえば 二度と元には戻れぬのだろう」と分かったうえで、自分が自分でなくなっていくのを受け入れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "最後にテラを友と呼び、ルーナを託す言葉を残す姿には、敵ながら言葉を失った。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "第2期に入ってから、魔神族は倒されるべき敵としてだけでなく、女神に作られた存在として少しずつ輪郭を与えられてきた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "メルクリウスはその流れの中で、初めて自分の言葉で宿命に抗った魔神族だったと思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "エリクサーを求めた理由も、もとをたどれば仲間を宿命から逃がしたいという願いにつながっていたのかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "だからこそ、最後に頼ったのが自分たちを縛る女神の力だったという皮肉が、いっそう痛い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "巨大な水の化け物と化したメルクリウスの前に、盾となって現れたのはアリエスだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "勇者一行がルファスの敵だと知っているアリエスは、ウィルゴの頼みに一瞬複雑な顔をのぞかせる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "それでも、自分の役目はウィルゴのサポートだと割り切り、勇者たちを逃がすよう促して、自分は化け物の相手を引き受ける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "ルファスの命令を守りつつ、ウィルゴの気持ちも無下にしない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "このさじ加減に、アリエスの成長が見える気がした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "もっとも、焼いても焼いても周囲のマナで水が再生してきりがない。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "走る速度より水が増える速度の方が早いね」というアリエスの見立てどおり、状況は悪くなる一方で、アリエスもついに本気を出そうとする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "七曜のメルクリウスが現れた！ · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "絶体絶命のウィルゴたちの前に、一人の男が現れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "山に戻ったルファスは、アリエスでは相性が悪いと見て、マナそのものを消せるウィルゴに決着を託す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "まずはルファスがスキルで巨大な水を圧縮していく。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "ほう、まだ動くか」、「それならば、さらに圧縮してやろう」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "極限まで圧縮されたマナが伝説の結晶へと姿を変え、勇者の仲間が「実在していたのか」と驚くなか、ルファスは「派手に決めてくれ」とウィルゴに最後を任せる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "伝説の結晶ごと砕いてしまうあたりに、ルファス陣営らしい豪快さがあった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "ウィルゴが褒められて満面の笑みを浮かべる一方で、遠い地では「一つの仮初めの命が消えた」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "陛下と呼ばれた人物は「私が彼を破滅させた」とつぶやき、「ルーナを思って懇願する奴の目は」、「いつになく真剣だった」と振り返る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "『野生のラスボスが現れた！ 第2期』第19話「七曜のメルクリウスが現れた！」感想｜抗う人形 · Episode 19",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "そして「彼らは本当に人形なのだろうかと」迷いを口にする。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "ab1de8ad02ed8c50b0908cab48643eebaf93d4e3e29c3c731ccbf2dc056a4b86"
+}

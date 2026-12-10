@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "page": "chapter/kazano-choubi-episode-3",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "ko",
+  "source_hash": "791d90417905c594e82a8cd8aae93049474baeff6f3a4fd9b18555385bbe2ef0",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "麦野决定绑走委托方常务",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "華野超美",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "警策看取",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "この記事の作品: 『とある暗部の少女共棲(アイテム)』第3話「華野超美(ごにんめ)」は、口座凍結で資金繰りが危うくなったアイテムのもとに、五人目の少女がやってくる回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "電話の声は、とびきり危ない大仕事も一緒に持ち込んでくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "コロシアムと優勝賞金150億の仕組み、最後の一枠をめぐる絹旗と華野、そして一般人の死に怒る麦野まで、場面ごとに振り返っていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "『とある暗部の少女共棲(アイテム)』第3話「華野超美(ごにんめ)」は、原因不明の口座凍結で資金繰りが危うくなったアイテムのもとに、五人目の少女・華野超美がやってくる回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "第3話 華野超美ごにんめ 原因不明の口座凍結で資金繰りが危うくなったアイテム。『",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "電話の声が持ち込んだ大きな仕事、アイテム最後の一枠をめぐる絹旗と華野の争い、そして初めての襲撃。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "場面ごとに振り返っていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "第15学区の複合ビルの最上階。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "絹旗と華野は、アイテム最後の一枠を巡る争いに(強制的に)投げ込まれることに――。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "電話の声の指示どおり、新しい仲間として迎えてくれる人たちのもとへ向かう華野。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ところが、扉の向こうで待っていたのは、報酬が振り込まれていないことに怒り狂う麦野だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "きちんと仕事をしてきたのに、いったい何がどうなっているのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "最悪のタイミングで現れた新人という構図が、華野の不運さをよく表していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "▼ ネットの反応 #とある暗部の少女共棲#アイテムリアタイ気弱チワワ 元のツイートを見る 子犬のように縮こまる華野の姿は、これまでの戦闘場面で圧倒的な強さを見せてきたアイテムの面々とあまりにも対照的だ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "誰あれ、知り合い、と首をかしげるメンバーたちの反応も含めて、暗部に似つかわしくない少女の登場が、物語に新しい空気を持ち込んでいる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "報酬はきちんと振り込んでいる、と電話の声は言う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "華野超美――怯えた子犬のようなその少女は、麦野たちの希望を受けて『電話の声』が用意した変装と潜入の専門家だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "そこで麦野が選んだのは、依頼人である生命保険会社の常務をさらうことだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "仲介人を通した伝言ゲームに付き合っていられない。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "分かるところから片付けて糸口つかむのが暗部の基本だよ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "いきなり味方に牙をむくのかと慌てる華野に、メンバーたちは平然としている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "電話の声が保険会社や常務といった余計な情報まで伝えてきたのは、やりたければ好きにしろという黙認の合図。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "暗部絡みの領域まで不自然に情報収集した保険会社を探れば一社に絞れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "情報の出し方そのものを読むアイテムの手際は、まさに暗部のプロの仕事だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "依頼人を守る気が電話の声には本気でない以上、何らかの別の利害が絡んでいる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "いよいよ常務の車を襲撃する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "暗闇の五月計画で第一位の思考パターンを刷り込まれた絹旗は、どれくらいできるのかと聞かれて、人を殺す程度なら、と答える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "フレンダの地雷が炸裂し、車を止めることに成功。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "表の人間を殺したらまずいのでは、と心配する声に、頑丈な車だからこれくらいでは死なないと返す冷静さも含めて、アイテムの仕事の速さが際立っていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "▼ ネットの反応 超電磁砲3期の時とあなた違いすぎません???",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "#toaru #とある暗部の少女共棲 #bs11 元のツイートを見る ところが、そこへ現れたのが、液体の金属を操る少女だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "もともとは新しい高度干渉剤研究の産物で、実用化するには重すぎたが、自分の能力とは相性がいいという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "華野超美 · Episode 3",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "常務から窓のないビルについて知っていることを聞き出す約束になっている、学園都市の統括理事長に用があるのか、と問われて、潰す前に図面くらいは欲しい、と答える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "麦野决定绑走委托方常务",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "21e7a813311710c87a0d1eb151eb25c6f6ec4a70e8a33699ce91ebce99590bfc"
+}

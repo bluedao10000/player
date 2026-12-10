@@ -1,0 +1,510 @@
+{
+  "schema": 1,
+  "page": "chapter/twelve-heavenly-stars-sagittarius-appears",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "ja",
+  "source_hash": "f8293708496639ebc085b428914a57cf8941421e059f2388b91ef444b9e17649",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "リーブラ迎击サジタリウス之矢",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "十二星天サジタリウスが現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "第19話「七曜のメルクリウスが現れた！」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "狩猟祭の上位入賞者を迎えたのは、ドラウプニルの戦士長。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "猫の獣人で、名乗りの最後に「ネコである」と付け加えると、すかさず「見ればわかります」と返される。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "おかしいと思ってるのは俺だけなのか」という心の叫びまで含めて、冒頭から笑わせてくれた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "依頼の中身は、霊峰に赴き、そこに保管されているエリクサーを持ち帰ること。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "200年前に失われた伝説の霊薬ではないかと驚く声が上がる中、戦士長は「霊薬はまだ実在する」と断言する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "七英雄のドゥーベが保管していたのだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "国の守りの要である守護竜が突然重い病にかかり、このままでは国が攻め落とされてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "ウィルゴと瀬衣は、狩猟祭での活躍を称えられ、ドラウプニル皇帝から伝説の霊薬「エリクサー」の入手を依頼される。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "「エリクサーで動かなくなった足を治すことは可能ですか」という問いに、「可能だ動かない程度ならわずかな量でも確実に治るだろう」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "七英雄の一人を復活させられるなら危険に首を突っ込む価値はある、という思いが語られる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ゲームの定番の回復アイテムが、この世界では国の命運を左右する宝になっているのが面白い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "ところが、話を聞きつけた敵がすぐに現れる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "驚きだ まさかまだエリクサーが現存していたとは」、「そんなものがあっては」、「七英雄の傷が癒えてしまう」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "襲いかかってきた相手は、「誰かは知らんが一人」、「厄介なのが紛れ込んでいるようだな」と言い残して、あっさりと引いていった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "物理攻撃を受け付けない流動体の体に、強力な水魔法。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "奴が七曜の一人」、「水のメルクリウスにゃのか」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "語尾に猫らしさが出てしまう戦士長はさておき、七曜という言葉に場の空気が凍りつく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "一部の冒険者は「冒険者に頼むような仕事じゃねえぜそんなの」と離脱してしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "兵士を送れない理由も明かされる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "霊峰は聖地で、魔物除けの聖なる結界が張られている。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "その結界は我ら獣人に効果があるのだ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "そして、敵の側にも効果がある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "しかし、依頼内容を聞く二人の前に突然、「七曜」水のメルクリウスが姿を現す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ウィルゴも「あの、私も一緒に行かせてください」と名乗り出て、一行は霊峰へと向かうことになった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "勇者とその仲間、そして天翼族の少女。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "狩猟祭で出会ったばかりの顔ぶれが、国の命運を背負って同じ山を目指す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "一方、リーブラはカルキノスを連れてサジタリウスの痕跡をたどっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "至る所に、しかも意図的に痕跡が残されている。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "相手は私をご指名のようです」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "待っていたのは、狩猟祭で実況をしていた青年の姿をした男だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "だが、それは魔法で作り出した幻影。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "そして明かされたのは、「俺は今レオンと行動を共にしている」という事実。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "リーブラは、レオンがルファスへの忠義の欠片もなく、虎視眈々と玉座を狙っていた男だと断じる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "200年前にルファス様を失った後は、完全に野生に帰った裏切り者」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "サジタリウスが語ったのは、ケンタウロス族の事情だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "俺たちケンタウロス族は魔物として扱われる」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "その理由をリーブラは「二足歩行ではないからです」と即答する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "人間の形から逸脱せず、人と共生できるものを人類と定義する。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "一方、リーブラとカルキノスは、覇道十二星天「射手」サジタリウスの捜索を開始する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "一族の未来を背負ったサジタリウスの覚悟は本物で、単純な裏切りとは言い切れない重さがあった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "交渉は決裂し、戦いが始まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "サジタリウスの矢を防いだのは、リーブラが盾にしたカルキノスだった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "カルキノスバリア」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "抗議するカルキノスに、「盾しか能がないあなたに見せ場を与えているのです」、「我慢しなさい」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "カルキノスの扱いのひどさには笑うしかない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "サジタリウスが放つのは、必ず敵を貫く必中の矢。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "十二星天サジタリウスが現れた！ · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "避けることができないならば あなたに合わせて攻撃を放ちます」と、リーブラは右腕のリミッターを解除して迎え撃つ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "リーブラ迎击サジタリウス之矢",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "bd1b4e86dcf6db096d12b9d81261f4344cfb4e96ae8eb5305609c9af41e68ab5"
+}

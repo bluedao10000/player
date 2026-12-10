@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/luphas-faces-scorpius",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "ja",
+  "source_hash": "c9bc8c3581c625aba344c8ef7eb750bdda45e39be8096fab4aa796876156b5f9",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene/title",
+      "source": "露法斯站在要塞平台",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "露法斯",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "7383fb50403b9ad36ef46551ed3e4daaecc63572c4cc86bdbb341644c808acc5"
+}

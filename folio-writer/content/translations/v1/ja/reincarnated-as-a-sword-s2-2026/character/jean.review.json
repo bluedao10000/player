@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "character/jean",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "ja",
+  "source_hash": "291d707a972d274c22f61e6aaad5ccb158af2a95ac460ba745475898e1e4cdd8",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "飘在空中的是座岛",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/2/title",
+      "source": "死霊の王は絶望でした",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "b27f458625dcdb43ce996bcfea759a01e806e737ce29709339b2630b7b12debf"
+}

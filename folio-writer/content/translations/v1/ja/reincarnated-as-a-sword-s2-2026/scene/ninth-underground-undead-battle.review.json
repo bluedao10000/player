@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/ninth-underground-undead-battle",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "ja",
+  "source_hash": "2254ed2eb9df2a72baee2803dbf8850b4f2ed4a18566db7d830342be5ea8ac2f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "アンデッドはガチガチでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "芙兰承受重击受伤",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "芙兰",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "182e22e0d8a5badc2a6c265f3ae65a26149659c041284834d12f082d4cb1fa5d"
+}

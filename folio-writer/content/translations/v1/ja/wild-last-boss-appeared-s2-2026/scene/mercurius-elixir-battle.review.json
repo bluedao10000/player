@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/mercurius-elixir-battle",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "ja",
+  "source_hash": "2b144aca91e7442f439d7a67d4280718962494a3794fd0f3e650a9b6dc457b52",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "第19話「七曜のメルクリウスが現れた！」",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "露法斯",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "1eb0090863a0c78bfb4fb9079ab86852620618e614adede0e3f4417c9ae391db"
+}
