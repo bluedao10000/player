@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from 'node:crypto'
-import { explorationRequestAllowed } from '@anime/shared/exploration'
+import { explorationRequestAllowed, roleplayRequest } from '@anime/shared/exploration'
 
 export const readerAuthPrefix = '/reader-auth/'
 export const globalRelayHeader = 'X-Global-Relay-Secret'
@@ -16,7 +16,7 @@ const globalWrites = new Set([
 const globalOnly = /^(?:google|wallet|payment-orders|paypal)(?:\/|$)/
 const paymentOrder = /^payment-orders\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
 const paypalCapture = /^paypal\/orders\/[A-Z0-9]{1,36}\/capture$/
-const sharedReads = new Set(['methods', 'state', 'membership'])
+const sharedReads = new Set(['methods', 'state', 'membership', 'weekly-watches'])
 const sharedWrites = new Set(['analytics', 'companion-exposure', 'code', 'verify', 'logout', 'merge', 'bookmark', 'progress', 'email/link'])
 
 export function readerAuthAction(pathname: string) {
@@ -32,7 +32,7 @@ export function globalActionOnly(path: string) {
 export function globalReaderActionAllowed(path: string, post: boolean) {
   return (post ? globalWrites.has(path) || paypalCapture.test(path) || (path.endsWith('/transactions') && paymentOrder.test(path.slice(0, -13)))
     : globalReads.has(path) || paymentOrder.test(path)) ||
-    (post ? sharedWrites : sharedReads).has(path) || explorationRequestAllowed(path, post)
+    (post ? sharedWrites : sharedReads).has(path) || explorationRequestAllowed(path, post) || Boolean(roleplayRequest(path, post))
 }
 
 export function trustedGlobalRelay(headers: Headers) {

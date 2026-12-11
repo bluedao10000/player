@@ -106,19 +106,50 @@ func publicEdition(ctx context.Context, tx pgx.Tx, slug string) (*publicWork, er
 	if err = w.World.validate(); err != nil {
 		return nil, err
 	}
-	w.Pages = map[string]json.RawMessage{}
+	w.Pages, err = publicPages(ctx, tx, slug)
+	if err != nil {
+		return nil, err
+	}
+	var members json.RawMessage
+	if err = tx.QueryRow(ctx, `SELECT coalesce(jsonb_agg(jsonb_build_object('slug',slug,'episode',episode,'position',position,'title',title,'card',card) ORDER BY position,slug),'[]') FROM companion_published_members WHERE v=$1`, w.SourceVersion).Scan(&members); err != nil {
+		return nil, err
+	}
+	w.Pages["members"] = members
+	var set int64
+	err = tx.QueryRow(ctx, cq.ActiveSet, w.SourceVersion).Scan(&set)
+	if err == nil {
+		pack := &publishedPack{}
+		if err = tx.QueryRow(ctx, cq.PackSet, set, w.SourceVersion).Scan(&pack.Digest, &pack.Manifest, &pack.Base); err != nil {
+			return nil, err
+		}
+		pack.Episodes, err = companion.Episodes(ctx, tx, set)
+		if err != nil {
+			return nil, err
+		}
+		w.Pack = pack
+	} else if !errors.Is(err, pgx.ErrNoRows) {
+		return nil, err
+	}
+	if err = collectAssets(&w, os.Getenv("KNOWLEDGE_ARCHIVE_DIR")); err != nil {
+		return nil, err
+	}
+	return &w, nil
+}
+
+func publicPages(ctx context.Context, tx pgx.Tx, slug string) (map[string]json.RawMessage, error) {
+	pages := map[string]json.RawMessage{}
 	fetch := func(key, sql string, args ...any) error {
 		var b []byte
 		if err := tx.QueryRow(ctx, sql, args...).Scan(&b); err != nil {
 			return err
 		}
-		if !json.Valid(b) {
+		if !json.Valid(b) || bytes.Equal(b, []byte("null")) {
 			return fmt.Errorf("missing public projection %s", key)
 		}
-		w.Pages[key] = b
+		pages[key] = b
 		return nil
 	}
-	if err = fetch("world", catalog.World, slug); err != nil {
+	if err := fetch("world", catalog.World, slug); err != nil {
 		return nil, err
 	}
 	rows, err := tx.Query(ctx, `SELECT kind, item FROM (
@@ -151,28 +182,7 @@ func publicEdition(ctx context.Context, tx pgx.Tx, slug string) (*publicWork, er
 			return nil, err
 		}
 	}
-	if err = fetch("members", `SELECT coalesce(jsonb_agg(jsonb_build_object('slug',slug,'episode',episode,'position',position,'title',title,'card',card) ORDER BY position,slug),'[]') FROM companion_published_members WHERE v=$1`, w.SourceVersion); err != nil {
-		return nil, err
-	}
-	var set int64
-	err = tx.QueryRow(ctx, cq.ActiveSet, w.SourceVersion).Scan(&set)
-	if err == nil {
-		pack := &publishedPack{}
-		if err = tx.QueryRow(ctx, cq.PackSet, set, w.SourceVersion).Scan(&pack.Digest, &pack.Manifest, &pack.Base); err != nil {
-			return nil, err
-		}
-		pack.Episodes, err = companion.Episodes(ctx, tx, set)
-		if err != nil {
-			return nil, err
-		}
-		w.Pack = pack
-	} else if !errors.Is(err, pgx.ErrNoRows) {
-		return nil, err
-	}
-	if err = collectAssets(&w, os.Getenv("KNOWLEDGE_ARCHIVE_DIR")); err != nil {
-		return nil, err
-	}
-	return &w, nil
+	return pages, nil
 }
 
 func InstallKnowledge(ctx context.Context, db *pgx.Conn, market string, r KnowledgeRelease) error {

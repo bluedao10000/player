@@ -9,7 +9,6 @@ import { mediaExtension, mediaStatus } from './media.ts'
 import { openUsage, closeUsage, pendingUsage, acknowledgeUsage, configureVisionCount, waitForStreamUsage } from './model-api.ts'
 import { prepareEpisodeConfiguration } from './episode-configuration-task.ts'
 import { runProductionModel } from './production-model.ts'
-import { streamWorkbenchRun } from './workbench.ts'
 import { research } from './research.ts'
 import { ExecutionCounters, readAgentStatus } from './executions.ts'
 import { storySceneHandler } from './story-scene-service.ts'
@@ -75,7 +74,6 @@ try {
     growth: input => growthCommand(main, input),
     media: input => mediaStatus(main, input),
     count: countVisionInput,
-    workbench: streamWorkbenchRun,
     configuration: (id, input, deadline) => prepareEpisodeConfiguration(dir, id, input, deadline),
     planning: (id, round, attempt, body, deadline) => runProductionModel(dir, id, round, attempt, 'planning', body, deadline),
     research: (id, phase, body, deadline) => research(dir, id, phase, body, deadline),

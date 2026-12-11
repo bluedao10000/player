@@ -44,7 +44,6 @@ type Operation uint8
 
 const (
 	Scene Operation = iota + 1
-	Workbench
 	Research
 	Media
 	Configuration
@@ -96,7 +95,6 @@ type route struct {
 
 var routes = [...]route{
 	Scene:         {"POST", "/internal/story/scene", ReaderSceneScope, 1 << 20, 480 * time.Second},
-	Workbench:     {"POST", "/internal/workbench/runs", ProducerScope, 256 << 10, 260 * time.Second},
 	Research:      {"POST", "/internal/research", ProducerScope, 160 << 10, 480 * time.Second},
 	Media:         {"POST", "/internal/media", ProducerScope, 4 << 10, 12 * time.Second},
 	Configuration: {"POST", "/internal/episode-configuration", ProducerScope, 65536, 180 * time.Second},
@@ -109,7 +107,7 @@ var routes = [...]route{
 func (op Operation) path(args Args) (string, bool) {
 	path := routes[op].path
 	switch op {
-	case Workbench, Configuration, Research, Planning:
+	case Configuration, Research, Planning:
 		if !args.ID.Valid() {
 			return "", false
 		}
@@ -396,13 +394,6 @@ func (b responseBody) Close() error {
 	return nil
 }
 
-func WorkbenchTimeout(target Target) time.Duration {
-	if target.Strict() {
-		return routes[Workbench].timeout
-	}
-	return 240 * time.Second
-}
-
 func CheckBody(op Operation, body []byte) error {
 	if op <= 0 || int(op) >= len(routes) {
 		return errors.New("invalid agent operation")
@@ -436,11 +427,7 @@ func Do(ctx context.Context, target Target, op Operation, args Args, body []byte
 	}
 	base := target.base
 	base.Path += path
-	timeout := r.timeout
-	if op == Workbench {
-		timeout = WorkbenchTimeout(target)
-	}
-	run, cancel := context.WithTimeout(ctx, timeout)
+	run, cancel := context.WithTimeout(ctx, r.timeout)
 	var payload io.Reader
 	if r.method == http.MethodPost {
 		payload = bytes.NewReader(body)

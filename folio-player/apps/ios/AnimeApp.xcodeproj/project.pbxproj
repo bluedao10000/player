@@ -58,6 +58,7 @@
 		9D93BF5D61B038B2C6E14685 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		AA0CDB96325EF61173A93ACC /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
 		B18EBE3D26BE77D670B3A41C /* ReaderAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReaderAccount.swift; sourceTree = "<group>"; };
+		B2DF07C6EBCA457B2F65E531 /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
 		D22AF4031EA93A2A6312F1DE /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
 		E18D092E0EA3C95DD0D4E7C4 /* WebReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebReader.swift; sourceTree = "<group>"; };
 		E4D654DA3EDFFDC188CC0A88 /* ReaderLogin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReaderLogin.swift; sourceTree = "<group>"; };
@@ -167,6 +168,7 @@
 		D7DB2D208056E288FB56D70D /* Config */ = {
 			isa = PBXGroup;
 			children = (
+				B2DF07C6EBCA457B2F65E531 /* Version.xcconfig */,
 				120097FD10F73D7EDDD5300C /* WeChat.xcconfig */,
 			);
 			path = Config;
@@ -460,6 +462,7 @@
 		};
 		3F82442E2829E98471C9FCBA /* Prod */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = B2DF07C6EBCA457B2F65E531 /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -493,7 +496,6 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "$(FOLIO_APPLE_TEAM_ID)";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -507,7 +509,6 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 5.0.2;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -658,6 +659,7 @@
 		};
 		C1A2821F9BACE10A49EE8E9F /* Sandbox */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = B2DF07C6EBCA457B2F65E531 /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -691,7 +693,6 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "$(FOLIO_APPLE_TEAM_ID)";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -705,7 +706,6 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 5.0.2;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -771,6 +771,7 @@
 		};
 		E2CFD06FFA15811D9C1E4CDC /* Test */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = B2DF07C6EBCA457B2F65E531 /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -804,7 +805,6 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "$(FOLIO_APPLE_TEAM_ID)";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -824,7 +824,6 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 5.0.2;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -839,6 +838,7 @@
 		};
 		EEEFAA9ED31DAE470B570274 /* Dev */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = B2DF07C6EBCA457B2F65E531 /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -872,7 +872,6 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "$(FOLIO_APPLE_TEAM_ID)";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -892,7 +891,6 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 5.0.2;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

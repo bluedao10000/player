@@ -13,6 +13,7 @@ import type {
   discoverHome,
   discoverySearch,
 } from './discover'
+import { WeeklySection } from './weekly-section'
 import './discover.css'
 
 const stripSizes = '(max-width: 650px) 42vw, (max-width: 920px) 22vw, min(16vw, 200px)'
@@ -149,6 +150,7 @@ export function DiscoverHome({
       ) : (
         <h1>发现作品</h1>
       )}
+      <WeeklySection updates={page.weekly} />
       <ContinueReading />
       <section className="folio-section" id="world">
         <SectionHeader href="/works" link={'全部 ' + page.total + ' 部作品'}>

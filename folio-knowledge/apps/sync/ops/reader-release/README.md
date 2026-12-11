@@ -10,7 +10,7 @@
 2. 业务节点制作库应用迁移 046 并执行已有的 [媒体角色授权](../production/media-grants.psql)。媒体节点沿用其受限 socket 连接。
 3. 入口节点读库新建专用登录角色 `folio_release`，运行 [receiver.psql](receiver.psql)。在接收目录以 0600 权限写入 receiver.env，内含该角色连接容器网络 db 的 DATABASE_URL。安装可执行的 [receive.sh](receive.sh)。脚本从运行中的公开 API 查询 archive 挂载位置，容器以归档属主 UID 501 运行。
 4. 媒体节点用独立 Ed25519 密钥。只把公钥加入入口节点的 authorized_keys，前缀为 `restrict,command="/opt/folio/reader-release/receive.sh"`。在媒体节点的 `~/folio-data/publish/ssh_config` 定义 Host folio-reader，配置 HostName、User、IdentityFile、IdentitiesOnly、UserKnownHostsFile 和 StrictHostKeyChecking yes。通过管理连接核对服务器主机公钥并写入专用 known_hosts。
-5. 在媒体节点把同目录下的 service 和 timer 安装到 /etc/systemd/system，执行 `systemctl daemon-reload` 及 `systemctl enable --now folio-reader-release.timer`。发布入口只需要登记 [分集配置](../../../../docs/知识库构建流程.md)。
+5. 在媒体节点把同目录下的 service 和 timer 安装到 /etc/systemd/system，执行 `systemctl daemon-reload` 及 `systemctl enable --now folio-reader-release.timer`。发布入口只需要登记 [分集配置](../../../../../folio-player/docs/知识库构建流程.md)。
 
 ## 检查与暂停
 
@@ -18,6 +18,6 @@
 
 ## 正式站内网传输
 
-媒体节点 ssh_config 的 folio-reader 指向入口节点 Mesh 地址，使用 `ProxyCommand /usr/bin/nc -U /srv/folio-data/release-socket/reader.sock`。专用 relay 从媒体节点 Mesh IP 连接入口节点 Mesh IP 的 TCP 2222，接收侧转发到本机 sshd。保留原 host key 的 HostKeyAlias 与严格校验。authorized_keys 里的发布专用公钥同时限定入口节点 Mesh Docker 网桥来源、restrict 和原接收命令。发布器只使用这个 socket，公网 HTTPS 用于验证读者看到的结果。地址与规则见[部署架构](../../../../docs/部署架构.md)。
+媒体节点 ssh_config 的 folio-reader 指向入口节点 Mesh 地址，使用 `ProxyCommand /usr/bin/nc -U /srv/folio-data/release-socket/reader.sock`。专用 relay 从媒体节点 Mesh IP 连接入口节点 Mesh IP 的 TCP 2222，接收侧转发到本机 sshd。保留原 host key 的 HostKeyAlias 与严格校验。authorized_keys 里的发布专用公钥同时限定入口节点 Mesh Docker 网桥来源、restrict 和原接收命令。发布器只使用这个 socket，公网 HTTPS 用于验证读者看到的结果。地址与规则见[部署架构](../../../../../folio-player/docs/部署架构.md)。
 
 接收端配置 `IMAGE_ADMIN_URL` 和 `IMAGE_API_TOKEN` 连接业务节点私有图片管理端。接收器上传、公开和校验 SHA-256 后才提交读者发布事务。发送端随后验证静态入口、阅读 API、iOS 数据和 `img.folio.example` 原件摘要。

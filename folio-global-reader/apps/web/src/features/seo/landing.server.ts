@@ -1,3 +1,6 @@
+import { readRoleplayStatus, roleplayLandingCopy, type ReadRoleplayStatus } from './roleplay-landing.server'
+import weeklyStyle from '../worlds/weekly-updates.css?raw'
+import { renderWeeklyUpdates } from '../worlds/weekly-html.server'
 import { fieldAttributes, narrowCoverage, pageCoverage, projectFields } from '../translations/provenance'
 import { editorialValue } from '../translations/editorial'
 import type { TranslationService } from '../translations/service.server'
@@ -14,6 +17,7 @@ import {
   worldChapter,
   worldCharacter,
   worldScene,
+  serverKnowledgeApiUrl,
   KnowledgeError,
   type WorldOverview,
   type SceneDetail,
@@ -38,7 +42,9 @@ const people = (cards: { href: string; name: string }[]) =>
   cards.map((c) => ({ ...projectFields([c, { title: "name" }]), href: c.href, title: c.name }))
 type Head = ReturnType<typeof chapterHead>
 type LandingOptions = {
+  readRoleplay?: ReadRoleplayStatus
   contentOrigin?: string
+  weeklyOrigin?: string
   loadAssetTags?: () => Promise<string>
   view?: ReaderView
   page?: PageId
@@ -155,10 +161,10 @@ ${localized ? htmlMetadata(localized) : legacyHead}
 ${localized ? openGraph.split('\n').filter(line => line.includes('property="og:image"')).join('\n') : ''}
 ${graph ? '<script data-landing type="application/ld+json">' + JSON.stringify(graph).replace(/</g, '\\u003c') + '</script>' : ''}
 ${home ? '<script data-landing id="folio-home-data" type="application/json">' + JSON.stringify(payload).replace(/</g, '\\u003c') + '</script>' : ''}
-<style>${skeletonStyle}</style>
+<style>${skeletonStyle}${home?.weekly.length ? weeklyStyle : ''}</style>
 <noscript><style>.folio-loading{display:none}.folio-loading~.folio-landing-content{display:block}</style></noscript>
 ${assetTags}</head><body><div id="app">
-${skeleton(path, t('status.loading'))}
+${url.searchParams.get('roleplay') === '1' ? '' : skeleton(path, t('status.loading'))}
 <main class="wrap folio-landing-content">
 <h1>${contentTitle}</h1><p>${localized && sourceBackedDetail && !localized.fallback ? source(contentDescription, fields?.description, "description") : escape(contentDescription)}</p>${notice}${controls}${localized?.fallback && description && page && (page.kind === 'detail' || page.kind === 'work') ? `<p>${source(description, fields?.description, "description")}</p>` : ''}${body}
 ${links.length ? `<nav>${links.map(c => `<p><a href="${href(c.href)}">${localized && !/^\/(works|characters|stories)$/.test(c.href) ? source(c.title, c, 'title') : escape(c.title)}</a></p>`).join('')}</nav>` : ''}
@@ -182,7 +188,7 @@ const alias = (href: string, url: URL) => {
   })
 }
 export async function landing(url: URL, {
-  contentOrigin, loadAssetTags, view = domesticView, page: identity, coverage = sourceCoverage, translations,
+  contentOrigin, weeklyOrigin, loadAssetTags, readRoleplay, view = domesticView, page: identity, coverage = sourceCoverage, translations,
 }: LandingOptions = {}): Promise<Response> {
   const path = identity ? originPath(identity) : url.pathname.replace(/\/$/, '') || '/'
   const page = documentPage.bind(undefined, loadAssetTags, { url, view, page: identity, coverage })
@@ -197,7 +203,7 @@ export async function landing(url: URL, {
     ...(translations ? { transport: translations.transport, locale: view.locale } : {}) } : undefined
   try {
     if (path === '/') {
-      const home = await discoverHome(server, view.localized ? view.locale : undefined)
+      const home = await discoverHome(server, view.localized ? view.locale : undefined, weeklyOrigin)
       return await page(
         '/',
         t('brand.name') + ' · ' + t('page.home.title'),
@@ -214,7 +220,7 @@ export async function landing(url: URL, {
           })),
         ],
         undefined,
-        '',
+        renderWeeklyUpdates(home.weekly, view.locale, view.localized),
         home,
         coverageFor(home, "home"),
       )
@@ -248,6 +254,19 @@ export async function landing(url: URL, {
     const work = root === 'work' ? slug : 'tidepost'
     const content = root === 'work' ? id : slug
     if (root === 'story' || child === 'chapter') {
+      if (url.searchParams.get('roleplay') === '1') {
+        const copy = roleplayLandingCopy[view.locale]
+        const status = await readRoleplayStatus(readRoleplay ?? ((work, chapter) => fetch(
+          new URL('/api/v1/reader/roleplay/' + work + '/' + chapter + '/status', serverKnowledgeApiUrl()),
+          { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(4500) },
+        )), work, content)
+        const description = status ? copy.episode(status.episode) + ' · ' + copy[status.status] : copy.unavailable
+        const result = await page(path, status?.title || copy.heading, '', [], undefined,
+          `<section id="episode-roleplay"><p>${escape(description)}</p><noscript><p>${escape(copy.javascript)}</p></noscript>
+<a href="${view.localized ? '/' + view.locale + '/' : '/'}">${escape(copy.back)}</a></section>`)
+        result.headers.set('X-Robots-Tag', 'noindex')
+        return result
+      }
       const p = await worldChapter(work, content, server)
       if (view.localized) {
         if (!sameReaderPage(p.chapter.href, path)) throw new KnowledgeError(404)

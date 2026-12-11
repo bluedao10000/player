@@ -31,6 +31,7 @@ docker run -d --name "$prefix-gin" --network "$prefix" --ip 172.31.250.4 --netwo
     -v "$PWD/deploy/gateway/tests/fixture.py:/fixture.py:ro" python:3-alpine python /fixture.py >/dev/null
 docker run -d --name "$prefix-reader" --network "$prefix" --ip 172.31.250.5 --network-alias reader-api \
     -e KNOWLEDGE_API_URL=http://gin-fixture:4311 -e READER_API_TRUSTED_PROXY_IP=172.31.250.3 \
+    -e READER_PUBLIC_ORIGIN=https://www.folio.example \
     folio-reader-api-cutover-test >/dev/null
 # Browser selection uses cold derivatives; its 503 fallback is tested separately.
 docker run -d --name "$prefix-image" --network "$prefix" --ip 172.31.250.6 --network-alias image -p 127.0.0.1::14580 \

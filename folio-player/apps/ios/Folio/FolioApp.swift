@@ -95,6 +95,7 @@ struct DirectoryView: View {
     ScrollView {
       LazyVStack(alignment: .leading, spacing: 18) {
         if kind == .discover {
+          if query.isEmpty { WeeklyEpisodes() }
           if query.isEmpty, let lead = featured {
             NavigationLink(value: Page.world(lead.slug)) {
               Cover(path: lead.image, title: lead.title, label: lead.edition)
@@ -498,6 +499,52 @@ private struct FeaturedReadingCard: View {
     }
     if let percent = item.readingPercent {
       EditorialBadge(title: "读到 \(percent)%", tint: sky)
+    }
+  }
+}
+
+private struct WeeklyEpisodes: View {
+  struct Episode: Decodable, Identifiable {
+    let work, chapter, workName, status: String
+    let episode: Int
+    var id: String { work + "/" + chapter }
+  }
+  struct Release: Decodable { let items: [Episode] }
+  struct Watches: Decodable { let watched: [String] }
+
+  @Environment(Shelf.self) private var shelf
+  @State private var episodes: [Episode] = []
+  @State private var watched = Set<String>()
+
+  var body: some View {
+    Group {
+      if !episodes.isEmpty {
+        ReaderSection(title: "本周更新") {
+          ForEach(episodes) { item in
+            let status = item.status == "scheduled" ? "待播出" : watched.contains(item.id) ? "已看完" : "已播出"
+            let label = "第 \(item.episode) 集 · " + status
+            NavigationLink(value: Page.episodeRoleplay(item.work, item.chapter, item.workName)) {
+              EntryRow(title: item.workName, subtitle: label, image: nil)
+            }
+            .accessibilityIdentifier("weekly-episode-" + item.chapter)
+          }
+        }
+      }
+    }
+    .task(id: shelf.user?.id) {
+      let updates = (try? await LibraryAPI.load("weekly-updates", as: Release.self))?.items ?? []
+      guard !Task.isCancelled else { return }
+      episodes = updates
+      watched = []
+      if shelf.user != nil {
+        let query = updates.filter { $0.status == "aired" }.map { URLQueryItem(name: "episode", value: $0.id) }
+        if !query.isEmpty,
+          let response = try? await shelf.call("weekly-watches", query: query),
+          let watch = try? JSONDecoder().decode(Watches.self, from: response),
+          !Task.isCancelled {
+          watched = Set(watch.watched)
+        }
+      }
     }
   }
 }

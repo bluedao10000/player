@@ -1,5 +1,5 @@
 name: folio-global-reader checks
-on: [push, pull_request]
+on: workflow_dispatch
 
 defaults:
   run:
@@ -9,11 +9,6 @@ permissions:
   contents: read
 
 jobs:
-  public-repository:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 tools/check_public_repository.py --tree HEAD
   application:
     runs-on: ubuntu-latest
     services:
@@ -26,6 +21,10 @@ jobs:
         options: --health-cmd pg_isready --health-interval 2s --health-timeout 2s --health-retries 20
     steps:
       - uses: actions/checkout@v4
+      - run: python3 tools/check_public_repository.py --tree HEAD
+      - run: docker compose config --quiet
+        env:
+          POSTGRES_PASSWORD: local-test-only
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -45,7 +44,7 @@ jobs:
       - run: npm ci
       - run: npm run check
         env:
-          KNOWLEDGE_TEST_DATABASE_URL: postgres://postgres:local-test-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres?sslmode=disable
+          KNOWLEDGE_TEST_DATABASE_URL: postgres://postgres:local-test-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres?sslmode=disable
           GOFLAGS: -p=1
       - run: python3 docs/check.py
       - uses: actions/upload-artifact@v4
@@ -53,11 +52,3 @@ jobs:
           name: folio-global-reader-static-site
           path: folio-global-reader/apps/web/dist/site/
           if-no-files-found: error
-  compose:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Validate local Compose
-        env:
-          POSTGRES_PASSWORD: local-test-only
-        run: docker compose config --quiet

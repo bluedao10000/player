@@ -22,10 +22,6 @@ export function globalWalletEnabled() {
   return globalSettings().walletEnabled
 }
 
-export function globalTestPaymentEnabled() {
-  return globalSettings().testPaymentEnabled
-}
-
 function testPaymentPanel(settings: GlobalSettings, id: string) {
   if (!settings.testPaymentEnabled) return ''
   return `<section class="account-card" id="test-payment" data-reader="${id}" tabindex="-1" aria-labelledby="test-payment-title">

@@ -54,6 +54,8 @@ services:
     restart: unless-stopped
     environment:
       <<: [*database, *content-model]
+      CONTENT_API_URL: ${CONTENT_API_URL:-}
+      CONTENT_ROLEPLAY_TOKEN: ${CONTENT_ROLEPLAY_TOKEN:-}
       FOLIO_ANALYTICS_ENV: ${FOLIO_ANALYTICS_ENV:-}
       KNOWLEDGE_ADMIN_TOKEN: ${KNOWLEDGE_ADMIN_TOKEN:-}
       KNOWLEDGE_ADMIN_OPERATOR: ${KNOWLEDGE_ADMIN_OPERATOR:-}

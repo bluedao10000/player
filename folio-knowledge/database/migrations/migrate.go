@@ -113,6 +113,18 @@ func baselineStep(version string) migration {
 //go:embed 092_knowledge_channels.sql
 var channelSchema string
 
+//go:embed 093_content_publications.sql
+var contentPublicationsSchema string
+
+//go:embed 094_episode_editorial.sql
+var episodeEditorialSchema string
+
+//go:embed 095_anime_follow.sql
+var animeFollowSchema string
+
+//go:embed 096_collected_editorial.sql
+var collectedEditorialSchema string
+
 //go:embed upgrade_checks.sql
 var upgradeChecks string
 
@@ -165,6 +177,10 @@ func versions() []migration {
 		migration{"086.sql", executeSQL(companionMediaSchema)},
 		migration{"087.sql", executeSQL(companionMediaBackfillSchema)},
 		migration{"092.sql", installMissingSchema(channelSchema, migrationSection(upgradeChecks, "channel"))},
+		migration{"093.sql", executeSQL(contentPublicationsSchema)},
+		migration{"094.sql", executeSQL(episodeEditorialSchema)},
+		migration{"095.sql", executeSQL(animeFollowSchema)},
+		migration{"096.sql", executeSQL(collectedEditorialSchema)},
 	)
 }
 

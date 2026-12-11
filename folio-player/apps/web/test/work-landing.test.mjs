@@ -176,3 +176,59 @@ test('series overview renders episode-1 hero artwork, illustrated episode cards,
   assert.match(html, /聊 TA/)
   assert.doesNotMatch(html, /<textarea/)
 })
+
+test('the domestic home only serializes spoiler-safe weekly entries and degrades independently', async t => {
+  const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
+    server: { middlewareMode: true, ws: false, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  t.after(() => vite.close())
+  const { landing } = await vite.ssrLoadModule('/src/features/seo/landing.server.ts')
+  const episode = { work: 'test-serial', chapter: 'episode-four', workName: '末班站台', episode: 4, status: 'aired' }
+  let available = true
+  t.mock.method(globalThis, 'fetch', async target => {
+    const url = new URL(target)
+    if (url.pathname === '/api/v1/knowledge/discovery') return Response.json({ items: [] })
+    assert.equal(url.pathname, '/api/v1/knowledge/weekly-updates')
+    assert.equal(url.searchParams.get('region'), 'cn')
+    return available ? Response.json({ items: [
+      { ...episode, title: '剧透标题', href: 'https://wrong.example' },
+      { ...episode, work: '//invalid', workName: '非法链接' },
+    ] }) : new Response(null, { status: 503 })
+  })
+  const home = new URL('https://reader.example/')
+  const response = await landing(home)
+  assert.equal(response.status, 200)
+  const html = await response.text()
+  assert.match(html, /本周更新/)
+  assert.match(html, /第 4 集 · 国内已播/)
+  assert.match(html, /\/work\/test-serial\/chapter\/episode-four\?roleplay=1#episode-roleplay/)
+  assert.doesNotMatch(html, /剧透标题|wrong\.example|非法链接/)
+  available = false
+  const fallback = await landing(home)
+  assert.equal(fallback.status, 200)
+  assert.doesNotMatch(await fallback.text(), /id="weekly-updates-heading"/)
+})
+
+test('the domestic weekly episode link serves a safe page without fetching chapter material', async t => {
+  const upstream = t.mock.method(globalThis, 'fetch', async target => {
+    const path = new URL(target).pathname
+    assert.match(path, /^\/api\/v1\/reader\/roleplay\/[^/]+\/[^/]+\/status$/)
+    return path.includes('/serial/') ? Response.json({
+      title: '末班站台', episode: 4, status: 'aired', prompt: 'unsafe prompt',
+    }) : new Response(null, { status: 404 })
+  })
+  const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
+    server: { middlewareMode: true, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  t.after(() => vite.close())
+  const { landing } = await vite.ssrLoadModule('/src/features/seo/landing.server.ts')
+  const read = path => landing(new URL('https://example.org' + path + '?roleplay=1'))
+  const active = await read('/work/serial/chapter/episode-four')
+  assert.equal(active.status, 200)
+  assert.equal(active.headers.get('X-Robots-Tag'), 'noindex')
+  const markup = await active.text()
+  assert.match(markup, /末班站台/)
+  assert.match(markup, /id="episode-roleplay"><p>第 4 集 · 已播出/)
+  assert.doesNotMatch(markup, /unsafe prompt/)
+  const unavailable = await read('/story/last-ferry')
+  assert.match(await unavailable.text(), /暂未开放/)
+  assert.equal(upstream.mock.callCount(), 2)
+})

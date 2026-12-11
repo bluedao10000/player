@@ -27,6 +27,6 @@
     "typescript": "~5.9.3"
   },
   "dependencies": {
-    "@anime/agent": "file:vendor/anime-agent-0.1.0.tgz"
+    "@anime/agent": "file:vendor/anime-agent-0.2.0.tgz"
   }
 }

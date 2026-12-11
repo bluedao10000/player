@@ -11,7 +11,6 @@ const routes = [
   ['growth', 'POST', /^\/internal\/growth$/, 'producer'],
   ['count', 'POST', /^\/internal\/episode-vision-input-count$/, 'producer'],
   ['media', 'POST', /^\/internal\/media$/, 'producer'],
-  ['workbench', 'POST', /^\/internal\/workbench\/runs\/([0-9a-f-]{36})$/, 'producer'],
   ['configuration', 'POST', /^\/internal\/episode-configuration\/([0-9a-f-]{36})$/, 'producer'],
   ['planning', 'POST', /^\/internal\/editor\/([0-9a-f-]{36})\/(\d+)\/(\d+)\/planning$/, 'producer'],
   ['research', 'POST', /^\/internal\/research\/([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})\/(collect|write)$/, 'producer'],

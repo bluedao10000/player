@@ -1,7 +1,8 @@
+import { weeklyUpdatesPath } from '../worlds/weekly-updates'
 import { KnowledgeError } from '@anime/shared/knowledge'
 import { digest } from '../translations/core'
 import { overlaySelectors, representationLanguage, type TranslationService } from '../translations/service.server'
-import { explorationTurnEventsPath } from '@anime/shared/exploration'
+import { explorationTurnEventsPath, roleplayRequest } from '@anime/shared/exploration'
 import { readBody } from '../../lib/request-body.server'
 import { discardBody, mediaType, pickHeaders, rawQuery, upstreamUrl, validators } from '../../lib/worker-http'
 import type { FullSiteSettings } from '../global/site.server'
@@ -32,7 +33,7 @@ const blockedActions = new Set(['wechat/start', 'wechat/link', 'wechat/callback'
 const googleResults = new Set(['confirm-email', 'cancelled', 'expired', 'conflict', 'failed', 'try_again'])
 const eventsHeaderTimeout = 4500
 // Match the public knowledge routes in the ingress configuration.
-const publicKnowledgePath = /^\/api\/v1\/knowledge\/(?:discovery|works(?:\/[0-9a-fA-F-]{36})?|worlds(?:\/[a-z0-9-]+(?:\/(?:characters|chapters|scenes)\/[a-z0-9-]+)?)?)$/
+const publicKnowledgePath = /^\/api\/v1\/knowledge\/(?:discovery|weekly-updates|works(?:\/[0-9a-fA-F-]{36})?|worlds(?:\/[a-z0-9-]+(?:\/(?:characters|chapters|scenes)\/[a-z0-9-]+)?)?)$/
 
 function gatewayFailure(status: number) {
   return new Response(null, { status, headers: { 'Cache-Control': 'no-store' } })
@@ -47,7 +48,7 @@ export async function publicKnowledge(request: Request, url: URL, contentOrigin:
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
   }
-  const selection = overlaySelectors(url, Boolean(translations))
+  const selection = url.pathname === weeklyUpdatesPath ? undefined : overlaySelectors(url, Boolean(translations))
   if (selection?.error !== undefined) return gatewayFailure(selection.error)
   if (translations && selection?.project) {
     return localizedKnowledge(request, selection.source, selection.locale, translations)
@@ -250,7 +251,7 @@ export async function publicReaderAuth(request: Request, url: URL, settings: Ful
   }
 
   const deadline = new AbortController()
-  const timer = setTimeout(() => deadline.abort(), events ? eventsHeaderTimeout : 20000)
+  const timer = setTimeout(() => deadline.abort(), events ? eventsHeaderTimeout : roleplayRequest(action, post) === 'turn' ? 42000 : 20000)
   let upstream: Response
   const upstreamTarget = googleCallback
     ? new URL(readerAuthPrefix + 'google/callback' + rawQuery(url), url.origin)

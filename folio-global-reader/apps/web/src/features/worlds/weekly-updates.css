@@ -1,0 +1,36 @@
+.folio-weekly-updates {
+  margin-block: 1.75rem;
+}
+.folio-weekly-updates h2 {
+  font-size: 1.22rem;
+  margin: 0 0 .7rem;
+}
+.folio-weekly-updates .folio-weekly-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .65rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.folio-weekly-updates .folio-weekly-row {
+  display: flex;
+  flex-direction: column;
+  gap: .22rem;
+  height: 100%;
+  border: 1px solid var(--line, #3b365b);
+  border-radius: .65rem;
+  background: var(--surface, #1b1a31);
+  padding: .75rem 1rem;
+  box-sizing: border-box;
+  color: inherit;
+  text-decoration: none;
+}
+.folio-weekly-updates .folio-weekly-row:hover strong {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.folio-weekly-updates .folio-weekly-row span {
+  color: var(--muted, #bcb8d5);
+  font-size: .85rem;
+}

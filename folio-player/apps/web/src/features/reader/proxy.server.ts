@@ -1,4 +1,4 @@
-import { explorationRequestAllowed, explorationTurnEventsPath, explorationUpstream, isExplorationSequence } from '@anime/shared/exploration'
+import { explorationRequestAllowed, explorationTurnEventsPath, explorationUpstream, isExplorationSequence, roleplayRequest } from '@anime/shared/exploration'
 import { copyCounter } from '../analytics/umami.server'
 import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
 import { imageUrl } from '../../lib/images'
@@ -96,6 +96,7 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
     return relayPayPalWebhook(request, reply)
   }
   const post = request.method === 'POST'
+  const roleplay = roleplayRequest(path, post)
   if (!post && request.method !== 'GET') return reply(405)
   if ((trusted || globalActionOnly(path)) && readerAuthAction(rawPathname) !== path) return reply(404)
   if (globalActionOnly(path) && !trusted) return reply(404)
@@ -112,7 +113,7 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
   const start = post && ['wechat/start', 'wechat/link'].includes(path)
   if (
     trusted ? !globalReaderActionAllowed(path, post) && !companionArt :
-    !explorationRequestAllowed(path, post) &&
+    !explorationRequestAllowed(path, post) && !roleplay &&
     (post
       ? ![
           'analytics',
@@ -128,7 +129,7 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
           'wechat/start',
           'wechat/link',
         ].includes(path)
-      : !callback && !companionArt && !['state', 'methods', 'membership'].includes(path))
+      : !callback && !companionArt && !['state', 'methods', 'membership', 'weekly-watches'].includes(path))
   )
     return reply(404)
   if (
@@ -147,7 +148,7 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
   const walletVerify = trusted && (path === 'wallet/verify' || path === 'wallet/link/verify')
   const walletProof = path.startsWith('wallet/link/') ? walletLinkFlow : walletFlow
   if (
-    !token &&
+    !token && roleplay !== 'status' &&
     !callback && !companionArt && !(trusted && guestGlobalActions.has(path)) &&
     !['analytics', 'methods', 'wechat/start', 'code', 'verify'].includes(path)
   )
@@ -232,8 +233,10 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
   const headerController = events ? new AbortController() : undefined
   const headerTimer = headerController && setTimeout(() => headerController.abort(), 15000)
   try {
+    const upstreamURL = explorationUpstream(callback ? 'wechat/finish' : googleCallback ? 'google/finish' : path, request.url, serverKnowledgeApiUrl())
+    if (path === 'weekly-watches') upstreamURL.search = url.search
     const upstream = await fetch(
-      explorationUpstream(callback ? 'wechat/finish' : googleCallback ? 'google/finish' : path, request.url, serverKnowledgeApiUrl()),
+      upstreamURL,
       {
         method: callback || googleStart || googleCallback ? 'POST' : request.method,
         body,
@@ -250,7 +253,7 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
         },
         redirect: 'error',
         cache: 'no-store',
-        signal: headerController ? AbortSignal.any([request.signal, headerController.signal]) : AbortSignal.timeout(20000),
+        signal: headerController ? AbortSignal.any([request.signal, headerController.signal]) : AbortSignal.timeout(roleplay === 'turn' ? 40000 : 20000),
       },
     )
     clearTimeout(headerTimer)

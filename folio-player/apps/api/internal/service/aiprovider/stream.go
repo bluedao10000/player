@@ -283,6 +283,10 @@ type streamFrame struct {
 		streamReceipt
 		Status string
 		Error  *struct{ Code string }
+		Output []struct {
+			Type, Role, Status string
+			Content            []struct{ Type, Text string }
+		}
 	}
 	Error   *struct{ Code string }
 	Choices []struct {
@@ -297,6 +301,7 @@ func readModelStream(ctx context.Context, body io.Reader, responses bool, receip
 	scanner := bufio.NewScanner(reader)
 	scanner.Buffer(make([]byte, 4096), maxEventBytes)
 	var data bytes.Buffer
+	var streamed strings.Builder
 	var eventName string
 	written := 0
 	firstLine, nonempty, finished := true, false, false
@@ -391,8 +396,37 @@ func readModelStream(ctx context.Context, body io.Reader, responses bool, receip
 				if err := emit(f.Delta); err != nil {
 					return err
 				}
+				streamed.WriteString(f.Delta)
 			case "response.completed":
-				if nonempty && f.Response != nil && (f.Response.Status == "" || f.Response.Status == "completed") {
+				if f.Response == nil || f.Response.Status != "" && f.Response.Status != "completed" {
+					return streamError("invalid_model_stream", "model did not complete a text response")
+				}
+				if f.Response.Output != nil {
+					// The terminal snapshot can carry text omitted by a compatible
+					// gateway's delta stream. Never replace an already published prefix.
+					var final strings.Builder
+					for _, item := range f.Response.Output {
+						if item.Type != "message" || item.Role != "assistant" {
+							continue
+						}
+						if item.Status != "" && item.Status != "completed" {
+							return streamError("invalid_model_stream", "assistant message was incomplete")
+						}
+						for _, part := range item.Content {
+							if part.Type == "output_text" {
+								final.WriteString(part.Text)
+							}
+						}
+					}
+					suffix, ok := strings.CutPrefix(final.String(), streamed.String())
+					if !ok {
+						return streamError("invalid_model_stream", "completed text differs from delivered text")
+					}
+					if err := emit(suffix); err != nil {
+						return err
+					}
+				}
+				if nonempty {
 					return nil
 				}
 				return streamError("invalid_model_stream", "model did not complete a text response")

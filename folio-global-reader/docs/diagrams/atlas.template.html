@@ -10,8 +10,8 @@ nav,.controls{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}button{font:inhe
 .frame.actual svg{max-width:none}aside{position:sticky;top:14px}aside h2{font-size:21px;margin:4px 0 12px}.meta{color:#536b62}.links{display:flex;flex-wrap:wrap;gap:12px}a:focus-visible,button:focus-visible{outline:3px solid #91593b}
 @media(max-width:760px){main{padding:12px}.layout{grid-template-columns:1fr;gap:12px}.frame{max-height:58vh}aside{position:static}.controls{margin:8px 0}}
 </style>
-<main><a href="README.md">项目文档</a><h1>Folio 时光 架构图集</h1><p>读者沿人物和场景进入故事。工作台确认计划后，sync 将作品缺集、分集证据和入选插画整理为可发布的知识。</p>
-<p class="meta">实现基线 · main / 3149a59 · 2026-11-22　<a href="架构实现核验.md">核验记录</a></p>
+<main><a href="README.md">项目文档</a><h1>Folio 时光 架构图集</h1><p>读者可以和 Agent 拆解情节、聊角色或进行角色演绎。国内与海外使用同一套作品内容，各自管理读者和订单。</p>
+<p class="meta">图源核对于 2026-12-11 · main 7ed5c727 及本地变更。共享内容快照已通过隔离验收，生产切换待定。<br><a href="diagrams/README.md">图源与状态说明</a></p>
 <nav aria-label="选择视图"></nav>
 <div class="layout"><div class="frame" tabindex="0" aria-label="可滚动架构图"></div><aside aria-live="polite">
 <div class="meta" id="count"></div><h2 id="name"></h2><p id="detail"></p><a id="src"></a>
@@ -21,6 +21,11 @@ nav,.controls{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}button{font:inhe
 const views = /* ATLAS_DATA */ []
 const find=s=>document.querySelector(s)
 let active=0,position=0,nodes=[]
+function centerNode(el){
+  const frame=find('.frame'),viewport=frame.getBoundingClientRect(),target=el.getBoundingClientRect()
+  frame.scrollLeft+=(target.left+target.width/2)-(viewport.left+viewport.width/2)
+  frame.scrollTop+=(target.top+target.height/2)-(viewport.top+viewport.height/2)
+}
 function selectNode(index,scroll){
   position=index
   const el=nodes[index],view=views[active],item=view.nodes[el.dataset.node]
@@ -32,7 +37,7 @@ function selectNode(index,scroll){
   find('#src').href=item.file.startsWith('https://')?item.file:'../'+item.file
   find('#prev').disabled=index===0
   find('#next').disabled=index===nodes.length-1
-  if(scroll)el.scrollIntoView({block:'nearest',inline:'nearest'})
+  if(scroll&&find('.frame').classList.contains('actual'))centerNode(el)
 }
 function show(index){
   active=index
@@ -47,11 +52,15 @@ function show(index){
     el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(i,false)}}
   })
   document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
-  find('#svg').href='diagrams/'+view.key+'.svg';find('#mmd').href=view.source;selectNode(0,false)
+  find('#svg').href='diagrams/'+view.key+'.svg';find('#mmd').href=view.source;selectNode(0,true)
 }
 views.forEach((view,i)=>{const b=document.createElement('button');b.textContent=view.title;b.onclick=()=>show(i);find('nav').append(b)})
 const actual=matchMedia('(max-width:760px)').matches
 find('.frame').classList.toggle('actual',actual);find('#zoom').setAttribute('aria-pressed',String(actual))
-find('#zoom').onclick=()=>find('#zoom').setAttribute('aria-pressed',String(find('.frame').classList.toggle('actual')))
+find('#zoom').onclick=()=>{
+  const actual=find('.frame').classList.toggle('actual')
+  find('#zoom').setAttribute('aria-pressed',String(actual))
+  if(actual)centerNode(nodes[position])
+}
 find('#prev').onclick=()=>selectNode(position-1,true);find('#next').onclick=()=>selectNode(position+1,true);if(views.length)show(0)
 </script></html>

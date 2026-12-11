@@ -1,6 +1,11 @@
 package knowledge
 
 import (
+	"net/http"
+	"net/http/httputil"
+	"net/url"
+	"os"
+
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5/pgxpool"
 
@@ -8,6 +13,13 @@ import (
 )
 
 func worldRoutes(g *gin.RouterGroup, db *pgxpool.Pool) {
+	if origin := os.Getenv("CONTENT_API_URL"); origin != "" {
+		g = g.Group("", publicContentRelay(origin))
+	}
+	g.Match([]string{http.MethodGet, http.MethodHead}, "/weekly-updates", func(c *gin.Context) {
+		c.Header("Cache-Control", "no-store")
+		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "weekly updates unavailable"})
+	})
 	g.GET("/sitemap-entries", func(c *gin.Context) {
 		ctx, cancel := readContext(c)
 		defer cancel()
@@ -60,4 +72,34 @@ func worldRoutes(g *gin.RouterGroup, db *pgxpool.Pool) {
 		body, err := reads.Scene(ctx, db, c.Param("work"), c.Param("scene"))
 		writeJSON(c, body, err)
 	})
+}
+
+func publicContentRelay(origin string) gin.HandlerFunc {
+	target, err := url.Parse(origin)
+	if err != nil || (target.Scheme != "https" && target.Scheme != "http") || target.Hostname() == "" ||
+		target.User != nil || target.ForceQuery || target.RawQuery != "" || target.Fragment != "" ||
+		(target.Path != "" && target.Path != "/") {
+		return func(c *gin.Context) {
+			c.AbortWithStatusJSON(http.StatusServiceUnavailable, gin.H{"error": "invalid content origin"})
+		}
+	}
+	target.Path = ""
+	relay := &httputil.ReverseProxy{Rewrite: func(request *httputil.ProxyRequest) {
+		request.SetURL(target)
+		request.Out.Body = nil
+		request.Out.ContentLength = 0
+		request.Out.TransferEncoding = nil
+		request.Out.Header = make(http.Header)
+		for _, name := range []string{"Accept", "If-Modified-Since", "If-None-Match"} {
+			for _, value := range request.In.Header.Values(name) {
+				request.Out.Header.Add(name, value)
+			}
+		}
+	}}
+	return func(c *gin.Context) {
+		c.Abort()
+		ctx, cancel := readContext(c)
+		defer cancel()
+		relay.ServeHTTP(c.Writer, c.Request.WithContext(ctx))
+	}
 }

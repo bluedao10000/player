@@ -1,3 +1,4 @@
+import { EpisodeRoleplayPage } from './episode-roleplay'
 import { checkEditorial } from '../translations/editorial'
 import { pageCoverage } from '../translations/provenance'
 import { RouteCoverage } from '../global/reader-view'
@@ -32,6 +33,7 @@ export async function loadDetail(
       }
     }
     case 'chapter': {
+      if (new URLSearchParams(location.searchStr).get('roleplay') === '1') return { kind: 'roleplay' as const, ...data }
       const page = await checkEditorial(await chapter({ data, view }), "chapter/" + data.slug)
       if (page.chapter.href.startsWith('/story/') && !view.localized)
         throw redirect({ href: page.chapter.href + location.searchStr + (location.hash ? "#" + location.hash : "") })
@@ -56,10 +58,12 @@ export async function loadDetail(
 
 export function WorldDetail({ data }: { data: Awaited<ReturnType<typeof loadDetail>> }) {
   const view = useReaderView()
+  if (data.kind === 'roleplay') return <EpisodeRoleplayPage work={data.work} chapter={data.slug} locale={view.locale}
+    loginPath={view.localized ? '/' + view.locale + '/login' : '/login'} />
   return <RouteCoverage.Provider value={pageCoverage(data.page)}><DetailBody data={data} localized={view.localized} /></RouteCoverage.Provider>
 }
 
-function DetailBody({ data, localized }: { data: Awaited<ReturnType<typeof loadDetail>>; localized: boolean }) {
+function DetailBody({ data, localized }: { data: Exclude<Awaited<ReturnType<typeof loadDetail>>, { kind: 'roleplay' }>; localized: boolean }) {
   switch (data.kind) {
     case 'character':
       return localized && data.page.character.href === '/character/mio'

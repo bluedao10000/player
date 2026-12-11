@@ -86,7 +86,7 @@ async function fixture(t, { ms = 380, scene, work } = {}) {
     admission, counters, scene: storySceneHandler(dir, scene, admission, ms),
     status: async () => ({ executions: counters.snapshot() }),
     pendingUsage, acknowledgeUsage() {}, count() {},
-    growth: async () => ({}), media: async () => ({}), workbench() {},
+    growth: async () => ({}), media: async () => ({}),
     configuration: (id, input, deadline) => prepareEpisodeConfiguration(dir, id, input, deadline),
     planning: (id, round, attempt, input, deadline) => runProductionModel(dir, id, round, attempt, 'planning', input, deadline),
     research: (id, phase, input, deadline) => research(dir, id, phase, input, deadline),

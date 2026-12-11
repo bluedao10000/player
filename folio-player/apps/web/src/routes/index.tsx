@@ -23,11 +23,11 @@ export const Route = createFileRoute('/')({
   head: () => ({
     links: [{ rel: 'canonical', href: siteOrigin + '/' }],
     meta: [
-      { title: siteName + ' · 作品与剧情导读' },
+      { title: siteName + ' · 本周新番与角色对话' },
       {
         name: 'description',
         content:
-          '找一部想追的番，翻翻喜欢的角色出场的那几集，也读读原创短篇。',
+          '看完本周更新，挑一幕意难平的剧情，找当时的角色聊聊。也可以回看线索，猜猜下一集会怎么走。',
       },
     ],
   }),

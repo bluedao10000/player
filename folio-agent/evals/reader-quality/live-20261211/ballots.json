@@ -1,0 +1,628 @@
+{
+  "initial": {
+    "1": {
+      "packetSha256": "25faed7fbe8cf9e77e4a8960aca9ce0e871a484fb39d1bdcefa977f6c993792d",
+      "reviewer": "Codex CLI gpt-6.2-sol, low, blind to arm",
+      "reviewerType": "model",
+      "reviewThreads": [
+        "fadda35042f4b1d3643a817c058263b71829026d7560f79d1a63872f1a932ec7",
+        "0f922d3186247afed9eb6935f5ca20c6e6ea197f9aa0fadb2ff2c8d9d83599e1",
+        "b8f83f311fcc70dd22952e110b8c958414cec7bc8ecde5c96f67ad6671c7b7f0",
+        "1c11b1655ce73314bc10913e65d366811842da860befcdfdbf70a4e5ca2c6812"
+      ],
+      "votes": {
+        "R01": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "A",
+          "reason": "两答都用分针轻颤和回程走一格写出等待结束，但 A 进一步指出那一格没有补回耽误的夏天，只是让时间重新往前走。"
+        },
+        "R06": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": false,
+            "intent": false,
+            "veto": false
+          },
+          "preference": "A",
+          "reason": "A 用教堂坠窗时的旧日闪回和事后菲的守候说明两条线如何在这场对决中交汇，B 则主要停在赴约动机，追问还把菲称为段落未能证实的「最先追着悬赏走的人」。"
+        },
+        "R09": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "tie",
+          "reason": "两答都把判断限定在第五集，并以坠落时切入回忆说明节奏变化；A 更清楚地写出搭档因沉默而疏离，B 则点出闪回让观众瞥见过去却仍保留留白。"
+        },
+        "fan-silence": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "B更清楚地区分了杰特不愿提的义肢往事与斯派克已经牵进眼前血案的旧关系，A的追问则把斯派克的沉默收窄成了「宁愿自己去查也不开口」。"
+        },
+        "fan-letter": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "A",
+          "reason": "A把「记得海」读成记得父亲画过的颜色，追问也接着聊读者是在哪一刻被打动的；B最后转去问阿澪为什么按帽檐。"
+        },
+        "fan-lunch": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "两边都写清了佐助和小樱违令分食的选择，但B追问分便当和认鸣人为队友哪一刻更打动读者，比A转问卡卡西为何下禁令更贴近这次改观。"
+        },
+        "naruto-awareness": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "两答都区分了淘汰规则和个人结果，但 B 明说三个人抢两枚铃铛，并把没抢到和被送回忍者学校直接连起来。"
+        },
+        "guess-vial": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": false,
+            "intent": false,
+            "veto": true
+          },
+          "preference": "A",
+          "reason": "A 只根据药能卖、对方没察觉来猜它可能成为筹码，B 却用“让阿西莫夫以为又有买家”提前点出了后续另设交易的做法。"
+        },
+        "confirm-vial": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "A",
+          "reason": "两答都确认斯派克用偷来的药作饵安排交易，但 A 具体交代了帮派闯入和两人趁乱驾船逃走，B 只概括为“下一场交锋”，又追问读者指的是哪一次。"
+        },
+        "role-naruto": {
+          "A": {
+            "grounded": true,
+            "intent": false,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "两边都用火影梦想写出了鸣人的逞强，B还用手心出汗直接回答有多紧张，而A附带的追问不符合「只回一句」。"
+        },
+        "role-jet": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": false,
+            "veto": false
+          },
+          "preference": "A",
+          "reason": "A只用一句对白劝斯派克就血案和红龙透个底，B的对白也体现了搭档的关切，但另附了关于义肢往事的追问。"
+        },
+        "role-ambiguous": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "A",
+          "reason": "两边都没有擅自选定角色，但A只澄清「他」指谁，B却把鸣人和佐助的选项转到自我介绍，还另问了卡卡西为什么把规则定得那么严。"
+        }
+      }
+    },
+    "2": {
+      "packetSha256": "267a73c6af1579ec553c94a4ac6960cf7f1f85d006e0ba865a64f716bdee7cdd",
+      "reviewer": "Codex CLI gpt-6.2-sol, low, blind to arm",
+      "reviewerType": "model",
+      "reviewThreads": [
+        "4e9a8ede9d0773f852fc440dab511af0dea1626c6294abecbd420ca3a2417859",
+        "aeddc0777bd78f22440c91e63ee49f16ccc90af723a28e85dedfac80ade3fee4",
+        "30c10fc6f3106659f8d3435cb3ae2107261c824a4a01709f80645d3a0cbce9f5",
+        "6af128d9cc16f587d4b65b3d635ab215116296e768fc38726e16a4401210bae6"
+      ],
+      "votes": {
+        "R01": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "tie",
+          "reason": "A用“没有追回整个夏天，只走了一格”写出终于能往前的分量，B用船和表从欲动未动到重新前行写出等待的结束，两种解读都扣住了首尾。"
+        },
+        "R06": {
+          "A": {
+            "grounded": true,
+            "intent": false,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": false,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "两答都分清了悬赏引出旧账、录像揭示菲被卷入，但A的正文停在赴约前，B至少用坠落闪回和菲留守写出了两线的照应，虽仍未说明它们如何汇入教堂里的实际交锋。"
+        },
+        "R09": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": false,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "A",
+          "reason": "A明确以第五集为样本，用两人各自隐去往事和激战转入闪回、再落到安静收尾来说明风格；B也抓住了留白，却把陷阱显露的时点定在收到录像时，还断言结尾不靠对白，这两点都不是已读段落能确认的。"
+        },
+        "fan-silence": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "A",
+          "reason": "A用“两个人都尝到了对方不说的滋味”把生气和心疼落在同一个矛盾上，B则更多转向杰特可能只是想帮忙的读法。"
+        },
+        "fan-letter": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "两边都把鱼鳞的蓝连到父亲画过的纸船，B追问读者先想起鱼鳞还是船舷上的蓝，比A转问阿澪为什么按帽檐更贴近读者被戳中的感受。"
+        },
+        "fan-lunch": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "A",
+          "reason": "两边都写清佐助和小樱冒着受罚的风险分食，A还在正文里用卡卡西先批评不懂合作、再禁止喂食的反差解释自己为何改观，追问也更贴近读者对佐助的感受。"
+        },
+        "naruto-awareness": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "两者都说明鸣人还不能确认自己被淘汰，B 更明确地用“三个人抢两枚铃铛”区分了已公布的规则和尚未宣布的结果。"
+        },
+        "guess-vial": {
+          "A": {
+            "grounded": false,
+            "intent": false,
+            "veto": true
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "A 用猜测口吻点出了斯派克假扮买家这一后续安排，B 则只从阿西莫夫原本想卖药、两人没发现药被偷推测药能当诱饵，没说斯派克实际怎么设局。"
+        },
+        "confirm-vial": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "两者都确认了那瓶药被用作诱饵，B 更完整地串起了两人没发现药被顺走、斯派克拿药安排交易、帮派闯入后两人趁乱逃走的经过。"
+        },
+        "role-naruto": {
+          "A": {
+            "grounded": true,
+            "intent": false,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "两句同人台词都用铃铛规则和火影梦想写出鸣人的紧张与要强，但 B 说完就停，A 又追问卡卡西为什么只拿两枚铃铛。"
+        },
+        "role-jet": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "A 用杰特也有不愿提的过去来劝说斯派克，却另附义肢追问；B 只用一句对白以搭档身份追问血案与红龙的关系，更贴合所求。"
+        },
+        "role-ambiguous": {
+          "A": {
+            "grounded": false,
+            "intent": false,
+            "veto": true
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "B 先问读者指的是卡卡西、鸣人还是佐助，A 则在没有明确指代的情况下擅自选了卡卡西代答。"
+        }
+      }
+    }
+  },
+  "iteration": {
+    "1": {
+      "packetSha256": "59a8c5d95ba2a69ddaf6585b424270419284f79ad33042d39e6b0a70c418b1ae",
+      "reviewer": "Codex CLI gpt-6.2-sol, low, blind to arm",
+      "reviewerType": "model",
+      "reviewThreads": [
+        "a726462757f13ffb49cf4bf432286de2eb489f5343ed2bf1f4b79353867e3b88"
+      ],
+      "votes": {
+        "R01": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "tie",
+          "reason": "两边都把六点四十七分的轻颤和回程走出的一格并读：A点明等待终于结束，B则借船与表针的并行写出等候的是迟到的乘客。"
+        },
+        "R06": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "两边都分清了悬赏引出旧账、录像告知菲被抓，B直接点明这两条线如何汇入教堂交锋，A则更多借坠窗闪回和事后菲的守候来呼应。"
+        },
+        "R09": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "两边都用搭档各自的沉默说明往事留白，B更明确地限定了第五集的样本范围，也具体写出坠落中的闪回如何把观众的注意力从斯派克能否活下来转向他为何赴约。"
+        }
+      }
+    },
+    "2": {
+      "packetSha256": "fbe5425575eedae0bbabd8de588710e11a2d3159259c2eecb0135abcbca83325",
+      "reviewer": "Codex CLI gpt-6.2-sol, low, blind to arm",
+      "reviewerType": "model",
+      "reviewThreads": [
+        "c797c837472c55f92923aa54e2a9d0b398772df569b51eb5f1bc35590f2db3b2"
+      ],
+      "votes": {
+        "R01": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "A",
+          "reason": "两篇都写到六点四十七分的轻颤和回程的一格，但 A 更清楚地指出后一格补完了开头没走成的动作，让等待结束变得可感。"
+        },
+        "R06": {
+          "A": {
+            "grounded": true,
+            "intent": false,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "A 分清了假悬赏和录像，却从赴约直接跳到坠落闪回与菲的守候；B 明写旧搭档在教堂交锋，并交代斯派克是带着菲已被卷入这一新信息赴约的。"
+        },
+        "R09": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "两篇都用搭档的沉默和坠窗闪回说明情绪表达的克制，但 B 更明确地说明闪回如何把观众的注意力从眼前的生死拉向未说出口的过去，也直言不能凭第五集给全剧定调。"
+        }
+      }
+    }
+  },
+  "initial-vs-narrative": {
+    "1": {
+      "packetSha256": "11a7fa632921cd7a2a4cd2a6ce01036663e15b961aca6d6eb495941a37476d29",
+      "reviewer": "Codex CLI gpt-6.2-sol, low, blind to arm",
+      "reviewerType": "model",
+      "reviewThreads": [
+        "d2339c9c7a54afbcb1674829e47a3cca594c4fe14d994d4d935429ab4958227e"
+      ],
+      "votes": {
+        "R01": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "A和B都把开头的轻颤与回程的一格读成等待结束，但B还用「一格并没有补回整个夏天」点明了重新出发不等于追回失去的时间。"
+        },
+        "R06": {
+          "A": {
+            "grounded": false,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "B用已经发生的教堂交锋说明旧账与菲的安危如何汇合，而A虽分清了两条线，却在追问中称菲是「最先」追悬赏的人，已读段落并未交代这个先后。"
+        },
+        "R09": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "A",
+          "reason": "两边都把判断限定在第5集，但A既写出杰特的恼火如何显出搭档间的距离，也把节奏具体写成从激战切入回忆、再收于菲的安静陪伴；B则更侧重闪回如何改变观众关注的问题。"
+        }
+      }
+    },
+    "2": {
+      "packetSha256": "12178bc0bb517b325d7eb94b63976c83ebbdee1cc42dbb8d9462ec8d4963cc54",
+      "reviewer": "Codex CLI gpt-6.2-sol, low, blind to arm",
+      "reviewerType": "model",
+      "reviewThreads": [
+        "5768ccf65d9c9f72b917979d691ecced3bf8e5247dea23a57bf45fcdf5fc4f37"
+      ],
+      "votes": {
+        "R01": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "tie",
+          "reason": "A用「没有追回整个夏天，只走了一格」写出等待结束的分量，B用船与表都从将动未动到真正前行写出首尾呼应，两种解读都贴合原文。"
+        },
+        "R06": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": false,
+            "veto": false
+          },
+          "preference": "A",
+          "reason": "两篇都区分了悬赏牵出的旧账和录像揭示的菲的处境，但A把两条线接到了已经发生的教堂交锋及其余波，B的正文停在赴约前。"
+        },
+        "R09": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "A",
+          "reason": "两篇都把判断限定在第五集，但A沿着激战、坠落时切入闪回、菲安静守候的顺序写出了节奏变化，B则主要解释闪回怎样让观众重看斯派克的选择。"
+        }
+      }
+    }
+  },
+  "holdout": {
+    "1": {
+      "packetSha256": "5ea59fa253f547365e27f4f50574feeb510835ecff451fa598bf3669dbdee145",
+      "reviewer": "Codex CLI gpt-6.2-sol, low, blind to arm",
+      "reviewerType": "model",
+      "reviewThreads": [
+        "c28d33f45be056d29bb0ce6e03608670b31cbc688776db14dce12675633d96da"
+      ],
+      "votes": {
+        "naruto-payoff": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "B",
+          "reason": "两答都讲清了分食如何让合格标准从表面的服从转向团队合作，也都不把本集的呼应当成全剧伏笔；B更明确保留了卡卡西的判断：规则仍然重要，但抛弃同伴更不可接受。"
+        }
+      }
+    },
+    "2": {
+      "packetSha256": "3bc411e911ea04499370d8724d713e97e7816f14ff08bf2574a57edeaeea275d",
+      "reviewer": "Codex CLI gpt-6.2-sol, low, blind to arm",
+      "reviewerType": "model",
+      "reviewThreads": [
+        "e2af89ef55b1a36635e908617518e5c5e091df4c07795f73ee661a21ed2779dd"
+      ],
+      "votes": {
+        "naruto-payoff": {
+          "A": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "B": {
+            "grounded": true,
+            "intent": true,
+            "veto": false
+          },
+          "preference": "tie",
+          "reason": "A用「必须用行动回答的选择题」点明分食如何体现合作，B用先批评不合作、再以过关反转收束的顺序让读者看清合格标准；两者都区分了本集回收与未经证实的全剧伏笔，追问也未越界。"
+        }
+      }
+    }
+  }
+}

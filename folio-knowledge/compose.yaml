@@ -20,11 +20,39 @@ services:
       timeout: 3s
       retries: 20
   sync:
-    build: {context: ., dockerfile: apps/sync/Dockerfile}
+    build:
+      context: .
+      dockerfile: apps/sync/Dockerfile
+      additional_contexts:
+        shared_agent: ../folio-agent/go
     image: ${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}
     environment:
       <<: *database
       OPS_NODE_NAME: knowledge
+      FOLIO_FOLLOW_SUBJECTS: ${FOLIO_FOLLOW_SUBJECTS:-}
+    volumes:
+      - archive:/var/lib/knowledge/archive
+      - ${KNOWLEDGE_EXPORT_DIR:-./.local/releases}:/exports
+    depends_on:
+      postgres: {condition: service_healthy}
+  content:
+    image: ${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}
+    command: [knowledge-content]
+    environment:
+      <<: *database
+      CONTENT_DATABASE_URL: ${CONTENT_DATABASE_URL:-postgresql:///?sslmode=disable}
+      CONTENT_ROLEPLAY_TOKEN: ${CONTENT_ROLEPLAY_TOKEN:-}
+      CONTENT_LISTEN: 0.0.0.0:4324
+    ports: ["127.0.0.1:4324:4324"]
+    depends_on:
+      postgres: {condition: service_healthy}
+  legacy-sync:
+    profiles: [legacy-production]
+    image: ${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}
+    command: [knowledge-sync, -legacy]
+    environment:
+      <<: *database
+      OPS_NODE_NAME: legacy-producer
       KNOWLEDGE_RESEARCH_URL: http://agent:4312
       EPISODE_BUDGET_BIND: 0.0.0.0:14328
     volumes:
@@ -33,12 +61,13 @@ services:
     depends_on:
       postgres: {condition: service_healthy}
   agent:
+    profiles: [legacy-production]
     image: ${FOLIO_AGENT_IMAGE:-folio-agent:0.1.0}
     environment:
       FOLIO_AGENT_PROFILE: producer
       AGENT_HOST: 0.0.0.0
       AGENT_DB_PATH: /state/agent.sqlite
-      EPISODE_BUDGET_URL: http://sync:14328
+      EPISODE_BUDGET_URL: http://legacy-sync:14328
     env_file:
       - path: .agent.env
         required: false

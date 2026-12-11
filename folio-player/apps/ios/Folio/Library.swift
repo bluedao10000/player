@@ -58,6 +58,8 @@ struct Chapter: Decodable {
 }
 
 enum LibraryAPI {
+    private static let imageHosts: Set<String> = ["img.codeiy.com", "img.folio.example"]
+
     static let origin: URL = {
         #if FOLIO_DEV
         let fallback = "http://127.0.0.1:4310"
@@ -83,7 +85,7 @@ enum LibraryAPI {
 
     static func image(_ path: String?) -> URL? {
         guard let path, let url = URL(string: path),
-              url.scheme == "https", url.host == "img.folio.example", url.port == nil,
+              url.scheme == "https", let host = url.host, imageHosts.contains(host), url.port == nil,
               url.user == nil, url.password == nil, url.fragment == nil,
               url.path.range(of: #"^/i/([a-f0-9]{64}|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12})$"#,
                              options: .regularExpression) != nil else { return nil }
@@ -113,6 +115,7 @@ enum LibraryAPI {
 
 enum Page: Hashable {
     case exploration(ExplorationContext)
+    case episodeRoleplay(String, String, String)
     case world(String, String? = nil)
     case person(String, String, String? = nil)
     case chapter(String, String, String? = nil, String? = nil)

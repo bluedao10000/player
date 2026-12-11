@@ -1,0 +1,2 @@
+-- name: CountRoleplayUsage
+SELECT count(*) FROM reader_credit_usage WHERE reader_id=$1

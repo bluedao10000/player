@@ -18,6 +18,21 @@ The `folio-global-reader` project owns the overseas H5, Reader API and Cloudflar
 | Wallet and USDC | Enable `WEB3_PAYMENT_ENABLED`. For production checkout use `WALLET_CHAIN_ID=8453`, the approved `TREASURY_ADDRESS`, Base RPC configuration and `WEB3_PLUS_USD_MINOR` / `WEB3_PRO_USD_MINOR`. New checkout uses `/payment-orders`. The verifier can reconcile previously submitted hashes with their configured chain RPC. Verify exact amount, pending recovery, history and 30-day credits. |
 | PayPal | Set `PAYPAL_ENABLED`, `PAYPAL_ENV`, the server-side client secret, webhook ID and Plus/Pro prices. Register the public Worker webhook route and verify its origin relay, capture, duplicate delivery and refund handling in the appropriate PayPal environment. |
 
-The archived `/test-payment-orders` rehearsal requires the dedicated `api -legacy-payment-sandbox` launch mode, `GLOBAL_TEST_PAYMENT_ENABLED=true`, Base Sepolia, and an isolated database. The normal API starts only the current verifier, and the default Worker has the legacy checkout switched off. Use the current `/payment-orders` flow against an isolated Sepolia staging API for new rehearsals.
+Use `/payment-orders` for new Base Sepolia rehearsals on an isolated staging API. Set `WEB3_PAYMENT_ENABLED=true`, `WALLET_CHAIN_ID=84532`, a staging `WALLET_RPC_URL` and treasury, plan prices, `PAYMENT_CONFIRMATIONS` and `PAYMENT_ORDER_TTL`. Set `WEB3_MEMBERSHIP_MODE=sepolia-sandbox` to exercise the resulting test membership.
+
+### Archived Sepolia orders
+
+Keep the isolated `/test-payment-orders` checkout available for recovery. It requires `api -legacy-payment-sandbox`, `FOLIO_GLOBAL_READER=true`, `GLOBAL_TEST_PAYMENT_ENABLED=true` and Base Sepolia. Both current checkout providers must be disabled in that process. The normal API runs only the current verifier and the default Worker disables the archived checkout.
+
+Migration 094 keeps historical orders in `global_payment_orders` with `plan IS NULL`. The current verifier and order history select `plan IS NOT NULL` on both chains. Switching an old client to the new URL cannot recover a submitted legacy payment. The standalone account session also reads historical test entitlements and credits.
+
+Before removing the archived checkout, check each legacy deployment and run the [read-only inventory](../tools/legacy-sepolia-inventory.sql) against a recent restored copy of its ledger.
+
+```sh
+psql -X -v ON_ERROR_STOP=1 -d "$RESTORED_READER_DATABASE_URL" -f tools/legacy-sepolia-inventory.sql
+```
+
+Confirm no clients still create quotes or submit hashes. Allow open quotes to expire and resolve pending, confirming, reorganized and review attempts. Check remaining receipt exceptions and any reported transfers without a submitted hash. The inventory counts stored rows only. Recheck a snapshot taken after the last writes and retain access to historical orders, test entitlements and credit entries when retiring the checkout.
 
 For rollout, verify the deployed checkout and environment against the target database. An old Guangzhou ledger stores USDC orders in `web3_payment_orders`; this overseas project stores them in `global_payment_orders`. Keep the Worker on its verified existing ledger until the migration of identities, orders, grants, receipts and webhook events has been reconciled. Test through the public hostname including account history and authenticated callbacks.
+- Set `GLOBAL_CONTENT_API_URL` to the shared knowledge service to read published discovery, worlds, chapter, character, scene and sitemap projections. Work catalog lookups by local UUID and reader/payment routes still use `KNOWLEDGE_API_URL`. Image delivery uses `GLOBAL_IMAGE_ORIGIN` when configured.

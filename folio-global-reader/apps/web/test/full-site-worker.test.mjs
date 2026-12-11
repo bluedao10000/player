@@ -157,6 +157,10 @@ test('localized URLs redirect to domestic routes with a raw query and never invo
 
 test('home and directory SSR use current asset tags, escaped home data and the built canonical origin', async t => {
   const fetch = t.mock.method(globalThis, 'fetch', async (url, options) => {
+    if (url.pathname === knowledge + 'weekly-updates') {
+      assert.equal(url.href, businessOrigin + knowledge + 'weekly-updates?region=global')
+      return Response.json({ items: [{ work: 'tidepost', chapter: 'night-courier', workName: '潮汐邮局', episode: 1, status: 'aired' }] })
+    }
     assert.equal(url.href, contentOrigin + knowledge + 'discovery')
     assert.equal(options.redirect, 'manual')
     return Response.json({ items: [{
@@ -174,6 +178,8 @@ test('home and directory SSR use current asset tags, escaped home data and the b
   assert.ok(html.includes(tags + '</head>'))
   assert.doesNotMatch(html, /<!--# include/)
   assert.match(html, /id="app"/)
+  assert.match(html, /\/work\/tidepost\/chapter\/night-courier\?roleplay=1#episode-roleplay/)
+  assert.match(html, /第 1 集 · 海外已播/)
   const data = html.match(/id="folio-home-data" type="application\/json">([^<]*)<\/script>/)[1]
   assert.match(data, /\\u003c\/script>/)
   const home = JSON.parse(data)
@@ -190,7 +196,7 @@ test('home and directory SSR use current asset tags, escaped home data and the b
   assert.equal(head.status, 200)
   assert.equal(head.body, null)
   assert.equal(assets.mock.callCount(), 5)
-  assert.equal(fetch.mock.callCount(), 5)
+  assert.equal(fetch.mock.callCount(), 7)
 
   const newer = tags.replace('index-fixture.js', 'index-next.js')
   const next = await send('/', undefined, { assets: async () => new Response(policyMarker + newer) })
@@ -446,6 +452,23 @@ test('image variants stream raw query, validators, range data and allowed metada
   assert.equal(redirect.headers.get('Location'), null)
 })
 
+test('site-local work IDs keep using the business origin with shared public content configured', async t => {
+  const ids = []
+  t.mock.method(globalThis, 'fetch', url => {
+    ids.push(url.href)
+    return Response.json({ items: [] })
+  })
+  for (const path of ['works?q=tidepost', 'works/' + uuid, 'weekly-updates?region=global', 'discovery']) {
+    assert.equal((await send(knowledge + path)).status, 200)
+  }
+  assert.deepEqual(ids, [
+    businessOrigin + knowledge + 'works?q=tidepost',
+    businessOrigin + knowledge + 'works/' + uuid,
+    businessOrigin + knowledge + 'weekly-updates?region=global',
+    contentOrigin + knowledge + 'discovery',
+  ])
+})
+
 test('knowledge denies internal and unlisted paths without contacting the content origin', async t => {
   const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ items: [] }))
   for (const prefix of ['sitemap-entries', '%73itemap-entries', 'worlds/tidepost/private']) {
@@ -461,7 +484,7 @@ test('knowledge denies internal and unlisted paths without contacting the conten
 test('knowledge forwards only public headers and query, retains JSON status/cache and rejects successful HTML', async t => {
   const path = knowledge + 'works?limit=1&name=a%2fb&name=+'
   const fetch = t.mock.method(globalThis, 'fetch', async (url, options) => {
-    assert.equal(url.href, contentOrigin + path)
+    assert.equal(url.href, businessOrigin + path)
     assert.equal(options.redirect, 'manual')
     assert.equal(options.method, 'GET')
     assert.deepEqual(Object.fromEntries(options.headers), { accept: 'application/json', 'if-none-match': '"works"' })
@@ -1626,4 +1649,22 @@ test('full-site projects PayPal offers and relays order requests through the bro
     privateResponse(await send(auth + path, post('{}', headers), paypalRelay), 200)
   }
   assert.equal(fetch.mock.callCount(), 4)
+})
+
+test('full-site weekly episode links keep chapter material out of the shell', async t => {
+  const fetch = t.mock.method(globalThis, 'fetch', async url => {
+    assert.equal(url.href, businessOrigin + '/reader-auth/roleplay/serial/chapter-four/status')
+    return Response.json({ title: 'Serial', episode: 4, status: 'aired', opening: 'unsafe actor opening' })
+  })
+  const response = await send('/en/anime/serial/chapter/chapter-four?roleplay=1', undefined, {
+    assets: assetTags, FOLIO_LOCALE_ROUTING: 'true',
+  })
+  assert.equal(response.status, 200)
+  assert.equal(response.headers.get('X-Robots-Tag'), 'noindex')
+  const markup = await response.text()
+  assert.match(markup, /\/assets\/index-fixture\.js/)
+  assert.match(markup, /id="episode-roleplay"><p>Episode 4 · Aired/)
+  assert.match(markup, /Serial/)
+  assert.doesNotMatch(markup, /unsafe actor opening/)
+  assert.equal(fetch.mock.callCount(), 1)
 })

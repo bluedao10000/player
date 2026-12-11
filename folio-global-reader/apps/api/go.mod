@@ -23,7 +23,7 @@ require github.com/go-jose/go-jose/v4 v4.1.3 // indirect
 
 require (
 	anime-agent/database v0.0.0
-	folio.local/agent v0.1.1
+	folio.local/agent v0.2.0
 	github.com/bytedance/gopkg v0.1.3 // indirect
 	github.com/bytedance/sonic v1.15.0 // indirect
 	github.com/bytedance/sonic/loader v0.5.0 // indirect

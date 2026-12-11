@@ -1,4 +1,4 @@
-import { explorationRequestAllowed } from '@anime/shared/exploration'
+import { explorationRequestAllowed, roleplayRequest } from '@anime/shared/exploration'
 
 export const readerAuthPrefix = '/reader-auth/'
 export const globalRelayHeader = 'X-Global-Relay-Secret'
@@ -7,7 +7,7 @@ export const globalVersion = '1'
 export const googleAuthorization = 'https://accounts.google.com/o/oauth2/v2/auth'
 export const googleCallbackPath = '/api/auth/google/callback'
 
-const reads = new Set(['state', 'methods', 'membership'])
+const reads = new Set(['state', 'methods', 'membership', 'weekly-watches'])
 const writes = new Set([
   'analytics', 'code', 'verify', 'logout', 'merge', 'bookmark', 'progress',
   'email/link',
@@ -21,7 +21,7 @@ const globalWrites = new Set([
 const globalOnly = /^(?:google|wallet|payment-orders|paypal)(?:\/|$)/
 const paymentOrder = /^payment-orders\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
 const paypalCapture = /^paypal\/orders\/[A-Z0-9]{1,36}\/capture$/
-const sharedReads = new Set(['methods', 'state', 'membership'])
+const sharedReads = new Set(['methods', 'state', 'membership', 'weekly-watches'])
 const sharedWrites = new Set(['analytics', 'companion-exposure', 'code', 'verify', 'logout', 'merge', 'bookmark', 'progress', 'email/link'])
 
 export function readerAuthAction(pathname: string) {
@@ -48,7 +48,7 @@ export function globalActionOnly(path: string) {
 export function globalReaderActionAllowed(path: string, post: boolean) {
   return (post ? globalWrites.has(path) || paypalCapture.test(path) || (path.endsWith('/transactions') && paymentOrder.test(path.slice(0, -13)))
     : globalReads.has(path) || paymentOrder.test(path)) ||
-    (post ? sharedWrites : sharedReads).has(path) || explorationRequestAllowed(path, post)
+    (post ? sharedWrites : sharedReads).has(path) || explorationRequestAllowed(path, post) || Boolean(roleplayRequest(path, post))
 }
 
 
@@ -116,5 +116,5 @@ export function validGoogleAuthorization(
 }
 
 export function readerAuthActionAllowed(path: string, post: boolean) {
-  return (post ? writes : reads).has(path) || explorationRequestAllowed(path, post)
+  return (post ? writes : reads).has(path) || explorationRequestAllowed(path, post) || Boolean(roleplayRequest(path, post))
 }

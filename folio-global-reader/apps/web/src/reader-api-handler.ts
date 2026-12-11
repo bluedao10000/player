@@ -1,5 +1,8 @@
+import { publicKnowledge } from './features/reader/public-gateway.server'
+import { weeklyUpdatesPath } from './features/worlds/weekly-updates'
 import { bundledImages } from './lib/images.generated'
 import { globalPublic } from './features/global/public.server'
+import { globalRoleplay, globalRoleplayPrefix, globalRoleplayScript, globalRoleplayScriptPath } from './features/global/roleplay.server'
 import { accountPath, globalAccount, globalWallet, globalTestPayment, testPaymentPath } from './features/global/account.server'
 import { globalHome, globalSitemap, localizedPath } from './features/global/paths'
 import type { GlobalSettings } from './features/global/site.server'
@@ -12,7 +15,8 @@ type ReaderApiOptions = {
 
 export function createReaderApiHandler({ settings, bundledAsset, domesticFallback }: ReaderApiOptions) {
   async function dispatch(request: Request): Promise<Response> {
-    const { pathname, search } = new URL(request.url)
+    const url = new URL(request.url)
+    const { pathname, search } = url
     if (pathname === '/api/billing/alipay/notify') return new Response(null, { status: 404 })
     const read = request.method === 'GET' || request.method === 'HEAD'
     const allowed = () => new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
@@ -22,11 +26,15 @@ export function createReaderApiHandler({ settings, bundledAsset, domesticFallbac
     }
     if (settings.globalOnly && /^\/i\/[a-f0-9]{64}$/.test(pathname)) {
       if (!read) return allowed()
-      const upstream = await fetch(new URL(pathname, settings.contentOrigin), { signal: AbortSignal.timeout(8000) })
+      const upstream = await fetch(new URL(pathname, settings.imageOrigin ?? settings.businessOrigin), { signal: AbortSignal.timeout(8000) })
       return new Response(upstream.body, { status: upstream.status, headers: {
         'Content-Type': upstream.headers.get('Content-Type') ?? 'application/octet-stream', 'Cache-Control': 'no-cache',
       } })
     }
+    if (settings.globalEnabled && pathname === weeklyUpdatesPath) return publicKnowledge(request, url, settings.businessOrigin)
+    if (settings.globalEnabled && pathname === globalRoleplayScriptPath) return read ? globalRoleplayScript() : allowed()
+    if (settings.globalEnabled && pathname.startsWith(globalRoleplayPrefix))
+      return globalRoleplay(request, pathname.slice(globalRoleplayPrefix.length), settings)
     if (pathname === '/healthz') return read ? new Response('ok\n') : allowed()
     if (settings.globalReader && pathname === accountPath) return globalAccount(request, settings)
     const walletPrefix = accountPath + '/wallet/'

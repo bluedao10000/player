@@ -14,13 +14,30 @@ open AnimeApp.xcodeproj
 | Scheme | Bundle ID | 默认内容站 |
 | --- | --- | --- |
 | AnimeApp-Dev | com.kmszz.starWiki.dev | http://127.0.0.1:4310 |
-| AnimeApp-Test | com.kmszz.starWiki.test | https://www.folio.example |
+| AnimeApp-Test | com.kmszz.starWiki.test | https://www.codeiy.com |
 | AnimeApp-Sandbox | com.kmszz.starWiki | 正式站内容，独立沙盒账户与支付 |
-| AnimeApp-Prod | com.kmszz.starWiki | https://www.folio.example |
+| AnimeApp-Prod | com.kmszz.starWiki | https://www.codeiy.com |
 
 可在 Xcode 的 Edit Scheme → Run → Arguments → Environment Variables 设置 FOLIO_SITE_URL，指向包含本版只读接口和图片的站点。模拟器可以使用 Mac 的回环地址；真机联调使用设备可访问的 HTTPS 地址。
 
-正式包沿用旧应用的标识和 Apple 团队自动签名。选择 AnimeApp-Prod 和 Any iOS Device，执行 Product → Archive，在 Organizer 选择对应归档分发。版本号与构建号在 project.yml 中维护。首次真机分发前核对目标 App Store Connect 记录的最新上传版本和构建号。工程使用钥匙串中的签名身份。
+正式包沿用旧应用的标识和 Apple 团队自动签名。工程使用钥匙串中的签名身份。
+
+## 版本与归档
+
+截至 2026-12-11，App Store 已上架版本为 `5.0.2 (4)`，TestFlight 已上传 `5.0.3 (5)`。构建 5 已用；可以选择已有构建送审，重新上传二进制需要新的构建号。
+
+四个方案共用 [Config/Version.xcconfig](Config/Version.xcconfig)。发布负责人先在 App Store Connect 核对当前上架版本和最近上传的构建，再修改这一个文件。更改商店展示版本时更新 `MARKETING_VERSION`，每次上传新二进制前将 `CURRENT_PROJECT_VERSION` 递增。Xcode 和命令行归档直接读取该文件。归档命令无需传版本参数。
+
+从本目录执行以下步骤。将 `LAST_UPLOADED_BUILD` 设为 App Store Connect 刚查到的构建号。若当前仍是已上传的构建，第一条检查会提示版本冲突，停止本次归档。仅核对已存在的构建时，省略 `--after-build`。
+
+~~~sh
+python3 check_release.py --after-build "${LAST_UPLOADED_BUILD:?set last uploaded build}" &&
+xcodebuild -project AnimeApp.xcodeproj -scheme AnimeApp-Prod \
+  -destination 'generic/platform=iOS' -archivePath build/Folio.xcarchive archive &&
+python3 check_release.py --archive build/Folio.xcarchive
+~~~
+
+最后一步核对归档的方案、Bundle ID、展示版本、构建号以及包内 Info.plist。验证通过后，用 Organizer 分发该归档，取消勾选 **Manage version and build number**，保留已核对的编号。上传后在 TestFlight 确认实际收到的版本与构建号，App Store 上架后再更新上架记录。
 
 ## 真机验收
 
@@ -30,9 +47,9 @@ open AnimeApp.xcodeproj
 
 `/ios-data/v1` 是 Swift 客户端消费的 HTTP 契约。[阅读投影](../web/src/features/reader/ios-data.server.ts)由 Web 工程构建，在开发路由与独立 Reader API 中复用；原生工程不参与适配器镜像构建。
 
-正式站的[作品目录](https://www.folio.example/ios-data/v1/discovery)可以直接在设备上打开。读取支持 GET 和 HEAD，其他方法返回 405。
+正式站的[作品目录](https://www.codeiy.com/ios-data/v1/discovery)可以直接在设备上打开。读取支持 GET 和 HEAD，其他方法返回 405。
 
-App 从内容站读取下表的 GET 路径，图像 URL 使用 `https://img.folio.example/i/…`。服务端按字段返回发布内容。人物、章节和场景 slug 以所属作品为作用域。场景的 anchor 与章节 blocks 中的 anchors 对应。
+App 从内容站读取下表的 GET 路径。正式站图像使用 `https://img.codeiy.com/i/…`。服务端按字段返回发布内容。人物、章节和场景 slug 以所属作品为作用域。场景的 anchor 与章节 blocks 中的 anchors 对应。
 
 | 路径（以 /ios-data/v1 开头） | 内容 |
 | --- | --- |
@@ -48,7 +65,6 @@ App 从内容站读取下表的 GET 路径，图像 URL 使用 `https://img.foli
 
 ~~~sh
 xcodebuild -project AnimeApp.xcodeproj -scheme AnimeApp-Dev -destination 'platform=iOS Simulator,name=Folio 时光 iPhone 17' -parallel-testing-enabled NO test
-xcodebuild -project AnimeApp.xcodeproj -scheme AnimeApp-Prod -destination 'generic/platform=iOS' -archivePath build/Folio.xcarchive archive
 ~~~
 
 ### 作品探索登录验收

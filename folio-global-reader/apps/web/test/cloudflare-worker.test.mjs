@@ -118,15 +118,20 @@ test('apex assets preserve bytes, conditional and range responses, MIME, and bin
   assert.equal(assets.mock.callCount(), calls)
 })
 
-test('digest asset selection and English HTML use the configured catalog bindings', async t => {
+test('digest assets and English HTML keep their separate upstreams', async t => {
   const digestPath = '/i/' + '1'.repeat(64)
   const upstream = t.mock.method(globalThis, 'fetch', async (url, options) => {
-    assert.equal(url.origin, 'https://catalog.example')
     assert.ok(options.signal instanceof AbortSignal)
     if (url.pathname === digestPath) {
+      assert.equal(url.origin, 'https://business.example')
       assert.equal(url.search, '')
       return new Response('fixture image', { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'max-age=999' } })
     }
+    if (url.pathname === '/api/v1/knowledge/weekly-updates') {
+      assert.equal(url.href, 'https://business.example/api/v1/knowledge/weekly-updates?region=global')
+      return Response.json({ items: [] })
+    }
+    assert.equal(url.origin, 'https://catalog.example')
     if (url.pathname === '/api/v1/knowledge/discovery') return Response.json({ items: [] })
     assert.equal(url.pathname, '/api/v1/knowledge/worlds/fixture')
     assert.equal(url.search, '?locale=en')
@@ -152,7 +157,7 @@ test('digest asset selection and English HTML use the configured catalog binding
   assert.match(homeHtml, /<header>.*href="\/en\/account"/)
   for (const css of [/--page: #0b0e1a/, /@keyframes ui-fade-up/, /\.folio-feature \{/]) assert.match(homeHtml, css)
   assert.match(await detail.text(), /src="https:\/\/images\.example\/i\/1+\?w=480"/)
-  assert.equal(upstream.mock.callCount(), 3)
+  assert.equal(upstream.mock.callCount(), 4)
 })
 
 test('Worker request bindings remain separate from process.env and each other', async t => {
@@ -332,6 +337,10 @@ test('email, authenticated session, offer and order use the business origin and 
 test('public-only, reader, wallet chain and payment flags gate their respective routes', async t => {
   const upstream = t.mock.method(globalThis, 'fetch', async url => {
     if (url.pathname.endsWith('/discovery')) return Response.json({ items: [] })
+    if (url.pathname.endsWith('/weekly-updates')) {
+      assert.equal(url.search, '?region=global')
+      return Response.json({ items: [] })
+    }
     assert.equal(url.pathname, '/api/v1/global-reader/session')
     return Response.json({ id: reader })
   })
@@ -354,5 +363,5 @@ test('public-only, reader, wallet chain and payment flags gate their respective 
   assert.equal((await send(payments + '/offer', undefined, noPayments)).status, 404)
   assert.equal((await send(walletPath + 'client.js', undefined, noPayments)).status, 200)
   assert.doesNotMatch(await (await send('/en/account', request, noPayments)).text(), /id="test-payment"/)
-  assert.equal(upstream.mock.callCount(), 4)
+  assert.equal(upstream.mock.callCount(), 6)
 })

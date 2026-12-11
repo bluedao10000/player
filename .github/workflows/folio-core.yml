@@ -1,0 +1,66 @@
+name: Folio core checks
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Which project needs a hosted regression run?
+        type: choice
+        options: [agent, knowledge, all]
+        default: agent
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  agent:
+    if: inputs.scope == 'agent' || inputs.scope == 'all'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: folio-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: folio-agent/package-lock.json
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: folio-agent/go/go.mod
+          cache: false
+      - run: npm ci
+      - run: npm run check
+      - run: go -C go test ./...
+
+  knowledge:
+    if: inputs.scope == 'knowledge' || inputs.scope == 'all'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: folio-knowledge
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: local-test-only
+        ports:
+          - 5432/tcp
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: folio-knowledge/apps/api/go.mod
+          cache-dependency-path: 'folio-knowledge/**/go.sum'
+      - run: |
+          go -C database test ./...
+          go -C apps/sync test ./...
+          go -C apps/api test ./...
+        env:
+          KNOWLEDGE_TEST_DATABASE_URL: postgres://postgres:local-test-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres?sslmode=disable
+          GOFLAGS: -p=1
+      - run: docker compose config --quiet
+        env:
+          POSTGRES_PASSWORD: local-test-only

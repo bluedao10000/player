@@ -9,4 +9,4 @@ docker compose -f compose.yaml -f operations.yaml --profile "$ROLE" config --qui
 docker compose -f compose.yaml -f operations.yaml --profile "$ROLE" up -d
 ```
 
-数据库备份用受限账户做只读校验。定稿投递按[发布手册](../../apps/sync/ops/reader-release/README.md)核对唯一回执、章节、段落锚点和图片摘要。
+数据库备份用受限账户做只读校验。定稿投递按[发布手册](../../../folio-knowledge/apps/sync/ops/reader-release/README.md)核对唯一回执、章节、段落锚点和图片摘要。

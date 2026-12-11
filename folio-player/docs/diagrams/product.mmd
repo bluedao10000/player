@@ -1,27 +1,25 @@
 flowchart TB
-    discovery["首页发现 · 作品搜索"] -->|选择版本| world["作品世界 · 可读范围"]
-    world --> cast["角色与出场章节"]
-    cast --> chapter["章节正文与插画"]
-    chapter --> scene["场景与在场人物"]
-    scene -->|回到原段| chapter
-    chapter -->|原创故事| play["预设剧情"]
-    play -.-> future["待开发 · 自由多轮角色扮演"]
-    catalog["作品知识库"] -->|提供已发布内容| world
-    discovery --> shelf["我的 · 跨设备书架与进度"]
-    shelf -->|继续阅读| chapter
-    catalog -->|已验收且登记上线| release["正式站自动发布"]
-    release -->|H5 与原生 iOS| world
-    catalog --> safeguard["制作数据每日备份与恢复校验"]
-    classDef pending fill:#f4eaf2,stroke:#926581,stroke-dasharray:5 4
-    class future pending
-%% discovery | 从首页作品栏或别名搜索确定要读的作品版本。 | apps/web/src/features/post/editorial.tsx
-%% world | 读取作品关系图和当前连续完成的集数。 | apps/api/internal/handler/knowledge/world_api.go
-%% cast | 角色页按作品版本列出人物实际出场的章节。 | apps/web/src/features/worlds/pages.tsx
-%% chapter | 定稿正文保存章节 slug、段落与插图的稳定锚点。 | ../folio-knowledge/apps/api/internal/service/knowledge/acceptance.go
-%% scene | 场景携带 return_to.href，可以回到故事中对应的段落。 | apps/api/internal/handler/knowledge/world_api.go
-%% play | 原创故事有预设行动，进度与收藏保存在浏览器。 | apps/web/src/features/post/roleplay-controls.tsx
-%% future | 预设分支之外的开放多轮剧情仍待实现。 | docs/产品架构.md
-%% catalog | 目录、已清洗身份、作品世界和范围定稿在 PostgreSQL 中分别建模。 | database/migrations/init.sql
-%% shelf | 访客可以保留本机进度，登录后按读者选择同步书架。 | apps/ios/Folio/ReaderAccount.swift
-%% release | 投递回执区分制作库验收和正式站已验证，H5 与 iOS 复用定稿正文与入选图。 | https://github.com/bluedao10000/player/blob/70e3d8bf0e525b6584d3f9e2c7f89bc43e3fe8ad/apps/sync/cmd/reader-release/send.go
-%% safeguard | 运营可以按最近七份成功快照恢复制作数据，任务状态在备份集群查看。 | deploy/pg-backup/backup.sh
+    cn["国内读者 · H5 / iOS"] -->|看本周更新| read["作品 · 角色 · 章节 · 场景"]
+    global["海外读者 · H5 / 四语种"] -->|按地区排期追更| read
+    content["同一份已发布分集稿"] -->|正文、插图与原段链接| read
+    read -->|确认已看，选择角色与场景| agent["分集角色对话与作品伴读"]
+    agent --> analysis["叙事解读<br/>线索、结构与情节落点"]
+    agent --> chat["同好聊天<br/>角色动机与剧情走向"]
+    agent --> roleplay["角色演绎<br/>以本人或指定身份开聊"]
+    agent -->|依据可回查| evidence["段落引用 · 剧透边界"]
+    evidence -->|回到原文| read
+    cn --> cnAccount["国内账户 · 书架 · 会员 · 订单"]
+    global --> globalAccount["海外账户 · 书架 · 会员 · 订单"]
+    classDef core fill:#dcece6,stroke:#286e61,stroke-width:2px
+    class agent,analysis,chat,roleplay core
+%% cn | 国内提供 H5 和 SwiftUI iOS。Web 与 iOS 复用国内读者账户，iOS 支持微信登录和账户删除。 | apps/ios/README.md
+%% global | 海外 H5 提供英文、简体中文、日文和韩文入口。译文缺失时显示源内容。 | ../folio-global-reader/docs/global-deployment.md
+%% content | 编辑在 Codex 维护共用的分集稿与角色场景。显式发布的快照已通过隔离验收，现网公共读端切换待定。 | ../folio-knowledge/README.md
+%% read | 作品、角色、章节、场景沿稳定标识组织。当前阅读位置限定可引用的材料。 | apps/web/src/features/worlds/work-chat.tsx
+%% agent | 两站和编辑试聊共用 Go 角色运行时。对话与进度由所在站点管理。 | ../folio-agent/go/exploration/orchestrator.go
+%% analysis | 已读范围有情节落点时把它说清，并把先前线索、期待和后果连起来。 | ../folio-agent/go/exploration/companion_voice.go
+%% chat | 结合已读线索解释角色动机和关系，对未来情节的推断明确标注。 | ../folio-agent/go/exploration/companion_voice.go
+%% roleplay | 明确标记同人演绎。角色仅使用场景内可知资料，查证、分析或退出时暂停演绎。 | ../folio-agent/go/roleplay/turn.go
+%% evidence | 用本轮提供的引用，原句逐字引用，遵守读者已读范围。 | ../folio-agent/go/exploration/companion_voice.go
+%% cnAccount | 国内账户、支付和 StoreKit 权益使用国内读者业务库。 | apps/ios/README.md
+%% globalAccount | 海外支持邮箱和 Google OAuth，Plus/Pro 可按配置使用 PayPal 或 Base USDC。账户与订单单独维护。 | ../folio-global-reader/docs/global-deployment.md

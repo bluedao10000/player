@@ -1,3 +1,4 @@
+import { weeklyUpdates } from '../worlds/weekly-updates'
 import { chapterReading } from './chapter-reading'
 import { imageUrl, imageVariant } from '../../lib/images'
 import {catalog,artUrl} from '../post/catalog'
@@ -63,6 +64,7 @@ const scene = ({ slug, title, place, image, href }: SceneCard, width = 360) => (
 })
 
 async function read(path: string) {
+  if (path === 'v1/weekly-updates') return { items: await weeklyUpdates('cn') }
   if (path === 'v1/discovery') {
     const { items } = await discoveryCatalog()
     return {

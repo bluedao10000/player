@@ -77,18 +77,20 @@ LEFT JOIN companion_pack_sets s ON s.v=w.version_id AND s.active
 LEFT JOIN companion_episode_packs e ON (e.set_id,e.chapter)=(s.id,page.body#>>'{chapter,slug}')
 
 -- name: SitemapEntries
-WITH chapters AS (
+WITH work AS (
+ SELECT version_id,slug,card,published_at FROM published_worlds WHERE slug=$1
+), chapters AS (
  SELECT v,slug,card FROM published_chapters
  UNION ALL SELECT v,slug,chapter FROM published_extensions
 ), urls(href,lastmod) AS (
- SELECT card->>'href',NULL::timestamptz FROM published_worlds
- UNION ALL SELECT card->>'href',NULL FROM published_characters
- UNION ALL SELECT card->>'href',NULL FROM extension_people
- UNION ALL SELECT card->>'href',NULL FROM published_scenes
- UNION ALL SELECT scene->>'href',NULL FROM published_extensions
+ SELECT card->>'href',NULL::timestamptz FROM work
+ UNION ALL SELECT x.card->>'href',NULL FROM published_characters x JOIN work w ON x.v=w.version_id
+ UNION ALL SELECT x.card->>'href',NULL FROM extension_people x JOIN work w ON x.v=w.version_id
+ UNION ALL SELECT x.card->>'href',NULL FROM published_scenes x JOIN work w ON x.v=w.version_id
+ UNION ALL SELECT scene->>'href',NULL FROM published_extensions x JOIN work w ON x.v=w.version_id
  UNION ALL
  SELECT c.card->>'href',t.published_at FROM chapters c
- JOIN published_worlds w ON w.version_id=c.v
+ JOIN work w ON w.version_id=c.v
  LEFT JOIN editor_heads h ON h.world=w.slug AND h.chapter=c.slug
  LEFT JOIN editor_tasks t ON t.id=h.task AND t.status='published' AND t.published_at>=w.published_at
 )

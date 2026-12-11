@@ -1,3 +1,4 @@
+import { EpisodeRoleplay } from './episode-roleplay'
 import { chapterReading } from '../reader/chapter-reading'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { thumbnailWidths } from '../../lib/images'
@@ -340,7 +341,7 @@ export function ChapterPage(page: ChapterDetail) {
           image={chapter.image}
         />
       )}
-      <div className="column"><Exploration work={work} chapter={chapter} /></div>
+      <div className="column"><EpisodeRoleplay work={work.slug} chapter={chapter.slug} /><Exploration work={work} chapter={chapter} /></div>
       <article className="column world-reading" id="chapter-body">
         <Save href={chapter.href} title={chapter.title} work={work.title} />
         {reading.kind === 'research' ? (
@@ -418,6 +419,7 @@ export function ScenePage({
           <SectionHeader>出场角色</SectionHeader>
           <PeopleList people={scene_cast} />
         </section>
+        <EpisodeRoleplay work={work.slug} chapter={chapter.slug} />
         <Exploration work={work} chapter={chapter} scene={scene} />
         <Sources items={attribution} />
       </article>

@@ -109,6 +109,23 @@ func TestSandboxOrderAndWatcherRecovery(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	// Only the archived watcher can recover this submitted test order.
+	currentRPC := httptest.NewTLSServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {
+		t.Error("current verifier requested a receipt for a legacy order")
+	}))
+	defer currentRPC.Close()
+	t.Setenv("WEB3_BASE_SEPOLIA_RPC_URL", currentRPC.URL)
+	t.Setenv("WEB3_BASE_SEPOLIA_RPC_URL_FALLBACK", "")
+	current := New(db)
+	if _, err := current.Order(ctx, owner, order.ID); !errors.Is(err, ErrNotFound) {
+		t.Fatalf("current checkout found a legacy order: %v", err)
+	}
+	if history, err := current.History(ctx, owner); err != nil || string(history) != "[]" {
+		t.Fatalf("current history included a legacy order: %s %v", history, err)
+	}
+	if worked, err := current.CheckNext(ctx); worked || err != nil {
+		t.Fatalf("current verifier claimed a legacy submission: %v %v", worked, err)
+	}
 	if worked, err := sandbox.CheckNext(ctx); err == nil || !worked {
 		t.Fatalf("temporary RPC outage: %v %v", worked, err)
 	}

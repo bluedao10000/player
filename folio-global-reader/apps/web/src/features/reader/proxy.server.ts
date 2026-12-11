@@ -1,5 +1,5 @@
 import { messagesFor } from '../i18n/catalog'
-import { explorationTurnEventsPath, explorationUpstream, isExplorationSequence } from '@anime/shared/exploration'
+import { explorationTurnEventsPath, explorationUpstream, isExplorationSequence, roleplayRequest } from '@anime/shared/exploration'
 import { copyCounter } from '../analytics/umami.server'
 import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
 import { forwardPayPalWebhook, paypalWebhookAction } from './paypal-webhook.server'
@@ -48,6 +48,7 @@ export async function authRequest(request: Request, path: string, _localeRouting
     })
   }
   const post = request.method === 'POST'
+  const roleplay = roleplayRequest(path, post)
   if (!post && request.method !== 'GET') return reply(405)
   if ((trusted || globalActionOnly(path)) && readerAuthAction(rawPathname) !== path) return reply(404)
   if (globalActionOnly(path) && !trusted) return reply(404)
@@ -70,7 +71,7 @@ export async function authRequest(request: Request, path: string, _localeRouting
   const walletProof = path.startsWith('wallet/link/') ? walletLinkFlow : walletFlow
   if (token === null) return reply(400)
   if (
-    !token &&
+    !token && roleplay !== 'status' &&
     !(trusted && guestGlobalActions.has(path)) &&
     !['analytics', 'methods', 'code', 'verify'].includes(path)
   )
@@ -134,10 +135,12 @@ export async function authRequest(request: Request, path: string, _localeRouting
   const headerController = events ? new AbortController() : undefined
   const headerTimer = headerController && setTimeout(() => headerController.abort(), 15000)
   try {
+    const upstreamURL = path.startsWith('paypal/') || roleplay || path === 'weekly-watches'
+      ? new URL('/api/v1/' + paypalReaderAPI + '/' + path, serverKnowledgeApiUrl())
+      : explorationUpstream(googleCallback ? 'google/finish' : path, request.url, serverKnowledgeApiUrl())
+    if (path === 'weekly-watches') upstreamURL.search = url.search
     const upstream = await fetch(
-      path.startsWith('paypal/')
-        ? new URL('/api/v1/' + paypalReaderAPI + '/' + path, serverKnowledgeApiUrl())
-        : explorationUpstream(googleCallback ? 'google/finish' : path, request.url, serverKnowledgeApiUrl()),
+      upstreamURL,
       {
         method: googleStart || googleCallback ? 'POST' : request.method,
         body,
@@ -152,7 +155,7 @@ export async function authRequest(request: Request, path: string, _localeRouting
         },
         redirect: 'error',
         cache: 'no-store',
-        signal: headerController ? AbortSignal.any([request.signal, headerController.signal]) : AbortSignal.timeout(20000),
+        signal: headerController ? AbortSignal.any([request.signal, headerController.signal]) : AbortSignal.timeout(roleplay === 'turn' ? 40000 : 20000),
       },
     )
     clearTimeout(headerTimer)

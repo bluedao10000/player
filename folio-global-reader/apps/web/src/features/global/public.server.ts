@@ -1,4 +1,8 @@
+import { readRoleplayStatus, roleplayLandingCopy } from '../seo/roleplay-landing.server'
 import discoverCss from '../worlds/discover.css?raw'
+import weeklyStyle from '../worlds/weekly-updates.css?raw'
+import { renderWeeklyUpdates } from '../worlds/weekly-html.server'
+import { parseWeeklyWatches, weeklyUpdates, weeklyWatchQuery, weeklyWatchesAction, type WeeklyUpdate } from '../worlds/weekly-updates'
 import { arrangeDiscoverHome } from '../worlds/discover'
 import designTokens from '../post/tokens.css?raw'
 import componentsCss from '../../components/ui.css?raw'
@@ -15,6 +19,7 @@ import {
 import { defaultLocale, translate as t } from './locale'
 import { globalHome, globalSitemap, localizedPath, localizedWorld } from './paths'
 import { escape } from './markup'
+import { globalRoleplay, globalRoleplayPrefix, globalRoleplayScriptPath } from './roleplay.server'
 import { imageUrl } from '../../lib/images'
 import { globalSettings, type GlobalSettings } from './site.server'
 
@@ -128,7 +133,7 @@ li a{display:block;padding:.8rem 1rem;border:1px solid #3b365b;border-radius:.65
 .featured-art,.card-art{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.5rem;background:#252343}.featured-art{max-height:24rem}.card-art{margin-bottom:.65rem}
 .source-note{color:#bcb8d5} main p{max-width:68ch;white-space:pre-line;overflow-wrap:anywhere} li{overflow-wrap:anywhere}
  ${path === globalHome + 'account' ? accountCss : ''}
-${path === globalHome ? discoverCss + `body{background:var(--page);font-family:var(--font);color:var(--text)}
+${path === globalHome ? discoverCss + weeklyStyle + `body{background:var(--page);font-family:var(--font);color:var(--text)}
 header, main{max-width:var(--max-width)} .folio-art{object-fit:cover}
 .folio-copy h2{font-size:clamp(2rem,5vw,3.5rem);margin:var(--s3) 0}
 .folio-copy a,.folio-companions a,.folio-section a{text-decoration:none}
@@ -162,6 +167,24 @@ async function sitemap(settings: GlobalSettings) {
   })
 }
 
+async function standaloneWeeklyWatches(settings: GlobalSettings, token: string, updates: WeeklyUpdate[]) {
+  const query = weeklyWatchQuery(updates)
+  if (!query) return
+  try {
+    const url = new URL('/api/v1/global-reader/' + weeklyWatchesAction + '?' + query, settings.businessOrigin)
+    const response = await fetch(url, {
+      headers: { Authorization: 'Bearer ' + token }, redirect: 'error', signal: AbortSignal.timeout(2500),
+    })
+    if (!response.ok) {
+      await response.body?.cancel()
+      return
+    }
+    return parseWeeklyWatches(await response.json())
+  } catch {
+    return
+  }
+}
+
 export async function globalPublic(request: Request, settings = globalSettings()) {
   const url = new URL(request.url)
   const requestPath = url.pathname
@@ -172,9 +195,21 @@ export async function globalPublic(request: Request, settings = globalSettings()
     }
     if (path === globalSitemap) return await sitemap(settings)
     if (path === globalHome) {
-      const { items } = await discoveryCatalog(settings.contentOrigin)
-      return renderGlobalPage(settings, path, t('discover'), discoverLayout(settings, items))
+      const [{ items }, updates] = await Promise.all([
+        discoveryCatalog(settings.contentOrigin), weeklyUpdates('global', settings.businessOrigin),
+      ])
+      const token = settings.globalReader && request.headers.get('cookie')?.match(/(?:^|;\s*)__Host-folio_global_reader=([a-f0-9]{64})(?:;|$)/)?.[1]
+      const watched = token ? await standaloneWeeklyWatches(settings, token, updates) : undefined
+      const response = renderGlobalPage(settings, path, t('discover'),
+        renderWeeklyUpdates(updates, defaultLocale, true, watched) + discoverLayout(settings, items))
+      if (settings.globalReader) {
+        response.headers.set('Vary', 'Cookie')
+        if (token) response.headers.set('Cache-Control', 'private, no-store')
+      }
+      return response
     }
+    const alias = localizedPath(path)
+    if (alias) return new Response(null, { status: 308, headers: { Location: alias + url.search } })
     const entity = localizedWorld(path)
     if (!entity) return renderGlobalPage(settings, path, t('missing'), '', 404)
     const { work, kind, slug } = entity
@@ -194,6 +229,16 @@ export async function globalPublic(request: Request, settings = globalSettings()
         200, { path: parentPath, title: detail.work.title })
     }
     if (kind === 'chapter') {
+      if (url.searchParams.get('roleplay') === '1') {
+        const copy = roleplayLandingCopy.en
+        const target = work + '/' + slug
+        const status = await readRoleplayStatus(() => globalRoleplay(new Request(url, { signal: request.signal }), target + '/status', settings), work, slug)
+        const description = status ? copy.episode(status.episode) + ' · ' + copy[status.status] : copy.unavailable
+        return renderGlobalPage(settings, path, status?.title || copy.heading,
+          `<section id="episode-roleplay" data-episode-roleplay="${globalRoleplayPrefix + target}"><p data-episode-status>${escape(description)}</p>
+<noscript><p>${escape(copy.javascript)}</p></noscript><a href="${globalHome}">${escape(copy.back)}</a></section>
+<script type="module" src="${globalRoleplayScriptPath}"></script>`, 200, undefined, false)
+      }
       const detail = await worldChapter(work, slug, settings.contentOrigin, 'en')
       const passages = detail.reader_passages?.length ? detail.reader_passages : detail.blocks
       const blocks = passages.map(block => {
@@ -202,7 +247,8 @@ export async function globalPublic(request: Request, settings = globalSettings()
           .map(anchor => `<span id="${anchor}"></span>`).join('')
         return ids + paragraph(block.text)
       }).join('')
-      return renderGlobalPage(settings, path, detail.chapter.title, source(blocks || paragraph(detail.chapter.intro), detail.translation_status) + links(settings, t('scenes'), detail.scenes),
+      return renderGlobalPage(settings, path, detail.chapter.title, `<p id="episode-roleplay"><a href="${path}?roleplay=1#episode-roleplay">Talk after watching</a></p>` +
+        source(blocks || paragraph(detail.chapter.intro), detail.translation_status) + links(settings, t('scenes'), detail.scenes),
         200, { path: parentPath, title: detail.work.title })
     }
     const detail = await worldScene(work, slug, settings.contentOrigin, 'en')

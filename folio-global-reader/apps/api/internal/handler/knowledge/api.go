@@ -57,6 +57,7 @@ func Routes(r *gin.Engine, db *pgxpool.Pool) {
 	})
 	g := r.Group("/api/v1/knowledge")
 	worldRoutes(g, db)
+	g.Match([]string{http.MethodGet, http.MethodHead}, "/weekly-updates", weeklyUpdatesRelay())
 	g.GET("/works", func(c *gin.Context) {
 		n := limit(c)
 		if n == 0 {

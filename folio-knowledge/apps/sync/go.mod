@@ -12,6 +12,7 @@ require (
 
 require (
 	anime-agent/database v0.0.0 // indirect
+	folio.local/agent v0.2.0 // indirect
 	github.com/aws/smithy-go v1.28.11 // indirect
 	github.com/fsnotify/fsnotify v1.8.0 // indirect
 	github.com/go-viper/mapstructure/v2 v2.2.1 // indirect
@@ -42,3 +43,5 @@ require (
 replace anime-agent/api => ../api
 
 replace anime-agent/database => ../../database
+
+replace folio.local/agent => ../../../folio-agent/go

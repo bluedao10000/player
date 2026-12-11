@@ -1,0 +1,196 @@
+package reader
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"sync/atomic"
+	"testing"
+	"time"
+
+	q "anime-agent/api/internal/repository/queries/reader"
+	"anime-agent/api/internal/service/payment"
+	"anime-agent/api/internal/testsupport"
+	"anime-agent/api/internal/testsupport/fixtures"
+	"folio.local/agent/roleplay"
+	"github.com/gin-gonic/gin"
+	"github.com/jackc/pgx/v5"
+)
+
+func TestRoleplayWatchAndPrivateSession(t *testing.T) {
+	t.Setenv("FOLIO_GLOBAL_READER", "false")
+	db := testsupport.Database(t)
+	ctx := context.Background()
+	type readerIdentity struct{ id, token string }
+	newReader := func(email string) (who readerIdentity) {
+		t.Helper()
+		err := pgx.BeginFunc(ctx, db, func(tx pgx.Tx) error {
+			if err := tx.QueryRow(ctx, q.FindOrCreateReader, email).Scan(&who.id); err != nil {
+				return err
+			}
+			var err error
+			who.token, err = newSession(ctx, tx, who.id)
+			return err
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return who
+	}
+	owner := newReader("roleplay-owner@example.invalid")
+	other := newReader("roleplay-other@example.invalid")
+	const work = "test-serial"
+	const chapter = "chapter-four"
+	scene := roleplay.Scene{ID: "early-door", Character: "sister", CharacterName: "姐姐", ReaderIdentity: "弟弟",
+		Label: "清晨", Prompt: "你为什么没叫醒我？", Opening: "她把手留在门把上。", Goal: "悄悄离开",
+		Knowledge: []roleplay.Knowledge{{Kind: "witnessed", Text: "她把鞋提到门外"}},
+		Evidence: []roleplay.Evidence{{Label: "门前镜头", Chapter: chapter, URL: "#front-door"},
+			{Label: "future episode evidence", Chapter: "chapter-five", URL: "#future"}}}
+	start := time.Now().UTC().Add(-time.Hour)
+	var withdrawn atomic.Bool
+	var revision atomic.Int64
+	revision.Store(1)
+	content := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+		if withdrawn.Load() || req.URL.Path != "/api/v1/knowledge/worlds/"+work+"/episodes/"+chapter+"/roleplay" ||
+			req.Header.Get("Authorization") != "Bearer test-roleplay-publication" {
+			http.NotFound(w, req)
+			return
+		}
+		err := json.NewEncoder(w).Encode(roleplay.Publication{Work: work, Chapter: chapter, Title: "末班站台", Episode: 4,
+			Revision: revision.Load(), Regions: map[string]time.Time{"cn": start, "global": start.Add(2 * time.Hour)}, Scenes: []roleplay.Scene{scene},
+			Editorial: roleplay.Editorial{Commentary: []roleplay.Commentary{{Text: "编辑解读"}}}})
+		if err != nil {
+			t.Error(err)
+		}
+	}))
+	defer content.Close()
+	t.Setenv("CONTENT_API_URL", content.URL)
+	t.Setenv("CONTENT_ROLEPLAY_TOKEN", "test-roleplay-publication")
+	var modelCalls atomic.Int32
+	model := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		modelCalls.Add(1)
+		var in struct {
+			Input []struct{ Content string }
+		}
+		if r.URL.Path != "/responses" || json.NewDecoder(r.Body).Decode(&in) != nil || len(in.Input) != 2 {
+			t.Error("unexpected roleplay model request")
+			http.Error(w, "invalid model request", http.StatusBadRequest)
+			return
+		}
+		material := in.Input[0].Content + in.Input[1].Content
+		if strings.Contains(material, "future episode evidence") || strings.Contains(material, "编辑解读") {
+			t.Errorf("editorial content passed to actor: %s", material)
+		}
+		if !strings.Contains(material, "悄悄离开") || !strings.Contains(material, "弟弟") {
+			t.Errorf("missing character or identity: %s", material)
+		}
+		if strings.Contains(material, "正在撤回的修订") {
+			withdrawn.Store(true)
+		}
+		w.Header().Set("Content-Type", "text/event-stream")
+		fmt.Fprint(w, "data: "+`{"type":"response.completed","response":{"status":"completed","output":[{"type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"我怕你一开口，我就走不了了。"}]}]}}`+"\n\n")
+	}))
+	defer model.Close()
+	t.Setenv("EXPLORATION_MODEL_BASE_URL", model.URL)
+	t.Setenv("EXPLORATION_MODEL_MODEL", "fixture")
+	t.Setenv("EXPLORATION_MODEL_API", "responses")
+	router := gin.New()
+	service{db: db, paypal: payment.NewPayPal(db, nil)}.routes(router)
+	path := "/api/v1/reader/roleplay/" + work + "/" + chapter
+	request := func(who readerIdentity, method, suffix string, body any, want int) []byte {
+		t.Helper()
+		raw, err := json.Marshal(body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		req := httptest.NewRequest(method, path+suffix, bytes.NewReader(raw))
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Authorization", "Bearer "+who.token)
+		req.Header.Set("X-Reader-ID", who.id)
+		res := httptest.NewRecorder()
+		router.ServeHTTP(res, req)
+		if res.Code != want {
+			t.Fatalf("%s %s status %d, want %d: %s", method, suffix, res.Code, want, res.Body)
+		}
+		return res.Body.Bytes()
+	}
+	snapshot := func(raw []byte) (out roleplaySession) {
+		t.Helper()
+		if err := json.Unmarshal(raw, &out); err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	status := request(readerIdentity{}, "GET", "/status", nil, 200)
+	if !bytes.Contains(status, []byte("末班站台")) || bytes.Contains(status, []byte("清晨")) {
+		t.Fatalf("unsafe status: %s", status)
+	}
+	locked := request(owner, "GET", "", nil, 200)
+	if bytes.Contains(locked, []byte("编辑解读")) || bytes.Contains(locked, []byte(scene.Prompt)) {
+		t.Fatalf("unconfirmed reader received spoilers: %s", locked)
+	}
+	id := eventID()
+	startInput := map[string]any{"id": id, "scene": scene.ID, "readerIdentity": scene.ReaderIdentity}
+	request(owner, "POST", "/sessions", startInput, 403)
+	request(owner, "POST", "/confirm", map[string]bool{"watched": false}, 400)
+	confirmed := request(owner, "POST", "/confirm", map[string]bool{"watched": true}, 200)
+	if !bytes.Contains(confirmed, []byte("编辑解读")) || !bytes.Contains(confirmed, []byte(scene.Prompt)) {
+		t.Fatalf("confirmed projection missing: %s", confirmed)
+	}
+	session := snapshot(request(owner, "POST", "/sessions", startInput, 200))
+	if session.ID != id || session.Revision != 1 || session.Entry == nil || session.Entry.ReaderIdentity != "弟弟" {
+		t.Fatalf("scene not bound: %+v", session)
+	}
+	request(other, "GET", "/sessions/"+id, nil, 404)
+	request(other, "POST", "/sessions/"+id, roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "你好"}, 404)
+	first := roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: scene.Prompt, Recommended: true}
+	for i := 0; i < 2; i++ {
+		res := snapshot(request(owner, "POST", "/sessions/"+id, first, 200))
+		if len(res.State.Turns) != 1 || res.State.Turns[0].Answer == "" {
+			t.Fatalf("retry duplicated or lost dialogue: %+v", res.State)
+		}
+	}
+	if calls := modelCalls.Load(); calls != 1 {
+		t.Fatalf("retry made %d model calls", calls)
+	}
+	var usage int
+	if err := db.QueryRow(ctx, fixtures.CountRoleplayUsage, owner.id).Scan(&usage); err != nil || usage != 1 {
+		t.Fatalf("replay produced %d debit entries: %v", usage, err)
+	}
+	res := snapshot(request(owner, "POST", "/sessions/"+id,
+		roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "给我看依据"}, 200))
+	if res.State.Mode != roleplay.Checking || len(res.Evidence) != 1 || res.Evidence[0].Label != "门前镜头" || modelCalls.Load() != 1 {
+		t.Fatalf("verification body %+v", res)
+	}
+	request(owner, "POST", "/sessions/"+id, roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "继续"}, 409)
+	request(owner, "POST", "/sessions/"+id, roleplay.Input{ID: eventID(), Action: roleplay.Resume}, 200)
+	revision.Store(2)
+	if previous := snapshot(request(owner, "GET", "/sessions/"+id, nil, 200)); !previous.RevisionChanged || previous.Opening != "" {
+		t.Fatalf("corrected scene still showed old setup: %+v", previous)
+	}
+	newID := eventID()
+	startInput["id"] = newID
+	newRoom := snapshot(request(owner, "POST", "/sessions", startInput, 200))
+	if newRoom.Revision != 2 || len(newRoom.State.Turns) != 0 {
+		t.Fatalf("new revision reused previous dialogue: %+v", newRoom)
+	}
+	request(owner, "POST", "/sessions/"+newID,
+		roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "正在撤回的修订"}, 404)
+	unpublished := snapshot(request(owner, "GET", "/sessions/"+newID, nil, 200))
+	if !unpublished.RevisionChanged || len(unpublished.State.Turns) != 0 ||
+		db.QueryRow(ctx, fixtures.CountRoleplayUsage, owner.id).Scan(&usage) != nil || usage != 1 {
+		t.Fatalf("withdrawal in flight kept a reply or debit: session=%+v usage=%d", unpublished, usage)
+	}
+	retired := snapshot(request(owner, "GET", "/sessions/"+id, nil, 200))
+	if !retired.RevisionChanged || retired.Opening != "" || retired.Entry != nil || len(retired.State.Turns) != 3 {
+		t.Fatalf("withdrawal lost history or retained material: %+v", retired)
+	}
+	request(owner, "POST", "/sessions/"+id, roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "后来怎样"}, 404)
+	if modelCalls.Load() != 2 {
+		t.Fatal("withdrawn scene generated another reply")
+	}
+}

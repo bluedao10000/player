@@ -7,8 +7,8 @@ const views = [
   ['product', '产品架构', 'diagrams/product.mmd'],
   ['features', '功能地图', 'diagrams/features.mmd'],
   ['business', '知识库构建流程', 'diagrams/business.mmd'],
-  ['technology', '当前技术架构', 'architecture.mmd'],
-  ['deployment', '当前网络与部署', 'diagrams/deployment.mmd'],
+  ['technology', '技术架构', 'architecture.mmd'],
+  ['deployment', '部署架构', 'diagrams/deployment.mmd'],
   ['media-platform', '目标图片架构', 'diagrams/media-platform.mmd'],
   ['target-deployment', '目标部署', 'diagrams/target-deployment.mmd'],
 ]
@@ -35,9 +35,11 @@ async function build() {
       ['production-ops-release', ['production-ops-release','生产内容发布流程','diagrams/production-ops-release.mmd']],
     ])
     const single = extraViews.get(process.argv[2])
-    const check = process.argv[2] === '--check'
-    const selected = check ? [...views, ...extraViews.values()] : single ? [single] : views
-    if (check) {
+    const architecture = process.argv.includes('--architecture')
+    const check = process.argv.includes('--check')
+    const architectureViews = views.filter(([key]) => ['product', 'technology', 'deployment'].includes(key))
+    const selected = architecture ? architectureViews : check ? [...views, ...extraViews.values()] : single ? [single] : views
+    if (check && !architecture) {
       const registered = new Set(selected.map(([, , source]) => source))
       for (const file of fs.readdirSync(__dirname)) {
         if (file.endsWith('.mmd') && !registered.has('diagrams/'+file)) throw new Error('Unregistered diagram: '+file)

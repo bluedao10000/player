@@ -31,6 +31,8 @@ services:
       # Add FOLIO_AGENT_PRODUCER_URL and _TOKEN_PRODUCER for split workbench.
       - ${READER_ENV_FILE:?reader credentials}
     environment:
+      CONTENT_API_URL: ${CONTENT_API_URL:-}
+      CONTENT_ROLEPLAY_TOKEN: ${CONTENT_ROLEPLAY_TOKEN:-}
       <<: *database
       WECHAT_IOS_APP_ID: ${WECHAT_IOS_APP_ID:-wxcf77aeaebb6754e5}
       STOREKIT_PLUS_MONTHLY_ID: ${STOREKIT_PLUS_MONTHLY_ID:-anime.codeiy.com.plus.monthly}

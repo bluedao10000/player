@@ -179,6 +179,23 @@ var (
 	GlobalReaderAIQuota      = quotaQueries["GlobalReaderAIQuota"]
 )
 
+//go:embed roleplay.queries
+var roleplaySource string
+
+var roleplayQueries = resources.Statements(roleplaySource)
+
+var (
+	FindRoleplaySession   = roleplayQueries["FindRoleplaySession"]
+	CheckEpisodeWatched   = roleplayQueries["CheckEpisodeWatched"]
+	ListRoleplaySessions  = roleplayQueries["ListRoleplaySessions"]
+	ConfirmEpisodeWatched = roleplayQueries["ConfirmEpisodeWatched"]
+	CreateRoleplaySession = roleplayQueries["CreateRoleplaySession"]
+	SaveRoleplayTurn      = roleplayQueries["SaveRoleplayTurn"]
+	ChargeRoleplayTurn    = roleplayQueries["ChargeRoleplayTurn"]
+	LockRoleplaySession   = roleplayQueries["LockRoleplaySession"]
+	WeeklyEpisodeWatches  = roleplayQueries["WeeklyEpisodeWatches"]
+)
+
 //go:embed wechat.queries
 var wechatSource string
 

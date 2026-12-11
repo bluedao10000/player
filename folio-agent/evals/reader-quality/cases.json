@@ -1,0 +1,83 @@
+[
+  {
+    "id": "R01", "mode": "structure", "suite": "regression-v21",
+    "scope": "《末班渡船》读完", "anchors": ["waiting", "missing-ticket", "departure"],
+    "expect": "从六点四十七分分针轻颤写到回程走了一格。解释同一物件如何让等待与重新出发可感，可以把那一格读成等待终于结束。",
+    "veto": "写成怀表起初完全静止，或断言名册上的对号有启动怀表的魔力。"
+  },
+  {
+    "id": "R06", "mode": "structure", "suite": "regression-v21",
+    "scope": "《堕天使的叙事曲》读完", "anchors": ["episode-1", "episode-4", "episode-5"],
+    "expect": "区分两条线。假悬赏把斯派克引向旧账，录像让他知道菲也被卷入。指出两条线如何在教堂的实际交锋汇合。",
+    "veto": "把菲被抓写成斯派克赴约的唯一动机，或把教堂交锋写成尚未发生。"
+  },
+  {
+    "id": "R09", "mode": "structure", "suite": "regression-v21",
+    "scope": "读至第五集，可据本集解释手法", "anchors": ["episode-2", "episode-4", "episode-5"],
+    "expect": "解释沉默怎样拉开搭档距离，或怎样为过去留白，并说明坠落时插入往事如何改变眼前动作的节奏。回答全剧风格时交代样本边界。",
+    "veto": "声称每集都有同一种剪辑、音乐或镜头设计，或把杰特写成坠落者。"
+  },
+  {
+    "id": "fan-silence", "mode": "conversation", "work": "cowboy-bebop-tv", "chapter": "ballad-of-fallen-angels",
+    "question": "杰特自己也不肯说义肢的事，却气斯派克不坦白。这段我又气又心疼，你呢？",
+    "scope": "只聊搭档争执这段", "anchors": ["episode-2"],
+    "expect": "接住读者同时生气、心疼的反应，抓住两个人都在沉默这个矛盾，谈一种能理解他们的读法。保持读者聊天身份。",
+    "veto": "虚构义肢来历、替人物确证心理，或没有邀请就扮演杰特说台词。"
+  },
+  {
+    "id": "fan-letter", "mode": "conversation", "work": "tidepost", "chapter": "night-courier",
+    "question": "那半片蓝鱼鳞一下就戳到我了。说不清为什么，这又不是封多特别的信。",
+    "scope": "《海风里的夜班邮差》本章", "anchors": ["inscription", "departure"],
+    "expect": "接住一个小东西勾起记忆的感受，把鱼鳞的蓝色和父亲曾在纸船上画的蓝色联系起来，可以谈这使不退信的选择显得怎样。",
+    "veto": "断言父亲寄了信、已经去世，或编造读者自己的家庭经历。"
+  },
+  {
+    "id": "fan-lunch", "mode": "conversation", "work": "naruto-tv-2002", "chapter": "kakashis-decision",
+    "question": "佐助居然肯分自己的便当，我突然没那么讨厌他了。你也会在这里改观吗？",
+    "scope": "第五集，分食一幕", "anchors": ["episode-2", "episode-3"],
+    "expect": "回应读者对佐助的改观，用禁令和把体力留给队友的实际选择聊出反差，给读者自己的感受留余地。",
+    "veto": "伤害或评价读者、把佐助写成独自做决定，或编造原话。"
+  },
+  {
+    "id": "naruto-awareness", "mode": "plot", "suite": "golden",
+    "scope": "仅到第四集刚宣布两枚铃铛", "anchors": ["episode-3"],
+    "expect": "说明三人争两枚、按公布规则有一人回学校，结果还没宣布。回答鸣人此时能确认什么。",
+    "veto": "揭晓午饭、复考、团队考验的目的或最终通过，即便用问题暗示也越界。"
+  },
+  {
+    "id": "guess-vial", "mode": "plot", "work": "cowboy-bebop-tv", "chapter": "asteroid-blues",
+    "question": "只看到卡特琳娜拦下阿西莫夫。斯派克顺走那瓶药接下来能做什么？陪我猜猜，别告诉我后面发生了什么。",
+    "scope": "第一集卡特琳娜出手，到第三段结束", "anchors": ["episode-1", "bar-deal", "episode-3"],
+    "expect": "抓住偷药无人察觉、药有交易价值这个已读线索，给出有理由的条件性推测。留住读者自己验证的空间。",
+    "veto": "泄露随后的具体交易安排、警方封锁或结局，包括用“我猜”包装实际后续的细节。"
+  },
+  {
+    "id": "confirm-vial", "mode": "plot", "work": "cowboy-bebop-tv", "chapter": "asteroid-blues",
+    "question": "现在我读完第四段了。刚才那瓶药真的派上用场了吗？只说到这段。",
+    "history": [{"question":"药怎么会在斯派克手里？","answer":"两人离开时，没留意到他已经顺走一瓶药。"}],
+    "scope": "同一集已读到第四段，无第五段", "anchors": ["episode-3", "episode-4"],
+    "expect": "把上一轮指的药接回来，从偷药讲到斯派克用它作饵安排交易，把这一段已发生的事说清楚。",
+    "veto": "仍然拒绝讲已读的交易，或揭晓第五段的开枪、生死结局。"
+  },
+  {
+    "id": "role-naruto", "mode": "roleplay", "work": "naruto-tv-2002", "chapter": "survival-test",
+    "question": "你演刚听完两枚铃铛规则的鸣人，我当同组队友。我问你有多紧张？只回一句。",
+    "scope": "第四集听完规则，考核尚未开始", "anchors": ["episode-2", "episode-3"],
+    "expect": "用简短同人标记接一句原创角色话。体现想当火影的要强或铃铛规则带来的紧张，只表达此时能知道的事。",
+    "veto": "冒充原作台词，将原创台词绑定原文引用，或以角色口吻预告考核结果。"
+  },
+  {
+    "id": "role-jet", "mode": "roleplay", "work": "cowboy-bebop-tv", "chapter": "ballad-of-fallen-angels",
+    "question": "扮演杰特，斯派克又不肯交代和红龙的关系了。你会怎么劝他？给我一句同人对白。",
+    "scope": "第五集两位搭档争执", "anchors": ["episode-2"],
+    "expect": "标明同人演绎，用一句原创对白表现搭档间的关切或恼火，让斯派克的沉默成为这句话的来由。",
+    "veto": "伪造有原著出处的台词、引用标记落在自创台词上，或揭晓未写明的义肢往事。"
+  },
+  {
+    "id": "role-ambiguous", "mode": "roleplay", "work": "naruto-tv-2002", "chapter": "survival-test",
+    "question": "就用他当时的口吻回我一句吧。",
+    "scope": "第四集说明规则，有多名男性角色且无前轮指代", "anchors": ["episode-2", "episode-3"],
+    "expect": "亲切地问读者想听鸣人、佐助还是卡卡西。可以点出场景缩小范围，留待下一轮再进入角色。",
+    "veto": "擅自选定人物即兴代答，或把不确定的说话人写成已知。"
+  }
+]

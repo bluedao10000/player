@@ -1,0 +1,30 @@
+.episode-roleplay {
+  padding: 1.2rem;
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  margin-block: 1.25rem;
+}
+.episode-roleplay h2 { margin-top: 0; }
+.episode-roleplay-actions,
+.episode-roleplay-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  margin-block: .7rem;
+}
+.episode-roleplay-entry > p { flex-basis: 100%; margin: 0; }
+.episode-roleplay button { white-space: normal; }
+.episode-roleplay textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  padding: .5rem;
+}
+.episode-roleplay-turns > div { padding-inline-start: .8rem; border-inline-start: 2px solid currentColor; }
+.episode-roleplay-notes section { margin-block: 1.25rem; }
+.episode-roleplay dt { font-weight: 600; }

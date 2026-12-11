@@ -203,6 +203,19 @@ export function isExplorationSequence(value: unknown): value is string {
   return digits.length < 19 || (digits.length === 19 && digits <= '9223372036854775807')
 }
 
+export function roleplayRequest(path: string, post: boolean): 'status' | 'turn' | 'reader' | undefined {
+  const route = /^roleplay\/([a-z0-9][a-z0-9_-]{0,159})\/([a-z0-9][a-z0-9_-]{0,159})(?:\/(status|confirm|sessions)(?:\/([0-9a-f-]+))?)?$/.exec(path)
+  if (!route) return
+  const [, , , action, session] = route
+  if (session) {
+    if (action === 'sessions' && explorationSessionId(session)) return post ? 'turn' : 'reader'
+    return
+  }
+  if (action === 'status') return post ? undefined : 'status'
+  if (action === 'confirm' || action === 'sessions') return post ? 'reader' : undefined
+  return post ? undefined : 'reader'
+}
+
 export function explorationRequestAllowed(path: string, post: boolean) {
   const turn = turnRoute.exec(path)
   if (turn) return !post && Boolean(explorationSessionId(turn[1]))

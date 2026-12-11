@@ -84,6 +84,10 @@ with closing(LocalTLS(site, https_port, context=context)) as conn:
         assert response.read().endswith(b"\n\n")
 
 
+# Anonymous weekly data can cross the edge. Unpublished role notes have no gateway route.
+assert https(site, "/api/v1/knowledge/weekly-updates?region=cn")[0] == 200
+assert https(site, "/api/v1/knowledge/worlds/tidepost/episodes/night-courier/roleplay")[0] == 404
+
 # A private digest is unresolvable even when its UUID has a signed URL.
 status, _, body = admin("/v1/assets/upload?name=scene.png", "POST", sample, "image/png")
 assert status == 201, (status, body)

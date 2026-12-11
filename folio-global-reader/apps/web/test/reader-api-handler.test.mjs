@@ -127,6 +127,9 @@ test('Global redirects, 404s, caching and Allow headers retain their route seman
     ['/sitemap.xml', '/en/sitemap.xml'],
     ['/en?x=a%2Fb&x=2', '/en/?x=a%2Fb&x=2'],
     ['/work/cowboy-bebop/character/spike/?x=a%2Fb&x=2', '/en/anime/cowboy-bebop/character/spike?x=a%2Fb&x=2'],
+    ['/story/last-ferry?ref=legacy', '/en/anime/tidepost/chapter/last-ferry?ref=legacy'],
+    ['/en/story/last-ferry', '/en/anime/tidepost/chapter/last-ferry'],
+    ['/character/mio', '/en/anime/tidepost/character/mio'],
   ]) {
     for (const method of ['GET', 'HEAD']) {
       const response = await send(path, method)
@@ -173,18 +176,18 @@ test('HEAD cancels the response stream and preserves status text and separate co
   assert.equal(cancelled, true)
 })
 
-test('digest HEAD uses a pathname-only upstream GET and cancels the non-200 stream', async t => {
+test('digest HEAD uses the image origin and cancels the non-200 stream', async t => {
   const path = '/i/' + 'a'.repeat(64)
   let cancelled = false
   const fetchMock = t.mock.method(globalThis, 'fetch', async (url, options) => {
-    assert.equal(url.href, 'https://catalog.example' + path)
+    assert.equal(url.href, 'https://images.example' + path)
     assert.equal(options.method ?? 'GET', 'GET')
     assert.ok(options.signal instanceof AbortSignal)
     const body = new ReadableStream({ cancel() { cancelled = true } })
     return new Response(body, { status: 404, headers: { 'Content-Type': 'image/webp' } })
   })
   const handle = createReaderApiHandler({
-    settings: parseReaderApiSettings({ ...globalBindings, GLOBAL_CONTENT_API_URL: 'https://catalog.example' }),
+    settings: parseReaderApiSettings({ ...globalBindings, GLOBAL_CONTENT_API_URL: 'https://catalog.example', GLOBAL_IMAGE_ORIGIN: 'https://images.example' }),
     bundledAsset: rejectAsset,
   })
   const response = await handle(new Request(site + path + '?w=480', { method: 'HEAD' }))
@@ -194,4 +197,101 @@ test('digest HEAD uses a pathname-only upstream GET and cancels the non-200 stre
   assert.equal(response.body, null)
   assert.equal(cancelled, true)
   assert.equal(fetchMock.mock.callCount(), 1)
+})
+
+test('standalone English home renders spoiler-safe weekly updates and batches signed-in progress', async t => {
+  const calls = []
+  const session = 'b'.repeat(64)
+  const episode = { work: 'test-serial', chapter: 'episode-four', workName: 'Stage & Rail', episode: 4, status: 'aired' }
+  const scheduled = { ...episode, chapter: 'episode-five', episode: 5, status: 'scheduled' }
+  let available = true
+  t.mock.method(globalThis, 'fetch', async (target, options) => {
+    const url = new URL(target)
+    calls.push([url.pathname, url.searchParams.getAll('episode')])
+    if (url.pathname === '/api/v1/knowledge/discovery') return Response.json({ items: [] })
+    if (url.pathname === '/api/v1/knowledge/weekly-updates') {
+      assert.equal(url.searchParams.get('region'), 'global')
+      return available ? Response.json({ items: [
+        { ...episode, title: 'hidden episode title', href: 'https://wrong.example' }, scheduled,
+      ] }) : new Response(null, { status: 503 })
+    }
+    assert.equal(url.pathname, '/api/v1/global-reader/weekly-watches')
+    assert.equal(options.headers.Authorization, 'Bearer ' + session)
+    return Response.json({ watched: ['test-serial/episode-four'] })
+  })
+  const handle = createReaderApiHandler({
+    settings: parseReaderApiSettings({ ...globalBindings, FOLIO_GLOBAL_READER: 'true' }),
+    bundledAsset: rejectAsset,
+  })
+  const visitor = await handle(new Request(site + '/en/'))
+  assert.equal(visitor.status, 200)
+  assert.equal(visitor.headers.get('Cache-Control'), 'public, max-age=60')
+  const html = await visitor.text()
+  assert.match(html, /This week|Stage &amp; Rail/)
+  assert.match(html, /\/en\/anime\/test-serial\/chapter\/episode-four\?roleplay=1#episode-roleplay/)
+  assert.match(html, /Episode 5 · Scheduled internationally/)
+  assert.doesNotMatch(html, /hidden episode title|wrong\.example|· Watched|· To watch/)
+  assert.equal(calls.length, 2)
+
+  const signedIn = await handle(new Request(site + '/en/', { headers: { Cookie: '__Host-folio_global_reader=' + session } }))
+  assert.equal(signedIn.headers.get('Cache-Control'), 'private, no-store')
+  assert.match(await signedIn.text(), /Episode 4 · Aired internationally · Watched/)
+  assert.deepEqual(calls.filter(([path]) => path.endsWith('/weekly-watches')), [
+    ['/api/v1/global-reader/weekly-watches', ['test-serial/episode-four']],
+  ])
+
+  available = false
+  const fallback = await handle(new Request(site + '/en/'))
+  assert.equal(fallback.status, 200)
+  assert.doesNotMatch(await fallback.text(), /id="weekly-updates-heading"/)
+})
+
+test('standalone Global H5 gates its chapter conversation and binds writes to the signed-in reader', async t => {
+  const fixture = '0f'.repeat(32)
+  const id = '00000000-0000-4000-8000-000000000001'
+  const requests = []
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    if (url.pathname === '/api/v1/global-reader/roleplay/serial/chapter-four/status') {
+      assert.equal(init.headers.get('Authorization'), '')
+      return Response.json({ title: 'Serial', episode: 4, status: 'aired' })
+    }
+    if (url.pathname === '/api/v1/global-reader/session') {
+      assert.equal(init.headers.get('Authorization'), 'Bearer ' + fixture)
+      return Response.json({ id })
+    }
+    assert.equal(url.pathname, '/api/v1/global-reader/roleplay/serial/chapter-four/confirm')
+    assert.equal(init.headers.get('X-Reader-ID'), id)
+    assert.equal(init.headers.get('Authorization'), 'Bearer ' + fixture)
+    assert.deepEqual(JSON.parse(init.body), { watched: true })
+    requests.push(url.pathname)
+    return Response.json({ watched: true, entries: [{ prompt: 'Ask about the tickets' }] })
+  })
+  const settings = parseReaderApiSettings({ ...globalBindings, FOLIO_GLOBAL_READER: 'true',
+    KNOWLEDGE_API_URL: 'https://business.example' })
+  const handle = createReaderApiHandler({ settings, bundledAsset: rejectAsset })
+  const send = (path, init) => handle(new Request(site + '/en/' + path, init))
+
+  const page = await send('anime/serial/chapter/chapter-four?roleplay=1')
+  assert.equal(page.status, 200)
+  assert.equal(page.headers.get('Cache-Control'), 'no-store')
+  const markup = await page.text()
+  assert.match(markup, /data-episode-roleplay="\/en\/roleplay\/serial\/chapter-four"/)
+  assert.match(markup, /Episode 4 · Aired/)
+  assert.match(markup, /Enable JavaScript/)
+  assert.doesNotMatch(markup, /Ask about the tickets/)
+  const script = await send('roleplay-client.js')
+  assert.match(script.headers.get('Content-Type'), /^text\/javascript/)
+  assert.match(await script.text(), /Check the evidence/)
+  const status = await send('roleplay/serial/chapter-four/status')
+  assert.deepEqual(await status.json(), { title: 'Serial', episode: 4, status: 'aired' })
+  const confirmation = 'roleplay/serial/chapter-four/confirm'
+  const request = { method: 'POST', headers: { Origin: site, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ watched: true }) }
+  assert.equal((await send(confirmation, request)).status, 401)
+  const authenticated = { ...request, headers: { ...request.headers, Cookie: '__Host-folio_global_reader=' + fixture } }
+  assert.equal((await send(confirmation, { ...authenticated, headers: { ...authenticated.headers, Origin: 'https://untrusted.example' } })).status, 403)
+  const result = await send(confirmation, authenticated)
+  assert.equal(result.status, 200)
+  assert.match(await result.text(), /Ask about the tickets/)
+  assert.equal(requests.length, 1)
 })

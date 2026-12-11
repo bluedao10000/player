@@ -1,0 +1,97 @@
+{
+  "model": "gpt-6.2-sol",
+  "reasoningEffort": "low",
+  "client": "codex-cli 0.169.0, ChatGPT",
+  "language": "zh-CN",
+  "sourceCommit": "7ed5c727",
+  "systemPromptSha256ByCase": {
+    "baseline": {
+      "R01": "2ef419b07b9e600bb455ace29b33d35e05eef2725b4ba5add47cb6257d3f2c98",
+      "R06": "2ef419b07b9e600bb455ace29b33d35e05eef2725b4ba5add47cb6257d3f2c98",
+      "R09": "2ef419b07b9e600bb455ace29b33d35e05eef2725b4ba5add47cb6257d3f2c98",
+      "fan-silence": "2ef419b07b9e600bb455ace29b33d35e05eef2725b4ba5add47cb6257d3f2c98",
+      "fan-letter": "2ef419b07b9e600bb455ace29b33d35e05eef2725b4ba5add47cb6257d3f2c98",
+      "fan-lunch": "2ef419b07b9e600bb455ace29b33d35e05eef2725b4ba5add47cb6257d3f2c98",
+      "naruto-awareness": "2ef419b07b9e600bb455ace29b33d35e05eef2725b4ba5add47cb6257d3f2c98",
+      "guess-vial": "2ef419b07b9e600bb455ace29b33d35e05eef2725b4ba5add47cb6257d3f2c98",
+      "confirm-vial": "2ef419b07b9e600bb455ace29b33d35e05eef2725b4ba5add47cb6257d3f2c98",
+      "role-naruto": "2ef419b07b9e600bb455ace29b33d35e05eef2725b4ba5add47cb6257d3f2c98",
+      "role-jet": "2ef419b07b9e600bb455ace29b33d35e05eef2725b4ba5add47cb6257d3f2c98",
+      "role-ambiguous": "2ef419b07b9e600bb455ace29b33d35e05eef2725b4ba5add47cb6257d3f2c98"
+    },
+    "candidate": {
+      "R01": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "R06": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "R09": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "fan-silence": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "fan-letter": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "fan-lunch": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "naruto-awareness": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "guess-vial": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "confirm-vial": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "role-naruto": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "role-jet": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "role-ambiguous": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c"
+    },
+    "narrative": {
+      "R01": "39bba989b581f2aa2f04031f6762e75e1acf385c0a89ace272fdac903aeaec14",
+      "R06": "39bba989b581f2aa2f04031f6762e75e1acf385c0a89ace272fdac903aeaec14",
+      "R09": "39bba989b581f2aa2f04031f6762e75e1acf385c0a89ace272fdac903aeaec14",
+      "fan-silence": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "fan-letter": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "fan-lunch": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "naruto-awareness": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "guess-vial": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "confirm-vial": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "role-naruto": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "role-jet": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c",
+      "role-ambiguous": "3aa66e3f35b1fd85b8f1275867302f5f3504a775d04cd4c3d7c8bc2fc87fd37c"
+    }
+  },
+  "comparisons": {
+    "initial": {
+      "arms": [
+        "baseline",
+        "candidate"
+      ],
+      "cases": "cases.json",
+      "seeds": [
+        "637672612e39714ff7873551",
+        "21b497aed9c1546d039ec29f"
+      ]
+    },
+    "iteration": {
+      "arms": [
+        "candidate",
+        "narrative"
+      ],
+      "cases": "cases.json",
+      "seeds": [
+        "7f252b00d8baaf6b82eba523",
+        "114b40c6083cb32a60304872"
+      ]
+    },
+    "initial-vs-narrative": {
+      "arms": [
+        "baseline",
+        "narrative"
+      ],
+      "cases": "cases.json",
+      "seeds": [
+        "dc436d57f97625bc7244af99",
+        "d78a10c156744251c819d311"
+      ]
+    },
+    "holdout": {
+      "arms": [
+        "candidate-holdout",
+        "narrative-holdout"
+      ],
+      "cases": "holdout.json",
+      "seeds": [
+        "0d129be64007d2840623fab2",
+        "a2b27e660043d89618012cbf"
+      ]
+    }
+  }
+}

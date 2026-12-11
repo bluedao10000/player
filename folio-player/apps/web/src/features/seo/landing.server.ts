@@ -3,6 +3,7 @@ import {
   worldChapter,
   worldCharacter,
   worldScene,
+  serverKnowledgeApiUrl,
   KnowledgeError,
   type WorldOverview,
   type SceneDetail,
@@ -21,6 +22,9 @@ import { chapterHead, characterHead, sceneHead, workHead } from './world'
 import { publicDetail } from './public-path'
 import { siteOrigin, siteTitle } from '../../site'
 import skeletonStyle from './landing-skeleton.css?raw'
+import { readRoleplayStatus, roleplayLandingCopy } from './roleplay-landing.server'
+import weeklyStyle from '../worlds/weekly-updates.css?raw'
+import { weeklyChapterHref, type WeeklyUpdate } from '../worlds/weekly-updates'
 
 const escape = (s: string) =>
   s.replace(
@@ -83,6 +87,13 @@ function skeleton(path: string) {
 <div class="folio-loading-wrap" aria-hidden="true">${path === '/' ? home : detail}</div></div>`
 }
 
+function weeklyBody(items: WeeklyUpdate[]) {
+  if (!items.length) return ''
+  const rows = items.map(item => `<li><a class="folio-weekly-row" href="${escape(weeklyChapterHref(item))}">
+<strong>${escape(item.workName)}</strong><span>第 ${item.episode} 集 · ${item.status === 'aired' ? '国内已播' : '国内待播'}</span></a></li>`)
+  return `<section class="folio-weekly-updates" aria-labelledby="weekly-updates-heading"><h2 id="weekly-updates-heading">本周更新</h2><ul class="folio-weekly-list">${rows.join('')}</ul></section>`
+}
+
 function documentPage(
   path: string,
   title: string,
@@ -91,6 +102,7 @@ function documentPage(
   head?: Head,
   body = '',
   home?: Awaited<ReturnType<typeof discoverHome>>,
+  showLoading = true,
 ) {
   const graph = head?.meta.find((m) => m['script:ld+json'])?.['script:ld+json']
   const openGraph = head?.meta.flatMap(m => m.property && m.content
@@ -113,10 +125,10 @@ function documentPage(
 ${openGraph}
 ${graph ? '<script data-landing type="application/ld+json">' + JSON.stringify(graph).replace(/</g, '\\u003c') + '</script>' : ''}
 ${home ? '<script data-landing id="folio-home-data" type="application/json">' + JSON.stringify(home).replace(/</g, '\\u003c') + '</script>' : ''}
-<style>${skeletonStyle}</style>
+<style>${skeletonStyle}${home?.weekly.length ? weeklyStyle : ''}</style>
 <noscript><style>.folio-loading{display:none}.folio-loading~.folio-landing-content{display:block}</style></noscript>
 <!--# include virtual="/folio-assets.html" --></head><body><div id="app">
-${skeleton(path)}
+${showLoading ? skeleton(path) : ''}
 <main class="wrap folio-landing-content">
 <h1>${escape(title)}</h1><p>${escape(description)}</p>${body}
 ${links.length ? `<nav>${links.map(c => `<p><a href="${escape(c.href)}">${escape(c.title)}</a></p>`).join('')}</nav>` : ''}
@@ -145,8 +157,8 @@ export async function landing(url: URL): Promise<Response> {
       const home = await discoverHome()
       return documentPage(
         '/',
-        'Folio 时光 · 作品与剧情导读',
-        '找一部想追的番，翻翻喜欢的角色出场的那几集，也读读原创短篇。',
+        'Folio 时光 · 本周新番与角色对话',
+        '看完本周更新，挑一幕意难平的剧情，找当时的角色聊聊。也可以回看线索，猜猜下一集会怎么走。',
         [
           ...home.featured,
           ...home.covers,
@@ -159,7 +171,7 @@ export async function landing(url: URL): Promise<Response> {
           })),
         ],
         undefined,
-        '',
+        weeklyBody(home.weekly),
         home,
       )
     }
@@ -193,6 +205,19 @@ export async function landing(url: URL): Promise<Response> {
     const work = root === 'work' ? slug : 'tidepost'
     const content = root === 'work' ? id : slug
     if (root === 'story' || child === 'chapter') {
+      if (url.searchParams.get('roleplay') === '1') {
+        const copy = roleplayLandingCopy.zh
+        const status = await readRoleplayStatus((work, chapter) => fetch(
+          new URL('/api/v1/reader/roleplay/' + work + '/' + chapter + '/status', serverKnowledgeApiUrl()),
+          { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(4500) },
+        ), work, content)
+        const description = status ? copy.episode(status.episode) + ' · ' + copy[status.status] : copy.unavailable
+        const result = documentPage(path, status?.title || copy.heading, '',
+          [], undefined, `<section id="episode-roleplay"><p>${escape(description)}</p>
+<noscript><p>${escape(copy.javascript)}</p></noscript><a href="/">${escape(copy.back)}</a></section>`, undefined, false)
+        result.headers.set('X-Robots-Tag', 'noindex')
+        return result
+      }
       const p = await worldChapter(work, content)
       if (p.chapter.href !== path) return alias(p.chapter.href, url)
       const read = chapterReading(p)
@@ -216,7 +241,7 @@ export async function landing(url: URL): Promise<Response> {
         p.chapter.intro,
         [p.work, ...p.scenes, ...(p.next_chapter ? [p.next_chapter] : [])],
         chapterHead(p),
-        body,
+        `<p id="episode-roleplay"><a href="${escape(path)}?roleplay=1#episode-roleplay">看完本集，和角色聊聊</a></p>` + body,
       )
     }
     if (root === 'character' || child === 'character') {

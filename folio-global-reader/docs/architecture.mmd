@@ -1,13 +1,31 @@
-flowchart LR
-  Reader["浏览器"] --> Web["Folio H5"]
-  Web --> API["Go / Gin API"]
-  API --> PG["PostgreSQL"]
-  API --> Model["探索模型"]
-  API --> Pi["Pi Agent"]
-  Pi --> SQLite["SQLite 检查点"]
-  Web --> Art["H5 静态图片 / 外部已发布图片"]
-%% Web | H5 路由 | apps/web/src/routes
-%% API | 作品与读者服务 | apps/api/cmd/api/main.go
-%% PG | 数据库迁移 | database/migrations/migrate.go
-%% Pi | 私有故事分支执行 | https://github.com/bluedao10000/player/blob/70e3d8bf0e525b6584d3f9e2c7f89bc43e3fe8ad/apps/agent/src/server.ts
-%% Art | H5 图片地址解析 | apps/web/src/lib/images.ts
+flowchart TB
+    editor["编辑在 Codex 查变化、试聊、发稿"] -->|保存修订| source[("知识库 · 采集记录与分集稿")]
+    sync["sync 抓取已配置来源"] -->|记录最新变化| source
+    source -->|显式发布或撤回| snapshot[("作品与分集发布修订")]
+    source -->|按市场导出| feed["发布包 · 本地证据与资产"]
+    content["knowledge-content · 只读 HTTP"] -->|读取快照| snapshot
+    cn["国内 · H5 / iOS · Gin"] -.->|可选公开读| content
+    global["海外 · H5 / Worker · Gin"] -.->|可选公开读| content
+    cn -->|本站业务| cnDB[("国内 PostgreSQL")]
+    global -->|本站业务| globalDB[("海外 PostgreSQL")]
+    global -->|叠加译文| kv[("翻译 KV")]
+    cn -->|读者提问| agent["各站 Go 角色对话与伴读"]
+    global -->|读者提问| agent
+    feed -->|国内导入| cnDB
+    feed -->|海外导入| globalDB
+    classDef pending fill:#f4eaf2,stroke:#926581,stroke-dasharray:5 4
+    classDef region fill:#eaf2f8,stroke:#577e93
+    class snapshot,content pending
+    class cn,cnDB,global,globalDB,kv region
+%% sync | 采集只写来源记录，不需要模型或人工评分。 | ../folio-knowledge/compose.yaml
+%% editor | 编辑在 Codex 从来源记录整理场景、试聊和发布。 | ../folio-knowledge/compose.yaml
+%% source | 知识库存储采集记录、草稿和发布版本。按市场导出时保留站点各自的发布通道。 | ../folio-knowledge/README.md
+%% snapshot | 迁移 093 按作品保存发布状态和公开页面。更新、撤回或失败回滚在单个事务内处理。旧深链接继续使用作品与条目 slug。 | ../folio-knowledge/database/migrations/093_content_publications.sql
+%% content | 共享服务提供公开页面，持服务令牌的两站可读取已发布角色材料。隔离验收通过，生产按站配置切换前仍走已验证读路径。 | ../folio-knowledge/apps/api/internal/handler/content/content.go
+%% feed | 旧有按站发布包继续供各站写入本地证据、兼容 UUID 与资产。 | ../folio-knowledge/apps/api/internal/service/knowledge/feed.go
+%% cn | 国内 Gin 仅代理白名单内的公开作品投影，并剥离读者凭据。 | ../folio-player/apps/api/internal/handler/knowledge/world_api.go
+%% cnDB | 国内库保留账号、订单、权益、会话、本地作品标识与证据。 | ../folio-player/deploy/origin/README.md
+%% global | 海外公开投影可指向共享内容。UUID 检索、登录和支付仍指向海外业务 API。 | apps/web/src/full-site-worker.ts
+%% globalDB | 海外按自身业务环境管理登录、订单与权益。现有账本完成核验后再切换业务源站。 | docs/global-deployment.md
+%% kv | Worker 依据作品标识与修订加载译文。缺少有效译文时回到源内容。 | apps/web/src/features/translations/service.server.ts
+%% agent | 各站的模型链路使用共同 Go 规则约束证据和剧透范围，流式交付正文、引用与追问。 | ../folio-agent/go/exploration/orchestrator.go

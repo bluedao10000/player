@@ -39,7 +39,6 @@ type AgentDependencies = {
   growth(input: Parameters<typeof growthCommand>[1]): Promise<unknown>
   media(input: Parameters<typeof mediaStatus>[1]): Promise<unknown>
   count: Handler
-  workbench(req: IncomingMessage, res: ServerResponse, id: string): Promise<void>
   configuration(id: string, input: ConfigurationInput, deadline: StageDeadline): Promise<unknown>
   planning(id: string, round: number, attempt: number, body: string, deadline: StageDeadline): Promise<unknown>
   research(id: string, phase: string, body: string, deadline: StageDeadline): Promise<unknown>
@@ -187,9 +186,6 @@ export function createAgentHandler(config: AgentConfig, deps: AgentDependencies)
           if (raw !== null) jsonResponse(res, 200, await deps.media(JSON.parse(raw)))
           break
         }
-        case 'workbench':
-          await deps.workbench(req, res, args[0])
-          break
         case 'configuration':
           await stage(req, res, name, 65536, (raw, deadline) => deps.configuration(args[0], JSON.parse(raw), deadline))
           break

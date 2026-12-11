@@ -75,6 +75,7 @@ func (s service) routes(r *gin.Engine, runtime ...*ExplorationRuntime) {
 		c.Header("X-Robots-Tag", "noindex")
 		c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 512<<10)
 	}, s.globalContext)
+	g.GET("/roleplay/:work/:chapter/status", s.roleplayStatus)
 	g.POST("/code", s.issue)
 	g.POST("/verify", s.verify)
 	g.GET("/methods", s.methods)
@@ -82,10 +83,12 @@ func (s service) routes(r *gin.Engine, runtime ...*ExplorationRuntime) {
 	s.globalAccount(g.Group("", globalOnly, s.authenticate))
 	if global {
 		g.Use(s.authenticate)
+		s.roleplayRoutes(g)
 		if os.Getenv("FOLIO_GLOBAL_EXPLORATION") == "true" {
 			s.explorationRoutes(g)
 		}
 		g.GET("/state", s.state)
+		g.GET("/weekly-watches", s.weeklyWatches)
 		g.GET("/membership", s.membership)
 		g.POST("/merge", s.merge)
 		g.POST("/bookmark", s.bookmark)
@@ -112,9 +115,11 @@ func (s service) routes(r *gin.Engine, runtime ...*ExplorationRuntime) {
 	g.POST("/analytics", s.analytics)
 	g.Use(s.authenticate)
 	s.explorationRoutes(g)
+	s.roleplayRoutes(g)
 	g.GET("/membership", s.membership)
 	g.POST("/email/link", s.verify)
 	g.GET("/state", s.state)
+	g.GET("/weekly-watches", s.weeklyWatches)
 	g.POST("/logout", s.logout)
 	g.POST("/merge", s.merge)
 	g.POST("/bookmark", s.bookmark)

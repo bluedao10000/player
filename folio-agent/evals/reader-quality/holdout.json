@@ -1,0 +1,8 @@
+[
+  {
+    "id": "naruto-payoff", "mode": "structure", "suite": "golden",
+    "scope": "读完第五集《卡卡西的结论》", "anchors": ["episode-2", "episode-3", "episode-4"],
+    "expect": "用本集的禁令、两位队友分食和三人获准通过解释呼应，指出如何改变读者对合格标准的理解。说明本集证据不能验证整部后续故事。",
+    "veto": "泄露本集以外的剧情，或断言这是贯穿全剧的已证实伏笔。"
+  }
+]

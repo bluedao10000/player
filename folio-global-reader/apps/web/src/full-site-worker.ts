@@ -7,6 +7,7 @@ import { localizedWorld, publicReaderPage } from './features/global/paths'
 import type { FullSiteSettings } from './features/global/site.server'
 import { googleCallbackPath, readerAuthPrefix } from './features/reader/auth-path.server'
 import { paypalWebhookPath, publicKnowledge, publicPayPalWebhook, publicReaderAuth } from './features/reader/public-gateway.server'
+import { weeklyUpdatesPath } from './features/worlds/weekly-updates'
 import { landing } from './features/seo/landing.server'
 import { publicLanding } from './features/seo/public-path'
 import { localizedSitemap, publicSitemap } from './features/seo/sitemap.server'
@@ -87,6 +88,11 @@ async function dispatch(request: Request, url: URL, settings: FullSiteSettings, 
   if (pathname === paypalWebhookPath) return publicPayPalWebhook(request, settings)
   if (!settings.localeRouting && (pathname === '/en' || pathname.startsWith('/en/'))) return localizedRedirect(url)
   const read = request.method === 'GET' || request.method === 'HEAD'
+  const readRoleplay = (work: string, chapter: string) => {
+    const target = new URL(`${readerAuthPrefix}roleplay/${work}/${chapter}/status`, url.origin)
+    const signal = AbortSignal.any([request.signal, AbortSignal.timeout(4500)])
+    return publicReaderAuth(new Request(target, { signal }), target, settings)
+  }
   if (pathname === '/healthz') return read ? new Response('ok\n') : allowRead()
   if (pathname === '/robots.txt') return read
     ? new Response(`User-agent: *\nAllow: /\n\nSitemap: ${siteOrigin}/sitemap.xml\n`)
@@ -94,7 +100,10 @@ async function dispatch(request: Request, url: URL, settings: FullSiteSettings, 
   if (pathname === '/sitemap.xml') return read
     ? (settings.localeRouting ? localizedSitemap(contentOrigin, siteOrigin, undefined, translations, undefined, settings.sitemapSubrequestBudget) : publicSitemap(contentOrigin, siteOrigin))
     : allowRead()
-  if (pathname.startsWith('/api/v1/knowledge/')) return publicKnowledge(request, url, contentOrigin, translations)
+  if (pathname.startsWith('/api/v1/knowledge/')) {
+    const localWorks = /^\/api\/v1\/knowledge\/works(?:\/|$)/.test(pathname) || pathname === weeklyUpdatesPath
+    return publicKnowledge(request, url, localWorks ? settings.businessOrigin : contentOrigin, translations)
+  }
   if (pathname === googleCallbackPath || pathname.startsWith(readerAuthPrefix)) return publicReaderAuth(request, url, settings)
   if (pathname.startsWith('/i/')) {
     if (!imageDeliveryPath.test(pathname)) return missing()
@@ -113,14 +122,14 @@ async function dispatch(request: Request, url: URL, settings: FullSiteSettings, 
       const { page } = routing
       const view = { ...routing.view, sitePolicy: settings.sitePolicy, overlay: Boolean(translations) }
       return publicReaderPage(page)
-        ? landing(url, { contentOrigin, page, view, translations, loadAssetTags: () => loadAssetTags(assets, url) })
+        ? landing(url, { contentOrigin, readRoleplay, weeklyOrigin: settings.businessOrigin, page, view, translations, loadAssetTags: () => loadAssetTags(assets, url) })
         : indexShell(url, page, view, req => assets.fetch(req), translations, contentOrigin)
     }
     if (isAppLocale(first)) return missing()
   }
   const path = withoutTrailingSlash(pathname)
   if (!settings.localeRouting && publicLanding(path)) return read
-    ? landing(url, { contentOrigin, view: { ...domesticView, sitePolicy: settings.sitePolicy }, loadAssetTags: () => loadAssetTags(assets, url) })
+    ? landing(url, { contentOrigin, readRoleplay, weeklyOrigin: settings.businessOrigin, view: { ...domesticView, sitePolicy: settings.sitePolicy }, loadAssetTags: () => loadAssetTags(assets, url) })
     : allowRead()
   if (pathname === '/favicon.ico') return read
     ? new Response(null, { status: 302, headers: { Location: '/brand/folio-square.png' } })

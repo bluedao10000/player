@@ -1,3 +1,4 @@
+import { EpisodeRoleplay } from './episode-roleplay'
 import { fieldAttributes, fieldLanguage } from '../translations/provenance'
 import { useReaderView } from '../i18n/provider'
 import { DisplayChapterLabel } from '../reader/chapter-label'
@@ -326,6 +327,7 @@ export function Sources({ items }: { items: ChapterDetail['attribution'] }) {
 }
 
 export function ChapterPage(page: ChapterDetail) {
+  const view = useReaderView()
   const { t: copy } = useMessages()
 
   const { work, chapter, research, accepted_art, next_chapter, scenes, attribution } = page
@@ -365,7 +367,7 @@ export function ChapterPage(page: ChapterDetail) {
           image={chapter.image}
         />
       )}
-      <div className="column"><Exploration work={work} chapter={chapter} /></div>
+      <div className="column"><EpisodeRoleplay work={work.slug} chapter={chapter.slug} locale={view.locale} loginPath={view.localized ? '/' + view.locale + '/login' : '/login'} /><Exploration work={work} chapter={chapter} /></div>
       <article className="column world-reading" id="chapter-body">
         <Save href={chapter.href} title={chapter.title} work={work.title} />
         {reading.kind === 'research' ? (
@@ -415,6 +417,7 @@ export function ScenePage({
   return_to,
   attribution,
 }: SceneDetail) {
+  const view = useReaderView()
   const { t: copy } = useMessages()
 
   return (
@@ -450,6 +453,7 @@ export function ScenePage({
           <SectionHeader>{copy('world.charactersInThisScene')}</SectionHeader>
           <PeopleList people={scene_cast} />
         </section>
+        <EpisodeRoleplay work={work.slug} chapter={chapter.slug} locale={view.locale} loginPath={view.localized ? '/' + view.locale + '/login' : '/login'} />
         <Exploration work={work} chapter={chapter} scene={scene} />
         <Sources items={attribution} />
       </article>

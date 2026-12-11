@@ -12,6 +12,7 @@ import (
 	"anime-agent/api/internal/observability"
 	"anime-agent/api/internal/repository/database"
 	"anime-agent/api/internal/service/knowledge"
+	"anime-agent/api/sync/internal/service/follow"
 	"anime-agent/api/sync/internal/service/scheduler"
 )
 
@@ -19,7 +20,9 @@ func main() {
 	accept := flag.Bool("accept-scope", false, "validate and publish the selected episode scope once")
 	research := flag.Bool("research", false, "process one due episode research topic and exit")
 	once := flag.Bool("once", false, "probe enabled sources once and exit")
-	source := flag.String("source", "", "optional source name")
+	source := flag.String("source", "", "collect from bangumi or bangumi-data, or run a named legacy catalog source")
+	legacy := flag.Bool("legacy", false, "run the legacy catalog and production scheduler")
+	subjects := flag.String("subject", "", "always fetch episodes for these comma-separated Bangumi subject IDs")
 	refresh := flag.Bool("refresh", false, "with -once: revalidate and reconcile the current snapshot")
 	correctedImage := flag.Int("resume-corrected-image", 0, "resume one candidate after correcting its reported input error")
 	resumeImages := flag.String("resume-image-work", "", "requeue failed image provider requests for one work after upstream recovery")
@@ -30,8 +33,14 @@ func main() {
 		log.Fatal(err)
 	}
 	defer closeLog()
+	repair := *correctedImage != 0 || *resumeImages != "" || *accept
+	runLegacy := *legacy || *research || *refresh || !follow.SupportsSource(*source)
+	runCollection := !repair && !runLegacy && *lane == ""
+	if *subjects != "" && (!runCollection || *source == "bangumi-data") {
+		log.Fatal("-subject requires Bangumi collection")
+	}
 	var cfg config.Sync
-	if *lane != "" || (*correctedImage == 0 && *resumeImages == "" && !*accept) {
+	if *lane != "" || runLegacy && !repair {
 		cfg, err = config.LoadSync(*lane, *once, *research)
 		if err != nil {
 			log.Fatal(err)
@@ -76,7 +85,12 @@ func main() {
 		}
 		return
 	}
-	if err := scheduler.Run(ctx, db, cfg, scheduler.Options{Once: *once, Research: *research, Refresh: *refresh, Source: *source}); err != nil {
+	if runCollection {
+		err = follow.Run(ctx, db, follow.Options{Once: *once, Source: *source, Subjects: *subjects})
+	} else {
+		err = scheduler.Run(ctx, db, cfg, scheduler.Options{Once: *once, Research: *research, Refresh: *refresh, Source: *source})
+	}
+	if err != nil {
 		log.Fatal(err)
 	}
 }

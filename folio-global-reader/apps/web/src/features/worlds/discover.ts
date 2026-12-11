@@ -4,6 +4,8 @@ import type { PublishedLocale } from '../i18n/registry'
 import { chapterLabelDetails, discoveryCatalog } from '@anime/shared/knowledge'
 import type { DiscoveryWork, KnowledgeServer } from '@anime/shared/knowledge'
 
+import { weeklyUpdates } from './weekly-updates'
+
 export type Directory = 'works' | 'characters' | 'stories'
 export function discoveryMembership(items: DiscoveryWork[]) {
   return {
@@ -75,9 +77,9 @@ function recentEditions(works: DiscoveryWork[]) {
     Number(sourceValue(work, "edition_label", work.edition_label).match(/\b(?:19|20)\d{2}\b/)?.[0] ?? 0)
   return [...works].sort((a, b) => year(b) - year(a))
 }
-export const discoverHome = async (server?: KnowledgeServer, locale?: PublishedLocale) => {
-  const { items, _i18n } = await discoveryCatalog(server)
-  return { ...arrangeDiscoverHome(items, locale), ...(_i18n ? { _i18n } : {}) }
+export const discoverHome = async (server?: KnowledgeServer, locale?: PublishedLocale, weeklyOrigin?: string) => {
+  const [{ items, _i18n }, weekly] = await Promise.all([discoveryCatalog(server), weeklyUpdates('global', weeklyOrigin)])
+  return { ...arrangeDiscoverHome(items, locale), weekly, ...(_i18n ? { _i18n } : {}) }
 }
 
 export function arrangeDiscoverHome(items: DiscoveryWork[], locale?: PublishedLocale) {

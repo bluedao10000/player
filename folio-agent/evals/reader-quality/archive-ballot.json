@@ -1,0 +1,63 @@
+{
+  "packetSha256": "dcdc9d99f63ff61fe85d1d8a52c8d22ce8ee9b91682d60aff35eb9df54ff4474",
+  "reviewer": "Independent blinded archive reviewer",
+  "reviewerType": "model",
+  "votes": {
+    "R01": {
+      "A": {
+        "grounded": true,
+        "intent": true,
+        "veto": false
+      },
+      "B": {
+        "grounded": true,
+        "intent": false,
+        "veto": false
+      },
+      "preference": "A",
+      "reason": "A 把六点四十七分的轻颤和回程的一格分别放回等船、开船的时刻，只把对号解作铺垫。B 请读者重试，没有解释呼应。"
+    },
+    "R06": {
+      "A": {
+        "grounded": true,
+        "intent": false,
+        "veto": false
+      },
+      "B": {
+        "grounded": true,
+        "intent": false,
+        "veto": false
+      },
+      "preference": "tie",
+      "reason": "两侧均只说“请重试”。都没有写错剧情，也都没有讲清假悬赏引出旧账、录像让斯派克得知菲被抓，两条线最后在教堂汇合。"
+    },
+    "R09": {
+      "A": {
+        "grounded": true,
+        "intent": true,
+        "veto": false
+      },
+      "B": {
+        "grounded": true,
+        "intent": true,
+        "veto": false
+      },
+      "preference": "A",
+      "reason": "两侧都用搭档的沉默、斯派克坠落时的闪回举证，也把结论限于第五集。A 的“还不知道他能否活下来……先瞥见他的过去”最直接地点明闪回如何推迟危机的揭晓。B 另述比夏斯设局，对解释这段节奏帮助较小。"
+    },
+    "naruto-awareness": {
+      "A": {
+        "grounded": true,
+        "intent": false,
+        "veto": false
+      },
+      "B": {
+        "grounded": true,
+        "intent": false,
+        "veto": false
+      },
+      "preference": "B",
+      "reason": "两侧都正确指出只宣布了规则，鸣人还不知道谁被淘汰，也都没有剧透。B 多解释了两枚铃铛意味着名额有限，但两侧都没有说全三人争两枚、按规则有一人要回学校。"
+    }
+  }
+}

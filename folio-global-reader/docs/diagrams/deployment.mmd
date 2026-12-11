@@ -1,40 +1,37 @@
 flowchart TB
-  reader["H5 与 iOS"] -->|公开 HTTPS| edge["DNS · www / img"]
-  subgraph edgeHost["入口节点"]
-    gw["Nginx · 双域名入口"] --> site["静态站点 · Gin / Reader API"]
-    site -->|查询| online[("正式读库与入选图")]
-    receive["受限 SSH 接收端"] -->|校验并安装单集定稿| online
-  end
-  edge -->|TLS| gw
-  site -->|32 位旧商户单号通知| legacy["旧 Folio · Worker / D1"]
-  subgraph originHost["业务节点"]
-    text["sync · 盘点、自动登记与文本"] --> pg[("PostgreSQL 制作库")]
-    text -->|内部 HTTP| pi["Pi Durable · Magpie Kimi"]
-    image["Axum + libvips · 统一图片库"]
-  end
-  subgraph mediaHost["媒体节点"]
-    media["媒体调度、五维验收"] -->|Pi / OpenAI| archive["候选图与选图归档"]
-    archive --> push["发布定时器 / 授权投递"]
-  end
-  gw -->|Mesh · /i/ 图片读取| image
-  media -->|Mesh · 领取任务，写验收| pg
-  push -->|Mesh · 读取已验收定稿| pg
-  push -->|Mesh · SSH 投递| receive
-  cron["局域网 K3s · 每日备份与恢复"] -->|Mesh · 只读快照| pg
-  local["本地 Docker · 工作台、Gin、sync 与 Pi"]
-%% 历史来源 reader | apps/ios/Folio/Reading.swift
-%% 历史来源 edge | deploy/gateway/nginx/nginx.conf
-%% 历史来源 gw | deploy/gateway/nginx/routes.conf
-%% 历史来源 site | ../folio-player/apps/web/src/features/reader/ios-data.server.ts
-%% 历史来源 online | apps/sync/ops/reader-release/receiver.psql
-%% 历史来源 receive | apps/sync/ops/reader-release/receive.sh
-%% 历史来源 text | apps/sync/internal/service/scheduler/production.go
-%% pi | 文本、规划和来源配置由 Pi Durable 调用 Magpie Kimi。 | https://github.com/bluedao10000/player/blob/70e3d8bf0e525b6584d3f9e2c7f89bc43e3fe8ad/apps/agent/src/episode-configuration-task.ts
-%% pg | 业务节点制作库保存来源、任务、验收、发布历史和模型计量。 | database/migrations/init.sql
-%% 历史来源 image | apps/image/README.md
-%% 历史来源 media | apps/sync/ops/production/media-grants.psql
-%% archive | 保存候选原图、裁切和已验收选图。 | https://github.com/bluedao10000/player/blob/70e3d8bf0e525b6584d3f9e2c7f89bc43e3fe8ad/apps/agent/src/media.ts
-%% 历史来源 push | apps/sync/cmd/reader-release/send.go
-%% 历史来源 cron | deploy/pg-backup/backup.sh
-%% 历史来源 local | deploy/docker-compose.yml
-%% legacy | www 的支付宝通知由 H5 按商户单号分流，旧单仍在 Folio 验签。 | ../folio-player/apps/web/src/routes/api.billing.alipay.notify.ts
+    cnUsers["国内 H5 / iOS"] -->|HTTPS| hz["杭州 · Tunnel / Nginx 公网入口"]
+    globalUsers["海外 H5"] -->|HTTPS| worker["Cloudflare · 海外 Worker + H5"]
+    subgraph gz["广州 · 国内业务"]
+        cnApi["Nginx 上游 · Reader API / Gin"] --> cnDB[("国内 PostgreSQL")]
+    end
+    hz -->|匿名读取经专用 TLS；业务经 Mesh| cnApi
+    hz -->|公开图像| images["图片 Worker / R2 · 原图回源"]
+    cnUsers -->|iOS 微信 Universal Link| apple["Apple CDN · AASA"]
+    apple -->|获取同域关联文件| hz
+    subgraph overseas["海外业务边界 · 按环境配置"]
+        globalApi["海外 Reader API / Gin · 业务源站"] --> globalDB[("海外读者库 · 独立会话与账本")]
+    end
+    worker -->|站内 UUID、登录与支付| globalApi
+    worker -->|四语种覆盖| kv[("环境独立的翻译 KV")]
+    worker -->|公开图像请求| globalImages["海外图片源 · 按环境配置"]
+    subgraph rehearsed["统一内容 · 隔离验收通过，生产切换待定"]
+        content["分集发布快照 · 周更索引 · 只读内容服务"]
+    end
+    cnApi -.->|公开内容与凭令牌取角色材料| content
+    globalApi -.->|凭服务令牌取角色材料| content
+    worker -.->|公开内容 · GLOBAL_CONTENT_API_URL| content
+    classDef pending fill:#f4eaf2,stroke:#926581,stroke-dasharray:5 4
+    class content pending
+%% cnUsers | 国内 H5 与正式 iOS 使用国内服务。签名团队决定 AASA 的正式应用标识。 | ../folio-player/apps/ios/README.md
+%% hz | 杭州公网入口来自 2026-12-05 已有只读记录。Nginx 只代理允许的公开路径。 | ../folio-player/docs/diagrams/production-ops.mmd
+%% globalUsers | 海外为独立 H5 入口，可配置全站 Worker 和四种语言。 | docs/global-deployment.md
+%% worker | 绑定同提交的 H5 静态资源与 Worker。图中的全站配置以仓库模板为准。 | wrangler.jsonc
+%% cnApi | 杭州入口按类型转发广州的公开读路由、登录、原生 API 等。配置入口与生产记录用于说明现有路径。 | ../folio-player/deploy/gateway/nginx/routes.conf
+%% cnDB | 广州国内读者服务持有业务库与独立服务凭据。图未重新探测在线节点。 | ../folio-player/deploy/origin/README.md
+%% images | 国内已有 R2 与回源路径。 | ../folio-player/deploy/cloudflare/published-images/README.md
+%% apple | 同域 AASA 使用正式签名标识，供 Apple CDN 同步后用于微信回跳。 | ../folio-player/apps/ios/README.md
+%% globalApi | Worker 的业务源站由 KNOWLEDGE_API_URL 选择。保留现有广州中继，先核对账本连续性再变更海外源站。 | docs/global-deployment.md
+%% globalImages | 使用 GLOBAL_IMAGE_ORIGIN 时走独立公开图像源，其余环境沿用既有业务源。 | docs/global-deployment.md
+%% globalDB | 海外目标环境使用独立业务库、会话命名空间、支付凭据和账本。切换前核对账号、订单、权益、回执和 Webhook。 | docs/global-deployment.md
+%% kv | 四语种 KV 与 Worker 环境成对配置，生产切快照前核对作品 UUID、修订、译文、图片和撤回后的缓存。 | docs/global-deployment.md
+%% content | 隔离环境验证了公开快照和凭令牌读角色材料。生产主机与共享入口待按环境选定。 | ../folio-knowledge/README.md

@@ -57,6 +57,8 @@ services:
     environment:
       <<: [*database, *content-model]
       FOLIO_GLOBAL_EXPLORATION: ${FOLIO_GLOBAL_EXPLORATION:-false}
+      CONTENT_API_URL: ${CONTENT_API_URL:-}
+      CONTENT_ROLEPLAY_TOKEN: ${CONTENT_ROLEPLAY_TOKEN:-}
       FOLIO_GLOBAL_READER: ${FOLIO_GLOBAL_READER:-true}
       SITE_URL: ${SITE_URL:-}
       GLOBAL_SITE_URL: ${GLOBAL_SITE_URL:-}

@@ -334,6 +334,15 @@ var (
 	ExhaustFreeQuota  = quotaQueries["ExhaustFreeQuota"]
 )
 
+//go:embed roleplay.queries
+var roleplaySource string
+
+var roleplayQueries = resources.Statements(roleplaySource)
+
+var (
+	CountRoleplayUsage = roleplayQueries["CountRoleplayUsage"]
+)
+
 //go:embed schedule.queries
 var scheduleSource string
 

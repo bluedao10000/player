@@ -34,7 +34,6 @@ func TestOperationRoutesAndCredentials(t *testing.T) {
 	}{
 		{"CN scene", ReaderCN, Scene, Args{}, "POST", "/internal/story/scene", ReaderSceneScope},
 		{"Global scene", ReaderGlobal, Scene, Args{}, "POST", "/internal/story/scene", ReaderSceneScope},
-		{"workbench", Producer, Workbench, Args{ID: id}, "POST", "/internal/workbench/runs/" + string(id), ProducerScope},
 		{"collect", Producer, Research, Args{ID: id, Phase: Collect}, "POST", "/internal/research/" + string(id) + "/collect", ProducerScope},
 		{"write", Producer, Research, Args{ID: id, Phase: Write}, "POST", "/internal/research/" + string(id) + "/write", ProducerScope},
 		{"media", Producer, Media, Args{}, "POST", "/internal/media", ProducerScope},
@@ -256,7 +255,7 @@ func TestKeepAliveAndResponseBodyContext(t *testing.T) {
 	}
 	ctx, cancel := context.WithCancel(t.Context())
 	defer cancel()
-	resp, err := Do(ctx, target, Workbench, Args{ID: "12345678-1234-4123-8765-123456789abc"}, []byte("{}"))
+	resp, err := Do(ctx, target, Configuration, Args{ID: "12345678-1234-4123-8765-123456789abc"}, []byte("{}"))
 	if err != nil {
 		t.Fatal(err)
 	}

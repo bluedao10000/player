@@ -1,0 +1,34 @@
+-- name: FindRoleplaySession
+SELECT scene,publication_revision,state FROM reader_roleplay_sessions
+WHERE reader_id=$1 AND work=$2 AND chapter=$3 AND id=$4
+
+-- name: CheckEpisodeWatched
+SELECT EXISTS (SELECT FROM reader_episode_watches WHERE reader_id=$1 AND work=$2 AND chapter=$3)
+
+-- name: ListRoleplaySessions
+SELECT id::text,scene FROM reader_roleplay_sessions
+WHERE reader_id=$1 AND work=$2 AND chapter=$3 ORDER BY updated_at DESC,id LIMIT 40
+
+-- name: ConfirmEpisodeWatched
+INSERT INTO reader_episode_watches(reader_id,work,chapter)
+VALUES($1,$2,$3) ON CONFLICT DO NOTHING
+
+-- name: CreateRoleplaySession
+INSERT INTO reader_roleplay_sessions(reader_id,work,chapter,id,scene,publication_revision)
+VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT DO NOTHING
+
+-- name: SaveRoleplayTurn
+UPDATE reader_roleplay_sessions SET state=$5,updated_at=now()
+WHERE reader_id=$1 AND work=$2 AND chapter=$3 AND id=$4
+
+-- name: ChargeRoleplayTurn
+INSERT INTO reader_credit_usage(reader_id,operation_id,period_start,microcredits,reason)
+VALUES($1,gen_random_uuid(),$2,1000000,'exploration')
+
+-- name: LockRoleplaySession
+SELECT scene,publication_revision,state FROM reader_roleplay_sessions
+WHERE reader_id=$1 AND work=$2 AND chapter=$3 AND id=$4 FOR UPDATE
+
+-- name: WeeklyEpisodeWatches
+SELECT coalesce(array_agg(work || '/' || chapter ORDER BY work,chapter), ARRAY[]::text[])
+FROM reader_episode_watches WHERE reader_id=$1 AND work || '/' || chapter=ANY($2)

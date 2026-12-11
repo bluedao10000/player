@@ -980,7 +980,7 @@ func webPlainText(raw string, limit int) string {
 }
 
 type visiblePerson struct {
-	Slug, Name string
+	Slug, Name               string
 	original, chapter, scene string
 }
 

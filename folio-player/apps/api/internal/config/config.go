@@ -212,14 +212,6 @@ func LoadAPIAgents() (AgentSettings, error) {
 	return a, err
 }
 
-func LoadWorkbenchAgent() (agentclient.Target, error) {
-	e, err := loadAgentEnvironment()
-	if err != nil {
-		return agentclient.Target{}, err
-	}
-	return e.producer(agentclient.ProducerScope)
-}
-
 func LoadSync(lane string, once, research bool) (Sync, error) {
 	cfg := Sync{MediaEnabled: environment().GetString("MEDIA_WORKER_ENABLED") == "true"}
 	if lane != "" && lane != "research" && lane != "media" {

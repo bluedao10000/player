@@ -33,7 +33,6 @@ const routeRows = [
   ['POST', '/internal/growth', 'producer', 'growth', 200, { mode: 'rehearsal' }],
   ['POST', countPath, 'producer', 'count', 200, {}],
   ['POST', '/internal/media', 'producer', 'media', 200, {}],
-  ['POST', '/internal/workbench/runs/' + id, 'producer', 'workbench', 200, {}],
   ['POST', '/internal/episode-configuration/' + id, 'producer', 'configuration', 200, {}],
   ['POST', '/internal/editor/' + id + '/2/3/planning', 'producer', 'planning', 200, {}],
   ['POST', '/internal/research/' + id + '/collect', 'producer', 'research', 200, {}],
@@ -53,7 +52,6 @@ async function fixture(t, settings = env, overrides = {}) {
     growth: record('growth'), media: record('media'), configuration: record('configuration'),
     planning: record('planning'), research: record('research'),
     count: async (_req, res) => { record('count')(); res.writeHead(200, { 'Content-Type': 'application/json' }).end('{"input_tokens":1}') },
-    workbench: async (_req, res, run) => { record('workbench')(run); res.writeHead(200, { 'Content-Type': 'application/x-ndjson' }).end('{}\n') },
     ...overrides,
   }
   const config = parseAgentConfig(settings)
@@ -135,7 +133,6 @@ for (const profile of ['reader', 'producer']) {
           assert.equal(result.status, status, name)
           assert.equal(result.headers.get('cache-control'), 'no-store')
           if (status === 204) assert.equal(await result.text(), '')
-          else if (name === 'workbench') assert.equal(result.headers.get('content-type'), 'application/x-ndjson')
           else assert.equal(result.headers.get('content-type'), 'application/json')
           if (name === 'status') assert.deepEqual(await result.json(),
             { version: 'test', startedAt: 'then', executions: {}, instanceId: profile + '-test', profile })
@@ -145,6 +142,7 @@ for (const profile of ['reader', 'producer']) {
       assert.deepEqual(calls.slice(changed).map(([name]) => name), hidden ? [] : [name, name])
     }
     await expectError(await send('POST', '/internal/research/' + id.toUpperCase() + '/collect', keys.producer), 404, 'not_found')
+    await expectError(await send('POST', '/internal/workbench/runs/' + id, keys.producer, {}), 404, 'not_found')
     await expectError(await send('GET', '/internal/unregistered', keys.status), 404, 'not_found')
   })
 }
@@ -249,21 +247,15 @@ test('ACK rolls back the first delete when a trigger prevents the second, and su
   assert.equal((await ack()).status, 204)
 })
 
-test('producer and count admission are independent and return permits after errors and disconnect', async t => {
+test('producer and count admission are independent and return permits after errors', async t => {
   const started = Promise.withResolvers(), finish = Promise.withResolvers()
   const countStarted = Promise.withResolvers(), countFinish = Promise.withResolvers()
-  const streamClosed = Promise.withResolvers()
   const { send, reads, deps } = await fixture(t, { ...env, FOLIO_AGENT_MAX_PRODUCER_REQUESTS: '1' }, {
     async growth() { started.resolve(); await finish.promise; return {} },
     async count(_req, res) {
       countStarted.resolve()
       await countFinish.promise
       res.writeHead(200, { 'Content-Type': 'application/json' }).end('{"input_tokens":1}')
-    },
-    async workbench(_req, res) {
-      res.writeHead(200, { 'Content-Type': 'application/x-ndjson' }).flushHeaders()
-      await once(res, 'close')
-      streamClosed.resolve()
     },
     async media() { throw new Error('fixture') },
   })
@@ -289,12 +281,6 @@ test('producer and count admission are independent and return permits after erro
   assert.equal((await held).status, 200)
   await expectError(await send('POST', '/internal/media', keys.producer, {}), 503, 'unavailable')
   await expectError(await send('POST', '/internal/media', keys.producer, ' '.repeat(4097)), 413, 'payload_too_large')
-  const abort = new AbortController()
-  const running = await send('POST', '/internal/workbench/runs/' + id, keys.producer, {}, undefined, { signal: abort.signal })
-  assert.equal(running.status, 200)
-  await expectError(await send('POST', '/internal/growth', keys.producer, {}), 429, 'busy')
-  abort.abort()
-  await streamClosed.promise
   assert.equal((await send('POST', '/internal/growth', keys.producer, {})).status, 200)
 })
 
