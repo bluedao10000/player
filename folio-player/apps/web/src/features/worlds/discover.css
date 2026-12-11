@@ -62,7 +62,7 @@
   height: 1px;
   background: var(--sky);
 }
-.folio-copy h1 {
+.folio-copy h2 {
   font: 650 clamp(34px, 3.65vw, 59px)/1.17 var(--display);
   margin: 10px 0;
   overflow-wrap: anywhere;

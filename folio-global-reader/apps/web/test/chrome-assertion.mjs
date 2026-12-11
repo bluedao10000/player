@@ -32,9 +32,25 @@ export const readerLocales = {
   ko: { tag: 'ko', hreflang: 'ko', og: 'ko_KR', autonym: '한국어', form: '표시 언어' },
 }
 
-export async function assertMobileSwitcher(form, current) {
-  await form.scrollIntoViewIfNeeded()
-  assert.equal(await form.getAttribute('aria-label'), readerLocales[current].form)
+export async function openLanguageOptions(disclosure) {
+  if (await disclosure.getAttribute('open') === null) await disclosure.locator('summary').click()
+  const form = disclosure.locator('form')
+  await form.waitFor()
+  return form
+}
+
+export async function assertMobileSwitcher(disclosure, current) {
+  const { form: label, autonym, tag } = readerLocales[current]
+  const trigger = disclosure.locator('summary')
+  await trigger.scrollIntoViewIfNeeded()
+  assert.equal(await trigger.getAttribute('aria-label'), `${label}: ${autonym}`)
+  assert.equal(await trigger.textContent(), autonym)
+  assert.equal(await trigger.locator('span').getAttribute('lang'), tag)
+  assert.equal(await disclosure.locator('form').isVisible(), false)
+  const box = await trigger.boundingBox()
+  assert.ok(box.height >= 44 && box.x >= 0 && box.x + box.width <= 390, JSON.stringify(box))
+  const form = await openLanguageOptions(disclosure)
+  assert.equal(await form.getAttribute('aria-label'), label)
   const layout = await form.evaluate(node => {
     const bounds = element => {
       const { top, right, bottom, left, width, height } = element.getBoundingClientRect()
@@ -70,6 +86,7 @@ export async function assertMobileSwitcher(form, current) {
       assert.ok(box.left >= other.right || box.right <= other.left || box.top >= other.bottom || box.bottom <= other.top)
     }
   }
+  return form
 }
 
 export function textLanguages(html, text) {

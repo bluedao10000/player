@@ -227,6 +227,7 @@ test('standalone English home renders spoiler-safe weekly updates and batches si
   assert.equal(visitor.status, 200)
   assert.equal(visitor.headers.get('Cache-Control'), 'public, max-age=60')
   const html = await visitor.text()
+  assert.doesNotMatch(html, /reader-language|hreflang="(?:zh|ja|ko)/)
   assert.match(html, /This week|Stage &amp; Rail/)
   assert.match(html, /\/en\/anime\/test-serial\/chapter\/episode-four\?roleplay=1#episode-roleplay/)
   assert.match(html, /Episode 5 · Scheduled internationally/)

@@ -1,4 +1,4 @@
-import { LanguageSwitcher, ReaderLink, SourceText } from '../global/reader-view'
+import { ReaderLink, SourceText } from '../global/reader-view'
 import { originPath, parseReaderHref } from '../global/paths'
 import { useMessages, useReaderView } from '../i18n/provider'
 import { ChapterLabelText } from './chapter-label'
@@ -99,7 +99,7 @@ export function GuestLibrary({
             )}
           </header>
         ) : (
-          <header className="me-header">
+          <header className="me-header" id="account">
             {signedIn ? (
               <div className="me-topbar">
                 <div className="me-identity">
@@ -198,7 +198,6 @@ export function GuestLibrary({
 
         <div className={!full && signedIn ? 'me-grid' : 'me-single'}>
           <div className="me-main">
-            {!full && <div id="account"><LanguageSwitcher /></div>}
             {!full && last !== undefined && (
               <section className="guest-feature" aria-label={copy('library.continueReading')}>
                 {heroImage && <img src={imageUrl(heroImage)} alt="" />}

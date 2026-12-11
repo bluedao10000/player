@@ -966,13 +966,14 @@ test('localized private shells use clean assets and first-byte metadata and form
   assert.ok(english.includes(tags))
   assert.equal(zh.headers.get('Content-Language'), 'zh-CN')
   assert.match(await zh.text(), /<html lang="zh-CN"[^>]*>[\s\S]*我的书架/)
-  for (const [locale, { tag, form }] of Object.entries(readerLocales)) {
+  for (const [locale, { tag, form, autonym }] of Object.entries(readerLocales)) {
     const response = await localeSend('/' + locale + '/me', undefined, { assets })
     assert.equal(response.status, 200)
     assert.equal(response.headers.get('Content-Language'), tag)
     const html = await response.text()
     assert.match(html, /content="noindex,follow"/)
     assert.ok(html.includes('aria-label="' + form + '"'))
+    assert.ok(html.includes(`<details class="reader-language"><summary class="reader-language-trigger" aria-label="${form}: ${autonym}"><span lang="${tag}">${autonym}</span></summary>`))
     assert.deepEqual([...html.matchAll(/name="to" value="([^"]+)" lang="([^"]+)"([^>]*)>([^<]+)</g)].map(([, id, lang, active, name]) =>
       [id, lang, active, name]), Object.entries(readerLocales).map(([id, { tag, autonym }]) =>
       [id, tag, id === locale ? ' aria-current="true"' : '', autonym]))

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { Readable } from 'node:stream'
 import { readFile } from 'node:fs/promises'
-import { assertMobileSwitcher, englishChrome, localizedChrome, readerLocales, textLanguages } from './chrome-assertion.mjs'
+import { assertMobileSwitcher, englishChrome, localizedChrome, openLanguageOptions, readerLocales, textLanguages } from './chrome-assertion.mjs'
 
 const { chromium } = await import(process.env.FOLIO_BROWSER_PLAYWRIGHT ?? 'playwright')
 const { default: worker } = await import('../dist/cloudflare/worker.mjs')
@@ -176,8 +176,6 @@ globalThis.fetch = async (input, init) => {
   const url = new URL(input instanceof Request ? input.url : input)
   if (url.origin === contentOrigin) {
     if (url.pathname.endsWith('/discovery')) return Response.json(discovery)
-    if (url.pathname.endsWith('/works')) return Response.json({ items: [knowledge], next_cursor: null })
-    if (url.pathname.endsWith('/works/' + knowledge.id)) return Response.json(knowledge)
     const match = /\/worlds\/tidepost(?:\/(chapters|characters|scenes)\/([a-z-]+))?$/.exec(url.pathname)
     if (match) {
       const key = match[1] ? match[1].slice(0, -1) + '/' + match[2] : 'world'
@@ -203,6 +201,8 @@ globalThis.fetch = async (input, init) => {
     return new Response(null, { status: 404 })
   }
   if (url.origin === businessOrigin) {
+    if (url.pathname.endsWith('/works')) return Response.json({ items: [knowledge], next_cursor: null })
+    if (url.pathname.endsWith('/works/' + knowledge.id)) return Response.json(knowledge)
     if (signedIn && companion && url.pathname.includes('/exploration/tidepost')) return companionOrigin(url, init)
     if (url.pathname.endsWith('/verify')) return Response.json({ error: '验证码无效。' }, { status: 400 })
     if (signedIn && url.pathname.endsWith('/state')) return Response.json({
@@ -255,7 +255,7 @@ const server = createServer(async (incoming, reply) => {
     const response = await worker.fetch(req, {
       SITE_URL: siteOrigin, GLOBAL_IMAGE_ORIGIN: imageOrigin,
       GLOBAL_CONTENT_API_URL: contentOrigin, KNOWLEDGE_API_URL: businessOrigin,
-      FOLIO_WORKER_FULL_SITE: 'true', FOLIO_LOCALE_ROUTING: 'true', ASSETS,
+      FOLIO_WORKER_FULL_SITE: 'true', FOLIO_WORKER_WECHAT: 'false', FOLIO_LOCALE_ROUTING: 'true', ASSETS,
       ...(overlay ? { FOLIO_TRANSLATION_OVERLAY: 'true', TRANSLATIONS_KV: (mixedDirectory ?? translation).binding } : {}),
     })
     for (const [name, value] of response.headers) if (name !== 'set-cookie') reply.setHeader(name, value)
@@ -283,6 +283,78 @@ try {
     assert.equal(response.headers.get('Content-Language'), tag)
     await response.text()
   }
+  const screenshots = process.env.FOLIO_LOCALE_SCREENSHOTS
+  const touch = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
+  const home = await touch.newPage()
+  home.setDefaultTimeout(10_000)
+  await home.route('**/*', route => route.request().url().startsWith(origin + '/') ? route.continue() : route.abort())
+  await home.goto(origin + '/en/?x=%2f#main')
+  const homepageSwitcher = home.locator('header.mast details.reader-language')
+  const homepageTrigger = homepageSwitcher.locator('summary')
+  const homepageOptions = homepageSwitcher.locator('form')
+  await homepageTrigger.waitFor()
+  await homepageTrigger.scrollIntoViewIfNeeded()
+  assert.equal(await home.locator('.reader-language:visible').count(), 1)
+  assert.equal(await homepageOptions.isVisible(), false)
+  if (screenshots) await home.screenshot({ path: `${screenshots}/mobile-home.png` })
+  await homepageTrigger.press('Enter')
+  await homepageOptions.waitFor()
+  await home.keyboard.press('Tab')
+  assert.equal(await home.locator(':focus').getAttribute('value'), 'en')
+  await home.keyboard.press('Escape')
+  await homepageOptions.waitFor({ state: 'hidden' })
+  assert.equal(await homepageTrigger.evaluate(node => node === document.activeElement), true)
+  await homepageTrigger.press('Space')
+  await homepageOptions.waitFor()
+  await home.keyboard.press('Shift+Tab')
+  await homepageOptions.waitFor({ state: 'hidden' })
+  await homepageTrigger.tap()
+  await homepageOptions.waitFor()
+  if (screenshots) await home.screenshot({ path: `${screenshots}/mobile-language-menu.png` })
+  await home.touchscreen.tap(5, 320)
+  await homepageOptions.waitFor({ state: 'hidden' })
+  await homepageTrigger.tap()
+  await homepageOptions.locator('[name=to][value=ja]').tap()
+  await home.waitForURL(origin + '/ja/?x=%2f#main')
+  await homepageTrigger.waitFor()
+  assert.equal(await homepageTrigger.textContent(), '日本語')
+  assert.equal((await touch.cookies()).find(cookie => cookie.name === 'folio_locale')?.value, 'ja')
+  await home.goto(origin + '/')
+  await home.waitForURL(origin + '/ja/')
+  for (const width of [320, 680]) {
+    await home.setViewportSize({ width, height: 844 })
+    for (const locale of localeIds) {
+      await home.goto(origin + '/' + locale + '/')
+      await homepageTrigger.waitFor()
+      const layout = await homepageTrigger.evaluate(trigger => {
+        const bounds = trigger.getBoundingClientRect()
+        const mast = trigger.closest('.mast-inner')
+        const shelf = mast.querySelector('.shelf-link').getBoundingClientRect()
+        const nav = mast.querySelector('.top-nav').getBoundingClientRect()
+        return [document.documentElement.scrollWidth, mast.getBoundingClientRect().right, nav.right, shelf.left, shelf.right, bounds.left, bounds.right]
+      })
+      const [pageWidth, mastRight, navRight, shelfLeft, shelfRight, triggerLeft, triggerRight] = layout
+      assert.ok(pageWidth === width && navRight <= shelfLeft && shelfRight < triggerLeft && triggerRight <= mastRight + 1,
+        JSON.stringify({ width, locale, layout }))
+    }
+  }
+  await touch.close()
+
+  const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  desktop.setDefaultTimeout(10_000)
+  await desktop.route('**/*', route => route.request().url().startsWith(origin + '/') ? route.continue() : route.abort())
+  await desktop.goto(origin + '/en/')
+  const desktopForm = await openLanguageOptions(desktop.locator('header.mast details.reader-language'))
+  assert.equal(await desktopForm.locator('[aria-current=true]').textContent(), 'English')
+  if (screenshots) await desktop.screenshot({ path: `${screenshots}/desktop-language-menu.png` })
+  await desktop.goto(origin + '/en/anime/tidepost?explore=1')
+  const railForm = await openLanguageOptions(desktop.locator('.wc-rail-top details.reader-language'))
+  assert.equal(await desktop.locator('.reader-language:visible').count(), 1)
+  if (screenshots) await desktop.screenshot({ path: `${screenshots}/desktop-work-menu.png` })
+  await railForm.locator('[name=to][value=ko]').click()
+  await desktop.waitForURL(origin + '/ko/anime/tidepost?explore=1')
+  await desktop.close()
+
   const path = '/anime/tidepost/chapter/' + chapter.slug
   const query = '?x=%2f&x=+'
   const fragment = '#passage-' + scene.slug
@@ -300,11 +372,8 @@ try {
     })
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
-    const mounted = async () => {
-      if (javaScriptEnabled) await page.locator('header.mast form.reader-languages').first().waitFor()
-      else await page.locator('main form.reader-languages').first().waitFor()
-    }
-    const form = () => page.locator(javaScriptEnabled ? 'header.mast form.reader-languages' : 'main form.reader-languages').first()
+    const disclosure = page.locator(javaScriptEnabled ? 'header.mast details.reader-language' : 'main details.reader-language').first()
+    const mounted = () => disclosure.waitFor()
     const checkHead = async (tag, ogLocale) => {
       assert.equal(await page.locator('html').getAttribute('lang'), tag)
       assert.equal(await page.locator('head title').count(), 1)
@@ -322,11 +391,11 @@ try {
       return position && position.top >= -1 && position.top < window.innerHeight
     }, fragment.slice(1))
     englishChrome(await page.content())
-    await assertMobileSwitcher(form(), 'en')
+    const chapterForm = await assertMobileSwitcher(disclosure, 'en')
     const [posted] = await Promise.all([
       page.waitForResponse(response => response.request().method() === 'POST'),
       page.waitForURL(origin + '/zh' + path + query + fragment),
-      form().locator('[name=to][value=zh]').click(),
+      chapterForm.locator('[name=to][value=zh]').click(),
     ])
     const formData = new URLSearchParams(posted.request().postData())
     assert.equal(formData.get('next'), '/en' + path + query + (javaScriptEnabled ? fragment : ''))
@@ -355,11 +424,11 @@ try {
     }
     await page.goto(origin + '/zh/me' + query + '#account')
     await mounted()
-    if (javaScriptEnabled) assert.equal(await page.locator('main form.reader-languages').count(), 1)
+    if (javaScriptEnabled) assert.equal(await page.locator('main details.reader-language').count(), 0)
     for (const [from, to] of [['zh', 'ja'], ['ja', 'ko'], ['ko', 'en']]) {
-      await assertMobileSwitcher(form(), from)
+      const form = await assertMobileSwitcher(disclosure, from)
       await Promise.all([page.waitForURL(origin + '/' + to + '/me' + query + '#account'),
-        form().locator('[name=to][value=' + to + ']').click()])
+        form.locator('[name=to][value=' + to + ']').click()])
       await mounted()
       await checkHead(readerLocales[to].tag, readerLocales[to].og)
     }
@@ -374,9 +443,10 @@ try {
       }
       for (const route of ['/', '/works', '/characters', '/stories', '/anime/tidepost', '/anime/tidepost?explore=1',
         '/anime/tidepost/character/mio', '/knowledge', '/knowledge/' + knowledge.id, '/play/night-courier', '/shelf', '/login']) {
-        await page.goto(origin + '/en' + route)
-        await mounted()
         try {
+          const response = await page.goto(origin + '/en' + route)
+          assert.equal(response.status(), 200)
+          await mounted()
           englishChrome(await page.content())
         } catch (error) {
           throw new Error('English chrome at ' + route, { cause: error })
@@ -399,7 +469,8 @@ try {
     const page = await context.newPage()
     page.setDefaultTimeout(10_000)
     await page.route('**/*', route => route.request().url().startsWith(origin + '/') ? route.continue() : route.abort())
-    const loaded = () => page.locator(javaScriptEnabled ? 'header.mast form.reader-languages' : 'main form.reader-languages').first().waitFor()
+    const disclosure = page.locator(javaScriptEnabled ? 'header.mast details.reader-language' : 'main details.reader-language').first()
+    const loaded = () => disclosure.waitFor()
     for (const [locale, { tag, og }] of Object.entries(readerLocales)) {
       for (const suffix of ['/', '/works', '/characters', '/stories']) {
         await page.goto(origin + '/' + locale + suffix)
@@ -412,7 +483,7 @@ try {
         assert.deepEqual(await page.locator('head meta[property="og:locale:alternate"]').evaluateAll(nodes => nodes.map(node => node.content)),
           Object.values(readerLocales).map(value => value.og).filter(value => value !== og))
       }
-      await assertMobileSwitcher(page.locator(javaScriptEnabled ? 'header.mast form.reader-languages' : 'main form.reader-languages').first(), locale)
+      await assertMobileSwitcher(disclosure, locale)
       if (locale === 'zh') continue
       const copy = translations[locale]
       await page.goto(origin + '/' + locale + '/anime/tidepost')
@@ -576,7 +647,10 @@ try {
         await assertLanguage(detailAnswer, answer, language)
       }
       await assertLanguage(chips, companionAnswers.ko[1], 'ko')
-      await assertLanguage(page.locator('.exploration-turns h3'), '门外发生了什么？', 'zh-CN')
+      // The API records response language only. Reader-authored questions may use any language.
+      const questions = page.locator('.exploration-turns h3')
+      await assertLanguage(questions, '门外发生了什么？', '')
+      await assertLanguage(questions, 'What does she do at the door?', '')
 
       const cached = {
         ...companion.turns.find(turn => turn.response_locale === 'ja'),
@@ -673,8 +747,9 @@ try {
 
         await page.goto(origin + '/en/me')
         await loaded()
+        const form = await openLanguageOptions(disclosure)
         await Promise.all([page.waitForURL(origin + '/zh/me'),
-          page.locator('header.mast form.reader-languages [name=to][value=zh]').click()])
+          form.locator('[name=to][value=zh]').click()])
         await loaded()
         const savedTitle = page.locator('.guest-feature h2')
         const savedExcerpt = page.locator('.guest-feature blockquote')
@@ -714,8 +789,9 @@ try {
           assert.equal(await feature.locator('a[href="/' + locale + '/anime/tidepost/chapter/' + item.slug + '#' + anchor + '"]').count(), 1)
           const next = localeIds[index + 1]
           if (next) {
+            const form = await openLanguageOptions(readerPage.locator('header.mast details.reader-language'))
             await Promise.all([readerPage.waitForURL(origin + '/' + next + '/me'),
-              readerPage.locator('header.mast form.reader-languages [name=to][value=' + next + ']').click()])
+              form.locator('[name=to][value=' + next + ']').click()])
           }
         }
       }

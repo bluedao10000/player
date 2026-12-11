@@ -64,6 +64,8 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
     },
   }))
   assert.doesNotMatch(home, /href="\/knowledge"|查作品/)
+  assert.match(home, /Folio Agent · 剧情陪聊/)
+  assert.match(home, /class="folio-agent-action" href="\/work\/example-tv\?explore=1&amp;contextKind=work"/)
   assert.match(home, /class="foot-inner"/)
   assert.match(home, /class="foot-brand"/)
   assert.match(home, /class="foot-links"/)

@@ -13,6 +13,7 @@ import { chapterReading } from '../reader/chapter-reading'
 import { workOpening, workSelection, matchesWorkScene, overviewHero, type WorkSelection } from '../worlds/work-selection'
 import { readableChapters, scopeOf } from '../worlds/work-chat-data'
 import { imageUrl, imageVariant } from '../../lib/images'
+import { brandMark } from '../../lib/brand'
 import {
   discoverDirectory,
   discoverySearch,
@@ -20,9 +21,11 @@ import {
 } from '../worlds/discover'
 import { chapterHead, characterHead, sceneHead, workHead } from './world'
 import { publicDetail } from './public-path'
-import { siteOrigin, siteTitle } from '../../site'
+import { siteName, siteOrigin, siteTitle } from '../../site'
 import skeletonStyle from './landing-skeleton.css?raw'
 import { readRoleplayStatus, roleplayLandingCopy } from './roleplay-landing.server'
+import { homeAgentEntry } from '../worlds/home-agent'
+import homeAgentStyle from '../worlds/home-agent.css?raw'
 import weeklyStyle from '../worlds/weekly-updates.css?raw'
 import { weeklyChapterHref, type WeeklyUpdate } from '../worlds/weekly-updates'
 
@@ -76,15 +79,11 @@ ${directory('章节目录', chapters)}${directory('角色图鉴', people(world.c
 </div>`
 }
 
-function skeleton(path: string) {
-  const primary = '<div class="folio-loading-lead"><i></i><i></i><i></i></div>'
-  const home = `<div class="folio-loading-feature">${primary}
-<div class="folio-loading-companions"><div></div><div></div></div></div>
-<div class="folio-loading-strip"><i></i><div>${'<span></span>'.repeat(6)}</div></div>`
+function skeleton() {
   const detail = '<div class="folio-loading-detail"><i></i><i></i><i></i><i></i></div>'
   return `<div class="folio-loading" role="status" aria-label="页面加载中">
 <div class="folio-loading-header" aria-hidden="true"><div class="folio-loading-wrap"><i></i><i></i><i></i></div></div>
-<div class="folio-loading-wrap" aria-hidden="true">${path === '/' ? home : detail}</div></div>`
+<div class="folio-loading-wrap" aria-hidden="true">${detail}</div></div>`
 }
 
 function weeklyBody(items: WeeklyUpdate[]) {
@@ -92,6 +91,18 @@ function weeklyBody(items: WeeklyUpdate[]) {
   const rows = items.map(item => `<li><a class="folio-weekly-row" href="${escape(weeklyChapterHref(item))}">
 <strong>${escape(item.workName)}</strong><span>第 ${item.episode} 集 · ${item.status === 'aired' ? '国内已播' : '国内待播'}</span></a></li>`)
   return `<section class="folio-weekly-updates" aria-labelledby="weekly-updates-heading"><h2 id="weekly-updates-heading">本周更新</h2><ul class="folio-weekly-list">${rows.join('')}</ul></section>`
+}
+
+function homeAgentBody(home: Awaited<ReturnType<typeof discoverHome>>) {
+  const agent = homeAgentEntry(home)
+  return `<section class="folio-agent" aria-labelledby="home-agent-heading">
+<div class="folio-agent-art" aria-hidden="true"></div><div class="folio-agent-copy">
+<p class="folio-agent-label">Folio Agent · ${escape(agent.label)}</p>
+<h1 id="home-agent-heading">${escape(agent.heading)}<span>${escape(agent.accent)}</span></h1>
+<p class="folio-agent-description">${escape(agent.description)}</p>
+${agent.context ? `<p class="folio-agent-context" id="home-agent-context">${escape(agent.context)}</p>` : ''}
+<a class="folio-agent-action" href="${escape(agent.href)}"${agent.context ? ' aria-describedby="home-agent-context"' : ''}>${escape(agent.action)}</a>
+</div></section>`
 }
 
 function documentPage(
@@ -116,6 +127,8 @@ function documentPage(
         publicDetail.test(c.href.split('#')[0]) &&
         /#passage-[a-z0-9-]+$/.test(c.href)),
   )
+  const homeMast = home ? `<header class="folio-landing-mast"><a href="/">
+<img src="${escape(brandMark)}" width="34" height="34" alt="">${escape(siteName)}</a></header>` : ''
   const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0e1a">
@@ -125,12 +138,12 @@ function documentPage(
 ${openGraph}
 ${graph ? '<script data-landing type="application/ld+json">' + JSON.stringify(graph).replace(/</g, '\\u003c') + '</script>' : ''}
 ${home ? '<script data-landing id="folio-home-data" type="application/json">' + JSON.stringify(home).replace(/</g, '\\u003c') + '</script>' : ''}
-<style>${skeletonStyle}${home?.weekly.length ? weeklyStyle : ''}</style>
+<style>${skeletonStyle}${home ? homeAgentStyle : ''}${home?.weekly.length ? weeklyStyle : ''}</style>
 <noscript><style>.folio-loading{display:none}.folio-loading~.folio-landing-content{display:block}</style></noscript>
 <!--# include virtual="/folio-assets.html" --></head><body><div id="app">
-${showLoading ? skeleton(path) : ''}
-<main class="wrap folio-landing-content">
-<h1>${escape(title)}</h1><p>${escape(description)}</p>${body}
+${showLoading && !home ? skeleton() : ''}${homeMast}
+<main class="wrap folio-landing-content${home ? ' folio-landing-home' : ''}">
+${home ? homeAgentBody(home) : `<h1>${escape(title)}</h1><p>${escape(description)}</p>`}${body}
 ${links.length ? `<nav>${links.map(c => `<p><a href="${escape(c.href)}">${escape(c.title)}</a></p>`).join('')}</nav>` : ''}
 </main></div>
 <script>setTimeout(() => document.querySelector('#app > .folio-loading')?.remove(), 15000)</script>

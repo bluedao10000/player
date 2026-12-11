@@ -183,29 +183,49 @@ test('the domestic home only serializes spoiler-safe weekly entries and degrades
   t.after(() => vite.close())
   const { landing } = await vite.ssrLoadModule('/src/features/seo/landing.server.ts')
   const episode = { work: 'test-serial', chapter: 'episode-four', workName: '末班站台', episode: 4, status: 'aired' }
-  let available = true
+  const scheduled = { ...episode, chapter: 'episode-five', episode: 5, status: 'scheduled' }
+  const work = { slug: 'discovery-work', href: '/work/discovery-work', title: '候车室', edition_label: '2026 动画', intro: '', chapters: [], characters: [] }
+  let discovery = []
+  let updates = [scheduled, { ...episode, title: '剧透标题', href: 'https://wrong.example' },
+    { ...episode, work: '//invalid', workName: '非法链接' }]
   t.mock.method(globalThis, 'fetch', async target => {
     const url = new URL(target)
-    if (url.pathname === '/api/v1/knowledge/discovery') return Response.json({ items: [] })
+    if (url.pathname === '/api/v1/knowledge/discovery') return Response.json({ items: discovery })
     assert.equal(url.pathname, '/api/v1/knowledge/weekly-updates')
     assert.equal(url.searchParams.get('region'), 'cn')
-    return available ? Response.json({ items: [
-      { ...episode, title: '剧透标题', href: 'https://wrong.example' },
-      { ...episode, work: '//invalid', workName: '非法链接' },
-    ] }) : new Response(null, { status: 503 })
+    return updates ? Response.json({ items: updates }) : new Response(null, { status: 503 })
   })
   const home = new URL('https://reader.example/')
   const response = await landing(home)
   assert.equal(response.status, 200)
   const html = await response.text()
+  assert.match(html, /Folio Agent · 追番对话/)
+  assert.match(html, /id="home-agent-heading">看完这一集，<span>找角色聊聊<\/span>/)
+  assert.match(html, /class="folio-agent-action" href="\/work\/test-serial\/chapter\/episode-four\?roleplay=1#episode-roleplay"/)
+  assert.ok(html.indexOf('id="home-agent-heading"') < html.indexOf('id="weekly-updates-heading"'))
   assert.match(html, /本周更新/)
   assert.match(html, /第 4 集 · 国内已播/)
   assert.match(html, /\/work\/test-serial\/chapter\/episode-four\?roleplay=1#episode-roleplay/)
   assert.doesNotMatch(html, /剧透标题|wrong\.example|非法链接/)
-  available = false
+  updates = null
+  discovery = [work]
   const fallback = await landing(home)
   assert.equal(fallback.status, 200)
-  assert.doesNotMatch(await fallback.text(), /id="weekly-updates-heading"/)
+  const fallbackHtml = await fallback.text()
+  assert.match(fallbackHtml, /Folio Agent · 剧情陪聊/)
+  assert.match(fallbackHtml, /class="folio-agent-action" href="\/work\/discovery-work\?explore=1&amp;contextKind=work"/)
+  assert.doesNotMatch(fallbackHtml, /id="weekly-updates-heading"/)
+
+  updates = [scheduled]
+  const upcomingHtml = await (await landing(home)).text()
+  assert.match(upcomingHtml, /Folio Agent · 剧情陪聊/)
+  assert.match(upcomingHtml, /第 5 集 · 国内待播/)
+
+  discovery = []
+  updates = []
+  const emptyHtml = await (await landing(home)).text()
+  assert.match(emptyHtml, /角色对话暂未开放/)
+  assert.match(emptyHtml, /class="folio-agent-action" href="\/works">浏览作品目录/)
 })
 
 test('the domestic weekly episode link serves a safe page without fetching chapter material', async t => {

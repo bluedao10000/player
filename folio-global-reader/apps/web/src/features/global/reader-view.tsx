@@ -1,10 +1,10 @@
-import { createContext, useContext } from 'react'
+import { createContext, useContext, useEffect, useRef } from 'react'
 import { fieldAttributes } from '../translations/provenance'
 import { useRouter } from '@tanstack/react-router'
 import type { ComponentPropsWithRef, ReactNode } from 'react'
 import { displayHref } from './paths'
 import { useMessages, useReaderView } from '../i18n/provider'
-import { publishedLocales } from '../i18n/registry'
+import { publishedLocales, registry } from '../i18n/registry'
 import { sourceCoverage, usesSourceFallback, type Coverage } from '../seo/metadata'
 
 export function useDisplayHref() {
@@ -50,23 +50,59 @@ export function LanguageSwitcher() {
 }
 
 function LocalizedLanguageSwitcher() {
-  const view = useReaderView()
+  const { locale } = useReaderView()
   const { t } = useMessages()
   const router = useRouter({ warn: false })
   const href = router?.state.matches[0]?.context.readerRequestHref ?? router?.state.location.href ?? '/'
+  const { tag, nativeName } = registry[locale]
+  const disclosure = useRef<HTMLDetailsElement>(null)
+  const trigger = useRef<HTMLElement>(null)
+  const next = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    const details = disclosure.current
+    if (!details) return
+
+    const dismissOutside = (event: PointerEvent) => {
+      if (details.open && event.target instanceof Node && !details.contains(event.target)) details.open = false
+    }
+
+    const dismissOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented || !details.open || !details.getClientRects().length) return
+      event.preventDefault()
+      details.open = false
+      trigger.current?.focus()
+    }
+
+    document.addEventListener('pointerdown', dismissOutside, true)
+    document.addEventListener('keydown', dismissOnEscape)
+    return () => {
+      document.removeEventListener('pointerdown', dismissOutside, true)
+      document.removeEventListener('keydown', dismissOnEscape)
+    }
+  }, [])
+
   return (
-    <form className="reader-languages" method="post" aria-label={t('nav.language')}
-      onSubmit={event => {
-        event.currentTarget.action = '/locale/switch'
-        const next = event.currentTarget.elements.namedItem('next') as HTMLInputElement
-        next.value = window.location.href.slice(window.location.origin.length)
+    <details className="reader-language" ref={disclosure}
+      onBlur={event => {
+        const { currentTarget, relatedTarget } = event
+        if (relatedTarget instanceof Node && !currentTarget.contains(relatedTarget)) currentTarget.open = false
       }}>
-      <input type="hidden" name="next" value={href.split('#')[0]} readOnly />
-      {publishedLocales().map(({ id: locale, tag, nativeName }) => (
-        <button type="submit" key={locale} name="to" value={locale} lang={tag}
-          aria-current={locale === view.locale ? 'true' : undefined}>{nativeName}</button>
-      ))}
-    </form>
+      <summary className="reader-language-trigger" ref={trigger} aria-label={`${t('nav.language')}: ${nativeName}`}>
+        <span lang={tag}>{nativeName}</span>
+      </summary>
+      <form className="reader-languages" method="post" aria-label={t('nav.language')}
+        onSubmit={event => {
+          event.currentTarget.action = '/locale/switch'
+          if (next.current) next.current.value = window.location.href.slice(window.location.origin.length)
+        }}>
+        <input type="hidden" name="next" value={href.split('#')[0]} ref={next} readOnly />
+        {publishedLocales().map(({ id, tag, nativeName }) => (
+          <button type="submit" key={id} name="to" value={id} lang={tag}
+            aria-current={id === locale ? 'true' : undefined}>{nativeName}</button>
+        ))}
+      </form>
+    </details>
   )
 }
 

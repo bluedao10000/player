@@ -87,8 +87,7 @@ try {
     const next = `/${from}/me${query}`
     const navigation = await page.goto(origin + next + '#account')
     assert.equal(navigation.status(), 200)
-    const form = page.locator('header.mast form.reader-languages')
-    await assertMobileSwitcher(form, from)
+    const form = await assertMobileSwitcher(page.locator('header.mast details.reader-language'), from)
     assert.equal(await form.getAttribute('action'), null)
     assert.equal(await form.locator('[name=next]').getAttribute('value'), next)
     const posted = page.waitForResponse(response => response.request().method() === 'POST')
