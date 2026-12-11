@@ -413,7 +413,7 @@ struct MyShelf: View {
           Button("管理 App Store 订阅") { manageSubscriptions = true }
           Button("取消", role: .cancel) {}
         } message: {
-          Text("收藏、阅读进度和作品对话将被删除，所有设备都会退出登录。删除账户不会取消 App Store 订阅。")
+          Text("书架、阅读进度和作品对话将被删除，所有设备都会退出登录。删除账户不会取消 App Store 订阅。")
         }
       }
     }

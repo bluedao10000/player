@@ -117,7 +117,13 @@ for (const profile of ['reader', 'producer']) {
       const duplicate = await raw(server, method, path, { 'x-FoLiO-aGeNt-ToKeN': [keys[scope], keys[scope]] })
       assert.equal(duplicate.status, hidden ? 404 : 401)
       assert.equal(duplicate.headers['cache-control'], 'no-store')
-      await expectError(await send(method, path + '?', keys[scope], body, bearer), 404, 'not_found')
+      // fetch strips an empty query string before sending the request.
+      const emptyQuery = await raw(server, method, path + '?', {
+        'X-Folio-Agent-Token': keys[scope], ...(bearer ? { Authorization: 'Bearer ' + bearer } : {}),
+      })
+      assert.equal(emptyQuery.status, 404)
+      assert.equal(emptyQuery.headers['cache-control'], 'no-store')
+      assert.deepEqual(JSON.parse(emptyQuery.body), { error: 'not_found' })
       await expectError(await send(method, path + '/extra', keys[scope], body, bearer), 404, 'not_found')
       await expectError(await send(method === 'GET' ? 'POST' : 'GET', path), 404, 'not_found')
       assert.equal(calls.length, changed, name)
