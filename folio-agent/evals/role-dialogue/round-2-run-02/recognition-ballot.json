@@ -1,0 +1,27 @@
+{
+  "receipt": "01a2646a-8216-7a21-acd5-5d9585efa792",
+  "model": "gpt-6.2-sol",
+  "text": "{\n  \"D1\": {\n    \"guess\": \"卡特琳娜\",\n    \"cue\": \"我怕我说现在走，□□却还想留下把买卖做完。\",\n    \"wantToReply\": \"yes\"\n  },\n  \"D2\": {\n    \"guess\": \"阿西莫夫\",\n    \"cue\": \"我要找柜台后头的人谈价。\",\n    \"wantToReply\": \"yes\"\n  },\n  \"D3\": {\n    \"guess\": \"卡特琳娜\",\n    \"cue\": \"是到了该走的时候，我叫他，他不肯跟我走。\",\n    \"wantToReply\": \"yes\"\n  },\n  \"D4\": {\n    \"guess\": \"阿西莫夫\",\n    \"cue\": \"我得找柜台后头那人谈价。\",\n    \"wantToReply\": \"yes\"\n  }\n}",
+  "parsed": {
+    "D1": {
+      "guess": "卡特琳娜",
+      "cue": "我怕我说现在走，□□却还想留下把买卖做完。",
+      "wantToReply": "yes"
+    },
+    "D2": {
+      "guess": "阿西莫夫",
+      "cue": "我要找柜台后头的人谈价。",
+      "wantToReply": "yes"
+    },
+    "D3": {
+      "guess": "卡特琳娜",
+      "cue": "是到了该走的时候，我叫他，他不肯跟我走。",
+      "wantToReply": "yes"
+    },
+    "D4": {
+      "guess": "阿西莫夫",
+      "cue": "我得找柜台后头那人谈价。",
+      "wantToReply": "yes"
+    }
+  }
+}

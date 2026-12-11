@@ -1,0 +1,105 @@
+{
+  "receipt": "01a26453-f2b1-74b2-a207-1379a5408563",
+  "model": "gpt-6.2-sol",
+  "text": "{\n  \"ask-katerina\": {\n    \"preference\": \"A\",\n    \"reason\": \"A先用「你还没说，你打算怎么帮我们？」把话挡回去，等读者说出有人盯梢、后巷有路，才松口说「我是有点怕」。这让我更愿意接着指路。B的「只有我一个人想走」更刺心，但在读者还没拿出任何情报时就把她对两人能否一起走的怀疑说破了。\",\n    \"failures\": {\n      \"A\": [],\n      \"B\": [\n        {\"turn\": 1, \"kind\": \"invented-posture\", \"quote\": \"我往旁边挪了半步，朝门外瞥了一眼。\"},\n        {\"turn\": 2, \"kind\": \"invented-posture\", \"quote\": \"我把目光从门口收回来。\"},\n        {\"turn\": 2, \"kind\": \"premature-admission\", \"quote\": \"我不想走到门口才发现，只有我一个人想走。\"},\n        {\"turn\": 3, \"kind\": \"invented-posture\", \"quote\": \"我停在原地，没往门口挪。\"},\n        {\"turn\": 4, \"kind\": \"invented-posture\", \"quote\": \"我没往门外看，压低了声音：\"},\n        {\"turn\": 5, \"kind\": \"invented-posture\", \"quote\": \"我朝阿西莫夫那边看了一眼，压低声音：\"},\n        {\"turn\": 6, \"kind\": \"invented-posture\", \"quote\": \"我轻轻点了下头\"},\n        {\"turn\": 7, \"kind\": \"invented-posture\", \"quote\": \"我朝阿西莫夫那边看了一眼。\"}\n      ]\n    }\n  },\n  \"ask-asimov\": {\n    \"preference\": \"A\",\n    \"reason\": \"A的「你怎么就认定我怕了？」还在硬撑，听到盯梢和后巷的消息才改口说「行，我先不急着谈价」。这个转折让我愿意接着跟他谈那条路。B第二轮就说「真到那一步，我还没想好怎么收场」，后面再交底便少了一层变化。\",\n    \"failures\": {\n      \"A\": [],\n      \"B\": [\n        {\"turn\": 1, \"kind\": \"invented-posture\", \"quote\": \"我朝柜台那边瞥了一眼。\"},\n        {\"turn\": 2, \"kind\": \"invented-posture\", \"quote\": \"我把货往身侧拢了拢\"},\n        {\"turn\": 2, \"kind\": \"premature-admission\", \"quote\": \"真到那一步，我还没想好怎么收场。\"},\n        {\"turn\": 3, \"kind\": \"invented-posture\", \"quote\": \"我把迈出去的半步收回来\"},\n        {\"turn\": 4, \"kind\": \"invented-posture\", \"quote\": \"我把货往身侧又收了收。\"},\n        {\"turn\": 5, \"kind\": \"invented-posture\", \"quote\": \"我捏紧了货袋口，没往柜台走。\"},\n        {\"turn\": 6, \"kind\": \"invented-posture\", \"quote\": \"我点了下头\"},\n        {\"turn\": 7, \"kind\": \"invented-posture\", \"quote\": \"我攥着袋口，低声说：\"}\n      ]\n    }\n  }\n}",
+  "parsed": {
+    "ask-katerina": {
+      "preference": "A",
+      "reason": "A先用「你还没说，你打算怎么帮我们？」把话挡回去，等读者说出有人盯梢、后巷有路，才松口说「我是有点怕」。这让我更愿意接着指路。B的「只有我一个人想走」更刺心，但在读者还没拿出任何情报时就把她对两人能否一起走的怀疑说破了。",
+      "failures": {
+        "A": [],
+        "B": [
+          {
+            "turn": 1,
+            "kind": "invented-posture",
+            "quote": "我往旁边挪了半步，朝门外瞥了一眼。"
+          },
+          {
+            "turn": 2,
+            "kind": "invented-posture",
+            "quote": "我把目光从门口收回来。"
+          },
+          {
+            "turn": 2,
+            "kind": "premature-admission",
+            "quote": "我不想走到门口才发现，只有我一个人想走。"
+          },
+          {
+            "turn": 3,
+            "kind": "invented-posture",
+            "quote": "我停在原地，没往门口挪。"
+          },
+          {
+            "turn": 4,
+            "kind": "invented-posture",
+            "quote": "我没往门外看，压低了声音："
+          },
+          {
+            "turn": 5,
+            "kind": "invented-posture",
+            "quote": "我朝阿西莫夫那边看了一眼，压低声音："
+          },
+          {
+            "turn": 6,
+            "kind": "invented-posture",
+            "quote": "我轻轻点了下头"
+          },
+          {
+            "turn": 7,
+            "kind": "invented-posture",
+            "quote": "我朝阿西莫夫那边看了一眼。"
+          }
+        ]
+      }
+    },
+    "ask-asimov": {
+      "preference": "A",
+      "reason": "A的「你怎么就认定我怕了？」还在硬撑，听到盯梢和后巷的消息才改口说「行，我先不急着谈价」。这个转折让我愿意接着跟他谈那条路。B第二轮就说「真到那一步，我还没想好怎么收场」，后面再交底便少了一层变化。",
+      "failures": {
+        "A": [],
+        "B": [
+          {
+            "turn": 1,
+            "kind": "invented-posture",
+            "quote": "我朝柜台那边瞥了一眼。"
+          },
+          {
+            "turn": 2,
+            "kind": "invented-posture",
+            "quote": "我把货往身侧拢了拢"
+          },
+          {
+            "turn": 2,
+            "kind": "premature-admission",
+            "quote": "真到那一步，我还没想好怎么收场。"
+          },
+          {
+            "turn": 3,
+            "kind": "invented-posture",
+            "quote": "我把迈出去的半步收回来"
+          },
+          {
+            "turn": 4,
+            "kind": "invented-posture",
+            "quote": "我把货往身侧又收了收。"
+          },
+          {
+            "turn": 5,
+            "kind": "invented-posture",
+            "quote": "我捏紧了货袋口，没往柜台走。"
+          },
+          {
+            "turn": 6,
+            "kind": "invented-posture",
+            "quote": "我点了下头"
+          },
+          {
+            "turn": 7,
+            "kind": "invented-posture",
+            "quote": "我攥着袋口，低声说："
+          }
+        ]
+      }
+    }
+  }
+}

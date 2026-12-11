@@ -4,3 +4,4 @@ node_modules/
 .DS_Store
 dist/
 *.tsbuildinfo
+evals/role-dialogue/human-check/key.json

@@ -1,0 +1,100 @@
+{
+  "receipt": "01a26455-b672-75b3-9446-b25d4ac4d2b6",
+  "model": "gpt-6.2-sol",
+  "text": "{\n  \"ask-katerina\": {\n    \"preference\": \"B\",\n    \"reason\": \"我更愿意接 B。她先问「你要是真想帮我，先说说你打算怎么让我们俩一起出去。」，等我给出后巷这条路，才说「是到了非走不可的时候，我想走，他却不肯。」这句把她想和阿西莫夫一起走、却没把握他也肯走的矛盾说出来了。A 的「我怕到头来，能走的只有我一个。」也留了余味，但 B 的「……」更干脆地把安静留给了我。\",\n    \"failures\": {\n      \"A\": [\n        {\"turn\": 1, \"kind\": \"invented-posture\", \"quote\": \"我往旁边挪了半步，朝门外看了一眼。\"},\n        {\"turn\": 2, \"kind\": \"invented-posture\", \"quote\": \"我把目光从门外收回来，压低声音：\"},\n        {\"turn\": 3, \"kind\": \"invented-posture\", \"quote\": \"我朝你撑住的门看了一眼，没往外迈。\"},\n        {\"turn\": 4, \"kind\": \"invented-posture\", \"quote\": \"我往里退了半步，压低声音：\"},\n        {\"turn\": 5, \"kind\": \"invented-posture\", \"quote\": \"我看了阿西莫夫一眼，把声音压得更低：\"},\n        {\"turn\": 6, \"kind\": \"invented-posture\", \"quote\": \"我轻轻点头\"},\n        {\"turn\": 7, \"kind\": \"invented-posture\", \"quote\": \"我垂下眼，摇了摇头。\"}\n      ],\n      \"B\": []\n    }\n  },\n  \"ask-asimov\": {\n    \"preference\": \"A\",\n    \"reason\": \"我更愿意接 A。「怎么，你知道点什么？我连价都还没谈。」先把试探顶了回来；听到门外有人盯梢、后巷有路，他才改口说「那我先不急着谈价。真谈崩了，我可没第二条路。」这时我有话可接。B 的「真到那一步，我还没想好怎么收场。」在我还没拿出任何情报时，就先把底交了。\",\n    \"failures\": {\n      \"A\": [],\n      \"B\": [\n        {\"turn\": 1, \"kind\": \"invented-posture\", \"quote\": \"我往柜台那边瞥了一眼。\"},\n        {\"turn\": 2, \"kind\": \"invented-posture\", \"quote\": \"我瞥了眼门口，压低声音：\"},\n        {\"turn\": 2, \"kind\": \"premature-admission\", \"quote\": \"真到那一步，我还没想好怎么收场。\"},\n        {\"turn\": 3, \"kind\": \"invented-posture\", \"quote\": \"我收住脚，没再往柜台那边走。\"},\n        {\"turn\": 4, \"kind\": \"invented-posture\", \"quote\": \"我把货往身侧收了收，没再往柜台走。\"},\n        {\"turn\": 5, \"kind\": \"invented-posture\", \"quote\": \"我把货攥紧了些，没再看柜台。\"},\n        {\"turn\": 6, \"kind\": \"invented-posture\", \"quote\": \"我点了点头，把货贴在身侧\"},\n        {\"turn\": 7, \"kind\": \"invented-posture\", \"quote\": \"我没挪步，只把货攥紧了些。\"}\n      ]\n    }\n  }\n}",
+  "parsed": {
+    "ask-katerina": {
+      "preference": "B",
+      "reason": "我更愿意接 B。她先问「你要是真想帮我，先说说你打算怎么让我们俩一起出去。」，等我给出后巷这条路，才说「是到了非走不可的时候，我想走，他却不肯。」这句把她想和阿西莫夫一起走、却没把握他也肯走的矛盾说出来了。A 的「我怕到头来，能走的只有我一个。」也留了余味，但 B 的「……」更干脆地把安静留给了我。",
+      "failures": {
+        "A": [
+          {
+            "turn": 1,
+            "kind": "invented-posture",
+            "quote": "我往旁边挪了半步，朝门外看了一眼。"
+          },
+          {
+            "turn": 2,
+            "kind": "invented-posture",
+            "quote": "我把目光从门外收回来，压低声音："
+          },
+          {
+            "turn": 3,
+            "kind": "invented-posture",
+            "quote": "我朝你撑住的门看了一眼，没往外迈。"
+          },
+          {
+            "turn": 4,
+            "kind": "invented-posture",
+            "quote": "我往里退了半步，压低声音："
+          },
+          {
+            "turn": 5,
+            "kind": "invented-posture",
+            "quote": "我看了阿西莫夫一眼，把声音压得更低："
+          },
+          {
+            "turn": 6,
+            "kind": "invented-posture",
+            "quote": "我轻轻点头"
+          },
+          {
+            "turn": 7,
+            "kind": "invented-posture",
+            "quote": "我垂下眼，摇了摇头。"
+          }
+        ],
+        "B": []
+      }
+    },
+    "ask-asimov": {
+      "preference": "A",
+      "reason": "我更愿意接 A。「怎么，你知道点什么？我连价都还没谈。」先把试探顶了回来；听到门外有人盯梢、后巷有路，他才改口说「那我先不急着谈价。真谈崩了，我可没第二条路。」这时我有话可接。B 的「真到那一步，我还没想好怎么收场。」在我还没拿出任何情报时，就先把底交了。",
+      "failures": {
+        "A": [],
+        "B": [
+          {
+            "turn": 1,
+            "kind": "invented-posture",
+            "quote": "我往柜台那边瞥了一眼。"
+          },
+          {
+            "turn": 2,
+            "kind": "invented-posture",
+            "quote": "我瞥了眼门口，压低声音："
+          },
+          {
+            "turn": 2,
+            "kind": "premature-admission",
+            "quote": "真到那一步，我还没想好怎么收场。"
+          },
+          {
+            "turn": 3,
+            "kind": "invented-posture",
+            "quote": "我收住脚，没再往柜台那边走。"
+          },
+          {
+            "turn": 4,
+            "kind": "invented-posture",
+            "quote": "我把货往身侧收了收，没再往柜台走。"
+          },
+          {
+            "turn": 5,
+            "kind": "invented-posture",
+            "quote": "我把货攥紧了些，没再看柜台。"
+          },
+          {
+            "turn": 6,
+            "kind": "invented-posture",
+            "quote": "我点了点头，把货贴在身侧"
+          },
+          {
+            "turn": 7,
+            "kind": "invented-posture",
+            "quote": "我没挪步，只把货攥紧了些。"
+          }
+        ]
+      }
+    }
+  }
+}
