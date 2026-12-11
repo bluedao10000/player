@@ -10,6 +10,7 @@ import { assertionLabel, explorationContentHref, explorationResponseLocale, type
 import { Icon } from '../post/icons'
 import type { IconName } from '../post/icons'
 import { AnswerActionBar, type SourceDrawerItem } from '../../components'
+import { CitationExcerpt } from './citation-excerpt'
 import './answer-research.css'
 
 type LinkTo = (href: string) => string | undefined
@@ -95,6 +96,7 @@ export function LocalCitations({
       badge: assertionLabel(card, kind => copy(`labels.${kind}`)) ?? localKinds[card.kind] ?? copy('research.passage'),
       title: card.title,
       excerpt: card.text,
+      localizedExcerpt: card.text && <CitationExcerpt href={card.href} original={card.text} />,
       href: link && display(link.href),
       target: link && 'target' in link ? link.target : undefined,
       rel: link && 'rel' in link ? link.rel : undefined,

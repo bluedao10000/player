@@ -10,6 +10,7 @@ export type SourceDrawerItem = {
   badge: string
   title: string
   excerpt?: string
+  localizedExcerpt?: ReactNode
   href?: string
   target?: string
   rel?: string
@@ -95,7 +96,7 @@ export function AnswerActionBar({
                 </span>
                 <span className="ui-source-main">
                   <strong><SourceText>{item.title}</SourceText></strong>
-                  {item.excerpt && <span className="ui-source-text"><SourceText>{item.excerpt}</SourceText></span>}
+                  {item.excerpt && <span className="ui-source-text">{open && item.localizedExcerpt ? item.localizedExcerpt : <SourceText>{item.excerpt}</SourceText>}</span>}
                 </span>
                 {trailingIcon ?? (
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

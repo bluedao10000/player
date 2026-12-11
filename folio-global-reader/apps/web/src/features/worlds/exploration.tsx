@@ -1,3 +1,4 @@
+import { CitationExcerpt } from './citation-excerpt'
 import { readerError } from '../reader/account'
 import { FieldText, SourceText, ReaderLink } from '../global/reader-view'
 import { useReaderView, useMessages } from '../i18n/provider'
@@ -640,7 +641,7 @@ function ExplorationPanel({
                     <li key={card.id}>
                       <small>{assertionLabel(card, kind => copy(`labels.${kind}`)) ?? cardLabel[card.kind] ?? copy('exploration.relatedMaterial')}</small>
                       <strong>{href ? <ReaderLink href={href}>{card.title ? <SourceText>{card.title}</SourceText> : copy('exploration.viewOriginal')}</ReaderLink> : <SourceText>{card.title}</SourceText>}</strong>
-                      {card.text && <p><SourceText>{card.text}</SourceText></p>}
+                      {card.text && <p><CitationExcerpt href={card.href} original={card.text}/></p>}
                       {card.source && <small><SourceText>{card.source}</SourceText></small>}
                     </li>
                   )

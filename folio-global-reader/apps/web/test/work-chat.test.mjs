@@ -454,3 +454,16 @@ test('completed work chat preserves citation identity and applies the language o
   }
   assert.match(english, /Read “<span[^>]*>[^<]+<\/span>”/)
 })
+
+test('evidence uses the reviewed translation only for the cited passage and matching source', async () => {
+  const { translatedPassage } = await vite.ssrLoadModule('/src/features/worlds/citation-excerpt.tsx')
+  const block = { key: 'episode-2', anchors: ['passage-locust-breakfast'], text: 'Maomao returned.',
+    _i18n: { fields: { '/text': { lang: 'en', state: 'reviewed' } }, aliases: { '/text': '猫猫回到花街。' } } }
+  const detail = { reader_passages: [block], blocks: [] }
+  for (const anchor of ['reading-episode-2', 'passage-locust-breakfast']) {
+    assert.equal(translatedPassage(detail, anchor, 'en', '猫猫回到…'), block.text)
+    assert.equal(translatedPassage(detail, anchor, 'en', '旧版正文'), undefined)
+    assert.equal(translatedPassage(detail, anchor, 'ko', '猫猫回到…'), undefined)
+  }
+  assert.equal(translatedPassage(detail, 'reading-episode-1', 'en', '猫猫回到…'), undefined)
+})
