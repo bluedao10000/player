@@ -27,7 +27,10 @@ export type ComposerStarter = {
 
 export type ComposerContext = {
   scope: string
-  title: { text: string; owner: unknown; field: string }
+  title: { text: string; owner: unknown; field: string; generated?: boolean }
+  options?: { value: string; label: string; attributes?: { lang?: string; 'data-source-text'?: string } }[]
+  value?: string
+  onSelect?: (value: string) => void
   status?: string
   turnCount?: number
   onJumpToThread?: () => void
@@ -72,7 +75,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
   const canSend = mode === 'ready' && !busy && !!draft.trim() && draft.length <= questionLimit
   const nearLimit = draft.length > questionLimit * 0.8
   const { elapsed: liveElapsed } = useElapsedSeconds(Boolean(context?.status))
-  const contextTitle = context && <FieldText owner={context.title.owner} field={context.title.field}>{context.title.text}</FieldText>
+  const contextTitle = context?.title.generated ? context.title.text : context && <FieldText owner={context.title.owner} field={context.title.field}>{context.title.text}</FieldText>
 
   useEffect(() => {
     if (!menuOpen) return
@@ -273,7 +276,12 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
               )}
 
               {context && (
-                hasStarters ? (
+                context.options && context.options.length > 1 ? (
+                  <select className="chat-scope-select" aria-label={copy('workChat.scope')} value={context.value}
+                    onFocus={() => setMenuOpen(false)} onChange={event => context.onSelect?.(event.target.value)}>
+                    {context.options.map(item => <option key={item.value} value={item.value} {...item.attributes}>{item.label}</option>)}
+                  </select>
+                ) : hasStarters && !context.options ? (
                   <button
                     type="button"
                     className="chat-scope-trigger"

@@ -2,6 +2,26 @@ import type { makeFormat } from './format'
 
 export type Fmt = ReturnType<typeof makeFormat>
 export type MessageArgs = {
+  'workChat.clue': undefined
+  'workChat.person': undefined
+  'workChat.plot': undefined
+  'workChat.fan': undefined
+  'workChat.recommended': undefined
+  'workChat.workClue': undefined
+  'workChat.workPerson': undefined
+  'workChat.workPlot': undefined
+  'workChat.workFan': undefined
+  'workChat.chapterClue': undefined
+  'workChat.chapterPerson': undefined
+  'workChat.chapterPlot': undefined
+  'workChat.chapterFan': undefined
+  'workChat.sceneClue': undefined
+  'workChat.scenePerson': undefined
+  'workChat.scenePlot': undefined
+  'workChat.sceneFan': undefined
+  'workChat.work': undefined
+  'workChat.start': undefined
+  'workChat.scope': undefined
   'labels.discussingThisChapter': undefined
   'exploration.discussSuffix': undefined
   'labels.episode': { episode: number }

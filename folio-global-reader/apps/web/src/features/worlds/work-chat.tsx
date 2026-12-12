@@ -4,7 +4,8 @@ import { DisplayChapterLabel } from '../reader/chapter-label'
 import { FieldText, SourceText, ReaderLink, useDisplayHref, LanguageSwitcher } from '../global/reader-view'
 import { useReaderView, useMessages } from '../i18n/provider'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { worldScene, type WorldOverview, type ChapterCard, type SceneCard, type SceneDetail } from '@anime/shared/knowledge'
+import { chapterFormat } from '../i18n/reader-labels'
+import { chapterLabelDetails, worldScene, type WorldOverview, type ChapterCard, type SceneCard, type SceneDetail } from '@anime/shared/knowledge'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { brandMark } from '../../lib/brand'
 import { latestCompletedExplorationTurn, explorationPosition, explorationResponseLocale, type ExplorationPosition, type ExplorationQuestion, type ExplorationTurn } from '@anime/shared/exploration'
@@ -12,7 +13,7 @@ import { ReadingStatistics } from '../analytics/preferences'
 import { Layout } from '../post/design'
 import { Icon } from '../post/icons'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerControls } from './chat-composer'
-import { companionTopics, readableChapters, scopeOf, storyOpening } from './work-chat-data'
+import { starterTopics, readableChapters, scopeOf, storyOpening } from './work-chat-data'
 import { AnswerContent, CitedWebPages, LocalCitations, OutcomeAction, ResearchPanel } from './answer-research'
 import { AnswerProcess } from './answer-process'
 import { AnswerGallery } from './answer-gallery'
@@ -70,19 +71,30 @@ export function WorkChat({
   const orderedChapters = readableChapters(world)
   const readerPosition = explorationPosition(position?.chapter ?? chapter?.slug, position?.scene ?? scene?.slug,
     position?.contextKind ?? (scene ? 'scene' : lockChapter && chapter ? 'chapter' : 'work'))
-  const kind = readerPosition.contextKind ?? 'work'
+  const initialKind = readerPosition.contextKind ?? 'work'
   const opening = storyOpening(world, orderedChapters[0])
   const hasChapters = orderedChapters.length > 0
   const workOnly = !hasChapters && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(work.work_id) &&
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(work.slug)
   const [topicsOpen, setTopicsOpen] = useState(false)
   const [rightOpen, setRightOpen] = useState(true)
-  const suggestions = topicsReady ? companionTopics(kind, work, chapter, locale) : []
+  const scopeKey = JSON.stringify([work.slug, sessionId, initialKind, readerPosition.chapter, readerPosition.scene])
+  const [selection, setSelection] = useState<{ key: string; kind: typeof initialKind }>()
+  const availableScope = scopeOf(world, orderedChapters.length, locale)
+  const chapterDisplay = chapter && chapterLabelDetails(work, chapter, chapterFormat(locale))
+  const scopes = [
+    ...(scene && chapter && scene.chapter_slug === chapter.slug ? [{ kind: 'scene' as const, label: copy('exploration.thisScene'), title: scene.title, owner: scene, field: 'title', generated: false }] : []),
+    ...(chapter ? [{ kind: 'chapter' as const, label: copy('chat.thisEpisode'), title: chapterDisplay?.text || chapter.title, owner: chapter, field: chapterDisplay?.text ? 'label' : 'title', generated: chapterDisplay?.kind !== 'authored' }] : []),
+    ...(!lockChapter || !chapter ? [{ kind: 'work' as const, label: copy('workChat.work'), title: availableScope || work.title, owner: work, field: 'title', generated: Boolean(availableScope) }] : []),
+  ]
+  const scope = scopes.find(item => item.kind === (selection?.key === scopeKey ? selection.kind : initialKind)) ?? scopes[0]
+  const kind = scope.kind
+  const target = explorationPosition(kind === 'work' ? '' : chapter?.slug, kind === 'scene' ? scene?.slug : '', kind)
+  const suggestions = topicsReady && (hasChapters || workOnly || turns.length) ? starterTopics(kind, work, chapter, locale) : []
   const topicDockGroups = [{
-    id: kind,
-    title: kind === 'work' ? copy('chat.discussThisWork') : copy('chat.thisEpisode'),
-    items: suggestions.map(question => ({ id: question, label: question, icon: <Icon name="spark" size={13}/>,
-      payload: { question, target: readerPosition } })),
+    id: kind, title: scope.label,
+    items: suggestions.map(({ question, icon }) => ({ id: question, label: question, icon: <Icon name={icon} size={13}/>,
+      payload: { question, target } })),
   }]
   const optimistic = pending && !turns.some(turn => turn.id === pending.id) ? pending : undefined
   const hasMessages = Boolean(turns.length || optimistic)
@@ -96,17 +108,6 @@ export function WorkChat({
   const shell = useRef<HTMLDivElement>(null)
   const thread = useRef<HTMLDivElement>(null)
   const form = useRef<HTMLFormElement>(null)
-  const openingTop = useRef<number | undefined>(undefined)
-  useLayoutEffect(() => {
-    const top = openingTop.current
-    if (!hasMessages || top === undefined || !form.current) return
-    openingTop.current = undefined
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const offset = top - form.current.getBoundingClientRect().top
-    const motion = form.current.animate([{ transform: `translateY(${offset}px)` }, { transform: 'translateY(0)' }],
-      { duration: 280, easing: 'cubic-bezier(.22,1,.36,1)' })
-    return () => motion.cancel()
-  }, [hasMessages])
   const followEnd = useRef(true)
   const lastAnswer = turns.at(-1)
   const lastCompleted = latestCompletedExplorationTurn(turns)
@@ -228,16 +229,14 @@ export function WorkChat({
     return () => viewport.removeEventListener('resize', resize)
   }, [])
 
-  function ask(input: string, target?: ExplorationPosition) {
+  function ask(input: string, effectiveTarget = target) {
     const question = input.trim()
     if (!question || locked || question.length > questionLimit) return
-    const effectiveTarget = target ?? readerPosition
     if (!signedIn) {
       try { sessionStorage.setItem(draftKey, question) } catch { /* Login still works. */ }
       location.assign(display(loginHref(effectiveTarget)))
       return
     }
-    if (!hasMessages) openingTop.current = form.current?.getBoundingClientRect().top
     send(question, effectiveTarget)
   }
 
@@ -251,6 +250,8 @@ export function WorkChat({
   }) + '#current-scene' : work.href
   const info = <WorkInfo world={world} chapterSlug={chapter?.slug} toStory={toStory} linkTo={linkTo} />
   const firstChapter = orderedChapters[0]
+  const openingChapter = chapter ?? firstChapter
+  const artwork = scene?.image || openingChapter?.image || work.hero_asset_key
   const clues = <StoryClues world={world} chapter={chapter ?? firstChapter} scene={scene} scenePage={scenePage}
     openingCharacters={opening.characterSlugs} overviewHref={overviewHref} linkTo={linkTo}/>
   const sources = panelTurn && <ResearchPanel key={panelTurn.id} turn={panelTurn} linkTo={linkTo}/>
@@ -357,7 +358,7 @@ export function WorkChat({
                             data-menu-row
                             disabled={locked}
                             style={{ animationDelay: `${index * 80}ms` }}
-                            onClick={() => ask(q, readerPosition)}
+                            onClick={() => ask(q)}
                           >
                             <svg className="wc-follow-return" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M9 10l-5 5 5 5" />
@@ -384,17 +385,34 @@ export function WorkChat({
         {creative}
       </div>}
 
-      <div className="wc-entry">
-        {!hasMessages && <div className="wc-welcome">
-          {scene?.image && <ResponsiveArtwork className="wc-scene-thumb" reference={scene.image}
-            sizes="(max-width: 940px) min(94vw, 740px), min(62vw, 740px)" width={740} height={240} {...fieldAttributes(scene, scene.image_caption ? "image_caption" : "title", view.localized && view.locale)} alt={scene.image_caption || scene.title}/>}
+      {!hasMessages && <div className="wc-opening">
+        <div className="wc-welcome">
+          {artwork ? <ResponsiveArtwork className="wc-scene-thumb" reference={artwork}
+            sizes="(max-width: 940px) min(94vw, 740px), min(62vw, 740px)" width={740} height={240} {...fieldAttributes(scene?.image ? scene : openingChapter?.image ? openingChapter : work,
+              (scene?.image ? scene.image_caption : openingChapter?.image && openingChapter.image_caption) ? 'image_caption' : 'title', view.localized && locale)} alt={scene?.image ? scene.image_caption || scene.title : openingChapter?.image ? openingChapter.image_caption || openingChapter.title : work.title}/> : <span className="wc-scene-thumb wc-placeholder" aria-hidden="true"/>}
           <div className="wc-welcome-copy">
-            {scene && <small>{chapter && <DisplayChapterLabel work={work} chapter={chapter} />} · <FieldText owner={scene} field="place">{scene.place}</FieldText></small>}
+            <div className="wc-meta">
+              {openingChapter && <span><DisplayChapterLabel work={work} chapter={openingChapter}/></span>}
+              {scene?.place && <span><FieldText owner={scene} field="place">{scene.place}</FieldText></span>}
+              {availableScope && <span className="wc-range">{availableScope}</span>}
+            </div>
             <h2><FieldText owner={scene?.title ? scene : chapter?.title ? chapter : work} field="title">{scene?.title || chapter?.title || opening.title}</FieldText></h2>
             <p>{scene ? copy('chat.whichCharacterOrStoryDetailWouldYouLikeTo') : workOnly ? copy('chat.askAboutCharactersPlotOrTheSetting') : <FieldText owner={chapter?.intro ? chapter : world.reader_intro?.premise ? world.reader_intro : work} field={chapter?.intro ? "intro" : world.reader_intro?.premise ? "premise" : "intro"}>{chapter?.intro || opening.text}</FieldText>}</p>
           </div>
-        </div>}
+        </div>
 
+        {suggestions.length > 0 && <nav className="wc-shortcuts" aria-label={copy('chat.suggestedQuestions')}>
+          <h3>{copy('workChat.start')}</h3>
+          <div className="wc-starter-grid">
+            {suggestions.map(({ category, icon, question }) => <button type="button" key={question} disabled={locked} onClick={() => ask(question)}>
+              <small><Icon name={icon} size={14}/>{category}</small>
+              <span>{question}</span>
+            </button>)}
+          </div>
+        </nav>}
+      </div>}
+
+      <div className="wc-entry">
         {hasMessages && suggestions.length > 0 && (
           <TopicDock
             groups={topicDockGroups}
@@ -407,29 +425,18 @@ export function WorkChat({
         )}
 
         {(turns.length > 0 || hasChapters || workOnly) && <ChatComposer ref={form} controls={controls} send={ask}
+          context={{ scope: scope.label, title: { text: scope.title, owner: scope.owner, field: scope.field, generated: scope.generated },
+            options: scopes.map(item => ({ value: item.kind, label: item.label + ' · ' + item.title,
+              attributes: item.generated ? undefined : fieldAttributes(item.owner, item.field, view.localized && locale) })),
+            value: kind, onSelect: value => {
+              const next = scopes.find(item => item.kind === value)
+              if (next) setSelection({ key: scopeKey, kind: next.kind })
+            } }}
+          starters={suggestions.map(({ category, icon, question }) => ({ label: category, icon, prompt: question }))}
           label={copy('chat.composerLabel')} placeholder={hasMessages ? copy('chat.whatWouldYouLikeToDiscussNext') : workOnly ? copy('chat.whatWouldYouLikeToDiscussAboutThisWork') : copy('chat.whichPartOfTheStoryOrCharacterWouldYou')}>
           {hasMessages && suggestions.length > 0 && <button type="button" data-topic-dock-trigger className="wc-browse" aria-expanded={topicsOpen} onClick={() => setTopicsOpen(open => !open)}><Icon name="book" size={15}/>{copy('chat.pickATopic')}</button>}
           {!signedIn && !loading && <small>{copy('chat.signInToSaveThisConversationAndContinueNext')}</small>}
         </ChatComposer>}
-        {!hasMessages && suggestions.length > 0 && (
-          <nav className="wc-shortcuts" aria-label={copy('chat.suggestedQuestions')}>
-            <GlideMenu className="wc-shortcuts-nav" rowSelector="button[data-menu-row]">
-              {suggestions.map((q, idx) => (
-                <button
-                  type="button"
-                  key={q}
-                  data-menu-row
-                  disabled={locked}
-                  style={{ animationDelay: `${idx * 60}ms` }}
-                  onClick={() => ask(q)}
-                >
-                  <Icon name="spark" size={15}/>
-                  <span>{q}</span>
-                </button>
-              ))}
-            </GlideMenu>
-          </nav>
-        )}
       </div>
     </section>
 

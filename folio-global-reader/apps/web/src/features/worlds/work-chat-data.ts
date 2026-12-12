@@ -39,21 +39,57 @@ export function scopeOf(world: WorldOverview, chapterCount = readableChapters(wo
   return t('labels.episodeScope', { ranges })
 }
 
-export function companionTopics(kind: ExplorationContextKind, work: { companion_topics?: string[] }, chapter?: ChapterCard, locale: PublishedLocale = 'zh') {
+function publishedTopics(kind: ExplorationContextKind, work: { companion_topics?: string[] }, chapter?: ChapterCard, locale: PublishedLocale = 'zh') {
   const owner = kind === 'work' ? work : chapter
   const topics = owner?.companion_topics
   const metadata = fieldMeta(owner)
-  const unique = Array.isArray(topics) ? [...new Set(topics.filter((topic, index) => {
+  return Array.isArray(topics) ? [...new Set(topics.filter((topic, index) => {
     if (typeof topic !== 'string' || !topic.trim()) return false
     if (locale === 'zh') return true
     if (metadata?.locale === locale)
       return metadata.fields['/companion_topics/' + index]?.state === 'reviewed'
     return locale === 'en' && !metadata && !/\p{Script=Han}/u.test(topic)
   }))] : []
+}
+
+export function companionTopics(kind: ExplorationContextKind, work: { companion_topics?: string[] }, chapter?: ChapterCard, locale: PublishedLocale = 'zh') {
+  const unique = publishedTopics(kind, work, chapter, locale)
   if (locale === 'zh' || unique.length) return unique
   const { t } = messagesFor(locale)
   return kind === 'work' ? [t('topics.work'), t('topics.character')]
     : [t(kind === 'scene' ? 'topics.scene' : 'topics.chapter'), t('topics.character')]
+}
+
+const categories = ['clue', 'person', 'plot', 'fan'] as const
+const icons = ['book', 'people', 'compass', 'spark'] as const
+const suffixes = ['Clue', 'Person', 'Plot', 'Fan'] as const
+const keywords = {
+  zh: [/伏笔|暗示|线索|暗线/, /人物|角色|动机|关系|谁/, /走向|后来|后续|结局/, /同人|演绎|对话/],
+  en: [/clue|hint|foreshadow/i, /character|relationship|motive|who/i, /plot|next|ending|turning point/i, /roleplay|imagined|fan ?fiction|dialogue/i],
+  ja: [/伏線|手掛かり|暗示/, /人物|関係|誰|動機/, /展開|結末|今後/, /二次創作|会話|なりきり/],
+  ko: [/복선|단서|암시/, /인물|관계|누구|동기/, /전개|결말|이후/, /팬 창작|대화|역할극/],
+}
+
+export function starterTopics(kind: ExplorationContextKind, work: Pick<WorldCard, 'companion_topics'>, chapter?: ChapterCard, locale: PublishedLocale = 'zh') {
+  const { t } = messagesFor(locale)
+  const result: { category: string; icon: typeof icons[number]; question: string }[] = []
+  const seen = new Set<string>()
+  const used = new Set<number>()
+  function add(question: string, index: number) {
+    const key = questionKey(question)
+    if (!key || seen.has(key) || result.length === 4) return
+    seen.add(key)
+    used.add(index)
+    result.push({ category: index < 0 ? t('workChat.recommended') : t(`workChat.${categories[index]}`),
+      icon: icons[index] ?? 'spark', question: question.trim() })
+  }
+  for (const question of publishedTopics(kind, work, chapter, locale)) {
+    const patterns = keywords[locale]
+    add(question, patterns[3].test(question) ? 3 : patterns.findIndex(pattern => pattern.test(question)))
+  }
+  const indices = [0, 1, 2, 3]
+  for (const i of [...indices.filter(index => !used.has(index)), ...indices]) add(t(`workChat.${kind}${suffixes[i]}`), i)
+  return result
 }
 
 export function companionChapterLabel(work: WorldCard, chapter: ChapterCard, locale: PublishedLocale = 'zh') {
