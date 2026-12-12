@@ -34,6 +34,17 @@ struct Entry: Decodable, Identifiable, Sendable {
     var id: String { slug }
 }
 
+private struct ReaderCatalogKey: EnvironmentKey {
+    static let defaultValue: Catalog? = nil
+}
+
+extension EnvironmentValues {
+    var readerCatalog: Catalog? {
+        get { self[ReaderCatalogKey.self] }
+        set { self[ReaderCatalogKey.self] = newValue }
+    }
+}
+
 struct Catalog: Decodable, Sendable {
     let items: [Work]
 

@@ -186,6 +186,7 @@ private struct EpisodeRoleplayPanel: View {
   @Binding var signIn: Bool
   @Environment(Shelf.self) private var shelf
   @Environment(\.dynamicTypeSize) private var textSize
+  @Environment(\.readerCatalog) private var catalog
   @FocusState private var composerFocused: Bool
   @State private var episode: RoleplayEpisode?
   @State private var chat: RoleplaySession?
@@ -392,13 +393,20 @@ private struct EpisodeRoleplayPanel: View {
   }
 
   private func characterLine(_ line: String, name: String) -> some View {
-    VStack(alignment: .leading, spacing: 5) {
-      Text(name).font(.caption.weight(.semibold)).foregroundStyle(sakura)
-      Text(line).font(.body).lineSpacing(5).foregroundStyle(starlight).textSelection(.enabled)
+    let people = catalog?.items.first { $0.slug == work }?.characters?.filter { $0.title == name } ?? []
+    return HStack(alignment: .top, spacing: 9) {
+      if !textSize.isAccessibilitySize, people.count == 1, let image = people.first?.image {
+        Artwork(path: image).frame(width: 38, height: 38).clipShape(Circle())
+      }
+      VStack(alignment: .leading, spacing: 5) {
+        Text(name).font(.caption.weight(.semibold)).foregroundStyle(sakura)
+        Text(ConversationCopy.prose(line)).font(.body).lineSpacing(4)
+          .foregroundStyle(starlight).textSelection(.enabled)
+          .padding(.horizontal, 14).padding(.vertical, 11)
+          .background(surface, in: .rect(cornerRadius: 16))
+      }
     }
-    .padding(.horizontal, 14).padding(.vertical, 10)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .editorialCard(cornerRadius: 14)
   }
 
   @ViewBuilder private func dialogueTools(_ chat: RoleplaySession, name: String) -> some View {

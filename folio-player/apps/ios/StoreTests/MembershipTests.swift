@@ -176,3 +176,58 @@ final class DiscoveryCatalogTests: XCTestCase {
             now: instant.addingTimeInterval(300)))
     }
 }
+
+final class ConversationTests: XCTestCase {
+    func testOldRepliesAndTitlesUseReadableText() throws {
+        let data = Data(#"""
+        {"id":"t","question":"他怕什么？","chapter":"locusts","scene":"","status":"completed",
+        "answer":"壬氏担心的是歉收。〔c1〕 [[FOLLOWUPS]]\n这里不能直接显示",
+        "followUps":["为什么怕歉收？","为什么怕歉收？","他怕什么？","[[FOLLOWUPS]]"],
+        "cards":[
+          {"id":"a","kind":"evidence","title":"locusts","text":"一","href":"/work/mao/chapter/locusts#one","source":"mao@1"},
+          {"id":"b","kind":"evidence","title":"locusts","text":"一","href":"/work/mao/chapter/locusts#one","source":"mao@1"},
+          {"id":"c","kind":"evidence","title":"locusts","text":"二","href":"/work/mao/chapter/locusts#two","source":"mao@1"}
+        ]}
+        """#.utf8)
+        let turn = try JSONDecoder().decode(ExplorationTurn.self, from: data)
+        XCTAssertEqual(turn.answer, "壬氏担心的是歉收。")
+        XCTAssertEqual(turn.followUps, ["为什么怕歉收？"])
+        XCTAssertEqual(turn.cards.count, 2)
+        let chapter = Entry(slug: "locusts", title: "蝗 · 全剧第 49 话", subtitle: "", href: "/work/mao/chapter/locusts", intro: nil, image: nil, companionTopics: nil)
+        let work = Work(slug: "mao", title: "药屋", edition: "", intro: "", href: "/work/mao", image: nil, companionTopics: nil, characters: nil, chapters: [chapter])
+        XCTAssertEqual(turn.cards[0].displayTitle(in: work), chapter.title)
+        XCTAssertEqual(turn.cards[0].displayTitle(in: nil), "回看这一段")
+        XCTAssertEqual(turn.cards[1].destination(in: "mao", session: "s"), .chapter("mao", "locusts", "two", "s"))
+        XCTAssertEqual(ConversationCopy.prose("一个细节[[FOLL"), "一个细节")
+        XCTAssertEqual(ConversationCopy.prose("书里写着[猫]"), "书里写着[猫]")
+    }
+
+    @MainActor
+    func testResumeDropsStaleSessionOnlyOnce() async throws {
+        for code in ["session_unavailable", nil] {
+            var requests: [String?] = []
+            let result = try await ExplorationRestore.load(session: "old", savingPosition: false, pendingQuestion: false) { session in
+                requests.append(session)
+                if session != nil { throw AccountError.response(status: 404, code: code, message: "old") }
+                return Data("new-reader".utf8)
+            }
+            XCTAssertEqual(requests, ["old", nil])
+            XCTAssertEqual(result, Data("new-reader".utf8))
+        }
+    }
+
+    @MainActor
+    func testRestoreDoesNotResubmitOrChangeScope() async {
+        for (code, position, pending) in [("scope_unavailable", true, false), ("work_unavailable", false, false),
+                                          ("session_unavailable", false, true), (nil, true, false)] {
+            var calls = 0
+            do {
+                _ = try await ExplorationRestore.load(session: "s", savingPosition: position, pendingQuestion: pending) { _ in
+                    calls += 1
+                    throw AccountError.response(status: 404, code: code, message: "not available")
+                }
+                XCTFail("Missing content must stay unavailable")
+            } catch { XCTAssertEqual(calls, 1) }
+        }
+    }
+}

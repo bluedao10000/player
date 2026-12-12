@@ -216,7 +216,7 @@ Use Voice for delivery. Never quote its samples, use them as scene facts or reve
 		instructions += "\nLet Disposition and the relationship in this exchange shape how directly the character answers and what they feel ready to share. A pointed question alone does not make a private hesitation public."
 	}
 	if language == "Simplified Chinese" {
-		instructions += "\n用这个人当下会脱口说出来的话。接住刚发生的一点，几个字够了就停。"
+		instructions += "\n用这个人当下会脱口说出来的话。称呼、停顿和先注意到的细节都要像他。接住对方刚说的一点，一两句就好，几个字够了就停。把心事藏在措辞里，别跳出来讲解人物。"
 	}
 	instructions += "\nScene JSON: " + string(setup)
 

@@ -78,3 +78,24 @@ func TestCompanionParserRejectsCitationsInFollowUps(t *testing.T) {
 		t.Fatalf("follow-ups with citations: %v", followUps)
 	}
 }
+
+func TestInlineFollowUpsNeverReachPreview(t *testing.T) {
+	for _, delimiter := range []string{followMarker, "[[followups]]"} {
+		for cut := 0; cut <= len(delimiter); cut++ {
+			var preview strings.Builder
+			p := streamParser{preview: func(s string, _ int) error { preview.WriteString(s); return nil }}
+			for _, delta := range []string{"[猫猫] 还盯着碗呢。" + delimiter[:cut], delimiter[cut:] + "她在找什么？"} {
+				if err := p.consume(delta, false); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if err := p.consume("", true); err != nil {
+				t.Fatal(err)
+			}
+			if preview.String() != "[猫猫] 还盯着碗呢。" || p.answer.String() != preview.String() ||
+				strings.Join(p.followUps(nil, func(string) bool { return true }), "") != "她在找什么？" {
+				t.Fatalf("split %d: preview %q follow %q", cut, preview.String(), p.follow.String())
+			}
+		}
+	}
+}

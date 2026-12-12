@@ -131,7 +131,7 @@ func (s service) explorationRoutes(g *gin.RouterGroup) {
 
 func scopeError(c *gin.Context, err error) {
 	if errors.Is(err, pgx.ErrNoRows) {
-		fail(c, 404, "没找到要聊的章节或场景。可以回作品页看看。")
+		c.AbortWithStatusJSON(404, gin.H{"code": "scope_unavailable", "error": "这一段暂时聊不了，可以先回去读。"})
 		return
 	}
 	unavailable(c)
@@ -177,9 +177,15 @@ func (s service) requestExploreSession(c *gin.Context, in exploreInput) (explore
 		return exploreSession{}, false
 	}
 	session, err := s.selectExploreSession(c.Request.Context(), c.GetString("reader"), c.Param("work"), requested, requested == "", in)
-	if requested != "" && errors.Is(err, pgx.ErrNoRows) {
-		c.AbortWithStatusJSON(404, gin.H{"code": "session_unavailable", "error": "这个账户打不开这段对话。"})
-		return exploreSession{}, false
+	if errors.Is(err, pgx.ErrNoRows) {
+		if requested != "" {
+			c.AbortWithStatusJSON(404, gin.H{"code": "session_unavailable", "error": "这个账户打不开这段对话。"})
+			return exploreSession{}, false
+		}
+		if in.Chapter == "" && in.Scene == "" {
+			c.AbortWithStatusJSON(404, gin.H{"code": "work_unavailable", "error": "这部作品的陪聊暂时还没准备好。"})
+			return exploreSession{}, false
+		}
 	}
 	if err != nil {
 		scopeError(c, err)
@@ -262,8 +268,12 @@ func (s service) respondExploreState(c *gin.Context, sessionID string) {
 	reader, work := c.GetString("reader"), c.Param("work")
 	var session exploreSession
 	err := s.db.QueryRow(ctx, q.Exploration["TouchSession"], reader, work, sessionID).Scan(&session.ID, &session.Chapter, &session.Scene, &session.ContextKind)
+	if errors.Is(err, pgx.ErrNoRows) {
+		c.AbortWithStatusJSON(404, gin.H{"code": "session_unavailable", "error": "这段对话暂时打不开。"})
+		return
+	}
 	if err != nil {
-		scopeError(c, err)
+		unavailable(c)
 		return
 	}
 	rows, err := s.db.Query(ctx, q.Exploration["Turns"], reader, work, session.ID, nil)

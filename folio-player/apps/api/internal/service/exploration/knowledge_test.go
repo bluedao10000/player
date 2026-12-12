@@ -32,3 +32,11 @@ func TestEpisodeSelectionRanksExplicitAliasesTagsAndHighlights(t *testing.T) {
 		}
 	}
 }
+
+func TestEvidenceTitleDoesNotExposeChapterKey(t *testing.T) {
+	for input, want := range map[string]string{"蝗 · 全剧第 49 话": "蝗 · 全剧第 49 话", "locusts": "回看这一段", "": "回看这一段", "Asteroid Blues": "Asteroid Blues"} {
+		if got := evidenceTitle("locusts", input); got != want {
+			t.Errorf("title %q, want %q", got, want)
+		}
+	}
+}

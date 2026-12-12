@@ -149,6 +149,14 @@ func lengthMatch(text, value string) bool {
 	return utf8.RuneCountInString(value) >= 2 && strings.Contains(strings.ToLower(text), strings.ToLower(value))
 }
 
+func evidenceTitle(slug, title string) string {
+	title = strings.TrimSpace(title)
+	if title == "" || title == slug {
+		return "回看这一段"
+	}
+	return title
+}
+
 func readerChapterHref(work, chapter string, raw json.RawMessage) string {
 	var card struct{ Href string }
 	_ = json.Unmarshal(raw, &card)
@@ -229,7 +237,11 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 	for _, p := range packs {
 		byChapter[p.Chapter] = p
 	}
+	titles := make(map[string]string, len(members))
 	for i, m := range members {
+		if c.Visibility.Summary(m.Chapter, m.Title) {
+			titles[m.Chapter] = m.Title
+		}
 		summary := byChapter[m.Chapter].EpisodeData.Summary
 		if summary == "" {
 			var card struct{ Intro, Title string }
@@ -320,6 +332,7 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 			evidenceIDs = append(evidenceIDs, prefix+"evidence/"+block)
 			href = hrefs[source.Chapter] + "#" + anchor
 			kind = "evidence"
+			title = evidenceTitle(source.Chapter, titles[source.Chapter])
 		}
 		if href != "" {
 			c.AddReference(ref, Card{ID: id, Kind: kind, EvidenceIDs: evidenceIDs, Title: title, Text: compact(source.Text, 350), Href: href, Source: source.Edition, Subject: source.Person, RetrievedAt: source.RetrievedAt})
@@ -346,7 +359,7 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 				continue
 			}
 			card := Card{ID: fmt.Sprintf("%s/%d/%s/evidence/%s", scope.Work, scope.Version, ch.Slug, p.Key),
-				Kind: "evidence", Title: ch.Slug, Text: p.Text, Href: safeLink(hrefs[ch.Slug] + "#" + anchor), Source: c.Edition}
+				Kind: "evidence", Title: evidenceTitle(ch.Slug, titles[ch.Slug]), Text: p.Text, Href: safeLink(hrefs[ch.Slug] + "#" + anchor), Source: c.Edition}
 			score := core.PassageScore(question, retrieval, p.Text)
 			if ch.Slug == position.Chapter {
 				score += 4

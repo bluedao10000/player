@@ -259,20 +259,23 @@ final class ReadingTests: XCTestCase {
         openHistory()
         let guest = app.staticTexts["exploration-login"]
         XCTAssertTrue(guest.waitForExistence(timeout: 12), "Use a fresh simulator for a new reader")
-        app.buttons["邮箱验证码登录"].tap()
         let email = "folio-ios-" + UUID().uuidString.lowercased().prefix(8) + "@example.invalid"
-        let emailField = app.textFields["邮箱"]
-        XCTAssertTrue(emailField.waitForExistence(timeout: 5))
-        emailField.tap()
-        emailField.typeText(email)
-        app.buttons["发送验证码"].tap()
+        @MainActor func signIn() async throws {
+            app.buttons["邮箱验证码登录"].tap()
+            let emailField = app.textFields["邮箱"]
+            XCTAssertTrue(emailField.waitForExistence(timeout: 5))
+            emailField.tap()
+            emailField.typeText(email)
+            app.buttons["发送验证码"].tap()
 
-        let otpField = app.textFields["6 位验证码"]
-        XCTAssertTrue(otpField.waitForExistence(timeout: 15))
-        let otp = try await verificationCode(for: email, mailpit: mailpit)
-        otpField.tap()
-        otpField.typeText(otp)
-        app.buttons["确认"].tap()
+            let otpField = app.textFields["6 位验证码"]
+            XCTAssertTrue(otpField.waitForExistence(timeout: 15))
+            let otp = try await verificationCode(for: email, mailpit: mailpit)
+            otpField.tap()
+            otpField.typeText(otp)
+            app.buttons["确认"].tap()
+        }
+        try await signIn()
 
         let composers = app.descendants(matching: .any).matching(identifier: "exploration-question")
         let composer = composers.firstMatch
@@ -285,7 +288,7 @@ final class ReadingTests: XCTestCase {
         XCTAssertTrue(world.waitForExistence(timeout: 12))
         XCTAssertTrue(composer.waitForExistence(timeout: 12))
         XCTAssertEqual(composers.count, 1)
-        let question = "Where do Asimov and Katerina meet the buyer? Include the scene reference."
+        let question = "阿西莫夫和卡特琳娜在哪儿见买家？带我回那一幕。"
         composer.tap()
         composer.typeText(question)
         app.buttons["发送"].tap()
@@ -300,8 +303,11 @@ final class ReadingTests: XCTestCase {
         XCTAssertTrue(app.staticTexts[question].waitForExistence(timeout: 20))
         XCTAssertTrue(answer.waitForExistence(timeout: 20))
         capture("恢复原生作品探索回答", app)
+        let sources = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "回看原文")).firstMatch
+        reveal(sources, app)
+        sources.tap()
         let scene = app.buttons["exploration-card-scene"].firstMatch
-        XCTAssertTrue(scene.waitForExistence(timeout: 15))
+        guard scene.waitForExistence(timeout: 15) else { XCTFail("展开后没有原场景链接"); return }
         reveal(scene, app)
         scene.tap()
         let scenePage = app.navigationBars["两人走进酒吧"]
@@ -309,7 +315,19 @@ final class ReadingTests: XCTestCase {
         XCTAssertTrue(composer.waitForExistence(timeout: 12))
         XCTAssertEqual(composers.count, 1)
         capture("原生证据卡跳转", app)
-        let followup = "What are Asimov and Katerina trying to sell in this scene?"
+        app.tabBars.buttons["我的"].tap()
+        let logout = app.buttons["退出登录"].firstMatch
+        reveal(logout, app)
+        logout.tap()
+        let confirm = app.buttons["确认退出"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        XCTAssertTrue(app.buttons["邮箱验证码登录"].waitForExistence(timeout: 12))
+        try await signIn()
+        XCTAssertTrue(app.buttons["退出登录"].waitForExistence(timeout: 15))
+        app.tabBars.buttons["作品"].tap()
+        XCTAssertTrue(scenePage.waitForExistence(timeout: 12))
+        let followup = "他俩到底想卖什么？"
         composer.tap()
         composer.typeText(followup)
         app.buttons["发送"].tap()

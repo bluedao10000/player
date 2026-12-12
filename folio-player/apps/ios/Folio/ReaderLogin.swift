@@ -113,6 +113,7 @@ extension ReaderState {
 }
 
 struct ReaderAccountPanel: View {
+  var forChat = false
   @Environment(Shelf.self) private var shelf
   @State private var busy = false
 
@@ -133,9 +134,19 @@ struct ReaderAccountPanel: View {
         Button("重试登录") { action { try await shelf.refresh() } }
           .buttonStyle(EditorialButtonStyle())
       } else if shelf.user == nil {
-        panelTitle("登录 Folio 读者账户", icon: "person.crop.circle")
-        Text("登录后同步书架、阅读进度与 AI 陪聊")
-          .font(.subheadline).foregroundStyle(.secondary)
+        VStack(spacing: 7) {
+          Image("FolioPlane").resizable().scaledToFit().frame(width: 50, height: 50)
+            .accessibilityHidden(true)
+          Text(forChat ? "登录后接着聊" : "上次看到哪儿了？")
+            .font(.title3.bold()).foregroundStyle(starlight)
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier(forChat ? "exploration-login" : "account-login")
+          Text(forChat ? "用上次的账号，就能找回之前聊过的内容。" : "登录后，书架、进度和聊天记录都能接上。")
+            .font(.subheadline).foregroundStyle(.secondary)
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 6)
         ReaderSignInControls()
       }
     }
@@ -205,8 +216,8 @@ private struct ReaderSignInControls: View {
           emailControls
         }
       } else {
-        appleButton
         if WechatLogin.shared.available { wechatButton }
+        appleButton
         emailControls
       }
     }
@@ -275,8 +286,8 @@ private struct ReaderSignInControls: View {
         }
       }
       .signInWithAppleButtonStyle(.white)
+      .frame(height: 50)
       .clipShape(.rect(cornerRadius: 14))
-      .frame(height: 44)
       .disabled(nonce == nil)
       if challengeFailed {
         Button(reader == nil ? "重试 Apple 登录" : "重试 Apple 授权") {
@@ -290,7 +301,7 @@ private struct ReaderSignInControls: View {
   }
 
   private var wechatButton: some View {
-    Button(reader == nil ? "微信登录" : "绑定微信") {
+    Button {
       action {
         let session = shelf.token
         let code = try await WechatLogin.shared.authorize()
@@ -298,8 +309,14 @@ private struct ReaderSignInControls: View {
         try await shelf.login(
           reader == nil ? "native/wechat" : "native/link/wechat", body: ["code": code])
       }
+    } label: {
+      Label(reader == nil ? "微信登录" : "绑定微信", systemImage: "bubble.left.and.bubble.right.fill")
+        .font(.headline).foregroundStyle(Color(red: 0.01, green: 0.12, blue: 0.06))
+        .padding(.horizontal, 12).padding(.vertical, 8)
+        .frame(maxWidth: .infinity, minHeight: 50)
+        .background(Color(red: 0.03, green: 0.76, blue: 0.38), in: .rect(cornerRadius: 14))
     }
-    .buttonStyle(EditorialButtonStyle())
+    .buttonStyle(.plain)
   }
 
   private var emailControls: some View {
@@ -308,15 +325,14 @@ private struct ReaderSignInControls: View {
         emailExpanded.toggle()
       } label: {
         HStack {
+          Image(systemName: "envelope").accessibilityHidden(true)
           Text(reader == nil ? "邮箱验证码登录" : "绑定邮箱")
-          Spacer(minLength: 8)
           Image(systemName: emailExpanded ? "chevron.up" : "chevron.down")
             .font(.caption.weight(.semibold)).accessibilityHidden(true)
         }
         .font(.subheadline.weight(.medium)).foregroundStyle(sky)
         .padding(.horizontal, 14).padding(.vertical, 8)
-        .frame(minHeight: 44).contentShape(Rectangle())
-        .background(surfaceElevated, in: .rect(cornerRadius: 14))
+        .frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
       }
       .buttonStyle(.plain)
       .accessibilityValue(emailExpanded ? "已展开" : "已折叠")

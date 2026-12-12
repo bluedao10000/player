@@ -45,12 +45,45 @@ private func explorationDestination(_ href: String, in work: String, session: St
     }
 }
 
-private struct ExplorationCard: Decodable, Identifiable {
+enum ConversationCopy {
+  // Old histories can contain a delimiter inside a sentence, even mid-stream.
+  // Only server-checked followUps may become tappable suggestions.
+  static func prose(_ raw: String) -> String {
+    var text = raw
+    if let marker = text.range(of: "[[FOLLOWUPS]]", options: .caseInsensitive) {
+      text = String(text[..<marker.lowerBound])
+    } else if let tail = text.range(of: "[[", options: .backwards),
+              "[[FOLLOWUPS]]".hasPrefix(text[tail.lowerBound...].uppercased()) {
+      text = String(text[..<tail.lowerBound])
+    }
+    return text.replacingOccurrences(of: #"〔c[0-9]+(?:[\s,，、;；]+c[0-9]+)*〕"#,
+      with: "", options: .regularExpression).trimmingCharacters(in: .whitespacesAndNewlines)
+  }
+}
+
+struct ExplorationCard: Decodable, Identifiable {
   let id, kind, title, text, href, source: String
   let assertionType: String?
 
   func destination(in work: String, session: String) -> Page? {
     explorationDestination(href, in: work, session: session)
+  }
+
+  func displayTitle(in work: Work?) -> String {
+    let value = title.trimmingCharacters(in: .whitespacesAndNewlines)
+    let parts = URLComponents(string: href)?.path.split(separator: "/").map(String.init) ?? []
+    let slug = parts.last ?? ""
+    if kind == "evidence", let work,
+       parts == ["story", slug] || parts == ["work", work.slug, "chapter", slug],
+       let chapter = work.chapters?.first(where: { $0.slug == slug }),
+       !chapter.title.isEmpty, chapter.title != slug {
+      return chapter.title
+    }
+    if value.isEmpty || value == slug ||
+      (kind == "evidence" && value.range(of: #"^[a-z0-9]+(-[a-z0-9]+)*$"#, options: .regularExpression) != nil) {
+      return "回看这一段"
+    }
+    return value
   }
 
   var label: String {
@@ -113,27 +146,37 @@ private struct ExplorationMediaItem: Decodable {
   init(from decoder: Decoder) { value = try? ExplorationMedia(from: decoder) }
 }
 
-private struct ExplorationTurn: Decodable, Identifiable {
+struct ExplorationTurn: Decodable, Identifiable {
   enum Status: String, Decodable { case running, completed, interrupted, failed }
   let id, question, answer, chapter, scene: String
   let status: Status
-  let cards: [ExplorationCard]?
+  let cards: [ExplorationCard]
+  let followUps: [String]
   let contextKind: String?
-  let media: [ExplorationMedia]
+  fileprivate let media: [ExplorationMedia]
 
   private enum CodingKeys: String, CodingKey {
-    case id, question, answer, chapter, scene, status, cards, contextKind, media
+    case id, question, answer, chapter, scene, status, cards, contextKind, media, followUps
   }
 
   init(from decoder: Decoder) throws {
     let box = try decoder.container(keyedBy: CodingKeys.self)
     id = try box.decode(String.self, forKey: .id)
     question = try box.decode(String.self, forKey: .question)
-    answer = try box.decode(String.self, forKey: .answer)
+    answer = ConversationCopy.prose(try box.decode(String.self, forKey: .answer))
     chapter = try box.decode(String.self, forKey: .chapter)
     scene = try box.decode(String.self, forKey: .scene)
     status = try box.decode(Status.self, forKey: .status)
-    cards = try box.decodeIfPresent([ExplorationCard].self, forKey: .cards)
+    let references = try box.decodeIfPresent([ExplorationCard].self, forKey: .cards) ?? []
+    var ids = Set<String>(), links = Set<String>()
+    cards = references.filter { card in
+      ids.insert(card.id).inserted && (card.href.isEmpty || links.insert(card.href).inserted)
+    }
+    let suggestions = (try? box.decode([String].self, forKey: .followUps)) ?? []
+    var seen = Set([question])
+    followUps = Array(suggestions.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+      .filter { !$0.isEmpty && $0.count <= 160 && !$0.contains("[[") && !$0.contains("〔") && seen.insert($0).inserted }
+      .prefix(2))
     contextKind = try box.decodeIfPresent(String.self, forKey: .contextKind)
     let items = (try? box.decodeIfPresent([ExplorationMediaItem].self, forKey: .media)) ?? []
     media = items.compactMap(\.value).filter(\.displayable)
@@ -159,6 +202,26 @@ private struct ExplorationTurn: Decodable, Identifiable {
     case .completed: nil
     case .interrupted: "已停止"
     case .failed: "这次没能发出去"
+    }
+  }
+}
+
+enum ExplorationRestore {
+  // Recover links only while loading. A sent question stays tied to its original
+  // session, including after a lost response. Never retry it in another chat.
+  @MainActor
+  static func load(session: String?, savingPosition: Bool, pendingQuestion: Bool,
+    request: (String?) async throws -> Data
+  ) async throws -> Data {
+    do {
+      return try await request(session)
+    } catch AccountError.response(404, let code, let message) {
+      let oldServer = code == nil && !savingPosition
+      guard !pendingQuestion, (session != nil && code == "session_unavailable") || oldServer else {
+        throw AccountError.response(status: 404, code: code, message: message)
+      }
+      try Task.checkCancellation()
+      return try await request(nil)
     }
   }
 }
@@ -192,12 +255,9 @@ struct ConversationReaderLine: View {
   @Environment(\.dynamicTypeSize) private var textSize
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 5) {
-      Text("你").font(.caption.weight(.semibold)).foregroundStyle(sky)
-      Text(text).font(.body).foregroundStyle(starlight).textSelection(.enabled)
-    }
+    Text(text).font(.body).foregroundStyle(starlight).textSelection(.enabled)
     .padding(.horizontal, 14).padding(.vertical, 10)
-    .background(surfaceElevated, in: .rect(cornerRadius: 14))
+    .background(sky.opacity(0.15), in: .rect(cornerRadius: 16))
     .overlay {
       RoundedRectangle(cornerRadius: 14).strokeBorder(hairline, lineWidth: 1)
         .allowsHitTesting(false)
@@ -324,9 +384,9 @@ struct ExplorationDetail<Reading: View>: View {
   @Environment(\.scenePhase) private var phase
 
   var body: some View {
-    if let reader = shelf.user, shelf.token != nil {
+    if shelf.user != nil, shelf.token != nil {
       ExplorationConversation(context: context, phase: phase, reading: reading)
-        .id(reader.id)
+        .id(shelf.readerGeneration)
     } else {
       DetailScroll { reading(context.session) }
     }
@@ -340,22 +400,15 @@ struct ExplorationScreen: View {
 
   var body: some View {
     Group {
-      if let reader = shelf.user, shelf.token != nil {
+      if shelf.user != nil, shelf.token != nil {
         ExplorationConversation<EmptyView>(context: context, phase: phase, reading: nil)
-          .id(reader.id)
+          .id(shelf.readerGeneration)
       } else {
         DetailScroll {
-          VStack(alignment: .leading, spacing: 8) {
-            if !context.location.isEmpty {
-              Text(context.location).font(.subheadline).foregroundStyle(sky)
-            }
-            if shelf.token == nil {
-              Text("登录后开始聊")
-                .font(.system(.title2, design: .serif, weight: .semibold))
-                .accessibilityIdentifier("exploration-login")
-            }
+          if !context.location.isEmpty {
+            Text(context.location).font(.subheadline).foregroundStyle(sky)
           }
-          ReaderAccountPanel()
+          ReaderAccountPanel(forChat: true)
         }
       }
     }
@@ -370,6 +423,8 @@ private struct ExplorationConversation<Reading: View>: View {
   let reading: ((String?) -> Reading)?
   @Environment(Shelf.self) private var shelf
   @Environment(\.dynamicTypeSize) private var textSize
+  @Environment(\.readerCatalog) private var catalog
+  private var work: Work? { catalog?.items.first { $0.slug == context.work } }
   @State private var history: ExplorationHistory?
   @State private var selected: String?
   @State private var sessions: [ExplorationSessions.Item] = []
@@ -384,6 +439,7 @@ private struct ExplorationConversation<Reading: View>: View {
   @State private var positionSaved = false
   @State private var refresh = 0
   @State private var revealHistory = 0
+  @State private var inlineStarted = false
 
   private var running: ExplorationTurn? { history?.turns.first { $0.status == .running } }
 
@@ -401,8 +457,11 @@ private struct ExplorationConversation<Reading: View>: View {
     }
     .safeAreaInset(edge: .bottom, spacing: 0) { composer }
     .scrollDismissesKeyboard(.interactively)
-    .task(id: "\(phase)-\(busy)-\(refresh)-\(selected ?? "")") {
-      guard phase == .active, !busy else { return }
+    .onChange(of: composerFocused) {
+      if composerFocused && reading != nil { inlineStarted = true }
+    }
+    .task(id: "\(phase)-\(busy)-\(refresh)-\(selected ?? "")-\(inlineStarted)") {
+      guard phase == .active, !busy, reading == nil || inlineStarted else { return }
       await restore()
     }
   }
@@ -456,11 +515,14 @@ private struct ExplorationConversation<Reading: View>: View {
       .frame(maxWidth: .infinity, alignment: .leading)
       if history == nil && issue == nil { ProgressView("正在加载对话…") }
       if history?.turns.isEmpty == true {
-        Text("想聊哪段剧情，或者哪个角色？")
-          .font(.system(.title2, design: .serif, weight: .semibold))
-          .foregroundStyle(starlight)
-          .frame(maxWidth: .infinity, alignment: .leading)
-          .padding(16).editorialCard(cornerRadius: 16, glow: true)
+        VStack(alignment: .leading, spacing: 12) {
+          HStack(spacing: 10) {
+            Artwork(path: work?.image).frame(width: 46, height: 58).clipShape(.rect(cornerRadius: 10))
+            Text(context.person.map { "聊聊\($0)？" } ?? "哪一幕让你惦记到现在？")
+              .font(.headline).foregroundStyle(starlight)
+          }
+          suggestions(openingQuestions)
+        }
       }
       ForEach(Array((history?.turns ?? []).reversed())) { turn in
         EditorialDivider()
@@ -469,24 +531,61 @@ private struct ExplorationConversation<Reading: View>: View {
     }
   }
 
+  private var openingQuestions: [String] {
+    if let person = context.person { return ["哪件事最能看出\(person)的脾气？", "用\(person)的口吻打个招呼吧"] }
+    if !context.scene.isEmpty { return ["这一幕里，谁最言不由衷？", "这里有什么容易错过的小动作？"] }
+    let topics = context.chapter.isEmpty ? work?.companionTopics :
+      work?.chapters?.first { $0.slug == context.chapter }?.companionTopics
+    if let topics, !topics.isEmpty { return Array(topics.prefix(2)) }
+    return context.chapter.isEmpty ? ["不剧透，先聊聊主角的怪脾气？", "开头有什么容易漏看的细节？"] :
+      ["这段里谁最让人心疼？", "这里埋了什么伏笔？"]
+  }
+
+  private func suggestions(_ questions: [String]) -> some View {
+    ForEach(questions, id: \.self) { question in
+      Button {
+        draft = question
+        composerFocused = true
+      } label: {
+        HStack(spacing: 8) {
+          Image(systemName: "arrow.turn.down.right").font(.caption).accessibilityHidden(true)
+          Text(question).multilineTextAlignment(.leading)
+        }
+        .font(.subheadline.weight(.medium)).foregroundStyle(sky)
+        .padding(.horizontal, 13).padding(.vertical, 8).frame(minHeight: 44)
+        .background(sky.opacity(0.08), in: .rect(cornerRadius: 16))
+      }
+      .buttonStyle(.plain)
+      .disabled(busy || attempt != nil || running != nil || !draft.isEmpty)
+      .accessibilityHint("填入输入框，修改后再发送")
+    }
+  }
+
   private func turnContent(_ turn: ExplorationTurn) -> some View {
-    VStack(alignment: .leading, spacing: 13) {
+    VStack(alignment: .leading, spacing: 12) {
       ConversationReaderLine(text: turn.question)
       if !turn.answer.isEmpty {
-        let answerID = turn.id == history?.turns.last?.id ? "exploration-latest-answer" : "exploration-answer"
-        Text("剧情陪聊").font(.caption.weight(.semibold)).foregroundStyle(sakura)
-        if turn.media.isEmpty {
-          Prose(text: turn.answer).accessibilityIdentifier(answerID)
-        } else if let history {
-          VStack(alignment: .leading, spacing: 12) {
+        let latest = turn.id == history?.turns.last?.id
+        HStack(alignment: .top, spacing: 9) {
+          if !textSize.isAccessibilitySize {
+            Image("FolioPlane").resizable().scaledToFit().frame(width: 30, height: 30)
+              .padding(.top, 6).accessibilityHidden(true)
+          }
+          VStack(alignment: .leading, spacing: 8) {
             ForEach(Array(turn.paragraphs.enumerated()), id: \.offset) { index, paragraph in
-              Prose(text: paragraph)
+              Text(paragraph)
+                .font(.body).lineSpacing(4).foregroundStyle(starlight).textSelection(.enabled)
+                .padding(.horizontal, 14).padding(.vertical, 11)
+                .background(surface, in: .rect(cornerRadius: 16))
+                .accessibilityIdentifier(latest && index == 0 ? "exploration-latest-answer" : "exploration-answer")
               ForEach(turn.media.filter { $0.afterParagraph == index + 1 }) { item in
-                ExplorationSettingCard(item: item, work: context.work, session: history.sessionId)
+                ExplorationSettingCard(item: item, work: context.work, session: history?.sessionId ?? "")
               }
             }
           }
-          .accessibilityIdentifier(answerID)
+        }
+        if latest && turn.status == .completed && !turn.followUps.isEmpty {
+          suggestions(turn.followUps)
         }
       }
       if let status = turn.statusLabel {
@@ -500,13 +599,14 @@ private struct ExplorationConversation<Reading: View>: View {
         .buttonStyle(EditorialButtonStyle(fullWidth: false))
         .disabled(busy)
       }
-      if let cards = turn.cards, !cards.isEmpty {
-        VStack(alignment: .leading, spacing: 10) {
-          Label("出处与延伸", systemImage: "books.vertical")
-            .font(.footnote.weight(.semibold)).foregroundStyle(sky)
-          ForEach(cards) { card in sourceCard(card) }
+      if !turn.cards.isEmpty {
+        DisclosureGroup {
+          ForEach(turn.cards) { card in sourceCard(card) }
+        } label: {
+          Label("回看原文（\(turn.cards.count)）", systemImage: "book")
+            .font(.subheadline.weight(.medium)).frame(minHeight: 44)
         }
-        .padding(.top, 4)
+        .tint(sky)
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
@@ -518,7 +618,7 @@ private struct ExplorationConversation<Reading: View>: View {
       if let history, let destination = card.destination(in: context.work, session: history.sessionId) {
         NavigationLink(value: destination) {
           HStack(alignment: .firstTextBaseline) {
-            Text(card.title).font(.subheadline.weight(.semibold))
+            Text(card.displayTitle(in: work)).font(.subheadline.weight(.semibold))
             Spacer(minLength: 4)
             Image(systemName: "arrow.up.right")
               .font(.caption.weight(.semibold)).foregroundStyle(sky).accessibilityHidden(true)
@@ -528,10 +628,13 @@ private struct ExplorationConversation<Reading: View>: View {
         .buttonStyle(.plain)
         .accessibilityIdentifier("exploration-card-" + card.kind)
       } else {
-        Text(card.title).font(.subheadline.weight(.semibold))
+        Text(card.displayTitle(in: work)).font(.subheadline.weight(.semibold))
       }
-      if !card.text.isEmpty { Text(card.text).font(.subheadline).foregroundStyle(starlight) }
-      if !card.source.isEmpty { Text(card.source).font(.caption).foregroundStyle(.secondary) }
+      if !card.text.isEmpty {
+        Text(card.text).font(.subheadline).foregroundStyle(.secondary)
+          .lineLimit(card.destination(in: context.work, session: "") == nil ? nil : 2)
+      }
+      if card.kind == "web" && !card.source.isEmpty { Text(card.source).font(.caption).foregroundStyle(.secondary) }
     }
     .padding(.horizontal, 12).padding(.vertical, 9)
     .frame(maxWidth: .infinity, alignment: .leading)
@@ -544,24 +647,24 @@ private struct ExplorationConversation<Reading: View>: View {
         VStack(alignment: .leading, spacing: 2) {
           Text(issue).font(.footnote).foregroundStyle(coralDanger)
           if attempt == nil {
-            Button("重试") { refresh += 1 }
+            Button("重试") { self.issue = nil; refresh += 1 }
               .buttonStyle(EditorialButtonStyle(fullWidth: false))
           }
         }
       }
-      TextField(context.person.map { "想问\($0)什么？" } ??
-        (context.scene.isEmpty ? "想聊哪段剧情？" : "想问这幕里的什么？"), text: $draft, axis: .vertical)
-        .font(.body)
-        .padding(.horizontal, 3).padding(.vertical, 6)
-        .frame(minHeight: 34)
-        .focused($composerFocused)
-        .lineLimit(1...3)
-        .disabled(busy || attempt != nil)
-        .accessibilityIdentifier("exploration-question")
-      let controls = textSize.isAccessibilitySize
+      let controls = textSize.isAccessibilitySize || attempt != nil
         ? AnyLayout(VStackLayout(alignment: .trailing, spacing: 6))
         : AnyLayout(HStackLayout(alignment: .center, spacing: 8))
       controls {
+        TextField(context.person.map { "想问\($0)什么？" } ??
+          (context.scene.isEmpty ? "想聊哪段剧情？" : "想问这幕里的什么？"), text: $draft, axis: .vertical)
+          .font(.body)
+          .padding(.horizontal, 3).padding(.vertical, 6)
+          .frame(minHeight: 34)
+          .focused($composerFocused)
+          .lineLimit(1...3)
+          .disabled(busy || attempt != nil)
+          .accessibilityIdentifier("exploration-question")
         if let running {
           Button("停止") { perform("/interrupt", ["id": running.id]) }
             .buttonStyle(EditorialButtonStyle(fullWidth: false))
@@ -578,7 +681,7 @@ private struct ExplorationConversation<Reading: View>: View {
           Button {
             ask()
           } label: {
-            Label("发送", systemImage: "arrow.up").labelStyle(.titleAndIcon)
+            Label("发送", systemImage: "arrow.up").labelStyle(.iconOnly)
           }
           .buttonStyle(EditorialButtonStyle(prominent: true, fullWidth: false))
           .disabled(busy || history == nil || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
@@ -610,9 +713,15 @@ private struct ExplorationConversation<Reading: View>: View {
     repeat {
       do {
         let savePosition = !positionSaved && !context.chapter.isEmpty
-        let data = try await shelf.call(context.path + (savePosition ? "/position" : ""),
-          savePosition ? context.position : nil,
-          explorationSession: history?.sessionId ?? selected ?? context.session)
+        let generation = shelf.readerGeneration
+        let data = try await ExplorationRestore.load(
+          session: history?.sessionId ?? selected ?? context.session,
+          savingPosition: savePosition, pendingQuestion: attempt != nil
+        ) { session in
+          guard generation == shelf.readerGeneration, shelf.user != nil else { throw CancellationError() }
+          return try await shelf.call(context.path + (savePosition ? "/position" : ""),
+            savePosition ? context.position : nil, explorationSession: session)
+        }
         try Task.checkCancellation()
         let value = try JSONDecoder().decode(ExplorationHistory.self, from: data)
         let runningID = running?.id
@@ -632,7 +741,18 @@ private struct ExplorationConversation<Reading: View>: View {
         return
       } catch {
         guard !Task.isCancelled else { return }
+        if case AccountError.response(let status, let code, _) = error, (400..<500).contains(status) {
+          if status == 404 {
+            if code == "session_unavailable" {
+              issue = "这段对话打不开了，先把问题留在这里。"
+            } else {
+              issue = context.chapter.isEmpty ? "这部作品暂时还聊不了，稍后再试试。" : "这一段暂时聊不了，可以先回去读。"
+            }
+          } else { issue = error.localizedDescription }
+          return
+        }
         issue = error.localizedDescription
+        guard running != nil else { return }
         do { try await Task.sleep(for: .seconds(5)) } catch { return }
       }
     } while !Task.isCancelled
@@ -666,8 +786,10 @@ private struct ExplorationConversation<Reading: View>: View {
     createId = id
     let chapter = context.chapter.isEmpty ? history?.chapter ?? "" : context.chapter
     let scene = context.chapter.isEmpty ? history?.scene ?? "" : context.scene
+    let owner = shelf.readerGeneration
     Task {
       defer { busy = false }
+      guard owner == shelf.readerGeneration, shelf.user != nil else { return }
       do {
         let data = try await shelf.call(context.path + "/sessions",
           ["id": id, "chapter": chapter, "scene": scene])
@@ -690,8 +812,10 @@ private struct ExplorationConversation<Reading: View>: View {
     guard !busy else { return }
     busy = true
     issue = nil
+    let owner = shelf.readerGeneration
     Task {
       defer { busy = false }
+      guard owner == shelf.readerGeneration, shelf.user != nil else { return }
       do {
         let data = try await shelf.call(context.path + suffix, body,
           explorationSession: history?.sessionId ?? selected ?? context.session)

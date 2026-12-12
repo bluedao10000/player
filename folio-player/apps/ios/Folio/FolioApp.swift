@@ -26,6 +26,7 @@ struct FolioApp: App {
           .tag(section)
         }
       }
+        .environment(\.readerCatalog, catalog.value)
         .environment(shelf).environment(store).tint(sakura).preferredColorScheme(.dark)
         .task(id: catalogAttempt) { await loadCatalog() }
         .task(id: phase) {
@@ -422,7 +423,7 @@ struct MyShelf: View {
         .opacity(signingOut ? 0.5 : 1)
         .disabled(signingOut || deleting)
         .confirmationDialog("退出登录？", isPresented: $confirmSignOut, titleVisibility: .visible) {
-          Button("退出登录", role: .destructive, action: signOut)
+          Button("确认退出", role: .destructive, action: signOut)
           Button("取消", role: .cancel) {}
         } message: {
           Text("退出后将不再同步书架和阅读进度。")

@@ -103,6 +103,18 @@ func TestExplorationMultipleSessions(t *testing.T) {
 		t.Fatalf("new session=%+v", created)
 	}
 	list := request(owner, "GET", "/sessions", nil, 200)
+	logout := httptest.NewRequest("POST", "/api/v1/reader/logout", nil)
+	logout.Header.Set("Authorization", "Bearer "+owner.token)
+	logout.Header.Set("X-Reader-ID", owner.id)
+	res := httptest.NewRecorder()
+	router.ServeHTTP(res, logout)
+	if res.Code != 204 {
+		t.Fatalf("logout: %d", res.Code)
+	}
+	owner = newReader("multi-session-owner@example.invalid")
+	if resumed := request(owner, "GET", "", nil, 200); resumed.SessionID != second {
+		t.Fatalf("different session after sign-in: %+v", resumed)
+	}
 	if list.SessionID != second || len(list.Sessions) != 2 || list.Sessions[1].ID != initial.SessionID {
 		t.Fatalf("session list=%+v", list)
 	}
@@ -115,7 +127,7 @@ func TestExplorationMultipleSessions(t *testing.T) {
 	if own := request(other, "GET", "", nil, 200); own.SessionID == initial.SessionID || len(own.Turns) != 0 {
 		t.Fatalf("unexpected fallback session=%+v", own)
 	}
-	if invalid := request(owner, "POST", "/position"+firstURL, exploreInput{Chapter: "missing-chapter"}, 404); invalid.Code == "session_unavailable" {
+	if invalid := request(owner, "POST", "/position"+firstURL, exploreInput{Chapter: "missing-chapter"}, 404); invalid.Code != "scope_unavailable" {
 		t.Fatal("invalid chapter reported as an unavailable session")
 	}
 	request(other, "POST", "/position"+secondURL, exploreInput{Chapter: "night-courier"}, 404)
@@ -225,6 +237,10 @@ func TestExplorationMultipleSessions(t *testing.T) {
 
 	if _, err := db.Exec(ctx, sqltest.WithdrawExploreWorld); err != nil {
 		t.Fatal(err)
+	}
+	fresh := newReader("fresh-after-withdrawal@example.invalid")
+	if missing := request(fresh, "GET", "", nil, 404); missing.Code != "work_unavailable" {
+		t.Fatalf("missing work confused with an expired session: %+v", missing)
 	}
 	replay := request(owner, "POST", firstURL, one, 200)
 	if len(replay.Turns) != 1 || replay.Chapter != "lighthouse" {
