@@ -24,16 +24,18 @@ export type NavKey = (typeof nav)[number][0]
 function NavLink({
   item,
   active,
+  bottom,
 }: {
   item: (typeof nav)[number]
   active?: NavKey
+  bottom?: boolean
 }) {
   const { t: copy } = useMessages()
   const [key, label, url, icon] = item
   return (
-    <ReaderLink href={url} aria-current={active === key ? 'page' : undefined}>
+    <ReaderLink href={url} title={bottom ? copy(label) : undefined} aria-label={bottom ? copy(label) : undefined} aria-current={active === key ? 'page' : undefined}>
       <Icon name={icon} size={19} />
-      {copy(label)}
+      {bottom ? <span>{copy(key === 'me' ? 'nav.bottomAccount' : label)}</span> : copy(label)}
     </ReaderLink>
   )
 }
@@ -43,7 +45,7 @@ export function BottomNavigation({ active }: { active?: NavKey }) {
   return (
     <nav className="bottom-nav glass" aria-label={copy('nav.mobileNavigation')}>
       {nav.map((item) => (
-        <NavLink key={item[0]} item={item} active={active} />
+        <NavLink key={item[0]} item={item} active={active} bottom />
       ))}
     </nav>
   )

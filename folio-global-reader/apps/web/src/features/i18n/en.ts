@@ -739,6 +739,7 @@ export const en = defineCatalog({
   'page.play.description': "Choose what to do next in the story.",
   'brand.name': 'Folio',
   'nav.home': 'Home',
+  'nav.bottomAccount': 'My account',
   'nav.works': 'Works',
   'nav.characters': 'Characters',
   'nav.stories': 'Stories',

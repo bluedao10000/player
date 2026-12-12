@@ -739,6 +739,7 @@ export const zhCN = defineCatalog({
   'page.play.description': "选择行动，继续故事。",
   'brand.name': 'Folio 时光',
   'nav.home': '首页',
+  'nav.bottomAccount': '我的',
   'nav.works': '作品',
   'nav.characters': '角色',
   'nav.stories': '故事',

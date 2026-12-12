@@ -1529,7 +1529,11 @@
 .wc-center > :is(.wc-opening, .wc-thread, .wc-fan-thread) { grid-area: 2 / 1; }
 .wc-entry { grid-row: 3; }
 @media (max-width: 940px) {
-  .wc-opening { padding: 10px 12px; }
+  .wc-opening { padding-block: 10px; }
+  .wc-opening, .work-chat-shell > main > .reader-source-notice {
+    padding-left: max(var(--s3), env(safe-area-inset-left));
+    padding-right: max(var(--s3), env(safe-area-inset-right));
+  }
   .wc-opening .wc-scene-thumb { height: clamp(68px, 12dvh, 112px); }
   .wc-opening .wc-welcome, .wc-cast-start { margin-bottom: 12px; }
   .wc-opening .wc-welcome { padding-bottom: 10px; }

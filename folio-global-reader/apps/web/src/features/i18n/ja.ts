@@ -739,6 +739,7 @@ export const ja = defineCatalog({
   'page.play.description': "次にどうするか選んで、物語を進めましょう。",
   'brand.name': "Folio",
   'nav.home': "ホーム",
+  'nav.bottomAccount': 'マイページ',
   'nav.works': "作品",
   'nav.characters': "登場人物",
   'nav.stories': "物語",

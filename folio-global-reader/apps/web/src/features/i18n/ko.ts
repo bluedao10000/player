@@ -739,6 +739,7 @@ export const ko = defineCatalog({
   'page.play.description': "다음 행동을 골라 이야기를 이어 가세요.",
   'brand.name': "Folio",
   'nav.home': "홈",
+  'nav.bottomAccount': '내 계정',
   'nav.works': "작품",
   'nav.characters': "등장인물",
   'nav.stories': "이야기",

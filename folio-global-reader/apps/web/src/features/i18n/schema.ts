@@ -740,6 +740,7 @@ export type MessageArgs = {
   'page.play.description': undefined
   'brand.name': undefined
   'nav.home': undefined
+  'nav.bottomAccount': undefined
   'nav.works': undefined
   'nav.characters': undefined
   'nav.stories': undefined
