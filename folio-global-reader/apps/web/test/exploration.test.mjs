@@ -27,9 +27,9 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
   const process = renderToStaticMarkup(createElement(AnswerProcess, { turn: activeTurn }))
   assert.match(process, /role="status"/)
   assert.doesNotMatch(process, /思路与查证|get_context|get_world_knowledge/)
-  assert.equal(renderToStaticMarkup(createElement(AnswerProcess, {
+  assert.match(renderToStaticMarkup(createElement(AnswerProcess, {
     turn: { ...activeTurn, answer: '首字', cards: [{ id: 'source-1' }] },
-  })), '')
+  })), /正在写回答/)
   const work = { slug: 'example-tv', title: '作品名称', edition_label: '电视动画版', href: '/work/example-tv', companion_topics: ['哪个动作最有意思？'] }
   const chapter = { slug: 'first-episode', title: '第一集', href: work.href + '/chapter/first-episode' }
   const scene = { slug: 'scene-one', title: '第一幕', chapter_slug: chapter.slug, place: '广场', text: '场景正文', href: work.href + '/scene/scene-one' }

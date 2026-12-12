@@ -1,15 +1,16 @@
-import { SourceText, ReaderLink, useDisplayHref } from '../global/reader-view'
+import { SourceText, ReaderLink } from '../global/reader-view'
 import type { PublishedLocale } from '../i18n/registry'
 import { messagesFor } from '../i18n/catalog'
 import { useMessages, useReaderView } from '../i18n/provider'
-import { Fragment } from 'react'
+import { createPortal } from 'react-dom'
+import { Fragment, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { AnswerMedia } from './answer-gallery'
 import { ViewportImage } from '../../lib/viewport-image'
 import { useState } from 'react'
 import { assertionLabel, explorationContentHref, explorationResponseLocale, type ExplorationCard, type ExplorationTurn } from '@anime/shared/exploration'
 import { Icon } from '../post/icons'
 import type { IconName } from '../post/icons'
-import { AnswerActionBar, type SourceDrawerItem } from '../../components'
+import { AnswerActionBar } from '../../components'
 import { CitationExcerpt } from './citation-excerpt'
 import './answer-research.css'
 
@@ -71,58 +72,101 @@ function WebPreview({ card }: { card: ExplorationCard }) {
 
 
 
-export function LocalCitations({
-  turn,
-  linkTo,
-  onInspect,
-}: {
+type CitationProps = { card: ExplorationCard; number: number; linkTo: LinkTo }
+
+export function CitationPreview({ card, number, linkTo }: CitationProps) {
+  const { t: copy } = useMessages()
+  const localKinds: Record<string, string> = {
+    character: copy('nav.characters'), person: copy('nav.characters'), scene: copy('research.scene'), relation: copy('research.relationship'),
+    evidence: copy('research.passage'), chapter: copy('research.chapter'), work: copy('research.edition'),
+  }
+  const link = citationLink(card, linkTo)
+  if (!link) return null
+  return <>
+    <small>{copy('workChat.source', { count: number })} · {assertionLabel(card, kind => copy(`labels.${kind}`)) ?? localKinds[card.kind] ?? (card.kind === 'web' ? copy('workChat.web') : copy('research.passage'))}</small>
+    <h3><SourceText>{card.title}</SourceText></h3>
+    {card.text && <blockquote><CitationExcerpt href={card.href} original={card.text}/></blockquote>}
+    <ReaderLink {...link}>{copy(card.kind === 'web' ? 'workChat.openWeb' : 'workChat.jump')}</ReaderLink>
+  </>
+}
+
+export function PreviewButton({ children, content, className, label, title, dialogLabel }: {
+  children: ReactNode; content: (close: () => void) => ReactNode; className: string
+  label: string; title?: string; dialogLabel: string
+}) {
+  const { t: copy } = useMessages()
+  const [open, setOpen] = useState(false)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const dialog = useRef<HTMLDialogElement>(null)
+  useLayoutEffect(() => {
+    const panel = dialog.current
+    const button = trigger.current
+    if (!open || !panel || !button) return
+    panel.showModal()
+    function position() {
+      if (!panel || !button || window.innerWidth <= 940) return
+      const rect = button.getBoundingClientRect()
+      panel.style.setProperty('--preview-left', Math.max(8, Math.min(rect.left, innerWidth - panel.offsetWidth - 8)) + 'px')
+      const top = rect.bottom + 6 + panel.offsetHeight <= innerHeight ? rect.bottom + 6 : rect.top - panel.offsetHeight - 6
+      panel.style.setProperty('--preview-top', Math.max(8, top) + 'px')
+    }
+    position()
+    window.addEventListener('resize', position)
+    window.addEventListener('scroll', position, true)
+    return () => {
+      window.removeEventListener('resize', position)
+      window.removeEventListener('scroll', position, true)
+      panel.close()
+      button.focus({ preventScroll: true })
+    }
+  }, [open])
+  return <><button type="button" className={className} ref={trigger} title={title} aria-haspopup="dialog"
+    aria-label={label} onClick={() => setOpen(true)}>{children}</button>
+    {open && createPortal(<dialog className="wc-citation-preview" ref={dialog} aria-label={dialogLabel}
+      onClose={event => { if (!event.currentTarget.open) setOpen(false) }} onClick={event => {
+        if (event.target !== dialog.current) return
+        const rect = event.currentTarget.getBoundingClientRect()
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) setOpen(false)
+      }}>
+      <button type="button" className="wc-preview-close" onClick={() => setOpen(false)}>{copy('chat.close')}</button>
+      {content(() => setOpen(false))}
+    </dialog>, document.body)}
+  </>
+}
+
+function CitationButton({ card, number, linkTo, children, className }: CitationProps & { children: ReactNode; className: string }) {
+  const { t: copy } = useMessages()
+  const { locale } = useReaderView()
+  return <PreviewButton className={className} title={locale === 'zh' ? card.source || card.title : undefined} label={copy('workChat.source', { count: number }) + (locale === 'zh' ? ' · ' + card.title : '')}
+    dialogLabel={copy('workChat.preview')} content={() => <CitationPreview card={card} number={number} linkTo={linkTo}/>}>{children}</PreviewButton>
+}
+
+export function LocalCitations({ turn, linkTo, onInspect, regenerate, seconds }: {
   turn: ExplorationTurn
   linkTo: LinkTo
   onInspect?: (trigger: HTMLButtonElement) => void
+  regenerate?: () => void
+  seconds?: number
 }) {
   const { t: copy } = useMessages()
-  const display = useDisplayHref()
-  const localKinds: Record<string, string> = {
-    character: copy('nav.characters'), person: copy('nav.characters'), scene: copy('research.scene'), relation: copy('research.relationship'), evidence: copy('research.passage'), chapter: copy('research.chapter'), work: copy('research.edition'),
-  }
-
-  const local = turn.cards?.filter(c => c.kind !== 'web') ?? []
-  const hasResearch = Boolean(turn.research?.length || turn.cards?.length || turn.artifact)
-
-  const sources: SourceDrawerItem[] = local.map(card => {
-    const link = citationLink(card, linkTo)
-    return {
-      id: card.id,
-      badge: assertionLabel(card, kind => copy(`labels.${kind}`)) ?? localKinds[card.kind] ?? copy('research.passage'),
-      title: card.title,
-      excerpt: card.text,
-      localizedExcerpt: card.text && <CitationExcerpt href={card.href} original={card.text} />,
-      href: link && display(link.href),
-      target: link && 'target' in link ? link.target : undefined,
-      rel: link && 'rel' in link ? link.rel : undefined,
-    }
-  })
-
-  return (
-    <AnswerActionBar
-      className="wc-answer-foot"
-      copyText={turn.answer || undefined}
-      sources={sources}
-      trailingIcon={<Icon name="forward" size={12} />}
-      trailingAction={hasResearch && onInspect ? (
-        <button
-          className="wc-open-research"
-          type="button"
-          aria-label={copy('research.viewSourcesForTurn')}
-          onClick={event => onInspect(event.currentTarget)}
-        >
-          <Icon name="compass" size={13} />
-          <span>{turn.cards?.length ? copy('research.viewSourcesTrailing') + turn.cards.length : copy('research.viewSources')}</span>
-          <Icon name="forward" size={11} />
-        </button>
-      ) : undefined}
-    />
-  )
+  const inspect = turn.research?.length || turn.cards?.some(card => card.kind === 'web') || turn.artifact
+  const scope = turn.contextKind ?? (turn.scene ? 'scene' : turn.chapter ? 'chapter' : 'work')
+  return <div className="wc-answer-foot">
+    <div className="wc-source-strip">
+      {turn.cards?.map((card, index) => citationLink(card, linkTo) && <CitationButton key={card.id} card={card}
+        number={index + 1} linkTo={linkTo} className="wc-source-chip"><b>{index + 1}</b><span><SourceText>{card.title}</SourceText></span></CitationButton>)}
+      {Boolean(inspect) && onInspect && <button className="wc-open-research" type="button"
+        aria-label={copy('research.viewSourcesForTurn')} onClick={event => onInspect(event.currentTarget)}>{copy('workChat.records')}</button>}
+    </div>
+    <AnswerActionBar copyText={turn.answer} trailingAction={<>
+      {regenerate && turn.status === 'completed' && <button className="wc-regenerate" type="button" aria-label={copy('workChat.regenerate')} title={copy('workChat.regenerate')} onClick={regenerate}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M20 7v5h-5M4 17v-5h5M5.5 8A7.5 7.5 0 0 1 18 6.5l2 3M4 14.5l2 3A7.5 7.5 0 0 0 18.5 16"/>
+        </svg>
+      </button>}
+      <small className="wc-turn-meta">{{ scene: copy('exploration.thisScene'), chapter: copy('chat.thisEpisode'), work: copy('workChat.work') }[scope]}{seconds !== undefined && ' · ' + seconds.toFixed(1) + 's'}</small>
+    </>}/>
+  </div>
 }
 
 export function CitedWebPages({ turn }: { turn: ExplorationTurn }) {
@@ -169,15 +213,16 @@ export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: Explorat
       const link = source && citationLink(source.card, linkTo)
       if (!source || !link) return []
       return [<sup key={id}>{' '}
-        <ReaderLink {...link} aria-label={copy('research.sourcesTrailing') + source.number + (locale === 'zh' ? ' · ' + source.card.title : '')}>[{source.number}]</ReaderLink>
+        <CitationButton {...source} linkTo={linkTo} className="wc-cite">{source.number}</CitationButton>
       </sup>]
     })
   }
   const liveMedia = Array.isArray(turn.media) ? turn.media : []
-  const paragraph = turn.answer && ((turn.streamVersion === 1 || turn.outcome)
-    ? answerParagraphs(turn.answer).map((text, index) =>
+  const paragraph = turn.answer && ((turn.streamVersion === 1 || turn.outcome || turn.status === 'running')
+    ? answerParagraphs(turn.answer).map((text, index, paragraphs) =>
       <Fragment key={index}>
-        <p className={paragraphClass}><span lang={answerLang}>{text}</span>{paragraphCitations(index + 1)}</p>
+        <p className={paragraphClass} data-streaming={turn.status === 'running' || undefined}
+          data-cursor={turn.status === 'running' && index === paragraphs.length - 1 || undefined}><span lang={answerLang}>{text}</span>{paragraphCitations(index + 1)}</p>
         <AnswerMedia media={liveMedia.filter(item => item?.afterParagraph === index + 1)} linkTo={linkTo}/>
       </Fragment>)
     : <p className={paragraphClass} lang={answerLang}>{turn.answer}</p>)
@@ -231,13 +276,13 @@ export function OutcomeAction({ turn, locked, onRetry }: {
   return turn.status === 'failed' ? <p className="wc-retry">{copy('research.conversationCouldNotBeLoaded')}{' '}<button type="button" disabled={locked} onClick={onRetry}>{copy('research.retry')}</button></p> : null
 }
 
-function searchState(search: WebSearch, turn: ExplorationTurn, locale: PublishedLocale = 'zh') {
+export function searchState(search: WebSearch, turn: ExplorationTurn, locale: PublishedLocale = 'zh') {
   const { t: copy } = messagesFor(locale)
 
   if (search.status === 'searching') return turn.status === 'running' ? copy('research.searching') : copy('research.finished')
   if (search.status === 'failed') return copy('research.searchFailed')
   if (search.status === 'interrupted') return copy('research.stopped')
-  return search.cards.length ? search.cards.length + copy('research.resultsLeading') : copy('research.noResults')
+  return search.cards?.length ? search.cards.length + copy('research.resultsLeading') : copy('research.noResults')
 }
 
 export function ResearchPanel({ turn, linkTo }: { turn: ExplorationTurn; linkTo: LinkTo }) {

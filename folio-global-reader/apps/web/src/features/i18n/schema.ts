@@ -20,8 +20,26 @@ export type MessageArgs = {
   'workChat.scenePlot': undefined
   'workChat.sceneFan': undefined
   'workChat.work': undefined
+  'workChat.back': undefined
+  'workChat.more': undefined
   'workChat.start': undefined
+  'workChat.bottom': undefined
   'workChat.scope': undefined
+  'workChat.readSources': undefined
+  'workChat.localCount': { count: number }
+  'workChat.artifact': undefined
+  'workChat.steps': { count: number }
+  'workChat.cited': { count: number }
+  'workChat.failed': undefined
+  'workChat.writing': undefined
+  'workChat.waiting': undefined
+  'workChat.source': { count: number }
+  'workChat.web': undefined
+  'workChat.openWeb': undefined
+  'workChat.jump': undefined
+  'workChat.preview': undefined
+  'workChat.regenerate': undefined
+  'workChat.records': undefined
   'labels.discussingThisChapter': undefined
   'exploration.discussSuffix': undefined
   'labels.episode': { episode: number }

@@ -527,7 +527,7 @@ test('new answers keep the prose and place streamed media only after its paragra
   assert.doesNotMatch(render(first), /阿澪/)
   const answer = '灯亮了。\r\n继续。\r\n\u0085\u2003\r\n她走进邮局。'
   const prose = render({ ...initial, answer })
-  assert.equal(prose, '<p><span lang="zh-CN">灯亮了。\n继续。</span></p><p><span lang="zh-CN">她走进邮局。</span></p>')
+  assert.equal(prose, '<p data-streaming="true"><span lang="zh-CN">灯亮了。\n继续。</span></p><p data-streaming="true" data-cursor="true"><span lang="zh-CN">她走进邮局。</span></p>')
   const complete = render({ ...first, answer, media: [null, media] })
   assert.ok(complete.startsWith(prose))
   assert.match(complete, /她走进邮局。.*阿澪/)

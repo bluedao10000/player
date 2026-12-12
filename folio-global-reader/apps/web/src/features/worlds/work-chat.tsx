@@ -8,20 +8,19 @@ import { chapterFormat } from '../i18n/reader-labels'
 import { chapterLabelDetails, worldScene, type WorldOverview, type ChapterCard, type SceneCard, type SceneDetail } from '@anime/shared/knowledge'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { brandMark } from '../../lib/brand'
-import { latestCompletedExplorationTurn, explorationPosition, explorationResponseLocale, type ExplorationPosition, type ExplorationQuestion, type ExplorationTurn } from '@anime/shared/exploration'
+import { explorationPosition, explorationResponseLocale, type ExplorationPosition, type ExplorationQuestion, type ExplorationTurn } from '@anime/shared/exploration'
 import { ReadingStatistics } from '../analytics/preferences'
 import { Layout } from '../post/design'
 import { Icon } from '../post/icons'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerControls } from './chat-composer'
 import { starterTopics, readableChapters, scopeOf, storyOpening } from './work-chat-data'
-import { AnswerContent, CitedWebPages, LocalCitations, OutcomeAction, ResearchPanel } from './answer-research'
+import { AnswerContent, LocalCitations, OutcomeAction, ResearchPanel } from './answer-research'
 import { AnswerProcess } from './answer-process'
 import { AnswerGallery } from './answer-gallery'
 import { GlideMenu, TopicDock } from '../../components'
 import { CompanionChapterLabel, StoryClues, WorkInfo } from './work-chat-panels'
 
-
-type Sheet = 'work' | 'research' | 'clues' | 'setting'
+type Sheet = 'work' | 'research' | 'clues' | 'setting' | 'more'
 type Props = {
   world: WorldOverview
   turns: ExplorationTurn[]
@@ -65,7 +64,7 @@ export function WorkChat({
   const { locale } = view
   const display = useDisplayHref()
   const { t: copy } = useMessages()
-  const sheetLabels = { work: copy('chat.chaptersAndConversations'), research: copy('chat.sourcesAndEvidence'), clues: copy('chat.storyClues'), setting: copy('landing.setting') }
+  const sheetLabels = { more: copy('workChat.more'), work: copy('chat.chaptersAndConversations'), research: copy('chat.sourcesAndEvidence'), clues: copy('chat.storyClues'), setting: copy('landing.setting') }
 
   const { work } = world
   const orderedChapters = readableChapters(world)
@@ -110,7 +109,8 @@ export function WorkChat({
   const form = useRef<HTMLFormElement>(null)
   const followEnd = useRef(true)
   const lastAnswer = turns.at(-1)
-  const lastCompleted = latestCompletedExplorationTurn(turns)
+  const [showBottom, setShowBottom] = useState(false)
+  const [durations, setDurations] = useState<Record<string, number>>({})
   const completedId = lastAnswer?.status === 'completed' ? lastAnswer.id : undefined
   const latestId = optimistic?.id ?? turns.at(-1)?.id
   const panelTurn = turns.find(turn => turn.id === selectedTurnId)
@@ -130,7 +130,7 @@ export function WorkChat({
   }, [work.slug, work.work_id, work.revision, chapter?.slug, sceneSlug, view, world._i18n?.release])
   const scenePage = detail && sameRelease(world, detail) && matchesWorkScene(work, chapter, scene, detail) ? detail : undefined
   const coverage = pageCoverage(sessionPending || scene || readerPosition.scene ? narrowCoverage(world, scenePage) : world)
-  const followUps = lastCompleted?.followUps ?? []
+  const followUps = lastAnswer?.status === 'completed' && !optimistic ? lastAnswer.followUps ?? [] : []
   const { error, setDraft } = controls
   const locked = controls.mode !== 'ready' || controls.busy
   const setting = world.reader_intro?.setting || world.world_setting
@@ -188,6 +188,7 @@ export function WorkChat({
 
   useLayoutEffect(() => {
     followEnd.current = true
+    setShowBottom(false)
     const pane = thread.current
     if (pane) pane.scrollTop = pane.scrollHeight
   }, [sessionId, latestId])
@@ -206,10 +207,13 @@ export function WorkChat({
     const log = pane?.firstElementChild
     if (!pane || !log) return
     const rememberPosition = () => {
-      followEnd.current = pane.scrollHeight - pane.clientHeight - pane.scrollTop < 80
+      const distance = pane.scrollHeight - pane.clientHeight - pane.scrollTop
+      followEnd.current = distance < 80
+      setShowBottom(!followEnd.current && distance > pane.clientHeight)
     }
     const observer = new ResizeObserver(() => {
       if (followEnd.current) pane.scrollTop = pane.scrollHeight
+      rememberPosition()
     })
     observer.observe(log, { box: 'border-box' })
     observer.observe(pane)
@@ -256,7 +260,7 @@ export function WorkChat({
     openingCharacters={opening.characterSlugs} overviewHref={overviewHref} linkTo={linkTo}/>
   const sources = panelTurn && <ResearchPanel key={panelTurn.id} turn={panelTurn} linkTo={linkTo}/>
   const historyTitle = activeSessionTitle || turns[0]?.question || optimistic?.question
-  const tabTitle = historyTitle || work.title
+  const tabTitle = historyTitle || copy('chat.newConversation')
 
   return <div className="work-chat-shell" ref={shell}><Layout active="works" coverage={coverage}><div className="wc-layout" data-right-open={rightOpen ? 'true' : 'false'}>
     <div className="wc-left">
@@ -289,6 +293,14 @@ export function WorkChat({
 
     <section className={hasMessages ? "wc-center" : "wc-center wc-empty"} aria-label={copy('chat.storiesInThisWork')}>
       <div className="wc-center-bar">
+        <div className="wc-mobile-bar">
+          <ReaderLink href={work.href} aria-label={copy('workChat.back')}><Icon name="left" size={18}/></ReaderLink>
+          <button type="button" className="wc-mobile-title" aria-haspopup="dialog" onClick={() => show('work')}>
+            <small><FieldText owner={work} field="title">{work.title}</FieldText></small><strong>{historyTitle ? <SourceText lang="">{historyTitle}</SourceText> : tabTitle}</strong>
+          </button>
+          {onNewChat && <button type="button" aria-label={copy('chat.newConversation')} disabled={locked} onClick={onNewChat}>＋</button>}
+          <button type="button" aria-label={copy('workChat.more')} aria-haspopup="dialog" onClick={() => show('more')}>⋯</button>
+        </div>
         <div className="wc-center-tabs">
           <span className="wc-tab" title={locale === 'zh' ? tabTitle : undefined}>
             <span>{historyTitle ? <SourceText lang="">{historyTitle}</SourceText> : <FieldText owner={work} field="title">{work.title}</FieldText>}</span>
@@ -332,7 +344,8 @@ export function WorkChat({
           {turns.map(turn => {
             return <article className="wc-turn" key={turn.id}>
               <p className="wc-user" aria-label={copy('chat.yourQuestion')}><SourceText lang="">{turn.question}</SourceText></p>
-              <AnswerProcess turn={turn}/>
+              <AnswerProcess turn={turn} onSettled={seconds => setDurations(previous =>
+                previous[turn.id] === seconds ? previous : { ...previous, [turn.id]: seconds })}/>
               {!turn.answer && (Boolean(turn.research?.length || turn.cards?.length) || turn.artifact) && (
                 <button className="wc-open-research" type="button"
                   aria-label={locale === 'zh' ? copy('chat.viewSourcesFor') + turn.question : copy('chat.viewSources')} onClick={event => inspectTurn(turn, event.currentTarget)}>
@@ -343,11 +356,11 @@ export function WorkChat({
               {turn.answer && (
                 <div className="wc-answer">
                   <AnswerContent turn={turn} linkTo={linkTo}/>
-                  {!turn.streamVersion && !turn.outcome && <AnswerGallery world={world} turn={turn} linkTo={linkTo}/>}
-                  <CitedWebPages turn={turn}/>
-                  {(!turn.streamVersion || turn.status !== 'running') &&
-                    <LocalCitations turn={turn} linkTo={linkTo} onInspect={trigger => inspectTurn(turn, trigger)}/>}
-                  {followUps.length > 0 && turn.id === lastCompleted?.id && (
+                  {!turn.streamVersion && !turn.outcome && turn.media === undefined && <AnswerGallery world={world} turn={turn} linkTo={linkTo}/>}
+                  {turn.status !== 'running' &&
+                    <LocalCitations turn={turn} linkTo={linkTo} seconds={durations[turn.id]}
+                      regenerate={locked ? undefined : () => retry(turn)} onInspect={trigger => inspectTurn(turn, trigger)}/>}
+                  {followUps.length > 0 && turn.id === lastAnswer?.id && (
                     <nav className="wc-follow" aria-label={copy('chat.keepChatting')}>
                       <small>{copy('chat.keepChatting')}</small>
                       <GlideMenu className="wc-follow-list">
@@ -413,8 +426,15 @@ export function WorkChat({
       </div>}
 
       <div className="wc-entry">
+        {hasMessages && showBottom && <button type="button" className="wc-to-bottom" aria-label={copy('workChat.bottom')} onClick={() => {
+          if (thread.current) thread.current.scrollTop = thread.current.scrollHeight
+          followEnd.current = true
+          setShowBottom(false)
+          thread.current?.focus({ preventScroll: true })
+        }}>↓</button>}
         {hasMessages && suggestions.length > 0 && (
           <TopicDock
+            showStrip={followUps.length === 0}
             groups={topicDockGroups}
             open={topicsOpen}
             onOpenChange={setTopicsOpen}
@@ -474,6 +494,11 @@ export function WorkChat({
       onClose={() => { setSheet(null); if (sheet === 'research') returnToStory() }} onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>
       <div className="wc-sheet-inner"><div className="wc-sheet-head"><b>{sheet && sheetLabels[sheet]}</b><button onClick={() => dialog.current?.close()}>{copy('chat.close')}</button></div>
         {sheet === 'work' && <>{navigation}{info}</>}{sheet === 'clues' && clues}{sheet === 'research' && sources}
+        {sheet === 'more' && <div className="wc-more-list"><LanguageSwitcher/>
+          <button type="button" onClick={() => show('work')}>{copy('chat.directory')}</button>
+          <button type="button" onClick={() => show('clues')}>{copy('chat.overview')}</button>
+          {positionHref && <ReaderLink href={positionHref}>{copy('chat.keepReading')}</ReaderLink>}
+        </div>}
         {sheet === 'setting' && <p id="world-setting"><FieldText owner={world.reader_intro?.setting ? world.reader_intro : world} field={world.reader_intro?.setting ? "setting" : "world_setting"}>{setting}</FieldText></p>}
 
       </div>

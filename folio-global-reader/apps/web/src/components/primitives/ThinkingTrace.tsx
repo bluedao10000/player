@@ -1,5 +1,5 @@
 import { useMessages } from '../../features/i18n/provider'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import { Chip } from '../atoms/Chip'
 import { PixelLoader } from '../atoms/PixelLoader'
 import { ShimmerText } from '../atoms/ShimmerText'
@@ -9,6 +9,8 @@ import { Collapsible } from './Collapsible'
 export type TraceStepItem = {
   key: string | number
   title: string
+  titleContent?: React.ReactNode
+  detailContent?: React.ReactNode
   detail: string
   kind?: 'local' | 'web' | 'warn'
   active?: boolean
@@ -31,6 +33,7 @@ export type TraceNote = {
 export type ThinkingTraceProps = {
   running: boolean
   liveLabel: string
+  onSettled?: (seconds: number) => void
   runningTag?: string
   summaryParts: string[]
   steps: TraceStepItem[]
@@ -83,6 +86,7 @@ export function ThinkingTrace({
   running,
   liveLabel,
   runningTag,
+  onSettled,
   summaryParts,
   steps,
   webLinks = [],
@@ -108,11 +112,17 @@ export function ThinkingTrace({
     }
     if (wasRunning.current) {
       wasRunning.current = false
+      setManualExpanded(null)
       const settle = window.setTimeout(() => setAutoExpanded(false), 460)
       return () => window.clearTimeout(settle)
     }
     setAutoExpanded(false)
   }, [running])
+
+  const reportDuration = useEffectEvent((seconds: number) => onSettled?.(seconds))
+  useEffect(() => {
+    if (settledSeconds !== null) reportDuration(settledSeconds)
+  }, [settledSeconds])
 
   const expanded = manualExpanded ?? autoExpanded
 
@@ -146,7 +156,7 @@ export function ThinkingTrace({
             <>
               <ShimmerText>{liveLabel}</ShimmerText>
               {runningTag && <span className="ui-trace-meta-tag">{runningTag}</span>}
-              {elapsed >= 0.2 && <span className="ui-trace-elapsed">{elapsed.toFixed(1)}s</span>}
+              {elapsed >= 0.2 && <span aria-hidden="true" className="ui-trace-elapsed">{elapsed.toFixed(1)}s</span>}
             </>
           ) : (
             <span className="ui-trace-done-label">{doneSummary}</span>
@@ -192,8 +202,8 @@ export function ThinkingTrace({
                     >
                       <StepBadge active={isActive} web={step.kind === 'web'} failed={Boolean(step.failed)} />
                       <span className="ui-trace-step-body">
-                        <strong>{step.title}</strong>
-                        <Chip tone={chipTone}>{step.detail}</Chip>
+                        <strong>{step.titleContent ?? step.title}</strong>
+                        <Chip tone={chipTone}>{step.detailContent ?? step.detail}</Chip>
                       </span>
                     </li>
                   )

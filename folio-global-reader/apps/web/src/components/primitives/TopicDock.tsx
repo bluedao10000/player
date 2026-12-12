@@ -22,6 +22,7 @@ export type TopicDockProps<T = unknown> = {
   onOpenChange: (open: boolean) => void
   onSelect: (item: TopicDockItem<T>) => void
   disabled?: boolean
+  showStrip?: boolean
   stripCount?: number
   moreLabel?: string
   stripAriaLabel?: string
@@ -37,6 +38,7 @@ export function TopicDock<T = unknown>({
   onOpenChange,
   onSelect,
   disabled = false,
+  showStrip = true,
   stripCount = 3,
   moreLabel: providedMoreLabel,
   stripAriaLabel: providedStripAriaLabel,
@@ -141,7 +143,7 @@ export function TopicDock<T = unknown>({
         </div>
       )}
 
-      <div className="ui-topic-strip" aria-label={stripAriaLabel}>
+      {showStrip && <div className="ui-topic-strip" aria-label={stripAriaLabel}>
         <div className="ui-topic-pills">
           {quickItems.map((item, idx) => (
             <button
@@ -198,7 +200,7 @@ export function TopicDock<T = unknown>({
             </svg>
           </button>
         </div>
-      </div>
+      </div>}
     </div>
   )
 }
