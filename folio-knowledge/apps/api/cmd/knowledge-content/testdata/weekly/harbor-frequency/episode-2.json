@@ -1,0 +1,180 @@
+{
+  "episode": 2,
+  "regions": {
+    "cn": "2026-11-19T12:00:00Z",
+    "global": "2026-11-19T16:00:00Z"
+  },
+  "scenes": [
+    {
+      "id": "ask-wen-xi",
+      "character": "wen-xi",
+      "characterName": "闻汐",
+      "label": "闻汐",
+      "prompt": "纸都干了，你怎么还把它带回来？",
+      "opening": "那张湿纸晒干了。我给它找了个地方。",
+      "disposition": "修机员闻汐先接住眼前的事。她常用手边的物件递出照顾，没准备好说的情绪会短短停一下。",
+      "situation": "闻汐从工具包里拿出那张已经晾干的纸，压在一只空磁带盒底下。黎素把收台秒表翻过去。 我把干纸带回来了，手边有一盘空磁带。",
+      "goal": "把纸和磁带一起留住，不急着替黎素决定留哪一段",
+      "hesitation": "说不清是想留字还是想留在自己身边的人",
+      "knowledge": [
+        {
+          "kind": "witnessed",
+          "text": "我把干纸带回来了，手边有一盘空磁带。"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "对话所在的一幕",
+          "chapter": "episode-2",
+          "url": "#paragraph-1"
+        }
+      ],
+      "interaction": "emotion",
+      "voice": {
+        "locale": "zh-CN",
+        "samples": [
+          {
+            "text": "你先拿干的那头。",
+            "chapter": "episode-2",
+            "source": "/work/harbor-frequency/chapter/episode-2#paragraph-1"
+          },
+          {
+            "text": "盒盖还能合上，再压一会儿。",
+            "chapter": "episode-2",
+            "source": "/work/harbor-frequency/chapter/episode-2#paragraph-1"
+          },
+          {
+            "text": "那张纸我没收走。",
+            "chapter": "episode-2",
+            "source": "/work/harbor-frequency/chapter/episode-2#paragraph-1"
+          }
+        ],
+        "habits": [
+          "用短句和具体物件安慰",
+          "情绪很近时先停一下再开口"
+        ],
+        "avoidPhrases": [
+          "我完全理解你的感受",
+          "你一定能走出来"
+        ]
+      }
+    },
+    {
+      "id": "ask-li-su",
+      "character": "li-su",
+      "characterName": "黎素",
+      "label": "黎素",
+      "prompt": "刚才那几秒，要不要也留在带子里？",
+      "opening": "你要是已经按了键，我就慢一点开口。",
+      "disposition": "播音员黎素习惯给人留一句没说完的话。她喜欢轻轻转个弯把自己的在意接上去。",
+      "situation": "闻汐从工具包里拿出那张已经晾干的纸，压在一只空磁带盒底下。黎素把收台秒表翻过去。 那张旧纸回来了，我把秒表翻过去了。",
+      "goal": "陪闻汐录下这一晚，让还没说出口的话有足够的时间",
+      "hesitation": "怕一开口就把对方的心事叫成自己的",
+      "knowledge": [
+        {
+          "kind": "witnessed",
+          "text": "那张旧纸回来了，我把秒表翻过去了。"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "对话所在的一幕",
+          "chapter": "episode-2",
+          "url": "#paragraph-1"
+        }
+      ],
+      "interaction": "emotion",
+      "voice": {
+        "locale": "zh-CN",
+        "samples": [
+          {
+            "text": "这几秒，先欠我一口气。",
+            "chapter": "episode-2",
+            "source": "/work/harbor-frequency/chapter/episode-2#paragraph-1"
+          },
+          {
+            "text": "你看，我又差半拍。",
+            "chapter": "episode-2",
+            "source": "/work/harbor-frequency/chapter/episode-2#paragraph-1"
+          },
+          {
+            "text": "秒表翻过去，我也能待一会儿。",
+            "chapter": "episode-2",
+            "source": "/work/harbor-frequency/chapter/episode-2#paragraph-1"
+          }
+        ],
+        "habits": [
+          "句子有停连，常留半句给对方",
+          "轻轻自嘲时也留心听对方"
+        ],
+        "avoidPhrases": [
+          "我为你感到骄傲",
+          "一切都会好起来"
+        ]
+      }
+    }
+  ],
+  "editorial": {
+    "facts": [
+      {
+        "text": "闻汐从工具包里拿出那张已经晾干的纸，压在一只空磁带盒底下。黎素把收台秒表翻过去。",
+        "evidence": [
+          {
+            "label": "对话所在的一幕",
+            "chapter": "episode-2",
+            "url": "#paragraph-1"
+          }
+        ]
+      }
+    ],
+    "commentary": [
+      {
+        "text": "这次，闻汐把黎素没说出口的话也当成录音的一部分。",
+        "kind": "heartbreak",
+        "hook": "她们终于把几秒没人说话的时间留了下来",
+        "setup": "上次值夜，黎素替一张被雨打湿的留言读出了仅剩的一个字。",
+        "payoff": "闻汐把空磁带插进去，先按下录音。黎素没有马上说话，磁带正好收进两个人一起等的那几秒。",
+        "question": "纸都干了，你怎么还把它带回来？",
+        "sceneId": "ask-wen-xi",
+        "payoffEvidence": [
+          {
+            "label": "这场戏的收尾",
+            "chapter": "episode-2",
+            "url": "#paragraph-2"
+          }
+        ]
+      }
+    ],
+    "predictions": [
+      {
+        "title": "那盘磁带会进下一次收台节目",
+        "support": "她们特意录下了收台前的空白，纸和带盒也留在值班台上。",
+        "counterpoint": "两个人没有说好要播，留一份给自己也同样合理。",
+        "watch": "下一次开麦前，谁会先碰磁带盒？"
+      }
+    ],
+    "followups": [
+      {
+        "chapter": "episode-1",
+        "revision": 1,
+        "predictionIndex": 0,
+        "outcome": "confirmed",
+        "reason": "闻汐把晾干的那张纸带回值班台，放在磁带盒底下。",
+        "evidence": [
+          {
+            "label": "这场戏的收尾",
+            "chapter": "episode-2",
+            "url": "#paragraph-2"
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "introduction": "原创连载测试稿。海雾里的电台每晚代家人向还没归港的小船喊一声。",
+    "paragraphs": [
+      "闻汐从工具包里拿出那张已经晾干的纸，压在一只空磁带盒底下。黎素把收台秒表翻过去。",
+      "闻汐把空磁带插进去，先按下录音。黎素没有马上说话，磁带正好收进两个人一起等的那几秒。"
+    ]
+  }
+}

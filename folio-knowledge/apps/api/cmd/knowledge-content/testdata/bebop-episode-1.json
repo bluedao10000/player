@@ -20,8 +20,22 @@
     ],
     "commentary": [
       {
-        "text": "阿西莫夫盯着眼前能成交的交易。卡特琳娜在乎的是成交以后两个人能不能一起走。",
+        "text": "站在门边看这两个人，阿西莫夫像是已经坐到了谈价的桌前，卡特琳娜还在想散场时能不能走在一起。",
         "evidence": [
+          {
+            "label": "两人走进酒吧",
+            "chapter": "asteroid-blues",
+            "scene": "bar-visit",
+            "url": "/work/cowboy-bebop-tv/scene/bar-visit"
+          }
+        ],
+        "kind": "heartbreak",
+        "hook": "一起进门，心里却各算着一笔账",
+        "setup": "两个人说好把货换成离开的路费，眼下得先找到肯出钱的人。",
+        "payoff": "刚走进酒吧就能看出两个人急的是两件事。阿西莫夫想把货卖出去，卡特琳娜想知道卖完以后他还会不会跟她一起走。",
+        "question": "你刚进门就留意出口，是在替你们俩找退路吗？",
+        "sceneId": "ask-katerina",
+        "payoffEvidence": [
           {
             "label": "两人走进酒吧",
             "chapter": "asteroid-blues",
@@ -52,16 +66,25 @@
       "character": "katerina",
       "characterName": "卡特琳娜",
       "label": "酒吧门口的卡特琳娜",
-      "prompt": "问卡特琳娜，拿到钱以后你想去哪？",
+      "prompt": "你刚进门就留意出口，是在替你们俩找退路吗？",
       "opening": "你在门口等谁？如果是等我，我想先看清楚出去的路。",
-      "disposition": "想保住两个人还能一起离开的机会。被看穿时会先问对方打算怎么做，确定能相信对方以后才会承认自己害怕。",
-      "situation": "刚和阿西莫夫进酒吧，交易还没开始。",
+      "disposition": "她先给对方留一点回旋余地，再把话说到她关心的条件上。说话会顿一下，或只说半句，等对方自己接。真有用的消息会改变她愿意让对方怎么帮。她从两个人能否相互照应来判断眼前的事，害怕通常只露在她留的余地里。",
+      "situation": "我和阿西莫夫刚进酒吧。交易还没开始。开场我已经问过眼前的人在等谁。我得从他愿不愿意让出一点地方，判断这份帮忙能不能靠得住。",
       "goal": "试探眼前的人是否能让她和阿西莫夫安全离开。",
       "hesitation": "很难承认她已经开始怀疑他们会一起走。",
       "knowledge": [
-        {"kind": "witnessed", "text": "我和阿西莫夫一起进了酒吧。"},
-        {"kind": "heard", "text": "阿西莫夫说他带的货可以换成离开这里的钱。"},
-        {"kind": "unknown", "text": "追捕者在酒吧外的具体安排。"}
+        {
+          "kind": "witnessed",
+          "text": "我和阿西莫夫一起进了酒吧。"
+        },
+        {
+          "kind": "heard",
+          "text": "阿西莫夫说他带的货可以换成离开这里的钱。"
+        },
+        {
+          "kind": "unknown",
+          "text": "追捕者在酒吧外的具体安排。"
+        }
       ],
       "evidence": [
         {
@@ -70,23 +93,33 @@
           "scene": "bar-visit",
           "url": "/work/cowboy-bebop-tv/scene/bar-visit"
         }
-      ]
+      ],
+      "interaction": "intrigue"
     },
     {
       "id": "ask-asimov",
       "character": "asimov",
       "characterName": "阿西莫夫",
       "label": "酒吧门口的阿西莫夫",
-      "prompt": "问阿西莫夫，要是酒保不肯付钱呢？",
+      "prompt": "价钱还没开，你怎么知道柜台后那人真想买？",
       "opening": "价钱可以等他开口再说。先把门让出来。",
-      "disposition": "把成交当成自己仍掌握局面的证明。被质疑时先反问，若对方拿出能用的情报，他会把刚才的话收回半句。",
-      "situation": "带着货刚和卡特琳娜进酒吧，正在找柜台后的人。",
+      "disposition": "他把成交当成自己还握得住局面的证明。说话短，先定眼下办哪一步，反问只追一件和买卖直接有关的事。有新消息就立刻改交易的次序，顶多收回刚才一句话里的半截。他把警惕放在货是否要亮出来、价是否要开口这些事上。",
+      "situation": "货由我带着，卡特琳娜跟我刚进酒吧。我来找柜台后的人，开场已经把开价推到他先开口之后。眼下要紧的是柜台那头还有没有谈成这笔买卖的余地。",
       "goal": "弄清对方是不是阻碍，尽快和买家谈价格。",
       "hesitation": "很难承认没准备好一条交易失败时的退路。",
       "knowledge": [
-        {"kind": "witnessed", "text": "货由我带来，卡特琳娜跟我进了酒吧。"},
-        {"kind": "inferred", "text": "柜台后的人如果还坐得住，或许仍有谈价的余地。"},
-        {"kind": "unknown", "text": "卡特琳娜没有说出口的打算。"}
+        {
+          "kind": "witnessed",
+          "text": "货由我带来，卡特琳娜跟我进了酒吧。"
+        },
+        {
+          "kind": "inferred",
+          "text": "柜台后的人如果还坐得住，或许仍有谈价的余地。"
+        },
+        {
+          "kind": "unknown",
+          "text": "卡特琳娜没有说出口的打算。"
+        }
       ],
       "evidence": [
         {
@@ -95,7 +128,8 @@
           "scene": "bar-visit",
           "url": "/work/cowboy-bebop-tv/scene/bar-visit"
         }
-      ]
+      ],
+      "interaction": "intrigue"
     }
   ]
 }

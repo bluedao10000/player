@@ -87,6 +87,29 @@ with closing(LocalTLS(site, https_port, context=context)) as conn:
 # Anonymous weekly data can cross the edge. Unpublished role notes have no gateway route.
 assert https(site, "/api/v1/knowledge/weekly-updates?region=cn")[0] == 200
 assert https(site, "/api/v1/knowledge/worlds/tidepost/episodes/night-courier/roleplay")[0] == 404
+progress = {
+    "/weekly-follows": {"works": ["tidepost"]},
+    "/roleplay/tidepost/night-courier/guess": {"guess": {"revision": 1, "predictionIndex": 0}, "closed": False},
+    "/roleplay/tidepost/night-courier/reveal": {"items": []},
+}
+progress_headers = {
+    "Cookie": "folio_reader=" + "a" * 64,
+    "X-Reader-ID": event_session,
+    "Content-Type": "application/json",
+    "Origin": "https://" + site,
+}
+for private, expected in progress.items():
+    via_gateway = "/reader-auth" + private
+    assert https(site, via_gateway)[0] == 401
+    assert https(site, "/api/v1/reader" + private, headers=progress_headers)[0] == 404
+    status, headers, body = https(site, via_gateway, headers=progress_headers)
+    assert status == 200 and headers["cache-control"] == "private, no-store" and json.loads(body) == expected
+for private, payload, expected in (
+    ("/weekly-follows", {"work": "tidepost", "following": True}, progress["/weekly-follows"]),
+    ("/roleplay/tidepost/night-courier/guess", {"revision": 1, "predictionIndex": 0}, {"guess": {"revision": 1, "predictionIndex": 0}}),
+):
+    status, headers, body = https(site, "/reader-auth" + private, "POST", json.dumps(payload), progress_headers)
+    assert status == 200 and headers["cache-control"] == "private, no-store" and json.loads(body) == expected
 
 # A private digest is unresolvable even when its UUID has a signed URL.
 status, _, body = admin("/v1/assets/upload?name=scene.png", "POST", sample, "image/png")

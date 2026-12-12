@@ -19,7 +19,7 @@ SELECT jsonb_build_object('id',r.id,'email',r.email,'pending',r.import_choice IS
  'positions',COALESCE((SELECT jsonb_agg(jsonb_build_object('href',href,'title',title,'work',work,'percent',percent,'anchor',anchor,
  'excerpt',excerpt,'recordedAt',recorded_at,'titleLang',title_lang,'workLang',work_lang,'excerptLang',excerpt_lang)
  ORDER BY recorded_at DESC,href) FROM reader_positions WHERE reader_id=r.id),'[]'))
- FROM reader_identities r JOIN reader_memberships m ON m.reader_id=r.id WHERE r.id=$1
+ FROM reader_identities r JOIN reader_memberships m ON m.reader_id=r.id WHERE r.id=$1 AND NOT r.is_guest AND r.deleted_at IS NULL
 
 -- name: ChooseImport
 UPDATE reader_identities SET import_choice=$2 WHERE id=$1 AND import_choice IS NULL
@@ -33,7 +33,7 @@ SELECT jsonb_build_object('id',r.id,'email',r.email,'pending',r.import_choice IS
  'positions',COALESCE((SELECT jsonb_agg(jsonb_build_object('href',href,'title',title,'work',work,'percent',percent,'anchor',anchor,
  'excerpt',excerpt,'recordedAt',recorded_at,'titleLang',title_lang,'workLang',work_lang,'excerptLang',excerpt_lang)
  ORDER BY recorded_at DESC,href) FROM reader_positions WHERE reader_id=r.id),'[]'))
- FROM reader_identities r JOIN global_reader_memberships m ON m.reader_id=r.id WHERE r.id=$1 AND m.chain_id=$2
+ FROM reader_identities r JOIN global_reader_memberships m ON m.reader_id=r.id WHERE r.id=$1 AND NOT r.is_guest AND r.deleted_at IS NULL AND m.chain_id=$2
 
 -- name: SaveGlobalBookmark
 INSERT INTO reader_bookmarks(reader_id,href,title,work,recorded_at)

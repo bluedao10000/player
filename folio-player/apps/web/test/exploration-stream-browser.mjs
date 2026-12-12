@@ -5,7 +5,7 @@ import { createServer } from 'vite'
 
 const api = process.env.KNOWLEDGE_API_URL
 const token = process.env.FOLIO_TEST_READER_TOKEN
-assert.ok(api && token)
+assert.ok(api && token !== undefined)
 const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), server: { port: 0, ws: false } })
 let browser
 try {
@@ -13,7 +13,7 @@ try {
   const url = new URL('http://127.0.0.1:' + vite.httpServer.address().port)
   browser = await chromium.launch()
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
-  await context.addCookies([{ name: 'folio_reader', value: token, url: url.href }])
+  if (token) await context.addCookies([{ name: 'folio_reader', value: token, url: url.href }])
   const page = await context.newPage()
   page.setDefaultTimeout(10000)
   const base = '/reader-auth/exploration/tidepost'
@@ -31,8 +31,8 @@ try {
   }
 
   await page.goto(new URL('/work/tidepost?explore=1', url).href)
-  await page.waitForURL(u => u.searchParams.has('session'))
-  const session = new URL(page.url()).searchParams.get('session')
+  if (token) await page.waitForURL(u => u.searchParams.has('session'))
+  else await page.getByText('登录后就能保存对话，下次接着聊。').waitFor()
   const connected = page.waitForResponse(r => isEvents(new URL(r.url())) && r.ok())
   let sessionPolls = 0
   const countSessionPoll = request => {
@@ -40,6 +40,8 @@ try {
   }
   await ask('灯是谁点亮的？')
   assert.match((await connected).headers()['content-type'], /^text\/event-stream/)
+  await page.waitForURL(u => u.searchParams.has('session'))
+  const session = new URL(page.url()).searchParams.get('session')
   const waiter = page.getByText('正在翻小本本对这段剧情…', { exact: true }).first()
   await waiter.waitFor()
   await release('preview')

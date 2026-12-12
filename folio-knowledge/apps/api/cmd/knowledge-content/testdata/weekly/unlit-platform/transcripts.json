@@ -1,0 +1,127 @@
+{
+  "title": "The Unlit Platform",
+  "origin": "original-local-fixture",
+  "locale": "en",
+  "cast": [
+    {
+      "id": "june-keene",
+      "name": "June Keene",
+      "description": "June keeps her language ordered like a shift handover. Verifiable details earn the next instruction; pressure makes her less forthcoming."
+    },
+    {
+      "id": "ellis-vale",
+      "name": "Ellis Vale",
+      "description": "Ellis is courteous and exact. A reader who spots an inconsistency gets a narrowly worded concession."
+    }
+  ],
+  "episodes": {
+    "episode-1": {
+      "onRecordBeforeChat": [
+        {
+          "character": "june-keene",
+          "source": "/work/unlit-platform/chapter/episode-1#paragraph-1",
+          "text": "Put the sheet flat."
+        },
+        {
+          "character": "june-keene",
+          "source": "/work/unlit-platform/chapter/episode-1#paragraph-1",
+          "text": "Call the minute before you sign."
+        },
+        {
+          "character": "june-keene",
+          "source": "/work/unlit-platform/chapter/episode-1#paragraph-1",
+          "text": "Hold the door till the bell."
+        },
+        {
+          "character": "ellis-vale",
+          "source": "/work/unlit-platform/chapter/episode-1#paragraph-1",
+          "text": "You may keep the corner, if you must."
+        },
+        {
+          "character": "ellis-vale",
+          "source": "/work/unlit-platform/chapter/episode-1#paragraph-1",
+          "text": "I do admire a legible mistake."
+        },
+        {
+          "character": "ellis-vale",
+          "source": "/work/unlit-platform/chapter/episode-1#paragraph-1",
+          "text": "Both signatures have the virtue of being present."
+        }
+      ],
+      "chatOpens": "Ellis puts the handover sheet on the desk. June checks the sealed-platform column against the station clock.",
+      "observedAfterChat": "The sheet lists a departure at 00:17. June stamps the platform CLOSED, then draws a box around the departure without crossing it out."
+    },
+    "episode-2": {
+      "onRecordBeforeChat": [
+        {
+          "character": "june-keene",
+          "source": "/work/unlit-platform/chapter/episode-2#paragraph-1",
+          "text": "Keep the face toward the room."
+        },
+        {
+          "character": "june-keene",
+          "source": "/work/unlit-platform/chapter/episode-2#paragraph-1",
+          "text": "Read it from the first mark."
+        },
+        {
+          "character": "june-keene",
+          "source": "/work/unlit-platform/chapter/episode-2#paragraph-1",
+          "text": "Leave the envelope where it is."
+        },
+        {
+          "character": "ellis-vale",
+          "source": "/work/unlit-platform/chapter/episode-2#paragraph-1",
+          "text": "An envelope is a modest kind of witness."
+        },
+        {
+          "character": "ellis-vale",
+          "source": "/work/unlit-platform/chapter/episode-2#paragraph-1",
+          "text": "The lighter stamp belongs on top."
+        },
+        {
+          "character": "ellis-vale",
+          "source": "/work/unlit-platform/chapter/episode-2#paragraph-1",
+          "text": "I would allow it a margin."
+        }
+      ],
+      "chatOpens": "June compares the handover with the sealed-platform station clock. Ellis turns over the return envelope and checks the inspection strip.",
+      "observedAfterChat": "The strip shows the station clock was stopped at 00:17 during a legitimate inspection. One ticket was still counted in the total. Ellis marks the ticket count for the morning shift."
+    },
+    "episode-3": {
+      "onRecordBeforeChat": [
+        {
+          "character": "june-keene",
+          "source": "/work/unlit-platform/chapter/episode-3#paragraph-1",
+          "text": "Face down. Flat against the glass."
+        },
+        {
+          "character": "june-keene",
+          "source": "/work/unlit-platform/chapter/episode-3#paragraph-1",
+          "text": "Count that stack by hand."
+        },
+        {
+          "character": "june-keene",
+          "source": "/work/unlit-platform/chapter/episode-3#paragraph-1",
+          "text": "Leave a line under the total."
+        },
+        {
+          "character": "ellis-vale",
+          "source": "/work/unlit-platform/chapter/episode-3#paragraph-1",
+          "text": "The blank is doing useful work."
+        },
+        {
+          "character": "ellis-vale",
+          "source": "/work/unlit-platform/chapter/episode-3#paragraph-1",
+          "text": "I would keep a copy of the crease."
+        },
+        {
+          "character": "ellis-vale",
+          "source": "/work/unlit-platform/chapter/episode-3#paragraph-1",
+          "text": "That field will take a name when we have one."
+        }
+      ],
+      "chatOpens": "June puts the ticket on the lightbox. Ellis holds its two corners flat so they can read the back.",
+      "observedAfterChat": "The back carries the words TEST PRINT. No passenger used it. The clerk drops the paper into the audit envelope and leaves its owner field blank."
+    }
+  }
+}

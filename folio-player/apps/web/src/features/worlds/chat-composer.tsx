@@ -15,6 +15,7 @@ export type ComposerControls = {
   busy: boolean
   error: string
   creditsExhausted?: boolean
+  loginHref?: string
   retrySend: () => void
   edit: () => void
   reconnect: () => void
@@ -260,7 +261,7 @@ export function ChatComposer({ controls, send, label, placeholder, compactPlaceh
           <div className="chat-notice" role="status">
             <span>{error}</span>
             <span className="chat-notice-actions">
-              {controls.creditsExhausted ? <a href="/me#membership">升级账号</a> : mode === 'retry' ? (
+              {controls.loginHref ? <a href={controls.loginHref}>登录继续聊</a> : controls.creditsExhausted ? <a href="/me#membership">升级账号</a> : mode === 'retry' ? (
                 <>
                   <button type="button" onClick={retrySend}>重新发送</button>
                   <button

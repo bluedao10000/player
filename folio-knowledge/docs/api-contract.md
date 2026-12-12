@@ -34,13 +34,17 @@ chapter=asteroid-blues
 
 ## 部署边界
 
-共享内容进程使用独立只读数据库连接 `CONTENT_DATABASE_URL`。两站 Go API 的 `CONTENT_API_URL` 指向这个服务。三处的 `CONTENT_ROLEPLAY_TOKEN` 从私有配置注入。只在服务之间传递，不进入 H5、Worker 公共变量或 App 安装包。部署跨主机时使用受保护的网络和 HTTPS。旧作品链接仍可访问；未发布角色材料的章节保持原有阅读体验。
+共享内容进程通过独立只读连接 `CONTENT_DATABASE_URL` 读取发布页。先升级知识库和内容进程，再升级国内读者库到 [100_reader_episode_progress.sql](../../folio-player/database/migrations/100_reader_episode_progress.sql)、海外读者库到 [097_reader_episode_progress.sql](../../folio-global-reader/database/migrations/097_reader_episode_progress.sql)，然后启动两站 Go API 与读者页面。角色稿服务与两站 Go API 使用同一个私有 `CONTENT_ROLEPLAY_TOKEN`。跨主机使用受保护的网络和 HTTPS。已有的 `CONTENT_API_URL` 继续负责原书目，单独接通周更或角色稿时分别配置 `WEEKLY_CONTENT_API_URL` 和 `ROLEPLAY_CONTENT_API_URL`。两个地址留空时沿用 `CONTENT_API_URL`。
 
-上线与开发分开。先在隔离库验证抓取、草稿恢复、同一角色连续四轮、跨站隔离、更正及撤回，再决定内容读流量何时切换。已安装的旧工作台和旧制作计时器要在实际切换时另外下线；源码删除不会停止远端进程。
+`WEEKLY_ENABLED` 和 `ROLEPLAY_ENABLED` 默认开启。试点可在 `WEEKLY_PILOT_WORKS` 填逗号分隔的作品 slug，在 `ROLEPLAY_PILOT_EPISODES` 填逗号分隔的 `作品/章节`。空名单开放全部已发布内容。禁用或无法读取周更时，首页显示周更暂不可用。上游可用且没有当周条目时显示本周无更新。角色稿未发布、撤回或关闭时，角色场景不可用，旧作品页继续可读。旧版共享内容服务仍能提供角色稿，缺少猜想截止信息时业务 API 拒绝保存猜想。
+
+猜想使用本站正式账户和当时的分集修订。原集更正后，页面显示新修订的猜想，旧选择保留在对应修订中。当地下一集已播，或已播稿明确回看该源集时，停止接受该源集的猜想。回看只认仍已发布、在当地已播的同一源修订。看过揭晓后，本站保留该账户的截止记录。后续撤回或更正不会覆盖这条记录。撤回分集稿后，原本就有目录正文的章节仍可通过原链接阅读。仅由分集稿产生的公开页面会随稿撤回，再访问原页面返回 404。
+
+恢复时可单独关闭周更或角色稿开关，再修正对应的上游地址或试点名单。两站的迁移都是新增表。保留已保存数据，恢复上游和开关后会继续读取。上线切换及旧工作台下线分别处理。
 
 ## 复现双站验收
 
-本地安装 Go 和 PostgreSQL 17，将 `initdb`、`pg_ctl`、`createdb` 和 `psql` 加入 PATH。在仓库根目录执行下列命令。脚本创建、关闭并清理自己的临时集群，无需提供线上凭据。它验证匿名周更、两站独立登录态和观看记录、更正后旧会话拒绝生成、撤回后的旧章节链接，以及分集 API 的本机 p95。在两站分别运行 `npm run build:reader-api -w @anime/web` 构建 Node 读者服务后，可追加 `--web` 验证真实 HTML 服务。
+本地安装 Go 和 PostgreSQL 17，将 `initdb`、`pg_ctl`、`createdb` 和 `psql` 加入 PATH。在仓库根目录执行下列命令。脚本创建、关闭并清理自己的临时集群，无需提供线上凭据。它验证匿名周更、分地区播出、两站独立登录、观看与已聊标记、追番、精确匹配修订和选项的私有揭晓、撤回、删号清理，以及分集 API 的本机 p95。还会检查更正后旧会话拒绝生成和撤回后保留的旧章节链接。在两站分别运行 `npm run build:reader-api -w @anime/web` 构建 Node 读者服务后，可追加 `--web` 验证真实 HTML 服务。
 
 ```sh
 python3 folio-knowledge/tests/episode_workflow.py

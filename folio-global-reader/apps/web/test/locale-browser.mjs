@@ -372,7 +372,7 @@ try {
     })
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
-    const disclosure = page.locator(javaScriptEnabled ? 'header.mast details.reader-language' : 'main details.reader-language').first()
+    const disclosure = page.locator(javaScriptEnabled ? 'header.mast details.reader-language:visible, .wc-mobile-bar details.reader-language:visible' : 'main details.reader-language').first()
     const mounted = () => disclosure.waitFor()
     const checkHead = async (tag, ogLocale) => {
       assert.equal(await page.locator('html').getAttribute('lang'), tag)
@@ -448,6 +448,12 @@ try {
           assert.equal(response.status(), 200)
           await mounted()
           englishChrome(await page.content())
+          if (route.endsWith('?explore=1')) {
+            const menu = await assertMobileSwitcher(disclosure, 'en')
+            await Promise.all([page.waitForURL(origin + '/ja' + route), menu.locator('[name=to][value=ja]').click()])
+            const japanese = await assertMobileSwitcher(disclosure, 'ja')
+            await Promise.all([page.waitForURL(origin + '/en' + route), japanese.locator('[name=to][value=en]').click()])
+          }
         } catch (error) {
           throw new Error('English chrome at ' + route, { cause: error })
         }
@@ -469,7 +475,7 @@ try {
     const page = await context.newPage()
     page.setDefaultTimeout(10_000)
     await page.route('**/*', route => route.request().url().startsWith(origin + '/') ? route.continue() : route.abort())
-    const disclosure = page.locator(javaScriptEnabled ? 'header.mast details.reader-language' : 'main details.reader-language').first()
+    const disclosure = page.locator(javaScriptEnabled ? 'header.mast details.reader-language:visible, .wc-mobile-bar details.reader-language:visible' : 'main details.reader-language').first()
     const loaded = () => disclosure.waitFor()
     for (const [locale, { tag, og }] of Object.entries(readerLocales)) {
       for (const suffix of ['/', '/works', '/characters', '/stories']) {
@@ -603,7 +609,7 @@ try {
         assert.equal(companion.submissions.at(-1).locale, requestTag)
         assert.match(companion.submissions.at(-1).id, /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/)
         companion.checkpoint()
-        await live.locator('..').locator('sup a').waitFor({ state: 'attached' })
+        await live.locator('..').locator('sup button.wc-cite').waitFor({ state: 'attached' })
         await assertLanguage(answerContainer, preview, language)
         companion.finish()
         await assertLanguage(chips, followUp, language)
@@ -623,7 +629,11 @@ try {
       await page.goto(sessionPage)
       await loaded()
       const englishChip = await assertLanguage(chips, companionAnswers.en[1], 'en')
-      const localCitation = chatAnswer.filter({ hasText: companionAnswers.en[0] }).locator('sup a')
+      const citationTrigger = chatAnswer.filter({ hasText: companionAnswers.en[0] }).locator('sup button.wc-cite')
+      await citationTrigger.click()
+      const preview = page.locator('dialog.wc-citation-preview[open]')
+      await preview.waitFor()
+      const localCitation = preview.getByRole('link')
       const citationUrl = new URL(await localCitation.getAttribute('href'), origin)
       assert.equal(citationUrl.pathname, '/en' + path)
       assert.equal(citationUrl.searchParams.get('session'), sessionId)
@@ -917,6 +927,8 @@ try {
         }
       }
       const media = '/i/' + 'a'.repeat(64)
+      const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+nm1sAAAAASUVORK5CYII=', 'base64')
+      await page.route(candidate => candidate.pathname === media, route => route.fulfill({ contentType: 'image/png', body: png }))
       const selection = '/zh/anime/tidepost?chapter=' + scene.chapter_slug + '&scene=' + scene.slug
       for (const variant of ['', '?format=webp&w=480']) {
         artworkDelivery = { image: media, variant }
@@ -933,8 +945,11 @@ try {
         await gallery.locator('summary').click()
         await gallery.locator('figcaption').first().waitFor()
         assert.deepEqual(await gallery.locator('figcaption').allTextContents(), ['场景的图注插画署名'])
-        assert.match(await gallery.locator('img').getAttribute('src'), new RegExp(media))
-        if (variant) assert.ok((await gallery.locator('img').getAttribute('src')).endsWith(variant))
+        await gallery.locator('figure').first().evaluate(e => e.scrollIntoView({ behavior: 'instant', block: 'center' }))
+        await page.waitForFunction(() => document.querySelector('#gallery details[open] img')?.getAttribute('src'))
+        const src = await gallery.locator('img').getAttribute('src')
+        assert.match(src, new RegExp(media))
+        if (variant) assert.ok(src.endsWith(variant))
       }
       artworkDelivery = undefined
     } else {

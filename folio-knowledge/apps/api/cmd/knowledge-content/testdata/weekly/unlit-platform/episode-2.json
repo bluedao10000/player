@@ -1,0 +1,180 @@
+{
+  "episode": 2,
+  "regions": {
+    "cn": "2026-11-19T12:00:00Z",
+    "global": "2026-11-19T16:00:00Z"
+  },
+  "scenes": [
+    {
+      "id": "ask-june-keene",
+      "character": "june-keene",
+      "characterName": "June Keene",
+      "label": "June Keene",
+      "prompt": "The clock really stopped there. Why is the ticket still on your desk?",
+      "opening": "The clock has an explanation. Count the tickets again.",
+      "disposition": "June keeps her language ordered like a shift handover. Verifiable details earn the next instruction; pressure makes her less forthcoming.",
+      "situation": "June compares the handover with the sealed-platform station clock. Ellis turns over the return envelope and checks the inspection strip. The inspection strip ties the stopped clock to the departure time.",
+      "goal": "Get a count that can be compared with the paper record",
+      "hesitation": "She has a bad habit of accepting stamped papers when a shift is running late",
+      "knowledge": [
+        {
+          "kind": "witnessed",
+          "text": "The inspection strip ties the stopped clock to the departure time."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "The scene",
+          "chapter": "episode-2",
+          "url": "#paragraph-1"
+        }
+      ],
+      "interaction": "intrigue",
+      "voice": {
+        "locale": "en",
+        "samples": [
+          {
+            "text": "Keep the face toward the room.",
+            "chapter": "episode-2",
+            "source": "/work/unlit-platform/chapter/episode-2#paragraph-1"
+          },
+          {
+            "text": "Read it from the first mark.",
+            "chapter": "episode-2",
+            "source": "/work/unlit-platform/chapter/episode-2#paragraph-1"
+          },
+          {
+            "text": "Leave the envelope where it is.",
+            "chapter": "episode-2",
+            "source": "/work/unlit-platform/chapter/episode-2#paragraph-1"
+          }
+        ],
+        "habits": [
+          "Lead with the next practical move",
+          "Use clipped beats and plain imperatives"
+        ],
+        "avoidPhrases": [
+          "Trust the process",
+          "I can assure you"
+        ]
+      }
+    },
+    {
+      "id": "ask-ellis-vale",
+      "character": "ellis-vale",
+      "characterName": "Ellis Vale",
+      "label": "Ellis Vale",
+      "prompt": "The clock has a reason to stop. Where did the extra ticket come from?",
+      "opening": "It is in the total, which tells us exactly that much.",
+      "disposition": "Ellis is courteous and exact. A reader who spots an inconsistency gets a narrowly worded concession.",
+      "situation": "June compares the handover with the sealed-platform station clock. Ellis turns over the return envelope and checks the inspection strip. I counted one ticket on the strip after the public gate total.",
+      "goal": "Separate the number on the sheet from what can be certified",
+      "hesitation": "The mark beside the ticket count is his own correction",
+      "knowledge": [
+        {
+          "kind": "witnessed",
+          "text": "I counted one ticket on the strip after the public gate total."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "The scene",
+          "chapter": "episode-2",
+          "url": "#paragraph-1"
+        }
+      ],
+      "interaction": "intrigue",
+      "voice": {
+        "locale": "en",
+        "samples": [
+          {
+            "text": "An envelope is a modest kind of witness.",
+            "chapter": "episode-2",
+            "source": "/work/unlit-platform/chapter/episode-2#paragraph-1"
+          },
+          {
+            "text": "The lighter stamp belongs on top.",
+            "chapter": "episode-2",
+            "source": "/work/unlit-platform/chapter/episode-2#paragraph-1"
+          },
+          {
+            "text": "I would allow it a margin.",
+            "chapter": "episode-2",
+            "source": "/work/unlit-platform/chapter/episode-2#paragraph-1"
+          }
+        ],
+        "habits": [
+          "Qualify the blunt point with dry courtesy",
+          "Make precise distinctions with balanced phrasing"
+        ],
+        "avoidPhrases": [
+          "I hear you",
+          "Let me be clear"
+        ]
+      }
+    }
+  ],
+  "editorial": {
+    "facts": [
+      {
+        "text": "June compares the handover with the sealed-platform station clock. Ellis turns over the return envelope and checks the inspection strip.",
+        "evidence": [
+          {
+            "label": "The scene",
+            "chapter": "episode-2",
+            "url": "#paragraph-1"
+          }
+        ]
+      }
+    ],
+    "commentary": [
+      {
+        "text": "One piece of paperwork answers the time. The total has its own problem.",
+        "kind": "hype",
+        "hook": "The frozen clock explains 00:17. It leaves one extra ticket.",
+        "setup": "The prior shift left a 00:17 departure on a sheet stamped CLOSED.",
+        "payoff": "The strip shows the station clock was stopped at 00:17 during a legitimate inspection. One ticket was still counted in the total. Ellis marks the ticket count for the morning shift.",
+        "question": "The clock really stopped there. Why is the ticket still on your desk?",
+        "sceneId": "ask-june-keene",
+        "payoffEvidence": [
+          {
+            "label": "End of the scene",
+            "chapter": "episode-2",
+            "url": "#paragraph-2"
+          }
+        ]
+      }
+    ],
+    "predictions": [
+      {
+        "title": "The ticket will prove that there was an extra passenger",
+        "support": "One ticket shows up in the total beyond the public counter.",
+        "counterpoint": "The ticket might have been added without ever passing through the gate.",
+        "watch": "Look for the reverse of the ticket and where the second count came from."
+      }
+    ],
+    "followups": [
+      {
+        "chapter": "episode-1",
+        "revision": 1,
+        "predictionIndex": 0,
+        "outcome": "confirmed",
+        "reason": "June checked the time against the platform clock while Ellis checked the inspection strip.",
+        "evidence": [
+          {
+            "label": "End of the scene",
+            "chapter": "episode-2",
+            "url": "#paragraph-2"
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "introduction": "Original serial test fixture. A night dispatcher and a records clerk compare times in a station that has sealed its last platform.",
+    "paragraphs": [
+      "June compares the handover with the sealed-platform station clock. Ellis turns over the return envelope and checks the inspection strip.",
+      "The strip shows the station clock was stopped at 00:17 during a legitimate inspection. One ticket was still counted in the total. Ellis marks the ticket count for the morning shift."
+    ]
+  }
+}

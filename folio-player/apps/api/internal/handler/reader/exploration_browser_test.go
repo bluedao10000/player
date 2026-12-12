@@ -74,6 +74,17 @@ func TestExplorationBrowserRestoresChapter(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	var codes []string
+	for _, email := range []string{"guest-work@example.invalid", "guest-role@example.invalid"} {
+		code, hash, err := generateCode()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err = db.Exec(ctx, q.IssueCode, email, hash); err != nil {
+			t.Fatal(err)
+		}
+		codes = append(codes, code)
+	}
 	jobs := make(chan ExplorationJob, 8)
 	runtime := NewExplorationRuntime(db, 1, exploreTestExecutor(func(_ context.Context, t *TurnExecution) (TurnResult, error) {
 		jobs <- t.Job
@@ -85,18 +96,19 @@ func TestExplorationBrowserRestoresChapter(t *testing.T) {
 	router := gin.New()
 	Routes(router, db, runtime)
 	catalog.Routes(router, db)
+	roleplayFixture(t)
 	api := httptest.NewServer(router)
 	defer api.Close()
 
 	browser := exec.CommandContext(ctx, "node", "../../../../web/test/exploration-browser.mjs")
-	browser.Env = append(os.Environ(), "KNOWLEDGE_API_URL="+api.URL, "FOLIO_TEST_READER_TOKEN="+token)
+	browser.Env = append(os.Environ(), "KNOWLEDGE_API_URL="+api.URL, "FOLIO_TEST_READER_TOKEN="+token, "FOLIO_TEST_WORK_CODE="+codes[0], "FOLIO_TEST_ROLE_CODE="+codes[1])
 	if output, err := browser.CombinedOutput(); err != nil {
 		t.Fatalf("browser: %v\n%s", err, output)
 	}
-	for i, chapter := range []string{"night-courier", "last-ferry", "last-ferry", "night-courier"} {
+	for i, chapter := range []string{"night-courier", "night-courier", "last-ferry", "last-ferry", "night-courier"} {
 		select {
 		case job := <-jobs:
-			if i == 0 && job.ContextKind != "work" || i > 0 && job.ContextKind != "chapter" {
+			if i < 2 && job.ContextKind != "work" || i >= 2 && job.ContextKind != "chapter" {
 				t.Fatalf("wrong context kind %s", job.ContextKind)
 			}
 			if job.Chapter != chapter {
@@ -153,7 +165,7 @@ func TestExplorationBrowserStreamsAndFallsBack(t *testing.T) {
 		if err := turn.EndTool(tool.ID, []domain.Card{card}, "", "", nil); err != nil {
 			return TurnResult{}, err
 		}
-		person := &MediaPerson{Slug: "mio", Name: "阿澪", Href: "/work/tidepost"}
+		person := &MediaPerson{Slug: "mio", Name: "阿澪", Href: "/character/mio", Portrait: "/i/" + strings.Repeat("a", 64)}
 		presentation := &CompanionPresentation{
 			Media: []ExplorationMedia{{ID: "mio", Kind: "character_card", AfterParagraph: 1, CardIDs: []string{card.ID}, Person: person}},
 		}
@@ -184,10 +196,12 @@ func TestExplorationBrowserStreamsAndFallsBack(t *testing.T) {
 	api := httptest.NewServer(router)
 	defer api.Close()
 
-	browser := exec.CommandContext(ctx, "node", "../../../../web/test/exploration-stream-browser.mjs")
-	browser.Env = append(os.Environ(), "KNOWLEDGE_API_URL="+api.URL, "FOLIO_TEST_READER_TOKEN="+a.token)
-	if output, err := browser.CombinedOutput(); err != nil {
-		t.Fatalf("browser stream: %v\n%s", err, output)
+	for _, token := range []string{a.token, ""} {
+		browser := exec.CommandContext(ctx, "node", "../../../../web/test/exploration-stream-browser.mjs")
+		browser.Env = append(os.Environ(), "KNOWLEDGE_API_URL="+api.URL, "FOLIO_TEST_READER_TOKEN="+token)
+		if output, err := browser.CombinedOutput(); err != nil {
+			t.Fatalf("browser stream guest=%t: %v\n%s", token == "", err, output)
+		}
 	}
 }
 

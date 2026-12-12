@@ -1,40 +1,95 @@
 import { useEffect, useState } from 'react'
 import { request, useAccount } from '../reader/account'
-import { episodeKey, parseWeeklyWatches, weeklyChapterHref, weeklyWatchQuery, weeklyWatchesAction, type WeeklyUpdate } from './weekly-updates'
+import { weeklyLabels } from './weekly-labels'
+import {
+  episodeKey, parseWeeklyFollows, readWeeklyWatches, weeklyChapterHref, weeklyFollowsAction,
+  weeklyLocalTime, weeklyRows, weeklyWatchesAction, type WeeklyUpdate, type WeeklyProgress,
+} from './weekly-updates'
 import './weekly-updates.css'
 
-export function WeeklySection({ updates }: { updates?: WeeklyUpdate[] }) {
-  return updates?.length ? <WeeklyEpisodes updates={updates} /> : null
-}
-
-function WeeklyEpisodes({ updates }: { updates: WeeklyUpdate[] }) {
+export function WeeklySection({ updates }: { updates: WeeklyUpdate[] | null }) {
   const account = useAccount()
   const reader = account && account !== 'error' && !account.pending ? account.id : undefined
-  const query = weeklyWatchQuery(updates)
-  const [state, setState] = useState<{reader: string; query: string; watched: Set<string>}>()
-  useEffect(() => {
-    if (!reader || !query) return
-    const controller = new AbortController()
-    void request(weeklyWatchesAction + '?' + query, undefined, reader, false, controller.signal)
-      .then((value: unknown) => {
-        const watched = parseWeeklyWatches(value)
-        if (watched && !controller.signal.aborted) setState({ reader, query, watched })
-      }).catch(() => undefined)
-    return () => controller.abort()
-  }, [reader, query])
-  const watched = reader && state?.reader === reader && state.query === query ? state.watched : undefined
+  return <WeeklyEpisodes key={reader ?? ''} updates={updates} reader={reader} />
+}
 
+function WeeklyEpisodes({ updates, reader }: { updates: WeeklyUpdate[] | null; reader?: string }) {
+  const labels = weeklyLabels
+  const [zone, setZone] = useState('Asia/Shanghai')
+  const [follows, setFollows] = useState<Set<string>>()
+  const [watches, setWatches] = useState<{ updates: WeeklyUpdate[]; progress?: WeeklyProgress }>()
+  const [followError, setFollowError] = useState<'load' | 'save'>()
+  const [saving, setSaving] = useState(false)
+
+  useEffect(() => setZone(Intl.DateTimeFormat().resolvedOptions().timeZone), [])
+
+  useEffect(() => {
+    if (!reader) return
+    const controller = new AbortController()
+    void request(weeklyFollowsAction, undefined, reader, false, controller.signal)
+      .then(value => {
+        const result = parseWeeklyFollows(value)
+        if (!result) throw new Error('Invalid weekly follows')
+        if (!controller.signal.aborted) setFollows(result)
+      }).catch(() => {
+        if (!controller.signal.aborted) setFollowError('load')
+      })
+    return () => controller.abort()
+  }, [reader])
+
+  useEffect(() => {
+    if (!reader || !updates?.length) return
+    const controller = new AbortController()
+    void readWeeklyWatches(updates, query =>
+      request(weeklyWatchesAction + '?' + query, undefined, reader, false, controller.signal),
+    ).then(progress => {
+      if (!controller.signal.aborted) setWatches({ updates, progress })
+    }).catch(() => {
+      if (!controller.signal.aborted) setWatches({ updates })
+    })
+    return () => controller.abort()
+  }, [reader, updates])
+
+  async function toggleFollow(work: string) {
+    if (!reader || !follows || saving) return
+    setSaving(true)
+    setFollowError(undefined)
+    try {
+      const result = parseWeeklyFollows(await request(weeklyFollowsAction, { work, following: !follows.has(work) }, reader))
+      if (!result) throw new Error('Invalid weekly follows')
+      setFollows(result)
+    } catch {
+      setFollowError('save')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const currentWatches = watches?.updates === updates ? watches : undefined
+  const { watched, chatted } = currentWatches?.progress ?? {}
+  const rows = updates ? weeklyRows(updates, follows, currentWatches?.progress) : []
   return <section className="folio-weekly-updates" aria-labelledby="weekly-updates-heading">
-    <h2 id="weekly-updates-heading">本周更新</h2>
-    <ul className="folio-weekly-list">
-      {updates.map(item => <li key={episodeKey(item)}>
+    <h2 id="weekly-updates-heading">{labels.title}</h2>
+    {updates === null && <p role="status">{labels.failed}</p>}
+    {updates?.length === 0 && <p>{labels.empty}</p>}
+    {followError && <p role="status">{followError === 'load' ? labels.followsError : labels.followError}</p>}
+    {currentWatches && !watched && <p role="status">{labels.watchesError}</p>}
+    {rows.length > 0 && <ul className="folio-weekly-list">
+      {rows.map(item => <li key={episodeKey(item)}>
         <a className="folio-weekly-row" href={weeklyChapterHref(item)}>
           <strong>{item.workName}</strong>
-          <span>第 {item.episode} 集 · {item.status === 'aired' ? '国内已播' : '国内待播'}
-            {item.status === 'aired' && watched ? watched.has(episodeKey(item)) ? ' · 已看完' : ' · 待看' : ''}
+          <span>{labels.episode(item.episode)}</span>
+          <span>{labels[item.status]}
+            {item.status === 'aired' && watched ? ' · ' + (watched.has(episodeKey(item)) ? labels.watched : labels.unwatched) : ''}
           </span>
+          {item.airedAt && <time dateTime={item.airedAt}>{weeklyLocalTime(item.airedAt, 'zh-CN', zone)}</time>}
         </a>
+        <div className="folio-weekly-actions">
+          {chatted?.has(episodeKey(item)) && <a className="ui-btn" href={weeklyChapterHref(item, undefined, true)}>{labels.resume}</a>}
+          {follows && <button className="ui-btn folio-weekly-follow" type="button" aria-pressed={follows.has(item.work)}
+            disabled={saving} onClick={() => void toggleFollow(item.work)}>{follows.has(item.work) ? labels.unfollow : labels.follow}</button>}
+        </div>
       </li>)}
-    </ul>
+    </ul>}
   </section>
 }

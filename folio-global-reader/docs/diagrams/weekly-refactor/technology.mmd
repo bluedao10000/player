@@ -1,0 +1,16 @@
+%% Folio · 技术目标方案 · 2026-12-12
+flowchart LR
+  sync["Sync 定时采集<br/>Bangumi 热度与排期"] -. 变更清单 .-> editor["编辑 × Codex<br/>取材、试聊、确认"]
+  editor -->|发布、更正、撤回| pub[("共享内容服务<br/>分集修订、场景、预测、回看")]
+  subgraph cn["国内 · folio-player"]
+    client["iOS / H5"] <-->|请求与回复| api["国内 API + 本地 Agent<br/>校验进度与角色视角"]
+    api <-->|读写| db[("国内库<br/>账户、订单、进度、会话")]
+  end
+  subgraph global["海外 · folio-global-reader"]
+    web["四语 H5 / Worker"] <-->|请求与回复| overseas["海外 API + 本地 Agent<br/>校验进度与角色视角"]
+    overseas <-->|读写| privateDB[("海外库<br/>账户、订单、进度、会话")]
+  end
+  pub -->|按地区读取同一修订| api
+  pub -->|按地区读取同一修订| overseas
+  classDef shared fill:#153d42,color:#fff,stroke:#153d42
+  class pub shared

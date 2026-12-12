@@ -5,6 +5,7 @@ import type { GlobalSettings } from './site.server'
 import script from './roleplay-client.js?raw'
 
 export const globalRoleplayPrefix = globalHome + 'roleplay/'
+export const globalWeeklyFollowsPath = globalHome + 'weekly-follows'
 export const globalRoleplayScriptPath = globalHome + 'roleplay-client.js'
 
 const sessionPattern = /^[0-9a-f]{64}$/
@@ -19,10 +20,19 @@ export function globalRoleplayScript() {
 }
 
 export async function globalRoleplay(request: Request, path: string, settings: GlobalSettings) {
+  return globalEpisodeRequest(request, 'roleplay/' + path, settings)
+}
+
+export function globalWeeklyFollows(request: Request, settings: GlobalSettings) {
+  return globalEpisodeRequest(request, 'weekly-follows', settings)
+}
+
+async function globalEpisodeRequest(request: Request, action: string, settings: GlobalSettings) {
   const post = request.method === 'POST'
-  const action = 'roleplay/' + path
-  const kind = roleplayRequest(action, post)
-  const headers = { 'Cache-Control': 'private, no-store', 'Content-Type': 'application/json', 'X-Robots-Tag': 'noindex' }
+  const kind = action === 'weekly-follows' ? 'account' : roleplayRequest(action, post)
+  const headers = new Headers({
+    'Cache-Control': 'private, no-store', 'Content-Type': 'application/json', 'X-Robots-Tag': 'noindex',
+  })
   const respond = (status: number, body?: ReadableStream | null) => new Response(body, { status, headers })
   if (!kind || (!post && request.method !== 'GET')) return respond(404)
   const cookies = request.headers.get('cookie')?.split(';').map(value => value.trim())
@@ -39,6 +49,13 @@ export async function globalRoleplay(request: Request, path: string, settings: G
     let body: string | undefined
     if (post) {
       try { body = await readBody(request, 8192) } catch { return respond(413) }
+      outgoing.set('Content-Type', 'application/json')
+    }
+    const expectedReader = kind !== 'status' ? request.headers.get('X-Reader-ID') : null
+    if (expectedReader !== null && !readerPattern.test(expectedReader)) return respond(400)
+    if (expectedReader) outgoing.set('X-Reader-ID', expectedReader)
+    const initialEpisode = kind === 'reader' && action.split('/').length === 3
+    if (post || initialEpisode) {
       const session = await fetch(upstream('session'), { headers: outgoing, cache: 'no-store',
         redirect: 'error', signal: AbortSignal.any([request.signal, AbortSignal.timeout(8000)]) })
       if (!session.ok) {
@@ -48,8 +65,9 @@ export async function globalRoleplay(request: Request, path: string, settings: G
       const viewer: unknown = await session.json()
       if (typeof viewer !== 'object' || !viewer || !('id' in viewer) || typeof viewer.id !== 'string' ||
         !readerPattern.test(viewer.id)) return respond(503)
+      if (expectedReader && viewer.id !== expectedReader) return respond(409)
       outgoing.set('X-Reader-ID', viewer.id)
-      outgoing.set('Content-Type', 'application/json')
+      headers.set('X-Reader-ID', viewer.id)
     }
     const response = await fetch(upstream(action), { method: request.method, headers: outgoing, body, cache: 'no-store',
       redirect: 'error', signal: AbortSignal.any([request.signal, AbortSignal.timeout(kind === 'turn' ? 40000 : 12000)]) })

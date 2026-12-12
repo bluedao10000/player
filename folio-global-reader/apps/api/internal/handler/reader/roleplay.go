@@ -12,6 +12,7 @@ import (
 	"strings"
 	"time"
 
+	"anime-agent/api/internal/config"
 	q "anime-agent/api/internal/repository/queries/reader"
 	"anime-agent/api/internal/service/aiprovider"
 	"anime-agent/api/internal/service/modelusage"
@@ -52,6 +53,7 @@ type roleplayEpisode struct {
 	Episode   int                 `json:"episode"`
 	Status    string              `json:"status"`
 	Watched   bool                `json:"watched"`
+	Revision  int64               `json:"revision,omitempty"`
 	Entries   []roleplay.Entry    `json:"entries,omitempty"`
 	Editorial *roleplay.Editorial `json:"editorial,omitempty"`
 	Sessions  []roleplaySummary   `json:"sessions,omitempty"`
@@ -87,37 +89,62 @@ func characterScope(c *gin.Context) roleplayScope {
 
 func (p roleplayScope) publication(ctx context.Context) (roleplay.Publication, error) {
 	var publication roleplay.Publication
+	if err := p.fetchPublication(ctx, false, &publication); err != nil {
+		return roleplay.Publication{}, err
+	}
+	return publication, p.checkPublication(publication)
+}
+
+func (p roleplayScope) progress(ctx context.Context) (episodeProgress, error) {
+	var progress episodeProgress
+	if err := p.fetchPublication(ctx, true, &progress); err != nil {
+		return episodeProgress{}, err
+	}
+	if progress.GuessesClosed == nil {
+		return episodeProgress{}, errProgressContentUnavailable
+	}
+	return progress, p.checkPublication(progress.Publication)
+}
+
+func (p roleplayScope) checkPublication(publication roleplay.Publication) error {
+	if publication.Work != p.work || publication.Chapter != p.chapter || publication.Episode < 1 ||
+		publication.Revision < 1 || publication.Regions[p.region].IsZero() {
+		return roleplay.ErrPublicationUnavailable
+	}
+	return nil
+}
+
+func (p roleplayScope) fetchPublication(ctx context.Context, progress bool, result any) error {
 	token := strings.TrimSpace(os.Getenv("CONTENT_ROLEPLAY_TOKEN"))
-	origin, err := url.Parse(strings.TrimSpace(os.Getenv("CONTENT_API_URL")))
-	if err != nil || origin.Host == "" || (origin.Scheme != "https" && origin.Scheme != "http") ||
-		token == "" || !roleplay.ValidSlug(p.work) || !roleplay.ValidSlug(p.chapter) || origin.User != nil {
-		return publication, roleplay.ErrPublicationUnavailable
+	origin := config.RoleplayContentOrigin()
+	if origin == nil || token == "" || !roleplay.ValidSlug(p.work) || !roleplay.ValidSlug(p.chapter) ||
+		!config.RoleplayEpisodeEnabled(p.work, p.chapter) {
+		return roleplay.ErrPublicationUnavailable
 	}
 	target := origin.JoinPath("api", "v1", "knowledge", "worlds", p.work, "episodes", p.chapter, "roleplay")
+	query := url.Values{"region": {p.region}}
+	if progress {
+		query.Set("readerProgress", "1")
+	}
+	target.RawQuery = query.Encode()
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, target.String(), nil)
 	if err != nil {
-		return publication, err
+		return err
 	}
 	req.Header.Set("Authorization", "Bearer "+token)
 	req.Header.Set("Cache-Control", "no-cache")
 	response, err := roleplayContentHTTP.Do(req)
 	if err != nil {
-		return publication, err
+		return err
 	}
 	defer response.Body.Close()
 	if response.StatusCode == http.StatusNotFound {
-		return publication, roleplay.ErrPublicationUnavailable
+		return roleplay.ErrPublicationUnavailable
 	}
 	if response.StatusCode != http.StatusOK {
-		return publication, errors.New("roleplay content service unavailable")
+		return errors.New("roleplay content service unavailable")
 	}
-	if err := json.NewDecoder(io.LimitReader(response.Body, 512<<10)).Decode(&publication); err != nil {
-		return roleplay.Publication{}, err
-	}
-	if publication.Work != p.work || publication.Chapter != p.chapter || publication.Episode < 1 || publication.Revision < 1 || publication.Regions[p.region].IsZero() {
-		return roleplay.Publication{}, roleplay.ErrPublicationUnavailable
-	}
-	return publication, nil
+	return json.NewDecoder(io.LimitReader(response.Body, 512<<10)).Decode(result)
 }
 
 func roleplayFailure(c *gin.Context, err error) {
@@ -129,6 +156,8 @@ func roleplayFailure(c *gin.Context, err error) {
 		status, code, message = http.StatusBadRequest, "invalid_request", "请检查角色场景和对话内容。"
 	case errors.Is(err, errRoleplayUnwatched):
 		status, code, message = http.StatusForbidden, "watch_required", "请先确认已看完这一集。"
+	case errors.Is(err, errGuessClosed):
+		status, code, message = http.StatusConflict, "guess_closed", "这一集的猜想已截止。"
 	case errors.Is(err, errRoleplayRevision):
 		status, code, message = http.StatusConflict, "revision_changed", "这个场景已有调整。请返回本集选择场景。"
 	case errors.Is(err, roleplay.ErrPaused):
@@ -167,16 +196,20 @@ func (s service) roleplayStatus(c *gin.Context) {
 }
 
 func (s service) roleplayEpisode(c *gin.Context) {
+	if expected := c.GetHeader("X-Reader-ID"); expected != "" && expected != c.GetString("reader") {
+		fail(c, http.StatusConflict, "你切换了登录账户，请刷新后再试。")
+		return
+	}
 	ctx, scope := c.Request.Context(), characterScope(c)
 	publication, err := scope.publication(ctx)
 	if err != nil {
 		roleplayFailure(c, err)
 		return
 	}
-	s.respondRoleplayEpisode(c, scope, publication)
+	s.respondRoleplayEpisode(c, scope, publication, true)
 }
 
-func (s service) respondRoleplayEpisode(c *gin.Context, scope roleplayScope, publication roleplay.Publication) {
+func (s service) respondRoleplayEpisode(c *gin.Context, scope roleplayScope, publication roleplay.Publication, rememberFollowups bool) {
 	ctx := c.Request.Context()
 	response := roleplayEpisode{Title: publication.Title, Episode: publication.Episode, Status: scope.publicStatus(publication)}
 	if response.Status == "aired" {
@@ -186,10 +219,32 @@ func (s service) respondRoleplayEpisode(c *gin.Context, scope roleplayScope, pub
 		}
 	}
 	if response.Watched {
+		response.Revision = publication.Revision
 		for _, scene := range publication.Scenes {
 			response.Entries = append(response.Entries, scene.Entry())
 		}
 		editorial := publication.ReaderEditorial()
+		editorial.Followups = scope.visibleFollowups(editorial.Followups)
+		if rememberFollowups && !c.GetBool("guest") && nativeProgressSite(c) && len(editorial.Followups) > 0 {
+			err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
+				if _, err := tx.Exec(ctx, q.LockEpisodeProgress, scope.reader, scope.work); err != nil {
+					return err
+				}
+				latest, err := scope.publication(ctx)
+				if err != nil {
+					return err
+				}
+				if latest.Revision != publication.Revision || !latest.Aired(scope.region, time.Now()) {
+					return errRoleplayRevision
+				}
+				editorial.Followups = scope.visibleFollowups(latest.ReaderEditorial().Followups)
+				return scope.rememberFollowups(ctx, tx, editorial.Followups)
+			})
+			if err != nil {
+				roleplayFailure(c, err)
+				return
+			}
+		}
 		response.Editorial = &editorial
 		rows, err := s.db.Query(ctx, q.ListRoleplaySessions, scope.args()...)
 		if err != nil {
@@ -214,18 +269,36 @@ func (s service) confirmRoleplayWatch(c *gin.Context) {
 		return
 	}
 	ctx, scope := c.Request.Context(), characterScope(c)
-	publication, err := scope.publication(ctx)
-	if err == nil && !publication.Aired(scope.region, time.Now()) {
-		err = roleplay.ErrPublicationUnavailable
-	}
-	if err == nil {
-		_, err = s.db.Exec(ctx, q.ConfirmEpisodeWatched, scope.args()...)
-	}
+	var publication roleplay.Publication
+	remember := !c.GetBool("guest") && nativeProgressSite(c)
+	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
+		if remember {
+			if _, err := tx.Exec(ctx, q.LockEpisodeProgress, scope.reader, scope.work); err != nil {
+				return err
+			}
+		}
+		var err error
+		publication, err = scope.publication(ctx)
+		if err != nil {
+			return err
+		}
+		if !publication.Aired(scope.region, time.Now()) {
+			return roleplay.ErrPublicationUnavailable
+		}
+		if _, err := tx.Exec(ctx, q.ConfirmEpisodeWatched, scope.args()...); err != nil {
+			return err
+		}
+		if remember {
+			followups := scope.visibleFollowups(publication.Editorial.Followups)
+			return scope.rememberFollowups(ctx, tx, followups)
+		}
+		return nil
+	})
 	if err != nil {
 		roleplayFailure(c, err)
 		return
 	}
-	s.respondRoleplayEpisode(c, scope, publication)
+	s.respondRoleplayEpisode(c, scope, publication, false)
 }
 
 func (s service) createRoleplaySession(c *gin.Context) {

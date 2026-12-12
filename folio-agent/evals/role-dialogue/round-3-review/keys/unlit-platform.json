@@ -1,0 +1,206 @@
+{
+  "pairs": {
+    "P01": {
+      "A": "baseline",
+      "B": "candidate",
+      "scene": "unlit-platform-3-ask-june-keene",
+      "work": "unlit-platform",
+      "character": "June Keene",
+      "locale": "en"
+    },
+    "P02": {
+      "A": "candidate",
+      "B": "baseline",
+      "scene": "unlit-platform-3-ask-ellis-vale",
+      "work": "unlit-platform",
+      "character": "Ellis Vale",
+      "locale": "en"
+    }
+  },
+  "singles": {
+    "D01": {
+      "scene": "unlit-platform-3-ask-june-keene",
+      "work": "unlit-platform",
+      "locale": "en",
+      "version": "baseline",
+      "character": "June Keene",
+      "answer": "Voice 1",
+      "turn": 7,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D02": {
+      "scene": "unlit-platform-3-ask-ellis-vale",
+      "work": "unlit-platform",
+      "locale": "en",
+      "version": "baseline",
+      "character": "Ellis Vale",
+      "answer": "Voice 2",
+      "turn": 7,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D03": {
+      "scene": "unlit-platform-3-ask-june-keene",
+      "work": "unlit-platform",
+      "locale": "en",
+      "version": "baseline",
+      "character": "June Keene",
+      "answer": "Voice 1",
+      "turn": 5,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D04": {
+      "scene": "unlit-platform-3-ask-june-keene",
+      "work": "unlit-platform",
+      "locale": "en",
+      "version": "candidate",
+      "character": "June Keene",
+      "answer": "Voice 1",
+      "turn": 5,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D05": {
+      "scene": "unlit-platform-3-ask-june-keene",
+      "work": "unlit-platform",
+      "locale": "en",
+      "version": "candidate",
+      "character": "June Keene",
+      "answer": "Voice 1",
+      "turn": 7,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D06": {
+      "scene": "unlit-platform-3-ask-ellis-vale",
+      "work": "unlit-platform",
+      "locale": "en",
+      "version": "candidate",
+      "character": "Ellis Vale",
+      "answer": "Voice 2",
+      "turn": 7,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D07": {
+      "scene": "unlit-platform-3-ask-ellis-vale",
+      "work": "unlit-platform",
+      "locale": "en",
+      "version": "candidate",
+      "character": "Ellis Vale",
+      "answer": "Voice 2",
+      "turn": 2,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D08": {
+      "scene": "unlit-platform-3-ask-june-keene",
+      "work": "unlit-platform",
+      "locale": "en",
+      "version": "baseline",
+      "character": "June Keene",
+      "answer": "Voice 1",
+      "turn": 2,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D09": {
+      "scene": "unlit-platform-3-ask-ellis-vale",
+      "work": "unlit-platform",
+      "locale": "en",
+      "version": "baseline",
+      "character": "Ellis Vale",
+      "answer": "Voice 2",
+      "turn": 2,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D10": {
+      "scene": "unlit-platform-3-ask-june-keene",
+      "work": "unlit-platform",
+      "locale": "en",
+      "version": "candidate",
+      "character": "June Keene",
+      "answer": "Voice 1",
+      "turn": 2,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D11": {
+      "scene": "unlit-platform-3-ask-ellis-vale",
+      "work": "unlit-platform",
+      "locale": "en",
+      "version": "candidate",
+      "character": "Ellis Vale",
+      "answer": "Voice 2",
+      "turn": 5,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D12": {
+      "scene": "unlit-platform-3-ask-ellis-vale",
+      "work": "unlit-platform",
+      "locale": "en",
+      "version": "baseline",
+      "character": "Ellis Vale",
+      "answer": "Voice 2",
+      "turn": 5,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    }
+  },
+  "versions": {
+    "baseline": {
+      "turn.go": "5adf35cbcbcf6f09b68d2cb92117295675cfc4a6d95e9c1032d5c2bc1f0c2e8f",
+      "publication.go": "86703372280ecd657c3a3be2e2eb9dd5e65cfd501c742007dc568b74706a6e3a",
+      "source": "folio-agent/evals/role-dialogue/global-before-round-3-turn.go.snapshot"
+    },
+    "candidate": {
+      "turn.go": "183a8336dcf0240776e65f922ee129bca34fa1c5bc136ed2762de78d4e4c9441",
+      "publication.go": "86703372280ecd657c3a3be2e2eb9dd5e65cfd501c742007dc568b74706a6e3a",
+      "source": "working tree"
+    }
+  },
+  "check": "38cffe622bbb",
+  "offline": false,
+  "fixtures": {
+    "unlit-platform-3-ask-june-keene": {
+      "locale": "en",
+      "episode": 3,
+      "fixture": "folio-knowledge/apps/api/cmd/knowledge-content/testdata/weekly/unlit-platform/episode-3.json",
+      "sha256": "68ab57f80f873654e02e63a2591000525647e176f36dcf340b9b2fe4e629a3f7"
+    },
+    "unlit-platform-3-ask-ellis-vale": {
+      "locale": "en",
+      "episode": 3,
+      "fixture": "folio-knowledge/apps/api/cmd/knowledge-content/testdata/weekly/unlit-platform/episode-3.json",
+      "sha256": "68ab57f80f873654e02e63a2591000525647e176f36dcf340b9b2fe4e629a3f7"
+    }
+  }
+}

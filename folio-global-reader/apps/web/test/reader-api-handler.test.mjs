@@ -202,8 +202,10 @@ test('digest HEAD uses the image origin and cancels the non-200 stream', async t
 test('standalone English home renders spoiler-safe weekly updates and batches signed-in progress', async t => {
   const calls = []
   const session = 'b'.repeat(64)
-  const episode = { work: 'test-serial', chapter: 'episode-four', workName: 'Stage & Rail', episode: 4, status: 'aired' }
+  const episode = { work: 'test-serial', chapter: 'episode-four', workName: 'Stage & Rail', episode: 4, status: 'aired', airedAt: '2026-12-10T10:00:00Z' }
   const scheduled = { ...episode, chapter: 'episode-five', episode: 5, status: 'scheduled' }
+  const id = '00000000-0000-4000-8000-000000000001'
+  let more = []
   let available = true
   t.mock.method(globalThis, 'fetch', async (target, options) => {
     const url = new URL(target)
@@ -212,11 +214,16 @@ test('standalone English home renders spoiler-safe weekly updates and batches si
     if (url.pathname === '/api/v1/knowledge/weekly-updates') {
       assert.equal(url.searchParams.get('region'), 'global')
       return available ? Response.json({ items: [
-        { ...episode, title: 'hidden episode title', href: 'https://wrong.example' }, scheduled,
+        { ...episode, title: 'hidden episode title', href: 'https://wrong.example' }, scheduled, ...more,
       ] }) : new Response(null, { status: 503 })
     }
-    assert.equal(url.pathname, '/api/v1/global-reader/weekly-watches')
     assert.equal(options.headers.Authorization, 'Bearer ' + session)
+    assert.equal(options.cache, 'no-store')
+    if (url.pathname === '/api/v1/global-reader/session') return Response.json({ id })
+    assert.equal(options.headers['X-Reader-ID'], id)
+    if (url.pathname === '/api/v1/global-reader/weekly-follows') return Response.json({ works: ['last-serial'] })
+    assert.equal(url.pathname, '/api/v1/global-reader/weekly-watches')
+    assert.ok(url.searchParams.getAll('episode').length <= 24)
     return Response.json({ watched: ['test-serial/episode-four'] })
   })
   const handle = createReaderApiHandler({
@@ -230,21 +237,27 @@ test('standalone English home renders spoiler-safe weekly updates and batches si
   assert.doesNotMatch(html, /reader-language|hreflang="(?:zh|ja|ko)/)
   assert.match(html, /This week|Stage &amp; Rail/)
   assert.match(html, /\/en\/anime\/test-serial\/chapter\/episode-four\?roleplay=1#episode-roleplay/)
-  assert.match(html, /Episode 5 · Scheduled internationally/)
+  assert.match(html, /Episode 5<\/span><span>Scheduled internationally/)
   assert.doesNotMatch(html, /hidden episode title|wrong\.example|· Watched|· To watch/)
   assert.equal(calls.length, 2)
+  assert.match(html, /datetime="2026-12-10T10:00:00Z"/)
+  more = Array.from({ length: 24 }, (_, index) => ({
+    ...episode, work: 'serial-' + index, chapter: 'episode-' + index, workName: 'Season ' + index,
+  })).concat({ ...episode, work: 'last-serial', workName: 'Last Title' })
 
   const signedIn = await handle(new Request(site + '/en/', { headers: { Cookie: '__Host-folio_global_reader=' + session } }))
   assert.equal(signedIn.headers.get('Cache-Control'), 'private, no-store')
-  assert.match(await signedIn.text(), /Episode 4 · Aired internationally · Watched/)
-  assert.deepEqual(calls.filter(([path]) => path.endsWith('/weekly-watches')), [
-    ['/api/v1/global-reader/weekly-watches', ['test-serial/episode-four']],
-  ])
+  const personal = await signedIn.text()
+  assert.match(personal, /Episode 4<\/span><span>Aired internationally · Watched/)
+  assert.match(personal, /data-weekly-follow="last-serial" aria-pressed="true"/)
+  assert.ok(personal.indexOf('Last Title') < personal.indexOf('Stage &amp; Rail'))
+  assert.equal([...personal.matchAll(/class="folio-weekly-row"/g)].length, 24)
+  assert.deepEqual(calls.filter(([path]) => path.endsWith('/weekly-watches')).map(([, episodes]) => episodes.length), [24, 2])
 
   available = false
   const fallback = await handle(new Request(site + '/en/'))
   assert.equal(fallback.status, 200)
-  assert.doesNotMatch(await fallback.text(), /id="weekly-updates-heading"/)
+  assert.match(await fallback.text(), /This week’s schedule is temporarily unavailable/)
 })
 
 test('standalone Global H5 gates its chapter conversation and binds writes to the signed-in reader', async t => {
@@ -277,12 +290,12 @@ test('standalone Global H5 gates its chapter conversation and binds writes to th
   assert.equal(page.headers.get('Cache-Control'), 'no-store')
   const markup = await page.text()
   assert.match(markup, /data-episode-roleplay="\/en\/roleplay\/serial\/chapter-four"/)
-  assert.match(markup, /Episode 4 · Aired/)
+  assert.match(markup, /Episode 4 — Aired/)
   assert.match(markup, /Enable JavaScript/)
   assert.doesNotMatch(markup, /Ask about the tickets/)
   const script = await send('roleplay-client.js')
   assert.match(script.headers.get('Content-Type'), /^text\/javascript/)
-  assert.match(await script.text(), /Check the evidence/)
+  assert.match(await script.text(), /Revisit this scene/)
   const status = await send('roleplay/serial/chapter-four/status')
   assert.deepEqual(await status.json(), { title: 'Serial', episode: 4, status: 'aired' })
   const confirmation = 'roleplay/serial/chapter-four/confirm'
@@ -295,4 +308,53 @@ test('standalone Global H5 gates its chapter conversation and binds writes to th
   assert.equal(result.status, 200)
   assert.match(await result.text(), /Ask about the tickets/)
   assert.equal(requests.length, 1)
+})
+
+
+test('standalone follows, guesses, and reveals stay tied to the active reader', async t => {
+  const token = 'a'.repeat(64)
+  const id = '00000000-0000-4000-8000-000000000001'
+  const oldId = '00000000-0000-4000-8000-000000000002'
+  const called = []
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    if (url.pathname.endsWith('/session')) return Response.json({ id })
+    assert.equal(options.headers.get('Authorization'), 'Bearer ' + token)
+    assert.equal(options.headers.get('X-Reader-ID'), id)
+    assert.equal(options.cache, 'no-store')
+    called.push(url.pathname)
+    if (url.pathname.endsWith('/weekly-follows')) {
+      assert.deepEqual(JSON.parse(options.body), { work: 'serial', following: true })
+      return Response.json({ works: ['serial'] })
+    }
+    if (url.pathname.endsWith('/guess')) {
+      assert.deepEqual(JSON.parse(options.body), { revision: 1, predictionIndex: 0 })
+      return Response.json({ guess: { revision: 1, predictionIndex: 0 } })
+    }
+    assert.ok(url.pathname.endsWith('/reveal'))
+    return Response.json({ items: [] })
+  })
+  const handle = createReaderApiHandler({
+    settings: parseReaderApiSettings({ ...globalBindings, FOLIO_GLOBAL_READER: 'true' }),
+    bundledAsset: rejectAsset,
+  })
+  const send = (path, reader = '', body, expected = id) => handle(new Request(site + '/en/' + path, {
+    ...(body ? { method: 'POST', body: JSON.stringify(body) } : {}),
+    headers: { Origin: site, 'Content-Type': 'application/json', Cookie: reader, 'X-Reader-ID': expected },
+  }))
+  const auth = '__Host-folio_global_reader=' + token
+  const role = 'roleplay/serial/four/'
+  for (const path of ['weekly-follows', role + 'guess', role + 'reveal']) {
+    assert.equal((await send(path, 'folio_guest=' + token)).status, 401)
+  }
+  assert.equal((await send(role + 'reveal', auth, {})).status, 404)
+  const follow = { work: 'serial', following: true }
+  assert.equal((await send('weekly-follows', auth, follow, oldId)).status, 409)
+  assert.deepEqual(called, [])
+  const followed = await send('weekly-follows', auth, follow)
+  assert.equal(followed.headers.get('Cache-Control'), 'private, no-store')
+  assert.deepEqual(await followed.json(), { works: ['serial'] })
+  const guess = { revision: 1, predictionIndex: 0 }
+  assert.deepEqual(await (await send(role + 'guess', auth, guess)).json(), { guess })
+  assert.deepEqual(await (await send(role + 'reveal', auth)).json(), { items: [] })
+  assert.equal(called.length, 3)
 })

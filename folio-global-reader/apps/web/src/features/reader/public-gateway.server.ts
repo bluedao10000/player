@@ -223,6 +223,8 @@ export async function publicReaderAuth(request: Request, url: URL, settings: Ful
     ? { wechat: false, google: false, wallet: false } : unavailableMembership))
   const cookies = readerCookies(request.headers.get('Cookie'), action)
   if (cookies === null) return reply(400)
+  if ((action === 'weekly-follows' || roleplayRequest(action, post) === 'account') &&
+      !cookies.split('; ').some(value => value.startsWith(sessionCookie + '='))) return reply(401)
 
   let body: string | undefined
   try {

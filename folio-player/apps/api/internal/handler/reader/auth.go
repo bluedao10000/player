@@ -77,10 +77,14 @@ func (s service) routes(r *gin.Engine, runtime ...*ExplorationRuntime) {
 	g.POST("/native/wechat", s.nativeWechat)
 	g.POST("/native/store/notifications", billing.StoreNotifications(s.db))
 	s.globalAccount(g.Group("", globalOnly, s.authenticate))
+	g.POST("/guest/session", s.requireGuest, s.guestSession)
+	chat := g.Group("", s.authenticateChat)
+	s.explorationRoutes(chat)
+	s.roleplayRoutes(chat)
 	g.Use(s.authenticate)
+	s.episodeProgressRoutes(g)
 	g.POST("/companion-exposure", s.companionExposure)
-	s.explorationRoutes(g)
-	s.roleplayRoutes(g)
+	s.branchRoutes(g.Group("/exploration/:work"))
 	g.POST("/native/store/receipt", billing.StoreReceipt(s.db))
 	g.POST("/native/account/delete", s.deleteAccount)
 	g.POST("/native/link/apple", s.nativeApple)
@@ -240,7 +244,7 @@ func (s service) verify(c *gin.Context) {
 		if err = tx.QueryRow(ctx, queries.FindOrCreateReader, email).Scan(&id); err != nil {
 			return err
 		}
-		token, err = newSession(ctx, tx, id)
+		token, err = loginSession(c, tx, id)
 		verified = err == nil
 		return err
 	})

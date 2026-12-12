@@ -5,9 +5,11 @@ import SwiftUI
 
 enum AccountError: LocalizedError {
   case message(String)
+  case response(status: Int, code: String?, message: String)
+
   var errorDescription: String? {
     switch self {
-    case .message(let value): value
+    case .message(let value), .response(_, _, let value): value
     }
   }
 }
@@ -121,6 +123,8 @@ struct MemberInfo: Decodable {
   private(set) var user: ReaderState?
   private(set) var member: MemberInfo?
   private(set) var token: String?
+  private(set) var readerGeneration = 0
+  private(set) var weeklyFollows: Set<String>?
   var issue: String?
   private let defaults = UserDefaults.standard
   private var guestKey: String { sandbox ? "folio.native.shelf.v1.sandbox" : "folio.native.shelf.v1" }
@@ -130,6 +134,8 @@ struct MemberInfo: Decodable {
   private var syncing = false
   private var scheduled: Task<Void, Never>?
   private var membershipRequest = 0
+  private var weeklyFollowsWrite = 0
+  private var changingWeeklyFollows = false
   init() {
     records = Self.restore(Records.self, key: "folio.native.shelf.v1") ?? Records()
   }
@@ -179,7 +185,8 @@ struct MemberInfo: Decodable {
     if http.statusCode == 401 && usedToken != nil && !path.hasPrefix("native/link/") { try leave() }
     guard (200..<300).contains(http.statusCode) else {
       let error = (try? JSONSerialization.jsonObject(with: data)) as? [String: String]
-      throw AccountError.message(error?["error"] ?? "网络暂时连不上，请稍后重试。")
+      throw AccountError.response(status: http.statusCode, code: error?["code"],
+        message: error?["error"] ?? "网络暂时连不上，请稍后重试。")
     }
     return data
   }
@@ -199,6 +206,7 @@ struct MemberInfo: Decodable {
     let updated = try JSONDecoder().decode(ReaderState.self, from: try await call("state"))
     if user?.id != updated.id {
       cache = Self.restore(Cache.self, key: cacheKey(updated.id)) ?? Cache()
+      clearWeeklyReader()
     }
     user = updated
     if !updated.pending {
@@ -210,6 +218,42 @@ struct MemberInfo: Decodable {
       schedule()
     }
     try await refreshMembership()
+  }
+  func refreshWeeklyFollows() async throws {
+    try await updateWeeklyFollows(nil)
+  }
+  func setWeeklyFollowing(_ work: String, following: Bool) async throws {
+    try await updateWeeklyFollows(["work": work, "following": following])
+  }
+  private func updateWeeklyFollows(_ body: [String: Any]?) async throws {
+    guard let reader = user?.id else { throw AccountError.message("登录后可以追番。") }
+    struct Result: Decodable { let works: [String] }
+    let account = readerGeneration
+    if changingWeeklyFollows {
+      if body == nil { return }
+      throw AccountError.message("正在更新追番，请稍候。")
+    }
+    if body != nil {
+      changingWeeklyFollows = true
+      weeklyFollowsWrite += 1
+    }
+    let version = weeklyFollowsWrite
+    defer {
+      if body != nil && account == readerGeneration {
+        changingWeeklyFollows = false
+      }
+    }
+    let data = try await call("weekly-follows", body)
+    let result = try JSONDecoder().decode(Result.self, from: data)
+    try Task.checkCancellation()
+    if user?.id == reader && account == readerGeneration && version == weeklyFollowsWrite {
+      weeklyFollows = Set(result.works)
+    }
+  }
+  private func clearWeeklyReader() {
+    readerGeneration += 1
+    changingWeeklyFollows = false
+    weeklyFollows = nil
   }
   func refreshMembership() async throws {
     guard token != nil else { return }
@@ -250,6 +294,7 @@ struct MemberInfo: Decodable {
   private func leave() throws {
     defer {
       scheduled?.cancel()
+      clearWeeklyReader()
       token = nil
       user = nil
       member = nil

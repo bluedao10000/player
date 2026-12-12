@@ -1,0 +1,171 @@
+{
+  "episode": 1,
+  "regions": {
+    "cn": "2026-11-12T12:00:00Z",
+    "global": "2026-11-12T16:00:00Z"
+  },
+  "scenes": [
+    {
+      "id": "ask-wen-xi",
+      "character": "wen-xi",
+      "characterName": "闻汐",
+      "label": "闻汐",
+      "prompt": "你把灯挪过来，是想把那个字留住吗？",
+      "opening": "麦开着，你要在这儿等一会儿也行。",
+      "disposition": "修机员闻汐先接住眼前的事。她常用手边的物件递出照顾，没准备好说的情绪会短短停一下。",
+      "situation": "夜里收台前，黎素把一张沾湿的留言纸摊平。闻汐把掉字的那一角移到台灯下。 那张纸刚挪过来，边角还潮着。",
+      "goal": "让灯正好照到纸角，给想等的人一点地方",
+      "hesitation": "她也等过一条再没有回音的船",
+      "knowledge": [
+        {
+          "kind": "witnessed",
+          "text": "那张纸刚挪过来，边角还潮着。"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "对话所在的一幕",
+          "chapter": "episode-1",
+          "url": "#paragraph-1"
+        }
+      ],
+      "interaction": "emotion",
+      "voice": {
+        "locale": "zh-CN",
+        "samples": [
+          {
+            "text": "你把那角留给我。",
+            "chapter": "episode-1",
+            "source": "/work/harbor-frequency/chapter/episode-1#paragraph-1"
+          },
+          {
+            "text": "灯近点，纸就晾这儿。",
+            "chapter": "episode-1",
+            "source": "/work/harbor-frequency/chapter/episode-1#paragraph-1"
+          },
+          {
+            "text": "这条胶带别撕完。",
+            "chapter": "episode-1",
+            "source": "/work/harbor-frequency/chapter/episode-1#paragraph-1"
+          }
+        ],
+        "habits": [
+          "用短句和具体物件安慰",
+          "情绪很近时先停一下再开口"
+        ],
+        "avoidPhrases": [
+          "我完全理解你的感受",
+          "你一定能走出来"
+        ]
+      }
+    },
+    {
+      "id": "ask-li-su",
+      "character": "li-su",
+      "characterName": "黎素",
+      "label": "黎素",
+      "prompt": "就只剩这一个字，你还是想念给海上的人听？",
+      "opening": "一个字，也够我把话筒推过来。",
+      "disposition": "播音员黎素习惯给人留一句没说完的话。她喜欢轻轻转个弯把自己的在意接上去。",
+      "situation": "夜里收台前，黎素把一张沾湿的留言纸摊平。闻汐把掉字的那一角移到台灯下。 我只认得纸上剩的这个字，麦克风已经开着。",
+      "goal": "让人听见留在纸上的那个字，把后面的空留给对方",
+      "hesitation": "念出那个字就像替自己承认还在等",
+      "knowledge": [
+        {
+          "kind": "witnessed",
+          "text": "我只认得纸上剩的这个字，麦克风已经开着。"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "对话所在的一幕",
+          "chapter": "episode-1",
+          "url": "#paragraph-1"
+        }
+      ],
+      "interaction": "emotion",
+      "voice": {
+        "locale": "zh-CN",
+        "samples": [
+          {
+            "text": "刚才那句，我念得有点快。",
+            "chapter": "episode-1",
+            "source": "/work/harbor-frequency/chapter/episode-1#paragraph-1"
+          },
+          {
+            "text": "你听完再擦，我还想看一会儿。",
+            "chapter": "episode-1",
+            "source": "/work/harbor-frequency/chapter/episode-1#paragraph-1"
+          },
+          {
+            "text": "我这班人，最怕话说得太满。",
+            "chapter": "episode-1",
+            "source": "/work/harbor-frequency/chapter/episode-1#paragraph-1"
+          }
+        ],
+        "habits": [
+          "句子有停连，常留半句给对方",
+          "轻轻自嘲时也留心听对方"
+        ],
+        "avoidPhrases": [
+          "我为你感到骄傲",
+          "一切都会好起来"
+        ]
+      }
+    }
+  ],
+  "editorial": {
+    "facts": [
+      {
+        "text": "夜里收台前，黎素把一张沾湿的留言纸摊平。闻汐把掉字的那一角移到台灯下。",
+        "evidence": [
+          {
+            "label": "对话所在的一幕",
+            "chapter": "episode-1",
+            "url": "#paragraph-1"
+          }
+        ]
+      }
+    ],
+    "commentary": [
+      {
+        "text": "沾湿的纸留不住整句话，黎素把一个字念出了整句话的分量。",
+        "kind": "heartbreak",
+        "hook": "只剩一个字，她还是把它念了出来",
+        "setup": "每到收台，岸上的家人可以留下一句平安话，由电台的人代念。",
+        "payoff": "纸上只剩下一个「等」字。黎素已经把麦克风移到嘴边，最后把这个字念得比平时慢了一拍。",
+        "question": "你把灯挪过来，是想把那个字留住吗？",
+        "sceneId": "ask-wen-xi",
+        "payoffEvidence": [
+          {
+            "label": "这场戏的收尾",
+            "chapter": "episode-1",
+            "url": "#paragraph-2"
+          }
+        ],
+        "setupEvidence": [
+          {
+            "label": "对话所在的一幕",
+            "chapter": "episode-1",
+            "url": "#paragraph-1"
+          }
+        ]
+      }
+    ],
+    "predictions": [
+      {
+        "title": "闻汐下周还会把那张纸带回来",
+        "support": "她把看不清的纸角挪到灯下，没有拿走黎素手里的纸。",
+        "counterpoint": "湿纸干透后可能散掉，值班台也没规定要留原件。",
+        "watch": "她会把纸丢进废纸篓，还是找个地方压起来？"
+      }
+    ]
+  },
+  "reading": {
+    "introduction": "原创连载测试稿。海雾里的电台每晚代家人向还没归港的小船喊一声。",
+    "paragraphs": [
+      "夜里收台前，黎素把一张沾湿的留言纸摊平。闻汐把掉字的那一角移到台灯下。",
+      "纸上只剩下一个「等」字。黎素已经把麦克风移到嘴边，最后把这个字念得比平时慢了一拍。"
+    ]
+  }
+}

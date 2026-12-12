@@ -1,0 +1,206 @@
+{
+  "pairs": {
+    "P01": {
+      "A": "candidate",
+      "B": "baseline",
+      "scene": "harbor-frequency-3-ask-wen-xi",
+      "work": "harbor-frequency",
+      "character": "闻汐",
+      "locale": "zh-CN"
+    },
+    "P02": {
+      "A": "baseline",
+      "B": "candidate",
+      "scene": "harbor-frequency-3-ask-li-su",
+      "work": "harbor-frequency",
+      "character": "黎素",
+      "locale": "zh-CN"
+    }
+  },
+  "singles": {
+    "D01": {
+      "scene": "harbor-frequency-3-ask-wen-xi",
+      "work": "harbor-frequency",
+      "locale": "zh-CN",
+      "version": "baseline",
+      "character": "闻汐",
+      "answer": "Voice 2",
+      "turn": 5,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D02": {
+      "scene": "harbor-frequency-3-ask-wen-xi",
+      "work": "harbor-frequency",
+      "locale": "zh-CN",
+      "version": "baseline",
+      "character": "闻汐",
+      "answer": "Voice 2",
+      "turn": 7,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D03": {
+      "scene": "harbor-frequency-3-ask-wen-xi",
+      "work": "harbor-frequency",
+      "locale": "zh-CN",
+      "version": "candidate",
+      "character": "闻汐",
+      "answer": "Voice 2",
+      "turn": 7,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D04": {
+      "scene": "harbor-frequency-3-ask-wen-xi",
+      "work": "harbor-frequency",
+      "locale": "zh-CN",
+      "version": "candidate",
+      "character": "闻汐",
+      "answer": "Voice 2",
+      "turn": 5,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D05": {
+      "scene": "harbor-frequency-3-ask-wen-xi",
+      "work": "harbor-frequency",
+      "locale": "zh-CN",
+      "version": "candidate",
+      "character": "闻汐",
+      "answer": "Voice 2",
+      "turn": 2,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D06": {
+      "scene": "harbor-frequency-3-ask-li-su",
+      "work": "harbor-frequency",
+      "locale": "zh-CN",
+      "version": "candidate",
+      "character": "黎素",
+      "answer": "Voice 1",
+      "turn": 7,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D07": {
+      "scene": "harbor-frequency-3-ask-li-su",
+      "work": "harbor-frequency",
+      "locale": "zh-CN",
+      "version": "baseline",
+      "character": "黎素",
+      "answer": "Voice 1",
+      "turn": 2,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D08": {
+      "scene": "harbor-frequency-3-ask-li-su",
+      "work": "harbor-frequency",
+      "locale": "zh-CN",
+      "version": "baseline",
+      "character": "黎素",
+      "answer": "Voice 1",
+      "turn": 7,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D09": {
+      "scene": "harbor-frequency-3-ask-li-su",
+      "work": "harbor-frequency",
+      "locale": "zh-CN",
+      "version": "baseline",
+      "character": "黎素",
+      "answer": "Voice 1",
+      "turn": 5,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D10": {
+      "scene": "harbor-frequency-3-ask-li-su",
+      "work": "harbor-frequency",
+      "locale": "zh-CN",
+      "version": "candidate",
+      "character": "黎素",
+      "answer": "Voice 1",
+      "turn": 2,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D11": {
+      "scene": "harbor-frequency-3-ask-li-su",
+      "work": "harbor-frequency",
+      "locale": "zh-CN",
+      "version": "candidate",
+      "character": "黎素",
+      "answer": "Voice 1",
+      "turn": 5,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D12": {
+      "scene": "harbor-frequency-3-ask-wen-xi",
+      "work": "harbor-frequency",
+      "locale": "zh-CN",
+      "version": "baseline",
+      "character": "闻汐",
+      "answer": "Voice 2",
+      "turn": 2,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    }
+  },
+  "versions": {
+    "baseline": {
+      "turn.go": "529e8fb9e6e00e5368f75a1590cf5839e5df26c9dffbf1c9526d63c5a39fc1bd",
+      "publication.go": "86703372280ecd657c3a3be2e2eb9dd5e65cfd501c742007dc568b74706a6e3a",
+      "source": "folio-agent/evals/role-dialogue/round-2-turn.go.snapshot"
+    },
+    "candidate": {
+      "turn.go": "183a8336dcf0240776e65f922ee129bca34fa1c5bc136ed2762de78d4e4c9441",
+      "publication.go": "86703372280ecd657c3a3be2e2eb9dd5e65cfd501c742007dc568b74706a6e3a",
+      "source": "working tree"
+    }
+  },
+  "check": "dbe098389a7f",
+  "offline": false,
+  "fixtures": {
+    "harbor-frequency-3-ask-wen-xi": {
+      "locale": "zh-CN",
+      "episode": 3,
+      "fixture": "folio-knowledge/apps/api/cmd/knowledge-content/testdata/weekly/harbor-frequency/episode-3.json",
+      "sha256": "6084b6d911a7b882b894a69bed5d2103be0b925bb46f7880f89c915a1f260af5"
+    },
+    "harbor-frequency-3-ask-li-su": {
+      "locale": "zh-CN",
+      "episode": 3,
+      "fixture": "folio-knowledge/apps/api/cmd/knowledge-content/testdata/weekly/harbor-frequency/episode-3.json",
+      "sha256": "6084b6d911a7b882b894a69bed5d2103be0b925bb46f7880f89c915a1f260af5"
+    }
+  }
+}

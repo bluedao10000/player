@@ -1,0 +1,39 @@
+-- name: ListFollowedWorks
+SELECT coalesce(array_agg(work ORDER BY work), ARRAY[]::text[])
+FROM reader_work_follows WHERE reader_id=$1
+
+-- name: FollowWork
+INSERT INTO reader_work_follows(reader_id,work) VALUES($1,$2)
+ON CONFLICT DO NOTHING
+
+-- name: UnfollowWork
+DELETE FROM reader_work_follows WHERE reader_id=$1 AND work=$2
+
+-- name: GetEpisodeGuess
+SELECT publication_revision,prediction_index,note FROM reader_episode_guesses
+WHERE reader_id=$1 AND work=$2 AND chapter=$3 AND publication_revision=$4
+
+-- name: SaveEpisodeGuess
+INSERT INTO reader_episode_guesses(reader_id,work,chapter,publication_revision,prediction_index,note)
+VALUES($1,$2,$3,$4,$5,$6)
+ON CONFLICT (reader_id,work,chapter,publication_revision) DO UPDATE SET
+    prediction_index=EXCLUDED.prediction_index,
+    note=EXCLUDED.note,
+    updated_at=clock_timestamp()
+
+-- name: ListEpisodeGuesses
+SELECT chapter,publication_revision,prediction_index,note FROM reader_episode_guesses
+WHERE reader_id=$1 AND work=$2 AND chapter=ANY($3)
+
+-- name: LockEpisodeProgress
+SELECT pg_advisory_xact_lock(hashtextextended('episode-progress/' || $1::text || '/' || $2::text,0))
+
+-- name: EpisodeGuessLocked
+SELECT EXISTS (
+    SELECT FROM reader_episode_guess_locks WHERE reader_id=$1 AND work=$2 AND chapter=$3
+)
+
+-- name: LockRevealedEpisodeGuesses
+INSERT INTO reader_episode_guess_locks(reader_id,work,chapter)
+SELECT $1,$2,chapter FROM unnest($3::text[]) AS source(chapter)
+ON CONFLICT DO NOTHING

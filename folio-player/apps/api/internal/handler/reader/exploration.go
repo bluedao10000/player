@@ -8,6 +8,7 @@ import (
 	"errors"
 	"net/http"
 	"strings"
+	"time"
 	"unicode/utf8"
 
 	packs "anime-agent/api/internal/repository/queries/companion"
@@ -118,7 +119,6 @@ type exploreSessionSummary struct {
 
 func (s service) explorationRoutes(g *gin.RouterGroup) {
 	group := g.Group("/exploration/:work")
-	s.branchRoutes(group)
 	group.GET("", s.explorationState)
 	group.GET("/turns/:id", s.explorationTurn)
 	group.GET("/turns/:id/events", s.explorationEvents)
@@ -280,7 +280,7 @@ func (s service) respondExploreState(c *gin.Context, sessionID string) {
 		turns = []exploreTurn{}
 	}
 	response := gin.H{"work": work, "sessionId": session.ID, "chapter": session.Chapter, "scene": session.Scene, "contextKind": session.ContextKind, "turns": turns}
-	if creativeEnabled() {
+	if !c.GetBool("guest") && creativeEnabled() {
 		response["storyBranchesEnabled"] = true
 	}
 	c.JSON(200, response)
@@ -321,6 +321,11 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 
 	enqueued := false
 	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
+		if c.GetBool("guest") {
+			if _, err := tx.Exec(ctx, q.LockReader, reader); err != nil {
+				return err
+			}
+		}
 		if err := tx.QueryRow(ctx, q.Exploration["LockSession"], reader, work, session.ID).Scan(&session.ID, &session.Chapter, &session.Scene, &session.ContextKind); err != nil {
 			return err
 		}
@@ -378,12 +383,20 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 			if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 				return err
 			}
-			if err := readerquota.Reserve(ctx, tx, reader); err != nil {
-				return err
-			}
-			creditPeriod, err := readerquota.CreditPeriod(ctx, tx, reader)
-			if err != nil {
-				return err
+			var creditPeriod *time.Time
+			if c.GetBool("guest") {
+				if err := readerquota.CheckGuestTurn(ctx, tx, reader); err != nil {
+					return err
+				}
+			} else {
+				if err := readerquota.Reserve(ctx, tx, reader); err != nil {
+					return err
+				}
+				period, err := readerquota.CreditPeriod(ctx, tx, reader)
+				if err != nil {
+					return err
+				}
+				creditPeriod = &period
 			}
 			var run string
 			err = tx.QueryRow(ctx, q.Exploration["Submit"], reader, work, session.ID, in.ID, in.Question, chapter, scene, version,
@@ -394,11 +407,19 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 			if err != nil {
 				return err
 			}
+			if c.GetBool("guest") {
+				if err := reserveGuestTurn(ctx, tx, c, &run); err != nil {
+					return err
+				}
+			}
 			enqueued = true
 		}
 		_, err = tx.Exec(ctx, q.Exploration["Position"], reader, work, session.ID, chapter, scene, kind)
 		return err
 	})
+	if guestFailure(c, err) {
+		return
+	}
 	if errors.Is(err, readerquota.ErrExhausted) {
 		fail(c, 429, "今天的对话次数已用完，北京时间零点恢复。")
 		return

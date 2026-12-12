@@ -30,5 +30,16 @@ SELECT scene,publication_revision,state FROM reader_roleplay_sessions
 WHERE reader_id=$1 AND work=$2 AND chapter=$3 AND id=$4 FOR UPDATE
 
 -- name: WeeklyEpisodeWatches
-SELECT coalesce(array_agg(work || '/' || chapter ORDER BY work,chapter), ARRAY[]::text[])
-FROM reader_episode_watches WHERE reader_id=$1 AND work || '/' || chapter=ANY($2)
+WITH requested AS (
+    SELECT w.work,w.chapter,w.work || '/' || w.chapter AS key,
+        EXISTS (
+            SELECT FROM reader_roleplay_sessions s
+            WHERE (s.reader_id,s.work,s.chapter)=(w.reader_id,w.work,w.chapter)
+              AND jsonb_path_exists(s.state,'$.turns[*] ? (@.answer.type() == "string" && @.answer != "")')
+        ) AS chatted
+    FROM reader_episode_watches w
+    WHERE w.reader_id=$1 AND w.work || '/' || w.chapter=ANY($2)
+)
+SELECT coalesce(array_agg(key ORDER BY work,chapter), ARRAY[]::text[]),
+       coalesce(array_agg(key ORDER BY work,chapter) FILTER (WHERE chatted), ARRAY[]::text[])
+FROM requested

@@ -135,6 +135,9 @@ var explorationResponseLocaleSchema string
 //go:embed 096_reader_roleplay.sql
 var readerRoleplaySchema string
 
+//go:embed 097_reader_episode_progress.sql
+var readerEpisodeProgressSchema string
+
 func versions() []migration {
 	var steps []migration
 	for i := 1; i <= 48; i++ {
@@ -178,6 +181,7 @@ func versions() []migration {
 		migration{"094.sql", executeSQL(globalReaderSchema)},
 		migration{"095.sql", executeSQL(paypalPaymentsSchema)},
 		migration{"096.sql", executeSQL(readerRoleplaySchema)},
+		migration{"097.sql", executeSQL(readerEpisodeProgressSchema)},
 	)
 }
 

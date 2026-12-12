@@ -1,0 +1,49 @@
+-- name: GuestSalt
+SELECT salt::text FROM reader_guest_salt
+
+-- name: AuthenticateGuest
+SELECT s.reader_id FROM reader_guest_sessions s JOIN reader_identities i ON i.id=s.reader_id
+WHERE s.digest=$1 AND s.expires_at>now() AND i.is_guest AND i.deleted_at IS NULL
+
+-- name: ClaimGuestTrial
+SELECT claim_guest_trial($1,$2)
+
+-- name: PurgeExpiredGuests
+SELECT purge_expired_guests()
+
+-- name: LockGuestIP
+SELECT pg_advisory_xact_lock(82045139,hashtext(encode($1,'hex')))
+
+-- name: GuestSessionsUsed
+SELECT count(*) FROM reader_guest_activity WHERE ip_hash=$1 AND slot IS NULL AND created_at>now()-interval '1 hour'
+
+-- name: CreateGuest
+WITH guest AS (
+ INSERT INTO reader_identities(is_guest) VALUES(true) RETURNING id
+), issued AS (
+ INSERT INTO reader_guest_sessions(digest,reader_id,ip_hash,expires_at)
+ SELECT $1,id,$2,now()+interval '7 days' FROM guest RETURNING reader_id
+)
+INSERT INTO reader_guest_activity(guest_id,ip_hash) SELECT reader_id,$2 FROM issued RETURNING guest_id
+
+-- name: GuestTurnsUsed
+SELECT count(*) FROM reader_guest_activity WHERE guest_id=$1 AND slot IS NOT NULL
+
+-- name: GuestIPTurnsUsed
+SELECT count(*) FROM reader_guest_activity WHERE ip_hash=$1 AND slot IS NOT NULL
+ AND quota_day=(now() AT TIME ZONE 'Asia/Shanghai')::date
+
+-- name: ReserveGuestTurn
+-- Skip slots held by in-flight model calls from other IPs. The unique key
+-- also covers a concurrent commit between taking the snapshot and the lock.
+WITH free AS MATERIALIZED (
+ SELECT n FROM generate_series(1,$3::int) n
+ WHERE NOT EXISTS (SELECT FROM reader_guest_activity
+   WHERE quota_day=(now() AT TIME ZONE 'Asia/Shanghai')::date AND slot=n)
+), candidate AS (
+ SELECT n FROM free WHERE pg_try_advisory_xact_lock(82045140,n) LIMIT 1
+), reserved AS (
+ INSERT INTO reader_guest_activity(guest_id,ip_hash,slot,run_id)
+ SELECT $1,$2,n,$4 FROM candidate ON CONFLICT DO NOTHING RETURNING slot
+)
+SELECT EXISTS(SELECT FROM candidate),EXISTS(SELECT FROM reserved)

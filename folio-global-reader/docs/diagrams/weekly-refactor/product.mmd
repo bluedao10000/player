@@ -1,0 +1,17 @@
+%% Folio · 产品目标方案 · 2026-12-12
+flowchart LR
+  home["本周在追<br/>我的追番 + 当季热门"] -->|选集| gate{"确认已看？"}
+  gate -. 未看只留排期 .-> home
+  gate -->|已看| fire["聊燃点 · 铺垫与兑现"]
+  gate --> hurt["聊意难平 · 选择与代价"]
+  gate --> guess["猜下集 · 线索与反证"]
+  fire --> talk
+  hurt --> talk["和角色对话<br/>同人演绎 · 可切回查证"]
+  guess --> talk
+  talk -->|自愿留下一问| next["下集回看<br/>已看后再揭晓"]
+  guess -. 可直接留猜想 .-> next
+  next -->|追踪结果，带着新问题回来| home
+  classDef main fill:#153d42,color:#fff,stroke:#153d42
+  classDef emotion fill:#fff0e7,stroke:#d06544
+  class talk main
+  class fire,hurt,guess emotion

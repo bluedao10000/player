@@ -204,7 +204,7 @@ test('the domestic home only serializes spoiler-safe weekly entries and degrades
   assert.match(html, /class="folio-agent-action" href="\/work\/test-serial\/chapter\/episode-four\?roleplay=1#episode-roleplay"/)
   assert.ok(html.indexOf('id="home-agent-heading"') < html.indexOf('id="weekly-updates-heading"'))
   assert.match(html, /本周更新/)
-  assert.match(html, /第 4 集 · 国内已播/)
+  assert.match(html, /第 4 集<\/span><span>国内已播/)
   assert.match(html, /\/work\/test-serial\/chapter\/episode-four\?roleplay=1#episode-roleplay/)
   assert.doesNotMatch(html, /剧透标题|wrong\.example|非法链接/)
   updates = null
@@ -214,17 +214,18 @@ test('the domestic home only serializes spoiler-safe weekly entries and degrades
   const fallbackHtml = await fallback.text()
   assert.match(fallbackHtml, /Folio Agent · 剧情陪聊/)
   assert.match(fallbackHtml, /class="folio-agent-action" href="\/work\/discovery-work\?explore=1&amp;contextKind=work"/)
-  assert.doesNotMatch(fallbackHtml, /id="weekly-updates-heading"/)
+  assert.match(fallbackHtml, /本周的更新列表没加载出来。/)
 
   updates = [scheduled]
   const upcomingHtml = await (await landing(home)).text()
   assert.match(upcomingHtml, /Folio Agent · 剧情陪聊/)
-  assert.match(upcomingHtml, /第 5 集 · 国内待播/)
+  assert.match(upcomingHtml, /第 5 集<\/span><span>国内待播/)
 
   discovery = []
   updates = []
   const emptyHtml = await (await landing(home)).text()
   assert.match(emptyHtml, /角色对话暂未开放/)
+  assert.match(emptyHtml, /这周没有新集。/)
   assert.match(emptyHtml, /class="folio-agent-action" href="\/works">浏览作品目录/)
 })
 

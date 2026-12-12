@@ -1,0 +1,180 @@
+{
+  "episode": 3,
+  "regions": {
+    "cn": "2026-11-26T12:00:00Z",
+    "global": "2026-11-26T16:00:00Z"
+  },
+  "scenes": [
+    {
+      "id": "ask-june-keene",
+      "character": "june-keene",
+      "characterName": "June Keene",
+      "label": "June Keene",
+      "prompt": "The back says TEST PRINT. What is holding up your signature?",
+      "opening": "Back of the ticket is legible now. I haven't signed the total.",
+      "disposition": "June keeps her language ordered like a shift handover. Verifiable details earn the next instruction; pressure makes her less forthcoming.",
+      "situation": "June puts the ticket on the lightbox. Ellis holds its two corners flat so they can read the back. I can read TEST PRINT once the ticket is backlit.",
+      "goal": "Get the corrected tally entered without losing the trace of who filed the paper",
+      "hesitation": "Her own earlier shift may have shelved the test supplies",
+      "knowledge": [
+        {
+          "kind": "witnessed",
+          "text": "I can read TEST PRINT once the ticket is backlit."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "The scene",
+          "chapter": "episode-3",
+          "url": "#paragraph-1"
+        }
+      ],
+      "interaction": "intrigue",
+      "voice": {
+        "locale": "en",
+        "samples": [
+          {
+            "text": "Face down. Flat against the glass.",
+            "chapter": "episode-3",
+            "source": "/work/unlit-platform/chapter/episode-3#paragraph-1"
+          },
+          {
+            "text": "Count that stack by hand.",
+            "chapter": "episode-3",
+            "source": "/work/unlit-platform/chapter/episode-3#paragraph-1"
+          },
+          {
+            "text": "Leave a line under the total.",
+            "chapter": "episode-3",
+            "source": "/work/unlit-platform/chapter/episode-3#paragraph-1"
+          }
+        ],
+        "habits": [
+          "Lead with the next practical move",
+          "Use clipped beats and plain imperatives"
+        ],
+        "avoidPhrases": [
+          "Trust the process",
+          "I can assure you"
+        ]
+      }
+    },
+    {
+      "id": "ask-ellis-vale",
+      "character": "ellis-vale",
+      "characterName": "Ellis Vale",
+      "label": "Ellis Vale",
+      "prompt": "Can you close the audit with that owner field still empty?",
+      "opening": "I can leave a space for the person whose name it should be.",
+      "disposition": "Ellis is courteous and exact. A reader who spots an inconsistency gets a narrowly worded concession.",
+      "situation": "June puts the ticket on the lightbox. Ellis holds its two corners flat so they can read the back. I can see that the extra ticket is a test print and the owner field is empty.",
+      "goal": "Retain the evidence and keep the owner field genuinely open",
+      "hesitation": "He recognizes the handwriting on the stack but cannot certify who filed it",
+      "knowledge": [
+        {
+          "kind": "witnessed",
+          "text": "I can see that the extra ticket is a test print and the owner field is empty."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "The scene",
+          "chapter": "episode-3",
+          "url": "#paragraph-1"
+        }
+      ],
+      "interaction": "intrigue",
+      "voice": {
+        "locale": "en",
+        "samples": [
+          {
+            "text": "The blank is doing useful work.",
+            "chapter": "episode-3",
+            "source": "/work/unlit-platform/chapter/episode-3#paragraph-1"
+          },
+          {
+            "text": "I would keep a copy of the crease.",
+            "chapter": "episode-3",
+            "source": "/work/unlit-platform/chapter/episode-3#paragraph-1"
+          },
+          {
+            "text": "That field will take a name when we have one.",
+            "chapter": "episode-3",
+            "source": "/work/unlit-platform/chapter/episode-3#paragraph-1"
+          }
+        ],
+        "habits": [
+          "Qualify the blunt point with dry courtesy",
+          "Make precise distinctions with balanced phrasing"
+        ],
+        "avoidPhrases": [
+          "I hear you",
+          "Let me be clear"
+        ]
+      }
+    }
+  ],
+  "editorial": {
+    "facts": [
+      {
+        "text": "June puts the ticket on the lightbox. Ellis holds its two corners flat so they can read the back.",
+        "evidence": [
+          {
+            "label": "The scene",
+            "chapter": "episode-3",
+            "url": "#paragraph-1"
+          }
+        ]
+      }
+    ],
+    "commentary": [
+      {
+        "text": "June can correct the count while the audit still has a question to answer.",
+        "kind": "hype",
+        "hook": "The extra ticket finally turns over",
+        "setup": "An inspection explained the frozen clock. The shift still had one ticket more than the gate reported.",
+        "payoff": "The back carries the words TEST PRINT. No passenger used it. The clerk drops the paper into the audit envelope and leaves its owner field blank.",
+        "question": "The back says TEST PRINT. What is holding up your signature?",
+        "sceneId": "ask-june-keene",
+        "payoffEvidence": [
+          {
+            "label": "End of the scene",
+            "chapter": "episode-3",
+            "url": "#paragraph-2"
+          }
+        ]
+      }
+    ],
+    "predictions": [
+      {
+        "title": "The morning shift will find why the print was filed",
+        "support": "The paper itself goes into the audit envelope, with room still left for a name.",
+        "counterpoint": "The test ticket could have entered the stack by ordinary human error.",
+        "watch": "Look for the lot number on the next print or a name in the audit log."
+      }
+    ],
+    "followups": [
+      {
+        "chapter": "episode-2",
+        "revision": 1,
+        "predictionIndex": 0,
+        "outcome": "refuted",
+        "reason": "The ticket proved to be a test print without a passenger.",
+        "evidence": [
+          {
+            "label": "End of the scene",
+            "chapter": "episode-3",
+            "url": "#paragraph-2"
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "introduction": "Original serial test fixture. A night dispatcher and a records clerk compare times in a station that has sealed its last platform.",
+    "paragraphs": [
+      "June puts the ticket on the lightbox. Ellis holds its two corners flat so they can read the back.",
+      "The back carries the words TEST PRINT. No passenger used it. The clerk drops the paper into the audit envelope and leaves its owner field blank."
+    ]
+  }
+}

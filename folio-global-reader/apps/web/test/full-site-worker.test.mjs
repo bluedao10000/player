@@ -179,7 +179,7 @@ test('home and directory SSR use current asset tags, escaped home data and the b
   assert.doesNotMatch(html, /<!--# include/)
   assert.match(html, /id="app"/)
   assert.match(html, /\/work\/tidepost\/chapter\/night-courier\?roleplay=1#episode-roleplay/)
-  assert.match(html, /第 1 集 · 海外已播/)
+  assert.match(html, /第 1 集<\/span><span>海外已播/)
   const data = html.match(/id="folio-home-data" type="application\/json">([^<]*)<\/script>/)[1]
   assert.match(data, /\\u003c\/script>/)
   const home = JSON.parse(data)

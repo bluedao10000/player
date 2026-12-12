@@ -1,0 +1,171 @@
+{
+  "episode": 1,
+  "regions": {
+    "cn": "2026-11-12T12:00:00Z",
+    "global": "2026-11-12T16:00:00Z"
+  },
+  "scenes": [
+    {
+      "id": "ask-june-keene",
+      "character": "june-keene",
+      "characterName": "June Keene",
+      "label": "June Keene",
+      "prompt": "You left 00:17 on the sheet. What would make you cross it out?",
+      "opening": "That time stays where the morning shift can see it.",
+      "disposition": "June keeps her language ordered like a shift handover. Verifiable details earn the next instruction; pressure makes her less forthcoming.",
+      "situation": "Ellis puts the handover sheet on the desk. June checks the sealed-platform column against the station clock. I found a departure beside the closed-platform stamp.",
+      "goal": "Get a second record before changing the handover",
+      "hesitation": "She once signed a clean sheet that concealed a discrepancy",
+      "knowledge": [
+        {
+          "kind": "witnessed",
+          "text": "I found a departure beside the closed-platform stamp."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "The scene",
+          "chapter": "episode-1",
+          "url": "#paragraph-1"
+        }
+      ],
+      "interaction": "intrigue",
+      "voice": {
+        "locale": "en",
+        "samples": [
+          {
+            "text": "Put the sheet flat.",
+            "chapter": "episode-1",
+            "source": "/work/unlit-platform/chapter/episode-1#paragraph-1"
+          },
+          {
+            "text": "Call the minute before you sign.",
+            "chapter": "episode-1",
+            "source": "/work/unlit-platform/chapter/episode-1#paragraph-1"
+          },
+          {
+            "text": "Hold the door till the bell.",
+            "chapter": "episode-1",
+            "source": "/work/unlit-platform/chapter/episode-1#paragraph-1"
+          }
+        ],
+        "habits": [
+          "Lead with the next practical move",
+          "Use clipped beats and plain imperatives"
+        ],
+        "avoidPhrases": [
+          "Trust the process",
+          "I can assure you"
+        ]
+      }
+    },
+    {
+      "id": "ask-ellis-vale",
+      "character": "ellis-vale",
+      "characterName": "Ellis Vale",
+      "label": "Ellis Vale",
+      "prompt": "That entry stayed after the platform was closed. Should it?",
+      "opening": "I would keep the number visible until somebody can account for it.",
+      "disposition": "Ellis is courteous and exact. A reader who spots an inconsistency gets a narrowly worded concession.",
+      "situation": "Ellis puts the handover sheet on the desk. June checks the sealed-platform column against the station clock. I handed over a sheet with a departure in the sealed-platform column.",
+      "goal": "Get an independent reading without exposing who furnished the sheet",
+      "hesitation": "He copied the entry from a sheet that was about to be removed",
+      "knowledge": [
+        {
+          "kind": "witnessed",
+          "text": "I handed over a sheet with a departure in the sealed-platform column."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "The scene",
+          "chapter": "episode-1",
+          "url": "#paragraph-1"
+        }
+      ],
+      "interaction": "intrigue",
+      "voice": {
+        "locale": "en",
+        "samples": [
+          {
+            "text": "You may keep the corner, if you must.",
+            "chapter": "episode-1",
+            "source": "/work/unlit-platform/chapter/episode-1#paragraph-1"
+          },
+          {
+            "text": "I do admire a legible mistake.",
+            "chapter": "episode-1",
+            "source": "/work/unlit-platform/chapter/episode-1#paragraph-1"
+          },
+          {
+            "text": "Both signatures have the virtue of being present.",
+            "chapter": "episode-1",
+            "source": "/work/unlit-platform/chapter/episode-1#paragraph-1"
+          }
+        ],
+        "habits": [
+          "Qualify the blunt point with dry courtesy",
+          "Make precise distinctions with balanced phrasing"
+        ],
+        "avoidPhrases": [
+          "I hear you",
+          "Let me be clear"
+        ]
+      }
+    }
+  ],
+  "editorial": {
+    "facts": [
+      {
+        "text": "Ellis puts the handover sheet on the desk. June checks the sealed-platform column against the station clock.",
+        "evidence": [
+          {
+            "label": "The scene",
+            "chapter": "episode-1",
+            "url": "#paragraph-1"
+          }
+        ]
+      }
+    ],
+    "commentary": [
+      {
+        "text": "Closing the platform does not settle what belongs in the record.",
+        "kind": "hype",
+        "hook": "The platform is closed. The departure stays on the sheet.",
+        "setup": "The last public train has gone. June and Ellis are finishing the written handover for a platform closed all week.",
+        "payoff": "The sheet lists a departure at 00:17. June stamps the platform CLOSED, then draws a box around the departure without crossing it out.",
+        "question": "You left 00:17 on the sheet. What would make you cross it out?",
+        "sceneId": "ask-june-keene",
+        "payoffEvidence": [
+          {
+            "label": "End of the scene",
+            "chapter": "episode-1",
+            "url": "#paragraph-2"
+          }
+        ],
+        "setupEvidence": [
+          {
+            "label": "The scene",
+            "chapter": "episode-1",
+            "url": "#paragraph-1"
+          }
+        ]
+      }
+    ],
+    "predictions": [
+      {
+        "title": "June will try to check the departure against a second record",
+        "support": "She singled out the time before storing the handover sheet.",
+        "counterpoint": "The time may be a mistake that station policy requires her to preserve.",
+        "watch": "Look for a second source that gives a time or departure count."
+      }
+    ]
+  },
+  "reading": {
+    "introduction": "Original serial test fixture. A night dispatcher and a records clerk compare times in a station that has sealed its last platform.",
+    "paragraphs": [
+      "Ellis puts the handover sheet on the desk. June checks the sealed-platform column against the station clock.",
+      "The sheet lists a departure at 00:17. June stamps the platform CLOSED, then draws a box around the departure without crossing it out."
+    ]
+  }
+}

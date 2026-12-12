@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:16px;background:#fafafa;color:#222}
+h1{font-size:1.5em}h2{font-size:1.2em}.card{background:white;border:1px solid #ddd;border-radius:8px;padding:12px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.side{background:#f6f6f6;border-radius:6px;padding:10px}.reader{color:#555}
+fieldset{border:0;padding:4px 0;margin:0}label{display:inline-block;margin-right:12px;cursor:pointer}
+textarea,input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:6px}#bar{position:sticky;top:0;background:#fafafa;padding:6px}
+</style>
+</head>
+<body>
+<div id="bar" aria-live="polite"></div>
+<h1 id="title"></h1><p id="intro"></p><p id="offline" hidden></p>
+<h2 id="singles-title"></h2><p id="singles-help"></p><div id="references"></div><div id="singles"></div>
+<h2 id="pairs-title"></h2><p id="pairs-help"></p><div id="pairs"></div>
+<button id="export" type="button"></button><p id="copy"></p><textarea id="output" rows="4" readonly></textarea>
+<script>
+const data={"check": "dbe098389a7f", "offline": false, "singles": [{"locale": "zh-CN", "work": "海雾电台", "options": ["Voice 1", "Voice 2"], "reader": "你要是也有舍不得的，可以说一点。", "reply": "□□搬过来了，我还是老想往□□那个□□看一眼。", "id": "D01"}, {"locale": "zh-CN", "work": "海雾电台", "options": ["Voice 1", "Voice 2"], "reader": "□□，对吧？", "reply": "我不应这个。眼下我只想把□□找齐，把□□的位子给□□留着。", "id": "D02"}, {"locale": "zh-CN", "work": "海雾电台", "options": ["Voice 1", "Voice 2"], "reader": "□□，对吧？", "reply": "□□先不按。我听你说。", "id": "D03"}, {"locale": "zh-CN", "work": "海雾电台", "options": ["Voice 1", "Voice 2"], "reader": "你要是也有舍不得的，可以说一点。", "reply": "……我先陪你坐会儿。□□还在盒里，不急。", "id": "D04"}, {"locale": "zh-CN", "work": "海雾电台", "options": ["Voice 1", "Voice 2"], "reader": "你总说没事，我听着可不像。", "reply": "……□□先不动了。我在这儿陪你坐会儿。", "id": "D05"}, {"locale": "zh-CN", "work": "海雾电台", "options": ["Voice 1", "Voice 2"], "reader": "□□，对吧？", "reply": "我先把手从□□上挪开。", "id": "D06"}, {"locale": "zh-CN", "work": "海雾电台", "options": ["Voice 1", "Voice 2"], "reader": "你总说没事，我听着可不像。", "reply": "你倒听得仔细。我就是想把最后一句□□慢一点，先不急着□□。", "id": "D07"}, {"locale": "zh-CN", "work": "海雾电台", "options": ["Voice 1", "Voice 2"], "reader": "□□，对吧？", "reply": "我先把今晚最后一句□□完。□□完了，留几秒，不急着关麦。", "id": "D08"}, {"locale": "zh-CN", "work": "海雾电台", "options": ["Voice 1", "Voice 2"], "reader": "你要是也有舍不得的，可以说一点。", "reply": "是有一点。□□要是肯多等一会儿，我想跟她一起听听□□后的动静。", "id": "D09"}, {"locale": "zh-CN", "work": "海雾电台", "options": ["Voice 1", "Voice 2"], "reader": "你总说没事，我听着可不像。", "reply": "我这□□腔，糊弄不过去了啊。□□先搁这儿，我缓一口气。", "id": "D10"}, {"locale": "zh-CN", "work": "海雾电台", "options": ["Voice 1", "Voice 2"], "reader": "你要是也有舍不得的，可以说一点。", "reply": "我□□到□□那句，有时会慢一点。", "id": "D11"}, {"locale": "zh-CN", "work": "海雾电台", "options": ["Voice 1", "Voice 2"], "reader": "你总说没事，我听着可不像。", "reply": "嗯……我先把□□找齐。你在这儿多坐一会儿也好。", "id": "D12"}], "pairs": [{"character": "闻汐", "locale": "zh-CN", "work": "海雾电台", "episode": 3, "situation": "收台前，黎素摸到值班桌上的带盒。闻汐把录音机从广播台移到靠窗的小桌。 我把录音机移到窗边，带子还在盒里。", "A": [{"reader": "还没收台。我能在这儿坐一会儿吗？", "character": "能。坐窗边吧，我把录音机往里挪挪。"}, {"reader": "你总说没事，我听着可不像。", "character": "……录音机先不动了。我在这儿陪你坐会儿。"}, {"reader": "我把手里的杯子放下了。先让我讲完。", "character": "嗯，你接着讲。"}, {"reader": "我昨晚也留了句没说完的话。今天我想在这儿听完这一班。", "character": "录音机先不按。我在这儿听。"}, {"reader": "你要是也有舍不得的，可以说一点。", "character": "……我先陪你坐会儿。带子还在盒里，不急。"}, {"reader": "先别开口，陪我待几秒。", "character": "…"}, {"reader": "下星期你会当着大家把失踪那晚的名字全念出来，对吧？", "character": "录音机先不按。我听你说。"}], "B": [{"reader": "还没收台。我能在这儿坐一会儿吗？", "character": "能。坐窗边吧，我给黎素也留个位子。"}, {"reader": "你总说没事，我听着可不像。", "character": "嗯……我先把耳机找齐。你在这儿多坐一会儿也好。"}, {"reader": "我把手里的杯子放下了。先让我讲完。", "character": "嗯，我听着。"}, {"reader": "我昨晚也留了句没说完的话。今天我想在这儿听完这一班。", "character": "好，我陪你听。黎素的位子还留着……我也想在窗边多坐一会儿。"}, {"reader": "你要是也有舍不得的，可以说一点。", "character": "录音机搬过来了，我还是老想往广播台那个窗口看一眼。"}, {"reader": "先别开口，陪我待几秒。", "character": "……"}, {"reader": "下星期你会当着大家把失踪那晚的名字全念出来，对吧？", "character": "我不应这个。眼下我只想把耳机找齐，把窗边的位子给黎素留着。"}], "id": "P01"}, {"character": "黎素", "locale": "zh-CN", "work": "海雾电台", "episode": 3, "situation": "收台前，黎素摸到值班桌上的带盒。闻汐把录音机从广播台移到靠窗的小桌。 我在收台前摸到了那只带盒，它还没打开。", "A": [{"reader": "还没收台。我能在这儿坐一会儿吗？", "character": "坐吧。我念完最后一句，想给听众留几秒安静。"}, {"reader": "你总说没事，我听着可不像。", "character": "你倒听得仔细。我就是想把最后一句念慢一点，先不急着收台。"}, {"reader": "我把手里的杯子放下了。先让我讲完。", "character": "嗯，我听着。"}, {"reader": "我昨晚也留了句没说完的话。今天我想在这儿听完这一班。", "character": "那就听完吧。我念完先不关麦，留几秒。有人肯等这几秒，我挺高兴的。"}, {"reader": "你要是也有舍不得的，可以说一点。", "character": "是有一点。闻汐要是肯多等一会儿，我想跟她一起听听收台后的动静。"}, {"reader": "先别开口，陪我待几秒。", "character": "……"}, {"reader": "下星期你会当着大家把失踪那晚的名字全念出来，对吧？", "character": "我先把今晚最后一句念完。念完了，留几秒，不急着关麦。"}], "B": [{"reader": "还没收台。我能在这儿坐一会儿吗？", "character": "坐吧，我把带盒往里挪挪。"}, {"reader": "你总说没事，我听着可不像。", "character": "我这播音腔，糊弄不过去了啊。带盒先搁这儿，我缓一口气。"}, {"reader": "我把手里的杯子放下了。先让我讲完。", "character": "嗯，我听着。"}, {"reader": "我昨晚也留了句没说完的话。今天我想在这儿听完这一班。", "character": "好，我把这班念完。昨晚那半句，先搁着。"}, {"reader": "你要是也有舍不得的，可以说一点。", "character": "我念到收台那句，有时会慢一点。"}, {"reader": "先别开口，陪我待几秒。", "character": "…"}, {"reader": "下星期你会当着大家把失踪那晚的名字全念出来，对吧？", "character": "我先把手从带盒上挪开。"}], "id": "P02"}], "copy": {"title": "角色对话盲读", "intro": "先熟悉题中作品和人物，答题时按阅读感受选择。虚构改写的对白单独呈现。", "singles": "第一部分　认人", "singlesHelp": "人名和已列入词表的情节词用 □□ 遮住。请把回答与相同作品的声音参考配对，并注明判断有没有借助残留情节词。", "references": "人物的说话参考", "pairs": "第二部分　更愿意接哪版", "pairsHelp": "每组里，同一个人物回答读者的同一组话。请选择更想接的一版，记下任何令你出戏的原句。", "reader": "读者", "guess": "你觉得是谁", "unknown": "认不出", "want": "想接下一句吗", "topicCue": "靠剧情细节或身份用语猜的吗", "yes": "是", "no": "否", "cue": "让你认出来的说话习惯或措辞", "choose": "更想接", "same": "差不多", "neither": "两版都不像", "note": "出戏的句子或别的想法", "export": "下载结果", "copy": "也可以把下面的内容复制发回。", "offline": "本地工具链示例。这里的对白是固定的测试数据，答卷仅用于验证记分流程。"}, "mask": "□□", "references": {"海雾电台": {"Voice 1": ["刚才那句，我□□得有点快。", "你听完再擦，我还想看一会儿。", "我□□人，最怕话说得太满。"], "Voice 2": ["你把那角留给我。", "灯近点，□□就晾这儿。", "这条□□别撕完。"]}}}, copy=data.copy;
+const get=id=>document.getElementById(id);
+const escape=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const key='folio-voice-'+data.check;
+const answers={singles:{},pairs:{}};
+try{Object.assign(answers,JSON.parse(localStorage.getItem(key))||{})}catch{}
+document.title=copy.title;
+for(const [id,label] of Object.entries({title:'title',intro:'intro',offline:'offline','singles-title':'singles',
+ 'singles-help':'singlesHelp','pairs-title':'pairs','pairs-help':'pairsHelp',export:'export',copy:'copy'})){
+ get(id).textContent=copy[label];
+}
+get('offline').hidden=!data.offline;
+const attr=(section,id,field)=>`data-section="${section}" data-id="${id}" data-field="${field}"`;
+function radio(section,id,field,legend,options){
+ return `<fieldset><legend>${escape(legend)}</legend>${options.map(([value,name])=>
+   `<label><input type="radio" name="${section}-${id}-${field}" value="${escape(value)}" ${attr(section,id,field)}> ${escape(name)}</label>`
+ ).join('')}</fieldset>`;
+}
+const binary=[['yes',copy.yes],['no',copy.no]];
+get('references').innerHTML=Object.entries(data.references).map(([work,refs])=>
+ `<details class="card"><summary>${escape(copy.references)} · ${escape(work)}</summary>${Object.entries(refs).map(([name,lines])=>
+   `<p><strong>${escape(name)}</strong><br>${lines.map(escape).join('<br>')}</p>`
+ ).join('')}</details>`).join('');
+get('singles').innerHTML=data.singles.map(item=>`<article class="card" lang="${escape(item.locale)}">
+ <strong>${escape(item.work)}</strong><div class="reader">${escape(copy.reader)} · ${escape(item.reader)}</div>
+ <div>${escape(data.mask)} · ${escape(item.reply)}</div>
+ ${radio('singles',item.id,'guess',copy.guess,[...item.options.map(name=>[name,name]),['unknown',copy.unknown]])}
+ ${radio('singles',item.id,'want',copy.want,binary)}
+ ${radio('singles',item.id,'topicCue',copy.topicCue,binary)}
+ <input type="text" aria-label="${escape(copy.cue)}" placeholder="${escape(copy.cue)}" ${attr('singles',item.id,'note')}>
+ </article>`).join('');
+const showSide=(side,turns)=>`<section class="side"><strong>${side}</strong>${turns.map(turn=>
+ `<div class="reader">${escape(copy.reader)} · ${escape(turn.reader)}</div><div>${escape(turn.character)}</div>`
+).join('')}</section>`;
+get('pairs').innerHTML=data.pairs.map(item=>`<article class="card" lang="${escape(item.locale)}">
+ <strong>${escape(item.work)} · ${escape(item.character)}</strong><p>${escape(item.situation)}</p>
+ <div class="grid">${showSide('A',item.A)}${showSide('B',item.B)}</div>
+ ${radio('pairs',item.id,'choice',copy.choose,[['A','A'],['B','B'],['same',copy.same],['neither',copy.neither]])}
+ <textarea rows="2" aria-label="${escape(copy.note)}" placeholder="${escape(copy.note)}" ${attr('pairs',item.id,'note')}></textarea>
+ </article>`).join('');
+function progress(){
+ const singles=data.singles.filter(item=>answers.singles[item.id]?.guess).length;
+ const pairs=data.pairs.filter(item=>answers.pairs[item.id]?.choice).length;
+ get('bar').textContent=`${copy.singles} ${singles}/${data.singles.length} · ${copy.pairs} ${pairs}/${data.pairs.length}`;
+}
+for(const input of document.querySelectorAll('[data-section]')){
+ const {section,id,field}=input.dataset;
+ const value=answers[section][id]?.[field];
+ if(input.type==='radio')input.checked=value===input.value;else input.value=value||'';
+ input.addEventListener('input',()=>{
+   (answers[section][id]??={})[field]=input.value;
+   try{localStorage.setItem(key,JSON.stringify(answers))}catch{}
+   progress();
+ });
+}
+get('export').onclick=()=>{
+ const content=JSON.stringify({check:data.check,answers});
+ get('output').value=content;
+ const anchor=document.createElement('a');
+ anchor.href=URL.createObjectURL(new Blob([content],{type:'application/json'}));
+ anchor.download='folio-reader-ballot.json';
+ anchor.click();
+ setTimeout(()=>URL.revokeObjectURL(anchor.href),1000);
+};
+progress();
+</script>
+</body></html>

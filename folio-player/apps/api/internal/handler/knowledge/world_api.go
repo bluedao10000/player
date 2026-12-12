@@ -13,13 +13,10 @@ import (
 )
 
 func worldRoutes(g *gin.RouterGroup, db *pgxpool.Pool) {
+	g.Match([]string{http.MethodGet, http.MethodHead}, "/weekly-updates", weeklyUpdatesRelay())
 	if origin := os.Getenv("CONTENT_API_URL"); origin != "" {
 		g = g.Group("", publicContentRelay(origin))
 	}
-	g.Match([]string{http.MethodGet, http.MethodHead}, "/weekly-updates", func(c *gin.Context) {
-		c.Header("Cache-Control", "no-store")
-		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "weekly updates unavailable"})
-	})
 	g.GET("/sitemap-entries", func(c *gin.Context) {
 		ctx, cancel := readContext(c)
 		defer cancel()

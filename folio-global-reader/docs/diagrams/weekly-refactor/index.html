@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Folio · 追番与角色对话｜产品和技术重构方案</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f35;--soft:#536a6b;--sea:#006d66;--paper:#f9f8f2;--line:#d6dfd9;--sun:#d44d2e;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+button{cursor:pointer;background:none;color:inherit;border:0;font:inherit;padding:0}
+button,summary,.node{-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible{outline:3px solid #f09869;outline-offset:3px}
+h1,h2,h3,p{margin:0}svg{display:block}main{width:min(1192px,92%);margin:auto;padding-bottom:24px}
+header,nav,.brand,.tools,.bar,.label,footer,.controls,.eyebrow{display:flex;align-items:center}
+header,footer,.bar{justify-content:space-between}
+header{height:65px;border-bottom:1px solid var(--line)}
+.brand{font-size:14px;gap:10px;font-weight:600}.brand b{font-size:25px;letter-spacing:-1px}.brand span{border-left:1px solid #c2cdc7;padding-left:17px;margin-left:7px}
+.tools{gap:20px;font:12px var(--mono);color:var(--soft)}.tools button{display:flex;align-items:center;gap:6px;font:500 13px system-ui}
+.tools button:hover,summary:hover{color:var(--sun)}
+.hero{position:relative;isolation:isolate;min-height:208px;display:flex;align-items:center;overflow:hidden}
+.art{position:absolute;z-index:-1;bottom:0;right:0;width:54%;height:100%}
+.eyebrow{color:var(--sea);font-size:13px;gap:10px;font-weight:650;letter-spacing:.07em}
+.eyebrow:before{content:"";width:27px;border-top:2px solid}
+h1{font-size:clamp(32px,3.7vw,50px);line-height:1.23;letter-spacing:-.045em;margin:11px 0 12px;font-weight:800}
+em{color:var(--sun);font-style:normal}.hero p{color:var(--soft);font-size:16px}
+nav{border-block:1px solid #c9d4ce;gap:36px}
+nav button{font-size:16px;font-weight:600;display:flex;gap:9px;align-items:center;position:relative;padding:14px 3px;color:var(--soft)}
+nav button[aria-pressed=true],nav button:hover{color:var(--sea)}
+nav button[aria-pressed=true]:after{position:absolute;content:"";height:3px;bottom:-1px;left:0;right:0;background:var(--sea)}
+nav span,.step, .serial{font:600 12px var(--mono);letter-spacing:.06em}
+nav small{margin-left:auto;font-size:13px;color:var(--soft)}nav small b{color:var(--ink)}
+section{padding-top:23px}.bar{margin-bottom:14px;gap:6px;flex-wrap:wrap}
+h2{font-size:22px;line-height:1.42;letter-spacing:-.025em}
+.hint{font-size:13px;color:var(--soft);display:flex;align-items:center;gap:7px}
+.frame{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#fffefa}
+.chart{background:radial-gradient(#9aaaa82c .85px,transparent 1px) 0 0 /16px 16px;padding:6px 1.7% 0}
+.chart>svg{width:100%;height:auto;overflow:visible}
+.node{cursor:pointer;outline:none}.node .box{transition:stroke .15s,fill .15s}
+.node:hover .box,.node:focus-visible .box{stroke:#137569;stroke-width:2.4}
+.node:focus-visible .box{stroke:var(--sun);stroke-dasharray:4 3}
+.caption{font-size:13px;fill:#536a6b}
+.insight{border-top:1px solid var(--line);padding:20px 26px;display:grid;grid-template-columns:220px 1fr auto;gap:22px;align-items:center;background:#eef5f0}
+.label{color:var(--sea);font-size:12px;gap:9px;font-weight:650}
+.step{color:var(--sun)}
+h3{font-size:18px;line-height:1.45;margin-top:4px}
+.copy{border-left:1px solid #c7d7cf;padding-left:26px;line-height:1.65}
+.copy strong{font-size:16px;display:block;font-weight:650}
+.copy p{font-size:14px;margin-top:3px;color:#3c595b}
+.controls{gap:8px}.controls button{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #b4cbc2;color:var(--sea);background:#ffffff91}
+.controls button:hover{background:var(--sea);color:white}
+details{font-size:13px;color:var(--soft);margin-top:11px}
+summary{cursor:pointer;width:fit-content}details p{max-width:850px;margin:7px 0}code{font:12px/1.7 var(--mono);overflow-wrap:anywhere}
+.note{font-size:14px;margin:17px 0 0;color:#42595c;display:flex;gap:12px;align-items:baseline}
+.note b{color:var(--sun);white-space:nowrap}
+footer{border-top:1px solid var(--line);padding-top:14px;margin-top:22px;font-size:12px;color:var(--soft);gap:15px}
+footer span:last-child{font:12px var(--mono)}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fffefa}
+article{padding:23px 25px;display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:12px}article+article{border-left:1px solid var(--line)}
+article:first-child{background:#edf4ee}
+.serial{display:flex;align-items:center;color:var(--sea);gap:12px;font-size:15px}
+.serial:after{content:"";border-top:1px solid #aac3bc;flex:1}
+article h3{font-size:20px;margin:0}article p{font-size:15px}
+article div:last-child{margin-top:0;border-top:1px dashed #b8cac2;padding-top:12px;font-size:14px;color:#3a5657}
+article b{font-size:13px;display:block;color:var(--sea);margin-bottom:4px}
+@media(max-width:960px){
+.insight{grid-template-columns:178px 1fr auto;padding:16px;gap:15px}.copy{padding-left:16px}
+.hero p{font-size:14px;max-width:365px}.hero{min-height:184px}nav{gap:20px}
+article{padding:15px} .art{width:50%}
+}
+@media(max-width:760px){
+main{width:min(94%,550px)}header{height:55px}.brand{font-size:12px;gap:5px}.brand b{font-size:21px}.brand span{padding-left:9px;margin-left:4px}.tools time,nav small{display:none}
+.hero{display:block;padding:24px 0 0}.hero p{max-width:none;font-size:clamp(12px,3.5vw,15px)}.art{position:relative;width:110%;height:auto;margin:-2px 0 0 -7%}
+.eyebrow{font-size:12px}h1{font-size:clamp(25px,7.75vw,38px);margin:7px 0}
+nav{gap:0;justify-content:space-between}nav button{font-size:14px;gap:5px;padding:12px 1px}nav span{font-size:10px}
+section{padding-top:16px}h2{font-size:18px}.hint{font-size:12px}.bar{margin-bottom:9px}
+.chart{padding:4px 1%}.insight{grid-template-columns:1fr auto;gap:8px;padding:15px}
+.copy{border:none;padding:0;grid-column:1/-1;grid-row:2}.copy strong{font-size:15px}
+.note{display:block;font-size:13px;margin-top:12px}.note b{margin-right:8px}
+.plan{grid-template-columns:1fr}article+article{border:none;border-top:1px solid var(--line)}
+article{display:flex;flex-direction:column;gap:8px}article h3{font-size:18px}footer{flex-wrap:wrap;gap:5px}
+}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+main{width:100%}header{height:44px}.hero{min-height:164px}.art{width:49%}
+nav,.controls,.tools button,.hint,details{display:none}section[hidden]{display:block}
+section+section{break-before:page;padding-top:14px}section{break-inside:avoid}
+.chart{padding-inline:4%}.insight{padding:13px 18px}h1{font-size:39px}h2{font-size:20px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="33" height="32" viewBox="0 0 36 34" aria-hidden="true"><path fill="#168a85" d="M1 15 35 1 11 21 4 19Z"/><path fill="#143a40" d="M11 21 35 1 15 25 9 31Z"/><path fill="#ef6942" d="m35 1-9 31-11-9Z"/><path fill="#f1a63e" d="m5 3 1.5 3.5L10 8 6.5 9.5 5 13 3.5 9.5 0 8l3.5-1.5Z"/></svg><b>Folio</b><span>产品与技术重构提案</span></div>
+<div class="tools"><time>2026.12.12</time><button onclick="window.print()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg>打印方案</button></div>
+</header>
+<div class="hero">
+<div>
+<div class="eyebrow">热门新番 · 分集讨论 · 角色对话</div>
+<h1>让读者<em>下周</em>还想回来聊。</h1>
+<p>看完找角色聊那一幕，下集再看猜对了没。</p>
+</div>
+<svg class="art" viewBox="0 0 640 210" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c8e4df"/><stop offset="1" stop-color="#fff1d1"/></linearGradient>
+ <linearGradient id="fade"><stop stop-color="black"/><stop offset=".26" stop-color="white"/><stop offset=".96" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+ <mask id="soft"><rect width="640" height="210" fill="url(#fade)"/></mask>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#36766f" opacity=".28"/></pattern>
+ <pattern id="glass" width="24" height="18" patternUnits="userSpaceOnUse"><rect width="22" height="18" rx="2" fill="#173e46"/><path d="M3 2h17v11H3z" fill="#75aead"/><path d="m3 2 7 0-7 8z" fill="#eee6bd"/><path d="M11 0v15" stroke="#19414b"/></pattern>
+ <g id="car">
+  <rect x="1" y="0" width="159" height="39" rx="5" fill="#163d44"/>
+  <path d="M3 29V7Q3 2 9 2h143q6 0 6 6v21" fill="#fff1d3"/>
+  <path d="M4 24h153v11H4z" fill="#16827d"/><path d="M4 26h153v2H4z" fill="#e6b853"/>
+  <path d="M25 7h48v14H25zm61 0h48v14H86z" fill="url(#glass)"/>
+  <path d="M9 6h12v28H9zm65 0h12v28H74zm64 0h12v28h-12z" fill="#285458"/>
+  <path d="M11 8h8v12h-8zm65 0h8v12h-8zm64 0h8v12h-8z" fill="#ffdc93"/>
+  <path stroke="#17373c" stroke-width="7" d="M16 39h26m76 0h26M32 0h35m28 0h28"/>
+ </g>
+ <g id="mast" fill="#13373f"><path d="M0 0h3v145H0zM-14 11h29v3h-29zm6 10h41v2H-8z"/><path d="m2 15 10 7L3 34m-1-2 23-10" stroke="#13373f" fill="none"/><path d="M-11 6h3v6h-3zM9 6h3v6H9z"/></g>
+</defs>
+<g mask="url(#soft)">
+<path d="M25 176 80 81l88-1 54-24h86l29-16h90l53-19h139v155Z" fill="url(#sky)"/>
+<path d="M72 147q80-65 173-55l56-19 59-1 42-22 100-9 107-15v105Z" fill="url(#dots)"/>
+<circle cx="432" cy="89" r="64" fill="#fb704b"/>
+<g fill="#f9f8f2"><path d="M114 95h118q13-21 42-14 21-15 35 1h33l38 5-59 1 18 7Z"/><path d="M474 61h53q12-15 32-11l19-6h51v12l-65 1-14 6Z"/><path d="m347 100 63 1-27 3h-60zm102-29h117l-45 4zM72 104h152l-41 4z"/></g>
+<path fill="#9bc4b8" d="m35 150 91-42 22 7 61-27 85 39 29-12 30 6 63-16 50 8 39-23 29 3 55-34 59 20v87z"/>
+<path fill="#467f7c" d="m64 154 85-28 41 5 53-23 46 10 55 28 77-16 35-12 46-6 43-20 16 1 50-29 39 24v72z"/>
+<path fill="#a1ccc5" d="M0 151h640v59H0z"/>
+<path d="M69 166h130m-30 9h87m-204 8h107m18 15h94m-28-11h69m109-23h53m-89 5h92m-114 8h143m-85 5h32m-74 8h118m-92 7h71m-103 7h134" stroke="#fff3d6" stroke-width="3"/>
+<path d="M28 157h624v7H28zM6 150h645v3H6zM136 164l37 46h-11l-32-46zm67 0h14l-38 46h-12zm106 0h17v46h-17zm218 0h17v46h-17z" fill="#173e43"/>
+<g fill="none" stroke="#244247"><path d="M12 24Q200 74 302 59T552 35l110-24M5 38Q228 90 306 67T547 44l120-26M0 89q195-5 292-15l264-18 106-10"/><path d="m428 111-17-16 16-14h29m-14 31-18-17 12-14" stroke-width="2"/></g>
+<use href="#car" x="308" y="108"/><use href="#car" x="146" y="108"/><use href="#car" x="470" y="108"/>
+<path d="m146 110-12 4-5 16v13l17 4z" fill="#153c43"/><path d="m145 113-9 4-3 10h12Z" fill="#f4bc70"/><path d="M131 132h13v9h-13z" fill="#158478"/><circle cx="134" cy="134" r="2" fill="#fff4ba"/>
+<use href="#mast" x="291" y="50"/><use href="#mast" x="553" y="24"/>
+<path d="M467 210q41-16 65-16l-5-10 16 8-3-16 13 9 10-20 6 11 14-21 9 14 18-22 33-6v69Z" fill="#193e42"/>
+<g fill="none" stroke="#153d44" stroke-width="1.7" stroke-linecap="round"><path d="M351 40q7 0 10 5 3-7 10-8M325 27q5 0 8 4 1-5 7-7m-86 19q4 0 6 3 2-4 6-4M501 88q3-2 6 1 1-4 5-5"/></g>
+</g></svg>
+</div>
+<nav aria-label="方案视图">
+<button aria-pressed="true" aria-controls="product"><span>01</span>产品架构</button>
+<button aria-pressed="false" aria-controls="tech"><span>02</span>技术架构</button>
+<button aria-pressed="false" aria-controls="plan"><span>03</span>改造顺序</button>
+<small>建议试点　<b>2 部热门新番 × 连续 3 集</b></small>
+</nav>
+<section id="product">
+<div class="bar"><h2>围绕一集，给读者三个开口的理由</h2><span class="hint">点选节点，试看《逆风站台》第 4 集 · 虚构示例</span></div>
+<div class="frame"><div class="chart"></div><div class="insight"></div></div>
+<p class="note"><b>首页取舍</b>“我在追的”和“本周热门”放首屏。百科、图库、全站搜索保留在作品页和导航里。</p>
+<details><summary>查看所选节点的现状和代码依据</summary><div></div></details>
+</section>
+<section id="tech" hidden>
+<div class="bar"><h2>一份分集稿，两个独立的读者服务</h2><span class="hint">目标架构 · 实线为同步读写，虚线为定时采集</span></div>
+<div class="frame"><div class="chart"></div><div class="insight"></div></div>
+<p class="note"><b>隔离原则</b>两站共用 Agent 代码，各自运行。账户、订单、进度和私聊留在本站，内容服务只管作品资料。</p>
+<details><summary>查看所选节点的现状和代码依据</summary><div></div></details>
+</section>
+<section id="plan" hidden>
+<div class="bar"><h2>先接通一集，再验证读者会不会回来</h2><span class="hint">建议试点 · 2 部热门新番 × 连续 3 集</span></div>
+<div class="plan">
+<article><div class="serial">P0</div><h3>接通内容发布</h3>
+<p>两站周更接口曾返回 404。先在隔离环境接通网关和角色资料，单独切换试点分集，保留原书目。</p>
+<div><b>上线前</b>两站能读到同一修订。更正生效、撤回停聊、旧链接可用。对比同负载端到端 p95，变慢则回退。</div></article>
+<article><div class="serial">P1</div><h3>让角色接住这一句</h3>
+<p>每集选一个让人惦记的场景。编辑写出铺垫、两难和下集悬念，角色只回应自己知道的事。</p>
+<div><b>开放试聊前</b>固定模型和资料，盲测新旧版多轮对话。检查人设、情绪回应与伏笔解释，越集剧透或编造正史即退回。</div></article>
+<article><div class="serial">P2</div><h3>验证下集回访</h3>
+<p>在本站保存追番进度和读者主动留下的猜想。新集播出后，先确认已看，再对照上次的判断。</p>
+<div><b>扩大覆盖前</b>与原入口对照，分站记录开聊和续聊人数。连续三集有两次回访机会，样本不足就延长试点。</div></article>
+</div>
+<p class="note"><b>核心指标</b>下集续聊率 ＝ 聊过上集、又在当地下集上线七天内聊新集的人数 ÷ 当地已更新的上集讨论人数。</p>
+<p class="note"><b>独立迁移</b>海外账库单独排期。身份、历史订单、权益、支付回调逐项对账，回滚演练通过后再切流量。</p>
+<details><summary>核查范围与验收依据</summary><p>2026-12-12 架构评审记录，非实时监测。两站公开 weekly-updates 均返回 404，国内源站返回 503。网关放行和上游可用性需分开验收。试点规模、观察窗口及分流策略均为建议。</p>
+<code>folio-player/deploy/gateway/nginx/routes.conf:90<br>folio-knowledge/tests/episode_workflow.py<br>folio-agent/evals/role-dialogue/round-2.md<br>folio-global-reader/docs/global-deployment.md</code></details>
+</section>
+<footer><span>Folio　/　目标方案 · 待评审</span><span>main　5c7fb0f2　·　2026.12.12</span></footer>
+</main>
+<script>
+const player='folio-player/apps/', worlds=player+'web/src/features/worlds/', role=player+'api/internal/handler/reader/roleplay.go', shared='folio-agent/go/roleplay/', editorial='folio-knowledge/apps/api/internal/service/knowledge/episode_editorial.go', globalRoot='folio-global-reader/'
+const data={
+product:{
+home:['本周在追','热门与追番','calendar','首页 · 建议新增','本周更新了两集，先看哪部？','《逆风站台》更新至第 4 集','追过的作品优先。第一次来，就看本周热播和当地更新时间，卡片不透露剧情。','已有周更组件。建议新增按追番关系排序，未追番时再按热度推荐。',worlds+'weekly-section.tsx · WeeklySection'],
+gate:['确认已看','未看仅排期','eye','防剧透 · 已有基础','你看到第几集了？','我刚看完第 4 集。','第 4 集的话题现在可见。若只看完第 3 集，仍可聊旧集，第 4 集只显示排期。','角色入口已有确认已看接口。普通讨论也应在取材前校验进度、地区播出时间和有效修订。',role+' · confirmRoleplayWatch'],
+fire:['聊燃点','铺垫与兑现','fire','话题一 · 同好解读','这一次，轮到她上车','“只是上了趟车，我怎么就看哭了？”','前三集，小满都在站台替队友拎包。今天车门快关了，她还习惯性地往后退。队友一把把她拉了上去。','建议为分集点评补上前情和兑现瞬间的两处引用，让读者能回看。',shared+'publication.go · Commentary / Evidence'],
+hurt:['聊意难平','选择与代价','heart','话题二 · 同好讨论','空着的邻座','“教练明明答应陪她去决赛，为什么没上车？”','她终于能上场了，第一件事却是回头找人。换成你，会想听他解释，还是只想让他坐在旁边？','现有点评只保存正文和依据。建议补上人物两难、读者想问的那一句，以及可进入的角色场景。',shared+'publication.go · Commentary / Scene'],
+guess:['猜下集','线索与反证','fork','话题三 · 剧情推演','他会赶到决赛吗？','“我猜教练坐下一班车。”','他还攥着车票，可站台广播说这是末班车。下集先看他有没有走出车站。你可以只留下猜想。','已有走向、支持证据、反证和观察点。建议把读者选择单独存到本站，避免混入编辑预测。',shared+'publication.go · Prediction'],
+talk:['和角色对话','同人演绎 · 可查证','chat','场景 · 同人演绎','代入小满，打给教练','小满　“你说会陪我去的。”','教练　“我知道。刚刚车一开，我还跟着跑了两步。……你先别挂，让我喘口气。”','角色只用本场景所知，不能提前知道比赛结果。查证时暂停演绎，读者选择后再继续。演绎台词不写回正史。',shared+'turn.go · Turn'],
+next:['下集回看','确认看完再揭晓','return','回访 · 建议新增','第 5 集已看，接上次聊','“你猜他会坐下一班车。结果他搭了队医的顺风车。”','人到了，方式猜错了。上次你想问他为什么失约，现在还想问吗？','编辑已有回看结构。建议用原集、修订和预测编号关联个人选择，更新后标注印证、推翻或待定。已撤回的场景不再开启新对话。',shared+'publication.go · Followup']
+},
+tech:{
+sync:['Sync 采集','热度 · 排期 · 变更','clock','已有实现','只抓变化','定时抓 Bangumi 热门条目和播出日历。','采集结果进入变更清单。作品绑定、剧情判断和发布决定交给编辑。','确认生产任务时要分别检查调度和数据新鲜度。', 'folio-knowledge/apps/sync/internal/service/follow/sync.go · Run / cycle'],
+editor:['编辑 × Codex','写稿 · 试聊 · 确认','edit','已有实现','编辑决定发什么','编辑在 Codex 看变更、写分集稿、试聊后发布。','每集至少一个可聊场景。试点再补燃点、意难平和下集预测，保留原始依据。','发布校验要求可用场景，三个话题是选题建议，不给 Sync 增加审查流程。',editorial+' · validateEpisode / ReleaseEpisode'],
+pub:['共享内容服务','按地区提供分集修订','book','已有代码 · 待接通','分集稿是共同依据','一次发布，国内和海外按地区播出时间读取同一修订。','周更、场景和回看都指向这一版。更正保留旧链接，撤回后禁止用旧稿继续生成。','国内设置 CONTENT_API_URL 会影响整组公开读接口。试点需先拆分路由开关，并验证角色资料鉴权和撤回逻辑。',player+'api/internal/handler/knowledge/world_api.go · worldRoutes',role+' · publication'],
+cn:['国内 API + Agent','校验已看 · 限制视角','chat','已有基础 · 待接通','国内对话','先查本站观看进度，再按播出时间和发布状态取材。','分析可引用已看内容。扮演角色时进一步限制人物所知，查证时暂停演绎。','角色资料不可用时关闭场景，不降级为无边界聊天。首页仍可浏览原作品页。',role+' · createRoleplaySession / writeRoleplayTurn',shared+'turn.go · Turn'],
+cnui:['国内读者','iOS · H5','phone','已有入口 · 待对齐','同站共享进度','iOS 和 H5 用同一国内账户接续追番。','周更拉取失败要提示暂不可用，区分本周无更新。用户仍可回到之前看的作品。','验收时同时检查周更、已看确认和角色入口，不能只看 HTTP 200。',worlds+'weekly-section.tsx · WeeklyEpisodes',player+'ios/README.md'],
+cndb:['国内读者库','账户 · 订单 · 进度 · 会话','db','目标边界','只保留国内业务','国内订单与会员权益由国内服务负责。','先按站点核对历史归属。迁移完成前，现有账本仍是支付和权益的依据。','现网海外请求仍有共用广州后端的路径，图中独立库是目标。',globalRoot+'docs/global-deployment.md'],
+gl:['海外 API + Agent','按语言取材 · 限制视角','chat','目标边界','海外独立运行','海外服务按地区读分集稿，按当前语言展示回答和依据。','使用同一版本的 Agent 代码，模型调用与会话留在海外服务。缺译时明确标注原文。','旧转发路径需要分步替换，周更和其他公开内容路由应分别核对。',globalRoot+'apps/api/internal/handler/knowledge/api.go · weeklyUpdatesRelay',globalRoot+'apps/web/src/full-site-worker.ts'],
+glui:['海外读者','四语 H5 · Worker','globe','已有入口 · 待对齐','语言跟随读者','英语、简中、日语、韩语走同一分集标识。','选择语言后，话题、对话、出处和历史入口保持一致。换语言不改变已看进度。','切换语言后要实测历史记录与引用片段。',globalRoot+'apps/web/test/locale-browser.mjs'],
+gldb:['海外读者库','账户 · 订单 · 进度 · 会话','db','待独立迁移','先对账再切换','海外账户、订单与私聊独立保存，内容服务没有访问权限。','先核对历史身份、订单、会员、回调及退款。未对平时继续使用原账本。','Cookie 分离不能证明物理分库。要用隔离库演练迁移、重放和回滚。',globalRoot+'docs/global-deployment.md']
+}}
+const icons={
+calendar:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2',
+eye:'M2 12Q12-3 22 12 12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+fire:'M10 21C0 16 9 9 8 7q3 1 3 5Q16 8 13 2c13 10 6 18 1 19l-2-6z',
+heart:'M12 21 3 12C-2 4 8 1 12 7c4-6 14-3 9 5ZM12 7l-2 4 4 1-3 4',
+fork:'M12 21v-7L5 7m0 5V6h6m1 8 7-9m-6 0h6v6',
+chat:'M4 4h16q2 0 2 2v10q0 2-2 2h-9l-6 4v-4H4q-2 0-2-2V6q0-2 2-2ZM7 10h.3m4.5 0h.3m4.5 0h.3',
+return:'M4 11a8 8 0 1 1 1 5M4 4v7h6m2-4v5l3 2',
+clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v6l4 1',
+edit:'M12 5H4v15h15v-7M9 15l1-4 9-9 3 3-9 9zM17 4l3 3',
+book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+phone:'M6 2h12v20H6zM11 18h2',
+db:'M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0',
+globe:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3q-9 9 0 18 9-9 0-18'
+}
+const selected={product:'hurt',tech:'pub'}
+const $=s=>document.querySelector(s)
+const mobile=matchMedia('(max-width:760px)')
+function icon(id,x,y,size,color){
+return '<g transform="translate('+x+' '+y+') scale('+size/24+')" fill="none" stroke="'+color+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="'+icons[id]+'"/></g>'
+}
+function txt(x,y,s,size=14,color='#536a6b',weight=480,align='middle'){
+return '<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" font-size="'+size+'" font-weight="'+weight+'" fill="'+color+'">'+s+'</text>'
+}
+const edge='#789591', teal='#006d66', ink='#15383e', red='#c3492d'
+function line(d,dir=1,dash=false,active=false){
+ const end=active?'hot':'arr'
+ return '<path d="'+d+'" fill="none" stroke="'+(active?red:edge)+'" stroke-width="'+(active?2:1.55)+'" '+(dash?'stroke-dasharray="5 5" ':'')+(dir?'marker-end="url(#'+end+')" ':'')+(dir===2?'marker-start="url(#'+end+')"':'')+'/>'
+}
+function node(view,id,x,y,w,h,style='stack'){
+ const [title,sub,i]=data[view][id], on=selected[view]===id, main=id==='pub'||id==='talk',topic=['hurt','fire','guess'].includes(id)
+ const bg=main?'#143e42':on?'#fff0e6':topic?'#fffaf5':'#fffefa'
+ const fg=main?'white':ink, accent=main?'#a5e4d4':(topic||on)?red:teal
+ const border=on?'#e66239':main?ink:topic?'#eadad0':'#bdd1c9'
+ let body=''
+ if(style==='stack'){
+ body=icon(i,w/2-14,16,28,accent)+txt(w/2,70,title,18,fg,670)+txt(w/2,94,sub,13.5,main?'#cef1e7':'#536a6b')
+ }else if(style==='row'){
+ body=icon(i,15,h/2-11,22,accent)+txt(49,h/2+6,title,16,fg,660,'start')+txt(w-16,h/2+5,sub,13.5,main?'#cef1e7':'#536a6b',450,'end')
+ }else if(style==='tile'){
+ body=icon(i,w/2-10,9,20,accent)+txt(w/2,49,title,15,fg,650)+txt(w/2,67,sub,12,main?'#cef1e7':'#536a6b')
+ }else{
+ body=icon(i,14,h/2-11,22,accent)+txt(47,h/2-4,title,16,fg,660,'start')+txt(47,h/2+17,sub,13,main?'#cef1e7':'#536a6b',450,'start')
+ }
+ return '<g transform="translate('+x+' '+y+')" role="button" tabindex="0" class="node" data-id="'+id+'" aria-label="'+title+'，'+sub+'" aria-pressed="'+on+'"><rect class="box" width="'+w+'" height="'+h+'" rx="12" fill="'+bg+'" stroke="'+border+'" stroke-width="'+(on?2.5:1.3)+'"/>'+body+'</g>'
+}
+function productChart(small){
+ const n=(...a)=>node('product',...a),pick=selected.product
+ const topics=['fire','hurt','guess']
+ if(small){
+  return [354,396,
+   line('M155 39H196')+line('M277 68V85H177V98')+line('M57 98V85H297V98',2)+
+   line('M177 176V199')+line('M57 176V188H297V176',0)+
+   line('M177 255V286')+line('M305 149H342V313H332')+
+   line('M177 341V368H7V39H19')+txt(189,385,'下一集更新，回到追番页',12,teal)+
+   n('home',21,10,134,58,'mini')+n('gate',198,10,134,58,'mini')+
+   topics.map((id,j)=>n(id,13+j*111,99,106,77,'tile')).join('')+
+   n('talk',23,200,308,55,'row')+n('next',23,287,308,54,'row')+
+   txt(193,275,'留下猜想',11.5,teal,500,'start')]
+ }
+ return [1120,294,
+  line('M174 143H224')+txt(199,132,'选集',13)+
+  line('M386 143H410V65Q410 57 418 57H442',1,false,pick==='fire')+
+  line('M386 143H442',1,false,pick==='hurt')+
+  line('M410 143V221Q410 229 418 229H442',1,false,pick==='guess')+
+  line('M678 57H705Q711 57 711 64V143',0,false,pick==='fire')+
+  line('M678 143H711',0,false,pick==='hurt')+line('M711 143H736',1,false,['fire','hurt','guess'].includes(pick))+
+  line('M678 229H705Q711 229 711 221V143',0,false,pick==='guess')+
+  line('M900 143H948')+txt(924,132,'记下',13)+
+  line('M678 229H1021Q1031 229 1031 219V204')+txt(867,222,'也可直接留下猜想',12.5)+
+  line('M1075 202V271Q1075 280 1065 280H102Q92 280 92 270V205')+
+  '<rect x="441" y="267" width="238" height="26" rx="12" fill="#fffefa"/>'+txt(560,285,'下一集更新，带着上次的问题回来',13.5,teal,600)+
+  n('home',12,84,162,118)+n('gate',226,84,160,118)+
+  topics.map((id,j)=>n(id,444,25+j*86,234,64,'row')).join('')+
+  n('talk',738,84,162,118)+n('next',950,84,160,118)]
+}
+function techChart(small){
+ const n=(...a)=>node('tech',...a)
+ if(small){
+ let s=line('M153 47H200',1,true)+line('M275 84V100H177V114')+
+ n('sync',5,7,148,77,'tile')+n('editor',202,7,147,77,'tile')+n('pub',22,116,310,58,'row')
+ s+=line('M177 174V193H88V213')+line('M177 193H266V213')
+ for(const [i,ids] of [['cn','cndb','cnui'],['gl','gldb','glui']].entries()){
+  const x=i*178+5
+  s+=line('M'+(x+83)+' 294v21',2)+line('M'+(x+45)+' 293v10H'+(x-3)+'v136h12',2)
+  s+=n(ids[0],x,215,166,77,'tile')+n(ids[1],x+9,317,157,77,'tile')+n(ids[2],x+11,409,155,77,'tile')
+ }
+ return [354,499,s]
+ }
+ let s=line('M108 143V204',1,true)+txt(120,178,'变化清单',13,teal,500,'start')+
+ line('M203 245H225Q235 245 235 235V174H269')+
+ txt(244,263,'发布',13,teal)+
+ line('M468 173H512V97',0)+line('M512 173V265',0)+
+ txt(514,84,'按地区读取',13,teal)+txt(514,288,'按地区读取',13,teal)+
+ n('sync',11,62,192,81,'mini')+n('editor',11,206,192,81,'mini')+n('pub',271,114,197,118)
+ for(const [i,ids] of [['cn','cnui','cndb'],['gl','glui','gldb']].entries()){
+  const y=10+i*168
+  s+='<rect x="548" y="'+y+'" width="566" height="154" rx="16" fill="'+(i?'#edf3f6':'#eaf3ed')+'" stroke="#cddeda"/>'+
+  txt(568,y+25,i?'海外　/　folio-global-reader':'国内　/　folio-player',14,teal,650,'start')+
+  line('M512 '+(y+87)+'H564')+line('M757 '+(y+86)+'H797V'+(y+41)+'H867',2)+
+  line('M797 '+(y+86)+'V'+(y+116)+'H867',1)+
+  txt(831,y+32,'请求',13)+txt(831,y+107,'读写',13)+
+  n(ids[0],566,y+46,189,81,'mini')+n(ids[1],869,y+9,228,64,'mini')+n(ids[2],869,y+84,228,64,'mini')
+ }
+ return [1120,343,s]
+}
+function draw(view,small=mobile.matches){
+ const section=$('#'+view),id=selected[view],entries=Object.keys(data[view]),idx=entries.indexOf(id)
+ const [w,h,graph]=(view==='product'?productChart:techChart)(small)
+ const defs=['arr','hot'].map((key,i)=>'<marker id="'+view+key+'" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="'+(i?red:edge)+'"/></marker>').join('')
+ section.querySelector('.chart').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="group" aria-label="'+section.querySelector('h2').textContent+'"><defs>'+defs+'</defs>'+graph.replaceAll('url(#','url(#'+view)+'</svg>'
+ const [title,sub,i,label,heading,lead,body,status,...refs]=data[view][id]
+ const info=section.querySelector('.insight')
+ if(!info.children.length){
+  info.innerHTML='<div><div class="label"></div><h3></h3></div><div class="copy" aria-live="polite"><strong></strong><p></p></div><div class="controls"><button aria-label="上一个节点" data-step="-1">←</button><button aria-label="下一个节点" data-step="1">→</button></div>'
+ }
+ info.querySelector('.label').innerHTML='<span class="step">0'+(idx+1)+' / 0'+entries.length+'</span>'+label
+ info.querySelector('h3').textContent=heading
+ info.querySelector('strong').textContent=lead
+ info.querySelector('p').textContent=body
+ section.querySelector('details div').innerHTML='<p><b>'+title+'　</b>'+status+'</p><code>'+refs.join('<br>')+'</code>'
+}
+function select(view,id,keyboard=false){
+ selected[view]=id
+ draw(view)
+ if(keyboard) $('#'+view+' [data-id="'+id+'"]').focus({preventScroll:true})
+}
+for(const view of Object.keys(data)){
+ draw(view)
+ const section=$('#'+view)
+ section.addEventListener('click',e=>{
+  const el=e.target.closest('[data-id],[data-step]')
+  if(!el)return
+  if(el.dataset.id)select(view,el.dataset.id)
+  else{
+   const ids=Object.keys(data[view])
+   select(view,ids[(ids.indexOf(selected[view])+Number(el.dataset.step)+ids.length)%ids.length])
+  }
+ })
+ section.addEventListener('keydown',e=>{
+  if(e.target.dataset.id && ['Enter',' '].includes(e.key)){
+   e.preventDefault();select(view,e.target.dataset.id,true)
+  }
+ })
+}
+const buttons=[...document.querySelectorAll('nav button')]
+function show(view){
+ buttons.forEach(button=>{
+  const id=button.getAttribute('aria-controls')
+  button.setAttribute('aria-pressed',view===id)
+  $('#'+id).hidden=view!==id
+ })
+}
+buttons.forEach(button=>button.onclick=()=>show(button.getAttribute('aria-controls')))
+const resize=()=>Object.keys(data).forEach(view=>draw(view))
+mobile.addEventListener('change',resize)
+window.addEventListener('beforeprint',()=>Object.keys(data).forEach(view=>draw(view,false)))
+window.addEventListener('afterprint',resize)
+</script>
+</body>
+</html>

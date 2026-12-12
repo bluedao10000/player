@@ -64,7 +64,11 @@ const scene = ({ slug, title, place, image, href }: SceneCard, width = 360) => (
 })
 
 async function read(path: string) {
-  if (path === 'v1/weekly-updates') return { items: await weeklyUpdates('cn') }
+  if (path === 'v1/weekly-updates') {
+    const items = await weeklyUpdates('cn')
+    if (!items) throw new KnowledgeError(503)
+    return { items }
+  }
   if (path === 'v1/discovery') {
     const { items } = await discoveryCatalog()
     return {

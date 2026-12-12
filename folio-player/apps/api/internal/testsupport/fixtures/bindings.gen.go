@@ -166,6 +166,19 @@ var (
 	GrowthPurchaseTotals = growthQueries["GrowthPurchaseTotals"]
 )
 
+//go:embed guest.queries
+var guestSource string
+
+var guestQueries = resources.Statements(guestSource)
+
+var (
+	RemoveGuestTrialMigration = guestQueries["RemoveGuestTrialMigration"]
+	GuestUpgradePermissions   = guestQueries["GuestUpgradePermissions"]
+	GuestCounts               = guestQueries["GuestCounts"]
+	FailGuestTurn             = guestQueries["FailGuestTurn"]
+	ExpireGuest               = guestQueries["ExpireGuest"]
+)
+
 //go:embed media.queries
 var mediaSource string
 

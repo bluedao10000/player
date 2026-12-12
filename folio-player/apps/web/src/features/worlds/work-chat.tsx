@@ -35,7 +35,6 @@ type Props = {
   contextLabel: string
   positionHref?: string
   linkTo: (href: string) => string | undefined
-  loginHref: (target?: ExplorationPosition) => string
   signedIn: boolean
   loading: boolean
   topicsReady?: boolean
@@ -56,7 +55,7 @@ function PanelIcon() {
 }
 
 export function WorkChat({
-  world, turns, navigation, onNewChat, activeSessionTitle, creative, sessionId, chapter, lockChapter, scene, contextLabel, positionHref, linkTo, loginHref, signedIn,
+  world, turns, navigation, onNewChat, activeSessionTitle, creative, sessionId, chapter, lockChapter, scene, contextLabel, positionHref, linkTo, signedIn,
   loading, topicsReady = true, controls, send, position, pending, retry,
 }: Props) {
   const { work } = world
@@ -118,7 +117,6 @@ export function WorkChat({
   const { error, setDraft } = controls
   const locked = controls.mode !== 'ready' || controls.busy
   const setting = world.reader_intro?.setting || world.world_setting
-  const draftKey = 'folio.work-question.' + work.slug
   const locationLabel = kind === 'work' ? scopeOf(world, orderedChapters.length) || '聊这部'
     : chapter ? companionChapterLabel(work, chapter)
     : scene?.title || '聊这部'
@@ -158,17 +156,6 @@ export function WorkChat({
     window.addEventListener('hashchange', followSettingLink)
     return () => window.removeEventListener('hashchange', followSettingLink)
   }, [setting])
-
-  useEffect(() => {
-    if (loading) return
-    try {
-      const saved = sessionStorage.getItem(draftKey)
-      if (saved) {
-        setDraft(saved.slice(0, questionLimit))
-        if (signedIn) sessionStorage.removeItem(draftKey)
-      }
-    } catch { /* Storage can be disabled. */ }
-  }, [signedIn, loading, draftKey, setDraft])
 
   useLayoutEffect(() => {
     followEnd.current = true
@@ -220,11 +207,6 @@ export function WorkChat({
   function ask(input: string, effectiveTarget = target) {
     const question = input.trim()
     if (!question || locked || question.length > questionLimit) return
-    if (!signedIn) {
-      try { sessionStorage.setItem(draftKey, question) } catch { /* Login still works. */ }
-      location.assign(loginHref(effectiveTarget))
-      return
-    }
     send(question, effectiveTarget)
   }
 
@@ -483,7 +465,7 @@ export function WorkChat({
           starters={suggestions.map(({ category, icon, question }) => ({ label: category, icon, prompt: question }))}
           label={`关于《${work.title}》的问题`} compactPlaceholder="想聊点什么？" placeholder={hasMessages ? '接着聊点什么…' : workOnly ? '关于这部作品，你想聊什么？' : '想聊哪段剧情，或者哪个角色？'}>
           {hasMessages && suggestions.length > 0 && <button type="button" data-topic-dock-trigger className="wc-browse" aria-label={'挑个话题'} title={'挑个话题'} aria-expanded={topicsOpen} onClick={() => setTopicsOpen(open => !open)}><Icon name="book" size={15}/><span>挑个话题</span></button>}
-          {!signedIn && !loading && <small>登录后就能保存对话，下次接着聊。</small>}
+          {!signedIn && !loading && !controls.loginHref && <small>登录后就能保存对话，下次接着聊。</small>}
         </ChatComposer>}
       </div>
     </section>

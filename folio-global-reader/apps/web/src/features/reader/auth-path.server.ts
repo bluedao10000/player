@@ -7,10 +7,10 @@ export const globalVersion = '1'
 export const googleAuthorization = 'https://accounts.google.com/o/oauth2/v2/auth'
 export const googleCallbackPath = '/api/auth/google/callback'
 
-const reads = new Set(['state', 'methods', 'membership', 'weekly-watches'])
+const reads = new Set(['state', 'methods', 'membership', 'weekly-watches', 'weekly-follows'])
 const writes = new Set([
   'analytics', 'code', 'verify', 'logout', 'merge', 'bookmark', 'progress',
-  'email/link',
+  'email/link', 'weekly-follows',
 ])
 
 const globalReads = new Set(['google/start', 'google/callback', 'payment-orders', 'paypal/orders'])
@@ -21,8 +21,8 @@ const globalWrites = new Set([
 const globalOnly = /^(?:google|wallet|payment-orders|paypal)(?:\/|$)/
 const paymentOrder = /^payment-orders\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
 const paypalCapture = /^paypal\/orders\/[A-Z0-9]{1,36}\/capture$/
-const sharedReads = new Set(['methods', 'state', 'membership', 'weekly-watches'])
-const sharedWrites = new Set(['analytics', 'companion-exposure', 'code', 'verify', 'logout', 'merge', 'bookmark', 'progress', 'email/link'])
+const sharedReads = new Set(['methods', 'state', 'membership', 'weekly-watches', 'weekly-follows'])
+const sharedWrites = new Set(['analytics', 'companion-exposure', 'code', 'verify', 'logout', 'merge', 'bookmark', 'progress', 'email/link', 'weekly-follows'])
 
 export function readerAuthAction(pathname: string) {
   if (!pathname.startsWith(readerAuthPrefix)) return ''

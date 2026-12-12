@@ -1,4 +1,4 @@
-import { explorationRequestAllowed, explorationTurnEventsPath, explorationUpstream, isExplorationSequence, roleplayRequest } from '@anime/shared/exploration'
+import { explorationRequestAllowed, explorationSessionId, explorationTurnEventsPath, explorationUpstream, isExplorationSequence, roleplayRequest } from '@anime/shared/exploration'
 import { copyCounter } from '../analytics/umami.server'
 import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
 import { imageUrl } from '../../lib/images'
@@ -74,7 +74,7 @@ async function relayPayPalWebhook(request: Request, reply: (status: number, body
   }
 }
 
-export async function authRequest(request: Request, path: string, rawTarget?: string) {
+export async function authRequest(request: Request, path: string, rawTarget?: string, clientIP?: string) {
   const headers = new Headers({
     'Cache-Control': 'private, no-store',
     'X-Robots-Tag': 'noindex',
@@ -116,6 +116,7 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
     !explorationRequestAllowed(path, post) && !roleplay &&
     (post
       ? ![
+          'guest/session',
           'analytics',
           'companion-exposure',
           'code',
@@ -126,10 +127,11 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
           'progress',
           'email/link',
           'membership/checkout',
+          'weekly-follows',
           'wechat/start',
           'wechat/link',
         ].includes(path)
-      : !callback && !companionArt && !['state', 'methods', 'membership', 'weekly-watches'].includes(path))
+      : !callback && !companionArt && !['state', 'methods', 'membership', 'weekly-watches', 'weekly-follows'].includes(path))
   )
     return reply(404)
   if (
@@ -141,6 +143,11 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
   const token = trusted ? globalCredential(request, 'folio_reader') : request.headers
     .get('cookie')
     ?.match(/(?:^|;\s*)folio_reader=([a-f0-9]{64})(?:;|$)/)?.[1]
+  const provision = path === 'guest/session'
+  const guestChat = (roleplay === 'reader' || roleplay === 'turn') ||
+    (explorationRequestAllowed(path, post) && !/^exploration\/[^/]+\/branches/.test(path))
+  const guest = !trusted && (guestChat || provision || callback || path === 'verify' || path === 'logout')
+    ? globalCredential(request, 'folio_guest') : undefined
   const googleStart = trusted && path === 'google/start'
   const googleCallback = trusted && path === 'google/callback'
   const confirmEmail = trusted && path === 'google/confirm-email'
@@ -148,7 +155,7 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
   const walletVerify = trusted && (path === 'wallet/verify' || path === 'wallet/link/verify')
   const walletProof = path.startsWith('wallet/link/') ? walletLinkFlow : walletFlow
   if (
-    !token && roleplay !== 'status' &&
+    !token && !guest && !provision && roleplay !== 'status' &&
     !callback && !companionArt && !(trusted && guestGlobalActions.has(path)) &&
     !['analytics', 'methods', 'wechat/start', 'code', 'verify'].includes(path)
   )
@@ -162,6 +169,12 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
     !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)
   const cookie = (value: string, ttl: number) =>
     `folio_reader=${value}; Path=/reader-auth; Max-Age=${ttl}; HttpOnly; SameSite=Lax${secure ? '; Secure' : ''}`
+  const guestCookie = (value: string) =>
+    `folio_guest=${value}; Path=/reader-auth; Max-Age=${value ? 604800 : 0}; HttpOnly; SameSite=Lax${secure ? '; Secure' : ''}`
+  if (path === 'logout' && !token) {
+    headers.append('Set-Cookie', guestCookie(''))
+    return reply(204)
+  }
   const flowCookie = (v: string, ttl: number) =>
     `folio_flow=${v}; Path=/reader-auth; Max-Age=${ttl}; HttpOnly; SameSite=Lax${secure ? '; Secure' : ''}`
   const back = (path: string) => {
@@ -243,6 +256,8 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
         headers: {
           'Content-Type': 'application/json',
           Authorization: token ? 'Bearer ' + token : '',
+          ...(guest && path !== 'logout' ? { 'X-Guest-Token': guest } : {}),
+          ...(clientIP && (provision || (guest && guestChat && post)) ? { 'X-Guest-IP': clientIP } : {}),
           ...(trusted ? { 'X-Reader-Site-Context': 'global-v1' } : {}),
           ...(events ? { Accept: 'text/event-stream' } : {}),
           ...(cursor !== null ? { 'Last-Event-ID': cursor } : {}),
@@ -257,6 +272,15 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
       },
     )
     clearTimeout(headerTimer)
+    if (provision && upstream.ok) {
+      const { id, token: issued } = await upstream.json()
+      if (typeof id !== 'string' || !explorationSessionId(id)) return reply(502)
+      if (issued !== undefined) {
+        if (typeof issued !== 'string' || !hexToken.test(issued)) return reply(502)
+        headers.append('Set-Cookie', guestCookie(issued))
+      } else if (!guest) return reply(502)
+      return reply(200, JSON.stringify({ id }))
+    }
     if (trusted && ['methods', 'membership', 'state'].includes(path)) {
       if (upstream.ok && upstream.headers.get(globalVersionHeader) !== globalVersion) {
         await upstream.body?.cancel()
@@ -364,6 +388,7 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
       if (token) {
         if (!/^[a-f0-9]{64}$/.test(token)) return back('/login?wechat=failed')
         headers.set('Set-Cookie', cookie(token, 2592000))
+        headers.append('Set-Cookie', guestCookie(''))
       }
       return back('/login?returnTo=' + encodeURIComponent(returnTo))
     }
@@ -372,10 +397,13 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
       if (typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token))
         return reply(502)
       headers.set('Set-Cookie', cookie(token, 2592000))
+      if (!trusted) headers.append('Set-Cookie', guestCookie(''))
       return reply(204)
     }
-    if (path === 'logout' && upstream.ok)
+    if (path === 'logout' && upstream.ok) {
       headers.set('Set-Cookie', cookie('', 0))
+      if (!trusted) headers.append('Set-Cookie', guestCookie(''))
+    }
     if (upstream.status === 401 && path === 'state') return reply(200, 'null')
     return reply(upstream.status, upstream.body)
   } catch {

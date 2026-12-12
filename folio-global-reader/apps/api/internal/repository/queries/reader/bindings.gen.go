@@ -40,6 +40,23 @@ var (
 	RevokeOtherReaderSessions = emailQueries["RevokeOtherReaderSessions"]
 )
 
+//go:embed episode_progress.queries
+var episode_progressSource string
+
+var episode_progressQueries = resources.Statements(episode_progressSource)
+
+var (
+	ListFollowedWorks          = episode_progressQueries["ListFollowedWorks"]
+	FollowWork                 = episode_progressQueries["FollowWork"]
+	UnfollowWork               = episode_progressQueries["UnfollowWork"]
+	GetEpisodeGuess            = episode_progressQueries["GetEpisodeGuess"]
+	SaveEpisodeGuess           = episode_progressQueries["SaveEpisodeGuess"]
+	ListEpisodeGuesses         = episode_progressQueries["ListEpisodeGuesses"]
+	LockEpisodeProgress        = episode_progressQueries["LockEpisodeProgress"]
+	EpisodeGuessLocked         = episode_progressQueries["EpisodeGuessLocked"]
+	LockRevealedEpisodeGuesses = episode_progressQueries["LockRevealedEpisodeGuesses"]
+)
+
 //go:embed exploration_runtime.queries
 var exploration_runtimeSource string
 

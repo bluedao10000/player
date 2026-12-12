@@ -16,8 +16,8 @@ const globalWrites = new Set([
 const globalOnly = /^(?:google|wallet|payment-orders|paypal)(?:\/|$)/
 const paymentOrder = /^payment-orders\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
 const paypalCapture = /^paypal\/orders\/[A-Z0-9]{1,36}\/capture$/
-const sharedReads = new Set(['methods', 'state', 'membership', 'weekly-watches'])
-const sharedWrites = new Set(['analytics', 'companion-exposure', 'code', 'verify', 'logout', 'merge', 'bookmark', 'progress', 'email/link'])
+const sharedReads = new Set(['methods', 'state', 'membership', 'weekly-watches', 'weekly-follows'])
+const sharedWrites = new Set(['analytics', 'companion-exposure', 'code', 'verify', 'logout', 'merge', 'bookmark', 'progress', 'email/link', 'weekly-follows'])
 
 export function readerAuthAction(pathname: string) {
   if (!pathname.startsWith(readerAuthPrefix)) return ''

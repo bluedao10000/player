@@ -7,14 +7,16 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"folio.local/agent/roleplay"
 	"os"
 	"os/exec"
 	"time"
+
+	"folio.local/agent/roleplay"
 )
 
 func run() error {
 	var f struct {
+		Locale    string
 		Scene     roleplay.Scene
 		Questions []string
 	}
@@ -23,6 +25,13 @@ func run() error {
 	}
 	if err := json.NewDecoder(os.Stdin).Decode(&f); err != nil {
 		return err
+	}
+	switch f.Locale {
+	case "":
+		f.Locale = "zh-CN"
+	case "zh-CN", "en", "ja", "ko":
+	default:
+		return fmt.Errorf("unsupported locale %q", f.Locale)
 	}
 	state := roleplay.State{}
 	var results []map[string]string
@@ -50,13 +59,17 @@ func run() error {
 	})
 	for i, q := range f.Questions {
 		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
-		next, err := roleplay.Turn(ctx, model, f.Scene, state, roleplay.Input{ID: fmt.Sprint(i + 1), Action: roleplay.Speak, Text: q}, "zh-CN")
+		runID = ""
+		next, err := roleplay.Turn(ctx, model, f.Scene, state, roleplay.Input{ID: fmt.Sprint(i + 1), Action: roleplay.Speak, Text: q}, f.Locale)
 		cancel()
 		if err != nil {
-			return err
+			return fmt.Errorf("turn %d: %w", i+1, err)
 		}
 		state = next
-		results = append(results, map[string]string{"question": q, "answer": state.Turns[len(state.Turns)-1].Answer, "run": runID})
+		reply := state.Turns[len(state.Turns)-1]
+		results = append(results, map[string]string{
+			"question": q, "answer": reply.Answer, "run": runID, "mode": string(reply.Mode), "locale": f.Locale,
+		})
 	}
 	return json.NewEncoder(os.Stdout).Encode(results)
 }

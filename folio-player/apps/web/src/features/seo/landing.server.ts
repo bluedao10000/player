@@ -27,7 +27,8 @@ import { readRoleplayStatus, roleplayLandingCopy } from './roleplay-landing.serv
 import { homeAgentEntry } from '../worlds/home-agent'
 import homeAgentStyle from '../worlds/home-agent.css?raw'
 import weeklyStyle from '../worlds/weekly-updates.css?raw'
-import { weeklyChapterHref, type WeeklyUpdate } from '../worlds/weekly-updates'
+import { weeklyLabels } from '../worlds/weekly-labels'
+import { weeklyChapterHref, weeklyLocalTime, weeklyRows, type WeeklyUpdate } from '../worlds/weekly-updates'
 
 const escape = (s: string) =>
   s.replace(
@@ -86,11 +87,14 @@ function skeleton() {
 <div class="folio-loading-wrap" aria-hidden="true">${detail}</div></div>`
 }
 
-function weeklyBody(items: WeeklyUpdate[]) {
-  if (!items.length) return ''
-  const rows = items.map(item => `<li><a class="folio-weekly-row" href="${escape(weeklyChapterHref(item))}">
-<strong>${escape(item.workName)}</strong><span>第 ${item.episode} 集 · ${item.status === 'aired' ? '国内已播' : '国内待播'}</span></a></li>`)
-  return `<section class="folio-weekly-updates" aria-labelledby="weekly-updates-heading"><h2 id="weekly-updates-heading">本周更新</h2><ul class="folio-weekly-list">${rows.join('')}</ul></section>`
+function weeklyBody(items: WeeklyUpdate[] | null) {
+  const rows = items && weeklyRows(items)
+  const content = rows?.length ? `<ul class="folio-weekly-list">${rows.map(item => {
+    const time = item.airedAt ? `<time datetime="${escape(item.airedAt)}">${escape(weeklyLocalTime(item.airedAt, 'zh-CN', 'Asia/Shanghai'))}</time>` : ''
+    return `<li><a class="folio-weekly-row" href="${escape(weeklyChapterHref(item))}">
+<strong>${escape(item.workName)}</strong><span>${weeklyLabels.episode(item.episode)}</span><span>${weeklyLabels[item.status]}</span>${time}</a></li>`
+  }).join('')}</ul>` : `<p>${items ? weeklyLabels.empty : weeklyLabels.failed}</p>`
+  return `<section class="folio-weekly-updates" aria-labelledby="weekly-updates-heading"><h2 id="weekly-updates-heading">${weeklyLabels.title}</h2>${content}</section>`
 }
 
 function homeAgentBody(home: Awaited<ReturnType<typeof discoverHome>>) {
@@ -138,7 +142,7 @@ function documentPage(
 ${openGraph}
 ${graph ? '<script data-landing type="application/ld+json">' + JSON.stringify(graph).replace(/</g, '\\u003c') + '</script>' : ''}
 ${home ? '<script data-landing id="folio-home-data" type="application/json">' + JSON.stringify(home).replace(/</g, '\\u003c') + '</script>' : ''}
-<style>${skeletonStyle}${home ? homeAgentStyle : ''}${home?.weekly.length ? weeklyStyle : ''}</style>
+<style>${skeletonStyle}${home ? homeAgentStyle : ''}${home ? weeklyStyle : ''}</style>
 <noscript><style>.folio-loading{display:none}.folio-loading~.folio-landing-content{display:block}</style></noscript>
 <!--# include virtual="/folio-assets.html" --></head><body><div id="app">
 ${showLoading && !home ? skeleton() : ''}${homeMast}

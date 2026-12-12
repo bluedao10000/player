@@ -337,6 +337,7 @@ export function WorkChat({
             <small><FieldText owner={work} field="title">{work.title}</FieldText></small><strong>{historyTitle ? <SourceText lang="">{historyTitle}</SourceText> : tabTitle}</strong>
           </button>
           {onNewChat && <button type="button" aria-label={copy('chat.newConversation')} disabled={locked} onClick={() => { setFanChoice(undefined); onNewChat() }}>＋</button>}
+          <LanguageSwitcher />
           <button type="button" aria-label={copy('workChat.more')} aria-haspopup="dialog" onClick={() => show('more')}>⋯</button>
         </div>
         <div className="wc-center-tabs">
@@ -545,7 +546,7 @@ export function WorkChat({
       onClose={() => { setSheet(null); if (sheet === 'research') returnToStory() }} onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>
       <div className="wc-sheet-inner"><div className="wc-sheet-head"><b>{sheet && sheetLabels[sheet]}</b><button onClick={() => dialog.current?.close()}>{copy('chat.close')}</button></div>
         {sheet === 'work' && <>{navigation}{info}</>}{sheet === 'clues' && clues}{sheet === 'research' && sources}
-        {sheet === 'more' && <div className="wc-more-list"><LanguageSwitcher/>
+        {sheet === 'more' && <div className="wc-more-list">
           <button type="button" onClick={() => show('work')}>{copy('chat.directory')}</button>
           <button type="button" onClick={() => show('clues')}>{copy('chat.overview')}</button>
           {positionHref && <ReaderLink href={positionHref}>{copy('chat.keepReading')}</ReaderLink>}

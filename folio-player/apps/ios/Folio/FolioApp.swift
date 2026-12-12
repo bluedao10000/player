@@ -504,46 +504,149 @@ private struct FeaturedReadingCard: View {
 }
 
 private struct WeeklyEpisodes: View {
-  struct Episode: Decodable, Identifiable {
-    let work, chapter, workName, status: String
-    let episode: Int
-    var id: String { work + "/" + chapter }
-  }
-  struct Release: Decodable { let items: [Episode] }
-  struct Watches: Decodable { let watched: [String] }
-
   @Environment(Shelf.self) private var shelf
-  @State private var episodes: [Episode] = []
-  @State private var watched = Set<String>()
 
   var body: some View {
-    Group {
-      if !episodes.isEmpty {
-        ReaderSection(title: "本周更新") {
-          ForEach(episodes) { item in
-            let status = item.status == "scheduled" ? "待播出" : watched.contains(item.id) ? "已看完" : "已播出"
-            let label = "第 \(item.episode) 集 · " + status
-            NavigationLink(value: Page.episodeRoleplay(item.work, item.chapter, item.workName)) {
-              EntryRow(title: item.workName, subtitle: label, image: nil)
+    WeeklyEpisodeList().id(shelf.readerGeneration)
+  }
+}
+
+struct WeeklyEpisode: Decodable, Identifiable {
+  let work, chapter, workName, status: String
+  let episode: Int
+  let airedAt: String?
+  var id: String { work + "/" + chapter }
+
+  var airingDate: Date? {
+    guard let airedAt else { return nil }
+    let formatter = ISO8601DateFormatter()
+    if let date = formatter.date(from: airedAt) { return date }
+    formatter.formatOptions.insert(.withFractionalSeconds)
+    return formatter.date(from: airedAt)
+  }
+
+  func statusLabel(watched: Set<String>, chatted: Set<String>) -> String {
+    if status != "aired" { return "待播出" }
+    if !watched.contains(id) { return "已播出" }
+    return chatted.contains(id) ? "已聊过" : "已看完"
+  }
+
+  static func ordered(
+    _ items: [Self], following: Set<String>, watched: Set<String>, chatted: Set<String>
+  ) -> [Self] {
+    func rank(_ item: Self) -> Int {
+      if item.status != "aired" { return 3 }
+      if !watched.contains(item.id) { return 0 }
+      return chatted.contains(item.id) ? 1 : 2
+    }
+    return items.enumerated().sorted { left, right in
+      let leftRank = (following.contains(left.element.work) ? 0 : 1, rank(left.element), left.offset)
+      let rightRank = (following.contains(right.element.work) ? 0 : 1, rank(right.element), right.offset)
+      return leftRank < rightRank
+    }.map(\.element)
+  }
+}
+
+private struct WeeklyEpisodeList: View {
+  struct Release: Decodable { let items: [WeeklyEpisode] }
+  struct Watches: Decodable {
+    let watched: [String]
+    let chatted: [String]?
+  }
+
+  @Environment(Shelf.self) private var shelf
+  @State private var episodes: [WeeklyEpisode]?
+  @State private var watched = Set<String>()
+  @State private var chatted = Set<String>()
+  @State private var updatesFailed = false
+  @State private var followsFailed = false
+  @State private var watchesFailed = false
+  @State private var reload = 0
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 16) {
+      if let episodes {
+        let following = shelf.weeklyFollows ?? []
+        let ordered = WeeklyEpisode.ordered(episodes, following: following, watched: watched, chatted: chatted)
+        let remaining = ordered.filter { !following.contains($0.work) }
+        if !following.isEmpty {
+          ReaderSection(title: "我的追番") {
+            let updates = ordered.filter { following.contains($0.work) }
+            if updates.isEmpty {
+              Text("你追的番这周没有新集。").foregroundStyle(.secondary)
+            } else {
+              rows(updates)
             }
-            .accessibilityIdentifier("weekly-episode-" + item.chapter)
+          }.accessibilityIdentifier("weekly-followed")
+        }
+        if episodes.isEmpty || !remaining.isEmpty || followsFailed || watchesFailed {
+          ReaderSection(title: "本周更新") {
+            if episodes.isEmpty {
+              Text("这周没有新集。").foregroundStyle(.secondary)
+            }
+            rows(remaining)
+            if followsFailed { retry("追番列表没加载出来。") }
+            if watchesFailed { retry("观看进度没加载出来。") }
           }
+        }
+      } else {
+        ReaderSection(title: "本周更新") {
+          if updatesFailed { retry("本周的更新列表没加载出来。") }
+          else { ProgressView().accessibilityLabel("正在加载本周更新") }
         }
       }
     }
-    .task(id: shelf.user?.id) {
-      let updates = (try? await LibraryAPI.load("weekly-updates", as: Release.self))?.items ?? []
-      guard !Task.isCancelled else { return }
+    .task(id: reload) { await load() }
+  }
+
+  private func rows(_ episodes: [WeeklyEpisode]) -> some View {
+    ForEach(episodes) { item in
+      let status = item.statusLabel(watched: watched, chatted: chatted)
+      let time = item.status == "scheduled"
+        ? item.airingDate.map { " · " + $0.formatted(.dateTime.month().day().hour().minute()) } ?? ""
+        : ""
+      NavigationLink(value: Page.episodeRoleplay(item.work, item.chapter, item.workName)) {
+        EntryRow(title: item.workName, subtitle: "第 \(item.episode) 集 · " + status + time, image: nil)
+      }.accessibilityIdentifier("weekly-episode-" + item.chapter)
+    }
+  }
+
+  @ViewBuilder private func retry(_ message: String) -> some View {
+    Text(message).foregroundStyle(.secondary)
+    Button("重新加载") { reload += 1 }.buttonStyle(.bordered)
+  }
+
+  private func load() async {
+    updatesFailed = false
+    followsFailed = false
+    watchesFailed = false
+    do {
+      let updates = try await LibraryAPI.load("weekly-updates", as: Release.self).items
+      try Task.checkCancellation()
       episodes = updates
-      watched = []
-      if shelf.user != nil {
-        let query = updates.filter { $0.status == "aired" }.map { URLQueryItem(name: "episode", value: $0.id) }
-        if !query.isEmpty,
-          let response = try? await shelf.call("weekly-watches", query: query),
-          let watch = try? JSONDecoder().decode(Watches.self, from: response),
-          !Task.isCancelled {
-          watched = Set(watch.watched)
-        }
+      guard shelf.user != nil else { return }
+      do { try await shelf.refreshWeeklyFollows() }
+      catch { if !Task.isCancelled { followsFailed = true } }
+      let query = updates.filter { $0.status == "aired" }.map { URLQueryItem(name: "episode", value: $0.id) }
+      var updatedWatches = Set<String>()
+      var updatedChats = Set<String>()
+      for start in stride(from: 0, to: query.count, by: 24) {
+        let batch = Array(query[start..<min(start + 24, query.count)])
+        do {
+          let response = try await shelf.call("weekly-watches", query: batch)
+          let watch = try JSONDecoder().decode(Watches.self, from: response)
+          try Task.checkCancellation()
+          updatedWatches.formUnion(watch.watched)
+          updatedChats.formUnion(watch.chatted ?? [])
+        } catch { if !Task.isCancelled { watchesFailed = true } }
+      }
+      try Task.checkCancellation()
+      watched = updatedWatches
+      chatted = updatedChats
+    } catch {
+      if !Task.isCancelled {
+        episodes = nil
+        updatesFailed = true
       }
     }
   }

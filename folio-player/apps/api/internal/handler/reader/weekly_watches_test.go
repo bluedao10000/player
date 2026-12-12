@@ -33,8 +33,23 @@ func TestWeeklyWatchesAreRestrictedToAuthenticatedReaderAndRequestedEpisodes(t *
 		if err != nil {
 			return err
 		}
-		_, err = tx.Exec(ctx, q.ConfirmEpisodeWatched, first, "test-series", "episode-four")
-		return err
+		const work = "test-series"
+		for _, chapter := range []string{"episode-four", "episode-six"} {
+			const session = "67c29cea-9ea1-4873-80a5-e63bcf53ce33"
+			if _, err := tx.Exec(ctx, q.ConfirmEpisodeWatched, first, work, chapter); err != nil {
+				return err
+			}
+			if _, err := tx.Exec(ctx, q.CreateRoleplaySession, first, work, chapter, session, "sample", 1); err != nil {
+				return err
+			}
+			if chapter == "episode-six" {
+				state := `{"mode":"acting","turns":[{"action":"speak","answer":"private reply"}]}`
+				if _, err := tx.Exec(ctx, q.SaveRoleplayTurn, first, work, chapter, session, state); err != nil {
+					return err
+				}
+			}
+		}
+		return nil
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -47,6 +62,8 @@ func TestWeeklyWatchesAreRestrictedToAuthenticatedReaderAndRequestedEpisodes(t *
 		status                     int
 	}{
 		{"episode=test-series%2Fepisode-four&episode=test-series%2Fepisode-five", firstToken, first, `{"watched":["test-series/episode-four"]}`, http.StatusOK},
+		{"episode=test-series%2Fepisode-six&episode=test-series%2Fepisode-four", firstToken, first, `{"watched":["test-series/episode-four","test-series/episode-six"],"chatted":["test-series/episode-six"]}`, http.StatusOK},
+		{"episode=test-series%2Fepisode-six", secondToken, second, `{"watched":[]}`, http.StatusOK},
 		{"episode=test-series%2Fepisode-five", firstToken, first, `{"watched":[]}`, http.StatusOK},
 		{"episode=test-series%2Fepisode-four", secondToken, second, `{"watched":[]}`, http.StatusOK},
 		{"episode=test-series%2Fepisode-four", secondToken, first, "", http.StatusConflict},

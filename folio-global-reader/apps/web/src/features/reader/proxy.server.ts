@@ -135,7 +135,7 @@ export async function authRequest(request: Request, path: string, _localeRouting
   const headerController = events ? new AbortController() : undefined
   const headerTimer = headerController && setTimeout(() => headerController.abort(), 15000)
   try {
-    const upstreamURL = path.startsWith('paypal/') || roleplay || path === 'weekly-watches'
+    const upstreamURL = path.startsWith('paypal/') || roleplay || ['weekly-watches', 'weekly-follows'].includes(path)
       ? new URL('/api/v1/' + paypalReaderAPI + '/' + path, serverKnowledgeApiUrl())
       : explorationUpstream(googleCallback ? 'google/finish' : path, request.url, serverKnowledgeApiUrl())
     if (path === 'weekly-watches') upstreamURL.search = url.search

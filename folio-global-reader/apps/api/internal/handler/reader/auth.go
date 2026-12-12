@@ -83,6 +83,7 @@ func (s service) routes(r *gin.Engine, runtime ...*ExplorationRuntime) {
 	s.globalAccount(g.Group("", globalOnly, s.authenticate))
 	if global {
 		g.Use(s.authenticate)
+		s.episodeProgressRoutes(g)
 		s.roleplayRoutes(g)
 		if os.Getenv("FOLIO_GLOBAL_EXPLORATION") == "true" {
 			s.explorationRoutes(g)
@@ -114,6 +115,7 @@ func (s service) routes(r *gin.Engine, runtime ...*ExplorationRuntime) {
 	}
 	g.POST("/analytics", s.analytics)
 	g.Use(s.authenticate)
+	s.episodeProgressRoutes(g)
 	s.explorationRoutes(g)
 	s.roleplayRoutes(g)
 	g.GET("/membership", s.membership)

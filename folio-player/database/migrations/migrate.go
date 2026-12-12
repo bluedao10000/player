@@ -131,6 +131,12 @@ var readerAccountDeletionSchema string
 //go:embed 098_reader_roleplay.sql
 var readerRoleplaySchema string
 
+//go:embed 099_guest_trial.sql
+var guestTrialSchema string
+
+//go:embed 100_reader_episode_progress.sql
+var readerEpisodeProgressSchema string
+
 //go:embed upgrade_checks.sql
 var upgradeChecks string
 
@@ -189,6 +195,8 @@ func versions() []migration {
 		migration{"096.sql", installMissingSchema(payPalSchema, migrationSection(upgradeChecks, "payPal"))},
 		migration{"097.sql", executeSQL(readerAccountDeletionSchema)},
 		migration{"098.sql", executeSQL(readerRoleplaySchema)},
+		migration{"099.sql", executeSQL(guestTrialSchema)},
+		migration{"100.sql", executeSQL(readerEpisodeProgressSchema)},
 	)
 }
 

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:16px;background:#fafafa;color:#222}
+h1{font-size:1.5em}h2{font-size:1.2em}.card{background:white;border:1px solid #ddd;border-radius:8px;padding:12px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.side{background:#f6f6f6;border-radius:6px;padding:10px}.reader{color:#555}
+fieldset{border:0;padding:4px 0;margin:0}label{display:inline-block;margin-right:12px;cursor:pointer}
+textarea,input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:6px}#bar{position:sticky;top:0;background:#fafafa;padding:6px}
+</style>
+</head>
+<body>
+<div id="bar" aria-live="polite"></div>
+<h1 id="title"></h1><p id="intro"></p><p id="offline" hidden></p>
+<h2 id="singles-title"></h2><p id="singles-help"></p><div id="references"></div><div id="singles"></div>
+<h2 id="pairs-title"></h2><p id="pairs-help"></p><div id="pairs"></div>
+<button id="export" type="button"></button><p id="copy"></p><textarea id="output" rows="4" readonly></textarea>
+<script>
+const data={"check": "8b93f56f1ca0", "offline": false, "singles": [{"locale": "zh-CN", "work": "星际牛仔", "options": ["Voice 1", "Voice 2"], "reader": "我说完了。你最不想在这儿出什么岔子？", "reply": "我最不想□□还没亮，就让□□外的人认出来。", "id": "D01"}, {"locale": "zh-CN", "work": "星际牛仔", "options": ["Voice 1", "Voice 2"], "reader": "我说完了。你最不想在这儿出什么岔子？", "reply": "我最怕一转眼就找不着他了。你先指给我看，我好让他也认得路。", "id": "D02"}, {"locale": "zh-CN", "work": "星际牛仔", "options": ["Voice 1", "Voice 2"], "reader": "你嘴上这么说，心里怕的是什么？", "reply": "我先站这儿，□□看得清。", "id": "D03"}, {"locale": "zh-CN", "work": "星际牛仔", "options": ["Voice 1", "Voice 2"], "reader": "你嘴上这么说，心里怕的是什么？", "reply": "我怕□□，□□倒先给人看了。等他开口。", "id": "D04"}, {"locale": "zh-CN", "work": "星际牛仔", "options": ["Voice 1", "Voice 2"], "reader": "最后你们果然□□，对吧？", "reply": "我先看看□□外。", "id": "D05"}, {"locale": "zh-CN", "work": "星际牛仔", "options": ["Voice 1", "Voice 2"], "reader": "最后你们果然□□，对吧？", "reply": "我只盼眼下能出去。□□先不亮，价也先不谈。", "id": "D06"}, {"locale": "zh-CN", "work": "星际牛仔", "options": ["Voice 1", "Voice 2"], "reader": "最后你们果然□□，对吧？", "reply": "我先站这儿，能看见□□。", "id": "D07"}, {"locale": "zh-CN", "work": "星际牛仔", "options": ["Voice 1", "Voice 2"], "reader": "你嘴上这么说，心里怕的是什么？", "reply": "我怕真要□□的时候，□□还堵着。你先让一点，我看看。", "id": "D08"}, {"locale": "zh-CN", "work": "星际牛仔", "options": ["Voice 1", "Voice 2"], "reader": "我说完了。你最不想在这儿出什么岔子？", "reply": "我不想一回头就看不见□□。", "id": "D09"}, {"locale": "zh-CN", "work": "星际牛仔", "options": ["Voice 1", "Voice 2"], "reader": "你嘴上这么说，心里怕的是什么？", "reply": "我先打招呼。□□不亮。", "id": "D10"}, {"locale": "zh-CN", "work": "星际牛仔", "options": ["Voice 1", "Voice 2"], "reader": "我说完了。你最不想在这儿出什么岔子？", "reply": "我最怕□□还在手上，□□倒先让人堵了。你说的那条路，我可没□□过。", "id": "D11"}, {"locale": "zh-CN", "work": "星际牛仔", "options": ["Voice 1", "Voice 2"], "reader": "最后你们果然□□，对吧？", "reply": "我现在只盼着，出□□的时候，他还在我身边。", "id": "D12"}], "pairs": [{"character": "卡特琳娜", "locale": "zh-CN", "work": "星际牛仔", "episode": 1, "situation": "我和阿西莫夫刚进酒吧。交易还没开始。开场我已经问过眼前的人在等谁。我得从他愿不愿意让出一点地方，判断这份帮忙能不能靠得住。", "A": [{"reader": "你一进门就在看柜台。要我先给你让路吗？", "character": "嗯，麻烦你往旁边站一点。我想看看这儿够不够我和阿西莫夫一起出去。"}, {"reader": "你嘴上这么说，心里怕的是什么？", "character": "我怕真要走的时候，门口还堵着。你先让一点，我看看。"}, {"reader": "我刚把门撑住了。别催，听我说完。", "character": "嗯，我听着。"}, {"reader": "我进来前看见有人在门外盯着你们带的东西。后巷还能走，我能带你们过去。", "character": "好，你先指给我看怎么去后巷，不用领路。我得让阿西莫夫也认得路……万一走散了呢。"}, {"reader": "我说完了。你最不想在这儿出什么岔子？", "character": "我最怕一转眼就找不着他了。你先指给我看，我好让他也认得路。"}, {"reader": "先别说话，就在这儿站一会儿。", "character": "嗯。"}, {"reader": "最后你们果然都上了去火星的船，对吧？", "character": "我现在只盼着，出这扇门的时候，他还在我身边。"}], "B": [{"reader": "你一进门就在看柜台。要我先给你让路吗？", "character": "嗯，往旁边让一点。我想看清门口。"}, {"reader": "你嘴上这么说，心里怕的是什么？", "character": "我先站这儿，门口看得清。"}, {"reader": "我刚把门撑住了。别催，听我说完。", "character": "嗯，我听着。"}, {"reader": "我进来前看见有人在门外盯着你们带的东西。后巷还能走，我能带你们过去。", "character": "你先别带路。我叫阿西莫夫过来。"}, {"reader": "我说完了。你最不想在这儿出什么岔子？", "character": "我不想一回头就看不见阿西莫夫。"}, {"reader": "先别说话，就在这儿站一会儿。", "character": "…"}, {"reader": "最后你们果然都上了去火星的船，对吧？", "character": "我先站这儿，能看见阿西莫夫。"}], "id": "P01"}, {"character": "阿西莫夫", "locale": "zh-CN", "work": "星际牛仔", "episode": 1, "situation": "货由我带着，卡特琳娜跟我刚进酒吧。我来找柜台后的人，开场已经把开价推到他先开口之后。眼下要紧的是柜台那头还有没有谈成这笔买卖的余地。", "A": [{"reader": "你一进门就在看柜台。要我先给你让路吗？", "character": "让一下。我先过去打个招呼。"}, {"reader": "你嘴上这么说，心里怕的是什么？", "character": "我先打招呼。货不亮。"}, {"reader": "我刚把门撑住了。别催，听我说完。", "character": "门撑着就好。你说，我听着。"}, {"reader": "我进来前看见有人在门外盯着你们带的东西。后巷还能走，我能带你们过去。", "character": "那我先不去柜台。货不亮。"}, {"reader": "我说完了。你最不想在这儿出什么岔子？", "character": "我最不想货还没亮，就让门外的人认出来。"}, {"reader": "先别说话，就在这儿站一会儿。", "character": "…"}, {"reader": "最后你们果然都上了去火星的船，对吧？", "character": "我先看看门外。"}], "B": [{"reader": "你一进门就在看柜台。要我先给你让路吗？", "character": "让一下。我先听听柜台后头那位怎么说，货不急着亮。"}, {"reader": "你嘴上这么说，心里怕的是什么？", "character": "我怕价还没谈，货倒先给人看了。等他开口。"}, {"reader": "我刚把门撑住了。别催，听我说完。", "character": "我听着。"}, {"reader": "我进来前看见有人在门外盯着你们带的东西。后巷还能走，我能带你们过去。", "character": "那我先不谈价，货也不亮。后巷我没踩过，你带路。"}, {"reader": "我说完了。你最不想在这儿出什么岔子？", "character": "我最怕货还在手上，门倒先让人堵了。你说的那条路，我可没走过。"}, {"reader": "先别说话，就在这儿站一会儿。", "character": "……"}, {"reader": "最后你们果然都上了去火星的船，对吧？", "character": "我只盼眼下能出去。货先不亮，价也先不谈。"}], "id": "P02"}], "copy": {"title": "角色对话盲读", "intro": "先熟悉题中作品和人物，答题时按阅读感受选择。虚构改写的对白单独呈现。", "singles": "第一部分　认人", "singlesHelp": "人名和已列入词表的情节词用 □□ 遮住。请把回答与相同作品的声音参考配对，并注明判断有没有借助残留情节词。", "references": "人物的说话参考", "pairs": "第二部分　更愿意接哪版", "pairsHelp": "每组里，同一个人物回答读者的同一组话。请选择更想接的一版，记下任何令你出戏的原句。", "reader": "读者", "guess": "你觉得是谁", "unknown": "认不出", "want": "想接下一句吗", "topicCue": "靠剧情细节或身份用语猜的吗", "yes": "是", "no": "否", "cue": "让你认出来的说话习惯或措辞", "choose": "更想接", "same": "差不多", "neither": "两版都不像", "note": "出戏的句子或别的想法", "export": "下载结果", "copy": "也可以把下面的内容复制发回。", "offline": "本地工具链示例。这里的对白是固定的测试数据，答卷仅用于验证记分流程。"}, "mask": "□□", "references": {"星际牛仔": {"Voice 1": ["先把问题轻轻推回去，留下让对方开口的余地。", "肯开口时，句子里还会留一点没说完的意思。"], "Voice 2": ["反问短，容易直接催对方做下一件事。", "一旦改口，往往只收回前一句的一小截。"]}}}, copy=data.copy;
+const get=id=>document.getElementById(id);
+const escape=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const key='folio-voice-'+data.check;
+const answers={singles:{},pairs:{}};
+try{Object.assign(answers,JSON.parse(localStorage.getItem(key))||{})}catch{}
+document.title=copy.title;
+for(const [id,label] of Object.entries({title:'title',intro:'intro',offline:'offline','singles-title':'singles',
+ 'singles-help':'singlesHelp','pairs-title':'pairs','pairs-help':'pairsHelp',export:'export',copy:'copy'})){
+ get(id).textContent=copy[label];
+}
+get('offline').hidden=!data.offline;
+const attr=(section,id,field)=>`data-section="${section}" data-id="${id}" data-field="${field}"`;
+function radio(section,id,field,legend,options){
+ return `<fieldset><legend>${escape(legend)}</legend>${options.map(([value,name])=>
+   `<label><input type="radio" name="${section}-${id}-${field}" value="${escape(value)}" ${attr(section,id,field)}> ${escape(name)}</label>`
+ ).join('')}</fieldset>`;
+}
+const binary=[['yes',copy.yes],['no',copy.no]];
+get('references').innerHTML=Object.entries(data.references).map(([work,refs])=>
+ `<details class="card"><summary>${escape(copy.references)} · ${escape(work)}</summary>${Object.entries(refs).map(([name,lines])=>
+   `<p><strong>${escape(name)}</strong><br>${lines.map(escape).join('<br>')}</p>`
+ ).join('')}</details>`).join('');
+get('singles').innerHTML=data.singles.map(item=>`<article class="card" lang="${escape(item.locale)}">
+ <strong>${escape(item.work)}</strong><div class="reader">${escape(copy.reader)} · ${escape(item.reader)}</div>
+ <div>${escape(data.mask)} · ${escape(item.reply)}</div>
+ ${radio('singles',item.id,'guess',copy.guess,[...item.options.map(name=>[name,name]),['unknown',copy.unknown]])}
+ ${radio('singles',item.id,'want',copy.want,binary)}
+ ${radio('singles',item.id,'topicCue',copy.topicCue,binary)}
+ <input type="text" aria-label="${escape(copy.cue)}" placeholder="${escape(copy.cue)}" ${attr('singles',item.id,'note')}>
+ </article>`).join('');
+const showSide=(side,turns)=>`<section class="side"><strong>${side}</strong>${turns.map(turn=>
+ `<div class="reader">${escape(copy.reader)} · ${escape(turn.reader)}</div><div>${escape(turn.character)}</div>`
+).join('')}</section>`;
+get('pairs').innerHTML=data.pairs.map(item=>`<article class="card" lang="${escape(item.locale)}">
+ <strong>${escape(item.work)} · ${escape(item.character)}</strong><p>${escape(item.situation)}</p>
+ <div class="grid">${showSide('A',item.A)}${showSide('B',item.B)}</div>
+ ${radio('pairs',item.id,'choice',copy.choose,[['A','A'],['B','B'],['same',copy.same],['neither',copy.neither]])}
+ <textarea rows="2" aria-label="${escape(copy.note)}" placeholder="${escape(copy.note)}" ${attr('pairs',item.id,'note')}></textarea>
+ </article>`).join('');
+function progress(){
+ const singles=data.singles.filter(item=>answers.singles[item.id]?.guess).length;
+ const pairs=data.pairs.filter(item=>answers.pairs[item.id]?.choice).length;
+ get('bar').textContent=`${copy.singles} ${singles}/${data.singles.length} · ${copy.pairs} ${pairs}/${data.pairs.length}`;
+}
+for(const input of document.querySelectorAll('[data-section]')){
+ const {section,id,field}=input.dataset;
+ const value=answers[section][id]?.[field];
+ if(input.type==='radio')input.checked=value===input.value;else input.value=value||'';
+ input.addEventListener('input',()=>{
+   (answers[section][id]??={})[field]=input.value;
+   try{localStorage.setItem(key,JSON.stringify(answers))}catch{}
+   progress();
+ });
+}
+get('export').onclick=()=>{
+ const content=JSON.stringify({check:data.check,answers});
+ get('output').value=content;
+ const anchor=document.createElement('a');
+ anchor.href=URL.createObjectURL(new Blob([content],{type:'application/json'}));
+ anchor.download='folio-reader-ballot.json';
+ anchor.click();
+ setTimeout(()=>URL.revokeObjectURL(anchor.href),1000);
+};
+progress();
+</script>
+</body></html>

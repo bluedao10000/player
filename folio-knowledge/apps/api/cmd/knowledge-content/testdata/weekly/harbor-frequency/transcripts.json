@@ -1,0 +1,127 @@
+{
+  "title": "海雾电台",
+  "origin": "original-local-fixture",
+  "locale": "zh-CN",
+  "cast": [
+    {
+      "id": "wen-xi",
+      "name": "闻汐",
+      "description": "修机员闻汐先接住眼前的事。她常用手边的物件递出照顾，没准备好说的情绪会短短停一下。"
+    },
+    {
+      "id": "li-su",
+      "name": "黎素",
+      "description": "播音员黎素习惯给人留一句没说完的话。她喜欢轻轻转个弯把自己的在意接上去。"
+    }
+  ],
+  "episodes": {
+    "episode-1": {
+      "onRecordBeforeChat": [
+        {
+          "character": "wen-xi",
+          "source": "/work/harbor-frequency/chapter/episode-1#paragraph-1",
+          "text": "你把那角留给我。"
+        },
+        {
+          "character": "wen-xi",
+          "source": "/work/harbor-frequency/chapter/episode-1#paragraph-1",
+          "text": "灯近点，纸就晾这儿。"
+        },
+        {
+          "character": "wen-xi",
+          "source": "/work/harbor-frequency/chapter/episode-1#paragraph-1",
+          "text": "这条胶带别撕完。"
+        },
+        {
+          "character": "li-su",
+          "source": "/work/harbor-frequency/chapter/episode-1#paragraph-1",
+          "text": "刚才那句，我念得有点快。"
+        },
+        {
+          "character": "li-su",
+          "source": "/work/harbor-frequency/chapter/episode-1#paragraph-1",
+          "text": "你听完再擦，我还想看一会儿。"
+        },
+        {
+          "character": "li-su",
+          "source": "/work/harbor-frequency/chapter/episode-1#paragraph-1",
+          "text": "我这班人，最怕话说得太满。"
+        }
+      ],
+      "chatOpens": "夜里收台前，黎素把一张沾湿的留言纸摊平。闻汐把掉字的那一角移到台灯下。",
+      "observedAfterChat": "纸上只剩下一个「等」字。黎素已经把麦克风移到嘴边，最后把这个字念得比平时慢了一拍。"
+    },
+    "episode-2": {
+      "onRecordBeforeChat": [
+        {
+          "character": "wen-xi",
+          "source": "/work/harbor-frequency/chapter/episode-2#paragraph-1",
+          "text": "你先拿干的那头。"
+        },
+        {
+          "character": "wen-xi",
+          "source": "/work/harbor-frequency/chapter/episode-2#paragraph-1",
+          "text": "盒盖还能合上，再压一会儿。"
+        },
+        {
+          "character": "wen-xi",
+          "source": "/work/harbor-frequency/chapter/episode-2#paragraph-1",
+          "text": "那张纸我没收走。"
+        },
+        {
+          "character": "li-su",
+          "source": "/work/harbor-frequency/chapter/episode-2#paragraph-1",
+          "text": "这几秒，先欠我一口气。"
+        },
+        {
+          "character": "li-su",
+          "source": "/work/harbor-frequency/chapter/episode-2#paragraph-1",
+          "text": "你看，我又差半拍。"
+        },
+        {
+          "character": "li-su",
+          "source": "/work/harbor-frequency/chapter/episode-2#paragraph-1",
+          "text": "秒表翻过去，我也能待一会儿。"
+        }
+      ],
+      "chatOpens": "闻汐从工具包里拿出那张已经晾干的纸，压在一只空磁带盒底下。黎素把收台秒表翻过去。",
+      "observedAfterChat": "闻汐把空磁带插进去，先按下录音。黎素没有马上说话，磁带正好收进两个人一起等的那几秒。"
+    },
+    "episode-3": {
+      "onRecordBeforeChat": [
+        {
+          "character": "wen-xi",
+          "source": "/work/harbor-frequency/chapter/episode-3#paragraph-1",
+          "text": "先把窗缝掩一半。"
+        },
+        {
+          "character": "wen-xi",
+          "source": "/work/harbor-frequency/chapter/episode-3#paragraph-1",
+          "text": "线够长。往这边坐。"
+        },
+        {
+          "character": "wen-xi",
+          "source": "/work/harbor-frequency/chapter/episode-3#paragraph-1",
+          "text": "靠里的那把椅子稳一点。"
+        },
+        {
+          "character": "li-su",
+          "source": "/work/harbor-frequency/chapter/episode-3#paragraph-1",
+          "text": "这回我给你留了半拍。"
+        },
+        {
+          "character": "li-su",
+          "source": "/work/harbor-frequency/chapter/episode-3#paragraph-1",
+          "text": "麦一关，还是听得见海。"
+        },
+        {
+          "character": "li-su",
+          "source": "/work/harbor-frequency/chapter/episode-3#paragraph-1",
+          "text": "这么小一张桌，居然挤得下两把椅子。"
+        }
+      ],
+      "chatOpens": "收台前，黎素摸到值班桌上的带盒。闻汐把录音机从广播台移到靠窗的小桌。",
+      "observedAfterChat": "黎素开麦时留了那几秒，带子仍在盒里。窗边放着两把耳机，她关麦后把其中一把推给了闻汐。"
+    }
+  }
+}

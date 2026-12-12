@@ -1,0 +1,180 @@
+{
+  "episode": 3,
+  "regions": {
+    "cn": "2026-11-26T12:00:00Z",
+    "global": "2026-11-26T16:00:00Z"
+  },
+  "scenes": [
+    {
+      "id": "ask-wen-xi",
+      "character": "wen-xi",
+      "characterName": "闻汐",
+      "label": "闻汐",
+      "prompt": "录音机放到窗边，是准备留给谁听？",
+      "opening": "录音机搬过来了。耳机还少一把，你看见了吗？",
+      "disposition": "修机员闻汐先接住眼前的事。她常用手边的物件递出照顾，没准备好说的情绪会短短停一下。",
+      "situation": "收台前，黎素摸到值班桌上的带盒。闻汐把录音机从广播台移到靠窗的小桌。 我把录音机移到窗边，带子还在盒里。",
+      "goal": "给黎素留一个不用过话筒就能听到人的位置",
+      "hesitation": "一直舍不得从电台那个窗口离开",
+      "knowledge": [
+        {
+          "kind": "witnessed",
+          "text": "我把录音机移到窗边，带子还在盒里。"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "对话所在的一幕",
+          "chapter": "episode-3",
+          "url": "#paragraph-1"
+        }
+      ],
+      "interaction": "emotion",
+      "voice": {
+        "locale": "zh-CN",
+        "samples": [
+          {
+            "text": "先把窗缝掩一半。",
+            "chapter": "episode-3",
+            "source": "/work/harbor-frequency/chapter/episode-3#paragraph-1"
+          },
+          {
+            "text": "线够长。往这边坐。",
+            "chapter": "episode-3",
+            "source": "/work/harbor-frequency/chapter/episode-3#paragraph-1"
+          },
+          {
+            "text": "靠里的那把椅子稳一点。",
+            "chapter": "episode-3",
+            "source": "/work/harbor-frequency/chapter/episode-3#paragraph-1"
+          }
+        ],
+        "habits": [
+          "用短句和具体物件安慰",
+          "情绪很近时先停一下再开口"
+        ],
+        "avoidPhrases": [
+          "我完全理解你的感受",
+          "你一定能走出来"
+        ]
+      }
+    },
+    {
+      "id": "ask-li-su",
+      "character": "li-su",
+      "characterName": "黎素",
+      "label": "黎素",
+      "prompt": "你会再放那盘带子吗？它一直在盒里。",
+      "opening": "盖子先合上，等我把这一班念完。",
+      "disposition": "播音员黎素习惯给人留一句没说完的话。她喜欢轻轻转个弯把自己的在意接上去。",
+      "situation": "收台前，黎素摸到值班桌上的带盒。闻汐把录音机从广播台移到靠窗的小桌。 我在收台前摸到了那只带盒，它还没打开。",
+      "goal": "给听众留一小段安静的空白，和闻汐一起听收台后的声音",
+      "hesitation": "想跟闻汐说自己很珍惜她留下等的那一会儿",
+      "knowledge": [
+        {
+          "kind": "witnessed",
+          "text": "我在收台前摸到了那只带盒，它还没打开。"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "对话所在的一幕",
+          "chapter": "episode-3",
+          "url": "#paragraph-1"
+        }
+      ],
+      "interaction": "emotion",
+      "voice": {
+        "locale": "zh-CN",
+        "samples": [
+          {
+            "text": "这回我给你留了半拍。",
+            "chapter": "episode-3",
+            "source": "/work/harbor-frequency/chapter/episode-3#paragraph-1"
+          },
+          {
+            "text": "麦一关，还是听得见海。",
+            "chapter": "episode-3",
+            "source": "/work/harbor-frequency/chapter/episode-3#paragraph-1"
+          },
+          {
+            "text": "这么小一张桌，居然挤得下两把椅子。",
+            "chapter": "episode-3",
+            "source": "/work/harbor-frequency/chapter/episode-3#paragraph-1"
+          }
+        ],
+        "habits": [
+          "句子有停连，常留半句给对方",
+          "轻轻自嘲时也留心听对方"
+        ],
+        "avoidPhrases": [
+          "我为你感到骄傲",
+          "一切都会好起来"
+        ]
+      }
+    }
+  ],
+  "editorial": {
+    "facts": [
+      {
+        "text": "收台前，黎素摸到值班桌上的带盒。闻汐把录音机从广播台移到靠窗的小桌。",
+        "evidence": [
+          {
+            "label": "对话所在的一幕",
+            "chapter": "episode-3",
+            "url": "#paragraph-1"
+          }
+        ]
+      }
+    ],
+    "commentary": [
+      {
+        "text": "有些声音只要窗边的人听见就够了。",
+        "kind": "heartbreak",
+        "hook": "那几秒进了节目，磁带却还在盒里",
+        "setup": "两个人上次没有把留言补全，录音带只收下了等人开口的几秒。",
+        "payoff": "黎素开麦时留了那几秒，带子仍在盒里。窗边放着两把耳机，她关麦后把其中一把推给了闻汐。",
+        "question": "录音机放到窗边，是准备留给谁听？",
+        "sceneId": "ask-wen-xi",
+        "payoffEvidence": [
+          {
+            "label": "这场戏的收尾",
+            "chapter": "episode-3",
+            "url": "#paragraph-2"
+          }
+        ]
+      }
+    ],
+    "predictions": [
+      {
+        "title": "她们会把窗边的小桌一直留给来等的人",
+        "support": "最后两个人把听和说分到两个地方，窗边已经多放了一把椅子。",
+        "counterpoint": "电台的桌椅也可能只是这晚暂时移开。",
+        "watch": "下一班值夜的人会不会坐到靠窗的位置？"
+      }
+    ],
+    "followups": [
+      {
+        "chapter": "episode-2",
+        "revision": 1,
+        "predictionIndex": 0,
+        "outcome": "refuted",
+        "reason": "广播留出同样长的几秒，预先录好的磁带没有播放。",
+        "evidence": [
+          {
+            "label": "这场戏的收尾",
+            "chapter": "episode-3",
+            "url": "#paragraph-2"
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "introduction": "原创连载测试稿。海雾里的电台每晚代家人向还没归港的小船喊一声。",
+    "paragraphs": [
+      "收台前，黎素摸到值班桌上的带盒。闻汐把录音机从广播台移到靠窗的小桌。",
+      "黎素开麦时留了那几秒，带子仍在盒里。窗边放着两把耳机，她关麦后把其中一把推给了闻汐。"
+    ]
+  }
+}

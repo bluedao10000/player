@@ -1479,6 +1479,9 @@
   .wc-center-bar { padding: 0 8px; }
   .wc-mobile-bar { width: 100%; min-width: 0; display: flex; align-items: center; gap: 4px; min-height: 52px; }
   .wc-mobile-bar > * { min-width: 40px; min-height: 40px; display: grid; place-items: center; color: var(--muted); font-size: 20px; }
+  .wc-mobile-bar > .reader-language { font-size: .875rem; }
+  .wc-mobile-bar .reader-language-trigger { min-height: 44px; }
+  .wc-mobile-bar .reader-languages { inset-inline: auto 0; }
   .wc-mobile-bar .wc-mobile-title { flex: 1; min-width: 0; align-content: center; justify-items: start; padding-inline: 6px; text-align: left; }
   .wc-mobile-title strong, .wc-mobile-title small { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wc-mobile-title strong { position: relative; padding-right: 16px; font-size: 15px; color: var(--text); }
@@ -1502,7 +1505,6 @@
 .wc-fan-thread .episode-roleplay { max-width: 740px; margin: 0 auto; border: 1px solid var(--wc-line); background: var(--surface); }
 .wc-fan-dock { max-width: 764px; margin: auto; padding: 8px 12px max(10px, env(safe-area-inset-bottom)); text-align: right; }
 .wc-fan-input { padding: 10px; border: 1px solid var(--accent-line); background: var(--surface); border-radius: var(--r-window); text-align: left; }
-.wc-fan-banner { margin: 2px 4px 8px; text-align: left; font: 12px var(--font); color: var(--accent); }
 .wc-fan-input:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint); }
 .wc-fan-dock:has(form) > .wc-mode-switch { display: none; }
 .wc-fan-input .episode-roleplay-actions { justify-content: flex-end; margin: 4px 0 0; }
@@ -1514,7 +1516,6 @@
 .wc-fan-reply { padding: 12px; border: 1px solid var(--accent-line); background: linear-gradient(var(--accent-tint), transparent); border-radius: var(--r-window); }
 .wc-fan-reply .wc-avatar { width: 26px; height: 26px; font-size: 13px; margin-right: 6px; color: var(--accent); background: var(--accent-tint); }
 .wc-fan-reply .wc-roleplay-text { display: block; margin-top: 8px; white-space: pre-wrap; }
-.wc-fan-reply small { margin-inline: 6px; color: var(--accent); }
 .wc-mode-switch { flex: none; }
 @media (max-width: 940px) {
   .work-chat-shell[data-has-messages] > .bottom-nav,

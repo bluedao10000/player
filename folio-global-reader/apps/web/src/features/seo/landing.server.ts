@@ -161,7 +161,7 @@ ${localized ? htmlMetadata(localized) : legacyHead}
 ${localized ? openGraph.split('\n').filter(line => line.includes('property="og:image"')).join('\n') : ''}
 ${graph ? '<script data-landing type="application/ld+json">' + JSON.stringify(graph).replace(/</g, '\\u003c') + '</script>' : ''}
 ${home ? '<script data-landing id="folio-home-data" type="application/json">' + JSON.stringify(payload).replace(/</g, '\\u003c') + '</script>' : ''}
-<style>${skeletonStyle}${home?.weekly.length ? weeklyStyle : ''}</style>
+<style>${skeletonStyle}${home ? weeklyStyle : ''}</style>
 <noscript><style>.folio-loading{display:none}.folio-loading~.folio-landing-content{display:block}</style></noscript>
 ${assetTags}</head><body><div id="app">
 ${url.searchParams.get('roleplay') === '1' ? '' : skeleton(path, t('status.loading'))}

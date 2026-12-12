@@ -172,7 +172,7 @@ func (s service) finishWechat(c *gin.Context) {
 		if err != nil || bound != nil {
 			return err
 		}
-		token, err = newSession(ctx, tx, id)
+		token, err = loginSession(c, tx, id)
 		return err
 	})
 	if errors.Is(err, errLinked) {

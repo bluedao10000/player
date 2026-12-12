@@ -43,61 +43,7 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 	}
 	owner := newReader("roleplay-owner@example.invalid")
 	other := newReader("roleplay-other@example.invalid")
-	const work = "test-serial"
-	const chapter = "chapter-four"
-	scene := roleplay.Scene{ID: "early-door", Character: "sister", CharacterName: "姐姐", ReaderIdentity: "弟弟",
-		Label: "清晨", Prompt: "你为什么没叫醒我？", Opening: "她把手留在门把上。", Goal: "悄悄离开",
-		Knowledge: []roleplay.Knowledge{{Kind: "witnessed", Text: "她把鞋提到门外"}},
-		Evidence: []roleplay.Evidence{{Label: "门前镜头", Chapter: chapter, URL: "#front-door"},
-			{Label: "future episode evidence", Chapter: "chapter-five", URL: "#future"}}}
-	start := time.Now().UTC().Add(-time.Hour)
-	var withdrawn atomic.Bool
-	var revision atomic.Int64
-	revision.Store(1)
-	content := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
-		if withdrawn.Load() || req.URL.Path != "/api/v1/knowledge/worlds/"+work+"/episodes/"+chapter+"/roleplay" ||
-			req.Header.Get("Authorization") != "Bearer test-roleplay-publication" {
-			http.NotFound(w, req)
-			return
-		}
-		err := json.NewEncoder(w).Encode(roleplay.Publication{Work: work, Chapter: chapter, Title: "末班站台", Episode: 4,
-			Revision: revision.Load(), Regions: map[string]time.Time{"cn": start, "global": start.Add(2 * time.Hour)}, Scenes: []roleplay.Scene{scene},
-			Editorial: roleplay.Editorial{Commentary: []roleplay.Commentary{{Text: "编辑解读"}}}})
-		if err != nil {
-			t.Error(err)
-		}
-	}))
-	defer content.Close()
-	t.Setenv("CONTENT_API_URL", content.URL)
-	t.Setenv("CONTENT_ROLEPLAY_TOKEN", "test-roleplay-publication")
-	var modelCalls atomic.Int32
-	model := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		modelCalls.Add(1)
-		var in struct {
-			Input []struct{ Content string }
-		}
-		if r.URL.Path != "/responses" || json.NewDecoder(r.Body).Decode(&in) != nil || len(in.Input) != 2 {
-			t.Error("unexpected roleplay model request")
-			http.Error(w, "invalid model request", http.StatusBadRequest)
-			return
-		}
-		material := in.Input[0].Content + in.Input[1].Content
-		if strings.Contains(material, "future episode evidence") || strings.Contains(material, "编辑解读") {
-			t.Errorf("editorial content passed to actor: %s", material)
-		}
-		if !strings.Contains(material, "悄悄离开") || !strings.Contains(material, "弟弟") {
-			t.Errorf("missing character or identity: %s", material)
-		}
-		if strings.Contains(material, "正在撤回的修订") {
-			withdrawn.Store(true)
-		}
-		w.Header().Set("Content-Type", "text/event-stream")
-		fmt.Fprint(w, "data: "+`{"type":"response.completed","response":{"status":"completed","output":[{"type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"我怕你一开口，我就走不了了。"}]}]}}`+"\n\n")
-	}))
-	defer model.Close()
-	t.Setenv("EXPLORATION_MODEL_BASE_URL", model.URL)
-	t.Setenv("EXPLORATION_MODEL_MODEL", "fixture")
-	t.Setenv("EXPLORATION_MODEL_API", "responses")
+	work, chapter, scene, revision, modelCalls := roleplayFixture(t)
 	router := gin.New()
 	service{db: db, paypal: payment.NewPayPal(db, nil)}.routes(router)
 	path := "/api/v1/reader/roleplay/" + work + "/" + chapter
@@ -193,4 +139,64 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 	if modelCalls.Load() != 2 {
 		t.Fatal("withdrawn scene generated another reply")
 	}
+}
+
+func roleplayFixture(t *testing.T) (string, string, roleplay.Scene, *atomic.Int64, *atomic.Int32) {
+	t.Helper()
+	const work = "test-serial"
+	const chapter = "chapter-four"
+	scene := roleplay.Scene{ID: "early-door", Character: "sister", CharacterName: "姐姐", ReaderIdentity: "弟弟",
+		Label: "清晨", Prompt: "你为什么没叫醒我？", Opening: "她把手留在门把上。", Goal: "悄悄离开",
+		Knowledge: []roleplay.Knowledge{{Kind: "witnessed", Text: "她把鞋提到门外"}},
+		Evidence: []roleplay.Evidence{{Label: "门前镜头", Chapter: chapter, URL: "#front-door"},
+			{Label: "future episode evidence", Chapter: "chapter-five", URL: "#future"}}}
+	start := time.Now().UTC().Add(-time.Hour)
+	var withdrawn atomic.Bool
+	var revision atomic.Int64
+	revision.Store(1)
+	content := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+		if withdrawn.Load() || req.URL.Path != "/api/v1/knowledge/worlds/"+work+"/episodes/"+chapter+"/roleplay" ||
+			req.Header.Get("Authorization") != "Bearer test-roleplay-publication" {
+			http.NotFound(w, req)
+			return
+		}
+		err := json.NewEncoder(w).Encode(roleplay.Publication{Work: work, Chapter: chapter, Title: "末班站台", Episode: 4,
+			Revision: revision.Load(), Regions: map[string]time.Time{"cn": start, "global": start.Add(2 * time.Hour)}, Scenes: []roleplay.Scene{scene},
+			Editorial: roleplay.Editorial{Commentary: []roleplay.Commentary{{Text: "编辑解读"}}}})
+		if err != nil {
+			t.Error(err)
+		}
+	}))
+	t.Cleanup(content.Close)
+	t.Setenv("CONTENT_API_URL", content.URL)
+	t.Setenv("CONTENT_ROLEPLAY_TOKEN", "test-roleplay-publication")
+	var modelCalls atomic.Int32
+	model := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		modelCalls.Add(1)
+		var in struct {
+			Input []struct{ Content string }
+		}
+		if r.URL.Path != "/responses" || json.NewDecoder(r.Body).Decode(&in) != nil || len(in.Input) != 2 {
+			t.Error("unexpected roleplay model request")
+			http.Error(w, "invalid model request", http.StatusBadRequest)
+			return
+		}
+		material := in.Input[0].Content + in.Input[1].Content
+		if strings.Contains(material, "future episode evidence") || strings.Contains(material, "编辑解读") {
+			t.Errorf("editorial content passed to actor: %s", material)
+		}
+		if !strings.Contains(material, "悄悄离开") || !strings.Contains(material, "弟弟") {
+			t.Errorf("missing character or identity: %s", material)
+		}
+		if strings.Contains(material, "正在撤回的修订") {
+			withdrawn.Store(true)
+		}
+		w.Header().Set("Content-Type", "text/event-stream")
+		fmt.Fprint(w, "data: "+`{"type":"response.completed","response":{"status":"completed","output":[{"type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"我怕你一开口，我就走不了了。"}]}]}}`+"\n\n")
+	}))
+	t.Cleanup(model.Close)
+	t.Setenv("EXPLORATION_MODEL_BASE_URL", model.URL)
+	t.Setenv("EXPLORATION_MODEL_MODEL", "fixture")
+	t.Setenv("EXPLORATION_MODEL_API", "responses")
+	return work, chapter, scene, &revision, &modelCalls
 }

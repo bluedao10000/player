@@ -29,6 +29,7 @@ let revision = 0
 const listeners = new Set<() => void>()
 const channel = 'folio.identity-change'
 function notify(value: Account) {
+  if (value && value !== 'error') forgetGuest()
   current = value
   listeners.forEach((l) => l())
 }
@@ -93,6 +94,35 @@ export class ReaderRequestError extends Error {
     super(message)
   }
 }
+// Only the public id is cached. The proxy authenticates each chat with its own HttpOnly cookie.
+const guestKey = 'folio.guest-id'
+let guestId: string | undefined
+let provisioning: Promise<string> | undefined
+
+export function cachedGuestId() {
+  if (guestId) return guestId
+  try { return sessionStorage.getItem(guestKey) ?? undefined } catch { return undefined }
+}
+
+function forgetGuest() {
+  guestId = undefined
+  provisioning = undefined
+  try { sessionStorage.removeItem(guestKey) } catch {}
+}
+
+export function ensureGuestSession(): Promise<string> {
+  return provisioning ??= request('guest/session', {}).then(({ id }: { id: string }) => {
+    guestId = id
+    try { sessionStorage.setItem(guestKey, id) } catch {}
+    return id
+  }).catch(error => { forgetGuest(); throw error })
+}
+
+export function isGuestTrialError(error: unknown): error is ReaderRequestError {
+  return error instanceof ReaderRequestError &&
+    (error.code === 'guest_trial_exhausted' || error.code === 'guest_trial_unavailable')
+}
+
 export function isCreditError(error: unknown) {
   return error instanceof ReaderRequestError && (error.status === 402 || error.code === 'credits_exhausted')
 }
@@ -116,13 +146,16 @@ export async function request(
     signal,
   })
   if (!response.ok) {
-    if (reader && (response.status === 401 || response.status === 409))
-      void refresh()
     const result = await response.json().catch(() => ({}))
+    if (reader && (response.status === 401 || response.status === 409) && result?.code !== 'guest_trial_exhausted') {
+      if (response.status === 401) forgetGuest()
+      void refresh()
+    }
     const issues = result?.diagnostic?.issues
     throw new ReaderRequestError(result?.error || '账户暂时连不上，请重试。', response.status, result?.code,
       response.status === 422 && Array.isArray(issues) && issues.every(item => typeof item === 'string') ? issues : undefined)
   }
+  if (path === 'logout' || path === 'verify') forgetGuest()
   if (path === 'logout') resetAnalyticsIdentity()
   return response.status === 204 ? null : response.json()
 }

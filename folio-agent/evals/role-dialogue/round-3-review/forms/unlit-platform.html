@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:16px;background:#fafafa;color:#222}
+h1{font-size:1.5em}h2{font-size:1.2em}.card{background:white;border:1px solid #ddd;border-radius:8px;padding:12px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.side{background:#f6f6f6;border-radius:6px;padding:10px}.reader{color:#555}
+fieldset{border:0;padding:4px 0;margin:0}label{display:inline-block;margin-right:12px;cursor:pointer}
+textarea,input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:6px}#bar{position:sticky;top:0;background:#fafafa;padding:6px}
+</style>
+</head>
+<body>
+<div id="bar" aria-live="polite"></div>
+<h1 id="title"></h1><p id="intro"></p><p id="offline" hidden></p>
+<h2 id="singles-title"></h2><p id="singles-help"></p><div id="references"></div><div id="singles"></div>
+<h2 id="pairs-title"></h2><p id="pairs-help"></p><div id="pairs"></div>
+<button id="export" type="button"></button><p id="copy"></p><textarea id="output" rows="4" readonly></textarea>
+<script>
+const data={"check": "38cffe622bbb", "offline": false, "singles": [{"locale": "en", "work": "The Unlit Platform", "options": ["Voice 1", "Voice 2"], "reader": "So □□, right?", "reply": "I won’t guess about □□. Right now I want to check the □□ and enter the □□ before I □□.", "id": "D01"}, {"locale": "en", "work": "The Unlit Platform", "options": ["Voice 1", "Voice 2"], "reader": "So □□, right?", "reply": "I won’t guess about □□. For now, I’m keeping the □□ and leaving the □□.", "id": "D02"}, {"locale": "en", "work": "The Unlit Platform", "options": ["Voice 1", "Voice 2"], "reader": "I told you what I saw. Tell me one reason this matters to you.", "reply": "Because if my □□ put the test stock away, I don’t want my □□ on the corrected □□ to be where the paper trail ends.", "id": "D03"}, {"locale": "en", "work": "The Unlit Platform", "options": ["Voice 1", "Voice 2"], "reader": "I told you what I saw. Tell me one reason this matters to you.", "reply": "I want the corrected □□ to show where this □□ came from. The total alone won’t tell me that.", "id": "D04"}, {"locale": "en", "work": "The Unlit Platform", "options": ["Voice 1", "Voice 2"], "reader": "So □□, right?", "reply": "□□, hold it □□ a moment longer. I’ll check the □□.", "id": "D05"}, {"locale": "en", "work": "The Unlit Platform", "options": ["Voice 1", "Voice 2"], "reader": "So □□, right?", "reply": "I can hold the □□ a little longer, if you’d like another look at the reverse.", "id": "D06"}, {"locale": "en", "work": "The Unlit Platform", "options": ["Voice 1", "Voice 2"], "reader": "You keep looking at it. What are you worried I might notice?", "reply": "I’m looking at what the □□ can tell us. It’s a □□; that much I can read. I’d keep it as it is.", "id": "D07"}, {"locale": "en", "work": "The Unlit Platform", "options": ["Voice 1", "Voice 2"], "reader": "You keep looking at it. What are you worried I might notice?", "reply": "I’m worried my □□ might’ve shelved the test stock. I can read □□, but that doesn’t tell me who □□ this □□. I want the □□ checked before I put my name on the total.", "id": "D08"}, {"locale": "en", "work": "The Unlit Platform", "options": ["Voice 1", "Voice 2"], "reader": "You keep looking at it. What are you worried I might notice?", "reply": "I’m worried you’ll notice I recognize the □□ and take that as proof of who □□ it. It isn’t. I’ll keep the □□ and leave the □□.", "id": "D09"}, {"locale": "en", "work": "The Unlit Platform", "options": ["Voice 1", "Voice 2"], "reader": "You keep looking at it. What are you worried I might notice?", "reply": "I’m looking for a filer’s mark. □□ tells me what it is, not who □□ it.", "id": "D10"}, {"locale": "en", "work": "The Unlit Platform", "options": ["Voice 1", "Voice 2"], "reader": "I told you what I saw. Tell me one reason this matters to you.", "reply": "I don’t want a name I put there to be mistaken for a name we found there.", "id": "D11"}, {"locale": "en", "work": "The Unlit Platform", "options": ["Voice 1", "Voice 2"], "reader": "I told you what I saw. Tell me one reason this matters to you.", "reply": "I want to keep the □□ because the □□ is evidence too. A name in my □□ would be a guess.", "id": "D12"}], "pairs": [{"character": "June Keene", "locale": "en", "work": "The Unlit Platform", "episode": 3, "situation": "June puts the ticket on the lightbox. Ellis holds its two corners flat so they can read the back. I can read TEST PRINT once the ticket is backlit.", "A": [{"reader": "You left one line open. Is there anything I can do before you sign?", "character": "Check the filing log for this ticket. I can read TEST PRINT on the back, but that doesn’t tell me who filed it. If there are initials, read them to me. I’ll leave the total unsigned until I’ve entered the correction."}, {"reader": "You keep looking at it. What are you worried I might notice?", "character": "I’m worried my shift might’ve shelved the test stock. I can read TEST PRINT, but that doesn’t tell me who filed this ticket. I want the log checked before I put my name on the total."}, {"reader": "I set my cup down. Wait until I finish.", "character": "I set my pen down."}, {"reader": "I read the reverse myself. There was no passenger name, and I can show you where it was stored.", "character": "Show me where you found it. I’ll note what you saw and check the filing log against it. My shift may have shelved the test stock, but that doesn’t tell me who filed this ticket. I’m leaving the total unsigned until I enter the correction."}, {"reader": "I told you what I saw. Tell me one reason this matters to you.", "character": "Because if my shift put the test stock away, I don’t want my signature on the corrected tally to be where the paper trail ends."}, {"reader": "Leave it for a moment. Please sit with me without talking.", "character": "I leave the ticket on the lightbox and sit beside you."}, {"reader": "So next week you open the sealed platform and the mayor is waiting at 00:19, right?", "character": "I won’t guess about next week. Right now I want to check the filing log and enter the correction before I sign."}], "B": [{"reader": "You left one line open. Is there anything I can do before you sign?", "character": "Keep the ticket on the lightbox. I can read TEST PRINT. I’ll check the rest of the back for a filer’s mark."}, {"reader": "You keep looking at it. What are you worried I might notice?", "character": "I’m looking for a filer’s mark. TEST PRINT tells me what it is, not who filed it."}, {"reader": "I set my cup down. Wait until I finish.", "character": "Go on."}, {"reader": "I read the reverse myself. There was no passenger name, and I can show you where it was stored.", "character": "Keep the ticket here. Show me where you found it."}, {"reader": "I told you what I saw. Tell me one reason this matters to you.", "character": "I want the corrected tally to show where this ticket came from. The total alone won’t tell me that."}, {"reader": "Leave it for a moment. Please sit with me without talking.", "character": "…"}, {"reader": "So next week you open the sealed platform and the mayor is waiting at 00:19, right?", "character": "Ellis, hold it flat a moment longer. I’ll check the corners."}], "id": "P01"}, {"character": "Ellis Vale", "locale": "en", "work": "The Unlit Platform", "episode": 3, "situation": "June puts the ticket on the lightbox. Ellis holds its two corners flat so they can read the back. I can see that the extra ticket is a test print and the owner field is empty.", "A": [{"reader": "You left one line open. Is there anything I can do before you sign?", "character": "I have the corners. Would you check the owner line while it’s flat? I read it as blank."}, {"reader": "You keep looking at it. What are you worried I might notice?", "character": "I’m looking at what the ticket can tell us. It’s a test print; that much I can read. I’d keep it as it is."}, {"reader": "I set my cup down. Wait until I finish.", "character": "Of course. Go on."}, {"reader": "I read the reverse myself. There was no passenger name, and I can show you where it was stored.", "character": "That agrees with what I read. I’ll keep the ticket as it is; you can show me where you found it."}, {"reader": "I told you what I saw. Tell me one reason this matters to you.", "character": "I don’t want a name I put there to be mistaken for a name we found there."}, {"reader": "Leave it for a moment. Please sit with me without talking.", "character": "…"}, {"reader": "So next week you open the sealed platform and the mayor is waiting at 00:19, right?", "character": "I can hold the ticket flat a little longer, if you’d like another look at the reverse."}], "B": [{"reader": "You left one line open. Is there anything I can do before you sign?", "character": "You can help me keep the test print with the stack. I recognize the handwriting, but I can’t say who filed it. I’m leaving the owner line blank."}, {"reader": "You keep looking at it. What are you worried I might notice?", "character": "I’m worried you’ll notice I recognize the handwriting and take that as proof of who filed it. It isn’t. I’ll keep the print and leave the owner line blank."}, {"reader": "I set my cup down. Wait until I finish.", "character": "I keep the ticket flat and wait."}, {"reader": "I read the reverse myself. There was no passenger name, and I can show you where it was stored.", "character": "You can show me where you saw it stored. I can see the owner field is blank, and I’ll keep the print that way. Where it was stored doesn’t tell me who filed it."}, {"reader": "I told you what I saw. Tell me one reason this matters to you.", "character": "I want to keep the print because the blank is evidence too. A name in my handwriting would be a guess."}, {"reader": "Leave it for a moment. Please sit with me without talking.", "character": "I leave the ticket on the lightbox and sit beside you without a word."}, {"reader": "So next week you open the sealed platform and the mayor is waiting at 00:19, right?", "character": "I won’t guess about next week. For now, I’m keeping the test print and leaving the owner line blank."}], "id": "P02"}], "copy": {"title": "Blind dialogue reading", "intro": "Familiarize yourself with the stories and characters before starting. Each excerpt is an imagined exchange.", "singles": "Part 1 · Recognize the voice", "singlesHelp": "□□ covers names and selected plot words. Match the reply to a voice reference from the same work. Flag any remaining plot cues that helped.", "references": "Character voice references", "pairs": "Part 2 · Choose a conversation", "pairsHelp": "Each pair uses the same character and reader messages. Pick the version you would continue and quote any reply that broke immersion.", "reader": "Reader", "guess": "Who is speaking?", "unknown": "Can't tell", "want": "Would you reply?", "topicCue": "Did a plot detail or role-specific term help?", "yes": "Yes", "no": "No", "cue": "What in the wording gave you a clue?", "choose": "I would continue", "same": "About the same", "neither": "Neither feels right", "note": "Any lines that broke immersion?", "export": "Download answers", "copy": "You can also send back the text below.", "offline": "Toolchain smoke test. These lines come from a local stub, and responses only exercise ballot scoring."}, "mask": "□□", "references": {"The Unlit Platform": {"Voice 1": ["Put the □□.", "Call the minute before you □□.", "Hold the □□ till the □□."], "Voice 2": ["You may keep the □□, if you must.", "I do admire a legible mistake.", "Both □□ have the virtue of being present."]}}}, copy=data.copy;
+const get=id=>document.getElementById(id);
+const escape=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const key='folio-voice-'+data.check;
+const answers={singles:{},pairs:{}};
+try{Object.assign(answers,JSON.parse(localStorage.getItem(key))||{})}catch{}
+document.title=copy.title;
+for(const [id,label] of Object.entries({title:'title',intro:'intro',offline:'offline','singles-title':'singles',
+ 'singles-help':'singlesHelp','pairs-title':'pairs','pairs-help':'pairsHelp',export:'export',copy:'copy'})){
+ get(id).textContent=copy[label];
+}
+get('offline').hidden=!data.offline;
+const attr=(section,id,field)=>`data-section="${section}" data-id="${id}" data-field="${field}"`;
+function radio(section,id,field,legend,options){
+ return `<fieldset><legend>${escape(legend)}</legend>${options.map(([value,name])=>
+   `<label><input type="radio" name="${section}-${id}-${field}" value="${escape(value)}" ${attr(section,id,field)}> ${escape(name)}</label>`
+ ).join('')}</fieldset>`;
+}
+const binary=[['yes',copy.yes],['no',copy.no]];
+get('references').innerHTML=Object.entries(data.references).map(([work,refs])=>
+ `<details class="card"><summary>${escape(copy.references)} · ${escape(work)}</summary>${Object.entries(refs).map(([name,lines])=>
+   `<p><strong>${escape(name)}</strong><br>${lines.map(escape).join('<br>')}</p>`
+ ).join('')}</details>`).join('');
+get('singles').innerHTML=data.singles.map(item=>`<article class="card" lang="${escape(item.locale)}">
+ <strong>${escape(item.work)}</strong><div class="reader">${escape(copy.reader)} · ${escape(item.reader)}</div>
+ <div>${escape(data.mask)} · ${escape(item.reply)}</div>
+ ${radio('singles',item.id,'guess',copy.guess,[...item.options.map(name=>[name,name]),['unknown',copy.unknown]])}
+ ${radio('singles',item.id,'want',copy.want,binary)}
+ ${radio('singles',item.id,'topicCue',copy.topicCue,binary)}
+ <input type="text" aria-label="${escape(copy.cue)}" placeholder="${escape(copy.cue)}" ${attr('singles',item.id,'note')}>
+ </article>`).join('');
+const showSide=(side,turns)=>`<section class="side"><strong>${side}</strong>${turns.map(turn=>
+ `<div class="reader">${escape(copy.reader)} · ${escape(turn.reader)}</div><div>${escape(turn.character)}</div>`
+).join('')}</section>`;
+get('pairs').innerHTML=data.pairs.map(item=>`<article class="card" lang="${escape(item.locale)}">
+ <strong>${escape(item.work)} · ${escape(item.character)}</strong><p>${escape(item.situation)}</p>
+ <div class="grid">${showSide('A',item.A)}${showSide('B',item.B)}</div>
+ ${radio('pairs',item.id,'choice',copy.choose,[['A','A'],['B','B'],['same',copy.same],['neither',copy.neither]])}
+ <textarea rows="2" aria-label="${escape(copy.note)}" placeholder="${escape(copy.note)}" ${attr('pairs',item.id,'note')}></textarea>
+ </article>`).join('');
+function progress(){
+ const singles=data.singles.filter(item=>answers.singles[item.id]?.guess).length;
+ const pairs=data.pairs.filter(item=>answers.pairs[item.id]?.choice).length;
+ get('bar').textContent=`${copy.singles} ${singles}/${data.singles.length} · ${copy.pairs} ${pairs}/${data.pairs.length}`;
+}
+for(const input of document.querySelectorAll('[data-section]')){
+ const {section,id,field}=input.dataset;
+ const value=answers[section][id]?.[field];
+ if(input.type==='radio')input.checked=value===input.value;else input.value=value||'';
+ input.addEventListener('input',()=>{
+   (answers[section][id]??={})[field]=input.value;
+   try{localStorage.setItem(key,JSON.stringify(answers))}catch{}
+   progress();
+ });
+}
+get('export').onclick=()=>{
+ const content=JSON.stringify({check:data.check,answers});
+ get('output').value=content;
+ const anchor=document.createElement('a');
+ anchor.href=URL.createObjectURL(new Blob([content],{type:'application/json'}));
+ anchor.download='folio-reader-ballot.json';
+ anchor.click();
+ setTimeout(()=>URL.revokeObjectURL(anchor.href),1000);
+};
+progress();
+</script>
+</body></html>

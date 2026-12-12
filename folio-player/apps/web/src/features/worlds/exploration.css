@@ -122,25 +122,6 @@ body:has(.exploration) {
   font-size: 14px;
 }
 
-.exploration-dock-guest-copy {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 9px;
-  min-width: 0;
-}
-
-.exploration-dock-guest-copy strong {
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.exploration-dock-guest-copy > span:last-child {
-  color: var(--dim);
-  font-size: 13px;
-}
-
 .exploration :where(button:not(.chat-composer button):not(.exploration-dock-retry)) {
   display: inline-flex;
   align-items: center;
@@ -171,35 +152,6 @@ body:has(.exploration) {
   color: var(--accent);
   font-size: 13px;
   font-weight: 500;
-}
-
-.exploration-dock .exploration-dock-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  flex: none;
-  min-height: 36px;
-  padding: 0 15px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 13.5px;
-  font-weight: 600;
-  text-decoration: none;
-  box-shadow: 0 2px 10px var(--accent-tint);
-  transition:
-    background-color 150ms ease,
-    transform 120ms ease;
-}
-
-.exploration-dock .exploration-dock-cta:hover {
-  background: var(--accent-hover);
-}
-
-.exploration-dock .exploration-dock-cta:active {
-  transform: scale(0.96);
 }
 
 @media (min-width: 680px) {

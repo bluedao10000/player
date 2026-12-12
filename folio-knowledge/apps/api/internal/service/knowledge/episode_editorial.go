@@ -204,6 +204,16 @@ func validateEpisode(p roleplay.Publication) error {
 		if !validEvidence(scene.Evidence) {
 			return fmt.Errorf("scene %q needs source evidence for chapter %q", scene.ID, p.Chapter)
 		}
+		switch scene.Interaction {
+		case "", roleplay.Emotion, roleplay.Intrigue:
+		default:
+			return fmt.Errorf("scene %q has an invalid interaction %q", scene.ID, scene.Interaction)
+		}
+		if scene.Voice != nil {
+			if err := scene.Voice.Validate(p.Chapter); err != nil {
+				return fmt.Errorf("scene %q: %w", scene.ID, err)
+			}
+		}
 		for _, item := range scene.Knowledge {
 			switch item.Kind {
 			case "witnessed", "heard", "inferred", "unknown":
@@ -224,8 +234,30 @@ func validateEpisode(p roleplay.Publication) error {
 		}
 	}
 	for i, commentary := range p.Editorial.Commentary {
-		if !nonblank(commentary.Text) || !validEvidence(commentary.Evidence) {
-			return fmt.Errorf("commentary %d needs text and source evidence for chapter %q", i, p.Chapter)
+		if !nonblank(commentary.Text) {
+			return fmt.Errorf("commentary %d needs text", i)
+		}
+		switch commentary.Kind {
+		case "":
+			if commentary.Hook != "" || commentary.Setup != "" || commentary.Payoff != "" ||
+				commentary.Question != "" || commentary.SceneID != "" ||
+				len(commentary.SetupEvidence) != 0 || len(commentary.PayoffEvidence) != 0 {
+				return fmt.Errorf("commentary %d needs a kind for structured fields", i)
+			}
+			if !validEvidence(commentary.Evidence) {
+				return fmt.Errorf("commentary %d needs source evidence for chapter %q", i, p.Chapter)
+			}
+		case roleplay.Hype, roleplay.Heartbreak:
+			if !seen[commentary.SceneID] || !nonblank(commentary.Hook, commentary.Setup, commentary.Payoff, commentary.Question) {
+				return fmt.Errorf("commentary %d needs a hook, setup, payoff, question, and an existing scene", i)
+			}
+			if !validEvidence(commentary.PayoffEvidence) ||
+				(len(commentary.SetupEvidence) != 0 && !validEvidence(commentary.SetupEvidence)) ||
+				(len(commentary.Evidence) != 0 && !validEvidence(commentary.Evidence)) {
+				return fmt.Errorf("commentary %d needs payoff evidence and may link only to chapter %q", i, p.Chapter)
+			}
+		default:
+			return fmt.Errorf("commentary %d has invalid kind %q", i, commentary.Kind)
 		}
 	}
 	if err := validatePredictions(p.Editorial.Predictions); err != nil {

@@ -2,11 +2,15 @@ package roleplay
 
 import (
 	"errors"
+	"fmt"
 	"net/url"
+	"path"
 	"regexp"
 	"slices"
 	"strings"
 	"time"
+	"unicode"
+	"unicode/utf8"
 )
 
 var ErrPublicationUnavailable = errors.New("roleplay publication unavailable")
@@ -41,6 +45,73 @@ type Scene struct {
 	Knowledge      []Knowledge  `json:"knowledge"`
 	Evidence       []Evidence   `json:"evidence"`
 	Predictions    []Prediction `json:"predictions,omitempty"`
+	Voice          *Voice       `json:"voice,omitempty"`
+	Interaction    Interaction  `json:"interaction,omitempty"`
+}
+
+type Interaction string
+
+const (
+	Emotion  Interaction = "emotion"
+	Intrigue Interaction = "intrigue"
+)
+
+type Voice struct {
+	Locale       string        `json:"locale"`
+	Samples      []VoiceSample `json:"samples"`
+	Habits       []string      `json:"habits,omitempty"`
+	AvoidPhrases []string      `json:"avoidPhrases,omitempty"`
+}
+
+type VoiceSample struct {
+	Text    string `json:"text"`
+	Chapter string `json:"chapter"`
+	Source  string `json:"source"`
+}
+
+func spokenLanguage(locale string) string {
+	switch locale {
+	case "zh-CN":
+		return "Simplified Chinese"
+	case "en":
+		return "English"
+	case "ja":
+		return "Japanese"
+	case "ko":
+		return "Korean"
+	default:
+		return ""
+	}
+}
+
+func (v Voice) Validate(chapter string) error {
+	if spokenLanguage(v.Locale) == "" || len(v.Samples) < 3 || len(v.Samples) > 5 {
+		return errors.New("voice needs a supported locale and three to five samples")
+	}
+	seen := make(map[string]bool, len(v.Samples))
+	for i, sample := range v.Samples {
+		text := normalizeSample(sample.Text)
+		if text == "" || seen[text] || strings.ContainsAny(sample.Text, "\r\n") ||
+			utf8.RuneCountInString(sample.Text) > 160 || sample.Chapter != chapter || !safeEvidenceURL(sample.Source, chapter) {
+			return fmt.Errorf("voice sample %d needs distinct short text and a source in chapter %q", i+1, chapter)
+		}
+		seen[text] = true
+	}
+	for _, note := range slices.Concat(v.Habits, v.AvoidPhrases) {
+		if strings.TrimSpace(note) == "" {
+			return errors.New("voice habits and phrases must not be blank")
+		}
+	}
+	return nil
+}
+
+func normalizeSample(text string) string {
+	return strings.Map(func(r rune) rune {
+		if unicode.IsLetter(r) || unicode.IsNumber(r) {
+			return unicode.ToLower(r)
+		}
+		return -1
+	}, text)
 }
 
 type Entry struct {
@@ -53,7 +124,10 @@ type Entry struct {
 }
 
 func (s Scene) Entry() Entry {
-	return Entry{s.ID, s.Character, s.CharacterName, s.ReaderIdentity, s.Label, s.Prompt}
+	return Entry{
+		ID: s.ID, Character: s.Character, CharacterName: s.CharacterName,
+		ReaderIdentity: s.ReaderIdentity, Label: s.Label, Prompt: s.Prompt,
+	}
 }
 
 type Knowledge struct {
@@ -81,9 +155,24 @@ type Fact struct {
 	Evidence []Evidence `json:"evidence"`
 }
 
+type CommentaryKind string
+
+const (
+	Hype       CommentaryKind = "hype"
+	Heartbreak CommentaryKind = "heartbreak"
+)
+
 type Commentary struct {
-	Text     string     `json:"text"`
-	Evidence []Evidence `json:"evidence"`
+	Text           string         `json:"text"`
+	Evidence       []Evidence     `json:"evidence"`
+	Kind           CommentaryKind `json:"kind,omitempty"`
+	Hook           string         `json:"hook,omitempty"`
+	Setup          string         `json:"setup,omitempty"`
+	Payoff         string         `json:"payoff,omitempty"`
+	Question       string         `json:"question,omitempty"`
+	SceneID        string         `json:"sceneId,omitempty"`
+	SetupEvidence  []Evidence     `json:"setupEvidence,omitempty"`
+	PayoffEvidence []Evidence     `json:"payoffEvidence,omitempty"`
 }
 
 type Followup struct {
@@ -123,7 +212,7 @@ func (p Publication) Scene(id string) (Scene, bool) {
 func PublicEvidence(anchors []Evidence, chapter string) []Evidence {
 	visible := make([]Evidence, 0, len(anchors))
 	for _, anchor := range anchors {
-		if anchor.Chapter != chapter || strings.TrimSpace(anchor.Label) == "" || !safeEvidenceURL(anchor.URL) {
+		if anchor.Chapter != chapter || strings.TrimSpace(anchor.Label) == "" || !safeEvidenceURL(anchor.URL, chapter) {
 			continue
 		}
 		visible = append(visible, anchor)
@@ -131,12 +220,19 @@ func PublicEvidence(anchors []Evidence, chapter string) []Evidence {
 	return visible
 }
 
-func safeEvidenceURL(raw string) bool {
+func safeEvidenceURL(raw, chapter string) bool {
 	if strings.Contains(raw, "\\") || strings.HasPrefix(raw, "//") {
 		return false
 	}
 	u, err := url.Parse(raw)
-	if err != nil || u.User != nil {
+	if err != nil || u.User != nil || strings.Contains(u.Path, "\\") {
+		return false
+	}
+	parts := strings.Split(strings.TrimPrefix(path.Clean(u.Path), "/"), "/")
+	if len(parts) >= 4 && parts[0] == "work" && parts[2] == "chapter" && parts[3] != chapter {
+		return false
+	}
+	if len(parts) == 2 && parts[0] == "story" && parts[1] != chapter {
 		return false
 	}
 	if u.IsAbs() {
@@ -166,7 +262,24 @@ func (p Publication) ReaderEditorial() Editorial {
 		result.Facts[i].Evidence = p.ReaderEvidence(result.Facts[i].Evidence)
 	}
 	for i := range result.Commentary {
-		result.Commentary[i].Evidence = p.ReaderEvidence(result.Commentary[i].Evidence)
+		source := result.Commentary[i]
+		item := Commentary{Text: source.Text, Evidence: p.ReaderEvidence(source.Evidence)}
+		if source.Kind == Hype || source.Kind == Heartbreak {
+			_, sceneExists := p.Scene(source.SceneID)
+			payoff := p.ReaderEvidence(source.PayoffEvidence)
+			if sceneExists && len(payoff) > 0 && strings.TrimSpace(source.Hook) != "" &&
+				strings.TrimSpace(source.Setup) != "" && strings.TrimSpace(source.Payoff) != "" &&
+				strings.TrimSpace(source.Question) != "" {
+				item.Kind, item.Hook, item.Setup = source.Kind, source.Hook, source.Setup
+				item.Payoff, item.Question, item.SceneID = source.Payoff, source.Question, source.SceneID
+				item.SetupEvidence = p.ReaderEvidence(source.SetupEvidence)
+				item.PayoffEvidence = payoff
+				if len(item.Evidence) == 0 {
+					item.Evidence = payoff
+				}
+			}
+		}
+		result.Commentary[i] = item
 	}
 	for i := range result.Followups {
 		result.Followups[i].Evidence = p.ReaderEvidence(result.Followups[i].Evidence)

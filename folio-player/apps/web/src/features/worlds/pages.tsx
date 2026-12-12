@@ -204,7 +204,7 @@ export function WorkPage({ search = '', initialScene, ...world }: WorldOverview 
   const params = new URLSearchParams(search)
   const session = explorationSessionId(params.get('session'))
   const selected = workSelection(world, params)
-  if (session || params.get('explore') === '1') {
+  if (session || params.get('explore') === '1' || params.has('prompt')) {
     return <Exploration work={world.work} overview={world} routeSession={session} {...(session ? {} : selected)}
       workEntry={params.get('contextKind') === 'work'} chapters={world.chapters ?? world.storylines.flatMap(line => line.chapters)} scenes={world.scenes} />
   }

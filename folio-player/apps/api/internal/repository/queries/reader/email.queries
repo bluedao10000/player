@@ -35,7 +35,8 @@ DELETE FROM reader_sessions WHERE expires_at<=now()
 INSERT INTO reader_sessions(digest,reader_id,expires_at) VALUES($1,$2,now()+interval '30 days')
 
 -- name: AuthenticateSession
-SELECT reader_id FROM reader_sessions WHERE digest=$1 AND expires_at>now()
+SELECT s.reader_id FROM reader_sessions s JOIN reader_identities i ON i.id=s.reader_id
+WHERE s.digest=$1 AND s.expires_at>now() AND NOT i.is_guest AND i.deleted_at IS NULL
 
 -- name: RevokeSession
 DELETE FROM reader_sessions WHERE digest=$1

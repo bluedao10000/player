@@ -28,11 +28,14 @@ func (s service) weeklyWatches(c *gin.Context) {
 			return
 		}
 	}
-	var watched []string
-	err := s.db.QueryRow(c.Request.Context(), q.WeeklyEpisodeWatches, reader, input).Scan(&watched)
+	var response struct {
+		Watched []string `json:"watched"`
+		Chatted []string `json:"chatted,omitempty"`
+	}
+	err := s.db.QueryRow(c.Request.Context(), q.WeeklyEpisodeWatches, reader, input).Scan(&response.Watched, &response.Chatted)
 	if err != nil {
 		unavailable(c)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"watched": watched})
+	c.JSON(http.StatusOK, response)
 }

@@ -67,3 +67,54 @@ func TestRelayWeeklyUpdatesWithoutReaderCredentials(t *testing.T) {
 		}
 	}
 }
+
+func TestWeeklyPilotUsesOnlyWeeklyOrigin(t *testing.T) {
+	weekly := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/api/v1/knowledge/weekly-updates" || r.Header.Get("If-None-Match") != "" {
+			t.Errorf("unexpected weekly request %s", r.URL)
+		}
+		w.Header().Set("Set-Cookie", "fixture=private")
+		w.Header().Set("ETag", `"unfiltered"`)
+		_, _ = io.WriteString(w, `{"items":[{"work":"pilot","episode":2},{"work":"other","episode":1}]}`)
+	}))
+	t.Cleanup(weekly.Close)
+	catalogue := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/api/v1/knowledge/worlds/other" {
+			t.Errorf("unexpected catalogue request %s", r.URL)
+		}
+		_, _ = io.WriteString(w, `{"work":{"slug":"other"}}`)
+	}))
+	t.Cleanup(catalogue.Close)
+	t.Setenv("CONTENT_API_URL", catalogue.URL)
+	t.Setenv("WEEKLY_CONTENT_API_URL", weekly.URL)
+	t.Setenv("WEEKLY_PILOT_WORKS", "pilot")
+	t.Setenv("WEEKLY_ENABLED", "true")
+	weeklyPath := "/api/v1/knowledge/weekly-updates?region=cn"
+	cataloguePath := "/api/v1/knowledge/worlds/other"
+	read := func(t *testing.T, router *gin.Engine, method, path string, status int, want string) *httptest.ResponseRecorder {
+		t.Helper()
+		req := httptest.NewRequest(method, path, nil)
+		req.Header.Set("If-None-Match", `"unfiltered"`)
+		res := httptest.NewRecorder()
+		router.ServeHTTP(res, req)
+		if res.Code != status || !strings.Contains(res.Body.String(), want) {
+			t.Fatalf("%s %s: HTTP %d: %s", method, path, res.Code, res.Body)
+		}
+		return res
+	}
+	router := gin.New()
+	Routes(router, nil)
+	res := read(t, router, http.MethodGet, weeklyPath, http.StatusOK, `{"items":[{"work":"pilot","episode":2}]}`)
+	if res.Header().Get("Set-Cookie") != "" || res.Header().Get("ETag") != "" || res.Header().Get("Cache-Control") != "no-store" {
+		t.Fatal(res.Header())
+	}
+	if head := read(t, router, http.MethodHead, weeklyPath, http.StatusOK, ""); head.Body.Len() != 0 {
+		t.Fatal(head.Body)
+	}
+	read(t, router, http.MethodGet, cataloguePath, http.StatusOK, "other")
+	t.Setenv("WEEKLY_ENABLED", "false")
+	router = gin.New()
+	Routes(router, nil)
+	read(t, router, http.MethodGet, weeklyPath, http.StatusServiceUnavailable, "weekly updates unavailable")
+	read(t, router, http.MethodGet, cataloguePath, http.StatusOK, "other")
+}

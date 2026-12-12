@@ -1,0 +1,35 @@
+-- name: RemoveGuestTrialMigration
+DROP TRIGGER release_failed_guest_turn ON exploration_turns;
+DROP FUNCTION claim_guest_trial(bytea,uuid),purge_expired_guests(),release_failed_guest_turn();
+DROP TABLE reader_guest_salt,reader_guest_sessions,reader_guest_activity;
+ALTER TABLE reader_identities DROP COLUMN is_guest;
+ALTER TABLE exploration_turns DROP CONSTRAINT exploration_turns_reader_id_work_session_id_fkey,
+ ADD FOREIGN KEY(reader_id,work,session_id) REFERENCES exploration_sessions ON DELETE CASCADE;
+DELETE FROM knowledge_migrations WHERE version='099.sql'
+
+-- name: GuestUpgradePermissions
+SELECT NOT is_guest AND created_at IS NOT NULL
+ AND has_column_privilege('reader_app','reader_identities','is_guest','INSERT')
+ AND has_table_privilege('reader_app','reader_guest_sessions','INSERT')
+ AND NOT has_table_privilege('reader_app','reader_identities','DELETE')
+ AND NOT has_table_privilege('reader_app','reader_guest_activity','DELETE')
+ AND has_function_privilege('reader_app','claim_guest_trial(bytea,uuid)','EXECUTE')
+ AND NOT has_function_privilege('public','claim_guest_trial(bytea,uuid)','EXECUTE')
+ AND (SELECT prosecdef AND proconfig=ARRAY['search_path='||current_schema()||', pg_temp']
+      FROM pg_proc WHERE oid='claim_guest_trial(bytea,uuid)'::regprocedure)
+ AND EXISTS (SELECT FROM pg_constraint WHERE conrelid='exploration_turns'::regclass
+     AND confrelid='exploration_sessions'::regclass AND confupdtype='c' AND confdeltype='c')
+FROM reader_identities WHERE id=$1
+
+-- name: GuestCounts
+SELECT (SELECT count(*) FROM reader_identities WHERE is_guest),
+ (SELECT count(*) FROM reader_guest_sessions WHERE octet_length(ip_hash)=32 AND octet_length(digest)=32),
+ (SELECT count(*) FROM reader_credit_usage), (SELECT count(*) FROM reader_ai_daily_turns),
+ (SELECT count(*) FROM exploration_turns WHERE credit_period_start IS NOT NULL)
+
+-- name: FailGuestTurn
+UPDATE exploration_turns SET status='failed',finished_at=now(),outcome='runtime_error',error_code='test'
+WHERE client_id=$1
+
+-- name: ExpireGuest
+UPDATE reader_guest_sessions SET expires_at=now()-interval '1 second' WHERE reader_id=$1

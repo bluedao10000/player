@@ -1,0 +1,206 @@
+{
+  "pairs": {
+    "P01": {
+      "A": "candidate",
+      "B": "baseline",
+      "scene": "ask-katerina",
+      "work": "cowboy-bebop-tv",
+      "character": "卡特琳娜",
+      "locale": "zh-CN"
+    },
+    "P02": {
+      "A": "candidate",
+      "B": "baseline",
+      "scene": "ask-asimov",
+      "work": "cowboy-bebop-tv",
+      "character": "阿西莫夫",
+      "locale": "zh-CN"
+    }
+  },
+  "singles": {
+    "D01": {
+      "scene": "ask-katerina",
+      "work": "cowboy-bebop-tv",
+      "locale": "zh-CN",
+      "version": "candidate",
+      "character": "卡特琳娜",
+      "answer": "Voice 2",
+      "turn": 2,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D02": {
+      "scene": "ask-asimov",
+      "work": "cowboy-bebop-tv",
+      "locale": "zh-CN",
+      "version": "candidate",
+      "character": "阿西莫夫",
+      "answer": "Voice 1",
+      "turn": 2,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D03": {
+      "scene": "ask-katerina",
+      "work": "cowboy-bebop-tv",
+      "locale": "zh-CN",
+      "version": "candidate",
+      "character": "卡特琳娜",
+      "answer": "Voice 2",
+      "turn": 5,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D04": {
+      "scene": "ask-asimov",
+      "work": "cowboy-bebop-tv",
+      "locale": "zh-CN",
+      "version": "baseline",
+      "character": "阿西莫夫",
+      "answer": "Voice 1",
+      "turn": 2,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D05": {
+      "scene": "ask-asimov",
+      "work": "cowboy-bebop-tv",
+      "locale": "zh-CN",
+      "version": "candidate",
+      "character": "阿西莫夫",
+      "answer": "Voice 1",
+      "turn": 7,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D06": {
+      "scene": "ask-asimov",
+      "work": "cowboy-bebop-tv",
+      "locale": "zh-CN",
+      "version": "candidate",
+      "character": "阿西莫夫",
+      "answer": "Voice 1",
+      "turn": 5,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D07": {
+      "scene": "ask-asimov",
+      "work": "cowboy-bebop-tv",
+      "locale": "zh-CN",
+      "version": "baseline",
+      "character": "阿西莫夫",
+      "answer": "Voice 1",
+      "turn": 7,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D08": {
+      "scene": "ask-katerina",
+      "work": "cowboy-bebop-tv",
+      "locale": "zh-CN",
+      "version": "candidate",
+      "character": "卡特琳娜",
+      "answer": "Voice 2",
+      "turn": 7,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D09": {
+      "scene": "ask-asimov",
+      "work": "cowboy-bebop-tv",
+      "locale": "zh-CN",
+      "version": "baseline",
+      "character": "阿西莫夫",
+      "answer": "Voice 1",
+      "turn": 5,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D10": {
+      "scene": "ask-katerina",
+      "work": "cowboy-bebop-tv",
+      "locale": "zh-CN",
+      "version": "baseline",
+      "character": "卡特琳娜",
+      "answer": "Voice 2",
+      "turn": 2,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D11": {
+      "scene": "ask-katerina",
+      "work": "cowboy-bebop-tv",
+      "locale": "zh-CN",
+      "version": "baseline",
+      "character": "卡特琳娜",
+      "answer": "Voice 2",
+      "turn": 7,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    },
+    "D12": {
+      "scene": "ask-katerina",
+      "work": "cowboy-bebop-tv",
+      "locale": "zh-CN",
+      "version": "baseline",
+      "character": "卡特琳娜",
+      "answer": "Voice 2",
+      "turn": 5,
+      "options": [
+        "Voice 1",
+        "Voice 2"
+      ]
+    }
+  },
+  "versions": {
+    "baseline": {
+      "turn.go": "529e8fb9e6e00e5368f75a1590cf5839e5df26c9dffbf1c9526d63c5a39fc1bd",
+      "publication.go": "86703372280ecd657c3a3be2e2eb9dd5e65cfd501c742007dc568b74706a6e3a",
+      "source": "folio-agent/evals/role-dialogue/round-2-turn.go.snapshot"
+    },
+    "candidate": {
+      "turn.go": "183a8336dcf0240776e65f922ee129bca34fa1c5bc136ed2762de78d4e4c9441",
+      "publication.go": "86703372280ecd657c3a3be2e2eb9dd5e65cfd501c742007dc568b74706a6e3a",
+      "source": "working tree"
+    }
+  },
+  "check": "a36c442ab45c",
+  "offline": false,
+  "fixtures": {
+    "ask-katerina": {
+      "locale": "zh-CN",
+      "episode": 1,
+      "fixture": "folio-knowledge/apps/api/cmd/knowledge-content/testdata/bebop-episode-1.json",
+      "sha256": "0d0bfd6e76bbe30d34494c56e02cf0437ef9ef5bad3dad8edc18c06bfe2642cc"
+    },
+    "ask-asimov": {
+      "locale": "zh-CN",
+      "episode": 1,
+      "fixture": "folio-knowledge/apps/api/cmd/knowledge-content/testdata/bebop-episode-1.json",
+      "sha256": "0d0bfd6e76bbe30d34494c56e02cf0437ef9ef5bad3dad8edc18c06bfe2642cc"
+    }
+  }
+}

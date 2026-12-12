@@ -2,7 +2,7 @@ import { publicKnowledge } from './features/reader/public-gateway.server'
 import { weeklyUpdatesPath } from './features/worlds/weekly-updates'
 import { bundledImages } from './lib/images.generated'
 import { globalPublic } from './features/global/public.server'
-import { globalRoleplay, globalRoleplayPrefix, globalRoleplayScript, globalRoleplayScriptPath } from './features/global/roleplay.server'
+import { globalRoleplay, globalRoleplayPrefix, globalRoleplayScript, globalRoleplayScriptPath, globalWeeklyFollows, globalWeeklyFollowsPath } from './features/global/roleplay.server'
 import { accountPath, globalAccount, globalWallet, globalTestPayment, testPaymentPath } from './features/global/account.server'
 import { globalHome, globalSitemap, localizedPath } from './features/global/paths'
 import type { GlobalSettings } from './features/global/site.server'
@@ -32,6 +32,7 @@ export function createReaderApiHandler({ settings, bundledAsset, domesticFallbac
       } })
     }
     if (settings.globalEnabled && pathname === weeklyUpdatesPath) return publicKnowledge(request, url, settings.businessOrigin)
+    if (settings.globalEnabled && pathname === globalWeeklyFollowsPath) return globalWeeklyFollows(request, settings)
     if (settings.globalEnabled && pathname === globalRoleplayScriptPath) return read ? globalRoleplayScript() : allowed()
     if (settings.globalEnabled && pathname.startsWith(globalRoleplayPrefix))
       return globalRoleplay(request, pathname.slice(globalRoleplayPrefix.length), settings)
