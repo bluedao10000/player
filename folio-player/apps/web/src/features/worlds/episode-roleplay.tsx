@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { submitOnEnter } from './chat-composer'
 import { ReaderRequestError, request, useAccount } from '../reader/account'
 import './episode-roleplay.css'
 
@@ -202,7 +204,21 @@ function EditorialNotes({ notes, copy }: { notes: Editorial; copy: typeof zh }) 
   </div>
 }
 
-function SceneChat({ current, copy, busy, onTurn }: {
+export type RoleplayCatalog = { chapter: string; available: boolean; names: string[] }
+type ChatPlacement = {
+  switcher: ReactNode
+  dock: HTMLDivElement | null
+  character?: string
+  onCatalog: (catalog: RoleplayCatalog) => void
+  chapter: string
+}
+
+export function roleplayEntries(entries: Entry[] = [], character?: string) {
+  return character ? entries.filter(item => item.characterName === character) : entries
+}
+
+function SceneChat({ current, copy, busy, onTurn, placement }: {
+  placement?: ChatPlacement
   current: Session
   copy: typeof zh
   busy: boolean
@@ -217,6 +233,23 @@ function SceneChat({ current, copy, busy, onTurn }: {
     if (!text.trim() || busy) return
     void onTurn('speak', text.trim()).then(sent => { if (sent) setText('') })
   }
+  const recommended = first && current.entry?.prompt && <button type="button" className="ui-btn" disabled={busy}
+    onClick={() => void onTurn('speak', current.entry?.prompt, true)}>{current.entry.prompt}</button>
+  const composer = <form onSubmit={submit}>
+    {placement && <p className="wc-fan-banner">同人演绎：回答用角色口吻，不代表原作剧情</p>}
+    <div className={placement ? 'wc-fan-input' : undefined}>
+      <label>
+        {!placement && copy.question}
+        <textarea rows={2} aria-label={copy.question} placeholder={placement ? '对' + (current.entry?.characterName ?? '角色') + '说点什么…' : undefined}
+          onKeyDown={placement ? submitOnEnter : undefined} value={text} maxLength={1500} onChange={event => setText(event.target.value)} disabled={busy}/>
+      </label>
+      <div className="episode-roleplay-actions">
+        {placement?.switcher}
+        <button className="ui-btn" aria-label={copy.send} disabled={busy || !text.trim()}>{placement ? '↑' : copy.send}</button>
+        {!placement && recommended}
+      </div>
+    </div>
+  </form>
   return <>
     <h3>{current.entry?.characterName ?? copy.oldSession}</h3>
     {current.entry && <p>{current.entry.label} · {current.entry.readerIdentity
@@ -225,7 +258,10 @@ function SceneChat({ current, copy, busy, onTurn }: {
     <div className="episode-roleplay-turns" role="log" aria-live="polite">
       {turns.filter(item => item.text || item.answer).map(item => <div key={item.id}>
         {item.text && <p><strong>{copy.reader}</strong>{' '}{item.text}</p>}
-        {item.answer && <p lang={item.locale}><strong>{current.entry?.characterName ?? copy.fan}</strong>{' '}{item.answer}</p>}
+        {item.answer && <p lang={item.locale} className={placement && item.mode === 'acting' ? 'wc-fan-reply' : undefined}>
+          {placement && item.mode === 'acting' && <span className="wc-monogram">{Array.from(current.entry?.characterName || copy.fan)[0]}</span>}
+          <strong>{current.entry?.characterName ?? copy.fan}</strong>
+          {placement && item.mode === 'acting' && <small>同人演绎 · 不代表原作</small>}{' '}<span className="wc-roleplay-text">{item.answer}</span></p>}
       </div>)}
     </div>
     {current.revisionChanged ? <p role="status">{copy.revised}</p> : <>
@@ -238,17 +274,8 @@ function SceneChat({ current, copy, busy, onTurn }: {
         {current.predictions?.length ? <Predictions items={current.predictions} copy={copy} /> : <p>{copy.noPredictions}</p>}
       </section>}
       {currentMode === 'ended' && <p role="status">{copy.ended}</p>}
-      {acting && <form onSubmit={submit}>
-        <label>
-          {copy.question}
-          <textarea rows={2} value={text} maxLength={1500} onChange={event => setText(event.target.value)} disabled={busy} />
-        </label>
-        <div className="episode-roleplay-actions">
-          <button className="ui-btn" disabled={busy || !text.trim()}>{copy.send}</button>
-          {first && current.entry?.prompt && <button type="button" className="ui-btn" disabled={busy}
-            onClick={() => void onTurn('speak', current.entry?.prompt, true)}>{current.entry.prompt}</button>}
-        </div>
-      </form>}
+      {acting && placement && recommended}
+      {acting && (placement?.dock ? createPortal(composer, placement.dock) : composer)}
       {currentMode !== 'ended' && <div className="episode-roleplay-actions">
         {acting ? <>
           <button type="button" className="ui-btn" disabled={busy} onClick={() => void onTurn('verify')}>{copy.verification}</button>
@@ -271,16 +298,16 @@ function failure(error: unknown, copy: typeof zh) {
   return copy.error
 }
 
-export function EpisodeRoleplay({ work, chapter, locale = 'zh', loginPath = '/login', isolated = false }: {
-  work: string; chapter: string; locale?: Locale; loginPath?: string; isolated?: boolean
+export function EpisodeRoleplay({ work, chapter, locale = 'zh', loginPath = '/login', isolated = false, placement }: {
+  work: string; chapter: string; locale?: Locale; loginPath?: string; isolated?: boolean; placement?: ChatPlacement
 }) {
   const account = useAccount()
   const reader = account && account !== 'error' ? account.id : undefined
   const path = 'roleplay/' + encodeURIComponent(work) + '/' + encodeURIComponent(chapter)
-  return <EpisodeRoleplayPanel key={path + '/' + (reader ?? '')} path={path} reader={reader} locale={locale} loginPath={loginPath} isolated={isolated} />
+  return <EpisodeRoleplayPanel key={path + '/' + (reader ?? '')} path={path} reader={reader} locale={locale} loginPath={loginPath} isolated={isolated} placement={placement} />
 }
 
-function EpisodeRoleplayPanel({ path, reader, locale, loginPath, isolated }: { path: string; reader?: string; locale: Locale; loginPath: string; isolated: boolean }) {
+function EpisodeRoleplayPanel({ path, reader, locale, loginPath, isolated, placement }: { placement?: ChatPlacement; path: string; reader?: string; locale: Locale; loginPath: string; isolated: boolean }) {
   const copy = labels[locale]
   const [available, setAvailable] = useState<Status | null>()
   const [data, setData] = useState<Episode>()
@@ -301,6 +328,14 @@ function EpisodeRoleplayPanel({ path, reader, locale, loginPath, isolated }: { p
     }).catch(() => { if (!request.signal.aborted) setAvailable(status => status ?? null) })
     return () => request.abort()
   }, [path, reader])
+
+  const report = placement?.onCatalog
+  const chapterSlug = placement?.chapter
+  useEffect(() => {
+    if (report && chapterSlug) report({ chapter: chapterSlug, available: available?.status === 'aired' &&
+      (!data?.watched || Boolean(data.entries?.length || data.sessions?.length)),
+      names: [...new Set(data?.entries?.map(item => item.characterName) ?? [])] })
+  }, [report, chapterSlug, available, data])
 
   if (!available) return isolated && <section className="episode-roleplay" id="episode-roleplay">
     <p role="status">{available === null ? copy.unavailable : copy.busy}</p>
@@ -379,11 +414,11 @@ function EpisodeRoleplayPanel({ path, reader, locale, loginPath, isolated }: { p
       {signIn && <a className="ui-btn" href={loginPath + '?returnTo=' + encodeURIComponent(location.pathname + location.search + '#episode-roleplay')}>
         {copy.login}
       </a>}
-      {active ? <>
+      {active && (!placement?.character || active.entry?.characterName === placement.character) ? <>
         <button className="ui-btn" type="button" disabled={busy} onClick={back}>{copy.chooseScene}</button>
-        <SceneChat key={active.id} current={active} copy={copy} busy={busy} onTurn={send} />
+        <SceneChat key={active.id} current={active} copy={copy} busy={busy} onTurn={send} placement={placement} />
       </> : data?.watched && <>
-        {data.entries?.map(scene => <div className="episode-roleplay-entry" key={scene.id}>
+        {roleplayEntries(data.entries, placement?.character).map(scene => <div className="episode-roleplay-entry" key={scene.id}>
           <p>{scene.characterName} · {scene.label} · {scene.readerIdentity
             ? copy.identity.replace('{name}', scene.readerIdentity) : copy.self} · {copy.fan}</p>
           <button className="ui-btn" type="button" disabled={busy} onClick={() => void start(scene)}>{scene.prompt}</button>
@@ -393,7 +428,7 @@ function EpisodeRoleplayPanel({ path, reader, locale, loginPath, isolated }: { p
               if (previous) void run(() => read(path + '/sessions/' + previous.id, session), setActive)
             }}>{copy.resumeSession}</button>}
         </div>)}
-        {data.editorial && <EditorialNotes notes={data.editorial} copy={copy} />}
+        {!placement && data.editorial && <EditorialNotes notes={data.editorial} copy={copy} />}
       </>}
       {busy && <p role="status">{copy.busy}</p>}
       {error && <p role="alert">{error}</p>}

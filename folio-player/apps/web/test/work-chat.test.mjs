@@ -385,3 +385,38 @@ test('citation previews use the referenced source, preserve local navigation and
   assert.equal((markup.match(/aria-haspopup="dialog"/g) ?? []).length, 1)
   assert.doesNotMatch(markup, /<a /)
 })
+
+test('paragraph entities consume the longest full name, protect citation markers and skip repeats and ambiguity', async () => {
+  const { characterMatches } = await vite.ssrLoadModule('/src/features/worlds/work-chat-data.ts')
+  const people = ['小林', '小林光', '重名', '重名', '林', '12'].map((name, i) => ({ name, slug: String(i) }))
+  const text = '小林光和小林光见到小林。[12]重名与林。'
+  const matches = characterMatches(text, people)
+  assert.deepEqual(matches.map(m => text.slice(m.start, m.end)), ['小林光', '小林'])
+  assert.deepEqual(characterMatches('小林', people, true), [])
+  assert.deepEqual(characterMatches('小林光', people, true).map(m => m.person.name), ['小林光'])
+  assert.deepEqual(characterMatches('小林', people).map(m => m.person.name), ['小林'])
+})
+
+test('mention candidates filter normalized names and replace only the existing prefix', async () => {
+  const { mentionCandidates, prefixMention } = await vite.ssrLoadModule('/src/features/worlds/work-chat-data.ts')
+  const people = ['阿明', 'Anna Lee', '安娜'].map(name => ({ name }))
+  assert.deepEqual(mentionCandidates(people, 'ＡＮＮ'), [people[1]])
+  assert.deepEqual(mentionCandidates(people, ''), people)
+  assert.deepEqual(mentionCandidates(people, '无名'), [])
+  assert.equal(prefixMention('@Anna Lee 下一集呢？', '安娜', people), '@安娜 下一集呢？')
+})
+
+test('the share excerpt uses one paragraph and truncates at a grapheme boundary', async () => {
+  const { shareExcerpt } = await vite.ssrLoadModule('/src/features/worlds/answer-share.tsx')
+  assert.equal(shareExcerpt('  第一行\n第二行。\r\n \r\n下一段'), '第一行 第二行。')
+  assert.equal(shareExcerpt('👩‍🚀甲乙丙', 3), '👩‍🚀甲…')
+  assert.equal(shareExcerpt('甲乙丙', 3), '甲乙丙')
+})
+
+test('roleplay uses only the published scene entries for the requested character', async () => {
+  const { roleplayEntries } = await vite.ssrLoadModule('/src/features/worlds/episode-roleplay.tsx')
+  const entries = [{ id: 'one', characterName: '甲' }, { id: 'two', characterName: '乙' }]
+  assert.deepEqual(roleplayEntries(entries, '甲'), [entries[0]])
+  assert.deepEqual(roleplayEntries(entries, '丙'), [])
+  assert.deepEqual(roleplayEntries(entries), entries)
+})

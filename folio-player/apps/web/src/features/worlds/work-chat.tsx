@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import { chapterLabel, worldScene, type WorldOverview, type ChapterCard, type SceneCard, type SceneDetail } from '@anime/shared/knowledge'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { brandMark } from '../../lib/brand'
@@ -8,11 +9,13 @@ import { ReadingStatistics } from '../analytics/preferences'
 import { Layout } from '../post/design'
 import { Icon } from '../post/icons'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerControls } from './chat-composer'
-import { companionChapterLabel, starterTopics, readableChapters, scopeOf, storyOpening } from './work-chat-data'
+import { companionChapterLabel, starterTopics, readableChapters, scopeOf, storyOpening, prefixMention, mentionedCharacters } from './work-chat-data'
 import { AnswerContent, LocalCitations, OutcomeAction, ResearchPanel } from './answer-research'
 import { AnswerProcess } from './answer-process'
 import { AnswerGallery } from './answer-gallery'
-import { GlideMenu, TopicDock } from '../../components'
+import { GlideMenu, SegmentedControl, TopicDock } from '../../components'
+import { EpisodeRoleplay, type RoleplayCatalog } from './episode-roleplay'
+import { AnswerShare, shareExcerpt } from './answer-share'
 import { StoryClues, WorkInfo } from './work-chat-panels'
 
 const sheetLabels = { more: '更多', work: '目录与对话', research: '出处与依据', clues: '剧情线索', setting: '故事背景' }
@@ -240,6 +243,33 @@ export function WorkChat({
   const info = <WorkInfo world={world} chapterSlug={chapter?.slug} toStory={toStory} linkTo={linkTo} />
   const firstChapter = orderedChapters[0]
   const openingChapter = chapter ?? firstChapter
+  const [catalog, setCatalog] = useState<RoleplayCatalog>()
+  const [fanChoice, setFanChoice] = useState<{ chapter: string; character?: string }>()
+  const [fanDock, setFanDock] = useState<HTMLDivElement | null>(null)
+  const fanAvailable = catalog?.available && catalog.chapter === openingChapter?.slug
+  useEffect(() => {
+    if (fanAvailable && openingChapter && window.location.hash === '#episode-roleplay') {
+      setFanChoice({ chapter: openingChapter.slug })
+    }
+  }, [fanAvailable, openingChapter?.slug])
+  const fan = Boolean(fanAvailable && fanChoice?.chapter === openingChapter?.slug)
+  const fanNames = fanAvailable ? catalog.names.filter(name => world.characters.filter(person => person.name === name).length === 1) : []
+  const chooseFan = (character?: string) => {
+    if (fanAvailable && openingChapter) setFanChoice({ chapter: openingChapter.slug, character })
+  }
+  const switcher = fanAvailable && <SegmentedControl ariaLabel="回答方式" className="wc-mode-switch"
+    options={[{ value: 'read', label: '解读' }, { value: 'fan', label: '同人' }]} value={fan ? 'fan' : 'read'}
+    onChange={value => value === 'fan' ? chooseFan() : setFanChoice(undefined)}/>
+  const chapterNames = mentionedCharacters(world, openingChapter?.intro ?? '')
+  const named = chapterNames.length ? chapterNames : opening.characterSlugs
+  const cast = scenePage?.scene_cast?.length ? scenePage.scene_cast : named.length
+    ? world.characters.filter(person => named.includes(person.slug)) : world.characters.slice(0, 6)
+  function mentionPerson(name: string) {
+    flushSync(() => setDraft(prefixMention(controls.draft, name, world.characters).slice(0, questionLimit)))
+    const input = form.current?.querySelector('textarea')
+    input?.focus()
+    input?.setSelectionRange(input.value.length, input.value.length)
+  }
   const artwork = scene?.image || openingChapter?.image || work.hero_asset_key
   const availableScope = scopeOf(world)
   const clues = <StoryClues world={world} chapter={chapter ?? firstChapter} scene={scene} scenePage={scenePage}
@@ -247,7 +277,7 @@ export function WorkChat({
   const sources = panelTurn && <ResearchPanel key={panelTurn.id} turn={panelTurn} linkTo={linkTo}/>
   const tabTitle = activeSessionTitle || turns[0]?.question || optimistic?.question || '新对话'
 
-  return <div className="work-chat-shell" ref={shell}><Layout active="works"><div className="wc-layout" data-right-open={rightOpen ? 'true' : 'false'}>
+  return <div className="work-chat-shell" data-has-messages={hasMessages || undefined} data-fan={fan || undefined} ref={shell}><Layout active="works"><div className="wc-layout" data-right-open={rightOpen ? 'true' : 'false'}>
     <div className="wc-left">
       <div className="wc-rail-top">
         <div className="wc-rail-brand">
@@ -282,7 +312,7 @@ export function WorkChat({
           <button type="button" className="wc-mobile-title" aria-haspopup="dialog" onClick={() => show('work')}>
             <small>{work.title}</small><strong>{tabTitle}</strong>
           </button>
-          {onNewChat && <button type="button" aria-label="新对话" disabled={locked} onClick={onNewChat}>＋</button>}
+          {onNewChat && <button type="button" aria-label="新对话" disabled={locked} onClick={() => { setFanChoice(undefined); onNewChat() }}>＋</button>}
           <button type="button" aria-label="更多" aria-haspopup="dialog" onClick={() => show('more')}>⋯</button>
         </div>
         <div className="wc-center-tabs">
@@ -290,7 +320,7 @@ export function WorkChat({
             <span>{tabTitle}</span>
           </span>
           {onNewChat && (
-            <button type="button" className="wc-tab-add" aria-label="新对话" title="新对话" disabled={locked} onClick={onNewChat}>
+            <button type="button" className="wc-tab-add" aria-label="新对话" title="新对话" disabled={locked} onClick={() => { setFanChoice(undefined); onNewChat() }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 5v14M5 12h14" />
               </svg>
@@ -339,10 +369,12 @@ export function WorkChat({
               )}
               {turn.answer && (
                 <div className="wc-answer">
-                  <AnswerContent turn={turn} linkTo={linkTo}/>
+                  <AnswerContent turn={turn} linkTo={linkTo} people={world.characters} fanNames={fanNames} onFan={chooseFan}/>
                   {!turn.streamVersion && !turn.outcome && turn.media === undefined && <AnswerGallery world={world} turn={turn} linkTo={linkTo}/>}
                   {turn.status !== 'running' &&
-                    <LocalCitations turn={turn} linkTo={linkTo} seconds={durations[turn.id]} regenerate={locked ? undefined : () => retry(turn)} onInspect={trigger => inspectTurn(turn, trigger)}/>}
+                    <LocalCitations turn={turn} linkTo={linkTo} seconds={durations[turn.id]}
+                      share={<AnswerShare work={work.title} chapter={chapterLabel(work, orderedChapters.find(item => item.slug === turn.chapter) ?? { label: '' })}
+                        title={tabTitle} excerpt={shareExcerpt(turn.answer)} sources={turn.cards?.length ?? 0}/>} regenerate={locked ? undefined : () => retry(turn)} onInspect={trigger => inspectTurn(turn, trigger)}/>}
                   {followUps.length > 0 && turn.id === lastAnswer?.id && (
                     <nav className="wc-follow" aria-label="接着聊">
                       <small>接着聊</small>
@@ -397,6 +429,11 @@ export function WorkChat({
           </div>
         </div>
 
+        {cast.length > 0 && (hasChapters || workOnly) && <section className="wc-cast-start"><h3>和谁聊</h3>
+          <div>{cast.map(person => <button type="button" key={person.slug} aria-label={'@' + person.name}
+            onClick={() => { mentionPerson(person.name); if (fanNames.includes(person.name)) chooseFan(person.name) }}>
+            <span className="wc-monogram">{Array.from(person.name)[0]}</span>{person.name}</button>)}</div>
+        </section>}
         {suggestions.length > 0 && <nav className="wc-shortcuts" aria-label="快捷提问">
           <h3>从这里聊起</h3>
           <div className="wc-starter-grid">
@@ -408,7 +445,13 @@ export function WorkChat({
         </nav>}
       </div>}
 
+      {openingChapter && <div className="wc-fan-thread" hidden={!fan}>
+        <EpisodeRoleplay work={work.slug} chapter={openingChapter.slug} placement={{
+          chapter: openingChapter.slug, switcher, dock: fan ? fanDock : null, character: fanChoice?.character, onCatalog: setCatalog,
+        }}/>
+      </div>}
       <div className="wc-entry">
+        <div className="wc-fan-dock" hidden={!fan}><div ref={setFanDock}/>{fan && switcher}</div>
         {hasMessages && showBottom && <button type="button" className="wc-to-bottom" aria-label="回到底部" onClick={() => {
           if (thread.current) thread.current.scrollTop = thread.current.scrollHeight
           followEnd.current = true
@@ -427,7 +470,8 @@ export function WorkChat({
           />
         )}
 
-        {(turns.length > 0 || hasChapters || workOnly) && <ChatComposer ref={form} controls={controls} send={ask}
+        {(turns.length > 0 || hasChapters || workOnly) && <ChatComposer ref={form} controls={controls} send={ask} rightControls={!fan && switcher}
+          people={world.characters} fanNames={fanNames} onFan={chooseFan}
           context={{ scope: scope.label, title: scope.title, options: scopes.map(item => ({ value: item.kind, label: item.label + ' · ' + item.title })),
             value: kind, onSelect: value => {
               const next = scopes.find(item => item.kind === value)

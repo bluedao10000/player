@@ -1,4 +1,4 @@
-import { chapterLabel, type ChapterCard, type WorldCard, type WorldOverview } from '@anime/shared/knowledge'
+import { chapterLabel, type ChapterCard, type CharacterCard, type WorldCard, type WorldOverview } from '@anime/shared/knowledge'
 import type { ExplorationContextKind } from '@anime/shared/exploration'
 
 export function questionKey(text: string) {
@@ -80,6 +80,41 @@ export function mentionedCharacters(world: WorldOverview, text: string) {
     world.characters.filter(other => other.name === p.name).length === 1).map(p => p.slug)
 }
 
+
+export function mentionCandidates(people: CharacterCard[], query: string) {
+  const needle = query.trim().normalize('NFKC').toLocaleLowerCase()
+  return people.filter(person => person.name?.trim() && person.name.normalize('NFKC').toLocaleLowerCase().includes(needle))
+}
+
+export function prefixMention(draft: string, name: string, people: CharacterCard[]) {
+  const existing = people.map(person => '@' + person.name + ' ').sort((a, b) => b.length - a.length)
+    .find(prefix => draft.startsWith(prefix))
+  return '@' + name + ' ' + (existing ? draft.slice(existing.length) : draft.replace(/^@[^\s@]*\s*/u, ''))
+}
+
+export function characterMatches(text: string, people: CharacterCard[], streamingTail = false) {
+  const names = new Map<string, CharacterCard | null>()
+  for (const person of people) {
+    if (!person.name || Array.from(person.name).length < 2) continue
+    names.set(person.name, names.has(person.name) ? null : person)
+  }
+  const ordered = [...names.keys()].sort((a, b) => b.length - a.length)
+  const matches: { start: number; end: number; person: CharacterCard }[] = []
+  const seen = new Set<string>()
+  for (let start = 0; start < text.length;) {
+    const citation = text[start] === '[' && /^\[\d+\]/u.exec(text.slice(start))
+    if (citation) { start += citation[0].length; continue }
+    const name = ordered.find(name => text.startsWith(name, start))
+    if (!name) { start++; continue }
+    // A chunk ending in a short name may still grow into a different character.
+    if (streamingTail && ordered.some(longer => longer.length > text.length - start && longer.startsWith(text.slice(start)))) break
+    const person = names.get(name)
+    if (person && !seen.has(name)) matches.push({ start, end: start + name.length, person })
+    seen.add(name)
+    start += name.length
+  }
+  return matches
+}
 
 export function storyOpening(world: WorldOverview, chapter = readableChapters(world)[0]) {
   const text = chapter?.intro?.trim() || world.reader_intro?.premise?.trim() || world.work.intro?.trim() || ''

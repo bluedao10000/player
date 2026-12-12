@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react'
+import type { CharacterCard } from '@anime/shared/knowledge'
+import { mentionCandidates } from './work-chat-data'
 import { Icon, type IconName } from '../post/icons'
 import { GlideMenu, PixelLoader, ShimmerText, useElapsedSeconds } from '../../components'
 import './chat-composer.css'
@@ -52,12 +54,16 @@ export function ChatProgress({ children }: { children: ReactNode }) {
   )
 }
 
-export function ChatComposer({ controls, send, label, placeholder, context, starters, children, ref }: {
+export function ChatComposer({ controls, send, label, placeholder, context, starters, people, fanNames, onFan, rightControls, children, ref }: {
   controls: ComposerControls
   send: (value: string) => void
   label: string
   placeholder: string
   context?: ComposerContext
+  people?: CharacterCard[]
+  fanNames?: string[]
+  onFan?: (name: string) => void
+  rightControls?: ReactNode
   starters?: ComposerStarter[]
   children?: ReactNode
   ref?: Ref<HTMLFormElement>
@@ -67,6 +73,30 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
   const shell = useRef<HTMLDivElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
+  const [mention, setMention] = useState<{ start: number; end: number; query: string }>()
+  const composing = useRef(false)
+  const choices = mention ? mentionCandidates(people ?? [], mention.query).flatMap(person => [
+    { person, fan: false }, ...(fanNames?.includes(person.name) ? [{ person, fan: true }] : []),
+  ]) : []
+  function updateMenu(value: string, caret: number) {
+    const match = people?.length && /(?:^|[^A-Za-z0-9_@])@([^\s@]*)$/u.exec(value.slice(0, caret))
+    setMention(match ? { start: caret - match[1].length - 1, end: caret, query: match[1] } : undefined)
+    setMenuOpen(Boolean(match || (hasStarters && value === '/')))
+    setActiveIndex(0)
+  }
+  function choosePerson(choice: typeof choices[number]) {
+    if (!mention) return
+    setMenuOpen(false)
+    setMention(undefined)
+    if (choice.fan) { onFan?.(choice.person.name); return }
+    const prefix = draft.slice(0, mention.start) + '@' + choice.person.name + ' '
+    const next = prefix + draft.slice(mention.end).trimStart()
+    setDraft(next.slice(0, questionLimit))
+    requestAnimationFrame(() => {
+      input.current?.focus()
+      input.current?.setSelectionRange(prefix.length, prefix.length)
+    })
+  }
   const hasStarters = Boolean(starters && starters.length > 0)
   const canSend = mode === 'ready' && !busy && !!draft.trim() && draft.length <= questionLimit
   const nearLimit = draft.length > questionLimit * 0.8
@@ -93,15 +123,17 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
-    if (menuOpen && hasStarters && starters) {
+    if (composing.current || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return
+    const count = mention ? choices.length : starters?.length ?? 0
+    if (menuOpen && count) {
       if (event.key === 'ArrowDown') {
         event.preventDefault()
-        setActiveIndex((i) => (i + 1) % starters.length)
+        setActiveIndex((i) => (i + 1) % count)
         return
       }
       if (event.key === 'ArrowUp') {
         event.preventDefault()
-        setActiveIndex((i) => (i - 1 + starters.length) % starters.length)
+        setActiveIndex((i) => (i - 1 + count) % count)
         return
       }
       if (event.key === 'Escape') {
@@ -112,7 +144,8 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
       }
       if ((event.key === 'Enter' || event.key === 'Tab') && !event.shiftKey && !event.nativeEvent.isComposing) {
         event.preventDefault()
-        chooseStarter(starters[activeIndex] ?? starters[0])
+        if (mention) choosePerson(choices[activeIndex] ?? choices[0])
+        else if (starters) chooseStarter(starters[activeIndex] ?? starters[0])
         return
       }
     }
@@ -133,7 +166,16 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
       }}
     >
       <div className="chat-shell" ref={shell}>
-        {menuOpen && hasStarters && starters && (
+        {menuOpen && mention && choices.length > 0 && <div className="chat-tray" role="listbox" aria-label="角色候选">
+          <GlideMenu className="chat-tray-list">
+            {choices.map((choice, i) => <button type="button" key={choice.person.slug + choice.fan}
+              data-menu-row role="option" aria-selected={i === activeIndex} data-active={i === activeIndex || undefined}
+              className="chat-tray-row" onMouseEnter={() => setActiveIndex(i)} onClick={() => choosePerson(choice)}>
+              {choice.fan ? '和' + choice.person.name + '聊（同人）' : '@' + choice.person.name}
+            </button>)}
+          </GlideMenu>
+        </div>}
+        {menuOpen && !mention && hasStarters && starters && (
           <div className="chat-tray" role="listbox" aria-label="快捷提问">
             <GlideMenu className="chat-tray-list">
               {starters.map((item, i) => (
@@ -238,14 +280,12 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
             onChange={(event) => {
               const next = event.target.value
               setDraft(next)
-              if (hasStarters) {
-                if (next === '/') {
-                  setMenuOpen(true)
-                  setActiveIndex(0)
-                } else if (menuOpen && !next.startsWith('/')) {
-                  setMenuOpen(false)
-                }
-              }
+              if (!composing.current) updateMenu(next, event.target.selectionStart)
+            }}
+            onCompositionStart={() => { composing.current = true; setMenuOpen(false) }}
+            onCompositionEnd={event => {
+              composing.current = false
+              updateMenu(event.currentTarget.value, event.currentTarget.selectionStart)
             }}
             onKeyDown={handleKeyDown}
           />
@@ -262,7 +302,8 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
                   data-open={menuOpen ? 'true' : undefined}
                   disabled={mode === 'running' || mode === 'sending'}
                   onClick={() => {
-                    setMenuOpen((open) => !open)
+                    setMention(undefined)
+                    setMenuOpen(open => Boolean(mention) || !open)
                     setActiveIndex(0)
                   }}
                 >
@@ -284,7 +325,8 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
                     className="chat-scope-trigger"
                     aria-expanded={menuOpen}
                     onClick={() => {
-                      setMenuOpen((open) => !open)
+                      setMention(undefined)
+                    setMenuOpen(open => Boolean(mention) || !open)
                       setActiveIndex(0)
                     }}
                   >
@@ -306,6 +348,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
             </div>
 
             <div className="chat-foot-right">
+              {rightControls}
               {context?.status ? (
                 <span className="chat-live-status" role="status">
                   <PixelLoader className="chat-dot-matrix" />
