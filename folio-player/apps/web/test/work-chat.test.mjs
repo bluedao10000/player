@@ -486,12 +486,18 @@ test('source titles prefer editorial titles, assertion labels, linked chapter or
 
 test('possessives and punctuation remain attached to the character chip', async () => {
   const { AnswerContent } = await vite.ssrLoadModule('/src/features/worlds/answer-research.tsx')
+  const plain = renderToStaticMarkup(createElement(AnswerContent, {
+    turn: { status: 'completed', answer: '猫猫的笔记' },
+    people: [{ slug: 'maomao', name: '猫猫' }], linkTo: () => undefined,
+  }))
+  assert.ok(plain.includes('class="wc-entity-word"'))
+  assert.doesNotMatch(plain, /data-suffix/)
   for (const suffix of ["'s", '’s', ',', '.', ';', ':', '!', '?', ')', '、', '。', '，']) {
     const html = renderToStaticMarkup(createElement(AnswerContent, {
       turn: { status: 'completed', answer: 'Maomao' + suffix + ' next', response_locale: 'en' },
       people: [{ slug: 'maomao', name: 'Maomao' }], linkTo: () => undefined,
     }))
-    assert.ok(html.includes('class="wc-entity-word"'))
+    assert.ok(html.includes('class="wc-entity-word" data-suffix="true"'))
     assert.ok(html.includes('</button>' + suffix.replace("'", '&#x27;') + '</span> next'))
   }
 })

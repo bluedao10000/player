@@ -56,11 +56,12 @@ export function ChatProgress({ children }: { children: ReactNode }) {
   )
 }
 
-export function ChatComposer({ controls, send, label, placeholder, context, starters, people, fanNames, onFan, rightControls, children, ref }: {
+export function ChatComposer({ controls, send, label, placeholder, compactPlaceholder, context, starters, people, fanNames, onFan, rightControls, children, ref }: {
   controls: ComposerControls
   send: (value: string) => void
   label: string
   placeholder: string
+  compactPlaceholder?: string
   context?: ComposerContext
   people?: CharacterCard[]
   fanNames?: string[]
@@ -71,6 +72,15 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
   ref?: Ref<HTMLFormElement>
 }) {
   const { draft, setDraft, mode, busy, error, retrySend, edit, reconnect, stop } = controls
+  const [compact, setCompact] = useState(false)
+  useEffect(() => {
+    if (!compactPlaceholder) return
+    const media = window.matchMedia('(max-width: 480px)')
+    const sync = () => setCompact(media.matches)
+    sync()
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [compactPlaceholder])
   const input = useRef<HTMLTextAreaElement>(null)
   const shell = useRef<HTMLDivElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -274,7 +284,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
           <textarea
             ref={input}
             aria-label={label}
-            placeholder={placeholder}
+            placeholder={compact && compactPlaceholder ? compactPlaceholder : placeholder}
             rows={1}
             maxLength={questionLimit}
             value={mode === 'sending' ? '' : draft}
@@ -317,10 +327,13 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
 
               {context && (
                 context.options && context.options.length > 1 ? (
-                  <select className="chat-scope-select" aria-label="聊天范围" value={context.value}
-                    onFocus={() => setMenuOpen(false)} onChange={event => context.onSelect?.(event.target.value)}>
-                    {context.options.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}
-                  </select>
+                  <span className="chat-scope-picker" title={context.scope + ' · ' + context.title}>
+                    <span className="chat-scope-short" aria-hidden="true">{context.scope} ▾</span>
+                    <select title={context.scope + ' · ' + context.title} className="chat-scope-select" aria-label="聊天范围" value={context.value}
+                      onFocus={() => setMenuOpen(false)} onChange={event => context.onSelect?.(event.target.value)}>
+                      {context.options.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}
+                    </select>
+                  </span>
                 ) : hasStarters && !context.options ? (
                   <button
                     type="button"
@@ -339,7 +352,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
                     </svg>
                   </button>
                 ) : (
-                  <span className="chat-scope-trigger">
+                  <span className="chat-scope-trigger" title={context.scope + ' · ' + context.title}>
                     <span className="chat-scope-kind">{context.scope}</span>
                     <span className="chat-scope-title">{context.title}</span>
                   </span>
