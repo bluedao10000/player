@@ -12,6 +12,7 @@ export type TopicDockItem<T = unknown> = {
 
 export type TopicDockGroup<T = unknown> = {
   id: string
+  hint?: string
   title: string
   items: TopicDockItem<T>[]
 }
@@ -118,6 +119,7 @@ export function TopicDock<T = unknown>({
               </svg>
             </button>
           </div>
+          {activeGroup.hint && <small className="wc-topic-hint">{activeGroup.hint}</small>}
           <GlideMenu className="ui-topic-pop-list">
             {activeGroup.items.map((item, idx) => (
               <button

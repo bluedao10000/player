@@ -2,6 +2,53 @@ import type { makeFormat } from './format'
 
 export type Fmt = ReturnType<typeof makeFormat>
 export type MessageArgs = {
+  'workChat.dimIntro': undefined
+  'workChat.dimPeople': undefined
+  'workChat.dimPlot': undefined
+  'workChat.dimDetails': undefined
+  'workChat.dimSetting': undefined
+  'workChat.dimProduction': undefined
+  'workChat.dimFan': undefined
+  'workChat.hintIntro': undefined
+  'workChat.hintPeople': undefined
+  'workChat.hintPlot': undefined
+  'workChat.hintDetails': undefined
+  'workChat.hintSetting': undefined
+  'workChat.hintProduction': undefined
+  'workChat.hintFan': undefined
+  'workChat.focusWork': undefined
+  'workChat.focusChapter': undefined
+  'workChat.focusScene': undefined
+  'workChat.introTitle': { title: string }
+  'workChat.introMain': { focus: string }
+  'workChat.introView': undefined
+  'workChat.introContext': undefined
+  'workChat.personAbout': { name: string }
+  'workChat.personPair': { other: string; name: string }
+  'workChat.personMeet': { name: string }
+  'workChat.personChoice': undefined
+  'workChat.personMotive': undefined
+  'workChat.personTies': undefined
+  'workChat.plotLine': { title: string }
+  'workChat.plotEpisode': { title: string }
+  'workChat.plotScene': { title: string }
+  'workChat.plotTurn': { focus: string }
+  'workChat.plotCause': undefined
+  'workChat.plotOrder': undefined
+  'workChat.detailClues': { focus: string }
+  'workChat.detailLines': undefined
+  'workChat.detailMiss': undefined
+  'workChat.settingPlace': { place: string }
+  'workChat.settingContext': undefined
+  'workChat.settingRules': undefined
+  'workChat.settingEra': undefined
+  'workChat.prodDirector': { title: string }
+  'workChat.prodCast': undefined
+  'workChat.prodMusic': undefined
+  'workChat.prodOriginal': undefined
+  'workChat.fanTalk': { name: string }
+  'workChat.fanSolo': { name: string }
+  'workChat.fanMeet': { name: string }
   'workChat.upgrade': undefined
   'workChat.balance': undefined
   'workChat.creditError': undefined

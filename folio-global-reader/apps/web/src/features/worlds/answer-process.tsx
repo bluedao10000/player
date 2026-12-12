@@ -7,14 +7,14 @@ import type { ExplorationTurn } from '@anime/shared/exploration'
 import { ThinkingTrace, type TraceStepItem } from '../../components'
 import { searchState } from './answer-research'
 
-const productionTopics = /声优|配音|导演|编剧|作画|音乐|原著|定档|续作|近期动态/
+import { productionTopics } from './work-chat-data'
 
 export function explorationProgressLabel(turn: ExplorationTurn, locale: PublishedLocale = 'zh') {
   const { t: copy } = messagesFor(locale)
 
   if (turn.status !== 'running' || turn.answer.trim()) return undefined
   const search = turn.research?.at(-1)
-  if (search?.status === 'searching') return productionTopics.test(search.query) ? copy('research.lookingUpBehindTheScenesDetails') : copy('research.findingSources')
+  if (search?.status === 'searching') return (productionTopics[locale].test(search.query) || productionTopics.zh.test(search.query)) ? copy('research.lookingUpBehindTheScenesDetails') : copy('research.findingSources')
   return copy('research.checkingThisPartOfTheStory')
 }
 
