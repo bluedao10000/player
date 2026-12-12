@@ -24,7 +24,7 @@ open AnimeApp.xcodeproj
 
 ## 版本与归档
 
-截至 2026-12-11，App Store 已上架版本为 `5.0.2 (4)`，TestFlight 已上传 `5.0.3 (5)`。构建 5 已用；可以选择已有构建送审，重新上传二进制需要新的构建号。
+App Store 已上架的版本和 TestFlight 已上传的构建号以 App Store Connect 为准。重新上传二进制需要新的构建号。
 
 四个方案共用 [Config/Version.xcconfig](Config/Version.xcconfig)。发布负责人先在 App Store Connect 核对当前上架版本和最近上传的构建，再修改这一个文件。更改商店展示版本时更新 `MARKETING_VERSION`，每次上传新二进制前将 `CURRENT_PROJECT_VERSION` 递增。Xcode 和命令行归档直接读取该文件。归档命令无需传版本参数。
 

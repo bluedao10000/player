@@ -1,22 +1,115 @@
 import Foundation
 import SwiftUI
 
-struct Work: Decodable, Identifiable {
+struct Work: Decodable, Identifiable, Sendable {
     let slug, title, edition, intro, href: String
     let image: String?
     let companionTopics: [String]?
     let characters, chapters: [Entry]?
     var id: String { slug }
+
+    var editionYear: Int {
+        guard let year = edition.range(of: #"(?<![0-9])(?:19|20)[0-9]{2}(?![0-9])"#, options: .regularExpression)
+        else { return 0 }
+        return Int(edition[year]) ?? 0
+    }
+
+    var isOriginal: Bool { edition.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("原创") }
+
+    var orderedCharacters: [Entry] {
+        let indexed = Array((characters ?? []).enumerated())
+        let sorted = indexed.sorted { left, right in
+            let first = intro.range(of: left.element.title)?.lowerBound ?? intro.endIndex
+            let second = intro.range(of: right.element.title)?.lowerBound ?? intro.endIndex
+            return first == second ? left.offset < right.offset : first < second
+        }
+        return sorted.map { $0.element }
+    }
 }
 
-struct Entry: Decodable, Identifiable {
+struct Entry: Decodable, Identifiable, Sendable {
     let slug, title, subtitle, href: String
     let intro, image: String?
     let companionTopics: [String]?
     var id: String { slug }
 }
 
-struct Catalog: Decodable { let items: [Work] }
+struct Catalog: Decodable, Sendable {
+    let items: [Work]
+
+    var orderedWorks: [Work] {
+        let indexed: [(work: Work, year: Int, index: Int)] = items.enumerated().map { index, work in
+            (work: work, year: work.editionYear, index: index)
+        }
+        let sorted = indexed.sorted { left, right in
+            if left.year == right.year { return left.index < right.index }
+            return left.year > right.year
+        }
+        return sorted.map { $0.work }
+    }
+
+    var featuredWorks: [Work] {
+        let ordered = orderedWorks
+        guard let lead = ordered.first else { return [] }
+        let leadYear = lead.editionYear
+        let classic = items.first {
+            let year = $0.editionYear
+            return $0.slug != lead.slug && !$0.isOriginal && year != 0 && year != leadYear
+        }
+        let original = items.first(where: \.isOriginal)
+        let preferred: [Work?] = [lead, classic, original]
+        let candidates = preferred.compactMap { $0 } + ordered
+        var seen = Set<String>()
+        return Array(candidates.filter { seen.insert($0.slug).inserted }.prefix(3))
+    }
+
+    func matchingWorks(_ query: String) -> [Work] {
+        items.filter { Catalog.matches(query, in: $0.title, $0.edition) }
+    }
+
+    func entryGroups(_ kind: CatalogEntryKind, query: String, work: String?) -> [CatalogGroup] {
+        orderedWorks.compactMap { item in
+            guard work == nil || work == item.slug else { return nil }
+            let entries = kind.entries(in: item).filter {
+                Catalog.matches(query, in: $0.title, $0.subtitle, item.title)
+            }
+            return entries.isEmpty ? nil : CatalogGroup(work: item, entries: entries)
+        }
+    }
+
+    func artwork(for chapter: SavedChapter) -> String? {
+        guard let work = items.first(where: { $0.slug == chapter.work }) else { return nil }
+        return work.chapters?.first(where: { $0.slug == chapter.slug })?.image ?? work.image
+    }
+
+    private static func matches(_ value: String, in fields: String...) -> Bool {
+        let query = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        return query.isEmpty || fields.contains { $0.localizedCaseInsensitiveContains(query) }
+    }
+}
+
+enum CatalogEntryKind {
+    case character, chapter
+
+    func entries(in work: Work) -> [Entry] {
+        switch self {
+        case .character: work.orderedCharacters
+        case .chapter: work.chapters ?? []
+        }
+    }
+}
+
+struct CatalogGroup: Identifiable {
+    let work: Work
+    let entries: [Entry]
+    var id: String { work.slug }
+}
+
+struct CatalogItem: Identifiable {
+    let work: Work
+    let entry: Entry
+    var id: String { work.slug + "/" + entry.slug }
+}
 struct Storyline: Decodable { let title: String; let chapters: [Entry] }
 struct World: Decodable {
     let work: Work

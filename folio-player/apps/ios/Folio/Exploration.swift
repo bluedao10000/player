@@ -187,9 +187,46 @@ private struct ExplorationQuestion {
   }
 }
 
+struct ConversationReaderLine: View {
+  let text: String
+  @Environment(\.dynamicTypeSize) private var textSize
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 5) {
+      Text("你").font(.caption.weight(.semibold)).foregroundStyle(sky)
+      Text(text).font(.body).foregroundStyle(starlight).textSelection(.enabled)
+    }
+    .padding(.horizontal, 14).padding(.vertical, 10)
+    .background(surfaceElevated, in: .rect(cornerRadius: 14))
+    .overlay {
+      RoundedRectangle(cornerRadius: 14).strokeBorder(hairline, lineWidth: 1)
+        .allowsHitTesting(false)
+    }
+    .padding(.leading, textSize.isAccessibilitySize ? 0 : 26)
+    .frame(maxWidth: .infinity, alignment: .trailing)
+  }
+}
+
+struct ConversationComposerFrame<Content: View>: View {
+  let focused: Bool
+  @ViewBuilder let content: Content
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 8) { content }
+      .padding(.horizontal, 12).padding(.vertical, 9)
+      .background(surface, in: .rect(cornerRadius: 16))
+      .overlay {
+        RoundedRectangle(cornerRadius: 16)
+          .strokeBorder(focused ? sky.opacity(0.65) : hairline, lineWidth: 1)
+          .allowsHitTesting(false)
+      }
+  }
+}
+
 private struct ExplorationSettingCard: View {
   let item: ExplorationMedia
   let work, session: String
+  @Environment(\.dynamicTypeSize) private var textSize
 
   private func artwork(_ art: ExplorationMedia.Art, width: CGFloat) -> some View {
     VStack(spacing: 3) {
@@ -219,40 +256,51 @@ private struct ExplorationSettingCard: View {
   }
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 5) {
+    VStack(alignment: .leading, spacing: 8) {
       switch item.kind {
       case .person:
         if let identity = item.person, let line = item.line {
-          HStack(alignment: .center, spacing: 12) {
+          let layout = textSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: 12))
+          layout {
             person(identity)
-            Text(line).font(.footnote)
+            Text(line).font(.subheadline)
           }
         }
       case .relation:
         if let people = item.people, people.count == 2 {
-          HStack(alignment: .center, spacing: 10) {
+          let layout = textSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: 10))
+          layout {
             person(people[0])
-            VStack(spacing: 3) {
-              Text(item.phase ?? "").font(.caption)
-              Divider()
-            }
+            Text(item.phase ?? "").font(.caption.weight(.semibold)).foregroundStyle(sky)
             person(people[1])
           }
-          if let line = item.line { Text(line).font(.footnote) }
+          if let line = item.line { Text(line).font(.subheadline) }
         }
       case .scene:
-        HStack(alignment: .center, spacing: 10) {
+        let layout = textSize.isAccessibilitySize
+          ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+          : AnyLayout(HStackLayout(alignment: .center, spacing: 10))
+        layout {
           if let art = item.art { artwork(art, width: 68) }
-          if let quote = item.quote { Text(quote).font(.footnote) }
+          if let quote = item.quote { Text(quote).font(.subheadline) }
         }
       }
       if let page = explorationDestination(item.sourceHref, in: work, session: session) {
-        NavigationLink(value: page) { Label("回到这一段", systemImage: "arrow.up.right").font(.caption) }
-          .buttonStyle(.plain)
+        NavigationLink(value: page) {
+          Label("回到这一段", systemImage: "arrow.up.right")
+            .font(.subheadline).foregroundStyle(sky)
+            .frame(minHeight: 44)
+        }
+        .buttonStyle(.plain)
       }
     }
-    .padding(9)
-    .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 10))
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .padding(12)
+    .editorialCard(cornerRadius: 12)
     .accessibilityIdentifier("exploration-media-" + item.kind.rawValue)
   }
 }
@@ -264,7 +312,7 @@ struct ExplorationEntry: View {
     NavigationLink(value: Page.exploration(context)) {
       Label("聊这部", systemImage: "bubble.left.and.bubble.right")
     }
-    .buttonStyle(EditorialButtonStyle(prominent: true))
+    .buttonStyle(EditorialButtonStyle(prominent: true, fullWidth: false))
     .accessibilityIdentifier("exploration-entry")
   }
 }
@@ -297,11 +345,16 @@ struct ExplorationScreen: View {
           .id(reader.id)
       } else {
         DetailScroll {
-          if shelf.token == nil {
-            Text("登录后开始聊").font(.headline)
-              .accessibilityIdentifier("exploration-login")
+          VStack(alignment: .leading, spacing: 8) {
+            if !context.location.isEmpty {
+              Text(context.location).font(.subheadline).foregroundStyle(sky)
+            }
+            if shelf.token == nil {
+              Text("登录后开始聊")
+                .font(.system(.title2, design: .serif, weight: .semibold))
+                .accessibilityIdentifier("exploration-login")
+            }
           }
-          if !context.location.isEmpty { Text(context.location).foregroundStyle(sky) }
           ReaderAccountPanel()
         }
       }
@@ -316,6 +369,7 @@ private struct ExplorationConversation<Reading: View>: View {
   let phase: ScenePhase
   let reading: ((String?) -> Reading)?
   @Environment(Shelf.self) private var shelf
+  @Environment(\.dynamicTypeSize) private var textSize
   @State private var history: ExplorationHistory?
   @State private var selected: String?
   @State private var sessions: [ExplorationSessions.Item] = []
@@ -345,7 +399,7 @@ private struct ExplorationConversation<Reading: View>: View {
         scroll.scrollTo("exploration-history", anchor: .top)
       }
     }
-    .safeAreaInset(edge: .bottom) { composer }
+    .safeAreaInset(edge: .bottom, spacing: 0) { composer }
     .scrollDismissesKeyboard(.interactively)
     .task(id: "\(phase)-\(busy)-\(refresh)-\(selected ?? "")") {
       guard phase == .active, !busy else { return }
@@ -354,139 +408,188 @@ private struct ExplorationConversation<Reading: View>: View {
   }
 
   private var historyContent: some View {
-    VStack(alignment: .leading, spacing: 18) {
-      if !context.edition.isEmpty || !context.location.isEmpty {
-        Text([context.edition, context.location].filter { !$0.isEmpty }.joined(separator: " · "))
-          .foregroundStyle(sky)
-      }
-      DisclosureGroup("我的对话", isExpanded: $showSessions) {
-        Button(createId == nil ? "新对话" : "重试") { createSession() }
-          .disabled(busy || attempt != nil)
-          .buttonStyle(.bordered)
-        ForEach(sessions) { item in
-          Button {
-            if item.id != history?.sessionId { select(item.id) }
-          } label: {
-            Label(item.title,
-              systemImage: item.id == history?.sessionId ? "checkmark.circle.fill" : "bubble")
-          }
-          .disabled(busy || attempt != nil)
-          .buttonStyle(.bordered)
+    LazyVStack(alignment: .leading, spacing: 19) {
+      VStack(alignment: .leading, spacing: 10) {
+        if !context.edition.isEmpty || !context.location.isEmpty {
+          Text([context.edition, context.location].filter { !$0.isEmpty }.joined(separator: " · "))
+            .font(.subheadline).foregroundStyle(sky)
         }
-        if let listIssue {
-          Text(listIssue).font(.footnote)
-          Button("刷新") { Task { await listSessions() } }
+        DisclosureGroup(isExpanded: $showSessions) {
+          VStack(alignment: .leading, spacing: 4) {
+            Button(createId == nil ? "新对话" : "重试") { createSession() }
+              .disabled(busy || attempt != nil)
+              .buttonStyle(EditorialButtonStyle(fullWidth: false))
+            ForEach(sessions) { item in
+              Button {
+                if item.id != history?.sessionId { select(item.id) }
+              } label: {
+                Label(item.title,
+                  systemImage: item.id == history?.sessionId ? "checkmark.circle.fill" : "bubble")
+                  .frame(minHeight: 44, alignment: .leading)
+              }
+              .disabled(busy || attempt != nil)
+              .buttonStyle(.plain)
+            }
+            if let listIssue {
+              Text(listIssue).font(.footnote)
+              Button("刷新") { Task { await listSessions() } }
+                .buttonStyle(EditorialButtonStyle(fullWidth: false))
+            }
+          }.padding(.top, 8)
+        } label: {
+          Label("我的对话", systemImage: "text.bubble").font(.subheadline.weight(.semibold))
+            .frame(minHeight: 36, alignment: .leading)
         }
-      }
-      .task(id: showSessions) {
-        if showSessions { await listSessions() }
-      }
-      if context.chapter.isEmpty, context.person == nil, let history, !history.chapter.isEmpty {
-        NavigationLink(value: history.scene.isEmpty
-          ? Page.chapter(context.work, history.chapter, nil, history.sessionId)
-          : Page.scene(context.work, history.scene, history.sessionId)) {
-          Label("接着读", systemImage: "arrow.turn.up.right")
-        }
-        .buttonStyle(.bordered)
         .tint(sky)
-      }
-      if history == nil && issue == nil { ProgressView("正在加载对话…") }
-      if history?.turns.isEmpty == true { Text("想聊哪段剧情，或者哪个角色？") }
-      ForEach(Array((history?.turns ?? []).reversed())) { turn in
-        VStack(alignment: .leading, spacing: 10) {
-          Text(turn.question).font(.headline)
-          if !turn.answer.isEmpty {
-            let answerID = turn.id == history?.turns.last?.id ? "exploration-latest-answer" : "exploration-answer"
-            if turn.media.isEmpty {
-              Prose(text: turn.answer).accessibilityIdentifier(answerID)
-            } else if let history {
-              VStack(alignment: .leading, spacing: 8) {
-                ForEach(Array(turn.paragraphs.enumerated()), id: \.offset) { index, paragraph in
-                  Prose(text: paragraph)
-                  ForEach(turn.media.filter { $0.afterParagraph == index + 1 }) { item in
-                    ExplorationSettingCard(item: item, work: context.work, session: history.sessionId)
-                  }
-                }
-              }
-              .accessibilityIdentifier(answerID)
-            }
-          }
-          if let status = turn.statusLabel {
-            Text(status).font(.footnote).foregroundStyle(turn.status == .running ? sky : coralDanger)
-          }
-          if (turn.status == .interrupted || turn.status == .failed) && running == nil && attempt == nil {
-            Button("再问一次") {
-              send(ExplorationQuestion(question: turn.question, chapter: turn.chapter, scene: turn.scene, contextKind: turn.contextKind))
-            }
-            .buttonStyle(.bordered)
-            .disabled(busy)
-          }
-          ForEach(turn.cards ?? []) { card in
-            VStack(alignment: .leading, spacing: 4) {
-              Text(card.label).font(.caption).foregroundStyle(sky)
-              if let history, let destination = card.destination(in: context.work, session: history.sessionId) {
-                NavigationLink(value: destination) {
-                  Label(card.title, systemImage: "arrow.up.right").font(.headline)
-                }
-                .buttonStyle(.bordered)
-                .tint(sky)
-                .accessibilityIdentifier("exploration-card-" + card.kind)
-              } else {
-                Text(card.title).font(.headline)
-              }
-              if !card.text.isEmpty { Text(card.text) }
-              if !card.source.isEmpty { Text(card.source).font(.caption).foregroundStyle(sky) }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(12)
-            .editorialCard(cornerRadius: 12)
-          }
+        .task(id: showSessions) {
+          if showSessions { await listSessions() }
         }
-        Divider()
+        if context.chapter.isEmpty, context.person == nil, let history, !history.chapter.isEmpty {
+          NavigationLink(value: history.scene.isEmpty
+            ? Page.chapter(context.work, history.chapter, nil, history.sessionId)
+            : Page.scene(context.work, history.scene, history.sessionId)) {
+            Label("接着读", systemImage: "arrow.turn.up.right")
+          }
+          .buttonStyle(EditorialButtonStyle(fullWidth: false))
+        }
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+      if history == nil && issue == nil { ProgressView("正在加载对话…") }
+      if history?.turns.isEmpty == true {
+        Text("想聊哪段剧情，或者哪个角色？")
+          .font(.system(.title2, design: .serif, weight: .semibold))
+          .foregroundStyle(starlight)
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .padding(16).editorialCard(cornerRadius: 16, glow: true)
+      }
+      ForEach(Array((history?.turns ?? []).reversed())) { turn in
+        EditorialDivider()
+        turnContent(turn)
       }
     }
   }
 
-  private var composer: some View {
-    VStack(alignment: .leading, spacing: 8) {
-      if let issue {
-        HStack {
-          Text(issue).font(.footnote)
-          if attempt == nil { Button("重试") { refresh += 1 } }
+  private func turnContent(_ turn: ExplorationTurn) -> some View {
+    VStack(alignment: .leading, spacing: 13) {
+      ConversationReaderLine(text: turn.question)
+      if !turn.answer.isEmpty {
+        let answerID = turn.id == history?.turns.last?.id ? "exploration-latest-answer" : "exploration-answer"
+        Text("剧情陪聊").font(.caption.weight(.semibold)).foregroundStyle(sakura)
+        if turn.media.isEmpty {
+          Prose(text: turn.answer).accessibilityIdentifier(answerID)
+        } else if let history {
+          VStack(alignment: .leading, spacing: 12) {
+            ForEach(Array(turn.paragraphs.enumerated()), id: \.offset) { index, paragraph in
+              Prose(text: paragraph)
+              ForEach(turn.media.filter { $0.afterParagraph == index + 1 }) { item in
+                ExplorationSettingCard(item: item, work: context.work, session: history.sessionId)
+              }
+            }
+          }
+          .accessibilityIdentifier(answerID)
         }
       }
-      HStack(alignment: .bottom) {
-        TextField(context.person.map { "关于\($0)的问题" } ??
-          (context.scene.isEmpty ? "关于这部作品的问题" : "关于这幕的问题"), text: $draft, axis: .vertical)
-          .padding(.horizontal, 12).padding(.vertical, 8)
-          .background(surfaceElevated, in: .rect(cornerRadius: 10))
-          .overlay {
-            RoundedRectangle(cornerRadius: 10)
-              .strokeBorder(composerFocused ? sakura.opacity(0.32) : hairline, lineWidth: 1)
-              .allowsHitTesting(false)
+      if let status = turn.statusLabel {
+        Label(status, systemImage: turn.status == .running ? "ellipsis.bubble" : "info.circle")
+          .font(.footnote).foregroundStyle(turn.status == .running ? sky : coralDanger)
+      }
+      if (turn.status == .interrupted || turn.status == .failed) && running == nil && attempt == nil {
+        Button("再问一次") {
+          send(ExplorationQuestion(question: turn.question, chapter: turn.chapter, scene: turn.scene, contextKind: turn.contextKind))
+        }
+        .buttonStyle(EditorialButtonStyle(fullWidth: false))
+        .disabled(busy)
+      }
+      if let cards = turn.cards, !cards.isEmpty {
+        VStack(alignment: .leading, spacing: 10) {
+          Label("出处与延伸", systemImage: "books.vertical")
+            .font(.footnote.weight(.semibold)).foregroundStyle(sky)
+          ForEach(cards) { card in sourceCard(card) }
+        }
+        .padding(.top, 4)
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+  }
+
+  private func sourceCard(_ card: ExplorationCard) -> some View {
+    VStack(alignment: .leading, spacing: 5) {
+      Text(card.label).font(.caption).foregroundStyle(sky)
+      if let history, let destination = card.destination(in: context.work, session: history.sessionId) {
+        NavigationLink(value: destination) {
+          HStack(alignment: .firstTextBaseline) {
+            Text(card.title).font(.subheadline.weight(.semibold))
+            Spacer(minLength: 4)
+            Image(systemName: "arrow.up.right")
+              .font(.caption.weight(.semibold)).foregroundStyle(sky).accessibilityHidden(true)
           }
-          .focused($composerFocused)
-          .lineLimit(1...4)
-          .disabled(busy || attempt != nil)
-          .accessibilityIdentifier("exploration-question")
+          .frame(minHeight: 44).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("exploration-card-" + card.kind)
+      } else {
+        Text(card.title).font(.subheadline.weight(.semibold))
+      }
+      if !card.text.isEmpty { Text(card.text).font(.subheadline).foregroundStyle(starlight) }
+      if !card.source.isEmpty { Text(card.source).font(.caption).foregroundStyle(.secondary) }
+    }
+    .padding(.horizontal, 12).padding(.vertical, 9)
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .editorialCard(cornerRadius: 12)
+  }
+
+  private var composer: some View {
+    ConversationComposerFrame(focused: composerFocused) {
+      if let issue {
+        VStack(alignment: .leading, spacing: 2) {
+          Text(issue).font(.footnote).foregroundStyle(coralDanger)
+          if attempt == nil {
+            Button("重试") { refresh += 1 }
+              .buttonStyle(EditorialButtonStyle(fullWidth: false))
+          }
+        }
+      }
+      TextField(context.person.map { "想问\($0)什么？" } ??
+        (context.scene.isEmpty ? "想聊哪段剧情？" : "想问这幕里的什么？"), text: $draft, axis: .vertical)
+        .font(.body)
+        .padding(.horizontal, 3).padding(.vertical, 6)
+        .frame(minHeight: 34)
+        .focused($composerFocused)
+        .lineLimit(1...3)
+        .disabled(busy || attempt != nil)
+        .accessibilityIdentifier("exploration-question")
+      let controls = textSize.isAccessibilitySize
+        ? AnyLayout(VStackLayout(alignment: .trailing, spacing: 6))
+        : AnyLayout(HStackLayout(alignment: .center, spacing: 8))
+      controls {
         if let running {
           Button("停止") { perform("/interrupt", ["id": running.id]) }
+            .buttonStyle(EditorialButtonStyle(fullWidth: false))
             .disabled(busy)
         } else if let attempt {
-          Button(busy ? "正在发送…" : "重新发送") { send(attempt) }.disabled(busy)
           if !busy {
             Button("继续编辑") { self.attempt = nil }
+              .buttonStyle(EditorialButtonStyle(fullWidth: false))
           }
+          Button(busy ? "正在发送…" : "重新发送") { send(attempt) }
+            .buttonStyle(EditorialButtonStyle(prominent: true, fullWidth: false))
+            .disabled(busy)
         } else {
-          Button("发送") { ask() }
-            .disabled(busy || history == nil || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+          Button {
+            ask()
+          } label: {
+            Label("发送", systemImage: "arrow.up").labelStyle(.titleAndIcon)
+          }
+          .buttonStyle(EditorialButtonStyle(prominent: true, fullWidth: false))
+          .disabled(busy || history == nil || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         }
       }
-      .buttonStyle(EditorialButtonStyle(prominent: true, fullWidth: false))
+      .frame(maxWidth: .infinity, alignment: .trailing)
     }
-    .padding(12)
+    .frame(maxWidth: 704)
+    .padding(.horizontal, 12).padding(.vertical, 6)
     .frame(maxWidth: .infinity)
-    .background(surface.ignoresSafeArea(edges: .bottom))
+    .background(ink.ignoresSafeArea(edges: .bottom))
   }
 
   private func ask() {

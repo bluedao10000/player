@@ -6,25 +6,28 @@ import SwiftUI
 struct FolioApp: App {
   @State private var shelf = Shelf()
   @State private var store = StoreMembership()
+  @State private var tab: FolioTab = .discover
+  @State private var tabPaths: [FolioTab: NavigationPath] = [:]
+  @State private var catalog: ContentLoad<Catalog> = .loading
+  @State private var catalogAttempt = 0
+  @State private var catalogRequest: Task<Catalog, Error>?
   @Environment(\.scenePhase) private var phase
+
   var body: some SwiftUI.Scene {
     WindowGroup {
-      TabView {
-        ForEach(Directory.allCases, id: \.self) { kind in
-          NavigationStack {
-            RemotePage(path: "discovery") { (catalog: Catalog) in
-              DirectoryView(kind: kind, works: catalog.items)
-            }
-            .navigationTitle(kind.title)
-            .navigationDestination(for: Page.self) { Destination(page: $0) }
+      TabView(selection: $tab) {
+        ForEach(FolioTab.allCases, id: \.self) { section in
+          NavigationStack(path: path(for: section)) {
+            root(section)
+              .navigationDestination(for: Page.self) { Destination(page: $0).toolbar(.visible, for: .navigationBar) }
+              .navigationDestination(for: CatalogRoute.self) { _ in ReaderWebPage() }
           }
-          .tabItem { Label(kind.title, systemImage: kind.icon) }
+          .tabItem { Label(section.title, systemImage: section.icon) }
+          .tag(section)
         }
-        NavigationStack {
-          MyShelf()
-            .navigationDestination(for: Page.self) { Destination(page: $0) }
-        }.tabItem { Label("我的", systemImage: "bookmark") }
-      }.environment(shelf).environment(store).tint(sakura).preferredColorScheme(.dark)
+      }
+        .environment(shelf).environment(store).tint(sakura).preferredColorScheme(.dark)
+        .task(id: catalogAttempt) { await loadCatalog() }
         .task(id: phase) {
           await shelf.loadAccountEnvironment()
           if phase == .active && shelf.token != nil {
@@ -51,111 +54,117 @@ struct FolioApp: App {
         }
     }
   }
+
+  @ViewBuilder private func root(_ section: FolioTab) -> some View {
+    switch section {
+    case .discover:
+      DiscoverHome(catalog: catalog, isSelected: tab == .discover, retryCatalog: retryCatalog,
+        refreshCatalog: { await loadCatalog(force: true) }, openDirectory: openDirectory) { page in
+        tabPaths[.discover, default: NavigationPath()].append(page)
+      }
+      .toolbar(.hidden, for: .navigationBar)
+    case .works, .cast, .stories:
+      DirectoryView(section: section, catalog: catalog, retry: retryCatalog)
+        .navigationTitle(section.directoryTitle)
+    case .me:
+      MyShelf(catalog: catalog.value, openWorks: { openDirectory(.works) }, openStories: { openDirectory(.stories) })
+    }
+  }
+
+  private func path(for section: FolioTab) -> Binding<NavigationPath> {
+    Binding(get: { tabPaths[section] ?? NavigationPath() }, set: { tabPaths[section] = $0 })
+  }
+
+  private func openDirectory(_ section: FolioTab) {
+    tabPaths[section] = NavigationPath()
+    tab = section
+  }
+
+  private func retryCatalog() {
+    catalog = .loading
+    catalogAttempt += 1
+  }
+
+  private func loadCatalog(force: Bool = false) async {
+    if let catalogRequest {
+      _ = await catalogRequest.result
+      return
+    }
+    guard force || catalog.isLoading else { return }
+    let request = Task { try await LibraryAPI.load("discovery", as: Catalog.self) }
+    catalogRequest = request
+    let result = await request.result
+    catalogRequest = nil
+    switch result {
+    case .success(let value): catalog = .ready(value)
+    case .failure:
+      if catalog.value == nil { catalog = .failed }
+    }
+  }
 }
 
-enum Directory: CaseIterable {
-  case discover, cast, chapters
+enum FolioTab: CaseIterable, Hashable {
+  case discover, works, cast, stories, me
+
   var title: String {
     switch self {
     case .discover: "发现"
+    case .works: "作品"
     case .cast: "角色"
-    case .chapters: "故事"
+    case .stories: "故事"
+    case .me: "我的"
     }
   }
+
   var icon: String {
     switch self {
     case .discover: "safari"
+    case .works: "map"
     case .cast: "person.2"
-    case .chapters: "book.pages"
+    case .stories: "book"
+    case .me: "person.crop.circle"
+    }
+  }
+
+  var directoryTitle: String {
+    switch self {
+    case .works: "作品目录"
+    case .cast: "角色图鉴"
+    case .stories: "故事书库"
+    default: title
+    }
+  }
+
+  var searchPrompt: String {
+    switch self {
+    case .works: "搜索作品名或版本"
+    case .cast: "搜索角色名或作品名"
+    case .stories: "搜索章节名或作品名"
+    default: "搜索"
     }
   }
 }
 
-struct DirectoryView: View {
-  let kind: Directory
-  let works: [Work]
-  @State private var query = ""
-  @State private var workFilter: String?
-  private var filtered: [Work] {
-    works.filter { w in
-      (workFilter == nil || w.slug == workFilter) && (kind != .discover || matches(w.title))
-    }
+enum CatalogRoute: Hashable { case lookup }
+
+enum ContentLoad<Value> {
+  case loading, ready(Value), failed
+
+  var value: Value? {
+    if case .ready(let value) = self { return value }
+    return nil
   }
-  private func matches(_ text: String) -> Bool {
-    let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
-    return term.isEmpty || text.localizedCaseInsensitiveContains(term)
-  }
-  private var featured: Work? {
-    works.filter { $0.image != nil }.max {
-      String($0.edition.prefix(4)).filter(\.isNumber)
-        < String($1.edition.prefix(4)).filter(\.isNumber)
-    }
-  }
-  var body: some View {
-    ScrollView {
-      LazyVStack(alignment: .leading, spacing: 18) {
-        if kind == .discover {
-          if query.isEmpty { WeeklyEpisodes() }
-          if query.isEmpty, let lead = featured {
-            NavigationLink(value: Page.world(lead.slug)) {
-              Cover(path: lead.image, title: lead.title, label: lead.edition)
-            }
-          }
-          NavigationLink {
-            ReaderWebPage()
-          } label: {
-            Label("查作品", systemImage: "books.vertical").foregroundStyle(sky)
-          }
-          ReaderSection(title: "作品目录") {
-            if filtered.isEmpty { ContentUnavailableView.search(text: query) }
-            LazyVGrid(
-              columns: [GridItem(.adaptive(minimum: 146), spacing: 14)], alignment: .leading,
-              spacing: 20
-            ) {
-              ForEach(filtered) { work in
-                NavigationLink(value: Page.world(work.slug)) {
-                  VStack(alignment: .leading, spacing: 6) {
-                    Artwork(path: work.image).aspectRatio(1.42, contentMode: .fit).clipShape(
-                      .rect(cornerRadius: 14))
-                    Text(work.title).font(.headline).lineLimit(2)
-                    Text(work.edition).font(.caption).foregroundStyle(sky).lineLimit(1)
-                  }.frame(maxWidth: .infinity, alignment: .leading)
-                }.accessibilityIdentifier("world-" + work.slug)
-              }
-            }
-          }
-        } else {
-          Picker("按作品筛选", selection: $workFilter) {
-            Text("全部作品").tag(nil as String?)
-            ForEach(works) { Text($0.title).tag(Optional($0.slug)) }
-          }.pickerStyle(.menu).tint(sky)
-          let groups = filtered.map { w in
-            let entries = kind == .cast ? w.characters : w.chapters
-            return (w, (entries ?? []).filter { matches($0.title) || matches(w.title) })
-          }.filter { !$0.1.isEmpty }
-          if groups.isEmpty { ContentUnavailableView.search(text: query) }
-          ForEach(groups, id: \.0.slug) { w, entries in
-            ReaderSection(title: w.title) {
-              ForEach(entries) { item in
-                NavigationLink(
-                  value: kind == .cast
-                    ? Page.person(w.slug, item.slug) : .chapter(w.slug, item.slug)
-                ) {
-                  EntryRow(title: item.title, subtitle: item.subtitle, image: item.image)
-                }
-              }
-            }
-          }
-        }
-      }.padding(.horizontal, 18).padding(.bottom, 26)
-    }
-    .searchable(text: $query, prompt: kind == .discover ? "搜索作品" : "搜索\(kind.title)或作品")
-    .tint(sky)
-    .buttonStyle(.plain)
+
+  var isLoading: Bool {
+    if case .loading = self { return true }
+    return false
   }
 }
 
 struct MyShelf: View {
+  let catalog: Catalog?
+  let openWorks: () -> Void
+  let openStories: () -> Void
   @Environment(Shelf.self) private var shelf
   @Environment(StoreMembership.self) private var store
   @State private var presentedSheet: ProfileSheet?
@@ -183,7 +192,7 @@ struct MyShelf: View {
 
   var body: some View {
     ScrollView {
-      VStack(alignment: .leading, spacing: 12) {
+      VStack(alignment: .leading, spacing: 18) {
         if let reader {
           MembershipHero(reader: reader, openMembership: { presentedSheet = .membership },
             openCredits: { presentedSheet = .credits })
@@ -204,11 +213,13 @@ struct MyShelf: View {
         }
         if let latest = shelf.records.recent.first {
           continueReading(latest)
+        } else {
+          emptyReading
         }
         bookshelf
         settings
       }
-      .frame(maxWidth: 600)
+      .frame(maxWidth: 760)
       .padding(.horizontal, 18).padding(.top, 6).padding(.bottom, 36)
       .frame(maxWidth: .infinity)
     }
@@ -247,7 +258,7 @@ struct MyShelf: View {
   private func continueReading(_ latest: SavedChapter) -> some View {
     ReaderSection(title: "继续阅读") {
       NavigationLink(value: latest.page) {
-        FeaturedReadingCard(item: latest)
+        FeaturedReadingCard(item: latest, cover: catalog?.artwork(for: latest))
       }
       .accessibilityLabel(latest.title)
       .accessibilityValue(readingDetail(latest))
@@ -284,17 +295,41 @@ struct MyShelf: View {
     }
   }
 
+  private var emptyReading: some View {
+    ReaderSection(title: "继续阅读") {
+      VStack(alignment: .leading, spacing: 7) {
+        Text("挑一部想追的作品").font(.system(.title3, design: .serif, weight: .semibold))
+        Text("读到哪儿，下次就从这里接着读。").font(.subheadline).foregroundStyle(.secondary)
+        Button(action: openWorks) {
+          Label("去挑作品", systemImage: "arrow.right").labelStyle(.titleAndIcon)
+        }
+        .buttonStyle(EditorialButtonStyle(prominent: true))
+      }
+      .padding(16)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .editorialCard()
+    }
+  }
+
   private var bookshelf: some View {
     let saved = shelf.records.saved
     return ReaderSection(title: "我的书架", count: saved.isEmpty ? nil : saved.count) {
       if saved.isEmpty {
-        VStack(spacing: 10) {
+        HStack(alignment: .top, spacing: 12) {
           EditorialIcon(name: "bookmark.fill", size: 44)
-          Text("阅读时轻点书签，就能把章节加入书架。")
-            .font(.subheadline).foregroundStyle(.secondary)
-            .multilineTextAlignment(.center)
+          VStack(alignment: .leading, spacing: 5) {
+            Text("书架还空着").font(.headline)
+            Text("遇到想再读的章节，点「加入书架」就能留下。")
+              .font(.subheadline).foregroundStyle(.secondary)
+            Button(action: openStories) {
+              Label("去找故事", systemImage: "arrow.right")
+                .font(.subheadline.weight(.semibold)).foregroundStyle(sky)
+                .frame(minHeight: 44)
+            }
+            .buttonStyle(.plain)
+          }
         }
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 16).padding(.vertical, 20)
         .editorialCard()
       } else {
@@ -456,9 +491,10 @@ private extension SavedChapter {
   var readingPercent: Int? { percent.map { min(100, max(0, $0)) } }
 }
 
-private struct FeaturedReadingCard: View {
+struct FeaturedReadingCard: View {
   @Environment(\.dynamicTypeSize) private var textSize
   let item: SavedChapter
+  let cover: String?
 
   var body: some View {
     VStack(alignment: .leading, spacing: 9) {
@@ -488,7 +524,16 @@ private struct FeaturedReadingCard: View {
       }
     }
     .multilineTextAlignment(.leading)
-    .padding(14)
+    .padding(16)
+    .frame(maxWidth: .infinity, minHeight: cover == nil ? 0 : 138, alignment: .bottomLeading)
+    .background {
+      if let cover {
+        ZStack {
+          Artwork(path: cover)
+          LinearGradient(colors: [ink.opacity(0.36), ink.opacity(0.95)], startPoint: .top, endPoint: .bottom)
+        }
+      }
+    }
     .editorialCard()
     .contentShape(.rect(cornerRadius: 18))
   }
@@ -503,15 +548,18 @@ private struct FeaturedReadingCard: View {
   }
 }
 
-private struct WeeklyEpisodes: View {
+struct WeeklyEpisodes: View {
+  let episodes: [WeeklyEpisode]
   @Environment(Shelf.self) private var shelf
 
   var body: some View {
-    WeeklyEpisodeList().id(shelf.readerGeneration)
+    WeeklyEpisodeList(episodes: episodes).id(shelf.readerGeneration)
   }
 }
 
-struct WeeklyEpisode: Decodable, Identifiable {
+struct WeeklyEpisodeRelease: Decodable, Sendable { let items: [WeeklyEpisode] }
+
+struct WeeklyEpisode: Decodable, Identifiable, Sendable {
   let work, chapter, workName, status: String
   let episode: Int
   let airedAt: String?
@@ -548,55 +596,51 @@ struct WeeklyEpisode: Decodable, Identifiable {
 }
 
 private struct WeeklyEpisodeList: View {
-  struct Release: Decodable { let items: [WeeklyEpisode] }
+  struct Request: Equatable {
+    let episodes: [String]
+    let retry: Int
+  }
+
   struct Watches: Decodable {
     let watched: [String]
     let chatted: [String]?
   }
 
+  let episodes: [WeeklyEpisode]
   @Environment(Shelf.self) private var shelf
-  @State private var episodes: [WeeklyEpisode]?
   @State private var watched = Set<String>()
   @State private var chatted = Set<String>()
-  @State private var updatesFailed = false
   @State private var followsFailed = false
   @State private var watchesFailed = false
   @State private var reload = 0
 
   var body: some View {
     VStack(alignment: .leading, spacing: 16) {
-      if let episodes {
-        let following = shelf.weeklyFollows ?? []
-        let ordered = WeeklyEpisode.ordered(episodes, following: following, watched: watched, chatted: chatted)
-        let remaining = ordered.filter { !following.contains($0.work) }
-        if !following.isEmpty {
-          ReaderSection(title: "我的追番") {
-            let updates = ordered.filter { following.contains($0.work) }
-            if updates.isEmpty {
-              Text("你追的番这周没有新集。").foregroundStyle(.secondary)
-            } else {
-              rows(updates)
-            }
-          }.accessibilityIdentifier("weekly-followed")
-        }
-        if episodes.isEmpty || !remaining.isEmpty || followsFailed || watchesFailed {
-          ReaderSection(title: "本周更新") {
-            if episodes.isEmpty {
-              Text("这周没有新集。").foregroundStyle(.secondary)
-            }
-            rows(remaining)
-            if followsFailed { retry("追番列表没加载出来。") }
-            if watchesFailed { retry("观看进度没加载出来。") }
+      let following = shelf.weeklyFollows ?? []
+      let ordered = WeeklyEpisode.ordered(episodes, following: following, watched: watched, chatted: chatted)
+      let remaining = ordered.filter { !following.contains($0.work) }
+      if !following.isEmpty {
+        ReaderSection(title: "我的追番") {
+          let updates = ordered.filter { following.contains($0.work) }
+          if updates.isEmpty {
+            Text("你追的番这周没有新集。").foregroundStyle(.secondary)
+          } else {
+            rows(updates)
           }
-        }
-      } else {
+        }.accessibilityIdentifier("weekly-followed")
+      }
+      if episodes.isEmpty || !remaining.isEmpty || followsFailed || watchesFailed {
         ReaderSection(title: "本周更新") {
-          if updatesFailed { retry("本周的更新列表没加载出来。") }
-          else { ProgressView().accessibilityLabel("正在加载本周更新") }
+          if episodes.isEmpty {
+            Text("这周没有新集。").foregroundStyle(.secondary)
+          }
+          rows(remaining)
+          if followsFailed { retry("追番列表没加载出来。") }
+          if watchesFailed { retry("观看进度没加载出来。") }
         }
       }
     }
-    .task(id: reload) { await load() }
+    .task(id: Request(episodes: episodes.filter { $0.status == "aired" }.map(\.id), retry: reload)) { await load() }
   }
 
   private func rows(_ episodes: [WeeklyEpisode]) -> some View {
@@ -617,37 +661,29 @@ private struct WeeklyEpisodeList: View {
   }
 
   private func load() async {
-    updatesFailed = false
     followsFailed = false
     watchesFailed = false
-    do {
-      let updates = try await LibraryAPI.load("weekly-updates", as: Release.self).items
-      try Task.checkCancellation()
-      episodes = updates
-      guard shelf.user != nil else { return }
-      do { try await shelf.refreshWeeklyFollows() }
-      catch { if !Task.isCancelled { followsFailed = true } }
-      let query = updates.filter { $0.status == "aired" }.map { URLQueryItem(name: "episode", value: $0.id) }
-      var updatedWatches = Set<String>()
-      var updatedChats = Set<String>()
-      for start in stride(from: 0, to: query.count, by: 24) {
-        let batch = Array(query[start..<min(start + 24, query.count)])
-        do {
-          let response = try await shelf.call("weekly-watches", query: batch)
-          let watch = try JSONDecoder().decode(Watches.self, from: response)
-          try Task.checkCancellation()
-          updatedWatches.formUnion(watch.watched)
-          updatedChats.formUnion(watch.chatted ?? [])
-        } catch { if !Task.isCancelled { watchesFailed = true } }
-      }
-      try Task.checkCancellation()
-      watched = updatedWatches
-      chatted = updatedChats
-    } catch {
-      if !Task.isCancelled {
-        episodes = nil
-        updatesFailed = true
+    guard shelf.user != nil else { return }
+    do { try await shelf.refreshWeeklyFollows() }
+    catch { if !Task.isCancelled { followsFailed = true } }
+    let query = episodes.filter { $0.status == "aired" }.map { URLQueryItem(name: "episode", value: $0.id) }
+    var updatedWatches = Set<String>()
+    var updatedChats = Set<String>()
+    for start in stride(from: 0, to: query.count, by: 24) {
+      guard !Task.isCancelled else { return }
+      let batch = Array(query[start..<min(start + 24, query.count)])
+      do {
+        let response = try await shelf.call("weekly-watches", query: batch)
+        let watch = try JSONDecoder().decode(Watches.self, from: response)
+        try Task.checkCancellation()
+        updatedWatches.formUnion(watch.watched)
+        updatedChats.formUnion(watch.chatted ?? [])
+      } catch {
+        if !Task.isCancelled { watchesFailed = true }
       }
     }
+    guard !Task.isCancelled else { return }
+    watched = updatedWatches
+    chatted = updatedChats
   }
 }

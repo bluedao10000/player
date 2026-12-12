@@ -8,9 +8,10 @@ final class ReadingTests: XCTestCase {
             app.launchEnvironment["FOLIO_SITE_URL"] = site
         }
         app.launch()
+        app.tabBars.buttons["作品"].tap()
         let world = app.buttons["world-tidepost"]
         XCTAssertTrue(world.waitForExistence(timeout: 20), "需要可访问的已发布作品接口")
-        capture("发现", app)
+        capture("作品目录", app)
         world.tap()
         let mio = app.buttons["entry-mio"]
         reveal(mio, app)
@@ -52,13 +53,14 @@ final class ReadingTests: XCTestCase {
             app.launchEnvironment["FOLIO_SITE_URL"] = site
         }
         app.launch()
+        app.tabBars.buttons["作品"].tap()
         let world = app.buttons["world-cowboy-bebop-tv"]
         reveal(world, app)
         world.tap()
         let worldExplore = app.buttons["exploration-entry"]
         reveal(worldExplore, app)
         worldExplore.tap()
-        let title = app.navigationBars["探索星际牛仔"]
+        let title = app.navigationBars["聊聊《星际牛仔》"]
         XCTAssertTrue(title.waitForExistence(timeout: 8))
         title.buttons.firstMatch.tap()
         let chapter = app.buttons["entry-asteroid-blues"]
@@ -77,6 +79,160 @@ final class ReadingTests: XCTestCase {
     }
 
     @MainActor
+    func testDiscoveryNavigationAndAgentEntry() {
+        let app = XCUIApplication()
+        if let site = ProcessInfo.processInfo.environment["FOLIO_SITE_URL"] {
+            app.launchEnvironment["FOLIO_SITE_URL"] = site
+        }
+        app.launch()
+
+        let tabs = app.tabBars.firstMatch
+        XCTAssertEqual(tabs.buttons.allElementsBoundByIndex.map(\.label), ["发现", "作品", "角色", "故事", "我的"])
+        let brand = app.descendants(matching: .any)["folio-brand"].firstMatch
+        XCTAssertTrue(brand.waitForExistence(timeout: 12))
+        XCTAssertTrue(brand.label.contains("Folio 时光"))
+
+        let profile = app.buttons["home-profile"]
+        XCTAssertTrue(profile.waitForExistence(timeout: 8))
+        profile.tap()
+        XCTAssertTrue(tabs.buttons["我的"].isSelected)
+        tabs.buttons["发现"].tap()
+
+        let hero = app.buttons["agent-hero"]
+        XCTAssertTrue(hero.waitForExistence(timeout: 15))
+        capture("发现", app)
+        hero.tap()
+        let episode = app.staticTexts["roleplay-episode-heading"]
+        let companion = app.navigationBars.matching(NSPredicate(format: "identifier BEGINSWITH %@", "聊聊《")).firstMatch
+        let destination = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            episode.exists || companion.exists
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [destination], timeout: 15), .completed)
+        XCTAssertTrue(tabs.buttons["发现"].isSelected)
+
+        tabs.buttons["作品"].tap()
+        let search = app.textFields["catalog-search"]
+        XCTAssertTrue(search.waitForExistence(timeout: 12))
+        XCTAssertTrue(app.buttons["world-tidepost"].waitForExistence(timeout: 8))
+        search.tap()
+        search.typeText("1998")
+        XCTAssertTrue(app.buttons["world-cowboy-bebop-tv"].waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["world-tidepost"].exists)
+        capture("搜索作品", app)
+    }
+
+    @MainActor
+    func testCatalogFiltersAndIndependentTabHistory() {
+        let app = XCUIApplication()
+        if let site = ProcessInfo.processInfo.environment["FOLIO_SITE_URL"] {
+            app.launchEnvironment["FOLIO_SITE_URL"] = site
+        }
+        app.launch()
+
+        let tabs = app.tabBars.firstMatch
+        tabs.buttons["我的"].tap()
+        XCTAssertTrue(app.buttons["邮箱验证码登录"].waitForExistence(timeout: 12),
+            "Capture the guest home on a fresh simulator")
+        capture("我的 · 未登录", app)
+
+        let search = app.textFields["catalog-search"]
+        func filterByWork(_ title: String) -> Bool {
+            let filter = app.descendants(matching: .any)["directory-work-filter"].firstMatch
+            guard filter.waitForExistence(timeout: 12) else {
+                XCTFail("找不到按作品筛选菜单")
+                return false
+            }
+            filter.tap()
+            let options = app.buttons.matching(NSPredicate(
+                format: "NOT (identifier BEGINSWITH %@) AND (label == %@ OR label == %@ OR label CONTAINS %@)",
+                "entry-", "全部作品", title, " · "))
+            guard options["全部作品"].waitForExistence(timeout: 5) else {
+                XCTFail("作品筛选菜单没有打开")
+                return false
+            }
+            let item = options.matching(NSPredicate(
+                format: "label == %@ OR label BEGINSWITH %@", title, title + " · ")).firstMatch
+            let appFrame = app.frame
+            let origin = app.coordinate(withNormalizedOffset: .zero)
+            for _ in 0..<12 {
+                if item.exists, item.isHittable {
+                    item.tap()
+                    return true
+                }
+                let visibleMenu = options.allElementsBoundByIndex.lazy.filter(\.isHittable)
+                    .map(\.frame).reduce(CGRect.null) { $0.union($1) }
+                    .intersection(appFrame)
+                guard !visibleMenu.isNull, visibleMenu.height >= 88 else { break }
+                let x = visibleMenu.midX - appFrame.minX
+                let y = visibleMenu.minY - appFrame.minY
+                let start = origin.withOffset(CGVector(dx: x, dy: y + visibleMenu.height * 0.82))
+                let end = origin.withOffset(CGVector(dx: x, dy: y + visibleMenu.height * 0.19))
+                start.press(forDuration: 0.06, thenDragTo: end)
+            }
+            XCTFail("在作品筛选菜单中找不到\(title)")
+            return false
+        }
+
+        func dismissSearchKeyboard() {
+            let keyboard = app.keyboards.firstMatch
+            guard keyboard.exists else { return }
+            search.typeText("\n")
+            if !keyboard.waitForNonExistence(timeout: 2) { app.swipeDown() }
+            XCTAssertTrue(keyboard.waitForNonExistence(timeout: 4), "离开搜索结果前应收起键盘")
+        }
+
+        tabs.buttons["角色"].tap()
+        XCTAssertTrue(app.navigationBars["角色图鉴"].waitForExistence(timeout: 8))
+        guard filterByWork("星际牛仔") else { return }
+        let spike = app.buttons["entry-spike"]
+        XCTAssertTrue(spike.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["entry-mio"].exists)
+        capture("角色图鉴", app)
+
+        search.tap()
+        search.typeText("Bebop")
+        XCTAssertTrue(spike.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["entry-asimov"].exists)
+        dismissSearchKeyboard()
+        spike.tap()
+        let person = app.navigationBars["斯派克"]
+        XCTAssertTrue(person.waitForExistence(timeout: 12))
+
+        tabs.buttons["故事"].tap()
+        XCTAssertTrue(app.navigationBars["故事书库"].waitForExistence(timeout: 8))
+        guard filterByWork("潮汐邮局") else { return }
+        let ferry = app.buttons["entry-last-ferry"]
+        XCTAssertTrue(ferry.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["entry-asteroid-blues"].exists)
+        capture("故事书库", app)
+
+        search.tap()
+        search.typeText("Asteroid")
+        let noMatches = app.staticTexts["没找到。可以换个名字搜，或清除筛选。"]
+        XCTAssertTrue(noMatches.waitForExistence(timeout: 8))
+        XCTAssertFalse(ferry.exists)
+        app.buttons["清除搜索"].tap()
+        XCTAssertTrue(ferry.waitForExistence(timeout: 8))
+        dismissSearchKeyboard()
+        ferry.tap()
+        let chapter = app.navigationBars["末班渡船"]
+        XCTAssertTrue(chapter.waitForExistence(timeout: 12))
+
+        tabs.buttons["角色"].tap()
+        XCTAssertTrue(person.waitForExistence(timeout: 8))
+        person.buttons.firstMatch.tap()
+        XCTAssertTrue(spike.waitForExistence(timeout: 8))
+        XCTAssertEqual(search.value as? String, "Bebop")
+        XCTAssertFalse(app.buttons["entry-asimov"].exists)
+
+        tabs.buttons["故事"].tap()
+        XCTAssertTrue(chapter.waitForExistence(timeout: 8))
+        chapter.buttons.firstMatch.tap()
+        XCTAssertTrue(ferry.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["entry-asteroid-blues"].exists)
+    }
+
+    @MainActor
     func testAuthenticatedExplorationJourney() async throws {
         let env = ProcessInfo.processInfo.environment
         guard let site = env["FOLIO_SITE_URL"], let mailpit = env["FOLIO_EXPLORATION_MAILPIT_URL"] else {
@@ -87,6 +243,7 @@ final class ReadingTests: XCTestCase {
         app.launch()
 
         func openWorld() {
+            app.tabBars.buttons["作品"].tap()
             let world = app.buttons["world-cowboy-bebop-tv"]
             reveal(world, app)
             world.tap()
@@ -124,14 +281,14 @@ final class ReadingTests: XCTestCase {
             return
         }
         let world = app.navigationBars["星际牛仔"]
-        app.navigationBars["探索星际牛仔"].buttons.firstMatch.tap()
+        app.navigationBars["聊聊《星际牛仔》"].buttons.firstMatch.tap()
         XCTAssertTrue(world.waitForExistence(timeout: 12))
         XCTAssertTrue(composer.waitForExistence(timeout: 12))
         XCTAssertEqual(composers.count, 1)
         let question = "Where do Asimov and Katerina meet the buyer? Include the scene reference."
         composer.tap()
         composer.typeText(question)
-        app.buttons["提问"].tap()
+        app.buttons["发送"].tap()
         let answer = app.descendants(matching: .any)["exploration-latest-answer"].firstMatch
         XCTAssertTrue(answer.waitForExistence(timeout: 180))
         XCTAssertTrue(world.exists, "Submitting from the reading page retains the work")
@@ -155,7 +312,7 @@ final class ReadingTests: XCTestCase {
         let followup = "What are Asimov and Katerina trying to sell in this scene?"
         composer.tap()
         composer.typeText(followup)
-        app.buttons["提问"].tap()
+        app.buttons["发送"].tap()
         XCTAssertTrue(app.staticTexts[followup].waitForExistence(timeout: 15))
         XCTAssertTrue(answer.waitForExistence(timeout: 180))
         XCTAssertTrue(scenePage.exists, "Submitting a follow-up retains the reading scene")

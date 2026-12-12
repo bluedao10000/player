@@ -105,3 +105,74 @@ final class WeeklyRoleplayTests: XCTestCase {
         XCTAssertNotNil(scheduled.airingDate)
     }
 }
+
+final class DiscoveryCatalogTests: XCTestCase {
+    private func catalog() throws -> Catalog {
+        let data = Data(#"""
+            {"items":[
+              {"slug":"undated","title":"无年代作品","edition":"试读","intro":"","href":"/work/undated"},
+              {"slug":"classic","title":"旧城纪事","edition":"1998 · TV","intro":"阿汐来访，守桥人出门。","href":"/work/classic",
+                "characters":[
+                  {"slug":"keeper","title":"守桥人","subtitle":"守夜人","href":"/work/classic/character/keeper"},
+                  {"slug":"xi","title":"阿汐","subtitle":"旅人","href":"/work/classic/character/xi"}
+                ],
+                "chapters":[{"slug":"chapter-1","title":"钟楼","subtitle":"卷首","href":"/work/classic/chapter/chapter-1"}]},
+              {"slug":"original","title":"港口故事","edition":"原创短篇集 · 小港","intro":"","href":"/work/original"},
+              {"slug":"recent","title":"夜航","edition":"2025 TV","intro":"","href":"/work/recent",
+                "characters":[{"slug":"xi","title":"阿汐","subtitle":"飞行员","href":"/work/recent/character/xi"}]},
+              {"slug":"lead","title":"信号灯","edition":"2026 TV","intro":"","href":"/work/lead"},
+              {"slug":"same-year","title":"第二条航线","edition":"2025 TV","intro":"","href":"/work/same-year"}
+            ]}
+            """#.utf8)
+        return try JSONDecoder().decode(Catalog.self, from: data)
+    }
+
+    func testDiscoverFeaturedUsesLatestYearAndOriginalEditorialOrder() throws {
+        let catalog = try catalog()
+        XCTAssertEqual(catalog.featuredWorks.map(\.slug), ["lead", "classic", "original"])
+        XCTAssertEqual(catalog.orderedWorks.map(\.slug), ["lead", "recent", "same-year", "classic", "undated", "original"])
+        XCTAssertEqual(catalog.matchingWorks("").map(\.slug), catalog.items.map(\.slug))
+    }
+
+    func testDirectorySearchScopesEntriesByWorkAndUsesTheirLabels() throws {
+        let catalog = try catalog()
+        XCTAssertEqual(catalog.matchingWorks("  2025  ").map(\.slug), ["recent", "same-year"])
+        XCTAssertEqual(catalog.entryGroups(.character, query: "", work: "classic").first?.entries.map(\.slug),
+            ["xi", "keeper"])
+        let people = catalog.entryGroups(.character, query: "阿汐", work: nil)
+        XCTAssertEqual(people.map(\.work.slug), ["recent", "classic"])
+        XCTAssertEqual(catalog.entryGroups(.character, query: "守夜人", work: "classic").first?.entries.first?.slug,
+            "keeper")
+        XCTAssertTrue(catalog.entryGroups(.character, query: "守夜人", work: "recent").isEmpty)
+        XCTAssertEqual(catalog.entryGroups(.chapter, query: "卷首", work: "classic").first?.entries.first?.slug,
+            "chapter-1")
+    }
+
+    func testAgentPrefersAiredEpisodeThenFeaturedWorkThenCatalog() throws {
+        let catalog = try catalog()
+        let scheduled = WeeklyEpisode(work: "recent", chapter: "episode-3", workName: "夜航",
+            status: "scheduled", episode: 3, airedAt: nil)
+        let aired = WeeklyEpisode(work: "classic", chapter: "chapter-1", workName: "旧城纪事",
+            status: "aired", episode: 1, airedAt: nil)
+        XCTAssertEqual(HomeAgentEntry(episodes: [scheduled, aired], catalog: catalog).page,
+            .episodeRoleplay("classic", "chapter-1", "旧城纪事"))
+        XCTAssertEqual(HomeAgentEntry(episodes: [scheduled], catalog: catalog).page,
+            .exploration(.init(work: "lead", title: "信号灯", edition: "2026 TV")))
+        XCTAssertNil(HomeAgentEntry(episodes: [scheduled], catalog: nil).page)
+    }
+
+    func testWeeklyRefreshChecksAgeAndCrossingAScheduledAirtime() throws {
+        let episode = WeeklyEpisode(work: "classic", chapter: "episode-2", workName: "旧城纪事",
+            status: "scheduled", episode: 2, airedAt: "2026-12-12T08:00:00Z")
+        let instant = try XCTUnwrap(episode.airingDate)
+        let last = instant.addingTimeInterval(-20)
+        XCTAssertTrue(WeeklyRefresh.isDue(lastCheck: nil, episodes: [], now: instant))
+        XCTAssertFalse(WeeklyRefresh.isDue(lastCheck: last, episodes: [episode],
+            now: instant.addingTimeInterval(-1)))
+        XCTAssertTrue(WeeklyRefresh.isDue(lastCheck: last, episodes: [episode], now: instant))
+        XCTAssertFalse(WeeklyRefresh.isDue(lastCheck: instant, episodes: [episode],
+            now: instant.addingTimeInterval(299)))
+        XCTAssertTrue(WeeklyRefresh.isDue(lastCheck: instant, episodes: [episode],
+            now: instant.addingTimeInterval(300)))
+    }
+}

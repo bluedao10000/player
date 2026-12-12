@@ -12,7 +12,9 @@
 		1B12B91C7248F1046EFBA3C0 /* ReadingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5EAF04D3AB2A4745EB48670 /* ReadingTests.swift */; };
 		1CEEBA87D9B1FD74B9E99684 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D378327B31A8324EE2B462B /* Components.swift */; };
 		2048E756670016ECE095CEE6 /* Exploration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B42A0272A5143BCF214B52 /* Exploration.swift */; };
+		2B89B6E62977D7D2F623DF52 /* Directory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA8722F8217159BE7723D1A /* Directory.swift */; };
 		2EEB21A0EDCD59CD7F5148C1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FF5A25401FB25E808D3F3ADC /* Assets.xcassets */; };
+		33B31327128A1C0216547725 /* Discovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9642954F203D6F16046E1142 /* Discovery.swift */; };
 		359D7243E233849A52F62721 /* Membership.swift in Sources */ = {isa = PBXBuildFile; fileRef = E795F24191893772013783B7 /* Membership.swift */; };
 		3A51233CD633E89BF79106FA /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 342F5C7BCFEF7DBD66F033A2 /* libsqlite3.tbd */; };
 		52D9503D4E2D489CDAA2ADF1 /* Reading.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC30C9917CBF4145AEFC5BEE /* Reading.swift */; };
@@ -21,6 +23,7 @@
 		9632B70D79D87A8162CF020E /* ReaderAccount.swift in Sources */ = {isa = PBXBuildFile; fileRef = B18EBE3D26BE77D670B3A41C /* ReaderAccount.swift */; };
 		A6EBF5360BFD06BE853707BF /* MembershipTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0FBD77A55D49ADB8BA4F9B5 /* MembershipTests.swift */; };
 		AA8652E0D07F9E5A664242C5 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0CDB96325EF61173A93ACC /* libz.tbd */; };
+		AECDFAC478432863360759A2 /* EpisodeRoleplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5E1FD1E432B1E5B4A5DC982 /* EpisodeRoleplay.swift */; };
 		BB4D9C0BD73A5117827D0C9F /* ReaderLogin.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4D654DA3EDFFDC188CC0A88 /* ReaderLogin.swift */; };
 		D76D894793F242D5B56BAF42 /* Folio.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 2EB35E9BAC275A820B1BE084 /* Folio.storekit */; };
 		E72489A5C0CE75E353173EBB /* WechatOpenSDK in Frameworks */ = {isa = PBXBuildFile; productRef = 67A014080668CF905A34C510 /* WechatOpenSDK */; };
@@ -55,7 +58,10 @@
 		5D378327B31A8324EE2B462B /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		671F5AB844D288182C93D3C2 /* ReadingUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ReadingUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7C335FCE0B6B9E97D525AB4C /* libc++.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = "libc++.tbd"; path = "usr/lib/libc++.tbd"; sourceTree = SDKROOT; };
+		7CA8722F8217159BE7723D1A /* Directory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Directory.swift; sourceTree = "<group>"; };
+		9642954F203D6F16046E1142 /* Discovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Discovery.swift; sourceTree = "<group>"; };
 		9D93BF5D61B038B2C6E14685 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A5E1FD1E432B1E5B4A5DC982 /* EpisodeRoleplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeRoleplay.swift; sourceTree = "<group>"; };
 		AA0CDB96325EF61173A93ACC /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
 		B18EBE3D26BE77D670B3A41C /* ReaderAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReaderAccount.swift; sourceTree = "<group>"; };
 		B2DF07C6EBCA457B2F65E531 /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
@@ -152,6 +158,9 @@
 			children = (
 				FF5A25401FB25E808D3F3ADC /* Assets.xcassets */,
 				5D378327B31A8324EE2B462B /* Components.swift */,
+				7CA8722F8217159BE7723D1A /* Directory.swift */,
+				9642954F203D6F16046E1142 /* Discovery.swift */,
+				A5E1FD1E432B1E5B4A5DC982 /* EpisodeRoleplay.swift */,
 				19B42A0272A5143BCF214B52 /* Exploration.swift */,
 				EF4BE4C529054EEF9BFBEC45 /* FolioApp.swift */,
 				EC3E40B5A83DC085DB73E720 /* Library.swift */,
@@ -348,6 +357,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				1CEEBA87D9B1FD74B9E99684 /* Components.swift in Sources */,
+				2B89B6E62977D7D2F623DF52 /* Directory.swift in Sources */,
+				33B31327128A1C0216547725 /* Discovery.swift in Sources */,
+				AECDFAC478432863360759A2 /* EpisodeRoleplay.swift in Sources */,
 				2048E756670016ECE095CEE6 /* Exploration.swift in Sources */,
 				09DC8B1DFB1FEEED9E62D47A /* FolioApp.swift in Sources */,
 				0AD0723E1ABB0B8A2855AEE1 /* Library.swift in Sources */,
