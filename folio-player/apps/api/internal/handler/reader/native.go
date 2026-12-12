@@ -142,7 +142,7 @@ func (s service) finishNative(c *gin.Context, identify func(pgx.Tx, string) (str
 		if e != nil || owner != "" {
 			return e
 		}
-		token, e = loginSession(c, tx, id)
+		token, e = newSession(ctx, tx, id)
 		return e
 	})
 	var pgerr *pgconn.PgError

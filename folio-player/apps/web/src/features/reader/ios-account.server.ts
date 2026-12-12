@@ -3,28 +3,18 @@ import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
 import { readBody } from '../../lib/request-body.server'
 
 const gets = ['state', 'membership', 'native/challenge', 'weekly-watches', 'weekly-follows']
-const posts = ['guest/session', 'code', 'verify', 'logout', 'email/link', 'bookmark', 'progress', 'merge', 'native/apple', 'native/wechat',
+const posts = ['code', 'verify', 'logout', 'email/link', 'bookmark', 'progress', 'merge', 'native/apple', 'native/wechat',
   'weekly-follows', 'native/link/apple', 'native/link/wechat', 'native/store/receipt', 'native/store/notifications', 'native/account/delete']
 
-export async function iosAccountRequest(request: Request, path: string, clientIP?: string) {
+export async function iosAccountRequest(request: Request, path: string) {
   const headers = {'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex', 'Content-Type': 'application/json'}
   const post = request.method === 'POST'
   if (!post && request.method !== 'GET') return new Response(null, {status: 405, headers})
   const roleplay = roleplayRequest(path, post)
   const authorization = request.headers.get('authorization')
   if ((path === 'weekly-follows' || roleplay === 'account') && !/^Bearer [a-f0-9]{64}$/i.test(authorization ?? '')) return new Response(null, {status: 401, headers})
-  const exploration = explorationRequestAllowed(path, post)
-  if (!roleplay && !exploration && !(post ? posts : gets).includes(path)) return new Response(null, {status: 404, headers})
+  if (!roleplay && !explorationRequestAllowed(path, post) && !(post ? posts : gets).includes(path)) return new Response(null, {status: 404, headers})
   if (post && request.headers.get('content-type')?.split(';')[0] !== 'application/json') return new Response(null,{status:415, headers})
-  // Native clients store the grant in Keychain. Never derive identity from web cookies
-  // or accept an IP from the caller. An account credential always takes precedence.
-  const provision = path === 'guest/session'
-  const chat = roleplay === 'reader' || roleplay === 'turn' ||
-    (exploration && !/^exploration\/[^/]+\/branches/.test(path))
-  const login = post && ['verify', 'native/apple', 'native/wechat'].includes(path)
-  const token = request.headers.get('x-guest-token')
-  const guest = !authorization && (chat || login || provision) && token && /^[a-f0-9]{64}$/.test(token)
-    ? token : undefined
   let body: string | undefined
   try { if (post) body = await readBody(request, path === 'merge' ? 512*1024 : 128*1024) }
   catch { return new Response(null, {status:413, headers}) }
@@ -33,10 +23,7 @@ export async function iosAccountRequest(request: Request, path: string, clientIP
     if (path === 'weekly-watches') url.search = new URL(request.url).search
     const r = await fetch(url, {
       method: request.method, redirect:'error', headers: {'Content-Type': 'application/json',
-              Authorization: authorization ?? '', 'X-Reader-ID': request.headers.get('x-reader-id') ?? '',
-        ...(guest ? { 'X-Guest-Token': guest } : {}),
-        ...(clientIP && (provision || (guest && chat && post)) ? { 'X-Guest-IP': clientIP } : {}),
-      },
+      Authorization: authorization ?? '', 'X-Reader-ID': request.headers.get('x-reader-id') ?? ''},
       body, signal: AbortSignal.timeout(roleplay === 'turn' ? 40000 : 15000),
     })
     return new Response(r.body,{status:r.status, headers})
