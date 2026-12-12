@@ -26,6 +26,9 @@ export type ComposerStarter = {
 export type ComposerContext = {
   scope: string
   title: string
+  options?: { value: string; label: string }[]
+  value?: string
+  onSelect?: (value: string) => void
   status?: string
   turnCount?: number
   onJumpToThread?: () => void
@@ -270,7 +273,12 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
               )}
 
               {context && (
-                hasStarters ? (
+                context.options && context.options.length > 1 ? (
+                  <select className="chat-scope-select" aria-label="聊天范围" value={context.value}
+                    onFocus={() => setMenuOpen(false)} onChange={event => context.onSelect?.(event.target.value)}>
+                    {context.options.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}
+                  </select>
+                ) : hasStarters && !context.options ? (
                   <button
                     type="button"
                     className="chat-scope-trigger"

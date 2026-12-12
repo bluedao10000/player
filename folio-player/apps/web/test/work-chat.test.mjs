@@ -53,7 +53,7 @@ test('SSR uses the same workspace for curated, original, series and film edition
     characters: [{ slug: 'naruto', name: '鸣人', href: '/work/naruto-tv-2002/character/naruto' }], scenes: [] }
   const html = renderToStaticMarkup(createElement(WorkPage, { ...model, search: '?explore=1' }))
   assert.equal(html.match(/<textarea\b/g)?.length, 1)
-  assert.doesNotMatch(html, /class="wc-shortcuts"/)
+  assert.match(html, /class="wc-shortcuts"/)
   assert.ok(html.includes('href="/work/naruto-tv-2002/chapter/enter-naruto?explore=1"'))
   assert.ok(html.includes('href="/work/naruto-tv-2002/character/naruto?explore=1"'))
   for (const overview of [bebop.overview, tide.overview, { ...model, work: { ...model.work, slug: 'another', format: 'film' } }]) {
@@ -86,7 +86,7 @@ test('the composer follows work topics and the actual published episode ranges',
   ] }
   const html = renderToStaticMarkup(createElement(WorkPage, { ...model, search: '?explore=1' }))
   assert.match(html, /可聊第 1、3–4 集/)
-  for (const q of workTopics) assert.ok(html.indexOf(q) > html.indexOf('<textarea'))
+  for (const q of workTopics) assert.ok(html.includes(q) && html.indexOf(q) < html.indexOf('<textarea'))
   assert.deepEqual(companionTopics('work', model.work, { companion_topics: ['别串题？'] }), workTopics)
   assert.equal(scopeOf(model), '可聊第 1、3–4 集')
 })
@@ -132,7 +132,8 @@ test('incomplete world fixtures have no composer; published empty worlds can ask
   const markup = renderToStaticMarkup(createElement(WorkPage, { ...published, search: '?explore=1' }))
   assert.equal((markup.match(/<textarea\b/g) ?? []).length, 1)
   assert.match(markup, /拆解剧情和伏笔、聊角色关系，或指定一个角色来段同人对话/)
-  assert.doesNotMatch(markup, /aria-label="快捷提问"|可聊 0 篇/)
+  assert.match(markup, /aria-label="快捷提问"/)
+  assert.doesNotMatch(markup, /可聊 0 篇/)
   const invalid = { ...published, work: { ...published.work, slug: 'missing/edition' } }
   assert.doesNotMatch(renderToStaticMarkup(createElement(WorkPage, { ...invalid, search: '?explore=1' })), /<textarea\b/)
   assert.equal(globalThis.fetch.mock.callCount(), 0)
@@ -253,7 +254,7 @@ test('the selected scene offers only questions about this scene and the overview
   const world = bebop.overview, chapter = { ...world.storylines[0].chapters[0], companion_topics: ['酒吧里那瓶药为什么重要？'] }, scene = world.scenes[0]
   const html = renderToStaticMarkup(createElement(WorkChat, { world, chapter, scene, turns: [], signedIn: true,
     linkTo: href => href, loading: false, controls: { draft: '', mode: 'ready' } }))
-  const welcome = html.match(/class="wc-welcome">([\s\S]*?)<\/div>/)[1]
+  const welcome = html.match(/class="wc-welcome">([\s\S]*?)<\/h2>/)[1]
   const shortcuts = html.match(/<nav class="wc-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)[1]
   assert.ok(welcome.includes(scene.title))
   assert.match(shortcuts, /酒吧里那瓶药为什么重要/)
@@ -337,4 +338,20 @@ test('local-only citations avoid duplicate inspect buttons and hide the topic st
   assert.equal(formatted[0].displayTitle, '第 1 集 · 帮我顺一下这集的前因后果')
   assert.equal(formatted[1].displayTitle, '第 1 集 · 帮我顺一下这集的前因后果（2）')
   assert.equal(formatted[2].displayTitle, '新对话')
+})
+
+test('starter topics prefer unique editorial questions and fill the remaining categories for each scope', async () => {
+  const { starterTopics } = await vite.ssrLoadModule('/src/features/worlds/work-chat-data.ts')
+  const work = { companion_topics: ['线索？', ' 线索!', '怎么看？'] }
+  const chapter = { companion_topics: ['角色对话？'] }
+  const workCards = starterTopics('work', work, chapter)
+  assert.deepEqual(workCards.slice(0, 2).map(({category, question}) => [category, question]),
+    [['伏笔', '线索？'], ['推荐', '怎么看？']])
+  for (const kind of ['work', 'chapter', 'scene']) {
+    const cards = starterTopics(kind, work, chapter)
+    assert.equal(cards.length, 4)
+    assert.equal(new Set(cards.map(card => card.question)).size, 4)
+    if (kind !== 'work') assert.equal(cards[0].category, '同人')
+    assert.deepEqual(starterTopics(kind, {}).map(card => card.category), ['伏笔', '人物', '走向', '同人'])
+  }
 })

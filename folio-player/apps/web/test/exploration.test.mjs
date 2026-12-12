@@ -36,7 +36,7 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
   const overview = { work, characters: [], storylines: [{ chapters: [chapter] }], scenes: [scene] }
   const story = renderToStaticMarkup(createElement(WorkPage, { ...overview, search: '?explore=1' }))
   assert.equal((story.match(/<textarea/g) ?? []).length, 1)
-  assert.ok(story.indexOf('<textarea') < story.indexOf('aria-label="快捷提问"'))
+  assert.ok(story.includes('aria-label="快捷提问"') && story.indexOf('aria-label="快捷提问"') < story.indexOf('<textarea'))
   assert.match(story, /<span>哪个动作最有意思？<\/span>/)
   assert.match(story, /placeholder="想聊哪段剧情，或者哪个角色？"/)
   assert.match(story, /新对话/)

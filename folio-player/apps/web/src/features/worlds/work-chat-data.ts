@@ -39,6 +39,38 @@ export function companionTopics(kind: ExplorationContextKind, work: { companion_
   return Array.isArray(topics) ? [...new Set(topics.filter(q => typeof q === 'string' && q.trim()))] : []
 }
 
+const starterKinds = [
+  { category: '伏笔', icon: 'book', match: /伏笔|暗示|线索|暗线/ },
+  { category: '人物', icon: 'people', match: /人物|角色|动机|关系|谁/ },
+  { category: '走向', icon: 'compass', match: /走向|后来|后续|接下来|结局/ },
+  { category: '同人', icon: 'spark', match: /同人|演绎|对话/ },
+] as const
+
+const templates = {
+  work: ['这部作品有哪些值得留意的伏笔？', '哪些角色关系牵动了主线？', '故事的转折点在哪里？', '挑一个角色，来段同人对话'],
+  chapter: ['这一集埋了哪些伏笔？', '这一集里谁的选择最关键？', '这一集会怎样影响后面的剧情？', '指定一个本集角色，来段同人对话'],
+  scene: ['这一幕里有哪些容易错过的线索？', '这一幕里的人物各有什么打算？', '这场戏怎样推动了剧情？', '让这幕里的角色再聊几句吧'],
+}
+
+export function starterTopics(kind: ExplorationContextKind, work: Pick<WorldCard, 'companion_topics'>, chapter?: ChapterCard) {
+  type Starter = { category: string; icon: typeof starterKinds[number]['icon']; question: string }
+  const result: Starter[] = []
+  const seen = new Set<string>()
+  function add(question: string, metadata: Pick<Starter, 'category' | 'icon'>) {
+    const key = questionKey(question)
+    if (!key || seen.has(key) || result.length === 4) return
+    seen.add(key)
+    result.push({ category: metadata.category, icon: metadata.icon, question: question.trim() })
+  }
+  for (const question of companionTopics(kind, work, chapter)) {
+    const match = starterKinds[3].match.test(question) ? starterKinds[3] : starterKinds.find(item => item.match.test(question))
+    add(question, match ?? { category: '推荐', icon: 'spark' })
+  }
+  const missing = starterKinds.filter(item => !result.some(topic => topic.category === item.category))
+  for (const item of [...missing, ...starterKinds]) add(templates[kind][starterKinds.indexOf(item)], item)
+  return result
+}
+
 export function companionChapterLabel(work: WorldCard, chapter: ChapterCard) {
   return '正在聊' + (work.origin === 'original' ? chapter.title : chapterLabel(work, chapter) || chapter.title)
 }

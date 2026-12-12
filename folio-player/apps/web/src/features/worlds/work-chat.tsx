@@ -8,7 +8,7 @@ import { ReadingStatistics } from '../analytics/preferences'
 import { Layout } from '../post/design'
 import { Icon } from '../post/icons'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerControls } from './chat-composer'
-import { companionChapterLabel, companionTopics, readableChapters, scopeOf, storyOpening } from './work-chat-data'
+import { companionChapterLabel, starterTopics, readableChapters, scopeOf, storyOpening } from './work-chat-data'
 import { AnswerContent, CitedWebPages, LocalCitations, OutcomeAction, ResearchPanel } from './answer-research'
 import { AnswerProcess } from './answer-process'
 import { AnswerGallery } from './answer-gallery'
@@ -59,19 +59,28 @@ export function WorkChat({
   const orderedChapters = readableChapters(world)
   const readerPosition = explorationPosition(position?.chapter ?? chapter?.slug, position?.scene ?? scene?.slug,
     position?.contextKind ?? (scene ? 'scene' : lockChapter && chapter ? 'chapter' : 'work'))
-  const kind = readerPosition.contextKind ?? 'work'
+  const initialKind = readerPosition.contextKind ?? 'work'
   const opening = storyOpening(world, orderedChapters[0])
   const hasChapters = orderedChapters.length > 0
   const workOnly = !hasChapters && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(work.work_id) &&
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(work.slug)
   const [topicsOpen, setTopicsOpen] = useState(false)
   const [rightOpen, setRightOpen] = useState(true)
-  const suggestions = topicsReady ? companionTopics(kind, work, chapter) : []
+  const scopeKey = JSON.stringify([work.slug, sessionId, initialKind, readerPosition.chapter, readerPosition.scene])
+  const [selection, setSelection] = useState<{ key: string; kind: typeof initialKind }>()
+  const scopes = [
+    ...(scene && chapter && scene.chapter_slug === chapter.slug ? [{ kind: 'scene' as const, label: '这一幕', title: scene.title }] : []),
+    ...(chapter ? [{ kind: 'chapter' as const, label: '这一集', title: chapterLabel(work, chapter) || chapter.title }] : []),
+    ...(!lockChapter || !chapter ? [{ kind: 'work' as const, label: '全作', title: scopeOf(world) || work.title }] : []),
+  ]
+  const scope = scopes.find(item => item.kind === (selection?.key === scopeKey ? selection.kind : initialKind)) ?? scopes[0]
+  const kind = scope.kind
+  const target = explorationPosition(kind === 'work' ? '' : chapter?.slug, kind === 'scene' ? scene?.slug : '', kind)
+  const suggestions = topicsReady && (hasChapters || workOnly || turns.length) ? starterTopics(kind, work, chapter) : []
   const topicDockGroups = [{
-    id: kind,
-    title: kind === 'work' ? '聊这部' : '这一集',
-    items: suggestions.map(question => ({ id: question, label: question, icon: <Icon name="spark" size={13}/>,
-      payload: { question, target: readerPosition } })),
+    id: kind, title: scope.label,
+    items: suggestions.map(({ question, icon }) => ({ id: question, label: question, icon: <Icon name={icon} size={13}/>,
+      payload: { question, target } })),
   }]
   const optimistic = pending && !turns.some(turn => turn.id === pending.id) ? pending : undefined
   const hasMessages = Boolean(turns.length || optimistic)
@@ -85,17 +94,6 @@ export function WorkChat({
   const shell = useRef<HTMLDivElement>(null)
   const thread = useRef<HTMLDivElement>(null)
   const form = useRef<HTMLFormElement>(null)
-  const openingTop = useRef<number | undefined>(undefined)
-  useLayoutEffect(() => {
-    const top = openingTop.current
-    if (!hasMessages || top === undefined || !form.current) return
-    openingTop.current = undefined
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const offset = top - form.current.getBoundingClientRect().top
-    const motion = form.current.animate([{ transform: `translateY(${offset}px)` }, { transform: 'translateY(0)' }],
-      { duration: 280, easing: 'cubic-bezier(.22,1,.36,1)' })
-    return () => motion.cancel()
-  }, [hasMessages])
   const followEnd = useRef(true)
   const lastAnswer = turns.at(-1)
   const lastCompleted = latestCompletedExplorationTurn(turns)
@@ -215,16 +213,14 @@ export function WorkChat({
     return () => viewport.removeEventListener('resize', resize)
   }, [])
 
-  function ask(input: string, target?: ExplorationPosition) {
+  function ask(input: string, effectiveTarget = target) {
     const question = input.trim()
     if (!question || locked || question.length > questionLimit) return
-    const effectiveTarget = target ?? readerPosition
     if (!signedIn) {
       try { sessionStorage.setItem(draftKey, question) } catch { /* Login still works. */ }
       location.assign(loginHref(effectiveTarget))
       return
     }
-    if (!hasMessages) openingTop.current = form.current?.getBoundingClientRect().top
     send(question, effectiveTarget)
   }
 
@@ -238,6 +234,9 @@ export function WorkChat({
   }) + '#current-scene' : work.href
   const info = <WorkInfo world={world} chapterSlug={chapter?.slug} toStory={toStory} linkTo={linkTo} />
   const firstChapter = orderedChapters[0]
+  const openingChapter = chapter ?? firstChapter
+  const artwork = scene?.image || openingChapter?.image || work.hero_asset_key
+  const availableScope = scopeOf(world)
   const clues = <StoryClues world={world} chapter={chapter ?? firstChapter} scene={scene} scenePage={scenePage}
     openingCharacters={opening.characterSlugs} overviewHref={overviewHref} linkTo={linkTo}/>
   const sources = panelTurn && <ResearchPanel key={panelTurn.id} turn={panelTurn} linkTo={linkTo}/>
@@ -342,7 +341,7 @@ export function WorkChat({
                             data-menu-row
                             disabled={locked}
                             style={{ animationDelay: `${index * 80}ms` }}
-                            onClick={() => ask(q, readerPosition)}
+                            onClick={() => ask(q)}
                           >
                             <svg className="wc-follow-return" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M9 10l-5 5 5 5" />
@@ -370,17 +369,33 @@ export function WorkChat({
         {creative}
       </div>}
 
-      <div className="wc-entry">
-        {!hasMessages && <div className="wc-welcome">
-          {scene?.image && <ResponsiveArtwork className="wc-scene-thumb" reference={scene.image}
-            sizes="(max-width: 940px) min(94vw, 740px), min(62vw, 740px)" width={740} height={240} alt={scene.image_caption || scene.title}/>}
+      {!hasMessages && <div className="wc-opening">
+        <div className="wc-welcome">
+          {artwork ? <ResponsiveArtwork className="wc-scene-thumb" reference={artwork}
+            sizes="(max-width: 940px) min(94vw, 740px), min(62vw, 740px)" width={740} height={240} alt={scene?.image ? scene.image_caption || scene.title : openingChapter?.image ? openingChapter.image_caption || openingChapter.title : work.title}/> : <span className="wc-scene-thumb wc-placeholder" aria-hidden="true"/>}
           <div className="wc-welcome-copy">
-            {scene && <small>{[chapter && chapterLabel(work, chapter), scene.place].filter(Boolean).join(' · ')}</small>}
+            <div className="wc-meta">
+              {openingChapter && chapterLabel(work, openingChapter) && <span>{chapterLabel(work, openingChapter)}</span>}
+              {scene?.place && <span>{scene.place}</span>}
+              {availableScope && <span className="wc-range">{availableScope}</span>}
+            </div>
             <h2>{scene?.title || chapter?.title || opening.title}</h2>
             <p>{scene ? '可以拆解这幕戏、聊人物动机，也可以指定这幕里的角色来一段同人对话。' : workOnly ? '可以一起拆解剧情和伏笔、聊角色关系，或指定一个角色来段同人对话。' : chapter?.intro || opening.text}</p>
           </div>
-        </div>}
+        </div>
 
+        {suggestions.length > 0 && <nav className="wc-shortcuts" aria-label="快捷提问">
+          <h3>从这里聊起</h3>
+          <div className="wc-starter-grid">
+            {suggestions.map(({ category, icon, question }) => <button type="button" key={question} disabled={locked} onClick={() => ask(question)}>
+              <small><Icon name={icon} size={14}/>{category}</small>
+              <span>{question}</span>
+            </button>)}
+          </div>
+        </nav>}
+      </div>}
+
+      <div className="wc-entry">
         {hasMessages && suggestions.length > 0 && (
           <TopicDock
             groups={topicDockGroups}
@@ -394,29 +409,16 @@ export function WorkChat({
         )}
 
         {(turns.length > 0 || hasChapters || workOnly) && <ChatComposer ref={form} controls={controls} send={ask}
+          context={{ scope: scope.label, title: scope.title, options: scopes.map(item => ({ value: item.kind, label: item.label + ' · ' + item.title })),
+            value: kind, onSelect: value => {
+              const next = scopes.find(item => item.kind === value)
+              if (next) setSelection({ key: scopeKey, kind: next.kind })
+            } }}
+          starters={suggestions.map(({ category, icon, question }) => ({ label: category, icon, prompt: question }))}
           label={`关于《${work.title}》的问题`} placeholder={hasMessages ? '接着聊点什么…' : workOnly ? '关于这部作品，你想聊什么？' : '想聊哪段剧情，或者哪个角色？'}>
           {hasMessages && suggestions.length > 0 && <button type="button" data-topic-dock-trigger className="wc-browse" aria-expanded={topicsOpen} onClick={() => setTopicsOpen(open => !open)}><Icon name="book" size={15}/>挑个话题</button>}
           {!signedIn && !loading && <small>登录后就能保存对话，下次接着聊。</small>}
         </ChatComposer>}
-        {!hasMessages && suggestions.length > 0 && (
-          <nav className="wc-shortcuts" aria-label="快捷提问">
-            <GlideMenu className="wc-shortcuts-nav" rowSelector="button[data-menu-row]">
-              {suggestions.map((q, idx) => (
-                <button
-                  type="button"
-                  key={q}
-                  data-menu-row
-                  disabled={locked}
-                  style={{ animationDelay: `${idx * 60}ms` }}
-                  onClick={() => ask(q)}
-                >
-                  <Icon name="spark" size={15}/>
-                  <span>{q}</span>
-                </button>
-              ))}
-            </GlideMenu>
-          </nav>
-        )}
       </div>
     </section>
 

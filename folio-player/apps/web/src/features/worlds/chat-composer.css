@@ -1,4 +1,6 @@
 .chat-composer {
+  --wc-line: #20283f;
+  --wc-line-2: #2b3452;
   width: 100%;
 }
 
@@ -14,28 +16,26 @@
   flex-direction: column;
   gap: 8px;
   padding: 12px 12px 10px 14px;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(22px) saturate(135%);
-  -webkit-backdrop-filter: blur(22px) saturate(135%);
-  box-shadow:
-    0 0 0 1px var(--line) inset,
-    0 2px 6px color-mix(in srgb, var(--shadow-color) 28%, transparent),
-    0 14px 36px color-mix(in srgb, var(--shadow-color) 48%, transparent);
-  transition:
-    border-color 160ms ease,
-    box-shadow 180ms ease,
-    background-color 160ms ease;
+  border: 1px solid var(--wc-line-2);
+  border-radius: var(--r-window);
+  background: var(--surface);
 }
 
 .chat-inputbox:focus-within {
-  border-color: var(--accent-line);
-  background: color-mix(in srgb, var(--raised) 96%, transparent);
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent) inset,
-    0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent),
-    0 18px 44px color-mix(in srgb, var(--shadow-color) 62%, transparent);
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px var(--sky-tint);
+}
+
+.chat-scope-select {
+  min-width: 0;
+  max-width: 100%;
+  height: 30px;
+  padding-inline: 6px;
+  border: 1px solid var(--wc-line-2);
+  border-radius: var(--r-control);
+  background: var(--raised);
+  color: var(--muted);
+  font: 500 12px var(--font);
 }
 
 .chat-inputbox textarea {
@@ -96,7 +96,7 @@
 
 .chat-composer button:focus-visible,
 .chat-composer a:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--sky);
   outline-offset: 2px;
 }
 
@@ -105,7 +105,7 @@
   width: 30px;
   height: 30px;
   flex: none;
-  border-radius: 9px;
+  border-radius: var(--r-control);
   color: var(--muted);
   transition:
     background-color 150ms ease,
@@ -135,7 +135,7 @@
   height: 30px;
   max-width: min(52vw, 310px);
   padding: 0 9px;
-  border-radius: 9px;
+  border-radius: var(--r-control);
   color: var(--muted);
   font-size: 12.5px;
   font-weight: 500;
@@ -152,7 +152,7 @@ button.chat-scope-trigger:hover {
 .chat-scope-kind {
   flex: none;
   padding: 1px 6px;
-  border-radius: 6px;
+  border-radius: var(--r-chip);
   background: var(--sky-tint);
   color: var(--sky);
   font-size: 11px;
@@ -172,7 +172,7 @@ button.chat-scope-trigger:hover {
   gap: 4px;
   height: 28px;
   padding: 0 9px;
-  border-radius: 8px;
+  border-radius: var(--r-control);
   color: var(--dim);
   font-size: 12px;
   text-decoration: none;
@@ -198,8 +198,8 @@ button.chat-scope-trigger:hover {
   width: 32px;
   height: 32px;
   flex: none;
-  border-radius: 10px;
-  background: var(--hover);
+  border-radius: var(--r-small);
+  background: var(--raised);
   color: var(--dim);
   transition:
     background-color 150ms ease,
@@ -211,7 +211,6 @@ button.chat-scope-trigger:hover {
 .chat-composer .chat-send[data-ready='true'] {
   background: var(--accent);
   color: var(--on-accent);
-  box-shadow: 0 2px 10px var(--accent-tint);
 }
 
 .chat-composer .chat-send[data-ready='true']:hover {
@@ -219,13 +218,12 @@ button.chat-scope-trigger:hover {
 }
 
 .chat-composer .chat-send[data-state='running'] {
-  background: var(--accent-tint);
-  color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent-line) inset;
+  background: var(--text);
+  color: var(--page);
 }
 
 .chat-composer .chat-send[data-state='running']:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  background: var(--muted);
 }
 
 .chat-composer .chat-send:disabled {
@@ -250,8 +248,8 @@ button.chat-scope-trigger:hover {
 .chat-spinner {
   width: 14px;
   height: 14px;
-  border: 2px solid var(--accent-line);
-  border-top-color: var(--accent);
+  border: 2px solid var(--wc-line-2);
+  border-top-color: var(--sky);
   border-radius: 50%;
   animation: chat-spin 700ms linear infinite;
 }
@@ -264,13 +262,13 @@ button.chat-scope-trigger:hover {
   bottom: calc(100% + 10px);
   z-index: 30;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 18px;
+  border: 1px solid var(--wc-line);
+  border-radius: var(--r-window);
   background: color-mix(in srgb, var(--surface) 96%, transparent);
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
   box-shadow:
-    0 0 0 1px var(--line) inset,
+    0 0 0 1px var(--wc-line) inset,
     0 16px 44px color-mix(in srgb, var(--shadow-color) 62%, transparent);
   transform-origin: bottom center;
 }
@@ -283,7 +281,7 @@ button.chat-scope-trigger:hover {
 .chat-tray-links {
   display: grid;
   padding: 6px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--wc-line);
 }
 
 .chat-tray-row {
@@ -295,7 +293,7 @@ button.chat-scope-trigger:hover {
   width: 100%;
   min-height: 40px;
   padding: 8px 10px;
-  border-radius: 11px;
+  border-radius: var(--r-small);
   text-align: left;
   color: var(--text);
   text-decoration: none;
@@ -313,7 +311,7 @@ button.chat-scope-trigger:hover {
   width: 24px;
   height: 24px;
   flex: none;
-  color: var(--accent);
+  color: var(--sky);
 }
 
 .chat-tray-copy {
@@ -350,7 +348,7 @@ button.chat-scope-trigger:hover {
 .chat-tray-row:hover .chat-tray-arrow,
 .chat-tray-row[data-active='true'] .chat-tray-arrow {
   opacity: 1;
-  color: var(--accent);
+  color: var(--sky);
   transform: translateX(2px);
 }
 
@@ -367,7 +365,7 @@ button.chat-scope-trigger:hover {
   justify-content: space-between;
   gap: 12px;
   padding: 8px 14px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--wc-line);
   background: color-mix(in srgb, var(--page) 45%, transparent);
   color: var(--dim);
   font-size: 11.5px;
@@ -387,8 +385,8 @@ button.chat-scope-trigger:hover {
   gap: 8px;
   margin-bottom: 8px;
   padding: 8px 12px;
-  border: 1px solid color-mix(in srgb, var(--danger) 25%, transparent);
-  border-radius: 12px;
+  border: 1px solid var(--wc-line-2);
+  border-radius: var(--r-small);
   background: color-mix(in srgb, var(--danger) 12%, var(--surface));
   color: var(--text);
   font-size: 13px;
@@ -401,7 +399,7 @@ button.chat-scope-trigger:hover {
 }
 
 .chat-notice button {
-  color: var(--accent);
+  color: var(--sky);
   font-size: 13px;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -426,7 +424,7 @@ button.chat-scope-trigger:hover {
 
 @media (max-width: 679px) {
   .chat-inputbox {
-    border-radius: 20px;
+    border-radius: var(--r-window);
     padding: 10px 10px 8px 12px;
   }
   .chat-inputbox textarea {
@@ -461,6 +459,10 @@ button.chat-scope-trigger:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .chat-composer *, .chat-composer *::before, .chat-composer *::after {
+    animation: none;
+    transition: none;
+  }
   .chat-shimmer {
     background: none;
     color: var(--muted);
