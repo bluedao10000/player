@@ -2,6 +2,7 @@ import { FieldText, ReaderLink } from '../global/reader-view'
 import { useMessages } from '../i18n/provider'
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react'
 import type { CharacterCard } from '@anime/shared/knowledge'
+import { CharacterAvatar } from './character-avatar'
 import { mentionCandidates } from './work-chat-data'
 import { Icon, type IconName } from '../post/icons'
 import { GlideMenu, PixelLoader, ShimmerText, useElapsedSeconds } from '../../components'
@@ -15,6 +16,7 @@ export type ComposerControls = {
   mode: 'ready' | 'unavailable' | 'sending' | 'running' | 'retry'
   busy: boolean
   error: string
+  creditsExhausted?: boolean
   retrySend: () => void
   edit: () => void
   reconnect: () => void
@@ -176,7 +178,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
             {choices.map((choice, i) => <button type="button" key={choice.person.slug + choice.fan}
               data-menu-row role="option" aria-selected={i === activeIndex} data-active={i === activeIndex || undefined}
               className="chat-tray-row" onMouseEnter={() => setActiveIndex(i)} onClick={() => choosePerson(choice)}>
-              {choice.fan ? copy('workChat.withFan', { name: choice.person.name }) : '@' + choice.person.name}
+              <CharacterAvatar {...choice.person} size={28}/>{choice.fan ? copy('workChat.withFan', { name: choice.person.name }) : '@' + choice.person.name}
             </button>)}
           </GlideMenu>
         </div>}
@@ -253,7 +255,7 @@ export function ChatComposer({ controls, send, label, placeholder, context, star
           <div className="chat-notice" role="status">
             <span>{error}</span>
             <span className="chat-notice-actions">
-              {mode === 'retry' ? (
+              {controls.creditsExhausted ? <><ReaderLink href="/me#membership">{copy('workChat.upgrade')}</ReaderLink><ReaderLink href="/me#balance">{copy('workChat.balance')}</ReaderLink></> : mode === 'retry' ? (
                 <>
                   <button type="button" onClick={retrySend}>{copy('composer.resendQuestion')}</button>
                   <button

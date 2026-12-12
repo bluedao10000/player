@@ -21,7 +21,7 @@ import {
   type ExplorationTurn,
 } from '@anime/shared/exploration'
 import type { ChapterCard, CharacterCard, SceneCard, WorldCard, WorldOverview } from '@anime/shared/knowledge'
-import { ReaderRequestError, refresh, request, useAccount } from '../reader/account'
+import { isCreditError, ReaderRequestError, refresh, request, useAccount } from '../reader/account'
 import { AnswerContent, CitedWebPages, OutcomeAction, ResearchPanel } from './answer-research'
 import { companionTopics } from './work-chat-data'
 import { AnswerProcess } from './answer-process'
@@ -120,6 +120,7 @@ function ExplorationPanel({
   const [draft, setDraft] = useState('')
   const [guestChat, setGuestChat] = useState(0)
   const [error, setError] = useState('')
+  const [creditsExhausted, setCreditsExhausted] = useState(false)
   const [connectionIssue, setConnectionIssue] = useState('')
   const [busy, setBusy] = useState(false)
   const [load, setLoad] = useState(0)
@@ -390,6 +391,7 @@ function ExplorationPanel({
     if (!readerId || mutation.current) return
     mutation.current = true
     setBusy(true)
+    setCreditsExhausted(false)
     setError('')
     try {
       const data: ExplorationSession = await request(explorationSessionUrl(path + suffix, pinnedSession.current), body, readerId)
@@ -399,7 +401,8 @@ function ExplorationPanel({
         setDraft('')
       }
     } catch (err) {
-      setError(readerError((err as Error), copy, 'status.unavailable'))
+      setCreditsExhausted(isCreditError(err))
+      setError(isCreditError(err) ? copy('workChat.creditError') : readerError(err, copy, 'status.unavailable'))
     } finally {
       mutation.current = false
       setBusy(false)
@@ -513,7 +516,7 @@ function ExplorationPanel({
   const creative = readerId && sessionId && session?.storyBranchesEnabled ? <StoryBranches key={readerId+'/'+sessionId} work={work.slug} session={sessionId} reader={readerId} turns={turns}/> : null
   const loading = accountPending || Boolean(readerId && !session)
   const controls: ComposerControls = {
-    draft, setDraft, busy,
+    draft, setDraft, busy, creditsExhausted: Boolean(error) && creditsExhausted,
     mode: running ? 'running' : attempt ? (error && !busy ? 'retry' : 'sending') : loading || busy ? 'unavailable' : 'ready',
     error: error || connectionIssue || (accountError ? copy('exploration.couldNotConnectToYourAccount') : ''),
     retrySend: () => attempt && void mutate('', attempt),

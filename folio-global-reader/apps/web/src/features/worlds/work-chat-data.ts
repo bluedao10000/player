@@ -155,3 +155,13 @@ export function storyOpening(world: WorldOverview, chapter = readableChapters(wo
   const text = chapter?.intro?.trim() || world.reader_intro?.premise?.trim() || world.work.intro?.trim() || ''
   return { title: chapter?.title || world.work.title, text, characterSlugs: mentionedCharacters(world, text) }
 }
+
+export function chatCast(people: CharacterCard[], scene: CharacterCard[], chapterNames: string[]) {
+  const bySlug = new Map(people.map(person => [person.slug, person]))
+  const result = new Map<string, CharacterCard>()
+  for (const person of [...scene, ...chapterNames.flatMap(slug => bySlug.get(slug) ?? []), ...people]) {
+    if (!result.has(person.slug)) result.set(person.slug, { ...person, portrait: person.portrait || bySlug.get(person.slug)?.portrait })
+    if (result.size === 8) break
+  }
+  return [...result.values()]
+}

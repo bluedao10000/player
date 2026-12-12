@@ -108,5 +108,5 @@ function ShareCanvas({ card }: { card: Card }) {
 export function AnswerShare(card: Card) {
   const { t } = useMessages()
   return <PreviewButton label={t('workChat.shareAnswer')} className="wc-regenerate" dialogLabel={t('workChat.shareCard')}
-    content={() => <ShareCanvas card={card}/>}>{t('workChat.share')}</PreviewButton>
+    content={() => <ShareCanvas card={card}/>}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg>{t('workChat.share')}</PreviewButton>
 }

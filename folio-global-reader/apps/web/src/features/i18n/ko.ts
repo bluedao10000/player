@@ -1,6 +1,10 @@
 import { defineCatalog, type Catalog } from './schema'
 
 export const ko = defineCatalog({
+  'workChat.upgrade': "계정 업그레이드",
+  'workChat.balance': "잔액 확인",
+  'workChat.creditError': "이번 결제 기간의 크레딧이 부족합니다.",
+  'workChat.portraitAlt': ({ name }) => `${name}`,
   'workChat.clue': "복선",
   'workChat.person': "인물",
   'workChat.plot': "전개",

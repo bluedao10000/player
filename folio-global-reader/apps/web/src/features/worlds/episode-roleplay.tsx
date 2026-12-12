@@ -1,9 +1,12 @@
+import { ReaderLink } from '../global/reader-view'
+import { CharacterAvatar } from './character-avatar'
+import type { CharacterCard } from '@anime/shared/knowledge'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useMessages } from '../i18n/provider'
 import { explorationResponseLocale } from '@anime/shared/exploration'
 import { createPortal } from 'react-dom'
 import { submitOnEnter } from './chat-composer'
-import { ReaderRequestError, request, useAccount } from '../reader/account'
+import { isCreditError, ReaderRequestError, request, useAccount } from '../reader/account'
 import './episode-roleplay.css'
 
 type Locale = 'zh' | 'en' | 'ja' | 'ko'
@@ -208,6 +211,7 @@ function EditorialNotes({ notes, copy }: { notes: Editorial; copy: typeof zh }) 
 
 export type RoleplayCatalog = { chapter: string; available: boolean; names: string[] }
 type ChatPlacement = {
+  people: CharacterCard[]
   displayName: (name: string) => string
   switcher: ReactNode
   dock: HTMLDivElement | null
@@ -264,7 +268,7 @@ function SceneChat({ current, copy, busy, onTurn, placement }: {
       {turns.filter(item => item.text || item.answer).map(item => <div key={item.id}>
         {item.text && <p><strong>{copy.reader}</strong>{' '}{item.text}</p>}
         {item.answer && <p lang={explorationResponseLocale(item.locale) ?? (item.locale === 'zh' ? 'zh-CN' : undefined)} className={placement && item.mode === 'acting' ? 'wc-fan-reply' : undefined}>
-          {placement && item.mode === 'acting' && <span className="wc-monogram">{Array.from(name || copy.fan)[0]}</span>}
+          {placement && item.mode === 'acting' && <CharacterAvatar name={name || copy.fan} portrait={placement.people.find(p => p.name === name)?.portrait} size={26}/>}
           <strong>{name ?? copy.fan}</strong>
           {placement && item.mode === 'acting' && <small>{t('workChat.fanTag')}</small>}{' '}<span className="wc-roleplay-text">{item.answer}</span></p>}
       </div>)}
@@ -296,7 +300,7 @@ function SceneChat({ current, copy, busy, onTurn, placement }: {
 
 function failure(error: unknown, copy: typeof zh) {
   if (!(error instanceof ReaderRequestError)) return copy.error
-  if (error.status === 402) return copy.credit
+  if (isCreditError(error)) return copy.credit
   if (error.status === 429) return copy.quota
   if (error.code === 'turn_in_progress') return copy.conflict
   if (error.code === 'revision_changed' || error.status === 404) return copy.revised
@@ -319,6 +323,8 @@ function EpisodeRoleplayPanel({ path, reader, locale, loginPath, isolated, place
   const [active, setActive] = useState<Session>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const { t } = useMessages()
+  const [creditsExhausted, setCreditsExhausted] = useState(false)
   const [signIn, setSignIn] = useState(false)
   const retries = useRef<{ key: string; id: string }>(undefined)
   const pending = useRef(false)
@@ -361,6 +367,7 @@ function EpisodeRoleplayPanel({ path, reader, locale, loginPath, isolated, place
         setActive(undefined)
         setData(undefined)
       } else {
+        setCreditsExhausted(isCreditError(err))
         setError(failure(err, copy))
       }
       return false
@@ -436,7 +443,7 @@ function EpisodeRoleplayPanel({ path, reader, locale, loginPath, isolated, place
         {!placement && data.editorial && <EditorialNotes notes={data.editorial} copy={copy} />}
       </>}
       {busy && <p role="status">{copy.busy}</p>}
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{error} {creditsExhausted && <><ReaderLink className="ui-btn" href="/me#membership">{t('workChat.upgrade')}</ReaderLink> <ReaderLink href="/me#balance">{t('workChat.balance')}</ReaderLink></>}</p>}
     </section>
   )
 }

@@ -130,6 +130,9 @@ export class ReaderRequestError extends Error {
     super(message)
   }
 }
+export function isCreditError(error: unknown) {
+  return error instanceof ReaderRequestError && (error.status === 402 || error.code === 'credits_exhausted')
+}
 export function readerError(
   error: unknown,
   t: ReturnType<typeof messagesFor>['t'],

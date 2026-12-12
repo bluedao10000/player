@@ -153,14 +153,14 @@ export function GlobalMembership({ readerId, onWalletChain }: {
   const showPay = selectedOrder && summary?.paymentAvailable && !completed && !recovered[selectedOrder.id] &&
     !selectedOrder.attempts?.length && Date.now() < Date.parse(selectedOrder.expires_at)
   const status = (value: ReceiptStatus) => t(receiptStatuses.includes(value) ? `web3.status.${value}` : 'web3.status.review')
-  return <section className="me-card me-membership web3-membership" aria-label={t('billing.membershipAndCredits')}>
+  return <section id="membership" className="me-card me-membership web3-membership" aria-label={t('billing.membershipAndCredits')}>
     <div className="me-card-head">
       <h2>{t('billing.membershipAndCredits')}</h2>
       {summary?.periodEnd && <span className="me-plan-badge" data-plan={summary.plan}>{planName[summary.plan]}</span>}
     </div>
     {!summary && <p role="status">{t('billing.loadingMembershipBenefits')}</p>}
     {period && <>
-      <CreditBalance period={period} timezone="UTC" showStart />
+      <div id="balance"><CreditBalance period={period} timezone="UTC" showStart /></div>
       <details className="me-drawer">
         <summary>{t('billing.creditActivityThisPeriod')}</summary>
         <CreditActivity period={period} timezone="UTC" />

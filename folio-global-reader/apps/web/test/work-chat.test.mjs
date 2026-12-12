@@ -563,3 +563,36 @@ test('English character chips respect word boundaries and each reader locale sup
   assert.equal(new Set(questions).size, 4)
   assert.match(questions[1], /scene/i)
 })
+
+test('chat cast leads with scene and episode characters, then fills eight unique published portraits', async () => {
+  const { chatCast } = await vite.ssrLoadModule('/src/features/worlds/work-chat-data.ts')
+  const people = Array.from({ length: 10 }, (_, i) => ({ slug: String(i), name: String(i), portrait: 'image-' + i }))
+  const result = chatCast(people, [{ slug: '7', name: '7' }], ['7', '9'])
+  assert.deepEqual(result.map(p => p.slug), ['7', '9', '0', '1', '2', '3', '4', '5'])
+  assert.equal(result[0].portrait, 'image-7')
+  assert.equal(chatCast(people.slice(0, 3), [], ['0']).length, 3)
+})
+
+test('credit errors link to membership and ordinary failures keep retry and edit actions', async () => {
+  const { isCreditError, ReaderRequestError } = await vite.ssrLoadModule('/src/features/reader/account.ts')
+  const { ChatComposer } = await vite.ssrLoadModule('/src/features/worlds/chat-composer.tsx')
+  function render(status) {
+    const creditsExhausted = isCreditError(new ReaderRequestError('error', status))
+    return renderToStaticMarkup(createElement(ChatComposer, { controls: { creditsExhausted, error: 'error', mode: 'retry', draft: '' } }))
+  }
+  assert.match(render(402), /href="\/me#membership">升级账号/)
+  assert.match(render(402), /href="\/me#balance">查看余额/)
+  assert.doesNotMatch(render(402), /重新发送|继续编辑/)
+  assert.match(render(503), /重新发送.*继续编辑/)
+})
+
+test('source titles prefer editorial titles, assertion labels, linked chapter or scene, then kind', async () => {
+  const { sourceTitle } = await vite.ssrLoadModule('/src/features/worlds/answer-research.tsx')
+  const chapter = { slug: 'locusts', href: '/work/example/chapter/locusts', title: '蝗 · 全剧第 49 话' }
+  const card = { kind: 'evidence', href: chapter.href + '#a', title: chapter.slug }
+  assert.match(renderToStaticMarkup(sourceTitle({ ...card, title: '收成的变化' }, [chapter])), /收成的变化/)
+  assert.equal(sourceTitle({ ...card, kind: 'assertion', assertionType: 'fact' }, [chapter]), '剧情片段')
+  assert.ok(renderToStaticMarkup(sourceTitle(card, [chapter])).includes(chapter.title))
+  assert.ok(renderToStaticMarkup(sourceTitle({ ...card, title: '' }, [], [chapter])).includes(chapter.title))
+  assert.equal(sourceTitle(card), '片段')
+})

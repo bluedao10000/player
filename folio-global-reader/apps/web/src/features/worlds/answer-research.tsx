@@ -1,3 +1,4 @@
+import { CharacterAvatar } from './character-avatar'
 import { FieldText, SourceText, ReaderLink } from '../global/reader-view'
 import type { PublishedLocale } from '../i18n/registry'
 import { messagesFor } from '../i18n/catalog'
@@ -74,19 +75,35 @@ function WebPreview({ card }: { card: ExplorationCard }) {
 
 
 
-type CitationProps = { card: ExplorationCard; number: number; linkTo: LinkTo }
-
-export function CitationPreview({ card, number, linkTo }: CitationProps) {
-  const { t: copy } = useMessages()
+type CitationLocation = { slug: string; title: string; href: string }
+function kindLabel(card: ExplorationCard, locale: PublishedLocale) {
+  const { t: copy } = messagesFor(locale)
   const localKinds: Record<string, string> = {
     character: copy('nav.characters'), person: copy('nav.characters'), scene: copy('research.scene'), relation: copy('research.relationship'),
     evidence: copy('research.passage'), chapter: copy('research.chapter'), work: copy('research.edition'),
   }
+  return assertionLabel(card, kind => copy(`labels.${kind}`)) ?? localKinds[card.kind] ?? copy(card.kind === 'web' ? 'workChat.web' : 'research.passage')
+}
+
+export function sourceTitle(card: ExplorationCard, chapters: CitationLocation[] = [], scenes: CitationLocation[] = [], locale: PublishedLocale = 'zh') {
+  const title = card.title?.trim()
+  const places = [...scenes, ...chapters]
+  const place = places.find(item => item.href === card.href?.split(/[?#]/)[0]) ?? places.find(item => item.slug === title)
+  if (title && (card.kind === 'web' || !/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(title))) return <SourceText>{title}</SourceText>
+  if (place && card.kind !== 'assertion') return <FieldText owner={place} field="title">{place.title}</FieldText>
+  return kindLabel(card, locale)
+}
+
+type CitationProps = { displayTitle?: ReactNode; card: ExplorationCard; number: number; linkTo: LinkTo }
+
+export function CitationPreview({ card, number, linkTo, displayTitle }: CitationProps) {
+  const { t: copy } = useMessages()
+  const { locale } = useReaderView()
   const link = citationLink(card, linkTo)
   if (!link) return null
   return <>
-    <small>{copy('workChat.source', { count: number })} · {assertionLabel(card, kind => copy(`labels.${kind}`)) ?? localKinds[card.kind] ?? (card.kind === 'web' ? copy('workChat.web') : copy('research.passage'))}</small>
-    <h3><SourceText>{card.title}</SourceText></h3>
+    <small>{copy('workChat.source', { count: number })} · {kindLabel(card, locale)}</small>
+    <h3>{displayTitle ?? sourceTitle(card, [], [], locale)}</h3>
     {card.text && <blockquote><CitationExcerpt href={card.href} original={card.text}/></blockquote>}
     <ReaderLink {...link}>{copy(card.kind === 'web' ? 'workChat.openWeb' : 'workChat.jump')}</ReaderLink>
   </>
@@ -136,11 +153,11 @@ export function PreviewButton({ children, content, className, label, title, dial
   </>
 }
 
-function CitationButton({ card, number, linkTo, children, className }: CitationProps & { children: ReactNode; className: string }) {
+function CitationButton({ card, number, linkTo, children, className, displayTitle }: CitationProps & { children: ReactNode; className: string }) {
   const { t: copy } = useMessages()
   const { locale } = useReaderView()
   return <PreviewButton className={className} title={locale === 'zh' ? card.source || card.title : undefined} label={copy('workChat.source', { count: number }) + (locale === 'zh' ? ' · ' + card.title : '')}
-    dialogLabel={copy('workChat.preview')} content={() => <CitationPreview card={card} number={number} linkTo={linkTo}/>}>{children}</PreviewButton>
+    dialogLabel={copy('workChat.preview')} content={() => <CitationPreview displayTitle={displayTitle} card={card} number={number} linkTo={linkTo}/>}>{children}</PreviewButton>
 }
 
 type CastProps = { people?: CharacterCard[]; fanNames?: string[]; onFan?: (name: string) => void }
@@ -153,35 +170,41 @@ function paragraphEntities(text: string, linkTo: LinkTo, { people, fanNames, onF
   let end = 0
   for (const match of matches) {
     const { person } = match
-    const mono = Array.from(person.name)[0]
+    const avatar = <CharacterAvatar {...person} size={19}/>
     const href = linkTo(person.href)
     nodes.push(text.slice(end, match.start), <PreviewButton key={person.slug} className="wc-entity"
       label={person.name} dialogLabel={copy('nav.characters') + ' · ' + person.name} content={close => <>
-        <span className="wc-monogram">{mono}</span><h3><FieldText owner={person} field="name">{person.name}</FieldText></h3><p><FieldText owner={person} field="role">{person.role}</FieldText></p>
+        <CharacterAvatar {...person}/><h3><FieldText owner={person} field="name">{person.name}</FieldText></h3><p><FieldText owner={person} field="role">{person.role}</FieldText></p>
         {href && <ReaderLink href={href}>{copy('workChat.profile')}</ReaderLink>}
         {fanNames?.includes(person.name) && <button type="button" onClick={() => { close(); onFan?.(person.name) }}>{copy('workChat.withFan', { name: person.name })}</button>}
-      </>}><EntityChip monogram={mono} tone="web"><FieldText owner={person} field="name" inheritedLang={answerLang}>{person.name}</FieldText></EntityChip></PreviewButton>)
+      </>}><EntityChip monogram={avatar} tone="web"><FieldText owner={person} field="name" inheritedLang={answerLang}>{person.name}</FieldText></EntityChip></PreviewButton>)
     end = match.end
   }
   nodes.push(text.slice(end))
   return nodes
 }
 
-export function LocalCitations({ turn, linkTo, onInspect, regenerate, seconds, share }: {
+export function LocalCitations({ turn, linkTo, onInspect, regenerate, seconds, share, chapters, scenes }: {
   turn: ExplorationTurn
   linkTo: LinkTo
   onInspect?: (trigger: HTMLButtonElement) => void
   regenerate?: () => void
+  chapters?: CitationLocation[]
+  scenes?: CitationLocation[]
   share?: ReactNode
   seconds?: number
 }) {
   const { t: copy } = useMessages()
+  const { locale } = useReaderView()
   const inspect = turn.research?.length || turn.cards?.some(card => card.kind === 'web') || turn.artifact
   const scope = turn.contextKind ?? (turn.scene ? 'scene' : turn.chapter ? 'chapter' : 'work')
   return <div className="wc-answer-foot">
     <div className="wc-source-strip">
-      {turn.cards?.map((card, index) => citationLink(card, linkTo) && <CitationButton key={card.id} card={card}
-        number={index + 1} linkTo={linkTo} className="wc-source-chip"><b>{index + 1}</b><span><SourceText>{card.title}</SourceText></span></CitationButton>)}
+      {turn.cards?.map((card, index) => {
+        const title = sourceTitle(card, chapters, scenes, locale)
+        return citationLink(card, linkTo) && <CitationButton key={card.id} card={card} displayTitle={title}
+          number={index + 1} linkTo={linkTo} className="wc-source-chip"><b>{index + 1}</b><span>{title}</span></CitationButton>
+      })}
       {Boolean(inspect) && onInspect && <button className="wc-open-research" type="button"
         aria-label={copy('research.viewSourcesForTurn')} onClick={event => onInspect(event.currentTarget)}>{copy('workChat.records')}</button>}
     </div>
@@ -221,7 +244,7 @@ function answerParagraphs(answer: string) {
   return paragraphs
 }
 
-export function AnswerContent({ turn, linkTo, paragraphClass, ...cast }: CastProps & { turn: ExplorationTurn; linkTo: LinkTo; paragraphClass?: string }) {
+export function AnswerContent({ turn, linkTo, paragraphClass, chapters, scenes, ...cast }: CastProps & { chapters?: CitationLocation[]; scenes?: CitationLocation[]; turn: ExplorationTurn; linkTo: LinkTo; paragraphClass?: string }) {
   const { locale } = useReaderView()
   const { t: copy } = useMessages()
   const answerLang = explorationResponseLocale(turn.response_locale) ?? 'zh-CN'
@@ -241,7 +264,7 @@ export function AnswerContent({ turn, linkTo, paragraphClass, ...cast }: CastPro
       const link = source && citationLink(source.card, linkTo)
       if (!source || !link) return []
       return [<sup key={id}>{' '}
-        <CitationButton {...source} linkTo={linkTo} className="wc-cite">{source.number}</CitationButton>
+        <CitationButton {...source} displayTitle={sourceTitle(source.card, chapters, scenes, locale)} linkTo={linkTo} className="wc-cite">{source.number}</CitationButton>
       </sup>]
     })
   }

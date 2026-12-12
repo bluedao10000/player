@@ -1,6 +1,10 @@
 import { defineCatalog, type Catalog } from './schema'
 
 export const ja = defineCatalog({
+  'workChat.upgrade': "プランをアップグレード",
+  'workChat.balance': "残高を確認",
+  'workChat.creditError': "今期のクレジットが不足しています。",
+  'workChat.portraitAlt': ({ name }) => `${name}`,
   'workChat.clue': "伏線",
   'workChat.person': "人物",
   'workChat.plot': "展開",

@@ -2,6 +2,10 @@ import type { makeFormat } from './format'
 
 export type Fmt = ReturnType<typeof makeFormat>
 export type MessageArgs = {
+  'workChat.upgrade': undefined
+  'workChat.balance': undefined
+  'workChat.creditError': undefined
+  'workChat.portraitAlt': { name: string }
   'workChat.clue': undefined
   'workChat.person': undefined
   'workChat.plot': undefined

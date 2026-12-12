@@ -1,6 +1,10 @@
 import { defineCatalog, type Catalog } from './schema'
 
 export const zhCN = defineCatalog({
+  'workChat.upgrade': "升级账号",
+  'workChat.balance': "查看余额",
+  'workChat.creditError': "本期可用积分不足。",
+  'workChat.portraitAlt': ({ name }) => `${name}`,
   'workChat.clue': "伏笔",
   'workChat.person': "人物",
   'workChat.plot': "走向",

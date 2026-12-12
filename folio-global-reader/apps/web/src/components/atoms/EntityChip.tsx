@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 export type EntityChipTone = 'amber' | 'accent' | 'green' | 'web'
 
 export type EntityChipProps = {
-  monogram: string
+  monogram: ReactNode
   children: ReactNode
   tone?: EntityChipTone
   className?: string
