@@ -1,4 +1,4 @@
-import { SourceText, ReaderLink } from '../global/reader-view'
+import { FieldText, SourceText, ReaderLink } from '../global/reader-view'
 import type { PublishedLocale } from '../i18n/registry'
 import { messagesFor } from '../i18n/catalog'
 import { useMessages, useReaderView } from '../i18n/provider'
@@ -10,7 +10,9 @@ import { useState } from 'react'
 import { assertionLabel, explorationContentHref, explorationResponseLocale, type ExplorationCard, type ExplorationTurn } from '@anime/shared/exploration'
 import { Icon } from '../post/icons'
 import type { IconName } from '../post/icons'
-import { AnswerActionBar } from '../../components'
+import type { CharacterCard } from '@anime/shared/knowledge'
+import { characterMatches } from './work-chat-data'
+import { AnswerActionBar, EntityChip } from '../../components'
 import { CitationExcerpt } from './citation-excerpt'
 import './answer-research.css'
 
@@ -141,11 +143,36 @@ function CitationButton({ card, number, linkTo, children, className }: CitationP
     dialogLabel={copy('workChat.preview')} content={() => <CitationPreview card={card} number={number} linkTo={linkTo}/>}>{children}</PreviewButton>
 }
 
-export function LocalCitations({ turn, linkTo, onInspect, regenerate, seconds }: {
+type CastProps = { people?: CharacterCard[]; fanNames?: string[]; onFan?: (name: string) => void }
+
+function paragraphEntities(text: string, linkTo: LinkTo, { people, fanNames, onFan }: CastProps, locale: PublishedLocale, answerLang: string, streamingTail = false) {
+  const { t: copy } = messagesFor(locale)
+  const matches = people && characterMatches(text, people, streamingTail, locale)
+  if (!matches?.length) return text
+  const nodes: ReactNode[] = []
+  let end = 0
+  for (const match of matches) {
+    const { person } = match
+    const mono = Array.from(person.name)[0]
+    const href = linkTo(person.href)
+    nodes.push(text.slice(end, match.start), <PreviewButton key={person.slug} className="wc-entity"
+      label={person.name} dialogLabel={copy('nav.characters') + ' · ' + person.name} content={close => <>
+        <span className="wc-monogram">{mono}</span><h3><FieldText owner={person} field="name">{person.name}</FieldText></h3><p><FieldText owner={person} field="role">{person.role}</FieldText></p>
+        {href && <ReaderLink href={href}>{copy('workChat.profile')}</ReaderLink>}
+        {fanNames?.includes(person.name) && <button type="button" onClick={() => { close(); onFan?.(person.name) }}>{copy('workChat.withFan', { name: person.name })}</button>}
+      </>}><EntityChip monogram={mono} tone="web"><FieldText owner={person} field="name" inheritedLang={answerLang}>{person.name}</FieldText></EntityChip></PreviewButton>)
+    end = match.end
+  }
+  nodes.push(text.slice(end))
+  return nodes
+}
+
+export function LocalCitations({ turn, linkTo, onInspect, regenerate, seconds, share }: {
   turn: ExplorationTurn
   linkTo: LinkTo
   onInspect?: (trigger: HTMLButtonElement) => void
   regenerate?: () => void
+  share?: ReactNode
   seconds?: number
 }) {
   const { t: copy } = useMessages()
@@ -164,6 +191,7 @@ export function LocalCitations({ turn, linkTo, onInspect, regenerate, seconds }:
           <path d="M20 7v5h-5M4 17v-5h5M5.5 8A7.5 7.5 0 0 1 18 6.5l2 3M4 14.5l2 3A7.5 7.5 0 0 0 18.5 16"/>
         </svg>
       </button>}
+      {turn.status === 'completed' && share}
       <small className="wc-turn-meta">{{ scene: copy('exploration.thisScene'), chapter: copy('chat.thisEpisode'), work: copy('workChat.work') }[scope]}{seconds !== undefined && ' · ' + seconds.toFixed(1) + 's'}</small>
     </>}/>
   </div>
@@ -193,7 +221,7 @@ function answerParagraphs(answer: string) {
   return paragraphs
 }
 
-export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: ExplorationTurn; linkTo: LinkTo; paragraphClass?: string }) {
+export function AnswerContent({ turn, linkTo, paragraphClass, ...cast }: CastProps & { turn: ExplorationTurn; linkTo: LinkTo; paragraphClass?: string }) {
   const { locale } = useReaderView()
   const { t: copy } = useMessages()
   const answerLang = explorationResponseLocale(turn.response_locale) ?? 'zh-CN'
@@ -218,11 +246,11 @@ export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: Explorat
     })
   }
   const liveMedia = Array.isArray(turn.media) ? turn.media : []
-  const paragraph = turn.answer && ((turn.streamVersion === 1 || turn.outcome || turn.status === 'running')
+  const paragraph = turn.answer && ((turn.streamVersion === 1 || turn.outcome || turn.status === 'running' || cast.people?.length)
     ? answerParagraphs(turn.answer).map((text, index, paragraphs) =>
       <Fragment key={index}>
         <p className={paragraphClass} data-streaming={turn.status === 'running' || undefined}
-          data-cursor={turn.status === 'running' && index === paragraphs.length - 1 || undefined}><span lang={answerLang}>{text}</span>{paragraphCitations(index + 1)}</p>
+          data-cursor={turn.status === 'running' && index === paragraphs.length - 1 || undefined}><span lang={answerLang}>{paragraphEntities(text, linkTo, cast, locale, answerLang, turn.status === 'running' && index === paragraphs.length - 1)}</span>{paragraphCitations(index + 1)}</p>
         <AnswerMedia media={liveMedia.filter(item => item?.afterParagraph === index + 1)} linkTo={linkTo}/>
       </Fragment>)
     : <p className={paragraphClass} lang={answerLang}>{turn.answer}</p>)

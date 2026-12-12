@@ -20,11 +20,19 @@ export type MessageArgs = {
   'workChat.scenePlot': undefined
   'workChat.sceneFan': undefined
   'workChat.work': undefined
+  'workChat.mode': undefined
+  'workChat.read': undefined
   'workChat.back': undefined
   'workChat.more': undefined
+  'workChat.cast': undefined
   'workChat.start': undefined
   'workChat.bottom': undefined
+  'workChat.candidates': undefined
   'workChat.scope': undefined
+  'workChat.withFan': { name: string }
+  'workChat.banner': undefined
+  'workChat.fanTag': undefined
+  'workChat.speak': { name: string }
   'workChat.readSources': undefined
   'workChat.localCount': { count: number }
   'workChat.artifact': undefined
@@ -38,8 +46,15 @@ export type MessageArgs = {
   'workChat.openWeb': undefined
   'workChat.jump': undefined
   'workChat.preview': undefined
+  'workChat.profile': undefined
   'workChat.regenerate': undefined
   'workChat.records': undefined
+  'workChat.share': undefined
+  'workChat.shareAnswer': undefined
+  'workChat.shareCard': undefined
+  'workChat.save': undefined
+  'workChat.imageError': undefined
+  'workChat.shareError': undefined
   'labels.discussingThisChapter': undefined
   'exploration.discussSuffix': undefined
   'labels.episode': { episode: number }

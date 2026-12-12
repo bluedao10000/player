@@ -1485,3 +1485,39 @@
   .wc-mobile-title strong::after { content: '▾'; position: absolute; right: 0; color: var(--dim); }
   .wc-sheet { width: 100%; }
 }
+
+.wc-cast-start { max-width: 740px; margin: 0 auto 22px; }
+.wc-cast-start h3 { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+.wc-cast-start > div { display: flex; gap: 6px; overflow-x: auto; }
+.wc-cast-start button { flex: 0 0 64px; display: grid; justify-items: center; gap: 6px; padding: 4px; color: var(--muted); font-size: 12px; }
+.wc-monogram { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--sky); background: var(--sky-tint); font: 600 18px var(--display); }
+.wc-entity { display: inline; padding: 0; vertical-align: baseline; }
+.wc-entity .ui-entity-chip { font: 500 .9em var(--font); }
+.wc-share-image { display: block; width: 100%; height: auto; margin: 12px 0; border-radius: var(--r-small); }
+.wc-share-actions { display: flex; gap: 8px; }
+.wc-share-actions button, .wc-citation-preview a + button { background: var(--raised); color: var(--text); border-radius: var(--r-control); padding: 8px 12px; }
+.wc-fan-thread[hidden], .wc-fan-dock[hidden] { display: none; }
+.work-chat-shell[data-fan] :is(.wc-opening,.wc-thread), .work-chat-shell[data-fan] .wc-entry > :not(.wc-fan-dock) { display: none; }
+.wc-fan-thread { overflow: auto; min-height: 0; padding: 16px; }
+.wc-fan-thread .episode-roleplay { max-width: 740px; margin: 0 auto; border: 1px solid var(--wc-line); background: var(--surface); }
+.wc-fan-dock { max-width: 764px; margin: auto; padding: 8px 12px max(10px, env(safe-area-inset-bottom)); text-align: right; }
+.wc-fan-input { padding: 10px; border: 1px solid var(--accent-line); background: var(--surface); border-radius: var(--r-window); text-align: left; }
+.wc-fan-banner { margin: 2px 4px 8px; text-align: left; font: 12px var(--font); color: var(--accent); }
+.wc-fan-input:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint); }
+.wc-fan-dock:has(form) > .wc-mode-switch { display: none; }
+.wc-fan-input .episode-roleplay-actions { justify-content: flex-end; margin: 4px 0 0; }
+.wc-fan-input .ui-btn { min-width: 34px; min-height: 34px; background: var(--accent); color: var(--on-accent); }
+.wc-fan-input .ui-btn:disabled { background: var(--raised); color: var(--dim); }
+.wc-fan-dock label { display: grid; gap: 6px; font-size: 12px; color: var(--accent); }
+.wc-fan-dock textarea { width: 100%; background: transparent; color: var(--text); font: 16px var(--font); border: 0; outline: 0; max-height: 18dvh; resize: none; }
+.wc-fan-dock .wc-mode-switch { margin-top: 4px; }
+.wc-fan-reply { padding: 12px; border: 1px solid var(--accent-line); background: linear-gradient(var(--accent-tint), transparent); border-radius: var(--r-window); }
+.wc-fan-reply .wc-monogram { width: 26px; height: 26px; font-size: 13px; margin-right: 6px; color: var(--accent); background: var(--accent-tint); }
+.wc-fan-reply .wc-roleplay-text { display: block; margin-top: 8px; white-space: pre-wrap; }
+.wc-fan-reply small { margin-inline: 6px; color: var(--accent); }
+.wc-mode-switch { flex: none; }
+@media (max-width: 940px) {
+  .work-chat-shell[data-has-messages] > .bottom-nav,
+  .work-chat-shell[data-fan]:has(.wc-fan-thread .episode-roleplay-turns > div) > .bottom-nav { display: none; }
+  .work-chat-shell[data-has-messages] .wc-entry > .chat-composer { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+}

@@ -33,7 +33,7 @@ test('reader locale registry, tags and published bundle contract', () => {
   }
   for (const token of ['constructor', '__proto__', 'ZH', 'zh-CN', '']) assert.equal(registry.isAppLocale(token), false)
   const keys = Object.keys(messages.bundles.en).sort()
-  assert.equal(keys.length, 682)
+  assert.equal(keys.length, 697)
   for (const { id } of registry.publishedLocales()) assert.deepEqual(Object.keys(messages.bundles[id]).sort(), keys, id)
 })
 
