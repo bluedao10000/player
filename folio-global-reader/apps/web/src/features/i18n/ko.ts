@@ -1,6 +1,7 @@
 import { defineCatalog, type Catalog } from './schema'
 
 export const ko = defineCatalog({
+  'workChat.compactPlaceholder': '무엇을 이야기할까요?',
   'workChat.dimIntro': "입문",
   'workChat.dimPeople': "인물",
   'workChat.dimPlot': "줄거리",

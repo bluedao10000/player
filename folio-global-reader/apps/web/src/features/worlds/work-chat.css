@@ -537,7 +537,7 @@
 }
 
 .wc-answer p {
-  font: 400 16px/1.88 var(--display);
+  font: 400 16px/1.88 var(--font);
   margin-block: 8px;
   white-space: pre-wrap;
 }
@@ -762,7 +762,7 @@
 }
 .wc-starter-grid button:hover { background: var(--raised); }
 .wc-starter-grid small { color: var(--dim); }
-.wc-entry .chat-foot-left { flex-wrap: wrap; }
+.wc-entry .chat-foot-left { flex-wrap: nowrap; }
 
 /* Right Inspector Panel: Work Overview + Current Chapter + Sources */
 .wc-right {
@@ -1268,7 +1268,7 @@
   padding: 4px 16px;
   border-inline-start: 2px solid var(--link);
   color: var(--muted);
-  font: 15px/1.8 var(--display);
+  font: 15px/1.8 var(--font);
 }
 
 .wc-excerpt cite {
@@ -1550,7 +1550,12 @@
 
 .wc-cast-name { display: block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .wc-entity-word { white-space: nowrap; }
-.wc-entity-word .ui-entity-chip { margin-inline-end: 0; padding-inline-end: 3px; }
+.wc-entity-word[data-suffix] .ui-entity-chip { margin-inline-end: 0; padding-inline-end: 0; }
 .work-chat-shell > main { display: flex; flex-direction: column; }
 .work-chat-shell > main > .wc-layout { flex: 1; min-height: 0; height: auto; }
 .work-chat-shell > main > :not(.wc-layout) { flex: none; }
+
+@media (max-width: 390px) {
+  .wc-entry .wc-browse span { display: none; }
+  .wc-entry .wc-browse { flex: none; width: 32px; padding-inline: 0; }
+}

@@ -473,3 +473,19 @@ button.chat-scope-trigger:hover {
 }
 
 .chat-notice-actions a { padding: 5px 10px; border-radius: var(--r-control); background: var(--sky); color: var(--page); font-weight: 600; }
+
+.chat-scope-picker { display: inline-flex; min-width: 0; max-width: 100%; }
+.chat-scope-short { display: none; }
+@media (max-width: 480px) {
+  .wc-entry .chat-scope-picker, .wc-entry .chat-scope-trigger {
+    position: relative; min-width: 0; max-width: 45%; white-space: nowrap;
+  }
+  .wc-entry .chat-scope-short {
+    display: block; overflow: hidden; text-overflow: ellipsis; padding: 5px 7px;
+    font: 500 12px/18px var(--font); color: var(--muted); background: var(--raised);
+    border: 1px solid var(--wc-line-2); border-radius: var(--r-control);
+  }
+  .wc-entry .chat-scope-picker:focus-within { outline: 2px solid var(--sky); }
+  .wc-entry .chat-scope-picker select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .wc-entry .chat-scope-trigger .chat-scope-title { display: none; }
+}

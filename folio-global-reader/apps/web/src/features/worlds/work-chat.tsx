@@ -504,8 +504,8 @@ export function WorkChat({
               if (next) setSelection({ key: scopeKey, kind: next.kind })
             } }}
           starters={suggestions.map(({ category, icon, question }) => ({ label: category, icon, prompt: question }))}
-          label={copy('chat.composerLabel')} placeholder={hasMessages ? copy('chat.whatWouldYouLikeToDiscussNext') : workOnly ? copy('chat.whatWouldYouLikeToDiscussAboutThisWork') : copy('chat.whichPartOfTheStoryOrCharacterWouldYou')}>
-          {hasMessages && suggestions.length > 0 && <button type="button" data-topic-dock-trigger className="wc-browse" aria-expanded={topicsOpen} onClick={() => setTopicsOpen(open => !open)}><Icon name="book" size={15}/>{copy('chat.pickATopic')}</button>}
+          label={copy('chat.composerLabel')} compactPlaceholder={copy('workChat.compactPlaceholder')} placeholder={hasMessages ? copy('chat.whatWouldYouLikeToDiscussNext') : workOnly ? copy('chat.whatWouldYouLikeToDiscussAboutThisWork') : copy('chat.whichPartOfTheStoryOrCharacterWouldYou')}>
+          {hasMessages && suggestions.length > 0 && <button type="button" data-topic-dock-trigger className="wc-browse" aria-label={copy('chat.pickATopic')} title={copy('chat.pickATopic')} aria-expanded={topicsOpen} onClick={() => setTopicsOpen(open => !open)}><Icon name="book" size={15}/><span>{copy('chat.pickATopic')}</span></button>}
           {!signedIn && !loading && <small>{copy('chat.signInToSaveThisConversationAndContinueNext')}</small>}
         </ChatComposer>}
       </div>

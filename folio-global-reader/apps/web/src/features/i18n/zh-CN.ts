@@ -1,6 +1,7 @@
 import { defineCatalog, type Catalog } from './schema'
 
 export const zhCN = defineCatalog({
+  'workChat.compactPlaceholder': '想聊点什么？',
   'workChat.dimIntro': "入门",
   'workChat.dimPeople': "人物",
   'workChat.dimPlot': "剧情",

@@ -173,7 +173,7 @@ function paragraphEntities(text: string, linkTo: LinkTo, { people, fanNames, onF
     const avatar = <CharacterAvatar {...person} size={19}/>
     const href = linkTo(person.href)
     const suffix = /^(?:['’]s\b)?[,.;:!?)、。，；：！？）]*/iu.exec(text.slice(match.end))?.[0] ?? ''
-    nodes.push(text.slice(end, match.start), <span key={person.slug} className="wc-entity-word"><PreviewButton className="wc-entity"
+    nodes.push(text.slice(end, match.start), <span key={person.slug} className="wc-entity-word" data-suffix={suffix ? true : undefined}><PreviewButton className="wc-entity"
       label={person.name} dialogLabel={copy('nav.characters') + ' · ' + person.name} content={close => <>
         <CharacterAvatar {...person}/><h3><FieldText owner={person} field="name">{person.name}</FieldText></h3><p><FieldText owner={person} field="role">{person.role}</FieldText></p>
         {href && <ReaderLink href={href}>{copy('workChat.profile')}</ReaderLink>}

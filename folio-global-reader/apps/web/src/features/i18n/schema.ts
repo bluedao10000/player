@@ -2,6 +2,7 @@ import type { makeFormat } from './format'
 
 export type Fmt = ReturnType<typeof makeFormat>
 export type MessageArgs = {
+  'workChat.compactPlaceholder': undefined
   'workChat.dimIntro': undefined
   'workChat.dimPeople': undefined
   'workChat.dimPlot': undefined

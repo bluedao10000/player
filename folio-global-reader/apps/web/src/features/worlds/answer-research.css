@@ -120,6 +120,7 @@
   border-radius: var(--r-chip); background: var(--sky-tint); color: var(--sky); font: 600 11px/1 var(--font);
 }
 .wc-citation-preview {
+  font-family: var(--font);
   position: fixed; inset: var(--preview-top, 0) auto auto var(--preview-left, 0); margin: 0;
   width: min(340px, calc(100vw - 16px)); max-height: 65dvh; overflow: auto; padding: 16px;
   border: 1px solid #2b3452; border-radius: var(--r-window); background: var(--surface); color: var(--text);
