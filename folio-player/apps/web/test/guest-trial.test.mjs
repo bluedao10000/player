@@ -48,6 +48,14 @@ test('guest credentials stay in the domestic chat proxy, including streaming and
   assert.equal(calls[0]['X-Guest-IP'], '192.0.2.1')
   assert.deepEqual(await (await send('guest/session', true)).json(), { id })
   assert.equal(calls.at(-1)['X-Guest-Token'], token)
+  const visit = id + '/' + id
+  const chat = cookies => authRequest(new Request(origin + '/reader-auth/exploration/example', {
+    method: 'POST', body: '{}', headers: { origin, cookie: cookies, 'Content-Type': 'application/json', 'X-Pack-Visit': visit },
+  }), 'exploration/example')
+  await chat(cookie)
+  assert.equal(calls.at(-1)['X-Pack-Visit'], visit)
+  await chat('folio_reader=' + login)
+  assert.equal(calls.at(-1)['X-Pack-Visit'], undefined)
   const stream = await send('exploration/example/turns/' + id + '/events', false, cookie, '?session=' + id)
   assert.equal(calls.at(-1)['X-Guest-Token'], token)
   assert.equal(calls.at(-1).Authorization, '')

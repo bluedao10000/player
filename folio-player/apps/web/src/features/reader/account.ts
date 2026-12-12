@@ -1,4 +1,4 @@
-import { resetAnalyticsIdentity, track } from '../analytics/events'
+import { packHeaders, resetAnalyticsIdentity, track } from '../analytics/events'
 import { useEffect, useSyncExternalStore } from 'react'
 import {
   readBookmarks,
@@ -140,6 +140,7 @@ export async function request(
     headers: {
       'Content-Type': 'application/json',
       'X-Reader-ID': reader ?? '',
+      ...(data !== undefined && reader && reader === cachedGuestId() ? packHeaders() : {}),
     },
     body: data === undefined ? undefined : JSON.stringify(data),
     keepalive,

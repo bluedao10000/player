@@ -13,10 +13,12 @@ import (
 	"time"
 
 	queries "anime-agent/api/internal/repository/queries/reader"
+	account "anime-agent/api/internal/service/reader"
 	"github.com/gin-gonic/gin"
 )
 
 type visitEvent struct {
+	Pack      string    `json:"utm_content,omitempty"`
 	ID        string    `json:"event_id"`
 	Anonymous string    `json:"anonymous_id"`
 	Session   string    `json:"session_id"`
@@ -122,6 +124,12 @@ func (s service) analytics(c *gin.Context) {
 	if rows.Err() != nil {
 		unavailable(c)
 		return
+	}
+	if e.Name == "page_view" && kind == "reader" && !account.Global(c.Request.Context()) && packUUID.MatchString(e.Pack) {
+		if _, err := s.db.Exec(c.Request.Context(), queries.PackVisit, e.Pack, tokenDigest(e.Pack+"/"+e.Anonymous)); err != nil {
+			unavailable(c)
+			return
+		}
 	}
 	if fresh && kind == "reader" && env == "production" {
 		c.JSON(201, gin.H{"event_name": e.Name, "page_type": e.Page, "source": e.Source})

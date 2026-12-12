@@ -84,3 +84,44 @@ test('optional Umami counter strips identities and private request context', asy
   copyCounter('{}')
   assert.equal(send.mock.callCount(), 1)
 })
+
+test('pack landing forwards only a valid UUID and keeps guest attribution until opt-out', async t => {
+  const { createServer } = await import('vite')
+  const vite = await createServer({
+    root: new URL('..', import.meta.url).pathname, configFile: false,
+    define: { 'import.meta.env.VITE_FOLIO_ANALYTICS': '"1"' },
+    server: { middlewareMode: true, ws: false, watch: null }, optimizeDeps: { noDiscovery: true },
+  })
+  t.after(() => vite.close())
+  const analytics = await vite.ssrLoadModule('/src/features/analytics/events.ts')
+  const pack = crypto.randomUUID()
+  const storage = () => {
+    const map = new Map()
+    return { getItem: k => map.get(k) ?? null, setItem: (k, v) => map.set(k, v), removeItem: k => map.delete(k) }
+  }
+  const location = { pathname: '/work/tidepost', search: '?utm_content=' + pack.toUpperCase() + '&prompt=private' }
+  const events = []
+  for (const [key, value] of Object.entries({
+    location, localStorage: storage(), sessionStorage: storage(), window: new EventTarget(),
+    document: { referrer: '' }, innerWidth: 800, history: {},
+  })) {
+    const old = Object.getOwnPropertyDescriptor(globalThis, key)
+    Object.defineProperty(globalThis, key, { configurable: true, value })
+    t.after(() => old ? Object.defineProperty(globalThis, key, old) : delete globalThis[key])
+  }
+  t.mock.method(globalThis, 'fetch', async (_, { body }) => {
+    events.push(JSON.parse(body))
+    return new Response(null, { status: 204 })
+  })
+  for (const query of ['?utm_content=invalid', '?utm_content=' + pack + '&utm_content=' + pack])
+    assert.equal(analytics.landingPack(query), undefined)
+  analytics.view(location.pathname)
+  assert.equal(events[0].utm_content, pack)
+  assert.equal(events[1].utm_content, undefined)
+  assert.ok(!JSON.stringify(events).includes('private'))
+  location.search = ''
+  analytics.view('/')
+  assert.deepEqual(analytics.packHeaders(), { 'X-Pack-Visit': pack + '/' + events[0].anonymous_id })
+  analytics.choose(false)
+  assert.deepEqual(analytics.packHeaders(), {})
+})

@@ -58,6 +58,7 @@ func (s service) routes(r *gin.Engine, runtime ...*ExplorationRuntime) {
 	if len(runtime) > 0 {
 		s.runtime = runtime[0]
 	}
+	s.opsRoutes(r)
 	g := r.Group("/api/v1/reader", func(c *gin.Context) {
 		c.Header("Cache-Control", "private, no-store")
 		c.Header("X-Robots-Tag", "noindex")

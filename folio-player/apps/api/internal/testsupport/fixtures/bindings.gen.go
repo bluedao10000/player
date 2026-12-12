@@ -177,6 +177,8 @@ var (
 	GuestCounts               = guestQueries["GuestCounts"]
 	FailGuestTurn             = guestQueries["FailGuestTurn"]
 	ExpireGuest               = guestQueries["ExpireGuest"]
+	AgePackEvents             = guestQueries["AgePackEvents"]
+	PackDetails               = guestQueries["PackDetails"]
 )
 
 //go:embed media.queries

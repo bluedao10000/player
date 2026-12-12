@@ -190,6 +190,19 @@ var (
 	LinkWechatUnion  = nativeQueries["LinkWechatUnion"]
 )
 
+//go:embed pack.queries
+var packSource string
+
+var packQueries = resources.Statements(packSource)
+
+var (
+	PackVisit        = packQueries["PackVisit"]
+	PackTurn         = packQueries["PackTurn"]
+	ClaimPackTurns   = packQueries["ClaimPackTurns"]
+	PackMetrics      = packQueries["PackMetrics"]
+	ExpirePackVisits = packQueries["ExpirePackVisits"]
+)
+
 //go:embed plans.queries
 var plansSource string
 

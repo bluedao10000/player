@@ -5,6 +5,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"log"
 	"net"
 	"strings"
 
@@ -145,15 +146,42 @@ func reserveGuestTurn(ctx context.Context, tx pgx.Tx, c *gin.Context, run *strin
 	if err != nil {
 		return err
 	}
-	return readerquota.ReserveGuestTurn(ctx, tx, c.GetString("reader"), ip, run)
+	reader := c.GetString("reader")
+	if err := readerquota.ReserveGuestTurn(ctx, tx, reader, ip, run); err != nil {
+		return err
+	}
+	pack, visitor, ok := strings.Cut(c.GetHeader("X-Pack-Visit"), "/")
+	if ok && packUUID.MatchString(pack) && uuid4.MatchString(visitor) {
+		recordPackEvent(ctx, tx, q.PackTurn, pack, tokenDigest(pack+"/"+visitor), reader, run)
+	}
+	return nil
 }
 
 func loginSession(c *gin.Context, tx pgx.Tx, id string) (string, error) {
 	ctx := c.Request.Context()
 	if digest := guestDigest(c); digest != nil {
-		if _, err := tx.Exec(ctx, q.ClaimGuestTrial, digest, id); err != nil {
+		var guest string
+		err := tx.QueryRow(ctx, q.AuthenticateGuest, digest).Scan(&guest)
+		if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 			return "", err
+		}
+		var claimed bool
+		if err := tx.QueryRow(ctx, q.ClaimGuestTrial, digest, id).Scan(&claimed); err != nil {
+			return "", err
+		}
+		if claimed && guest != "" {
+			recordPackEvent(ctx, tx, q.ClaimPackTurns, guest)
 		}
 	}
 	return newSession(ctx, tx, id)
+}
+
+// A savepoint keeps optional analytics errors out of login and quota transactions.
+func recordPackEvent(ctx context.Context, tx pgx.Tx, query string, args ...any) {
+	if err := pgx.BeginFunc(ctx, tx, func(nested pgx.Tx) error {
+		_, err := nested.Exec(ctx, query, args...)
+		return err
+	}); err != nil {
+		log.Printf("pack attribution unavailable: %v", err)
+	}
 }

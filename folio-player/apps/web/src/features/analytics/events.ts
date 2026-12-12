@@ -69,6 +69,28 @@ function page(path: string) {
   )
     return { page_type: root || 'home', work_id: '', content_id: '' }
 }
+const packUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
+
+export function landingPack(search: string) {
+  const values = new URLSearchParams(search).getAll('utm_content')
+  if (values.length !== 1) return
+  const pack = values[0].toLowerCase()
+  if (packUuid.test(pack)) return pack
+}
+
+export function packHeaders(): Record<string, string> {
+  try {
+    if (import.meta.env.VITE_FOLIO_ANALYTICS !== '1') return {}
+    const session: Session | null = JSON.parse(sessionStorage.getItem(prefix + 'session') || 'null')
+    const pack = session?.pack
+    const visitor = localStorage.getItem(prefix + 'anonymous')
+    if (pack && visitor && session?.owner === visitor && Date.now() - session.last < 1800000 &&
+        packUuid.test(pack) && packUuid.test(visitor) && consent())
+      return { 'X-Pack-Visit': pack + '/' + visitor }
+  } catch { /* Storage is optional. */ }
+  return {}
+}
+
 function acquisition() {
   const params = new URLSearchParams(location.search)
   const sources = [
@@ -133,6 +155,7 @@ type Session = ReturnType<typeof acquisition> & {
   id: string
   last: number
   owner: string
+  pack?: string
 }
 type EventName =
   | 'page_view'
@@ -208,6 +231,8 @@ export function track(
         ...acquisition(),
       }
     }
+    const pack = name === 'page_view' ? landingPack(location.search) : undefined
+    if (pack) session.pack = pack
     session.last = now
     sessionStorage.setItem(prefix + 'session', JSON.stringify(session))
     localStorage.setItem(prefix + 'visit', String(now))
@@ -235,7 +260,7 @@ export function track(
         since,
       )
     send(
-      { ...base, event_id: crypto.randomUUID(), event_name: name, milestone },
+      { ...base, event_id: crypto.randomUUID(), event_name: name, milestone, utm_content: pack },
       since,
     )
   } catch {
@@ -244,7 +269,7 @@ export function track(
 }
 let lastView = ''
 export function view(path: string) {
-  const signature = JSON.stringify([path, history.state?.__TSR_key, consent()])
+  const signature = JSON.stringify([path, landingPack(location.search), history.state?.__TSR_key, consent()])
   if (signature === lastView) return
   lastView = signature
   const type = page(path)?.page_type

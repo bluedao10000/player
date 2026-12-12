@@ -148,6 +148,7 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
     (explorationRequestAllowed(path, post) && !/^exploration\/[^/]+\/branches/.test(path))
   const guest = !trusted && (guestChat || provision || callback || path === 'verify' || path === 'logout')
     ? globalCredential(request, 'folio_guest') : undefined
+  const packVisit = guest && guestChat && post && request.headers.get('x-pack-visit')
   const googleStart = trusted && path === 'google/start'
   const googleCallback = trusted && path === 'google/callback'
   const confirmEmail = trusted && path === 'google/confirm-email'
@@ -256,6 +257,7 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
         headers: {
           'Content-Type': 'application/json',
           Authorization: token ? 'Bearer ' + token : '',
+          ...(packVisit && /^[a-f0-9-]{36}\/[a-f0-9-]{36}$/.test(packVisit) ? { 'X-Pack-Visit': packVisit } : {}),
           ...(guest && path !== 'logout' ? { 'X-Guest-Token': guest } : {}),
           ...(clientIP && (provision || (guest && guestChat && post)) ? { 'X-Guest-IP': clientIP } : {}),
           ...(trusted ? { 'X-Reader-Site-Context': 'global-v1' } : {}),

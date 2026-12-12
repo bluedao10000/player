@@ -16,8 +16,8 @@ import (
 )
 
 type trialClient struct {
-	api           explorationTestAPI
-	id, token, ip string
+	api                      explorationTestAPI
+	id, token, ip, packVisit string
 }
 
 func (g trialClient) call(t *testing.T, method, path string, body any, want int) []byte {
@@ -29,6 +29,7 @@ func (g trialClient) call(t *testing.T, method, path string, body any, want int)
 	req := httptest.NewRequest(method, "/api/v1/reader/"+path, bytes.NewReader(raw))
 	req.Header.Set("X-Guest-Token", g.token)
 	req.Header.Set("X-Guest-IP", g.ip)
+	req.Header.Set("X-Pack-Visit", g.packVisit)
 	req.Header.Set("X-Reader-ID", g.id)
 	req.Header.Set("Content-Type", "application/json")
 	res := httptest.NewRecorder()
@@ -113,7 +114,7 @@ func TestGuestTrialMixedAndClaim(t *testing.T) {
 	work, chapter, scene, _, calls := roleplayFixture(t)
 	role := "roleplay/" + work + "/" + chapter
 	const chat = "exploration/tidepost"
-	empty := trialClient{api: a}
+	empty, check := packTrial(t, a)
 	empty.call(t, "GET", role+"/status", nil, 200)
 	empty.call(t, "GET", chat, nil, 401)
 	guestCounts(t, a, 0)
@@ -135,6 +136,7 @@ func TestGuestTrialMixedAndClaim(t *testing.T) {
 	}
 	link := chat + "?session=" + opened.SessionID
 	g.call(t, "POST", link, question, 200)
+	check(1, 0, 0)
 	g.call(t, "GET", chat+"/sessions", nil, 200)
 	g.call(t, "POST", chat+"/position", exploreInput{Chapter: "night-courier"}, 200)
 	completeExploration(t, a, NewExplorationRuntime(a.db, 1, exploreTestExecutor(func(ctx context.Context, turn *TurnExecution) (TurnResult, error) {
@@ -168,6 +170,7 @@ func TestGuestTrialMixedAndClaim(t *testing.T) {
 		t.Fatal("model calls", calls.Load())
 	}
 	guestCounts(t, a, 1)
+	check(1, 1, 0)
 	before := g.call(t, "GET", room, nil, 200)
 	code, hash, err := generateCode()
 	if err != nil {
@@ -180,6 +183,15 @@ func TestGuestTrialMixedAndClaim(t *testing.T) {
 		t.Fatal(err)
 	}
 	a.token = login.Token
+	check(1, 1, 1)
+	a.exec(t, fixture.AgePackEvents)
+	a.exec(t, q.ExpirePackVisits)
+	a.exec(t, q.ExpirePackVisits)
+	var details int
+	if err := a.db.QueryRow(a.ctx, fixture.PackDetails).Scan(&details); err != nil || details != 0 {
+		t.Fatal(details, err)
+	}
+	check(1, 1, 1)
 	guestCounts(t, a, 0)
 	g.call(t, "GET", room, nil, 401)
 	if res := a.readerRequest("GET", room, nil); res.Code != 200 || !bytes.Equal(before, res.Body.Bytes()) {

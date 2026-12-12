@@ -33,6 +33,9 @@ func expireReaderEvents(ctx context.Context, db *pgxpool.Pool, logger *zap.Logge
 	for {
 		run, cancel := context.WithTimeout(ctx, 30*time.Second)
 		_, err := db.Exec(run, queries.ExpireEvents)
+		if err == nil {
+			_, err = db.Exec(run, queries.ExpirePackVisits)
+		}
 		cancel()
 		if err != nil && ctx.Err() == nil {
 			logger.Warn("reader event retention", zap.Error(err))

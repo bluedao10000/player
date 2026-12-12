@@ -110,3 +110,18 @@ GROUP BY 1,2,3,4 ORDER BY 1,2,3,4;
 | Cloudflare | 核对现有 Insights 的启用范围、数据访问权限与隐私披露 | 区分边缘数据与应用事件 |
 
 请在主机或管理控制台配置秘密值，仓库和聊天中只登记变量名及验证结果。Phase 2 的 robots、sitemap、索引策略与内容选题仍待单独确认。
+
+## folio-ops 内部接口
+
+在国内站读者库应用迁移 101。两个地址均指向 Go API，沿用私网或受控隧道，公开读者网关继续拒绝其他 API 路径。工作台与 API 两端分别配置两枚不同的随机密钥，调用时使用 `Authorization: Bearer <token>`。密钥留空时对应接口返回 503，鉴权失败返回 401。
+
+| 工作台配置 | 方法和路径 | 密钥 |
+| --- | --- | --- |
+| `FOLIO_PREVIEW_URL` | `POST /api/internal/ops/roleplay-preview` | `FOLIO_PREVIEW_TOKEN` |
+| `PLAYER_METRICS_URL` | `GET /api/internal/ops/pack-metrics` | `PLAYER_METRICS_TOKEN` |
+
+试演沿用国内站角色稿服务、试点范围和陪聊模型。每次只接受一条 1 至 600 字符的 speak，语言为 zh-CN 或 en。回复取 `session.state.turns[0].answer`。模型调用产生上游用量，读者库不创建会话、不扣额度。
+
+落地统计沿用 H5 构建开关 `VITE_FOLIO_ANALYTICS=1` 和 API 运行时 `FOLIO_ANALYTICS_ENV=production`，尊重阅读统计开关。每个合法 utm_content 按匿名浏览器标识去重。当前标签页的阅读会话沿用最近一个有效图文包，空闲 30 分钟后失效。游客成功提交即计首轮，同一游客完成两轮才计第二轮，成功认领且满足两轮才计注册。失败、打断和请求重放不会增加完成轮数。
+
+工作台每五分钟拉取一次，按其契约每次最多返回最近变动的 500 个包。90 天无新活动的明细随阅读统计清理，仅保留按包汇总的人数。明细过期后再次访问会重新计入。
