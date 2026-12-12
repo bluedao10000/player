@@ -3,19 +3,19 @@ import { chapterLabel, worldScene, type WorldOverview, type ChapterCard, type Sc
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { brandMark } from '../../lib/brand'
 import { siteName } from '../../site'
-import { latestCompletedExplorationTurn, explorationPosition, type ExplorationPosition, type ExplorationQuestion, type ExplorationTurn } from '@anime/shared/exploration'
+import { explorationPosition, type ExplorationPosition, type ExplorationQuestion, type ExplorationTurn } from '@anime/shared/exploration'
 import { ReadingStatistics } from '../analytics/preferences'
 import { Layout } from '../post/design'
 import { Icon } from '../post/icons'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerControls } from './chat-composer'
 import { companionChapterLabel, starterTopics, readableChapters, scopeOf, storyOpening } from './work-chat-data'
-import { AnswerContent, CitedWebPages, LocalCitations, OutcomeAction, ResearchPanel } from './answer-research'
+import { AnswerContent, LocalCitations, OutcomeAction, ResearchPanel } from './answer-research'
 import { AnswerProcess } from './answer-process'
 import { AnswerGallery } from './answer-gallery'
 import { GlideMenu, TopicDock } from '../../components'
 import { StoryClues, WorkInfo } from './work-chat-panels'
 
-const sheetLabels = { work: '目录与对话', research: '出处与依据', clues: '剧情线索', setting: '故事背景' }
+const sheetLabels = { more: '更多', work: '目录与对话', research: '出处与依据', clues: '剧情线索', setting: '故事背景' }
 type Sheet = keyof typeof sheetLabels
 type Props = {
   world: WorldOverview
@@ -96,7 +96,8 @@ export function WorkChat({
   const form = useRef<HTMLFormElement>(null)
   const followEnd = useRef(true)
   const lastAnswer = turns.at(-1)
-  const lastCompleted = latestCompletedExplorationTurn(turns)
+  const [showBottom, setShowBottom] = useState(false)
+  const [durations, setDurations] = useState<Record<string, number>>({})
   const completedId = lastAnswer?.status === 'completed' ? lastAnswer.id : undefined
   const latestId = optimistic?.id ?? turns.at(-1)?.id
   const panelTurn = turns.find(turn => turn.id === selectedTurnId)
@@ -114,7 +115,7 @@ export function WorkChat({
   }, [work.slug, work.work_id, work.revision, chapter?.slug, sceneSlug])
   const scenePage = detail && detail.work.work_id === work.work_id && detail.work.revision === work.revision &&
     detail.scene.slug === sceneSlug && detail.chapter.slug === chapter?.slug ? detail : undefined
-  const followUps = lastCompleted?.followUps ?? []
+  const followUps = lastAnswer?.status === 'completed' && !optimistic ? lastAnswer.followUps ?? [] : []
   const { error, setDraft } = controls
   const locked = controls.mode !== 'ready' || controls.busy
   const setting = world.reader_intro?.setting || world.world_setting
@@ -172,6 +173,7 @@ export function WorkChat({
 
   useLayoutEffect(() => {
     followEnd.current = true
+    setShowBottom(false)
     const pane = thread.current
     if (pane) pane.scrollTop = pane.scrollHeight
   }, [sessionId, latestId])
@@ -190,10 +192,13 @@ export function WorkChat({
     const log = pane?.firstElementChild
     if (!pane || !log) return
     const rememberPosition = () => {
-      followEnd.current = pane.scrollHeight - pane.clientHeight - pane.scrollTop < 80
+      const distance = pane.scrollHeight - pane.clientHeight - pane.scrollTop
+      followEnd.current = distance < 80
+      setShowBottom(!followEnd.current && distance > pane.clientHeight)
     }
     const observer = new ResizeObserver(() => {
       if (followEnd.current) pane.scrollTop = pane.scrollHeight
+      rememberPosition()
     })
     observer.observe(log, { box: 'border-box' })
     observer.observe(pane)
@@ -240,7 +245,7 @@ export function WorkChat({
   const clues = <StoryClues world={world} chapter={chapter ?? firstChapter} scene={scene} scenePage={scenePage}
     openingCharacters={opening.characterSlugs} overviewHref={overviewHref} linkTo={linkTo}/>
   const sources = panelTurn && <ResearchPanel key={panelTurn.id} turn={panelTurn} linkTo={linkTo}/>
-  const tabTitle = activeSessionTitle || turns[0]?.question || optimistic?.question || work.title
+  const tabTitle = activeSessionTitle || turns[0]?.question || optimistic?.question || '新对话'
 
   return <div className="work-chat-shell" ref={shell}><Layout active="works"><div className="wc-layout" data-right-open={rightOpen ? 'true' : 'false'}>
     <div className="wc-left">
@@ -272,6 +277,14 @@ export function WorkChat({
 
     <section className={hasMessages ? "wc-center" : "wc-center wc-empty"} aria-label="作品故事">
       <div className="wc-center-bar">
+        <div className="wc-mobile-bar">
+          <a href={work.href} aria-label="返回作品"><Icon name="left" size={18}/></a>
+          <button type="button" className="wc-mobile-title" aria-haspopup="dialog" onClick={() => show('work')}>
+            <small>{work.title}</small><strong>{tabTitle}</strong>
+          </button>
+          {onNewChat && <button type="button" aria-label="新对话" disabled={locked} onClick={onNewChat}>＋</button>}
+          <button type="button" aria-label="更多" aria-haspopup="dialog" onClick={() => show('more')}>⋯</button>
+        </div>
         <div className="wc-center-tabs">
           <span className="wc-tab" title={tabTitle}>
             <span>{tabTitle}</span>
@@ -315,7 +328,8 @@ export function WorkChat({
           {turns.map(turn => {
             return <article className="wc-turn" key={turn.id}>
               <p className="wc-user" aria-label="你的问题">{turn.question}</p>
-              <AnswerProcess turn={turn}/>
+              <AnswerProcess turn={turn} onSettled={seconds => setDurations(previous =>
+                previous[turn.id] === seconds ? previous : { ...previous, [turn.id]: seconds })}/>
               {!turn.answer && (Boolean(turn.research?.length || turn.cards?.length) || turn.artifact) && (
                 <button className="wc-open-research" type="button"
                   aria-label={'看这次的出处：' + turn.question} onClick={event => inspectTurn(turn, event.currentTarget)}>
@@ -327,10 +341,9 @@ export function WorkChat({
                 <div className="wc-answer">
                   <AnswerContent turn={turn} linkTo={linkTo}/>
                   {!turn.streamVersion && !turn.outcome && turn.media === undefined && <AnswerGallery world={world} turn={turn} linkTo={linkTo}/>}
-                  <CitedWebPages turn={turn}/>
-                  {(!turn.streamVersion || turn.status !== 'running') &&
-                    <LocalCitations turn={turn} linkTo={linkTo} onInspect={trigger => inspectTurn(turn, trigger)}/>}
-                  {followUps.length > 0 && turn.id === lastCompleted?.id && (
+                  {turn.status !== 'running' &&
+                    <LocalCitations turn={turn} linkTo={linkTo} seconds={durations[turn.id]} regenerate={locked ? undefined : () => retry(turn)} onInspect={trigger => inspectTurn(turn, trigger)}/>}
+                  {followUps.length > 0 && turn.id === lastAnswer?.id && (
                     <nav className="wc-follow" aria-label="接着聊">
                       <small>接着聊</small>
                       <GlideMenu className="wc-follow-list">
@@ -396,6 +409,12 @@ export function WorkChat({
       </div>}
 
       <div className="wc-entry">
+        {hasMessages && showBottom && <button type="button" className="wc-to-bottom" aria-label="回到底部" onClick={() => {
+          if (thread.current) thread.current.scrollTop = thread.current.scrollHeight
+          followEnd.current = true
+          setShowBottom(false)
+          thread.current?.focus({ preventScroll: true })
+        }}>↓</button>}
         {hasMessages && suggestions.length > 0 && (
           <TopicDock
             groups={topicDockGroups}
@@ -457,6 +476,11 @@ export function WorkChat({
       onClose={() => { setSheet(null); if (sheet === 'research') returnToStory() }} onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>
       <div className="wc-sheet-inner"><div className="wc-sheet-head"><b>{sheet && sheetLabels[sheet]}</b><button onClick={() => dialog.current?.close()}>关闭</button></div>
         {sheet === 'work' && <>{navigation}{info}</>}{sheet === 'clues' && clues}{sheet === 'research' && sources}
+        {sheet === 'more' && <div className="wc-more-list">
+          <button type="button" onClick={() => show('work')}>目录</button>
+          <button type="button" onClick={() => show('clues')}>作品概览</button>
+          {positionHref && <a href={positionHref}>接着读</a>}
+        </div>}
         {sheet === 'setting' && <p id="world-setting">{setting}</p>}
 
       </div>

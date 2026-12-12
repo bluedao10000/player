@@ -19,7 +19,7 @@ export function useElapsedSeconds(running: boolean) {
     if (startedRef.current !== null) {
       const total = (performance.now() - startedRef.current) / 1000
       startedRef.current = null
-      if (total >= 0.3) setSettledSeconds(total)
+      setSettledSeconds(total)
     }
     setElapsed(0)
   }, [running])

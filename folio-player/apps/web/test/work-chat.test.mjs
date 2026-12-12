@@ -233,7 +233,8 @@ test('source panel shows the selected turn’s actual web attempts; only cited p
   const html = renderToStaticMarkup(createElement(WorkChat, { ...props, turns: [older, turn] }))
   const body = html.match(/<section class="wc-center"[\s\S]+?<\/section><aside class="wc-side wc-right"/)[0]
   assert.match(body, /官方新闻稿/)
-  assert.doesNotMatch(body, /候选资料页|先前查找的词/)
+  assert.doesNotMatch(body, /候选资料页/)
+  assert.match(body, /联网搜索 · 先前查找的词/)
   const panel = html.match(/<aside class="wc-side wc-right"[\s\S]+?<\/aside>/)[0]
   assert.match(panel, /作品档案/)
   assert.doesNotMatch(panel, /作品 官方公告|候选资料页/)
@@ -273,14 +274,14 @@ test('historical gap prose is readable without a consent action', async () => {
   assert.doesNotMatch(html, /wc-gap-card|防剧透|放开范围|允许剧透重答/)
 })
 
-test('the live waiting line follows the public lookup and disappears with the first visible text', async () => {
+test('the trace title follows the public lookup and switches when prose arrives', async () => {
   const { AnswerProcess } = await vite.ssrLoadModule('/src/features/worlds/answer-process.tsx')
   const show = patch => renderToStaticMarkup(createElement(AnswerProcess, { turn: { answer: '', status: 'running', ...patch } }))
   assert.match(show({}), /正在翻小本本对这段剧情/)
   assert.match(show({ research: [{ status: 'searching', query: '配音' }] }), /正在去扒幕后花絮/)
   assert.match(show({ research: [{ status: 'searching', query: '作品简介与版本资料' }] }), /正在找资料/)
-  assert.equal(show({ answer: '咦' }), '')
-  assert.equal(show({ status: 'completed' }), '')
+  assert.match(show({ answer: '咦' }), /正在写回答/)
+  assert.match(show({ status: 'completed' }), /查了 0 步 · 引用 0 处/)
 })
 
 test('the latest completed Go turn supplies the contextual follow-ups and failed turns offer retry', async () => {
@@ -299,7 +300,7 @@ test('the latest completed Go turn supplies the contextual follow-ups and failed
     ],
     controls: { draft: '', mode: 'ready' },
   }))
-  assert.match(html, /aria-label="接着聊"[\s\S]*阿西莫夫为什么盯着药瓶/)
+  assert.doesNotMatch(html, /aria-label="接着聊"|阿西莫夫为什么盯着药瓶/)
   assert.doesNotMatch(html, /旧问题不该露出来/)
   assert.match(html, /对话暂时加载不出来。[\s\S]*重试/)
 })
@@ -318,7 +319,7 @@ test('local-only citations avoid duplicate inspect buttons and hide the topic st
     cards: [localCard], followUps: ['阿西莫夫为什么一直盯着门口？'],
   }
   const localHtml = renderToStaticMarkup(createElement(WorkChat, { ...props, turns: [localTurn] }))
-  assert.match(localHtml, /对应剧情 · 1/)
+  assert.match(localHtml, /class="wc-source-chip"[^>]*aria-label="出处 1 · 酒吧对峙"/)
   assert.doesNotMatch(localHtml, /wc-open-research|看出处/)
   assert.match(localHtml, /aria-label="接着聊"/)
   assert.doesNotMatch(localHtml, /class="ui-topic-strip"/)
@@ -326,7 +327,7 @@ test('local-only citations avoid duplicate inspect buttons and hide the topic st
 
   const mixedTurn = { ...localTurn, id: 'mixed', cards: [localCard, webCard], followUps: [] }
   const mixedHtml = renderToStaticMarkup(createElement(WorkChat, { ...props, turns: [mixedTurn] }))
-  assert.match(mixedHtml, /对应剧情 · 1/)
+  assert.match(mixedHtml, /class="wc-source-chip"[^>]*aria-label="出处 1 · 酒吧对峙"/)
   assert.match(mixedHtml, /class="wc-open-research"[^>]*>[\s\S]*查证记录/)
   assert.match(mixedHtml, /class="ui-topic-strip"/)
 
@@ -354,4 +355,33 @@ test('starter topics prefer unique editorial questions and fill the remaining ca
     if (kind !== 'work') assert.equal(cards[0].category, '同人')
     assert.deepEqual(starterTopics(kind, {}).map(card => card.category), ['伏笔', '人物', '走向', '同人'])
   }
+})
+
+test('trace steps reflect recorded local sources, every search and the returned artifact', async () => {
+  const { traceSteps } = await vite.ssrLoadModule('/src/features/worlds/answer-process.tsx')
+  const turn = { status: 'running', cards: [{ kind: 'scene' }, { kind: 'web' }],
+    research: [{ query: '甲', status: 'failed', cards: [] }, { query: '乙', status: 'searching', cards: [] }],
+    artifact: { title: '时间线' } }
+  assert.deepEqual(traceSteps(turn).map(s => [s.title, s.detail]), [
+    ['读取作品资料', '1 处本地出处'], ['联网搜索 · 甲', '搜索失败'], ['联网搜索 · 乙', '搜索中'], ['整理成卡片', '时间线'],
+  ])
+  assert.equal(traceSteps(turn)[1].failed, true)
+  assert.equal(traceSteps(turn)[2].active, true)
+  assert.equal(traceSteps({ ...turn, status: 'interrupted' })[2].detail, '已结束')
+  assert.deepEqual(traceSteps({ cards: [{ kind: 'web' }], process: [{ kind: 'stage', name: 'check' }] }), [])
+})
+
+test('citation previews use the referenced source, preserve local navigation and validate web links', async () => {
+  const { CitationPreview, AnswerContent } = await vite.ssrLoadModule('/src/features/worlds/answer-research.tsx')
+  const linkTo = href => href + '?explore=1'
+  const card = { id: 'local', kind: 'assertion', assertionType: 'fact', title: '资料标题', text: '原文摘录', href: '/work/example/chapter/first' }
+  const render = card => renderToStaticMarkup(createElement(CitationPreview, { card, number: 2, linkTo }))
+  assert.match(render(card), /出处 2 · 剧情片段.*资料标题.*原文摘录.*href="[^"]+\?explore=1".*跳到原文/)
+  assert.match(render({ ...card, kind: 'web', href: 'https://news.example/article' }), /网页.*target="_blank".*noopener noreferrer.*打开网页/)
+  assert.equal(render({ ...card, kind: 'web', href: 'javascript:alert(1)' }), '')
+  const turn = { answer: '回答', status: 'completed', streamVersion: 1, cards: [card],
+    bindings: [{ paragraph: 1, cardIds: ['missing', card.id, card.id] }] }
+  const markup = renderToStaticMarkup(createElement(AnswerContent, { turn, linkTo }))
+  assert.equal((markup.match(/aria-haspopup="dialog"/g) ?? []).length, 1)
+  assert.doesNotMatch(markup, /<a /)
 })

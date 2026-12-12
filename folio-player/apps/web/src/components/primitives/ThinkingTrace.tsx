@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import { Chip } from '../atoms/Chip'
 import { PixelLoader } from '../atoms/PixelLoader'
 import { ShimmerText } from '../atoms/ShimmerText'
@@ -30,6 +30,7 @@ export type TraceNote = {
 export type ThinkingTraceProps = {
   running: boolean
   liveLabel: string
+  onSettled?: (seconds: number) => void
   runningTag?: string
   summaryParts: string[]
   steps: TraceStepItem[]
@@ -82,6 +83,7 @@ export function ThinkingTrace({
   running,
   liveLabel,
   runningTag,
+  onSettled,
   summaryParts,
   steps,
   webLinks = [],
@@ -104,11 +106,17 @@ export function ThinkingTrace({
     }
     if (wasRunning.current) {
       wasRunning.current = false
+      setManualExpanded(null)
       const settle = window.setTimeout(() => setAutoExpanded(false), 460)
       return () => window.clearTimeout(settle)
     }
     setAutoExpanded(false)
   }, [running])
+
+  const reportDuration = useEffectEvent((seconds: number) => onSettled?.(seconds))
+  useEffect(() => {
+    if (settledSeconds !== null) reportDuration(settledSeconds)
+  }, [settledSeconds])
 
   const expanded = manualExpanded ?? autoExpanded
 
@@ -142,7 +150,7 @@ export function ThinkingTrace({
             <>
               <ShimmerText>{liveLabel}</ShimmerText>
               {runningTag && <span className="ui-trace-meta-tag">{runningTag}</span>}
-              {elapsed >= 0.2 && <span className="ui-trace-elapsed">{elapsed.toFixed(1)}s</span>}
+              {elapsed >= 0.2 && <span aria-hidden="true" className="ui-trace-elapsed">{elapsed.toFixed(1)}s</span>}
             </>
           ) : (
             <span className="ui-trace-done-label">{doneSummary}</span>

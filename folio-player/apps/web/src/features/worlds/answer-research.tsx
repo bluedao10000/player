@@ -1,11 +1,11 @@
-import { Fragment } from 'react'
+import { Fragment, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { AnswerMedia } from './answer-gallery'
 import { ViewportImage } from '../../lib/viewport-image'
-import { useState } from 'react'
 import { assertionLabel, explorationContentHref, type ExplorationCard, type ExplorationTurn } from '@anime/shared/exploration'
 import { Icon } from '../post/icons'
 import type { IconName } from '../post/icons'
-import { AnswerActionBar, type SourceDrawerItem } from '../../components'
+import { AnswerActionBar } from '../../components'
 import './answer-research.css'
 
 type LinkTo = (href: string) => string | undefined
@@ -71,60 +71,92 @@ const localKinds: Record<string, string> = {
   character: '角色', person: '角色', scene: '场景', relation: '关系', evidence: '片段', chapter: '章节', work: '版本',
 }
 
-export function LocalCitations({
-  turn,
-  linkTo,
-  onInspect,
-}: {
+type CitationProps = { card: ExplorationCard; number: number; linkTo: LinkTo }
+
+export function CitationPreview({ card, number, linkTo }: CitationProps) {
+  const link = citationLink(card, linkTo)
+  if (!link) return null
+  return <>
+    <small>出处 {number} · {assertionLabel(card) ?? localKinds[card.kind] ?? (card.kind === 'web' ? '网页' : '片段')}</small>
+    <h3>{card.title}</h3>
+    {card.text && <blockquote>{card.text}</blockquote>}
+    <a {...link}>{card.kind === 'web' ? '打开网页' : '跳到原文'}</a>
+  </>
+}
+
+export function PreviewButton({ children, content, className, label, title, dialogLabel }: {
+  children: ReactNode; content: (close: () => void) => ReactNode; className: string
+  label: string; title?: string; dialogLabel: string
+}) {
+  const [open, setOpen] = useState(false)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const dialog = useRef<HTMLDialogElement>(null)
+  useLayoutEffect(() => {
+    const panel = dialog.current
+    const button = trigger.current
+    if (!open || !panel || !button) return
+    panel.showModal()
+    function position() {
+      if (!panel || !button || window.innerWidth <= 940) return
+      const rect = button.getBoundingClientRect()
+      panel.style.setProperty('--preview-left', Math.max(8, Math.min(rect.left, innerWidth - panel.offsetWidth - 8)) + 'px')
+      const top = rect.bottom + 6 + panel.offsetHeight <= innerHeight ? rect.bottom + 6 : rect.top - panel.offsetHeight - 6
+      panel.style.setProperty('--preview-top', Math.max(8, top) + 'px')
+    }
+    position()
+    window.addEventListener('resize', position)
+    window.addEventListener('scroll', position, true)
+    return () => {
+      window.removeEventListener('resize', position)
+      window.removeEventListener('scroll', position, true)
+      panel.close()
+      button.focus({ preventScroll: true })
+    }
+  }, [open])
+  return <><button type="button" className={className} ref={trigger} title={title} aria-haspopup="dialog"
+    aria-label={label} onClick={() => setOpen(true)}>{children}</button>
+    {open && createPortal(<dialog className="wc-citation-preview" ref={dialog} aria-label={dialogLabel}
+      onClose={event => { if (!event.currentTarget.open) setOpen(false) }} onClick={event => {
+        if (event.target !== dialog.current) return
+        const rect = event.currentTarget.getBoundingClientRect()
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) setOpen(false)
+      }}>
+      <button type="button" className="wc-preview-close" onClick={() => setOpen(false)}>关闭</button>
+      {content(() => setOpen(false))}
+    </dialog>, document.body)}
+  </>
+}
+
+function CitationButton({ card, number, linkTo, children, className }: CitationProps & { children: ReactNode; className: string }) {
+  return <PreviewButton className={className} title={card.source || card.title} label={`出处 ${number} · ${card.title}`}
+    dialogLabel={'出处预览 · ' + card.title} content={() => <CitationPreview card={card} number={number} linkTo={linkTo}/>}>{children}</PreviewButton>
+}
+
+export function LocalCitations({ turn, linkTo, onInspect, regenerate, seconds }: {
   turn: ExplorationTurn
   linkTo: LinkTo
   onInspect?: (trigger: HTMLButtonElement) => void
+  regenerate?: () => void
+  seconds?: number
 }) {
-  const local = turn.cards?.filter(c => c.kind !== 'web') ?? []
-  const hasExternalResearch = Boolean(
-    turn.research?.length || turn.cards?.some(c => c.kind === 'web') || turn.artifact,
-  )
-  const showInspect = Boolean(onInspect && (hasExternalResearch || (!local.length && turn.cards?.length)))
-
-  const sources: SourceDrawerItem[] = local.map(card => {
-    const link = citationLink(card, linkTo)
-    return {
-      id: card.id,
-      badge: assertionLabel(card) ?? localKinds[card.kind] ?? '片段',
-      title: card.title,
-      excerpt: card.text,
-      href: link?.href,
-      target: link && 'target' in link ? link.target : undefined,
-      rel: link && 'rel' in link ? link.rel : undefined,
-    }
-  })
-
-  const inspectLabel = local.length > 0
-    ? '查证记录'
-    : turn.cards?.length
-      ? '看出处 · ' + turn.cards.length
-      : '看出处'
-
-  return (
-    <AnswerActionBar
-      className="wc-answer-foot"
-      copyText={turn.answer || undefined}
-      sources={sources}
-      trailingIcon={<Icon name="forward" size={12} />}
-      trailingAction={showInspect && onInspect ? (
-        <button
-          className="wc-open-research"
-          type="button"
-          aria-label={'看这次的出处：' + turn.question}
-          onClick={event => onInspect(event.currentTarget)}
-        >
-          <Icon name="compass" size={13} />
-          <span>{inspectLabel}</span>
-          <Icon name="forward" size={11} />
-        </button>
-      ) : undefined}
-    />
-  )
+  const inspect = turn.research?.length || turn.cards?.some(card => card.kind === 'web') || turn.artifact
+  const scope = turn.contextKind ?? (turn.scene ? 'scene' : turn.chapter ? 'chapter' : 'work')
+  return <div className="wc-answer-foot">
+    <div className="wc-source-strip">
+      {turn.cards?.map((card, index) => citationLink(card, linkTo) && <CitationButton key={card.id} card={card}
+        number={index + 1} linkTo={linkTo} className="wc-source-chip"><b>{index + 1}</b><span>{card.title}</span></CitationButton>)}
+      {Boolean(inspect) && onInspect && <button className="wc-open-research" type="button"
+        aria-label={'看这次的出处：' + turn.question} onClick={event => onInspect(event.currentTarget)}>查证记录</button>}
+    </div>
+    <AnswerActionBar copyText={turn.answer} trailingAction={<>
+      {regenerate && turn.status === 'completed' && <button className="wc-regenerate" type="button" aria-label="重新生成" title="重新生成" onClick={regenerate}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M20 7v5h-5M4 17v-5h5M5.5 8A7.5 7.5 0 0 1 18 6.5l2 3M4 14.5l2 3A7.5 7.5 0 0 0 18.5 16"/>
+        </svg>
+      </button>}
+      <small className="wc-turn-meta">{{ scene: '这一幕', chapter: '这一集', work: '全作' }[scope]}{seconds !== undefined && ' · ' + seconds.toFixed(1) + 's'}</small>
+    </>}/>
+  </div>
 }
 
 export function CitedWebPages({ turn }: { turn: ExplorationTurn }) {
@@ -158,7 +190,7 @@ export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: Explorat
       const link = source && citationLink(source.card, linkTo)
       if (!source || !link) return []
       return [<sup key={id}>{' '}
-        <a {...link} aria-label={'出处 ' + source.number + ' · ' + source.card.title}>[{source.number}]</a>
+        <CitationButton {...source} linkTo={linkTo} className="wc-cite">{source.number}</CitationButton>
       </sup>]
     })
   }
@@ -169,10 +201,11 @@ export function AnswerContent({ turn, linkTo, paragraphClass }: { turn: Explorat
     group.push(item)
     liveMedia.set(item.afterParagraph, group)
   }
-  const paragraph = turn.answer && ((turn.streamVersion === 1 || turn.outcome || Array.isArray(turn.media))
-    ? answerParagraphs(turn.answer).map((text, index) =>
+  const paragraph = turn.answer && ((turn.streamVersion === 1 || turn.outcome || Array.isArray(turn.media) || turn.status === 'running')
+    ? answerParagraphs(turn.answer).map((text, index, paragraphs) =>
       <Fragment key={index}>
-        <p className={paragraphClass}>{text}{paragraphCitations(index + 1)}</p>
+        <p className={paragraphClass} data-streaming={turn.status === 'running' ? 'true' : undefined}
+          data-cursor={turn.status === 'running' && index === paragraphs.length - 1 ? 'true' : undefined}>{text}{paragraphCitations(index + 1)}</p>
         <AnswerMedia media={liveMedia.get(index + 1) ?? []} linkTo={linkTo}
           exposure={turn.liveMediaExposure ? { turn: turn.id, assets: turn.liveMediaExposure } : undefined}/>
       </Fragment>)
@@ -221,11 +254,11 @@ export function OutcomeAction({ turn, locked, onRetry }: {
   return turn.status === 'failed' ? <p className="wc-retry">对话暂时加载不出来。 <button type="button" disabled={locked} onClick={onRetry}>重试</button></p> : null
 }
 
-function searchState(search: WebSearch, turn: ExplorationTurn) {
+export function searchState(search: WebSearch, turn: ExplorationTurn) {
   if (search.status === 'searching') return turn.status === 'running' ? '搜索中' : '已结束'
   if (search.status === 'failed') return '搜索失败'
   if (search.status === 'interrupted') return '已停止'
-  return search.cards.length ? search.cards.length + ' 条结果' : '未找到结果'
+  return search.cards?.length ? search.cards.length + ' 条结果' : '未找到结果'
 }
 
 export function ResearchPanel({ turn, linkTo }: { turn: ExplorationTurn; linkTo: LinkTo }) {
