@@ -1489,7 +1489,7 @@
 .wc-cast-start { max-width: 740px; margin: 0 auto 22px; }
 .wc-cast-start h3 { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
 .wc-cast-start > div { display: flex; gap: 6px; overflow-x: auto; }
-.wc-cast-start button { flex: 0 0 64px; display: grid; justify-items: center; gap: 6px; padding: 4px; color: var(--muted); font-size: 12px; }
+.wc-cast-start button { flex: 0 0 64px; display: flex; flex-direction: column; align-items: center; min-width: 0; gap: 6px; padding: 4px; color: var(--muted); font-size: 12px; }
 .wc-avatar { overflow: hidden; flex: none; vertical-align: middle; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--sky); background: var(--sky-tint); font: 600 18px var(--display); }
 .wc-entity { display: inline; padding: 0; vertical-align: baseline; }
 .wc-entity .ui-entity-chip { font: 500 .9em var(--font); }
@@ -1546,3 +1546,10 @@
 .wc-entry .ui-topic-pop-head .ui-segmented { overflow-x: auto; min-width: 0; scrollbar-width: thin; }
 .wc-entry .ui-topic-pop-head .ui-segmented-item { flex: none; white-space: nowrap; }
 .wc-entry .ui-topic-pop-row > .wc-avatar { flex: none; }
+
+.wc-cast-name { display: block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.wc-entity-word { white-space: nowrap; }
+.wc-entity-word .ui-entity-chip { margin-inline-end: 0; padding-inline-end: 3px; }
+.work-chat-shell > main { display: flex; flex-direction: column; }
+.work-chat-shell > main > .wc-layout { flex: 1; min-height: 0; height: auto; }
+.work-chat-shell > main > :not(.wc-layout) { flex: none; }

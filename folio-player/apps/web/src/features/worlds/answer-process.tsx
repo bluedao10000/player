@@ -27,10 +27,13 @@ export function traceSteps(turn: ExplorationTurn) {
 
 export function AnswerProcess({ turn, onSettled }: { turn: ExplorationTurn; onSettled?: (seconds: number) => void }) {
   const steps = traceSteps(turn)
-  const summary = [`查了 ${steps.length} 步`, `引用 ${turn.cards?.length ?? 0} 处`]
+  const citations = turn.cards?.length ?? 0
+  const summary: string[] = []
+  if (steps.length) summary.push(`查了 ${steps.length} 步`)
+  if (citations) summary.push(`引用 ${citations} 处`)
   if (turn.status === 'interrupted') summary.unshift('已停止')
   if (turn.status === 'failed') summary.unshift('回答失败')
-  return <ThinkingTrace className={'wc-trace wc-trace-' + turn.status} running={turn.status === 'running'}
+  return <ThinkingTrace empty={!steps.length && (!citations || turn.status === 'failed')} className={'wc-trace wc-trace-' + turn.status} running={turn.status === 'running'}
     liveLabel={explorationProgressLabel(turn) ?? '正在写回答…'} steps={steps} summaryParts={summary}
     emptyRunningText="等待查证记录" onSettled={onSettled}/>
 }

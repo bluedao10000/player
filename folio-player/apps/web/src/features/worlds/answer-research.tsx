@@ -157,13 +157,14 @@ function paragraphEntities(text: string, linkTo: LinkTo, { people, fanNames, onF
     const { person } = match
     const avatar = <CharacterAvatar {...person} size={19}/>
     const href = linkTo(person.href)
-    nodes.push(text.slice(end, match.start), <PreviewButton key={person.slug} className="wc-entity"
+    const suffix = /^(?:['’]s\b)?[,.;:!?)、。，；：！？）]*/iu.exec(text.slice(match.end))?.[0] ?? ''
+    nodes.push(text.slice(end, match.start), <span key={person.slug} className="wc-entity-word"><PreviewButton className="wc-entity"
       label={person.name} dialogLabel={'角色 · ' + person.name} content={close => <>
         <CharacterAvatar {...person}/><h3>{person.name}</h3><p>{person.role}</p>
         {href && <a href={href}>去角色页</a>}
         {fanNames?.includes(person.name) && <button type="button" onClick={() => { close(); onFan?.(person.name) }}>和{person.name}聊（同人）</button>}
-      </>}><EntityChip monogram={avatar} tone="web">{person.name}</EntityChip></PreviewButton>)
-    end = match.end
+      </>}><EntityChip monogram={avatar} tone="web">{person.name}</EntityChip></PreviewButton>{suffix}</span>)
+    end = match.end + suffix.length
   }
   nodes.push(text.slice(end))
   return nodes
