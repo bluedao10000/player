@@ -159,6 +159,7 @@ test('home and directory SSR use current asset tags, escaped home data and the b
   const fetch = t.mock.method(globalThis, 'fetch', async (url, options) => {
     if (url.pathname === knowledge + 'weekly-updates') {
       assert.equal(url.href, businessOrigin + knowledge + 'weekly-updates?region=global')
+      assert.equal(options.redirect, 'manual')
       return Response.json({ items: [{ work: 'tidepost', chapter: 'night-courier', workName: '潮汐邮局', episode: 1, status: 'aired' }] })
     }
     assert.equal(url.href, contentOrigin + knowledge + 'discovery')

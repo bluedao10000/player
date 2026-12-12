@@ -49,7 +49,7 @@ export async function weeklyUpdates(region: 'cn' | 'global', origin?: string) {
     const base = typeof window === 'undefined' ? origin ?? serverKnowledgeApiUrl() : window.location.origin
     const url = new URL(weeklyUpdatesPath, base)
     url.searchParams.set('region', region)
-    const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(2500) })
+    const response = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(2500) })
     if (!response.ok) {
       await response.body?.cancel()
       return null
