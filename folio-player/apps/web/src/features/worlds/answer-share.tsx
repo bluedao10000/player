@@ -96,5 +96,5 @@ function ShareCanvas({ card }: { card: Card }) {
 
 export function AnswerShare(card: Card) {
   return <PreviewButton label="分享回答" className="wc-regenerate" dialogLabel="分享卡预览"
-    content={() => <ShareCanvas card={card}/>}>分享</PreviewButton>
+    content={() => <ShareCanvas card={card}/>}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg>分享</PreviewButton>
 }

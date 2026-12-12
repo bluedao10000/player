@@ -163,3 +163,13 @@ export function formatSessionEntries(
     return { ...item, displayTitle: count === 1 ? base : `${base}（${count}）` }
   })
 }
+
+export function chatCast(people: CharacterCard[], scene: CharacterCard[], chapterNames: string[]) {
+  const bySlug = new Map(people.map(person => [person.slug, person]))
+  const result = new Map<string, CharacterCard>()
+  for (const person of [...scene, ...chapterNames.flatMap(slug => bySlug.get(slug) ?? []), ...people]) {
+    if (!result.has(person.slug)) result.set(person.slug, { ...person, portrait: person.portrait || bySlug.get(person.slug)?.portrait })
+    if (result.size === 8) break
+  }
+  return [...result.values()]
+}

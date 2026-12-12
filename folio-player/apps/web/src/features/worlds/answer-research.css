@@ -200,7 +200,7 @@
 .wc-source-chip span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; }
 .wc-answer-foot .ui-answer-foot { margin-top: 4px; }
 .wc-turn-meta { margin-left: auto; }
-.wc-regenerate { display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--r-control); color: var(--muted); }
+.wc-regenerate { display: inline-flex; align-items: center; justify-content: center; flex: none; gap: 4px; min-width: 28px; height: 28px; padding: 0 4px; white-space: nowrap; font-size: 13px; border-radius: var(--r-control); color: var(--muted); }
 .wc-regenerate:hover { background: var(--hover); color: var(--text); }
 @media (max-width: 940px) {
   .wc-citation-preview { inset: auto 0 0; width: 100%; max-width: 100%; padding-bottom: max(20px, env(safe-area-inset-bottom)); border-radius: var(--r-window) var(--r-window) 0 0; }

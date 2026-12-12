@@ -135,7 +135,7 @@ export function Membership({ readerId }: { readerId: string }) {
       : 0
 
   return (
-    <section className="me-card me-membership" aria-label="会员权益">
+    <section id="membership" className="me-card me-membership" aria-label="会员权益">
       <div className="me-card-head">
         <h2>会员与积分</h2>
         {data && (

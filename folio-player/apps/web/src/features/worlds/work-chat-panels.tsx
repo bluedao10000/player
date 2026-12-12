@@ -1,6 +1,7 @@
 import { chapterLabel } from '@anime/shared/knowledge'
 import type { ChapterCard, CharacterCard, SceneCard, SceneDetail, WorldOverview } from '@anime/shared/knowledge'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
+import { CharacterAvatar } from './character-avatar'
 import { SectionHeader } from '../post/design'
 import { Icon } from '../post/icons'
 import { readableChapters, scopeOf } from './work-chat-data'
@@ -18,7 +19,7 @@ function Chapters({ chapters, work, currentSlug, linkTo }: { chapters: ChapterCa
 
 function Cast({ people, linkTo }: { people: CharacterCard[]; linkTo: LinkTo }) {
   return <ul className="wc-list wc-cast">{people.map(p => <li key={p.slug}><a href={linkTo(p.href)}>
-    {p.portrait ? <ResponsiveArtwork reference={p.portrait} widths={[240]} sizes="36px" width={36} height={36} loading="lazy" alt="" /> : <span className="wc-initial" aria-hidden="true">{p.name[0]}</span>}
+    <CharacterAvatar {...p} size={36}/>
     <span>{p.name}<small>{p.role}</small></span>
   </a></li>)}</ul>
 }

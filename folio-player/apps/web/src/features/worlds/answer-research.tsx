@@ -1,3 +1,4 @@
+import { CharacterAvatar } from './character-avatar'
 import { Fragment, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { AnswerMedia } from './answer-gallery'
@@ -73,14 +74,25 @@ const localKinds: Record<string, string> = {
   character: '角色', person: '角色', scene: '场景', relation: '关系', evidence: '片段', chapter: '章节', work: '版本',
 }
 
-type CitationProps = { card: ExplorationCard; number: number; linkTo: LinkTo }
+type CitationLocation = { slug: string; title: string; href: string }
+export function sourceTitle(card: ExplorationCard, chapters: CitationLocation[] = [], scenes: CitationLocation[] = []) {
+  const title = card.title?.trim()
+  const path = card.href?.split(/[?#]/)[0]
+  const places = [...scenes, ...chapters]
+  const place = places.find(item => item.href === path) ?? places.find(item => item.slug === title)
+  const looksLikeSlug = title && /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(title)
+  if (title && (card.kind === 'web' || !looksLikeSlug)) return title
+  return assertionLabel(card) || place?.title || localKinds[card.kind] || (card.kind === 'web' ? '网页' : '片段')
+}
 
-export function CitationPreview({ card, number, linkTo }: CitationProps) {
+type CitationProps = { displayTitle?: string; card: ExplorationCard; number: number; linkTo: LinkTo }
+
+export function CitationPreview({ card, number, linkTo, displayTitle }: CitationProps) {
   const link = citationLink(card, linkTo)
   if (!link) return null
   return <>
     <small>出处 {number} · {assertionLabel(card) ?? localKinds[card.kind] ?? (card.kind === 'web' ? '网页' : '片段')}</small>
-    <h3>{card.title}</h3>
+    <h3>{displayTitle ?? sourceTitle(card)}</h3>
     {card.text && <blockquote>{card.text}</blockquote>}
     <a {...link}>{card.kind === 'web' ? '打开网页' : '跳到原文'}</a>
   </>
@@ -129,9 +141,9 @@ export function PreviewButton({ children, content, className, label, title, dial
   </>
 }
 
-function CitationButton({ card, number, linkTo, children, className }: CitationProps & { children: ReactNode; className: string }) {
-  return <PreviewButton className={className} title={card.source || card.title} label={`出处 ${number} · ${card.title}`}
-    dialogLabel={'出处预览 · ' + card.title} content={() => <CitationPreview card={card} number={number} linkTo={linkTo}/>}>{children}</PreviewButton>
+function CitationButton({ card, number, linkTo, children, className, displayTitle = sourceTitle(card) }: CitationProps & { children: ReactNode; className: string }) {
+  return <PreviewButton className={className} title={card.source || displayTitle} label={`出处 ${number} · ${displayTitle}`}
+    dialogLabel={'出处预览 · ' + displayTitle} content={() => <CitationPreview displayTitle={displayTitle} card={card} number={number} linkTo={linkTo}/>}>{children}</PreviewButton>
 }
 
 type CastProps = { people?: CharacterCard[]; fanNames?: string[]; onFan?: (name: string) => void }
@@ -143,25 +155,27 @@ function paragraphEntities(text: string, linkTo: LinkTo, { people, fanNames, onF
   let end = 0
   for (const match of matches) {
     const { person } = match
-    const mono = Array.from(person.name)[0]
+    const avatar = <CharacterAvatar {...person} size={19}/>
     const href = linkTo(person.href)
     nodes.push(text.slice(end, match.start), <PreviewButton key={person.slug} className="wc-entity"
       label={person.name} dialogLabel={'角色 · ' + person.name} content={close => <>
-        <span className="wc-monogram">{mono}</span><h3>{person.name}</h3><p>{person.role}</p>
+        <CharacterAvatar {...person}/><h3>{person.name}</h3><p>{person.role}</p>
         {href && <a href={href}>去角色页</a>}
         {fanNames?.includes(person.name) && <button type="button" onClick={() => { close(); onFan?.(person.name) }}>和{person.name}聊（同人）</button>}
-      </>}><EntityChip monogram={mono} tone="web">{person.name}</EntityChip></PreviewButton>)
+      </>}><EntityChip monogram={avatar} tone="web">{person.name}</EntityChip></PreviewButton>)
     end = match.end
   }
   nodes.push(text.slice(end))
   return nodes
 }
 
-export function LocalCitations({ turn, linkTo, onInspect, regenerate, seconds, share }: {
+export function LocalCitations({ turn, linkTo, onInspect, regenerate, seconds, share, chapters, scenes }: {
   turn: ExplorationTurn
   linkTo: LinkTo
   onInspect?: (trigger: HTMLButtonElement) => void
   regenerate?: () => void
+  chapters?: CitationLocation[]
+  scenes?: CitationLocation[]
   share?: ReactNode
   seconds?: number
 }) {
@@ -169,8 +183,11 @@ export function LocalCitations({ turn, linkTo, onInspect, regenerate, seconds, s
   const scope = turn.contextKind ?? (turn.scene ? 'scene' : turn.chapter ? 'chapter' : 'work')
   return <div className="wc-answer-foot">
     <div className="wc-source-strip">
-      {turn.cards?.map((card, index) => citationLink(card, linkTo) && <CitationButton key={card.id} card={card}
-        number={index + 1} linkTo={linkTo} className="wc-source-chip"><b>{index + 1}</b><span>{card.title}</span></CitationButton>)}
+      {turn.cards?.map((card, index) => {
+        const title = sourceTitle(card, chapters, scenes)
+        return citationLink(card, linkTo) && <CitationButton key={card.id} card={card} displayTitle={title} number={index + 1}
+          linkTo={linkTo} className="wc-source-chip"><b>{index + 1}</b><span>{title}</span></CitationButton>
+      })}
       {Boolean(inspect) && onInspect && <button className="wc-open-research" type="button"
         aria-label={'看这次的出处：' + turn.question} onClick={event => onInspect(event.currentTarget)}>查证记录</button>}
     </div>
@@ -208,7 +225,7 @@ function answerParagraphs(answer: string) {
   return paragraphs
 }
 
-export function AnswerContent({ turn, linkTo, paragraphClass, ...cast }: CastProps & { turn: ExplorationTurn; linkTo: LinkTo; paragraphClass?: string }) {
+export function AnswerContent({ turn, linkTo, paragraphClass, chapters, scenes, ...cast }: CastProps & { chapters?: CitationLocation[]; scenes?: CitationLocation[]; turn: ExplorationTurn; linkTo: LinkTo; paragraphClass?: string }) {
   const cardsByID = new Map((turn.cards ?? []).map((card, index) => [card.id, { card, number: index + 1 }]))
   function paragraphCitations(paragraph: number) {
     const ids = new Set(turn.bindings?.filter(binding => binding.paragraph === paragraph).flatMap(binding => binding.cardIds))
@@ -217,7 +234,7 @@ export function AnswerContent({ turn, linkTo, paragraphClass, ...cast }: CastPro
       const link = source && citationLink(source.card, linkTo)
       if (!source || !link) return []
       return [<sup key={id}>{' '}
-        <CitationButton {...source} linkTo={linkTo} className="wc-cite">{source.number}</CitationButton>
+        <CitationButton {...source} displayTitle={sourceTitle(source.card, chapters, scenes)} linkTo={linkTo} className="wc-cite">{source.number}</CitationButton>
       </sup>]
     })
   }
