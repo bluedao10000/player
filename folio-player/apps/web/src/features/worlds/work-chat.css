@@ -1542,3 +1542,7 @@
   .wc-opening .wc-scene-thumb { height: clamp(100px, 16dvh, 170px); }
   .wc-opening .wc-starter-grid button { min-height: 80px; }
 }
+
+.wc-entry .ui-topic-pop-head .ui-segmented { overflow-x: auto; min-width: 0; scrollbar-width: thin; }
+.wc-entry .ui-topic-pop-head .ui-segmented-item { flex: none; white-space: nowrap; }
+.wc-entry .ui-topic-pop-row > .wc-avatar { flex: none; }

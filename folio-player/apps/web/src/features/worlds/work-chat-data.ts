@@ -1,4 +1,4 @@
-import { chapterLabel, type ChapterCard, type CharacterCard, type WorldCard, type WorldOverview } from '@anime/shared/knowledge'
+import { chapterLabel, type ChapterCard, type CharacterCard, type WorldCard, type SceneCard, type WorldOverview } from '@anime/shared/knowledge'
 import type { ExplorationContextKind } from '@anime/shared/exploration'
 
 export function questionKey(text: string) {
@@ -37,38 +37,6 @@ export function scopeOf(world: WorldOverview, chapterCount = readableChapters(wo
 export function companionTopics(kind: ExplorationContextKind, work: { companion_topics?: string[] }, chapter?: ChapterCard) {
   const topics = (kind === 'work' ? work : chapter)?.companion_topics
   return Array.isArray(topics) ? [...new Set(topics.filter(q => typeof q === 'string' && q.trim()))] : []
-}
-
-const starterKinds = [
-  { category: '伏笔', icon: 'book', match: /伏笔|暗示|线索|暗线/ },
-  { category: '人物', icon: 'people', match: /人物|角色|动机|关系|谁/ },
-  { category: '走向', icon: 'compass', match: /走向|后来|后续|接下来|结局/ },
-  { category: '同人', icon: 'spark', match: /同人|演绎|对话/ },
-] as const
-
-const templates = {
-  work: ['这部作品有哪些值得留意的伏笔？', '哪些角色关系牵动了主线？', '故事的转折点在哪里？', '挑一个角色，来段同人对话'],
-  chapter: ['这一集埋了哪些伏笔？', '这一集里谁的选择最关键？', '这一集会怎样影响后面的剧情？', '指定一个本集角色，来段同人对话'],
-  scene: ['这一幕里有哪些容易错过的线索？', '这一幕里的人物各有什么打算？', '这场戏怎样推动了剧情？', '让这幕里的角色再聊几句吧'],
-}
-
-export function starterTopics(kind: ExplorationContextKind, work: Pick<WorldCard, 'companion_topics'>, chapter?: ChapterCard) {
-  type Starter = { category: string; icon: typeof starterKinds[number]['icon']; question: string }
-  const result: Starter[] = []
-  const seen = new Set<string>()
-  function add(question: string, metadata: Pick<Starter, 'category' | 'icon'>) {
-    const key = questionKey(question)
-    if (!key || seen.has(key) || result.length === 4) return
-    seen.add(key)
-    result.push({ category: metadata.category, icon: metadata.icon, question: question.trim() })
-  }
-  for (const question of companionTopics(kind, work, chapter)) {
-    const match = starterKinds[3].match.test(question) ? starterKinds[3] : starterKinds.find(item => item.match.test(question))
-    add(question, match ?? { category: '推荐', icon: 'spark' })
-  }
-  const missing = starterKinds.filter(item => !result.some(topic => topic.category === item.category))
-  for (const item of [...missing, ...starterKinds]) add(templates[kind][starterKinds.indexOf(item)], item)
-  return result
 }
 
 export function companionChapterLabel(work: WorldCard, chapter: ChapterCard) {
@@ -172,4 +140,85 @@ export function chatCast(people: CharacterCard[], scene: CharacterCard[], chapte
     if (result.size === 8) break
   }
   return [...result.values()]
+}
+
+const dimensions = [
+  ['intro', '入门', 'book'], ['people', '人物', 'people'], ['plot', '剧情', 'compass'],
+  ['details', '伏笔与细节', 'book'], ['setting', '世界观', 'compass'],
+  ['production', '幕后', 'spark'], ['fan', '同人', 'spark'],
+] as const
+type Dimension = typeof dimensions[number]
+type Topic = { question: string; person?: CharacterCard }
+type TopicGroup = { id: Dimension[0]; label: Dimension[1]; icon: Dimension[2]; items: Topic[] }
+export const productionTopics = /声优|配音|导演|编剧|作画|音乐|原著|定档|续作|近期动态|幕后|制作/
+
+function classify(question: string, people: CharacterCard[]): Dimension[0] {
+  if (/同人|演绎|对话/.test(question)) return 'fan'
+  if (productionTopics.test(question)) return 'production'
+  if (/入门|入坑|主角是谁|讲什么|从哪.*看/.test(question)) return 'intro'
+  if (/伏笔|暗示|线索|暗线|细节/.test(question)) return 'details'
+  if (/设定|制度|地点|世界观|时代/.test(question)) return 'setting'
+  if (/人物|角色|动机|关系|谁|用意/.test(question) || people.some(p => question.includes(p.name))) return 'people'
+  if (/走向|后来|后续|接下来|结局|转折|主线/.test(question)) return 'plot'
+  return 'details'
+}
+
+export function topicGroups(world: WorldOverview, kind: ExplorationContextKind, chapter?: ChapterCard, scene?: SceneCard,
+  { sceneCast = [], fanNames = [], editorialReady = true }: { sceneCast?: CharacterCard[]; fanNames?: string[]; editorialReady?: boolean } = {}) {
+  const whole = kind === 'work'
+  const chapters = whole ? readableChapters(world) : chapter ? [chapter] : []
+  const chaptersInScope = new Set(chapters.map(c => c.slug))
+  const scenes = kind === 'scene' ? (scene && chaptersInScope.has(scene.chapter_slug) ? [scene] : [])
+    : world.scenes.filter(s => chaptersInScope.has(s.chapter_slug))
+  const place = scenes.find(s => s.place)?.place
+  const mentioned = new Set(whole ? [] : mentionedCharacters(world, chapter?.intro ?? ''))
+  const people = world.characters.filter(p => p.name?.trim() && (whole || mentioned.has(p.slug) || sceneCast.some(c => c.slug === p.slug)))
+  const fans = people.filter(p => fanNames.includes(p.name))
+  const title = world.work.title
+  const focus = whole ? '这部作品' : kind === 'chapter' ? '这一集' : '这一幕'
+  const episode = chapters[0] && chapterLabel(world.work, chapters[0])
+  const line = whole && world.storylines.find(l => l.title && l.chapters.length && l.chapters.every(c => chaptersInScope.has(c.slug)))?.title
+  const first = people[0], second = people[1]
+  const templates: Record<Dimension[0], (string | undefined | false)[]> = {
+    intro: [whole && title && `没看过《${title}》，能不剧透地介绍一下吗？`, `${focus}主要讲什么？`, '从谁的视角理解这段故事比较容易？', '第一次看，可以先了解哪些背景？'],
+    people: [first && `${first.name}是个怎样的人？`, second && `${second.name}和${first.name}是什么关系？`, ...people.slice(1, 4).map(p => `可以介绍一下${p.name}吗？`), '谁的选择最值得留意？', '怎样从台词理解人物的动机？', '人物之间的关系该怎么梳理？'],
+    plot: [line && `“${line}”这条故事线是怎样展开的？`, kind !== 'scene' && episode && `${episode}在主线里起什么作用？`, scenes[0]?.title && `“${scenes[0].title}”这场戏怎样推动剧情？`, `${focus}的关键转折在哪里？`, '有哪些前因后果值得连起来看？', '能按事情发生的顺序梳理一遍吗？'],
+    details: [`${focus}有哪些值得留意的伏笔？`, '哪些台词值得回头再听一次？', '第一次看时容易漏掉哪些细节？'],
+    setting: [place && `${place}是个怎样的地方？`, '理解这段故事需要知道哪些背景？', '人物的生活受哪些规矩影响？', '故事发生在怎样的时代？'],
+    production: [title && `《${title}》的导演是谁？`, '有哪些声优参与了配音？', '这部动画的音乐由谁负责？', '这部作品有原著吗？'],
+    fan: fans[0] ? [`和${fans[0].name}来一段同人对话`, `请用${fans[0].name}的口吻写一段同人独白`, `以初次见到${fans[0].name}为题，写一段同人对话`] : [],
+  }
+  const setting = place || whole && (world.reader_intro?.setting || world.world_setting)
+  const groups: TopicGroup[] = dimensions.filter(([id]) => (id !== 'fan' || fans.length > 0) &&
+    (id !== 'setting' || setting) && (id !== 'production' || world.work.origin === 'external')).map(([id, label, icon]) => ({ id, label, icon, items: [] }))
+  const seen = new Set<string>()
+  function add(group: TopicGroup, question: string) {
+    const key = questionKey(question)
+    if (!key || seen.has(key) || group.items.length >= 5) return
+    seen.add(key)
+    group.items.push({ question, person: group.id === 'people' ? people.find(p => question.includes(p.name)) : undefined })
+  }
+  // Chapters publish editorial questions for the entire episode. A scene has no scene-specific list.
+  const editorial = editorialReady && kind !== 'scene' ? companionTopics(kind, world.work, chapter) : []
+  const episodeNumbers = new Set(chapters.flatMap(c => c.episode ? [
+    String(c.episode), new Intl.NumberFormat('zh-CN-u-nu-hans', { useGrouping: false }).format(c.episode),
+  ] : []))
+  const outsideChapters = whole ? [] : readableChapters(world).filter(c => c.slug !== chapter?.slug)
+  const outsideScenes = whole ? [] : world.scenes.filter(s => !chaptersInScope.has(s.chapter_slug))
+  for (const q of editorial) {
+    if ([...q.normalize('NFKC').matchAll(/第\s*([\d零〇一二三四五六七八九十百千]+)\s*[集话話]/gu)].some(match => !episodeNumbers.has(match[1]))) continue
+    if (outsideChapters.some(c => c.title && q.includes(c.title)) || outsideScenes.some(s =>
+      s.title && q.includes(s.title) || s.place && q.includes(s.place) && !scenes.some(here => here.place === s.place))) continue
+    if (!whole && world.characters.some(p => p.name && !people.includes(p) && q.includes(p.name))) continue
+    const group = groups.find(g => g.id === classify(q, people))
+    if (group && (group.id !== 'fan' || fans.some(p => q.includes(p.name)))) add(group, q.trim())
+  }
+  for (const group of groups) for (const q of templates[group.id]) if (q) add(group, q)
+  return groups
+}
+
+export function openingTopics(groups: TopicGroup[]) {
+  return groups.filter(g => ['intro', 'people', 'plot', 'details'].includes(g.id)).map(g => ({
+    category: g.label, icon: g.icon, question: g.items[0].question,
+  }))
 }

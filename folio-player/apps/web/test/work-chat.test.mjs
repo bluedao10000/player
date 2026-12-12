@@ -86,7 +86,7 @@ test('the composer follows work topics and the actual published episode ranges',
   ] }
   const html = renderToStaticMarkup(createElement(WorkPage, { ...model, search: '?explore=1' }))
   assert.match(html, /可聊第 1、3–4 集/)
-  for (const q of workTopics) assert.ok(html.includes(q) && html.indexOf(q) < html.indexOf('<textarea'))
+  assert.ok(html.includes(workTopics[0]) && html.indexOf(workTopics[0]) < html.indexOf('<textarea'))
   assert.deepEqual(companionTopics('work', model.work, { companion_topics: ['别串题？'] }), workTopics)
   assert.equal(scopeOf(model), '可聊第 1、3–4 集')
 })
@@ -258,7 +258,8 @@ test('the selected scene offers only questions about this scene and the overview
   const welcome = html.match(/class="wc-welcome">([\s\S]*?)<\/h2>/)[1]
   const shortcuts = html.match(/<nav class="wc-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)[1]
   assert.ok(welcome.includes(scene.title))
-  assert.match(shortcuts, /酒吧里那瓶药为什么重要/)
+  assert.match(shortcuts, /这一幕有哪些值得留意的伏笔/)
+  assert.doesNotMatch(shortcuts, /酒吧里那瓶药为什么重要/)
   assert.doesNotMatch(shortcuts, /换一组|第 2 集/)
   assert.ok(html.includes('chapter=' + chapter.slug + '&amp;scene=' + scene.slug + '#current-scene'))
 })
@@ -341,20 +342,18 @@ test('local-only citations avoid duplicate inspect buttons and hide the topic st
   assert.equal(formatted[2].displayTitle, '新对话')
 })
 
-test('starter topics prefer unique editorial questions and fill the remaining categories for each scope', async () => {
-  const { starterTopics } = await vite.ssrLoadModule('/src/features/worlds/work-chat-data.ts')
-  const work = { companion_topics: ['线索？', ' 线索!', '怎么看？'] }
-  const chapter = { companion_topics: ['角色对话？'] }
-  const workCards = starterTopics('work', work, chapter)
-  assert.deepEqual(workCards.slice(0, 2).map(({category, question}) => [category, question]),
-    [['伏笔', '线索？'], ['推荐', '怎么看？']])
-  for (const kind of ['work', 'chapter', 'scene']) {
-    const cards = starterTopics(kind, work, chapter)
-    assert.equal(cards.length, 4)
-    assert.equal(new Set(cards.map(card => card.question)).size, 4)
-    if (kind !== 'work') assert.equal(cards[0].category, '同人')
-    assert.deepEqual(starterTopics(kind, {}).map(card => card.category), ['伏笔', '人物', '走向', '同人'])
-  }
+test('dimension groups prioritize editorial questions and supply diverse opening cards', async () => {
+  const { topicGroups, openingTopics, questionKey } = await vite.ssrLoadModule('/src/features/worlds/work-chat-data.ts')
+  const model = { ...bebop.overview, work: { ...bebop.overview.work, companion_topics: ['谁的选择最关键？', '谁的选择最关键!', '这集有哪些线索？', '谁负责配音？'] } }
+  const groups = topicGroups(model, 'work')
+  const first = id => groups.find(g => g.id === id).items[0].question
+  assert.equal(first('people'), '谁的选择最关键？')
+  assert.equal(first('details'), '这集有哪些线索？')
+  assert.equal(first('production'), '谁负责配音？')
+  assert.deepEqual(openingTopics(groups).map(t => t.question), ['intro','people','plot','details'].map(first))
+  assert.ok(groups.every(g => g.items.length >= 3 && g.items.length <= 5))
+  const keys = groups.flatMap(g => g.items.map(t => questionKey(t.question)))
+  assert.equal(keys.length, new Set(keys).size)
 })
 
 test('trace steps reflect recorded local sources, every search and the returned artifact', async () => {
@@ -420,6 +419,7 @@ test('roleplay uses only the published scene entries for the requested character
   assert.deepEqual(roleplayEntries(entries, '丙'), [])
   assert.deepEqual(roleplayEntries(entries), entries)
 })
+
 test('chat cast leads with scene and episode characters, then fills eight unique published portraits', async () => {
   const { chatCast } = await vite.ssrLoadModule('/src/features/worlds/work-chat-data.ts')
   const people = Array.from({ length: 10 }, (_, i) => ({ slug: String(i), name: String(i), portrait: 'image-' + i }))
@@ -427,6 +427,32 @@ test('chat cast leads with scene and episode characters, then fills eight unique
   assert.deepEqual(result.map(p => p.slug), ['7', '9', '0', '1', '2', '3', '4', '5'])
   assert.equal(result[0].portrait, 'image-7')
   assert.equal(chatCast(people.slice(0, 3), [], ['0']).length, 3)
+})
+
+test('optional dimensions require published material and eligible roleplay characters', async () => {
+  const { topicGroups } = await vite.ssrLoadModule('/src/features/worlds/work-chat-data.ts')
+  const model = { work: { title: '测试作品', origin: 'original' }, characters: [], storylines: [], scenes: [] }
+  assert.deepEqual(topicGroups(model, 'work').map(g => g.id), ['intro', 'people', 'plot', 'details'])
+  const person = { slug: 'cat', name: '猫猫', portrait: '/i/cat' }
+  const groups = topicGroups({ ...model, characters: [person], world_setting: '宫中' }, 'work', undefined, undefined, { fanNames: ['猫猫'] })
+  assert.ok(groups.some(g => g.id === 'setting'))
+  assert.ok(groups.find(g => g.id === 'fan').items.every(t => t.question.includes('猫猫')))
+  assert.equal(groups.find(g => g.id === 'people').items[0].person, person)
+})
+
+test('scoped topic suggestions omit other chapters, places, characters and broader editorial questions', async () => {
+  const { topicGroups } = await vite.ssrLoadModule('/src/features/worlds/work-chat-data.ts')
+  const chapter = { slug: 'one', title: '开场', episode: 1, intro: '猫猫进门', companion_topics: ['壬氏是谁？', '第 2 集有什么伏笔？', '第九集的线索是什么？', '别院有哪些细节？', '猫猫的动机是什么？'] }
+  const next = { slug: 'two', title: '后续转折', episode: 2 }
+  const scene = { slug: 's', title: '早饭', chapter_slug: 'one', place: '绿青馆' }
+  const model = { work: { title: '剧', companion_topics: ['全作的结局是什么？'] }, chapters: [chapter, next], storylines: [],
+    scenes: [scene, { title: '夜谈', place: '别院', chapter_slug: 'two' }], characters: ['猫猫','壬氏'].map(name => ({ name, slug: name })) }
+  for (const kind of ['chapter','scene']) {
+    const questions = topicGroups(model, kind, chapter, scene, { fanNames: ['壬氏'] }).flatMap(g => g.items.map(i => i.question)).join(' ')
+    assert.match(questions, /猫猫/)
+    assert.doesNotMatch(questions, /壬氏|第 2 集|第九集|后续转折|别院|全作的结局/)
+    assert.equal(questions.includes('猫猫的动机是什么'), kind === 'chapter')
+  }
 })
 
 test('credit errors link to membership and ordinary failures keep retry and edit actions', async () => {

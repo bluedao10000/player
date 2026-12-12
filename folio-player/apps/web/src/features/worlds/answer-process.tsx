@@ -2,8 +2,7 @@ import type { ExplorationTurn } from '@anime/shared/exploration'
 
 import { ThinkingTrace, type TraceStepItem } from '../../components'
 import { searchState } from './answer-research'
-
-const productionTopics = /声优|配音|导演|编剧|作画|音乐|原著|定档|续作|近期动态/
+import { productionTopics } from './work-chat-data'
 
 export function explorationProgressLabel(turn: ExplorationTurn) {
   if (turn.status !== 'running' || turn.answer.trim()) return undefined

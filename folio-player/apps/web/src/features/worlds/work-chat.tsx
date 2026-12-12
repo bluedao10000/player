@@ -10,7 +10,7 @@ import { Layout } from '../post/design'
 import { Icon } from '../post/icons'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerControls } from './chat-composer'
 import { CharacterAvatar } from './character-avatar'
-import { chatCast, starterTopics, companionChapterLabel, readableChapters, scopeOf, storyOpening, prefixMention, mentionedCharacters } from './work-chat-data'
+import { chatCast, topicGroups, openingTopics, companionChapterLabel, readableChapters, scopeOf, storyOpening, prefixMention, mentionedCharacters } from './work-chat-data'
 import { AnswerContent, LocalCitations, OutcomeAction, ResearchPanel } from './answer-research'
 import { AnswerProcess } from './answer-process'
 import { AnswerGallery } from './answer-gallery'
@@ -81,12 +81,6 @@ export function WorkChat({
   const kind = scope.kind
   const target = explorationPosition(kind === 'work' ? '' : chapter?.slug, kind === 'scene' ? scene?.slug : '', kind)
   const openingChapter = chapter ?? orderedChapters[0]
-  const suggestions = (hasChapters || workOnly || turns.length) ? starterTopics(kind, topicsReady ? work : {}, topicsReady ? chapter : undefined) : []
-  const topicDockGroups = [{
-    id: kind, title: scope.label,
-    items: suggestions.map(({ question, icon }) => ({ id: question, label: question, icon: <Icon name={icon} size={13}/>,
-      payload: { question, target } })),
-  }]
   const optimistic = pending && !turns.some(turn => turn.id === pending.id) ? pending : undefined
   const hasMessages = Boolean(turns.length || optimistic)
   useEffect(() => {
@@ -255,6 +249,14 @@ export function WorkChat({
   }, [fanAvailable, openingChapter?.slug])
   const fan = Boolean(fanAvailable && fanChoice?.chapter === openingChapter?.slug)
   const fanNames = fanAvailable ? catalog.names.filter(name => world.characters.filter(person => person.name === name).length === 1) : []
+  const groups = topicGroups(world, kind, chapter, scene, { sceneCast: scenePage?.scene_cast, fanNames, editorialReady: topicsReady })
+  const suggestions = hasChapters || workOnly || turns.length ? openingTopics(groups) : []
+  const topicDockGroups = groups.map(group => ({
+    id: group.id, title: group.label, items: group.items.map(({ question, person }) => ({
+      id: question, label: question, payload: question,
+      icon: person?.portrait ? <CharacterAvatar {...person} size={24}/> : <Icon name={group.icon} size={13}/>,
+    })),
+  }))
   const chooseFan = (character?: string) => {
     if (fanAvailable && openingChapter) setFanChoice({ chapter: openingChapter.slug, character })
   }
@@ -465,9 +467,9 @@ export function WorkChat({
             open={topicsOpen}
             showStrip={followUps.length === 0}
             onOpenChange={setTopicsOpen}
-            onSelect={item => ask(item.payload.question, item.payload.target)}
+            onSelect={item => ask(item.payload)}
             disabled={locked}
-            resetKey={sessionId}
+            resetKey={scopeKey + kind}
           />
         )}
 
