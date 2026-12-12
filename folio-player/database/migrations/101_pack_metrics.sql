@@ -7,6 +7,7 @@ CREATE TABLE reader_pack_visits (
 );
 
 CREATE TABLE reader_pack_turns (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     pack uuid NOT NULL,
     visitor bytea NOT NULL,
     guest_id uuid NOT NULL,
@@ -69,3 +70,7 @@ BEGIN
     END IF;
 END
 $$;
+
+-- Guest issuance purges expired activity. Publications covering all tables
+-- require a replica identity for this DELETE even when no rows have expired.
+ALTER TABLE reader_guest_activity REPLICA IDENTITY FULL;
