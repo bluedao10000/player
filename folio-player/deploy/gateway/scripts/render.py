@@ -1,5 +1,6 @@
 """Render a single Nginx configuration from reviewed infrastructure settings."""
 import argparse
+import json
 import os
 import re
 from pathlib import Path
@@ -82,6 +83,10 @@ if setting("CLOUDFLARE_LOCAL_TUNNEL", r"[01]", "0") == "1":
 
 options.directory.mkdir(parents=True, exist_ok=True)
 source = Path(__file__).resolve().parents[1] / "nginx"
+digests = json.loads((source.parents[2] / "apps/web/src/lib/published-images.json").read_text())
+if not all(re.fullmatch("[a-f0-9]{64}", digest) for digest in digests):
+    raise SystemExit("Invalid published image digest")
+settings["PUBLISHED_IMAGES"] = "\n        ".join(f"/i/{digest} {digest};" for digest in digests)
 for name in ("nginx.conf", "routes.conf"):
     template = (source / name).read_text()
     # Nginx uses $variables. Only substitute documented braced deployment variables.

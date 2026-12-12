@@ -1,6 +1,6 @@
 import { weeklyUpdates } from '../worlds/weekly-updates'
 import { chapterReading } from './chapter-reading'
-import { imageUrl, imageVariant } from '../../lib/images'
+import { imageUrl, nativeImageVariant } from '../../lib/images'
 import {catalog,artUrl} from '../post/catalog'
 import {
   discoveryCatalog,
@@ -18,7 +18,7 @@ import {
 function displayImage(reference: string | null | undefined, width: number) {
   const original = imageUrl(reference)
   return original && process.env.FOLIO_R2_IMAGES === '1'
-    ? imageVariant(original, width)
+    ? nativeImageVariant(original, width)
     : original
 }
 

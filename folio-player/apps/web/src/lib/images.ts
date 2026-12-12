@@ -1,3 +1,4 @@
+import published from './published-images.json'
 import { bundledImages } from './images.generated'
 
 // Reserved documentation placeholder, also the value deploy/prepare-site.py
@@ -47,6 +48,18 @@ export function canResizeImage(src: string): boolean {
   return src.startsWith(prefix) && /^[a-f0-9]{64}$/.test(src.slice(prefix.length))
 }
 
-export function imageVariant(src: string, width: number): string {
+const publishedDigests = new Set(published)
+const publishedWidths = new Set<number>([...leadWidths, ...thumbnailWidths])
+
+// Older native clients validate /i/<digest> before following the gateway redirect.
+export function nativeImageVariant(src: string, width: number): string {
   return canResizeImage(src) ? `${src}?format=webp&w=${width}` : src
+}
+
+export function imageVariant(src: string, width: number): string {
+  if (!canResizeImage(src)) return src
+  const digest = src.slice(imageOrigin.length + 3)
+  if (imageOrigin === developmentOrigin && publishedWidths.has(width) && publishedDigests.has(digest))
+    return `https://media.folio.example/published/v1/${digest}-w${width}.webp`
+  return `${src}?format=webp&w=${width}`
 }

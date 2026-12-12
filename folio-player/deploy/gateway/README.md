@@ -1,6 +1,6 @@
 # Folio 公网 Nginx
 
-`www.folio.example` 由入口节点 Nginx 提供 Vite 构建的 SPA。业务节点运行 Gin、Reader API 和图片库。公开响应式 WebP 由 Cloudflare Worker 从私有 R2 桶读取，原图和自定义转换请求经 `img.folio.example` 回源。图片管理只在业务节点受限网络使用。旧工作台和编辑路径返回 404。[R2 发布与回填](../cloudflare/published-images/README.md)
+`www.folio.example` 由入口节点 Nginx 提供 Vite 构建的 SPA。业务节点运行 Gin、Reader API 和图片库。公开响应式 WebP 与 PDF 通过 `media.folio.example` 从 R2 直读，原图和自定义转换请求经 `img.folio.example` 回源。图片管理只在业务节点受限网络使用。旧工作台和编辑路径返回 404。[R2 发布与回填](../cloudflare/published-images/README.md)
 
 ## 部署前准备
 
@@ -56,7 +56,7 @@ deploy/gateway/scripts/deploy.sh native /etc/folio-edge/settings
 | `www /work/*`、`/story/*` | SPA 入口，HTML 须重新验证。浏览器经同源白名单读取 Gin |
 | `www /assets/*` | 仅返回存在的文件，带构建 hash 的文件缓存一年，Gzip 压缩文本资源 |
 | `www /reader-auth/*`、`/ios-account/*`、`/ios-data/*`、`/api/billing/alipay/notify` | 私网 Reader API 保留 Cookie、App 凭证和支付原始表单。iOS 上线须使用支持独立图片域名的客户端版本 |
-| `img /i/*` | 公共尺寸档位优先由 Worker 从 R2 读取，可用 `X-Folio-Image` 核对。业务节点源站转发 Range 和验证器并保留源 Content-Type。Nginx 仅缓存明确公开的完整响应。签名、携带凭据及 Range 请求绕过共享缓存 |
+| `img /i/*` | 清单内公开尺寸链接跳转到 R2 自定义域名。业务节点源站转发 Range 和验证器并保留源 Content-Type。Nginx 仅缓存明确公开的完整响应。签名、携带凭据及 Range 请求绕过共享缓存 |
 | `/healthz`、`/readyz` | 检查 Nginx 与各站就绪。站点就绪检查入口 HTML，图片就绪请求业务节点 |
 | 两站 HTTPS | 未知主机拒绝，HTTP 升级到 HTTPS。图片 CORS 允许配置的站点 Origin，公开图片可跨域嵌入 |
 

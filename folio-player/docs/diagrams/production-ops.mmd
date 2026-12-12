@@ -30,7 +30,7 @@ flowchart LR
     JOBS -->|"发布 WebP"| R2
 %% USERS | H5 和 iOS 使用正式读者业务入口。 | docs/部署架构.md
 %% DNS | 公网 TLS、DNS、转发入口。 | deploy/cloudflare/README.md
-%% WORKER | 读取公开 WebP 与 PDF，其他读图请求按规则回源。 | deploy/cloudflare/published-images/worker.mjs
+%% WORKER | 读取公开 WebP 与 PDF，其他读图请求按规则回源。 | deploy/cloudflare/published-images/README.md
 %% R2 | 私有正式桶 folio-published-images。 | deploy/cloudflare/published-images/README.md
 %% EDGE | 托管静态资源，按白名单转发请求。 | deploy/gateway/nginx/routes.conf
 %% PUBLIC | 专用 TLS 上游仅转发匿名 GET 和 HEAD。 | deploy/origin/public-read.conf.template

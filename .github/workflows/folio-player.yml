@@ -74,7 +74,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test deploy/cloudflare/published-images/worker.test.mjs
+      - run: node --test deploy/cloudflare/published-images/gateway.test.mjs
       - name: Gateway HTTP smoke test
         run: deploy/gateway/tests/smoke.sh
       - name: Direct origin TLS smoke test

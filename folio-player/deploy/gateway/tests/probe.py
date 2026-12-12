@@ -46,6 +46,19 @@ def admin(route, method, body=None, mime="application/json"):
     })
 
 
+# Public variants go directly to R2. A signed or credentialed request
+# must stay on the image origin, even if the digest is public.
+digest = json.loads(Path("apps/web/src/lib/published-images.json").read_text())[0]
+variant = f"/i/{digest}?format=webp&w=640"
+for query in ("format=webp&w=640", "w=640&format=webp"):
+    status, headers, _ = https(image, f"/i/{digest}?{query}")
+    assert status == 302 and headers["location"] == f"https://media.folio.example/published/v1/{digest}-w640.webp"
+for private in ({"Cookie": "a=b"}, {"Range": "bytes=0-1"}, {"Authorization": "Bearer fixture"}):
+    assert https(image, variant, headers=private)[0] != 302
+assert https(image, variant + "&signature=fixture")[0] != 302
+status, headers, _ = https(image, "/pdf/folio-app.pdf", "HEAD")
+assert status == 302 and headers["location"] == "https://media.folio.example/published/v1/pdf/folio-app.pdf"
+
 # Read individual frames through the edge and production reader-api. The
 # first frame must arrive during execution and the final frame after 20 seconds.
 event_turn = "00000000-0000-4000-8000-000000000001"
