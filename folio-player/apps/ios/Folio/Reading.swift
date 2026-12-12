@@ -53,7 +53,7 @@ struct Destination: View {
           NavigationLink(value: Page.chapter(work, s.chapter.slug, s.anchor, session)) {
             Label("回到章节", systemImage: "text.book.closed")
           }.buttonStyle(EditorialButtonStyle(fullWidth: false))
-          Links(title: "本幕角色", items: s.cast) { .person(work, $0, session) }
+          Links(title: "这一幕里的人物", items: s.cast) { .person(work, $0, session) }
         }.navigationTitle(s.scene.title)
           .toolbar { WorldMenu(work: work, href: s.scene.href, session: session) }
 
@@ -175,14 +175,14 @@ struct Reader: View {
               NavigationLink {
                 StoryBranch(branch: branch, slug: data.chapter.slug)
               } label: {
-                Label("进入剧情", systemImage: "sparkles").frame(maxWidth: .infinity)
+                Label("选一选，故事会怎么走？", systemImage: "sparkles").frame(maxWidth: .infinity)
               }.buttonStyle(EditorialButtonStyle(prominent: true))
             }
             Links(title: "本章场景", items: data.scenes) { .scene(work, $0, session) }
             if let next = data.next {
               NavigationLink(value: Page.chapter(work, next.slug, nil, session)) {
                 EntryRow(title: next.title,
-                  subtitle: next.subtitle.isEmpty ? "下一篇" : "下一篇 · " + next.subtitle,
+                  subtitle: next.subtitle.isEmpty ? "下一章" : "下一章 · " + next.subtitle,
                   image: next.image)
                   .padding(.horizontal, 12)
                   .editorialCard(cornerRadius: 14)
@@ -251,7 +251,7 @@ private struct WorldMenu: View {
   let session: String?
   var body: some View {
     Menu {
-      NavigationLink(value: Page.world(work, session)) { Label("进入作品", systemImage: "books.vertical") }
+      NavigationLink(value: Page.world(work, session)) { Label("查看作品目录", systemImage: "books.vertical") }
       if href.hasPrefix("/"), !href.hasPrefix("//"),
         let link = URL(string: href, relativeTo: LibraryAPI.origin)?.absoluteURL
       {
@@ -279,7 +279,7 @@ private struct StoryBranch: View {
       if branch.options.indices.contains(selected), branch.replies.indices.contains(selected) {
         ConversationReaderLine(text: branch.options[selected])
         Prose(text: branch.replies[selected])
-        Button("换个做法") { selected = -1 }.buttonStyle(EditorialButtonStyle(fullWidth: false))
+        Button("试试另一个选择") { selected = -1 }.buttonStyle(EditorialButtonStyle(fullWidth: false))
       } else {
         ForEach(branch.options.indices, id: \.self) { i in
           Button(branch.options[i]) { selected = i }.buttonStyle(EditorialButtonStyle())

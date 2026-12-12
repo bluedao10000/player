@@ -7,7 +7,7 @@
 | 读者的动作 | H5 参照 | 原生实现 |
 | --- | --- | --- |
 | 打开应用、切换栏目 | [站头与导航](../web/src/features/post/design.tsx) | [FolioApp.swift](Folio/FolioApp.swift) 保留独立导航栈，按发现、作品、角色、故事、我的排列。发现顶栏右侧进入我的 |
-| 看完一集想找人聊 | [首页](../web/src/features/worlds/discover-pages.tsx)、[入口选择](../web/src/features/worlds/home-agent.ts) | [Discovery.swift](Folio/Discovery.swift) 从周更中找已播集，进 [EpisodeRoleplay.swift](Folio/EpisodeRoleplay.swift) 后再确认观看状态。没有已播集时打开精选作品陪聊。目录为空时引导浏览作品 |
+| 看完一集想找人聊 | [首页](../web/src/features/worlds/discover-pages.tsx)、[入口选择](../web/src/features/worlds/home-agent.ts) | [Discovery.swift](Folio/Discovery.swift) 从周更中找已播集，进 [EpisodeRoleplay.swift](Folio/EpisodeRoleplay.swift) 后再确认观看状态。已播集下方另有「打开剧情陪聊」直达该作品对话。没有已播集时主按钮直接打开精选作品陪聊。目录为空时引导浏览作品 |
 | 找作品或角色 | [目录规则](../web/src/features/worlds/discover.ts) | [Library.swift](Folio/Library.swift) 从同一份目录派生精选、检索结果与分组。[Directory.swift](Folio/Directory.swift) 使用所属作品与人物或章节的标识跳转 |
 | 读正文、回看出处 | [作品](../web/src/features/worlds/work-overview.css)、[分集](../web/src/features/worlds/episode-roleplay.css) | [Reading.swift](Folio/Reading.swift) 保留正文锚点、章节跳转、收藏、查证和猜想。读者输入、角色回复与原片出处分开呈现 |
 | 在当前作品里追问 | [陪聊](../web/src/features/worlds/work-chat.css)、[输入区](../web/src/features/worlds/chat-composer.css) | [Exploration.swift](Folio/Exploration.swift) 保留当前作品、场景和会话上下文。键盘弹出时仍能发送，点场景卡能回到对应正文 |
@@ -23,7 +23,7 @@
 
 - 目录沿用 `GET /ios-data/v1/discovery`，周更沿用 `GET /ios-data/v1/weekly-updates`。两个请求各自管理状态，避免周更错误挡住目录。追番和进度按当前账户读取，切换账号不得沿用前一位读者的状态。
 - [iOS 阅读投影](../web/src/features/reader/ios-data.server.ts) 未提供 H5 的作品来源字段和首页场景预览。原生按版次年份和目录顺序挑选，使用版次中的“原创”标记作辅助。场景从作品或章节进入，避免首页逐部请求详情。
-- 复用现有 `Page`、`ExplorationContext` 和分集修订号。网页“查作品”仍走已有受限容器。保持登录方式、Keychain、StoreKit、签名、版本和服务端契约不变。
+- 复用现有 `Page`、`ExplorationContext` 和分集修订号。网页“查作品”仍走已有受限容器。沿用现有登录方式、StoreKit、签名和版本配置。
 
 ## 验收顺序
 
@@ -31,6 +31,12 @@
 2. 在紧凑宽度与放大字号下核对品牌、双行标题、长作品名和主按钮。弱网时标题与导航仍可读。检查五栏切换、搜索、筛选、清空和无结果。
 3. 从作品进入人物、章节和场景，回到正文原段落。收藏后重启，从我的继续阅读。对照 [ReadingTests.swift](Tests/ReadingTests.swift) 验证锚点。
 4. 分别检查访客与已登录读者。验证提问后留在原作、重启后恢复、场景卡跳转和追问。使用本地模拟交易与 [StoreTests](StoreTests/MembershipTests.swift) 复核订阅绑定和周更排序。
+
+## 游客试聊
+
+- 首页、作品、角色和章节里的剧情陪聊直接显示输入框。第一次发送问题或确认看完本集时，才向 `/ios-account/guest/session` 申请游客凭证。凭证按正式和沙盒环境分开保存在钥匙串，不改变书架、订阅和追番的登录状态。
+- 默认共用两轮。由国内 Go 服务判断额度，客户端不累加次数。试聊用完或暂时不可用时，保留未发送的问题，显示「登录继续聊」。微信、Apple 和邮箱登录都会认领试聊记录。返回后重新读取原会话，读者手动发送草稿。退出登录清除当前对话状态。
+- 发布时先更新国内 Go 服务和 Reader API，沙盒同样需要更新。用独立的模拟器和两轮试聊环境执行 [游客流程测试](Tests/ReadingTests.swift)。按 [README](README.md) 的登录验收步骤配置站点、Mailpit 和钥匙串，额外设置 `TEST_RUNNER_FOLIO_GUEST_TEST=1`，选择 `ReadingUITests/ReadingTests/testGuestChatFromDiscovery`。另用有已播场景的测试环境和新游客，设置 `TEST_RUNNER_FOLIO_GUEST_ROLE_TEST=1`，运行 `ReadingUITests/ReadingTests/testGuestEpisodeFromDiscovery`。
 
 ## 追番聊天与登录
 

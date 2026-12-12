@@ -156,6 +156,9 @@ final class DiscoveryCatalogTests: XCTestCase {
             status: "aired", episode: 1, airedAt: nil)
         XCTAssertEqual(HomeAgentEntry(episodes: [scheduled, aired], catalog: catalog).page,
             .episodeRoleplay("classic", "chapter-1", "旧城纪事"))
+        XCTAssertEqual(HomeAgentEntry(episodes: [aired], catalog: catalog).episodeCompanion,
+            .exploration(.init(work: "classic", title: "旧城纪事", edition: "")))
+        XCTAssertNil(HomeAgentEntry(episodes: [scheduled], catalog: catalog).episodeCompanion)
         XCTAssertEqual(HomeAgentEntry(episodes: [scheduled], catalog: catalog).page,
             .exploration(.init(work: "lead", title: "信号灯", edition: "2026 TV")))
         XCTAssertNil(HomeAgentEntry(episodes: [scheduled], catalog: nil).page)
@@ -178,6 +181,15 @@ final class DiscoveryCatalogTests: XCTestCase {
 }
 
 final class ConversationTests: XCTestCase {
+    func testOnlyGuestQuotaResponsesOfferSignIn() {
+        let exhausted = TrialNotice(.response(status: 401, code: "guest_trial_exhausted", message: "试聊已用完"))
+        XCTAssertEqual(exhausted?.requiresLogin, true)
+        XCTAssertEqual(exhausted?.message, "试聊已用完")
+        XCTAssertEqual(TrialNotice(.response(status: 503, code: "guest_trial_unavailable", message: ""))?.requiresLogin, false)
+        XCTAssertNil(TrialNotice(.response(status: 401, code: nil, message: "已过期")))
+        XCTAssertNil(TrialNotice(.response(status: 429, code: nil, message: "今日已用完")))
+    }
+
     func testOldRepliesAndTitlesUseReadableText() throws {
         let data = Data(#"""
         {"id":"t","question":"他怕什么？","chapter":"locusts","scene":"","status":"completed",

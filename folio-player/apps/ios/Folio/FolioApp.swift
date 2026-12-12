@@ -138,7 +138,7 @@ enum FolioTab: CaseIterable, Hashable {
 
   var searchPrompt: String {
     switch self {
-    case .works: "搜索作品名或版本"
+    case .works: "搜作品名、年份或版本"
     case .cast: "搜索角色名或作品名"
     case .stories: "搜索章节名或作品名"
     default: "搜索"
@@ -299,8 +299,8 @@ struct MyShelf: View {
   private var emptyReading: some View {
     ReaderSection(title: "继续阅读") {
       VStack(alignment: .leading, spacing: 7) {
-        Text("挑一部想追的作品").font(.system(.title3, design: .serif, weight: .semibold))
-        Text("读到哪儿，下次就从这里接着读。").font(.subheadline).foregroundStyle(.secondary)
+        Text("还没有阅读记录").font(.system(.title3, design: .serif, weight: .semibold))
+        Text("打开任意章节，下次就能从这里接着读。").font(.subheadline).foregroundStyle(.secondary)
         Button(action: openWorks) {
           Label("去挑作品", systemImage: "arrow.right").labelStyle(.titleAndIcon)
         }
@@ -320,10 +320,10 @@ struct MyShelf: View {
           EditorialIcon(name: "bookmark.fill", size: 44)
           VStack(alignment: .leading, spacing: 5) {
             Text("书架还空着").font(.headline)
-            Text("遇到想再读的章节，点「加入书架」就能留下。")
+            Text("在章节右上角点书签，就能把这一章加到书架。")
               .font(.subheadline).foregroundStyle(.secondary)
             Button(action: openStories) {
-              Label("去找故事", systemImage: "arrow.right")
+              Label("浏览章节", systemImage: "arrow.right")
                 .font(.subheadline.weight(.semibold)).foregroundStyle(sky)
                 .frame(minHeight: 44)
             }
@@ -366,7 +366,7 @@ struct MyShelf: View {
           Button {
             presentedSheet = .account(reader.id)
           } label: {
-            EditorialRow(title: "账户与绑定", icon: "link",
+            EditorialRow(title: "管理登录方式", icon: "link",
               detail: reader.linkedProviders.isEmpty ? "未绑定" : reader.linkedProviders.joined(separator: " · "),
               detailAtTrailingEdge: true)
           }
@@ -426,7 +426,7 @@ struct MyShelf: View {
           Button("确认退出", role: .destructive, action: signOut)
           Button("取消", role: .cancel) {}
         } message: {
-          Text("退出后将不再同步书架和阅读进度。")
+          Text("退出后只显示本机书架。重新登录，就能找回账户里的进度和对话。")
         }
       }
 
@@ -624,7 +624,7 @@ private struct WeeklyEpisodeList: View {
         ReaderSection(title: "我的追番") {
           let updates = ordered.filter { following.contains($0.work) }
           if updates.isEmpty {
-            Text("你追的番这周没有新集。").foregroundStyle(.secondary)
+            Text("你追的番这周还没更新。").foregroundStyle(.secondary)
           } else {
             rows(updates)
           }
@@ -633,7 +633,7 @@ private struct WeeklyEpisodeList: View {
       if episodes.isEmpty || !remaining.isEmpty || followsFailed || watchesFailed {
         ReaderSection(title: "本周更新") {
           if episodes.isEmpty {
-            Text("这周没有新集。").foregroundStyle(.secondary)
+            Text("本周暂无新集。").foregroundStyle(.secondary)
           }
           rows(remaining)
           if followsFailed { retry("追番列表没加载出来。") }

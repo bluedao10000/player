@@ -9,11 +9,11 @@ struct ReaderWebPage: View {
       world: { target = .world($0) },
       error: { issue = $0 }
     )
-    .navigationTitle("查作品").navigationBarTitleDisplayMode(
+    .navigationTitle("在网页查作品").navigationBarTitleDisplayMode(
       .inline
     )
     .navigationDestination(item: $target) { Destination(page: $0) }
-    .alert("页面提示", isPresented: Binding(get: { issue != nil }, set: { if !$0 { issue = nil } })) {
+    .alert("网页没打开", isPresented: Binding(get: { issue != nil }, set: { if !$0 { issue = nil } })) {
       Button("好") { issue = nil }
     } message: {
       Text(issue ?? "")
@@ -58,7 +58,7 @@ private struct ReaderWebContainer: UIViewRepresentable {
       _ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!,
       withError error: Error
     ) {
-      if (error as NSError).code != NSURLErrorCancelled { parent.error(error.localizedDescription) }
+      if (error as NSError).code != NSURLErrorCancelled { parent.error("请检查网络连接，再打开作品查询页。") }
     }
   }
 }

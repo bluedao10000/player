@@ -86,7 +86,7 @@ struct DirectoryView: View {
     let groups = catalog.entryGroups(section == .cast ? .character : .chapter, query: query, work: workFilter)
     let count = groups.reduce(0) { $0 + $1.entries.count }
     HStack {
-      Text(section == .cast ? "\(count) 位角色" : "\(count) 篇故事")
+      Text(section == .cast ? "\(count) 位角色" : "\(count) 章故事")
         .font(.subheadline).foregroundStyle(.secondary)
       if workFilter != nil || !query.isEmpty {
         Spacer()
@@ -120,7 +120,7 @@ struct DirectoryView: View {
 
   private var lookupLink: some View {
     NavigationLink(value: CatalogRoute.lookup) {
-      Label("查作品", systemImage: "arrow.up.right").font(.subheadline.weight(.semibold)).foregroundStyle(sky)
+      Label("在网页查作品", systemImage: "arrow.up.right").font(.subheadline.weight(.semibold)).foregroundStyle(sky)
         .frame(minHeight: 44)
     }
     .accessibilityIdentifier("catalog-web-lookup")
@@ -128,7 +128,7 @@ struct DirectoryView: View {
 
   private func empty(_ noun: String) -> some View {
     let hasFilter = workFilter != nil || !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    return Text(hasFilter ? "没找到。可以换个名字搜，或清除筛选。" : "这里还没有\(noun)。")
+    return Text(hasFilter ? "没找到匹配的\(noun)，试试换个关键词。" : "这里还没有\(noun)。")
       .font(.subheadline).foregroundStyle(.secondary).padding(.vertical, 10)
   }
 }
@@ -156,7 +156,7 @@ struct CatalogWorkTile: View {
         if !work.edition.isEmpty { Text(work.edition).font(.caption).foregroundStyle(sky) }
         Text(work.title).font(.system(.headline, design: .serif, weight: .semibold)).foregroundStyle(.primary)
         if let chapters = work.chapters, !chapters.isEmpty {
-          Text("\(chapters.count) 篇可读").font(.caption).foregroundStyle(.secondary)
+          Text("\(chapters.count) 章可读").font(.caption).foregroundStyle(.secondary)
         }
       }
       .frame(maxWidth: .infinity, alignment: .topLeading)

@@ -73,8 +73,8 @@ final class ReadingTests: XCTestCase {
         let sceneExplore = app.buttons["exploration-entry"]
         reveal(sceneExplore, app)
         sceneExplore.tap()
-        XCTAssertTrue(app.staticTexts["exploration-login"].waitForExistence(timeout: 8) ||
-            app.textViews["exploration-question"].exists || app.textFields["exploration-question"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["exploration-question"].firstMatch.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.staticTexts["exploration-login"].exists)
         capture("从场景进入探索", app)
     }
 
@@ -208,7 +208,7 @@ final class ReadingTests: XCTestCase {
 
         search.tap()
         search.typeText("Asteroid")
-        let noMatches = app.staticTexts["没找到。可以换个名字搜，或清除筛选。"]
+        let noMatches = app.staticTexts["没找到匹配的章节，试试换个关键词。"]
         XCTAssertTrue(noMatches.waitForExistence(timeout: 8))
         XCTAssertFalse(ferry.exists)
         app.buttons["清除搜索"].tap()
@@ -257,25 +257,13 @@ final class ReadingTests: XCTestCase {
 
         openWorld()
         openHistory()
+        let login = app.buttons["chat-sign-in"]
+        XCTAssertTrue(login.waitForExistence(timeout: 12))
+        login.tap()
         let guest = app.staticTexts["exploration-login"]
         XCTAssertTrue(guest.waitForExistence(timeout: 12), "Use a fresh simulator for a new reader")
         let email = "folio-ios-" + UUID().uuidString.lowercased().prefix(8) + "@example.invalid"
-        @MainActor func signIn() async throws {
-            app.buttons["邮箱验证码登录"].tap()
-            let emailField = app.textFields["邮箱"]
-            XCTAssertTrue(emailField.waitForExistence(timeout: 5))
-            emailField.tap()
-            emailField.typeText(email)
-            app.buttons["发送验证码"].tap()
-
-            let otpField = app.textFields["6 位验证码"]
-            XCTAssertTrue(otpField.waitForExistence(timeout: 15))
-            let otp = try await verificationCode(for: email, mailpit: mailpit)
-            otpField.tap()
-            otpField.typeText(otp)
-            app.buttons["确认"].tap()
-        }
-        try await signIn()
+        try await signIn(app, email: email, mailpit: mailpit)
 
         let composers = app.descendants(matching: .any).matching(identifier: "exploration-question")
         let composer = composers.firstMatch
@@ -323,7 +311,7 @@ final class ReadingTests: XCTestCase {
         XCTAssertTrue(confirm.waitForExistence(timeout: 5))
         confirm.tap()
         XCTAssertTrue(app.buttons["邮箱验证码登录"].waitForExistence(timeout: 12))
-        try await signIn()
+        try await signIn(app, email: email, mailpit: mailpit)
         XCTAssertTrue(app.buttons["退出登录"].waitForExistence(timeout: 15))
         app.tabBars.buttons["作品"].tap()
         XCTAssertTrue(scenePage.waitForExistence(timeout: 12))
@@ -335,6 +323,109 @@ final class ReadingTests: XCTestCase {
         XCTAssertTrue(answer.waitForExistence(timeout: 180))
         XCTAssertTrue(scenePage.exists, "Submitting a follow-up retains the reading scene")
         capture("从原生场景页直接追问", app)
+    }
+
+    @MainActor private func signIn(_ app: XCUIApplication, email: String, mailpit: String) async throws {
+        app.buttons["邮箱验证码登录"].tap()
+        let emailField = app.textFields["邮箱"]
+        XCTAssertTrue(emailField.waitForExistence(timeout: 5))
+        emailField.tap()
+        emailField.typeText(email)
+        app.buttons["发送验证码"].tap()
+
+        let otpField = app.textFields["6 位验证码"]
+        XCTAssertTrue(otpField.waitForExistence(timeout: 15))
+        let otp = try await verificationCode(for: email, mailpit: mailpit)
+        otpField.tap()
+        otpField.typeText(otp)
+        app.buttons["验证码登录"].tap()
+    }
+
+    @MainActor
+    func testGuestChatFromDiscovery() async throws {
+        let env = ProcessInfo.processInfo.environment
+        guard env["FOLIO_GUEST_TEST"] == "1", let site = env["FOLIO_SITE_URL"],
+              let mailpit = env["FOLIO_EXPLORATION_MAILPIT_URL"] else {
+            throw XCTSkip("Requires an isolated two-turn trial and local Mailpit")
+        }
+        let app = XCUIApplication()
+        app.launchEnvironment["FOLIO_SITE_URL"] = site
+        let composer = app.descendants(matching: .any)["exploration-question"].firstMatch
+        let send = app.buttons["发送"]
+        let login = app.buttons["chat-sign-in"]
+        func openChat() {
+            app.launch()
+            let hero = app.buttons["agent-hero"]
+            XCTAssertTrue(hero.waitForExistence(timeout: 12))
+            let companion = app.buttons["episode-companion"]
+            (companion.exists ? companion : hero).tap()
+            XCTAssertTrue(composer.waitForExistence(timeout: 8))
+            XCTAssertFalse(app.staticTexts["exploration-login"].exists)
+        }
+        func ask(_ text: String) {
+            composer.tap()
+            composer.typeText(text)
+            XCTAssertTrue(send.waitForExistence(timeout: 5))
+            send.tap()
+        }
+        openChat()
+        capture("游客直接进入剧情陪聊", app)
+        ask("主角是谁？")
+        let answer = app.descendants(matching: .any)["exploration-latest-answer"].firstMatch
+        XCTAssertTrue(answer.waitForExistence(timeout: 90))
+        app.terminate()
+        openChat()
+        XCTAssertTrue(app.staticTexts["主角是谁？"].waitForExistence(timeout: 12))
+        ask("最喜欢什么？")
+        XCTAssertTrue(app.staticTexts["最喜欢什么？"].waitForExistence(timeout: 12))
+        XCTAssertTrue(answer.waitForExistence(timeout: 90))
+        let third = "为什么？"
+        ask(third)
+        XCTAssertTrue(login.waitForExistence(timeout: 12))
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "登录继续聊"), object: login)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 12), .completed)
+        XCTAssertEqual(composer.value as? String, third)
+        capture("试聊用完保留问题", app)
+        login.tap()
+        let email = "trial-" + UUID().uuidString.lowercased().prefix(8) + "@example.invalid"
+        try await signIn(app, email: email, mailpit: mailpit)
+        let skip = app.buttons["跳过，仅保留在本机"]
+        if skip.waitForExistence(timeout: 3) { skip.tap() }
+        XCTAssertTrue(app.staticTexts["最喜欢什么？"].waitForExistence(timeout: 15))
+        XCTAssertEqual(composer.value as? String, third)
+        XCTAssertFalse(app.staticTexts[third].exists)
+        XCTAssertFalse(login.exists)
+        send.tap()
+        XCTAssertTrue(app.staticTexts[third].waitForExistence(timeout: 15))
+        capture("登录后继续原对话", app)
+    }
+
+    @MainActor
+    func testGuestEpisodeFromDiscovery() throws {
+        let env = ProcessInfo.processInfo.environment
+        guard env["FOLIO_GUEST_ROLE_TEST"] == "1", let site = env["FOLIO_SITE_URL"] else {
+            throw XCTSkip("Requires an isolated aired episode with a playable scene")
+        }
+        let app = XCUIApplication()
+        app.launchEnvironment["FOLIO_SITE_URL"] = site
+        app.launch()
+        XCTAssertTrue(app.buttons["episode-companion"].waitForExistence(timeout: 12))
+        app.buttons["agent-hero"].tap()
+        let confirm = app.buttons["roleplay-confirm"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10))
+        confirm.tap()
+        let scene = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "roleplay-scene-")).firstMatch
+        reveal(scene, app)
+        scene.tap()
+        let composer = app.descendants(matching: .any)["roleplay-question"].firstMatch
+        XCTAssertTrue(composer.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.staticTexts["exploration-login"].exists)
+        let prompt = try XCTUnwrap(composer.value as? String)
+        XCTAssertFalse(prompt.isEmpty)
+        app.buttons["发送"].tap()
+        XCTAssertTrue(app.staticTexts[prompt].waitForExistence(timeout: 50))
+        XCTAssertFalse(app.buttons["chat-sign-in"].exists)
+        capture("游客和角色对话", app)
     }
 
     @MainActor private func verificationCode(for email: String, mailpit: String) async throws -> String {

@@ -16,6 +16,11 @@ struct HomeAgentEntry {
     }
   }
 
+  var episodeCompanion: Page? {
+    guard let episode else { return nil }
+    return .exploration(.init(work: episode.work, title: episode.workName, edition: ""))
+  }
+
   var page: Page? {
     if let episode { return .episodeRoleplay(episode.work, episode.chapter, episode.workName) }
     if let work { return .exploration(.init(work: work.slug, title: work.title, edition: work.edition)) }
@@ -110,7 +115,7 @@ struct DiscoverHome: View {
   @ViewBuilder private var agent: some View {
     let entry = HomeAgentEntry(episodes: week.value?.items ?? [], catalog: catalog.value)
     if entry.page == nil && (catalog.isLoading || week.isLoading) {
-      ProgressView().accessibilityLabel("正在加载发现")
+      ProgressView().accessibilityLabel("正在加载推荐作品")
         .frame(maxWidth: .infinity, minHeight: 110)
     } else {
       Button {
@@ -121,6 +126,14 @@ struct DiscoverHome: View {
       }
       .buttonStyle(.plain)
       .accessibilityIdentifier("agent-hero")
+      if let companion = entry.episodeCompanion, let episode = entry.episode {
+        Button { openPage(companion) } label: {
+          EditorialRow(title: "打开剧情陪聊", icon: "bubble.left.and.bubble.right",
+            detail: "聊聊《" + episode.workName + "》的剧情和人物")
+        }
+        .editorialCard(cornerRadius: 15)
+        .accessibilityIdentifier("episode-companion")
+      }
     }
   }
 
@@ -226,7 +239,7 @@ struct DiscoverHome: View {
       work.chapters?.first.map { CatalogItem(work: work, entry: $0) }
     }
 
-    ReaderSection(title: "挑部作品") {
+    ReaderSection(title: "更多作品") {
       if !covers.isEmpty {
         ScrollView(.horizontal) {
           LazyHStack(alignment: .top, spacing: 12) {
@@ -239,7 +252,7 @@ struct DiscoverHome: View {
     }
 
     if !portraits.isEmpty {
-      ReaderSection(title: "认识角色") {
+      ReaderSection(title: "角色图鉴") {
         ScrollView(.horizontal) {
           LazyHStack(alignment: .top, spacing: 12) {
             ForEach(portraits.prefix(6)) { PortraitTile(item: $0).frame(width: 136) }
@@ -251,7 +264,7 @@ struct DiscoverHome: View {
     }
 
     if !stories.isEmpty {
-      ReaderSection(title: "挑一篇读") {
+      ReaderSection(title: "从第一章读起") {
         ForEach(stories.prefix(4)) { StoryTile(item: $0, showsWork: true) }
         browseLink("全部章节", section: .stories)
       }
@@ -300,7 +313,7 @@ private struct FeaturedWorkCard: View {
             .foregroundStyle(starlight.opacity(0.88))
         }
         HStack(spacing: 13) {
-          Text("进入作品")
+          Text("看简介和目录")
           Image(systemName: "arrow.right").accessibilityHidden(true)
         }
         .font(.subheadline.weight(.semibold))

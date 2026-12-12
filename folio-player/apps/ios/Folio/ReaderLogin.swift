@@ -123,7 +123,7 @@ struct ReaderAccountPanel: View {
         ProgressView("正在准备账户…")
       } else if let user = shelf.user, user.pending {
         panelTitle("同步书架与阅读进度", icon: "arrow.triangle.2.circlepath", tint: sky)
-        Text("首次登录，要带上这台设备的书架和阅读进度吗？")
+        Text("要把这台设备上的书架和阅读进度同步到账户吗？")
           .font(.subheadline).foregroundStyle(.secondary)
         Button("合并到我的账户") { action { try await shelf.decide(true) } }
           .buttonStyle(EditorialButtonStyle(prominent: true))
@@ -137,11 +137,11 @@ struct ReaderAccountPanel: View {
         VStack(spacing: 7) {
           Image("FolioPlane").resizable().scaledToFit().frame(width: 50, height: 50)
             .accessibilityHidden(true)
-          Text(forChat ? "登录后接着聊" : "上次看到哪儿了？")
+          Text(forChat ? "登录后接着聊" : "登录后，换台设备也能接着看")
             .font(.title3.bold()).foregroundStyle(starlight)
             .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier(forChat ? "exploration-login" : "account-login")
-          Text(forChat ? "用上次的账号，就能找回之前聊过的内容。" : "登录后，书架、进度和聊天记录都能接上。")
+          Text(forChat ? "试聊记录会存到这个账户，没发出的话会留在输入框里。" : "书架、阅读进度和聊天记录会跟着你的账户走。")
             .font(.subheadline).foregroundStyle(.secondary)
         }
         .multilineTextAlignment(.center)
@@ -180,7 +180,7 @@ struct AccountLinkingSheet: View {
   let readerID: String
 
   var body: some View {
-    EditorialSheet(title: "账户与绑定") {
+    EditorialSheet(title: "管理登录方式") {
       if let reader = shelf.user, reader.id == readerID {
         ReaderSignInControls(reader: reader)
       }
@@ -222,7 +222,7 @@ private struct ReaderSignInControls: View {
       }
     }
     .disabled(busy)
-    .alert("账户与绑定", isPresented: Binding(
+    .alert(reader == nil ? "登录没成功" : "绑定没成功", isPresented: Binding(
       get: { linkingIssue != nil }, set: { if !$0 { linkingIssue = nil } })
     ) {
       Button("好") { linkingIssue = nil }
@@ -351,7 +351,7 @@ private struct ReaderSignInControls: View {
             .padding(.horizontal, 14).frame(minHeight: 44)
             .background(surfaceElevated, in: fieldShape)
             .overlay { fieldShape.strokeBorder(hairline, lineWidth: 0.5).allowsHitTesting(false) }
-          Button("确认") {
+          Button(reader == nil ? "验证码登录" : "确认绑定邮箱") {
             action {
               try await shelf.login(
                 reader == nil ? "verify" : "email/link", body: ["email": email, "code": code])
@@ -360,7 +360,7 @@ private struct ReaderSignInControls: View {
             }
           }
           .buttonStyle(EditorialButtonStyle(prominent: true))
-          Button("更换邮箱或重新发送") {
+          Button("换邮箱或重新获取验证码") {
             sent = false
             code = ""
           }
@@ -402,9 +402,75 @@ private struct ReaderSignInControls: View {
       defer { busy = false }
       do { try await job() } catch {
         guard !(error is CancellationError) else { return }
-        if reader == nil { shelf.issue = error.localizedDescription }
-        else { linkingIssue = error.localizedDescription }
+        linkingIssue = error.localizedDescription
       }
+    }
+  }
+}
+
+// Rebuild the conversation for the authenticated reader, retaining only the
+// unsent text and session pointer. The server must authorize the history again.
+struct ChatAccess<Content: View>: View {
+  @Environment(Shelf.self) private var shelf
+  @State private var draft = ""
+  @State private var session: String?
+  @State private var signIn = false
+  @ViewBuilder let content: (Binding<String>, Binding<String?>, Binding<Bool>) -> Content
+
+  var body: some View {
+    Group {
+      if !shelf.accountReady {
+        ProgressView("正在打开对话…")
+      } else if shelf.token != nil && shelf.user == nil {
+        ReaderAccountPanel(forChat: true)
+      } else {
+        content($draft, $session, $signIn).id(shelf.readerGeneration)
+      }
+    }
+    .sheet(isPresented: $signIn) {
+      EditorialSheet(title: "登录") { ReaderAccountPanel(forChat: true) }
+    }
+    .onChange(of: shelf.user?.pending) {
+      if shelf.user?.pending == false { signIn = false }
+    }
+    .onChange(of: shelf.readerGeneration) {
+      if shelf.isGuest { session = nil }
+    }
+  }
+}
+
+struct TrialPrompt: View {
+  static let explanation = "不用登录也能免费问 2 次，聊剧情、问角色都算。"
+  let notice: TrialNotice?
+  @Binding var signIn: Bool
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 3) {
+      if let notice {
+        Text(notice.message).font(.footnote).foregroundStyle(starlight)
+      }
+      Button(notice == nil ? "登录保存对话" : "登录继续聊") { signIn = true }
+        .font(.subheadline.weight(.semibold)).foregroundStyle(sky)
+        .frame(minHeight: 44).buttonStyle(.plain)
+        .accessibilityIdentifier("chat-sign-in")
+    }
+  }
+}
+
+struct TrialNotice {
+  let message: String
+  let requiresLogin: Bool
+
+  init?(_ error: AccountError) {
+    guard case .response(_, let code, let reason) = error else { return nil }
+    switch code {
+    case "guest_trial_exhausted":
+      message = reason
+      requiresLogin = true
+    case "guest_trial_unavailable":
+      message = "现在试聊的人有点多。可以稍后再试，也可以登录继续聊。"
+      requiresLogin = false
+    default: return nil
     }
   }
 }

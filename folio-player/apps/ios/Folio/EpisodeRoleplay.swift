@@ -135,7 +135,7 @@ private func predictionDetail(_ title: String, text: String) -> some View {
 @MainActor
 @ViewBuilder private func pastPredictions(_ items: [RoleplayEpisode.Followup]) -> some View {
   if !items.isEmpty {
-    Text("上集猜测回看").font(.headline).accessibilityAddTraits(.isHeader)
+    Text("上集的猜想，猜对了吗？").font(.headline).accessibilityAddTraits(.isHeader)
     ForEach(Array(items.enumerated()), id: \.offset) { _, item in
       VStack(alignment: .leading, spacing: 10) {
         Text(revealLabel(item.outcome) + (item.prediction.map { " · " + $0.title } ?? ""))
@@ -171,12 +171,12 @@ struct EpisodeRoleplayEntry: View {
   let work, chapter: String
   var isolated = false
   @Environment(Shelf.self) private var shelf
-  @State private var signIn = false
 
   var body: some View {
-    EpisodeRoleplayPanel(work: work, chapter: chapter, isolated: isolated, signIn: $signIn)
-      .id(shelf.readerGeneration)
-      .sheet(isPresented: $signIn) { DetailScroll { ReaderAccountPanel() } }
+    ChatAccess { draft, session, signIn in
+      EpisodeRoleplayPanel(work: work, chapter: chapter, isolated: isolated,
+        signIn: signIn, draft: draft, session: session)
+    }.id(shelf.chatLifetime)
   }
 }
 
@@ -190,7 +190,9 @@ private struct EpisodeRoleplayPanel: View {
   @FocusState private var composerFocused: Bool
   @State private var episode: RoleplayEpisode?
   @State private var chat: RoleplaySession?
-  @State private var draft = ""
+  @Binding var draft: String
+  @Binding var session: String?
+  @State private var trialNotice: TrialNotice?
   @State private var issue: String?
   @State private var loading = false
   @State private var unavailable = false
@@ -242,7 +244,7 @@ private struct EpisodeRoleplayPanel: View {
             if let notes = episode.editorial?.commentary, !notes.isEmpty { commentary(notes, episode: episode) }
             scenes(episode)
             if let editorial = episode.editorial {
-              if let revision = episode.revision {
+              if let revision = episode.revision, shelf.user != nil {
                 EpisodeReaderProgress(path: path, revision: revision, editorial: editorial).id(revision)
               } else {
                 if let predictions = editorial.predictions, !predictions.isEmpty {
@@ -260,14 +262,16 @@ private struct EpisodeRoleplayPanel: View {
             Text(statusIssue).font(.subheadline).foregroundStyle(.secondary)
             roleButton("重新加载本集") { reload += 1 }
           } else if episode.status == "aired" && !loading {
-            roleButton("我看完了", prominent: true) {
-              if shelf.user == nil { signIn = true }
-              else { loadEpisode(confirm: true) }
+            Text("接下来会聊到本集剧情，没看完可以先留到下次。")
+              .font(.subheadline).foregroundStyle(.secondary)
+            roleButton("我看完了，选个角色聊", prominent: true) {
+              loadEpisode(confirm: true)
             }.accessibilityIdentifier("roleplay-confirm")
           }
         }
       }
       if chat.map(canReply) != true {
+        if let trialNotice { TrialPrompt(notice: trialNotice, signIn: $signIn) }
         if busy || loading { ProgressView().accessibilityLabel("请稍候") }
         if let issue { Text(issue).font(.footnote).foregroundStyle(coralDanger) }
       }
@@ -290,10 +294,13 @@ private struct EpisodeRoleplayPanel: View {
     VStack(alignment: .leading, spacing: 8) {
       Text("第 \(episode.episode) 集 · " + (episode.status == "aired" ? "已播出" : "待播出"))
         .font(.subheadline.weight(.medium)).foregroundStyle(sky)
-      Text("看完这集，找角色聊聊")
+      Text(episode.status == "aired" ? "看完这集，想跟谁聊？" : "这集播出后就能和角色聊了")
         .font(.system(.title2, design: .serif, weight: .semibold))
         .accessibilityAddTraits(.isHeader)
         .accessibilityIdentifier("roleplay-episode-heading")
+      if shelf.isGuest, episode.status == "aired" {
+        Text(TrialPrompt.explanation).font(.footnote).foregroundStyle(.secondary)
+      }
       EpisodeFollowButton(work: work, signIn: $signIn)
     }
     .padding(14).frame(maxWidth: .infinity, alignment: .leading)
@@ -301,7 +308,7 @@ private struct EpisodeRoleplayPanel: View {
   }
 
   @ViewBuilder private func commentary(_ items: [RoleplayEpisode.Note], episode: RoleplayEpisode) -> some View {
-    Text("这一集最想聊的一幕").font(.headline).accessibilityAddTraits(.isHeader)
+    Text("这集最让人在意的细节").font(.headline).accessibilityAddTraits(.isHeader)
     ForEach(Array(items.enumerated()), id: \.offset) { _, note in
       VStack(alignment: .leading, spacing: 9) {
         if let hook = note.hook {
@@ -328,15 +335,15 @@ private struct EpisodeRoleplayPanel: View {
 
   @ViewBuilder private func scenes(_ episode: RoleplayEpisode) -> some View {
     if !(episode.entries ?? []).isEmpty {
-      Text("角色场景").font(.headline).accessibilityAddTraits(.isHeader)
-      Text("同人演绎 · 可回看原作").font(.caption).foregroundStyle(.secondary)
+      Text("选一幕，和角色聊").font(.headline).accessibilityAddTraits(.isHeader)
+      Text("角色的回答由 AI 演绎，原作片段可以随时回看。").font(.caption).foregroundStyle(.secondary)
     }
     ForEach(episode.entries ?? []) { scene in
       VStack(alignment: .leading, spacing: 0) {
         Button {
           start(scene, prompt: scene.prompt)
         } label: {
-          EditorialRow(title: "找" + scene.characterName + "聊聊", icon: "bubble.left", tint: sakura)
+          EditorialRow(title: "找" + scene.characterName + "聊聊", icon: "bubble.left", detail: scene.label, tint: sakura)
         }
         .buttonStyle(.plain)
         .disabled(busy)
@@ -420,7 +427,7 @@ private struct EpisodeRoleplayPanel: View {
           : AnyLayout(HStackLayout(alignment: .center, spacing: 6))
         actions {
           roleButton("回看这一幕", fullWidth: false) { send("verify") }
-          roleButton("聊聊下集的线索", fullWidth: false) { send("predict") }
+          roleButton("看看下集线索", fullWidth: false) { send("predict") }
         }
       case "checking":
         Text("刚才那句是角色演绎。").font(.subheadline).foregroundStyle(.secondary)
@@ -429,13 +436,13 @@ private struct EpisodeRoleplayPanel: View {
         } else {
           Text("这一幕还没找到能回看的片段。").font(.subheadline)
         }
-        roleButton("回到" + name, fullWidth: false) { send("resume") }
+        roleButton("继续和" + name + "聊", fullWidth: false) { send("resume") }
       case "analysis":
         if let entries = chat.predictions, !entries.isEmpty { showPredictions(entries) }
-        else { Text("这集还没有下集的猜想。").font(.subheadline) }
-        roleButton("回到" + name, fullWidth: false) { send("resume") }
+        else { Text("还没找到关于下集的线索。").font(.subheadline) }
+        roleButton("继续和" + name + "聊", fullWidth: false) { send("resume") }
       default:
-        Text("这段聊到这里啦。").font(.subheadline).foregroundStyle(.secondary)
+        Text("这段对话已结束，点「换一幕聊聊」可以重新开始。").font(.subheadline).foregroundStyle(.secondary)
       }
       if chat.state.mode != "ended" {
         Button("先聊到这") { send("exit") }
@@ -448,7 +455,11 @@ private struct EpisodeRoleplayPanel: View {
   private func replyComposer(_ chat: RoleplaySession) -> some View {
     ConversationComposerFrame(focused: composerFocused) {
       if let issue { Text(issue).font(.footnote).foregroundStyle(coralDanger) }
-      TextField("想对角色说什么？", text: $draft, axis: .vertical)
+      if let trialNotice { TrialPrompt(notice: trialNotice, signIn: $signIn) }
+      if draft.unicodeScalars.count > 1500 {
+        Text("一次最多发 1500 字，请分开说。").font(.footnote).foregroundStyle(coralDanger)
+      }
+      TextField(chat.entry.map { "想对" + $0.characterName + "说什么？" } ?? "想对角色说什么？", text: $draft, axis: .vertical)
         .font(.body).lineLimit(1...3)
         .padding(.horizontal, 3).padding(.vertical, 6)
         .frame(minHeight: 34)
@@ -462,7 +473,7 @@ private struct EpisodeRoleplayPanel: View {
           ProgressView().controlSize(.small).accessibilityLabel("请稍候")
         }
         if !chat.state.turns.contains(where: { $0.text != nil }), let prompt = chat.entry?.prompt, draft.isEmpty {
-          roleButton("填入推荐问句", fullWidth: false) { draft = prompt }
+          roleButton("用推荐开场白", fullWidth: false) { draft = prompt }
         }
         Button {
           let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -471,7 +482,7 @@ private struct EpisodeRoleplayPanel: View {
           Label("发送", systemImage: "arrow.up")
         }
         .buttonStyle(EditorialButtonStyle(prominent: true, fullWidth: false))
-        .disabled(busy || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || draft.unicodeScalars.count > 1500)
+        .disabled(busy || trialNotice?.requiresLogin == true || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || draft.unicodeScalars.count > 1500)
       }
       .frame(maxWidth: .infinity, alignment: .trailing)
     }
@@ -509,7 +520,12 @@ private struct EpisodeRoleplayPanel: View {
   }
 
   private func read<Value: Decodable>(_ endpoint: String, _ body: [String: Any]? = nil) async throws -> Value {
-    let data = try await shelf.call(endpoint, body)
+    let data: Data
+    if endpoint == path + "/status" {
+      data = try await shelf.call(endpoint)
+    } else {
+      data = try await shelf.chatCall(endpoint, body, start: endpoint == path + "/confirm")
+    }
     try Task.checkCancellation()
     return try JSONDecoder().decode(Value.self, from: data)
   }
@@ -522,7 +538,12 @@ private struct EpisodeRoleplayPanel: View {
     do {
       let status: RoleplayEpisode = try await read(path + "/status")
       episode = status
-      if status.status == "aired" && shelf.user != nil { episode = try await read(path) }
+      if status.status == "aired" && shelf.hasChatIdentity {
+        episode = try await read(path)
+        if let session, episode?.sessions?.contains(where: { $0.id == session }) == true {
+          chat = try await read(path + "/sessions/" + session)
+        }
+      }
     } catch is CancellationError {
       return
     } catch AccountError.response(404, _, _) {
@@ -568,14 +589,21 @@ private struct EpisodeRoleplayPanel: View {
     guard !busy else { return }
     busy = true
     issue = nil
+    trialNotice = nil
     let reader = accountID
     Task {
       defer { busy = false }
       do {
+        guard reader == accountID else { return }
         try await operation()
-        if reader == accountID { attempted = nil }
+        if reader == accountID {
+          attempted = nil
+          session = chat?.id
+        }
       } catch is CancellationError {
         return
+      } catch let error as AccountError where shelf.isGuest && TrialNotice(error) != nil {
+        if reader == accountID { trialNotice = TrialNotice(error) }
       } catch AccountError.response(_, "turn_in_progress", _) {
         if reader == accountID { issue = "上一句还没回，等一下再发吧。" }
       } catch AccountError.response(404, _, _), AccountError.response(_, "revision_changed", _) {
@@ -668,7 +696,7 @@ private struct EpisodeReaderProgress: View {
       Text("你猜下集会怎样？").font(.headline)
       guessForm(items)
     }
-    Text("上集我的猜想").font(.headline)
+    Text("我上集猜对了吗？").font(.headline)
     revealList()
     let others = (editorial.followups ?? []).filter { entry in
       !(revealed ?? []).contains { $0.matches(entry) }
@@ -714,7 +742,7 @@ private struct EpisodeReaderProgress: View {
       if guess.closed == true {
         Text("下集已经播出，猜想已截止。").foregroundStyle(.secondary)
       } else {
-        TextField("想记下什么？（可选）", text: $note, axis: .vertical)
+        TextField("为什么这样猜？（可选）", text: $note, axis: .vertical)
           .font(.body).lineLimit(1...3)
           .padding(.horizontal, 12).padding(.vertical, 8)
           .frame(minHeight: 44)
@@ -745,7 +773,7 @@ private struct EpisodeReaderProgress: View {
   @ViewBuilder private func revealList() -> some View {
     if let revealed {
       if revealed.isEmpty {
-        Text("这集还没有和你的猜想相关的揭晓。").foregroundStyle(.secondary)
+        Text("这集还没有你猜过的内容。").foregroundStyle(.secondary)
       }
       ForEach(Array(revealed.enumerated()), id: \.offset) { _, item in
         VStack(alignment: .leading, spacing: 5) {
@@ -760,9 +788,9 @@ private struct EpisodeReaderProgress: View {
       }
     } else if revealIssue {
       Text("暂时无法读取你的猜想。").foregroundStyle(.secondary)
-      Button("重新加载揭晓") { revealReload += 1 }.buttonStyle(.bordered)
+      Button("重试查看结果") { revealReload += 1 }.buttonStyle(.bordered)
     } else {
-      ProgressView().accessibilityLabel("正在加载揭晓")
+      ProgressView().accessibilityLabel("正在查看猜想结果")
     }
   }
 

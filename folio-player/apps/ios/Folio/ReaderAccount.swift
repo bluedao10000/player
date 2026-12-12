@@ -15,23 +15,23 @@ enum AccountError: LocalizedError {
 }
 
 private enum SessionVault {
-  static func query(sandbox: Bool) -> [String: Any] {
+  static func query(sandbox: Bool, guest: Bool) -> [String: Any] {
     [
       kSecClass as String: kSecClassGenericPassword,
       kSecAttrService as String: (Bundle.main.bundleIdentifier ?? "Folio") + ".reader" + (sandbox ? ".sandbox" : ""),
-      kSecAttrAccount as String: "session",
+      kSecAttrAccount as String: guest ? "chat-trial" : "session",
     ]
   }
-  static func read(sandbox: Bool) -> String? {
-    var q = query(sandbox: sandbox)
+  static func read(sandbox: Bool, guest: Bool = false) -> String? {
+    var q = query(sandbox: sandbox, guest: guest)
     q[kSecReturnData as String] = true
     var item: CFTypeRef?
     guard SecItemCopyMatching(q as CFDictionary, &item) == errSecSuccess, let data = item as? Data
     else { return nil }
     return String(data: data, encoding: .utf8)
   }
-  static func write(_ value: String?, sandbox: Bool) throws {
-    let query = query(sandbox: sandbox)
+  static func write(_ value: String?, sandbox: Bool, guest: Bool = false) throws {
+    let query = query(sandbox: sandbox, guest: guest)
     guard let value else {
       let status = SecItemDelete(query as CFDictionary)
       guard status == errSecSuccess || status == errSecItemNotFound else {
@@ -124,6 +124,15 @@ struct MemberInfo: Decodable {
   private(set) var member: MemberInfo?
   private(set) var token: String?
   private(set) var readerGeneration = 0
+  // Keep the draft across a guest upgrade, but never across a sign-out.
+  private(set) var chatLifetime = 0
+  private struct GuestGrant: Codable {
+    let id, token: String
+  }
+  private var trial: GuestGrant?
+  private var provisioning: Task<Void, Error>?
+  var isGuest: Bool { accountReady && token == nil }
+  var hasChatIdentity: Bool { user != nil || trial != nil }
   private(set) var weeklyFollows: Set<String>?
   var issue: String?
   private let defaults = UserDefaults.standard
@@ -150,14 +159,50 @@ struct MemberInfo: Decodable {
     #endif
     records = Self.restore(Records.self, key: guestKey) ?? Records()
     token = SessionVault.read(sandbox: sandbox)
+    if token == nil, let stored = SessionVault.read(sandbox: sandbox, guest: true) {
+      trial = try? JSONDecoder().decode(GuestGrant.self, from: Data(stored.utf8))
+    }
     accountReady = true
   }
   private static func restore<T: Decodable>(_ type: T.Type, key: String) -> T? {
     UserDefaults.standard.data(forKey: key).flatMap { try? JSONDecoder().decode(type, from: $0) }
   }
+  private func startTrial() async throws {
+    if let provisioning { return try await provisioning.value }
+    let request = Task {
+      let data = try await call("guest/session", [:])
+      let grant = try JSONDecoder().decode(GuestGrant.self, from: data)
+      guard isGuest, UUID(uuidString: grant.id) != nil, grant.token.count == 64 else {
+        throw AccountError.message("试聊暂时没连上，请重试。")
+      }
+      let stored = String(decoding: try JSONEncoder().encode(grant), as: UTF8.self)
+      try SessionVault.write(stored, sandbox: sandbox, guest: true)
+      trial = grant
+    }
+    provisioning = request
+    defer { provisioning = nil }
+    try await request.value
+  }
+
+  func chatCall(_ path: String, _ body: [String: Any]? = nil, explorationSession: String? = nil,
+                start: Bool = false) async throws -> Data {
+    let guestRequest = isGuest
+    if guestRequest, trial == nil, start { try await startTrial() }
+    guard guestRequest == isGuest, hasChatIdentity else { throw CancellationError() }
+    do {
+      return try await call(path, body, explorationSession: explorationSession, useGuest: true)
+    } catch AccountError.response(401, nil, _) where guestRequest && isGuest {
+      // A quota response has its own code and must not revoke or replace the guest.
+      try SessionVault.write(nil, sandbox: sandbox, guest: true)
+      trial = nil
+      readerGeneration += 1
+      throw AccountError.message("上次试聊已过期，请重新开始。")
+    }
+  }
+
   func call(
     _ path: String, _ body: [String: Any]? = nil, explorationSession: String? = nil,
-    query: [URLQueryItem] = []
+    query: [URLQueryItem] = [], useGuest: Bool = false
   ) async throws -> Data {
     guard accountReady else { throw AccountError.message("账户正在准备，请稍后重试。") }
     let origin = sandbox ? LibraryAPI.sandboxAccounts : LibraryAPI.origin
@@ -172,7 +217,13 @@ struct MemberInfo: Decodable {
     req.timeoutInterval = path.hasPrefix("roleplay/") && body != nil ? 42 : 20
     req.httpShouldHandleCookies = false
     let usedToken = token
-    if let usedToken { req.setValue("Bearer " + usedToken, forHTTPHeaderField: "Authorization") }
+    let guest = useGuest && usedToken == nil ? trial : nil
+    if let usedToken {
+      req.setValue("Bearer " + usedToken, forHTTPHeaderField: "Authorization")
+    } else if let guest {
+      req.setValue(guest.token, forHTTPHeaderField: "X-Guest-Token")
+      req.setValue(guest.id, forHTTPHeaderField: "X-Reader-ID")
+    }
     if let user { req.setValue(user.id, forHTTPHeaderField: "X-Reader-ID") }
     if let body {
       req.httpMethod = "POST"
@@ -181,7 +232,7 @@ struct MemberInfo: Decodable {
     }
     let (data, res) = try await URLSession.shared.data(for: req)
     guard let http = res as? HTTPURLResponse else { throw URLError(.badServerResponse) }
-    guard token == usedToken else { throw CancellationError() }
+    guard token == usedToken, guest == nil || guest?.id == trial?.id else { throw CancellationError() }
     if http.statusCode == 401 && usedToken != nil && !path.hasPrefix("native/link/") { try leave() }
     guard (200..<300).contains(http.statusCode) else {
       let error = (try? JSONSerialization.jsonObject(with: data)) as? [String: String]
@@ -191,13 +242,18 @@ struct MemberInfo: Decodable {
     return data
   }
   func login(_ path: String, body: [String: Any]) async throws {
-    let data = try await call(path, body)
+    let previous = token
+    if let provisioning { _ = await provisioning.result }
+    guard token == previous else { throw CancellationError() }
+    let data = try await call(path, body, useGuest: true)
     if token == nil {
       struct Grant: Decodable { let token: String }
       let value = try JSONDecoder().decode(Grant.self, from: data).token
       guard value.count == 64 else { throw URLError(.cannotParseResponse) }
       try SessionVault.write(value, sandbox: sandbox)
       token = value
+      trial = nil
+      try? SessionVault.write(nil, sandbox: sandbox, guest: true)
     }
     try await refresh()
   }
@@ -295,6 +351,7 @@ struct MemberInfo: Decodable {
     defer {
       scheduled?.cancel()
       clearWeeklyReader()
+      chatLifetime += 1
       token = nil
       user = nil
       member = nil

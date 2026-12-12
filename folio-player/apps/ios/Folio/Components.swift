@@ -70,12 +70,12 @@ struct AgentHero: View {
         return work.map { "《\($0.title)》" }
     }
     private var summary: String {
-        if episode != nil { return "挑一幕你在意的剧情，和那一刻的角色聊聊。" }
-        if workChat { return "和 Agent 回看剧情，聊聊人物和你在意的细节。" }
+        if episode != nil { return "确认看完本集，再选一幕，把想说的话告诉角色。" }
+        if workChat { return "没看懂的伏笔、放不下的那一幕，都可以直接问。" }
         return "想聊哪部作品？先去挑一部。"
     }
     private var action: String {
-        if episode != nil { return "和角色聊这集" }
+        if episode != nil { return "选角色聊这集" }
         return workChat ? "打开剧情陪聊" : "浏览作品目录"
     }
 
@@ -87,14 +87,14 @@ struct AgentHero: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 8) {
                 Image(systemName: "sparkle").accessibilityHidden(true)
-                Text(workChat ? "Folio Agent · 剧情陪聊" : "Folio Agent · 追番对话")
+                Text(episode != nil ? "本周更新 · 角色对话" : "剧情陪聊")
                     .tracking(1.2)
             }
             .font(.caption.weight(.semibold))
             .foregroundStyle(agentPeach)
             VStack(alignment: .leading, spacing: -2) {
-                Text(workChat ? "哪段剧情，" : "看完这一集，")
-                Text(workChat ? "还想再聊聊？" : "找角色聊聊")
+                Text(episode == nil ? "哪段剧情，" : "看完这一集，")
+                Text(episode == nil ? "还想再聊聊？" : "想问谁一句？")
                     .foregroundStyle(agentPeach)
             }
             .font(editorialTitle(.largeTitle, size: titleSize, dynamicTypeSize: textSize))
@@ -510,7 +510,7 @@ struct RemotePage<Value: Decodable & Sendable, Content: View>: View {
             if let value { content(value) }
             else if failed {
                 ContentUnavailableView {
-                    Label("暂时加载不出来", systemImage: "wifi.exclamationmark")
+                    Label("没能打开这页", systemImage: "wifi.exclamationmark")
                 } description: {
                     Text("请检查网络连接，然后重试。")
                 } actions: {

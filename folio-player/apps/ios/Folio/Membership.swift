@@ -115,7 +115,7 @@ import SwiftUI
 extension Shelf {
   var membershipPlan: String { member?.plan ?? user?.plan ?? "free" }
   var membershipTitle: String {
-    membershipPlan == "free" ? "Free" : membershipPlan.capitalized + " 会员"
+    membershipPlan == "free" ? "免费版" : membershipPlan.capitalized + " 会员"
   }
 
   fileprivate var membershipTint: Color {
@@ -203,7 +203,7 @@ struct MembershipHero: View {
           }
         }
       } else {
-        Label("会员权益生效中", systemImage: "checkmark.circle")
+        Label("会员已生效", systemImage: "checkmark.circle")
           .font(.caption.weight(.medium)).foregroundStyle(emerald)
       }
     }
@@ -212,7 +212,7 @@ struct MembershipHero: View {
   }
 
   private var upgradeMessage: some View {
-    Text("解锁更多 AI 陪聊与续写")
+    Text("会员每月有更多积分，可用来聊剧情、续写故事。")
       .font(.footnote).foregroundStyle(.secondary)
   }
 
@@ -263,7 +263,7 @@ private struct CreditBalance: View {
 
   private var balance: some View {
     VStack(alignment: .leading, spacing: 2) {
-      Text("本期可用").font(.caption).foregroundStyle(.secondary)
+      Text("本期剩余积分").font(.caption).foregroundStyle(.secondary)
       if let member, let available {
         let remaining = available.formatted(.number.precision(.fractionLength(0)).rounded(rule: .down))
         let total = member.credits.formatted()
@@ -273,7 +273,7 @@ private struct CreditBalance: View {
           .monospacedDigit()
           .accessibilityLabel("\(remaining) 积分，共 \(total) 积分")
       } else {
-        Text("积分待同步").font(.subheadline).foregroundStyle(.secondary)
+        Text("正在同步积分…").font(.subheadline).foregroundStyle(.secondary)
       }
     }
   }
@@ -281,7 +281,7 @@ private struct CreditBalance: View {
   @ViewBuilder private var detailsButton: some View {
     if let openDetails {
       Button(action: openDetails) {
-        Text("明细").font(.subheadline.weight(.semibold))
+        Text("查看明细").font(.subheadline.weight(.semibold))
           .foregroundStyle(sky)
           .padding(.horizontal, 14).padding(.vertical, 7)
           .background(surfaceElevated, in: Capsule())
@@ -498,7 +498,7 @@ private struct CreditUsageCard: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 10) {
-      Text("每次成功生成的问答或续写消耗 1 积分。").font(.footnote).foregroundStyle(.secondary)
+      Text("每收到一次回答或续写，扣 1 积分。").font(.footnote).foregroundStyle(.secondary)
       if loading && shelf.member == nil {
         ProgressView("正在刷新积分…").font(.footnote)
       }
@@ -514,7 +514,7 @@ private struct CreditUsageCard: View {
       if let member = shelf.member {
         VStack(spacing: 0) {
           ForEach(member.creditUsage ?? []) { entry in
-            creditRow(entry.reason == "story_scene" ? "剧情续写" : "AI 剧情问答",
+            creditRow(entry.reason == "story_scene" ? "剧情续写" : "剧情陪聊",
               at: entry.recordedAt, value: "−" + (Double(entry.microcredits) / 1_000_000).formatted(),
               tint: .secondary)
             EditorialDivider(leading: 14)
