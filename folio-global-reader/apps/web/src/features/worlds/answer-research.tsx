@@ -172,13 +172,14 @@ function paragraphEntities(text: string, linkTo: LinkTo, { people, fanNames, onF
     const { person } = match
     const avatar = <CharacterAvatar {...person} size={19}/>
     const href = linkTo(person.href)
-    nodes.push(text.slice(end, match.start), <PreviewButton key={person.slug} className="wc-entity"
+    const suffix = /^(?:['’]s\b)?[,.;:!?)、。，；：！？）]*/iu.exec(text.slice(match.end))?.[0] ?? ''
+    nodes.push(text.slice(end, match.start), <span key={person.slug} className="wc-entity-word"><PreviewButton className="wc-entity"
       label={person.name} dialogLabel={copy('nav.characters') + ' · ' + person.name} content={close => <>
         <CharacterAvatar {...person}/><h3><FieldText owner={person} field="name">{person.name}</FieldText></h3><p><FieldText owner={person} field="role">{person.role}</FieldText></p>
         {href && <ReaderLink href={href}>{copy('workChat.profile')}</ReaderLink>}
         {fanNames?.includes(person.name) && <button type="button" onClick={() => { close(); onFan?.(person.name) }}>{copy('workChat.withFan', { name: person.name })}</button>}
-      </>}><EntityChip monogram={avatar} tone="web"><FieldText owner={person} field="name" inheritedLang={answerLang}>{person.name}</FieldText></EntityChip></PreviewButton>)
-    end = match.end
+      </>}><EntityChip monogram={avatar} tone="web"><FieldText owner={person} field="name" inheritedLang={answerLang}>{person.name}</FieldText></EntityChip></PreviewButton>{suffix}</span>)
+    end = match.end + suffix.length
   }
   nodes.push(text.slice(end))
   return nodes

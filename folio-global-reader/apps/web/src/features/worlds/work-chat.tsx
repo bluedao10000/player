@@ -454,9 +454,9 @@ export function WorkChat({
         </div>
 
         {cast.length > 0 && (hasChapters || workOnly) && <section className="wc-cast-start"><h3>{copy('workChat.cast')}</h3>
-          <div>{cast.map(person => <button type="button" key={person.slug} aria-label={'@' + person.name} {...fieldAttributes(person, 'name', view.localized && locale)}
+          <div>{cast.map(person => <button type="button" key={person.slug} title={person.name} aria-label={'@' + person.name} {...fieldAttributes(person, 'name', view.localized && locale)}
             onClick={() => { mentionPerson(person.name); if (fanNames.includes(person.name)) chooseFan(person.name) }}>
-            <FieldText owner={person} field="name"><CharacterAvatar {...person}/>{person.name}</FieldText></button>)}</div>
+            <CharacterAvatar {...person}/><span className="wc-cast-name"><FieldText owner={person} field="name">{person.name.split(/[（(]/u)[0].trim() || person.name}</FieldText></span></button>)}</div>
         </section>}
         {suggestions.length > 0 && <nav className="wc-shortcuts" aria-label={copy('chat.suggestedQuestions')}>
           <h3>{copy('workChat.start')}</h3>

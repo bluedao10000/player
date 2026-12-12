@@ -31,6 +31,7 @@ export type TraceNote = {
 }
 
 export type ThinkingTraceProps = {
+  empty?: boolean
   running: boolean
   liveLabel: string
   onSettled?: (seconds: number) => void
@@ -83,6 +84,7 @@ function StepBadge({ active, web, failed }: { active: boolean; web: boolean; fai
 
 /** Animated AI thinking & verification trace modeled on Beautiful UI ThinkingState & ToolChips. */
 export function ThinkingTrace({
+  empty = false,
   running,
   liveLabel,
   runningTag,
@@ -131,6 +133,8 @@ export function ThinkingTrace({
       setLineHeight(traceRef.current.offsetHeight)
     }
   }, [expanded, steps.length, running, webLinks.length, notes.length])
+
+  if (empty) return running ? <span role="status">{liveLabel}</span> : null
 
   const doneSummary = settledSeconds !== null
     ? [...summaryParts, `${settledSeconds.toFixed(1)}s`].join(' · ')

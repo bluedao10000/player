@@ -327,7 +327,13 @@ test('the trace title follows the public lookup and switches when prose arrives'
   assert.match(show({ research: [{ status: 'searching', query: '配音' }] }), /正在去扒幕后花絮/)
   assert.match(show({ research: [{ status: 'searching', query: '作品简介与版本资料' }] }), /正在找资料/)
   assert.match(show({ answer: '咦' }), /正在写回答/)
-  assert.match(show({ status: 'completed' }), /查了 0 步 · 引用 0 处/)
+  for (const status of ['completed', 'interrupted', 'failed']) assert.equal(show({ status }), '')
+  const onlySteps = show({ status: 'completed', artifact: { title: '资料' } })
+  assert.match(onlySteps, /查了 1 步/)
+  assert.doesNotMatch(onlySteps, /引用 0 处/)
+  const onlySources = show({ status: 'completed', cards: [{ kind: 'web' }] })
+  assert.match(onlySources, /引用 1 处/)
+  assert.doesNotMatch(onlySources, /查了 0 步/)
 })
 
 test('the latest completed Go turn supplies the contextual follow-ups and failed turns offer retry', async () => {
@@ -632,5 +638,17 @@ test('translated topic tabs, questions and production searches follow the reader
       assert.equal(groups[0].items[0].question, 'Can you introduce The Apothecary Diaries without spoilers?')
     }
     assert.ok(groups.find(g => g.id === 'production').items.every(i => productionTopics[locale].test(i.question)))
+  }
+})
+
+test('possessives and punctuation remain attached to the character chip', async () => {
+  const { AnswerContent } = await vite.ssrLoadModule('/src/features/worlds/answer-research.tsx')
+  for (const suffix of ["'s", '’s', ',', '.', ';', ':', '!', '?', ')', '、', '。', '，']) {
+    const html = renderToStaticMarkup(createElement(AnswerContent, {
+      turn: { status: 'completed', answer: 'Maomao' + suffix + ' next', response_locale: 'en' },
+      people: [{ slug: 'maomao', name: 'Maomao' }], linkTo: () => undefined,
+    }))
+    assert.ok(html.includes('class="wc-entity-word"'))
+    assert.ok(html.includes('</button>' + suffix.replace("'", '&#x27;') + '</span> next'))
   }
 })

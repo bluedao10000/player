@@ -38,10 +38,13 @@ export function AnswerProcess({ turn, onSettled }: { turn: ExplorationTurn; onSe
   const { locale } = useReaderView()
   const { t: copy } = messagesFor(locale)
   const steps = traceSteps(turn, locale)
-  const summary = [copy('workChat.steps', { count: steps.length }), copy('workChat.cited', { count: turn.cards?.length ?? 0 })]
+  const citations = turn.cards?.length ?? 0
+  const summary: string[] = []
+  if (steps.length) summary.push(copy('workChat.steps', { count: steps.length }))
+  if (citations) summary.push(copy('workChat.cited', { count: citations }))
   if (turn.status === 'interrupted') summary.unshift(copy('research.stopped'))
   if (turn.status === 'failed') summary.unshift(copy('workChat.failed'))
-  return <ThinkingTrace className={'wc-trace wc-trace-' + turn.status} running={turn.status === 'running'}
+  return <ThinkingTrace empty={!steps.length && (!citations || turn.status === 'failed')} className={'wc-trace wc-trace-' + turn.status} running={turn.status === 'running'}
     liveLabel={explorationProgressLabel(turn, locale) ?? copy('workChat.writing')} steps={steps} summaryParts={summary}
     emptyRunningText={copy('workChat.waiting')} onSettled={onSettled}/>
 }
