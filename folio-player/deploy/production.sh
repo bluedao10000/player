@@ -13,10 +13,10 @@ edge=$(cat .local/edge-host)
 site=$(cat .local/edge-site)
 [[ $edge =~ ^[a-zA-Z0-9][a-zA-Z0-9.@_-]*$ && $site =~ ^/[a-zA-Z0-9_/-]+/site$ ]]
 rev=$(git rev-parse HEAD)
-prefix=$(git rev-parse --show-prefix)
 release=$(mktemp -d "$PWD/.local/production.XXXXXXXX")
-git archive "$rev:${prefix%/}" | tar -xf - -C "$release"
+git archive "$rev" | tar -xf - -C "$release"
 cd "$release"
+test -f deploy/check-images.mjs && test -f package-lock.json || exit 1
 export SHARP_IGNORE_GLOBAL_LIBVIPS=1
 npm ci --prefer-offline --no-audit --no-fund
 npm run build:web
