@@ -63,6 +63,8 @@ final class ReadingTests: XCTestCase {
         let field = app.descendants(matching: .any)["exploration-question"].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 12))
         XCTAssertTrue(field.isHittable)
+        XCTAssertTrue(app.staticTexts["exploration-scope"].waitForExistence(timeout: 4))
+        XCTAssertFalse(app.staticTexts["剧情解读"].exists)
         field.tap()
         field.typeText("Why?")
         XCTAssertTrue(field.isHittable)
@@ -314,7 +316,7 @@ final class ReadingTests: XCTestCase {
         XCTAssertTrue(app.staticTexts[question].waitForExistence(timeout: 20))
         XCTAssertTrue(answer.waitForExistence(timeout: 20))
         capture("恢复原生作品探索回答", app)
-        let sources = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "回看原文")).firstMatch
+        let sources = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "回看线索")).firstMatch
         reveal(sources, app)
         sources.tap()
         let scene = app.buttons["exploration-card-scene"].firstMatch

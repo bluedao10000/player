@@ -375,6 +375,22 @@ struct EditorialSheet<Content: View>: View {
     }
 }
 
+/// If a resized public image fails, try the same verified asset without resize parameters.
+struct ReaderArtworkImage<Content: View>: View {
+    let url: URL
+    @ViewBuilder let content: (AsyncImagePhase) -> Content
+
+    var body: some View {
+        AsyncImage(url: url) { phase in
+            if case .failure = phase, let original = LibraryAPI.originalImage(for: url) {
+                AsyncImage(url: original, content: content)
+            } else {
+                content(phase)
+            }
+        }
+    }
+}
+
 struct Artwork: View {
     let path: String?
 
@@ -386,7 +402,7 @@ struct Artwork: View {
                 EllipticalGradient(colors: [sakura.opacity(0.12), .clear], center: .topTrailing)
                 let glyphSize = max(12, min(32, min(geo.size.width, geo.size.height) * 0.22))
                 if let url = LibraryAPI.image(path) {
-                    AsyncImage(url: url) { phase in
+                    ReaderArtworkImage(url: url) { phase in
                         switch phase {
                         case .success(let image):
                             image.resizable().scaledToFill()

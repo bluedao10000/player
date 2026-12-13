@@ -196,6 +196,15 @@ enum LibraryAPI {
         return url
     }
 
+    static func originalImage(for url: URL) -> URL? {
+        guard image(url.absoluteString) != nil,
+              var parts = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              let items = parts.queryItems, items.contains(where: { $0.name == "w" }),
+              items.allSatisfy({ $0.name == "w" || $0.name == "format" }) else { return nil }
+        parts.query = nil
+        return parts.url
+    }
+
     static func companionImage(_ path: String) -> URL? {
         let prefix = "/art/companion/"
         if path.hasPrefix(prefix) && path.range(of: #"^/art/companion/[a-f0-9]{64}\.webp$"#,

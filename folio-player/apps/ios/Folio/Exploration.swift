@@ -273,10 +273,14 @@ struct ConversationSpeaker: View {
         Artwork(path: portrait).frame(width: 30, height: 30).clipShape(Circle())
           .accessibilityHidden(true)
       } else {
-        Image("FolioPlane").resizable().scaledToFit().frame(width: 24, height: 24).accessibilityHidden(true)
+        Image("FolioPlane").resizable().scaledToFit().frame(width: 20, height: 20).accessibilityHidden(true)
       }
-      Text(character ?? "Folio 时光").font(.subheadline.weight(.semibold)).foregroundStyle(starlight)
-      Text(character == nil ? "剧情解读" : "角色演绎").font(.caption).foregroundStyle(character == nil ? sky : sakura)
+      if let character {
+        Text(character).font(.subheadline.weight(.semibold)).foregroundStyle(starlight)
+        Text("角色演绎").font(.caption).foregroundStyle(sakura)
+      } else {
+        Text("Folio 时光").font(.footnote.weight(.medium)).foregroundStyle(.secondary)
+      }
     }.accessibilityElement(children: .combine)
   }
 }
@@ -286,8 +290,8 @@ struct ConversationComposerFrame<Content: View>: View {
   @ViewBuilder let content: Content
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 6) { content }
-      .padding(.leading, 14).padding(.trailing, 7).padding(.vertical, 7)
+    VStack(alignment: .leading, spacing: 4) { content }
+      .padding(.leading, 14).padding(.trailing, 6).padding(.vertical, 5)
       .background(surface, in: .rect(cornerRadius: 24))
       .overlay {
         RoundedRectangle(cornerRadius: 24)
@@ -315,10 +319,12 @@ private struct ExplorationSettingCard: View {
   private func artwork(_ art: ExplorationMedia.Art, width: CGFloat) -> some View {
     VStack(spacing: 3) {
       if let url = LibraryAPI.companionImage(art.image) {
-        AsyncImage(url: url) { image in
-          image.resizable().scaledToFit()
-        } placeholder: {
-          Color.secondary.opacity(0.12)
+        ReaderArtworkImage(url: url) { phase in
+          switch phase {
+          case .success(let image): image.resizable().scaledToFit()
+          case .empty: ProgressView().controlSize(.small)
+          default: Image("FolioPlane").resizable().scaledToFit().padding(8)
+          }
         }
         .frame(width: width, height: width)
         .clipShape(RoundedRectangle(cornerRadius: 6))
@@ -472,6 +478,26 @@ private struct ExplorationConversation<Reading: View>: View {
     firstGuestQuestion ? nil : history?.sessionId ?? session ?? context.session
   }
 
+  // A chapter entry takes precedence over the last place in a resumed chat, as in ask().
+  private var focusChapter: String {
+    if !context.chapter.isEmpty { return context.chapter }
+    return history?.contextKind == "work" ? "" : history?.chapter ?? ""
+  }
+
+  private var focusScene: String {
+    context.chapter.isEmpty ? history?.scene ?? "" : context.scene
+  }
+
+  private var scopeLabel: String {
+    if let person = context.person { return "聊聊" + person }
+    guard !focusChapter.isEmpty else { return "聊整部作品" }
+    let entry = work?.chapters?.first { $0.slug == focusChapter }
+    let label = entry?.subtitle ?? ""
+    if !focusScene.isEmpty { return label.isEmpty ? "这一幕" : label + " · 这一幕" }
+    if !label.isEmpty { return label }
+    return entry?.title ?? (context.location.isEmpty ? "这一集" : context.location)
+  }
+
   private var running: ExplorationTurn? { history?.turns.first { $0.status == .running } }
 
   var body: some View {
@@ -489,6 +515,17 @@ private struct ExplorationConversation<Reading: View>: View {
         if let id { scroll.scrollTo(id, anchor: .top) }
       }
     }
+    .toolbar {
+      if reading == nil {
+        ToolbarItem(placement: .principal) {
+          VStack(spacing: 1) {
+            Text(context.title).font(.subheadline.weight(.semibold))
+            Text(scopeLabel).font(.caption2).foregroundStyle(.secondary)
+              .accessibilityIdentifier("exploration-scope")
+          }.lineLimit(1)
+        }
+      }
+    }
     .safeAreaInset(edge: .bottom, spacing: 0) { composer }
     .scrollDismissesKeyboard(.interactively)
     .onChange(of: composerFocused) {
@@ -503,8 +540,8 @@ private struct ExplorationConversation<Reading: View>: View {
   private var historyContent: some View {
     LazyVStack(alignment: .leading, spacing: 19) {
       VStack(alignment: .leading, spacing: 10) {
-        if !context.edition.isEmpty || !context.location.isEmpty {
-          Text([context.edition, context.location].filter { !$0.isEmpty }.joined(separator: " · "))
+        if reading != nil {
+          Text(scopeLabel)
             .font(.subheadline).foregroundStyle(sky)
         }
         if !shelf.isGuest { sessionList }
@@ -526,8 +563,6 @@ private struct ExplorationConversation<Reading: View>: View {
             Text(context.person.map { "聊聊\($0)？" } ?? "哪一幕让你惦记到现在？")
               .font(.headline).foregroundStyle(starlight)
           }
-          Text("点一个问题填进输入框，或者自己写一句。")
-            .font(.subheadline).foregroundStyle(.secondary)
           suggestions(openingQuestions)
         }
       }
@@ -580,12 +615,12 @@ private struct ExplorationConversation<Reading: View>: View {
 
   private var openingQuestions: [String] {
     if let person = context.person { return ["哪件事最能看出\(person)的脾气？", "用\(person)的口吻打个招呼吧"] }
-    if !context.scene.isEmpty { return ["这一幕里，谁最言不由衷？", "这里有什么容易错过的小动作？"] }
-    let topics = context.chapter.isEmpty ? work?.companionTopics :
-      work?.chapters?.first { $0.slug == context.chapter }?.companionTopics
+    if !focusScene.isEmpty { return ["这一幕里，谁最言不由衷？", "这一幕哪个细节最像伏笔？"] }
+    let topics = focusChapter.isEmpty ? work?.companionTopics :
+      work?.chapters?.first { $0.slug == focusChapter }?.companionTopics
     if let topics, !topics.isEmpty { return Array(topics.prefix(2)) }
-    return context.chapter.isEmpty ? ["不剧透的话，主角是个怎样的人？", "开头有什么容易漏看的细节？"] :
-      ["这段里谁最让人心疼？", "这里埋了什么伏笔？"]
+    return focusChapter.isEmpty ? ["谁最让你意外？", "这部作品哪个细节最像伏笔？"] :
+      ["这段里谁最让人心疼？", "这一集哪个细节最像伏笔？"]
   }
 
   private func suggestions(_ questions: [String]) -> some View {
@@ -624,9 +659,6 @@ private struct ExplorationConversation<Reading: View>: View {
               }
             }
         }
-        if latest && turn.status == .completed && !turn.followUps.isEmpty {
-          suggestions(turn.followUps)
-        }
       }
       if let status = turn.statusLabel {
         Label(status, systemImage: turn.status == .running ? "ellipsis.bubble" : "info.circle")
@@ -643,10 +675,14 @@ private struct ExplorationConversation<Reading: View>: View {
         DisclosureGroup {
           ForEach(turn.cards) { card in sourceCard(card) }
         } label: {
-          Label("回看原文（\(turn.cards.count)）", systemImage: "book")
+          Label("回看线索", systemImage: "book")
             .font(.subheadline.weight(.medium)).frame(minHeight: 44)
         }
-        .tint(sky)
+        .tint(.secondary)
+        .accessibilityIdentifier("exploration-sources")
+      }
+      if turn.id == history?.turns.last?.id, turn.status == .completed, !turn.answer.isEmpty {
+        suggestions(Array(turn.followUps.prefix(1)))
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
@@ -749,8 +785,8 @@ private struct ExplorationConversation<Reading: View>: View {
     if reading != nil { revealHistory += 1 }
     send(ExplorationQuestion(
       question: context.person.map { "关于\($0)：\(question)" } ?? question,
-      chapter: context.chapter.isEmpty ? history?.chapter ?? "" : context.chapter,
-      scene: context.chapter.isEmpty ? history?.scene ?? "" : context.scene,
+      chapter: focusChapter,
+      scene: focusScene,
       contextKind: context.chapter.isEmpty ? history?.contextKind : nil
     ))
   }
