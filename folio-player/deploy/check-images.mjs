@@ -49,9 +49,10 @@ try {
   })
   const work = '/work/apothecary-diaries-s3-2026'
   const pages = [
-    ['/', '.folio-agent-cover img'],
+    // The server cover can finish before hydration. Check the interactive artwork below.
+    ['/', '.folio-agent-cover img[data-artwork-state]'],
     [work, 'main img[data-artwork-state]'],
-    ['/characters', '.folio-portrait img'],
+    ['/characters', '.folio-portrait img[data-artwork-state]'],
     [work + '/chapter/kusuriya-season-3-episode-57-stacking-problems', 'img[data-artwork-state]'],
   ]
   for (const [path, selector] of pages) {
