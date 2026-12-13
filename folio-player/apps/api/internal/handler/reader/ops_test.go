@@ -122,3 +122,19 @@ func TestPackEarlyClaim(t *testing.T) {
 	guestCounts(t, a, 0)
 	check(1, 0, 0)
 }
+
+func TestPublishedPreviewScene(t *testing.T) {
+	raw := []byte(`{"scene":{"slug":"road","chapter_slug":"chapter","text":"落雨了。"},"scene_cast":[{"slug":"a","name":"甲","role":"旅人"},{"slug":"b","name":"乙"}]}`)
+	scene, err := publishedPreviewScene(raw, "chapter", "road")
+	if err != nil || scene.Character != "a" || scene.Situation != "落雨了。" || scene.Disposition != "旅人" {
+		t.Fatal(scene, err)
+	}
+	for _, tc := range []struct {
+		data        []byte
+		chapter, id string
+	}{{raw, "other", "road"}, {raw, "chapter", "other"}, {nil, "chapter", "road"}, {[]byte(`{"scene":{"slug":"road","chapter_slug":"chapter","text":"雨"}}`), "chapter", "road"}} {
+		if _, err := publishedPreviewScene(tc.data, tc.chapter, tc.id); err == nil {
+			t.Fatal("unexpected preview")
+		}
+	}
+}

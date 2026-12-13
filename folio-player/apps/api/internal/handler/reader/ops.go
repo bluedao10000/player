@@ -12,6 +12,8 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"anime-agent/api/internal/config"
+	"anime-agent/api/internal/repository/catalog"
 	q "anime-agent/api/internal/repository/queries/reader"
 	"anime-agent/api/internal/service/aiprovider"
 	"folio.local/agent/roleplay"
@@ -20,7 +22,7 @@ import (
 
 func (s service) opsRoutes(r *gin.Engine) {
 	ops := r.Group("/api/internal/ops")
-	ops.POST("/roleplay-preview", opsBearer("FOLIO_PREVIEW_TOKEN"), roleplayPreview)
+	ops.POST("/roleplay-preview", opsBearer("FOLIO_PREVIEW_TOKEN"), s.roleplayPreview)
 	ops.GET("/pack-metrics", opsBearer("PLAYER_METRICS_TOKEN"), s.packMetrics)
 }
 
@@ -39,7 +41,7 @@ func opsBearer(name string) gin.HandlerFunc {
 	}
 }
 
-func roleplayPreview(c *gin.Context) {
+func (s service) roleplayPreview(c *gin.Context) {
 	var in struct {
 		Work    string `json:"workSlug"`
 		Chapter string `json:"chapterSlug"`
@@ -66,14 +68,9 @@ func roleplayPreview(c *gin.Context) {
 	ctx, cancel := context.WithTimeout(c.Request.Context(), 35*time.Second)
 	defer cancel()
 	scope := roleplayScope{work: in.Work, chapter: in.Chapter, region: "cn"}
-	publication, err := scope.publication(ctx)
+	scene, err := s.previewScene(ctx, scope, in.Scene)
 	if err != nil {
 		roleplayFailure(c, err)
-		return
-	}
-	scene, ok := publication.Scene(in.Scene)
-	if !ok {
-		roleplayFailure(c, roleplay.ErrPublicationUnavailable)
 		return
 	}
 	provider, err := aiprovider.CompanionConfig()
@@ -122,4 +119,48 @@ func (s service) packMetrics(c *gin.Context) {
 		return
 	}
 	c.JSON(200, gin.H{"rows": result})
+}
+
+// The domestic catalog can serve published scenes without a separate roleplay origin.
+// Never substitute catalog data for a missing or withdrawn remote publication.
+func (s service) previewScene(ctx context.Context, scope roleplayScope, id string) (roleplay.Scene, error) {
+	if os.Getenv("ROLEPLAY_CONTENT_API_URL") != "" || os.Getenv("CONTENT_API_URL") != "" {
+		pub, err := scope.publication(ctx)
+		if err != nil {
+			return roleplay.Scene{}, err
+		}
+		scene, ok := pub.Scene(id)
+		if !ok {
+			return roleplay.Scene{}, roleplay.ErrPublicationUnavailable
+		}
+		return scene, nil
+	}
+	if s.db == nil || !config.RoleplayEpisodeEnabled(scope.work, scope.chapter) {
+		return roleplay.Scene{}, roleplay.ErrPublicationUnavailable
+	}
+	raw, err := catalog.Scene(ctx, s.db, scope.work, id)
+	if err != nil {
+		return roleplay.Scene{}, err
+	}
+	return publishedPreviewScene(raw, scope.chapter, id)
+}
+
+func publishedPreviewScene(raw []byte, chapter, id string) (roleplay.Scene, error) {
+	var page struct {
+		Scene struct {
+			Slug, Title, Text string
+			Chapter           string `json:"chapter_slug"`
+		}
+		Cast []struct{ Slug, Name, Role string } `json:"scene_cast"`
+	}
+	if json.Unmarshal(raw, &page) != nil || page.Scene.Slug != id || page.Scene.Chapter != chapter || strings.TrimSpace(page.Scene.Text) == "" || len(page.Cast) == 0 {
+		return roleplay.Scene{}, roleplay.ErrPublicationUnavailable
+	}
+	// Match the default cast member selected by folio-ops for a public scene.
+	member := page.Cast[0]
+	if !roleplay.ValidSlug(member.Slug) || strings.TrimSpace(member.Name) == "" {
+		return roleplay.Scene{}, roleplay.ErrPublicationUnavailable
+	}
+	return roleplay.Scene{ID: id, Character: member.Slug, CharacterName: member.Name, Label: page.Scene.Title,
+		Disposition: member.Role, Situation: page.Scene.Text, Goal: "根据眼前的场景，用角色自己的口吻简短回答，不透露后续剧情。"}, nil
 }
