@@ -1,10 +1,15 @@
 package knowledge
 
 import (
+	q "anime-agent/api/internal/repository/queries/catalog"
 	"bytes"
+	"context"
 	"crypto/sha256"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"io"
 	"maps"
 	"net/http"
@@ -44,7 +49,11 @@ type latestFeed struct {
 	Items []latestUpdate `json:"items"`
 }
 
-func latestUpdatesRelay() gin.HandlerFunc {
+type CatalogVerifier func(work, chapter, id string, raw []byte, at time.Time) (int, int64, error)
+
+func latestUpdatesRelay(db *pgxpool.Pool, verify CatalogVerifier) gin.HandlerFunc {
+	// A configured remote origin is authoritative, including withdrawals and failures.
+	local := verify != nil && os.Getenv("ROLEPLAY_CONTENT_API_URL") == "" && os.Getenv("CONTENT_API_URL") == "" && strings.TrimSpace(os.Getenv("ROLEPLAY_CATALOG_RELEASES")) != "" && config.WeeklyEnabled() && config.RoleplayEnabled()
 	origin := config.WeeklyContentOrigin()
 	enabled := config.WeeklyEnabled() && config.RoleplayEnabled() && origin != nil &&
 		config.RoleplayContentOrigin() != nil && strings.TrimSpace(os.Getenv("CONTENT_ROLEPLAY_TOKEN")) != ""
@@ -66,6 +75,21 @@ func latestUpdatesRelay() gin.HandlerFunc {
 		unavailable := func() {
 			c.Header("Cache-Control", "no-store")
 			c.JSON(http.StatusServiceUnavailable, gin.H{"error": "最新可聊暂时无法加载。"})
+		}
+		if local {
+			ctx, cancel := readContext(c)
+			defer cancel()
+			feed, err := catalogUpdates(ctx, time.Now(), works, episodes, verify, func(ctx context.Context, w, id string) ([]byte, error) {
+				var raw []byte
+				err := db.QueryRow(ctx, q.Scene, w, id).Scan(&raw)
+				return raw, err
+			})
+			if err != nil {
+				unavailable()
+				return
+			}
+			serveLatest(c, feed, works, episodes)
+			return
 		}
 		if !enabled {
 			unavailable()
@@ -95,18 +119,22 @@ func latestUpdatesRelay() gin.HandlerFunc {
 			unavailable()
 			return
 		}
-		body, err = json.Marshal(visibleLatestUpdates(feed, works, episodes))
-		if err != nil {
-			unavailable()
-			return
-		}
-		c.Header("Content-Type", "application/json; charset=utf-8")
-		// A fresh snapshot is consulted for every request, including conditional reads,
-		// so withdrawal and publication take effect as soon as their transaction commits.
-		c.Header("Cache-Control", "public, no-cache, must-revalidate")
-		c.Header("ETag", fmt.Sprintf(`"%x"`, sha256.Sum256(body)))
-		http.ServeContent(c.Writer, c.Request, "", time.Time{}, bytes.NewReader(body))
+		serveLatest(c, feed, works, episodes)
 	}
+}
+
+func serveLatest(c *gin.Context, feed latestFeed, works, episodes map[string]bool) {
+	body, err := json.Marshal(visibleLatestUpdates(feed, works, episodes))
+	if err != nil {
+		c.AbortWithStatus(503)
+		return
+	}
+	c.Header("Content-Type", "application/json; charset=utf-8")
+	// A fresh snapshot is consulted for every request, including conditional reads,
+	// so withdrawal and publication take effect as soon as their transaction commits.
+	c.Header("Cache-Control", "public, no-cache, must-revalidate")
+	c.Header("ETag", fmt.Sprintf(`"%x"`, sha256.Sum256(body)))
+	http.ServeContent(c.Writer, c.Request, "", time.Time{}, bytes.NewReader(body))
 }
 
 func visibleLatestUpdates(feed latestFeed, works, episodes map[string]bool) latestFeed {
@@ -132,4 +160,49 @@ func visibleLatestUpdates(feed latestFeed, works, episodes map[string]bool) late
 		}
 	}
 	return latestFeed{Items: visible}
+}
+
+func catalogUpdates(ctx context.Context, now time.Time, works, episodes map[string]bool, verify CatalogVerifier, load func(context.Context, string, string) ([]byte, error)) (latestFeed, error) {
+	var feed latestFeed
+	seen := map[string]bool{}
+	for _, entry := range strings.Fields(os.Getenv("ROLEPLAY_CATALOG_RELEASES")) {
+		key, stamp, _ := strings.Cut(entry, "@")
+		parts := strings.Split(key, "/")
+		at, err := time.Parse(time.RFC3339, stamp)
+		if len(parts) != 3 || err != nil || at.IsZero() || !latestSlug.MatchString(parts[0]) || !latestSlug.MatchString(parts[1]) || !latestSlug.MatchString(parts[2]) {
+			continue
+		}
+		w, ch, id := parts[0], parts[1], parts[2]
+		pair := w + "/" + ch
+		if seen[pair] || len(works) > 0 && !works[w] || len(episodes) > 0 && !episodes[pair] {
+			continue
+		}
+		seen[pair] = true
+		if at.After(now) {
+			continue
+		}
+		raw, err := load(ctx, w, id)
+		if errors.Is(err, pgx.ErrNoRows) {
+			continue
+		}
+		if err != nil {
+			return feed, err
+		}
+		episode, revision, err := verify(w, ch, id, raw, at)
+		if err != nil {
+			continue
+		}
+		var page struct {
+			Work struct {
+				Title string
+				Image string `json:"hero_asset_key"`
+			}
+		}
+		if json.Unmarshal(raw, &page) != nil {
+			continue
+		}
+		feed.Items = append(feed.Items, latestUpdate{Work: w, Chapter: ch, WorkName: page.Work.Title, Episode: episode, Revision: revision, Image: page.Work.Image, Href: "/work/" + w + "/chapter/" + ch, Status: "aired", AiredAt: at, AvailableAt: at})
+	}
+	slices.SortStableFunc(feed.Items, func(a, b latestUpdate) int { return b.AvailableAt.Compare(a.AvailableAt) })
+	return feed, nil
 }

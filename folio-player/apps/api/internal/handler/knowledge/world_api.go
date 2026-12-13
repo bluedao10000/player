@@ -12,9 +12,9 @@ import (
 	reads "anime-agent/api/internal/repository/catalog"
 )
 
-func worldRoutes(g *gin.RouterGroup, db *pgxpool.Pool) {
+func worldRoutes(g *gin.RouterGroup, db *pgxpool.Pool, verify CatalogVerifier) {
 	g.Match([]string{http.MethodGet, http.MethodHead}, "/weekly-updates", weeklyUpdatesRelay())
-	g.Match([]string{http.MethodGet, http.MethodHead}, "/latest-updates", latestUpdatesRelay())
+	g.Match([]string{http.MethodGet, http.MethodHead}, "/latest-updates", latestUpdatesRelay(db, verify))
 	if origin := os.Getenv("CONTENT_API_URL"); origin != "" {
 		g = g.Group("", publicContentRelay(origin))
 	}

@@ -42,6 +42,10 @@ func writeJSON(c *gin.Context, result []byte, err error) {
 	c.Data(http.StatusOK, "application/json; charset=utf-8", result)
 }
 func Routes(r *gin.Engine, db *pgxpool.Pool) {
+	RoutesWithCatalog(r, db, nil)
+}
+
+func RoutesWithCatalog(r *gin.Engine, db *pgxpool.Pool, verify CatalogVerifier) {
 	r.GET("/i/:digest", func(c *gin.Context) {
 		ctx, cancel := readContext(c)
 		defer cancel()
@@ -56,7 +60,7 @@ func Routes(r *gin.Engine, db *pgxpool.Pool) {
 		c.Data(http.StatusOK, mime, body)
 	})
 	g := r.Group("/api/v1/knowledge")
-	worldRoutes(g, db)
+	worldRoutes(g, db, verify)
 	g.GET("/works", func(c *gin.Context) {
 		n := limit(c)
 		if n == 0 {

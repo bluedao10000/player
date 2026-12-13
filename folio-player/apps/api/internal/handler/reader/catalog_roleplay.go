@@ -83,3 +83,9 @@ func (p roleplayScope) catalogPublication(raw []byte, id string, at time.Time) (
 	pub.Revision = int64(binary.BigEndian.Uint64(sum[:])>>12) + 1
 	return pub, p.checkPublication(pub)
 }
+
+// VerifyCatalogRelease uses the same scene validation and revision as roleplay status.
+func VerifyCatalogRelease(work, chapter, id string, raw []byte, at time.Time) (int, int64, error) {
+	pub, err := (roleplayScope{work: work, chapter: chapter, region: "cn"}).catalogPublication(raw, id, at)
+	return pub.Episode, pub.Revision, err
+}

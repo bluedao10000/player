@@ -54,7 +54,7 @@ func RegisterWithAgents(r *gin.Engine, db *pgxpool.Pool, agents config.AgentSett
 	billing.PaymentRoutes(r, db)
 	reader.RoutesWithAgents(r, db, agents, runtime...)
 	r.GET("/internal/health/exploration", reader.ExplorationHealthWithToken(db, agents.Bearer(), runtime...))
-	knowledge.Routes(r, db)
+	knowledge.RoutesWithCatalog(r, db, reader.VerifyCatalogRelease)
 }
 
 func adminGroup(r *gin.Engine) *gin.RouterGroup {

@@ -1,6 +1,7 @@
 package knowledge
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -9,6 +10,7 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/gin-gonic/gin"
 )
@@ -88,5 +90,31 @@ func TestLatestUpdatesUsesDomesticPilotsBeforeLimitingAndRevalidates(t *testing.
 	}
 	if calls.Load() != 4 {
 		t.Fatalf("wanted a live request for each valid request: %d", calls.Load())
+	}
+}
+
+func TestExplicitCatalogLatest(t *testing.T) {
+	t.Setenv("ROLEPLAY_CATALOG_RELEASES", "w/first/a@2026-01-01T00:00:00Z w/second/b@2026-01-02T00:00:00Z w/next/c@2027-01-01T00:00:00Z blocked/a/b@2026-01-01T00:00:00Z")
+	now := time.Date(2026, 2, 1, 0, 0, 0, 0, time.UTC)
+	works := map[string]bool{"w": true}
+	load := func(_ context.Context, w, id string) ([]byte, error) {
+		if w != "w" || id == "c" {
+			t.Fatal("unreleased entry read")
+		}
+		return []byte(`{"work":{"title":"试聊"}}`), nil
+	}
+	verify := func(w, ch, id string, raw []byte, at time.Time) (int, int64, error) { return 9, 123, nil }
+	feed, err := catalogUpdates(t.Context(), now, works, nil, verify, load)
+	items := visibleLatestUpdates(feed, works, nil).Items
+	if err != nil || len(items) != 1 || items[0].Chapter != "second" || items[0].Revision != 123 {
+		t.Fatalf("%+v %v", items, err)
+	}
+	t.Setenv("ROLEPLAY_CONTENT_API_URL", "invalid")
+	r := gin.New()
+	RoutesWithCatalog(r, nil, verify)
+	out := httptest.NewRecorder()
+	r.ServeHTTP(out, httptest.NewRequest("GET", "/api/v1/knowledge/latest-updates?region=cn", nil))
+	if out.Code != 503 {
+		t.Fatalf("remote failure must not enable catalog: %d", out.Code)
 	}
 }
