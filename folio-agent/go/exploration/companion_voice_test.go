@@ -110,3 +110,13 @@ func TestCasualForeshadowingPrompt(t *testing.T) {
 		t.Fatal("casual reactions should not request literary analysis")
 	}
 }
+
+func TestFollowUpDoesNotEchoAnswer(t *testing.T) {
+	var p streamParser
+	p.answer.WriteString("我倒好奇，药从哪儿来的？")
+	p.follow.WriteString("药从哪儿来的？\n猫猫为什么要全买下？")
+	got := p.followUps(nil, func(string) bool { return true })
+	if len(got) != 1 || got[0] != "猫猫为什么要全买下？" {
+		t.Fatalf("follow-ups: %q", got)
+	}
+}

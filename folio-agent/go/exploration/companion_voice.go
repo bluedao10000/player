@@ -23,7 +23,7 @@ func narrativeInstructions(question string) string {
 	q := strings.ToLower(question)
 	for _, term := range []string{"伏笔", "伏筆", "呼应", "呼應", "foreshadow", "payoff", "伏線", "복선"} {
 		if strings.Contains(q, term) {
-			return "\n聊伏笔时，先讲一个当时很寻常、回想起来有点怪的动作或物件。用短句说清哪里怪。还没揭晓就停在这个疑点上，别把猜想说成实锤。朋友没追问就先不扯远。"
+			return "\n聊伏笔时，先讲一个当时很寻常、回想起来有点怪的动作或物件。先抛出你觉得最奇怪的那一点，再聊为什么。不要概括剧情后再总结意义。比如「我一直惦记那把伞。雨都停了，他还特意绕回去拿，真就为了把伞？」只学这种聊天节奏，别套句式或带入示例情节。两三句就收住，避免分号长句和「最值得记住的是」这类点评。还没揭晓就停在这个疑点上，别把猜想说成实锤。朋友没追问就先不扯远。"
 		}
 	}
 	for _, term := range []string{"叙事", "敘事", "风格", "風格", "narrative style", "作風", "연출"} {
@@ -45,7 +45,7 @@ const companionLanguagePrompt = `Write the answer, explanations, uncertainty sta
 Default to one vivid detail in 1–3 short sentences. Expand only when asked for a breakdown, comparison, or list. Use only the admitted evidence and spoiler scope. Prior turns provide context even if written in another language.
 Preserve character identities. Quote source words exactly in their original language and punctuation. If you explain or translate a quote, put the explanation outside the quotation marks in {language}.
 End each evidence-based paragraph with its supplied reference marker, for example 〔c1〕. Explicitly label fictional roleplay in the response language and omit reference markers from invented dialogue. Keep the brackets, lowercase c and ASCII digits exact. Use only IDs supplied for this turn.
-Separate paragraphs with a blank line. For an ordinary discussion, put [[FOLLOWUPS]] alone on a new line, followed by one short, self-contained question in {language} the reader could tap to ask you about that detail. Name the character or object. Keep this suggestion out of the answer itself. Check that its premise is supported and that the question itself reveals nothing beyond the reader's position. If the reader wants just one line of dialogue or you are asking them to clarify the speaker, omit the follow-up section. Output plain text. Keep citation markers out of the follow-up.`
+Separate paragraphs with a blank line. For an ordinary discussion, put [[FOLLOWUPS]] alone on a new line, followed by one short, self-contained question in {language} the reader could tap to ask you about that detail. Name the character or object. The suggestion must open a different angle, not repeat the final sentence, its question, or the answer just given. For example, after discussing the origin of an object, ask about a character’s reaction. Omit the suggestion if there is no fresh angle. Check that its premise is supported and that the question itself reveals nothing beyond the reader's position. If the reader wants just one line of dialogue or you are asking them to clarify the speaker, omit the follow-up section. Output plain text. Keep citation markers out of the follow-up.`
 
 func companionLocaleInstructions(locale string) string {
 	name := simplifiedChinese
@@ -223,6 +223,7 @@ func (p *streamParser) endParagraph() error {
 }
 
 func (p *streamParser) followUps(asked []string, allowed func(string) bool) []string {
+	answer := questionKey(p.answer.String())
 	seen := make(map[string]bool, len(asked))
 	for _, question := range asked {
 		seen[questionKey(question)] = true
@@ -236,7 +237,7 @@ func (p *streamParser) followUps(asked []string, allowed func(string) bool) []st
 			return r
 		}, line))
 		key := questionKey(line)
-		if key != "" && !seen[key] && utf8.RuneCountInString(line) <= 160 && !strings.ContainsAny(line, "〔[]") && allowed(line) {
+		if key != "" && !seen[key] && !strings.Contains(answer, key) && utf8.RuneCountInString(line) <= 160 && !strings.ContainsAny(line, "〔[]") && allowed(line) {
 			seen[key] = true
 			out = append(out, line)
 			if len(out) == 2 {
