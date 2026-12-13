@@ -12,8 +12,7 @@ import type {
   discoverHome,
   discoverySearch,
 } from './discover'
-import { homeAgentEntry, latestEpisodeImage } from './home-agent'
-import { latestEpisodeHref } from './latest-updates'
+import { homeAgentEntry, homeChatHref, latestEpisodeImage } from './home-agent'
 import { useLatestUpdates } from './use-latest-updates'
 import { WeeklySection } from './weekly-section'
 import './discover.css'
@@ -110,7 +109,7 @@ export function DiscoverHome({
         <h2 id="latest-updates-heading">最新可聊</h2>
         <ul className="folio-latest-list">
           {latest.slice(1).map(item => <li key={item.work}>
-            <a className="folio-latest-card" href={latestEpisodeHref(item)}>
+            <a className="folio-latest-card" href={homeChatHref(item, page)}>
               <div className="folio-latest-cover"><DiscoverImage reference={latestEpisodeImage(item, page)} sizes="210px" /></div>
               <strong>{item.workName}</strong>
               <span>第 {item.episode} 集</span>

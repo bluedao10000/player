@@ -24,8 +24,8 @@ import { publicDetail } from './public-path'
 import { siteName, siteOrigin, siteTitle } from '../../site'
 import skeletonStyle from './landing-skeleton.css?raw'
 import { readRoleplayStatus, roleplayLandingCopy } from './roleplay-landing.server'
-import { homeAgentEntry, latestEpisodeImage } from '../worlds/home-agent'
-import { latestEpisodeHref, latestRevision, staleLatestEpisode } from '../worlds/latest-updates'
+import { homeAgentEntry, homeChatHref, latestEpisodeImage } from '../worlds/home-agent'
+import { latestRevision, staleLatestEpisode } from '../worlds/latest-updates'
 import homeAgentStyle from '../worlds/home-agent.css?raw'
 import weeklyStyle from '../worlds/weekly-updates.css?raw'
 import { weeklyLabels } from '../worlds/weekly-labels'
@@ -119,7 +119,7 @@ function homeSections(home: Awaited<ReturnType<typeof discoverHome>>) {
 <ul class="folio-latest-list">${shelf.map(item => {
     const cover = imageUrl(latestEpisodeImage(item, home))
     const image = cover ? `<img alt="" loading="lazy" src="${escape(imageVariant(cover, 360))}">` : ''
-    return `<li><a class="folio-latest-card" href="${escape(latestEpisodeHref(item))}"><div class="folio-latest-cover">${image}</div>
+    return `<li><a class="folio-latest-card" href="${escape(homeChatHref(item, home))}"><div class="folio-latest-cover">${image}</div>
 <strong>${escape(item.workName)}</strong><span>${weeklyLabels.episode(item.episode)}</span></a></li>`
   }).join('')}</ul></section>` : ''
   const featured = home.featured.length ? `<section aria-labelledby="featured-heading"><h2 id="featured-heading">精选作品</h2><ul>${home.featured

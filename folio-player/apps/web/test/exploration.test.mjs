@@ -70,6 +70,14 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
   assert.match(home, /class="foot-brand"/)
   assert.match(home, /class="foot-links"/)
 
+  const latestHome = renderToStaticMarkup(createElement(DiscoverHome, {
+    page: { featured: [], total: 1, covers: [], portraits: [], stories: [], scenes: [],
+      latest: [{ work: 'example-tv', workName: '作品名称', chapter: 'ninth', episode: 9, revision: 42 }],
+      openingChapters: { 'example-tv': 'opening' } },
+  }))
+  assert.match(latestHome, /class="folio-agent-action" href="\/work\/example-tv\?explore=1&amp;chapter=opening"/)
+  assert.doesNotMatch(latestHome, /roleplay=1|latestRevision=/)
+
   const emptyHome = renderToStaticMarkup(createElement(DiscoverHome, {
     page: { featured: [], total: 0, covers: [], portraits: [], stories: [], scenes: [] },
   }))

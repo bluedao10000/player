@@ -81,6 +81,7 @@ export const discoverHome = async () => {
   return {
     weekly,
     latest,
+    openingChapters: Object.fromEntries(items.map(w => [w.slug, w.chapters[0]?.slug])),
     latestFetchedAt: Date.now(),
     total: items.length,
     featured: featured.map(workCard),

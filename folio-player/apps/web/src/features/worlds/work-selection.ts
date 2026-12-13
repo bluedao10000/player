@@ -4,6 +4,16 @@ import { readableChapters } from './work-chat-data'
 
 export type WorkSelection = { chapter?: ChapterCard; scene?: SceneCard }
 
+export function askHref(work: string, chapter?: ChapterCard | string, scene?: SceneCard | string) {
+  const query = new URLSearchParams({ explore: '1' })
+  const chapterSlug = typeof chapter === 'string' ? chapter : chapter?.slug
+  const sceneSlug = typeof scene === 'string' ? scene : scene?.slug
+  if (chapterSlug) query.set('chapter', chapterSlug)
+  if (sceneSlug) query.set('scene', sceneSlug)
+  if (!chapterSlug && !sceneSlug) query.set('contextKind', 'work')
+  return work + '?' + query
+}
+
 export function workSelection(world: WorldOverview, search: URLSearchParams): WorkSelection {
   const chapter = readableChapters(world).find(item => item.slug === search.get('chapter'))
   const scene = world.scenes.find(item => item.slug === search.get('scene') && item.chapter_slug === chapter?.slug)

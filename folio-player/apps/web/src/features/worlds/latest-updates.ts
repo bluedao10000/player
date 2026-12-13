@@ -1,5 +1,5 @@
 import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
-import { parseWeeklyUpdate, weeklyChapterHref, type WeeklyUpdate } from './weekly-updates'
+import { parseWeeklyUpdate, type WeeklyUpdate } from './weekly-updates'
 
 export type LatestUpdate = WeeklyUpdate & {
   status: 'aired'
@@ -12,10 +12,6 @@ export type LatestUpdate = WeeklyUpdate & {
 
 const path = '/api/v1/knowledge/latest-updates?region=cn'
 const publicCover = /^\/(?:art\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:webp|jpe?g|png)|i\/(?:[a-f0-9]{64}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}))$/i
-
-export function latestEpisodeHref(episode: LatestUpdate) {
-  return weeklyChapterHref(episode).replace('#', `&latestRevision=${episode.revision}#`)
-}
 
 export function latestRevision(value: unknown) {
   const revision = typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : value

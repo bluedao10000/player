@@ -177,7 +177,7 @@ test('series overview renders episode-1 hero artwork, illustrated episode cards,
   assert.doesNotMatch(html, /<textarea/)
 })
 
-test('the domestic home presents latest roleplay above featured and keeps the weekly calendar', async t => {
+test('the domestic home opens work chat at the first chapter above featured and keeps the weekly calendar', async t => {
   const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
     server: { middlewareMode: true, ws: false, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
   t.after(() => vite.close())
@@ -185,7 +185,8 @@ test('the domestic home presents latest roleplay above featured and keeps the we
   const episode = { work: 'test-serial', chapter: 'episode-four', workName: '末班站台', episode: 4, status: 'aired' }
   const scheduled = { ...episode, chapter: 'episode-five', episode: 5, status: 'scheduled' }
   const work = { slug: 'discovery-work', href: '/work/discovery-work', title: '候车室', edition_label: '2026 动画', intro: '', chapters: [], characters: [] }
-  let discovery = [work]
+  let discovery = [work, { ...work, slug: episode.work, href: '/work/test-serial', title: '末班站台',
+    chapters: [{ slug: 'episode-one', episode: 1, title: '第一集', href: '/work/test-serial/chapter/episode-one' }] }]
   let updates = [scheduled, { ...episode, title: '剧透标题', href: 'https://wrong.example' },
     { ...episode, work: '//invalid', workName: '非法链接' }]
   const available = { airedAt: '2026-12-01T00:00:00Z', availableAt: '2026-12-12T00:00:00Z' }
@@ -209,12 +210,14 @@ test('the domestic home presents latest roleplay above featured and keeps the we
   assert.equal(response.status, 200)
   const html = await response.text()
   assert.match(html, /id="home-agent-heading">末班站台<span>第 4 集<\/span>/)
-  assert.match(html, /class="folio-agent-action" href="\/work\/test-serial\/chapter\/episode-four\?roleplay=1&amp;latestRevision=4#episode-roleplay"/)
+  assert.match(html, /class="folio-agent-action" href="\/work\/test-serial\?explore=1&amp;chapter=episode-one"/)
   assert.ok(html.indexOf('id="home-agent-heading"') < html.indexOf('id="latest-updates-heading"'))
   assert.ok(html.indexOf('id="latest-updates-heading"') < html.indexOf('id="featured-heading"'))
   assert.ok(html.indexOf('id="featured-heading"') < html.indexOf('id="weekly-updates-heading"'))
   const shelf = html.slice(html.indexOf('id="latest-updates-heading"'), html.indexOf('id="featured-heading"'))
   assert.match(shelf, /灯塔电台/)
+  assert.match(shelf, /href="\/work\/other-serial\?explore=1&amp;contextKind=work"/)
+  assert.doesNotMatch(html, /latestRevision=/)
   assert.doesNotMatch(shelf, /末班站台/)
   assert.match(html, /本周更新/)
   assert.match(html, /第 4 集<\/span><span>国内已播/)
@@ -236,7 +239,7 @@ test('the domestic home presents latest roleplay above featured and keeps the we
   latest = [recommendation]
   updates = null
   const missedCalendar = await (await landing(home)).text()
-  assert.match(missedCalendar, /和角色聊这集/)
+  assert.match(missedCalendar, /聊这部/)
   assert.match(missedCalendar, /本周的更新列表没加载出来。/)
   latest = null
   const fallback = await landing(home)

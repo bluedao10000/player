@@ -17,18 +17,8 @@ import { guestPositions } from '../post/progress'
 import { useAccount } from '../reader/account'
 import { useBrowserRecord } from '../reader/bookmarks'
 import { companionTopics, readableChapters, scopeOf } from './work-chat-data'
-import { matchesWorkScene, overviewHero, workOpening, type WorkSelection } from './work-selection'
+import { askHref, matchesWorkScene, overviewHero, workOpening, type WorkSelection } from './work-selection'
 import './work-overview.css'
-
-function askHref(work: string, chapter?: ChapterCard | string, scene?: SceneCard | string) {
-  const query = new URLSearchParams({ explore: '1' })
-  const chapterSlug = typeof chapter === 'string' ? chapter : chapter?.slug
-  const sceneSlug = typeof scene === 'string' ? scene : scene?.slug
-  if (chapterSlug) query.set('chapter', chapterSlug)
-  if (sceneSlug) query.set('scene', sceneSlug)
-  if (!chapterSlug && !sceneSlug) query.set('contextKind', 'work')
-  return work + '?' + query
-}
 
 function saveCompanionDraft(workSlug: string, question: string) {
   try {
