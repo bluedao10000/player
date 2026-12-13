@@ -1,6 +1,5 @@
-import { useState } from 'react'
-import { canResizeImage, imageUrl, imageVariant, thumbnailWidths } from '../../lib/images'
-import { useImageVisibility } from '../../lib/viewport-image'
+import { thumbnailWidths } from '../../lib/images'
+import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { Layout, SectionHeader } from '../post/design'
 import { Icon } from '../post/icons'
 import { ContinueReading } from '../post/progress'
@@ -33,25 +32,8 @@ function DiscoverImage({ reference, sizes, widths = thumbnailWidths, loading = '
   loading?: 'lazy' | 'eager'
   fetchPriority?: 'high' | 'low'
 }) {
-  const src = imageUrl(reference)
-  const [failedSrc, setFailedSrc] = useState<string>()
-  const { ref, visible } = useImageVisibility(loading === 'lazy')
-  if (!src) return null
-  // Signed/pre-sized URLs stay intact. A busy transformer can reject a cold variant.
-  if (!sizes || failedSrc === src || !canResizeImage(src)) {
-    return <img alt="" {...imgProps} ref={ref} loading={loading} decoding="async" src={visible ? src : undefined} />
-  }
-  return (
-    <picture className="folio-picture">
-      <source
-        type="image/webp"
-        srcSet={visible ? widths.map(w => `${imageVariant(src, w)} ${w}w`).join(', ') : undefined}
-        sizes={sizes}
-      />
-      <img alt="" {...imgProps} ref={ref} loading={loading} decoding="async"
-        src={visible ? src : undefined} onError={() => setFailedSrc(src)} />
-    </picture>
-  )
+  return <ResponsiveArtwork alt="" {...imgProps} reference={reference} sizes={sizes}
+    loading={loading} widths={widths} />
 }
 
 function WorkTile({ work, sizes }: { work: DiscoverCard; sizes?: string }) {

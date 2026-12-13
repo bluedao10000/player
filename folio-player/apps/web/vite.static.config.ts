@@ -4,7 +4,15 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 
+import { imageBuildConfig, verifySite } from './vite.images.ts'
+
+const origins = imageBuildConfig(process.env)
+
 export default defineConfig({
+  define: {
+    'import.meta.env.VITE_IMAGE_PUBLIC_ORIGIN': JSON.stringify(origins.img),
+    'import.meta.env.VITE_MEDIA_PUBLIC_ORIGIN': JSON.stringify(origins.media),
+  },
   publicDir: false,
   plugins: [
     tanstackRouter({
@@ -22,6 +30,7 @@ export default defineConfig({
         const assets = html.match(/<script [^>]*src="\/assets\/[^"]+"[^>]*><\/script>|<link [^>]*href="\/assets\/[^"]+"[^>]*>/g)
         if (!assets?.some(tag => tag.startsWith('<script'))) throw new Error('Missing reader entry')
         await writeFile(join(dir, 'folio-assets.html'), assets.join('\n'))
+        verifySite(dir, origins)
       },
     },
   ],

@@ -197,7 +197,7 @@ export function GuestLibrary({
           <div className="me-main">
             {!full && last !== undefined && (
               <section className="guest-feature" aria-label="继续阅读">
-                {heroImage && <img src={imageUrl(heroImage)} alt="" />}
+                {heroImage && <ViewportImage loading="eager" src={imageUrl(heroImage)} alt="" />}
                 <div className="guest-feature-body">
                   {last ? (
                     <>

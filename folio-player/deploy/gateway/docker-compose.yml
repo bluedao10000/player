@@ -1,7 +1,7 @@
 name: player-edge
 services:
   nginx:
-    build: {context: ../.., dockerfile: apps/web/Dockerfile, target: site, args: {VITE_FOLIO_ANALYTICS: "${VITE_FOLIO_ANALYTICS:-0}"}}
+    build: {context: ../.., dockerfile: apps/web/Dockerfile, target: site, args: {FOLIO_SITE_DOMAIN: "${FOLIO_SITE_DOMAIN:-}", VITE_IMAGE_PUBLIC_ORIGIN: "${VITE_IMAGE_PUBLIC_ORIGIN:-}", VITE_MEDIA_PUBLIC_ORIGIN: "${VITE_MEDIA_PUBLIC_ORIGIN:-}", VITE_FOLIO_ANALYTICS: "${VITE_FOLIO_ANALYTICS:-0}"}}
     entrypoint: [nginx]
     command: [-c, /etc/folio-edge/nginx.conf, -g, "daemon off;"]
     restart: unless-stopped

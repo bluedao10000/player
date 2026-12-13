@@ -127,6 +127,20 @@ final class DiscoveryCatalogTests: XCTestCase {
         return try JSONDecoder().decode(Catalog.self, from: data)
     }
 
+    func testPublicArtworkRejectsWrongHostsAndOnlyRetriesUnsignedVariantsOnce() throws {
+        let path = "/i/" + String(repeating: "a", count: 64)
+        let original = "https://img.codeiy.com" + path
+        let thumb = try XCTUnwrap(LibraryAPI.image(original + "?format=webp&w=800"))
+        let fallback = try XCTUnwrap(LibraryAPI.originalImage(for: thumb))
+        XCTAssertEqual(fallback.absoluteString, original)
+        XCTAssertNil(LibraryAPI.originalImage(for: fallback))
+        let signed = try XCTUnwrap(LibraryAPI.image(original + "?w=800&sign=fixture"))
+        XCTAssertNil(LibraryAPI.originalImage(for: signed))
+        for origin in ["https://img.folio.example", "https://img.codeiy.com.invalid", "http://img.codeiy.com"] {
+            XCTAssertNil(LibraryAPI.image(origin + path))
+        }
+    }
+
     func testDiscoverFeaturedUsesLatestYearAndOriginalEditorialOrder() throws {
         let catalog = try catalog()
         XCTAssertEqual(catalog.featuredWorks.map(\.slug), ["lead", "classic", "original"])

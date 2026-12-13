@@ -162,7 +162,7 @@ struct Chapter: Decodable {
 }
 
 enum LibraryAPI {
-    private static let imageHosts: Set<String> = ["img.codeiy.com", "img.folio.example"]
+    private static let imageHosts: Set<String> = ["img.codeiy.com"]
 
     static let origin: URL = {
         #if FOLIO_DEV

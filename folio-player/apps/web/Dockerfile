@@ -21,6 +21,9 @@ USER node
 CMD ["node", "reader-api.mjs"]
 
 FROM source AS site-build
+ARG FOLIO_SITE_DOMAIN
+ARG VITE_IMAGE_PUBLIC_ORIGIN
+ARG VITE_MEDIA_PUBLIC_ORIGIN
 ARG VITE_FOLIO_ANALYTICS=0
 RUN npm run build:web
 

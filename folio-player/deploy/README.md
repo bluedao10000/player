@@ -46,3 +46,13 @@ cd "$(python3 deploy/prepare-site.py)"
 ```
 
 副本来自当前提交，主站、图片、账户、iOS 沙盒和网关测试会使用同一根域名。请在副本中构建前端、服务端、Worker 与移动端，并按原部署流程提供环境文件和证书。每次生成都会创建独立目录。公开源码中的链接与归档里的历史来源地址均已示例化。
+
+## 国内 H5 图片发布
+
+从 Player 目录运行 `./deploy/production.sh`。首次在未跟踪的 `.local/` 中配置三个单行文件。用 `site-domain` 记录根域名，`edge-host` 记录 SSH 主机，`edge-site` 记录边缘节点上以 /site 结尾的静态目录绝对路径。发布机使用 Node 24、Chrome 和无交互 SSH。可用 CHROME_BIN 指定浏览器。边缘节点需要 sudo、flock 和 systemd。
+
+脚本快进更新干净的 main，保留已提交的本地版本。它从同一根域推导并校验 FOLIO_SITE_DOMAIN、VITE_IMAGE_PUBLIC_ORIGIN、VITE_MEDIA_PUBLIC_ORIGIN。Reader API 使用同一域的 IMAGE_PUBLIC_ORIGIN。开发模式保留示例地址。禁用手动拷贝 dist 到生产站点。Docker 和原生网关首次部署也须给出上述三个构建变量。
+
+发布前检查浏览器真实图片、缩略图故障、原图故障和构建产物。切换后验证入口脚本和可见图片。两次线上检查均失败时恢复原入口。发布连接中断后，边缘节点的定时器在 8 分钟后恢复未确认的版本。旧哈希资源保留供已打开的页面使用。脚本只发布 H5，不更新网关和 API。网关配置变更需独立验证 nginx -t 并重载。
+
+每五分钟用 Python 3 执行 `deploy/image-watch.py 根域名 计数文件`。检查首页构建、原图、角色头像、章节插图和 R2 缩略图。连续两次失败时写入本机错误日志，恢复后归零。用 `journalctl -t folio-image-watch` 查阅。更换验收作品时一并调整 check-images.mjs 和 image-watch.py 的样本路径。

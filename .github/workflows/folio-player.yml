@@ -57,6 +57,9 @@ jobs:
       - run: npm ci
       - run: npm run check
         env:
+          FOLIO_SITE_DOMAIN: example.org
+          VITE_IMAGE_PUBLIC_ORIGIN: https://img.example.org
+          VITE_MEDIA_PUBLIC_ORIGIN: https://media.example.org
           KNOWLEDGE_TEST_DATABASE_URL: postgres://postgres:local-test-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres?sslmode=disable
           GOFLAGS: -p=1
       - run: python3 docs/check.py

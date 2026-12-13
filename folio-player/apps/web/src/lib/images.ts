@@ -1,20 +1,22 @@
 import published from './published-images.json'
 import { bundledImages } from './images.generated'
 
-// Reserved documentation placeholder, also the value deploy/prepare-site.py
-// rewrites for operators who build from a prepared copy. Production instead
-// supplies IMAGE_PUBLIC_ORIGIN; see deploy/origin/compose.yaml.
-const developmentOrigin = 'https://img.folio.example'
-
-// Image URLs are rendered during SSR, where the runtime environment is
-// readable. In the browser bundle this falls back to the placeholder so
-// client-side rendering never throws. An empty value counts as unset.
-function configuredOrigin() {
-  if (typeof process === 'undefined') return undefined
-  return process.env.IMAGE_PUBLIC_ORIGIN || undefined
+// Static builds inject both origins. Reader API resolves its gateway at startup.
+function deliveryOrigins() {
+  if (import.meta.env.DEV) {
+    return { img: 'https://img.folio.example', media: 'https://media.folio.example' }
+  }
+  if (import.meta.env.SSR) {
+    const img = process.env.IMAGE_PUBLIC_ORIGIN ?? ''
+    if (!/^https:\/\/img\.(?:[a-z0-9-]+\.)+[a-z]+$/.test(img) || img.endsWith('.example'))
+      throw new Error('Invalid IMAGE_PUBLIC_ORIGIN')
+    return { img, media: img.replace('https://img.', 'https://media.') }
+  }
+  return { img: import.meta.env.VITE_IMAGE_PUBLIC_ORIGIN as string, media: import.meta.env.VITE_MEDIA_PUBLIC_ORIGIN as string }
 }
 
-export const imageOrigin = configuredOrigin() ?? developmentOrigin
+const { img: imageOrigin, media: mediaOrigin } = deliveryOrigins()
+export { imageOrigin }
 
 // PostgreSQL keeps archive references for publication and checksum verification.
 const archivedImage = /^\/art\/(?:episode-scenes\/([a-f0-9]{64})\.jpg|portraits\/([a-f0-9]{64})\.webp)$/
@@ -59,7 +61,7 @@ export function nativeImageVariant(src: string, width: number): string {
 export function imageVariant(src: string, width: number): string {
   if (!canResizeImage(src)) return src
   const digest = src.slice(imageOrigin.length + 3)
-  if (imageOrigin === developmentOrigin && publishedWidths.has(width) && publishedDigests.has(digest))
-    return `https://media.folio.example/published/v1/${digest}-w${width}.webp`
+  if (publishedWidths.has(width) && publishedDigests.has(digest))
+    return `${mediaOrigin}/published/v1/${digest}-w${width}.webp`
   return `${src}?format=webp&w=${width}`
 }

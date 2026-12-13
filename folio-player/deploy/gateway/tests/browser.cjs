@@ -7,7 +7,7 @@ async function check() {
     channel: process.env.CHROME_CHANNEL,
     args: [
       '--no-proxy-server',
-      `--host-resolver-rules=MAP www.folio.example 127.0.0.1:${port}, MAP img.folio.example 127.0.0.1:${port}`,
+      `--host-resolver-rules=MAP www.folio.example 127.0.0.1:${port}, MAP img.example.org 127.0.0.1:${port}`,
     ],
   })
   try {
@@ -59,10 +59,10 @@ async function check() {
       const offscreen = viewport.locator('.folio-scenes img').last()
       assert.ok(await offscreen.evaluate(img => img.getBoundingClientRect().top > innerHeight))
       assert.equal(await offscreen.getAttribute('src'), null)
-      assert.equal(await offscreen.evaluate(img => img.closest('picture')?.querySelector('source')?.getAttribute('srcset')), null)
+      assert.equal(await offscreen.evaluate(img => img.getAttribute('srcset')), null)
       const selectors = [
         '.folio-lead img', '.folio-companions img', '.folio-cover img',
-        '.folio-portrait img', '.folio-thumb picture img', '.folio-scenes img',
+        '.folio-portrait img', '.folio-thumb img:not([src*="w=320"])', '.folio-scenes img',
       ]
       for (const [i, selector] of selectors.entries()) {
         const image = viewport.locator(selector).first()
@@ -75,17 +75,17 @@ async function check() {
           })
         await image.evaluate(img => img.decode())
         const src = new URL(await image.evaluate(img => img.currentSrc))
-        assert.equal(src.origin, 'https://img.folio.example')
+        assert.equal(src.origin, 'https://img.example.org')
         assert.equal(src.search, `?format=webp&w=${widths[i]}`, selector)
         assert.equal(responses.get(src.href)?.status(), 200)
         assert.equal(responses.get(src.href).headers()['content-type'], 'image/webp')
         if (i === 0) assert.equal(await image.getAttribute('fetchpriority'), 'high')
         if (i > 1) assert.equal(await image.getAttribute('loading'), 'lazy')
       }
-      const preSized = viewport.locator('.folio-thumb > img')
+      const preSized = viewport.locator('.folio-thumb > img[src*="w=320"]')
       assert.equal(await preSized.count(), 1)
       await preSized.scrollIntoViewIfNeeded()
-      await viewport.waitForFunction(() => document.querySelector('.folio-thumb > img')?.naturalWidth > 0)
+      await viewport.waitForFunction(() => document.querySelector('.folio-thumb > img[src*="w=320"]')?.naturalWidth > 0)
       await preSized.evaluate(img => img.decode())
       assert.match(await preSized.getAttribute('src'), /\?format=webp&w=320$/)
       assert.equal(await preSized.evaluate(img => img.currentSrc), await preSized.getAttribute('src'))
@@ -94,7 +94,7 @@ async function check() {
     const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 }, ignoreHTTPSErrors: true })
     await checkImages(desktop, [1280, 480, 240, 240, 240, 640])
     await desktop.close()
-    const coldVariant = url => url.hostname === 'img.folio.example' && url.search === '?format=webp&w=360'
+    const coldVariant = url => url.hostname === 'img.example.org' && url.search === '?format=webp&w=360'
     await page.route(coldVariant, route => route.fulfill({ status: 503 }))
     await page.reload()
     const fallback = page.locator('.folio-companions a > img').first()
@@ -138,7 +138,7 @@ async function check() {
     await page.waitForFunction(() => document.querySelectorAll('#chapter-body button.save[aria-pressed="true"]').length === 2)
     await saveButtons.first().click()
     await page.waitForFunction(() => document.querySelectorAll('#chapter-body button.save[aria-pressed="false"]').length === 2)
-    assert.ok(routes.length > 0 && routes.every(url => url.startsWith('https://img.folio.example/i/')), routes.join('\n'))
+    assert.ok(routes.length > 0 && routes.every(url => url.startsWith('https://img.example.org/i/')), routes.join('\n'))
     assert.deepEqual(errors, [])
     console.log('PASS 390px chapter deep link, image loading and scene return anchor')
   } finally {

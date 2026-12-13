@@ -1,3 +1,4 @@
+import { ViewportImage } from '../../lib/viewport-image'
 import { Dialogue, Narration, RoleplayComposer } from './roleplay-controls'
 import { useEffect, useState } from 'react'
 import { Icon } from './icons'
@@ -24,7 +25,7 @@ export function Play({ story }: { story: Story }) {
         <a href={storyUrl(story)}>{story.title}</a> / 剧情互动
       </div>
       <section className="play reader">
-        <img className="reader-art" src={artUrl(story)} alt={story.alt} />
+        <ViewportImage loading="eager" className="reader-art" src={artUrl(story)} alt={story.alt} />
         <div className="reader-body">
           <div className="kicker">
             <Icon name="compass" />

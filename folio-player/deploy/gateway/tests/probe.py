@@ -14,7 +14,7 @@ from pathlib import Path
 http_port, https_port, image_port = map(int, sys.argv[1:4])
 context = ssl.create_default_context(cafile=sys.argv[4])
 site = "www.folio.example"
-image = "img.folio.example"
+image = "img.example.org"
 sample = base64.b64decode(Path("apps/image/tests/sample.png.base64").read_bytes())
 sha = hashlib.sha256(sample).hexdigest()
 path = "/i/" + sha
@@ -142,6 +142,8 @@ for _ in range(2):
     ), headers
 
 assert admin(f"/v1/assets/{asset}/publish", "POST", b'{"reference":"smoke-test"}')[0] == 200
+# A cold conditional request must not populate the anonymous cache with a bodyless 304.
+assert https(image, path, headers={"If-None-Match": f'"{sha}"'})[0] == 304
 status, headers, body = https(image, path, headers={"Origin": "https://" + site})
 assert (status, body, headers["x-cache"], headers["content-type"]) == (200, sample, "MISS", "image/png"), headers
 assert headers["access-control-allow-origin"] == "https://" + site and "access-control-allow-credentials" not in headers
