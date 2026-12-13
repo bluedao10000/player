@@ -1,5 +1,5 @@
+import { Speaker } from './conversation'
 import { explorationSessionId } from '@anime/shared/exploration'
-import { CharacterAvatar } from './character-avatar'
 import type { CharacterCard } from '@anime/shared/knowledge'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
@@ -51,7 +51,7 @@ const zh = {
   predictions: '你猜下集会怎样？', comments: '这一集最想聊的一幕', facts: '这集发生了什么', followups: '上集猜测回看',
   support: '我为什么这么猜', counterpoint: '不过，有个地方说不通', watch: '下集留意一下', confirmed: '还真是这样！', refuted: '这回猜错了', open: '这集还没揭晓',
   verification: '回看这一幕', verifyBody: '刚才那句是角色演绎。',
-  noEvidence: '这一幕还没找到能回看的片段。', originalLine: '原文', analyze: '聊聊下集的线索', speakTo: '想对{name}说什么？',
+  noEvidence: '这一幕还没找到能回看的片段。', originalLine: '原文', analyze: '聊聊下集的线索', roleMode: '角色演绎', speakTo: '想对{name}说什么？',
   noPredictions: '我们还没放出对下集的猜想。', resume: '回到 {name}', exit: '先聊到这', ended: '这段聊到这里啦。',
   revised: '这一幕更新了，重新选一幕聊吧。', reader: '你', question: '想对角色说什么？',
   send: '发送', busy: '…', error: '刚才没发出去，再试一次？', credit: '本期可用积分不足。',
@@ -72,7 +72,7 @@ const labels: Record<Locale, typeof zh> = {
     predictions: 'What might happen next?', comments: 'The moment we want to talk about', facts: 'What happened', followups: 'Revisiting last episode’s predictions',
     support: 'Why I think so', counterpoint: 'One thing doesn’t add up', watch: 'Keep an eye on this next time', confirmed: 'We called it!', refuted: 'That guess was off', open: 'This episode hasn’t answered it yet',
     verification: 'Revisit this scene', verifyBody: 'That last line was improvised in character.',
-    noEvidence: 'We don’t have a link back to this scene yet.', originalLine: 'Original text', analyze: 'Think about next time', speakTo: 'What do you want to say to {name}?',
+    noEvidence: 'We don’t have a link back to this scene yet.', originalLine: 'Original text', analyze: 'Think about next time', roleMode: 'Roleplay', speakTo: 'What do you want to say to {name}?',
     noPredictions: 'There are no published predictions for this episode.', resume: 'Return to {name}', exit: 'Let’s leave it here', ended: 'That’s where we’ll leave it for now.',
     revised: 'This scene has changed. Choose a scene from the current episode.', reader: 'You', question: 'What do you want to say?',
     send: 'Send', busy: 'Working…', error: 'Please try again in a moment.', credit: 'You’re out of credits for this billing period.',
@@ -90,7 +90,7 @@ const labels: Record<Locale, typeof zh> = {
     predictions: '次回の展開を予想', comments: '今回語りたい場面', facts: '今回描かれたこと', followups: '前回の予想を振り返る',
     support: 'こう予想した理由', counterpoint: 'でも、気になる点', watch: '次回はここに注目', confirmed: '予想どおり！', refuted: '今回は外れた', open: '今回はまだ分からない',
     verification: 'この場面を振り返る', verifyBody: 'さっきのセリフは、キャラクターになりきって作ったものです。',
-    noEvidence: 'この場面を見返せるリンクはまだありません。', originalLine: '原文', analyze: '次回の手がかりを考える', speakTo: '{name}に何を伝えたいですか？',
+    noEvidence: 'この場面を見返せるリンクはまだありません。', originalLine: '原文', analyze: '次回の手がかりを考える', roleMode: 'ロールプレイ', speakTo: '{name}に何を伝えたいですか？',
     noPredictions: 'この話の予想はまだありません。', resume: '{name}との会話に戻る', exit: 'また話そう', ended: '今回はここまで。また話そうね。',
     revised: '場面が更新されました。場面一覧から選び直してください。', reader: 'あなた', question: '何を伝えたいですか？',
     send: '送信', busy: '処理中…', error: '時間をおいて再試行してください。', credit: '今期のクレジットが不足しています。',
@@ -108,7 +108,7 @@ const labels: Record<Locale, typeof zh> = {
     predictions: '다음 회차 전개 예상', comments: '이번 회차에서 이야기를 나누고 싶은 장면', facts: '이번 회차에 일어난 일', followups: '지난 회차 예상 돌아보기',
     support: '이렇게 생각한 이유', counterpoint: '그래도 걸리는 한 가지', watch: '다음 회차에서 살펴볼 것', confirmed: '정말 그랬어요!', refuted: '이번엔 예상이 빗나갔어요', open: '이번 회차에도 답은 안 나왔어요',
     verification: '이 장면 다시 보기', verifyBody: '방금 대사는 역할극으로 만든 말이에요.',
-    noEvidence: '아직 이 장면을 다시 볼 수 있는 링크가 없어요.', originalLine: '원문', analyze: '다음 회차 단서 살펴보기', speakTo: '{name}에게 어떤 말을 하고 싶으신가요?',
+    noEvidence: '아직 이 장면을 다시 볼 수 있는 링크가 없어요.', originalLine: '원문', analyze: '다음 회차 단서 살펴보기', roleMode: '역할극', speakTo: '{name}에게 어떤 말을 하고 싶으신가요?',
     noPredictions: '이 회차의 예상이 아직 공개되지 않았습니다.', resume: '{name}에게 돌아가기', exit: '오늘은 여기까지', ended: '이야기는 여기까지예요. 다음에 또 얘기해요.',
     revised: '이 장면이 변경되었습니다. 현재 회차에서 장면을 선택하세요.', reader: '나', question: '어떤 말을 하고 싶으신가요?',
     send: '보내기', busy: '처리 중…', error: '잠시 후 다시 시도해 주세요.', credit: '이번 결제 기간의 크레딧이 부족합니다.',
@@ -413,6 +413,10 @@ function SceneChat({ current, copy, busy, onBack, onTurn, placement, initialText
 }) {
   const [text, setText] = useState(() => initialText ?? (current.state.turns.some(item => item.text) ? '' : current.entry?.prompt ?? ''))
   const { mode: currentMode, turns } = current.state
+  const log = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (turns.length) log.current?.lastElementChild?.scrollIntoView({ block: 'nearest' })
+  }, [turns.length])
   const name = current.entry?.characterName
   const sceneTitle = current.entry?.label
   const showSceneTitle = sceneTitle && sceneTitle !== name && sceneTitle !== current.entry?.characterName
@@ -425,7 +429,7 @@ function SceneChat({ current, copy, busy, onBack, onTurn, placement, initialText
   }
   const composer = <form onSubmit={submit}>
     {notice}
-    <div className={placement ? 'wc-fan-input' : undefined}>
+    <div className={placement ? 'wc-fan-input' : 'conversation-input'}>
       <label>
         <textarea rows={2} aria-label={speakTo} placeholder={speakTo}
           onKeyDown={placement ? submitOnEnter : undefined} value={text} maxLength={1500} onChange={event => {
@@ -435,7 +439,7 @@ function SceneChat({ current, copy, busy, onBack, onTurn, placement, initialText
       </label>
       <div className="episode-roleplay-actions">
         {placement?.switcher}
-        <button className="ui-btn episode-roleplay-enter" aria-label={copy.send} disabled={busy || !text.trim()}>{placement ? '↑' : copy.send}</button>
+        <button className="ui-btn episode-roleplay-enter" aria-label={copy.send} disabled={busy || !text.trim()}>↑</button>
       </div>
     </div>
   </form>
@@ -448,13 +452,13 @@ function SceneChat({ current, copy, busy, onBack, onTurn, placement, initialText
     {current.opening && <div className="episode-roleplay-bubble">
       <strong>{name ?? copy.fan}</strong><p>{current.opening}</p>
     </div>}
-    <div className="episode-roleplay-turns" role="log" aria-live="polite">
+    <div ref={log} className="episode-roleplay-turns" role="log" aria-live="polite">
       {turns.filter(item => item.text || item.answer).map(item => <div key={item.id}>
-        {item.text && <p><strong>{copy.reader}</strong>{' '}{item.text}</p>}
-        {item.answer && <p lang={item.locale} className={placement && item.mode === 'acting' ? 'wc-fan-reply' : undefined}>
-          {placement && item.mode === 'acting' && <CharacterAvatar name={current.entry?.characterName || copy.fan} portrait={placement.people.find(person => person.name === current.entry?.characterName)?.portrait} size={26}/>}
-          <strong>{current.entry?.characterName ?? copy.fan}</strong>
-          {' '}<span className="wc-roleplay-text">{item.answer}</span></p>}
+        {item.text && <p className="conversation-reader" aria-label={copy.reader}>{item.text}</p>}
+        {item.answer && <>
+          <Speaker name={name ?? copy.fan} mode={copy.roleMode}/>
+          <p lang={item.locale} className="wc-roleplay-text">{item.answer}</p>
+        </>}
       </div>)}
     </div>
     {current.revisionChanged ? <p role="status">{copy.revised}</p> : <>
@@ -467,7 +471,6 @@ function SceneChat({ current, copy, busy, onBack, onTurn, placement, initialText
         {current.predictions?.length ? <Predictions items={current.predictions} copy={copy} /> : <p>{copy.noPredictions}</p>}
       </section>}
       {currentMode === 'ended' && <p role="status">{copy.ended}</p>}
-      {acting && (placement?.dock ? createPortal(composer, placement.dock) : composer)}
       {currentMode !== 'ended' && <div className="episode-roleplay-actions episode-roleplay-tools">
         {acting ? <>
           <button type="button" className="ui-btn" disabled={busy} onClick={() => void onTurn('verify')}>{copy.verification}</button>
@@ -477,6 +480,7 @@ function SceneChat({ current, copy, busy, onBack, onTurn, placement, initialText
         </button>}
         <button type="button" className="ui-btn" disabled={busy} onClick={() => void onTurn('exit')}>{copy.exit}</button>
       </div>}
+      {acting && (placement?.dock ? createPortal(composer, placement.dock) : composer)}
     </>}
   </>
 }
@@ -490,17 +494,26 @@ function failure(error: unknown, copy: typeof zh) {
   return copy.error
 }
 
-export function EpisodeRoleplay({ work, chapter, locale = 'zh', loginPath = '/login', isolated = false, placement }: {
-  work: string; chapter: string; locale?: Locale; loginPath?: string; isolated?: boolean; placement?: ChatPlacement
+type Invitation = { scene: string; prompt: string }
+
+export function EpisodeRoleplay({ work, chapter, invitation, locale = 'zh', loginPath = '/login', isolated = false, placement }: {
+  work: string; chapter: string; locale?: Locale; loginPath?: string; isolated?: boolean; invitation?: Invitation; placement?: ChatPlacement
 }) {
   const account = useAccount()
   const reader = account && account !== 'error' && !account.pending ? account.id : undefined
   const path = 'roleplay/' + encodeURIComponent(work) + '/' + encodeURIComponent(chapter)
-  return <EpisodeRoleplayPanel key={path + '/' + (reader ?? '')} path={path} accountReady={account === null || Boolean(reader)} reader={reader} locale={locale} loginPath={loginPath} isolated={isolated} placement={placement} />
+  return <EpisodeRoleplayPanel invitation={invitation} key={path + '/' + (reader ?? '')} path={path} accountReady={account === null || Boolean(reader)} reader={reader} locale={locale} loginPath={loginPath} isolated={isolated} placement={placement} />
 }
 
-function EpisodeRoleplayPanel({ path, reader: accountId, accountReady, locale, loginPath, isolated, placement }: { accountReady: boolean; placement?: ChatPlacement; path: string; reader?: string; locale: Locale; loginPath: string; isolated: boolean }) {
+function EpisodeRoleplayPanel({ invitation, path, reader: accountId, accountReady, locale, loginPath, isolated, placement }: { invitation?: Invitation; accountReady: boolean; placement?: ChatPlacement; path: string; reader?: string; locale: Locale; loginPath: string; isolated: boolean }) {
   const copy = labels[locale]
+  const alternate = () => {
+    const url = new URL(location.href)
+    url.searchParams.delete('roleScene')
+    url.searchParams.set('explore', '1')
+    url.searchParams.set('mode', 'analysis')
+    return <a href={url.pathname + url.search}>改聊本集剧情</a>
+  }
   const draftKey = 'folio.' + path
   const [guestId, setGuestId] = useState<string>()
   const reader = accountId ?? guestId
@@ -553,6 +566,7 @@ function EpisodeRoleplayPanel({ path, reader: accountId, accountReady, locale, l
 
   if (!available) return isolated && <section className="episode-roleplay" id="episode-roleplay">
     <p role="status">{available === null ? copy.unavailable : copy.busy}</p>
+    {invitation && available === null && alternate()}
   </section>
 
   async function run<T>(next: () => Promise<T>, apply: (result: T) => void) {
@@ -601,7 +615,11 @@ function EpisodeRoleplayPanel({ path, reader: accountId, accountReady, locale, l
   function start(scene: Entry) {
     return run(() => read(path + '/sessions', session, { reader, body: {
       id: requestID('scene/' + scene.id), scene: scene.id, readerIdentity: scene.readerIdentity ?? '',
-    } }), setActive)
+    } }), result => {
+      if (invited?.id === scene.id && invitation?.prompt && !result.state.turns.some(item => item.text))
+        setDraft({ id: result.id, text: invitation.prompt })
+      setActive(result)
+    })
   }
 
   async function send(action: Action, text = '') {
@@ -653,6 +671,10 @@ function EpisodeRoleplayPanel({ path, reader: accountId, accountReady, locale, l
   const history = data?.watched && new URLSearchParams(location.search).get('continue') === '1'
     ? data.sessions?.filter(item => currentEntries.some(entry => entry.id === item.scene)) : undefined
   const episodeLabel = copy.episode.replace('{n}', String(available.episode))
+  const matches = invitation && currentEntries.filter(entry => invitation.scene
+    ? entry.id === invitation.scene
+    : entry.characterName === invitation.prompt.split(/[，,]/, 1)[0])
+  const invited = matches?.length === 1 ? matches[0] : undefined
   const standaloneEntries = currentEntries.filter(entry => !data?.editorial?.commentary?.some(comment => comment.sceneId === entry.id))
 
   function resumeSession(id: string) {
@@ -678,6 +700,16 @@ function EpisodeRoleplayPanel({ path, reader: accountId, accountReady, locale, l
         <SceneChat onBack={back} key={active.id} current={active} initialText={draft?.id === active.id ? draft.text : undefined} notice={notice}
           onDraftChange={text => { try { sessionStorage.setItem(draftKey, JSON.stringify({ id: active.id, text })) } catch {} }} copy={copy} busy={busy} onTurn={send} placement={placement} />
       </> : data?.watched && <>
+        {invitation && !invited && <p>这个角色场景暂不可用。{alternate()}</p>}
+        {invited && <div className="conversation-invite">
+          <Speaker name={invited.characterName} mode={copy.roleMode}/>
+          <p>{invitation?.prompt || invited.prompt}</p>
+          <button type="button" className="ui-btn episode-roleplay-enter" disabled={busy}
+            onClick={() => void start(invited)}>和{invited.characterName}聊聊</button>
+          {data.sessions?.filter(item => item.scene === invited.id).slice(0, 1).map(item =>
+            <button key={item.id} className="ui-btn" type="button" disabled={busy}
+              onClick={() => resumeSession(item.id)}>{copy.resumeSession}</button>)}
+        </div>}
         {Boolean(history?.length) && <section className="episode-roleplay-recent">
           <h3>{copy.previousChats}</h3>
           {history?.map(item => {
@@ -692,7 +724,7 @@ function EpisodeRoleplayPanel({ path, reader: accountId, accountReady, locale, l
           busy={busy} displayName={name => name} onEnter={start} onResume={resumeSession}
           predictions={accountId && data.revision && data.editorial.predictions?.length ? <EpisodeGuess key={data.revision}
             path={path} reader={accountId} revision={data.revision} predictions={data.editorial.predictions} copy={copy} /> : undefined} />}
-        {standaloneEntries.map(scene => <div className="episode-roleplay-entry" key={scene.id}>
+        {standaloneEntries.filter(scene => scene !== invited).map(scene => <div className="episode-roleplay-entry" key={scene.id}>
           <div><h3>{scene.label || (scene.characterName)}</h3>
             {scene.label && scene.label !== scene.characterName && <p>{scene.characterName}</p>}
             {scene.readerIdentity && <p>{copy.identity.replace('{name}', scene.readerIdentity)}</p>}

@@ -47,6 +47,29 @@ final class ReadingTests: XCTestCase {
     }
 
     @MainActor
+    func testCatalogChatComposer() throws {
+        let app = XCUIApplication()
+        if let site = ProcessInfo.processInfo.environment["FOLIO_SITE_URL"] {
+            app.launchEnvironment["FOLIO_SITE_URL"] = site
+        }
+        app.launch()
+        app.tabBars.buttons["作品"].tap()
+        let work = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "world-")).firstMatch
+        guard work.waitForExistence(timeout: 20) else { return XCTFail("作品列表未加载") }
+        work.tap()
+        let entry = app.buttons["exploration-entry"].firstMatch
+        reveal(entry, app)
+        entry.tap()
+        let field = app.descendants(matching: .any)["exploration-question"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 12))
+        XCTAssertTrue(field.isHittable)
+        field.tap()
+        field.typeText("Why?")
+        XCTAssertTrue(field.isHittable)
+        capture("作品对话输入", app)
+    }
+
+    @MainActor
     func testSceneExplorationEntry() {
         let app = XCUIApplication()
         if let site = ProcessInfo.processInfo.environment["FOLIO_SITE_URL"] {

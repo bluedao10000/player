@@ -501,3 +501,15 @@ test('possessives and punctuation remain attached to the character chip', async 
     assert.ok(html.includes('</button>' + suffix.replace("'", '&#x27;') + '</span> next'))
   }
 })
+
+test('role invitations keep the watched gate and only accept chapters in the current work', () => {
+  const render = search => renderToStaticMarkup(createElement(WorkPage, { ...bebop.overview, search }))
+  const query = '?explore=1&chapter=' + bebop.details[0].chapter.slug
+  const landing = render(query + '&roleScene=scene-a&prompt=private-question')
+  assert.match(landing, /conversation-landing/)
+  assert.match(landing, /id="episode-roleplay"/)
+  assert.doesNotMatch(landing, /private-question|<textarea/)
+  assert.doesNotMatch(render(query + '&prompt=hello'), /conversation-landing/)
+  assert.doesNotMatch(render('?explore=1&chapter=unknown&roleScene=scene-a'), /conversation-landing/)
+  assert.match(render(query + '&utm_content=391f0012-e71d-49e8-a751-e3d2aa1af56e&prompt=猫猫，怎么了'), /conversation-landing/)
+})

@@ -25,7 +25,7 @@
   font: inherit;
   padding: .5rem;
 }
-.episode-roleplay-turns > div { padding-inline-start: .8rem; border-inline-start: 2px solid currentColor; }
+.episode-roleplay-turns > div { margin-block: 24px; }
 .episode-roleplay-notes section { margin-block: 1.25rem; }
 .episode-roleplay dt { font-weight: 600; }
 

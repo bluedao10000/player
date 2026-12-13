@@ -1,3 +1,4 @@
+import { landingPack } from '../analytics/events'
 import { EpisodeRoleplay } from './episode-roleplay'
 import { chapterReading } from '../reader/chapter-reading'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
@@ -204,6 +205,16 @@ export function WorkPage({ search = '', initialScene, ...world }: WorldOverview 
   const params = new URLSearchParams(search)
   const session = explorationSessionId(params.get('session'))
   const selected = workSelection(world, params)
+  const roleScene = params.get('roleScene')?.trim()
+  const prompt = (params.get('prompt') ?? '').trim().slice(0, 600)
+  const legacyPack = !roleScene && params.get('mode') !== 'analysis' && landingPack(search) && /^[^，,]{1,16}[，,]/.test(prompt)
+  if (!session && selected.chapter && ((roleScene && roleScene.length <= 200) || legacyPack)) {
+    return <main className="column conversation-landing">
+      <a href={world.work.href}>{world.work.title}</a>
+      <EpisodeRoleplay work={world.work.slug} chapter={selected.chapter.slug} isolated
+        invitation={{ scene: roleScene || '', prompt }}/>
+    </main>
+  }
   if (session || params.get('explore') === '1' || params.has('prompt')) {
     return <Exploration work={world.work} overview={world} routeSession={session} {...(session ? {} : selected)}
       workEntry={params.get('contextKind') === 'work'} chapters={world.chapters ?? world.storylines.flatMap(line => line.chapters)} scenes={world.scenes} />

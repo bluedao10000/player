@@ -186,7 +186,7 @@ func (p roleplayScope) publicStatus(publication roleplay.Publication) string {
 
 func (s service) roleplayStatus(c *gin.Context) {
 	scope := characterScope(c)
-	publication, err := scope.publication(c.Request.Context())
+	publication, err := scope.readerPublication(c.Request.Context(), s.db)
 	if err != nil {
 		roleplayFailure(c, err)
 		return
@@ -204,7 +204,7 @@ func (s service) roleplayEpisode(c *gin.Context) {
 		return
 	}
 	ctx, scope := c.Request.Context(), characterScope(c)
-	publication, err := scope.publication(ctx)
+	publication, err := scope.readerPublication(ctx, s.db)
 	if err != nil {
 		roleplayFailure(c, err)
 		return
@@ -233,7 +233,7 @@ func (s service) respondRoleplayEpisode(c *gin.Context, scope roleplayScope, pub
 				if _, err := tx.Exec(ctx, q.LockEpisodeProgress, scope.reader, scope.work); err != nil {
 					return err
 				}
-				latest, err := scope.publication(ctx)
+				latest, err := scope.readerPublication(ctx, tx)
 				if err != nil {
 					return err
 				}
@@ -281,7 +281,7 @@ func (s service) confirmRoleplayWatch(c *gin.Context) {
 			}
 		}
 		var err error
-		publication, err = scope.publication(ctx)
+		publication, err = scope.readerPublication(ctx, tx)
 		if err != nil {
 			return err
 		}
@@ -315,7 +315,7 @@ func (s service) createRoleplaySession(c *gin.Context) {
 		return
 	}
 	ctx, scope := c.Request.Context(), characterScope(c)
-	publication, err := scope.publication(ctx)
+	publication, err := scope.readerPublication(ctx, s.db)
 	if err != nil {
 		roleplayFailure(c, err)
 		return
@@ -383,7 +383,7 @@ func (s service) readRoleplaySession(c *gin.Context) {
 		roleplayFailure(c, err)
 		return
 	}
-	publication, err := scope.publication(ctx)
+	publication, err := scope.readerPublication(ctx, s.db)
 	if err != nil && !errors.Is(err, roleplay.ErrPublicationUnavailable) {
 		roleplayFailure(c, err)
 		return
@@ -431,7 +431,7 @@ func (s service) writeRoleplayTurn(c *gin.Context) {
 			return err
 		}
 		var err error
-		publication, err = scope.publication(ctx)
+		publication, err = scope.readerPublication(ctx, tx)
 		if err != nil {
 			return err
 		}
@@ -484,7 +484,7 @@ func (s service) writeRoleplayTurn(c *gin.Context) {
 		if err != nil {
 			return err
 		}
-		latest, err := scope.publication(ctx)
+		latest, err := scope.readerPublication(ctx, tx)
 		if err != nil {
 			return err
 		}

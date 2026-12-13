@@ -75,11 +75,11 @@
 }
 
 html:has(.exploration) {
-  scroll-padding-bottom: 184px;
+  scroll-padding-bottom: var(--conversation-clearance, 184px);
 }
 
 body:has(.exploration) {
-  padding-block-end: 132px;
+  padding-block-end: var(--conversation-clearance, 184px);
 }
 
 .exploration-dock {
@@ -122,7 +122,7 @@ body:has(.exploration) {
   font-size: 14px;
 }
 
-.exploration :where(button:not(.chat-composer button):not(.exploration-dock-retry)) {
+.exploration :where(button:not(.wc-cite):not(.chat-composer button):not(.exploration-dock-retry)) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -136,7 +136,7 @@ body:has(.exploration) {
   text-decoration: none;
 }
 
-.exploration :where(button:not(.chat-composer button)):disabled {
+.exploration :where(button:not(.wc-cite):not(.chat-composer button)):disabled {
   opacity: 0.55;
 }
 

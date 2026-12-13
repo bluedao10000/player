@@ -1,3 +1,4 @@
+import { Speaker } from './conversation'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import { chapterLabel, worldScene, type WorldOverview, type ChapterCard, type SceneCard, type SceneDetail } from '@anime/shared/knowledge'
@@ -343,8 +344,6 @@ export function WorkChat({
           {turns.map(turn => {
             return <article className="wc-turn" key={turn.id}>
               <p className="wc-user" aria-label="你的问题">{turn.question}</p>
-              <AnswerProcess turn={turn} onSettled={seconds => setDurations(previous =>
-                previous[turn.id] === seconds ? previous : { ...previous, [turn.id]: seconds })}/>
               {!turn.answer && (Boolean(turn.research?.length || turn.cards?.length) || turn.artifact) && (
                 <button className="wc-open-research" type="button"
                   aria-label={'看这次的出处：' + turn.question} onClick={event => inspectTurn(turn, event.currentTarget)}>
@@ -354,6 +353,7 @@ export function WorkChat({
               )}
               {turn.answer && (
                 <div className="wc-answer">
+                  <Speaker/>
                   <AnswerContent chapters={orderedChapters} scenes={world.scenes} turn={turn} linkTo={linkTo} people={world.characters} fanNames={fanNames} onFan={chooseFan}/>
                   {!turn.streamVersion && !turn.outcome && turn.media === undefined && <AnswerGallery world={world} turn={turn} linkTo={linkTo}/>}
                   {turn.status !== 'running' &&
@@ -385,6 +385,8 @@ export function WorkChat({
                   )}
                 </div>
               )}
+              <AnswerProcess turn={turn} onSettled={seconds => setDurations(previous =>
+                previous[turn.id] === seconds ? previous : { ...previous, [turn.id]: seconds })}/>
               <OutcomeAction turn={turn} locked={locked} onRetry={() => retry(turn)}/>
               {turn.status === 'interrupted' && <p className="wc-retry">
                 已停止 <button type="button" disabled={locked} onClick={() => retry(turn)}>再问一次</button>

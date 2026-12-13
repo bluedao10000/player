@@ -374,7 +374,7 @@ private struct EpisodeRoleplayPanel: View {
     let name = chat.entry?.characterName ?? "旧场景"
     return VStack(alignment: .leading, spacing: 15) {
       VStack(alignment: .leading, spacing: 7) {
-        Text(name).font(.system(.title2, design: .serif, weight: .semibold))
+        Text(name + " · 第" + String(episode?.episode ?? 0) + "集").font(.headline)
           .accessibilityAddTraits(.isHeader)
         if let entry = chat.entry {
           Text(entry.identityLabel).font(.subheadline).foregroundStyle(sky)
@@ -382,10 +382,12 @@ private struct EpisodeRoleplayPanel: View {
         let actions = textSize.isAccessibilitySize
           ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
           : AnyLayout(HStackLayout(alignment: .center, spacing: 8))
-        actions {
+        DisclosureGroup("场景与关注") {
+          actions {
           roleButton("换一幕聊聊", fullWidth: false) { loadEpisode() }
           EpisodeFollowButton(work: work, signIn: $signIn)
-        }
+          }
+        }.font(.subheadline).tint(sky)
       }
       .id("roleplay-room-heading")
       if let opening = chat.opening { characterLine(opening, name: name) }
@@ -401,17 +403,10 @@ private struct EpisodeRoleplayPanel: View {
 
   private func characterLine(_ line: String, name: String) -> some View {
     let people = catalog?.items.first { $0.slug == work }?.characters?.filter { $0.title == name } ?? []
-    return HStack(alignment: .top, spacing: 9) {
-      if !textSize.isAccessibilitySize, people.count == 1, let image = people.first?.image {
-        Artwork(path: image).frame(width: 38, height: 38).clipShape(Circle())
-      }
-      VStack(alignment: .leading, spacing: 5) {
-        Text(name).font(.caption.weight(.semibold)).foregroundStyle(sakura)
-        Text(ConversationCopy.prose(line)).font(.body).lineSpacing(4)
-          .foregroundStyle(starlight).textSelection(.enabled)
-          .padding(.horizontal, 14).padding(.vertical, 11)
-          .background(surface, in: .rect(cornerRadius: 16))
-      }
+    return VStack(alignment: .leading, spacing: 9) {
+      ConversationSpeaker(character: name, portrait: people.count == 1 ? people.first?.image : nil)
+      Text(ConversationCopy.prose(line)).font(.body).lineSpacing(4)
+        .foregroundStyle(starlight).textSelection(.enabled)
     }
     .frame(maxWidth: .infinity, alignment: .leading)
   }
@@ -459,21 +454,21 @@ private struct EpisodeRoleplayPanel: View {
       if draft.unicodeScalars.count > 1500 {
         Text("一次最多发 1500 字，请分开说。").font(.footnote).foregroundStyle(coralDanger)
       }
+        if !chat.state.turns.contains(where: { $0.text != nil }), let prompt = chat.entry?.prompt, draft.isEmpty {
+          roleButton("用推荐开场白", fullWidth: false) { draft = prompt }
+        }
+      let actions = textSize.isAccessibilitySize
+        ? AnyLayout(VStackLayout(alignment: .trailing, spacing: 6))
+        : AnyLayout(HStackLayout(alignment: .center, spacing: 8))
+      actions {
       TextField(chat.entry.map { "想对" + $0.characterName + "说什么？" } ?? "想对角色说什么？", text: $draft, axis: .vertical)
         .font(.body).lineLimit(1...3)
         .padding(.horizontal, 3).padding(.vertical, 6)
         .frame(minHeight: 34)
         .focused($composerFocused)
         .accessibilityIdentifier("roleplay-question")
-      let actions = textSize.isAccessibilitySize
-        ? AnyLayout(VStackLayout(alignment: .trailing, spacing: 6))
-        : AnyLayout(HStackLayout(alignment: .center, spacing: 8))
-      actions {
         if busy {
           ProgressView().controlSize(.small).accessibilityLabel("请稍候")
-        }
-        if !chat.state.turns.contains(where: { $0.text != nil }), let prompt = chat.entry?.prompt, draft.isEmpty {
-          roleButton("用推荐开场白", fullWidth: false) { draft = prompt }
         }
         Button {
           let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -481,7 +476,7 @@ private struct EpisodeRoleplayPanel: View {
         } label: {
           Label("发送", systemImage: "arrow.up")
         }
-        .buttonStyle(EditorialButtonStyle(prominent: true, fullWidth: false))
+        .buttonStyle(ConversationSendStyle())
         .disabled(busy || trialNotice?.requiresLogin == true || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || draft.unicodeScalars.count > 1500)
       }
       .frame(maxWidth: .infinity, alignment: .trailing)

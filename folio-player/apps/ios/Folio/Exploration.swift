@@ -255,15 +255,29 @@ struct ConversationReaderLine: View {
   @Environment(\.dynamicTypeSize) private var textSize
 
   var body: some View {
-    Text(text).font(.body).foregroundStyle(starlight).textSelection(.enabled)
-    .padding(.horizontal, 14).padding(.vertical, 10)
-    .background(sky.opacity(0.15), in: .rect(cornerRadius: 16))
-    .overlay {
-      RoundedRectangle(cornerRadius: 14).strokeBorder(hairline, lineWidth: 1)
-        .allowsHitTesting(false)
-    }
-    .padding(.leading, textSize.isAccessibilitySize ? 0 : 26)
-    .frame(maxWidth: .infinity, alignment: .trailing)
+    Text(text).font(.body).lineSpacing(3).foregroundStyle(starlight).textSelection(.enabled)
+      .padding(.horizontal, 16).padding(.vertical, 11)
+      .background(sky.opacity(0.16), in: .rect(topLeadingRadius: 18, bottomLeadingRadius: 18, bottomTrailingRadius: 5, topTrailingRadius: 18))
+      .padding(.leading, textSize.isAccessibilitySize ? 0 : 36)
+      .frame(maxWidth: .infinity, alignment: .trailing)
+      .accessibilityLabel("你，" + text)
+  }
+}
+
+struct ConversationSpeaker: View {
+  var character: String?
+  var portrait: String?
+  var body: some View {
+    HStack(spacing: 8) {
+      if let portrait {
+        Artwork(path: portrait).frame(width: 30, height: 30).clipShape(Circle())
+          .accessibilityHidden(true)
+      } else {
+        Image("FolioPlane").resizable().scaledToFit().frame(width: 24, height: 24).accessibilityHidden(true)
+      }
+      Text(character ?? "Folio 时光").font(.subheadline.weight(.semibold)).foregroundStyle(starlight)
+      Text(character == nil ? "剧情解读" : "角色演绎").font(.caption).foregroundStyle(character == nil ? sky : sakura)
+    }.accessibilityElement(children: .combine)
   }
 }
 
@@ -272,14 +286,24 @@ struct ConversationComposerFrame<Content: View>: View {
   @ViewBuilder let content: Content
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 8) { content }
-      .padding(.horizontal, 12).padding(.vertical, 9)
-      .background(surface, in: .rect(cornerRadius: 16))
+    VStack(alignment: .leading, spacing: 6) { content }
+      .padding(.leading, 14).padding(.trailing, 7).padding(.vertical, 7)
+      .background(surface, in: .rect(cornerRadius: 24))
       .overlay {
-        RoundedRectangle(cornerRadius: 16)
-          .strokeBorder(focused ? sky.opacity(0.65) : hairline, lineWidth: 1)
+        RoundedRectangle(cornerRadius: 24)
+          .strokeBorder(focused ? sky : hairline, lineWidth: 1)
           .allowsHitTesting(false)
       }
+  }
+}
+
+struct ConversationSendStyle: ButtonStyle {
+  @Environment(\.isEnabled) private var enabled
+  func makeBody(configuration: Configuration) -> some View {
+    configuration.label.labelStyle(.iconOnly).font(.body.bold()).frame(width: 44, height: 44)
+      .foregroundStyle(enabled ? ink : starlight.opacity(0.52))
+      .background(enabled ? sakura : surfaceElevated, in: Circle())
+      .opacity(configuration.isPressed ? 0.7 : 1)
   }
 }
 
@@ -461,6 +485,9 @@ private struct ExplorationConversation<Reading: View>: View {
       .onChange(of: revealHistory) {
         scroll.scrollTo("exploration-history", anchor: .top)
       }
+      .onChange(of: history?.turns.last?.id) { _, id in
+        if let id { scroll.scrollTo(id, anchor: .top) }
+      }
     }
     .safeAreaInset(edge: .bottom, spacing: 0) { composer }
     .scrollDismissesKeyboard(.interactively)
@@ -512,9 +539,8 @@ private struct ExplorationConversation<Reading: View>: View {
           TrialPrompt(notice: nil, signIn: $signIn)
         }
       }
-      ForEach(Array((history?.turns ?? []).reversed())) { turn in
-        EditorialDivider()
-        turnContent(turn)
+      ForEach(history?.turns ?? []) { turn in
+        turnContent(turn).id(turn.id)
       }
     }
   }
@@ -587,23 +613,16 @@ private struct ExplorationConversation<Reading: View>: View {
       ConversationReaderLine(text: turn.question)
       if !turn.answer.isEmpty {
         let latest = turn.id == history?.turns.last?.id
-        HStack(alignment: .top, spacing: 9) {
-          if !textSize.isAccessibilitySize {
-            Image("FolioPlane").resizable().scaledToFit().frame(width: 30, height: 30)
-              .padding(.top, 6).accessibilityHidden(true)
-          }
-          VStack(alignment: .leading, spacing: 8) {
+        ConversationSpeaker()
+        VStack(alignment: .leading, spacing: 10) {
             ForEach(Array(turn.paragraphs.enumerated()), id: \.offset) { index, paragraph in
               Text(paragraph)
                 .font(.body).lineSpacing(4).foregroundStyle(starlight).textSelection(.enabled)
-                .padding(.horizontal, 14).padding(.vertical, 11)
-                .background(surface, in: .rect(cornerRadius: 16))
                 .accessibilityIdentifier(latest && index == 0 ? "exploration-latest-answer" : "exploration-answer")
               ForEach(turn.media.filter { $0.afterParagraph == index + 1 }) { item in
                 ExplorationSettingCard(item: item, work: context.work, session: history?.sessionId ?? "")
               }
             }
-          }
         }
         if latest && turn.status == .completed && !turn.followUps.isEmpty {
           suggestions(turn.followUps)
@@ -710,7 +729,7 @@ private struct ExplorationConversation<Reading: View>: View {
           } label: {
             Label("发送", systemImage: "arrow.up").labelStyle(.iconOnly)
           }
-          .buttonStyle(EditorialButtonStyle(prominent: true, fullWidth: false))
+          .buttonStyle(ConversationSendStyle())
           .disabled(busy || (history == nil && !firstGuestQuestion) || trialNotice?.requiresLogin == true || draft.count > 600 || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         }
       }

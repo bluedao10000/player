@@ -1,3 +1,4 @@
+import { Speaker } from './conversation'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerContext, type ComposerControls, type ComposerStarter } from './chat-composer'
 import {
@@ -102,6 +103,7 @@ function ExplorationPanel({
   const [listError, setListError] = useState('')
   const createAttempt = useRef<(ExplorationPosition & { id: string }) | undefined>(undefined)
   const [session, setSession] = useState<ExplorationSession>()
+  const thread = useRef<HTMLDivElement>(null)
   const [attempt, setAttempt] = useState<ExplorationQuestion>()
   const [draft, setDraft] = useState('')
   const [guestChat, setGuestChat] = useState(0)
@@ -159,17 +161,24 @@ function ExplorationPanel({
       heading.current?.scrollIntoView()
     const viewport = window.visualViewport
     const element = dock.current
-    if (!viewport || !element) return
+    if (!element) return
+    const root = document.documentElement
     function syncKeyboard() {
-      if (!viewport || !element) return
-      const inset = Math.max(0, document.documentElement.clientHeight - viewport.height - viewport.offsetTop)
+      if (!element) return
+      const inset = viewport ? Math.max(0, root.clientHeight - viewport.height - viewport.offsetTop) : 0
       element.style.setProperty('--exploration-keyboard', inset + 'px')
+      root.style.setProperty('--conversation-clearance', Math.ceil(root.clientHeight - element.getBoundingClientRect().top) + 'px')
     }
-    viewport.addEventListener('resize', syncKeyboard)
-    viewport.addEventListener('scroll', syncKeyboard)
+    const observer = new ResizeObserver(syncKeyboard)
+    observer.observe(element)
+    syncKeyboard()
+    viewport?.addEventListener('resize', syncKeyboard)
+    viewport?.addEventListener('scroll', syncKeyboard)
     return () => {
-      viewport.removeEventListener('resize', syncKeyboard)
-      viewport.removeEventListener('scroll', syncKeyboard)
+      observer.disconnect()
+      root.style.removeProperty('--conversation-clearance')
+      viewport?.removeEventListener('resize', syncKeyboard)
+      viewport?.removeEventListener('scroll', syncKeyboard)
     }
   }, [])
 
@@ -399,7 +408,7 @@ function ExplorationPanel({
     const question = { ...position, id: crypto.randomUUID(), question: text.trim() }
     submittedTurn.current = question.id
     setAttempt(question)
-    heading.current?.scrollIntoView({ block: 'start' })
+    requestAnimationFrame(() => thread.current?.lastElementChild?.scrollIntoView({ block: 'start' }))
     void mutate('', question)
   }
 
@@ -599,16 +608,13 @@ function ExplorationPanel({
       {sessionMenu}
       {creative}
       {readerId && (
-        <div className="exploration-turns" role="log" aria-label="对话记录">
-          {attempt && !turns.some(turn => turn.id === attempt.id) && <article key={attempt.id}>
-            <h3>{attempt.question}</h3>
-            {!error && <ChatProgress>正在发送…</ChatProgress>}
-          </article>}
-          {[...turns].reverse().map((turn) => (
+        <div ref={thread} className="exploration-turns" role="log" aria-label="对话记录">
+          {turns.map((turn) => (
             <article key={turn.id}>
-              <h3>{turn.question}</h3>
-              <AnswerProcess turn={turn}/>
+              <h3 className="conversation-reader">{turn.question}</h3>
+              <Speaker/>
               <AnswerContent turn={turn} linkTo={contentHref} paragraphClass="exploration-answer"/>
+              <AnswerProcess turn={turn}/>
               <CitedWebPages turn={turn}/>
               <OutcomeAction turn={turn} locked={busy || Boolean(running || attempt)}
                 onRetry={() => retry(turn)}/>
@@ -627,7 +633,8 @@ function ExplorationPanel({
               {turn.status === 'interrupted' && !running && !attempt && (
                 <button disabled={busy} type="button" onClick={() => retry(turn)}>再问一次</button>
               )}
-              {(!turn.streamVersion || turn.status !== 'running') && turn.cards?.some(card => card.kind !== 'web') && <ul className="exploration-cards">
+              {(!turn.streamVersion || turn.status !== 'running') && turn.cards?.some(card => card.kind !== 'web') && <details className="conversation-sources">
+                <summary>查看相关原文</summary><ul className="exploration-cards">
                 {turn.cards.filter(card => card.kind !== 'web').map((card) => {
                   const href = contentHref(card.href)
                   return (
@@ -639,9 +646,13 @@ function ExplorationPanel({
                     </li>
                   )
                 })}
-              </ul>}
+              </ul></details>}
             </article>
           ))}
+          {attempt && !turns.some(turn => turn.id === attempt.id) && <article key={attempt.id}>
+            <h3 className="conversation-reader">{attempt.question}</h3>
+            {!error && <ChatProgress>正在发送…</ChatProgress>}
+          </article>}
           {!session && !connectionIssue && <p className="exploration-meta">正在加载对话…</p>}
           {session && !attempt && turns.length === 0 && <p className="exploration-meta">你想聊哪段剧情，或是哪个角色？</p>}
         </div>
