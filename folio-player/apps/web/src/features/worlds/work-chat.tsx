@@ -96,7 +96,6 @@ export function WorkChat({
   const followEnd = useRef(true)
   const lastAnswer = turns.at(-1)
   const [showBottom, setShowBottom] = useState(false)
-  const [durations, setDurations] = useState<Record<string, number>>({})
   const completedId = lastAnswer?.status === 'completed' ? lastAnswer.id : undefined
   const latestId = optimistic?.id ?? turns.at(-1)?.id
   const panelTurn = turns.find(turn => turn.id === selectedTurnId)
@@ -261,6 +260,8 @@ export function WorkChat({
   const clues = <StoryClues world={world} chapter={chapter ?? firstChapter} scene={scene} scenePage={scenePage}
     openingCharacters={opening.characterSlugs} overviewHref={overviewHref} linkTo={linkTo}/>
   const sources = panelTurn && <ResearchPanel key={panelTurn.id} turn={panelTurn} linkTo={linkTo}/>
+  const conversationLabel = fan ? (fanChoice?.character || '角色试聊')
+    : kind === 'work' ? '聊整部作品' : kind === 'scene' ? scope.title : chapter && chapterLabel(work, chapter) || scope.title
   const tabTitle = activeSessionTitle || turns[0]?.question || optimistic?.question || '新对话'
 
   return <div className="work-chat-shell" data-has-messages={hasMessages || undefined} data-fan={fan || undefined} ref={shell}><Layout active="works"><div className="wc-layout" data-right-open={rightOpen ? 'true' : 'false'}>
@@ -296,14 +297,14 @@ export function WorkChat({
         <div className="wc-mobile-bar">
           <a href={work.href} aria-label="返回作品"><Icon name="left" size={18}/></a>
           <button type="button" className="wc-mobile-title" aria-haspopup="dialog" onClick={() => show('work')}>
-            <small>{work.title}</small><strong>{tabTitle}</strong>
+            <small>{conversationLabel}</small><strong>{work.title}</strong>
           </button>
           {onNewChat && <button type="button" aria-label="新对话" disabled={locked} onClick={() => { setFanChoice(undefined); onNewChat() }}>＋</button>}
           <button type="button" aria-label="更多" aria-haspopup="dialog" onClick={() => show('more')}>⋯</button>
         </div>
         <div className="wc-center-tabs">
           <span className="wc-tab" title={tabTitle}>
-            <span>{tabTitle}</span>
+            <span>{work.title} · {conversationLabel}</span>
           </span>
           {onNewChat && (
             <button type="button" className="wc-tab-add" aria-label="新对话" title="新对话" disabled={locked} onClick={() => { setFanChoice(undefined); onNewChat() }}>
@@ -353,11 +354,11 @@ export function WorkChat({
               )}
               {turn.answer && (
                 <div className="wc-answer">
-                  <Speaker/>
-                  <AnswerContent chapters={orderedChapters} scenes={world.scenes} turn={turn} linkTo={linkTo} people={world.characters} fanNames={fanNames} onFan={chooseFan}/>
+                  <Speaker mode=""/>
+                  <AnswerContent turn={turn} linkTo={linkTo} people={world.characters} fanNames={fanNames} onFan={chooseFan}/>
                   {!turn.streamVersion && !turn.outcome && turn.media === undefined && <AnswerGallery world={world} turn={turn} linkTo={linkTo}/>}
                   {turn.status !== 'running' &&
-                    <LocalCitations chapters={orderedChapters} scenes={world.scenes} turn={turn} linkTo={linkTo} seconds={durations[turn.id]}
+                    <LocalCitations chapters={orderedChapters} scenes={world.scenes} turn={turn} linkTo={linkTo}
                       share={<AnswerShare work={work.title} chapter={chapterLabel(work, orderedChapters.find(item => item.slug === turn.chapter) ?? { label: '' })}
                         title={tabTitle} excerpt={shareExcerpt(turn.answer)} sources={turn.cards?.length ?? 0}/>} regenerate={locked ? undefined : () => retry(turn)} onInspect={trigger => inspectTurn(turn, trigger)}/>}
                   {followUps.length > 0 && turn.id === lastAnswer?.id && (
@@ -385,8 +386,7 @@ export function WorkChat({
                   )}
                 </div>
               )}
-              <AnswerProcess turn={turn} onSettled={seconds => setDurations(previous =>
-                previous[turn.id] === seconds ? previous : { ...previous, [turn.id]: seconds })}/>
+              {turn.status !== 'completed' && <AnswerProcess turn={turn}/>}
               <OutcomeAction turn={turn} locked={locked} onRetry={() => retry(turn)}/>
               {turn.status === 'interrupted' && <p className="wc-retry">
                 已停止 <button type="button" disabled={locked} onClick={() => retry(turn)}>再问一次</button>

@@ -1492,7 +1492,13 @@
 .wc-cast-start button { flex: 0 0 64px; display: flex; flex-direction: column; align-items: center; min-width: 0; gap: 6px; padding: 4px; color: var(--muted); font-size: 12px; }
 .wc-avatar { overflow: hidden; flex: none; vertical-align: middle; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--sky); background: var(--sky-tint); font: 600 18px var(--display); }
 .wc-entity { display: inline; padding: 0; vertical-align: baseline; }
-.wc-entity .ui-entity-chip { font: 500 .9em var(--font); }
+.wc-answer .wc-entity { font: inherit; color: inherit; text-decoration: underline dotted var(--dim); text-underline-offset: 4px; }
+.wc-answer .wc-entity:is(:hover,:focus-visible) { color: var(--sky); }
+.wc-origins summary { width: fit-content; padding-block: 10px; color: var(--muted); font-size: 13px; cursor: pointer; }
+.wc-origins .wc-source-strip { flex-wrap: wrap; }
+.wc-answer > p { line-height: 1.72; margin-block: 12px; }
+.wc-answer .conversation-speaker { color: var(--muted); font-size: 13px; }
+.wc-answer .conversation-speaker img { width: 20px; height: 20px; }
 .wc-share-image { display: block; width: 100%; height: auto; margin: 12px 0; border-radius: var(--r-small); }
 .wc-share-actions { display: flex; gap: 8px; }
 .wc-share-actions button, .wc-citation-preview a + button { background: var(--raised); color: var(--text); border-radius: var(--r-control); padding: 8px 12px; }
@@ -1547,7 +1553,7 @@
 
 .wc-cast-name { display: block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .wc-entity-word { white-space: nowrap; }
-.wc-entity-word[data-suffix] .ui-entity-chip { margin-inline-end: 0; padding-inline-end: 0; }
+
 .work-chat-shell > main { display: flex; flex-direction: column; }
 .work-chat-shell > main > .wc-layout { flex: 1; min-height: 0; height: auto; }
 .work-chat-shell > main > :not(.wc-layout) { flex: none; }
@@ -1555,4 +1561,9 @@
 @media (max-width: 390px) {
   .wc-entry .wc-browse span { display: none; }
   .wc-entry .wc-browse { flex: none; width: 32px; padding-inline: 0; }
+}
+
+@media (max-width: 679px) {
+  .work-chat-shell[data-has-messages] .chat-inputbox { gap: 2px; padding: 9px 10px 7px 12px; }
+  .work-chat-shell[data-has-messages] .chat-inputbox textarea { font-size: 16px; min-height: 30px; }
 }

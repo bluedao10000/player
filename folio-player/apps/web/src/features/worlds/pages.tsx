@@ -201,7 +201,7 @@ function IllustratedOpening({
 
 const isFeatureFilm = (work: WorldCard) => work.format === 'film'
 
-export function WorkPage({ search = '', initialScene, ...world }: WorldOverview & { search?: string; initialScene?: SceneDetail }) {
+export function WorkPage({ search = '', initialScene, entryChapter, ...world }: WorldOverview & { entryChapter?: string; search?: string; initialScene?: SceneDetail }) {
   const params = new URLSearchParams(search)
   const session = explorationSessionId(params.get('session'))
   const selected = workSelection(world, params)
@@ -216,7 +216,7 @@ export function WorkPage({ search = '', initialScene, ...world }: WorldOverview 
     </main>
   }
   if (session || params.get('explore') === '1' || params.has('prompt')) {
-    return <Exploration work={world.work} overview={world} routeSession={session} {...(session ? {} : selected)}
+    return <Exploration work={world.work} overview={world} routeSession={session} {...(session && !entryChapter ? {} : selected)}
       workEntry={params.get('contextKind') === 'work'} chapters={world.chapters ?? world.storylines.flatMap(line => line.chapters)} scenes={world.scenes} />
   }
   return <WorkOverview world={world} selected={selected} initialScene={initialScene}/>

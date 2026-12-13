@@ -234,7 +234,8 @@ test('source panel shows the selected turn’s actual web attempts; only cited p
   const body = html.match(/<section class="wc-center"[\s\S]+?<\/section><aside class="wc-side wc-right"/)[0]
   assert.match(body, /官方新闻稿/)
   assert.doesNotMatch(body, /候选资料页/)
-  assert.match(body, /联网搜索 · 先前查找的词/)
+  assert.doesNotMatch(body, /联网搜索 · 先前查找的词/)
+  assert.match(body, /<details class="wc-origins">[\s\S]*看这次的出处：先前的问题/)
   const panel = html.match(/<aside class="wc-side wc-right"[\s\S]+?<\/aside>/)[0]
   assert.match(panel, /作品档案/)
   assert.doesNotMatch(panel, /作品 官方公告|候选资料页/)
@@ -258,7 +259,7 @@ test('the selected scene offers only questions about this scene and the overview
   const welcome = html.match(/class="wc-welcome">([\s\S]*?)<\/h2>/)[1]
   const shortcuts = html.match(/<nav class="wc-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)[1]
   assert.ok(welcome.includes(scene.title))
-  assert.match(shortcuts, /这一幕有哪些值得留意的伏笔/)
+  assert.match(shortcuts, /这一幕哪个细节最像伏笔/)
   assert.doesNotMatch(shortcuts, /酒吧里那瓶药为什么重要/)
   assert.doesNotMatch(shortcuts, /换一组|第 2 集/)
   assert.ok(html.includes('chapter=' + chapter.slug + '&amp;scene=' + scene.slug + '#current-scene'))
@@ -326,6 +327,8 @@ test('local-only citations avoid duplicate inspect buttons and hide the topic st
     cards: [localCard], followUps: ['阿西莫夫为什么一直盯着门口？'],
   }
   const localHtml = renderToStaticMarkup(createElement(WorkChat, { ...props, turns: [localTurn] }))
+  assert.match(localHtml, /<details class="wc-origins"><summary>回看线索<\/summary>/)
+  assert.doesNotMatch(localHtml, /wc-trace-completed|wc-turn-meta|<sup/)
   assert.match(localHtml, /class="wc-source-chip"[^>]*aria-label="出处 1 · 酒吧对峙"/)
   assert.doesNotMatch(localHtml, /wc-open-research|看出处/)
   assert.match(localHtml, /aria-label="接着聊"/)
@@ -387,7 +390,7 @@ test('citation previews use the referenced source, preserve local navigation and
   const turn = { answer: '回答', status: 'completed', streamVersion: 1, cards: [card],
     bindings: [{ paragraph: 1, cardIds: ['missing', card.id, card.id] }] }
   const markup = renderToStaticMarkup(createElement(AnswerContent, { turn, linkTo }))
-  assert.equal((markup.match(/aria-haspopup="dialog"/g) ?? []).length, 1)
+  assert.doesNotMatch(markup, /<sup|wc-cite|aria-haspopup="dialog"/)
   assert.doesNotMatch(markup, /<a /)
 })
 
@@ -491,6 +494,7 @@ test('possessives and punctuation remain attached to the character chip', async 
     people: [{ slug: 'maomao', name: '猫猫' }], linkTo: () => undefined,
   }))
   assert.ok(plain.includes('class="wc-entity-word"'))
+  assert.doesNotMatch(plain, /wc-avatar|ui-entity-chip|<img/)
   assert.doesNotMatch(plain, /data-suffix/)
   for (const suffix of ["'s", '’s', ',', '.', ';', ':', '!', '?', ')', '、', '。', '，']) {
     const html = renderToStaticMarkup(createElement(AnswerContent, {
@@ -512,4 +516,16 @@ test('role invitations keep the watched gate and only accept chapters in the cur
   assert.doesNotMatch(render(query + '&prompt=hello'), /conversation-landing/)
   assert.doesNotMatch(render('?explore=1&chapter=unknown&roleScene=scene-a'), /conversation-landing/)
   assert.match(render(query + '&utm_content=391f0012-e71d-49e8-a751-e3d2aa1af56e&prompt=猫猫，怎么了'), /conversation-landing/)
+})
+
+test('chapter conversations show work and episode instead of repeating the question', async () => {
+  const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
+  const chapter = { ...bebop.details[0].chapter, label: '第 9 集' }
+  const html = renderToStaticMarkup(createElement(WorkChat, {
+    world: bebop.overview, chapter, lockChapter: true, signedIn: true, loading: false,
+    controls: { draft: '', mode: 'ready' }, linkTo: href => href,
+    turns: [{ id: 'one', question: '哪里不对劲？', status: 'completed', answer: '看他手里。', chapter: chapter.slug }],
+  }))
+  assert.ok(html.includes('<small>第 9 集</small><strong>' + bebop.overview.work.title + '</strong>'))
+  assert.doesNotMatch(html, /<strong>哪里不对劲？|wc-turn-meta|wc-trace-completed/)
 })

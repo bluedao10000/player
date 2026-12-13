@@ -8,7 +8,7 @@ import { Icon } from '../post/icons'
 import type { IconName } from '../post/icons'
 import type { CharacterCard } from '@anime/shared/knowledge'
 import { characterMatches } from './work-chat-data'
-import { AnswerActionBar, EntityChip } from '../../components'
+import { AnswerActionBar } from '../../components'
 import './answer-research.css'
 
 type LinkTo = (href: string) => string | undefined
@@ -155,7 +155,6 @@ function paragraphEntities(text: string, linkTo: LinkTo, { people, fanNames, onF
   let end = 0
   for (const match of matches) {
     const { person } = match
-    const avatar = <CharacterAvatar {...person} size={19}/>
     const href = linkTo(person.href)
     const suffix = /^(?:['’]s\b)?[,.;:!?)、。，；：！？）]*/iu.exec(text.slice(match.end))?.[0] ?? ''
     nodes.push(text.slice(end, match.start), <span key={person.slug} className="wc-entity-word" data-suffix={suffix ? true : undefined}><PreviewButton className="wc-entity"
@@ -163,14 +162,14 @@ function paragraphEntities(text: string, linkTo: LinkTo, { people, fanNames, onF
         <CharacterAvatar {...person}/><h3>{person.name}</h3><p>{person.role}</p>
         {href && <a href={href}>去角色页</a>}
         {fanNames?.includes(person.name) && <button type="button" onClick={() => { close(); onFan?.(person.name) }}>和{person.name}聊（同人）</button>}
-      </>}><EntityChip monogram={avatar} tone="web">{person.name}</EntityChip></PreviewButton>{suffix}</span>)
+      </>}>{person.name}</PreviewButton>{suffix}</span>)
     end = match.end + suffix.length
   }
   nodes.push(text.slice(end))
   return nodes
 }
 
-export function LocalCitations({ turn, linkTo, onInspect, regenerate, seconds, share, chapters, scenes }: {
+export function LocalCitations({ turn, linkTo, onInspect, regenerate, share, chapters, scenes }: {
   turn: ExplorationTurn
   linkTo: LinkTo
   onInspect?: (trigger: HTMLButtonElement) => void
@@ -178,12 +177,13 @@ export function LocalCitations({ turn, linkTo, onInspect, regenerate, seconds, s
   chapters?: CitationLocation[]
   scenes?: CitationLocation[]
   share?: ReactNode
-  seconds?: number
 }) {
   const inspect = turn.research?.length || turn.cards?.some(card => card.kind === 'web') || turn.artifact
-  const scope = turn.contextKind ?? (turn.scene ? 'scene' : turn.chapter ? 'chapter' : 'work')
+  const hasSources = Boolean(inspect && onInspect || turn.cards?.some(card => citationLink(card, linkTo)))
   return <div className="wc-answer-foot">
-    <div className="wc-source-strip">
+    {hasSources && <details className="wc-origins">
+      <summary>回看线索</summary>
+      <div className="wc-source-strip">
       {turn.cards?.map((card, index) => {
         const title = sourceTitle(card, chapters, scenes)
         return citationLink(card, linkTo) && <CitationButton key={card.id} card={card} displayTitle={title} number={index + 1}
@@ -191,7 +191,8 @@ export function LocalCitations({ turn, linkTo, onInspect, regenerate, seconds, s
       })}
       {Boolean(inspect) && onInspect && <button className="wc-open-research" type="button"
         aria-label={'看这次的出处：' + turn.question} onClick={event => onInspect(event.currentTarget)}>查证记录</button>}
-    </div>
+      </div>
+    </details>}
     <AnswerActionBar copyText={turn.answer} trailingAction={<>
       {regenerate && turn.status === 'completed' && <button className="wc-regenerate" type="button" aria-label="重新生成" title="重新生成" onClick={regenerate}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -199,7 +200,6 @@ export function LocalCitations({ turn, linkTo, onInspect, regenerate, seconds, s
         </svg>
       </button>}
       {turn.status === 'completed' && share}
-      <small className="wc-turn-meta">{{ scene: '这一幕', chapter: '这一集', work: '全作' }[scope]}{seconds !== undefined && ' · ' + seconds.toFixed(1) + 's'}</small>
     </>}/>
   </div>
 }
@@ -226,19 +226,7 @@ function answerParagraphs(answer: string) {
   return paragraphs
 }
 
-export function AnswerContent({ turn, linkTo, paragraphClass, chapters, scenes, ...cast }: CastProps & { chapters?: CitationLocation[]; scenes?: CitationLocation[]; turn: ExplorationTurn; linkTo: LinkTo; paragraphClass?: string }) {
-  const cardsByID = new Map((turn.cards ?? []).map((card, index) => [card.id, { card, number: index + 1 }]))
-  function paragraphCitations(paragraph: number) {
-    const ids = new Set(turn.bindings?.filter(binding => binding.paragraph === paragraph).flatMap(binding => binding.cardIds))
-    return [...ids].flatMap(id => {
-      const source = cardsByID.get(id)
-      const link = source && citationLink(source.card, linkTo)
-      if (!source || !link) return []
-      return [<sup key={id}>{' '}
-        <CitationButton {...source} displayTitle={sourceTitle(source.card, chapters, scenes)} linkTo={linkTo} className="wc-cite">{source.number}</CitationButton>
-      </sup>]
-    })
-  }
+export function AnswerContent({ turn, linkTo, paragraphClass, ...cast }: CastProps & { turn: ExplorationTurn; linkTo: LinkTo; paragraphClass?: string }) {
   const liveMedia = new Map<number, NonNullable<ExplorationTurn['media']>>()
   for (const item of Array.isArray(turn.media) ? turn.media : []) {
     if (!item) continue
@@ -250,7 +238,7 @@ export function AnswerContent({ turn, linkTo, paragraphClass, chapters, scenes, 
     ? answerParagraphs(turn.answer).map((text, index, paragraphs) =>
       <Fragment key={index}>
         <p className={paragraphClass} data-streaming={turn.status === 'running' ? 'true' : undefined}
-          data-cursor={turn.status === 'running' && index === paragraphs.length - 1 ? 'true' : undefined}>{paragraphEntities(text, linkTo, cast, turn.status === 'running' && index === paragraphs.length - 1)}{paragraphCitations(index + 1)}</p>
+          data-cursor={turn.status === 'running' && index === paragraphs.length - 1 ? 'true' : undefined}>{paragraphEntities(text, linkTo, cast, turn.status === 'running' && index === paragraphs.length - 1)}</p>
         <AnswerMedia media={liveMedia.get(index + 1) ?? []} linkTo={linkTo}
           exposure={turn.liveMediaExposure ? { turn: turn.id, assets: turn.liveMediaExposure } : undefined}/>
       </Fragment>)

@@ -612,10 +612,10 @@ function ExplorationPanel({
           {turns.map((turn) => (
             <article key={turn.id}>
               <h3 className="conversation-reader">{turn.question}</h3>
-              <Speaker/>
+              <Speaker mode=""/>
               <AnswerContent turn={turn} linkTo={contentHref} paragraphClass="exploration-answer"/>
-              <AnswerProcess turn={turn}/>
-              <CitedWebPages turn={turn}/>
+              {turn.status !== 'completed' && <AnswerProcess turn={turn}/>}
+
               <OutcomeAction turn={turn} locked={busy || Boolean(running || attempt)}
                 onRetry={() => retry(turn)}/>
               {turn.status === 'interrupted' && <p className="exploration-meta">已停止</p>}
@@ -627,15 +627,15 @@ function ExplorationPanel({
                       disabled={busy || Boolean(running || attempt)} onClick={() => sendQuestion(question, currentPosition)}>{question}</button>)}
                   </div>
                 </nav>}
-              {!!turn.research?.length && <details className="exploration-research"><summary>看这次的出处</summary>
-                <ResearchPanel turn={turn} linkTo={contentHref}/>
-              </details>}
               {turn.status === 'interrupted' && !running && !attempt && (
                 <button disabled={busy} type="button" onClick={() => retry(turn)}>再问一次</button>
               )}
-              {(!turn.streamVersion || turn.status !== 'running') && turn.cards?.some(card => card.kind !== 'web') && <details className="conversation-sources">
-                <summary>查看相关原文</summary><ul className="exploration-cards">
-                {turn.cards.filter(card => card.kind !== 'web').map((card) => {
+              {(!turn.streamVersion || turn.status !== 'running') && Boolean(turn.cards?.length || turn.research?.length) && <details className="conversation-sources">
+                <summary>回看线索</summary>
+                {!!turn.research?.length && <ResearchPanel turn={turn} linkTo={contentHref}/>}
+                <CitedWebPages turn={turn}/>
+                <ul className="exploration-cards">
+                {turn.cards?.filter(card => card.kind !== 'web').map((card) => {
                   const href = contentHref(card.href)
                   return (
                     <li key={card.id}>

@@ -180,10 +180,10 @@ export function topicGroups(world: WorldOverview, kind: ExplorationContextKind, 
   const line = whole && world.storylines.find(l => l.title && l.chapters.length && l.chapters.every(c => chaptersInScope.has(c.slug)))?.title
   const first = people[0], second = people[1]
   const templates: Record<Dimension[0], (string | undefined | false)[]> = {
-    intro: [whole && title && `没看过《${title}》，能不剧透地介绍一下吗？`, `${focus}主要讲什么？`, '从谁的视角理解这段故事比较容易？', '第一次看，可以先了解哪些背景？'],
-    people: [first && `${first.name}是个怎样的人？`, second && `${second.name}和${first.name}是什么关系？`, ...people.slice(1, 4).map(p => `可以介绍一下${p.name}吗？`), '谁的选择最值得留意？', '怎样从台词理解人物的动机？', '人物之间的关系该怎么梳理？'],
+    intro: [whole && title && `没看过《${title}》，能不剧透地介绍一下吗？`, `${focus}主要讲什么？`, '跟着谁看最有意思？', '第一次看，可以先了解哪些背景？'],
+    people: [first && `${first.name}是个怎样的人？`, second && `${second.name}和${first.name}是什么关系？`, ...people.slice(1, 4).map(p => `可以介绍一下${p.name}吗？`), '谁最让你意外？', '谁嘴上说一套，做的又是另一套？', '哪两个人凑在一起最有意思？'],
     plot: [line && `“${line}”这条故事线是怎样展开的？`, kind !== 'scene' && episode && `${episode}在主线里起什么作用？`, scenes[0]?.title && `“${scenes[0].title}”这场戏怎样推动剧情？`, `${focus}的关键转折在哪里？`, '有哪些前因后果值得连起来看？', '能按事情发生的顺序梳理一遍吗？'],
-    details: [`${focus}有哪些值得留意的伏笔？`, '哪些台词值得回头再听一次？', '第一次看时容易漏掉哪些细节？'],
+    details: [`${focus}哪个细节最像伏笔？`, '哪句话回头一听，味道就变了？', '有没有我一眨眼就漏掉的细节？'],
     setting: [place && `${place}是个怎样的地方？`, '理解这段故事需要知道哪些背景？', '人物的生活受哪些规矩影响？', '故事发生在怎样的时代？'],
     production: [title && `《${title}》的导演是谁？`, '有哪些声优参与了配音？', '这部动画的音乐由谁负责？', '这部作品有原著吗？'],
     fan: fans[0] ? [`和${fans[0].name}来一段同人对话`, `请用${fans[0].name}的口吻写一段同人独白`, `以初次见到${fans[0].name}为题，写一段同人对话`] : [],

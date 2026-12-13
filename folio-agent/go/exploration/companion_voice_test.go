@@ -99,3 +99,14 @@ func TestInlineFollowUpsNeverReachPreview(t *testing.T) {
 		}
 	}
 }
+
+func TestCasualForeshadowingPrompt(t *testing.T) {
+	for _, q := range []string{"这部作品有哪些值得留意的伏笔？", "伏線", "foreshadowing"} {
+		if !strings.Contains(narrativeInstructions(q), "还没揭晓") {
+			t.Errorf("lost spoiler boundary for %s", q)
+		}
+	}
+	if narrativeInstructions("猫猫也太可爱了吧") != "" {
+		t.Fatal("casual reactions should not request literary analysis")
+	}
+}
