@@ -22,10 +22,10 @@ pg_dump 与逐表计数使用同一导出快照。任务写入独立快照卷，
 ### 部署采集器
 
 1. 在业务节点应用迁移 `047.sql` 至 `049.sql`，创建普通登录角色 `folio_backup_report`，使用独立随机密码并应用 [回执表授权](report-grants.psql)。将同一密码保存在命名空间 Secret `backup-report-login` 的 `password` 字段。备份读取与回执写入使用各自凭据。
-2. 在仓库根目录构建节点架构对应的二进制，把二进制和 [Dockerfile](Reporter.Dockerfile) 复制到节点上的独立构建目录。当前节点为 linux/amd64。
+2. 在 `folio-knowledge/` 构建节点架构对应的二进制，把二进制和 [Dockerfile](Reporter.Dockerfile) 复制到节点上的独立构建目录。当前节点为 linux/amd64。
 
    ```sh
-   CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go -C apps/sync build -trimpath -o /tmp/backup-report ./cmd/backup-report
+   CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go -C apps/admin build -trimpath -o /tmp/backup-report ./cmd/backup-report
    ```
 
 3. 在节点构建目录制作镜像并导入 K3s。改版时同步更新镜像标签与 [CronJob](reporter.yaml) 的 image 字段。

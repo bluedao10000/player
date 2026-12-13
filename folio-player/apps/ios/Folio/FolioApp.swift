@@ -11,6 +11,7 @@ struct FolioApp: App {
   @State private var catalog: ContentLoad<Catalog> = .loading
   @State private var catalogAttempt = 0
   @State private var catalogRequest: Task<Catalog, Error>?
+  @State private var latestUpdates = LatestUpdates()
   @Environment(\.scenePhase) private var phase
 
   var body: some SwiftUI.Scene {
@@ -19,7 +20,10 @@ struct FolioApp: App {
         ForEach(FolioTab.allCases, id: \.self) { section in
           NavigationStack(path: path(for: section)) {
             root(section)
-              .navigationDestination(for: Page.self) { Destination(page: $0).toolbar(.visible, for: .navigationBar) }
+              .navigationDestination(for: Page.self) { page in
+                Destination(page: page, onRecommendationChanged: { latestUpdates.invalidate() })
+                  .toolbar(.visible, for: .navigationBar)
+              }
               .navigationDestination(for: CatalogRoute.self) { _ in ReaderWebPage() }
           }
           .tabItem { Label(section.title, systemImage: section.icon) }
@@ -59,7 +63,8 @@ struct FolioApp: App {
   @ViewBuilder private func root(_ section: FolioTab) -> some View {
     switch section {
     case .discover:
-      DiscoverHome(catalog: catalog, isSelected: tab == .discover, retryCatalog: retryCatalog,
+      DiscoverHome(catalog: catalog, isVisible: tab == .discover && (tabPaths[.discover]?.isEmpty ?? true),
+        latestUpdates: latestUpdates, retryCatalog: retryCatalog,
         refreshCatalog: { await loadCatalog(force: true) }, openDirectory: openDirectory) { page in
         tabPaths[.discover, default: NavigationPath()].append(page)
       }

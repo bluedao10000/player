@@ -45,33 +45,48 @@ func validEpisodeKey(work, chapter string) bool {
 	return worldSlug.MatchString(work) && worldSlug.MatchString(chapter)
 }
 
+var errEpisodeDraftConflict = errors.New("draft revision changed")
+
 func SaveEpisodeDraft(ctx context.Context, db *pgxpool.Pool, work, chapter string, base int64, body EpisodeDraftBody) (EpisodeDraft, error) {
 	draft := EpisodeDraft{Work: work, Chapter: chapter, Body: body}
 	if !validEpisodeKey(work, chapter) || base < 0 {
 		return draft, errors.New("expected work and chapter slugs and a nonnegative draft base revision")
 	}
 	err := pgx.BeginFunc(ctx, db, func(tx pgx.Tx) error {
-		if _, err := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtextextended($1 || '/' || $2, 85212))`, work, chapter); err != nil {
-			return err
-		}
-		var unchanged bool
-		err := tx.QueryRow(ctx, `SELECT revision, updated_at, body=$3::jsonb
-FROM knowledge_episode_drafts WHERE work=$1 AND chapter=$2`, work, chapter, body).Scan(&draft.Revision, &draft.UpdatedAt, &unchanged)
-		if err != nil && !errors.Is(err, pgx.ErrNoRows) {
-			return err
-		}
-		if unchanged && (draft.Revision == base || draft.Revision-1 == base) {
-			return nil
-		}
-		if draft.Revision != base {
-			return fmt.Errorf("draft revision changed: expected %d, current %d", base, draft.Revision)
-		}
-		return tx.QueryRow(ctx, `INSERT INTO knowledge_episode_drafts AS d(work,chapter,revision,body)
+		var err error
+		draft, err = saveEpisodeDraft(ctx, tx, work, chapter, base, body, true)
+		return err
+	})
+	return draft, err
+}
+
+func saveEpisodeDraft(ctx context.Context, tx pgx.Tx, work, chapter string, base int64, body EpisodeDraftBody, allowPrevious bool) (EpisodeDraft, error) {
+	draft := EpisodeDraft{Work: work, Chapter: chapter, Body: body}
+	if err := lockEpisodeDraft(ctx, tx, work, chapter); err != nil {
+		return draft, err
+	}
+	var unchanged bool
+	err := tx.QueryRow(ctx, `SELECT revision, updated_at, body=$3::jsonb
+FROM knowledge_episode_drafts WHERE work=$1 AND chapter=$2 FOR UPDATE`, work, chapter, body).Scan(&draft.Revision, &draft.UpdatedAt, &unchanged)
+	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+		return draft, err
+	}
+	if unchanged && (draft.Revision == base || allowPrevious && draft.Revision-1 == base) {
+		return draft, nil
+	}
+	if draft.Revision != base {
+		return draft, fmt.Errorf("%w: expected %d, current %d", errEpisodeDraftConflict, base, draft.Revision)
+	}
+	err = tx.QueryRow(ctx, `INSERT INTO knowledge_episode_drafts AS d(work,chapter,revision,body)
 VALUES ($1,$2,1,$3) ON CONFLICT (work,chapter) DO UPDATE
 SET revision=d.revision+1, body=excluded.body, updated_at=clock_timestamp()
 RETURNING revision, updated_at`, work, chapter, body).Scan(&draft.Revision, &draft.UpdatedAt)
-	})
 	return draft, err
+}
+
+func lockEpisodeDraft(ctx context.Context, tx pgx.Tx, work, chapter string) error {
+	_, err := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtextextended($1 || '/' || $2, 85212))`, work, chapter)
+	return err
 }
 
 func ReadEpisodeDraft(ctx context.Context, db *pgxpool.Pool, work, chapter string) (EpisodeDraft, error) {
@@ -307,82 +322,98 @@ func ReleaseEpisode(ctx context.Context, db *pgxpool.Pool, work, chapter string,
 		return result, errors.New("expected work and chapter slugs and valid release revisions")
 	}
 	err := releaseTransaction(ctx, db, work, func(tx pgx.Tx) error {
-		head, err := scanEpisodeRelease(tx.QueryRow(ctx, `SELECT `+episodeReleaseColumns+`
-FROM knowledge_episode_revisions WHERE work=$1 AND chapter=$2 ORDER BY revision DESC LIMIT 1`, work, chapter))
-		if err != nil && !errors.Is(err, pgx.ErrNoRows) {
-			return err
-		}
-		sameDraft := (head.DraftRevision == nil && draftRevision == 0) ||
-			(head.DraftRevision != nil && *head.DraftRevision == draftRevision)
-		if sameDraft && (head.Revision == base || head.Revision-1 == base) {
-			result = head
-			return nil
-		}
-		if head.Revision != base {
-			return fmt.Errorf("release revision changed: expected %d, current %d", base, head.Revision)
-		}
-
-		var body json.RawMessage
-		var pinned *int64
-		var reading *collectedReading
-		href := head.Href
-		next := base + 1
-		if draftRevision > 0 {
-			draft, err := readEpisodeDraft(ctx, tx, work, chapter)
-			if err != nil {
-				return err
-			}
-			if draft.Revision != draftRevision {
-				return fmt.Errorf("draft revision changed: expected %d, current %d", draftRevision, draft.Revision)
-			}
-			publication, target, collected, err := prepareEpisode(ctx, tx, draft, next)
-			if err != nil {
-				return err
-			}
-			href = target
-			pinned = &draftRevision
-			reading = collected
-			if err := tx.QueryRow(ctx, `SELECT $1::jsonb`, publication).Scan(&body); err != nil {
-				return err
-			}
-			if len(body) > 512<<10 {
-				return errors.New("episode release exceeds the reader service's 512 KiB limit")
-			}
-		}
-
-		result, err = scanEpisodeRelease(tx.QueryRow(ctx, `INSERT INTO knowledge_episode_revisions
-(work,chapter,revision,draft_revision,href,publication,reading) VALUES ($1,$2,$3,$4,$5,$6,$7)
-RETURNING `+episodeReleaseColumns, work, chapter, next, pinned, href, body, reading))
-		if err != nil {
-			return err
-		}
-		snapshot, err := activeContentSnapshot(ctx, tx, work)
-		if errors.Is(err, errContentWorkWithdrawn) && pinned == nil {
-			return nil
-		}
-		if err != nil && !errors.Is(err, pgx.ErrNoRows) {
-			return err
-		}
-		switch {
-		case errors.Is(err, pgx.ErrNoRows), reading != nil, head.Reading != nil,
-			pinned != nil && snapshot.Pages["chapter/"+chapter] == nil:
-			snapshot, err = sourceContentSnapshot(ctx, tx, work)
-			if err != nil {
-				return err
-			}
-		case pinned == nil:
-			delete(snapshot.Pages, "roleplay/"+chapter)
-		default:
-			snapshot.Pages["roleplay/"+chapter] = body
-		}
-		if pinned != nil && snapshot.Pages["chapter/"+chapter] == nil {
-			return fmt.Errorf("chapter %q is missing from the reader snapshot", chapter)
-		}
-		_, err = writeContentSnapshot(ctx, tx, work, snapshot)
+		var err error
+		result, err = releaseEpisode(ctx, tx, work, chapter, base, draftRevision, nil)
 		return err
 	})
 	if err != nil {
 		return EpisodeRelease{}, err
 	}
 	return result, nil
+}
+
+type episodeReleaseSource struct {
+	URL       string
+	FetchedAt time.Time
+}
+
+func releaseEpisode(ctx context.Context, tx pgx.Tx, work, chapter string, base, draftRevision int64, readingOverride *episodeReleaseSource) (EpisodeRelease, error) {
+	var result EpisodeRelease
+	head, err := scanEpisodeRelease(tx.QueryRow(ctx, `SELECT `+episodeReleaseColumns+`
+FROM knowledge_episode_revisions WHERE work=$1 AND chapter=$2 ORDER BY revision DESC LIMIT 1`, work, chapter))
+	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+		return result, err
+	}
+	sameDraft := (head.DraftRevision == nil && draftRevision == 0) ||
+		(head.DraftRevision != nil && *head.DraftRevision == draftRevision)
+	if sameDraft && (head.Revision == base || head.Revision-1 == base) {
+		return head, nil
+	}
+	if head.Revision != base {
+		return result, fmt.Errorf("release revision changed: expected %d, current %d", base, head.Revision)
+	}
+
+	var body json.RawMessage
+	var pinned *int64
+	var reading *collectedReading
+	href := head.Href
+	next := base + 1
+	if draftRevision > 0 {
+		draft, err := readEpisodeDraft(ctx, tx, work, chapter)
+		if err != nil {
+			return result, err
+		}
+		if draft.Revision != draftRevision {
+			return result, fmt.Errorf("draft revision changed: expected %d, current %d", draftRevision, draft.Revision)
+		}
+		publication, target, collected, err := prepareEpisode(ctx, tx, draft, next)
+		if err != nil {
+			return result, err
+		}
+		if readingOverride != nil && collected != nil {
+			collected.SourceURL = readingOverride.URL
+			collected.SourceFetchedAt = readingOverride.FetchedAt
+		}
+		href = target
+		pinned = &draftRevision
+		reading = collected
+		if err := tx.QueryRow(ctx, `SELECT $1::jsonb`, publication).Scan(&body); err != nil {
+			return result, err
+		}
+		if len(body) > 512<<10 {
+			return result, errors.New("episode release exceeds the reader service's 512 KiB limit")
+		}
+	}
+
+	result, err = scanEpisodeRelease(tx.QueryRow(ctx, `INSERT INTO knowledge_episode_revisions
+(work,chapter,revision,draft_revision,href,publication,reading) VALUES ($1,$2,$3,$4,$5,$6,$7)
+ON CONFLICT (work,chapter,revision) DO NOTHING
+RETURNING `+episodeReleaseColumns, work, chapter, next, pinned, href, body, reading))
+	if err != nil {
+		return result, err
+	}
+	snapshot, err := activeContentSnapshot(ctx, tx, work)
+	if errors.Is(err, errContentWorkWithdrawn) && pinned == nil {
+		return result, nil
+	}
+	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+		return result, err
+	}
+	switch {
+	case errors.Is(err, pgx.ErrNoRows), reading != nil, head.Reading != nil,
+		pinned != nil && snapshot.Pages["chapter/"+chapter] == nil:
+		snapshot, err = sourceContentSnapshot(ctx, tx, work)
+		if err != nil {
+			return result, err
+		}
+	case pinned == nil:
+		delete(snapshot.Pages, "roleplay/"+chapter)
+	default:
+		snapshot.Pages["roleplay/"+chapter] = body
+	}
+	if pinned != nil && snapshot.Pages["chapter/"+chapter] == nil {
+		return result, fmt.Errorf("chapter %q is missing from the reader snapshot", chapter)
+	}
+	_, err = writeContentSnapshot(ctx, tx, work, snapshot)
+	return result, err
 }

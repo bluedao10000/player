@@ -18,6 +18,67 @@
 
 .folio-agent-copy { max-width: 42rem; }
 
+.folio-agent[data-latest] h1 { overflow-wrap: anywhere; }
+.folio-agent[data-latest] h1 span {
+  margin-block: .3em .35em;
+  font: 600 clamp(19px, 2.4vw, 32px)/1.2 var(--display, serif);
+  letter-spacing: 0;
+}
+
+.folio-agent-cover {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 29%;
+}
+.folio-agent-cover img,
+.folio-latest-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.folio-agent-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #15182c, #15182cc9 35%, #15182c33 90%);
+}
+
+.folio-latest { margin-top: clamp(24px, 4vw, 42px); }
+.folio-latest h2 { margin: 0 0 14px; }
+.folio-latest-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(145px, 43vw, 210px);
+  gap: 12px;
+  overflow-x: auto;
+  padding: 2px 2px 12px;
+  margin: 0;
+  list-style: none;
+  scroll-snap-type: x proximity;
+}
+.folio-latest-list li { scroll-snap-align: start; }
+.folio-latest-card {
+  display: grid;
+  gap: 5px;
+  padding: 8px 8px 11px;
+  height: 100%;
+  border: 1px solid #47425b;
+  border-radius: 13px;
+  color: inherit;
+  text-decoration: none;
+}
+.folio-latest-card:is(:hover, :focus-visible) { border-color: #ffd6bd; }
+.folio-latest-card :is(strong, span) { padding-inline: 4px; }
+.folio-latest-card strong { overflow-wrap: anywhere; }
+.folio-latest-card span { font-size: .83rem; opacity: .8; }
+.folio-latest-cover {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  background: radial-gradient(ellipse at bottom right, #68465c, #24203b 76%);
+}
+
 .folio-agent .folio-agent-label {
   margin: 0 0 20px;
   display: flex;
@@ -136,4 +197,6 @@
   .folio-agent .folio-agent-context { margin-top: 16px; }
   .folio-agent-art { inset: 0 -100px 0 36%; opacity: 0.38; }
   .folio-agent-art::before, .folio-agent-art::after { width: 90%; }
+  .folio-agent-cover { inset-inline-start: 15%; }
+  .folio-agent-cover::after { background: linear-gradient(90deg, #15182c, #15182cc4 48%, #15182c66); }
 }

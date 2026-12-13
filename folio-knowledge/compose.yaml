@@ -1,11 +1,22 @@
 name: folio-knowledge
-x-database: &database
-  DATABASE_URL: postgresql:///?sslmode=disable
-  PGHOST: postgres
-  PGUSER: knowledge
-  PGDATABASE: story_knowledge
-  PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
-  KNOWLEDGE_ARCHIVE_DIR: /var/lib/knowledge/archive
+x-build: &build
+  context: .
+  additional_contexts:
+    shared_agent: ../folio-agent/go
+x-admin: &admin
+  build:
+    <<: *build
+    target: admin
+  image: ${FOLIO_KNOWLEDGE_ADMIN_IMAGE:-folio-knowledge-admin:0.1.0}
+  environment:
+    DATABASE_URL: ${KNOWLEDGE_MIGRATE_DATABASE_URL:-postgresql:///?sslmode=disable}
+    PGHOST: postgres
+    PGUSER: knowledge
+    PGDATABASE: story_knowledge
+    PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    KNOWLEDGE_ARCHIVE_DIR: /var/lib/knowledge/archive
+  depends_on:
+    postgres: {condition: service_healthy}
 services:
   postgres:
     image: postgres:17-alpine
@@ -15,65 +26,44 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes: [data:/var/lib/postgresql/data]
     healthcheck:
-      test: ["CMD-SHELL","pg_isready -U knowledge -d story_knowledge"]
+      test: ["CMD","pg_isready","-U","knowledge","-d","story_knowledge"]
       interval: 5s
       timeout: 3s
       retries: 20
-  sync:
-    build:
-      context: .
-      dockerfile: apps/sync/Dockerfile
-      additional_contexts:
-        shared_agent: ../folio-agent/go
-    image: ${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}
-    environment:
-      <<: *database
-      OPS_NODE_NAME: knowledge
-      FOLIO_FOLLOW_SUBJECTS: ${FOLIO_FOLLOW_SUBJECTS:-}
+  migrate:
+    <<: *admin
+    command: [knowledge, migrate]
+  admin:
+    <<: *admin
+    profiles: [admin]
     volumes:
       - archive:/var/lib/knowledge/archive
       - ${KNOWLEDGE_EXPORT_DIR:-./.local/releases}:/exports
-    depends_on:
-      postgres: {condition: service_healthy}
   content:
-    image: ${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}
-    command: [knowledge-content]
+    build:
+      <<: *build
+      target: content
+    image: ${FOLIO_KNOWLEDGE_CONTENT_IMAGE:-folio-knowledge-content:0.1.0}
     environment:
-      <<: *database
-      CONTENT_DATABASE_URL: ${CONTENT_DATABASE_URL:-postgresql:///?sslmode=disable}
+      CONTENT_DATABASE_URL: ${CONTENT_DATABASE_URL:-}
       CONTENT_ROLEPLAY_TOKEN: ${CONTENT_ROLEPLAY_TOKEN:-}
       CONTENT_LISTEN: 0.0.0.0:4324
     ports: ["127.0.0.1:4324:4324"]
     depends_on:
-      postgres: {condition: service_healthy}
-  legacy-sync:
-    profiles: [legacy-production]
-    image: ${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}
-    command: [knowledge-sync, -legacy]
-    environment:
-      <<: *database
-      OPS_NODE_NAME: legacy-producer
-      KNOWLEDGE_RESEARCH_URL: http://agent:4312
-      EPISODE_BUDGET_BIND: 0.0.0.0:14328
-    volumes:
-      - archive:/var/lib/knowledge/archive
-      - ${KNOWLEDGE_EXPORT_DIR:-./.local/releases}:/exports
-    depends_on:
-      postgres: {condition: service_healthy}
-  agent:
-    profiles: [legacy-production]
-    image: ${FOLIO_AGENT_IMAGE:-folio-agent:0.1.0}
-    environment:
-      FOLIO_AGENT_PROFILE: producer
-      AGENT_HOST: 0.0.0.0
-      AGENT_DB_PATH: /state/agent.sqlite
-      EPISODE_BUDGET_URL: http://legacy-sync:14328
+      migrate: {condition: service_completed_successfully}
+  ops:
+    profiles: [ops]
+    build:
+      <<: *build
+      target: ops
+    image: ${FOLIO_KNOWLEDGE_OPS_IMAGE:-folio-knowledge-ops:0.1.0}
+    network_mode: host
+    read_only: true
     env_file:
-      - path: .agent.env
+      - path: ${KNOWLEDGE_OPS_ENV_FILE:-.ops.env}
         required: false
-    volumes: [agent-state:/state, media:/media]
+    environment:
+      KNOWLEDGE_OPS_LISTEN: 127.0.0.1:4325
 volumes:
   data:
   archive:
-  agent-state:
-  media:

@@ -29,19 +29,24 @@ function parseUpdates(input: unknown): WeeklyUpdate[] | null {
   const items: unknown[] = input.items
   const updates = new Map<string, WeeklyUpdate>()
   for (const item of items) {
-    if (!item || typeof item !== 'object' || !('work' in item) || !('chapter' in item) ||
-        !('workName' in item) || !('episode' in item) || !('status' in item) ||
-        typeof item.work !== 'string' || !slug.test(item.work) ||
-        typeof item.chapter !== 'string' || !slug.test(item.chapter) ||
-        typeof item.workName !== 'string' || !item.workName.trim() ||
-        typeof item.episode !== 'number' || !Number.isSafeInteger(item.episode) || item.episode < 1 ||
-        item.status !== 'aired' && item.status !== 'scheduled') continue
-    const { work, chapter, workName, episode, status } = item
-    const airedAt = 'airedAt' in item && typeof item.airedAt === 'string' && Number.isFinite(Date.parse(item.airedAt))
-      ? item.airedAt : undefined
-    updates.set(episodeKey({ work, chapter }), { work, chapter, workName, episode, status, airedAt })
+    const update = parseWeeklyUpdate(item)
+    if (update) updates.set(episodeKey(update), update)
   }
   return [...updates.values()]
+}
+
+export function parseWeeklyUpdate(item: unknown): WeeklyUpdate | undefined {
+  if (!item || typeof item !== 'object' || !('work' in item) || !('chapter' in item) ||
+      !('workName' in item) || !('episode' in item) || !('status' in item) ||
+      typeof item.work !== 'string' || !slug.test(item.work) ||
+      typeof item.chapter !== 'string' || !slug.test(item.chapter) ||
+      typeof item.workName !== 'string' || !item.workName.trim() ||
+      typeof item.episode !== 'number' || !Number.isSafeInteger(item.episode) || item.episode < 1 ||
+      item.status !== 'aired' && item.status !== 'scheduled') return
+  const { work, chapter, workName, episode, status } = item
+  const airedAt = 'airedAt' in item && typeof item.airedAt === 'string' && Number.isFinite(Date.parse(item.airedAt))
+    ? item.airedAt : undefined
+  return { work, chapter, workName, episode, status, airedAt }
 }
 
 export async function weeklyUpdates(region: 'cn' | 'global', origin?: string) {

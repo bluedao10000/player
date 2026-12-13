@@ -1,4 +1,4 @@
-"""Integration exercise on a new, local Unix-socket-only PostgreSQL cluster."""
+"""Integration exercise on a new local PostgreSQL cluster."""
 import copy
 import hashlib
 import json
@@ -14,8 +14,6 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 from datetime import datetime,timedelta,timezone
 from http.client import HTTPConnection
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from threading import Thread
 from uuid import uuid4
 
 root=Path(__file__).resolve().parents[2]
@@ -63,18 +61,22 @@ def main():
     with tempfile.TemporaryDirectory(prefix='folio-episode-',dir='/tmp') as tmp, ExitStack() as stack:
         d=Path(tmp); env={k:v for k,v in os.environ.items() if k in ('HOME','PATH','TMPDIR','LANG','GOCACHE','GOPATH')}
         run(['initdb','-U','postgres','-A','trust','--no-locale','-E','UTF8','-D',d/'pg'],env)
-        run(['pg_ctl','-D',d/'pg','-l',d/'pg.log','-o',f"-h '' -k {d}",'-w','start'],env)
+        tcp='--tcp' in sys.argv
+        pg_port=port() if tcp else 5432
+        pg_host='127.0.0.1' if tcp else str(d)
+        pg_opts=f"-h {pg_host} -p {pg_port} -k ''" if tcp else f"-h '' -k {d}"
+        run(['pg_ctl','-D',d/'pg','-l',d/'pg.log','-o',pg_opts,'-w','start'],env)
         stack.callback(run,['pg_ctl','-D',d/'pg','-m','fast','-w','stop'],env)
-        def dsn(n,user='postgres'): return f'postgresql://{user}@/{n}?host={d}&sslmode=disable'
+        def dsn(n,user='postgres'): return f'postgresql://{user}@/{n}?host={pg_host}&port={pg_port}&sslmode=disable'
         def sql(n,cmd): return run(['psql','-XAt','-v','ON_ERROR_STOP=1',dsn(n),'-c',cmd],env)
-        for name in ('knowledge','cn','global'):run(['createdb','-h',d,'-U','postgres',name],env)
-        for name,proj,cmd in [('admin',knowledge/'apps/sync','knowledge'),('sync',knowledge/'apps/sync','sync'),
+        for name in ('knowledge','cn','global'):run(['createdb','-h',pg_host,'-p',str(pg_port),'-U','postgres',name],env)
+        for name,proj,cmd in [('admin',knowledge/'apps/admin','knowledge'),('ops',knowledge/'apps/api','knowledge-ops'),
                               ('editor',knowledge/'apps/api','knowledge-content'),('cn',root/'folio-player/apps/api','api'),
                               ('global',root/'folio-global-reader/apps/api','api')]:build(proj,cmd,d/name)
-        write={**env,'DATABASE_URL':dsn('knowledge'),'CONTENT_PUBLISH_DATABASE_URL':dsn('knowledge'),'KNOWLEDGE_ARCHIVE_DIR':str(d/'archive'),'OPS_NODE_NAME':'isolated'}
+        write={**env,'DATABASE_URL':dsn('knowledge'),'CONTENT_PUBLISH_DATABASE_URL':dsn('knowledge'),'KNOWLEDGE_ARCHIVE_DIR':str(d/'archive')}
         run([d/'admin','migrate'],write)
         sql('knowledge',"UPDATE knowledge_sources SET type='world-original' WHERE name='bebop-tv-guide'")
-        run([d/'sync','-legacy','-once','-source','bebop-tv-guide'],write)
+        run([d/'admin','source-import','bebop-tv-guide'],write)
         def edit(*args,stdin=None):return json.loads(run([d/'editor',*args],write,stdin))
         manuscript=json.loads(fixture.read_text()); manuscript['regions']={region:datetime.now(timezone.utc).isoformat() for region in ('cn','global')}
         assert edit('draft-save',work,chapter,'0','-',stdin=json.dumps(manuscript))==edit('draft-show',work,chapter)
@@ -117,7 +119,12 @@ def main():
             expect(p,follows,409,headers=mismatch)
             expect(p,path+'/guess',401)
             expect(p,path+'/guess',403,headers=headers)
-            status=expect(p,path+'/status'); assert {'episode','status'} <= set(status) <= {'episode','status','title'}
+            status=expect(p,path+'/status')
+            status_keys={'episode','status','title'}
+            if market=='cn':
+                status_keys.add('revision')
+                assert status['revision']==1
+            assert {'episode','status'} <= set(status) <= status_keys,status
             unseen=expect(p,path,headers=headers); assert not unseen.get('entries') and not unseen.get('editorial')
             watched=expect(p,path+'/confirm',body={'watched':True},headers=headers)
             assert watched['editorial']['predictions'] and watched['revision']==1
@@ -182,36 +189,63 @@ def main():
         expect(content,f'/api/v1/knowledge/worlds/{work}/chapters/{chapter}')
         expect(content,material,404,headers={'Authorization':'Bearer '+token})
         assert edit('release-show',work,chapter,'1')['href']==first['href']
-        # A new season entry must reach public pages without legacy catalogue ingestion.
-        class Source(BaseHTTPRequestHandler):
-            def log_message(self,*args):pass
-            def do_GET(self):
-                today=datetime.now(timezone.utc).date().isoformat()
-                if self.path=='/calendar':
-                    payload=[{'weekday':{'id':4},'items':[{'id':123,'type':2,'name':'Local season fixture','air_date':today,'collection':{'doing':4}}]}]
-                elif self.path.startswith('/v0/episodes?'):
-                    payload={'total':2,'data':[{'id':n,'subject_id':123,'type':0,'ep':n,'sort':n,'airdate':today,'name':'upstream hidden title'} for n in (1,2)]}
-                else:
-                    self.send_error(404);return
-                raw=json.dumps(payload).encode()
-                self.send_response(200);self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw)
-        source=ThreadingHTTPServer(('127.0.0.1',0),Source);Thread(target=source.serve_forever,daemon=True).start()
-        try:
-            fetch={**write,'FOLIO_FOLLOW_BANGUMI_URL':f'http://127.0.0.1:{source.server_port}'}
-            cmd=[d/'sync','-once','-source','bangumi','-subject','123']
-            run(cmd,fetch); changes=edit('changes','--external-work-id','123');assert changes['items']
-            run(cmd,fetch); assert edit('changes','--after',str(changes['nextAfter']))['items']==[]
-        finally:source.shutdown();source.server_close()
+        # A season entry reaches the shared content via normalized private ingress and explicit publication.
+        service_port=port()
+        discovery_token, editor_token=secrets.token_hex(32),secrets.token_hex(32)
+        ops_env={**write,'KNOWLEDGE_OPS_LISTEN':f'127.0.0.1:{service_port}',
+                 'KNOWLEDGE_DISCOVERY_TOKEN':discovery_token,'KNOWLEDGE_EDITOR_TOKEN':editor_token}
+        serve(stack,d/'ops',ops_env,d/'ops.log',service_port)
+        discovery_headers={'Authorization':'Bearer '+discovery_token}
+        stamp=(datetime.now(timezone.utc)-timedelta(minutes=1)).isoformat()
+        collected_work={'record_key':'123','external_work_id':'123','region':'JP','kind':'work',
+                        'source_url':'https://bgm.tv/subject/123','payload':{'title':'Local season fixture'}}
+        records=[]
+        for number in (1,2):
+            external=str(12300+number)
+            base={'external_work_id':'123','episode':number,'source_url':f'https://bgm.tv/ep/{external}'}
+            records.extend([
+                {**base,'record_key':external,'region':'JP','kind':'episode',
+                 'payload':{'title':'upstream hidden title','external_episode_id':external}},
+                {**base,'record_key':external+':CN','region':'CN','kind':'schedule',
+                 'payload':{'aired_at':stamp,'status':'aired','external_episode_id':external}},
+            ])
+        batches=[{'source':'bangumi','scope':'calendar','records':[collected_work]},
+                 {'source':'bangumi','scope':'episodes:123','records':records}]
+        ingress='/internal/ops/ingest'
+        for batch in batches:
+            assert expect(service_port,ingress,body=batch,headers=discovery_headers)=={'ok':True}
+        changes=edit('changes','--external-work-id','123')
+        assert changes['items']
+        for batch in batches:
+            assert expect(service_port,ingress,body=batch,headers=discovery_headers)=={'ok':True}
+        assert edit('changes','--after',str(changes['nextAfter']))['items']==[]
         new='harbor-frequency'
-        edit('work-bind',new,'bangumi','123')
+        def editor_operation(operation, body, key=None, status=200):
+            headers={'Authorization':'Bearer '+editor_token}
+            if key:
+                headers.update({'X-Folio-Ops-Email':'editor@example.invalid','Idempotency-Key':key})
+            return expect(service_port,'/internal/ops/'+operation,status,body,headers)
+        assert editor_operation('bind',{'work':new,'externalWorkId':'123','title':'Local season fixture'},'fixture-bind')=={'work':new}
         def series_draft(n):
             body=json.loads((fixtures/'weekly'/new/f'episode-{n}.json').read_text())
             body['regions']={region:datetime.now(timezone.utc).isoformat() for region in services}
+            body['regions']['cn']=stamp
             return body
         def publish_series(n, body):
             ch=f'episode-{n}'
-            edit('draft-save',new,ch,'0','-',stdin=json.dumps(body))
-            return edit('episode-publish',new,ch,'1')
+            episode={'work':new,'chapter':ch}
+            saved=editor_operation('save',{**episode,'draftRevision':0,'body':body},f'fixture-save-{n}')
+            assert saved['draftRevision']==1 and not saved['live']
+            scene=body['scenes'][0]
+            preview=editor_operation('preview',{**episode,'draftRevision':1,'sceneId':scene['id']})
+            assert preview=={'opening':scene['opening'],'introduction':body['reading']['introduction']}
+            expect(content,f'/api/v1/knowledge/worlds/{new}/chapters/{ch}',404)
+            request={**episode,'draftRevision':1,'releaseRevision':0}
+            published=editor_operation('publish',request,f'fixture-publish-{n}')
+            assert published['releaseRevision']==1 and published['live']
+            assert editor_operation('publish',request,f'fixture-publish-{n}')==published
+            assert editor_operation('publish',request,f'stale-publish-{n}',status=409)['error']
+            return edit('release-show',new,ch,'1')
         def series_path(market,n):
             return paths[market].split('/roleplay/')[0]+f'/roleplay/{new}/episode-{n}'
         def verify_publication(n, pub, body):
@@ -229,6 +263,8 @@ def main():
         opening['editorial']['predictions'].append(alternate)
         first_series=publish_series(1,opening)
         verify_publication(1,first_series,opening)
+        run([sys.executable,knowledge/'apps/admin/ops/verify-handoff.py','--approved-change','integration-fixture',
+             '--work',new,'--chapter','episode-1','--revision','1','--ops-port',str(service_port),'--content-port',str(content)],ops_env)
         no_guess={market:create_reader(market,'no-guess@example.invalid') for market in services}
         stale={market:create_reader(market,'stale@example.invalid') for market in services}
         for market,p in services.items():
@@ -263,7 +299,9 @@ def main():
         for market,p in services.items():
             earlier, later=series_path(market,1),series_path(market,2)
             account, other=auths[market],other_auths[market]
-            assert expect(p,later+'/status')=={'episode':2,'title':second_series['publication']['title'],'status':'aired'}
+            expected_status={'episode':2,'title':second_series['publication']['title'],'status':'aired'}
+            if market=='cn':expected_status['revision']=2
+            assert expect(p,later+'/status')==expected_status
             expect(p,later+'/reveal',403,headers=account)
             for signed_in in (account,other,no_guess[market],stale[market]):
                 expect(p,later+'/confirm',body={'watched':True},headers=signed_in)
@@ -282,7 +320,8 @@ def main():
             assert row.get('myNote')==('自己的私密观察' if market=='cn' else None)
             for signed_in in (no_guess[market],stale[market]):
                 assert expect(p,later+'/reveal',headers=signed_in)=={'items':[]}
-        edit('episode-withdraw',new,'episode-2','2')
+        withdrawn_series=editor_operation('withdraw',{'work':new,'chapter':'episode-2','releaseRevision':2},'fixture-withdraw')
+        assert withdrawn_series['releaseRevision']==3 and not withdrawn_series['live']
         for market,p in services.items():
             expect(p,series_path(market,2)+'/reveal',404,headers=auths[market])
             assert expect(p,series_path(market,1)+'/guess',headers=auths[market])['closed'] is True
@@ -308,6 +347,6 @@ def main():
             for table in ('reader_work_follows','reader_episode_guesses','reader_episode_guess_locks'):
                 assert sql(market,f"SELECT count(*) FROM {table} WHERE reader_id='{reader}'").strip()=='0',table
             expect(p,prefix+'/weekly-follows',401,headers=auths[market])
-        print('PASS: local catalogue sync, both public APIs, regional air time, watch confirmation, roleplay revision, withdrawal')
+        print('PASS: local catalogue import, private source ingress and handoff, both public APIs, regional air time, watch confirmation, roleplay revision, withdrawal')
         print('PASS: private follows and guesses, pinned revisions, matched reveals, account/site isolation, deletion')
 if __name__=='__main__':main()

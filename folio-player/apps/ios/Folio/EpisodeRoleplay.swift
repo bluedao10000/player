@@ -36,6 +36,10 @@ struct RoleplayEpisode: Decodable {
   let entries: [Scene]?
   let sessions: [Previous]?
   let editorial: Editorial?
+
+  func matchesLatestRecommendation(revision expected: Int64, requireRevision: Bool = true) -> Bool {
+    status == "aired" && (revision == expected || (!requireRevision && revision == nil))
+  }
 }
 
 struct RoleplayEvidence: Decodable, Identifiable {
@@ -170,11 +174,14 @@ private struct RoleplaySession: Decodable, Identifiable {
 struct EpisodeRoleplayEntry: View {
   let work, chapter: String
   var isolated = false
+  var expectedRevision: Int64? = nil
+  var onRecommendationChanged: @MainActor () -> Void = {}
   @Environment(Shelf.self) private var shelf
 
   var body: some View {
     ChatAccess { draft, session, signIn in
       EpisodeRoleplayPanel(work: work, chapter: chapter, isolated: isolated,
+        expectedRevision: expectedRevision, onRecommendationChanged: onRecommendationChanged,
         signIn: signIn, draft: draft, session: session)
     }.id(shelf.chatLifetime)
   }
@@ -183,6 +190,8 @@ struct EpisodeRoleplayEntry: View {
 private struct EpisodeRoleplayPanel: View {
   let work, chapter: String
   let isolated: Bool
+  let expectedRevision: Int64?
+  let onRecommendationChanged: @MainActor () -> Void
   @Binding var signIn: Bool
   @Environment(Shelf.self) private var shelf
   @Environment(\.dynamicTypeSize) private var textSize
@@ -280,7 +289,8 @@ private struct EpisodeRoleplayPanel: View {
       roleButton("重新加载本集") { reload += 1 }
     } else if isolated {
       if unavailable {
-        Text("这集角色场景暂未开放。").accessibilityIdentifier("roleplay-unavailable")
+        Text(expectedRevision == nil ? "这集角色场景暂未开放。" : "这集的陪聊内容有变动，请返回发现页刷新。")
+          .accessibilityIdentifier("roleplay-unavailable")
       } else {
         ProgressView().accessibilityLabel("正在加载本集")
       }
@@ -532,22 +542,40 @@ private struct EpisodeRoleplayPanel: View {
     defer { if !Task.isCancelled { loading = false } }
     do {
       let status: RoleplayEpisode = try await read(path + "/status")
+      guard acceptRecommendation(status) else { return }
       episode = status
       if status.status == "aired" && shelf.hasChatIdentity {
-        episode = try await read(path)
-        if let session, episode?.sessions?.contains(where: { $0.id == session }) == true {
+        let current: RoleplayEpisode = try await read(path)
+        guard acceptRecommendation(current, requireRevision: current.watched == true) else { return }
+        episode = current
+        if let session, current.sessions?.contains(where: { $0.id == session }) == true {
           chat = try await read(path + "/sessions/" + session)
         }
       }
     } catch is CancellationError {
       return
     } catch AccountError.response(404, _, _) {
-      episode = nil
-      unavailable = true
+      if !Task.isCancelled { markUnavailable() }
     } catch {
       guard !Task.isCancelled else { return }
       statusIssue = "这一集的陪聊内容没加载出来。"
     }
+  }
+
+  private func acceptRecommendation(_ current: RoleplayEpisode, requireRevision: Bool = true) -> Bool {
+    guard let expectedRevision else { return true }
+    guard current.matchesLatestRecommendation(revision: expectedRevision, requireRevision: requireRevision) else {
+      markUnavailable()
+      return false
+    }
+    return true
+  }
+
+  private func markUnavailable() {
+    episode = nil
+    chat = nil
+    unavailable = true
+    if expectedRevision != nil { onRecommendationChanged() }
   }
 
   private func start(_ scene: RoleplayEpisode.Scene, prompt: String) {
@@ -561,8 +589,10 @@ private struct EpisodeRoleplayPanel: View {
 
   private func loadEpisode(confirm: Bool = false) {
     perform {
-      episode = if confirm { try await read(path + "/confirm", ["watched": true]) }
+      let current: RoleplayEpisode = if confirm { try await read(path + "/confirm", ["watched": true]) }
       else { try await read(path) }
+      guard acceptRecommendation(current, requireRevision: confirm || current.watched == true) else { return }
+      episode = current
       chat = nil
       draft = ""
     }
@@ -602,7 +632,10 @@ private struct EpisodeRoleplayPanel: View {
       } catch AccountError.response(_, "turn_in_progress", _) {
         if reader == accountID { issue = "上一句还没回，等一下再发吧。" }
       } catch AccountError.response(404, _, _), AccountError.response(_, "revision_changed", _) {
-        if reader == accountID { issue = "这一幕更新了，重新选一幕聊吧。" }
+        if reader == accountID {
+          if expectedRevision != nil && chat == nil { markUnavailable() }
+          else { issue = "这一幕更新了，重新选一幕聊吧。" }
+        }
       } catch AccountError.response(let status, let code, let message)
         where [401, 402, 429].contains(status) || code == "watch_required" {
         if reader == accountID { issue = message }

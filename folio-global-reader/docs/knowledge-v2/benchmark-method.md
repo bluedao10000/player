@@ -37,7 +37,7 @@ python3 -B evals/story-v2/snapshot.py --from-dir /tmp/story-raw --output /tmp/st
 cmp /tmp/story-public.json evals/story-v2/published.json
 psql -X -v ON_ERROR_STOP=1 "$STORY_LOCAL_PG" -c 'CREATE SCHEMA story_benchmark'
 export DATABASE_URL="${STORY_LOCAL_PG}&search_path=story_benchmark"
-go -C apps/sync build -o /tmp/story-knowledge ./cmd/knowledge
+go -C apps/admin build -o /tmp/story-knowledge ./cmd/knowledge
 /tmp/story-knowledge review list
 python3 -B evals/story-fixture/import.py /tmp/story-raw
 python3 -B evals/story-v2/propose.py --cli /tmp/story-knowledge --output /tmp/story-ids.json

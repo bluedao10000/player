@@ -14,6 +14,7 @@ import (
 
 func worldRoutes(g *gin.RouterGroup, db *pgxpool.Pool) {
 	g.Match([]string{http.MethodGet, http.MethodHead}, "/weekly-updates", weeklyUpdatesRelay())
+	g.Match([]string{http.MethodGet, http.MethodHead}, "/latest-updates", latestUpdatesRelay())
 	if origin := os.Getenv("CONTENT_API_URL"); origin != "" {
 		g = g.Group("", publicContentRelay(origin))
 	}

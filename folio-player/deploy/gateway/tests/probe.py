@@ -99,6 +99,9 @@ with closing(LocalTLS(site, https_port, context=context)) as conn:
 
 # Anonymous weekly data can cross the edge. Unpublished role notes have no gateway route.
 assert https(site, "/api/v1/knowledge/weekly-updates?region=cn")[0] == 200
+assert https(site, "/api/v1/knowledge/latest-updates?region=cn")[0] == 200
+status, _, body = https(site, "/ios-data/v1/latest-updates")
+assert status == 200 and json.loads(body) == {"items": []}
 assert https(site, "/api/v1/knowledge/worlds/tidepost/episodes/night-courier/roleplay")[0] == 404
 progress = {
     "/weekly-follows": {"works": ["tidepost"]},

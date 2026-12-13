@@ -148,20 +148,65 @@ final class DiscoveryCatalogTests: XCTestCase {
             "chapter-1")
     }
 
-    func testAgentPrefersAiredEpisodeThenFeaturedWorkThenCatalog() throws {
+    func testAgentUsesExactLatestEpisodeOrFallsBackToFeaturedWorkAndDirectory() throws {
         let catalog = try catalog()
-        let scheduled = WeeklyEpisode(work: "recent", chapter: "episode-3", workName: "夜航",
-            status: "scheduled", episode: 3, airedAt: nil)
-        let aired = WeeklyEpisode(work: "classic", chapter: "chapter-1", workName: "旧城纪事",
-            status: "aired", episode: 1, airedAt: nil)
-        XCTAssertEqual(HomeAgentEntry(episodes: [scheduled, aired], catalog: catalog).page,
-            .episodeRoleplay("classic", "chapter-1", "旧城纪事"))
-        XCTAssertEqual(HomeAgentEntry(episodes: [aired], catalog: catalog).episodeCompanion,
+        let release = try latestRelease()
+        let entry = HomeAgentEntry(recommendation: release.items.first, catalog: catalog)
+        XCTAssertEqual(entry.page, .episodeRoleplay("classic", "chapter-12", "旧城纪事", expectedRevision: 41))
+        XCTAssertEqual(entry.episodeCompanion,
             .exploration(.init(work: "classic", title: "旧城纪事", edition: "")))
-        XCTAssertNil(HomeAgentEntry(episodes: [scheduled], catalog: catalog).episodeCompanion)
-        XCTAssertEqual(HomeAgentEntry(episodes: [scheduled], catalog: catalog).page,
+        XCTAssertNil(HomeAgentEntry(recommendation: nil, catalog: catalog).episodeCompanion)
+        XCTAssertEqual(HomeAgentEntry(recommendation: nil, catalog: catalog).page,
             .exploration(.init(work: "lead", title: "信号灯", edition: "2026 TV")))
-        XCTAssertNil(HomeAgentEntry(episodes: [scheduled], catalog: nil).page)
+        XCTAssertNil(HomeAgentEntry(recommendation: nil, catalog: nil).page)
+    }
+
+    func testLatestReleasePreservesOrderAndKeepsOnePlayableEpisodePerWork() throws {
+        let release = try latestRelease()
+        XCTAssertEqual(release.items.map(\.id), ["classic/chapter-12", "recent/episode-4"])
+        XCTAssertEqual(release.items.dropFirst().first?.page,
+            .episodeRoleplay("recent", "episode-4", "夜航", expectedRevision: 8))
+        XCTAssertNil(release.items.first?.artwork(in: nil))
+        XCTAssertEqual(release.items.last?.artwork(in: nil),
+            "https://img.codeiy.com/i/12345678-abcd-1234-abcd-123456789012")
+    }
+
+    func testLatestSnapshotExpiresWithoutExtendingOnFailures() throws {
+        let now = ContinuousClock().now
+        let snapshot = LatestEpisodeSnapshot(release: try latestRelease(), fetchedAt: now)
+        XCTAssertTrue(snapshot.isFresh(at: now.advanced(by: .seconds(59))))
+        XCTAssertFalse(snapshot.isFresh(at: now.advanced(by: .seconds(60))))
+    }
+
+    func testLatestRecommendationRequiresCurrentAiredRevision() throws {
+        func episode(_ json: String) throws -> RoleplayEpisode {
+            try JSONDecoder().decode(RoleplayEpisode.self, from: Data(json.utf8))
+        }
+        let opened = try episode(#"{"episode":12,"status":"aired","revision":41}"#)
+        let corrected = try episode(#"{"episode":12,"status":"aired","revision":42}"#)
+        let scheduled = try episode(#"{"episode":12,"status":"scheduled","revision":41}"#)
+        let unwatched = try episode(#"{"episode":12,"status":"aired","watched":false}"#)
+        XCTAssertTrue(opened.matchesLatestRecommendation(revision: 41))
+        XCTAssertFalse(corrected.matchesLatestRecommendation(revision: 41))
+        XCTAssertFalse(scheduled.matchesLatestRecommendation(revision: 41))
+        XCTAssertFalse(unwatched.matchesLatestRecommendation(revision: 41))
+        XCTAssertTrue(unwatched.matchesLatestRecommendation(revision: 41, requireRevision: false))
+    }
+
+    private func latestRelease() throws -> LatestEpisodeRelease {
+        let data = Data(#"""
+            {"items":[
+              {"work":"recent","chapter":"episode-5","workName":"夜航","episode":5,"status":"scheduled","revision":9},
+              {"work":"classic","chapter":"chapter-12","workName":"旧城纪事","episode":12,"status":"aired","revision":41,
+               "href":"/work/classic/chapter/chapter-12","airedAt":"2026-12-05T08:00:00Z","availableAt":"2026-12-12T08:00:00Z",
+               "image":"https://private-r2.example/preview"},
+              {"work":"recent","chapter":"episode-4","workName":"夜航","episode":4,"status":"aired","revision":8,
+               "image":"https://img.codeiy.com/i/12345678-abcd-1234-abcd-123456789012"},
+              {"work":"classic","chapter":"chapter-11","workName":"旧城纪事","episode":11,"status":"aired","revision":70},
+              {"work":"unsafe","chapter":"../draft","workName":"草稿","episode":3,"status":"aired","revision":5}
+            ]}
+            """#.utf8)
+        return try JSONDecoder().decode(LatestEpisodeRelease.self, from: data)
     }
 
     func testWeeklyRefreshChecksAgeAndCrossingAScheduledAirtime() throws {

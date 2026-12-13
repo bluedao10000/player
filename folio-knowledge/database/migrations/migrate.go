@@ -125,6 +125,12 @@ var animeFollowSchema string
 //go:embed 096_collected_editorial.sql
 var collectedEditorialSchema string
 
+//go:embed 097_knowledge_ops_receipts.sql
+var knowledgeOpsReceiptsSchema string
+
+//go:embed 098_latest_episode_updates.sql
+var latestEpisodeUpdatesSchema string
+
 //go:embed upgrade_checks.sql
 var upgradeChecks string
 
@@ -181,6 +187,8 @@ func versions() []migration {
 		migration{"094.sql", executeSQL(episodeEditorialSchema)},
 		migration{"095.sql", executeSQL(animeFollowSchema)},
 		migration{"096.sql", executeSQL(collectedEditorialSchema)},
+		migration{"097.sql", executeSQL(knowledgeOpsReceiptsSchema)},
+		migration{"098.sql", executeSQL(latestEpisodeUpdatesSchema)},
 	)
 }
 

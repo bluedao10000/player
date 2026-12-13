@@ -65,6 +65,7 @@ func Handler(db *pgxpool.Pool, roleplayToken string) http.Handler {
 	register("discovery", discoveryQuery, "")
 	register("sitemap-entries", sitemapQuery, "")
 	mux.HandleFunc("GET "+prefix+"weekly-updates", weeklyUpdates(db, time.Now))
+	mux.HandleFunc("GET "+prefix+"latest-updates", latestUpdates(db, time.Now))
 	register("worlds", homeQuery, "")
 	register("worlds/{work}", pageQuery, "world")
 	register("worlds/{work}/characters/{slug}", pageQuery, "character")

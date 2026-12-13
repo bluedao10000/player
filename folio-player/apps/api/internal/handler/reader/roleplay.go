@@ -191,7 +191,7 @@ func (s service) roleplayStatus(c *gin.Context) {
 		roleplayFailure(c, err)
 		return
 	}
-	status := gin.H{"episode": publication.Episode, "status": scope.publicStatus(publication)}
+	status := gin.H{"episode": publication.Episode, "status": scope.publicStatus(publication), "revision": publication.Revision}
 	if publication.Title != "" {
 		status["title"] = publication.Title
 	}

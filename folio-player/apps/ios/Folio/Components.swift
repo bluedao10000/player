@@ -61,21 +61,18 @@ struct FolioBrand: View {
 struct AgentHero: View {
     let episode: WeeklyEpisode?
     let work: Work?
+    let artwork: String?
     @Environment(\.horizontalSizeClass) private var widthClass
     @Environment(\.dynamicTypeSize) private var textSize
 
     private var workChat: Bool { episode == nil && work != nil }
-    private var context: String? {
-        if let episode { return "《\(episode.workName)》 · 第 \(episode.episode) 集" }
-        return work.map { "《\($0.title)》" }
-    }
     private var summary: String {
         if episode != nil { return "确认看完本集，再选一幕，把想说的话告诉角色。" }
         if workChat { return "没看懂的伏笔、放不下的那一幕，都可以直接问。" }
         return "想聊哪部作品？先去挑一部。"
     }
     private var action: String {
-        if episode != nil { return "选角色聊这集" }
+        if episode != nil { return "和角色聊这集" }
         return workChat ? "打开剧情陪聊" : "浏览作品目录"
     }
 
@@ -87,15 +84,19 @@ struct AgentHero: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 8) {
                 Image(systemName: "sparkle").accessibilityHidden(true)
-                Text(episode != nil ? "本周更新 · 角色对话" : "剧情陪聊")
+                Text(episode != nil ? "最新可聊" : "剧情陪聊")
                     .tracking(1.2)
             }
             .font(.caption.weight(.semibold))
             .foregroundStyle(agentPeach)
             VStack(alignment: .leading, spacing: -2) {
-                Text(episode == nil ? "哪段剧情，" : "看完这一集，")
-                Text(episode == nil ? "还想再聊聊？" : "想问谁一句？")
-                    .foregroundStyle(agentPeach)
+                if let episode {
+                    Text(episode.workName)
+                    Text("第 \(episode.episode) 集").foregroundStyle(agentPeach)
+                } else {
+                    Text("哪段剧情，")
+                    Text("还想再聊聊？").foregroundStyle(agentPeach)
+                }
             }
             .font(editorialTitle(.largeTitle, size: titleSize, dynamicTypeSize: textSize))
             .tracking(-0.7)
@@ -106,8 +107,8 @@ struct AgentHero: View {
                 .font(.subheadline)
                 .foregroundStyle(Color(red: 0.867, green: 0.855, blue: 0.933))
                 .padding(.top, 17)
-            if let context {
-                Text(context)
+            if let work {
+                Text("《\(work.title)》")
                     .font(.footnote.weight(.semibold))
                     .padding(.top, 15)
             }
@@ -129,7 +130,14 @@ struct AgentHero: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .foregroundStyle(starlight)
         .multilineTextAlignment(.leading)
-        .background { AgentSky(wide: regular) }
+        .background {
+            AgentSky(wide: regular)
+            if let artwork {
+                Artwork(path: artwork)
+                LinearGradient(colors: [ink.opacity(0.96), ink.opacity(0.72), ink.opacity(0.5)],
+                               startPoint: .leading, endPoint: .trailing)
+            }
+        }
         .clipShape(shape)
         .overlay { shape.strokeBorder(.white.opacity(0.19), lineWidth: 1).allowsHitTesting(false) }
         .contentShape(shape)

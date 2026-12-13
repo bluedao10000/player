@@ -218,9 +218,12 @@ enum LibraryAPI {
         return origin.appending(path: "reader-auth/companion-legacy-art/" + path.dropFirst(5))
     }
 
-    static func load<T: Decodable>(_ path: String, as: T.Type = T.self) async throws -> T {
+    static func load<T: Decodable>(_ path: String, as: T.Type = T.self,
+                                  cachePolicy: URLRequest.CachePolicy = .useProtocolCachePolicy,
+                                  timeoutInterval: TimeInterval = 60) async throws -> T {
         let url = origin.appending(path: "ios-data/v1/" + path)
-        let (data, response) = try await URLSession.shared.data(from: url)
+        let request = URLRequest(url: url, cachePolicy: cachePolicy, timeoutInterval: timeoutInterval)
+        let (data, response) = try await URLSession.shared.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
         return try JSONDecoder().decode(T.self, from: data)
     }
@@ -228,7 +231,7 @@ enum LibraryAPI {
 
 enum Page: Hashable {
     case exploration(ExplorationContext)
-    case episodeRoleplay(String, String, String)
+    case episodeRoleplay(String, String, String, expectedRevision: Int64? = nil)
     case world(String, String? = nil)
     case person(String, String, String? = nil)
     case chapter(String, String, String? = nil, String? = nil)

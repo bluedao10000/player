@@ -1,23 +1,27 @@
-# 在 Codex 编辑和发布一集
+# 编辑、发布与共享内容接口
 
 ## 四项职责
 
 | 谁在操作 | 可写入的位置 | 谁能看见 |
 | --- | --- | --- |
-| sync | 来源抓取记录及变化 | 编辑。抓取成功不会发布任何正文 |
-| 编辑通过 Codex 调用 `knowledge-content` | 知识库的草稿和发布修订 | 草稿只供编辑取回或试演 |
+| Folio Ops 采集 | 通过 `knowledge-ops` 写入来源及变化 | 有权限的运营可以在任务中核对来源 |
+| Folio Ops 编辑 | 通过 `knowledge-ops` 保存草稿、试演和发布 | 草稿只供编辑取回或试演 |
 | 共享内容服务 | 只读。通过独立数据库凭据读取发布数据 | 两站共用公开正文。角色演出材料仅交给带服务令牌的业务 API |
 | 国内和海外业务 API | 各自的站内库 | 会话绑定本站读者、作品分集、角色场景和内容修订。账户、订单和对话不跨站 |
 
 ## 更新来源
 
-`knowledge-sync -once` 抓取当次资料，常驻模式每 30 分钟执行。可用 `FOLIO_FOLLOW_SUBJECTS` 指定要追踪的 Bangumi subject ID。`knowledge-content changes --after ID` 支持分页，可按 RFC3339 时间或作品过滤。相同内容不重复生成变化，来源冲突分别保留。遇到抓取故障，先查看来源最后成功时间。旧制作任务需要显式使用 `-legacy` 或现有制作专用命令。
+Ops 获取现有目录、映射、可用分集及发布修订，从 Bangumi 和 bangumi-data 收集资料。私有接口提交归一化来源批次，重复内容复用已有记录。排查可在 Ops 查看最近一次成功、未绑定作品和缺集。使用管理 CLI 的 `knowledge-content changes --after ID` 按变化游标查询，也可按 RFC3339 时间或作品过滤。
 
-如果抓到的作品或新一集尚未进入旧目录，先按[采集条目编辑发行](采集条目编辑发行.md)绑定来源、准备阅读正文，再发第一版。
+对于待收录作品或之前缺失的旧集，先核实外部条目、分集和国内播出，再编辑与发布。[新番首次发行](采集条目编辑发行.md)
+
+## 私有接口
+
+`knowledge-ops` 在单独进程提供 `POST /internal/ops/{operation}`，接收 JSON 和 Bearer 令牌。采集令牌只允许 `inventory` 和 `ingest`。编辑令牌用于 `bind`、`state`、`save`、`preview`、`publish`、`withdraw`。编辑写操作另传 `X-Folio-Ops-Email` 和 `Idempotency-Key`，更正及撤回使用当前发布修订。Ops 的浏览器请求先进入其业务 API，由服务端访问知识底座。公开内容进程只提供读接口。[部署与切换](Ops切换与采集下线.md)
 
 ## 编辑一集
 
-从 `folio-knowledge/apps/api` 运行 `go build -o /tmp/knowledge-content ./cmd/knowledge-content`，也可以使用工程镜像内同名命令。把编辑库连接放在私有环境变量 `CONTENT_PUBLISH_DATABASE_URL`。Codex 只需调用命令，编辑无需再登录网页。以下以《星际牛仔》第一集为例，修订号从命令输出读取。
+日常从 Ops 的待办认领、编辑、试演并确认发布。人工维护时可从 `folio-knowledge/apps/api` 运行 `go build -o /tmp/knowledge-content ./cmd/knowledge-content`，或用管理镜像内同名命令。把编辑库连接放在私有环境变量 `CONTENT_PUBLISH_DATABASE_URL`。以下以《星际牛仔》第一集为例，修订号从命令输出读取。
 
 ```sh
 tool=/tmp/knowledge-content
@@ -44,7 +48,7 @@ chapter=asteroid-blues
 
 ## 复现双站验收
 
-本地安装 Go 和 PostgreSQL 17，将 `initdb`、`pg_ctl`、`createdb` 和 `psql` 加入 PATH。在仓库根目录执行下列命令。脚本创建、关闭并清理自己的临时集群，无需提供线上凭据。它验证匿名周更、分地区播出、两站独立登录、观看与已聊标记、追番、精确匹配修订和选项的私有揭晓、撤回、删号清理，以及分集 API 的本机 p95。还会检查更正后旧会话拒绝生成和撤回后保留的旧章节链接。在两站分别运行 `npm run build:reader-api -w @anime/web` 构建 Node 读者服务后，可追加 `--web` 验证真实 HTML 服务。
+本地安装 Go 和 PostgreSQL 17，将 `initdb`、`pg_ctl`、`createdb` 和 `psql` 加入 PATH。在仓库根目录执行下列命令。脚本创建、关闭并清理自己的临时集群，无需提供线上凭据。它验证私有来源导入、令牌隔离、公开发布修订、匿名周更、分地区播出、两站独立登录、观看与已聊标记、追番、精确匹配修订和选项的私有揭晓、撤回、删号清理，以及分集 API 的本机 p95。还会检查更正后旧会话拒绝生成和撤回后保留的旧章节链接。在两站分别运行 `npm run build:reader-api -w @anime/web` 构建 Node 读者服务后，可追加 `--web` 验证真实 HTML 服务。执行环境限制 Unix socket 时，追加 `--tcp` 使用动态分配的本机回环端口。
 
 ```sh
 python3 folio-knowledge/tests/episode_workflow.py

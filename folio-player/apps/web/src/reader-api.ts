@@ -40,7 +40,7 @@ async function dispatch(request: ServerRequest): Promise<Response> {
       ? iosAccountRequest(request, pathname.slice('/ios-account/'.length), request.ip)
       : allowed('GET, POST')
   if (pathname.startsWith('/ios-data/'))
-    return read ? iosReaderResponse(pathname.slice('/ios-data/'.length)) : allowed('GET, HEAD')
+    return read ? iosReaderResponse(pathname.slice('/ios-data/'.length), request) : allowed('GET, HEAD')
   return new Response(null, { status: 404 })
 }
 
