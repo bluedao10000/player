@@ -11,7 +11,8 @@ def check(site: Path, domain: str):
     if b'folio.example' in content or b'folio\\.example' in content:
         raise ValueError('Placeholder host in reader bundle. Run deploy/prepare-site.py before building.')
     for host in ('img', 'media', 'www'):
-        if f'https://{host}.{domain}/'.encode() not in content and f'https://{host}.{domain}"'.encode() not in content:
+        origin = f'https://{host}.{domain}'.encode()
+        if not any(origin + end in content for end in (b'/', b'"', b"'", b'`')):
             raise ValueError(f'Missing {host} host in reader bundle')
     print(f'Checked {len(scripts)} reader scripts and three production hosts.')
 
