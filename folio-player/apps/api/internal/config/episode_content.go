@@ -22,8 +22,12 @@ func WeeklyPilotWorks() map[string]bool {
 }
 
 func RoleplayEpisodeEnabled(work, chapter string) bool {
-	allowed := episodeAllowlist("ROLEPLAY_PILOT_EPISODES")
+	allowed := RoleplayPilotEpisodes()
 	return RoleplayEnabled() && (len(allowed) == 0 || allowed[work+"/"+chapter])
+}
+
+func RoleplayPilotEpisodes() map[string]bool {
+	return episodeAllowlist("ROLEPLAY_PILOT_EPISODES")
 }
 
 func episodeAllowlist(name string) map[string]bool {

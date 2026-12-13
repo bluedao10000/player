@@ -7,9 +7,9 @@ Go 解析当前版本已发布的章节，为每段返回 `work`、`version`、`
 在已配置的本地库导出段落；将结果交给已有内容模型执行器；保存输出供重试。下例的输入是潮汐邮局第一章；输出是一项提议，审核人需要逐条打开依据，判断是否确有记载。命令在仓库根目录执行，两个 JSON 文件放在操作者私有工作目录。
 
 ```sh
-go -C apps/sync run ./cmd/knowledge story-sources tidepost night-courier > /tmp/folio-story-sources.json
+go -C apps/admin run ./cmd/knowledge story-sources tidepost night-courier > /tmp/folio-story-sources.json
 node apps/agent/src/story-extract-cli.ts character mio decision.action mio-letter < /tmp/folio-story-sources.json > /tmp/folio-story-candidate.json
-go -C apps/sync run ./cmd/knowledge story-propose < /tmp/folio-story-candidate.json
+go -C apps/admin run ./cmd/knowledge story-propose < /tmp/folio-story-candidate.json
 ```
 
 提取时使用既有的内容模型配置和 `AGENT_DB_PATH` 目录，实际调用按原有模型用量 outbox 记录。提取器以模型名称、提示版本、目标和段落指纹对应的输入生成固定 Pi requestId，同输入恢复同一步。新集与来源变化生成新的提取输入。跨章提取可传入由同一作品版本的来源数组合并而成的 JSON。模型仅选择输入段落的编号。Go 在提议、核验和发布时检查正式库的当前资料。来源不足时不生成候选。编辑也可以按同一契约编写候选。[Pi 提取入口](https://github.com/bluedao10000/player/blob/70e3d8bf0e525b6584d3f9e2c7f89bc43e3fe8ad/apps/agent/src/story-extract-cli.ts) · [类型和入参](../../apps/api/internal/service/story/assertion.go)

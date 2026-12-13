@@ -60,73 +60,101 @@ func BindEditorialWork(ctx context.Context, db *pgxpool.Pool, work, source, exte
 		return result, errors.New("expected a work slug, bangumi or bangumi-data, and a positive Bangumi subject ID")
 	}
 	err = releaseTransaction(ctx, db, work, func(tx pgx.Tx) error {
-		bound, err := readEditorialWork(ctx, tx, work)
-		if err == nil {
-			if bound.ExternalWorkID != externalID {
-				return fmt.Errorf("work %q is already bound to subject %s", work, bound.ExternalWorkID)
-			}
-			result = bound
-			return nil
-		}
-		if !errors.Is(err, pgx.ErrNoRows) {
-			return err
-		}
+		var err error
+		result, err = bindEditorialWork(ctx, tx, work, source, externalID, editorTitle, false)
+		return err
+	})
+	return result, err
+}
 
-		if err := tx.QueryRow(ctx, `WITH candidates AS (
+var (
+	errEditorialBindingConflict = errors.New("editorial binding conflict")
+	errEditorialSourceMissing   = errors.New("editorial source missing")
+)
+
+func bindEditorialWork(ctx context.Context, tx pgx.Tx, work, source, externalID, editorTitle string, allowUnboundLegacy bool) (EditorialWork, error) {
+	var result EditorialWork
+	bound, err := readEditorialWork(ctx, tx, work)
+	if err == nil {
+		if bound.ExternalWorkID != externalID {
+			return result, fmt.Errorf("%w: work %q is already bound to subject %s", errEditorialBindingConflict, work, bound.ExternalWorkID)
+		}
+		return bound, nil
+	}
+	if !errors.Is(err, pgx.ErrNoRows) {
+		return result, err
+	}
+
+	var named bool
+	if err := tx.QueryRow(ctx, `WITH candidates AS (
  SELECT r.*, CASE WHEN kind='work' THEN coalesce(nullif(btrim(payload->>'title_zh'),''),nullif(btrim(payload->>'title'),'')) END AS observed_title
  FROM anime_follow_records r WHERE external_work_id=$1 AND source IN ('bangumi','bangumi-data')
- AND EXISTS (SELECT FROM anime_follow_records WHERE external_work_id=$1 AND source=$2)
+ AND EXISTS (SELECT FROM anime_follow_records WHERE external_work_id=$1 AND (source=$2 OR $2=''))
 )
-SELECT coalesce(observed_title,$3),source,source_url,fetched_at FROM candidates
-WHERE observed_title IS NOT NULL OR ($3<>'' AND source=$2)
-ORDER BY (observed_title IS NOT NULL) DESC,(source=$2) DESC,fetched_at DESC,scope,record_key LIMIT 1`,
-			externalID, source, strings.TrimSpace(editorTitle)).Scan(&bound.Title, &bound.Source, &bound.SourceURL, &bound.SourceFetchedAt); err != nil {
-			if errors.Is(err, pgx.ErrNoRows) {
-				return errors.New("collect a named work record for this subject, or supply a verified title for an existing collection record")
-			}
-			return err
+SELECT coalesce(observed_title,$3),source,source_url,fetched_at,observed_title IS NOT NULL FROM candidates
+WHERE observed_title IS NOT NULL OR ($3<>'' AND (source=$2 OR $2=''))
+ORDER BY (observed_title IS NOT NULL) DESC,(source=coalesce(nullif($2,''),'bangumi')) DESC,fetched_at DESC,scope,record_key LIMIT 1`,
+		externalID, source, strings.TrimSpace(editorTitle)).Scan(&bound.Title, &bound.Source, &bound.SourceURL, &bound.SourceFetchedAt, &named); err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return result, fmt.Errorf("%w: collect a named work record for this subject, or supply a verified title for an existing collection record", errEditorialSourceMissing)
 		}
-		if !validCollectedURL(bound.SourceURL) {
-			return errors.New("collected work record has no HTTPS source URL")
-		}
+		return result, err
+	}
+	if !validCollectedURL(bound.SourceURL) {
+		return result, errors.New("collected work record has no HTTPS source URL")
+	}
 
-		var canonicalSlugs []string
-		if err := tx.QueryRow(ctx, `SELECT ARRAY(
+	var canonicalSlugs []string
+	if err := tx.QueryRow(ctx, `SELECT ARRAY(
  SELECT DISTINCT w.slug FROM work_worlds w JOIN work_sources s ON s.work_id=w.work_id
  WHERE s.provider='bangumi' AND s.external_id=$1
  UNION SELECT DISTINCT w.slug FROM work_worlds w JOIN anime_follow_records r ON r.work_id=w.work_id
  WHERE r.source IN ('bangumi','bangumi-data') AND r.external_work_id=$1
 )`, externalID).Scan(&canonicalSlugs); err != nil {
-			return err
+		return result, err
+	}
+	if len(canonicalSlugs) > 1 || len(canonicalSlugs) == 1 && canonicalSlugs[0] != work {
+		return result, fmt.Errorf("%w: subject %s is already mapped to existing work %s", errEditorialBindingConflict, externalID, strings.Join(canonicalSlugs, ", "))
+	}
+	err = tx.QueryRow(ctx, `SELECT work_id::text FROM work_worlds WHERE slug=$1`, work).Scan(&bound.LegacyWorkID)
+	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+		return result, err
+	}
+	if bound.LegacyWorkID != nil && len(canonicalSlugs) == 0 {
+		if !allowUnboundLegacy {
+			return result, fmt.Errorf("work %q belongs to a different catalogue identity", work)
 		}
-		if len(canonicalSlugs) > 1 || len(canonicalSlugs) == 1 && canonicalSlugs[0] != work {
-			return fmt.Errorf("subject %s is already mapped to existing work %s", externalID, strings.Join(canonicalSlugs, ", "))
+		var active, contradictory bool
+		err := tx.QueryRow(ctx, `SELECT w.active, EXISTS (
+ SELECT FROM work_sources s WHERE (s.work_id=w.id AND s.provider='bangumi' AND s.external_id<>$2)
+ OR (s.work_id<>w.id AND s.provider='bangumi' AND s.external_id=$2)
+ ) FROM works w WHERE w.id=$1`, bound.LegacyWorkID, externalID).Scan(&active, &contradictory)
+		if err != nil {
+			return result, err
 		}
-		err = tx.QueryRow(ctx, `SELECT work_id::text FROM work_worlds WHERE slug=$1`, work).Scan(&bound.LegacyWorkID)
-		if err != nil && !errors.Is(err, pgx.ErrNoRows) {
-			return err
+		if !active || contradictory {
+			return result, fmt.Errorf("%w: work %q belongs to a different catalogue identity", errEditorialBindingConflict, work)
 		}
-		if bound.LegacyWorkID != nil && len(canonicalSlugs) == 0 {
-			return fmt.Errorf("work %q belongs to a different catalogue identity", work)
+		if !named {
+			return result, errEditorialSourceMissing
 		}
-		if bound.LegacyWorkID == nil {
-			var taken bool
-			if err := tx.QueryRow(ctx, `SELECT EXISTS(SELECT FROM knowledge_content_publications WHERE work=$1)`, work).Scan(&taken); err != nil {
-				return err
-			}
-			if taken {
-				return fmt.Errorf("work %q is already reserved by a content publication", work)
-			}
+	}
+	if bound.LegacyWorkID == nil {
+		var taken bool
+		if err := tx.QueryRow(ctx, `SELECT EXISTS(SELECT FROM knowledge_content_publications WHERE work=$1)`, work).Scan(&taken); err != nil {
+			return result, err
 		}
-		result, err = scanEditorialWork(tx.QueryRow(ctx, `INSERT INTO knowledge_editorial_works
+		if taken {
+			return result, fmt.Errorf("%w: work %q is already reserved by a content publication", errEditorialBindingConflict, work)
+		}
+	}
+	result, err = scanEditorialWork(tx.QueryRow(ctx, `INSERT INTO knowledge_editorial_works
 (work,legacy_work_id,external_work_id,source,title,source_url,source_fetched_at)
 VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT (external_work_id) DO NOTHING RETURNING `+editorialWorkColumns,
-			work, bound.LegacyWorkID, externalID, bound.Source, bound.Title, bound.SourceURL, bound.SourceFetchedAt))
-		if errors.Is(err, pgx.ErrNoRows) {
-			return fmt.Errorf("subject %s is already bound to a work", externalID)
-		}
-		return err
-	})
+		work, bound.LegacyWorkID, externalID, bound.Source, bound.Title, bound.SourceURL, bound.SourceFetchedAt))
+	if errors.Is(err, pgx.ErrNoRows) {
+		return result, fmt.Errorf("%w: subject %s is already bound to a work", errEditorialBindingConflict, externalID)
+	}
 	return result, err
 }
 

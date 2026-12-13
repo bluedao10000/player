@@ -1,0 +1,43 @@
+name: iOS Discovery checks
+
+on:
+  push:
+    branches: [feat/ops-discovery]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  discovery:
+    runs-on: macos-15
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: folio-player/apps/ios
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the iOS app and run Discovery unit tests
+        run: |
+          simulator_id=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+
+          runtimes = json.load(sys.stdin)["devices"]
+          ios = [key for key in runtimes if key.startswith("com.apple.CoreSimulator.SimRuntime.iOS-")]
+          ios.sort(key=lambda key: tuple(map(int, key.split(".iOS-")[-1].split("-"))), reverse=True)
+          for runtime in ios:
+              for device in runtimes[runtime]:
+                  if device["isAvailable"] and device["name"].startswith("iPhone"):
+                      print(device["udid"])
+                      sys.exit(0)
+          sys.exit("No available iPhone simulator")
+          ')
+          xcodebuild -project AnimeApp.xcodeproj -scheme AnimeApp-Test \
+            -destination "platform=iOS Simulator,id=$simulator_id" \
+            -parallel-testing-enabled NO \
+            -only-testing:StoreTests/DiscoveryCatalogTests \
+            -only-testing:StoreTests/WeeklyRoleplayTests \
+            CODE_SIGNING_ALLOWED=NO test

@@ -1,6 +1,8 @@
+import { latestRevision } from '../worlds/latest-updates'
+
 export type ReadRoleplayStatus = (work: string, chapter: string) => Promise<Response>
 
-type Status = { title?: string; episode: number; status: 'aired' | 'scheduled' }
+type Status = { title?: string; episode: number; status: 'aired' | 'scheduled'; revision?: number }
 
 export async function readRoleplayStatus(read: ReadRoleplayStatus, work: string, chapter: string): Promise<Status | undefined> {
   try {
@@ -14,7 +16,8 @@ export async function readRoleplayStatus(read: ReadRoleplayStatus, work: string,
       typeof value.episode !== 'number' || !Number.isSafeInteger(value.episode) || value.episode < 1 ||
       (value.status !== 'aired' && value.status !== 'scheduled')) return
     const title = 'title' in value && typeof value.title === 'string' ? value.title : undefined
-    return { title, episode: value.episode, status: value.status }
+    const revision = 'revision' in value ? latestRevision(value.revision) : undefined
+    return { title, episode: value.episode, status: value.status, revision }
   } catch {
     return
   }

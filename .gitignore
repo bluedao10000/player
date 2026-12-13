@@ -1,5 +1,6 @@
 .DS_Store
 .env
 .env.local
+folio-knowledge/.ops.env
 .local/
 node_modules/

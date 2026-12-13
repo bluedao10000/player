@@ -1,12 +1,129 @@
 import SwiftUI
 
+struct LatestEpisodeRelease: Decodable, Sendable {
+  struct Recommendation: Decodable, Identifiable, Sendable {
+    let episode: WeeklyEpisode
+    let revision: Int64
+    let image: String?
+
+    private enum CodingKeys: String, CodingKey { case revision, image }
+
+    init(from decoder: any Decoder) throws {
+      episode = try WeeklyEpisode(from: decoder)
+      let fields = try decoder.container(keyedBy: CodingKeys.self)
+      revision = try fields.decode(Int64.self, forKey: .revision)
+      image = try fields.decodeIfPresent(String.self, forKey: .image)
+    }
+
+    var id: String { episode.id }
+    var page: Page { .episodeRoleplay(episode.work, episode.chapter, episode.workName, expectedRevision: revision) }
+
+    var isPlayable: Bool {
+      let slug = #"^[a-z0-9]+(?:-[a-z0-9]+)*\z"#
+      return episode.status == "aired" && episode.episode > 0 && revision > 0 &&
+        !episode.workName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+        episode.work.range(of: slug, options: .regularExpression) != nil &&
+        episode.chapter.range(of: slug, options: .regularExpression) != nil
+    }
+
+    func artwork(in catalog: Catalog?) -> String? {
+      let workImage = catalog?.items.first { $0.slug == episode.work }?.image
+      return [image, workImage].compactMap { $0 }.first { LibraryAPI.image($0) != nil }
+    }
+  }
+
+  let items: [Recommendation]
+  private enum CodingKeys: String, CodingKey { case items }
+
+  init(from decoder: any Decoder) throws {
+    let fields = try decoder.container(keyedBy: CodingKeys.self)
+    let entries = try fields.decode([Recommendation].self, forKey: .items)
+    var seen = Set<String>()
+    items = Array(entries.filter { $0.isPlayable && seen.insert($0.episode.work).inserted }.prefix(12))
+  }
+}
+
+struct LatestEpisodeSnapshot {
+  let release: LatestEpisodeRelease
+  let expiresAt: ContinuousClock.Instant
+
+  init(release: LatestEpisodeRelease, fetchedAt: ContinuousClock.Instant) {
+    self.release = release
+    expiresAt = fetchedAt.advanced(by: .seconds(60))
+  }
+
+  func isFresh(at instant: ContinuousClock.Instant) -> Bool { instant < expiresAt }
+}
+
+@MainActor @Observable final class LatestUpdates {
+  private(set) var snapshot: LatestEpisodeSnapshot?
+  private(set) var failed = false
+  @ObservationIgnored private var request: Task<Void, Never>?
+  @ObservationIgnored private var expiration: Task<Void, Never>?
+  private let clock = ContinuousClock()
+
+  func load() async {
+    if let request {
+      await request.value
+      return
+    }
+    if snapshot?.isFresh(at: clock.now) == false { snapshot = nil }
+
+    let request = Task { [weak self] in
+      do {
+        let release = try await LibraryAPI.load("latest-updates", as: LatestEpisodeRelease.self,
+          cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 8)
+        guard !Task.isCancelled, let self else { return }
+        self.expiration?.cancel()
+        self.expiration = nil
+        self.snapshot = LatestEpisodeSnapshot(release: release, fetchedAt: self.clock.now)
+        self.failed = false
+        self.request = nil
+      } catch {
+        guard !Task.isCancelled, let self else { return }
+        self.failed = true
+        self.expireFallback()
+        self.request = nil
+      }
+    }
+    self.request = request
+    await request.value
+  }
+
+  func invalidate() {
+    request?.cancel()
+    request = nil
+    expiration?.cancel()
+    expiration = nil
+    snapshot = nil
+    failed = false
+  }
+
+  private func expireFallback() {
+    expiration?.cancel()
+    expiration = nil
+    guard let snapshot, snapshot.isFresh(at: clock.now) else {
+      self.snapshot = nil
+      return
+    }
+    let deadline = snapshot.expiresAt
+    let clock = self.clock
+    expiration = Task { [weak self] in
+      try? await clock.sleep(until: deadline, tolerance: nil)
+      guard !Task.isCancelled else { return }
+      self?.snapshot = nil
+      self?.expiration = nil
+    }
+  }
+}
+
 struct HomeAgentEntry {
-  let episode: WeeklyEpisode?
+  let recommendation: LatestEpisodeRelease.Recommendation?
   let work: Work?
 
-  init(episodes: [WeeklyEpisode], catalog: Catalog?) {
-    episode = episodes.first { $0.status == "aired" }
-    if episode == nil, let catalog {
+  init(recommendation: LatestEpisodeRelease.Recommendation?, catalog: Catalog?) {
+    self.recommendation = recommendation
+    if recommendation == nil, let catalog {
       work = (catalog.featuredWorks + catalog.orderedWorks).first {
         $0.href == "/work/" + $0.slug &&
           $0.slug.range(of: #"^[a-z0-9]+(-[a-z0-9]+)*$"#, options: .regularExpression) != nil
@@ -17,12 +134,12 @@ struct HomeAgentEntry {
   }
 
   var episodeCompanion: Page? {
-    guard let episode else { return nil }
+    guard let episode = recommendation?.episode else { return nil }
     return .exploration(.init(work: episode.work, title: episode.workName, edition: ""))
   }
 
   var page: Page? {
-    if let episode { return .episodeRoleplay(episode.work, episode.chapter, episode.workName) }
+    if let recommendation { return recommendation.page }
     if let work { return .exploration(.init(work: work.slug, title: work.title, edition: work.edition)) }
     return nil
   }
@@ -41,7 +158,8 @@ enum WeeklyRefresh {
 
 struct DiscoverHome: View {
   let catalog: ContentLoad<Catalog>
-  let isSelected: Bool
+  let isVisible: Bool
+  let latestUpdates: LatestUpdates
   let retryCatalog: () -> Void
   let refreshCatalog: @MainActor () async -> Void
   let openDirectory: (FolioTab) -> Void
@@ -79,15 +197,23 @@ struct DiscoverHome: View {
         .frame(maxWidth: .infinity)
       }
       .buttonStyle(.plain)
-      .refreshable {
-        await loadWeekly(force: true)
-        await refreshCatalog()
-      }
+      .refreshable { await reload() }
     }
     .background(ink.ignoresSafeArea())
-    .task(id: isSelected && phase == .active) {
-      if isSelected && phase == .active { await loadWeekly() }
+    .task(id: isVisible && phase == .active) {
+      if isVisible && phase == .active { await latestUpdates.load() }
     }
+    .task(id: isVisible && phase == .active) {
+      if isVisible && phase == .active { await loadWeekly() }
+    }
+  }
+
+  private func reload() async {
+    let latest = Task { await latestUpdates.load() }
+    let weekly = Task { await loadWeekly(force: true) }
+    await refreshCatalog()
+    await latest.value
+    await weekly.value
   }
 
   private var masthead: some View {
@@ -113,20 +239,26 @@ struct DiscoverHome: View {
   }
 
   @ViewBuilder private var agent: some View {
-    let entry = HomeAgentEntry(episodes: week.value?.items ?? [], catalog: catalog.value)
-    if entry.page == nil && (catalog.isLoading || week.isLoading) {
-      ProgressView().accessibilityLabel("正在加载推荐作品")
+    let items = latestUpdates.snapshot?.release.items ?? []
+    let entry = HomeAgentEntry(recommendation: items.first, catalog: catalog.value)
+    let loadingLatest = latestUpdates.snapshot == nil && !latestUpdates.failed
+    let loadingFeatured = latestUpdates.snapshot != nil && entry.page == nil && catalog.isLoading
+    if loadingLatest || loadingFeatured {
+      ProgressView().accessibilityLabel("正在加载最新可聊")
         .frame(maxWidth: .infinity, minHeight: 110)
     } else {
+      let useDirectory = latestUpdates.failed && latestUpdates.snapshot == nil
       Button {
-        if let page = entry.page { openPage(page) }
+        if !useDirectory, let page = entry.page { openPage(page) }
         else { openDirectory(.works) }
       } label: {
-        AgentHero(episode: entry.episode, work: entry.work)
+        AgentHero(episode: entry.recommendation?.episode, work: useDirectory ? nil : entry.work,
+          artwork: entry.recommendation?.artwork(in: catalog.value))
       }
       .buttonStyle(.plain)
       .accessibilityIdentifier("agent-hero")
-      if let companion = entry.episodeCompanion, let episode = entry.episode {
+      if items.count > 1 { latestShelf(items.dropFirst()) }
+      if let companion = entry.episodeCompanion, let episode = entry.recommendation?.episode {
         Button { openPage(companion) } label: {
           EditorialRow(title: "打开剧情陪聊", icon: "bubble.left.and.bubble.right",
             detail: "聊聊《" + episode.workName + "》的剧情和人物")
@@ -134,6 +266,35 @@ struct DiscoverHome: View {
         .editorialCard(cornerRadius: 15)
         .accessibilityIdentifier("episode-companion")
       }
+    }
+  }
+
+  private func latestShelf(_ items: ArraySlice<LatestEpisodeRelease.Recommendation>) -> some View {
+    ReaderSection(title: "最新可聊") {
+      ScrollView(.horizontal) {
+        LazyHStack(alignment: .top, spacing: 12) {
+          ForEach(items) { item in
+            Button { openPage(item.page) } label: {
+              VStack(alignment: .leading, spacing: 6) {
+                Artwork(path: item.artwork(in: catalog.value))
+                  .aspectRatio(1.5, contentMode: .fit)
+                  .clipShape(.rect(cornerRadius: 10))
+                Text(item.episode.workName).font(.headline).foregroundStyle(starlight)
+                Text("第 \(item.episode.episode) 集").font(.subheadline).foregroundStyle(sky)
+              }
+              .multilineTextAlignment(.leading)
+              .padding(10)
+              .frame(width: textSize.isAccessibilitySize ? 220 : 155, alignment: .topLeading)
+              .editorialCard(cornerRadius: 14)
+              .contentShape(.rect(cornerRadius: 14))
+            }
+            .accessibilityIdentifier("latest-episode-" + item.id)
+            .accessibilityHint("和角色聊这集")
+          }
+        }
+      }
+      .scrollIndicators(.hidden)
+      .accessibilityIdentifier("latest-episodes")
     }
   }
 

@@ -1,4 +1,5 @@
 import { weeklyUpdates } from '../worlds/weekly-updates'
+import { latestUpdates } from '../worlds/latest-updates'
 import { chapterReading } from './chapter-reading'
 import { imageUrl, nativeImageVariant } from '../../lib/images'
 import {catalog,artUrl} from '../post/catalog'
@@ -143,7 +144,21 @@ async function read(path: string) {
   }
 }
 
-export async function iosReaderResponse(path: string) {
+export async function iosReaderResponse(path: string, request?: Request) {
+  if (path === 'v1/latest-updates') {
+    const items = await latestUpdates(request?.signal)
+    const headers = new Headers({ 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' })
+    if (!items) return new Response(null, { status: 503, headers })
+    const body = JSON.stringify({ items: items.map(item => ({ ...item, image: displayImage(item.image, 800) })) })
+    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(body))
+    const tag = '"' + Buffer.from(hash).toString('hex') + '"'
+    headers.set('ETag', tag)
+    headers.set('Cache-Control', 'public, no-cache, must-revalidate')
+    const validators = request?.headers.get('If-None-Match')?.split(',').map(value => value.trim().replace(/^W\//, ''))
+    if (validators?.some(value => value === '*' || value === tag)) return new Response(null, { status: 304, headers })
+    headers.set('Content-Type', 'application/json; charset=utf-8')
+    return new Response(request?.method === 'HEAD' ? null : body, { headers })
+  }
   try {
     return Response.json(await read(path), {
       headers: {

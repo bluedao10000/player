@@ -145,7 +145,6 @@ services:
       AGENT_HOST: 0.0.0.0
       AGENT_DB_PATH: /state/agent.sqlite
       EPISODE_CALL_BUDGET: required
-      EPISODE_BUDGET_URL: http://sync:14328
     networks: [jobs, media, exploration]
     volumes:
       - state:/state
@@ -171,49 +170,9 @@ services:
     user: "1000:1000"
     read_only: true
     tmpfs: [/etc/nginx/conf.d:uid=1000, /var/cache/nginx:uid=1000, /run:uid=1000]
-  sync: &sync
-    command: ["knowledge-sync", "-episode-lane=research"]
-    profiles: [workers]
-    image: ${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}
-    restart: unless-stopped
-    env_file:
-      - path: ${CONTENT_MODEL_ENV_FILE:-/etc/player-origin/content-model.env}
-        required: false
-      # Set FOLIO_AGENT_PRODUCER_URL and FOLIO_AGENT_PRODUCER_TOKEN_PRODUCER.
-      # For each owned monitoring lane, provide FOLIO_AGENT_<LANE>_URL and
-      # its _TOKEN_USAGE and _TOKEN_STATUS. Set FOLIO_AGENT_MONITOR_TARGETS
-      # to the lanes the research worker monitors.
-      # Sync requires routes for status, usage, ACK and producer work.
-      # Scope cleartext HTTP to protected mesh or loopback relays, with
-      # verified TLS elsewhere. The producer needs a budget callback route.
-      - ${SYNC_ENV_FILE:?production database credentials}
-    environment: &sync-environment
-      <<: *database
-      PGDATABASE: ${PRODUCTION_DB:?required}
-      PGUSER: ${PRODUCTION_USER:?required}
-      KNOWLEDGE_RESEARCH_URL: ${KNOWLEDGE_RESEARCH_URL-http://research-agent:4312}
-      EPISODE_BUDGET_BIND: 0.0.0.0:14328
-      EPISODE_PLAN_DIR: /episode-plans
-    networks: [db, jobs]
-    depends_on:
-      postgres: {condition: service_healthy}
-      research-agent: {condition: service_healthy}
-      model-egress: {condition: service_started}
-    volumes:
-      - production-archive:/archive
-      - media-assets:/media:ro
-      - ${EPISODE_PLAN_DIR:?production plans}:/episode-plans:ro
-      - ../../apps/web/public/art:/reader-art:ro
-  sync-media:
-    <<: *sync
-    command: ["knowledge-sync", "-episode-lane=media"]
-    environment:
-      <<: *sync-environment
-      # Override the shared env_file so the research worker owns monitoring.
-      FOLIO_AGENT_MONITOR_TARGETS: none
   release-sender:
     profiles: [release]
-    image: ${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}
+    image: ${FOLIO_KNOWLEDGE_ADMIN_IMAGE:-${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}}
     command: [reader-release, send]
     env_file: ${SENDER_ENV_FILE:?publication DSN and public reader URL}
     environment:
@@ -229,7 +188,7 @@ services:
     security_opt: [no-new-privileges:true]
   release-receiver:
     profiles: [release]
-    image: ${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}
+    image: ${FOLIO_KNOWLEDGE_ADMIN_IMAGE:-${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}}
     command: [reader-release, receive]
     env_file:
       - ${RELEASE_ENV_FILE:?reader publication role DSN and IMAGE_API_TOKEN}

@@ -13,7 +13,9 @@ import type {
   discoverHome,
   discoverySearch,
 } from './discover'
-import { homeAgentEntry } from './home-agent'
+import { homeAgentEntry, latestEpisodeImage } from './home-agent'
+import { latestEpisodeHref } from './latest-updates'
+import { useLatestUpdates } from './use-latest-updates'
 import { WeeklySection } from './weekly-section'
 import './discover.css'
 import './home-agent.css'
@@ -102,28 +104,46 @@ export function DiscoverHome({
   page: Awaited<ReturnType<typeof discoverHome>>
 }) {
   const [lead, ...features] = page.featured
-  const agent = homeAgentEntry(page)
+  const latest = useLatestUpdates(page.latest, page.latestFetchedAt)
+  const agent = homeAgentEntry({ ...page, latest })
+  const hasLatest = Boolean(latest?.length)
   return (
     <Layout active="discover">
-      <section className="folio-agent" aria-labelledby="home-agent-heading">
+      <section className="folio-agent" aria-labelledby="home-agent-heading" data-latest={hasLatest || undefined}>
         <div className="folio-agent-art" aria-hidden="true" />
+        {agent.image && <div className="folio-agent-cover" aria-hidden="true">
+          <DiscoverImage reference={agent.image} sizes="(max-width: 650px) 85vw, min(72vw, 920px)"
+            widths={leadWidths} loading="eager" fetchPriority="high" />
+        </div>}
         <div className="folio-agent-copy">
-          <p className="folio-agent-label">Folio Agent · {agent.label}</p>
+          <p className="folio-agent-label">{hasLatest ? agent.label : 'Folio Agent · ' + agent.label}</p>
           <h1 id="home-agent-heading">{agent.heading}<span>{agent.accent}</span></h1>
-          <p className="folio-agent-description">{agent.description}</p>
+          {agent.description && <p className="folio-agent-description">{agent.description}</p>}
           {agent.context ? <p className="folio-agent-context" id="home-agent-context">{agent.context}</p> : null}
           <a className="folio-agent-action" href={agent.href}
             aria-describedby={agent.context ? 'home-agent-context' : undefined}>{agent.action}</a>
         </div>
       </section>
+      {latest && latest.length > 1 && <section className="folio-latest" aria-labelledby="latest-updates-heading">
+        <h2 id="latest-updates-heading">最新可聊</h2>
+        <ul className="folio-latest-list">
+          {latest.slice(1).map(item => <li key={item.work}>
+            <a className="folio-latest-card" href={latestEpisodeHref(item)}>
+              <div className="folio-latest-cover"><DiscoverImage reference={latestEpisodeImage(item, page)} sizes="210px" /></div>
+              <strong>{item.workName}</strong>
+              <span>第 {item.episode} 集</span>
+            </a>
+          </li>)}
+        </ul>
+      </section>}
       {lead ? (
         <section className="folio-feature" aria-label="精选作品">
           <article className="folio-lead">
             <DiscoverImage
               reference={lead.image}
               className="folio-art"
-              loading="eager"
-              fetchPriority="high"
+              loading={agent.image ? 'lazy' : 'eager'}
+              fetchPriority={agent.image ? 'low' : 'high'}
               widths={leadWidths}
               sizes={features.length ? '(max-width: 650px) 100vw, min(68vw, 884px)' : 'min(100vw, 1280px)'}
             />

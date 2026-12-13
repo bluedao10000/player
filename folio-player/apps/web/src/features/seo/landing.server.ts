@@ -24,7 +24,8 @@ import { publicDetail } from './public-path'
 import { siteName, siteOrigin, siteTitle } from '../../site'
 import skeletonStyle from './landing-skeleton.css?raw'
 import { readRoleplayStatus, roleplayLandingCopy } from './roleplay-landing.server'
-import { homeAgentEntry } from '../worlds/home-agent'
+import { homeAgentEntry, latestEpisodeImage } from '../worlds/home-agent'
+import { latestEpisodeHref, latestRevision, staleLatestEpisode } from '../worlds/latest-updates'
 import homeAgentStyle from '../worlds/home-agent.css?raw'
 import weeklyStyle from '../worlds/weekly-updates.css?raw'
 import { weeklyLabels } from '../worlds/weekly-labels'
@@ -99,14 +100,31 @@ function weeklyBody(items: WeeklyUpdate[] | null) {
 
 function homeAgentBody(home: Awaited<ReturnType<typeof discoverHome>>) {
   const agent = homeAgentEntry(home)
-  return `<section class="folio-agent" aria-labelledby="home-agent-heading">
-<div class="folio-agent-art" aria-hidden="true"></div><div class="folio-agent-copy">
-<p class="folio-agent-label">Folio Agent · ${escape(agent.label)}</p>
+  const hasLatest = Boolean(home.latest?.length)
+  const cover = imageUrl(agent.image)
+  return `<section class="folio-agent" aria-labelledby="home-agent-heading"${hasLatest ? ' data-latest="true"' : ''}>
+<div class="folio-agent-art" aria-hidden="true"></div>
+${cover ? `<div class="folio-agent-cover" aria-hidden="true"><img alt="" src="${escape(imageVariant(cover, 800))}" fetchpriority="high"></div>` : ''}<div class="folio-agent-copy">
+<p class="folio-agent-label">${hasLatest ? '' : 'Folio Agent · '}${escape(agent.label)}</p>
 <h1 id="home-agent-heading">${escape(agent.heading)}<span>${escape(agent.accent)}</span></h1>
-<p class="folio-agent-description">${escape(agent.description)}</p>
+${agent.description ? `<p class="folio-agent-description">${escape(agent.description)}</p>` : ''}
 ${agent.context ? `<p class="folio-agent-context" id="home-agent-context">${escape(agent.context)}</p>` : ''}
 <a class="folio-agent-action" href="${escape(agent.href)}"${agent.context ? ' aria-describedby="home-agent-context"' : ''}>${escape(agent.action)}</a>
 </div></section>`
+}
+
+function homeSections(home: Awaited<ReturnType<typeof discoverHome>>) {
+  const shelf = home.latest?.slice(1) ?? []
+  const latest = shelf.length ? `<section class="folio-latest" aria-labelledby="latest-updates-heading"><h2 id="latest-updates-heading">最新可聊</h2>
+<ul class="folio-latest-list">${shelf.map(item => {
+    const cover = imageUrl(latestEpisodeImage(item, home))
+    const image = cover ? `<img alt="" loading="lazy" src="${escape(imageVariant(cover, 360))}">` : ''
+    return `<li><a class="folio-latest-card" href="${escape(latestEpisodeHref(item))}"><div class="folio-latest-cover">${image}</div>
+<strong>${escape(item.workName)}</strong><span>${weeklyLabels.episode(item.episode)}</span></a></li>`
+  }).join('')}</ul></section>` : ''
+  const featured = home.featured.length ? `<section aria-labelledby="featured-heading"><h2 id="featured-heading">精选作品</h2><ul>${home.featured
+    .filter(work => publicDetail.test(work.href)).map(work => `<li><a href="${escape(work.href)}">${escape(work.title)}</a></li>`).join('')}</ul></section>` : ''
+  return latest + featured + weeklyBody(home.weekly)
 }
 
 function documentPage(
@@ -177,7 +195,6 @@ export async function landing(url: URL): Promise<Response> {
         'Folio 时光 · 本周新番与角色对话',
         '看完本周更新，挑一幕意难平的剧情，找当时的角色聊聊。也可以回看线索，猜猜下一集会怎么走。',
         [
-          ...home.featured,
           ...home.covers,
           ...home.portraits,
           ...home.stories,
@@ -188,7 +205,7 @@ export async function landing(url: URL): Promise<Response> {
           })),
         ],
         undefined,
-        weeklyBody(home.weekly),
+        homeSections(home),
         home,
       )
     }
@@ -228,10 +245,12 @@ export async function landing(url: URL): Promise<Response> {
           new URL('/api/v1/reader/roleplay/' + work + '/' + chapter + '/status', serverKnowledgeApiUrl()),
           { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(4500) },
         ), work, content)
-        const description = status ? copy.episode(status.episode) + ' · ' + copy[status.status] : copy.unavailable
-        const result = documentPage(path, status?.title || copy.heading, '',
+        const expected = latestRevision(url.searchParams.get('latestRevision'))
+        const stale = expected !== undefined && (status?.status !== 'aired' || status.revision !== expected)
+        const description = stale ? staleLatestEpisode : status ? copy.episode(status.episode) + ' · ' + copy[status.status] : copy.unavailable
+        const result = documentPage(path, (stale ? undefined : status?.title) || copy.heading, '',
           [], undefined, `<section id="episode-roleplay"><p>${escape(description)}</p>
-<noscript><p>${escape(copy.javascript)}</p></noscript><a href="/">${escape(copy.back)}</a></section>`, undefined, false)
+${stale ? '' : `<noscript><p>${escape(copy.javascript)}</p></noscript>`}<a href="/">${stale ? '返回首页' : escape(copy.back)}</a></section>`, undefined, false)
         result.headers.set('X-Robots-Tag', 'noindex')
         return result
       }

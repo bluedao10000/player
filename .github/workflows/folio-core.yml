@@ -1,5 +1,11 @@
 name: Folio core checks
 on:
+  push:
+    branches: [feat/ops-discovery]
+    paths:
+      - .github/workflows/folio-core.yml
+      - folio-agent/go/**
+      - folio-knowledge/**
   workflow_dispatch:
     inputs:
       scope:
@@ -35,7 +41,7 @@ jobs:
       - run: go -C go test ./...
 
   knowledge:
-    if: inputs.scope == 'knowledge' || inputs.scope == 'all'
+    if: github.event_name == 'push' || inputs.scope == 'knowledge' || inputs.scope == 'all'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -56,11 +62,34 @@ jobs:
           cache-dependency-path: 'folio-knowledge/**/go.sum'
       - run: |
           go -C database test ./...
-          go -C apps/sync test ./...
+          go -C apps/admin test ./...
           go -C apps/api test ./...
         env:
           KNOWLEDGE_TEST_DATABASE_URL: postgres://postgres:local-test-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres?sslmode=disable
           GOFLAGS: -p=1
-      - run: docker compose config --quiet
+      - name: Build and smoke test Knowledge images
+        run: |
+          compose() { docker compose -f compose.yaml -f compose.ops-local.yaml --profile ops "$@"; }
+          trap 'compose down -v' EXIT
+          compose config --quiet
+          compose build migrate content ops
+          compose up -d --wait postgres
+          compose run --rm -T migrate
+          compose exec -T postgres psql -v ON_ERROR_STOP=1 -U knowledge -d story_knowledge <<'SQL'
+          CREATE ROLE content_reader LOGIN PASSWORD 'local-reader-only';
+          GRANT SELECT ON knowledge_content_publications, knowledge_content_pages TO content_reader;
+          SQL
+          umask 077
+          printf '%s\n' \
+            'CONTENT_PUBLISH_DATABASE_URL=postgresql://knowledge:local-test-only@127.0.0.1:15432/story_knowledge?sslmode=disable' \
+            "KNOWLEDGE_DISCOVERY_TOKEN=$(openssl rand -hex 32)" \
+            "KNOWLEDGE_EDITOR_TOKEN=$(openssl rand -hex 32)" > .ops.env
+          compose up -d content ops
+          curl --fail --retry 10 --retry-connrefused http://127.0.0.1:4324/healthz
+          curl --fail --retry 10 --retry-connrefused http://127.0.0.1:4325/healthz
+          curl --fail http://127.0.0.1:4324/api/v1/knowledge/latest-updates?region=cn
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:4325/internal/ops/inventory)
+          test "$code" = 401 -o "$code" = 403
         env:
           POSTGRES_PASSWORD: local-test-only
+          CONTENT_DATABASE_URL: postgresql://content_reader:local-reader-only@postgres/story_knowledge?sslmode=disable

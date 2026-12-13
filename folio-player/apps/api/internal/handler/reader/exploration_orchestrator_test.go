@@ -271,7 +271,7 @@ func TestCompanionFreezesPackAndPersistsFirstVisibleDelta(t *testing.T) {
 		if err := json.Unmarshal([]byte(input), &payload); err != nil {
 			return err
 		}
-		if !strings.Contains(system, "作品解读搭子") || payload.Position.Kind != "work" || payload.Base == nil || payload.Base.Tone != "first-pack" || len(payload.Index) != len(members) || len(payload.Episodes) < 2 {
+		if !strings.HasPrefix(system, "你和朋友刚追完同一集，正在聊天。") || payload.Position.Kind != "work" || payload.Base == nil || payload.Base.Tone != "first-pack" || len(payload.Index) != len(members) || len(payload.Episodes) < 2 {
 			t.Fatalf("wrong frozen context: %s", input)
 		}
 		if err := emit("等一"); err != nil {

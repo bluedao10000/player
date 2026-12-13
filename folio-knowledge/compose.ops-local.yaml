@@ -1,0 +1,4 @@
+# Local development only. Run Ops against a dedicated test database.
+services:
+  postgres:
+    ports: ["127.0.0.1:${KNOWLEDGE_LOCAL_PG_PORT:-15432}:5432"]

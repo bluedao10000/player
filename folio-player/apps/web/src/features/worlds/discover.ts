@@ -2,6 +2,7 @@ import { chapterLabel, discoveryCatalog } from '@anime/shared/knowledge'
 import type { DiscoveryWork } from '@anime/shared/knowledge'
 
 import { weeklyUpdates } from './weekly-updates'
+import { latestUpdates } from './latest-updates'
 
 export type Directory = 'works' | 'characters' | 'stories'
 export function discoverySearch(input: Record<string, unknown>) {
@@ -59,7 +60,7 @@ function recentEditions(works: DiscoveryWork[]) {
   return [...works].sort((a, b) => year(b) - year(a))
 }
 export const discoverHome = async () => {
-  const [{ items }, weekly] = await Promise.all([discoveryCatalog(), weeklyUpdates('cn')])
+  const [{ items }, weekly, latest] = await Promise.all([discoveryCatalog(), weeklyUpdates('cn'), latestUpdates()])
   const ordered = recentEditions(items)
   const lead = ordered[0]
   const classic = items.find(
@@ -79,6 +80,8 @@ export const discoverHome = async () => {
   const others = ordered.filter((w) => !featured.includes(w))
   return {
     weekly,
+    latest,
+    latestFetchedAt: Date.now(),
     total: items.length,
     featured: featured.map(workCard),
     covers: others.slice(0, 6).map(workCard),

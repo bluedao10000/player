@@ -1,5 +1,12 @@
 name: folio-player checks
 on:
+  push:
+    branches: [feat/ops-discovery]
+    paths:
+      - .github/workflows/folio-player.yml
+      - folio-player/apps/web/**
+      - folio-player/apps/api/**
+      - folio-player/deploy/**
   workflow_dispatch:
     inputs:
       scope:
@@ -18,7 +25,7 @@ permissions:
 
 jobs:
   application:
-    if: inputs.scope == 'application' || inputs.scope == 'all'
+    if: github.event_name == 'push' || inputs.scope == 'application' || inputs.scope == 'all'
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -59,7 +66,7 @@ jobs:
           path: folio-player/apps/web/dist/site/
           if-no-files-found: error
   gateway:
-    if: inputs.scope == 'gateway' || inputs.scope == 'all'
+    if: github.event_name == 'push' || inputs.scope == 'gateway' || inputs.scope == 'all'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

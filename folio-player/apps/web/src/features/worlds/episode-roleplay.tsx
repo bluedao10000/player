@@ -4,6 +4,7 @@ import type { CharacterCard } from '@anime/shared/knowledge'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { submitOnEnter } from './chat-composer'
+import { staleLatestEpisode } from './latest-updates'
 import { ensureGuestSession, isGuestTrialError, isCreditError, ReaderRequestError, request, useAccount } from '../reader/account'
 import './episode-roleplay.css'
 
@@ -34,8 +35,8 @@ type Reveal = {
 }
 type Followup = { chapter: string; revision: number; predictionIndex: number; outcome: Outcome; reason: string; evidence: Evidence[]; prediction?: Prediction }
 type Editorial = { facts?: Passage[]; commentary?: Commentary[]; predictions?: Prediction[]; followups?: Followup[] }
-type Status = { title?: string; episode: number; status: 'scheduled' | 'aired' }
-type Episode = Status & { watched: boolean; revision?: number; entries?: Entry[]; editorial?: Editorial; sessions?: { id: string; scene: string }[] }
+type Status = { title?: string; episode: number; status: 'scheduled' | 'aired'; revision?: number }
+type Episode = Status & { watched: boolean; entries?: Entry[]; editorial?: Editorial; sessions?: { id: string; scene: string }[] }
 type Turn = { id: string; text?: string; answer?: string; mode: Mode; locale?: string }
 type Session = { id: string; state: { mode: Mode; turns: Turn[] }; entry?: Entry; opening?: string; evidence?: Evidence[]; predictions?: Prediction[]; revisionChanged: boolean }
 
@@ -496,16 +497,16 @@ function failure(error: unknown, copy: typeof zh) {
 
 type Invitation = { scene: string; prompt: string }
 
-export function EpisodeRoleplay({ work, chapter, invitation, locale = 'zh', loginPath = '/login', isolated = false, placement }: {
-  work: string; chapter: string; locale?: Locale; loginPath?: string; isolated?: boolean; invitation?: Invitation; placement?: ChatPlacement
+export function EpisodeRoleplay({ work, chapter, invitation, locale = 'zh', loginPath = '/login', isolated = false, placement, expectedRevision }: {
+  work: string; chapter: string; locale?: Locale; loginPath?: string; isolated?: boolean; invitation?: Invitation; placement?: ChatPlacement; expectedRevision?: number
 }) {
   const account = useAccount()
   const reader = account && account !== 'error' && !account.pending ? account.id : undefined
   const path = 'roleplay/' + encodeURIComponent(work) + '/' + encodeURIComponent(chapter)
-  return <EpisodeRoleplayPanel invitation={invitation} key={path + '/' + (reader ?? '')} path={path} accountReady={account === null || Boolean(reader)} reader={reader} locale={locale} loginPath={loginPath} isolated={isolated} placement={placement} />
+  return <EpisodeRoleplayPanel invitation={invitation} key={path + '/' + (reader ?? '') + '/' + (expectedRevision ?? '')} path={path} accountReady={account === null || Boolean(reader)} reader={reader} locale={locale} loginPath={loginPath} isolated={isolated} placement={placement} expectedRevision={expectedRevision} />
 }
 
-function EpisodeRoleplayPanel({ invitation, path, reader: accountId, accountReady, locale, loginPath, isolated, placement }: { invitation?: Invitation; accountReady: boolean; placement?: ChatPlacement; path: string; reader?: string; locale: Locale; loginPath: string; isolated: boolean }) {
+function EpisodeRoleplayPanel({ invitation, path, reader: accountId, accountReady, locale, loginPath, isolated, placement, expectedRevision }: { invitation?: Invitation; accountReady: boolean; placement?: ChatPlacement; path: string; reader?: string; locale: Locale; loginPath: string; isolated: boolean; expectedRevision?: number }) {
   const copy = labels[locale]
   const alternate = () => {
     const url = new URL(location.href)
@@ -533,9 +534,17 @@ function EpisodeRoleplayPanel({ invitation, path, reader: accountId, accountRead
   useEffect(() => {
     const request = new AbortController()
     void read(path + '/status', status, { signal: request.signal }).then(current => {
+      if (expectedRevision !== undefined && (current.status !== 'aired' || current.revision !== expectedRevision)) {
+        setAvailable(null)
+        return
+      }
       setAvailable(current)
       if (current.status === 'aired' && accountId) {
         return read(path, episode, { reader: accountId, signal: request.signal }).then(async data => {
+          if (expectedRevision !== undefined && data.watched && data.revision !== expectedRevision) {
+            setAvailable(null)
+            return
+          }
           setData(data)
           if (!data.watched || location.hash !== '#episode-roleplay') return
           let saved: { id?: string; text?: string } | null
@@ -554,7 +563,7 @@ function EpisodeRoleplayPanel({ invitation, path, reader: accountId, accountRead
       if (!request.signal.aborted) setReading(false)
     })
     return () => request.abort()
-  }, [path, accountId, draftKey])
+  }, [path, accountId, draftKey, expectedRevision])
 
   const report = placement?.onCatalog
   const chapterSlug = placement?.chapter
@@ -565,7 +574,7 @@ function EpisodeRoleplayPanel({ invitation, path, reader: accountId, accountRead
   }, [report, chapterSlug, available, data])
 
   if (!available) return isolated && <section className="episode-roleplay" id="episode-roleplay">
-    <p role="status">{available === null ? copy.unavailable : copy.busy}</p>
+    <p role="status">{available === null ? expectedRevision === undefined ? copy.unavailable : staleLatestEpisode : copy.busy}</p>
     {invitation && available === null && alternate()}
   </section>
 
@@ -581,6 +590,8 @@ function EpisodeRoleplayPanel({ invitation, path, reader: accountId, accountRead
     } catch (err) {
       if (isGuestTrialError(err)) {
         setTrialMessage(err.message)
+      } else if (expectedRevision !== undefined && err instanceof ReaderRequestError && (err.status === 404 || err.code === 'revision_changed')) {
+        setAvailable(null)
       } else if (err instanceof ReaderRequestError && err.status === 401) {
         setSignIn(true)
         setActive(undefined)
@@ -609,7 +620,10 @@ function EpisodeRoleplayPanel({ invitation, path, reader: accountId, accountRead
       const result = await read(path + '/confirm', episode, { reader: id, body: { watched: true } })
       if (!accountId) setGuestId(id)
       return result
-    }, setData)
+    }, result => {
+      if (expectedRevision !== undefined && result.revision !== expectedRevision) setAvailable(null)
+      else setData(result)
+    })
   }
 
   function start(scene: Entry) {
@@ -743,11 +757,11 @@ function EpisodeRoleplayPanel({ invitation, path, reader: accountId, accountRead
   )
 }
 
-export function EpisodeRoleplayPage({ work, chapter, locale = 'zh', loginPath }: {
-  work: string; chapter: string; locale?: Locale; loginPath?: string
+export function EpisodeRoleplayPage({ work, chapter, locale = 'zh', loginPath, expectedRevision }: {
+  work: string; chapter: string; locale?: Locale; loginPath?: string; expectedRevision?: number
 }) {
   return <main className="column">
-    <EpisodeRoleplay work={work} chapter={chapter} locale={locale} loginPath={loginPath} isolated />
-    <a href={loginPath?.endsWith('/login') ? loginPath.slice(0, -'login'.length) : '/'}>{labels[locale].back}</a>
+    <EpisodeRoleplay work={work} chapter={chapter} locale={locale} loginPath={loginPath} expectedRevision={expectedRevision} isolated />
+    <a href={loginPath?.endsWith('/login') ? loginPath.slice(0, -'login'.length) : '/'}>{expectedRevision === undefined ? labels[locale].back : '返回首页'}</a>
   </main>
 }

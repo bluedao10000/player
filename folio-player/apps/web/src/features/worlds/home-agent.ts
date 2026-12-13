@@ -1,21 +1,23 @@
 import { explorationContentHref } from '@anime/shared/exploration'
 import type { discoverHome } from './discover'
-import { weeklyChapterHref } from './weekly-updates'
+import { latestEpisodeHref, type LatestUpdate } from './latest-updates'
 
-type HomeAgentData = Pick<Awaited<ReturnType<typeof discoverHome>>, 'featured' | 'covers'> &
-  Partial<Pick<Awaited<ReturnType<typeof discoverHome>>, 'weekly'>>
+type HomeAgentData = Pick<Awaited<ReturnType<typeof discoverHome>>, 'featured' | 'covers' | 'latest'>
 
-export function homeAgentEntry({ weekly, featured, covers }: HomeAgentData) {
-  const episode = weekly?.find(item => item.status === 'aired')
+export function latestEpisodeImage(episode: LatestUpdate, page: Pick<HomeAgentData, 'featured' | 'covers'>) {
+  return episode.image ?? [...page.featured, ...page.covers].find(work => work.slug === episode.work)?.image
+}
+
+export function homeAgentEntry({ latest, featured, covers }: HomeAgentData) {
+  const episode = latest?.[0]
   if (episode) {
     return {
-      label: '追番对话',
-      heading: '看完这一集，',
-      accent: '找角色聊聊',
-      description: '挑一幕你在意的剧情，和那一刻的角色聊聊。',
-      context: `《${episode.workName}》· 第 ${episode.episode} 集`,
+      label: '最新可聊',
+      heading: episode.workName,
+      accent: `第 ${episode.episode} 集`,
       action: '和角色聊这集',
-      href: weeklyChapterHref(episode),
+      href: latestEpisodeHref(episode),
+      image: latestEpisodeImage(episode, { featured, covers }),
     }
   }
 

@@ -46,14 +46,23 @@ func ReleaseContent(ctx context.Context, db *pgxpool.Pool, slug string, withdraw
 }
 
 func releaseTransaction(ctx context.Context, db *pgxpool.Pool, work string, change func(pgx.Tx) error) error {
+	return repeatableTransaction(ctx, db, func(tx pgx.Tx) error {
+		if err := lockContentWork(ctx, tx, work); err != nil {
+			return err
+		}
+		return change(tx)
+	})
+}
+
+func lockContentWork(ctx context.Context, tx pgx.Tx, work string) error {
+	_, err := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtextextended($1, 85211))`, work)
+	return err
+}
+
+func repeatableTransaction(ctx context.Context, db *pgxpool.Pool, change func(pgx.Tx) error) error {
 	var err error
 	for range 3 {
-		err = pgx.BeginTxFunc(ctx, db, pgx.TxOptions{IsoLevel: pgx.RepeatableRead}, func(tx pgx.Tx) error {
-			if _, err := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtextextended($1, 85211))`, work); err != nil {
-				return err
-			}
-			return change(tx)
-		})
+		err = pgx.BeginTxFunc(ctx, db, pgx.TxOptions{IsoLevel: pgx.RepeatableRead}, change)
 		var failure *pgconn.PgError
 		if !errors.As(err, &failure) || failure.Code != "40001" {
 			return err

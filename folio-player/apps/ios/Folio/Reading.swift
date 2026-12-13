@@ -2,10 +2,12 @@ import SwiftUI
 
 struct Destination: View {
   let page: Page
+  var onRecommendationChanged: @MainActor () -> Void = {}
   var body: some View {
     switch page {
-    case .episodeRoleplay(let work, let chapter, let title):
-      EpisodeRoleplayEntry(work: work, chapter: chapter, isolated: true)
+    case .episodeRoleplay(let work, let chapter, let title, let expectedRevision):
+      EpisodeRoleplayEntry(work: work, chapter: chapter, isolated: true, expectedRevision: expectedRevision,
+        onRecommendationChanged: onRecommendationChanged)
         .navigationTitle(title)
     case .exploration(let context):
       ExplorationScreen(context: context)
@@ -182,7 +184,7 @@ struct Reader: View {
             if let next = data.next {
               NavigationLink(value: Page.chapter(work, next.slug, nil, session)) {
                 EntryRow(title: next.title,
-                  subtitle: next.subtitle.isEmpty ? "下一章" : "下一章 · " + next.subtitle,
+                  subtitle: next.subtitle.isEmpty ? "下一篇" : "下一篇 · " + next.subtitle,
                   image: next.image)
                   .padding(.horizontal, 12)
                   .editorialCard(cornerRadius: 14)

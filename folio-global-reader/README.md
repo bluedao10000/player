@@ -6,7 +6,7 @@
 
 ## 本地启动
 
-使用 Node 24.13+ 的 24.x 版本和 Docker Compose。首次启动前，在 folio-agent 和 folio-knowledge 各自的仓库中构建 folio-agent:0.1.0 与 folio-knowledge:0.1.0 镜像，也可以通过 FOLIO_AGENT_IMAGE 和 FOLIO_KNOWLEDGE_IMAGE 选择已分发的版本。
+使用 Node 24.13+ 的 24.x 版本和 Docker Compose。构建或通过 `FOLIO_AGENT_IMAGE` 选择 Agent 镜像。导入或订阅知识发布包时，构建知识底座的 `admin` 镜像，并使用 `FOLIO_KNOWLEDGE_ADMIN_IMAGE` 指定镜像。旧环境可沿用 `FOLIO_KNOWLEDGE_IMAGE`。
 
 ```sh
 test -f .env || cp .env.example .env

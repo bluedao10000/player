@@ -199,7 +199,7 @@ services:
     depends_on:
       api: {condition: service_healthy}
   knowledge-import:
-    image: ${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}
+    image: ${FOLIO_KNOWLEDGE_ADMIN_IMAGE:-${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}}
     profiles: [import]
     command: ["knowledge-feed", "import", "-market", "global"]
     environment:
@@ -208,7 +208,7 @@ services:
       api:
         condition: service_healthy
   knowledge-subscription:
-    image: ${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}
+    image: ${FOLIO_KNOWLEDGE_ADMIN_IMAGE:-${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}}
     profiles: [subscription]
     restart: unless-stopped
     command: ["knowledge-feed", "subscribe", "-market", "global", "-dir", "/releases", "-watch"]
