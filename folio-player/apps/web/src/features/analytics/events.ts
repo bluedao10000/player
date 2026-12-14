@@ -167,6 +167,8 @@ type EventName =
   | 'scene_return'
   | 'return_visit'
   | 'work_view'
+  | 'edition_prompt' | 'edition_turn1' | 'edition_turn2'
+  | 'edition_seen_a' | 'edition_seen_b' | 'edition_open_a' | 'edition_open_b'
   | 'chapter_view'
   | 'character_view'
   | 'scene_view'

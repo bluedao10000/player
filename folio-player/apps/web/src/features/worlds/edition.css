@@ -28,7 +28,7 @@
 .edition p{font-size:16px}
 .edition-actions{gap:10px}
 .edition-actions>a{padding:10px 14px}
-.edition-dock{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom) + 62px);padding:13px 20px;margin-top:24px;background:var(--page);border:1px solid var(--sky-line);border-radius:28px;color:var(--sky);box-shadow:0 5px 20px #0002;z-index:3}
+.edition-dock{position:static;padding:13px 20px;margin-top:24px;background:var(--page);border:1px solid var(--sky-line);border-radius:28px;color:var(--sky);box-shadow:0 5px 20px #0002;z-index:3}
 }
 .edition-panel .exploration{margin:0;padding:0;border:0}
 .edition-panel .exploration-dock{position:static;padding:0;background:none}

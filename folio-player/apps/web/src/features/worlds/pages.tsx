@@ -1,3 +1,4 @@
+import { track } from '../analytics/events'
 import { landingPack } from '../analytics/events'
 import { EpisodeRoleplay } from './episode-roleplay'
 import { chapterReading } from '../reader/chapter-reading'
@@ -324,7 +325,7 @@ function Edition({page}: {page: ChapterDetail}) {
   const [chat,setChat]=useState(false)
   if (!g) return null
   const ask=askHref(work.href,chapter)
-  const links=(items:string[],choice=false)=>items.map((q,i)=><a className="edition-prompt" key={i}
+  const links=(items:string[],choice=false)=>items.map((q,i)=><a className="edition-prompt" key={i} onClick={()=>{if(!choice)track('edition_prompt',chapter.href,i+1)}}
     href={ask+'&prompt='+encodeURIComponent(choice ? q+' 这样会怎样？' : q)}>{q}<span aria-hidden>↗</span></a>)
   const previous=g.previous
   const next=g.next || page.next_chapter?.slug

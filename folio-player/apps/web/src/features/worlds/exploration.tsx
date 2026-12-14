@@ -1,3 +1,4 @@
+import { track } from '../analytics/events'
 import { Speaker } from './conversation'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerContext, type ComposerControls, type ComposerStarter } from './chat-composer'
@@ -119,6 +120,14 @@ function ExplorationPanel({
   const heading = useRef<HTMLHeadingElement>(null)
   const dock = useRef<HTMLDivElement>(null)
   const turns = session?.turns ?? noTurns
+  const measured=useRef('')
+  useEffect(()=>{
+    const done=turns.find(t=>t.id===submittedTurn.current&&t.status==='completed')
+    if(!done?.chapter || measured.current===done.id)return
+    measured.current=done.id
+    const n=turns.filter(t=>t.chapter===done.chapter&&t.status==='completed').length
+    if(n===1||n===2)track(n===1?'edition_turn1':'edition_turn2',work.href+'/chapter/'+done.chapter)
+  },[turns,work.href])
   const lastCompleted = latestCompletedExplorationTurn(turns)
   const running = turns.find((turn) => turn.status === 'running')
   const streamTurnId = running?.streamVersion === 1 ? running.id : undefined

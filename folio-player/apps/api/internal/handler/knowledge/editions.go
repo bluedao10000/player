@@ -9,10 +9,11 @@ import (
 )
 
 type edition struct {
-	Title string          `json:"title"`
-	Intro string          `json:"intro"`
-	Image string          `json:"image"`
-	Guide json.RawMessage `json:"guide"`
+	Alternative string          `json:"alternative"`
+	Title       string          `json:"title"`
+	Intro       string          `json:"intro"`
+	Image       string          `json:"image"`
+	Guide       json.RawMessage `json:"guide"`
 }
 
 var manifest struct {
@@ -66,6 +67,9 @@ func withEditions(body []byte, work string, detail bool) []byte {
 		if e, ok := book[w+"/"+slug]; ok && card["href"] == "/work/"+w+"/chapter/"+slug {
 			card["title"], card["intro"], card["image"] = e.Title, e.Intro, e.Image
 			card["edition_hook"] = e.Intro
+			if e.Alternative != "" {
+				card["edition_variant"] = e.Alternative
+			}
 			if full {
 				doc["guide"] = e.Guide
 			}

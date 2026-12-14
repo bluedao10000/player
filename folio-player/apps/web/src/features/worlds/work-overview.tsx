@@ -1,3 +1,4 @@
+import { consent, track } from '../analytics/events'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   chapterLabel,
@@ -205,6 +206,28 @@ export function WorkOverview({
   const { work } = world
   const chapters = readableChapters(world)
   const [newest, setNewest] = useState(true)
+  const [variant, setVariant] = useState(false)
+  useEffect(()=>{
+    if(import.meta.env.VITE_FOLIO_ANALYTICS !== '1' || !consent())return
+    try {
+      const k='folio.analytics.anonymous'
+      const id=localStorage.getItem(k)||crypto.randomUUID()
+      localStorage.setItem(k,id)
+      setVariant(parseInt(id[0],16)<8)
+    } catch {}
+  },[])
+  useEffect(()=>{
+    if(typeof IntersectionObserver==='undefined')return
+    const seen=new IntersectionObserver(entries=>{
+      for(const e of entries)if(e.isIntersecting && e.intersectionRatio>=0.5){
+        const a=e.target as HTMLAnchorElement
+        track(a.dataset.variant==='b'?'edition_seen_b':'edition_seen_a',a.pathname)
+        seen.unobserve(a)
+      }
+    },{threshold:0.5})
+    document.querySelectorAll('.wo-chapter-main[data-variant]').forEach(a=>seen.observe(a))
+    return ()=>seen.disconnect()
+  },[variant,world.work.slug,newest])
   const reader = useAccount()
   const guest = useBrowserRecord(
     useCallback(
@@ -609,9 +632,11 @@ export function WorkOverview({
                     const chLabel = chapterLabel(work, c)
                     const thumb = imageUrl(c.image) ? c.image : work.hero_asset_key
                     const hasThumb = Boolean(imageUrl(thumb))
+                    const b=variant && Boolean(c.edition_variant)
                     return (
                       <li key={c.slug} className="wo-chapter-card">
-                        <a className="wo-chapter-main" href={c.href}>
+                        <a className="wo-chapter-main" href={c.href} data-variant={c.edition_hook?(b?'b':'a'):undefined}
+                          onClick={()=>{if(c.edition_hook)track(b?'edition_open_b':'edition_open_a',c.href)}}>
                           {hasThumb && thumb && (
                             <span className="wo-chapter-thumb">
                               <ResponsiveArtwork
@@ -626,7 +651,7 @@ export function WorkOverview({
                           )}
                           <span className="wo-chapter-copy">
                             {!hasThumb && chLabel && <small>{chLabel}</small>}
-                            <b>{c.title}</b>
+                            <b>{b?c.edition_variant:c.title}</b>
                             {!film && c.edition_hook && <span className="edition-blurb">{c.edition_hook}</span>}
                           </span>
                           {!hasThumb && <Icon name="arrow" size={16} />}
