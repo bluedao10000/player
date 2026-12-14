@@ -256,6 +256,16 @@ ${stale ? '' : `<noscript><p>${escape(copy.javascript)}</p></noscript>`}<a href=
       }
       const p = await worldChapter(work, content)
       if (p.chapter.href !== path) return alias(p.chapter.href, url)
+      if (p.guide) {
+        const src = imageUrl(p.chapter.image)
+        const ask = escape(p.work.href+'?explore=1&chapter='+p.chapter.slug)
+        const questions = p.guide.questions.map(q => '<p><a href="'+ask+'&amp;prompt='+encodeURIComponent(q)+'">'+escape(q)+'</a></p>').join('')
+        return documentPage(path,p.chapter.title,p.chapter.intro,[p.work],chapterHead(p),
+          (src ? '<img width="800" style="max-width:100%;height:auto" alt="" src="'+escape(imageVariant(src,800))+'">' : '') +
+          '<p><a href="'+ask+'">聊这集</a>　<a href="'+escape(path)+'?roleplay=1">找角色聊</a></p>'+questions+
+          '<details><summary>剧情回顾 · 含本集剧透</summary>'+p.guide.recap.map(t=>'<p>'+escape(t)+'</p>').join('')+'</details>'+
+          '<h2>'+escape(p.guide.motiveTitle)+'</h2><p>'+escape(p.guide.motive)+'</p>')
+      }
       const read = chapterReading(p)
       const blocks =
         read.kind === 'research'

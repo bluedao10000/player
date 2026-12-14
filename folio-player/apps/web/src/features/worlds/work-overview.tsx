@@ -204,6 +204,7 @@ export function WorkOverview({
 }) {
   const { work } = world
   const chapters = readableChapters(world)
+  const [newest, setNewest] = useState(true)
   const reader = useAccount()
   const guest = useBrowserRecord(
     useCallback(
@@ -601,19 +602,20 @@ export function WorkOverview({
               <section id="chapters" className="wo-section">
                 <div className="wo-section-head">
                   <h2>{film ? '片段' : '章节'}</h2>
-                  <small>{chapters.length} 篇</small>
+                  {film ? <small>{chapters.length} 篇</small> : <button type="button" className="edition-sort" onClick={()=>setNewest(v=>!v)}>{newest ? "最新在前 ↓" : "正序 ↑"} · {chapters.length} 篇</button>}
                 </div>
                 <ul className={chapters.some((c) => imageUrl(c.image)) ? 'wo-directory wo-directory-visual' : 'wo-directory'}>
-                  {chapters.map((c) => {
+                  {(newest && !film ? [...chapters].reverse() : chapters).map((c) => {
                     const chLabel = chapterLabel(work, c)
-                    const hasThumb = Boolean(imageUrl(c.image))
+                    const thumb = imageUrl(c.image) ? c.image : work.hero_asset_key
+                    const hasThumb = Boolean(imageUrl(thumb))
                     return (
                       <li key={c.slug} className="wo-chapter-card">
                         <a className="wo-chapter-main" href={c.href}>
-                          {hasThumb && c.image && (
+                          {hasThumb && thumb && (
                             <span className="wo-chapter-thumb">
                               <ResponsiveArtwork
-                                reference={c.image}
+                                reference={thumb}
                                 widths={thumbnailWidths}
                                 sizes="(max-width: 680px) 92vw, 320px"
                                 alt=""
@@ -625,6 +627,7 @@ export function WorkOverview({
                           <span className="wo-chapter-copy">
                             {!hasThumb && chLabel && <small>{chLabel}</small>}
                             <b>{c.title}</b>
+                            {!film && c.edition_hook && <span className="edition-blurb">{c.edition_hook}</span>}
                           </span>
                           {!hasThumb && <Icon name="arrow" size={16} />}
                         </a>

@@ -130,6 +130,7 @@ async function read(path: string) {
   return {
     play: branch && {scene:branch.scene, options:branch.options, replies:branch.replies, image:displayImage(artUrl(branch), 800)},
     worldTitle: c.work.title,
+    guide: c.guide,
     edition: c.work.edition_label,
     chapter: chapter(c.chapter, 800),
     blocks: blocks.map(({ key, text, anchors }) => ({ key, text, anchors })),

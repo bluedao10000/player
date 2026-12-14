@@ -79,6 +79,7 @@ export type CharacterCard = {
   href: string
 }
 export type ChapterCard = {
+  edition_hook?: string
   companion_topics?: string[]
   slug: string
   title: string
@@ -141,7 +142,21 @@ export type ResearchParagraph = {
   text: string
   cites: { id: string; url: string; locator: string; quote: string }[]
 }
+export type EpisodeGuide = {
+  questions: string[]
+  recap: string[]
+  motiveTitle: string
+  motive: string
+  details: string[]
+  connection?: string
+  choices: string[]
+  source: string
+  previous?: string
+  next?: string
+  version: number
+}
 export type ChapterDetail = {
+  guide?: EpisodeGuide
   accepted_art: EpisodeIllustration[] | null
   reader_passages: ReadingBlock[] | null
   research: { run_id: string; paragraphs: ResearchParagraph[] } | null

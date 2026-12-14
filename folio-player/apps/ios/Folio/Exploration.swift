@@ -7,6 +7,7 @@ struct ExplorationContext: Hashable {
   var location = ""
   var person: String?
   var session: String?
+  var initialPrompt: String?
 
   func inSession(_ id: String?) -> Self {
     var context = self
@@ -528,6 +529,9 @@ private struct ExplorationConversation<Reading: View>: View {
     }
     .safeAreaInset(edge: .bottom, spacing: 0) { composer }
     .scrollDismissesKeyboard(.interactively)
+    .onAppear {
+      if draft.isEmpty, let prompt = context.initialPrompt { draft = prompt }
+    }
     .onChange(of: composerFocused) {
       if composerFocused && reading != nil { inlineStarted = true }
     }

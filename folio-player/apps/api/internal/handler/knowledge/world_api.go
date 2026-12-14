@@ -32,7 +32,7 @@ func worldRoutes(g *gin.RouterGroup, db *pgxpool.Pool, verify CatalogVerifier) {
 		defer cancel()
 		body, err := reads.Discovery(ctx, db)
 		if err == nil {
-			body = mergeOps(body, opsRead(ctx, "discovery"), "")
+			body = withEditions(mergeOps(body, opsRead(ctx, "discovery"), ""), "", false)
 		}
 		writeJSON(c, body, err)
 	})
@@ -53,7 +53,7 @@ func worldRoutes(g *gin.RouterGroup, db *pgxpool.Pool, verify CatalogVerifier) {
 		c.Header("Cache-Control", "no-cache")
 		body, err := reads.World(ctx, db, c.Param("work"))
 		if w := c.Param("work"); err == nil && latestSlug.MatchString(w) {
-			body = mergeOps(body, opsRead(ctx, "worlds/"+w), w)
+			body = withEditions(mergeOps(body, opsRead(ctx, "worlds/"+w), w), w, false)
 		}
 		writeJSON(c, body, err)
 	})
@@ -74,6 +74,9 @@ func worldRoutes(g *gin.RouterGroup, db *pgxpool.Pool, verify CatalogVerifier) {
 			if extra := opsRead(ctx, "worlds/"+w+"/chapters/"+ch); len(extra) > 0 {
 				body, err = extra, nil
 			}
+		}
+		if err == nil {
+			body = withEditions(body, w, true)
 		}
 		writeJSON(c, body, err)
 	})

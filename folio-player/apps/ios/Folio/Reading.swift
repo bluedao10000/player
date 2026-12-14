@@ -19,7 +19,7 @@ struct Destination: View {
           if !w.premise.isEmpty { Prose(text: w.premise) }
           ExplorationEntry(context: context.inSession(session))
           Links(title: "角色", items: w.characters) { .person(work, $0, session) }
-          ForEach(Array(w.stories.enumerated()), id: \.offset) { _, story in
+          ForEach(Array(w.stories.enumerated().reversed()), id: \.offset) { _, story in
             Links(title: story.title, items: story.chapters) { .chapter(work, $0, nil, session) }
           }
           Links(title: "场景", items: w.scenes) { .scene(work, $0, session) }
@@ -130,6 +130,42 @@ struct Reader: View {
   @State private var tracking = false
   @State private var current: String?
 
+  @State private var showOriginal = false
+  private func question(_ text: String, choice: Bool = false) -> some View {
+    NavigationLink(value: Page.exploration(.init(work: work, title: data.worldTitle,
+      edition: data.edition ?? "", chapter: data.chapter.slug, location: data.chapter.title,
+      session: session, initialPrompt: choice ? text + " 这样会怎样？" : text))) {
+      HStack {
+        Text(text).multilineTextAlignment(.leading)
+        Spacer()
+        Image(systemName: "arrow.up.right").foregroundStyle(sky)
+      }.padding(14).editorialCard(cornerRadius: 15)
+    }
+  }
+
+  @ViewBuilder private func editorial(_ guide: EditionGuide) -> some View {
+    ReaderSection(title: "这集聊什么") {
+      ForEach(guide.questions, id: \.self) { question($0) }
+    }
+    DisclosureGroup("剧情回顾 · 含本集剧透") {
+      ForEach(guide.recap, id: \.self) { Prose(text: $0).padding(.top, 12) }
+    }.tint(sky)
+    Text("人物解读 · 含本集情节").font(.caption).foregroundStyle(sky)
+    ReaderSection(title: guide.motiveTitle) { Prose(text: guide.motive) }
+    ReaderSection(title: "再看一眼") {
+      ForEach(guide.details, id: \.self) { Prose(text: $0) }
+      if let text = guide.connection { Prose(text: text) }
+    }
+    ReaderSection(title: "换成你呢？") {
+      ForEach(guide.choices, id: \.self) { question($0, choice: true) }
+    }
+    Text("AI 辅助编辑与配图 · 人物解读仅供讨论").font(.caption).foregroundStyle(.secondary)
+    if let url = URL(string: guide.source), url.scheme == "https", url.host == "bgm.tv" {
+      Link("分集资料 ↗", destination: url).foregroundStyle(sky)
+    }
+    Button(showOriginal ? "收起原文" : "展开原文") { showOriginal.toggle() }.foregroundStyle(sky)
+  }
+
   private var item: SavedChapter {
     SavedChapter(
       work: work, slug: data.chapter.slug, title: data.chapter.title, worldTitle: data.worldTitle,
@@ -151,12 +187,18 @@ struct Reader: View {
             if let intro = data.chapter.intro, !intro.isEmpty {
               Text(intro).font(.title3.weight(.medium)).foregroundStyle(sky)
             }
-            EpisodeRoleplayEntry(work: work, chapter: data.chapter.slug)
+            if data.guide == nil { EpisodeRoleplayEntry(work: work, chapter: data.chapter.slug) }
             ExplorationEntry(context: .init(
               work: work, title: data.worldTitle, edition: data.edition ?? "",
               chapter: data.chapter.slug, location: data.chapter.title, session: session
             ))
-            ForEach(data.blocks) { block in
+            if let guide = data.guide {
+              NavigationLink(value: Page.episodeRoleplay(work, data.chapter.slug, data.chapter.title)) {
+                Label("找角色聊", systemImage: "person.bubble")
+              }.foregroundStyle(sky)
+              editorial(guide)
+            }
+            ForEach(data.guide == nil || showOriginal || initialAnchor != nil ? data.blocks : []) { block in
               Prose(text: block.text)
                 .background(
                   GeometryReader { geo in
@@ -181,7 +223,12 @@ struct Reader: View {
               }.buttonStyle(EditorialButtonStyle(prominent: true))
             }
             Links(title: "本章场景", items: data.scenes) { .scene(work, $0, session) }
-            if let next = data.next {
+            if let previous = data.guide?.previous {
+              NavigationLink("← 上一集", value: Page.chapter(work, previous, nil, session))
+            }
+            if let slug = data.guide?.next {
+              NavigationLink("下一集 →", value: Page.chapter(work, slug, nil, session))
+            } else if let next = data.next {
               NavigationLink(value: Page.chapter(work, next.slug, nil, session)) {
                 EntryRow(title: next.title,
                   subtitle: next.subtitle.isEmpty ? "下一篇" : "下一篇 · " + next.subtitle,

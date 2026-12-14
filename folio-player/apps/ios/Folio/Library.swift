@@ -150,7 +150,13 @@ struct Passage: Decodable, Identifiable {
 }
 struct Illustration: Decodable { let block, image, name: String }
 struct Branch: Decodable {let scene, image: String; let options, replies: [String]}
+struct EditionGuide: Decodable {
+    let questions, recap, details, choices: [String]
+    let motiveTitle, motive, source: String
+    let connection, previous, next: String?
+}
 struct Chapter: Decodable {
+    let guide: EditionGuide?
     let play: Branch?
     let worldTitle: String
     let edition: String?

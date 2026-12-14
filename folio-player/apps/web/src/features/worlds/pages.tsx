@@ -20,7 +20,9 @@ import type {
 } from '@anime/shared/knowledge'
 import { Save } from '../post/storage'
 import { ReadingProgress } from '../post/progress'
-import { Fragment } from 'react'
+import './edition.css'
+import { askHref } from './work-selection'
+import { Fragment, useState } from 'react'
 import { Exploration } from './exploration'
 import { explorationSessionId } from '@anime/shared/exploration'
 import { WorkOverview } from './work-overview'
@@ -317,7 +319,57 @@ function Sources({ items }: { items: ChapterDetail['attribution'] }) {
   )
 }
 
+function Edition({page}: {page: ChapterDetail}) {
+  const {work,chapter,guide:g}=page
+  const [chat,setChat]=useState(false)
+  if (!g) return null
+  const ask=askHref(work.href,chapter)
+  const links=(items:string[],choice=false)=>items.map((q,i)=><a className="edition-prompt" key={i}
+    href={ask+'&prompt='+encodeURIComponent(choice ? q+' 这样会怎样？' : q)}>{q}<span aria-hidden>↗</span></a>)
+  const previous=g.previous
+  const next=g.next || page.next_chapter?.slug
+  return <Layout active="works">
+    <WorldTrail work={work}/>
+    <ReadingProgress slug={chapter.href} href={chapter.href} title={chapter.title} work={work.title} containerId="chapter-body"/>
+    <div className="edition">
+      <article id="chapter-body">
+        {chapter.image && <ResponsiveArtwork className="edition-image" reference={chapter.image} widths={[480,800,1280]} sizes="(max-width: 900px) 100vw, 760px" alt={chapter.title} fetchPriority="high"/>}
+        <header><small>{work.title}　/　{chapter.label}</small>
+          <h1>{chapter.title}</h1><p>{chapter.intro}</p>
+          <div className="edition-actions"><a href={ask}>✦ 聊这集</a>
+            <a href={chapter.href+'?roleplay=1#episode-roleplay'}>找角色聊</a>
+            <Save href={chapter.href} title={chapter.title} work={work.title}/>
+          </div>
+        </header>
+        <section className="edition-mobile"><h2>这集聊什么</h2>{links(g.questions)}</section>
+        <details className="edition-recap"><summary>剧情回顾　·　含本集剧透</summary>
+          {g.recap.map((text,i)=><p key={i} data-block={i+1}>{text}</p>)}
+        </details>
+        <section><small>人物解读　·　含本集情节</small><h2>{g.motiveTitle}</h2><p>{g.motive}</p></section>
+        <section><h2>再看一眼</h2>{g.details.map((text,i)=><p className="edition-note" key={i}>{text}</p>)}
+          {g.connection && <><small>回到上一集</small><p>{g.connection}</p></>}
+        </section>
+        <section><h2>换成你呢？</h2>{links(g.choices,true)}</section>
+        <details><summary>资料与原文</summary><a href={g.source} rel="noreferrer" target="_blank">Bangumi 分集资料 ↗</a>
+          <p>AI 辅助编辑与配图，人物解读仅供讨论。</p>
+          {(page.reader_passages??page.blocks).map(b=><p key={b.key} id={'reading-'+b.key}>{b.text}</p>)}
+          <Sources items={page.attribution}/>
+        </details>
+        <nav>{previous?<a href={work.href+'/chapter/'+previous}>← 上一集</a>:<span/>}<a href={work.href+'#chapters'}>选集</a>{next?<a href={work.href+'/chapter/'+next}>下一集 →</a>:<span/>}</nav>
+      </article>
+      <aside><div className="edition-panel">
+        <small>陪你聊　/　{chapter.label}</small>
+        <h2>这集聊什么</h2>{links(g.questions)}
+        {chat ? <><button onClick={()=>setChat(false)}>收起对话 ↑</button><Exploration work={work} chapter={chapter}/></> :
+         <button onClick={()=>setChat(true)}>想聊点别的？　＋</button>}
+      </div></aside>
+      <a href={ask} className="edition-mobile edition-dock">✦　关于这集，你想聊什么？　↗</a>
+    </div>
+  </Layout>
+}
+
 export function ChapterPage(page: ChapterDetail) {
+  if (page.guide) return <Edition page={page}/>
   const { work, chapter, research, accepted_art, next_chapter, scenes, attribution } = page
   const reading = chapterReading(page)
   const label = chapterLabel(work, chapter)

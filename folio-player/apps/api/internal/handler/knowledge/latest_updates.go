@@ -131,7 +131,14 @@ func latestUpdatesRelay(db *pgxpool.Pool, verify CatalogVerifier) gin.HandlerFun
 }
 
 func serveLatest(c *gin.Context, feed latestFeed, works, episodes map[string]bool) {
-	body, err := json.Marshal(visibleLatestUpdates(feed, works, episodes))
+	visible := visibleLatestUpdates(feed, works, episodes)
+	book := editions()
+	for i, item := range visible.Items {
+		if e, ok := book[item.Work+"/"+item.Chapter]; ok {
+			visible.Items[i].Image = e.Image
+		}
+	}
+	body, err := json.Marshal(visible)
 	if err != nil {
 		c.AbortWithStatus(503)
 		return
