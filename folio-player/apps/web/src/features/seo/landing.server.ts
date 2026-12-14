@@ -26,6 +26,7 @@ import { siteName, siteOrigin, siteTitle } from '../../site'
 import skeletonStyle from './landing-skeleton.css?raw'
 import { roleplayLandingCopy } from './roleplay-landing.server'
 import { characterRoleplayLinks, publicRoleplayStatus } from '../worlds/roleplay-status'
+import { readRoleplayWorkContext } from '../worlds/episode-roleplay-context'
 import { episodeRoleplayHref, episodeRoleplayRequested, episodeRoleplayTarget } from '../worlds/episode-roleplay-links'
 import { HomeDiscovery } from '../worlds/home-discovery'
 import homeAgentStyle from '../worlds/home-agent.css?raw'
@@ -235,24 +236,34 @@ export async function landing(url: URL): Promise<Response> {
         const status = target.kind === 'invalid' ? undefined : await publicRoleplayStatus(work, content, 4500)
         const scoped = target.kind === 'scene' || target.kind === 'character'
         const stale = status && scoped && (status.status !== 'aired' || status.revision !== target.revision)
+        const oldRecommendation = status && target.kind === 'episode' && target.revision !== undefined && status.revision !== target.revision
+        const context = status ? await readRoleplayWorkContext(work, content, status.episode) : undefined
         const description = target.kind === 'invalid' ? copy.invalid : stale ? copy.revised :
           status ? copy.episode(status.episode) + ' · ' + copy[status.status] : copy.unavailable
-        const result = documentPage(path, (stale ? undefined : status?.title) || copy.heading, '',
+        const retry = !status && target.kind !== 'invalid' ? `　<a href="${escape(path + url.search)}#episode-roleplay">重试</a>` : ''
+        const choices = stale || oldRecommendation ? `　<a href="${escape(episodeRoleplayHref(path))}">选择本集场景</a>` : ''
+        const cover = context?.cover ? `<img alt="" width="80" height="112" src="${escape(context.cover)}" style="object-fit:cover;border-radius:.5rem">` : ''
+        const earlier = context?.earlier.length ? `<p>此前各集　${context.earlier.map(item =>
+          `<a href="${escape(item.href)}">${copy.episode(item.episode)}</a>`).join('　')}</p>` : ''
+        const result = documentPage(path, context?.title || status?.workTitle || copy.heading, '',
           [], undefined, `<section id="episode-roleplay"><p>${escape(description)}</p>
-<noscript><p>${escape(copy.javascript)}</p>${target.kind !== 'invalid' ? `<a href="${escape(url.pathname + url.search)}#episode-roleplay">重试</a>` : ''}</noscript>
-<p><a href="${escape(episodeRoleplayHref(path))}">选择本集场景</a>　<a href="/work/${escape(work)}">查看作品</a></p></section>`, undefined, false)
+${cover}${earlier}<noscript><p>${escape(copy.javascript)}</p></noscript>
+<p><a href="${escape(path)}">看本集</a>　<a href="/work/${escape(work)}">查看作品</a>${retry}${choices}</p></section>`, undefined, false)
         result.headers.set('X-Robots-Tag', 'noindex')
         return result
       }
       const p = await worldChapter(work, content)
       if (p.chapter.href !== path) return alias(p.chapter.href, url)
+      const roleplay = await publicRoleplayStatus(work, content, 1500)
+      const roleLink = roleplay?.status === 'aired' && roleplay.revision
+        ? `　<a href="${escape(episodeRoleplayHref(path))}">找角色</a>` : ''
       if (p.guide) {
         const src = imageUrl(p.chapter.image)
         const ask = escape(p.work.href+'?explore=1&chapter='+p.chapter.slug)
         const questions = p.guide.questions.map(q => '<p><a href="'+ask+'&amp;prompt='+encodeURIComponent(q)+'">'+escape(q)+'</a></p>').join('')
         return documentPage(path,p.chapter.title,p.chapter.intro,[p.work],chapterHead(p),
           (src ? '<img width="800" style="max-width:100%;height:auto" alt="" src="'+escape(imageVariant(src,800))+'">' : '') +
-          '<p><a href="'+ask+'">和 Folio 聊剧情</a>　<a href="'+escape(episodeRoleplayHref(path))+'">找角色聊</a></p>'+questions+
+          '<p><a href="'+ask+'">和 Folio 聊剧情</a>'+roleLink+'</p>'+questions+
           '<details><summary>剧情回顾 · 含本集剧透</summary>'+p.guide.recap.map(t=>'<p>'+escape(t)+'</p>').join('')+'</details>'+
           '<h2>'+escape(p.guide.motiveTitle)+'</h2><p>'+escape(p.guide.motive)+'</p>')
       }
@@ -277,7 +288,7 @@ export async function landing(url: URL): Promise<Response> {
         p.chapter.intro,
         [p.work, ...p.scenes, ...(p.next_chapter ? [p.next_chapter] : [])],
         chapterHead(p),
-        `<p id="episode-roleplay"><a href="${escape(path)}?roleplay=1#episode-roleplay">看完本集，和角色聊聊</a></p>` + body,
+        (roleLink ? `<p id="episode-roleplay">${roleLink.trimStart()}</p>` : '') + body,
       )
     }
     if (root === 'character' || child === 'character') {

@@ -257,10 +257,13 @@ struct ReaderActivityPage: Decodable {
   }
 
   func chatCall(_ path: String, _ body: [String: Any]? = nil, explorationSession: String? = nil,
-                query: [URLQueryItem] = [], start: Bool = false) async throws -> Data {
+                query: [URLQueryItem] = [], start: Bool = false,
+                whileCurrent: @MainActor () -> Bool = { true }) async throws -> Data {
     let guestRequest = isGuest
+    guard whileCurrent() else { throw CancellationError() }
     if guestRequest, trial == nil, start { try await startTrial() }
-    guard guestRequest == isGuest, hasChatIdentity else { throw CancellationError() }
+    try Task.checkCancellation()
+    guard whileCurrent(), guestRequest == isGuest, hasChatIdentity else { throw CancellationError() }
     do {
       return try await call(path, body, explorationSession: explorationSession, query: query, useGuest: true)
     } catch AccountError.response(401, nil, _) where guestRequest && isGuest {

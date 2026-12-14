@@ -62,18 +62,18 @@ struct AgentHero: View {
     let episode: WeeklyEpisode?
     let work: Work?
     let artwork: String?
-    var readsEpisode = false
+    var episodeAction: (title: String, confirm: () -> Void)?
+    let open: () -> Void
     @Environment(\.horizontalSizeClass) private var widthClass
     @Environment(\.dynamicTypeSize) private var textSize
 
     private var workChat: Bool { episode == nil && work != nil }
     private var summary: String {
-        if episode != nil { return readsEpisode ? "打开本集的章节页。" : "看完这一集，有什么话想当面问问角色？" }
         if workChat { return "没看懂的伏笔、放不下的那一幕，都可以直接问。" }
         return "想聊哪部作品？先去挑一部。"
     }
     private var action: String {
-        if episode != nil { return readsEpisode ? "阅读本集" : "和角色聊这集" }
+        if episode != nil { return "阅读本集" }
         return workChat ? "打开剧情陪聊" : "浏览作品目录"
     }
 
@@ -85,45 +85,55 @@ struct AgentHero: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 8) {
                 Image(systemName: "sparkle").accessibilityHidden(true)
-                Text(episode != nil ? (readsEpisode ? "最近更新" : "最近可聊") : "剧情陪聊")
+                Text(episode != nil ? (episodeAction == nil ? "最近更新" : "最近可聊") : "剧情陪聊")
                     .tracking(1.2)
             }
             .font(.caption.weight(.semibold))
             .foregroundStyle(agentPeach)
-            VStack(alignment: .leading, spacing: -2) {
-                if let episode {
-                    Text(episode.workName)
-                    Text("第 \(episode.episode) 集").monospacedDigit().foregroundStyle(agentPeach)
-                } else {
-                    Text("哪段剧情，")
-                    Text("还想再聊聊？").foregroundStyle(agentPeach)
+            Button(action: open) {
+                VStack(alignment: .leading, spacing: 0) {
+                    VStack(alignment: .leading, spacing: -2) {
+                        if let episode {
+                            Text(episode.workName)
+                            Text("第 \(episode.episode) 集").monospacedDigit().foregroundStyle(agentPeach)
+                        } else {
+                            Text("哪段剧情，")
+                            Text("还想再聊聊？").foregroundStyle(agentPeach)
+                        }
+                    }
+                    .font(editorialTitle(.largeTitle, size: titleSize, dynamicTypeSize: textSize))
+                    .tracking(-0.7)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.top, 20)
+                    if episode == nil {
+                        Text(summary)
+                            .font(.subheadline)
+                            .foregroundStyle(Color(red: 0.867, green: 0.855, blue: 0.933))
+                            .padding(.top, 17)
+                    }
+                    if let work {
+                        Text("《\(work.title)》")
+                            .font(.footnote.weight(.semibold))
+                            .padding(.top, 15)
+                    }
+                    if episodeAction == nil {
+                        heroAction(action)
+                    } else {
+                        Label(action, systemImage: "book").font(.subheadline.weight(.semibold))
+                            .foregroundStyle(agentPeach).frame(minHeight: 44)
+                    }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
             }
-            .font(editorialTitle(.largeTitle, size: titleSize, dynamicTypeSize: textSize))
-            .tracking(-0.7)
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isHeader)
-            .padding(.top, 20)
-            Text(summary)
-                .font(.subheadline)
-                .foregroundStyle(Color(red: 0.867, green: 0.855, blue: 0.933))
-                .padding(.top, 17)
-            if let work {
-                Text("《\(work.title)》")
-                    .font(.footnote.weight(.semibold))
-                    .padding(.top, 15)
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("agent-hero")
+            if let episodeAction {
+                Button(action: episodeAction.confirm) { heroAction(episodeAction.title) }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("agent-roleplay-confirm")
             }
-            HStack(spacing: 14) {
-                Text(action)
-                Image(systemName: "arrow.right").accessibilityHidden(true)
-            }
-            .font(.subheadline.weight(.bold))
-            .foregroundStyle(agentInk)
-            .padding(.horizontal, 18)
-            .padding(.vertical, 9)
-            .frame(minHeight: 48)
-            .background(agentPeach, in: .rect(cornerRadius: 10))
-            .padding(.top, 11)
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, regular ? 36 : 22)
@@ -142,6 +152,20 @@ struct AgentHero: View {
         .clipShape(shape)
         .overlay { shape.strokeBorder(.white.opacity(0.19), lineWidth: 1).allowsHitTesting(false) }
         .contentShape(shape)
+    }
+
+    private func heroAction(_ label: String) -> some View {
+        HStack(spacing: 14) {
+            Text(label)
+            Image(systemName: "arrow.right").accessibilityHidden(true)
+        }
+        .font(.subheadline.weight(.bold))
+        .foregroundStyle(agentInk)
+        .padding(.horizontal, 18)
+        .padding(.vertical, 9)
+        .frame(minHeight: 48)
+        .background(agentPeach, in: .rect(cornerRadius: 10))
+        .padding(.top, 8)
     }
 }
 
@@ -359,6 +383,9 @@ struct EditorialButtonStyle: ButtonStyle {
 struct EditorialSheet<Content: View>: View {
     @Environment(\.dismiss) private var dismiss
     let title: String
+    var closeTitle = "关闭"
+    var closeIdentifier: String? = nil
+    var onClose: (() -> Void)? = nil
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -376,7 +403,11 @@ struct EditorialSheet<Content: View>: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("关闭") { dismiss() }.frame(minHeight: 44)
+                    Button(closeTitle) {
+                        if let onClose { onClose() } else { dismiss() }
+                    }
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier(closeIdentifier ?? closeTitle)
                 }
             }
         }

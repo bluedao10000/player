@@ -93,14 +93,15 @@ struct Destination: View {
 private struct RoleplayLink: View {
   let work, chapter, title: String
   @Environment(Shelf.self) private var shelf
+  @Environment(\.openRoleplay) private var openRoleplay
   @State private var available = false
 
   var body: some View {
     Group {
       if available {
-        NavigationLink(value: Page.episodeRoleplay(work, chapter, title)) {
+        Button { openRoleplay(.init(work: work, chapter: chapter, title: title), nil) } label: {
           Label("找角色聊", systemImage: "person.bubble").frame(minHeight: 44)
-        }
+        }.accessibilityIdentifier("chapter-roleplay-entry")
       } else {
         Color.clear.frame(height: 0).task(id: shelf.accountReady) {
           guard shelf.accountReady else { return }
@@ -118,13 +119,16 @@ private struct CharacterRoleplayLink: View {
   let work: String
   let person: Person
   @Environment(Shelf.self) private var shelf
+  @Environment(\.openRoleplay) private var openRoleplay
   @State private var availableChapter: String?
 
   var body: some View {
     Group {
       if let availableChapter {
-        NavigationLink(value: Page.episodeRoleplay(work, availableChapter, person.worldTitle ?? person.person.title,
-            selection: .character(person.person.slug))) {
+        Button {
+          openRoleplay(.init(work: work, chapter: availableChapter, title: person.worldTitle ?? person.person.title,
+            selection: .character(person.person.slug)), nil)
+        } label: {
           Label("和\(person.person.title)说话", systemImage: "person.bubble")
         }
         .buttonStyle(EditorialButtonStyle(fullWidth: false))

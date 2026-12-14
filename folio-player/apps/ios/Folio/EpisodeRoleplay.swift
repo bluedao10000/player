@@ -1,5 +1,100 @@
 import SwiftUI
 
+struct EpisodeWatchScope: Hashable {
+  let work, chapter: String
+  let episode: Int
+  let revision: Int64
+
+  init?(work: String, chapter: String, status: RoleplayEpisode) {
+    guard status.status == "aired", status.episode > 0,
+      let revision = status.revision, revision > 0 else { return nil }
+    self.init(work: work, chapter: chapter, episode: status.episode, revision: revision)
+  }
+
+  init(work: String, chapter: String, episode: Int, revision: Int64) {
+    self.work = work
+    self.chapter = chapter
+    self.episode = episode
+    self.revision = revision
+  }
+
+  var path: String { "roleplay/\(work)/\(chapter)" }
+
+  func validate(_ episode: RoleplayEpisode) throws {
+    guard episode.episode == self.episode,
+      episode.matchesLatestRecommendation(revision: revision) else { throw RoleplayEntryIssue.outOfSync }
+  }
+
+  var confirmTitle: String { "看完了，聊第 \(episode) 集" }
+}
+
+struct RoleplayLaunch: Hashable {
+  let work, chapter, title: String
+  var episode: Int? = nil
+  var revision: Int64? = nil
+  var selection: RoleplaySelection = .episode
+
+  var page: Page { .episodeRoleplay(work, chapter, title, expectedRevision: revision, selection: selection) }
+  var path: String { "roleplay/\(work)/\(chapter)" }
+  var priorPage: Page? {
+    guard let episode, episode > 1 else { return nil }
+    return .exploration(.init(work: work, title: title, edition: "", chapter: chapter,
+      recommendedEpisode: episode, earlierOnly: true))
+  }
+}
+
+private struct OpenRoleplayKey: EnvironmentKey {
+  static let defaultValue: @MainActor (RoleplayLaunch, EpisodeWatchScope?) -> Void = { _, _ in }
+}
+
+extension EnvironmentValues {
+  var openRoleplay: @MainActor (RoleplayLaunch, EpisodeWatchScope?) -> Void {
+    get { self[OpenRoleplayKey.self] }
+    set { self[OpenRoleplayKey.self] = newValue }
+  }
+}
+
+extension Shelf {
+  func roleplayStatus(work: String, chapter: String) async throws -> RoleplayEpisode {
+    let data = try await call("roleplay/\(work)/\(chapter)/status")
+    try Task.checkCancellation()
+    return try JSONDecoder().decode(RoleplayEpisode.self, from: data)
+  }
+
+  func watchedEpisode(_ scope: EpisodeWatchScope, status: RoleplayEpisode) async throws -> RoleplayEpisode? {
+    guard hasChatIdentity else { return nil }
+    let owner = readerGeneration
+    let data = try await chatCall(scope.path, query: [URLQueryItem(name: "history", value: "1")])
+    try Task.checkCancellation()
+    guard owner == readerGeneration else { throw CancellationError() }
+    let current = try JSONDecoder().decode(RoleplayEpisode.self, from: data)
+    try status.validateAccountEpisode(current)
+    return current.watched == true ? current : nil
+  }
+
+  func confirmEpisodeWatch(_ scope: EpisodeWatchScope, status checkedStatus: RoleplayEpisode? = nil,
+                           whileCurrent: @MainActor () -> Bool = { true }) async throws -> RoleplayEpisode {
+    let owner = readerGeneration
+    guard whileCurrent() else { throw CancellationError() }
+    let status: RoleplayEpisode
+    if let checkedStatus { status = checkedStatus }
+    else { status = try await roleplayStatus(work: scope.work, chapter: scope.chapter) }
+    try scope.validate(status)
+    guard whileCurrent(), owner == readerGeneration else { throw CancellationError() }
+    if let current = try await watchedEpisode(scope, status: status) { return current }
+    try Task.checkCancellation()
+    let data = try await chatCall(scope.path + "/confirm",
+      ["watched": true, "expectedRevision": scope.revision, "expectedEpisode": scope.episode],
+      start: true, whileCurrent: { whileCurrent() && owner == self.readerGeneration })
+    try Task.checkCancellation()
+    guard whileCurrent(), owner == readerGeneration else { throw CancellationError() }
+    let current = try JSONDecoder().decode(RoleplayEpisode.self, from: data)
+    try scope.validate(current)
+    guard current.watched == true else { throw RoleplayEntryIssue.outOfSync }
+    return current
+  }
+}
+
 struct RoleplayInvite: Hashable {
   let work, chapter: String
   let revision: Int64
@@ -451,6 +546,8 @@ private struct EpisodeRoleplayPanel: View {
   let restoration: ActivityConversation?
   @Binding var signIn: Bool
   @Environment(Shelf.self) private var shelf
+  @Environment(\.openRoleplay) private var openRoleplay
+  @Environment(\.dismiss) private var dismiss
   @Environment(\.dynamicTypeSize) private var textSize
   @Environment(\.readerCatalog) private var catalog
   @FocusState private var composerFocused: Bool
@@ -485,6 +582,7 @@ private struct EpisodeRoleplayPanel: View {
   @State private var unavailableRerollTarget: String?
   @State private var rerollIssue: String?
   @State private var refreshAfterRerollConflict = false
+  @State private var fallbackWatchPrompt = false
 
   enum Aside: String, Identifiable {
     case source = "回看这一幕", predictions = "下集线索与猜想"
@@ -562,6 +660,28 @@ private struct EpisodeRoleplayPanel: View {
       }
       .presentationDetents([.medium, .large])
     }
+    .sheet(isPresented: $fallbackWatchPrompt, onDismiss: {
+      if episode?.watched != true && entryIssue == nil && statusIssue == nil { dismiss() }
+    }) {
+      if let episode, let scope = EpisodeWatchScope(work: work, chapter: chapter, status: episode) {
+        EditorialSheet(title: episodeLabel, closeTitle: "取消",
+          closeIdentifier: "roleplay-cancel", onClose: { fallbackWatchPrompt = false }) {
+          Text("角色对话会聊到本集剧情。").font(.subheadline).foregroundStyle(editorialMuted)
+          Button(scope.confirmTitle) {
+            perform {
+              try await confirm(scope)
+              fallbackWatchPrompt = false
+            }
+          }
+          .buttonStyle(EditorialButtonStyle(prominent: true))
+          .disabled(busy || trialNotice?.requiresLogin == true).accessibilityIdentifier("roleplay-confirm")
+          if let trialNotice { TrialPrompt(notice: trialNotice, signIn: $signIn) }
+          if let issue = entryIssue?.rawValue ?? issue { Text(issue).foregroundStyle(editorialMuted) }
+        }
+        .presentationDetents([.height(episode.episode == 1 ? 230 : 300), .medium])
+        .interactiveDismissDisabled(busy)
+      }
+    }
   }
 
   private func recovery(_ message: String, identifier: String, chooseScene: Bool, retry: Bool) -> some View {
@@ -583,7 +703,9 @@ private struct EpisodeRoleplayPanel: View {
       }
       VStack(alignment: .leading, spacing: 0) {
         if chooseScene {
-          NavigationLink(value: Page.episodeRoleplay(work, chapter, title, selection: .chooser)) {
+          Button {
+            openRoleplay(.init(work: work, chapter: chapter, title: title, selection: .chooser), nil)
+          } label: {
             Label("重新选择本集场景", systemImage: "person.bubble").frame(minHeight: 44)
           }.accessibilityIdentifier("roleplay-reselect-episode")
         }
@@ -640,21 +762,16 @@ private struct EpisodeRoleplayPanel: View {
         }
       }
     } else if !loading && statusIssue == nil {
-      VStack(alignment: .leading, spacing: 14) {
-        Text(episode.status == "aired" ? "看完\(episodeLabel)了吗？" : episodeLabel + "还没播出")
-          .font(editorialTitle(.title3, size: 20, dynamicTypeSize: textSize))
-          .monospacedDigit().accessibilityIdentifier("roleplay-episode-heading")
-        if episode.status == "aired" {
-          Text("和角色聊会涉及本集剧情。").font(.subheadline).foregroundStyle(editorialMuted)
-          Button("我看完\(episodeLabel)了") { perform { try await confirm(episode) } }
-            .buttonStyle(EditorialButtonStyle(prominent: true))
-            .disabled(trialNotice?.requiresLogin == true)
-            .monospacedDigit().accessibilityIdentifier("roleplay-confirm")
+      if episode.status == "aired" {
+        Text(episodeLabel + " · 角色对话").font(.headline).monospacedDigit()
+        HStack(spacing: 16) {
+          if canReadChapter { readChapterLink }
+          if episode.episode > 1 { priorLink(episode) }
         }
-        priorLink(episode)
-      }.disabled(busy).padding(18).editorialCard(cornerRadius: 18)
-      if episode.status != "aired" {
-        recovery("本集播出后开放角色对话。", identifier: "roleplay-unavailable", chooseScene: false, retry: false)
+      } else {
+        recovery(episodeLabel + "播出后开放角色对话。", identifier: "roleplay-unavailable",
+          chooseScene: false, retry: false)
+        if episode.episode > 1 { priorLink(episode) }
       }
     }
   }
@@ -917,7 +1034,7 @@ private struct EpisodeRoleplayPanel: View {
     if endpoint == path + "/status" {
       data = try await shelf.call(endpoint)
     } else {
-      data = try await shelf.chatCall(endpoint, body, start: endpoint == path + "/confirm")
+      data = try await shelf.chatCall(endpoint, body)
     }
     try Task.checkCancellation()
     guard owner == accountID else { throw CancellationError() }
@@ -1008,13 +1125,8 @@ private struct EpisodeRoleplayPanel: View {
     }
   }
 
-  private func confirm(_ snapshot: RoleplayEpisode) async throws {
-    let status = try await publicStatus()
-    guard status.status == "aired", let revision = status.revision else { throw RoleplayEntryIssue.withdrawn }
-    guard status.revision == snapshot.revision else { throw RoleplayEntryIssue.outOfSync }
-    let current: RoleplayEpisode = try await read(path + "/confirm", ["watched": true, "expectedRevision": revision])
-    try status.validateAccountEpisode(current)
-    guard current.watched == true else { throw RoleplayEntryIssue.outOfSync }
+  private func confirm(_ scope: EpisodeWatchScope) async throws {
+    let current = try await shelf.confirmEpisodeWatch(scope, whileCurrent: { fallbackWatchPrompt })
     try await enter(current)
   }
 
@@ -1081,7 +1193,10 @@ private struct EpisodeRoleplayPanel: View {
       try await reopen(activeRoom, current: current)
       return
     }
-    guard current.watched == true else { return }
+    guard current.watched == true else {
+      if current.status == "aired" { fallbackWatchPrompt = true }
+      return
+    }
     if entries.isEmpty {
       switch effectiveSelection {
       case .invitation: throw RoleplayEntryIssue.invitationExpired
@@ -1089,7 +1204,7 @@ private struct EpisodeRoleplayPanel: View {
       default: throw RoleplayEntryIssue.empty
       }
     }
-    if effectiveSelection == .episode, !choosing, entries.count == 1, let scene = entries.first {
+    if effectiveSelection != .chooser, !choosing, entries.count == 1, let scene = entries.first {
       try await open(scene, current)
     }
   }
@@ -1481,10 +1596,10 @@ private struct ActivityGuessContent: View {
   @State private var sourceFailed = false
   @State private var targetFailed = false
   @State private var revealFailed = false
-  @State private var loaded = false
   @State private var loading = true
   @State private var watched = false
   @State private var confirming = false
+  @State private var visible = false
   @State private var refresh = 0
 
   private var sourcePath: String { "roleplay/\(guess.work)/\(guess.chapter)" }
@@ -1531,6 +1646,8 @@ private struct ActivityGuessContent: View {
       }
     }
     .accessibilityIdentifier("activity-guess-detail")
+    .onAppear { visible = true }
+    .onDisappear { visible = false }
     .task(id: refresh) { await load() }
   }
 
@@ -1546,19 +1663,18 @@ private struct ActivityGuessContent: View {
       .accessibilityIdentifier("activity-guess-result")
     } else if revealFailed {
       Text(watched ? "猜想结果没加载出来。" : "看完记录没能保存。").foregroundStyle(editorialMuted)
-      Button("重试") {
-        if watched { refresh += 1 }
-        else { confirm() }
-      }.frame(minHeight: 44)
+      Button("重试") { refresh += 1 }.frame(minHeight: 44)
         .disabled(confirming)
     } else if watched, target?.status == "aired" {
       Text("这道猜想在这集还没有结果。").foregroundStyle(editorialMuted)
     } else if let label = targetLabel {
-      Text("看完\(label)，再来揭晓。").foregroundStyle(editorialMuted).monospacedDigit()
       if target?.status == "aired" {
-        Button("我看完\(label)了") { confirm() }
+        Text("看完\(label)后可揭晓。").foregroundStyle(editorialMuted).monospacedDigit()
+        Button("看完了，揭晓猜想") { confirm() }
           .buttonStyle(EditorialButtonStyle(prominent: true)).monospacedDigit()
           .disabled(confirming).accessibilityIdentifier("activity-guess-confirm")
+      } else {
+        Text("\(label)播出后可揭晓。").foregroundStyle(editorialMuted)
       }
     } else if !targetFailed {
       Text("揭晓的集数还没公布。").foregroundStyle(editorialMuted)
@@ -1583,10 +1699,9 @@ private struct ActivityGuessContent: View {
     sourceFailed = false
     targetFailed = false
     revealFailed = false
-    if !loaded {
-      watched = guess.watched == true
-      loaded = true
-    }
+    watched = false
+    result = nil
+    target = nil
     defer { if !Task.isCancelled { loading = false } }
     await loadOriginal()
     guard !Task.isCancelled, let targetPath else { return }
@@ -1597,7 +1712,11 @@ private struct ActivityGuessContent: View {
         return
       }
       target = status
-      if status.status == "aired" && watched { try await loadResult(targetPath) }
+      if let chapter = guess.revealChapter,
+         let scope = EpisodeWatchScope(work: guess.work, chapter: chapter, status: status) {
+        watched = try await shelf.watchedEpisode(scope, status: status) != nil
+        if watched { try await loadResult(targetPath) }
+      }
     } catch AccountError.response(404, _, _) {
       target = nil
       watched = false
@@ -1641,17 +1760,15 @@ private struct ActivityGuessContent: View {
   }
 
   private func confirm() {
-    guard shelf.user != nil, let targetPath, let target, target.status == "aired", !confirming else { return }
+    guard shelf.user != nil, let targetPath, let target, let chapter = guess.revealChapter,
+      let scope = EpisodeWatchScope(work: guess.work, chapter: chapter, status: target),
+      !watched, !confirming else { return }
     confirming = true
     revealFailed = false
     Task {
       defer { confirming = false }
       do {
-        let confirmed: RoleplayEpisode = try await read(targetPath + "/confirm", ["watched": true])
-        guard confirmed.status == "aired", confirmed.watched == true, confirmed.episode == target.episode else {
-          revealFailed = true
-          return
-        }
+        _ = try await shelf.confirmEpisodeWatch(scope, whileCurrent: { visible && !watched })
         watched = true
         try await loadResult(targetPath)
       } catch is CancellationError {

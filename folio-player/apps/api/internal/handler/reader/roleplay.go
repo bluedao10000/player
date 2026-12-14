@@ -57,14 +57,19 @@ type roleplayTurnRequest struct {
 }
 
 type roleplayEpisode struct {
-	Title     string              `json:"title,omitempty"`
-	Episode   int                 `json:"episode"`
-	Status    string              `json:"status"`
-	Watched   bool                `json:"watched"`
-	Revision  int64               `json:"revision,omitempty"`
-	Entries   []roleplay.Entry    `json:"entries,omitempty"`
-	Editorial *roleplay.Editorial `json:"editorial,omitempty"`
-	Sessions  []roleplaySummary   `json:"sessions,omitempty"`
+	Title     string               `json:"title,omitempty"`
+	Episode   int                  `json:"episode"`
+	Status    string               `json:"status"`
+	Watched   bool                 `json:"watched"`
+	Revision  int64                `json:"revision,omitempty"`
+	Entries   []roleplaySceneEntry `json:"entries,omitempty"`
+	Editorial *roleplay.Editorial  `json:"editorial,omitempty"`
+	Sessions  []roleplaySummary    `json:"sessions,omitempty"`
+}
+
+type roleplaySceneEntry struct {
+	roleplay.Entry
+	Opening string `json:"opening,omitempty"`
 }
 
 type roleplaySummary struct {
@@ -251,7 +256,7 @@ func (s service) respondRoleplayEpisode(c *gin.Context, scope roleplayScope, pub
 	if response.Watched {
 		response.Revision = publication.Revision
 		for _, scene := range publication.Scenes {
-			response.Entries = append(response.Entries, scene.Entry())
+			response.Entries = append(response.Entries, roleplaySceneEntry{Entry: scene.Entry(), Opening: scene.Opening})
 		}
 		editorial := publication.ReaderEditorial()
 		editorial.Followups = scope.visibleFollowups(editorial.Followups)
@@ -297,8 +302,10 @@ func (s service) confirmRoleplayWatch(c *gin.Context) {
 	var input struct {
 		Watched          bool   `json:"watched"`
 		ExpectedRevision *int64 `json:"expectedRevision"`
+		ExpectedEpisode  *int   `json:"expectedEpisode"`
 	}
-	if c.ShouldBindJSON(&input) != nil || !input.Watched || !validExpectedRoleplayRevision(input.ExpectedRevision) {
+	if c.ShouldBindJSON(&input) != nil || !input.Watched || !validExpectedRoleplayRevision(input.ExpectedRevision) ||
+		(input.ExpectedEpisode != nil && *input.ExpectedEpisode < 1) {
 		roleplayFailure(c, roleplay.ErrInvalidTurn)
 		return
 	}
@@ -316,7 +323,8 @@ func (s service) confirmRoleplayWatch(c *gin.Context) {
 		if err != nil {
 			return err
 		}
-		if input.ExpectedRevision != nil && publication.Revision != *input.ExpectedRevision {
+		if (input.ExpectedRevision != nil && publication.Revision != *input.ExpectedRevision) ||
+			(input.ExpectedEpisode != nil && publication.Episode != *input.ExpectedEpisode) {
 			return errRoleplayRevision
 		}
 		if !publication.Aired(scope.region, time.Now()) {

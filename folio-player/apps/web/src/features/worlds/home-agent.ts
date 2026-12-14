@@ -4,9 +4,9 @@ import type { DiscoverCard } from './discover'
 import { publicEpisodeHook, type LatestUpdate } from './latest-updates'
 import { publicRoleplayStatus } from './roleplay-status'
 import { askHref } from './work-selection'
+import type { EpisodeWatchTarget } from './episode-watch-entry'
 
-type EpisodeLink = Pick<LatestUpdate, 'work' | 'chapter' | 'episode' | 'href' | 'revision'>
-type FeaturedChapter = Omit<EpisodeLink, 'revision'> & { image?: string; hook: string }
+type FeaturedChapter = Omit<EpisodeWatchTarget, 'revision'> & { image?: string; hook: string }
 export type HomeUpdates = { latest: LatestUpdate[] | null; featuredRevision?: number }
 type HomeAgentData = {
   featured: DiscoverCard[]
@@ -16,14 +16,6 @@ type HomeAgentData = {
 }
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
-
-function chatLabel(episode: number) {
-  return `聊第 ${episode} 集`
-}
-
-function homeChatHref(episode: EpisodeLink) {
-  return `${episode.href}?roleplay=1&latestRevision=${episode.revision}#episode-roleplay`
-}
 
 export function homeFeaturedChapter(work?: DiscoveryWork): FeaturedChapter | undefined {
   if (!work || !slug.test(work.slug) || work.href !== `/work/${work.slug}`) return
@@ -56,8 +48,8 @@ function homeAgentEntry(page: HomeAgentData, episode?: LatestUpdate) {
     return {
       heading: episode.workName,
       accent: `第 ${episode.episode} 集`,
-      action: chatLabel(episode.episode),
-      href: homeChatHref(episode),
+      episode,
+      href: episode.href,
       image: latestEpisodeImage(episode, page),
     }
   }
@@ -100,7 +92,7 @@ function homeFeature(page: HomeAgentData, { latest, featuredRevision }: HomeUpda
     const work = works.find(item => item.slug === episode.work && item.href === `/work/${episode.work}`)
     const hook = publicEpisodeHook(episode.hook)
     if (!work || !hook || !episode.image || !imageUrl(episode.image)) return []
-    return [{ work, hook, image: episode.image, href: homeChatHref(episode), action: chatLabel(episode.episode) }]
+    return [{ work, hook, image: episode.image, episode }]
   })
   const teaser = teasers.find(item => item.work.slug !== latest?.[0]?.work) ?? teasers[0]
   const work = teaser?.work ?? lead
@@ -108,8 +100,9 @@ function homeFeature(page: HomeAgentData, { latest, featuredRevision }: HomeUpda
     title: work.title,
     image: teaser?.image ?? work.image,
     description: teaser?.hook ?? work.intro,
-    href: teaser?.href ?? work.href,
-    action: teaser?.action ?? '进入作品',
+    href: teaser?.episode.href ?? work.href,
+    episode: teaser?.episode.href === latest?.[0]?.href ? undefined : teaser?.episode,
+    action: teaser ? '查看本集' : '进入作品',
     companions: page.featured.filter(item => item.slug !== work.slug).slice(0, 2),
   }
 }
@@ -122,8 +115,8 @@ export function homeDiscovery(page: HomeAgentData, updates: HomeUpdates) {
     recent: rest.map(item => ({
       key: item.work,
       title: item.workName,
-      action: chatLabel(item.episode),
-      href: homeChatHref(item),
+      episode: item,
+      href: item.href,
       image: latestEpisodeImage(item, page),
     })),
     feature: homeFeature(page, updates),

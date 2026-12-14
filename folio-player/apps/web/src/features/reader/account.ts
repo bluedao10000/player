@@ -110,12 +110,21 @@ function forgetGuest() {
   try { sessionStorage.removeItem(guestKey) } catch {}
 }
 
-export function ensureGuestSession(): Promise<string> {
-  return provisioning ??= request('guest/session', {}).then(({ id }: { id: string }) => {
+export function ensureGuestSession(signal?: AbortSignal): Promise<string> {
+  if (provisioning) return provisioning
+  const pending = request('guest/session', {}, undefined, false, signal).then(({ id }: { id: string }) => {
+    if (current && current !== 'error') throw new ReaderRequestError('登录账户已切换，请再试一次。', 409)
     guestId = id
     try { sessionStorage.setItem(guestKey, id) } catch {}
     return id
-  }).catch(error => { forgetGuest(); throw error })
+  }).catch(error => {
+    if (provisioning === pending) forgetGuest()
+    throw error
+  }).finally(() => {
+    if (provisioning === pending) provisioning = undefined
+  })
+  provisioning = pending
+  return pending
 }
 
 export function isGuestTrialError(error: unknown): error is ReaderRequestError {

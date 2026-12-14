@@ -29,7 +29,7 @@ import { explorationSessionId } from '@anime/shared/exploration'
 import { WorkOverview } from './work-overview'
 import { workSelection } from './work-selection'
 import { episodeRoleplayHref } from './episode-roleplay-links'
-import { characterRoleplayLinks } from './roleplay-status'
+import { characterRoleplayLinks, publicRoleplayStatus } from './roleplay-status'
 
 export function WorldTrail({ work }: { work: WorldCard }) {
   return (
@@ -265,23 +265,41 @@ export function PersonPage({
 }
 
 export function CharacterConversationLinks({ work, character, appearances }: Pick<CharacterDetail, 'work' | 'character' | 'appearances'>) {
-  const [roleplay, setRoleplay] = useState<{ work: string; character: string; href: string }>()
+  const [roleplay, setRoleplay] = useState<{ work: string; character: string; appearances: ChapterCard[]; href: string }>()
   useEffect(() => {
     const controller = new AbortController()
     void characterRoleplayLinks(work.slug, character.slug, appearances, controller.signal).then(links => {
       if (!controller.signal.aborted) {
-        setRoleplay(links[0] && { work: work.slug, character: character.slug, href: links[0].href })
+        setRoleplay(links[0] && { work: work.slug, character: character.slug, appearances, href: links[0].href })
       }
     })
     return () => controller.abort()
   }, [work.slug, character.slug, appearances])
-  const href = roleplay?.work === work.slug && roleplay.character === character.slug ? roleplay.href : undefined
+  const href = roleplay?.work === work.slug && roleplay.character === character.slug && roleplay.appearances === appearances ? roleplay.href : undefined
   return (
     <nav className="world-conversation-actions" aria-label="对话方式">
       <a href="#exploration">和 Folio 聊聊{character.name}</a>
       {href && <a href={href}>和{character.name}说话</a>}
     </nav>
   )
+}
+
+function ChapterRoleplayLink({ work, chapter }: { work: WorldCard; chapter: ChapterCard }) {
+  const [target, setTarget] = useState<{ work: string; chapter: ChapterCard; href: string }>()
+  useEffect(() => {
+    const controller = new AbortController()
+    void publicRoleplayStatus(work.slug, chapter.slug, 2500, controller.signal).then(status => {
+      if (controller.signal.aborted) return
+      if (status?.status !== 'aired' || status.revision === undefined ||
+        (chapter.episode !== undefined && chapter.episode !== status.episode)) {
+        setTarget(undefined)
+        return
+      }
+      setTarget({ work: work.slug, chapter, href: episodeRoleplayHref(chapter.href, { kind: 'episode', revision: status.revision }) })
+    })
+    return () => controller.abort()
+  }, [work.slug, chapter])
+  return target?.work === work.slug && target.chapter === chapter ? <a href={target.href}>找角色</a> : null
 }
 
 export function ReadingBlocks({
@@ -350,7 +368,7 @@ function Edition({page}: {page: ChapterDetail}) {
   const ask=askHref(work.href,chapter)
   const links=(items:string[],choice=false)=>items.map((q,i)=><a className="edition-prompt" key={i} onClick={()=>{if(!choice)track('edition_prompt',chapter.href,i+1)}}
     href={ask+'&prompt='+encodeURIComponent(choice ? q+' 这样会怎样？' : q)}>{q}<span aria-hidden>↗</span></a>)
-  const previous=g.previous
+  const previous=chapter.episode === 1 ? undefined : g.previous
   const next=g.next || page.next_chapter?.slug
   return <Layout active="works">
     <WorldTrail work={work}/>
@@ -361,7 +379,7 @@ function Edition({page}: {page: ChapterDetail}) {
         <header><small>{work.title}　/　{chapter.label}</small>
           <h1>{chapter.title}</h1><p>{chapter.intro}</p>
           <div className="edition-actions"><a href={ask}>和 Folio 聊剧情</a>
-            <a href={episodeRoleplayHref(chapter.href)}>找角色</a>
+            <ChapterRoleplayLink work={work} chapter={chapter}/>
             <Save href={chapter.href} title={chapter.title} work={work.title}/>
           </div>
         </header>
@@ -371,7 +389,7 @@ function Edition({page}: {page: ChapterDetail}) {
         </details>
         <section><small>人物解读　·　含本集情节</small><h2>{g.motiveTitle}</h2><p>{g.motive}</p></section>
         <section><h2>再看一眼</h2>{g.details.map((text,i)=><p className="edition-note" key={i}>{text}</p>)}
-          {g.connection && <><small>回到上一集</small><p>{g.connection}</p></>}
+          {g.connection && chapter.episode !== 1 && <><small>回到上一集</small><p>{g.connection}</p></>}
         </section>
         <section><h2>换成你呢？</h2>{links(g.choices,true)}</section>
         <details><summary>资料与原文</summary><a href={g.source} rel="noreferrer" target="_blank">Bangumi 分集资料 ↗</a>
@@ -431,7 +449,7 @@ export function ChapterPage(page: ChapterDetail) {
       <div className="column">
         <nav className="world-conversation-actions" aria-label="对话方式">
           <a href="#exploration">和 Folio 聊剧情</a>
-          <a href={episodeRoleplayHref(chapter.href)}>找角色</a>
+          <ChapterRoleplayLink work={work} chapter={chapter} />
         </nav>
         <Exploration work={work} chapter={chapter} />
       </div>

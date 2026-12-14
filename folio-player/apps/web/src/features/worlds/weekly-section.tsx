@@ -1,24 +1,28 @@
 import { useEffect, useState } from 'react'
 import { request, useAccount } from '../reader/account'
 import { weeklyLabels } from './weekly-labels'
+import { roleplayChapterHref } from './episode-roleplay-links'
+import { watchEpisodeHref, type EpisodeWatchTarget } from './episode-watch-entry'
 import {
   episodeKey, parseWeeklyFollows, readWeeklyWatches, weeklyChapterHref, weeklyFollowsAction,
   weeklyLocalTime, weeklyRows, weeklyWatchesAction, type WeeklyUpdate, type WeeklyProgress,
 } from './weekly-updates'
 import './weekly-updates.css'
 
-export function WeeklySection({ updates }: { updates: WeeklyUpdate[] | null }) {
+type WeeklyProps = { updates: WeeklyUpdate[] | null; roleplay?: EpisodeWatchTarget[] | null }
+
+export function WeeklySection({ updates, roleplay }: WeeklyProps) {
   if (updates?.length === 0) return null
-  return <WeeklyAccountEpisodes updates={updates} />
+  return <WeeklyAccountEpisodes updates={updates} roleplay={roleplay} />
 }
 
-function WeeklyAccountEpisodes({ updates }: { updates: WeeklyUpdate[] | null }) {
+function WeeklyAccountEpisodes({ updates, roleplay }: WeeklyProps) {
   const account = useAccount()
   const reader = account && account !== 'error' && !account.pending ? account.id : undefined
-  return <WeeklyEpisodes key={reader ?? ''} updates={updates} reader={reader} />
+  return <WeeklyEpisodes key={reader ?? ''} updates={updates} roleplay={roleplay} reader={reader} />
 }
 
-function WeeklyEpisodes({ updates, reader }: { updates: WeeklyUpdate[] | null; reader?: string }) {
+function WeeklyEpisodes({ updates, roleplay, reader }: WeeklyProps & { reader?: string }) {
   const labels = weeklyLabels
   const [zone, setZone] = useState('Asia/Shanghai')
   const [follows, setFollows] = useState<Set<string>>()
@@ -75,12 +79,17 @@ function WeeklyEpisodes({ updates, reader }: { updates: WeeklyUpdate[] | null; r
   const rows = updates ? weeklyRows(updates, follows, currentWatches?.progress) : []
   return <section className="folio-weekly-updates" aria-labelledby="weekly-updates-heading">
     <h2 id="weekly-updates-heading">{labels.title}</h2>
-    {updates === null && <p role="status">{labels.failed}</p>}
+    {updates === null && <p role="status">{labels.failed} <a href="/works">浏览作品</a></p>}
     {followError && <p role="status">{followError === 'load' ? labels.followsError : labels.followError}</p>}
     {currentWatches && !watched && <p role="status">{labels.watchesError}</p>}
     {rows.length > 0 && <ul className="folio-weekly-list">
-      {rows.map(item => <li key={episodeKey(item)}>
-        <a className="folio-weekly-row" href={weeklyChapterHref(item)}>
+      {rows.map(item => {
+        const key = episodeKey(item)
+        const aired = item.status === 'aired'
+        const available = aired && roleplay?.find(episode => episodeKey(episode) === key && episode.episode === item.episode)
+        const continues = aired && chatted?.has(key)
+        return <li key={key}>
+        <a className="folio-weekly-row" href={aired ? roleplayChapterHref(item.work, item.chapter) : '/work/' + item.work}>
           <strong>{item.workName}</strong>
           <span>{labels.episode(item.episode)}</span>
           <span>{labels[item.status]}
@@ -89,11 +98,12 @@ function WeeklyEpisodes({ updates, reader }: { updates: WeeklyUpdate[] | null; r
           {item.airedAt && <time dateTime={item.airedAt}>{weeklyLocalTime(item.airedAt, 'zh-CN', zone)}</time>}
         </a>
         <div className="folio-weekly-actions">
-          {chatted?.has(episodeKey(item)) && <a className="ui-btn" href={weeklyChapterHref(item, undefined, true)}>{labels.resume}</a>}
+          {continues ? <a className="ui-btn" href={weeklyChapterHref(item, undefined, true)}>{labels.resume}</a>
+            : available && <a className="ui-btn" href={watchEpisodeHref(available)}>找角色</a>}
           {follows && <button className="ui-btn folio-weekly-follow" type="button" aria-pressed={follows.has(item.work)}
             disabled={saving} onClick={() => void toggleFollow(item.work)}>{follows.has(item.work) ? labels.unfollow : labels.follow}</button>}
         </div>
-      </li>)}
+      </li>})}
     </ul>}
   </section>
 }

@@ -10,6 +10,7 @@ const vite = await createServer({
 test.after(() => vite.close())
 const { landing } = await vite.ssrLoadModule('/src/features/seo/landing.server.ts')
 const { episodeRoleplayTarget, sharedRoleplayHref } = await vite.ssrLoadModule('/src/features/worlds/episode-roleplay-links.ts')
+const { readRoleplayWorkContext } = await vite.ssrLoadModule('/src/features/worlds/episode-roleplay-context.ts')
 const parse = value => episodeRoleplayTarget(new URLSearchParams(value))
 
 test('chapter links distinguish legacy, character and exact scene scopes', () => {
@@ -39,12 +40,21 @@ test('chapter links distinguish legacy, character and exact scene scopes', () =>
   ]) assert.deepEqual(parse(query), { kind: 'invalid' }, query)
 })
 
-test('exact and original story landings request public status only and offer same-episode recovery', async t => {
+test('exact and original story landings use public status and spoiler-free work context', async t => {
   const logged = []
   t.mock.method(globalThis, 'fetch', async target => {
     const url = new URL(target)
     logged.push(url.pathname)
     assert.equal(url.search, '')
+    if (url.pathname.startsWith('/api/v1/knowledge/worlds/')) {
+      const work = url.pathname.split('/').at(-1)
+      return Response.json({
+        work: { slug: work, title: '公开作品名', hero_asset_key: '/i/' + 'a'.repeat(64) },
+        chapters: [{
+          slug: 'one', episode: 1, href: '/work/' + work + '/chapter/one', title: '此前的剧情标题', intro: '不应展示的剧情',
+        }, { slug: 'five', episode: 5, href: '/work/' + work + '/chapter/five', title: '以后才播出的剧情' }],
+      })
+    }
     return Response.json({ title: '公开分集名', episode: 4, status: 'aired', revision: 7,
       entries: [{ opening: '隐藏的场景开场', characterName: '隐藏的名称' }], prompt: '未确认前隐藏的提示' })
   })
@@ -56,19 +66,36 @@ test('exact and original story landings request public status only and offer sam
     return response.text()
   }
   const current = await run(path, 'roleplay=1&latestRevision=7' + exact)
-  assert.match(current, /公开分集名/)
-  assert.doesNotMatch(current, /隐藏的场景开场|隐藏的名称|未确认前隐藏的提示/)
+  assert.match(current, /公开作品名/)
+  assert.match(current, /href="\/work\/serial\/chapter\/one">第 1 集/)
+  assert.match(current, /<img[^>]*aaaaaaaa/)
+  assert.doesNotMatch(current, /隐藏的场景开场|隐藏的名称|未确认前隐藏的提示|不应展示的剧情|以后才播出的剧情|此前的剧情标题|选择本集场景/)
   const stale = await run(path, 'roleplay=1&latestRevision=6' + exact)
   assert.match(stale, /指向的版本已更新/)
   assert.match(stale, /href="\/work\/serial\/chapter\/four\?roleplay=1#episode-roleplay">选择本集场景/)
   assert.match(stale, /href="\/work\/serial">查看作品/)
-  assert.match(await run('/story/last-ferry', 'roleplay=1&latestRevision=7' + exact), /公开分集名/)
+  assert.match(await run('/story/last-ferry', 'roleplay=1&latestRevision=7' + exact), /公开作品名/)
   assert.match(await run(path, 'roleplay=1&latestRevision=7&roleScene=gate'), /角色链接不完整/)
   assert.deepEqual(logged, [
     '/api/v1/reader/roleplay/serial/four/status',
+    '/api/v1/knowledge/worlds/serial',
     '/api/v1/reader/roleplay/serial/four/status',
+    '/api/v1/knowledge/worlds/serial',
     '/api/v1/reader/roleplay/tidepost/last-ferry/status',
+    '/api/v1/knowledge/worlds/tidepost',
   ])
+})
+
+test('a work hero pulled from episode art stays out of the gate even without a chapter image', async t => {
+  const chapter = { slug: 'one', episode: 1, href: '/story/one', image: null }
+  t.mock.method(globalThis, 'fetch', async target => {
+    assert.equal(new URL(target).pathname, '/api/v1/knowledge/worlds/tidepost')
+    return Response.json({
+      work: { slug: 'tidepost', title: '作品名', hero_asset_key: '/art/episode-scenes/' + 'a'.repeat(64) + '.jpg' },
+      chapters: [chapter, { slug: 'two', episode: 2, href: '/story/two' }],
+    })
+  })
+  assert.deepEqual(await readRoleplayWorkContext('tidepost', 'one', 1), { title: '作品名', cover: undefined, earlier: [] })
 })
 
 test('character SSR only links aired episodes with a public availability match', async t => {

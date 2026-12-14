@@ -98,6 +98,12 @@
   border: 0;
 }
 .episode-roleplay-session-head h3 { margin: 0; }
+.episode-roleplay-session-head a.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  text-decoration: none;
+}
 
 .episode-roleplay-page {
   width: min(44rem, calc(100% - 2rem));
@@ -116,6 +122,90 @@
   font-size: clamp(1.4rem, 5vw, 1.85rem);
   line-height: 1.35;
 }
+.episode-roleplay-page .episode-roleplay-gate {
+  max-width: 33rem;
+  margin-inline: auto;
+}
+.episode-roleplay-page .episode-roleplay-context-page {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.episode-roleplay-gate > .episode-roleplay-actions {
+  margin-bottom: 0;
+}
+.episode-roleplay-work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  max-width: 100%;
+  color: var(--muted, #bcb8d5);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.episode-roleplay-work-link span { font-size: 1.4rem; }
+.episode-roleplay-entry-context {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block: .45rem 1rem;
+}
+.episode-roleplay-entry-context img {
+  width: clamp(3.5rem, 18vw, 5rem);
+  height: auto;
+  aspect-ratio: 5 / 7;
+  object-fit: cover;
+  border-radius: .5rem;
+}
+.episode-roleplay-entry-context p {
+  margin: 0 0 .35rem;
+  font-size: .875rem;
+  color: var(--muted, #bcb8d5);
+}
+.episode-roleplay-page .episode-roleplay-entry-context h1 { margin-block: 0 .35rem; }
+.episode-roleplay-context-page .episode-roleplay-actions { gap: .75rem; }
+.episode-roleplay-context-page .episode-roleplay-enter {
+  min-height: 48px;
+  padding-inline: 1.1rem;
+  font-weight: 650;
+}
+.episode-roleplay-read-entry {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  color: inherit;
+  background: var(--surface, #161829);
+  text-decoration: none;
+}
+.episode-roleplay-earlier {
+  margin-block: 1.75rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line, #35374c);
+}
+.episode-roleplay-earlier h2 {
+  margin: 0 .65rem .55rem;
+  font-size: 1rem;
+  color: var(--muted, #bcb8d5);
+}
+.episode-roleplay-earlier ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.episode-roleplay-earlier li + li { border-top: 1px solid var(--line, #35374c); }
+.episode-roleplay-earlier a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: .65rem;
+  color: inherit;
+  text-decoration: none;
+}
+.episode-roleplay-earlier a:hover { background: var(--surface, #161829); }
+.episode-roleplay-earlier a > span { color: var(--muted, #bcb8d5); font-size: .875rem; }
 .episode-roleplay-navigation {
   gap: .65rem;
   margin: 1.15rem 0 0;

@@ -20,7 +20,9 @@ try {
     })
     assert.equal(response.status(), 204)
     assert.ok(!(await page.context().cookies()).some(cookie => cookie.name === 'folio_guest'))
-    await page.goto(new URL(returnTo, url).href)
+    const destination = new URL(returnTo, url).href
+    if (page.url() === destination) await page.reload()
+    else await page.goto(destination)
   }
   const guest = await browser.newPage()
   guest.setDefaultTimeout(10000)
@@ -70,25 +72,64 @@ try {
 
   const role = await browser.newPage()
   role.setDefaultTimeout(10000)
+  const roleWrites = []
+  const roleReads = []
+  role.on('request', request => {
+    const path = new URL(request.url()).pathname
+    if (request.method() === 'POST' && path.startsWith('/reader-auth/roleplay/'))
+      roleWrites.push({ path, input: request.postDataJSON() })
+  })
+  role.on('response', response => {
+    const path = new URL(response.url()).pathname
+    if (response.request().method() === 'GET' && (path.startsWith('/reader-auth/roleplay/') || path === '/reader-auth/state'))
+      roleReads.push([path.includes('/sessions/') ? 'saved scene' : path.split('/').at(-1), response.status()])
+  })
   await role.goto(new URL('/work/test-serial/chapter/chapter-four?roleplay=1#episode-roleplay', url).href)
-  const confirm = role.getByRole('button', { name: '我看完了' })
+  const confirm = role.getByRole('button', { name: '看完了，开始聊' })
   await confirm.waitFor()
   assert.ok(!(await role.context().cookies()).some(cookie => cookie.name === 'folio_guest'))
+  assert.deepEqual(roleWrites, [])
   await confirm.click()
-  await role.getByRole('button', { name: /^找.+聊聊$/ }).first().click()
   const line = role.getByRole('textbox', { name: /^想对.+说什么？$/ })
+  await role.locator('.episode-roleplay-bubble').first().waitFor()
   assert.equal(await line.inputValue(), '你为什么没叫醒我？')
   assert.equal(await role.getByRole('log').textContent(), '')
+  assert.deepEqual(roleWrites.map(write => write.path.split('/').at(-1)), ['confirm'])
   for (const text of ['你好', '你要去哪里？', ...Array.from({ length: 8 }, (_, i) => `再问一次 ${i + 3}？`), '我可以一起去吗？']) {
     await line.fill(text)
     await role.getByRole('button', { name: '发送' }).click()
     if (text !== '我可以一起去吗？') await role.getByText(text, { exact: false }).waitFor()
   }
   await role.getByText(/免费试聊 10 轮已用完/).waitFor()
+  const held = roleWrites.at(-1)
   await claim(role, 'guest-role@example.invalid', process.env.FOLIO_TEST_ROLE_CODE)
-  await line.waitFor()
+  try {
+    await line.waitFor()
+  } catch (cause) {
+    const get = async path => {
+      const response = await role.request.get(new URL(path, url).href)
+      return { status: response.status(), data: await response.json().catch(() => undefined) }
+    }
+    const [account, episode, session] = await Promise.all([
+      get('/reader-auth/state'), get('/reader-auth/roleplay/test-serial/chapter-four'), get(held.path),
+    ])
+    const diagnostics = {
+      browserReads: roleReads, onRoleplayPage: new URL(role.url()).pathname.includes('/chapter-four'),
+      draftSaved: await role.evaluate(() => Boolean(sessionStorage.getItem('folio.roleplay/test-serial/chapter-four'))),
+      signInAction: await role.getByRole('link', { name: /登录/ }).count(),
+      account: { status: account.status, signedIn: Boolean(account.data?.id), pending: account.data?.pending },
+      episode: { status: episode.status, watched: episode.data?.watched, resumableSessions: episode.data?.sessions?.filter(item => item.resumable).length },
+      session: { status: session.status, code: session.data?.code, mode: session.data?.state?.mode, turns: session.data?.state?.turns?.length },
+    }
+    throw new Error('Roleplay did not restore its composer after login: ' + JSON.stringify(diagnostics), { cause })
+  }
   assert.equal(new URL(role.url()).hash, '#episode-roleplay')
   assert.equal(await line.inputValue(), '我可以一起去吗？')
+  assert.equal(await confirm.count(), 0)
+  assert.deepEqual(roleWrites.at(-1), held)
+  await role.getByRole('button', { name: '发送' }).click()
+  await role.getByRole('log').getByText('我可以一起去吗？', { exact: true }).waitFor()
+  assert.deepEqual(roleWrites.at(-1), held)
   await role.close()
 
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } })

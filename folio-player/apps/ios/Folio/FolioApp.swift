@@ -15,6 +15,11 @@ struct FolioApp: App {
   @State private var catalogAttempt = 0
   @State private var catalogRequest: Task<Catalog, Error>?
   @State private var latestUpdates = LatestUpdates()
+  @State private var roleplaySheet: RoleplayWatchPrompt?
+  @State private var roleplayTask: Task<Void, Never>?
+  @State private var roleplayWorkTitles: [String: String] = [:]
+  @State private var navigationGeneration = 0
+  @State private var afterWatchPrompt: (route: RoleplayLaunch, tab: FolioTab, path: [Page], reader: Int, navigation: Int)?
   @Environment(\.scenePhase) private var phase
 
   private struct ActivityRefreshKey: Equatable {
@@ -22,6 +27,18 @@ struct FolioApp: App {
     let ready: Bool
     let readerGeneration: Int
     let hasIdentity: Bool
+  }
+
+  private struct RoleplayWatchPrompt: Identifiable {
+    let route: RoleplayLaunch
+    let scope: EpisodeWatchScope?
+    let issue: String?
+    var id: String { route.work + "/" + route.chapter }
+  }
+
+  private struct PublishedWorkTitle: Decodable {
+    struct Work: Decodable { let title: String }
+    let work: Work
   }
 
   private var activityRoot: FolioTab? {
@@ -37,7 +54,7 @@ struct FolioApp: App {
             root(section)
               .navigationDestination(for: Page.self) { page in
                 Destination(page: page, openPage: { tabPaths[section, default: []].append($0) },
-                  onRecommendationChanged: { latestUpdates.invalidate() },
+                  onRecommendationChanged: refreshRecommendations,
                   openLibrary: { openDirectory(.works) })
                   .toolbar(.visible, for: .navigationBar)
                   .tint(page.isConversation ? starlight : sakura)
@@ -50,6 +67,7 @@ struct FolioApp: App {
         }
       }
         .environment(\.readerCatalog, catalog.value)
+        .environment(\.openRoleplay, openRoleplay)
         .environment(shelf).environment(store).tint(sakura).preferredColorScheme(.dark)
         .task(id: catalogAttempt) { await loadCatalog() }
         .task(id: phase) {
@@ -69,8 +87,11 @@ struct FolioApp: App {
           guard root != nil, phase == .active, shelf.accountReady else { return }
           Task { await shelf.loadActivity() }
         }
+        .onChange(of: tab) { navigationGeneration += 1 }
+        .onChange(of: tabPaths[tab] ?? []) { navigationGeneration += 1 }
         .onChange(of: shelf.chatLifetime) { clearActivityPaths() }
         .onChange(of: shelf.readerGeneration) {
+          if roleplaySheet != nil { cancelRoleplayPrompt() }
           if shelf.isGuest && !shelf.hasChatIdentity { clearActivityPaths() }
         }
         .onChange(of: shelf.user?.id) { previous, _ in
@@ -97,6 +118,20 @@ struct FolioApp: App {
           }
         }
         #endif
+        .sheet(item: $roleplaySheet, onDismiss: finishRoleplayPrompt) { prompt in
+          watchPrompt(prompt)
+            .presentationDetents([.height(prompt.route.episode == 1 ? 260 : 330), .medium])
+            .presentationDragIndicator(.visible)
+            .interactiveDismissDisabled(roleplayTask != nil)
+            .task(id: prompt.route.work) { await loadRoleplayWorkTitle(prompt.route) }
+        }
+        .overlay(alignment: .bottom) {
+          if roleplayTask != nil && roleplaySheet == nil {
+            ProgressView("正在打开本集…").font(.footnote)
+              .padding(12).background(.regularMaterial, in: .capsule)
+              .padding(.bottom, 16).allowsHitTesting(false)
+          }
+        }
         .alert(
           "读者账户",
           isPresented: Binding(get: { shelf.issue != nil }, set: { if !$0 { shelf.issue = nil } })
@@ -155,9 +190,162 @@ struct FolioApp: App {
     if case .episodeRoleplay(_, _, _, _, .invitation(let shown)) = tabPaths[tab]?.last, shown == invite {
       return true
     }
-    tabPaths[tab, default: []].append(.episodeRoleplay(invite.work, invite.chapter, title,
-      selection: .invitation(invite)))
+    openRoleplay(.init(work: invite.work, chapter: invite.chapter, title: title, selection: .invitation(invite)), nil)
     return true
+  }
+
+  private func openRoleplay(_ route: RoleplayLaunch, _ authorization: EpisodeWatchScope?) {
+    guard roleplayTask == nil else { return }
+    let origin = tab
+    let originPath = tabPaths[origin] ?? []
+    let originGeneration = navigationGeneration
+    let initiatingOwner = shelf.readerGeneration
+    let startedFromPrompt = roleplaySheet != nil
+    roleplayTask = Task {
+      defer { if !Task.isCancelled { roleplayTask = nil } }
+      var owner = initiatingOwner
+      @MainActor func stillAtEntry() -> Bool {
+        !Task.isCancelled && navigationGeneration == originGeneration &&
+          tab == origin && (tabPaths[origin] ?? []) == originPath &&
+          owner == shelf.readerGeneration && (!startedFromPrompt || roleplaySheet != nil)
+      }
+      do {
+        await shelf.loadAccountEnvironment()
+        if shelf.token != nil && shelf.user == nil { try await shelf.refresh() }
+        try Task.checkCancellation()
+        if authorization != nil && initiatingOwner != shelf.readerGeneration { return }
+        owner = shelf.readerGeneration
+        let status = try await shelf.roleplayStatus(work: route.work, chapter: route.chapter)
+        guard stillAtEntry() else { return }
+        if let episode = route.episode, status.episode != episode { throw RoleplayEntryIssue.outOfSync }
+        guard let scope = EpisodeWatchScope(work: route.work, chapter: route.chapter, status: status),
+              route.selection.invite.map({ $0.revision == scope.revision }) != false else {
+          showRoleplay(route, at: origin, path: originPath, reader: owner, navigation: originGeneration)
+          return
+        }
+        var current = route
+        current.episode = scope.episode
+        current.revision = scope.revision
+        if let expected = route.revision, expected != scope.revision { refreshRecommendations() }
+        if scope == authorization {
+          let watchOwner = owner
+          _ = try await shelf.confirmEpisodeWatch(scope, status: status, whileCurrent: {
+            !Task.isCancelled && navigationGeneration == originGeneration &&
+              tab == origin && (tabPaths[origin] ?? []) == originPath &&
+              shelf.readerGeneration == watchOwner && (!startedFromPrompt || roleplaySheet != nil)
+          })
+        } else if try await shelf.watchedEpisode(scope, status: status) == nil {
+          guard stillAtEntry() else { return }
+          roleplaySheet = .init(route: current, scope: scope, issue: nil)
+          return
+        }
+        guard stillAtEntry() else { return }
+        showRoleplay(current, at: origin, path: originPath, reader: owner, navigation: originGeneration)
+      } catch is CancellationError {
+        return
+      } catch AccountError.response(404, _, _) {
+        if stillAtEntry() {
+          showRoleplay(route, at: origin, path: originPath, reader: owner, navigation: originGeneration)
+        }
+      } catch {
+        guard stillAtEntry() else { return }
+        let message = (error as? RoleplayEntryIssue)?.rawValue ?? RoleplayEntryIssue.network.rawValue
+        roleplaySheet = .init(route: route, scope: nil, issue: message)
+      }
+    }
+  }
+
+  private func refreshRecommendations() {
+    latestUpdates.invalidate()
+    Task { await latestUpdates.load() }
+  }
+
+  private func showRoleplay(_ route: RoleplayLaunch, at origin: FolioTab, path: [Page], reader: Int, navigation: Int) {
+    if roleplaySheet == nil { tabPaths[origin, default: []].append(route.page) }
+    else {
+      afterWatchPrompt = (route, origin, path, reader, navigation)
+      roleplaySheet = nil
+    }
+  }
+
+  private func finishRoleplayPrompt() {
+    if let pending = afterWatchPrompt {
+      afterWatchPrompt = nil
+      if tab == pending.tab, (tabPaths[pending.tab] ?? []) == pending.path,
+         shelf.readerGeneration == pending.reader, navigationGeneration == pending.navigation {
+        tabPaths[pending.tab, default: []].append(pending.route.page)
+      }
+    } else {
+      cancelRoleplayPrompt()
+    }
+  }
+
+  private func cancelRoleplayPrompt() {
+    roleplayTask?.cancel()
+    roleplayTask = nil
+    afterWatchPrompt = nil
+    roleplaySheet = nil
+  }
+
+  private func watchPrompt(_ prompt: RoleplayWatchPrompt) -> some View {
+    let work = knownRoleplayWorkTitle(prompt.route)
+    let episode = prompt.scope.map { "第 \($0.episode) 集" }
+    let title = [work, episode].compactMap { $0 }.joined(separator: " · ")
+    return EditorialSheet(title: title.isEmpty ? "角色对话" : title,
+      closeTitle: "取消", closeIdentifier: "roleplay-cancel", onClose: cancelRoleplayPrompt) {
+      if let scope = prompt.scope {
+        Text("角色对话会聊到本集剧情。").font(.subheadline).foregroundStyle(editorialMuted)
+        Button(scope.confirmTitle) { openRoleplay(prompt.route, scope) }
+          .buttonStyle(EditorialButtonStyle(prominent: true))
+          .disabled(roleplayTask != nil).accessibilityIdentifier("roleplay-confirm")
+      }
+      if let issue = prompt.issue {
+        Text(issue).foregroundStyle(editorialMuted)
+        Button("重试本集") { openRoleplay(prompt.route, nil) }
+          .buttonStyle(EditorialButtonStyle(prominent: true))
+          .disabled(roleplayTask != nil).accessibilityIdentifier("roleplay-retry-episode")
+        HStack(spacing: 16) {
+          Button("查看作品") {
+            let work = prompt.route.work
+            cancelRoleplayPrompt()
+            tabPaths[tab, default: []].append(.world(work))
+          }.accessibilityIdentifier("roleplay-view-work")
+          Button("返回书库") {
+            cancelRoleplayPrompt()
+            openDirectory(.works)
+          }.accessibilityIdentifier("roleplay-back-library")
+        }.font(.subheadline.weight(.semibold)).foregroundStyle(sky)
+      }
+      if roleplayTask != nil { ProgressView("正在打开本集…") }
+      HStack(spacing: 16) {
+        Button("看本集") {
+          let route = prompt.route
+          cancelRoleplayPrompt()
+          tabPaths[tab, default: []].append(.chapter(route.work, route.chapter))
+        }.accessibilityIdentifier("roleplay-read-chapter")
+        if let prior = prompt.route.priorPage {
+          Button("聊之前的剧情") {
+            cancelRoleplayPrompt()
+            tabPaths[tab, default: []].append(prior)
+          }.accessibilityIdentifier("roleplay-prior")
+        }
+      }.font(.subheadline.weight(.semibold)).foregroundStyle(sky)
+    }
+  }
+
+  private func knownRoleplayWorkTitle(_ route: RoleplayLaunch) -> String? {
+    let catalogTitle = catalog.value?.items.first { $0.slug == route.work }?.title
+    let routeTitle = route.title == "本集角色对话" ? nil : route.title
+    return [catalogTitle, roleplayWorkTitles[route.work], routeTitle]
+      .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }.first { !$0.isEmpty }
+  }
+
+  private func loadRoleplayWorkTitle(_ route: RoleplayLaunch) async {
+    guard knownRoleplayWorkTitle(route) == nil else { return }
+    if let value = try? await LibraryAPI.load("works/" + route.work, as: PublishedWorkTitle.self, timeoutInterval: 4),
+       !Task.isCancelled {
+      roleplayWorkTitles[route.work] = value.work.title
+    }
   }
 
   private func clearActivityPaths() {
@@ -703,6 +891,7 @@ private struct WeeklyEpisodeList<Recommendations: View>: View {
   let episodes: [WeeklyEpisode]
   @ViewBuilder let recommendations: () -> Recommendations
   @Environment(Shelf.self) private var shelf
+  @Environment(\.openRoleplay) private var openRoleplay
   @State private var watched = Set<String>()
   @State private var chatted = Set<String>()
   @State private var followsFailed = false
@@ -722,11 +911,8 @@ private struct WeeklyEpisodeList<Recommendations: View>: View {
         }.accessibilityIdentifier("weekly-followed")
       }
       recommendations()
-      if episodes.isEmpty || !remaining.isEmpty || followsFailed || watchesFailed {
+      if !remaining.isEmpty || followsFailed || watchesFailed {
         ReaderSection(title: "本周更新") {
-          if episodes.isEmpty {
-            Text("本周暂无新集。").foregroundStyle(.secondary)
-          }
           rows(remaining)
           if followsFailed { retry("追番列表没加载出来。") }
           if watchesFailed { retry("观看进度没加载出来。") }
@@ -746,12 +932,20 @@ private struct WeeklyEpisodeList<Recommendations: View>: View {
       let time = item.status == "scheduled"
         ? item.airingDate.map { " · " + $0.formatted(.dateTime.month().day().hour().minute()) } ?? ""
         : ""
-      let route = shelf.sandbox && sandboxPlayable[item.id] == nil
-        ? Page.chapter(item.work, item.chapter)
-        : Page.episodeRoleplay(item.work, item.chapter, item.workName, expectedRevision: sandboxPlayable[item.id])
-      NavigationLink(value: route) {
+      if item.status != "aired" {
         EntryRow(title: item.workName, subtitle: "第 \(item.episode) 集 · " + status + time, image: nil)
-      }.accessibilityIdentifier("weekly-episode-" + item.chapter)
+      } else if shelf.sandbox && sandboxPlayable[item.id] == nil {
+        NavigationLink(value: Page.chapter(item.work, item.chapter)) {
+          EntryRow(title: item.workName, subtitle: "第 \(item.episode) 集 · " + status + time, image: nil)
+        }.accessibilityIdentifier("weekly-episode-" + item.chapter)
+      } else {
+        Button {
+          openRoleplay(.init(work: item.work, chapter: item.chapter, title: item.workName,
+            episode: item.episode, revision: sandboxPlayable[item.id]), nil)
+        } label: {
+          EntryRow(title: item.workName, subtitle: "第 \(item.episode) 集 · " + status, image: nil)
+        }.accessibilityIdentifier("weekly-episode-" + item.chapter)
+      }
     }
   }
 

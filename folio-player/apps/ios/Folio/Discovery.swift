@@ -189,6 +189,7 @@ struct DiscoverHome: View {
   let openActivity: () -> Void
   let openPage: (Page) -> Void
   @Environment(Shelf.self) private var shelf
+  @Environment(\.openRoleplay) private var openRoleplay
   @Environment(\.dynamicTypeSize) private var textSize
   @Environment(\.scenePhase) private var phase
   @State private var week: ContentLoad<WeeklyEpisodeRelease> = .loading
@@ -307,7 +308,7 @@ struct DiscoverHome: View {
   @ViewBuilder private var agent: some View {
     let items = latestUpdates.snapshot?.release.items ?? []
     let entry = HomeAgentEntry(recommendation: items.first, catalog: catalog.value)
-    let sandboxReading = shelf.sandbox && entry.recommendation.map { sandboxPlayable[$0.id] == nil } == true
+    let scope = entry.recommendation.flatMap(watchScope)
     let loadingLatest = !shelf.accountReady || (latestUpdates.snapshot == nil && !latestUpdates.failed)
     let loadingFeatured = latestUpdates.snapshot != nil && entry.page == nil && catalog.isLoading
     if loadingLatest || loadingFeatured {
@@ -316,25 +317,31 @@ struct DiscoverHome: View {
     } else {
       let useDirectory = latestUpdates.failed && latestUpdates.snapshot == nil
       VStack(spacing: 12) {
-        Button {
+        AgentHero(episode: entry.recommendation?.episode, work: useDirectory ? nil : entry.work,
+          artwork: entry.recommendation?.artwork(in: catalog.value),
+          episodeAction: scope.map { approved in
+            (approved.confirmTitle, { if let item = entry.recommendation { confirm(item, scope: approved) } })
+          }) {
           if useDirectory { openDirectory(.works) }
-          else if let item = entry.recommendation { openPage(recommendationPage(item)) }
+          else if let item = entry.recommendation { openPage(item.readingPage) }
           else if let page = entry.page { openPage(page) }
           else { openDirectory(.works) }
-        } label: {
-          AgentHero(episode: entry.recommendation?.episode, work: useDirectory ? nil : entry.work,
-            artwork: entry.recommendation?.artwork(in: catalog.value), readsEpisode: sandboxReading)
         }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("agent-hero")
         if items.count > 1 { latestShelf(items.dropFirst()) }
-        if !sandboxReading, let companion = entry.episodeCompanion, let episode = entry.recommendation?.episode {
+        if scope != nil, let companion = entry.episodeCompanion, let episode = entry.recommendation?.episode {
+          let prior = RoleplayLaunch(work: episode.work, chapter: episode.chapter,
+            title: episode.workName, episode: episode.episode).priorPage
           Button { openPage(companion) } label: {
-            EditorialRow(title: "打开剧情陪聊", icon: "bubble.left.and.bubble.right",
+            EditorialRow(title: "和 Folio 聊聊", icon: "bubble.left.and.bubble.right",
               detail: "聊聊《" + episode.workName + "》的剧情和角色")
           }
           .editorialCard(cornerRadius: 15)
           .accessibilityIdentifier("episode-companion")
+          if let prior {
+            Button("聊之前的剧情") { openPage(prior) }
+              .font(.subheadline.weight(.semibold)).foregroundStyle(sky).frame(minHeight: 44)
+              .accessibilityIdentifier("agent-roleplay-prior")
+          }
         }
       }
       .task(id: shelf.sandbox && isVisible && phase == .active ? items.map { "\($0.id)/\($0.revision)" } : []) {
@@ -345,10 +352,14 @@ struct DiscoverHome: View {
     }
   }
 
-  private func recommendationPage(_ item: LatestEpisodeRelease.Recommendation) -> Page {
-    guard shelf.sandbox else { return item.page }
-    guard let revision = sandboxPlayable[item.id] else { return item.readingPage }
-    return .episodeRoleplay(item.episode.work, item.episode.chapter, item.episode.workName, expectedRevision: revision)
+  private func watchScope(_ item: LatestEpisodeRelease.Recommendation) -> EpisodeWatchScope? {
+    guard let revision = shelf.sandbox ? sandboxPlayable[item.id] : item.revision else { return nil }
+    return .init(work: item.episode.work, chapter: item.episode.chapter, episode: item.episode.episode, revision: revision)
+  }
+
+  private func confirm(_ item: LatestEpisodeRelease.Recommendation, scope: EpisodeWatchScope) {
+    openRoleplay(.init(work: scope.work, chapter: scope.chapter, title: item.episode.workName,
+      episode: scope.episode, revision: scope.revision), scope)
   }
 
   private func latestShelf(_ items: ArraySlice<LatestEpisodeRelease.Recommendation>) -> some View {
@@ -356,22 +367,29 @@ struct DiscoverHome: View {
       ScrollView(.horizontal) {
         LazyHStack(alignment: .top, spacing: 12) {
           ForEach(items) { item in
-            Button { openPage(recommendationPage(item)) } label: {
-              VStack(alignment: .leading, spacing: 6) {
-                Artwork(path: item.artwork(in: catalog.value))
-                  .aspectRatio(1.5, contentMode: .fit)
-                  .clipShape(.rect(cornerRadius: 10))
-                Text(item.episode.workName).font(.headline).foregroundStyle(starlight)
-                Text("第 \(item.episode.episode) 集").monospacedDigit().font(.subheadline).foregroundStyle(sky)
+            VStack(alignment: .leading, spacing: 4) {
+              Button { openPage(item.readingPage) } label: {
+                VStack(alignment: .leading, spacing: 6) {
+                  Artwork(path: item.artwork(in: catalog.value))
+                    .aspectRatio(1.5, contentMode: .fit)
+                    .clipShape(.rect(cornerRadius: 10))
+                  Text(item.episode.workName).font(.headline).foregroundStyle(starlight)
+                  Text("第 \(item.episode.episode) 集").monospacedDigit().font(.subheadline).foregroundStyle(sky)
+                }
+                .contentShape(Rectangle())
               }
-              .multilineTextAlignment(.leading)
-              .padding(10)
-              .frame(width: textSize.isAccessibilitySize ? 220 : 155, alignment: .topLeading)
-              .editorialCard(cornerRadius: 14)
-              .contentShape(.rect(cornerRadius: 14))
+              .accessibilityIdentifier("latest-episode-" + item.id)
+              .accessibilityHint("阅读本集")
+              if let scope = watchScope(item) {
+                Button(scope.confirmTitle) { confirm(item, scope: scope) }
+                  .buttonStyle(EditorialButtonStyle(fullWidth: true))
+                  .accessibilityIdentifier("latest-roleplay-confirm-" + item.id)
+              }
             }
-            .accessibilityIdentifier("latest-episode-" + item.id)
-            .accessibilityHint(shelf.sandbox && sandboxPlayable[item.id] == nil ? "阅读本集" : "和角色聊这集")
+            .multilineTextAlignment(.leading)
+            .padding(10)
+            .frame(width: textSize.isAccessibilitySize ? 220 : 155, alignment: .topLeading)
+            .editorialCard(cornerRadius: 14)
           }
         }
       }

@@ -73,7 +73,7 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 	}
 	status := request(readerIdentity{}, "GET", "/status", nil, 200)
 	if !bytes.Contains(status, []byte("末班站台")) || bytes.Contains(status, []byte("清晨")) ||
-		bytes.Contains(status, []byte("characterAvailable")) {
+		bytes.Contains(status, []byte("characterAvailable")) || bytes.Contains(status, []byte("opening")) {
 		t.Fatalf("unsafe status: %s", status)
 	}
 	for _, character := range []string{scene.Character, "someone-else"} {
@@ -94,7 +94,8 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 		t.Fatalf("scheduled roleplay advertised a character: %s", upcoming.Body)
 	}
 	locked := request(owner, "GET", "", nil, 200)
-	if bytes.Contains(locked, []byte("编辑解读")) || bytes.Contains(locked, []byte(scene.Prompt)) {
+	if bytes.Contains(locked, []byte("编辑解读")) || bytes.Contains(locked, []byte(scene.Prompt)) ||
+		bytes.Contains(locked, []byte("opening")) {
 		t.Fatalf("unconfirmed reader received spoilers: %s", locked)
 	}
 	id := eventID()
@@ -105,13 +106,23 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 	if !bytes.Contains(staleConfirmation, []byte(`"code":"revision_changed"`)) {
 		t.Fatalf("unexpected stale confirmation: %s", staleConfirmation)
 	}
+	wrongEpisode := request(owner, "POST", "/confirm", map[string]any{"watched": true, "expectedRevision": 1, "expectedEpisode": 5}, 409)
+	if !bytes.Contains(wrongEpisode, []byte(`"code":"revision_changed"`)) {
+		t.Fatalf("unexpected wrong episode confirmation: %s", wrongEpisode)
+	}
 	var stillLocked roleplayEpisode
 	if err := json.Unmarshal(request(owner, "GET", "", nil, 200), &stillLocked); err != nil || stillLocked.Watched {
 		t.Fatalf("stale confirmation recorded a watch: %+v (%v)", stillLocked, err)
 	}
-	confirmed := request(owner, "POST", "/confirm", map[string]any{"watched": true, "expectedRevision": 1}, 200)
+	confirmed := request(owner, "POST", "/confirm", map[string]any{"watched": true, "expectedRevision": 1, "expectedEpisode": 4}, 200)
 	if !bytes.Contains(confirmed, []byte("编辑解读")) || !bytes.Contains(confirmed, []byte(scene.Prompt)) {
 		t.Fatalf("confirmed projection missing: %s", confirmed)
+	}
+	for _, raw := range [][]byte{confirmed, request(owner, "GET", "", nil, 200)} {
+		var viewed roleplayEpisode
+		if err := json.Unmarshal(raw, &viewed); err != nil || len(viewed.Entries) != 1 || viewed.Entries[0].Opening != scene.Opening {
+			t.Fatalf("watched episode missing opening: %s (%v)", raw, err)
+		}
 	}
 	startInput["expectedRevision"] = 2
 	staleStart := request(owner, "POST", "/sessions", startInput, 409)

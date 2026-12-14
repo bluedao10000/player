@@ -451,6 +451,9 @@ private struct ExplorationConversation: View {
   @State private var feedback: String?
   @State private var initialised = false
   @State private var checkedEpisode = false
+  @State private var watchScope: EpisodeWatchScope?
+  @State private var watchFailure = false
+  @State private var visible = false
   @State private var started: ContinuousClock.Instant?
   @State private var chosenSession: String?
   @State private var unavailable = false
@@ -493,7 +496,6 @@ private struct ExplorationConversation: View {
     return busy || attempt != nil || missingHistory || waitingForChapter || trialNotice?.requiresLogin == true
   }
   private var last: ExplorationTurn? { history?.turns.last }
-  private var endpoint: String { "roleplay/\(context.work)/\(context.chapter)" }
   private var companionSessionKey: String {
     shelf.chatDraftStoragePrefix + context.path + "/episode-companion/" + context.chapter
   }
@@ -514,10 +516,6 @@ private struct ExplorationConversation: View {
               .disabled(busy || attempt != nil || running != nil)
           } else if shelf.isGuest && (!context.strictSession || history != nil) {
             Button("登录保存对话", systemImage: "person") { signIn = true }
-          }
-          if let episode = context.recommendedEpisode, gated, !context.earlierOnly {
-            Button("我看完第 \(episode) 集了") { confirmEpisode() }.disabled(busy || attempt != nil || running != nil)
-              .accessibilityIdentifier("exploration-confirm-episode")
           }
           if !focusChapter.isEmpty {
             NavigationLink("回到章节", value: Page.chapter(context.work, focusChapter, nil, sessionID))
@@ -540,21 +538,19 @@ private struct ExplorationConversation: View {
       }.presentationDetents([.medium, .large])
     }
     .onAppear {
+      visible = true
       guard !initialised else { return }
       initialised = true
       if draft.isEmpty, let prompt = context.initialPrompt { draft = prompt }
     }
+    .onDisappear { visible = false }
     .task(id: "\(phase)-\(busy)-\(firstGuestQuestion)-\(refresh)") {
-      guard phase == .active, !busy, !firstGuestQuestion else { return }
+      guard phase == .active, !busy else { return }
+      if gated && !context.earlierOnly && !checkedEpisode { await checkWatchScope() }
+      guard !firstGuestQuestion else { return }
       if context.strictSession && !shelf.hasChatIdentity {
         unavailable = true
         return
-      }
-      if gated && !context.earlierOnly && !checkedEpisode,
-         let data = try? await shelf.chatCall(endpoint, query: [URLQueryItem(name: "history", value: "1")]),
-         let current = try? JSONDecoder().decode(RoleplayEpisode.self, from: data), !Task.isCancelled {
-        checkedEpisode = true
-        confirmed = context.confirmsEpisode(current)
       }
       if context.episodeCompanionOnly {
         guard confirmed else { return }
@@ -584,6 +580,17 @@ private struct ExplorationConversation: View {
     } else if history == nil && !firstGuestQuestion && !context.episodeCompanionOnly && attempt == nil && issue == nil {
       ProgressView("正在加载对话…")
     }
+    if gated && !context.earlierOnly {
+      if let watchScope {
+        Button(watchScope.confirmTitle) { confirmEpisode(watchScope) }
+          .font(.subheadline.weight(.semibold)).monospacedDigit().frame(minHeight: 44)
+          .disabled(busy || attempt != nil || running != nil)
+          .accessibilityIdentifier("exploration-confirm-episode")
+      } else if watchFailure {
+        Button("重试查看本集") { refresh += 1 }
+          .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
+      }
+    }
     if (firstGuestQuestion || history?.turns.isEmpty == true || (context.episodeCompanionOnly && history == nil))
       && attempt == nil {
       VStack(alignment: .leading, spacing: 14) {
@@ -591,11 +598,6 @@ private struct ExplorationConversation: View {
           Artwork(path: work?.image).frame(width: 44, height: 56).clipShape(.rect(cornerRadius: 8))
           Text(context.person.map { "聊聊\($0)？" } ?? "哪一幕让你惦记到现在？")
             .font(editorialTitle(.headline, size: 18, dynamicTypeSize: textSize))
-        }
-        if gated, let episode = context.recommendedEpisode, !context.earlierOnly {
-          Button("我看完第 \(episode) 集了") { confirmEpisode() }
-            .font(.subheadline).monospacedDigit().frame(minHeight: 44).disabled(busy)
-            .accessibilityIdentifier("exploration-confirm-episode")
         }
         if shelf.isGuest {
           Text(TrialPrompt.explanation).font(.footnote).monospacedDigit().foregroundStyle(editorialMuted)
@@ -775,19 +777,44 @@ private struct ExplorationConversation: View {
     send(ExplorationQuestion(question: question, chapter: focusChapter, scene: focusScene))
   }
 
-  private func confirmEpisode() {
-    guard !busy else { return }
+  private func checkWatchScope() async {
+    let owner = shelf.readerGeneration
+    do {
+      let status = try await shelf.roleplayStatus(work: context.work, chapter: context.chapter)
+      guard owner == shelf.readerGeneration, !Task.isCancelled else { return }
+      guard status.episode == context.recommendedEpisode else { throw RoleplayEntryIssue.outOfSync }
+      if let scope = EpisodeWatchScope(work: context.work, chapter: context.chapter, status: status) {
+        let current = try await shelf.watchedEpisode(scope, status: status)
+        guard owner == shelf.readerGeneration, !Task.isCancelled else { return }
+        watchScope = scope
+        confirmed = current != nil
+      }
+      checkedEpisode = true
+      watchFailure = false
+    } catch AccountError.response(404, _, _) {
+      if owner == shelf.readerGeneration { checkedEpisode = true; watchFailure = false }
+    } catch {
+      if owner == shelf.readerGeneration && !Task.isCancelled && !(error is CancellationError) {
+        watchFailure = true
+      }
+    }
+  }
+
+  private func confirmEpisode(_ scope: EpisodeWatchScope) {
+    guard !busy, gated, scope == watchScope, visible else { return }
     busy = true
     Task {
       defer { busy = false }
       do {
-        let data = try await shelf.chatCall(endpoint + "/confirm", ["watched": true], start: true)
-        let value = try JSONDecoder().decode(RoleplayEpisode.self, from: data)
-        guard context.confirmsEpisode(value) else {
-          throw URLError(.badServerResponse)
-        }
+        _ = try await shelf.confirmEpisodeWatch(scope, whileCurrent: { visible && gated })
         confirmed = true
-      } catch { issue = "看完记录没能保存，请重试。" }
+      } catch is CancellationError {
+        return
+      } catch {
+        watchScope = nil
+        checkedEpisode = false
+        watchFailure = true
+      }
     }
   }
 

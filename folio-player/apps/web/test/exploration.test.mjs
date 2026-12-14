@@ -59,7 +59,12 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
     work, chapter, scenes: [], attribution: [], blocks: [],
   }))
   assert.match(chapterPage, /href="#exploration">和 Folio 聊剧情/)
-  assert.match(chapterPage, /\?roleplay=1#episode-roleplay">找角色/)
+  assert.doesNotMatch(chapterPage, /">找角色/)
+  const firstEpisode = renderToStaticMarkup(createElement(ChapterPage, {
+    work, chapter: { ...chapter, episode: 1 }, scenes: [], attribution: [], blocks: [],
+    guide: { questions: [], choices: [], recap: [], details: [], previous: 'wrong-previous', connection: '旧剧情提示', source: 'https://example.org' },
+  }))
+  assert.doesNotMatch(firstEpisode, /上一集|wrong-previous|旧剧情提示/)
 
   const { DiscoverHome } = await vite.ssrLoadModule('/src/features/worlds/discover-pages.tsx')
   const { ChatComposer } = await vite.ssrLoadModule('/src/features/worlds/chat-composer.tsx')

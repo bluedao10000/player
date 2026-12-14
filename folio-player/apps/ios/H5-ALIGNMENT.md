@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 打开应用、切换栏目 | [站头与导航](../web/src/features/post/design.tsx) | [FolioApp.swift](Folio/FolioApp.swift) 为发现、书库、对话、我的保留独立导航栈。书库默认显示作品，也可以切到角色或故事。发现顶栏右侧进入我的 |
 | 找到上次的对话或猜想 | [读者网关](../web/src/features/reader/ios-account.server.ts) | [对话列表](Folio/ActivityHub.swift) 跨作品显示真实互动。「发现」展示最近两段。「我的对话」进入完整列表。猜想详情先显示个人理由，确认看完目标集后展示对应结果 |
-| 看完一集想找人聊 | [首页](../web/src/features/worlds/discover-pages.tsx)、[入口选择](../web/src/features/worlds/home-agent.ts) | [Discovery.swift](Folio/Discovery.swift) 从周更中找已播集，进 [EpisodeRoleplay.swift](Folio/EpisodeRoleplay.swift) 后再确认观看状态。已播集下方另有「打开剧情陪聊」直达该作品对话。没有已播集时主按钮直接打开精选作品陪聊。目录为空时引导浏览作品 |
+| 看完一集想找人聊 | [首页](../web/src/features/worlds/discover-pages.tsx)、[入口选择](../web/src/features/worlds/home-agent.ts) | [Discovery.swift](Folio/Discovery.swift) 的主卡和最近可聊横排将「阅读本集」与「看完了，聊第 N 集」分成两个按钮。观看状态已确认时直接进入 [角色对话](Folio/EpisodeRoleplay.swift)。章节、人物、周更和分享入口在原页弹出简短确认。读者也可和 Folio 聊本集，或在第二集起只聊此前剧情。没有已播集时主按钮打开精选作品陪聊，目录为空时可浏览作品 |
 | 找作品或角色 | [目录规则](../web/src/features/worlds/discover.ts) | [Library.swift](Folio/Library.swift) 从同一份目录派生精选、检索结果与分组。[Directory.swift](Folio/Directory.swift) 使用所属作品与人物或章节的标识跳转 |
 | 读正文、回看出处 | [作品](../web/src/features/worlds/work-overview.css)、[分集](../web/src/features/worlds/episode-roleplay.css) | [Reading.swift](Folio/Reading.swift) 保留正文锚点、章节跳转、收藏、查证和猜想。读者输入、角色回复与原片出处分开呈现 |
 | 在当前作品里追问 | [陪聊](../web/src/features/worlds/work-chat.css)、[输入区](../web/src/features/worlds/chat-composer.css) | [Exploration.swift](Folio/Exploration.swift) 保留当前作品、场景和会话上下文。键盘弹出时仍能发送，点场景卡能回到对应正文 |

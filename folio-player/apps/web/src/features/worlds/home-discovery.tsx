@@ -3,6 +3,7 @@ import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import type { discoverHome } from './discover'
 import { homeDiscovery, type HomeUpdates } from './home-agent'
 import { WeeklySection } from './weekly-section'
+import { EpisodeWatchButton } from './episode-watch-entry'
 
 function HomeArt({ reference, width, sizes, high, className, staticPage }: {
   reference?: string | null
@@ -31,16 +32,18 @@ export function HomeDiscovery({ page, updates, staticPage }: {
   return <>
     <section className="folio-agent" aria-labelledby="home-agent-heading" data-latest={hasLatest || undefined}>
       <div className="folio-agent-art" aria-hidden="true" />
-      {agent.image && <div className="folio-agent-cover" aria-hidden="true">
+      {agent.image && <a className="folio-agent-cover" href={agent.href} aria-label={`${agent.heading} ${agent.accent}`}>
         <HomeArt reference={agent.image} width={800} sizes="(max-width: 650px) 85vw, min(72vw, 920px)" high staticPage={staticPage} />
-      </div>}
+      </a>}
       <div className="folio-agent-copy">
         {agent.label && <p className="folio-agent-label">{agent.label}</p>}
-        <h1 id="home-agent-heading">{agent.heading}<span>{agent.accent}</span></h1>
+        <h1 id="home-agent-heading">{agent.episode ? <a href={agent.href}>{agent.heading}<span>{agent.accent}</span></a>
+          : <>{agent.heading}<span>{agent.accent}</span></>}</h1>
         {agent.description && <p className="folio-agent-description">{agent.description}</p>}
         {agent.context && <p className="folio-agent-context" id="home-agent-context">{agent.context}</p>}
-        <a className="folio-agent-action" href={agent.href}
-          aria-describedby={agent.context ? 'home-agent-context' : undefined}>{agent.action}</a>
+        {agent.episode ? <EpisodeWatchButton target={agent.episode} className="folio-agent-action" staticPage={staticPage} />
+          : <a className="folio-agent-action" href={agent.href}
+              aria-describedby={agent.context ? 'home-agent-context' : undefined}>{agent.action}</a>}
       </div>
     </section>
     {recent.length > 0 && <section className="folio-latest" aria-labelledby="latest-updates-heading">
@@ -50,8 +53,9 @@ export function HomeDiscovery({ page, updates, staticPage }: {
           <a className="folio-latest-card" href={item.href}>
             <div className="folio-latest-cover"><HomeArt reference={item.image} width={360} sizes="210px" staticPage={staticPage} /></div>
             <strong>{item.title}</strong>
-            <span>{item.action}</span>
+            <span>第 {item.episode.episode} 集</span>
           </a>
+          <EpisodeWatchButton target={item.episode} className="folio-latest-button" staticPage={staticPage} />
         </li>)}
       </ul>
     </section>}
@@ -62,9 +66,10 @@ export function HomeDiscovery({ page, updates, staticPage }: {
           sizes={feature.companions.length ? '(max-width: 650px) 100vw, min(68vw, 884px)' : 'min(100vw, 1280px)'}
           className="folio-art" high={!agent.image} staticPage={staticPage} />
         <div className="folio-copy">
-          <h3>{feature.title}</h3>
+          <h3><a href={feature.href}>{feature.title}</a></h3>
           {feature.description && <p>{feature.description}</p>}
-          <a className="folio-agent-action" href={feature.href}>{feature.action}</a>
+          {feature.episode ? <EpisodeWatchButton target={feature.episode} className="folio-agent-action" staticPage={staticPage} />
+            : <a className="folio-agent-action" href={feature.href}>{feature.action}</a>}
         </div>
       </article>
       {feature.companions.length > 0 && <div className="folio-companions">
@@ -75,6 +80,6 @@ export function HomeDiscovery({ page, updates, staticPage }: {
         </a>)}
       </div>}
     </section>}
-    <WeeklySection updates={page.weekly} />
+    <WeeklySection updates={page.weekly} roleplay={updates.latest} />
   </>
 }

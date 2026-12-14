@@ -236,6 +236,9 @@ final class ReadingTests: XCTestCase {
         guesses.tap()
         guess.tap()
         XCTAssertTrue(result.waitForExistence(timeout: 12))
+        XCTAssertFalse(confirm.exists)
+        let confirmations = try await fixtureWatchCount(server)
+        XCTAssertEqual(confirmations, 1)
 
         tabs.buttons["我的"].tap()
         let logout = app.buttons["退出登录"]
@@ -259,21 +262,16 @@ final class ReadingTests: XCTestCase {
               let server = URL(string: site), server.scheme == "http", server.host == "127.0.0.1" else {
             throw XCTSkip("Run against Fixtures/activity_server.py on 127.0.0.1")
         }
-        let opening = server.appendingPathComponent("opening").absoluteString
+        let opening = server.appendingPathComponent("opening")
         let app = XCUIApplication()
-        app.launchEnvironment["FOLIO_SITE_URL"] = opening
+        app.launchEnvironment["FOLIO_SITE_URL"] = opening.absoluteString
         app.launch()
 
         let tabs = app.tabBars.firstMatch
-        tabs.buttons["我的"].tap()
-        try await signIn(app, email: "ios-opening@example.invalid", mailpit: opening)
-        XCTAssertTrue(app.buttons["退出登录"].waitForExistence(timeout: 12))
+        try await resetFixtureReader(app, site: opening)
         tabs.buttons["发现"].tap()
-        let hero = app.buttons["agent-hero"]
-        reveal(hero, app)
-        hero.tap()
-        let watch = app.buttons["roleplay-confirm"]
-        XCTAssertTrue(watch.waitForExistence(timeout: 12))
+        let watch = app.buttons["agent-roleplay-confirm"]
+        reveal(watch, app)
         watch.tap()
 
         let composer = app.descendants(matching: .any)["roleplay-question"].firstMatch
@@ -349,9 +347,9 @@ final class ReadingTests: XCTestCase {
         app.launch()
         try await resetFixtureReader(app, site: site)
         app.tabBars.buttons["发现"].tap()
-        let hero = app.buttons["agent-hero"]
-        reveal(hero, app)
-        hero.tap()
+        let watch = app.buttons["agent-roleplay-confirm"]
+        reveal(watch, app)
+        watch.tap()
         let retry = app.buttons["roleplay-retry-episode"]
         XCTAssertTrue(retry.waitForExistence(timeout: 12))
         XCTAssertTrue(app.staticTexts["本集的角色场景没加载出来，请重试。"].exists)
@@ -389,10 +387,8 @@ final class ReadingTests: XCTestCase {
         XCTAssertTrue(role.label.contains("和灯塔领航员说话"))
         capture("角色详情区分 Folio 和角色对话", app)
         role.tap()
-        XCTAssertTrue(app.buttons["roleplay-scene-signal-deck"].waitForExistence(timeout: 10))
-        XCTAssertFalse(app.buttons["roleplay-scene-shore"].exists)
-        app.buttons["roleplay-scene-signal-deck"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["roleplay-question"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["roleplay-scene-shore"].exists)
     }
 
     @MainActor
@@ -415,11 +411,9 @@ final class ReadingTests: XCTestCase {
         XCTAssertFalse(other.exists)
         capture("共享场景先确认观看", app)
         confirm.tap()
-        XCTAssertTrue(intended.waitForExistence(timeout: 12))
-        XCTAssertFalse(other.exists)
-        intended.tap()
         let composer = app.descendants(matching: .any)["roleplay-question"].firstMatch
         XCTAssertTrue(composer.waitForExistence(timeout: 12))
+        XCTAssertFalse(other.exists)
         app.buttons["对话选项"].tap()
         XCTAssertTrue(app.buttons["roleplay-share-scene"].waitForExistence(timeout: 8))
         capture("原场景可分享精确链接", app)
@@ -454,21 +448,15 @@ final class ReadingTests: XCTestCase {
     @MainActor
     func testRoleplayGuestClaimsOriginalRoomAndRetries() async throws {
         let site = try roleplayEntryFixture("entry-guest")
-        var reset = URLRequest(url: site.appending(path: "ios-account/fixture-reset"))
-        reset.httpMethod = "POST"
-        reset.httpBody = Data("{}".utf8)
-        _ = try await URLSession.shared.data(for: reset)
+        try await resetRoleplayEntryFixture(site)
         let app = XCUIApplication()
         app.launchEnvironment["FOLIO_SITE_URL"] = site.absoluteString
         app.launch()
         try await resetFixtureReader(app, site: site, signInAfterLogout: false)
         app.tabBars.buttons["发现"].tap()
-        let hero = app.buttons["agent-hero"]
-        reveal(hero, app)
-        hero.tap()
-        let confirm = app.buttons["roleplay-confirm"]
-        XCTAssertTrue(confirm.waitForExistence(timeout: 10))
-        confirm.tap()
+        let watch = app.buttons["agent-roleplay-confirm"]
+        reveal(watch, app)
+        watch.tap()
         let intended = app.buttons["roleplay-scene-signal-deck"]
         XCTAssertTrue(intended.waitForExistence(timeout: 10))
         intended.tap()
@@ -505,17 +493,93 @@ final class ReadingTests: XCTestCase {
         try await signIn(app, email: "ios-change@example.invalid", mailpit: site.absoluteString)
         XCTAssertTrue(app.buttons["退出登录"].waitForExistence(timeout: 10))
         app.tabBars.buttons["发现"].tap()
-        reveal(hero, app)
-        hero.tap()
-        XCTAssertTrue(confirm.waitForExistence(timeout: 10))
+        reveal(watch, app)
         XCTAssertFalse(answer.exists)
-        confirm.tap()
+        watch.tap()
         XCTAssertTrue(intended.waitForExistence(timeout: 10))
         intended.tap()
         XCTAssertTrue(composer.waitForExistence(timeout: 10))
         XCTAssertFalse((composer.value as? String ?? "").contains("Unsent lighthouse draft"))
         XCTAssertFalse(answer.exists)
         capture("切换账户后原会话和草稿不串号", app)
+    }
+
+    @MainActor
+    func testDiscoveryWatchActionIsSeparateAndOneShot() async throws {
+        let site = try roleplayEntryFixture("entry-oneshot")
+        try await resetRoleplayEntryFixture(site)
+        let app = XCUIApplication()
+        app.launchEnvironment["FOLIO_SITE_URL"] = site.absoluteString
+        app.launch()
+        try await resetFixtureReader(app, site: site)
+        app.tabBars.buttons["发现"].tap()
+        let hero = app.buttons["agent-hero"]
+        let watch = app.buttons["agent-roleplay-confirm"]
+        reveal(hero, app)
+        XCTAssertTrue(watch.exists)
+        XCTAssertTrue(watch.label.contains("看完了，聊第 2 集"))
+        let recentPoster = app.buttons["latest-episode-night-map/first-voyage"]
+        let recentWatch = app.buttons["latest-roleplay-confirm-night-map/first-voyage"]
+        XCTAssertTrue(recentPoster.exists)
+        XCTAssertTrue(recentWatch.exists)
+        XCTAssertTrue(recentWatch.label.contains("看完了，聊第 1 集"))
+        capture("发现卡的阅读与确认是两个按钮", app)
+        hero.tap()
+        let chapterRoleplay = app.buttons["chapter-roleplay-entry"]
+        reveal(chapterRoleplay, app)
+        XCTAssertFalse(app.buttons["roleplay-confirm"].exists)
+        var activity = try await roleplayEntryState(site)
+        XCTAssertEqual(activity.events, [])
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        reveal(watch, app)
+        watch.doubleTap()
+        let composer = app.descendants(matching: .any)["roleplay-question"].firstMatch
+        XCTAssertTrue(composer.waitForExistence(timeout: 12))
+        XCTAssertFalse(app.buttons["roleplay-confirm"].exists)
+        activity = try await roleplayEntryState(site)
+        XCTAssertEqual(activity.events, ["confirm", "open:signal-deck"])
+        capture("点一次确认进入同集唯一场景", app)
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        reveal(watch, app)
+        watch.tap()
+        XCTAssertTrue(composer.waitForExistence(timeout: 12))
+        activity = try await roleplayEntryState(site)
+        XCTAssertEqual(activity.events, ["confirm", "open:signal-deck"])
+    }
+
+    @MainActor
+    func testOrdinaryRoleplayEntryUsesCancelableWatchSheet() async throws {
+        let site = try roleplayEntryFixture("entry-ordinary")
+        try await resetRoleplayEntryFixture(site)
+        let app = XCUIApplication()
+        app.launchEnvironment["FOLIO_SITE_URL"] = site.absoluteString
+        app.launch()
+        try await resetFixtureReader(app, site: site)
+        app.tabBars.buttons["发现"].tap()
+        let hero = app.buttons["agent-hero"]
+        reveal(hero, app)
+        hero.tap()
+        let roleplay = app.buttons["chapter-roleplay-entry"]
+        reveal(roleplay, app)
+        roleplay.tap()
+        let confirm = app.buttons["roleplay-confirm"]
+        let cancel = app.buttons["roleplay-cancel"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["roleplay-prior"].exists)
+        XCTAssertTrue(confirm.label.contains("第 1 集"))
+        capture("第一集普通入口用原页短确认且没有之前剧情", app)
+        cancel.tap()
+        XCTAssertTrue(roleplay.waitForExistence(timeout: 8))
+        XCTAssertFalse(confirm.exists)
+        var activity = try await roleplayEntryState(site)
+        XCTAssertTrue(activity.events.isEmpty)
+        roleplay.tap()
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10))
+        confirm.tap()
+        let composer = app.descendants(matching: .any)["roleplay-question"].firstMatch
+        XCTAssertTrue(composer.waitForExistence(timeout: 12))
+        activity = try await roleplayEntryState(site)
+        XCTAssertEqual(activity.events, ["confirm", "open:signal-deck"])
     }
 
     private func roleplayEntryFixture(_ mode: String) throws -> URL {
@@ -531,6 +595,8 @@ final class ReadingTests: XCTestCase {
     private func resetFixtureReader(_ app: XCUIApplication, site: URL, signInAfterLogout: Bool = true) async throws {
         let tabs = app.tabBars.firstMatch
         XCTAssertTrue(tabs.waitForExistence(timeout: 8))
+        let accountAlert = app.alerts["读者账户"]
+        if accountAlert.exists { accountAlert.buttons["好"].tap() }
         tabs.buttons["我的"].tap()
         let logout = app.buttons["退出登录"]
         if logout.waitForExistence(timeout: 3) {
@@ -552,9 +618,25 @@ final class ReadingTests: XCTestCase {
     }
 
     @MainActor
+    private func resetRoleplayEntryFixture(_ site: URL) async throws {
+        var request = URLRequest(url: site.appending(path: "ios-account/fixture-reset"))
+        request.httpMethod = "POST"
+        request.httpBody = Data("{}".utf8)
+        let (_, response) = try await URLSession.shared.data(for: request)
+        XCTAssertEqual((response as? HTTPURLResponse)?.statusCode, 200)
+    }
+
+    @MainActor
     private func roleplayEntryState(_ site: URL) async throws -> RoleplayEntryFixtureState {
         let (data, _) = try await URLSession.shared.data(from: site.appending(path: "ios-account/fixture-state"))
         return try JSONDecoder().decode(RoleplayEntryFixtureState.self, from: data)
+    }
+
+    @MainActor
+    private func fixtureWatchCount(_ site: URL) async throws -> Int {
+        struct WatchCount: Decodable { let confirmations: Int }
+        let (data, _) = try await URLSession.shared.data(from: site.appending(path: "ios-account/fixture-watch-count"))
+        return try JSONDecoder().decode(WatchCount.self, from: data).confirmations
     }
 
     @MainActor
@@ -601,8 +683,12 @@ final class ReadingTests: XCTestCase {
 
         openCompanion()
         XCTAssertTrue(plotReply.waitForExistence(timeout: 10))
+        XCTAssertFalse(watch.exists)
         XCTAssertFalse(later.exists)
         XCTAssertFalse(original.exists)
+        let site = try XCTUnwrap(ProcessInfo.processInfo.environment["FOLIO_SITE_URL"].flatMap(URL.init(string:)))
+        let confirmations = try await fixtureWatchCount(site.appending(path: "reroll"))
+        XCTAssertEqual(confirmations, 1)
 
         let unsafe = "same chapter spoiler fixture"
         plotDraft.tap()
@@ -770,8 +856,10 @@ final class ReadingTests: XCTestCase {
 
     @MainActor
     func testDiscoveryNavigationAndAgentEntry() {
+        let environment = ProcessInfo.processInfo.environment
+        let usesActivityFixture = environment["FOLIO_ACTIVITY_TEST"] == "1"
         let app = XCUIApplication()
-        if let site = ProcessInfo.processInfo.environment["FOLIO_SITE_URL"] {
+        if let site = environment["FOLIO_SITE_URL"] {
             app.launchEnvironment["FOLIO_SITE_URL"] = site
         }
         app.launch()
@@ -790,15 +878,19 @@ final class ReadingTests: XCTestCase {
 
         let hero = app.buttons["agent-hero"]
         XCTAssertTrue(hero.waitForExistence(timeout: 15))
+        let reading = hero.label.contains("阅读本集")
         capture("发现", app)
         hero.tap()
-        let episode = app.staticTexts["roleplay-episode-heading"]
-        let companion = app.navigationBars.matching(NSPredicate(format: "identifier BEGINSWITH %@", "聊聊《")).firstMatch
-        let destination = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            episode.exists || companion.exists
-        }, object: nil)
-        XCTAssertEqual(XCTWaiter.wait(for: [destination], timeout: 15), .completed)
-        XCTAssertFalse(tabs.exists && tabs.isHittable)
+        if reading {
+            let passage = app.descendants(matching: .any).matching(
+                NSPredicate(format: "identifier BEGINSWITH %@", "passage-")).firstMatch
+            XCTAssertTrue(passage.waitForExistence(timeout: 15))
+            XCTAssertFalse(app.buttons["roleplay-confirm"].exists)
+        } else {
+            let companion = app.navigationBars.matching(NSPredicate(format: "identifier BEGINSWITH %@", "聊聊《")).firstMatch
+            XCTAssertTrue(companion.waitForExistence(timeout: 15))
+            XCTAssertFalse(tabs.exists && tabs.isHittable)
+        }
         app.navigationBars.firstMatch.buttons.firstMatch.tap()
         XCTAssertTrue(tabs.waitForExistence(timeout: 8))
         XCTAssertTrue(tabs.buttons["发现"].isSelected)
@@ -806,11 +898,13 @@ final class ReadingTests: XCTestCase {
         tabs.buttons["书库"].tap()
         let search = app.textFields["catalog-search"]
         XCTAssertTrue(search.waitForExistence(timeout: 12))
-        XCTAssertTrue(app.buttons["world-tidepost"].waitForExistence(timeout: 8))
+        let excluded = app.buttons[usesActivityFixture ? "world-lighthouse-signal" : "world-tidepost"]
+        let match = app.buttons[usesActivityFixture ? "world-night-map" : "world-cowboy-bebop-tv"]
+        XCTAssertTrue(excluded.waitForExistence(timeout: 8))
         search.tap()
-        search.typeText("1998")
-        XCTAssertTrue(app.buttons["world-cowboy-bebop-tv"].waitForExistence(timeout: 8))
-        XCTAssertFalse(app.buttons["world-tidepost"].exists)
+        search.typeText(usesActivityFixture ? "2025" : "1998")
+        XCTAssertTrue(match.waitForExistence(timeout: 8))
+        XCTAssertFalse(excluded.exists)
         capture("搜索作品", app)
     }
 
@@ -1135,23 +1229,22 @@ final class ReadingTests: XCTestCase {
         let app = XCUIApplication()
         app.launchEnvironment["FOLIO_SITE_URL"] = site
         app.launch()
-        XCTAssertTrue(app.buttons["episode-companion"].waitForExistence(timeout: 12))
-        app.buttons["agent-hero"].tap()
-        let confirm = app.buttons["roleplay-confirm"]
-        XCTAssertTrue(confirm.waitForExistence(timeout: 10))
-        XCTAssertFalse(app.descendants(matching: .any)["roleplay-question"].exists)
-        let prior = app.buttons["先聊之前的剧情"]
-        XCTAssertTrue(prior.exists)
-        prior.tap()
+        let prior = app.buttons["agent-roleplay-prior"]
+        let companion = prior.exists ? prior : app.buttons["episode-companion"]
+        reveal(companion, app)
+        companion.tap()
         let scope = app.staticTexts["exploration-scope"]
         XCTAssertTrue(scope.waitForExistence(timeout: 8))
-        XCTAssertFalse(app.buttons["roleplay-confirm"].exists)
+        let confirm = app.buttons["roleplay-confirm"]
+        XCTAssertFalse(confirm.exists)
         app.navigationBars.firstMatch.buttons.firstMatch.tap()
-        XCTAssertTrue(confirm.waitForExistence(timeout: 10))
-        confirm.tap()
-        XCTAssertFalse(app.tabBars.firstMatch.exists && app.tabBars.firstMatch.isHittable)
+        let watch = app.buttons["agent-roleplay-confirm"]
+        reveal(watch, app)
+        watch.tap()
         let composer = app.descendants(matching: .any)["roleplay-question"].firstMatch
         XCTAssertTrue(composer.waitForExistence(timeout: 10))
+        XCTAssertFalse(confirm.exists)
+        XCTAssertFalse(app.tabBars.firstMatch.exists && app.tabBars.firstMatch.isHittable)
         XCTAssertFalse(app.staticTexts["exploration-login"].exists)
         XCTAssertFalse(app.buttons["发送"].isEnabled, "进入唯一场景时保留空草稿")
         XCTAssertTrue(app.staticTexts["roleplay-episode-heading"].exists)
@@ -1181,9 +1274,8 @@ final class ReadingTests: XCTestCase {
         XCTAssertFalse(app.buttons["chat-sign-in"].exists)
         capture("游客和角色对话", app)
         app.navigationBars.firstMatch.buttons.firstMatch.tap()
-        let hero = app.buttons["agent-hero"]
-        reveal(hero, app)
-        hero.tap()
+        reveal(watch, app)
+        watch.tap()
         XCTAssertTrue(composer.waitForExistence(timeout: 10))
         XCTAssertFalse(confirm.exists)
         XCTAssertTrue(message.waitForExistence(timeout: 8))

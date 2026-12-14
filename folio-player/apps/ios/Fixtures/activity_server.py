@@ -107,6 +107,8 @@ class ActivityServer(ThreadingHTTPServer):
     companion_watched = False
     companion_id = None
     companion_turn = None
+    activity_confirmations = 0
+    companion_confirmations = 0
     entry_states = None
 
 
@@ -136,7 +138,8 @@ class Handler(BaseHTTPRequestHandler):
         opening = url.path.startswith("/opening/")
         reroll = url.path.startswith("/reroll/")
         segment = url.path.split("/")[1]
-        mode = segment if segment in {"entry-recommendation", "entry-invite", "entry-guest", "entry-withdrawn"} else ""
+        mode = segment if segment in {"entry-recommendation", "entry-invite", "entry-guest", "entry-withdrawn",
+                                      "entry-oneshot", "entry-ordinary"} else ""
         if mode:
             path = url.path.removeprefix("/" + mode)
         else:
@@ -148,8 +151,21 @@ class Handler(BaseHTTPRequestHandler):
                 "person": CATALOG["items"][0]["characters"][0], "worldTitle": "灯塔信号",
                 "chapters": [CATALOG["items"][0]["chapters"][1]], "scenes": [],
             })
+        for work in CATALOG["items"]:
+            for chapter in work["chapters"]:
+                if path == f"/ios-data/v1/works/{work['slug']}/chapters/{chapter['slug']}":
+                    return self.reply({"chapter": chapter, "worldTitle": work["title"], "edition": work["edition"],
+                        "blocks": [{"key": "fixture", "text": "本集阅读页。", "anchors": []}],
+                        "illustrations": [], "scenes": []})
         if path == "/ios-data/v1/latest-updates" and opening:
             return self.reply({"items": [{**WEEKLY[0], "chapter": OPENING_CHAPTER, "episode": 3, "revision": 9}]})
+        if path in ("/ios-data/v1/latest-updates", "/ios-data/v1/weekly-updates") and mode in {"entry-oneshot", "entry-guest"}:
+            leading = {**WEEKLY[0], "revision": 9}
+            secondary = {"work": CHAT_WORK, "chapter": "first-voyage", "workName": "夜航地图",
+                         "episode": 1, "revision": 5, "status": "aired"}
+            return self.reply({"items": [leading, secondary] if mode == "entry-oneshot" else [leading]})
+        if path in ("/ios-data/v1/latest-updates", "/ios-data/v1/weekly-updates") and mode == "entry-ordinary":
+            return self.reply({"items": [{**WEEKLY[0], "chapter": FIRST, "episode": 1, "revision": 7}]})
         if path in ("/ios-data/v1/latest-updates", "/ios-data/v1/weekly-updates"):
             return self.reply({"items": WEEKLY})
         if path == "/api/v1/search":
@@ -161,6 +177,9 @@ class Handler(BaseHTTPRequestHandler):
         self.account(path.removeprefix("/ios-account/"), query, body, opening=opening, reroll=reroll, mode=mode)
 
     def account(self, path, query, body, opening=False, reroll=False, mode=""):
+        if path == "fixture-watch-count":
+            count = self.server.companion_confirmations if reroll else self.server.activity_confirmations
+            return self.reply({"confirmations": count})
         if mode:
             if self.server.entry_states is None:
                 self.server.entry_states = {}
@@ -194,6 +213,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.server.companion_watched = False
                 self.server.companion_id = None
                 self.server.companion_turn = None
+                self.server.companion_confirmations = 0
             elif mode:
                 guest = self.headers.get("X-Guest-Token") == GUEST_GRANT
                 state["claimed"] = guest
@@ -202,6 +222,7 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 self.server.watched = False
                 self.server.rejected_second_page = False
+                self.server.activity_confirmations = 0
             token = OTHER_GRANT if mode == "entry-guest" and body["email"] == "ios-change@example.invalid" else TEST_GRANT
             return self.reply({"token": token})
         if path == f"{ROLE_PATH}/status" and body is None:
@@ -222,6 +243,8 @@ class Handler(BaseHTTPRequestHandler):
             })
         if path == "membership":
             return self.reply({"plan": "free", "periodEnd": "", "credits": 60, "usedMicro": 0})
+        if path in {"progress", "bookmark"} and body is not None:
+            return self.reply({})
         if path == "logout" and body is not None:
             return self.reply({})
         if path == "weekly-follows":
@@ -304,7 +327,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply({"guess": {"revision": 7, "predictionIndex": 0, "note": "还有一盏灯。"}})
         if path == f"{TARGET_PATH}/status" and body is None:
             return self.reply({"status": "aired", "episode": 2, "revision": 8})
+        if path == TARGET_PATH and body is None:
+            watched = self.server.watched
+            return self.reply({"status": "aired", "episode": 2, "watched": watched,
+                               **({"revision": 8} if watched else {})})
         if path == f"{TARGET_PATH}/confirm" and body and body.get("watched") is True:
+            self.server.activity_confirmations += 1
             self.server.watched = True
             return self.reply({"status": "aired", "episode": 2, "revision": 8, "watched": True})
         if path == f"{TARGET_PATH}/reveal" and self.server.watched and body is None:
@@ -322,7 +350,8 @@ class Handler(BaseHTTPRequestHandler):
                 "status": "aired", "episode": 1, "revision": 7, "watched": watched,
                 "entries": [ENTRY] if watched else [],
             })
-        if path == f"{ROLE_PATH}/confirm" and body == {"watched": True}:
+        if path == f"{ROLE_PATH}/confirm" and body and body.get("watched") is True:
+            self.server.companion_confirmations += 1
             self.server.companion_watched = True
             return self.reply({"status": "aired", "episode": 1, "revision": 7, "watched": True})
         if path == REROLL_ROOM:
@@ -432,13 +461,16 @@ class Handler(BaseHTTPRequestHandler):
         return self.reply({"error": "Unknown opening fixture route"}, 404)
 
     def entry_roleplay(self, mode, state, path, query, body):
-        if not (path == TARGET_PATH or path.startswith(TARGET_PATH + "/")):
+        episode_path, number, revision = (ROLE_PATH, 1, 7) if mode == "entry-ordinary" else (TARGET_PATH, 2, 9)
+        if mode == "entry-oneshot" and path == f"roleplay/{CHAT_WORK}/first-voyage/status":
+            return self.reply({"status": "scheduled", "episode": 1, "revision": 5})
+        if not (path == episode_path or path.startswith(episode_path + "/")):
             state["events"].append("wrong-chapter")
             return self.reply({"code": "not_available"}, 404)
-        public = {"status": "aired", "episode": 2, "revision": 9}
+        public = {"status": "aired", "episode": number, "revision": revision}
         guest = self.headers.get("X-Guest-Token") == GUEST_GRANT
         reader = self.headers.get("Authorization") in {"Bearer " + TEST_GRANT, "Bearer " + OTHER_GRANT}
-        if path == TARGET_PATH + "/status" and body is None:
+        if path == episode_path + "/status" and body is None:
             state["status_calls"] += 1
             if mode == "entry-withdrawn":
                 return self.reply({"code": "not_available"}, 404)
@@ -449,26 +481,28 @@ class Handler(BaseHTTPRequestHandler):
         if not (guest or reader):
             return self.reply({"error": "Test reader required"}, 401)
         scenes = [ENTRY, {**ENTRY, "id": "shore", "character": "sailor", "characterName": "海岸水手", "label": "礁石"}]
-        if path == TARGET_PATH + "/confirm":
-            if body != {"watched": True, "expectedRevision": 9}:
+        if mode in {"entry-oneshot", "entry-ordinary"}:
+            scenes = [ENTRY]
+        if path == episode_path + "/confirm":
+            if body != {"watched": True, "expectedRevision": revision, "expectedEpisode": number}:
                 return self.reply({"code": "revision_changed"}, 409)
             state["watched"] = True
             state["events"].append("confirm")
-        if path in (TARGET_PATH, TARGET_PATH + "/confirm"):
+        if path in (episode_path, episode_path + "/confirm"):
             if not state["watched"]:
-                return self.reply({"status": "aired", "episode": 2, "watched": False})
+                return self.reply({"status": "aired", "episode": number, "watched": False})
             return self.reply({**public, "watched": True, "entries": scenes, "sessions": [
                 {"id": key, "scene": room["entry"]["id"], "resumable": True} for key, room in state["rooms"].items()
             ]})
-        if path == TARGET_PATH + "/reveal":
+        if path == episode_path + "/reveal":
             return self.reply({"items": []})
-        sessions = TARGET_PATH + "/sessions"
+        sessions = episode_path + "/sessions"
         if path == sessions and body and state["watched"]:
             scene = next((scene for scene in scenes if scene["id"] == body.get("scene")), None)
-            if not scene or body.get("expectedRevision") != 9 or body.get("expectedCharacter") != scene["character"]:
+            if not scene or body.get("expectedRevision") != revision or body.get("expectedCharacter") != scene["character"]:
                 return self.reply({"code": "revision_changed"}, 409)
             room = state["rooms"].setdefault(body["id"], {
-                "id": body["id"], "entry": scene, "revisionChanged": False, "revision": 9,
+                "id": body["id"], "entry": scene, "revisionChanged": False, "revision": revision,
                 "opening": "欢迎来到信号台。", "state": {"mode": "acting", "turns": []},
             })
             state["events"].append("open:" + room["entry"]["id"])

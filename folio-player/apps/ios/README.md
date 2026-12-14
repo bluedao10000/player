@@ -116,6 +116,8 @@ xcodebuild -xctestrun "$folio_test_run" -destination "id=$FOLIO_SIMULATOR_ID" \
   -only-testing:ReadingUITests/ReadingTests/testRoleplayRecommendationRecoversSameEpisode \
   -only-testing:ReadingUITests/ReadingTests/testExactRoleplayInviteAndExpiredRecovery \
   -only-testing:ReadingUITests/ReadingTests/testRoleplayGuestClaimsOriginalRoomAndRetries \
+  -only-testing:ReadingUITests/ReadingTests/testDiscoveryWatchActionIsSeparateAndOneShot \
+  -only-testing:ReadingUITests/ReadingTests/testOrdinaryRoleplayEntryUsesCancelableWatchSheet \
   -only-testing:ReadingUITests/ReadingTests/testActivityJourney test-without-building
 ~~~
 

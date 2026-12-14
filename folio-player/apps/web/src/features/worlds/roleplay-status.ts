@@ -2,7 +2,7 @@ import { serverKnowledgeApiUrl, type ChapterCard } from '@anime/shared/knowledge
 import { episodeRoleplayHref, roleplayChapterHref, roleplaySlug } from './episode-roleplay-links'
 import { latestRevision } from './latest-updates'
 
-type Status = { title?: string; episode: number; status: 'aired' | 'scheduled'; revision?: number; characterAvailable?: boolean }
+type Status = { title?: string; workTitle?: string; episode: number; status: 'aired' | 'scheduled'; revision?: number; characterAvailable?: boolean }
 
 export async function publicRoleplayStatus(work: string, chapter: string, timeout: number, signal?: AbortSignal, character?: string): Promise<Status | undefined> {
   const server = typeof window === 'undefined'
@@ -24,10 +24,11 @@ export async function publicRoleplayStatus(work: string, chapter: string, timeou
       typeof value.episode !== 'number' || !Number.isSafeInteger(value.episode) || value.episode < 1 ||
       (value.status !== 'aired' && value.status !== 'scheduled')) return
     const title = 'title' in value && typeof value.title === 'string' ? value.title : undefined
+    const workTitle = 'workTitle' in value && typeof value.workTitle === 'string' ? value.workTitle : undefined
     const revision = 'revision' in value ? latestRevision(value.revision) : undefined
     const characterAvailable = 'characterAvailable' in value && typeof value.characterAvailable === 'boolean'
       ? value.characterAvailable : undefined
-    return { title, episode: value.episode, status: value.status, revision, characterAvailable }
+    return { title, workTitle, episode: value.episode, status: value.status, revision, characterAvailable }
   } catch {
     return
   }

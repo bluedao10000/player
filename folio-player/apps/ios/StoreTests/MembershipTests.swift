@@ -435,6 +435,26 @@ final class DiscoveryCatalogTests: XCTestCase {
         XCTAssertThrowsError(try status.validateAccountEpisode(episode(#"{"episode":12,"status":"scheduled"}"#)))
     }
 
+    func testWatchAuthorizationNamesAnExactPublication() throws {
+        func status(_ payload: String) throws -> RoleplayEpisode {
+            try JSONDecoder().decode(RoleplayEpisode.self, from: Data(payload.utf8))
+        }
+        let aired = try status(#"{"episode":2,"status":"aired","revision":19}"#)
+        let scope = try XCTUnwrap(EpisodeWatchScope(work: "watch", chapter: "second-signal", status: aired))
+        XCTAssertEqual(scope.confirmTitle, "看完了，聊第 2 集")
+        XCTAssertNoThrow(try scope.validate(aired))
+        XCTAssertNotEqual(scope, EpisodeWatchScope(work: "watch", chapter: "another-signal", status: aired))
+        XCTAssertNotEqual(scope, EpisodeWatchScope(work: "another-work", chapter: "second-signal", status: aired))
+        XCTAssertThrowsError(try scope.validate(status(#"{"episode":1,"status":"aired","revision":19}"#)))
+        XCTAssertThrowsError(try scope.validate(status(#"{"episode":2,"status":"aired","revision":20}"#)))
+        XCTAssertNil(EpisodeWatchScope(work: "watch", chapter: "second-signal",
+            status: try status(#"{"episode":2,"status":"scheduled","revision":19}"#)))
+        XCTAssertNil(RoleplayLaunch(work: "watch", chapter: "first", title: "信号", episode: 1).priorPage)
+        XCTAssertEqual(RoleplayLaunch(work: "watch", chapter: "second-signal", title: "信号", episode: 2).priorPage,
+            .exploration(.init(work: "watch", title: "信号", edition: "", chapter: "second-signal",
+                recommendedEpisode: 2, earlierOnly: true)))
+    }
+
     func testRoleplayInviteRequiresCanonicalTargetAndOneExactScene() throws {
         let prefix = "https://www.codeiy.com/work/watch/chapter/episode-12"
         let query = "?roleplay=1&latestRevision=41&roleScene=signal-deck&roleCharacter=keeper"
