@@ -14,7 +14,8 @@ site=$(cat .local/edge-site)
 [[ $edge =~ ^[a-zA-Z0-9][a-zA-Z0-9.@_-]*$ && $site =~ ^/[a-zA-Z0-9_/-]+/site$ ]]
 rev=$(git rev-parse HEAD)
 release=$(mktemp -d "$PWD/.local/production.XXXXXXXX")
-git archive "$rev" | tar -xf - -C "$release"
+prefix=$(git rev-parse --show-prefix)
+git archive "$rev:${prefix%/}" | tar -xf - -C "$release"
 cd "$release"
 test -f deploy/check-images.mjs && test -f package-lock.json || exit 1
 export SHARP_IGNORE_GLOBAL_LIBVIPS=1
