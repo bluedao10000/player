@@ -88,6 +88,13 @@ func latestUpdatesRelay(db *pgxpool.Pool, verify CatalogVerifier) gin.HandlerFun
 				unavailable()
 				return
 			}
+			if config.OpsChapterOrigin() != nil && strings.TrimSpace(os.Getenv("CONTENT_ROLEPLAY_TOKEN")) != "" {
+				var extra latestFeed
+				if json.Unmarshal(opsRead(ctx, "latest-updates?region=cn"), &extra) == nil {
+					feed.Items = append(extra.Items, feed.Items...)
+					slices.SortStableFunc(feed.Items, func(a, b latestUpdate) int { return b.AvailableAt.Compare(a.AvailableAt) })
+				}
+			}
 			serveLatest(c, feed, works, episodes)
 			return
 		}

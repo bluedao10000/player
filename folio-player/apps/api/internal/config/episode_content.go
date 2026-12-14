@@ -38,6 +38,12 @@ func episodeAllowlist(name string) map[string]bool {
 	return allowed
 }
 
+func OpsChapterOrigin() *url.URL {
+	if os.Getenv("OPS_CHAPTER_CONTENT_URL") == "" {
+		return nil
+	}
+	return episodeContentOrigin("OPS_CHAPTER_CONTENT_URL")
+}
 func WeeklyContentOrigin() *url.URL { return episodeContentOrigin("WEEKLY_CONTENT_API_URL") }
 
 func RoleplayContentOrigin() *url.URL { return episodeContentOrigin("ROLEPLAY_CONTENT_API_URL") }

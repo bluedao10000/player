@@ -106,7 +106,9 @@ WHERE w.slug=$1`, slug).Scan(&snapshot.Position); err != nil {
 
 func overlayEpisodeReleases(ctx context.Context, tx pgx.Tx, slug string, snapshot *contentSnapshot) error {
 	rows, err := tx.Query(ctx, `SELECT latest.chapter, (latest.publication->>'episode')::integer,
-latest.href,latest.publication,latest.reading,latest.released_at,m.slug IS NOT NULL FROM (
+latest.href,CASE WHEN latest.publication->'regions' ? 'jp'
+ THEN latest.publication || jsonb_build_object('jpPublishedAt',latest.released_at)
+ ELSE latest.publication END,latest.reading,latest.released_at,m.slug IS NOT NULL FROM (
     SELECT DISTINCT ON (chapter) chapter, href, publication, reading, released_at FROM knowledge_episode_revisions
     WHERE work=$1 ORDER BY chapter,revision DESC
 ) latest

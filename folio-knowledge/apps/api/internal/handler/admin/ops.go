@@ -58,7 +58,7 @@ func (h opsHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case "ingest":
 		limit = sourceBodyLimit
 	case "state", "preview":
-	case "bind", "save", "publish", "withdraw":
+	case "bind", "save", "publish", "publish-japan", "withdraw":
 		mutation = true
 	default:
 		ok = false
@@ -117,6 +117,10 @@ func (h opsHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case "preview":
 		response, err = runOperation(r, func(input previewRequest) (previewResponse, error) {
 			return h.preview(ctx, input)
+		})
+	case "publish-japan":
+		response, err = runOperation(r, func(input knowledge.JapanRelease) (json.RawMessage, error) {
+			return knowledge.PublishJapan(ctx, h.db, actor, input)
 		})
 	case "publish":
 		response, err = runOperation(r, func(input knowledge.OpsPublish) (json.RawMessage, error) {

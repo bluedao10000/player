@@ -1,12 +1,15 @@
 package knowledge
 
 import (
+	"errors"
 	"net/http"
 	"net/http/httputil"
 	"net/url"
 	"os"
+	"strings"
 
 	"github.com/gin-gonic/gin"
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	reads "anime-agent/api/internal/repository/catalog"
@@ -28,6 +31,9 @@ func worldRoutes(g *gin.RouterGroup, db *pgxpool.Pool, verify CatalogVerifier) {
 		ctx, cancel := readContext(c)
 		defer cancel()
 		body, err := reads.Discovery(ctx, db)
+		if err == nil {
+			body = mergeOps(body, opsRead(ctx, "discovery"), "")
+		}
 		writeJSON(c, body, err)
 	})
 	g.GET("/worlds", func(c *gin.Context) {
@@ -46,6 +52,9 @@ func worldRoutes(g *gin.RouterGroup, db *pgxpool.Pool, verify CatalogVerifier) {
 		// Active companion topics can change without a release revision.
 		c.Header("Cache-Control", "no-cache")
 		body, err := reads.World(ctx, db, c.Param("work"))
+		if w := c.Param("work"); err == nil && latestSlug.MatchString(w) {
+			body = mergeOps(body, opsRead(ctx, "worlds/"+w), w)
+		}
 		writeJSON(c, body, err)
 	})
 	g.GET("/worlds/:work/characters/:person", func(c *gin.Context) {
@@ -60,6 +69,12 @@ func worldRoutes(g *gin.RouterGroup, db *pgxpool.Pool, verify CatalogVerifier) {
 		// Active companion topics can change without a release revision.
 		c.Header("Cache-Control", "no-cache")
 		body, err := reads.Chapter(ctx, db, c.Param("work"), c.Param("chapter"))
+		w, ch := c.Param("work"), c.Param("chapter")
+		if errors.Is(err, pgx.ErrNoRows) && latestSlug.MatchString(w) && latestSlug.MatchString(ch) && strings.HasPrefix(ch, "episode-") {
+			if extra := opsRead(ctx, "worlds/"+w+"/chapters/"+ch); len(extra) > 0 {
+				body, err = extra, nil
+			}
+		}
 		writeJSON(c, body, err)
 	})
 	g.GET("/worlds/:work/scenes/:scene", func(c *gin.Context) {

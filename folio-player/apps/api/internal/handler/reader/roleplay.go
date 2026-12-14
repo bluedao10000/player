@@ -117,6 +117,9 @@ func (p roleplayScope) checkPublication(publication roleplay.Publication) error 
 func (p roleplayScope) fetchPublication(ctx context.Context, progress bool, result any) error {
 	token := strings.TrimSpace(os.Getenv("CONTENT_ROLEPLAY_TOKEN"))
 	origin := config.RoleplayContentOrigin()
+	if origin == nil && os.Getenv("ROLEPLAY_CONTENT_API_URL") == "" && os.Getenv("CONTENT_API_URL") == "" && strings.HasPrefix(p.chapter, "episode-") {
+		origin = config.OpsChapterOrigin()
+	}
 	if origin == nil || token == "" || !roleplay.ValidSlug(p.work) || !roleplay.ValidSlug(p.chapter) ||
 		!config.RoleplayEpisodeEnabled(p.work, p.chapter) {
 		return roleplay.ErrPublicationUnavailable

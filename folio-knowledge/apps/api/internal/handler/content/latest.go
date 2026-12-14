@@ -17,14 +17,16 @@ const latestUpdatesQuery = `WITH eligible AS (
    w.body#>>'{work,title}' AS work_name, c.body#>>'{chapter,href}' AS href,
    w.body#>>'{work,hero_asset_key}' AS cover,
    (p.body->>'episode')::integer AS episode, (p.body->>'revision')::bigint AS revision,
-   (p.body#>>'{regions,cn}')::timestamptz AS aired_at, p.first_cn_published_at
+   coalesce(p.body#>>'{regions,cn}',p.body->>'jpPublishedAt')::timestamptz AS aired_at,
+   coalesce(p.first_cn_published_at,(p.body->>'jpPublishedAt')::timestamptz) AS first_cn_published_at
  FROM knowledge_content_pages p
  JOIN knowledge_content_publications publication ON publication.work=p.work AND publication.published
  JOIN knowledge_content_pages w ON w.work=p.work AND w.page='world'
  JOIN knowledge_content_pages c ON c.work=p.work AND c.page='chapter/'||(p.body->>'chapter')
  WHERE p.page='roleplay/'||(p.body->>'chapter') AND p.body->>'work'=p.work
    AND p.body->'scenes' @> '[{}]'::jsonb
-   AND p.first_cn_published_at IS NOT NULL AND p.body#>>'{regions,cn}' IS NOT NULL
+   AND ((p.first_cn_published_at IS NOT NULL AND p.body#>>'{regions,cn}' IS NOT NULL)
+     OR (p.body->'regions' ? 'jp' AND p.body->>'jpPublishedAt' IS NOT NULL))
    AND (cardinality($2::text[])=0 OR p.work=ANY($2))
    AND (cardinality($3::text[])=0 OR p.work||'/'||(p.body->>'chapter')=ANY($3))
 ), per_work AS (

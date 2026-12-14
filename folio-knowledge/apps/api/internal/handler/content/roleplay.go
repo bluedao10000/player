@@ -1,15 +1,20 @@
 package content
 
 const regionalRoleplayQuery = `
-WITH target AS (
+WITH available AS (
+    SELECT p.work,p.page, CASE WHEN $3='cn' AND p.body->'regions' ? 'jp' AND p.body ? 'jpPublishedAt'
+      THEN jsonb_set(p.body,'{regions,cn}',p.body->'jpPublishedAt') ELSE p.body END AS body
+    FROM knowledge_content_pages p WHERE p.work=$1 AND p.page LIKE 'roleplay/%'
+),
+target AS (
     SELECT p.work, p.body
-    FROM knowledge_content_pages p
+    FROM available p
     JOIN knowledge_content_publications published ON published.work=p.work AND published.published
     WHERE p.work=$1 AND p.page='roleplay/'||$2 AND p.body->'regions' ? $3
 ),
 regional_episodes AS MATERIALIZED (
     SELECT p.body
-    FROM knowledge_content_pages p JOIN target ON target.work=p.work
+    FROM available p JOIN target ON target.work=p.work
     WHERE p.page LIKE 'roleplay/%' AND (p.body->'regions'->>$3)::timestamptz <= statement_timestamp()
 ),
 projection AS (
