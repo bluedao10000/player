@@ -5,6 +5,49 @@ import XCTest
 @testable import AnimeApp
 
 final class MembershipTests: XCTestCase {
+    func testUnwatchedRecommendationNeverSelectsItsChapter() {
+        var target = ExplorationContext(work: "demo", title: "作品", edition: "", chapter: "ten", recommendedEpisode: 10)
+        let safe = target.focus(confirmed: false, previous: "nine", previousScene: "gate")
+        XCTAssertEqual(safe.chapter, "nine")
+        XCTAssertEqual(safe.scene, "gate")
+        XCTAssertEqual(target.focus(confirmed: false, previous: "ten", previousScene: "inn").chapter, "")
+        XCTAssertEqual(target.focus(confirmed: true, previous: "nine", previousScene: "gate").chapter, "ten")
+        target.earlierOnly = true
+        XCTAssertEqual(target.focus(confirmed: true, previous: "nine", previousScene: "gate").chapter, "nine")
+    }
+
+    func testRetryUsesTheOriginalWorkScopeAndTurnID() throws {
+        let question = ExplorationQuestion(question: "你怎么看？", chapter: "", scene: "")
+        XCTAssertNil(question.body["retryFailed"])
+        let json = #"{"id":"\#(question.id)","question":"你怎么看？","chapter":"first","scene":"","contextKind":"work","answer":"","status":"failed","streamAttempt":1}"#
+        let failed = try JSONDecoder().decode(ExplorationTurn.self, from: Data(json.utf8))
+        XCTAssertTrue(failed.canRetry)
+        let retry = ExplorationQuestion.retry(failed)
+        XCTAssertEqual(retry.id, question.id)
+        XCTAssertEqual(retry.body["chapter"] as? String, "")
+        XCTAssertEqual(retry.body["retryFailed"] as? Bool, true)
+        let exhausted = json.replacingOccurrences(of: ":1}", with: ":2}")
+        XCTAssertFalse(try JSONDecoder().decode(ExplorationTurn.self, from: Data(exhausted.utf8)).canRetry)
+    }
+
+    func testConversationStreamHandlesUTF8ReplaysAndCorrections() throws {
+        var stream = ExplorationStream(id: "turn")
+        XCTAssertFalse(try stream.consume("stage", data: #"{"stage":"check","attempt":1}"#))
+        XCTAssertEqual(stream.stage, "check")
+        let start = #"{"attempt":1,"delta":"她","fromByte":0}"#
+        for _ in 0..<2 { XCTAssertFalse(try stream.consume("delta", data: start)) }
+        XCTAssertFalse(try stream.consume("delta", data: #"{"attempt":1,"delta":"来了...[[FO","fromByte":3}"#))
+        XCTAssertEqual(stream.answer, "她来了……")
+        XCTAssertFalse(try stream.consume("checkpoint", data: #"{"attempt":1,"answer":"她还没来…"}"#))
+        XCTAssertEqual(stream.answer, "她还没来……")
+        XCTAssertFalse(try stream.consume("snapshot", data: #"{"turn":{"streamAttempt":2,"answer":"等等。"}}"#))
+        XCTAssertFalse(try stream.consume("checkpoint", data: #"{"attempt":1,"answer":"旧的"}"#))
+        XCTAssertEqual(stream.answer, "等等。")
+        XCTAssertTrue(try stream.consume("done", data: "{}"))
+        XCTAssertThrowsError(try stream.consume("delta", data: "{"))
+        XCTAssertEqual(ConversationCopy.prose(" 3.14…〔c2〕\n\n \n\n等一下...[[FOLLOWUPS]]问题"), "3.14……\n\n等一下……")
+    }
+
     @MainActor
     func testBothProductsCarryReaderIdentityThroughPurchase() async throws {
         let bundle = Bundle(for: Self.self)
@@ -168,7 +211,7 @@ final class DiscoveryCatalogTests: XCTestCase {
         let entry = HomeAgentEntry(recommendation: release.items.first, catalog: catalog)
         XCTAssertEqual(entry.page, .episodeRoleplay("classic", "chapter-12", "旧城纪事", expectedRevision: 41))
         XCTAssertEqual(entry.episodeCompanion,
-            .exploration(.init(work: "classic", title: "旧城纪事", edition: "")))
+            .exploration(.init(work: "classic", title: "旧城纪事", edition: "", chapter: "chapter-12", recommendedEpisode: 12)))
         XCTAssertNil(HomeAgentEntry(recommendation: nil, catalog: catalog).episodeCompanion)
         XCTAssertEqual(HomeAgentEntry(recommendation: nil, catalog: catalog).page,
             .exploration(.init(work: "lead", title: "信号灯", edition: "2026 TV")))

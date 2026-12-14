@@ -1,7 +1,7 @@
 -- name: PayPalCreate
 INSERT INTO paypal_payment_orders(reader_id,request_id,environment,plan,amount_minor,credits,locale)
-SELECT $1,$2,$3,p.id,$5,p.credits,$6
-FROM reader_plans p WHERE p.id=$4 AND p.credits=$7
+SELECT $1,$2,$3,p.id,$5,p.global_credits,$6
+FROM reader_plans p WHERE p.id=$4 AND p.global_credits=$7
 RETURNING id
 
 -- name: PayPalByRequest

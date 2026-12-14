@@ -104,7 +104,7 @@ func TestStoreReceiptPeriods(t *testing.T) {
 	}
 	apply()
 	apply()
-	verify("plus", 125)
+	verify("plus", 2000)
 	var count int
 	var hours float64
 	if e := db.QueryRow(ctx, sqltest.PurchasePeriods).Scan(&count, &hours); e != nil || count != 1 || hours != 720 {
@@ -116,16 +116,16 @@ func TestStoreReceiptPeriods(t *testing.T) {
 	receipt.RevocationDate = now.Add(time.Minute).UnixMilli()
 	receipt.SignedDate = receipt.RevocationDate
 	apply()
-	verify("free", 10)
+	verify("free", 100)
 	receipt.RevocationDate = 0
 	receipt.SignedDate = now.UnixMilli()
 	apply()
-	verify("free", 10)
+	verify("free", 100)
 	receipt.SignedDate = now.Add(2 * time.Minute).UnixMilli()
 	if e := RecordStore(ctx, db, receipt, owner, true); e != nil {
 		t.Fatal(e)
 	}
-	verify("plus", 125)
+	verify("plus", 2000)
 	for _, id := range []string{"123451", "123452"} {
 		receipt.TransactionID = id
 		apply()
@@ -143,7 +143,7 @@ func TestSandboxProductsApplyPlanCredits(t *testing.T) {
 	for _, plan := range []struct {
 		name, transaction string
 		credits           int
-	}{{"plus", "123460", 125}, {"pro", "123461", 625}} {
+	}{{"plus", "123460", 2000}, {"pro", "123461", 10000}} {
 		t.Run(plan.name, func(t *testing.T) {
 			var reader string
 			if err := db.QueryRow(ctx, sqltest.CreateStoreReader).Scan(&reader); err != nil {
@@ -195,7 +195,7 @@ func TestStoreSubscriptionRenewalAndUpgrade(t *testing.T) {
 			t.Fatalf("got %s with %d credits (%v)", got, credits, err)
 		}
 	}
-	apply(first, "free", 10)
+	apply(first, "free", 100)
 	renewal := first
 	renewal.TransactionID, renewal.AppAccountToken = "6002", ""
 	renewal.PurchaseDate, renewal.ExpiresDate = first.ExpiresDate, now.Add(time.Hour).UnixMilli()
@@ -205,15 +205,15 @@ func TestStoreSubscriptionRenewalAndUpgrade(t *testing.T) {
 	if err := RecordStore(ctx, db, renewal, stranger, false); err == nil {
 		t.Fatal("another reader claimed a renewal")
 	}
-	apply(renewal, "plus", 125)
-	apply(renewal, "plus", 125)
+	apply(renewal, "plus", 2000)
+	apply(renewal, "plus", 2000)
 	upgrade := renewal
 	upgrade.TransactionID, upgrade.ProductID = "6003", subscriptionProductPrefix+"pro.monthly"
 	upgrade.PurchaseDate = now.Add(-time.Minute).UnixMilli()
-	apply(upgrade, "pro", 625)
-	apply(renewal, "pro", 625)
+	apply(upgrade, "pro", 10000)
+	apply(renewal, "pro", 10000)
 	upgrade.RevocationDate = now.UnixMilli()
-	apply(upgrade, "free", 10)
+	apply(upgrade, "free", 100)
 }
 
 func TestLateStoreRestorePreservesBothPaidPeriods(t *testing.T) {

@@ -59,6 +59,7 @@ final class ReadingTests: XCTestCase {
         work.tap()
         let entry = app.buttons["exploration-entry"].firstMatch
         reveal(entry, app)
+        XCTAssertFalse(app.descendants(matching: .any)["exploration-question"].exists)
         entry.tap()
         let field = app.descendants(matching: .any)["exploration-question"].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 12))
@@ -68,7 +69,14 @@ final class ReadingTests: XCTestCase {
         field.tap()
         field.typeText("Why?")
         XCTAssertTrue(field.isHittable)
+        XCTAssertFalse(app.tabBars.firstMatch.exists && app.tabBars.firstMatch.isHittable)
         capture("作品对话输入", app)
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(entry.waitForExistence(timeout: 5))
+        entry.tap()
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        XCTAssertEqual(field.value as? String, "Why?")
     }
 
     @MainActor
@@ -133,6 +141,9 @@ final class ReadingTests: XCTestCase {
             episode.exists || companion.exists
         }, object: nil)
         XCTAssertEqual(XCTWaiter.wait(for: [destination], timeout: 15), .completed)
+        XCTAssertFalse(tabs.exists && tabs.isHittable)
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        XCTAssertTrue(tabs.waitForExistence(timeout: 8))
         XCTAssertTrue(tabs.buttons["发现"].isSelected)
 
         tabs.buttons["作品"].tap()
@@ -299,6 +310,8 @@ final class ReadingTests: XCTestCase {
         let world = app.navigationBars["星际牛仔"]
         app.navigationBars["聊聊《星际牛仔》"].buttons.firstMatch.tap()
         XCTAssertTrue(world.waitForExistence(timeout: 12))
+        XCTAssertFalse(composer.exists)
+        openHistory()
         XCTAssertTrue(composer.waitForExistence(timeout: 12))
         XCTAssertEqual(composers.count, 1)
         let question = "阿西莫夫和卡特琳娜在哪儿见买家？带我回那一幕。"
@@ -307,13 +320,14 @@ final class ReadingTests: XCTestCase {
         app.buttons["发送"].tap()
         let answer = app.descendants(matching: .any)["exploration-latest-answer"].firstMatch
         XCTAssertTrue(answer.waitForExistence(timeout: 180))
-        XCTAssertTrue(world.exists, "Submitting from the reading page retains the work")
-        capture("从原生作品页直接提问", app)
+        XCTAssertTrue(app.navigationBars["聊聊《星际牛仔》"].exists)
+        XCTAssertFalse(app.tabBars.firstMatch.exists && app.tabBars.firstMatch.isHittable)
+        capture("从作品进入独立对话", app)
         app.terminate()
         app.launch()
         openWorld()
         openHistory()
-        XCTAssertTrue(app.staticTexts[question].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.staticTexts["你，" + question].waitForExistence(timeout: 20))
         XCTAssertTrue(answer.waitForExistence(timeout: 20))
         capture("恢复原生作品探索回答", app)
         let sources = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "回看线索")).firstMatch
@@ -325,8 +339,8 @@ final class ReadingTests: XCTestCase {
         scene.tap()
         let scenePage = app.navigationBars["两人走进酒吧"]
         XCTAssertTrue(scenePage.waitForExistence(timeout: 15))
-        XCTAssertTrue(composer.waitForExistence(timeout: 12))
-        XCTAssertEqual(composers.count, 1)
+        XCTAssertFalse(composer.exists)
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 5))
         capture("原生证据卡跳转", app)
         app.tabBars.buttons["我的"].tap()
         let logout = app.buttons["退出登录"].firstMatch
@@ -340,14 +354,19 @@ final class ReadingTests: XCTestCase {
         XCTAssertTrue(app.buttons["退出登录"].waitForExistence(timeout: 15))
         app.tabBars.buttons["作品"].tap()
         XCTAssertTrue(scenePage.waitForExistence(timeout: 12))
+        openHistory()
+        XCTAssertTrue(composer.waitForExistence(timeout: 12))
+        XCTAssertEqual(composers.count, 1)
         let followup = "他俩到底想卖什么？"
         composer.tap()
         composer.typeText(followup)
         app.buttons["发送"].tap()
-        XCTAssertTrue(app.staticTexts[followup].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["你，" + followup].waitForExistence(timeout: 15))
         XCTAssertTrue(answer.waitForExistence(timeout: 180))
-        XCTAssertTrue(scenePage.exists, "Submitting a follow-up retains the reading scene")
-        capture("从原生场景页直接追问", app)
+        XCTAssertFalse(app.tabBars.firstMatch.exists && app.tabBars.firstMatch.isHittable)
+        capture("从场景进入独立对话", app)
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        XCTAssertTrue(scenePage.waitForExistence(timeout: 8))
     }
 
     @MainActor private func signIn(_ app: XCUIApplication, email: String, mailpit: String) async throws {
@@ -371,7 +390,7 @@ final class ReadingTests: XCTestCase {
         let env = ProcessInfo.processInfo.environment
         guard env["FOLIO_GUEST_TEST"] == "1", let site = env["FOLIO_SITE_URL"],
               let mailpit = env["FOLIO_EXPLORATION_MAILPIT_URL"] else {
-            throw XCTSkip("Requires an isolated two-turn trial and local Mailpit")
+            throw XCTSkip("Requires an isolated ten-turn trial and local Mailpit")
         }
         let app = XCUIApplication()
         app.launchEnvironment["FOLIO_SITE_URL"] = site
@@ -396,32 +415,48 @@ final class ReadingTests: XCTestCase {
         openChat()
         capture("游客直接进入剧情陪聊", app)
         ask("主角是谁？")
+        // Optional local fixture drops the first receipt and fails the first model attempt.
+        if env["FOLIO_RETRY_TEST"] == "1" {
+            let retry = app.buttons["重试"].firstMatch
+            XCTAssertTrue(retry.waitForExistence(timeout: 12))
+            retry.tap()
+            XCTAssertTrue(app.staticTexts["这次没能收到回答。"].waitForExistence(timeout: 12))
+            XCTAssertTrue(app.buttons["编辑"].exists)
+            retry.tap()
+            XCTAssertEqual(app.staticTexts.matching(NSPredicate(format: "label == %@", "你，主角是谁？")).count, 1)
+        }
         let answer = app.descendants(matching: .any)["exploration-latest-answer"].firstMatch
         XCTAssertTrue(answer.waitForExistence(timeout: 90))
         app.terminate()
         openChat()
-        XCTAssertTrue(app.staticTexts["主角是谁？"].waitForExistence(timeout: 12))
+        XCTAssertTrue(app.staticTexts["你，主角是谁？"].waitForExistence(timeout: 12))
         ask("最喜欢什么？")
-        XCTAssertTrue(app.staticTexts["最喜欢什么？"].waitForExistence(timeout: 12))
+        XCTAssertTrue(app.staticTexts["你，最喜欢什么？"].waitForExistence(timeout: 12))
         XCTAssertTrue(answer.waitForExistence(timeout: 90))
-        let third = "为什么？"
-        ask(third)
+        for turn in 3...10 {
+            let text = "再聊第\(turn)个细节"
+            ask(text)
+            XCTAssertTrue(app.staticTexts["你，" + text].waitForExistence(timeout: 12))
+            XCTAssertTrue(answer.waitForExistence(timeout: 90))
+        }
+        let nextQuestion = "为什么？"
+        ask(nextQuestion)
         XCTAssertTrue(login.waitForExistence(timeout: 12))
         let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "登录继续聊"), object: login)
         XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 12), .completed)
-        XCTAssertEqual(composer.value as? String, third)
+        XCTAssertEqual(composer.value as? String, nextQuestion)
         capture("试聊用完保留问题", app)
         login.tap()
         let email = "trial-" + UUID().uuidString.lowercased().prefix(8) + "@example.invalid"
         try await signIn(app, email: email, mailpit: mailpit)
         let skip = app.buttons["跳过，仅保留在本机"]
         if skip.waitForExistence(timeout: 3) { skip.tap() }
-        XCTAssertTrue(app.staticTexts["最喜欢什么？"].waitForExistence(timeout: 15))
-        XCTAssertEqual(composer.value as? String, third)
-        XCTAssertFalse(app.staticTexts[third].exists)
+        XCTAssertTrue(app.staticTexts["你，最喜欢什么？"].waitForExistence(timeout: 15))
+        XCTAssertEqual(composer.value as? String, nextQuestion)
+        XCTAssertFalse(app.staticTexts["你，" + nextQuestion].exists)
         XCTAssertFalse(login.exists)
         send.tap()
-        XCTAssertTrue(app.staticTexts[third].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["你，" + nextQuestion].waitForExistence(timeout: 15))
         capture("登录后继续原对话", app)
     }
 
@@ -438,19 +473,54 @@ final class ReadingTests: XCTestCase {
         app.buttons["agent-hero"].tap()
         let confirm = app.buttons["roleplay-confirm"]
         XCTAssertTrue(confirm.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.descendants(matching: .any)["roleplay-question"].exists)
+        let prior = app.buttons["先聊之前的剧情"]
+        XCTAssertTrue(prior.exists)
+        prior.tap()
+        let scope = app.staticTexts["exploration-scope"]
+        XCTAssertTrue(scope.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["roleplay-confirm"].exists)
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10))
         confirm.tap()
-        let scene = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "roleplay-scene-")).firstMatch
-        reveal(scene, app)
-        scene.tap()
+        XCTAssertFalse(app.tabBars.firstMatch.exists && app.tabBars.firstMatch.isHittable)
         let composer = app.descendants(matching: .any)["roleplay-question"].firstMatch
         XCTAssertTrue(composer.waitForExistence(timeout: 10))
         XCTAssertFalse(app.staticTexts["exploration-login"].exists)
-        let prompt = try XCTUnwrap(composer.value as? String)
-        XCTAssertFalse(prompt.isEmpty)
+        XCTAssertFalse(app.buttons["发送"].isEnabled, "进入唯一场景时保留空草稿")
+        XCTAssertTrue(app.staticTexts["roleplay-episode-heading"].exists)
+        let source = app.buttons["原作出处"].firstMatch
+        if source.exists {
+            source.tap()
+            let close = app.buttons["关闭"]
+            XCTAssertTrue(close.waitForExistence(timeout: 5))
+            close.tap()
+            XCTAssertTrue(composer.waitForExistence(timeout: 5))
+            XCTAssertTrue(composer.isEnabled)
+        }
+        capture("单幕开场", app)
+        let chip = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "chat-suggestion-")).firstMatch
+        XCTAssertTrue(chip.waitForExistence(timeout: 4))
+        let prompt = chip.label
+        chip.press(forDuration: 0.8)
+        let edit = app.buttons["填入输入框修改"]
+        XCTAssertTrue(edit.waitForExistence(timeout: 4))
+        edit.tap()
+        XCTAssertEqual(composer.value as? String, prompt)
+        XCTAssertFalse(chip.exists)
         app.buttons["发送"].tap()
-        XCTAssertTrue(app.staticTexts[prompt].waitForExistence(timeout: 50))
+        let message = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", prompt)).firstMatch
+        XCTAssertTrue(message.waitForExistence(timeout: 5))
+        XCTAssertFalse(chip.exists)
         XCTAssertFalse(app.buttons["chat-sign-in"].exists)
         capture("游客和角色对话", app)
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        XCTAssertTrue(app.buttons["agent-hero"].waitForExistence(timeout: 8))
+        app.buttons["agent-hero"].tap()
+        XCTAssertTrue(composer.waitForExistence(timeout: 10))
+        XCTAssertFalse(confirm.exists)
+        XCTAssertTrue(message.waitForExistence(timeout: 8))
+        XCTAssertFalse(chip.exists)
     }
 
     @MainActor private func verificationCode(for email: String, mailpit: String) async throws -> String {

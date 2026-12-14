@@ -667,7 +667,7 @@ func TestPayPalEnvironmentOnOneConnection(t *testing.T) {
 	if _, err := a.admin.Exec(a.ctx, fixture.PayPalLimitFreeShelf); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := a.admin.Exec(a.ctx, fixture.SeedQuotaDays, a.id, 20); err != nil {
+	if _, err := a.admin.Exec(a.ctx, fixture.SeedQuotaDays, a.id, 99); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("FOLIO_READER_AI_QUOTA", "enabled")

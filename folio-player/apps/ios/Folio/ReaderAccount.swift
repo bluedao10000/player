@@ -132,6 +132,9 @@ struct MemberInfo: Decodable {
   private var trial: GuestGrant?
   private var provisioning: Task<Void, Error>?
   var isGuest: Bool { accountReady && token == nil }
+  var chatStoragePrefix: String {
+    "folio.chat." + (sandbox ? "sandbox." : "") + (user?.id ?? "guest") + "/"
+  }
   var hasChatIdentity: Bool { user != nil || trial != nil }
   private(set) var weeklyFollows: Set<String>?
   var issue: String?
@@ -204,27 +207,10 @@ struct MemberInfo: Decodable {
     _ path: String, _ body: [String: Any]? = nil, explorationSession: String? = nil,
     query: [URLQueryItem] = [], useGuest: Bool = false
   ) async throws -> Data {
-    guard accountReady else { throw AccountError.message("账户正在准备，请稍后重试。") }
-    let origin = sandbox ? LibraryAPI.sandboxAccounts : LibraryAPI.origin
-    let url = origin.appending(path: "ios-account/" + path)
-    var req = URLRequest(url: url)
-    var queryItems = query
-    if let explorationSession { queryItems.append(URLQueryItem(name: "session", value: explorationSession)) }
-    if !queryItems.isEmpty, var components = URLComponents(url: url, resolvingAgainstBaseURL: false) {
-      components.queryItems = queryItems
-      if let selected = components.url { req.url = selected }
-    }
-    req.timeoutInterval = path.hasPrefix("roleplay/") && body != nil ? 42 : 20
-    req.httpShouldHandleCookies = false
     let usedToken = token
     let guest = useGuest && usedToken == nil ? trial : nil
-    if let usedToken {
-      req.setValue("Bearer " + usedToken, forHTTPHeaderField: "Authorization")
-    } else if let guest {
-      req.setValue(guest.token, forHTTPHeaderField: "X-Guest-Token")
-      req.setValue(guest.id, forHTTPHeaderField: "X-Reader-ID")
-    }
-    if let user { req.setValue(user.id, forHTTPHeaderField: "X-Reader-ID") }
+    var req = try readerRequest(path, explorationSession: explorationSession, query: query, useGuest: useGuest)
+    req.timeoutInterval = path.hasPrefix("roleplay/") && body != nil ? 42 : 20
     if let body {
       req.httpMethod = "POST"
       req.httpBody = try JSONSerialization.data(withJSONObject: body)
@@ -241,6 +227,32 @@ struct MemberInfo: Decodable {
     }
     return data
   }
+
+  func readerRequest(_ path: String, explorationSession: String?, query: [URLQueryItem] = [],
+                     useGuest: Bool) throws -> URLRequest {
+    guard accountReady else { throw AccountError.message("账户正在准备，请稍后重试。") }
+    let origin = sandbox ? LibraryAPI.sandboxAccounts : LibraryAPI.origin
+    let url = origin.appending(path: "ios-account/" + path)
+    var req = URLRequest(url: url)
+    var queryItems = query
+    if let explorationSession { queryItems.append(URLQueryItem(name: "session", value: explorationSession)) }
+    if !queryItems.isEmpty, var components = URLComponents(url: url, resolvingAgainstBaseURL: false) {
+      components.queryItems = queryItems
+      if let selected = components.url { req.url = selected }
+    }
+    req.httpShouldHandleCookies = false
+    let usedToken = token
+    let guest = useGuest && usedToken == nil ? trial : nil
+    if let usedToken {
+      req.setValue("Bearer " + usedToken, forHTTPHeaderField: "Authorization")
+    } else if let guest {
+      req.setValue(guest.token, forHTTPHeaderField: "X-Guest-Token")
+      req.setValue(guest.id, forHTTPHeaderField: "X-Reader-ID")
+    }
+    if let user { req.setValue(user.id, forHTTPHeaderField: "X-Reader-ID") }
+    return req
+  }
+
   func login(_ path: String, body: [String: Any]) async throws {
     let previous = token
     if let provisioning { _ = await provisioning.result }
@@ -344,6 +356,9 @@ struct MemberInfo: Decodable {
     let key = cacheKey(expectedReader)
     _ = try await call("native/account/delete", ["confirm": true])
     defaults.removeObject(forKey: key)
+    for stored in defaults.dictionaryRepresentation().keys where stored.hasPrefix(chatStoragePrefix) {
+      defaults.removeObject(forKey: stored)
+    }
     try leave()
   }
 

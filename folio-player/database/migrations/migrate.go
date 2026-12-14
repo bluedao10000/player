@@ -140,6 +140,9 @@ var readerEpisodeProgressSchema string
 //go:embed 101_pack_metrics.sql
 var packMetricsSchema string
 
+//go:embed 102_reader_chat_allowances.sql
+var readerChatAllowances string
+
 //go:embed upgrade_checks.sql
 var upgradeChecks string
 
@@ -201,6 +204,7 @@ func versions() []migration {
 		migration{"099.sql", executeSQL(guestTrialSchema)},
 		migration{"100.sql", executeSQL(readerEpisodeProgressSchema)},
 		migration{"101.sql", executeSQL(packMetricsSchema)},
+		migration{"102.sql", executeSQL(readerChatAllowances)},
 	)
 }
 

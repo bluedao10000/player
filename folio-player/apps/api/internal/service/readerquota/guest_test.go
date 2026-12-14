@@ -14,7 +14,7 @@ func TestGuestLimits(t *testing.T) {
 	for _, tc := range []struct {
 		value string
 		want  int
-	}{{"", 2}, {"invalid", 2}, {"-1", 2}, {"0", 0}, {"5", 5}} {
+	}{{"", 10}, {"invalid", 10}, {"-1", 10}, {"0", 0}, {"5", 5}} {
 		t.Setenv("FOLIO_GUEST_AI_TRIAL_TURNS", tc.value)
 		if got := GuestTrialTurns(); got != tc.want {
 			t.Fatalf("limit %q = %d, want %d", tc.value, got, tc.want)

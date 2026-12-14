@@ -60,8 +60,9 @@ type roleplayEpisode struct {
 }
 
 type roleplaySummary struct {
-	ID    string `json:"id"`
-	Scene string `json:"scene"`
+	ID        string `json:"id"`
+	Scene     string `json:"scene"`
+	Resumable bool   `json:"resumable"`
 }
 
 func (s service) roleplayRoutes(g *gin.RouterGroup) {
@@ -252,7 +253,7 @@ func (s service) respondRoleplayEpisode(c *gin.Context, scope roleplayScope, pub
 			}
 		}
 		response.Editorial = &editorial
-		rows, err := s.db.Query(ctx, q.ListRoleplaySessions, scope.args()...)
+		rows, err := s.db.Query(ctx, q.ListRoleplaySessions, append(scope.args(), publication.Revision)...)
 		if err != nil {
 			roleplayFailure(c, err)
 			return
@@ -366,10 +367,10 @@ func (s *roleplaySession) present(scope roleplayScope, publication roleplay.Publ
 	}
 	entry := scene.Entry()
 	s.Entry, s.Opening = &entry, scene.Opening
-	switch s.State.Mode {
-	case roleplay.Checking:
-		s.Evidence = publication.ReaderEvidence(scene.Evidence)
-	case roleplay.Analysis:
+	// These anchors are already scoped to this watched, current publication.
+	// A read-only aside must not pause the session or add a verification turn.
+	s.Evidence = publication.ReaderEvidence(scene.Evidence)
+	if s.State.Mode == roleplay.Analysis {
 		s.Predictions = scene.Predictions
 	}
 }

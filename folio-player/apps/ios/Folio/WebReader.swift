@@ -2,17 +2,16 @@ import SwiftUI
 import WebKit
 
 struct ReaderWebPage: View {
-  @State private var target: Page?
+  let openPage: (Page) -> Void
   @State private var issue: String?
   var body: some View {
     ReaderWebContainer(
-      world: { target = .world($0) },
+      world: { openPage(.world($0)) },
       error: { issue = $0 }
     )
     .navigationTitle("在网页查作品").navigationBarTitleDisplayMode(
       .inline
     )
-    .navigationDestination(item: $target) { Destination(page: $0) }
     .alert("网页没打开", isPresented: Binding(get: { issue != nil }, set: { if !$0 { issue = nil } })) {
       Button("好") { issue = nil }
     } message: {

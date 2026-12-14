@@ -91,6 +91,9 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 	if session.ID != id || session.Revision != 1 || session.Entry == nil || session.Entry.ReaderIdentity != "弟弟" {
 		t.Fatalf("scene not bound: %+v", session)
 	}
+	if len(session.Evidence) != 1 || session.Evidence[0].Label != "门前镜头" || len(session.State.Turns) != 0 {
+		t.Fatalf("opening the read-only aside must not add a turn: %+v", session)
+	}
 	request(other, "GET", "/sessions/"+id, nil, 404)
 	request(other, "POST", "/sessions/"+id, roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "你好"}, 404)
 	first := roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: scene.Prompt, Recommended: true}
@@ -114,8 +117,19 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 	}
 	request(owner, "POST", "/sessions/"+id, roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "继续"}, 409)
 	request(owner, "POST", "/sessions/"+id, roleplay.Input{ID: eventID(), Action: roleplay.Resume}, 200)
+	assertResume := func(want bool) {
+		t.Helper()
+		var episode roleplayEpisode
+		if err := json.Unmarshal(request(owner, "GET", "", nil, 200), &episode); err != nil ||
+			len(episode.Sessions) != 1 || episode.Sessions[0].ID != id || episode.Sessions[0].Resumable != want {
+			t.Fatalf("expected resume=%t, sessions=%+v err=%v", want, episode.Sessions, err)
+		}
+	}
+	assertResume(true)
+	request(owner, "POST", "/sessions/"+id, roleplay.Input{ID: eventID(), Action: roleplay.Exit}, 200)
+	assertResume(false)
 	revision.Store(2)
-	if previous := snapshot(request(owner, "GET", "/sessions/"+id, nil, 200)); !previous.RevisionChanged || previous.Opening != "" {
+	if previous := snapshot(request(owner, "GET", "/sessions/"+id, nil, 200)); !previous.RevisionChanged || previous.Opening != "" || len(previous.Evidence) != 0 {
 		t.Fatalf("corrected scene still showed old setup: %+v", previous)
 	}
 	newID := eventID()
@@ -132,7 +146,8 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 		t.Fatalf("withdrawal in flight kept a reply or debit: session=%+v usage=%d", unpublished, usage)
 	}
 	retired := snapshot(request(owner, "GET", "/sessions/"+id, nil, 200))
-	if !retired.RevisionChanged || retired.Opening != "" || retired.Entry != nil || len(retired.State.Turns) != 3 {
+	if !retired.RevisionChanged || retired.Opening != "" || retired.Entry != nil || len(retired.State.Turns) != 4 ||
+		retired.State.Turns[3].Action != roleplay.Exit {
 		t.Fatalf("withdrawal lost history or retained material: %+v", retired)
 	}
 	request(owner, "POST", "/sessions/"+id, roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "后来怎样"}, 404)

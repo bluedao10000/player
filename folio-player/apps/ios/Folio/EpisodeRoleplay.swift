@@ -3,11 +3,12 @@ import SwiftUI
 struct RoleplayEpisode: Decodable {
   struct Scene: Decodable, Identifiable {
     let id, characterName, label, prompt: String
-    let readerIdentity: String?
+    let readerIdentity, character: String?
     var identityLabel: String { readerIdentity.map { "这次，你是 " + $0 } ?? "这次就做你自己" }
   }
   struct Previous: Decodable {
     let id, scene: String
+    let resumable: Bool?
   }
   struct Note: Decodable {
     let text: String
@@ -107,7 +108,7 @@ private func revealLabel(_ outcome: String) -> String {
             }.tint(sky)
           }
           if let quote = anchor.quote {
-            Text("「" + quote + "」").font(.subheadline).foregroundStyle(.secondary)
+            AsideQuote(text: "“" + quote + "”")
           }
         }
       }
@@ -153,7 +154,7 @@ private func predictionDetail(_ title: String, text: String) -> some View {
   }
 }
 
-private struct RoleplaySession: Decodable, Identifiable {
+struct RoleplaySession: Decodable, Identifiable {
   struct Turn: Decodable, Identifiable {
     let id: String
     let text, answer: String?
@@ -169,27 +170,60 @@ private struct RoleplaySession: Decodable, Identifiable {
   let evidence: [RoleplayEvidence]?
   let predictions: [RoleplayPrediction]?
   let revisionChanged: Bool
+  var exchanges: [Turn] { state.turns.filter { $0.text != nil || $0.answer != nil } }
+  var needsResume: Bool { ["analysis", "checking"].contains(state.mode) }
 }
 
 struct EpisodeRoleplayEntry: View {
-  let work, chapter: String
-  var isolated = false
+  let work, chapter, title: String
   var expectedRevision: Int64? = nil
   var onRecommendationChanged: @MainActor () -> Void = {}
+  @State private var activeScene = ""
   @Environment(Shelf.self) private var shelf
 
   var body: some View {
-    ChatAccess { draft, session, signIn in
-      EpisodeRoleplayPanel(work: work, chapter: chapter, isolated: isolated,
+    ChatAccess(draftKey: "roleplay/\(work)/\(chapter)/\(activeScene)") { draft, session, signIn in
+      EpisodeRoleplayPanel(work: work, chapter: chapter, title: title,
         expectedRevision: expectedRevision, onRecommendationChanged: onRecommendationChanged,
-        signIn: signIn, draft: draft, session: session)
+        signIn: signIn, draft: draft, session: session, activeScene: $activeScene)
     }.id(shelf.chatLifetime)
   }
 }
 
+private struct RoleplayLine: View {
+  let name, line, messageID: String
+  let animate: Bool
+  let source: () -> Void
+  @Binding var feedback: String?
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  @State private var appeared = false
+  var body: some View {
+    let shape = UnevenRoundedRectangle(topLeadingRadius: 5, bottomLeadingRadius: 18,
+      bottomTrailingRadius: 18, topTrailingRadius: 18)
+    let value = ConversationCopy.prose(line)
+    DialogueWidth(fraction: 0.84) {
+      VStack(alignment: .leading, spacing: 8) {
+        ForEach(Array(value.components(separatedBy: "\n\n").enumerated()), id: \.offset) { _, text in
+          DialogueText(text: text)
+        }
+      }
+      .padding(.horizontal, 14).padding(.vertical, 10)
+      .background(surface, in: shape).overlay(shape.strokeBorder(hairline, lineWidth: 0.5))
+    }
+    .accessibilityElement(children: .combine).accessibilityLabel(name + "，" + value)
+    .contextMenu { ConversationOptions(text: value, messageID: messageID, character: true, source: source, feedback: $feedback) }
+    .opacity(animate && !appeared ? 0 : 1)
+    .offset(y: animate && !reduceMotion && !appeared ? 4 : 0)
+    .onAppear {
+      guard animate && !appeared else { return }
+      withAnimation(.easeOut(duration: 0.24)) { appeared = true }
+      UIImpactFeedbackGenerator(style: .light).impactOccurred()
+    }
+  }
+}
+
 private struct EpisodeRoleplayPanel: View {
-  let work, chapter: String
-  let isolated: Bool
+  let work, chapter, title: String
   let expectedRevision: Int64?
   let onRecommendationChanged: @MainActor () -> Void
   @Binding var signIn: Bool
@@ -201,6 +235,7 @@ private struct EpisodeRoleplayPanel: View {
   @State private var chat: RoleplaySession?
   @Binding var draft: String
   @Binding var session: String?
+  @Binding var activeScene: String
   @State private var trialNotice: TrialNotice?
   @State private var issue: String?
   @State private var loading = false
@@ -209,311 +244,304 @@ private struct EpisodeRoleplayPanel: View {
   @State private var busy = false
   @State private var reload = 0
   @State private var attempted: (operation: String, id: String)?
+  @State private var pending: (id: String, text: String)?
+  @State private var sent = 0
+  @State private var arrivingID: String?
+  @State private var aside: Aside?
+  @State private var feedback: String?
+  @State private var canGuess = false
+  @State private var hasReveal = false
+  @State private var choosing = false
+  @State private var corrected = false
+  @State private var resumeID: String?
+
+  enum Aside: String, Identifiable {
+    case source = "回看这一幕", predictions = "下集线索与猜想"
+    var id: Self { self }
+  }
 
   private var path: String { "roleplay/\(work)/\(chapter)" }
   private var accountID: Int { shelf.readerGeneration }
+  private var catalogWork: Work? { catalog?.items.first { $0.slug == work } }
+  private var episodeLabel: String { episode.map { "第 \($0.episode) 集" } ?? "" }
+  private var paused: Bool { chat?.needsResume == true }
+  private var predictions: [RoleplayPrediction] {
+    episode?.editorial?.predictions ?? chat?.predictions ?? []
+  }
+  private var showPredictions: Bool {
+    !predictions.isEmpty || hasReveal || episode?.editorial?.followups?.isEmpty == false
+  }
+  private func portrait(_ scene: RoleplayEpisode.Scene) -> String? {
+    let people = catalogWork?.characters ?? []
+    if let slug = scene.character, let image = people.first(where: { $0.slug == slug })?.image { return image }
+    let matches = people.filter { $0.title == scene.characterName }
+    return matches.count == 1 ? matches.first?.image : nil
+  }
 
   var body: some View {
-    if isolated {
-      ScrollViewReader { scroll in
-        DetailScroll {
-          content
-          if chat != nil { Color.clear.frame(height: 1).id("roleplay-thread-end") }
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-          if let chat, canReply(chat) {
-            replyComposer(chat)
-              .frame(maxWidth: 704)
-              .padding(.horizontal, 12).padding(.vertical, 6)
-              .frame(maxWidth: .infinity)
-              .background(ink.ignoresSafeArea(edges: .bottom))
-          }
-        }
-        .scrollDismissesKeyboard(.interactively)
-        .onChange(of: chat?.id) { _, id in
-          if id != nil { scroll.scrollTo("roleplay-room-heading", anchor: .top) }
-        }
-        .onChange(of: chat?.state.turns.count) { previous, current in
-          if previous != nil, current != nil { scroll.scrollTo("roleplay-thread-end", anchor: .bottom) }
-        }
-      }
-    } else {
-      content
-    }
-  }
-
-  @ViewBuilder private var content: some View {
-    if let episode {
-      if let chat {
-        dialogue(chat)
-      } else {
-        VStack(alignment: .leading, spacing: 12) {
-          episodeHeading(episode)
-          if episode.watched == true {
-            if let notes = episode.editorial?.commentary, !notes.isEmpty { commentary(notes, episode: episode) }
-            scenes(episode)
-            if let editorial = episode.editorial {
-              if let revision = episode.revision, shelf.user != nil {
-                EpisodeReaderProgress(path: path, revision: revision, editorial: editorial).id(revision)
-              } else {
-                if let predictions = editorial.predictions, !predictions.isEmpty {
-                  Text("你猜下集会怎样？").font(.headline)
-                  showPredictions(predictions)
-                }
-                pastPredictions(editorial.followups ?? [])
-              }
-              if let notes = editorial.facts, !notes.isEmpty {
-                Text("这集发生了什么").font(.headline)
-                passages(notes)
-              }
+    Group {
+      if let episode, let chat, let scene = chat.entry, !chat.revisionChanged, !choosing {
+        dialogue(episode, chat, scene)
+          .toolbar {
+            ToolbarItem(placement: .principal) {
+              ConversationTitle(title: title, scope: episodeLabel, name: scene.characterName, portrait: portrait(scene))
             }
-          } else if let statusIssue {
-            Text(statusIssue).font(.subheadline).foregroundStyle(.secondary)
-            roleButton("重新加载本集") { reload += 1 }
-          } else if episode.status == "aired" && !loading {
-            Text("接下来会聊到本集剧情，没看完可以先留到下次。")
-              .font(.subheadline).foregroundStyle(.secondary)
-            roleButton("我看完了，选个角色聊", prominent: true) {
-              loadEpisode(confirm: true)
-            }.accessibilityIdentifier("roleplay-confirm")
+            ToolbarItem(placement: .topBarTrailing) { menu(episode, chat) }
+          }
+      } else {
+        DetailScroll {
+          if let episode {
+            entrance(episode)
+          } else if unavailable {
+            Text(expectedRevision == nil ? "这集暂时没有可聊的场景。" : "这集更新了，请返回发现页刷新。")
+              .accessibilityIdentifier("roleplay-unavailable")
+          }
+          if let trialNotice { TrialPrompt(notice: trialNotice, signIn: $signIn) }
+          if busy || loading { ProgressView("正在打开对话…") }
+          if let message = statusIssue ?? issue {
+            Text(message).foregroundStyle(editorialMuted)
+            Button("重试") { reload += 1 }.frame(minHeight: 44)
           }
         }
       }
-      if chat.map(canReply) != true {
-        if let trialNotice { TrialPrompt(notice: trialNotice, signIn: $signIn) }
-        if busy || loading { ProgressView().accessibilityLabel("请稍候") }
-        if let issue { Text(issue).font(.footnote).foregroundStyle(coralDanger) }
-      }
-    } else if let statusIssue {
-      Text(statusIssue).foregroundStyle(.secondary)
-      roleButton("重新加载本集") { reload += 1 }
-    } else if isolated {
-      if unavailable {
-        Text(expectedRevision == nil ? "这集角色场景暂未开放。" : "这集的陪聊内容有变动，请返回发现页刷新。")
-          .accessibilityIdentifier("roleplay-unavailable")
-      } else {
-        ProgressView().accessibilityLabel("正在加载本集")
-      }
     }
-    Color.clear.frame(height: 0).task(id: "\(path)/\(shelf.accountReady)/\(reload)") {
-      if shelf.accountReady { await loadStatus() }
+    .task(id: "\(path)/\(reload)") { await loadStatus() }
+    .task(id: episode?.watched == true ? episode?.revision : nil) { await loadProgress() }
+    .sheet(item: $aside, onDismiss: {
+      if paused { send("resume") }
+    }) { item in
+      EditorialSheet(title: item.rawValue) {
+        if item == .source { references }
+        else { predictionPanel }
+      }
+      .presentationDetents([.medium, .large])
     }
   }
 
-  private func episodeHeading(_ episode: RoleplayEpisode) -> some View {
-    VStack(alignment: .leading, spacing: 8) {
-      Text("第 \(episode.episode) 集 · " + (episode.status == "aired" ? "已播出" : "待播出"))
-        .font(.subheadline.weight(.medium)).foregroundStyle(sky)
-      Text(episode.status == "aired" ? "看完这集，想跟谁聊？" : "这集播出后就能和角色聊了")
-        .font(.system(.title2, design: .serif, weight: .semibold))
-        .accessibilityAddTraits(.isHeader)
-        .accessibilityIdentifier("roleplay-episode-heading")
-      if shelf.isGuest, episode.status == "aired" {
-        Text(TrialPrompt.explanation).font(.footnote).foregroundStyle(.secondary)
+  @ViewBuilder private func entrance(_ episode: RoleplayEpisode) -> some View {
+    if episode.watched == true {
+      if corrected { Text("这一幕更新了，重新选一幕聊吧。").foregroundStyle(editorialMuted) }
+      if hasReveal {
+        Button("上集猜想已揭晓") { aside = .predictions }.frame(minHeight: 44)
+      }
+      if !busy && !loading {
+        Text(episodeLabel + " · 选一幕聊聊").font(.headline).monospacedDigit()
+          .accessibilityIdentifier("roleplay-episode-heading")
+        ForEach(episode.entries ?? []) { scene in
+          Button {
+            perform { try await open(scene, episode) }
+          } label: {
+            HStack(spacing: 12) {
+              Artwork(path: portrait(scene), monogram: scene.characterName)
+                .frame(width: 44, height: 44).clipShape(Circle())
+              VStack(alignment: .leading, spacing: 4) {
+                Text(scene.characterName).font(.headline)
+                Text(scene.label).font(.subheadline).foregroundStyle(editorialMuted)
+                if scene.readerIdentity != nil { Text(scene.identityLabel).font(.caption).foregroundStyle(sky) }
+              }
+              Spacer(minLength: 0)
+              if episode.sessions?.contains(where: { $0.scene == scene.id && $0.resumable != false }) == true {
+                Text("接着聊").font(.footnote)
+              }
+              Image(systemName: "chevron.right").font(.caption)
+            }.padding(12).editorialCard(cornerRadius: 14)
+          }.accessibilityIdentifier("roleplay-scene-" + scene.id)
+        }
+        if episode.entries?.isEmpty != false { priorLink(episode) }
+      }
+    } else if !loading && statusIssue == nil {
+      VStack(alignment: .leading, spacing: 14) {
+        Text(episode.status == "aired" ? "看完\(episodeLabel)了吗？" : episodeLabel + "还没播出")
+          .font(editorialTitle(.title3, size: 20, dynamicTypeSize: textSize))
+          .monospacedDigit().accessibilityIdentifier("roleplay-episode-heading")
+        if episode.status == "aired" {
+          Text("和角色聊会涉及本集剧情。").font(.subheadline).foregroundStyle(editorialMuted)
+          Button("我看完\(episodeLabel)了") {
+            perform {
+              let current: RoleplayEpisode = try await read(path + "/confirm", ["watched": true])
+              try await enter(current)
+            }
+          }.buttonStyle(EditorialButtonStyle(prominent: true))
+            .monospacedDigit().accessibilityIdentifier("roleplay-confirm")
+        }
+        priorLink(episode)
+      }.disabled(busy).padding(18).editorialCard(cornerRadius: 18)
+    }
+  }
+
+  private func priorLink(_ episode: RoleplayEpisode) -> some View {
+    NavigationLink("先聊之前的剧情", value: Page.exploration(.init(work: work, title: title, edition: "",
+      chapter: chapter, recommendedEpisode: episode.episode, earlierOnly: true)))
+      .frame(maxWidth: .infinity, minHeight: 44)
+  }
+
+  private func menu(_ episode: RoleplayEpisode, _ room: RoleplaySession) -> some View {
+    Menu {
+      Button("回看这一幕", systemImage: "book") { aside = .source }
+      if showPredictions { Button("下集线索与猜想", systemImage: "sparkles") { aside = .predictions } }
+      if (episode.entries?.count ?? 0) > 1 {
+        Button("换一幕", systemImage: "rectangle.stack") {
+          choosing = true; composerFocused = false; reload += 1
+        }.disabled(busy || pending != nil)
       }
       EpisodeFollowButton(work: work, signIn: $signIn)
-    }
-    .padding(14).frame(maxWidth: .infinity, alignment: .leading)
-    .editorialCard(cornerRadius: 16, glow: true)
+      NavigationLink("回到章节", value: Page.chapter(work, chapter))
+      if room.state.mode != "ended" {
+        Button("结束演绎", systemImage: "stop.circle") { send("exit") }.disabled(busy || pending != nil)
+      }
+    } label: { Image(systemName: "ellipsis.circle").frame(width: 44, height: 44) }
+      .accessibilityLabel("对话选项")
   }
 
-  @ViewBuilder private func commentary(_ items: [RoleplayEpisode.Note], episode: RoleplayEpisode) -> some View {
-    Text("这集最让人在意的细节").font(.headline).accessibilityAddTraits(.isHeader)
-    ForEach(Array(items.enumerated()), id: \.offset) { _, note in
-      VStack(alignment: .leading, spacing: 9) {
-        if let hook = note.hook {
-          Text(hook).font(.system(.title3, design: .serif, weight: .semibold))
-            .accessibilityIdentifier("roleplay-commentary-hook")
-          if let setup = note.setup { Prose(text: setup) }
-          episodeEvidence(note.setupEvidence ?? [])
-          if let payoff = note.payoff { Prose(text: payoff) }
-          episodeEvidence(note.payoffEvidence ?? note.evidence)
-          if let question = note.question,
-             let scene = episode.entries?.first(where: { $0.id == note.sceneId }) {
-            roleButton(question) { start(scene, prompt: question) }
-              .accessibilityIdentifier("roleplay-commentary-question-" + scene.id)
-          }
-        } else {
-          Prose(text: note.text)
-          episodeEvidence(note.evidence)
+  private func stage(_ scene: RoleplayEpisode.Scene) -> some View {
+    let image = catalogWork?.chapters?.first { $0.slug == chapter }?.image
+    return VStack(alignment: .leading, spacing: 8) {
+      if LibraryAPI.image(image) != nil {
+        Artwork(path: image).frame(height: 88)
+          .overlay(LinearGradient(colors: [ink.opacity(0.18), ink], startPoint: .top, endPoint: .bottom))
+          .clipShape(.rect(cornerRadius: 12))
+      }
+      Text(scene.label).font(editorialTitle(.headline, size: 16, dynamicTypeSize: textSize))
+        .accessibilityIdentifier("roleplay-episode-heading")
+      if scene.readerIdentity != nil {
+        Text(scene.identityLabel).font(.caption.weight(.medium)).foregroundStyle(sky)
+          .padding(.horizontal, 9).padding(.vertical, 5).background(surfaceElevated, in: Capsule())
+      } else {
+        Text(scene.identityLabel).font(.caption).foregroundStyle(editorialMuted)
+      }
+      if hasSource {
+        Button { aside = .source } label: {
+          Label("原作出处", systemImage: "book").font(.footnote).foregroundStyle(sky).frame(minHeight: 44)
         }
       }
-      .padding(12).frame(maxWidth: .infinity, alignment: .leading)
-      .editorialCard(cornerRadius: 13)
-    }
+    }.frame(maxWidth: .infinity, alignment: .leading)
   }
 
-  @ViewBuilder private func scenes(_ episode: RoleplayEpisode) -> some View {
-    if !(episode.entries ?? []).isEmpty {
-      Text("选一幕，和角色聊").font(.headline).accessibilityAddTraits(.isHeader)
-      Text("角色的回答由 AI 演绎，原作片段可以随时回看。").font(.caption).foregroundStyle(.secondary)
-    }
-    ForEach(episode.entries ?? []) { scene in
-      VStack(alignment: .leading, spacing: 0) {
-        Button {
-          start(scene, prompt: scene.prompt)
-        } label: {
-          EditorialRow(title: "找" + scene.characterName + "聊聊", icon: "bubble.left", detail: scene.label, tint: sakura)
-        }
-        .buttonStyle(.plain)
-        .disabled(busy)
-        .accessibilityIdentifier("roleplay-scene-" + scene.id)
-        if let previous = episode.sessions?.first(where: { $0.scene == scene.id }) {
-          EditorialDivider(leading: 14)
-          Button {
-            perform {
-              chat = try await read(path + "/sessions/" + previous.id)
-              draft = ""
+  private func dialogue(_ episode: RoleplayEpisode, _ room: RoleplaySession, _ scene: RoleplayEpisode.Scene) -> some View {
+    let turns = room.exchanges
+    let ended = room.state.mode == "ended"
+    return ConversationThread(latest: pending?.id ?? turns.last?.id, sent: sent) {
+      stage(scene)
+      if let opening = room.opening {
+        RoleplayLine(name: scene.characterName, line: opening, messageID: room.id, animate: false,
+          source: { aside = .source }, feedback: $feedback)
+      }
+      ForEach(turns) { turn in
+        VStack(alignment: .leading, spacing: 14) {
+          if let text = turn.text { ConversationReaderLine(text: text) }
+          if let answer = turn.answer {
+            RoleplayLine(name: scene.characterName, line: answer, messageID: turn.id, animate: arrivingID == turn.id,
+                         source: { aside = .source }, feedback: $feedback)
+          }
+        }.conversationTurn(turn.id)
+      }
+      if let pending {
+        VStack(alignment: .leading, spacing: 14) {
+          ConversationReaderLine(text: pending.text)
+          if let issue {
+            ConversationRetry(reason: issue) {
+              send("speak", pending.text, retryID: pending.id)
+            } edit: {
+              draft = pending.text; self.pending = nil; self.issue = nil; composerFocused = true
             }
-          } label: {
-            EditorialRow(title: "接着上次聊", icon: "clock.arrow.circlepath")
-          }
-          .buttonStyle(.plain)
-          .disabled(busy)
+          } else { ResponseWait(label: "正在想怎么接…", role: true) }
+        }.conversationTurn(pending.id)
+      }
+      if canGuess && (ended || turns.filter({ $0.answer?.isEmpty == false }).count >= 3) {
+        VStack(alignment: .leading, spacing: 4) {
+          Text("聊到这，你觉得下集会怎么走？").font(.subheadline).foregroundStyle(editorialMuted)
+          Button("押个猜想，下周看结果 →") { aside = .predictions }
+            .font(.subheadline.weight(.medium)).frame(minHeight: 44)
+            .accessibilityIdentifier("roleplay-prediction-invite")
         }
       }
-      .editorialCard(cornerRadius: 13)
-    }
-  }
-
-  private func canReply(_ chat: RoleplaySession) -> Bool {
-    !chat.revisionChanged && chat.state.mode == "acting"
-  }
-
-  private func dialogue(_ chat: RoleplaySession) -> some View {
-    let name = chat.entry?.characterName ?? "旧场景"
-    return VStack(alignment: .leading, spacing: 15) {
-      VStack(alignment: .leading, spacing: 7) {
-        Text(name + " · 第" + String(episode?.episode ?? 0) + "集").font(.headline)
-          .accessibilityAddTraits(.isHeader)
-        if let entry = chat.entry {
-          Text(entry.identityLabel).font(.subheadline).foregroundStyle(sky)
+      if ended {
+        Text("这段演绎已结束。").font(.footnote).foregroundStyle(editorialMuted)
+        Button("重新开始") { reload += 1 }.frame(minHeight: 44).disabled(busy)
+      }
+    } composer: {
+      if let issue, pending == nil {
+        Text(issue).font(.footnote).foregroundStyle(coralDanger)
+      }
+      if !ended {
+        if let trialNotice { TrialPrompt(notice: trialNotice, signIn: $signIn) }
+        if let feedback { Text("已在本机标记 · " + feedback).font(.footnote).foregroundStyle(editorialMuted) }
+        if turns.isEmpty && pending == nil && draft.isEmpty && !composerFocused && trialNotice == nil {
+          let prompt = scene.prompt.trimmingCharacters(in: .whitespacesAndNewlines)
+          let questions = !prompt.isEmpty && prompt.count <= 14 ? [prompt] : ["你在担心什么？", "我能帮上忙吗？"]
+          ConversationChips(questions: questions) { send("speak", $0) } edit: {
+            draft = $0; composerFocused = true
+          }.disabled(busy || loading)
         }
-        let actions = textSize.isAccessibilitySize
-          ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
-          : AnyLayout(HStackLayout(alignment: .center, spacing: 8))
-        DisclosureGroup("场景与关注") {
-          actions {
-          roleButton("换一幕聊聊", fullWidth: false) { loadEpisode() }
-          EpisodeFollowButton(work: work, signIn: $signIn)
-          }
-        }.font(.subheadline).tint(sky)
+        ConversationComposer(draft: $draft,
+          placeholder: turns.isEmpty ? "想对\(scene.characterName)说什么？" : "接着\(scene.characterName)的话聊…",
+          identifier: "roleplay-question", limit: 1500,
+          blocked: busy || loading || pending != nil || trialNotice?.requiresLogin == true,
+          awaitingReceipt: pending != nil,
+          send: { send("speak", draft.trimmingCharacters(in: .whitespacesAndNewlines)) },
+          focused: $composerFocused)
       }
-      .id("roleplay-room-heading")
-      if let opening = chat.opening { characterLine(opening, name: name) }
-      ForEach(chat.state.turns) { turn in
-        if let text = turn.text { ConversationReaderLine(text: text) }
-        if let answer = turn.answer { characterLine(answer, name: name) }
-      }
-      dialogueTools(chat, name: name)
-      if !isolated, canReply(chat) { replyComposer(chat) }
-    }
-    .frame(maxWidth: .infinity, alignment: .leading)
+    }.id(room.id)
   }
 
-  private func characterLine(_ line: String, name: String) -> some View {
-    let people = catalog?.items.first { $0.slug == work }?.characters?.filter { $0.title == name } ?? []
-    return VStack(alignment: .leading, spacing: 9) {
-      ConversationSpeaker(character: name, portrait: people.count == 1 ? people.first?.image : nil)
-      Text(ConversationCopy.prose(line)).font(.body).lineSpacing(4)
-        .foregroundStyle(starlight).textSelection(.enabled)
-    }
-    .frame(maxWidth: .infinity, alignment: .leading)
+  private var notes: [RoleplayEpisode.Note] {
+    (episode?.editorial?.commentary ?? []).filter { $0.sceneId == chat?.entry?.id }
+  }
+  private var hasSource: Bool {
+    chat?.evidence?.isEmpty == false || !notes.isEmpty || episode?.editorial?.facts?.isEmpty == false
   }
 
-  @ViewBuilder private func dialogueTools(_ chat: RoleplaySession, name: String) -> some View {
-    if chat.revisionChanged {
-      Text("这一幕更新了，重新选一幕聊吧。").font(.subheadline).foregroundStyle(.secondary)
+  @ViewBuilder private var references: some View {
+    Text("角色回答由 AI 演绎，原作节选见下方出处。").font(.footnote).foregroundStyle(editorialMuted)
+    if let evidence = chat?.evidence { episodeEvidence(evidence) }
+    if !notes.isEmpty {
+      Text("剧情解读").font(.headline)
+      ForEach(Array(notes.enumerated()), id: \.offset) { _, note in
+        if let hook = note.hook { Text(hook).font(.headline) }
+        if let setup = note.setup { DialogueText(text: setup) }
+        episodeEvidence(note.setupEvidence ?? [])
+        DialogueText(text: note.payoff ?? note.text)
+        episodeEvidence(note.payoffEvidence ?? note.evidence)
+      }
+    }
+    if let facts = episode?.editorial?.facts, !facts.isEmpty {
+      Text("剧情事实").font(.headline)
+      ForEach(Array(facts.enumerated()), id: \.offset) { _, note in
+        DialogueText(text: note.text)
+        episodeEvidence(note.evidence)
+      }
+    }
+    if !hasSource { Text("这一幕没有附带原作节选。").foregroundStyle(editorialMuted) }
+  }
+
+  @ViewBuilder private var predictionPanel: some View {
+    if let editorial = episode?.editorial, let revision = episode?.revision, !shelf.isGuest {
+      EpisodeReaderProgress(path: path, revision: revision, editorial: editorial, canGuess: $canGuess)
+        .id(revision)
     } else {
-      switch chat.state.mode {
-      case "acting":
-        let actions = textSize.isAccessibilitySize
-          ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
-          : AnyLayout(HStackLayout(alignment: .center, spacing: 6))
-        actions {
-          roleButton("回看这一幕", fullWidth: false) { send("verify") }
-          roleButton("看看下集线索", fullWidth: false) { send("predict") }
-        }
-      case "checking":
-        Text("刚才那句是角色演绎。").font(.subheadline).foregroundStyle(.secondary)
-        if let anchors = chat.evidence, !anchors.isEmpty {
-          episodeEvidence(anchors)
-        } else {
-          Text("这一幕还没找到能回看的片段。").font(.subheadline)
-        }
-        roleButton("继续和" + name + "聊", fullWidth: false) { send("resume") }
-      case "analysis":
-        if let entries = chat.predictions, !entries.isEmpty { showPredictions(entries) }
-        else { Text("还没找到关于下集的线索。").font(.subheadline) }
-        roleButton("继续和" + name + "聊", fullWidth: false) { send("resume") }
-      default:
-        Text("这段对话已结束，点「换一幕聊聊」可以重新开始。").font(.subheadline).foregroundStyle(.secondary)
-      }
-      if chat.state.mode != "ended" {
-        Button("先聊到这") { send("exit") }
-          .font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
-          .frame(minHeight: 44).buttonStyle(.plain).disabled(busy)
-      }
-    }
-  }
-
-  private func replyComposer(_ chat: RoleplaySession) -> some View {
-    ConversationComposerFrame(focused: composerFocused) {
-      if let issue { Text(issue).font(.footnote).foregroundStyle(coralDanger) }
-      if let trialNotice { TrialPrompt(notice: trialNotice, signIn: $signIn) }
-      if draft.unicodeScalars.count > 1500 {
-        Text("一次最多发 1500 字，请分开说。").font(.footnote).foregroundStyle(coralDanger)
-      }
-        if !chat.state.turns.contains(where: { $0.text != nil }), let prompt = chat.entry?.prompt, draft.isEmpty {
-          roleButton("用推荐开场白", fullWidth: false) { draft = prompt }
-        }
-      let actions = textSize.isAccessibilitySize
-        ? AnyLayout(VStackLayout(alignment: .trailing, spacing: 6))
-        : AnyLayout(HStackLayout(alignment: .center, spacing: 8))
-      actions {
-      TextField(chat.entry.map { "想对" + $0.characterName + "说什么？" } ?? "想对角色说什么？", text: $draft, axis: .vertical)
-        .font(.body).lineLimit(1...3)
-        .padding(.horizontal, 3).padding(.vertical, 6)
-        .frame(minHeight: 34)
-        .focused($composerFocused)
-        .accessibilityIdentifier("roleplay-question")
-        if busy {
-          ProgressView().controlSize(.small).accessibilityLabel("请稍候")
-        }
-        Button {
-          let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-          send("speak", text, recommended: chat.entry?.prompt == text)
-        } label: {
-          Label("发送", systemImage: "arrow.up")
-        }
-        .buttonStyle(ConversationSendStyle())
-        .disabled(busy || trialNotice?.requiresLogin == true || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || draft.unicodeScalars.count > 1500)
-      }
-      .frame(maxWidth: .infinity, alignment: .trailing)
-    }
-  }
-
-  private func roleButton(_ title: String, prominent: Bool = false, fullWidth: Bool = true, action: @escaping () -> Void) -> some View {
-    Button(title, action: action)
-      .buttonStyle(EditorialButtonStyle(prominent: prominent, fullWidth: fullWidth))
-      .disabled(busy)
-  }
-
-  @ViewBuilder private func showPredictions(_ items: [RoleplayPrediction]) -> some View {
-    ForEach(Array(items.enumerated()), id: \.offset) { _, item in
-      VStack(alignment: .leading, spacing: 9) {
+      ForEach(predictions) { item in
         Text(item.title).font(.headline)
         predictionDetails(item)
       }
-      .padding(12).frame(maxWidth: .infinity, alignment: .leading)
-      .editorialCard(cornerRadius: 12)
+      pastPredictions(episode?.editorial?.followups ?? [])
+      if shelf.isGuest && !predictions.isEmpty {
+        Button("登录后保存猜想") { aside = nil; signIn = true }.frame(minHeight: 44)
+      }
     }
   }
 
-  @ViewBuilder private func passages(_ items: [RoleplayEpisode.Note]) -> some View {
-    ForEach(Array(items.enumerated()), id: \.offset) { _, note in
-      Prose(text: note.text)
-      episodeEvidence(note.evidence)
+  private func loadProgress() async {
+    canGuess = false
+    hasReveal = false
+    guard let revision = episode?.revision, episode?.watched == true else { return }
+    if !shelf.isGuest {
+      if !predictions.isEmpty, let response: EpisodeReaderProgress.GuessResponse = try? await read(path + "/guess") {
+        canGuess = response.closed != true && response.guess?.revision != revision
+      }
+      if let response: EpisodeReaderProgress.RevealResponse = try? await read(path + "/reveal") {
+        hasReveal = !response.items.isEmpty
+      }
+      if shelf.weeklyFollows == nil { try? await shelf.refreshWeeklyFollows() }
     }
   }
 
@@ -536,9 +564,11 @@ private struct EpisodeRoleplayPanel: View {
   }
 
   private func loadStatus() async {
+    guard !busy else { return }
     loading = true
     unavailable = false
     statusIssue = nil
+    issue = nil
     defer { if !Task.isCancelled { loading = false } }
     do {
       let status: RoleplayEpisode = try await read(path + "/status")
@@ -546,19 +576,25 @@ private struct EpisodeRoleplayPanel: View {
       episode = status
       if status.status == "aired" && shelf.hasChatIdentity {
         let current: RoleplayEpisode = try await read(path)
-        guard acceptRecommendation(current, requireRevision: current.watched == true) else { return }
-        episode = current
-        if let session, current.sessions?.contains(where: { $0.id == session }) == true {
-          chat = try await read(path + "/sessions/" + session)
-        }
+        try await enter(current)
       }
-    } catch is CancellationError {
-      return
     } catch AccountError.response(404, _, _) {
       if !Task.isCancelled { markUnavailable() }
     } catch {
-      guard !Task.isCancelled else { return }
-      statusIssue = "这一集的陪聊内容没加载出来。"
+      if !Task.isCancelled { statusIssue = "这一集的陪聊内容没加载出来。" }
+    }
+  }
+
+  private func enter(_ current: RoleplayEpisode) async throws {
+    guard acceptRecommendation(current, requireRevision: current.watched == true) else { return }
+    episode = current
+    chat = nil
+    guard current.watched == true, let entries = current.entries, !choosing else { return }
+    if entries.count == 1, let scene = entries.first {
+      try await open(scene, current)
+    } else if let session, let prior = current.sessions?.first(where: { $0.id == session }),
+              let scene = entries.first(where: { $0.id == prior.scene }) {
+      try await open(scene, current)
     }
   }
 
@@ -578,35 +614,63 @@ private struct EpisodeRoleplayPanel: View {
     if expectedRevision != nil { onRecommendationChanged() }
   }
 
-  private func start(_ scene: RoleplayEpisode.Scene, prompt: String) {
-    perform {
-      let body = ["id": requestID("scene/" + scene.id), "scene": scene.id,
-                  "readerIdentity": scene.readerIdentity ?? ""]
-      chat = try await read(path + "/sessions", body)
-      draft = prompt
+  private func open(_ scene: RoleplayEpisode.Scene, _ current: RoleplayEpisode) async throws {
+    // Older servers omit the flag. Verify the current mode in either case.
+    for prior in current.sessions ?? [] where prior.scene == scene.id && prior.resumable != false {
+      let room: RoleplaySession = try await read(path + "/sessions/" + prior.id)
+      guard !room.revisionChanged, room.state.mode != "ended" else { continue }
+      install(room)
+      return
     }
+    let body = ["id": requestID("scene/" + scene.id), "scene": scene.id,
+                "readerIdentity": scene.readerIdentity ?? ""]
+    let room: RoleplaySession = try await read(path + "/sessions", body)
+    attempted = nil
+    install(room)
   }
 
-  private func loadEpisode(confirm: Bool = false) {
-    perform {
-      let current: RoleplayEpisode = if confirm { try await read(path + "/confirm", ["watched": true]) }
-      else { try await read(path) }
-      guard acceptRecommendation(current, requireRevision: confirm || current.watched == true) else { return }
-      episode = current
-      chat = nil
+  private func install(_ room: RoleplaySession) {
+    chat = room
+    activeScene = room.entry?.id ?? activeScene
+    session = room.id
+    feedback = nil
+    choosing = false
+    corrected = room.revisionChanged
+    pending = nil
+    resumeID = nil
+    if room.needsResume { aside = room.state.mode == "checking" ? .source : .predictions }
+  }
+
+  private func send(_ action: String, _ text: String = "", retryID: String? = nil) {
+    guard let chat, !busy, !chat.revisionChanged, chat.state.mode != "ended" else { return }
+    if action == "speak" {
+      guard !text.isEmpty, text.unicodeScalars.count <= 1500, trialNotice?.requiresLogin != true,
+            pending == nil || retryID != nil else { return }
+      let id = retryID ?? UUID().uuidString.lowercased()
+      pending = (id, text)
+      sent += 1
       draft = ""
+      composerFocused = false
+      feedback = nil
     }
-  }
-
-  private func send(_ action: String, _ text: String = "", recommended: Bool = false) {
-    guard let chat else { return }
     perform {
+      let target = path + "/sessions/" + chat.id
+      if chat.needsResume {
+        let id = resumeID ?? UUID().uuidString.lowercased()
+        resumeID = id
+        let resumed: RoleplaySession = try await read(target, ["id": id, "action": "resume", "locale": "zh-CN"])
+        self.chat = resumed
+        resumeID = nil
+        if action == "resume" { return }
+      }
+      let id = pending?.id ?? requestID(chat.id + "/" + action)
       let body: [String: Any] = [
-        "id": requestID(chat.id + "/" + action + "/" + String(recommended) + "/" + text),
-        "action": action, "text": text, "recommended": recommended, "locale": "zh-CN",
+        "id": id, "action": action, "text": text,
+        "recommended": action == "speak" && chat.entry?.prompt == text, "locale": "zh-CN",
       ]
-      self.chat = try await read(path + "/sessions/" + chat.id, body)
-      if action == "speak" { draft = "" }
+      let next: RoleplaySession = try await read(target, body)
+      arrivingID = pending?.id
+      install(next)
     }
   }
 
@@ -628,13 +692,21 @@ private struct EpisodeRoleplayPanel: View {
       } catch is CancellationError {
         return
       } catch let error as AccountError where shelf.isGuest && TrialNotice(error) != nil {
-        if reader == accountID { trialNotice = TrialNotice(error) }
+        if reader == accountID {
+          trialNotice = TrialNotice(error)
+          if let pending { draft = pending.text; self.pending = nil }
+        }
       } catch AccountError.response(_, "turn_in_progress", _) {
         if reader == accountID { issue = "上一句还没回，等一下再发吧。" }
       } catch AccountError.response(404, _, _), AccountError.response(_, "revision_changed", _) {
         if reader == accountID {
-          if expectedRevision != nil && chat == nil { markUnavailable() }
-          else { issue = "这一幕更新了，重新选一幕聊吧。" }
+          if let pending { draft = pending.text; self.pending = nil }
+          attempted = nil
+          corrected = true
+          choosing = true
+          chat = nil
+          busy = false
+          reload += 1
         }
       } catch AccountError.response(let status, let code, let message)
         where [401, 402, 429].contains(status) || code == "watch_required" {
@@ -708,6 +780,7 @@ private struct EpisodeReaderProgress: View {
   let revision: Int64
   let editorial: RoleplayEpisode.Editorial
   @Environment(Shelf.self) private var shelf
+  @Binding var canGuess: Bool
   @State private var guess: GuessResponse?
   @State private var selection: Int?
   @State private var note = ""
@@ -724,8 +797,10 @@ private struct EpisodeReaderProgress: View {
       Text("你猜下集会怎样？").font(.headline)
       guessForm(items)
     }
-    Text("我上集猜对了吗？").font(.headline)
-    revealList()
+    if revealed?.isEmpty == false {
+      Text("上集猜想已揭晓").font(.headline)
+      revealList()
+    } else if revealIssue { revealList() }
     let others = (editorial.followups ?? []).filter { entry in
       !(revealed ?? []).contains { $0.matches(entry) }
     }
@@ -800,9 +875,6 @@ private struct EpisodeReaderProgress: View {
 
   @ViewBuilder private func revealList() -> some View {
     if let revealed {
-      if revealed.isEmpty {
-        Text("这集还没有你猜过的内容。").foregroundStyle(.secondary)
-      }
       ForEach(Array(revealed.enumerated()), id: \.offset) { _, item in
         VStack(alignment: .leading, spacing: 5) {
           Text(revealLabel(item.outcome) + " · " + item.title).font(.subheadline.bold())
@@ -824,6 +896,7 @@ private struct EpisodeReaderProgress: View {
 
   private func apply(_ result: GuessResponse) {
     guess = result
+    canGuess = result.closed != true && result.guess?.revision != revision
     if let saved = result.guess, saved.revision == revision,
        editorial.predictions?.indices.contains(saved.predictionIndex) == true {
       selection = saved.predictionIndex

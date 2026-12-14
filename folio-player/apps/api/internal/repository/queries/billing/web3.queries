@@ -13,8 +13,8 @@ SELECT EXISTS(SELECT FROM reader_wallets WHERE reader_id=$1 AND address=$2)
 WITH stamp AS (SELECT clock_timestamp() AS at)
 INSERT INTO web3_payment_orders(reader_id,request_id,plan,fiat_minor,token_units,token_decimals,
  chain_id,token,payer,treasury,confirmations,credits,term_hours,created_at,expires_at)
-SELECT $1,$2,p.id,$4,$4::bigint*10000,6,$5,$6,$7,$8,$9,p.credits,720,at,at+make_interval(secs=>$10)
-FROM stamp,reader_plans p WHERE p.id=$3 AND p.credits>0
+SELECT $1,$2,p.id,$4,$4::bigint*10000,6,$5,$6,$7,$8,$9,p.global_credits,720,at,at+make_interval(secs=>$10)
+FROM stamp,reader_plans p WHERE p.id=$3 AND p.global_credits>0
  AND NOT EXISTS(SELECT FROM web3_payment_orders WHERE chain_id=$5 AND payer=$7 AND treasury=$8 AND expires_at>at)
 RETURNING id,plan,fiat_minor::text,token_units::text,token_decimals,
  chain_id,token,payer,treasury,confirmations,credits,term_hours,created_at,expires_at
@@ -115,7 +115,7 @@ SELECT jsonb_build_object('periodStart',period_start,'periodEnd',period_end,'pla
 FROM global_reader_memberships m WHERE reader_id=$1 AND m.chain_id=$2
 
 -- name: Web3OfferCredits
-SELECT id,credits FROM reader_plans WHERE id IN ('plus','pro') AND credits>0 ORDER BY id
+SELECT id,global_credits AS credits FROM reader_plans WHERE id IN ('plus','pro') AND global_credits>0 ORDER BY id
 
 -- name: Web3OrderTerm
 SELECT starts_at,ends_at FROM web3_membership_grants WHERE order_id=$1

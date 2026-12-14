@@ -20,7 +20,7 @@ func TestConcurrentReaderQuota(t *testing.T) {
 		limit   int
 		expired bool
 	}{
-		{"free", 20, false}, {"plus", 100, false}, {"pro", 500, false}, {"pro", 20, true},
+		{"free", 100, false}, {"plus", 2000, false}, {"pro", 10000, false}, {"pro", 100, true},
 	} {
 		var id string
 		err := db.QueryRow(ctx, fixtures.CreateQuotaReader, tc.plan, tc.expired).Scan(&id)

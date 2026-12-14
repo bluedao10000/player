@@ -135,7 +135,8 @@ struct HomeAgentEntry {
 
   var episodeCompanion: Page? {
     guard let episode = recommendation?.episode else { return nil }
-    return .exploration(.init(work: episode.work, title: episode.workName, edition: ""))
+    return .exploration(.init(work: episode.work, title: episode.workName, edition: "",
+      chapter: episode.chapter, recommendedEpisode: episode.episode))
   }
 
   var page: Page? {
@@ -261,7 +262,7 @@ struct DiscoverHome: View {
       if let companion = entry.episodeCompanion, let episode = entry.recommendation?.episode {
         Button { openPage(companion) } label: {
           EditorialRow(title: "打开剧情陪聊", icon: "bubble.left.and.bubble.right",
-            detail: "聊聊《" + episode.workName + "》的剧情和人物")
+            detail: "聊聊《" + episode.workName + "》的剧情和角色")
         }
         .editorialCard(cornerRadius: 15)
         .accessibilityIdentifier("episode-companion")
@@ -280,7 +281,7 @@ struct DiscoverHome: View {
                   .aspectRatio(1.5, contentMode: .fit)
                   .clipShape(.rect(cornerRadius: 10))
                 Text(item.episode.workName).font(.headline).foregroundStyle(starlight)
-                Text("第 \(item.episode.episode) 集").font(.subheadline).foregroundStyle(sky)
+                Text("第 \(item.episode.episode) 集").monospacedDigit().font(.subheadline).foregroundStyle(sky)
               }
               .multilineTextAlignment(.leading)
               .padding(10)

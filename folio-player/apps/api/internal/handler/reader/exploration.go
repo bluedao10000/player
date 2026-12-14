@@ -21,6 +21,7 @@ import (
 )
 
 type exploreInput struct {
+	RetryFailed   bool            `json:"retryFailed,omitempty"`
 	ID            string          `json:"id"`
 	Question      string          `json:"question"`
 	Chapter       string          `json:"chapter"`
@@ -319,7 +320,7 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 		fail(c, 400, "问题没发出去，请检查内容再试。")
 		return
 	}
-	if !validExploreLocation(work, in) {
+	if !validExploreLocation(work, in) || (in.RetryFailed && (!submit || c.Query("session") == "")) {
 		fail(c, 400, "没找到你读到的那一段。")
 		return
 	}
@@ -340,11 +341,14 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 			return err
 		}
 		if submit {
-			var question, oldChapter, oldScene, oldLocale string
+			var question, oldChapter, oldScene, oldLocale, oldStatus string
 			var storedHash []byte
 			var oldAllowSpoilers bool
 			err := tx.QueryRow(ctx, q.Exploration["Replay"], reader, work, session.ID, in.ID).
-				Scan(&question, &oldChapter, &oldScene, &storedHash, &oldAllowSpoilers, &oldLocale)
+				Scan(&question, &oldChapter, &oldScene, &storedHash, &oldAllowSpoilers, &oldLocale, &oldStatus)
+			if in.RetryFailed && errors.Is(err, pgx.ErrNoRows) {
+				return errTurnConflict
+			}
 			if !errors.Is(err, pgx.ErrNoRows) {
 				if err != nil {
 					return err
@@ -355,6 +359,11 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 				if storedHash != nil {
 					if !bytes.Equal(hash[:], storedHash) {
 						return errTurnConflict
+					}
+					if in.RetryFailed && oldStatus == "failed" {
+						err = retryFailedTurn(c, tx, reader, work, session.ID, in.ID)
+						enqueued = err == nil
+						return err
 					}
 					return nil
 				}
@@ -450,6 +459,34 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 		s.runtime.wake()
 	}
 	s.respondExploreState(c, session.ID)
+}
+
+// Called under the original session lock, after checking the request hash.
+func retryFailedTurn(c *gin.Context, tx pgx.Tx, reader, work, session, id string) error {
+	ctx := c.Request.Context()
+	var period *time.Time
+	if c.GetBool("guest") {
+		// The database releases a failed guest slot, so recheck the trial limit and IP budget.
+		if err := readerquota.CheckGuestTurn(ctx, tx, reader); err != nil {
+			return err
+		}
+	} else {
+		// The daily turn was already counted. Only check the outstanding credit hold.
+		current, err := readerquota.CreditPeriod(ctx, tx, reader)
+		if err != nil {
+			return err
+		}
+		period = &current
+	}
+	var run string
+	err := tx.QueryRow(ctx, q.Exploration["RetryFailed"], reader, work, session, id, companion.PolicyVersion, period).Scan(&run)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return errTurnConflict
+	}
+	if err == nil && c.GetBool("guest") {
+		return reserveGuestTurn(ctx, tx, c, &run)
+	}
+	return err
 }
 
 func (s service) interruptTurn(c *gin.Context) {

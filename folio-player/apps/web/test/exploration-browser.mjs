@@ -40,15 +40,20 @@ try {
   await guestComposer.fill('邮局在哪里？')
   await send.click()
   await answers.nth(1).waitFor()
-  await guestComposer.fill('第三个问题')
+  for (let turn = 3; turn <= 10; turn++) {
+    await guestComposer.fill(`第${turn}个问题`)
+    await send.click()
+    await answers.nth(turn - 1).waitFor()
+  }
+  await guestComposer.fill('第十一个问题')
   await send.click()
-  await guest.getByText(/免费试聊 2 轮已用完/).waitFor()
-  assert.equal(await guestComposer.inputValue(), '第三个问题')
-  assert.equal(await guest.evaluate(() => sessionStorage.getItem('folio.work-question.tidepost')), '第三个问题')
+  await guest.getByText(/免费试聊 10 轮已用完/).waitFor()
+  assert.equal(await guestComposer.inputValue(), '第十一个问题')
+  assert.equal(await guest.evaluate(() => sessionStorage.getItem('folio.work-question.tidepost')), '第十一个问题')
   await claim(guest, 'guest-work@example.invalid', process.env.FOLIO_TEST_WORK_CODE)
-  await answers.nth(1).waitFor()
+  await answers.nth(9).waitFor()
   assert.equal(new URL(guest.url()).searchParams.get('session'), trialSession)
-  await guest.waitForFunction(() => document.querySelector('textarea')?.value === '第三个问题')
+  await guest.waitForFunction(() => document.querySelector('textarea')?.value === '第十一个问题')
   await guest.close()
 
   const role = await browser.newPage()
@@ -62,12 +67,12 @@ try {
   const line = role.getByRole('textbox', { name: /^想对.+说什么？$/ })
   assert.equal(await line.inputValue(), '你为什么没叫醒我？')
   assert.equal(await role.getByRole('log').textContent(), '')
-  for (const text of ['你好', '你要去哪里？', '我可以一起去吗？']) {
+  for (const text of ['你好', '你要去哪里？', ...Array.from({ length: 8 }, (_, i) => `再问一次 ${i + 3}？`), '我可以一起去吗？']) {
     await line.fill(text)
     await role.getByRole('button', { name: '发送' }).click()
     if (text !== '我可以一起去吗？') await role.getByText(text, { exact: false }).waitFor()
   }
-  await role.getByText(/免费试聊 2 轮已用完/).waitFor()
+  await role.getByText(/免费试聊 10 轮已用完/).waitFor()
   await claim(role, 'guest-role@example.invalid', process.env.FOLIO_TEST_ROLE_CODE)
   await line.waitFor()
   assert.equal(new URL(role.url()).hash, '#episode-roleplay')

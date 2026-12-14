@@ -35,8 +35,8 @@
 ## 游客试聊
 
 - 首页、作品、角色和章节里的剧情陪聊直接显示输入框。第一次发送问题或确认看完本集时，才向 `/ios-account/guest/session` 申请游客凭证。凭证按正式和沙盒环境分开保存在钥匙串，不改变书架、订阅和追番的登录状态。
-- 默认共用两轮。由国内 Go 服务判断额度，客户端不累加次数。试聊用完或暂时不可用时，保留未发送的问题，显示「登录继续聊」。微信、Apple 和邮箱登录都会认领试聊记录。返回后重新读取原会话，读者手动发送草稿。退出登录清除当前对话状态。
-- 发布时先更新国内 Go 服务和 Reader API，沙盒同样需要更新。用独立的模拟器和两轮试聊环境执行 [游客流程测试](Tests/ReadingTests.swift)。按 [README](README.md) 的登录验收步骤配置站点、Mailpit 和钥匙串，额外设置 `TEST_RUNNER_FOLIO_GUEST_TEST=1`，选择 `ReadingUITests/ReadingTests/testGuestChatFromDiscovery`。另用有已播场景的测试环境和新游客，设置 `TEST_RUNNER_FOLIO_GUEST_ROLE_TEST=1`，运行 `ReadingUITests/ReadingTests/testGuestEpisodeFromDiscovery`。
+- 默认共用十轮。由国内 Go 服务判断额度，客户端不累加次数。试聊用完或暂时不可用时，保留未发送的问题，显示「登录继续聊」。微信、Apple 和邮箱登录都会认领试聊记录。返回后重新读取原会话，读者手动发送草稿。退出登录清除当前对话状态。
+- 发布时先更新国内 Go 服务和 Reader API，沙盒同样需要更新。用独立的模拟器和十轮试聊环境执行 [游客流程测试](Tests/ReadingTests.swift)。按 [README](README.md) 的登录验收步骤配置站点、Mailpit 和钥匙串，额外设置 `TEST_RUNNER_FOLIO_GUEST_TEST=1`，选择 `ReadingUITests/ReadingTests/testGuestChatFromDiscovery`。另用有已播场景的测试环境和新游客，设置 `TEST_RUNNER_FOLIO_GUEST_ROLE_TEST=1`，运行 `ReadingUITests/ReadingTests/testGuestEpisodeFromDiscovery`。
 
 ## 追番聊天与登录
 

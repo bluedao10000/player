@@ -119,7 +119,7 @@ struct DirectoryView: View {
   }
 
   private var lookupLink: some View {
-    NavigationLink(value: CatalogRoute.lookup) {
+    NavigationLink(value: Page.lookup) {
       Label("在网页查作品", systemImage: "arrow.up.right").font(.subheadline.weight(.semibold)).foregroundStyle(sky)
         .frame(minHeight: 44)
     }

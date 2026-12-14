@@ -127,8 +127,8 @@ App Store Connect 的同一个订阅组提供 Plus 和 Pro 月度自动续期商
 
 | App Store Connect 商品 ID | 周期 | 本期积分 |
 | --- | --- | --- |
-| anime.codeiy.com.plus.monthly | 1 个月 | 125 |
-| anime.codeiy.com.pro.monthly | 1 个月 | 625 |
+| anime.codeiy.com.plus.monthly | 1 个月 | 2000 |
+| anime.codeiy.com.pro.monthly | 1 个月 | 10000 |
 
 正式构建和广州验单使用表中两个 ID。Dev 方案自带本地 StoreKit 测试商品。Sandbox/TestFlight 使用正式登记的商品 ID，由沙盒账户和沙盒 Gin 处理验单。
 

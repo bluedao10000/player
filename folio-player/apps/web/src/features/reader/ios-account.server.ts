@@ -1,4 +1,4 @@
-import { explorationRequestAllowed, explorationUpstream, roleplayRequest } from '@anime/shared/exploration'
+import { explorationRequestAllowed, explorationTurnEventsPath, explorationUpstream, isExplorationSequence, roleplayRequest } from '@anime/shared/exploration'
 import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
 import { readBody } from '../../lib/request-body.server'
 
@@ -21,6 +21,9 @@ export async function iosAccountRequest(request: Request, path: string, clientIP
   const provision = path === 'guest/session'
   const chat = roleplay === 'reader' || roleplay === 'turn' ||
     (exploration && !/^exploration\/[^/]+\/branches/.test(path))
+  const events = !post && explorationTurnEventsPath(path)
+  const cursor = events ? request.headers.get('last-event-id') : null
+  if (cursor !== null && !isExplorationSequence(cursor)) return new Response(null, {status: 400, headers})
   const login = post && ['verify', 'native/apple', 'native/wechat'].includes(path)
   const token = request.headers.get('x-guest-token')
   const guest = !authorization && (chat || login || provision) && token && /^[a-f0-9]{64}$/.test(token)
@@ -33,12 +36,25 @@ export async function iosAccountRequest(request: Request, path: string, clientIP
     if (path === 'weekly-watches') url.search = new URL(request.url).search
     const r = await fetch(url, {
       method: request.method, redirect:'error', headers: {'Content-Type': 'application/json',
+        ...(events ? { Accept: 'text/event-stream' } : {}),
+        ...(cursor !== null ? { 'Last-Event-ID': cursor } : {}),
         Authorization: authorization ?? '', 'X-Reader-ID': request.headers.get('x-reader-id') ?? '',
         ...(guest ? { 'X-Guest-Token': guest } : {}),
         ...(clientIP && (provision || (guest && chat && post)) ? { 'X-Guest-IP': clientIP } : {}),
       },
-      body, signal: AbortSignal.timeout(roleplay === 'turn' ? 40000 : 15000),
+      body, signal: events ? request.signal : AbortSignal.timeout(roleplay === 'turn' ? 40000 : 15000),
     })
+    if (events && r.ok) {
+      if (!r.body || r.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'text/event-stream') {
+        await r.body?.cancel()
+        return new Response(null, {status: 502, headers})
+      }
+      return new Response(r.body, {status: r.status, headers: {
+        ...headers, 'Content-Type': 'text/event-stream; charset=utf-8',
+        'Cache-Control': 'private, no-store, no-transform', 'X-Accel-Buffering': 'no',
+        'X-Content-Type-Options': 'nosniff',
+      }})
+    }
     return new Response(r.body,{status:r.status, headers})
   } catch {return new Response(null,{status:503, headers})}
 }

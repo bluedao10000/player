@@ -302,6 +302,79 @@ func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 	}
 }
 
+func TestExplorationRetryFailedTurn(t *testing.T) {
+	t.Setenv("FOLIO_READER_AI_QUOTA", "enabled")
+	a := newExplorationTestAPI(t, true)
+	runtime := NewExplorationRuntime(a.db, 1, nil)
+	for _, guest := range []bool{false, true} {
+		path := "tidepost"
+		var client trialClient
+		if guest {
+			client = trialClient{api: a}.issue(t)
+		}
+		post := func(in exploreInput, status int) (response exploreTestSnapshot) {
+			t.Helper()
+			if !guest {
+				return exploreTestResponse(t, a.request("POST", path, in), status)
+			}
+			body := client.call(t, "POST", "exploration/"+path, in, status)
+			if status == 200 {
+				if err := json.Unmarshal(body, &response); err != nil {
+					t.Fatal(err)
+				}
+			}
+			return response
+		}
+		in := exploreInput{ID: eventID(), Question: "谁在邮局？", ContextKind: "work"}
+		opened := post(in, 200)
+		path += "?session=" + opened.SessionID
+		job := explTestClaim(t, a, runtime)
+		if err := explTestExecution(t, a, runtime, job).finish(a.ctx, TurnResult{Outcome: "runtime_error", ErrorCode: "model_busy"}); err != nil {
+			t.Fatal(err)
+		}
+		if post(in, 200).Turns[0].Status != "failed" {
+			t.Fatal("transport replay restarted generation")
+		}
+		in.RetryFailed = true
+		changed := in
+		changed.Question += "再说一次。"
+		post(changed, 409)
+		changed = in
+		changed.ID = eventID()
+		post(changed, 409)
+		for range 2 {
+			snap := post(in, 200)
+			if len(snap.Turns) != 1 || snap.Turns[0].Status != "running" || snap.Turns[0].ID != in.ID {
+				t.Fatalf("retry: %+v", snap)
+			}
+		}
+		next := explTestClaim(t, a, runtime)
+		if next.Run != job.Run || next.Attempt != 2 {
+			t.Fatalf("new operation on retry: %+v", next)
+		}
+		turn := explTestExecution(t, a, runtime, next)
+		if err := turn.Publish("邮差。", nil, nil); err != nil {
+			t.Fatal(err)
+		}
+		if err := turn.finish(a.ctx, TurnResult{Outcome: "local_answer", AnswerStatus: "full"}); err != nil {
+			t.Fatal(err)
+		}
+		if post(in, 200).Turns[0].Status != "completed" {
+			t.Fatal("lost durable answer")
+		}
+		if guest {
+			var used int
+			if err := a.db.QueryRow(a.ctx, q.GuestTurnsUsed, client.id).Scan(&used); err != nil || used != 1 {
+				t.Fatalf("guest turns=%d err=%v", used, err)
+			}
+		}
+	}
+	var used int
+	if err := a.db.QueryRow(a.ctx, fixture.ExploreRuntimeQuota, a.reader).Scan(&used); err != nil || used != 1 {
+		t.Fatalf("daily turns=%d err=%v", used, err)
+	}
+}
+
 func TestExplorationCreditsAcrossSessions(t *testing.T) {
 	a := newExplorationTestAPI(t, true)
 	a.exec(t, fixture.SingleFreeCredit)

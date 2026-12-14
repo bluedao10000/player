@@ -109,7 +109,7 @@ func TestAlipayPageCheckout(t *testing.T) {
 			}
 			return v
 		}
-		if free := api("GET", "membership", "", 200); free["credits"] != float64(10) || free["plan"] != "free" {
+		if free := api("GET", "membership", "", 200); free["credits"] != float64(100) || free["plan"] != "free" {
 			t.Fatal("missing Free allowance")
 		}
 		api("POST", "membership/checkout", `{"plan":"plus","expectedFen":1}`, 409)
@@ -154,7 +154,7 @@ func TestAlipayPageCheckout(t *testing.T) {
 		}
 		wg.Wait()
 		data := api("GET", "membership", "", 200)
-		if data["plan"] != "plus" || data["credits"] != float64(125) || len(data["orders"].([]any)) != 1 {
+		if data["plan"] != "plus" || data["credits"] != float64(2000) || len(data["orders"].([]any)) != 1 {
 			t.Fatal("membership not activated exactly once", data)
 		}
 		api("POST", "membership/checkout", `{"plan":"plus","expectedFen":2000}`, 409)

@@ -412,8 +412,22 @@ private struct ReaderSignInControls: View {
 // unsent text and session pointer. The server must authorize the history again.
 struct ChatAccess<Content: View>: View {
   @Environment(Shelf.self) private var shelf
+  let draftKey: String
+  var separateSessionDrafts = false
   @State private var draft = ""
   @State private var session: String?
+  @State private var restoredKey: String?
+  private var draftBinding: Binding<String> {
+    Binding(get: { draft }, set: { value in
+      draft = value
+      UserDefaults.standard.set(value.isEmpty ? nil : value, forKey: restoredKey ?? key)
+    })
+  }
+
+  private var key: String {
+    shelf.chatStoragePrefix + draftKey
+      + (separateSessionDrafts ? "/" + (session ?? "") : "")
+  }
   @State private var signIn = false
   @ViewBuilder let content: (Binding<String>, Binding<String?>, Binding<Bool>) -> Content
 
@@ -424,11 +438,32 @@ struct ChatAccess<Content: View>: View {
       } else if shelf.token != nil && shelf.user == nil {
         ReaderAccountPanel(forChat: true)
       } else {
-        content($draft, $session, $signIn).id(shelf.readerGeneration)
+        content(draftBinding, $session, $signIn).id(shelf.readerGeneration)
+          .onAppear {
+            if restoredKey == nil {
+              restoredKey = key
+              if draft.isEmpty { draft = UserDefaults.standard.string(forKey: key) ?? "" }
+            }
+          }
       }
     }
     .sheet(isPresented: $signIn) {
       EditorialSheet(title: "登录") { ReaderAccountPanel(forChat: true) }
+    }
+    .onChange(of: key) {
+      guard let old = restoredKey, old != key else { return }
+      restoredKey = key
+      let defaults = UserDefaults.standard
+      // Carry an unsent question through initial session resolution and guest claim.
+      // Switching to a different scene or conversation restores its own text.
+      let claiming = old.contains(".guest/") && shelf.user != nil
+      let resolving = separateSessionDrafts && old.hasSuffix("/") && key.hasPrefix(old)
+      if (claiming || resolving) && !draft.isEmpty {
+        defaults.set(draft, forKey: key)
+        defaults.removeObject(forKey: old)
+      } else {
+        draft = defaults.string(forKey: key) ?? ""
+      }
     }
     .onChange(of: shelf.user?.pending) {
       if shelf.user?.pending == false { signIn = false }
@@ -440,7 +475,7 @@ struct ChatAccess<Content: View>: View {
 }
 
 struct TrialPrompt: View {
-  static let explanation = "不用登录也能免费问 2 次，聊剧情、问角色都算。"
+  static let explanation = "不用登录也能免费问 10 次，聊剧情、问角色都算。"
   let notice: TrialNotice?
   @Binding var signIn: Bool
 

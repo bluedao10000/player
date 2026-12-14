@@ -67,8 +67,24 @@ WITH submitted AS (
 SELECT run_id::text FROM submitted
 
 -- name: Replay
-SELECT question,chapter,scene,request_hash,coalesce(allow_spoilers,reading_anchor='allow-spoilers'),response_locale FROM exploration_turns
+SELECT question,chapter,scene,request_hash,coalesce(allow_spoilers,reading_anchor='allow-spoilers'),response_locale,status FROM exploration_turns
 WHERE reader_id=$1 AND work=$2 AND session_id=$3 AND client_id=$4
+
+-- name: RetryFailed
+-- Reuse the worker's remaining attempt, the frozen scope and the original credit operation.
+-- An expired lease lets GoClaim take over without reusing the first worker's attempt.
+UPDATE exploration_turns t
+SET status='running', outcome=NULL, error_code=NULL, finished_at=NULL, answer_status=NULL,
+    lease_owner=gen_random_uuid(), lease_until=clock_timestamp(), used_web=false,
+    answer='', cards='[]', artifact=NULL, presentation='{"media":[],"bindings":[],"followUps":[]}'::jsonb
+WHERE t.reader_id=$1 AND t.work=$2 AND t.session_id=$3 AND t.client_id=$4
+ AND t.engine='go_v1' AND t.policy_version=$5 AND t.status='failed' AND t.attempts=1
+ AND t.error_code NOT IN ('unsafe_output','scope_changed')
+ AND t.credit_period_start IS NOT DISTINCT FROM $6::timestamptz
+ AND EXISTS (SELECT FROM published_worlds WHERE slug=t.work AND version_id=t.version_id)
+ AND NOT EXISTS (SELECT FROM exploration_turns other WHERE other.reader_id=t.reader_id
+                 AND other.work=t.work AND other.session_id=t.session_id AND other.status='running')
+RETURNING run_id::text
 
 -- name: Turns
 SELECT t.client_id::text,t.question,t.status,t.answer,t.answer_status,t.cards,t.chapter,t.scene,w.revision,

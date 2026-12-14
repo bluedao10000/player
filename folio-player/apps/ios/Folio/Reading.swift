@@ -2,22 +2,25 @@ import SwiftUI
 
 struct Destination: View {
   let page: Page
+  let openPage: (Page) -> Void
   var onRecommendationChanged: @MainActor () -> Void = {}
   var body: some View {
     switch page {
+    case .lookup:
+      ReaderWebPage(openPage: openPage)
     case .episodeRoleplay(let work, let chapter, let title, let expectedRevision):
-      EpisodeRoleplayEntry(work: work, chapter: chapter, isolated: true, expectedRevision: expectedRevision,
+      EpisodeRoleplayEntry(work: work, chapter: chapter, title: title, expectedRevision: expectedRevision,
         onRecommendationChanged: onRecommendationChanged)
-        .navigationTitle(title)
+        .navigationTitle(title).navigationBarTitleDisplayMode(.inline)
     case .exploration(let context):
-      ExplorationScreen(context: context)
+      ExplorationScreen(context: context, openPage: openPage)
     case .world(let work, let session):
       RemotePage(path: "works/" + work) { (w: World) in
         let context = ExplorationContext(work: work, title: w.work.title, edition: w.work.edition, session: session)
-        ExplorationDetail(context: context) { session in
+        ExplorationDetail(context: context) {
           Cover(path: w.work.image, title: w.work.title, label: w.work.edition, height: 268)
           if !w.premise.isEmpty { Prose(text: w.premise) }
-          ExplorationEntry(context: context.inSession(session))
+        } details: {
           Links(title: "角色", items: w.characters) { .person(work, $0, session) }
           ForEach(Array(w.stories.enumerated().reversed()), id: \.offset) { _, story in
             Links(title: story.title, items: story.chapters) { .chapter(work, $0, nil, session) }
@@ -46,16 +49,15 @@ struct Destination: View {
           work: work, title: s.worldTitle ?? s.scene.title, edition: s.edition ?? "",
           chapter: s.chapter.slug, scene: s.scene.slug, location: s.scene.title, session: session
         )
-        ExplorationDetail(context: context) { session in
+        ExplorationDetail(context: context) {
           Cover(path: s.scene.image ?? s.chapter.image, title: s.scene.title,
             label: s.scene.subtitle, height: 222)
           Prose(text: s.text)
-          EpisodeRoleplayEntry(work: work, chapter: s.chapter.slug)
-          ExplorationEntry(context: context.inSession(session))
+        } details: {
           NavigationLink(value: Page.chapter(work, s.chapter.slug, s.anchor, session)) {
             Label("回到章节", systemImage: "text.book.closed")
           }.buttonStyle(EditorialButtonStyle(fullWidth: false))
-          Links(title: "这一幕里的人物", items: s.cast) { .person(work, $0, session) }
+          Links(title: "本幕角色", items: s.cast) { .person(work, $0, session) }
         }.navigationTitle(s.scene.title)
           .toolbar { WorldMenu(work: work, href: s.scene.href, session: session) }
 
@@ -63,6 +65,31 @@ struct Destination: View {
     case .chapter(let work, let slug, let anchor, let session):
       RemotePage(path: "works/\(work)/chapters/\(slug)") { (c: Chapter) in
         Reader(work: work, data: c, initialAnchor: anchor, session: session)
+      }
+    }
+  }
+}
+
+private struct RoleplayLink: View {
+  let work, chapter, title: String
+  let hasGuide: Bool
+  @Environment(Shelf.self) private var shelf
+  @State private var available = false
+
+  var body: some View {
+    Group {
+      if hasGuide || available {
+        NavigationLink(value: Page.episodeRoleplay(work, chapter, title)) {
+          Label("找角色聊", systemImage: "person.bubble").frame(minHeight: 44)
+        }
+      } else {
+        Color.clear.frame(height: 0).task(id: shelf.accountReady) {
+          guard shelf.accountReady else { return }
+          if let data = try? await shelf.call("roleplay/\(work)/\(chapter)/status"),
+             let status = try? JSONDecoder().decode(RoleplayEpisode.self, from: data) {
+            available = status.status == "aired"
+          }
+        }
       }
     }
   }
@@ -150,7 +177,7 @@ struct Reader: View {
     DisclosureGroup("剧情回顾 · 含本集剧透") {
       ForEach(guide.recap, id: \.self) { Prose(text: $0).padding(.top, 12) }
     }.tint(sky)
-    Text("人物解读 · 含本集情节").font(.caption).foregroundStyle(sky)
+    Text("角色解读 · 含本集情节").font(.caption).foregroundStyle(sky)
     ReaderSection(title: guide.motiveTitle) { Prose(text: guide.motive) }
     ReaderSection(title: "再看一眼") {
       ForEach(guide.details, id: \.self) { Prose(text: $0) }
@@ -159,7 +186,7 @@ struct Reader: View {
     ReaderSection(title: "换成你呢？") {
       ForEach(guide.choices, id: \.self) { question($0, choice: true) }
     }
-    Text("AI 辅助编辑与配图 · 人物解读仅供讨论").font(.caption).foregroundStyle(.secondary)
+    Text("AI 辅助编辑与配图 · 角色解读仅供讨论").font(.caption).foregroundStyle(.secondary)
     if let url = URL(string: guide.source), url.scheme == "https", url.host == "bgm.tv" {
       Link("分集资料 ↗", destination: url).foregroundStyle(sky)
     }
@@ -187,15 +214,12 @@ struct Reader: View {
             if let intro = data.chapter.intro, !intro.isEmpty {
               Text(intro).font(.title3.weight(.medium)).foregroundStyle(sky)
             }
-            if data.guide == nil { EpisodeRoleplayEntry(work: work, chapter: data.chapter.slug) }
+            RoleplayLink(work: work, chapter: data.chapter.slug, title: data.worldTitle, hasGuide: data.guide != nil)
             ExplorationEntry(context: .init(
               work: work, title: data.worldTitle, edition: data.edition ?? "",
               chapter: data.chapter.slug, location: data.chapter.title, session: session
             ))
             if let guide = data.guide {
-              NavigationLink(value: Page.episodeRoleplay(work, data.chapter.slug, data.chapter.title)) {
-                Label("找角色聊", systemImage: "person.bubble")
-              }.foregroundStyle(sky)
               editorial(guide)
             }
             ForEach(data.guide == nil || showOriginal || initialAnchor != nil ? data.blocks : []) { block in

@@ -236,6 +236,7 @@ enum LibraryAPI {
 }
 
 enum Page: Hashable {
+    case lookup
     case exploration(ExplorationContext)
     case episodeRoleplay(String, String, String, expectedRevision: Int64? = nil)
     case world(String, String? = nil)

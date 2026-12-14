@@ -155,6 +155,11 @@ func TestGuestTrialMixedAndClaim(t *testing.T) {
 	g.call(t, "POST", room, speech, 200)
 	g.call(t, "POST", room, speech, 200)
 	g.call(t, "POST", link, question, 200)
+	// One question and one speech have been charged. Replays must not count twice.
+	for i := 2; i < 10; i++ {
+		g.call(t, "POST", room, roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "然后呢？"}, 200)
+	}
+	check(1, 1, 0)
 	for _, action := range []roleplay.Action{roleplay.Verify, roleplay.Resume, roleplay.Predict, roleplay.Resume} {
 		g.call(t, "POST", room, roleplay.Input{ID: eventID(), Action: action}, 200)
 	}
@@ -162,11 +167,11 @@ func TestGuestTrialMixedAndClaim(t *testing.T) {
 		g.call(t, "POST", room, roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "后来呢？"}, 401),
 		g.call(t, "POST", link, exploreInput{ID: eventID(), Question: "后来呢？"}, 401),
 	} {
-		if !bytes.Contains(raw, []byte("guest_trial_exhausted")) {
+		if !bytes.Contains(raw, []byte("guest_trial_exhausted")) || !bytes.Contains(raw, []byte("10 轮")) {
 			t.Fatal(string(raw))
 		}
 	}
-	if calls.Load() != 1 {
+	if calls.Load() != 9 {
 		t.Fatal("model calls", calls.Load())
 	}
 	guestCounts(t, a, 1)

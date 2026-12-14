@@ -24,7 +24,7 @@ DO $$ BEGIN
  EXECUTE format('GRANT USAGE ON SCHEMA %I TO reader_app',current_schema());
 END $$;
 GRANT SELECT (id,email,import_choice),INSERT (email),UPDATE (email,import_choice) ON reader_identities TO reader_app;
-GRANT SELECT (id,credits,shelf_limit,price_fen) ON reader_plans TO reader_app;
+GRANT SELECT (id,credits,global_credits,shelf_limit,price_fen) ON reader_plans TO reader_app;
 GRANT SELECT ON reader_plan_orders,reader_store_purchases TO reader_app;
 GRANT SELECT,INSERT,DELETE ON reader_sessions,reader_email_codes TO reader_app;
 GRANT UPDATE (issued_at,digest,attempts) ON reader_email_codes TO reader_app;

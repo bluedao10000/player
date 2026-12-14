@@ -60,3 +60,38 @@ test('iOS scopes guest grants to domestic chat and sign-in, taking the IP only f
   await send('exploration/book', true, { 'X-Guest-Token': 'bad' })
   assert.equal(sent['X-Guest-Token'], undefined)
 })
+
+test('iOS event streams keep the session, reader and cancellation, including old-server fallback', async t => {
+  const vite = await createServer({
+    root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
+    server: { middlewareMode: true, ws: false, watch: null }, optimizeDeps: { noDiscovery: true },
+  })
+  t.after(() => vite.close())
+  const { iosAccountRequest } = await vite.ssrLoadModule('/src/features/reader/ios-account.server.ts')
+  const id = '60000000-0000-4000-a000-000000000001'
+  const path = 'exploration/book/turns/' + id + '/events'
+  const token = 'a'.repeat(64)
+  const req = new Request('https://reader.example/ios-account/' + path + '?session=' + id, {
+    headers: { 'X-Reader-ID': id, 'X-Guest-Token': token, 'Last-Event-ID': '3' },
+  })
+  let status = 200
+  const stream = new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('event: stage\ndata: {}\n\n')) } })
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    assert.equal(init.signal, req.signal)
+    assert.equal(init.headers.Accept, 'text/event-stream')
+    assert.equal(init.headers['Last-Event-ID'], '3')
+    assert.equal(init.headers['X-Guest-Token'], token)
+    assert.equal(url.searchParams.get('session'), id)
+    return status === 200 ? new Response(stream, { headers: { 'Content-Type': 'text/event-stream' } })
+      : Response.json({}, {status})
+  })
+  const response = await iosAccountRequest(req, path)
+  assert.match(response.headers.get('content-type'), /^text\/event-stream/)
+  assert.equal(response.body, stream)
+  assert.equal(response.headers.get('x-accel-buffering'), 'no')
+  await response.body.cancel()
+  status = 409
+  assert.equal((await iosAccountRequest(req, path)).status, 409)
+  status = 201
+  assert.equal((await iosAccountRequest(req, path)).status, 502)
+})

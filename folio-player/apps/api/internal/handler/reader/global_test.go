@@ -369,7 +369,7 @@ func TestGlobalUSDCGrantsAndCredits(t *testing.T) {
 		}
 		return m
 	}
-	if m := membership("free", 10, 0); m["paymentAvailable"] != true || len(m["offers"].([]any)) != 2 {
+	if m := membership("free", 100, 0); m["paymentAvailable"] != true || len(m["offers"].([]any)) != 2 {
 		t.Fatal(m)
 	}
 	create := func(s *payment.Engine, id, plan string) payment.Order {
@@ -528,7 +528,7 @@ func TestGlobalUSDCGrantsAndCredits(t *testing.T) {
 	if _, err := a.admin.Exec(a.ctx, readerqueries.SetReaderPlan, a.id, "pro", proExpiry); err != nil {
 		t.Fatal(err)
 	}
-	membership("pro", 625, 0)
+	membership("pro", 10000, 0)
 	plus := create(engine, eventID(), "plus")
 	age(plus)
 	plusHash := "0x" + strings.Repeat("e", 64)
@@ -538,5 +538,5 @@ func TestGlobalUSDCGrantsAndCredits(t *testing.T) {
 	if err != nil || plus.Starts == nil || !plus.Starts.Equal(proExpiry) || plus.Ends == nil || plus.Ends.Sub(*plus.Starts) != 720*time.Hour {
 		t.Fatalf("Plus order should start at assigned Pro expiry %s and last 720 hours: %+v %v", proExpiry, plus, err)
 	}
-	membership("pro", 625, 0)
+	membership("pro", 10000, 0)
 }

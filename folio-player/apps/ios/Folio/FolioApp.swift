@@ -7,7 +7,7 @@ struct FolioApp: App {
   @State private var shelf = Shelf()
   @State private var store = StoreMembership()
   @State private var tab: FolioTab = .discover
-  @State private var tabPaths: [FolioTab: NavigationPath] = [:]
+  @State private var tabPaths: [FolioTab: [Page]] = [:]
   @State private var catalog: ContentLoad<Catalog> = .loading
   @State private var catalogAttempt = 0
   @State private var catalogRequest: Task<Catalog, Error>?
@@ -21,11 +21,14 @@ struct FolioApp: App {
           NavigationStack(path: path(for: section)) {
             root(section)
               .navigationDestination(for: Page.self) { page in
-                Destination(page: page, onRecommendationChanged: { latestUpdates.invalidate() })
+                Destination(page: page, openPage: { tabPaths[section, default: []].append($0) },
+                  onRecommendationChanged: { latestUpdates.invalidate() })
                   .toolbar(.visible, for: .navigationBar)
+                  .tint(page.isConversation ? starlight : sakura)
               }
-              .navigationDestination(for: CatalogRoute.self) { _ in ReaderWebPage() }
           }
+          // One owner for every depth, including a reading page pushed from the source sheet.
+          .toolbar(tabPaths[tab]?.last?.isConversation == true ? .hidden : .visible, for: .tabBar)
           .tabItem { Label(section.title, systemImage: section.icon) }
           .tag(section)
         }
@@ -66,7 +69,7 @@ struct FolioApp: App {
       DiscoverHome(catalog: catalog, isVisible: tab == .discover && (tabPaths[.discover]?.isEmpty ?? true),
         latestUpdates: latestUpdates, retryCatalog: retryCatalog,
         refreshCatalog: { await loadCatalog(force: true) }, openDirectory: openDirectory) { page in
-        tabPaths[.discover, default: NavigationPath()].append(page)
+        tabPaths[.discover, default: []].append(page)
       }
       .toolbar(.hidden, for: .navigationBar)
     case .works, .cast, .stories:
@@ -77,12 +80,12 @@ struct FolioApp: App {
     }
   }
 
-  private func path(for section: FolioTab) -> Binding<NavigationPath> {
-    Binding(get: { tabPaths[section] ?? NavigationPath() }, set: { tabPaths[section] = $0 })
+  private func path(for section: FolioTab) -> Binding<[Page]> {
+    Binding(get: { tabPaths[section] ?? [] }, set: { tabPaths[section] = $0 })
   }
 
   private func openDirectory(_ section: FolioTab) {
-    tabPaths[section] = NavigationPath()
+    tabPaths[section] = []
     tab = section
   }
 
@@ -105,6 +108,15 @@ struct FolioApp: App {
     case .success(let value): catalog = .ready(value)
     case .failure:
       if catalog.value == nil { catalog = .failed }
+    }
+  }
+}
+
+private extension Page {
+  var isConversation: Bool {
+    switch self {
+    case .exploration, .episodeRoleplay: true
+    default: false
     }
   }
 }
@@ -151,7 +163,6 @@ enum FolioTab: CaseIterable, Hashable {
   }
 }
 
-enum CatalogRoute: Hashable { case lookup }
 
 enum ContentLoad<Value> {
   case loading, ready(Value), failed

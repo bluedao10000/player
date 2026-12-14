@@ -12,7 +12,7 @@ let starlightGold = Color(red: 1, green: 0.827, blue: 0.478)
 let emerald = Color(red: 0.361, green: 0.878, blue: 0.659)
 let coralDanger = Color(red: 1, green: 0.459, blue: 0.561)
 
-private let editorialMuted = Color(red: 0.698, green: 0.741, blue: 0.863)
+let editorialMuted = Color(red: 0.698, green: 0.741, blue: 0.863)
 private let agentPeach = Color(red: 1, green: 0.839, blue: 0.741)
 private let agentInk = Color(red: 0.149, green: 0.086, blue: 0.157)
 private let songti = UIFont(name: "STSongti-SC-Bold", size: 32)?.fontName
@@ -67,7 +67,7 @@ struct AgentHero: View {
 
     private var workChat: Bool { episode == nil && work != nil }
     private var summary: String {
-        if episode != nil { return "确认看完本集，再选一幕，把想说的话告诉角色。" }
+        if episode != nil { return "看完这一集，有什么话想当面问问角色？" }
         if workChat { return "没看懂的伏笔、放不下的那一幕，都可以直接问。" }
         return "想聊哪部作品？先去挑一部。"
     }
@@ -92,7 +92,7 @@ struct AgentHero: View {
             VStack(alignment: .leading, spacing: -2) {
                 if let episode {
                     Text(episode.workName)
-                    Text("第 \(episode.episode) 集").foregroundStyle(agentPeach)
+                    Text("第 \(episode.episode) 集").monospacedDigit().foregroundStyle(agentPeach)
                 } else {
                     Text("哪段剧情，")
                     Text("还想再聊聊？").foregroundStyle(agentPeach)
@@ -401,6 +401,7 @@ struct ReaderArtworkImage<Content: View>: View {
 
 struct Artwork: View {
     let path: String?
+    var monogram: String? = nil
 
     var body: some View {
         GeometryReader { geo in
@@ -427,10 +428,14 @@ struct Artwork: View {
         }.accessibilityHidden(true)
     }
 
-    private func placeholder(size: CGFloat) -> some View {
-        Image(systemName: "book.pages")
-            .font(.system(size: size, weight: .light, design: .serif))
-            .foregroundStyle(sky.opacity(0.68))
+    @ViewBuilder private func placeholder(size: CGFloat) -> some View {
+        if let monogram {
+            Text(String(monogram.prefix(1))).font(.system(size: size, weight: .medium)).foregroundStyle(starlight)
+        } else {
+            Image(systemName: "book.pages")
+                .font(.system(size: size, weight: .light, design: .serif))
+                .foregroundStyle(sky.opacity(0.68))
+        }
     }
 }
 

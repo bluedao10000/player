@@ -24,7 +24,7 @@ func guestLimit(name string, fallback int) int {
 	return n
 }
 
-func GuestTrialTurns() int { return guestLimit("AI_TRIAL_TURNS", 2) }
+func GuestTrialTurns() int { return guestLimit("AI_TRIAL_TURNS", 10) }
 
 func checkGuestIP(ctx context.Context, tx pgx.Tx, ip []byte, query string, limit int) error {
 	if _, err := tx.Exec(ctx, q.LockGuestIP, ip); err != nil {
@@ -57,7 +57,7 @@ func CheckGuestTurn(ctx context.Context, tx pgx.Tx, reader string) error {
 }
 
 func ReserveGuestTurn(ctx context.Context, tx pgx.Tx, reader string, ip []byte, run *string) error {
-	if err := checkGuestIP(ctx, tx, ip, q.GuestIPTurnsUsed, guestLimit("DAILY_TURNS_PER_IP", 6)); err != nil {
+	if err := checkGuestIP(ctx, tx, ip, q.GuestIPTurnsUsed, guestLimit("DAILY_TURNS_PER_IP", 30)); err != nil {
 		return err
 	}
 	budget := guestLimit("AI_DAILY_BUDGET", 400)
