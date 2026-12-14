@@ -2,13 +2,68 @@ import XCTest
 
 final class ReadingTests: XCTestCase {
     @MainActor
+    func testFourTabNavigationOffline() {
+        let app = XCUIApplication()
+        app.launchEnvironment["FOLIO_SITE_URL"] = ProcessInfo.processInfo.environment["FOLIO_SITE_URL"]
+            ?? "http://127.0.0.1:9"
+        app.launch()
+
+        let tabs = app.tabBars.firstMatch
+        XCTAssertTrue(tabs.waitForExistence(timeout: 8))
+        XCTAssertEqual(tabs.buttons.allElementsBoundByIndex.map(\.label), ["发现", "书库", "对话", "我的"])
+        tabs.buttons["书库"].tap()
+        let works = app.buttons["library-section-works"]
+        XCTAssertTrue(works.waitForExistence(timeout: 8))
+        XCTAssertTrue(works.isSelected)
+        let stories = app.buttons["library-section-stories"]
+        stories.tap()
+        XCTAssertTrue(stories.isSelected)
+        tabs.buttons["对话"].tap()
+        let all = app.buttons["activity-filter-all"]
+        XCTAssertTrue(all.waitForExistence(timeout: 8))
+        XCTAssertTrue(all.isSelected)
+        let roleplay = app.buttons["activity-filter-roleplay"]
+        roleplay.tap()
+        XCTAssertTrue(roleplay.isSelected)
+        tabs.buttons["书库"].tap()
+        XCTAssertTrue(stories.isSelected)
+        tabs.buttons["对话"].tap()
+        XCTAssertTrue(roleplay.isSelected)
+    }
+
+    @MainActor
+    func testUnifiedCatalogSearch() throws {
+        let env = ProcessInfo.processInfo.environment
+        guard env["FOLIO_ACTIVITY_TEST"] == "1", let site = env["FOLIO_SITE_URL"],
+              let server = URL(string: site), server.scheme == "http", server.host == "127.0.0.1" else {
+            throw XCTSkip("Run against Fixtures/activity_server.py on 127.0.0.1")
+        }
+        let app = XCUIApplication()
+        app.launchEnvironment["FOLIO_SITE_URL"] = site
+        app.launch()
+
+        app.tabBars.buttons["书库"].tap()
+        let search = app.textFields["catalog-search"]
+        XCTAssertTrue(search.waitForExistence(timeout: 8))
+        search.tap()
+        search.typeText("Beacon\n")
+        XCTAssertTrue(app.buttons["world-lighthouse-signal"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["entry-keeper"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["entry-empty-beacon"].waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["world-night-map"].exists)
+        app.buttons["清除搜索"].tap()
+        XCTAssertTrue(app.buttons["library-section-works"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["library-section-works"].isSelected)
+    }
+
+    @MainActor
     func testPublishedReadingJourney() throws {
         let app = XCUIApplication()
         if let site = ProcessInfo.processInfo.environment["FOLIO_SITE_URL"] {
             app.launchEnvironment["FOLIO_SITE_URL"] = site
         }
         app.launch()
-        app.tabBars.buttons["作品"].tap()
+        app.tabBars.buttons["书库"].tap()
         let world = app.buttons["world-tidepost"]
         XCTAssertTrue(world.waitForExistence(timeout: 20), "需要可访问的已发布作品接口")
         capture("作品目录", app)
@@ -47,13 +102,615 @@ final class ReadingTests: XCTestCase {
     }
 
     @MainActor
+    func testActivityJourney() async throws {
+        let env = ProcessInfo.processInfo.environment
+        guard env["FOLIO_ACTIVITY_TEST"] == "1", let site = env["FOLIO_SITE_URL"],
+              let server = URL(string: site), server.scheme == "http", server.host == "127.0.0.1" else {
+            throw XCTSkip("Run against Fixtures/activity_server.py on 127.0.0.1")
+        }
+        let app = XCUIApplication()
+        app.launchEnvironment["FOLIO_SITE_URL"] = site
+        app.launch()
+
+        let tabs = app.tabBars.firstMatch
+        let homeRows = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "discover-conversation-"))
+        XCTAssertTrue(app.buttons["agent-hero"].waitForExistence(timeout: 12))
+        XCTAssertEqual(homeRows.count, 0)
+        tabs.buttons["对话"].tap()
+        let discover = app.buttons["activity-discover"]
+        XCTAssertTrue(discover.waitForExistence(timeout: 8))
+        discover.tap()
+        XCTAssertTrue(tabs.buttons["发现"].isSelected)
+
+        app.buttons["home-profile"].tap()
+        try await signIn(app, email: "ios-hub@example.invalid", mailpit: site)
+        XCTAssertTrue(app.buttons["退出登录"].waitForExistence(timeout: 12))
+        tabs.buttons["发现"].tap()
+        let allHistory = app.buttons["discover-all-conversations"]
+        XCTAssertTrue(allHistory.waitForExistence(timeout: 12))
+        XCTAssertEqual(homeRows.count, 2)
+        XCTAssertTrue(homeRows.element(boundBy: 0).label.contains("灯塔领航员"))
+        XCTAssertTrue(homeRows.element(boundBy: 1).label.contains("夜航地图"))
+        XCTAssertFalse(app.staticTexts["值夜灯在清晨亮起。"].exists)
+        XCTAssertFalse(app.staticTexts["陪聊只回到原来的夜航地图。"].exists)
+        capture("发现 · 接着聊", app)
+
+        homeRows.element(boundBy: 0).tap()
+        XCTAssertTrue(app.staticTexts["roleplay-episode-heading"].waitForExistence(timeout: 12))
+        let roleAnswer = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "我一直守在这座塔上。")).firstMatch
+        XCTAssertTrue(roleAnswer.waitForExistence(timeout: 12))
+        XCTAssertFalse(tabs.exists && tabs.isHittable)
+        let roleDraft = app.descendants(matching: .any)["roleplay-question"].firstMatch
+        XCTAssertTrue(roleDraft.waitForExistence(timeout: 8))
+        let draftMarker = "Beacon " + UUID().uuidString.lowercased().prefix(5)
+        roleDraft.tap()
+        roleDraft.typeText(draftMarker)
+        let savedDraft = try XCTUnwrap(roleDraft.value as? String)
+        XCTAssertTrue(savedDraft.contains(draftMarker))
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        XCTAssertTrue(allHistory.waitForExistence(timeout: 8))
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(tabs.waitForExistence(timeout: 8))
+        tabs.buttons["我的"].tap()
+        XCTAssertTrue(app.buttons["退出登录"].waitForExistence(timeout: 12))
+        tabs.buttons["发现"].tap()
+        XCTAssertTrue(allHistory.waitForExistence(timeout: 12))
+        allHistory.tap()
+        XCTAssertTrue(tabs.buttons["对话"].isSelected)
+        let history = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "activity-conversation-"))
+        let originalRole = app.buttons[
+            "activity-conversation-roleplay/lighthouse-signal/empty-beacon/17ef9383-5753-4e06-a79c-50cd72f39101"]
+        let originalChat = app.buttons["activity-conversation-exploration/night-map/17ef9383-5753-4e06-a79c-50cd72f39102"]
+        XCTAssertTrue(originalRole.waitForExistence(timeout: 12))
+        XCTAssertTrue(originalChat.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["activity-filter-all"].isSelected)
+        XCTAssertEqual(history.count, 2)
+        let guesses = app.buttons["activity-guesses"]
+        XCTAssertTrue(guesses.label.contains("1 条可揭晓"))
+        XCTAssertFalse(guesses.label.contains("共"))
+        XCTAssertEqual(guesses.value as? String, "已折叠")
+        capture("对话 · 全部", app)
+
+        originalRole.tap()
+        XCTAssertTrue(roleAnswer.waitForExistence(timeout: 12))
+        XCTAssertTrue(roleDraft.waitForExistence(timeout: 8))
+        XCTAssertEqual(roleDraft.value as? String, savedDraft)
+        XCTAssertFalse(app.staticTexts["你，" + savedDraft].exists)
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+
+        let companion = app.buttons["activity-filter-exploration"]
+        XCTAssertTrue(companion.waitForExistence(timeout: 8))
+        companion.tap()
+        XCTAssertEqual(history.count, 1)
+        history.firstMatch.tap()
+        let answer = app.descendants(matching: .any)["exploration-latest-answer"].firstMatch
+        XCTAssertTrue(answer.waitForExistence(timeout: 12))
+        XCTAssertTrue(app.staticTexts["你，先读哪一张地图？"].waitForExistence(timeout: 8))
+        XCTAssertFalse(tabs.exists && tabs.isHittable)
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+
+        let roleplay = app.buttons["activity-filter-roleplay"]
+        XCTAssertTrue(roleplay.waitForExistence(timeout: 8))
+        roleplay.tap()
+        let more = app.buttons["activity-load-more"]
+        reveal(more, app)
+        more.tap()
+        let retry = app.buttons["activity-retry"]
+        reveal(retry, app)
+        retry.tap()
+        let older = app.buttons[
+            "activity-conversation-roleplay/lighthouse-signal/empty-beacon/17ef9383-5753-4e06-a79c-50cd72f39103"]
+        XCTAssertTrue(older.waitForExistence(timeout: 12))
+        XCTAssertEqual(history.count, 2)
+
+        reveal(guesses, app)
+        XCTAssertTrue(guesses.label.contains("共 1 条 · 1 条可揭晓"))
+        guesses.tap()
+        let guess = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "activity-guess-")).firstMatch
+        XCTAssertTrue(guess.waitForExistence(timeout: 8))
+        XCTAssertTrue(guess.label.contains("可揭晓"))
+        XCTAssertFalse(guess.label.contains("值夜灯在清晨亮起"))
+        capture("对话 · 我的猜想", app)
+        guess.tap()
+        let confirm = app.buttons["activity-guess-confirm"]
+        let result = app.staticTexts["值夜灯在清晨亮起。"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 12))
+        XCTAssertFalse(result.exists)
+        confirm.tap()
+        XCTAssertTrue(result.waitForExistence(timeout: 12))
+        XCTAssertTrue(tabs.waitForExistence(timeout: 8))
+        capture("确认看完后揭晓", app)
+        app.navigationBars["我的猜想"].buttons.firstMatch.tap()
+        let reviewed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS %@", "可回顾"),
+            object: guess)
+        XCTAssertEqual(XCTWaiter.wait(for: [reviewed], timeout: 12), .completed)
+        guesses.tap()
+        XCTAssertEqual(guesses.value as? String, "已折叠")
+        XCTAssertFalse(guesses.label.contains("可揭晓"))
+        tabs.buttons["书库"].tap()
+        tabs.buttons["对话"].tap()
+        XCTAssertEqual(guesses.value as? String, "已折叠")
+        capture("我的猜想 · 已回顾收起", app)
+        guesses.tap()
+        guess.tap()
+        XCTAssertTrue(result.waitForExistence(timeout: 12))
+
+        tabs.buttons["我的"].tap()
+        let logout = app.buttons["退出登录"]
+        reveal(logout, app)
+        logout.tap()
+        app.buttons["确认退出"].tap()
+        XCTAssertTrue(app.buttons["邮箱验证码登录"].waitForExistence(timeout: 12))
+        tabs.buttons["对话"].tap()
+        XCTAssertTrue(discover.waitForExistence(timeout: 8))
+        XCTAssertFalse(result.exists)
+        XCTAssertFalse(guesses.exists)
+        XCTAssertEqual(history.count, 0)
+        tabs.buttons["发现"].tap()
+        XCTAssertFalse(allHistory.exists)
+    }
+
+    @MainActor
+    func testEditorialRoleplayOpeningPrompt() async throws {
+        let env = ProcessInfo.processInfo.environment
+        guard env["FOLIO_ACTIVITY_TEST"] == "1", let site = env["FOLIO_SITE_URL"],
+              let server = URL(string: site), server.scheme == "http", server.host == "127.0.0.1" else {
+            throw XCTSkip("Run against Fixtures/activity_server.py on 127.0.0.1")
+        }
+        let opening = server.appendingPathComponent("opening").absoluteString
+        let app = XCUIApplication()
+        app.launchEnvironment["FOLIO_SITE_URL"] = opening
+        app.launch()
+
+        let tabs = app.tabBars.firstMatch
+        tabs.buttons["我的"].tap()
+        try await signIn(app, email: "ios-opening@example.invalid", mailpit: opening)
+        XCTAssertTrue(app.buttons["退出登录"].waitForExistence(timeout: 12))
+        tabs.buttons["发现"].tap()
+        let hero = app.buttons["agent-hero"]
+        reveal(hero, app)
+        hero.tap()
+        let watch = app.buttons["roleplay-confirm"]
+        XCTAssertTrue(watch.waitForExistence(timeout: 12))
+        watch.tap()
+
+        let composer = app.descendants(matching: .any)["roleplay-question"].firstMatch
+        let suggestions = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "chat-suggestion-"))
+        func choose(_ scene: String, changing: Bool = true) {
+            if changing {
+                app.buttons["对话选项"].tap()
+                app.buttons["换一幕"].tap()
+            }
+            let button = app.buttons["roleplay-scene-" + scene]
+            reveal(button, app)
+            button.tap()
+            XCTAssertTrue(composer.waitForExistence(timeout: 12))
+        }
+        func accepted(_ text: String) {
+            XCTAssertTrue(app.staticTexts["你，" + text].waitForExistence(timeout: 8))
+            let response = app.descendants(matching: .any).matching(
+                NSPredicate(format: "label CONTAINS %@", "收到完整编辑台词。")).firstMatch
+            XCTAssertTrue(response.waitForExistence(timeout: 8))
+            XCTAssertEqual(suggestions.count, 0)
+        }
+
+        choose("price", changing: false)
+        let priceLine = "价钱还没开，你怎么知道柜台后那人真想买？"
+        let price = app.buttons["chat-suggestion-" + priceLine]
+        XCTAssertTrue(price.waitForExistence(timeout: 8))
+        XCTAssertEqual(suggestions.count, 1)
+        XCTAssertEqual(price.label, priceLine)
+        capture("长句开场建议 · 发出前", app)
+        price.tap()
+        accepted(priceLine)
+
+        choose("exit")
+        let exitLine = "你刚进门就留意出口，是在替你们俩找退路吗？"
+        let exit = app.buttons["chat-suggestion-" + exitLine]
+        XCTAssertTrue(exit.waitForExistence(timeout: 8))
+        XCTAssertEqual(exit.label, exitLine)
+        exit.press(forDuration: 0.8)
+        let edit = app.buttons["填入输入框修改"]
+        XCTAssertTrue(edit.waitForExistence(timeout: 8))
+        edit.tap()
+        XCTAssertEqual(composer.value as? String, exitLine)
+        app.buttons["发送"].tap()
+        accepted(exitLine)
+
+        choose("silent")
+        XCTAssertEqual(suggestions.count, 0)
+        let editLongLine = app.buttons["roleplay-edit-opening-suggestion"]
+        XCTAssertFalse(editLongLine.exists)
+
+        choose("oversize")
+        XCTAssertEqual(suggestions.count, 0)
+        XCTAssertTrue(editLongLine.waitForExistence(timeout: 8))
+        editLongLine.tap()
+        XCTAssertEqual(composer.value as? String, String(repeating: "字", count: 1501))
+        XCTAssertFalse(app.buttons["发送"].isEnabled)
+
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        XCTAssertTrue(tabs.waitForExistence(timeout: 8))
+        tabs.buttons["我的"].tap()
+        let logout = app.buttons["退出登录"]
+        reveal(logout, app)
+        logout.tap()
+        app.buttons["确认退出"].tap()
+        XCTAssertTrue(app.buttons["邮箱验证码登录"].waitForExistence(timeout: 12))
+    }
+
+    @MainActor
+    func testRoleplayRecommendationRecoversSameEpisode() async throws {
+        let site = try roleplayEntryFixture("entry-recommendation")
+        let app = XCUIApplication()
+        app.launchEnvironment["FOLIO_SITE_URL"] = site.absoluteString
+        app.launch()
+        try await resetFixtureReader(app, site: site)
+        app.tabBars.buttons["发现"].tap()
+        let hero = app.buttons["agent-hero"]
+        reveal(hero, app)
+        hero.tap()
+        let retry = app.buttons["roleplay-retry-episode"]
+        XCTAssertTrue(retry.waitForExistence(timeout: 12))
+        XCTAssertTrue(app.staticTexts["本集的角色场景没加载出来，请重试。"].exists)
+        XCTAssertTrue(app.buttons["roleplay-view-work"].exists)
+        XCTAssertTrue(app.buttons["roleplay-back-library"].exists)
+        capture("本集场景加载失败，可重试", app)
+        retry.tap()
+        let confirm = app.buttons["roleplay-confirm"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10))
+        XCTAssertTrue(confirm.label.contains("第 2 集"))
+        XCTAssertFalse(app.buttons["roleplay-scene-signal-deck"].exists)
+        capture("更新后仍是第 2 集，先确认观看", app)
+        confirm.tap()
+        XCTAssertTrue(app.buttons["roleplay-scene-signal-deck"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["roleplay-scene-shore"].exists)
+        capture("第 2 集仍可选场景", app)
+        let recommendationState = try await roleplayEntryState(site)
+        XCTAssertEqual(recommendationState.events, ["confirm"])
+        XCTAssertEqual(recommendationState.statusCalls, 4)
+
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        app.tabBars.buttons["书库"].tap()
+        let search = app.textFields["catalog-search"]
+        XCTAssertTrue(search.waitForExistence(timeout: 8))
+        search.tap()
+        search.typeText("Beacon\n")
+        let person = app.buttons["entry-keeper"]
+        reveal(person, app)
+        person.tap()
+        let folio = app.buttons["exploration-entry"]
+        let role = app.buttons["character-roleplay-entry"]
+        XCTAssertTrue(folio.waitForExistence(timeout: 10))
+        XCTAssertTrue(folio.label.contains("和 Folio 聊聊灯塔领航员"))
+        XCTAssertTrue(role.waitForExistence(timeout: 10))
+        XCTAssertTrue(role.label.contains("和灯塔领航员说话"))
+        capture("角色详情区分 Folio 和角色对话", app)
+        role.tap()
+        XCTAssertTrue(app.buttons["roleplay-scene-signal-deck"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["roleplay-scene-shore"].exists)
+        app.buttons["roleplay-scene-signal-deck"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["roleplay-question"].firstMatch.waitForExistence(timeout: 10))
+    }
+
+    @MainActor
+    func testExactRoleplayInviteAndExpiredRecovery() async throws {
+        let site = try roleplayEntryFixture("entry-invite")
+        let app = XCUIApplication()
+        app.launchEnvironment["FOLIO_SITE_URL"] = site.absoluteString
+        app.launch()
+        try await resetFixtureReader(app, site: site)
+        app.terminate()
+        let base = "https://www.codeiy.com/work/lighthouse-signal/chapter/morning-signal"
+        let target = "&roleScene=signal-deck&roleCharacter=keeper#episode-roleplay"
+        app.launchEnvironment["FOLIO_ROLEPLAY_TEST_LINK"] = base + "?roleplay=1&latestRevision=9" + target
+        app.launch()
+        let confirm = app.buttons["roleplay-confirm"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 12))
+        let intended = app.buttons["roleplay-scene-signal-deck"]
+        let other = app.buttons["roleplay-scene-shore"]
+        XCTAssertFalse(intended.exists)
+        XCTAssertFalse(other.exists)
+        capture("共享场景先确认观看", app)
+        confirm.tap()
+        XCTAssertTrue(intended.waitForExistence(timeout: 12))
+        XCTAssertFalse(other.exists)
+        intended.tap()
+        let composer = app.descendants(matching: .any)["roleplay-question"].firstMatch
+        XCTAssertTrue(composer.waitForExistence(timeout: 12))
+        app.buttons["对话选项"].tap()
+        XCTAssertTrue(app.buttons["roleplay-share-scene"].waitForExistence(timeout: 8))
+        capture("原场景可分享精确链接", app)
+        let events = try await roleplayEntryState(site).events
+        XCTAssertEqual(events, ["confirm", "open:signal-deck"])
+        app.terminate()
+        app.launchEnvironment["FOLIO_ROLEPLAY_TEST_LINK"] = base + "?roleplay=1&latestRevision=8" + target
+        app.launch()
+        XCTAssertTrue(app.staticTexts["分享的这一幕已更新或下线。"].waitForExistence(timeout: 12))
+        XCTAssertFalse(confirm.exists)
+        XCTAssertFalse(composer.exists)
+        let reselect = app.buttons["roleplay-reselect-episode"]
+        XCTAssertTrue(reselect.exists)
+        capture("过期分享只给恢复入口", app)
+        reselect.tap()
+        XCTAssertTrue(intended.waitForExistence(timeout: 12))
+        XCTAssertTrue(other.exists)
+        capture("主动重新选同集场景", app)
+        let recoveredEvents = try await roleplayEntryState(site).events
+        XCTAssertEqual(recoveredEvents, events)
+        app.terminate()
+        app.launchEnvironment["FOLIO_SITE_URL"] = try roleplayEntryFixture("entry-withdrawn").absoluteString
+        app.launchEnvironment["FOLIO_ROLEPLAY_TEST_LINK"] = base + "?roleplay=1&latestRevision=9" + target
+        app.launch()
+        XCTAssertTrue(app.staticTexts["分享的这一幕已下线。"].waitForExistence(timeout: 12))
+        XCTAssertFalse(app.buttons["roleplay-reselect-episode"].exists)
+        XCTAssertFalse(confirm.exists)
+        XCTAssertTrue(app.buttons["roleplay-view-work"].exists)
+        capture("本集已撤回，提供阅读去向", app)
+    }
+
+    @MainActor
+    func testRoleplayGuestClaimsOriginalRoomAndRetries() async throws {
+        let site = try roleplayEntryFixture("entry-guest")
+        var reset = URLRequest(url: site.appending(path: "ios-account/fixture-reset"))
+        reset.httpMethod = "POST"
+        reset.httpBody = Data("{}".utf8)
+        _ = try await URLSession.shared.data(for: reset)
+        let app = XCUIApplication()
+        app.launchEnvironment["FOLIO_SITE_URL"] = site.absoluteString
+        app.launch()
+        try await resetFixtureReader(app, site: site, signInAfterLogout: false)
+        app.tabBars.buttons["发现"].tap()
+        let hero = app.buttons["agent-hero"]
+        reveal(hero, app)
+        hero.tap()
+        let confirm = app.buttons["roleplay-confirm"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10))
+        confirm.tap()
+        let intended = app.buttons["roleplay-scene-signal-deck"]
+        XCTAssertTrue(intended.waitForExistence(timeout: 10))
+        intended.tap()
+        let composer = app.descendants(matching: .any)["roleplay-question"].firstMatch
+        XCTAssertTrue(composer.waitForExistence(timeout: 10))
+        composer.tap()
+        composer.typeText("Keep the beacon")
+        app.buttons["发送"].tap()
+        let retry = app.buttons["重试"]
+        XCTAssertTrue(retry.waitForExistence(timeout: 10))
+        capture("断线后用原消息重试", app)
+        retry.tap()
+        let answer = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "原会话收到消息。")).firstMatch
+        XCTAssertTrue(answer.waitForExistence(timeout: 12))
+        composer.tap()
+        composer.typeText("Unsent lighthouse draft")
+        app.buttons["发送"].tap()
+        let login = app.buttons["chat-sign-in"]
+        XCTAssertTrue(login.waitForExistence(timeout: 12))
+        login.tap()
+        try await signIn(app, email: "ios-claim@example.invalid", mailpit: site.absoluteString)
+        XCTAssertTrue(answer.waitForExistence(timeout: 12))
+        let restored = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value CONTAINS %@", "Unsent lighthouse draft"), object: composer)
+        XCTAssertEqual(XCTWaiter.wait(for: [restored], timeout: 12), .completed)
+        XCTAssertFalse(app.staticTexts["你，Unsent lighthouse draft"].exists)
+        capture("登录后回到原会话和未发草稿", app)
+        let claim = try await roleplayEntryState(site)
+        XCTAssertTrue(claim.claimed)
+        XCTAssertEqual(claim.events, ["confirm", "open:signal-deck", "speak", "speak", "speak"])
+
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        try await resetFixtureReader(app, site: site, signInAfterLogout: false)
+        try await signIn(app, email: "ios-change@example.invalid", mailpit: site.absoluteString)
+        XCTAssertTrue(app.buttons["退出登录"].waitForExistence(timeout: 10))
+        app.tabBars.buttons["发现"].tap()
+        reveal(hero, app)
+        hero.tap()
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10))
+        XCTAssertFalse(answer.exists)
+        confirm.tap()
+        XCTAssertTrue(intended.waitForExistence(timeout: 10))
+        intended.tap()
+        XCTAssertTrue(composer.waitForExistence(timeout: 10))
+        XCTAssertFalse((composer.value as? String ?? "").contains("Unsent lighthouse draft"))
+        XCTAssertFalse(answer.exists)
+        capture("切换账户后原会话和草稿不串号", app)
+    }
+
+    private func roleplayEntryFixture(_ mode: String) throws -> URL {
+        let env = ProcessInfo.processInfo.environment
+        guard env["FOLIO_ACTIVITY_TEST"] == "1", let site = env["FOLIO_SITE_URL"],
+              let server = URL(string: site), server.scheme == "http", server.host == "127.0.0.1" else {
+            throw XCTSkip("Run against Fixtures/activity_server.py on 127.0.0.1")
+        }
+        return server.appending(path: mode)
+    }
+
+    @MainActor
+    private func resetFixtureReader(_ app: XCUIApplication, site: URL, signInAfterLogout: Bool = true) async throws {
+        let tabs = app.tabBars.firstMatch
+        XCTAssertTrue(tabs.waitForExistence(timeout: 8))
+        tabs.buttons["我的"].tap()
+        let logout = app.buttons["退出登录"]
+        if logout.waitForExistence(timeout: 3) {
+            reveal(logout, app)
+            logout.tap()
+            app.buttons["确认退出"].tap()
+        }
+        XCTAssertTrue(app.buttons["邮箱验证码登录"].waitForExistence(timeout: 10))
+        if signInAfterLogout {
+            try await signIn(app, email: "ios-entry@example.invalid", mailpit: site.absoluteString)
+            XCTAssertTrue(logout.waitForExistence(timeout: 10))
+        }
+    }
+
+    private struct RoleplayEntryFixtureState: Decodable {
+        let events: [String]
+        let claimed: Bool
+        let statusCalls: Int
+    }
+
+    @MainActor
+    private func roleplayEntryState(_ site: URL) async throws -> RoleplayEntryFixtureState {
+        let (data, _) = try await URLSession.shared.data(from: site.appending(path: "ios-account/fixture-state"))
+        return try JSONDecoder().decode(RoleplayEntryFixtureState.self, from: data)
+    }
+
+    @MainActor
+    func testRoleplayEpisodeCompanionKeepsRoomAndDraft() async throws {
+        let app = try await openRoleplayActionFixture()
+        let roleDraft = app.descendants(matching: .any)["roleplay-question"].firstMatch
+        let plotDraft = app.descendants(matching: .any)["exploration-question"].firstMatch
+        let original = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "我一直守在这座塔上。")).firstMatch
+        let later = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "后续剧情不应出现在这里。")).firstMatch
+        let plotReply = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "这集只出现了一盏值夜灯。")).firstMatch
+        roleDraft.tap()
+        roleDraft.typeText("bridge-note")
+        let savedRoleDraft = roleDraft.value as? String
+        XCTAssertTrue(savedRoleDraft?.contains("bridge-note") == true)
+
+        func openCompanion() {
+            app.buttons["roleplay-options"].tap()
+            let link = app.descendants(matching: .any)["roleplay-episode-companion"].firstMatch
+            XCTAssertTrue(link.waitForExistence(timeout: 5))
+            link.tap()
+        }
+        openCompanion()
+        XCTAssertTrue(plotDraft.waitForExistence(timeout: 10))
+        let watch = app.buttons["exploration-confirm-episode"].firstMatch
+        XCTAssertTrue(watch.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["发送"].isEnabled)
+        XCTAssertFalse((plotDraft.value as? String ?? "").contains("bridge-note"))
+        XCTAssertFalse(later.exists)
+        XCTAssertFalse(original.exists)
+        watch.tap()
+        let scope = app.descendants(matching: .any)["exploration-scope"].firstMatch
+        let scoped = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS %@", "第 1 集"), object: scope)
+        XCTAssertEqual(XCTWaiter.wait(for: [scoped], timeout: 10), .completed)
+        capture("从角色房间切到本集剧情陪聊", app)
+
+        plotDraft.tap()
+        plotDraft.typeText("What was shown in this episode?")
+        app.buttons["发送"].tap()
+        XCTAssertTrue(plotReply.waitForExistence(timeout: 10))
+        XCTAssertFalse(later.exists)
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        XCTAssertTrue(original.waitForExistence(timeout: 10))
+        XCTAssertEqual(roleDraft.value as? String, savedRoleDraft)
+
+        openCompanion()
+        XCTAssertTrue(plotReply.waitForExistence(timeout: 10))
+        XCTAssertFalse(later.exists)
+        XCTAssertFalse(original.exists)
+
+        let unsafe = "same chapter spoiler fixture"
+        plotDraft.tap()
+        plotDraft.typeText(unsafe)
+        app.buttons["发送"].tap()
+        XCTAssertTrue(app.staticTexts["本集对话已经变化，可以重新发送。"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.staticTexts["同一集的越界历史不应出现。"].exists)
+        XCTAssertEqual(plotDraft.value as? String, unsafe)
+        plotDraft.tap()
+        plotDraft.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: unsafe.count))
+        plotDraft.typeText("A safe new question")
+        app.buttons["发送"].tap()
+        XCTAssertTrue(plotReply.waitForExistence(timeout: 10))
+    }
+
+    @MainActor
+    func testRoleplayRerollRetriesWithoutReplacingUntilSuccess() async throws {
+        let app = try await openRoleplayActionFixture()
+        let draft = app.descendants(matching: .any)["roleplay-question"].firstMatch
+        let old = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "我一直守在这座塔上。")).firstMatch
+        let new = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "我守到晨班来接。")).firstMatch
+        let earlier = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "只看得见海面。")).firstMatch
+        let draftMarker = String(Int.random(in: 10_000_000...99_999_999))
+        draft.tap()
+        draft.typeText(draftMarker)
+        let enteredDraft = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value CONTAINS %@", draftMarker), object: draft)
+        XCTAssertEqual(XCTWaiter.wait(for: [enteredDraft], timeout: 5), .completed)
+        let savedDraft = try XCTUnwrap(draft.value as? String)
+        app.buttons["roleplay-options"].tap()
+        let replacement = app.descendants(matching: .any)["roleplay-reroll"].firstMatch
+        XCTAssertTrue(replacement.waitForExistence(timeout: 5))
+        replacement.tap()
+        let dialog = app.alerts["换个说法？"].firstMatch
+        XCTAssertTrue(dialog.waitForExistence(timeout: 5))
+        XCTAssertTrue(dialog.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "按一次正常发言计费")).firstMatch.exists)
+        dialog.buttons["取消"].firstMatch.tap()
+        XCTAssertTrue(old.exists)
+        XCTAssertFalse(new.exists)
+
+        reveal(old, app)
+        old.press(forDuration: 1)
+        let copy = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "复制")).firstMatch
+        let inlineReplacement = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "换个说法")).firstMatch
+        XCTAssertTrue(copy.waitForExistence(timeout: 5), "Long-press should open the reply menu.")
+        XCTAssertTrue(inlineReplacement.waitForExistence(timeout: 5), "The latest reply menu should offer a replacement.")
+        inlineReplacement.tap()
+        XCTAssertTrue(dialog.waitForExistence(timeout: 5))
+        let confirm = dialog.buttons["roleplay-confirm-reroll"].firstMatch
+        let confirmReady = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "hittable == true AND enabled == true"), object: confirm)
+        XCTAssertEqual(XCTWaiter.wait(for: [confirmReady], timeout: 5), .completed)
+        confirm.tap()
+        let retry = app.buttons["roleplay-retry-reroll"].firstMatch
+        reveal(retry, app)
+        XCTAssertTrue(retry.isEnabled)
+        XCTAssertTrue(old.exists)
+        XCTAssertFalse(new.exists)
+        XCTAssertEqual(draft.value as? String, savedDraft)
+        capture("换句未成功时保留原回复", app)
+        retry.tap()
+        XCTAssertTrue(new.waitForExistence(timeout: 10))
+        XCTAssertFalse(old.exists)
+        XCTAssertTrue(earlier.exists)
+        XCTAssertEqual(draft.value as? String, savedDraft)
+        XCTAssertEqual(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "塔上还有人吗？")).count, 1)
+        capture("换句成功后只保留新回复", app)
+        app.buttons["roleplay-options"].tap()
+        XCTAssertFalse(replacement.exists)
+    }
+
+    @MainActor
+    private func openRoleplayActionFixture() async throws -> XCUIApplication {
+        let env = ProcessInfo.processInfo.environment
+        guard env["FOLIO_ACTIVITY_TEST"] == "1", let site = env["FOLIO_SITE_URL"],
+              let server = URL(string: site), server.scheme == "http", server.host == "127.0.0.1" else {
+            throw XCTSkip("Run against Fixtures/activity_server.py on 127.0.0.1")
+        }
+        let app = XCUIApplication()
+        app.launchEnvironment["FOLIO_SITE_URL"] = server.appending(path: "reroll").absoluteString
+        app.launch()
+        let tabs = app.tabBars.firstMatch
+        XCTAssertTrue(tabs.waitForExistence(timeout: 10))
+        tabs.buttons["我的"].tap()
+        let logout = app.buttons["退出登录"]
+        if logout.waitForExistence(timeout: 3) {
+            reveal(logout, app)
+            logout.tap()
+            app.buttons["确认退出"].tap()
+        }
+        XCTAssertTrue(app.buttons["邮箱验证码登录"].waitForExistence(timeout: 10))
+        try await signIn(app, email: "ios-reroll@example.invalid", mailpit: site)
+        XCTAssertTrue(logout.waitForExistence(timeout: 10))
+        tabs.buttons["对话"].tap()
+        let role = app.buttons["activity-conversation-roleplay/lighthouse-signal/empty-beacon/17ef9383-5753-4e06-a79c-50cd72f39101"]
+        XCTAssertTrue(role.waitForExistence(timeout: 10))
+        role.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["roleplay-question"].firstMatch.waitForExistence(timeout: 10))
+        return app
+    }
+
+    @MainActor
     func testCatalogChatComposer() throws {
         let app = XCUIApplication()
         if let site = ProcessInfo.processInfo.environment["FOLIO_SITE_URL"] {
             app.launchEnvironment["FOLIO_SITE_URL"] = site
         }
         app.launch()
-        app.tabBars.buttons["作品"].tap()
+        app.tabBars.buttons["书库"].tap()
         let work = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "world-")).firstMatch
         guard work.waitForExistence(timeout: 20) else { return XCTFail("作品列表未加载") }
         work.tap()
@@ -86,7 +743,7 @@ final class ReadingTests: XCTestCase {
             app.launchEnvironment["FOLIO_SITE_URL"] = site
         }
         app.launch()
-        app.tabBars.buttons["作品"].tap()
+        app.tabBars.buttons["书库"].tap()
         let world = app.buttons["world-cowboy-bebop-tv"]
         reveal(world, app)
         world.tap()
@@ -120,7 +777,7 @@ final class ReadingTests: XCTestCase {
         app.launch()
 
         let tabs = app.tabBars.firstMatch
-        XCTAssertEqual(tabs.buttons.allElementsBoundByIndex.map(\.label), ["发现", "作品", "角色", "故事", "我的"])
+        XCTAssertEqual(tabs.buttons.allElementsBoundByIndex.map(\.label), ["发现", "书库", "对话", "我的"])
         let brand = app.descendants(matching: .any)["folio-brand"].firstMatch
         XCTAssertTrue(brand.waitForExistence(timeout: 12))
         XCTAssertTrue(brand.label.contains("Folio 时光"))
@@ -146,7 +803,7 @@ final class ReadingTests: XCTestCase {
         XCTAssertTrue(tabs.waitForExistence(timeout: 8))
         XCTAssertTrue(tabs.buttons["发现"].isSelected)
 
-        tabs.buttons["作品"].tap()
+        tabs.buttons["书库"].tap()
         let search = app.textFields["catalog-search"]
         XCTAssertTrue(search.waitForExistence(timeout: 12))
         XCTAssertTrue(app.buttons["world-tidepost"].waitForExistence(timeout: 8))
@@ -217,8 +874,9 @@ final class ReadingTests: XCTestCase {
             XCTAssertTrue(keyboard.waitForNonExistence(timeout: 4), "离开搜索结果前应收起键盘")
         }
 
-        tabs.buttons["角色"].tap()
-        XCTAssertTrue(app.navigationBars["角色图鉴"].waitForExistence(timeout: 8))
+        tabs.buttons["书库"].tap()
+        XCTAssertTrue(app.navigationBars["书库"].waitForExistence(timeout: 8))
+        app.buttons["library-section-cast"].tap()
         guard filterByWork("星际牛仔") else { return }
         let spike = app.buttons["entry-spike"]
         XCTAssertTrue(spike.waitForExistence(timeout: 8))
@@ -234,8 +892,19 @@ final class ReadingTests: XCTestCase {
         let person = app.navigationBars["斯派克"]
         XCTAssertTrue(person.waitForExistence(timeout: 12))
 
-        tabs.buttons["故事"].tap()
-        XCTAssertTrue(app.navigationBars["故事书库"].waitForExistence(timeout: 8))
+        tabs.buttons["对话"].tap()
+        XCTAssertTrue(app.navigationBars["对话"].waitForExistence(timeout: 8))
+        app.buttons["activity-filter-roleplay"].tap()
+        tabs.buttons["书库"].tap()
+        XCTAssertTrue(person.waitForExistence(timeout: 8))
+        person.buttons.firstMatch.tap()
+        XCTAssertTrue(spike.waitForExistence(timeout: 8))
+        XCTAssertEqual(search.value as? String, "Bebop")
+        XCTAssertFalse(app.buttons["entry-asimov"].exists)
+        app.buttons["清除搜索"].tap()
+        dismissSearchKeyboard()
+
+        app.buttons["library-section-stories"].tap()
         guard filterByWork("潮汐邮局") else { return }
         let ferry = app.buttons["entry-last-ferry"]
         XCTAssertTrue(ferry.waitForExistence(timeout: 8))
@@ -244,7 +913,7 @@ final class ReadingTests: XCTestCase {
 
         search.tap()
         search.typeText("Asteroid")
-        let noMatches = app.staticTexts["没找到匹配的章节，试试换个关键词。"]
+        let noMatches = app.staticTexts["没找到匹配的作品、角色或章节，试试换个关键词。"]
         XCTAssertTrue(noMatches.waitForExistence(timeout: 8))
         XCTAssertFalse(ferry.exists)
         app.buttons["清除搜索"].tap()
@@ -254,14 +923,9 @@ final class ReadingTests: XCTestCase {
         let chapter = app.navigationBars["末班渡船"]
         XCTAssertTrue(chapter.waitForExistence(timeout: 12))
 
-        tabs.buttons["角色"].tap()
-        XCTAssertTrue(person.waitForExistence(timeout: 8))
-        person.buttons.firstMatch.tap()
-        XCTAssertTrue(spike.waitForExistence(timeout: 8))
-        XCTAssertEqual(search.value as? String, "Bebop")
-        XCTAssertFalse(app.buttons["entry-asimov"].exists)
-
-        tabs.buttons["故事"].tap()
+        tabs.buttons["对话"].tap()
+        XCTAssertTrue(app.buttons["activity-filter-roleplay"].isSelected)
+        tabs.buttons["书库"].tap()
         XCTAssertTrue(chapter.waitForExistence(timeout: 8))
         chapter.buttons.firstMatch.tap()
         XCTAssertTrue(ferry.waitForExistence(timeout: 8))
@@ -279,7 +943,7 @@ final class ReadingTests: XCTestCase {
         app.launch()
 
         func openWorld() {
-            app.tabBars.buttons["作品"].tap()
+            app.tabBars.buttons["书库"].tap()
             let world = app.buttons["world-cowboy-bebop-tv"]
             reveal(world, app)
             world.tap()
@@ -352,7 +1016,7 @@ final class ReadingTests: XCTestCase {
         XCTAssertTrue(app.buttons["邮箱验证码登录"].waitForExistence(timeout: 12))
         try await signIn(app, email: email, mailpit: mailpit)
         XCTAssertTrue(app.buttons["退出登录"].waitForExistence(timeout: 15))
-        app.tabBars.buttons["作品"].tap()
+        app.tabBars.buttons["书库"].tap()
         XCTAssertTrue(scenePage.waitForExistence(timeout: 12))
         openHistory()
         XCTAssertTrue(composer.waitForExistence(timeout: 12))
@@ -402,7 +1066,9 @@ final class ReadingTests: XCTestCase {
             let hero = app.buttons["agent-hero"]
             XCTAssertTrue(hero.waitForExistence(timeout: 12))
             let companion = app.buttons["episode-companion"]
-            (companion.exists ? companion : hero).tap()
+            let entry = companion.exists ? companion : hero
+            reveal(entry, app)
+            entry.tap()
             XCTAssertTrue(composer.waitForExistence(timeout: 8))
             XCTAssertFalse(app.staticTexts["exploration-login"].exists)
         }
@@ -515,8 +1181,9 @@ final class ReadingTests: XCTestCase {
         XCTAssertFalse(app.buttons["chat-sign-in"].exists)
         capture("游客和角色对话", app)
         app.navigationBars.firstMatch.buttons.firstMatch.tap()
-        XCTAssertTrue(app.buttons["agent-hero"].waitForExistence(timeout: 8))
-        app.buttons["agent-hero"].tap()
+        let hero = app.buttons["agent-hero"]
+        reveal(hero, app)
+        hero.tap()
         XCTAssertTrue(composer.waitForExistence(timeout: 10))
         XCTAssertFalse(confirm.exists)
         XCTAssertTrue(message.waitForExistence(timeout: 8))

@@ -13,7 +13,7 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
     optimizeDeps: { noDiscovery: true },
   })
   t.after(() => vite.close())
-  const { WorkPage, ScenePage } = await vite.ssrLoadModule('/src/features/worlds/pages.tsx')
+  const { ChapterPage, PersonPage, WorkPage, ScenePage } = await vite.ssrLoadModule('/src/features/worlds/pages.tsx')
   const { AnswerProcess, explorationProgressLabel } = await vite.ssrLoadModule('/src/features/worlds/answer-process.tsx')
   const activeTurn = {
     id: 'public-turn', question: '故事背景是怎样的？', chapter: '', scene: '', status: 'running', answer: '', cards: [],
@@ -50,6 +50,16 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
   assert.match(detail, /class="[^"]*\bchat-dot-matrix\b/)
   assert.match(detail, /class="foot-inner"/)
   assert.match(detail, /class="foot-links"/)
+  const profile = renderToStaticMarkup(createElement(PersonPage, {
+    work, character: { slug: 'sister', name: '姐姐', role: '配角', href: work.href + '/character/sister' }, appearances: [chapter],
+  }))
+  assert.match(profile, /href="#exploration">和 Folio 聊聊姐姐/)
+  assert.doesNotMatch(profile, /和姐姐说话/)
+  const chapterPage = renderToStaticMarkup(createElement(ChapterPage, {
+    work, chapter, scenes: [], attribution: [], blocks: [],
+  }))
+  assert.match(chapterPage, /href="#exploration">和 Folio 聊剧情/)
+  assert.match(chapterPage, /\?roleplay=1#episode-roleplay">找角色/)
 
   const { DiscoverHome } = await vite.ssrLoadModule('/src/features/worlds/discover-pages.tsx')
   const { ChatComposer } = await vite.ssrLoadModule('/src/features/worlds/chat-composer.tsx')
@@ -69,14 +79,6 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
   assert.match(home, /class="foot-inner"/)
   assert.match(home, /class="foot-brand"/)
   assert.match(home, /class="foot-links"/)
-
-  const latestHome = renderToStaticMarkup(createElement(DiscoverHome, {
-    page: { featured: [], total: 1, covers: [], portraits: [], stories: [], scenes: [],
-      latest: [{ work: 'example-tv', workName: '作品名称', chapter: 'ninth', episode: 9, revision: 42 }],
-      openingChapters: { 'example-tv': 'opening' } },
-  }))
-  assert.match(latestHome, /class="folio-agent-action" href="\/work\/example-tv\?explore=1&amp;chapter=opening"/)
-  assert.doesNotMatch(latestHome, /roleplay=1|latestRevision=/)
 
   const emptyHome = renderToStaticMarkup(createElement(DiscoverHome, {
     page: { featured: [], total: 0, covers: [], portraits: [], stories: [], scenes: [] },

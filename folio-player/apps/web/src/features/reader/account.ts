@@ -145,6 +145,9 @@ export async function request(
     body: data === undefined ? undefined : JSON.stringify(data),
     keepalive,
     signal,
+  }).catch(error => {
+    if (signal?.aborted) throw error
+    throw new ReaderRequestError('连接中断，请重试。', 0)
   })
   if (!response.ok) {
     const result = await response.json().catch(() => ({}))

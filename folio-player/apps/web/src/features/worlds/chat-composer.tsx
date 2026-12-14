@@ -16,6 +16,7 @@ export type ComposerControls = {
   error: string
   creditsExhausted?: boolean
   loginHref?: string
+  recoveryHref?: string
   retrySend: () => void
   edit: () => void
   reconnect: () => void
@@ -261,7 +262,8 @@ export function ChatComposer({ controls, send, label, placeholder, compactPlaceh
           <div className="chat-notice" role="status">
             <span>{error}</span>
             <span className="chat-notice-actions">
-              {controls.loginHref ? <a href={controls.loginHref}>登录继续聊</a> : controls.creditsExhausted ? <a href="/me#membership">升级账号</a> : mode === 'retry' ? (
+              {controls.loginHref && <a href={controls.loginHref}>登录继续聊</a>}
+              {controls.recoveryHref ? <a href={controls.recoveryHref}>回到剧情问答</a> : controls.loginHref ? null : controls.creditsExhausted ? <a href="/me#membership">升级账号</a> : mode === 'retry' ? (
                 <>
                   <button type="button" onClick={retrySend}>重新发送</button>
                   <button
@@ -289,7 +291,7 @@ export function ChatComposer({ controls, send, label, placeholder, compactPlaceh
             rows={1}
             maxLength={questionLimit}
             value={mode === 'sending' ? '' : draft}
-            readOnly={mode === 'sending' || mode === 'retry'}
+            readOnly={mode === 'sending' || mode === 'retry' || Boolean(controls.recoveryHref)}
             onChange={(event) => {
               const next = event.target.value
               setDraft(next)

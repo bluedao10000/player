@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"slices"
 	"strings"
 	"time"
 
@@ -46,6 +47,13 @@ type roleplaySession struct {
 	Evidence        []roleplay.Evidence   `json:"evidence,omitempty"`
 	Predictions     []roleplay.Prediction `json:"predictions,omitempty"`
 	RevisionChanged bool                  `json:"revisionChanged"`
+	RerollAvailable bool                  `json:"rerollAvailable,omitempty"`
+}
+
+type roleplayTurnRequest struct {
+	roleplay.Input
+	Locale   json.RawMessage `json:"locale,omitempty"`
+	TargetID string          `json:"targetId,omitempty"`
 }
 
 type roleplayEpisode struct {
@@ -169,6 +177,10 @@ func roleplayFailure(c *gin.Context, err error) {
 		status, code, message = http.StatusConflict, "revision_changed", "这个场景已有调整。请返回本集选择场景。"
 	case errors.Is(err, roleplay.ErrPaused):
 		status, code, message = http.StatusConflict, "paused", "请先选择继续角色对话。"
+	case errors.Is(err, roleplay.ErrRerollUnavailable):
+		status, code, message = http.StatusConflict, "reroll_unavailable", "这条回复已无法重刷。"
+	case errors.Is(err, roleplay.ErrRerollSameReply):
+		status, code, message = http.StatusServiceUnavailable, "reroll_same_reply", "这次生成了同样的回复，可以再试一次。"
 	case errors.Is(err, errTurnConflict), errors.Is(err, errRoleplayBusy):
 		status, code, message = http.StatusConflict, "turn_in_progress", "正在处理这段对话，请稍后再试。"
 	case errors.Is(err, readerquota.ErrCreditsExhausted):
@@ -189,13 +201,24 @@ func (p roleplayScope) publicStatus(publication roleplay.Publication) string {
 }
 
 func (s service) roleplayStatus(c *gin.Context) {
+	characters, scoped := c.GetQueryArray("character")
+	if scoped && (len(characters) != 1 || !roleplay.ValidSlug(characters[0])) {
+		roleplayFailure(c, roleplay.ErrInvalidTurn)
+		return
+	}
 	scope := characterScope(c)
 	publication, err := scope.readerPublication(c.Request.Context(), s.db)
 	if err != nil {
 		roleplayFailure(c, err)
 		return
 	}
-	status := gin.H{"episode": publication.Episode, "status": scope.publicStatus(publication), "revision": publication.Revision}
+	airing := scope.publicStatus(publication)
+	status := gin.H{"episode": publication.Episode, "status": airing, "revision": publication.Revision}
+	if scoped {
+		status["characterAvailable"] = airing == "aired" && slices.ContainsFunc(publication.Scenes, func(scene roleplay.Scene) bool {
+			return roleplay.ValidSlug(scene.ID) && scene.Character == characters[0]
+		})
+	}
 	if publication.Title != "" {
 		status["title"] = publication.Title
 	}
@@ -232,6 +255,9 @@ func (s service) respondRoleplayEpisode(c *gin.Context, scope roleplayScope, pub
 		}
 		editorial := publication.ReaderEditorial()
 		editorial.Followups = scope.visibleFollowups(editorial.Followups)
+		if c.Request.Method == http.MethodGet && c.Query("history") == "1" {
+			editorial.Followups = nil
+		}
 		if rememberFollowups && !c.GetBool("guest") && nativeProgressSite(c) && len(editorial.Followups) > 0 {
 			err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
 				if _, err := tx.Exec(ctx, q.LockEpisodeProgress, scope.reader, scope.work); err != nil {
@@ -269,9 +295,10 @@ func (s service) respondRoleplayEpisode(c *gin.Context, scope roleplayScope, pub
 
 func (s service) confirmRoleplayWatch(c *gin.Context) {
 	var input struct {
-		Watched bool `json:"watched"`
+		Watched          bool   `json:"watched"`
+		ExpectedRevision *int64 `json:"expectedRevision"`
 	}
-	if c.ShouldBindJSON(&input) != nil || !input.Watched {
+	if c.ShouldBindJSON(&input) != nil || !input.Watched || !validExpectedRoleplayRevision(input.ExpectedRevision) {
 		roleplayFailure(c, roleplay.ErrInvalidTurn)
 		return
 	}
@@ -288,6 +315,9 @@ func (s service) confirmRoleplayWatch(c *gin.Context) {
 		publication, err = scope.readerPublication(ctx, tx)
 		if err != nil {
 			return err
+		}
+		if input.ExpectedRevision != nil && publication.Revision != *input.ExpectedRevision {
+			return errRoleplayRevision
 		}
 		if !publication.Aired(scope.region, time.Now()) {
 			return roleplay.ErrPublicationUnavailable
@@ -308,30 +338,44 @@ func (s service) confirmRoleplayWatch(c *gin.Context) {
 	s.respondRoleplayEpisode(c, scope, publication, false)
 }
 
+func validExpectedRoleplayRevision(revision *int64) bool {
+	return revision == nil || (*revision > 0 && *revision <= (1<<53)-1)
+}
+
 func (s service) createRoleplaySession(c *gin.Context) {
 	var input struct {
-		ID             string `json:"id"`
-		Scene          string `json:"scene"`
-		ReaderIdentity string `json:"readerIdentity"`
+		ID                string `json:"id"`
+		Scene             string `json:"scene"`
+		ReaderIdentity    string `json:"readerIdentity"`
+		ExpectedRevision  *int64 `json:"expectedRevision"`
+		ExpectedCharacter string `json:"expectedCharacter"`
 	}
-	if c.ShouldBindJSON(&input) != nil || !uuid4.MatchString(input.ID) || !roleplay.ValidSlug(input.Scene) {
+	if c.ShouldBindJSON(&input) != nil || !uuid4.MatchString(input.ID) || !roleplay.ValidSlug(input.Scene) ||
+		!validExpectedRoleplayRevision(input.ExpectedRevision) ||
+		(input.ExpectedCharacter != "" && !roleplay.ValidSlug(input.ExpectedCharacter)) {
 		roleplayFailure(c, roleplay.ErrInvalidTurn)
 		return
 	}
 	ctx, scope := c.Request.Context(), characterScope(c)
-	publication, err := scope.readerPublication(ctx, s.db)
-	if err != nil {
-		roleplayFailure(c, err)
-		return
-	}
-	scene, found := publication.Scene(input.Scene)
-	if !publication.Aired(scope.region, time.Now()) || !found || scene.ReaderIdentity != input.ReaderIdentity {
-		roleplayFailure(c, roleplay.ErrPublicationUnavailable)
-		return
-	}
 	args := append(scope.args(), input.ID)
 	var session roleplaySession
-	err = pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
+	var publication roleplay.Publication
+	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
+		var err error
+		publication, err = scope.readerPublication(ctx, tx)
+		if err != nil {
+			return err
+		}
+		if input.ExpectedRevision != nil && publication.Revision != *input.ExpectedRevision {
+			return errRoleplayRevision
+		}
+		scene, found := publication.Scene(input.Scene)
+		if input.ExpectedCharacter != "" && (!found || scene.Character != input.ExpectedCharacter) {
+			return errRoleplayRevision
+		}
+		if !publication.Aired(scope.region, time.Now()) || !found || scene.ReaderIdentity != input.ReaderIdentity {
+			return roleplay.ErrPublicationUnavailable
+		}
 		var watched bool
 		if err := tx.QueryRow(ctx, q.CheckEpisodeWatched, scope.args()...).Scan(&watched); err != nil {
 			return err
@@ -367,6 +411,7 @@ func (s *roleplaySession) present(scope roleplayScope, publication roleplay.Publ
 	}
 	entry := scene.Entry()
 	s.Entry, s.Opening = &entry, scene.Opening
+	s.RerollAvailable = scope.region == "cn" && uuid4.MatchString(s.State.RerollTarget())
 	// These anchors are already scoped to this watched, current publication.
 	// A read-only aside must not pause the session or add a verification turn.
 	s.Evidence = publication.ReaderEvidence(scene.Evidence)
@@ -382,6 +427,21 @@ func (s service) readRoleplaySession(c *gin.Context) {
 		roleplayFailure(c, roleplay.ErrInvalidTurn)
 		return
 	}
+	history := c.Query("history") == "1"
+	if history {
+		if !privateProgressReader(c) {
+			return
+		}
+		var watched bool
+		if err := s.db.QueryRow(ctx, q.CheckEpisodeWatched, scope.args()...).Scan(&watched); err != nil {
+			roleplayFailure(c, err)
+			return
+		}
+		if !watched {
+			roleplayFailure(c, errRoleplayUnwatched)
+			return
+		}
+	}
 	err := s.db.QueryRow(ctx, q.FindRoleplaySession, append(scope.args(), session.ID)...).Scan(&session.Scene, &session.Revision, &session.State)
 	if err != nil {
 		roleplayFailure(c, err)
@@ -393,23 +453,28 @@ func (s service) readRoleplaySession(c *gin.Context) {
 		return
 	}
 	session.present(scope, publication)
+	if history && session.RevisionChanged {
+		roleplayFailure(c, errRoleplayRevision)
+		return
+	}
 	c.JSON(http.StatusOK, session)
 }
 
 func (s service) writeRoleplayTurn(c *gin.Context) {
 	session := roleplaySession{ID: c.Param("session")}
-	var input struct {
-		roleplay.Input
-		Locale json.RawMessage `json:"locale,omitempty"`
-	}
+	var input roleplayTurnRequest
 	if c.ShouldBindJSON(&input) != nil || !uuid4.MatchString(session.ID) || !uuid4.MatchString(input.ID) {
 		roleplayFailure(c, roleplay.ErrInvalidTurn)
 		return
 	}
 	input.Text = strings.TrimSpace(input.Text)
 	locale := explorationResponseLocale(input.Locale)
-	if input.Validate() != nil || locale == "" {
+	reroll := input.Action == roleplay.Reroll
+	if locale == "" || !input.valid() {
 		roleplayFailure(c, roleplay.ErrInvalidTurn)
+		return
+	}
+	if reroll && !privateProgressReader(c) {
 		return
 	}
 	ctx, cancel := context.WithTimeout(c.Request.Context(), 35*time.Second)
@@ -430,6 +495,15 @@ func (s service) writeRoleplayTurn(c *gin.Context) {
 		if _, err := tx.Exec(ctx, q.LockReader, scope.reader); err != nil {
 			return err
 		}
+		if reroll {
+			var watched bool
+			if err := tx.QueryRow(ctx, q.CheckEpisodeWatched, scope.args()...).Scan(&watched); err != nil {
+				return err
+			}
+			if !watched {
+				return errRoleplayUnwatched
+			}
+		}
 		args := append(scope.args(), session.ID)
 		if err := tx.QueryRow(ctx, q.LockRoleplaySession, args...).Scan(&session.Scene, &session.Revision, &session.State); err != nil {
 			return err
@@ -443,12 +517,18 @@ func (s service) writeRoleplayTurn(c *gin.Context) {
 		if session.Revision != publication.Revision || !found || !publication.Aired(scope.region, time.Now()) {
 			return errRoleplayRevision
 		}
-		for _, turn := range session.State.Turns {
-			if turn.ID == input.ID {
-				if turn.Input != input.Input || turn.Locale != locale {
-					return errTurnConflict
-				}
-				return nil
+		if replayed, err := input.replay(session.State, locale); replayed || err != nil {
+			return err
+		}
+		if reroll {
+			if session.State.RerollTarget() != input.TargetID {
+				return roleplay.ErrRerollUnavailable
+			}
+			select {
+			case roleplaySlots <- struct{}{}:
+				defer func() { <-roleplaySlots }()
+			default:
+				return errRoleplayBusy
 			}
 		}
 		if input.Recommended && scene.Prompt != input.Text {
@@ -456,7 +536,7 @@ func (s service) writeRoleplayTurn(c *gin.Context) {
 		}
 		var model roleplay.Model
 		var period time.Time
-		if intent == roleplay.Speak && session.State.Mode == roleplay.Acting {
+		if reroll || (intent == roleplay.Speak && session.State.Mode == roleplay.Acting) {
 			if c.GetBool("guest") {
 				if err := readerquota.CheckGuestTurn(ctx, tx, scope.reader); err != nil {
 					return err
@@ -484,7 +564,12 @@ func (s service) writeRoleplayTurn(c *gin.Context) {
 			}
 			model = streamRoleplay(provider)
 		}
-		next, err := roleplay.Turn(ctx, model, scene, session.State, input.Input, locale)
+		var next roleplay.State
+		if reroll {
+			next, err = roleplay.RerollReply(ctx, model, scene, session.State, input.TargetID, input.ID)
+		} else {
+			next, err = roleplay.Turn(ctx, model, scene, session.State, input.Input, locale)
+		}
 		if err != nil {
 			return err
 		}
@@ -492,7 +577,7 @@ func (s service) writeRoleplayTurn(c *gin.Context) {
 		if err != nil {
 			return err
 		}
-		if latest.Revision != session.Revision || !latest.Aired(scope.region, time.Now()) {
+		if _, found := latest.Scene(session.Scene); latest.Revision != session.Revision || !found || !latest.Aired(scope.region, time.Now()) {
 			return errRoleplayRevision
 		}
 		session.State = next
@@ -510,6 +595,34 @@ func (s service) writeRoleplayTurn(c *gin.Context) {
 	}
 	session.present(scope, publication)
 	c.JSON(http.StatusOK, session)
+}
+
+func (r roleplayTurnRequest) valid() bool {
+	if r.Action == roleplay.Reroll {
+		return uuid4.MatchString(r.TargetID) && r.TargetID != r.ID && r.Text == "" && !r.Recommended
+	}
+	return r.TargetID == "" && r.Validate() == nil
+}
+
+func (r roleplayTurnRequest) replay(state roleplay.State, locale string) (bool, error) {
+	for _, turn := range state.Turns {
+		if r.Action == roleplay.Reroll {
+			if turn.RerollID == r.ID && turn.ID == r.TargetID {
+				return true, nil
+			}
+			if turn.RerollID == r.ID || turn.ID == r.ID {
+				return false, roleplay.ErrRerollUnavailable
+			}
+			continue
+		}
+		if turn.ID == r.ID && turn.Input == r.Input && turn.Locale == locale {
+			return true, nil
+		}
+		if turn.ID == r.ID || turn.RerollID == r.ID {
+			return false, errTurnConflict
+		}
+	}
+	return false, nil
 }
 
 func streamRoleplay(provider aiprovider.Client) roleplay.ModelFunc {

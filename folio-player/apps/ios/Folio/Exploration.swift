@@ -11,10 +11,29 @@ struct ExplorationContext: Hashable {
   // A discovery recommendation is a destination, never proof of having read it.
   var recommendedEpisode: Int?
   var earlierOnly = false
+  var strictSession = false
+  var episodeCompanionOnly = false
 
-  var draftKey: String { [path, chapter, scene, person ?? "", session ?? "", earlierOnly ? "prior" : ""].joined(separator: "/") }
+  static func episodeCompanion(work: String, title: String, edition: String, chapter: String, episode: Int) -> Self {
+    Self(work: work, title: title, edition: edition, chapter: chapter,
+      recommendedEpisode: episode, episodeCompanionOnly: true)
+  }
+
+  var draftKey: String {
+    let key = [path, chapter, scene, person ?? "", session ?? "", earlierOnly ? "prior" : ""].joined(separator: "/")
+    return episodeCompanionOnly ? key + "/episode-companion" : key
+  }
+
+  func confirmsEpisode(_ current: RoleplayEpisode) -> Bool {
+    current.status == "aired" && current.watched == true && current.episode == recommendedEpisode
+  }
+
+  func ownsCompanionScope(chapter: String, scene: String, contextKind: String?, allowSpoilers: Bool = false) -> Bool {
+    chapter == self.chapter && scene.isEmpty && contextKind == "chapter" && !allowSpoilers
+  }
 
   func focus(confirmed: Bool, previous: String, previousScene: String) -> (chapter: String, scene: String) {
+    if episodeCompanionOnly { return confirmed ? (chapter, "") : ("", "") }
     if recommendedEpisode != nil && (!confirmed || earlierOnly) {
       return previous == chapter ? ("", "") : (previous, previousScene)
     }
@@ -163,11 +182,12 @@ struct ExplorationTurn: Decodable, Identifiable {
   let cards: [ExplorationCard]
   let followUps: [String]
   let contextKind: String?
+  let allowSpoilers: Bool
   let canRetry: Bool
   fileprivate let media: [ExplorationMedia]
 
   private enum CodingKeys: String, CodingKey {
-    case id, question, answer, chapter, scene, status, cards, contextKind, media, followUps, streamAttempt, errorCode
+    case id, question, answer, chapter, scene, status, cards, contextKind, allowSpoilers, media, followUps, streamAttempt, errorCode
   }
 
   init(from decoder: Decoder) throws {
@@ -178,6 +198,7 @@ struct ExplorationTurn: Decodable, Identifiable {
     chapter = try box.decode(String.self, forKey: .chapter)
     scene = try box.decode(String.self, forKey: .scene)
     status = try box.decode(Status.self, forKey: .status)
+    allowSpoilers = try box.decodeIfPresent(Bool.self, forKey: .allowSpoilers) ?? false
     let attempt = try box.decodeIfPresent(Int.self, forKey: .streamAttempt)
     let code = try box.decodeIfPresent(String.self, forKey: .errorCode)
     canRetry = status == .failed && (attempt ?? 1) < 2 && code != "unsafe_output" && code != "scope_changed"
@@ -202,18 +223,28 @@ enum ExplorationRestore {
   // session, including after a lost response. Never retry it in another chat.
   @MainActor
   static func load(session: String?, savingPosition: Bool, pendingQuestion: Bool,
+    strictSession: Bool = false,
     request: (String?) async throws -> Data
   ) async throws -> Data {
+    if strictSession && (session ?? "").isEmpty { throw unavailable }
     do {
       return try await request(session)
     } catch AccountError.response(404, let code, let message) {
       let oldServer = code == nil && !savingPosition
-      guard !pendingQuestion, (session != nil && code == "session_unavailable") || oldServer else {
+      guard !strictSession, !pendingQuestion, (session != nil && code == "session_unavailable") || oldServer else {
         throw AccountError.response(status: 404, code: code, message: message)
       }
       try Task.checkCancellation()
       return try await request(nil)
     }
+  }
+
+  static var unavailable: AccountError {
+    .response(status: 404, code: "session_unavailable", message: "这段对话暂时打不开。")
+  }
+
+  static func validate(session: String, expected: String?) throws {
+    guard !session.isEmpty, session == expected else { throw unavailable }
   }
 }
 
@@ -221,6 +252,10 @@ private struct ExplorationHistory: Decodable {
   let sessionId, chapter, scene: String
   let contextKind: String?
   let turns: [ExplorationTurn]
+}
+
+private enum EpisodeCompanionScopeError: Error {
+  case changed
 }
 
 private struct ExplorationSessions: Decodable {
@@ -340,7 +375,7 @@ struct ExplorationEntry: View {
   let context: ExplorationContext
 
   private var label: String {
-    if let person = context.person { return "聊聊" + person }
+    if let person = context.person { return "和 Folio 聊聊" + person }
     if !context.scene.isEmpty { return "聊聊这一幕" }
     return context.chapter.isEmpty ? "聊聊这部作品" : "聊聊这一章"
   }
@@ -371,11 +406,13 @@ struct ExplorationDetail<Reading: View, Details: View>: View {
 struct ExplorationScreen: View {
   let context: ExplorationContext
   let openPage: (Page) -> Void
+  var openLibrary: @MainActor () -> Void = {}
   @Environment(Shelf.self) private var shelf
 
   var body: some View {
-    ChatAccess(draftKey: context.draftKey, separateSessionDrafts: true) { draft, session, signIn in
-      ExplorationConversation(context: context, openPage: openPage, draft: draft, session: session, signIn: signIn)
+    ChatAccess(draftKey: context.draftKey, draftScope: context.path, initialSession: context.session) { draft, session, signIn in
+      ExplorationConversation(context: context, openPage: openPage, openLibrary: openLibrary,
+        draft: draft, session: session, signIn: signIn)
     }
     .id(shelf.chatLifetime)
     .navigationTitle("聊聊《" + context.title + "》")
@@ -386,6 +423,7 @@ struct ExplorationScreen: View {
 private struct ExplorationConversation: View {
   let context: ExplorationContext
   let openPage: (Page) -> Void
+  let openLibrary: @MainActor () -> Void
   @Environment(\.scenePhase) private var phase
   @Environment(Shelf.self) private var shelf
   @Environment(\.dynamicTypeSize) private var textSize
@@ -414,13 +452,19 @@ private struct ExplorationConversation: View {
   @State private var initialised = false
   @State private var checkedEpisode = false
   @State private var started: ContinuousClock.Instant?
+  @State private var chosenSession: String?
+  @State private var unavailable = false
+  @State private var checkedCompanionSession = false
 
-  private var firstGuestQuestion: Bool { shelf.isGuest && !shelf.hasChatIdentity }
+  private var firstGuestQuestion: Bool { !context.strictSession && shelf.isGuest && !shelf.hasChatIdentity }
   private var sessionID: String? {
-    firstGuestQuestion ? nil : history?.sessionId ?? session ?? context.session
+    if context.episodeCompanionOnly { return chosenSession }
+    if context.strictSession { return chosenSession ?? context.session }
+    return firstGuestQuestion ? nil : history?.sessionId ?? session ?? context.session
   }
   private var focus: (chapter: String, scene: String) {
     let prior = (history?.contextKind == "work" && context.recommendedEpisode == nil) ? "" : history?.chapter ?? ""
+    if context.strictSession { return (prior, prior.isEmpty ? "" : history?.scene ?? "") }
     return context.focus(confirmed: confirmed, previous: prior, previousScene: history?.scene ?? "")
   }
   private var focusChapter: String { focus.chapter }
@@ -443,10 +487,16 @@ private struct ExplorationConversation: View {
 
   private var running: ExplorationTurn? { history?.turns.last { $0.status == .running } }
   private var blocked: Bool {
-    busy || attempt != nil || (history == nil && !firstGuestQuestion) || trialNotice?.requiresLogin == true
+    let missingHistory = history == nil && !firstGuestQuestion && !context.episodeCompanionOnly
+    let waitingForChapter = context.episodeCompanionOnly
+      && (gated || !checkedCompanionSession || (chosenSession != nil && history == nil))
+    return busy || attempt != nil || missingHistory || waitingForChapter || trialNotice?.requiresLogin == true
   }
   private var last: ExplorationTurn? { history?.turns.last }
   private var endpoint: String { "roleplay/\(context.work)/\(context.chapter)" }
+  private var companionSessionKey: String {
+    shelf.chatDraftStoragePrefix + context.path + "/episode-companion/" + context.chapter
+  }
 
   var body: some View {
     ConversationThread(latest: attempt?.id ?? last?.id, sent: sent, anchorLongAnswer: true) {
@@ -458,15 +508,16 @@ private struct ExplorationConversation: View {
       ToolbarItem(placement: .principal) { ConversationTitle(title: context.title, scope: scopeLabel) }
       ToolbarItem(placement: .topBarTrailing) {
         Menu {
-          if !shelf.isGuest {
+          if !shelf.isGuest && !context.episodeCompanionOnly && (!context.strictSession || history != nil) {
             Button("我的对话", systemImage: "text.bubble") { showSessions = true }
             Button("新对话", systemImage: "plus.bubble") { createSession() }
               .disabled(busy || attempt != nil || running != nil)
-          } else {
+          } else if shelf.isGuest && (!context.strictSession || history != nil) {
             Button("登录保存对话", systemImage: "person") { signIn = true }
           }
           if let episode = context.recommendedEpisode, gated, !context.earlierOnly {
-            Button("我看完第 \(episode) 集了") { confirmEpisode() }.disabled(blocked || running != nil)
+            Button("我看完第 \(episode) 集了") { confirmEpisode() }.disabled(busy || attempt != nil || running != nil)
+              .accessibilityIdentifier("exploration-confirm-episode")
           }
           if !focusChapter.isEmpty {
             NavigationLink("回到章节", value: Page.chapter(context.work, focusChapter, nil, sessionID))
@@ -495,21 +546,46 @@ private struct ExplorationConversation: View {
     }
     .task(id: "\(phase)-\(busy)-\(firstGuestQuestion)-\(refresh)") {
       guard phase == .active, !busy, !firstGuestQuestion else { return }
+      if context.strictSession && !shelf.hasChatIdentity {
+        unavailable = true
+        return
+      }
       if gated && !context.earlierOnly && !checkedEpisode,
-         let data = try? await shelf.chatCall(endpoint),
+         let data = try? await shelf.chatCall(endpoint, query: [URLQueryItem(name: "history", value: "1")]),
          let current = try? JSONDecoder().decode(RoleplayEpisode.self, from: data), !Task.isCancelled {
         checkedEpisode = true
-        confirmed = current.watched == true && current.episode == context.recommendedEpisode
+        confirmed = context.confirmsEpisode(current)
+      }
+      if context.episodeCompanionOnly {
+        guard confirmed else { return }
+        if !checkedCompanionSession {
+          checkedCompanionSession = true
+          let saved = UserDefaults.standard.string(forKey: companionSessionKey) ?? session
+          chosenSession = saved.flatMap { UUID(uuidString: $0) == nil ? nil : $0 }
+        }
+        guard chosenSession != nil else { return }
       }
       await restore()
     }
   }
 
   @ViewBuilder private var messages: some View {
-    if history == nil && !firstGuestQuestion && attempt == nil && issue == nil {
+    if unavailable {
+      Text("这段对话暂时打不开。").foregroundStyle(editorialMuted)
+        .accessibilityIdentifier("activity-exploration-unavailable")
+      VStack(alignment: .leading, spacing: 4) {
+        Button("重试原对话") { refresh += 1 }.frame(minHeight: 44)
+        if !context.chapter.isEmpty {
+          NavigationLink("查看原章节", value: Page.chapter(context.work, context.chapter)).frame(minHeight: 44)
+        }
+        NavigationLink("查看作品", value: Page.world(context.work)).frame(minHeight: 44)
+        Button("返回书库", action: openLibrary).frame(minHeight: 44)
+      }.foregroundStyle(sky)
+    } else if history == nil && !firstGuestQuestion && !context.episodeCompanionOnly && attempt == nil && issue == nil {
       ProgressView("正在加载对话…")
     }
-    if (firstGuestQuestion || history?.turns.isEmpty == true) && attempt == nil {
+    if (firstGuestQuestion || history?.turns.isEmpty == true || (context.episodeCompanionOnly && history == nil))
+      && attempt == nil {
       VStack(alignment: .leading, spacing: 14) {
         HStack(spacing: 12) {
           Artwork(path: work?.image).frame(width: 44, height: 56).clipShape(.rect(cornerRadius: 8))
@@ -519,12 +595,13 @@ private struct ExplorationConversation: View {
         if gated, let episode = context.recommendedEpisode, !context.earlierOnly {
           Button("我看完第 \(episode) 集了") { confirmEpisode() }
             .font(.subheadline).monospacedDigit().frame(minHeight: 44).disabled(busy)
+            .accessibilityIdentifier("exploration-confirm-episode")
         }
         if shelf.isGuest {
           Text(TrialPrompt.explanation).font(.footnote).monospacedDigit().foregroundStyle(editorialMuted)
           TrialPrompt(notice: nil, signIn: $signIn)
         }
-        suggestions(openingQuestions)
+        if !context.episodeCompanionOnly || confirmed { suggestions(openingQuestions) }
       }
     }
     ForEach(Array((history?.turns ?? []).enumerated()), id: \.element.id) { index, turn in
@@ -678,11 +755,13 @@ private struct ExplorationConversation: View {
     if let feedback {
       Text("已在本机标记 · " + feedback).font(.footnote).foregroundStyle(editorialMuted)
     }
-    ConversationComposer(draft: $draft, placeholder: context.person.map { "想问\($0)什么？" } ??
-      (focusScene.isEmpty ? "想聊哪段剧情？" : "这一幕，哪里没看懂？"),
-      identifier: "exploration-question", limit: 600, blocked: blocked, awaitingReceipt: attempt != nil,
-      stop: running.map { turn in { perform("/interrupt", ["id": turn.id]) } },
-      send: { ask(draft) }, focused: $composerFocused)
+    if !context.strictSession || history != nil {
+      ConversationComposer(draft: $draft, placeholder: context.person.map { "想问\($0)什么？" } ??
+        (focusScene.isEmpty ? "想聊哪段剧情？" : "这一幕，哪里没看懂？"),
+        identifier: "exploration-question", limit: 600, blocked: blocked, awaitingReceipt: attempt != nil,
+        stop: running.map { turn in { perform("/interrupt", ["id": turn.id]) } },
+        send: { ask(draft) }, focused: $composerFocused)
+    }
   }
 
   private func ask(_ text: String) {
@@ -704,7 +783,7 @@ private struct ExplorationConversation: View {
       do {
         let data = try await shelf.chatCall(endpoint + "/confirm", ["watched": true], start: true)
         let value = try JSONDecoder().decode(RoleplayEpisode.self, from: data)
-        guard value.watched == true, value.episode == context.recommendedEpisode else {
+        guard context.confirmsEpisode(value) else {
           throw URLError(.badServerResponse)
         }
         confirmed = true
@@ -713,14 +792,31 @@ private struct ExplorationConversation: View {
   }
 
   private func accept(_ value: ExplorationHistory) {
+    unavailable = false
     history = value
     session = value.sessionId
+    if context.episodeCompanionOnly {
+      UserDefaults.standard.set(value.sessionId, forKey: companionSessionKey)
+    }
     if let attempt, let turn = value.turns.first(where: { $0.id == attempt.id }),
        !attempt.retryFailed || turn.status != .failed || !turn.canRetry {
       self.attempt = nil
     }
     if running?.id != stream?.id { stream = nil }
     if attempt == nil && running == nil { started = nil }
+  }
+
+  private func checkScope(_ value: ExplorationHistory, session target: String?) throws {
+    if context.episodeCompanionOnly {
+      guard !value.sessionId.isEmpty, value.sessionId == target,
+        context.ownsCompanionScope(chapter: value.chapter, scene: value.scene, contextKind: value.contextKind),
+        value.turns.allSatisfy({
+          context.ownsCompanionScope(chapter: $0.chapter, scene: $0.scene,
+            contextKind: $0.contextKind, allowSpoilers: $0.allowSpoilers)
+        }) else { throw EpisodeCompanionScopeError.changed }
+    } else if context.strictSession {
+      try ExplorationRestore.validate(session: value.sessionId, expected: target)
+    }
   }
 
   private func restore() async {
@@ -730,8 +826,10 @@ private struct ExplorationConversation: View {
       do {
         // Opening a page is never an instruction to advance the reader's position.
         // Only a submitted question carries an explicitly selected or watched scope.
+        let target = sessionID
         let data = try await ExplorationRestore.load(
-          session: sessionID, savingPosition: false, pendingQuestion: attempt != nil
+          session: target, savingPosition: false, pendingQuestion: attempt != nil,
+          strictSession: context.strictSession || context.episodeCompanionOnly
         ) { selected in
           try await shelf.chatCall(context.path, explorationSession: selected)
         }
@@ -739,6 +837,7 @@ private struct ExplorationConversation: View {
         guard owner == shelf.readerGeneration, !busy else { return }
         let previous = running?.id
         let value = try JSONDecoder().decode(ExplorationHistory.self, from: data)
+        try checkScope(value, session: target)
         accept(value)
         if attempt == nil { issue = nil }
         if let previous, value.turns.contains(where: { $0.id == previous && $0.status == .completed }) {
@@ -759,9 +858,21 @@ private struct ExplorationConversation: View {
         }
         try await Task.sleep(for: .milliseconds(1500))
       } catch {
-        guard !Task.isCancelled, !(error is CancellationError) else { return }
+        guard !Task.isCancelled, owner == shelf.readerGeneration, !(error is CancellationError) else { return }
+        if error is EpisodeCompanionScopeError {
+          clearCompanionSession()
+          return
+        }
         if case AccountError.response(let status, let code, _) = error, (400..<500).contains(status) {
-          issue = code == "session_unavailable" ? "这段对话暂时打不开。你的问题还在。" : error.localizedDescription
+          if context.episodeCompanionOnly {
+            clearCompanionSession()
+          } else if context.strictSession {
+            history = nil
+            stream = nil
+            unavailable = true
+          } else {
+            issue = code == "session_unavailable" ? "这段对话暂时打不开。你的问题还在。" : error.localizedDescription
+          }
           return
         }
         issue = "聊天记录没加载出来，请检查网络后重试。"
@@ -769,6 +880,36 @@ private struct ExplorationConversation: View {
         do { try await Task.sleep(for: .seconds(1.5)) } catch { return }
       }
     }
+  }
+
+  private func clearCompanionSession() {
+    UserDefaults.standard.removeObject(forKey: companionSessionKey)
+    chosenSession = nil
+    session = nil
+    history = nil
+    stream = nil
+    createId = nil
+    if let attempt {
+      draft = attempt.question
+      self.attempt = nil
+      issue = "本集对话已经变化，可以重新发送。"
+    }
+  }
+
+  private func startCompanionSession() async throws -> String {
+    let owner = shelf.readerGeneration
+    let id = createId ?? UUID().uuidString.lowercased()
+    createId = id
+    let data = try await shelf.chatCall(context.path + "/sessions",
+      ["id": id, "chapter": context.chapter, "scene": "", "contextKind": "chapter"])
+    try Task.checkCancellation()
+    guard owner == shelf.readerGeneration else { throw CancellationError() }
+    let value = try JSONDecoder().decode(ExplorationHistory.self, from: data)
+    try checkScope(value, session: id)
+    chosenSession = id
+    accept(value)
+    createId = nil
+    return id
   }
 
   private func listSessions() async {
@@ -782,8 +923,10 @@ private struct ExplorationConversation: View {
   }
 
   private func select(_ id: String, history newHistory: ExplorationHistory? = nil) {
+    chosenSession = id
     session = id
     history = newHistory
+    unavailable = false
     refresh += 1
     stream = nil
     attempt = nil
@@ -817,7 +960,7 @@ private struct ExplorationConversation: View {
   }
 
   private func send(_ question: ExplorationQuestion) {
-    guard !busy, running == nil else { return }
+    guard !busy, running == nil, !context.strictSession || history != nil else { return }
     attempt = question
     started = .now
     draft = ""
@@ -827,7 +970,8 @@ private struct ExplorationConversation: View {
   }
 
   private func perform(_ suffix: String, _ body: [String: Any]) {
-    guard !busy else { return }
+    guard !busy, !context.strictSession || history != nil else { return }
+    guard !context.episodeCompanionOnly || confirmed else { return }
     busy = true
     issue = nil
     trialNotice = nil
@@ -837,13 +981,23 @@ private struct ExplorationConversation: View {
       defer { busy = false }
       guard owner == shelf.readerGeneration else { return }
       do {
+        var session = target
+        if context.episodeCompanionOnly && session == nil && suffix.isEmpty {
+          session = try await startCompanionSession()
+        }
         let data = try await shelf.chatCall(context.path + suffix, body,
-          explorationSession: target, start: suffix.isEmpty)
+          explorationSession: session, start: suffix.isEmpty && !context.episodeCompanionOnly)
         guard owner == shelf.readerGeneration else { return }
-        accept(try JSONDecoder().decode(ExplorationHistory.self, from: data))
+        let value = try JSONDecoder().decode(ExplorationHistory.self, from: data)
+        try checkScope(value, session: session)
+        accept(value)
         if let attempt {
           issue = attempt.retryFailed ? "没能重新生成，可以编辑后再发。" : "还没收到确认，请重试。"
         }
+      } catch EpisodeCompanionScopeError.changed {
+        if owner == shelf.readerGeneration { clearCompanionSession() }
+      } catch AccountError.response(404, "session_unavailable", _) where context.episodeCompanionOnly {
+        if owner == shelf.readerGeneration { clearCompanionSession() }
       } catch let error as AccountError where shelf.isGuest && TrialNotice(error) != nil {
         trialNotice = TrialNotice(error)
         if let attempt { draft = attempt.question }

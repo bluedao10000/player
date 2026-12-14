@@ -72,8 +72,26 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 		return out
 	}
 	status := request(readerIdentity{}, "GET", "/status", nil, 200)
-	if !bytes.Contains(status, []byte("末班站台")) || bytes.Contains(status, []byte("清晨")) {
+	if !bytes.Contains(status, []byte("末班站台")) || bytes.Contains(status, []byte("清晨")) ||
+		bytes.Contains(status, []byte("characterAvailable")) {
 		t.Fatalf("unsafe status: %s", status)
+	}
+	for _, character := range []string{scene.Character, "someone-else"} {
+		var public map[string]any
+		raw := request(readerIdentity{}, "GET", "/status?character="+character, nil, 200)
+		if err := json.Unmarshal(raw, &public); err != nil || len(public) != 5 ||
+			public["characterAvailable"] != (character == scene.Character) {
+			t.Fatalf("unexpected public character status: %s (%v)", raw, err)
+		}
+	}
+	request(readerIdentity{}, "GET", "/status?character=sister&character=someone-else", nil, 400)
+	global := gin.New()
+	global.GET("/api/v1/global-reader/roleplay/:work/:chapter/status", service{db: db}.roleplayStatus)
+	upcoming := httptest.NewRecorder()
+	global.ServeHTTP(upcoming, httptest.NewRequest("GET", "/api/v1/global-reader/roleplay/"+work+"/"+chapter+"/status?character="+scene.Character, nil))
+	if upcoming.Code != 200 || !bytes.Contains(upcoming.Body.Bytes(), []byte(`"characterAvailable":false`)) ||
+		!bytes.Contains(upcoming.Body.Bytes(), []byte(`"status":"scheduled"`)) {
+		t.Fatalf("scheduled roleplay advertised a character: %s", upcoming.Body)
 	}
 	locked := request(owner, "GET", "", nil, 200)
 	if bytes.Contains(locked, []byte("编辑解读")) || bytes.Contains(locked, []byte(scene.Prompt)) {
@@ -83,10 +101,31 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 	startInput := map[string]any{"id": id, "scene": scene.ID, "readerIdentity": scene.ReaderIdentity}
 	request(owner, "POST", "/sessions", startInput, 403)
 	request(owner, "POST", "/confirm", map[string]bool{"watched": false}, 400)
-	confirmed := request(owner, "POST", "/confirm", map[string]bool{"watched": true}, 200)
+	staleConfirmation := request(owner, "POST", "/confirm", map[string]any{"watched": true, "expectedRevision": 2}, 409)
+	if !bytes.Contains(staleConfirmation, []byte(`"code":"revision_changed"`)) {
+		t.Fatalf("unexpected stale confirmation: %s", staleConfirmation)
+	}
+	var stillLocked roleplayEpisode
+	if err := json.Unmarshal(request(owner, "GET", "", nil, 200), &stillLocked); err != nil || stillLocked.Watched {
+		t.Fatalf("stale confirmation recorded a watch: %+v (%v)", stillLocked, err)
+	}
+	confirmed := request(owner, "POST", "/confirm", map[string]any{"watched": true, "expectedRevision": 1}, 200)
 	if !bytes.Contains(confirmed, []byte("编辑解读")) || !bytes.Contains(confirmed, []byte(scene.Prompt)) {
 		t.Fatalf("confirmed projection missing: %s", confirmed)
 	}
+	startInput["expectedRevision"] = 2
+	staleStart := request(owner, "POST", "/sessions", startInput, 409)
+	if !bytes.Contains(staleStart, []byte(`"code":"revision_changed"`)) {
+		t.Fatalf("unexpected stale session response: %s", staleStart)
+	}
+	startInput["expectedRevision"] = 1
+	startInput["expectedCharacter"] = "someone-else"
+	wrongCharacter := request(owner, "POST", "/sessions", startInput, 409)
+	if !bytes.Contains(wrongCharacter, []byte(`"code":"revision_changed"`)) {
+		t.Fatalf("unexpected wrong character response: %s", wrongCharacter)
+	}
+	request(owner, "GET", "/sessions/"+id, nil, 404)
+	startInput["expectedCharacter"] = scene.Character
 	session := snapshot(request(owner, "POST", "/sessions", startInput, 200))
 	if session.ID != id || session.Revision != 1 || session.Entry == nil || session.Entry.ReaderIdentity != "弟弟" {
 		t.Fatalf("scene not bound: %+v", session)
@@ -134,6 +173,9 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 	}
 	newID := eventID()
 	startInput["id"] = newID
+	request(owner, "POST", "/sessions", startInput, 409)
+	delete(startInput, "expectedRevision")
+	delete(startInput, "expectedCharacter")
 	newRoom := snapshot(request(owner, "POST", "/sessions", startInput, 200))
 	if newRoom.Revision != 2 || len(newRoom.State.Turns) != 0 {
 		t.Fatalf("new revision reused previous dialogue: %+v", newRoom)

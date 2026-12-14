@@ -35,6 +35,15 @@ var (
 	AccountDeletionOutcome    = account_deletionQueries["AccountDeletionOutcome"]
 )
 
+//go:embed activity.queries
+var activitySource string
+
+var activityQueries = resources.Statements(activitySource)
+
+var (
+	SetActivityExploreTurnTime = activityQueries["SetActivityExploreTurnTime"]
+)
+
 //go:embed alipay.queries
 var alipaySource string
 

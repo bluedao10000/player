@@ -82,6 +82,179 @@ final class MembershipTests: XCTestCase {
     }
 }
 
+final class ReaderActivityTests: XCTestCase {
+    private func conversation(_ session: String, chapter: String = "episode-1", at time: Int64) -> ActivityConversation {
+        ActivityConversation(kind: "roleplay", work: "serial", sessionId: session, updatedAt: time,
+            chapter: chapter, scene: "market", revision: 12, episode: 1, characterName: "猫猫")
+    }
+
+    private func guess(index: Int, chapter: String = "episode-1", revision: Int64 = 12, at time: Int64) -> ActivityGuess {
+        ActivityGuess(work: "serial", chapter: chapter, revision: revision, updatedAt: time,
+            predictionIndex: index, episode: 1, revealChapter: "episode-2", revealEpisode: 2, watched: false)
+    }
+
+    func testRefreshReplacesOldRowsAndRetainsTheRefetchedTail() throws {
+        let ended = conversation("ended", at: 30)
+        let retained = conversation("retained", at: 10)
+        let oldGuess = guess(index: 0, at: 20)
+        let old = ReaderActivityPage(conversations: [ended, retained], guesses: [oldGuess], nextCursor: "old")
+        let newlyOpened = conversation("new", at: 50)
+        let newGuess = guess(index: 1, at: 40)
+        let first = ReaderActivityPage(conversations: [newlyOpened], guesses: [newGuess], nextCursor: "new")
+        let older = ReaderActivityPage(conversations: [retained], guesses: [oldGuess], nextCursor: nil)
+        let refreshed = old.updated(with: first.appending(older), more: false)
+        XCTAssertEqual(refreshed.conversations, [newlyOpened, retained])
+        XCTAssertEqual(refreshed.guesses, [newGuess])
+        XCTAssertNil(refreshed.nextCursor)
+
+        let nextPage = ReaderActivityPage(conversations: [conversation("retained", chapter: "episode-2", at: 5)],
+            guesses: [], nextCursor: "more")
+        let paginated = refreshed.updated(with: nextPage, more: true)
+        XCTAssertEqual(paginated.conversations.count, 3)
+        XCTAssertEqual(paginated.nextCursor, "more")
+    }
+
+    func testRoleplayRestorationRequiresExactRoomAndSafeCurrentScene() throws {
+        let row = conversation("original", at: 20)
+        XCTAssertEqual(row.page(title: "作品"), .resumeConversation(row, "作品"))
+        let scene = RoleplayEpisode.Scene(id: "market", characterName: "猫猫", label: "市集", prompt: "去看看？",
+            readerIdentity: nil, character: nil)
+        func episode(status: String = "aired", watched: Bool = true, revision: Int64 = 12,
+                     entries: [RoleplayEpisode.Scene]) -> RoleplayEpisode {
+            RoleplayEpisode(episode: 1, status: status, watched: watched, revision: revision,
+                entries: entries, sessions: nil, editorial: nil)
+        }
+        func room(id: String = "original", mode: String = "acting", revised: Bool = false) -> RoleplaySession {
+            RoleplaySession(id: id, state: .init(mode: mode, turns: []), entry: scene, opening: nil,
+                evidence: nil, predictions: nil, revisionChanged: revised)
+        }
+        XCTAssertNoThrow(try row.validateRoleplayEpisode(episode(entries: [scene])))
+        XCTAssertThrowsError(try row.validateRoleplayEpisode(episode(status: "scheduled", entries: [scene])))
+        XCTAssertThrowsError(try row.validateRoleplayEpisode(episode(watched: false, entries: [scene])))
+        XCTAssertThrowsError(try row.validateRoleplayEpisode(episode(revision: 13, entries: [scene])))
+        XCTAssertThrowsError(try row.validateRoleplayEpisode(episode(entries: [])))
+        XCTAssertNoThrow(try row.validateRoleplayRoom(room(mode: "checking")))
+        XCTAssertThrowsError(try row.validateRoleplayRoom(room(id: "same-scene-other-room")))
+        XCTAssertThrowsError(try row.validateRoleplayRoom(room(mode: "ended")))
+        XCTAssertThrowsError(try row.validateRoleplayRoom(room(revised: true)))
+    }
+
+    func testRevealNeverUsesAnAdjacentGuess() throws {
+        let row = guess(index: 1, at: 100)
+        XCTAssertEqual(row.page(title: "作品"), .guessDetail(row, "作品"))
+        let result = RoleplayReveal(sourceChapter: row.chapter, sourceRevision: row.revision,
+            predictionIndex: row.predictionIndex, title: "猜想", outcome: "confirmed", reason: "理由",
+            myNote: "我的理由", evidence: [.init(label: "出处", url: "/story/episode-2", quote: "引文")])
+        XCTAssertTrue(result.matches(row))
+        XCTAssertEqual(result.evidence.first?.quote, "引文")
+        XCTAssertFalse(result.matches(guess(index: 0, at: 100)))
+        XCTAssertFalse(result.matches(guess(index: 1, chapter: "different-chapter", at: 100)))
+        XCTAssertFalse(result.matches(guess(index: 1, revision: 13, at: 100)))
+    }
+
+    func testSessionDraftsFollowTheRoomAndOwnerAcrossEntryPoints() {
+        func location(_ owner: String = "account/", guest: Bool = false,
+                      base: String = "exploration/serial/chapter", scope: String = "exploration/serial",
+                      session: String? = "a") -> ChatDraftLocation {
+            ChatDraftLocation(owner: owner, legacyOwner: guest ? "guest/" : owner,
+                base: base, scope: scope, guest: guest, session: session)
+        }
+        let fromChapter = location()
+        let fromActivity = location(base: "exploration/serial/activity")
+        let newSession = location(session: "b")
+        XCTAssertEqual(fromChapter.key, fromActivity.key)
+        XCTAssertNotEqual(fromChapter.key, newSession.key)
+        XCTAssertFalse(fromChapter.canMove(to: newSession))
+        XCTAssertFalse(fromChapter.canMove(to: location("other-account/")))
+        XCTAssertTrue(location(session: nil).canMove(to: fromChapter))
+
+        let guest = location("guest/trial/id/", guest: true)
+        XCTAssertTrue(guest.canMove(to: fromChapter))
+        XCTAssertFalse(guest.canMove(to: newSession))
+        XCTAssertFalse(guest.canMove(to: location("guest/trial/next/", guest: true)))
+        XCTAssertFalse(guest.canMove(to: location("guest/", guest: true, session: nil)))
+
+        let roleplay = location(base: "roleplay/serial/ep-1/scene", scope: "roleplay/serial/ep-1")
+        let otherRoom = location(base: "roleplay/serial/ep-1/scene", scope: "roleplay/serial/ep-1", session: "b")
+        XCTAssertFalse(roleplay.canMove(to: otherRoom))
+        XCTAssertNotEqual(roleplay.key, otherRoom.key)
+    }
+
+    func testEpisodeCompanionUsesOnlyItsConfirmedChapter() {
+        let companion = ExplorationContext.episodeCompanion(
+            work: "serial", title: "作品", edition: "", chapter: "episode-2", episode: 2)
+        XCTAssertNil(companion.person)
+        XCTAssertNil(companion.initialPrompt)
+        XCTAssertNil(companion.session)
+        let locked = companion.focus(confirmed: false, previous: "episode-3", previousScene: "ending")
+        XCTAssertEqual(locked.chapter, "")
+        XCTAssertEqual(locked.scene, "")
+        let open = companion.focus(confirmed: true, previous: "episode-3", previousScene: "ending")
+        XCTAssertEqual(open.chapter, "episode-2")
+        XCTAssertEqual(open.scene, "")
+        XCTAssertTrue(companion.ownsCompanionScope(chapter: "episode-2", scene: "", contextKind: "chapter"))
+        XCTAssertFalse(companion.ownsCompanionScope(chapter: "episode-3", scene: "", contextKind: "chapter"))
+        XCTAssertFalse(companion.ownsCompanionScope(chapter: "episode-2", scene: "", contextKind: "work"))
+        XCTAssertFalse(companion.ownsCompanionScope(
+            chapter: "episode-2", scene: "", contextKind: "chapter", allowSpoilers: true))
+        let aired = RoleplayEpisode(episode: 2, status: "aired", watched: true, revision: nil,
+            entries: nil, sessions: nil, editorial: nil)
+        let unwatched = RoleplayEpisode(episode: 2, status: "aired", watched: false, revision: nil,
+            entries: nil, sessions: nil, editorial: nil)
+        let wrongEpisode = RoleplayEpisode(episode: 3, status: "aired", watched: true, revision: nil,
+            entries: nil, sessions: nil, editorial: nil)
+        XCTAssertTrue(companion.confirmsEpisode(aired))
+        XCTAssertFalse(companion.confirmsEpisode(unwatched))
+        XCTAssertFalse(companion.confirmsEpisode(wrongEpisode))
+    }
+
+    func testRerollRequiresTheLatestCompletedReplyAndTheSameOperationReceipt() throws {
+        let older = RoleplaySession.Turn(id: "old", text: "First", answer: "One")
+        let latest = RoleplaySession.Turn(id: "target", text: "Second", answer: "Two")
+        let aside = RoleplaySession.Turn(id: "aside", text: "Where is that from?", answer: nil)
+        func room(id: String = "room", turns: [RoleplaySession.Turn], available: Bool? = true) -> RoleplaySession {
+            RoleplaySession(id: id, state: .init(mode: "acting", turns: turns), entry: nil, opening: nil,
+                evidence: nil, predictions: nil, revisionChanged: false, rerollAvailable: available)
+        }
+        let original = room(turns: [older, latest, aside])
+        XCTAssertEqual(original.rerollTarget?.id, latest.id)
+        XCTAssertNil(room(turns: [older, latest], available: nil).rerollTarget)
+        let operation = RoleplayReroll(id: "request-id", targetID: latest.id)
+        XCTAssertEqual(operation.body, ["id": "request-id", "action": "reroll", "targetId": "target", "locale": "zh-CN"])
+        let replacement = RoleplaySession.Turn(id: latest.id, text: latest.text, answer: "Different", rerollId: operation.id)
+        let success = room(turns: [older, replacement, aside], available: false)
+        XCTAssertTrue(operation.wasApplied(in: success, replacing: original))
+        XCTAssertNil(success.rerollTarget)
+        XCTAssertEqual(replacement.replyID, operation.id)
+        XCTAssertNotEqual(latest.replyID, replacement.replyID)
+        XCTAssertFalse(operation.wasApplied(in: room(id: "other", turns: [older, replacement]), replacing: original))
+        let unchanged = RoleplaySession.Turn(id: latest.id, text: latest.text, answer: latest.answer, rerollId: operation.id)
+        XCTAssertFalse(operation.wasApplied(in: room(turns: [older, unchanged]), replacing: original))
+        let unacknowledged = RoleplaySession.Turn(id: latest.id, text: latest.text, answer: "Different")
+        XCTAssertFalse(operation.wasApplied(in: room(turns: [older, unacknowledged]), replacing: original))
+    }
+
+    @MainActor
+    func testExactExplorationRestoreDoesNotOpenAnotherChat() async {
+        let cases: [(String?, String?)] = [("original", "session_unavailable"), ("original", nil), (nil, nil)]
+        for (id, code) in cases {
+            var requests: [String?] = []
+            do {
+                _ = try await ExplorationRestore.load(session: id, savingPosition: false,
+                    pendingQuestion: false, strictSession: true) { requested in
+                    requests.append(requested)
+                    throw AccountError.response(status: 404, code: code, message: "unavailable")
+                }
+                XCTFail("Missing conversations cannot fall back to another room")
+            } catch {
+                XCTAssertEqual(requests, id == nil ? [] : [id])
+            }
+        }
+        XCTAssertNoThrow(try ExplorationRestore.validate(session: "original", expected: "original"))
+        XCTAssertThrowsError(try ExplorationRestore.validate(session: "unrelated", expected: "original"))
+    }
+}
+
 final class WeeklyRoleplayTests: XCTestCase {
     func testFollowedEpisodesComeFirstAndUseWatchAndChatStatus() {
         func entry(_ work: String, _ chapter: String, status: String = "aired") -> WeeklyEpisode {
@@ -248,6 +421,51 @@ final class DiscoveryCatalogTests: XCTestCase {
         XCTAssertFalse(scheduled.matchesLatestRecommendation(revision: 41))
         XCTAssertFalse(unwatched.matchesLatestRecommendation(revision: 41))
         XCTAssertTrue(unwatched.matchesLatestRecommendation(revision: 41, requireRevision: false))
+    }
+
+    func testRoleplayPublicAndAccountRevisionFence() throws {
+        func episode(_ json: String) throws -> RoleplayEpisode {
+            try JSONDecoder().decode(RoleplayEpisode.self, from: Data(json.utf8))
+        }
+        let status = try episode(#"{"episode":12,"status":"aired","revision":41}"#)
+        XCTAssertNoThrow(try status.validateAccountEpisode(episode(#"{"episode":12,"status":"aired","watched":false}"#)))
+        XCTAssertThrowsError(try status.validateAccountEpisode(episode(#"{"episode":12,"status":"aired","watched":true}"#)))
+        XCTAssertThrowsError(try status.validateAccountEpisode(episode(#"{"episode":12,"status":"aired","watched":true,"revision":42}"#)))
+        XCTAssertThrowsError(try status.validateAccountEpisode(episode(#"{"episode":1,"status":"aired","watched":true,"revision":41}"#)))
+        XCTAssertThrowsError(try status.validateAccountEpisode(episode(#"{"episode":12,"status":"scheduled"}"#)))
+    }
+
+    func testRoleplayInviteRequiresCanonicalTargetAndOneExactScene() throws {
+        let prefix = "https://www.codeiy.com/work/watch/chapter/episode-12"
+        let query = "?roleplay=1&latestRevision=41&roleScene=signal-deck&roleCharacter=keeper"
+        let fragment = "#episode-roleplay"
+        let url = try XCTUnwrap(URL(string: prefix + query + fragment))
+        let invite = try XCTUnwrap(RoleplayInvite(url: url))
+        XCTAssertEqual(invite.url, url)
+        let bad = [
+            prefix + fragment, prefix + query, prefix + query + "&roleCharacter=sailor" + fragment,
+            prefix + query.replacingOccurrences(of: "41", with: "9007199254740992") + fragment,
+            prefix + query.replacingOccurrences(of: "signal-deck", with: "signal%2Fdeck") + fragment,
+            prefix.replacingOccurrences(of: "www.codeiy.com", with: "www.codeiy.com.example") + query + fragment,
+            prefix.replacingOccurrences(of: "/watch/", with: "/%77atch/") + query + fragment,
+        ]
+        for value in bad {
+            XCTAssertNil(RoleplayInvite(url: try XCTUnwrap(URL(string: value))), value)
+        }
+        let scene = RoleplayEpisode.Scene(id: "signal-deck", characterName: "灯塔领航员", label: "值夜",
+            prompt: "", readerIdentity: nil, character: "keeper")
+        let sameName = RoleplayEpisode.Scene(id: "signal-deck", characterName: "灯塔领航员", label: "值夜",
+            prompt: "", readerIdentity: nil, character: "sailor")
+        func episode(watched: Bool = true, revision: Int64 = 41, scenes: [RoleplayEpisode.Scene]) -> RoleplayEpisode {
+            .init(episode: 12, status: "aired", watched: watched, revision: revision, entries: scenes,
+                sessions: nil, editorial: nil)
+        }
+        let selection = RoleplaySelection.invitation(invite)
+        XCTAssertEqual(selection.scenes(in: episode(scenes: [sameName, scene])).map(\.character), ["keeper"])
+        XCTAssertTrue(selection.scenes(in: episode(watched: false, scenes: [scene])).isEmpty)
+        XCTAssertTrue(selection.scenes(in: episode(revision: 42, scenes: [scene])).isEmpty)
+        XCTAssertTrue(selection.scenes(in: episode(scenes: [sameName])).isEmpty)
+        XCTAssertTrue(selection.scenes(in: episode(scenes: [scene, scene])).isEmpty)
     }
 
     private func latestRelease() throws -> LatestEpisodeRelease {

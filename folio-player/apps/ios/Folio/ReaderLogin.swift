@@ -410,26 +410,60 @@ private struct ReaderSignInControls: View {
 
 // Rebuild the conversation for the authenticated reader, retaining only the
 // unsent text and session pointer. The server must authorize the history again.
+struct ChatDraftLocation: Equatable {
+  let owner, legacyOwner, base, scope: String
+  let guest: Bool
+  let session: String?
+
+  var key: String {
+    if let session { return owner + scope + "/sessions/" + session }
+    return owner + base
+  }
+
+  func canMove(to next: Self) -> Bool {
+    let sameReader = owner == next.owner
+    let claiming = guest && !next.guest
+    let startingTrial = guest && next.guest && owner == legacyOwner && next.owner != next.legacyOwner
+    guard sameReader || claiming || startingTrial, scope == next.scope else { return false }
+    if let session { return session == next.session }
+    return base == next.base
+  }
+}
+
 struct ChatAccess<Content: View>: View {
   @Environment(Shelf.self) private var shelf
   let draftKey: String
-  var separateSessionDrafts = false
+  let draftScope: String
+  let initialSession: String?
   @State private var draft = ""
   @State private var session: String?
-  @State private var restoredKey: String?
+  @State private var restoredLocation: ChatDraftLocation?
+  @State private var signIn = false
+  @ViewBuilder let content: (Binding<String>, Binding<String?>, Binding<Bool>) -> Content
+
+  init(draftKey: String, draftScope: String, initialSession: String? = nil,
+       @ViewBuilder content: @escaping (Binding<String>, Binding<String?>, Binding<Bool>) -> Content) {
+    self.draftKey = draftKey
+    self.draftScope = draftScope
+    self.initialSession = initialSession
+    self.content = content
+    _session = State(initialValue: initialSession)
+  }
+
   private var draftBinding: Binding<String> {
-    Binding(get: { draft }, set: { value in
+    Binding(get: { restoredLocation?.key == location?.key ? draft : "" }, set: { value in
       draft = value
-      UserDefaults.standard.set(value.isEmpty ? nil : value, forKey: restoredKey ?? key)
+      if let location {
+        UserDefaults.standard.set(value.isEmpty ? nil : value, forKey: location.key)
+      }
     })
   }
 
-  private var key: String {
-    shelf.chatStoragePrefix + draftKey
-      + (separateSessionDrafts ? "/" + (session ?? "") : "")
+  private var location: ChatDraftLocation? {
+    guard shelf.accountReady, shelf.token == nil || shelf.user != nil else { return nil }
+    return ChatDraftLocation(owner: shelf.chatDraftStoragePrefix, legacyOwner: shelf.chatStoragePrefix,
+      base: draftKey, scope: draftScope, guest: shelf.isGuest, session: session)
   }
-  @State private var signIn = false
-  @ViewBuilder let content: (Binding<String>, Binding<String?>, Binding<Bool>) -> Content
 
   var body: some View {
     Group {
@@ -439,38 +473,60 @@ struct ChatAccess<Content: View>: View {
         ReaderAccountPanel(forChat: true)
       } else {
         content(draftBinding, $session, $signIn).id(shelf.readerGeneration)
-          .onAppear {
-            if restoredKey == nil {
-              restoredKey = key
-              if draft.isEmpty { draft = UserDefaults.standard.string(forKey: key) ?? "" }
-            }
-          }
+          .onAppear { restoreDraft() }
       }
     }
     .sheet(isPresented: $signIn) {
       EditorialSheet(title: "登录") { ReaderAccountPanel(forChat: true) }
     }
-    .onChange(of: key) {
-      guard let old = restoredKey, old != key else { return }
-      restoredKey = key
-      let defaults = UserDefaults.standard
-      // Carry an unsent question through initial session resolution and guest claim.
-      // Switching to a different scene or conversation restores its own text.
-      let claiming = old.contains(".guest/") && shelf.user != nil
-      let resolving = separateSessionDrafts && old.hasSuffix("/") && key.hasPrefix(old)
-      if (claiming || resolving) && !draft.isEmpty {
-        defaults.set(draft, forKey: key)
-        defaults.removeObject(forKey: old)
-      } else {
-        draft = defaults.string(forKey: key) ?? ""
-      }
-    }
+    .onChange(of: location) { restoreDraft() }
     .onChange(of: shelf.user?.pending) {
       if shelf.user?.pending == false { signIn = false }
     }
     .onChange(of: shelf.readerGeneration) {
       if shelf.isGuest { session = nil }
     }
+  }
+
+  private func restoreDraft() {
+    guard let location, location != restoredLocation else { return }
+    let previous = restoredLocation
+    restoredLocation = location
+    let defaults = UserDefaults.standard
+    if let existing = defaults.string(forKey: location.key) {
+      draft = existing
+      return
+    }
+    if let previous, previous.canMove(to: location), !draft.isEmpty {
+      defaults.set(draft, forKey: location.key)
+      if previous.key != location.key { defaults.removeObject(forKey: previous.key) }
+      return
+    }
+    if let legacy = legacyKey(for: location, in: defaults), let value = defaults.string(forKey: legacy) {
+      draft = value
+      defaults.set(value, forKey: location.key)
+      if legacy != location.key { defaults.removeObject(forKey: legacy) }
+      return
+    }
+    draft = ""
+  }
+
+  private func legacyKey(for location: ChatDraftLocation, in defaults: UserDefaults) -> String? {
+    let base = location.legacyOwner + location.base
+    if !location.scope.hasPrefix("exploration/") {
+      // Before per-session draft storage, a scene could have one shared draft.
+      // Only migrate from its normal entry where the scene is deliberately selected.
+      return initialSession == nil && location.session != nil ? base : nil
+    }
+    let originalKey = base + "/" + (location.session ?? "")
+    if location.session == nil && location.owner != location.legacyOwner { return nil }
+    if defaults.string(forKey: originalKey) != nil { return originalKey }
+    guard let session = location.session else { return nil }
+    let prefix = location.legacyOwner + location.scope + "/"
+    let candidates = defaults.dictionaryRepresentation().keys.filter {
+      $0.hasPrefix(prefix) && $0.hasSuffix("/" + session) && !$0.hasPrefix(prefix + "sessions/")
+    }
+    return candidates.count == 1 ? candidates.first : nil
   }
 }
 

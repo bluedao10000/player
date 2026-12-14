@@ -1,0 +1,66 @@
+-- name: ReaderActivity
+WITH activity AS MATERIALIZED (
+    SELECT 'roleplay' AS kind,s.work,s.chapter,s.scene,s.id::text AS session_id,
+        s.publication_revision AS revision,0 AS prediction_index,s.updated_at,
+        'roleplay/'||s.work||'/'||s.chapter||'/'||s.id::text AS key,0 AS episode
+    FROM reader_roleplay_sessions s
+    JOIN reader_episode_watches watch USING(reader_id,work,chapter)
+    WHERE s.reader_id=$1 AND s.state->>'mode' IN ('acting','checking','analysis')
+      AND jsonb_path_exists(s.state,'$.turns[*] ? (@.action == "speak" && @.text.type() == "string" && @.text != "")')
+
+    UNION ALL
+
+    SELECT 'exploration',s.work,s.chapter,s.scene,s.session_id::text,
+        0::bigint,0,t.created_at,'exploration/'||s.work||'//'||s.session_id::text,
+        CASE WHEN s.context_kind='work' THEN 0 ELSE coalesce(member.episode,0) END
+    FROM exploration_sessions s
+    JOIN published_worlds world ON world.slug=s.work
+    LEFT JOIN companion_published_members member ON (member.v,member.slug)=(world.version_id,s.chapter)
+    JOIN LATERAL (
+        SELECT created_at FROM exploration_turns
+        WHERE (reader_id,work,session_id)=(s.reader_id,s.work,s.session_id) AND btrim(question)<>''
+        ORDER BY created_at DESC,run_id DESC LIMIT 1
+    ) t ON true
+    WHERE s.reader_id=$1
+      AND (s.chapter='' OR member.slug IS NOT NULL)
+      AND (s.scene='' OR EXISTS (
+          SELECT FROM site_knowledge_heads h WHERE h.work=s.work
+            AND h.pages#>>ARRAY['scene/'||s.scene,'chapter','slug']=s.chapter
+          UNION ALL
+          SELECT FROM published_scenes scene
+          WHERE (scene.v,scene.chapter,scene.slug)=(world.version_id,s.chapter,s.scene)
+            AND NOT EXISTS (SELECT FROM site_knowledge_heads h WHERE h.work=s.work)
+          UNION ALL
+          SELECT FROM published_extensions extension
+          WHERE (extension.v,extension.slug,extension.scene_slug)=(world.version_id,s.chapter,s.scene)
+            AND NOT EXISTS (SELECT FROM site_knowledge_heads h WHERE h.work=s.work)
+      ))
+
+    UNION ALL
+
+    SELECT 'guess',g.work,g.chapter,'','',g.publication_revision,g.prediction_index,g.updated_at,
+        'guess/'||g.work||'/'||g.chapter||'/'||g.publication_revision::text,0
+    FROM reader_episode_guesses g
+    JOIN reader_episode_watches watch USING(reader_id,work,chapter)
+    WHERE g.reader_id=$1 AND NOT $2::boolean
+), timeline AS (
+    SELECT * FROM activity
+    WHERE $3::timestamptz IS NULL OR (updated_at,key COLLATE "C")<($3,$4::text COLLATE "C")
+    ORDER BY updated_at DESC,key COLLATE "C" DESC LIMIT $5
+), preview AS (
+    (SELECT * FROM activity WHERE $3::timestamptz IS NULL AND kind='guess'
+     ORDER BY updated_at DESC,key COLLATE "C" DESC LIMIT $6)
+    UNION ALL
+    (SELECT * FROM activity WHERE $3::timestamptz IS NULL AND kind<>'guess'
+     ORDER BY updated_at DESC,key COLLATE "C" DESC LIMIT $6)
+), result AS (
+    SELECT *,true AS timeline FROM timeline
+    UNION ALL
+    SELECT *,false AS timeline FROM preview
+)
+SELECT kind,work,chapter,scene,session_id,revision,prediction_index,updated_at,key,episode,timeline FROM result
+ORDER BY timeline DESC,updated_at DESC,key COLLATE "C" DESC
+
+-- name: ActivityRevealWatches
+SELECT work,chapter FROM reader_episode_watches
+WHERE reader_id=$1 AND work||'/'||chapter=ANY($2::text[])

@@ -4,16 +4,35 @@ struct Destination: View {
   let page: Page
   let openPage: (Page) -> Void
   var onRecommendationChanged: @MainActor () -> Void = {}
+  var openLibrary: @MainActor () -> Void = {}
   var body: some View {
     switch page {
     case .lookup:
       ReaderWebPage(openPage: openPage)
-    case .episodeRoleplay(let work, let chapter, let title, let expectedRevision):
+    case .episodeRoleplay(let work, let chapter, let title, let expectedRevision, let selection):
       EpisodeRoleplayEntry(work: work, chapter: chapter, title: title, expectedRevision: expectedRevision,
-        onRecommendationChanged: onRecommendationChanged)
+        selection: selection, onRecommendationChanged: onRecommendationChanged, openLibrary: openLibrary)
         .navigationTitle(title).navigationBarTitleDisplayMode(.inline)
     case .exploration(let context):
-      ExplorationScreen(context: context, openPage: openPage)
+      ExplorationScreen(context: context, openPage: openPage, openLibrary: openLibrary)
+    case .resumeConversation(let activity, let title):
+      if activity.kind == "roleplay", let chapter = activity.chapter {
+        EpisodeRoleplayEntry(work: activity.work, chapter: chapter, title: title,
+          openLibrary: openLibrary, restoration: activity)
+          .navigationTitle(title).navigationBarTitleDisplayMode(.inline)
+      } else if activity.kind == "exploration" {
+        ExplorationScreen(context: .init(work: activity.work, title: title, edition: "",
+          chapter: activity.chapter ?? "", scene: activity.scene ?? "",
+          session: activity.sessionId, strictSession: true), openPage: openPage, openLibrary: openLibrary)
+      } else {
+        DetailScroll {
+          Text("这段对话暂时打不开。").foregroundStyle(editorialMuted)
+          NavigationLink("查看作品", value: Page.world(activity.work)).frame(minHeight: 44)
+          Button("返回书库", action: openLibrary).frame(minHeight: 44)
+        }.navigationTitle(title)
+      }
+    case .guessDetail(let guess, let title):
+      ActivityGuessDetail(guess: guess, title: title)
     case .world(let work, let session):
       RemotePage(path: "works/" + work) { (w: World) in
         let context = ExplorationContext(work: work, title: w.work.title, edition: w.work.edition, session: session)
@@ -38,6 +57,7 @@ struct Destination: View {
           if let intro = p.intro, !intro.isEmpty { Prose(text: intro) }
           ExplorationEntry(context: .init(work: work, title: p.worldTitle ?? p.person.title,
             edition: p.edition ?? "", location: p.person.title, person: p.person.title, session: session))
+          CharacterRoleplayLink(work: work, person: p)
           Links(title: "出场章节", items: p.chapters) { .chapter(work, $0, nil, session) }
           Links(title: "相关场景", items: p.scenes) { .scene(work, $0, session) }
         }.navigationTitle(p.person.title)
@@ -72,13 +92,12 @@ struct Destination: View {
 
 private struct RoleplayLink: View {
   let work, chapter, title: String
-  let hasGuide: Bool
   @Environment(Shelf.self) private var shelf
   @State private var available = false
 
   var body: some View {
     Group {
-      if hasGuide || available {
+      if available {
         NavigationLink(value: Page.episodeRoleplay(work, chapter, title)) {
           Label("找角色聊", systemImage: "person.bubble").frame(minHeight: 44)
         }
@@ -90,6 +109,43 @@ private struct RoleplayLink: View {
             available = status.status == "aired"
           }
         }
+      }
+    }
+  }
+}
+
+private struct CharacterRoleplayLink: View {
+  let work: String
+  let person: Person
+  @Environment(Shelf.self) private var shelf
+  @State private var availableChapter: String?
+
+  var body: some View {
+    Group {
+      if let availableChapter {
+        NavigationLink(value: Page.episodeRoleplay(work, availableChapter, person.worldTitle ?? person.person.title,
+            selection: .character(person.person.slug))) {
+          Label("和\(person.person.title)说话", systemImage: "person.bubble")
+        }
+        .buttonStyle(EditorialButtonStyle(fullWidth: false))
+        .accessibilityIdentifier("character-roleplay-entry")
+      } else {
+        Color.clear.frame(height: 0).accessibilityHidden(true)
+          .task(id: shelf.accountReady) { await findAvailableChapter() }
+      }
+    }
+  }
+
+  private func findAvailableChapter() async {
+    guard shelf.accountReady else { return }
+    let query = [URLQueryItem(name: "character", value: person.person.slug)]
+    for chapter in person.chapters.reversed().prefix(8) {
+      guard !Task.isCancelled else { return }
+      if let data = try? await shelf.call("roleplay/\(work)/\(chapter.slug)/status", query: query),
+         let status = try? JSONDecoder().decode(RoleplayEpisode.self, from: data),
+         status.status == "aired", status.characterAvailable == true, !Task.isCancelled {
+        availableChapter = chapter.slug
+        return
       }
     }
   }
@@ -214,7 +270,7 @@ struct Reader: View {
             if let intro = data.chapter.intro, !intro.isEmpty {
               Text(intro).font(.title3.weight(.medium)).foregroundStyle(sky)
             }
-            RoleplayLink(work: work, chapter: data.chapter.slug, title: data.worldTitle, hasGuide: data.guide != nil)
+            RoleplayLink(work: work, chapter: data.chapter.slug, title: data.worldTitle)
             ExplorationEntry(context: .init(
               work: work, title: data.worldTitle, edition: data.edition ?? "",
               chapter: data.chapter.slug, location: data.chapter.title, session: session

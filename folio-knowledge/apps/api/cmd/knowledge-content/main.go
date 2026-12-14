@@ -24,6 +24,9 @@ func run() error {
 			fmt.Fprintln(os.Stdout, editorUsage)
 			return nil
 		}
+		if args[0] == "voice-samples" {
+			return voiceSamples(args[1:], os.Stdin, os.Stdout)
+		}
 		key = "CONTENT_PUBLISH_DATABASE_URL"
 	}
 	dsn := os.Getenv(key)

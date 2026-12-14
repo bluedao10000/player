@@ -15,6 +15,16 @@ var (
 	DeleteReaderAccount = account_deletionQueries["DeleteReaderAccount"]
 )
 
+//go:embed activity.queries
+var activitySource string
+
+var activityQueries = resources.Statements(activitySource)
+
+var (
+	ReaderActivity        = activityQueries["ReaderActivity"]
+	ActivityRevealWatches = activityQueries["ActivityRevealWatches"]
+)
+
 //go:embed companion_media.queries
 var companion_mediaSource string
 

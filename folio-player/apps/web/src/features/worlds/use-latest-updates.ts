@@ -1,29 +1,39 @@
 import { useEffect, useState } from 'react'
-import { latestUpdates, type LatestUpdate } from './latest-updates'
+import { latestUpdates } from './latest-updates'
+import { homeFeaturedRevision, type HomeUpdates } from './home-agent'
+import type { discoverHome } from './discover'
 
 const refreshAfter = 60_000
 const expiresAfter = 180_000
 
-export function useLatestUpdates(initial: LatestUpdate[] | null, fetchedAt: number) {
-  const [items, setItems] = useState(initial)
+export function useLatestUpdates(page: Awaited<ReturnType<typeof discoverHome>>) {
+  const { latest: initial, latestFetchedAt: fetchedAt, featuredChapter, featuredRevision } = page
+  const [state, setState] = useState<{ page: typeof page; updates: HomeUpdates }>()
   useEffect(() => {
-    setItems(initial)
-    let lastAttempt = initial ? fetchedAt : 0
-    let lastSuccess = lastAttempt
+    let lastAttempt = initial === null ? 0 : fetchedAt
+    let lastSuccess = initial === null && featuredRevision === undefined ? 0 : fetchedAt
     const controller = new AbortController()
     let pending = false
     async function refresh() {
       if (document.visibilityState !== 'visible') return
       const now = Date.now()
-      if (now - lastSuccess >= expiresAfter) setItems(null)
+      if (lastSuccess && now - lastSuccess >= expiresAfter) {
+        lastSuccess = 0
+        setState({ page, updates: { latest: null } })
+      }
       if (pending || now - lastAttempt < refreshAfter) return
       lastAttempt = now
       pending = true
-      const result = await latestUpdates(controller.signal)
-      pending = false
-      if (controller.signal.aborted || result === null) return
-      lastSuccess = Date.now()
-      setItems(result)
+      try {
+        const latest = await latestUpdates(controller.signal)
+        if (controller.signal.aborted || latest === null) return
+        const revision = await homeFeaturedRevision(featuredChapter, latest, controller.signal)
+        if (controller.signal.aborted) return
+        lastSuccess = Date.now()
+        setState({ page, updates: { latest, featuredRevision: revision } })
+      } finally {
+        pending = false
+      }
     }
     void refresh()
     const timer = window.setInterval(refresh, 15_000)
@@ -35,6 +45,6 @@ export function useLatestUpdates(initial: LatestUpdate[] | null, fetchedAt: numb
       document.removeEventListener('visibilitychange', refresh)
       window.removeEventListener('pageshow', refresh)
     }
-  }, [initial, fetchedAt])
-  return items
+  }, [page, initial, fetchedAt, featuredChapter, featuredRevision])
+  return state?.page === page ? state.updates : page
 }

@@ -29,8 +29,18 @@ try {
   await guest.waitForFunction(() => document.querySelector('textarea')?.value === '带我看看这部作品。')
   assert.ok(!(await guest.context().cookies()).some(cookie => cookie.name === 'folio_guest'))
   const send = guest.getByRole('button', { name: '发送' })
+  const attempts = []
+  await guest.route('**/reader-auth/exploration/tidepost', async route => {
+    if (route.request().method() !== 'POST') return route.continue()
+    attempts.push(route.request().postDataJSON())
+    if (attempts.length === 1) return route.abort('internetdisconnected')
+    return route.continue()
+  })
   await send.click()
+  await guest.getByRole('button', { name: '重新发送' }).click()
   await guest.waitForURL(u => u.searchParams.has('session'))
+  assert.deepEqual(attempts[0], attempts[1], 'network retry must replay the same turn ID and payload')
+  await guest.unroute('**/reader-auth/exploration/tidepost')
   const trialSession = new URL(guest.url()).searchParams.get('session')
   const answers = guest.getByText('这个细节还没法确认。', { exact: true })
   await answers.first().waitFor()
@@ -49,11 +59,13 @@ try {
   await send.click()
   await guest.getByText(/免费试聊 10 轮已用完/).waitFor()
   assert.equal(await guestComposer.inputValue(), '第十一个问题')
-  assert.equal(await guest.evaluate(() => sessionStorage.getItem('folio.work-question.tidepost')), '第十一个问题')
+  assert.equal(await guest.evaluate(session => sessionStorage.getItem('folio.work-question.tidepost.' + session), trialSession), '第十一个问题')
   await claim(guest, 'guest-work@example.invalid', process.env.FOLIO_TEST_WORK_CODE)
   await answers.nth(9).waitFor()
   assert.equal(new URL(guest.url()).searchParams.get('session'), trialSession)
   await guest.waitForFunction(() => document.querySelector('textarea')?.value === '第十一个问题')
+  await send.click()
+  await answers.nth(10).waitFor()
   await guest.close()
 
   const role = await browser.newPage()
@@ -128,6 +140,12 @@ try {
   assert.equal((await switched.json()).chapter, 'night-courier')
   assert.equal(submitted.at(-1).chapter, 'night-courier')
   assert.equal(submitted.at(-1).session, pinned)
+
+  const unavailable = '10000000-0000-4000-8000-000000000001'
+  await page.goto(new URL(root + '?explore=1&session=' + unavailable, url).href)
+  await page.getByText('这段对话暂时打不开。').waitFor()
+  await page.getByRole('link', { name: '回到剧情问答' }).click()
+  await page.waitForURL(current => current.searchParams.has('session') && current.searchParams.get('session') !== unavailable)
 } finally {
   await browser?.close()
   await vite.close()

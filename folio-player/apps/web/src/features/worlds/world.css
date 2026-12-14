@@ -355,3 +355,16 @@
 .episode-plate figcaption {margin-top:8px;color:var(--dim);font-size:13px;}
 .episode-heading h1 {font:650 clamp(36px,6vw,66px)/1.1 var(--display);margin:12px 0;}
 .episode-heading p {color:var(--muted);}
+
+.world-conversation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.world-conversation-actions a {
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 8px 14px;
+}

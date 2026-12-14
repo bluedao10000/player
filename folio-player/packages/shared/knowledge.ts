@@ -80,6 +80,7 @@ export type CharacterCard = {
 }
 export type ChapterCard = {
   edition_hook?: string
+  edition_question?: string
   edition_variant?: string
   companion_topics?: string[]
   slug: string

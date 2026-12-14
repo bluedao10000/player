@@ -7,6 +7,8 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -35,7 +37,8 @@ func TestLatestUpdatesUsesDomesticPilotsBeforeLimitingAndRevalidates(t *testing.
 		if available.Load() {
 			items = append(items,
 				`{"work":"pilot","chapter":"episode-three","workName":"Pilot","episode":3,"status":"aired","href":"/work/pilot/chapter/episode-three","availableAt":"2026-12-10T00:00:00Z","airedAt":"2026-12-09T00:00:00Z","revision":1}`,
-				`{"work":"pilot","chapter":"episode-two","workName":"Pilot","episode":2,"status":"aired","href":"/work/pilot/chapter/episode-two","availableAt":"2026-12-10T00:00:00Z","airedAt":"2026-12-09T00:00:00Z","revision":4,"image":"https://private-r2.example/cover?signature=private","source":"private draft"}`)
+				`{"work":"pilot","chapter":"episode-two","workName":"Pilot","episode":2,"status":"aired","href":"https://private.example/draft","availableAt":"2026-12-10T00:00:00Z","airedAt":"2026-12-09T00:00:00Z","revision":3}`,
+				`{"work":"pilot","chapter":"episode-two","workName":"Pilot","episode":2,"status":"aired","href":"/work/pilot/chapter/episode-two","availableAt":"2026-12-10T00:00:00Z","airedAt":"2026-12-09T00:00:00Z","revision":4,"image":"/art/pilot-cover.webp","hook":{"source":"private draft"},"source":"private draft"}`)
 		}
 		_, _ = io.WriteString(w, `{"items":[`+strings.Join(items, ",")+`]}`)
 	}))
@@ -47,6 +50,26 @@ func TestLatestUpdatesUsesDomesticPilotsBeforeLimitingAndRevalidates(t *testing.
 	t.Setenv("ROLEPLAY_ENABLED", "true")
 	t.Setenv("WEEKLY_PILOT_WORKS", "pilot")
 	t.Setenv("ROLEPLAY_PILOT_EPISODES", "pilot/episode-two")
+	manifestPath := filepath.Join(t.TempDir(), "editions.json")
+	t.Setenv("OPS_EDITION_MANIFEST", manifestPath)
+	modified := time.Date(2026, time.December, 10, 0, 0, 0, 0, time.UTC)
+	writeEdition := func(question, image string) {
+		t.Helper()
+		raw := fmt.Sprintf(`{
+			"pilot/episode-two":{"title":"公开标题","intro":"公开导语","image":%q,"guide":{"questions":["开头提到的术语是什么意思？","第二处伏笔在哪里？",%q,"解析备忘"],"recap":["private recap"]}},
+			"pilot/episode-three":{"title":"下集标题","intro":"下集导语","image":%q,"guide":{"questions":["下集的问题？"]}}
+		}`, image, question, "/i/"+strings.Repeat("b", 64))
+		if err := os.WriteFile(manifestPath, []byte(raw), 0600); err != nil {
+			t.Fatal(err)
+		}
+		modified = modified.Add(time.Second)
+		if err := os.Chtimes(manifestPath, modified, modified); err != nil {
+			t.Fatal(err)
+		}
+	}
+	chapterImage := "/i/" + strings.Repeat("a", 64)
+	const publicQuestion = "猫猫明明不想跳舞，最后会怎么应对伸来的手？"
+	writeEdition("  "+publicQuestion+"  ", chapterImage)
 	router := gin.New()
 	Routes(router, nil)
 	read := func(router *gin.Engine, method, query, tag string, status int) *httptest.ResponseRecorder {
@@ -64,9 +87,15 @@ func TestLatestUpdatesUsesDomesticPilotsBeforeLimitingAndRevalidates(t *testing.
 	}
 	const cn = "?region=cn&pilotWork=other&pilotEpisode=other/episode-two"
 	first := read(router, http.MethodGet, cn, "", http.StatusOK)
-	var feed latestFeed
+	var feed struct {
+		Items []struct {
+			Episode, Revision int
+			Image, Hook       string
+		}
+	}
 	if err := json.Unmarshal(first.Body.Bytes(), &feed); err != nil || len(feed.Items) != 1 || feed.Items[0].Revision != 4 ||
-		feed.Items[0].Episode != 2 || strings.Contains(first.Body.String(), "private") {
+		feed.Items[0].Episode != 2 || feed.Items[0].Hook != publicQuestion || feed.Items[0].Image != chapterImage ||
+		strings.Contains(first.Body.String(), "private") {
 		t.Fatalf("unexpected feed: %s (%v)", first.Body, err)
 	}
 	tag := first.Header().Get("ETag")
@@ -75,9 +104,21 @@ func TestLatestUpdatesUsesDomesticPilotsBeforeLimitingAndRevalidates(t *testing.
 		read(router, http.MethodHead, cn, "", http.StatusOK).Header().Get("ETag") != tag {
 		t.Fatal("incorrect validators")
 	}
+	writeEdition("她从哪里看出了破绽？", chapterImage)
+	edited := read(router, http.MethodGet, cn, tag, http.StatusOK)
+	if edited.Header().Get("ETag") == tag || !strings.Contains(edited.Body.String(), `"hook":"她从哪里看出了破绽？"`) {
+		t.Fatalf("question change did not invalidate the feed: %s", edited.Body)
+	}
+	writeEdition("这行为什么不应来自无效发行？", "https://private.example/cover")
+	fallback := read(router, http.MethodGet, cn, edited.Header().Get("ETag"), http.StatusOK)
+	if strings.Contains(fallback.Body.String(), `"hook"`) || !strings.Contains(fallback.Body.String(), `"image":"/art/pilot-cover.webp"`) {
+		t.Fatalf("invalid edition did not fall back to the original item: %s", fallback.Body)
+	}
+	writeEdition("她从哪里看出了破绽？", chapterImage)
 	available.Store(false)
-	after := read(router, http.MethodGet, cn, tag, http.StatusOK)
-	if after.Body.String() != `{"items":[]}` || after.Header().Get("ETag") == tag {
+	fallbackTag := fallback.Header().Get("ETag")
+	after := read(router, http.MethodGet, cn, fallbackTag, http.StatusOK)
+	if after.Body.String() != `{"items":[]}` || after.Header().Get("ETag") == fallbackTag {
 		t.Fatalf("withdrawn feed did not change: %s", after.Body)
 	}
 	read(router, http.MethodGet, "?region=global", "", http.StatusBadRequest)
@@ -88,7 +129,7 @@ func TestLatestUpdatesUsesDomesticPilotsBeforeLimitingAndRevalidates(t *testing.
 		read(off, http.MethodGet, cn, "", http.StatusServiceUnavailable)
 		t.Setenv(flag, "true")
 	}
-	if calls.Load() != 4 {
+	if calls.Load() != 6 {
 		t.Fatalf("wanted a live request for each valid request: %d", calls.Load())
 	}
 }

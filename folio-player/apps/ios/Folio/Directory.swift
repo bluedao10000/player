@@ -1,25 +1,95 @@
 import SwiftUI
 
+enum DirectorySection: String, CaseIterable {
+  case works, cast, stories
+
+  var title: String {
+    switch self {
+    case .works: "作品"
+    case .cast: "角色"
+    case .stories: "故事"
+    }
+  }
+}
+
+struct ReaderSegments<Option: Hashable>: View {
+  let options: [Option]
+  @Binding var selection: Option
+  let label: String
+  let title: (Option) -> String
+  let identifier: (Option) -> String
+  @Environment(\.dynamicTypeSize) private var textSize
+
+  var body: some View {
+    Group {
+      if textSize.isAccessibilitySize {
+        VStack(spacing: 2) { segments }
+      } else {
+        HStack(spacing: 2) { segments }
+      }
+    }
+    .padding(3)
+    .editorialCard(cornerRadius: 12)
+    .accessibilityElement(children: .contain)
+    .accessibilityLabel(label)
+  }
+
+  private var segments: some View {
+    ForEach(options, id: \.self) { option in
+      let isSelected = selection == option
+      Button {
+        selection = option
+      } label: {
+        Text(title(option))
+          .font(.subheadline.weight(isSelected ? .semibold : .medium))
+          .foregroundStyle(isSelected ? starlight : editorialMuted)
+          .multilineTextAlignment(.center)
+          .padding(.horizontal, 4)
+          .padding(.vertical, 6)
+          .frame(maxWidth: .infinity, minHeight: 44)
+          .background(isSelected ? surfaceElevated : .clear, in: .rect(cornerRadius: 9))
+          .contentShape(.rect(cornerRadius: 9))
+      }
+      .buttonStyle(.plain)
+      .accessibilityAddTraits(isSelected ? .isSelected : [])
+      .accessibilityIdentifier(identifier(option))
+    }
+  }
+}
+
 struct DirectoryView: View {
-  let section: FolioTab
+  @Binding var section: DirectorySection
+  @Binding var query: String
   let catalog: ContentLoad<Catalog>
   let retry: () -> Void
   @Environment(\.dynamicTypeSize) private var textSize
-  @State private var query = ""
-  @State private var workFilter: String?
+  @FocusState private var searchFocused: Bool
+  @State private var workFilters: [DirectorySection: String] = [:]
+
+  private var isSearching: Bool { !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+  private var workFilter: String? { workFilters[section] }
 
   var body: some View {
     ScrollView {
       LazyVStack(alignment: .leading, spacing: 16) {
         search
+        if !isSearching {
+          ReaderSegments(options: DirectorySection.allCases, selection: $section,
+            label: "书库分类", title: { $0.title }, identifier: { "library-section-" + $0.rawValue })
+        }
         if let catalog = catalog.value {
-          if section == .works { works(catalog) }
-          else { entries(catalog) }
+          if isSearching {
+            searchResults(catalog)
+          } else if section == .works {
+            works(catalog)
+          } else {
+            entries(catalog)
+          }
         } else if case .failed = catalog {
           DirectoryFailure(action: retry)
-          if section == .works { lookupLink }
+          lookupLink
         } else {
-          ProgressView("正在加载目录…")
+          ProgressView("正在加载书库…")
         }
       }
       .frame(maxWidth: 760)
@@ -35,9 +105,11 @@ struct DirectoryView: View {
   private var search: some View {
     HStack(spacing: 10) {
       Image(systemName: "magnifyingglass").foregroundStyle(.secondary).accessibilityHidden(true)
-      TextField(section.searchPrompt, text: $query)
+      TextField("搜索作品、角色或章节", text: $query)
+        .focused($searchFocused)
         .accessibilityIdentifier("catalog-search")
         .submitLabel(.search)
+        .onSubmit { searchFocused = false }
         .autocorrectionDisabled()
       if !query.isEmpty {
         Button { query = "" } label: {
@@ -56,7 +128,7 @@ struct DirectoryView: View {
   }
 
   @ViewBuilder private func works(_ catalog: Catalog) -> some View {
-    let results = catalog.matchingWorks(query)
+    let results = catalog.matchingWorks("")
     HStack(alignment: .firstTextBaseline) {
       Text("\(results.count) 部作品").font(.subheadline).foregroundStyle(.secondary)
       Spacer()
@@ -72,26 +144,18 @@ struct DirectoryView: View {
   }
 
   @ViewBuilder private func entries(_ catalog: Catalog) -> some View {
-    Picker("按作品筛选", selection: $workFilter) {
-      Text("全部作品").tag(nil as String?)
-      ForEach(catalog.orderedWorks) { work in
-        Text(work.edition.isEmpty ? work.title : work.title + " · " + work.edition)
-          .tag(Optional(work.slug))
-      }
-    }
-    .pickerStyle(.menu)
-    .tint(sky)
-    .accessibilityIdentifier("directory-work-filter")
+    workPicker(catalog)
 
-    let groups = catalog.entryGroups(section == .cast ? .character : .chapter, query: query, work: workFilter)
+    let groups = catalog.entryGroups(section == .cast ? .character : .chapter, query: "", work: workFilter)
     let count = groups.reduce(0) { $0 + $1.entries.count }
     HStack {
       Text(section == .cast ? "\(count) 位角色" : "\(count) 章故事")
         .font(.subheadline).foregroundStyle(.secondary)
-      if workFilter != nil || !query.isEmpty {
+      if workFilter != nil {
         Spacer()
-        Button("清除筛选") { workFilter = nil; query = "" }
+        Button("清除筛选") { workFilters[section] = nil }
           .font(.subheadline.weight(.medium)).foregroundStyle(sky)
+          .frame(minHeight: 44)
       }
     }
 
@@ -99,9 +163,7 @@ struct DirectoryView: View {
       empty(section == .cast ? "角色" : "章节")
     } else if section == .cast {
       LazyVGrid(columns: columns, alignment: .leading, spacing: 19) {
-        ForEach(groups.flatMap { group in group.entries.map { CatalogItem(work: group.work, entry: $0) } }) {
-          PortraitTile(item: $0)
-        }
+        ForEach(catalogItems(groups)) { PortraitTile(item: $0) }
       }
     } else {
       ForEach(groups) { group in
@@ -112,6 +174,79 @@ struct DirectoryView: View {
         }
       }
     }
+  }
+
+  private func workPicker(_ catalog: Catalog) -> some View {
+    Picker("按作品筛选", selection: Binding(get: { workFilter }, set: { workFilters[section] = $0 })) {
+      Text("全部作品").tag(nil as String?)
+      ForEach(catalog.orderedWorks) { work in
+        Text(work.edition.isEmpty ? work.title : work.title + " · " + work.edition)
+          .tag(Optional(work.slug))
+      }
+    }
+    .pickerStyle(.menu)
+    .tint(sky)
+    .frame(minHeight: 44)
+    .accessibilityIdentifier("directory-work-filter")
+  }
+
+  @ViewBuilder private func searchResults(_ catalog: Catalog) -> some View {
+    let works = catalog.matchingWorks(query).filter { workFilter == nil || $0.slug == workFilter }
+    let cast = catalogItems(catalog.entryGroups(.character, query: query, work: workFilter))
+    let chapters = catalogItems(catalog.entryGroups(.chapter, query: query, work: workFilter))
+    workPicker(catalog)
+    if works.isEmpty && cast.isEmpty && chapters.isEmpty {
+      Text("没找到匹配的作品、角色或章节，试试换个关键词。")
+        .font(.subheadline).foregroundStyle(.secondary)
+        .padding(.vertical, 10)
+    }
+    if !works.isEmpty {
+      ReaderSection(title: "作品") {
+        LazyVStack(spacing: 0) {
+          ForEach(works) { work in
+            if work.id != works.first?.id { EditorialDivider(leading: 54) }
+            NavigationLink(value: Page.world(work.slug)) {
+              EditorialRow(title: work.title, icon: "books.vertical",
+                detail: work.edition.isEmpty ? nil : work.edition)
+            }
+            .accessibilityIdentifier("world-" + work.slug)
+          }
+        }
+        .editorialCard()
+      }
+    }
+    if !cast.isEmpty {
+      ReaderSection(title: "角色") {
+        entryResults(cast, kind: .character)
+      }
+    }
+    if !chapters.isEmpty {
+      ReaderSection(title: "故事") {
+        entryResults(chapters, kind: .chapter)
+      }
+    }
+  }
+
+  private func catalogItems(_ groups: [CatalogGroup]) -> [CatalogItem] {
+    groups.flatMap { group in group.entries.map { CatalogItem(work: group.work, entry: $0) } }
+  }
+
+  private func entryResults(_ items: [CatalogItem], kind: CatalogEntryKind) -> some View {
+    LazyVStack(spacing: 0) {
+      ForEach(items) { item in
+        if item.id != items.first?.id { EditorialDivider(leading: 54) }
+        let page: Page = switch kind {
+        case .character: .person(item.work.slug, item.entry.slug)
+        case .chapter: .chapter(item.work.slug, item.entry.slug)
+        }
+        NavigationLink(value: page) {
+          EditorialRow(title: item.entry.title, icon: kind == .character ? "person" : "book",
+            detail: item.work.title)
+        }
+        .accessibilityIdentifier("entry-" + item.entry.slug)
+      }
+    }
+    .editorialCard()
   }
 
   private var columns: [GridItem] {
@@ -127,8 +262,7 @@ struct DirectoryView: View {
   }
 
   private func empty(_ noun: String) -> some View {
-    let hasFilter = workFilter != nil || !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    return Text(hasFilter ? "没找到匹配的\(noun)，试试换个关键词。" : "这里还没有\(noun)。")
+    Text(workFilter == nil ? "这里还没有\(noun)。" : "这部作品还没有\(noun)。")
       .font(.subheadline).foregroundStyle(.secondary).padding(.vertical, 10)
   }
 }

@@ -1,0 +1,23 @@
+-- name: SeedActivityMetadata
+INSERT INTO knowledge_content_publications(work,revision,digest,published,sitemap) VALUES
+('sample','1','sample',true,'{"items":[]}'), ('removed','1','removed',false,NULL);
+INSERT INTO knowledge_content_pages(work,page,body) VALUES
+('sample','roleplay/episode-1','{"work":"sample","chapter":"episode-1","episode":1,"revision":5,
+ "regions":{"cn":"2020-01-01T00:00:00Z","global":"2020-01-01T00:00:00Z"},
+ "scenes":[{"id":"room","characterName":"Character","opening":"private opening"}],
+ "editorial":{"predictions":[{"title":"guess title"}]}}'),
+('sample','roleplay/episode-2','{"work":"sample","chapter":"episode-2","episode":2,"revision":1,
+ "regions":{"cn":"2020-01-01T00:00:00Z","global":"2999-01-01T00:00:00Z"},
+ "editorial":{"followups":[
+  {"chapter":"episode-1","revision":5,"predictionIndex":0,"outcome":"open","prediction":{"title":"guess title"},"reason":"private reason"},
+  {"chapter":"episode-1","revision":4,"predictionIndex":1,"outcome":"confirmed","prediction":{"title":"older guess"}},
+  {"chapter":"episode-1","revision":5,"predictionIndex":2,"outcome":"refuted"}
+ ]}}'),
+('sample','roleplay/episode-3','{"work":"sample","chapter":"episode-3","episode":3,"revision":1,
+ "jpPublishedAt":"2021-01-01T00:00:00Z","regions":{"cn":"2999-01-01T00:00:00Z","jp":"2021-01-01T00:00:00Z"},
+ "editorial":{"followups":[{"chapter":"episode-1","revision":5,"predictionIndex":0,"outcome":"confirmed","prediction":{}}]}}'),
+('sample','roleplay/episode-4','{"work":"sample","chapter":"episode-4","episode":4,"revision":1,
+ "regions":{"cn":"2999-01-01T00:00:00Z"},
+ "editorial":{"followups":[{"chapter":"episode-1","revision":5,"predictionIndex":0,"outcome":"refuted","prediction":{}}]}}'),
+('removed','roleplay/episode-1','{"work":"removed","chapter":"episode-1","episode":1,"revision":1,
+ "regions":{"cn":"2020-01-01T00:00:00Z"},"scenes":[{"id":"removed","characterName":"Removed"}]}');

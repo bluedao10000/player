@@ -12,16 +12,14 @@ import type {
   discoverHome,
   discoverySearch,
 } from './discover'
-import { homeAgentEntry, homeChatHref, latestEpisodeImage } from './home-agent'
+import { HomeDiscovery } from './home-discovery'
 import { useLatestUpdates } from './use-latest-updates'
-import { WeeklySection } from './weekly-section'
 import './discover.css'
 import './home-agent.css'
 
 const stripSizes = '(max-width: 650px) 42vw, (max-width: 920px) 22vw, min(16vw, 200px)'
 const chapterSizes = '(max-width: 650px) max(80px, 29vw), min(15vw, 184px)'
 const sceneSizes = '(max-width: 650px) 100vw, min(50vw, 632px)'
-const leadWidths = [480, 800, 1280, 1600]
 
 function DiscoverImage({ reference, sizes, widths = thumbnailWidths, loading = 'lazy', ...imgProps }: {
   reference: string | null | undefined
@@ -84,86 +82,10 @@ export function DiscoverHome({
 }: {
   page: Awaited<ReturnType<typeof discoverHome>>
 }) {
-  const [lead, ...features] = page.featured
-  const latest = useLatestUpdates(page.latest, page.latestFetchedAt)
-  const agent = homeAgentEntry({ ...page, latest })
-  const hasLatest = Boolean(latest?.length)
+  const updates = useLatestUpdates(page)
   return (
     <Layout active="discover">
-      <section className="folio-agent" aria-labelledby="home-agent-heading" data-latest={hasLatest || undefined}>
-        <div className="folio-agent-art" aria-hidden="true" />
-        {agent.image && <div className="folio-agent-cover" aria-hidden="true">
-          <DiscoverImage reference={agent.image} sizes="(max-width: 650px) 85vw, min(72vw, 920px)"
-            widths={leadWidths} loading="eager" fetchPriority="high" />
-        </div>}
-        <div className="folio-agent-copy">
-          <p className="folio-agent-label">{hasLatest ? agent.label : 'Folio Agent · ' + agent.label}</p>
-          <h1 id="home-agent-heading">{agent.heading}<span>{agent.accent}</span></h1>
-          {agent.description && <p className="folio-agent-description">{agent.description}</p>}
-          {agent.context ? <p className="folio-agent-context" id="home-agent-context">{agent.context}</p> : null}
-          <a className="folio-agent-action" href={agent.href}
-            aria-describedby={agent.context ? 'home-agent-context' : undefined}>{agent.action}</a>
-        </div>
-      </section>
-      {latest && latest.length > 1 && <section className="folio-latest" aria-labelledby="latest-updates-heading">
-        <h2 id="latest-updates-heading">最新可聊</h2>
-        <ul className="folio-latest-list">
-          {latest.slice(1).map(item => <li key={item.work}>
-            <a className="folio-latest-card" href={homeChatHref(item, page)}>
-              <div className="folio-latest-cover"><DiscoverImage reference={latestEpisodeImage(item, page)} sizes="210px" /></div>
-              <strong>{item.workName}</strong>
-              <span>第 {item.episode} 集</span>
-            </a>
-          </li>)}
-        </ul>
-      </section>}
-      {lead ? (
-        <section className="folio-feature" aria-label="精选作品">
-          <article className="folio-lead">
-            <DiscoverImage
-              reference={lead.image}
-              className="folio-art"
-              loading={agent.image ? 'lazy' : 'eager'}
-              fetchPriority={agent.image ? 'low' : 'high'}
-              widths={leadWidths}
-              sizes={features.length ? '(max-width: 650px) 100vw, min(68vw, 884px)' : 'min(100vw, 1280px)'}
-            />
-            <div className="folio-copy">
-              <small>
-                <Icon name="spark" size={15} />
-                本期精选 <i /> {lead.edition}
-              </small>
-              <h2>
-                <a href={lead.href}>{lead.title}</a>
-              </h2>
-              <p>{lead.intro}</p>
-              <a className="button" href={lead.href}>
-                进入作品 <Icon name="arrow" size={16} />
-              </a>
-            </div>
-          </article>
-          {features.length > 0 && (
-            <div className="folio-companions">
-              {features.map((w) => (
-                <a href={w.href} key={w.href}>
-                  <DiscoverImage
-                    reference={w.image}
-                    className="folio-art"
-                    sizes="(max-width: 650px) calc(50vw - 20px), min(30vw, 384px)"
-                    fetchPriority="low"
-                  />
-                  <div>
-                    <small>{w.edition}</small>
-                    <strong>{w.title}</strong>
-                  </div>
-                  <Icon name="forward" size={20} />
-                </a>
-              ))}
-            </div>
-          )}
-        </section>
-      ) : null}
-      <WeeklySection updates={page.weekly} />
+      <HomeDiscovery page={page} updates={updates} />
       <ContinueReading />
       <section className="folio-section" id="world">
         <SectionHeader href="/works" link={'全部 ' + page.total + ' 部作品'}>

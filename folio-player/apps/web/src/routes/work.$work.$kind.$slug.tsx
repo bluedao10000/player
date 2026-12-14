@@ -1,6 +1,6 @@
 import { readableChapters } from '../features/worlds/work-chat-data'
 import { EpisodeRoleplayPage } from '../features/worlds/episode-roleplay'
-import { latestRevision } from '../features/worlds/latest-updates'
+import { episodeRoleplayRequested, episodeRoleplayTarget } from '../features/worlds/episode-roleplay-links'
 import { chapterHead, characterHead, sceneHead } from '../features/seo/world'
 import { createFileRoute, notFound, redirect, useRouterState } from '@tanstack/react-router'
 import { character, chapter, scene, overview } from '../features/worlds/api'
@@ -9,8 +9,7 @@ import { ChapterPage, PersonPage, ScenePage, WorkPage } from '../features/worlds
 export const Route = createFileRoute('/work/$work/$kind/$slug')({
   loaderDeps: ({ search }) => ({
     explore: 'explore' in search && String(search.explore) === '1',
-    roleplay: 'roleplay' in search && String(search.roleplay) === '1',
-    expectedRevision: 'latestRevision' in search ? latestRevision(search.latestRevision) : undefined,
+    roleplay: episodeRoleplayRequested('roleplay' in search ? search.roleplay : undefined, 'roleScene' in search || 'roleCharacter' in search),
   }),
   loader: async ({ params, location, deps }) => {
     const data = { work: params.work, slug: params.slug }
@@ -25,7 +24,7 @@ export const Route = createFileRoute('/work/$work/$kind/$slug')({
         }
       }
       case 'chapter': {
-        if (deps.roleplay) return { kind: 'roleplay' as const, ...data, expectedRevision: deps.expectedRevision }
+        if (deps.roleplay) return { kind: 'roleplay' as const, ...data }
         if (deps.explore && !location.hash) {
           const world = await overview({ data: params.work })
           const selected = readableChapters(world).find(item => item.slug === data.slug)
@@ -76,7 +75,8 @@ function WorldDetail() {
     case 'chapter':
       return <ChapterPage {...data.page} />
     case 'roleplay':
-      return <EpisodeRoleplayPage work={data.work} chapter={data.slug} expectedRevision={data.expectedRevision} />
+      return <EpisodeRoleplayPage work={data.work} chapter={data.slug}
+        target={episodeRoleplayTarget(new URLSearchParams(typeof window === 'undefined' ? search : window.location.search))} />
     case 'scene':
       return <ScenePage {...data.page} />
   }

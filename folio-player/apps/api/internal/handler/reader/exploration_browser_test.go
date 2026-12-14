@@ -85,9 +85,18 @@ func TestExplorationBrowserRestoresChapter(t *testing.T) {
 		}
 		codes = append(codes, code)
 	}
-	jobs := make(chan ExplorationJob, 8)
-	runtime := NewExplorationRuntime(db, 1, exploreTestExecutor(func(_ context.Context, t *TurnExecution) (TurnResult, error) {
-		jobs <- t.Job
+	const guestTurns = 10
+	wantChapters := append(make([]string, guestTurns+1), "last-ferry", "last-ferry", "night-courier")
+	for i := 0; i <= guestTurns; i++ {
+		wantChapters[i] = "night-courier"
+	}
+	jobs := make(chan ExplorationJob, len(wantChapters))
+	runtime := NewExplorationRuntime(db, 1, exploreTestExecutor(func(ctx context.Context, t *TurnExecution) (TurnResult, error) {
+		select {
+		case jobs <- t.Job:
+		case <-ctx.Done():
+			return TurnResult{}, ctx.Err()
+		}
 		return TurnResult{Outcome: "local_answer", AnswerStatus: "full"}, t.Publish("这个细节还没法确认。", nil, nil)
 	}))
 	done := make(chan struct{})
@@ -105,10 +114,10 @@ func TestExplorationBrowserRestoresChapter(t *testing.T) {
 	if output, err := browser.CombinedOutput(); err != nil {
 		t.Fatalf("browser: %v\n%s", err, output)
 	}
-	for i, chapter := range []string{"night-courier", "night-courier", "last-ferry", "last-ferry", "night-courier"} {
+	for i, chapter := range wantChapters {
 		select {
 		case job := <-jobs:
-			if i < 2 && job.ContextKind != "work" || i >= 2 && job.ContextKind != "chapter" {
+			if i <= guestTurns && job.ContextKind != "work" || i > guestTurns && job.ContextKind != "chapter" {
 				t.Fatalf("wrong context kind %s", job.ContextKind)
 			}
 			if job.Chapter != chapter {

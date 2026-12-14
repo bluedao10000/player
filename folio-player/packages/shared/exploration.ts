@@ -282,6 +282,9 @@ export function explorationSessionUrl(path: string, sessionId: string | undefine
 
 export function explorationUpstream(path: string, requestUrl: string, origin: string) {
   const url = new URL('/api/v1/reader/' + path, origin)
+  if (roleplayRequest(path, false) === 'status') {
+    for (const character of new URL(requestUrl).searchParams.getAll('character')) url.searchParams.append('character', character)
+  }
   if ((explorationRequestAllowed(path, true) || explorationRequestAllowed(path, false)) && !path.endsWith('/sessions')) {
     const params = new URL(requestUrl).searchParams
     if (path.endsWith('/compare')) {

@@ -8,6 +8,11 @@ import {
 import './weekly-updates.css'
 
 export function WeeklySection({ updates }: { updates: WeeklyUpdate[] | null }) {
+  if (updates?.length === 0) return null
+  return <WeeklyAccountEpisodes updates={updates} />
+}
+
+function WeeklyAccountEpisodes({ updates }: { updates: WeeklyUpdate[] | null }) {
   const account = useAccount()
   const reader = account && account !== 'error' && !account.pending ? account.id : undefined
   return <WeeklyEpisodes key={reader ?? ''} updates={updates} reader={reader} />
@@ -71,7 +76,6 @@ function WeeklyEpisodes({ updates, reader }: { updates: WeeklyUpdate[] | null; r
   return <section className="folio-weekly-updates" aria-labelledby="weekly-updates-heading">
     <h2 id="weekly-updates-heading">{labels.title}</h2>
     {updates === null && <p role="status">{labels.failed}</p>}
-    {updates?.length === 0 && <p>{labels.empty}</p>}
     {followError && <p role="status">{followError === 'load' ? labels.followsError : labels.followError}</p>}
     {currentWatches && !watched && <p role="status">{labels.watchesError}</p>}
     {rows.length > 0 && <ul className="folio-weekly-list">

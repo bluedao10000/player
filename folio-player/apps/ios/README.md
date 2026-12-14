@@ -97,6 +97,36 @@ xcodebuild -xctestrun "$folio_test_run" -destination "id=$FOLIO_SIMULATOR_ID" \
 
 模拟器登录需要 Xcode 在链接时写入测试应用的 Keychain 权限。上面的第二次构建只为 Dev App 注入临时权限文件，第一步生成的测试运行器沿用默认签名。
 
+### 跨作品回访验收
+
+「发现」只列最近两段对话，点「全部」或底栏「对话」可筛选和翻页。作品、角色、故事统一从「书库」检索。[回访设计](../../docs/ios-chat-design.md)说明了原会话恢复、观看确认与服务升级顺序。
+
+在本目录运行 `python3 -B Fixtures/activity_server.py --port 49047`。该服务只监听本机，使用测试作品和本地账户。在独立的未登录模拟器上沿用上面的 Dev 测试构建与临时钥匙串配置，运行以下命令。测试用例从该服务取得模拟验证码，全程无需真实邮件或线上服务。
+
+~~~sh
+TEST_RUNNER_FOLIO_SITE_URL=http://127.0.0.1:49047 \
+TEST_RUNNER_FOLIO_ACTIVITY_TEST=1 \
+xcodebuild -xctestrun "$folio_test_run" -destination "id=$FOLIO_SIMULATOR_ID" \
+  -parallel-testing-enabled NO \
+  -only-testing:ReadingUITests/ReadingTests/testFourTabNavigationOffline \
+  -only-testing:ReadingUITests/ReadingTests/testUnifiedCatalogSearch \
+  -only-testing:ReadingUITests/ReadingTests/testEditorialRoleplayOpeningPrompt \
+  -only-testing:ReadingUITests/ReadingTests/testRoleplayRerollRetriesWithoutReplacingUntilSuccess \
+  -only-testing:ReadingUITests/ReadingTests/testRoleplayEpisodeCompanionKeepsRoomAndDraft \
+  -only-testing:ReadingUITests/ReadingTests/testRoleplayRecommendationRecoversSameEpisode \
+  -only-testing:ReadingUITests/ReadingTests/testExactRoleplayInviteAndExpiredRecovery \
+  -only-testing:ReadingUITests/ReadingTests/testRoleplayGuestClaimsOriginalRoomAndRetries \
+  -only-testing:ReadingUITests/ReadingTests/testActivityJourney test-without-building
+~~~
+
+重点检查同一关键词能命中作品、角色和章节。登录后，首页不展示原话或猜想答案。从「发现」进入角色对话，写下草稿后返回并重启应用。从「对话」打开原会话，应能找回未发送的文字。切到另一部作品的剧情陪聊，核对原来的问答。夹具故意让翻页首次失败，重试应补齐旧记录。看完后才可查看对应猜想结果。停留在详情时切到「我的」退出，回到「对话」不能残留上一个读者的记录。
+
+角色房间还要核对以下行为。
+
+- 两句超过 14 字的编辑开场词都应完整展示和发送。检查长按编辑、空文案与第一次发言后收起选项。
+- 「换个说法」可从菜单和长按进入。取消保留原话。测试服务第一次返回相同回答错误，重试须复用请求 ID。成功后读者的原话和草稿不变，同一轮不能再次替换。
+- 「和 Folio 聊这集剧情」应先核对观看记录，不能展示测试服务预置的后续集问答。第一次发送才新建本集陪聊，返回时原房间和草稿仍在，再打开能接上本集的问答。
+
 ## 读者账户与购买
 
 | 入口 | App 行为 | 数据归属 |
@@ -135,6 +165,17 @@ App Store Connect 的同一个订阅组提供 Plus 和 Pro 月度自动续期商
 公开隐私政策地址使用 `https://www.codeiy.com/privacy-policy`。在发布之前核对网页正文、账号与第三方处理说明及 App Store Connect 中的链接。将新 App 版本、首个订阅群组和 Plus/Pro 两个商品加入同一送审草稿。
 
 使用 App Store Server Notifications V2。生产通知投递到正式站的 `/ios-account/native/store/notifications`，沙盒通知投递到独立沙盒域名的同一路径。`deploy/compose.ios-sandbox.yaml` 启动独立的 Reader API、Gin 和 PostgreSQL。配置独立数据库密码和测试邮件，把沙盒 HTTPS 入口的 `/ios-account/` 转发到本机端口 14420。TestFlight 和 `AnimeApp-Sandbox` 使用独立账户服务和钥匙串，目录与图像继续读取正式内容站。
+
+### TestFlight 角色对话的上线检查
+
+正式站目录里有剧集，不代表沙盒账户服务能打开这一幕。沙盒 Compose 须单独配置以下值，凭证仅存于部署环境。
+
+- `IOS_SANDBOX_ROLEPLAY_CONTENT_API_URL` 指向获准只读的内容服务源站，不带路径和查询参数。也可由 `IOS_SANDBOX_CONTENT_API_URL` 提供默认源站。配置专用的 `IOS_SANDBOX_CONTENT_ROLEPLAY_TOKEN`。若设置了 `IOS_SANDBOX_ROLEPLAY_PILOT_EPISODES`，核对目标作品和章节在名单里。
+- `IOS_SANDBOX_EXPLORATION_MODEL_BASE_URL` 与 `IOS_SANDBOX_EXPLORATION_MODEL_MODEL` 指定沙盒模型服务与模型。按网关要求配置 `IOS_SANDBOX_EXPLORATION_MODEL_API`、`IOS_SANDBOX_EXPLORATION_MODEL_PROTOCOL`、`IOS_SANDBOX_EXPLORATION_MODEL_API_KEY` 和 `IOS_SANDBOX_EXPLORATION_MODEL_ACCOUNT`。勿复用正式读者数据库、登录凭证或支付环境。
+
+验收时从正式站 `/ios-data/v1/latest-updates` 取样，在沙盒域名匿名 GET `/ios-account/roleplay/{work}/{chapter}/status`。应返回 200、aired、相同集号和当前修订。带 `?character={slug}` 时仅额外返回角色是否可用，不能泄露场景。404 时检查内容源、读取凭证、开关、试点名单和地区播出状态。禁止将账户请求切到正式站绕过故障。
+
+在授权的测试账号上用 TestFlight 冷启动和热启动分别打开分享链接。确认前检查无剧情泄露，确认后核对角色和场景，手动发一句并验证回复。另测游客登录后恢复同一房间、离线重试一次只产生一轮。只通过公开状态探测不能放行真实对话。
 
 服务端校验 Apple 签名、环境、商品类型、读者与原始交易 ID 的绑定。每笔初购与续费按 Apple 签名的购买时间和到期时间发放当期额度。恢复和通知重放沿用同一交易 ID，退款和撤销退款按签名事件顺序处理。测试两档时用两个独立测试账户，以免订阅组的升降档时点影响单档结果。
 

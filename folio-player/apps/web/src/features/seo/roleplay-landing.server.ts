@@ -1,32 +1,8 @@
-import { latestRevision } from '../worlds/latest-updates'
-
-export type ReadRoleplayStatus = (work: string, chapter: string) => Promise<Response>
-
-type Status = { title?: string; episode: number; status: 'aired' | 'scheduled'; revision?: number }
-
-export async function readRoleplayStatus(read: ReadRoleplayStatus, work: string, chapter: string): Promise<Status | undefined> {
-  try {
-    const response = await read(work, chapter)
-    if (!response.ok) {
-      await response.body?.cancel()
-      return
-    }
-    const value: unknown = await response.json()
-    if (typeof value !== 'object' || value === null || !('episode' in value) || !('status' in value) ||
-      typeof value.episode !== 'number' || !Number.isSafeInteger(value.episode) || value.episode < 1 ||
-      (value.status !== 'aired' && value.status !== 'scheduled')) return
-    const title = 'title' in value && typeof value.title === 'string' ? value.title : undefined
-    const revision = 'revision' in value ? latestRevision(value.revision) : undefined
-    return { title, episode: value.episode, status: value.status, revision }
-  } catch {
-    return
-  }
-}
-
 export const roleplayLandingCopy = {
   zh: {
     heading: '分集对话', aired: '已播出', scheduled: '待播出', episode: (number: number) => `第 ${number} 集`,
-    back: '返回本周更新', unavailable: '这集角色场景暂未开放。', javascript: '启用 JavaScript 后可确认观看进度并进入角色对话。',
+    back: '返回首页', unavailable: '这集角色场景暂未开放。', javascript: '启用 JavaScript 后可确认观看进度并进入角色对话。',
+    invalid: '这条角色链接不完整。', revised: '这条角色链接指向的版本已更新。',
   },
   en: {
     heading: 'Episode conversation', aired: 'Aired', scheduled: 'Upcoming', episode: (number: number) => `Episode ${number}`,

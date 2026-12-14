@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1367E63F30D7068A866718A2 /* ActivityHub.swift in Sources */ = {isa = PBXBuildFile; fileRef = 406F0B761D6347EBB724D635 /* ActivityHub.swift */; };
 		09DC8B1DFB1FEEED9E62D47A /* FolioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF4BE4C529054EEF9BFBEC45 /* FolioApp.swift */; };
 		0AD0723E1ABB0B8A2855AEE1 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3E40B5A83DC085DB73E720 /* Library.swift */; };
 		1B12B91C7248F1046EFBA3C0 /* ReadingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5EAF04D3AB2A4745EB48670 /* ReadingTests.swift */; };
@@ -51,6 +52,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		406F0B761D6347EBB724D635 /* ActivityHub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityHub.swift; sourceTree = "<group>"; };
 		011DDBCA07DC710F7FE7BBCE /* StoreTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = StoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		120097FD10F73D7EDDD5300C /* WeChat.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = WeChat.xcconfig; sourceTree = "<group>"; };
 		19B42A0272A5143BCF214B52 /* Exploration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Exploration.swift; sourceTree = "<group>"; };
@@ -165,6 +167,7 @@
 				EC0D66326B54F2F20E2F30E8 /* Conversation.swift */,
 				7CA8722F8217159BE7723D1A /* Directory.swift */,
 				9642954F203D6F16046E1142 /* Discovery.swift */,
+				406F0B761D6347EBB724D635 /* ActivityHub.swift */,
 				A5E1FD1E432B1E5B4A5DC982 /* EpisodeRoleplay.swift */,
 				19B42A0272A5143BCF214B52 /* Exploration.swift */,
 				D85077E7609C6D6EBFED4A3C /* ExplorationStream.swift */,
@@ -366,6 +369,7 @@
 				63D2C76CF4D086E411590A52 /* Conversation.swift in Sources */,
 				2B89B6E62977D7D2F623DF52 /* Directory.swift in Sources */,
 				33B31327128A1C0216547725 /* Discovery.swift in Sources */,
+				1367E63F30D7068A866718A2 /* ActivityHub.swift in Sources */,
 				AECDFAC478432863360759A2 /* EpisodeRoleplay.swift in Sources */,
 				2048E756670016ECE095CEE6 /* Exploration.swift in Sources */,
 				E62174E827AC2D551C737C1A /* ExplorationStream.swift in Sources */,

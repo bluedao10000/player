@@ -23,11 +23,13 @@ import { Save } from '../post/storage'
 import { ReadingProgress } from '../post/progress'
 import './edition.css'
 import { askHref } from './work-selection'
-import { Fragment, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { Exploration } from './exploration'
 import { explorationSessionId } from '@anime/shared/exploration'
 import { WorkOverview } from './work-overview'
 import { workSelection } from './work-selection'
+import { episodeRoleplayHref } from './episode-roleplay-links'
+import { characterRoleplayLinks } from './roleplay-status'
 
 export function WorldTrail({ work }: { work: WorldCard }) {
   return (
@@ -248,6 +250,7 @@ export function PersonPage({
           <h1>{character.name}</h1>
           <p className="person-role">{character.role}</p>
           {intro && <p id="character-intro">{intro}</p>}
+          <CharacterConversationLinks work={work} character={character} appearances={appearances} />
         </div>
       </header>
       <div className="world-body">
@@ -258,6 +261,26 @@ export function PersonPage({
         </section>
       </div>
     </Layout>
+  )
+}
+
+export function CharacterConversationLinks({ work, character, appearances }: Pick<CharacterDetail, 'work' | 'character' | 'appearances'>) {
+  const [roleplay, setRoleplay] = useState<{ work: string; character: string; href: string }>()
+  useEffect(() => {
+    const controller = new AbortController()
+    void characterRoleplayLinks(work.slug, character.slug, appearances, controller.signal).then(links => {
+      if (!controller.signal.aborted) {
+        setRoleplay(links[0] && { work: work.slug, character: character.slug, href: links[0].href })
+      }
+    })
+    return () => controller.abort()
+  }, [work.slug, character.slug, appearances])
+  const href = roleplay?.work === work.slug && roleplay.character === character.slug ? roleplay.href : undefined
+  return (
+    <nav className="world-conversation-actions" aria-label="对话方式">
+      <a href="#exploration">和 Folio 聊聊{character.name}</a>
+      {href && <a href={href}>和{character.name}说话</a>}
+    </nav>
   )
 }
 
@@ -337,8 +360,8 @@ function Edition({page}: {page: ChapterDetail}) {
         {chapter.image && <ResponsiveArtwork className="edition-image" reference={chapter.image} widths={[480,800,1280]} sizes="(max-width: 900px) 100vw, 760px" alt={chapter.title} fetchPriority="high"/>}
         <header><small>{work.title}　/　{chapter.label}</small>
           <h1>{chapter.title}</h1><p>{chapter.intro}</p>
-          <div className="edition-actions"><a href={ask}>✦ 聊这集</a>
-            <a href={chapter.href+'?roleplay=1#episode-roleplay'}>找角色聊</a>
+          <div className="edition-actions"><a href={ask}>和 Folio 聊剧情</a>
+            <a href={episodeRoleplayHref(chapter.href)}>找角色</a>
             <Save href={chapter.href} title={chapter.title} work={work.title}/>
           </div>
         </header>
@@ -405,7 +428,13 @@ export function ChapterPage(page: ChapterDetail) {
           image={chapter.image}
         />
       )}
-      <div className="column"><EpisodeRoleplay work={work.slug} chapter={chapter.slug} /><Exploration work={work} chapter={chapter} /></div>
+      <div className="column">
+        <nav className="world-conversation-actions" aria-label="对话方式">
+          <a href="#exploration">和 Folio 聊剧情</a>
+          <a href={episodeRoleplayHref(chapter.href)}>找角色</a>
+        </nav>
+        <Exploration work={work} chapter={chapter} />
+      </div>
       <article className="column world-reading" id="chapter-body">
         <Save href={chapter.href} title={chapter.title} work={work.title} />
         {reading.kind === 'research' ? (

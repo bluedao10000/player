@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -43,9 +44,10 @@ type Input struct {
 
 type Exchange struct {
 	Input
-	Mode   Mode   `json:"mode"`
-	Locale string `json:"locale,omitempty"`
-	Answer string `json:"answer,omitempty"`
+	Mode     Mode   `json:"mode"`
+	Locale   string `json:"locale,omitempty"`
+	Answer   string `json:"answer,omitempty"`
+	RerollID string `json:"rerollId,omitempty"`
 }
 
 type State struct {
@@ -189,6 +191,7 @@ func generate(ctx context.Context, model Model, scene Scene, turns []Exchange, q
 	var dialogue []Exchange
 	for _, turn := range turns {
 		if turn.Mode == Acting && turn.Answer != "" {
+			turn.RerollID = ""
 			dialogue = append(dialogue, turn)
 		}
 	}
@@ -239,4 +242,67 @@ Use Voice for delivery. Never quote its samples, use them as scene facts or reve
 		}
 	}
 	return answer, nil
+}
+
+const Reroll Action = "reroll"
+
+var (
+	ErrRerollUnavailable = errors.New("roleplay reply cannot be rerolled")
+	ErrRerollSameReply   = errors.New("roleplay reroll returned the same reply")
+)
+
+func (s State) RerollTarget() string {
+	if s.Mode != Acting || len(s.Turns) == 0 {
+		return ""
+	}
+	last := s.Turns[len(s.Turns)-1]
+	if last.Action != Speak || last.Mode != Acting || strings.TrimSpace(last.Text) == "" ||
+		last.RerollID != "" || utteranceIsSilence(last.Answer) {
+		return ""
+	}
+	return last.ID
+}
+
+func RerollReply(ctx context.Context, model Model, scene Scene, state State, targetID, operationID string) (State, error) {
+	if targetID == "" || operationID == "" || state.RerollTarget() != targetID {
+		return state, ErrRerollUnavailable
+	}
+	for _, turn := range state.Turns {
+		if turn.ID == operationID || turn.RerollID == operationID {
+			return state, ErrRerollUnavailable
+		}
+	}
+	if model == nil {
+		return state, errors.New("roleplay model unavailable")
+	}
+	last := len(state.Turns) - 1
+	original := state.Turns[last]
+	guidance := "For this reply, choose another natural angle or a different immediate detail while staying in the same moment."
+	if original.Locale == "zh-CN" || spokenLanguage(original.Locale) == "" {
+		guidance = "同一句话，换一种接法。先选这个人此刻最在意的一点，照他的说话习惯回应。学他怎么称呼人、怎么断句、会把哪半句咽回去，别照搬样本。别为了显得温柔，给每个人都加一句安慰或省略号。不得换掉读者的问题，也别提重写。"
+	}
+	alternate := ModelFunc(func(ctx context.Context, instructions, prompt string) (string, error) {
+		return model.Roleplay(ctx, instructions+"\n"+guidance, prompt)
+	})
+	answer, err := generate(ctx, alternate, scene, state.Turns[:last], original.Text, original.Locale)
+	if err != nil {
+		return state, err
+	}
+	if err := ctx.Err(); err != nil {
+		return state, err
+	}
+	canonical := normalizeSample(original.Answer)
+	if answer == original.Answer || (canonical != "" && canonical == normalizeSample(answer)) {
+		return state, ErrRerollSameReply
+	}
+	state.Turns = slices.Clone(state.Turns)
+	state.Turns[last].Answer = answer
+	state.Turns[last].RerollID = operationID
+	return state, nil
+}
+
+func utteranceIsSilence(reply string) bool {
+	return strings.TrimFunc(reply, func(r rune) bool {
+		return unicode.IsSpace(r) || r == '…' || r == '.'
+	}) == ""
 }

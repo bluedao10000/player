@@ -94,6 +94,7 @@ def main():
             return {'Authorization':'Bearer '+cred,'X-Reader-ID':str(ident)}
 
         paths={}; auths={}; other_auths={}; sessions={}; services={}; web={}
+        activity='/api/v1/reader/activity'
         for market in ('cn','global'):
             p=port(); services[market]=p
             origin=f'http://127.0.0.1:{content}'
@@ -142,10 +143,17 @@ def main():
             assert answer.get('evidence') and expect(p,path+'/sessions/'+sid,body=turn,headers=headers)==answer
             watch_path=prefix+f'/weekly-watches?episode={work}%2F{chapter}'
             assert expect(p,watch_path,headers=headers)=={'watched':[f'{work}/{chapter}']}
-            turn_fixture=json.dumps({'answer':'fixture-private-turn'})
-            sql(market,f"UPDATE reader_roleplay_sessions SET state=jsonb_set(state,'{{turns}}', (state->'turns')||'{turn_fixture}'::jsonb) WHERE id='{sid}'")
+            turn_fixture={'answer':'fixture-private-turn'}
+            if market=='cn':
+                turn_fixture.update(id=str(uuid4()),action='speak',text='fixture-private-question',mode='acting')
+            sql(market,f"UPDATE reader_roleplay_sessions SET state=jsonb_set(state,'{{turns}}', (state->'turns')||'{json.dumps(turn_fixture)}'::jsonb) WHERE id='{sid}'")
             assert expect(p,watch_path,headers=headers)=={'watched':[f'{work}/{chapter}'],'chatted':[f'{work}/{chapter}']}
             assert expect(p,watch_path,headers=other)=={'watched':[]}
+            if market=='cn':
+                listed=expect(p,activity,headers=headers)['conversations']
+                assert len(listed)==1 and listed[0].pop('updatedAt')>0,listed
+                assert listed==[{'kind':'roleplay','work':work,'chapter':chapter,'scene':scene['id'],
+                                'sessionId':sid,'revision':1,'episode':1,'characterName':scene['characterName']}],listed
             times=[]
             for _ in range(100):
                 start=time.perf_counter();expect(p,path,headers=headers);times.append((time.perf_counter()-start)*1000)
@@ -303,8 +311,21 @@ def main():
             if market=='cn':expected_status['revision']=2
             assert expect(p,later+'/status')==expected_status
             expect(p,later+'/reveal',403,headers=account)
+            if market=='cn':
+                pending=expect(p,activity,headers=account)
+                assert set(pending)=={'conversations','guesses'} and pending['conversations']==[],pending
+                assert len(pending['guesses'])==1,pending
+                guess=pending['guesses'][0]
+                assert type(guess['updatedAt']) is int and guess['updatedAt']>0,guess
+                assert guess=={'work':new,'chapter':'episode-1','revision':2,'predictionIndex':0,
+                               'episode':1,'revealChapter':'episode-2','revealEpisode':2,'watched':False,
+                               'updatedAt':guess['updatedAt']},guess
+                alternate=expect(p,activity,headers=other)['guesses']
+                assert len(alternate)==1 and alternate[0]['predictionIndex']==1 and 'revealChapter' not in alternate[0],alternate
             for signed_in in (account,other,no_guess[market],stale[market]):
                 expect(p,later+'/confirm',body={'watched':True},headers=signed_in)
+            if market=='cn':
+                assert expect(p,activity,headers=account)=={'conversations':[],'guesses':[{**guess,'watched':True}]}
             with ThreadPoolExecutor(max_workers=3) as requests:
                 revealing=requests.submit(expect,p,later+'/reveal',headers=account)
                 other_reveal=requests.submit(expect,p,later+'/reveal',headers=other)

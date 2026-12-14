@@ -2,7 +2,7 @@ import { explorationRequestAllowed, explorationTurnEventsPath, explorationUpstre
 import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
 import { readBody } from '../../lib/request-body.server'
 
-const gets = ['state', 'membership', 'native/challenge', 'weekly-watches', 'weekly-follows']
+const gets = ['state', 'activity', 'membership', 'native/challenge', 'weekly-watches', 'weekly-follows']
 const posts = ['guest/session', 'code', 'verify', 'logout', 'email/link', 'bookmark', 'progress', 'merge', 'native/apple', 'native/wechat',
   'weekly-follows', 'native/link/apple', 'native/link/wechat', 'native/store/receipt', 'native/store/notifications', 'native/account/delete']
 
@@ -26,7 +26,7 @@ export async function iosAccountRequest(request: Request, path: string, clientIP
   if (cursor !== null && !isExplorationSequence(cursor)) return new Response(null, {status: 400, headers})
   const login = post && ['verify', 'native/apple', 'native/wechat'].includes(path)
   const token = request.headers.get('x-guest-token')
-  const guest = !authorization && (chat || login || provision) && token && /^[a-f0-9]{64}$/.test(token)
+  const guest = !authorization && (chat || login || provision || path === 'activity') && token && /^[a-f0-9]{64}$/.test(token)
     ? token : undefined
   let body: string | undefined
   try { if (post) body = await readBody(request, path === 'merge' ? 512*1024 : 128*1024) }
@@ -34,6 +34,12 @@ export async function iosAccountRequest(request: Request, path: string, clientIP
   try {
     const url = explorationUpstream(path, request.url, serverKnowledgeApiUrl())
     if (path === 'weekly-watches') url.search = new URL(request.url).search
+    if (path === 'activity') {
+      for (const value of new URL(request.url).searchParams.getAll('cursor')) url.searchParams.append('cursor', value)
+    }
+    if (!post && roleplay === 'reader' && new URL(request.url).searchParams.get('history') === '1') {
+      url.searchParams.set('history', '1')
+    }
     const r = await fetch(url, {
       method: request.method, redirect:'error', headers: {'Content-Type': 'application/json',
         ...(events ? { Accept: 'text/event-stream' } : {}),

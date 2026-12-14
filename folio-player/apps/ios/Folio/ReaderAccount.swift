@@ -105,6 +105,64 @@ struct MemberInfo: Decodable {
   struct Plan: Decodable { let id: String; let credits: Int }
   let plans: [Plan]?
 }
+
+struct ActivityConversation: Decodable, Hashable, Identifiable, Sendable {
+  let kind, work, sessionId: String
+  let updatedAt: Int64
+  let chapter, scene: String?
+  let revision: Int64?
+  let episode: Int?
+  let characterName: String?
+
+  var id: String {
+    kind == "roleplay" ? "\(kind)/\(work)/\(chapter ?? "")/\(sessionId)" : "\(kind)/\(work)/\(sessionId)"
+  }
+  func page(title: String) -> Page { .resumeConversation(self, title) }
+}
+
+struct ActivityGuess: Decodable, Hashable, Identifiable, Sendable {
+  let work, chapter: String
+  let revision, updatedAt: Int64
+  let predictionIndex: Int
+  let episode: Int?
+  let revealChapter: String?
+  let revealEpisode: Int?
+  let watched: Bool?
+
+  var id: String { "\(work)/\(chapter)/\(revision)" }
+  func page(title: String) -> Page { .guessDetail(self, title) }
+}
+
+struct ReaderActivityPage: Decodable {
+  let conversations: [ActivityConversation]
+  let guesses: [ActivityGuess]
+  let nextCursor: String?
+
+  func appending(_ page: Self) -> Self {
+    Self(conversations: Self.merge(page.conversations, into: conversations, updatedAt: \.updatedAt),
+      guesses: Self.merge(page.guesses, into: guesses, updatedAt: \.updatedAt), nextCursor: page.nextCursor)
+  }
+
+  func updated(with fetched: Self, more: Bool) -> Self {
+    more ? appending(fetched) : fetched
+  }
+
+  static func merge<Item: Identifiable>(
+    _ fresh: [Item], into previous: [Item], updatedAt: KeyPath<Item, Int64>
+  ) -> [Item] where Item.ID == String {
+    var latest: [String: Item] = [:]
+    for item in previous + fresh {
+      if let existing = latest[item.id], existing[keyPath: updatedAt] > item[keyPath: updatedAt] { continue }
+      latest[item.id] = item
+    }
+    return latest.values.sorted { left, right in
+      let leftTime = left[keyPath: updatedAt]
+      let rightTime = right[keyPath: updatedAt]
+      return leftTime == rightTime ? left.id < right.id : leftTime > rightTime
+    }
+  }
+}
+
 @MainActor @Observable final class Shelf {
   struct Records: Codable {
     var saved: [SavedChapter] = []
@@ -135,8 +193,17 @@ struct MemberInfo: Decodable {
   var chatStoragePrefix: String {
     "folio.chat." + (sandbox ? "sandbox." : "") + (user?.id ?? "guest") + "/"
   }
+  var chatDraftStoragePrefix: String {
+    if let trial, token == nil { return chatStoragePrefix + "trial/" + trial.id + "/" }
+    return chatStoragePrefix
+  }
   var hasChatIdentity: Bool { user != nil || trial != nil }
   private(set) var weeklyFollows: Set<String>?
+  private(set) var activityConversations: [ActivityConversation] = []
+  private(set) var activityGuesses: [ActivityGuess] = []
+  private(set) var activityLoading = false
+  private(set) var activityFailed = false
+  var activityHasMore: Bool { activityNextCursor != nil }
   var issue: String?
   private let defaults = UserDefaults.standard
   private var guestKey: String { sandbox ? "folio.native.shelf.v1.sandbox" : "folio.native.shelf.v1" }
@@ -148,6 +215,8 @@ struct MemberInfo: Decodable {
   private var membershipRequest = 0
   private var weeklyFollowsWrite = 0
   private var changingWeeklyFollows = false
+  private var activityNextCursor: String?
+  private var activityPageCount = 0
   init() {
     records = Self.restore(Records.self, key: "folio.native.shelf.v1") ?? Records()
   }
@@ -188,17 +257,18 @@ struct MemberInfo: Decodable {
   }
 
   func chatCall(_ path: String, _ body: [String: Any]? = nil, explorationSession: String? = nil,
-                start: Bool = false) async throws -> Data {
+                query: [URLQueryItem] = [], start: Bool = false) async throws -> Data {
     let guestRequest = isGuest
     if guestRequest, trial == nil, start { try await startTrial() }
     guard guestRequest == isGuest, hasChatIdentity else { throw CancellationError() }
     do {
-      return try await call(path, body, explorationSession: explorationSession, useGuest: true)
+      return try await call(path, body, explorationSession: explorationSession, query: query, useGuest: true)
     } catch AccountError.response(401, nil, _) where guestRequest && isGuest {
       // A quota response has its own code and must not revoke or replace the guest.
-      try SessionVault.write(nil, sandbox: sandbox, guest: true)
+      defer { try? SessionVault.write(nil, sandbox: sandbox, guest: true) }
       trial = nil
       readerGeneration += 1
+      clearActivity()
       throw AccountError.message("上次试聊已过期，请重新开始。")
     }
   }
@@ -263,6 +333,7 @@ struct MemberInfo: Decodable {
       let value = try JSONDecoder().decode(Grant.self, from: data).token
       guard value.count == 64 else { throw URLError(.cannotParseResponse) }
       try SessionVault.write(value, sandbox: sandbox)
+      clearActivity()
       token = value
       trial = nil
       try? SessionVault.write(nil, sandbox: sandbox, guest: true)
@@ -273,8 +344,9 @@ struct MemberInfo: Decodable {
     guard token != nil else { return }
     let updated = try JSONDecoder().decode(ReaderState.self, from: try await call("state"))
     if user?.id != updated.id {
+      if user != nil { chatLifetime += 1 }
       cache = Self.restore(Cache.self, key: cacheKey(updated.id)) ?? Cache()
-      clearWeeklyReader()
+      clearReaderState()
     }
     user = updated
     if !updated.pending {
@@ -318,10 +390,63 @@ struct MemberInfo: Decodable {
       weeklyFollows = Set(result.works)
     }
   }
-  private func clearWeeklyReader() {
+  private func clearReaderState() {
     readerGeneration += 1
     changingWeeklyFollows = false
     weeklyFollows = nil
+    clearActivity()
+  }
+
+  func loadActivity(more: Bool = false) async {
+    guard accountReady, hasChatIdentity, !activityLoading else { return }
+    guard !more || activityNextCursor != nil else { return }
+    let owner = readerGeneration
+    activityLoading = true
+    activityFailed = false
+    defer {
+      if owner == readerGeneration { activityLoading = false }
+    }
+    do {
+      var cursor = more ? activityNextCursor : nil
+      let previous = ReaderActivityPage(conversations: activityConversations, guesses: activityGuesses,
+        nextCursor: activityNextCursor)
+      let window = more ? 1 : max(1, activityPageCount)
+      var fetched = ReaderActivityPage(conversations: [], guesses: [], nextCursor: nil)
+      var visited = Set<String>()
+      var pageCount = 0
+      // Re-fetch the loaded window so removed items disappear. Allow a couple
+      // of extra requests if some pages have no available entries.
+      for _ in 0..<(window + 2) {
+        if let cursor { visited.insert(cursor) }
+        let query = cursor.map { [URLQueryItem(name: "cursor", value: $0)] } ?? []
+        let data = try await chatCall("activity", query: query)
+        try Task.checkCancellation()
+        guard owner == readerGeneration else { return }
+        let page = try JSONDecoder().decode(ReaderActivityPage.self, from: data)
+        fetched = fetched.appending(page)
+        cursor = page.nextCursor.flatMap { $0.isEmpty || visited.contains($0) ? nil : $0 }
+        if !page.conversations.isEmpty || !page.guesses.isEmpty { pageCount += 1 }
+        if cursor == nil || pageCount >= window { break }
+      }
+      let updated = previous.updated(with: fetched, more: more)
+      activityConversations = updated.conversations
+      activityGuesses = updated.guesses
+      activityPageCount = more ? activityPageCount + pageCount : pageCount
+      activityNextCursor = cursor
+    } catch {
+      if owner == readerGeneration && !Task.isCancelled && !(error is CancellationError) {
+        activityFailed = true
+      }
+    }
+  }
+
+  private func clearActivity() {
+    activityLoading = false
+    activityFailed = false
+    activityNextCursor = nil
+    activityPageCount = 0
+    activityConversations = []
+    activityGuesses = []
   }
   func refreshMembership() async throws {
     guard token != nil else { return }
@@ -365,7 +490,7 @@ struct MemberInfo: Decodable {
   private func leave() throws {
     defer {
       scheduled?.cancel()
-      clearWeeklyReader()
+      clearReaderState()
       chatLifetime += 1
       token = nil
       user = nil

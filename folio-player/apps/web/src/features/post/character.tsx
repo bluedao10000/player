@@ -13,7 +13,7 @@ import {
 import { Icon } from './icons'
 
 import type { CharacterDetail } from '@anime/shared/knowledge'
-import { WorldTrail } from '../worlds/pages'
+import { CharacterConversationLinks, WorldTrail } from '../worlds/pages'
 
 const [ferry, letter, lighthouse] = stories
 const opening = '/play/' + feature.slug
@@ -79,6 +79,7 @@ export function Character({
         <WorldTrail work={work} />
         <CharacterHero name={character.name} role={character.role} />
         <div className="mio-trail">
+          <CharacterConversationLinks work={work} character={character} appearances={appearances} />
           <Exploration work={work} person={character} chapters={appearances} />
           <section aria-label="出场章节">
             <h2>出场章节</h2>

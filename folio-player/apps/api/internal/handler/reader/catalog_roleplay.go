@@ -23,7 +23,7 @@ type sceneQuerier interface {
 // Only explicitly released domestic scenes can use the local catalog. A remote
 // withdrawal, timeout or invalid remote configuration must never fall back.
 func (p roleplayScope) readerPublication(ctx context.Context, db sceneQuerier) (roleplay.Publication, error) {
-	if p.region != "cn" || os.Getenv("ROLEPLAY_CONTENT_API_URL") != "" || os.Getenv("CONTENT_API_URL") != "" || (config.OpsChapterOrigin() != nil && strings.HasPrefix(p.chapter, "episode-")) {
+	if p.usesRemotePublication() {
 		return p.publication(ctx)
 	}
 	if !config.RoleplayEpisodeEnabled(p.work, p.chapter) || !roleplay.ValidSlug(p.work) || !roleplay.ValidSlug(p.chapter) {
@@ -50,6 +50,11 @@ func (p roleplayScope) readerPublication(ctx context.Context, db sceneQuerier) (
 		return p.catalogPublication(raw, id, at)
 	}
 	return roleplay.Publication{}, roleplay.ErrPublicationUnavailable
+}
+
+func (p roleplayScope) usesRemotePublication() bool {
+	return p.region != "cn" || os.Getenv("ROLEPLAY_CONTENT_API_URL") != "" || os.Getenv("CONTENT_API_URL") != "" ||
+		(config.OpsChapterOrigin() != nil && strings.HasPrefix(p.chapter, "episode-"))
 }
 
 func (p roleplayScope) catalogPublication(raw []byte, id string, at time.Time) (roleplay.Publication, error) {

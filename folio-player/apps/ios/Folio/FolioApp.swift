@@ -8,11 +8,26 @@ struct FolioApp: App {
   @State private var store = StoreMembership()
   @State private var tab: FolioTab = .discover
   @State private var tabPaths: [FolioTab: [Page]] = [:]
+  @State private var directorySection: DirectorySection = .works
+  @State private var directoryQuery = ""
+  @State private var activityFilter: ActivityFilter = .all
   @State private var catalog: ContentLoad<Catalog> = .loading
   @State private var catalogAttempt = 0
   @State private var catalogRequest: Task<Catalog, Error>?
   @State private var latestUpdates = LatestUpdates()
   @Environment(\.scenePhase) private var phase
+
+  private struct ActivityRefreshKey: Equatable {
+    let phase: ScenePhase
+    let ready: Bool
+    let readerGeneration: Int
+    let hasIdentity: Bool
+  }
+
+  private var activityRoot: FolioTab? {
+    guard tab == .discover || tab == .conversations, tabPaths[tab]?.isEmpty != false else { return nil }
+    return tab
+  }
 
   var body: some SwiftUI.Scene {
     WindowGroup {
@@ -22,13 +37,14 @@ struct FolioApp: App {
             root(section)
               .navigationDestination(for: Page.self) { page in
                 Destination(page: page, openPage: { tabPaths[section, default: []].append($0) },
-                  onRecommendationChanged: { latestUpdates.invalidate() })
+                  onRecommendationChanged: { latestUpdates.invalidate() },
+                  openLibrary: { openDirectory(.works) })
                   .toolbar(.visible, for: .navigationBar)
                   .tint(page.isConversation ? starlight : sakura)
               }
           }
           // One owner for every depth, including a reading page pushed from the source sheet.
-          .toolbar(tabPaths[tab]?.last?.isConversation == true ? .hidden : .visible, for: .tabBar)
+          .toolbar(tabPaths[section]?.last?.isConversation == true ? .hidden : .visible, for: .tabBar)
           .tabItem { Label(section.title, systemImage: section.icon) }
           .tag(section)
         }
@@ -45,13 +61,42 @@ struct FolioApp: App {
             } catch { shelf.issue = error.localizedDescription }
           }
         }
+        .task(id: ActivityRefreshKey(phase: phase, ready: shelf.accountReady,
+          readerGeneration: shelf.readerGeneration, hasIdentity: shelf.hasChatIdentity)) {
+          if phase == .active && shelf.accountReady { await shelf.loadActivity() }
+        }
+        .onChange(of: activityRoot) { _, root in
+          guard root != nil, phase == .active, shelf.accountReady else { return }
+          Task { await shelf.loadActivity() }
+        }
+        .onChange(of: shelf.chatLifetime) { clearActivityPaths() }
+        .onChange(of: shelf.readerGeneration) {
+          if shelf.isGuest && !shelf.hasChatIdentity { clearActivityPaths() }
+        }
+        .onChange(of: shelf.user?.id) { previous, _ in
+          if previous != nil { clearActivityPaths() }
+        }
         .task(id: shelf.user?.id) { await store.observe(shelf) }
         .onReceive(NotificationCenter.default.publisher(
           for: ASAuthorizationAppleIDProvider.credentialRevokedNotification)) { _ in
           Task { await shelf.handleAppleRevocation() }
         }
-        .onOpenURL { WechatLogin.shared.handle($0) }
-        .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { WechatLogin.shared.handle($0) }
+        .onOpenURL { url in
+          if !openRoleplayInvite(url) { WechatLogin.shared.handle(url) }
+        }
+        .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
+          if activity.webpageURL.map({ openRoleplayInvite($0) }) != true {
+            WechatLogin.shared.handle(activity)
+          }
+        }
+        #if FOLIO_DEV
+        .task {
+          if let value = ProcessInfo.processInfo.environment["FOLIO_ROLEPLAY_TEST_LINK"],
+             let url = URL(string: value) {
+            _ = openRoleplayInvite(url)
+          }
+        }
+        #endif
         .alert(
           "读者账户",
           isPresented: Binding(get: { shelf.issue != nil }, set: { if !$0 { shelf.issue = nil } })
@@ -68,15 +113,19 @@ struct FolioApp: App {
     case .discover:
       DiscoverHome(catalog: catalog, isVisible: tab == .discover && (tabPaths[.discover]?.isEmpty ?? true),
         latestUpdates: latestUpdates, retryCatalog: retryCatalog,
-        refreshCatalog: { await loadCatalog(force: true) }, openDirectory: openDirectory) { page in
+        refreshCatalog: { await loadCatalog(force: true) }, openDirectory: openDirectory,
+        openProfile: { openRoot(.me) }, openActivity: openActivity) { page in
         tabPaths[.discover, default: []].append(page)
       }
       .toolbar(.hidden, for: .navigationBar)
-    case .works, .cast, .stories:
-      DirectoryView(section: section, catalog: catalog, retry: retryCatalog)
-        .navigationTitle(section.directoryTitle)
+    case .library:
+      DirectoryView(section: $directorySection, query: $directoryQuery, catalog: catalog, retry: retryCatalog)
+        .navigationTitle("书库")
+    case .conversations:
+      ActivityHub(filter: $activityFilter, catalog: catalog.value, openDiscovery: { openRoot(.discover) })
     case .me:
-      MyShelf(catalog: catalog.value, openWorks: { openDirectory(.works) }, openStories: { openDirectory(.stories) })
+      MyShelf(catalog: catalog.value, openWorks: { openDirectory(.works) },
+        openStories: { openDirectory(.stories) }, openActivity: openActivity)
     }
   }
 
@@ -84,9 +133,41 @@ struct FolioApp: App {
     Binding(get: { tabPaths[section] ?? [] }, set: { tabPaths[section] = $0 })
   }
 
-  private func openDirectory(_ section: FolioTab) {
+  private func openRoot(_ section: FolioTab) {
     tabPaths[section] = []
     tab = section
+  }
+
+  private func openDirectory(_ section: DirectorySection) {
+    directorySection = section
+    directoryQuery = ""
+    openRoot(.library)
+  }
+
+  private func openActivity() {
+    activityFilter = .all
+    openRoot(.conversations)
+  }
+
+  private func openRoleplayInvite(_ url: URL) -> Bool {
+    guard let invite = RoleplayInvite(url: url) else { return false }
+    let title = catalog.value?.items.first(where: { $0.slug == invite.work })?.title ?? "本集角色对话"
+    if case .episodeRoleplay(_, _, _, _, .invitation(let shown)) = tabPaths[tab]?.last, shown == invite {
+      return true
+    }
+    tabPaths[tab, default: []].append(.episodeRoleplay(invite.work, invite.chapter, title,
+      selection: .invitation(invite)))
+    return true
+  }
+
+  private func clearActivityPaths() {
+    for section in FolioTab.allCases {
+      guard let path = tabPaths[section],
+        let sensitive = path.firstIndex(where: \.isPrivateActivity)
+      else { continue }
+      tabPaths[section] = Array(path.prefix(upTo: sensitive))
+    }
+    activityFilter = .all
   }
 
   private func retryCatalog() {
@@ -115,21 +196,27 @@ struct FolioApp: App {
 private extension Page {
   var isConversation: Bool {
     switch self {
-    case .exploration, .episodeRoleplay: true
+    case .exploration, .episodeRoleplay, .resumeConversation: true
+    default: false
+    }
+  }
+
+  var isPrivateActivity: Bool {
+    switch self {
+    case .resumeConversation, .guessDetail: true
     default: false
     }
   }
 }
 
 enum FolioTab: CaseIterable, Hashable {
-  case discover, works, cast, stories, me
+  case discover, library, conversations, me
 
   var title: String {
     switch self {
     case .discover: "发现"
-    case .works: "作品"
-    case .cast: "角色"
-    case .stories: "故事"
+    case .library: "书库"
+    case .conversations: "对话"
     case .me: "我的"
     }
   }
@@ -137,28 +224,9 @@ enum FolioTab: CaseIterable, Hashable {
   var icon: String {
     switch self {
     case .discover: "safari"
-    case .works: "map"
-    case .cast: "person.2"
-    case .stories: "book"
+    case .library: "books.vertical"
+    case .conversations: "bubble.left.and.bubble.right"
     case .me: "person.crop.circle"
-    }
-  }
-
-  var directoryTitle: String {
-    switch self {
-    case .works: "作品目录"
-    case .cast: "角色图鉴"
-    case .stories: "故事书库"
-    default: title
-    }
-  }
-
-  var searchPrompt: String {
-    switch self {
-    case .works: "搜作品名、年份或版本"
-    case .cast: "搜索角色名或作品名"
-    case .stories: "搜索章节名或作品名"
-    default: "搜索"
     }
   }
 }
@@ -182,6 +250,7 @@ struct MyShelf: View {
   let catalog: Catalog?
   let openWorks: () -> Void
   let openStories: () -> Void
+  let openActivity: () -> Void
   @Environment(Shelf.self) private var shelf
   @Environment(StoreMembership.self) private var store
   @State private var presentedSheet: ProfileSheet?
@@ -233,6 +302,13 @@ struct MyShelf: View {
         } else {
           emptyReading
         }
+        Button(action: openActivity) {
+          EditorialRow(title: "我的对话", icon: "bubble.left.and.bubble.right",
+            detail: "回看对话和猜想")
+        }
+        .buttonStyle(.plain)
+        .editorialCard()
+        .accessibilityIdentifier("profile-conversations")
         bookshelf
         settings
       }
@@ -565,12 +641,13 @@ struct FeaturedReadingCard: View {
   }
 }
 
-struct WeeklyEpisodes: View {
+struct WeeklyEpisodes<Recommendations: View>: View {
   let episodes: [WeeklyEpisode]
+  @ViewBuilder let recommendations: () -> Recommendations
   @Environment(Shelf.self) private var shelf
 
   var body: some View {
-    WeeklyEpisodeList(episodes: episodes).id(shelf.readerGeneration)
+    WeeklyEpisodeList(episodes: episodes, recommendations: recommendations).id(shelf.readerGeneration)
   }
 }
 
@@ -612,7 +689,7 @@ struct WeeklyEpisode: Decodable, Identifiable, Sendable {
   }
 }
 
-private struct WeeklyEpisodeList: View {
+private struct WeeklyEpisodeList<Recommendations: View>: View {
   struct Request: Equatable {
     let episodes: [String]
     let retry: Int
@@ -624,28 +701,27 @@ private struct WeeklyEpisodeList: View {
   }
 
   let episodes: [WeeklyEpisode]
+  @ViewBuilder let recommendations: () -> Recommendations
   @Environment(Shelf.self) private var shelf
   @State private var watched = Set<String>()
   @State private var chatted = Set<String>()
   @State private var followsFailed = false
   @State private var watchesFailed = false
   @State private var reload = 0
+  @State private var sandboxPlayable: [String: Int64] = [:]
 
   var body: some View {
     VStack(alignment: .leading, spacing: 16) {
       let following = shelf.weeklyFollows ?? []
       let ordered = WeeklyEpisode.ordered(episodes, following: following, watched: watched, chatted: chatted)
+      let updates = ordered.filter { following.contains($0.work) }
       let remaining = ordered.filter { !following.contains($0.work) }
-      if !following.isEmpty {
+      if !updates.isEmpty {
         ReaderSection(title: "我的追番") {
-          let updates = ordered.filter { following.contains($0.work) }
-          if updates.isEmpty {
-            Text("你追的番这周还没更新。").foregroundStyle(.secondary)
-          } else {
-            rows(updates)
-          }
+          rows(updates)
         }.accessibilityIdentifier("weekly-followed")
       }
+      recommendations()
       if episodes.isEmpty || !remaining.isEmpty || followsFailed || watchesFailed {
         ReaderSection(title: "本周更新") {
           if episodes.isEmpty {
@@ -658,6 +734,10 @@ private struct WeeklyEpisodeList: View {
       }
     }
     .task(id: Request(episodes: episodes.filter { $0.status == "aired" }.map(\.id), retry: reload)) { await load() }
+    .task(id: shelf.accountReady && shelf.sandbox ? episodes.map(\.id) : []) {
+      let current = await playableSandboxEpisodes(episodes, shelf: shelf)
+      if !Task.isCancelled { sandboxPlayable = current }
+    }
   }
 
   private func rows(_ episodes: [WeeklyEpisode]) -> some View {
@@ -666,7 +746,10 @@ private struct WeeklyEpisodeList: View {
       let time = item.status == "scheduled"
         ? item.airingDate.map { " · " + $0.formatted(.dateTime.month().day().hour().minute()) } ?? ""
         : ""
-      NavigationLink(value: Page.episodeRoleplay(item.work, item.chapter, item.workName)) {
+      let route = shelf.sandbox && sandboxPlayable[item.id] == nil
+        ? Page.chapter(item.work, item.chapter)
+        : Page.episodeRoleplay(item.work, item.chapter, item.workName, expectedRevision: sandboxPlayable[item.id])
+      NavigationLink(value: route) {
         EntryRow(title: item.workName, subtitle: "第 \(item.episode) 集 · " + status + time, image: nil)
       }.accessibilityIdentifier("weekly-episode-" + item.chapter)
     }

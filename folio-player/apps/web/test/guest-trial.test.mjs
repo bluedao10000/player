@@ -18,6 +18,11 @@ test('guest credentials stay in the domestic chat proxy, including streaming and
   const calls = []
   t.mock.method(globalThis, 'fetch', async (url, { headers }) => {
     calls.push(headers)
+    if (url.pathname.endsWith('/status')) {
+      assert.equal(url.search, '?character=sister')
+      assert.equal(headers['X-Guest-Token'], undefined)
+      return Response.json({ episode: 4, status: 'aired', revision: 2, characterAvailable: true })
+    }
     if (url.pathname.endsWith('/guest/session')) return Response.json({ id, token })
     if (url.pathname.endsWith('/events')) {
       assert.equal(url.searchParams.get('session'), id)
@@ -61,6 +66,8 @@ test('guest credentials stay in the domestic chat proxy, including streaming and
   assert.equal(calls.at(-1).Authorization, '')
   assert.match(stream.headers.get('content-type'), /^text\/event-stream/)
   assert.equal(await stream.text(), 'data: hello\n\n')
+  const status = await send('roleplay/serial/four/status', false, cookie, '?character=sister&unrelated=discarded')
+  assert.deepEqual(await status.json(), { episode: 4, status: 'aired', revision: 2, characterAvailable: true })
   for (const path of ['verify', 'callback/wechat', 'logout']) {
     const extra = path === 'logout' ? '; folio_reader=' + login : '; folio_flow=' + login
     const response = await send(path, path !== 'callback/wechat', cookie + extra)
@@ -68,4 +75,37 @@ test('guest credentials stay in the domestic chat proxy, including streaming and
     assert.ok(response.headers.getSetCookie().some(c => c.startsWith('folio_guest=; Path=/reader-auth; Max-Age=0;')))
     assert.ok(!(await response.text()).includes(token))
   }
+})
+
+test('a cancelled WeChat login retains the original session for retry or email login', async t => {
+  const vite = await createServer({
+    root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
+    server: { middlewareMode: true, ws: false, watch: null }, optimizeDeps: { noDiscovery: true },
+  })
+  t.after(() => vite.close())
+  const { authRequest } = await vite.ssrLoadModule('/src/features/reader/proxy.server.ts')
+  const origin = 'https://www.codeiy.com'
+  const returnTo = '/work/example/chapter/chapter_one?explore=1&session=60000000-0000-4000-a000-000000000001#exploration'
+  const proof = 'a'.repeat(64)
+  const guest = 'folio_guest=' + 'b'.repeat(64)
+  t.mock.method(globalThis, 'fetch', async (url, request) => {
+    if (url.pathname.endsWith('/wechat/start')) {
+      return Response.json({ proof, url: 'https://open.weixin.qq.com/connect/qrconnect' })
+    }
+    assert.equal(request.headers['X-Guest-Token'], 'b'.repeat(64))
+    return Response.json({ error: 'cancelled' }, { status: 400 })
+  })
+  const start = await authRequest(new Request(origin + '/reader-auth/wechat/start', {
+    method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: JSON.stringify({ returnTo }),
+  }), 'wechat/start')
+  const cookies = start.headers.getSetCookie().map(value => value.split(';', 1)[0]).join('; ')
+  const response = await authRequest(new Request(origin + '/reader-auth/callback/wechat', {
+    headers: { cookie: cookies + '; ' + guest },
+  }), 'callback/wechat')
+  const destination = new URL(response.headers.get('location'), origin)
+  assert.equal(response.status, 303)
+  assert.equal(destination.pathname, '/login')
+  assert.equal(destination.searchParams.get('wechat'), 'cancelled')
+  assert.equal(destination.searchParams.get('returnTo'), returnTo)
+  assert.ok(response.headers.getSetCookie().every(value => value.includes('Max-Age=0') && !value.startsWith('folio_guest=')))
 })

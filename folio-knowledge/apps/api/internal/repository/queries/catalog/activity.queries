@@ -1,0 +1,33 @@
+-- name: RoleplayActivityMetadata
+WITH requested AS MATERIALIZED (
+    SELECT DISTINCT work,chapter FROM jsonb_to_recordset($1::jsonb) AS x(work text,chapter text)
+), aired AS MATERIALIZED (
+    SELECT page.work,page.body->>'chapter' AS chapter,(page.body->>'episode')::int AS episode,
+        (page.body->>'revision')::bigint AS revision,page.body
+    FROM (SELECT DISTINCT work FROM requested) works
+    JOIN knowledge_content_publications published ON published.work=works.work AND published.published
+    JOIN knowledge_content_pages page ON page.work=works.work AND page.page LIKE 'roleplay/%'
+    WHERE page.body->>'work'=page.work AND page.page='roleplay/'||(page.body->>'chapter')
+      AND (CASE WHEN $2='cn' AND page.body->'regions' ? 'jp' AND page.body ? 'jpPublishedAt'
+          THEN page.body->>'jpPublishedAt' ELSE page.body->'regions'->>$2 END)::timestamptz <= statement_timestamp()
+), sources AS MATERIALIZED (
+    SELECT aired.* FROM aired JOIN requested USING (work,chapter)
+    WHERE aired.episode>0 AND aired.revision>0
+), reveals AS (
+    SELECT s.work,s.chapter,jsonb_agg(DISTINCT jsonb_build_object('chapter',later.chapter,'episode',later.episode,
+        'predictionIndex',ref.item->'predictionIndex')) AS followups
+    FROM sources s
+    JOIN aired later ON later.work=s.work AND later.episode>s.episode AND later.revision>0
+    CROSS JOIN LATERAL jsonb_array_elements(nullif(later.body#>'{editorial,followups}','null')) ref(item)
+    WHERE ref.item->>'chapter'=s.chapter AND ref.item->>'revision'=s.revision::text
+      AND jsonb_typeof(ref.item->'predictionIndex')='number' AND (ref.item->>'predictionIndex')::int>=0
+      AND jsonb_typeof(ref.item->'prediction')='object' AND ref.item->>'outcome' IN ('confirmed','refuted','open')
+    GROUP BY s.work,s.chapter
+)
+SELECT jsonb_build_object('items',coalesce(jsonb_agg(jsonb_build_object(
+    'work',s.work,'chapter',s.chapter,'episode',s.episode,'revision',s.revision,
+    'scenes',coalesce((SELECT jsonb_agg(jsonb_build_object('id',scene.item->'id','characterName',scene.item->'characterName'))
+        FROM jsonb_array_elements(nullif(s.body->'scenes','null')) scene(item)),'[]'),
+    'followups',coalesce(reveals.followups,'[]')
+) ORDER BY s.work,s.chapter),'[]'))
+FROM sources s LEFT JOIN reveals USING (work,chapter)

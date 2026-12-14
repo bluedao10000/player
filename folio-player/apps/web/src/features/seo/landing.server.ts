@@ -1,9 +1,10 @@
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import {
   getWorld,
   worldChapter,
   worldCharacter,
   worldScene,
-  serverKnowledgeApiUrl,
   KnowledgeError,
   type WorldOverview,
   type SceneDetail,
@@ -23,13 +24,12 @@ import { chapterHead, characterHead, sceneHead, workHead } from './world'
 import { publicDetail } from './public-path'
 import { siteName, siteOrigin, siteTitle } from '../../site'
 import skeletonStyle from './landing-skeleton.css?raw'
-import { readRoleplayStatus, roleplayLandingCopy } from './roleplay-landing.server'
-import { homeAgentEntry, homeChatHref, latestEpisodeImage } from '../worlds/home-agent'
-import { latestRevision, staleLatestEpisode } from '../worlds/latest-updates'
+import { roleplayLandingCopy } from './roleplay-landing.server'
+import { characterRoleplayLinks, publicRoleplayStatus } from '../worlds/roleplay-status'
+import { episodeRoleplayHref, episodeRoleplayRequested, episodeRoleplayTarget } from '../worlds/episode-roleplay-links'
+import { HomeDiscovery } from '../worlds/home-discovery'
 import homeAgentStyle from '../worlds/home-agent.css?raw'
 import weeklyStyle from '../worlds/weekly-updates.css?raw'
-import { weeklyLabels } from '../worlds/weekly-labels'
-import { weeklyChapterHref, weeklyLocalTime, weeklyRows, type WeeklyUpdate } from '../worlds/weekly-updates'
 
 const escape = (s: string) =>
   s.replace(
@@ -88,45 +88,6 @@ function skeleton() {
 <div class="folio-loading-wrap" aria-hidden="true">${detail}</div></div>`
 }
 
-function weeklyBody(items: WeeklyUpdate[] | null) {
-  const rows = items && weeklyRows(items)
-  const content = rows?.length ? `<ul class="folio-weekly-list">${rows.map(item => {
-    const time = item.airedAt ? `<time datetime="${escape(item.airedAt)}">${escape(weeklyLocalTime(item.airedAt, 'zh-CN', 'Asia/Shanghai'))}</time>` : ''
-    return `<li><a class="folio-weekly-row" href="${escape(weeklyChapterHref(item))}">
-<strong>${escape(item.workName)}</strong><span>${weeklyLabels.episode(item.episode)}</span><span>${weeklyLabels[item.status]}</span>${time}</a></li>`
-  }).join('')}</ul>` : `<p>${items ? weeklyLabels.empty : weeklyLabels.failed}</p>`
-  return `<section class="folio-weekly-updates" aria-labelledby="weekly-updates-heading"><h2 id="weekly-updates-heading">${weeklyLabels.title}</h2>${content}</section>`
-}
-
-function homeAgentBody(home: Awaited<ReturnType<typeof discoverHome>>) {
-  const agent = homeAgentEntry(home)
-  const hasLatest = Boolean(home.latest?.length)
-  const cover = imageUrl(agent.image)
-  return `<section class="folio-agent" aria-labelledby="home-agent-heading"${hasLatest ? ' data-latest="true"' : ''}>
-<div class="folio-agent-art" aria-hidden="true"></div>
-${cover ? `<div class="folio-agent-cover" aria-hidden="true"><img alt="" src="${escape(imageVariant(cover, 800))}" fetchpriority="high"></div>` : ''}<div class="folio-agent-copy">
-<p class="folio-agent-label">${hasLatest ? '' : 'Folio Agent · '}${escape(agent.label)}</p>
-<h1 id="home-agent-heading">${escape(agent.heading)}<span>${escape(agent.accent)}</span></h1>
-${agent.description ? `<p class="folio-agent-description">${escape(agent.description)}</p>` : ''}
-${agent.context ? `<p class="folio-agent-context" id="home-agent-context">${escape(agent.context)}</p>` : ''}
-<a class="folio-agent-action" href="${escape(agent.href)}"${agent.context ? ' aria-describedby="home-agent-context"' : ''}>${escape(agent.action)}</a>
-</div></section>`
-}
-
-function homeSections(home: Awaited<ReturnType<typeof discoverHome>>) {
-  const shelf = home.latest?.slice(1) ?? []
-  const latest = shelf.length ? `<section class="folio-latest" aria-labelledby="latest-updates-heading"><h2 id="latest-updates-heading">最新可聊</h2>
-<ul class="folio-latest-list">${shelf.map(item => {
-    const cover = imageUrl(latestEpisodeImage(item, home))
-    const image = cover ? `<img alt="" loading="lazy" src="${escape(imageVariant(cover, 360))}">` : ''
-    return `<li><a class="folio-latest-card" href="${escape(homeChatHref(item, home))}"><div class="folio-latest-cover">${image}</div>
-<strong>${escape(item.workName)}</strong><span>${weeklyLabels.episode(item.episode)}</span></a></li>`
-  }).join('')}</ul></section>` : ''
-  const featured = home.featured.length ? `<section aria-labelledby="featured-heading"><h2 id="featured-heading">精选作品</h2><ul>${home.featured
-    .filter(work => publicDetail.test(work.href)).map(work => `<li><a href="${escape(work.href)}">${escape(work.title)}</a></li>`).join('')}</ul></section>` : ''
-  return latest + featured + weeklyBody(home.weekly)
-}
-
 function documentPage(
   path: string,
   title: string,
@@ -151,6 +112,8 @@ function documentPage(
   )
   const homeMast = home ? `<header class="folio-landing-mast"><a href="/">
 <img src="${escape(brandMark)}" width="34" height="34" alt="">${escape(siteName)}</a></header>` : ''
+  const content = home ? renderToStaticMarkup(createElement(HomeDiscovery, { page: home, updates: home, staticPage: true })) :
+    `<h1>${escape(title)}</h1><p>${escape(description)}</p>${body}`
   const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0e1a">
@@ -165,7 +128,7 @@ ${home ? '<script data-landing id="folio-home-data" type="application/json">' + 
 <!--# include virtual="/folio-assets.html" --></head><body><div id="app">
 ${showLoading && !home ? skeleton() : ''}${homeMast}
 <main class="wrap folio-landing-content${home ? ' folio-landing-home' : ''}">
-${home ? homeAgentBody(home) : `<h1>${escape(title)}</h1><p>${escape(description)}</p>`}${body}
+${content}
 ${links.length ? `<nav>${links.map(c => `<p><a href="${escape(c.href)}">${escape(c.title)}</a></p>`).join('')}</nav>` : ''}
 </main></div>
 <script>setTimeout(() => document.querySelector('#app > .folio-loading')?.remove(), 15000)</script>
@@ -185,6 +148,32 @@ const alias = (href: string, url: URL) => {
     headers: { Location: href + url.search },
   })
 }
+
+function landingError(url: URL, path: string, missing: boolean) {
+  const title = missing ? '没找到这一页。' : '这页暂时打不开。'
+  const work = /^\/work\/[a-z0-9-]+/.exec(publicDetail.test(path) ? path : '')?.[0]
+  const local = path === '/' || publicDetail.test(path) || /^\/(works|characters|stories)$/.test(path)
+  const retry = !missing && local ? `<a href="${escape(path + url.search)}">重试</a>` : ''
+  const related = work && work !== path ? `<a href="${escape(work)}">查看作品</a>` : ''
+  const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>${escape(siteTitle(title))}</title>
+<style>html{color-scheme:dark;background:#0b0e1a;color:#f4efff;font:1rem system-ui,sans-serif}
+main{width:min(40rem,92vw);margin:18vh auto}h1{font-size:clamp(1.5rem,5vw,2.5rem)}
+nav{display:flex;flex-wrap:wrap;gap:.75rem}a{color:#e0ceff;border:1px solid #625875;padding:.65rem .9rem;border-radius:.55rem}
+a:focus-visible{outline:2px solid #e0ceff;outline-offset:.2rem}</style></head>
+<body><main><h1>${escape(title)}</h1><nav aria-label="浏览其他页面">${retry}${related}<a href="/works">浏览作品目录</a></nav></main></body></html>`
+  return new Response(html, {
+    status: missing ? 404 : 503,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex',
+      ...(missing ? {} : { 'Retry-After': '60' }),
+    },
+  })
+}
+
 export async function landing(url: URL): Promise<Response> {
   const path = url.pathname.replace(/\/$/, '') || '/'
   try {
@@ -205,7 +194,7 @@ export async function landing(url: URL): Promise<Response> {
           })),
         ],
         undefined,
-        homeSections(home),
+        '',
         home,
       )
     }
@@ -239,18 +228,19 @@ export async function landing(url: URL): Promise<Response> {
     const work = root === 'work' ? slug : 'tidepost'
     const content = root === 'work' ? id : slug
     if (root === 'story' || child === 'chapter') {
-      if (url.searchParams.get('roleplay') === '1') {
+      if (episodeRoleplayRequested(url.searchParams.has('roleplay') ? url.searchParams.getAll('roleplay') : undefined,
+        url.searchParams.has('roleScene') || url.searchParams.has('roleCharacter'))) {
         const copy = roleplayLandingCopy.zh
-        const status = await readRoleplayStatus((work, chapter) => fetch(
-          new URL('/api/v1/reader/roleplay/' + work + '/' + chapter + '/status', serverKnowledgeApiUrl()),
-          { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(4500) },
-        ), work, content)
-        const expected = latestRevision(url.searchParams.get('latestRevision'))
-        const stale = expected !== undefined && (status?.status !== 'aired' || status.revision !== expected)
-        const description = stale ? staleLatestEpisode : status ? copy.episode(status.episode) + ' · ' + copy[status.status] : copy.unavailable
+        const target = episodeRoleplayTarget(url.searchParams)
+        const status = target.kind === 'invalid' ? undefined : await publicRoleplayStatus(work, content, 4500)
+        const scoped = target.kind === 'scene' || target.kind === 'character'
+        const stale = status && scoped && (status.status !== 'aired' || status.revision !== target.revision)
+        const description = target.kind === 'invalid' ? copy.invalid : stale ? copy.revised :
+          status ? copy.episode(status.episode) + ' · ' + copy[status.status] : copy.unavailable
         const result = documentPage(path, (stale ? undefined : status?.title) || copy.heading, '',
           [], undefined, `<section id="episode-roleplay"><p>${escape(description)}</p>
-${stale ? '' : `<noscript><p>${escape(copy.javascript)}</p></noscript>`}<a href="/">${stale ? '返回首页' : escape(copy.back)}</a></section>`, undefined, false)
+<noscript><p>${escape(copy.javascript)}</p>${target.kind !== 'invalid' ? `<a href="${escape(url.pathname + url.search)}#episode-roleplay">重试</a>` : ''}</noscript>
+<p><a href="${escape(episodeRoleplayHref(path))}">选择本集场景</a>　<a href="/work/${escape(work)}">查看作品</a></p></section>`, undefined, false)
         result.headers.set('X-Robots-Tag', 'noindex')
         return result
       }
@@ -262,7 +252,7 @@ ${stale ? '' : `<noscript><p>${escape(copy.javascript)}</p></noscript>`}<a href=
         const questions = p.guide.questions.map(q => '<p><a href="'+ask+'&amp;prompt='+encodeURIComponent(q)+'">'+escape(q)+'</a></p>').join('')
         return documentPage(path,p.chapter.title,p.chapter.intro,[p.work],chapterHead(p),
           (src ? '<img width="800" style="max-width:100%;height:auto" alt="" src="'+escape(imageVariant(src,800))+'">' : '') +
-          '<p><a href="'+ask+'">聊这集</a>　<a href="'+escape(path)+'?roleplay=1">找角色聊</a></p>'+questions+
+          '<p><a href="'+ask+'">和 Folio 聊剧情</a>　<a href="'+escape(episodeRoleplayHref(path))+'">找角色聊</a></p>'+questions+
           '<details><summary>剧情回顾 · 含本集剧透</summary>'+p.guide.recap.map(t=>'<p>'+escape(t)+'</p>').join('')+'</details>'+
           '<h2>'+escape(p.guide.motiveTitle)+'</h2><p>'+escape(p.guide.motive)+'</p>')
       }
@@ -293,12 +283,18 @@ ${stale ? '' : `<noscript><p>${escape(copy.javascript)}</p></noscript>`}<a href=
     if (root === 'character' || child === 'character') {
       const p = await worldCharacter(work, content)
       if (p.character.href !== path) return alias(p.character.href, url)
+      const chats = await characterRoleplayLinks(work, p.character.slug, p.appearances)
+      const roleplay = chats.length
+        ? `<section><h2>和${escape(p.character.name)}聊聊</h2><ul>${chats.map(({ chapter, href }) =>
+          `<li><a href="${escape(href)}">${escape(chapter.title)}</a></li>`).join('')}</ul></section>`
+        : ''
       return documentPage(
         path,
         p.character.name,
         p.intro || p.character.role,
         [p.work, ...p.appearances, ...p.scene_previews],
         characterHead(p),
+        roleplay,
       )
     }
     if (child === 'scene') {
@@ -324,14 +320,6 @@ ${stale ? '' : `<noscript><p>${escape(copy.javascript)}</p></noscript>`}<a href=
     return documentPage(path, p.work.title, p.reader_intro?.premise || p.work.intro, [], workHead(p),
       publicWorkBody(p, selected, detail && matchesWorkScene(p.work, chapter, scene, detail) ? detail : undefined))
   } catch (error) {
-    const missing = error instanceof KnowledgeError && error.status === 404
-    return new Response(missing ? '没找到这一页。' : '这页暂时打不开，稍后再试。', {
-      status: missing ? 404 : 503,
-      headers: {
-        'Content-Type': 'text/plain; charset=utf-8',
-        'Cache-Control': 'no-store',
-        ...(missing ? {} : { 'Retry-After': '60' }),
-      },
-    })
+    return landingError(url, path, error instanceof KnowledgeError && error.status === 404)
   }
 }

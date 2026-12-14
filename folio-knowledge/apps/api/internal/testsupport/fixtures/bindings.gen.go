@@ -23,6 +23,15 @@ var (
 	CountPublishedExtensions   = acceptanceQueries["CountPublishedExtensions"]
 )
 
+//go:embed activity.queries
+var activitySource string
+
+var activityQueries = resources.Statements(activitySource)
+
+var (
+	SeedActivityMetadata = activityQueries["SeedActivityMetadata"]
+)
+
 //go:embed alipay.queries
 var alipaySource string
 

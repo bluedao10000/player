@@ -98,3 +98,47 @@
   border: 0;
 }
 .episode-roleplay-session-head h3 { margin: 0; }
+
+.episode-roleplay-page {
+  width: min(44rem, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: clamp(1.75rem, 6vw, 3.5rem);
+}
+.episode-roleplay-page .episode-roleplay {
+  margin: 0;
+  padding: clamp(1.15rem, 4vw, 2rem);
+  border-color: var(--line, #35374c);
+  background: var(--surface, #161829);
+  min-width: 0;
+}
+.episode-roleplay-page h1 {
+  margin: 0 0 .75rem;
+  font-size: clamp(1.4rem, 5vw, 1.85rem);
+  line-height: 1.35;
+}
+.episode-roleplay-navigation {
+  gap: .65rem;
+  margin: 1.15rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line, #35374c);
+}
+.episode-roleplay-navigation a.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+.episode-roleplay-navigation button {
+  background: transparent;
+  color: inherit;
+}
+.episode-roleplay-actions input[readonly] {
+  box-sizing: border-box;
+  flex-basis: 100%;
+  min-width: 0;
+  padding: .6rem;
+  border: 1px solid var(--line, #35374c);
+  border-radius: .45rem;
+  color: inherit;
+  background: transparent;
+}

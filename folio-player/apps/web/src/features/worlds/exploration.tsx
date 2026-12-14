@@ -92,14 +92,14 @@ function ExplorationPanel({
   const isWorkPage = Boolean(overview)
   const [guestId, setGuestId] = useState(() => !accountId && requestedSession ? cachedGuestId() : undefined)
   const readerId = accountPending || accountError ? undefined : accountId ?? guestId
-  const draftKey = 'folio.work-question.' + work.slug
   const [trialMessage, setTrialMessage] = useState('')
   const path = 'exploration/' + work.slug
   const chapterSlug = chapter?.slug ?? ''
   const sceneSlug = scene?.slug ?? ''
   const [selected, setSelected] = useState(requestedSession)
   const pinnedSession = useRef(selected)
-  const recoveringLink = useRef(false)
+  const [sessionUnavailable, setSessionUnavailable] = useState(false)
+  const missingSession = sessionUnavailable || Boolean(!accountPending && !accountError && selected && !readerId)
   const [sessions, setSessions] = useState<ExplorationSessionList['sessions']>()
   const [listError, setListError] = useState('')
   const createAttempt = useRef<(ExplorationPosition & { id: string }) | undefined>(undefined)
@@ -113,6 +113,7 @@ function ExplorationPanel({
   const [connectionIssue, setConnectionIssue] = useState('')
   const [busy, setBusy] = useState(false)
   const [load, setLoad] = useState(0)
+  const reconnectStream = useRef<() => void>(undefined)
   const submittedTurn = useRef<string | undefined>(undefined)
   const mutation = useRef(false)
   const positionSaved = useRef(false)
@@ -143,27 +144,47 @@ function ExplorationPanel({
   const currentScene = scene?.slug === currentPosition.scene && scene.chapter_slug === currentPosition.chapter ? scene
     : scenes?.find(item => item.slug === currentPosition.scene && item.chapter_slug === currentPosition.chapter)
   const pageHref = scene?.href ?? chapter?.href ?? person?.href ?? work.href
+  const legacyDraftKey = 'folio.work-question.' + work.slug
+  const draftKey = legacyDraftKey + '.' + (selected ?? pageHref)
   const context = [currentChapter ? companionChapterLabel(work, currentChapter) : work.edition_label,
     currentScene?.title, person?.name].filter(Boolean).join(' · ')
 
   useEffect(() => {
-    if (accountPending || accountError || (readerId && !sessionId)) return
-    // The work route remounts when the initial session is pinned.
-    if (accountId && isWorkPage && !requestedSession) return
+    if (accountPending || accountError) return
     const url = new URL(location.href)
     let initial = url.searchParams.get('prompt')
     try {
-      const saved = sessionStorage.getItem(draftKey)
-      if (saved && (accountId || !initial)) initial = saved
-      if (accountId) sessionStorage.removeItem(draftKey)
+      const saved = sessionStorage.getItem(draftKey) ?? sessionStorage.getItem(legacyDraftKey)
+      if (saved !== null) initial = saved
+      if (initial) sessionStorage.setItem(draftKey, initial.slice(0, questionLimit))
+      sessionStorage.removeItem(legacyDraftKey)
     } catch {}
-    if (initial) setDraft(initial.slice(0, questionLimit))
+    setDraft(initial?.slice(0, questionLimit) ?? '')
     if (url.searchParams.has('prompt')) {
       url.searchParams.delete('prompt')
       if (isWorkPage) url.searchParams.set('explore', '1')
       history.replaceState(history.state, '', url)
     }
-  }, [accountPending, accountError, accountId, readerId, sessionId, requestedSession, draftKey, isWorkPage])
+  }, [accountPending, accountError, draftKey, legacyDraftKey, isWorkPage])
+
+  function updateDraft(value: string) {
+    setDraft(value)
+    try {
+      if (value) sessionStorage.setItem(draftKey, value)
+      else sessionStorage.removeItem(draftKey)
+    } catch {}
+  }
+
+  const pinDraft = useEffectEvent((id: string) => {
+    try {
+      const value = sessionStorage.getItem(draftKey)
+      const nextKey = legacyDraftKey + '.' + id
+      if (value && draftKey !== nextKey) {
+        sessionStorage.setItem(nextKey, value)
+        sessionStorage.removeItem(draftKey)
+      }
+    } catch {}
+  })
 
   useEffect(() => {
     if (new URLSearchParams(location.search).get('explore') === '1' && !location.hash)
@@ -192,7 +213,7 @@ function ExplorationPanel({
   }, [])
 
   useEffect(() => {
-    if (!readerId || busy || streamTurnId) return
+    if (!readerId || busy || streamTurnId || missingSession) return
     let active = true
     let timer = 0
     const explicitPosition = Boolean(chapterSlug)
@@ -215,9 +236,9 @@ function ExplorationPanel({
           data = await request(explorationSessionUrl(path, requested), undefined, readerId)
         }
         if (!active || mutation.current || pinnedSession.current !== requested) return
-        if ((!requested && isWorkPage) || recoveringLink.current) {
+        if (!requested && isWorkPage) {
+          pinDraft(data.sessionId)
           replaceSessionInUrl(data.sessionId)
-          recoveringLink.current = false
         }
         positionSaved.current = true
         pinnedSession.current = data.sessionId
@@ -236,16 +257,14 @@ function ExplorationPanel({
         if (!active || mutation.current || pinnedSession.current !== requested) return
         if (!accountId && err instanceof ReaderRequestError && err.status === 401) {
           setGuestId(undefined)
-          pinnedSession.current = undefined
-          setSelected(undefined)
+          setSessionUnavailable(true)
           setSession(undefined)
           return
         }
-        if (requested && !positionSaved.current && err instanceof ReaderRequestError &&
+        if (requested && err instanceof ReaderRequestError &&
           err.status === 404 && err.code === 'session_unavailable') {
-          recoveringLink.current = true
-          pinnedSession.current = undefined
-          setSelected(undefined)
+          setSessionUnavailable(true)
+          setSession(undefined)
           setConnectionIssue('')
           return
         }
@@ -271,7 +290,7 @@ function ExplorationPanel({
       window.removeEventListener('online', visible)
       document.removeEventListener('visibilitychange', visible)
     }
-  }, [accountId, readerId, path, chapterSlug, sceneSlug, selected, busy, load, isWorkPage, workEntry, streamTurnId])
+  }, [accountId, readerId, path, chapterSlug, sceneSlug, selected, busy, load, isWorkPage, workEntry, streamTurnId, missingSession])
 
   useEffect(() => {
     const turn = getRunningTurn()
@@ -350,9 +369,14 @@ function ExplorationPanel({
       stream.reconnect()
       if (visible && !pollRequest) schedule(0)
     }
+    reconnectStream.current = () => {
+      stream.reconnect()
+      if (fallback) schedule(0)
+    }
     window.addEventListener('online', wake)
     document.addEventListener('visibilitychange', wake)
     return () => {
+      reconnectStream.current = undefined
       lifecycle.abort()
       stopPolling()
       window.removeEventListener('online', wake)
@@ -363,10 +387,12 @@ function ExplorationPanel({
   useEffect(() => {
     if (attempt && turns.some((turn) => turn.id === attempt.id)) {
       setAttempt(undefined)
-      setDraft('')
+      clearSentDraft()
       setError('')
     }
   }, [attempt, turns])
+
+  const clearSentDraft = useEffectEvent(() => updateDraft(''))
 
   async function mutate(suffix: string, body: ExplorationQuestion | { id: string }) {
     if (mutation.current || accountPending || accountError) return
@@ -378,6 +404,7 @@ function ExplorationPanel({
       const id = readerId ?? await ensureGuestSession()
       const requested = readerId ? pinnedSession.current : undefined
       const data: ExplorationSession = await request(explorationSessionUrl(path + suffix, requested), body, id)
+      if (!suffix) updateDraft('')
       if (!accountId) {
         setGuestId(id)
         pinnedSession.current = data.sessionId
@@ -388,18 +415,11 @@ function ExplorationPanel({
       setSession(data)
       setTrialMessage('')
       if (!suffix) {
-        if (!accountId) {
-          try { sessionStorage.removeItem(draftKey) } catch {}
-        }
         setAttempt(undefined)
-        setDraft('')
       }
     } catch (err) {
       if (isGuestTrialError(err) && 'question' in body) {
-        const prefix = person && '关于' + person.name + '：'
-        const text = prefix && body.question.startsWith(prefix) ? body.question.slice(prefix.length) : body.question
-        try { sessionStorage.setItem(draftKey, text) } catch {}
-        setDraft(text)
+        updateDraft(displayQuestion(body.question))
         setAttempt(undefined)
         setTrialMessage(err.message)
         return
@@ -413,12 +433,18 @@ function ExplorationPanel({
   }
 
   function sendQuestion(text: string, position: ExplorationPosition) {
-    if (accountPending || accountError || (readerId && !session) || running || attempt || mutation.current || !text.trim()) return
+    if (accountPending || accountError || missingSession || (readerId && !session) || running || attempt || mutation.current || !text.trim()) return
     const question = { ...position, id: crypto.randomUUID(), question: text.trim() }
     submittedTurn.current = question.id
+    updateDraft(displayQuestion(question.question))
     setAttempt(question)
     requestAnimationFrame(() => thread.current?.lastElementChild?.scrollIntoView({ block: 'start' }))
     void mutate('', question)
+  }
+
+  function displayQuestion(question: string) {
+    const prefix = person && '关于' + person.name + '：'
+    return prefix && question.startsWith(prefix) ? question.slice(prefix.length) : question
   }
 
   function submit(text: string, target?: ExplorationPosition) {
@@ -454,7 +480,7 @@ function ExplorationPanel({
   function select(id: string, data?: ExplorationSession) {
     if (!explorationSessionId(id)) return
     replaceSessionInUrl(id)
-    recoveringLink.current = false
+    setSessionUnavailable(false)
     pinnedSession.current = id
     positionSaved.current = Boolean(data)
     createAttempt.current = undefined
@@ -520,34 +546,37 @@ function ExplorationPanel({
   const creative = accountId && sessionId && session?.storyBranchesEnabled ? <StoryBranches key={accountId+'/'+sessionId} work={work.slug} session={sessionId} reader={accountId} turns={turns}/> : null
   const loading = accountPending || Boolean(readerId && !session)
   const controls: ComposerControls = {
-    draft, busy,
-    setDraft(value) {
-      setDraft(value)
-      if (trialMessage) {
-        try { sessionStorage.setItem(draftKey, value) } catch {}
-      }
-    },
+    draft: missingSession ? '' : draft, busy,
+    setDraft: updateDraft,
     creditsExhausted: Boolean(error) && creditsExhausted,
-    mode: running ? 'running' : attempt ? (error && !busy ? 'retry' : 'sending') : loading || busy ? 'unavailable' : 'ready',
-    loginHref: trialMessage ? loginHref() : undefined,
-    error: trialMessage || error || connectionIssue || (accountError ? '账户暂时没连上。' : ''),
+    mode: missingSession ? 'unavailable' : running ? 'running' : attempt ? (error && !busy ? 'retry' : 'sending') : loading || busy ? 'unavailable' : 'ready',
+    loginHref: !accountId && (missingSession || trialMessage) ? loginHref() : undefined,
+    recoveryHref: missingSession ? freshHref() : undefined,
+    error: missingSession ? '这段对话暂时打不开。' : trialMessage || error || connectionIssue || (accountError ? '账户暂时没连上。' : ''),
     retrySend: () => attempt && void mutate('', attempt),
     edit: () => {
-      if (attempt && overview) setDraft(attempt.question)
+      if (attempt) updateDraft(displayQuestion(attempt.question))
       setAttempt(undefined)
       setError('')
     },
-    reconnect: () => accountError ? void refresh() : setLoad(n => n + 1),
+    reconnect: () => {
+      if (accountError) void refresh()
+      else if (reconnectStream.current) reconnectStream.current()
+      else setLoad(n => n + 1)
+    },
     stop: () => running && void mutate('/interrupt', { id: running.id }),
   }
-  function loginHref() {
+  function freshHref() {
     const query = new URLSearchParams({ explore: '1' })
-    if (overview && !sessionId) {
+    if (overview) {
       if (currentPosition.contextKind === 'work') query.set('contextKind', 'work')
       if (chapterSlug) query.set('chapter', chapterSlug)
       if (sceneSlug) query.set('scene', sceneSlug)
     }
-    const target = explorationSessionUrl((overview ? work.href : pageHref) + '?' + query, sessionId)
+    return (overview ? work.href : pageHref) + '?' + query
+  }
+  function loginHref() {
+    const target = explorationSessionUrl(freshHref(), sessionId ?? selected)
     return '/login?returnTo=' + encodeURIComponent(target + (overview ? '' : location.hash))
   }
   if (overview) {
@@ -560,7 +589,7 @@ function ExplorationPanel({
     const formattedEntries = formatSessionEntries(entries, overview, activeId, activeTitle)
     const handleNewChat = () => {
       if (readerId) void createSession()
-      else { setDraft(''); setGuestChat(n => n + 1) }
+      else { updateDraft(''); setGuestChat(n => n + 1) }
     }
     const rawCurrentTitle = activeTitle || entries.find(item => item.id === activeId)?.title
     const currentEntryTitle = rawCurrentTitle ? normalizeSessionTitle(rawCurrentTitle) : ''
@@ -584,6 +613,7 @@ function ExplorationPanel({
       contextLabel={[currentChapter?.title, currentScene?.title].filter(Boolean).join(' · ')}
       positionHref={restoredHref ? contentHref(restoredHref) : undefined}
       linkTo={contentHref}
+      loginHref={!accountId && !accountPending && !accountError ? loginHref() : undefined}
       signedIn={Boolean(accountId)} loading={loading} topicsReady={!selected || Boolean(session)} controls={controls} send={submit} position={currentPosition} pending={attempt} retry={retry} />
   }
   const fullChatHref = chapter || person
@@ -675,8 +705,10 @@ function ExplorationPanel({
               context={composerContext}
               starters={detailStarters}
               label={person ? `关于${person.name}的问题` : scene ? '关于这个场景的问题' : '关于这部作品的问题'}
-              placeholder={person ? `关于${person.name}，你想聊什么？` : scene ? '想聊这一幕的哪一段？' : '关于这部作品，你想聊什么？'}
-            />
+              placeholder={person ? `关于${person.name}，你想问 Folio 什么？` : scene ? '想聊这一幕的哪一段？' : '关于这部作品，你想聊什么？'}
+            >
+              {guestId && !accountId && !controls.loginHref && <a href={loginHref()}>登录保存对话</a>}
+            </ChatComposer>
           ) : accountPending ? (
             <div className="exploration-dock-card" role="status">
               <ChatProgress>正在加载读者账户…</ChatProgress>

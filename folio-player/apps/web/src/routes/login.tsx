@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ReaderLogin, returnPath } from '../features/reader/login'
+import { ReaderLogin } from '../features/reader/login'
+import { returnPath } from '../features/reader/return-path'
 import { libraryCatalog } from '../features/reader/library'
 import { siteTitle } from '../site'
 

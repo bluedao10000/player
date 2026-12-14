@@ -32,7 +32,7 @@ try {
 
   await page.goto(new URL('/work/tidepost?explore=1', url).href)
   if (token) await page.waitForURL(u => u.searchParams.has('session'))
-  else await page.getByText('登录后就能保存对话，下次接着聊。').waitFor()
+  else await page.getByRole('link', { name: '登录保存对话' }).waitFor()
   const connected = page.waitForResponse(r => isEvents(new URL(r.url())) && r.ok())
   let sessionPolls = 0
   const countSessionPoll = request => {

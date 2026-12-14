@@ -1,0 +1,99 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { createServer } from 'vite'
+
+const vite = await createServer({
+  root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
+  server: { middlewareMode: true, ws: false, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true },
+})
+test.after(() => vite.close())
+const { landing } = await vite.ssrLoadModule('/src/features/seo/landing.server.ts')
+const { episodeRoleplayTarget, sharedRoleplayHref } = await vite.ssrLoadModule('/src/features/worlds/episode-roleplay-links.ts')
+const parse = value => episodeRoleplayTarget(new URLSearchParams(value))
+
+test('chapter links distinguish legacy, character and exact scene scopes', () => {
+  assert.deepEqual(parse('roleplay=1'), { kind: 'episode', revision: undefined })
+  assert.deepEqual(parse('roleplay=1&latestRevision=7'), { kind: 'episode', revision: 7 })
+  assert.deepEqual(parse('roleplay=1&latestRevision=7&roleCharacter=yuki'),
+    { kind: 'character', revision: 7, character: 'yuki' })
+  assert.deepEqual(parse('roleplay=1&latestRevision=7&roleScene=gate&roleCharacter=yuki'),
+    { kind: 'scene', revision: 7, scene: 'gate', character: 'yuki' })
+  assert.equal(sharedRoleplayHref('tidepost', 'last-ferry', 7, 'gate', 'yuki'),
+    'https://www.codeiy.com/work/tidepost/chapter/last-ferry?roleplay=1&latestRevision=7&roleScene=gate&roleCharacter=yuki#episode-roleplay')
+  assert.equal(sharedRoleplayHref('tidepost', 'last-ferry', 7, 'gate', undefined), undefined)
+  for (const query of [
+    'roleplay=1&latestRevision=7&roleScene=gate',
+    'roleplay=1&roleScene=gate&roleCharacter=yuki',
+    'roleplay=1&latestRevision=7&roleScene=&roleCharacter=yuki',
+    'roleplay=1&latestRevision=7&roleCharacter=%20yuki',
+    'roleplay=1&latestRevision=7&roleCharacter=yuki&roleCharacter=yuki',
+    'roleplay=1&latestRevision=7&roleScene=gate&roleScene=gate&roleCharacter=yuki',
+    'roleplay=1&latestRevision=7&latestRevision=7&roleScene=gate&roleCharacter=yuki',
+    'roleplay=1&roleplay=1&latestRevision=7&roleScene=gate&roleCharacter=yuki',
+    'roleplay=1&latestRevision=7&roleScene=gate%2Ftwo&roleCharacter=yuki',
+    'roleplay=1&latestRevision=7e0&roleCharacter=yuki',
+    'roleplay=1&latestRevision=0&roleCharacter=yuki',
+    'roleplay=1&latestRevision=9007199254740992&roleCharacter=yuki',
+    'roleplay=0&latestRevision=7&roleScene=gate&roleCharacter=yuki',
+  ]) assert.deepEqual(parse(query), { kind: 'invalid' }, query)
+})
+
+test('exact and original story landings request public status only and offer same-episode recovery', async t => {
+  const logged = []
+  t.mock.method(globalThis, 'fetch', async target => {
+    const url = new URL(target)
+    logged.push(url.pathname)
+    assert.equal(url.search, '')
+    return Response.json({ title: '公开分集名', episode: 4, status: 'aired', revision: 7,
+      entries: [{ opening: '隐藏的场景开场', characterName: '隐藏的名称' }], prompt: '未确认前隐藏的提示' })
+  })
+  const path = '/work/serial/chapter/four'
+  const exact = '&roleScene=gate&roleCharacter=yuki'
+  const run = async (chapter, query) => {
+    const response = await landing(new URL('https://reader.example' + chapter + '?' + query))
+    assert.equal(response.headers.get('X-Robots-Tag'), 'noindex')
+    return response.text()
+  }
+  const current = await run(path, 'roleplay=1&latestRevision=7' + exact)
+  assert.match(current, /公开分集名/)
+  assert.doesNotMatch(current, /隐藏的场景开场|隐藏的名称|未确认前隐藏的提示/)
+  const stale = await run(path, 'roleplay=1&latestRevision=6' + exact)
+  assert.match(stale, /指向的版本已更新/)
+  assert.match(stale, /href="\/work\/serial\/chapter\/four\?roleplay=1#episode-roleplay">选择本集场景/)
+  assert.match(stale, /href="\/work\/serial">查看作品/)
+  assert.match(await run('/story/last-ferry', 'roleplay=1&latestRevision=7' + exact), /公开分集名/)
+  assert.match(await run(path, 'roleplay=1&latestRevision=7&roleScene=gate'), /角色链接不完整/)
+  assert.deepEqual(logged, [
+    '/api/v1/reader/roleplay/serial/four/status',
+    '/api/v1/reader/roleplay/serial/four/status',
+    '/api/v1/reader/roleplay/tidepost/last-ferry/status',
+  ])
+})
+
+test('character SSR only links aired episodes with a public availability match', async t => {
+  const work = { slug: 'serial', href: '/work/serial', title: '候车厅' }
+  const character = { slug: 'yuki', href: work.href + '/character/yuki', name: '小雪', role: '乘客' }
+  const chapters = ['has-role', 'other-cast', 'unreleased'].map(slug => ({ slug, href: work.href + '/chapter/' + slug, title: slug }))
+  const lookedUp = []
+  t.mock.method(globalThis, 'fetch', async target => {
+    const url = new URL(target)
+    if (url.pathname === '/api/v1/knowledge/worlds/serial/characters/yuki') {
+      return Response.json({ work, character, appearances: chapters, scene_previews: [], intro: null })
+    }
+    const [chapter, endpoint] = url.pathname.split('/').slice(-2)
+    assert.equal(endpoint, 'status')
+    assert.equal(url.search, '?character=yuki')
+    lookedUp.push(chapter)
+    return Response.json({ episode: 2, status: chapter === 'unreleased' ? 'scheduled' : 'aired',
+      characterAvailable: chapter !== 'other-cast', revision: 7, prompt: 'SSR 必须隐藏的提示' })
+  })
+  const response = await landing(new URL('https://reader.example' + character.href))
+  assert.equal(response.status, 200)
+  const html = await response.text()
+  const links = /(<section><h2>和小雪聊聊.*?<\/section>)/s.exec(html)?.[1]
+  assert.match(links, /has-role\?roleplay=1&amp;latestRevision=7&amp;roleCharacter=yuki#episode-roleplay/)
+  assert.doesNotMatch(links, /other-cast|unreleased|roleScene/)
+  assert.doesNotMatch(html, /SSR 必须隐藏的提示/)
+  assert.deepEqual(lookedUp.sort(), ['has-role', 'other-cast', 'unreleased'])
+})

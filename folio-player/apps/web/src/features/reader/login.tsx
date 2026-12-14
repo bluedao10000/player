@@ -11,26 +11,6 @@ import { identityChanged, refresh, request, useAccount } from './account'
 import { readBookmarks } from './bookmarks'
 import './guest.css'
 
-export function returnPath(raw: unknown) {
-  if (
-    typeof raw !== 'string' ||
-    !raw.startsWith('/') ||
-    /[\\\x00-\x1f]/.test(raw)
-  )
-    return '/me'
-  try {
-    const url = new URL(raw, 'https://local.invalid')
-    if (
-      url.origin === 'https://local.invalid' &&
-      /^\/(?:$|(?:me|shelf|works|stories|characters)$|(?:story|work|character|scene|world)\/[a-z0-9/-]+$)/.test(
-        url.pathname,
-      )
-    )
-      return url.pathname + url.search + url.hash
-  } catch {}
-  return '/me'
-}
-
 type Challenge = { email: string; expires: number; resend: number }
 const challengeKey = 'folio.pending-email'
 function remember(c: Challenge | null) {

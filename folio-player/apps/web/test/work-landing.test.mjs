@@ -28,11 +28,13 @@ test('the no-script work page keeps canonical reading links for an unmarked open
   upstream.mock.mockImplementation(async () => new Response(null, { status: 404 }))
   const missing = await landing(url)
   assert.equal(missing.status, 404)
-  assert.equal(await missing.text(), '没找到这一页。')
+  assert.equal(missing.headers.get('X-Robots-Tag'), 'noindex')
+  assert.match(await missing.text(), /没找到这一页。.*href="\/works">浏览作品目录/s)
   upstream.mock.mockImplementation(async () => new Response(null, { status: 503 }))
   const unavailable = await landing(url)
   assert.equal(unavailable.status, 503)
-  assert.equal(await unavailable.text(), '这页暂时打不开，稍后再试。')
+  assert.equal(unavailable.headers.get('Retry-After'), '60')
+  assert.match(await unavailable.text(), /这页暂时打不开。.*href="\/work\/tidepost">重试/s)
 })
 
 test('the overview keeps the opening, gallery spoilers, scene scope and archive fallbacks distinct', async t => {
@@ -177,22 +179,36 @@ test('series overview renders episode-1 hero artwork, illustrated episode cards,
   assert.doesNotMatch(html, /<textarea/)
 })
 
-test('the domestic home opens work chat at the first chapter above featured and keeps the weekly calendar', async t => {
+test('the domestic home keeps recent and featured chat links bound to the advertised episodes', async t => {
+  const { createElement } = await import('react')
+  const { renderToStaticMarkup } = await import('react-dom/server')
   const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
     server: { middlewareMode: true, ws: false, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
   t.after(() => vite.close())
   const { landing } = await vite.ssrLoadModule('/src/features/seo/landing.server.ts')
-  const episode = { work: 'test-serial', chapter: 'episode-four', workName: '末班站台', episode: 4, status: 'aired' }
-  const scheduled = { ...episode, chapter: 'episode-five', episode: 5, status: 'scheduled' }
-  const work = { slug: 'discovery-work', href: '/work/discovery-work', title: '候车室', edition_label: '2026 动画', intro: '', chapters: [], characters: [] }
-  let discovery = [work, { ...work, slug: episode.work, href: '/work/test-serial', title: '末班站台',
-    chapters: [{ slug: 'episode-one', episode: 1, title: '第一集', href: '/work/test-serial/chapter/episode-one' }] }]
+  const { discoverHome } = await vite.ssrLoadModule('/src/features/worlds/discover.ts')
+  const { DiscoverHome } = await vite.ssrLoadModule('/src/features/worlds/discover-pages.tsx')
+  const episode = { work: 'test-serial', chapter: 'episode-ten', workName: '末班站台', episode: 10, status: 'aired' }
+  const scheduled = { ...episode, chapter: 'episode-eleven', episode: 11, status: 'scheduled' }
+  const work = { slug: 'discovery-work', href: '/work/discovery-work', title: '候车室', edition_label: '2026 动画', intro: '', chapters: [], characters: [], origin: 'original' }
+  const opening = { slug: 'episode-one', episode: 1, title: '第一集', href: '/work/test-serial/chapter/episode-one' }
+  const pharmacy = { ...work, slug: 'apothecary-diaries-s3-2026', href: '/work/apothecary-diaries-s3-2026',
+    title: '药屋少女的呢喃', edition_label: '2026 动画', origin: 'external' }
+  const pharmacyOpening = { ...opening, href: `${pharmacy.href}/chapter/episode-one`, image: '/i/' + 'a'.repeat(64),
+    edition_question: '第一集的疑问为什么留下？' }
+  const pharmacyEpisode = { slug: 'episode-eleven', episode: 11, title: '第十一集', href: `${pharmacy.href}/chapter/episode-eleven`,
+    image: '/i/' + 'b'.repeat(64), edition_question: '猫猫为什么盯着纸条上的「东门 & 西门」？' }
+  const pharmacyWork = { ...pharmacy, hero_asset_key: pharmacyOpening.image, chapters: [pharmacyOpening, pharmacyEpisode] }
+  let discovery = [pharmacyWork, work, { ...work, slug: episode.work, href: '/work/test-serial', title: episode.workName, chapters: [opening] }]
+  let pharmacyStatus = { status: 'aired', episode: 11, revision: 62 }
+  const statusRequests = []
   let updates = [scheduled, { ...episode, title: '剧透标题', href: 'https://wrong.example' },
     { ...episode, work: '//invalid', workName: '非法链接' }]
   const available = { airedAt: '2026-12-01T00:00:00Z', availableAt: '2026-12-12T00:00:00Z' }
-  const recommendation = { ...episode, ...available, revision: 4, href: '/work/test-serial/chapter/episode-four' }
-  const second = { ...recommendation, work: 'other-serial', workName: '灯塔电台', href: '/work/other-serial/chapter/episode-four' }
-  let latest = [recommendation, { ...recommendation, chapter: 'episode-one', workName: '同作旧集' },
+  const recommendation = { ...episode, ...available, revision: 42, href: '/work/test-serial/chapter/episode-ten', image: '/i/' + 'c'.repeat(64) }
+  const second = { ...recommendation, work: 'other-serial', chapter: 'episode-seven', episode: 7, revision: 19,
+    workName: '灯塔电台', href: '/work/other-serial/chapter/episode-seven', hook: '谁关掉了灯塔的电台？' }
+  let latest = [recommendation, { ...recommendation, chapter: opening.slug, episode: opening.episode, href: opening.href, workName: '同作旧集' },
     { ...second, image: 'https://private-r2.example/cover?signature=private', source: '私有来源' }]
   t.mock.method(globalThis, 'fetch', async target => {
     const url = new URL(target)
@@ -201,69 +217,145 @@ test('the domestic home opens work chat at the first chapter above featured and 
       assert.equal(url.searchParams.get('region'), 'cn')
       return latest ? Response.json({ items: latest }) : new Response(null, { status: 503 })
     }
+    if (url.pathname === `/api/v1/reader/roleplay/${pharmacy.slug}/${pharmacyEpisode.slug}/status`) {
+      statusRequests.push(pharmacyEpisode.slug)
+      return pharmacyStatus ? Response.json(pharmacyStatus) : new Response(null, { status: 404 })
+    }
+    if (url.pathname === `/api/v1/reader/roleplay/${pharmacy.slug}/${pharmacyOpening.slug}/status`) {
+      statusRequests.push(pharmacyOpening.slug)
+      return Response.json({ status: 'aired', episode: 1, revision: 3 })
+    }
     assert.equal(url.pathname, '/api/v1/knowledge/weekly-updates')
     assert.equal(url.searchParams.get('region'), 'cn')
     return updates ? Response.json({ items: updates }) : new Response(null, { status: 503 })
   })
   const home = new URL('https://reader.example/')
-  const response = await landing(home)
-  assert.equal(response.status, 200)
-  const html = await response.text()
-  assert.match(html, /id="home-agent-heading">末班站台<span>第 4 集<\/span>/)
-  assert.match(html, /class="folio-agent-action" href="\/work\/test-serial\?explore=1&amp;chapter=episode-one"/)
-  assert.ok(html.indexOf('id="home-agent-heading"') < html.indexOf('id="latest-updates-heading"'))
-  assert.ok(html.indexOf('id="latest-updates-heading"') < html.indexOf('id="featured-heading"'))
-  assert.ok(html.indexOf('id="featured-heading"') < html.indexOf('id="weekly-updates-heading"'))
-  const shelf = html.slice(html.indexOf('id="latest-updates-heading"'), html.indexOf('id="featured-heading"'))
-  assert.match(shelf, /灯塔电台/)
-  assert.match(shelf, /href="\/work\/other-serial\?explore=1&amp;contextKind=work"/)
-  assert.doesNotMatch(html, /latestRevision=/)
-  assert.doesNotMatch(shelf, /末班站台/)
-  assert.match(html, /本周更新/)
-  assert.match(html, /第 4 集<\/span><span>国内已播/)
-  assert.match(html, /\/work\/test-serial\/chapter\/episode-four\?roleplay=1#episode-roleplay/)
-  assert.doesNotMatch(html, /剧透标题|wrong\.example|非法链接|私有来源|private-r2|同作旧集/)
+  const renderHome = async () => {
+    const response = await landing(home)
+    assert.equal(response.status, 200)
+    return [await response.text(), renderToStaticMarkup(createElement(DiscoverHome, { page: await discoverHome() }))]
+  }
+  const section = (html, heading) => html.match(new RegExp(`<section\\b[^>]*aria-labelledby="${heading}"[^>]*>[\\s\\S]*?</section>`))?.[0] ?? ''
+  const href = (chapter, revision) => `href="${chapter}?roleplay=1&amp;latestRevision=${revision}#episode-roleplay"`
+  const [initialSeo, initialReact] = await renderHome()
+  for (const html of [initialSeo, initialReact]) {
+    const hero = section(html, 'home-agent-heading')
+    const shelf = section(html, 'latest-updates-heading')
+    const featured = section(html, 'featured-heading')
+    const weekly = section(html, 'weekly-updates-heading')
+    assert.ok(html.indexOf(hero) < html.indexOf(shelf) && html.indexOf(shelf) < html.indexOf(featured) && html.indexOf(featured) < html.indexOf(weekly))
+    assert.match(hero, /id="home-agent-heading">末班站台<span>第 10 集<\/span>/)
+    assert.ok(hero.includes(href(recommendation.href, 42)))
+    assert.ok(hero.includes(recommendation.image))
+    assert.match(hero, /聊第 10 集<\/a>/)
+    assert.doesNotMatch(hero, /episode-one|explore=1/)
+    assert.match(shelf, /最近可聊[\s\S]*灯塔电台[\s\S]*第 7 集/)
+    assert.ok(shelf.includes(href(second.href, 19)))
+    assert.doesNotMatch(shelf, /末班站台|药屋少女/)
+    assert.match(featured, /药屋少女的呢喃/)
+    assert.match(featured, /猫猫为什么盯着纸条上的「东门 &amp; 西门」？/)
+    assert.ok(featured.includes(href(pharmacyEpisode.href, 62)))
+    assert.ok(!featured.includes(pharmacyOpening.image))
+    assert.ok(featured.includes(`href="${work.href}"`))
+    assert.doesNotMatch(featured, /第一集的疑问|episode-one\?roleplay=1|东门 & 西门/)
+    assert.match(weekly, /本周新增/)
+    assert.match(weekly, /第 10 集<\/span><span>国内已播/)
+    assert.match(weekly, /第 11 集<\/span><span>国内待播/)
+    assert.ok(weekly.includes(`href="${recommendation.href}?roleplay=1#episode-roleplay"`))
+    assert.doesNotMatch(html, /剧透标题|wrong\.example|非法链接|私有来源|private-r2|同作旧集/)
+  }
+  assert.ok(section(initialSeo, 'featured-heading').includes(pharmacyEpisode.image))
+  assert.match(section(initialReact, 'featured-heading'), /class="folio-art"[^>]+loading="lazy"[^>]+data-artwork-state="primary"/)
+  assert.deepEqual(statusRequests, [pharmacyEpisode.slug, pharmacyEpisode.slug])
+
+  const originalLatest = latest
+  const newHook = '猫猫为什么没有把纸条交出去？'
+  latest = [...latest, { ...pharmacyEpisode, ...available, work: pharmacy.slug, workName: pharmacy.title,
+    chapter: pharmacyEpisode.slug, status: 'aired', revision: 63, hook: newHook }]
+  for (const html of await renderHome()) {
+    const featured = section(html, 'featured-heading')
+    assert.ok(featured.includes(newHook))
+    assert.ok(featured.includes(href(pharmacyEpisode.href, 63)))
+    assert.doesNotMatch(featured, /猫猫为什么盯着/)
+  }
+  assert.equal(statusRequests.length, 2)
+  latest = originalLatest
+
+  for (const status of [{ status: 'scheduled', episode: 11, revision: 62 }, { status: 'aired', episode: 1, revision: 62 },
+    { status: 'aired', episode: 11, revision: 0 }, null]) {
+    pharmacyStatus = status
+    for (const html of await renderHome()) {
+      const featured = section(html, 'featured-heading')
+      assert.doesNotMatch(featured, /猫猫为什么盯着|第一集的疑问|episode-eleven\?roleplay=1/)
+      assert.ok(featured.includes(`href="${pharmacy.href}"`))
+    }
+  }
+
+  pharmacyStatus = { status: 'aired', episode: 11, revision: 62 }
+  const unsafeHook = '为什么有人写下 </script><script src=//inject.invalid/payload></script>？'
+  pharmacyEpisode.edition_question = unsafeHook
+  const [staticHome, reactHome] = await renderHome()
+  for (const html of [staticHome, reactHome]) {
+    assert.doesNotMatch(html, /inject\.invalid|第一集的疑问为什么留下？/)
+    assert.ok(section(html, 'featured-heading').includes(`href="${pharmacy.href}"`))
+  }
+  const homeData = staticHome.match(/<script[^>]+id="folio-home-data"[^>]*>(.*?)<\/script>/s)?.[1]
+  assert.doesNotThrow(() => JSON.parse(homeData))
+  delete pharmacyEpisode.edition_question
+  for (const html of await renderHome()) assert.doesNotMatch(section(html, 'featured-heading'), /第一集的疑问|episode-one\?roleplay=1/)
+  assert.ok(!statusRequests.includes(pharmacyOpening.slug))
+  pharmacyStatus = null
+
   const { iosReaderResponse } = await vite.ssrLoadModule('/src/features/reader/ios-data.server.ts')
   const bff = 'https://reader.example/ios-data/v1/latest-updates'
   const mobile = await iosReaderResponse('v1/latest-updates', new Request(bff))
-  assert.deepEqual((await mobile.json()).items.map(({ work, revision }) => [work, revision]), [['test-serial', 4], ['other-serial', 4]])
+  assert.deepEqual((await mobile.json()).items.map(({ work, revision, hook }) => [work, revision, hook]),
+    [['test-serial', 42, undefined], ['other-serial', 19, second.hook]])
   assert.match(mobile.headers.get('Cache-Control'), /no-cache/)
   const tag = mobile.headers.get('ETag')
   const conditional = new Request(bff, { headers: { 'If-None-Match': tag } })
   assert.equal((await iosReaderResponse('v1/latest-updates', conditional)).status, 304)
-  latest = [second]
+  latest = [{ ...second, hook: '谁关了灯塔？\n这一行不应该出现。' }]
   const changed = await iosReaderResponse('v1/latest-updates', conditional)
   assert.notEqual(changed.headers.get('ETag'), tag)
-  assert.equal((await changed.json()).items[0].work, second.work)
+  const [item] = (await changed.json()).items
+  assert.equal(item.work, second.work)
+  assert.equal(item.hook, undefined)
+  latest = [{ ...second, hook: '猜'.repeat(90) + '？' }]
+  assert.equal((await (await iosReaderResponse('v1/latest-updates', new Request(bff))).json()).items[0].hook, undefined)
 
   latest = [recommendation]
   updates = null
-  const missedCalendar = await (await landing(home)).text()
-  assert.match(missedCalendar, /聊这部/)
-  assert.match(missedCalendar, /本周的更新列表没加载出来。/)
+  for (const html of await renderHome()) {
+    assert.match(html, /聊第 10 集/)
+    assert.doesNotMatch(html, /id="latest-updates-heading"/)
+    assert.match(section(html, 'weekly-updates-heading'), /本周的更新列表没加载出来。/)
+  }
   latest = null
-  const fallback = await landing(home)
-  assert.equal(fallback.status, 200)
-  const fallbackHtml = await fallback.text()
-  assert.match(fallbackHtml, /Folio Agent · 剧情陪聊/)
-  assert.match(fallbackHtml, /class="folio-agent-action" href="\/work\/discovery-work\?explore=1&amp;contextKind=work"/)
-  assert.match(fallbackHtml, /本周的更新列表没加载出来。/)
+  discovery = [work]
+  for (const html of await renderHome()) {
+    assert.match(html, /Folio Agent · 剧情陪聊/)
+    assert.match(html, /class="folio-agent-action" href="\/work\/discovery-work\?explore=1&amp;contextKind=work"/)
+    assert.match(section(html, 'weekly-updates-heading'), /本周的更新列表没加载出来。/)
+  }
 
   updates = [scheduled, episode]
-  const upcomingHtml = await (await landing(home)).text()
-  assert.match(upcomingHtml, /Folio Agent · 剧情陪聊/)
-  assert.match(upcomingHtml, /第 5 集<\/span><span>国内待播/)
+  for (const html of await renderHome()) {
+    assert.match(html, /Folio Agent · 剧情陪聊/)
+    assert.match(section(html, 'weekly-updates-heading'), /第 11 集<\/span><span>国内待播/)
+  }
 
   discovery = []
   latest = []
   updates = []
-  const emptyHtml = await (await landing(home)).text()
-  assert.match(emptyHtml, /角色对话暂未开放/)
-  assert.match(emptyHtml, /这周没有新集。/)
-  assert.match(emptyHtml, /class="folio-agent-action" href="\/works">浏览作品目录/)
+  for (const html of await renderHome()) {
+    assert.match(html, /角色对话暂未开放/)
+    assert.doesNotMatch(html, /id="(?:latest-updates|weekly-updates)-heading"|这周没有新集。/)
+    assert.match(html, /class="folio-agent-action" href="\/works">浏览作品目录/)
+  }
 })
 
-test('a stale latest recommendation checks the live revision before rendering episode details', async t => {
+test('an older episode recommendation keeps the public episode and offers same-episode recovery', async t => {
   const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
     server: { middlewareMode: true, ws: false, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
   t.after(() => vite.close())
@@ -277,10 +369,13 @@ test('a stale latest recommendation checks the live revision before rendering ep
   const path = 'https://reader.example/work/test-serial/chapter/episode-four?roleplay=1&latestRevision='
   assert.match(await (await landing(new URL(path + '5'))).text(), /公开角色场景/)
   const changed = await (await landing(new URL(path + '4'))).text()
-  assert.match(changed, /请返回首页刷新/)
-  assert.doesNotMatch(changed, /公开角色场景/)
+  assert.match(changed, /公开角色场景/)
+  assert.match(changed, /选择本集场景/)
+  assert.doesNotMatch(changed, /请返回首页刷新/)
   current = null
-  assert.match(await (await landing(new URL(path + '5'))).text(), /请返回首页刷新/)
+  const removed = await (await landing(new URL(path + '5'))).text()
+  assert.match(removed, /暂未开放/)
+  assert.match(removed, /查看作品/)
 })
 
 test('the domestic weekly episode link serves a safe page without fetching chapter material', async t => {

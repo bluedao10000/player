@@ -238,7 +238,9 @@ enum LibraryAPI {
 enum Page: Hashable {
     case lookup
     case exploration(ExplorationContext)
-    case episodeRoleplay(String, String, String, expectedRevision: Int64? = nil)
+    case episodeRoleplay(String, String, String, expectedRevision: Int64? = nil, selection: RoleplaySelection = .episode)
+    case resumeConversation(ActivityConversation, String)
+    case guessDetail(ActivityGuess, String)
     case world(String, String? = nil)
     case person(String, String, String? = nil)
     case chapter(String, String, String? = nil, String? = nil)

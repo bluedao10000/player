@@ -8,6 +8,7 @@ export type LatestUpdate = WeeklyUpdate & {
   revision: number
   href: string
   image?: string
+  hook?: string
 }
 
 const path = '/api/v1/knowledge/latest-updates?region=cn'
@@ -18,7 +19,11 @@ export function latestRevision(value: unknown) {
   return typeof revision === 'number' && Number.isSafeInteger(revision) && revision > 0 ? revision : undefined
 }
 
-export const staleLatestEpisode = '这集的对话已更新或暂时不可用，请返回首页刷新。'
+export function publicEpisodeHook(value: unknown) {
+  if (typeof value !== 'string' || /https?:|www\.|[<>\r\n\v\f\u0085\u2028\u2029]/iu.test(value)) return undefined
+  const hook = value.trim()
+  return /[?？]$/u.test(hook) && Array.from(hook).length <= 90 ? hook : undefined
+}
 
 function parseLatestUpdates(input: unknown): LatestUpdate[] | null {
   if (!input || typeof input !== 'object' || !('items' in input) || !Array.isArray(input.items)) return null
@@ -32,9 +37,10 @@ function parseLatestUpdates(input: unknown): LatestUpdate[] | null {
       item.href !== `/work/${episode.work}/chapter/${episode.chapter}` &&
         (episode.work !== 'tidepost' || item.href !== `/story/${episode.chapter}`)) continue
     const image = 'image' in item && typeof item.image === 'string' && publicCover.test(item.image) ? item.image : undefined
+    const hook = 'hook' in item ? publicEpisodeHook(item.hook) : undefined
     updates.set(episode.work, {
       ...episode, airedAt: episode.airedAt, status: episode.status, revision: item.revision,
-      availableAt: item.availableAt, href: item.href, image,
+      availableAt: item.availableAt, href: item.href, image, hook,
     })
     if (updates.size === 12) break
   }

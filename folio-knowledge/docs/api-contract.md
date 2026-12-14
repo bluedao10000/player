@@ -36,6 +36,19 @@ chapter=asteroid-blues
 
 换一个 Codex 对话可用 `drafts` 列出稿件，再用 `draft-show` 取回。更正时从当前草稿修订开始保存，调用 `episode-correct WORK CHAPTER BASE DRAFT`。BASE 是当前已发布分集修订，DRAFT 是要发布的草稿修订。需要撤回时调用 `episode-withdraw WORK CHAPTER BASE`。使用旧修订操作发生冲突时，先取回当前内容并展示差异，再根据编辑原意修改。保留同一个章节 slug 和旧发布记录。
 
+### 从对话发生前的原句挑选角色样本
+
+在 `folio-knowledge/apps/api` 下运行以下命令，可用[原创转录样本](../apps/api/cmd/knowledge-content/testdata/weekly/harbor-frequency/transcripts.json)复核闻汐在第三集的说话方式。命令只读取本地文件，末尾的文件名可换成 `-` 从标准输入读取。无需数据库连接，不修改草稿或发布内容。
+
+```sh
+go run ./cmd/knowledge-content voice-samples harbor-frequency episode-3 wen-xi \
+  ./cmd/knowledge-content/testdata/weekly/harbor-frequency/transcripts.json
+```
+
+输入须有 `locale`、`cast[].id` 和 `episodes[章节].onRecordBeforeChat`。每句写明 `character`、`text` 和 `source`，来源形如 `/work/harbor-frequency/chapter/episode-3#paragraph-1`。只把该场对话开始前确已说出口的原句放进这组记录。同一集有多个场景时，按各自开场时间截取转录。不要用之后的台词、旁白或编辑推测填满样本。
+
+[筛选命令](../apps/api/cmd/knowledge-content/voice_samples.go)核对角色、作品和章节路径，按说话人去重。少于三句时停止，多于五句时优先选该角色在不同句子里反复使用、其他人较少用的句首或句尾片段，最终按转录顺序输出三至五句。输出是场景 `voice` 字段的候选值。人工逐条回看原段，确认锚点存在、说话人、授权和时间顺序，再把样本合入对应场景，保留经核实的 `habits` 和 `avoidPhrases`。缺少原句时保留原有编辑说明。工具无法证明转录真实，生成的演绎对白不得回填为原句。
+
 ## 部署边界
 
 共享内容进程通过独立只读连接 `CONTENT_DATABASE_URL` 读取发布页。先升级知识库和内容进程，再升级国内读者库到 [100_reader_episode_progress.sql](../../folio-player/database/migrations/100_reader_episode_progress.sql)、海外读者库到 [097_reader_episode_progress.sql](../../folio-global-reader/database/migrations/097_reader_episode_progress.sql)，然后启动两站 Go API 与读者页面。角色稿服务与两站 Go API 使用同一个私有 `CONTENT_ROLEPLAY_TOKEN`。跨主机使用受保护的网络和 HTTPS。已有的 `CONTENT_API_URL` 继续负责原书目，单独接通周更或角色稿时分别配置 `WEEKLY_CONTENT_API_URL` 和 `ROLEPLAY_CONTENT_API_URL`。两个地址留空时沿用 `CONTENT_API_URL`。
@@ -45,6 +58,12 @@ chapter=asteroid-blues
 猜想使用本站正式账户和当时的分集修订。原集更正后，页面显示新修订的猜想，旧选择保留在对应修订中。当地下一集已播，或已播稿明确回看该源集时，停止接受该源集的猜想。回看只认仍已发布、在当地已播的同一源修订。看过揭晓后，本站保留该账户的截止记录。后续撤回或更正不会覆盖这条记录。撤回分集稿后，原本就有目录正文的章节仍可通过原链接阅读。仅由分集稿产生的公开页面会随稿撤回，再访问原页面返回 404。
 
 恢复时可单独关闭周更或角色稿开关，再修正对应的上游地址或试点名单。两站的迁移都是新增表。保留已保存数据，恢复上游和开关后会继续读取。上线切换及旧工作台下线分别处理。
+
+### iOS 跨作品回访
+
+国内读者服务用原有的角色稿令牌调用私有只读接口 [`POST /api/v1/knowledge/roleplay/activity-metadata`](../apps/api/internal/handler/content/activity.go)。请求只带 `region` 和 `episodes`，每批 1 至 60 个作品与章节标识。知识服务按地区和已播时间过滤，返回当前分集修订、集号、场景与角色名，以及后续集对该修订所列的选项编号。服务不接收读者身份、对话、个人选择或理由，也不返回揭晓结果。读者服务在本地匹配私有记录。公开网关无需开放此接口。
+
+先更新共享内容进程，再更新国内读者服务、iOS 网关和客户端。无需为回访新增数据库迁移。当回访列表需要远端角色元数据且接口不可用时，读者服务返回 503，客户端保留同一身份已经加载的列表并提供重试。详见[客户端与读者服务约定](../../folio-player/docs/ios-chat-design.md#14-对话和猜想共用一个只读列表)。
 
 ## 复现双站验收
 

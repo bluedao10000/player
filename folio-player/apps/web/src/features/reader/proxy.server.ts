@@ -3,6 +3,7 @@ import { copyCounter } from '../analytics/umami.server'
 import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
 import { imageUrl } from '../../lib/images'
 import { BodyTooLargeError, readBody, readBodyBytes } from '../../lib/request-body.server'
+import { returnPath } from './return-path'
 import {
   globalActionOnly, globalReaderActionAllowed, globalReturnPath, globalVersion, globalVersionHeader,
   googleCallbackPath, readerAuthAction, readerAuthPrefix, readerLocale, trustedGlobalRelay, validGoogleAuthorization,
@@ -178,10 +179,19 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
   }
   const flowCookie = (v: string, ttl: number) =>
     `folio_flow=${v}; Path=/reader-auth; Max-Age=${ttl}; HttpOnly; SameSite=Lax${secure ? '; Secure' : ''}`
-  const back = (path: string) => {
-    headers.set('Location', path)
+  const wechatReturnCookie = (value: string, ttl: number) =>
+    `folio_wechat_return=${value}; Path=/reader-auth/callback/wechat; Max-Age=${ttl}; HttpOnly; SameSite=Lax${secure ? '; Secure' : ''}`
+  const wechatReturnPath = () => {
+    const value = request.headers.get('cookie')?.match(/(?:^|;\s*)folio_wechat_return=([^;]*)(?:;|$)/)?.[1]
+    try { return returnPath(decodeURIComponent(value ?? '')) } catch { return '/me' }
+  }
+  const wechatBack = (target: unknown, error?: string) => {
+    const query = new URLSearchParams({ returnTo: returnPath(target) })
+    if (error) query.set('wechat', error)
+    headers.set('Location', '/login?' + query)
     headers.set('Referrer-Policy', 'no-referrer')
     headers.append('Set-Cookie', flowCookie('', 0))
+    headers.append('Set-Cookie', wechatReturnCookie('', 0))
     return reply(303)
   }
   const globalCookie = (name: string, value: string, maxAge: number) =>
@@ -219,7 +229,7 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
       const proof = request.headers
         .get('cookie')
         ?.match(/(?:^|;\s*)folio_flow=([a-f0-9]{64})(?:;|$)/)?.[1]
-      if (!proof) return back('/login?wechat=expired')
+      if (!proof) return wechatBack(wechatReturnPath(), 'expired')
       body = JSON.stringify({
         proof,
         state: url.searchParams.get('state'),
@@ -374,25 +384,23 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
       )
         return reply(502)
       headers.set('Set-Cookie', flowCookie(proof, 600))
+      const target = encodeURIComponent(returnPath(JSON.parse(body ?? '{}')?.returnTo))
+      if (target.length < 3800) headers.append('Set-Cookie', wechatReturnCookie(target, 600))
       return reply(200, JSON.stringify({ url }))
     }
     if (callback) {
-      if (!upstream.ok)
-        return back(
-          '/login?wechat=' +
-            (upstream.status === 409
-              ? 'conflict'
-              : url.searchParams.has('code')
-                ? 'failed'
-                : 'cancelled'),
-        )
+      if (!upstream.ok) {
+        await upstream.body?.cancel()
+        const error = upstream.status === 409 ? 'conflict' : url.searchParams.has('code') ? 'failed' : 'cancelled'
+        return wechatBack(wechatReturnPath(), error)
+      }
       const { token, returnTo } = await upstream.json()
       if (token) {
-        if (!/^[a-f0-9]{64}$/.test(token)) return back('/login?wechat=failed')
+        if (!/^[a-f0-9]{64}$/.test(token)) return wechatBack(wechatReturnPath(), 'failed')
         headers.set('Set-Cookie', cookie(token, 2592000))
         headers.append('Set-Cookie', guestCookie(''))
       }
-      return back('/login?returnTo=' + encodeURIComponent(returnTo))
+      return wechatBack(returnTo)
     }
     if (path === 'verify' && upstream.ok) {
       const { token } = await upstream.json()
@@ -411,6 +419,6 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
   } catch {
     clearTimeout(headerTimer)
     return googleStart || googleCallback ? googleBack(locale, target, 'failed') :
-      callback ? back('/login?wechat=failed') : reply(503)
+      callback ? wechatBack(wechatReturnPath(), 'failed') : reply(503)
   }
 }

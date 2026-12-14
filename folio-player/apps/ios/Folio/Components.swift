@@ -62,17 +62,18 @@ struct AgentHero: View {
     let episode: WeeklyEpisode?
     let work: Work?
     let artwork: String?
+    var readsEpisode = false
     @Environment(\.horizontalSizeClass) private var widthClass
     @Environment(\.dynamicTypeSize) private var textSize
 
     private var workChat: Bool { episode == nil && work != nil }
     private var summary: String {
-        if episode != nil { return "看完这一集，有什么话想当面问问角色？" }
+        if episode != nil { return readsEpisode ? "打开本集的章节页。" : "看完这一集，有什么话想当面问问角色？" }
         if workChat { return "没看懂的伏笔、放不下的那一幕，都可以直接问。" }
         return "想聊哪部作品？先去挑一部。"
     }
     private var action: String {
-        if episode != nil { return "和角色聊这集" }
+        if episode != nil { return readsEpisode ? "阅读本集" : "和角色聊这集" }
         return workChat ? "打开剧情陪聊" : "浏览作品目录"
     }
 
@@ -84,7 +85,7 @@ struct AgentHero: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 8) {
                 Image(systemName: "sparkle").accessibilityHidden(true)
-                Text(episode != nil ? "最新可聊" : "剧情陪聊")
+                Text(episode != nil ? (readsEpisode ? "最近更新" : "最近可聊") : "剧情陪聊")
                     .tracking(1.2)
             }
             .font(.caption.weight(.semibold))
@@ -402,6 +403,7 @@ struct ReaderArtworkImage<Content: View>: View {
 struct Artwork: View {
     let path: String?
     var monogram: String? = nil
+    var imageAlignment: Alignment = .center
 
     var body: some View {
         GeometryReader { geo in
@@ -415,6 +417,7 @@ struct Artwork: View {
                         switch phase {
                         case .success(let image):
                             image.resizable().scaledToFill()
+                                .frame(width: geo.size.width, height: geo.size.height, alignment: imageAlignment)
                         case .empty:
                             ProgressView().controlSize(.small).tint(sky)
                         default:

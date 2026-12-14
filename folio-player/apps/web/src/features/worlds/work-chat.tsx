@@ -37,6 +37,7 @@ type Props = {
   positionHref?: string
   linkTo: (href: string) => string | undefined
   signedIn: boolean
+  loginHref?: string
   loading: boolean
   topicsReady?: boolean
   controls: ComposerControls
@@ -56,7 +57,7 @@ function PanelIcon() {
 }
 
 export function WorkChat({
-  world, turns, navigation, onNewChat, activeSessionTitle, creative, sessionId, chapter, lockChapter, scene, contextLabel, positionHref, linkTo, signedIn,
+  world, turns, navigation, onNewChat, activeSessionTitle, creative, sessionId, chapter, lockChapter, scene, contextLabel, positionHref, linkTo, signedIn, loginHref,
   loading, topicsReady = true, controls, send, position, pending, retry,
 }: Props) {
   const { work } = world
@@ -412,13 +413,13 @@ export function WorkChat({
               {availableScope && <span className="wc-range">{availableScope}</span>}
             </div>
             <h2>{heading}</h2>
-            <p>{scene ? '可以拆解这幕戏、聊人物动机，也可以指定这幕里的角色来一段同人对话。' : workOnly ? '可以一起拆解剧情和伏笔、聊角色关系，或指定一个角色来段同人对话。' : chapter?.intro || opening.text}</p>
+            <p>{scene ? '和 Folio 拆解这幕戏，聊聊人物动机。' : workOnly ? '和 Folio 聊剧情、伏笔和角色关系。' : chapter?.intro || opening.text}</p>
           </div>
         </div>
 
-        {cast.length > 0 && (hasChapters || workOnly) && <section className="wc-cast-start"><h3>和谁聊</h3>
+        {cast.length > 0 && (hasChapters || workOnly) && <section className="wc-cast-start"><h3>聊聊哪些人物</h3>
           <div>{cast.map(person => <button type="button" key={person.slug} title={person.name} aria-label={'@' + person.name}
-            onClick={() => { mentionPerson(person.name); if (fanNames.includes(person.name)) chooseFan(person.name) }}>
+            onClick={() => mentionPerson(person.name)}>
             <CharacterAvatar {...person}/><span className="wc-cast-name">{person.name.split(/[（(]/u)[0].trim() || person.name}</span></button>)}</div>
         </section>}
         {suggestions.length > 0 && <nav className="wc-shortcuts" aria-label="快捷提问">
@@ -467,8 +468,11 @@ export function WorkChat({
           starters={suggestions.map(({ category, icon, question }) => ({ label: category, icon, prompt: question }))}
           label={`关于《${work.title}》的问题`} compactPlaceholder="想聊点什么？" placeholder={hasMessages ? '接着聊点什么…' : workOnly ? '关于这部作品，你想聊什么？' : '想聊哪段剧情，或者哪个角色？'}>
           {hasMessages && suggestions.length > 0 && <button type="button" data-topic-dock-trigger className="wc-browse" aria-label={'挑个话题'} title={'挑个话题'} aria-expanded={topicsOpen} onClick={() => setTopicsOpen(open => !open)}><Icon name="book" size={15}/><span>挑个话题</span></button>}
-          {!signedIn && !loading && !controls.loginHref && <small>登录后就能保存对话，下次接着聊。</small>}
+          {!signedIn && !loading && !controls.loginHref && loginHref && <a href={loginHref}>登录保存对话</a>}
         </ChatComposer>}
+        {!turns.length && !hasChapters && !workOnly && (
+          <p role="status">这部作品的剧情问答暂未开放。 <a href={work.href}>查看作品</a> <a href="/works">浏览其他作品</a></p>
+        )}
       </div>
     </section>
 

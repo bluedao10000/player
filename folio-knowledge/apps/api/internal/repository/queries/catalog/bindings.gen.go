@@ -6,6 +6,15 @@ import _ "embed"
 
 import resources "anime-agent/api/internal/repository/queries"
 
+//go:embed activity.queries
+var activitySource string
+
+var activityQueries = resources.Statements(activitySource)
+
+var (
+	RoleplayActivityMetadata = activityQueries["RoleplayActivityMetadata"]
+)
+
 //go:embed works.queries
 var worksSource string
 

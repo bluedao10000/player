@@ -18,30 +18,39 @@ export function privacyPolicyResponse() {
 // WeChat appends its callback path to the registered URL. Keep normal browsing
 // in Safari when a registration uses the website root.
 const webOnlyPaths = [
-  'NOT /', 'NOT /privacy-policy*', 'NOT /apple-app-site-association',
-  'NOT /.well-known/*', 'NOT /robots.txt', 'NOT /sitemap.xml',
+  '/', '/privacy-policy*', '/apple-app-site-association',
+  '/.well-known/*', '/robots.txt', '/sitemap.xml', '/healthz',
   ...['about', 'api', 'assets', 'art', 'character', 'characters', 'i', 'ios-account',
     'ios-data', 'knowledge', 'login', 'me', 'play', 'reader-auth', 'shelf',
-    'stories', 'story', 'work', 'works'].flatMap(path => ['NOT /' + path, 'NOT /' + path + '/*']),
+    'stories', 'story', 'work', 'works'].flatMap(path => ['/' + path, '/' + path + '/*']),
 ]
+
+const sharedRoleplay = {
+  '/': '/work/?*/chapter/?*',
+  '?': { roleplay: '1', latestRevision: '?*', roleScene: '?*', roleCharacter: '?*' },
+  '#': 'episode-roleplay',
+}
 
 export function appleAppSiteAssociation(requestURL: URL) {
   const link = process.env.WECHAT_IOS_UNIVERSAL_LINK
   const team = process.env.FOLIO_APPLE_TEAM_ID
   const universalLink = link && URL.canParse(link) ? new URL(link) : undefined
-  if (!team || !/^[A-Z0-9]{10}$/.test(team) || !universalLink ||
-    universalLink.protocol !== 'https:' || universalLink.host !== requestURL.host ||
-    universalLink.username || universalLink.password || universalLink.search || universalLink.hash ||
-    !/^\/(?:[A-Za-z0-9_-]+\/)*$/.test(universalLink.pathname)) {
+  const wechatPath = universalLink?.protocol === 'https:' && universalLink.host === requestURL.host &&
+    !universalLink.username && !universalLink.password && !universalLink.search && !universalLink.hash &&
+    /^\/(?:[A-Za-z0-9_-]+\/)*$/.test(universalLink.pathname) ? universalLink.pathname : undefined
+  const roleplayHost = requestURL.host === 'www.codeiy.com'
+  if (!team || !/^[A-Z0-9]{10}$/.test(team) || (!wechatPath && !roleplayHost)) {
     return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } })
   }
-  const paths = universalLink.pathname === '/'
-    ? [...webOnlyPaths, '/*']
-    : [universalLink.pathname + '*']
+  const excluded = (path: string) => ({ '/': path, exclude: true })
+  const components = [
+    ...(roleplayHost ? [excluded('/work/*/*/chapter/*'), excluded('/work/*/chapter/*/*'), sharedRoleplay] : []),
+    ...(wechatPath === '/' ? [...webOnlyPaths.map(excluded), { '/': '/*' }]
+      : wechatPath ? [{ '/': wechatPath + '*' }] : []),
+  ]
   return Response.json({
     applinks: {
-      apps: [],
-      details: [{ appID: team + '.com.kmszz.starWiki', paths }],
+      details: [{ appIDs: [team + '.com.kmszz.starWiki'], components }],
     },
   }, { headers: { 'Cache-Control': 'public, max-age=300', 'X-Content-Type-Options': 'nosniff' } })
 }

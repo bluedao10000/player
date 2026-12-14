@@ -24,6 +24,7 @@ const editorUsage = `usage: knowledge-content COMMAND
   drafts [WORK]
   draft-save WORK CHAPTER BASE FILE     (BASE=0 creates a draft; FILE=- reads stdin)
   draft-show WORK CHAPTER
+  voice-samples WORK CHAPTER CHARACTER FILE  (FILE=- reads stdin)
   preview WORK CHAPTER [SCENE]          (with SCENE, stdin accepts preview turns in JSON)
   episode-publish WORK CHAPTER DRAFT
   episode-correct WORK CHAPTER BASE DRAFT

@@ -4,8 +4,10 @@ import (
 	"encoding/json"
 	"os"
 	"regexp"
+	"strings"
 	"sync"
 	"time"
+	"unicode/utf8"
 )
 
 type edition struct {
@@ -22,6 +24,27 @@ var manifest struct {
 	data    map[string]edition
 }
 var imageKey = regexp.MustCompile("^/i/[a-f0-9]{64}$")
+var unsafeEditionQuestion = regexp.MustCompile(`(?i)https?:|www\.|[<>\r\n\v\f\x{85}\x{2028}\x{2029}]`)
+
+func (e edition) question() string {
+	var guide struct {
+		Questions []json.RawMessage `json:"questions"`
+	}
+	if json.Unmarshal(e.Guide, &guide) != nil {
+		return ""
+	}
+	for i := len(guide.Questions) - 1; i >= 0; i-- {
+		var question string
+		if json.Unmarshal(guide.Questions[i], &question) != nil || unsafeEditionQuestion.MatchString(question) {
+			continue
+		}
+		question = strings.TrimSpace(question)
+		if (strings.HasSuffix(question, "？") || strings.HasSuffix(question, "?")) && utf8.RuneCountInString(question) <= 90 {
+			return question
+		}
+	}
+	return ""
+}
 
 func editions() map[string]edition {
 	path := os.Getenv("OPS_EDITION_MANIFEST")
@@ -67,6 +90,9 @@ func withEditions(body []byte, work string, detail bool) []byte {
 		if e, ok := book[w+"/"+slug]; ok && card["href"] == "/work/"+w+"/chapter/"+slug {
 			card["title"], card["intro"], card["image"] = e.Title, e.Intro, e.Image
 			card["edition_hook"] = e.Intro
+			if question := e.question(); question != "" {
+				card["edition_question"] = question
+			}
 			if e.Alternative != "" {
 				card["edition_variant"] = e.Alternative
 			}

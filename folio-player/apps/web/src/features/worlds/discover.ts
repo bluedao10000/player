@@ -3,6 +3,7 @@ import type { DiscoveryWork } from '@anime/shared/knowledge'
 
 import { weeklyUpdates } from './weekly-updates'
 import { latestUpdates } from './latest-updates'
+import { homeFeaturedChapter, homeFeaturedRevision } from './home-agent'
 
 export type Directory = 'works' | 'characters' | 'stories'
 export function discoverySearch(input: Record<string, unknown>) {
@@ -61,6 +62,7 @@ function recentEditions(works: DiscoveryWork[]) {
 }
 export const discoverHome = async () => {
   const [{ items }, weekly, latest] = await Promise.all([discoveryCatalog(), weeklyUpdates('cn'), latestUpdates()])
+  const latestFetchedAt = Date.now()
   const ordered = recentEditions(items)
   const lead = ordered[0]
   const classic = items.find(
@@ -78,11 +80,15 @@ export const discoverHome = async () => {
     ),
   ].slice(0, 3)
   const others = ordered.filter((w) => !featured.includes(w))
+  const featuredChapter = homeFeaturedChapter(lead)
+  const featuredRevision = await homeFeaturedRevision(featuredChapter, latest)
   return {
     weekly,
     latest,
+    featuredChapter,
+    featuredRevision,
     openingChapters: Object.fromEntries(items.map(w => [w.slug, w.chapters[0]?.slug])),
-    latestFetchedAt: Date.now(),
+    latestFetchedAt,
     total: items.length,
     featured: featured.map(workCard),
     covers: others.slice(0, 6).map(workCard),

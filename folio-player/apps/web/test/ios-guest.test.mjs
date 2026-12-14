@@ -95,3 +95,52 @@ test('iOS event streams keep the session, reader and cancellation, including old
   status = 201
   assert.equal((await iosAccountRequest(req, path)).status, 502)
 })
+
+test('iOS activity forwards only the cursor and the current identity', async t => {
+  const vite = await createServer({
+    root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
+    server: { middlewareMode: true, ws: false, watch: null }, optimizeDeps: { noDiscovery: true },
+  })
+  t.after(() => vite.close())
+  const { iosAccountRequest } = await vite.ssrLoadModule('/src/features/reader/ios-account.server.ts')
+  const id = '60000000-0000-4000-a000-000000000001'
+  const guest = 'a'.repeat(64)
+  const bearer = 'Bearer ' + 'b'.repeat(64)
+  const payload = { conversations: [], guesses: [], nextCursor: 'c_abc-d' }
+  const calls = []
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    calls.push({ url, init })
+    return Response.json(payload, { headers: { 'Cache-Control': 'public, max-age=900', 'Set-Cookie': 'session=wrong' } })
+  })
+  const send = (path, query, method = 'GET', extra = {}) => iosAccountRequest(
+    new Request(`https://reader.example/ios-account/${path}${query}`, {
+      method, headers: { 'X-Reader-ID': id, 'X-Guest-Token': guest, 'X-Guest-IP': '192.0.2.9',
+        'X-Reader-Site-Context': 'global-v1', cookie: 'folio_reader=other', 'Content-Type': 'application/json', ...extra },
+      body: method === 'POST' ? '{}' : undefined,
+    }), path, '192.0.2.1')
+
+  const result = await send('activity', '?cursor=c_abc-d&reader=someone&limit=999&history=1')
+  assert.deepEqual(await result.json(), payload)
+  assert.equal(result.headers.get('cache-control'), 'private, no-store')
+  assert.equal(result.headers.get('set-cookie'), null)
+  const first = calls.at(-1)
+  assert.equal(first.url.pathname, '/api/v1/reader/activity')
+  assert.equal(first.url.search, '?cursor=c_abc-d')
+  assert.deepEqual(first.init.headers, {
+    'Content-Type': 'application/json', Authorization: '', 'X-Reader-ID': id, 'X-Guest-Token': guest,
+  })
+
+  await send('activity', '?cursor=a&cursor=b', 'GET', { Authorization: bearer })
+  assert.deepEqual(calls.at(-1).url.searchParams.getAll('cursor'), ['a', 'b'])
+  assert.equal(calls.at(-1).init.headers.Authorization, bearer)
+  assert.equal(calls.at(-1).init.headers['X-Guest-Token'], undefined)
+  assert.equal((await send('activity', '', 'POST')).status, 404)
+  assert.equal(calls.length, 2)
+
+  for (const path of ['roleplay/book/episode-1', `roleplay/book/episode-1/sessions/${id}`]) {
+    await send(path, '?history=1&cursor=extra')
+    assert.equal(calls.at(-1).url.search, '?history=1')
+  }
+  await send('roleplay/book/episode-1/reveal', '?history=1', 'GET', { Authorization: bearer })
+  assert.equal(calls.at(-1).url.search, '')
+})

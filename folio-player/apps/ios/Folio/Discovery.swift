@@ -17,6 +17,7 @@ struct LatestEpisodeRelease: Decodable, Sendable {
 
     var id: String { episode.id }
     var page: Page { .episodeRoleplay(episode.work, episode.chapter, episode.workName, expectedRevision: revision) }
+    var readingPage: Page { .chapter(episode.work, episode.chapter) }
 
     var isPlayable: Bool {
       let slug = #"^[a-z0-9]+(?:-[a-z0-9]+)*\z"#
@@ -40,6 +41,26 @@ struct LatestEpisodeRelease: Decodable, Sendable {
     let entries = try fields.decode([Recommendation].self, forKey: .items)
     var seen = Set<String>()
     items = Array(entries.filter { $0.isPlayable && seen.insert($0.episode.work).inserted }.prefix(12))
+  }
+}
+
+@MainActor
+func playableSandboxEpisodes(_ episodes: [WeeklyEpisode], shelf: Shelf) async -> [String: Int64] {
+  guard shelf.accountReady, shelf.sandbox else { return [:] }
+  return await withTaskGroup(of: (String, Int64?).self) { group in
+    for episode in episodes where episode.status == "aired" {
+      group.addTask {
+        let data = try? await shelf.call("roleplay/\(episode.work)/\(episode.chapter)/status")
+        let current = data.flatMap { try? JSONDecoder().decode(RoleplayEpisode.self, from: $0) }
+        let revision = current?.status == "aired" && current?.episode == episode.episode ? current?.revision : nil
+        return (episode.id, revision)
+      }
+    }
+    var playable: [String: Int64] = [:]
+    for await (id, revision) in group {
+      if let revision, revision > 0 { playable[id] = revision }
+    }
+    return playable
   }
 }
 
@@ -163,7 +184,9 @@ struct DiscoverHome: View {
   let latestUpdates: LatestUpdates
   let retryCatalog: () -> Void
   let refreshCatalog: @MainActor () async -> Void
-  let openDirectory: (FolioTab) -> Void
+  let openDirectory: (DirectorySection) -> Void
+  let openProfile: () -> Void
+  let openActivity: () -> Void
   let openPage: (Page) -> Void
   @Environment(Shelf.self) private var shelf
   @Environment(\.dynamicTypeSize) private var textSize
@@ -172,6 +195,7 @@ struct DiscoverHome: View {
   @State private var weeklyRequest: Task<WeeklyEpisodeRelease, Error>?
   @State private var weeklyCheckedAt: Date?
   @State private var weeklyRefreshFailed = false
+  @State private var sandboxPlayable: [String: Int64] = [:]
 
   var body: some View {
     VStack(spacing: 0) {
@@ -179,9 +203,17 @@ struct DiscoverHome: View {
       ScrollView {
         LazyVStack(alignment: .leading, spacing: 18) {
           let featured = catalog.value?.featuredWorks ?? []
-          agent
-          if let lead = featured.first { featuredSection(lead, companions: Array(featured.dropFirst())) }
-          weekly
+          let recent = Array(shelf.activityConversations.prefix(2))
+          let prioritizeAgent = recent.isEmpty && shelf.activityGuesses.isEmpty && shelf.weeklyFollows?.isEmpty != false
+          if !recent.isEmpty { resumeConversations(recent) }
+          if prioritizeAgent { agent }
+          if let guess = shelf.activityGuesses.first(where: { $0.revealChapter != nil && $0.watched != true }) {
+            revealHint(guess)
+          }
+          weekly {
+            if !prioritizeAgent { agent }
+            if let lead = featured.first { featuredSection(lead, companions: Array(featured.dropFirst())) }
+          }
           if let latest = shelf.records.recent.first {
             continueReading(latest, catalog: catalog.value)
           }
@@ -212,16 +244,18 @@ struct DiscoverHome: View {
   private func reload() async {
     let latest = Task { await latestUpdates.load() }
     let weekly = Task { await loadWeekly(force: true) }
+    let activity = Task { await shelf.loadActivity() }
     await refreshCatalog()
     await latest.value
     await weekly.value
+    await activity.value
   }
 
   private var masthead: some View {
     HStack {
       FolioBrand().accessibilityIdentifier("folio-brand")
       Spacer()
-      Button { openDirectory(.me) } label: {
+      Button(action: openProfile) {
         Image(systemName: "person")
           .font(.system(size: 16, weight: .medium))
           .foregroundStyle(starlight.opacity(0.8))
@@ -239,43 +273,90 @@ struct DiscoverHome: View {
     .overlay(alignment: .bottom) { Rectangle().fill(hairline).frame(height: 1) }
   }
 
+  private func resumeConversations(_ recent: [ActivityConversation]) -> some View {
+    VStack(alignment: .leading, spacing: 6) {
+      HStack(spacing: 10) {
+        Text("接着聊")
+          .font(editorialTitle(.title2, size: 24, dynamicTypeSize: textSize))
+          .accessibilityAddTraits(.isHeader)
+        Spacer()
+        Button(action: openActivity) {
+          Label("全部", systemImage: "arrow.right")
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(sky)
+            .frame(minWidth: 44, minHeight: 44)
+        }
+        .accessibilityLabel("全部对话")
+        .accessibilityIdentifier("discover-all-conversations")
+      }
+      ActivityConversationRows(conversations: recent, catalog: catalog.value,
+        identifierPrefix: "discover-conversation-")
+    }
+  }
+
+  private func revealHint(_ guess: ActivityGuess) -> some View {
+    let title = activityWorkTitle(guess.work, catalog: catalog.value)
+    return NavigationLink(value: guess.page(title: title)) {
+      EditorialRow(title: "猜想可揭晓", icon: "sparkle",
+        detail: [title, guess.watchHint].compactMap { $0 }.joined(separator: " · "))
+    }
+    .editorialCard(cornerRadius: 14)
+    .accessibilityIdentifier("discover-guess-reveal")
+  }
+
   @ViewBuilder private var agent: some View {
     let items = latestUpdates.snapshot?.release.items ?? []
     let entry = HomeAgentEntry(recommendation: items.first, catalog: catalog.value)
-    let loadingLatest = latestUpdates.snapshot == nil && !latestUpdates.failed
+    let sandboxReading = shelf.sandbox && entry.recommendation.map { sandboxPlayable[$0.id] == nil } == true
+    let loadingLatest = !shelf.accountReady || (latestUpdates.snapshot == nil && !latestUpdates.failed)
     let loadingFeatured = latestUpdates.snapshot != nil && entry.page == nil && catalog.isLoading
     if loadingLatest || loadingFeatured {
-      ProgressView().accessibilityLabel("正在加载最新可聊")
+      ProgressView().accessibilityLabel("正在加载最近可聊")
         .frame(maxWidth: .infinity, minHeight: 110)
     } else {
       let useDirectory = latestUpdates.failed && latestUpdates.snapshot == nil
-      Button {
-        if !useDirectory, let page = entry.page { openPage(page) }
-        else { openDirectory(.works) }
-      } label: {
-        AgentHero(episode: entry.recommendation?.episode, work: useDirectory ? nil : entry.work,
-          artwork: entry.recommendation?.artwork(in: catalog.value))
-      }
-      .buttonStyle(.plain)
-      .accessibilityIdentifier("agent-hero")
-      if items.count > 1 { latestShelf(items.dropFirst()) }
-      if let companion = entry.episodeCompanion, let episode = entry.recommendation?.episode {
-        Button { openPage(companion) } label: {
-          EditorialRow(title: "打开剧情陪聊", icon: "bubble.left.and.bubble.right",
-            detail: "聊聊《" + episode.workName + "》的剧情和角色")
+      VStack(spacing: 12) {
+        Button {
+          if useDirectory { openDirectory(.works) }
+          else if let item = entry.recommendation { openPage(recommendationPage(item)) }
+          else if let page = entry.page { openPage(page) }
+          else { openDirectory(.works) }
+        } label: {
+          AgentHero(episode: entry.recommendation?.episode, work: useDirectory ? nil : entry.work,
+            artwork: entry.recommendation?.artwork(in: catalog.value), readsEpisode: sandboxReading)
         }
-        .editorialCard(cornerRadius: 15)
-        .accessibilityIdentifier("episode-companion")
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("agent-hero")
+        if items.count > 1 { latestShelf(items.dropFirst()) }
+        if !sandboxReading, let companion = entry.episodeCompanion, let episode = entry.recommendation?.episode {
+          Button { openPage(companion) } label: {
+            EditorialRow(title: "打开剧情陪聊", icon: "bubble.left.and.bubble.right",
+              detail: "聊聊《" + episode.workName + "》的剧情和角色")
+          }
+          .editorialCard(cornerRadius: 15)
+          .accessibilityIdentifier("episode-companion")
+        }
+      }
+      .task(id: shelf.sandbox && isVisible && phase == .active ? items.map { "\($0.id)/\($0.revision)" } : []) {
+        guard isVisible, phase == .active else { return }
+        let current = await playableSandboxEpisodes(items.map(\.episode), shelf: shelf)
+        if !Task.isCancelled { sandboxPlayable = current }
       }
     }
   }
 
+  private func recommendationPage(_ item: LatestEpisodeRelease.Recommendation) -> Page {
+    guard shelf.sandbox else { return item.page }
+    guard let revision = sandboxPlayable[item.id] else { return item.readingPage }
+    return .episodeRoleplay(item.episode.work, item.episode.chapter, item.episode.workName, expectedRevision: revision)
+  }
+
   private func latestShelf(_ items: ArraySlice<LatestEpisodeRelease.Recommendation>) -> some View {
-    ReaderSection(title: "最新可聊") {
+    ReaderSection(title: shelf.sandbox && items.allSatisfy { sandboxPlayable[$0.id] == nil } ? "最近更新" : "最近可聊") {
       ScrollView(.horizontal) {
         LazyHStack(alignment: .top, spacing: 12) {
           ForEach(items) { item in
-            Button { openPage(item.page) } label: {
+            Button { openPage(recommendationPage(item)) } label: {
               VStack(alignment: .leading, spacing: 6) {
                 Artwork(path: item.artwork(in: catalog.value))
                   .aspectRatio(1.5, contentMode: .fit)
@@ -290,7 +371,7 @@ struct DiscoverHome: View {
               .contentShape(.rect(cornerRadius: 14))
             }
             .accessibilityIdentifier("latest-episode-" + item.id)
-            .accessibilityHint("和角色聊这集")
+            .accessibilityHint(shelf.sandbox && sandboxPlayable[item.id] == nil ? "阅读本集" : "和角色聊这集")
           }
         }
       }
@@ -299,16 +380,20 @@ struct DiscoverHome: View {
     }
   }
 
-  @ViewBuilder private var weekly: some View {
+  @ViewBuilder private func weekly<Recommendations: View>(
+    @ViewBuilder recommendations: @escaping () -> Recommendations
+  ) -> some View {
     switch week {
     case .ready(let release):
-      WeeklyEpisodes(episodes: release.items)
+      WeeklyEpisodes(episodes: release.items, recommendations: recommendations)
       if weeklyRefreshFailed { weeklyFailure }
     case .loading:
+      recommendations()
       ReaderSection(title: "本周更新") {
         ProgressView().accessibilityLabel("正在加载本周更新")
       }
     case .failed:
+      recommendations()
       ReaderSection(title: "本周更新") {
         weeklyFailure
       }
@@ -433,7 +518,7 @@ struct DiscoverHome: View {
     }
   }
 
-  private func browseLink(_ label: String, section: FolioTab) -> some View {
+  private func browseLink(_ label: String, section: DirectorySection) -> some View {
     Button { openDirectory(section) } label: {
       HStack(spacing: 7) {
         Text(label)
@@ -443,6 +528,7 @@ struct DiscoverHome: View {
       .foregroundStyle(sky)
       .frame(minHeight: 44, alignment: .leading)
     }
+    .accessibilityIdentifier("discover-library-" + section.rawValue)
   }
 }
 

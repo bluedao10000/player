@@ -72,13 +72,8 @@ func Handler(db *pgxpool.Pool, roleplayToken string) http.Handler {
 	register("worlds/{work}/chapters/{slug}", pageQuery, "chapter")
 	register("worlds/{work}/scenes/{slug}", pageQuery, "scene")
 	if roleplayToken != "" {
-		mux.HandleFunc("GET "+prefix+"worlds/{work}/episodes/{slug}/roleplay", func(w http.ResponseWriter, r *http.Request) {
-			w.Header().Set("Cache-Control", "no-store")
-			expected := "Bearer " + roleplayToken
-			if subtle.ConstantTimeCompare([]byte(r.Header.Get("Authorization")), []byte(expected)) != 1 {
-				http.NotFound(w, r)
-				return
-			}
+		mux.HandleFunc("POST "+prefix+"roleplay/activity-metadata", withRoleplayToken(roleplayToken, roleplayActivityMetadata(db)))
+		mux.HandleFunc("GET "+prefix+"worlds/{work}/episodes/{slug}/roleplay", withRoleplayToken(roleplayToken, func(w http.ResponseWriter, r *http.Request) {
 			ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
 			defer cancel()
 			work, chapter := r.PathValue("work"), r.PathValue("slug")
@@ -93,9 +88,20 @@ func Handler(db *pgxpool.Pool, roleplayToken string) http.Handler {
 				return
 			}
 			writeContentJSON(ctx, w, r, db, "no-store", pageQuery, work, "roleplay/"+chapter)
-		})
+		}))
 	}
 	return mux
+}
+
+func withRoleplayToken(token string, handler http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-store")
+		if subtle.ConstantTimeCompare([]byte(r.Header.Get("Authorization")), []byte("Bearer "+token)) != 1 {
+			http.NotFound(w, r)
+			return
+		}
+		handler(w, r)
+	}
 }
 
 func writeContentJSON(ctx context.Context, w http.ResponseWriter, r *http.Request, db *pgxpool.Pool, cache, query string, args ...any) {

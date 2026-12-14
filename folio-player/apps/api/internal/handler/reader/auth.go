@@ -79,6 +79,7 @@ func (s service) routes(r *gin.Engine, runtime ...*ExplorationRuntime) {
 	g.POST("/native/store/notifications", billing.StoreNotifications(s.db))
 	s.globalAccount(g.Group("", globalOnly, s.authenticate))
 	g.POST("/guest/session", s.requireGuest, s.guestSession)
+	g.GET("/activity", s.authenticateActivity, s.activity)
 	chat := g.Group("", s.authenticateChat)
 	s.explorationRoutes(chat)
 	s.roleplayRoutes(chat)

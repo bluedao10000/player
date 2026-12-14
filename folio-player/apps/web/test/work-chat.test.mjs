@@ -127,11 +127,14 @@ test('the reference shelf keeps the version and actual opening cast visible, and
 test('incomplete world fixtures have no composer; published empty worlds can ask without invented topics', async () => {
   const empty = { ...bebop.overview, work: { ...bebop.overview.work, intro: '' }, storylines: [], characters: [], scenes: [] }
   assert.deepEqual(companionTopics('work', empty.work), [])
-  assert.doesNotMatch(renderToStaticMarkup(createElement(WorkPage, { ...empty, search: '?explore=1' })), /<textarea\b|更多问题/)
+  const unavailable = renderToStaticMarkup(createElement(WorkPage, { ...empty, search: '?explore=1' }))
+  assert.doesNotMatch(unavailable, /<textarea\b|更多问题/)
+  assert.match(unavailable, /href="\/works">浏览其他作品/)
   const published = { ...empty, work: { ...empty.work, work_id: 'c2cd141e-43ac-4130-804d-afcfb7f07d15' } }
   const markup = renderToStaticMarkup(createElement(WorkPage, { ...published, search: '?explore=1' }))
   assert.equal((markup.match(/<textarea\b/g) ?? []).length, 1)
-  assert.match(markup, /拆解剧情和伏笔、聊角色关系，或指定一个角色来段同人对话/)
+  assert.match(markup, /和 Folio 聊剧情、伏笔和角色关系/)
+  assert.doesNotMatch(markup, /角色试聊|或指定一个角色/)
   assert.match(markup, /aria-label="快捷提问"/)
   assert.doesNotMatch(markup, /可聊 0 篇/)
   const invalid = { ...published, work: { ...published.work, slug: 'missing/edition' } }

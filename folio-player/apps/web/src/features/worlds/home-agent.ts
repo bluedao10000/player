@@ -1,35 +1,71 @@
-import type { discoverHome } from './discover'
+import type { DiscoveryWork } from '@anime/shared/knowledge'
+import { imageUrl } from '../../lib/images'
+import type { DiscoverCard } from './discover'
+import { publicEpisodeHook, type LatestUpdate } from './latest-updates'
+import { publicRoleplayStatus } from './roleplay-status'
 import { askHref } from './work-selection'
-import type { LatestUpdate } from './latest-updates'
 
-type HomeAgentData = Pick<Awaited<ReturnType<typeof discoverHome>>, 'featured' | 'covers' | 'latest' | 'openingChapters'>
-
-export function homeChatHref(episode: LatestUpdate, page: Pick<HomeAgentData, 'openingChapters'>) {
-  return askHref('/work/' + episode.work, page.openingChapters?.[episode.work])
+type EpisodeLink = Pick<LatestUpdate, 'work' | 'chapter' | 'episode' | 'href' | 'revision'>
+type FeaturedChapter = Omit<EpisodeLink, 'revision'> & { image?: string; hook: string }
+export type HomeUpdates = { latest: LatestUpdate[] | null; featuredRevision?: number }
+type HomeAgentData = {
+  featured: DiscoverCard[]
+  covers: DiscoverCard[]
+  openingChapters: Record<string, string | undefined>
+  featuredChapter?: FeaturedChapter
 }
 
-export function latestEpisodeImage(episode: LatestUpdate, page: Pick<HomeAgentData, 'featured' | 'covers'>) {
+const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+
+function chatLabel(episode: number) {
+  return `聊第 ${episode} 集`
+}
+
+function homeChatHref(episode: EpisodeLink) {
+  return `${episode.href}?roleplay=1&latestRevision=${episode.revision}#episode-roleplay`
+}
+
+export function homeFeaturedChapter(work?: DiscoveryWork): FeaturedChapter | undefined {
+  if (!work || !slug.test(work.slug) || work.href !== `/work/${work.slug}`) return
+  let newest: (Omit<FeaturedChapter, 'hook'> & { hook?: string }) | undefined
+  for (const chapter of work.chapters) {
+    const { episode, href, image } = chapter
+    if (!episode || !Number.isSafeInteger(episode) || episode < 1 || !slug.test(chapter.slug) ||
+      href !== `/work/${work.slug}/chapter/${chapter.slug}` || (newest && episode <= newest.episode)) continue
+    newest = { work: work.slug, chapter: chapter.slug, episode, href,
+      image: typeof image === 'string' ? image : undefined, hook: publicEpisodeHook(chapter.edition_question) }
+  }
+  if (newest?.hook) return { ...newest, hook: newest.hook }
+}
+
+export async function homeFeaturedRevision(chapter: FeaturedChapter | undefined, latest: LatestUpdate[] | null, signal?: AbortSignal) {
+  if (!chapter) return
+  const sameChapter = latest?.find(item => item.href === chapter.href)
+  if (sameChapter) return sameChapter.episode === chapter.episode ? sameChapter.revision : undefined
+  if (latest?.some(item => item.work === chapter.work && item.episode >= chapter.episode) || !imageUrl(chapter.image)) return
+  const status = await publicRoleplayStatus(chapter.work, chapter.chapter, 1500, signal)
+  if (status?.status === 'aired' && status.episode === chapter.episode) return status.revision
+}
+
+function latestEpisodeImage(episode: LatestUpdate, page: HomeAgentData) {
   return episode.image ?? [...page.featured, ...page.covers].find(work => work.slug === episode.work)?.image
 }
 
-export function homeAgentEntry(page: HomeAgentData) {
-  const { latest, featured, covers } = page
-  const episode = latest?.[0]
+function homeAgentEntry(page: HomeAgentData, episode?: LatestUpdate) {
   if (episode) {
     return {
-      label: '最新可聊',
       heading: episode.workName,
       accent: `第 ${episode.episode} 集`,
-      action: '聊这部',
-      href: homeChatHref(episode, page),
-      image: latestEpisodeImage(episode, { featured, covers }),
+      action: chatLabel(episode.episode),
+      href: homeChatHref(episode),
+      image: latestEpisodeImage(episode, page),
     }
   }
 
-  for (const work of [...featured, ...covers]) {
+  for (const work of [...page.featured, ...page.covers]) {
     if (!/^\/work\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(work.href)) continue
     return {
-      label: '剧情陪聊',
+      label: 'Folio Agent · 剧情陪聊',
       heading: '哪段剧情，',
       accent: '还想再聊聊？',
       description: '和 Agent 回看剧情，聊聊人物和你在意的细节。',
@@ -40,11 +76,56 @@ export function homeAgentEntry(page: HomeAgentData) {
   }
 
   return {
-    label: '追番对话',
+    label: 'Folio Agent · 追番对话',
     heading: '看完这一集，',
     accent: '找角色聊聊',
     description: '角色对话暂未开放。',
     action: '浏览作品目录',
     href: '/works',
+  }
+}
+
+function homeFeature(page: HomeAgentData, { latest, featuredRevision }: HomeUpdates) {
+  const works = [...page.featured, ...page.covers]
+  const lead = page.featured[0]
+  if (!lead) return
+  const featuredChapter = page.featuredChapter
+  const available = latest ?? []
+  const current = available.find(item => item.href === featuredChapter?.href)
+  const choices = featuredChapter && featuredRevision !== undefined
+    ? [{ ...featuredChapter, revision: featuredRevision, hook: current?.hook ?? featuredChapter.hook,
+        image: current?.image ?? featuredChapter.image }, ...available]
+    : available
+  const teasers = choices.flatMap(episode => {
+    const work = works.find(item => item.slug === episode.work && item.href === `/work/${episode.work}`)
+    const hook = publicEpisodeHook(episode.hook)
+    if (!work || !hook || !episode.image || !imageUrl(episode.image)) return []
+    return [{ work, hook, image: episode.image, href: homeChatHref(episode), action: chatLabel(episode.episode) }]
+  })
+  const teaser = teasers.find(item => item.work.slug !== latest?.[0]?.work) ?? teasers[0]
+  const work = teaser?.work ?? lead
+  return {
+    title: work.title,
+    image: teaser?.image ?? work.image,
+    description: teaser?.hook ?? work.intro,
+    href: teaser?.href ?? work.href,
+    action: teaser?.action ?? '进入作品',
+    companions: page.featured.filter(item => item.slug !== work.slug).slice(0, 2),
+  }
+}
+
+export function homeDiscovery(page: HomeAgentData, updates: HomeUpdates) {
+  const [episode, ...rest] = updates.latest ?? []
+  return {
+    agent: homeAgentEntry(page, episode),
+    hasLatest: Boolean(episode),
+    recent: rest.map(item => ({
+      key: item.work,
+      title: item.workName,
+      action: chatLabel(item.episode),
+      href: homeChatHref(item),
+      image: latestEpisodeImage(item, page),
+    })),
+    feature: homeFeature(page, updates),
   }
 }
