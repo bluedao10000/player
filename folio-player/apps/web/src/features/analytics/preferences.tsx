@@ -3,6 +3,12 @@ import { useRouterState } from '@tanstack/react-router'
 import { choose, consent, track, view } from './events'
 
 export function ReadingStatistics() {
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  return mounted ? <ReaderEvents /> : null
+}
+
+function ReaderEvents() {
   const path = useRouterState({ select: (s) => s.location.pathname })
   const [since, setSince] = useState('')
   useEffect(() => {
@@ -49,7 +55,7 @@ export function ReadingStatistics() {
     }
     const prose =
       document.querySelector('#prose') ??
-      document.querySelector('#chapter-body .prose')
+      document.querySelector('#chapter-body .prose, .edition #chapter-body')
     if (!prose) return
     let seconds = 0
     const sent = new Set<number>()
