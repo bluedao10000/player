@@ -13,3 +13,12 @@ func TestEditorialOverlay(t *testing.T) {
 		t.Fatal(string(next))
 	}
 }
+
+func TestOpsStorylinesMatchNewChapters(t *testing.T) {
+	local := []byte(`{"chapters":[],"storylines":[{"title":"original","chapters":[]}]}`)
+	remote := []byte(`{"chapters":[{"slug":"episode-2","episode":2,"title":"Next","intro":"Story","href":"/work/show/chapter/episode-2"}]}`)
+	got := mergeOps(local, remote, "show")
+	if strings.Count(string(got), `"slug":"episode-2"`) != 3 || !strings.Contains(string(got), `"title":"original"`) || string(mergeOps(got, remote, "show")) != string(got) {
+		t.Fatal(string(got))
+	}
+}

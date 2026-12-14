@@ -41,9 +41,10 @@ func opsRead(ctx context.Context, path string) []byte {
 
 type jsonFields map[string]json.RawMessage
 type chapterKey struct {
-	Slug    string
-	Episode int
-	Href    string
+	Slug         string
+	Episode      int
+	Title, Intro string
+	Href         string
 }
 
 func extendWork(local, remote jsonFields, work string) bool {
@@ -61,6 +62,9 @@ func extendWork(local, remote jsonFields, work string) bool {
 		seen[k.Episode] = true
 		slugs[k.Slug] = true
 	}
+	// Work detail clients (including iOS) read storylines, discovery reads chapters.
+	var stories []json.RawMessage
+	withStories := json.Unmarshal(local["storylines"], &stories) == nil
 	n := len(chapters)
 	for _, raw := range more {
 		var k chapterKey
@@ -68,11 +72,21 @@ func extendWork(local, remote jsonFields, work string) bool {
 			continue
 		}
 		chapters = append(chapters, raw)
+		if withStories {
+			story, _ := json.Marshal(map[string]any{
+				"kind": "editorial_guide", "slug": k.Slug, "title": k.Title,
+				"intro": k.Intro, "chapters": []json.RawMessage{raw},
+			})
+			stories = append(stories, story)
+		}
 		seen[k.Episode] = true
 		slugs[k.Slug] = true
 	}
 	if len(chapters) == n {
 		return false
+	}
+	if withStories {
+		local["storylines"], _ = json.Marshal(stories)
 	}
 	local["chapters"], _ = json.Marshal(chapters)
 	return true
