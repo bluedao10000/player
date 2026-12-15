@@ -111,14 +111,71 @@ function slot(predicate: string): Trait | undefined {
     ?? (pieces.includes('speech') ? 'speechPattern' : undefined)
 }
 
-/** Keep source anchors in every recalled memory and rank within its owner scope. */
+const commonTerms = new Set([
+  '什么', '什麼', '怎么', '怎麼', '为什', '為什', '这个', '那个', '记得', '記得', '我的', '你的',
+  'the', 'and', 'you', 'that', 'this', 'what', 'when', 'where', 'which', 'why', 'how', 'was', 'were',
+  'are', 'did', 'do', 'is', 'it', 'to', 'me', 'my', 'of', 'in', 'on', 'for', 'can', 'remember',
+])
+
+// Whole words in spaced text, adjacent characters in Chinese, Japanese and Korean.
+function memoryTerms(value: string) {
+  const terms = new Set<string>()
+  const text = value.normalize('NFKC').toLowerCase().replace(/你?还?记得|你?還?記得/gu, ' ')
+  const parts = text.split(/([\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]+)/u)
+  for (const [index, part] of parts.entries()) {
+    if (index % 2 === 1) { // captured CJK run
+      const chars = [...part]
+      for (let i = 1; i < chars.length; i++) terms.add(chars[i-1] + chars[i])
+    } else {
+      for (const word of part.match(/[\p{L}\p{N}]{2,}/gu) ?? []) terms.add(word)
+    }
+  }
+  for (const term of commonTerms) terms.delete(term)
+  return terms
+}
+
+/** Project a small set of intact receipts; never compact the branch checkpoint itself. */
 export function recallSceneMemories(branch: SceneBranch, query: string, scope: Memory['scope'], subject?: string, limit = 8) {
-  const terms = [...new Set(query.normalize('NFKC').toLowerCase().match(/[\p{Script=Han}]|[\p{L}\p{N}]+/gu) ?? [])]
-  return Object.values(branch.memories).filter(row=>row.scope===scope && (!subject || row.subject===subject)).map(row=>{
-    const content=(row.subject+' '+row.text).normalize('NFKC').toLowerCase()
-    return {row,score:terms.reduce((n,t)=>n+Number(content.includes(t)),0)}
-  }).sort((a,b)=>b.score-a.score || (b.row.revision??0)-(a.row.revision??0) || a.row.id.localeCompare(b.row.id))
-    .slice(0,limit).map(hit=>hit.row)
+  const terms = memoryTerms(query)
+  const normalized = query.normalize('NFKC').toLowerCase()
+  const ranked = Object.values(branch.memories)
+    .filter(row => row.scope === scope && (subject === undefined || row.subject === subject))
+    .map(row => {
+      let score = 0
+      for (const term of memoryTerms(row.text)) if (terms.has(term)) score++
+      const named = scope === 'character' && normalized.includes(row.subject.normalize('NFKC').toLowerCase())
+      return {row, score, named}
+    })
+    .sort((a,b) => b.score-a.score || Number(b.named)-Number(a.named)
+      || (b.row.revision ?? 0)-(a.row.revision ?? 0) || a.row.id.localeCompare(b.row.id))
+
+  const selected = new Map<string, Memory>()
+  const linked = new Set<string>()
+  const seen = new Set<string>()
+  const represented = new Set<string>()
+  let remaining = 8 * 1024 - 2 // per scope, including JSON keys and source metadata
+  for (const {row, score, named} of ranked) {
+    if (selected.size >= limit) break
+    // Retain reader agreements across topics. On a miss keep one recent
+    // note, allowing the planner one per explicitly named character.
+    const firstForActor = named && !represented.has(row.subject)
+    if (scope !== 'user' && !score && selected.size && !firstForActor && !linked.has(row.id)) continue
+    const key = JSON.stringify([row.subject, row.text.trim(), row.quote.trim()])
+    if (seen.has(key)) continue
+    const bytes = Buffer.byteLength(JSON.stringify({[row.id]: row}))
+    if (bytes > remaining) continue
+    remaining -= bytes
+    selected.set(row.id, row)
+    seen.add(key)
+    represented.add(row.subject)
+    if (score) for (const id of row.related ?? []) {
+      const target = branch.memories[id]
+      if (target?.scope === scope && target.subject === row.subject) linked.add(id)
+    }
+  }
+  return [...selected.values()].map(row => row.related
+    ? {...row, related: row.related.filter(id => id !== row.id && selected.get(id)?.subject === row.subject)}
+    : row)
 }
 
 export function branchAuthorContext(branch: SceneBranch, query: string) {

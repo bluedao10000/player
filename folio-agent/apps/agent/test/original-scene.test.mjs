@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createOriginalScene, OriginalSceneError, sceneIntelligence } from '../src/original-scene.ts'
+import { branchAuthorContext, recallSceneMemories } from '../src/original-scene-domain.ts'
 import {cards, desire, draft, first, fixture, input, plan, privateCode, rule, second, signal} from './fixtures/original-scene.mjs'
 
 test('private scene plans before simulation and composition, independently reviews the exact final turn and anchors all updates', async () => {
@@ -130,11 +131,55 @@ test('recall preserves an older relevant private memory and its source without e
   const {phase,log}=fixture()
   await createOriginalScene({...input,state,phase})
   const recall=log.find(row=>row.stage==='original-decision-0').payload.memories
-  assert.equal(recall.length,8)
-  assert.equal(recall[0].id,'m0')
+  assert.deepEqual(recall.map(row=>row.id),['m0'])
   assert.deepEqual(recall[0].evidenceReferences,[signal.id])
   assert.equal(recall[0].turn,'older-0')
   assert.ok(recall.every(memory=>memory.subject==='Mara'))
+  assert.deepEqual(recallSceneMemories(state,'Warm bread','character','Mara').map(row=>row.id),['m10'])
+})
+
+test('scene recall follows one private link, omits dangling links and leaves the checkpoint intact', () => {
+  const note = (id,text,related=[],subject='Mara') => ({id,scope:'character',subject,text,quote:text,related})
+  const state = {...input.state,memories:{
+    ticket:note('ticket','船票',['debt','hidden','missing','ticket']),
+    debt:note('debt','未还的银钱',['later']), later:note('later','私信'),
+    hidden:note('hidden','船票',[],'Ivo'),
+    noise:{...note('noise','船上有谁？'),revision:100},
+  }}
+  const before = structuredClone(state)
+  const recall = recallSceneMemories(state,'谁拿走了船票？','character','Mara')
+  assert.deepEqual(recall.map(row=>[row.id,row.related]),[['ticket',['debt']],['debt',[]]])
+  const planner = branchAuthorContext(state,'船票').memories
+  assert.deepEqual(Object.keys(planner).sort(),['debt','hidden','ticket'])
+  assert.deepEqual(planner.ticket.related,['debt'])
+  assert.deepEqual(recallSceneMemories(state,'Next','character','Mara').map(row=>row.id),['noise'])
+  assert.deepEqual(state,before)
+})
+
+test('reader preferences survive topic changes while unrelated session notes stay out of the prompt', () => {
+  const note = (id,scope,text,revision) => ({id,scope,subject:scope,text,quote:text,revision})
+  const state = {...input.state,memories:{
+    name:note('name','user','Call me Min',1), voice:note('voice','user','Short dialogue',2),
+    old:note('old','session','Warehouse',3), current:note('current','session','Snow',4),
+  }}
+  const {memories} = branchAuthorContext(state,'War')
+  assert.deepEqual(Object.keys(memories).sort(),['current','name','voice'])
+  assert.deepEqual(recallSceneMemories(state,'War','character','Mara'),[])
+})
+
+test('UTF-8 recall budget skips oversized receipts whole and can fit shorter anchors later', () => {
+  const state = {...input.state,memories:{}}
+  for (let i=0; i<5; i++) {
+    const id = 'note'+i, text = '船票'+i+'雪'.repeat(i ? 1100 : 0)
+    state.memories[id] = {id,scope:'character',subject:'Mara',text,quote:text,turn:'t'+i,revision:i,
+      evidenceReferences:i===4 ? Array(16).fill('证'.repeat(100)) : [signal.id]}
+  }
+  const recall = recallSceneMemories(state,'船票','character','Mara')
+  assert.deepEqual(recall,[state.memories.note3,state.memories.note0])
+  const {memories} = branchAuthorContext(state,'船票')
+  assert.deepEqual(Object.values(memories),recall)
+  assert.ok(Buffer.byteLength(JSON.stringify(memories)) <= 8 * 1024)
+  assert.equal(recallSceneMemories(state,'船票','character','Mara',1).length,1)
 })
 
 test('measurable review progress permits one paragraph patch while retaining all other wording and independently checking the final draft', async () => {
@@ -165,4 +210,18 @@ test('a new draft with the same unresolved objections does not unlock a third re
   await assert.rejects(createOriginalScene({...input,phase}),e=>e.stage==='review')
   assert.equal(log.filter(call=>call.role==='verifier').length,4)
   assert.ok(!log.some(call=>call.stage==='original-edit-paragraphs'))
+})
+
+test('scene recall ignores filler, finds Japanese phrases and keeps explicitly named viewpoints', () => {
+  const note = (id,subject,text,revision) => ({id,scope:'character',subject,text,quote:text,revision})
+  const state = {...input.state,memories:{
+    map:note('map','Mara','I hid a map.',1),
+    door:note('door','Mara','The door opened.',2),
+    rain:note('rain','Mara','The rain fell.',3),
+    bag:note('bag','Ivo','あのカバンの中には家の鍵があります。',1),
+    farewell:note('farewell','Ivo','また明日。',2),
+  }}
+  assert.deepEqual(recallSceneMemories(state,'Where is the map?','character','Mara'),[state.memories.map])
+  assert.deepEqual(recallSceneMemories(state,'カバンはどこ？','character','Ivo'),[state.memories.bag])
+  assert.deepEqual(Object.keys(branchAuthorContext(state,'What did Mara say to Ivo?').memories).sort(),['farewell','rain'])
 })
