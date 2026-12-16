@@ -6,7 +6,7 @@
   "work": "reborn-as-space-mercenary-tv-2026",
   "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
   "locale": "ja",
-  "source_hash": "73b870ef372bea17a495d7cbe98c848a0c598921ec79bee32e924bfa182cadd7",
+  "source_hash": "b85e4cafd86f5b255566067de397efd6eb6fa11469048fbeb19595e4608a8d03",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -66,11 +66,6 @@
       "path": "/chapters/3/title",
       "source": "新的日常",
       "lang": "zh-CN"
-    },
-    {
-      "path": "/chapters/4/title",
-      "source": "歌う水晶",
-      "lang": "ja"
     },
     {
       "path": "/chapters/5/title",
@@ -223,11 +218,6 @@
       "lang": "zh-CN"
     },
     {
-      "path": "/storylines/4/chapters/0/title",
-      "source": "歌う水晶",
-      "lang": "ja"
-    },
-    {
       "path": "/storylines/4/title",
       "source": "残骸掩护下接近敌舰队",
       "lang": "zh-CN"
@@ -268,5 +258,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "f7a27630b54d2d7d7ff55a6ce6f0f00eed10d69e3cae6dcb9dc31a8dfd004e76"
+  "review_digest": "a4b472f92fbb749f34917329a62507a94da394a567c412ebb4a5080783549be9"
 }

@@ -6,7 +6,7 @@
   "work": "snow-widow-cursed-ring-tv-2026",
   "work_id": "7a5d26e6-e072-4542-87a8-26c62d14aceb",
   "locale": "ja",
-  "source_hash": "69d451fd25cf3919e48293d53b0d08b1a48df0cf08b4d1b9ebc5f670914fc258",
+  "source_hash": "d9b7e58cb1d60ff8b59499fd647f60d6556ac0e4c7729c743b0ebca661387665",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -18,11 +18,6 @@
     {
       "path": "/accepted_art/0/name",
       "source": "告白前指轮消失",
-      "lang": "zh-CN"
-    },
-    {
-      "path": "/next_chapter/title",
-      "source": "呪蝕",
       "lang": "zh-CN"
     },
     {
@@ -426,5 +421,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "e0fab3198ad59f44526adb2d2ad6ba30850bcdac299b69b42492bd70ef44adde"
+  "review_digest": "13e27586198316b1dfcf5f832eb798699c2b0e41f1912c465551affe57480adf"
 }

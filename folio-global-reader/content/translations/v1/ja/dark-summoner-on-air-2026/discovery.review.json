@@ -6,7 +6,7 @@
   "work": "dark-summoner-on-air-2026",
   "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
   "locale": "ja",
-  "source_hash": "4b44b23866c91930c408af2ec25e57611e5e2d36b5ea23c6c90524c6217cc17b",
+  "source_hash": "d4e329d8a407bfb58d2f1ead6fa3b3d337292f7eedb185c5fc82f906db673b3f",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -15,11 +15,6 @@
     }
   },
   "originals": [
-    {
-      "path": "/chapters/4/title",
-      "source": "ダークサモナーとエルフの過去",
-      "lang": "ja"
-    },
     {
       "path": "/chapters/5/title",
       "source": "ダークサモナーと謎の復讐者",
@@ -31,6 +26,5 @@
       "lang": "ja"
     }
   ],
-  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://darksummoner.deregula.com/",
-  "review_digest": "3e99554ffeb92a18a3c121ff64a38a2f0ab06a53680b91a7d503b8f50b2039a1"
+  "review_digest": "f2ff3e32771251b56ee9cb9f4a914397ae490dc0b50d5f80aed2cdcd576d8969"
 }

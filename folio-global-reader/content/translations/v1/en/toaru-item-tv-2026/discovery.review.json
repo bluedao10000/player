@@ -6,7 +6,7 @@
   "work": "toaru-item-tv-2026",
   "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
   "locale": "en",
-  "source_hash": "a209d017905e19b47807661a1854b7a482e1d977ff092361826c5b65550cbfbc",
+  "source_hash": "ad549eb7754554eef2853e493f6f93629759dd12139f11bf9d58c37cbdb51cd0",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -21,6 +21,5 @@
       "lang": "en"
     }
   ],
-  "title_attribution": "English title supplied by the Folio editorial glossary.",
-  "review_digest": "f5008f791d08c42a35b4e5f4613759f0a19143972661292db6d73b7be96baace"
+  "review_digest": "5e87e61547af6bba5f73b9b20ebd9e9ac4255fca53f1d4b3e603dbbbd593712b"
 }

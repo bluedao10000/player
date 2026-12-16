@@ -40,3 +40,5 @@ go -C apps/api run ./cmd/publish-translation < review.json
 ## 提交到公开仓库
 
 公开配置使用空值、环境变量或示例域名。真实部署地址、账号和凭据应放在本机私有配置中。运行 `git config --local core.hooksPath .githooks` 可启用提交前检查，`python3 tools/check_public_repository.py` 检查已暂存内容。
+
+新番上线后的三语补译、发布校验和回滚见[新番自动翻译](docs/episode-translations.md)。

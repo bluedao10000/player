@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-11",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "ko",
+  "source_hash": "ce49b240940d011745fd1547a7a708c7b73941385b30cc927f11a2fec7ffbbc6",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "source": "episode 11",
+      "path": "/attribution/0/locator",
+      "lang": "en"
+    },
+    {
+      "source": "冰之城墙",
+      "path": "/work/title",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "aed8601bd05ab40e4f683941ecf872cfdca091c44dec0f6d4041365ead68a2a1"
+}

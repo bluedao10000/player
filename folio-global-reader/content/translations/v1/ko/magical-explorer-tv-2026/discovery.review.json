@@ -6,7 +6,7 @@
   "work": "magical-explorer-tv-2026",
   "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
   "locale": "ko",
-  "source_hash": "43c0b16b17f823cd1247cc16105ee3584adf38a671a64e2d5ee7ba882b199328",
+  "source_hash": "94343891c3e4ac028c4860cc80692b04c6a5ca43dcb6c6cdfe618960447fe2b2",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -15,6 +15,5 @@
     }
   },
   "originals": [],
-  "review_digest": "fba88975139469b65a95c855a5dc5e1b39395a3e9556ceed829bd55adc9b6b7f",
-  "title_attribution": "한국어 제목은 원제의 별표를 살려 매지컬★익스플로러로 표기합니다. https://majieku.com/"
+  "review_digest": "53ec625bf646e16a6ebcc8f9fb7ed1b5a4cba01444b49607935248c16a46dbe9"
 }

@@ -6,7 +6,7 @@
   "work": "apothecary-diaries-s3-2026",
   "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
   "locale": "ja",
-  "source_hash": "4bbd98202dda218e7842f9d7a02b9918656241b4958a409c25d073ae247c1a81",
+  "source_hash": "50c61dde1f9eb43a088820bd5beb08a2caf62b3a78c7fdaef5287e9dab7aaca1",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -84,12 +84,7 @@
       "path": "/research/paragraphs/3/cites/1/quote",
       "source": "In the end, Guen's family secures a five-year repayment arrangement, while Maomao claims a decade's ",
       "lang": "en"
-    },
-    {
-      "path": "/next_chapter/title",
-      "source": "麻と民間信仰",
-      "lang": "ja"
     }
   ],
-  "review_digest": "adea3bf5372ce271f5118fc71fa81690fd12a5eb2de07159b10bc5b682bad3d6"
+  "review_digest": "a5f23294460d89f9f0e37a8acc2a833e125417b23d9e7bf1326978478fb29fd5"
 }

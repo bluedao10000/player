@@ -6,7 +6,7 @@
   "work": "reincarnated-as-a-sword-s2-2026",
   "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
   "locale": "ja",
-  "source_hash": "6b257777a4d545074982e1ebfeeb7b19b3766cbba9c3d1ad6dfb55720b648e89",
+  "source_hash": "2a0c245122feb1461459002a76ca79d83f2410e551dfed29b56f01cbf26159d3",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -43,11 +43,6 @@
     }
   },
   "originals": [
-    {
-      "path": "/chapters/0/title",
-      "source": "飘在空中的是座岛",
-      "lang": "zh-CN"
-    },
     {
       "path": "/chapters/2/title",
       "source": "アンデッドはガチガチでした",
@@ -154,11 +149,6 @@
       "lang": "zh-CN"
     },
     {
-      "path": "/storylines/0/chapters/0/title",
-      "source": "飘在空中的是座岛",
-      "lang": "zh-CN"
-    },
-    {
       "path": "/storylines/0/title",
       "source": "天空中的岛",
       "lang": "zh-CN"
@@ -224,5 +214,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "0aa54b78b20f502536b49a6072be2da5feabbd1eb37ec3d1afdfb7e4e629033a"
+  "review_digest": "e08b96f20166fee1e5544bdb6150c6e61716108c60fc67d5301680ab6acbd5af"
 }

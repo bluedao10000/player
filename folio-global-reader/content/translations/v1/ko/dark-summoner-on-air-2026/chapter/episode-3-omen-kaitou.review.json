@@ -6,7 +6,7 @@
   "work": "dark-summoner-on-air-2026",
   "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
   "locale": "ko",
-  "source_hash": "dea869731d4ea42a645952d39e65b216f2db0cbe7c3a453d8007c18b629a1d3f",
+  "source_hash": "e9376b39e2bf353216a618394770e870673f219e026dc5468daa6a089d907b6b",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -23,11 +23,6 @@
     {
       "path": "/chapter/title",
       "source": "第3集：ダークサモナーと〇ーメン怪盗",
-      "lang": "ja"
-    },
-    {
-      "path": "/next_chapter/title",
-      "source": "ダークサモナーと",
       "lang": "ja"
     },
     {
@@ -396,5 +391,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "fedfe0f073ea6a96cced60e2a51ceb92d74ebee7033741e5588950b8bd907f0b"
+  "review_digest": "c15c9a7528e6996c2b264c9fc2ef49a9a7b56a0044d5b4dc91fad71b97bb9ed4"
 }

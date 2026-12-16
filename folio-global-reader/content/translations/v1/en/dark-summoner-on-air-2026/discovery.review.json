@@ -6,7 +6,7 @@
   "work": "dark-summoner-on-air-2026",
   "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
   "locale": "en",
-  "source_hash": "4b44b23866c91930c408af2ec25e57611e5e2d36b5ea23c6c90524c6217cc17b",
+  "source_hash": "d4e329d8a407bfb58d2f1ead6fa3b3d337292f7eedb185c5fc82f906db673b3f",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -15,6 +15,5 @@
     }
   },
   "originals": [],
-  "title_attribution": "English title from J-Novel Club.",
-  "review_digest": "b80c2829b172cd05c4802d109ed97d601b1912d987bcbd5ad908a460183b1f7a"
+  "review_digest": "fe2cfeb47dd03afe1f8ec1c9a0039acf90664b61607c947aacd7b71296e7c4b5"
 }

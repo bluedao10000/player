@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "page": "chapter/episode-10",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "locale": "ko",
+  "source_hash": "a2f816a7abc423f9b4c183af1db0dc8299a066eea0b7ceb1a78123ca42e258af",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "source": "episode 10",
+      "path": "/attribution/0/locator",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "47accb1de462c342870b23a466c5d182a6349b7c2f763868a277928ebb116f19"
+}

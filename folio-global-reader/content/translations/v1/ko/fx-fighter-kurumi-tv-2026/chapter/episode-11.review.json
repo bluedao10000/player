@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-11",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "ko",
+  "source_hash": "c858021eb8b93cf8b37a39bf960d07410a97ed3e5de8ea037f1430869f97c7a6",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "source": "episode 11",
+      "path": "/attribution/0/locator",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "7bf9aa703557b1a5fab155183ae43c843ec028363dc0c22e830f75baddf8b944"
+}

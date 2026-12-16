@@ -1,12 +1,12 @@
 {
   "schema": 1,
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
   "page": "world",
   "public_revision": 1,
   "revision_domain": "public",
-  "work": "seitokai-ana-tv-2026",
-  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
   "locale": "ko",
-  "source_hash": "c160663ab552fd041cc5e6d71123fd42df99d622d0d6620406332faf9fb74653",
+  "source_hash": "7a4a5b64b5adc86158b42b258887c631355a8ace717b3ef2b4404481c2b1a6d8",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -194,5 +194,5 @@
       "lang": "ja"
     }
   ],
-  "review_digest": "3b748eefdd74ef396d790faa38391c42c8dec44e639f096bc6a42c81785bcd86"
+  "review_digest": "1fe4632c99d9171536a44526fbd612b91080beb115f3a447c3c76838587a0a76"
 }

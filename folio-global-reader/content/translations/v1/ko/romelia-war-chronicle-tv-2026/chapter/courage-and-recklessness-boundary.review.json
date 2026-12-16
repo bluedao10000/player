@@ -6,7 +6,7 @@
   "work": "romelia-war-chronicle-tv-2026",
   "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
   "locale": "ko",
-  "source_hash": "df0f81fe5c376bee59879dab5132fd4a5e45105555db87cd4ec4276bc7a462cb",
+  "source_hash": "56ede8a548ea08703017fdd3d137bae107b1db33f6695f2b91d5e639fce6bd82",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -361,5 +361,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "0ba0850d96458d32718770273728d57edaa890cae20612e8458fffa0e838b6ef"
+  "review_digest": "a9583af95c265ee9960b1ec5540710960d24c9969f77e1d0297d7d5206254e7d"
 }

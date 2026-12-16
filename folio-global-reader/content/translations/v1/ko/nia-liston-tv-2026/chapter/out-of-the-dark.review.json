@@ -6,7 +6,7 @@
   "work": "nia-liston-tv-2026",
   "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
   "locale": "ko",
-  "source_hash": "5264e7734967b589f855f19c5b6326658895dd78a26e56beb3bbaf3394b5cbf5",
+  "source_hash": "100d3d011b17c3f6c950c18d968467c0d914e9d7be8f66262f4184ffac6ff13c",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -171,5 +171,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "37449755e92a17c7e41e7e548150a1c5c04e1416a719960ba608fcac9a689a4a"
+  "review_digest": "141c5d7f664e5ee9799d2dd72321745ea6e5c217788b7ad0cdfe0e107e4971c8"
 }

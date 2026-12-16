@@ -6,7 +6,7 @@
   "work": "dark-summoner-on-air-2026",
   "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
   "locale": "ko",
-  "source_hash": "afa296a13d6dbd3ea639b25592c929e3a46267ba34f937982eca3331a9a2d0ba",
+  "source_hash": "27efeedf5e211e5b4ca2cbab229054b4838e4ab4f9fbd46a6841b9f30158bce8",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -19,11 +19,6 @@
       "path": "/accepted_art/0/name",
       "source": "罗尼逐渐敞开心扉",
       "lang": "zh-CN"
-    },
-    {
-      "path": "/chapter/title",
-      "source": "ダークサモナーとエルフの過去",
-      "lang": "ja"
     },
     {
       "path": "/next_chapter/title",
@@ -516,5 +511,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "af0cee6948b455d4236427f4403a9b127f2d28605c0bc8fe255b6502feeac560"
+  "review_digest": "cfeacc839e5a433c73157f56409f18fb703bb2e63b0bfd7f857ac15ad14aaf78"
 }

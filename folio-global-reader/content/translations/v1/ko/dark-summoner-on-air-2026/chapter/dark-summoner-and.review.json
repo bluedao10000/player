@@ -6,7 +6,7 @@
   "work": "dark-summoner-on-air-2026",
   "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
   "locale": "ko",
-  "source_hash": "2cf2d0bc166ca6c765513db80cdc811d2252e35700eab3d5e1eb3c5a55a3434c",
+  "source_hash": "491a417153ee8407cacbd7c8497df5698725158c7cf137d4a8922854f4a7310a",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -19,16 +19,6 @@
       "path": "/accepted_art/0/name",
       "source": "罗尼冲向奥克巢穴救阿莫娜",
       "lang": "zh-CN"
-    },
-    {
-      "path": "/chapter/title",
-      "source": "ダークサモナーと",
-      "lang": "ja"
-    },
-    {
-      "path": "/next_chapter/title",
-      "source": "ダークサモナーとエルフの過去",
-      "lang": "ja"
     },
     {
       "path": "/research/paragraphs/0/cites/0/locator",
@@ -466,5 +456,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "7fc52931ae2308ca2e9e619db8dc7af4229a0c5bc567e39d48b8e07e824c8421"
+  "review_digest": "94b875f58c476b53183a72800d8d5822494f17b34b7927a4fbb6f0d4bfb57dcf"
 }

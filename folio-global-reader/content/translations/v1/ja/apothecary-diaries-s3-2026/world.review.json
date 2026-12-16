@@ -6,7 +6,7 @@
   "work": "apothecary-diaries-s3-2026",
   "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
   "locale": "ja",
-  "source_hash": "e8c09272c647c9c037990500e9fb26d9ed18b73873812dc14ce694dcbeb32aa5",
+  "source_hash": "62e5827d7e1d497b6ee12520b6d5e665a8b145bfe98e934a87acc43d0a4885c2",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -48,11 +48,6 @@
   },
   "originals": [
     {
-      "path": "/chapters/7/title",
-      "source": "麻と民間信仰",
-      "lang": "ja"
-    },
-    {
       "path": "/characters/1/name",
       "source": "壬氏",
       "lang": "ja"
@@ -61,13 +56,7 @@
       "path": "/characters/2/name",
       "source": "猫猫",
       "lang": "ja"
-    },
-    {
-      "path": "/storylines/7/chapters/0/title",
-      "source": "麻と民間信仰",
-      "lang": "ja"
     }
   ],
-  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://kusuriyanohitorigoto.jp/",
-  "review_digest": "a234391b036a6e8b5639764a036beafbdce6b778826d77e9be1243aed8cc6fed"
+  "review_digest": "21d76e374ae19abdd34543215ff341b4d9fe92c9b73491b90523c284620ec0fe"
 }

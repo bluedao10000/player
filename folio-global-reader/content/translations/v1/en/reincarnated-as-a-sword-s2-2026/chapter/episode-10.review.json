@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-10",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "en",
+  "source_hash": "f31b5ad23c781c559aadbf45d1c96e4177e6a30b58054ca8fdc9875e34229fad",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "source": "episode 10",
+      "path": "/attribution/0/locator",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "5b368a5dc5bd608fb82ab3e23c20703a0ad073d1ef32b6f4bb0313a496817e15"
+}

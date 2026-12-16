@@ -6,7 +6,7 @@
   "work": "sekamajo-tv-2026",
   "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
   "locale": "ja",
-  "source_hash": "94bd5430807c235879c78257d67856330b245b7b4bbd360f6feab4a5ff08d96d",
+  "source_hash": "93e3d3114e51325a32ce489e0a8d746004566f597c343547032d485c5d9545b7",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -36,6 +36,5 @@
       "lang": "ja"
     }
   ],
-  "review_digest": "16b3fb4a4782b7a01ba3a03416be368532ea7076d304c6a1e4ec6b1f0d0f577a",
-  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://sekamajo-anime.com/"
+  "review_digest": "737beba9fa48d95fedbc544053a7e5e5930245fd614a04b1f23e5479198d542c"
 }

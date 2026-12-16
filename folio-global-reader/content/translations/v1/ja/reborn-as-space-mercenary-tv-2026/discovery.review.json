@@ -6,7 +6,7 @@
   "work": "reborn-as-space-mercenary-tv-2026",
   "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
   "locale": "ja",
-  "source_hash": "54250f23f9a0c5f1eeddb51b7942417697f7be2f5f436c1846971cab9217d8a1",
+  "source_hash": "1ae5aac92d8e105db848eb680099514496ee50687b70def545b6b7d3f605ba05",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -15,11 +15,6 @@
     }
   },
   "originals": [
-    {
-      "path": "/chapters/4/title",
-      "source": "歌う水晶",
-      "lang": "ja"
-    },
     {
       "path": "/chapters/5/title",
       "source": "アレイン星系にて",
@@ -41,6 +36,5 @@
       "lang": "ja"
     }
   ],
-  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://saikyosoubi.com/",
-  "review_digest": "5dbae3dd352e987572f583b35b9cf2b27afc9d899fb56d2b38a4d8c94ee38cc4"
+  "review_digest": "c09ce971fb50a2585e2d005a715bd279726214e88d9aeec69617a23079e13f17"
 }

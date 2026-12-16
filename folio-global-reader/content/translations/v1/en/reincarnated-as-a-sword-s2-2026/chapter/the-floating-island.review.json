@@ -6,7 +6,7 @@
   "work": "reincarnated-as-a-sword-s2-2026",
   "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
   "locale": "en",
-  "source_hash": "0e15860192322bad8dbcabe3a55c6028940ac9c4a43b684a024d4759c38e0006",
+  "source_hash": "c2af91bc8a1d0c5e0a273bc4d295d7d1018515d8241cca7fb3ad1a14049e128a",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -18,11 +18,6 @@
     {
       "path": "/accepted_art/0/name",
       "source": "天空中的岛",
-      "lang": "zh-CN"
-    },
-    {
-      "path": "/chapter/title",
-      "source": "飘在空中的是座岛",
       "lang": "zh-CN"
     },
     {
@@ -141,5 +136,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "05b13cdea8738248690975d1a82506bb4b5a0969b4041a8bc185bbdda7477d93"
+  "review_digest": "5ab01e4897019bbb381c71915e97f956e843888fa1c9f964f91a078ddd934210"
 }

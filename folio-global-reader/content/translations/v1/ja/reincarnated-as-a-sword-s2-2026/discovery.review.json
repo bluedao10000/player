@@ -6,7 +6,7 @@
   "work": "reincarnated-as-a-sword-s2-2026",
   "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
   "locale": "ja",
-  "source_hash": "cb9700a91446e00e9e9c75d6c95c55b2d5cb420421fefb284f79a9d32ebfef94",
+  "source_hash": "91e84c37f05cb99774c34c527fe777a4b37cb721416502dc637c6eecf0b5a0ee",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -46,6 +46,5 @@
       "lang": "ja"
     }
   ],
-  "review_digest": "0e9ed907a531334790c96de2481d069e23288767c9b677b17cecbae4718f033d",
-  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://www.tenken-anime.com/"
+  "review_digest": "ed1d385bcd37ddae8c67c389bc8cb6982a3a7d71a72acf93b589e823a0600478"
 }

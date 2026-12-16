@@ -6,7 +6,7 @@
   "work": "ramparts-of-ice-s2-2026",
   "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
   "locale": "ko",
-  "source_hash": "1ddc81d6d90199a0e6d36e6f5b6dc824a713133c7c487e02148ba805ae3782b1",
+  "source_hash": "56ebfa8af3aa15099eccd3f934f88ca7c5f0682bd18d5e9518e9a319b120f346",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -15,5 +15,5 @@
     }
   },
   "originals": [],
-  "review_digest": "707cae4ad10a52b22e4691a7c82a7c56b0e5ae1129672d938df27df42edd4b17"
+  "review_digest": "8ff2bb42ea14773433569013346fc077e06265d3f0d7bd4182d80a77ca9f78d5"
 }

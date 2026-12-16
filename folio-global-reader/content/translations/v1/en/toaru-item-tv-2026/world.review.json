@@ -6,7 +6,7 @@
   "work": "toaru-item-tv-2026",
   "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
   "locale": "en",
-  "source_hash": "3be26b37412083f077827344a1697970af67792f5fd88d9cf208bc9791143c42",
+  "source_hash": "4e83551e981d632f33974b393df8d01d63fce4a9a1e51aeef4ec00895324968f",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -194,5 +194,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "87bc82927928312dc5514595a430247329a87e40354ae5cfddc64c97dd685f40"
+  "review_digest": "4f5d93e38089bbd1cf85e39bd710333c65e176214644d7a6bb4ef2e1513bf014"
 }

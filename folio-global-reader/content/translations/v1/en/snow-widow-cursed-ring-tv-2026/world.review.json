@@ -6,7 +6,7 @@
   "work": "snow-widow-cursed-ring-tv-2026",
   "work_id": "7a5d26e6-e072-4542-87a8-26c62d14aceb",
   "locale": "en",
-  "source_hash": "f750e6d159df0233a5d65952fa5f559d778efb565dd4033a562ac2a44f8c321d",
+  "source_hash": "54ad27d263020caf98ac7fbab177cfbebfb9a1652f319db08dc802420ad7f2f7",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -52,11 +52,6 @@
     {
       "path": "/chapters/2/title",
       "source": "荷物",
-      "lang": "zh-CN"
-    },
-    {
-      "path": "/chapters/4/title",
-      "source": "呪蝕",
       "lang": "zh-CN"
     },
     {
@@ -175,11 +170,6 @@
       "lang": "zh-CN"
     },
     {
-      "path": "/storylines/4/chapters/0/title",
-      "source": "呪蝕",
-      "lang": "zh-CN"
-    },
-    {
       "path": "/storylines/4/title",
       "source": "山道上诅咒加深",
       "lang": "zh-CN"
@@ -205,5 +195,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "859bd4f8f06cb7cc231b5e6e433899754c5c63098f531fd7887066b569ace6ba"
+  "review_digest": "a51aac72b3b2f5545cc03130da4abc1d0023f8d3a053498a258947927c987463"
 }

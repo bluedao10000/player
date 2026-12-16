@@ -6,7 +6,7 @@
   "work": "ranma-half-s3-2026",
   "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
   "locale": "en",
-  "source_hash": "8ce4d62d3b68ae7cb2abc02aafa9c6761bb9ffce2130dfed014e69b254eb5498",
+  "source_hash": "7eb08cbcee26a3e4e7be625734cbd8a52d94bb01d7259406d471def0923ed525",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -46,5 +46,6 @@
       "target": "AI-generated scene illustration"
     }
   },
-  "review_digest": "b3cccf30ecc1de49e3da71d0bb681baa2cb1832e105ea22859cc1f8d4748273b"
+  "originals": [],
+  "review_digest": "3ad4a5836a29367074ec7f2b444695686e6a0c4eee75caa80782cb62106fea56"
 }

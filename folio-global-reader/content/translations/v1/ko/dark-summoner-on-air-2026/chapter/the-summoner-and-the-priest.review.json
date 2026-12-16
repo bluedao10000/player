@@ -6,7 +6,7 @@
   "work": "dark-summoner-on-air-2026",
   "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
   "locale": "ko",
-  "source_hash": "dd44ec4652b49a7f0d4afe55f1aa7023d3e5b83c4c7e11cf26acc67ff208e43b",
+  "source_hash": "bdf38e7cddf2fc2b4aac76fff56589ebecce47d78aa086c203ae24539e213d0a",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -18,11 +18,6 @@
     {
       "path": "/accepted_art/0/name",
       "source": "药铺外的等候",
-      "lang": "zh-CN"
-    },
-    {
-      "path": "/chapter/title",
-      "source": "暗黑召唤师与顽固神官",
       "lang": "zh-CN"
     },
     {
@@ -336,5 +331,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "8fa29d132c8378d4f456c98b1c5860523edcb2b833fe9b6cdd0687285fb1d62b"
+  "review_digest": "be1365cf7141a0f267c82ddeb08de0161639ec7f47ffa14cd722c030c22075fb"
 }

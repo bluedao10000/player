@@ -6,7 +6,7 @@
   "work": "ranma-half-s3-2026",
   "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
   "locale": "ko",
-  "source_hash": "57e4ec97ffa3387a52133b1feac29997c9b7a076ca7aa55871495052c1b59790",
+  "source_hash": "794be8788f9f1fba956f66d01a4ba05951a245dcf3b7ddfded96f27092414f0c",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -15,5 +15,5 @@
     }
   },
   "originals": [],
-  "review_digest": "a75966a70daeb6c42f23371aac801520c9b22b6d9d16600742f9678c43c2318a"
+  "review_digest": "930d42450e8d1799088c8d7c94419e794bc2e1f8650e2a9b653a0630f605e138"
 }

@@ -6,7 +6,7 @@
   "work": "magical-explorer-tv-2026",
   "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
   "locale": "en",
-  "source_hash": "43c0b16b17f823cd1247cc16105ee3584adf38a671a64e2d5ee7ba882b199328",
+  "source_hash": "94343891c3e4ac028c4860cc80692b04c6a5ca43dcb6c6cdfe618960447fe2b2",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -15,5 +15,5 @@
     }
   },
   "originals": [],
-  "review_digest": "5c64393c930c0e077343a6df67f8db12373ac39f655626a6f2f8715c2435bc45"
+  "review_digest": "f5d2ffc66042bbfce88d7a8ec4430727b6b7677b82a99d77e962d212f0150819"
 }

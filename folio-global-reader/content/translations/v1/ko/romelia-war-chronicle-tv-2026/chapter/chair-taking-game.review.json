@@ -6,7 +6,7 @@
   "work": "romelia-war-chronicle-tv-2026",
   "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
   "locale": "ko",
-  "source_hash": "dc756fc3bebb936dfdb0cf07bab3e85ffd96a7f07b14ab3b3596c2bee3120a21",
+  "source_hash": "b75b92ed608638f28278a05786de0e3f1eedcd28da0ca274847a7169dbcf4a5b",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -24,11 +24,6 @@
       "path": "/chapter/title",
       "source": "椅子争夺游戏",
       "lang": "zh-CN"
-    },
-    {
-      "path": "/next_chapter/title",
-      "source": "目指す先",
-      "lang": "ja"
     },
     {
       "path": "/research/paragraphs/0/cites/0/locator",
@@ -431,5 +426,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "57bd41b63cd94136afd4db51f24478917384cd613c4b67861a5be6a6388bbd61"
+  "review_digest": "b844b6b8942055730fee6177f5806d585db2baafe76465f0322bb6ced8b5917a"
 }

@@ -6,7 +6,7 @@
   "work": "apothecary-diaries-s3-2026",
   "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
   "locale": "en",
-  "source_hash": "4bbd98202dda218e7842f9d7a02b9918656241b4958a409c25d073ae247c1a81",
+  "source_hash": "50c61dde1f9eb43a088820bd5beb08a2caf62b3a78c7fdaef5287e9dab7aaca1",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -86,5 +86,5 @@
       "lang": "en"
     }
   ],
-  "review_digest": "95dd9ca713597776990d6355c8399c41ec3c41137f45e02f1d787e8b65f6a889"
+  "review_digest": "03d39a012a99cbc84f1150e419c971012d004dd6062aa08de8513ff0ced7d979"
 }

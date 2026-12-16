@@ -6,7 +6,7 @@
   "work": "fx-fighter-kurumi-tv-2026",
   "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
   "locale": "ja",
-  "source_hash": "adc9d0e38ad5bf85ef6039ef0e7bcbed9f48d3588646dbd01849326672235d6f",
+  "source_hash": "ad0c3852782006220e936fa6f7d774e65852bf2374a447b705f326c04745a6b7",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -161,5 +161,5 @@
       "lang": "ja"
     }
   ],
-  "review_digest": "60def7cc159e350d82808799187c98685a340d3df5842a49b3a6e94a042e7893"
+  "review_digest": "c75cb6feb71293a4937ac6470c4d6c61e86f66cc95ba677dbaf8c383ab6dbea5"
 }

@@ -6,7 +6,7 @@
   "work": "wild-last-boss-appeared-s2-2026",
   "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
   "locale": "en",
-  "source_hash": "c6193571c1514f25d19baaed834cfc416caf35f99872e9f8d1b049e85dff10aa",
+  "source_hash": "f12d2d8abc3874c07900d140274a1c50c92360aa5c1a4c491b46d61ab5f99d51",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -326,5 +326,5 @@
       "lang": "ja"
     }
   ],
-  "review_digest": "1b2c326e2be73d9a8a845fbf711cb1e4260dbc1073f22b4d0a22035eb8faa732"
+  "review_digest": "51a46a5eeed098564b0c0c92e5661fb00da9c4d5b91df422d38930cb12b8cea1"
 }

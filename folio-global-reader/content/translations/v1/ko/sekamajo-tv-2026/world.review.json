@@ -6,7 +6,7 @@
   "work": "sekamajo-tv-2026",
   "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
   "locale": "ko",
-  "source_hash": "04bd3702736eab793f4d91c4029d46eabd036be3dc84e2aa2f633990d0ed06dc",
+  "source_hash": "65d37a7dc9d3201f8a817344200f4d699e08585e37869237c0d5c0a535cf9c21",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -199,5 +199,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "21bc3d1dba9c3f7b5f84b2d04760969bebbbd9b0576bc05dea0f068fb0a208ba"
+  "review_digest": "4a81f2483437320f6f27f1f20473334117d2fd69d1051ae3b4a9acaf1b3752c7"
 }

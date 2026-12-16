@@ -6,7 +6,7 @@
   "work": "ranma-half-s3-2026",
   "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
   "locale": "ja",
-  "source_hash": "57e4ec97ffa3387a52133b1feac29997c9b7a076ca7aa55871495052c1b59790",
+  "source_hash": "794be8788f9f1fba956f66d01a4ba05951a245dcf3b7ddfded96f27092414f0c",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -31,6 +31,5 @@
       "lang": "ja"
     }
   ],
-  "review_digest": "f754cb12821072d99ae75fe3e038be63c73ae81ee487cdb6ed6d6e5cd3953fd4",
-  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://ranma-pr.com/episode/"
+  "review_digest": "388477e422afaa1827e74a15e0d255d7ccb085d9eda3b4e904e77dc3eb77244e"
 }

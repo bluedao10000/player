@@ -6,7 +6,7 @@
   "work": "horemajo-tv-2026",
   "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
   "locale": "en",
-  "source_hash": "65d26e403187664393fb849e934381601451965999b49b76380c168bcacb0d9c",
+  "source_hash": "a748544f737a836368441b52c45763ec22c8b4a5ce4d13c3a31ade5df5e3bd63",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -19,11 +19,6 @@
       "path": "/accepted_art/0/name",
       "source": "翌晨准备早餐",
       "lang": "zh-CN"
-    },
-    {
-      "path": "/chapter/title",
-      "source": "眠れる森の魔女",
-      "lang": "ja"
     },
     {
       "path": "/next_chapter/title",
@@ -246,5 +241,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "8df6154ac985a6808b16d878337a2a6c5c655ff04bba0d53c53824d441ac696c"
+  "review_digest": "7eb8a5b24a4e0ec94aa42229ea72a79c1893e0c324e0bf1df355462471971317"
 }

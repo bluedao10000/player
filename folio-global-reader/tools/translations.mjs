@@ -1,10 +1,10 @@
 import { mkdir, mkdtemp, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { setTimeout as delay } from 'node:timers/promises'
-import { parseArgs, TextDecoder } from 'node:util'
+import { parseArgs, TextDecoder, promisify } from 'node:util'
 import { dirname, isAbsolute, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { execFileSync } from 'node:child_process'
+import { execFile } from 'node:child_process'
 import {
   agreedOriginalLanguages, applyRecord, canonical, capturedSceneParent, checkMappings, digest, digestPattern, extract, object, parseStrict,
   recordKey, reviewDigest, schema, slugPattern, targetLocales, validManifest,
@@ -65,7 +65,7 @@ async function save(file, value) {
   await writeFile(file, encode(value))
 }
 
-async function capture(dir, profile, editorial) {
+export async function capture(dir, profile, editorial) {
   const complete = profiles[profile] !== null
   const catalog = new Map()
   const inventory = new Map()
@@ -89,7 +89,7 @@ async function capture(dir, profile, editorial) {
   for (const [page, file] of [['home', 'worlds.json'], ['discovery', 'discovery.json']]) {
     const { items } = await json(join(dir, file))
     assert(Array.isArray(items) && items.length > 0, 'Empty ' + file)
-    if (complete) assert(items.length === 25, file + ' requires 25 rows')
+    if (complete) assert(profile === 'catalog' ? items.length >= 25 : items.length === 25, 'Incomplete inventory in ' + file)
     const ids = new Set()
     for (const body of items) {
       const source = await extract(body, page)
@@ -174,8 +174,8 @@ async function capture(dir, profile, editorial) {
     }
   }
   if (complete) {
-    assert(Object.keys(pilots).every(work => coveredWorks.has(work)) && counts.home === 25 &&
-      counts.discovery === 25 && counts.homeScenePreviews === 4, profileName(profile) + ' inventory mismatch')
+    assert(Object.keys(pilots).every(work => coveredWorks.has(work)) &&
+      (profile === 'catalog' || (counts.home === 25 && counts.discovery === 25 && counts.homeScenePreviews === 4)), profileName(profile) + ' inventory mismatch')
   }
   if (profile === 'slice-2.2' || profile === 'slice-2.4') {
     assert(coveredWorks.size === 3 && counts.apiPages === 61 && counts.storylines === 19 &&
@@ -191,7 +191,7 @@ async function capture(dir, profile, editorial) {
   return { inventory, counts }
 }
 
-async function reviews(dir, source, locale, profile) {
+export async function reviews(dir, source, locale, profile) {
   const files = await scan(dir)
   const records = new Map()
   const missing = []
@@ -389,11 +389,11 @@ async function withPromotionLock(options, action) {
   let dir
   try {
     dir = await mkdtemp(join(tmpdir(), 'folio-translation-upload-'))
-    const run = (args, settings) => execFileSync(options.wrangler ?? 'wrangler', [...args,
+    const run = (args, settings) => promisify(execFile)(options.wrangler ?? 'wrangler', [...args,
       '--namespace-id', options['namespace-id'], '--remote', ...(options.config ? ['--config', options.config] : [])], settings)
-    const put = file => run(['kv', 'bulk', 'put', file], { stdio: 'inherit' })
+    const put = file => run(['kv', 'bulk', 'put', file], { timeout: 180000 })
     async function verified(key, expected) {
-      const actual = run(['kv', 'key', 'get', key, '--text'], { encoding: 'utf8', maxBuffer: valueMax + 1024 })
+      const { stdout: actual } = await run(['kv', 'key', 'get', key, '--text'], { encoding: 'utf8', maxBuffer: valueMax + 1024, timeout: 60000 })
       if (await digest(actual) === expected) return actual
       if (actual.endsWith('\n') && await digest(actual.slice(0, -1)) === expected) return actual.slice(0, -1)
       throw new Error('Readback mismatch at ' + key)
@@ -411,11 +411,15 @@ async function withPromotionLock(options, action) {
 export function publish(compiled, options) {
   return withPromotionLock(options, async ({ dir, put, verified }) => {
     const files = await uploadFiles(dir, compiled)
-    for (const file of files.batches) put(file)
+    for (const file of files.batches) await put(file)
+    const concurrency = options.parallelReadback ? 4 : 1
     for (const batch of compiled.batches) {
-      for (const { key, value } of batch) await verified(key, await digest(value))
+      for (let i = 0; i < batch.length; i += concurrency) {
+        await Promise.all(batch.slice(i, i + concurrency).map(async ({ key, value }) => verified(key, await digest(value))))
+      }
     }
-    put(files.pointer)
+    await options.beforePromote?.()
+    await put(files.pointer)
   })
 }
 
@@ -429,7 +433,7 @@ export function rollback(release, options) {
     for (const [key, hash] of Object.entries(manifest.artifacts)) await verified(prefix + key, hash)
     const pointer = join(dir, 'pointer.json')
     await save(pointer, [{ key: 'tr/v1/current', value: encode({ release }) }])
-    put(pointer)
+    await put(pointer)
   })
 }
 

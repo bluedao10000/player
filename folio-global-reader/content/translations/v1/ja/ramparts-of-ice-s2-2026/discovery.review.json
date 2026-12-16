@@ -6,7 +6,7 @@
   "work": "ramparts-of-ice-s2-2026",
   "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
   "locale": "ja",
-  "source_hash": "1ddc81d6d90199a0e6d36e6f5b6dc824a713133c7c487e02148ba805ae3782b1",
+  "source_hash": "56ebfa8af3aa15099eccd3f934f88ca7c5f0682bd18d5e9518e9a319b120f346",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -31,11 +31,6 @@
       "lang": "ja"
     },
     {
-      "path": "/chapters/6/title",
-      "source": "無理解",
-      "lang": "ja"
-    },
-    {
       "path": "/chapters/7/title",
       "source": "移り目",
       "lang": "ja"
@@ -46,6 +41,5 @@
       "lang": "ja"
     }
   ],
-  "review_digest": "f13b2468832ee1283eef171fe900926828dfcde163e4e95cae4c730243e13bf2",
-  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://korinojoheki-pr.com/"
+  "review_digest": "b25975ded4edf14932473a4fa38eb75dab45309a385be345bae5413b38216a91"
 }

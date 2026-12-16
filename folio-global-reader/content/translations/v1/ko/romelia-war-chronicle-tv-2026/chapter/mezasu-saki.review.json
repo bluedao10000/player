@@ -6,7 +6,7 @@
   "work": "romelia-war-chronicle-tv-2026",
   "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
   "locale": "ko",
-  "source_hash": "4f37a028646be0b98cd5aa5345c84e6310865747f1723137a6d6c421a8b24dbe",
+  "source_hash": "d09f115c0d4767a0d655fc1e4182a42943fe05a17ff3321129fa577685eb866e",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -18,11 +18,6 @@
     {
       "path": "/accepted_art/0/name",
       "source": "以ギリエ金矿作为交易筹码",
-      "lang": "ja"
-    },
-    {
-      "path": "/chapter/title",
-      "source": "目指す先",
       "lang": "ja"
     },
     {
@@ -391,5 +386,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "ec4739ce91fc78cdb393771f45e6ab57384a766082f83dc5160d3bbf7d3260a5"
+  "review_digest": "74f5cd41aa39f6d45f9736cfe0ac1074568187a314a61cb9c2d02e43ca5ce276"
 }

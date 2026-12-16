@@ -6,7 +6,7 @@
   "work": "enchanter-second-life-tv-2026",
   "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
   "locale": "en",
-  "source_hash": "6cefa74dfafab21712118576e73777b34a0865e6efb22e35eacba79bc1142e41",
+  "source_hash": "3c2cb30356d105cdd502a41fd72174807f49441812377016cc45289a1cdd1cb1",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -23,11 +23,6 @@
     {
       "path": "/chapter/title",
       "source": "あのパン屋には一度も行ったことが無かったのでこれを機にメロンパンでも頬張って犬の散歩にでも行くかワフッ。",
-      "lang": "ja"
-    },
-    {
-      "path": "/next_chapter/title",
-      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！",
       "lang": "ja"
     },
     {
@@ -276,5 +271,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "70fbd64892445f8d77693b144527621ab9e7bf81a2187484fc259a8684461909"
+  "review_digest": "7b77390fbf012a1a986cee41061944ceba438393343c54fffa7687ac5433da08"
 }

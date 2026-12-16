@@ -6,7 +6,7 @@
   "work": "magical-explorer-tv-2026",
   "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
   "locale": "ja",
-  "source_hash": "43c0b16b17f823cd1247cc16105ee3584adf38a671a64e2d5ee7ba882b199328",
+  "source_hash": "94343891c3e4ac028c4860cc80692b04c6a5ca43dcb6c6cdfe618960447fe2b2",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -41,6 +41,5 @@
       "lang": "ja"
     }
   ],
-  "review_digest": "36838e4df35b350fc6b14b9d87c901470c2e0eb0e906c6c8edbd12365870d748",
-  "title_attribution": "公式表記は「マジカル★エクスプローラー」。 https://majieku.com/"
+  "review_digest": "cffb61377ea225967296fbd58422a6a6b2cd2fb532e3fbda4e0e4c556a18e605"
 }

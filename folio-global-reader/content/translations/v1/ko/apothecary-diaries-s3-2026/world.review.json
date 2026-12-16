@@ -6,7 +6,7 @@
   "work": "apothecary-diaries-s3-2026",
   "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
   "locale": "ko",
-  "source_hash": "e8c09272c647c9c037990500e9fb26d9ed18b73873812dc14ce694dcbeb32aa5",
+  "source_hash": "62e5827d7e1d497b6ee12520b6d5e665a8b145bfe98e934a87acc43d0a4885c2",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -47,6 +47,5 @@
     }
   },
   "originals": [],
-  "review_digest": "a5d6d1dac65b0879ab8c5d4be742db7bb2c855c5c95476ac7475bafb618a1437",
-  "title_attribution": "한국어 작품명은 넷플릭스 코리아 시즌 3 공식 표기를 따릅니다. https://www.youtube.com/watch?v=xIfW_vUbn_M"
+  "review_digest": "2a977c2b7425f89141b310924d501b48639d58f15d23b462ea6a034f604d0d86"
 }

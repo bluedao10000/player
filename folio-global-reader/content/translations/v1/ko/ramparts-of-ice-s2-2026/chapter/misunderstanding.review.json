@@ -6,7 +6,7 @@
   "work": "ramparts-of-ice-s2-2026",
   "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
   "locale": "ko",
-  "source_hash": "caf97111c3247c8275d1449537a5f36b1456e049723f9e807a348b1f44ff73bb",
+  "source_hash": "60325f3de0739fc6624421b22419c216ee508480abb16538a611bcff3e6f3744",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -15,11 +15,6 @@
     }
   },
   "originals": [
-    {
-      "path": "/chapter/title",
-      "source": "無理解",
-      "lang": "zh-CN"
-    },
     {
       "path": "/next_chapter/title",
       "source": "移り目",
@@ -481,5 +476,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "d8155d16edd57a3d898daa4d083d0fbc6ad6476d131d294967c50d0b353f96fc"
+  "review_digest": "827cc08f5d8982c1c6032bbe64af1dad0af36ccf15fd0a4cdcc5faec40549287"
 }

@@ -1,12 +1,12 @@
 {
   "schema": 1,
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
   "page": "discovery",
   "public_revision": 1,
   "revision_domain": "public",
-  "work": "wild-last-boss-appeared-s2-2026",
-  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
   "locale": "ja",
-  "source_hash": "e1ded04d0f099c95fa0d922c4324b220e40143e643197906fd84ded9b90efaf3",
+  "source_hash": "0a33fffa0c1f838f7b22d89e512ec5243dbe43629fa69d0aebdc23f78c07ffc3",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -41,6 +41,5 @@
       "lang": "ja"
     }
   ],
-  "review_digest": "3469627eafbeacd7552d8c34f153e5a63695433fe8b4e0cecd4ef38bc5a23527",
-  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://www.lastboss-anime.com/"
+  "review_digest": "12410c7cc2417c3c0e5847ff7830188dfde9a7d98d1d820aea0479b7ff539384"
 }

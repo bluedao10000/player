@@ -6,7 +6,7 @@
   "work": "naruto-tv-2002",
   "work_id": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
   "locale": "ko",
-  "source_hash": "9c33bac4a7a4761f41963e18814b10648f1ae447b49d899aac37c08acdef0172",
+  "source_hash": "808cbff7a056aa3f3484805b0fa123d444611ad3a2551d464e2fbd329aab567e",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -136,5 +136,5 @@
       "lang": "en"
     }
   ],
-  "review_digest": "f7da71a30333b85b911918d54a06c7210c71233350c525c44809bebd4c2c67fd"
+  "review_digest": "c7fd74748de0c12b35b702aa4942b5b57206b0794a5392e0b8853b275ea3c2b1"
 }

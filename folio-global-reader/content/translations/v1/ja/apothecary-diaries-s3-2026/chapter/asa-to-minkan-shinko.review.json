@@ -6,7 +6,7 @@
   "work": "apothecary-diaries-s3-2026",
   "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
   "locale": "ja",
-  "source_hash": "5d483faa512e03260b4e8d1cb82ab5ba81d6eb21a690ac4afa83c5d4bf55e1f8",
+  "source_hash": "a4be64c93c833441033d0e57b489777750f2593fb22cc455f1c42d9eb727ebbe",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -484,12 +484,7 @@
       "path": "/research/paragraphs/5/cites/7/quote",
       "source": "さらに買い出しをしていると、住民から「西の街道に盗賊が出る」と教えられ...。",
       "lang": "ja"
-    },
-    {
-      "path": "/chapter/title",
-      "source": "麻と民間信仰",
-      "lang": "ja"
     }
   ],
-  "review_digest": "cbbb2654c1987076ffbcb650d9637a65e5672416ef173b3e09876d1e35a24d40"
+  "review_digest": "68d51265f27c882ca611bcedf94cdcbb6d943dfd17d8f68d6a086b8dc136826e"
 }

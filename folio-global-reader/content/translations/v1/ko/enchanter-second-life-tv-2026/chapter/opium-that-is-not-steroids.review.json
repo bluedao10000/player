@@ -6,7 +6,7 @@
   "work": "enchanter-second-life-tv-2026",
   "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
   "locale": "ko",
-  "source_hash": "ee30133eda18a76b1aaa9a1f87d838729eb684dd154de1a5a8587bd1ac6832f9",
+  "source_hash": "8c30df89b484a6c0bddb6309be16d6b0e93e7feebb4e3c82c729b5775ccf2405",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -19,11 +19,6 @@
       "path": "/accepted_art/0/name",
       "source": "寻找新冒险成员",
       "lang": "zh-CN"
-    },
-    {
-      "path": "/chapter/title",
-      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！",
-      "lang": "ja"
     },
     {
       "path": "/research/paragraphs/0/cites/0/locator",
@@ -401,5 +396,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "155c565ede6353bb8fabedf859d63036c4b5201d69f8d14e4cfaabf02c1aeffb"
+  "review_digest": "10e6b1f9e4254579658099bbf57e1b1a1b83d636e5ce28ba8f7088ec956066f1"
 }

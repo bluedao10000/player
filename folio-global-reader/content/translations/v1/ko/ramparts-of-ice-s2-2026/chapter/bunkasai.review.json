@@ -6,7 +6,7 @@
   "work": "ramparts-of-ice-s2-2026",
   "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
   "locale": "ko",
-  "source_hash": "d9b10d207fd9bd6df1c1bd5badf8f1cf15686089335032541c131a052a771968",
+  "source_hash": "7530628eab692b4723900f5e06426e7c343a2a996ac5c4ba2f5b3eff81249ec2",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -23,11 +23,6 @@
     {
       "path": "/chapter/title",
       "source": "文化祭",
-      "lang": "zh-CN"
-    },
-    {
-      "path": "/next_chapter/title",
-      "source": "無理解",
       "lang": "zh-CN"
     },
     {
@@ -521,5 +516,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "b35b34394c081755a3d1b31fc617de440a6e37b98c14f821f4e4ad20c0e5a396"
+  "review_digest": "05ee047f8d52349df8b98fa7d54620adffb3e384fb57c9749a107aa9c8366645"
 }

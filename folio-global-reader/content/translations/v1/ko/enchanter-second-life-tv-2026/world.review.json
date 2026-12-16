@@ -6,7 +6,7 @@
   "work": "enchanter-second-life-tv-2026",
   "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
   "locale": "ko",
-  "source_hash": "38ce324832ec9235e3f42ee8e36c7c021e27450364a677d635f2eec2fac092b8",
+  "source_hash": "4e1f504b2dc3bacefa4dae7e0df8989e1e62d3228c2bbc365501cb084695a8a6",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -66,11 +66,6 @@
     {
       "path": "/chapters/6/title",
       "source": "あのパン屋には一度も行ったことが無かったのでこれを機にメロンパンでも頬張って犬の散歩にでも行くかワフッ。",
-      "lang": "ja"
-    },
-    {
-      "path": "/chapters/7/title",
-      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！",
       "lang": "ja"
     },
     {
@@ -194,15 +189,10 @@
       "lang": "zh-CN"
     },
     {
-      "path": "/storylines/7/chapters/0/title",
-      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！",
-      "lang": "ja"
-    },
-    {
       "path": "/storylines/7/title",
       "source": "寻找新冒险成员",
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "3a8fe08424569186f96dee6aa41dcf8c537be2ad749dd018d296bd0242ab9db9"
+  "review_digest": "e096969461df715db6d6d78bc4563caf365537859d6696b31f3ccc51c5582df3"
 }

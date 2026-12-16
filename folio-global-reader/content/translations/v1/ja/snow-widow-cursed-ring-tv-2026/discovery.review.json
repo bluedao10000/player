@@ -6,7 +6,7 @@
   "work": "snow-widow-cursed-ring-tv-2026",
   "work_id": "7a5d26e6-e072-4542-87a8-26c62d14aceb",
   "locale": "ja",
-  "source_hash": "2888e2804c4f833428acb7d39d1fe37b39f9d439920dfe53699c67891857dc80",
+  "source_hash": "7bcde27af678f495a0346ff70c95d8f20b4f05b961a1ae6a3995bea5eeb4a873",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -18,11 +18,6 @@
     {
       "path": "/chapters/2/title",
       "source": "荷物",
-      "lang": "ja"
-    },
-    {
-      "path": "/chapters/4/title",
-      "source": "呪蝕",
       "lang": "ja"
     },
     {
@@ -41,6 +36,5 @@
       "lang": "ja"
     }
   ],
-  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://anime-yukionna.af-original.com/",
-  "review_digest": "3710dc2524cea477bbf3108cdefb4befe27c6582084f629d381676e7d2d60932"
+  "review_digest": "76b5d0739d5c918a6353dac283b7df12fabf9ba80c04f7c5b2e75415a4f26179"
 }

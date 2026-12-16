@@ -6,7 +6,7 @@
   "work": "dark-summoner-on-air-2026",
   "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
   "locale": "ko",
-  "source_hash": "71f46833a186013dd9847edb935f0d59f824b8aaf0766cb7b251960661f69853",
+  "source_hash": "ec09a413a642d96339e014db4398e46cdba002e73cac8eb019fd6c874ce241cb",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -24,11 +24,6 @@
       "path": "/chapter/title",
       "source": "ダークサモナーと謎の復讐者",
       "lang": "ja"
-    },
-    {
-      "path": "/next_chapter/title",
-      "source": "黑暗召唤师与哥布圈公主",
-      "lang": "zh-CN"
     },
     {
       "path": "/research/paragraphs/0/cites/0/locator",
@@ -476,5 +471,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "9559fd3437bd775852015863ae80d229463154fd9fd64a04dbbbd031164729e0"
+  "review_digest": "cce3e61cecffd6eb410ce0252c29d0cc3afdfb83c05b70b5017d3f8d131bd9ed"
 }

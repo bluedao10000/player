@@ -6,7 +6,7 @@
   "work": "reborn-as-space-mercenary-tv-2026",
   "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
   "locale": "ko",
-  "source_hash": "54250f23f9a0c5f1eeddb51b7942417697f7be2f5f436c1846971cab9217d8a1",
+  "source_hash": "1ae5aac92d8e105db848eb680099514496ee50687b70def545b6b7d3f605ba05",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -15,5 +15,5 @@
     }
   },
   "originals": [],
-  "review_digest": "687712732a0962f2372d1f5f2da287e4cd8525f846d8830d3993fa2481db332b"
+  "review_digest": "1fcb549f141457520185e5dea84b6f42f24bd1ad8b100090c302d94a103d0b02"
 }

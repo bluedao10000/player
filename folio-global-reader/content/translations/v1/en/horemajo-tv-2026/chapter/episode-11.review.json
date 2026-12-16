@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-11",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "en",
+  "source_hash": "195bccfac7f6d81cf5622fc0907f2fc5f4b1911d25fd2ef3220b2c0ea701fb7e",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "source": "episode 11",
+      "path": "/attribution/0/locator",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "bf85f6400009bf6a198f47b6a2a9837c75e3afeb00f948deec0e10154b1beb85"
+}

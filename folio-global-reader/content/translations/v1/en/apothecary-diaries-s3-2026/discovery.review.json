@@ -6,7 +6,7 @@
   "work": "apothecary-diaries-s3-2026",
   "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
   "locale": "en",
-  "source_hash": "06cd63813e27c9a969e319057cb72bd66d3a56fe681da9be41807e47afda429e",
+  "source_hash": "9a15ed24c3f82da8a7392d68f79b7302ac2a4c227a060c110c0b17724e8e100e",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -15,6 +15,5 @@
     }
   },
   "originals": [],
-  "title_attribution": "English series and episode titles from Crunchyroll.",
-  "review_digest": "d189bde2475b3f1c58d86f088ac4d90b8025eb1dfa186b8e2062041db161116f"
+  "review_digest": "009c314036ae213727c2a28b09ba905688296514cb6fa0a84ff9158a3e7ada1d"
 }

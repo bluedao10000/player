@@ -6,7 +6,7 @@
   "work": "enchanter-second-life-tv-2026",
   "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
   "locale": "en",
-  "source_hash": "a8cc8cd068febf160537e5240fb655d82e05af1e3a746f4a27412d4675476bd6",
+  "source_hash": "528cb0c162389dd7a20e1c4862dba837ee55823c39b454593cca347d1915c38c",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -291,5 +291,5 @@
       "lang": "ja"
     }
   ],
-  "review_digest": "f4cece0f361d327c5c7f4fe4a973bcf0bf4d34ef3fd9f4d1c542f8249df1e42d"
+  "review_digest": "bab3b3b6a86c751fb0202f5f6e0f224a9254b4809dc74e61c475367efbc310d5"
 }

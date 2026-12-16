@@ -1,12 +1,12 @@
 {
   "schema": 1,
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
   "page": "discovery",
   "public_revision": 1,
   "revision_domain": "public",
-  "work": "wild-last-boss-appeared-s2-2026",
-  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
   "locale": "ko",
-  "source_hash": "e1ded04d0f099c95fa0d922c4324b220e40143e643197906fd84ded9b90efaf3",
+  "source_hash": "0a33fffa0c1f838f7b22d89e512ec5243dbe43629fa69d0aebdc23f78c07ffc3",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -15,5 +15,5 @@
     }
   },
   "originals": [],
-  "review_digest": "68baeb03cd2c4b9250673ff2c39ae71f18ec1450fa6966cd3350be549cca45c9"
+  "review_digest": "c7fae002a994aacda26a495e4dad29ef5cce3d6d61a2bd27f4ec43714b079076"
 }

@@ -6,7 +6,7 @@
   "work": "nia-liston-tv-2026",
   "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
   "locale": "ja",
-  "source_hash": "beef745de0a342ef6221db1677d01dd869d85bdb496c445263d2bc02f6a7affb",
+  "source_hash": "0339432e16b1739beb133e25d72a3bd0dc2cf07c3b7e410627a6db01796ddb37",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -31,6 +31,5 @@
       "lang": "ja"
     }
   ],
-  "review_digest": "8df77c4f77146d5b0153b838598ff9660a9b9f50d95349733fe147f7abce3895",
-  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://kyoranreijo-pr.com/"
+  "review_digest": "54b27c2dd029ab9d6b3d2f164fdcdf6acca2ccb211ce29d6e4afc8cda8a8b925"
 }

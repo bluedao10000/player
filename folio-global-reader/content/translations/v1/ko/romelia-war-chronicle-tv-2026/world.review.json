@@ -6,7 +6,7 @@
   "work": "romelia-war-chronicle-tv-2026",
   "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
   "locale": "ko",
-  "source_hash": "b2218c22a6f6f6ec7370992839821cec996a24c4f578b6f8dfe009df48666ef2",
+  "source_hash": "465bec6bd520cee784e8724ab5955b41fdf9e4b78a5a0e48bfb3af0207569e15",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -71,11 +71,6 @@
       "path": "/chapters/6/title",
       "source": "椅子争夺游戏",
       "lang": "zh-CN"
-    },
-    {
-      "path": "/chapters/7/title",
-      "source": "目指す先",
-      "lang": "ja"
     },
     {
       "path": "/chapters/8/title",
@@ -208,11 +203,6 @@
       "lang": "zh-CN"
     },
     {
-      "path": "/storylines/7/chapters/0/title",
-      "source": "目指す先",
-      "lang": "ja"
-    },
-    {
       "path": "/storylines/7/title",
       "source": "以ギリエ金矿作为交易筹码",
       "lang": "ja"
@@ -233,5 +223,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "f2fa8a6241aab9de92a78ef3a612bc714fd52773174b4911645b42953560c4f6"
+  "review_digest": "b605fc8553e619a727a9c7e7f911af8ce1be4053563b17eeb4b4fd7004e7743d"
 }

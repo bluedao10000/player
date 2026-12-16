@@ -6,7 +6,7 @@
   "work": "horemajo-tv-2026",
   "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
   "locale": "ko",
-  "source_hash": "ae6f378ab0363284e032669016bdca6c51e7b8665c73465353daa0a38e7f38db",
+  "source_hash": "cdd3f6f91b8beaa6bd3ec857ac184ab170683c616ca1cac8818a7c18af49062d",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -24,11 +24,6 @@
       "path": "/chapter/title",
       "source": "王女到访魔女庵",
       "lang": "zh-CN"
-    },
-    {
-      "path": "/next_chapter/title",
-      "source": "眠れる森の魔女",
-      "lang": "ja"
     },
     {
       "path": "/research/paragraphs/0/cites/0/locator",
@@ -286,5 +281,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "65f96a0b01937cc3153886a562b9059c0749d930ee99e49e6d6828094584976d"
+  "review_digest": "6dbacab488f379a3d2b00e4a234275744f28c4de9881f885249f4cc5916554e0"
 }

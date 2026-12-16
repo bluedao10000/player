@@ -6,7 +6,7 @@
   "work": "dark-summoner-on-air-2026",
   "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
   "locale": "en",
-  "source_hash": "ca628324607472f1c302bd54cdb8cd4b17b0c33b7e322370111e3fe3000d37e9",
+  "source_hash": "44bf2d5b620e466303506e2adca2d85fd0ef6796082b605cee88dff28ba81814",
   "review_status": "reviewed",
   "extras": {
     "/scenes/0/image_credit": {
@@ -44,11 +44,6 @@
   },
   "originals": [
     {
-      "path": "/chapters/0/title",
-      "source": "暗黑召唤师与顽固神官",
-      "lang": "zh-CN"
-    },
-    {
       "path": "/chapters/1/title",
       "source": "走不出去的房间",
       "lang": "zh-CN"
@@ -59,24 +54,9 @@
       "lang": "ja"
     },
     {
-      "path": "/chapters/3/title",
-      "source": "ダークサモナーと",
-      "lang": "ja"
-    },
-    {
-      "path": "/chapters/4/title",
-      "source": "ダークサモナーとエルフの過去",
-      "lang": "ja"
-    },
-    {
       "path": "/chapters/5/title",
       "source": "ダークサモナーと謎の復讐者",
       "lang": "ja"
-    },
-    {
-      "path": "/chapters/6/title",
-      "source": "黑暗召唤师与哥布圈公主",
-      "lang": "zh-CN"
     },
     {
       "path": "/chapters/7/title",
@@ -164,11 +144,6 @@
       "lang": "zh-CN"
     },
     {
-      "path": "/storylines/0/chapters/0/title",
-      "source": "暗黑召唤师与顽固神官",
-      "lang": "zh-CN"
-    },
-    {
       "path": "/storylines/0/title",
       "source": "药铺外的等候",
       "lang": "zh-CN"
@@ -189,19 +164,9 @@
       "lang": "zh-CN"
     },
     {
-      "path": "/storylines/3/chapters/0/title",
-      "source": "ダークサモナーと",
-      "lang": "ja"
-    },
-    {
       "path": "/storylines/3/title",
       "source": "罗尼冲向奥克巢穴救阿莫娜",
       "lang": "zh-CN"
-    },
-    {
-      "path": "/storylines/4/chapters/0/title",
-      "source": "ダークサモナーとエルフの過去",
-      "lang": "ja"
     },
     {
       "path": "/storylines/4/title",
@@ -216,11 +181,6 @@
     {
       "path": "/storylines/5/title",
       "source": "地下城中递出遗物",
-      "lang": "zh-CN"
-    },
-    {
-      "path": "/storylines/6/chapters/0/title",
-      "source": "黑暗召唤师与哥布圈公主",
       "lang": "zh-CN"
     },
     {
@@ -239,5 +199,5 @@
       "lang": "zh-CN"
     }
   ],
-  "review_digest": "d2efbfa370563938a755261a3873a6bb684494b44bb734ab202fbae48a6398c1"
+  "review_digest": "4244fe20989e48d83d1c09d5bae381f8d7889f050c2866ef8474666e82add1e0"
 }

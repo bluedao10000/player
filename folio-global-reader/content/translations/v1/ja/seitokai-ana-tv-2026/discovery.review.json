@@ -1,12 +1,12 @@
 {
   "schema": 1,
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
   "page": "discovery",
   "public_revision": 1,
   "revision_domain": "public",
-  "work": "seitokai-ana-tv-2026",
-  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
   "locale": "ja",
-  "source_hash": "f1ad54318d507a878a134c069ea1686c3abc61eb54ec3c9584bb64816e3de94c",
+  "source_hash": "65e352d2c7eb18eae5560962a4587c26eb2747a8d94dae0e2f930735bf10bbc4",
   "review_status": "reviewed",
   "extras": {
     "/scene/image_credit": {
@@ -41,6 +41,5 @@
       "lang": "ja"
     }
   ],
-  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://nama-anaru.com/",
-  "review_digest": "0aa91d8b1b01c1f37617605266675e000f16884bbc20ece5b5dea4a40273e4fb"
+  "review_digest": "622a48b1ca6fd1ef5072c637c1439f6728989dc1a41ac9eaed45d8893d7deb65"
 }
