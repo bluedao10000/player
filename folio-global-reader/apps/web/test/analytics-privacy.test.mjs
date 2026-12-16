@@ -105,3 +105,17 @@ test('localized analytics routes retain enumerated origin IDs without private su
   }
   assert.equal(analyticsPage('/xx/works'), undefined)
 })
+
+test('campaign and source are public labels with explicit precedence', async t => {
+  const { acquisition } = await analytics(t)
+  const read = (q, host = 'tieba.baidu.com') => acquisition(q, 'https://' + host, 'reader.example')
+  assert.deepEqual(read(''), { source: 'tieba', medium: 'social', campaign: '' })
+  assert.equal(read('', 'mp.weixin.qq.com').source, 'wechat')
+  assert.equal(read('', 'bbs.nga.cn').source, 'nga')
+  assert.equal(read('', 'badbaidu.com').source, 'referral')
+  assert.deepEqual(read('?utm_source=douyin&utm_campaign=%20Kusuriya-EP12', 'baidu.com'),
+    { source: 'douyin', medium: 'social', campaign: 'kusuriya-ep12' })
+  assert.equal(read('?utm_source=xiaohongshu').source, 'xiaohongshu')
+  for (const bad of ['12345678901', 'private-note', 'a%40mail.example', 'first-readers&utm_campaign=xhs-profile', crypto.randomUUID()])
+    assert.equal(read('?utm_campaign=' + bad).campaign, '')
+})

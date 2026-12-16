@@ -28,7 +28,7 @@ Umami 的服务端副本使用 /api/send，仅传固定站点、事件名、页�
 | anonymous_id、session_id | 首次记录事件时生成随机本机 UUID。标签页内 30 分钟无事件后新建会话；匿名跨设备无法判同。关闭或成功退出账户时清除本机统计标识，下一位使用者重新分配身份 |
 | user_id | 同源 HttpOnly 会话经服务端校验取得的内部账户 UUID。未登录为空。读数仅将同一匿名标识、同一会话内唯一已验证账户所对应的匿名事件归入该账户；同一会话出现多账户时，未登录事件保留匿名身份 |
 | page_type、content_id、work_id | 页面类别枚举；公开内容 slug 与作品版本 slug，二者组合标识内容，目录页留空。原创 /story 与 /character 使用 tidepost。work_id 在统计中为稳定路由 slug，关联知识库 UUID 时用公开作品映射 |
-| source、medium、campaign | 会话首触；认可的搜索、社交域名或来源标签，其余归 direct/referral。medium 允许 organic、social、referral、direct、email、cpc、paid、other；显式未知媒介归 other。campaign 仅允许 first-readers，其余留空。无 referrer 或隐私浏览会损失归因 |
+| source、medium、campaign | 会话首触；认可的搜索、社交域名或来源标签，其余归 direct/referral。medium 允许 organic、social、referral、direct、email、cpc、paid、other；显式未知媒介归 other。campaign 仅允许 first-readers、kusuriya-ep12、xhs-profile、roleplay-card、answer-card，其余留空。分享使用 folio 和 share。无 referrer 或隐私浏览会损失归因 |
 | device_type、environment、traffic_type | 按视口分 mobile / tablet / desktop。环境由 Gin 配置，分类为 production / test / development。流量按 internal、agent、crawler、reader 顺序识别。无需 Cookie 才能归入 reader |
 | milestone、consent_since | 进度仅 25/50/75，其余为 0。开始记录的时间用于避免给此前已创建的登录会话补记转化；不会向 Umami 转发 |
 

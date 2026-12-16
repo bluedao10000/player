@@ -122,6 +122,31 @@ test('pack landing forwards only a valid UUID and keeps guest attribution until 
   location.search = ''
   analytics.view('/')
   assert.deepEqual(analytics.packHeaders(), { 'X-Pack-Visit': pack + '/' + events[0].anonymous_id })
+  location.search = '?utm_source=folio&utm_medium=share&utm_campaign=roleplay-card&session=private'
+  analytics.view(location.pathname)
+  analytics.track('chat_reply')
+  analytics.track('chat_reply')
+  assert.equal(events.filter(e => e.event_name === 'share_landing').length, 1)
+  assert.equal(events.filter(e => e.event_name === 'share_first_turn').length, 1)
+  assert.equal(events.at(-1).source, events[0].source)
+  assert.ok(!JSON.stringify(events).includes('private'))
   analytics.choose(false)
+  const count = events.length
+  analytics.track('share_card_preview')
+  assert.equal(events.length, count)
   assert.deepEqual(analytics.packHeaders(), {})
+})
+
+test('campaign and source are public labels with explicit precedence', async () => {
+  const { acquisition } = await import('../src/features/analytics/events.ts')
+  const read = (q, host = 'tieba.baidu.com') => acquisition(q, 'https://' + host, 'reader.example')
+  assert.deepEqual(read(''), { source: 'tieba', medium: 'social', campaign: '' })
+  assert.equal(read('', 'mp.weixin.qq.com').source, 'wechat')
+  assert.equal(read('', 'bbs.nga.cn').source, 'nga')
+  assert.equal(read('', 'badbaidu.com').source, 'referral')
+  assert.deepEqual(read('?utm_source=douyin&utm_campaign=%20Kusuriya-EP12', 'baidu.com'),
+    { source: 'douyin', medium: 'social', campaign: 'kusuriya-ep12' })
+  assert.equal(read('?utm_source=xiaohongshu').source, 'xiaohongshu')
+  for (const bad of ['12345678901', 'private-note', 'a%40mail.example', 'first-readers&utm_campaign=xhs-profile', crypto.randomUUID()])
+    assert.equal(read('?utm_campaign=' + bad).campaign, '')
 })

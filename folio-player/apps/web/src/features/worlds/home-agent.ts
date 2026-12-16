@@ -46,6 +46,8 @@ function latestEpisodeImage(episode: LatestUpdate, page: HomeAgentData) {
 function homeAgentEntry(page: HomeAgentData, episode?: LatestUpdate) {
   if (episode) {
     return {
+      label: 'Folio 时光 · 映后剧情与角色对话',
+      description: publicEpisodeHook(episode.hook) ?? '看完这一集，挑一幕意难平的剧情，找当时的角色聊聊。',
       heading: episode.workName,
       accent: `第 ${episode.episode} 集`,
       episode,
@@ -105,6 +107,11 @@ function homeFeature(page: HomeAgentData, { latest, featuredRevision }: HomeUpda
     action: teaser ? '查看本集' : '进入作品',
     companions: page.featured.filter(item => item.slug !== work.slug).slice(0, 2),
   }
+}
+
+export function titleSize(heading: string) {
+  const length = Array.from(heading).length
+  return length > 18 ? 'long' : length > 12 ? 'compact' : undefined
 }
 
 export function homeDiscovery(page: HomeAgentData, updates: HomeUpdates) {

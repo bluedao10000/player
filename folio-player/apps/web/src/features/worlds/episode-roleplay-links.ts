@@ -1,3 +1,5 @@
+import { siteOrigin } from '../../site'
+
 export type EpisodeRoleplayTarget =
   | { kind: 'episode'; revision?: number }
   | { kind: 'character'; revision: number; character: string }
@@ -42,5 +44,5 @@ export function roleplayChapterHref(work: string, chapter: string) {
 export function sharedRoleplayHref(work: string, chapter: string, revision: number | undefined, scene: string, character: string | undefined) {
   if (!roleplaySlug(work) || !roleplaySlug(chapter) || !roleplaySlug(scene) || !roleplaySlug(character) ||
       revision === undefined || !Number.isSafeInteger(revision) || revision < 1) return undefined
-  return 'https://www.codeiy.com' + episodeRoleplayHref(roleplayChapterHref(work, chapter), { kind: 'scene', revision, scene, character })
+  return siteOrigin + episodeRoleplayHref(roleplayChapterHref(work, chapter), { kind: 'scene', revision, scene, character })
 }

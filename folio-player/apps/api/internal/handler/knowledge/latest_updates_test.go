@@ -159,3 +159,43 @@ func TestExplicitCatalogLatest(t *testing.T) {
 		t.Fatalf("remote failure must not enable catalog: %d", out.Code)
 	}
 }
+
+func TestWebHomePinBeyondLimit(t *testing.T) {
+	t.Setenv("HOME_FEATURED_WORKS", "unknown, pilot pilot other")
+	t.Setenv("HOME_FEATURED_UNTIL", "2099-01-01T00:00:00Z")
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest("GET", "/?region=cn&home=1", nil)
+	item := func(w string) latestUpdate {
+		return latestUpdate{Work: w, Chapter: "ep", WorkName: w, Episode: 1, Revision: 1, Status: "aired", Href: "/work/" + w + "/chapter/ep", AvailableAt: time.Now(), AiredAt: time.Now().Add(-time.Hour)}
+	}
+	feed := latestFeed{}
+	for i := range 12 {
+		feed.Items = append(feed.Items, item(fmt.Sprintf("natural-%d", i)))
+	}
+	lookup := func(pins []string) latestFeed {
+		if strings.Join(pins, ",") != "unknown,pilot,other" {
+			t.Fatal(pins)
+		}
+		bad := item("unknown")
+		bad.Status = "scheduled"
+		return latestFeed{Items: []latestUpdate{item("other"), bad, item("pilot")}}
+	}
+	out := visibleLatestUpdates(homeFeed(c, feed, nil, nil, lookup), nil, nil).Items
+	if len(out) != 12 || out[0].Work != "pilot" || out[1].Work != "natural-0" || out[11].Work != "natural-10" {
+		t.Fatal(out)
+	}
+	none := func([]string) latestFeed { t.Fatal("unexpected lookup"); return latestFeed{} }
+	if homeFeed(c, feed, map[string]bool{"natural-0": true}, nil, none).Items[0].Work != "natural-0" {
+		t.Fatal("pilot restriction")
+	}
+	t.Setenv("HOME_FEATURED_UNTIL", "2001-01-01T00:00:00Z")
+	if homeFeed(c, feed, nil, nil, none).Items[0].Work != "natural-0" {
+		t.Fatal("expired")
+	}
+	t.Setenv("HOME_FEATURED_UNTIL", "")
+	c, _ = gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest("GET", "/?region=cn", nil)
+	if homeFeed(c, feed, nil, nil, none).Items[0].Work != "natural-0" {
+		t.Fatal("iOS changed")
+	}
+}

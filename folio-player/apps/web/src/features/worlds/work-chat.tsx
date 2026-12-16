@@ -361,7 +361,8 @@ export function WorkChat({
                   {turn.status !== 'running' &&
                     <LocalCitations chapters={orderedChapters} scenes={world.scenes} turn={turn} linkTo={linkTo}
                       share={<AnswerShare work={work.title} chapter={chapterLabel(work, orderedChapters.find(item => item.slug === turn.chapter) ?? { label: '' })}
-                        title={tabTitle} excerpt={shareExcerpt(turn.answer)} sources={turn.cards?.length ?? 0}/>} regenerate={locked ? undefined : () => retry(turn)} onInspect={trigger => inspectTurn(turn, trigger)}/>}
+                        sharePath={work.href + (turn.chapter ? '/chapter/' + turn.chapter : '')}
+                        question={turn.question} excerpt={shareExcerpt(turn.answer)}/>} regenerate={locked ? undefined : () => retry(turn)} onInspect={trigger => inspectTurn(turn, trigger)}/>}
                   {followUps.length > 0 && turn.id === lastAnswer?.id && (
                     <nav className="wc-follow" aria-label="接着聊">
                       <small>接着聊</small>

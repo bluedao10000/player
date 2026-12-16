@@ -40,7 +40,7 @@ var uuid4 = regexp.MustCompile("^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9
 var publicSlug = regexp.MustCompile("^[a-z0-9]+(-[a-z0-9]+)*$")
 var crawler = regexp.MustCompile("(?i)bot|spider|crawler|slurp|bingpreview|facebookexternalhit")
 var automation = regexp.MustCompile("(?i)headless|playwright|puppeteer|codex|lighthouse|selenium|curl/|python-requests")
-var sources = []string{"baidu", "bing", "google", "bilibili", "xiaohongshu", "zhihu", "referral", "direct"}
+var sources = []string{"baidu", "bing", "google", "bilibili", "xiaohongshu", "zhihu", "douyin", "weibo", "tieba", "nga", "douban", "wechat", "qq", "kuaishou", "x", "reddit", "folio", "referral", "direct"}
 
 func traffic(e visitEvent, ua string) string {
 	switch {
@@ -58,7 +58,7 @@ func (e visitEvent) valid() bool {
 	if !uuid4.MatchString(e.ID) || !uuid4.MatchString(e.Anonymous) || !uuid4.MatchString(e.Session) || e.Consent.IsZero() || e.Consent.After(time.Now().Add(time.Minute)) {
 		return false
 	}
-	if !slices.Contains(sources, e.Source) || !slices.Contains([]string{"organic", "social", "referral", "direct", "paid", "cpc", "email", "other"}, e.Medium) || !slices.Contains([]string{"", "first-readers"}, e.Campaign) || !slices.Contains([]string{"mobile", "desktop", "tablet"}, e.Device) {
+	if !slices.Contains(sources, e.Source) || !slices.Contains([]string{"organic", "social", "referral", "direct", "paid", "cpc", "email", "share", "other"}, e.Medium) || !slices.Contains([]string{"", "first-readers", "kusuriya-ep12", "xhs-profile", "roleplay-card", "answer-card"}, e.Campaign) || !slices.Contains([]string{"mobile", "desktop", "tablet"}, e.Device) {
 		return false
 	}
 	detail := slices.Contains([]string{"work", "character", "chapter", "scene"}, e.Page)
@@ -81,6 +81,10 @@ func (e visitEvent) valid() bool {
 		return false
 	}
 	switch e.Name {
+	case "hero_impression", "hero_chat_click":
+		return e.Page == "chapter"
+	case "chat_reply", "share_landing", "share_first_turn", "share_card_preview", "share_card_save", "share_card_share", "guest_trial_exhausted", "community_click":
+		return true
 	case "page_view", "return_visit":
 		return true
 	case "work_view", "character_view", "chapter_view", "scene_view":

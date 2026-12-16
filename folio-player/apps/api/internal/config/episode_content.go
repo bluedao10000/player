@@ -3,8 +3,10 @@ package config
 import (
 	"net/url"
 	"os"
+	"regexp"
 	"strconv"
 	"strings"
+	"time"
 )
 
 func WeeklyEnabled() bool { return episodeFeatureEnabled("WEEKLY_ENABLED") }
@@ -61,4 +63,27 @@ func episodeContentOrigin(name string) *url.URL {
 	}
 	origin.Path = ""
 	return origin
+}
+
+var homeSlug = regexp.MustCompile("^[a-z0-9]+(-[a-z0-9]+)*$")
+
+func HomeFeaturedWorks() []string {
+	if raw := strings.TrimSpace(os.Getenv("HOME_FEATURED_UNTIL")); raw != "" {
+		until, err := time.Parse(time.RFC3339, raw)
+		if err != nil || !time.Now().Before(until) {
+			return nil
+		}
+	}
+	var result []string
+	seen := map[string]bool{}
+	for work := range strings.FieldsSeq(strings.ReplaceAll(os.Getenv("HOME_FEATURED_WORKS"), ",", " ")) {
+		if len(work) <= 128 && homeSlug.MatchString(work) && !seen[work] {
+			result = append(result, work)
+			seen[work] = true
+			if len(result) == 12 {
+				break
+			}
+		}
+	}
+	return result
 }

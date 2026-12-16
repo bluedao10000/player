@@ -307,3 +307,19 @@
   .folio-companions small { font-size: 10px; }
   .folio-companions strong { font-size: 19px; }
 }
+
+.folio-agent[data-size] h1 {
+  line-height: 1.22;
+  letter-spacing: -.02em;
+  text-wrap: pretty;
+}
+.folio-agent[data-size="compact"] h1 { font-size: clamp(30px, 4.2vw, 54px); }
+.folio-agent[data-size="long"] h1 { font-size: clamp(24px, 3.2vw, 40px); }
+.folio-agent[data-latest] .folio-agent-copy { max-width: min(50vw, 38rem); }
+.folio-agent[data-latest] .folio-agent-description { text-wrap: pretty; overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  .folio-agent[data-latest] .folio-agent-copy { max-width: 100%; }
+  .folio-agent[data-size="compact"] h1 { font-size: clamp(26px, 8vw, 40px); }
+  .folio-agent[data-size="long"] h1 { font-size: clamp(22px, 6.8vw, 32px); }
+  .folio-agent[data-latest] .folio-agent-label { letter-spacing: .04em; }
+}

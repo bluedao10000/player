@@ -1,3 +1,4 @@
+import { CommunityLink } from './community'
 import { ViewportImage } from '../../lib/viewport-image'
 import { ReadingStatistics } from '../analytics/preferences'
 import { storyImage } from '../../lib/images'
@@ -99,6 +100,7 @@ export function Layout({
                   {label}
                 </a>
               ))}
+              <CommunityLink/>
             </nav>
             {import.meta.env.VITE_FOLIO_ANALYTICS === '1' && (
               <ReadingStatistics />

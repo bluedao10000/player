@@ -28,7 +28,7 @@ test('only episode scene shares and the registered WeChat path open the app', as
   t.after(() => vite.close())
   const { appleAppSiteAssociation, associationPaths } = await vite.ssrLoadModule('/src/features/legal/mobile-public.server.ts')
   const { sharedRoleplayHref } = await vite.ssrLoadModule('/src/features/worlds/episode-roleplay-links.ts')
-  const origin = 'https://www.codeiy.com'
+  const origin = 'https://www.folio.example'
   const env = { FOLIO_APPLE_TEAM_ID: 'ABCDE12345', WECHAT_IOS_UNIVERSAL_LINK: origin + '/' }
   const prior = Object.fromEntries(Object.keys(env).map(key => [key, process.env[key]]))
   t.after(() => {

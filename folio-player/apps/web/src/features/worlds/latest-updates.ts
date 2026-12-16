@@ -47,11 +47,11 @@ function parseLatestUpdates(input: unknown): LatestUpdate[] | null {
   return [...updates.values()]
 }
 
-export async function latestUpdates(signal?: AbortSignal) {
+export async function latestUpdates(signal?: AbortSignal, home = false) {
   try {
     const origin = typeof window === 'undefined' ? serverKnowledgeApiUrl() : window.location.origin
     const deadline = AbortSignal.timeout(2500)
-    const response = await fetch(new URL(path, origin), {
+    const response = await fetch(new URL(home ? path + '&home=1' : path, origin), {
       cache: 'no-cache', redirect: 'error', signal: signal ? AbortSignal.any([signal, deadline]) : deadline,
     })
     if (!response.ok) {

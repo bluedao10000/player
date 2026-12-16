@@ -21,7 +21,7 @@ test('chapter links distinguish legacy, character and exact scene scopes', () =>
   assert.deepEqual(parse('roleplay=1&latestRevision=7&roleScene=gate&roleCharacter=yuki'),
     { kind: 'scene', revision: 7, scene: 'gate', character: 'yuki' })
   assert.equal(sharedRoleplayHref('tidepost', 'last-ferry', 7, 'gate', 'yuki'),
-    'https://www.codeiy.com/work/tidepost/chapter/last-ferry?roleplay=1&latestRevision=7&roleScene=gate&roleCharacter=yuki#episode-roleplay')
+    'https://www.folio.example/work/tidepost/chapter/last-ferry?roleplay=1&latestRevision=7&roleScene=gate&roleCharacter=yuki#episode-roleplay')
   assert.equal(sharedRoleplayHref('tidepost', 'last-ferry', 7, 'gate', undefined), undefined)
   for (const query of [
     'roleplay=1&latestRevision=7&roleScene=gate',

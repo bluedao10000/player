@@ -38,7 +38,7 @@ export function appleAppSiteAssociation(requestURL: URL) {
   const wechatPath = universalLink?.protocol === 'https:' && universalLink.host === requestURL.host &&
     !universalLink.username && !universalLink.password && !universalLink.search && !universalLink.hash &&
     /^\/(?:[A-Za-z0-9_-]+\/)*$/.test(universalLink.pathname) ? universalLink.pathname : undefined
-  const roleplayHost = requestURL.host === 'www.codeiy.com'
+  const roleplayHost = requestURL.origin === (process.env.READER_PUBLIC_ORIGIN || 'https://www.folio.example')
   if (!team || !/^[A-Z0-9]{10}$/.test(team) || (!wechatPath && !roleplayHost)) {
     return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } })
   }

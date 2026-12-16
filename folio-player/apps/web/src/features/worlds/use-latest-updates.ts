@@ -25,7 +25,7 @@ export function useLatestUpdates(page: Awaited<ReturnType<typeof discoverHome>>)
       lastAttempt = now
       pending = true
       try {
-        const latest = await latestUpdates(controller.signal)
+        const latest = await latestUpdates(controller.signal, true)
         if (controller.signal.aborted || latest === null) return
         const revision = await homeFeaturedRevision(featuredChapter, latest, controller.signal)
         if (controller.signal.aborted) return

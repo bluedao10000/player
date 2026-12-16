@@ -1,3 +1,8 @@
+import { siteOrigin } from '../../site'
+import { ReadingStatistics } from '../analytics/preferences'
+import { AnswerShare, shareExcerpt } from './answer-share'
+import { track } from '../analytics/events'
+import { CommunityLink } from '../post/community'
 import { Speaker } from './conversation'
 import { explorationSessionId } from '@anime/shared/exploration'
 import type { CharacterCard } from '@anime/shared/knowledge'
@@ -457,10 +462,11 @@ function ShareScene({ href }: { href: string }) {
   </div>
 }
 
-function SceneChat({ current, scene, copy, busy, onBack, onTurn, placement, draftText, notice, onDraftChange, shareHref, backLabel, backHref, previous }: {
+function SceneChat({ card, current, scene, copy, busy, onBack, onTurn, placement, draftText, notice, onDraftChange, shareHref, backLabel, backHref, previous }: {
   draftText?: string
   onDraftChange: (text: string) => void
   notice?: ReactNode
+  card?: { work: string; chapter: string }
   shareHref?: string
   backLabel?: string
   backHref?: string
@@ -521,6 +527,9 @@ function SceneChat({ current, scene, copy, busy, onBack, onTurn, placement, draf
         {item.answer && <>
           <Speaker name={name} mode={copy.roleMode}/>
           <p lang={item.locale} className="wc-roleplay-text">{item.answer}</p>
+          {card && shareHref && item.mode === 'acting' && !current?.revisionChanged && (!item.locale || item.locale === 'zh') &&
+            <AnswerShare {...card} speaker={name} question={item.text} excerpt={shareExcerpt(item.answer)}
+              sharePath={shareHref.slice(siteOrigin.length)}/>}
         </>}
       </div>)}
     </div>
@@ -625,6 +634,7 @@ function EpisodeRoleplayPanel({ work, chapter, chapterHref, invitation, path, re
   const retries = useRef<{ key: string; id: string }>(undefined)
   const pending = useRef(false)
   const [draft, setDraft] = useState<Draft>()
+  const [exhausted, setExhausted] = useState(false)
   const [trialMessage, setTrialMessage] = useState('')
   const [available, setAvailable] = useState<Status>()
   const [workContext, setWorkContext] = useState<RoleplayWorkContext>()
@@ -819,7 +829,11 @@ function EpisodeRoleplayPanel({ work, chapter, chapterHref, invitation, path, re
       retries.current = undefined
       return true
     } catch (err) {
-      if (isGuestTrialError(err)) setTrialMessage(err.message)
+      if (isGuestTrialError(err)) {
+        setExhausted(err.code === 'guest_trial_exhausted')
+        if (err.code === 'guest_trial_exhausted') track('guest_trial_exhausted')
+        setTrialMessage(err.message)
+      }
       else if (err instanceof ReaderRequestError && err.status === 401) onSignIn()
       else if (err instanceof ReaderRequestError && err.code === 'confirm_again') setError(copy.confirmAgain)
       else if (revisionError(err) || (err instanceof ReaderRequestError && (err.status === 404 || err.code === 'watch_required'))) {
@@ -927,6 +941,7 @@ function EpisodeRoleplayPanel({ work, chapter, chapterHref, invitation, path, re
       }
     }, result => {
       if (action === 'speak') {
+        if (result.state.turns.at(-1)?.answer) track('chat_reply')
         setDraft({ id: result.id, text: '' })
         setTrialMessage('')
         storedDraft.current = false
@@ -988,7 +1003,8 @@ function EpisodeRoleplayPanel({ work, chapter, chapterHref, invitation, path, re
   const shareHref = scene && sharedRoleplayHref(work, chapter, current?.revision ?? data?.revision, scene.id, scene.character)
   const notice = (trialMessage || signIn) && <div className="chat-notice" role="status">
     {trialMessage && <span>{trialMessage}</span>}
-    <span className="chat-notice-actions"><a href={loginHref()}>{scene || trialMessage ? copy.loginContinue : copy.login}</a></span>
+    <span className="chat-notice-actions"><a href={loginHref()}>{scene || trialMessage ? copy.loginContinue : copy.login}</a>
+      {locale === 'zh' && exhausted && trialMessage && !accountId && <CommunityLink trial/>}</span>
   </div>
   const disabled = busy || reading || signIn
   const canConfirm = available.status === 'aired' && !watched && !reading && accountReady && !signIn && !trialMessage
@@ -1026,6 +1042,7 @@ function EpisodeRoleplayPanel({ work, chapter, chapterHref, invitation, path, re
       {!scene && notice}
       {scene && composerKey ? <SceneChat onBack={back} key={composerKey} current={current} scene={scene}
         draftText={draft?.id === composerKey ? draft?.text : !current && invited ? invitation?.prompt || undefined : undefined}
+        card={locale === 'zh' ? { work: publicTitle || scene.label, chapter: '第 ' + available.episode + ' 集' } : undefined}
         shareHref={shareHref} notice={notice} backHref={directBack}
         backLabel={directBack ? (hasOtherScenes ? copy.episodeScenes : copy.readEpisode) :
           currentEntries.length === 1 ? copy.backEpisode : undefined}
@@ -1099,5 +1116,6 @@ export function EpisodeRoleplayPage({ work, chapter, chapterHref, locale = 'zh',
 }) {
   return <main className="episode-roleplay-page">
     <EpisodeRoleplay work={work} chapter={chapter} chapterHref={chapterHref} locale={locale} loginPath={loginPath} target={target} isolated />
+    {import.meta.env.VITE_FOLIO_ANALYTICS === '1' && <ReadingStatistics/>}
   </main>
 }

@@ -92,6 +92,7 @@ function ExplorationPanel({
   const isWorkPage = Boolean(overview)
   const [guestId, setGuestId] = useState(() => !accountId && requestedSession ? cachedGuestId() : undefined)
   const readerId = accountPending || accountError ? undefined : accountId ?? guestId
+  const [exhausted, setExhausted] = useState(false)
   const [trialMessage, setTrialMessage] = useState('')
   const path = 'exploration/' + work.slug
   const chapterSlug = chapter?.slug ?? ''
@@ -124,8 +125,10 @@ function ExplorationPanel({
   const measured=useRef('')
   useEffect(()=>{
     const done=turns.find(t=>t.id===submittedTurn.current&&t.status==='completed')
-    if(!done?.chapter || measured.current===done.id)return
+    if(!done || measured.current===done.id)return
     measured.current=done.id
+    track('chat_reply')
+    if (!done.chapter) return
     const n=turns.filter(t=>t.chapter===done.chapter&&t.status==='completed').length
     if(n===1||n===2)track(n===1?'edition_turn1':'edition_turn2',work.href+'/chapter/'+done.chapter)
   },[turns,work.href])
@@ -421,6 +424,8 @@ function ExplorationPanel({
       if (isGuestTrialError(err) && 'question' in body) {
         updateDraft(displayQuestion(body.question))
         setAttempt(undefined)
+        setExhausted(err.code === 'guest_trial_exhausted')
+        if (err.code === 'guest_trial_exhausted') track('guest_trial_exhausted')
         setTrialMessage(err.message)
         return
       }
@@ -551,6 +556,7 @@ function ExplorationPanel({
     creditsExhausted: Boolean(error) && creditsExhausted,
     mode: missingSession ? 'unavailable' : running ? 'running' : attempt ? (error && !busy ? 'retry' : 'sending') : loading || busy ? 'unavailable' : 'ready',
     loginHref: !accountId && (missingSession || trialMessage) ? loginHref() : undefined,
+    trialExhausted: exhausted && !accountId && !missingSession && Boolean(trialMessage),
     recoveryHref: missingSession ? freshHref() : undefined,
     error: missingSession ? '这段对话暂时打不开。' : trialMessage || error || connectionIssue || (accountError ? '账户暂时没连上。' : ''),
     retrySend: () => attempt && void mutate('', attempt),

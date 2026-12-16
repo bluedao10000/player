@@ -1,3 +1,4 @@
+import { CommunityLink } from '../post/community'
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react'
 import type { CharacterCard } from '@anime/shared/knowledge'
 import { CharacterAvatar } from './character-avatar'
@@ -16,6 +17,7 @@ export type ComposerControls = {
   error: string
   creditsExhausted?: boolean
   loginHref?: string
+  trialExhausted?: boolean
   recoveryHref?: string
   retrySend: () => void
   edit: () => void
@@ -263,6 +265,7 @@ export function ChatComposer({ controls, send, label, placeholder, compactPlaceh
             <span>{error}</span>
             <span className="chat-notice-actions">
               {controls.loginHref && <a href={controls.loginHref}>登录继续聊</a>}
+              {controls.loginHref && controls.trialExhausted && <CommunityLink trial/>}
               {controls.recoveryHref ? <a href={controls.recoveryHref}>回到剧情问答</a> : controls.loginHref ? null : controls.creditsExhausted ? <a href="/me#membership">升级账号</a> : mode === 'retry' ? (
                 <>
                   <button type="button" onClick={retrySend}>重新发送</button>

@@ -61,7 +61,7 @@ function recentEditions(works: DiscoveryWork[]) {
   return [...works].sort((a, b) => year(b) - year(a))
 }
 export const discoverHome = async () => {
-  const [{ items }, weekly, latest] = await Promise.all([discoveryCatalog(), weeklyUpdates('cn'), latestUpdates()])
+  const [{ items }, weekly, latest] = await Promise.all([discoveryCatalog(), weeklyUpdates('cn'), latestUpdates(undefined, true)])
   const latestFetchedAt = Date.now()
   const ordered = recentEditions(items)
   const lead = ordered[0]

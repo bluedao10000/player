@@ -207,3 +207,11 @@
   .wc-citation-preview { inset: auto 0 0; width: 100%; max-width: 100%; padding-bottom: max(20px, env(safe-area-inset-bottom)); border-radius: var(--r-window) var(--r-window) 0 0; }
   .wc-citation-preview::backdrop { background: rgb(0 0 0 / .55); }
 }
+
+.wc-share-edit { display: grid; gap: 8px; }
+.wc-share-edit small { color: var(--muted); }
+.wc-share-edit textarea, .wc-share-edit > input {
+  display: block; box-sizing: border-box; width: 100%; padding: 8px;
+  font: inherit; color: var(--text); background: var(--raised); border: 1px solid var(--dim); border-radius: 8px;
+}
+.chat-notice-actions .community-link { color: var(--muted); font-size: .85em; background: transparent; border-color: transparent; }

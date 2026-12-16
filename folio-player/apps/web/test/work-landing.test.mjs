@@ -246,6 +246,8 @@ test('the domestic home keeps recent and featured chat links bound to the advert
     assert.ok(html.indexOf(hero) < html.indexOf(shelf) && html.indexOf(shelf) < html.indexOf(featured) && html.indexOf(featured) < html.indexOf(weekly))
     assert.match(hero, /id="home-agent-heading"><a [^>]+>末班站台<span>第 10 集<\/span>/)
     assert.ok(hero.includes(`href="${recommendation.href}"`))
+    assert.match(hero, /映后剧情与角色对话/)
+    assert.match(hero, /看完这一集，挑一幕/)
     assert.ok(hero.includes(recommendation.image))
     if (staticPage) {
       assert.ok(hero.includes(href(recommendation.href, 42)))
@@ -279,7 +281,18 @@ test('the domestic home keeps recent and featured chat links bound to the advert
   assert.match(section(initialReact, 'featured-heading'), /class="folio-art"[^>]+loading="lazy"[^>]+data-artwork-state="primary"/)
   assert.deepEqual(statusRequests, [pharmacyEpisode.slug, pharmacyEpisode.slug])
 
+  const { titleSize } = await vite.ssrLoadModule('/src/features/worlds/home-agent.ts')
+  assert.deepEqual([12, 13, 18, 19].map(n => titleSize('光'.repeat(n))), [undefined, 'compact', 'compact', 'long'])
   const originalLatest = latest
+  latest = [{ ...recommendation, workName: '光'.repeat(21), hook: '为什么没赶上车？' }, second,
+    { ...pharmacyEpisode, ...available, work: pharmacy.slug, workName: pharmacy.title,
+      chapter: pharmacyEpisode.slug, status: 'aired', revision: 63 }]
+  for (const html of await renderHome()) {
+    const hero = section(html, 'home-agent-heading')
+    assert.match(hero, /data-size="long"/)
+    assert.match(hero, /为什么没赶上车？/)
+  }
+  latest = originalLatest
   const newHook = '猫猫为什么没有把纸条交出去？'
   latest = [...latest, { ...pharmacyEpisode, ...available, work: pharmacy.slug, workName: pharmacy.title,
     chapter: pharmacyEpisode.slug, status: 'aired', revision: 63, hook: newHook }]

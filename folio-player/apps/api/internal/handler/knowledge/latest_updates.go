@@ -95,7 +95,14 @@ func latestUpdatesRelay(db *pgxpool.Pool, verify CatalogVerifier) gin.HandlerFun
 					slices.SortStableFunc(feed.Items, func(a, b latestUpdate) int { return b.AvailableAt.Compare(a.AvailableAt) })
 				}
 			}
-			serveLatest(c, feed, works, episodes)
+			serveLatest(c, homeFeed(c, feed, works, episodes, func(pins []string) latestFeed {
+				var extra latestFeed
+				if config.OpsChapterOrigin() != nil && strings.TrimSpace(os.Getenv("CONTENT_ROLEPLAY_TOKEN")) != "" {
+					query := url.Values{"region": {"cn"}, "pilotWork": pins}
+					_ = json.Unmarshal(opsRead(ctx, "latest-updates?"+query.Encode()), &extra)
+				}
+				return extra
+			}), works, episodes)
 			return
 		}
 		if !enabled {
@@ -104,30 +111,82 @@ func latestUpdatesRelay(db *pgxpool.Pool, verify CatalogVerifier) gin.HandlerFun
 		}
 		ctx, cancel := readContext(c)
 		defer cancel()
-		// GET also handles HEAD so its validator corresponds to the exact same items.
-		request, err := http.NewRequestWithContext(ctx, http.MethodGet, upstream, nil)
-		if err != nil {
+		feed, ok := fetchLatest(ctx, upstream)
+		if !ok {
 			unavailable()
 			return
 		}
-		request.Header.Set("Accept", "application/json")
-		request.Header.Set("Cache-Control", "no-cache")
-		response, err := latestHTTP.Do(request)
-		if err != nil {
-			unavailable()
-			return
-		}
-		defer response.Body.Close()
-		const maxBody = 64 << 10
-		var feed latestFeed
-		body, err := io.ReadAll(io.LimitReader(response.Body, maxBody+1))
-		if response.StatusCode != http.StatusOK || err != nil || len(body) > maxBody ||
-			json.Unmarshal(body, &feed) != nil || feed.Items == nil {
-			unavailable()
-			return
-		}
-		serveLatest(c, feed, works, episodes)
+		serveLatest(c, homeFeed(c, feed, works, episodes, func(pins []string) latestFeed {
+			u, _ := url.Parse(upstream)
+			q := u.Query()
+			q["pilotWork"] = pins
+			u.RawQuery = q.Encode()
+			extra, _ := fetchLatest(ctx, u.String())
+			return extra
+		}), works, episodes)
 	}
+}
+
+// A separate filtered read can recover candidates outside the upstream top 12.
+// Preserve the natural feed and its validator for iOS and all non-home callers.
+func homeFeed(c *gin.Context, feed latestFeed, works, episodes map[string]bool, lookup func([]string) latestFeed) latestFeed {
+	if c.Query("home") != "1" {
+		return feed
+	}
+	pins := config.HomeFeaturedWorks()
+	if len(pins) == 0 {
+		return feed
+	}
+	visible := visibleLatestUpdates(feed, works, episodes)
+	byWork := map[string]latestUpdate{}
+	for _, item := range visible.Items {
+		byWork[item.Work] = item
+	}
+	var missing []string
+	for _, work := range pins {
+		if _, ok := byWork[work]; ok {
+			break
+		}
+		if len(works) == 0 || works[work] {
+			missing = append(missing, work)
+		}
+	}
+	if len(missing) > 0 {
+		for _, item := range visibleLatestUpdates(lookup(missing), works, episodes).Items {
+			if slices.Contains(missing, item.Work) {
+				byWork[item.Work] = item
+			}
+		}
+	}
+	for _, work := range pins {
+		if item, ok := byWork[work]; ok {
+			return latestFeed{Items: append([]latestUpdate{item}, visible.Items...)}
+		}
+	}
+	return visible
+}
+
+func fetchLatest(ctx context.Context, upstream string) (latestFeed, bool) {
+	// GET also handles HEAD so its validator corresponds to the exact same items.
+	request, err := http.NewRequestWithContext(ctx, http.MethodGet, upstream, nil)
+	if err != nil {
+		return latestFeed{}, false
+	}
+	request.Header.Set("Accept", "application/json")
+	request.Header.Set("Cache-Control", "no-cache")
+	response, err := latestHTTP.Do(request)
+	if err != nil {
+		return latestFeed{}, false
+	}
+	defer response.Body.Close()
+	const maxBody = 64 << 10
+	var feed latestFeed
+	body, err := io.ReadAll(io.LimitReader(response.Body, maxBody+1))
+	if response.StatusCode != http.StatusOK || err != nil || len(body) > maxBody ||
+		json.Unmarshal(body, &feed) != nil || feed.Items == nil {
+		return latestFeed{}, false
+	}
+	return feed, true
 }
 
 func serveLatest(c *gin.Context, feed latestFeed, works, episodes map[string]bool) {

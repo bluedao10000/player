@@ -128,3 +128,31 @@ func TestAnalyticsPurchases(t *testing.T) {
 		t.Fatalf("count %d total %v", n, amount)
 	}
 }
+
+func TestAcquisitionContract(t *testing.T) {
+	e := visitEvent{ID: eventID(), Anonymous: eventID(), Session: eventID(), Consent: time.Now(), Device: "mobile", Name: "chapter_view", Page: "chapter", Work: "example", Content: "pilot", Medium: "social", Campaign: "kusuriya-ep12"}
+	for _, src := range []string{"tieba", "nga", "douyin", "xiaohongshu", "wechat", "reddit", "qq", "x", "weibo", "douban", "kuaishou", "folio"} {
+		e.Source = src
+		if !e.valid() {
+			t.Fatal(src)
+		}
+	}
+	e.Medium = "share"
+	e.Campaign = "roleplay-card"
+	if !e.valid() {
+		t.Fatal("share")
+	}
+	for _, bad := range []string{eventID(), "12345678901", "hello there", "unknown-name", "a@example.com"} {
+		e.Campaign = bad
+		if e.valid() {
+			t.Fatal("unregistered campaign")
+		}
+	}
+	e.Campaign = "answer-card"
+	for _, name := range []string{"hero_impression", "hero_chat_click", "share_landing", "chat_reply", "share_first_turn", "guest_trial_exhausted", "community_click", "share_card_share", "share_card_save", "share_card_preview"} {
+		e.Name = name
+		if !e.valid() {
+			t.Fatal(name)
+		}
+	}
+}

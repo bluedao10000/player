@@ -74,64 +74,46 @@ export function analyticsPage(path: string) {
   )
     return { page_type: root || 'home', work_id: '', content_id: '' }
 }
-function acquisition() {
-  const params = new URLSearchParams(location.search)
-  const sources = [
-    'baidu',
-    'google',
-    'bing',
-    'xiaohongshu',
-    'zhihu',
-    'bilibili',
-  ]
-  const utm = params.get('utm_source') || ''
-  const host = document.referrer ? new URL(document.referrer).hostname : ''
-  const domains = [
-    'baidu.com',
-    'google.com',
-    'bing.com',
-    'xiaohongshu.com',
-    'zhihu.com',
-    'bilibili.com',
-  ]
-  const index = domains.findIndex(
-    (domain) => host === domain || host.endsWith('.' + domain),
-  )
-  const source = sources.includes(utm)
-    ? utm
-    : index >= 0
-      ? sources[index]
-      : host && host !== location.hostname
-        ? 'referral'
-        : 'direct'
-  const tagged = params.get('utm_medium')
-  let medium =
-    index < 0
-      ? source === 'direct'
-        ? 'direct'
-        : 'referral'
-      : index < 3
-        ? 'organic'
-        : 'social'
-  if (utm && index < 0)
-    medium = sources.slice(3).includes(utm) ? 'social' : 'other'
-  if (tagged)
-    medium = [
-      'organic',
-      'social',
-      'referral',
-      'email',
-      'cpc',
-      'paid',
-      'direct',
-    ].includes(tagged)
-      ? tagged
-      : 'other'
+const channels: [string, string, ...string[]][] = [
+  ['tieba', 'social', 'tieba.baidu.com'],
+  ['baidu', 'organic', 'baidu.com'],
+  ['google', 'organic', 'google.com'],
+  ['bing', 'organic', 'bing.com'],
+  ['xiaohongshu', 'social', 'xiaohongshu.com', 'xhslink.com'],
+  ['zhihu', 'social', 'zhihu.com'],
+  ['bilibili', 'social', 'bilibili.com', 'b23.tv'],
+  ['douyin', 'social', 'douyin.com'],
+  ['weibo', 'social', 'weibo.com', 'weibo.cn'],
+  ['nga', 'social', 'nga.cn', 'ngabbs.com'],
+  ['douban', 'social', 'douban.com'],
+  ['wechat', 'social', 'weixin.qq.com'],
+  ['qq', 'social', 'qq.com'],
+  ['kuaishou', 'social', 'kuaishou.com'],
+  ['x', 'social', 'x.com', 't.co'],
+  ['reddit', 'social', 'reddit.com'],
+  ['folio', 'share'],
+]
+const campaigns = ['first-readers', 'kusuriya-ep12', 'xhs-profile', 'answer-card', 'roleplay-card']
+const media = ['organic', 'social', 'referral', 'email', 'cpc', 'paid', 'direct', 'share']
+
+export function acquisition(search = location.search, referrer = document.referrer, own = location.hostname) {
+  const params = new URLSearchParams(search)
+  const single = (key: string) => {
+    const values = params.getAll(key)
+    return values.length === 1 ? values[0].trim().toLowerCase() : ''
+  }
+  let host = ''
+  try { if (referrer) host = new URL(referrer).hostname } catch { /* No usable referrer */ }
+  const explicit = channels.find(([name]) => name === single('utm_source'))
+  const found = explicit ?? channels.find(([, , ...domains]) =>
+    domains.some(domain => host === domain || host.endsWith('.' + domain)))
+  const fallback = host && host !== own ? 'referral' : 'direct'
+  const medium = single('utm_medium')
+  const campaign = single('utm_campaign')
   return {
-    source,
-    medium,
-    campaign:
-      params.get('utm_campaign') === 'first-readers' ? 'first-readers' : '',
+    source: found?.[0] ?? fallback,
+    medium: medium ? (media.includes(medium) ? medium : 'other') : found?.[1] ?? fallback,
+    campaign: campaigns.includes(campaign) ? campaign : '',
   }
 }
 type Session = ReturnType<typeof acquisition> & {
