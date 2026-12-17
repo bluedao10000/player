@@ -128,7 +128,7 @@ struct ConversationRetry: View {
 
 struct ConversationChips: View {
   let questions: [String]
-  let send, edit: (String) -> Void
+  let edit: (String) -> Void
   @Environment(\.dynamicTypeSize) private var textSize
   var body: some View {
     ViewThatFits(in: .horizontal) {
@@ -141,15 +141,19 @@ struct ConversationChips: View {
 
   private var items: some View {
     ForEach(questions, id: \.self) { question in
-      Button { send(question) } label: {
-        Text(question).font(.subheadline.weight(.medium)).foregroundStyle(starlight)
-          .multilineTextAlignment(.leading).padding(.horizontal, 12).padding(.vertical, 8)
-          .background(surfaceElevated, in: .rect(cornerRadius: 17))
-          .frame(minHeight: 44).contentShape(Rectangle())
+      Button { edit(question) } label: {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+          Text(question).font(.subheadline.weight(.medium)).foregroundStyle(starlight)
+            .multilineTextAlignment(.leading)
+          Image(systemName: "pencil").font(.footnote).foregroundStyle(sky).accessibilityHidden(true)
+        }
+        .padding(.horizontal, 12).padding(.vertical, 8)
+        .frame(minWidth: 44, minHeight: 44)
+        .background(surfaceElevated, in: .rect(cornerRadius: 17))
+        .contentShape(Rectangle())
       }.buttonStyle(.plain)
-        .contextMenu { Button("填入输入框修改", systemImage: "pencil") { edit(question) } }
-        .accessibilityAction(named: "填入输入框修改") { edit(question) }
-        .accessibilityHint("点按发送，长按修改")
+        .accessibilityLabel(question)
+        .accessibilityHint("填入输入框，可修改后发送")
         .accessibilityIdentifier("chat-suggestion-" + question)
     }
   }
@@ -248,10 +252,16 @@ extension View {
   }
 }
 
+enum ConversationScroll {
+  // Use a smaller re-entry zone so small movements do not toggle auto-follow.
+  static func follows(gap: CGFloat, wasFollowing: Bool) -> Bool {
+    gap <= (wasFollowing ? 80 : 28)
+  }
+}
+
 struct ConversationThread<Content: View, Composer: View>: View {
   let latest: String?
   let sent: Int
-  var anchorLongAnswer = false
   @ViewBuilder let content: Content
   @ViewBuilder let composer: Composer
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -280,7 +290,7 @@ struct ConversationThread<Content: View, Composer: View>: View {
           .onPreferenceChange(ThreadFrames.self) { frames in
             guard let list = frames["thread"] else { return }
             let height = viewport.size.height
-            let near = list.maxY - height < 72
+            let near = ConversationScroll.follows(gap: list.maxY - height, wasFollowing: follow)
             // A change of offset without growth comes from the reader scrolling.
             if height == previousViewport && abs(list.height - previous.height) < 0.5 && list.minY != previous.minY {
               follow = near
@@ -289,7 +299,7 @@ struct ConversationThread<Content: View, Composer: View>: View {
             away = !near
             defer { previous = list; previousViewport = height }
             guard list.height != previous.height, follow, let latest else { return }
-            if anchorLongAnswer, let turn = frames[latest], turn.height > height - 24 {
+            if let turn = frames[latest], turn.height > height - 24 {
               if pinned != latest { scroll.scrollTo(latest, anchor: .top); pinned = latest }
               follow = false
             } else {
@@ -304,12 +314,13 @@ struct ConversationThread<Content: View, Composer: View>: View {
             }
           }
           .onChange(of: viewport.size.height) {
-            if follow && latest != nil { scroll.scrollTo("end", anchor: .bottom) }
+            if follow && latest != nil && pinned == nil { scroll.scrollTo("end", anchor: .bottom) }
           }
           .overlay(alignment: .bottomTrailing) {
             if away && !follow {
               Button {
                 follow = true
+                pinned = nil
                 scroll.scrollTo("end", anchor: .bottom)
               } label: {
                 Label("回到最新", systemImage: "arrow.down")

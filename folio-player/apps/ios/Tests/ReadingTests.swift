@@ -51,6 +51,19 @@ final class ReadingTests: XCTestCase {
         XCTAssertTrue(app.buttons["entry-keeper"].waitForExistence(timeout: 8))
         XCTAssertTrue(app.buttons["entry-empty-beacon"].waitForExistence(timeout: 8))
         XCTAssertFalse(app.buttons["world-night-map"].exists)
+        XCTAssertFalse(app.buttons["catalog-search-all"].exists)
+        app.descendants(matching: .any)["directory-work-filter"].firstMatch.tap()
+        let night = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "夜航地图 · ")).firstMatch
+        XCTAssertTrue(night.waitForExistence(timeout: 5))
+        night.tap()
+        let broaden = app.buttons["catalog-search-all"]
+        XCTAssertTrue(broaden.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["entry-keeper"].exists)
+        capture("筛选无结果时保留关键词", app)
+        broaden.tap()
+        XCTAssertEqual(search.value as? String, "Beacon")
+        XCTAssertTrue(app.buttons["entry-keeper"].waitForExistence(timeout: 5))
+        XCTAssertFalse(broaden.exists)
         app.buttons["清除搜索"].tap()
         XCTAssertTrue(app.buttons["library-section-works"].waitForExistence(timeout: 8))
         XCTAssertTrue(app.buttons["library-section-works"].isSelected)
@@ -278,8 +291,10 @@ final class ReadingTests: XCTestCase {
         let suggestions = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "chat-suggestion-"))
         func choose(_ scene: String, changing: Bool = true) {
             if changing {
-                app.buttons["对话选项"].tap()
-                app.buttons["换一幕"].tap()
+                let change = app.buttons["roleplay-change-scene"]
+                XCTAssertTrue(change.waitForExistence(timeout: 5))
+                XCTAssertTrue(change.isHittable)
+                change.tap()
             }
             let button = app.buttons["roleplay-scene-" + scene]
             reveal(button, app)
@@ -301,7 +316,13 @@ final class ReadingTests: XCTestCase {
         XCTAssertEqual(suggestions.count, 1)
         XCTAssertEqual(price.label, priceLine)
         capture("长句开场建议 · 发出前", app)
+        XCTAssertGreaterThanOrEqual(price.frame.height, 44)
         price.tap()
+        XCTAssertEqual(composer.value as? String, priceLine)
+        XCTAssertFalse(app.staticTexts["你，" + priceLine].exists)
+        XCTAssertEqual(suggestions.count, 0)
+        capture("轻点只填入，保留编辑机会", app)
+        app.buttons["发送"].tap()
         accepted(priceLine)
 
         choose("exit")
@@ -309,13 +330,11 @@ final class ReadingTests: XCTestCase {
         let exit = app.buttons["chat-suggestion-" + exitLine]
         XCTAssertTrue(exit.waitForExistence(timeout: 8))
         XCTAssertEqual(exit.label, exitLine)
-        exit.press(forDuration: 0.8)
-        let edit = app.buttons["填入输入框修改"]
-        XCTAssertTrue(edit.waitForExistence(timeout: 8))
-        edit.tap()
+        exit.tap()
         XCTAssertEqual(composer.value as? String, exitLine)
+        composer.typeText("!")
         app.buttons["发送"].tap()
-        accepted(exitLine)
+        accepted(exitLine + "!")
 
         choose("silent")
         XCTAssertEqual(suggestions.count, 0)
@@ -538,6 +557,8 @@ final class ReadingTests: XCTestCase {
         XCTAssertFalse(app.buttons["roleplay-confirm"].exists)
         activity = try await roleplayEntryState(site)
         XCTAssertEqual(activity.events, ["confirm", "open:signal-deck"])
+        XCTAssertTrue(app.staticTexts["roleplay-chapter-intro"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["roleplay-change-scene"].exists)
         capture("点一次确认进入同集唯一场景", app)
         app.navigationBars.firstMatch.buttons.firstMatch.tap()
         reveal(watch, app)
@@ -545,6 +566,25 @@ final class ReadingTests: XCTestCase {
         XCTAssertTrue(composer.waitForExistence(timeout: 12))
         activity = try await roleplayEntryState(site)
         XCTAssertEqual(activity.events, ["confirm", "open:signal-deck"])
+
+        composer.tap()
+        composer.typeText("stay")
+        func exitDialog() -> XCUIElement {
+            app.buttons["roleplay-options"].tap()
+            app.buttons["结束演绎"].tap()
+            let alert = app.alerts["结束这段演绎？"]
+            XCTAssertTrue(alert.waitForExistence(timeout: 5))
+            return alert
+        }
+        exitDialog().buttons["取消"].tap()
+        XCTAssertEqual(composer.value as? String, "stay")
+        activity = try await roleplayEntryState(site)
+        XCTAssertEqual(activity.events, ["confirm", "open:signal-deck"])
+        exitDialog().buttons["确认结束"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["这段演绎已结束。"].waitForExistence(timeout: 8))
+        XCTAssertFalse(composer.exists)
+        activity = try await roleplayEntryState(site)
+        XCTAssertEqual(activity.events, ["confirm", "open:signal-deck", "exit"])
     }
 
     @MainActor
@@ -653,9 +693,10 @@ final class ReadingTests: XCTestCase {
         XCTAssertTrue(savedRoleDraft?.contains("bridge-note") == true)
 
         func openCompanion() {
-            app.buttons["roleplay-options"].tap()
             let link = app.descendants(matching: .any)["roleplay-episode-companion"].firstMatch
             XCTAssertTrue(link.waitForExistence(timeout: 5))
+            XCTAssertTrue(link.isHittable)
+            XCTAssertGreaterThanOrEqual(link.frame.height, 44)
             link.tap()
         }
         openCompanion()
@@ -672,8 +713,12 @@ final class ReadingTests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [scoped], timeout: 10), .completed)
         capture("从角色房间切到本集剧情陪聊", app)
 
-        plotDraft.tap()
-        plotDraft.typeText("What was shown in this episode?")
+        let suggestion = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "chat-suggestion-")).firstMatch
+        XCTAssertTrue(suggestion.waitForExistence(timeout: 6))
+        let question = suggestion.label
+        suggestion.tap()
+        XCTAssertEqual(plotDraft.value as? String, question)
+        XCTAssertFalse(plotReply.exists)
         app.buttons["发送"].tap()
         XCTAssertTrue(plotReply.waitForExistence(timeout: 10))
         XCTAssertFalse(later.exists)
@@ -1261,10 +1306,7 @@ final class ReadingTests: XCTestCase {
         let chip = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "chat-suggestion-")).firstMatch
         XCTAssertTrue(chip.waitForExistence(timeout: 4))
         let prompt = chip.label
-        chip.press(forDuration: 0.8)
-        let edit = app.buttons["填入输入框修改"]
-        XCTAssertTrue(edit.waitForExistence(timeout: 4))
-        edit.tap()
+        chip.tap()
         XCTAssertEqual(composer.value as? String, prompt)
         XCTAssertFalse(chip.exists)
         app.buttons["发送"].tap()

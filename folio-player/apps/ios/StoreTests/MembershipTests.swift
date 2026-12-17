@@ -521,6 +521,15 @@ final class DiscoveryCatalogTests: XCTestCase {
 }
 
 final class ConversationTests: XCTestCase {
+    func testAutomaticScrollHasSeparateLeaveAndReturnThresholds() {
+        var following = true
+        for (gap, expected) in [(0, true), (80, true), (81, false), (79, false), (29, false),
+                                (28, true), (30, true), (-12, true)] {
+            following = ConversationScroll.follows(gap: CGFloat(gap), wasFollowing: following)
+            XCTAssertEqual(following, expected)
+        }
+    }
+
     func testOnlyGuestQuotaResponsesOfferSignIn() {
         let exhausted = TrialNotice(.response(status: 401, code: "guest_trial_exhausted", message: "试聊已用完"))
         XCTAssertEqual(exhausted?.requiresLogin, true)

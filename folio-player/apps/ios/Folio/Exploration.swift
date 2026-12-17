@@ -501,7 +501,7 @@ private struct ExplorationConversation: View {
   }
 
   var body: some View {
-    ConversationThread(latest: attempt?.id ?? last?.id, sent: sent, anchorLongAnswer: true) {
+    ConversationThread(latest: attempt?.id ?? last?.id, sent: sent) {
       messages
     } composer: {
       composer
@@ -660,7 +660,8 @@ private struct ExplorationConversation: View {
 
   @ViewBuilder private func suggestions(_ questions: [String]) -> some View {
     if draft.isEmpty && !composerFocused && !blocked && running == nil && !questions.isEmpty {
-      ConversationChips(questions: questions) { ask($0) } edit: {
+      ConversationChips(questions: questions) {
+        guard draft.isEmpty, !blocked, running == nil else { return }
         draft = $0; composerFocused = true
       }
     }

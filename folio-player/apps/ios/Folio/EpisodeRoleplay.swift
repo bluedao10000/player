@@ -577,6 +577,7 @@ private struct EpisodeRoleplayPanel: View {
   @State private var choosing = false
   @State private var recommendationRevision: Int64?
   @State private var resumeID: String?
+  @State private var showExitConfirmation = false
   @State private var showRerollConfirmation = false
   @State private var pendingReroll: RoleplayReroll?
   @State private var unavailableRerollTarget: String?
@@ -613,6 +614,7 @@ private struct EpisodeRoleplayPanel: View {
     Group {
       if let episode, let chat, let scene = chat.entry, !chat.revisionChanged, !choosing {
         dialogue(episode, chat, scene)
+          .safeAreaInset(edge: .top, spacing: 0) { sceneBar(episode, scene) }
           .toolbar {
             ToolbarItem(placement: .principal) {
               ConversationTitle(title: title, scope: episodeLabel, name: scene.characterName, portrait: portrait(scene))
@@ -644,6 +646,15 @@ private struct EpisodeRoleplayPanel: View {
     }
     .task(id: episode?.watched == true ? episode?.revision : nil) {
       await loadProgress()
+    }
+    .alert("结束这段演绎？", isPresented: $showExitConfirmation) {
+      Button("取消", role: .cancel) {}
+      Button("确认结束", role: .destructive) {
+        guard pending == nil, !loading else { return }
+        send("exit")
+      }
+    } message: {
+      Text("结束后无法继续这段对话。想稍后再聊，直接返回即可。")
     }
     .alert("换个说法？", isPresented: $showRerollConfirmation) {
       Button("取消", role: .cancel) {}
@@ -782,28 +793,56 @@ private struct EpisodeRoleplayPanel: View {
       .frame(maxWidth: .infinity, minHeight: 44)
   }
 
-  private func menu(_ episode: RoleplayEpisode, _ room: RoleplaySession) -> some View {
-    Menu {
+  private func sceneBar(_ episode: RoleplayEpisode, _ scene: RoleplayEpisode.Scene) -> some View {
+    HStack(alignment: .firstTextBaseline, spacing: 12) {
+      let heading = Text(scene.label)
+        .font(editorialTitle(.headline, size: 16, dynamicTypeSize: textSize))
+        .multilineTextAlignment(.leading)
+        .lineLimit(2)
+      if restoration == nil && selection.invite == nil && effectiveSelection.scenes(in: episode).count > 1 {
+        Button {
+          choosing = true
+          chat = nil
+          activeRoom = nil
+          composerFocused = false
+          reload += 1
+        } label: {
+          HStack(spacing: 6) {
+            heading
+            Image(systemName: "chevron.down").font(.caption).foregroundStyle(sky)
+          }.frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(scene.label + "，换一幕")
+        .accessibilityIdentifier("roleplay-change-scene")
+        .disabled(busy || loading || pending != nil)
+      } else {
+        heading.accessibilityIdentifier("roleplay-episode-heading")
+      }
+      Spacer(minLength: 0)
       NavigationLink(value: Page.exploration(.episodeCompanion(work: work, title: title,
         edition: catalogWork?.edition ?? "", chapter: chapter, episode: episode.episode))) {
-        Label("和 Folio 聊这集剧情", systemImage: "text.bubble")
-      }.disabled(busy)
-        .accessibilityIdentifier("roleplay-episode-companion")
+        Label("问 Folio", systemImage: "text.bubble")
+          .font(.subheadline.weight(.medium)).foregroundStyle(sky)
+          .frame(minHeight: 44).contentShape(Rectangle())
+      }
+      .fixedSize(horizontal: true, vertical: false)
+      .accessibilityHint("打开第 \(episode.episode) 集的独立剧情问答，保留角色对话草稿")
+      .accessibilityIdentifier("roleplay-episode-companion")
+      .disabled(busy || loading)
+    }
+    .frame(maxWidth: 680).padding(.horizontal, 18)
+    .frame(maxWidth: .infinity).background(ink)
+  }
+
+  private func menu(_ episode: RoleplayEpisode, _ room: RoleplaySession) -> some View {
+    Menu {
       if availableReroll(in: room) != nil {
         Button("换个说法", systemImage: "arrow.clockwise") { askToReroll() }
           .accessibilityIdentifier("roleplay-reroll")
       }
       Button("回看这一幕", systemImage: "book") { aside = .source }
       if showPredictions { Button("下集线索与猜想", systemImage: "sparkles") { aside = .predictions } }
-      if restoration == nil && selection.invite == nil && effectiveSelection.scenes(in: episode).count > 1 {
-        Button("换一幕", systemImage: "rectangle.stack") {
-          choosing = true
-          chat = nil
-          activeRoom = nil
-          composerFocused = false
-          reload += 1
-        }.disabled(busy || pending != nil)
-      }
       if let revision = episode.revision, let scene = room.entry, let character = scene.character,
          let invite = RoleplayInvite(work: work, chapter: chapter, revision: revision,
            scene: scene.id, character: character) {
@@ -813,15 +852,17 @@ private struct EpisodeRoleplayPanel: View {
       EpisodeFollowButton(work: work, signIn: $signIn)
       NavigationLink("回到章节", value: Page.chapter(work, chapter))
       if room.state.mode != "ended" {
-        Button("结束演绎", systemImage: "stop.circle") { send("exit") }.disabled(busy || pending != nil)
+        Button("结束演绎", systemImage: "stop.circle", role: .destructive) { showExitConfirmation = true }
+          .disabled(busy || loading || pending != nil)
       }
     } label: { Image(systemName: "ellipsis.circle").frame(width: 44, height: 44) }
       .accessibilityLabel("对话选项")
       .accessibilityIdentifier("roleplay-options")
   }
 
-  private func stage(_ scene: RoleplayEpisode.Scene) -> some View {
-    let image = catalogWork?.chapters?.first { $0.slug == chapter }?.image
+  private func stage(_ scene: RoleplayEpisode.Scene, showIntro: Bool) -> some View {
+    let entry = catalogWork?.chapters?.first { $0.slug == chapter }
+    let image = entry?.image
     return VStack(alignment: .leading, spacing: 8) {
       if LibraryAPI.image(image) != nil {
         Artwork(path: image, imageAlignment: .top).frame(height: 116)
@@ -829,8 +870,11 @@ private struct EpisodeRoleplayPanel: View {
             startPoint: .top, endPoint: .bottom))
           .clipShape(.rect(cornerRadius: 12))
       }
-      Text(scene.label).font(editorialTitle(.headline, size: 16, dynamicTypeSize: textSize))
-        .accessibilityIdentifier("roleplay-episode-heading")
+      if showIntro, let intro = entry?.intro?.trimmingCharacters(in: .whitespacesAndNewlines), !intro.isEmpty {
+        Text(intro).font(.subheadline).foregroundStyle(editorialMuted)
+          .fixedSize(horizontal: false, vertical: true)
+          .accessibilityIdentifier("roleplay-chapter-intro")
+      }
       if scene.readerIdentity != nil {
         Text(scene.identityLabel).font(.caption.weight(.medium)).foregroundStyle(sky)
           .padding(.horizontal, 9).padding(.vertical, 5).background(surfaceElevated, in: Capsule())
@@ -849,6 +893,7 @@ private struct EpisodeRoleplayPanel: View {
 
   @ViewBuilder private func openingSuggestion(_ prompt: String) -> some View {
     let edit: (String) -> Void = {
+      guard draft.isEmpty, pending == nil, !busy, !loading else { return }
       draft = $0
       composerFocused = true
     }
@@ -859,30 +904,11 @@ private struct EpisodeRoleplayPanel: View {
       .buttonStyle(EditorialButtonStyle(fullWidth: false))
       .accessibilityIdentifier("roleplay-edit-opening-suggestion")
     } else {
-      let chips = ConversationChips(questions: [prompt], send: { send("speak", $0) }, edit: edit)
-      if prompt.count > 14 {
-        OpeningSuggestionScroll(chips: chips).id(prompt)
-      } else {
-        chips
-      }
-    }
-  }
-
-  private struct OpeningSuggestionScroll: View {
-    let chips: ConversationChips
-    @State private var height: CGFloat = 44
-
-    var body: some View {
-      ScrollView {
-        chips
+      VStack(alignment: .leading, spacing: 8) {
+        Text("点按填入，可修改后发送").font(.caption).foregroundStyle(editorialMuted)
+        ConversationChips(questions: [prompt], edit: edit)
           .fixedSize(horizontal: false, vertical: true)
-          .frame(maxWidth: .infinity, alignment: .leading)
-          .onGeometryChange(for: CGFloat.self) { geometry in
-            min(geometry.size.height, 168)
-          } action: { height = $0 }
       }
-      .frame(height: height)
-      .scrollBounceBehavior(.basedOnSize)
     }
   }
 
@@ -891,10 +917,21 @@ private struct EpisodeRoleplayPanel: View {
     let ended = room.state.mode == "ended"
     let rerollTarget = availableReroll(in: room)?.id
     return ConversationThread(latest: pending?.id ?? turns.last?.id, sent: sent) {
-      stage(scene)
-      if let opening = room.opening {
+      stage(scene, showIntro: turns.isEmpty && pending == nil)
+      if let opening = room.opening, !opening.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
         RoleplayLine(name: scene.characterName, line: opening, messageID: room.id, animate: false,
           source: { aside = .source }, feedback: $feedback)
+      } else if turns.isEmpty && pending == nil && !ended {
+        HStack(spacing: 12) {
+          Artwork(path: portrait(scene), monogram: scene.characterName)
+            .frame(width: 48, height: 48).clipShape(Circle())
+          Text("想对\(scene.characterName)说什么？")
+            .font(.headline).fixedSize(horizontal: false, vertical: true)
+        }
+      }
+      if !ended && turns.isEmpty && pending == nil && draft.isEmpty && !composerFocused && trialNotice == nil
+          && !scene.prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+        openingSuggestion(scene.prompt).disabled(busy || loading)
       }
       ForEach(turns) { turn in
         VStack(alignment: .leading, spacing: 14) {
@@ -944,12 +981,8 @@ private struct EpisodeRoleplayPanel: View {
         }
         if let trialNotice { TrialPrompt(notice: trialNotice, signIn: $signIn) }
         if let feedback { Text("已在本机标记 · " + feedback).font(.footnote).foregroundStyle(editorialMuted) }
-        if turns.isEmpty && pending == nil && draft.isEmpty && !composerFocused && trialNotice == nil
-            && !scene.prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-          openingSuggestion(scene.prompt).disabled(busy || loading)
-        }
         ConversationComposer(draft: Binding(get: { pending == nil ? draft : "" }, set: { draft = $0 }),
-          placeholder: turns.isEmpty ? "想对\(scene.characterName)说什么？" : "接着\(scene.characterName)的话聊…",
+          placeholder: turns.isEmpty ? (room.opening == nil ? "写下第一句话…" : "想对\(scene.characterName)说什么？") : "接着\(scene.characterName)的话聊…",
           identifier: "roleplay-question", limit: Self.messageLimit,
           blocked: busy || loading || pending != nil || trialNotice?.requiresLogin == true,
           awaitingReceipt: pending != nil,

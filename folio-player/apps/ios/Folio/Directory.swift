@@ -196,9 +196,20 @@ struct DirectoryView: View {
     let chapters = catalogItems(catalog.entryGroups(.chapter, query: query, work: workFilter))
     workPicker(catalog)
     if works.isEmpty && cast.isEmpty && chapters.isEmpty {
-      Text("没找到匹配的作品、角色或章节，试试换个关键词。")
-        .font(.subheadline).foregroundStyle(.secondary)
-        .padding(.vertical, 10)
+      if workFilter != nil {
+        VStack(alignment: .leading, spacing: 4) {
+          Text("这部作品中没有匹配的结果。")
+            .font(.subheadline).foregroundStyle(.secondary)
+          Button("在全部作品中搜索") { workFilters[section] = nil }
+            .font(.subheadline.weight(.medium)).foregroundStyle(sky)
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("catalog-search-all")
+        }
+      } else {
+        Text("没找到匹配的作品、角色或章节，试试换个关键词。")
+          .font(.subheadline).foregroundStyle(.secondary)
+          .padding(.vertical, 10)
+      }
     }
     if !works.isEmpty {
       ReaderSection(title: "作品") {

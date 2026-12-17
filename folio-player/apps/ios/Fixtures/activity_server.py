@@ -71,7 +71,7 @@ CATALOG = {
             "characters": [entry(ROLE_WORK, "character", "keeper", "灯塔领航员", "Beacon")],
             "chapters": [
                 entry(ROLE_WORK, "chapter", FIRST, "空灯塔", "第 1 集 · Beacon"),
-                entry(ROLE_WORK, "chapter", NEXT, "晨间信号", "第 2 集"),
+                {**entry(ROLE_WORK, "chapter", NEXT, "晨间信号", "第 2 集"), "intro": "信号台的灯亮了，守灯人正等着交班。"},
             ],
         },
         {
@@ -451,8 +451,10 @@ class Handler(BaseHTTPRequestHandler):
                 if body is None:
                     return self.reply(room)
                 text = body.get("text")
-                if (body.get("action") == "speak" and body.get("recommended") is True
-                        and text == room["entry"]["prompt"] and 0 < len(text) <= 1500):
+                prompt = room["entry"]["prompt"]
+                expected = prompt + "!" if room["entry"]["id"] == "exit" else prompt
+                if (body.get("action") == "speak" and body.get("recommended") is (expected == prompt)
+                        and text == expected and 0 < len(text) <= 1500):
                     room["state"]["turns"].append({
                         "id": body["id"], "text": text, "answer": "收到完整编辑台词。",
                     })
@@ -512,6 +514,10 @@ class Handler(BaseHTTPRequestHandler):
             if room is None:
                 return self.reply({"code": "not_available"}, 404)
             if body is None:
+                return self.reply(room)
+            if body.get("action") == "exit":
+                state["events"].append("exit")
+                room["state"]["mode"] = "ended"
                 return self.reply(room)
             if body.get("action") == "speak":
                 state["events"].append("speak")
