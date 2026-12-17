@@ -9,3 +9,5 @@ go -C go run ../evals/reader-quality/capture.go < evals/reader-quality/cases.jso
 
 角色多轮采样使用 `go -C go run ../evals/role-dialogue/candidate.go /绝对路径/模型适配器`，
 从标准输入读取含 scene 和 questions 的 JSON。适配器接收 system 与 input，返回包含 id、model 和 text 的 JSON。
+
+[猫猫对话离线开发评测](dialogue/README.md)覆盖角色扮演、伴读和匿名四轮对比。Go 测试位于 Player 的 `apps/api/internal/dialogueeval`，默认无外部调用。
