@@ -48,19 +48,33 @@ try {
       errors.add('Image HTTP ' + r.status() + ' on ' + new URL(r.url()).origin)
   })
   const work = '/work/apothecary-diaries-s3-2026'
+  const chapter = work + '/chapter/kusuriya-season-3-episode-57-stacking-problems'
   const pages = [
     // The server cover can finish before hydration. Check the interactive artwork below.
     ['/', '.folio-agent-cover img[data-artwork-state]'],
     [work, 'main img[data-artwork-state]'],
     ['/characters', '.folio-portrait img[data-artwork-state]'],
-    [work + '/chapter/kusuriya-season-3-episode-57-stacking-problems', 'img[data-artwork-state]'],
+    [chapter, '.episode-roleplay-enter'],
   ]
   for (const [path, selector] of pages) {
     await page.goto(base + path, { waitUntil: 'domcontentloaded', timeout: 30000 })
     assert(await page.locator('script[src="' + entry + '"]').count(), 'Wrong release at ' + path)
-    if (path.includes('/chapter/')) {
-      const illustration = page.locator('img[data-artwork-state]').first()
-      await illustration.scrollIntoViewIfNeeded({ timeout: 15000 })
+    if (path === chapter) {
+      // The unwatched entry deliberately hides episode artwork and dialogue.
+      await page.locator(selector).waitFor({ state: 'visible', timeout: 18000 })
+      assert.deepEqual([...errors], [])
+      console.log(path, 'watch confirmation visible')
+      continue
+    }
+    if (path === work) {
+      const thumbnail = page.locator(`.wo-episodes a[href="${chapter}"] img`)
+      await thumbnail.scrollIntoViewIfNeeded({ timeout: 15000 })
+      await page.waitForFunction(path => {
+        const img = document.querySelector(`.wo-episodes a[href="${path}"] img`)
+        return img?.complete && img.naturalWidth > 0
+      }, chapter, { timeout: 18000 })
+      await thumbnail.evaluate(img => img.decode())
+      assert.equal(await thumbnail.getAttribute('data-artwork-state'), 'primary')
     }
     await page.waitForSelector(selector + '[src]', { timeout: 18000 })
     await page.waitForFunction(sel => [...document.querySelectorAll(sel)].some(i =>
