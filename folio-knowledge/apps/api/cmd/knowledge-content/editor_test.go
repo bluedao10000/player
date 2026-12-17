@@ -161,11 +161,16 @@ func TestEpisodeEditorWorkflow(t *testing.T) {
 	}
 
 	draft.Body.Scenes[0].Hesitation = "她担心眼前人会把出口堵住。"
+	draft.Body.Scenes[0].UnlockTurns = 5
+	draft.Body.Scenes[0].InteractionHabits = []string{"让对方先选位置"}
+	draft.Body.Scenes[0].MoodPortraits = map[roleplay.Mood]string{roleplay.MoodSharp: "/i/" + strings.Repeat("a", 64)}
+	draft.Body.Scenes[1].Hesitation = ""
 	draft.Body.Editorial.Predictions[0].Title = "更正过的走向"
 	updated, err := json.Marshal(draft.Body)
 	if err != nil {
 		t.Fatal(err)
 	}
+	fail("unknown field", strings.Replace(string(updated), "unlockTurns", "unlockTurn", 1), "draft-save", work, chapter, "1", "-")
 	fail("draft revision changed", string(updated), "draft-save", work, chapter, "0", "-")
 	run(&draft, string(updated), "draft-save", work, chapter, "1", "-")
 	if draft.Revision != 2 || !bytes.Equal(read(private, token, 200), published) {
@@ -185,6 +190,13 @@ CHECK (page <> 'roleplay/asteroid-blues' OR body->>'revision' <> '2')`); err != 
 	run(&release, "", "episode-correct", work, chapter, "1", "2")
 	if release.Revision != 2 || bytes.Contains(read(private, token, 200), []byte(privatePhrase)) {
 		t.Fatal("the correction did not update the roleplay projection")
+	}
+	var corrected roleplay.Publication
+	if err := json.Unmarshal(read(private, token, 200), &corrected); err != nil || len(corrected.Scenes) != 2 ||
+		len(corrected.Scenes[0].InteractionHabits) != 1 || corrected.Scenes[0].InteractionHabits[0] != "让对方先选位置" ||
+		corrected.Scenes[0].UnlockTurns != 5 || corrected.Scenes[0].Entry().MoodPortraits[roleplay.MoodSharp] == "" ||
+		corrected.Scenes[1].Hesitation != "" {
+		t.Fatalf("scene settings lost on publication: %+v (%v)", corrected.Scenes, err)
 	}
 	run(nil, "", "publish", work)
 	if bytes.Contains(read(private, token, 200), []byte(privatePhrase)) {

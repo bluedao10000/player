@@ -213,11 +213,24 @@ func validateEpisode(p roleplay.Publication) error {
 			return fmt.Errorf("invalid or duplicate scene identity %q", scene.ID)
 		}
 		seen[scene.ID] = true
-		if !nonblank(scene.CharacterName, scene.Label, scene.Prompt, scene.Opening, scene.Disposition, scene.Situation, scene.Goal, scene.Hesitation) {
+		if !nonblank(scene.CharacterName, scene.Label, scene.Prompt, scene.Opening, scene.Disposition, scene.Situation, scene.Goal) {
 			return fmt.Errorf("scene %q is missing a player-facing or character perspective field", scene.ID)
 		}
 		if !validEvidence(scene.Evidence) {
 			return fmt.Errorf("scene %q needs source evidence for chapter %q", scene.ID, p.Chapter)
+		}
+		if scene.UnlockTurns != 0 && scene.UnlockTurns < 3 {
+			return fmt.Errorf("scene %q needs at least three turns for staged disclosure", scene.ID)
+		}
+		for _, habit := range scene.InteractionHabits {
+			if !nonblank(habit) {
+				return fmt.Errorf("scene %q has a blank interaction habit", scene.ID)
+			}
+		}
+		for mood, portrait := range scene.MoodPortraits {
+			if !mood.Valid() || !nonblank(portrait) {
+				return fmt.Errorf("scene %q has an invalid portrait for mood %q", scene.ID, mood)
+			}
 		}
 		switch scene.Interaction {
 		case "", roleplay.Emotion, roleplay.Intrigue:

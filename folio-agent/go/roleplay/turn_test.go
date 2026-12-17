@@ -236,3 +236,215 @@ func TestIntrigueAndLegacyHaveDifferentDisclosureInstructions(t *testing.T) {
 		}
 	}
 }
+
+func TestStagedDisclosureUsesOnlyEffectiveSpeech(t *testing.T) {
+	scene := Scene{Interaction: Intrigue, Hesitation: "我怕药里有人动了手脚", Situation: "药碾搁在桌边",
+		Knowledge: []Knowledge{{"witnessed", "药渣发黑"}, {"heard", "有人说药苦"}, {"inferred", "也许被调包"}, {"unknown", "幕后主使"}}}
+	cases := []struct {
+		text  string
+		stage TrustStage
+	}{
+		{"……！", StageGuarded}, {"快说！", StageGuarded}, {"你把药碾挪开了？", StageGuarded},
+		{"啊", StageGuarded}, {"别装了，老实交代！", StageGuarded}, {"快点告诉我真相！", StageGuarded},
+		{"药碾呢？", StageWavering}, {"别装了", StageWavering}, {"我陪你", StageWavering},
+		{"快说，药渣怎么是黑的？", StageOpen}, {"？", StageOpen},
+	}
+	calls := 0
+	model := ModelFunc(func(_ context.Context, instructions, prompt string) (string, error) {
+		want := cases[calls].stage
+		calls++
+		_, setup, ok := strings.Cut(instructions, "Scene JSON: ")
+		if !ok || !json.Valid([]byte(setup)) || !strings.Contains(setup, "药渣发黑") || !strings.Contains(setup, "有人说药苦") ||
+			strings.Contains(instructions+prompt, "幕后主使") {
+			t.Fatalf("turn %d: bad projection %s", calls, setup)
+		}
+		if strings.Contains(instructions+prompt, scene.Hesitation) != (want != StageGuarded) ||
+			strings.Contains(setup, `"PrivateSubtext"`) != (want == StageWavering) ||
+			strings.Contains(setup, `"Hesitation"`) != (want == StageOpen) ||
+			strings.Contains(setup, "也许被调包") != (want == StageOpen) {
+			t.Fatalf("turn %d: wrong material for %s: %s", calls, want, setup)
+		}
+		return "让我想想。", nil
+	})
+	var state State
+	for _, tc := range cases {
+		var err error
+		state, err = Turn(context.Background(), model, scene, state, Input{Action: Speak, Text: tc.text}, "zh-CN")
+		if err != nil || state.Turns[len(state.Turns)-1].Stage != tc.stage {
+			t.Fatalf("%q: want %s, got %+v (%v)", tc.text, tc.stage, state, err)
+		}
+	}
+	if calls != len(cases) {
+		t.Fatalf("expected one request per turn, got %d", calls)
+	}
+}
+
+func TestStageRebuildAndOrdinaryScenes(t *testing.T) {
+	scene := Scene{UnlockTurns: 5, Hesitation: "  ", Knowledge: []Knowledge{{"inferred", "也许下过雨"}}}
+	legacy := spokenTurn("路面还有水。", "嗯。")
+	turns := []Exchange{legacy, legacy, legacy, spokenTurn("桥上也有水。", ""), {Input: Input{Action: Speak, Text: "路面积水"}, Mode: "checking", Answer: "场外核实"}}
+	if trustStage(scene, turns, "地上有水吗？") != StageWavering || trustStage(scene, append(turns, legacy), "路滑慢走。") != StageOpen {
+		t.Fatal("custom threshold counted incomplete or non-acting history")
+	}
+	for _, stage := range []TrustStage{StageWavering, StageOpen} {
+		legacy.Stage = stage
+		if trustStage(scene, []Exchange{legacy}, "？") != stage {
+			t.Fatalf("lost recorded floor %s", stage)
+		}
+	}
+	_, err := Turn(context.Background(), ModelFunc(func(_ context.Context, instructions, _ string) (string, error) {
+		if !strings.Contains(instructions, "也许下过雨") || strings.Contains(instructions, "紧守表面立场") {
+			t.Fatal("ordinary scene was given a secret")
+		}
+		return "…", nil
+	}), scene, State{}, Input{Action: Speak, Text: "先别说话。"}, "zh-CN")
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestStructuredReplyAndFallback(t *testing.T) {
+	scene := Scene{Voice: &Voice{Locale: "zh-CN", Samples: []VoiceSample{{Text: "门外的雨还没停。"}}}}
+	for _, tc := range []struct {
+		raw         string
+		mood        Mood
+		cue, answer string
+	}{
+		{`{"mood":"sharp","cue":"指节轻叩桌沿","line":"谁说的？"}`, MoodSharp, "指节轻叩桌沿", "谁说的？"},
+		{"```json\n" + `{"mood":"warm","cue":"视线移开半寸","line":"慢慢说。"}` + "\n```", MoodWarm, "视线移开半寸", "慢慢说。"},
+		{"先别管那个。", MoodCalm, "", "先别管那个。"},
+		{"…", MoodCalm, "", "…"},
+		{`{"mood":"angry","cue":"` + strings.Repeat("笑", 41) + `","line":"好。"}`, MoodCalm, "", "好。"},
+		{`{"mood":1,"cue":false,"line":"嗯。"}`, MoodCalm, "", "嗯。"},
+		{`{"cue":"门外的雨，还没停！","line":"听见了。"}`, "", "", ""},
+		{`{"line":"我说，门外的雨还没停。"}`, "", "", ""},
+	} {
+		model := ModelFunc(func(context.Context, string, string) (string, error) { return tc.raw, nil })
+		s, err := Turn(context.Background(), model, scene, State{}, Input{Action: Speak, Text: "刚才怎么了？"}, "zh-CN")
+		if tc.answer == "" {
+			if err == nil || !strings.Contains(err.Error(), "private voice") || len(s.Turns) != 0 {
+				t.Fatalf("private material accepted: %s", tc.raw)
+			}
+			continue
+		}
+		if err != nil || len(s.Turns) != 1 {
+			t.Fatalf("%s: %v", tc.raw, err)
+		}
+		got := s.Turns[0]
+		if got.Answer != tc.answer || got.Mood != tc.mood || got.Cue != tc.cue {
+			t.Fatalf("%s: %+v", tc.raw, got)
+		}
+	}
+}
+
+func TestStructuredRerollUsesPrefixAndRequiresNewWords(t *testing.T) {
+	first := spokenTurn("谁在门外等你？", "你看见谁了？")
+	first.Cue, first.Mood = "指节轻叩桌沿", MoodSharp
+	last := spokenTurn("我看见有人打伞。", "伞是什么颜色？")
+	last.ID, last.Stage, last.Cue, last.Mood = "last", StageOpen, "抬眼瞥向门口", MoodWarm
+	state := State{Mode: Acting, Turns: []Exchange{first, last}}
+	scene := Scene{Hesitation: "害怕被找到", UnlockTurns: 3}
+	calls := 0
+	model := ModelFunc(func(_ context.Context, instructions, prompt string) (string, error) {
+		calls++
+		var c conversation
+		if json.Unmarshal([]byte(prompt), &c) != nil || len(c.Dialogue) != 1 || c.Dialogue[0].Mood != first.Mood || c.Dialogue[0].Cue != first.Cue ||
+			len(c.RecentCues) != 1 || c.RecentCues[0] != first.Cue || strings.Contains(prompt, last.Cue) ||
+			!strings.Contains(instructions, "微动作") || !strings.Contains(instructions, `"PrivateSubtext"`) {
+			t.Fatalf("bad reroll context %s", prompt)
+		}
+		if calls == 1 {
+			return `{"mood":"wavering","cue":"指尖顿了顿","line":"伞，是什么颜色？"}`, nil
+		}
+		return `{"mood":"flustered","cue":"指尖顿了顿","line":"别开门。"}`, nil
+	})
+	roll := func() (State, error) { return RerollReply(context.Background(), model, scene, state, last.ID, "op") }
+	if _, err := roll(); !errors.Is(err, ErrRerollSameReply) {
+		t.Fatalf("same line: %v", err)
+	}
+	next, err := roll()
+	if err != nil || calls != 2 || state.Turns[1] != last {
+		t.Fatalf("reroll mutated source or retried: %+v %v", state, err)
+	}
+	got := next.Turns[1]
+	if got.Stage != StageWavering || got.Answer != "别开门。" || got.Cue != "指尖顿了顿" || got.Mood != MoodFlustered || got.RerollID != "op" {
+		t.Fatalf("bad replacement: %+v", got)
+	}
+}
+
+func TestOpenAllowsRestraintAndIndependentMood(t *testing.T) {
+	for _, tc := range []struct {
+		interaction         Interaction
+		question, direction string
+	}{
+		{Intrigue, "门口我来看，先帮谁？", "口头提议不算兑现"},
+		{Intrigue, "老实交代！", "本轮不透露新的顾虑"},
+		{Emotion, "今晚我替你守着。", "尊重过你的回避"},
+		{"", "你想先做什么？", "问眼前的小事就只答小事"},
+	} {
+		scene := Scene{Hesitation: "一直不敢告诉他的事", Interaction: tc.interaction}
+		previous := spokenTurn("我会等你的。", "好。")
+		previous.Stage = StageOpen
+		calls := 0
+		model := ModelFunc(func(_ context.Context, ins, prompt string) (string, error) {
+			calls++
+			for _, want := range []string{tc.direction, "和信任进度无关", "8～35", "20～55", "witnessed Knowledge", "不得补出包装", "先前即兴台词和动作都不能新增道具"} {
+				if !strings.Contains(ins, want) {
+					t.Errorf("%q missing %q", tc.question, want)
+				}
+			}
+			return `{"mood":"sharp","cue":"","line":"你先管好你自己。"}`, nil
+		})
+		got, err := Turn(context.Background(), model, scene, State{Mode: Acting, Turns: []Exchange{previous}}, Input{Action: Speak, Text: tc.question}, "zh-CN")
+		if err != nil || calls != 1 || len(got.Turns) != 2 {
+			t.Fatalf("calls=%d %v", calls, err)
+		}
+		turn := got.Turns[1]
+		if turn.Stage != StageOpen || turn.Mood != MoodSharp || turn.Cue != "" || turn.Answer != "你先管好你自己。" {
+			t.Fatalf("stage overrode delivery: %+v", turn)
+		}
+	}
+}
+
+func TestCueVariationUsesOnlyConsecutiveAcceptedSpeech(t *testing.T) {
+	for _, tc := range []struct{ first, second, third, kind string }{
+		{"指腹悬在纸角上方", "指尖搭在灯座边上", "手指停在半空", "手部"},
+		{"视线挪向门边", "目光落回纸上", "垂眸不语", "视线"},
+		{"侧身让出位置", "向后退开半步", "低头避了避", "姿态"},
+		{"呼吸慢了下来", "话头顿了半拍", "轻轻叹气", "停顿呼吸"},
+		{"轻轻放下书", "把书推开了", "把书摆正", "物件操作"},
+		{"目光落回纸上", "", "垂眸不语", ""},
+		{"手指停在半空", "目光落回纸上", "垂眸不语", ""},
+	} {
+		a, b := spokenTurn("刚才呢？", "嗯。"), spokenTurn("还有吗？", "没有。")
+		a.Cue, b.Cue = tc.first, tc.second
+		unaccepted := spokenTurn("不算这一轮。", "")
+		history := []Exchange{a, unaccepted, b}
+		calls := 0
+		model := ModelFunc(func(_ context.Context, ins, prompt string) (string, error) {
+			calls++
+			if tc.kind != "" && !strings.Contains(ins, "连续用了"+tc.kind) {
+				t.Errorf("missing direction for %s", tc.kind)
+			}
+			if tc.second == "" && strings.Contains(ins, "前两轮") {
+				t.Error("blank did not reset cue streak")
+			}
+			if strings.Contains(prompt, "avoidCueKind") || strings.Contains(prompt, "不算这一轮") {
+				t.Fatal(prompt)
+			}
+			return `{"mood":"calm","cue":"` + tc.third + `","line":"再等一等。"}`, nil
+		})
+		s, err := Turn(context.Background(), model, Scene{}, State{Turns: history}, Input{Action: Speak, Text: "我再等等。"}, "zh-CN")
+		if err != nil || calls != 1 {
+			t.Fatalf("calls=%d %v", calls, err)
+		}
+		got := s.Turns[len(history)]
+		want := tc.third
+		if tc.kind != "" {
+			want = ""
+		}
+		if got.Cue != want || got.Mood != MoodCalm || got.Answer != "再等一等。" {
+			t.Fatalf("unexpected reply %+v, want cue %q", got, want)
+		}
+	}
+}

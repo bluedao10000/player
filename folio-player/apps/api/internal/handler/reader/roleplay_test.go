@@ -138,7 +138,8 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 	request(owner, "GET", "/sessions/"+id, nil, 404)
 	startInput["expectedCharacter"] = scene.Character
 	session := snapshot(request(owner, "POST", "/sessions", startInput, 200))
-	if session.ID != id || session.Revision != 1 || session.Entry == nil || session.Entry.ReaderIdentity != "弟弟" {
+	if session.ID != id || session.Revision != 1 || session.Entry == nil || session.Entry.ReaderIdentity != "弟弟" ||
+		session.Entry.MoodPortraits[roleplay.MoodGuarded] != scene.MoodPortraits[roleplay.MoodGuarded] {
 		t.Fatalf("scene not bound: %+v", session)
 	}
 	if len(session.Evidence) != 1 || session.Evidence[0].Label != "门前镜头" || len(session.State.Turns) != 0 {
@@ -149,7 +150,9 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 	first := roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: scene.Prompt, Recommended: true}
 	for i := 0; i < 2; i++ {
 		res := snapshot(request(owner, "POST", "/sessions/"+id, first, 200))
-		if len(res.State.Turns) != 1 || res.State.Turns[0].Answer == "" {
+		if len(res.State.Turns) != 1 || res.State.Turns[0].Answer != "我怕你一开口，我就走不了了。" ||
+			res.State.Turns[0].Mood != roleplay.MoodGuarded || res.State.Turns[0].Stage != roleplay.StageGuarded ||
+			res.State.Turns[0].Cue != "手指扣住门把" {
 			t.Fatalf("retry duplicated or lost dialogue: %+v", res.State)
 		}
 	}
@@ -162,7 +165,8 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 	}
 	res := snapshot(request(owner, "POST", "/sessions/"+id,
 		roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "给我看依据"}, 200))
-	if res.State.Mode != roleplay.Acting || len(res.State.Turns) != 2 || res.State.Turns[1].Answer == "" || modelCalls.Load() != 2 {
+	if res.State.Mode != roleplay.Acting || len(res.State.Turns) != 2 || res.State.Turns[1].Answer == "" ||
+		res.State.Turns[1].Stage != roleplay.StageWavering || res.State.Turns[1].Cue != "" || modelCalls.Load() != 2 {
 		t.Fatalf("question did not reach the actor: %+v", res)
 	}
 	request(owner, "POST", "/sessions/"+id, roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "继续"}, 200)
@@ -260,7 +264,9 @@ func roleplayFixture(t *testing.T) (string, string, roleplay.Scene, *atomic.Int6
 	const work = "test-serial"
 	const chapter = "chapter-four"
 	scene := roleplay.Scene{ID: "early-door", Character: "sister", CharacterName: "姐姐", ReaderIdentity: "弟弟",
-		Label: "清晨", Prompt: "你为什么没叫醒我？", Opening: "她把手留在门把上。", Goal: "悄悄离开",
+		MoodPortraits: map[roleplay.Mood]string{roleplay.MoodGuarded: "/i/" + strings.Repeat("a", 64)},
+		UnlockTurns:   5,
+		Label:         "清晨", Prompt: "你为什么没叫醒我？", Opening: "她把手留在门把上。", Goal: "悄悄离开",
 		Knowledge: []roleplay.Knowledge{{Kind: "witnessed", Text: "她把鞋提到门外"}},
 		Evidence: []roleplay.Evidence{{Label: "门前镜头", Chapter: chapter, URL: "#front-door"},
 			{Label: "future episode evidence", Chapter: "chapter-five", URL: "#future"}}}
@@ -306,7 +312,7 @@ func roleplayFixture(t *testing.T) (string, string, roleplay.Scene, *atomic.Int6
 			withdrawn.Store(true)
 		}
 		w.Header().Set("Content-Type", "text/event-stream")
-		fmt.Fprint(w, "data: "+`{"type":"response.completed","response":{"status":"completed","output":[{"type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"我怕你一开口，我就走不了了。"}]}]}}`+"\n\n")
+		fmt.Fprint(w, "data: "+`{"type":"response.completed","response":{"status":"completed","output":[{"type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"{\"mood\":\"guarded\",\"cue\":\"手指扣住门把\",\"line\":\"我怕你一开口，我就走不了了。\"}"}]}]}}`+"\n\n")
 	}))
 	t.Cleanup(model.Close)
 	t.Setenv("EXPLORATION_MODEL_BASE_URL", model.URL)

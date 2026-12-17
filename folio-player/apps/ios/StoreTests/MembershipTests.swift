@@ -208,6 +208,64 @@ final class ReaderActivityTests: XCTestCase {
         XCTAssertFalse(companion.confirmsEpisode(wrongEpisode))
     }
 
+    func testRoleplayDecodesLegacyAndExpressiveRepliesAndMarksOnlyStageAdvances() throws {
+        let json = """
+        {"id":"room","revisionChanged":false,"state":{"mode":"acting","turns":[
+            {"id":"old","answer":"嗯。"},
+            {"id":"first","answer":"你看见了？","stage":"guarded"},
+            {"id":"second","answer":"先坐吧。","mood":"warm","cue":"把茶推到桌边","stage":"wavering"},
+            {"id":"third","answer":"不烫了。","stage":"wavering"},
+            {"id":"fourth","answer":"我舍不得。","stage":"open","rerollId":"alternate"},
+            {"id":"fifth","answer":"喝吧。","stage":"open"}
+        ]}}
+        """
+        let room = try JSONDecoder().decode(RoleplaySession.self, from: Data(json.utf8))
+        let legacy = room.exchanges[0]
+        XCTAssertNil(legacy.cue)
+        XCTAssertNil(legacy.mood)
+        XCTAssertNil(legacy.stage)
+        let reply = room.exchanges[2]
+        XCTAssertEqual(reply.answer, "先坐吧。")
+        XCTAssertEqual(reply.mood, "warm")
+        XCTAssertEqual(reply.cue, "把茶推到桌边")
+        XCTAssertEqual(reply.stage, "wavering")
+        XCTAssertEqual(room.milestones, ["second": "态度松动", "fourth": "卸下心防"])
+    }
+
+    func testRoleplayHighlightOnlyIncludesEarlierInCharacterLines() throws {
+        let json = """
+        {"id":"room","revisionChanged":false,"state":{"mode":"acting","turns":[
+          {"id":"1","text":"私人问题","answer":"守到天亮。","cue":"放下纸"},
+          {"id":"2","mode":"analysis","answer":"不应分享"},
+          {"id":"3","mode":"acting","rerollId":"new","text":"换我来？","answer":"你来关。"},
+          {"id":"4","answer":"明天见。"}
+        ]}}
+        """
+        let room = try JSONDecoder().decode(RoleplaySession.self, from: Data(json.utf8))
+        let card = try XCTUnwrap(RoleplayHighlight(room: room, through: room.exchanges[2]))
+        XCTAssertEqual(card.current.id, "new")
+        XCTAssertEqual(card.question, "换我来？")
+        XCTAssertEqual(card.earlier.map(\.line), ["守到天亮。"])
+        XCTAssertEqual(card.earlier.first?.cue, "放下纸")
+        XCTAssertNil(RoleplayHighlight(room: room, through: room.exchanges[1]))
+    }
+
+    func testFirstKnownStageIsBaselineAndOnlyEndedSessionsAreClosed() throws {
+        func room(_ mode: String) throws -> RoleplaySession {
+            let json = """
+            {"id":"room","revisionChanged":false,"state":{"mode":"\(mode)","turns":[
+                {"id":"old","answer":"嗯。"},
+                {"id":"first","answer":"先坐吧。","stage":"wavering"},
+                {"id":"second","answer":"我舍不得。","stage":"open"}
+            ]}}
+            """
+            return try JSONDecoder().decode(RoleplaySession.self, from: Data(json.utf8))
+        }
+        XCTAssertEqual(try room("acting").milestones, ["second": "卸下心防"])
+        XCTAssertTrue(try room("new-mode").canSpeak)
+        XCTAssertFalse(try room("ended").canSpeak)
+    }
+
     func testRerollRequiresTheLatestCompletedReplyAndTheSameOperationReceipt() throws {
         let older = RoleplaySession.Turn(id: "old", text: "First", answer: "One")
         let latest = RoleplaySession.Turn(id: "target", text: "Second", answer: "Two")

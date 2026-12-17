@@ -31,22 +31,25 @@ type Publication struct {
 }
 
 type Scene struct {
-	ID             string       `json:"id"`
-	Character      string       `json:"character"`
-	CharacterName  string       `json:"characterName"`
-	ReaderIdentity string       `json:"readerIdentity,omitempty"`
-	Label          string       `json:"label"`
-	Prompt         string       `json:"prompt"`
-	Opening        string       `json:"opening"`
-	Disposition    string       `json:"disposition"`
-	Situation      string       `json:"situation"`
-	Goal           string       `json:"goal"`
-	Hesitation     string       `json:"hesitation"`
-	Knowledge      []Knowledge  `json:"knowledge"`
-	Evidence       []Evidence   `json:"evidence"`
-	Predictions    []Prediction `json:"predictions,omitempty"`
-	Voice          *Voice       `json:"voice,omitempty"`
-	Interaction    Interaction  `json:"interaction,omitempty"`
+	ID                string          `json:"id"`
+	Character         string          `json:"character"`
+	CharacterName     string          `json:"characterName"`
+	ReaderIdentity    string          `json:"readerIdentity,omitempty"`
+	Label             string          `json:"label"`
+	Prompt            string          `json:"prompt"`
+	Opening           string          `json:"opening"`
+	Disposition       string          `json:"disposition"`
+	Situation         string          `json:"situation"`
+	Goal              string          `json:"goal"`
+	Hesitation        string          `json:"hesitation"`
+	Knowledge         []Knowledge     `json:"knowledge"`
+	Evidence          []Evidence      `json:"evidence"`
+	Predictions       []Prediction    `json:"predictions,omitempty"`
+	Voice             *Voice          `json:"voice,omitempty"`
+	Interaction       Interaction     `json:"interaction,omitempty"`
+	InteractionHabits []string        `json:"interactionHabits,omitempty"`
+	UnlockTurns       int             `json:"unlockTurns,omitempty"`
+	MoodPortraits     map[Mood]string `json:"moodPortraits,omitempty"`
 }
 
 type Interaction string
@@ -115,18 +118,19 @@ func normalizeSample(text string) string {
 }
 
 type Entry struct {
-	ID             string `json:"id"`
-	Character      string `json:"character"`
-	CharacterName  string `json:"characterName"`
-	ReaderIdentity string `json:"readerIdentity,omitempty"`
-	Label          string `json:"label"`
-	Prompt         string `json:"prompt"`
+	ID             string          `json:"id"`
+	Character      string          `json:"character"`
+	CharacterName  string          `json:"characterName"`
+	ReaderIdentity string          `json:"readerIdentity,omitempty"`
+	Label          string          `json:"label"`
+	Prompt         string          `json:"prompt"`
+	MoodPortraits  map[Mood]string `json:"moodPortraits,omitempty"`
 }
 
 func (s Scene) Entry() Entry {
 	return Entry{
 		ID: s.ID, Character: s.Character, CharacterName: s.CharacterName,
-		ReaderIdentity: s.ReaderIdentity, Label: s.Label, Prompt: s.Prompt,
+		ReaderIdentity: s.ReaderIdentity, Label: s.Label, Prompt: s.Prompt, MoodPortraits: s.MoodPortraits,
 	}
 }
 

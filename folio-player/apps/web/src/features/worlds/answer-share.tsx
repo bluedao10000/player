@@ -3,6 +3,7 @@ import { cardUrl } from './share-url'
 import { track } from '../analytics/events'
 import { useEffect, useRef, useState } from 'react'
 import { PreviewButton } from './answer-research'
+import { isMood, moodLabels } from './roleplay-mood'
 
 const graphemes = new Intl.Segmenter('zh', { granularity: 'grapheme' })
 function letters(value: string) {
@@ -15,15 +16,40 @@ export function shareExcerpt(answer: string, limit = 150) {
   return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : first
 }
 
-type Card = { work: string; chapter: string; sharePath: string; excerpt: string; speaker?: string; question?: string }
+type Quote = { number: number; excerpt: string; cue?: string }
+type ShareTurn = { mode: string; answer?: string; cue?: string }
+
+// Resolve only when the preview opens. Earlier questions never enter the card.
+export function priorQuotes(turns: ShareTurn[], target: ShareTurn): Quote[] {
+  const quotes: Quote[] = []
+  for (const turn of turns) {
+    if (turn === target) return quotes
+    if (turn.mode === 'acting' && turn.answer?.trim()) {
+      quotes.push({ number: quotes.length + 1, excerpt: shareExcerpt(turn.answer), cue: turn.cue?.trim() })
+    }
+  }
+  return []
+}
+
+type Card = {
+  work: string; chapter: string; sharePath: string; excerpt: string
+  speaker?: string; question?: string; cue?: string; mood?: string; earlier?: () => Quote[]
+}
 
 function ShareCanvas({ card }: { card: Card }) {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const [include, setInclude] = useState(false)
+  const [earlier] = useState(() => card.earlier?.() ?? [])
+  const [format, setFormat] = useState<'single' | 'dialogue' | 'pair'>('single')
+  const [index, setIndex] = useState(earlier.length - 1)
+  const prior = format === 'pair' ? earlier[index] : undefined
+  const include = format === 'dialogue'
   const [question, setQuestion] = useState(() => shareExcerpt(card.question || '', 64))
   const [excerpt, setExcerpt] = useState(card.excerpt)
   const title = include && question.trim() ? question.trim() : card.speaker || '和 Folio 聊剧情'
   const context = [card.work, card.chapter, include && card.speaker].filter(Boolean).join(' · ')
+  const mood = isMood(card.mood) ? moodLabels[card.mood] : ''
+  const credit = card.speaker ? ['AI 同人演绎', prior ? '' : mood].filter(Boolean).join(' · ') : ''
+  const cue = card.cue?.trim() ? '— ' + card.cue.trim() : ''
   const href = cardUrl(window.location.origin, card.sharePath, Boolean(card.speaker))
   const previewed = useRef(false)
   useEffect(() => {
@@ -70,9 +96,17 @@ function ShareCanvas({ card }: { card: Card }) {
         }
         y += 10
       }
-      if (card.speaker) block('同人演绎', '600 13px ' + font, 18, 1, color('--sky'))
+      if (credit) block(credit, '600 13px ' + font, 18, 1, color('--sky'))
       block(context, '13px ' + font, 19, 2, color('--muted'))
       block(title, '600 21px ' + display, 29, 3, color('--text'))
+      if (prior) {
+        block('第 ' + prior.number + ' 轮', '600 13px ' + font, 19, 1, color('--sky'))
+        if (prior.cue) block('— ' + prior.cue, '13px ' + font, 20, 2, color('--muted'))
+        block(prior.excerpt, '15px ' + font, 24, 12, color('--muted'))
+        y += 8
+        block('第 ' + (earlier.length + 1) + ' 轮', '600 13px ' + font, 19, 1, color('--sky'))
+      }
+      if (cue) block(cue, '13px ' + font, 20, 2, color('--muted'))
       block(excerpt, '15px ' + font, 24, 12, color('--muted'))
       const footerY = y + 12, height = footerY + 128
       surface.width = width * 3
@@ -101,7 +135,7 @@ function ShareCanvas({ card }: { card: Card }) {
     }
     void draw(surface, ctx).catch(() => { if (current) setError('无法生成图片') })
     return () => { current = false }
-  }, [context, title, excerpt, href, card.speaker])
+  }, [credit, context, title, cue, excerpt, href, card.speaker, prior, earlier.length, format, question])
   function save() {
     if (!file) return
     const url = URL.createObjectURL(file)
@@ -113,18 +147,32 @@ function ShareCanvas({ card }: { card: Card }) {
   if (!href) return <p role="status">请从公开站点打开分享卡。</p>
   return <><h3>分享卡预览</h3>
     <div className="wc-share-edit">
-      {card.question && <label><input type="checkbox" checked={include} onChange={e => {
+      {earlier.length > 0 ? <>
+        <label>分享内容<select value={format} onChange={e => {
+          setFile(undefined)
+          setFormat(e.target.value === 'pair' ? 'pair' : e.target.value === 'dialogue' ? 'dialogue' : 'single')
+        }}>
+          <option value="single">角色单句</option>
+          {card.question && <option value="dialogue">问答 · 附上我的话</option>}
+          <option value="pair">前后呼应 · 两句角色台词</option>
+        </select></label>
+        {prior && <label>选择前一句<select value={index} onChange={e => {
+          setFile(undefined)
+          setIndex(Number(e.target.value))
+        }}>{earlier.map((item, i) => <option key={item.number} value={i}>第 {item.number} 轮　{shareExcerpt(item.excerpt, 18)}</option>)}</select></label>}
+      </> : card.question && <label><input type="checkbox" checked={include} onChange={e => {
         setFile(undefined)
-        setInclude(e.target.checked)
+        setFormat(e.target.checked ? 'dialogue' : 'single')
       }}/> 附上我的话</label>}
       {include && <input aria-label="我的话" value={question} maxLength={100} onChange={e => {
+        setFile(undefined)
         setQuestion(e.target.value)
       }}/>}
-      <label>回复摘录<textarea rows={2} maxLength={220} value={excerpt} onChange={e => setExcerpt(e.target.value)}/></label>
+      <label>回复摘录<textarea rows={2} maxLength={220} value={excerpt} onChange={e => { setFile(undefined); setExcerpt(e.target.value) }}/></label>
       <small>请先检查图片中的私人信息。扫码只打开公开内容。</small>
     </div>
     <canvas ref={canvas} className="wc-share-image" role="img"
-    aria-label={[card.speaker ? '同人演绎' : '', context, title, excerpt].filter(Boolean).join(' · ')}/>
+    aria-label={[credit, context, title, prior?.cue, prior?.excerpt, cue, excerpt].filter(Boolean).join(' · ')}/>
     <div className="wc-share-actions"><button type="button" disabled={!file || !excerpt.trim()} onClick={save}>保存图片</button>
       {file && excerpt.trim() && typeof navigator.share === 'function' && navigator.canShare?.({ files: [file] }) && <button type="button" onClick={() =>
         navigator.share({ files: [file] }).then(() => track('share_card_share')).catch(err => { if (err.name !== 'AbortError') setError('分享失败，请保存图片') })}>分享</button>}</div>

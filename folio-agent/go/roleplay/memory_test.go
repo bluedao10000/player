@@ -88,3 +88,21 @@ func TestAddressChangeSurvivesAQuestionAndUnrelatedDialogue(t *testing.T) {
 		}
 	}
 }
+
+func TestRecentCuesUseThreeTurnsInsteadOfThreeNonemptyActions(t *testing.T) {
+	var turns []Exchange
+	for _, cue := range []string{"旧动作不可见", "抬起手腕", "", "目光停在窗边"} {
+		turn := spokenTurn("刚才呢？", "没什么。")
+		turn.Cue, turn.Mood = cue, MoodGuarded
+		turns = append(turns, turn)
+	}
+	got := conversationForModel(turns, "是吗？")
+	if !slices.Equal(got.RecentCues, []string{"抬起手腕", "目光停在窗边"}) ||
+		got.Dialogue[0].Cue != "" || got.Dialogue[0].Mood != "" || got.Dialogue[1].Mood != MoodGuarded {
+		t.Fatalf("unexpected performance history: %+v", got)
+	}
+	r, err := parseReply(`{"mood":"warm","cue":"目光，停在窗边。","line":"嗯。"}`, nil, got.RecentCues)
+	if err != nil || r.Cue != "" || r.Line != "嗯。" {
+		t.Fatalf("repeated action: %+v (%v)", r, err)
+	}
+}

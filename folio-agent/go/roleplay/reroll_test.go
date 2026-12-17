@@ -26,6 +26,7 @@ func TestRerollReplyReplacesOnlyLatestAnswer(t *testing.T) {
 	})
 	updated, err := RerollReply(ctx, model, scene, state, second.ID, "current-operation")
 	want := second
+	want.Mood, want.Stage = MoodCalm, StageGuarded
 	want.Answer, want.RerollID = "灯不用关。", "current-operation"
 	if err != nil || !reflect.DeepEqual(state.Turns, []Exchange{first, second}) ||
 		!reflect.DeepEqual(updated.Turns, []Exchange{first, want}) || updated.RerollTarget() != "" {

@@ -63,6 +63,7 @@
     {
       "id": "ask-katerina",
       "character": "katerina",
+      "interactionHabits": ["替同行的人留余地，自己先选一个位置，把最后的选择留给对方。", "用两个人怎样互相照应来判断帮忙是否可靠。"],
       "characterName": "卡特琳娜",
       "label": "酒吧门口的卡特琳娜",
       "prompt": "你刚进门就留意出口，是在替你们俩找退路吗？",
@@ -98,6 +99,7 @@
     {
       "id": "ask-asimov",
       "character": "asimov",
+      "interactionHabits": ["先划清能让和不能让的条件，选定自己下一步做的事。", "按对方实际帮过的忙分配责任，记人情也像结账。"],
       "characterName": "阿西莫夫",
       "label": "酒吧门口的阿西莫夫",
       "prompt": "价钱还没开，你怎么知道柜台后那人真想买？",

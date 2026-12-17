@@ -25,8 +25,18 @@ func isAddressRequest(text string) bool {
 type conversation struct {
 	AddressRequest     string   `json:",omitempty"`
 	EarlierReaderLines []string `json:",omitempty"`
+	RecentCues         []string `json:",omitempty"`
 	Dialogue           []Exchange
 	Reader             string
+	// One-based references into Dialogue, not persisted operation IDs.
+	Agreements []int `json:",omitempty"`
+	cueCount   int
+	// Local direction only. RecentCues omits blanks and cannot establish adjacency.
+	avoidCueKind string
+}
+
+func (turn Exchange) acceptedSpeech() bool {
+	return turn.Mode == Acting && turn.Action == Speak && strings.TrimSpace(turn.Text) != "" && strings.TrimSpace(turn.Answer) != ""
 }
 
 // Rebuild from the accepted scene prefix, including on reroll. Only recent
@@ -34,20 +44,37 @@ type conversation struct {
 func conversationForModel(turns []Exchange, question string) conversation {
 	const recentTurns, recentRunes = 24, 6000
 	out := conversation{Reader: question}
-	remaining, recentStart := recentRunes, 0
+	remaining, recentStart, spoken := recentRunes, 0, 0
 	lines := make([]string, len(turns))
 	haveAddress := isAddressRequest(question)
 	for i := len(turns) - 1; i >= 0; i-- {
 		turn := turns[i]
-		if turn.Mode != Acting || turn.Action != Speak || strings.TrimSpace(turn.Text) == "" || strings.TrimSpace(turn.Answer) == "" {
+		if !turn.acceptedSpeech() {
 			continue
 		}
+		// Keep the last three performances even if a long reply fills the
+		// dialogue budget. Within Dialogue, retain the gesture attached to an explicit signal.
+		spoken++
+		if spoken <= 6 && strings.TrimSpace(turn.Cue) != "" {
+			out.cueCount++
+		}
+		if spoken <= 3 {
+			out.recordCue(spoken, strings.TrimSpace(turn.Cue))
+		} else {
+			turn.Mood = ""
+			if !signal.MatchString(turn.Answer) {
+				turn.Cue = ""
+			}
+		}
 		if recentStart == 0 {
-			cost := utf8.RuneCountInString(turn.Text) + utf8.RuneCountInString(turn.Answer)
+			cost := utf8.RuneCountInString(turn.Text) + utf8.RuneCountInString(turn.Answer) + utf8.RuneCountInString(turn.Cue) + len(turn.Mood)
 			if len(out.Dialogue) < recentTurns && cost <= remaining {
 				remaining -= cost
 				// Operation identifiers stay in the stored transcript.
-				out.Dialogue = append(out.Dialogue, Exchange{Input: Input{Action: Speak, Text: turn.Text}, Mode: Acting, Locale: turn.Locale, Answer: turn.Answer})
+				out.Dialogue = append(out.Dialogue, Exchange{
+					Input: Input{Action: Speak, Text: turn.Text}, Mode: Acting, Locale: turn.Locale,
+					Answer: turn.Answer, Mood: turn.Mood, Cue: turn.Cue,
+				})
 			} else {
 				recentStart = i + 1
 			}
@@ -62,6 +89,8 @@ func conversationForModel(turns []Exchange, question string) conversation {
 		lines[i] = turn.Text
 	}
 	slices.Reverse(out.Dialogue)
+	slices.Reverse(out.RecentCues)
+	out.Agreements = agreementRefs(out.Dialogue)
 	out.EarlierReaderLines = recall.Earlier(question, lines, recentStart, 2)
 	return out
 }

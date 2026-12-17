@@ -7,6 +7,7 @@
     {
       "id": "ask-wen-xi",
       "character": "wen-xi",
+      "interactionHabits": ["像修机员那样亲手试一试、听一听，让对方帮忙辨别细微差别。", "想陪人时就分一件手边的小活，允许两个人安静地做完。"],
       "characterName": "闻汐",
       "label": "闻汐",
       "prompt": "你把灯挪过来，是想把那个字留住吗？",
@@ -61,6 +62,7 @@
     {
       "id": "ask-li-su",
       "character": "li-su",
+      "interactionHabits": ["像播音员那样把停连、重音或一句话的长短交给听众决定。", "换个玩法时自己先示范，让对方挑、改或叫停。"],
       "characterName": "黎素",
       "label": "黎素",
       "prompt": "就只剩这一个字，你还是想念给海上的人听？",

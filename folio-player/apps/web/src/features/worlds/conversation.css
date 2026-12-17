@@ -99,3 +99,31 @@
   .exploration > header a { font-size: 14px; }
   .exploration-dock .chat-inputbox textarea { font-size: 16px; min-height: 32px; }
 }
+
+.conversation-speaker[data-mood="guarded"] { --mood: var(--sky); }
+.conversation-speaker[data-mood="wavering"] { --mood: color-mix(in srgb, var(--sky), var(--accent)); }
+.conversation-speaker[data-mood="flustered"] { --mood: var(--accent); }
+.conversation-speaker[data-mood="warm"] { --mood: var(--amber); }
+.conversation-speaker[data-mood="sharp"] { --mood: var(--danger); }
+.conversation-speaker .wc-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--sky-tint);
+  color: var(--mood, var(--sky));
+  font-size: 1rem;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--mood, var(--muted)) 60%, transparent),
+    0 0 10px color-mix(in srgb, var(--mood, transparent) 26%, transparent);
+}
+.conversation-speaker .wc-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.conversation-speaker .conversation-mood {
+  padding: 1px 7px;
+  border-radius: var(--pill);
+  background: color-mix(in srgb, var(--mood) 11%, transparent);
+  color: var(--mood);
+  font-size: .75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}

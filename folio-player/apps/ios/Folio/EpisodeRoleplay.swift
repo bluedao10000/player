@@ -333,6 +333,7 @@ struct RoleplaySession: Decodable, Identifiable {
   struct Turn: Decodable, Identifiable {
     let id: String
     let text, answer: String?
+    var mood, cue, stage, mode: String?
     var rerollId: String? = nil
 
     var replyID: String { rerollId ?? id }
@@ -351,7 +352,23 @@ struct RoleplaySession: Decodable, Identifiable {
   var revision: Int64? = nil
   var rerollAvailable: Bool? = nil
   var exchanges: [Turn] { state.turns.filter { $0.text != nil || $0.answer != nil } }
-  var canSpeak: Bool { ["acting", "analysis", "checking"].contains(state.mode) }
+  var canSpeak: Bool { state.mode != "ended" }
+
+  var milestones: [String: String] {
+    let stages = ["guarded", "wavering", "open"]
+    var highest: Int?
+    var labels: [String: String] = [:]
+    for turn in state.turns where turn.answer?.isEmpty == false {
+      guard let stage = turn.stage, let rank = stages.firstIndex(of: stage) else { continue }
+      if let highest {
+        guard rank > highest else { continue }
+        labels[turn.id] = stage == "open" ? "卸下心防" : "态度松动"
+      }
+      highest = rank
+    }
+    return labels
+  }
+
   var rerollTarget: Turn? {
     guard rerollAvailable == true, !revisionChanged, state.mode == "acting",
       let target = exchanges.last(where: { $0.text?.isEmpty == false && $0.answer?.isEmpty == false }),
@@ -389,9 +406,7 @@ struct RoleplayRoomReference: Equatable {
     guard room.id == id, !room.revisionChanged, room.entry?.id == scene,
       room.entry?.character == character, room.revision == nil || room.revision == revision
     else { throw RoleplayRestorationIssue.revised }
-    if room.state.mode == "ended", !endedAllowed { throw RoleplayRestorationIssue.ended }
-    guard room.canSpeak || (endedAllowed && room.state.mode == "ended")
-    else { throw RoleplayRestorationIssue.unavailable }
+    if !room.canSpeak && !endedAllowed { throw RoleplayRestorationIssue.ended }
   }
 }
 
@@ -434,8 +449,7 @@ extension ActivityConversation {
       room.revision == nil || room.revision == revision else {
       throw RoleplayRestorationIssue.revised
     }
-    if room.state.mode == "ended" { throw RoleplayRestorationIssue.ended }
-    guard room.canSpeak else { throw RoleplayRestorationIssue.unavailable }
+    if !room.canSpeak { throw RoleplayRestorationIssue.ended }
   }
 }
 
@@ -473,34 +487,166 @@ private struct EpisodeRoleplayAccess: View {
   }
 }
 
+struct RoleplayHighlight: Identifiable {
+  struct Quote: Identifiable {
+    let id: String
+    let number: Int
+    let cue, line: String
+  }
+  let current: Quote
+  let earlier: [Quote]
+  let question: String
+  var id: String { current.id }
+
+  init?(room: RoleplaySession, through target: RoleplaySession.Turn) {
+    guard !room.revisionChanged else { return nil }
+    var previous: [Quote] = []
+    for turn in room.state.turns {
+      guard turn.mode == nil || turn.mode == "acting",
+            let line = turn.answer?.trimmingCharacters(in: .whitespacesAndNewlines), !line.isEmpty else { continue }
+      let quote = Quote(id: turn.replyID, number: previous.count + 1,
+        cue: turn.cue?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "",
+        line: String(line.prefix(150)) + (line.count > 150 ? "…" : ""))
+      if turn.replyID == target.replyID {
+        current = quote
+        earlier = previous
+        let text = turn.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        question = String(text.prefix(64)) + (text.count > 64 ? "…" : "")
+        return
+      }
+      previous.append(quote)
+    }
+    return nil
+  }
+}
+
+private struct RoleplaySharePreview: View {
+  let highlight: RoleplayHighlight
+  let title, name: String
+  @Environment(\.dismiss) private var dismiss
+  private enum Format { case solo, dialogue, pair }
+  @State private var format = Format.solo
+  @State private var previous = ""
+
+  private func quote(_ item: RoleplayHighlight.Quote) -> some View {
+    VStack(alignment: .leading, spacing: 8) {
+      if format == .pair {
+        Text("第 \(item.number) 轮").font(.caption.weight(.medium)).foregroundStyle(sakura)
+      }
+      if !item.cue.isEmpty { Text(verbatim: item.cue).font(.footnote).foregroundStyle(.secondary) }
+      Text(verbatim: item.line).font(.system(size: 20, weight: .medium, design: .serif)).lineSpacing(5)
+    }
+  }
+
+  private var card: some View {
+    VStack(alignment: .leading, spacing: 18) {
+      Text(verbatim: title).font(.subheadline).foregroundStyle(.secondary)
+      Text(verbatim: name).font(.title2.bold()).foregroundStyle(sakura)
+      if format == .dialogue {
+        Text(verbatim: "我　" + highlight.question).font(.body).foregroundStyle(.secondary)
+      } else if format == .pair, let prior = highlight.earlier.first(where: { $0.id == previous }) ?? highlight.earlier.last {
+        quote(prior)
+        Divider()
+      }
+      quote(highlight.current)
+      Divider()
+      Text("Folio 时光   ·   AI 同人演绎").font(.caption).foregroundStyle(.secondary)
+    }
+    .fixedSize(horizontal: false, vertical: true)
+    .padding(22).frame(width: 360, alignment: .leading)
+    .background(LinearGradient(colors: [surface, ink], startPoint: .topLeading, endPoint: .bottomTrailing))
+    .environment(\.colorScheme, .dark).dynamicTypeSize(.large)
+  }
+
+  private var rendered: Image? {
+    let renderer = ImageRenderer(content: card)
+    renderer.scale = 3
+    return renderer.uiImage.map { Image(uiImage: $0) }
+  }
+
+  var body: some View {
+    NavigationStack {
+      ScrollView {
+        VStack(spacing: 16) {
+          Picker("分享内容", selection: $format) {
+            Text("单句").tag(Format.solo)
+            if !highlight.question.isEmpty { Text("问答").tag(Format.dialogue) }
+            if !highlight.earlier.isEmpty { Text("前后呼应").tag(Format.pair) }
+          }.pickerStyle(.segmented)
+          if format == .pair, let last = highlight.earlier.last {
+            Picker("选择前一句", selection: Binding(get: { previous.isEmpty ? last.id : previous }, set: { previous = $0 })) {
+              ForEach(highlight.earlier) { item in
+                Text(verbatim: "第 \(item.number) 轮　" + String(item.line.prefix(18))).tag(item.id)
+              }
+            }
+          }
+          if let image = rendered {
+            image.resizable().scaledToFit().frame(maxWidth: 360)
+            Text("分享前请检查图片中的私人信息。").font(.footnote)
+            ShareLink(item: image, preview: SharePreview(name, image: image)) {
+              Label("分享图片", systemImage: "square.and.arrow.up")
+            }.buttonStyle(.borderedProminent)
+          } else {
+            Text("无法生成图片")
+          }
+        }.padding()
+      }.navigationTitle("分享卡预览").navigationBarTitleDisplayMode(.inline)
+        .toolbar { Button("关闭") { dismiss() } }
+    }
+  }
+}
+
 private struct RoleplayLine: View {
   let name, line, messageID: String
   let animate: Bool
+  var mood, cue, milestone: String?
+  var share: (() -> Void)? = nil
   var reroll: (() -> Void)? = nil
   @Binding var feedback: String?
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @State private var appeared = false
+
+  private var border: Color {
+    switch mood {
+    case "guarded": sky.opacity(0.4)
+    case "wavering": Color(red: 0.76, green: 0.68, blue: 1).opacity(0.5)
+    case "flustered": sakura.opacity(0.55)
+    case "warm": starlightGold.opacity(0.45)
+    case "sharp": coralDanger.opacity(0.6)
+    default: hairline
+    }
+  }
+
   var body: some View {
     let shape = UnevenRoundedRectangle(topLeadingRadius: 5, bottomLeadingRadius: 18,
       bottomTrailingRadius: 18, topTrailingRadius: 18)
     let value = ConversationCopy.prose(line)
+    let action = cue?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+    let spokenLabel = [name, milestone, action, value].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "，")
     DialogueWidth(fraction: 0.84) {
       VStack(alignment: .leading, spacing: 8) {
+        if let milestone {
+          Text("✦ \(milestone)").font(.caption.weight(.medium)).foregroundStyle(starlightGold)
+        }
+        if !action.isEmpty {
+          Text(action).font(.footnote).foregroundStyle(editorialMuted)
+        }
         ForEach(Array(value.components(separatedBy: "\n\n").enumerated()), id: \.offset) { _, text in
           DialogueText(text: text)
         }
       }
       .padding(.horizontal, 14).padding(.vertical, 10)
-      .background(surface, in: shape).overlay(shape.strokeBorder(hairline, lineWidth: 0.5))
+      .background(surface, in: shape).overlay(shape.strokeBorder(border, lineWidth: 0.5))
     }
     .contentShape(Rectangle())
     .contextMenu {
       ConversationOptions(text: value, messageID: messageID, character: true, feedback: $feedback)
+      if let share { Button("分享角色回复", systemImage: "square.and.arrow.up", action: share) }
       if let reroll {
         Button("换个说法", systemImage: "arrow.clockwise", action: reroll)
       }
     }
-    .accessibilityElement(children: .combine).accessibilityLabel(name + "，" + value)
+    .accessibilityElement(children: .combine).accessibilityLabel(spokenLabel)
     .opacity(animate && !appeared ? 0 : 1)
     .offset(y: animate && !reduceMotion && !appeared ? 4 : 0)
     .onAppear {
@@ -544,6 +690,7 @@ private struct EpisodeRoleplayPanel: View {
   @State private var pending: (id: String, text: String)?
   @State private var sent = 0
   @State private var arrivingID: String?
+  @State private var highlight: RoleplayHighlight?
   @State private var showGuess = false
   @State private var feedback: String?
   @State private var canGuess = false
@@ -581,6 +728,9 @@ private struct EpisodeRoleplayPanel: View {
     Group {
       if let episode, let chat, let scene = chat.entry, !chat.revisionChanged, !choosing {
         dialogue(episode, chat, scene)
+          .sheet(item: $highlight) { item in
+            RoleplaySharePreview(highlight: item, title: title + " · " + episodeLabel, name: scene.characterName)
+          }
           .safeAreaInset(edge: .top, spacing: 0) { sceneBar(episode, scene) }
           .toolbar {
             ToolbarItem(placement: .principal) {
@@ -872,7 +1022,8 @@ private struct EpisodeRoleplayPanel: View {
 
   private func dialogue(_ episode: RoleplayEpisode, _ room: RoleplaySession, _ scene: RoleplayEpisode.Scene) -> some View {
     let turns = room.exchanges
-    let ended = room.state.mode == "ended"
+    let milestones = room.milestones
+    let ended = !room.canSpeak
     let rerollTarget = availableReroll(in: room)?.id
     return ConversationThread(latest: pending?.id ?? turns.last?.id, sent: sent) {
       stage(scene, showIntro: turns.isEmpty && pending == nil)
@@ -896,6 +1047,10 @@ private struct EpisodeRoleplayPanel: View {
           if let text = turn.text { ConversationReaderLine(text: text) }
           if let answer = turn.answer {
             RoleplayLine(name: scene.characterName, line: answer, messageID: turn.replyID, animate: arrivingID == turn.id,
+                         mood: turn.mood, cue: turn.cue, milestone: milestones[turn.id],
+                         share: turn.mode == nil || turn.mode == "acting" ? {
+                           highlight = RoleplayHighlight(room: room, through: turn)
+                         } : nil,
                          reroll: rerollTarget == turn.id ? { askToReroll() } : nil,
                          feedback: $feedback)
             rerollStatus(turn.id)

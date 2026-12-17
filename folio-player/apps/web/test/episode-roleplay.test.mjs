@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 
 const vite = await createServer({
   root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
@@ -11,6 +13,7 @@ test.after(() => vite.close())
 const { landing } = await vite.ssrLoadModule('/src/features/seo/landing.server.ts')
 const { episodeRoleplayTarget, sharedRoleplayHref } = await vite.ssrLoadModule('/src/features/worlds/episode-roleplay-links.ts')
 const { readRoleplayWorkContext } = await vite.ssrLoadModule('/src/features/worlds/episode-roleplay-context.ts')
+const { roleplaySession, SceneChat } = await vite.ssrLoadModule('/src/features/worlds/episode-roleplay.tsx')
 const parse = value => episodeRoleplayTarget(new URLSearchParams(value))
 
 test('chapter links distinguish episode, character and exact scene scopes', () => {
@@ -120,4 +123,67 @@ test('character SSR only links aired episodes with a public availability match',
   assert.doesNotMatch(links, /other-cast|unreleased|roleScene/)
   assert.doesNotMatch(html, /SSR 必须隐藏的提示/)
   assert.deepEqual(lookedUp.sort(), ['has-role', 'other-cast', 'unreleased'])
+})
+
+const portrait = '/i/' + 'c'.repeat(64)
+const variant = '/i/' + 'd'.repeat(64)
+const scene = { id: 'station', character: 'yuki', characterName: '小雪', label: '末班车', prompt: '你在等谁？',
+  moodPortraits: { wavering: variant } }
+const turn = { id: '1', mode: 'acting', text: '哪班车？', answer: '末班。' }
+const room = (turns, entry = scene) => ({ id: 'test', revisionChanged: false, entry, state: { mode: 'acting', turns } })
+
+test('roleplay accepts old replies and optional performance fields, rejecting invalid values', () => {
+  assert.ok(roleplaySession(room([turn], { ...scene, moodPortraits: undefined })))
+  for (const mood of ['calm', 'guarded', 'wavering', 'flustered', 'warm', 'sharp']) {
+    assert.ok(roleplaySession(room([{ ...turn, mood, cue: '手指按住车票', stage: 'guarded' }])))
+  }
+  for (const patch of [{ mood: 'tense' }, { mood: 'constructor' }, { stage: 'opened' }, { cue: [] }]) {
+    assert.equal(roleplaySession(room([{ ...turn, ...patch }])), false)
+  }
+  for (const moodPortraits of [[], null, { wavering: 1 }, { tense: portrait }]) {
+    assert.equal(roleplaySession(room([turn], { ...scene, moodPortraits })), false)
+  }
+})
+
+test('roleplay speakers use character art, quiet cues and one milestone per promotion', () => {
+  const render = (turns, characters = []) => {
+    const current = room(turns)
+    assert.ok(roleplaySession(current))
+    const html = renderToStaticMarkup(createElement(SceneChat, {
+      scene, current, reply: { message: '' }, storage: '', work: 'serial', chapter: 'four',
+      placement: { world: { work: {}, characters } },
+    }))
+    return html.split('role="log"')[1].split('<form')[0]
+  }
+  const cast = [{ slug: 'yuki', name: '雪', portrait }]
+  const html = render([turn, { ...turn, id: '2', mood: 'guarded', stage: 'guarded' },
+    { ...turn, id: '3', mood: 'wavering', stage: 'wavering', cue: '指尖按住车票', answer: '我再等会儿。' },
+    { ...turn, id: '4', mood: 'calm', stage: 'wavering', cue: '  ' },
+    { ...turn, id: '5', mood: 'warm', stage: 'open' }, { ...turn, id: '6', stage: 'open' }], cast)
+  assert.equal(html.match(/class="wc-avatar"/g).length, 6)
+  assert.equal(html.match(/<img /g).length, 6)
+  assert.equal(html.match(new RegExp('src="[^"]*' + portrait, 'g')).length, 5)
+  assert.equal(html.match(new RegExp('src="[^"]*' + variant, 'g')).length, 1)
+  assert.match(html, /✦ 态度松动.*data-mood="wavering".*动摇.*指尖按住车票.*我再等会儿。/)
+  assert.match(html, /✦ 卸下心防.*柔和/)
+  assert.equal(html.match(/scene-milestone/g).length, 2)
+  assert.equal(html.match(/scene-cue/g).length, 1)
+  assert.equal(html.match(/conversation-mood/g).length, 3)
+  const legacy = render([turn, { ...turn, id: '2', stage: 'open' }])
+  assert.match(legacy, /wc-avatar[^>]*>小<\/span>/)
+  assert.doesNotMatch(legacy, /<img |scene-milestone|scene-cue|conversation-mood/)
+})
+
+test('paired highlights contain only earlier acting excerpts, without private questions or later replies', async () => {
+  const { priorQuotes } = await vite.ssrLoadModule('/src/features/worlds/answer-share.tsx')
+  const turns = [
+    { mode: 'acting', text: '私人问题', answer: '守到天亮。', cue: ' 关灯 ' },
+    { mode: 'analysis', answer: '不应出现' },
+    { mode: 'acting', answer: ' ' },
+    { mode: 'acting', answer: '这灯你来关。' },
+    { mode: 'acting', answer: '再见。' },
+  ]
+  assert.deepEqual(priorQuotes(turns, turns[0]), [])
+  assert.deepEqual(priorQuotes(turns, turns[3]), [{ number: 1, excerpt: '守到天亮。', cue: '关灯' }])
+  assert.deepEqual(priorQuotes(turns, { ...turns[3] }), [])
 })

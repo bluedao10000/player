@@ -190,3 +190,18 @@
   background: transparent;
   color: inherit;
 }
+
+.episode-roleplay-turns .conversation-speaker { flex-wrap: wrap; }
+.episode-roleplay-turns .scene-cue {
+  margin: .75rem 0 .5rem;
+  padding-inline-start: .65rem;
+  border-inline-start: 2px solid var(--accent-line);
+  color: var(--muted);
+  font: .875rem/1.6 var(--font);
+}
+.scene-milestone {
+  color: var(--accent-hover);
+  text-align: center;
+  font-size: .8125rem;
+  letter-spacing: .08em;
+}

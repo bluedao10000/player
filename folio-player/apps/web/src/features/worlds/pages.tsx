@@ -99,7 +99,7 @@ export function WorkPage({ search = '', ...world }: WorldOverview & { search?: s
     return <main className="column conversation-landing">
       <a href={world.work.href}>{world.work.title}</a>
       <EpisodeRoleplay work={world.work.slug} chapter={selected.chapter.slug} isolated
-        invitation={{ scene: roleScene || '', prompt }}/>
+        invitation={{ scene: roleScene || '', prompt, cast: world.characters }}/>
     </main>
   }
   if (session || params.get('explore') === '1' || params.has('prompt')) {

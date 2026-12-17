@@ -210,7 +210,8 @@
 
 .wc-share-edit { display: grid; gap: 8px; }
 .wc-share-edit small { color: var(--muted); }
-.wc-share-edit textarea, .wc-share-edit > input {
+.wc-share-edit label { min-width: 0; }
+.wc-share-edit select, .wc-share-edit textarea, .wc-share-edit > input {
   display: block; box-sizing: border-box; width: 100%; padding: 8px;
   font: inherit; color: var(--text); background: var(--raised); border: 1px solid var(--dim); border-radius: 8px;
 }

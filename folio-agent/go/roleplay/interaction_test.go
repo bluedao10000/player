@@ -1,0 +1,118 @@
+package roleplay
+
+import (
+	"context"
+	"encoding/json"
+	"slices"
+	"strings"
+	"testing"
+)
+
+func TestSignalReferencesAreBoundedAndRebuiltFromAcceptedSpeech(t *testing.T) {
+	first := spokenTurn("怎么叫你？", "暗号只看左手，第二次再过来。")
+	first.Cue = "左手碰耳后"
+	first.Mood = MoodWarm
+	history := []Exchange{first, spokenTurn("现在呢？", "算第一回。")}
+	for range 6 {
+		history = append(history, spokenTurn("然后呢？", "定金照旧。"))
+	}
+	history = append(history, Exchange{Answer: "暗号作废", Cue: "不能用"})
+	c := conversationForModel(history, "现在用右手吗？")
+	if !slices.Equal(c.Agreements, []int{1, 2, 6, 7, 8}) || c.Dialogue[0].Cue != first.Cue || c.Dialogue[0].Mood != "" || len(c.RecentCues) != 0 {
+		t.Fatalf("signal context: %+v", c)
+	}
+	for range 24 {
+		history = append(history, spokenTurn("然后呢？", "嗯。"))
+	}
+	c = conversationForModel(history, "记得暗号吗？")
+	data, _ := json.Marshal(c)
+	if len(c.Agreements) != 0 || strings.Contains(string(data), "左手") {
+		t.Fatal("improvised agreement escaped recent dialogue")
+	}
+}
+
+func TestInteractionDirectionsSingleCallAndLegacyScene(t *testing.T) {
+	a, b := spokenTurn("我想说。", "麦给你开着。"), spokenTurn("说什么？", "你念给我听。")
+	a.Stage = StageOpen
+	a.Cue, b.Cue = "眼神一闪", "手指停在桌边"
+	scene := Scene{InteractionHabits: []string{"让对方挑选重音"}}
+	entry, _ := json.Marshal(scene.Entry())
+	if strings.Contains(string(entry), "重音") {
+		t.Fatal("private habit leaked")
+	}
+	for _, tc := range []struct{ q, want string }{
+		{"陪我做点别的。", "换件事"}, {"我要走了。", "作别"}, {"刚才听错了。", "调整受影响"}, {"我替你接班。", "具体心意"},
+	} {
+		calls := 0
+		model := ModelFunc(func(_ context.Context, ins, data string) (string, error) {
+			calls++
+			if strings.Contains(ins, "对麦说话") != (tc.want != "作别") {
+				t.Errorf("unexpected activity guidance for %q", tc.q)
+			}
+			for _, part := range []string{tc.want, "主动先做", "挑选重音"} {
+				if !strings.Contains(ins, part) {
+					t.Errorf("missing %s", part)
+				}
+			}
+			if strings.Contains(ins, "前两轮都有动作") || strings.Contains(ins, "三分之一") {
+				t.Error("fixed cue beat")
+			}
+			return "知道了。", nil
+		})
+		if _, err := Turn(context.Background(), model, scene, State{Turns: []Exchange{a, b}}, Input{Action: Speak, Text: tc.q}, "zh-CN"); err != nil || calls != 1 {
+			t.Fatal(err, calls)
+		}
+	}
+	if s := (conversation{}).playDirection(StageGuarded); strings.Contains(s, "心事已说过") {
+		t.Fatal("premature guidance")
+	}
+	if got := conversationForModel([]Exchange{a}, "换件事做吧").recentActivities(true); len(got) != 1 {
+		t.Fatal(got)
+	}
+}
+
+func TestCueDensityTracksSixAcceptedReplies(t *testing.T) {
+	var turns []Exchange
+	for _, cue := range []string{"手指一顿", "看着窗外", "", "俯身", "轻轻放下", ""} {
+		x := spokenTurn("继续吧", "好。")
+		x.Cue = cue
+		turns = append(turns, x)
+	}
+	if !strings.Contains(conversationForModel(turns, "继续").cueDirection(), "较密") {
+		t.Fatal("dense rhythm not detected")
+	}
+	turns = append(turns, spokenTurn("嗯", "好"))
+	if conversationForModel(turns, "继续").cueDirection() != "" {
+		t.Fatal("old cues contributed to density")
+	}
+}
+
+func TestCountedGestureMayRepeatWithoutBypassingVoiceFilter(t *testing.T) {
+	x := spokenTurn("什么时候过去？", "左手是信号，算第一回。")
+	x.Cue = "左手碰耳后"
+	m := ModelFunc(func(context.Context, string, string) (string, error) {
+		return `{"mood":"guarded","cue":"左手碰耳后","line":"这是第二次，过来。"}`, nil
+	})
+	state := State{Turns: []Exchange{x}}
+	input := Input{Action: Speak, Text: "现在呢？"}
+	got, err := Turn(context.Background(), m, Scene{}, state, input, "zh-CN")
+	if err != nil || got.Turns[1].Cue != x.Cue {
+		t.Fatal(got, err)
+	}
+	scene := Scene{Voice: &Voice{Locale: "zh-CN", Samples: []VoiceSample{{Text: x.Cue}}}}
+	if _, err := Turn(context.Background(), m, scene, state, input, "zh-CN"); err == nil {
+		t.Fatal("private gesture quoted")
+	}
+}
+
+func TestDeferredDisclosureAndDepartureTakePriority(t *testing.T) {
+	history := []Exchange{spokenTurn("能告诉我吗？", "我那半句，收台了再说。"), spokenTurn("怎么做？", "麦还开着。"), spokenTurn("然后呢？", "念给我听。")}
+	c := conversationForModel(history, "我得走了。")
+	if !slices.Equal(c.Agreements, []int{1}) {
+		t.Fatal(c.Agreements)
+	}
+	ins := c.playDirection(StageOpen)
+	if !strings.Contains(ins, "作别") || strings.Contains(ins, "换一件真正不同") {
+		t.Fatal(ins)
+	}
+}

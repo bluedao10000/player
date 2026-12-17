@@ -35,14 +35,19 @@ export function usePendingReply() {
   }
 }
 
-type StageProps = {
-  work: string; chapter: string; storage: string; embedded?: WorldOverview
-  name: string; label: string; identity: string; opening: string; prompt: string; share?: string
-  draft: string; busy: boolean; pending: ReturnType<typeof usePendingReply>; onDraft: (value: string) => void
-  started: boolean; children: ReactNode; header: ReactNode; canSpeak: boolean
+export function scenePortrait(cast: WorldOverview['characters'] | undefined, character: string | undefined, name: string) {
+  const person = (character && cast?.find(item => item.slug === character)) || cast?.find(item => item.name === name)
+  return person?.portrait
 }
 
-export function SceneStage({ work, chapter, storage, embedded, name, label, identity, opening, prompt, share,
+type StageProps = {
+  work: string; chapter: string; storage: string; embedded?: WorldOverview
+  character?: string; name: string; label: string; identity: string; opening: string; prompt: string; share?: string
+  draft: string; busy: boolean; pending: ReturnType<typeof usePendingReply>; onDraft: (value: string) => void
+  started: boolean; children: (portrait?: string) => ReactNode; header: ReactNode; canSpeak: boolean
+}
+
+export function SceneStage({ work, chapter, storage, embedded, character, name, label, identity, opening, prompt, share,
   draft, busy, pending, onDraft, started, children, header, canSpeak }: StageProps) {
   const [world, setWorld] = useState(embedded)
   const [failed, setFailed] = useState(false)
@@ -130,13 +135,12 @@ export function SceneStage({ work, chapter, storage, embedded, name, label, iden
     setBelow(false)
   }
   const episode = (world?.chapters ?? world?.storylines?.flatMap(row => row.chapters))?.find(item => item.slug === chapter)
-  const person = world?.characters?.find(item => item.name === name)
-  const display = person?.name || name
+  const portrait = scenePortrait(world?.characters, character, name)
   const art = episode?.image || world?.work.hero_asset_key
-  const scene = label || episode?.title || display
+  const scene = label || episode?.title || name
   const options = sceneReplies(opening, prompt)
   const compact = (started || !!pending.message) && !expanded
-  const roleName = copy.role.replace('{name}', display)
+  const roleName = copy.role.replace('{name}', name)
   const selected = options.includes(draft)
   useEffect(() => {
     if (pending.message && !ask) latest()
@@ -177,8 +181,8 @@ export function SceneStage({ work, chapter, storage, embedded, name, label, iden
       </div>}
       <div hidden={ask} className="scene-role" ref={role}>
         <div className="scene-start">
-          <div className="scene-speaker"><CharacterAvatar name={display} portrait={person?.portrait} size={46}/>
-            <div><strong>{display}</strong><small>{copy.ai} · {identity}</small></div></div>
+          <div className="scene-speaker"><CharacterAvatar name={name} portrait={portrait} size={46}/>
+            <div><strong>{name}</strong><small>{copy.ai} · {identity}</small></div></div>
           {opening && <p className="scene-line">{opening}</p>}
           {first && <div className="scene-options">
             <small role="status">{kept && draft && !selected ? copy.edit : copy.intro}</small>
@@ -191,7 +195,7 @@ export function SceneStage({ work, chapter, storage, embedded, name, label, iden
               }}>{option}</button>)}
           </div>}
         </div>
-        {children}
+        {children(portrait)}
         {pending.message && <div className="scene-pending" role="status">
           <p className="conversation-reader">{pending.message}</p>{copy.waiting}
           <button type="button" data-slow={slow || undefined} onClick={pending.stop}>{copy.stop}</button></div>}

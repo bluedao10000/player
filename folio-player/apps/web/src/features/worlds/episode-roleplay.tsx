@@ -1,9 +1,10 @@
-import { SceneStage, savedScene, saveScene, usePendingReply } from './scene-stage'
+import { SceneStage, scenePortrait, savedScene, saveScene, usePendingReply } from './scene-stage'
 import { siteOrigin } from '../../site'
-import { AnswerShare, shareExcerpt } from './answer-share'
+import { AnswerShare, priorQuotes, shareExcerpt } from './answer-share'
 import { track } from '../analytics/events'
 import { CommunityLink } from '../post/community'
 import { Speaker } from './conversation'
+import { isMood, type Mood } from './roleplay-mood'
 import { explorationSessionId } from '@anime/shared/exploration'
 import type { WorldOverview } from '@anime/shared/knowledge'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
@@ -16,7 +17,10 @@ import './episode-roleplay.css'
 
 type Action = 'speak' | 'reroll'
 
-type Entry = { id: string; character?: string; characterName: string; readerIdentity?: string; label: string; prompt: string; opening?: string }
+type Entry = {
+  id: string; character?: string; characterName: string; readerIdentity?: string; label: string; prompt: string; opening?: string
+  moodPortraits?: Partial<Record<Mood, string>>
+}
 type Prediction = { title: string }
 type Commentary = {
   text: string
@@ -38,7 +42,8 @@ type Editorial = { commentary?: Commentary[]; predictions?: Prediction[]; follow
 type Status = { title?: string; workTitle?: string; episode: number; status: 'scheduled' | 'aired'; revision?: number }
 type Summary = { id: string; scene: string; resumable?: boolean }
 type Episode = Status & { watched: boolean; entries?: Entry[]; editorial?: Editorial; sessions?: Summary[] }
-type Turn = { id: string; text?: string; answer?: string; mode: string }
+type TrustStage = 'guarded' | 'wavering' | 'open'
+type Turn = { id: string; text?: string; answer?: string; mode: string; mood?: Mood; cue?: string; stage?: TrustStage }
 type Session = { id: string; scene?: string; revision?: number; state: { mode: string; turns: Turn[] }; entry?: Entry; opening?: string; rerollAvailable?: boolean; revisionChanged: boolean }
 
 const copy = {
@@ -73,6 +78,8 @@ function entry(value: unknown): value is Entry {
   return record(value) && stringFields(value, 'id', 'characterName', 'label', 'prompt') &&
     (value.character === undefined || roleplaySlug(value.character)) &&
     (value.opening === undefined || typeof value.opening === 'string') &&
+    (value.moodPortraits === undefined || (record(value.moodPortraits) &&
+      Object.entries(value.moodPortraits).every(([key, path]) => isMood(key) && typeof path === 'string'))) &&
     (value.readerIdentity === undefined || typeof value.readerIdentity === 'string')
 }
 function prediction(value: unknown): value is Prediction {
@@ -136,9 +143,12 @@ function episode(value: unknown): value is Episode {
 function turn(value: unknown): value is Turn {
   return record(value) && typeof value.id === 'string' && typeof value.mode === 'string' &&
     (value.text === undefined || typeof value.text === 'string') &&
-    (value.answer === undefined || typeof value.answer === 'string')
+    (value.answer === undefined || typeof value.answer === 'string') &&
+    (value.mood === undefined || isMood(value.mood)) &&
+    (value.cue === undefined || typeof value.cue === 'string') &&
+    (value.stage === undefined || value.stage === 'guarded' || value.stage === 'wavering' || value.stage === 'open')
 }
-function session(value: unknown): value is Session {
+export function roleplaySession(value: unknown): value is Session {
   return record(value) && typeof value.id === 'string' && typeof value.revisionChanged === 'boolean' &&
     (value.scene === undefined || roleplaySlug(value.scene)) && (value.revision === undefined || validRevision(value.revision)) &&
     record(value.state) && typeof value.state.mode === 'string' && validList(value.state.turns, turn) &&
@@ -318,7 +328,19 @@ export function roleplayEntries(entries: Entry[] = [], character?: string) {
   return character ? entries.filter(item => item.characterName === character) : entries
 }
 
-function SceneChat({ work, chapter, reply, storage, card, current, scene, busy, onBack, onTurn, placement, draftText, notice, onDraftChange, shareHref, backLabel, backHref, previous }: {
+function milestones(turns: Turn[]) {
+  const labels = new Map<Turn, string>()
+  const rank = { guarded: 1, wavering: 2, open: 3 }
+  let highest = 0
+  for (const turn of turns) {
+    if (!turn.answer || !turn.stage || rank[turn.stage] <= highest) continue
+    if (highest) labels.set(turn, turn.stage === 'open' ? '卸下心防' : '态度松动')
+    highest = rank[turn.stage]
+  }
+  return labels
+}
+
+export function SceneChat({ work, chapter, reply, storage, card, current, scene, busy, onBack, onTurn, placement, draftText, notice, onDraftChange, shareHref, backLabel, backHref, previous }: {
   work: string; chapter: string; reply: ReturnType<typeof usePendingReply>; storage: string
   draftText?: string
   onDraftChange: (text: string) => void
@@ -336,6 +358,7 @@ function SceneChat({ work, chapter, reply, storage, card, current, scene, busy, 
   onTurn: (action: Action, text?: string) => Promise<boolean>
 }) {
   const turns = current?.state.turns ?? []
+  const promotions = milestones(turns)
   const currentMode = current?.state.mode ?? 'acting'
   const [saved] = useState(() => savedScene(storage).slice(0, 1500))
   const text = draftText ?? saved
@@ -363,27 +386,31 @@ function SceneChat({ work, chapter, reply, storage, card, current, scene, busy, 
     </div>
   </form>
   return <SceneStage work={work} chapter={chapter} storage={storage} embedded={placement?.world}
-    label={scene.label} name={name} opening={opening || ''} prompt={scene.prompt} share={current?.revisionChanged ? undefined : shareHref}
+    character={scene.character} label={scene.label} name={name} opening={opening || ''} prompt={scene.prompt} share={current?.revisionChanged ? undefined : shareHref}
     identity={scene.readerIdentity ? copy.identity.replace('{name}', scene.readerIdentity) : copy.self}
     draft={text} busy={busy} pending={reply} onDraft={onDraftChange} canSpeak={canSpeak} started={turns.length > 0}
     header={<>{backHref ? <a href={backHref}>{backLabel}</a> :
       <button type="button" disabled={busy} onClick={onBack}>{backLabel ?? copy.chooseScene}</button>}{previous}</>}>
-    <div className="episode-roleplay-turns" role="log" aria-live="polite">
-      {turns.filter(item => item.text || item.answer).map(item => <div key={item.id}>
-        {item.text && <p className="conversation-reader" aria-label={copy.reader}>{item.text}</p>}
-        {item.answer && <>
-          <Speaker name={name} mode={copy.roleMode}/>
-          <p className="wc-roleplay-text">{item.answer}</p>
-          {current?.rerollAvailable && canSpeak && item === turns.at(-1) &&
-            <button type="button" className="scene-reroll" disabled={busy} onClick={() => void onTurn('reroll')}>换个回答</button>}
-          {card && shareHref && item.mode === 'acting' && !current?.revisionChanged &&
-            <AnswerShare {...card} speaker={name} question={item.text} excerpt={shareExcerpt(item.answer)}
-              sharePath={shareHref.slice(siteOrigin.length)}/>}
-        </>}
-      </div>)}
-    </div>
-    {current?.revisionChanged ? <p role="status">{copy.revised}</p> : <>
-      {canSpeak ? (placement?.dock ? createPortal(composer, placement.dock) : composer) : <p role="status">{copy.ended}</p>}
+    {portrait => <>
+      <div className="episode-roleplay-turns" role="log" aria-live="polite">
+        {turns.filter(item => item.text || item.answer).map(item => <div key={item.id}>
+          {item.text && <p className="conversation-reader" aria-label={copy.reader}>{item.text}</p>}
+          {item.answer && <>
+            {promotions.has(item) && <div className="scene-milestone">✦ {promotions.get(item)}</div>}
+            <Speaker character={{ name, portrait, moodPortraits: scene.moodPortraits }} mood={item.mood} mode={copy.roleMode}/>
+            {item.cue?.trim() && <p className="scene-cue">{item.cue.trim()}</p>}
+            <p className="wc-roleplay-text">{item.answer}</p>
+            {current?.rerollAvailable && canSpeak && item === turns.at(-1) &&
+              <button type="button" className="scene-reroll" disabled={busy} onClick={() => void onTurn('reroll')}>换个回答</button>}
+            {card && shareHref && item.mode === 'acting' && !current?.revisionChanged &&
+              <AnswerShare key={item.answer} {...card} earlier={() => priorQuotes(turns, item)} speaker={name} question={item.text} cue={item.cue} mood={item.mood} excerpt={shareExcerpt(item.answer)}
+                sharePath={shareHref.slice(siteOrigin.length)}/>}
+          </>}
+        </div>)}
+      </div>
+      {current?.revisionChanged ? <p role="status">{copy.revised}</p> : <>
+        {canSpeak ? (placement?.dock ? createPortal(composer, placement.dock) : composer) : <p role="status">{copy.ended}</p>}
+      </>}
     </>}
   </SceneStage>
 }
@@ -399,7 +426,7 @@ function failure(error: unknown) {
   return copy.error
 }
 
-type Invitation = { scene: string; prompt: string }
+type Invitation = { scene: string; prompt: string; cast: WorldOverview['characters'] }
 type Draft = { id: string; text: string; requestId?: string }
 type Problem = 'invalid' | 'stale' | 'unavailable' | 'network' | 'restore'
 const wholeEpisode: EpisodeRoleplayTarget = { kind: 'episode' }
@@ -440,7 +467,7 @@ export function EpisodeRoleplay({ work, chapter, invitation, fallback, isolated 
   const reader = account && account !== 'error' ? account.id : undefined
   const [expired, setExpired] = useState<{ path: string; reader?: string }>()
   const path = 'roleplay/' + encodeURIComponent(work) + '/' + encodeURIComponent(chapter)
-  return <EpisodeRoleplayPanel key={JSON.stringify([path, reader, target, invitation, placement?.character])}
+  return <EpisodeRoleplayPanel key={JSON.stringify([path, reader, target, invitation?.scene, invitation?.prompt, placement?.character])}
     work={work} chapter={chapter} fallback={fallback} invitation={invitation} path={path} accountReady={account === null || Boolean(reader)}
     accountError={account === 'error'} reader={reader}
     isolated={isolated} placement={placement} target={target}
@@ -458,7 +485,7 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
   const catalogHref = episodeRoleplayHref(chapterHref)
   const draftKey = 'folio.' + path
   const scoped = target.kind === 'character' || target.kind === 'scene'
-  const scope = scoped ? JSON.stringify(target) : invitation ? JSON.stringify(invitation) : placement?.character ?? ''
+  const scope = scoped ? JSON.stringify(target) : invitation ? JSON.stringify(invitation, ['scene', 'prompt']) : placement?.character ?? ''
   const guest = useRef<string>(undefined)
   const expected = useRef(target.kind === 'invalid' ? undefined : target.revision)
   const aligned = useRef(false)
@@ -562,7 +589,7 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
       if (!id) return
       let restored: Session
       try {
-        restored = await read(path + '/sessions/' + id, session, { reader: accountId, signal })
+        restored = await read(path + '/sessions/' + id, roleplaySession, { reader: accountId, signal })
       } catch (error) {
         if (error instanceof ReaderRequestError && error.status === 404) {
           if (original) throw new ReaderRequestError('', 409, 'draft_not_claimed')
@@ -743,7 +770,7 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
       signal.throwIfAborted()
       if (!current) {
         const id = requestID('scene/' + scene.id)
-        const result = await read(path + '/sessions', session, { reader, signal, body: {
+        const result = await read(path + '/sessions', roleplaySession, { reader, signal, body: {
           id, scene: scene.id, readerIdentity: scene.readerIdentity ?? '',
           expectedRevision: expected.current, expectedCharacter: scene.character,
         } })
@@ -758,7 +785,7 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
       const targetId = action === 'reroll' ? current.state.turns.at(-1)?.id : undefined
       const id = requestID(turnKey(sessionID, action, targetId ?? text))
       try {
-        const result = await read(path + '/sessions/' + sessionID, session, { reader, signal, body: { id, action, text, targetId } })
+        const result = await read(path + '/sessions/' + sessionID, roleplaySession, { reader, signal, body: { id, action, text, targetId } })
         signal.throwIfAborted()
         if (result.id !== sessionID) throw changedRevision()
         checkSession(result, currentEntries, scene)
@@ -801,7 +828,7 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
     const scene = currentEntries.find(item => item.id === previous?.scene)
     if (!scene) return
     void run(async () => {
-      const result = await read(path + '/sessions/' + id, session, { reader: accountId })
+      const result = await read(path + '/sessions/' + id, roleplaySession, { reader: accountId })
       if (result.id !== id) throw changedRevision()
       checkSession(result, currentEntries, scene)
       return result
@@ -895,7 +922,8 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
         {!invitation && unavailableScene && <p role="status">{scoped ? '这个角色场景暂不可用。' : copy.unavailable}</p>}
         {invitation && !invited && <p>这个角色场景暂不可用。{alternate()}</p>}
         {invited && <div className="conversation-invite">
-          <Speaker name={invited.characterName} mode={copy.roleMode}/>
+          <Speaker mode={copy.roleMode} character={{ name: invited.characterName,
+            portrait: scenePortrait(invitation?.cast, invited.character, invited.characterName) }}/>
           <p>{invitation?.prompt || invited.prompt}</p>
           <button type="button" className="ui-btn episode-roleplay-enter" disabled={disabled}
             onClick={() => start(invited)}>和{invited.characterName}聊聊</button>
