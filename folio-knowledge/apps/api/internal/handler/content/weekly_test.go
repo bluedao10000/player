@@ -44,13 +44,26 @@ func TestPublicWeeklyUpdates(t *testing.T) {
     'regions',jsonb_build_object('cn',$1::timestamptz))),
 ('sample','roleplay/episode-2',jsonb_build_object('chapter','episode-2','episode',2,
     'regions',jsonb_build_object('cn',$2::timestamptz))),
+('sample','chapter/episode-3','{"chapter":{"href":"/work/sample/chapter/episode-3"}}'),
+('sample','roleplay/episode-3',jsonb_build_object('chapter','episode-3','episode',3,
+    'regions',jsonb_build_object('jp',$3::timestamptz - interval '7 days'),'jpPublishedAt',$3::timestamptz,
+    'scenes','[{"opening":"hidden"}]'::jsonb)),
+('sample','chapter/episode-4','{"chapter":{"href":"/work/sample/chapter/episode-4"}}'),
+('sample','roleplay/episode-4',jsonb_build_object('chapter','episode-4','episode',4,
+    'regions',jsonb_build_object('jp',$3::timestamptz))),
+('sample','chapter/episode-5','{"chapter":{"href":"/work/sample/chapter/episode-5"}}'),
+('sample','roleplay/episode-5',jsonb_build_object('chapter','episode-5','episode',5,
+    'regions',jsonb_build_object('jp',$3::timestamptz),'jpPublishedAt',$2::timestamptz)),
+('sample','chapter/episode-6','{"chapter":{"href":"/work/sample/chapter/episode-6"}}'),
+('sample','roleplay/episode-6',jsonb_build_object('chapter','episode-6','episode',6,
+    'regions','{}'::jsonb,'jpPublishedAt',$3::timestamptz)),
 ('sample','roleplay/no-public-chapter',jsonb_build_object('chapter','no-public-chapter','episode',3,
     'regions',jsonb_build_object('cn',$1::timestamptz))),
 ('withdrawn','world','{"work":{"title":"Withdrawn work"}}'),
 ('withdrawn','chapter/episode-1','{"chapter":{"href":"/work/withdrawn/chapter/episode-1"}}'),
 ('withdrawn','roleplay/episode-1',jsonb_build_object('chapter','episode-1','episode',1,
     'regions',jsonb_build_object('cn',$1::timestamptz)))`,
-		cnStart.Add(3*time.Hour), cnEnd); err != nil {
+		cnStart.Add(3*time.Hour), cnEnd, cnStart); err != nil {
 		t.Fatal(err)
 	}
 	mux := http.NewServeMux()
@@ -64,24 +77,27 @@ func TestPublicWeeklyUpdates(t *testing.T) {
 		}
 		return res
 	}
-	for _, tc := range []struct {
-		region  string
+	res := read(http.MethodGet, "?region=cn", http.StatusOK)
+	var response struct{ Items []map[string]any }
+	if err := json.Unmarshal(res.Body.Bytes(), &response); err != nil || len(response.Items) != 2 {
+		t.Fatalf("incorrect response: %s (%v)", res.Body, err)
+	}
+	for i, tc := range []struct {
 		chapter string
 		episode float64
 		status  string
+		at      time.Time
 	}{
-		{"cn", "episode-1", 1, "scheduled"},
+		{"episode-3", 3, "aired", cnStart},
+		{"episode-1", 1, "scheduled", cnStart.Add(3 * time.Hour)},
 	} {
-		res := read(http.MethodGet, "?region="+tc.region, http.StatusOK)
-		var response struct{ Items []map[string]any }
-		if err := json.Unmarshal(res.Body.Bytes(), &response); err != nil || len(response.Items) != 1 {
-			t.Fatalf("%s: incorrect response: %s (%v)", tc.region, res.Body, err)
-		}
-		item := response.Items[0]
+		item := response.Items[i]
+		raw, _ := item["airedAt"].(string)
+		at, err := time.Parse(time.RFC3339, raw)
 		if len(item) != 7 || item["work"] != "sample" || item["workName"] != "Sample work" ||
 			item["href"] != "/work/sample/chapter/"+tc.chapter || item["chapter"] != tc.chapter ||
-			item["status"] != tc.status || item["episode"] != tc.episode || item["airedAt"] == nil {
-			t.Fatalf("%s: incorrect or unsafe fields %v", tc.region, item)
+			item["status"] != tc.status || item["episode"] != tc.episode || err != nil || !at.Equal(tc.at) {
+			t.Fatalf("%s: incorrect or unsafe fields %v", tc.chapter, item)
 		}
 	}
 	head := read(http.MethodHead, "?region=cn", http.StatusOK)

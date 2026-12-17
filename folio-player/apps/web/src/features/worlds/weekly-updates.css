@@ -46,3 +46,8 @@
   gap: .35rem;
 }
 .folio-weekly-actions a.ui-btn { text-decoration: none; }
+
+.folio-weekly-more > summary {
+  cursor: pointer;
+  padding-block: .9rem;
+}

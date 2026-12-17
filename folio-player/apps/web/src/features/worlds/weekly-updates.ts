@@ -12,7 +12,7 @@ export type WeeklyUpdate = {
 export const weeklyUpdatesPath = '/api/v1/knowledge/weekly-updates'
 export const weeklyWatchesAction = 'weekly-watches'
 export const weeklyFollowsAction = 'weekly-follows'
-const weeklyLimit = 24
+const watchBatchSize = 24
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 export function episodeKey(item: Pick<WeeklyUpdate, 'work' | 'chapter'>) {
@@ -65,7 +65,7 @@ export async function weeklyUpdates() {
 }
 
 export function weeklyRows(updates: WeeklyUpdate[], follows?: Set<string>, progress?: WeeklyProgress) {
-  if (!follows?.size) return updates.slice(0, weeklyLimit)
+  if (!follows?.size) return updates
   const { watched, chatted } = progress ?? {}
   const followed = updates.filter(item => follows.has(item.work))
   const toWatch = followed.filter(item => item.status === 'aired' && !watched?.has(episodeKey(item)))
@@ -74,7 +74,7 @@ export function weeklyRows(updates: WeeklyUpdate[], follows?: Set<string>, progr
   const done = followed.filter(item => item.status === 'aired' && watched?.has(episodeKey(item)))
   const continueChat = done.filter(item => chatted?.has(episodeKey(item)))
   const finished = done.filter(item => !chatted?.has(episodeKey(item)))
-  return [...toWatch, ...continueChat, ...finished, ...toAir, ...updates.filter(item => !follows.has(item.work))].slice(0, weeklyLimit)
+  return [...toWatch, ...continueChat, ...finished, ...toAir, ...updates.filter(item => !follows.has(item.work))]
 }
 
 export function weeklyLocalTime(airedAt: string | undefined, timeZone?: string) {
@@ -95,9 +95,9 @@ export type WeeklyProgress = { watched: Set<string>; chatted: Set<string> }
 export async function readWeeklyWatches(items: WeeklyUpdate[], fetchBatch: (query: string) => Promise<unknown>) {
   const episodes = items.filter(item => item.status === 'aired').map(episodeKey)
   const batches = []
-  for (let start = 0; start < episodes.length; start += weeklyLimit) {
+  for (let start = 0; start < episodes.length; start += watchBatchSize) {
     const query = new URLSearchParams()
-    for (const episode of episodes.slice(start, start + weeklyLimit)) query.append('episode', episode)
+    for (const episode of episodes.slice(start, start + watchBatchSize)) query.append('episode', episode)
     batches.push(fetchBatch(query.toString()))
   }
   const watched = new Set<string>()

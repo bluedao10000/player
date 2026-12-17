@@ -11,7 +11,10 @@ import (
 const weeklyUpdatesQuery = `WITH aired AS (
  SELECT p.work, p.body->>'chapter' AS chapter,
    w.body#>>'{work,title}' AS work_name, c.body#>>'{chapter,href}' AS href,
-   (p.body->>'episode')::integer AS episode, (p.body->'regions'->>$1)::timestamptz AS aired_at
+   (p.body->>'episode')::integer AS episode,
+   -- Match the roleplay gate: JP releases open here at publication, not at broadcast.
+   (CASE WHEN p.body->'regions' ? 'jp' AND p.body ? 'jpPublishedAt'
+         THEN p.body->>'jpPublishedAt' ELSE p.body->'regions'->>$1 END)::timestamptz AS aired_at
  FROM knowledge_content_pages p
  JOIN knowledge_content_publications publication ON publication.work=p.work AND publication.published
  JOIN knowledge_content_pages w ON w.work=p.work AND w.page='world'

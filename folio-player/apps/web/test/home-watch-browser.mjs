@@ -11,9 +11,12 @@ const reading = target => `/work/${target.work}/chapter/${target.chapter}`
 const chat = target => reading(target) + `?roleplay=1&latestRevision=${target.revision}#episode-roleplay`
 const latest = [first, second].map(target => ({ ...target, status: 'aired', href: reading(target), image: '/art/bebop/old-town.webp',
   airedAt: '2026-12-01T10:00:00Z', availableAt: '2026-12-01T11:00:00Z' }))
+const weekly = [...latest, scheduled, ...Array.from({ length: 22 }, (_, i) => ({
+  ...scheduled, chapter: 'episode-' + (i + 6), episode: i + 6,
+}))]
 const upstream = createHTTPServer((request, response) => {
   const [path] = request.url.split('?')
-  const items = path.endsWith('/latest-updates') ? latest : path.endsWith('/weekly-updates') ? [...latest, scheduled] : []
+  const items = path.endsWith('/latest-updates') ? latest : path.endsWith('/weekly-updates') ? weekly : []
   response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ items }))
 })
 await new Promise(resolve => upstream.listen(0, '127.0.0.1', resolve))
@@ -169,6 +172,15 @@ try {
 
   const disabled = await source({}, false)
   assert.equal(await disabled.page.getByRole('button', { name: /看完了，聊/ }).count(), 0)
+  for (const js of [disabled, await source()]) {
+    const week = js.page.getByRole('region', { name: '本周更新' })
+    await week.waitFor()
+    assert.equal(await week.locator('.folio-weekly-row:visible').count(), 24)
+    await week.locator('summary').click()
+    assert.equal(await week.locator('.folio-weekly-row:visible').count(), 25)
+    assert.equal(await week.locator('.folio-weekly-row').last().getAttribute('href'), '/work/station')
+    if (js !== disabled) await js.context.close()
+  }
   await disabled.page.getByRole('link', { name: '聊第 4 集' }).click()
   assert.equal(disabled.page.url(), disabled.origin + chat(first))
   assert.deepEqual(disabled.writes, [])

@@ -178,9 +178,9 @@ test('the domestic home keeps recent and featured chat links bound to the advert
     assert.ok(!featured.includes(pharmacyOpening.image))
     assert.ok(featured.includes(`href="${work.href}"`))
     assert.doesNotMatch(featured, /第一集的疑问|episode-one\?roleplay=1|东门 & 西门/)
-    assert.match(weekly, /本周新增/)
-    assert.match(weekly, /第 10 集<\/span><span>国内已播/)
-    assert.match(weekly, /第 11 集<\/span><span>国内待播/)
+    assert.match(weekly, /本周更新/)
+    assert.match(weekly, /第 10 集<\/span><span>已更新/)
+    assert.match(weekly, /第 11 集<\/span><span>待更新/)
     assert.ok(weekly.includes(href(recommendation.href, 42)))
     assert.ok(weekly.includes('href="/work/test-serial"'))
     assert.doesNotMatch(weekly, /episode-eleven\?roleplay=1/)
@@ -276,7 +276,7 @@ test('the domestic home keeps recent and featured chat links bound to the advert
   updates = [scheduled, episode]
   for (const html of await renderHome()) {
     assert.match(html, /Folio Agent · 剧情陪聊/)
-    assert.match(section(html, 'weekly-updates-heading'), /第 11 集<\/span><span>国内待播/)
+    assert.match(section(html, 'weekly-updates-heading'), /第 11 集<\/span><span>待更新/)
   }
 
   discovery = []

@@ -9,6 +9,8 @@ import {
 } from './weekly-updates'
 import './weekly-updates.css'
 
+const previewSize = 24
+
 type WeeklyProps = { updates: WeeklyUpdate[] | null; roleplay?: EpisodeWatchTarget[] | null }
 
 export function WeeklySection({ updates, roleplay }: WeeklyProps) {
@@ -77,33 +79,37 @@ function WeeklyEpisodes({ updates, roleplay, reader }: WeeklyProps & { reader?: 
   const currentWatches = watches?.updates === updates ? watches : undefined
   const { watched, chatted } = currentWatches?.progress ?? {}
   const rows = updates ? weeklyRows(updates, follows, currentWatches?.progress) : []
+  const entries = rows.map(item => {
+    const key = episodeKey(item)
+    const aired = item.status === 'aired'
+    const available = aired && roleplay?.find(episode => episodeKey(episode) === key && episode.episode === item.episode)
+    const continues = aired && chatted?.has(key)
+    return <li key={key}>
+      <a className="folio-weekly-row" href={aired ? roleplayChapterHref(item.work, item.chapter) : '/work/' + item.work}>
+        <strong>{item.workName}</strong>
+        <span>{labels.episode(item.episode)}</span>
+        <span>{labels[item.status]}
+          {aired && watched ? ' · ' + (watched.has(key) ? labels.watched : labels.unwatched) : ''}
+        </span>
+        {item.airedAt && <time dateTime={item.airedAt}>{weeklyLocalTime(item.airedAt, zone)}</time>}
+      </a>
+      <div className="folio-weekly-actions">
+        {continues ? <a className="ui-btn" href={weeklyChapterHref(item, true)}>{labels.resume}</a>
+          : available && <a className="ui-btn" href={watchEpisodeHref(available)}>找角色</a>}
+        {follows && <button className="ui-btn folio-weekly-follow" type="button" aria-pressed={follows.has(item.work)}
+          disabled={saving} onClick={() => void toggleFollow(item.work)}>{follows.has(item.work) ? labels.unfollow : labels.follow}</button>}
+      </div>
+    </li>
+  })
   return <section className="folio-weekly-updates" aria-labelledby="weekly-updates-heading">
     <h2 id="weekly-updates-heading">{labels.title}</h2>
     {updates === null && <p role="status">{labels.failed} <a href="/works">浏览作品</a></p>}
     {followError && <p role="status">{followError === 'load' ? labels.followsError : labels.followError}</p>}
     {currentWatches && !watched && <p role="status">{labels.watchesError}</p>}
-    {rows.length > 0 && <ul className="folio-weekly-list">
-      {rows.map(item => {
-        const key = episodeKey(item)
-        const aired = item.status === 'aired'
-        const available = aired && roleplay?.find(episode => episodeKey(episode) === key && episode.episode === item.episode)
-        const continues = aired && chatted?.has(key)
-        return <li key={key}>
-        <a className="folio-weekly-row" href={aired ? roleplayChapterHref(item.work, item.chapter) : '/work/' + item.work}>
-          <strong>{item.workName}</strong>
-          <span>{labels.episode(item.episode)}</span>
-          <span>{labels[item.status]}
-            {item.status === 'aired' && watched ? ' · ' + (watched.has(episodeKey(item)) ? labels.watched : labels.unwatched) : ''}
-          </span>
-          {item.airedAt && <time dateTime={item.airedAt}>{weeklyLocalTime(item.airedAt, zone)}</time>}
-        </a>
-        <div className="folio-weekly-actions">
-          {continues ? <a className="ui-btn" href={weeklyChapterHref(item, true)}>{labels.resume}</a>
-            : available && <a className="ui-btn" href={watchEpisodeHref(available)}>找角色</a>}
-          {follows && <button className="ui-btn folio-weekly-follow" type="button" aria-pressed={follows.has(item.work)}
-            disabled={saving} onClick={() => void toggleFollow(item.work)}>{follows.has(item.work) ? labels.unfollow : labels.follow}</button>}
-        </div>
-      </li>})}
-    </ul>}
+    {entries.length > 0 && <ul className="folio-weekly-list">{entries.slice(0, previewSize)}</ul>}
+    {entries.length > previewSize && <details className="folio-weekly-more">
+      <summary>其余 {entries.length - previewSize} 集</summary>
+      <ul className="folio-weekly-list">{entries.slice(previewSize)}</ul>
+    </details>}
   </section>
 }
