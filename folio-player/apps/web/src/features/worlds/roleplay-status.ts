@@ -1,4 +1,4 @@
-import { serverKnowledgeApiUrl, type ChapterCard } from '@anime/shared/knowledge'
+import { serverKnowledgeApiUrl, type CharacterCard, type ChapterCard } from '@anime/shared/knowledge'
 import { episodeRoleplayHref, roleplayChapterHref, roleplaySlug } from './episode-roleplay-links'
 import { latestRevision } from './latest-updates'
 
@@ -52,18 +52,35 @@ export async function characterRoleplayLinks(work: string, character: string, ap
 
 type CharacterLinks = Map<string, { href: string; episode: number }>
 
+// Published Ops scenes use cast- plus the first six SHA-256 bytes of the name.
+// Only match names already visible and unambiguous in the work's public cast.
+async function castIds(people: CharacterCard[]) {
+  const ids = new Map<string, string>()
+  for (const { slug } of people) if (roleplaySlug(slug)) ids.set(slug, slug)
+  if (!globalThis.crypto?.subtle) return ids
+  const encoder = new TextEncoder()
+  await Promise.all(people.map(async ({ slug, name }) => {
+    if (!roleplaySlug(slug) || !name || people.some(p => p.slug !== slug && p.name === name)) return
+    const digest = await crypto.subtle.digest('SHA-256', encoder.encode(name))
+    const id = 'cast-' + Array.from(new Uint8Array(digest, 0, 6), b => b.toString(16).padStart(2, '0')).join('')
+    if (!ids.has(id)) ids.set(id, slug)
+  }))
+  return ids
+}
+
 // Focus on recent releases. Show each batch of matches as it arrives,
 // without scanning hundreds of episodes on a long-running series.
-export async function workRoleplayLinks(work: string, chapters: ChapterCard[], characters: string[],
+export async function workRoleplayLinks(work: string, chapters: ChapterCard[], characters: CharacterCard[],
   signal: AbortSignal, onMatch?: (links: CharacterLinks) => void) {
   const links: CharacterLinks = new Map()
-  const remaining = new Set(characters.filter(roleplaySlug))
   if (!roleplaySlug(work)) return links
+  const ids = await castIds(characters)
+  const remaining = new Set(ids.values())
   const newest = chapters.filter(chapter => roleplaySlug(chapter.slug)).slice(-12).reverse()
   for (let i = 0; i < newest.length && remaining.size && !signal.aborted; i += 4) {
     const batch = newest.slice(i, i + 4)
     const previous = links.size
-    const requested = [...remaining]
+    const requested = [...ids.keys()].filter(id => remaining.has(ids.get(id)!))
     for (let j = 0; j < requested.length && !signal.aborted; j += 100) {
       const cast = requested.slice(j, j + 100)
       const statuses = await Promise.all(batch.map(chapter => publicRoleplayStatus(work, chapter.slug, 2500, signal, cast)))
@@ -71,10 +88,11 @@ export async function workRoleplayLinks(work: string, chapters: ChapterCard[], c
         const chapter = batch[index]
         if (status?.status !== 'aired' || !status.revision || (chapter.episode && chapter.episode !== status.episode)) return
         for (const character of status.characters ?? []) {
-          if (!cast.includes(character) || !remaining.delete(character)) continue
+          const slug = ids.get(character)
+          if (!slug || !cast.includes(character) || !remaining.delete(slug)) continue
           const href = episodeRoleplayHref(roleplayChapterHref(work, chapter.slug),
             { kind: 'character', revision: status.revision, character })
-          links.set(character, { href, episode: status.episode })
+          links.set(slug, { href, episode: status.episode })
         }
       })
     }

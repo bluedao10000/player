@@ -63,20 +63,26 @@ test('overview leads into chapters, character profiles and chat without exposing
   assert.match(render({ ...world, work: { ...work, format: 'film' }, chapters: [chapters[0]] }), /全片/)
   t.mock.method(globalThis, 'fetch', async target => {
     const url = new URL(target)
-    assert.equal(url.searchParams.get('characters'), 'guest')
+    assert.equal(url.searchParams.get('characters'), 'guest,cast-73fb94cc1e6b')
     const index = chapters.findIndex(item => url.pathname.endsWith('/' + item.slug + '/status'))
     return Response.json({ episode: index + 1, status: index === 2 ? 'scheduled' : 'aired', revision: 17, characters: ['guest', 'other'] })
   })
   const firstMatches = []
-  const targets = await workRoleplayLinks(work.slug, chapters, ['guest'], new AbortController().signal, result => firstMatches.push(result))
+  const targets = await workRoleplayLinks(work.slug, chapters, [guest], new AbortController().signal, result => firstMatches.push(result))
   assert.equal(firstMatches[0].get('guest').episode, 2)
+  t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({ episode: 3, status: 'aired', revision: 18, characters: ['cast-73fb94cc1e6b'] }))
+  const find = people => workRoleplayLinks(work.slug, chapters, people, new AbortController().signal)
+  assert.equal((await find([guest])).get('guest').href,
+    chapters[2].href + '?roleplay=1&latestRevision=18&roleCharacter=cast-73fb94cc1e6b#episode-roleplay')
+  assert.equal((await find([guest, { ...guest, slug: 'another' }])).size, 0)
   let scanned = 0
   t.mock.method(globalThis, 'fetch', async () => {
     scanned++
     return Response.json({ status: 'aired', episode: 1, revision: 1, characters: [] })
   })
   const series = Array.from({ length: 80 }, (_, index) => ({ slug: 'ep-' + index }))
-  await workRoleplayLinks(work.slug, series, ['guest'], new AbortController().signal)
+  await workRoleplayLinks(work.slug, series, [guest], new AbortController().signal)
   assert.equal(scanned, 12)
   assert.equal(targets.size, 1)
   assert.equal(targets.get('guest').href, chapters[1].href + '?roleplay=1&latestRevision=17&roleCharacter=guest#episode-roleplay')

@@ -16,7 +16,7 @@ function Cast({ world }: { world: WorldOverview }) {
   const [links, setLinks] = useState<Awaited<ReturnType<typeof workRoleplayLinks>>>()
   useEffect(() => {
     const controller = new AbortController()
-    void workRoleplayLinks(world.work.slug, readableChapters(world), world.characters.map(item => item.slug), controller.signal, setLinks)
+    void workRoleplayLinks(world.work.slug, readableChapters(world), world.characters, controller.signal, setLinks)
     return () => controller.abort()
   }, [world])
   const available = world.characters.filter(person => links?.has(person.slug))
