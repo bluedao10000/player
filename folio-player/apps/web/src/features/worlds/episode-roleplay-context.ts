@@ -1,4 +1,4 @@
-import { serverKnowledgeApiUrl, type ChapterCard, type WorldOverview } from '@anime/shared/knowledge'
+import { serverKnowledgeApiUrl, type WorldOverview } from '@anime/shared/knowledge'
 import { imageUrl, imageVariant } from '../../lib/images'
 import { roleplayChapterHref, roleplaySlug } from './episode-roleplay-links'
 
@@ -25,8 +25,7 @@ export async function readRoleplayWorkContext(work: string, chapter: string, epi
     const earlier = new Map<number, { episode: number; href: string }>()
     for (const item of chapters) {
       if (item.episode === undefined || !Number.isSafeInteger(item.episode) || item.episode < 1 || item.episode >= episode || !roleplaySlug(item.slug)) continue
-      const href = publicChapter(work, item)
-      if (href) earlier.set(item.episode, { episode: item.episode, href })
+      if (item.href === roleplayChapterHref(work, item.slug)) earlier.set(item.episode, { episode: item.episode, href: item.href })
     }
     const hero = overview.work.hero_asset_key
     const poster = hero && !/(?:^|\/)(?:episode[-_]|episode-scenes\/|episodes\/|scenes\/)/i.test(hero) ? imageUrl(hero) : undefined
@@ -39,9 +38,4 @@ export async function readRoleplayWorkContext(work: string, chapter: string, epi
   } catch {
     return
   }
-}
-
-function publicChapter(work: string, chapter: ChapterCard) {
-  const href = chapter.href
-  if (href === roleplayChapterHref(work, chapter.slug) || (work === 'tidepost' && href === '/story/' + chapter.slug)) return href
 }

@@ -217,7 +217,7 @@ func TestMediaReplay(t *testing.T) {
 				if !item.BindingError {
 					t.Fatalf("%s missing frozen passage %s/%s", item.ID, ref.Chapter, ref.Block)
 				}
-				cards = append(cards, Card{ID: prefix + "evidence/" + ref.Block, Kind: "evidence", Text: "", Href: readerChapterHref(item.Work, ref.Chapter, page.Card)})
+				cards = append(cards, Card{ID: prefix + "evidence/" + ref.Block, Kind: "evidence", Text: "", Href: readerChapterHref(item.Work, ref.Chapter)})
 				continue
 			}
 			pass := page.Passages()[index]
@@ -225,7 +225,7 @@ func TestMediaReplay(t *testing.T) {
 			if len(pass.Anchors) > 0 {
 				anchor = pass.Anchors[0]
 			}
-			card := Card{ID: prefix + "evidence/" + pass.Key, Kind: "evidence", Text: pass.Text, Href: readerChapterHref(item.Work, ref.Chapter, page.Card) + "#" + anchor}
+			card := Card{ID: prefix + "evidence/" + pass.Key, Kind: "evidence", Text: pass.Text, Href: readerChapterHref(item.Work, ref.Chapter) + "#" + anchor}
 			if item.ID == "bebop-bait" || item.ID == "tidepost-letter" {
 				for key, source := range current.manifest.Sources {
 					if source.Chapter == ref.Chapter && source.Block == ref.Block && source.Scene == "" {

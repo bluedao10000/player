@@ -37,18 +37,14 @@ const { once } = await import('node:events')
 const { chmodSync, readFileSync, writeFileSync, symlinkSync, mkdirSync } = await import('node:fs')
 const { createServer } = await import('node:http')
 const { DatabaseSync } = await import('node:sqlite')
-const { createModels } = await import('@earendil-works/pi-ai/models')
-const { createRegistry } = await import('@earendil-works/pi-durable')
 const { acquireStateLease } = await import('../src/sqlite-runtime.ts')
 const { parseStateConfig } = await import('../src/agent-config.ts')
 const { closeUsage, openUsage } = await import('../src/model-api.ts')
-const { closeStageHarness, openStageHarness } = await import('../src/stage-deadline.ts')
 const runtime = new URL('../src/sqlite-runtime.ts', import.meta.url).href
 const daemon = new URL('../src/server.ts', import.meta.url)
-const sourceCli = new URL('../src/episode-source-cli.ts', import.meta.url).pathname
 const strict = (path, extra = {}) => parseStateConfig({
-  FOLIO_AGENT_STRICT: '1', FOLIO_AGENT_PROFILE: 'reader',
-  FOLIO_AGENT_INSTANCE_ID: 'test-reader', AGENT_DB_PATH: path, ...extra,
+  FOLIO_AGENT_STRICT: '1',
+  FOLIO_AGENT_INSTANCE_ID: 'test-producer', AGENT_DB_PATH: path, ...extra,
 })
 
 function temp(t) {
@@ -77,73 +73,57 @@ async function child(t, args, extra, ready) {
   return { proc, closed, stdout: () => stdout, stderr: () => stderr }
 }
 
-async function holder(t, config, writer) {
+async function holder(t, config) {
   return child(t, ['--input-type=module', '-e', `
     import { acquireStateLease } from ${JSON.stringify(runtime)};
-    const lease = acquireStateLease(${JSON.stringify(config)}, ${JSON.stringify(writer)});
+    const lease = acquireStateLease(${JSON.stringify(config)});
     setInterval(() => {}, 1000);
     process.on('SIGTERM', () => { lease.release(); process.exit(0) });
     console.log('leased');
   `], {}, /leased/)
 }
 
-test('exclusive leases coordinate daemon and CLI across basenames and directory aliases, surviving process death', async t => {
+test('exclusive leases coordinate daemons across basenames and directory aliases, surviving process death', async t => {
   const dir = temp(t)
   const owned = join(dir, 'owned'), alias = join(dir, 'alias')
   const config = strict(join(owned, 'agent.sqlite'))
-  const first = await holder(t, config, 'server')
+  const first = await holder(t, config)
   symlinkSync(owned, alias)
   for (const attempted of [join(owned, 'other.sqlite'), join(alias, 'other.sqlite')]) {
-    assert.throws(() => acquireStateLease(strict(attempted), 'cli'), /contending writer/)
-    assert.throws(() => acquireStateLease(strict(attempted), 'server'), /contending writer/)
+    assert.throws(() => acquireStateLease(strict(attempted)), /contending writer/)
     assert.equal(existsSync(attempted), false)
   }
-  acquireStateLease(strict(join(dir, 'separate', 'agent.sqlite')), 'server').release()
+  acquireStateLease(strict(join(dir, 'separate', 'agent.sqlite'))).release()
   first.proc.kill('SIGTERM')
   assert.deepEqual(await first.closed, [0, null])
-  const writer = await holder(t, config, 'cli')
-  assert.throws(() => acquireStateLease(config, 'server'), /contending writer/)
+  const writer = await holder(t, config)
+  assert.throws(() => acquireStateLease(config), /contending writer/)
   writer.proc.kill('SIGKILL')
   assert.deepEqual(await writer.closed, [null, 'SIGKILL'])
-  acquireStateLease(config, 'server').release()
-})
-
-test('legacy CLI shares a SQLite read lock and legacy servers contend', async t => {
-  const path = join(temp(t), 'main.sqlite')
-  const legacy = parseStateConfig({ AGENT_DB_PATH: path })
-  await holder(t, legacy, 'cli')
-  acquireStateLease(legacy, 'cli').release()
-  assert.throws(() => acquireStateLease(strict(path), 'server'), /contending writer/)
-  const daemonLease = acquireStateLease(legacy, 'server')
-  try {
-    assert.throws(() => acquireStateLease(legacy, 'server'), /contending writer/)
-    acquireStateLease(legacy, 'cli').release()
-  } finally {
-    daemonLease.release()
-  }
+  acquireStateLease(config).release()
 })
 
 test('adoption preserves existing files and cannot override mismatch, corruption or symlinks', t => {
   const dir = temp(t)
   const path = join(dir, 'main.sqlite')
   writeFileSync(path, 'existing data')
-  assert.throws(() => acquireStateLease(strict(path), 'server'), /ADOPT_STATE/)
+  assert.throws(() => acquireStateLease(strict(path)), /ADOPT_STATE/)
   const config = strict(path, { FOLIO_AGENT_ADOPT_STATE: '1' })
-  acquireStateLease(config, 'server').release()
+  acquireStateLease(config).release()
   assert.equal(readFileSync(path, 'utf8'), 'existing data')
   const marker = join(dir, '.folio-agent-owner.json')
-  assert.deepEqual(JSON.parse(readFileSync(marker)), { version: 1, instanceId: 'test-reader', profile: 'reader' })
-  for (const changes of [{ instanceId: 'other' }, { profile: 'producer' }]) {
-    assert.throws(() => acquireStateLease({ ...config, ...changes }, 'server'), /does not match/)
-  }
-  assert.throws(() => acquireStateLease(parseStateConfig({ AGENT_DB_PATH: path }), 'server'), /strict Folio agent owner/)
+  assert.deepEqual(JSON.parse(readFileSync(marker)), { version: 1, instanceId: 'test-producer', profile: 'producer' })
+  assert.throws(() => acquireStateLease({ ...config, instanceId: 'other' }), /does not match/)
+  writeFileSync(marker, JSON.stringify({ version: 1, instanceId: 'test-producer', profile: 'other' }))
+  assert.throws(() => acquireStateLease(config), /does not match/)
+  assert.throws(() => acquireStateLease(parseStateConfig({ AGENT_DB_PATH: path })), /strict Folio agent owner/)
   writeFileSync(marker, '{')
-  assert.throws(() => acquireStateLease(config, 'server'), /Invalid .* owner marker/)
+  assert.throws(() => acquireStateLease(config), /Invalid .* owner marker/)
   for (const name of ['main.sqlite', '.folio-agent-lock.sqlite', '.folio-agent-owner.json']) {
     const linked = join(dir, 'linked-' + name)
     mkdirSync(linked, { mode: 0o700 })
     symlinkSync(path, join(linked, name))
-    assert.throws(() => acquireStateLease(strict(join(linked, 'main.sqlite')), 'server'), /reserved symlink/)
+    assert.throws(() => acquireStateLease(strict(join(linked, 'main.sqlite'))), /reserved symlink/)
   }
 })
 
@@ -155,19 +135,19 @@ test('strict leases reject permissive or foreign-owned resolved directories befo
   const config = strict(path, { FOLIO_AGENT_ADOPT_STATE: '1' })
   for (const mode of [0o770, 0o701]) {
     chmodSync(dir, mode)
-    assert.throws(() => acquireStateLease(config, 'server'), /no group or other permissions/)
+    assert.throws(() => acquireStateLease(config), /no group or other permissions/)
     assert.equal(existsSync(join(dir, '.folio-agent-lock.sqlite')), false)
   }
   chmodSync(dir, 0o700)
   const uid = process.geteuid()
   const owner = t.mock.method(process, 'geteuid', () => uid + 1)
-  assert.throws(() => acquireStateLease(config, 'cli'), /owned by the effective user/)
+  assert.throws(() => acquireStateLease(config), /owned by the effective user/)
   assert.equal(existsSync(join(dir, '.folio-agent-lock.sqlite')), false)
   owner.mock.restore()
-  acquireStateLease(config, 'server').release()
+  acquireStateLease(config).release()
 })
 
-test('strict adopted state rejects linked outbox and per-job databases at open', async t => {
+test('strict adopted state rejects a linked outbox at open', async t => {
   const dir = temp(t)
   const target = join(temp(t), 'foreign.sqlite')
   const foreign = new DatabaseSync(target)
@@ -175,66 +155,15 @@ test('strict adopted state rejects linked outbox and per-job databases at open',
   foreign.close()
   const before = readFileSync(target)
   const outbox = join(dir, 'model-usage.sqlite')
-  const job = join(dir, 'scene-existing.sqlite')
   symlinkSync(target, outbox)
-  symlinkSync(target, job)
-  const lease = acquireStateLease(strict(join(dir, 'main.sqlite'), { FOLIO_AGENT_ADOPT_STATE: '1' }), 'server')
+  const lease = acquireStateLease(strict(join(dir, 'main.sqlite'), { FOLIO_AGENT_ADOPT_STATE: '1' }))
   t.after(() => { closeUsage(); lease.release() })
   const previousStrict = process.env.FOLIO_AGENT_STRICT
   process.env.FOLIO_AGENT_STRICT = '1'
   t.after(() => previousStrict === undefined ? delete process.env.FOLIO_AGENT_STRICT : process.env.FOLIO_AGENT_STRICT = previousStrict)
 
   assert.throws(() => openUsage(lease.dir), /reserved symlink: model-usage\.sqlite/)
-  await assert.rejects(async () => {
-    const harness = await openStageHarness(job, { models: createModels(), registry: createRegistry() })
-    await closeStageHarness(job, harness)
-  }, /reserved symlink: scene-existing\.sqlite/)
   assert.deepEqual(readFileSync(target), before)
-})
-
-test('writing source CLI requires the strict database path and rejects a conflicting positional directory', { timeout: 5000 }, async t => {
-  const fixture = temp(t)
-  const configured = join(fixture, 'configured')
-  const positional = join(fixture, 'positional')
-  const cases = join(fixture, 'cases.json')
-  writeFileSync(cases, '[]')
-  mkdirSync(configured, { mode: 0o700 })
-  mkdirSync(positional, { mode: 0o700 })
-  const env = { FOLIO_AGENT_STRICT: '1', FOLIO_AGENT_PROFILE: 'producer', FOLIO_AGENT_INSTANCE_ID: 'source-cli' }
-  const missing = await child(t, [sourceCli, cases, positional], { ...env, AGENT_DB_PATH: undefined })
-  assert.deepEqual(await missing.closed, [1, null])
-  assert.match(missing.stderr(), /Invalid or missing AGENT_DB_PATH/)
-  const conflict = await child(t, [sourceCli, cases, positional], { ...env, AGENT_DB_PATH: join(configured, 'custom.sqlite') })
-  assert.deepEqual(await conflict.closed, [1, null])
-  assert.match(conflict.stderr(), /Positional state directory does not match AGENT_DB_PATH/)
-  for (const dir of [configured, positional]) {
-    assert.equal(existsSync(join(dir, '.folio-agent-lock.sqlite')), false)
-    assert.equal(existsSync(join(dir, '.folio-agent-owner.json')), false)
-    assert.equal(existsSync(join(dir, 'model-usage.sqlite')), false)
-  }
-})
-
-test('writing source CLI accepts a realpath alias and validates the configured database basename', { timeout: 5000 }, async t => {
-  const fixture = temp(t)
-  const dir = join(fixture, 'state')
-  const alias = join(fixture, 'alias')
-  const target = join(fixture, 'foreign.sqlite')
-  const cases = join(fixture, 'cases.json')
-  const episodes = [1, 2].map(number => ({ number, title: 'Episode ' + number, official: 'https://official.example/list' }))
-  writeFileSync(cases, JSON.stringify(episodes))
-  writeFileSync(target, 'foreign')
-  mkdirSync(dir, { mode: 0o700 })
-  symlinkSync(dir, alias)
-  symlinkSync(target, join(dir, 'custom.sqlite'))
-  const preload = 'data:text/javascript,' + encodeURIComponent('globalThis.fetch = async () => new Response("[]")')
-  const run = await child(t, ['--import', preload, sourceCli, cases, alias], {
-    FOLIO_AGENT_STRICT: '1', FOLIO_AGENT_PROFILE: 'producer', FOLIO_AGENT_INSTANCE_ID: 'source-cli',
-    AGENT_DB_PATH: join(dir, 'custom.sqlite'),
-  })
-  assert.deepEqual(await run.closed, [1, null])
-  assert.match(run.stderr(), /reserved symlink: custom\.sqlite/)
-  assert.equal(existsSync(join(dir, '.folio-agent-owner.json')), false)
-  assert.equal(readFileSync(target, 'utf8'), 'foreign')
 })
 
 test('occupied port startup unwinds the outbox and directory lease before immediate restart', async t => {
@@ -243,7 +172,9 @@ test('occupied port startup unwinds the outbox and directory lease before immedi
   blocker.listen(0, '127.0.0.1')
   await once(blocker, 'listening')
   t.after(() => new Promise(resolve => blocker.close(resolve)))
-  const env = { NODE_ENV: 'test', FOLIO_AGENT_STRICT: '0', FOLIO_AGENT_PROFILE: 'reader',
+  const env = { NODE_ENV: 'test', FOLIO_AGENT_STRICT: '0',
+    FOLIO_AGENT_TOKEN_PRODUCER: 'p'.repeat(32), FOLIO_AGENT_TOKEN_USAGE: 'u'.repeat(32),
+    FOLIO_MEDIA_DIR: join(dir, 'media'),
     AGENT_DB_PATH: join(dir, 'main.sqlite'), AGENT_HOST: '127.0.0.1', AGENT_PORT: String(blocker.address().port) }
   const failed = await child(t, [daemon.pathname], env)
   assert.deepEqual(await failed.closed, [1, null])

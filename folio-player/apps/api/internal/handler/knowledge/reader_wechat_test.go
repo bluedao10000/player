@@ -65,7 +65,7 @@ func TestWechatReaderAndMembership(t *testing.T) {
 		return out
 	}
 	flow := func(path string) gin.H {
-		data := call("POST", "reader/wechat/"+path, gin.H{"returnTo": "/story/last-ferry#resume"}, 200)
+		data := call("POST", "reader/wechat/"+path, gin.H{"returnTo": "/work/tidepost/chapter/last-ferry#resume"}, 200)
 		u, err := url.Parse(data["url"].(string))
 		if err != nil || u.Host != "open.weixin.qq.com" || u.Query().Get("redirect_uri") != "https://example.test/reader-auth/callback/wechat" {
 			t.Fatal("unexpected QR request")
@@ -79,7 +79,7 @@ func TestWechatReaderAndMembership(t *testing.T) {
 	call("POST", "reader/wechat/finish", first, 400)
 	me := call("GET", "reader/state", nil, 200)
 	id = me["id"].(string)
-	if me["email"] != nil || me["wechatLinked"] != true || me["plan"] != "free" || result["returnTo"] != "/story/last-ferry#resume" {
+	if me["email"] != nil || me["wechatLinked"] != true || me["plan"] != "free" || result["returnTo"] != "/work/tidepost/chapter/last-ferry#resume" {
 		t.Fatal("incorrect new reader")
 	}
 	call("POST", "reader/logout", gin.H{}, 204)
@@ -111,10 +111,10 @@ func TestWechatReaderAndMembership(t *testing.T) {
 	if call("GET", "reader/state", nil, 200)["plan"] != "free" {
 		t.Fatal("expired grant still active")
 	}
-	item := gin.H{"href": "/story/night-courier", "title": "a", "work": "b", "saved": true}
+	item := gin.H{"href": "/work/tidepost/chapter/night-courier", "title": "a", "work": "b", "saved": true}
 	call("POST", "reader/bookmark", item, 204)
 	call("POST", "reader/bookmark", item, 204)
-	item["href"] = "/story/last-ferry"
+	item["href"] = "/work/tidepost/chapter/last-ferry"
 	call("POST", "reader/bookmark", item, 204)
 	call("POST", "reader/merge", gin.H{"choice": "merge", "bookmarks": []any{item}}, 204)
 	if call("GET", "reader/state", nil, 200)["pending"] != false {

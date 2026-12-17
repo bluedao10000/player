@@ -1,18 +1,13 @@
 import { packHeaders, resetAnalyticsIdentity, track } from '../analytics/events'
 import { useEffect, useSyncExternalStore } from 'react'
 import {
+  chapterPath,
   readBookmarks,
   setBookmark,
   useBrowserRecord,
   type Bookmark,
 } from './bookmarks'
 
-export type Position = Bookmark & {
-  anchor: string
-  percent: number
-  excerpt: string
-  recordedAt: number
-}
 type Reader = {
   id: string
   email: string | null
@@ -21,7 +16,6 @@ type Reader = {
   wechatLinked: boolean
   pending: boolean
   bookmarks: Bookmark[]
-  positions: Position[]
 }
 type Account = Reader | null | undefined | 'error'
 let current: Account
@@ -179,7 +173,7 @@ export function useShelf() {
     reader === null
       ? local
       : reader && reader !== 'error'
-        ? reader.bookmarks
+        ? reader.bookmarks.filter(item => chapterPath.test(item.href))
         : undefined
   async function save(item: Bookmark, saved: boolean) {
     if (reader === null) {
@@ -201,10 +195,4 @@ export function useShelf() {
 }
 export function accountSnapshot() {
   return current
-}
-export function lastPosition(reader: Reader) {
-  const last = reader.positions[0]
-  return last
-    ? { ...last, resume: last.href + '#' + (last.anchor || 'resume') }
-    : null
 }

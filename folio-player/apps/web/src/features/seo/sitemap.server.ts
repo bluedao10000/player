@@ -24,7 +24,7 @@ export async function sitemap(head = false) {
   const xmlOrigin = readerPublicOrigin.replaceAll('&', '&amp;')
   try {
     const { items } = await sitemapEntries()
-    const pages = ['/', '/works', '/characters', '/stories'].map((href) => ({
+    const pages = ['/', '/works', '/characters'].map((href) => ({
       href,
       lastmod: null,
     }))

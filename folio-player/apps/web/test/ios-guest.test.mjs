@@ -43,7 +43,9 @@ test('iOS scopes guest grants to domestic chat and sign-in, taking the IP only f
     assert.equal(sent['X-Guest-Token'], token)
     assert.equal(sent['X-Guest-IP'], undefined)
   }
-  for (const path of ['state', 'membership', 'exploration/book/branches', 'roleplay/book/one/status']) {
+  assert.equal((await send('exploration/book/branches', false)).status, 404)
+  assert.equal(sent, undefined)
+  for (const path of ['state', 'membership', 'roleplay/book/one/status']) {
     await send(path, false)
     assert.equal(sent['X-Guest-Token'], undefined)
   }
@@ -115,7 +117,7 @@ test('iOS activity forwards only the cursor and the current identity', async t =
   const send = (path, query, method = 'GET', extra = {}) => iosAccountRequest(
     new Request(`https://reader.example/ios-account/${path}${query}`, {
       method, headers: { 'X-Reader-ID': id, 'X-Guest-Token': guest, 'X-Guest-IP': '192.0.2.9',
-        'X-Reader-Site-Context': 'global-v1', cookie: 'folio_reader=other', 'Content-Type': 'application/json', ...extra },
+        cookie: 'folio_reader=other', 'Content-Type': 'application/json', ...extra },
       body: method === 'POST' ? '{}' : undefined,
     }), path, '192.0.2.1')
 

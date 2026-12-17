@@ -14,25 +14,20 @@ import (
 type Mode string
 
 const (
-	Acting   Mode = "acting"
-	Checking Mode = "checking"
-	Analysis Mode = "analysis"
-	Ended    Mode = "ended"
+	Acting Mode = "acting"
+	Ended  Mode = "ended"
 )
 
 type Action string
 
 const (
-	Speak   Action = "speak"
-	Verify  Action = "verify"
-	Predict Action = "predict"
-	Resume  Action = "resume"
-	Exit    Action = "exit"
+	Speak Action = "speak"
+	Exit  Action = "exit"
 )
 
 var (
 	ErrInvalidTurn = errors.New("invalid roleplay turn")
-	ErrPaused      = errors.New("roleplay is paused or ended")
+	ErrEnded       = errors.New("roleplay has ended")
 )
 
 type Input struct {
@@ -71,7 +66,7 @@ func (in Input) Validate() error {
 		if strings.TrimSpace(in.Text) != "" && utf8.RuneCountInString(in.Text) <= 1500 {
 			return nil
 		}
-	case Verify, Predict, Resume, Exit:
+	case Exit:
 		if in.Text == "" && !in.Recommended {
 			return nil
 		}
@@ -91,15 +86,6 @@ func (in Input) Intent() Action {
 		"ここまで", "終わります", "ロールプレイをやめて", "여기까지", "그만할래", "그만 연기해":
 		return Exit
 	}
-	for _, phrase := range []string{
-		"原台词", "原臺詞", "原作台词", "给我看依据", "给我看证据", "这句有出处", "这是正片", "这是编的",
-		"original line", "original quote", "actual line", "in the original", "show me the evidence", "show me the source",
-		"is this canon", "did you make that up", "原作の台詞", "原作のセリフ", "根拠を見せて", "원래 대사", "실제 대사", "근거를 보여",
-	} {
-		if strings.Contains(text, phrase) {
-			return Verify
-		}
-	}
 	return Speak
 }
 
@@ -109,25 +95,13 @@ func Turn(ctx context.Context, model Model, scene Scene, state State, input Inpu
 		return state, err
 	}
 	if state.Mode == Ended {
-		return state, ErrPaused
+		return state, ErrEnded
 	}
 	next := Exchange{Input: input, Locale: locale}
 	switch input.Intent() {
-	case Verify:
-		next.Mode = Checking
-	case Predict:
-		next.Mode = Analysis
 	case Exit:
 		next.Mode = Ended
-	case Resume:
-		if state.Mode != Checking && state.Mode != Analysis {
-			return state, ErrInvalidTurn
-		}
-		next.Mode = Acting
 	case Speak:
-		if state.Mode != "" && state.Mode != Acting {
-			return state, ErrPaused
-		}
 		if model == nil {
 			return state, errors.New("roleplay model unavailable")
 		}

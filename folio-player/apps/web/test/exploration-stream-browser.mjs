@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
-import { chromium } from 'playwright'
+import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
 
 const api = process.env.KNOWLEDGE_API_URL
@@ -11,7 +11,7 @@ let browser
 try {
   await vite.listen()
   const url = new URL('http://127.0.0.1:' + vite.httpServer.address().port)
-  browser = await chromium.launch()
+  browser = await chromium.launch(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {})
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
   if (token) await context.addCookies([{ name: 'folio_reader', value: token, url: url.href }])
   const page = await context.newPage()

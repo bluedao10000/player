@@ -73,7 +73,7 @@ struct AgentHero: View {
         return "想聊哪部作品？先去挑一部。"
     }
     private var action: String {
-        if episode != nil { return "阅读本集" }
+        if episode != nil { return "查看本集" }
         return workChat ? "打开剧情陪聊" : "浏览作品目录"
     }
 

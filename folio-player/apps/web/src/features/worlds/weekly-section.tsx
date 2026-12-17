@@ -95,10 +95,10 @@ function WeeklyEpisodes({ updates, roleplay, reader }: WeeklyProps & { reader?: 
           <span>{labels[item.status]}
             {item.status === 'aired' && watched ? ' · ' + (watched.has(episodeKey(item)) ? labels.watched : labels.unwatched) : ''}
           </span>
-          {item.airedAt && <time dateTime={item.airedAt}>{weeklyLocalTime(item.airedAt, 'zh-CN', zone)}</time>}
+          {item.airedAt && <time dateTime={item.airedAt}>{weeklyLocalTime(item.airedAt, zone)}</time>}
         </a>
         <div className="folio-weekly-actions">
-          {continues ? <a className="ui-btn" href={weeklyChapterHref(item, undefined, true)}>{labels.resume}</a>
+          {continues ? <a className="ui-btn" href={weeklyChapterHref(item, true)}>{labels.resume}</a>
             : available && <a className="ui-btn" href={watchEpisodeHref(available)}>找角色</a>}
           {follows && <button className="ui-btn folio-weekly-follow" type="button" aria-pressed={follows.has(item.work)}
             disabled={saving} onClick={() => void toggleFollow(item.work)}>{follows.has(item.work) ? labels.unfollow : labels.follow}</button>}

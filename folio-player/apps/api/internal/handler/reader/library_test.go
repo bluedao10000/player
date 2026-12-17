@@ -10,9 +10,15 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
+type storedPosition struct {
+	model.Entry
+	TitleLang, WorkLang, ExcerptLang string
+}
+
 type testReaderLibrary struct {
 	Pending, MobileWechatLinked, AppleLinked, WechatLinked *bool
-	Bookmarks, Positions                                   []model.Entry
+	Bookmarks                                              []model.Entry
+	Positions                                              []storedPosition
 }
 
 func (a explorationTestAPI) libraryState(t *testing.T) testReaderLibrary {
@@ -25,29 +31,23 @@ func (a explorationTestAPI) libraryState(t *testing.T) testReaderLibrary {
 	return state
 }
 
-func (a explorationTestAPI) checkRestrictedProgress(t *testing.T, legacy model.Entry) {
+func (a explorationTestAPI) checkRestrictedProgress(t *testing.T, legacy storedPosition) {
 	t.Helper()
-	position := model.Entry{Href: "/story/last-ferry", Title: "末班渡船", Work: "白帆港", RecordedAt: legacy.RecordedAt + 1,
-		Localized: &model.PositionText{Title: "Last Ferry", Work: "Tidepost", Excerpt: "灯がともる。",
-			TitleLang: "en", WorkLang: "en", ExcerptLang: "ja"}}
-	post := func() {
-		t.Helper()
+	position := model.Entry{Href: "/work/tidepost/chapter/last-ferry", Title: "末班渡船", Work: "白帆港", RecordedAt: legacy.RecordedAt + 1}
+	for range 2 {
 		response := a.readerRequest("POST", "progress", position)
 		if response.Code != http.StatusNoContent {
 			t.Fatalf("restricted progress: %d %s", response.Code, response.Body)
 		}
 		state := a.libraryState(t)
-		if !slices.Equal(state.Positions, []model.Entry{position.WithLocalizedText(), legacy}) {
+		if !slices.Equal(state.Positions, []storedPosition{{position, "zh-CN", "zh-CN", "zh-CN"}, legacy}) {
 			t.Fatalf("restricted state positions: %+v", state.Positions)
 		}
+		position.RecordedAt++
 	}
-	post()
-	position.RecordedAt++
-	position.Localized = &model.PositionText{Title: "마지막 배", Work: "항구 우체국", TitleLang: "ko", WorkLang: "ko", ExcerptLang: "und"}
-	post()
 }
 
-func TestReaderProgressLanguageParity(t *testing.T) {
+func TestReaderProgressAndOneTimeImport(t *testing.T) {
 	a := newExplorationTestAPI(t, false)
 	post := func(path string, input any, want int) {
 		t.Helper()
@@ -59,50 +59,41 @@ func TestReaderProgressLanguageParity(t *testing.T) {
 	checkPositions := func(want ...model.Entry) {
 		t.Helper()
 		state := a.libraryState(t)
-		if !slices.Equal(state.Positions, want) {
+		if len(state.Positions) != len(want) {
 			t.Fatalf("stored positions: %+v, want %+v", state.Positions, want)
 		}
+		for i, expected := range want {
+			if state.Positions[i].Entry != expected {
+				t.Fatalf("stored position: %+v, want %+v", state.Positions[i], expected)
+			}
+		}
 	}
-	legacy := model.Entry{Href: "/story/night-courier", Title: "夜班邮差", Work: "白帆港",
-		Excerpt: "邮局的灯亮了。", Anchor: "passage-letter", RecordedAt: 1000, Percent: 25}
-	post("progress", legacy, http.StatusNoContent)
-	legacyStored := legacy
-	legacyStored.TitleLang, legacyStored.WorkLang, legacyStored.ExcerptLang = "zh-CN", "zh-CN", "zh-CN"
-	checkPositions(legacyStored)
-
-	english := legacy
-	english.RecordedAt++
-	english.Localized = &model.PositionText{Title: "Night Courier", Work: "Tidepost", Excerpt: "「待って」",
-		TitleLang: "en", WorkLang: "en", ExcerptLang: "ja"}
-	post("progress", english, http.StatusNoContent)
-	checkPositions(english.WithLocalizedText())
-	equal := legacy
-	equal.RecordedAt = english.RecordedAt
+	first := model.Entry{Href: "/work/pilot/chapter/episode-1", Title: "第一集", Work: "试播剧", RecordedAt: 1000, Percent: 25}
+	post("progress", first, http.StatusNoContent)
+	latest := first
+	latest.RecordedAt++
+	latest.Percent = 50
+	post("progress", latest, http.StatusNoContent)
+	equal := first
+	equal.RecordedAt = latest.RecordedAt
 	post("progress", equal, http.StatusNoContent)
-	post("progress", legacy, http.StatusNoContent)
-	checkPositions(english.WithLocalizedText())
+	post("progress", first, http.StatusNoContent)
+	checkPositions(latest)
 
-	japanese := model.Entry{Href: "/story/last-ferry", Title: "末班渡船", Work: "白帆港", Anchor: "reading-ferry",
-		RecordedAt: 2000, Percent: 50, Localized: &model.PositionText{Title: "最終便", Work: "潮の郵便局", Excerpt: "灯がともる。",
-			TitleLang: "ja", WorkLang: "ja", ExcerptLang: "ja"}}
-	korean := model.Entry{Href: "/story/lighthouse", Title: "灯塔", Work: "白帆港", Anchor: "reading-beacon",
-		RecordedAt: 3000, Percent: 65, Localized: &model.PositionText{Title: "등대", Work: "항구 우체국",
-			TitleLang: "ko", WorkLang: "ko", ExcerptLang: "und"}}
+	second := model.Entry{Href: "/work/pilot/chapter/episode-2", Title: "第二集", Work: "试播剧", RecordedAt: 2000, Percent: 50}
 	merge := struct {
-		Choice    string        `json:"choice"`
-		Bookmarks []model.Entry `json:"bookmarks"`
-		Positions []model.Entry `json:"positions"`
-	}{"merge", []model.Entry{japanese}, []model.Entry{japanese, korean}}
-	korean.Localized.ExcerptLang = "ko-kr"
-	post("progress", korean, http.StatusBadRequest)
+		Choice               string
+		Bookmarks, Positions []model.Entry
+	}{"merge", []model.Entry{second}, []model.Entry{first, second}}
+	merge.Positions[1].Percent = 101
 	post("merge", merge, http.StatusBadRequest)
-	checkPositions(english.WithLocalizedText())
-	korean.Localized.ExcerptLang = "und"
+	checkPositions(latest)
+	merge.Positions[1] = second
 	post("merge", merge, http.StatusNoContent)
-	checkPositions(korean.WithLocalizedText(), japanese.WithLocalizedText(), english.WithLocalizedText())
+	checkPositions(second, latest)
 	state := a.libraryState(t)
 	if state.Pending == nil || *state.Pending || state.MobileWechatLinked == nil || state.AppleLinked == nil || state.WechatLinked == nil ||
-		len(state.Bookmarks) != 1 || state.Bookmarks[0].Title != japanese.Title {
+		len(state.Bookmarks) != 1 || state.Bookmarks[0].Title != second.Title {
 		t.Fatalf("unexpected imported library: %+v", state)
 	}
 
@@ -113,7 +104,7 @@ func TestReaderProgressLanguageParity(t *testing.T) {
 	}); err != nil {
 		t.Fatal(err)
 	}
-	merge.Positions = []model.Entry{equal, {Href: "/story/unsent-letter", Title: "未寄出的信", Work: "白帆港", RecordedAt: 5000}}
+	merge.Positions[1].RecordedAt++
 	post("merge", merge, http.StatusNoContent)
-	checkPositions(korean.WithLocalizedText(), japanese.WithLocalizedText(), english.WithLocalizedText())
+	checkPositions(second, latest)
 }

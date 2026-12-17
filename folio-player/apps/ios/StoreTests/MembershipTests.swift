@@ -144,7 +144,7 @@ final class ReaderActivityTests: XCTestCase {
         XCTAssertEqual(row.page(title: "作品"), .guessDetail(row, "作品"))
         let result = RoleplayReveal(sourceChapter: row.chapter, sourceRevision: row.revision,
             predictionIndex: row.predictionIndex, title: "猜想", outcome: "confirmed", reason: "理由",
-            myNote: "我的理由", evidence: [.init(label: "出处", url: "/story/episode-2", quote: "引文")])
+            myNote: "我的理由", evidence: [.init(label: "出处", url: "/work/serial/chapter/episode-2", quote: "引文")])
         XCTAssertTrue(result.matches(row))
         XCTAssertEqual(result.evidence.first?.quote, "引文")
         XCTAssertFalse(result.matches(guess(index: 0, at: 100)))
@@ -296,24 +296,12 @@ final class WeeklyRoleplayTests: XCTestCase {
         XCTAssertFalse(reveal.matches(anotherEpisode))
     }
 
-    func testLegacyAndStructuredEpisodeNotesDecode() throws {
+    func testLightweightPredictionsDecodeWithOrWithoutOldFields() throws {
         let episode = try JSONDecoder().decode(RoleplayEpisode.self, from: Data(#"""
             {"episode":1,"status":"aired","watched":true,
-             "editorial":{"commentary":[
-                {"text":"Old commentary","evidence":[]},
-                {"text":"New summary","kind":"hype","hook":"The clock stops","setup":"Prior context",
-                 "payoff":"The platform remains closed","sceneId":"ask-june","question":"Did you see it?",
-                 "evidence":[],"payoffEvidence":[{"label":"Current scene","url":"/work/test/chapter/episode-1#paragraph-2"}]}
-             ]}}
+             "editorial":{"predictions":[{"title":"留下"},{"title":"离开","support":"旧版"}]}}
             """#.utf8))
-        XCTAssertNil(episode.revision)
-        let notes = try XCTUnwrap(episode.editorial?.commentary)
-        XCTAssertEqual(notes.first?.text, "Old commentary")
-        XCTAssertNil(notes.first?.hook)
-        XCTAssertNil(notes.first?.sceneId)
-        XCTAssertEqual(notes.last?.sceneId, "ask-june")
-        XCTAssertEqual(notes.last?.payoffEvidence?.first?.label, "Current scene")
-
+        XCTAssertEqual(episode.editorial?.predictions?.map(\.title), ["留下", "离开"])
         let scheduled = try JSONDecoder().decode(WeeklyEpisode.self, from: Data(#"""
             {"work":"serial","chapter":"episode-1","workName":"Serial","episode":1,
              "status":"scheduled","airedAt":"2026-12-12T08:00:00.000Z"}

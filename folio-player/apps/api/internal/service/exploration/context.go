@@ -157,12 +157,7 @@ func evidenceTitle(slug, title string) string {
 	return title
 }
 
-func readerChapterHref(work, chapter string, raw json.RawMessage) string {
-	var card struct{ Href string }
-	_ = json.Unmarshal(raw, &card)
-	if card.Href == "/story/"+chapter {
-		return card.Href
-	}
+func readerChapterHref(work, chapter string) string {
 	return "/work/" + work + "/chapter/" + chapter
 }
 
@@ -284,7 +279,7 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 	hrefs := map[string]string{}
 	sceneBlocks := map[[2]string]string{}
 	for _, ch := range chapters {
-		hrefs[ch.Slug] = readerChapterHref(scope.Work, ch.Slug, ch.Card)
+		hrefs[ch.Slug] = readerChapterHref(scope.Work, ch.Slug)
 		for _, passage := range ch.Passages() {
 			if !c.Visibility.Passage(ch.Slug, passage.Key, passage.Text) {
 				continue

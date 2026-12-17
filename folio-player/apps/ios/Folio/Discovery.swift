@@ -379,7 +379,7 @@ struct DiscoverHome: View {
                 .contentShape(Rectangle())
               }
               .accessibilityIdentifier("latest-episode-" + item.id)
-              .accessibilityHint("阅读本集")
+              .accessibilityHint("查看本集")
               if let scope = watchScope(item) {
                 Button(scope.confirmTitle) { confirm(item, scope: scope) }
                   .buttonStyle(EditorialButtonStyle(fullWidth: true))
@@ -500,7 +500,7 @@ struct DiscoverHome: View {
       guard let person = cast.first(where: { $0.image != nil }) ?? cast.first else { return nil }
       return CatalogItem(work: work, entry: person)
     }
-    let stories = (others + featured).compactMap { work -> CatalogItem? in
+    let episodes = (others + featured).compactMap { work -> CatalogItem? in
       work.chapters?.first.map { CatalogItem(work: work, entry: $0) }
     }
 
@@ -517,7 +517,7 @@ struct DiscoverHome: View {
     }
 
     if !portraits.isEmpty {
-      ReaderSection(title: "角色图鉴") {
+      ReaderSection(title: "本剧角色") {
         ScrollView(.horizontal) {
           LazyHStack(alignment: .top, spacing: 12) {
             ForEach(portraits.prefix(6)) { PortraitTile(item: $0).frame(width: 136) }
@@ -528,10 +528,10 @@ struct DiscoverHome: View {
       }
     }
 
-    if !stories.isEmpty {
+    if !episodes.isEmpty {
       ReaderSection(title: "从第一章读起") {
-        ForEach(stories.prefix(4)) { StoryTile(item: $0, showsWork: true) }
-        browseLink("全部章节", section: .stories)
+        ForEach(episodes.prefix(4)) { EpisodeTile(item: $0, showsWork: true) }
+        browseLink("全部分集", section: .episodes)
       }
     }
   }

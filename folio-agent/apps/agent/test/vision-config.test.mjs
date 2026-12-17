@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { visionConfig } from '../src/vision-config.ts'
 
-test('DeepSeek vision uses the native key for both reviews even with a separate OpenAI research key', () => {
-  const config = visionConfig({ DEEPSEEK_API_KEY: 'native', ARK_API_KEY: 'images', RESEARCH_OPENAI_API_KEY: 'research' })
+test('DeepSeek vision uses the native key for both reviews even with a separate OpenAI key', () => {
+  const config = visionConfig({ DEEPSEEK_API_KEY: 'native', ARK_API_KEY: 'images', OPENAI_API_KEY: 'other' })
   assert.equal(config.key, 'native')
   assert.equal(config.base, 'https://api.deepseek.com')
   assert.equal(config.visionProvider, 'deepseek')
@@ -18,8 +18,8 @@ test('DeepSeek vision uses the native key for both reviews even with a separate 
 test('previous vision keys remain bound to their selected endpoint', () => {
   const old = visionConfig({ VISION_AI_BASE_URL: 'https://api.deepseek.com/v1', VISION_AI_API_KEY: 'bound', VISION_AI_MODEL: 'deepseek-flash' })
   assert.equal(old.key, 'bound')
-  const keys = { DEEPSEEK_API_KEY: 'native', OPENAI_API_KEY: 'research' }
-  const legacy = visionConfig({ ...keys, VISION_AI_API_KEY: 'vision', MEDIA_REVIEW_MODEL: 'gpt-4.1-mini' })
+  const keys = { DEEPSEEK_API_KEY: 'native', OPENAI_API_KEY: 'other' }
+  const legacy = visionConfig({ ...keys, VISION_AI_API_KEY: 'vision', VISION_AI_MODEL: 'gpt-4.1-mini' })
   assert.equal(legacy.key, 'vision')
   assert.equal(legacy.secondary, 'gpt-4.1')
   const custom = { ...keys, VISION_AI_PROVIDER: 'openai-compatible', VISION_AI_BASE_URL: 'https://vision.example/v1' }

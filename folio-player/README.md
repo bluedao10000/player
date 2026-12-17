@@ -1,30 +1,34 @@
-# folio-player · 国内站
+# Folio 时光 · 中文读者站
 
-国内 App、阅读 API 和国内 H5 使用本站数据库。作品由独立的 folio-knowledge 底座生产。读者 Agent 由 folio-agent 发版，在本站使用独立状态卷与模型配置。
-
-新环境的 Compose 项目名为 `folio-player`。已有环境若使用 `tidepost-knowledge`，在该环境的私有 `.env` 中保留 `COMPOSE_PROJECT_NAME=tidepost-knowledge` 即可继续挂载原数据卷。
+首页按推荐、最近可聊和本周更新引导读者进入作品与分集。
+Go API 在本地执行角色对话、重抽和剧情问答，管理访客试聊、登录认领、下集押宝与会员积分。
+Web 和 iOS 共用读者服务，支持邮箱和微信登录。iOS 还支持 Apple 登录与账号绑定。
+支付宝和 StoreKit 的服务端密钥仅在后端配置。
 
 ## 本地启动
 
-使用 Node 24.13+ 的 24.x 版本和 Docker Compose。构建或通过 `FOLIO_AGENT_IMAGE` 选择 Agent 镜像。导入或订阅知识发布包时，构建知识底座的 `admin` 镜像，并使用 `FOLIO_KNOWLEDGE_ADMIN_IMAGE` 指定镜像。旧环境可沿用 `FOLIO_KNOWLEDGE_IMAGE`。
+在本目录使用 Node 24.13+（24.x）、Go 1.25、Docker Compose 和 Python 3。
 
 ```sh
 test -f .env || cp .env.example .env
-# 在 .env 中设置本站的 POSTGRES_PASSWORD
 npm ci
-docker compose up -d --build --wait postgres api research-agent
-npm run --silent knowledge:import < cn.json
-npm run dev:web
+docker compose up -d --wait postgres
+npm run dev
 ```
 
-本地阅读入口为 [国内 H5](http://127.0.0.1:4310/)。iOS 工程位于 [apps/ios](apps/ios/README.md)。
+首次启动前在 .env 设置 POSTGRES_PASSWORD。CONTENT_API_URL 指向本机 Knowledge 内容服务，
+CONTENT_ROLEPLAY_TOKEN 与内容服务一致。按模型配置填写 CONTENT_AI_PROVIDER、CONTENT_AI_MODEL 和服务端密钥。
+Web 监听 4310，Go API 监听 4311。本机运行 Go 时请将 KNOWLEDGE_API_URL 设为 http://127.0.0.1:4311。
+使用容器版 API 时执行 `docker compose up -d --build api` 和 `npm run dev:web`，默认映射端口为 4321。
 
-持续收取作品时，将 KNOWLEDGE_FEED_DIR 指向本站独享的 cn 文件目录，然后运行 `docker compose --profile subscription up -d knowledge-subscription`。订阅者自行重试，服务中的阅读和对话只访问本站数据。换用已有环境时先保留原数据库和卷，按作品验收后切换。
+## 验证
 
-[项目文档索引](docs/README.md)
+设置指向隔离 PostgreSQL 库的 KNOWLEDGE_TEST_DATABASE_URL，启用数据库集成测试。
 
-## 提交到公开仓库
+```sh
+npm run check
+npm run build:reader-api -w @anime/web
+python3 tools/check_public_repository.py --index
+```
 
-公开配置使用空值、环境变量或示例域名。真实部署地址、账号和运行配置放在 `.local/`、`deploy/private/` 或服务器上，密码和密钥通过部署环境的凭据存储注入。生产专用的匹配值可各占一行写入 `.local/git-sensitive.txt`，由本机检查使用。
-
-每个克隆运行一次 `git config --local core.hooksPath .githooks` 启用提交前检查。手动检查时运行 `python3 tools/check_public_repository.py`，它只读取已暂存的内容。CI 扫描提交中的已跟踪文件。检查输出只标记位置和规则；提交前仍需检查截图、日志和其他附件中的实际信息。
+SQL 查询修改后运行 `python3 apps/api/internal/repository/queries/generate.py`。

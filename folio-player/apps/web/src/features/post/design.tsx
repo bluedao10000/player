@@ -1,13 +1,8 @@
 import { CommunityLink } from './community'
-import { ViewportImage } from '../../lib/viewport-image'
 import { ReadingStatistics } from '../analytics/preferences'
-import { storyImage } from '../../lib/images'
 import { brandMark } from '../../lib/brand'
 import { siteName } from '../../site'
-import type { SceneCard } from '@anime/shared/knowledge'
 import type { ReactNode } from 'react'
-import { artUrl, storyUrl } from './catalog'
-import type { Story } from './catalog'
 import { Icon } from './icons'
 
 // Pages pass a key, so renaming a label never changes which tab is current.
@@ -15,7 +10,6 @@ const nav = [
   ['discover', '发现', '/', 'compass'],
   ['works', '作品', '/works', 'map'],
   ['cast', '角色', '/characters', 'people'],
-  ['stories', '故事', '/stories', 'book'],
   ['me', '我的', '/me', 'user'],
 ] as const
 export type NavKey = (typeof nav)[number][0]
@@ -87,7 +81,7 @@ export function Layout({
               <img src={brandMark} width="24" height="24" alt="" />
               <b>{siteName}</b>
             </a>
-            <p className="foot-note">读完一集，顺着角色与场景再聊一会儿。</p>
+            <p className="foot-note">看完一集，找角色再聊一会儿。</p>
           </div>
           <div className="foot-meta">
             <nav className="foot-links" aria-label="页脚导航">
@@ -146,83 +140,4 @@ export function SectionHeader({
       )}
     </header>
   )
-}
-export const people = [
-  {
-    id: 'mio',
-    name: '阿澪',
-    role: '夜班邮差',
-    image: 'mio',
-    href: '/character/mio',
-    story: 'night-courier',
-  },
-  {
-    id: 'captain',
-    name: '渡船船长',
-    role: '旧渡口的老船长',
-    image: 'captain',
-    href: '/work/tidepost/character/captain',
-    story: 'last-ferry',
-  },
-  {
-    id: 'keeper',
-    name: '守塔人',
-    role: '北岬的守塔人',
-    image: 'keeper',
-    href: '/character/mio#keeper',
-    story: 'lighthouse',
-  },
-] as const
-export function Avatar({ image }: { image: string }) {
-  return (
-    <ViewportImage
-      className="avatar"
-      src={storyImage(image)}
-      alt=""
-      width={40}
-      height={40}
-    />
-  )
-}
-export function CharacterChip() {
-  return (
-    <a className="chip" href="/character/mio">
-      <Avatar image="mio" />
-      阿澪
-      <Icon name="forward" size={13} />
-    </a>
-  )
-}
-export function ContentMeta({ story }: { story: Story }) {
-  return (
-    <span className="meta">
-      <Icon name="pin" size={14} />
-      {story.location}
-      <i />约 1 分钟
-    </span>
-  )
-}
-export function ScenePreview({
-  story,
-  scene,
-}: {
-  story: Story
-  scene?: SceneCard
-}) {
-  return (
-    <a
-      className="scene-preview"
-      href={scene?.href ?? storyUrl(story) + '#scene'}
-    >
-      <ViewportImage src={artUrl(story)} alt="" loading="lazy" />
-      <div>
-        <small>{story.location}</small>
-        <h3>{scene?.title ?? story.title}</h3>
-      </div>
-      <Icon name="forward" />
-    </a>
-  )
-}
-export function GlassSurface({ children }: { children: ReactNode }) {
-  return <div className="glass scene-callout">{children}</div>
 }

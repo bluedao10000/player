@@ -1,13 +1,13 @@
 import SwiftUI
 
 enum DirectorySection: String, CaseIterable {
-  case works, cast, stories
+  case works, cast, episodes
 
   var title: String {
     switch self {
     case .works: "作品"
     case .cast: "角色"
-    case .stories: "故事"
+    case .episodes: "分集"
     }
   }
 }
@@ -149,7 +149,7 @@ struct DirectoryView: View {
     let groups = catalog.entryGroups(section == .cast ? .character : .chapter, query: "", work: workFilter)
     let count = groups.reduce(0) { $0 + $1.entries.count }
     HStack {
-      Text(section == .cast ? "\(count) 位角色" : "\(count) 章故事")
+      Text(section == .cast ? "\(count) 位角色" : "\(count) 集")
         .font(.subheadline).foregroundStyle(.secondary)
       if workFilter != nil {
         Spacer()
@@ -169,7 +169,7 @@ struct DirectoryView: View {
       ForEach(groups) { group in
         ReaderSection(title: group.work.title) {
           ForEach(group.entries) { entry in
-            StoryTile(item: CatalogItem(work: group.work, entry: entry), showsWork: false)
+            EpisodeTile(item: CatalogItem(work: group.work, entry: entry), showsWork: false)
           }
         }
       }
@@ -232,7 +232,7 @@ struct DirectoryView: View {
       }
     }
     if !chapters.isEmpty {
-      ReaderSection(title: "故事") {
+      ReaderSection(title: "分集") {
         entryResults(chapters, kind: .chapter)
       }
     }
@@ -301,7 +301,7 @@ struct CatalogWorkTile: View {
         if !work.edition.isEmpty { Text(work.edition).font(.caption).foregroundStyle(sky) }
         Text(work.title).font(.system(.headline, design: .serif, weight: .semibold)).foregroundStyle(.primary)
         if let chapters = work.chapters, !chapters.isEmpty {
-          Text("\(chapters.count) 章可读").font(.caption).foregroundStyle(.secondary)
+          Text("\(chapters.count) 集").font(.caption).foregroundStyle(.secondary)
         }
       }
       .frame(maxWidth: .infinity, alignment: .topLeading)
@@ -346,7 +346,7 @@ struct PortraitTile: View {
   }
 }
 
-struct StoryTile: View {
+struct EpisodeTile: View {
   let item: CatalogItem
   let showsWork: Bool
   @Environment(\.dynamicTypeSize) private var textSize

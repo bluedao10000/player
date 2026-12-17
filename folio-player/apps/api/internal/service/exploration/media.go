@@ -93,8 +93,8 @@ type mediaLocator struct {
 var (
 	mediaSlug          = regexp.MustCompile(`^[a-z0-9-]+$`)
 	mediaBlock         = regexp.MustCompile(`^[a-zA-Z0-9_-]+$`)
-	localMediaLink     = regexp.MustCompile(`^/(?:work/[a-z0-9-]+/scene/[a-z0-9-]+|(?:work/[a-z0-9-]+/chapter|story)/[a-z0-9-]+#[a-zA-Z0-9_-]+)$`)
-	localPersonLink    = regexp.MustCompile(`^/(?:work/[a-z0-9-]+/)?character/[a-z0-9-]+$`)
+	localMediaLink     = regexp.MustCompile(`^/work/[a-z0-9-]+/(?:scene/[a-z0-9-]+|chapter/[a-z0-9-]+#[a-zA-Z0-9_-]+)$`)
+	localPersonLink    = regexp.MustCompile(`^/work/[a-z0-9-]+/character/[a-z0-9-]+$`)
 	catalogImage       = regexp.MustCompile(`^/art/[a-zA-Z0-9_./~-]+$`)
 	relationQuestion   = regexp.MustCompile(`关系|搭档|同伙|恋人|情侣|师徒|什么交情|怎么认识|怎么相处|一伙|在一起|来往|交情|教过|谁教|什么人`)
 	personQuestion     = regexp.MustCompile(`是谁|谁是|叫什么|认出|认人|哪位|哪个是|哪一个是|长什么样|身份|谁呀|认一下|认一认|是谁呀|肖像|头像|角色图`)
@@ -153,7 +153,7 @@ func cardLocations(scope FrozenScope, card Card) []mediaLocator {
 		switch {
 		case strings.HasPrefix(href.Path, "/work/"+scope.Work+"/scene/"):
 			add(mediaLocator{Chapter: chapter, Scene: strings.TrimPrefix(href.Path, "/work/"+scope.Work+"/scene/")})
-		case href.Path == "/work/"+scope.Work+"/chapter/"+chapter || href.Path == "/story/"+chapter:
+		case href.Path == "/work/"+scope.Work+"/chapter/"+chapter:
 			if strings.HasPrefix(href.Fragment, "reading-") {
 				add(mediaLocator{Chapter: chapter, Block: strings.TrimPrefix(href.Fragment, "reading-")})
 			}

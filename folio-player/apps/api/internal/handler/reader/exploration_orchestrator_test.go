@@ -187,7 +187,7 @@ func TestCompanionConcurrentLocalesPreserveSourceQuotes(t *testing.T) {
 		}
 		wantCardID := fmt.Sprintf("tidepost/%d/night-courier/evidence/mailbox", run.job.Version)
 		if turn.Status != "completed" || turn.ResponseLocale != run.job.ResponseLocale || turn.Answer != reply.intro+source+"\n\n" ||
-			len(cards) != 1 || cards[0].Text != source || cards[0].ID != wantCardID || !strings.HasPrefix(cards[0].Href, "/story/night-courier#") ||
+			len(cards) != 1 || cards[0].Text != source || cards[0].ID != wantCardID || !strings.HasPrefix(cards[0].Href, "/work/tidepost/chapter/night-courier#") ||
 			turn.Bindings == nil || len(*turn.Bindings) != 1 || (*turn.Bindings)[0].Paragraph != 1 ||
 			!slices.Equal((*turn.Bindings)[0].CardIDs, []string{wantCardID}) ||
 			turn.FollowUps == nil || !slices.Equal(*turn.FollowUps, []string{reply.followUp}) {

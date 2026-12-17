@@ -129,12 +129,8 @@ var (
 	SeedCompanionExtensionPick           = exploration_runtimeQueries["SeedCompanionExtensionPick"]
 	SeedCompanionExtensionAppearance     = exploration_runtimeQueries["SeedCompanionExtensionAppearance"]
 	SeedCompanionRecurringPerson         = exploration_runtimeQueries["SeedCompanionRecurringPerson"]
-	InsertStoryBranchSource              = exploration_runtimeQueries["InsertStoryBranchSource"]
 	RemoveCompanionPacksMigration        = exploration_runtimeQueries["RemoveCompanionPacksMigration"]
 	CompanionRolePermissions             = exploration_runtimeQueries["CompanionRolePermissions"]
-	SceneJobLease                        = exploration_runtimeQueries["SceneJobLease"]
-	ExpireSceneJobLease                  = exploration_runtimeQueries["ExpireSceneJobLease"]
-	SceneJobDiagnostic                   = exploration_runtimeQueries["SceneJobDiagnostic"]
 	ExploreRuntimeSubmissionCounts       = exploration_runtimeQueries["ExploreRuntimeSubmissionCounts"]
 	SetExploreQuotedPassage              = exploration_runtimeQueries["SetExploreQuotedPassage"]
 	ReaderAppRoleExists                  = exploration_runtimeQueries["ReaderAppRoleExists"]
@@ -142,26 +138,6 @@ var (
 	ReaderAppUsesColumnPermissions       = exploration_runtimeQueries["ReaderAppUsesColumnPermissions"]
 	CreateReaderAppRole                  = exploration_runtimeQueries["CreateReaderAppRole"]
 	DropReaderAppRole                    = exploration_runtimeQueries["DropReaderAppRole"]
-)
-
-//go:embed global_reader.queries
-var global_readerSource string
-
-var global_readerQueries = resources.Statements(global_readerSource)
-
-var (
-	RemoveGlobalReaderMigration    = global_readerQueries["RemoveGlobalReaderMigration"]
-	GlobalReaderLegacyPermissions  = global_readerQueries["GlobalReaderLegacyPermissions"]
-	GlobalReaderMigrationPresent   = global_readerQueries["GlobalReaderMigrationPresent"]
-	GlobalReaderLegacyEmail        = global_readerQueries["GlobalReaderLegacyEmail"]
-	GlobalReaderSessionMatches     = global_readerQueries["GlobalReaderSessionMatches"]
-	GlobalReaderTryReprice         = global_readerQueries["GlobalReaderTryReprice"]
-	GlobalReaderTryAdminPlan       = global_readerQueries["GlobalReaderTryAdminPlan"]
-	GlobalReaderTryDeleteGrant     = global_readerQueries["GlobalReaderTryDeleteGrant"]
-	GlobalReaderPrepareOldOrder    = global_readerQueries["GlobalReaderPrepareOldOrder"]
-	GlobalReaderGrantCount         = global_readerQueries["GlobalReaderGrantCount"]
-	GlobalReaderUsage              = global_readerQueries["GlobalReaderUsage"]
-	GlobalReaderLegacyEmailAccount = global_readerQueries["GlobalReaderLegacyEmailAccount"]
 )
 
 //go:embed growth.queries
@@ -181,6 +157,7 @@ var guestSource string
 var guestQueries = resources.Statements(guestSource)
 
 var (
+	ReaderSessionPermissions  = guestQueries["ReaderSessionPermissions"]
 	RemoveGuestTrialMigration = guestQueries["RemoveGuestTrialMigration"]
 	GuestUpgradePermissions   = guestQueries["GuestUpgradePermissions"]
 	GuestCounts               = guestQueries["GuestCounts"]
@@ -305,26 +282,6 @@ var (
 	ResetOpsMigration059             = opsQueries["ResetOpsMigration059"]
 )
 
-//go:embed paypal_compat.queries
-var paypal_compatSource string
-
-var paypal_compatQueries = resources.Statements(paypal_compatSource)
-
-var (
-	TryRewritePayPalSnapshot    = paypal_compatQueries["TryRewritePayPalSnapshot"]
-	PayPalWebhookExists         = paypal_compatQueries["PayPalWebhookExists"]
-	PayPalServerVersion         = paypal_compatQueries["PayPalServerVersion"]
-	PayPalCurrentRole           = paypal_compatQueries["PayPalCurrentRole"]
-	PayPalHasCapture            = paypal_compatQueries["PayPalHasCapture"]
-	PayPalApprovalEventCount    = paypal_compatQueries["PayPalApprovalEventCount"]
-	PayPalOrderStatus           = paypal_compatQueries["PayPalOrderStatus"]
-	PayPalLimitFreeShelf        = paypal_compatQueries["PayPalLimitFreeShelf"]
-	PayPalConnectionPID         = paypal_compatQueries["PayPalConnectionPID"]
-	PayPalConnectionSandbox     = paypal_compatQueries["PayPalConnectionSandbox"]
-	PayPalReaderShelfAndPeriods = paypal_compatQueries["PayPalReaderShelfAndPeriods"]
-	PayPalPaidPeriodCount       = paypal_compatQueries["PayPalPaidPeriodCount"]
-)
-
 //go:embed plans.queries
 var plansSource string
 
@@ -355,7 +312,6 @@ var quotaQueries = resources.Statements(quotaSource)
 var (
 	CreateQuotaReader = quotaQueries["CreateQuotaReader"]
 	SeedQuotaDays     = quotaQueries["SeedQuotaDays"]
-	ExhaustFreeQuota  = quotaQueries["ExhaustFreeQuota"]
 )
 
 //go:embed roleplay.queries
@@ -385,12 +341,8 @@ var schemaSource string
 var schemaQueries = resources.Statements(schemaSource)
 
 var (
-	CreateSchema        = schemaQueries["CreateSchema"]
-	DropSchema          = schemaQueries["DropSchema"]
-	StoryMigrationCount = schemaQueries["StoryMigrationCount"]
-	ModifyStoryBlock    = schemaQueries["ModifyStoryBlock"]
-	StorySnapshot       = schemaQueries["StorySnapshot"]
-	PlaceStoryChapter   = schemaQueries["PlaceStoryChapter"]
+	CreateSchema = schemaQueries["CreateSchema"]
+	DropSchema   = schemaQueries["DropSchema"]
 )
 
 //go:embed snapshot.queries

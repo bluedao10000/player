@@ -4,7 +4,7 @@ on:
     branches: [feat/ops-discovery]
     paths:
       - .github/workflows/folio-core.yml
-      - folio-agent/go/**
+      - folio-agent/**
       - folio-knowledge/**
   workflow_dispatch:
     inputs:
@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   agent:
-    if: inputs.scope == 'agent' || inputs.scope == 'all'
+    if: github.event_name == 'push' || inputs.scope == 'agent' || inputs.scope == 'all'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -39,6 +39,7 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: go -C go test ./...
+      - run: diff -r --exclude="*_test.go" go ../folio-player/apps/api/third_party/folio-agent
 
   knowledge:
     if: github.event_name == 'push' || inputs.scope == 'knowledge' || inputs.scope == 'all'
@@ -62,8 +63,8 @@ jobs:
           cache-dependency-path: 'folio-knowledge/**/go.sum'
       - run: |
           go -C database test ./...
-          go -C apps/admin test ./...
-          go -C apps/api test ./...
+          go -C apps/api test -p=1 ./...
+          go -C apps/admin test -p=1 ./...
         env:
           KNOWLEDGE_TEST_DATABASE_URL: postgres://postgres:local-test-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres?sslmode=disable
           GOFLAGS: -p=1

@@ -19,7 +19,7 @@ func TestDeleteNativeAccount(t *testing.T) {
 	ensureReaderAppRole(t)
 	ctx := context.Background()
 	admin := testsupport.Database(t)
-	if _, err := admin.Exec(ctx, fixture.GlobalReaderLegacyPermissions); err != nil {
+	if _, err := admin.Exec(ctx, fixture.ReaderSessionPermissions); err != nil {
 		t.Fatal(err)
 	}
 	type account struct{ id, token, otherToken string }

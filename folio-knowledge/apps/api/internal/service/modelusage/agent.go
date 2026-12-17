@@ -26,13 +26,13 @@ func Pull(ctx context.Context, db *pgxpool.Pool, target agentclient.Target) erro
 func pull(ctx context.Context, target agentclient.Target, save func(context.Context, Event) error) error {
 	ctx, cancel := context.WithTimeout(ctx, 12*time.Second)
 	defer cancel()
-	resp, err := agentclient.Do(ctx, target, agentclient.Usage, agentclient.Args{}, nil)
+	resp, err := agentclient.Do(ctx, target, agentclient.Usage, nil)
 	if err != nil {
 		return err
 	}
 	if resp.StatusCode != http.StatusOK {
 		resp.Body.Close()
-		return agentclient.HTTPError(target, agentclient.Usage, resp.StatusCode)
+		return agentclient.HTTPError(agentclient.Usage, resp.StatusCode)
 	}
 	var batch []struct {
 		ID    agentclient.UUID `json:"event_id"`
@@ -76,13 +76,13 @@ func pull(ctx context.Context, target agentclient.Target, save func(context.Cont
 	if err != nil {
 		return errors.New("model usage acknowledgement could not be encoded")
 	}
-	ack, err := agentclient.Do(ctx, target, agentclient.Acknowledge, agentclient.Args{}, data)
+	ack, err := agentclient.Do(ctx, target, agentclient.Acknowledge, data)
 	if err != nil {
 		return err
 	}
 	defer ack.Body.Close()
 	if ack.StatusCode != http.StatusNoContent {
-		return agentclient.HTTPError(target, agentclient.Acknowledge, ack.StatusCode)
+		return agentclient.HTTPError(agentclient.Acknowledge, ack.StatusCode)
 	}
 	return nil
 }

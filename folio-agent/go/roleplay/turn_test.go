@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-func TestSpokenHistorySurvivesAsideAndCorrection(t *testing.T) {
+func TestSpokenHistorySurvivesCorrection(t *testing.T) {
 	ctx := context.Background()
 	scene := Scene{
 		CharacterName: "录音师", Interaction: Emotion, Situation: "桌上摆着一台旧录音机。",
@@ -83,20 +83,12 @@ func TestSpokenHistorySurvivesAsideAndCorrection(t *testing.T) {
 		}
 	}
 	for i, line := range dialogue {
-		if i == 3 {
-			submit(Input{Action: Speak, Text: "给我看依据。"}, Checking)
-			submit(Input{Action: Resume}, Acting)
-		}
-		if i == 5 {
-			submit(Input{Action: Predict}, Analysis)
-			submit(Input{Action: Resume}, Acting)
-		}
 		submit(Input{Action: Speak, Text: line.reader}, Acting)
 		if answer := state.Turns[len(state.Turns)-1].Answer; answer != line.character {
 			t.Fatalf("spoken turn %d recorded %q, want %q", i+1, answer, line.character)
 		}
 	}
-	if calls != len(dialogue) || len(state.Turns) != len(dialogue)+4 {
+	if calls != len(dialogue) || len(state.Turns) != len(dialogue) {
 		t.Fatalf("expected one model call per spoken turn, got %d calls and %d state events", calls, len(state.Turns))
 	}
 	stored, err := json.Marshal(state)
@@ -123,7 +115,7 @@ func TestSpokenHistorySurvivesAsideAndCorrection(t *testing.T) {
 	}
 }
 
-func TestTurnSeparatesPerspectiveAndPausedModes(t *testing.T) {
+func TestTurnPreservesPerspectiveWhenChallenged(t *testing.T) {
 	scene := Scene{
 		CharacterName: "姐姐", ReaderIdentity: "弟弟", Goal: "悄悄离开", Hesitation: "害怕被留下",
 		Knowledge:   []Knowledge{{Kind: "witnessed", Text: "刚把鞋提到门外"}, {Kind: "unknown", Text: "两张车票"}},
@@ -157,16 +149,21 @@ func TestTurnSeparatesPerspectiveAndPausedModes(t *testing.T) {
 		!strings.Contains(calls[3], "两张车票") || !strings.Contains(calls[3], "你就是怕我拦你") {
 		t.Fatalf("wrong memory across turns: %q", calls)
 	}
-	submit(Input{Action: Speak, Text: "给我看依据"}, Checking)
-	if _, err := Turn(ctx, model, scene, state, Input{Action: Speak, Text: "那你告诉我以后吧"}, "zh-CN"); !errors.Is(err, ErrPaused) {
-		t.Fatalf("acting while paused: %v", err)
+	for _, line := range []string{"给我看依据", "这是正片？", "这是编的！", "原台词是什么？", "原作台词呢？"} {
+		submit(Input{Action: Speak, Text: line}, Acting)
+		if !strings.Contains(calls[len(calls)-1], line) {
+			t.Fatalf("reader challenge did not reach character: %s", line)
+		}
 	}
-	submit(Input{Action: Predict}, Analysis)
-	submit(Input{Action: Resume}, Acting)
+	for _, oldMode := range []Mode{"checking", "analysis"} {
+		state.Mode = oldMode
+		submit(Input{Action: Speak, Text: "那你告诉我以后吧"}, Acting)
+	}
 	submit(Input{Action: Speak, Text: "到这里吧。"}, Ended)
-	if len(calls) != 4 {
-		t.Fatalf("outside-scene actions called the model %d times", len(calls)-4)
+	if _, err := Turn(ctx, model, scene, state, Input{Action: Speak, Text: "等等"}, "zh-CN"); !errors.Is(err, ErrEnded) || len(calls) != 11 {
+		t.Fatalf("ended chat should stay closed: calls=%d err=%v", len(calls), err)
 	}
+
 }
 
 func TestVoiceStylesAndInteractionStayWithinTheScene(t *testing.T) {

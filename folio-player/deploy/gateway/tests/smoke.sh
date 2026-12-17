@@ -71,7 +71,7 @@ fi
 if [ "${EDGE_SMOKE_DIRECT:-0}" = 1 ]; then
     docker logs "$prefix-direct" > "$work/direct.log" 2>&1
     grep -q '"GET /api/v1/knowledge/discovery" 200' "$work/direct.log"
-    grep -q '"GET /story/night-courier" 200' "$work/direct.log"
+    grep -q '"GET /work/harbor-frequency/chapter/episode-1" 200' "$work/direct.log"
     if grep -Eq 'reader-auth/|ios-data/|api/billing/' "$work/direct.log"; then exit 1; fi
     direct_port=$(port direct 8443)
     status=$(curl --noproxy '*' --resolve "folio-origin.test:$direct_port:127.0.0.1" --cacert "$work/fullchain.pem" \

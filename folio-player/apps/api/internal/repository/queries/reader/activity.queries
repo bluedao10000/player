@@ -5,7 +5,7 @@ WITH activity AS MATERIALIZED (
         'roleplay/'||s.work||'/'||s.chapter||'/'||s.id::text AS key,0 AS episode
     FROM reader_roleplay_sessions s
     JOIN reader_episode_watches watch USING(reader_id,work,chapter)
-    WHERE s.reader_id=$1 AND s.state->>'mode' IN ('acting','checking','analysis')
+    WHERE s.reader_id=$1 AND s.state->>'mode'<>'ended'
       AND jsonb_path_exists(s.state,'$.turns[*] ? (@.action == "speak" && @.text.type() == "string" && @.text != "")')
 
     UNION ALL

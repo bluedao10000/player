@@ -96,5 +96,5 @@ func Rebuild(ctx context.Context, db *pgxpool.Pool, name, version string) error 
 	if version == "" {
 		version = "@current"
 	}
-	return syncSource(ctx, db, id, true, true, version)
+	return (Catalog{Files: worldFiles}).syncSource(ctx, db, id, true, true, version)
 }

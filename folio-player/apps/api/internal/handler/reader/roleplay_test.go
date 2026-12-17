@@ -13,7 +13,6 @@ import (
 	"time"
 
 	q "anime-agent/api/internal/repository/queries/reader"
-	"anime-agent/api/internal/service/payment"
 	"anime-agent/api/internal/testsupport"
 	"anime-agent/api/internal/testsupport/fixtures"
 	"folio.local/agent/roleplay"
@@ -22,7 +21,6 @@ import (
 )
 
 func TestRoleplayWatchAndPrivateSession(t *testing.T) {
-	t.Setenv("FOLIO_GLOBAL_READER", "false")
 	db := testsupport.Database(t)
 	ctx := context.Background()
 	type readerIdentity struct{ id, token string }
@@ -45,7 +43,7 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 	other := newReader("roleplay-other@example.invalid")
 	work, chapter, scene, revision, modelCalls := roleplayFixture(t)
 	router := gin.New()
-	service{db: db, paypal: payment.NewPayPal(db, nil)}.routes(router)
+	Routes(router, db)
 	path := "/api/v1/reader/roleplay/" + work + "/" + chapter
 	request := func(who readerIdentity, method, suffix string, body any, want int) []byte {
 		t.Helper()
@@ -73,7 +71,7 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 	}
 	status := request(readerIdentity{}, "GET", "/status", nil, 200)
 	if !bytes.Contains(status, []byte("末班站台")) || bytes.Contains(status, []byte("清晨")) ||
-		bytes.Contains(status, []byte("characterAvailable")) || bytes.Contains(status, []byte("opening")) {
+		bytes.Contains(status, []byte("character")) || bytes.Contains(status, []byte("opening")) {
 		t.Fatalf("unsafe status: %s", status)
 	}
 	for _, character := range []string{scene.Character, "someone-else"} {
@@ -85,13 +83,15 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 		}
 	}
 	request(readerIdentity{}, "GET", "/status?character=sister&character=someone-else", nil, 400)
-	global := gin.New()
-	global.GET("/api/v1/global-reader/roleplay/:work/:chapter/status", service{db: db}.roleplayStatus)
-	upcoming := httptest.NewRecorder()
-	global.ServeHTTP(upcoming, httptest.NewRequest("GET", "/api/v1/global-reader/roleplay/"+work+"/"+chapter+"/status?character="+scene.Character, nil))
-	if upcoming.Code != 200 || !bytes.Contains(upcoming.Body.Bytes(), []byte(`"characterAvailable":false`)) ||
-		!bytes.Contains(upcoming.Body.Bytes(), []byte(`"status":"scheduled"`)) {
-		t.Fatalf("scheduled roleplay advertised a character: %s", upcoming.Body)
+	request(readerIdentity{}, "GET", "/status?characters=sister&character=sister", nil, 400)
+	request(readerIdentity{}, "GET", "/status?characters=sister,", nil, 400)
+	request(readerIdentity{}, "GET", "/status?characters="+strings.Repeat("person,", 100)+"sister", nil, 400)
+	matches := request(readerIdentity{}, "GET", "/status?characters=other,sister,sister", nil, 200)
+	if !bytes.Contains(matches, []byte(`"characters":["sister"]`)) || bytes.Contains(matches, []byte(scene.Opening)) {
+		t.Fatalf("unexpected character matches: %s", matches)
+	}
+	if raw := request(readerIdentity{}, "GET", "/status?characters=other", nil, 200); !bytes.Contains(raw, []byte(`"characters":[]`)) {
+		t.Fatalf("disclosed unrequested character: %s", raw)
 	}
 	locked := request(owner, "GET", "", nil, 200)
 	if bytes.Contains(locked, []byte("编辑解读")) || bytes.Contains(locked, []byte(scene.Prompt)) ||
@@ -162,11 +162,10 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 	}
 	res := snapshot(request(owner, "POST", "/sessions/"+id,
 		roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "给我看依据"}, 200))
-	if res.State.Mode != roleplay.Checking || len(res.Evidence) != 1 || res.Evidence[0].Label != "门前镜头" || modelCalls.Load() != 1 {
-		t.Fatalf("verification body %+v", res)
+	if res.State.Mode != roleplay.Acting || len(res.State.Turns) != 2 || res.State.Turns[1].Answer == "" || modelCalls.Load() != 2 {
+		t.Fatalf("question did not reach the actor: %+v", res)
 	}
-	request(owner, "POST", "/sessions/"+id, roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "继续"}, 409)
-	request(owner, "POST", "/sessions/"+id, roleplay.Input{ID: eventID(), Action: roleplay.Resume}, 200)
+	request(owner, "POST", "/sessions/"+id, roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "继续"}, 200)
 	assertResume := func(want bool) {
 		t.Helper()
 		var episode roleplayEpisode
@@ -195,7 +194,7 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 		roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "正在撤回的修订"}, 404)
 	unpublished := snapshot(request(owner, "GET", "/sessions/"+newID, nil, 200))
 	if !unpublished.RevisionChanged || len(unpublished.State.Turns) != 0 ||
-		db.QueryRow(ctx, fixtures.CountRoleplayUsage, owner.id).Scan(&usage) != nil || usage != 1 {
+		db.QueryRow(ctx, fixtures.CountRoleplayUsage, owner.id).Scan(&usage) != nil || usage != 3 {
 		t.Fatalf("withdrawal in flight kept a reply or debit: session=%+v usage=%d", unpublished, usage)
 	}
 	retired := snapshot(request(owner, "GET", "/sessions/"+id, nil, 200))
@@ -204,8 +203,55 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 		t.Fatalf("withdrawal lost history or retained material: %+v", retired)
 	}
 	request(owner, "POST", "/sessions/"+id, roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "后来怎样"}, 404)
-	if modelCalls.Load() != 2 {
+	if modelCalls.Load() != 4 {
 		t.Fatal("withdrawn scene generated another reply")
+	}
+}
+
+func TestRoleplayLegacySessionContinuesWithOneCharge(t *testing.T) {
+	a := newExplorationTestAPI(t, false)
+	work, chapter, scene, _, calls := roleplayFixture(t)
+	a.exec(t, q.ConfirmEpisodeWatched, a.reader, work, chapter)
+	for i, mode := range []roleplay.Mode{"checking", "analysis"} {
+		room := eventID()
+		a.exec(t, q.CreateRoleplaySession, a.reader, work, chapter, room, scene.ID, 1)
+		a.exec(t, q.SaveRoleplayTurn, a.reader, work, chapter, room, roleplay.State{Mode: mode})
+		path := "roleplay/" + work + "/" + chapter + "/sessions/" + room
+		previous := roleplaySnapshot(t, a.readerRequest("GET", path, nil), 200)
+		if previous.State.Mode != roleplay.Acting {
+			t.Fatalf("%s: old session still paused", mode)
+		}
+		input := roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "这是原作台词吗？"}
+		for range 2 {
+			reply := roleplaySnapshot(t, a.readerRequest("POST", path, input), 200)
+			if reply.State.Mode != roleplay.Acting || len(reply.State.Turns) != 1 || reply.State.Turns[0].Answer == "" || !reply.RerollAvailable {
+				t.Fatalf("%s: session did not continue: %+v", mode, reply)
+			}
+		}
+		var usage int
+		if err := a.db.QueryRow(a.ctx, fixtures.CountRoleplayUsage, a.reader).Scan(&usage); err != nil || usage != i+1 || int(calls.Load()) != i+1 {
+			t.Fatalf("%s: calls=%d debits=%d err=%v", mode, calls.Load(), usage, err)
+		}
+	}
+}
+
+func TestScheduledRoleplayHidesCharacters(t *testing.T) {
+	content := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_ = json.NewEncoder(w).Encode(roleplay.Publication{Work: "pilot", Chapter: "episode-2", Episode: 2, Revision: 1,
+			Regions: map[string]time.Time{"cn": time.Now().Add(time.Hour)},
+			Scenes:  []roleplay.Scene{{ID: "parlor", Character: "sister"}}})
+	}))
+	t.Cleanup(content.Close)
+	t.Setenv("ROLEPLAY_CONTENT_API_URL", content.URL)
+	t.Setenv("CONTENT_ROLEPLAY_TOKEN", "test-roleplay-publication")
+	router := gin.New()
+	Routes(router, nil)
+	for query, want := range map[string]string{"character=sister": `"characterAvailable":false`, "characters=sister": `"characters":[]`} {
+		res := httptest.NewRecorder()
+		router.ServeHTTP(res, httptest.NewRequest("GET", "/api/v1/reader/roleplay/pilot/episode-2/status?"+query, nil))
+		if res.Code != 200 || !strings.Contains(res.Body.String(), want) || !strings.Contains(res.Body.String(), `"status":"scheduled"`) {
+			t.Fatalf("scheduled roleplay advertised a character: %s", res.Body)
+		}
 	}
 }
 
@@ -229,7 +275,7 @@ func roleplayFixture(t *testing.T) (string, string, roleplay.Scene, *atomic.Int6
 			return
 		}
 		err := json.NewEncoder(w).Encode(roleplay.Publication{Work: work, Chapter: chapter, Title: "末班站台", Episode: 4,
-			Revision: revision.Load(), Regions: map[string]time.Time{"cn": start, "global": start.Add(2 * time.Hour)}, Scenes: []roleplay.Scene{scene},
+			Revision: revision.Load(), Regions: map[string]time.Time{"cn": start}, Scenes: []roleplay.Scene{scene},
 			Editorial: roleplay.Editorial{Commentary: []roleplay.Commentary{{Text: "编辑解读"}}}})
 		if err != nil {
 			t.Error(err)

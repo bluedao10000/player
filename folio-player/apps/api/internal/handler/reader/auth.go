@@ -10,7 +10,6 @@ import (
 	"math/big"
 	"net/http"
 	"net/mail"
-	"os"
 	"strings"
 
 	"github.com/gin-gonic/gin"
@@ -19,42 +18,18 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"golang.org/x/crypto/bcrypt"
 
-	"anime-agent/api/internal/config"
 	"anime-agent/api/internal/handler/billing"
 	queries "anime-agent/api/internal/repository/queries/reader"
-	"anime-agent/api/internal/service/payment"
 	mailer "anime-agent/api/internal/service/reader"
 )
 
 type service struct {
-	db             *pgxpool.Pool
-	runtime        *ExplorationRuntime
-	agents         config.AgentSettings
-	google         googleProvider
-	wallet         walletConfig
-	sepoliaSandbox bool
-	payments       *payment.Engine
-	paypal         *payment.PayPal
-	mailReady      func() bool
-	sendCode       func(context.Context, string, string) error
+	db      *pgxpool.Pool
+	runtime *ExplorationRuntime
 }
 
 func Routes(r *gin.Engine, db *pgxpool.Pool, runtime ...*ExplorationRuntime) {
-	agents, _ := config.LoadAPIAgents()
-	RoutesWithAgents(r, db, agents, runtime...)
-}
-
-func RoutesWithAgents(r *gin.Engine, db *pgxpool.Pool, agents config.AgentSettings, runtime ...*ExplorationRuntime) {
-	s := service{db: db, agents: agents, payments: payment.New(db), paypal: payment.NewPayPal(db, nil), mailReady: mailer.MailConfigured, sendCode: mailer.SendLoginCode}
-	if google := mailer.GoogleConfiguration(); google != nil {
-		s.google = google
-	}
-	s.wallet, _ = walletConfiguration()
-	s.sepoliaSandbox = os.Getenv("WEB3_MEMBERSHIP_MODE") == "sepolia-sandbox" && s.wallet.chain == mailer.BaseSepolia
-	s.routes(r, runtime...)
-}
-
-func (s service) routes(r *gin.Engine, runtime ...*ExplorationRuntime) {
+	s := service{db: db}
 	if len(runtime) > 0 {
 		s.runtime = runtime[0]
 	}
@@ -63,21 +38,21 @@ func (s service) routes(r *gin.Engine, runtime ...*ExplorationRuntime) {
 		c.Header("Cache-Control", "private, no-store")
 		c.Header("X-Robots-Tag", "noindex")
 		c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 512<<10)
-	}, s.globalContext)
+	})
 	g.POST("/analytics", s.analytics)
 	g.GET("/companion-art/:asset/:variant", s.companionArt)
 	g.GET("/roleplay/:work/:chapter/status", s.roleplayStatus)
 	g.POST("/code", s.issue)
 	g.POST("/verify", s.verify)
-	g.GET("/methods", s.methods)
-	s.globalAuth(g)
+	g.GET("/methods", func(c *gin.Context) {
+		c.JSON(200, gin.H{"wechat": wechatEnabled()})
+	})
 	g.POST("/wechat/start", s.startWechat)
 	g.POST("/wechat/finish", s.finishWechat)
 	g.GET("/native/challenge", s.appleChallenge)
 	g.POST("/native/apple", s.nativeApple)
 	g.POST("/native/wechat", s.nativeWechat)
 	g.POST("/native/store/notifications", billing.StoreNotifications(s.db))
-	s.globalAccount(g.Group("", globalOnly, s.authenticate))
 	g.POST("/guest/session", s.requireGuest, s.guestSession)
 	g.GET("/activity", s.authenticateActivity, s.activity)
 	chat := g.Group("", s.authenticateChat)
@@ -86,12 +61,11 @@ func (s service) routes(r *gin.Engine, runtime ...*ExplorationRuntime) {
 	g.Use(s.authenticate)
 	s.episodeProgressRoutes(g)
 	g.POST("/companion-exposure", s.companionExposure)
-	s.branchRoutes(g.Group("/exploration/:work"))
 	g.POST("/native/store/receipt", billing.StoreReceipt(s.db))
 	g.POST("/native/account/delete", s.deleteAccount)
 	g.POST("/native/link/apple", s.nativeApple)
 	g.POST("/native/link/wechat", s.nativeWechat)
-	billing.PlanRoutes(g, s.db, s.globalMembership)
+	billing.PlanRoutes(g, s.db)
 	g.POST("/wechat/link", s.startWechat)
 	g.POST("/email/link", s.verify)
 	g.GET("/state", s.state)

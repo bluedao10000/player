@@ -38,10 +38,6 @@ export function imageUrl(reference: string | null | undefined): string | undefin
   }
 }
 
-export function storyImage(name: string) {
-  return imageUrl('/art/' + name + '.webp')
-}
-
 export const thumbnailWidths = [240, 360, 480, 640, 800, 1280] as const
 export const leadWidths = [480, 800, 1200, 1280, 1600] as const
 

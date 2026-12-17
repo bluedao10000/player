@@ -2,16 +2,14 @@
   margin-top: clamp(32px, 4vw, 58px);
 }
 .folio-section h2,
-.folio-index-head h1,
-.folio-story-group h2 {
+.folio-index-head h1 {
   font-family: var(--display);
 }
 .folio-section .section-head a {
   flex-shrink: 0;
 }
 .folio-strip,
-.folio-grid,
-.folio-chapters {
+.folio-grid {
   display: grid;
   gap: 18px;
 }
@@ -28,8 +26,7 @@
   min-width: 0;
 }
 .folio-cover,
-.folio-portrait,
-.folio-thumb {
+.folio-portrait {
   overflow: hidden;
   border-radius: var(--r-medium);
   background: var(--surface);
@@ -44,8 +41,7 @@
   color: var(--dim);
 }
 .folio-cover img,
-.folio-portrait img,
-.folio-thumb img {
+.folio-portrait img {
   width: 100%;
   height: 100%;
 }
@@ -53,9 +49,7 @@
   object-position: center 27%;
 }
 .folio-tile small,
-.folio-person small,
-.folio-chapter small,
-.folio-story-group small {
+.folio-person small {
   display: block;
   color: var(--sky);
   font-size: 12px;
@@ -65,15 +59,13 @@
   margin-top: 10px;
 }
 .folio-tile strong,
-.folio-person strong,
-.folio-chapter strong {
+.folio-person strong {
   display: block;
   color: var(--text);
   font: 650 clamp(17px, 1.5vw, 22px)/1.4 var(--display);
   overflow-wrap: anywhere;
 }
 .folio-tile strong,
-.folio-chapter p,
 .folio-person p,
 .folio-companions strong {
   display: -webkit-box;
@@ -82,26 +74,7 @@
   overflow: hidden;
 }
 .folio-tile p,
-.folio-person p,
-.folio-chapter p {
-  margin-top: 3px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-.folio-chapters {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-}
-.folio-chapter {
-  display: grid;
-  grid-template-columns: minmax(80px, 29%) minmax(0, 1fr);
-  gap: 15px;
-  align-items: center;
-}
-.folio-thumb {
-  aspect-ratio: 4 / 3;
-}
+.folio-person p { color: var(--muted); font-size: 14px; }
 .folio-index-head {
   display: flex;
   flex-wrap: wrap;
@@ -164,26 +137,12 @@
 .folio-results a {
   color: var(--link);
 }
-.folio-story-group {
-  padding-block: 24px;
-  border-top: 1px solid var(--line);
-}
-.folio-story-group header {
-  margin-bottom: 16px;
-}
-.folio-story-group h2 {
-  font-size: clamp(21px, 2.1vw, 29px);
-}
-.folio-story-group h2 svg {
-  vertical-align: middle;
-  color: var(--link);
-}
 .folio-empty {
   padding: 38px 0;
   color: var(--muted);
 }
 @media (hover: hover) {
-  :is(.folio-person, .folio-tile, .folio-chapter):hover strong {
+  :is(.folio-person, .folio-tile):hover strong {
     color: var(--sky);
   }
 }
@@ -211,13 +170,6 @@
   }
   .folio-strip {
     grid-auto-columns: 42%;
-    gap: 12px;
-  }
-  .folio-chapters {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .folio-chapter {
     gap: 12px;
   }
   .folio-index-head {

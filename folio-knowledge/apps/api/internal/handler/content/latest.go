@@ -33,7 +33,7 @@ const latestUpdatesQuery = `WITH eligible AS (
  SELECT DISTINCT ON (work) *, greatest(aired_at,first_cn_published_at) AS available_at
  FROM eligible
  WHERE aired_at <= $1 AND first_cn_published_at <= $1 AND episode>0 AND revision>0 AND btrim(work_name)<>''
-   AND (href='/work/'||work||'/chapter/'||chapter OR work='tidepost' AND href='/story/'||chapter)
+   AND href='/work/'||work||'/chapter/'||chapter
  ORDER BY work, episode DESC, aired_at DESC, chapter
 ), latest AS (
  SELECT * FROM per_work ORDER BY available_at DESC, work LIMIT 12

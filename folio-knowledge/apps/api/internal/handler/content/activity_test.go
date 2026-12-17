@@ -56,5 +56,5 @@ func TestRoleplayActivityMetadata(t *testing.T) {
 		map[string]any{"chapter": "episode-2", "episode": float64(2), "predictionIndex": float64(0)},
 		map[string]any{"chapter": "episode-3", "episode": float64(3), "predictionIndex": float64(0)},
 	})
-	check("global", []any{})
+	request(auth, strings.Replace(input, `"cn"`, `"global"`, 1), http.StatusBadRequest)
 }

@@ -16,8 +16,8 @@ export function cardUrl(origin: string, path: string, role: boolean) {
     if (!chapter || target.kind !== 'scene') return
     href = episodeRoleplayHref(roleplayChapterHref(work, chapter), target)
   } else {
-    href = chapter && work !== 'tidepost' ? roleplayChapterHref(work, chapter) + '?explore=1'
-      : '/work/' + work + '?explore=1&' + (chapter ? 'chapter=' + chapter : 'contextKind=work')
+    href = chapter ? roleplayChapterHref(work, chapter) + '?explore=1'
+      : '/work/' + work + '?explore=1&contextKind=work'
   }
   const url = new URL(href, origin)
   url.searchParams.set('utm_source', 'folio')

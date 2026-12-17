@@ -1,6 +1,6 @@
 import { imageUrl } from '../../lib/images'
 import type { ChapterDetail, CharacterDetail, SceneDetail, WorldOverview } from '@anime/shared/knowledge'
-import { overviewHero } from '../worlds/work-selection'
+import { overviewHero, workHook } from '../worlds/work-selection'
 import { siteOrigin, siteTitle } from '../../site'
 
 const language = 'zh-CN'
@@ -74,8 +74,8 @@ function pageHead(
 }
 
 export function workHead(world: WorldOverview) {
-  const { work, reader_intro } = world
-  const description = reader_intro?.premise || work.intro
+  const { work } = world
+  const description = workHook(world)
   const image = imageUrl(overviewHero(world))
   return pageHead(work.href, siteTitle(work.title), description,
     [{ name: work.title, href: work.href }], worldEntity(work, image), image)
@@ -95,26 +95,23 @@ export function characterHead({ work, character, intro }: CharacterDetail) {
     }, image)
 }
 
-export function chapterHead({ work, chapter, accepted_art }: ChapterDetail) {
-  const image = imageUrl(accepted_art?.[0]?.image || chapter.image)
-  return pageHead(chapter.href, siteTitle(chapter.title + ' · ' + work.title), chapter.intro,
-    [{ name: work.title, href: work.href }, { name: chapter.title, href: chapter.href }], {
-      '@type': 'Article',
-      ...ref(chapter.href + '#article'),
-      headline: chapter.title,
-      description: chapter.intro,
+export function chapterHead({ work, chapter }: Pick<ChapterDetail, 'work' | 'chapter'>) {
+  const image = imageUrl(work.hero_asset_key)
+  const label = chapter.label || chapter.title
+  const description = work.title + ' · ' + label + '，找角色聊聊这一集，或向 Folio 提问。'
+  return pageHead(chapter.href, siteTitle(label + ' · ' + work.title), description,
+    [{ name: work.title, href: work.href }, { name: label, href: chapter.href }], {
+      '@type': chapter.episode ? 'Episode' : 'CreativeWork',
+      ...ref(chapter.href + '#episode'),
+      name: label,
+      episodeNumber: chapter.episode,
+      partOfSeries: ref(work.href + '#work'),
       inLanguage: language,
       image,
-      about: chapter.episode ? {
-        '@type': 'Episode',
-        name: chapter.title,
-        episodeNumber: chapter.episode,
-        partOfSeries: ref(work.href + '#work'),
-      } : ref(work.href + '#work'),
     }, image)
 }
 
-export function sceneHead({ work, chapter, scene, return_to }: SceneDetail) {
+export function sceneHead({ work, chapter, scene }: SceneDetail) {
   const image = imageUrl(scene.image)
   return pageHead(scene.href, siteTitle(scene.title + ' · ' + work.title), scene.text,
     [
@@ -128,9 +125,8 @@ export function sceneHead({ work, chapter, scene, return_to }: SceneDetail) {
       description: scene.text,
       inLanguage: language,
       image,
-      isPartOf: ref(chapter.href + '#article'),
+      isPartOf: ref(chapter.href + '#episode'),
       about: ref(work.href + '#work'),
       url: publicUrl(scene.href),
-      citation: publicUrl(return_to.href),
     }, image)
 }

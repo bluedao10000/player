@@ -24,7 +24,6 @@ FIXTURE_CREDENTIALS = {
     "deploy/compose.services.yml": {"anime"},
     "deploy/compose.ios-sandbox.yaml": {"sandbox"},
     "deploy/gateway/tests/smoke.sh": {"test-token-of-at-least-thirty-two-characters"},
-    "docs/知识库-P1-设计.md": {"p1-local-fixture"},
 }
 SECRET = re.compile(
     r"-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----|"

@@ -13,7 +13,6 @@ import (
 	"time"
 
 	queries "anime-agent/api/internal/repository/queries/reader"
-	account "anime-agent/api/internal/service/reader"
 	"github.com/gin-gonic/gin"
 )
 
@@ -68,11 +67,8 @@ func (e visitEvent) valid() bool {
 				return false
 			}
 		}
-	} else if !slices.Contains([]string{"home", "works", "characters", "stories", "me", "shelf", "login", "knowledge", "play"}, e.Page) || e.Work != "" || e.Content != "" {
+	} else if !slices.Contains([]string{"home", "works", "characters", "me", "shelf", "login"}, e.Page) || e.Work != "" || e.Content != "" {
 		return false
-	}
-	if e.Name == "edition_prompt" {
-		return e.Page == "chapter" && e.Milestone >= 1 && e.Milestone <= 3
 	}
 	if e.Name == "reading_progress" {
 		return e.Page == "chapter" && slices.Contains([]int{25, 50, 75}, e.Milestone)
@@ -89,7 +85,7 @@ func (e visitEvent) valid() bool {
 		return true
 	case "work_view", "character_view", "chapter_view", "scene_view":
 		return detail && e.Name == e.Page+"_view"
-	case "edition_seen_a", "edition_seen_b", "edition_open_a", "edition_open_b", "edition_turn1", "edition_turn2", "reading_start", "reading_time", "chapter_complete", "bookmark_add", "scene_return":
+	case "reading_start", "reading_time", "chapter_complete", "bookmark_add", "scene_return":
 		return e.Page == "chapter"
 	}
 	return false
@@ -132,7 +128,7 @@ func (s service) analytics(c *gin.Context) {
 		unavailable(c)
 		return
 	}
-	if e.Name == "page_view" && kind == "reader" && !account.Global(c.Request.Context()) && packUUID.MatchString(e.Pack) {
+	if e.Name == "page_view" && kind == "reader" && packUUID.MatchString(e.Pack) {
 		if _, err := s.db.Exec(c.Request.Context(), queries.PackVisit, e.Pack, tokenDigest(e.Pack+"/"+e.Anonymous)); err != nil {
 			unavailable(c)
 			return

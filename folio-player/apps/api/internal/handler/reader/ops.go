@@ -67,7 +67,7 @@ func (s service) roleplayPreview(c *gin.Context) {
 	}
 	ctx, cancel := context.WithTimeout(c.Request.Context(), 35*time.Second)
 	defer cancel()
-	scope := roleplayScope{work: in.Work, chapter: in.Chapter, region: "cn"}
+	scope := roleplayScope{work: in.Work, chapter: in.Chapter}
 	scene, err := s.previewScene(ctx, scope, in.Scene)
 	if err != nil {
 		roleplayFailure(c, err)

@@ -27,4 +27,4 @@ DELETE FROM knowledge_migrations WHERE version IN ('093.sql','094.sql')
 
 -- name: InsertLegacyReaderPosition
 INSERT INTO reader_positions(reader_id,href,title,work,percent,anchor,excerpt,recorded_at)
-VALUES ($1,'/story/night-courier','夜班邮差','白帆港',25,'passage-letter','邮局的灯亮了。',1234)
+VALUES ($1,'/work/tidepost/chapter/night-courier','夜班邮差','白帆港',25,'passage-letter','邮局的灯亮了。',1234)

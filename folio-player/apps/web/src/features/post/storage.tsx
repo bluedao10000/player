@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Icon } from './icons'
 import type { Bookmark } from '../reader/bookmarks'
-import { useShelf } from '../reader/account'
-export function Save(item: Bookmark) {
-  const { items, save, reader } = useShelf()
+import type { useShelf } from '../reader/account'
+export function Save({ shelf, ...item }: Bookmark & { shelf: ReturnType<typeof useShelf> }) {
+  const { items, save, reader } = shelf
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
   const saved = items?.some((row) => row.href === item.href) ?? false
@@ -12,6 +12,7 @@ export function Save(item: Bookmark) {
       <button
         className="save"
         disabled={!items || busy}
+        aria-label={item.title + (error ? ' · 重试' : saved ? ' · 已加入书架' : ' · 加入书架')}
         aria-pressed={saved}
         onClick={async () => {
           setBusy(true)

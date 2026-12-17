@@ -1,8 +1,6 @@
 package reader
 
 import (
-	"encoding/json"
-	"errors"
 	"os"
 	"time"
 
@@ -18,15 +16,7 @@ import (
 func (s service) state(c *gin.Context) {
 	ctx := c.Request.Context()
 	id := c.GetString("reader")
-	var result json.RawMessage
-	var err error
-	if account.Global(ctx) {
-		err = account.WithGlobalView(ctx, s.db, func(tx pgx.Tx) error {
-			return tx.QueryRow(ctx, queries.GlobalState, id, account.GlobalChain(ctx)).Scan(&result)
-		})
-	} else {
-		result, err = library.State(ctx, s.db, id, os.Getenv("WECHAT_IOS_APP_ID"), os.Getenv("WECHAT_APP_ID"))
-	}
+	result, err := library.State(ctx, s.db, id, os.Getenv("WECHAT_IOS_APP_ID"), os.Getenv("WECHAT_APP_ID"))
 	if err != nil {
 		unavailable(c)
 		return
@@ -48,15 +38,11 @@ func (s service) bookmark(c *gin.Context) {
 	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
 		if *in.Saved {
 			in.RecordedAt = time.Now().UnixMilli()
-			return account.SaveBookmark(ctx, tx, id, in.Entry)
+			return library.SaveBookmark(ctx, tx, id, in.Entry)
 		}
 		_, err := tx.Exec(ctx, queries.DeleteBookmark, id, in.Href)
 		return err
 	})
-	if errors.Is(err, account.ErrShelfFull) {
-		fail(c, 409, "shelf_full")
-		return
-	}
 	if err != nil {
 		unavailable(c)
 		return
@@ -72,7 +58,7 @@ func (s service) progress(c *gin.Context) {
 	}
 	ctx := c.Request.Context()
 	if err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
-		return library.SavePosition(ctx, tx, c.GetString("reader"), e.WithLocalizedText())
+		return library.SavePosition(ctx, tx, c.GetString("reader"), e)
 	}); err != nil {
 		unavailable(c)
 		return
@@ -96,9 +82,6 @@ func (s service) merge(c *gin.Context) {
 				return
 			}
 		}
-	}
-	for i, e := range in.Positions {
-		in.Positions[i] = e.WithLocalizedText()
 	}
 	ctx := c.Request.Context()
 	id := c.GetString("reader")

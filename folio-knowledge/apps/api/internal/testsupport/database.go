@@ -3,6 +3,7 @@ package testsupport
 import (
 	"context"
 	"crypto/rand"
+	"embed"
 	"fmt"
 	"net/url"
 	"os"
@@ -14,6 +15,9 @@ import (
 	"anime-agent/api/internal/repository/database"
 	sqltest "anime-agent/api/internal/testsupport/fixtures"
 )
+
+//go:embed worlddata/*.json
+var WorldFiles embed.FS
 
 func Database(t *testing.T) *pgxpool.Pool {
 	t.Helper()

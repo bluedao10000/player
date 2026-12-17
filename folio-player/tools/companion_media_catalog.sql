@@ -44,14 +44,6 @@ WITH worlds AS (
  CROSS JOIN LATERAL jsonb_array_elements(s.picks) pick
  JOIN media_candidates c ON (c.slot,c.round)=((pick->>'slot')::int,(pick->>'round')::int)
  WHERE a.credit='AI 场景插画' AND (pick->>'chapter',pick->>'sha')=(known.chapter,a.source_sha256)
-), originals AS (
- SELECT p.v,'portrait',p.slug,r.digest,r.image,p.href,'Folio · 潮汐邮局','editorial',
-  'Published original portrait in the editorial manifest and the public byte inventory',
-  NULL,'','',false,NULL::integer,NULL::integer
- FROM jsonb_to_recordset(:'local_originals'::jsonb) AS r(slug text,image text,digest text)
- JOIN published_people p ON (p.slug,p.image)=(r.slug,r.image)
- JOIN worlds w ON w.version_id=p.v AND w.origin='original' AND w.slug='tidepost'
- JOIN world_evidence e ON (e.v,e.key,e.uri,e.locator)=(p.v,'editorial','local:worlddata/tidepost.json','manifest')
 ), all_picks AS (
  SELECT m.v,m.slug AS chapter,m.card->>'href' chapter_href,a.reader_copy->m.slug AS passages,p
  FROM companion_published_members m JOIN visible_reader_scopes a ON (a.v,a.id)=(m.v,m.acceptance_id)
@@ -70,7 +62,6 @@ WITH worlds AS (
 ), verified AS (
  SELECT * FROM passed_portraits
  UNION ALL SELECT * FROM legacy_portraits
- UNION ALL SELECT * FROM originals
  UNION ALL SELECT * FROM exact_picks
 )
 SELECT DISTINCT ON (v,usage,target_id,digest) *

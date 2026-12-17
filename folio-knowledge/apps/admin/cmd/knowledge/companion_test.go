@@ -26,7 +26,7 @@ func (f packTestModel) Stream(ctx context.Context, in, data string, emit func(st
 func TestCompanionBuildActivateResumeAndVerify(t *testing.T) {
 	db := testsupport.Database(t)
 	ctx := context.Background()
-	if err := knowledge.Sweep(ctx, db, "tidepost-original", true, false); err != nil {
+	if err := (knowledge.Catalog{Files: testsupport.WorldFiles}).Sweep(ctx, db, "tidepost-original", true, false); err != nil {
 		t.Fatal(err)
 	}
 	var w packWork

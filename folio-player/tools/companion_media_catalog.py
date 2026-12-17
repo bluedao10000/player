@@ -2,12 +2,9 @@
 """Audit published companion artwork and optionally import it into local PostgreSQL."""
 
 import argparse
-import hashlib
 import ipaddress
-import json
 import os
 from pathlib import Path
-import re
 import subprocess
 from urllib.parse import parse_qs, unquote, urlsplit
 
@@ -33,33 +30,13 @@ def local_database():
     return config
 
 
-def original_portraits():
-    manifest_path = ROOT / "apps/api/internal/testsupport/knowledge/worlddata/tidepost.json"
-    manifest = json.loads(manifest_path.read_text())
-    public_manifest = (ROOT / "apps/web/src/lib/images.generated.ts").read_text()
-    rows = []
-    for person in manifest["people"]:
-        image = person.get("portrait", "")
-        if not re.fullmatch(r"/art/[a-zA-Z0-9_-]+\.webp", image):
-            continue
-        path = ROOT / "apps/web/public" / image.lstrip("/")
-        if not path.is_file():
-            continue
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        if json.dumps(image) + ": " + json.dumps(digest) not in public_manifest:
-            continue
-        rows.append({"slug": person["slug"], "image": image, "digest": digest})
-    return rows
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true", help="register the verified published assets")
     args = parser.parse_args()
     database_env = local_database()
-    params = json.dumps(original_portraits(), ensure_ascii=False)
     return subprocess.run([
-        "psql", "-XqAt", "--no-password", "--set", "ON_ERROR_STOP=1", "--set", "local_originals=" + params,
+        "psql", "-XqAt", "--no-password", "--set", "ON_ERROR_STOP=1",
         "--set", "apply=" + str(int(args.apply)), "--file", str(ROOT / "tools/companion_media_catalog.sql")
     ], cwd=ROOT, env=database_env).returncode
 

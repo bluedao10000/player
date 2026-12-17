@@ -89,7 +89,7 @@ struct ConversationOptions: View {
   let text: String
   let messageID: String
   let character: Bool
-  let source: () -> Void
+  var source: (() -> Void)? = nil
   @Binding var feedback: String?
   @Environment(Shelf.self) private var shelf
 
@@ -103,7 +103,7 @@ struct ConversationOptions: View {
 
   var body: some View {
     Button("复制", systemImage: "doc.on.doc") { UIPasteboard.general.string = text }
-    Button(character ? "回看这一幕" : "查看出处", systemImage: "book") { source() }
+    if let source { Button("查看出处", systemImage: "book", action: source) }
     Button(character ? "不像这个角色" : "没接上话", systemImage: "hand.thumbsdown") {
       mark(character ? "不像这个角色" : "没接上话")
     }

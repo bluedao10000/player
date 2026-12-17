@@ -4,7 +4,7 @@ import { imageUrl } from '../../lib/images'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { CharacterAvatar } from './character-avatar'
 import { overview } from './api'
-import { sceneCopy, sceneReplies, type SceneLocale } from './scene-copy'
+import { sceneCopy as copy, sceneReplies } from './scene-copy'
 import { Exploration } from './exploration'
 import './scene-stage.css'
 
@@ -36,20 +36,19 @@ export function usePendingReply() {
 }
 
 type StageProps = {
-  work: string; chapter: string; locale: SceneLocale; storage: string; embedded?: WorldOverview
+  work: string; chapter: string; storage: string; embedded?: WorldOverview
   name: string; label: string; identity: string; opening: string; prompt: string; share?: string
   draft: string; busy: boolean; pending: ReturnType<typeof usePendingReply>; onDraft: (value: string) => void
   started: boolean; children: ReactNode; header: ReactNode; canSpeak: boolean
 }
 
-export function SceneStage({ work, chapter, locale, storage, embedded, name, label, identity, opening, prompt, share,
+export function SceneStage({ work, chapter, storage, embedded, name, label, identity, opening, prompt, share,
   draft, busy, pending, onDraft, started, children, header, canSpeak }: StageProps) {
-  const copy = sceneCopy[locale]
   const [world, setWorld] = useState(embedded)
   const [failed, setFailed] = useState(false)
   const [attempt, reload] = useState(0)
   const [artFailed, setArtFailed] = useState(false)
-  const [ask, setAsk] = useState(() => !embedded && new URLSearchParams(location.search).get('discussion') === '1')
+  const [ask, setAsk] = useState(() => !embedded && typeof location !== 'undefined' && new URLSearchParams(location.search).get('discussion') === '1')
   function switchMode(value: boolean) {
     const url = new URL(location.href)
     if (value) url.searchParams.set('discussion', '1')
@@ -61,7 +60,6 @@ export function SceneStage({ work, chapter, locale, storage, embedded, name, lab
   const [opened, setOpened] = useState(ask)
   const [kept, setKept] = useState(false)
   const [copied, setCopied] = useState(false)
-  const summary = useRef<HTMLDialogElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const role = useRef<HTMLDivElement>(null)
@@ -135,10 +133,8 @@ export function SceneStage({ work, chapter, locale, storage, embedded, name, lab
   const person = world?.characters?.find(item => item.name === name)
   const display = person?.name || name
   const art = episode?.image || world?.work.hero_asset_key
-  const casino = work === 'sekamajo-tv-2026' && chapter === 'episode-11' && /赌场|casino|カジノ|카지노/i.test(label + opening)
-  const scene = casino ? copy.casinoTitle : label || episode?.title || display
-  const line = casino && locale !== 'zh' ? copy.casinoLine : opening || (casino ? copy.casinoLine : '')
-  const options = sceneReplies(locale, line, casino, prompt)
+  const scene = label || episode?.title || display
+  const options = sceneReplies(opening, prompt)
   const compact = (started || !!pending.message) && !expanded
   const roleName = copy.role.replace('{name}', display)
   const selected = options.includes(draft)
@@ -166,11 +162,6 @@ export function SceneStage({ work, chapter, locale, storage, embedded, name, lab
     </aside>
     <div className="scene-chat">
       <div className="scene-toolbar">{header}
-        {episode?.intro && <>
-          <button type="button" onClick={() => summary.current?.showModal()}>{copy.recap}</button>
-          <dialog ref={summary} aria-label={copy.recap}><h3>{episode.title}</h3><p>{episode.intro}</p>
-            <button type="button" onClick={() => summary.current?.close()}>{copy.close}</button></dialog>
-        </>}
         {started && embedded && <button className="scene-expand" type="button" aria-expanded={!compact} onClick={() => expand(!expanded)}>{compact ? copy.expand : copy.collapse}</button>}
         {share && <button type="button" onClick={() => { setCopied(false); dialog.current?.showModal() }}>{copy.share}</button>}
         {share && <dialog ref={dialog} aria-label={copy.share}><p>{copy.link}</p>
@@ -188,7 +179,7 @@ export function SceneStage({ work, chapter, locale, storage, embedded, name, lab
         <div className="scene-start">
           <div className="scene-speaker"><CharacterAvatar name={display} portrait={person?.portrait} size={46}/>
             <div><strong>{display}</strong><small>{copy.ai} · {identity}</small></div></div>
-          {line && <p className="scene-line">{line}</p>}
+          {opening && <p className="scene-line">{opening}</p>}
           {first && <div className="scene-options">
             <small role="status">{kept && draft && !selected ? copy.edit : copy.intro}</small>
             {options.map(option => <button key={option} type="button" disabled={busy} aria-pressed={draft === option}

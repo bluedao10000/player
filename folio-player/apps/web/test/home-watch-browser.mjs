@@ -9,7 +9,7 @@ const second = { work: 'lighthouse', chapter: 'episode-three', episode: 3, workN
 const scheduled = { ...first, chapter: 'episode-five', episode: 5, status: 'scheduled' }
 const reading = target => `/work/${target.work}/chapter/${target.chapter}`
 const chat = target => reading(target) + `?roleplay=1&latestRevision=${target.revision}#episode-roleplay`
-const latest = [first, second].map(target => ({ ...target, status: 'aired', href: reading(target), image: '/art/night-post.webp',
+const latest = [first, second].map(target => ({ ...target, status: 'aired', href: reading(target), image: '/art/bebop/old-town.webp',
   airedAt: '2026-12-01T10:00:00Z', availableAt: '2026-12-01T11:00:00Z' }))
 const upstream = createHTTPServer((request, response) => {
   const [path] = request.url.split('?')

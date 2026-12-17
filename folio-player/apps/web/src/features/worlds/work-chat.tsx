@@ -21,12 +21,11 @@ import { EpisodeRoleplay, type RoleplayCatalog } from './episode-roleplay'
 import { AnswerShare, shareExcerpt } from './answer-share'
 import { StoryClues, WorkInfo } from './work-chat-panels'
 
-const sheetLabels = { more: '更多', work: '目录与对话', research: '出处与依据', clues: '剧情线索', setting: '故事背景' }
+const sheetLabels = { more: '更多', work: '目录与对话', research: '出处与依据', clues: '剧情线索' }
 type Sheet = keyof typeof sheetLabels
 type Props = {
   world: WorldOverview
   turns: ExplorationTurn[]
-  creative?: ReactNode
   navigation: ReactNode
   onNewChat?: () => void
   activeSessionTitle?: string
@@ -58,7 +57,7 @@ function PanelIcon() {
 }
 
 export function WorkChat({
-  world, turns, navigation, onNewChat, activeSessionTitle, creative, sessionId, chapter, lockChapter, scene, contextLabel, positionHref, linkTo, signedIn, loginHref,
+  world, turns, navigation, onNewChat, activeSessionTitle, sessionId, chapter, lockChapter, scene, contextLabel, positionHref, linkTo, signedIn, loginHref,
   loading, topicsReady = true, controls, send, position, pending, retry,
 }: Props) {
   const { work } = world
@@ -118,7 +117,6 @@ export function WorkChat({
   const followUps = lastAnswer?.status === 'completed' && !optimistic ? lastAnswer.followUps ?? [] : []
   const { error, setDraft } = controls
   const locked = controls.mode !== 'ready' || controls.busy
-  const setting = world.reader_intro?.setting || world.world_setting
   const locationLabel = kind === 'work' ? scopeOf(world, orderedChapters.length) || '聊这部'
     : chapter ? companionChapterLabel(work, chapter)
     : scene?.title || '聊这部'
@@ -149,15 +147,6 @@ export function WorkChat({
       researchPane.current?.scrollTo({ top: 0 })
     }
   }
-
-  useEffect(() => {
-    function followSettingLink() {
-      if (location.hash === '#world-setting' && setting) show('setting')
-    }
-    followSettingLink()
-    window.addEventListener('hashchange', followSettingLink)
-    return () => window.removeEventListener('hashchange', followSettingLink)
-  }, [setting])
 
   useLayoutEffect(() => {
     followEnd.current = true
@@ -217,9 +206,7 @@ export function WorkChat({
     form.current?.querySelector('textarea')?.focus()
   }
 
-  const overviewHref = chapter ? work.href + '?' + new URLSearchParams({
-    chapter: chapter.slug, ...(scene && { scene: scene.slug }),
-  }) + '#current-scene' : work.href
+  const overviewHref = work.href
   const info = <WorkInfo world={world} chapterSlug={chapter?.slug} toStory={toStory} linkTo={linkTo} />
   const firstChapter = orderedChapters[0]
   const [catalog, setCatalog] = useState<RoleplayCatalog>()
@@ -244,9 +231,8 @@ export function WorkChat({
   const chooseFan = (character?: string) => {
     if (fanAvailable && openingChapter) setFanChoice({ chapter: openingChapter.slug, character })
   }
-  const modeCopy = sceneCopy['zh']
   const switcher = fanAvailable && <SegmentedControl ariaLabel="回答方式" className="wc-mode-switch"
-    options={[{ value: 'read', label: modeCopy.ask }, { value: 'fan', label: modeCopy.actor }]} value={fan ? 'fan' : 'read'}
+    options={[{ value: 'read', label: sceneCopy.ask }, { value: 'fan', label: sceneCopy.actor }]} value={fan ? 'fan' : 'read'}
     onChange={value => value === 'fan' ? chooseFan(fanChoice?.chapter === openingChapter?.slug ? fanChoice?.character : undefined) : setFanChoice(current => current && { ...current, paused: true })}/>
   const chapterNames = mentionedCharacters(world, openingChapter?.intro ?? '')
   const cast = chatCast(world.characters, scenePage?.scene_cast ?? [], chapterNames.length ? chapterNames : opening.characterSlugs)
@@ -283,7 +269,6 @@ export function WorkChat({
           <a href="/"><Icon name="compass" size={14}/><span>发现</span></a>
           <a href="/works" aria-current="page"><Icon name="map" size={14}/><span>作品</span></a>
           <a href="/characters"><Icon name="people" size={14}/><span>角色</span></a>
-          <a href="/stories"><Icon name="book" size={14}/><span>故事</span></a>
         </nav>
       </div>
       {navigation}
@@ -402,7 +387,6 @@ export function WorkChat({
             {!error && <ChatProgress>正在发送…</ChatProgress>}
           </article>}
         </div>
-        {creative}
       </div>}
 
       {!hasMessages && <div className="wc-opening">
@@ -438,7 +422,7 @@ export function WorkChat({
 
       {openingChapter && <div className="wc-fan-thread" hidden={!fan}>
         <EpisodeRoleplay work={work.slug} chapter={openingChapter.slug} placement={{
-          world, people: world.characters, chapter: openingChapter.slug, switcher, dock: fan ? fanDock : null, character: fanChoice?.character, onCatalog: setCatalog,
+          world, chapter: openingChapter.slug, switcher, dock: fan ? fanDock : null, character: fanChoice?.character, onCatalog: setCatalog,
         }}/>
       </div>}
       <div className="wc-entry">
@@ -486,8 +470,8 @@ export function WorkChat({
           <strong>{panelTurn ? '出处与依据' : '作品概览'}</strong>
           <div className="wc-right-head-actions">
             {positionHref && !panelTurn && (
-              <a className="wc-right-read-link" href={positionHref} title={contextLabel || '接着读'}>
-                接着读 <Icon name="forward" size={12}/>
+              <a className="wc-right-read-link" href={positionHref} title={contextLabel || '接着聊'}>
+                接着聊 <Icon name="forward" size={12}/>
               </a>
             )}
             <button
@@ -517,9 +501,8 @@ export function WorkChat({
         {sheet === 'more' && <div className="wc-more-list">
           <button type="button" onClick={() => show('work')}>目录</button>
           <button type="button" onClick={() => show('clues')}>作品概览</button>
-          {positionHref && <a href={positionHref}>接着读</a>}
+          {positionHref && <a href={positionHref}>接着聊</a>}
         </div>}
-        {sheet === 'setting' && <p id="world-setting">{setting}</p>}
 
       </div>
     </dialog>

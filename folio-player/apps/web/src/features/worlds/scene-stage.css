@@ -118,8 +118,6 @@
 .scene-toolbar dialog button { color: var(--link, #94d6ff) }
 .scene-toolbar dialog input { display: block; width: 100%; margin: .8rem 0; padding: .5rem }
 .scene-stage .scene-toolbar { flex-shrink: 0 }
-.scene-stage .scene-role .episode-roleplay-tools { font-size: .85rem }
-.scene-stage .scene-role .episode-roleplay-tools button { border: 1px solid var(--scene-edge); color: var(--muted) }
 .episode-roleplay:has(.scene-stage) > [role=alert] { position: sticky; bottom: 5.5rem; padding: .65rem; z-index: 4; background: var(--surface, #151b30); border-radius: 12px }
 .wc-fan-thread .episode-roleplay:has(.scene-stage) { margin: 0 auto !important }
 .wc-fan-dock .wc-mode-switch button { min-height: 44px; min-width: 44px }

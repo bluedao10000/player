@@ -63,7 +63,7 @@ assert status == 302 and headers["location"] == "https://media.folio.example/pub
 # first frame must arrive during execution and the final frame after 20 seconds.
 event_turn = "00000000-0000-4000-8000-000000000001"
 event_session = "00000000-0000-4000-8000-000000000002"
-event_route = f"/reader-auth/exploration/tidepost/turns/{event_turn}/events?session={event_session}&after=1"
+event_route = f"/reader-auth/exploration/harbor-frequency/turns/{event_turn}/events?session={event_session}&after=1"
 event_headers = {"Cookie": "folio_reader=" + "a" * 64, "Last-Event-ID": "3", "Accept-Encoding": "gzip"}
 assert https(site, event_route)[0] == 401
 assert https(site, event_route, "HEAD", headers=event_headers)[0] == 405
@@ -102,11 +102,11 @@ assert https(site, "/api/v1/knowledge/weekly-updates?region=cn")[0] == 200
 assert https(site, "/api/v1/knowledge/latest-updates?region=cn")[0] == 200
 status, _, body = https(site, "/ios-data/v1/latest-updates")
 assert status == 200 and json.loads(body) == {"items": []}
-assert https(site, "/api/v1/knowledge/worlds/tidepost/episodes/night-courier/roleplay")[0] == 404
+assert https(site, "/api/v1/knowledge/worlds/harbor-frequency/episodes/episode-1/roleplay")[0] == 404
 progress = {
-    "/weekly-follows": {"works": ["tidepost"]},
-    "/roleplay/tidepost/night-courier/guess": {"guess": {"revision": 1, "predictionIndex": 0}, "closed": False},
-    "/roleplay/tidepost/night-courier/reveal": {"items": []},
+    "/weekly-follows": {"works": ["harbor-frequency"]},
+    "/roleplay/harbor-frequency/episode-1/guess": {"guess": {"revision": 1, "predictionIndex": 0}, "closed": False},
+    "/roleplay/harbor-frequency/episode-1/reveal": {"items": []},
 }
 progress_headers = {
     "Cookie": "folio_reader=" + "a" * 64,
@@ -121,8 +121,8 @@ for private, expected in progress.items():
     status, headers, body = https(site, via_gateway, headers=progress_headers)
     assert status == 200 and headers["cache-control"] == "private, no-store" and json.loads(body) == expected
 for private, payload, expected in (
-    ("/weekly-follows", {"work": "tidepost", "following": True}, progress["/weekly-follows"]),
-    ("/roleplay/tidepost/night-courier/guess", {"revision": 1, "predictionIndex": 0}, {"guess": {"revision": 1, "predictionIndex": 0}}),
+    ("/weekly-follows", {"work": "harbor-frequency", "following": True}, progress["/weekly-follows"]),
+    ("/roleplay/harbor-frequency/episode-1/guess", {"revision": 1, "predictionIndex": 0}, {"guess": {"revision": 1, "predictionIndex": 0}}),
 ):
     status, headers, body = https(site, "/reader-auth" + private, "POST", json.dumps(payload), progress_headers)
     assert status == 200 and headers["cache-control"] == "private, no-store" and json.loads(body) == expected
@@ -168,12 +168,12 @@ assert https(image, path, "POST")[0] == 405
 assert https(image, "/v1/assets")[0] == 404
 assert https(image, "/readyz")[0] == 200
 
-status, headers, html = https(site, "/story/night-courier")
+status, headers, html = https(site, "/work/harbor-frequency/chapter/episode-1")
 assert status == 200 and b'id="app"' in html
 assert headers["cache-control"] == "no-cache, must-revalidate"
 assert headers["strict-transport-security"] and headers["x-content-type-options"] == "nosniff"
-assert "测试章节正文".encode() in html and b'application/ld+json' in html
-assert b'<link data-landing rel="canonical" href="https://www.folio.example/story/night-courier">' in html
+assert "剧情问答".encode() in html and "测试章节正文".encode() not in html and b'application/ld+json' in html
+assert b'<link data-landing rel="canonical" href="https://www.folio.example/work/harbor-frequency/chapter/episode-1">' in html
 assert b'<!--#' not in html
 status, headers, home = https(site, "/")
 assert (status, headers["x-folio-home-cache"], headers["cache-control"]) == (
@@ -185,20 +185,19 @@ assert b'<!--#' not in home
 assert https(site, "/")[1]["x-folio-home-cache"] == "HIT"
 assert https(site, "/?utm_source=test")[1]["x-folio-home-cache"] == "BYPASS"
 assert https(site, "/", "POST")[0] == 405
-alias = https(site, "/work/tidepost/chapter/night-courier?utm_source=test")
-assert alias[0] == 308 and alias[1]["location"].endswith("/story/night-courier?utm_source=test"), alias
+assert https(site, "/work/harbor-frequency/chapter/episode-1?utm_source=test")[0] == 200
 assert https(site, "/work/absent")[0] == 404
 assert https(site, "/login")[1]["x-robots-tag"] == "noindex"
 sitemap = https(site, "/sitemap.xml")[2]
-assert b'/story/night-courier</loc><lastmod>2026-10-20T01:25:00.000Z</lastmod>' in sitemap
-assert b'<lastmod>' not in sitemap.split(b'/story/night-courier')[0]
+assert b'/work/harbor-frequency/chapter/episode-1</loc><lastmod>2026-10-20T01:25:00.000Z</lastmod>' in sitemap
+assert b'<lastmod>' not in sitemap.split(b'/work/harbor-frequency/chapter/episode-1')[0]
 assert https(site, "/folio-assets.html")[0] == 404
 javascript = re.search(rb'src="(/assets/[^"]+\.js)"', html)[1].decode()
 status, headers, _ = https(site, javascript, headers={"Accept-Encoding": "gzip"})
 assert status == 200 and headers["content-encoding"] == "gzip"
 assert headers["cache-control"] == "public, max-age=31536000, immutable"
 for route in ("/workbench", "/editor-api/account", "/api/v1/knowledge/scope-acceptances",
-              "/assets/missing.js", "/art/night-post.webp", path, "/.env"):
+              "/assets/missing.js", "/art/bebop/asteroid-blues.webp", path, "/.env"):
     assert https(site, route)[0] == 404, route
 for route in ("/healthz", "/readyz", "/api/v1/knowledge/discovery", "/api/v1/knowledge/works"):
     assert https(site, route)[0] == 200, route
@@ -219,9 +218,9 @@ assert https(site, "/", headers={"Host": "unknown.example"})[0] == 404
 assert https(image, path, headers={"Origin": "https://unknown.example"})[1]["access-control-allow-origin"] == "https://" + site
 encoded_signature = signed.replace("&sig=", "&%73ig=")
 assert https(image, encoded_signature)[1]["x-cache"] == "BYPASS"
-status, headers, _ = fetch(http.client.HTTPConnection("localhost", http_port, timeout=10), "/story/night-courier",
+status, headers, _ = fetch(http.client.HTTPConnection("localhost", http_port, timeout=10), "/work/harbor-frequency/chapter/episode-1",
                            headers={"Host": site})
-assert status == 308 and headers["location"] == "https://" + site + "/story/night-courier"
+assert status == 308 and headers["location"] == "https://" + site + "/work/harbor-frequency/chapter/episode-1"
 try:
     https("unknown.example", "/")
 except ssl.SSLError:

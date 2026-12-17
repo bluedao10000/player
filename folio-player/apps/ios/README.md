@@ -1,6 +1,6 @@
 # Folio 时光 iOS
 
-用 Swift 6、SwiftUI、URLSession 和 XcodeGen 构建。最低支持 iOS 17。读者可以搜索作品、按作品浏览人物与故事，在场景页回到章节原段落。访客书签保存在本机。登录后可选择导入，书签和段落位置与 H5 共享。角色和章节可以分享同一内容的 H5 原链接。
+用 Swift 6、SwiftUI、URLSession 和 XcodeGen 构建。最低支持 iOS 17。读者可以搜索作品、按分集找角色对话，切换剧情问答或押宝下集。访客书签保存在本机。登录后可选择导入，书签和段落位置与 H5 共享。角色和章节可以分享同一内容的 H5 原链接。
 
 ## 启动与签名
 
@@ -53,15 +53,15 @@ App 从内容站读取下表的 GET 路径。正式站图像使用 `https://img.
 
 | 路径（以 /ios-data/v1 开头） | 内容 |
 | --- | --- |
-| /discovery | 作品、角色图鉴与故事目录 |
-| /works/{work} | 作品简介、故事线、人物、场景与世界观 |
+| /discovery | 作品、角色与分集目录 |
+| /works/{work} | 作品简介、角色、分集与场景 |
 | /works/{work}/characters/{slug} | 人物介绍和出场章节 |
 | /works/{work}/chapters/{slug} | 章节正文、段落锚点、入选插画与下一章 |
 | /works/{work}/scenes/{slug} | 场景正文、在场人物与章节回跳 |
 
 ## 验收
 
-在 Xcode 中选择 AnimeApp-Dev 并按 ⌘U。UI 测试使用本地知识库中已发布的《潮汐邮局》，从阿澪的出场章节打开《末班渡船》，收藏后查看「旧渡口核对名册」，回跳正文第二段，重启后从「我的」恢复。命令行可将 destination 替换为本机可用模拟器的名称。
+在 Xcode 中选择 AnimeApp-Dev 并按 ⌘U。目录测试使用本机已发布的《星际牛仔》，从书库进入第一集，再从「两人走进酒吧」打开剧情问答。命令行示例中的模拟器名称可按本机环境替换。
 
 ~~~sh
 xcodebuild -project AnimeApp.xcodeproj -scheme AnimeApp-Dev -destination 'platform=iOS Simulator,name=Folio 时光 iPhone 17' -parallel-testing-enabled NO test
@@ -99,7 +99,7 @@ xcodebuild -xctestrun "$folio_test_run" -destination "id=$FOLIO_SIMULATOR_ID" \
 
 ### 跨作品回访验收
 
-「发现」只列最近两段对话，点「全部」或底栏「对话」可筛选和翻页。作品、角色、故事统一从「书库」检索。[回访设计](../../docs/ios-chat-design.md)说明了原会话恢复、观看确认与服务升级顺序。
+「发现」只列最近两段对话，点「全部」或底栏「对话」可筛选和翻页。作品、角色、分集统一从「书库」检索。
 
 在本目录运行 `python3 -B Fixtures/activity_server.py --port 49047`。该服务只监听本机，使用测试作品和本地账户。在独立的未登录模拟器上沿用上面的 Dev 测试构建与临时钥匙串配置，运行以下命令。测试用例从该服务取得模拟验证码，全程无需真实邮件或线上服务。
 
@@ -125,7 +125,7 @@ xcodebuild -xctestrun "$folio_test_run" -destination "id=$FOLIO_SIMULATOR_ID" \
 
 角色房间还要核对以下行为。
 
-- 确认看完后才能看到本集简介。可换幕时点场景标题重新选择，单场景、精确邀请和历史恢复不显示换幕按钮。
+- 确认看完后才能看到角色开场白。可换幕时点场景标题重新选择，单场景、精确邀请和历史恢复不显示换幕按钮。
 - 轻点开场建议应完整填入并聚焦，不自动发送。检查原文发送、修改后发送、空文案、超长禁发与第一次发言后收起选项。
 - 结束演绎时先取消，确认草稿和会话保留。再确认结束，检查只提交一次并收起输入框。
 - 「换个说法」可从菜单和长按进入。取消保留原话。测试服务第一次返回相同回答错误，重试须复用请求 ID。成功后读者的原话和草稿不变，同一轮不能再次替换。
@@ -140,8 +140,7 @@ xcodebuild -xctestrun "$folio_test_run" -destination "id=$FOLIO_SIMULATOR_ID" \
 | 我的 → 邮箱验证码 | 复用网页发码、绑定及读者会话 | 登录凭据保存在设备钥匙串 |
 | 首次登录 → 合并或跳过 | 导入本机书架及段落或保留访客记录，登录已有账户可绑定其他方式 | reader_bookmarks、reader_positions |
 | 我的 → 会员 | StoreKit 2 拉取当前商店实际价格，可购买、恢复、重试未完成交易、查看 App Store 购买记录 | Gin 验证 Apple JWS 和 appAccountToken 后更新 PostgreSQL，H5 读取同一会员期和积分 |
-| 发现 → 作品知识库 | 查询已收录的作品，打开已发布的作品世界 | 线上知识库 |
-| 章节 → 进入剧情 | 展示 H5 已提供的互动分支及选项，在本机记住选择 | 沿用对应故事的剧本 |
+| 书库 → 分集 | 打开角色对话或本集剧情问答 | 已发布分集与读者会话 |
 
 ### 微信移动应用
 
@@ -195,4 +194,4 @@ App Store Connect 的同一个订阅组提供 Plus 和 Pro 月度自动续期商
 
 通过 Xcode 在真机运行 `AnimeApp-Sandbox` 时，可在运行方案的环境变量中设置 `FOLIO_SANDBOX_ACCOUNT_URL`，指向已部署的 HTTPS 沙盒账户服务。沙盒方案使用正式 Bundle ID 和独立的账户钥匙串。
 
-根目录运行 npm run check，并运行[运维手册中的隔离 PostgreSQL 测试](../../docs/运维手册.md#隔离回归)。测试环境保留数据库连接参数，取消本地 MATCH_AI_PROVIDER 与 TYPESAFE_API_KEY 的覆盖可使匹配测试使用其内置服务。使用 AnimeApp-Dev 连接本机 H5 和 Gin，执行 ⌘U。StoreTests 覆盖两档会员购买，检查交易绑定的读者 UUID。服务端验签、重投、退款和权益期限另有 Go / PostgreSQL 测试。本地 StoreKit 测试收据与 App Store 沙盒签名相互独立。最终真机验收需要在已登记的微信客户端、真实 Apple 账号和已配置商品的 Apple 沙盒中完成。
+根目录运行 npm run check，并运行隔离 PostgreSQL 测试。测试环境保留数据库连接参数，取消本地 MATCH_AI_PROVIDER 与 TYPESAFE_API_KEY 的覆盖可使匹配测试使用其内置服务。使用 AnimeApp-Dev 连接本机 H5 和 Gin，执行 ⌘U。StoreTests 覆盖两档会员购买，检查交易绑定的读者 UUID。服务端验签、重投、退款和权益期限另有 Go / PostgreSQL 测试。本地 StoreKit 测试收据与 App Store 沙盒签名相互独立。最终真机验收需要在已登记的微信客户端、真实 Apple 账号和已配置商品的 Apple 沙盒中完成。

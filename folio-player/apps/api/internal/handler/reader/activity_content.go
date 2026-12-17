@@ -60,7 +60,7 @@ func (m activityMetadata) reveal(row activityRow) activityFollowup {
 	return latest
 }
 
-func (s service) activityMetadata(ctx context.Context, rows []activityRow, region string) (map[activityEpisode]activityMetadata, error) {
+func (s service) activityMetadata(ctx context.Context, rows []activityRow) (map[activityEpisode]activityMetadata, error) {
 	items := make(map[activityEpisode]activityMetadata)
 	remote := make(map[activityEpisode]bool)
 	local := make(map[activityEpisode]bool)
@@ -68,18 +68,18 @@ func (s service) activityMetadata(ctx context.Context, rows []activityRow, regio
 		if row.Kind == "exploration" || !validActivityRow(row) || !config.RoleplayEpisodeEnabled(row.Work, row.Chapter) {
 			continue
 		}
-		scope := roleplayScope{work: row.Work, chapter: row.Chapter, region: region}
+		scope := roleplayScope{work: row.Work, chapter: row.Chapter}
 		if scope.usesRemotePublication() {
 			remote[row.episode()] = true
 		} else if row.Kind == "roleplay" {
 			local[row.episode()] = true
 		}
 	}
-	if err := loadRemoteActivityMetadata(ctx, region, remote, items); err != nil {
+	if err := loadRemoteActivityMetadata(ctx, remote, items); err != nil {
 		return nil, err
 	}
 	for episode := range local {
-		scope := roleplayScope{work: episode.Work, chapter: episode.Chapter, region: region}
+		scope := roleplayScope{work: episode.Work, chapter: episode.Chapter}
 		publication, err := scope.readerPublication(ctx, s.db)
 		if errors.Is(err, roleplay.ErrPublicationUnavailable) {
 			continue
@@ -87,7 +87,7 @@ func (s service) activityMetadata(ctx context.Context, rows []activityRow, regio
 		if err != nil {
 			return nil, err
 		}
-		if !publication.Aired(region, time.Now()) {
+		if !publication.Aired("cn", time.Now()) {
 			continue
 		}
 		item := activityMetadata{activityEpisode: episode, Episode: publication.Episode, Revision: publication.Revision}
@@ -99,7 +99,7 @@ func (s service) activityMetadata(ctx context.Context, rows []activityRow, regio
 	return items, nil
 }
 
-func loadRemoteActivityMetadata(ctx context.Context, region string, requested map[activityEpisode]bool, items map[activityEpisode]activityMetadata) error {
+func loadRemoteActivityMetadata(ctx context.Context, requested map[activityEpisode]bool, items map[activityEpisode]activityMetadata) error {
 	if len(requested) == 0 {
 		return nil
 	}
@@ -114,7 +114,7 @@ func loadRemoteActivityMetadata(ctx context.Context, region string, requested ma
 	input := struct {
 		Region   string            `json:"region"`
 		Episodes []activityEpisode `json:"episodes"`
-	}{Region: region, Episodes: make([]activityEpisode, 0, len(requested))}
+	}{Region: "cn", Episodes: make([]activityEpisode, 0, len(requested))}
 	for episode := range requested {
 		input.Episodes = append(input.Episodes, episode)
 	}

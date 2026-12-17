@@ -279,7 +279,7 @@ func TestReaderActivityCursorValidatesInput(t *testing.T) {
 	if at, key, err := decodeActivityCursor(nil); at != nil || key != "" || err != nil {
 		t.Fatalf("failed first page: %v %q %v", at, key, err)
 	}
-	page, err := (service{}).activityPage(context.Background(), nil, "unused", "cn")
+	page, err := (service{}).activityPage(context.Background(), nil, "unused")
 	if err != nil || page.Conversations == nil || page.Guesses == nil || page.NextCursor != "" {
 		t.Fatalf("unexpected empty page: %+v %v", page, err)
 	}
@@ -316,7 +316,7 @@ func TestReaderActivityFirstPageReservesConversations(t *testing.T) {
 		rows = append(rows, activityRow{Kind: "exploration", Work: "work", SessionID: id,
 			UpdatedAt: now.Add(-time.Duration(60+i) * time.Second), Key: "exploration/work//" + id})
 	}
-	page, err := (service{}).activityPage(context.Background(), rows, "unused", "cn")
+	page, err := (service{}).activityPage(context.Background(), rows, "unused")
 	if err != nil || len(page.Conversations) != 2 || len(page.Guesses) != activityPageSize || page.NextCursor == "" {
 		t.Fatalf("first page lost conversations: %+v %v", page, err)
 	}

@@ -19,7 +19,6 @@ func TestBroadcastWeek(t *testing.T) {
 		end    string
 	}{
 		{"cn", "2026-12-14T00:00:00+08:00", "2026-12-21T00:00:00+08:00"},
-		{"global", "2026-12-07T00:00:00Z", "2026-12-14T00:00:00Z"},
 	} {
 		start, end, ok := broadcastWeek(now, tc.region)
 		if !ok || start.Format(time.RFC3339) != tc.start || end.Format(time.RFC3339) != tc.end {
@@ -32,7 +31,6 @@ func TestPublicWeeklyUpdates(t *testing.T) {
 	db := testsupport.Database(t)
 	now := time.Date(2026, time.December, 13, 18, 0, 0, 0, time.UTC)
 	cnStart, cnEnd, _ := broadcastWeek(now, "cn")
-	globalStart, globalEnd, _ := broadcastWeek(now, "global")
 	ctx := context.Background()
 	if _, err := db.Exec(ctx, `INSERT INTO knowledge_content_publications(work,revision,digest,published,sitemap) VALUES
 ('sample','1','x',true,'{"items":[]}'),('withdrawn','1','x',false,NULL)`); err != nil {
@@ -43,16 +41,16 @@ func TestPublicWeeklyUpdates(t *testing.T) {
 ('sample','chapter/episode-1','{"chapter":{"title":"hidden","href":"/work/sample/chapter/episode-1"}}'),
 ('sample','chapter/episode-2','{"chapter":{"title":"hidden","href":"/work/sample/chapter/episode-2"}}'),
 ('sample','roleplay/episode-1',jsonb_build_object('chapter','episode-1','episode',1,'editorial','hidden',
-    'regions',jsonb_build_object('cn',$1::timestamptz,'global',$2::timestamptz))),
+    'regions',jsonb_build_object('cn',$1::timestamptz))),
 ('sample','roleplay/episode-2',jsonb_build_object('chapter','episode-2','episode',2,
-    'regions',jsonb_build_object('cn',$3::timestamptz,'global',$4::timestamptz))),
+    'regions',jsonb_build_object('cn',$2::timestamptz))),
 ('sample','roleplay/no-public-chapter',jsonb_build_object('chapter','no-public-chapter','episode',3,
     'regions',jsonb_build_object('cn',$1::timestamptz))),
 ('withdrawn','world','{"work":{"title":"Withdrawn work"}}'),
 ('withdrawn','chapter/episode-1','{"chapter":{"href":"/work/withdrawn/chapter/episode-1"}}'),
 ('withdrawn','roleplay/episode-1',jsonb_build_object('chapter','episode-1','episode',1,
     'regions',jsonb_build_object('cn',$1::timestamptz)))`,
-		cnStart.Add(3*time.Hour), globalEnd, cnEnd, globalStart); err != nil {
+		cnStart.Add(3*time.Hour), cnEnd); err != nil {
 		t.Fatal(err)
 	}
 	mux := http.NewServeMux()
@@ -72,7 +70,7 @@ func TestPublicWeeklyUpdates(t *testing.T) {
 		episode float64
 		status  string
 	}{
-		{"cn", "episode-1", 1, "scheduled"}, {"global", "episode-2", 2, "aired"},
+		{"cn", "episode-1", 1, "scheduled"},
 	} {
 		res := read(http.MethodGet, "?region="+tc.region, http.StatusOK)
 		var response struct{ Items []map[string]any }
@@ -91,6 +89,6 @@ func TestPublicWeeklyUpdates(t *testing.T) {
 		t.Fatal("HEAD sent a response body")
 	}
 	read(http.MethodGet, "", http.StatusBadRequest)
-	read(http.MethodGet, "?region=unknown", http.StatusBadRequest)
+	read(http.MethodGet, "?region=global", http.StatusBadRequest)
 	read(http.MethodPost, "?region=cn", http.StatusMethodNotAllowed)
 }

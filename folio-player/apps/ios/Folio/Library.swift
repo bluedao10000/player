@@ -125,9 +125,8 @@ struct Storyline: Decodable { let title: String; let chapters: [Entry] }
 struct World: Decodable {
     let work: Work
     let premise: String
-    let setting: String?
     let stories: [Storyline]
-    let characters, scenes: [Entry]
+    let characters: [Entry]
 }
 struct Person: Decodable {
     let person: Entry
@@ -149,15 +148,7 @@ struct Passage: Decodable, Identifiable {
     var anchor: String { anchors.first ?? "reading-" + key }
 }
 struct Illustration: Decodable { let block, image, name: String }
-struct Branch: Decodable {let scene, image: String; let options, replies: [String]}
-struct EditionGuide: Decodable {
-    let questions, recap, details, choices: [String]
-    let motiveTitle, motive, source: String
-    let connection, previous, next: String?
-}
 struct Chapter: Decodable {
-    let guide: EditionGuide?
-    let play: Branch?
     let worldTitle: String
     let edition: String?
     let chapter: Entry
@@ -254,7 +245,7 @@ struct SavedChapter: Codable, Identifiable {
     var percent: Int? = nil
     var excerpt: String? = nil
     var recordedAt: Int64? = nil
-    var canonical: String { href ?? (work == "tidepost" ? "/story/" + slug : "/work/" + work + "/chapter/" + slug) }
+    var canonical: String { href ?? "/work/" + work + "/chapter/" + slug }
     var id: String { work + "/" + slug }
     var page: Page { .chapter(work, slug, anchor) }
 }

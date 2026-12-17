@@ -1,22 +1,13 @@
-# 新环境部署
+# 读者站部署
 
-从仓库根目录运行以下命令。基础 Compose 启动 PostgreSQL、Gin API、sync 和 Pi Durable，公开 H5 另由 Nginx 托管。首次部署需要 Docker Compose v2.20.3 以上及 Node 24.13+。数据库、媒体归档和 Agent 检查点使用命名卷。
-
-部署时必须在 .env 中显式设置唯一 OPS_NODE_NAME（例如单机生产用 prod、业务节点用 origin、媒体节点用 media）；deploy/docker-compose.yml 保留必填校验，缺失或空值会阻止启动。根目录 compose.yaml 仅用于本地开发，缺失或空的 OPS_NODE_NAME 默认 local，无需 compose.local-env。两个入口共用 compose.services.yml，根入口通过 compose.local.yml 配置本地默认值。旧分节点部署按知识底座的切换流程逐台核对 systemd 单元。[上线与下线](../../folio-knowledge/docs/Ops切换与采集下线.md)
-
-作品世界目录导入或分集登记新建作品时，会在同一事务内自动补齐已有 `mio`、`bebop%` 图片候选的批次归属；重复导入不会重复创建映射。
+在 `folio-player` 下按 [.env-example](.env-example) 配置私有 `.env`，设置数据库密码、内容地址和模型凭证。
+保留已有 Compose 项目名和数据卷映射。
 
 ```sh
-test -f .env || (umask 077 && cp deploy/.env-example .env)
-# 在 .env 中设置随机 POSTGRES_PASSWORD 和非空且唯一的 OPS_NODE_NAME；生产不可使用 local
 docker compose --env-file .env -f deploy/docker-compose.yml config --quiet
 docker compose --env-file .env -f deploy/docker-compose.yml up -d --build
 curl -fsS http://127.0.0.1:4321/healthz
-npm ci
-npm run dev:web
 ```
-
-默认 H5 监听 4310，API 的宿主机端口由 KNOWLEDGE_API_PORT 控制。更改端口后按实际值检查。生产与新环境部署使用 deploy/docker-compose.yml 并显式设置 OPS_NODE_NAME。根目录 compose.yaml 是本地开发入口。
 
 | 按需安装 | 入口 |
 |---|---|

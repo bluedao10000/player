@@ -6,7 +6,6 @@ import { useEffect, useState } from 'react'
 import { useWechatAvailability, WechatButton } from './wechat'
 import { Layout } from '../post/design'
 import { Icon } from '../post/icons'
-import { guestPositions } from '../post/progress'
 import { identityChanged, refresh, request, useAccount } from './account'
 import { readBookmarks } from './bookmarks'
 import './guest.css'
@@ -94,7 +93,6 @@ export function ReaderLogin({
   }
 
   const localBookmarks = pending ? readBookmarks() : []
-  const positions = pending ? guestPositions(chapters) : []
 
   async function decide(choice: 'merge' | 'skip') {
     if (!reader || reader === 'error') return
@@ -106,7 +104,7 @@ export function ReaderLogin({
               ...b,
               recordedAt: order,
             })),
-            positions,
+            positions: [],
           }
         : { choice }
     await request('merge', data, reader.id)
@@ -125,20 +123,17 @@ export function ReaderLogin({
     <Layout active="me">
       <section className="reader-login">
         <figure>
-          <ViewportImage
-            src={imageUrl(chapter?.image || '/art/night-post.webp')}
-            alt=""
-          />
+          <ViewportImage src={imageUrl(chapter?.image || chapters.find(item => item.image)?.image) || brandMark} alt="" />
           <figcaption>
-            <small>{chapter ? '回到这一章' : '精选场景'}</small>
-            <strong>{chapter?.work || '潮汐邮局'}</strong>
+            <small>{chapter ? '回到这一集' : '追番 · 角色对话'}</small>
+            <strong>{chapter?.work || siteName}</strong>
           </figcaption>
         </figure>
 
         <div className="reader-form">
           <a className="login-back" href={returnTo}>
             <Icon name="back" size={15} />
-            <span>{chapter ? '回到章节' : '返回'}</span>
+            <span>{chapter ? '回到本集' : '返回'}</span>
           </a>
 
           <div className="login-brand">
@@ -146,11 +141,11 @@ export function ReaderLogin({
             <span>{siteName}</span>
           </div>
 
-          <h1>{pending ? '带上本机阅读记录' : '读者登录'}</h1>
+          <h1>{pending ? '同步本机书架' : '读者登录'}</h1>
 
           {!pending && (
             <p className="login-lead">
-              登录后，换台设备也能从上次停下的地方接着读、接着聊。
+              登录后，换台设备也能接着聊。
             </p>
           )}
 
@@ -345,15 +340,12 @@ export function ReaderLogin({
           {pending && (
             <div className="login-merge-card">
               <p>
-                检测到这台设备已有阅读记录，合并后用{' '}
-                <strong>{reader.email || '微信'}</strong> 登录就能接着读。
+                合并这台设备的书架后，用{' '}
+                <strong>{reader.email || '微信'}</strong> 登录就能找到收藏的分集。
               </p>
               <div className="login-merge-stats">
                 <span>
                   <b>{localBookmarks.length}</b> 项书架记录
-                </span>
-                <span>
-                  <b>{positions.length}</b> 条阅读进度
                 </span>
               </div>
               <button

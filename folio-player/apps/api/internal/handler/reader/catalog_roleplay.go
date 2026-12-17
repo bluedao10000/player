@@ -53,7 +53,7 @@ func (p roleplayScope) readerPublication(ctx context.Context, db sceneQuerier) (
 }
 
 func (p roleplayScope) usesRemotePublication() bool {
-	return p.region != "cn" || os.Getenv("ROLEPLAY_CONTENT_API_URL") != "" || os.Getenv("CONTENT_API_URL") != "" ||
+	return os.Getenv("ROLEPLAY_CONTENT_API_URL") != "" || os.Getenv("CONTENT_API_URL") != "" ||
 		(config.OpsChapterOrigin() != nil && strings.HasPrefix(p.chapter, "episode-"))
 }
 
@@ -91,6 +91,6 @@ func (p roleplayScope) catalogPublication(raw []byte, id string, at time.Time) (
 
 // VerifyCatalogRelease uses the same scene validation and revision as roleplay status.
 func VerifyCatalogRelease(work, chapter, id string, raw []byte, at time.Time) (int, int64, error) {
-	pub, err := (roleplayScope{work: work, chapter: chapter, region: "cn"}).catalogPublication(raw, id, at)
+	pub, err := (roleplayScope{work: work, chapter: chapter}).catalogPublication(raw, id, at)
 	return pub.Episode, pub.Revision, err
 }

@@ -3,16 +3,14 @@ import { imageUrl } from '../../lib/images'
 import { Membership } from './membership'
 import { LinkEmail, WechatButton, WechatIcon } from './wechat'
 import { useState } from 'react'
-import { Button, Layout, SectionHeader } from '../post/design'
+import { Layout, SectionHeader } from '../post/design'
 import { Icon } from '../post/icons'
-import { useLastChapter } from '../post/progress'
 import { useShelf, identityChanged, refresh, request } from './account'
 import type { libraryCatalog } from './library'
 import './guest.css'
 
 type Catalog = Awaited<ReturnType<typeof libraryCatalog>>
-const workKey = (href: string) =>
-  href.startsWith('/story/') ? 'tidepost' : href.split('/')[2]
+const workKey = (href: string) => href.split('/')[2]
 
 const planLabel = { free: 'Free', plus: 'Plus 会员', pro: 'Pro 会员' } as const
 
@@ -24,13 +22,10 @@ export function GuestLibrary({
   full?: boolean
 }) {
   const { items: saved, save, reader } = useShelf()
-  const last = useLastChapter()
   const [filter, setFilter] = useState('')
   const [error, setError] = useState('')
   const [copiedId, setCopiedId] = useState(false)
   const published = new Map(catalog?.map((c) => [c.href, c]))
-  const recent = last && published.get(last.href)
-  const canResume = last && (recent || !catalog)
   const works = new Map(
     saved?.map((b) => {
       const chapter = published.get(b.href)
@@ -44,8 +39,6 @@ export function GuestLibrary({
   const shown = full
     ? saved?.filter((b) => !selected || workKey(b.href) === selected)
     : saved?.slice(0, 4)
-  const backdrop = catalog?.find((c) => c.href.startsWith('/work/') && c.image)
-  const heroImage = recent?.image || (!last && backdrop?.image)
   const signedIn = !!reader && reader !== 'error'
   const displayName = signedIn
     ? reader.email || (reader.wechatLinked ? '微信读者' : '读者账户')
@@ -146,7 +139,7 @@ export function GuestLibrary({
               <div className="me-guest-banner">
                 <div>
                   <h1>我的</h1>
-                  <p>还没登录，书架和阅读进度只保存在这个浏览器里。</p>
+                  <p>还没登录，书架只保存在这个浏览器里。</p>
                 </div>
                 <a
                   className="me-sync-cta"
@@ -183,7 +176,7 @@ export function GuestLibrary({
 
         {catalog === null && (
           <p className="guest-notice" role="status">
-            作品目录暂时没加载出来，书架里的章节还能读。
+            作品目录暂时没加载出来，仍可从书架进入分集。
           </p>
         )}
 
@@ -195,55 +188,6 @@ export function GuestLibrary({
 
         <div className={!full && signedIn ? 'me-grid' : 'me-single'}>
           <div className="me-main">
-            {!full && last !== undefined && (
-              <section className="guest-feature" aria-label="继续阅读">
-                {heroImage && <ViewportImage loading="eager" src={imageUrl(heroImage)} alt="" />}
-                <div className="guest-feature-body">
-                  {last ? (
-                    <>
-                      <small>
-                        {['继续阅读', recent?.work ?? last.work]
-                          .filter(Boolean)
-                          .join(' · ')}
-                      </small>
-                      <h2>{recent?.title ?? last.title}</h2>
-                      <div className="me-progress-block">
-                        <div className="me-progress-meta">
-                          <span>
-                            {recent && !last.title.includes(recent.label)
-                              ? recent.label + ' · '
-                              : ''}
-                            已读 {last.percent}%
-                          </span>
-                        </div>
-                        <div className="me-progress-track" aria-hidden="true">
-                          <span
-                            style={{
-                              width:
-                                Math.max(0, Math.min(100, last.percent)) + '%',
-                            }}
-                          />
-                        </div>
-                      </div>
-                      {last.excerpt && <blockquote>{last.excerpt}</blockquote>}
-                      {canResume ? (
-                        <Button href={last.resume}>接着读</Button>
-                      ) : (
-                        <p>这篇暂时读不了。</p>
-                      )}
-                    </>
-                  ) : (
-                    <>
-                      <small>继续阅读</small>
-                      <h2>挑一部想追的作品</h2>
-                      <p>读到哪儿，下次就从这里接着读。</p>
-                      <Button href="/works">去挑作品</Button>
-                    </>
-                  )}
-                </div>
-              </section>
-            )}
-
             <section className="me-shelf-section" aria-label="我的书架">
               {!full && (
                 <SectionHeader href="/shelf" link="查看全部">
@@ -282,9 +226,9 @@ export function GuestLibrary({
                   </span>
                   <div>
                     <strong>书架还空着</strong>
-                    <p>遇到想再读的章节，点「加入书架」就能留下。</p>
-                    <a className="return" href="/stories">
-                      去找故事 <Icon name="arrow" size={16} />
+                    <p>遇到想再聊的分集，点「加入书架」就能留下。</p>
+                    <a className="return" href="/works">
+                      去挑作品 <Icon name="arrow" size={16} />
                     </a>
                   </div>
                 </div>
@@ -311,7 +255,7 @@ export function GuestLibrary({
                           <strong>{title}</strong>
                           {!accessible && (
                             <small className="me-book-unavailable">
-                              暂不可读
+                              暂未开放
                             </small>
                           )}
                         </span>
@@ -347,24 +291,6 @@ export function GuestLibrary({
               )}
             </section>
 
-            {!full && (
-              <section className="guest-characters" aria-label="剧情互动">
-                <SectionHeader>剧情互动</SectionHeader>
-                <a className="me-interactive-card" href="/character/mio">
-                  <span className="me-interactive-badge" aria-hidden="true">
-                    <Icon name="spark" size={18} />
-                  </span>
-                  <span className="me-interactive-copy">
-                    <strong>阿澪</strong>
-                    <small>潮汐邮局 · 进入剧情</small>
-                  </span>
-                  <span className="me-interactive-go">
-                    进入
-                    <Icon name="arrow" size={16} />
-                  </span>
-                </a>
-              </section>
-            )}
           </div>
 
           {!full && signedIn && (

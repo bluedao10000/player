@@ -19,6 +19,11 @@ test('guest credentials stay in the domestic chat proxy, including streaming and
   t.mock.method(globalThis, 'fetch', async (url, { headers }) => {
     calls.push(headers)
     if (url.pathname.endsWith('/status')) {
+      if (url.searchParams.has('characters')) {
+        assert.equal(url.search, '?characters=sister%2Cfather')
+        assert.equal(headers['X-Guest-Token'], undefined)
+        return Response.json({ episode: 4, status: 'aired', revision: 2, characters: ['sister'] })
+      }
       assert.equal(url.search, '?character=sister')
       assert.equal(headers['X-Guest-Token'], undefined)
       return Response.json({ episode: 4, status: 'aired', revision: 2, characterAvailable: true })
@@ -36,11 +41,11 @@ test('guest credentials stay in the domestic chat proxy, including streaming and
       'X-Guest-Token': 'c'.repeat(64), 'X-Guest-IP': '192.0.2.42', 'X-Forwarded-For': '192.0.2.42' }
     return authRequest(new Request(origin + '/reader-auth/' + path + suffix, {
       method: post ? 'POST' : 'GET', headers, body: post ? '{}' : undefined,
-    }), path, undefined, '192.0.2.1')
+    }), path, '192.0.2.1')
   }
   assert.equal(await (await send('state')).json(), null)
   assert.equal((await send('membership')).status, 401)
-  assert.equal((await send('exploration/example/branches')).status, 401)
+  assert.equal((await send('exploration/example/branches')).status, 404)
   for (const path of ['weekly-follows', 'roleplay/serial/four/guess', 'roleplay/serial/four/reveal']) {
     assert.equal((await send(path)).status, 401)
     if (!path.endsWith('/reveal')) assert.equal((await send(path, true)).status, 401)
@@ -66,6 +71,11 @@ test('guest credentials stay in the domestic chat proxy, including streaming and
   assert.equal(calls.at(-1).Authorization, '')
   assert.match(stream.headers.get('content-type'), /^text\/event-stream/)
   assert.equal(await stream.text(), 'data: hello\n\n')
+  assert.equal((await send('activity')).status, 200)
+  assert.equal(calls.at(-1)['X-Guest-Token'], token)
+  assert.equal((await send('activity', false, '')).status, 401)
+  const cast = await send('roleplay/serial/four/status', false, cookie, '?characters=sister,father&unrelated=discarded')
+  assert.deepEqual((await cast.json()).characters, ['sister'])
   const status = await send('roleplay/serial/four/status', false, cookie, '?character=sister&unrelated=discarded')
   assert.deepEqual(await status.json(), { episode: 4, status: 'aired', revision: 2, characterAvailable: true })
   for (const path of ['verify', 'callback/wechat', 'logout']) {

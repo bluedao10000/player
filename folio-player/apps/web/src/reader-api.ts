@@ -2,7 +2,6 @@ import { isIP } from 'node:net'
 import type { ServerRequest } from 'srvx'
 import { serve } from 'srvx/node'
 import { iosReaderResponse } from './features/reader/ios-data.server'
-import { readerAuthPrefix } from './features/reader/auth-path.server'
 import { authRequest } from './features/reader/proxy.server'
 import { billingNotification } from './features/reader/billing.server'
 import { iosAccountRequest } from './features/reader/ios-account.server'
@@ -19,7 +18,7 @@ async function dispatch(request: ServerRequest): Promise<Response> {
   const post = request.method === 'POST'
   const allowed = (methods: string) => new Response(null, { status: 405, headers: { Allow: methods } })
 
-  if (pathname === '/' || /^\/(?:works|characters|stories)\/?$/.test(pathname) || /^\/(?:work|story|character)\//.test(pathname))
+  if (pathname === '/' || /^\/(?:works|characters)\/?$/.test(pathname) || pathname.startsWith('/work/'))
     return read ? landing(new URL(request.url)) : allowed('GET, HEAD')
   if (pathname === '/healthz') return read ? new Response('ok\n') : allowed('GET, HEAD')
   if (pathname === '/privacy-policy') return read ? privacyPolicyResponse() : allowed('GET, HEAD')
@@ -30,10 +29,10 @@ async function dispatch(request: ServerRequest): Promise<Response> {
   if (pathname === '/sitemap.xml') return read ? sitemap(request.method === 'HEAD') : allowed('GET, HEAD')
   if (pathname === '/api/billing/alipay/notify')
     return post ? billingNotification(request) : allowed('POST')
+  const readerAuthPrefix = '/reader-auth/'
   if (pathname.startsWith(readerAuthPrefix)) {
     const path = pathname.slice(readerAuthPrefix.length)
-    const rawPath = request.runtime?.node?.req.url ?? pathname
-    return path === 'paypal/webhook' || request.method === 'GET' || post ? authRequest(request, path, rawPath, request.ip) : allowed('GET, POST')
+    return request.method === 'GET' || post ? authRequest(request, path, request.ip) : allowed('GET, POST')
   }
   if (pathname.startsWith('/ios-account/'))
     return request.method === 'GET' || post

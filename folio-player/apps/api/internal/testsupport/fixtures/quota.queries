@@ -7,6 +7,3 @@ RETURNING id
 INSERT INTO reader_ai_daily_turns VALUES
  ($1, (now() AT TIME ZONE 'Asia/Shanghai')::date, $2),
  ($1, (now() AT TIME ZONE 'Asia/Shanghai')::date-1, 800)
-
--- name: ExhaustFreeQuota
-UPDATE reader_ai_daily_turns SET used=100 WHERE reader_id=$1

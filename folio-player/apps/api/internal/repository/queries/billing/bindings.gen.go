@@ -35,28 +35,6 @@ var (
 	ActivatePaidPeriod  = membershipQueries["ActivatePaidPeriod"]
 )
 
-//go:embed paypal.queries
-var paypalSource string
-
-var paypalQueries = resources.Statements(paypalSource)
-
-var (
-	PayPalCreate        = paypalQueries["PayPalCreate"]
-	PayPalByRequest     = paypalQueries["PayPalByRequest"]
-	PayPalByOwner       = paypalQueries["PayPalByOwner"]
-	PayPalFindOrder     = paypalQueries["PayPalFindOrder"]
-	PayPalLockOrder     = paypalQueries["PayPalLockOrder"]
-	PayPalHistory       = paypalQueries["PayPalHistory"]
-	PayPalLinkOrder     = paypalQueries["PayPalLinkOrder"]
-	PayPalPeriodStart   = paypalQueries["PayPalPeriodStart"]
-	PayPalGrant         = paypalQueries["PayPalGrant"]
-	PayPalRefund        = paypalQueries["PayPalRefund"]
-	PayPalFinalize      = paypalQueries["PayPalFinalize"]
-	PayPalLinkCapture   = paypalQueries["PayPalLinkCapture"]
-	PayPalWebhookEvent  = paypalQueries["PayPalWebhookEvent"]
-	PayPalInsertWebhook = paypalQueries["PayPalInsertWebhook"]
-)
-
 //go:embed queries.queries
 var queriesSource string
 
@@ -88,32 +66,4 @@ var (
 	BindStoreSubscription  = storekitQueries["BindStoreSubscription"]
 	StoreSubscriptionOwner = storekitQueries["StoreSubscriptionOwner"]
 	RecordStoreRenewal     = storekitQueries["RecordStoreRenewal"]
-)
-
-//go:embed web3.queries
-var web3Source string
-
-var web3Queries = resources.Statements(web3Source)
-
-var (
-	Web3LockCreate      = web3Queries["Web3LockCreate"]
-	Web3ByRequest       = web3Queries["Web3ByRequest"]
-	Web3WalletOwned     = web3Queries["Web3WalletOwned"]
-	Web3Create          = web3Queries["Web3Create"]
-	Web3ByID            = web3Queries["Web3ByID"]
-	Web3Attempts        = web3Queries["Web3Attempts"]
-	Web3History         = web3Queries["Web3History"]
-	Web3OrderChain      = web3Queries["Web3OrderChain"]
-	Web3LockOrder       = web3Queries["Web3LockOrder"]
-	Web3Submit          = web3Queries["Web3Submit"]
-	Web3AttemptExists   = web3Queries["Web3AttemptExists"]
-	Web3Lease           = web3Queries["Web3Lease"]
-	Web3LockHash        = web3Queries["Web3LockHash"]
-	Web3AlreadyVerified = web3Queries["Web3AlreadyVerified"]
-	Web3SaveObservation = web3Queries["Web3SaveObservation"]
-	Web3Event           = web3Queries["Web3Event"]
-	Web3Grant           = web3Queries["Web3Grant"]
-	GlobalPlanSummary   = web3Queries["GlobalPlanSummary"]
-	Web3OfferCredits    = web3Queries["Web3OfferCredits"]
-	Web3OrderTerm       = web3Queries["Web3OrderTerm"]
 )

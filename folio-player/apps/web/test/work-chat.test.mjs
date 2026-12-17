@@ -46,8 +46,8 @@ async function fixtureWorld(slug, origin) {
   })
   return { overview, details }
 }
-const bebop = await fixtureWorld('cowboy-bebop-tv', 'external'), tide = await fixtureWorld('tidepost', 'original')
-test('SSR uses the same workspace for curated, original, series and film editions without loading details', () => {
+const bebop = await fixtureWorld('cowboy-bebop-tv', 'external')
+test('SSR uses the same workspace for curated series and film editions without loading details', () => {
   const model = { ...world, work: { ...world.work, href: '/work/naruto-tv-2002' },
     storylines: [{ slug: 'opening', title: '开篇', chapters: [{ slug: 'enter-naruto', title: '毕业考试', href: '/work/naruto-tv-2002/chapter/enter-naruto' }] }],
     characters: [{ slug: 'naruto', name: '鸣人', href: '/work/naruto-tv-2002/character/naruto' }], scenes: [] }
@@ -56,7 +56,7 @@ test('SSR uses the same workspace for curated, original, series and film edition
   assert.match(html, /class="wc-shortcuts"/)
   assert.ok(html.includes('href="/work/naruto-tv-2002/chapter/enter-naruto?explore=1"'))
   assert.ok(html.includes('href="/work/naruto-tv-2002/character/naruto?explore=1"'))
-  for (const overview of [bebop.overview, tide.overview, { ...model, work: { ...model.work, slug: 'another', format: 'film' } }]) {
+  for (const overview of [bebop.overview, { ...model, work: { ...model.work, slug: 'another', format: 'film' } }]) {
     const page = renderToStaticMarkup(createElement(WorkPage, { ...overview, search: '?explore=1' }))
     assert.equal(page.match(/<textarea\b/g)?.length, 1)
     assert.ok(page.includes('想聊哪段剧情，或者哪个角色？'))
@@ -109,7 +109,7 @@ test('the first submission immediately replaces shortcuts with a reply composer 
 
 test('the reference shelf keeps the version and actual opening cast visible, and the synopsis available on demand', () => {
   const characters = ['iruka', 'kakashi', 'naruto'].map(slug => ({ ...world.characters.find(p => p.slug === slug), href: `/work/naruto-tv-2002/character/${slug}` }))
-  const model = { ...world, characters, world_setting: '木叶的历代火影',
+  const model = { ...world, work: { ...world.work, intro: '作品简介文字' }, characters, world_setting: '木叶的历代火影',
     storylines: [{ ...world.storylines[0], slug: 'opening', title: '开篇', intro: '第七班的结成经过' }] }
   const html = renderToStaticMarkup(createElement(WorkPage, { ...model, search: '?explore=1' }))
   const sidebar = html.match(/<aside[^>]*aria-label="剧情线索"[^>]*>([\s\S]*?)<\/aside>/)?.[1]
@@ -120,7 +120,8 @@ test('the reference shelf keeps the version and actual opening cast visible, and
   assert.match(visible, /href="\/work\/naruto-tv-2002\/character\/naruto\?explore=1"/)
   assert.doesNotMatch(visible, /卡卡西|木叶的历代火影|第七班的结成经过/)
   assert.doesNotMatch(materials.split('>')[0], /\bopen\b/)
-  assert.ok(materials.includes(model.world_setting))
+  assert.ok(materials.includes(model.work.intro))
+  assert.ok(!materials.includes(model.world_setting))
   assert.doesNotMatch(sidebar, /第七班的结成经过/)
 })
 
@@ -254,7 +255,7 @@ test('source panel shows the selected turn’s actual web attempts; only cited p
   }
 })
 
-test('the selected scene offers only questions about this scene and the overview return preserves its position', async () => {
+test('the selected scene offers only questions about this scene and links back to the work', async () => {
   const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
   const world = bebop.overview, chapter = { ...world.storylines[0].chapters[0], companion_topics: ['酒吧里那瓶药为什么重要？'] }, scene = world.scenes[0]
   const html = renderToStaticMarkup(createElement(WorkChat, { world, chapter, scene, turns: [], signedIn: true,
@@ -265,7 +266,7 @@ test('the selected scene offers only questions about this scene and the overview
   assert.match(shortcuts, /这一幕哪个细节最像伏笔/)
   assert.doesNotMatch(shortcuts, /酒吧里那瓶药为什么重要/)
   assert.doesNotMatch(shortcuts, /换一组|第 2 集/)
-  assert.ok(html.includes('chapter=' + chapter.slug + '&amp;scene=' + scene.slug + '#current-scene'))
+  assert.ok(html.includes('href="' + world.work.href + '"'))
 })
 
 test('historical gap prose is readable without a consent action', async () => {
@@ -501,7 +502,7 @@ test('possessives and punctuation remain attached to the character chip', async 
   assert.doesNotMatch(plain, /data-suffix/)
   for (const suffix of ["'s", '’s', ',', '.', ';', ':', '!', '?', ')', '、', '。', '，']) {
     const html = renderToStaticMarkup(createElement(AnswerContent, {
-      turn: { status: 'completed', answer: 'Maomao' + suffix + ' next', response_locale: 'en' },
+      turn: { status: 'completed', answer: 'Maomao' + suffix + ' next' },
       people: [{ slug: 'maomao', name: 'Maomao' }], linkTo: () => undefined,
     }))
     assert.ok(html.includes('class="wc-entity-word" data-suffix="true"'))

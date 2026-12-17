@@ -53,7 +53,7 @@ func pollMedia(ctx context.Context, target agentclient.Target, j mediaJob) (medi
 	if err != nil {
 		return out, errors.New("invalid agent media request")
 	}
-	resp, err := agentclient.Do(ctx, target, agentclient.Media, agentclient.Args{}, body)
+	resp, err := agentclient.Do(ctx, target, agentclient.Media, body)
 	if err != nil {
 		return out, err
 	}
@@ -62,7 +62,7 @@ func pollMedia(ctx context.Context, target agentclient.Target, j mediaJob) (medi
 		return out, agentclient.ErrTooLarge
 	}
 	if resp.StatusCode != http.StatusOK {
-		return out, agentclient.HTTPError(target, agentclient.Media, resp.StatusCode)
+		return out, agentclient.HTTPError(agentclient.Media, resp.StatusCode)
 	}
 	if err = agentclient.ReadJSON(resp.Body, 5<<20, &out); err != nil {
 		return out, err

@@ -11,8 +11,7 @@ import (
 const weeklyUpdatesQuery = `WITH aired AS (
  SELECT p.work, p.body->>'chapter' AS chapter,
    w.body#>>'{work,title}' AS work_name, c.body#>>'{chapter,href}' AS href,
-   (p.body->>'episode')::integer AS episode, CASE WHEN $1::text='global' THEN ` + globalEpisodeTime + `
-      ELSE (p.body->'regions'->>$1)::timestamptz END AS aired_at
+   (p.body->>'episode')::integer AS episode, (p.body->'regions'->>$1)::timestamptz AS aired_at
  FROM knowledge_content_pages p
  JOIN knowledge_content_publications publication ON publication.work=p.work AND publication.published
  JOIN knowledge_content_pages w ON w.work=p.work AND w.page='world'
@@ -32,7 +31,7 @@ func weeklyUpdates(db *pgxpool.Pool, clock func() time.Time) http.HandlerFunc {
 		start, end, ok := broadcastWeek(now, region)
 		if !ok {
 			w.Header().Set("Cache-Control", "no-store")
-			http.Error(w, "region must be cn or global", http.StatusBadRequest)
+			http.Error(w, "region must be cn", http.StatusBadRequest)
 			return
 		}
 		ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
@@ -45,8 +44,6 @@ func broadcastWeek(now time.Time, region string) (time.Time, time.Time, bool) {
 	switch region {
 	case "cn":
 		now = now.In(time.FixedZone("Asia/Shanghai", 8*60*60))
-	case "global":
-		now = now.UTC()
 	default:
 		return time.Time{}, time.Time{}, false
 	}

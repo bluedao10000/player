@@ -140,7 +140,7 @@ func catchUp(ctx context.Context, db *pgx.Conn, market, dir string) error {
 	return errors.Join(failures...)
 }
 func subscribe(ctx context.Context, db *pgx.Conn, market, dir string, watch bool) error {
-	if dir == "" || (market != "global" && market != "cn") {
+	if dir == "" || market != "cn" {
 		return errors.New("set a channel directory and market")
 	}
 	for {

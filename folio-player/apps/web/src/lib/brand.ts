@@ -1,2 +1,2 @@
-import brandMark from '../../public/brand/folio-plane.svg?inline'
+import brandMark from './folio-plane.svg?inline'
 export { brandMark }

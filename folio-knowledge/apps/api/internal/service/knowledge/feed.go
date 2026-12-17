@@ -59,12 +59,12 @@ func checksum(v any) (string, error) {
 	sum := sha256.Sum256(b)
 	return hex.EncodeToString(sum[:]), nil
 }
-func validMarket(m string) bool { return m == "cn" || m == "global" }
+func validMarket(m string) bool { return m == "cn" }
 
 func PublishKnowledge(ctx context.Context, db *pgx.Conn, market, slug string, withdraw bool) (KnowledgeRelease, error) {
 	var out KnowledgeRelease
 	if !validMarket(market) || !worldSlug.MatchString(slug) {
-		return out, errors.New("expected cn or global and a work slug")
+		return out, errors.New("expected cn and a work slug")
 	}
 	err := pgx.BeginTxFunc(ctx, db, pgx.TxOptions{IsoLevel: pgx.RepeatableRead}, func(tx pgx.Tx) error {
 		snap := editionSnapshot{Schema: 1, Market: market, Work: slug}

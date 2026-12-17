@@ -1,11 +1,11 @@
 import { createHash } from 'node:crypto'
 import sharp from 'sharp'
 
-export const companionMediaLabel = 'AI 导读插画'
-export const companionXMP = 'http://www.tc260.org.cn/ns/AIGC/1.0/'
+const companionMediaLabel = 'AI 导读插画'
+const companionXMP = 'http://www.tc260.org.cn/ns/AIGC/1.0/'
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex')
 
-export type CompanionRendition = {
+type CompanionRendition = {
   kind: 'phone' | 'desktop' | 'thumbnail'
   mime: 'image/webp'
   width: number

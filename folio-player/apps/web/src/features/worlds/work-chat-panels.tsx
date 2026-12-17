@@ -37,7 +37,7 @@ export function WorkInfo({ world, chapterSlug, toStory, linkTo }: {
       <button type="button" className="wc-index-story" onClick={toStory}><Icon name="book" size={15}/>聊剧情</button>
       <details open>
         <summary>
-          <span>章节目录</span>
+          <span>分集</span>
           {chapters.length > 0 && <small>{chapters.length}</small>}
         </summary>
         {chapters.length ? <Chapters linkTo={linkTo} chapters={chapters} work={work} currentSlug={chapterSlug}/> : <p className="wc-empty-hint">章节还在整理中。</p>}
@@ -73,10 +73,8 @@ export function StoryClues({ world, chapter, scene, scenePage, openingCharacters
   const chapters = readableChapters(world)
   const cast = scene ? scenePage?.scene_cast ?? [] : world.characters.filter(person => openingCharacters.includes(person.slug))
   const active = scene ?? chapter
-  const setting = world.reader_intro?.setting || world.world_setting
   const premise = world.reader_intro?.premise || work.intro
   const scopeText = scopeOf(world, chapters.length) || '聊这部'
-  const hasGallery = Boolean(world.completed_scope?.picks.length || world.scenes.some(s => s.image) || chapters.some(c => c.image))
 
   return <div className="wc-clues">
     <section className="wc-right-overview">
@@ -91,7 +89,6 @@ export function StoryClues({ world, chapter, scene, scenePage, openingCharacters
         {work.edition_label && <p className="wc-overview-edition">{work.edition_label}</p>}
         <div className="wc-overview-pills">
           <span className="wc-scope">{scopeText}</span>
-          {hasGallery && <a className="wc-gallery-pill" href={work.href + '#gallery'}><Icon name="map" size={13}/>看图集</a>}
         </div>
         <a className="wc-overview-link" href={overviewHref}>
           <Icon name="left" size={13}/>
@@ -106,21 +103,19 @@ export function StoryClues({ world, chapter, scene, scenePage, openingCharacters
           alt={active.image_caption || active.title} loading="lazy"/>}
         <span><small>{[chapter && chapterLabel(work, chapter), scene?.place].filter(Boolean).join(' · ')}</small><strong>{active.title}</strong></span>
       </a>
-      {scenePage?.return_to && <a className="wc-read-passage" href={linkTo(scenePage.return_to.href)}>读这一段 <Icon name="forward" size={13}/></a>}
     </section>}
 
     {cast.length > 0 && <section><SectionHeader>{scene ? '本幕角色' : '作品角色'}</SectionHeader><Cast linkTo={linkTo} people={cast}/></section>}
 
-    {(cast.length > 0 || chapter || setting) && <section><SectionHeader>继续看</SectionHeader>
+    {(cast.length > 0 || chapter) && <section><SectionHeader>继续看</SectionHeader>
       <ul className="wc-list">
         {cast[0] && <li><a href={linkTo(cast[0].href)}>认识{cast[0].name} <Icon name="right" size={12}/></a></li>}
-        {chapter && <li><a href={linkTo(chapter.href)}>阅读《{chapter.title}》 <Icon name="right" size={12}/></a></li>}
-        {setting && <li><a href={work.href + '#world-setting'}>看看故事背景 <Icon name="right" size={12}/></a></li>}
+        {chapter && <li><a href={linkTo(chapter.href)}>聊聊《{chapter.title}》 <Icon name="right" size={12}/></a></li>}
       </ul>
     </section>}
 
-    {(premise || setting) && <details className="wc-intro-details"><summary>展开作品简介</summary>
-      {premise && <p>{premise}</p>}{setting && <p>{setting}</p>}
+    {(premise) && <details className="wc-intro-details"><summary>展开作品简介</summary>
+      {premise && <p>{premise}</p>}
     </details>}
   </div>
 }

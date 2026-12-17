@@ -2,7 +2,6 @@ import { weeklyUpdates } from '../worlds/weekly-updates'
 import { latestUpdates } from '../worlds/latest-updates'
 import { chapterReading } from './chapter-reading'
 import { imageUrl, nativeImageVariant } from '../../lib/images'
-import {catalog,artUrl} from '../post/catalog'
 import {
   discoveryCatalog,
   getWorld,
@@ -66,7 +65,7 @@ const scene = ({ slug, title, place, image, href }: SceneCard, width = 360) => (
 
 async function read(path: string) {
   if (path === 'v1/weekly-updates') {
-    const items = await weeklyUpdates('cn')
+    const items = await weeklyUpdates()
     if (!items) throw new KnowledgeError(503)
     return { items }
   }
@@ -126,9 +125,7 @@ async function read(path: string) {
   const c = await worldChapter(world, slug)
   const reading = chapterReading(c)
   const blocks = reading.kind === 'research' ? [...reading.paragraphs, ...reading.blocks] : reading.blocks
-  const branch = world === 'tidepost' ? catalog.find(story => story.slug === slug) : undefined
   return {
-    play: branch && {scene:branch.scene, options:branch.options, replies:branch.replies, image:displayImage(artUrl(branch), 800)},
     worldTitle: c.work.title,
     guide: c.guide,
     edition: c.work.edition_label,

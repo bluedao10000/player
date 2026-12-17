@@ -23,7 +23,6 @@ import (
 	"anime-agent/api/internal/router"
 	"anime-agent/api/internal/service/aiprovider"
 	"anime-agent/api/internal/service/modelusage"
-	"anime-agent/api/internal/service/payment"
 )
 
 // Keep the retention task in the API process that owns the reader database.
@@ -49,10 +48,6 @@ func expireReaderEvents(ctx context.Context, db *pgxpool.Pool, logger *zap.Logge
 }
 
 func run() error {
-	agents, err := config.LoadAPIAgents()
-	if err != nil {
-		return err
-	}
 	logger, closeLog, err := observability.NewLogger("api")
 	if err != nil {
 		return err
@@ -83,29 +78,15 @@ func run() error {
 		defer close(runtimeDone)
 		runtime.Run(cleanup)
 	}()
-	scenesDone := make(chan struct{})
-	go func() {
-		defer close(scenesDone)
-		reader.ResumeStoryScenes(cleanup, db, agents)
-	}()
-	verifierDone := make(chan struct{})
-	go func() {
-		defer close(verifierDone)
-		payment.New(db).Run(cleanup, func(err error) {
-			logger.Warn("USDC payment verification", zap.Error(err))
-		})
-	}()
 	defer func() {
 		stop()
-		<-verifierDone
 		<-runtimeDone
-		<-scenesDone
 	}()
 	if os.Getenv("FOLIO_ANALYTICS_ENV") != "" {
 		go expireReaderEvents(cleanup, db, logger)
 	}
 	cfg := config.LoadAPI()
-	server := &http.Server{Addr: net.JoinHostPort(cfg.Host, cfg.Port), Handler: router.NewWithAgents(db, logger, agents, runtime)}
+	server := &http.Server{Addr: net.JoinHostPort(cfg.Host, cfg.Port), Handler: router.New(db, logger, runtime)}
 	done := make(chan error, 1)
 	go func() { done <- server.ListenAndServe() }()
 	select {

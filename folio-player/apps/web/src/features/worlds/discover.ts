@@ -1,11 +1,11 @@
-import { chapterLabel, discoveryCatalog } from '@anime/shared/knowledge'
+import { discoveryCatalog } from '@anime/shared/knowledge'
 import type { DiscoveryWork } from '@anime/shared/knowledge'
 
 import { weeklyUpdates } from './weekly-updates'
 import { latestUpdates } from './latest-updates'
 import { homeFeaturedChapter, homeFeaturedRevision } from './home-agent'
 
-export type Directory = 'works' | 'characters' | 'stories'
+export type Directory = 'works' | 'characters'
 export function discoverySearch(input: Record<string, unknown>) {
   const clean = (value: unknown) =>
     typeof value === 'string'
@@ -42,18 +42,7 @@ function portraits(w: DiscoveryWork) {
       work: w.title,
     }))
 }
-function stories(w: DiscoveryWork) {
-  return w.chapters.map((c) => ({
-    title: c.title,
-    href: c.href,
-    subtitle: c.intro,
-    label: chapterLabel(w, c),
-    image: c.image,
-    work: w.title,
-  }))
-}
 export type Portrait = ReturnType<typeof portraits>[number]
-export type StoryEntry = ReturnType<typeof stories>[number]
 
 function recentEditions(works: DiscoveryWork[]) {
   const year = (work: DiscoveryWork) =>
@@ -61,7 +50,7 @@ function recentEditions(works: DiscoveryWork[]) {
   return [...works].sort((a, b) => year(b) - year(a))
 }
 export const discoverHome = async () => {
-  const [{ items }, weekly, latest] = await Promise.all([discoveryCatalog(), weeklyUpdates('cn'), latestUpdates(undefined, true)])
+  const [{ items }, weekly, latest] = await Promise.all([discoveryCatalog(), weeklyUpdates(), latestUpdates(undefined, true)])
   const latestFetchedAt = Date.now()
   const ordered = recentEditions(items)
   const lead = ordered[0]
@@ -71,10 +60,9 @@ export const discoverHome = async () => {
       w !== lead &&
       w.edition_label.slice(0, 4) !== lead?.edition_label.slice(0, 4),
   )
-  const original = items.find((w) => w.origin === 'original')
   const featured = [
     ...new Set(
-      [lead, classic, original, ...ordered].filter(
+      [lead, classic, ...ordered].filter(
         (w): w is DiscoveryWork => !!w,
       ),
     ),
@@ -117,9 +105,6 @@ export const discoverHome = async () => {
         ]
       })
       .slice(0, 2),
-    stories: [...others, ...featured]
-      .flatMap((w) => stories(w).slice(0, 1))
-      .slice(0, 4),
   }
 }
 
@@ -137,15 +122,11 @@ export const discoverDirectory = async ({ data }: { data: Search & { kind: Direc
         data.kind === 'characters'
           ? portraits(w).filter((p) => matches(w.title, p.title, p.subtitle))
           : [],
-      stories:
-        data.kind === 'stories'
-          ? stories(w).filter((c) => matches(w.title, c.title, c.label))
-          : [],
     }))
     .filter((g) =>
       data.kind === 'works'
         ? matches(g.work.title, g.work.edition)
-        : g.portraits.length + g.stories.length > 0,
+        : g.portraits.length > 0,
     )
   return {
     groups,

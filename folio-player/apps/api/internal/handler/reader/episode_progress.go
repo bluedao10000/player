@@ -51,15 +51,7 @@ func (s service) episodeProgressRoutes(g *gin.RouterGroup) {
 	group.GET("/reveal", s.revealEpisode)
 }
 
-func nativeProgressSite(c *gin.Context) bool {
-	return strings.HasPrefix(c.FullPath(), "/api/v1/global-reader/") == (characterScope(c).region == "global")
-}
-
 func privateProgressReader(c *gin.Context) bool {
-	if !nativeProgressSite(c) {
-		c.AbortWithStatus(http.StatusNotFound)
-		return false
-	}
 	if expected := c.GetHeader("X-Reader-ID"); expected != "" && expected != c.GetString("reader") {
 		fail(c, http.StatusConflict, "你切换了登录账户，请刷新后再试。")
 		return false
@@ -233,7 +225,7 @@ func (s service) withWatchedProgress(ctx context.Context, scope roleplayScope, w
 		if err != nil {
 			return err
 		}
-		if !progress.Publication.Aired(scope.region, time.Now()) {
+		if !progress.Publication.Aired("cn", time.Now()) {
 			return roleplay.ErrPublicationUnavailable
 		}
 		var watched bool

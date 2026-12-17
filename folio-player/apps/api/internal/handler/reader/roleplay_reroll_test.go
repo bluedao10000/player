@@ -63,7 +63,7 @@ func TestRoleplayRerollPersistsOnceAndRollsBackOnFailure(t *testing.T) {
 		t.Fatalf("watch confirmation: %s", start.Body)
 	}
 	room := eventID()
-	roleplayRerollSnapshot(t, api.readerRequest("POST", path+"/sessions", map[string]string{
+	roleplaySnapshot(t, api.readerRequest("POST", path+"/sessions", map[string]string{
 		"id": room, "scene": scene.ID, "readerIdentity": scene.ReaderIdentity,
 	}), 200)
 	roomPath := path + "/sessions/" + room
@@ -71,7 +71,7 @@ func TestRoleplayRerollPersistsOnceAndRollsBackOnFailure(t *testing.T) {
 	second := roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "第二问"}
 	request := func(turn any, status int) roleplaySession {
 		t.Helper()
-		return roleplayRerollSnapshot(t, api.readerRequest("POST", roomPath, turn), status)
+		return roleplaySnapshot(t, api.readerRequest("POST", roomPath, turn), status)
 	}
 	request(first, 200)
 	current := request(second, 200)
@@ -103,7 +103,7 @@ func TestRoleplayRerollPersistsOnceAndRollsBackOnFailure(t *testing.T) {
 	roleplayRerollCode(t, api.readerRequest("POST", roomPath, reroll), 503, "reroll_same_reply")
 	phase.Store(2)
 	roleplayRerollCode(t, api.readerRequest("POST", roomPath, reroll), 503, "unavailable")
-	if after := roleplayRerollSnapshot(t, api.readerRequest("GET", roomPath, nil), 200); after.State.Turns[1] != current.State.Turns[1] {
+	if after := roleplaySnapshot(t, api.readerRequest("GET", roomPath, nil), 200); after.State.Turns[1] != current.State.Turns[1] {
 		t.Fatalf("failed generation changed original: %+v", after)
 	}
 	assertUsage(2, 4)
@@ -140,7 +140,7 @@ func TestRoleplayRerollPersistsOnceAndRollsBackOnFailure(t *testing.T) {
 		go func() { results <- api.readerRequest("POST", roomPath, reroll) }()
 	}
 	for range 2 {
-		after := roleplayRerollSnapshot(t, <-results, 200)
+		after := roleplaySnapshot(t, <-results, 200)
 		if len(after.State.Turns) != 2 || after.RerollAvailable || after.Opening != current.Opening ||
 			after.State.Turns[0] != current.State.Turns[0] || after.State.Turns[1].Input != second ||
 			after.State.Turns[1].Locale != "zh-CN" || after.State.Turns[1].Answer != "新的角色回复。" || after.State.Turns[1].RerollID != reroll.ID {
@@ -163,7 +163,7 @@ func TestRoleplayRerollPersistsOnceAndRollsBackOnFailure(t *testing.T) {
 	roleplayRerollCode(t, api.readerRequest("POST", roomPath, roleplayTurnRequest{
 		Input: roleplay.Input{ID: eventID(), Action: roleplay.Reroll}, TargetID: third.ID,
 	}), 409, "revision_changed")
-	restored := roleplayRerollSnapshot(t, api.readerRequest("GET", roomPath, nil), 200)
+	restored := roleplaySnapshot(t, api.readerRequest("GET", roomPath, nil), 200)
 	if restored.RerollAvailable || restored.State.Turns[2].Answer != "第三轮的答复。" {
 		t.Fatalf("publication changed during reroll and discarded the original: %+v", restored)
 	}
@@ -231,7 +231,7 @@ func mockRoleplayReply(t *testing.T, reply func(instructions, prompt string) (st
 	return model
 }
 
-func roleplayRerollSnapshot(t *testing.T, result *httptest.ResponseRecorder, want int) (out roleplaySession) {
+func roleplaySnapshot(t *testing.T, result *httptest.ResponseRecorder, want int) (out roleplaySession) {
 	t.Helper()
 	if result.Code != want || json.Unmarshal(result.Body.Bytes(), &out) != nil {
 		t.Fatalf("roleplay HTTP %d, want %d: %s", result.Code, want, result.Body)

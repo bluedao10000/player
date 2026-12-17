@@ -131,13 +131,13 @@ func TestEpisodeEditorWorkflow(t *testing.T) {
 	}
 	input, err := json.Marshal(previewInput{Session: first.Session, Turns: []roleplay.Input{
 		{Action: roleplay.Speak, Text: "别替我决定。"},
-		{Action: roleplay.Verify},
+		{Action: roleplay.Speak, Text: "这是原台词？"},
 	}})
 	if err != nil {
 		t.Fatal(err)
 	}
 	run(&resumed, string(input), "preview", work, chapter, "ask-katerina")
-	if resumed.Session.State.Mode != roleplay.Checking || len(resumed.Session.State.Turns) != 3 || len(resumed.Evidence) != 1 {
+	if resumed.Session.State.Mode != roleplay.Acting || len(resumed.Session.State.Turns) != 3 || len(resumed.Evidence) != 1 {
 		t.Fatalf("preview lost context or evidence: %+v", resumed.Session)
 	}
 	fail("different draft revision or scene", string(input), "preview", work, chapter, "ask-asimov")
@@ -357,7 +357,7 @@ INSERT INTO anime_follow_changes
 SELECT source,scope,record_key,external_work_id,episode,region,kind,source_url,fetched_at,payload FROM anime_follow_records`); err != nil {
 		t.Fatal(err)
 	}
-	if err := knowledge.Sweep(ctx, db, "tidepost-original", true, false); err != nil {
+	if err := (knowledge.Catalog{Files: testsupport.WorldFiles}).Sweep(ctx, db, "tidepost-original", true, false); err != nil {
 		t.Fatal(err)
 	}
 	run := func(out any, input string, args ...string) error {
@@ -447,8 +447,8 @@ SELECT source,scope,record_key,external_work_id,episode,region,kind,source_url,f
 	must(nil, episodeDraft(3, "还缺来源"), "draft-save", work, "episode-3", "0", "-")
 	reject("collect episode or schedule data", "", "episode-publish", work, "episode-3", "1")
 	var preview previewResult
-	must(&preview, `[{"action":"verify"}]`, "preview", work, "episode-1", "ask-katerina")
-	if preview.Reading == nil || preview.Href != "/work/"+work+"/chapter/episode-1" || preview.Session.State.Mode != roleplay.Checking {
+	must(&preview, `[]`, "preview", work, "episode-1", "ask-katerina")
+	if preview.Reading == nil || preview.Href != "/work/"+work+"/chapter/episode-1" || preview.Opening == "" {
 		t.Fatalf("preview is missing new chapter copy, link, or shared runtime: %+v", preview)
 	}
 	read(workAPI+"/chapters/episode-1", 404, false)

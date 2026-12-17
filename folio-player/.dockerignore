@@ -26,4 +26,4 @@ deploy/local
 **/settings
 **/ssh_config
 **/known_hosts
-evals/instruction-audit
+evals

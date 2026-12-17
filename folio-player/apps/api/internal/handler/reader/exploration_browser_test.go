@@ -174,7 +174,7 @@ func TestExplorationBrowserStreamsAndFallsBack(t *testing.T) {
 		if err := turn.EndTool(tool.ID, []domain.Card{card}, "", "", nil); err != nil {
 			return TurnResult{}, err
 		}
-		person := &MediaPerson{Slug: "mio", Name: "阿澪", Href: "/character/mio", Portrait: "/i/" + strings.Repeat("a", 64)}
+		person := &MediaPerson{Slug: "mio", Name: "阿澪", Href: "/work/tidepost/character/mio", Portrait: "/i/" + strings.Repeat("a", 64)}
 		presentation := &CompanionPresentation{
 			Media: []ExplorationMedia{{ID: "mio", Kind: "character_card", AfterParagraph: 1, CardIDs: []string{card.ID}, Person: person}},
 		}
@@ -211,30 +211,5 @@ func TestExplorationBrowserStreamsAndFallsBack(t *testing.T) {
 		if output, err := browser.CombinedOutput(); err != nil {
 			t.Fatalf("browser stream guest=%t: %v\n%s", token == "", err, output)
 		}
-	}
-}
-
-func TestStoryBranchesBrowserContract(t *testing.T) {
-	if os.Getenv("FOLIO_RUN_BROWSER_TESTS") != "1" {
-		t.Skip("set FOLIO_RUN_BROWSER_TESTS=1 and install Playwright Chromium")
-	}
-	t.Setenv("FOLIO_STORY_RUNTIME_VARIANT", "foundation-v1")
-	a := newExplorationTestAPI(t, true)
-	catalog.Routes(a.router, a.db)
-	session := exploreTestResponse(t, a.request("GET", "tidepost", exploreInput{}), 200)
-	exploreTestResponse(t, a.request("POST", "tidepost?session="+session.SessionID, exploreInput{ID: eventID(), Question: "开头发生了什么？", Chapter: "night-courier"}), 200)
-	executor := explorationExecutor{orchestrator: domain.Orchestrator{Model: fakeCompanionStream(func(_ context.Context, _, _ string, emit func(string) error) error {
-		return emit("等一下，阿澪拿着信过来了。〔c1〕")
-	})}}
-	completeExploration(t, a, NewExplorationRuntime(a.db, 1, executor))
-	api := httptest.NewServer(a.router)
-	defer api.Close()
-	ctx, cancel := context.WithTimeout(a.ctx, time.Minute)
-	defer cancel()
-	browser := exec.CommandContext(ctx, "node", "../../../../web/test/story-branches-browser.mjs")
-	browser.Env = append(os.Environ(), "KNOWLEDGE_API_URL="+api.URL, "FOLIO_TEST_READER_TOKEN="+a.token,
-		"FOLIO_TEST_WORK=tidepost", "FOLIO_TEST_SESSION="+session.SessionID)
-	if output, err := browser.CombinedOutput(); err != nil {
-		t.Fatalf("story branch browser: %v\n%s", err, output)
 	}
 }

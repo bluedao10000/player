@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
-import { chromium } from 'playwright'
+import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
 
 const api = process.env.KNOWLEDGE_API_URL
@@ -11,7 +11,7 @@ let browser
 try {
   await vite.listen()
   const url = new URL('http://127.0.0.1:' + vite.httpServer.address().port)
-  browser = await chromium.launch()
+  browser = await chromium.launch(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {})
   async function claim(page, email, code) {
     const link = page.getByRole('link', { name: '登录继续聊' })
     const returnTo = new URL(await link.getAttribute('href'), url).searchParams.get('returnTo')

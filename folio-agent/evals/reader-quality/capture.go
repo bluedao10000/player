@@ -1,5 +1,5 @@
 // Capture the production Go companion's model input and its delivered reader output.
-// With no flags this only prints the twelve model requests; it never calls a model.
+// With no flags this only prints the model requests; it never calls a model.
 package main
 
 import (
@@ -137,7 +137,7 @@ func execute() error {
 		if t.ID == "" || t.RequestSHA256 == "" || len(t.Cards) == 0 {
 			return fmt.Errorf("invalid frozen task")
 		}
-		title := map[string]string{"tidepost": "潮汐邮局", "naruto-tv-2002": "火影忍者", "cowboy-bebop-tv": "星际牛仔"}[t.Work]
+		title := map[string]string{"naruto-tv-2002": "火影忍者", "cowboy-bebop-tv": "星际牛仔"}[t.Work]
 		if title == "" {
 			return fmt.Errorf("missing work title for %s", t.Work)
 		}

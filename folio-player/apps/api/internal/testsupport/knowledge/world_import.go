@@ -21,8 +21,8 @@ var worldFiles embed.FS
 
 type worldProof struct{ URI, Locator, Digest string }
 type worldPerson struct {
-	Slug, Name, Role, Portrait, Href, Alias, OriginalName string
-	ProviderID                                            int `json:"provider_id"`
+	Slug, Name, Role, Portrait, Alias, OriginalName string
+	ProviderID                                      int `json:"provider_id"`
 }
 type worldScene struct {
 	Slug, Name, Place, Block, Text string
@@ -30,11 +30,11 @@ type worldScene struct {
 }
 type worldBlock struct{ Key, Text string }
 type worldChapter struct {
-	Slug, Name, Label, Intro, Href, Image, OriginalName string
-	Episode, ProviderID                                 int
-	Cast                                                []string
-	Blocks                                              []worldBlock
-	Scenes                                              []worldScene
+	Slug, Name, Label, Intro, Image, OriginalName string
+	Episode, ProviderID                           int
+	Cast                                          []string
+	Blocks                                        []worldBlock
+	Scenes                                        []worldScene
 }
 type worldLine struct {
 	Slug, Title, Intro string
@@ -84,12 +84,12 @@ func (w worldManifest) validate() error {
 		return errors.New("incomplete world manifest")
 	}
 	for _, p := range w.People {
-		if !worldSlug.MatchString(p.Slug) || p.Name == "" || (p.Href != "" && p.Href != "/character/"+p.Slug) {
+		if !worldSlug.MatchString(p.Slug) || p.Name == "" {
 			return fmt.Errorf("invalid character %q", p.Slug)
 		}
 	}
 	for _, c := range w.Chapters {
-		if !worldSlug.MatchString(c.Slug) || c.Name == "" || len(c.Blocks) == 0 || len(c.Cast) == 0 || (c.Href != "" && c.Href != "/story/"+c.Slug) {
+		if !worldSlug.MatchString(c.Slug) || c.Name == "" || len(c.Blocks) == 0 || len(c.Cast) == 0 {
 			return fmt.Errorf("invalid chapter %q", c.Slug)
 		}
 		for _, b := range c.Blocks {
@@ -248,7 +248,7 @@ func storeWorldGraph(ctx context.Context, tx pgx.Tx, w worldManifest, v int64, e
 		if external {
 			proof = "character/" + p.Slug
 		}
-		b.Queue(queries.InsertCharacter, v, p.Slug, p.Name, p.Role, p.Portrait, p.Href, i, p.ProviderID, p.OriginalName, proof)
+		b.Queue(queries.InsertCharacter, v, p.Slug, p.Name, p.Role, p.Portrait, i, p.ProviderID, p.OriginalName, proof)
 	}
 	for i, c := range w.Chapters {
 		proof, identity := "editorial", "editorial"
@@ -256,7 +256,7 @@ func storeWorldGraph(ctx context.Context, tx pgx.Tx, w worldManifest, v int64, e
 			proof = "episode/" + c.Slug
 			identity = "catalog/" + c.Slug
 		}
-		b.Queue(queries.InsertChapter, v, c.Slug, c.Name, c.Label, c.Intro, c.Href, c.Image, i, c.Episode, c.ProviderID, c.OriginalName, identity)
+		b.Queue(queries.InsertChapter, v, c.Slug, c.Name, c.Label, c.Intro, c.Image, i, c.Episode, c.ProviderID, c.OriginalName, identity)
 		for j, p := range c.Blocks {
 			b.Queue(queries.InsertBlock, v, c.Slug, p.Key, p.Text, j)
 		}

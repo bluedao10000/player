@@ -212,7 +212,7 @@ struct MembershipHero: View {
   }
 
   private var upgradeMessage: some View {
-    Text("会员每月有更多积分，可用来聊剧情、续写故事。")
+    Text("会员每月有更多积分，可以找角色说话或聊剧情。")
       .font(.footnote).foregroundStyle(.secondary)
   }
 
@@ -498,7 +498,7 @@ private struct CreditUsageCard: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 10) {
-      Text("每收到一次回答或续写，扣 1 积分。").font(.footnote).foregroundStyle(.secondary)
+      Text("每收到一次回答，扣 1 积分。").font(.footnote).foregroundStyle(.secondary)
       if loading && shelf.member == nil {
         ProgressView("正在刷新积分…").font(.footnote)
       }

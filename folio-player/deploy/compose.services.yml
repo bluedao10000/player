@@ -84,7 +84,6 @@ services:
       AUTH_EMAIL_FROM: ${AUTH_EMAIL_FROM:-}
       READER_LOCAL_MAIL: ${READER_LOCAL_MAIL:-}
       FOLIO_EXPLORATION_TOKEN: ${FOLIO_EXPLORATION_TOKEN:-}
-      KNOWLEDGE_RESEARCH_URL: http://research-agent:4312
       API_HOST: 0.0.0.0
     volumes:
       - knowledge-archive:/var/lib/knowledge/archive
@@ -99,48 +98,6 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-  research-agent:
-    image: ${FOLIO_AGENT_IMAGE:-folio-agent:0.1.0}
-    restart: unless-stopped
-    environment:
-      <<: *content-model
-      FOLIO_AGENT_PROFILE: reader
-      AGENT_HOST: 0.0.0.0
-      COMPANION_MEDIA_REFERENCE_API: http://api:4311
-      AGENT_DB_PATH: /state/agent.sqlite
-      FOLIO_EXPLORATION_TOKEN: ${FOLIO_EXPLORATION_TOKEN:-}
-      FOLIO_GROWTH_REVIEW_TOKEN: ${FOLIO_GROWTH_REVIEW_TOKEN:-}
-      CONTENT_AI_REVIEW_MODEL: ${CONTENT_AI_REVIEW_MODEL:-}
-      VISION_AI_PROVIDER: ${VISION_AI_PROVIDER:-}
-      ARK_API_KEY: ${ARK_API_KEY:-}
-      ARK_IMAGE_MODEL: ${ARK_IMAGE_MODEL:-}
-      ARK_ACCOUNT: ${ARK_ACCOUNT:-}
-      MEDIA_AI_MODE: ${MEDIA_AI_MODE:-}
-      ORIGINAL_MEDIA_AI_MODE: ${ORIGINAL_MEDIA_AI_MODE:-}
-      MAGPIE_ORIGINAL_IMAGE_MODEL: ${MAGPIE_ORIGINAL_IMAGE_MODEL:-}
-      MAGPIE_IMAGE_MODEL: ${MAGPIE_IMAGE_MODEL:-}
-      MAGPIE_CONTENT_REVIEW_MODEL: ${MAGPIE_CONTENT_REVIEW_MODEL:-}
-      VISION_AI_API_KEY: ${VISION_AI_API_KEY:-}
-      VISION_AI_ACCOUNT: ${VISION_AI_ACCOUNT:-}
-      VISION_AI_BASE_URL: ${VISION_AI_BASE_URL:-}
-      VISION_AI_MODEL: ${VISION_AI_MODEL:-}
-      VISION_AI_SECOND_MODEL: ${VISION_AI_SECOND_MODEL:-}
-      MEDIA_AI_ACCOUNT: ${MEDIA_AI_ACCOUNT:-default}
-      MEDIA_AI_BASE_URL: ${MEDIA_AI_BASE_URL:-}
-      MEDIA_AI_API_KEY: ${MEDIA_AI_API_KEY:-}
-      MEDIA_AI_MODEL: ${MEDIA_AI_MODEL:-}
-      MEDIA_SECOND_REVIEW_MODEL: ${MEDIA_SECOND_REVIEW_MODEL:-}
-      MEDIA_REVIEW_MODEL: ${MEDIA_REVIEW_MODEL:-}
-      APP_VERSION: ${APP_VERSION:-dev}
-    volumes:
-      - research-state:/state
-      - media-assets:/media
-      - ../apps/web/public/art/mio-invitation.webp:/mio-reference.webp:ro
-    healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4312/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-      interval: 5s
-      timeout: 3s
-      retries: 12
   knowledge-import:
     image: ${FOLIO_KNOWLEDGE_ADMIN_IMAGE:-${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}}
     profiles: [import]
@@ -165,6 +122,5 @@ services:
 
 volumes:
   knowledge-data:
-  research-state:
   media-assets:
   knowledge-archive:

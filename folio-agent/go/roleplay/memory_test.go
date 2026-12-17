@@ -19,9 +19,9 @@ func TestRecallReplaysOnlyAcceptedSpeechFromThisScene(t *testing.T) {
 		spokenTurn("叫我阿棠。", "好。"),
 		spokenTurn("以后叫我小满。", "好。"),
 		spokenTurn("船票夹在蓝色的书里。", "旧即兴台词"),
-		{Input: Input{Action: Speak, Text: "船票场外核实"}, Mode: Checking, Answer: "核实结果"},
-		{Input: Input{Action: Predict, Text: "船票场外预测"}, Mode: Analysis, Answer: "预测内容"},
-		{Input: Input{Action: Resume, Text: "船票恢复事件"}, Mode: Acting, Answer: "恢复"},
+		{Input: Input{Action: Speak, Text: "船票场外核实"}, Mode: "checking", Answer: "核实结果"},
+		{Input: Input{Action: "predict", Text: "船票场外预测"}, Mode: "analysis", Answer: "预测内容"},
+		{Input: Input{Action: "resume", Text: "船票恢复事件"}, Mode: Acting, Answer: "恢复"},
 		spokenTurn("船票未完成", ""),
 	}
 	for i := range 24 {

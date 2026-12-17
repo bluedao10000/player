@@ -1,10 +1,10 @@
 const assert = require('node:assert/strict')
-const { chromium } = require('playwright')
+const { chromium } = require('playwright-core')
 
 async function check() {
   const port = Number(process.argv[2])
   const browser = await chromium.launch({
-    channel: process.env.CHROME_CHANNEL,
+    channel: process.env.CHROME_CHANNEL || 'chrome',
     args: [
       '--no-proxy-server',
       `--host-resolver-rules=MAP www.folio.example 127.0.0.1:${port}, MAP img.example.org 127.0.0.1:${port}`,
@@ -32,11 +32,11 @@ async function check() {
     })
     try {
       await loading.goto(site, { waitUntil: 'commit' })
-      await loading.getByRole('status', { name: '页面加载中' }).waitFor({ state: 'visible' })
-      assert.equal(await loading.locator('.folio-landing-content').isVisible(), false)
-      releaseScripts()
-      await loading.locator('.folio-lead h1').waitFor({ state: 'visible' })
+      await loading.locator('.folio-landing-content #home-agent-heading').waitFor()
       assert.equal(await loading.locator('.folio-loading').count(), 0)
+      releaseScripts()
+      await loading.locator('#world').waitFor({ state: 'visible' })
+      assert.equal(await loading.locator('.folio-landing-content').count(), 0)
       assert.deepEqual(discoveryRequests, [])
     } finally {
       releaseScripts()
@@ -46,14 +46,19 @@ async function check() {
     await noScript.goto(site)
     assert.equal(await noScript.locator('.folio-loading').isVisible(), false)
     assert.equal(await noScript.locator('.folio-landing-content h1').isVisible(), true)
+    const chapter = site + '/work/harbor-frequency/chapter/episode-1'
+    await noScript.goto(chapter)
+    assert.equal(await noScript.locator('link[rel="canonical"]').getAttribute('href'), chapter)
+    assert.equal(await noScript.locator('script[type="application/ld+json"]').count(), 1)
     await noScript.close()
-    console.log('PASS first-paint skeleton, delayed app handoff and no-script fallback')
+    console.log('PASS server-rendered home, delayed app handoff and no-script fallback')
     const checkImages = async (viewport, widths) => {
       const responses = new Map()
       viewport.on('response', response => {
         if (response.request().resourceType() === 'image') responses.set(response.url(), response)
       })
       await viewport.goto(site)
+      await viewport.locator("#world").waitFor()
       const lead = viewport.locator('.folio-lead img').first()
       await lead.evaluate(img => img.decode())
       const offscreen = viewport.locator('.folio-scenes img').last()
@@ -62,7 +67,7 @@ async function check() {
       assert.equal(await offscreen.evaluate(img => img.getAttribute('srcset')), null)
       const selectors = [
         '.folio-lead img', '.folio-companions img', '.folio-cover img',
-        '.folio-portrait img', '.folio-thumb img:not([src*="w=320"])', '.folio-scenes img',
+        '.folio-portrait img', '.folio-scenes img',
       ]
       for (const [i, selector] of selectors.entries()) {
         const image = viewport.locator(selector).first()
@@ -82,35 +87,30 @@ async function check() {
         if (i === 0) assert.equal(await image.getAttribute('fetchpriority'), 'high')
         if (i > 1) assert.equal(await image.getAttribute('loading'), 'lazy')
       }
-      const preSized = viewport.locator('.folio-thumb > img[src*="w=320"]')
-      assert.equal(await preSized.count(), 1)
+      const preSized = viewport.locator('.folio-portrait > img').last()
       await preSized.scrollIntoViewIfNeeded()
-      await viewport.waitForFunction(() => document.querySelector('.folio-thumb > img[src*="w=320"]')?.naturalWidth > 0)
+      await viewport.waitForFunction(() => document.querySelector('.folio-portrait > img[src*="w=320"]')?.naturalWidth > 0)
       await preSized.evaluate(img => img.decode())
       assert.match(await preSized.getAttribute('src'), /\?format=webp&w=320$/)
       assert.equal(await preSized.evaluate(img => img.currentSrc), await preSized.getAttribute('src'))
     }
-    await checkImages(page, [800, 360, 360, 360, 240, 800])
+    await checkImages(page, [800, 480, 360, 360, 800])
     const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 }, ignoreHTTPSErrors: true })
-    await checkImages(desktop, [1280, 480, 240, 240, 240, 640])
+    await checkImages(desktop, [1200, 480, 240, 240, 640])
     await desktop.close()
-    const coldVariant = url => url.hostname === 'img.example.org' && url.search === '?format=webp&w=360'
+    const coldVariant = url => url.hostname === 'img.example.org' && url.search === '?format=webp&w=480'
     await page.route(coldVariant, route => route.fulfill({ status: 503 }))
     await page.reload()
     const fallback = page.locator('.folio-companions a > img').first()
+    await fallback.scrollIntoViewIfNeeded()
+    await page.locator('.folio-companions img[data-artwork-state="original"]').first().waitFor({ timeout: 5000 })
     await fallback.evaluate(img => img.decode())
     assert.equal(new URL(await fallback.evaluate(img => img.currentSrc)).search, '')
     await page.unroute(coldVariant)
     console.log('PASS responsive home images at 390px/2x and 1440px/1x, pre-sized URLs and 503 fallback')
-    const chapter = site + '/story/night-courier#passage-unstamped-letter'
     await page.goto(chapter)
-    const anchor = page.locator('#passage-unstamped-letter')
-    await anchor.waitFor()
-    assert.equal(await anchor.textContent(), '测试章节正文')
-    await page.waitForFunction(() => document.querySelector('.reading-cover img')?.naturalWidth > 0)
-    assert.equal(await page.locator('link[rel="canonical"]').count(), 1)
-    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), chapter.split('#')[0])
-    assert.equal(await page.locator('script[type="application/ld+json"]').count(), 1)
+    await page.locator('.episode-roleplay-page #exploration').waitFor({ timeout: 8000 })
+    assert.equal(await page.locator('#chapter-body').count(), 0)
     await page.waitForFunction(() => performance.getEntriesByName('first-contentful-paint').length > 0)
     const paint = await page.evaluate(() => ({
       ttfb: Math.round(performance.getEntriesByType('navigation')[0].responseStart),
@@ -119,28 +119,9 @@ async function check() {
     }))
     assert.equal(paint.width, 390)
     console.log('Chapter on isolated 390px browser', paint)
-    await page.goto(site + '/work/tidepost/scene/unstamped-letter')
-    await page.getByRole('link', { name: '回到章节 · 夜班信使' }).click()
-    assert.equal(page.url(), chapter)
-    await anchor.waitFor()
-    await page.waitForFunction(() => {
-      const top = document.querySelector('#passage-unstamped-letter')?.getBoundingClientRect().top
-      return window.scrollY > 0 && top >= 0 && top < window.innerHeight
-    })
-    await page.route('**/reader-auth/state', route => route.fulfill({ json: null }))
-    await page.goto(site + '/work/tidepost/chapter/legacy#passage-pier')
-    assert.equal(await page.locator('aside #passage-pier').textContent(), '码头的场景')
-    assert.equal(await page.locator('#reading-research-1[data-block="1"]').textContent(), '旧版导读正文')
-    assert.equal(await page.locator('aside #old-pier').count(), 1)
-    const saveButtons = page.locator('#chapter-body button.save')
-    assert.equal(await saveButtons.count(), 2)
-    await saveButtons.last().click()
-    await page.waitForFunction(() => document.querySelectorAll('#chapter-body button.save[aria-pressed="true"]').length === 2)
-    await saveButtons.first().click()
-    await page.waitForFunction(() => document.querySelectorAll('#chapter-body button.save[aria-pressed="false"]').length === 2)
     assert.ok(routes.length > 0 && routes.every(url => url.startsWith('https://img.example.org/i/')), routes.join('\n'))
     assert.deepEqual(errors, [])
-    console.log('PASS 390px chapter deep link, image loading and scene return anchor')
+    console.log('PASS 390px chapter deep link, image loading and conversation fallback')
   } finally {
     await browser.close()
   }

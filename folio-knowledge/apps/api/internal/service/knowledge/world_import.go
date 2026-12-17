@@ -19,6 +19,8 @@ import (
 //go:embed worlddata/*.json
 var worldFiles embed.FS
 
+type Catalog struct{ Files embed.FS }
+
 type worldProof struct{ URI, Locator, Digest string }
 type worldPerson struct {
 	Slug, Name, Role, Portrait, Href, Alias, OriginalName string
@@ -54,9 +56,9 @@ var worldSlug = regexp.MustCompile("^[a-z0-9]+(-[a-z0-9]+)*$")
 
 func digest(b []byte) string { return fmt.Sprintf("sha256:%x", sha256.Sum256(b)) }
 
-func loadWorld(ctx context.Context, conn *pgx.Conn, s source, st *stats) (worldManifest, error) {
+func (catalog Catalog) loadWorld(ctx context.Context, conn *pgx.Conn, s source, st *stats) (worldManifest, error) {
 	var w worldManifest
-	data, err := worldFiles.ReadFile("worlddata/" + s.Asset)
+	data, err := catalog.Files.ReadFile("worlddata/" + s.Asset)
 	if err != nil {
 		return w, err
 	}
@@ -84,12 +86,12 @@ func (w worldManifest) validate() error {
 		return errors.New("incomplete world manifest")
 	}
 	for _, p := range w.People {
-		if !worldSlug.MatchString(p.Slug) || p.Name == "" || (p.Href != "" && p.Href != "/character/"+p.Slug) {
+		if !worldSlug.MatchString(p.Slug) || p.Name == "" || (p.Href != "" && p.Href != "/work/"+w.Slug+"/character/"+p.Slug) {
 			return fmt.Errorf("invalid character %q", p.Slug)
 		}
 	}
 	for _, c := range w.Chapters {
-		if !worldSlug.MatchString(c.Slug) || c.Name == "" || len(c.Blocks) == 0 || len(c.Cast) == 0 || (c.Href != "" && c.Href != "/story/"+c.Slug) {
+		if !worldSlug.MatchString(c.Slug) || c.Name == "" || len(c.Blocks) == 0 || len(c.Cast) == 0 || (c.Href != "" && c.Href != "/work/"+w.Slug+"/chapter/"+c.Slug) {
 			return fmt.Errorf("invalid chapter %q", c.Slug)
 		}
 		for _, b := range c.Blocks {
@@ -106,7 +108,7 @@ func (w worldManifest) validate() error {
 	return nil
 }
 
-func importWorld(ctx context.Context, conn *pgx.Conn, s source, run string, st *stats, replay string) error {
+func (catalog Catalog) importWorld(ctx context.Context, conn *pgx.Conn, s source, run string, st *stats, replay string) error {
 	if s.Kind == "world-enrichment" && replay == "" {
 		var deferred bool
 		if err := conn.QueryRow(ctx, queries.SourceInBackoff, s.ID).Scan(&deferred); err != nil {
@@ -126,7 +128,7 @@ func importWorld(ctx context.Context, conn *pgx.Conn, s source, run string, st *
 			err = json.Unmarshal(raw, &w)
 		}
 	} else {
-		w, err = loadWorld(ctx, conn, s, st)
+		w, err = catalog.loadWorld(ctx, conn, s, st)
 	}
 	if err != nil {
 		return err

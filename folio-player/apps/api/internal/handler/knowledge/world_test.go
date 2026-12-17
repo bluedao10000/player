@@ -39,7 +39,7 @@ func TestWorldReadingPath(t *testing.T) {
 	}
 	index := httptest.NewRecorder()
 	r.ServeHTTP(index, httptest.NewRequest("GET", "/api/v1/knowledge/sitemap-entries", nil))
-	for _, path := range []string{"/work/tidepost", "/character/mio", "/story/night-courier", "/story/last-ferry", "/story/lighthouse", "/story/unsent-letter", "/work/tidepost/scene/ferry-register"} {
+	for _, path := range []string{"/work/tidepost", "/work/tidepost/character/mio", "/work/tidepost/chapter/night-courier", "/work/tidepost/chapter/last-ferry", "/work/tidepost/chapter/lighthouse", "/work/tidepost/chapter/unsent-letter", "/work/tidepost/scene/ferry-register"} {
 		if index.Code != 200 || strings.Count(index.Body.String(), "\""+path+"\"") != 1 {
 			t.Fatalf("sitemap missing or duplicate %s: %s", path, index.Body.String())
 		}
@@ -54,7 +54,7 @@ func TestWorldReadingPath(t *testing.T) {
 			Block string `json:"block_key"`
 		} `json:"return_to"`
 	}
-	if err := json.Unmarshal(get("tidepost/scenes/ferry-register", 200), &scene); err != nil || scene.Return.Href != "/story/last-ferry#passage-ferry-register" || scene.Return.Block != "missing-ticket" {
+	if err := json.Unmarshal(get("tidepost/scenes/ferry-register", 200), &scene); err != nil || scene.Return.Href != "/work/tidepost/chapter/last-ferry#passage-ferry-register" || scene.Return.Block != "missing-ticket" {
 		t.Fatalf("return: %v %v", scene, err)
 	}
 	var v, revision int64

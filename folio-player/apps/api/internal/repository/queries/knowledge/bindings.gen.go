@@ -221,15 +221,9 @@ var researchSource string
 var researchQueries = resources.Statements(researchSource)
 
 var (
-	TryLockResearch     = researchQueries["TryLockResearch"]
-	UnlockResearch      = researchQueries["UnlockResearch"]
-	NextResearchTopic   = researchQueries["NextResearchTopic"]
-	FindActiveRun       = researchQueries["FindActiveRun"]
 	StartResearch       = researchQueries["StartResearch"]
-	FailResearch        = researchQueries["FailResearch"]
 	SaveEvidence        = researchQueries["SaveEvidence"]
 	FinishResearch      = researchQueries["FinishResearch"]
-	QueueBebopMedia     = researchQueries["QueueBebopMedia"]
 	RecordResearchEvent = researchQueries["RecordResearchEvent"]
 )
 

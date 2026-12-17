@@ -876,24 +876,7 @@
   font-size: 12px;
 }
 
-.wc-gallery-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 9px;
-  border: 1px solid var(--wc-line);
-  border-radius: var(--pill);
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.wc-gallery-pill:hover {
-  border-color: var(--sky-line);
-  color: var(--sky);
-}
-
 .wc-overview-link,
-.wc-read-passage,
 .wc-layout .wc-back-context {
   display: inline-flex;
   align-items: center;

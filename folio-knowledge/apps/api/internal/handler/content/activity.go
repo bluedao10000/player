@@ -26,7 +26,7 @@ func roleplayActivityMetadata(db *pgxpool.Pool) http.HandlerFunc {
 		decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 32<<10))
 		decoder.DisallowUnknownFields()
 		if decoder.Decode(&input) != nil || decoder.Decode(new(any)) != io.EOF ||
-			(input.Region != "cn" && input.Region != "global") || len(input.Episodes) < 1 || len(input.Episodes) > 60 {
+			input.Region != "cn" || len(input.Episodes) < 1 || len(input.Episodes) > 60 {
 			http.Error(w, "invalid episode metadata request", http.StatusBadRequest)
 			return
 		}

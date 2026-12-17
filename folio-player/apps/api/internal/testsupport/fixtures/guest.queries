@@ -1,3 +1,10 @@
+-- name: ReaderSessionPermissions
+DO $$ BEGIN
+ EXECUTE format('GRANT USAGE ON SCHEMA %I TO reader_app',current_schema());
+END $$;
+GRANT SELECT (id) ON reader_identities TO reader_app;
+GRANT SELECT ON reader_sessions TO reader_app
+
 -- name: RemoveGuestTrialMigration
 DROP TRIGGER release_failed_guest_turn ON exploration_turns;
 DROP FUNCTION claim_guest_trial(bytea,uuid),purge_expired_guests(),release_failed_guest_turn();

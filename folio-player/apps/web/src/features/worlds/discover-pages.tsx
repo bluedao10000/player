@@ -2,12 +2,10 @@ import { thumbnailWidths } from '../../lib/images'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { Layout, SectionHeader } from '../post/design'
 import { Icon } from '../post/icons'
-import { ContinueReading } from '../post/progress'
 import type {
   DiscoverCard,
   Directory,
   Portrait,
-  StoryEntry,
   discoverDirectory,
   discoverHome,
   discoverySearch,
@@ -18,7 +16,6 @@ import './discover.css'
 import './home-agent.css'
 
 const stripSizes = '(max-width: 650px) 42vw, (max-width: 920px) 22vw, min(16vw, 200px)'
-const chapterSizes = '(max-width: 650px) max(80px, 29vw), min(15vw, 184px)'
 const sceneSizes = '(max-width: 650px) 100vw, min(50vw, 632px)'
 
 function DiscoverImage({ reference, sizes, widths = thumbnailWidths, loading = 'lazy', ...imgProps }: {
@@ -41,7 +38,7 @@ function WorkTile({ work, sizes }: { work: DiscoverCard; sizes?: string }) {
       </div>
       <small>{work.edition}</small>
       <strong>{work.title}</strong>
-      <p>{work.chapters} 篇可读</p>
+      <p>{work.chapters} 集</p>
     </a>
   )
 }
@@ -61,22 +58,6 @@ function PortraitTile({ person, sizes }: { person: Portrait; sizes?: string }) {
     </a>
   )
 }
-function ChapterRow({ story, sizes }: { story: StoryEntry; sizes?: string }) {
-  return (
-    <a className="folio-chapter" href={story.href}>
-      <div className="folio-thumb">
-        <DiscoverImage reference={story.image} sizes={sizes} loading="lazy" />
-      </div>
-      <div>
-        <small>
-          {story.work} · {story.label}
-        </small>
-        <strong>{story.title}</strong>
-        <p>{story.subtitle}</p>
-      </div>
-    </a>
-  )
-}
 export function DiscoverHome({
   page,
 }: {
@@ -86,7 +67,6 @@ export function DiscoverHome({
   return (
     <Layout active="discover">
       <HomeDiscovery page={page} updates={updates} />
-      <ContinueReading />
       <section className="folio-section" id="world">
         <SectionHeader href="/works" link={'全部 ' + page.total + ' 部作品'}>
           挑部作品
@@ -109,18 +89,6 @@ export function DiscoverHome({
           <div className="folio-strip">
             {page.portraits.map((p) => (
               <PortraitTile person={p} sizes={stripSizes} key={p.href} />
-            ))}
-          </div>
-        </section>
-      )}
-      {page.stories.length > 0 && (
-        <section className="folio-section">
-          <SectionHeader href="/stories" link="全部章节">
-            挑一篇读
-          </SectionHeader>
-          <div className="folio-chapters">
-            {page.stories.map((c) => (
-              <ChapterRow story={c} sizes={chapterSizes} key={c.href} />
             ))}
           </div>
         </section>
@@ -149,7 +117,6 @@ export function DiscoverHome({
 const titles = {
   works: '作品目录',
   characters: '角色图鉴',
-  stories: '故事书库',
 }
 export function DirectoryPage({
   kind,
@@ -161,23 +128,15 @@ export function DirectoryPage({
   search: ReturnType<typeof discoverySearch>
 }) {
   const { groups, options } = page
-  const isCast = kind === 'characters',
-    isWorks = kind === 'works'
-  const count = groups.reduce(
-    (n, g) =>
-      n + (isWorks ? 1 : isCast ? g.portraits.length : g.stories.length),
-    0,
-  )
+  const isWorks = kind === 'works'
+  const count = groups.reduce((n, g) => n + (isWorks ? 1 : g.portraits.length), 0)
   const portraits = groups
     .flatMap((g) => g.portraits.map((person, index) => ({ person, index })))
     .sort((a, b) => a.index - b.index)
   const label = isWorks
-    ? '搜索作品名或版本'
-    : isCast
-      ? '搜索角色名或作品名'
-      : '搜索章节名或作品名'
+    ? '搜索作品名或版本' : '搜索角色名或作品名'
   return (
-    <Layout active={isWorks ? 'works' : isCast ? 'cast' : 'stories'}>
+    <Layout active={isWorks ? 'works' : 'cast'}>
       <header className="folio-index-head">
         <h1>{titles[kind]}</h1>
         <form action={'/' + kind} method="get" key={JSON.stringify(search)}>
@@ -211,14 +170,13 @@ export function DirectoryPage({
       </header>
       <div className="folio-results">
         <span>
-          {count} {isWorks ? '部作品' : isCast ? '位角色' : '篇故事'}
+          {count} {isWorks ? '部作品' : '位角色'}
         </span>
         {(search.q || search.work) && <a href={'/' + kind}>清除筛选</a>}
-        {isWorks && <a href="/knowledge">查作品 →</a>}
       </div>
       {count === 0 ? (
         <p className="folio-empty">
-          {search.q || search.work ? '没找到。可以换个名字搜，或清除筛选。' : `这里还没有${isWorks ? '作品' : isCast ? '角色' : '章节'}。`}
+          {search.q || search.work ? '没找到。可以换个名字搜，或清除筛选。' : `这里还没有${isWorks ? '作品' : '角色'}。`}
         </p>
       ) : isWorks ? (
         <div className="folio-grid">
@@ -226,30 +184,12 @@ export function DirectoryPage({
             <WorkTile key={g.work.slug} work={g.work} />
           ))}
         </div>
-      ) : isCast ? (
+      ) : (
         <div className="folio-grid folio-people">
           {portraits.map(({ person }) => (
             <PortraitTile key={person.href} person={person} />
           ))}
         </div>
-      ) : (
-        groups.map((g) => (
-          <section className="folio-story-group" key={g.work.slug}>
-            <header>
-              <small>{g.work.edition}</small>
-              <h2>
-                <a href={g.work.href}>
-                  {g.work.title} <Icon name="forward" size={16} />
-                </a>
-              </h2>
-            </header>
-            <div className="folio-chapters">
-              {g.stories.map((c) => (
-                <ChapterRow key={c.href} story={c} />
-              ))}
-            </div>
-          </section>
-        ))
       )}
     </Layout>
   )

@@ -232,7 +232,7 @@ func visibleLatestUpdates(feed latestFeed, works, episodes map[string]bool) late
 			item.AiredAt.IsZero() || item.AvailableAt.Before(item.AiredAt) {
 			continue
 		}
-		if item.Href != "/work/"+item.Work+"/chapter/"+item.Chapter && (item.Work != "tidepost" || item.Href != "/story/"+item.Chapter) {
+		if item.Href != "/work/"+item.Work+"/chapter/"+item.Chapter {
 			continue
 		}
 		if !latestCover.MatchString(item.Image) {

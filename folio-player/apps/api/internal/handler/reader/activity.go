@@ -126,7 +126,7 @@ func (s service) activity(c *gin.Context) {
 		unavailable(c)
 		return
 	}
-	page, err := s.activityPage(ctx, activity, reader, characterScope(c).region)
+	page, err := s.activityPage(ctx, activity, reader)
 	if err != nil {
 		unavailable(c)
 		return
@@ -134,14 +134,14 @@ func (s service) activity(c *gin.Context) {
 	c.JSON(http.StatusOK, page)
 }
 
-func (s service) activityPage(ctx context.Context, rows []activityRow, reader, region string) (activityResponse, error) {
+func (s service) activityPage(ctx context.Context, rows []activityRow, reader string) (activityResponse, error) {
 	response := activityResponse{Conversations: []activityConversation{}, Guesses: []activityGuess{}}
 	timeline, preview := rows, []activityRow(nil)
 	if split := slices.IndexFunc(rows, func(row activityRow) bool { return !row.Timeline }); split >= 0 {
 		timeline, preview = rows[:split], rows[split:]
 	}
 	window := timeline[:min(len(timeline), activityScanSize)]
-	metadata, err := s.activityMetadata(ctx, slices.Concat(window, preview), region)
+	metadata, err := s.activityMetadata(ctx, slices.Concat(window, preview))
 	if err != nil {
 		return response, err
 	}

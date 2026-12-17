@@ -1,7 +1,6 @@
 FROM node:24-bookworm-slim AS source
 WORKDIR /app
 COPY package.json package-lock.json tsconfig.base.json ./
-COPY vendor/ vendor/
 COPY apps/web/package.json apps/web/package.json
 COPY packages/shared/package.json packages/shared/package.json
 RUN npm ci --workspace @anime/web --include-workspace-root --no-audit

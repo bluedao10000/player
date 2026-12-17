@@ -63,10 +63,7 @@ struct RemoteRecord: Codable {
     let parts = href.split(separator: "/").map(String.init)
     let world: String
     let slug: String
-    if parts.count == 2, parts[0] == "story" {
-      world = "tidepost"
-      slug = parts[1]
-    } else if parts.count == 4, parts[0] == "work", parts[2] == "chapter" {
+    if parts.count == 4, parts[0] == "work", parts[2] == "chapter" {
       world = parts[1]
       slug = parts[3]
     } else {

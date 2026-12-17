@@ -49,11 +49,11 @@ func TestCompanionMediaUsesRealPublishedAnchors(t *testing.T) {
 func TestSettingCardsRankAcrossParagraphsAndStayWithinTurnQuota(t *testing.T) {
 	first := MediaCandidate{Card: ExplorationMedia{
 		ID: "scene-first", Kind: "scene", AfterParagraph: 1, CardIDs: []string{"one"},
-		Chapter: "night-courier", Block: "mailbox", SourceHref: "/story/night-courier#reading-mailbox", Quote: "邮筒底下躺着信。",
+		Chapter: "night-courier", Block: "mailbox", SourceHref: "/work/tidepost/chapter/night-courier#reading-mailbox", Quote: "邮筒底下躺着信。",
 	}, score: [4]int{3, 0, 0, 1}}
 	second := MediaCandidate{Card: ExplorationMedia{
 		ID: "scene-later", Kind: "scene", AfterParagraph: 2, CardIDs: []string{"two"},
-		Chapter: "night-courier", Block: "departure", SourceHref: "/story/night-courier#reading-departure", Quote: "阿澪把信塞进制服口袋。",
+		Chapter: "night-courier", Block: "departure", SourceHref: "/work/tidepost/chapter/night-courier#reading-departure", Quote: "阿澪把信塞进制服口袋。",
 	}, score: [4]int{3, 0, 1, 0}}
 	batches := []MediaResult{{Candidates: []MediaCandidate{first}}, {Candidates: []MediaCandidate{second, second}}}
 	all := PickMedia("对比两个转折", batches, nil)
@@ -106,14 +106,14 @@ func TestMediaTitlesUseTheWholeWorkRoster(t *testing.T) {
 func TestSettingCardsDeduplicateOnlyFullyReusedPortraitsAcrossTurns(t *testing.T) {
 	person := func(slug, name, asset string) MediaPerson {
 		return MediaPerson{
-			Slug: slug, Name: name, Href: "/character/" + slug,
+			Slug: slug, Name: name, Href: "/work/harbor/character/" + slug,
 			Art: &MediaArt{AssetID: asset, Image: "/art/" + slug + ".webp", SourceKind: "editorial", Credit: "Folio"},
 		}
 	}
 	one := person("lin", "林晓", "portrait-lin")
 	two := person("chen", "陈遥", "portrait-chen")
 	common := ExplorationMedia{
-		AfterParagraph: 1, CardIDs: []string{"one"}, SourceHref: "/story/harbor#reading-dusk",
+		AfterParagraph: 1, CardIDs: []string{"one"}, SourceHref: "/work/harbor/chapter/harbor#reading-dusk",
 	}
 	portrait := common
 	portrait.ID, portrait.Kind, portrait.Person, portrait.Line = "person-lin", "person", &one, "林晓在港口值班。"

@@ -20,9 +20,7 @@ import { cachedGuestId, ensureGuestSession, isGuestTrialError, isCreditError, Re
 import { AnswerContent, CitedWebPages, OutcomeAction, ResearchPanel } from './answer-research'
 import { companionChapterLabel, companionTopics, formatSessionEntries, normalizeSessionTitle } from './work-chat-data'
 import { AnswerProcess } from './answer-process'
-import { StoryBranches } from './story-branches'
 import { openExplorationTurnStream } from './exploration-stream'
-import { WorkChat } from './work-chat'
 import './exploration.css'
 
 const noTurns: ExplorationTurn[] = []
@@ -35,11 +33,13 @@ function replaceSessionInUrl(id: string) {
   history.replaceState(history.state, '', url)
 }
 
-type Context = {
+type Context = (
+  | { overview: WorldOverview; chatView: typeof import('./work-chat').WorkChat }
+  | { overview?: never; chatView?: never }
+) & {
   stageKey?: string
   work: WorldCard
   workEntry?: boolean
-  overview?: WorldOverview
   routeSession?: string
   chapter?: ChapterCard
   scene?: SceneCard
@@ -87,7 +87,7 @@ export function Exploration(props: Context) {
 }
 
 function ExplorationPanel({
-  work, overview, chapter, scene, person, chapters, scenes, workEntry, stageKey, readerId: accountId, requestedSession, accountPending, accountError,
+  work, overview, chatView: WorkChat, chapter, scene, person, chapters, scenes, workEntry, stageKey, readerId: accountId, requestedSession, accountPending, accountError,
 }: Context & {
   readerId?: string
   requestedSession?: string
@@ -133,10 +133,7 @@ function ExplorationPanel({
     if(!done || measured.current===done.id)return
     measured.current=done.id
     track('chat_reply')
-    if (!done.chapter) return
-    const n=turns.filter(t=>t.chapter===done.chapter&&t.status==='completed').length
-    if(n===1||n===2)track(n===1?'edition_turn1':'edition_turn2',work.href+'/chapter/'+done.chapter)
-  },[turns,work.href])
+  }, [turns])
   const lastCompleted = latestCompletedExplorationTurn(turns)
   const running = turns.find((turn) => turn.status === 'running')
   const streamTurnId = running?.streamVersion === 1 ? running.id : undefined
@@ -157,8 +154,8 @@ function ExplorationPanel({
   const currentScene = scene?.slug === currentPosition.scene && scene.chapter_slug === currentPosition.chapter ? scene
     : scenes?.find(item => item.slug === currentPosition.scene && item.chapter_slug === currentPosition.chapter)
   const pageHref = scene?.href ?? chapter?.href ?? person?.href ?? work.href
-  const legacyDraftKey = stageKey ? stageKey + '.legacy' : 'folio.work-question.' + work.slug
-  const draftKey = stageKey ?? legacyDraftKey + '.' + (selected ?? pageHref)
+  const draftPrefix = 'folio.work-question.' + work.slug
+  const draftKey = stageKey ?? draftPrefix + '.' + (selected ?? pageHref)
   const context = [currentChapter ? companionChapterLabel(work, currentChapter) : work.edition_label,
     currentScene?.title, person?.name].filter(Boolean).join(' · ')
 
@@ -167,10 +164,9 @@ function ExplorationPanel({
     const url = new URL(location.href)
     let initial = stageKey ? null : url.searchParams.get('prompt')
     try {
-      const saved = sessionStorage.getItem(draftKey) ?? sessionStorage.getItem(legacyDraftKey)
+      const saved = sessionStorage.getItem(draftKey)
       if (saved !== null) initial = saved
       if (initial) sessionStorage.setItem(draftKey, initial.slice(0, questionLimit))
-      sessionStorage.removeItem(legacyDraftKey)
     } catch {}
     setDraft(initial?.slice(0, questionLimit) ?? '')
     if (!stageKey && url.searchParams.has('prompt')) {
@@ -178,7 +174,7 @@ function ExplorationPanel({
       if (isWorkPage) url.searchParams.set('explore', '1')
       history.replaceState(history.state, '', url)
     }
-  }, [accountPending, accountError, draftKey, legacyDraftKey, isWorkPage])
+  }, [accountPending, accountError, draftKey, stageKey, isWorkPage])
 
   function updateDraft(value: string) {
     setDraft(value)
@@ -191,7 +187,7 @@ function ExplorationPanel({
   const pinDraft = useEffectEvent((id: string) => {
     try {
       const value = sessionStorage.getItem(draftKey)
-      const nextKey = legacyDraftKey + '.' + id
+      const nextKey = draftPrefix + '.' + id
       if (value && draftKey !== nextKey) {
         sessionStorage.setItem(nextKey, value)
         sessionStorage.removeItem(draftKey)
@@ -532,8 +528,7 @@ function ExplorationPanel({
   function contentHref(href: string) {
     const link = explorationContentHref(href)
     const path = link?.split('?')[0]
-    return link && (path === work.href || path?.startsWith('/work/' + work.slug + '/') ||
-      work.slug === 'tidepost' && /^\/(story|character)\//.test(link))
+    return link && (path === work.href || path?.startsWith('/work/' + work.slug + '/'))
       ? explorationSessionUrl(link, session?.sessionId)
       : link
   }
@@ -558,7 +553,6 @@ function ExplorationPanel({
       {listError && <div role="status">{listError} <button type="button" onClick={() => void listSessions()}>重试</button></div>}
     </details>
   )
-  const creative = accountId && sessionId && session?.storyBranchesEnabled ? <StoryBranches key={accountId+'/'+sessionId} work={work.slug} session={sessionId} reader={accountId} turns={turns}/> : null
   const loading = accountPending || Boolean(readerId && !session)
   const controls: ComposerControls = {
     draft: missingSession ? '' : draft, busy,
@@ -624,7 +618,7 @@ function ExplorationPanel({
     </nav>
     return <WorkChat key={guestChat} world={overview} turns={turns} navigation={navigation}
       onNewChat={handleNewChat} activeSessionTitle={currentEntryTitle}
-      creative={creative} sessionId={activeId}
+      sessionId={activeId}
       chapter={currentChapter} lockChapter={Boolean(currentChapter)} scene={currentScene}
       contextLabel={[currentChapter?.title, currentScene?.title].filter(Boolean).join(' · ')}
       positionHref={restoredHref ? contentHref(restoredHref) : undefined}
@@ -661,7 +655,6 @@ function ExplorationPanel({
         ) : null}
       </header>
       {!stageKey && sessionMenu}
-      {!stageKey && creative}
       {readerId && (
         <div ref={thread} className="exploration-turns" role="log" aria-label="对话记录">
           {turns.map((turn) => (

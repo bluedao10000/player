@@ -79,7 +79,7 @@ func Handler(db *pgxpool.Pool, roleplayToken string) http.Handler {
 			work, chapter := r.PathValue("work"), r.PathValue("slug")
 			query := r.URL.Query()
 			region, progress := query.Get("region"), query.Get("readerProgress") == "1"
-			if region == "cn" || region == "global" {
+			if region == "cn" {
 				writeContentJSON(ctx, w, r, db, "no-store", regionalRoleplayQuery, work, chapter, region, progress)
 				return
 			}

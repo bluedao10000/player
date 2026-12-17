@@ -160,7 +160,7 @@ struct FolioApp: App {
       ActivityHub(filter: $activityFilter, catalog: catalog.value, openDiscovery: { openRoot(.discover) })
     case .me:
       MyShelf(catalog: catalog.value, openWorks: { openDirectory(.works) },
-        openStories: { openDirectory(.stories) }, openActivity: openActivity)
+        openEpisodes: { openDirectory(.episodes) }, openActivity: openActivity)
     }
   }
 
@@ -437,7 +437,7 @@ enum ContentLoad<Value> {
 struct MyShelf: View {
   let catalog: Catalog?
   let openWorks: () -> Void
-  let openStories: () -> Void
+  let openEpisodes: () -> Void
   let openActivity: () -> Void
   @Environment(Shelf.self) private var shelf
   @Environment(StoreMembership.self) private var store
@@ -602,8 +602,8 @@ struct MyShelf: View {
             Text("书架还空着").font(.headline)
             Text("在章节右上角点书签，就能把这一章加到书架。")
               .font(.subheadline).foregroundStyle(.secondary)
-            Button(action: openStories) {
-              Label("浏览章节", systemImage: "arrow.right")
+            Button(action: openEpisodes) {
+              Label("浏览分集", systemImage: "arrow.right")
                 .font(.subheadline.weight(.semibold)).foregroundStyle(sky)
                 .frame(minHeight: 44)
             }

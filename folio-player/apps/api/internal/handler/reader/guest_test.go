@@ -76,7 +76,7 @@ func TestGuestTrialUpgrade(t *testing.T) {
 	if err := upgraded.QueryRow(a.ctx, fixture.GuestUpgradePermissions, a.reader).Scan(&ok); err != nil || !ok {
 		t.Fatalf("guest migration privileges: %v %v", ok, err)
 	}
-	a.exec(t, fixture.GlobalReaderLegacyPermissions)
+	a.exec(t, fixture.ReaderSessionPermissions)
 	config := a.db.Config()
 	config.ConnConfig.RuntimeParams["role"] = "reader_app"
 	restricted, err := pgxpool.NewWithConfig(a.ctx, config)
@@ -124,8 +124,6 @@ func TestGuestTrialMixedAndClaim(t *testing.T) {
 	}
 	g.call(t, "GET", "state", nil, 401)
 	g.call(t, "GET", "membership", nil, 401)
-	g.call(t, "GET", chat+"/branches", nil, 401)
-	g.call(t, "POST", chat+"/branches", nil, 401)
 	g.call(t, "POST", "merge", nil, 401)
 	g.call(t, "POST", "membership/checkout", nil, 401)
 	initial := exploreTestResponse(t, a.request("GET", "tidepost", exploreInput{}), 200)
@@ -160,11 +158,8 @@ func TestGuestTrialMixedAndClaim(t *testing.T) {
 		g.call(t, "POST", room, roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "然后呢？"}, 200)
 	}
 	check(1, 1, 0)
-	for _, action := range []roleplay.Action{roleplay.Verify, roleplay.Resume, roleplay.Predict, roleplay.Resume} {
-		g.call(t, "POST", room, roleplay.Input{ID: eventID(), Action: action}, 200)
-	}
 	for _, raw := range [][]byte{
-		g.call(t, "POST", room, roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "后来呢？"}, 401),
+		g.call(t, "POST", room, roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: "给我看依据"}, 401),
 		g.call(t, "POST", link, exploreInput{ID: eventID(), Question: "后来呢？"}, 401),
 	} {
 		if !bytes.Contains(raw, []byte("guest_trial_exhausted")) || !bytes.Contains(raw, []byte("10 轮")) {

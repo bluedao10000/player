@@ -53,7 +53,7 @@ deploy/gateway/scripts/deploy.sh native /etc/folio-edge/settings
 | 入口 | 行为 |
 | --- | --- |
 | `www /` | 入口节点 Nginx 共享缓存不带查询参数的公开首页 60 秒。Reader API 将首页卡片写入 HTML，首次打开时 SPA 直接使用这份数据。浏览器每次重新验证 HTML，可通过 `X-Folio-Home-Cache` 核对网关命中 |
-| `www /work/*`、`/story/*` | SPA 入口，HTML 须重新验证。浏览器经同源白名单读取 Gin |
+| `www /work/*` | SPA 入口，HTML 须重新验证。浏览器经同源白名单读取 Gin |
 | `www /assets/*` | 仅返回存在的文件，带构建 hash 的文件缓存一年，Gzip 压缩文本资源 |
 | `www /reader-auth/*`、`/ios-account/*`、`/ios-data/*`、`/api/billing/alipay/notify` | 私网 Reader API 保留 Cookie、App 凭证和支付原始表单。iOS 上线须使用支持独立图片域名的客户端版本 |
 | `img /i/*` | 清单内公开尺寸链接跳转到 R2 自定义域名。业务节点源站转发 Range 和验证器并保留源 Content-Type。Nginx 仅缓存明确公开的完整响应。签名、携带凭据及 Range 请求绕过共享缓存 |
@@ -69,8 +69,8 @@ curl -fsS https://img.folio.example/readyz
 curl -sSI "https://img.folio.example/i/$PUBLIC_IMAGE_SHA?format=webp&w=600"
 ```
 
-公网验收应在移动端直达章节和场景并核对段落回跳。用真实样本核对响应摘要、图片缓存命中、登录与支付回调，并确认两个域名对外提供完整证书链。访问日志记录规范化路径、上游状态、耗时与缓存状态。
+公网验收应在移动端直达分集和场景，核对角色入口与剧情问答。用真实样本核对响应摘要、图片缓存命中、登录与支付回调，并确认两个域名对外提供完整证书链。访问日志记录规范化路径、上游状态、耗时与缓存状态。
 
-使用 Playwright 运行 390px 浏览器用例时，设置 `EDGE_SMOKE_BROWSER=1` 及可解析 Playwright 模块的 `NODE_PATH`。浏览器用例使用隔离监听器，并记录独立图片域名的实际资源请求。
+使用 Playwright 运行 390px 浏览器用例时，运行 `npm ci` 并设置 `EDGE_SMOKE_BROWSER=1`，默认使用本机 Chrome。浏览器用例使用隔离监听器，并记录独立图片域名的实际资源请求。
 
 设置 `EDGE_SMOKE_DIRECT=1` 可在隔离环境验证直连 TLS、业务节点来源限制和公开读取白名单。

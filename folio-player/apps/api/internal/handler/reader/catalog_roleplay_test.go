@@ -11,11 +11,11 @@ import (
 )
 
 func TestCatalogRelease(t *testing.T) {
-	p := roleplayScope{work: "work", chapter: "chapter", region: "cn"}
+	p := roleplayScope{work: "work", chapter: "chapter"}
 	raw := `{"work":{"slug":"work","revision":1},"chapter":{"slug":"chapter","read_state":"readable","episode":9},"scene":{"slug":"one","chapter_slug":"chapter","title":"线索","text":"原文"},"scene_cast":[{"slug":"a","name":"甲"}]}`
 	at := time.Now()
 	pub, err := p.catalogPublication([]byte(raw), "one", at)
-	if err != nil || pub.Aired("global", at) || pub.Aired("cn", at.Add(-time.Minute)) || !pub.Aired("cn", at) || pub.Scenes[0].CharacterName != "甲" {
+	if err != nil || pub.Aired("cn", at.Add(-time.Minute)) || !pub.Aired("cn", at) || pub.Scenes[0].CharacterName != "甲" {
 		t.Fatalf("unexpected publication: %+v %v", pub, err)
 	}
 	next, err := p.catalogPublication([]byte(strings.Replace(raw, "原文", "修订", 1)), "one", at)

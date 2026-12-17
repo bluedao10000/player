@@ -55,8 +55,6 @@ private func explorationDestination(_ href: String, in work: String, session: St
     if parts.count == 2 {
       switch parts[0] {
       case "work": return .world(parts[1], parts[1] == work ? session : nil)
-      case "story": return .chapter(work, parts[1], url.fragment, session)
-      case "character": return .person(work, parts[1], session)
       default: return nil
       }
     }
@@ -103,7 +101,7 @@ struct ExplorationCard: Decodable, Identifiable {
     let parts = URLComponents(string: href)?.path.split(separator: "/").map(String.init) ?? []
     let slug = parts.last ?? ""
     if kind == "evidence", let work,
-       parts == ["story", slug] || parts == ["work", work.slug, "chapter", slug],
+       parts == ["work", work.slug, "chapter", slug],
        let chapter = work.chapters?.first(where: { $0.slug == slug }),
        !chapter.title.isEmpty, chapter.title != slug {
       return chapter.title

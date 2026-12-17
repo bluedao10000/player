@@ -185,12 +185,6 @@ struct RoleplayEpisode: Decodable {
     let id, scene: String
     let resumable: Bool?
   }
-  struct Note: Decodable {
-    let text: String
-    let evidence: [RoleplayEvidence]
-    let kind, hook, setup, payoff, question, sceneId: String?
-    let setupEvidence, payoffEvidence: [RoleplayEvidence]?
-  }
   struct Followup: Decodable {
     let outcome, reason: String
     let chapter: String?
@@ -201,7 +195,6 @@ struct RoleplayEpisode: Decodable {
   }
   struct Editorial: Decodable {
     let predictions: [RoleplayPrediction]?
-    let commentary, facts: [Note]?
     let followups: [Followup]?
   }
 
@@ -252,7 +245,7 @@ struct RoleplayEvidence: Decodable, Identifiable {
   }
 }
 struct RoleplayPrediction: Decodable, Identifiable {
-  let title, support, counterpoint, watch: String
+  let title: String
   var id: String { title }
 }
 
@@ -321,23 +314,6 @@ private func revealLabel(_ outcome: String) -> String {
 }
 
 @MainActor
-private func predictionDetails(_ item: RoleplayPrediction) -> some View {
-  VStack(alignment: .leading, spacing: 8) {
-    predictionDetail("为什么这么猜", text: item.support)
-    predictionDetail("另一种可能", text: item.counterpoint)
-    predictionDetail("下集可以留意", text: item.watch)
-  }
-}
-
-@MainActor
-private func predictionDetail(_ title: String, text: String) -> some View {
-  VStack(alignment: .leading, spacing: 3) {
-    Text(title).font(.footnote.weight(.semibold)).foregroundStyle(sky)
-    Text(text).font(.subheadline)
-  }
-}
-
-@MainActor
 @ViewBuilder private func pastPredictions(_ items: [RoleplayEpisode.Followup]) -> some View {
   if !items.isEmpty {
     Text("上集的猜想，猜对了吗？").font(.headline).accessibilityAddTraits(.isHeader)
@@ -347,7 +323,6 @@ private func predictionDetail(_ title: String, text: String) -> some View {
           .font(.subheadline.bold())
         Text(item.reason).font(.subheadline)
         episodeEvidence(item.evidence)
-        if let item = item.prediction { predictionDetails(item) }
       }
       .padding(12).frame(maxWidth: .infinity, alignment: .leading).editorialCard(cornerRadius: 12)
     }
@@ -376,7 +351,7 @@ struct RoleplaySession: Decodable, Identifiable {
   var revision: Int64? = nil
   var rerollAvailable: Bool? = nil
   var exchanges: [Turn] { state.turns.filter { $0.text != nil || $0.answer != nil } }
-  var needsResume: Bool { ["analysis", "checking"].contains(state.mode) }
+  var canSpeak: Bool { ["acting", "analysis", "checking"].contains(state.mode) }
   var rerollTarget: Turn? {
     guard rerollAvailable == true, !revisionChanged, state.mode == "acting",
       let target = exchanges.last(where: { $0.text?.isEmpty == false && $0.answer?.isEmpty == false }),
@@ -415,7 +390,7 @@ struct RoleplayRoomReference: Equatable {
       room.entry?.character == character, room.revision == nil || room.revision == revision
     else { throw RoleplayRestorationIssue.revised }
     if room.state.mode == "ended", !endedAllowed { throw RoleplayRestorationIssue.ended }
-    guard room.state.mode == "acting" || room.needsResume || (endedAllowed && room.state.mode == "ended")
+    guard room.canSpeak || (endedAllowed && room.state.mode == "ended")
     else { throw RoleplayRestorationIssue.unavailable }
   }
 }
@@ -460,7 +435,7 @@ extension ActivityConversation {
       throw RoleplayRestorationIssue.revised
     }
     if room.state.mode == "ended" { throw RoleplayRestorationIssue.ended }
-    guard room.state.mode == "acting" || room.needsResume else { throw RoleplayRestorationIssue.unavailable }
+    guard room.canSpeak else { throw RoleplayRestorationIssue.unavailable }
   }
 }
 
@@ -501,7 +476,6 @@ private struct EpisodeRoleplayAccess: View {
 private struct RoleplayLine: View {
   let name, line, messageID: String
   let animate: Bool
-  let source: () -> Void
   var reroll: (() -> Void)? = nil
   @Binding var feedback: String?
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -521,7 +495,7 @@ private struct RoleplayLine: View {
     }
     .contentShape(Rectangle())
     .contextMenu {
-      ConversationOptions(text: value, messageID: messageID, character: true, source: source, feedback: $feedback)
+      ConversationOptions(text: value, messageID: messageID, character: true, feedback: $feedback)
       if let reroll {
         Button("换个说法", systemImage: "arrow.clockwise", action: reroll)
       }
@@ -570,13 +544,12 @@ private struct EpisodeRoleplayPanel: View {
   @State private var pending: (id: String, text: String)?
   @State private var sent = 0
   @State private var arrivingID: String?
-  @State private var aside: Aside?
+  @State private var showGuess = false
   @State private var feedback: String?
   @State private var canGuess = false
   @State private var hasReveal = false
   @State private var choosing = false
   @State private var recommendationRevision: Int64?
-  @State private var resumeID: String?
   @State private var showExitConfirmation = false
   @State private var showRerollConfirmation = false
   @State private var pendingReroll: RoleplayReroll?
@@ -585,18 +558,12 @@ private struct EpisodeRoleplayPanel: View {
   @State private var refreshAfterRerollConflict = false
   @State private var fallbackWatchPrompt = false
 
-  enum Aside: String, Identifiable {
-    case source = "回看这一幕", predictions = "下集线索与猜想"
-    var id: Self { self }
-  }
-
   private var path: String { "roleplay/\(work)/\(chapter)" }
   private var accountID: Int { shelf.readerGeneration }
   private var effectiveSelection: RoleplaySelection { choosing && selection == .episode ? .chooser : selection }
   private var catalogWork: Work? { catalog?.items.first { $0.slug == work } }
   private var canReadChapter: Bool { catalogWork?.chapters?.contains(where: { $0.slug == chapter }) == true }
   private var episodeLabel: String { episode.map { "第 \($0.episode) 集" } ?? "" }
-  private var paused: Bool { chat?.needsResume == true }
   private var predictions: [RoleplayPrediction] {
     episode?.editorial?.predictions ?? chat?.predictions ?? []
   }
@@ -664,12 +631,9 @@ private struct EpisodeRoleplayPanel: View {
       let price = shelf.isGuest ? "会用掉 1 次试聊。" : "按一次正常发言计费。"
       Text("换句成功后，这一条会被替换，后续对话只使用新回复。\(price)每轮只能换一次。")
     }
-    .sheet(item: $aside) { item in
-      EditorialSheet(title: item.rawValue) {
-        if item == .source { references }
-        else { predictionPanel }
-      }
-      .presentationDetents([.medium, .large])
+    .sheet(isPresented: $showGuess) {
+      EditorialSheet(title: "下集押宝") { predictionPanel }
+        .presentationDetents([.medium, .large])
     }
     .sheet(isPresented: $fallbackWatchPrompt, onDismiss: {
       if episode?.watched != true && entryIssue == nil && statusIssue == nil { dismiss() }
@@ -746,7 +710,7 @@ private struct EpisodeRoleplayPanel: View {
   @ViewBuilder private func entrance(_ episode: RoleplayEpisode) -> some View {
     if episode.watched == true {
       if hasReveal {
-        Button("上集猜想已揭晓") { aside = .predictions }.frame(minHeight: 44)
+        Button("上集猜想已揭晓") { showGuess = true }.frame(minHeight: 44)
       }
       if !busy && !loading {
         Text(episodeLabel + " · 选一幕聊聊").font(.headline).monospacedDigit()
@@ -841,8 +805,7 @@ private struct EpisodeRoleplayPanel: View {
         Button("换个说法", systemImage: "arrow.clockwise") { askToReroll() }
           .accessibilityIdentifier("roleplay-reroll")
       }
-      Button("回看这一幕", systemImage: "book") { aside = .source }
-      if showPredictions { Button("下集线索与猜想", systemImage: "sparkles") { aside = .predictions } }
+      if showPredictions { Button("下集押宝", systemImage: "sparkles") { showGuess = true } }
       if let revision = episode.revision, let scene = room.entry, let character = scene.character,
          let invite = RoleplayInvite(work: work, chapter: chapter, revision: revision,
            scene: scene.id, character: character) {
@@ -881,11 +844,6 @@ private struct EpisodeRoleplayPanel: View {
       } else {
         Text(scene.identityLabel).font(.caption).foregroundStyle(editorialMuted)
       }
-      if hasSource {
-        Button { aside = .source } label: {
-          Label("原作出处", systemImage: "book").font(.footnote).foregroundStyle(sky).frame(minHeight: 44)
-        }
-      }
     }.frame(maxWidth: .infinity, alignment: .leading)
   }
 
@@ -920,7 +878,7 @@ private struct EpisodeRoleplayPanel: View {
       stage(scene, showIntro: turns.isEmpty && pending == nil)
       if let opening = room.opening, !opening.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
         RoleplayLine(name: scene.characterName, line: opening, messageID: room.id, animate: false,
-          source: { aside = .source }, feedback: $feedback)
+          feedback: $feedback)
       } else if turns.isEmpty && pending == nil && !ended {
         HStack(spacing: 12) {
           Artwork(path: portrait(scene), monogram: scene.characterName)
@@ -938,7 +896,7 @@ private struct EpisodeRoleplayPanel: View {
           if let text = turn.text { ConversationReaderLine(text: text) }
           if let answer = turn.answer {
             RoleplayLine(name: scene.characterName, line: answer, messageID: turn.replyID, animate: arrivingID == turn.id,
-                         source: { aside = .source }, reroll: rerollTarget == turn.id ? { askToReroll() } : nil,
+                         reroll: rerollTarget == turn.id ? { askToReroll() } : nil,
                          feedback: $feedback)
             rerollStatus(turn.id)
           }
@@ -959,7 +917,7 @@ private struct EpisodeRoleplayPanel: View {
       if canGuess && (ended || turns.filter({ $0.answer?.isEmpty == false }).count >= 3) {
         VStack(alignment: .leading, spacing: 4) {
           Text("聊到这，你觉得下集会怎么走？").font(.subheadline).foregroundStyle(editorialMuted)
-          Button("押个猜想，下周看结果 →") { aside = .predictions }
+          Button("押个猜想，下周看结果 →") { showGuess = true }
             .font(.subheadline.weight(.medium)).frame(minHeight: 44)
             .accessibilityIdentifier("roleplay-prediction-invite")
         }
@@ -976,9 +934,6 @@ private struct EpisodeRoleplayPanel: View {
         Text(issue).font(.footnote).foregroundStyle(coralDanger)
       }
       if !ended {
-        if paused && pending == nil {
-          Button("继续角色对话") { send("resume") }.frame(minHeight: 44).disabled(busy)
-        }
         if let trialNotice { TrialPrompt(notice: trialNotice, signIn: $signIn) }
         if let feedback { Text("已在本机标记 · " + feedback).font(.footnote).foregroundStyle(editorialMuted) }
         ConversationComposer(draft: Binding(get: { pending == nil ? draft : "" }, set: { draft = $0 }),
@@ -992,36 +947,6 @@ private struct EpisodeRoleplayPanel: View {
     }.id(room.id)
   }
 
-  private var notes: [RoleplayEpisode.Note] {
-    (episode?.editorial?.commentary ?? []).filter { $0.sceneId == chat?.entry?.id }
-  }
-  private var hasSource: Bool {
-    chat?.evidence?.isEmpty == false || !notes.isEmpty || episode?.editorial?.facts?.isEmpty == false
-  }
-
-  @ViewBuilder private var references: some View {
-    Text("角色回答由 AI 演绎，原作节选见下方出处。").font(.footnote).foregroundStyle(editorialMuted)
-    if let evidence = chat?.evidence { episodeEvidence(evidence) }
-    if !notes.isEmpty {
-      Text("剧情解读").font(.headline)
-      ForEach(Array(notes.enumerated()), id: \.offset) { _, note in
-        if let hook = note.hook { Text(hook).font(.headline) }
-        if let setup = note.setup { DialogueText(text: setup) }
-        episodeEvidence(note.setupEvidence ?? [])
-        DialogueText(text: note.payoff ?? note.text)
-        episodeEvidence(note.payoffEvidence ?? note.evidence)
-      }
-    }
-    if let facts = episode?.editorial?.facts, !facts.isEmpty {
-      Text("剧情事实").font(.headline)
-      ForEach(Array(facts.enumerated()), id: \.offset) { _, note in
-        DialogueText(text: note.text)
-        episodeEvidence(note.evidence)
-      }
-    }
-    if !hasSource { Text("这一幕没有附带原作节选。").foregroundStyle(editorialMuted) }
-  }
-
   @ViewBuilder private var predictionPanel: some View {
     if let editorial = episode?.editorial, let revision = episode?.revision, !shelf.isGuest {
       EpisodeReaderProgress(path: path, revision: revision, editorial: editorial, canGuess: $canGuess)
@@ -1029,11 +954,10 @@ private struct EpisodeRoleplayPanel: View {
     } else {
       ForEach(predictions) { item in
         Text(item.title).font(.headline)
-        predictionDetails(item)
       }
       pastPredictions(episode?.editorial?.followups ?? [])
       if shelf.isGuest && !predictions.isEmpty {
-        Button("登录后保存猜想") { aside = nil; signIn = true }.frame(minHeight: 44)
+        Button("登录后保存猜想") { showGuess = false; signIn = true }.frame(minHeight: 44)
       }
     }
   }
@@ -1192,7 +1116,7 @@ private struct EpisodeRoleplayPanel: View {
       try await verifyPublicRevision(current)
       episode = current
       activeRoom = .init(id: room.id, scene: scene.id, character: scene.character, revision: revision)
-      install(room, presentAside: false)
+      install(room)
     } catch {
       guard !Task.isCancelled, owner == accountID, !(error is CancellationError) else { return }
       if let invalid = error as? RoleplayRestorationIssue {
@@ -1292,7 +1216,7 @@ private struct EpisodeRoleplayPanel: View {
     install(room)
   }
 
-  private func install(_ room: RoleplaySession, presentAside: Bool = true) {
+  private func install(_ room: RoleplaySession) {
     chat = room
     loadedRoomReload = reload
     activeScene = room.entry?.id ?? activeScene
@@ -1300,14 +1224,10 @@ private struct EpisodeRoleplayPanel: View {
     feedback = nil
     choosing = false
     pending = nil
-    resumeID = nil
     pendingReroll = nil
     unavailableRerollTarget = nil
     rerollIssue = nil
     refreshAfterRerollConflict = false
-    if room.needsResume && presentAside {
-      aside = room.state.mode == "checking" ? .source : .predictions
-    }
   }
 
   private func availableReroll(in room: RoleplaySession) -> RoleplaySession.Turn? {
@@ -1360,7 +1280,7 @@ private struct EpisodeRoleplayPanel: View {
         try activeRoom.validate(updated)
         guard operation.wasApplied(in: updated, replacing: chat) else { throw URLError(.badServerResponse) }
         arrivingID = nil
-        install(updated, presentAside: false)
+        install(updated)
       } catch {
         guard reader == accountID else { return }
         await rerollFailed(error, target: target.id)
@@ -1419,7 +1339,7 @@ private struct EpisodeRoleplayPanel: View {
         guard reader == accountID else { return }
         let room = try JSONDecoder().decode(RoleplaySession.self, from: data)
         try activeRoom.validate(room, endedAllowed: true)
-        install(room, presentAside: false)
+        install(room)
       } catch is RoleplayRestorationIssue {
         if reader == accountID { await invalidateRoom() }
       } catch AccountError.response(_, "revision_changed", _), AccountError.response(_, "watch_required", _),
@@ -1449,15 +1369,6 @@ private struct EpisodeRoleplayPanel: View {
     }
     perform {
       let target = path + "/sessions/" + chat.id
-      if chat.needsResume {
-        let id = resumeID ?? UUID().uuidString.lowercased()
-        resumeID = id
-        let resumed: RoleplaySession = try await read(target, ["id": id, "action": "resume", "locale": "zh-CN"])
-        try activeRoom.validate(resumed)
-        self.chat = resumed
-        resumeID = nil
-        if action == "resume" { return }
-      }
       let id = pending?.id ?? requestID(chat.id + "/" + action)
       let body: [String: Any] = [
         "id": id, "action": action, "text": text,
@@ -1506,7 +1417,7 @@ private struct EpisodeRoleplayPanel: View {
         if reader == accountID {
           entryIssue = failure
           chat = nil
-          aside = nil
+          showGuess = false
         }
       } catch AccountError.response(let status, _, let message)
         where [401, 402, 429].contains(status) {
@@ -1532,7 +1443,7 @@ private struct EpisodeRoleplayPanel: View {
     }
     pending = nil
     chat = nil
-    aside = nil
+    showGuess = false
     pendingReroll = nil
     episode = nil
     do {
@@ -1874,11 +1785,10 @@ private struct EpisodeReaderProgress: View {
         } else {
           Text(item.title).font(.subheadline.bold())
         }
-        predictionDetails(item)
         if guess?.guess?.matches(revision: revision, predictionIndex: index) == true {
           Text("已记下你的猜想").font(.caption.bold()).foregroundStyle(sky)
           if guess?.closed == true, let saved = guess?.guess?.note, !saved.isEmpty {
-            Text("你的理由 · " + saved)
+            Text("你的备注 · " + saved)
           }
         }
       }
@@ -1889,7 +1799,7 @@ private struct EpisodeReaderProgress: View {
       if guess.closed == true {
         Text("下集已经播出，猜想已截止。").foregroundStyle(.secondary)
       } else {
-        TextField("为什么这样猜？（可选）", text: $note, axis: .vertical)
+        TextField("留一句话（可选）", text: $note, axis: .vertical)
           .font(.body).lineLimit(1...3)
           .padding(.horizontal, 12).padding(.vertical, 8)
           .frame(minHeight: 44)
@@ -1897,7 +1807,7 @@ private struct EpisodeReaderProgress: View {
           .accessibilityIdentifier("roleplay-guess-note")
           .disabled(saving)
         if note.unicodeScalars.count > 300 {
-          Text("理由最多 300 字。").foregroundStyle(.secondary)
+          Text("备注最多 300 字。").foregroundStyle(.secondary)
         }
         Button("保存猜想") {
           if let selection { Task { await saveGuess(selection) } }

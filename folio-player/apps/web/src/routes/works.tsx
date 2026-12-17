@@ -13,7 +13,7 @@ export const Route = createFileRoute('/works')({
       { title: siteTitle('作品目录') },
       {
         name: 'description',
-        content: '按作品名或版本查找番剧与原创作品，翻看角色档案和分集导读。',
+        content: '查找番剧，选一集和角色聊聊，猜猜下一集的走向。',
       },
     ],
   }),

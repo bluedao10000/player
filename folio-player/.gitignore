@@ -43,11 +43,6 @@ tunnel-token
 
 /apps/web/src/routeTree.public.gen.js
 
-# 架构图渲染产物由 docs/diagrams/render.cjs 按需生成
-/docs/architecture.html
-/docs/diagrams/*.svg
-/docs/diagrams/*.png
-
 # eval 套件的虚拟环境与公开数据缓存
 /evals/.venv/
 /evals/.cache/
@@ -88,13 +83,3 @@ compose.override.yaml
 compose.override.yml
 __pycache__/
 .pytest_cache/
-
-# Internal audit snapshots can contain copies of operational documents.
-/evals/instruction-audit/*
-!/evals/instruction-audit/*.py
-!/evals/instruction-audit/*.go
-!/evals/instruction-audit/README.md
-!/evals/instruction-audit/protocol.json
-/docs/项目跟进记录-*.md
-/docs/项目掌控清单.html
-/evals/story-runtime/foundation/default-a-control-*/

@@ -19,8 +19,7 @@ export async function iosAccountRequest(request: Request, path: string, clientIP
   // Native clients store the grant in Keychain. Never derive identity from web cookies
   // or accept an IP from the caller. An account credential always takes precedence.
   const provision = path === 'guest/session'
-  const chat = roleplay === 'reader' || roleplay === 'turn' ||
-    (exploration && !/^exploration\/[^/]+\/branches/.test(path))
+  const chat = roleplay === 'reader' || roleplay === 'turn' || exploration
   const events = !post && explorationTurnEventsPath(path)
   const cursor = events ? request.headers.get('last-event-id') : null
   if (cursor !== null && !isExplorationSequence(cursor)) return new Response(null, {status: 400, headers})

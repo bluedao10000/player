@@ -17,15 +17,6 @@ services:
       MESH_IMAGE_PORT: ${MESH_IMAGE_PORT:?required}
       NGINX_ENVSUBST_FILTER: ^(ORIGIN_MESH_IP|EDGE_MESH_IP|MESH_.*_PORT)$
     volumes: [./reader-origin.conf.template:/etc/nginx/templates/default.conf.template:ro]
-  model-client:
-    image: alpine/socat@sha256:71131702f671a88b3808a70b7330f9679cd9b9933adcafadc191508edfe55bba
-    network_mode: service:mesh
-    restart: unless-stopped
-    read_only: true
-    user: "1000:1000"
-    cap_drop: [ALL]
-    volumes:
-      - ${MODEL_SOCKET_DIR:?private directory}:/relay
-    command: ["UNIX-LISTEN:/relay/model.sock,mode=0660,unlink-early,fork", "TCP4:${MEDIA_MESH_IP:?required}:${MEDIA_MODEL_PORT:?required},connect-timeout=3"]
+
 networks:
   origin: {external: true, name: "${ORIGIN_EDGE_NETWORK:?required}"}

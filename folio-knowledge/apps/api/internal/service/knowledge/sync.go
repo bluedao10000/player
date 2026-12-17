@@ -18,6 +18,10 @@ import (
 
 // Sweep checks enabled, due sources; manual runs also probe sources not yet due.
 func Sweep(ctx context.Context, db *pgxpool.Pool, name string, manual, refresh bool) error {
+	return (Catalog{Files: worldFiles}).Sweep(ctx, db, name, manual, refresh)
+}
+
+func (catalog Catalog) Sweep(ctx context.Context, db *pgxpool.Pool, name string, manual, refresh bool) error {
 	rows, err := db.Query(ctx, queries.EnabledSources, name)
 	if err != nil {
 		return err
@@ -31,13 +35,13 @@ func Sweep(ctx context.Context, db *pgxpool.Pool, name string, manual, refresh b
 	}
 	var failures []error
 	for _, id := range ids {
-		if err := syncSource(ctx, db, id, manual, refresh, ""); err != nil {
+		if err := catalog.syncSource(ctx, db, id, manual, refresh, ""); err != nil {
 			failures = append(failures, fmt.Errorf("source %d: %w", id, err))
 		}
 	}
 	return errors.Join(failures...)
 }
-func syncSource(ctx context.Context, db *pgxpool.Pool, id int, manual, refresh bool, replay string) error {
+func (catalog Catalog) syncSource(ctx context.Context, db *pgxpool.Pool, id int, manual, refresh bool, replay string) error {
 	// A dedicated physical connection owns the session lock until Close, including cancellation.
 	conn, err := pgx.ConnectConfig(ctx, db.Config().ConnConfig)
 	if err != nil {
@@ -89,7 +93,7 @@ func syncSource(ctx context.Context, db *pgxpool.Pool, id int, manual, refresh b
 	if err == nil {
 		switch s.Kind {
 		case "world-original", "world-enrichment":
-			err = importWorld(ctx, conn, s, batch, &st, replay)
+			err = catalog.importWorld(ctx, conn, s, batch, &st, replay)
 			if err != nil {
 				st.Failed = 1
 			}

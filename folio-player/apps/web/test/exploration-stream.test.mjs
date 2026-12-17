@@ -17,7 +17,7 @@ const initial = {
 const checkpoint = { answer: '灯亮了。', cards: [], bindings: [], media: [], followUps: [] }
 const media = {
   id: 'person-one', kind: 'character_card', afterParagraph: 2, cardIds: ['source-one'],
-  person: { slug: 'mio', name: '阿澪', href: '/work/example-work/character/mio', portrait: '' },
+  person: { slug: 'yuki', name: '小雪', href: '/work/example-work/character/yuki', portrait: '' },
 }
 const encoder = new TextEncoder()
 let vite, shared, proxy, stream, AnswerContent, AnswerMedia
@@ -166,11 +166,11 @@ test('reducer reconciles UTF-8 previews, checkpoints, milestones, media and term
   assert.equal(state.turn.answer, checkpoint.answer)
   assert.equal(state.authoritativeAnswer, checkpoint.answer)
   assert.equal(state.previewSuffix, '')
-  send({ type: 'delta', delta: '亮了。\n\n阿澪来了。', fromByte: 3, attempt: 1 })
-  assert.equal(state.turn.answer, '灯亮了。\n\n阿澪来了。')
+  send({ type: 'delta', delta: '亮了。\n\n小雪来了。', fromByte: 3, attempt: 1 })
+  assert.equal(state.turn.answer, '灯亮了。\n\n小雪来了。')
   send({ type: 'delta', delta: '同一段。', fromByte: 0, attempt: 2 })
   send({ type: 'delta', delta: '缺了一段。', fromByte: 99, attempt: 1 })
-  assert.equal(state.previewSuffix, '\n\n阿澪来了。')
+  assert.equal(state.previewSuffix, '\n\n小雪来了。')
   send({ type: 'media', seq: '5', media: [media] })
   assert.deepEqual(state.turn.media, [media])
   assert.equal(apply(state, { type: 'media', seq: '5', media: [] }), state)
@@ -412,27 +412,27 @@ test('client pauses retries while offline and honors Retry-After when reconnect 
 test('answer media skips malformed polling media and renders valid portraits', () => {
   const valid = { ...media, person: { ...media.person, portrait: '/i/' + 'a'.repeat(64) } }
   const still = { ...media, kind: 'still', origin: 'scene', chapter: 'night-courier',
-    image: '/i/' + 'a'.repeat(64), href: '/work/tidepost/chapter/night-courier', caption: '本章' }
+    image: '/i/' + 'a'.repeat(64), href: '/work/example-work/chapter/first', caption: '本章' }
   const invalid = [null, { ...media, person: undefined }, { ...media, kind: 'cast_strip', people: [] },
     { ...media, kind: 'cast_strip', people: [null] }, { ...still, image: {} },
     { ...still, origin: 'unknown' }, { ...still, chapter: '' }]
   const render = items => renderToStaticMarkup(createElement(AnswerMedia, { media: items, linkTo: href => href }))
   assert.equal(render(invalid), '')
   const html = render([...invalid, valid])
-  assert.match(html, /阿澪/)
+  assert.match(html, /小雪/)
   assert.match(html, /<img[^>]+sizes="88px"/)
 })
 
 test('new answers keep the prose and place streamed media only after its paragraph exists', () => {
   const render = turn => renderToStaticMarkup(createElement(AnswerContent, { turn, linkTo: href => href }))
   const first = { ...initial, answer: '灯亮了。', media: [media] }
-  assert.doesNotMatch(render(first), /阿澪/)
+  assert.doesNotMatch(render(first), /小雪/)
   const answer = '灯亮了。\r\n继续。\r\n\u0085\u2003\r\n她走进邮局。'
   const prose = render({ ...initial, answer })
   assert.equal(prose, '<p data-streaming="true">灯亮了。\n继续。</p><p data-streaming="true" data-cursor="true">她走进邮局。</p>')
   const complete = render({ ...first, answer, media: [null, media] })
   assert.ok(complete.startsWith(prose))
-  assert.match(complete, /她走进邮局。.*阿澪/)
+  assert.match(complete, /她走进邮局。.*小雪/)
   const artifact = { kind: 'answer', title: '测试摘要', items: [{ label: '依据', text: first.answer, cardIds: ['source-one'] }] }
   const cards = [{ id: 'source-one', kind: 'scene', title: '邮局', href: '/work/example-work/scene/post' }]
   const withArtifact = render({ ...first, status: 'completed', artifact, cards, media: [] })
@@ -454,31 +454,31 @@ test('replayed terminal frames carry an optional artifact after interleaved pros
   const artifact = { kind: 'timeline', title: '那天的时间线',
     items: [{ label: '红邮筒', text: '灯亮了。', cardIds: ['source-one'] }] }
   const done = {
-    ...checkpoint, type: 'done', seq: '1', status: 'completed', answer: '灯亮了。\n\n邮差走过来。', outcome: 'local_answer',
+    ...checkpoint, type: 'done', seq: '1', status: 'completed', answer: '灯亮了。\n\n乘客走过来。', outcome: 'local_answer',
     media: [still], artifact, cards: [{ id: 'source-one', kind: 'scene', title: '红邮筒', text: '灯亮了。', href: still.href }],
   }
   const state = stream.applyExplorationStreamEvent(stream.explorationStreamState(initial), done)
   assert.deepEqual(state.turn.artifact, artifact)
   const html = renderToStaticMarkup(createElement(AnswerContent, { turn: state.turn, linkTo: href => href }))
-  assert.match(html, /灯亮了。<\/p><div class="wc-plates"[\s\S]*第 1 集 · 红邮筒[\s\S]*邮差走过来。[\s\S]*那天的时间线/)
+  assert.match(html, /灯亮了。<\/p><div class="wc-plates"[\s\S]*第 1 集 · 红邮筒[\s\S]*乘客走过来。[\s\S]*那天的时间线/)
 })
 
 test('a resumed turn keeps known setting and legacy cards and skips unfamiliar variants', async (t) => {
-  const art = { assetId: 'mio-original', image: '/art/mio.webp', sourceKind: 'editorial', credit: 'Folio' }
-  const identity = { slug: 'mio', name: '阿澪', href: '/character/mio', art }
-  const other = { slug: 'keeper', name: '守塔人', href: '/character/keeper',
-    art: { assetId: 'keeper-guide', image: '/art/keeper.webp', sourceKind: 'ai_guide', credit: 'Folio' } }
-  const sourceHref = '/story/lighthouse#reading-whistle'
+  const art = { assetId: 'yuki-original', image: '/art/bebop/spike.webp', sourceKind: 'editorial', credit: 'Folio' }
+  const identity = { slug: 'yuki', name: '小雪', href: '/work/example-work/character/yuki', art }
+  const other = { slug: 'driver', name: '司机', href: '/work/example-work/character/driver',
+    art: { assetId: 'driver-guide', image: '/art/bebop/ein.webp', sourceKind: 'ai_guide', credit: 'Folio' } }
+  const sourceHref = '/work/example-work/chapter/first#reading-whistle'
   const common = { afterParagraph: 1, cardIds: ['source-one'], sourceHref }
-  const person = { ...common, kind: 'person', id: 'setting-person', person: identity, line: '阿澪在回哨。' }
+  const person = { ...common, kind: 'person', id: 'setting-person', person: identity, line: '小雪在回哨。' }
   const relation = { ...common, kind: 'relation', id: 'setting-relation', people: [identity, other],
-    phase: '灯塔熄灭的七分钟', line: '守塔人教过邮差这套回哨。' }
-  const scene = { ...common, kind: 'scene', id: 'setting-scene', chapter: 'lighthouse', block: 'whistle', quote: '阿澪也吹了两声。' }
+    phase: '站台重逢', line: '司机教过乘客这套回哨。' }
+  const scene = { ...common, kind: 'scene', id: 'setting-scene', chapter: 'first', block: 'whistle', quote: '小雪也吹了两声。' }
   const illustrated = { ...scene, id: 'setting-scene-illustrated', art: other.art }
   const known = [person, relation, scene, illustrated, media]
   assert.ok(known.every(shared.isExplorationMedia))
   assert.equal(shared.isExplorationMedia({ ...relation, people: [identity, identity] }), false)
-  assert.equal(shared.isExplorationMedia({ ...scene, sourceHref: '//other.example.test/story/lighthouse' }), false)
+  assert.equal(shared.isExplorationMedia({ ...scene, sourceHref: '//other.example.test/work/example-work/chapter/first' }), false)
   const terminal = Promise.withResolvers()
   const mixed = [...known, { kind: 'unknown_card' }]
   const body = wire('checkpoint', { seq: '1', ...checkpoint }) + wire('media', { seq: '2', media: mixed }) +
@@ -493,10 +493,10 @@ test('a resumed turn keeps known setting and legacy cards and skips unfamiliar v
   controller.abort()
   assert.deepEqual(turn.media, known)
   const render = items => renderToStaticMarkup(createElement(AnswerMedia, { media: items, linkTo: href => href }))
-  assert.match(render([person]), /href="\/character\/mio".*阿澪在回哨。.*href="\/story\/lighthouse#reading-whistle"/)
+  assert.match(render([person]), /href="\/work\/example-work\/character\/yuki".*小雪在回哨。.*href="\/work\/example-work\/chapter\/first#reading-whistle"/)
   const paired = render([relation])
   assert.equal((paired.match(/<img/g) || []).length, 2)
-  assert.match(paired, /灯塔熄灭的七分钟/)
+  assert.match(paired, /站台重逢/)
   assert.match(paired, /AI 导读插画/)
   assert.doesNotMatch(render([scene]), /<img/)
   assert.match(render([illustrated]), /AI 导读插画/)

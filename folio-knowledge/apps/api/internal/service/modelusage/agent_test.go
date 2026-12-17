@@ -20,7 +20,7 @@ const usageKey = "fixture-usage-key-xxxxxxxxxxxxxxxxxxxxxxxx"
 
 func usageTarget(t *testing.T, endpoint string) agentclient.Target {
 	t.Helper()
-	target, err := agentclient.NewTarget(agentclient.ReaderCN, endpoint, "", map[agentclient.Scope]string{
+	target, err := agentclient.NewTarget(endpoint, map[agentclient.Scope]string{
 		agentclient.UsageScope: usageKey,
 	})
 	if err != nil {

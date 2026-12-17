@@ -3,7 +3,7 @@ export function returnPath(raw: unknown) {
   try {
     const url = new URL(raw, 'https://local.invalid')
     if (url.origin === 'https://local.invalid' &&
-        /^\/(?:$|(?:me|shelf|works|stories|characters)$|(?:story|work|character|scene|world)\/[a-z0-9_/-]+$)/.test(url.pathname)) {
+        /^\/(?:$|(?:me|shelf|works|characters)$|work\/[a-z0-9_-]+(?:\/(?:chapter|character|scene)\/[a-z0-9_-]+)?\/?$)/.test(url.pathname)) {
       return url.pathname + url.search + url.hash
     }
   } catch {}

@@ -27,10 +27,8 @@
 }
 .episode-roleplay-turns > div { margin-block: 24px; }
 .episode-roleplay-notes section { margin-block: 1.25rem; }
-.episode-roleplay dt { font-weight: 600; }
 
 .episode-roleplay-meta { display: flex; flex-wrap: wrap; gap: .65rem; }
-.episode-roleplay-notice { color: var(--muted); font-size: .875rem; }
 .episode-roleplay-entry { padding-block: .55rem; }
 .episode-roleplay-entry > div { flex-basis: 100%; }
 .episode-roleplay-entry :is(h3, p) { margin: .15rem 0; }
@@ -50,6 +48,8 @@
   padding: .5rem .85rem;
   border: 1px solid var(--line, #5d5681);
   border-radius: .55rem;
+  color: inherit;
+  background: transparent;
   font: inherit;
 }
 .episode-roleplay .episode-roleplay-enter {
@@ -60,50 +60,26 @@
 }
 .episode-roleplay .ui-btn:disabled { opacity: .65; }
 .episode-roleplay-comment h4 { font-size: clamp(1.3rem, 4vw, 1.75rem); line-height: 1.25; }
-.episode-roleplay :is(details, summary) { margin-block: .5rem; }
-.episode-roleplay summary { cursor: pointer; }
 .episode-roleplay-guess { margin-block: .75rem; }
 .episode-roleplay-guess fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
-.episode-roleplay-guess-option { background: var(--surface, #24223c); border-radius: .65rem; padding: .4rem .75rem; }
+.episode-roleplay-guess-option { background: var(--raised); border-radius: .65rem; padding: .4rem .75rem; }
 .episode-roleplay-guess-option label { display: flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; cursor: pointer; }
 .episode-roleplay-guess-option input[type=radio] { margin: 0; display: inline-block; }
-.episode-roleplay-guess-option dl { margin: 0 0 .5rem; font-size: .9rem; }
-.episode-roleplay-guess-option dd { margin-inline-start: 0; margin-block-end: .3rem; }
-.episode-roleplay-guess-option p { margin: .35rem 0; }
 .episode-roleplay textarea { box-sizing: border-box; min-height: 44px; }
 .episode-roleplay-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.episode-roleplay-bubble {
-  padding: .75rem .9rem;
-  background: var(--surface, #24223c);
-  border: 1px solid var(--line, #3b365b);
-  border-radius: .65rem;
-  margin-block: .65rem 1rem;
-}
-.episode-roleplay-bubble p { margin: .3rem 0 0; white-space: pre-wrap; }
-.episode-roleplay :is(.episode-roleplay-tools .ui-btn, .episode-roleplay-tool) {
+.episode-roleplay .episode-roleplay-tool {
   background: transparent;
-  color: var(--muted, #bcb8d5);
+  color: var(--muted);
   font-size: .875rem;
 }
-
-.episode-roleplay-session-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .4rem;
-  padding: 0;
-  margin-block: .7rem;
-  border: 0;
-}
-.episode-roleplay-session-head h3 { margin: 0; }
-.episode-roleplay-session-head a.ui-btn {
-  display: inline-flex;
-  align-items: center;
-  box-sizing: border-box;
-  text-decoration: none;
-}
+.episode-roleplay-guess-option:has(:checked) { box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-tint); }
+.episode-roleplay-guess-option input { accent-color: var(--accent); }
+.episode-roleplay-note { display: grid; gap: .4rem; margin-block: .6rem; color: var(--muted); }
+.episode-roleplay-note input { border: 1px solid var(--line); padding: .75rem; border-radius: .6rem; color: var(--text); background: var(--page); font: inherit; min-width: 0; }
+.scene-stage .scene-reroll { font-size: .875rem; color: var(--muted); }
+.episode-roleplay-entry, .episode-roleplay-comment { background: var(--raised); padding: 1rem; border-radius: var(--r-card); }
+.episode-roleplay-entry button, .episode-roleplay-comment button { margin-top: .5rem; }
 
 .episode-roleplay-page {
   width: min(44rem, calc(100% - 2rem));
@@ -171,14 +147,6 @@
   padding-inline: 1.1rem;
   font-weight: 650;
 }
-.episode-roleplay-read-entry {
-  display: inline-flex;
-  align-items: center;
-  box-sizing: border-box;
-  color: inherit;
-  background: var(--surface, #161829);
-  text-decoration: none;
-}
 .episode-roleplay-earlier {
   margin-block: 1.75rem;
   padding-top: 1.15rem;
@@ -221,14 +189,4 @@
 .episode-roleplay-navigation button {
   background: transparent;
   color: inherit;
-}
-.episode-roleplay-actions input[readonly] {
-  box-sizing: border-box;
-  flex-basis: 100%;
-  min-width: 0;
-  padding: .6rem;
-  border: 1px solid var(--line, #35374c);
-  border-radius: .45rem;
-  color: inherit;
-  background: transparent;
 }

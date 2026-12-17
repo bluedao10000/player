@@ -11,7 +11,7 @@ type Order = {
 }
 type CreditUsage = {
   id: string
-  reason: 'exploration' | 'story_scene'
+  reason: string
   microcredits: number
   recordedAt: string
 }
@@ -186,12 +186,12 @@ export function Membership({ readerId }: { readerId: string }) {
               </button>
               {creditsOpen && (
                 <div className="me-drawer-body">
-                  <p className="me-credits-meta">每次成功生成的问答或续写消耗 1 积分。</p>
+                  <p className="me-credits-meta">每次成功生成回答消耗 1 积分。</p>
                   <ul className="me-order-list">
                     {data.creditUsage?.map((entry) => (
                       <li key={entry.id}>
                         <span>
-                          <b>{entry.reason === 'story_scene' ? '剧情续写' : 'AI 剧情问答'}</b>
+                          <b>{entry.reason === 'exploration' ? '剧情问答' : '对话'}</b>
                           {' · '}
                           {creditTime.format(new Date(entry.recordedAt))}
                         </span>

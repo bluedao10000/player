@@ -4,7 +4,7 @@ import {
 } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
-import { parseStateConfig, strictStateMode, type StateConfig } from './agent-config.ts'
+import { strictStateMode, type StateConfig } from './agent-config.ts'
 import { basename, dirname, join } from 'node:path'
 
 function isWritableDir(dir: string | undefined): dir is string {
@@ -97,12 +97,12 @@ function checkOwner(dir: string, config: StateConfig) {
       if (typeof marker !== 'object' || marker === null || Object.keys(marker).length !== 3
         || marker.version !== 1 || typeof marker.instanceId !== 'string'
         || !/^[a-z0-9][a-z0-9-]{0,62}$/.test(marker.instanceId)
-        || (marker.profile !== 'reader' && marker.profile !== 'producer')) throw new Error()
-      if (marker.instanceId === config.instanceId && marker.profile === config.profile) return
+        || typeof marker.profile !== 'string') throw new Error()
+      if (marker.instanceId === config.instanceId && marker.profile === 'producer') return
     } catch {
       throw new Error('Invalid Folio agent state owner marker')
     }
-    throw new Error('Folio agent state owner does not match FOLIO_AGENT_INSTANCE_ID and FOLIO_AGENT_PROFILE')
+    throw new Error('Folio agent state owner does not match FOLIO_AGENT_INSTANCE_ID or producer profile')
   }
   if (!config.strict) return
   if (!config.adoptState && readdirSync(dir).some(name => !leaseFiles.has(name))) {
@@ -112,7 +112,7 @@ function checkOwner(dir: string, config: StateConfig) {
   const fd = openSync(temp, 'wx', 0o600)
   try {
     try {
-      writeFileSync(fd, JSON.stringify({ version: 1, instanceId: config.instanceId, profile: config.profile }))
+      writeFileSync(fd, JSON.stringify({ version: 1, instanceId: config.instanceId, profile: 'producer' }))
       fsyncSync(fd)
     } finally {
       closeSync(fd)
@@ -130,7 +130,7 @@ function checkOwner(dir: string, config: StateConfig) {
   }
 }
 
-export function acquireStateLease(config: StateConfig, writer: 'server' | 'cli') {
+export function acquireStateLease(config: StateConfig) {
   const name = basename(config.path)
   if (leaseFiles.has(name) || name === markerName) throw new Error('AGENT_DB_PATH uses a reserved filename')
   const dir = dirname(config.path)
@@ -150,12 +150,7 @@ export function acquireStateLease(config: StateConfig, writer: 'server' | 'cli')
   const lease = new DatabaseSync(join(realDir, leaseName))
   try {
     lease.exec('PRAGMA busy_timeout=0; PRAGMA journal_mode=DELETE')
-    if (config.strict) lease.exec('BEGIN EXCLUSIVE')
-    else if (writer === 'server') lease.exec('BEGIN IMMEDIATE')
-    else {
-      lease.exec('BEGIN')
-      lease.prepare('SELECT name FROM sqlite_schema').all()
-    }
+    lease.exec(config.strict ? 'BEGIN EXCLUSIVE' : 'BEGIN IMMEDIATE')
     checkOwner(realDir, config)
   } catch (error) {
     lease.close()
@@ -174,15 +169,4 @@ export function acquireStateLease(config: StateConfig, writer: 'server' | 'cli')
       released = true
     },
   }
-}
-
-const cliLeases = new Map<string, ReturnType<typeof acquireStateLease>>()
-
-export function leaseCliState(config = parseStateConfig()) {
-  const existing = cliLeases.get(config.path)
-  if (existing) return existing.dir
-  const lease = acquireStateLease(config, 'cli')
-  cliLeases.set(config.path, lease)
-  ensureWritableSqliteTempDir(lease.dir)
-  return lease.dir
 }

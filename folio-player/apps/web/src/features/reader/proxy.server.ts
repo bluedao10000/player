@@ -2,21 +2,11 @@ import { explorationRequestAllowed, explorationSessionId, explorationTurnEventsP
 import { copyCounter } from '../analytics/umami.server'
 import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
 import { imageUrl } from '../../lib/images'
-import { BodyTooLargeError, readBody, readBodyBytes } from '../../lib/request-body.server'
+import { readBody } from '../../lib/request-body.server'
 import { returnPath } from './return-path'
-import {
-  globalActionOnly, globalReaderActionAllowed, globalReturnPath, globalVersion, globalVersionHeader,
-  googleCallbackPath, readerAuthAction, readerAuthPrefix, readerLocale, trustedGlobalRelay, validGoogleAuthorization,
-} from './auth-path.server'
 
 const hexToken = /^[a-f0-9]{64}$/
-const guestGlobalActions = new Set(['google/start', 'google/callback', 'google/confirm-email', 'wallet/challenge', 'wallet/verify'])
-const googleFlow = 'folio_google_flow'
-const googleContinuation = 'folio_google_continuation'
-const walletFlow = 'folio_wallet_flow'
-const walletLinkFlow = 'folio_wallet_link_flow'
-
-function globalCredential(request: Request, name: string) {
+function credential(request: Request, name: string) {
   const values = (request.headers.get('cookie') ?? '').split(';')
     .map(value => value.trim()).filter(value => value.startsWith(name + '='))
   if (!values.length) return undefined
@@ -24,58 +14,7 @@ function globalCredential(request: Request, name: string) {
   return values.length === 1 && hexToken.test(value) ? value : null
 }
 
-const paypalWebhook = 'paypal/webhook'
-const paypalWebhookLimit = 262_144
-const paypalSignatureHeaders = [
-  'PAYPAL-AUTH-ALGO', 'PAYPAL-CERT-URL', 'PAYPAL-TRANSMISSION-ID',
-  'PAYPAL-TRANSMISSION-SIG', 'PAYPAL-TRANSMISSION-TIME',
-]
-
-async function relayPayPalWebhook(request: Request, reply: (status: number, body?: BodyInit | null) => Response) {
-  const type = request.headers.get('content-type') ?? ''
-  const encoding = request.headers.get('content-encoding')?.toLowerCase()
-  if (!/^application\/json(?:\s*;\s*charset\s*=\s*(?:[\w-]+|"[\w-]+"))?$/i.test(type) ||
-    (encoding !== undefined && encoding !== 'identity')) return reply(415)
-  const length = request.headers.get('content-length')
-  if (length !== null) {
-    if (!/^\d+$/.test(length)) return reply(400)
-    if (Number(length) > paypalWebhookLimit) {
-      void request.body?.cancel().catch(() => {})
-      return reply(413)
-    }
-  }
-  const headers = new Headers({ 'Content-Type': type, 'X-Reader-Site-Context': 'global-v1' })
-  for (const name of paypalSignatureHeaders) {
-    const value = request.headers.get(name)
-    if (!value || Buffer.byteLength(value) > 4096 || /[,\x00-\x1f\x7f-\x9f]/.test(value)) return reply(400)
-    headers.set(name, value)
-  }
-
-  let body
-  try {
-    body = await readBodyBytes(request, paypalWebhookLimit)
-    const parsed: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(body))
-    if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) return reply(400)
-  } catch (error) {
-    return reply(error instanceof BodyTooLargeError ? 413 : 400)
-  }
-
-  try {
-    const upstream = await fetch(new URL('/api/v1/reader/paypal/webhook', serverKnowledgeApiUrl()), {
-      method: 'POST', headers, body, cache: 'no-store', redirect: 'manual',
-      signal: AbortSignal.any([request.signal, AbortSignal.timeout(20_000)]),
-    })
-    if (upstream.status >= 300 && upstream.status < 400) {
-      void upstream.body?.cancel().catch(() => {})
-      return reply(502)
-    }
-    return reply(upstream.status, upstream.body)
-  } catch {
-    return reply(503)
-  }
-}
-
-export async function authRequest(request: Request, path: string, rawTarget?: string, clientIP?: string) {
+export async function authRequest(request: Request, path: string, clientIP?: string) {
   const headers = new Headers({
     'Cache-Control': 'private, no-store',
     'X-Robots-Tag': 'noindex',
@@ -85,22 +24,9 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
   const reply = (status: number, body: BodyInit | null = null) =>
     new Response(body, { status, headers })
   const url = new URL(request.url)
-  const rawPathname = rawTarget?.split('?', 1)[0] ?? url.pathname
-  const trusted = trustedGlobalRelay(request.headers)
-  if (path === paypalWebhook) {
-    if (rawPathname !== readerAuthPrefix + paypalWebhook || !trusted) return reply(404)
-    if (request.method !== 'POST') {
-      headers.set('Allow', 'POST')
-      return reply(405)
-    }
-    if (rawTarget?.includes('?') || request.url.includes('?')) return reply(400)
-    return relayPayPalWebhook(request, reply)
-  }
   const post = request.method === 'POST'
   const roleplay = roleplayRequest(path, post)
   if (!post && request.method !== 'GET') return reply(405)
-  if ((trusted || globalActionOnly(path)) && readerAuthAction(rawPathname) !== path) return reply(404)
-  if (globalActionOnly(path) && !trusted) return reply(404)
   const oldArt = !post && /^companion-legacy-art\/([a-zA-Z0-9_./~-]+)$/.exec(path)
   if (oldArt) {
     const destination = !oldArt[1].includes('..') && imageUrl('/art/' + oldArt[1])
@@ -113,7 +39,6 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
   const callback = !post && path === 'callback/wechat'
   const start = post && ['wechat/start', 'wechat/link'].includes(path)
   if (
-    trusted ? !globalReaderActionAllowed(path, post) && !companionArt :
     !explorationRequestAllowed(path, post) && !roleplay &&
     (post
       ? ![
@@ -132,7 +57,7 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
           'wechat/start',
           'wechat/link',
         ].includes(path)
-      : !callback && !companionArt && !['state', 'methods', 'membership', 'weekly-watches', 'weekly-follows'].includes(path))
+      : !callback && !companionArt && !['state', 'methods', 'activity', 'membership', 'weekly-watches', 'weekly-follows'].includes(path))
   )
     return reply(404)
   if (
@@ -141,24 +66,16 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
       request.headers.get('content-type')?.split(';')[0] !== 'application/json')
   )
     return reply(403)
-  const token = trusted ? globalCredential(request, 'folio_reader') : request.headers
-    .get('cookie')
-    ?.match(/(?:^|;\s*)folio_reader=([a-f0-9]{64})(?:;|$)/)?.[1]
+  const token = credential(request, 'folio_reader')
+  if (token === null) return reply(400)
   const provision = path === 'guest/session'
-  const guestChat = (roleplay === 'reader' || roleplay === 'turn') ||
-    (explorationRequestAllowed(path, post) && !/^exploration\/[^/]+\/branches/.test(path))
-  const guest = !trusted && (guestChat || provision || callback || path === 'verify' || path === 'logout')
-    ? globalCredential(request, 'folio_guest') : undefined
+  const guestChat = roleplay === 'reader' || roleplay === 'turn' || explorationRequestAllowed(path, post)
+  const guest = (guestChat || path === 'activity' || provision || callback || path === 'verify' || path === 'logout')
+    ? credential(request, 'folio_guest') : undefined
   const packVisit = guest && guestChat && post && request.headers.get('x-pack-visit')
-  const googleStart = trusted && path === 'google/start'
-  const googleCallback = trusted && path === 'google/callback'
-  const confirmEmail = trusted && path === 'google/confirm-email'
-  const walletChallenge = trusted && (path === 'wallet/challenge' || path === 'wallet/link/challenge')
-  const walletVerify = trusted && (path === 'wallet/verify' || path === 'wallet/link/verify')
-  const walletProof = path.startsWith('wallet/link/') ? walletLinkFlow : walletFlow
   if (
     !token && !guest && !provision && roleplay !== 'status' &&
-    !callback && !companionArt && !(trusted && guestGlobalActions.has(path)) &&
+    !callback && !companionArt &&
     !['analytics', 'methods', 'wechat/start', 'code', 'verify'].includes(path)
   )
     return path === 'state' ? reply(200, 'null') : reply(401)
@@ -194,37 +111,8 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
     headers.append('Set-Cookie', wechatReturnCookie('', 0))
     return reply(303)
   }
-  const globalCookie = (name: string, value: string, maxAge: number) =>
-    `${name}=${value}; Path=${name === googleFlow ? googleCallbackPath : '/reader-auth'}; Max-Age=${maxAge}; HttpOnly; SameSite=Lax; Secure`
-  const googleBack = (locale: string, target: unknown, error?: string) => {
-    const query = new URLSearchParams({ returnTo: globalReturnPath(target, locale) })
-    if (error) query.set('google', error)
-    headers.set('Location', `/${locale}/login?${query}`)
-    headers.set('Referrer-Policy', 'no-referrer')
-    headers.append('Set-Cookie', globalCookie(googleFlow, '', 0))
-    return reply(303)
-  }
-  const locale = readerLocale(url.searchParams.get('locale'))
-  const target = globalReturnPath(url.searchParams.get('returnTo'), locale)
-  if (trusted && token === null)
-    return googleCallback || googleStart ? googleBack(locale, target, 'conflict') : reply(400)
   let body: string | undefined
   try {
-    if (googleStart) {
-      if (url.searchParams.getAll('locale').length > 1 || url.searchParams.getAll('returnTo').length > 1)
-        return googleBack(locale, target, 'failed')
-      body = JSON.stringify({ locale, returnTo: target })
-    }
-    if (googleCallback) {
-      const proof = globalCredential(request, googleFlow)
-      const states = url.searchParams.getAll('state')
-      const codes = url.searchParams.getAll('code')
-      const errors = url.searchParams.getAll('error')
-      if (!proof || states.length !== 1 || !hexToken.test(states[0]) ||
-        codes.length + errors.length !== 1 || (codes.length && !codes[0]) || (errors.length && !errors[0]))
-        return googleBack(locale, target, 'expired')
-      body = JSON.stringify({ proof, state: states[0], code: codes[0] ?? '', denied: errors.length === 1 })
-    }
     if (callback) {
       const proof = request.headers
         .get('cookie')
@@ -238,31 +126,18 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
     }
     if (post)
       body = await readBody(request, path === 'merge' ? 512 * 1024 : 8192)
-    if (confirmEmail || walletVerify) {
-      const proof = globalCredential(request, confirmEmail ? googleContinuation : walletProof)
-      if (!proof) return reply(400, JSON.stringify({ error: 'expired' }))
-      let input: { code?: unknown; nonce?: unknown; signature?: unknown }
-      try {
-        input = JSON.parse(body ?? '')
-        if (!input || typeof input !== 'object' || Array.isArray(input)) return reply(400)
-      } catch {
-        return reply(400)
-      }
-      body = JSON.stringify(confirmEmail ? { proof, code: input.code } :
-        { proof, nonce: input.nonce, signature: input.signature })
-    }
   } catch {
     return reply(413)
   }
   const headerController = events ? new AbortController() : undefined
   const headerTimer = headerController && setTimeout(() => headerController.abort(), 15000)
   try {
-    const upstreamURL = explorationUpstream(callback ? 'wechat/finish' : googleCallback ? 'google/finish' : path, request.url, serverKnowledgeApiUrl())
+    const upstreamURL = explorationUpstream(callback ? 'wechat/finish' : path, request.url, serverKnowledgeApiUrl())
     if (path === 'weekly-watches') upstreamURL.search = url.search
     const upstream = await fetch(
       upstreamURL,
       {
-        method: callback || googleStart || googleCallback ? 'POST' : request.method,
+        method: callback ? 'POST' : request.method,
         body,
         headers: {
           'Content-Type': 'application/json',
@@ -270,7 +145,6 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
           ...(packVisit && /^[a-f0-9-]{36}\/[a-f0-9-]{36}$/.test(packVisit) ? { 'X-Pack-Visit': packVisit } : {}),
           ...(guest && path !== 'logout' ? { 'X-Guest-Token': guest } : {}),
           ...(clientIP && (provision || (guest && guestChat && post)) ? { 'X-Guest-IP': clientIP } : {}),
-          ...(trusted ? { 'X-Reader-Site-Context': 'global-v1' } : {}),
           ...(events ? { Accept: 'text/event-stream' } : {}),
           ...(cursor !== null ? { 'Last-Event-ID': cursor } : {}),
           ...(['analytics', 'companion-exposure'].includes(path) ? { 'User-Agent': request.headers.get('user-agent') || '' } : {}),
@@ -294,62 +168,6 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
         headers.append('Set-Cookie', guestCookie(issued))
       } else if (!guest) return reply(502)
       return reply(200, JSON.stringify({ id }))
-    }
-    if (trusted && ['methods', 'membership', 'state'].includes(path)) {
-      if (upstream.ok && upstream.headers.get(globalVersionHeader) !== globalVersion) {
-        await upstream.body?.cancel()
-        return reply(502)
-      }
-      if (path !== 'state' && upstream.headers.get(globalVersionHeader) === globalVersion)
-        headers.set(globalVersionHeader, globalVersion)
-    }
-    if (googleStart) {
-      if (!upstream.ok) {
-        await upstream.body?.cancel()
-        return googleBack(locale, target, upstream.status === 409 ? 'conflict' : upstream.status === 429 ? 'try_again' : 'failed')
-      }
-      const { url: authorization, proof } = await upstream.json()
-      if (typeof proof !== 'string' || !hexToken.test(proof) || !validGoogleAuthorization(authorization))
-        return googleBack(locale, target, 'failed')
-      headers.set('Referrer-Policy', 'no-referrer')
-      headers.set('Location', authorization)
-      headers.append('Set-Cookie', globalCookie(googleFlow, proof, 600))
-      return reply(302)
-    }
-    if (googleCallback) {
-      const result = await upstream.json()
-      const nextLocale = readerLocale(result.locale)
-      if (!upstream.ok) {
-        const errors = ['expired', 'cancelled', 'failed', 'conflict', 'try_again']
-        const error = upstream.status === 409 ? 'conflict' : errors.includes(result.error) ? result.error : 'failed'
-        return googleBack(nextLocale, result.returnTo, error)
-      }
-      if (typeof result.token === 'string' && hexToken.test(result.token)) {
-        headers.append('Set-Cookie', globalCookie('folio_reader', result.token, 2592000))
-        headers.append('Set-Cookie', globalCookie(googleContinuation, '', 0))
-        return googleBack(nextLocale, result.returnTo)
-      }
-      if (typeof result.continuation === 'string' && hexToken.test(result.continuation)) {
-        headers.append('Set-Cookie', globalCookie(googleContinuation, result.continuation, 300))
-        return googleBack(nextLocale, result.returnTo, 'confirm-email')
-      }
-      return googleBack(nextLocale, result.returnTo, 'failed')
-    }
-    if (walletChallenge && upstream.ok) {
-      const { nonce, message, proof } = await upstream.json()
-      if (typeof nonce !== 'string' || !hexToken.test(nonce) || typeof message !== 'string' ||
-        typeof proof !== 'string' || !hexToken.test(proof)) return reply(502)
-      headers.append('Set-Cookie', globalCookie(walletProof, proof, 300))
-      return reply(upstream.status, JSON.stringify({ nonce, message }))
-    }
-    if ((confirmEmail || walletVerify) && upstream.ok) {
-      if (confirmEmail || path === 'wallet/verify') {
-        const { token: nextToken } = await upstream.json()
-        if (typeof nextToken !== 'string' || !hexToken.test(nextToken)) return reply(502)
-        headers.append('Set-Cookie', globalCookie('folio_reader', nextToken, 2592000))
-      }
-      headers.append('Set-Cookie', globalCookie(confirmEmail ? googleContinuation : walletProof, '', 0))
-      return reply(204)
     }
     if (events && (upstream.status === 429 || upstream.status === 503)) {
       const retryAfter = upstream.headers.get('Retry-After')
@@ -409,18 +227,17 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
       if (typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token))
         return reply(502)
       headers.set('Set-Cookie', cookie(token, 2592000))
-      if (!trusted) headers.append('Set-Cookie', guestCookie(''))
+      headers.append('Set-Cookie', guestCookie(''))
       return reply(204)
     }
     if (path === 'logout' && upstream.ok) {
       headers.set('Set-Cookie', cookie('', 0))
-      if (!trusted) headers.append('Set-Cookie', guestCookie(''))
+      headers.append('Set-Cookie', guestCookie(''))
     }
     if (upstream.status === 401 && path === 'state') return reply(200, 'null')
     return reply(upstream.status, upstream.body)
   } catch {
     clearTimeout(headerTimer)
-    return googleStart || googleCallback ? googleBack(locale, target, 'failed') :
-      callback ? wechatBack(wechatReturnPath(), 'failed') : reply(503)
+    return callback ? wechatBack(wechatReturnPath(), 'failed') : reply(503)
   }
 }

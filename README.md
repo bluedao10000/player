@@ -1,18 +1,31 @@
-# Folio
+# Folio 时光
 
-Folio 是具体作品的解读搭子。读者可以从正在看的章节、一个角色或一幕戏发起对话，请 Agent 拆解伏笔和叙事结构、聊人物关系与剧情走向，或在明确标注的同人演绎中和角色对话。回答以已发布资料和读者选择的剧透范围为依据。
+中文追番读者在看完一集后，选一幕找角色说话，也可以切换到剧情问答，或押宝下一集。
 
-Folio Ops 定期发现新番和播出变化，编辑核对资料、试演角色并向两站发布。国内和海外各自管理读者账户、订单、会员及会话。已有站点的内容发布副本仍用于站内证据和历史关联，在完成切换验收前保留。底座和两站按需升级各自的 Agent 实例。
-
-| 子项目 | 职责 |
+| 目录 | 职责 |
 | --- | --- |
-| [folio-player](folio-player/README.md) | 国内站，以 App 为主。 |
-| [folio-global-reader](folio-global-reader/README.md) | 海外读者站，提供 H5、Reader API、Cloudflare Worker 与多语言内容。 |
-| [folio-knowledge](folio-knowledge/README.md) | 保存来源变化、分集草稿和修订，通过独立服务供两站读取。 |
-| [folio-agent](folio-agent/README.md) | 维护共享 Agent 代码与发行版本。 |
+| [folio-player](folio-player/README.md) | 中文网站、iOS、读者 API、会员与积分 |
+| [folio-knowledge](folio-knowledge/README.md) | 分集编目、排期、场景材料和发布 |
+| [folio-agent](folio-agent/README.md) | Go 角色对话和剧情问答，另提供设定卡制图工具 |
 
-每个子项目的 README 有独立构建与运行命令。首次联调从知识底座 README 的《潮汐邮局》示例开始。
+## 本地启动
 
-日常在改动的子项目执行本地检查。需要 GitHub 运行环境时，可手动触发 `folio-player.yml`（`application`、`gateway`、`all`）、`folio-global-reader.yml`，或 `folio-core.yml`（`agent`、`knowledge`、`all`）。
+使用 Go 1.25、Node 24.13+（24.x）、Python 3 和 PostgreSQL 17。
+按两个服务的 README 配好本地数据库、内容地址和令牌，先启动 Knowledge，再启动 Player。
+对话模型在 Player 的 Go 进程中运行。
 
-[重构架构图](folio-global-reader/docs/diagrams/story-refactor/index.html) · [Gemini Carbon 设计交接](folio-global-reader/docs/diagrams/story-refactor/gemini-carbon-prompt.md)
+```sh
+(cd folio-knowledge && docker compose up -d content)
+(cd folio-player && npm ci && docker compose up -d --wait postgres && npm run dev)
+```
+
+## 验证
+
+将 KNOWLEDGE_TEST_DATABASE_URL 指向允许创建临时 schema 的隔离 PostgreSQL 库。
+
+```sh
+(cd folio-agent && go -C go test ./... && npm ci && npm run check)
+(cd folio-knowledge && go -C database test ./... && go -C apps/api test -p=1 ./... && go -C apps/admin test -p=1 ./...)
+(cd folio-player && npm run check)
+python3 folio-player/tools/check_public_repository.py
+```

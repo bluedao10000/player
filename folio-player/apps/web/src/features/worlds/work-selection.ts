@@ -1,4 +1,4 @@
-import type { ChapterCard, SceneCard, SceneDetail, WorldCard, WorldOverview } from '@anime/shared/knowledge'
+import type { ChapterCard, SceneCard, WorldOverview } from '@anime/shared/knowledge'
 import { imageUrl } from '../../lib/images'
 import { readableChapters } from './work-chat-data'
 
@@ -30,12 +30,6 @@ export function workOpening(world: WorldOverview): WorkSelection {
   return chapter ? { chapter, scene } : {}
 }
 
-export function matchesWorkScene(work: WorldCard, chapter: ChapterCard | undefined, scene: SceneCard | undefined, detail?: SceneDetail) {
-  return Boolean(chapter && scene && detail?.work.slug === work.slug && detail.work.work_id === work.work_id &&
-    detail.work.revision === work.revision && detail.scene.slug === scene.slug &&
-    detail.scene.chapter_slug === chapter.slug && detail.chapter.slug === chapter.slug)
-}
-
 export function overviewHero(world: WorldOverview, opening = workOpening(world).scene) {
   const reference = world.work.hero_asset_key
   const image = imageUrl(reference)
@@ -43,4 +37,9 @@ export function overviewHero(world: WorldOverview, opening = workOpening(world).
   const firstChapter = readableChapters(world)[0]
   if (firstChapter?.image && imageUrl(firstChapter.image) === image) return reference
   if (!world.scenes.some(scene => scene !== opening && imageUrl(scene.image) === image)) return reference
+}
+
+export function workHook(world: WorldOverview) {
+  const premise = world.reader_intro?.premise?.trim() || world.work.intro?.trim() || ''
+  return premise.match(/^[^。！？\n]+[。！？]?/u)?.[0] || premise
 }

@@ -99,7 +99,7 @@ test('pack landing forwards only a valid UUID and keeps guest attribution until 
     const map = new Map()
     return { getItem: k => map.get(k) ?? null, setItem: (k, v) => map.set(k, v), removeItem: k => map.delete(k) }
   }
-  const location = { pathname: '/work/tidepost', search: '?utm_content=' + pack.toUpperCase() + '&prompt=private' }
+  const location = { pathname: '/work/sample', search: '?utm_content=' + pack.toUpperCase() + '&prompt=private' }
   const events = []
   for (const [key, value] of Object.entries({
     location, localStorage: storage(), sessionStorage: storage(), window: new EventTarget(),

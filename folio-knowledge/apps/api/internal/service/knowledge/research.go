@@ -2,20 +2,14 @@ package knowledge
 
 import (
 	"context"
-	"encoding/json"
-	"errors"
 	"fmt"
-	"net/http"
 	"net/url"
-	"os"
 	"strings"
 	"time"
 	"unicode/utf8"
 
 	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgxpool"
 
-	"anime-agent/api/internal/agentclient"
 	queries "anime-agent/api/internal/repository/queries/knowledge"
 )
 
@@ -41,11 +35,6 @@ type researchClaim struct {
 	Kind    string             `json:"kind"`
 	Text    string             `json:"text"`
 	Cites   []researchCitation `json:"cites"`
-}
-type researchResult struct {
-	Model     string             `json:"model"`
-	Documents []researchDocument `json:"documents"`
-	Claims    []researchClaim    `json:"claims"`
 }
 
 func validateDocuments(docs []researchDocument) error {
@@ -141,135 +130,6 @@ func validateEpisodeClaims(claims []researchClaim, docs []researchDocument, firs
 	return nil
 }
 
-func callResearch(ctx context.Context, target agentclient.Target, id agentclient.UUID, phase agentclient.Phase, catalog []byte) (researchResult, error) {
-	var out researchResult
-	res, err := agentclient.Do(ctx, target, agentclient.Research, agentclient.Args{ID: id, Phase: phase}, catalog)
-	if err != nil {
-		return out, err
-	}
-	defer res.Body.Close()
-	if res.StatusCode != http.StatusOK {
-		return out, agentclient.HTTPError(target, agentclient.Research, res.StatusCode)
-	}
-	err = agentclient.ReadJSON(res.Body, 256<<10, &out)
-	return out, err
-}
-
-// Each sweep owns a session advisory lock. A restarted worker resumes the same
-// phase/request ID. Model or source failures get at most three recorded attempts.
-func ResearchIfDue(ctx context.Context, db *pgxpool.Pool, target agentclient.Target, retryNow bool) error {
-	if !target.Configured() {
-		return nil
-	}
-	pc, err := db.Acquire(ctx)
-	if err != nil {
-		return err
-	}
-	conn := pc.Conn()
-	defer pc.Release()
-	var locked bool
-	if err = conn.QueryRow(ctx, queries.TryLockResearch).Scan(&locked); err != nil || !locked {
-		return err
-	}
-	defer conn.Exec(context.Background(), queries.UnlockResearch)
-	var topic string
-	var v int64
-	var attempt, policy, first, last int
-	var catalog []byte
-	err = conn.QueryRow(ctx, queries.NextResearchTopic, retryNow, os.Getenv("EPISODE_EXTERNAL_CAPTURE") == "true").Scan(&topic, &policy, &v, &attempt, &first, &last, &catalog)
-	if errors.Is(err, pgx.ErrNoRows) {
-		return nil
-	}
-	if err != nil {
-		return err
-	}
-	var id, phase string
-	var stored []byte
-	err = conn.QueryRow(ctx, queries.FindActiveRun, topic, v, policy).Scan(&id, &phase, &stored)
-	if errors.Is(err, pgx.ErrNoRows) {
-		phase = "collect"
-		err = pgx.BeginFunc(ctx, conn, func(tx pgx.Tx) error {
-			if e := tx.QueryRow(ctx, queries.StartResearch, topic, v, attempt+1, policy).Scan(&id); e != nil {
-				return e
-			}
-			return researchEvent(ctx, tx, id, "选题已锁定 · Pi 开始联网核对官方资料与分集指南")
-		})
-	}
-	if err != nil {
-		return err
-	}
-	fail := func(cause error) error {
-		if ctx.Err() != nil {
-			return ctx.Err()
-		}
-		e := pgx.BeginFunc(ctx, conn, func(tx pgx.Tx) error {
-			if _, e := tx.Exec(ctx, queries.FailResearch, id, target.Redact(cause.Error())); e != nil {
-				return e
-			}
-			return researchEvent(ctx, tx, id, target.Redact(cause.Error()))
-		})
-		return errors.Join(cause, e)
-	}
-	var selection struct{ Plan *episodeSpec }
-	if err = json.Unmarshal(catalog, &selection); err != nil {
-		return err
-	}
-	sourcePolicy, err := selection.Plan.evidence()
-	if err != nil {
-		return fail(err)
-	}
-	var docs []researchDocument
-	if phase == "collect" {
-		result, e := callResearch(ctx, target, agentclient.UUID(id), agentclient.Collect, catalog)
-		if e != nil {
-			return fail(e)
-		}
-		docs = result.Documents
-		if e = validateSourceDocuments(docs, first, last, selection.Plan); e != nil {
-			return fail(e)
-		}
-		err = pgx.BeginFunc(ctx, conn, func(tx pgx.Tx) error {
-			if _, e := tx.Exec(ctx, queries.SaveEvidence, id, result.Model, docs); e != nil {
-				return e
-			}
-			for _, d := range docs {
-				if e := researchEvent(ctx, tx, id, "取得快照 · "+target.Redact(d.Locator)); e != nil {
-					return e
-				}
-			}
-			return researchEvent(ctx, tx, id, "分集身份和快照指纹已核对 · Pi 开始串联动机、转折和后果")
-		})
-		if err != nil {
-			return err
-		}
-	} else if err = json.Unmarshal(stored, &docs); err != nil {
-		return fail(errors.New("无法读取已保存的分集来源"))
-	}
-	result, err := callResearch(ctx, target, agentclient.UUID(id), agentclient.Write, catalog)
-	if err != nil {
-		return fail(err)
-	}
-	if err = validateEpisodeClaims(result.Claims, docs, first, last, sourcePolicy); err != nil {
-		return fail(err)
-	}
-	return pgx.BeginFunc(ctx, conn, func(tx pgx.Tx) error {
-		if _, e := tx.Exec(ctx, queries.FinishResearch, id, result.Model, result.Claims); e != nil {
-			return e
-		}
-		if selection.Plan != nil {
-			if _, e := tx.Exec(ctx, queries.EnqueueEpisodeArt, topic); e != nil {
-				return e
-			}
-		}
-		if topic == "bebop-tv-1998-03" {
-			_, err := tx.Exec(ctx, queries.QueueBebopMedia)
-			if err != nil {
-				return err
-			}
-		}
-		return researchEvent(ctx, tx, id, fmt.Sprintf("%d 段导读逐段匹配到对应集的原文 · 可在 H5 样板预览", len(result.Claims)))
-	})
-}
 func researchEvent(ctx context.Context, tx pgx.Tx, id, message string) error {
 	_, err := tx.Exec(ctx, queries.RecordResearchEvent, id, message)
 	return err

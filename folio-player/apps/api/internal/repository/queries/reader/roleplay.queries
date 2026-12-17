@@ -6,7 +6,7 @@ WHERE reader_id=$1 AND work=$2 AND chapter=$3 AND id=$4
 SELECT EXISTS (SELECT FROM reader_episode_watches WHERE reader_id=$1 AND work=$2 AND chapter=$3)
 
 -- name: ListRoleplaySessions
-SELECT id::text,scene,publication_revision=$4 AND COALESCE(state->>'mode','') IN ('acting','checking','analysis') AS resumable
+SELECT id::text,scene,publication_revision=$4 AND state->>'mode'<>'ended' AS resumable
 FROM reader_roleplay_sessions
 WHERE reader_id=$1 AND work=$2 AND chapter=$3 ORDER BY updated_at DESC,id LIMIT 40
 

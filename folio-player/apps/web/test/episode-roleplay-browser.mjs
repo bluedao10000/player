@@ -1,8 +1,25 @@
 import assert from 'node:assert/strict'
+import { createServer as createHTTPServer } from 'node:http'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
 
+const workHref = '/work/test-serial'
+const overview = {
+  characters: [{ slug: 'yuki', name: '小雪', href: workHref + '/character/yuki' }],
+  storylines: [], scenes: [],
+  work: { href: workHref, slug: 'test-serial', title: '站台纪事', intro: '最后一趟车，谁还没来？', hero_asset_key: '/i/' + 'a'.repeat(64) },
+  chapters: ['one', 'two', 'three', 'four', 'five'].map((slug, index) => ({
+    slug, episode: index + 1, label: '第 ' + (index + 1) + ' 集', href: workHref + '/chapter/' + slug,
+    title: '不应显示的章节标题 ' + (index + 1), intro: '不应显示的剧情预告', image: '/i/' + 'b'.repeat(64),
+  })),
+}
+const upstream = createHTTPServer((request, response) => {
+  if (request.url !== '/api/v1/knowledge/worlds/test-serial') return response.writeHead(404).end()
+  response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(overview))
+})
+await new Promise(resolve => upstream.listen(0, '127.0.0.1', resolve))
+process.env.KNOWLEDGE_API_URL = 'http://127.0.0.1:' + upstream.address().port
 const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), server: { port: 0, ws: false } })
 const episode = '/work/test-serial/chapter/four'
 const query = '?roleplay=1&latestRevision=7&roleScene=station&roleCharacter=yuki#episode-roleplay'
@@ -27,38 +44,31 @@ try {
     await page.context().addInitScript(() => {
       Object.defineProperty(navigator, 'clipboard', { value: { writeText: async value => { window.copiedScene = value } } })
     })
-    await page.route('**/api/v1/knowledge/worlds/*', async route => {
-      const work = route.request().url().split('/').at(-1)
-      const workHref = '/work/' + work
-      await route.fulfill({ json: {
-        characters: [], storylines: [], scenes: [], work: { href: workHref, slug: work, title: '站台纪事', hero_asset_key: '/i/' + 'a'.repeat(64) },
-        chapters: Array.from({ length: 5 }, (_, offset) => ({
-          slug: ['one', 'two', 'three', 'four', 'five'][offset], episode: offset + 1,
-          href: workHref + '/chapter/' + ['one', 'two', 'three', 'four', 'five'][offset],
-          title: '不应显示的章节标题 ' + (offset + 1), intro: '不应显示的剧情预告', image: '/i/' + 'b'.repeat(64),
-        })),
-      } })
-    })
+    await page.route('**/*', route => new URL(route.request().url()).origin === base.origin ? route.continue() : route.abort())
     await page.route('**/reader-auth/**', async route => {
       const request = route.request()
       const path = new URL(request.url()).pathname.replace('/reader-auth/', '')
       const status = { ...current, revision: state.revision, episode: state.episode, status: state.airing }
       const catalog = { ...status, watched: state.watched, entries: state.watched ? [correct, other] : undefined,
         sessions: [...saved.values()].map(item => ({ id: item.id, scene: item.scene, resumable: true })),
-        editorial: state.watched ? { commentary: [{ text: '整集点评在限定链接里隐藏', sceneId: 'hall' }] } : undefined }
+        editorial: state.watched ? { predictions: [{ title: '赶上末班车' }, { title: '留在站台' }], commentary: [{ text: '整集点评在限定链接里隐藏', sceneId: 'hall' }] } : undefined }
       const method = request.method()
       const input = method === 'POST' ? request.postDataJSON() : undefined
       const json = (value, code = 200) => route.fulfill({ status: code, json: value })
       if (input && !path.startsWith('exploration/')) writes.push({ path, input })
       else reads.push(path)
       if (path === 'state') return json(state.actor)
+      if (path === 'activity') return json({ conversations: [
+        { kind: 'roleplay', work: 'test-serial', chapter: 'four' },
+        { kind: 'roleplay', work: 'other-work', chapter: 'two' },
+      ] })
       if (path === 'guest/session') {
         state.guestKnown = true
         return json(guest)
       }
       if (path.startsWith('exploration/')) return json({ sessionId: actor.id, work: 'test-serial', contextKind: 'chapter', chapter: 'four', turns: [] })
       if (!path.startsWith('roleplay/')) return json({})
-      if (path.endsWith('/status')) return state.statusCode === 200 ? json(status) : json({}, state.statusCode)
+      if (path.endsWith('/status')) return state.statusCode === 200 ? json({ ...status, characters: ['yuki'] }) : json({}, state.statusCode)
       if (!state.actor && !state.guestKnown) return json({}, 401)
       if (path.endsWith('/confirm')) {
         if (state.reviseAtConfirm) {
@@ -86,6 +96,7 @@ try {
         if (!record) return json({}, 404)
         if (!input) {
           if (state.resumeFailures-- > 0) return json({}, 503)
+          if (state.restoreMode) record.state.mode = state.restoreMode
           return json(record)
         }
         if (state.turnCode === 408) {
@@ -96,9 +107,18 @@ try {
         if (state.turnCode === 403) return json({ code: 'guest_trial_exhausted', error: '免费试聊已用完' }, 403)
         if (state.turnCode === 503) return json({ code: 'unavailable' }, 503)
         if (record.revision !== state.revision) return json({ code: 'revision_changed' }, 409)
+        if (input.action === 'reroll') {
+          assert.equal(input.targetId, record.state.turns.at(-1).id)
+          record.state.turns.at(-1).answer = '还想等一个人。'
+          record.rerollAvailable = false
+          return json(record)
+        }
+        assert.equal(input.action, 'speak')
+        record.rerollAvailable = true
         record.state.turns.push({ id: input.id, text: input.text, answer: '我来等一位朋友。', mode: 'acting' })
         return json(record)
       }
+      if (path.endsWith('/guess')) return json({ guess: input ?? null })
       if (path.endsWith('/reveal')) return json({ items: [] })
       return json(catalog)
     })
@@ -110,6 +130,23 @@ try {
   const choose = page => page.getByRole('button', { name: '找小雪聊聊' })
   const composer = page => page.getByRole('textbox', { name: '想对小雪说什么？' })
   const send = page => page.getByRole('button', { name: '发送' })
+
+  const overviewPage = await mock({ guestKnown: true, watched: true })
+  await overviewPage.go(workHref)
+  const cast = overviewPage.page.locator('.wo-cast a')
+  await cast.getByText('第 4 集 · 开聊').waitFor()
+  assert.equal(await cast.getAttribute('href'), episode + query.replace('&roleScene=station', ''))
+  await overviewPage.page.locator('.wo-history summary').click()
+  const history = overviewPage.page.locator('.wo-history nav')
+  const resume = history.getByRole('link', { name: /接着聊/ })
+  assert.equal(await resume.getAttribute('href'), episode + '?roleplay=1&continue=1#episode-roleplay')
+  assert.equal(await history.getByRole('link').count(), 2)
+  const rect = await history.boundingBox()
+  assert.ok(rect.x >= 0 && rect.x + rect.width <= 390)
+  await resume.click()
+  await choose(overviewPage.page).waitFor()
+  assert.deepEqual(overviewPage.writes, [])
+  await overviewPage.page.close()
 
   const precise = await mock({ actor, watched: true })
   await precise.go(episode + query)
@@ -127,21 +164,18 @@ try {
   await composer(precise.page).fill('我的草稿')
   await ideas.last().click()
   assert.equal(await composer(precise.page).inputValue(), '我的草稿')
-  await precise.page.getByRole('button', { name: '问 Folio' }).click()
+  await precise.page.getByRole('button', { name: '剧情问答' }).click()
   assert.equal(new URL(precise.page.url()).searchParams.get('discussion'), '1')
   await precise.page.locator('.scene-ask textarea').fill('问 Folio 的草稿')
   await precise.page.getByRole('button', { name: '和小雪聊' }).click()
   assert.equal(new URL(precise.page.url()).searchParams.has('discussion'), false)
-  await precise.page.getByRole('button', { name: '问 Folio' }).click()
+  await precise.page.getByRole('button', { name: '剧情问答' }).click()
   assert.equal(await precise.page.locator('.scene-ask textarea').inputValue(), '问 Folio 的草稿')
   await precise.page.getByRole('button', { name: '和小雪聊' }).click()
   assert.equal(await composer(precise.page).inputValue(), '我的草稿')
   await composer(precise.page).dispatchEvent('keydown', { key: 'Enter', isComposing: true })
   assert.deepEqual(precise.writes, [])
   assert.equal(await precise.page.getByRole('log').textContent(), '')
-  await precise.page.getByRole('button', { name: '本集回顾' }).click()
-  await precise.page.keyboard.press('Escape')
-  assert.equal(await precise.page.evaluate(() => document.activeElement.textContent), '本集回顾')
   await precise.page.getByRole('button', { name: '分享场景' }).click()
   await precise.page.getByRole('button', { name: '复制场景链接' }).click()
   assert.equal(await precise.page.evaluate(() => window.copiedScene), base.origin + episode + query)
@@ -153,10 +187,21 @@ try {
   await precise.page.getByText('我来等一位朋友。').waitFor()
   const sessionId = precise.writes[0].input.id
   assert.equal(precise.writes[1].path.split('/').at(-1), sessionId)
+  const reroll = precise.page.getByRole('button', { name: '换个回答' })
+  await reroll.click()
+  await precise.page.getByText('还想等一个人。').waitFor()
+  assert.equal(await reroll.count(), 0)
+  await composer(precise.page).fill('这是原作台词吗？')
+  await send(precise.page).click()
+  await precise.page.getByText('我来等一位朋友。').waitFor()
+  assert.equal(precise.writes.at(-1).input.action, 'speak')
+  assert.ok(await composer(precise.page).isEditable())
+  precise.state.restoreMode = 'analysis'
   await precise.page.reload()
   await precise.page.getByText('我来等一位朋友。').waitFor()
   assert.equal(await watch(precise.page).count(), 0)
-  assert.equal(precise.writes.length, 2)
+  assert.ok(await composer(precise.page).isEditable())
+  assert.equal(precise.writes.length, 4)
   assert.equal(await precise.page.getByRole('link', { name: '选择本集场景' }).getAttribute('href'), episode + '?roleplay=1#episode-roleplay')
   await precise.page.getByRole('button', { name: '开始新对话' }).click()
   await precise.page.getByRole('button', { name: '接着上次聊' }).click()
@@ -170,6 +215,26 @@ try {
   assert.equal(await choose(precise.page).count(), 0)
   assert.ok(await precise.page.getByRole('link', { name: '选择本集场景' }).isVisible())
   await precise.page.close()
+
+  const ordinaryPage = await mock({ actor: { ...actor, bookmarks: [] }, watched: true })
+  await ordinaryPage.go(episode)
+  await choose(ordinaryPage.page).waitFor()
+  const vote = ordinaryPage.page.getByRole('radio', { name: '留在站台' })
+  await vote.check()
+  await ordinaryPage.page.getByRole('textbox', { name: '留一句话（可选）' }).fill('有人还没到')
+  await ordinaryPage.page.getByRole('button', { name: '就押这个' }).click()
+  await ordinaryPage.page.getByText('已记下你的猜想').waitFor()
+  assert.deepEqual(ordinaryPage.writes.at(-1).input, { revision: 7, predictionIndex: 1, note: '有人还没到' })
+  await choose(ordinaryPage.page).click()
+  await composer(ordinaryPage.page).waitFor()
+  await ordinaryPage.page.close()
+
+  const archived = await mock({ statusCode: 404 })
+  await archived.go(episode)
+  await archived.page.locator('.exploration textarea').waitFor()
+  assert.equal(await watch(archived.page).count(), 0)
+  assert.deepEqual(archived.writes, [])
+  await archived.page.close()
 
   const interrupted = await mock({ actor, watched: true, turnCode: 408 })
   await interrupted.go(episode + query)
@@ -186,11 +251,11 @@ try {
   await interrupted.page.close()
 
   const original = await mock()
-  await original.go('/story/last-ferry' + query.replace('#', '&watched=1#'))
+  await original.go(episode + query.replace('#', '&watched=1#'))
   await watch(original.page).waitFor()
   const workLink = original.page.getByRole('link', { name: '查看作品 · 站台纪事' })
   await workLink.waitFor()
-  assert.equal(await workLink.getAttribute('href'), '/work/tidepost')
+  assert.equal(await workLink.getAttribute('href'), '/work/test-serial')
   assert.ok(await original.page.getByRole('heading', { name: '第 4 集 · 角色对话' }).isVisible())
   const prior = original.page.getByRole('navigation', { name: '此前各集' })
   assert.deepEqual(await prior.locator('strong').allTextContents(), ['第 3 集', '第 2 集', '第 1 集'])
@@ -206,7 +271,7 @@ try {
   await original.page.locator('.scene-options button').first().click()
   await send(original.page).click()
   await original.page.getByText('我来等一位朋友。').waitFor()
-  assert.ok(original.writes.some(item => item.path === 'roleplay/tidepost/last-ferry/sessions'))
+  assert.ok(original.writes.some(item => item.path === 'roleplay/test-serial/four/sessions'))
   await original.page.close()
 
   const returningGuest = await mock({ guestKnown: true, watched: true })
@@ -262,7 +327,7 @@ try {
   const offline = await mock({ statusCode: 503 })
   await offline.go(episode + query)
   await offline.page.getByText('暂时无法加载这集的角色对话。').waitFor()
-  assert.equal(await offline.page.getByRole('link', { name: '看本集' }).getAttribute('href'), episode)
+  assert.equal(await offline.page.getByRole('link', { name: '剧情问答' }).getAttribute('href'), episode + '?explore=1')
   offline.state.statusCode = 200
   await offline.page.getByRole('button', { name: '重试' }).click()
   await watch(offline.page).waitFor()
@@ -301,4 +366,5 @@ try {
 } finally {
   await browser?.close()
   await vite.close()
+  upstream.close()
 }

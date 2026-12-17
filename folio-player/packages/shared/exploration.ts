@@ -106,12 +106,12 @@ function mediaIdentityValid(value: unknown): value is MediaIdentity {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false
   const person = value as Partial<MediaIdentity>
   return nonEmptyString(person.slug) && nonEmptyString(person.name) && typeof person.href === 'string' &&
-    /^\/(?:work\/[a-z0-9-]+\/)?character\/[a-z0-9-]+$/.test(person.href) && person.href.endsWith('/' + person.slug) &&
+    /^\/work\/[a-z0-9-]+\/character\/[a-z0-9-]+$/.test(person.href) && person.href.endsWith('/' + person.slug) &&
     mediaArtValid(person.art) && person.art.sourceKind !== 'official_still'
 }
 
 function mediaSourceValid(value: unknown) {
-  return typeof value === 'string' && /^\/(?:work\/[a-z0-9-]+\/scene\/[a-z0-9-]+|(?:work\/[a-z0-9-]+\/chapter|story)\/[a-z0-9-]+#[a-zA-Z0-9_-]+)$/.test(value)
+  return typeof value === 'string' && /^\/(?:work\/[a-z0-9-]+\/scene\/[a-z0-9-]+|work\/[a-z0-9-]+\/chapter\/[a-z0-9-]+#[a-zA-Z0-9_-]+)$/.test(value)
 }
 
 export function isExplorationMedia(value: unknown): value is ExplorationMedia {
@@ -210,7 +210,6 @@ export type ExplorationStreamEvent =
   | { type: 'snapshot'; seq: string; turn: ExplorationTurn }
 
 export type ExplorationSession = ExplorationPosition & {
-  storyBranchesEnabled?: boolean
   work: string
   sessionId: string
   turns: ExplorationTurn[]
@@ -248,18 +247,11 @@ export function explorationRequestAllowed(path: string, post: boolean) {
   const turn = turnRoute.exec(path)
   if (turn) return !post && Boolean(explorationSessionId(turn[1]))
   const match = /^exploration\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/(interrupt|position|sessions))?$/.exec(path)
-  if (match) return post || !match[1] || match[1] === 'sessions'
-  const history = /^exploration\/[a-z0-9]+(?:-[a-z0-9]+)*\/branches\/([0-9a-f-]+)\/memories\/[\p{L}\p{N}._-]{1,96}\/history$/u.exec(path)
-  if (history) return !post && Boolean(explorationSessionId(history[1]))
-  const branch = /^exploration\/[a-z0-9]+(?:-[a-z0-9]+)*\/branches(?:\/([0-9a-f-]+)(?:\/(turns|compare|rollback|memories))?)?$/.exec(path)
-  if (!branch) return false
-  if (!branch[1]) return true
-  if (!explorationSessionId(branch[1])) return false
-  return post ? branch[2] === 'turns' || branch[2] === 'rollback' || branch[2] === 'memories' : branch[2] !== 'rollback'
+  return Boolean(match && (post || !match[1] || match[1] === 'sessions'))
 }
 
 export function explorationContentHref(href: string) {
-  const path = /^\/(work\/[a-z0-9-]+(?:\/(?:scene|chapter|character)\/[a-z0-9-]+)?|character\/[a-z0-9-]+|story\/[a-z0-9-]+)(#[a-zA-Z0-9_-]+)?$/.exec(href)
+  const path = /^\/(work\/[a-z0-9-]+(?:\/(?:scene|chapter|character)\/[a-z0-9-]+)?)(#[a-zA-Z0-9_-]+)?$/.exec(href)
   if (!path) return undefined
   return '/' + path[1] + '?explore=1' + (path[2] ?? '')
 }
@@ -283,20 +275,13 @@ export function explorationSessionUrl(path: string, sessionId: string | undefine
 export function explorationUpstream(path: string, requestUrl: string, origin: string) {
   const url = new URL('/api/v1/reader/' + path, origin)
   if (roleplayRequest(path, false) === 'status') {
-    for (const character of new URL(requestUrl).searchParams.getAll('character')) url.searchParams.append('character', character)
+    const params = new URL(requestUrl).searchParams
+    for (const key of ['character', 'characters']) {
+      for (const value of params.getAll(key)) url.searchParams.append(key, value)
+    }
   }
   if ((explorationRequestAllowed(path, true) || explorationRequestAllowed(path, false)) && !path.endsWith('/sessions')) {
     const params = new URL(requestUrl).searchParams
-    if (path.endsWith('/compare')) {
-      const other = explorationSessionId(params.get('other'))
-      if (other) url.searchParams.set('other', other)
-    }
-    if (path.endsWith('/memories')) {
-      for (const key of ['q', 'scope', 'subject']) {
-        const value = params.get(key)
-        if (value) url.searchParams.set(key, value)
-      }
-    }
     if (explorationTurnEventsPath(path)) {
       const after = params.get('after')
       if (isExplorationSequence(after)) url.searchParams.set('after', after)

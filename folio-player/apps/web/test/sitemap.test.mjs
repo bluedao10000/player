@@ -65,8 +65,9 @@ test('domestic sitemap and robots share the configured public origin in producti
   const upstream = t.mock.method(globalThis, 'fetch', async url => {
     assert.equal(new URL(url).pathname, '/api/v1/knowledge/sitemap-entries')
     return Response.json({ items: [
+      { href: '/story/sample', lastmod: null },
       { href: '/work/sample', lastmod: null },
-      { href: '/story/sample', lastmod: '2026-10-20T01:25:00Z' },
+      { href: '/work/sample/chapter/four', lastmod: '2026-10-20T01:25:00Z' },
       { href: 'https://wrong.example.test/work/sample', lastmod: null },
       { href: '/api/v1/knowledge/sitemap-entries', lastmod: null },
     ] })
@@ -83,7 +84,7 @@ test('domestic sitemap and robots share the configured public origin in producti
   const xml = await get.text()
   assert.deepEqual(
     [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]),
-    ['/', '/works', '/characters', '/stories', '/work/sample', '/story/sample']
+    ['/', '/works', '/characters', '/work/sample', '/work/sample/chapter/four']
       .map(path => 'https://content.example.test' + path),
   )
   assert.match(xml, /<lastmod>2026-10-20T01:25:00.000Z<\/lastmod>/)

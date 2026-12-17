@@ -59,14 +59,13 @@ func RegisterCompanionMedia(ctx context.Context, db *pgxpool.Pool, t CompanionMe
 	if t.Usage == "portrait" {
 		kind, slug, placement = "portrait", t.Target, "portrait"
 		if !planSlug.MatchString(slug) || t.Scene != "" || t.Block != "" || t.Chapter != "" && !planSlug.MatchString(t.Chapter) ||
-			(t.SourceHref != "/work/"+t.Work+"/character/"+slug && t.SourceHref != "/character/"+slug) {
+			t.SourceHref != "/work/"+t.Work+"/character/"+slug {
 			return errors.New("invalid portrait target or source")
 		}
 	} else if t.Usage != "scene" || !planSlug.MatchString(t.Chapter) || t.Scene != "" && !planSlug.MatchString(t.Scene) ||
 		!companionCoordinate.MatchString(t.Block) || t.Target != strings.Join([]string{t.Chapter, t.Scene, t.Block}, "/") ||
 		(t.SourceHref != "/work/"+t.Work+"/scene/"+t.Scene || t.Scene == "") &&
-			t.SourceHref != "/work/"+t.Work+"/chapter/"+t.Chapter+"#reading-"+t.Block &&
-			t.SourceHref != "/story/"+t.Chapter+"#reading-"+t.Block {
+			t.SourceHref != "/work/"+t.Work+"/chapter/"+t.Chapter+"#reading-"+t.Block {
 		return errors.New("invalid scene target or source")
 	}
 	if t.Reveals && t.Chapter == "" {

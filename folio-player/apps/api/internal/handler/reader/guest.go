@@ -10,15 +10,36 @@ import (
 	"strings"
 
 	q "anime-agent/api/internal/repository/queries/reader"
-	account "anime-agent/api/internal/service/reader"
 	"anime-agent/api/internal/service/readerquota"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 )
 
+func (s service) activeSession(c *gin.Context) (bool, error) {
+	token, ok := bearer(c)
+	if !ok {
+		return false, nil
+	}
+	var id string
+	err := s.db.QueryRow(c.Request.Context(), q.AuthenticateSession, tokenDigest(token)).Scan(&id)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return false, nil
+	}
+	return err == nil, err
+}
+
+func (s service) requireGuest(c *gin.Context) {
+	active, err := s.activeSession(c)
+	if err != nil {
+		unavailable(c)
+	} else if active {
+		fail(c, 409, "active_session")
+	}
+}
+
 func guestDigest(c *gin.Context) []byte {
 	token := c.GetHeader("X-Guest-Token")
-	if account.Global(c.Request.Context()) || len(token) != 64 || strings.ToLower(token) != token {
+	if len(token) != 64 || strings.ToLower(token) != token {
 		return nil
 	}
 	if _, err := hex.DecodeString(token); err != nil {
@@ -64,10 +85,6 @@ func guestIPHash(ctx context.Context, tx pgx.Tx, c *gin.Context) ([]byte, error)
 
 func (s service) guestSession(c *gin.Context) {
 	ctx := c.Request.Context()
-	if account.Global(ctx) {
-		c.AbortWithStatus(404)
-		return
-	}
 	if readerquota.GuestTrialTurns() == 0 {
 		guestFailure(c, readerquota.ErrGuestExhausted)
 		return

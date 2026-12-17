@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { chromium } from 'playwright'
+import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
 
 const { KNOWLEDGE_API_URL: api, FOLIO_TEST_READER_TOKEN: token, FOLIO_TEST_ASSET: asset, COMPANION_MEDIA_DRILL_DIR: dir } = process.env
@@ -15,7 +15,7 @@ try {
   const origin = 'http://127.0.0.1:' + vite.httpServer.address().port
   const artPath = '/reader-auth/companion-art/' + asset + '/thumbnail'
   const exposurePath = '/reader-auth/companion-exposure'
-  browser = await chromium.launch()
+  browser = await chromium.launch(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {})
   // Exercise the observer on an isolated API configured for test accounting.
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },

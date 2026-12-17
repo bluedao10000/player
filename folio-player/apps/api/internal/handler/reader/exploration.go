@@ -290,11 +290,7 @@ func (s service) respondExploreState(c *gin.Context, sessionID string) {
 	if turns == nil {
 		turns = []exploreTurn{}
 	}
-	response := gin.H{"work": work, "sessionId": session.ID, "chapter": session.Chapter, "scene": session.Scene, "contextKind": session.ContextKind, "turns": turns}
-	if !c.GetBool("guest") && creativeEnabled() {
-		response["storyBranchesEnabled"] = true
-	}
-	c.JSON(200, response)
+	c.JSON(200, gin.H{"work": work, "sessionId": session.ID, "chapter": session.Chapter, "scene": session.Scene, "contextKind": session.ContextKind, "turns": turns})
 }
 
 func (s service) submitTurn(c *gin.Context)          { s.writeExploration(c, true) }
@@ -419,7 +415,7 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 			}
 			var run string
 			err = tx.QueryRow(ctx, q.Exploration["Submit"], reader, work, session.ID, in.ID, in.Question, chapter, scene, version,
-				anchor, "go_v1", companion.PolicyVersion, in.AllowSpoilers, hash[:], chapter, scene, members, creditPeriod, setID, kind, responseLocale).Scan(&run)
+				anchor, companion.PolicyVersion, in.AllowSpoilers, hash[:], chapter, scene, members, creditPeriod, setID, kind, responseLocale).Scan(&run)
 			if errors.Is(err, pgx.ErrNoRows) {
 				return errTurnConflict
 			}

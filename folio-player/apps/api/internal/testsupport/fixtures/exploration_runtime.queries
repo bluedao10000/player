@@ -157,10 +157,6 @@ INSERT INTO scene_appearances(v,chapter,scene,person,evidence)
 SELECT v,'cb-chapter-1','cb-scene-1',person,'phase2-fixture' FROM appearance
 ON CONFLICT DO NOTHING
 
--- name: InsertStoryBranchSource
-INSERT INTO exploration_turns(reader_id,work,session_id,client_id,question,chapter,scene,version_id,status,answer,cards)
-VALUES($1,'tidepost',$2,$3,'来源','night-courier','',$4,'completed','读到了车票。',$5)
-
 -- name: RemoveCompanionPacksMigration
 ALTER TABLE exploration_turns DROP COLUMN pack_set_id, DROP COLUMN context_kind;
 ALTER TABLE exploration_sessions DROP COLUMN context_kind;
@@ -176,16 +172,6 @@ SELECT has_table_privilege('reader_app','companion_pack_sets','SELECT')
    AND has_column_privilege('reader_app','exploration_turns','pack_set_id','INSERT')
    AND NOT has_table_privilege('reader_app','companion_pack_sets','INSERT')
 WHERE EXISTS(SELECT FROM pg_roles WHERE rolname='reader_app')
-
--- name: SceneJobLease
-SELECT status,attempts,failures,extract(epoch from lease_until-now())::float8,coalesce(diagnostic->>'stage','')
-FROM story_scene_jobs WHERE id=$1
-
--- name: ExpireSceneJobLease
-UPDATE story_scene_jobs SET lease_until=now()-interval '1 second' WHERE id=$1
-
--- name: SceneJobDiagnostic
-SELECT diagnostic::text FROM story_scene_jobs WHERE id=$1
 
 -- name: ExploreRuntimeSubmissionCounts
 SELECT (SELECT count(*) FROM exploration_sessions WHERE reader_id=$1),
@@ -212,7 +198,7 @@ GRANT SELECT (reader_id,href,title,work,percent,anchor,excerpt,recorded_at),
  UPDATE (title,work,percent,anchor,excerpt,recorded_at) ON reader_positions TO reader_app;
 GRANT SELECT ON published_worlds,published_chapters,published_scenes,published_extensions,
  reader_sessions,reader_bookmarks,reader_wechat,reader_apple,reader_memberships,reader_identities,
- reader_credit_usage,story_scene_jobs,story_branches,exploration_sessions,exploration_calls TO reader_app;
+ reader_credit_usage,exploration_sessions,exploration_calls TO reader_app;
 GRANT UPDATE (id) ON reader_identities TO reader_app;
 GRANT UPDATE (last_used_at,chapter,scene) ON exploration_sessions TO reader_app;
 GRANT INSERT, UPDATE ON exploration_calls TO reader_app;

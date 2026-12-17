@@ -20,9 +20,9 @@ export function privacyPolicyResponse() {
 const webOnlyPaths = [
   '/', '/privacy-policy*', '/apple-app-site-association',
   '/.well-known/*', '/robots.txt', '/sitemap.xml', '/healthz',
-  ...['about', 'api', 'assets', 'art', 'character', 'characters', 'i', 'ios-account',
-    'ios-data', 'knowledge', 'login', 'me', 'play', 'reader-auth', 'shelf',
-    'stories', 'story', 'work', 'works'].flatMap(path => ['/' + path, '/' + path + '/*']),
+  ...['about', 'api', 'assets', 'art', 'characters', 'i', 'ios-account',
+    'ios-data', 'login', 'me', 'reader-auth', 'shelf',
+    'work', 'works'].flatMap(path => ['/' + path, '/' + path + '/*']),
 ]
 
 const sharedRoleplay = {

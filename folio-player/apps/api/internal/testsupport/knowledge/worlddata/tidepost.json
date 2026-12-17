@@ -12,8 +12,7 @@
       "slug": "mio",
       "name": "阿澪",
       "role": "白帆港的夜班邮差",
-      "portrait": "/art/mio.webp",
-      "href": "/character/mio"
+      "portrait": "/art/mio.webp"
     },
     {
       "slug": "captain",
@@ -45,7 +44,6 @@
       "name": "海风里的夜班邮差",
       "label": "角色手记",
       "intro": "在白帆港，每一封迷路的信，都有一位等它靠岸的邮差。",
-      "href": "/story/night-courier",
       "image": "/art/mio.webp",
       "cast": [
         "mio"
@@ -82,7 +80,6 @@
       "name": "末班渡船",
       "label": "短篇故事",
       "intro": "潮水退去之前，码头上还有最后一位乘客。",
-      "href": "/story/last-ferry",
       "image": "/art/ferry.webp",
       "cast": [
         "mio",
@@ -121,7 +118,6 @@
       "name": "没有地址的春天",
       "label": "角色手记",
       "intro": "一封搁了三年的信，在午后的分拣台上开出花来。",
-      "href": "/story/unsent-letter",
       "image": "/art/letter.webp",
       "cast": [
         "mio"
@@ -147,7 +143,6 @@
       "name": "灯塔熄灭的七分钟",
       "label": "剧情片段",
       "intro": "当光束消失，整座港口第一次听见了海的回音。",
-      "href": "/story/lighthouse",
       "image": "/art/light.webp",
       "cast": [
         "mio",

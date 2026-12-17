@@ -69,7 +69,7 @@ func TestReaderConsentSessionAndParagraphs(t *testing.T) {
 		t.Fatal("expected pending import")
 	}
 	id = state["id"].(string)
-	item := gin.H{"href": "/story/last-ferry", "title": "末班渡船", "work": "潮汐邮局", "anchor": "reading-3", "percent": 80, "recordedAt": 100}
+	item := gin.H{"href": "/work/tidepost/chapter/last-ferry", "title": "末班渡船", "work": "潮汐邮局", "anchor": "reading-3", "percent": 80, "recordedAt": 100}
 	imported := gin.H{"choice": "merge", "bookmarks": []any{item, item}, "positions": []any{item}}
 	call("POST", "merge", imported, 204)
 	item["anchor"] = "reading-2"
@@ -79,7 +79,7 @@ func TestReaderConsentSessionAndParagraphs(t *testing.T) {
 	item["anchor"] = "reading-1"
 	item["recordedAt"] = 90
 	call("POST", "progress", item, 204)
-	item["href"] = "/story/night-courier"
+	item["href"] = "/work/tidepost/chapter/night-courier"
 	call("POST", "merge", imported, 204)
 	state = call("GET", "state", nil, 200)
 	saved := state["bookmarks"].([]any)
@@ -95,7 +95,7 @@ func TestReaderConsentSessionAndParagraphs(t *testing.T) {
 	secondSaved := second["bookmarks"].([]any)
 	secondPositions := second["positions"].([]any)
 	if token == firstToken || second["id"] != id || len(secondSaved) != 1 || len(secondPositions) != 1 ||
-		secondSaved[0].(map[string]any)["href"] != "/story/last-ferry" ||
+		secondSaved[0].(map[string]any)["href"] != "/work/tidepost/chapter/last-ferry" ||
 		secondPositions[0].(map[string]any)["anchor"] != "reading-2" {
 		t.Fatal("second session did not restore the saved chapter and latest paragraph")
 	}

@@ -1,31 +1,4 @@
 // Public knowledge client used by the reader apps.
-export type WorkSummary = {
-  id: string
-  canonical_title: string
-  world_href?: string | null
-  cover_image?: string | null
-  original_title: string | null
-  type: string
-  episodes: number | null
-  status: string | null
-  season_year: number | null
-}
-export type WorkPage = { items: WorkSummary[]; next_cursor: string | null }
-export type WorkDetail = WorkSummary & {
-  titles: { lang: string; title: string }[]
-  tags: string[]
-  studios: string[]
-  producers: string[]
-  broadcasts: Record<string, unknown>[]
-  relations: { url: string; related_work_id: string | null }[]
-  sources: { provider: string; external_id: string; url: string }[]
-  provenance: {
-    source: string
-    repository: string
-    version: string
-    license: string | { name: string; url: string } | null
-  }[]
-}
 export class KnowledgeError extends Error {
   status: number
   constructor(status: number) {
@@ -44,16 +17,6 @@ async function request<T>(path: string): Promise<T> {
   })
   if (!response.ok) throw new KnowledgeError(response.status)
   return (await response.json()) as T
-}
-export function searchWorks(q: string, after = '', limit = 20) {
-  return request<WorkPage>(
-    'works?' + new URLSearchParams({ q, after, limit: String(limit) }),
-  )
-}
-export function getWork(id: string) {
-  if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id))
-    throw new KnowledgeError(400)
-  return request<WorkDetail>('works/' + encodeURIComponent(id))
 }
 
 export type WorldCard = {
@@ -79,9 +42,7 @@ export type CharacterCard = {
   href: string
 }
 export type ChapterCard = {
-  edition_hook?: string
   edition_question?: string
-  edition_variant?: string
   companion_topics?: string[]
   slug: string
   title: string
@@ -130,7 +91,6 @@ export type WorldOverview = {
     chapters: ChapterCard[]
   }[]
 }
-export type HomeWorld = WorldCard & { scene_previews: SceneCard[] }
 export type CharacterDetail = {
   intro: string | null
   scene_previews: SceneCard[]
@@ -186,8 +146,6 @@ function worldKey(key: string) {
 export type DiscoveryWork = WorldCard & { chapters: ChapterCard[]; characters: CharacterCard[]; scene: SceneCard | null }
 export const sitemapEntries = () => request<{ items: { href: string; lastmod: string | null }[] }>('sitemap-entries')
 export const discoveryCatalog = () => request<{ items: DiscoveryWork[] }>('discovery')
-export const homeWorlds = () =>
-  request<{ items: HomeWorld[] }>('worlds?placement=home')
 export const getWorld = (work: string) =>
   request<WorldOverview>('worlds/' + worldKey(work))
 export const worldCharacter = (work: string, slug: string) =>

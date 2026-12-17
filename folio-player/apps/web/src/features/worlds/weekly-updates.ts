@@ -19,9 +19,8 @@ export function episodeKey(item: Pick<WeeklyUpdate, 'work' | 'chapter'>) {
   return item.work + '/' + item.chapter
 }
 
-export function weeklyChapterHref(item: WeeklyUpdate, locale?: string, resume = false) {
-  const path = locale ? '/' + locale + '/anime/' : '/work/'
-  return path + item.work + '/chapter/' + item.chapter + '?roleplay=1' + (resume ? '&continue=1' : '') + '#episode-roleplay'
+export function weeklyChapterHref(item: WeeklyUpdate, resume = false) {
+  return '/work/' + item.work + '/chapter/' + item.chapter + '?roleplay=1' + (resume ? '&continue=1' : '') + '#episode-roleplay'
 }
 
 function parseUpdates(input: unknown): WeeklyUpdate[] | null {
@@ -49,11 +48,11 @@ export function parseWeeklyUpdate(item: unknown): WeeklyUpdate | undefined {
   return { work, chapter, workName, episode, status, airedAt }
 }
 
-export async function weeklyUpdates(region: 'cn' | 'global', origin?: string) {
+export async function weeklyUpdates() {
   try {
-    const base = typeof window === 'undefined' ? origin ?? serverKnowledgeApiUrl() : window.location.origin
+    const base = typeof window === 'undefined' ? serverKnowledgeApiUrl() : window.location.origin
     const url = new URL(weeklyUpdatesPath, base)
-    url.searchParams.set('region', region)
+    url.searchParams.set('region', 'cn')
     const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(2500) })
     if (!response.ok) {
       await response.body?.cancel()
@@ -78,9 +77,9 @@ export function weeklyRows(updates: WeeklyUpdate[], follows?: Set<string>, progr
   return [...toWatch, ...continueChat, ...finished, ...toAir, ...updates.filter(item => !follows.has(item.work))].slice(0, weeklyLimit)
 }
 
-export function weeklyLocalTime(airedAt: string | undefined, locale: string, timeZone?: string) {
+export function weeklyLocalTime(airedAt: string | undefined, timeZone?: string) {
   if (!airedAt) return ''
-  return new Intl.DateTimeFormat(locale, {
+  return new Intl.DateTimeFormat('zh-CN', {
     month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone,
   }).format(new Date(airedAt))
 }

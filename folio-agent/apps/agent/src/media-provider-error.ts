@@ -72,9 +72,7 @@ export function mediaProviderFailure(
         )?.[0]
       : undefined
   const paths = [
-    '/images/edits',
     '/images/generations',
-    '/chat/completions',
     '/responses',
   ]
   const target = new URL(url)

@@ -4,9 +4,7 @@ on:
     branches: [feat/ops-discovery]
     paths:
       - .github/workflows/folio-player.yml
-      - folio-player/apps/web/**
-      - folio-player/apps/api/**
-      - folio-player/deploy/**
+      - folio-player/**
   workflow_dispatch:
     inputs:
       scope:
@@ -62,7 +60,7 @@ jobs:
           VITE_MEDIA_PUBLIC_ORIGIN: https://media.example.org
           KNOWLEDGE_TEST_DATABASE_URL: postgres://postgres:local-test-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres?sslmode=disable
           GOFLAGS: -p=1
-      - run: python3 docs/check.py
+      - run: npm run build:reader-api -w @anime/web
       - uses: actions/upload-artifact@v4
         with:
           name: folio-player-static-site

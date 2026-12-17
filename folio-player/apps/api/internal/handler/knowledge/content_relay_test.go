@@ -15,7 +15,7 @@ func TestRelayPublishedWorkWithoutReaderCredentials(t *testing.T) {
 		body, err := io.ReadAll(r.Body)
 		if r.URL.Path != "/api/v1/knowledge/worlds" || r.URL.RawQuery != "placement=home" ||
 			r.Header.Get("If-None-Match") != `"old"` || r.Header.Get("Cookie") != "" ||
-			r.Header.Get("Authorization") != "" || r.Header.Get("X-Global-Relay-Secret") != "" || len(body) != 0 || err != nil {
+			r.Header.Get("Authorization") != "" || r.Header.Get("X-Guest-Token") != "" || len(body) != 0 || err != nil {
 			t.Errorf("unexpected content request: %s", r.URL)
 			w.WriteHeader(http.StatusBadRequest)
 			return
@@ -30,7 +30,7 @@ func TestRelayPublishedWorkWithoutReaderCredentials(t *testing.T) {
 	req := httptest.NewRequest("GET", "/api/v1/knowledge/worlds?placement=home", strings.NewReader("private"))
 	req.Header.Set("Cookie", "session=private")
 	req.Header.Set("Authorization", "Bearer private")
-	req.Header.Set("X-Global-Relay-Secret", "private")
+	req.Header.Set("X-Guest-Token", "private")
 	req.Header.Set("If-None-Match", `"old"`)
 	res := httptest.NewRecorder()
 	router.ServeHTTP(res, req)

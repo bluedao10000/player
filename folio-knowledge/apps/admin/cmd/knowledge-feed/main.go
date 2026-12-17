@@ -19,7 +19,7 @@ func run() error {
 		return errors.New("expected export, withdraw, or import")
 	}
 	flags := flag.NewFlagSet(os.Args[1], flag.ContinueOnError)
-	market := flags.String("market", "", "target subscription: cn or global")
+	market := flags.String("market", "cn", "target subscription: cn")
 	work := flags.String("work", "", "published work slug")
 	dir := flags.String("dir", "", "trusted channel directory")
 	watch := flags.Bool("watch", false, "continue checking for new releases")

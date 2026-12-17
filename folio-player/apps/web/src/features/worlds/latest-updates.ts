@@ -34,8 +34,7 @@ function parseLatestUpdates(input: unknown): LatestUpdate[] | null {
       !('revision' in item) || typeof item.revision !== 'number' || !Number.isSafeInteger(item.revision) || item.revision < 1 ||
       !('availableAt' in item) || typeof item.availableAt !== 'string' || !Number.isFinite(Date.parse(item.availableAt)) ||
       Date.parse(item.availableAt) < Date.parse(episode.airedAt) || !('href' in item) ||
-      item.href !== `/work/${episode.work}/chapter/${episode.chapter}` &&
-        (episode.work !== 'tidepost' || item.href !== `/story/${episode.chapter}`)) continue
+      item.href !== `/work/${episode.work}/chapter/${episode.chapter}`) continue
     const image = 'image' in item && typeof item.image === 'string' && publicCover.test(item.image) ? item.image : undefined
     const hook = 'hook' in item ? publicEpisodeHook(item.hook) : undefined
     updates.set(episode.work, {

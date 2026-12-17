@@ -57,8 +57,8 @@ func TestWeeklyOriginalPilotSources(t *testing.T) {
 						t.Fatal(err)
 					}
 					if draft.Reading == nil || len(draft.Reading.Paragraphs) != 2 || draft.Episode != index ||
-						len(draft.Scenes) != 2 || len(draft.Regions) != 2 {
-						t.Fatal("pilot draft requires two paragraphs and two scenes for both markets")
+						len(draft.Scenes) != 2 || len(draft.Regions) != 1 || draft.Regions["cn"].IsZero() {
+						t.Fatal("pilot draft requires two paragraphs and two scenes for cn")
 					}
 					episode := transcript.Episodes[chapter]
 					for _, scene := range p.Scenes {

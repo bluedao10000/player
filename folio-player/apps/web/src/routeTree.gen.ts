@@ -17,16 +17,10 @@ import { Route as MeRouteImport } from './routes/me'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ShelfRouteImport } from './routes/shelf'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as StoriesRouteImport } from './routes/stories'
 import { Route as WorksRouteImport } from './routes/works'
-import { Route as CharacterMioRouteImport } from './routes/character.mio'
 import { Route as IosAccountSplatRouteImport } from './routes/ios-account.$'
 import { Route as IosDataSplatRouteImport } from './routes/ios-data.$'
-import { Route as KnowledgeIndexRouteImport } from './routes/knowledge.index'
-import { Route as KnowledgeIdRouteImport } from './routes/knowledge.$id'
-import { Route as PlaySlugRouteImport } from './routes/play.$slug'
 import { Route as ReaderAuthSplatRouteImport } from './routes/reader-auth.$'
-import { Route as StorySlugRouteImport } from './routes/story.$slug'
 import { Route as WorkWorkIndexRouteImport } from './routes/work.$work.index'
 import { Route as ApiBillingAlipayNotifyRouteImport } from './routes/api.billing.alipay.notify'
 import { Route as WorkWorkKindSlugRouteImport } from './routes/work.$work.$kind.$slug'
@@ -71,19 +65,9 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StoriesRoute = StoriesRouteImport.update({
-  id: '/stories',
-  path: '/stories',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const WorksRoute = WorksRouteImport.update({
   id: '/works',
   path: '/works',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CharacterMioRoute = CharacterMioRouteImport.update({
-  id: '/character/mio',
-  path: '/character/mio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IosAccountSplatRoute = IosAccountSplatRouteImport.update({
@@ -96,29 +80,9 @@ const IosDataSplatRoute = IosDataSplatRouteImport.update({
   path: '/ios-data/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const KnowledgeIndexRoute = KnowledgeIndexRouteImport.update({
-  id: '/knowledge/',
-  path: '/knowledge/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const KnowledgeIdRoute = KnowledgeIdRouteImport.update({
-  id: '/knowledge/$id',
-  path: '/knowledge/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlaySlugRoute = PlaySlugRouteImport.update({
-  id: '/play/$slug',
-  path: '/play/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ReaderAuthSplatRoute = ReaderAuthSplatRouteImport.update({
   id: '/reader-auth/$',
   path: '/reader-auth/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StorySlugRoute = StorySlugRouteImport.update({
-  id: '/story/$slug',
-  path: '/story/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkWorkIndexRoute = WorkWorkIndexRouteImport.update({
@@ -146,16 +110,10 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/shelf': typeof ShelfRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/stories': typeof StoriesRoute
   '/works': typeof WorksRoute
-  '/character/mio': typeof CharacterMioRoute
   '/ios-account/$': typeof IosAccountSplatRoute
   '/ios-data/$': typeof IosDataSplatRoute
-  '/knowledge/$id': typeof KnowledgeIdRoute
-  '/play/$slug': typeof PlaySlugRoute
   '/reader-auth/$': typeof ReaderAuthSplatRoute
-  '/story/$slug': typeof StorySlugRoute
-  '/knowledge/': typeof KnowledgeIndexRoute
   '/work/$work/': typeof WorkWorkIndexRoute
   '/api/billing/alipay/notify': typeof ApiBillingAlipayNotifyRoute
   '/work/$work/$kind/$slug': typeof WorkWorkKindSlugRoute
@@ -169,16 +127,10 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/shelf': typeof ShelfRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/stories': typeof StoriesRoute
   '/works': typeof WorksRoute
-  '/character/mio': typeof CharacterMioRoute
   '/ios-account/$': typeof IosAccountSplatRoute
   '/ios-data/$': typeof IosDataSplatRoute
-  '/knowledge/$id': typeof KnowledgeIdRoute
-  '/play/$slug': typeof PlaySlugRoute
   '/reader-auth/$': typeof ReaderAuthSplatRoute
-  '/story/$slug': typeof StorySlugRoute
-  '/knowledge': typeof KnowledgeIndexRoute
   '/work/$work': typeof WorkWorkIndexRoute
   '/api/billing/alipay/notify': typeof ApiBillingAlipayNotifyRoute
   '/work/$work/$kind/$slug': typeof WorkWorkKindSlugRoute
@@ -193,16 +145,10 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/shelf': typeof ShelfRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/stories': typeof StoriesRoute
   '/works': typeof WorksRoute
-  '/character/mio': typeof CharacterMioRoute
   '/ios-account/$': typeof IosAccountSplatRoute
   '/ios-data/$': typeof IosDataSplatRoute
-  '/knowledge/$id': typeof KnowledgeIdRoute
-  '/play/$slug': typeof PlaySlugRoute
   '/reader-auth/$': typeof ReaderAuthSplatRoute
-  '/story/$slug': typeof StorySlugRoute
-  '/knowledge/': typeof KnowledgeIndexRoute
   '/work/$work/': typeof WorkWorkIndexRoute
   '/api/billing/alipay/notify': typeof ApiBillingAlipayNotifyRoute
   '/work/$work/$kind/$slug': typeof WorkWorkKindSlugRoute
@@ -218,16 +164,10 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/shelf'
     | '/sitemap.xml'
-    | '/stories'
     | '/works'
-    | '/character/mio'
     | '/ios-account/$'
     | '/ios-data/$'
-    | '/knowledge/$id'
-    | '/play/$slug'
     | '/reader-auth/$'
-    | '/story/$slug'
-    | '/knowledge/'
     | '/work/$work/'
     | '/api/billing/alipay/notify'
     | '/work/$work/$kind/$slug'
@@ -241,16 +181,10 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/shelf'
     | '/sitemap.xml'
-    | '/stories'
     | '/works'
-    | '/character/mio'
     | '/ios-account/$'
     | '/ios-data/$'
-    | '/knowledge/$id'
-    | '/play/$slug'
     | '/reader-auth/$'
-    | '/story/$slug'
-    | '/knowledge'
     | '/work/$work'
     | '/api/billing/alipay/notify'
     | '/work/$work/$kind/$slug'
@@ -264,16 +198,10 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/shelf'
     | '/sitemap.xml'
-    | '/stories'
     | '/works'
-    | '/character/mio'
     | '/ios-account/$'
     | '/ios-data/$'
-    | '/knowledge/$id'
-    | '/play/$slug'
     | '/reader-auth/$'
-    | '/story/$slug'
-    | '/knowledge/'
     | '/work/$work/'
     | '/api/billing/alipay/notify'
     | '/work/$work/$kind/$slug'
@@ -288,16 +216,10 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   ShelfRoute: typeof ShelfRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  StoriesRoute: typeof StoriesRoute
   WorksRoute: typeof WorksRoute
-  CharacterMioRoute: typeof CharacterMioRoute
   IosAccountSplatRoute: typeof IosAccountSplatRoute
   IosDataSplatRoute: typeof IosDataSplatRoute
-  KnowledgeIdRoute: typeof KnowledgeIdRoute
-  PlaySlugRoute: typeof PlaySlugRoute
   ReaderAuthSplatRoute: typeof ReaderAuthSplatRoute
-  StorySlugRoute: typeof StorySlugRoute
-  KnowledgeIndexRoute: typeof KnowledgeIndexRoute
   WorkWorkIndexRoute: typeof WorkWorkIndexRoute
   ApiBillingAlipayNotifyRoute: typeof ApiBillingAlipayNotifyRoute
   WorkWorkKindSlugRoute: typeof WorkWorkKindSlugRoute
@@ -361,25 +283,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/stories': {
-      id: '/stories'
-      path: '/stories'
-      fullPath: '/stories'
-      preLoaderRoute: typeof StoriesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/works': {
       id: '/works'
       path: '/works'
       fullPath: '/works'
       preLoaderRoute: typeof WorksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/character/mio': {
-      id: '/character/mio'
-      path: '/character/mio'
-      fullPath: '/character/mio'
-      preLoaderRoute: typeof CharacterMioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ios-account/$': {
@@ -396,39 +304,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IosDataSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/knowledge/': {
-      id: '/knowledge/'
-      path: '/knowledge'
-      fullPath: '/knowledge/'
-      preLoaderRoute: typeof KnowledgeIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/knowledge/$id': {
-      id: '/knowledge/$id'
-      path: '/knowledge/$id'
-      fullPath: '/knowledge/$id'
-      preLoaderRoute: typeof KnowledgeIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/play/$slug': {
-      id: '/play/$slug'
-      path: '/play/$slug'
-      fullPath: '/play/$slug'
-      preLoaderRoute: typeof PlaySlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/reader-auth/$': {
       id: '/reader-auth/$'
       path: '/reader-auth/$'
       fullPath: '/reader-auth/$'
       preLoaderRoute: typeof ReaderAuthSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/story/$slug': {
-      id: '/story/$slug'
-      path: '/story/$slug'
-      fullPath: '/story/$slug'
-      preLoaderRoute: typeof StorySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work/$work/': {
@@ -464,16 +344,10 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   ShelfRoute: ShelfRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  StoriesRoute: StoriesRoute,
   WorksRoute: WorksRoute,
-  CharacterMioRoute: CharacterMioRoute,
   IosAccountSplatRoute: IosAccountSplatRoute,
   IosDataSplatRoute: IosDataSplatRoute,
-  KnowledgeIdRoute: KnowledgeIdRoute,
-  PlaySlugRoute: PlaySlugRoute,
   ReaderAuthSplatRoute: ReaderAuthSplatRoute,
-  StorySlugRoute: StorySlugRoute,
-  KnowledgeIndexRoute: KnowledgeIndexRoute,
   WorkWorkIndexRoute: WorkWorkIndexRoute,
   ApiBillingAlipayNotifyRoute: ApiBillingAlipayNotifyRoute,
   WorkWorkKindSlugRoute: WorkWorkKindSlugRoute,

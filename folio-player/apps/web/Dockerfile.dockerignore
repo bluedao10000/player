@@ -13,6 +13,3 @@
 **/.output
 **/.tanstack
 **/.env*
-
-!vendor/
-!vendor/*.tgz

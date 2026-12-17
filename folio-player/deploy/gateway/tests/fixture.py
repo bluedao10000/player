@@ -6,46 +6,47 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
 world = {
-    "slug": "tidepost",
-    "title": "白帆港",
-    "edition_label": "原创",
+    "slug": "harbor-frequency",
+    "title": "海港频率",
+    "edition_label": "电视动画",
     "intro": "业务节点读者数据",
-    "origin": "original",
-    "href": "/work/tidepost",
-    "hero_asset_key": "/art/night-post.webp",
+    "origin": "external",
+    "href": "/work/harbor-frequency",
+    "hero_asset_key": "/brand/folio-square.png",
 }
 chapter = {
-    "slug": "night-courier", "title": "夜班信使", "label": "第一章",
-    "intro": "白帆港的夜晚", "image": "/art/night-post.webp", "href": "/story/night-courier",
+    "slug": "episode-1", "title": "夜间信号", "label": "第 1 集",
+    "intro": "灯塔收到了信号", "image": "/brand/folio-square.png", "href": "/work/harbor-frequency/chapter/episode-1",
 }
 
 
 # Four works exercise both featured and strip layouts plus the chapter/scene sections.
-pre_sized = "/i/1d9f12ff9797c51e70f40931b000303efc1bbd8fe1ef01101b6c7403f5869829?format=webp&w=320"
+pre_sized = "/i/e8740225d7555bd047e084790d30f1754c669987a2ae17e6b628637348e21f90?format=webp&w=320"
 discovery = [
     {**world, "characters": [], "chapters": [chapter], "scene": None},
-    {**world, "slug": "fixture-lead", "title": "测试精选", "edition_label": "2026", "origin": "external",
-     "href": "/work/fixture-lead", "chapters": [{**chapter, "image": pre_sized}], "scene": None,
+    {**world, "hero_asset_key": "/brand/folio-plane.png", "slug": "fixture-lead", "title": "测试精选", "edition_label": "2026", "origin": "external",
+     "href": "/work/fixture-lead", "chapters": [chapter], "scene": None,
      "characters": [{"name": "测试角色", "role": "主角", "href": "/work/fixture-lead/character/test",
-                     "portrait": world["hero_asset_key"]}]},
-    {**world, "slug": "fixture-classic", "title": "测试经典", "edition_label": "2019", "origin": "external",
+                     "portrait": "/brand/apple-touch-icon.png"}]},
+    {**world, "hero_asset_key": "/brand/Folio时光.png", "slug": "fixture-classic", "title": "测试经典", "edition_label": "2019", "origin": "external",
      "href": "/work/fixture-classic", "characters": [], "chapters": [],
      "scene": {"title": "测试片段", "place": "港口", "href": "/work/fixture-classic/scene/test",
-               "image": world["hero_asset_key"]}},
+               "image": "/brand/apple-touch-icon.png"}},
     {**world, "slug": "fixture-tile", "title": "测试卡片", "edition_label": "2025", "origin": "external",
-     "href": "/work/fixture-tile", "characters": [], "chapters": [chapter], "scene": None},
+     "href": "/work/fixture-tile", "characters": [{"name": "配角", "role": "邻居",
+        "href": "/work/fixture-tile/character/neighbour", "portrait": pre_sized}], "chapters": [chapter], "scene": None},
 ]
 
 
-stream_path = "/api/v1/reader/exploration/tidepost/turns/"
+stream_path = "/api/v1/reader/exploration/harbor-frequency/turns/"
 stream_turn = "00000000-0000-4000-8000-000000000001"
 stream_session = "00000000-0000-4000-8000-000000000002"
 
 progress_follows = "/api/v1/reader/weekly-follows"
-progress_guess = "/api/v1/reader/roleplay/tidepost/night-courier/guess"
-progress_reveal = "/api/v1/reader/roleplay/tidepost/night-courier/reveal"
+progress_guess = "/api/v1/reader/roleplay/harbor-frequency/episode-1/guess"
+progress_reveal = "/api/v1/reader/roleplay/harbor-frequency/episode-1/reveal"
 progress_paths = {
-    progress_follows: {"works": ["tidepost"]},
+    progress_follows: {"works": ["harbor-frequency"]},
     progress_guess: {"guess": {"revision": 1, "predictionIndex": 0}, "closed": False},
     progress_reveal: {"items": []},
 }
@@ -88,7 +89,7 @@ class Service(BaseHTTPRequestHandler):
             return self.reply(409, b'{"code":"fixture_wrong_reader"}')
         value = progress_paths[path].copy()
         if body is not None:
-            expected = {"work": "tidepost", "following": True} if path == progress_follows else value["guess"]
+            expected = {"work": "harbor-frequency", "following": True} if path == progress_follows else value["guess"]
             if json.loads(body) != expected:
                 return self.reply(400, b'{"code":"fixture_body"}')
             value.pop("closed", None)
@@ -105,27 +106,14 @@ class Service(BaseHTTPRequestHandler):
             return self.explore_events(match[1], url.query)
         if path == "/api/v1/knowledge/discovery":
             data = {"items": discovery}
-        elif path == "/api/v1/knowledge/worlds/tidepost/chapters/night-courier":
+        elif path == "/api/v1/knowledge/worlds/harbor-frequency/chapters/episode-1":
             data = {
                 "work": world, "chapter": chapter,
                 "blocks": [{"key": "first", "text": "测试章节正文", "anchors": ["passage-unstamped-letter"]}],
                 "scenes": [], "chapter_cast": [],
             }
-        elif path == "/api/v1/knowledge/worlds/tidepost/chapters/legacy":
-            data = {
-                "work": world, "chapter": {**chapter, "slug": "legacy", "href": "/work/tidepost/chapter/legacy"},
-                "research": {"paragraphs": [{"text": "旧版导读正文"}]},
-                "blocks": [{"key": "pier", "text": "码头的场景", "anchors": ["passage-pier", "old-pier"]}],
-                "scenes": [], "attribution": [],
-            }
-        elif path == "/api/v1/knowledge/worlds/tidepost/scenes/unstamped-letter":
-            data = {
-                "work": world, "chapter": chapter, "scene": {"href": "/work/tidepost/scene/unstamped-letter", "title": "邮局的灯", "place": "邮局", "text": "回到章节"},
-                "scene_cast": [], "attribution": [],
-                "return_to": {"href": "/story/night-courier#passage-unstamped-letter"},
-            }
-        elif path == "/api/v1/knowledge/worlds/tidepost":
-            data = {"work": world, "storylines": [], "characters": [], "scenes": []}
+        elif path == "/api/v1/knowledge/worlds/harbor-frequency":
+            data = {"work": world, "chapters": [chapter], "storylines": [], "characters": [], "scenes": []}
         elif path in ("/api/v1/knowledge/weekly-updates", "/api/v1/knowledge/latest-updates"):
             data = {"items": []}
         elif path == "/api/v1/knowledge/sitemap-entries":

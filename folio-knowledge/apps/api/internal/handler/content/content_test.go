@@ -16,7 +16,7 @@ import (
 func TestSharedPublishedContent(t *testing.T) {
 	db := testsupport.Database(t)
 	ctx := context.Background()
-	if err := knowledge.Sweep(ctx, db, "tidepost-original", true, false); err != nil {
+	if err := (knowledge.Catalog{Files: testsupport.WorldFiles}).Sweep(ctx, db, "tidepost-original", true, false); err != nil {
 		t.Fatal(err)
 	}
 	srv := httptest.NewServer(content.Handler(db, ""))
@@ -53,7 +53,7 @@ func TestSharedPublishedContent(t *testing.T) {
 		{"GET", "/api/v1/knowledge/worlds/tidepost/chapters/last-ferry", "船票少了一张", 200},
 		{"GET", "/api/v1/knowledge/worlds/tidepost/characters/mio", `"slug": "mio"`, 200},
 		{"GET", "/api/v1/knowledge/worlds/tidepost/scenes/ferry-register", "passage-ferry-register", 200},
-		{"GET", "/api/v1/knowledge/sitemap-entries", "/story/last-ferry", 200},
+		{"GET", "/api/v1/knowledge/sitemap-entries", "/work/tidepost/chapter/last-ferry", 200},
 		{"HEAD", "/api/v1/knowledge/worlds/tidepost", "", 200},
 		{"GET", "/api/v1/knowledge/worlds/unknown", "", 404},
 		{"GET", "/api/v1/knowledge/worlds?placement=other", "", 400},
@@ -107,7 +107,7 @@ CHECK (body::text NOT LIKE '%隔离快照标记%')`); err != nil {
 	if !strings.Contains(read(chapter, 200), updated) {
 		t.Fatal("chapter snapshot did not refresh")
 	}
-	if !strings.Contains(read(scene, 200), "/story/last-ferry#passage-ferry-register") {
+	if !strings.Contains(read(scene, 200), "/work/tidepost/chapter/last-ferry#passage-ferry-register") {
 		t.Fatal("scene lost its legacy chapter link")
 	}
 	// Load the bundled graph without running the fixture's optional upstream enrichment.
@@ -134,12 +134,12 @@ CHECK (body::text NOT LIKE '%隔离快照标记%')`); err != nil {
 	}
 	for _, path := range []string{sitemap, "/api/v1/knowledge/worlds", "/api/v1/knowledge/discovery"} {
 		body := read(path, 200)
-		if !strings.Contains(body, "cowboy-bebop-tv") || strings.Contains(body, "tidepost") || strings.Contains(body, "/story/last-ferry") {
+		if !strings.Contains(body, "cowboy-bebop-tv") || strings.Contains(body, "tidepost") || strings.Contains(body, "/work/tidepost/chapter/last-ferry") {
 			t.Fatalf("incorrect published works after withdrawal in %s: %s", path, body)
 		}
 	}
 	release(false, 4)
-	if !strings.Contains(read(chapter, 200), updated) || !strings.Contains(read(sitemap, 200), "/story/last-ferry") {
+	if !strings.Contains(read(chapter, 200), updated) || !strings.Contains(read(sitemap, 200), "/work/tidepost/chapter/last-ferry") {
 		t.Fatal("republication did not restore legacy links to the updated content")
 	}
 }

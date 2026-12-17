@@ -50,23 +50,7 @@ function page(path: string) {
     )
       return { page_type: kind, work_id: slug, content_id: item }
   }
-  if (
-    (root === 'story' || root === 'character') &&
-    parts.length === 2 &&
-    valid(slug)
-  )
-    return {
-      page_type: root === 'story' ? 'chapter' : 'character',
-      work_id: 'tidepost',
-      content_id: slug,
-    }
-  if (
-    (parts.length === 1 &&
-      ['', 'works', 'stories', 'characters', 'me', 'shelf', 'login'].includes(
-        root,
-      )) ||
-    ['knowledge', 'play'].includes(root)
-  )
+  if (parts.length === 1 && ['', 'works', 'characters', 'me', 'shelf', 'login'].includes(root))
     return { page_type: root || 'home', work_id: '', content_id: '' }
 }
 const packUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
@@ -145,16 +129,9 @@ type EventName =
   | 'share_card_preview' | 'share_card_save' | 'share_card_share'
   | 'share_landing' | 'share_first_turn' | 'guest_trial_exhausted' | 'community_click'
   | 'page_view'
-  | 'reading_start'
-  | 'reading_progress'
-  | 'reading_time'
-  | 'chapter_complete'
   | 'bookmark_add'
-  | 'scene_return'
   | 'return_visit'
   | 'work_view'
-  | 'edition_prompt' | 'edition_turn1' | 'edition_turn2'
-  | 'edition_seen_a' | 'edition_seen_b' | 'edition_open_a' | 'edition_open_b'
   | 'chapter_view'
   | 'character_view'
   | 'scene_view'

@@ -15,9 +15,9 @@ final class ReadingTests: XCTestCase {
         let works = app.buttons["library-section-works"]
         XCTAssertTrue(works.waitForExistence(timeout: 8))
         XCTAssertTrue(works.isSelected)
-        let stories = app.buttons["library-section-stories"]
-        stories.tap()
-        XCTAssertTrue(stories.isSelected)
+        let episodes = app.buttons["library-section-episodes"]
+        episodes.tap()
+        XCTAssertTrue(episodes.isSelected)
         tabs.buttons["对话"].tap()
         let all = app.buttons["activity-filter-all"]
         XCTAssertTrue(all.waitForExistence(timeout: 8))
@@ -26,7 +26,7 @@ final class ReadingTests: XCTestCase {
         roleplay.tap()
         XCTAssertTrue(roleplay.isSelected)
         tabs.buttons["书库"].tap()
-        XCTAssertTrue(stories.isSelected)
+        XCTAssertTrue(episodes.isSelected)
         tabs.buttons["对话"].tap()
         XCTAssertTrue(roleplay.isSelected)
     }
@@ -67,51 +67,6 @@ final class ReadingTests: XCTestCase {
         app.buttons["清除搜索"].tap()
         XCTAssertTrue(app.buttons["library-section-works"].waitForExistence(timeout: 8))
         XCTAssertTrue(app.buttons["library-section-works"].isSelected)
-    }
-
-    @MainActor
-    func testPublishedReadingJourney() throws {
-        let app = XCUIApplication()
-        if let site = ProcessInfo.processInfo.environment["FOLIO_SITE_URL"] {
-            app.launchEnvironment["FOLIO_SITE_URL"] = site
-        }
-        app.launch()
-        app.tabBars.buttons["书库"].tap()
-        let world = app.buttons["world-tidepost"]
-        XCTAssertTrue(world.waitForExistence(timeout: 20), "需要可访问的已发布作品接口")
-        capture("作品目录", app)
-        world.tap()
-        let mio = app.buttons["entry-mio"]
-        reveal(mio, app)
-        mio.tap()
-        let chapter = app.buttons["entry-last-ferry"]
-        reveal(chapter, app)
-        chapter.tap()
-        let save = app.buttons["加入书架"]
-        let remove = app.buttons["移出书架"]
-        XCTAssertTrue(save.waitForExistence(timeout: 5) || remove.exists)
-        if save.exists { save.tap() }
-        let scene = app.buttons["entry-ferry-register"]
-        reveal(scene, app)
-        scene.tap()
-        let back = app.buttons["回到章节"]
-        XCTAssertTrue(back.waitForExistence(timeout: 8))
-        back.tap()
-        let paragraph = app.staticTexts["passage-missing-ticket"]
-        XCTAssertTrue(paragraph.waitForExistence(timeout: 8))
-        XCTAssertTrue(paragraph.isHittable)
-        XCTAssertLessThan(paragraph.frame.minY, app.frame.height / 3)
-        capture("回到章节", app)
-        app.terminate()
-        app.launch()
-        app.tabBars.buttons["我的"].tap()
-        let resume = app.buttons["continue-reading"]
-        XCTAssertTrue(resume.waitForExistence(timeout: 8))
-        XCTAssertTrue(resume.label.contains("末班渡船"))
-        resume.tap()
-        XCTAssertTrue(remove.waitForExistence(timeout: 8))
-        XCTAssertTrue(paragraph.isHittable)
-        XCTAssertLessThan(paragraph.frame.minY, app.frame.height / 3)
     }
 
     @MainActor
@@ -923,13 +878,11 @@ final class ReadingTests: XCTestCase {
 
         let hero = app.buttons["agent-hero"]
         XCTAssertTrue(hero.waitForExistence(timeout: 15))
-        let reading = hero.label.contains("阅读本集")
+        let reading = hero.label.contains("查看本集")
         capture("发现", app)
         hero.tap()
         if reading {
-            let passage = app.descendants(matching: .any).matching(
-                NSPredicate(format: "identifier BEGINSWITH %@", "passage-")).firstMatch
-            XCTAssertTrue(passage.waitForExistence(timeout: 15))
+            XCTAssertTrue(app.buttons["chapter-roleplay-entry"].waitForExistence(timeout: 15))
             XCTAssertFalse(app.buttons["roleplay-confirm"].exists)
         } else {
             let companion = app.navigationBars.matching(NSPredicate(format: "identifier BEGINSWITH %@", "聊聊《")).firstMatch
@@ -943,9 +896,9 @@ final class ReadingTests: XCTestCase {
         tabs.buttons["书库"].tap()
         let search = app.textFields["catalog-search"]
         XCTAssertTrue(search.waitForExistence(timeout: 12))
-        let excluded = app.buttons[usesActivityFixture ? "world-lighthouse-signal" : "world-tidepost"]
+        let excluded = app.buttons["world-lighthouse-signal"]
         let match = app.buttons[usesActivityFixture ? "world-night-map" : "world-cowboy-bebop-tv"]
-        XCTAssertTrue(excluded.waitForExistence(timeout: 8))
+        if usesActivityFixture { XCTAssertTrue(excluded.waitForExistence(timeout: 8)) }
         search.tap()
         search.typeText(usesActivityFixture ? "2025" : "1998")
         XCTAssertTrue(match.waitForExistence(timeout: 8))
@@ -1019,8 +972,7 @@ final class ReadingTests: XCTestCase {
         guard filterByWork("星际牛仔") else { return }
         let spike = app.buttons["entry-spike"]
         XCTAssertTrue(spike.waitForExistence(timeout: 8))
-        XCTAssertFalse(app.buttons["entry-mio"].exists)
-        capture("角色图鉴", app)
+        capture("本剧角色", app)
 
         search.tap()
         search.typeText("Bebop")
@@ -1043,32 +995,30 @@ final class ReadingTests: XCTestCase {
         app.buttons["清除搜索"].tap()
         dismissSearchKeyboard()
 
-        app.buttons["library-section-stories"].tap()
-        guard filterByWork("潮汐邮局") else { return }
-        let ferry = app.buttons["entry-last-ferry"]
-        XCTAssertTrue(ferry.waitForExistence(timeout: 8))
-        XCTAssertFalse(app.buttons["entry-asteroid-blues"].exists)
-        capture("故事书库", app)
+        app.buttons["library-section-episodes"].tap()
+        guard filterByWork("星际牛仔") else { return }
+        let episode = app.buttons["entry-asteroid-blues"]
+        XCTAssertTrue(episode.waitForExistence(timeout: 8))
+        capture("分集书库", app)
 
         search.tap()
-        search.typeText("Asteroid")
+        search.typeText("unmatched-query")
         let noMatches = app.staticTexts["没找到匹配的作品、角色或章节，试试换个关键词。"]
         XCTAssertTrue(noMatches.waitForExistence(timeout: 8))
-        XCTAssertFalse(ferry.exists)
+        XCTAssertFalse(episode.exists)
         app.buttons["清除搜索"].tap()
-        XCTAssertTrue(ferry.waitForExistence(timeout: 8))
+        XCTAssertTrue(episode.waitForExistence(timeout: 8))
         dismissSearchKeyboard()
-        ferry.tap()
-        let chapter = app.navigationBars["末班渡船"]
+        episode.tap()
+        let chapter = app.buttons["entry-bar-visit"]
         XCTAssertTrue(chapter.waitForExistence(timeout: 12))
 
         tabs.buttons["对话"].tap()
         XCTAssertTrue(app.buttons["activity-filter-roleplay"].isSelected)
         tabs.buttons["书库"].tap()
         XCTAssertTrue(chapter.waitForExistence(timeout: 8))
-        chapter.buttons.firstMatch.tap()
-        XCTAssertTrue(ferry.waitForExistence(timeout: 8))
-        XCTAssertFalse(app.buttons["entry-asteroid-blues"].exists)
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        XCTAssertTrue(episode.waitForExistence(timeout: 8))
     }
 
     @MainActor

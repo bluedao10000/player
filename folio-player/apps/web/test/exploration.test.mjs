@@ -55,16 +55,9 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
   }))
   assert.match(profile, /href="#exploration">和 Folio 聊聊姐姐/)
   assert.doesNotMatch(profile, /和姐姐说话/)
-  const chapterPage = renderToStaticMarkup(createElement(ChapterPage, {
-    work, chapter, scenes: [], attribution: [], blocks: [],
-  }))
-  assert.match(chapterPage, /href="#exploration">和 Folio 聊剧情/)
-  assert.doesNotMatch(chapterPage, /">找角色/)
-  const firstEpisode = renderToStaticMarkup(createElement(ChapterPage, {
-    work, chapter: { ...chapter, episode: 1 }, scenes: [], attribution: [], blocks: [],
-    guide: { questions: [], choices: [], recap: [], details: [], previous: 'wrong-previous', connection: '旧剧情提示', source: 'https://example.org' },
-  }))
-  assert.doesNotMatch(firstEpisode, /上一集|wrong-previous|旧剧情提示/)
+  const chapterPage = renderToStaticMarkup(createElement(ChapterPage, { work: work.slug, chapter: chapter.slug }))
+  assert.match(chapterPage, /id="episode-roleplay"/)
+  assert.doesNotMatch(chapterPage, /章节导读|剧情回顾|找角色/)
 
   const { DiscoverHome } = await vite.ssrLoadModule('/src/features/worlds/discover-pages.tsx')
   const { ChatComposer } = await vite.ssrLoadModule('/src/features/worlds/chat-composer.tsx')
@@ -74,7 +67,6 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
       total: 1,
       covers: [{ href: '/work/example-tv', title: '作品名称', edition: 'TV 动画', image: '/art/example.webp' }],
       portraits: [],
-      stories: [],
       scenes: [],
     },
   }))
@@ -124,7 +116,7 @@ test('exploration renders one composer dock on the work and scene routes in SSR'
   assert.match(loginHtml, /class="login-brand"/)
   const meHtml = renderToStaticMarkup(createElement(GuestLibrary, { catalog: [] }))
   assert.match(meHtml, /class="me-header"/)
-  assert.match(meHtml, /class="me-interactive-card"/)
+  assert.match(meHtml, /class="me-shelf-section"/)
   const memberHtml = renderToStaticMarkup(createElement(Membership, { readerId: 'reader-1' }))
   assert.match(memberHtml, /class="me-card me-membership"/)
   assert.doesNotMatch(memberHtml, /<details/)
@@ -175,9 +167,8 @@ test('exploration proxy is authenticated and only forwards known work actions', 
   assert.equal(explorationContentHref(scene), scene + '?explore=1')
   assert.equal(explorationContentHref('/work/example-tv/chapter/ch-1#reading-one'),
     '/work/example-tv/chapter/ch-1?explore=1#reading-one')
-  assert.equal(explorationContentHref('/story/last-ferry#reading-one'),
-    '/story/last-ferry?explore=1#reading-one')
-  assert.equal(explorationContentHref('/character/mio'), '/character/mio?explore=1')
+  assert.equal(explorationContentHref('/story/retired'), undefined)
+  assert.equal(explorationContentHref('/character/retired'), undefined)
   assert.equal(explorationContentHref('//other.example'), undefined)
   assert.equal(explorationContentHref('javascript:alert(1)'), undefined)
   const stop = new AbortController()

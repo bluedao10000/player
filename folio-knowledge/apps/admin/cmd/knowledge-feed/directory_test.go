@@ -15,7 +15,7 @@ var siteSchema string
 func TestTwoIndependentSubscribers(t *testing.T) {
 	ctx := t.Context()
 	source := testsupport.Database(t)
-	if err := knowledge.Sweep(ctx, source, "tidepost-original", true, false); err != nil {
+	if err := (knowledge.Catalog{Files: testsupport.WorldFiles}).Sweep(ctx, source, "tidepost-original", true, false); err != nil {
 		t.Fatal(err)
 	}
 	src, err := source.Acquire(ctx)
@@ -23,9 +23,9 @@ func TestTwoIndependentSubscribers(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer src.Release()
-	dir := t.TempDir()
 	var local [2]func() int
-	for i, market := range []string{"cn", "global"} {
+	const market = "cn"
+	for i := range 2 {
 		db := testsupport.Database(t)
 		dst, err := db.Acquire(ctx)
 		if err != nil {
@@ -35,7 +35,7 @@ func TestTwoIndependentSubscribers(t *testing.T) {
 		if _, err = dst.Exec(ctx, siteSchema); err != nil {
 			t.Fatal(err)
 		}
-		out := filepath.Join(dir, market)
+		out := t.TempDir()
 		r, err := knowledge.PublishKnowledge(ctx, src.Conn(), market, "tidepost", false)
 		if err != nil {
 			t.Fatal(err)
@@ -74,7 +74,7 @@ func TestTwoIndependentSubscribers(t *testing.T) {
 		if err = catchUp(ctx, dst.Conn(), market, out); err == nil || local[i]() != 1 {
 			t.Fatal("corrupt update changed live content")
 		}
-		if market == "global" {
+		if i == 1 {
 			withdrawal, err := knowledge.PublishKnowledge(ctx, src.Conn(), market, "tidepost", true)
 			if err != nil {
 				t.Fatal(err)

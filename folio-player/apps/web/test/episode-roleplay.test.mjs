@@ -13,16 +13,16 @@ const { episodeRoleplayTarget, sharedRoleplayHref } = await vite.ssrLoadModule('
 const { readRoleplayWorkContext } = await vite.ssrLoadModule('/src/features/worlds/episode-roleplay-context.ts')
 const parse = value => episodeRoleplayTarget(new URLSearchParams(value))
 
-test('chapter links distinguish legacy, character and exact scene scopes', () => {
+test('chapter links distinguish episode, character and exact scene scopes', () => {
   assert.deepEqual(parse('roleplay=1'), { kind: 'episode', revision: undefined })
   assert.deepEqual(parse('roleplay=1&latestRevision=7'), { kind: 'episode', revision: 7 })
   assert.deepEqual(parse('roleplay=1&latestRevision=7&roleCharacter=yuki'),
     { kind: 'character', revision: 7, character: 'yuki' })
   assert.deepEqual(parse('roleplay=1&latestRevision=7&roleScene=gate&roleCharacter=yuki'),
     { kind: 'scene', revision: 7, scene: 'gate', character: 'yuki' })
-  assert.equal(sharedRoleplayHref('tidepost', 'last-ferry', 7, 'gate', 'yuki'),
-    'https://www.folio.example/work/tidepost/chapter/last-ferry?roleplay=1&latestRevision=7&roleScene=gate&roleCharacter=yuki#episode-roleplay')
-  assert.equal(sharedRoleplayHref('tidepost', 'last-ferry', 7, 'gate', undefined), undefined)
+  assert.equal(sharedRoleplayHref('serial', 'four', 7, 'gate', 'yuki'),
+    'https://www.folio.example/work/serial/chapter/four?roleplay=1&latestRevision=7&roleScene=gate&roleCharacter=yuki#episode-roleplay')
+  assert.equal(sharedRoleplayHref('serial', 'four', 7, 'gate', undefined), undefined)
   for (const query of [
     'roleplay=1&latestRevision=7&roleScene=gate',
     'roleplay=1&roleScene=gate&roleCharacter=yuki',
@@ -40,7 +40,7 @@ test('chapter links distinguish legacy, character and exact scene scopes', () =>
   ]) assert.deepEqual(parse(query), { kind: 'invalid' }, query)
 })
 
-test('exact and original story landings use public status and spoiler-free work context', async t => {
+test('exact scene landings use public status and spoiler-free work context', async t => {
   const logged = []
   t.mock.method(globalThis, 'fetch', async target => {
     const url = new URL(target)
@@ -74,28 +74,25 @@ test('exact and original story landings use public status and spoiler-free work 
   assert.match(stale, /指向的版本已更新/)
   assert.match(stale, /href="\/work\/serial\/chapter\/four\?roleplay=1#episode-roleplay">选择本集场景/)
   assert.match(stale, /href="\/work\/serial">查看作品/)
-  assert.match(await run('/story/last-ferry', 'roleplay=1&latestRevision=7' + exact), /公开作品名/)
   assert.match(await run(path, 'roleplay=1&latestRevision=7&roleScene=gate'), /角色链接不完整/)
   assert.deepEqual(logged, [
     '/api/v1/reader/roleplay/serial/four/status',
     '/api/v1/knowledge/worlds/serial',
     '/api/v1/reader/roleplay/serial/four/status',
     '/api/v1/knowledge/worlds/serial',
-    '/api/v1/reader/roleplay/tidepost/last-ferry/status',
-    '/api/v1/knowledge/worlds/tidepost',
   ])
 })
 
 test('a work hero pulled from episode art stays out of the gate even without a chapter image', async t => {
-  const chapter = { slug: 'one', episode: 1, href: '/story/one', image: null }
+  const chapter = { slug: 'one', episode: 1, href: '/work/serial/chapter/one', image: null }
   t.mock.method(globalThis, 'fetch', async target => {
-    assert.equal(new URL(target).pathname, '/api/v1/knowledge/worlds/tidepost')
+    assert.equal(new URL(target).pathname, '/api/v1/knowledge/worlds/serial')
     return Response.json({
-      work: { slug: 'tidepost', title: '作品名', hero_asset_key: '/art/episode-scenes/' + 'a'.repeat(64) + '.jpg' },
-      chapters: [chapter, { slug: 'two', episode: 2, href: '/story/two' }],
+      work: { slug: 'serial', title: '作品名', hero_asset_key: '/art/episode-scenes/' + 'a'.repeat(64) + '.jpg' },
+      chapters: [chapter, { slug: 'two', episode: 2, href: '/work/serial/chapter/two' }],
     })
   })
-  assert.deepEqual(await readRoleplayWorkContext('tidepost', 'one', 1), { title: '作品名', cover: undefined, earlier: [] })
+  assert.deepEqual(await readRoleplayWorkContext('serial', 'one', 1), { title: '作品名', cover: undefined, earlier: [] })
 })
 
 test('character SSR only links aired episodes with a public availability match', async t => {

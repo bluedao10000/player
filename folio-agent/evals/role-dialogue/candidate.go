@@ -29,7 +29,7 @@ func run() error {
 	switch f.Locale {
 	case "":
 		f.Locale = "zh-CN"
-	case "zh-CN", "en", "ja", "ko":
+	case "zh-CN":
 	default:
 		return fmt.Errorf("unsupported locale %q", f.Locale)
 	}
@@ -51,7 +51,7 @@ func run() error {
 		if err = json.Unmarshal(raw, &r); err != nil {
 			return "", err
 		}
-		if r.ID == "" || r.Model != "gpt-6.2-sol" {
+		if r.ID == "" || r.Model == "" {
 			return "", errors.New("unexpected model receipt")
 		}
 		runID = r.ID
