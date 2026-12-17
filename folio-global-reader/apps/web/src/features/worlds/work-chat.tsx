@@ -1,3 +1,4 @@
+import { sceneCopy } from './scene-copy'
 import { fieldAttributes, sourceValue, knowledgeView, narrowCoverage, pageCoverage, sameRelease } from '../translations/provenance'
 import { matchesWorkScene } from './work-selection'
 import { DisplayChapterLabel } from '../reader/chapter-label'
@@ -254,7 +255,7 @@ export function WorkChat({
   const info = <WorkInfo world={world} chapterSlug={chapter?.slug} toStory={toStory} linkTo={linkTo} />
   const firstChapter = orderedChapters[0]
   const [catalog, setCatalog] = useState<RoleplayCatalog>()
-  const [fanChoice, setFanChoice] = useState<{ chapter: string; character?: string }>()
+  const [fanChoice, setFanChoice] = useState<{ chapter: string; character?: string; paused?: boolean }>()
   const [fanDock, setFanDock] = useState<HTMLDivElement | null>(null)
   const fanAvailable = !sessionPending && catalog?.available && catalog.chapter === openingChapter?.slug
   useEffect(() => {
@@ -262,7 +263,7 @@ export function WorkChat({
       setFanChoice({ chapter: openingChapter.slug })
     }
   }, [fanAvailable, openingChapter?.slug])
-  const fan = Boolean(fanAvailable && fanChoice?.chapter === openingChapter?.slug)
+  const fan = Boolean(fanAvailable && !fanChoice?.paused && fanChoice?.chapter === openingChapter?.slug)
   const roleplayName = (person: typeof world.characters[number]) =>
     catalog?.names.includes(person.name) ? person.name : sourceValue(person, 'name', person.name)
   const fanPeople = fanAvailable ? world.characters.filter(person => catalog.names.includes(roleplayName(person)) &&
@@ -280,9 +281,10 @@ export function WorkChat({
     const person = fanPeople.find(person => person.name === character)
     if (fanAvailable && openingChapter && (!character || person)) setFanChoice({ chapter: openingChapter.slug, character: person && roleplayName(person) })
   }
+  const modeCopy = sceneCopy[locale]
   const switcher = fanAvailable && <SegmentedControl ariaLabel={copy('workChat.mode')} className="wc-mode-switch"
-    options={[{ value: 'read', label: copy('workChat.read') }, { value: 'fan', label: copy('workChat.fan') }]} value={fan ? 'fan' : 'read'}
-    onChange={value => value === 'fan' ? chooseFan() : setFanChoice(undefined)}/>
+    options={[{ value: 'read', label: modeCopy.ask }, { value: 'fan', label: modeCopy.actor }]} value={fan ? 'fan' : 'read'}
+    onChange={value => value === 'fan' ? chooseFan(fanChoice?.chapter === openingChapter?.slug ? fanChoice?.character : undefined) : setFanChoice(current => current && { ...current, paused: true })}/>
   const chapterNames = mentionedCharacters(world, openingChapter?.intro ?? '')
   const cast = chatCast(world.characters, scenePage?.scene_cast ?? [], chapterNames.length ? chapterNames : opening.characterSlugs)
   const heading = scene?.title || chapter?.title || opening.title
@@ -471,8 +473,8 @@ export function WorkChat({
       </div>}
 
       {openingChapter && <div className="wc-fan-thread" hidden={!fan}>
-        <EpisodeRoleplay locale={locale} loginPath={display('/login')} work={work.slug} chapter={openingChapter.slug} placement={{
-          people: world.characters, chapter: openingChapter.slug, switcher, dock: fan ? fanDock : null, character: fanChoice?.character, displayName: name => fanPeople.find(person => roleplayName(person) === name)?.name ?? name, onCatalog: setCatalog,
+        <EpisodeRoleplay title={work.title} locale={locale} loginPath={display('/login')} work={work.slug} chapter={openingChapter.slug} placement={{
+          world, people: world.characters, chapter: openingChapter.slug, switcher, dock: fan ? fanDock : null, character: fanChoice?.character, displayName: name => fanPeople.find(person => roleplayName(person) === name)?.name ?? name, onCatalog: setCatalog,
         }}/>
       </div>}
       <div className="wc-entry">

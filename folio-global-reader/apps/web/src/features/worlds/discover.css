@@ -407,3 +407,13 @@
     grid-template-columns: 1fr;
   }
 }
+.folio-copy[data-pinned] h1 {
+  font-size: clamp(26px, 3vw, 44px);
+  line-height: 1.25;
+}
+.folio-copy[data-pinned] p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

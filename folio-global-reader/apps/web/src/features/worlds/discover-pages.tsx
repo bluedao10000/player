@@ -18,6 +18,8 @@ import type {
   discoverHome,
   discoverySearch,
 } from './discover'
+import { weeklyChapterHref } from './weekly-updates'
+import { weeklyLabels } from './weekly-labels'
 import { WeeklySection } from './weekly-section'
 import './discover.css'
 
@@ -109,6 +111,8 @@ export function DiscoverHome({
   const { t: copy } = useMessages()
 
   const [lead, ...features] = page.featured
+  const view = useReaderView()
+  const episode = page.episode
   return (
     <Layout active="discover" coverage={pageCoverage(page, "home")}>
       {lead ? (
@@ -122,7 +126,7 @@ export function DiscoverHome({
               widths={leadWidths}
               sizes={features.length ? '(max-width: 650px) 100vw, min(68vw, 884px)' : 'min(100vw, 1280px)'}
             />
-            <div className="folio-copy">
+            <div className="folio-copy" data-pinned={episode ? true : undefined}>
               <small>
                 <Icon name="spark" size={15} />{copy('discover.featured')}{' '}<i /> <FieldText owner={lead} field="edition">{lead.edition}</FieldText>
               </small>
@@ -130,7 +134,8 @@ export function DiscoverHome({
                 <ReaderLink href={lead.href}><FieldText owner={lead} field="title">{lead.title}</FieldText></ReaderLink>
               </h1>
               <p><FieldText owner={lead} field="intro">{lead.intro}</FieldText></p>
-              <ReaderLink className="button" href={lead.href}>{copy('discover.openWork')}{' '}<Icon name="arrow" size={16} />
+              <ReaderLink className="button" href={episode ? weeklyChapterHref(episode) : lead.href}>
+                {episode ? weeklyLabels[view.locale].chat(episode.episode) : copy('discover.openWork')}{' '}<Icon name="arrow" size={16} />
               </ReaderLink>
             </div>
           </article>

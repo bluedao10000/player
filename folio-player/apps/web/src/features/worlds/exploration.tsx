@@ -36,6 +36,7 @@ function replaceSessionInUrl(id: string) {
 }
 
 type Context = {
+  stageKey?: string
   work: WorldCard
   workEntry?: boolean
   overview?: WorldOverview
@@ -63,8 +64,12 @@ export function Exploration(props: Context) {
   const [detailSession, setDetailSession] = useState<string | null>()
   const isWorkPage = Boolean(props.overview)
   useEffect(() => {
-    if (!isWorkPage) setDetailSession(explorationSessionId(new URL(location.href).searchParams.get('session')) ?? null)
-  }, [isWorkPage])
+    if (props.stageKey) {
+      let id: string | null = null
+      try { id = sessionStorage.getItem(props.stageKey + '.session') } catch {}
+      setDetailSession(explorationSessionId(id) ?? null)
+    } else if (!isWorkPage) setDetailSession(explorationSessionId(new URL(location.href).searchParams.get('session')) ?? null)
+  }, [isWorkPage, props.stageKey])
   // On the work route TanStack reacts to replaceState. Read its live session
   // atomically with the chapter/scene props even when the panel is remounted.
   const requestedSession = isWorkPage ? props.routeSession ?? null : detailSession
@@ -82,7 +87,7 @@ export function Exploration(props: Context) {
 }
 
 function ExplorationPanel({
-  work, overview, chapter, scene, person, chapters, scenes, workEntry, readerId: accountId, requestedSession, accountPending, accountError,
+  work, overview, chapter, scene, person, chapters, scenes, workEntry, stageKey, readerId: accountId, requestedSession, accountPending, accountError,
 }: Context & {
   readerId?: string
   requestedSession?: string
@@ -136,6 +141,11 @@ function ExplorationPanel({
   const running = turns.find((turn) => turn.status === 'running')
   const streamTurnId = running?.streamVersion === 1 ? running.id : undefined
   const sessionId = session?.sessionId
+  useEffect(() => {
+    if (stageKey && sessionId) {
+      try { sessionStorage.setItem(stageKey + '.session', sessionId) } catch {}
+    }
+  }, [stageKey, sessionId])
   const getRunningTurn = useEffectEvent(() => running)
   // A route gives the initial position. Once loaded, the server owns the
   // session position, including any changes made by an explicit topic.
@@ -147,15 +157,15 @@ function ExplorationPanel({
   const currentScene = scene?.slug === currentPosition.scene && scene.chapter_slug === currentPosition.chapter ? scene
     : scenes?.find(item => item.slug === currentPosition.scene && item.chapter_slug === currentPosition.chapter)
   const pageHref = scene?.href ?? chapter?.href ?? person?.href ?? work.href
-  const legacyDraftKey = 'folio.work-question.' + work.slug
-  const draftKey = legacyDraftKey + '.' + (selected ?? pageHref)
+  const legacyDraftKey = stageKey ? stageKey + '.legacy' : 'folio.work-question.' + work.slug
+  const draftKey = stageKey ?? legacyDraftKey + '.' + (selected ?? pageHref)
   const context = [currentChapter ? companionChapterLabel(work, currentChapter) : work.edition_label,
     currentScene?.title, person?.name].filter(Boolean).join(' · ')
 
   useEffect(() => {
     if (accountPending || accountError) return
     const url = new URL(location.href)
-    let initial = url.searchParams.get('prompt')
+    let initial = stageKey ? null : url.searchParams.get('prompt')
     try {
       const saved = sessionStorage.getItem(draftKey) ?? sessionStorage.getItem(legacyDraftKey)
       if (saved !== null) initial = saved
@@ -163,7 +173,7 @@ function ExplorationPanel({
       sessionStorage.removeItem(legacyDraftKey)
     } catch {}
     setDraft(initial?.slice(0, questionLimit) ?? '')
-    if (url.searchParams.has('prompt')) {
+    if (!stageKey && url.searchParams.has('prompt')) {
       url.searchParams.delete('prompt')
       if (isWorkPage) url.searchParams.set('explore', '1')
       history.replaceState(history.state, '', url)
@@ -225,7 +235,7 @@ function ExplorationPanel({
       const requested = pinnedSession.current
       try {
         let data: ExplorationSession
-        const scopedEntry = isWorkPage && (explicitPosition || workEntry) && !requested && !positionSaved.current
+        const scopedEntry = (isWorkPage || stageKey) && (explicitPosition || workEntry) && !requested && !positionSaved.current
         if (scopedEntry) {
           // Entering a scene from the overview starts its own conversation. Keep
           // the creation key for retries; never move a previously opened chat.
@@ -233,7 +243,7 @@ function ExplorationPanel({
           entry.request ??= request(path + '/sessions', { id: entry.id, ...explorationPosition(chapterSlug, sceneSlug) }, readerId)
             .catch(cause => { entry.request = undefined; throw cause })
           data = await entry.request
-        } else if (!isWorkPage && explicitPosition && !positionSaved.current) {
+        } else if (!isWorkPage && !stageKey && explicitPosition && !positionSaved.current) {
           data = await request(explorationSessionUrl(path + '/position', requested), explorationPosition(chapterSlug, sceneSlug), readerId)
         } else {
           data = await request(explorationSessionUrl(path, requested), undefined, readerId)
@@ -413,7 +423,7 @@ function ExplorationPanel({
         pinnedSession.current = data.sessionId
         positionSaved.current = true
         setSelected(data.sessionId)
-        if (requested !== data.sessionId) replaceSessionInUrl(data.sessionId)
+        if (!stageKey && requested !== data.sessionId) replaceSessionInUrl(data.sessionId)
       }
       setSession(data)
       setTrialMessage('')
@@ -650,8 +660,8 @@ function ExplorationPanel({
           <a href={contentHref(restoredHref) ?? restoredHref}>接着读</a>
         ) : null}
       </header>
-      {sessionMenu}
-      {creative}
+      {!stageKey && sessionMenu}
+      {!stageKey && creative}
       {readerId && (
         <div ref={thread} className="exploration-turns" role="log" aria-label="对话记录">
           {turns.map((turn) => (

@@ -9,6 +9,13 @@ The `folio-global-reader` project owns the overseas H5, Reader API and Cloudflar
 - Enable the four locale routes using `FOLIO_LOCALE_ROUTING=true`. Set `FOLIO_TRANSLATION_OVERLAY=true` and bind `TRANSLATIONS_KV` to the environment's approved translation namespace. `tools/translations.mjs` prepares and validates content; `tools/translation-editorial.mjs` supports review. A missing or unusable translation falls back to source content. Verify all four prefixes, locale links, SEO metadata and one translated work, character and chapter per language.
 - Enable the overseas companion with `FOLIO_GLOBAL_EXPLORATION=true` in the Global API and verify streamed responses through the Worker. Check the conversation language, quote provenance, spoiler scope and relaying to the current upstream. Route creative scenes to a dedicated Global Agent lane if enabled.
 
+## Featured work and weekly schedule
+
+- To match a domestic promotion, export its public `HOME_FEATURED_WORKS` and `HOME_FEATURED_UNTIL` values as `VITE_FOLIO_HOME_FEATURED_WORKS` and `VITE_FOLIO_HOME_FEATURED_UNTIL` before building both bundles. Use an RFC 3339 deadline with a time zone. A later configuration change needs a rebuild. An expired window or missing work restores the default selection.
+- The featured button opens the latest aired episode of that work in the current global week. Without an eligible episode the button opens the work. The weekly list shows 24 entries initially and can expand to the full week. Watch history requests still use batches of 24.
+- The content service uses the explicit global schedule first. For a JP release without one, the later of its broadcast and publication times applies only when the public chapter and a scene exist. The global week starts Monday at midnight UTC. Check the schedule and the corresponding public roleplay status before promoting the Worker.
+- The automatic translator shares a cooldown across source requests. It makes at most six attempts on transport errors and transient HTTP failures. If it stops, inspect the failing public path in the agent log and verify the active release before a retry. Never advance the translation pointer on an incomplete snapshot.
+
 ## Authentication and payment
 
 | Capability | Deployment settings and acceptance |

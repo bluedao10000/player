@@ -784,3 +784,12 @@ svg {
     scroll-behavior: auto !important;
   }
 }
+
+/* Keep the shared element in the initial stylesheet, ahead of lazy scene styles. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.folio-agent, .folio-lead, .folio-latest-list > li):has(.folio-watch-entry[data-opening]),
+  .folio-weekly-row:focus,
+  #episode-roleplay:not(.wc-fan-thread *) { view-transition-name: episode-cover }
+  ::view-transition-group(episode-cover) { animation-duration: .24s }
+  ::view-transition-group(root) { animation-duration: .14s }
+}

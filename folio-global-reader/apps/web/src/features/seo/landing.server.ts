@@ -157,6 +157,7 @@ ${openGraph}`
   const html = `<!doctype html><html lang="${localized?.tag ?? 'zh-CN'}"${view.sitePolicy === 'global' ? ' data-folio-site-policy="global"' : ''}${localized ? ' data-folio-localized="true"' : ''}${localized && view.overlay ? ' data-folio-overlay="true"' : ''}${view.overlay && home?._i18n ? ` data-folio-release="${escape(home._i18n.release ?? '')}"` : ''}><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0e1a">
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto } }</style>
 ${localized ? htmlMetadata(localized) : legacyHead}
 ${localized ? openGraph.split('\n').filter(line => line.includes('property="og:image"')).join('\n') : ''}
 ${graph ? '<script data-landing type="application/ld+json">' + JSON.stringify(graph).replace(/</g, '\\u003c') + '</script>' : ''}
@@ -261,8 +262,10 @@ export async function landing(url: URL, {
           { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(4500) },
         )), work, content)
         const description = status ? copy.episode(status.episode) + ' · ' + copy[status.status] : copy.unavailable
-        const result = await page(path, status?.title || copy.heading, '', [], undefined,
-          `<section id="episode-roleplay"><p>${escape(description)}</p><noscript><p>${escape(copy.javascript)}</p></noscript>
+        const translated = status?.title && await translations?.roleplayTitle(work, status.title, view.locale)
+        const attrs = translated ? ` data-title="${escape(translated)}" data-path="${escape(url.pathname)}"` : ''
+        const result = await page(path, translated || status?.title || copy.heading, '', [], undefined,
+          `<section id="episode-roleplay"${attrs}><p>${escape(description)}</p><noscript><p>${escape(copy.javascript)}</p></noscript>
 <a href="${view.localized ? '/' + view.locale + '/' : '/'}">${escape(copy.back)}</a></section>`)
         result.headers.set('X-Robots-Tag', 'noindex')
         return result

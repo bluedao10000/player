@@ -46,3 +46,10 @@
   gap: .35rem;
 }
 .folio-weekly-actions a.ui-btn { text-decoration: none; }
+.folio-weekly-expand {
+  display: block;
+  margin: 1rem auto 0;
+}
+.folio-weekly-row strong {
+  overflow-wrap: anywhere;
+}

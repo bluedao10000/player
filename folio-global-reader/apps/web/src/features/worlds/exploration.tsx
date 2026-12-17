@@ -48,6 +48,7 @@ function replaceSessionInUrl(id: string) {
 }
 
 type Context = {
+  stageKey?: string
   work: WorldCard
   workEntry?: boolean
   overview?: WorldOverview
@@ -67,8 +68,12 @@ export function Exploration(props: Context) {
   const [detailSession, setDetailSession] = useState<string | null>()
   const isWorkPage = Boolean(props.overview)
   useEffect(() => {
-    if (!isWorkPage) setDetailSession(explorationSessionId(new URL(location.href).searchParams.get('session')) ?? null)
-  }, [isWorkPage])
+    if (props.stageKey) {
+      let id: string | null = null
+      try { id = sessionStorage.getItem(props.stageKey + '.session') } catch {}
+      setDetailSession(explorationSessionId(id) ?? null)
+    } else if (!isWorkPage) setDetailSession(explorationSessionId(new URL(location.href).searchParams.get('session')) ?? null)
+  }, [isWorkPage, props.stageKey])
   // On the work route TanStack reacts to replaceState. Read its live session
   // atomically with the chapter/scene props even when the panel is remounted.
   const requestedSession = isWorkPage ? props.routeSession ?? null : detailSession
@@ -86,7 +91,7 @@ export function Exploration(props: Context) {
 }
 
 function ExplorationPanel({
-  work, overview, chapter, scene, person, chapters, scenes, workEntry, readerId, requestedSession, accountPending, accountError,
+  work, overview, chapter, scene, person, chapters, scenes, workEntry, stageKey, readerId, requestedSession, accountPending, accountError,
 }: Context & {
   readerId?: string
   requestedSession?: string
@@ -117,7 +122,16 @@ function ExplorationPanel({
   const createAttempt = useRef<(ExplorationPosition & { id: string }) | undefined>(undefined)
   const [session, setSession] = useState<ExplorationSessionState>()
   const [attempt, setAttempt] = useState<ExplorationQuestion>()
-  const [draft, setDraft] = useState('')
+  const [draft, setDraft] = useState(() => {
+    try { return stageKey ? sessionStorage.getItem(stageKey + '.draft') ?? '' : '' } catch { return '' }
+  })
+  useEffect(() => {
+    if (!stageKey) return
+    try {
+      if (draft) sessionStorage.setItem(stageKey + '.draft', draft)
+      else sessionStorage.removeItem(stageKey + '.draft')
+    } catch {}
+  }, [draft, stageKey])
   const [guestChat, setGuestChat] = useState(0)
   const [error, setError] = useState('')
   const [creditsExhausted, setCreditsExhausted] = useState(false)
@@ -134,6 +148,11 @@ function ExplorationPanel({
   const running = turns.find((turn) => turn.status === 'running')
   const streamTurnId = running?.streamVersion === 1 ? running.id : undefined
   const sessionId = session?.sessionId
+  useEffect(() => {
+    if (stageKey && sessionId) {
+      try { sessionStorage.setItem(stageKey + '.session', sessionId) } catch {}
+    }
+  }, [stageKey, sessionId])
   const localeConflicts = session?.localeConflicts
   const streamLocaleConflict = Boolean(streamTurnId && localeConflicts?.includes(streamTurnId))
   const pollStreamSnapshot = useRef<() => void>(undefined)
@@ -184,7 +203,7 @@ function ExplorationPanel({
       const requested = pinnedSession.current
       try {
         let data: ExplorationSession
-        const scopedEntry = isWorkPage && (explicitPosition || workEntry) && !requested && !positionSaved.current
+        const scopedEntry = (isWorkPage || stageKey) && (explicitPosition || workEntry) && !requested && !positionSaved.current
         if (scopedEntry) {
           // Entering a scene from the overview starts its own conversation. Keep
           // the creation key for retries; never move a previously opened chat.
@@ -192,7 +211,7 @@ function ExplorationPanel({
           entry.request ??= request(path + '/sessions', { id: entry.id, ...explorationPosition(chapterSlug, sceneSlug) }, readerId)
             .catch(cause => { entry.request = undefined; throw cause })
           data = await entry.request
-        } else if (!isWorkPage && explicitPosition && !positionSaved.current) {
+        } else if (!isWorkPage && !stageKey && explicitPosition && !positionSaved.current) {
           data = await request(explorationSessionUrl(path + '/position', requested), explorationPosition(chapterSlug, sceneSlug), readerId)
         } else {
           data = await request(explorationSessionUrl(path, requested), undefined, readerId)
@@ -604,8 +623,8 @@ function ExplorationPanel({
           <ReaderLink href={contentHref(restoredHref) ?? restoredHref}>{copy('exploration.keepReading')}</ReaderLink>
         ) : null}
       </header>
-      {sessionMenu}
-      {creative}
+      {!stageKey && sessionMenu}
+      {!stageKey && creative}
       {readerId && (
         <div className="exploration-turns" role="log" aria-label={copy('exploration.conversationHistory')}>
           {attempt && !turns.some(turn => turn.id === attempt.id) && <article key={attempt.id}>

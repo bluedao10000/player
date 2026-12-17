@@ -108,6 +108,16 @@ export function translationService(kv: TranslationKV, contentOrigin: string, sig
     return Boolean(await record(await release(), locale, work, page))
   }
 
+  // The watch gate receives only the public title, never the chapter body.
+  async function roleplayTitle(work: string, title: string, locale: AppLocale) {
+    if (locale === 'zh') return
+    const reviewed = await record(await release(), locale, work, 'home')
+    const strings = reviewed?.strings
+    if (!strings || !Object.hasOwn(strings, title)) return
+    const target = strings[title]
+    return typeof target === 'string' && target.trim() ? target : undefined
+  }
+
   async function hasDiscovery(locale: TargetLocale) {
     const pinned = await release()
     if (!pinned?.manifest.locales.includes(locale)) return false
@@ -252,7 +262,7 @@ export function translationService(kv: TranslationKV, contentOrigin: string, sig
       throw error
     }
   }
-  return { read, release, candidate, hasDiscovery, transport, degraded: () => degraded }
+  return { read, release, candidate, hasDiscovery, roleplayTitle, transport, degraded: () => degraded }
 }
 
 export type TranslationService = ReturnType<typeof translationService>

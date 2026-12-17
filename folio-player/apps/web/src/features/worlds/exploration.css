@@ -74,11 +74,11 @@
   text-underline-offset: 0.15em;
 }
 
-html:has(.exploration) {
+html:has(.exploration):not(:has(.scene-stage)) {
   scroll-padding-bottom: var(--conversation-clearance, 184px);
 }
 
-body:has(.exploration) {
+body:has(.exploration):not(:has(.scene-stage)) {
   padding-block-end: var(--conversation-clearance, 184px);
 }
 

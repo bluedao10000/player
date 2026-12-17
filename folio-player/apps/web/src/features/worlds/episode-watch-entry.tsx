@@ -145,7 +145,7 @@ function InteractiveWatchButton({ target, href, className, hero }: {
     }
   }
 
-  return <div className="folio-watch-entry">
+  return <div className="folio-watch-entry" data-opening={pending || undefined}>
     {failure === 'updated' ? <a className={className} href={episodeRoleplayHref(target.href)}>查看本集场景</a>
       : failure === 'login' ? <a className={className} href={'/login?returnTo=' + encodeURIComponent(href)}>登录后继续</a>
         : <button className={className} type="button" onClick={() => void open()}

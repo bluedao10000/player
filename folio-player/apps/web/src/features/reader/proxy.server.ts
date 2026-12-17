@@ -280,7 +280,9 @@ export async function authRequest(request: Request, path: string, rawTarget?: st
         },
         redirect: 'error',
         cache: 'no-store',
-        signal: headerController ? AbortSignal.any([request.signal, headerController.signal]) : AbortSignal.timeout(roleplay === 'turn' ? 40000 : 20000),
+        signal: headerController ? AbortSignal.any([request.signal, headerController.signal])
+          : roleplay === 'turn' ? AbortSignal.any([request.signal, AbortSignal.timeout(40000)])
+          : AbortSignal.timeout(20000),
       },
     )
     clearTimeout(headerTimer)

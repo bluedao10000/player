@@ -4,22 +4,46 @@ import { setTimeout as wait } from 'node:timers/promises'
 import { canonical, digest, parseStrict, slugPattern } from '../apps/web/src/features/translations/core.ts'
 import { capture } from './translations.mjs'
 
-export function publicReader(origin, localized = false) {
+const transient = new Set([408, 429, 500, 502, 503, 504])
+
+function retryDelay(header, attempt, now) {
+  const requested = !header ? 0 : /^\d+$/.test(header) ? Number(header) * 1000 : Date.parse(header) - now
+  return Math.max(Math.min(60000, requested || 0), 1500 * 2 ** attempt + Math.floor(Math.random() * 750))
+}
+
+export function publicReader(origin, localized = false, options = {}) {
   if (new URL(origin).origin !== origin || !origin.startsWith('https://')) throw Error('Expected an HTTPS site origin')
+  const request = options.fetch ?? fetch
+  const pause = options.wait ?? wait
+  const now = options.now ?? Date.now
+  // Workers sharing the same source must also share its overload signal.
+  let resume = 0
   return async path => {
     for (let attempt = 0; ; attempt++) {
+      const delay = resume - now()
+      if (delay > 0) await pause(delay)
+      let response, raw
       try {
-        const response = await fetch(origin + '/api/v1/knowledge/' + path, {
+        response = await request(origin + '/api/v1/knowledge/' + path, {
           redirect: 'error', signal: AbortSignal.timeout(20000), headers: { Accept: 'application/json' },
         })
-        if (response.status !== 200) throw Error('Source HTTP ' + response.status)
-        const body = parseStrict(await response.text())
-        if (!body || (!localized && body._i18n)) throw Error('Expected source content')
-        return body
-      } catch (error) {
-        if (attempt >= 2) throw error
-        await wait(1500 * (attempt + 1))
+        if (response.status === 200) raw = await response.text()
+        else await response.body?.cancel()
+      } catch {
+        response = undefined
       }
+      if (response?.status === 200) {
+        const body = parseStrict(raw)
+        if (!body || (!localized && body._i18n)) throw Error('Expected source content at ' + path)
+        return body
+      }
+      const reason = response ? 'HTTP ' + response.status : 'transport error'
+      if (attempt >= 5 || (response && !transient.has(response.status))) {
+        throw Error('Source ' + reason + ' at ' + path + ' after ' + (attempt + 1) + ' attempts')
+      }
+      const time = now()
+      resume = Math.max(resume, time + retryDelay(response?.headers.get('Retry-After'), attempt, time))
+      console.warn('Retrying source', path, reason, 'in', resume - time, 'ms')
     }
   }
 }

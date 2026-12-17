@@ -1,6 +1,8 @@
+import { sceneActor, sceneCopy } from './scene-copy'
+import { SceneStage, savedScene, saveScene, usePendingReply } from './scene-stage'
 import { ReaderLink } from '../global/reader-view'
 import { CharacterAvatar } from './character-avatar'
-import type { CharacterCard } from '@anime/shared/knowledge'
+import type { CharacterCard, WorldOverview } from '@anime/shared/knowledge'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useMessages } from '../i18n/provider'
 import { explorationResponseLocale } from '@anime/shared/exploration'
@@ -13,7 +15,7 @@ type Locale = 'zh' | 'en' | 'ja' | 'ko'
 type Mode = 'acting' | 'checking' | 'analysis' | 'ended'
 type Action = 'speak' | 'verify' | 'predict' | 'resume' | 'exit'
 
-type Entry = { id: string; characterName: string; readerIdentity?: string; label: string; prompt: string }
+type Entry = { opening?: string; character?: string; id: string; characterName: string; readerIdentity?: string; label: string; prompt: string }
 type Evidence = { label: string; url: string; quote?: string }
 type Prediction = { title: string; support: string; counterpoint: string; watch: string }
 type Passage = { text: string; evidence: Evidence[] }
@@ -132,6 +134,7 @@ function validList<T>(value: unknown, parse: (item: unknown) => item is T) {
 }
 function entry(value: unknown): value is Entry {
   return record(value) && stringFields(value, 'id', 'characterName', 'label', 'prompt') &&
+    (value.opening === undefined || typeof value.opening === 'string') &&
     (value.readerIdentity === undefined || typeof value.readerIdentity === 'string')
 }
 function evidence(value: unknown): value is Evidence {
@@ -390,6 +393,7 @@ function EpisodeReveal({ path, reader, copy }: { path: string; reader: string; c
 
 export type RoleplayCatalog = { chapter: string; available: boolean; names: string[] }
 type ChatPlacement = {
+  world: WorldOverview
   people: CharacterCard[]
   displayName: (name: string) => string
   switcher: ReactNode
@@ -403,7 +407,9 @@ export function roleplayEntries(entries: Entry[] = [], character?: string) {
   return character ? entries.filter(item => item.characterName === character) : entries
 }
 
-function SceneChat({ current, copy, busy, onBack, onTurn, placement }: {
+function SceneChat({ work, chapter, locale, reply, storage, revision, clearError, current, copy, busy, onBack, onTurn, placement }: {
+  revision?: number; clearError: () => void
+  work: string; chapter: string; locale: Locale; reply: ReturnType<typeof usePendingReply>; storage: string
   placement?: ChatPlacement
   current: Session
   copy: typeof zh
@@ -411,11 +417,17 @@ function SceneChat({ current, copy, busy, onBack, onTurn, placement }: {
   onBack: () => void
   onTurn: (action: Action, text?: string) => Promise<boolean>
 }) {
-  const [text, setText] = useState(() => current.state.turns.some(item => item.text) ? '' : current.entry?.prompt ?? '')
+  const [text, setValue] = useState(() => savedScene(storage).slice(0, 1500))
+  function setText(value: string) {
+    clearError()
+    setValue(value)
+    saveScene(storage, value)
+  }
+  useEffect(() => {
+    if (!busy && current.state.turns.at(-1)?.text === text.trim() && !savedScene(storage)) setValue('')
+  }, [busy, storage])
   const { mode: currentMode, turns } = current.state
-  const name = current.entry && (placement?.displayName(current.entry.characterName) ?? current.entry.characterName)
-  const sceneTitle = current.entry?.label
-  const showSceneTitle = sceneTitle && sceneTitle !== name && sceneTitle !== current.entry?.characterName
+  const name = current.entry && sceneActor(work, placement?.displayName(current.entry.characterName) ?? current.entry.characterName, locale)
   const speakTo = name ? copy.speakTo.replace('{name}', name) : copy.question
   const acting = currentMode === 'acting' && !current.revisionChanged
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -423,27 +435,30 @@ function SceneChat({ current, copy, busy, onBack, onTurn, placement }: {
     if (!text.trim() || busy) return
     void onTurn('speak', text.trim()).then(sent => { if (sent) setText('') })
   }
-  const composer = <form onSubmit={submit}>
-    <div className={placement ? 'wc-fan-input' : undefined}>
+  const composer = <form className="scene-compose" onSubmit={submit}>
+    <div className={placement ? 'wc-fan-input' : 'conversation-input'}>
       <label>
         <textarea rows={2} aria-label={speakTo} placeholder={speakTo}
-          onKeyDown={placement ? submitOnEnter : undefined} value={text} maxLength={1500} onChange={event => setText(event.target.value)} disabled={busy}/>
+          onKeyDown={submitOnEnter} value={reply.message ? '' : text} maxLength={1500} onChange={event => setText(event.target.value)} disabled={busy}/>
       </label>
       <div className="episode-roleplay-actions">
         {placement?.switcher}
-        <button className="ui-btn episode-roleplay-enter" aria-label={copy.send} disabled={busy || !text.trim()}>{placement ? '↑' : copy.send}</button>
+        <button className="ui-btn episode-roleplay-enter" aria-label={copy.send} disabled={busy || !text.trim()}>↑</button>
       </div>
     </div>
   </form>
-  return <>
-    <header className="episode-roleplay-session-head">
-      {!current.entry ? <h3>{copy.oldSession}</h3> : showSceneTitle && <h3>{sceneTitle}</h3>}
-      <button className="ui-btn episode-roleplay-tool" type="button" disabled={busy} onClick={onBack}>{copy.chooseScene}</button>
-    </header>
-    {current.entry && <p>{current.entry.readerIdentity ? copy.identity.replace('{name}', current.entry.readerIdentity) : copy.self}</p>}
-    {current.opening && <div className="episode-roleplay-bubble">
-      <strong>{name ?? copy.fan}</strong><p>{current.opening}</p>
-    </div>}
+  const url = new URL(location.origin + (location.pathname.includes('/anime/') ? '/' + locale + '/anime/' : '/work/') +
+    encodeURIComponent(work) + '/chapter/' + encodeURIComponent(chapter))
+  url.searchParams.set('roleplay', '1')
+  if (current.entry) url.searchParams.set('roleScene', current.entry.id)
+  if (revision) url.searchParams.set('latestRevision', String(revision))
+  url.hash = 'episode-roleplay'
+  return <SceneStage work={work} chapter={chapter} locale={locale} storage={storage} embedded={placement?.world}
+    label={current.entry?.label || copy.oldSession} name={current.entry?.characterName || name || copy.fan} opening={current.opening || current.entry?.opening || ''}
+    prompt={current.entry?.prompt || ''} share={current.revisionChanged ? undefined : url.href}
+    identity={current.entry?.readerIdentity ? copy.identity.replace('{name}', current.entry.readerIdentity) : copy.self}
+    draft={text} busy={busy} pending={reply} onDraft={setText} canSpeak={acting} started={turns.length > 0}
+    header={<button type="button" disabled={busy} onClick={onBack}>{copy.chooseScene}</button>}>
     <div className="episode-roleplay-turns" role="log" aria-live="polite">
       {turns.filter(item => item.text || item.answer).map(item => <div key={item.id}>
         {item.text && <p><strong>{copy.reader}</strong>{' '}{item.text}</p>}
@@ -464,7 +479,7 @@ function SceneChat({ current, copy, busy, onBack, onTurn, placement }: {
       </section>}
       {currentMode === 'ended' && <p role="status">{copy.ended}</p>}
       {acting && (placement?.dock ? createPortal(composer, placement.dock) : composer)}
-      {currentMode !== 'ended' && <div className="episode-roleplay-actions episode-roleplay-tools">
+      {!!current.id && currentMode !== 'ended' && <div className="episode-roleplay-actions episode-roleplay-tools">
         {acting ? <>
           <button type="button" className="ui-btn" disabled={busy} onClick={() => void onTurn('verify')}>{copy.verification}</button>
           <button type="button" className="ui-btn" disabled={busy} onClick={() => void onTurn('predict')}>{copy.analyze}</button>
@@ -474,7 +489,7 @@ function SceneChat({ current, copy, busy, onBack, onTurn, placement }: {
         <button type="button" className="ui-btn" disabled={busy} onClick={() => void onTurn('exit')}>{copy.exit}</button>
       </div>}
     </>}
-  </>
+  </SceneStage>
 }
 
 function failure(error: unknown, copy: typeof zh) {
@@ -486,21 +501,47 @@ function failure(error: unknown, copy: typeof zh) {
   return copy.error
 }
 
-export function EpisodeRoleplay({ work, chapter, locale = 'zh', loginPath = '/login', isolated = false, placement }: {
-  work: string; chapter: string; locale?: Locale; loginPath?: string; isolated?: boolean; placement?: ChatPlacement
+export function EpisodeRoleplay({ work, chapter, title, locale = 'zh', loginPath = '/login', isolated = false, placement }: {
+  work: string; chapter: string; title?: string; locale?: Locale; loginPath?: string; isolated?: boolean; placement?: ChatPlacement
 }) {
   const account = useAccount()
   const reader = account && account !== 'error' && !account.pending ? account.id : undefined
   const path = 'roleplay/' + encodeURIComponent(work) + '/' + encodeURIComponent(chapter)
-  return <EpisodeRoleplayPanel key={path + '/' + (reader ?? '')} path={path} accountReady={account === null || Boolean(reader)} reader={reader} locale={locale} loginPath={loginPath} isolated={isolated} placement={placement} />
+  return <EpisodeRoleplayPanel title={title} key={JSON.stringify([path, reader, locale, placement?.character])} path={path} accountReady={account === null || Boolean(reader)} reader={reader} locale={locale} loginPath={loginPath} isolated={isolated} placement={placement} />
 }
 
-function EpisodeRoleplayPanel({ path, reader, accountReady, locale, loginPath, isolated, placement }: { accountReady: boolean; placement?: ChatPlacement; path: string; reader?: string; locale: Locale; loginPath: string; isolated: boolean }) {
+function EpisodeRoleplayPanel({ path, reader, accountReady, locale, loginPath, isolated, placement, title }: { title?: string; accountReady: boolean; placement?: ChatPlacement; path: string; reader?: string; locale: Locale; loginPath: string; isolated: boolean }) {
   const copy = labels[locale]
   const [available, setAvailable] = useState<Status | null>()
   const [data, setData] = useState<Episode>()
   const [reading, setReading] = useState(Boolean(reader))
   const [active, setActive] = useState<Session>()
+  const [choosing, setChoosing] = useState(false)
+  const [staged, setStaged] = useState<Entry>()
+  const [retry, setRetry] = useState<() => void>()
+  const [work, chapter] = path.split('/').slice(1)
+  const query = new URLSearchParams(typeof location === 'undefined' ? '' : location.search)
+  const requested = isolated ? query.get('roleScene') : null
+  const entries = roleplayEntries(data?.entries, placement?.character)
+  const initial = requested ? entries.find(item => item.id === requested) : entries.length === 1 ? entries[0] : undefined
+  const requestedRevision = query.get('latestRevision')
+  const invalidInvite = Boolean(isolated && data?.watched && requested !== null && (
+    !requested || query.getAll('roleScene').length !== 1 || !initial ||
+    (requestedRevision !== null && (query.getAll('latestRevision').length !== 1 || requestedRevision !== String(data.revision)))))
+  const selected = staged ?? (!invalidInvite && !choosing && (isolated || placement?.character) && query.get('continue') !== '1' ? initial : undefined)
+  const preview: Session | undefined = selected && data?.watched ? {
+    id: '', entry: selected, opening: selected.opening, state: { mode: 'acting', turns: [] }, revisionChanged: false,
+  } : undefined
+  const current = active ?? preview
+  const storage = JSON.stringify(['folio.scene', path, reader, locale, data?.revision, current?.entry?.id])
+  const restored = useRef(false)
+  useEffect(() => {
+    if (!data?.watched || !selected || choosing || restored.current || active) return
+    restored.current = true
+    const last = data.sessions?.find(item => item.scene === selected.id)
+    if (last) resumeSession(last.id)
+  }, [data, selected, choosing, active])
+  const reply = usePendingReply()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const { t } = useMessages()
@@ -508,6 +549,7 @@ function EpisodeRoleplayPanel({ path, reader, accountReady, locale, loginPath, i
   const [signIn, setSignIn] = useState(false)
   const retries = useRef<{ key: string; id: string }>(undefined)
   const pending = useRef(false)
+  const activeRoom = useRef('')
 
   useEffect(() => {
     const request = new AbortController()
@@ -536,26 +578,30 @@ function EpisodeRoleplayPanel({ path, reader, accountReady, locale, loginPath, i
     <p role="status">{available === null ? copy.unavailable : copy.busy}</p>
   </section>
 
-  async function run<T>(next: () => Promise<T>, apply: (result: T) => void) {
+  async function run<T>(next: () => Promise<T>, apply: (result: T) => void, again?: () => void) {
     if (pending.current) return false
     pending.current = true
     setBusy(true)
+    setRetry(undefined)
     setError('')
     try {
       apply(await next())
       retries.current = undefined
       return true
     } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') return false
       if (err instanceof ReaderRequestError && err.status === 401) {
         setSignIn(true)
         setActive(undefined)
         setData(undefined)
       } else {
+        if (again && !(err instanceof ReaderRequestError && [404, 409, 429].includes(err.status))) setRetry(() => again)
         setCreditsExhausted(isCreditError(err))
         setError(failure(err, copy))
       }
       return false
     } finally {
+      reply.finish()
       pending.current = false
       setBusy(false)
     }
@@ -574,59 +620,88 @@ function EpisodeRoleplayPanel({ path, reader, accountReady, locale, loginPath, i
   }
 
   function start(scene: Entry) {
-    return run(() => read(path + '/sessions', session, { reader, body: {
-      id: requestID('scene/' + scene.id), scene: scene.id, readerIdentity: scene.readerIdentity ?? '',
-    } }), setActive)
+    activeRoom.current = ''
+    setChoosing(true)
+    setStaged(scene)
+    setActive(undefined)
+    setError('')
+    setRetry(undefined)
   }
 
   async function send(action: Action, text = '') {
-    if (!active) return false
-    const target = path + '/sessions/' + active.id
+    if (!current || pending.current) return false
+    let sessionId = activeRoom.current || current.id
     return run(async () => {
-      try {
-        return await read(target, session, { reader, body: {
-          id: requestID(JSON.stringify([target, action, text, locale])),
-          action, text, locale,
+      const signal = reply.begin(action === 'speak' ? text : '')
+      if (!sessionId && current.entry) {
+        const scene = current.entry
+        const created = await read(path + '/sessions', session, { reader, signal, body: {
+          id: requestID('scene/' + scene.id), scene: scene.id, readerIdentity: scene.readerIdentity ?? '',
         } })
-      } catch (err) {
-        if (err instanceof ReaderRequestError && (err.status === 404 || err.code === 'revision_changed')) {
-          return read(target, session, { reader })
-        }
-        throw err
+        signal.throwIfAborted()
+        if (created.revisionChanged || created.entry?.id !== scene.id) throw new ReaderRequestError('', 409, 'revision_changed')
+        sessionId = created.id
+        activeRoom.current = sessionId
+        setActive(created)
       }
-    }, setActive)
+      const target = path + '/sessions/' + sessionId
+      const result = await read(target, session, { reader, signal, body: {
+        id: requestID(JSON.stringify([target, action, text, locale])), action, text, locale,
+      } })
+      signal.throwIfAborted()
+      if (result.id !== sessionId) throw new ReaderRequestError('', 409, 'revision_changed')
+      return result
+    }, result => {
+      if (action === 'speak') saveScene(storage, '')
+      setActive(result)
+    }, () => void send(action, text))
   }
 
   function back() {
+    setChoosing(true)
+    activeRoom.current = ''
+    setStaged(undefined)
     void run(() => read(path, episode, { reader }), next => { setActive(undefined); setData(next) })
   }
 
-  const currentEntries = roleplayEntries(data?.entries, placement?.character)
+  const currentEntries = entries
   const history = data?.watched && new URLSearchParams(location.search).get('continue') === '1'
     ? data.sessions?.filter(item => currentEntries.some(entry => entry.id === item.scene)) : undefined
+  const workTitle = title || (locale === 'zh' || !/[㐀-鿿]/u.test(available.title ?? '') ? available.title : undefined)
   const episodeLabel = copy.episode.replace('{n}', String(available.episode))
   const standaloneEntries = currentEntries.filter(entry => !data?.editorial?.commentary?.some(comment => comment.sceneId === entry.id))
 
   function resumeSession(id: string) {
-    void run(() => read(path + '/sessions/' + id, session, { reader }), setActive)
+    activeRoom.current = ''
+    void run(async () => {
+      const result = await read(path + '/sessions/' + id, session, { reader })
+      const expected = data?.sessions?.find(item => item.id === id)
+      if (result.id !== id || result.entry?.id !== expected?.scene) throw new ReaderRequestError('', 409, 'revision_changed')
+      return result
+    }, setActive, () => resumeSession(id))
   }
 
+  if (invalidInvite) return <section id="episode-roleplay" className="episode-roleplay">
+    <p role="status">{copy.revised}</p><a href={location.pathname + '?roleplay=1#episode-roleplay'}>{copy.chooseScene}</a>
+  </section>
   return (
     <section className="episode-roleplay" id="episode-roleplay" aria-labelledby="episode-roleplay-heading">
       <h2 id="episode-roleplay-heading">{data?.watched
-        ? <>{available.title && <>{available.title} </>}{episodeLabel}</>
+        ? <>{workTitle && <>{workTitle} </>}{episodeLabel}</>
         : copy.heading}</h2>
       {!data?.watched && <p className="episode-roleplay-meta">
-        {available.title && <span>{available.title}</span>} <span>{episodeLabel}</span> <span>{copy[available.status]}</span>
+        {workTitle && <span>{workTitle}</span>} <span>{episodeLabel}</span> <span>{copy[available.status]}</span>
       </p>}
-      {data?.watched && !active && <p className="episode-roleplay-notice">{copy.entryNotice}</p>}
+      {data?.watched && !current && <p className="episode-roleplay-notice">{copy.entryNotice}</p>}
       {available.status === 'aired' && !data?.watched && !signIn &&
         <button className="ui-btn episode-roleplay-enter" type="button" disabled={busy || reading || !accountReady} onClick={() => void confirm()}>{copy.confirm}</button>}
       {signIn && <a className="ui-btn" href={loginPath + '?returnTo=' + encodeURIComponent(location.pathname + location.search + '#episode-roleplay')}>
         {copy.login}
       </a>}
-      {active && (!placement?.character || active.entry?.characterName === placement.character) ? <>
-        <SceneChat onBack={back} key={active.id} current={active} copy={copy} busy={busy} onTurn={send} placement={placement} />
+      {current && (!placement?.character || current.entry?.characterName === placement.character) ? <>
+        <SceneChat revision={data?.revision} clearError={() => { setRetry(undefined); setError('') }}
+          work={work} chapter={chapter} locale={locale} reply={reply} storage={storage} onBack={back}
+          key={storage} current={current} copy={copy} busy={busy} onTurn={send} placement={placement} />
       </> : data?.watched && <>
         {Boolean(history?.length) && <section className="episode-roleplay-recent">
           <h3>{copy.previousChats}</h3>
@@ -655,17 +730,17 @@ function EpisodeRoleplayPanel({ path, reader, accountReady, locale, loginPath, i
               onClick={() => resumeSession(previous.id)}>{copy.resumeSession}</button>)}
         </div>)}
       </>}
-      {busy && <p role="status">{copy.busy}</p>}
-      {error && <p role="alert">{error} {creditsExhausted && <><ReaderLink className="ui-btn" href="/me#membership">{t('workChat.upgrade')}</ReaderLink> <ReaderLink href="/me#balance">{t('workChat.balance')}</ReaderLink></>}</p>}
+      {busy && !reply.message && <p role="status">{copy.busy}</p>}
+      {error && <p role="alert">{error} {retry && !creditsExhausted && <button type="button" disabled={busy} onClick={retry}>{sceneCopy[locale].retry}</button>} {creditsExhausted && <><ReaderLink className="ui-btn" href="/me#membership">{t('workChat.upgrade')}</ReaderLink> <ReaderLink href="/me#balance">{t('workChat.balance')}</ReaderLink></>}</p>}
     </section>
   )
 }
 
-export function EpisodeRoleplayPage({ work, chapter, locale = 'zh', loginPath }: {
-  work: string; chapter: string; locale?: Locale; loginPath?: string
+export function EpisodeRoleplayPage({ work, chapter, title, locale = 'zh', loginPath }: {
+  work: string; chapter: string; title?: string; locale?: Locale; loginPath?: string
 }) {
-  return <main className="column">
-    <EpisodeRoleplay work={work} chapter={chapter} locale={locale} loginPath={loginPath} isolated />
+  return <main className="column episode-roleplay-page">
+    <EpisodeRoleplay work={work} chapter={chapter} title={title} locale={locale} loginPath={loginPath} isolated />
     <a href={loginPath?.endsWith('/login') ? loginPath.slice(0, -'login'.length) : '/'}>{labels[locale].back}</a>
   </main>
 }

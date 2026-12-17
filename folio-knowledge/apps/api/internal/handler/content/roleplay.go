@@ -1,16 +1,31 @@
 package content
 
+// An explicit global schedule always wins. For JP releases, wait for both
+// broadcast and publication, and require a live chapter and playable scene.
+const globalEpisodeTime = `CASE
+    WHEN p.body->'regions' ? 'global' THEN (p.body#>>'{regions,global}')::timestamptz
+    WHEN p.body#>>'{regions,jp}' IS NOT NULL AND p.body->>'jpPublishedAt' IS NOT NULL
+      AND p.page='roleplay/'||(p.body->>'chapter') AND p.work=p.body->>'work'
+      AND p.body->'scenes' @> '[{}]'::jsonb
+      AND EXISTS (SELECT FROM knowledge_content_pages chapter
+        WHERE chapter.work=p.work AND chapter.page='chapter/'||(p.body->>'chapter')
+          AND chapter.body#>>'{chapter,href}' IS NOT NULL)
+    THEN greatest((p.body#>>'{regions,jp}')::timestamptz,(p.body->>'jpPublishedAt')::timestamptz)
+    END`
+
 const regionalRoleplayQuery = `
 WITH available AS (
     SELECT p.work,p.page, CASE WHEN $3='cn' AND p.body->'regions' ? 'jp' AND p.body ? 'jpPublishedAt'
-      THEN jsonb_set(p.body,'{regions,cn}',p.body->'jpPublishedAt') ELSE p.body END AS body
+      THEN jsonb_set(p.body,'{regions,cn}',p.body->'jpPublishedAt')
+      WHEN $3='global' THEN coalesce(jsonb_set(p.body,'{regions,global}',to_jsonb(` + globalEpisodeTime + `)),p.body)
+      ELSE p.body END AS body
     FROM knowledge_content_pages p WHERE p.work=$1 AND p.page LIKE 'roleplay/%'
 ),
 target AS (
     SELECT p.work, p.body
     FROM available p
     JOIN knowledge_content_publications published ON published.work=p.work AND published.published
-    WHERE p.work=$1 AND p.page='roleplay/'||$2 AND p.body->'regions' ? $3
+    WHERE p.work=$1 AND p.page='roleplay/'||$2 AND p.body->'regions'->>$3 IS NOT NULL
 ),
 regional_episodes AS MATERIALIZED (
     SELECT p.body

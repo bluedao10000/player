@@ -180,6 +180,17 @@ test('exploration proxy is authenticated and only forwards known work actions', 
   assert.equal(explorationContentHref('/character/mio'), '/character/mio?explore=1')
   assert.equal(explorationContentHref('//other.example'), undefined)
   assert.equal(explorationContentHref('javascript:alert(1)'), undefined)
+  const stop = new AbortController()
+  const turnPath = 'roleplay/example-tv/ch-1/sessions/' + session
+  const turn = await authRequest(new Request('https://reader.example/reader-auth/' + turnPath, {
+    method: 'POST', body: '{}', signal: stop.signal,
+    headers: { ...webCookie, origin: 'https://reader.example', 'Content-Type': 'application/json', 'X-Reader-ID': session },
+  }), turnPath)
+  assert.equal(turn.status, 200)
+  const upstreamSignal = upstream.mock.calls.at(-1).arguments[1].signal
+  assert.equal(upstreamSignal.aborted, false)
+  stop.abort()
+  assert.equal(upstreamSignal.aborted, true)
 })
 
 test('a work URL pins the requested session to the same panel that receives the scene scope', async t => {

@@ -4,7 +4,7 @@ import { useReaderView } from '../i18n/provider'
 import { weeklyLabels } from './weekly-labels'
 import {
   episodeKey, parseWeeklyFollows, readWeeklyWatches, weeklyChapterHref, weeklyFollowsAction,
-  weeklyLocalTime, weeklyRows, weeklyWatchesAction, type WeeklyUpdate, type WeeklyProgress,
+  weeklyLocalTime, weeklyLimit, weeklyRows, weeklyWatchesAction, type WeeklyUpdate, type WeeklyProgress,
 } from './weekly-updates'
 import './weekly-updates.css'
 
@@ -17,6 +17,7 @@ export function WeeklySection({ updates }: { updates: WeeklyUpdate[] | null }) {
 function WeeklyEpisodes({ updates, reader }: { updates: WeeklyUpdate[] | null; reader?: string }) {
   const view = useReaderView()
   const labels = weeklyLabels[view.locale]
+  const [expanded, setExpanded] = useState(false)
   const [zone, setZone] = useState('UTC')
   const [follows, setFollows] = useState<Set<string>>()
   const [watches, setWatches] = useState<{ updates: WeeklyUpdate[]; progress?: WeeklyProgress }>()
@@ -69,14 +70,14 @@ function WeeklyEpisodes({ updates, reader }: { updates: WeeklyUpdate[] | null; r
 
   const currentWatches = watches?.updates === updates ? watches : undefined
   const { watched, chatted } = currentWatches?.progress ?? {}
-  const rows = updates ? weeklyRows(updates, follows, currentWatches?.progress) : []
+  const rows = updates ? weeklyRows(updates, follows, currentWatches?.progress, expanded ? updates.length : weeklyLimit) : []
   return <section className="folio-weekly-updates" aria-labelledby="weekly-updates-heading">
     <h2 id="weekly-updates-heading">{labels.title}</h2>
     {updates === null && <p role="status">{labels.failed}</p>}
     {updates?.length === 0 && <p>{labels.empty}</p>}
     {followError && <p role="status">{followError === 'load' ? labels.followsError : labels.followError}</p>}
     {currentWatches && !watched && <p role="status">{labels.watchesError}</p>}
-    {rows.length > 0 && <ul className="folio-weekly-list">
+    {rows.length > 0 && <ul id="weekly-episodes" className="folio-weekly-list">
       {rows.map(item => <li key={episodeKey(item)}>
         <a className="folio-weekly-row" href={weeklyChapterHref(item, view.localized ? view.locale : undefined)}>
           <strong>{item.workName}</strong>
@@ -93,5 +94,11 @@ function WeeklyEpisodes({ updates, reader }: { updates: WeeklyUpdate[] | null; r
         </div>
       </li>)}
     </ul>}
+    {updates && updates.length > weeklyLimit && (
+      <button className="ui-btn folio-weekly-expand" type="button" aria-expanded={expanded}
+        aria-controls="weekly-episodes" onClick={() => setExpanded(!expanded)}>
+        {expanded ? labels.less : labels.more}
+      </button>
+    )}
   </section>
 }

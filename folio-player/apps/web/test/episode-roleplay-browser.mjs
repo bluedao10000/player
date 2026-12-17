@@ -31,7 +31,7 @@ try {
       const work = route.request().url().split('/').at(-1)
       const workHref = '/work/' + work
       await route.fulfill({ json: {
-        work: { slug: work, title: '站台纪事', hero_asset_key: '/i/' + 'a'.repeat(64) },
+        characters: [], storylines: [], scenes: [], work: { href: workHref, slug: work, title: '站台纪事', hero_asset_key: '/i/' + 'a'.repeat(64) },
         chapters: Array.from({ length: 5 }, (_, offset) => ({
           slug: ['one', 'two', 'three', 'four', 'five'][offset], episode: offset + 1,
           href: workHref + '/chapter/' + ['one', 'two', 'three', 'four', 'five'][offset],
@@ -49,13 +49,14 @@ try {
       const method = request.method()
       const input = method === 'POST' ? request.postDataJSON() : undefined
       const json = (value, code = 200) => route.fulfill({ status: code, json: value })
-      if (input) writes.push({ path, input })
+      if (input && !path.startsWith('exploration/')) writes.push({ path, input })
       else reads.push(path)
       if (path === 'state') return json(state.actor)
       if (path === 'guest/session') {
         state.guestKnown = true
         return json(guest)
       }
+      if (path.startsWith('exploration/')) return json({ sessionId: actor.id, work: 'test-serial', contextKind: 'chapter', chapter: 'four', turns: [] })
       if (!path.startsWith('roleplay/')) return json({})
       if (path.endsWith('/status')) return state.statusCode === 200 ? json(status) : json({}, state.statusCode)
       if (!state.actor && !state.guestKnown) return json({}, 401)
@@ -87,6 +88,10 @@ try {
           if (state.resumeFailures-- > 0) return json({}, 503)
           return json(record)
         }
+        if (state.turnCode === 408) {
+          await new Promise(resolve => setTimeout(resolve, 1500))
+          return json({}, 408)
+        }
         if (state.turnCode === 401) return json({ code: 'unauthorized' }, 401)
         if (state.turnCode === 403) return json({ code: 'guest_trial_exhausted', error: '免费试聊已用完' }, 403)
         if (state.turnCode === 503) return json({ code: 'unavailable' }, 503)
@@ -114,10 +119,33 @@ try {
   assert.ok(await precise.page.getByText(correct.opening).isVisible())
   assert.equal(await precise.page.getByText(other.prompt).count(), 0)
   assert.equal(await precise.page.getByText('整集点评在限定链接里隐藏').count(), 0)
+  assert.equal(await composer(precise.page).inputValue(), '')
+  const ideas = precise.page.locator('.scene-options button')
+  assert.equal(await ideas.count(), 3)
+  await ideas.first().click()
   assert.equal(await composer(precise.page).inputValue(), correct.prompt)
+  await composer(precise.page).fill('我的草稿')
+  await ideas.last().click()
+  assert.equal(await composer(precise.page).inputValue(), '我的草稿')
+  await precise.page.getByRole('button', { name: '问 Folio' }).click()
+  assert.equal(new URL(precise.page.url()).searchParams.get('discussion'), '1')
+  await precise.page.locator('.scene-ask textarea').fill('问 Folio 的草稿')
+  await precise.page.getByRole('button', { name: '和小雪聊' }).click()
+  assert.equal(new URL(precise.page.url()).searchParams.has('discussion'), false)
+  await precise.page.getByRole('button', { name: '问 Folio' }).click()
+  assert.equal(await precise.page.locator('.scene-ask textarea').inputValue(), '问 Folio 的草稿')
+  await precise.page.getByRole('button', { name: '和小雪聊' }).click()
+  assert.equal(await composer(precise.page).inputValue(), '我的草稿')
+  await composer(precise.page).dispatchEvent('keydown', { key: 'Enter', isComposing: true })
+  assert.deepEqual(precise.writes, [])
   assert.equal(await precise.page.getByRole('log').textContent(), '')
+  await precise.page.getByRole('button', { name: '本集回顾' }).click()
+  await precise.page.keyboard.press('Escape')
+  assert.equal(await precise.page.evaluate(() => document.activeElement.textContent), '本集回顾')
+  await precise.page.getByRole('button', { name: '分享场景' }).click()
   await precise.page.getByRole('button', { name: '复制场景链接' }).click()
-  assert.equal(await precise.page.evaluate(() => window.copiedScene), 'https://www.codeiy.com' + episode + query)
+  assert.equal(await precise.page.evaluate(() => window.copiedScene), base.origin + episode + query)
+  await precise.page.keyboard.press('Escape')
   assert.ok((await precise.page.locator('.episode-roleplay').boundingBox()).x >= 16)
   assert.deepEqual(precise.writes, [])
   await composer(precise.page).fill('你要等到几点？')
@@ -143,6 +171,20 @@ try {
   assert.ok(await precise.page.getByRole('link', { name: '选择本集场景' }).isVisible())
   await precise.page.close()
 
+  const interrupted = await mock({ actor, watched: true, turnCode: 408 })
+  await interrupted.go(episode + query)
+  await composer(interrupted.page).fill('先等等')
+  await send(interrupted.page).click()
+  await interrupted.page.getByRole('button', { name: '停止等待' }).click()
+  await interrupted.page.waitForFunction(() => document.querySelector('.scene-compose textarea')?.value === '先等等')
+  interrupted.state.turnCode = 200
+  await send(interrupted.page).click()
+  await interrupted.page.getByText('我来等一位朋友。').waitFor()
+  const attempts = interrupted.writes.filter(write => write.path.includes('/sessions/'))
+  if (attempts.length === 2) assert.deepEqual(attempts[0], attempts[1])
+  assert.equal(await interrupted.page.getByRole('log').getByText('先等等').count(), 1)
+  await interrupted.page.close()
+
   const original = await mock()
   await original.go('/story/last-ferry' + query.replace('#', '&watched=1#'))
   await watch(original.page).waitFor()
@@ -161,6 +203,7 @@ try {
   await composer(original.page).waitFor()
   assert.equal(await watch(original.page).count(), 0)
   assert.ok(original.writes.every(item => !item.path.includes('/sessions')))
+  await original.page.locator('.scene-options button').first().click()
   await send(original.page).click()
   await original.page.getByText('我来等一位朋友。').waitFor()
   assert.ok(original.writes.some(item => item.path === 'roleplay/tidepost/last-ferry/sessions'))
@@ -254,6 +297,7 @@ try {
   assert.deepEqual(trial.writes.slice(-3), [failed, failed, failed])
   assert.equal(await trial.page.evaluate(() => sessionStorage.getItem('folio.roleplay/test-serial/four')), null)
   await trial.page.close()
+  console.log('PASS roleplay deep links, drafts, cancellation, retries and watch gate')
 } finally {
   await browser?.close()
   await vite.close()

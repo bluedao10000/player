@@ -29,6 +29,10 @@ export default defineConfig({
         const html = await readFile(join(dir, 'index.html'), 'utf8')
         const assets = html.match(/<script [^>]*src="\/assets\/[^"]+"[^>]*><\/script>|<link [^>]*href="\/assets\/[^"]+"[^>]*>/g)
         if (!assets?.some(tag => tag.startsWith('<script'))) throw new Error('Missing reader entry')
+        // Enable cross-document navigation before external stylesheets arrive on SSI pages.
+        const transition = html.match(/<style>[^<]*@view-transition[^<]*<\/style>/)?.[0]
+        if (!transition) throw new Error('Missing reader transition styles')
+        assets.unshift(transition)
         await writeFile(join(dir, 'folio-assets.html'), assets.join('\n'))
         verifySite(dir, origins)
       },

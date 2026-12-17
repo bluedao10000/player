@@ -4,6 +4,7 @@ import type { PublishedLocale } from '../i18n/registry'
 import { chapterLabelDetails, discoveryCatalog } from '@anime/shared/knowledge'
 import type { DiscoveryWork, KnowledgeServer } from '@anime/shared/knowledge'
 
+import { featuredWork, homeSchedule } from './featured'
 import { weeklyUpdates } from './weekly-updates'
 
 export type Directory = 'works' | 'characters' | 'stories'
@@ -79,12 +80,13 @@ function recentEditions(works: DiscoveryWork[]) {
 }
 export const discoverHome = async (server?: KnowledgeServer, locale?: PublishedLocale, weeklyOrigin?: string) => {
   const [{ items, _i18n }, weekly] = await Promise.all([discoveryCatalog(server), weeklyUpdates('global', weeklyOrigin)])
-  return { ...arrangeDiscoverHome(items, locale), weekly, ...(_i18n ? { _i18n } : {}) }
+  const pinned = featuredWork(items)
+  return { ...arrangeDiscoverHome(items, locale, pinned), ...homeSchedule(items, weekly, pinned), ...(_i18n ? { _i18n } : {}) }
 }
 
-export function arrangeDiscoverHome(items: DiscoveryWork[], locale?: PublishedLocale) {
+export function arrangeDiscoverHome(items: DiscoveryWork[], locale?: PublishedLocale, pinned = featuredWork(items)) {
   const ordered = recentEditions(items)
-  const lead = ordered[0]
+  const lead = ordered.find(item => item.slug === pinned) ?? ordered[0]
   const classic = items.find(
     (w) =>
       w.origin === 'external' &&

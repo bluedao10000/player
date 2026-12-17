@@ -1670,3 +1670,25 @@ test('full-site weekly episode links keep chapter material out of the shell', as
   assert.doesNotMatch(markup, /unsafe actor opening/)
   assert.equal(fetch.mock.callCount(), 1)
 })
+
+test('localized roleplay gate matches the exact reviewed work title without requesting chapter content', async t => {
+  const { syntheticSources, translationFixture } = await import('./translation-fixtures.mjs')
+  const model = syntheticSources()
+  const fixture = await translationFixture(model)
+  t.after(fixture.close)
+  const config = { assets: assetTags, FOLIO_LOCALE_ROUTING: 'true', FOLIO_TRANSLATION_OVERLAY: 'true', TRANSLATIONS_KV: fixture.binding }
+  let title = model.work.title
+  const fetch = t.mock.method(globalThis, 'fetch', async url => {
+    assert.equal(url.href, businessOrigin + '/reader-auth/roleplay/fixture-world/opening/status')
+    return Response.json({ title, episode: 1, status: 'aired', opening: 'spoiler' })
+  })
+  const path = '/en/anime/fixture-world/chapter/opening?roleplay=1'
+  const html = await (await send(path, undefined, config)).text()
+  assert.match(html, /data-title="Reviewed fixture-world home \/title"/)
+  assert.doesNotMatch(html, /spoiler|測試作品/)
+  title = 'Changed title'
+  const stale = await (await send(path, undefined, config)).text()
+  assert.doesNotMatch(stale, /data-title=|spoiler/)
+  assert.match(stale, /Changed title/)
+  assert.equal(fetch.mock.callCount(), 2)
+})

@@ -12,7 +12,7 @@ export type WeeklyUpdate = {
 export const weeklyUpdatesPath = '/api/v1/knowledge/weekly-updates'
 export const weeklyWatchesAction = 'weekly-watches'
 export const weeklyFollowsAction = 'weekly-follows'
-const weeklyLimit = 24
+export const weeklyLimit = 24
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 export function episodeKey(item: Pick<WeeklyUpdate, 'work' | 'chapter'>) {
@@ -60,8 +60,8 @@ export async function weeklyUpdates(region: 'cn' | 'global', origin?: string) {
   }
 }
 
-export function weeklyRows(updates: WeeklyUpdate[], follows?: Set<string>, progress?: WeeklyProgress) {
-  if (!follows?.size) return updates.slice(0, weeklyLimit)
+export function weeklyRows(updates: WeeklyUpdate[], follows?: Set<string>, progress?: WeeklyProgress, limit = weeklyLimit) {
+  if (!follows?.size) return updates.slice(0, limit)
   const { watched, chatted } = progress ?? {}
   const followed = updates.filter(item => follows.has(item.work))
   const toWatch = followed.filter(item => item.status === 'aired' && !watched?.has(episodeKey(item)))
@@ -70,7 +70,7 @@ export function weeklyRows(updates: WeeklyUpdate[], follows?: Set<string>, progr
   const done = followed.filter(item => item.status === 'aired' && watched?.has(episodeKey(item)))
   const continueChat = done.filter(item => chatted?.has(episodeKey(item)))
   const finished = done.filter(item => !chatted?.has(episodeKey(item)))
-  return [...toWatch, ...continueChat, ...finished, ...toAir, ...updates.filter(item => !follows.has(item.work))].slice(0, weeklyLimit)
+  return [...toWatch, ...continueChat, ...finished, ...toAir, ...updates.filter(item => !follows.has(item.work))].slice(0, limit)
 }
 
 export function weeklyLocalTime(airedAt: string | undefined, locale: string, timeZone?: string) {

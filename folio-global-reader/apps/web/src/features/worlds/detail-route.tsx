@@ -33,7 +33,11 @@ export async function loadDetail(
       }
     }
     case 'chapter': {
-      if (new URLSearchParams(location.searchStr).get('roleplay') === '1') return { kind: 'roleplay' as const, ...data }
+      if (new URLSearchParams(location.searchStr).get('roleplay') === '1') {
+        const gate = typeof document !== 'undefined' ? document.getElementById('episode-roleplay')?.dataset : undefined
+        const title = gate?.path === location.pathname ? gate.title : undefined
+        return { kind: 'roleplay' as const, ...data, title }
+      }
       const page = await checkEditorial(await chapter({ data, view }), "chapter/" + data.slug)
       if (page.chapter.href.startsWith('/story/') && !view.localized)
         throw redirect({ href: page.chapter.href + location.searchStr + (location.hash ? "#" + location.hash : "") })
@@ -58,7 +62,7 @@ export async function loadDetail(
 
 export function WorldDetail({ data }: { data: Awaited<ReturnType<typeof loadDetail>> }) {
   const view = useReaderView()
-  if (data.kind === 'roleplay') return <EpisodeRoleplayPage work={data.work} chapter={data.slug} locale={view.locale}
+  if (data.kind === 'roleplay') return <EpisodeRoleplayPage title={data.title} work={data.work} chapter={data.slug} locale={view.locale}
     loginPath={view.localized ? '/' + view.locale + '/login' : '/login'} />
   return <RouteCoverage.Provider value={pageCoverage(data.page)}><DetailBody data={data} localized={view.localized} /></RouteCoverage.Provider>
 }

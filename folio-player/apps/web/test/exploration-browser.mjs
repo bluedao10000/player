@@ -91,14 +91,15 @@ try {
   assert.deepEqual(roleWrites, [])
   await confirm.click()
   const line = role.getByRole('textbox', { name: /^想对.+说什么？$/ })
-  await role.locator('.episode-roleplay-bubble').first().waitFor()
-  assert.equal(await line.inputValue(), '你为什么没叫醒我？')
+  await role.locator('.scene-speaker').waitFor()
+  assert.equal(await line.inputValue(), '')
+  assert.equal(await role.locator('.scene-options button').count(), 3)
   assert.equal(await role.getByRole('log').textContent(), '')
   assert.deepEqual(roleWrites.map(write => write.path.split('/').at(-1)), ['confirm'])
   for (const text of ['你好', '你要去哪里？', ...Array.from({ length: 8 }, (_, i) => `再问一次 ${i + 3}？`), '我可以一起去吗？']) {
     await line.fill(text)
     await role.getByRole('button', { name: '发送' }).click()
-    if (text !== '我可以一起去吗？') await role.getByText(text, { exact: false }).waitFor()
+    if (text !== '我可以一起去吗？') await role.getByRole('log').getByText(text, { exact: false }).waitFor()
   }
   await role.getByText(/免费试聊 10 轮已用完/).waitFor()
   const held = roleWrites.at(-1)
