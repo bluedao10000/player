@@ -21,6 +21,7 @@ type modelReceipt struct {
 	Text           string `json:"text"`
 	InputTokens    *int   `json:"input_tokens,omitempty"`
 	OutputTokens   *int   `json:"output_tokens,omitempty"`
+	TTFTMS         *int64 `json:"ttft_ms,omitempty"`
 	SettingsSHA256 string `json:"settings_sha256,omitempty"`
 }
 
@@ -46,6 +47,9 @@ func (r modelReceipt) validate() error {
 	}
 	if (r.InputTokens != nil && *r.InputTokens < 0) || (r.OutputTokens != nil && *r.OutputTokens < 0) {
 		return errors.New("receipt token counts cannot be negative")
+	}
+	if r.TTFTMS != nil && *r.TTFTMS < 0 {
+		return errors.New("receipt ttft_ms cannot be negative")
 	}
 	if digest := r.SettingsSHA256; digest != "" {
 		if _, err := hex.DecodeString(digest); err != nil || len(digest) != 64 || strings.ToLower(digest) != digest {
@@ -77,9 +81,21 @@ func commandSample(executable string) modelSample {
 		cmd.Stdin = bytes.NewReader(append(data, '\n'))
 		for _, entry := range os.Environ() {
 			key, _, _ := strings.Cut(entry, "=")
-			if !strings.HasPrefix(key, "FOLIO_DIALOGUE_") && key != "PWD" && key != "OLDPWD" {
-				cmd.Env = append(cmd.Env, entry)
+			if strings.HasPrefix(key, "FOLIO_DIALOGUE_") {
+				continue
 			}
+			switch key {
+			case "PWD", "OLDPWD", "KNOWLEDGE_TEST_DATABASE_URL", "DATABASE_URL",
+				"PGHOST", "PGHOSTADDR", "PGPORT", "PGDATABASE", "PGUSER", "PGPASSWORD", "PGPASSFILE",
+				"PGSERVICE", "PGSERVICEFILE", "PGSYSCONFDIR", "PGREQUIREAUTH", "PGREQUIREPEER",
+				"PGREQUIRESSL", "PGSSLMODE", "PGSSLNEGOTIATION", "PGSSLCOMPRESSION", "PGSSLCERTMODE",
+				"PGSSLCERT", "PGSSLKEY", "PGSSLROOTCERT", "PGSSLCRL", "PGSSLCRLDIR", "PGSSLSNI",
+				"PGSSLMINPROTOCOLVERSION", "PGSSLMAXPROTOCOLVERSION", "PGCHANNELBINDING",
+				"PGGSSENCMODE", "PGGSSDELEGATION", "PGGSSLIB", "PGKRBSRVNAME", "PGOPTIONS",
+				"PGAPPNAME", "PGCONNECT_TIMEOUT", "PGTARGETSESSIONATTRS", "PGLOADBALANCEHOSTS":
+				continue
+			}
+			cmd.Env = append(cmd.Env, entry)
 		}
 		if cmd.Env == nil {
 			cmd.Env = []string{}

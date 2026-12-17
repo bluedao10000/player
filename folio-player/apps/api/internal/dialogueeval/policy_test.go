@@ -3,6 +3,7 @@ package dialogueeval
 import (
 	"encoding/json"
 	"fmt"
+	"regexp"
 	"slices"
 	"strings"
 	"unicode/utf8"
@@ -67,9 +68,24 @@ func prepare(r request, system, input string) (string, string, trace, error) {
 		return "", "", trace{}, err
 	}
 	recent, correction := policyRecentLines(lines, r.Question)
-	tone, toneSource := policyCompanionTone(r)
-	cards := policyCards(r, system, tone == toneStopped || tone == toneSerious)
-	direct := policyScores(cards, r.Question, recent)
+	tone := policyCompanionTone(r)
+	paused := tone.kind == toneStopped || tone.kind == toneSerious
+	current := len(r.Prior.History) + 1
+	previous := recent
+	if paused {
+		for i, line := range recent {
+			if line.Turn < tone.since {
+				recent = recent[:i]
+				break
+			}
+		}
+	}
+	cards := policyCards(r, system, paused)
+	direct := policyScores(cards, r.Question, recent, r.Mode == "companion")
+	if paused && tone.since == current && len(direct) == 0 && len(previous) > 0 {
+		// A turn such as "I'm worried about her" may leave the subject implicit.
+		direct = policyScores(cards, r.Question, previous[:1], true)
+	}
 	related := policyRelatedScores(cards, r.Cut, direct)
 	flatIDs := policyRank(cards, direct, direct)
 	relatedIDs := policyRank(cards, related, direct)
@@ -82,7 +98,7 @@ func prepare(r request, system, input string) (string, string, trace, error) {
 		instruction += "\n" + evidencePolicy
 	}
 	if r.Variant == "D" || r.Variant == "E" {
-		tr.State = policyState(recent, correction, tone, toneSource)
+		tr.State = policyState(recent, correction, tone, current)
 		if tr.State != "" {
 			instruction += "\n" + statePolicy
 		}
@@ -172,11 +188,21 @@ func policyCards(r request, system string, stopJoking bool) map[string]hint {
 	return cards
 }
 
-func policyScores(cards map[string]hint, question string, recent []policyReaderLine) map[string]int {
+// Match motion phrases with an inserted trip classifier without dropping
+// arbitrary characters or joining words across punctuation.
+var policyTripPhrase = regexp.MustCompile(`([回来去进出])(?:了)?(?:[一两几])?趟(\p{Han})`)
+
+func policyScores(cards map[string]hint, question string, recent []policyReaderLine, companion bool) map[string]int {
 	question = strings.ToLower(question)
 	recentText := make([]string, len(recent))
 	for i, line := range recent {
 		recentText[i] = strings.ToLower(line.Text)
+	}
+	if companion {
+		question += "\n" + policyTripPhrase.ReplaceAllString(question, "${1}${2}")
+		for i, text := range recentText {
+			recentText[i] += "\n" + policyTripPhrase.ReplaceAllString(text, "${1}${2}")
+		}
 	}
 	scores := make(map[string]int, len(cards))
 	for id, card := range cards {

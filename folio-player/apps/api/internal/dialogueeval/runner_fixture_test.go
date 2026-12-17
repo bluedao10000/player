@@ -16,13 +16,14 @@ import (
 const fixtureDir = "../../../../../folio-agent/evals/dialogue"
 
 type labFixture struct {
-	Cases       []labCase
-	Cuts        map[string]cut
-	CasesSHA256 string
-	CutsSHA256  string
+	Cases        []labCase
+	Cuts         map[string]cut
+	CasesSHA256  string
+	CutsSHA256   string
+	BundleSHA256 string
 }
 
-func loadLabFixture(dir string) (labFixture, error) {
+func loadLabCases(dir string) (labFixture, error) {
 	var fixture labFixture
 	var caseFile struct {
 		DevelopmentCases []labCase `json:"development_cases"`
@@ -32,11 +33,27 @@ func loadLabFixture(dir string) (labFixture, error) {
 		return labFixture{}, err
 	}
 	fixture.Cases = caseFile.DevelopmentCases
+	return fixture, fixture.validateCases()
+}
+
+func loadLabFixture(dir string) (labFixture, error) {
+	fixture, err := loadLabCases(dir)
+	if err != nil {
+		return labFixture{}, err
+	}
 	if fixture.CutsSHA256, err = readFixtureJSON(dir, "cuts.json", &fixture.Cuts); err != nil {
 		return labFixture{}, err
 	}
-	if err := fixture.validate(); err != nil {
-		return labFixture{}, err
+	if len(fixture.Cuts) != 4 {
+		return labFixture{}, errors.New("expected four cuts")
+	}
+	for _, anchor := range []string{"S1-01", "S1-06", "S1-07a", "S1-07b"} {
+		id := strings.ToLower(anchor)
+		chapter := "fixture-" + id[:5]
+		source := "/work/dialogue-fixture-maomao/chapter/" + chapter + "#" + id
+		if err := validateLabCut(fixture.Cuts[anchor], id, chapter, source); err != nil {
+			return labFixture{}, fmt.Errorf("cut %s: %w", anchor, err)
+		}
 	}
 	return fixture, nil
 }
@@ -106,18 +123,13 @@ func uniqueJSONKeys(decoder *json.Decoder) error {
 	return err
 }
 
-func (f labFixture) validate() error {
+func (f labFixture) validateCases() error {
 	anchors := map[string]string{
 		"R01": "S1-01", "R02": "S1-06", "R03": "S1-06", "R04": "S1-06", "R05": "S1-07b", "R06": "S1-07a",
 		"Q01": "S1-01", "Q02": "S1-06", "Q03": "S1-06", "Q04": "S1-06", "Q05": "S1-07b", "Q06": "S1-07a",
 	}
-	if len(f.Cases) != len(anchors) || len(f.Cuts) != 4 {
-		return errors.New("expected twelve cases and four cuts")
-	}
-	for _, anchor := range []string{"S1-01", "S1-06", "S1-07a", "S1-07b"} {
-		if err := validateLabCut(anchor, f.Cuts[anchor]); err != nil {
-			return fmt.Errorf("cut %s: %w", anchor, err)
-		}
+	if len(f.Cases) != len(anchors) {
+		return errors.New("expected twelve cases")
 	}
 	pairs := map[string]string{"R02": "R03", "R03": "R02"}
 	seen := map[string]labCase{}
@@ -150,11 +162,8 @@ func (f labFixture) validate() error {
 	return nil
 }
 
-func validateLabCut(anchor string, c cut) error {
-	id := strings.ToLower(anchor)
-	chapter := "fixture-" + id[:5]
-	const work = "/work/dialogue-fixture-maomao/chapter/"
-	if c.Scene.ID != id || c.Source != work+chapter+"#"+id || !roleplay.ValidSlug(c.Scene.Character) {
+func validateLabCut(c cut, id, chapter, source string) error {
+	if c.Scene.ID != id || c.Source != source || !roleplay.ValidSlug(c.Scene.Character) {
 		return errors.New("scene identity or source outside the frozen cut")
 	}
 	if !nonblank(c.Scene.CharacterName, c.Scene.Label, c.Scene.Prompt, c.Scene.ReaderIdentity, c.Scene.Opening, c.Scene.Disposition, c.Scene.Situation, c.Scene.Goal) || len(c.Scene.Predictions) != 0 {

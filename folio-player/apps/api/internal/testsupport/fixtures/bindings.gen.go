@@ -98,6 +98,29 @@ var (
 	ReadCompletenessResults              = completenessQueries["ReadCompletenessResults"]
 )
 
+//go:embed dialogue_replay.queries
+var dialogue_replaySource string
+
+var dialogue_replayQueries = resources.Statements(dialogue_replaySource)
+
+var (
+	DialogueDatabaseName            = dialogue_replayQueries["DialogueDatabaseName"]
+	VerifyDialogueSceneSource       = dialogue_replayQueries["VerifyDialogueSceneSource"]
+	InsertDialogueScenePublication  = dialogue_replayQueries["InsertDialogueScenePublication"]
+	StageDialogueReplayWorld        = dialogue_replayQueries["StageDialogueReplayWorld"]
+	CorruptDialogueSceneRevision    = dialogue_replayQueries["CorruptDialogueSceneRevision"]
+	MoveDialogueSceneToOtherRelease = dialogue_replayQueries["MoveDialogueSceneToOtherRelease"]
+	CorruptDialogueSceneEpisode     = dialogue_replayQueries["CorruptDialogueSceneEpisode"]
+	RemoveDialogueSceneCast         = dialogue_replayQueries["RemoveDialogueSceneCast"]
+	CorruptDialogueSceneChapter     = dialogue_replayQueries["CorruptDialogueSceneChapter"]
+	CorruptDialogueSceneReturnHref  = dialogue_replayQueries["CorruptDialogueSceneReturnHref"]
+	DuplicateDialogueSceneAnchor    = dialogue_replayQueries["DuplicateDialogueSceneAnchor"]
+	ResetDialogueSceneRevision      = dialogue_replayQueries["ResetDialogueSceneRevision"]
+	RestoreDialogueSceneRelease     = dialogue_replayQueries["RestoreDialogueSceneRelease"]
+	UpsertDialogueScenePublication  = dialogue_replayQueries["UpsertDialogueScenePublication"]
+	UpdateDialogueReplayRawWorld    = dialogue_replayQueries["UpdateDialogueReplayRawWorld"]
+)
+
 //go:embed exploration_runtime.queries
 var exploration_runtimeSource string
 

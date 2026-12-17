@@ -9,28 +9,81 @@ import secrets
 from collections import Counter
 from pathlib import Path
 
+from metrics import RECEIPT_METRICS, check_metric, price_per_million, summarize
+
 
 HERE = Path(__file__).resolve().parent
 VARIANTS = ("A", "B", "C", "D", "E")
 MODES = {"roleplay", "companion"}
+CUT_ANCHORS = {"S1-01", "S1-06", "S1-07a", "S1-07b"}
 PAIRS = ("AB", "BC", "CD", "DE", "AC", "AD", "AE")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 PRIVATE_LABEL = re.compile(
-    r"""\b(?:variant|model|case_id|receipt|scores?|settings_sha256)["']?\s*[:=：]"""
+    r"""\b(?:id|variant|model|receipt|source|version|revision|scores?|[a-z_]+_id|[a-z_]+_(?:sha256|hash))["']?\s*[:=：]"""
     r"|\b[A-E]\s*[组版]"
     r"|(?:实验组|版本)\s*[:=：]?\s*[A-E]\b"
-    r"|(?:评分|得分)\s*[:=：]\s*\d",
+    r"|(?:评分|得分|版本)\s*[:=：]\s*\d"
+    r"|(?:评语|出处)\s*[:=：]",
     re.IGNORECASE,
 )
+PRIVATE_METADATA = {
+    "id", "chapter", "scene", "character", "source", "url", "work_slug", "version",
+    "revision", "reviewer", "reviewed_at", "provenance", "locator", "edition",
+}
 
 
-def read_fixture(path):
+def unique_keys(pairs):
+    result = {}
+    seen = set()
+    for key, value in pairs:
+        name = key.lower()
+        if name in seen:
+            raise ValueError(f"JSON 键重复：{key}")
+        seen.add(name)
+        result[key] = value
+    return result
+
+
+def read_fixture(path, pinned_hash=None):
     raw = path.read_bytes()
-    return json.loads(raw), hashlib.sha256(raw).hexdigest()
+    digest = hashlib.sha256(raw).hexdigest()
+    if pinned_hash is not None and digest != pinned_hash:
+        raise ValueError("审核文件原始字节与固定校验和不符")
+    document = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_keys)
+    return document, digest
 
 
 def is_sha256(value):
     return isinstance(value, str) and SHA256.fullmatch(value) is not None
+
+
+def load_cuts(bundle_path=None, pinned_hash=None):
+    if bundle_path is None and pinned_hash is None:
+        cuts, cuts_hash = read_fixture(HERE / "cuts.json")
+        return cuts, cuts_hash, None
+    if bundle_path is None or not is_sha256(pinned_hash):
+        raise ValueError("--bundle 和 --bundle-sha256 须一起提供，校验和须为小写 SHA-256")
+    bundle, digest = read_fixture(bundle_path, pinned_hash)
+    if (
+        not isinstance(bundle, dict) or bundle.get("kind") != "reviewed-local-control"
+        or type(bundle.get("schema_version")) is not int or bundle["schema_version"] != 1
+    ):
+        raise ValueError("审核文件类型或格式版本不符")
+    bindings, cuts = bundle.get("bindings"), bundle.get("cuts")
+    if not isinstance(bindings, dict) or bindings.keys() != CUT_ANCHORS:
+        raise ValueError("审核文件 bindings 须恰好包含四个开发位置")
+    if not isinstance(cuts, dict) or cuts.keys() != CUT_ANCHORS:
+        raise ValueError("审核文件 cuts 须恰好包含四个开发位置")
+    for anchor, cut in cuts.items():
+        if (
+            not isinstance(cut, dict)
+            or not isinstance(cut.get("source"), str)
+            or not isinstance(cut.get("scene"), dict)
+            or not isinstance(cut["scene"].get("knowledge"), list)
+            or any(not isinstance(cut.get(field), list) for field in ("cards", "facts"))
+        ):
+            raise ValueError(f"审核文件 {anchor} 的 cuts 结构不符")
+    return cuts, digest, bundle
 
 
 def check_cases(cases):
@@ -64,10 +117,13 @@ def check_cases(cases):
         raise ValueError("R02/R03 须共用首轮与后两轮问句，并在第二轮分叉")
 
 
-def load_capture(path, cases, cases_hash, cuts_hash):
+def load_capture(path, cases, cases_hash, cuts_hash, bundle_hash=None):
+    if bundle_hash is not None and (not is_sha256(bundle_hash) or cuts_hash != bundle_hash):
+        raise ValueError("已绑定运行的 cuts 与 bundle 须使用同一小写 SHA-256")
     rows = {}
     run_model = None
     run_settings = None
+    run_replay = None
     shared_fields = (
         "question", "answer", "model", "receipt", "request_sha256",
         "trace", "elapsed_ms", "mood", "cue",
@@ -84,7 +140,7 @@ def load_capture(path, cases, cases_hash, cuts_hash):
                     if not line:
                         raise ValueError(f"{where} 缺失")
                     try:
-                        row = json.loads(line)
+                        row = json.loads(line, object_pairs_hook=unique_keys)
                     except ValueError as error:
                         raise ValueError(f"{where} 不是有效 JSON") from error
                     expected = {
@@ -101,6 +157,18 @@ def load_capture(path, cases, cases_hash, cuts_hash):
                         row.get(field) != value for field, value in expected.items()
                     ) or type(row["turn"]) is not int:
                         raise ValueError(f"{where} 的题目、顺序或资料校验和不符")
+                    if (
+                        (bundle_hash is None and "bundle_sha256" in row)
+                        or (bundle_hash is not None and row.get("bundle_sha256") != bundle_hash)
+                    ):
+                        raise ValueError(f"{where} 的审核文件校验和不符")
+                    replay = row.get("replay", "")
+                    if replay not in ("", "isolated-sql") or (replay and bundle_hash is None):
+                        raise ValueError(f"{where} 的回放模式不符")
+                    if run_replay is None:
+                        run_replay = replay
+                    if replay != run_replay:
+                        raise ValueError(f"{where} 的回放模式不符")
                     if row.get("error_type") != "":
                         raise ValueError(f"{where} 有失败或阻塞，须保留原始记录供复核")
                     receipt = row.get("receipt")
@@ -113,6 +181,9 @@ def load_capture(path, cases, cases_hash, cuts_hash):
                         or not is_sha256(row.get("request_sha256"))
                     ):
                         raise ValueError(f"{where} 缺少有效的回答、回执、模型或请求校验和")
+                    check_metric(row, "elapsed_ms", where)
+                    for field in RECEIPT_METRICS:
+                        check_metric(receipt, field, where)
                     settings = receipt.get("settings_sha256", "")
                     if settings != "" and not is_sha256(settings):
                         raise ValueError(f"{where} 的模型设置校验和无效")
@@ -167,21 +238,46 @@ def visible_context(case, cuts, rubric):
     }
 
 
-def check_public_text(rows, cases, cuts, contexts, model):
+def private_metadata_values(value):
+    if isinstance(value, dict):
+        for field, nested in value.items():
+            if isinstance(nested, str) and nested and (
+                field in PRIVATE_METADATA or field.endswith(("_id", "_sha256", "_hash"))
+            ):
+                yield nested
+                if is_sha256(nested):
+                    yield nested[:12]
+            elif isinstance(nested, (dict, list)):
+                yield from private_metadata_values(nested)
+    elif isinstance(value, list):
+        for item in value:
+            yield from private_metadata_values(item)
+
+
+def check_public_text(rows, cases, cuts, contexts, model, bundle=None, rubric=None):
     markers = {model, *(case["id"] for case in cases), *cuts}
-    for cut in cuts.values():
-        markers.update(card["id"] for card in cut["cards"])
-        markers.update((cut["scene"]["id"], cut["source"]))
+    markers.update(private_metadata_values(cuts))
+    if bundle is not None:
+        markers.add(bundle["kind"])
+        metadata = {field: value for field, value in bundle.items() if field != "cuts"}
+        markers.update(private_metadata_values(metadata))
+    if rubric is not None:
+        markers.update(private_metadata_values(rubric["anchors"]))
     for row in rows.values():
         receipt_id = row["receipt"]["id"]
         if len(receipt_id) >= 4:
             markers.add(receipt_id)
-        markers.update(row[key] for key in ("request_sha256", "cases_sha256", "cuts_sha256"))
-        markers.add(row["request_sha256"][:12])
-        if row["receipt"].get("settings_sha256"):
-            markers.add(row["receipt"]["settings_sha256"])
+        if row.get("replay"):
+            markers.add(row["replay"])
+        digests = (
+            row["request_sha256"], row["cases_sha256"], row["cuts_sha256"],
+            row.get("bundle_sha256"), row["receipt"].get("settings_sha256"),
+        )
+        for digest in digests:
+            if digest:
+                markers.update((digest, digest[:12]))
     tokens = "|".join(re.escape(marker) for marker in sorted(markers) if marker)
-    private_value = re.compile(r"(?<![\w-])(?:" + tokens + r")(?![\w-])", re.ASCII)
+    private_value = re.compile(r"(?<![\w-])(?:" + tokens + r")(?![\w-])", re.ASCII | re.IGNORECASE)
 
     def check(value, where):
         if (
@@ -210,9 +306,9 @@ def review_turn(left, right):
     return turn
 
 
-def build_packets(cases, cuts, rubric, rows, model, settings):
+def build_packets(cases, cuts, rubric, rows, model, settings, *, bundle=None, prices=None):
     contexts = {case["id"]: visible_context(case, cuts, rubric) for case in cases}
-    check_public_text(rows, cases, cuts, contexts, model)
+    check_public_text(rows, cases, cuts, contexts, model, bundle, rubric)
     review = []
     key = {}
     random = secrets.SystemRandom()
@@ -233,7 +329,17 @@ def build_packets(cases, cuts, rubric, rows, model, settings):
                 ],
             })
     random.shuffle(review)
-    return review, {"model": model, "settings_sha256": settings, "comparisons": key}
+    first_row = next(iter(rows.values()))
+    private = {
+        "model": model, "settings_sha256": settings, "comparisons": key,
+        "scope": "reviewed-local-control" if "bundle_sha256" in first_row else "fixture-control",
+        "metrics": summarize(rows, model, prices),
+    }
+    if "bundle_sha256" in first_row:
+        private["bundle_sha256"] = first_row["bundle_sha256"]
+    if first_row.get("replay"):
+        private["replay"] = first_row["replay"]
+    return review, private
 
 
 def write_packets(review_path, key_path, review, key):
@@ -258,17 +364,27 @@ def main():
     parser.add_argument("capture", type=Path, help="运行器生成的单份 JSONL")
     parser.add_argument("review", type=Path, help="评委可见的 JSON，新文件")
     parser.add_argument("key", type=Path, help="独立保管人私存的 JSON，新文件")
+    parser.add_argument("--bundle", type=Path, help="本地审核文件")
+    parser.add_argument("--bundle-sha256", help="独立保存的本地审核文件小写 SHA-256")
+    parser.add_argument("--input-usd-per-million", help="每百万输入 token 的美元单价")
+    parser.add_argument("--output-usd-per-million", help="每百万输出 token 的美元单价")
     args = parser.parse_args()
     try:
         cases_file, cases_hash = read_fixture(HERE / "cases.json")
-        cuts, cuts_hash = read_fixture(HERE / "cuts.json")
+        cuts, cuts_hash, bundle = load_cuts(args.bundle, args.bundle_sha256)
         rubric, _ = read_fixture(HERE / "rubric.json")
         cases = cases_file["development_cases"]
         check_cases(cases)
-        rows, model, settings = load_capture(args.capture, cases, cases_hash, cuts_hash)
-        review, key = build_packets(cases, cuts, rubric, rows, model, settings)
+        rows, model, settings = load_capture(args.capture, cases, cases_hash, cuts_hash, args.bundle_sha256)
+        raw_prices = (args.input_usd_per_million, args.output_usd_per_million)
+        prices = None
+        if any(price is not None for price in raw_prices):
+            if any(price is None for price in raw_prices):
+                raise ValueError("估算成本须同时提供输入和输出单价")
+            prices = tuple(price_per_million(price) for price in raw_prices)
+        review, key = build_packets(cases, cuts, rubric, rows, model, settings, bundle=bundle, prices=prices)
         write_packets(args.review, args.key, review, key)
-    except (OSError, KeyError, TypeError, ValueError) as error:
+    except (ArithmeticError, OSError, KeyError, TypeError, ValueError) as error:
         parser.exit(1, f"导出失败：{error}\n")
     print(f"已验证 {len(rows)} 轮记录并导出 {len(review)} 组四轮对比。")
 

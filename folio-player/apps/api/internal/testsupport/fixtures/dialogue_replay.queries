@@ -1,0 +1,75 @@
+-- name: DialogueDatabaseName
+SELECT current_database()
+
+-- name: VerifyDialogueSceneSource
+WITH publication AS (
+	SELECT h.pages->('chapter/'||$4) AS chapter, h.pages->('scene/'||$5) AS scene
+	FROM published_worlds w JOIN site_knowledge_heads h ON h.work=w.slug
+	WHERE w.slug=$1 AND w.version_id=$2 AND h.revision=$3
+), passages AS (
+	SELECT p FROM publication, jsonb_array_elements(CASE
+		WHEN jsonb_typeof(chapter->'reader_passages')='array' AND chapter->'reader_passages'<>'[]'
+		THEN chapter->'reader_passages' ELSE chapter->'blocks' END) p
+)
+SELECT EXISTS (
+	SELECT FROM publication
+	WHERE chapter#>>'{chapter,slug}'=$4
+		AND scene#>>'{chapter,slug}'=$4 AND scene#>>'{scene,slug}'=$5
+		AND scene#>>'{return_to,href}'=$8
+		AND EXISTS (SELECT FROM jsonb_array_elements(scene->'scene_cast') p WHERE p->>'slug'=$9)
+		AND (SELECT count(*)=1 AND min(episode)=$6 FROM companion_published_members WHERE v=$2 AND slug=$4)
+		AND (SELECT count(*)=1 FROM passages, jsonb_array_elements_text(p->'anchors') a WHERE a=$7)
+		AND (SELECT count(*)=1 AND bool_and(p#>>'{anchors,0}'=$7 AND btrim(p->>'text')<>'')
+			FROM passages WHERE p->>'key'=scene#>>'{return_to,block_key}')
+)
+
+-- name: InsertDialogueScenePublication
+INSERT INTO site_knowledge_heads(work,market,revision,digest,pages) VALUES($1,'cn',$2,$3,$4)
+
+-- name: StageDialogueReplayWorld
+WITH w AS (INSERT INTO works(canonical_title) VALUES($4) RETURNING id),
+	run AS (
+		INSERT INTO knowledge_sync_runs(source_id,status)
+		SELECT id,'success' FROM knowledge_sources WHERE name='tidepost-original' RETURNING source_id,id
+	), v AS (
+		INSERT INTO knowledge_source_versions(id,source_id,version,checksum,metadata,run_id) OVERRIDING SYSTEM VALUE
+		SELECT $2,source_id,'reviewed-scene-replay','reviewed-scene-replay','{}',id FROM run RETURNING id
+	), release AS (
+		INSERT INTO world_releases(version_id,work_id) SELECT v.id,w.id FROM v,w RETURNING *
+	)
+INSERT INTO work_worlds(work_id,slug,version_id,revision,name,edition,intro,cast_title,origin)
+SELECT work_id,$1,version_id,$3,$4,$5,'','','original' FROM release
+
+-- name: CorruptDialogueSceneRevision
+UPDATE site_knowledge_heads SET revision=18 WHERE work=$1
+
+-- name: MoveDialogueSceneToOtherRelease
+UPDATE work_worlds SET slug='other-release' WHERE slug=$1
+
+-- name: CorruptDialogueSceneEpisode
+UPDATE site_knowledge_heads SET pages=jsonb_set(pages,'{members,0,episode}','3') WHERE work=$1
+
+-- name: RemoveDialogueSceneCast
+UPDATE site_knowledge_heads SET pages=pages #- '{scene/isolated-scene,scene_cast,0}' WHERE work=$1
+
+-- name: CorruptDialogueSceneChapter
+UPDATE site_knowledge_heads SET pages=jsonb_set(pages,'{scene/isolated-scene,chapter,slug}','"next"') WHERE work=$1
+
+-- name: CorruptDialogueSceneReturnHref
+UPDATE site_knowledge_heads SET pages=jsonb_set(pages,'{scene/isolated-scene,return_to,href}','"/wrong"') WHERE work=$1
+
+-- name: DuplicateDialogueSceneAnchor
+UPDATE site_knowledge_heads SET pages=jsonb_set(pages,'{chapter/episode,reader_passages,1,anchors,0}','"passage-isolated-scene"') WHERE work=$1
+
+-- name: ResetDialogueSceneRevision
+UPDATE site_knowledge_heads SET revision=$2 WHERE work=$1
+
+-- name: RestoreDialogueSceneRelease
+UPDATE work_worlds SET slug=$1 WHERE slug='other-release'
+
+-- name: UpsertDialogueScenePublication
+INSERT INTO site_knowledge_heads(work,market,revision,digest,pages) VALUES($1,'cn',$2,$3,$4)
+ON CONFLICT(work) DO UPDATE SET pages=excluded.pages, digest=excluded.digest
+
+-- name: UpdateDialogueReplayRawWorld
+UPDATE work_worlds SET name=$2,edition=$3,intro=$4 WHERE slug=$1

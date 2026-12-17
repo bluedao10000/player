@@ -15,8 +15,28 @@ import (
 const engineLocale = exploration.DefaultResponseLocale
 
 func play(ctx context.Context, r request, model invoke) (session, trace, error) {
+	return enginePlay(ctx, r, model, nil, false, &engineTools{ctx: ctx})
+}
+
+func playWithSceneReplay(ctx context.Context, r request, model invoke, replay *sceneReplay) (session, trace, error) {
+	if replay == nil {
+		return r.Prior, trace{}, errors.New("verified scene replay is unavailable")
+	}
+	return enginePlay(ctx, r, model, replay, false, &engineTools{ctx: ctx})
+}
+
+func enginePlay(ctx context.Context, r request, model invoke, replay *sceneReplay, consent bool, tools *engineTools) (session, trace, error) {
 	if err := ctx.Err(); err != nil {
 		return r.Prior, trace{}, err
+	}
+	var entry sceneReplayEntry
+	if replay != nil {
+		var err error
+		entry, err = replay.entry(r.Anchor, r.Cut)
+		if err != nil {
+			return r.Prior, trace{}, err
+		}
+		r.Cut = entry.cut
 	}
 	switch r.Mode {
 	case "roleplay":
@@ -30,11 +50,17 @@ func play(ctx context.Context, r request, model invoke) (session, trace, error) 
 		next, err := roleplay.Turn(ctx, roleplay.ModelFunc(engineInvoke(r, model, &details)), r.Cut.Scene, prior, input, engineLocale)
 		return engineRoleResult(ctx, r.Prior, next, details, err)
 	case "companion":
-		material, err := engineCutContext(r)
+		var material exploration.Context
+		var err error
+		if replay == nil {
+			material, err = engineCutContext(r)
+		} else {
+			material, err = replay.readContext(ctx, entry, r, consent)
+		}
 		if err != nil {
 			return r.Prior, trace{}, err
 		}
-		return engineExecuteCompanion(ctx, r, material, model, &engineTools{ctx: ctx})
+		return engineExecuteCompanion(ctx, r, material, model, tools)
 	default:
 		return r.Prior, trace{}, fmt.Errorf("unknown dialogue mode %q", r.Mode)
 	}
@@ -95,7 +121,11 @@ func engineCutContext(r request) (exploration.Context, error) {
 	if chapter == "" {
 		return exploration.Context{}, errors.New("dialogue cut has no scene")
 	}
-	position := exploration.Position{Kind: "scene", Chapter: chapter, Scene: scene.ID, Anchor: scene.ID}
+	anchor := scene.ID
+	if _, fragment, ok := strings.Cut(r.Cut.Source, "#"); ok && fragment == "passage-"+scene.ID {
+		anchor = fragment
+	}
+	position := exploration.Position{Kind: "scene", Chapter: chapter, Scene: scene.ID, Anchor: anchor}
 	members := exploration.VisibleMembers([]companion.Member{{Chapter: chapter}}, position)
 	material := exploration.Context{
 		Title: scene.Label, Edition: "隔离评测场景", Position: position, History: r.Prior.History,
@@ -133,8 +163,7 @@ func engineVisibleHistory(material exploration.Context) []exploration.HistoryEnt
 }
 
 func playCompanion(ctx context.Context, r request, material exploration.Context, model invoke) (session, trace, error) {
-	// This separately projected Player context has no link to the simulated cut.
-	// A supplemental card needs provenance in the exact publication being replayed.
+	// The visibility probe uses a separate synthetic Player context.
 	r.Cut = cut{}
 	return engineExecuteCompanion(ctx, r, material, model, &engineTools{ctx: ctx})
 }

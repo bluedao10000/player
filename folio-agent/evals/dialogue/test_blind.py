@@ -1,3 +1,4 @@
+import copy
 import hashlib
 import json
 import tempfile
@@ -45,12 +46,22 @@ class BlindTest(unittest.TestCase):
                         "score": "internal-score",
                     }
 
-    def load(self):
+    def load(self, cuts_hash=None, bundle_hash=None):
         self.capture.write_text(
             "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in self.rows.values()),
             encoding="utf-8",
         )
-        return blind.load_capture(self.capture, self.cases, self.cases_hash, self.cuts_hash)
+        return blind.load_capture(self.capture, self.cases, self.cases_hash, cuts_hash or self.cuts_hash, bundle_hash)
+
+    def write_bundle(self, payload):
+        path = self.directory / "bundle.json"
+        payload = {
+            "schema_version": 1, "kind": "reviewed-local-control",
+            "bindings": {anchor: {} for anchor in self.cuts}, **payload,
+        }
+        raw = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode()
+        path.write_bytes(raw)
+        return path, hashlib.sha256(raw).hexdigest()
 
     def test_pairs_are_complete_and_metadata_stays_private(self):
         blind.check_cases(self.cases)
@@ -123,6 +134,104 @@ class BlindTest(unittest.TestCase):
         row.pop("cue")
         self.rows["C", "R03", 2]["receipt"]["settings_sha256"] = "a" * 64
         with self.assertRaisesRegex(ValueError, "模型或设置"):
+            self.load()
+
+    def test_bundle_is_pinned_and_never_mixed_with_fixture_rows(self):
+        path, digest = self.write_bundle({"cuts": self.cuts})
+        with self.assertRaisesRegex(ValueError, "一起提供"):
+            blind.load_cuts(path)
+        with self.assertRaisesRegex(ValueError, "一起提供"):
+            blind.load_cuts(pinned_hash=digest)
+        with self.assertRaisesRegex(ValueError, "小写"):
+            blind.load_cuts(path, digest.upper())
+        path.write_bytes(path.read_bytes().rstrip())
+        with self.assertRaisesRegex(ValueError, "原始字节"):
+            blind.load_cuts(path, digest)
+        path, digest = self.write_bundle({"cuts": self.cuts, "schema_version": True})
+        with self.assertRaisesRegex(ValueError, "类型或格式版本"):
+            blind.load_cuts(path, digest)
+        path, digest = self.write_bundle({"cuts": self.cuts, "bindings": {}})
+        with self.assertRaisesRegex(ValueError, "bindings.*四个开发位置"):
+            blind.load_cuts(path, digest)
+        path, digest = self.write_bundle({"cuts": {"S1-06": self.cuts["S1-06"]}})
+        with self.assertRaisesRegex(ValueError, "四个开发位置"):
+            blind.load_cuts(path, digest)
+
+        target = ("E", "Q06", 4)
+        self.rows[target]["bundle_sha256"] = None
+        with self.assertRaisesRegex(ValueError, "审核文件校验和"):
+            self.load()
+        for row in self.rows.values():
+            row.update(bundle_sha256=digest, cuts_sha256=digest)
+        self.load(digest, digest)
+        self.rows[target].pop("bundle_sha256")
+        with self.assertRaisesRegex(ValueError, "审核文件校验和"):
+            self.load(digest, digest)
+        self.rows[target]["bundle_sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "审核文件校验和"):
+            self.load(digest, digest)
+        self.rows[target].update(bundle_sha256=digest, cuts_sha256=self.cuts_hash)
+        with self.assertRaisesRegex(ValueError, "资料校验和"):
+            self.load(digest, digest)
+
+    def test_optional_sql_replay_requires_consistent_binding(self):
+        target = ("A", "R01", 1)
+        self.rows[target]["replay"] = "isolated-sql"
+        with self.assertRaisesRegex(ValueError, "回放模式"):
+            self.load()
+        digest = "1" * 64
+        for row in self.rows.values():
+            row.update(bundle_sha256=digest, cuts_sha256=digest, replay="isolated-sql")
+        self.load(digest, digest)
+        self.rows[target].pop("replay")
+        with self.assertRaisesRegex(ValueError, "回放模式"):
+            self.load(digest, digest)
+
+    def test_only_reviewed_projection_is_public(self):
+        cuts = copy.deepcopy(self.cuts)
+        cuts["S1-06"]["facts"].append("这句已审定，可供伴读评委查看。")
+        cuts["S1-06"]["cards"][0]["id"] = "f12"
+        bundle = {
+            "cuts": cuts, "reviewer": "private-reviewer", "work_slug": "private-edition",
+            "extra_material": "internal-unreleased-text",
+            "bindings": {anchor: {"chapter": "private-chapter", "notes": "internal-note"} for anchor in cuts},
+        }
+        path, digest = self.write_bundle(bundle)
+        loaded_cuts, cuts_hash, loaded_bundle = blind.load_cuts(path, digest)
+        for row in self.rows.values():
+            row.update(bundle_sha256=digest, cuts_sha256=digest)
+        rows, model, settings = self.load(cuts_hash, digest)
+        review, key = blind.build_packets(
+            self.cases, loaded_cuts, self.rubric, rows, model, settings, bundle=loaded_bundle,
+        )
+        public = json.dumps(review, ensure_ascii=False)
+        self.assertIn("这句已审定，可供伴读评委查看。", public)
+        for marker in (digest, "private-reviewer", "private-edition", "internal-unreleased-text",
+                       "private-chapter", "internal-note", "bundle_sha256", "metrics"):
+            self.assertNotIn(marker, public)
+        self.assertEqual(key["bundle_sha256"], digest)
+        for marker in (digest, digest[:12], "private-reviewer", "private-chapter", "f12", "评语：再写一遍"):
+            with self.subTest(marker=marker):
+                rows["A", "R01", 1]["answer"] = f"你刚刚说 {marker}。"
+                with self.assertRaisesRegex(ValueError, "可能泄露"):
+                    blind.build_packets(
+                        self.cases, loaded_cuts, self.rubric, rows, model, settings, bundle=loaded_bundle,
+                    )
+
+    def test_rejects_invalid_metrics_and_changed_shared_metrics(self):
+        target = ("A", "R01", 1)
+        row = self.rows[target]
+        for record, field in ((row, "elapsed_ms"), (row["receipt"], "ttft_ms"),
+                              (row["receipt"], "input_tokens"), (row["receipt"], "output_tokens")):
+            for value in (-1, "5", False, 1.5, None):
+                with self.subTest(field=field, value=value):
+                    record[field] = value
+                    with self.assertRaisesRegex(ValueError, field):
+                        self.load()
+            record[field] = 0
+        self.load()
+        self.rows["A", "R03", 1]["receipt"]["ttft_ms"] = 1
+        with self.assertRaisesRegex(ValueError, "未完整复用"):
             self.load()
 
     def test_rejects_answer_containing_unblinding_metadata(self):

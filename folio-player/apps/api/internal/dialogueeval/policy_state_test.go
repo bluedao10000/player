@@ -30,78 +30,114 @@ const (
 	toneSerious policyTone = "转入正题"
 )
 
-const toneClause = `(?:^|[，。！？;,.!?]\s*)`
-const toneAction = `(?:玩梗|接梗|开(?:个)?玩笑|说笑|调侃|打趣|逗(?:我|了)|嗑(?:糖|了))`
+const toneAction = `(?:拿[^，。！？；;,.!?:：◊]{1,12})?(?:玩梗|接梗|开(?:个)?玩笑|说笑|调侃|打趣|逗我?|嗑糖?)`
+const toneEnding = `(?:了)?(?:[吧啊呀啦嘛]|好不好|好吗|行吗)?$`
+const tonePast = `(?:刚才|先前|之前|过去|从前|以前|小时候|当时|那时|曾经|原先)`
 
 var (
-	policyStopTone = regexp.MustCompile(`(?i)` + toneClause +
-		`(?:(?:我们|咱们|你|还是|就|先|请|暂时|现在)*(?:别再?|不要再?|停止)` + toneAction +
-		`|(?:先)?(?:说正事|认真点)|(?:please )?(?:stop |no more |don't )(?:the )?(?:jok(?:es?|ing)|teasing|memes)\b)`)
-	policyAllowTone = regexp.MustCompile(`(?i)` + toneClause +
-		`(?:(?:我们|咱们|你|现在|还是|又)*(?:可以|继续|接着|再)+` + toneAction +
-		`|` + toneAction + `(?:也行|也可以|吧)|(?:you can |let's |feel free to )(?:joke|keep joking|tease)\b)`)
-	policySeriousConcern = regexp.MustCompile(`(?i)` + toneClause +
-		`(?:(?:说真的|说实话|讲真|认真(?:说|讲)|玩笑归玩笑|不开玩笑了?)[，、:： ]*[^，。！？;,.!?]{0,20}?我(?:其实|现在|反而|真的|有点|更|还是|挺|倒|开始|真的很|很)*(?:担心|害怕|怕|不安|难受|笑不出来)` +
-		`|(?:seriously|jokes aside|on a serious note)[, :]+(?:this (?:really )?worries me|i(?:'m| am) (?:really |a little )?(?:worried|afraid|concerned)))`)
-	policyPastConcern = regexp.MustCompile(`刚才|先前|之前|过去|从前|以前|小时候|当时|那时|曾经|原先`)
+	policyStopTone = regexp.MustCompile(`(?i)^(?:(?:我们|咱们|你|还是|就|先|请|暂时|现在)*(?:别再?|不要再?|停止)` + toneAction + toneEnding +
+		`|(?:先)?(?:说正事|认真点|不开玩笑)` + toneEnding + `|(?:please )?(?:stop |no more |don't )(?:the )?(?:jok(?:es?|ing)|teasing|memes)\b)`)
+	policyAllowTone = regexp.MustCompile(`(?i)^(?:(?:我们|咱们|你|现在|还是|又)*(?:可以|继续|接着|再)+` + toneAction + toneEnding +
+		`|` + toneAction + `(?:也行|也可以|吧)$|(?:you can |let's |feel free to )(?:joke|keep joking|tease)\b)`)
+	policyToneQuote      = regexp.MustCompile(`“[^”]*”|「[^」]*」|『[^』]*』|‘[^’]*’|"[^"]*"`)
+	policyToneSentence   = regexp.MustCompile(`[。！？；;.!?\n]+`)
+	policyToneClause     = regexp.MustCompile(`[，、：,:]+`)
+	policyToneReport     = regexp.MustCompile(`(?i)(?:说(?:过|了)?|问(?:过|了)?|写道|写着|提到|建议|提醒|转述|(?:原话|台词)是|\b(?:said|asked|wrote))$`)
+	policyToneAside      = regexp.MustCompile(`(?i)^(?:说真的|说实话|讲真|认真(?:说|讲)|玩笑归玩笑|seriously|jokes aside|on a serious note)$`)
+	policyConcern        = regexp.MustCompile(`(?i)^(?:(?:但(?:是)?|不过|其实|现在|这会儿|此刻)*我(?:其实|现在|反而|真的|有点儿?|更|还是|挺|倒|开始|是在|在|真|很)*(?:担心|害怕|怕|不安|难受|笑不出来)|this (?:really )?worries me|i(?:'m| am) (?:really |a little )?(?:worried|afraid|concerned)\b)`)
+	policyPastConcern    = regexp.MustCompile(`^(?:但(?:是)?|不过|其实|我)*` + tonePast)
+	policyPastAside      = regexp.MustCompile(tonePast)
+	policyCurrentConcern = regexp.MustCompile(`^(?:但(?:是)?|不过|其实|我)*(?:现在|这会儿|此刻)`)
 )
 
-func policyToneCommand(text string) policyTone {
-	stop, allow := policyStopTone.FindAllStringIndex(text, -1), policyAllowTone.FindAllStringIndex(text, -1)
-	if len(stop) > 0 && (len(allow) == 0 || stop[len(stop)-1][0] > allow[len(allow)-1][0]) {
-		return toneStopped
-	}
-	if len(allow) > 0 {
-		return toneAllowed
-	}
-	return ""
-}
-
-func policyChangesTopic(text string) bool {
-	for _, match := range policySeriousConcern.FindAllString(text, -1) {
-		if !policyPastConcern.MatchString(match) {
-			return true
-		}
-	}
-	return false
-}
-
-// Keep a conversational change and an explicit stop distinct. A current change
-// never weakens an explicit stop, and both end when the reader reopens joking.
-func policyCompanionTone(r request) (policyTone, string) {
-	if r.Mode != "companion" {
-		return "", ""
-	}
-	if tone := policyToneCommand(r.Question); tone != "" {
-		return tone, "本轮"
-	}
-	pivotSource := ""
-	if policyChangesTopic(r.Question) {
-		pivotSource = "本轮"
-	}
-	for i := len(r.Prior.History) - 1; i >= 0; i-- {
-		turn := r.Prior.History[i]
-		if strings.TrimSpace(turn.Answer) == "" || exploration.ExplicitReveal(turn.Question) {
-			continue
-		}
-		source := fmt.Sprintf("读者第%d轮", i+1)
-		switch policyToneCommand(turn.Question) {
-		case toneStopped:
-			return toneStopped, source
-		case toneAllowed:
-			if pivotSource != "" {
-				return toneSerious, pivotSource
+func policyReaderTone(text string) policyTone {
+	var tone policyTone
+	for _, sentence := range policyToneSentence.Split(policyToneQuote.ReplaceAllString(text, "◊"), -1) {
+		var reporting, past, aside bool
+		for _, clause := range policyToneClause.Split(sentence, -1) {
+			clause = strings.TrimSpace(clause)
+			if policyToneAside.MatchString(clause) {
+				aside = true
+				continue
 			}
-			return toneAllowed, source
-		}
-		if pivotSource == "" && policyChangesTopic(turn.Question) {
-			pivotSource = source
+			reporting = reporting || policyToneReport.MatchString(clause)
+			past = policyPastConcern.MatchString(clause) || (past && !policyCurrentConcern.MatchString(clause))
+			if reporting || past {
+				continue
+			}
+			switch {
+			case policyStopTone.MatchString(clause):
+				tone = toneStopped
+			case policyAllowTone.MatchString(clause):
+				tone = toneAllowed
+			case tone != toneStopped && policyStatesConcern(clause, aside):
+				tone = toneSerious
+			}
+			aside = false
 		}
 	}
-	if pivotSource != "" {
-		return toneSerious, pivotSource
+	return tone
+}
+
+func policyStatesConcern(clause string, aside bool) bool {
+	if prefix, _, found := strings.Cut(clause, "我"); aside && found && !policyToneReport.MatchString(prefix) {
+		// An explicit aside can introduce context before the reader says how they feel.
+		if utf8.RuneCountInString(prefix) <= 20 && !policyPastAside.MatchString(prefix) && !strings.Contains(prefix, "◊") {
+			clause = clause[len(prefix):]
+		}
 	}
-	return "", ""
+	match := policyConcern.FindStringIndex(clause)
+	if match == nil || strings.HasSuffix(clause, "吗") {
+		return false
+	}
+	following := clause[match[1]:]
+	if strings.HasSuffix(clause[:match[1]], "怕") && (strings.HasPrefix(following, "是") || strings.HasPrefix(following, "不是")) {
+		return false
+	}
+	return !strings.HasPrefix(following, "不起")
+}
+
+type policyToneState struct {
+	kind   policyTone
+	source int
+	since  int
+}
+
+// A recent change of subject may move the conversation on while an explicit
+// stop still applies. Only the reader can lift that stop.
+func policyCompanionTone(r request) policyToneState {
+	if r.Mode != "companion" {
+		return policyToneState{}
+	}
+	current := len(r.Prior.History) + 1
+	pivot := 0
+	for i := current; i > 0; i-- {
+		text := r.Question
+		if i < current {
+			turn := r.Prior.History[i-1]
+			if strings.TrimSpace(turn.Answer) == "" || exploration.ExplicitReveal(turn.Question) {
+				continue
+			}
+			text = turn.Question
+		}
+		switch policyReaderTone(text) {
+		case toneStopped:
+			return policyToneState{kind: toneStopped, source: i, since: max(i, pivot)}
+		case toneAllowed:
+			if pivot == 0 {
+				return policyToneState{kind: toneAllowed, source: i, since: i}
+			}
+			return policyToneState{kind: toneSerious, source: pivot, since: pivot}
+		case toneSerious:
+			if pivot == 0 {
+				pivot = i
+			}
+		}
+	}
+	if pivot > 0 {
+		return policyToneState{kind: toneSerious, source: pivot, since: pivot}
+	}
+	return policyToneState{}
 }
 
 // Only recover reader quotes carried by both the accepted session and the base
@@ -190,28 +226,21 @@ func policyRecentLines(lines []policyReaderLine, current string) ([]policyReader
 	return recent, ""
 }
 
-func policyState(recent []policyReaderLine, correction string, tone policyTone, toneSource string) string {
+func policyState(recent []policyReaderLine, correction string, tone policyToneState, current int) string {
 	var quotes []string
 	remaining := maxStateRunes
-	if tone != "" {
-		agreement := string(tone) + "（" + toneSource + "）"
+	if tone.kind != "" {
+		source := "本轮"
+		if tone.source != current {
+			source = fmt.Sprintf("读者第%d轮", tone.source)
+		}
+		agreement := string(tone.kind) + "（" + source + "）"
 		quotes = append(quotes, agreement)
 		remaining -= utf8.RuneCountInString(agreement) + 1
 	}
 	if correction != "" {
 		quotes = append(quotes, policyStateQuote("本轮更正", correction, remaining))
 		return strings.Join(quotes, "\n")
-	}
-	if tone == toneSerious {
-		if toneSource == "本轮" {
-			return strings.Join(quotes, "\n")
-		}
-		for i, line := range recent {
-			if policyChangesTopic(line.Text) {
-				recent = recent[:i+1]
-				break
-			}
-		}
 	}
 	for i, line := range recent {
 		// Reserve enough room for both excerpts when both survive the correction.
