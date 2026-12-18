@@ -170,8 +170,6 @@ export type ExplorationTurn = ExplorationQuestion & {
   streamVersion?: 1
   streamAttempt?: number
   media?: ExplorationMedia[]
-  // Client-only and set by the first live SSE connection for a local submission.
-  liveMediaExposure?: string[]
   bindings?: AnswerBinding[]
   followUps?: string[]
   answerStatus?: 'full' | 'limited' | 'gap'

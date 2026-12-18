@@ -1,4 +1,3 @@
-import { track } from '../analytics/events'
 import { Speaker } from './conversation'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerContext, type ComposerControls, type ComposerStarter } from './chat-composer'
@@ -121,20 +120,12 @@ function ExplorationPanel({
   const [busy, setBusy] = useState(false)
   const [load, setLoad] = useState(0)
   const reconnectStream = useRef<() => void>(undefined)
-  const submittedTurn = useRef<string | undefined>(undefined)
   const mutation = useRef(false)
   const positionSaved = useRef(false)
   const entrySession = useRef<{ id: string; request?: Promise<ExplorationSession> } | undefined>(undefined)
   const heading = useRef<HTMLHeadingElement>(null)
   const dock = useRef<HTMLDivElement>(null)
   const turns = session?.turns ?? noTurns
-  const measured=useRef('')
-  useEffect(()=>{
-    const done=turns.find(t=>t.id===submittedTurn.current&&t.status==='completed')
-    if(!done || measured.current===done.id)return
-    measured.current=done.id
-    track('chat_reply')
-  }, [turns])
   const lastCompleted = latestCompletedExplorationTurn(turns)
   const running = turns.find((turn) => turn.status === 'running')
   const streamTurnId = running?.streamVersion === 1 ? running.id : undefined
@@ -285,14 +276,7 @@ function ExplorationPanel({
         }
         positionSaved.current = true
         pinnedSession.current = data.sessionId
-        setSession(current => {
-          if (current?.sessionId !== data.sessionId) return data
-          const live = current.turns.find(turn => turn.id === submittedTurn.current)
-          if (!live?.liveMediaExposure?.length) return data
-          return { ...data, turns: data.turns.map(turn => turn.id === live.id
-            ? { ...turn, liveMediaExposure: live.liveMediaExposure }
-            : turn) }
-        })
+        setSession(data)
         setConnectionIssue('')
         if (data.turns.some((turn) => turn.status === 'running' && turn.streamVersion !== 1))
           timer = window.setTimeout(wake, 1500)
@@ -384,7 +368,6 @@ function ExplorationPanel({
 
     const stream = openExplorationTurnStream({
       work: work.slug, sessionId, readerId, turn, signal: lifecycle.signal,
-      measureLiveMedia: submittedTurn.current === turn.id,
       onTurn(next) {
         setSession(current => {
           if (current?.sessionId !== sessionId) return current
@@ -472,7 +455,6 @@ function ExplorationPanel({
         updateDraft(displayQuestion(body.question))
         setAttempt(undefined)
         setExhausted(err.code === 'guest_trial_exhausted')
-        if (err.code === 'guest_trial_exhausted') track('guest_trial_exhausted')
         setTrialMessage(err.message)
         return
       }
@@ -488,7 +470,6 @@ function ExplorationPanel({
     if (accountPending || accountError || missingSession || (readerId && !session) || running || attempt || mutation.current || !text.trim()) return
     const question = { ...position, id: failedId ?? crypto.randomUUID(), question: text.trim(),
       ...(failedId ? { retryFailed: true } : {}) }
-    submittedTurn.current = question.id
     updateDraft(displayQuestion(question.question))
     setAttempt(question)
     requestAnimationFrame(() => thread.current?.lastElementChild?.scrollIntoView({ block: 'start' }))

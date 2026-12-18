@@ -1,4 +1,3 @@
-import { track } from '../analytics/events'
 
 export function communityUrl(value?: string) {
   if (!value?.startsWith('https://')) return
@@ -14,8 +13,7 @@ export function communityUrl(value?: string) {
 export function CommunityLink({ trial = false }: { trial?: boolean }) {
   const href = communityUrl(import.meta.env.VITE_FOLIO_COMMUNITY_URL)
   if (!href) return null
-  return <a href={href} className="community-link" target="_blank" rel="noopener noreferrer"
-    onClick={() => track('community_click')}>
+  return <a href={href} className="community-link" target="_blank" rel="noopener noreferrer">
     {trial ? '许愿新番' : import.meta.env.VITE_FOLIO_COMMUNITY_LABEL?.trim() || '追番同好群 · 许愿新番'}
   </a>
 }

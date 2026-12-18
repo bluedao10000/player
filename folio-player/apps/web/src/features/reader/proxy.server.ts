@@ -1,5 +1,4 @@
 import { explorationRequestAllowed, explorationSessionId, explorationTurnEventsPath, explorationUpstream, isExplorationSequence, roleplayRequest } from '@anime/shared/exploration'
-import { copyCounter } from '../analytics/umami.server'
 import { serverKnowledgeApiUrl } from '@anime/shared/knowledge'
 import { imageUrl } from '../../lib/images'
 import { readBody } from '../../lib/request-body.server'
@@ -43,8 +42,6 @@ export async function authRequest(request: Request, path: string, clientIP?: str
     (post
       ? ![
           'guest/session',
-          'analytics',
-          'companion-exposure',
           'code',
           'verify',
           'logout',
@@ -72,11 +69,10 @@ export async function authRequest(request: Request, path: string, clientIP?: str
   const guestChat = roleplay === 'reader' || roleplay === 'turn' || explorationRequestAllowed(path, post)
   const guest = (guestChat || path === 'activity' || provision || callback || path === 'verify' || path === 'logout')
     ? credential(request, 'folio_guest') : undefined
-  const packVisit = guest && guestChat && post && request.headers.get('x-pack-visit')
   if (
     !token && !guest && !provision && roleplay !== 'status' &&
     !callback && !companionArt &&
-    !['analytics', 'methods', 'wechat/start', 'code', 'verify'].includes(path)
+    !['methods', 'wechat/start', 'code', 'verify'].includes(path)
   )
     return path === 'state' ? reply(200, 'null') : reply(401)
   const cursor = events ? request.headers.get('last-event-id') : null
@@ -142,14 +138,10 @@ export async function authRequest(request: Request, path: string, clientIP?: str
         headers: {
           'Content-Type': 'application/json',
           Authorization: token ? 'Bearer ' + token : '',
-          ...(packVisit && /^[a-f0-9-]{36}\/[a-f0-9-]{36}$/.test(packVisit) ? { 'X-Pack-Visit': packVisit } : {}),
           ...(guest && path !== 'logout' ? { 'X-Guest-Token': guest } : {}),
           ...(clientIP && (provision || (guest && guestChat && post)) ? { 'X-Guest-IP': clientIP } : {}),
           ...(events ? { Accept: 'text/event-stream' } : {}),
           ...(cursor !== null ? { 'Last-Event-ID': cursor } : {}),
-          ...(['analytics', 'companion-exposure'].includes(path) ? { 'User-Agent': request.headers.get('user-agent') || '' } : {}),
-          ...(path === 'companion-exposure' ? { 'Sec-Purpose': request.headers.get('sec-purpose') ?? '',
-            Purpose: request.headers.get('purpose') ?? '' } : {}),
           'X-Reader-ID': request.headers.get('x-reader-id') ?? '',
         },
         redirect: 'error',
@@ -191,10 +183,6 @@ export async function authRequest(request: Request, path: string, clientIP?: str
       headers.set('Content-Type', 'image/webp')
       headers.set('Cache-Control', 'no-store, no-transform')
       return reply(200, upstream.body)
-    }
-    if (path === 'analytics' && upstream.status === 201) {
-      copyCounter(await upstream.text())
-      return reply(204)
     }
     if (start && upstream.ok) {
       const { url, proof } = await upstream.json()

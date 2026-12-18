@@ -1,6 +1,5 @@
 import { qrMatrix, drawQr } from '../../lib/qr'
 import { cardUrl } from './share-url'
-import { track } from '../analytics/events'
 import { useEffect, useRef, useState } from 'react'
 import { PreviewButton } from './answer-research'
 import { isMood, moodLabels } from './roleplay-mood'
@@ -51,11 +50,6 @@ function ShareCanvas({ card }: { card: Card }) {
   const credit = card.speaker ? ['AI 同人演绎', prior ? '' : mood].filter(Boolean).join(' · ') : ''
   const cue = card.cue?.trim() ? '— ' + card.cue.trim() : ''
   const href = cardUrl(window.location.origin, card.sharePath, Boolean(card.speaker))
-  const previewed = useRef(false)
-  useEffect(() => {
-    if (!previewed.current) track('share_card_preview')
-    previewed.current = true
-  }, [])
   const [file, setFile] = useState<File>()
   const [error, setError] = useState('')
   useEffect(() => {
@@ -141,7 +135,6 @@ function ShareCanvas({ card }: { card: Card }) {
     const url = URL.createObjectURL(file)
     const link = document.createElement('a')
     link.href = url; link.download = file.name; link.click()
-    track('share_card_save')
     window.setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
   if (!href) return <p role="status">请从公开站点打开分享卡。</p>
@@ -175,7 +168,7 @@ function ShareCanvas({ card }: { card: Card }) {
     aria-label={[credit, context, title, prior?.cue, prior?.excerpt, cue, excerpt].filter(Boolean).join(' · ')}/>
     <div className="wc-share-actions"><button type="button" disabled={!file || !excerpt.trim()} onClick={save}>保存图片</button>
       {file && excerpt.trim() && typeof navigator.share === 'function' && navigator.canShare?.({ files: [file] }) && <button type="button" onClick={() =>
-        navigator.share({ files: [file] }).then(() => track('share_card_share')).catch(err => { if (err.name !== 'AbortError') setError('分享失败，请保存图片') })}>分享</button>}</div>
+        navigator.share({ files: [file] }).catch(err => { if (err.name !== 'AbortError') setError('分享失败，请保存图片') })}>分享</button>}</div>
     {error && <p role="alert">{error}</p>}
   </>
 }

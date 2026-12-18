@@ -1,6 +1,5 @@
 import { readableChapters } from './work-chat-data'
-import { landingPack } from '../analytics/events'
-import { ReadingStatistics } from '../analytics/preferences'
+import { landingPack } from './landing-pack'
 import { EpisodeRoleplay } from './episode-roleplay'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { thumbnailWidths } from '../../lib/images'
@@ -174,7 +173,6 @@ export function ChapterPage(props: { discussion: ChapterContext } | {
   return <main className="episode-roleplay-page">
     {'discussion' in props ? <ChapterDiscussion {...props.discussion}/> :
       <EpisodeRoleplay {...props} isolated fallback={<ChapterQuestions work={props.work} chapter={props.chapter}/>}/>}
-    {import.meta.env.VITE_FOLIO_ANALYTICS === '1' && <ReadingStatistics/>}
   </main>
 }
 

@@ -1,4 +1,3 @@
-import { packHeaders, resetAnalyticsIdentity, track } from '../analytics/events'
 import { useEffect, useSyncExternalStore } from 'react'
 import {
   chapterPath,
@@ -143,7 +142,6 @@ export async function request(
     headers: {
       'Content-Type': 'application/json',
       'X-Reader-ID': reader ?? '',
-      ...(data !== undefined && reader && reader === cachedGuestId() ? packHeaders() : {}),
     },
     body: data === undefined ? undefined : JSON.stringify(data),
     keepalive,
@@ -163,7 +161,6 @@ export async function request(
       response.status === 422 && Array.isArray(issues) && issues.every(item => typeof item === 'string') ? issues : undefined)
   }
   if (path === 'logout' || path === 'verify') forgetGuest()
-  if (path === 'logout') resetAnalyticsIdentity()
   return response.status === 204 ? null : response.json()
 }
 export function useShelf() {
@@ -177,14 +174,11 @@ export function useShelf() {
         : undefined
   async function save(item: Bookmark, saved: boolean) {
     if (reader === null) {
-      const ok = setBookmark(item, saved)
-      if (ok && saved) track('bookmark_add', item.href)
-      return ok
+      return setBookmark(item, saved)
     }
     if (!reader || reader === 'error') return false
     try {
       await request('bookmark', { ...item, saved }, reader.id)
-      if (saved) track('bookmark_add', item.href)
       await refresh()
       return true
     } catch {

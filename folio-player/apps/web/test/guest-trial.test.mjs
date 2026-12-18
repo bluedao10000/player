@@ -63,7 +63,7 @@ test('guest credentials stay in the domestic chat proxy, including streaming and
     method: 'POST', body: '{}', headers: { origin, cookie: cookies, 'Content-Type': 'application/json', 'X-Pack-Visit': visit },
   }), 'exploration/example')
   await chat(cookie)
-  assert.equal(calls.at(-1)['X-Pack-Visit'], visit)
+  assert.equal(calls.at(-1)['X-Pack-Visit'], undefined)
   await chat('folio_reader=' + login)
   assert.equal(calls.at(-1)['X-Pack-Visit'], undefined)
   const stream = await send('exploration/example/turns/' + id + '/events', false, cookie, '?session=' + id)

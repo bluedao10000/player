@@ -2,7 +2,6 @@ import { pendingEpisode, clearOpening } from './episode-watch-entry'
 import { SceneStage, scenePortrait, savedScene, saveScene, usePendingReply } from './scene-stage'
 import { siteOrigin } from '../../site'
 import { AnswerShare, priorQuotes, shareExcerpt } from './answer-share'
-import { track } from '../analytics/events'
 import { CommunityLink } from '../post/community'
 import { Speaker } from './conversation'
 import { isMood, type Mood } from './roleplay-mood'
@@ -690,7 +689,6 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
       if (err instanceof DOMException && err.name === 'AbortError') return false
       if (isGuestTrialError(err)) {
         setExhausted(err.code === 'guest_trial_exhausted')
-        if (err.code === 'guest_trial_exhausted') track('guest_trial_exhausted')
         setTrialMessage(err.message)
       }
       else if (err instanceof ReaderRequestError && err.status === 401) onSignIn()
@@ -807,7 +805,6 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
       }
     }, result => {
       if (action === 'speak') {
-        if (result.state.turns.at(-1)?.answer) track('chat_reply')
         saveScene(storage, '')
         setDraft({ id: result.id, text: '' })
         setTrialMessage('')

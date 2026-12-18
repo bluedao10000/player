@@ -239,8 +239,7 @@ export function AnswerContent({ turn, linkTo, paragraphClass, ...cast }: CastPro
       <Fragment key={index}>
         <p className={paragraphClass} data-streaming={turn.status === 'running' ? 'true' : undefined}
           data-cursor={turn.status === 'running' && index === paragraphs.length - 1 ? 'true' : undefined}>{paragraphEntities(text, linkTo, cast, turn.status === 'running' && index === paragraphs.length - 1)}</p>
-        <AnswerMedia media={liveMedia.get(index + 1) ?? []} linkTo={linkTo}
-          exposure={turn.liveMediaExposure ? { turn: turn.id, assets: turn.liveMediaExposure } : undefined}/>
+        <AnswerMedia media={liveMedia.get(index + 1) ?? []} linkTo={linkTo}/>
       </Fragment>)
     : (cast.people?.length ? answerParagraphs(turn.answer).map((text, index) =>
       <p key={index} className={paragraphClass}>{paragraphEntities(text, linkTo, cast)}</p>) : <p className={paragraphClass}>{turn.answer}</p>))

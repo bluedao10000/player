@@ -1,5 +1,4 @@
 import { useRouter } from '@tanstack/react-router'
-import { track } from '../analytics/events'
 import { useEffect, useRef, useState } from 'react'
 import {
   accountSnapshot, ensureGuestSession, isGuestTrialError, ReaderRequestError, refresh, request, useAccount,
@@ -86,19 +85,17 @@ const errorMessage = {
   login: '请登录后继续。',
 } satisfies Record<Failure, string>
 
-export function EpisodeWatchButton({ target, className, staticPage, hero }: {
-  hero?: boolean
+export function EpisodeWatchButton({ target, className, staticPage }: {
   target: EpisodeWatchTarget
   className: string
   staticPage?: boolean
 }) {
   const href = watchEpisodeHref(target)
   if (staticPage) return <a className={className} href={href}>聊第 {target.episode} 集</a>
-  return <InteractiveWatchButton key={href} hero={hero} target={target} href={href} className={className} />
+  return <InteractiveWatchButton key={href} target={target} href={href} className={className} />
 }
 
-function InteractiveWatchButton({ target, href, className, hero }: {
-  hero?: boolean
+function InteractiveWatchButton({ target, href, className }: {
   target: EpisodeWatchTarget
   href: string
   className: string
@@ -134,7 +131,6 @@ function InteractiveWatchButton({ target, href, className, hero }: {
       await refresh()
       return
     }
-    if (hero) track('hero_chat_click', target.href)
     const controller = new AbortController()
     active.current = controller
     setPending(true)

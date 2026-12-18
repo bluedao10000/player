@@ -1,8 +1,6 @@
 import { canResizeImage, imageUrl, imageVariant, leadWidths } from '../../lib/images'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import type { discoverHome } from './discover'
-import { useEffect, useRef } from 'react'
-import { track } from '../analytics/events'
 import { titleSize, homeDiscovery, type HomeUpdates } from './home-agent'
 import { WeeklySection } from './weekly-section'
 import { EpisodeWatchButton } from './episode-watch-entry'
@@ -31,14 +29,6 @@ export function HomeDiscovery({ page, updates, staticPage }: {
   staticPage?: boolean
 }) {
   const { agent, hasLatest, recent, feature } = homeDiscovery(page, updates)
-  const seen = useRef('')
-  const hero = agent.episode?.href
-  useEffect(() => {
-    if (hero && seen.current !== hero) {
-      seen.current = hero
-      track('hero_impression', hero)
-    }
-  }, [hero])
   return <>
     <section className="folio-agent" data-size={titleSize(agent.heading)} aria-labelledby="home-agent-heading" data-latest={hasLatest || undefined}>
       <div className="folio-agent-art" aria-hidden="true" />
@@ -51,7 +41,7 @@ export function HomeDiscovery({ page, updates, staticPage }: {
           : <>{agent.heading}<span>{agent.accent}</span></>}</h1>
         {agent.description && <p className="folio-agent-description">{agent.description}</p>}
         {agent.context && <p className="folio-agent-context" id="home-agent-context">{agent.context}</p>}
-        {agent.episode ? <EpisodeWatchButton target={agent.episode} hero className="folio-agent-action" staticPage={staticPage} />
+        {agent.episode ? <EpisodeWatchButton target={agent.episode} className="folio-agent-action" staticPage={staticPage} />
           : <a className="folio-agent-action" href={agent.href}
               aria-describedby={agent.context ? 'home-agent-context' : undefined}>{agent.action}</a>}
       </div>

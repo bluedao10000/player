@@ -16,19 +16,11 @@ try {
   const artPath = '/reader-auth/companion-art/' + asset + '/thumbnail'
   const exposurePath = '/reader-auth/companion-exposure'
   browser = await chromium.launch(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {})
-  // Exercise the observer on an isolated API configured for test accounting.
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     userAgent: 'Mozilla/5.0 CompanionFixture Safari/605.1.15',
   })
   await context.addCookies([{ name: 'folio_reader', value: token, url: origin }])
-  await context.addInitScript(() => {
-    Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false })
-    if (!sessionStorage.getItem('fixture-choice-set')) {
-      localStorage.setItem('folio.analytics.consent', 'off')
-      sessionStorage.setItem('fixture-choice-set', '1')
-    }
-  })
   const page = await context.newPage()
   page.setDefaultTimeout(12_000)
   const exposed = []
@@ -57,21 +49,12 @@ try {
   assert.equal(digest(await response.body()), digest(await readFile(join(dir, 'thumbnail.webp'))))
   assert.equal(await image.evaluate(img => img.naturalWidth), 240)
   assert.equal(exposed.length, 0)
-  const report = page.waitForResponse(response => new URL(response.url()).pathname === exposurePath)
-  await page.evaluate(() => {
-    localStorage.setItem('folio.analytics.consent', new Date().toISOString())
-    window.dispatchEvent(new Event('folio-analytics-choice'))
-  })
-  assert.equal((await report).status(), 204)
-  assert.equal(exposed.length, 1)
-  assert.equal(exposed[0].asset_id, asset)
-  await page.screenshot({ path: join(dir, 'h5-companion-scene.png') })
   await page.reload()
   await image.scrollIntoViewIfNeeded()
   await image.evaluate(img => img.decode())
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
-  assert.equal(exposed.length, 1)
-  console.log('scene card displayed; opted-out image excluded; visible opt-in counted once; history replay excluded')
+  assert.equal(exposed.length, 0)
+  console.log('scene card displayed; no exposure reporting on display or replay')
 } finally {
   await browser?.close()
   await vite.close()

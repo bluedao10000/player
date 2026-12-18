@@ -7,7 +7,6 @@ import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { brandMark } from '../../lib/brand'
 import { siteName } from '../../site'
 import { explorationPosition, type ExplorationPosition, type ExplorationQuestion, type ExplorationTurn } from '@anime/shared/exploration'
-import { ReadingStatistics } from '../analytics/preferences'
 import { Layout } from '../post/design'
 import { Icon } from '../post/icons'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerControls } from './chat-composer'
@@ -273,11 +272,6 @@ export function WorkChat({
       </div>
       {navigation}
       <aside className="wc-side" aria-label="作品目录">{info}</aside>
-      {import.meta.env.VITE_FOLIO_ANALYTICS === '1' && (
-        <div className="wc-rail-foot">
-          <ReadingStatistics />
-        </div>
-      )}
     </div>
 
     <section className={hasMessages ? "wc-center" : "wc-center wc-empty"} aria-label="作品故事">
