@@ -1,14 +1,75 @@
 package dialogueeval
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
+
+func TestStageCaptureRequests(t *testing.T) {
+	probes, probesSHA, err := loadStageProbes()
+	if err != nil {
+		t.Fatal(err)
+	}
+	fixture, err := loadLabFixture(fixtureDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var requests []choiceRequestRow
+	unexpectedSample := func(context.Context, string, string) (modelReceipt, error) {
+		t.Fatal("requests mode invoked a model")
+		return modelReceipt{}, nil
+	}
+	err = runStageCapture(t.Context(), probes, probesSHA, fixture, "requests", unexpectedSample, func(row any) error {
+		requests = append(requests, row.(choiceRequestRow))
+		return nil
+	})
+	if err != nil || len(requests) != 16 {
+		t.Fatalf("got %d requests: %v", len(requests), err)
+	}
+	for i, probe := range probes {
+		a, n := requests[2*i], requests[2*i+1]
+		if a.Probe != probe.ID || n.Probe != probe.ID || a.Variant != "A" || n.Variant != "N" {
+			t.Fatalf("incorrect request pair for %s", probe.ID)
+		}
+		if !bytes.Equal(a.Input, n.Input) || a.System == n.System || a.RequestSHA256 == n.RequestSHA256 {
+			t.Fatalf("A and N must have identical input and different system prompts for %s", probe.ID)
+		}
+	}
+}
+
+func TestStageCapturePreflightsAdapter(t *testing.T) {
+	probes, probesSHA, err := loadStageProbes()
+	if err != nil {
+		t.Fatal(err)
+	}
+	fixture, err := loadLabFixture(fixtureDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	last := probes[len(probes)-1]
+	material := fixture.Cuts[last.Anchor]
+	material.Scene.Hesitation = ""
+	fixture.Cuts[last.Anchor] = material
+	sample := func(context.Context, string, string) (modelReceipt, error) {
+		t.Fatal("adapter called before preflight passed")
+		return modelReceipt{}, nil
+	}
+	emit := func(any) error {
+		t.Fatal("row emitted before preflight passed")
+		return nil
+	}
+	err = runStageCapture(t.Context(), probes, probesSHA, fixture, "adapter", sample, emit)
+	if err == nil || !strings.Contains(err.Error(), last.ID+"/N") || !strings.Contains(err.Error(), "Hesitation") {
+		t.Fatalf("expected missing Hesitation in the last probe's N request, got %v", err)
+	}
+}
 
 func TestChoiceCaptureRequestsAndSimulation(t *testing.T) {
 	probes, probesSHA, err := loadChoiceProbes()

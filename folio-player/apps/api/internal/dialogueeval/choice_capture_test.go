@@ -42,9 +42,23 @@ type choiceResultRow struct {
 
 var errChoiceRequestCaptured = errors.New("request captured without generation")
 
+type choiceTurn func(context.Context, string, choiceProbe, cut, invoke) (roleplay.Exchange, error)
+
+type choiceCapture func(context.Context, []choiceProbe, string, labFixture, string, modelSample, func(any) error) error
+
 func TestMaomaoChoiceCapture(t *testing.T) {
-	if flag.Lookup("test.run").Value.String() != "^TestMaomaoChoiceCapture$" {
-		t.Skip("capture requires -run '^TestMaomaoChoiceCapture$'")
+	captureMaomao(t, loadChoiceProbes, runChoiceCapture)
+}
+
+func TestMaomaoStageCapture(t *testing.T) {
+	captureMaomao(t, loadStageProbes, runStageCapture)
+}
+
+func captureMaomao(t *testing.T, loadProbes func() ([]choiceProbe, string, error), capture choiceCapture) {
+	t.Helper()
+	runFlag := "^" + t.Name() + "$"
+	if flag.Lookup("test.run").Value.String() != runFlag {
+		t.Skipf("capture requires -run '%s'", runFlag)
 	}
 	if _, sqlMode := os.LookupEnv("FOLIO_DIALOGUE_SOURCE_DATABASE_URL"); sqlMode {
 		t.Fatal("choice capture does not support SQL replay")
@@ -83,7 +97,7 @@ func TestMaomaoChoiceCapture(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	probes, probesSHA, err := loadChoiceProbes()
+	probes, probesSHA, err := loadProbes()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -97,36 +111,50 @@ func TestMaomaoChoiceCapture(t *testing.T) {
 		t.Fatal(err)
 	}
 	encoder := json.NewEncoder(file)
-	captureErr := runChoiceCapture(t.Context(), probes, probesSHA, fixture, mode, sample, encoder.Encode)
+	captureErr := capture(t.Context(), probes, probesSHA, fixture, mode, sample, encoder.Encode)
 	if err := errors.Join(captureErr, file.Close()); err != nil {
 		t.Fatal(err)
 	}
 }
 
 func runChoiceCapture(ctx context.Context, probes []choiceProbe, probesSHA string, fixture labFixture, mode string, sample modelSample, emit func(any) error) error {
+	return runMaomaoCapture(ctx, probes, probesSHA, fixture, mode, sample, emit, "ABCD", runChoice)
+}
+
+func runStageCapture(ctx context.Context, probes []choiceProbe, probesSHA string, fixture labFixture, mode string, sample modelSample, emit func(any) error) error {
+	if mode == "adapter" {
+		discard := func(any) error { return nil }
+		if err := runMaomaoCapture(ctx, probes, probesSHA, fixture, "requests", nil, discard, "AN", runStage); err != nil {
+			return fmt.Errorf("stage capture preflight: %w", err)
+		}
+	}
+	return runMaomaoCapture(ctx, probes, probesSHA, fixture, mode, sample, emit, "AN", runStage)
+}
+
+func runMaomaoCapture(ctx context.Context, probes []choiceProbe, probesSHA string, fixture labFixture, mode string, sample modelSample, emit func(any) error, variants string, turn choiceTurn) error {
 	model := captureModel{Sample: sample}
 	for _, probe := range probes {
-		for _, variant := range []string{"A", "B", "C", "D"} {
+		for _, variant := range variants {
 			row := choiceCaptureRow{
-				Probe: probe.ID, Variant: variant, Anchor: probe.Anchor, Mode: mode,
+				Probe: probe.ID, Variant: string(variant), Anchor: probe.Anchor, Mode: mode,
 				ProbesSHA256: probesSHA, CutsSHA256: fixture.CutsSHA256,
 			}
-			if err := captureChoiceTurn(ctx, probe, fixture.Cuts[probe.Anchor], row, &model, emit); err != nil {
-				return fmt.Errorf("choice capture stopped at %s/%s: %w", probe.ID, variant, err)
+			if err := captureChoiceTurn(ctx, probe, fixture.Cuts[probe.Anchor], row, &model, emit, turn); err != nil {
+				return fmt.Errorf("choice capture stopped at %s/%s: %w", probe.ID, row.Variant, err)
 			}
 		}
 	}
 	return nil
 }
 
-func captureChoiceTurn(ctx context.Context, probe choiceProbe, material cut, row choiceCaptureRow, model *captureModel, emit func(any) error) error {
+func captureChoiceTurn(ctx context.Context, probe choiceProbe, material cut, row choiceCaptureRow, model *captureModel, emit func(any) error, turn choiceTurn) error {
 	started := time.Now()
 	ctx, cancel := context.WithTimeout(ctx, 3*time.Minute)
 	defer cancel()
 	request := choiceRequestRow{choiceCaptureRow: row}
 	result := choiceResultRow{choiceCaptureRow: row}
 	calls := 0
-	exchange, err := runChoice(ctx, row.Variant, probe, material, func(ctx context.Context, system, input string) (string, error) {
+	exchange, err := turn(ctx, row.Variant, probe, material, func(ctx context.Context, system, input string) (string, error) {
 		calls++
 		if calls != 1 {
 			return "", errors.New("turn attempted a second generation")

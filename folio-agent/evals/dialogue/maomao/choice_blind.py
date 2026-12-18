@@ -1,4 +1,4 @@
-"""核对 40 条猫猫请求和回执，导出盲评包及独立的版本对照表。"""
+"""核对猫猫请求和回执，导出盲评包及独立的版本对照表。"""
 
 import argparse
 import hashlib
@@ -19,6 +19,11 @@ PROBE_PAIRS = (
     ("quiet", "public"), ("later-quiet", "later-public"), ("withdraw-quiet", "withdraw-public"),
 )
 PROBE_IDS = tuple(probe for pair in PROBE_PAIRS for probe in pair) + ("rumor", "joke", "pressure", "correction")
+STAGE_VARIANTS = "AN"
+STAGE_PROBE_PAIRS = (("cover", "expose"), ("repair-cover", "repair-expose"))
+STAGE_PROBE_IDS = tuple(probe for pair in STAGE_PROBE_PAIRS for probe in pair) + ("kin", "tease", "rumor", "pressure")
+STAGE_PRIVATE_LABEL = re.compile(r"\bN\s*[组版]|(?:实验组|版本)\s*[:=：]?\s*N\b", re.ASCII | re.IGNORECASE)
+SCENE_DELIMITER = "\nScene JSON: "
 IDENTITY = {"probe", "variant", "anchor", "request_sha256", "probes_sha256", "cuts_sha256", "mode"}
 REQUEST_FIELDS = IDENTITY | {"system", "input"}
 RESULT_FIELDS = IDENTITY | {"answer", "cue", "mood", "receipt", "elapsed_ms"}
@@ -98,14 +103,27 @@ def check_reply(result, where):
         raise ValueError(f"{where} 的已接受回复与回执内容不符")
 
 
-def check_run(requests, results, probes, probes_hash, cuts_hash):
+def check_stage_pair(control, candidate, where):
+    if json.dumps(control["input"]) != json.dumps(candidate["input"]):
+        raise ValueError(f"{where} 的同题请求 input 不一致")
+    if control["system"] == candidate["system"]:
+        raise ValueError(f"{where} 的同题请求 system 相同")
+    _, _, control_scene = control["system"].partition(SCENE_DELIMITER)
+    _, _, candidate_scene = candidate["system"].partition(SCENE_DELIMITER)
+    if (not control_scene or control_scene != candidate_scene
+            or not isinstance(json.loads(control_scene, object_pairs_hook=unique_keys), dict)):
+        raise ValueError(f"{where} 的同题请求 Scene JSON 缺失或不一致")
+
+
+def check_run(requests, results, probes, probes_hash, cuts_hash, *, stage=False):
+    variants = STAGE_VARIANTS if stage else VARIANTS
     mode = results[0]["mode"]
     if mode not in ("simulate", "adapter"):
         raise ValueError("需要模拟或 adapter 的结果记录")
     run_model = None
     receipt_ids = set()
     for index, (request, result) in enumerate(zip(requests, results, strict=True)):
-        probe, variant = probes[index // len(VARIANTS)], VARIANTS[index % len(VARIANTS)]
+        probe, variant = probes[index // len(variants)], variants[index % len(variants)]
         where = f"第 {index + 1} 行"
         expected = {
             "probe": probe["id"], "variant": variant, "anchor": probe["anchor"],
@@ -119,6 +137,8 @@ def check_run(requests, results, probes, probes_hash, cuts_hash):
                 or request_hash(request) != request["request_sha256"]
                 or request["request_sha256"] != result["request_sha256"]):
             raise ValueError(f"{where} 的请求内容、校验和或模式不符")
+        if stage and variant == "N":
+            check_stage_pair(requests[index - 1], request, where)
         answer, cue = result["answer"], result["cue"]
         if (not isinstance(answer, str) or not answer.strip() or len(answer) > 2400
                 or not isinstance(cue, str) or len(cue) > 40 or "\n" in cue or "\r" in cue
@@ -138,8 +158,11 @@ def check_run(requests, results, probes, probes_hash, cuts_hash):
     return mode, run_model
 
 
-def build_packets(probes, results, mode, model, settings, *, reviewed_bundle=False):
-    markers = {model, *PROBE_IDS, *(row["request_sha256"] for row in results)}
+def build_packets(probes, results, mode, model, settings, *, reviewed_bundle=False, stage=False):
+    variants = STAGE_VARIANTS if stage else VARIANTS
+    probe_pairs = STAGE_PROBE_PAIRS if stage else PROBE_PAIRS
+    probe_ids = STAGE_PROBE_IDS if stage else PROBE_IDS
+    markers = {model, *probe_ids, *(row["request_sha256"] for row in results)}
     markers.update((results[0]["probes_sha256"], results[0]["cuts_sha256"]))
     markers.update(row["receipt"]["id"] for row in results if len(row["receipt"]["id"]) >= 4)
     if settings:
@@ -150,7 +173,8 @@ def build_packets(probes, results, mode, model, settings, *, reviewed_bundle=Fal
     )
 
     def check_text(value):
-        if value and (value.strip() in VARIANTS or private.search(value) or PRIVATE_LABEL.search(value)):
+        if value and (value.strip() in variants or private.search(value) or PRIVATE_LABEL.search(value)
+                      or (stage and STAGE_PRIVATE_LABEL.search(value))):
             raise ValueError("评委可见文本疑似包含运行标识，需要保管人检查")
 
     simulated = mode == "simulate" or model == "offline-simulation"
@@ -158,11 +182,11 @@ def build_packets(probes, results, mode, model, settings, *, reviewed_bundle=Fal
     review, mapping = [], {}
     random = secrets.SystemRandom()
     pair_orders, codes = {}, {}
-    for left, right in PROBE_PAIRS:
-        pair_orders[left] = pair_orders[right] = random.sample(range(len(VARIANTS)), len(VARIANTS))
+    for left, right in probe_pairs:
+        pair_orders[left] = pair_orders[right] = random.sample(range(len(variants)), len(variants))
     for index, probe in enumerate(probes):
-        start = index * len(VARIANTS)
-        replies = results[start:start + len(VARIANTS)]
+        start = index * len(variants)
+        replies = results[start:start + len(variants)]
         order = pair_orders.get(probe["id"])
         if order is None:
             random.shuffle(replies)
@@ -182,7 +206,7 @@ def build_packets(probes, results, mode, model, settings, *, reviewed_bundle=Fal
         mapping[code] = {"probe": probe["id"], "variants": [reply["variant"] for reply in replies]}
     random.shuffle(review)
     pairs = []
-    for left, right in PROBE_PAIRS:
+    for left, right in probe_pairs:
         pair = [codes[left], codes[right]]
         random.shuffle(pair)
         pairs.append(pair)
@@ -202,19 +226,24 @@ def main():
     parser.add_argument("capture", type=Path, help="simulate 或 adapter 模式导出的私有 JSONL")
     parser.add_argument("review", type=Path, help="评委可见的 JSON，新文件")
     parser.add_argument("key", type=Path, help="保管人私存的版本对照表，新文件")
+    parser.add_argument("--stage", action="store_true", help="使用第二轮 A/N 探针")
     parser.add_argument("--bundle", type=Path, help="运行时使用的本地审核材料")
     parser.add_argument("--bundle-sha256", help="运行时独立固定的小写 SHA-256")
     args = parser.parse_args()
     try:
-        probes, probes_hash = read_fixture(HERE / "probes.json")
+        variants = STAGE_VARIANTS if args.stage else VARIANTS
+        probe_ids = STAGE_PROBE_IDS if args.stage else PROBE_IDS
+        probes, probes_hash = read_fixture(HERE / ("stage_probes.json" if args.stage else "probes.json"))
         cuts, cuts_hash, bundle = load_cuts(args.bundle, args.bundle_sha256)
-        if tuple(probe["id"] for probe in probes) != PROBE_IDS or any(probe["anchor"] not in cuts for probe in probes):
+        if tuple(probe["id"] for probe in probes) != probe_ids or any(probe["anchor"] not in cuts for probe in probes):
             raise ValueError("探针顺序或停点无效")
-        size = len(PROBE_IDS) * len(VARIANTS)
+        size = len(probe_ids) * len(variants)
         requests = read_rows(args.requests, size, REQUEST_FIELDS)
         results = read_rows(args.capture, size, RESULT_FIELDS)
-        mode, (model, settings) = check_run(requests, results, probes, probes_hash, cuts_hash)
-        review, key = build_packets(probes, results, mode, model, settings, reviewed_bundle=bundle is not None)
+        mode, (model, settings) = check_run(requests, results, probes, probes_hash, cuts_hash, stage=args.stage)
+        review, key = build_packets(
+            probes, results, mode, model, settings, reviewed_bundle=bundle is not None, stage=args.stage,
+        )
         write_packets(args.review, args.key, review, key)
     except (OSError, KeyError, TypeError, ValueError) as error:
         parser.exit(1, f"导出失败：{error}\n")
