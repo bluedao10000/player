@@ -1,0 +1,125 @@
+package dialogueeval
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+	"testing"
+)
+
+func TestChoiceCaptureRequestsAndSimulation(t *testing.T) {
+	probes, probesSHA, err := loadChoiceProbes()
+	if err != nil {
+		t.Fatal(err)
+	}
+	fixture, err := loadLabFixture(fixtureDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var requests []choiceRequestRow
+	unexpectedSample := func(context.Context, string, string) (modelReceipt, error) {
+		t.Fatal("requests mode invoked a model")
+		return modelReceipt{}, nil
+	}
+	err = runChoiceCapture(t.Context(), probes, probesSHA, fixture, "requests", unexpectedSample, func(row any) error {
+		requests = append(requests, row.(choiceRequestRow))
+		return nil
+	})
+	if err != nil || len(requests) != 40 {
+		t.Fatalf("got %d requests: %v", len(requests), err)
+	}
+	for i, request := range requests {
+		probe := probes[i/4]
+		var input struct{ Reader string }
+		if err := json.Unmarshal(request.Input, &input); err != nil || input.Reader != probe.Reader {
+			t.Fatalf("request %d does not include its probe reader: %v", i+1, err)
+		}
+		encoded, err := modelRequestBytes(request.System, string(request.Input))
+		if err != nil || request.Probe != probe.ID || request.Anchor != probe.Anchor || request.Variant != string("ABCD"[i%4]) ||
+			request.Mode != "requests" || request.RequestSHA256 != sha256Hex(encoded) || request.ProbesSHA256 != probesSHA || request.CutsSHA256 != fixture.CutsSHA256 {
+			t.Fatalf("request %d has inconsistent identity or checksum: %v", i+1, err)
+		}
+	}
+	i := 0
+	err = runChoiceCapture(t.Context(), probes, probesSHA, fixture, "simulate", offlineModelSample(), func(row any) error {
+		result := row.(choiceResultRow)
+		expected := requests[i].choiceCaptureRow
+		expected.Mode = "simulate"
+		if result.choiceCaptureRow != expected || result.Answer != "离线模拟回合。" || result.Receipt == nil ||
+			result.Receipt.ID != fmt.Sprintf("offline-%03d", i+1) || result.Receipt.Model != "offline-simulation" {
+			t.Fatalf("result %d differs from the captured request or expected simulation", i+1)
+		}
+		i++
+		return nil
+	})
+	if err != nil || i != len(requests) {
+		t.Fatalf("got %d results: %v", i, err)
+	}
+}
+
+func TestChoiceCaptureKeepsFailedRowAndStops(t *testing.T) {
+	probes, probesSHA, err := loadChoiceProbes()
+	if err != nil {
+		t.Fatal(err)
+	}
+	fixture, err := loadLabFixture(fixtureDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, failure := range []string{"adapter", "model settings"} {
+		t.Run(failure, func(t *testing.T) {
+			simulate := offlineModelSample()
+			sampleErr := errors.New("adapter call failed")
+			calls := 0
+			sample := func(ctx context.Context, system, input string) (modelReceipt, error) {
+				calls++
+				receipt, err := simulate(ctx, system, input)
+				if calls == 3 {
+					if failure == "adapter" {
+						return modelReceipt{}, sampleErr
+					}
+					receipt.SettingsSHA256 = sha256Hex([]byte("changed settings"))
+				}
+				return receipt, err
+			}
+			var results []choiceResultRow
+			err := runChoiceCapture(t.Context(), probes, probesSHA, fixture, "adapter", sample, func(row any) error {
+				results = append(results, row.(choiceResultRow))
+				return nil
+			})
+			if err == nil || calls != 3 || len(results) != 3 {
+				t.Fatalf("expected stop after third row, got %d calls, %d rows, %v", calls, len(results), err)
+			}
+			row := results[2]
+			if row.Probe != probes[0].ID || row.Variant != "C" || row.RequestSHA256 == "" || row.Answer != "" || row.Cue != "" || row.Mood != "" {
+				t.Fatal("failed row did not retain its request identity or had an accepted reply")
+			}
+			if failure == "adapter" && (row.Receipt != nil || !errors.Is(err, sampleErr)) {
+				t.Fatal("adapter error was not preserved")
+			}
+			if failure == "model settings" && row.Receipt == nil {
+				t.Fatal("inconsistent receipt was not preserved")
+			}
+		})
+	}
+}
+
+func TestChoiceAdapterEnvironment(t *testing.T) {
+	t.Setenv("FOLIO_CHOICE_MODE", "adapter")
+	t.Setenv("FOLIO_CHOICE_OUTPUT", "private-output")
+	t.Setenv("FOLIO_CHOICE_OTHER", "private-configuration")
+	adapter := filepath.Join(t.TempDir(), "adapter")
+	script := `#!/bin/sh
+[ -z "${FOLIO_CHOICE_MODE+x}${FOLIO_CHOICE_OUTPUT+x}${FOLIO_CHOICE_OTHER+x}" ] || exit 1
+printf '%s\n' '{"id":"sample","model":"local-adapter","text":"local receipt"}'
+`
+	if err := os.WriteFile(adapter, []byte(script), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := commandSample(adapter)(t.Context(), "system", "{}"); err != nil {
+		t.Fatal(err)
+	}
+}

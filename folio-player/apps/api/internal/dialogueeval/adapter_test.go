@@ -81,7 +81,7 @@ func commandSample(executable string) modelSample {
 		cmd.Stdin = bytes.NewReader(append(data, '\n'))
 		for _, entry := range os.Environ() {
 			key, _, _ := strings.Cut(entry, "=")
-			if strings.HasPrefix(key, "FOLIO_DIALOGUE_") {
+			if strings.HasPrefix(key, "FOLIO_DIALOGUE_") || strings.HasPrefix(key, "FOLIO_CHOICE_") {
 				continue
 			}
 			switch key {
