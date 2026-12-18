@@ -32,7 +32,6 @@ func TestCompanionMediaSingleGapDrill(t *testing.T) {
 		t.Skip("set COMPANION_MEDIA_DRILL_DIR to run the isolated Node/Go drill")
 	}
 	a := newExplorationTestAPI(t, true)
-	t.Setenv("FOLIO_ANALYTICS_ENV", "test")
 	t.Setenv("FOLIO_EXPLORATION_STREAM_ENABLED", "1")
 	now := time.Now().UTC()
 	const target = "night-courier/unstamped-letter/mailbox"
@@ -186,30 +185,17 @@ await writeFile(join(dir,'receipt.json'), JSON.stringify({sha,renditions}))
 			t.Fatalf("counts orders=%d test=%d production=%d episode withdrawals=%d", aOrders, aTest, aProd, withdrawals)
 		}
 	}
-	event, err := json.Marshal(map[string]any{"asset_id": assetID, "turn_id": id, "consent_since": now})
-	must(err)
-	for _, sample := range [][2]string{{"Mozilla/5.0 HeadlessChrome", ""}, {"Mozilla/5.0 Safari/605.1.15", "prefetch"}} {
-		if response := request("POST", "companion-exposure", sample[0], sample[1], event); response.Code != 204 {
-			t.Fatalf("rejected traffic response: %d %s", response.Code, response.Body)
+	for _, path := range []string{"analytics", "companion-exposure"} {
+		if response := request("POST", path, "Mozilla/5.0", "", []byte("{}")); response.Code != 404 {
+			t.Fatalf("retired route %s: %d", path, response.Code)
 		}
 	}
-	assertCounts(1, 0, 0)
 	runCompanionMediaBrowser(t, a, assetID, dir, quote, href)
-	assertCounts(1, 1, 0)
-	for range 2 {
-		if response := request("POST", "companion-exposure", "Mozilla/5.0 Safari/605.1.15", "", event); response.Code != 204 {
-			t.Fatalf("exposure response: %d %s", response.Code, response.Body)
-		}
-	}
-	assertCounts(1, 1, 0)
+	assertCounts(1, 0, 0)
 	for _, env := range []string{"production", "test"} {
 		cost, err := knowledge.CompanionMediaCost(a.ctx, a.db, batch, now.Add(-time.Minute), now.Add(time.Minute), env)
 		must(err)
-		want := 0.0
-		if env == "test" {
-			want = 1
-		}
-		if cost["qualified"] != 1.0 || cost["exposed"] != want {
+		if cost["qualified"] != 1.0 || cost["exposed"] != 0.0 {
 			t.Fatalf("cost for %s: %v", env, cost)
 		}
 		serialized, err := json.MarshalIndent(cost, "", "  ")
@@ -276,7 +262,7 @@ await writeFile(join(dir,'receipt.json'), JSON.stringify({sha,renditions}))
 		strings.Contains(out.Body.String(), assetID) {
 		t.Fatalf("restored replay %d %s", out.Code, out.Body)
 	}
-	assertCounts(1, 1, 0)
+	assertCounts(1, 0, 0)
 	t.Log("replay falls back to quote or previous asset; withdrawn image 404; test exposure=1; production exposure=0; episode withdrawals=0")
 }
 
@@ -341,7 +327,7 @@ func runCompanionMediaBrowser(t *testing.T, a explorationTestAPI, assetID, dir, 
 	defer api.Close()
 	browser := exec.CommandContext(ctx, "node", "../../../../web/test/companion-media-browser.mjs")
 	browser.Env = append(os.Environ(), "KNOWLEDGE_API_URL="+api.URL, "FOLIO_TEST_READER_TOKEN="+a.token,
-		"FOLIO_TEST_ASSET="+assetID, "VITE_FOLIO_ANALYTICS=1", "COMPANION_MEDIA_DRILL_DIR="+dir)
+		"FOLIO_TEST_ASSET="+assetID, "COMPANION_MEDIA_DRILL_DIR="+dir)
 	output, err := browser.CombinedOutput()
 	if err != nil {
 		t.Fatalf("H5 browser: %v\n%s", err, output)

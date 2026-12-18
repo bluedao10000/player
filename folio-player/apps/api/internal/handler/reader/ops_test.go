@@ -5,7 +5,6 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
-	"time"
 
 	q "anime-agent/api/internal/repository/queries/reader"
 	fixture "anime-agent/api/internal/testsupport/fixtures"
@@ -67,43 +66,9 @@ func TestOpsAuthAndPreview(t *testing.T) {
 	}
 }
 
-func packTrial(t *testing.T, a explorationTestAPI) (trialClient, func(int64, int64, int64)) {
-	t.Helper()
-	t.Setenv("FOLIO_ANALYTICS_ENV", "test")
-	t.Setenv("PLAYER_METRICS_TOKEN", "metrics")
-	client := trialClient{api: a}
-	pack, visitor := eventID(), eventID()
-	land := func(key, anon string) {
-		client.call(t, "POST", "analytics", visitEvent{ID: eventID(), Anonymous: anon, Session: eventID(), Name: "page_view", Page: "work", Work: "tidepost", Content: "tidepost", Source: "direct", Medium: "direct", Device: "mobile", Consent: time.Now(), Pack: key}, 204)
-	}
-	land("bad", visitor)
-	if got := opsCall(t, a.router, "GET", "pack-metrics", "Bearer metrics", "", 200); got != `{"rows":[]}` {
-		t.Fatal(got)
-	}
-	land(pack, visitor)
-	land(pack, visitor)
-	land(pack, eventID())
-	client.packVisit = pack + "/" + visitor
-	check := func(first, second, claimed int64) {
-		t.Helper()
-		raw := opsCall(t, a.router, "GET", "pack-metrics", "Bearer metrics", "", 200)
-		var out struct{ Rows []packRow }
-		if json.Unmarshal([]byte(raw), &out) != nil || len(out.Rows) != 1 {
-			t.Fatal(raw)
-		}
-		row := out.Rows[0]
-		if row.Pack != pack || row.Clicks != 2 || row.First != first || row.Second != second || row.Claimed != claimed || row.SyncedAt.IsZero() ||
-			row.Clicks < row.First || row.First < row.Second || row.Second < row.Claimed {
-			t.Fatal(raw)
-		}
-	}
-	check(0, 0, 0)
-	return client, check
-}
-
-func TestPackEarlyClaim(t *testing.T) {
+func TestGuestEarlyClaim(t *testing.T) {
 	a := newExplorationTestAPI(t, true)
-	client, check := packTrial(t, a)
+	client := trialClient{api: a}
 	g := client.issue(t)
 	// An accepted turn and a retry after failure do not make two completed answers.
 	in := exploreInput{ID: eventID(), Question: "渡口在哪里？"}
@@ -111,7 +76,6 @@ func TestPackEarlyClaim(t *testing.T) {
 	a.exec(t, fixture.FailGuestTurn, in.ID)
 	in.ID = eventID()
 	g.call(t, "POST", "exploration/tidepost", in, 200)
-	check(1, 0, 0)
 	code, hash, err := generateCode()
 	if err != nil {
 		t.Fatal(err)
@@ -120,7 +84,6 @@ func TestPackEarlyClaim(t *testing.T) {
 	a.exec(t, q.IssueCode, email, hash)
 	g.call(t, "POST", "verify", map[string]string{"email": email, "code": code}, 200)
 	guestCounts(t, a, 0)
-	check(1, 0, 0)
 }
 
 func TestPublishedPreviewScene(t *testing.T) {

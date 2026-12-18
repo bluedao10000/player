@@ -31,8 +31,7 @@ var companion_mediaSource string
 var companion_mediaQueries = resources.Statements(companion_mediaSource)
 
 var (
-	CompanionMediaDelivery  = companion_mediaQueries["CompanionMediaDelivery"]
-	RecordCompanionExposure = companion_mediaQueries["RecordCompanionExposure"]
+	CompanionMediaDelivery = companion_mediaQueries["CompanionMediaDelivery"]
 )
 
 //go:embed email.queries
@@ -103,16 +102,6 @@ var (
 	GoPruneExplorationEvents = exploration_runtimeQueries["GoPruneExplorationEvents"]
 )
 
-//go:embed growth.queries
-var growthSource string
-
-var growthQueries = resources.Statements(growthSource)
-
-var (
-	RecordEvent  = growthQueries["RecordEvent"]
-	ExpireEvents = growthQueries["ExpireEvents"]
-)
-
 //go:embed guest.queries
 var guestSource string
 
@@ -168,11 +157,7 @@ var packSource string
 var packQueries = resources.Statements(packSource)
 
 var (
-	PackVisit        = packQueries["PackVisit"]
-	PackTurn         = packQueries["PackTurn"]
-	ClaimPackTurns   = packQueries["ClaimPackTurns"]
-	PackMetrics      = packQueries["PackMetrics"]
-	ExpirePackVisits = packQueries["ExpirePackVisits"]
+	PackMetrics = packQueries["PackMetrics"]
 )
 
 //go:embed plans.queries

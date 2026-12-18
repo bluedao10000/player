@@ -32,7 +32,7 @@ INSERT INTO reader_identities(email) VALUES($1) ON CONFLICT(email) DO UPDATE SET
 DELETE FROM reader_sessions WHERE expires_at<=now()
 
 -- name: CreateSession
-INSERT INTO reader_sessions(digest,reader_id,expires_at) VALUES($1,$2,now()+interval '30 days')
+INSERT INTO reader_sessions(digest,reader_id,expires_at,analytics_ref) VALUES($1,$2,now()+interval '30 days',NULL)
 
 -- name: AuthenticateSession
 SELECT s.reader_id FROM reader_sessions s JOIN reader_identities i ON i.id=s.reader_id

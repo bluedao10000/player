@@ -12,40 +12,14 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/jackc/pgx/v5/pgxpool"
-	"go.uber.org/zap"
-
 	"anime-agent/api/internal/config"
 	"anime-agent/api/internal/handler/reader"
 	"anime-agent/api/internal/observability"
 	"anime-agent/api/internal/repository/database"
-	queries "anime-agent/api/internal/repository/queries/reader"
 	"anime-agent/api/internal/router"
 	"anime-agent/api/internal/service/aiprovider"
 	"anime-agent/api/internal/service/modelusage"
 )
-
-// Keep the retention task in the API process that owns the reader database.
-func expireReaderEvents(ctx context.Context, db *pgxpool.Pool, logger *zap.Logger) {
-	ticker := time.NewTicker(time.Hour)
-	defer ticker.Stop()
-	for {
-		run, cancel := context.WithTimeout(ctx, 30*time.Second)
-		_, err := db.Exec(run, queries.ExpireEvents)
-		if err == nil {
-			_, err = db.Exec(run, queries.ExpirePackVisits)
-		}
-		cancel()
-		if err != nil && ctx.Err() == nil {
-			logger.Warn("reader event retention", zap.Error(err))
-		}
-		select {
-		case <-ctx.Done():
-			return
-		case <-ticker.C:
-		}
-	}
-}
 
 func run() error {
 	logger, closeLog, err := observability.NewLogger("api")
@@ -82,9 +56,6 @@ func run() error {
 		stop()
 		<-runtimeDone
 	}()
-	if os.Getenv("FOLIO_ANALYTICS_ENV") != "" {
-		go expireReaderEvents(cleanup, db, logger)
-	}
 	cfg := config.LoadAPI()
 	server := &http.Server{Addr: net.JoinHostPort(cfg.Host, cfg.Port), Handler: router.New(db, logger, runtime)}
 	done := make(chan error, 1)
