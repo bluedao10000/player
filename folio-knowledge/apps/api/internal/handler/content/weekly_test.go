@@ -18,6 +18,7 @@ func TestBroadcastWeek(t *testing.T) {
 		start  string
 		end    string
 	}{
+		{"global", "2026-12-07T00:00:00Z", "2026-12-14T00:00:00Z"},
 		{"cn", "2026-12-14T00:00:00+08:00", "2026-12-21T00:00:00+08:00"},
 	} {
 		start, end, ok := broadcastWeek(now, tc.region)
@@ -43,9 +44,9 @@ func TestPublicWeeklyUpdates(t *testing.T) {
 ('sample','roleplay/episode-1',jsonb_build_object('chapter','episode-1','episode',1,'editorial','hidden',
     'regions',jsonb_build_object('cn',$1::timestamptz))),
 ('sample','roleplay/episode-2',jsonb_build_object('chapter','episode-2','episode',2,
-    'regions',jsonb_build_object('cn',$2::timestamptz))),
+    'regions',jsonb_build_object('cn',$2::timestamptz,'global',$3::timestamptz))),
 ('sample','chapter/episode-3','{"chapter":{"href":"/work/sample/chapter/episode-3"}}'),
-('sample','roleplay/episode-3',jsonb_build_object('chapter','episode-3','episode',3,
+('sample','roleplay/episode-3',jsonb_build_object('work','sample','chapter','episode-3','episode',3,
     'regions',jsonb_build_object('jp',$3::timestamptz - interval '7 days'),'jpPublishedAt',$3::timestamptz,
     'scenes','[{"opening":"hidden"}]'::jsonb)),
 ('sample','chapter/episode-4','{"chapter":{"href":"/work/sample/chapter/episode-4"}}'),
@@ -105,6 +106,17 @@ func TestPublicWeeklyUpdates(t *testing.T) {
 		t.Fatal("HEAD sent a response body")
 	}
 	read(http.MethodGet, "", http.StatusBadRequest)
-	read(http.MethodGet, "?region=global", http.StatusBadRequest)
+	global := read(http.MethodGet, "?region=global", http.StatusOK)
+	if err := json.Unmarshal(global.Body.Bytes(), &response); err != nil || len(response.Items) != 2 {
+		t.Fatalf("unexpected global result %s: %v", global.Body, err)
+	}
+	for i, chapter := range []string{"episode-2", "episode-3"} {
+		item := response.Items[i]
+		at, err := time.Parse(time.RFC3339, item["airedAt"].(string))
+		if err != nil || !at.Equal(cnStart) || item["chapter"] != chapter || item["status"] != "aired" || len(item) != 7 {
+			t.Fatalf("incorrect global item %v", item)
+		}
+	}
+	read(http.MethodGet, "?region=unknown", http.StatusBadRequest)
 	read(http.MethodPost, "?region=cn", http.StatusMethodNotAllowed)
 }
