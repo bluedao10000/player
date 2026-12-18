@@ -44,7 +44,9 @@ try {
       const path = pathname.slice('/reader-auth/'.length)
       const json = (value, status = 200) => route.fulfill({ status, json: value })
       const target = path.startsWith('roleplay/' + second.work) ? second : first
-      const episode = { episode: target.episode, revision: state.changedRevision ? target.revision + 1 : target.revision, status: 'aired', watched: state.watched }
+      const episode = { workTitle: target.workName, entries: [{
+        id: 'platform', characterName: '小雪', label: '末班车', prompt: '还在等谁？',
+      }], episode: target.episode, revision: state.changedRevision ? target.revision + 1 : target.revision, status: 'aired', watched: state.watched }
       if (path === 'state') return json(state.reader)
       if (path === 'weekly-follows') return json({ works: [] })
       if (path === 'weekly-watches') return json({ watched: [] })
@@ -99,8 +101,22 @@ try {
   assert.equal(trial.page.url(), trial.origin + reading(first))
   await trial.page.goBack({ waitUntil: 'domcontentloaded' })
   assert.deepEqual(trial.writes, [])
+  const reads = []
+  trial.page.on('request', request => {
+    const { pathname } = new URL(request.url())
+    if (request.method() === 'GET' && pathname.startsWith('/reader-auth/roleplay/')) reads.push(pathname)
+  })
+  await trial.page.evaluate(() => {
+    window.intermediate = []
+    new MutationObserver(() => {
+      if (/正在打开|分集角色对话/.test(document.body.textContent)) window.intermediate.push(document.body.innerText)
+    }).observe(document.body, { childList: true, subtree: true, characterData: true })
+  })
   await hero.dblclick()
   await trial.page.waitForURL(trial.origin + chat(first))
+  await trial.page.locator('#episode-roleplay textarea').waitFor()
+  assert.deepEqual(await trial.page.evaluate(() => window.intermediate), [])
+  assert.deepEqual(reads.sort(), ['/reader-auth/roleplay/station/episode-four', '/reader-auth/roleplay/station/episode-four/status'])
   assert.deepEqual(trial.writes.map(({ path, reader, body }) => [path, reader, body]), [
     ['guest/session', '', {}],
     ['roleplay/station/episode-four/confirm', guest.id, { watched: true, expectedRevision: 7, expectedEpisode: 4 }],
@@ -111,6 +127,7 @@ try {
   assert.equal(await watched.page.evaluate(() => sessionStorage.getItem('folio.guest-id')), null)
   await watched.page.getByRole('button', { name: '看完了，聊第 3 集' }).click()
   await watched.page.waitForURL(watched.origin + chat(second))
+  await watched.page.locator('#episode-roleplay textarea').waitFor()
   assert.deepEqual(watched.writes, [])
   await watched.context.close()
 

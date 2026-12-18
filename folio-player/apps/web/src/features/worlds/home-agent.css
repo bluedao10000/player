@@ -78,7 +78,7 @@
   text-decoration: none;
 }
 .folio-watch-entry button { cursor: pointer; }
-.folio-watch-entry button:disabled { cursor: wait; opacity: .75; }
+.folio-watch-entry button:disabled { cursor: default; opacity: .75; }
 .folio-watch-entry p { margin: 6px 0 0; font-size: .85rem; }
 .folio-latest-cover {
   aspect-ratio: 16 / 9;

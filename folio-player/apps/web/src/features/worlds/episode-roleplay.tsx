@@ -1,3 +1,4 @@
+import { pendingEpisode, clearOpening } from './episode-watch-entry'
 import { SceneStage, scenePortrait, savedScene, saveScene, usePendingReply } from './scene-stage'
 import { siteOrigin } from '../../site'
 import { AnswerShare, priorQuotes, shareExcerpt } from './answer-share'
@@ -496,10 +497,15 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
   const [draft, setDraft] = useState<Draft>()
   const [exhausted, setExhausted] = useState(false)
   const [trialMessage, setTrialMessage] = useState('')
-  const [available, setAvailable] = useState<Status>()
+  const [initial] = useState(() => {
+    if (!isolated || invitation || target.kind !== 'episode' || !accountReady) return
+    const ready = pendingEpisode(episodeRoleplayHref(chapterHref, target), accountId)
+    if (ready && episode(ready.data)) return { ready, data: ready.data }
+  })
+  const [available, setAvailable] = useState<Status | undefined>(initial?.ready.status)
   const [workContext, setWorkContext] = useState<RoleplayWorkContext>()
   const [problem, setProblem] = useState<Problem | undefined>(target.kind === 'invalid' ? 'invalid' : undefined)
-  const [data, setData] = useState<Episode>()
+  const [data, setData] = useState<Episode | undefined>(initial?.data)
   const [reading, setReading] = useState(true)
   const [loadAttempt, setLoadAttempt] = useState(0)
   const [active, setActive] = useState<Session>()
@@ -553,7 +559,9 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
     const { signal } = controller
     setReading(true)
     async function load() {
-      let current = await loadStatus(signal)
+      const prepared = loadAttempt === 0 ? initial : undefined
+      if (prepared) clearOpening(prepared.ready)
+      let current = prepared?.ready.status ?? await loadStatus(signal)
       if (signal.aborted) return
       const saved = restoreDraft.current ? savedRoleplayDraft(draftKey, scope) : undefined
       if (!accountReady || current.status !== 'aired') return
@@ -561,7 +569,7 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
       let next: Episode
       try {
         // A visitor may already have an authenticated guest cookie in another tab.
-        next = await read(path, episode, { reader: accountId, signal })
+        next = prepared?.data ?? await read(path, episode, { reader: accountId, signal })
       } catch (error) {
         if (!accountId && error instanceof ReaderRequestError && error.status === 401) {
           if (!signal.aborted) setData(undefined)
