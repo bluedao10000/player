@@ -41,9 +41,13 @@ func (e explorationExecutor) Execute(ctx context.Context, turn *TurnExecution) (
 			return err
 		}
 		previousMedia = media
-		material, err = domain.ReadContext(ctx, tx, scope, job.PackSetID, position, job.Question, history, job.AllowSpoilers)
-		if err != nil {
-			return err
+		if turn.guide != nil {
+			material = turn.guide.material(job, position, history)
+		} else {
+			material, err = domain.ReadContext(ctx, tx, scope, job.PackSetID, position, job.Question, history, job.AllowSpoilers)
+			if err != nil {
+				return err
+			}
 		}
 		return tx.QueryRow(ctx, q.Exploration["AskedQuestions"], job.Run).Scan(&material.AskedQuestions)
 	})
@@ -149,6 +153,9 @@ func (t *explorationTurnTools) Publish(answer string, cards []domain.Card, updat
 	}
 	if err := t.TurnExecution.Publish(answer, cards, &presentation); err != nil {
 		return err
+	}
+	if t.guide != nil {
+		return nil
 	}
 	var paragraphs []string
 	if t.handledBindings < len(update.Bindings) {

@@ -66,7 +66,18 @@ try {
         state.guestKnown = true
         return json(guest)
       }
-      if (path.startsWith('exploration/')) return json({ sessionId: actor.id, work: 'test-serial', contextKind: 'chapter', chapter: 'four', turns: [] })
+      if (path.startsWith('exploration/')) {
+        state.questions ??= []
+        state.questions.push({ path, input, session: new URL(request.url()).searchParams.get('session') })
+        if (input?.question && state.sendFailure) return json({ error: '发送中断' }, 503)
+        if (state.loadFailure && !input?.question) return json({ error: '加载中断' }, 503)
+        if (path.endsWith('/sessions')) state.askId = input.id
+        if (state.generationFailure && input?.question) {
+          state.failedTurn = { ...input, status: 'failed', streamAttempt: 1, errorCode: 'execution_failed', answer: '', cards: [] }
+        }
+        if (input?.retryFailed) state.failedTurn = undefined
+        return json({ sessionId: state.askId, work: 'test-serial', contextKind: 'chapter', chapter: 'four', turns: state.failedTurn ? [state.failedTurn] : [] })
+      }
       if (!path.startsWith('roleplay/')) return json({})
       if (path.endsWith('/status')) return state.statusCode === 200 ? json({ ...status, characters: ['yuki'] }) : json({}, state.statusCode)
       if (!state.actor && !state.guestKnown) return json({}, 401)
@@ -147,6 +158,49 @@ try {
   await choose(overviewPage.page).waitFor()
   assert.deepEqual(overviewPage.writes, [])
   await overviewPage.page.close()
+
+  const ask = await mock({ guestKnown: true, watched: true, sendFailure: true })
+  await ask.go(episode + query)
+  await ask.page.getByRole('button', { name: '剧情问答' }).click()
+  const panel = ask.page.locator('.scene-ask')
+  const question = '第11集里莉莉准备了什么作战计划？请区分本集明确交代的事实和推测，不确定就说不知道，也不要剧透后续。'
+  await panel.locator('textarea').fill(question)
+  await panel.getByRole('button', { name: '发送问题', exact: true }).click()
+  await panel.getByText('发送中断').waitFor()
+  const originalQuestion = ask.state.questions.find(item => item.input?.question)
+  assert.equal(originalQuestion.input.question, question)
+  assert.equal(originalQuestion.session, ask.state.askId)
+  ask.state.sendFailure = false
+  await panel.getByRole('button', { name: '重新发送' }).click()
+  await panel.getByText('登录保存对话').waitFor()
+  await ask.page.waitForFunction(() => !document.querySelector('.scene-ask textarea').value)
+  assert.deepEqual(ask.state.questions.filter(item => item.input?.question), [originalQuestion, originalQuestion])
+  await panel.locator('textarea').fill('哪部分还不知道？')
+  const target = new URL(await panel.getByText('登录保存对话').getAttribute('href'), base).searchParams.get('returnTo')
+  assert.ok(target.includes('discussion=1'))
+  ask.state.actor = actor
+  ask.state.loadFailure = true
+  await ask.page.reload()
+  await panel.getByText('加载中断').waitFor()
+  ask.state.loadFailure = false
+  await panel.getByRole('button', { name: '重试' }).click()
+  await ask.page.waitForFunction(() => document.querySelector('.scene-ask textarea')?.value === '哪部分还不知道？')
+  await panel.getByRole('button', { name: '发送问题', exact: true }).click()
+  await ask.page.waitForFunction(() => !document.querySelector('.scene-ask textarea').value)
+  assert.equal(ask.state.questions.filter(item => item.input?.question).at(-1).session, originalQuestion.session)
+  assert.equal(ask.state.questions.filter(item => item.path.endsWith('/sessions')).length, 1)
+  ask.state.generationFailure = true
+  await panel.locator('textarea').fill('再说说她的目的。')
+  await panel.getByRole('button', { name: '发送问题' }).click()
+  await panel.locator('.wc-retry button').waitFor()
+  ask.state.generationFailure = false
+  const failedId = ask.state.failedTurn.id
+  await panel.locator('.wc-retry button').click()
+  await panel.locator('.wc-retry button').waitFor({ state: 'detached' })
+  const retried = ask.state.questions.filter(item => item.input?.question).at(-1)
+  assert.equal(retried.input.retryFailed, true)
+  assert.equal(retried.input.id, failedId)
+  await ask.page.close()
 
   const precise = await mock({ actor, watched: true })
   await precise.go(episode + query)

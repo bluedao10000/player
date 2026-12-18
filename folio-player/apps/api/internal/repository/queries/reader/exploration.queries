@@ -121,6 +121,7 @@ SELECT question,answer,CASE WHEN row_number() OVER (ORDER BY created_at DESC,run
  FROM exploration_turns t JOIN exploration_turns h
  ON (h.reader_id,h.work,h.session_id)=(t.reader_id,t.work,t.session_id)
  WHERE t.run_id=$1 AND h.status='completed' AND h.answer<>'' AND (h.created_at,h.run_id)<(t.created_at,t.run_id)
+   AND (h.frozen_members#>>'{0,opsDigest}') IS NOT DISTINCT FROM (t.frozen_members#>>'{0,opsDigest}')
    AND h.version_id=t.version_id AND h.pack_set_id IS NOT DISTINCT FROM t.pack_set_id
    AND NOT coalesce(h.allow_spoilers,h.reading_anchor='allow-spoilers',false)
    AND (t.context_kind='work' OR h.context_kind IS DISTINCT FROM 'work' AND
@@ -164,3 +165,7 @@ SELECT pg_notify('folio_exploration_stop',$1)
 -- name: RetireLegacy
 UPDATE exploration_turns SET status='interrupted',lease_until=NULL,lease_owner=NULL,finished_at=clock_timestamp()
 WHERE status='running' AND engine IS DISTINCT FROM 'go_v1' AND (lease_until IS NULL OR lease_until<=clock_timestamp())
+
+-- name: OpsVersion
+SELECT w.version_id FROM published_worlds w WHERE w.slug=$1
+ AND NOT EXISTS (SELECT FROM companion_published_members m WHERE m.v=w.version_id AND (m.slug=$2 OR m.episode=$3))

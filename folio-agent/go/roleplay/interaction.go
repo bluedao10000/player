@@ -9,6 +9,9 @@ import (
 // Only index accepted, in-window dialogue. Never copy a model's improvisation
 // into scene knowledge or promote an unconfirmed reader proposal to a promise.
 var (
+	hypothesis = regexp.MustCompile(`假设|假如|如果|要是|设想|倘若|假定|(?i:\b(?:suppose|what if|imagine)\b)`)
+	priority   = regexp.MustCompile(`先做|先干|先救|先选|先帮|先给|先补|先处理|先从|先要|先.{0,8}还是|优先|第一步|排第一|怎么选|(?i:\b(?:first|prioriti[sz]e)\b)`)
+	reason     = regexp.MustCompile(`为什么|为啥|理由|原因|凭什么|怎么想|(?i:\bwhy\b)`)
 	signal     = regexp.MustCompile(`(?i)暗号|信号|示意|第[一二三四五六七八九十0-9]{1,3}[回次下]|\bsignal\b|合図|신호`)
 	terms      = regexp.MustCompile(`(?i)答应|说好|约好|算数|作废|取消|收回|不算|照旧|改成|才[能可行]|只要.{1,24}就|等.{1,20}再|(?:了|后|完|过后|以后)再(?:说|谈|告诉|讲|给)|归你|你来|不离|定[金钱]|到齐|\b(promise|until|unless|instead|deal|agreed|cancel)\b|約束|약속`)
 	switchTask = regexp.MustCompile(`(?i)换(一|点)?(件事|个话题|個話題|样|种玩法|话题|个活动)|做.{0,3}别的|干点别的|別的事|别再说这个|something else|change the subject|別のこと|다른 걸`)
@@ -45,6 +48,7 @@ var activities = []struct {
 	name  string
 	match *regexp.Regexp
 }{
+	{"再打听缺什么", regexp.MustCompile(`(看看|去看|问问|问清|打听|确认|先问).{0,12}(缺|需要|最急|紧缺)`)},
 	{"对麦说话", regexp.MustCompile(`麦.{0,10}(念|说|留|开)|开.{0,3}麦|念给|对着话筒`)},
 	{"盯住出入口", regexp.MustCompile(`(守|看|盯).{0,4}门|门.{0,5}(守|看|盯)`)},
 	{"守候消息", regexp.MustCompile(`再等|等一等|等消息|继续等`)},
@@ -85,6 +89,12 @@ func (c conversation) performsSignal(line string) bool {
 
 func (c conversation) playDirection(stage TrustStage) string {
 	var hints []string
+	if priority.MatchString(c.Reader) || reason.MatchString(c.Reader) {
+		hints = append(hints, "接上前文已经给出的条件，直接回答每个问点。要排先后就选一项，说清第一步怎么做、为什么先做、另一项怎么办。依据不足时说明什么条件会改变选择，别把取舍推回给读者或只说再问问。")
+	}
+	if hypothesis.MatchString(c.Reader) || len(c.Dialogue) > 0 && hypothesis.MatchString(c.Dialogue[len(c.Dialogue)-1].Text) {
+		hints = append(hints, "读者设想的处境只在假设内成立。追问时沿用尚未被更正的条件，用「如果…我会…」作决定。不可据此认定本集发生过、补出在场道具、替别人行动或确认后续。")
+	}
 	if len(c.Agreements) > 0 {
 		hints = append(hints, "Agreements 是 Dialogue 内从 1 开始的候选约定轮次，仅作本场对话线索。按先后核对谁答应了什么、触发条件、左右、次数及更正，撤销或已完成的不要重启。约定、示范和实际执行要分清，未确认不计次，读者复述有误要纠正。")
 	}

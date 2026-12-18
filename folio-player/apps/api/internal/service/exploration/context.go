@@ -333,10 +333,6 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 			c.AddReference(ref, Card{ID: id, Kind: kind, EvidenceIDs: evidenceIDs, Title: title, Text: compact(source.Text, 350), Href: href, Source: source.Edition, Subject: source.Person, RetrievedAt: source.RetrievedAt})
 		}
 	}
-	type rankedPassage struct {
-		card  Card
-		score int
-	}
 	var candidates []rankedPassage
 	for _, ch := range chapters {
 		if ch.Slug == position.Chapter && position.Scene != "" {
@@ -365,6 +361,31 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 			candidates = append(candidates, rankedPassage{card, score})
 		}
 	}
+	addPassages(&c, candidates)
+	return c, nil
+}
+
+type rankedPassage struct {
+	card  Card
+	score int
+}
+
+func AddGuidePassages(c *Context, members []FrozenMember, history []HistoryEntry, question string, passages []Card) {
+	c.Visibility = core.NewVisibility(members, nil, nil, c.Position, question, history, false)
+	c.History = slices.DeleteFunc(slices.Clone(history), func(h HistoryEntry) bool {
+		return core.ExplicitReveal(h.Question) || !c.Visibility.Text(h.Question) || !c.Visibility.Text(h.Answer)
+	})
+	retrieval := core.RetrievalQuestion(question, c.History)
+	var candidates []rankedPassage
+	for _, card := range passages {
+		if c.Visibility.Text(card.Text) {
+			candidates = append(candidates, rankedPassage{card, core.PassageScore(question, retrieval, card.Text)})
+		}
+	}
+	addPassages(c, candidates)
+}
+
+func addPassages(c *Context, candidates []rankedPassage) {
 	slices.SortStableFunc(candidates, func(a, b rankedPassage) int { return b.score - a.score })
 	budget := 4096
 	for _, candidate := range candidates {
@@ -377,7 +398,6 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 		budget -= len([]rune(card.Text))
 		c.Passages = append(c.Passages, c.AddReference("", card))
 	}
-	return c, nil
 }
 
 func collectSourceRefs(value any, refs map[string]bool) {

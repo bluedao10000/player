@@ -12,17 +12,20 @@ WITH activity AS MATERIALIZED (
 
     SELECT 'exploration',s.work,s.chapter,s.scene,s.session_id::text,
         0::bigint,0,t.created_at,'exploration/'||s.work||'//'||s.session_id::text,
-        CASE WHEN s.context_kind='work' THEN 0 ELSE coalesce(member.episode,0) END
+        CASE WHEN s.context_kind='work' THEN 0 ELSE coalesce(member.episode,t.guide_episode,0) END
     FROM exploration_sessions s
     JOIN published_worlds world ON world.slug=s.work
     LEFT JOIN companion_published_members member ON (member.v,member.slug)=(world.version_id,s.chapter)
     JOIN LATERAL (
-        SELECT created_at FROM exploration_turns
+        SELECT created_at,CASE WHEN version_id=world.version_id AND chapter=s.chapter
+          AND context_kind='chapter' AND frozen_members#>>'{0,opsDigest}' IS NOT NULL
+          THEN (frozen_members#>>'{0,episode}')::int END AS guide_episode
+        FROM exploration_turns
         WHERE (reader_id,work,session_id)=(s.reader_id,s.work,s.session_id) AND btrim(question)<>''
         ORDER BY created_at DESC,run_id DESC LIMIT 1
     ) t ON true
     WHERE s.reader_id=$1
-      AND (s.chapter='' OR member.slug IS NOT NULL)
+      AND (s.chapter='' OR member.slug IS NOT NULL OR t.guide_episode IS NOT NULL)
       AND (s.scene='' OR EXISTS (
           SELECT FROM site_knowledge_heads h WHERE h.work=s.work
             AND h.pages#>>ARRAY['scene/'||s.scene,'chapter','slug']=s.chapter

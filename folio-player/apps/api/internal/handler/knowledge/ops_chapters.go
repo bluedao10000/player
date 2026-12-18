@@ -1,42 +1,18 @@
 package knowledge
 
 import (
-	"anime-agent/api/internal/config"
 	"context"
 	"encoding/json"
 	"fmt"
-	"io"
-	"net/http"
-	"time"
+
+	"anime-agent/api/internal/service/opschapter"
 )
 
 // Local editions retain their artwork, chapters and ordering. Only merge new
 // editorial guide chapters from the independently published Ops snapshot.
 func opsRead(ctx context.Context, path string) []byte {
-	origin := config.OpsChapterOrigin()
-	if origin == nil {
-		return nil
-	}
-	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
-	defer cancel()
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, origin.String()+"/api/v1/knowledge/"+path, nil)
-	if err != nil {
-		return nil
-	}
-	r, err := latestHTTP.Do(req)
-	if err != nil {
-		return nil
-	}
-	defer r.Body.Close()
-	if r.StatusCode != 200 {
-		return nil
-	}
-	const limit = 8 << 20
-	b, err := io.ReadAll(io.LimitReader(r.Body, limit+1))
-	if err != nil || len(b) > limit || !json.Valid(b) {
-		return nil
-	}
-	return b
+	raw, _ := opschapter.Read(ctx, path)
+	return raw
 }
 
 type jsonFields map[string]json.RawMessage

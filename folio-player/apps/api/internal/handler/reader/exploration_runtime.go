@@ -63,6 +63,7 @@ type ExplorationJob struct {
 	ContextKind                                                      string
 	CreatedAt                                                        time.Time
 	ResponseLocale                                                   string
+	OpsDigest                                                        string
 }
 
 type executionKey struct {
@@ -352,6 +353,7 @@ var (
 // TurnExecution is bound to one lease. All mutations go through the locked
 // turn, which also serializes them with Stop and the recovery scan.
 type TurnExecution struct {
+	guide  *opsGuide
 	Job    ExplorationJob
 	db     *pgxpool.Pool
 	owner  pgtype.UUID
@@ -376,12 +378,33 @@ func (t *TurnExecution) run(executor TurnExecutor) (result TurnResult, err error
 		}
 		return TurnResult{}, err
 	}
+	if t.Job.OpsDigest != "" {
+		g, err := readGuide(t.ctx, t.Job.Work, t.Job.Chapter)
+		if errors.Is(err, pgx.ErrNoRows) || err == nil && g.digest() != t.Job.OpsDigest {
+			return TurnResult{ErrorCode: "scope_changed"}, pgx.ErrNoRows
+		}
+		if err != nil {
+			return TurnResult{}, err
+		}
+		t.guide = g
+	}
 	return executor.Execute(t.ctx, t)
 }
 
 func (j ExplorationJob) validateScope(ctx context.Context, db interface {
 	QueryRow(context.Context, string, ...any) pgx.Row
 }) error {
+	if j.OpsDigest != "" {
+		if len(j.Members) != 1 || j.Members[0].Chapter != j.Chapter || j.Members[0].Episode == nil || j.ContextKind != "chapter" || j.Scene != "" || j.PackSetID != nil {
+			return pgx.ErrNoRows
+		}
+		var version int64
+		err := db.QueryRow(ctx, q.Exploration["OpsVersion"], j.Work, j.Chapter, *j.Members[0].Episode).Scan(&version)
+		if err == nil && version != j.Version {
+			return pgx.ErrNoRows
+		}
+		return err
+	}
 	var members []FrozenExploreMember
 	err := db.QueryRow(ctx, q.Exploration["FrozenExploreScope"], j.Version, j.Work, j.Chapter, j.Scene).Scan(&members)
 	if err == nil && !slices.EqualFunc(members, j.Members, sameExploreMember) {

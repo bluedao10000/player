@@ -116,3 +116,40 @@ func TestDeferredDisclosureAndDepartureTakePriority(t *testing.T) {
 		t.Fatal(ins)
 	}
 }
+
+func TestEpisodeElevenDecisionAndUnknownSpeech(t *testing.T) {
+	scene := Scene{CharacterName: "玛蒂娜", Situation: "和村民一起为独眼巨人再次来袭做准备。", Knowledge: []Knowledge{{Kind: "unknown", Text: "雷恩未核实的原话"}}}
+	turns := []Exchange{
+		spokenTurn("我们先做什么？", "看看村人缺什么。"),
+		spokenTurn("我也来帮忙。", "那先问问村民最急的是什么。"),
+		spokenTurn("假设食物和药都不足。", "两样都缺啊。"),
+	}
+	state := State{Mode: Acting, Turns: turns}
+	model := ModelFunc(func(_ context.Context, ins, data string) (string, error) {
+		if strings.Contains(ins, "雷恩未核实的原话") || !strings.Contains(ins, "记不清") {
+			t.Fatal("unknown speech boundary")
+		}
+		if !strings.Contains(data, "食物和药都不足") || strings.Contains(ins, "食物和药都不足") {
+			t.Fatal("hypothesis must remain reader dialogue")
+		}
+		if strings.Contains(data, "雷恩说了什么") {
+			return "我记不太清了。", nil
+		}
+		for _, want := range []string{"只在假设内成立", "再打听缺什么", "为什么先做", "另一项怎么办", "两三句答全", "独眼巨人"} {
+			if !strings.Contains(ins, want) {
+				t.Errorf("missing %q", want)
+			}
+		}
+		return "如果有人等着用药，我会先把药送去，耽搁不得。接着就分吃的。", nil
+	})
+	for _, line := range []string{"那先做什么，为什么？", "雷恩说了什么？"} {
+		var err error
+		state, err = Turn(context.Background(), model, scene, state, Input{Action: Speak, Text: line}, "zh-CN")
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	if state.Turns[len(state.Turns)-1].Answer != "我记不太清了。" {
+		t.Fatal("lost uncertainty")
+	}
+}

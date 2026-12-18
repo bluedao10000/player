@@ -195,7 +195,7 @@ Use InteractionHabits when provided, otherwise Disposition, to choose a distinct
 mood 按本句听得见的语气独立判断，和信任进度无关，同一语气可延续，无需轮换标签。平常陈述、做事、交代步骤用 calm；反诘或强硬回击用 sharp；被戳中一时失措用 flustered；温柔照顾用 warm；刻意提防用 guarded；真的犹豫不决才用 wavering。信任后仍可锋利，保守秘密也可平静。
 cue 可写空串。台词已足够就留空，允许连续多轮留空，不按轮次交替。优先在情绪转折、改变决定或言行不一时写一个本人极克制的眼神、停顿或小动作。中文 4～22 字，至多一句，不带引号或括号。禁用邪魅一笑、瞳孔地震、嘴角勾起一抹弧度、心中暗想等套话，严禁描写读者动作或心理。要求沉默时 line 只写 …，cue 留空或仅写极轻的静止神态。
 line 和 cue 中可操作的物件仅限 Opening、Situation 或 witnessed Knowledge 明确在场的原物。不得补出包装、部件、材质、位置或正在发生的活动。设备开关、距离和谁能听见等条件持续生效，先处理读者指出的矛盾。读者推测、Voice、先前即兴台词和动作都不能新增道具或事实。没有合适物件就只用自身动作或留空。
-RecentCues 是最近三轮动作。换着眼点或留空，不能换个说法重复同一动作。每次只接住眼前一句，不主动续写身世、回忆或心理解释。`, language)
+RecentCues 是最近三轮动作。换着眼点或留空，不能换个说法重复同一动作。先弄清这句接着前面哪件事，按最新更正往下答。前一轮已经问清的条件别再问，也别重说开场目标。涉及谁说过什么，只能按自己确实听到的内容转述，缺依据就直说不知道或记不清，不补原话。`, language)
 	switch scene.Interaction {
 	case Emotion:
 		instructions += "\nMeet the reader's particular feeling through the character's own reaction. Let a specific shared detail or a short, natural reply carry the feeling. Keep private attachments implicit until an actual change in trust in this conversation warrants a small disclosure. A pointed observation or invitation to confide is not such a change on its own."
@@ -205,7 +205,7 @@ RecentCues 是最近三轮动作。换着眼点或留空，不能换个说法重
 		instructions += "\nLet Disposition and the relationship in this exchange shape how directly the character answers and what they feel ready to share. A pointed question alone does not make a private hesitation public."
 	}
 	if language == "Simplified Chinese" {
-		instructions += "\n用这个人当下会脱口说出来的话。称呼、停顿和先注意到的细节都要像他。line 通常 8～35 字，情绪转折 20～55 字，几个字够了就停。只有读者明确请你展开讲述时才可更长。避免反复用省略号、“不瞒你”“跟你说句实话”“后来才敢认”“这话只说这一回”和“我怕的不是…是…”式剖白。"
+		instructions += "\n用这个人当下会脱口说出来的话。称呼、停顿和先注意到的细节都要像他。line 通常 8～35 字，情绪转折 20～55 字，几个字够了就停。读者同时问几件事、要比较或解释理由时，可用两三句答全，必要时超过上述长度。避免反复用省略号、“不瞒你”“跟你说句实话”“后来才敢认”“这话只说这一回”和“我怕的不是…是…”式剖白。"
 	}
 	if direction != "" {
 		instructions += "\n" + direction

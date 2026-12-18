@@ -105,6 +105,7 @@ type exploreTurn struct {
 }
 
 type exploreSession struct {
+	guide       *opsGuide
 	ID          string `json:"sessionId"`
 	Chapter     string `json:"chapter"`
 	Scene       string `json:"scene"`
@@ -201,7 +202,9 @@ func (s service) selectExploreSession(ctx context.Context, reader, work, request
 	if !errors.Is(err, pgx.ErrNoRows) || !create {
 		return session, err
 	}
-	chapter, scene, err := s.initialExplorePosition(ctx, work, in)
+	chapter, guide, err := s.explorePosition(ctx, work, in)
+	session.guide = guide
+	scene := in.Scene
 	kind := exploreKind(in, "work")
 	if err != nil {
 		return session, err
@@ -212,11 +215,6 @@ func (s service) selectExploreSession(ctx context.Context, reader, work, request
 		err = s.db.QueryRow(ctx, q.Exploration["CreateSession"], reader, work, requested, chapter, scene, kind).Scan(&session.ID, &session.Chapter, &session.Scene, &session.ContextKind)
 	}
 	return session, err
-}
-
-func (s service) initialExplorePosition(ctx context.Context, work string, in exploreInput) (string, string, error) {
-	chapter, err := domain.ResolveScope(ctx, s.db, work, in.Chapter, in.Scene)
-	return chapter, in.Scene, err
 }
 
 func (s service) explorationSessions(c *gin.Context) {
@@ -325,6 +323,17 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 		return
 	}
 	hash := in.requestHash()
+	// Resolve remote material outside the session and quota locks. A replay
+	// still returns the original turn even if the upstream is offline.
+	guide := session.guide
+	var guideErr error
+	target := in
+	if in.ContextKind == "" && in.Chapter == "" && in.Scene == "" {
+		target.Chapter, target.Scene, target.ContextKind = session.Chapter, session.Scene, session.ContextKind
+	}
+	if guide == nil && !in.RetryFailed && strings.HasPrefix(target.Chapter, "episode-") && exploreKind(target, "work") == "chapter" {
+		_, guide, guideErr = s.explorePosition(ctx, work, target)
+	}
 
 	enqueued := false
 	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
@@ -376,27 +385,41 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 		if in.ContextKind == "" && chapter == "" && scene == "" {
 			chapter, scene = session.Chapter, session.Scene
 		}
-		version, chapter, err := domain.ResolveVersion(ctx, tx, work, chapter, scene)
+		var version int64
+		var err error
+		if guide != nil && chapter == guide.Chapter.Slug && scene == "" && kind == "chapter" {
+			version, err = guide.version(ctx, tx)
+		} else {
+			guide = nil
+			version, chapter, err = domain.ResolveVersion(ctx, tx, work, chapter, scene)
+			if errors.Is(err, pgx.ErrNoRows) && guideErr != nil {
+				return guideErr
+			}
+		}
 		if err != nil {
 			return err
 		}
 		if submit {
 			var anchor string
-			if scene == "" {
-				err := tx.QueryRow(ctx, q.Exploration["ReadAnchor"], reader, work, chapter, version).Scan(&anchor)
+			var members json.RawMessage
+			var setID *int64
+			if guide != nil {
+				members = guide.frozen()
+			} else {
+				if scene == "" {
+					err := tx.QueryRow(ctx, q.Exploration["ReadAnchor"], reader, work, chapter, version).Scan(&anchor)
+					if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+						return err
+					}
+				}
+				err = tx.QueryRow(ctx, q.Exploration["FrozenExploreScope"], version, work, chapter, scene).Scan(&members)
+				if err != nil {
+					return err
+				}
+				err = tx.QueryRow(ctx, packs.ActiveSet, version).Scan(&setID)
 				if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 					return err
 				}
-			}
-			var members json.RawMessage
-			err := tx.QueryRow(ctx, q.Exploration["FrozenExploreScope"], version, work, chapter, scene).Scan(&members)
-			if err != nil {
-				return err
-			}
-			var setID *int64
-			err = tx.QueryRow(ctx, packs.ActiveSet, version).Scan(&setID)
-			if err != nil && !errors.Is(err, pgx.ErrNoRows) {
-				return err
 			}
 			var creditPeriod *time.Time
 			if c.GetBool("guest") {
