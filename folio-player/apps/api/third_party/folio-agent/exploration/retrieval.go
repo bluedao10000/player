@@ -11,13 +11,18 @@ func RetrievalQuestion(question string, history []HistoryEntry) string {
 		return question
 	}
 	lower := strings.ToLower(question)
+	refersBack := asksForEvidence(question)
 	for _, pointer := range []string{"他", "她", "这一下", "那一幕", "然后呢", "为什么呢", " it ", " he ", " she ", "what happened next", "why did"} {
 		if strings.Contains(" "+lower+" ", pointer) {
-			prior := history[len(history)-1]
-			return question + " " + compact(prior.Question, 100) + " " + compact(prior.Answer, 180)
+			refersBack = true
+			break
 		}
 	}
-	return question
+	if !refersBack {
+		return question
+	}
+	prior := history[len(history)-1]
+	return question + " " + compact(prior.Question, 100) + " " + compact(prior.Answer, 180)
 }
 
 // PassageScore favors matches from the current question. The previous turn

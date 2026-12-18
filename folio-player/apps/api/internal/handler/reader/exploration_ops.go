@@ -16,7 +16,7 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-// Decode only the published guide paragraphs. Questions, editorial choices,
+// Use the published episode introduction and paragraphs. Questions, editorial choices,
 // next_chapter and private roleplay notes are not evidence.
 type opsGuide struct {
 	Kind string `json:"content_kind"`
@@ -26,6 +26,7 @@ type opsGuide struct {
 	}
 	Chapter struct {
 		Slug, Title, Href string
+		Intro             string `json:"intro,omitempty"`
 		Episode           int
 		State             string `json:"read_state"`
 	}
@@ -70,8 +71,20 @@ func (g *opsGuide) version(ctx context.Context, db sceneQuerier) (int64, error) 
 	return v, err
 }
 
+// Jobs accepted before introductions were included can only use the
+// original paragraphs. Never attach an introduction that was not frozen.
+func (g opsGuide) paragraphsOnly() opsGuide {
+	g.Chapter.Intro = ""
+	return g
+}
+
 func (g *opsGuide) frozen() json.RawMessage {
-	raw, _ := json.Marshal([]map[string]any{{"chapter": g.Chapter.Slug, "episode": g.Chapter.Episode, "position": g.Chapter.Episode, "opsDigest": g.digest()}})
+	member := map[string]any{"chapter": g.Chapter.Slug, "episode": g.Chapter.Episode, "position": g.Chapter.Episode, "opsDigest": g.digest()}
+	if g.Chapter.Intro != "" {
+		old := g.paragraphsOnly()
+		member["opsBodyDigest"] = old.digest()
+	}
+	raw, _ := json.Marshal([]map[string]any{member})
 	return raw
 }
 
@@ -97,5 +110,7 @@ func (g *opsGuide) material(job ExplorationJob, position domain.Position, histor
 			Kind: "evidence", Title: g.Chapter.Title, Text: b.Text, Href: g.Chapter.Href + "#" + b.Key, Source: c.Edition})
 	}
 	domain.AddGuidePassages(&c, history, job.Question, passages)
+	domain.AddGuideIntroduction(&c, domain.Card{ID: fmt.Sprintf("%s/%d/%s/intro", job.Work, job.Version, job.Chapter),
+		Kind: "evidence", Title: g.Chapter.Title + " · 本集简介", Text: g.Chapter.Intro, Href: g.Chapter.Href, Source: c.Edition})
 	return c
 }

@@ -120,7 +120,8 @@ SELECT question,answer,CASE WHEN row_number() OVER (ORDER BY created_at DESC,run
  FROM exploration_turns t JOIN exploration_turns h
  ON (h.reader_id,h.work,h.session_id)=(t.reader_id,t.work,t.session_id)
  WHERE t.run_id=$1 AND h.status='completed' AND h.answer<>'' AND (h.created_at,h.run_id)<(t.created_at,t.run_id)
-   AND (h.frozen_members#>>'{0,opsDigest}') IS NOT DISTINCT FROM (t.frozen_members#>>'{0,opsDigest}')
+   AND ((h.frozen_members#>>'{0,opsDigest}') IS NOT DISTINCT FROM (t.frozen_members#>>'{0,opsDigest}')
+        OR h.frozen_members#>>'{0,opsDigest}'=t.frozen_members#>>'{0,opsBodyDigest}')
    AND h.version_id=t.version_id AND h.pack_set_id IS NOT DISTINCT FROM t.pack_set_id
  ORDER BY h.created_at DESC,h.run_id DESC LIMIT 32
 ) h ORDER BY created_at,run_id

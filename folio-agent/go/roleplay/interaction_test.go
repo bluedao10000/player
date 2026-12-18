@@ -153,3 +153,36 @@ func TestEpisodeElevenDecisionAndUnknownSpeech(t *testing.T) {
 		t.Fatal("lost uncertainty")
 	}
 }
+
+func TestHeardGistStaysSeparateFromImprovisedAssignments(t *testing.T) {
+	const report = "雷恩告诉她，村民信赖的是她一路以来的努力，而非头衔。"
+	scene := Scene{CharacterName: "玛蒂娜", Knowledge: []Knowledge{{Kind: "heard", Text: report}}}
+	state := State{Mode: Acting}
+	lines := []string{"假设我负责水，你负责绷带。", "现在我不能搬水了，我和你换。", "雷恩来找你时说的原话是什么？", "蓝宝石戒指是他送的吧？刚才谁管水？"}
+	answers := []string{"好，绷带交给我。", "那我来管水，绷带交给你。", "原话记不清了。他说大家信的是我的努力。", "戒指的事我不知道。水归我。"}
+	for i, line := range lines {
+		model := ModelFunc(func(_ context.Context, ins, data string) (string, error) {
+			if !strings.Contains(ins, report) || !strings.Contains(ins, "不用引号") || !strings.Contains(ins, "连大意也没有") || strings.Contains(ins, "绷带") || strings.Contains(ins, "蓝宝石戒指") {
+				t.Fatal("invalid knowledge boundary")
+			}
+			var prompt struct {
+				Reader   string
+				Dialogue []Exchange
+			}
+			if err := json.Unmarshal([]byte(data), &prompt); err != nil || prompt.Reader != line || len(prompt.Dialogue) != i {
+				t.Fatal(data)
+			}
+			for j, x := range prompt.Dialogue {
+				if x.Text != lines[j] || x.Answer != answers[j] {
+					t.Fatal("lost correction or prior answer", data)
+				}
+			}
+			return answers[i], nil
+		})
+		var err error
+		state, err = Turn(t.Context(), model, scene, state, Input{Action: Speak, Text: line}, "zh-CN")
+		if err != nil || len(state.Turns) != i+1 {
+			t.Fatal(err)
+		}
+	}
+}

@@ -118,3 +118,96 @@ func TestOpsEpisodeExploration(t *testing.T) {
 	entry.ID = eventID()
 	exploreTestResponse(t, a.request("POST", "tidepost/sessions", entry), 404)
 }
+
+func TestOpsIntroAndEvidenceAcrossTurns(t *testing.T) {
+	a := newExplorationTestAPI(t, true)
+	const intro = "被揭穿冒险者等级造假后，玛蒂娜把自己关在家里。雷恩前来找她，也让她重新面对村民对她的信任。"
+	const report = "雷恩告诉她，村民信赖的是她一路以来的努力，而非头衔。"
+	const preparation = "重新振作的玛蒂娜和村民们团结起来，为独眼巨人的再次来袭做准备。"
+	const href = "/work/tidepost/chapter/episode-11"
+	var summary atomic.Value
+	summary.Store("")
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintf(w, `{"content_kind":"editorial_guide","work":{"slug":"tidepost","title":"测试作品"},"chapter":{"slug":"episode-11","href":%q,"episode":11,"title":"第 11 集","intro":%q,"read_state":"readable"},"blocks":[{"key":"paragraph-1","text":%q},{"key":"paragraph-2","text":%q}],"next_chapter":{"intro":"错误来源"}}`, href, summary.Load(), report, preparation)
+	}))
+	defer srv.Close()
+	t.Setenv("OPS_CHAPTER_CONTENT_URL", srv.URL)
+	in := exploreInput{ID: eventID(), Chapter: "episode-11", ContextKind: "chapter"}
+	opened := exploreTestResponse(t, a.request("POST", "tidepost/sessions", in), 200)
+	path := "tidepost?session=" + opened.SessionID
+	questions := []string{"雷恩告诉玛蒂娜什么？", "依据呢？她是否一直躲家、他来访后她做了什么、结尾出门了吗？", "那他送了蓝宝石戒指吗？"}
+	calls := 0
+	model := fakeCompanionStream(func(_ context.Context, ins, input string, emit func(string) error) error {
+		var p struct {
+			Question   string
+			History    []domain.HistoryEntry
+			Passages   []struct{ Citation, Text string } `json:"public_passages"`
+			References []struct{ Citation, Text, Title string }
+		}
+		if err := json.Unmarshal([]byte(input), &p); err != nil || len(p.History) != calls || p.Question != questions[calls] || len(p.Passages) != 2 || strings.Contains(input, "错误来源") {
+			t.Fatal(input, err)
+		}
+		refs := map[string]string{}
+		for _, p := range p.Passages {
+			refs[p.Text] = p.Citation
+		}
+		if refs[report] == "" || refs[preparation] == "" {
+			t.Fatal(p.Passages)
+		}
+		calls++
+		if calls == 1 {
+			if len(p.References) != 0 {
+				t.Fatal("old queued job acquired a new introduction")
+			}
+			return emit("雷恩说村民信赖她的努力。〔" + refs[report] + "〕")
+		}
+		if len(p.References) != 1 || p.References[0].Text != intro || p.References[0].Citation != "c3" || !strings.Contains(p.References[0].Title, "简介") {
+			t.Fatal(input)
+		}
+		if calls == 2 {
+			for _, rule := range []string{"在正文写出具体线索", "发生过不等于一直持续", "只对缺证的细节", "多问点要逐个回应"} {
+				if !strings.Contains(ins, rule) {
+					t.Fatal(rule)
+				}
+			}
+			if p.History[0].Question != questions[0] || !strings.Contains(p.History[0].Answer, "努力") {
+				t.Fatal(p.History)
+			}
+			return emit("她把自己关在家里，雷恩去找她。没说躲了多久。〔c3〕\n\n雷恩提到了村民看重她的努力。〔" + refs[report] + "〕\n\n她后来和村民一起备战。她紧接着的动作和结尾是否出门都不清楚。〔" + refs[preparation] + "〕")
+		}
+		if !strings.Contains(ins, "未经证实的前提") || strings.Contains(ins, "蓝宝石") || !strings.Contains(p.History[1].Answer, "没说躲了多久") {
+			t.Fatal(input)
+		}
+		return emit("没有依据说他送过戒指。")
+	})
+	runtime := NewExplorationRuntime(a.db, 1, explorationExecutor{orchestrator: domain.Orchestrator{Model: model}})
+	for _, q := range questions {
+		in.ID, in.Question = eventID(), q
+		exploreTestResponse(t, a.request("POST", path, in), 200)
+		summary.Store(intro)
+		completeExploration(t, a, runtime)
+	}
+	saved := exploreTestResponse(t, a.request("GET", path, exploreInput{}), 200)
+	if len(saved.Turns) != 3 || calls != 3 {
+		t.Fatal(saved)
+	}
+	turn := saved.Turns[1]
+	var cards []domain.Card
+	if json.Unmarshal(turn.Cards, &cards) != nil || len(cards) != 3 || turn.Bindings == nil || len(*turn.Bindings) != 3 || strings.Contains(turn.Answer, "〔") {
+		t.Fatal(turn)
+	}
+	for i, url := range []string{href, href + "#paragraph-1", href + "#paragraph-2"} {
+		binding := (*turn.Bindings)[i]
+		if binding.Paragraph != i+1 || len(binding.CardIDs) != 1 || binding.CardIDs[0] != cards[i].ID || cards[i].Href != url {
+			t.Fatal(binding, cards)
+		}
+	}
+	in.ID = eventID()
+	exploreTestResponse(t, a.request("POST", path, in), 200)
+	summary.Store("简介已被修订")
+	job := explTestClaim(t, a, runtime)
+	result, err := explTestExecution(t, a, runtime, job).run(runtime.executor)
+	if err == nil || result.ErrorCode != "scope_changed" || calls != 3 {
+		t.Fatal(result, err)
+	}
+}

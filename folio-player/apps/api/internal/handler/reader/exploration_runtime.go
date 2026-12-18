@@ -379,7 +379,14 @@ func (t *TurnExecution) run(executor TurnExecutor) (result TurnResult, err error
 	}
 	if t.Job.OpsDigest != "" {
 		g, err := readGuide(t.ctx, t.Job.Work, t.Job.Chapter)
-		if errors.Is(err, pgx.ErrNoRows) || err == nil && g.digest() != t.Job.OpsDigest {
+		if err == nil && g.digest() != t.Job.OpsDigest {
+			legacy := g.paragraphsOnly()
+			if legacy.digest() != t.Job.OpsDigest {
+				return TurnResult{ErrorCode: "scope_changed"}, pgx.ErrNoRows
+			}
+			g = &legacy
+		}
+		if errors.Is(err, pgx.ErrNoRows) {
 			return TurnResult{ErrorCode: "scope_changed"}, pgx.ErrNoRows
 		}
 		if err != nil {

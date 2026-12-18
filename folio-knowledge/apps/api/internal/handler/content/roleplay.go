@@ -1,5 +1,14 @@
 package content
 
+import _ "embed"
+
+// Reviewed links between an indirect speech report and its listener.
+// Match the entire paragraph, including the pronoun antecedent. Only the
+// selected excerpt is carried into an otherwise empty knowledge list.
+//
+//go:embed heard_bindings.json
+var heardBindings string
+
 const regionalRoleplayQuery = `
 WITH available AS (
     SELECT p.work,p.page, CASE WHEN $3='cn' AND p.body->'regions' ? 'jp' AND p.body ? 'jpPublishedAt'
@@ -7,11 +16,37 @@ WITH available AS (
       ELSE p.body END AS body
     FROM knowledge_content_pages p WHERE p.work=$1 AND p.page LIKE 'roleplay/%'
 ),
-target AS (
-    SELECT p.work, p.body
+published_target AS (
+    SELECT p.work, p.body, $5::jsonb -> ($1 || '/' || $2) AS link
     FROM available p
     JOIN knowledge_content_publications published ON published.work=p.work AND published.published
     WHERE p.work=$1 AND p.page='roleplay/'||$2 AND p.body->'regions'->>$3 IS NOT NULL
+),
+target AS (
+    SELECT p.work, CASE WHEN link IS NOT NULL
+      AND p.body->'revision'=link->'revision' AND p.body->'episode'=link->'episode'
+      AND p.body->>'work'=$1 AND p.body->>'chapter'=$2
+      AND (p.body->'regions'->>$3)::timestamptz <= statement_timestamp()
+      AND jsonb_typeof(p.body->'scenes')='array' AND p.body->'scenes'<>'[]'::jsonb
+      AND strpos(link->>'paragraph',nullif(link->>'report','')) > 0
+      AND EXISTS (
+        SELECT FROM knowledge_content_pages g
+        WHERE g.work=p.work AND g.page='chapter/'||$2
+          AND g.body->>'content_kind'='editorial_guide'
+          AND g.body#>>'{chapter,read_state}'='readable' AND g.body#>>'{chapter,slug}'=$2
+          AND g.body#>'{chapter,episode}'=link->'episode'
+          AND g.body->'blocks' @> jsonb_build_array(jsonb_build_object('key',link->'block','text',link->'paragraph'))
+      )
+      THEN jsonb_set(p.body,'{scenes}',(
+        SELECT jsonb_agg(CASE WHEN scene @> (link->'scene')
+          AND coalesce(scene->>'knowledge','[]')='[]'
+          THEN scene || jsonb_build_object('knowledge',jsonb_build_array(
+            jsonb_build_object('kind','heard','text',link->>'report')))
+          ELSE scene END ORDER BY n)
+        FROM jsonb_array_elements(p.body->'scenes') WITH ORDINALITY AS scenes(scene,n)
+      ))
+      ELSE p.body END AS body
+    FROM published_target p
 ),
 regional_episodes AS MATERIALIZED (
     SELECT p.body

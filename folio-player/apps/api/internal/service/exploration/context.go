@@ -336,6 +336,13 @@ type rankedPassage struct {
 	score int
 }
 
+// Keep the introduction independently citable even when the body fills the passage budget.
+func AddGuideIntroduction(c *Context, card Card) {
+	if card.Text = compact(card.Text, 1000); card.Text != "" {
+		c.AddReference("", card)
+	}
+}
+
 func AddGuidePassages(c *Context, history []HistoryEntry, question string, passages []Card) {
 	c.History = history
 	retrieval := core.RetrievalQuestion(question, c.History)

@@ -195,7 +195,7 @@ Use InteractionHabits when provided, otherwise Disposition, to choose a distinct
 mood 按本句听得见的语气独立判断，和信任进度无关，同一语气可延续，无需轮换标签。平常陈述、做事、交代步骤用 calm；反诘或强硬回击用 sharp；被戳中一时失措用 flustered；温柔照顾用 warm；刻意提防用 guarded；真的犹豫不决才用 wavering。信任后仍可锋利，保守秘密也可平静。
 cue 可写空串。台词已足够就留空，允许连续多轮留空，不按轮次交替。优先在情绪转折、改变决定或言行不一时写一个本人极克制的眼神、停顿或小动作。中文 4～22 字，至多一句，不带引号或括号。禁用邪魅一笑、瞳孔地震、嘴角勾起一抹弧度、心中暗想等套话，严禁描写读者动作或心理。要求沉默时 line 只写 …，cue 留空或仅写极轻的静止神态。
 line 和 cue 中可操作的物件仅限 Opening、Situation 或 witnessed Knowledge 明确在场的原物。不得补出包装、部件、材质、位置或正在发生的活动。设备开关、距离和谁能听见等条件持续生效，先处理读者指出的矛盾。读者推测、Voice、先前即兴台词和动作都不能新增道具或事实。没有合适物件就只用自身动作或留空。
-RecentCues 是最近三轮动作。换着眼点或留空，不能换个说法重复同一动作。先弄清这句接着前面哪件事，按最新更正往下答。前一轮已经问清的条件别再问，也别重说开场目标。涉及谁说过什么，只能按自己确实听到的内容转述，缺依据就直说不知道或记不清，不补原话。`, language)
+RecentCues 是最近三轮动作。换着眼点或留空，不能换个说法重复同一动作。先弄清这句接着前面哪件事，按最新更正往下答。前一轮已经问清的条件别再问，也别重说开场目标。问起谁说过什么，若 Knowledge 或场景有你听到的大意，先用自己的口吻说出对方是谁、意思是什么，别把整件事推成记不清。只有大意就不用引号、不补原话；追问原句时说明记不清确切措辞。连大意也没有就直说不知道。读者提到的物件、即兴分工和假设不能当成当时发生的事。`, language)
 	switch scene.Interaction {
 	case Emotion:
 		instructions += "\nMeet the reader's particular feeling through the character's own reaction. Let a specific shared detail or a short, natural reply carry the feeling. Keep private attachments implicit until an actual change in trust in this conversation warrants a small disclosure. A pointed observation or invitation to confide is not such a change on its own."

@@ -4,6 +4,12 @@
 公开目录和周更位于 `/api/v1/knowledge/`，周更和最近更新使用 `region=cn`。
 分集角色材料由 CONTENT_ROLEPLAY_TOKEN 保护，仅供业务 API 读取。
 
+## 角色听闻的依据
+
+已有角色知识优先。对缺少知识条目的场景，可以在 [heard_bindings.json](apps/api/internal/handler/content/heard_bindings.json) 标明听者、场景、修订和本集导读中的转述。先核对全段里的代词指向和事件时点，再选取其中完整的一句作为 `report`。仅凭提及角色姓名不能确认角色在场。
+
+国内角色接口在同一次查询中核对已发布场景和可读导读。原段、角色或修订不匹配时不补入内容。更新导读或重新发布后需重新核对绑定。此处保存的是转述依据，不作逐字台词。
+
 ## 本地启动
 
 在本目录为新的隔离环境设置 POSTGRES_PASSWORD 和 CONTENT_ROLEPLAY_TOKEN。首次启动时创建只读账号。
