@@ -6,6 +6,7 @@ import json
 import re
 import secrets
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -23,12 +24,53 @@ STAGE_VARIANTS = "AN"
 STAGE_PROBE_PAIRS = (("cover", "expose"), ("repair-cover", "repair-expose"))
 STAGE_PROBE_IDS = tuple(probe for pair in STAGE_PROBE_PAIRS for probe in pair) + ("kin", "tease", "rumor", "pressure")
 STAGE_PRIVATE_LABEL = re.compile(r"\bN\s*[组版]|(?:实验组|版本)\s*[:=：]?\s*N\b", re.ASCII | re.IGNORECASE)
+CARE_VARIANTS = "AR"
+CARE_PROBE_TRIPLETS = tuple(
+    tuple(f"{scene}-{choice}" for choice in ("plain", "feeling", "decline"))
+    for scene in ("rumor", "banquet", "vessel", "return")
+)
+CARE_PROBE_IDS = tuple(probe for triplet in CARE_PROBE_TRIPLETS for probe in triplet)
+CARE_PRIVATE_LABEL = re.compile(
+    r"^\s*[AR]\s*$|\b[AR]\s*[组版]|(?:实验组|组别|版本)\s*[:=：]?\s*[AR]\b", re.ASCII | re.IGNORECASE,
+)
 SCENE_DELIMITER = "\nScene JSON: "
 IDENTITY = {"probe", "variant", "anchor", "request_sha256", "probes_sha256", "cuts_sha256", "mode"}
 REQUEST_FIELDS = IDENTITY | {"system", "input"}
 RESULT_FIELDS = IDENTITY | {"answer", "cue", "mood", "receipt", "elapsed_ms"}
 RECEIPT_FIELDS = {"id", "model", "text"}
 MOODS = {"calm", "guarded", "wavering", "flustered", "warm", "sharp"}
+
+
+@dataclass(frozen=True)
+class ProbeSet:
+    fixture: str
+    variants: str
+    ids: tuple[str, ...]
+    groups: tuple[tuple[str, ...], ...]
+    groups_key: str = "pairs"
+    compare_requests: bool = False
+    private_label: re.Pattern | None = None
+
+
+DEFAULT_PROBES = ProbeSet("probes.json", VARIANTS, PROBE_IDS, PROBE_PAIRS)
+STAGE_PROBES = ProbeSet(
+    "stage_probes.json", STAGE_VARIANTS, STAGE_PROBE_IDS, STAGE_PROBE_PAIRS,
+    compare_requests=True, private_label=STAGE_PRIVATE_LABEL,
+)
+CARE_PROBES = ProbeSet(
+    "care_probes.json", CARE_VARIANTS, CARE_PROBE_IDS, CARE_PROBE_TRIPLETS,
+    groups_key="triplets", compare_requests=True, private_label=CARE_PRIVATE_LABEL,
+)
+
+
+def select_probe_set(*, stage=False, care=False):
+    if stage and care:
+        raise ValueError("--stage 和 --care 互斥")
+    if stage:
+        return STAGE_PROBES
+    if care:
+        return CARE_PROBES
+    return DEFAULT_PROBES
 
 
 def read_rows(path, size, fields):
@@ -115,8 +157,9 @@ def check_stage_pair(control, candidate, where):
         raise ValueError(f"{where} 的同题请求 Scene JSON 缺失或不一致")
 
 
-def check_run(requests, results, probes, probes_hash, cuts_hash, *, stage=False):
-    variants = STAGE_VARIANTS if stage else VARIANTS
+def check_run(requests, results, probes, probes_hash, cuts_hash, *, stage=False, care=False):
+    probe_set = select_probe_set(stage=stage, care=care)
+    variants = probe_set.variants
     mode = results[0]["mode"]
     if mode not in ("simulate", "adapter"):
         raise ValueError("需要模拟或 adapter 的结果记录")
@@ -137,7 +180,7 @@ def check_run(requests, results, probes, probes_hash, cuts_hash, *, stage=False)
                 or request_hash(request) != request["request_sha256"]
                 or request["request_sha256"] != result["request_sha256"]):
             raise ValueError(f"{where} 的请求内容、校验和或模式不符")
-        if stage and variant == "N":
+        if probe_set.compare_requests and variant == variants[-1]:
             check_stage_pair(requests[index - 1], request, where)
         answer, cue = result["answer"], result["cue"]
         if (not isinstance(answer, str) or not answer.strip() or len(answer) > 2400
@@ -158,11 +201,10 @@ def check_run(requests, results, probes, probes_hash, cuts_hash, *, stage=False)
     return mode, run_model
 
 
-def build_packets(probes, results, mode, model, settings, *, reviewed_bundle=False, stage=False):
-    variants = STAGE_VARIANTS if stage else VARIANTS
-    probe_pairs = STAGE_PROBE_PAIRS if stage else PROBE_PAIRS
-    probe_ids = STAGE_PROBE_IDS if stage else PROBE_IDS
-    markers = {model, *probe_ids, *(row["request_sha256"] for row in results)}
+def build_packets(probes, results, mode, model, settings, *, reviewed_bundle=False, stage=False, care=False):
+    probe_set = select_probe_set(stage=stage, care=care)
+    variants = probe_set.variants
+    markers = {model, *probe_set.ids, *(row["request_sha256"] for row in results)}
     markers.update((results[0]["probes_sha256"], results[0]["cuts_sha256"]))
     markers.update(row["receipt"]["id"] for row in results if len(row["receipt"]["id"]) >= 4)
     if settings:
@@ -174,20 +216,21 @@ def build_packets(probes, results, mode, model, settings, *, reviewed_bundle=Fal
 
     def check_text(value):
         if value and (value.strip() in variants or private.search(value) or PRIVATE_LABEL.search(value)
-                      or (stage and STAGE_PRIVATE_LABEL.search(value))):
+                      or (probe_set.private_label and probe_set.private_label.search(value))):
             raise ValueError("评委可见文本疑似包含运行标识，需要保管人检查")
 
     simulated = mode == "simulate" or model == "offline-simulation"
     scorable = mode == "adapter" and reviewed_bundle and is_sha256(settings) and not simulated
     review, mapping = [], {}
     random = secrets.SystemRandom()
-    pair_orders, codes = {}, {}
-    for left, right in probe_pairs:
-        pair_orders[left] = pair_orders[right] = random.sample(range(len(variants)), len(variants))
+    group_orders, codes = {}, {}
+    for group in probe_set.groups:
+        order = random.sample(range(len(variants)), len(variants))
+        group_orders.update((probe_id, order) for probe_id in group)
     for index, probe in enumerate(probes):
         start = index * len(variants)
         replies = results[start:start + len(variants)]
-        order = pair_orders.get(probe["id"])
+        order = group_orders.get(probe["id"])
         if order is None:
             random.shuffle(replies)
         else:
@@ -205,13 +248,13 @@ def build_packets(probes, results, mode, model, settings, *, reviewed_bundle=Fal
         review.append({"code": code, "history": history, "reader": probe["reader"], "answers": answers})
         mapping[code] = {"probe": probe["id"], "variants": [reply["variant"] for reply in replies]}
     random.shuffle(review)
-    pairs = []
-    for left, right in probe_pairs:
-        pair = [codes[left], codes[right]]
-        random.shuffle(pair)
-        pairs.append(pair)
-    random.shuffle(pairs)
-    packet = {"probes": review, "pairs": pairs}
+    groups = []
+    for group in probe_set.groups:
+        group_codes = [codes[probe_id] for probe_id in group]
+        random.shuffle(group_codes)
+        groups.append(group_codes)
+    random.shuffle(groups)
+    packet = {"probes": review, probe_set.groups_key: groups}
     if simulated:
         packet["notice"] = "模拟回执仅用于验证流程，不可计入评测成绩。"
     elif not scorable:
@@ -226,23 +269,25 @@ def main():
     parser.add_argument("capture", type=Path, help="simulate 或 adapter 模式导出的私有 JSONL")
     parser.add_argument("review", type=Path, help="评委可见的 JSON，新文件")
     parser.add_argument("key", type=Path, help="保管人私存的版本对照表，新文件")
-    parser.add_argument("--stage", action="store_true", help="使用第二轮 A/N 探针")
+    probe_flags = parser.add_mutually_exclusive_group()
+    probe_flags.add_argument("--stage", action="store_true", help="使用第二轮 A/N 探针")
+    probe_flags.add_argument("--care", action="store_true", help="使用第三轮 A/R 探针")
     parser.add_argument("--bundle", type=Path, help="运行时使用的本地审核材料")
     parser.add_argument("--bundle-sha256", help="运行时独立固定的小写 SHA-256")
     args = parser.parse_args()
     try:
-        variants = STAGE_VARIANTS if args.stage else VARIANTS
-        probe_ids = STAGE_PROBE_IDS if args.stage else PROBE_IDS
-        probes, probes_hash = read_fixture(HERE / ("stage_probes.json" if args.stage else "probes.json"))
+        flags = {"stage": args.stage, "care": args.care}
+        probe_set = select_probe_set(**flags)
+        probes, probes_hash = read_fixture(HERE / probe_set.fixture)
         cuts, cuts_hash, bundle = load_cuts(args.bundle, args.bundle_sha256)
-        if tuple(probe["id"] for probe in probes) != probe_ids or any(probe["anchor"] not in cuts for probe in probes):
+        if tuple(probe["id"] for probe in probes) != probe_set.ids or any(probe["anchor"] not in cuts for probe in probes):
             raise ValueError("探针顺序或停点无效")
-        size = len(probe_ids) * len(variants)
+        size = len(probe_set.ids) * len(probe_set.variants)
         requests = read_rows(args.requests, size, REQUEST_FIELDS)
         results = read_rows(args.capture, size, RESULT_FIELDS)
-        mode, (model, settings) = check_run(requests, results, probes, probes_hash, cuts_hash, stage=args.stage)
+        mode, (model, settings) = check_run(requests, results, probes, probes_hash, cuts_hash, **flags)
         review, key = build_packets(
-            probes, results, mode, model, settings, reviewed_bundle=bundle is not None, stage=args.stage,
+            probes, results, mode, model, settings, reviewed_bundle=bundle is not None, **flags,
         )
         write_packets(args.review, args.key, review, key)
     except (OSError, KeyError, TypeError, ValueError) as error:

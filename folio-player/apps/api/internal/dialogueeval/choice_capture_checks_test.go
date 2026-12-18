@@ -13,7 +13,16 @@ import (
 )
 
 func TestStageCaptureRequests(t *testing.T) {
-	probes, probesSHA, err := loadStageProbes()
+	checkPairedCaptureRequests(t, loadStageProbes, runStageCapture, "N", 16)
+}
+
+func TestCareCaptureRequests(t *testing.T) {
+	checkPairedCaptureRequests(t, loadCareProbes, runCareCapture, "R", 24)
+}
+
+func checkPairedCaptureRequests(t *testing.T, loadProbes func() ([]choiceProbe, string, error), capture choiceCapture, variant string, wantRows int) {
+	t.Helper()
+	probes, probesSHA, err := loadProbes()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -26,21 +35,47 @@ func TestStageCaptureRequests(t *testing.T) {
 		t.Fatal("requests mode invoked a model")
 		return modelReceipt{}, nil
 	}
-	err = runStageCapture(t.Context(), probes, probesSHA, fixture, "requests", unexpectedSample, func(row any) error {
+	err = capture(t.Context(), probes, probesSHA, fixture, "requests", unexpectedSample, func(row any) error {
 		requests = append(requests, row.(choiceRequestRow))
 		return nil
 	})
-	if err != nil || len(requests) != 16 {
+	if err != nil || len(requests) != wantRows || len(requests) != 2*len(probes) {
 		t.Fatalf("got %d requests: %v", len(requests), err)
 	}
 	for i, probe := range probes {
-		a, n := requests[2*i], requests[2*i+1]
-		if a.Probe != probe.ID || n.Probe != probe.ID || a.Variant != "A" || n.Variant != "N" {
+		baseline, treatment := requests[2*i], requests[2*i+1]
+		if baseline.Probe != probe.ID || treatment.Probe != probe.ID || baseline.Variant != "A" || treatment.Variant != variant {
 			t.Fatalf("incorrect request pair for %s", probe.ID)
 		}
-		if !bytes.Equal(a.Input, n.Input) || a.System == n.System || a.RequestSHA256 == n.RequestSHA256 {
-			t.Fatalf("A and N must have identical input and different system prompts for %s", probe.ID)
+		if !bytes.Equal(baseline.Input, treatment.Input) || baseline.System == treatment.System || baseline.RequestSHA256 == treatment.RequestSHA256 {
+			t.Fatalf("A and %s must have identical input and different system prompts for %s", variant, probe.ID)
 		}
+	}
+}
+
+func TestCareCapturePreflightsAdapter(t *testing.T) {
+	probes, probesSHA, err := loadCareProbes()
+	if err != nil {
+		t.Fatal(err)
+	}
+	fixture, err := loadLabFixture(fixtureDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	last := &probes[len(probes)-1]
+	// Use the emotion cut for just the last probe, leaving every earlier request valid.
+	last.Anchor = "S1-07b"
+	sample := func(context.Context, string, string) (modelReceipt, error) {
+		t.Fatal("adapter called before preflight passed")
+		return modelReceipt{}, nil
+	}
+	emit := func(any) error {
+		t.Fatal("row emitted before preflight passed")
+		return nil
+	}
+	err = runCareCapture(t.Context(), probes, probesSHA, fixture, "adapter", sample, emit)
+	if err == nil || !strings.Contains(err.Error(), last.ID+"/R") || !strings.Contains(err.Error(), "intrigue scene") {
+		t.Fatalf("expected the last probe's R request to require an intrigue scene, got %v", err)
 	}
 }
 

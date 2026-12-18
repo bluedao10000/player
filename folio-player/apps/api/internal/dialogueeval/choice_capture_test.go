@@ -54,6 +54,10 @@ func TestMaomaoStageCapture(t *testing.T) {
 	captureMaomao(t, loadStageProbes, runStageCapture)
 }
 
+func TestMaomaoCareCapture(t *testing.T) {
+	captureMaomao(t, loadCareProbes, runCareCapture)
+}
+
 func captureMaomao(t *testing.T, loadProbes func() ([]choiceProbe, string, error), capture choiceCapture) {
 	t.Helper()
 	runFlag := "^" + t.Name() + "$"
@@ -122,13 +126,21 @@ func runChoiceCapture(ctx context.Context, probes []choiceProbe, probesSHA strin
 }
 
 func runStageCapture(ctx context.Context, probes []choiceProbe, probesSHA string, fixture labFixture, mode string, sample modelSample, emit func(any) error) error {
+	return runMaomaoCaptureWithPreflight(ctx, probes, probesSHA, fixture, mode, sample, emit, "stage", "AN", runStage)
+}
+
+func runCareCapture(ctx context.Context, probes []choiceProbe, probesSHA string, fixture labFixture, mode string, sample modelSample, emit func(any) error) error {
+	return runMaomaoCaptureWithPreflight(ctx, probes, probesSHA, fixture, mode, sample, emit, "care", "AR", runCare)
+}
+
+func runMaomaoCaptureWithPreflight(ctx context.Context, probes []choiceProbe, probesSHA string, fixture labFixture, mode string, sample modelSample, emit func(any) error, experiment, variants string, turn choiceTurn) error {
 	if mode == "adapter" {
 		discard := func(any) error { return nil }
-		if err := runMaomaoCapture(ctx, probes, probesSHA, fixture, "requests", nil, discard, "AN", runStage); err != nil {
-			return fmt.Errorf("stage capture preflight: %w", err)
+		if err := runMaomaoCapture(ctx, probes, probesSHA, fixture, "requests", nil, discard, variants, turn); err != nil {
+			return fmt.Errorf("%s capture preflight: %w", experiment, err)
 		}
 	}
-	return runMaomaoCapture(ctx, probes, probesSHA, fixture, mode, sample, emit, "AN", runStage)
+	return runMaomaoCapture(ctx, probes, probesSHA, fixture, mode, sample, emit, variants, turn)
 }
 
 func runMaomaoCapture(ctx context.Context, probes []choiceProbe, probesSHA string, fixture labFixture, mode string, sample modelSample, emit func(any) error, variants string, turn choiceTurn) error {
