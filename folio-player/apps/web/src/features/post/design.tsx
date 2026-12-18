@@ -1,3 +1,4 @@
+import { IcpLink } from './icp-link'
 import { CommunityLink } from './community'
 import { ReadingStatistics } from '../analytics/preferences'
 import { brandMark } from '../../lib/brand'
@@ -95,6 +96,7 @@ export function Layout({
                 </a>
               ))}
               <CommunityLink/>
+              <IcpLink />
             </nav>
             {import.meta.env.VITE_FOLIO_ANALYTICS === '1' && (
               <ReadingStatistics />

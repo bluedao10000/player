@@ -192,6 +192,15 @@ try {
   for (const js of [disabled, await source()]) {
     const week = js.page.getByRole('region', { name: '本周更新' })
     await week.waitFor()
+    const filing = js.page.locator('footer').getByRole('link', { name: '闽ICP备2021001278号-1', exact: true })
+    assert.equal(await filing.count(), 1)
+    assert.equal(await filing.getAttribute('href'), 'https://beian.miit.gov.cn/')
+    assert.equal(await filing.getAttribute('target'), '_blank')
+    for (const width of [1280, 390]) {
+      await js.page.setViewportSize({ width, height: 844 })
+      await filing.click({ trial: true })
+      assert(await js.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    }
     assert.equal(await week.locator('.folio-weekly-row:visible').count(), 24)
     await week.locator('summary').click()
     assert.equal(await week.locator('.folio-weekly-row:visible').count(), 25)

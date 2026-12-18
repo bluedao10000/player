@@ -1,3 +1,4 @@
+import { IcpLink } from '../post/icp-link'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import {
@@ -111,7 +112,9 @@ ${showLoading && !home ? skeleton() : ''}${homeMast}
 <main class="wrap folio-landing-content${home ? ' folio-landing-home' : ''}">
 ${content}
 ${links.length ? `<nav>${links.map(c => `<p><a href="${escape(c.href)}">${escape(c.title)}</a></p>`).join('')}</nav>` : ''}
-</main></div>
+</main>
+<footer class="wrap foot"><div class="foot-links">${renderToStaticMarkup(createElement(IcpLink))}</div></footer>
+</div>
 <script>setTimeout(() => document.querySelector('#app > .folio-loading')?.remove(), 15000)</script>
 </body></html>`
   return new Response(html, {
