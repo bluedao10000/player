@@ -26,6 +26,7 @@ try {
   const hits = []
   await page.route('**/*', async route => {
     const req = route.request()
+    if (req.url() === "https://hm.baidu.com/hm.js?8582b305618ceffc5e58f340e97c4e91") return route.fulfill({ contentType: "application/javascript", body: "" })
     const { origin, pathname, search } = new URL(req.url())
     if (preview && origin === base) {
       if (req.isNavigationRequest()) return route.fulfill({ path: dir + '/index.html' })

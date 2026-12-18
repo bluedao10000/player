@@ -104,10 +104,11 @@ function documentPage(
 <link data-landing rel="canonical" href="${siteOrigin + path}">
 ${openGraph}
 ${graph ? '<script data-landing type="application/ld+json">' + JSON.stringify(graph).replace(/</g, '\\u003c') + '</script>' : ''}
-${home ? '<script data-landing id="folio-home-data" type="application/json">' + JSON.stringify(home).replace(/</g, '\\u003c') + '</script>' : ''}
 <style>${skeletonStyle}${home ? homeAgentStyle : ''}${home ? weeklyStyle : ''}</style>
 <noscript><style>.folio-loading{display:none}.folio-loading~.folio-landing-content{display:block}</style></noscript>
-<!--# include virtual="/folio-assets.html" --></head><body><div id="app">
+<!--# include virtual="/folio-assets.html" -->
+${home ? '<script data-landing id="folio-home-data" type="application/json">' + JSON.stringify(home).replace(/</g, '\\u003c') + '</script>' : ''}
+</head><body><div id="app">
 ${showLoading && !home ? skeleton() : ''}${homeMast}
 <main class="wrap folio-landing-content${home ? ' folio-landing-home' : ''}">
 ${content}

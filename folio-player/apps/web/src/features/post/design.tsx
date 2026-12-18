@@ -1,3 +1,4 @@
+import { BaiduPreference } from '../analytics/baidu-preference'
 import { IcpLink } from './icp-link'
 import { CommunityLink } from './community'
 import { brandMark } from '../../lib/brand'
@@ -97,6 +98,7 @@ export function Layout({
               <CommunityLink/>
               <IcpLink />
             </nav>
+            <BaiduPreference />
           </div>
         </div>
       </footer>
