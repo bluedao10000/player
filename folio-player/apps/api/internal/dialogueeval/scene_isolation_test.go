@@ -33,7 +33,6 @@ func TestPlayerReviewedSceneReplayIsolation(t *testing.T) {
 
 	type runKey struct {
 		mode, variant string
-		consent       bool
 	}
 	before := map[runKey]sceneObservation{}
 	for _, marker := range []string{"变更甲", "变更乙"} {
@@ -42,58 +41,51 @@ func TestPlayerReviewedSceneReplayIsolation(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		for _, consent := range []bool{false, true} {
-			// Keep the raw ReaderWorld/pack/public chapter path as a comparison.
-			var original player.Context
-			err := pgx.BeginTxFunc(ctx, raw, pgx.TxOptions{AccessMode: pgx.ReadOnly}, func(tx pgx.Tx) error {
-				var err error
-				original, err = player.ReadContext(ctx, tx, player.FrozenScope{Work: b.WorkSlug, Version: b.Version}, &setID,
-					player.Position{Kind: "scene", Chapter: b.Chapter, Scene: b.Scene, Anchor: "passage-" + b.Scene},
-					r.Question, r.Prior.History, consent)
-				return err
-			})
-			if err != nil {
-				t.Fatal(err)
-			}
-			rawShowsLaterPassage := slices.ContainsFunc(original.Passages, func(ref player.Reference) bool {
-				return strings.Contains(ref.Card.Text, marker+"未标记同集后段")
-			})
-			t.Logf("raw ReadContext shows later unmarked passage with consent=%t: %t", consent, rawShowsLaterPassage)
-			for _, mode := range []string{"companion", "roleplay"} {
-				for _, variant := range []string{"A", "B", "C", "D", "E"} {
-					key := runKey{mode, variant, consent}
-					r.Mode, r.Variant = mode, variant
-					got := observeSceneReplay(t, replay, r, consent)
-					if strings.Contains(got.System+got.Input, marker) {
-						t.Fatalf("%+v: source mutation entered the model", key)
-					}
-					if strings.Contains(got.System+got.Input, "原始") || !strings.Contains(got.System+got.Input, r.Cut.Facts[0]) ||
-						!strings.Contains(got.Input, r.Question) {
-						t.Fatalf("%+v: input must retain approved evidence and the question only: %s", key, got.Input)
-					}
-					if strings.Contains("CDE", variant) && !slices.Equal(got.Trace.Selected, []string{"approved-key"}) {
-						t.Fatalf("%+v selected %+v", key, got.Trace)
-					}
-					if mode == "companion" && (len(got.Cards) != 1 || got.Cards[0].Href != b.Source ||
-						got.Cards[0].Text != r.Cut.Facts[0] || len(got.Update.Bindings) != 1 ||
-						!slices.Equal(got.Update.Bindings[0].CardIDs, []string{got.Cards[0].ID}) ||
-						!slices.Equal(got.Update.FollowUps, []string{"铜钥匙摆在哪里？"})) {
-						t.Fatalf("%+v: approved citation or follow-up missing: %+v %+v", key, got.Cards, got.Update)
-					}
-					if want, exists := before[key]; !exists {
-						before[key] = got
-					} else if !reflect.DeepEqual(want, got) {
-						t.Fatalf("%+v: unpublished source mutation changed the model request, trace, citations, follow-ups, or session", key)
-					}
-				}
-			}
-		}
-	}
 
-	for _, mode := range []string{"companion", "roleplay"} {
-		for _, variant := range []string{"A", "B", "C", "D", "E"} {
-			if !reflect.DeepEqual(before[runKey{mode, variant, false}], before[runKey{mode, variant, true}]) {
-				t.Fatalf("%s %s: reveal consent widened the reviewed scene", mode, variant)
+		// Keep the raw ReaderWorld/pack/public chapter path as a comparison.
+		var original player.Context
+		err = pgx.BeginTxFunc(ctx, raw, pgx.TxOptions{AccessMode: pgx.ReadOnly}, func(tx pgx.Tx) error {
+			var err error
+			original, err = player.ReadContext(ctx, tx, player.FrozenScope{Work: b.WorkSlug, Version: b.Version}, &setID,
+				player.Position{Kind: "scene", Chapter: b.Chapter, Scene: b.Scene, Anchor: "passage-" + b.Scene},
+				r.Question, r.Prior.History)
+			return err
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		rawShowsLaterPassage := slices.ContainsFunc(original.Passages, func(ref player.Reference) bool {
+			return strings.Contains(ref.Card.Text, marker+"未标记同集后段")
+		})
+		if !rawShowsLaterPassage {
+			t.Error("published passage missing")
+		}
+		for _, mode := range []string{"companion", "roleplay"} {
+			for _, variant := range []string{"A", "B", "C", "D", "E"} {
+				key := runKey{mode, variant}
+				r.Mode, r.Variant = mode, variant
+				got := observeSceneReplay(t, replay, r)
+				if strings.Contains(got.System+got.Input, marker) {
+					t.Fatalf("%+v: source mutation entered the model", key)
+				}
+				if strings.Contains(got.System+got.Input, "原始") || !strings.Contains(got.System+got.Input, r.Cut.Facts[0]) ||
+					!strings.Contains(got.Input, r.Question) {
+					t.Fatalf("%+v: input must retain approved evidence and the question only: %s", key, got.Input)
+				}
+				if strings.Contains("CDE", variant) && !slices.Equal(got.Trace.Selected, []string{"approved-key"}) {
+					t.Fatalf("%+v selected %+v", key, got.Trace)
+				}
+				if mode == "companion" && (len(got.Cards) != 1 || got.Cards[0].Href != b.Source ||
+					got.Cards[0].Text != r.Cut.Facts[0] || len(got.Update.Bindings) != 1 ||
+					!slices.Equal(got.Update.Bindings[0].CardIDs, []string{got.Cards[0].ID}) ||
+					!slices.Equal(got.Update.FollowUps, []string{"铜钥匙摆在哪里？"})) {
+					t.Fatalf("%+v: approved citation or follow-up missing: %+v %+v", key, got.Cards, got.Update)
+				}
+				if want, exists := before[key]; !exists {
+					before[key] = got
+				} else if !reflect.DeepEqual(want, got) {
+					t.Fatalf("%+v: unpublished source mutation changed the model request, trace, citations, follow-ups, or session", key)
+				}
 			}
 		}
 	}
@@ -107,11 +99,11 @@ func TestPlayerReviewedSceneReplayIsolation(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	material, err := replay.readContext(ctx, entry, r, false)
+	material, err := replay.readContext(ctx, entry, r)
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := before[runKey{"companion", "A", false}]
+	want := before[runKey{"companion", "A"}]
 	calls := 0
 	original := exploration.Orchestrator{Locale: engineLocale, Model: engineStreamFunc(func(_ context.Context, system, input string, emit func(string) error) error {
 		calls++
@@ -120,7 +112,7 @@ func TestPlayerReviewedSceneReplayIsolation(t *testing.T) {
 		}
 		return emit("我看见了铜钥匙。")
 	})}
-	if _, err := original.Execute(ctx, r.Question, false, material, &engineTools{ctx: ctx}); err != nil || calls != 1 {
+	if _, err := original.Execute(ctx, r.Question, material, &engineTools{ctx: ctx}); err != nil || calls != 1 {
 		t.Fatalf("unwrapped baseline calls=%d error=%v", calls, err)
 	}
 
@@ -171,7 +163,7 @@ type sceneObservation struct {
 	Update exploration.CompanionUpdate
 }
 
-func observeSceneReplay(t *testing.T, replay *sceneReplay, r request, consent bool) sceneObservation {
+func observeSceneReplay(t *testing.T, replay *sceneReplay, r request) sceneObservation {
 	t.Helper()
 	var got sceneObservation
 	calls := 0
@@ -190,9 +182,9 @@ func observeSceneReplay(t *testing.T, replay *sceneReplay, r request, consent bo
 		return "我看见了铜钥匙。〔c1,c999〕\n[[FOLLOWUPS]]\n铜钥匙摆在哪里？", nil
 	}
 	var err error
-	got.Next, got.Trace, err = enginePlay(t.Context(), r, model, replay, consent, tools)
+	got.Next, got.Trace, err = enginePlay(t.Context(), r, model, replay, tools)
 	if err != nil || calls != 1 {
-		t.Fatalf("%s %s consent=%t: calls=%d error=%v", r.Mode, r.Variant, consent, calls, err)
+		t.Fatalf("%s %s: calls=%d error=%v", r.Mode, r.Variant, calls, err)
 	}
 	return got
 }

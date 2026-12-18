@@ -406,8 +406,8 @@ class Handler(BaseHTTPRequestHandler):
                     "id": body["id"], "question": body["question"], "answer": "这集只出现了一盏值夜灯。",
                     "chapter": FIRST, "scene": "", "status": "completed", "contextKind": "chapter",
                 }
-                if body["question"] == "same chapter spoiler fixture":
-                    self.server.companion_turn.update(answer="同一集的越界历史不应出现。", allowSpoilers=True)
+                if body["question"] == "wrong chapter fixture":
+                    self.server.companion_turn.update(answer="另一集的会话不应出现。", chapter="episode-99")
         else:
             return self.reply({"code": "session_unavailable", "error": "The selected chapter chat is unavailable"}, 404)
         turn = self.server.companion_turn

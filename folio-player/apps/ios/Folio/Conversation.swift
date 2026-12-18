@@ -107,7 +107,6 @@ struct ConversationOptions: View {
     Button(character ? "不像这个角色" : "没接上话", systemImage: "hand.thumbsdown") {
       mark(character ? "不像这个角色" : "没接上话")
     }
-    Button("可能有剧透", systemImage: "eye.slash") { mark("可能有剧透") }
   }
 }
 

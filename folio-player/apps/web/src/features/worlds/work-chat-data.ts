@@ -180,7 +180,7 @@ export function topicGroups(world: WorldOverview, kind: ExplorationContextKind, 
   const line = whole && world.storylines.find(l => l.title && l.chapters.length && l.chapters.every(c => chaptersInScope.has(c.slug)))?.title
   const first = people[0], second = people[1]
   const templates: Record<Dimension[0], (string | undefined | false)[]> = {
-    intro: [whole && title && `没看过《${title}》，能不剧透地介绍一下吗？`, `${focus}主要讲什么？`, '跟着谁看最有意思？', '第一次看，可以先了解哪些背景？'],
+    intro: [whole && title && `没看过《${title}》，能介绍一下故事和主角吗？`, `${focus}主要讲什么？`, '跟着谁看最有意思？', '第一次看，可以先了解哪些背景？'],
     people: [first && `${first.name}是个怎样的人？`, second && `${second.name}和${first.name}是什么关系？`, ...people.slice(1, 4).map(p => `可以介绍一下${p.name}吗？`), '谁最让你意外？', '谁嘴上说一套，做的又是另一套？', '哪两个人凑在一起最有意思？'],
     plot: [line && `“${line}”这条故事线是怎样展开的？`, kind !== 'scene' && episode && `${episode}在主线里起什么作用？`, scenes[0]?.title && `“${scenes[0].title}”这场戏怎样推动剧情？`, `${focus}的关键转折在哪里？`, '有哪些前因后果值得连起来看？', '能按事情发生的顺序梳理一遍吗？'],
     details: [`${focus}哪个细节最像伏笔？`, '哪句话回头一听，味道就变了？', '有没有我一眨眼就漏掉的细节？'],

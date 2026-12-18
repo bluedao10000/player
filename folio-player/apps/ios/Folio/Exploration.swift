@@ -28,8 +28,8 @@ struct ExplorationContext: Hashable {
     current.status == "aired" && current.watched == true && current.episode == recommendedEpisode
   }
 
-  func ownsCompanionScope(chapter: String, scene: String, contextKind: String?, allowSpoilers: Bool = false) -> Bool {
-    chapter == self.chapter && scene.isEmpty && contextKind == "chapter" && !allowSpoilers
+  func ownsCompanionScope(chapter: String, scene: String, contextKind: String?) -> Bool {
+    chapter == self.chapter && scene.isEmpty && contextKind == "chapter"
   }
 
   func focus(confirmed: Bool, previous: String, previousScene: String) -> (chapter: String, scene: String) {
@@ -180,12 +180,11 @@ struct ExplorationTurn: Decodable, Identifiable {
   let cards: [ExplorationCard]
   let followUps: [String]
   let contextKind: String?
-  let allowSpoilers: Bool
   let canRetry: Bool
   fileprivate let media: [ExplorationMedia]
 
   private enum CodingKeys: String, CodingKey {
-    case id, question, answer, chapter, scene, status, cards, contextKind, allowSpoilers, media, followUps, streamAttempt, errorCode
+    case id, question, answer, chapter, scene, status, cards, contextKind, media, followUps, streamAttempt, errorCode
   }
 
   init(from decoder: Decoder) throws {
@@ -196,7 +195,6 @@ struct ExplorationTurn: Decodable, Identifiable {
     chapter = try box.decode(String.self, forKey: .chapter)
     scene = try box.decode(String.self, forKey: .scene)
     status = try box.decode(Status.self, forKey: .status)
-    allowSpoilers = try box.decodeIfPresent(Bool.self, forKey: .allowSpoilers) ?? false
     let attempt = try box.decodeIfPresent(Int.self, forKey: .streamAttempt)
     let code = try box.decodeIfPresent(String.self, forKey: .errorCode)
     canRetry = status == .failed && (attempt ?? 1) < 2 && code != "unsafe_output" && code != "scope_changed"
@@ -838,7 +836,7 @@ private struct ExplorationConversation: View {
         context.ownsCompanionScope(chapter: value.chapter, scene: value.scene, contextKind: value.contextKind),
         value.turns.allSatisfy({
           context.ownsCompanionScope(chapter: $0.chapter, scene: $0.scene,
-            contextKind: $0.contextKind, allowSpoilers: $0.allowSpoilers)
+            contextKind: $0.contextKind)
         }) else { throw EpisodeCompanionScopeError.changed }
     } else if context.strictSession {
       try ExplorationRestore.validate(session: value.sessionId, expected: target)

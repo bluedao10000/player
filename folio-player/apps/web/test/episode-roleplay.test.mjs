@@ -43,7 +43,7 @@ test('chapter links distinguish episode, character and exact scene scopes', () =
   ]) assert.deepEqual(parse(query), { kind: 'invalid' }, query)
 })
 
-test('exact scene landings use public status and spoiler-free work context', async t => {
+test('exact scene landings use public status and published work context', async t => {
   const logged = []
   t.mock.method(globalThis, 'fetch', async target => {
     const url = new URL(target)

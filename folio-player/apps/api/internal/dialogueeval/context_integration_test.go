@@ -18,7 +18,7 @@ import (
 
 // The publication and history below are synthetic. ReadContext, its SQL, and
 // the companion prompt builder run normally against the isolated Player schema.
-func TestPlayerReadContextCompanionVisibility(t *testing.T) {
+func TestPlayerReadContextPublishedEpisodes(t *testing.T) {
 	db := testsupport.Database(t)
 	ctx := t.Context()
 	if err := knowledge.Sweep(ctx, db, "tidepost-original", true, false); err != nil {
@@ -69,73 +69,61 @@ func TestPlayerReadContextCompanionVisibility(t *testing.T) {
 		{Question: "可见历史问题", Answer: "可见历史回答"},
 		{Question: "密封历史问题", Answer: "之前提到了蓝纸谜底"},
 	}
-	for _, c := range []struct {
-		name    string
-		consent bool
-	}{{"before-reveal", false}, {"after-reveal-consent", true}} {
-		t.Run(c.name, func(t *testing.T) {
-			var material player.Context
-			err := pgx.BeginTxFunc(ctx, db, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly}, func(tx pgx.Tx) error {
-				var err error
-				material, err = player.ReadContext(ctx, tx, scope, &packID, position, question, history, c.consent)
-				return err
-			})
-			if err != nil {
-				t.Fatal(err)
-			}
-			if material.PackMiss || len(material.Episodes) != 1 || material.Episodes[0].Chapter != position.Chapter {
-				t.Fatal("ReadContext did not resolve exactly the visible episode pack")
-			}
-			wantHistory := history[:1]
-			if c.consent {
-				wantHistory = history
-			}
-			if !slices.Equal(material.History, wantHistory) {
-				t.Errorf("ReadContext history = %v, want %v", material.History, wantHistory)
-			}
-			if !slices.ContainsFunc(material.Sources, func(ref player.Reference) bool {
-				return ref.Ref == "seen" && strings.HasSuffix(ref.Card.Href, "#passage-opening")
-			}) {
-				t.Fatal("ReadContext did not resolve the visible source to the published passage anchor")
-			}
-			for _, ref := range material.Sources {
-				if ref.Ref == "future" || (!c.consent && ref.Ref == "secret") {
-					t.Errorf("ReadContext exposed source %q", ref.Ref)
-				}
-			}
-			var prompt string
-			calls := 0
-			result, _, err := playCompanion(ctx, request{Mode: "companion", Variant: "A", Question: question, Prior: session{History: history}}, material,
-				func(_ context.Context, system, input string) (string, error) {
-					calls++
-					prompt = system + "\n" + input
-					return "我看到了那把铜钥匙。", nil
-				})
-			if err != nil || calls != 1 || len(result.History) != len(history)+1 {
-				t.Fatalf("companion calls=%d history=%d error=%v", calls, len(result.History), err)
-			}
-			for _, marker := range []string{"可见基础资料", "可见剧情包", "可见焦点", "可见正文", "可见历史问题", "可见历史回答", `"detail":"铜钥匙"`} {
-				if !strings.Contains(prompt, marker) {
-					t.Errorf("visible marker %q missing from model input", marker)
-				}
-			}
-			if strings.Contains(prompt, "跨章") || strings.Contains(prompt, "fixture-next") {
-				t.Error("future chapter material reached the model")
-			}
-			if strings.Contains(prompt, "密封备用摘要") || strings.Contains(prompt, "密封焦点") {
-				t.Error("model input included the fallback summary or a non-focused scene")
-			}
-			for _, marker := range []string{"蓝纸谜底", "密封整章摘要", "密封线索回声", "密封剧情包", "密封正文", "密封历史问题"} {
-				if strings.Contains(prompt, marker) != c.consent {
-					t.Errorf("model input visibility for %q did not match reveal consent (%t)", marker, c.consent)
-				}
-			}
-			if !c.consent {
-				// Record whether scene focus alone excludes an untagged later passage.
-				t.Logf("later same-chapter passage with no reveal metadata reaches the model: %t", strings.Contains(prompt, "同章后段无标记正文"))
-			}
+	t.Run("published-episodes", func(t *testing.T) {
+		var material player.Context
+		err := pgx.BeginTxFunc(ctx, db, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly}, func(tx pgx.Tx) error {
+			var err error
+			material, err = player.ReadContext(ctx, tx, scope, &packID, position, question, history)
+			return err
 		})
-	}
+		if err != nil {
+			t.Fatal(err)
+		}
+		if material.PackMiss || len(material.Episodes) != 2 || material.Episodes[1].Chapter != "fixture-next" || material.Episodes[0].Chapter != position.Chapter {
+			t.Fatal("ReadContext did not resolve both published episodes")
+		}
+		wantHistory := history
+		if !slices.Equal(material.History, wantHistory) {
+			t.Errorf("ReadContext history = %v, want %v", material.History, wantHistory)
+		}
+		if !slices.ContainsFunc(material.Sources, func(ref player.Reference) bool {
+			return ref.Ref == "seen" && strings.HasSuffix(ref.Card.Href, "#passage-opening")
+		}) {
+			t.Fatal("ReadContext did not resolve the visible source to the published passage anchor")
+		}
+		for _, id := range []string{"future", "secret"} {
+			if !slices.ContainsFunc(material.Sources, func(ref player.Reference) bool { return ref.Ref == id }) {
+				t.Errorf("missing source %q", id)
+			}
+		}
+		var prompt string
+		calls := 0
+		result, _, err := playCompanion(ctx, request{Mode: "companion", Variant: "A", Question: question, Prior: session{History: history}}, material,
+			func(_ context.Context, system, input string) (string, error) {
+				calls++
+				prompt = system + "\n" + input
+				return "我看到了那把铜钥匙。", nil
+			})
+		if err != nil || calls != 1 || len(result.History) != len(history)+1 {
+			t.Fatalf("companion calls=%d history=%d error=%v", calls, len(result.History), err)
+		}
+		for _, marker := range []string{"可见基础资料", "可见剧情包", "可见焦点", "可见正文", "可见历史问题", "可见历史回答", `"detail":"铜钥匙"`} {
+			if !strings.Contains(prompt, marker) {
+				t.Errorf("visible marker %q missing from model input", marker)
+			}
+		}
+		if !strings.Contains(prompt, "跨章剧情包") || !strings.Contains(prompt, "fixture-next") {
+			t.Error("second episode missing from the model")
+		}
+		if strings.Contains(prompt, "密封备用摘要") || strings.Contains(prompt, "密封焦点") {
+			t.Error("model input included the fallback summary or a non-focused scene")
+		}
+		for _, marker := range []string{"蓝纸谜底", "密封整章摘要", "密封线索回声", "密封剧情包", "密封正文", "密封历史问题"} {
+			if !strings.Contains(prompt, marker) {
+				t.Errorf("missing %q", marker)
+			}
+		}
+	})
 }
 
 const contextFixturePages = `{

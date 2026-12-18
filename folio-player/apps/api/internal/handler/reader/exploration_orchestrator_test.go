@@ -396,8 +396,8 @@ func TestCompanionScopedMultiTurnAndPassageCitation(t *testing.T) {
 		if err := json.Unmarshal([]byte(input), &payload); err != nil {
 			return err
 		}
-		if strings.Contains(input, reveal) || strings.Contains(input, "之后的一集才会出现的线索") || len(payload.Passages) == 0 {
-			t.Fatalf("unexpected visibility or missing citations: %s", input)
+		if !strings.Contains(input, reveal) || !strings.Contains(input, "之后的一集才会出现的线索") || len(payload.Passages) == 0 {
+			t.Fatalf("missing published context or citations: %s", input)
 		}
 		if calls == 2 && (len(payload.History) != 1 || payload.History[0].Question != "票根上写了什么？") {
 			t.Fatalf("follow-up lost its history: %+v", payload.History)

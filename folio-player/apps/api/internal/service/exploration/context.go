@@ -84,6 +84,10 @@ func selectEpisodes(question string, position Position, members []companion.Memb
 		}
 	}
 	explicit := false
+	if len(members) > 0 && (strings.Contains(question, "大结局") || strings.Contains(question, "最后一集") || strings.Contains(question, "最终回") || strings.Contains(strings.ToLower(question), "final episode")) {
+		add(members[len(members)-1].Chapter)
+		explicit = true
+	}
 	for i, m := range members {
 		if m.Episode != nil && numbers[*m.Episode] || relative[i] ||
 			lengthMatch(question, m.Title) || lengthMatch(question, m.Chapter) {
@@ -173,7 +177,7 @@ func safeLink(href string) string {
 }
 
 // ReadContext reads the frozen pack generation and public pages from one publication snapshot.
-func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, setID *int64, position Position, question string, history []core.HistoryEntry, consent bool) (Context, error) {
+func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, setID *int64, position Position, question string, history []core.HistoryEntry) (Context, error) {
 	c := Context{Position: position, PackMiss: setID == nil}
 	if err := db.QueryRow(ctx, q.ReaderWorld, scope.Work, scope.Version).Scan(&c.Title, &c.Edition, &c.Intro); err != nil {
 		return c, err
@@ -196,54 +200,19 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 			return c, err
 		}
 	}
-	members = core.VisibleMembers(members, position)
-	c.Visibility = core.NewVisibility(members, packs, manifest.Sources, position, question, history, consent)
-	c.History = slices.DeleteFunc(slices.Clone(history), func(h core.HistoryEntry) bool {
-		return core.ExplicitReveal(h.Question) || !c.Visibility.Text(h.Question) || !c.Visibility.Text(h.Answer)
-	})
-	if !c.Visibility.Text(c.Intro) {
-		c.Intro = ""
-	}
-	if c.Base != nil {
-		raw, err := c.Visibility.Project(c.Base, manifest.Sources)
-		if err != nil {
-			return c, err
-		}
-		c.Base = &companion.Base{}
-		if err := json.Unmarshal(raw, c.Base); err != nil {
-			return c, err
-		}
-	}
-	for i := range packs {
-		p := &packs[i]
-		if !c.Visibility.Summary(p.Chapter, p.EpisodeData.Summary) {
-			p.EpisodeData.Summary = ""
-		}
-		body, err := c.Visibility.Project(p.EpisodeData.Body, manifest.Sources)
-		if err != nil {
-			return c, err
-		}
-		p.EpisodeData.Body = companion.EpisodeBody{}
-		if err := json.Unmarshal(body, &p.EpisodeData.Body); err != nil {
-			return c, err
-		}
-	}
+	c.History = history
 	byChapter := map[string]companion.EpisodePack{}
 	for _, p := range packs {
 		byChapter[p.Chapter] = p
 	}
 	titles := make(map[string]string, len(members))
 	for i, m := range members {
-		if c.Visibility.Summary(m.Chapter, m.Title) {
-			titles[m.Chapter] = m.Title
-		}
+		titles[m.Chapter] = m.Title
 		summary := byChapter[m.Chapter].EpisodeData.Summary
 		if summary == "" {
 			var card struct{ Intro, Title string }
 			_ = json.Unmarshal(m.Card, &card)
-			if c.Visibility.Summary(m.Chapter, card.Intro) {
-				summary = card.Intro
-			}
+			summary = card.Intro
 		}
 		relevant := position.Kind == "work" || i > 0 && members[i-1].Chapter == position.Chapter ||
 			i+1 < len(members) && members[i+1].Chapter == position.Chapter
@@ -281,9 +250,6 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 	for _, ch := range chapters {
 		hrefs[ch.Slug] = readerChapterHref(scope.Work, ch.Slug)
 		for _, passage := range ch.Passages() {
-			if !c.Visibility.Passage(ch.Slug, passage.Key, passage.Text) {
-				continue
-			}
 			anchor := "reading-" + passage.Key
 			if len(passage.Anchors) > 0 {
 				anchor = passage.Anchors[0]
@@ -303,7 +269,7 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 	slices.Sort(keys)
 	for _, ref := range keys {
 		source, ok := manifest.Sources[ref]
-		if !ok || !c.Visibility.Source(ref, source) {
+		if !ok {
 			continue
 		}
 		id := fmt.Sprintf("%s/%d/source/%s", scope.Work, scope.Version, ref)
@@ -338,7 +304,7 @@ func ReadContext(ctx context.Context, db companion.Queryer, scope FrozenScope, s
 		if ch.Slug == position.Chapter && position.Scene != "" {
 			for _, raw := range append(slices.Clone(ch.SceneMaterial), ch.Scenes...) {
 				var scene struct{ Slug string }
-				if json.Unmarshal(raw, &scene) == nil && scene.Slug == position.Scene && c.Visibility.Scene(ch.Slug, scene.Slug) && c.Visibility.Text(string(raw)) {
+				if json.Unmarshal(raw, &scene) == nil && scene.Slug == position.Scene {
 					c.Focus = raw
 					break
 				}
@@ -370,17 +336,12 @@ type rankedPassage struct {
 	score int
 }
 
-func AddGuidePassages(c *Context, members []FrozenMember, history []HistoryEntry, question string, passages []Card) {
-	c.Visibility = core.NewVisibility(members, nil, nil, c.Position, question, history, false)
-	c.History = slices.DeleteFunc(slices.Clone(history), func(h HistoryEntry) bool {
-		return core.ExplicitReveal(h.Question) || !c.Visibility.Text(h.Question) || !c.Visibility.Text(h.Answer)
-	})
+func AddGuidePassages(c *Context, history []HistoryEntry, question string, passages []Card) {
+	c.History = history
 	retrieval := core.RetrievalQuestion(question, c.History)
 	var candidates []rankedPassage
 	for _, card := range passages {
-		if c.Visibility.Text(card.Text) {
-			candidates = append(candidates, rankedPassage{card, core.PassageScore(question, retrieval, card.Text)})
-		}
+		candidates = append(candidates, rankedPassage{card, core.PassageScore(question, retrieval, card.Text)})
 	}
 	addPassages(c, candidates)
 }

@@ -16,7 +16,7 @@ WITH ready AS (
  SELECT claimed.*, pg_notify('folio_exploration_event',run_id::text) FROM claimed
 )
 SELECT run_id::text,client_id::text,reader_id::text,work,session_id::text,question,chapter,scene,version_id,
- reading_anchor,allow_spoilers,effective_chapter,effective_scene,frozen_members,policy_version,attempts,pack_set_id,coalesce(context_kind,'work'),created_at,response_locale,coalesce(frozen_members#>>'{0,opsDigest}','')
+ reading_anchor,effective_chapter,effective_scene,frozen_members,policy_version,attempts,pack_set_id,coalesce(context_kind,'work'),created_at,response_locale,coalesce(frozen_members#>>'{0,opsDigest}','')
 FROM notified
 
 -- name: GoRecoverLost

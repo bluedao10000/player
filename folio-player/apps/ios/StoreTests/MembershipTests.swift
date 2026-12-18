@@ -196,7 +196,7 @@ final class ReaderActivityTests: XCTestCase {
         XCTAssertFalse(companion.ownsCompanionScope(chapter: "episode-3", scene: "", contextKind: "chapter"))
         XCTAssertFalse(companion.ownsCompanionScope(chapter: "episode-2", scene: "", contextKind: "work"))
         XCTAssertFalse(companion.ownsCompanionScope(
-            chapter: "episode-2", scene: "", contextKind: "chapter", allowSpoilers: true))
+            chapter: "episode-2", scene: "ending", contextKind: "chapter"))
         let aired = RoleplayEpisode(episode: 2, status: "aired", watched: true, revision: nil,
             entries: nil, sessions: nil, editorial: nil)
         let unwatched = RoleplayEpisode(episode: 2, status: "aired", watched: false, revision: nil,

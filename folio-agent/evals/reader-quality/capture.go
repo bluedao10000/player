@@ -153,7 +153,7 @@ func execute() error {
 		c := &capture{request: modelRequest{ID: t.ID}, command: *command, model: *model,
 			reader: turn{ID: t.ID, RequestSHA: t.RequestSHA256, Bindings: []binding{}, FollowUps: []string{}}}
 		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
-		result, err := (core.Orchestrator{Model: c, Locale: "zh-CN"}).Execute(ctx, t.Question, false, material, c)
+		result, err := (core.Orchestrator{Model: c, Locale: "zh-CN"}).Execute(ctx, t.Question, material, c)
 		cancel()
 		if len(c.request.Input) == 0 {
 			return fmt.Errorf("%s: did not reach answer generation: %w", t.ID, err)

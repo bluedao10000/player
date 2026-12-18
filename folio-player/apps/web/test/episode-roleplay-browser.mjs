@@ -163,7 +163,7 @@ try {
   await ask.go(episode + query)
   await ask.page.getByRole('button', { name: '剧情问答' }).click()
   const panel = ask.page.locator('.scene-ask')
-  const question = '第11集里莉莉准备了什么作战计划？请区分本集明确交代的事实和推测，不确定就说不知道，也不要剧透后续。'
+  const question = '第11集里莉莉准备了什么作战计划？请区分本集明确交代的事实和推测，不确定就说不知道。'
   await panel.locator('textarea').fill(question)
   await panel.getByRole('button', { name: '发送问题', exact: true }).click()
   await panel.getByText('发送中断').waitFor()

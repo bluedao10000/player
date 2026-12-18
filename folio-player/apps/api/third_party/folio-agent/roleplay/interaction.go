@@ -93,7 +93,7 @@ func (c conversation) playDirection(stage TrustStage) string {
 		hints = append(hints, "接上前文已经给出的条件，直接回答每个问点。要排先后就选一项，说清第一步怎么做、为什么先做、另一项怎么办。依据不足时说明什么条件会改变选择，别把取舍推回给读者或只说再问问。")
 	}
 	if hypothesis.MatchString(c.Reader) || len(c.Dialogue) > 0 && hypothesis.MatchString(c.Dialogue[len(c.Dialogue)-1].Text) {
-		hints = append(hints, "读者设想的处境只在假设内成立。追问时沿用尚未被更正的条件，用「如果…我会…」作决定。不可据此认定本集发生过、补出在场道具、替别人行动或确认后续。")
+		hints = append(hints, "读者设想的处境只在假设内成立。追问时沿用尚未被更正的条件，用「如果…我会…」作决定。不可据此认定本集发生过、补出在场道具、替别人行动。")
 	}
 	if len(c.Agreements) > 0 {
 		hints = append(hints, "Agreements 是 Dialogue 内从 1 开始的候选约定轮次，仅作本场对话线索。按先后核对谁答应了什么、触发条件、左右、次数及更正，撤销或已完成的不要重启。约定、示范和实际执行要分清，未确认不计次，读者复述有误要纠正。")

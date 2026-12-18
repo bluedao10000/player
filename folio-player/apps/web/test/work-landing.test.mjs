@@ -111,7 +111,7 @@ test('the domestic home keeps recent and featured chat links bound to the advert
   let discovery = [pharmacyWork, work, { ...work, slug: episode.work, href: '/work/test-serial', title: episode.workName, chapters: [opening] }]
   let pharmacyStatus = { status: 'aired', episode: 11, revision: 62 }
   const statusRequests = []
-  let updates = [scheduled, { ...episode, title: '剧透标题', href: 'https://wrong.example' },
+  let updates = [scheduled, { ...episode, title: '无效标题', href: 'https://wrong.example' },
     { ...episode, work: '//invalid', workName: '非法链接' }]
   const available = { airedAt: '2026-12-01T00:00:00Z', availableAt: '2026-12-12T00:00:00Z' }
   const recommendation = { ...episode, ...available, revision: 42, href: '/work/test-serial/chapter/episode-ten', image: '/i/' + 'c'.repeat(64) }
@@ -184,7 +184,7 @@ test('the domestic home keeps recent and featured chat links bound to the advert
     assert.ok(weekly.includes(href(recommendation.href, 42)))
     assert.ok(weekly.includes('href="/work/test-serial"'))
     assert.doesNotMatch(weekly, /episode-eleven\?roleplay=1/)
-    assert.doesNotMatch(html, /剧透标题|wrong\.example|非法链接|私有来源|private-r2|同作旧集/)
+    assert.doesNotMatch(html, /无效标题|wrong\.example|非法链接|私有来源|private-r2|同作旧集/)
   }
   assert.ok(section(initialSeo, 'featured-heading').includes(pharmacyEpisode.image))
   assert.match(section(initialReact, 'featured-heading'), /class="folio-art"[^>]+loading="lazy"[^>]+data-artwork-state="primary"/)

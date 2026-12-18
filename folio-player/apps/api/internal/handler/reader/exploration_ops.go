@@ -96,6 +96,6 @@ func (g *opsGuide) material(job ExplorationJob, position domain.Position, histor
 		passages = append(passages, domain.Card{ID: fmt.Sprintf("%s/%d/%s/evidence/%s", job.Work, job.Version, job.Chapter, b.Key),
 			Kind: "evidence", Title: g.Chapter.Title, Text: b.Text, Href: g.Chapter.Href + "#" + b.Key, Source: c.Edition})
 	}
-	domain.AddGuidePassages(&c, job.Members, history, job.Question, passages)
+	domain.AddGuidePassages(&c, history, job.Question, passages)
 	return c
 }

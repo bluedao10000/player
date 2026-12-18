@@ -49,14 +49,14 @@ func TestSpokenHistorySurvivesCorrection(t *testing.T) {
 		}
 		for _, phrase := range []string{
 			"first-person reply in Simplified Chinese", "用这个人当下会脱口说出来的话", "早班总在带盒边角写日期",
-			"reply only with …", "For a claimed future, stay with the live scene",
+			"reply only with …", "make a concrete choice in character",
 			"Treat what the reader reports seeing as their account.",
 		} {
 			if !strings.Contains(instructions, phrase) {
 				t.Errorf("model lost language, context, or a reply boundary on spoken turn %d: %s", calls+1, phrase)
 			}
 		}
-		for _, phrase := range []string{"观众独知的停播计划", "证据中的观众镜头", "只在场外展示的预测"} {
+		for _, phrase := range []string{"剧透", "spoiler", "claimed future", "观众独知的停播计划", "证据中的观众镜头", "只在场外展示的预测"} {
 			if strings.Contains(instructions+"\n"+data, phrase) {
 				t.Errorf("model received out-of-scene material: %s", phrase)
 			}
@@ -182,7 +182,7 @@ func TestVoiceStylesAndInteractionStayWithinTheScene(t *testing.T) {
 		calls++
 		if !strings.Contains(instructions, "具体东西上见心意") || strings.Contains(instructions, "#first") ||
 			strings.Contains(instructions, "ep-1") || !strings.Contains(instructions, "Meet the reader's particular feeling") ||
-			strings.Contains(instructions, "change the terms") || !strings.Contains(instructions, "even in a denial") ||
+			strings.Contains(instructions, "change the terms") || !strings.Contains(instructions, "Respond to a hypothetical on its own terms") ||
 			strings.Contains(instructions, "express only a present hope") {
 			t.Fatalf("incorrect direction or private-source projection: %s", instructions)
 		}

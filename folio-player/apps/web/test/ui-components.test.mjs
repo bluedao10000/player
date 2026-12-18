@@ -20,7 +20,7 @@ before(async () => {
 after(() => vite?.close())
 
 test('atoms render accessible semantic markup with design variants', () => {
-  const button = renderToStaticMarkup(createElement(ui.Button, { variant: 'accent', size: 'sm' }, '允许剧透重答'))
+  const button = renderToStaticMarkup(createElement(ui.Button, { variant: 'accent', size: 'sm' }, '重新发送'))
   assert.match(button, /class="ui-btn"/)
   assert.match(button, /data-variant="accent"/)
   assert.match(button, /data-size="sm"/)
@@ -84,17 +84,17 @@ test('primitives render GlideMenu, Collapsible, ThinkingTrace, ActionCard, Answe
   assert.match(trace, /example\.org/)
 
   const card = renderToStaticMarkup(createElement(ui.ActionCard, {
-    title: '要放开防剧透保护并重新回答吗？',
+    title: '要重新发送这个问题吗？',
     body: '说明文案',
-    statusLabel: '防剧透保护中',
+    statusLabel: '发送失败',
     statusBars: 2,
     statusTone: 'amber',
-    primaryLabel: '允许剧透重答',
+    primaryLabel: '重新发送',
     onPrimary: () => {},
     alternatives: [{ id: 'edit', label: '换个问法', hint: '修改当前问题再发', onSelect: () => {} }],
   }))
   assert.match(card, /class="ui-action-card"/)
-  assert.match(card, /允许剧透重答/)
+  assert.match(card, /重新发送/)
   assert.match(card, /其他方式/)
 
   const bar = renderToStaticMarkup(createElement(ui.AnswerActionBar, {

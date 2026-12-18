@@ -33,8 +33,8 @@ func TestCompanionParserEmitsPartialWordsAndKeepsNaturalText(t *testing.T) {
 	if err := parser.consume("", true); err != nil {
 		t.Fatal(err)
 	}
-	if updates != 1 || preview.String() != "猫猫那眼，我笑了！\n\n没图也照聊。\n" || len(parser.followUps(nil, func(string) bool { return true })) != 1 {
-		t.Fatalf("answer=%q updates=%d followups=%v", preview.String(), updates, parser.followUps(nil, func(string) bool { return true }))
+	if updates != 1 || preview.String() != "猫猫那眼，我笑了！\n\n没图也照聊。\n" || len(parser.followUps(nil)) != 1 {
+		t.Fatalf("answer=%q updates=%d followups=%v", preview.String(), updates, parser.followUps(nil))
 	}
 }
 
@@ -74,7 +74,7 @@ func TestCompanionParserRejectsCitationsInFollowUps(t *testing.T) {
 	if err := parser.consume("[[FOLLOWUPS]]\nWhat did she see?〔c1〕", true); err != nil {
 		t.Fatal(err)
 	}
-	if followUps := parser.followUps(nil, func(string) bool { return true }); len(followUps) != 0 {
+	if followUps := parser.followUps(nil); len(followUps) != 0 {
 		t.Fatalf("follow-ups with citations: %v", followUps)
 	}
 }
@@ -93,7 +93,7 @@ func TestInlineFollowUpsNeverReachPreview(t *testing.T) {
 				t.Fatal(err)
 			}
 			if preview.String() != "[猫猫] 还盯着碗呢。" || p.answer.String() != preview.String() ||
-				strings.Join(p.followUps(nil, func(string) bool { return true }), "") != "她在找什么？" {
+				strings.Join(p.followUps(nil), "") != "她在找什么？" {
 				t.Fatalf("split %d: preview %q follow %q", cut, preview.String(), p.follow.String())
 			}
 		}
@@ -102,8 +102,8 @@ func TestInlineFollowUpsNeverReachPreview(t *testing.T) {
 
 func TestCasualForeshadowingPrompt(t *testing.T) {
 	for _, q := range []string{"这部作品有哪些值得留意的伏笔？", "伏線", "foreshadowing"} {
-		if !strings.Contains(narrativeInstructions(q), "还没揭晓") {
-			t.Errorf("lost spoiler boundary for %s", q)
+		if !strings.Contains(narrativeInstructions(q), "线索和结果") {
+			t.Errorf("lost clue explanation for %s", q)
 		}
 	}
 	if narrativeInstructions("猫猫也太可爱了吧") != "" {
@@ -115,7 +115,7 @@ func TestFollowUpDoesNotEchoAnswer(t *testing.T) {
 	var p streamParser
 	p.answer.WriteString("我倒好奇，药从哪儿来的？")
 	p.follow.WriteString("药从哪儿来的？\n猫猫为什么要全买下？")
-	got := p.followUps(nil, func(string) bool { return true })
+	got := p.followUps(nil)
 	if len(got) != 1 || got[0] != "猫猫为什么要全买下？" {
 		t.Fatalf("follow-ups: %q", got)
 	}

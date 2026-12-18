@@ -1,6 +1,6 @@
 # 第一季四停点审核包
 
-审核人从获准资料核对《药屋少女的呢喃》第一季的四个开发停点，为两个入口分别预裁剪材料，再把小场景保存为 UTF-8 JSON。运行产物统一标为**模拟对照**。只收经审核的短摘或复述、必要身份和定位信息，完整原文、账号凭证和盲题另行保管。
+审核人从获准资料核对《药屋少女的呢喃》第一季的四个开发停点，为两个入口分别整理证据快照，再把小场景保存为 UTF-8 JSON。运行产物统一标为**模拟对照**。只收经审核的短摘或复述、必要身份和定位信息，完整原文、账号凭证和盲题另行保管。
 
 ## 文件结构
 
@@ -55,7 +55,7 @@
 
 - `scene.id`、`scene.character`、`scene.characterName`、`scene.readerIdentity` 和 `scene.knowledge` 分别与绑定的 `scene`、`character`、`character_name`、`reader_identity` 和 `role_knowledge` 完全一致。角色知情方式只可用 `witnessed`、`heard`、`inferred`。
 - 每个停点只用自己的 `source`。`cut.source`、场景证据 `url`、声纹样句 `source`、卡片及关系的 `source` 都填同一个链接。链接格式是 `/work/<work_slug>/chapter/<chapter>#passage-<scene>`。证据逐条写相同的 `chapter` 和 `scene`，声纹样句逐条写相同的 `chapter`。程序仅读本地包中的材料和定位字符串。
-- `facts` 至少有一条。`scene` 有完整场景设定、证据和经核准的角色知识，省略 `predictions`、`unlockTurns` 和 `moodPortraits`。核对基础事实、场景开场、习惯、顾虑、来源标题、短摘、关键词、别名和声纹都在当前时点可见。各停点的具体剧透边界见 [MATERIALS.md](MATERIALS.md)。
+- `facts` 至少有一条。`scene` 有完整场景设定、证据和经核准的角色知识，省略 `predictions`、`unlockTurns` 和 `moodPortraits`。核对基础事实、场景开场、习惯、顾虑、来源标题、短摘、关键词、别名和声纹都能追溯到审核材料。固定评测快照只用于复现实验，具体材料见 [MATERIALS.md](MATERIALS.md)。
 - `cards` 至少有一张。绑定的 `cards` 对象以每张卡片的 ID 为键，完整登记对应卡片的 `kind` 和 `knowledge`。`kind` 为 `fact`、`reading` 或 `meme`。仅供伴读的卡片用 `knowledge: ""`，角色可用的卡片只能是带知情方式的 `fact`。四处卡片 ID 各自唯一。`links` 的两端都须为本停点的已审核卡片 ID。
 - 每处需独立编校并与发布定位核对。沿用合成快照的身份、ID 或内容换名会被拒绝。运行器校验标识、来源、一致性和完整性，短摘的剧情语义、事实和时点由审核人核准。
 

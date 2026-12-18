@@ -21,14 +21,13 @@ import (
 )
 
 type exploreInput struct {
-	RetryFailed   bool            `json:"retryFailed,omitempty"`
-	ID            string          `json:"id"`
-	Question      string          `json:"question"`
-	Chapter       string          `json:"chapter"`
-	Scene         string          `json:"scene"`
-	AllowSpoilers bool            `json:"allowSpoilers"`
-	ContextKind   string          `json:"contextKind,omitempty"`
-	Locale        json.RawMessage `json:"locale,omitempty"`
+	RetryFailed bool            `json:"retryFailed,omitempty"`
+	ID          string          `json:"id"`
+	Question    string          `json:"question"`
+	Chapter     string          `json:"chapter"`
+	Scene       string          `json:"scene"`
+	ContextKind string          `json:"contextKind,omitempty"`
+	Locale      json.RawMessage `json:"locale,omitempty"`
 }
 
 // An empty result denotes an explicitly unsupported request value.
@@ -66,13 +65,19 @@ type CompanionPresentation struct {
 
 func (in exploreInput) requestHash() [sha256.Size]byte {
 	// Hash the caller's intent before filling in any session defaults.
+	return in.compatibleHash(false)
+}
+
+// Keep the persisted hash layout for idempotent retries from older clients.
+// The obsolete bit never enters a model request or changes retrieval.
+func (in exploreInput) compatibleHash(legacy bool) [sha256.Size]byte {
 	normalized, _ := json.Marshal(struct {
-		Question      string `json:"question"`
-		Chapter       string `json:"chapter"`
-		Scene         string `json:"scene"`
-		AllowSpoilers bool   `json:"allowSpoilers"`
-		ContextKind   string `json:"contextKind,omitempty"`
-	}{strings.TrimSpace(in.Question), in.Chapter, in.Scene, in.AllowSpoilers, in.ContextKind})
+		Question    string `json:"question"`
+		Chapter     string `json:"chapter"`
+		Scene       string `json:"scene"`
+		Legacy      bool   `json:"allowSpoilers"`
+		ContextKind string `json:"contextKind,omitempty"`
+	}{strings.TrimSpace(in.Question), in.Chapter, in.Scene, legacy, in.ContextKind})
 	return sha256.Sum256(normalized)
 }
 
@@ -93,7 +98,6 @@ type exploreTurn struct {
 	Outcome        *string             `json:"outcome,omitempty"`
 	ErrorCode      *string             `json:"errorCode,omitempty"`
 	UsedWeb        *bool               `json:"usedWeb,omitempty"`
-	AllowSpoilers  *bool               `json:"allowSpoilers,omitempty"`
 	Seq            *string             `json:"seq,omitempty"`
 	Media          *[]ExplorationMedia `json:"media,omitempty"`
 	Bindings       *[]AnswerBinding    `json:"bindings,omitempty"`
@@ -348,9 +352,9 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 		if submit {
 			var question, oldChapter, oldScene, oldLocale, oldStatus string
 			var storedHash []byte
-			var oldAllowSpoilers bool
+
 			err := tx.QueryRow(ctx, q.Exploration["Replay"], reader, work, session.ID, in.ID).
-				Scan(&question, &oldChapter, &oldScene, &storedHash, &oldAllowSpoilers, &oldLocale, &oldStatus)
+				Scan(&question, &oldChapter, &oldScene, &storedHash, &oldLocale, &oldStatus)
 			if in.RetryFailed && errors.Is(err, pgx.ErrNoRows) {
 				return errTurnConflict
 			}
@@ -363,7 +367,10 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 				}
 				if storedHash != nil {
 					if !bytes.Equal(hash[:], storedHash) {
-						return errTurnConflict
+						legacy := in.compatibleHash(true)
+						if !bytes.Equal(legacy[:], storedHash) {
+							return errTurnConflict
+						}
 					}
 					if in.RetryFailed && oldStatus == "failed" {
 						err = retryFailedTurn(c, tx, reader, work, session.ID, in.ID)
@@ -372,7 +379,7 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 					}
 					return nil
 				}
-				if in.ContextKind != "" || question != in.Question || oldAllowSpoilers != in.AllowSpoilers || (in.Chapter != "" && oldChapter != in.Chapter) ||
+				if in.ContextKind != "" || question != in.Question || (in.Chapter != "" && oldChapter != in.Chapter) ||
 					((in.Chapter != "" || in.Scene != "") && oldScene != in.Scene) {
 					return errTurnConflict
 				}
@@ -438,7 +445,7 @@ func (s service) writeExploration(c *gin.Context, submit bool) {
 			}
 			var run string
 			err = tx.QueryRow(ctx, q.Exploration["Submit"], reader, work, session.ID, in.ID, in.Question, chapter, scene, version,
-				anchor, companion.PolicyVersion, in.AllowSpoilers, hash[:], chapter, scene, members, creditPeriod, setID, kind, responseLocale).Scan(&run)
+				anchor, companion.PolicyVersion, hash[:], chapter, scene, members, creditPeriod, setID, kind, responseLocale).Scan(&run)
 			if errors.Is(err, pgx.ErrNoRows) {
 				return errTurnConflict
 			}

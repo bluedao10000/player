@@ -16,7 +16,7 @@ import (
 
 func TestOpsEpisodeExploration(t *testing.T) {
 	a := newExplorationTestAPI(t, true)
-	const question = "第11集里莉莉准备了什么作战计划？请区分本集明确交代的事实和推测，不确定就说不知道，也不要剧透后续。"
+	const question = "第11集里莉莉准备了什么作战计划？请区分本集明确交代的事实和推测，不确定就说不知道。"
 	const passage = "莉莉则悄悄策划一场利用强化赋予魔术的作战，想避免村民发现雷恩的真正实力。"
 	var changed atomic.Bool
 	var status atomic.Int32

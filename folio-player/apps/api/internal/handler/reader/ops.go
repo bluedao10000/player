@@ -162,5 +162,5 @@ func publishedPreviewScene(raw []byte, chapter, id string) (roleplay.Scene, erro
 		return roleplay.Scene{}, roleplay.ErrPublicationUnavailable
 	}
 	return roleplay.Scene{ID: id, Character: member.Slug, CharacterName: member.Name, Label: page.Scene.Title,
-		Disposition: member.Role, Situation: page.Scene.Text, Goal: "根据眼前的场景，用角色自己的口吻简短回答，不透露后续剧情。"}, nil
+		Disposition: member.Role, Situation: page.Scene.Text, Goal: "用角色自己的口吻接住对方的话，说出具体的想法或行动。"}, nil
 }

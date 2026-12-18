@@ -690,12 +690,12 @@ final class ReadingTests: XCTestCase {
         let confirmations = try await fixtureWatchCount(site.appending(path: "reroll"))
         XCTAssertEqual(confirmations, 1)
 
-        let unsafe = "same chapter spoiler fixture"
+        let unsafe = "wrong chapter fixture"
         plotDraft.tap()
         plotDraft.typeText(unsafe)
         app.buttons["发送"].tap()
         XCTAssertTrue(app.staticTexts["本集对话已经变化，可以重新发送。"].waitForExistence(timeout: 10))
-        XCTAssertFalse(app.staticTexts["同一集的越界历史不应出现。"].exists)
+        XCTAssertFalse(app.staticTexts["另一集的会话不应出现。"].exists)
         XCTAssertEqual(plotDraft.value as? String, unsafe)
         plotDraft.tap()
         plotDraft.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: unsafe.count))

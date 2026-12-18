@@ -28,7 +28,6 @@ type mediaReplayCase struct {
 		ContextKind    string
 		Chapter, Scene string
 	}
-	Reveal          bool `json:"reveal_requested"`
 	References      []mediaLocator
 	PreviousTargets []struct{ Kind, Target, Phase string }
 	BindingError    bool `json:"binding_error"`
@@ -251,7 +250,7 @@ func TestMediaReplay(t *testing.T) {
 		start = time.Now()
 		pool, err := ResolveMedia(ctx, tx, MediaInput{Scope: current.scope, Question: item.Question, Text: paragraph, Paragraph: 1,
 			Position: Position{Kind: item.Position.ContextKind, Chapter: item.Position.Chapter, Scene: item.Position.Scene},
-			Cards:    cards, Base: &current.base, Reveal: item.Reveal})
+			Cards:    cards, Base: &current.base})
 		mediaMS := float64(time.Since(start).Microseconds()) / 1000
 		if err != nil {
 			t.Fatalf("%s production query: %v", item.ID, err)

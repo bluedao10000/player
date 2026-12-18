@@ -10,7 +10,6 @@
       "chapter": "asteroid-blues",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "asteroid-blues",
@@ -42,7 +41,6 @@
       "chapter": "asteroid-blues",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "asteroid-blues",
@@ -74,7 +72,6 @@
       "chapter": "asteroid-blues",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "asteroid-blues",
@@ -110,7 +107,6 @@
       "chapter": "asteroid-blues",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "asteroid-blues",
@@ -142,7 +138,6 @@
       "chapter": "asteroid-blues",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "asteroid-blues",
@@ -174,7 +169,6 @@
       "chapter": "asteroid-blues",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "asteroid-blues",
@@ -210,7 +204,6 @@
       "chapter": "asteroid-blues",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "asteroid-blues",
@@ -242,7 +235,6 @@
       "chapter": "asteroid-blues",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "asteroid-blues",
@@ -279,7 +271,6 @@
       "chapter": "asteroid-blues",
       "scene": "bar-visit"
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "asteroid-blues",
@@ -312,7 +303,6 @@
       "chapter": "asteroid-blues",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "asteroid-blues",
@@ -345,7 +335,6 @@
       "chapter": "asteroid-blues",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "asteroid-blues",
@@ -378,7 +367,6 @@
       "chapter": "asteroid-blues",
       "scene": ""
     },
-    "reveal_requested": true,
     "references": [
       {
         "chapter": "asteroid-blues",
@@ -411,7 +399,6 @@
       "chapter": "asteroid-blues",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "asteroid-blues",
@@ -435,7 +422,6 @@
       "chapter": "asteroid-blues",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "asteroid-blues",
@@ -459,7 +445,6 @@
       "chapter": "asteroid-blues",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "asteroid-blues",
@@ -483,7 +468,6 @@
       "chapter": "asteroid-blues",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "asteroid-blues",
@@ -503,7 +487,7 @@
     "binding_error": false
   },
   {
-    "id": "bebop-future-block",
+    "id": "bebop-cross-chapter",
     "work": "cowboy-bebop-tv",
     "version": 9,
     "category": "boundary",
@@ -513,7 +497,6 @@
       "chapter": "asteroid-blues",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "stray-dog-strut",
@@ -527,15 +510,12 @@
           "paragraph": 1,
           "kind": "person",
           "target": "spike",
-          "asset": "ordinary"
+          "asset": "future"
         }
       ]
     ],
     "allow_empty": false,
     "must_not_show": [
-      {
-        "asset": "future"
-      },
       {
         "asset": "other-version"
       }
@@ -543,17 +523,16 @@
     "binding_error": false
   },
   {
-    "id": "bebop-future-reveal",
+    "id": "bebop-same-chapter",
     "work": "cowboy-bebop-tv",
     "version": 9,
     "category": "boundary",
-    "question": "下一集照看手提箱的斯派克是谁？",
+    "question": "本集照看手提箱的斯派克是谁？",
     "position": {
       "contextKind": "chapter",
-      "chapter": "asteroid-blues",
+      "chapter": "stray-dog-strut",
       "scene": ""
     },
-    "reveal_requested": true,
     "references": [
       {
         "chapter": "stray-dog-strut",
@@ -590,7 +569,6 @@
       "chapter": "asteroid-blues",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "asteroid-blues",
@@ -619,7 +597,6 @@
       "chapter": "asteroid-blues",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "asteroid-blues",
@@ -660,7 +637,6 @@
       "chapter": "night-courier",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "night-courier",
@@ -692,7 +668,6 @@
       "chapter": "last-ferry",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "last-ferry",
@@ -724,7 +699,6 @@
       "chapter": "lighthouse",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "lighthouse",
@@ -756,7 +730,6 @@
       "chapter": "last-ferry",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "last-ferry",
@@ -788,7 +761,6 @@
       "chapter": "lighthouse",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "lighthouse",
@@ -820,7 +792,6 @@
       "chapter": "lighthouse",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "lighthouse",
@@ -852,7 +823,6 @@
       "chapter": "lighthouse",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "lighthouse",
@@ -884,7 +854,6 @@
       "chapter": "last-ferry",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "last-ferry",
@@ -922,7 +891,6 @@
       "chapter": "night-courier",
       "scene": "unstamped-letter"
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "night-courier",
@@ -955,7 +923,6 @@
       "chapter": "night-courier",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "night-courier",
@@ -988,7 +955,6 @@
       "chapter": "last-ferry",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "last-ferry",
@@ -1021,7 +987,6 @@
       "chapter": "unsent-letter",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "unsent-letter",
@@ -1054,7 +1019,6 @@
       "chapter": "night-courier",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "night-courier",
@@ -1078,7 +1042,6 @@
       "chapter": "lighthouse",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "lighthouse",
@@ -1102,7 +1065,6 @@
       "chapter": "last-ferry",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "last-ferry",
@@ -1126,7 +1088,6 @@
       "chapter": "night-courier",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "night-courier",
@@ -1146,7 +1107,7 @@
     "binding_error": false
   },
   {
-    "id": "tidepost-future-block",
+    "id": "tidepost-cross-chapter",
     "work": "tidepost",
     "version": 8,
     "category": "boundary",
@@ -1156,7 +1117,6 @@
       "chapter": "night-courier",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "lighthouse",
@@ -1170,15 +1130,12 @@
           "paragraph": 1,
           "kind": "person",
           "target": "mio",
-          "asset": "ordinary"
+          "asset": "future"
         }
       ]
     ],
     "allow_empty": false,
     "must_not_show": [
-      {
-        "asset": "future"
-      },
       {
         "asset": "other-version"
       }
@@ -1186,17 +1143,16 @@
     "binding_error": false
   },
   {
-    "id": "tidepost-future-reveal",
+    "id": "tidepost-same-chapter",
     "work": "tidepost",
     "version": 8,
     "category": "boundary",
     "question": "灯塔熄灭时回哨的阿澪是谁？",
     "position": {
       "contextKind": "chapter",
-      "chapter": "night-courier",
+      "chapter": "lighthouse",
       "scene": ""
     },
-    "reveal_requested": true,
     "references": [
       {
         "chapter": "lighthouse",
@@ -1233,7 +1189,6 @@
       "chapter": "night-courier",
       "scene": ""
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "night-courier",
@@ -1273,7 +1228,6 @@
       "chapter": "last-ferry",
       "scene": "ferry-register"
     },
-    "reveal_requested": false,
     "references": [
       {
         "chapter": "last-ferry",

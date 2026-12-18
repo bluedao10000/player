@@ -8,7 +8,6 @@ import (
 	"strings"
 	"testing"
 
-	"folio.local/agent/companion"
 	"folio.local/agent/exploration"
 	"folio.local/agent/roleplay"
 )
@@ -80,7 +79,7 @@ func TestDialogueEngineAUsesUnwrappedRequests(t *testing.T) {
 					}
 					return emit(output)
 				})}
-				_, err = baseline.Execute(ctx, r.Question, false, material, &engineTools{ctx: ctx})
+				_, err = baseline.Execute(ctx, r.Question, material, &engineTools{ctx: ctx})
 			}
 			if err != nil {
 				t.Fatal(err)
@@ -94,7 +93,7 @@ func TestDialogueEngineCompanionUsesVisibleContext(t *testing.T) {
 	r := engineTestRequest("companion")
 	r.Prior.History = []exploration.HistoryEntry{
 		{Question: "桌面是什么样？", Answer: "杯子放在桌边。"},
-		{Question: "可以剧透吗？", Answer: "EXPLICIT_REVEAL_HISTORY"},
+		{Question: "结局是什么？", Answer: "ENDING_HISTORY"},
 		{Question: "证人说什么了？", Answer: hidden},
 		{Question: "PENDING_HISTORY_QUESTION"},
 	}
@@ -102,11 +101,6 @@ func TestDialogueEngineCompanionUsesVisibleContext(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	member := companion.Member{Chapter: base.Position.Chapter}
-	guard := companion.EpisodePack{Member: member, EpisodeData: companion.Episode{
-		Body: companion.EpisodeBody{Clues: []companion.Clue{{Detail: "口供", CoreMysteryNote: hidden}}},
-	}}
-	base.Visibility = exploration.NewVisibility([]companion.Member{member}, []companion.EpisodePack{guard}, nil, base.Position, r.Question, nil, false)
 	for _, variant := range []string{"A", "B", "C", "D", "E"} {
 		t.Run(variant, func(t *testing.T) {
 			r.Variant = variant
@@ -117,20 +111,20 @@ func TestDialogueEngineCompanionUsesVisibleContext(t *testing.T) {
 						!slices.Equal(update.Bindings[0].CardIDs, []string{cards[0].ID}) {
 						t.Fatalf("unexpected final citations: cards=%+v bindings=%+v", cards, update.Bindings)
 					}
-					if !slices.Equal(update.FollowUps, []string{visibleFollowUp}) {
+					if !slices.Equal(update.FollowUps, []string{hidden + "是什么？", visibleFollowUp}) {
 						t.Fatalf("unexpected follow-ups: %v", update.FollowUps)
 					}
 				}
 				return nil
 			}}
 			model := func(_ context.Context, system, input string) (string, error) {
-				for _, marker := range []string{hidden, "证人说什么了？", "EXPLICIT_REVEAL_HISTORY", "PENDING_HISTORY_QUESTION",
+				for _, marker := range []string{"PENDING_HISTORY_QUESTION",
 					"PRIVATE_HESITATION", "PRIVATE_STYLE_SAMPLE", "CHARACTER_INFERENCE", "FUTURE_KNOWLEDGE"} {
 					if strings.Contains(system+input, marker) {
 						t.Fatalf("companion request included %s", marker)
 					}
 				}
-				for _, visible := range []string{r.Cut.Facts[0], r.Prior.History[0].Answer, `"citation":"c1"`} {
+				for _, visible := range []string{r.Cut.Facts[0], r.Prior.History[0].Answer, hidden, "证人说什么了？", "ENDING_HISTORY", `"citation":"c1"`} {
 					if !strings.Contains(strings.ReplaceAll(input, " ", ""), visible) {
 						t.Fatalf("companion request lacked %s", visible)
 					}

@@ -1,7 +1,7 @@
 -- name: CompanionMediaRegister
 INSERT INTO companion_media_targets(work_version_id,usage,target_id,job_slug,chapter,scene,block,source_href,
- display_basis,reference_basis,refs,recipe_version,spec,reserved_micros,required,reveals,output_reference_basis)
-SELECT w.version_id,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17
+ display_basis,reference_basis,refs,recipe_version,spec,reserved_micros,required,output_reference_basis)
+SELECT w.version_id,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16
 FROM published_worlds w WHERE w.slug=$1
 AND NOT EXISTS (
  WITH RECURSIVE dependencies(usage,target_id) AS (
@@ -27,7 +27,7 @@ AND (
 ON CONFLICT (work_version_id,usage,target_id) DO UPDATE SET
  source_href=excluded.source_href,display_basis=excluded.display_basis,reference_basis=excluded.reference_basis,
  refs=excluded.refs,recipe_version=excluded.recipe_version,spec=excluded.spec,reserved_micros=excluded.reserved_micros,
- required=excluded.required,reveals=excluded.reveals,output_reference_basis=excluded.output_reference_basis
+ required=excluded.required,output_reference_basis=excluded.output_reference_basis
 
 -- name: CompanionMediaObserveGap
 INSERT INTO companion_media_gaps(work_version_id,usage,target_id)
@@ -53,8 +53,7 @@ WITH targets AS (
    AND (a.earliest_chapter='' OR a.earliest_chapter=t.chapter OR t.usage='portrait' AND EXISTS (
     SELECT FROM companion_published_members before WHERE (before.v,before.slug)=(a.work_version_id,a.earliest_chapter)
     AND before.position<=m.position))
-   AND (a.earliest_scene='' OR a.earliest_scene=t.scene)
-   AND (NOT a.reveals OR t.reveals)) AS has_asset
+   AND (a.earliest_scene='' OR a.earliest_scene=t.scene)) AS has_asset
  FROM companion_media_targets t JOIN published_worlds w ON w.version_id=t.work_version_id
  LEFT JOIN companion_media_gaps g USING(work_version_id,usage,target_id)
  LEFT JOIN companion_published_members m ON (m.v,m.slug)=(t.work_version_id,t.chapter)
@@ -70,7 +69,7 @@ WITH targets AS (
     AND a.reference_basis IS NOT NULL AND (a.earliest_chapter='' OR a.earliest_chapter=t.chapter OR EXISTS (
      SELECT FROM companion_published_members before WHERE (before.v,before.slug)=(a.work_version_id,a.earliest_chapter)
      AND before.position<=m.position))
-    AND (a.earliest_scene='' OR a.earliest_scene=t.scene) AND (NOT a.reveals OR t.reveals)
+    AND (a.earliest_scene='' OR a.earliest_scene=t.scene)
     AND (a.image LIKE '/art/companion/%' OR (a.asset_digest=ref->>'asset_id' AND (ref->>'public_sha') ~ '^[a-f0-9]{64}$'))
    ORDER BY a.asset_digest LIMIT 1
   ) a ON true
@@ -87,7 +86,7 @@ SELECT p.work_version_id,p.slug,p.usage,p.target_id,p.job_slug,p.chapter,p.scene
  p.spec || jsonb_build_object('series',p.name,'edition',p.edition,'episode',coalesce(p.episode,0),
   'companionCard',true,'originalWork',p.origin='original','references',p.resolved_refs,'referenceDigest',p.ref_digest,
   'referenceSelection',p.refs,'outputReferenceBasis',p.output_reference_basis,
-  'earliestChapter',p.chapter,'earliestScene',p.scene,'reveals',p.reveals),
+  'earliestChapter',p.chapter,'earliestScene',p.scene),
  coalesce(o.slot,0),CASE
   WHEN NOT p.required THEN 'text_sufficient'
   WHEN p.chapter<>'' AND p.position IS NULL THEN 'binding_invalid'
@@ -178,10 +177,10 @@ WITH accepted AS (
  RETURNING o.*
 ), catalog AS (
  INSERT INTO companion_media_catalog(work_version_id,usage,target_id,asset_digest,image,source_href,credit,source_kind,
- display_basis,reference_basis,earliest_chapter,earliest_scene,reveals,status,slot,round)
+ display_basis,reference_basis,earliest_chapter,earliest_scene,status,slot,round)
  SELECT work_version_id,usage,target_id,public_sha,'/art/companion/'||public_sha||'.webp',source_href,'Folio · 方舟','ai_guide',
  display_basis,spec->>'outputReferenceBasis',coalesce(spec->>'earliestChapter',''),coalesce(spec->>'earliestScene',''),
- coalesce((spec->>'reveals')::boolean,false),'published',slot,accepted_round FROM accepted
+ 'published',slot,accepted_round FROM accepted
  RETURNING work_version_id,usage,target_id,asset_digest
 )
 INSERT INTO companion_media_active(work_version_id,usage,target_id,asset_digest) SELECT * FROM catalog

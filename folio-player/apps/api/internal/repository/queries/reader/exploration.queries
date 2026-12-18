@@ -57,8 +57,8 @@ WHERE EXISTS(SELECT FROM published_worlds WHERE version_id=$1 AND slug=$2)
 WITH submitted AS (
  INSERT INTO exploration_turns(reader_id,work,session_id,client_id,question,chapter,scene,version_id,reading_anchor,
   engine,policy_version,allow_spoilers,request_hash,effective_chapter,effective_scene,frozen_members,presentation,credit_period_start,pack_set_id,context_kind,response_locale)
- VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'go_v1',$10,$11,$12,$13,$14,$15,
-  '{"media":[],"bindings":[],"followUps":[]}'::jsonb,$16,$17,$18,$19)
+ VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'go_v1',$10,false,$11,$12,$13,$14,
+  '{"media":[],"bindings":[],"followUps":[]}'::jsonb,$15,$16,$17,$18)
  ON CONFLICT DO NOTHING RETURNING run_id
 ), stage AS (
  INSERT INTO exploration_calls(run_id,tool,query,cards,status)
@@ -67,7 +67,7 @@ WITH submitted AS (
 SELECT run_id::text FROM submitted
 
 -- name: Replay
-SELECT question,chapter,scene,request_hash,coalesce(allow_spoilers,reading_anchor='allow-spoilers'),response_locale,status FROM exploration_turns
+SELECT question,chapter,scene,request_hash,response_locale,status FROM exploration_turns
 WHERE reader_id=$1 AND work=$2 AND session_id=$3 AND client_id=$4
 
 -- name: RetryFailed
@@ -106,7 +106,6 @@ SELECT t.client_id::text,t.question,t.status,t.answer,t.answer_status,t.cards,t.
      AND (t.engine IS DISTINCT FROM 'go_v1' OR c.attempt=t.attempts OR (t.attempts=0 AND c.attempt IS NULL))
     ORDER BY c.id DESC LIMIT 32) p),
  t.outcome,t.error_code,CASE WHEN t.engine='go_v1' THEN t.used_web END,
- coalesce(t.allow_spoilers,CASE WHEN t.reading_anchor='allow-spoilers' THEN true END),
  CASE WHEN t.engine='go_v1' THEN t.event_seq::text END,
  companion_visible_media(t.presentation->'media'),t.presentation->'bindings',t.presentation->'followUps',
  CASE WHEN t.engine='go_v1' THEN 1 END,CASE WHEN t.engine='go_v1' THEN t.attempts END,t.context_kind,t.response_locale
@@ -123,13 +122,6 @@ SELECT question,answer,CASE WHEN row_number() OVER (ORDER BY created_at DESC,run
  WHERE t.run_id=$1 AND h.status='completed' AND h.answer<>'' AND (h.created_at,h.run_id)<(t.created_at,t.run_id)
    AND (h.frozen_members#>>'{0,opsDigest}') IS NOT DISTINCT FROM (t.frozen_members#>>'{0,opsDigest}')
    AND h.version_id=t.version_id AND h.pack_set_id IS NOT DISTINCT FROM t.pack_set_id
-   AND NOT coalesce(h.allow_spoilers,h.reading_anchor='allow-spoilers',false)
-   AND (t.context_kind='work' OR h.context_kind IS DISTINCT FROM 'work' AND
-        (h.effective_chapter=t.effective_chapter OR EXISTS (
-         SELECT 1 FROM companion_published_members previous
-         JOIN companion_published_members current ON current.v=previous.v
-         WHERE previous.v=t.version_id AND previous.slug=h.effective_chapter AND current.slug=t.effective_chapter
-           AND previous.position<=current.position)))
  ORDER BY h.created_at DESC,h.run_id DESC LIMIT 32
 ) h ORDER BY created_at,run_id
 

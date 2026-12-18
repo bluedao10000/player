@@ -32,7 +32,6 @@ type Context struct {
 	Focus           json.RawMessage         `json:"focused_scene,omitempty"`
 	Passages        []Reference             `json:"public_passages,omitempty"`
 	Sources         []Reference             `json:"references,omitempty"`
-	Visibility      Visibility              `json:"-"`
 	AskedQuestions  []string                `json:"-"`
 	History         []HistoryEntry          `json:"history,omitempty"`
 	PackMiss        bool                    `json:"pack_miss"`

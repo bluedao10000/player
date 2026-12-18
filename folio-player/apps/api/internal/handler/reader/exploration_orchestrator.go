@@ -44,7 +44,7 @@ func (e explorationExecutor) Execute(ctx context.Context, turn *TurnExecution) (
 		if turn.guide != nil {
 			material = turn.guide.material(job, position, history)
 		} else {
-			material, err = domain.ReadContext(ctx, tx, scope, job.PackSetID, position, job.Question, history, job.AllowSpoilers)
+			material, err = domain.ReadContext(ctx, tx, scope, job.PackSetID, position, job.Question, history)
 			if err != nil {
 				return err
 			}
@@ -81,7 +81,7 @@ func (e explorationExecutor) Execute(ctx context.Context, turn *TurnExecution) (
 		model.Subject = fmt.Sprintf("%s/%d", job.Run, job.Attempt)
 		orchestrator.Model = model
 	}
-	result, err := orchestrator.Execute(ctx, job.Question, job.AllowSpoilers, material, tools)
+	result, err := orchestrator.Execute(ctx, job.Question, material, tools)
 	if errors.Is(err, domain.ErrScopeChanged) {
 		result.ErrorCode = "scope_changed"
 	}

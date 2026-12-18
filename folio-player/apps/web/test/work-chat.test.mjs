@@ -272,12 +272,12 @@ test('the selected scene offers only questions about this scene and links back t
 test('historical gap prose is readable without a consent action', async () => {
   const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
   const turn = { id: 'old', chapter: '', scene: '', question: '然后呢？',
-    status: 'completed', answerStatus: 'gap', outcome: 'spoiler_blocked', answer: '留个悬念。', cards: [] }
+    status: 'completed', answerStatus: 'gap', outcome: 'no_evidence', answer: '留个悬念。', cards: [] }
   const html = renderToStaticMarkup(createElement(WorkChat, {
     world: bebop.overview, turns: [turn], controls: { draft: '', mode: 'ready' }, linkTo: href => href,
   }))
   assert.match(html, /留个悬念/)
-  assert.doesNotMatch(html, /wc-gap-card|防剧透|放开范围|允许剧透重答/)
+  assert.doesNotMatch(html, /wc-gap-card|放开范围/)
 })
 
 test('the trace title follows the public lookup and switches when prose arrives', async () => {

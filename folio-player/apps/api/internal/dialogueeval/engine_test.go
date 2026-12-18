@@ -7,7 +7,6 @@ import (
 	"slices"
 	"strings"
 
-	"folio.local/agent/companion"
 	"folio.local/agent/exploration"
 	"folio.local/agent/roleplay"
 )
@@ -15,17 +14,17 @@ import (
 const engineLocale = exploration.DefaultResponseLocale
 
 func play(ctx context.Context, r request, model invoke) (session, trace, error) {
-	return enginePlay(ctx, r, model, nil, false, &engineTools{ctx: ctx})
+	return enginePlay(ctx, r, model, nil, &engineTools{ctx: ctx})
 }
 
 func playWithSceneReplay(ctx context.Context, r request, model invoke, replay *sceneReplay) (session, trace, error) {
 	if replay == nil {
 		return r.Prior, trace{}, errors.New("verified scene replay is unavailable")
 	}
-	return enginePlay(ctx, r, model, replay, false, &engineTools{ctx: ctx})
+	return enginePlay(ctx, r, model, replay, &engineTools{ctx: ctx})
 }
 
-func enginePlay(ctx context.Context, r request, model invoke, replay *sceneReplay, consent bool, tools *engineTools) (session, trace, error) {
+func enginePlay(ctx context.Context, r request, model invoke, replay *sceneReplay, tools *engineTools) (session, trace, error) {
 	if err := ctx.Err(); err != nil {
 		return r.Prior, trace{}, err
 	}
@@ -55,7 +54,7 @@ func enginePlay(ctx context.Context, r request, model invoke, replay *sceneRepla
 		if replay == nil {
 			material, err = engineCutContext(r)
 		} else {
-			material, err = replay.readContext(ctx, entry, r, consent)
+			material, err = replay.readContext(ctx, entry, r)
 		}
 		if err != nil {
 			return r.Prior, trace{}, err
@@ -126,10 +125,8 @@ func engineCutContext(r request) (exploration.Context, error) {
 		anchor = fragment
 	}
 	position := exploration.Position{Kind: "scene", Chapter: chapter, Scene: scene.ID, Anchor: anchor}
-	members := exploration.VisibleMembers([]companion.Member{{Chapter: chapter}}, position)
 	material := exploration.Context{
 		Title: scene.Label, Edition: "隔离评测场景", Position: position, History: r.Prior.History,
-		Visibility: exploration.NewVisibility(members, nil, nil, position, r.Question, r.Prior.History, false),
 	}
 	if len(r.Cut.Facts) > 0 {
 		href := exploration.SafeLink(r.Cut.Source)
@@ -138,10 +135,6 @@ func engineCutContext(r request) (exploration.Context, error) {
 		}
 		for i, fact := range r.Cut.Facts {
 			id := fmt.Sprintf("%s/fact/%d", scene.ID, i+1)
-			source := companion.Source{Edition: material.Edition, Chapter: chapter, Scene: scene.ID, Text: fact, URL: href}
-			if !material.Visibility.Source(id, source) {
-				return exploration.Context{}, errors.New("dialogue cut source is outside the visible scene")
-			}
 			ref := material.AddReference("", exploration.Card{
 				ID: id, Kind: "evidence", Title: scene.Label, Text: fact, Href: href, Source: material.Edition,
 			})
@@ -154,8 +147,7 @@ func engineCutContext(r request) (exploration.Context, error) {
 func engineVisibleHistory(material exploration.Context) []exploration.HistoryEntry {
 	var visible []exploration.HistoryEntry
 	for _, turn := range material.History {
-		if strings.TrimSpace(turn.Question) != "" && strings.TrimSpace(turn.Answer) != "" &&
-			!exploration.ExplicitReveal(turn.Question) && material.Visibility.Text(turn.Question) && material.Visibility.Text(turn.Answer) {
+		if strings.TrimSpace(turn.Question) != "" && strings.TrimSpace(turn.Answer) != "" {
 			visible = append(visible, turn)
 		}
 	}
@@ -163,7 +155,7 @@ func engineVisibleHistory(material exploration.Context) []exploration.HistoryEnt
 }
 
 func playCompanion(ctx context.Context, r request, material exploration.Context, model invoke) (session, trace, error) {
-	// The visibility probe uses a separate synthetic Player context.
+	// The published episode test uses a separate synthetic Player context.
 	r.Cut = cut{}
 	return engineExecuteCompanion(ctx, r, material, model, &engineTools{ctx: ctx})
 }
@@ -194,7 +186,7 @@ func engineExecuteCompanion(ctx context.Context, r request, material exploration
 		return err
 	})
 	orchestrator := exploration.Orchestrator{Model: stream, Locale: engineLocale}
-	if _, err := orchestrator.Execute(ctx, r.Question, false, material, tools); err != nil {
+	if _, err := orchestrator.Execute(ctx, r.Question, material, tools); err != nil {
 		return r.Prior, details, err
 	}
 	if err := ctx.Err(); err != nil {

@@ -71,7 +71,6 @@ type MediaInput struct {
 	Paragraph int
 	Cards     []Card
 	Base      *companion.Base
-	Reveal    bool
 }
 
 type MediaCandidate struct {
@@ -224,7 +223,6 @@ type catalogAsset struct {
 	EarliestChapter, EarliestScene string
 	FirstPosition                  *int
 	FirstScenePosition             int
-	Reveals                        bool
 }
 
 type mediaIdentity struct {
@@ -240,44 +238,21 @@ func (a mediaAnchor) matches(loc mediaLocator) bool {
 
 func (a mediaAnchor) key() string { return strings.Join([]string{a.Chapter, a.Scene, a.Block}, "/") }
 
-func (a catalogAsset) available(in MediaInput, anchor mediaAnchor) bool {
-	if !validCatalogArt(a.MediaArt) || a.Reveals && !in.Reveal {
+// Match the artwork to the cited passage, independently of the reader's position.
+func (a catalogAsset) available(anchor mediaAnchor) bool {
+	if !validCatalogArt(a.MediaArt) {
 		return false
 	}
 	if a.EarliestChapter == "" {
-		return !a.Reveals
+		return true
 	}
 	if a.FirstPosition == nil || a.EarliestScene != "" && a.FirstScenePosition == 0 {
 		return false
 	}
-	limit := -1
-	if in.Position.Kind != "work" {
-		limit = slices.IndexFunc(in.Scope.Members, func(m FrozenMember) bool { return m.Chapter == in.Position.Chapter })
+	if *a.FirstPosition != anchor.ChapterPosition {
+		return *a.FirstPosition < anchor.ChapterPosition
 	}
-	if a.Usage == "scene" && !in.Reveal && in.Position.Scene != "" && in.Position.Chapter == anchor.Chapter && in.Position.Scene != anchor.Scene {
-		return false
-	}
-	if limit < 0 && !in.Reveal {
-		// Work-level answers may display a precise bound scene, but do not infer
-		// a costume phase for a work-level portrait.
-		return a.Usage == "scene" && a.EarliestChapter == anchor.Chapter &&
-			(a.EarliestScene == "" || a.EarliestScene == anchor.Scene)
-	}
-	var chapterPos int
-	if limit >= 0 {
-		chapterPos = in.Scope.Members[limit].Position
-	}
-	scene := in.Position.Scene
-	if in.Reveal || a.Usage == "scene" && anchor.Chapter == in.Position.Chapter && scene == "" {
-		chapterPos, scene = anchor.ChapterPosition, anchor.Scene
-	}
-	if *a.FirstPosition != chapterPos {
-		return *a.FirstPosition < chapterPos
-	}
-	if a.EarliestScene == "" || a.EarliestScene == scene {
-		return true
-	}
-	return scene != "" && scene == anchor.Scene && a.FirstScenePosition <= anchor.ScenePosition
+	return a.EarliestScene == "" || a.EarliestScene == anchor.Scene || anchor.Scene != "" && a.FirstScenePosition <= anchor.ScenePosition
 }
 
 func mediaIntent(question string) string {
@@ -437,9 +412,9 @@ func phraseOverlap(question, text string) int {
 	return score
 }
 
-func portraitFor(in MediaInput, p mediaIdentity, a mediaAnchor, assets []catalogAsset) (MediaPerson, string, bool) {
+func portraitFor(p mediaIdentity, a mediaAnchor, assets []catalogAsset) (MediaPerson, string, bool) {
 	for _, item := range assets {
-		if item.Usage == "portrait" && item.Target == p.Slug && item.available(in, a) {
+		if item.Usage == "portrait" && item.Target == p.Slug && item.available(a) {
 			p.Art = &item.MediaArt
 			return p.MediaPerson, item.EarliestChapter + "/" + item.EarliestScene, true
 		}
@@ -674,7 +649,7 @@ func ResolveMedia(ctx context.Context, db companion.Queryer, in MediaInput) (Med
 					if line == "" {
 						continue
 					}
-					person, appearance, ok := portraitFor(in, p, a, assets)
+					person, appearance, ok := portraitFor(p, a, assets)
 					if !ok {
 						addMediaReason(&result, "asset_missing")
 						continue
@@ -698,8 +673,8 @@ func ResolveMedia(ctx context.Context, db companion.Queryer, in MediaInput) (Med
 			x, y := identities[0], identities[1]
 			line := relationLine(in, a, x, y, bound, people)
 			if line != "" {
-				one, onePhase, oneOK := portraitFor(in, x, a, assets)
-				two, twoPhase, twoOK := portraitFor(in, y, a, assets)
+				one, onePhase, oneOK := portraitFor(x, a, assets)
+				two, twoPhase, twoOK := portraitFor(y, a, assets)
 				if oneOK && twoOK && one.Art.AssetID != two.Art.AssetID {
 					target := strings.Join([]string{x.Slug, y.Slug}, "+")
 					card := shell
@@ -724,7 +699,7 @@ func ResolveMedia(ctx context.Context, db companion.Queryer, in MediaInput) (Med
 			card.Quote = excerpt(a.Text)
 			for _, item := range assets {
 				if item.Usage == "scene" && slices.Contains([]string{a.key(), a.Chapter + "//" + a.Block, a.Chapter + "/" + a.Scene + "/"}, item.Target) &&
-					item.available(in, a) {
+					item.available(a) {
 					card.Art = &item.MediaArt
 					break
 				}

@@ -131,7 +131,7 @@ func TestExplorationRuntimeHashAndProjection(t *testing.T) {
 	}
 	for _, changed := range []exploreInput{
 		{Question: "渡口？"}, {Question: "邮局？", Chapter: "night-courier"},
-		{Question: "邮局？", Scene: "unstamped-letter"}, {Question: "邮局？", AllowSpoilers: true},
+		{Question: "邮局？", Scene: "unstamped-letter"},
 	} {
 		if input.requestHash() == changed.requestHash() {
 			t.Fatalf("input changes did not change the hash: %+v", changed)
@@ -222,7 +222,7 @@ func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 	const work = "tidepost"
 	initial := exploreTestResponse(t, a.request("GET", work, exploreInput{}), 200)
 	session := "?session=" + initial.SessionID
-	first := exploreInput{ID: eventID(), Question: "  之前发生了什么？ ", Chapter: "night-courier", Scene: "unstamped-letter", AllowSpoilers: true}
+	first := exploreInput{ID: eventID(), Question: "  之前发生了什么？ ", Chapter: "last-ferry", Scene: "ferry-register"}
 	var replies [2]*httptest.ResponseRecorder
 	var group sync.WaitGroup
 	for i := range replies {
@@ -241,8 +241,8 @@ func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 			t.Fatalf("expected one replayed turn: %s", response.Body)
 		}
 		turn := state.Turns[0]
-		if state.Chapter != initial.Chapter || state.Scene != first.Scene ||
-			turn.Chapter != first.Chapter || turn.Scene != first.Scene || turn.AllowSpoilers == nil || !*turn.AllowSpoilers ||
+		if state.Chapter != first.Chapter || state.Scene != first.Scene ||
+			turn.Chapter != first.Chapter || turn.Scene != first.Scene ||
 			turn.Media == nil || len(*turn.Media) != 0 || turn.Bindings == nil || turn.FollowUps == nil || turn.StreamVersion == nil || *turn.StreamVersion != 1 ||
 			turn.ResponseLocale != "zh-CN" {
 			t.Fatalf("unexpected frozen response: %s", response.Body)
@@ -263,8 +263,7 @@ func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 		t.Fatalf("replay quota=%d err=%v", used, err)
 	}
 	for _, update := range []func(*exploreInput){
-		func(in *exploreInput) { in.AllowSpoilers = false },
-		func(in *exploreInput) { in.Chapter = "last-ferry" },
+		func(in *exploreInput) { in.Chapter = "night-courier" },
 		func(in *exploreInput) { in.Scene = "" },
 		func(in *exploreInput) { in.Question = "另一个问题" },
 	} {
@@ -275,7 +274,7 @@ func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 
 	runtime := NewExplorationRuntime(a.db, 1, nil)
 	job := explTestClaim(t, a, runtime)
-	if !job.AllowSpoilers || job.EffectiveScene != first.Scene || job.EffectiveChapter != first.Chapter || len(job.Members) < 2 || job.ResponseLocale != "zh-CN" {
+	if job.EffectiveScene != first.Scene || job.EffectiveChapter != first.Chapter || len(job.Members) < 2 || job.ResponseLocale != "zh-CN" {
 		t.Fatalf("unexpected effective scope: %+v", job)
 	}
 	turn := explTestExecution(t, a, runtime, job)
@@ -286,17 +285,17 @@ func TestExplorationRuntimeReplayAndHistory(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	exploreTestResponse(t, a.request("POST", work+"/position"+session, exploreInput{Chapter: first.Chapter, Scene: first.Scene}), 200)
+	exploreTestResponse(t, a.request("POST", work+"/position"+session, exploreInput{Chapter: "night-courier"}), 200)
 	next := exploreInput{ID: eventID(), Question: "What happened in the part I read?", Locale: json.RawMessage(`"en"`)}
 	exploreTestResponse(t, a.request("POST", work+session, next), 200)
 	second := a.state(t, next.ID)
 	history, _, err := readExplorationHistory(a.ctx, a.db, second.run)
-	if err != nil || len(history) != 0 {
-		t.Fatalf("history exposed a previous spoiler turn: %v, %v", history, err)
+	if err != nil || len(history) != 1 || history[0].Question != strings.TrimSpace(first.Question) {
+		t.Fatalf("history lost a completed turn: %v, %v", history, err)
 	}
 	exploreTestResponse(t, a.request("POST", work+"/position"+session, exploreInput{Chapter: "last-ferry"}), 200)
 	snap := exploreTestResponse(t, a.request("POST", work+session, next), 200)
-	if snap.Chapter != "last-ferry" || snap.Turns[1].Chapter != first.Chapter || snap.Turns[1].Scene != first.Scene ||
+	if snap.Chapter != "last-ferry" || snap.Turns[1].Chapter != "night-courier" || snap.Turns[1].Scene != "" ||
 		snap.Turns[0].ResponseLocale != "zh-CN" || snap.Turns[1].ResponseLocale != "en" {
 		t.Fatalf("replay used the latest position: %+v", snap)
 	}
@@ -452,8 +451,8 @@ func TestExplorationRuntimeUpgradeLegacyNullRows(t *testing.T) {
 	a.exec(t, fixture.RemoveExploreRuntimeMigration)
 	id := eventID()
 	a.exec(t, fixture.InsertLegacyExploreTurn, a.reader, initial.SessionID, id, version, "历史问题", chapter, initial.Scene, "历史答复", "")
-	spoilerID := eventID()
-	a.exec(t, fixture.InsertLegacyExploreTurn, a.reader, initial.SessionID, spoilerID, version, "全集问题", chapter, initial.Scene, "全集答复", "allow-spoilers")
+	legacyID := eventID()
+	a.exec(t, fixture.InsertLegacyExploreTurn, a.reader, initial.SessionID, legacyID, version, "全集问题", chapter, initial.Scene, "全集答复", "allow-spoilers")
 	upgraded, err := database.Open(a.ctx)
 	if err != nil {
 		t.Fatal(err)
@@ -466,15 +465,13 @@ func TestExplorationRuntimeUpgradeLegacyNullRows(t *testing.T) {
 	path := "tidepost?session=" + initial.SessionID
 	first := exploreTestResponse(t, a.request("POST", path, exploreInput{ID: id, Question: "历史问题"}), 200)
 	if len(first.Turns) != 2 || first.Turns[0].Answer != "历史答复" || first.Turns[0].Media != nil ||
-		first.Turns[0].Outcome != nil || first.Turns[0].AllowSpoilers != nil {
+		first.Turns[0].Outcome != nil {
 		t.Fatalf("legacy snapshot changed: %+v", first)
 	}
 	exploreTestResponse(t, a.request("POST", path, exploreInput{ID: id, Question: "改过的问题"}), 409)
 	exploreTestResponse(t, a.request("POST", path, exploreInput{ID: id, Question: "历史问题", Locale: json.RawMessage(`"zh"`)}), 200)
 	exploreTestResponse(t, a.request("POST", path, exploreInput{ID: id, Question: "历史问题", Locale: json.RawMessage(`"ja"`)}), 409)
-	exploreTestResponse(t, a.request("POST", path, exploreInput{ID: id, Question: "历史问题", AllowSpoilers: true}), 409)
-	exploreTestResponse(t, a.request("POST", path, exploreInput{ID: spoilerID, Question: "全集问题", AllowSpoilers: true}), 200)
-	exploreTestResponse(t, a.request("POST", path, exploreInput{ID: spoilerID, Question: "全集问题"}), 409)
+	exploreTestResponse(t, a.request("POST", path, exploreInput{ID: legacyID, Question: "全集问题"}), 200)
 }
 
 func TestReaderLanguagesUpgradeFrom087(t *testing.T) {
@@ -581,7 +578,7 @@ func TestExplorationRuntimeFrozenAcceptance(t *testing.T) {
 	}
 	a.exec(t, fixture.ExploreSameEpisodeChapter, version)
 	a.exec(t, fixture.ExploreSiblingEvidence, version)
-	input := exploreInput{ID: eventID(), Question: "已经发布了什么？", Chapter: "cb-chapter-2", AllowSpoilers: true}
+	input := exploreInput{ID: eventID(), Question: "已经发布了什么？", Chapter: "cb-chapter-2"}
 	exploreTestResponse(t, a.request("POST", work, input), 200)
 	r := NewExplorationRuntime(a.db, 1, nil)
 	job := explTestClaim(t, a, r)
@@ -784,7 +781,7 @@ func TestExplorationRuntimeTwoWorkersAndStop(t *testing.T) {
 func TestExplorationRuntimeTakeoverAndFinishRace(t *testing.T) {
 	a := newExplorationTestAPI(t, true)
 	session := exploreTestResponse(t, a.request("GET", "tidepost", exploreInput{}), 200).SessionID
-	input := exploreInput{ID: eventID(), Question: "邮局的记录是什么？", AllowSpoilers: true}
+	input := exploreInput{ID: eventID(), Question: "邮局的记录是什么？"}
 	exploreTestResponse(t, a.request("POST", "tidepost?session="+session, input), 200)
 	id := input.ID
 	first, second := NewExplorationRuntime(a.db, 1, nil), NewExplorationRuntime(a.db, 1, nil)

@@ -1,6 +1,6 @@
 # 对话评测
 
-在 folio-agent 下离线核对角色视角、历史记忆、重抽、问答可见范围与固定输入指纹。
+在 folio-agent 下离线核对角色视角、历史记忆、重抽、跨集问答证据与固定输入指纹。
 
 ```sh
 go -C go test -count=1 ./roleplay ./exploration

@@ -24,6 +24,8 @@ func TestEpisodeSelectionRanksExplicitAliasesTagsAndHighlights(t *testing.T) {
 		{"小猫那个眼神", Position{Kind: "work", Chapter: "one"}, []string{"three", "one", "two"}},
 		{"安利一下", Position{Kind: "work", Chapter: "four"}, []string{"one", "two"}},
 		{"前因后果", Position{Kind: "chapter", Chapter: "two"}, []string{"two"}},
+		{"下一集呢", Position{Kind: "scene", Chapter: "one"}, []string{"one", "two"}},
+		{"大结局呢", Position{Kind: "chapter", Chapter: "two"}, []string{"two", "four", "one"}},
 		{"上一集去哪了", Position{Kind: "scene", Chapter: "three"}, []string{"three", "two", "one"}},
 	}
 	for _, test := range cases {

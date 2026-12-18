@@ -12,7 +12,7 @@
 
 使用 Go 1.25、Node 24.13+（24.x）、Python 3 和 PostgreSQL 17。
 按两个服务的 README 配好本地数据库、内容地址和令牌，先启动 Knowledge，再启动 Player。
-对话模型在 Player 的 Go 进程中运行。
+对话模型在 Player 的 Go 进程中运行。当前集和场景帮助定位话题，剧情问答可引用同一作品版本中其他已发布集数的资料。角色对话按角色经历和对话记忆作答。
 
 ```sh
 (cd folio-knowledge && docker compose up -d content)

@@ -101,7 +101,7 @@ func verifySceneSource(ctx context.Context, tx pgx.Tx, bundle reviewedBundle, b 
 
 // Stage each cut in its own transaction. The live Player query runs over the
 // standard migrated tables, with no raw publications in the separate schema.
-func (s *sceneReplay) readContext(ctx context.Context, entry sceneReplayEntry, r request, consent bool) (player.Context, error) {
+func (s *sceneReplay) readContext(ctx context.Context, entry sceneReplayEntry, r request) (player.Context, error) {
 	b, c := entry.binding, entry.cut
 	scope := player.FrozenScope{Work: b.WorkSlug, Version: b.Version}
 	position := player.Position{Kind: "scene", Chapter: b.Chapter, Scene: b.Scene, Anchor: "passage-" + b.Scene}
@@ -136,7 +136,7 @@ func (s *sceneReplay) readContext(ctx context.Context, entry sceneReplayEntry, r
 	if _, err := tx.Exec(ctx, queries.StageEpisode, setID, b.Chapter, b.Episode, b.Episode, c.Scene.Label, []string{}, []string{}, body); err != nil {
 		return player.Context{}, err
 	}
-	material, err := player.ReadContext(ctx, tx, scope, &setID, position, r.Question, r.Prior.History, consent)
+	material, err := player.ReadContext(ctx, tx, scope, &setID, position, r.Question, r.Prior.History)
 	if err != nil {
 		return player.Context{}, err
 	}

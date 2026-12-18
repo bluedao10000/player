@@ -54,7 +54,6 @@ type ExplorationJob struct {
 	Run, ClientID, Reader, Work, SessionID, Question, Chapter, Scene string
 	Version                                                          int64
 	ReadingAnchor                                                    string
-	AllowSpoilers                                                    bool
 	EffectiveChapter, EffectiveScene                                 string
 	Members                                                          []FrozenExploreMember
 	PolicyVersion                                                    string

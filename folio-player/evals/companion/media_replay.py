@@ -38,7 +38,7 @@ def capture_live(cases, path):
         result = {"id": case["id"], "events": [], "errors": []}
         try:
             reader = Reader(endpoint, token)
-            reader.run({**case, "allowSpoilers": case["reveal_requested"]}, result)
+            reader.run(case, result)
             stream = TurnStream(result["turnId"])
             for frame in result["events"]:
                 stream.apply(frame)

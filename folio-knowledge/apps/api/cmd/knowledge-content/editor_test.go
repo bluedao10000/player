@@ -361,8 +361,8 @@ VALUES ('bangumi','calendar',now(),now()),('bangumi','episodes:123',now(),now())
 INSERT INTO anime_follow_records
 (source,scope,record_key,external_work_id,episode,region,kind,source_url,fetched_at,payload) VALUES
 ('bangumi','calendar','123:work','123',NULL,'und','work','https://bgm.tv/subject/123',now(),'{"title":"Studio test","title_zh":"月台试映"}'),
-('bangumi','episodes:123','123:episode:1','123',1,'und','episode','https://bgm.tv/ep/1',now(),'{"title":"upstream episode 1 spoiler"}'),
-('bangumi','episodes:123','123:episode:2','123',2,'und','episode','https://bgm.tv/ep/2',now(),'{"title":"upstream episode 2 spoiler"}'),
+('bangumi','episodes:123','123:episode:1','123',1,'und','episode','https://bgm.tv/ep/1',now(),'{"title":"upstream episode 1 upstream-only"}'),
+('bangumi','episodes:123','123:episode:2','123',2,'und','episode','https://bgm.tv/ep/2',now(),'{"title":"upstream episode 2 upstream-only"}'),
 ('bangumi','calendar','456:schedule:1','456',1,'und','schedule','https://bgm.tv/ep/456',now(),'{"air_date":"2026-12-11"}');
 INSERT INTO anime_follow_changes
 (source,scope,record_key,external_work_id,episode,region,kind,source_url,fetched_at,payload)
@@ -479,7 +479,7 @@ SELECT source,scope,record_key,external_work_id,episode,region,kind,source_url,f
 		{"/api/v1/knowledge/sitemap-entries", "/work/" + work + "/chapter/episode-2"},
 	} {
 		payload := read(tc.path, 200, false)
-		if !bytes.Contains(payload, []byte(tc.want)) || bytes.Contains(payload, []byte("spoiler")) ||
+		if !bytes.Contains(payload, []byte(tc.want)) || bytes.Contains(payload, []byte("upstream-only")) ||
 			bytes.Contains(payload, []byte("卡特琳娜")) {
 			t.Fatalf("%s: unexpected or private content %s", tc.path, payload)
 		}

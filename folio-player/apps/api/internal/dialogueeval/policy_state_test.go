@@ -115,7 +115,7 @@ func policyCompanionTone(r request) policyToneState {
 		text := r.Question
 		if i < current {
 			turn := r.Prior.History[i-1]
-			if strings.TrimSpace(turn.Answer) == "" || exploration.ExplicitReveal(turn.Question) {
+			if strings.TrimSpace(turn.Answer) == "" {
 				continue
 			}
 			text = turn.Question
@@ -141,8 +141,8 @@ func policyCompanionTone(r request) policyToneState {
 }
 
 // Only recover reader quotes carried by both the accepted session and the base
-// prompt. Matching the accepted reply also drops a superseded reroll and lets
-// the companion's visibility filter stay authoritative.
+// prompt. Matching the accepted reply also drops a superseded reroll and keeps
+// state aligned with the model history.
 func policyReaderLines(r request, base map[string]json.RawMessage) ([]policyReaderLine, error) {
 	type exchange struct {
 		reader, reply string

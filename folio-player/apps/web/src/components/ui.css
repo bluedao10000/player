@@ -747,19 +747,6 @@
   animation: ui-pop-in 320ms var(--ease-out-strong) both;
 }
 
-.ui-action-card[data-mode='spoiler'] {
-  box-shadow: 0 0 0 1px var(--amber-line);
-}
-
-.ui-action-card[data-mode='spoiler'] .ui-action-footer {
-  background: var(--amber-tint);
-  border-color: var(--amber-line);
-}
-
-.ui-action-card[data-mode='spoiler'] .ui-action-status {
-  color: var(--amber);
-}
-
 .ui-action-body {
   padding: 16px 18px 14px;
 }

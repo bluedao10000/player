@@ -187,7 +187,7 @@ func resolveEpisodeReading(ctx context.Context, db rowQuerier, draft EpisodeDraf
 	}
 	if draft.Body.Reading == nil || !nonblank(draft.Body.Reading.Introduction) ||
 		len(draft.Body.Reading.Paragraphs) == 0 || !nonblank(draft.Body.Reading.Paragraphs...) {
-		return "", "", nil, errors.New("provide a spoiler-safe reading introduction and at least one paragraph for the collected episode")
+		return "", "", nil, errors.New("provide a reading introduction and at least one paragraph for the collected episode")
 	}
 
 	var collision bool

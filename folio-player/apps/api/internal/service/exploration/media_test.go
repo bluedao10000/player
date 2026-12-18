@@ -2,6 +2,7 @@ package exploration
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"slices"
 	"testing"
@@ -10,6 +11,20 @@ import (
 	"anime-agent/api/internal/testsupport"
 	"anime-agent/api/internal/testsupport/knowledge"
 )
+
+func TestArtworkMatchesTheCitedScene(t *testing.T) {
+	var asset catalogAsset
+	if err := json.Unmarshal([]byte(`{"assetId":"portrait","image":"/art/portrait.png","sourceKind":"editorial","credit":"studio","earliestChapter":"two","firstPosition":2,"reveals":true}`), &asset); err != nil {
+		t.Fatal(err)
+	}
+	if !asset.available(mediaAnchor{ChapterPosition: 2}) || asset.available(mediaAnchor{ChapterPosition: 1}) {
+		t.Fatal("use the portrait from the cited chapter, independently of legacy metadata")
+	}
+	asset.Image = "https://unapproved.example/image.png"
+	if asset.available(mediaAnchor{ChapterPosition: 2}) {
+		t.Fatal("accepted untrusted artwork")
+	}
+}
 
 func TestCompanionMediaUsesRealPublishedAnchors(t *testing.T) {
 	db := testsupport.Database(t)
@@ -27,7 +42,7 @@ func TestCompanionMediaUsesRealPublishedAnchors(t *testing.T) {
 	}
 	scope := FrozenScope{Work: "tidepost", Version: v, Members: members}
 	card := Card{ID: fmt.Sprintf("tidepost/%d/last-ferry/scene/ferry-register", v), Kind: "evidence", Text: "渡船船长"}
-	input := MediaInput{Scope: scope, Position: Position{Chapter: "last-ferry"}, Question: "回看哪一段？", Paragraph: 2, Cards: []Card{card}}
+	input := MediaInput{Scope: scope, Position: Position{Chapter: "night-courier"}, Question: "回看哪一段？", Paragraph: 2, Cards: []Card{card}}
 	result, err := ResolveMedia(ctx, db, input)
 	media := PickMedia(input.Question, []MediaResult{result}, nil)
 	if err != nil || len(media) == 0 || media[0].AfterParagraph != 2 || media[0].Chapter != "last-ferry" || len(media[0].CardIDs) != 1 || media[0].CardIDs[0] != card.ID {

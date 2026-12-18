@@ -102,7 +102,7 @@ SELECT
  coalesce((SELECT jsonb_agg(jsonb_build_object(
   'usage',a.usage,'target',a.target_id,'assetId',a.asset_digest,'image',a.image,'sourceKind',a.source_kind,
   'credit',a.credit,'earliestChapter',a.earliest_chapter,'earliestScene',a.earliest_scene,
-  'firstPosition',a.first_position,'firstScenePosition',a.first_scene_position,'reveals',a.reveals
+  'firstPosition',a.first_position,'firstScenePosition',a.first_scene_position
  ) ORDER BY a.first_position DESC NULLS LAST,a.first_scene_position DESC,a.asset_digest) FROM target_assets a),'[]'),
  coalesce((SELECT jsonb_agg(r ORDER BY r.slug,r.name,r.role) FROM (
   SELECT p.slug,p.name,p.role FROM published_characters p WHERE p.v=$2

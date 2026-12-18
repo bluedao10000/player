@@ -43,7 +43,6 @@ type CompanionMediaTarget struct {
 	Brief                string               `json:"brief"`
 	ReservedMicros       int64                `json:"reserved_micros"`
 	Required             bool                 `json:"required"`
-	Reveals              bool                 `json:"reveals"`
 }
 
 func RegisterCompanionMedia(ctx context.Context, db *pgxpool.Pool, t CompanionMediaTarget) error {
@@ -69,9 +68,6 @@ func RegisterCompanionMedia(ctx context.Context, db *pgxpool.Pool, t CompanionMe
 			t.SourceHref != "/work/"+t.Work+"/chapter/"+t.Chapter+"#reading-"+t.Block {
 		return errors.New("invalid scene target or source")
 	}
-	if t.Reveals && t.Chapter == "" {
-		return errors.New("revealing art needs an earliest chapter")
-	}
 	seen := map[string]bool{}
 	for _, ref := range t.References {
 		key := ref.Usage + "/" + ref.Target
@@ -88,7 +84,7 @@ func RegisterCompanionMedia(ctx context.Context, db *pgxpool.Pool, t CompanionMe
 	spec := map[string]any{"kind": kind, "placement": placement, "brief": t.Brief, "title": slug, "sourceHref": t.SourceHref}
 	tag, err := db.Exec(ctx, q.CompanionMediaRegister, t.Work, t.Usage, t.Target, slug, t.Chapter, t.Scene, t.Block,
 		t.SourceHref, t.DisplayBasis, nullableCompanionBasis(t.ReferenceBasis), t.References, t.RecipeVersion, spec,
-		t.ReservedMicros, t.Required, t.Reveals, nullableCompanionBasis(t.OutputReferenceBasis))
+		t.ReservedMicros, t.Required, nullableCompanionBasis(t.OutputReferenceBasis))
 	if err == nil && tag.RowsAffected() != 1 {
 		return errors.New("target is outside the published release")
 	}

@@ -147,7 +147,7 @@ class Reader:
             if history["errors"] or actual.get("status") != "completed" or not actual.get("answer"):
                 raise ValueError("history turn did not complete")
             result.setdefault("history", []).append({"question": question, "answer": actual["answer"]})
-        self.turn(root, query, {**location, "allowSpoilers": case.get("allowSpoilers", False),
+        self.turn(root, query, {**location,
                                "question": case["question"]}, result, verify_reconnect=True)
 
     def turn(self, root, query, request, result, verify_reconnect=False):

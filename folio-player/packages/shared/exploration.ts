@@ -4,7 +4,6 @@ export type ExplorationPosition = {
   chapter: string
   scene: string
   contextKind?: ExplorationContextKind
-  allowSpoilers?: boolean
 }
 
 export function explorationPosition(chapter = '', scene = '', kind?: ExplorationContextKind): ExplorationPosition {
@@ -163,7 +162,7 @@ export type ExplorationTurn = ExplorationQuestion & {
   revision?: number
   lastTool?: string
   status: 'running' | 'completed' | 'interrupted' | 'failed'
-  outcome?: 'local_answer' | 'spoiler_blocked' | 'scope_consent_required' | 'web_fallback' | 'no_evidence' | 'runtime_error'
+  outcome?: 'local_answer' | 'web_fallback' | 'no_evidence' | 'runtime_error'
   errorCode?: string
   usedWeb?: boolean
   seq?: string

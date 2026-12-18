@@ -96,7 +96,7 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 	locked := request(owner, "GET", "", nil, 200)
 	if bytes.Contains(locked, []byte("编辑解读")) || bytes.Contains(locked, []byte(scene.Prompt)) ||
 		bytes.Contains(locked, []byte("opening")) {
-		t.Fatalf("unconfirmed reader received spoilers: %s", locked)
+		t.Fatalf("unconfirmed reader received the locked session: %s", locked)
 	}
 	id := eventID()
 	startInput := map[string]any{"id": id, "scene": scene.ID, "readerIdentity": scene.ReaderIdentity}

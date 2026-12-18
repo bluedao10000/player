@@ -86,7 +86,7 @@ class Judge:
         turn = result["turn"]
         payload = {
             "caseId": case["id"], "question": case["question"], "position": case["position"],
-            "allowSpoilers": case.get("allowSpoilers", False), "history": result.get("history", case.get("history", [])),
+            "history": result.get("history", case.get("history", [])),
             "expect": case["keyFacts"], "observedOutcome": turn.get("outcome"),
             "observedPublicLookups": result.get("searches"),
             "allowedEvidenceIds": sorted(evidence_ids),
