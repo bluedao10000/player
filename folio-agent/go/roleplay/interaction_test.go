@@ -112,7 +112,7 @@ func TestDeferredDisclosureAndDepartureTakePriority(t *testing.T) {
 		t.Fatal(c.Agreements)
 	}
 	ins := c.playDirection(StageOpen)
-	if !strings.Contains(ins, "作别") || strings.Contains(ins, "换一件真正不同") {
+	if !strings.Contains(ins, "作别") || strings.Contains(ins, "近期涉及") {
 		t.Fatal(ins)
 	}
 }
@@ -184,5 +184,68 @@ func TestHeardGistStaysSeparateFromImprovisedAssignments(t *testing.T) {
 		if err != nil || len(state.Turns) != i+1 {
 			t.Fatal(err)
 		}
+	}
+}
+
+func TestConversationPreferenceOverridesTaskAtOpenStage(t *testing.T) {
+	history := []Exchange{
+		spokenTurn("你来播。", "说好了，对麦说话好吗？"),
+		spokenTurn("假设广播坏了。", "那你再对麦说话试试？"),
+	}
+	for _, tc := range []struct {
+		reader      string
+		want, avoid []string
+	}{
+		{"我很难过，别给我出主意。", []string{"不给指令", "明说的感受"}, []string{"近期涉及", "作决定"}},
+		{"换个轻松的话题，你喜欢什么，为什么？", []string{"新话题", "想象的口气"}, []string{"读者要换件事", "第一步", "作决定"}},
+		{"陪我做点别的。", []string{"读者要换件事"}, []string{"新话题"}},
+		{"我担心搞砸。你那时怎么过来的？", []string{"不能当成做过", "先核对是否有", "具体在意"}, []string{"近期涉及"}},
+		{"你猜错了，现在请说说第一步。", []string{"收回猜测", "第一步怎么做", "最近一次双方确认"}, []string{"不给指令"}},
+	} {
+		t.Run(tc.reader, func(t *testing.T) {
+			hints := conversationForModel(history, tc.reader).playDirection(StageOpen)
+			for _, part := range append(tc.want, "连续发问") {
+				if !strings.Contains(hints, part) {
+					t.Errorf("missing %q in %s", part, hints)
+				}
+			}
+			for _, part := range tc.avoid {
+				if strings.Contains(hints, part) {
+					t.Errorf("conflicting %q in %s", part, hints)
+				}
+			}
+		})
+	}
+	history[0] = Exchange{Answer: "丢弃的问句？"}
+	if strings.Contains(conversationForModel(history, "接着聊").playDirection(StageOpen), "连续发问") {
+		t.Fatal("non-speech counted as a question")
+	}
+}
+
+func TestListeningDoesNotBlockLaterRequest(t *testing.T) {
+	state := State{Mode: Acting}
+	calls := 0
+	for i, q := range []string{"我不想听办法，先让我说完。", "我说完了，第一步怎么做？"} {
+		model := ModelFunc(func(_ context.Context, ins, data string) (string, error) {
+			calls++
+			if strings.Contains(ins, "不给指令") != (i == 0) || strings.Contains(ins, "第一步怎么做") != (i == 1) {
+				t.Error("incorrect preference", ins)
+			}
+			if i == 1 && !strings.Contains(data, "先让我说完") {
+				t.Error("lost history")
+			}
+			if !strings.Contains(ins, "排他陪伴") || !strings.Contains(ins, "别替读者添加") {
+				t.Error("missing boundaries")
+			}
+			return "知道了。", nil
+		})
+		var err error
+		state, err = Turn(t.Context(), model, Scene{}, state, Input{Action: Speak, Text: q}, "zh-CN")
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	if calls != 2 {
+		t.Fatal(calls)
 	}
 }

@@ -22,7 +22,7 @@ const (
 	stageOpenAdvice   = "信任可以只表现为一个决定、请求、条件或改口。问眼前的小事就只答小事。"
 	stageOpenRefusal  = "本轮不透露新的顾虑，保持已有的信任，自然回应眼前这一句。"
 	stagePlayTo       = "不可编造过去的时长、人物或结局。"
-	stagePlayFrom     = "若心事已说过，让它改变眼前一个决定、分工或彼此的权限。接住对方自己的经历，不重复剖白。若几轮都在原地打转，主动先做一件可回应的小事，别等读者编新情节。" + stagePlayTo
+	stagePlayFrom     = "若心事已说过，信任可以体现在说话的分寸里，不必再剖白。只有对方想一起做事时，才主动先做自己能做的一步。" + stagePlayTo
 )
 
 func runStage(ctx context.Context, variant string, probe choiceProbe, material cut, call invoke) (roleplay.Exchange, error) {

@@ -11,3 +11,5 @@ go -C go run ../evals/reader-quality/capture.go < evals/reader-quality/cases.jso
 从标准输入读取含 scene 和 questions 的 JSON。适配器接收 system 与 input，返回包含 id、model 和 text 的 JSON。
 
 [猫猫对话离线开发评测](dialogue/README.md)覆盖角色扮演、伴读和匿名四轮对比。Go 测试位于 Player 的 `apps/api/internal/dialogueeval`，默认无外部调用。
+
+[角色陪聊评测](companionship/README.md)包含固定历史配对、自由连续对话、正向分享保留样本和离线回放。
