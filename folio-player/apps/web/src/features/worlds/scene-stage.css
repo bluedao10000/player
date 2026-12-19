@@ -10,9 +10,28 @@
 .episode-roleplay:has(.scene-stage) > :is(h1,h2) {
   font: 600 1rem/1.5 var(--font, sans-serif); margin: 0; padding: 14px 0;
 }
+.episode-roleplay-heading-bar {
+  display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 0;
+}
+.episode-roleplay-heading-bar > :is(h1,h2) {
+  font: 600 1rem/1.4 var(--font, sans-serif); margin: 0; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.episode-roleplay-back {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: none;
+  min-height: 44px; min-width: 44px; padding: 0 12px 0 8px;
+  border: 1px solid var(--scene-edge, var(--line, #303955)); border-radius: 999px;
+  background: var(--surface, #151b30); color: var(--text, #f5f6ff);
+  font: 500 .86rem/1 var(--font, sans-serif); cursor: pointer; touch-action: manipulation;
+}
+.episode-roleplay-back span { font-size: 1.2rem; line-height: 1; }
+.episode-roleplay-back:focus-visible { outline: 2px solid var(--scene-pink, var(--accent, #ff90b8)); outline-offset: 2px; }
+@media (hover:hover) {
+  .episode-roleplay-back:hover { background: var(--raised, #252e48); }
+}
 .scene-stage {
   display: grid; grid-template-columns: minmax(0, 39%) minmax(0, 1fr); gap: clamp(16px, 4vw, 60px);
-  height: clamp(26rem, calc(var(--scene-height, 100dvh) - 7.5rem), 56rem); min-width: 0;
+  height: clamp(24rem, calc(var(--scene-height, 100dvh) - 8.25rem), 54rem); min-width: 0;
   color: var(--text, #f5f6ff);
 }
 .scene-stage [hidden] { display: none !important }
@@ -84,7 +103,7 @@
 .scene-stage[data-embedded] .scene-expand { display: block }
 .scene-stage[data-embedded] .scene-cover p { display: none }
 @media (max-width: 760px) {
-  .scene-stage { display: flex; flex-direction: column; gap: 0; height: max(19rem, calc(var(--scene-height, 100dvh) - 4.5rem)) }
+  .scene-stage { display: flex; flex-direction: column; gap: 0; height: max(18rem, calc(var(--scene-height, 100dvh) - 7.5rem)) }
   .scene-chat { flex: 1 }
   .scene-cover { height: clamp(94px, 18dvh, 168px); flex-shrink: 0; border-radius: 17px }
   .scene-cover::before { background: linear-gradient(0deg, #080c1ff5, #080c2110 90%) }

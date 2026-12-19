@@ -4,7 +4,7 @@ import { EpisodeRoleplay } from './episode-roleplay'
 import { ResponsiveArtwork } from '../../lib/responsive-artwork'
 import { thumbnailWidths } from '../../lib/images'
 import { Icon } from '../post/icons'
-import { Button, Layout, SectionHeader } from '../post/design'
+import { Button, Layout, SectionHeader, SiteHeader } from '../post/design'
 import { chapterLabel, getWorld } from '@anime/shared/knowledge'
 import type {
   ChapterCard,
@@ -95,11 +95,14 @@ export function WorkPage({ search = '', ...world }: WorldOverview & { search?: s
   const prompt = (params.get('prompt') ?? '').trim().slice(0, 600)
   const packInvitation = !roleScene && !params.has('mode') && landingPack(search) && /^[^，,]{1,16}[，,]/.test(prompt)
   if (!session && selected.chapter && ((roleScene && roleScene.length <= 200) || packInvitation)) {
-    return <main className="column conversation-landing">
-      <a href={world.work.href}>{world.work.title}</a>
-      <EpisodeRoleplay work={world.work.slug} chapter={selected.chapter.slug} isolated
-        invitation={{ scene: roleScene || '', prompt, cast: world.characters }}/>
-    </main>
+    return <>
+      <SiteHeader active="works" />
+      <main id="main" className="column conversation-landing">
+        <a href={world.work.href}>{world.work.title}</a>
+        <EpisodeRoleplay work={world.work.slug} chapter={selected.chapter.slug} isolated
+          invitation={{ scene: roleScene || '', prompt, cast: world.characters }}/>
+      </main>
+    </>
   }
   if (session || params.get('explore') === '1' || params.has('prompt')) {
     return <Exploration work={world.work} overview={world} chatView={WorkChat} routeSession={session} {...(session ? {} : selected)}
@@ -170,10 +173,13 @@ type ChapterContext = { work: WorldCard; chapter: ChapterCard }
 export function ChapterPage(props: { discussion: ChapterContext } | {
   work: string; chapter: string; target?: EpisodeRoleplayTarget
 }) {
-  return <main className="episode-roleplay-page">
-    {'discussion' in props ? <ChapterDiscussion {...props.discussion}/> :
-      <EpisodeRoleplay {...props} isolated fallback={<ChapterQuestions work={props.work} chapter={props.chapter}/>}/>}
-  </main>
+  return <>
+    <SiteHeader active="works" />
+    <main id="main" className="episode-roleplay-page">
+      {'discussion' in props ? <ChapterDiscussion {...props.discussion}/> :
+        <EpisodeRoleplay {...props} isolated fallback={<ChapterQuestions work={props.work} chapter={props.chapter}/>}/>}
+    </main>
+  </>
 }
 
 // Older releases may have a published chapter but no roleplay scenes.

@@ -53,7 +53,7 @@ const copy = {
   guessClosed: '下集已经播出，猜想已截止。', unavailable: '这集角色场景暂未开放。',
   heading: '分集角色对话', episode: '第 {n} 集', scheduled: '待播出',
   confirm: '看完了，开始聊', login: '登录后开始', loginContinue: '登录继续聊', identity: '这次，你是 {name}',
-  workPage: '查看作品', episodeScenes: '选择本集场景', backEpisode: '返回本集', retry: '重试',
+  workPage: '查看作品', episodeScenes: '选择本集场景', backEpisode: '返回本集', back: '返回', backPrevious: '返回上一页', retry: '重试',
   confirmAgain: '本集对话已更新，请确认当前版本。', earlierEpisodes: '此前各集',
   newChat: '开始新对话', roleHeading: '角色对话', readEarlier: '聊这集',
   self: '这次就做你自己', resumeSession: '接着上次聊', previousChats: '我的对话', chooseScene: '换一幕聊聊',
@@ -881,6 +881,17 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
   if (watched && !currentEntries.length && !scoped && !invitation && fallback) return fallback
   const directBack = isolated && currentEntries.length === 1 && !hasEditorial ? (hasOtherScenes ? catalogHref : workHref) : undefined
   const showPublicContext = isolated && !invitation && !watched
+  function goBack() {
+    if (window.history.length > 1 && document.referrer) {
+      try {
+        if (new URL(document.referrer).origin === window.location.origin) {
+          window.history.back()
+          return
+        }
+      } catch {}
+    }
+    window.location.href = directBack ?? workHref
+  }
 
   return (
     <section className={'episode-roleplay' + (showPublicContext ? ' episode-roleplay-context-page' : !watched ? ' episode-roleplay-gate' : '')}
@@ -896,6 +907,14 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
             {available.status === 'scheduled' && <p>{copy.scheduled}</p>}
           </div>
         </header>
+      </> : isolated ? <>
+        <div className="episode-roleplay-heading-bar">
+          <button type="button" className="episode-roleplay-back" onClick={goBack} aria-label={copy.backPrevious}>
+            <span aria-hidden="true">‹</span> {copy.back}
+          </button>
+          <Heading id="episode-roleplay-heading">{context}</Heading>
+        </div>
+        {available.status === 'scheduled' && <p className="episode-roleplay-meta">{copy.scheduled}</p>}
       </> : <>
         <Heading id="episode-roleplay-heading">{context}</Heading>
         {available.status === 'scheduled' && <p className="episode-roleplay-meta">{copy.scheduled}</p>}

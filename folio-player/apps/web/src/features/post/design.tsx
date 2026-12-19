@@ -38,13 +38,7 @@ export function BottomNavigation({ active }: { active?: NavKey }) {
     </nav>
   )
 }
-export function Layout({
-  active,
-  children,
-}: {
-  active?: NavKey
-  children: ReactNode
-}) {
+export function SiteHeader({ active }: { active?: NavKey }) {
   return (
     <>
       <a className="skip" href="#main">
@@ -72,6 +66,19 @@ export function Layout({
           </a>
         </div>
       </header>
+    </>
+  )
+}
+export function Layout({
+  active,
+  children,
+}: {
+  active?: NavKey
+  children: ReactNode
+}) {
+  return (
+    <>
+      <SiteHeader active={active} />
       <main id="main" className="wrap">
         {children}
       </main>
