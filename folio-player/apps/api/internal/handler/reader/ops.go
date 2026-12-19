@@ -83,7 +83,14 @@ func (s service) roleplayPreview(c *gin.Context) {
 		roleplayFailure(c, err)
 		return
 	}
-	c.JSON(200, gin.H{"session": gin.H{"state": gin.H{"turns": []gin.H{{"answer": state.Turns[0].Answer}}}}})
+	turn := gin.H{"answer": state.Turns[0].Answer}
+	if state.Turns[0].Mood != "" {
+		turn["mood"] = state.Turns[0].Mood
+	}
+	if state.Turns[0].Cue != "" {
+		turn["cue"] = state.Turns[0].Cue
+	}
+	c.JSON(200, gin.H{"session": gin.H{"state": gin.H{"turns": []gin.H{turn}}}})
 }
 
 var uuid4 = regexp.MustCompile("^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")

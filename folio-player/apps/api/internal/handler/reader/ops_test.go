@@ -57,7 +57,7 @@ func TestOpsAuthAndPreview(t *testing.T) {
 	send("en", "speak", "hello", 0, 400)
 	send("en", "speak", "hello", 2, 400)
 	for locale, text := range map[string]string{"zh-CN": strings.Repeat("字", 600), "en": "?"} {
-		if got := send(locale, "speak", text, 1, 200); got != `{"session":{"state":{"turns":[{"answer":"我怕你一开口，我就走不了了。"}]}}}` {
+		if got := send(locale, "speak", text, 1, 200); got != `{"session":{"state":{"turns":[{"answer":"我怕你一开口，我就走不了了。","cue":"手指扣住门把","mood":"guarded"}]}}}` {
 			t.Fatal(got)
 		}
 	}
