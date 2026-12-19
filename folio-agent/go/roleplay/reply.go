@@ -3,7 +3,6 @@ package roleplay
 import (
 	"encoding/json"
 	"errors"
-	"regexp"
 	"strings"
 	"unicode/utf8"
 )
@@ -88,53 +87,4 @@ func repeatedCue(value string, recentCues []string) bool {
 		}
 	}
 	return false
-}
-
-// These broad classes catch paraphrases that exact comparison misses.
-// Only consecutive performances count. A blank cue breaks the streak.
-var cueKinds = []struct {
-	name    string
-	pattern *regexp.Regexp
-}{
-	{"视线", regexp.MustCompile(`(?i)目光|视线|眼神|抬眼|垂眸|眨眼|瞥|眼睛|眼帘|\bgaze|\bglance|\beyes?\b`)},
-	{"手部", regexp.MustCompile(`(?i)指尖|指腹|指节|手指|手背|掌心|手腕|拇指|食指|指头|手掌|手心|手肘|双手|finger|thumb|wrist|palm`)},
-	{"姿态", regexp.MustCompile(`(?i)侧身|转身|俯身|退开|后退|半步|靠近|低头|抬头|偏头|\blean|shrug|step back`)},
-	{"停顿呼吸", regexp.MustCompile(`(?i)呼吸|吸气|吐气|叹气|叹息|停了|顿了|停顿|半拍|breath|sigh|paus`)},
-	{"物件操作", regexp.MustCompile(`(?i)推开|移开|放下|扶正|轻推|轻放|挪开|拉开|摆正|摊开|压平|推了|拨动|拿起|放回|set down|push|slide`)},
-}
-
-func cueKind(cue string) string {
-	for _, kind := range cueKinds {
-		if kind.pattern.MatchString(cue) {
-			return kind.name
-		}
-	}
-	return ""
-}
-
-// Called newest first, before RecentCues is put in chronological order.
-func (c *conversation) recordCue(distance int, cue string) {
-	if cue == "" {
-		return
-	}
-	if distance == 2 && len(c.RecentCues) == 1 {
-		if kind := cueKind(cue); kind != "" && kind == cueKind(c.RecentCues[0]) {
-			c.avoidCueKind = kind
-		}
-	}
-	c.RecentCues = append(c.RecentCues, cue)
-}
-
-func (c conversation) cueDirection() string {
-	if c.avoidCueKind != "" {
-		return "\n前两轮连续用了" + c.avoidCueKind + "类动作，本轮避开此类，优先让 cue 留空。"
-	}
-	if c.cueCount >= 4 {
-		return "\n最近动作较密。若动作只陪衬台词就省略，兑现暗号、交接或改变站位仍可写。"
-	}
-	return ""
-}
-
-func (c conversation) repeatedCueKind(cue string) bool {
-	return c.avoidCueKind != "" && cueKind(cue) == c.avoidCueKind
 }

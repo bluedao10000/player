@@ -1,1 +1,0 @@
-{"base":"badf813e5b2df3716ff54b1fc2d5844b1908b1c2","options":{"model":"deepseek-flash","temperature":0.8,"top_p":1,"max_tokens":512,"thinking":{"type":"disabled"},"stream":false},"samples":2,"fixture_sha256":"74ffd9f9c48d66e465311b59f976a1f22068ffcb6f7aa535d2b24f21c1d923c4"}

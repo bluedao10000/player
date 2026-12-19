@@ -28,11 +28,6 @@ type conversation struct {
 	RecentCues         []string `json:",omitempty"`
 	Dialogue           []Exchange
 	Reader             string
-	// One-based references into Dialogue, not persisted operation IDs.
-	Agreements []int `json:",omitempty"`
-	cueCount   int
-	// Local direction only. RecentCues omits blanks and cannot establish adjacency.
-	avoidCueKind string
 }
 
 func (turn Exchange) acceptedSpeech() bool {
@@ -52,19 +47,14 @@ func conversationForModel(turns []Exchange, question string) conversation {
 		if !turn.acceptedSpeech() {
 			continue
 		}
-		// Keep the last three performances even if a long reply fills the
-		// dialogue budget. Within Dialogue, retain the gesture attached to an explicit signal.
+		// Count accepted turns even when the dialogue budget is exhausted.
 		spoken++
-		if spoken <= 6 && strings.TrimSpace(turn.Cue) != "" {
-			out.cueCount++
-		}
 		if spoken <= 3 {
-			out.recordCue(spoken, strings.TrimSpace(turn.Cue))
-		} else {
-			turn.Mood = ""
-			if !signal.MatchString(turn.Answer) {
-				turn.Cue = ""
+			if cue := strings.TrimSpace(turn.Cue); cue != "" {
+				out.RecentCues = append(out.RecentCues, cue)
 			}
+		} else {
+			turn.Mood, turn.Cue = "", ""
 		}
 		if recentStart == 0 {
 			cost := utf8.RuneCountInString(turn.Text) + utf8.RuneCountInString(turn.Answer) + utf8.RuneCountInString(turn.Cue) + len(turn.Mood)
@@ -90,7 +80,6 @@ func conversationForModel(turns []Exchange, question string) conversation {
 	}
 	slices.Reverse(out.Dialogue)
 	slices.Reverse(out.RecentCues)
-	out.Agreements = agreementRefs(out.Dialogue)
 	out.EarlierReaderLines = recall.Earlier(question, lines, recentStart, 2)
 	return out
 }

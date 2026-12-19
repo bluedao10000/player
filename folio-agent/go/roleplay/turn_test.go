@@ -6,6 +6,7 @@ import (
 	"errors"
 	"strings"
 	"testing"
+	"unicode"
 )
 
 func TestSpokenHistorySurvivesCorrection(t *testing.T) {
@@ -48,9 +49,8 @@ func TestSpokenHistorySurvivesCorrection(t *testing.T) {
 			}
 		}
 		for _, phrase := range []string{
-			"first-person reply in Simplified Chinese", "用这个人当下会脱口说出来的话", "早班总在带盒边角写日期",
-			"reply only with …", "make a concrete choice in character",
-			"Treat what the reader reports seeing as their account.",
+			"简体中文第一人称", "Disposition", "InteractionHabits", "Voice.Samples", "早班总在带盒边角写日期",
+			"line 只写 …", "RecentCues", "heard", "inferred",
 		} {
 			if !strings.Contains(instructions, phrase) {
 				t.Errorf("model lost language, context, or a reply boundary on spoken turn %d: %s", calls+1, phrase)
@@ -104,7 +104,7 @@ func TestSpokenHistorySurvivesCorrection(t *testing.T) {
 	for locale, language := range map[string]string{"en": "English", "ja": "Japanese", "ko": "Korean"} {
 		localeModel := ModelFunc(func(_ context.Context, instructions, _ string) (string, error) {
 			if !strings.Contains(instructions, "first-person reply in "+language) ||
-				strings.Contains(instructions, "用这个人当下会脱口说出来的话") {
+				!strings.Contains(instructions, "Voice.Samples") || !strings.Contains(instructions, "…") {
 				t.Errorf("incorrect language guidance for %s", locale)
 			}
 			return "…", nil
@@ -181,9 +181,7 @@ func TestVoiceStylesAndInteractionStayWithinTheScene(t *testing.T) {
 	model := ModelFunc(func(_ context.Context, instructions, prompt string) (string, error) {
 		calls++
 		if !strings.Contains(instructions, "具体东西上见心意") || strings.Contains(instructions, "#first") ||
-			strings.Contains(instructions, "ep-1") || !strings.Contains(instructions, "Meet the reader's particular feeling") ||
-			strings.Contains(instructions, "change the terms") || !strings.Contains(instructions, "Respond to a hypothetical on its own terms") ||
-			strings.Contains(instructions, "express only a present hope") {
+			strings.Contains(instructions, "ep-1") {
 			t.Fatalf("incorrect direction or private-source projection: %s", instructions)
 		}
 		switch calls {
@@ -210,30 +208,6 @@ func TestVoiceStylesAndInteractionStayWithinTheScene(t *testing.T) {
 	}
 	if _, err := Turn(ctx, model, scene, state, input, "en"); err != nil || calls != 3 {
 		t.Fatalf("different-locale reply failed: %v (calls %d)", err, calls)
-	}
-}
-
-func TestIntrigueAndLegacyHaveDifferentDisclosureInstructions(t *testing.T) {
-	for _, tc := range []struct {
-		mode Interaction
-		want string
-	}{
-		{Intrigue, "change the terms"},
-		{"", "relationship in this exchange"},
-	} {
-		scene := Scene{Interaction: tc.mode}
-		model := ModelFunc(func(_ context.Context, instructions, _ string) (string, error) {
-			if !strings.Contains(instructions, tc.want) || strings.Contains(instructions, "Meet the reader's particular feeling") {
-				t.Fatalf("interaction %q: %s", tc.mode, instructions)
-			}
-			if tc.mode == "" && strings.Contains(instructions, "change the terms") {
-				t.Fatal("legacy scene got bargaining instructions by default")
-			}
-			return "Go on.", nil
-		})
-		if _, err := Turn(context.Background(), model, scene, State{}, Input{Action: Speak, Text: "Tell me."}, "en"); err != nil {
-			t.Fatal(err)
-		}
 	}
 }
 
@@ -293,7 +267,7 @@ func TestStageRebuildAndOrdinaryScenes(t *testing.T) {
 		}
 	}
 	_, err := Turn(context.Background(), ModelFunc(func(_ context.Context, instructions, _ string) (string, error) {
-		if !strings.Contains(instructions, "也许下过雨") || strings.Contains(instructions, "紧守表面立场") {
+		if !strings.Contains(instructions, "也许下过雨") || strings.Contains(instructions, "PrivateSubtext") {
 			t.Fatal("ordinary scene was given a secret")
 		}
 		return "…", nil
@@ -315,6 +289,8 @@ func TestStructuredReplyAndFallback(t *testing.T) {
 		{"先别管那个。", MoodCalm, "", "先别管那个。"},
 		{"…", MoodCalm, "", "…"},
 		{`{"mood":"angry","cue":"` + strings.Repeat("笑", 41) + `","line":"好。"}`, MoodCalm, "", "好。"},
+		{`{"cue":"点头\n摇头","line":"嗯。"}`, MoodCalm, "", "嗯。"},
+		{`{"cue":"` + strings.Repeat("笑", 40) + `","line":"嗯。"}`, MoodCalm, strings.Repeat("笑", 40), "嗯。"},
 		{`{"mood":1,"cue":false,"line":"嗯。"}`, MoodCalm, "", "嗯。"},
 		{`{"cue":"门外的雨，还没停！","line":"听见了。"}`, "", "", ""},
 		{`{"line":"我说，门外的雨还没停。"}`, "", "", ""},
@@ -372,79 +348,57 @@ func TestStructuredRerollUsesPrefixAndRequiresNewWords(t *testing.T) {
 	}
 }
 
-func TestOpenAllowsRestraintAndIndependentMood(t *testing.T) {
-	for _, tc := range []struct {
-		interaction         Interaction
-		question, direction string
-	}{
-		{Intrigue, "门口我来看，先帮谁？", "口头提议不算兑现"},
-		{Intrigue, "老实交代！", "本轮不透露新的顾虑"},
-		{Emotion, "今晚我替你守着。", "尊重过你的回避"},
-		{"", "你想先做什么？", "问眼前的小事就只答小事"},
-	} {
-		scene := Scene{Hesitation: "一直不敢告诉他的事", Interaction: tc.interaction}
-		previous := spokenTurn("我会等你的。", "好。")
-		previous.Stage = StageOpen
-		calls := 0
-		model := ModelFunc(func(_ context.Context, ins, prompt string) (string, error) {
-			calls++
-			for _, want := range []string{tc.direction, "和信任进度无关", "8～35", "20～55", "witnessed Knowledge", "不得补出包装", "先前即兴台词和动作都不能新增道具"} {
-				if !strings.Contains(ins, want) {
-					t.Errorf("%q missing %q", tc.question, want)
+func TestPromptLanguageAndIndependentMood(t *testing.T) {
+	for locale, language := range map[string]string{"": "", "fr": "", "zh-CN": "", "en": "English", "ja": "Japanese", "ko": "Korean"} {
+		var baseline string
+		for _, interaction := range []Interaction{"", Emotion, Intrigue} {
+			scene := Scene{Interaction: interaction, Hesitation: "secret"}
+			previous := spokenTurn("I can wait.", "OK.")
+			previous.Stage = StageOpen
+			model := ModelFunc(func(_ context.Context, ins, _ string) (string, error) {
+				prefix, _, ok := strings.Cut(ins, "Scene JSON: ")
+				if !ok || strings.Count(ins, "\n") >= 10 || !strings.Contains(prefix, "Hesitation") || !strings.Contains(prefix, "…") {
+					t.Fatalf("invalid prompt for %q: %s", locale, ins)
 				}
+				if language == "" {
+					if !strings.Contains(prefix, "简体中文") || strings.Contains(prefix, "first-person") {
+						t.Fatal(prefix)
+					}
+				} else if !strings.Contains(prefix, "first-person reply in "+language) || strings.ContainsFunc(prefix, func(r rune) bool { return unicode.Is(unicode.Han, r) }) {
+					t.Fatal(prefix)
+				}
+				if baseline != "" && prefix != baseline {
+					t.Fatal("interaction changed the acting instructions")
+				}
+				baseline = prefix
+				return `{"mood":"sharp","cue":"","line":"Hey!"}`, nil
+			})
+			got, err := Turn(context.Background(), model, scene, State{Turns: []Exchange{previous}}, Input{Action: Speak, Text: "Wait!"}, locale)
+			if err != nil || got.Turns[1].Stage != StageOpen || got.Turns[1].Mood != MoodSharp {
+				t.Fatalf("%s: %+v %v", locale, got, err)
 			}
-			return `{"mood":"sharp","cue":"","line":"你先管好你自己。"}`, nil
-		})
-		got, err := Turn(context.Background(), model, scene, State{Mode: Acting, Turns: []Exchange{previous}}, Input{Action: Speak, Text: tc.question}, "zh-CN")
-		if err != nil || calls != 1 || len(got.Turns) != 2 {
-			t.Fatalf("calls=%d %v", calls, err)
-		}
-		turn := got.Turns[1]
-		if turn.Stage != StageOpen || turn.Mood != MoodSharp || turn.Cue != "" || turn.Answer != "你先管好你自己。" {
-			t.Fatalf("stage overrode delivery: %+v", turn)
 		}
 	}
 }
 
-func TestCueVariationUsesOnlyConsecutiveAcceptedSpeech(t *testing.T) {
-	for _, tc := range []struct{ first, second, third, kind string }{
-		{"指腹悬在纸角上方", "指尖搭在灯座边上", "手指停在半空", "手部"},
-		{"视线挪向门边", "目光落回纸上", "垂眸不语", "视线"},
-		{"侧身让出位置", "向后退开半步", "低头避了避", "姿态"},
-		{"呼吸慢了下来", "话头顿了半拍", "轻轻叹气", "停顿呼吸"},
-		{"轻轻放下书", "把书推开了", "把书摆正", "物件操作"},
-		{"目光落回纸上", "", "垂眸不语", ""},
-		{"手指停在半空", "目光落回纸上", "垂眸不语", ""},
+func TestTurnOnlyDropsNormalizedCueRepeats(t *testing.T) {
+	a, b := spokenTurn("刚才呢？", "嗯。"), spokenTurn("还有呢？", "没有。")
+	a.Cue, b.Cue = "视线挪向门边", "目光落回纸上"
+	for _, tc := range []struct{ cue, want string }{
+		{"垂眸不语", "垂眸不语"},
+		{"视线，挪向门边。", ""},
+		{"目光落回纸上", ""},
 	} {
-		a, b := spokenTurn("刚才呢？", "嗯。"), spokenTurn("还有吗？", "没有。")
-		a.Cue, b.Cue = tc.first, tc.second
-		unaccepted := spokenTurn("不算这一轮。", "")
-		history := []Exchange{a, unaccepted, b}
-		calls := 0
-		model := ModelFunc(func(_ context.Context, ins, prompt string) (string, error) {
-			calls++
-			if tc.kind != "" && !strings.Contains(ins, "连续用了"+tc.kind) {
-				t.Errorf("missing direction for %s", tc.kind)
-			}
-			if tc.second == "" && strings.Contains(ins, "前两轮") {
-				t.Error("blank did not reset cue streak")
-			}
-			if strings.Contains(prompt, "avoidCueKind") || strings.Contains(prompt, "不算这一轮") {
+		model := ModelFunc(func(_ context.Context, _ string, prompt string) (string, error) {
+			if strings.Contains(prompt, "不算这一轮") {
 				t.Fatal(prompt)
 			}
-			return `{"mood":"calm","cue":"` + tc.third + `","line":"再等一等。"}`, nil
+			return `{"mood":"warm","cue":"` + tc.cue + `","line":"再等一等。"}`, nil
 		})
-		s, err := Turn(context.Background(), model, Scene{}, State{Turns: history}, Input{Action: Speak, Text: "我再等等。"}, "zh-CN")
-		if err != nil || calls != 1 {
-			t.Fatalf("calls=%d %v", calls, err)
-		}
-		got := s.Turns[len(history)]
-		want := tc.third
-		if tc.kind != "" {
-			want = ""
-		}
-		if got.Cue != want || got.Mood != MoodCalm || got.Answer != "再等一等。" {
-			t.Fatalf("unexpected reply %+v, want cue %q", got, want)
+		state := State{Turns: []Exchange{a, spokenTurn("不算这一轮", ""), b}}
+		got, err := Turn(context.Background(), model, Scene{}, state, Input{Action: Speak, Text: "好。"}, "zh-CN")
+		if err != nil || got.Turns[3].Cue != tc.want || got.Turns[3].Mood != MoodWarm || got.Turns[3].Answer != "再等一等。" {
+			t.Fatalf("%+v: %+v %v", tc, got, err)
 		}
 	}
 }

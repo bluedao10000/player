@@ -6,34 +6,56 @@ import os
 from pathlib import Path
 import random
 import subprocess
-import sys
 import tempfile
 import time
 import urllib.request
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path.insert(0, str(HERE.parent / "dialogue"))
-import chat_adapter as adapter
-
 URL = "https://api.deepseek.com/chat/completions"
 OPTIONS = dict(model="deepseek-flash", temperature=0.8, top_p=1, max_tokens=512,
                thinking={"type": "disabled"}, stream=False)
 
 
+def json_bytes(value, *, sort_keys=False):
+    return json.dumps(
+        value, ensure_ascii=False, allow_nan=False, separators=(",", ":"), sort_keys=sort_keys
+    ).encode("utf-8")
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *_args, **_kwargs):
+        return None
+
+
+def token_usage(usage, budget):
+    if not isinstance(usage, dict):
+        raise ValueError("invalid provider token usage")
+    prompt, completion = usage.get("prompt_tokens"), usage.get("completion_tokens")
+    if any(type(count) is not int or not 0 <= count <= 2147483647 for count in (prompt, completion)):
+        raise ValueError("invalid provider token usage")
+    if "total_tokens" in usage and (
+        type(usage["total_tokens"]) is not int or usage["total_tokens"] != prompt + completion
+    ):
+        raise ValueError("inconsistent provider token usage")
+    if completion > budget:
+        raise ValueError("provider exceeded completion budget")
+    return prompt, completion
+
+
 def driver(binary, case, raw=""):
     return json.loads(subprocess.check_output(
-        [binary], input=adapter.json_bytes(dict(case, raw=raw)), timeout=5))
+        [binary], input=json_bytes(dict(case, raw=raw)), timeout=5))
 
 
 def generate(request):
     payload = dict(OPTIONS, messages=[
         {"role": "system", "content": request["system"]},
-        {"role": "user", "content": adapter.json_bytes(request["input"]).decode()}])
-    req = urllib.request.Request(URL, data=adapter.json_bytes(payload), headers={
+        {"role": "user", "content": json_bytes(request["input"]).decode()}])
+    req = urllib.request.Request(URL, data=json_bytes(payload), headers={
         "Authorization": "Bearer " + os.environ["DEEPSEEK_API_KEY"],
         "Content-Type": "application/json"})
-    client = urllib.request.build_opener(urllib.request.ProxyHandler({}), adapter.NoRedirect())
+    client = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
     start = time.monotonic()
     with client.open(req, timeout=35) as response:
         data = json.load(response)
@@ -42,7 +64,7 @@ def generate(request):
     choice = data["choices"][0]
     if choice["finish_reason"] != "stop" or not choice["message"]["content"].strip():
         raise ValueError("incomplete generation")
-    inp, out = adapter.token_usage(data["usage"], OPTIONS["max_tokens"])
+    inp, out = token_usage(data["usage"], OPTIONS["max_tokens"])
     return dict(raw=choice["message"]["content"], fingerprint=data.get("system_fingerprint"),
                 ms=round(1000*(time.monotonic()-start)), tokens=[inp, out])
 
@@ -58,7 +80,7 @@ def prepare(tmp, base):
 
 
 def digest(request):
-    return hashlib.sha256(adapter.json_bytes(request)).hexdigest()
+    return hashlib.sha256(json_bytes(request)).hexdigest()
 
 
 def verify(directory, meta, pairs, tmp):
@@ -90,10 +112,14 @@ def run(args, tmp):
     for key, scene, _, history, reader in data["cases"]:
         case = dict(scene=data["scenes"][scene], history=history, reader=reader)
         requests = {name: driver(tmp/name, case) for name in ("base", "new")}
-        if requests["base"]["input"] != requests["new"]["input"]:
+        # Legacy prompts added derived agreement indices to the same dialogue.
+        # Compare the underlying history without changing either captured request.
+        baseline = requests["base"]["input"].copy()
+        baseline.pop("Agreements", None)
+        if baseline != requests["new"]["input"]:
             raise ValueError("unmatched model input: "+key)
         pairs.append((key, case, requests))
-    print(len(pairs), "matched inputs", flush=True)
+    print(len(pairs), "matched dialogue histories", flush=True)
     meta = dict(base=revision, options=OPTIONS, samples=args.samples,
                 fixture_sha256=hashlib.sha256(fixture).hexdigest())
     if args.verify:
@@ -103,7 +129,7 @@ def run(args, tmp):
     if not args.output or not os.environ.get("DEEPSEEK_API_KEY") or args.samples < 2:
         raise SystemExit("require --output, DEEPSEEK_API_KEY and >=2 samples")
     args.output.mkdir(mode=0o700)
-    (args.output/"config.json").write_bytes(adapter.json_bytes(meta))
+    (args.output/"config.json").write_bytes(json_bytes(meta))
     rng = random.Random(71)
     failures = 0
     with (args.output/"raw.jsonl").open("x") as raw, (args.output/"blind.jsonl").open("x") as blind:
@@ -119,8 +145,7 @@ def run(args, tmp):
                         row.update(generate(request))
                         reply = driver(tmp/name, case, row["raw"])
                         row.update(answer=reply["answer"], cue=reply.get("cue", ""))
-                    except (OSError, KeyError, ValueError, subprocess.SubprocessError,
-                            adapter.AdapterError) as exc:
+                    except (OSError, KeyError, ValueError, subprocess.SubprocessError) as exc:
                         row["error"] = type(exc).__name__
                         failures += 1
                     print(json.dumps(row, ensure_ascii=False), file=raw, flush=True)

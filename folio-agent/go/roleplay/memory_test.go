@@ -96,9 +96,11 @@ func TestRecentCuesUseThreeTurnsInsteadOfThreeNonemptyActions(t *testing.T) {
 		turn.Cue, turn.Mood = cue, MoodGuarded
 		turns = append(turns, turn)
 	}
+	turns[0].Answer = "这就是我们的暗号。"
+	turns = append(turns, spokenTurn("没收到回复。", ""))
 	got := conversationForModel(turns, "是吗？")
 	if !slices.Equal(got.RecentCues, []string{"抬起手腕", "目光停在窗边"}) ||
-		got.Dialogue[0].Cue != "" || got.Dialogue[0].Mood != "" || got.Dialogue[1].Mood != MoodGuarded {
+		got.Dialogue[0].Answer != turns[0].Answer || got.Dialogue[0].Cue != "" || got.Dialogue[0].Mood != "" || got.Dialogue[1].Mood != MoodGuarded {
 		t.Fatalf("unexpected performance history: %+v", got)
 	}
 	r, err := parseReply(`{"mood":"warm","cue":"目光，停在窗边。","line":"嗯。"}`, nil, got.RecentCues)

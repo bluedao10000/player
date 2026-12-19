@@ -76,19 +76,3 @@ func trustStage(scene Scene, turns []Exchange, question string) TrustStage {
 	}
 	return stage
 }
-
-// Opening up permits disclosure. Whether this particular exchange warrants
-// it still depends on the reader's contribution and the character's judgment.
-func openDirection(scene Scene, question string) string {
-	if !effectiveSpeech(scene, question) {
-		return "本轮不透露新的顾虑，保持已有的信任，自然回应眼前这一句。"
-	}
-	direction := "Hesitation 仅供判断，不是本轮要说的内容。信任可以只表现为一个决定、请求、条件或改口。问眼前的小事就只答小事。只有本轮确实触及顾虑时，才可按性格透露一点，最多一个新事实。已经说过的不再解释，不宣告自己终于愿意坦白。"
-	switch scene.Interaction {
-	case Intrigue:
-		direction += "博弈中，只有对方给出可用的新事实、实际承担风险或兑现承诺，才可作相应让步。口头提议不算兑现，能谈条件就先谈条件。"
-	case Emotion:
-		direction += "只有对方接住此前的情绪、尊重过你的回避或给予具体陪伴，才可分享相应心事。泛泛邀请或猜中一句不够。"
-	}
-	return direction
-}

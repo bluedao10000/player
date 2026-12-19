@@ -47,7 +47,7 @@ type mediaReplayPublication struct {
 func TestMediaReplay(t *testing.T) {
 	casesPath := os.Getenv("COMPANION_MEDIA_REPLAY_CASES")
 	if casesPath == "" {
-		t.Skip("run evals/companion/media_replay.py --all")
+		t.Skip("set COMPANION_MEDIA_REPLAY_CASES and supply the baseline test overlay")
 	}
 	if replayBaseline == nil {
 		t.Fatal("expected the 491bf1e baseline source in the Go test overlay")
