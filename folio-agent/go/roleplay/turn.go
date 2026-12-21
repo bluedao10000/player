@@ -93,6 +93,10 @@ func (in Input) Intent() Action {
 }
 
 func Turn(ctx context.Context, model Model, scene Scene, state State, input Input, locale string) (State, error) {
+	return TurnWithVerifier(ctx, model, scene, state, input, locale, nil)
+}
+
+func TurnWithVerifier(ctx context.Context, model Model, scene Scene, state State, input Input, locale string, verifier ReplyVerifier) (State, error) {
 	input.Text = strings.TrimSpace(input.Text)
 	if err := input.Validate(); err != nil {
 		return state, err
@@ -109,7 +113,7 @@ func Turn(ctx context.Context, model Model, scene Scene, state State, input Inpu
 			return state, errors.New("roleplay model unavailable")
 		}
 		var err error
-		next, err = generate(ctx, model, scene, state.Turns, next)
+		next, err = generate(ctx, model, scene, state.Turns, next, verifier)
 		if err != nil {
 			return state, err
 		}
@@ -117,7 +121,7 @@ func Turn(ctx context.Context, model Model, scene Scene, state State, input Inpu
 	return State{Mode: next.Mode, Turns: append(state.Turns, next)}, nil
 }
 
-func generate(ctx context.Context, model Model, scene Scene, turns []Exchange, next Exchange) (Exchange, error) {
+func generate(ctx context.Context, model Model, scene Scene, turns []Exchange, next Exchange, verifier ReplyVerifier) (Exchange, error) {
 	next.Stage = trustStage(scene, turns, next.Text)
 	locale := next.Locale
 	if spokenLanguage(locale) == "" {
@@ -229,6 +233,9 @@ Return only one compact single-line JSON object with exact keys mood, cue and li
 		return Exchange{}, err
 	}
 	next.Mode, next.Answer, next.Mood, next.Cue = Acting, r.Line, r.Mood, r.Cue
+	if err := verifyReply(ctx, verifier, VerifyInput{Scene: scene, Dialogue: turns, Reader: next.Input, Reply: next}); err != nil {
+		return Exchange{}, err
+	}
 	return next, nil
 }
 
@@ -252,6 +259,10 @@ func (s State) RerollTarget() string {
 }
 
 func RerollReply(ctx context.Context, model Model, scene Scene, state State, targetID, operationID string) (State, error) {
+	return RerollReplyWithVerifier(ctx, model, scene, state, targetID, operationID, nil)
+}
+
+func RerollReplyWithVerifier(ctx context.Context, model Model, scene Scene, state State, targetID, operationID string, verifier ReplyVerifier) (State, error) {
 	if targetID == "" || operationID == "" || state.RerollTarget() != targetID {
 		return state, ErrRerollUnavailable
 	}
@@ -272,7 +283,7 @@ func RerollReply(ctx context.Context, model Model, scene Scene, state State, tar
 	alternate := ModelFunc(func(ctx context.Context, instructions, prompt string) (string, error) {
 		return model.Roleplay(ctx, instructions+"\n"+guidance, prompt)
 	})
-	replacement, err := generate(ctx, alternate, scene, state.Turns[:last], original)
+	replacement, err := generate(ctx, alternate, scene, state.Turns[:last], original, verifier)
 	if err != nil {
 		return state, err
 	}
