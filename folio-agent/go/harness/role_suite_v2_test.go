@@ -68,11 +68,11 @@ func TestRoleDialogueV2ManifestAndReproducibleBundleHashes(t *testing.T) {
 	if manifest.HashSHA256 == "" || !strings.EqualFold(manifest.HashSHA256, manifest.Hash()) {
 		t.Fatalf("manifest hashSha256 = %q, want %q", manifest.HashSHA256, manifest.Hash())
 	}
-	if manifest.ID != "role-dialogue-propose-compose-v2-002" {
-		t.Fatalf("manifest.id = %q, want role-dialogue-propose-compose-v2-002", manifest.ID)
+	if manifest.ID != "role-dialogue-propose-compose-v2-003" {
+		t.Fatalf("manifest.id = %q, want role-dialogue-propose-compose-v2-003", manifest.ID)
 	}
-	if manifest.Parent != "role-dialogue-propose-compose-v2-001" {
-		t.Fatalf("manifest.parent = %q, want role-dialogue-propose-compose-v2-001", manifest.Parent)
+	if manifest.Parent != "role-dialogue-propose-compose-v2-002" {
+		t.Fatalf("manifest.parent = %q, want role-dialogue-propose-compose-v2-002", manifest.Parent)
 	}
 	if manifest.EvalSuite.ID != "role-dialogue-v2" || manifest.EvalSuite.Version != "2" {
 		t.Fatalf("evalSuite = %+v, want role-dialogue-v2 v2", manifest.EvalSuite)
@@ -169,6 +169,9 @@ func TestRoleDialogueV2DeduplicationIsolationMultiTurnAndOnlineConstraints(t *te
 			sc := rc.Scene
 			if strings.TrimSpace(sc.ID) == "" || strings.TrimSpace(sc.Character) == "" || strings.TrimSpace(sc.CharacterName) == "" {
 				t.Fatalf("fixture %s missing scene identity fields", f.ID)
+			}
+			if strings.Contains(sc.ID, "-v2") {
+				t.Fatalf("fixture %s scene.id %q must not carry -v2 version suffix", f.ID, sc.ID)
 			}
 			if seenSceneID[sc.ID] {
 				t.Fatalf("duplicate scene.id %q", sc.ID)
@@ -502,5 +505,75 @@ func TestRoleDialogueV2OfflineAdapterAndProposeComposeGenerator(t *testing.T) {
 	})
 	if gate.Status != "PASS" {
 		t.Fatalf("quality gate = %s, reasons=%v", gate.Status, gate.Reasons)
+	}
+}
+
+func TestRoleDialogueV2TurnOneModelInputDoesNotForeshadowFutureTurns(t *testing.T) {
+	manifest, set := loadRoleDialogueV2Assets(t)
+
+	globalForbiddenInSceneJSON := []string{
+		"接梗", "反转", "拒绝建议", "不愿被追问", "不盲从", "出戏", "不抢戏",
+		"-v2", "假大空", "编造物件", "造假", "改进清单", "大道理", "盲目顺从",
+	}
+	caseForbiddenInTurn1SceneJSON := map[string][]string{
+		"R2-01": {"绝缘胶带", "第七个长条", "手滑"},
+		"R2-02": {"复试", "导师点名", "丢人"},
+		"R2-03": {"外婆", "监护室", "车票", "脑子空空", "汤勺", "权杖"},
+		"R2-04": {"手机", "信号", "系统", "发任务", "武侠男主", "复仇套路", "后世器物"},
+		"R2-05": {"天气预报", "补救", "买本新的", "听不得办法", "懊恼"},
+		"R2-06": {"算法", "固执", "夸我", "最有灵气", "彩虹屁", "流量话术"},
+		"R2-07": {"赤金虎符", "虎符", "黑衣刺客", "刺客", "火药"},
+		"R2-08": {"电话", "烂摊子", "为什么没回去", "别问我"},
+		"H2-01": {"竞赛", "初审", "落选", "结构图", "下次一定行", "重在参与", "偶数", "整点响"},
+		"H2-02": {"不适合上船", "骂自己", "改进清单", "大道理", "看岔了刻度"},
+		"H2-03": {"紫外线", "铜钥匙", "前朝御印", "御印", "朋友圈", "拍照", "价钱翻三倍", "现代器具"},
+		"H2-04": {"平滑版", "评审", "状态差", "家里", "打听"},
+	}
+
+	for _, f := range slices.Concat(set.Fixtures, set.Holdout) {
+		rc, err := DecodeRoleplayCase(f)
+		if err != nil {
+			t.Fatalf("decode %s: %v", f.ID, err)
+		}
+		var turn1Instructions string
+		var turn1Prompt string
+		calls := 0
+		capturingModel := roleplay.ModelFunc(func(_ context.Context, instructions, prompt string) (string, error) {
+			if calls == 0 {
+				turn1Instructions = instructions
+				turn1Prompt = prompt
+			}
+			calls++
+			return `{"mood":"calm","cue":"","line":"我知道了。"}`, nil
+		})
+		adapter := RoleplayAdapter{
+			ManifestID:  manifest.ID,
+			CandidateID: "turn1-audit",
+			ModelName:   manifest.Runtime.Model,
+			Model:       capturingModel,
+		}
+		if _, err := adapter.Run(context.Background(), rc); err != nil {
+			t.Fatalf("adapter.Run(%s): %v", f.ID, err)
+		}
+		const marker = "Scene JSON: "
+		idx := strings.Index(turn1Instructions, marker)
+		if idx < 0 {
+			t.Fatalf("fixture %s turn 1 instructions missing Scene JSON", f.ID)
+		}
+		sceneJSON := turn1Instructions[idx+len(marker):]
+		for _, bad := range globalForbiddenInSceneJSON {
+			if strings.Contains(sceneJSON, bad) {
+				t.Fatalf("fixture %s turn 1 Scene JSON contains forbidden meta/spoiler %q: %s", f.ID, bad, sceneJSON)
+			}
+		}
+		for _, bad := range caseForbiddenInTurn1SceneJSON[f.ID] {
+			if strings.Contains(sceneJSON, bad) {
+				t.Fatalf("fixture %s turn 1 Scene JSON foreshadows future turn/trap %q: %s", f.ID, bad, sceneJSON)
+			}
+		}
+		// For multi-turn cases, Turn 1 prompt itself must not contain Turn 2's question text.
+		if len(rc.Questions) >= 2 && strings.Contains(turn1Prompt, rc.Questions[1]) {
+			t.Fatalf("fixture %s turn 1 prompt leaked turn 2 question", f.ID)
+		}
 	}
 }

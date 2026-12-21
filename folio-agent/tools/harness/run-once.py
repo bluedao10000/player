@@ -27,7 +27,14 @@ def suite_files(family, role_suite="v2"):
 
 def evaluator_env(role_suite="v2"):
     key_name = os.environ["HARNESS_PROVIDER_KEY_NAME"]
-    keys = {key_name, "CONTENT_AI_MODEL", "CONTENT_AI_PROVIDER", "CONTENT_AI_BASE_URL"}
+    keys = {
+        key_name,
+        "CONTENT_AI_MODEL",
+        "CONTENT_AI_PROVIDER",
+        "CONTENT_AI_BASE_URL",
+        "CONTENT_AI_ENABLE_THINKING",
+        "CONTENT_AI_STREAM_TIMEOUT_SECONDS",
+    }
     source = Path(os.environ["CREDENTIALS_DIRECTORY"]) / "provider.env"
     fields = {}
     for line in source.read_text().splitlines():
@@ -65,12 +72,24 @@ def evaluator_env(role_suite="v2"):
         env["FOLIO_HARNESS_STAGING_TIMEOUT_SECONDS"] = str(int(raw_timeout))
 
     if (provider.strip().lower() == "qianwen-token-plan"
-            and model.strip().lower() == "qwen3.8-flash"
             and api_style.lower() == "chat_completions"):
         if "FOLIO_HARNESS_STAGING_ENABLE_THINKING" not in env:
-            env["FOLIO_HARNESS_STAGING_ENABLE_THINKING"] = "false"
+            prov_thinking = fields.get("CONTENT_AI_ENABLE_THINKING", "").strip().lower()
+            if prov_thinking:
+                if prov_thinking not in ("true", "false", "auto"):
+                    raise SystemExit("Invalid CONTENT_AI_ENABLE_THINKING in provider.env. Expected true, false, or auto.")
+                env["FOLIO_HARNESS_STAGING_ENABLE_THINKING"] = prov_thinking
+            elif model.strip().lower() == "qwen3.8-flash":
+                env["FOLIO_HARNESS_STAGING_ENABLE_THINKING"] = "false"
+
         if "FOLIO_HARNESS_STAGING_TIMEOUT_SECONDS" not in env:
-            env["FOLIO_HARNESS_STAGING_TIMEOUT_SECONDS"] = "75"
+            prov_timeout = fields.get("CONTENT_AI_STREAM_TIMEOUT_SECONDS", "").strip()
+            if prov_timeout:
+                if not prov_timeout.isdigit() or not (5 <= int(prov_timeout) <= 120):
+                    raise SystemExit("Invalid CONTENT_AI_STREAM_TIMEOUT_SECONDS in provider.env. Expected integer in 5..120.")
+                env["FOLIO_HARNESS_STAGING_TIMEOUT_SECONDS"] = str(int(prov_timeout))
+            elif model.strip().lower() == "qwen3.8-flash":
+                env["FOLIO_HARNESS_STAGING_TIMEOUT_SECONDS"] = "75"
 
     return env
 

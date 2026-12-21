@@ -26,15 +26,27 @@ class RunOnceTests(unittest.TestCase):
         os.environ.clear()
         os.environ.update(self.orig_env)
 
-    def _setup_provider(self, tmpdir, *, provider, model, api_style, base_url="https://dashscope.example/v1"):
+    def _setup_provider(
+        self,
+        tmpdir,
+        *,
+        provider,
+        model,
+        api_style,
+        base_url="https://dashscope.example/v1",
+        extra_provider_lines=(),
+    ):
         creds = Path(tmpdir) / "creds"
         creds.mkdir(exist_ok=True)
-        (creds / "provider.env").write_text(
-            f'CONTENT_AI_PROVIDER="{provider}"\n'
-            f'CONTENT_AI_MODEL="{model}"\n'
-            f'CONTENT_AI_BASE_URL="{base_url}"\n'
-            f'TEST_API_KEY="dummy-secret-token"\n'
-        )
+        lines = [
+            f'CONTENT_AI_PROVIDER="{provider}"',
+            f'CONTENT_AI_MODEL="{model}"',
+            f'CONTENT_AI_BASE_URL="{base_url}"',
+            'TEST_API_KEY="dummy-secret-token"',
+            'UNRELATED_DB_SECRET="never-forward-me"',
+            *extra_provider_lines,
+        ]
+        (creds / "provider.env").write_text("\n".join(lines) + "\n")
         runs = Path(tmpdir) / "runs"
         runs.mkdir(exist_ok=True)
         os.environ.clear()
@@ -144,6 +156,74 @@ class RunOnceTests(unittest.TestCase):
             os.environ["FOLIO_HARNESS_STAGING_TIMEOUT_SECONDS"] = "0"
             with self.assertRaises(SystemExit):
                 self.mod.evaluator_env()
+
+    def test_provider_env_precedence_and_no_secret_forwarding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self._setup_provider(
+                tmp,
+                provider="qianwen-token-plan",
+                model="qwen3.8-flash",
+                api_style="chat_completions",
+                extra_provider_lines=(
+                    'CONTENT_AI_ENABLE_THINKING="true"',
+                    'CONTENT_AI_STREAM_TIMEOUT_SECONDS="60"',
+                ),
+            )
+            env = self.mod.evaluator_env()
+            self.assertEqual(env["FOLIO_HARNESS_STAGING_ENABLE_THINKING"], "true")
+            self.assertEqual(env["FOLIO_HARNESS_STAGING_TIMEOUT_SECONDS"], "60")
+            self.assertNotIn("UNRELATED_DB_SECRET", env)
+            self.assertNotIn("CONTENT_AI_ENABLE_THINKING", env)
+            self.assertNotIn("CONTENT_AI_STREAM_TIMEOUT_SECONDS", env)
+
+            # Explicit staging env overrides provider.env.
+            os.environ["FOLIO_HARNESS_STAGING_ENABLE_THINKING"] = "false"
+            os.environ["FOLIO_HARNESS_STAGING_TIMEOUT_SECONDS"] = "95"
+            env = self.mod.evaluator_env()
+            self.assertEqual(env["FOLIO_HARNESS_STAGING_ENABLE_THINKING"], "false")
+            self.assertEqual(env["FOLIO_HARNESS_STAGING_TIMEOUT_SECONDS"], "95")
+
+    def test_provider_env_timeout_range_enforced_5_to_120(self):
+        for bad in ("4", "121", "abc"):
+            with tempfile.TemporaryDirectory() as tmp:
+                self._setup_provider(
+                    tmp,
+                    provider="qianwen-token-plan",
+                    model="qwen3.8-flash",
+                    api_style="chat_completions",
+                    extra_provider_lines=(f'CONTENT_AI_STREAM_TIMEOUT_SECONDS="{bad}"',),
+                )
+                with self.assertRaises(SystemExit):
+                    self.mod.evaluator_env()
+
+        for good in ("5", "120"):
+            with tempfile.TemporaryDirectory() as tmp:
+                self._setup_provider(
+                    tmp,
+                    provider="qianwen-token-plan",
+                    model="qwen3.8-flash",
+                    api_style="chat_completions",
+                    extra_provider_lines=(f'CONTENT_AI_STREAM_TIMEOUT_SECONDS="{good}"',),
+                )
+                env = self.mod.evaluator_env()
+                self.assertEqual(env["FOLIO_HARNESS_STAGING_TIMEOUT_SECONDS"], good)
+
+    def test_other_provider_ignores_provider_env_thinking_and_timeout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self._setup_provider(
+                tmp,
+                provider="openai-compatible",
+                model="gpt-5-mini",
+                api_style="chat_completions",
+                extra_provider_lines=(
+                    'CONTENT_AI_ENABLE_THINKING="false"',
+                    'CONTENT_AI_STREAM_TIMEOUT_SECONDS="75"',
+                ),
+            )
+            env = self.mod.evaluator_env()
+            self.assertNotIn("FOLIO_HARNESS_STAGING_ENABLE_THINKING", env)
+            self.assertNotIn("FOLIO_HARNESS_STAGING_TIMEOUT_SECONDS", env)
+            self.assertNotIn("UNRELATED_DB_SECRET", env)
 
     def test_evaluate_sh_syntax_is_valid(self):
         proc = subprocess.run(
