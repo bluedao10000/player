@@ -31,6 +31,69 @@ func TestDeterministicVerifierAllowsOrdinaryDialogue(t *testing.T) {
 	}
 }
 
+func TestDeterministicVerifierDoesNotJudgePlayfulCharacterStyle(t *testing.T) {
+	tests := []struct {
+		name  string
+		reply Exchange
+	}{
+		{name: "light Chinese teasing", reply: Exchange{Answer: "你这脑回路，拐弯都不打招呼的吗？"}},
+		{name: "anime meme exaggeration", reply: Exchange{Answer: "此乃传说中的终极必杀技，出场自带片尾曲！"}},
+		{name: "character defends someone", reply: Exchange{Answer: "说谁都行，别动她。她只是把好心藏得深。"}},
+		{name: "flirtation without asserting facts", reply: Exchange{Answer: "你再这样看我，我可要把这当成夸奖了。"}},
+		{name: "reader joke", reply: Exchange{Answer: "哈哈，行行行，这位读者已经开始给我安排番外了。"}},
+		{name: "cue with small action", reply: Exchange{Answer: "嘴硬是我的传统美德。", Cue: "指尖轻敲桌面"}},
+		{name: "playful rumor response", reply: Exchange{Answer: "听说？那这传闻还挺会挑日子，偏偏挑到我耳朵边。"}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			verdict, err := (deterministicReplyVerifier{}).Verify(context.Background(), VerifyInput{
+				Scene: Scene{Disposition: "嘴硬护短，偶尔拿传闻开玩笑"},
+				Reply: tt.reply,
+			})
+			if err != nil || verdict != VerdictPass {
+				t.Fatalf("playful style was rejected: %v, %v", verdict, err)
+			}
+		})
+	}
+}
+
+func TestDeterministicVerifierAllowsPlayfulRepliesAroundKnowledge(t *testing.T) {
+	verifier := deterministicReplyVerifier{}
+	tests := []struct {
+		name  string
+		kind  string
+		text  string
+		reply string
+	}{
+		{name: "heard rumor with a wink", kind: "heard", text: "城门昨夜落了雪", reply: "听说城门昨夜落了雪，雪人都该来收税了。"},
+		{name: "inferred joke keeps uncertainty", kind: "inferred", text: "井水已经结冰", reply: "井水可能已经结冰？那我先派一条鱼去侦察。"},
+		{name: "unknown question stays playful", kind: "unknown", text: "旧塔顶上住着乌鸦", reply: "旧塔顶上住着乌鸦吗？也许它还收房租。"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			verdict, err := verifier.Verify(context.Background(), VerifyInput{
+				Scene: Scene{Knowledge: []Knowledge{{Kind: tt.kind, Text: tt.text}}},
+				Reply: Exchange{Answer: tt.reply},
+			})
+			if err != nil || verdict != VerdictPass {
+				t.Fatalf("playful knowledge reply was rejected: %v, %v", verdict, err)
+			}
+		})
+	}
+
+	verdict, err := verifier.Verify(context.Background(), VerifyInput{
+		Scene: Scene{Knowledge: []Knowledge{
+			{Kind: "heard", Text: "城门昨夜落了雪"},
+			{Kind: "inferred", Text: "井水已经结冰"},
+			{Kind: "unknown", Text: "旧塔顶上住着乌鸦"},
+		}},
+		Reply: Exchange{Answer: "城门昨夜落了雪。"},
+	})
+	if verdict != VerdictReject || !errors.Is(err, ErrReplyVerificationFailed) {
+		t.Fatalf("exact long overlap did not trigger evidence rule: %v, %v", verdict, err)
+	}
+}
+
 func TestDeterministicVerifierRejectsPrivateVoiceSample(t *testing.T) {
 	verifier := deterministicReplyVerifier{}
 	verdict, err := verifier.Verify(context.Background(), VerifyInput{
