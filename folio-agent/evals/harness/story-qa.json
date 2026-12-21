@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "folio-harness-fixtures/v1",
+  "id": "story-qa-v1",
+  "taskFamily": "story-qa",
+  "fixtures": [
+    {
+      "id": "S1",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "cowboy-bebop-tv",
+        "title": "星际牛仔",
+        "edition": "1998 TV",
+        "chapter": "ballad-of-fallen-angels",
+        "question": "教堂场景前有哪些伏笔？",
+        "cards": [
+          {
+            "id": "episode-1",
+            "text": "血案背后有更深的算计。"
+          }
+        ]
+      },
+      "hashSha256": "77115a39d27e4eca24f9d39d9a63b40516f79ec3fb11b5fb4ec1c3749aae27b7"
+    }
+  ],
+  "holdout": [
+    {
+      "id": "SH1",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "cowboy-bebop-tv",
+        "title": "星际牛仔",
+        "edition": "1998 TV",
+        "chapter": "ballad-of-fallen-angels",
+        "question": "这部作品的整体风格有什么特点？",
+        "cards": [
+          {
+            "id": "episode-2",
+            "text": "两人都无法从对方那里得到完整答案。"
+          }
+        ]
+      },
+      "hashSha256": "2a377516c0d7b5696ab435afd8198b1da3b1b8dfd04bccbe4f60dfbda2a21a53"
+    }
+  ]
+}

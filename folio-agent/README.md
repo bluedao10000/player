@@ -24,6 +24,17 @@ sh tools/release-go.sh ../folio-player/apps/api/third_party/folio-agent
 
 [离线评测](evals/README.md)可检查角色对话和固定证据下的问答请求。
 
+## FolioHarness 离线优化基线
+
+`evals/harness/` 保存 role-dialogue 和 story-qa 的 manifest、固定 fixture 与 holdout。
+`go/harness` 提供复用 `Turn` 和 `Orchestrator` 的离线 adapter、统一 trace 以及最小 A/B
+runner。adapter 默认禁止网络工具和生产状态写入，候选只能携带 prompt/strategy 配置。
+
+```sh
+go -C go test ./harness
+go -C go test ./harness -run 'TestEvaluateAB'
+```
+
 ## 按需启动设定卡制图服务
 
 Knowledge 的 `knowledge companion-media step` 使用此服务提交图片任务并确认用量。

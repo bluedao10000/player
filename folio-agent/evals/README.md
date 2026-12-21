@@ -11,3 +11,19 @@ go -C go run ../evals/reader-quality/capture.go < evals/reader-quality/cases.jso
 从标准输入读取含 scene 和 questions 的 JSON。适配器接收 system 与 input，返回包含 id、model 和 text 的 JSON。
 
 [角色陪聊评测](companionship/README.md)提供固定历史和连续对话用例，默认离线运行。
+
+## FolioHarness 离线递归优化基线
+
+`harness/` 固定两类任务的 manifest、训练 fixture 和 holdout fixture。Go 包
+`folio.local/agent/harness` 提供 `RoleplayAdapter` 与 `StoryAdapter`，复用线上领域
+执行器的注入接口，记录统一 `folio-trace/v1`。adapter 默认禁止网络工具和生产状态写入。
+
+```sh
+go -C go test -count=1 ./harness
+go -C go vet ./...
+```
+
+角色质量字段包含声线、情绪、共情和角色一致性。语义分数由离线 `MetricsHook` 或盲评器
+提供，默认不会伪造通过分数。剧情问答同时记录 evidence、citation safety、parser binding
+和 follow-up。候选只能携带 prompt/strategy 配置，不能修改 verifier、评测器、fixture、
+线上状态或工具出口。

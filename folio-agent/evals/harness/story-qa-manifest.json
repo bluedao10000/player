@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "folio-harness/v1",
+  "id": "story-qa-baseline-001",
+  "parent": "story-qa-baseline-000",
+  "taskFamily": "story-qa",
+  "promptBundle": {
+    "id": "exploration-main",
+    "version": "1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "policyBundle": {
+    "id": "offline-policy",
+    "version": "1",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "runtime": {
+    "language": "go",
+    "version": "1.25",
+    "model": "offline-adapter",
+    "offline": true
+  },
+  "evalSuite": {
+    "id": "story-qa-v1",
+    "version": "1"
+  },
+  "seed": 7,
+  "holdout": {
+    "fixtureSet": "story-qa-v1",
+    "ids": [
+      "SH1"
+    ]
+  },
+  "budget": {
+    "maxCases": 20,
+    "maxTokens": 10000,
+    "timeoutSeconds": 180
+  },
+  "candidate": {
+    "promptVersion": "exploration-main",
+    "strategy": "candidate-v1"
+  },
+  "hashSha256": "ccacbfd576e61003219e124f99ae4cdbc6942ded55b2a5529bd131305a40de8b"
+}
