@@ -128,6 +128,7 @@ type TraceMetrics struct {
 	Emotion              float64 `json:"emotion,omitempty"`
 	Empathy              float64 `json:"empathy,omitempty"`
 	CharacterConsistency float64 `json:"characterConsistency,omitempty"`
+	Liveliness           float64 `json:"liveliness,omitempty"`
 	Evidence             float64 `json:"evidence,omitempty"`
 	CitationSafety       float64 `json:"citationSafety,omitempty"`
 }

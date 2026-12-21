@@ -12,7 +12,7 @@ sudo systemctl start folio-harness-eval@story-qa.service
 sudo journalctl -u 'folio-harness-eval@*.service' -n 30 --no-pager
 ```
 
-任务先从训练集生成和选择候选，再让同一真实模型分别运行基线和候选，包含固定留出集。角色盲评另发一次模型请求，分别看声线、情绪、共情和人设一致性。剧情问答当前只计证据与引用安全。每类只有一条训练用例和一条留出用例，适合小流量验证。
+任务先从训练集生成和选择候选，再让同一真实模型分别运行基线和候选，包含固定留出集。角色对话默认使用 v2 套件（`propose-compose-role-dialogue-v2-manifest.json` + `role-dialogue-v2.json`，8 条训练 + 4 条完全独立留出，含真多轮与有效前情），角色盲评另发一次模型请求，综合声线、情绪、共情、人设一致性与鲜活度（`liveliness`）五维；需要对比时可通过 `--role-suite v1` 或环境变量 `FOLIO_HARNESS_ROLE_SUITE_VERSION=v1` 切回 v1。剧情问答仍使用原文件（`propose-compose-story-qa-manifest.json` + `story-qa.json`），当前只计证据与引用安全。单次任务有界执行（`propose_compose` 30s、`staging_eval` 480s，总时长严格低于主机 540s 上限），失败不自动重试以避免额外模型花费。
 
 任务执行成功表示完成评测并同步。是否放量以 Ops 记录为准。新记录必须通过质量和 staging 两道门，候选优于基线、留出集无退步，且当前处于基线，才会按会话自动开启 5%。已有灰度不会被新记录替换。重复导入同一 run 不会再次放量。扩大比例和主动回滚通过 Ops 操作。
 
@@ -28,7 +28,7 @@ sudo jq '{expiresAt,releases:[.releases[]|{taskFamily,runId,model,canaryPercent}
 
 ## 部署依赖
 
-- `/etc/player-gz/exploration-api.env` 管理当前模型及密钥。评测单元通过 systemd 的 `LoadCredential` 读取，`/etc/folio-harness/runner.env` 只存供应商名、密钥变量名、接口地址和协议。切换供应商时需保持绑定一致。凭证只传给评测子进程。
-- 评测发布目录包含 `propose_compose`、`staging_eval`、`render`、`evaluate.sh`、`run-once.py` 和两类 manifest 与 fixture。`control/harness.env` 指定 Ops 控制镜像、数据库环境文件路径、网络、API 容器和数据目录。控制器来自 folio-ops 的 `scripts/harness-control.ts` 与 `scripts/harness-sync.sh`。
+- `/etc/player-gz/exploration-api.env` 管理当前模型及密钥。评测单元通过 systemd 的 `LoadCredential` 读取，`/etc/folio-harness/runner.env` 只存供应商名、密钥变量名、接口地址和协议，并可选配置 `FOLIO_HARNESS_STAGING_ENABLE_THINKING=true|false|auto`、`FOLIO_HARNESS_STAGING_TIMEOUT_SECONDS`（正整数）和 `FOLIO_HARNESS_ROLE_SUITE_VERSION=v2|v1`。当未显式配置且绑定为 `qianwen-token-plan` + `qwen3.8-flash` + `chat_completions` 时，`run-once.py` 自动向评测子进程注入 `FOLIO_HARNESS_STAGING_ENABLE_THINKING=false` 和 `FOLIO_HARNESS_STAGING_TIMEOUT_SECONDS=75` 对齐线上，不影响其他厂商或模型。切换供应商时需保持绑定一致。凭证只传给评测子进程。
+- 评测发布目录包含 `propose_compose`、`staging_eval`、`render`、`evaluate.sh`、`run-once.py` 以及两类 manifest 与 fixture（角色对话默认需部署 `propose-compose-role-dialogue-v2-manifest.json` 与 `role-dialogue-v2.json`，如需 `--role-suite v1` 同步保留 v1 文件；`--check` 会按对应版本做预检）。`control/harness.env` 指定 Ops 控制镜像、数据库环境文件路径、网络、API 容器和数据目录。控制器来自 folio-ops 的 `scripts/harness-control.ts` 与 `scripts/harness-sync.sh`。
 - `/var/lib/folio-harness/runs` 仅允许主机受信任务写入。只有通过校验的本地记录以及对应的提示词文件才可生效。Ops 导入记录本身不产生提示词文件。
 - 更新广州 API 时，在 `/etc/player-gz/runtime.yaml` 保留环境变量 `FOLIO_HARNESS_RELEASE_FILE=/run/folio-harness/release.json` 和只读目录挂载 `/var/lib/folio-harness/runtime:/run/folio-harness:ro`。必须挂载目录才能跟随原子替换。若文件缺失、过期、配置无效或模型不一致，Reader 使用基线。

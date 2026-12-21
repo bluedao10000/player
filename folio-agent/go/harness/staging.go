@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"net/http"
 	"net/url"
 	"slices"
@@ -67,12 +68,13 @@ func (f StagingProviderFunc) Complete(ctx context.Context, req StagingCompletion
 // for staging evaluation. APIKey is excluded from JSON serialization and never
 // emitted into artifacts or logs.
 type StagingGatewayConfig struct {
-	BaseURL    string        `json:"baseUrl"`
-	APIKey     string        `json:"-"`
-	Model      string        `json:"model"`
-	Timeout    time.Duration `json:"timeout"`
-	APIStyle   string        `json:"apiStyle"` // "auto" (default -> chat_completions), "chat_completions", or "responses"
-	HTTPClient *http.Client  `json:"-"`
+	BaseURL        string        `json:"baseUrl"`
+	APIKey         string        `json:"-"`
+	Model          string        `json:"model"`
+	Timeout        time.Duration `json:"timeout"`
+	APIStyle       string        `json:"apiStyle"` // "auto" (default -> chat_completions), "chat_completions", or "responses"
+	EnableThinking *bool         `json:"enableThinking,omitempty"`
+	HTTPClient     *http.Client  `json:"-"`
 }
 
 // LoadStagingGatewayConfigFromEnv reads staging gateway settings from
@@ -105,6 +107,20 @@ func LoadStagingGatewayConfigFromEnv(getenv func(string) string) (StagingGateway
 			return StagingGatewayConfig{}, fmt.Errorf("staging config: FOLIO_HARNESS_STAGING_TIMEOUT_SECONDS must be a positive integer")
 		}
 		cfg.Timeout = time.Duration(sec) * time.Second
+	}
+	if rawThinking := strings.ToLower(firstNonEmpty("FOLIO_HARNESS_STAGING_ENABLE_THINKING")); rawThinking != "" {
+		switch rawThinking {
+		case "auto":
+			cfg.EnableThinking = nil
+		case "true":
+			v := true
+			cfg.EnableThinking = &v
+		case "false":
+			v := false
+			cfg.EnableThinking = &v
+		default:
+			return StagingGatewayConfig{}, fmt.Errorf("staging config: FOLIO_HARNESS_STAGING_ENABLE_THINKING must be true, false, or auto")
+		}
 	}
 	if err := cfg.Validate(); err != nil {
 		return StagingGatewayConfig{}, err
@@ -209,6 +225,9 @@ func (p *HTTPStagingProvider) Complete(ctx context.Context, req StagingCompletio
 			"model":    model,
 			"messages": messages,
 			"stream":   req.Stream,
+		}
+		if p.config.EnableThinking != nil {
+			body["enable_thinking"] = *p.config.EnableThinking
 		}
 		payload = body
 	}
@@ -594,13 +613,14 @@ func EvaluateStaging(
 		runID = stableStagingRunID(manifestHash, set.ID, trainingHash, baselineCandidateID, selectedCandidateID)
 	}
 
+	roleDialogueV2 := isRoleDialogueV2(manifest.TaskFamily, set.ID)
 	baselineTiming := newTimingRecorder()
 	candidateTiming := newTimingRecorder()
-	baselineRunner, err := buildStagingRunner(manifest, provider, baselineTiming, opts)
+	baselineRunner, err := buildStagingRunner(manifest, set.ID, provider, baselineTiming, opts)
 	if err != nil {
 		return EvalArtifact{}, err
 	}
-	candidateRunner, err := buildStagingRunner(manifest, provider, candidateTiming, opts)
+	candidateRunner, err := buildStagingRunner(manifest, set.ID, provider, candidateTiming, opts)
 	if err != nil {
 		return EvalArtifact{}, err
 	}
@@ -624,7 +644,10 @@ func EvaluateStaging(
 
 	metricDims := AllMetricDimensions
 	if manifest.ProposeCompose != nil && len(manifest.ProposeCompose.Metrics) > 0 {
-		metricDims = manifest.ProposeCompose.Metrics
+		metricDims = append([]string(nil), manifest.ProposeCompose.Metrics...)
+	}
+	if roleDialogueV2 {
+		metricDims = append(append([]string(nil), metricDims...), RoleDialogueV2Metrics...)
 	}
 	var metricWeights map[string]float64
 	if manifest.ProposeCompose != nil && len(manifest.ProposeCompose.Weights) > 0 {
@@ -692,7 +715,7 @@ func EvaluateStaging(
 		Selected:     candEvalCand,
 	}
 	qualityGate := EvaluateQualityGate(genForGate, ab, gatePolicy)
-	completenessReasons, baselineComplete, requiredMetricsComplete, holdoutNoRegression := evaluateStagingCompleteness(manifest.TaskFamily, baseEval, candEval, pairwise)
+	completenessReasons, baselineComplete, requiredMetricsComplete, holdoutNoRegression := evaluateStagingCompleteness(manifest.TaskFamily, set.ID, baseEval, candEval, pairwise)
 	qualityGate.Checks["baselineComplete"] = baselineComplete
 	qualityGate.Checks["requiredMetricsComplete"] = requiredMetricsComplete
 	qualityGate.Checks["holdoutNoRegression"] = holdoutNoRegression
@@ -711,6 +734,19 @@ func EvaluateStaging(
 			}
 		}
 		slices.Sort(qualityGate.Reasons)
+	}
+	if roleDialogueV2 {
+		dimChecks := evaluateRoleDialogueV2DimensionGates(baseSide.Metrics, candSide.Metrics)
+		for _, dc := range dimChecks {
+			qualityGate.Checks[dc.checkName] = dc.ok
+			if !dc.ok {
+				qualityGate.Status = "FAIL"
+				qualityGate.Reasons = append(qualityGate.Reasons, dc.reason)
+				completenessReasons = append(completenessReasons, dc.reason)
+			}
+		}
+		slices.Sort(qualityGate.Reasons)
+		slices.Sort(completenessReasons)
 	}
 
 	stagingPolicy := DefaultStagingPolicy()
@@ -807,6 +843,10 @@ func evaluateStagingGate(cand StagingSideSummary, pairwise PairwiseSummary, poli
 	return "PASS", nil
 }
 
+func isRoleDialogueV2(taskFamily, fixtureSetID string) bool {
+	return taskFamily == "role-dialogue" && strings.TrimSpace(fixtureSetID) == RoleDialogueV2FixtureSetID
+}
+
 func requiredMetricsForFamily(taskFamily string) []string {
 	switch taskFamily {
 	case "role-dialogue":
@@ -818,8 +858,62 @@ func requiredMetricsForFamily(taskFamily string) []string {
 	}
 }
 
-func evaluateStagingCompleteness(taskFamily string, baseEval, candEval Evaluation, pairwise PairwiseSummary) (reasons []string, baselineComplete, requiredMetricsComplete, holdoutNoRegression bool) {
-	required := requiredMetricsForFamily(taskFamily)
+func requiredMetricsForRun(taskFamily, fixtureSetID string) []string {
+	if isRoleDialogueV2(taskFamily, fixtureSetID) {
+		return RoleDialogueV2Metrics
+	}
+	return requiredMetricsForFamily(taskFamily)
+}
+
+type roleDialogueV2DimGate struct {
+	dim       string
+	checkName string
+	ok        bool
+	reason    string
+}
+
+func evaluateRoleDialogueV2DimensionGates(baseMetrics, candMetrics map[string]float64) []roleDialogueV2DimGate {
+	specs := []struct {
+		dim       string
+		checkName string
+	}{
+		{MetricEmpathy, "empathyNoRegression"},
+		{MetricCharacterConsistency, "characterConsistencyNoRegression"},
+		{MetricLiveliness, "livelinessNoRegression"},
+	}
+	out := make([]roleDialogueV2DimGate, 0, len(specs))
+	for _, sp := range specs {
+		bv, bok := baseMetrics[sp.dim]
+		cv, cok := candMetrics[sp.dim]
+		if !bok || !cok || !isFinite(bv) || !isFinite(cv) {
+			out = append(out, roleDialogueV2DimGate{
+				dim:       sp.dim,
+				checkName: sp.checkName,
+				ok:        false,
+				reason:    fmt.Sprintf("%s average missing or invalid (baseline=%t, candidate=%t)", sp.dim, bok, cok),
+			})
+			continue
+		}
+		if scoreUnits(cv-bv) < 0 {
+			out = append(out, roleDialogueV2DimGate{
+				dim:       sp.dim,
+				checkName: sp.checkName,
+				ok:        false,
+				reason:    fmt.Sprintf("%s average %.4f regressed below baseline %.4f", sp.dim, cv, bv),
+			})
+			continue
+		}
+		out = append(out, roleDialogueV2DimGate{
+			dim:       sp.dim,
+			checkName: sp.checkName,
+			ok:        true,
+		})
+	}
+	return out
+}
+
+func evaluateStagingCompleteness(taskFamily, fixtureSetID string, baseEval, candEval Evaluation, pairwise PairwiseSummary) (reasons []string, baselineComplete, requiredMetricsComplete, holdoutNoRegression bool) {
+	required := requiredMetricsForRun(taskFamily, fixtureSetID)
 	baselineComplete = baseEval.Summary.Total > 0 && baseEval.Summary.Errors == 0 && baseEval.Summary.Completed == baseEval.Summary.Total
 	requiredMetricsComplete = baseEval.Summary.Total > 0 && candEval.Summary.Total > 0
 	holdoutNoRegression = baseEval.Summary.HoldoutTotal > 0 && candEval.Summary.HoldoutTotal > 0 && baseEval.Summary.HoldoutErrors == 0 && candEval.Summary.HoldoutErrors == 0
@@ -884,42 +978,80 @@ func evaluateStagingCompleteness(taskFamily string, baseEval, candEval Evaluatio
 	return reasons, baselineComplete, requiredMetricsComplete, holdoutNoRegression
 }
 
-type caseTiming struct {
+type requestTiming struct {
 	ttftMs  int64
 	totalMs int64
+	failed  bool
 	timeout bool
+}
+
+type caseTiming struct {
+	ttftMs   int64
+	totalMs  int64
+	timeout  bool
+	requests []requestTiming
 }
 
 type timingRecorder struct {
 	mu    sync.Mutex
-	byKey map[string]caseTiming
+	byKey map[string][]requestTiming
 }
 
 func newTimingRecorder() *timingRecorder {
-	return &timingRecorder{byKey: map[string]caseTiming{}}
+	return &timingRecorder{byKey: map[string][]requestTiming{}}
 }
 
-func (r *timingRecorder) record(fixtureID string, ttftMs, totalMs int64, timeout bool) {
+func (r *timingRecorder) record(fixtureID string, ttftMs, totalMs int64, failed, timeout bool) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	ttftMs = maxInt64(0, ttftMs)
-	totalMs = maxInt64(0, totalMs)
-	prev := r.byKey[fixtureID]
-	if prev.ttftMs == 0 || (ttftMs > 0 && ttftMs < prev.ttftMs) {
-		prev.ttftMs = ttftMs
-	}
-	prev.totalMs += totalMs
-	prev.timeout = prev.timeout || timeout
-	r.byKey[fixtureID] = prev
+	r.byKey[fixtureID] = append(r.byKey[fixtureID], requestTiming{
+		ttftMs:  maxInt64(0, ttftMs),
+		totalMs: maxInt64(0, totalMs),
+		failed:  failed,
+		timeout: timeout,
+	})
 }
 
 func (r *timingRecorder) get(fixtureID string) caseTiming {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	return r.byKey[fixtureID]
+	reqs := slices.Clone(r.byKey[fixtureID])
+	if len(reqs) == 0 {
+		return caseTiming{}
+	}
+	var ttftSum, totalSum int64
+	var ttftCount, totalCount int
+	var timedOut bool
+	for _, req := range reqs {
+		if req.timeout {
+			timedOut = true
+		}
+		if req.ttftMs > 0 || (!req.failed && req.totalMs >= 0) {
+			ttftSum += req.ttftMs
+			ttftCount++
+		}
+		if req.totalMs > 0 || !req.failed {
+			totalSum += req.totalMs
+			totalCount++
+		}
+	}
+	var avgTTFT, avgTotal int64
+	if ttftCount > 0 {
+		avgTTFT = int64(math.Round(float64(ttftSum) / float64(ttftCount)))
+	}
+	if totalCount > 0 {
+		avgTotal = int64(math.Round(float64(totalSum) / float64(totalCount)))
+	}
+	return caseTiming{
+		ttftMs:   avgTTFT,
+		totalMs:  avgTotal,
+		timeout:  timedOut,
+		requests: reqs,
+	}
 }
 
-func buildStagingRunner(manifest Manifest, provider StagingProvider, timing *timingRecorder, opts StagingEvalOptions) (CandidateRunner, error) {
+func buildStagingRunner(manifest Manifest, fixtureSetID string, provider StagingProvider, timing *timingRecorder, opts StagingEvalOptions) (CandidateRunner, error) {
+	roleDialogueV2 := isRoleDialogueV2(manifest.TaskFamily, fixtureSetID)
 	switch manifest.TaskFamily {
 	case "role-dialogue":
 		return CandidateRunnerFunc(func(ctx context.Context, cfg CandidateConfig, fixture Fixture) (Trace, error) {
@@ -945,7 +1077,7 @@ func buildStagingRunner(manifest Manifest, provider StagingProvider, timing *tim
 							Input:       prompt,
 							Stream:      true,
 						}, nil)
-						timing.record(fixture.ID, resp.TTFTMs, resp.TotalMs, isTimeoutErr(err))
+						timing.record(fixture.ID, resp.TTFTMs, resp.TotalMs, err != nil, isTimeoutErr(err))
 						if err != nil {
 							return "", err
 						}
@@ -970,20 +1102,24 @@ func buildStagingRunner(manifest Manifest, provider StagingProvider, timing *tim
 					tr.SetError("blind_judge_failed", decErr.Error())
 					return tr, fmt.Errorf("roleplay blind judge: %w", decErr)
 				}
-				scored, judgeErr := evaluateRoleplayBlindJudge(ctx, provider, cfg.Model, rc, capturedResult)
+				scored, judgeErr := evaluateRoleplayBlindJudge(ctx, provider, cfg.Model, rc, capturedResult, roleDialogueV2)
 				if judgeErr != nil {
 					tr.SetError("blind_judge_failed", judgeErr.Error())
 					return tr, fmt.Errorf("roleplay blind judge: %w", judgeErr)
 				}
 				tr.Metrics = scored
+				eventMetrics := map[string]float64{
+					MetricVoice:                scored.Voice,
+					MetricEmotion:              scored.Emotion,
+					MetricEmpathy:              scored.Empathy,
+					MetricCharacterConsistency: scored.CharacterConsistency,
+				}
+				if roleDialogueV2 {
+					eventMetrics[MetricLiveliness] = scored.Liveliness
+				}
 				tr.AddEvent(TraceEvent{
-					Kind: "metrics",
-					Metrics: map[string]float64{
-						MetricVoice:                scored.Voice,
-						MetricEmotion:              scored.Emotion,
-						MetricEmpathy:              scored.Empathy,
-						MetricCharacterConsistency: scored.CharacterConsistency,
-					},
+					Kind:    "metrics",
+					Metrics: eventMetrics,
 				})
 			}
 			return tr, nil
@@ -1006,7 +1142,7 @@ func buildStagingRunner(manifest Manifest, provider StagingProvider, timing *tim
 							Input:       input,
 							Stream:      true,
 						}, yield)
-						timing.record(fixture.ID, resp.TTFTMs, resp.TotalMs, isTimeoutErr(err))
+						timing.record(fixture.ID, resp.TTFTMs, resp.TotalMs, err != nil, isTimeoutErr(err))
 						return err
 					}), nil
 				},
@@ -1045,10 +1181,17 @@ func summarizeStagingSide(side string, eval Evaluation, timing *timingRecorder, 
 		if t.timeout || strings.Contains(strings.ToLower(cr.Error), "deadline exceeded") || strings.Contains(strings.ToLower(cr.Error), "timeout") {
 			timeouts++
 		}
-		if t.ttftMs > 0 || (cr.Error == "" && t.totalMs >= 0) {
+		if len(t.requests) > 0 {
+			for _, req := range t.requests {
+				if req.ttftMs > 0 || (!req.failed && req.totalMs >= 0) {
+					ttftSamples = append(ttftSamples, req.ttftMs)
+				}
+				if req.totalMs > 0 || !req.failed {
+					totalSamples = append(totalSamples, req.totalMs)
+				}
+			}
+		} else if cr.Error == "" {
 			ttftSamples = append(ttftSamples, t.ttftMs)
-		}
-		if t.totalMs > 0 || cr.Error == "" {
 			totalSamples = append(totalSamples, t.totalMs)
 		}
 		traces = append(traces, cr.Trace)
@@ -1285,6 +1428,19 @@ Score the character's actual replies on four dimensions, each as a finite number
 Return ONLY a single valid JSON object with exact keys and finite numeric values in [0, 1], with no markdown or commentary:
 {"voice":0.0,"emotion":0.0,"empathy":0.0,"characterConsistency":0.0}`
 
+const roleplayBlindJudgeV2SystemPrompt = `You are a strict, blind literary roleplay evaluator.
+You will receive ONLY a fixed scene/persona, optional prior dialogue context, user turns, and the character's actual full-round replies. You do not know which model or prompt configuration produced the replies.
+
+Score the character's actual replies across the full conversation on five dimensions, each as a finite number in [0, 1]:
+- voice: Authenticity, cadence, and literary texture of the character's voice. Penalize stiff, robotic, generic assistant phrasing or template cliches.
+- emotion: Nuanced, grounded emotional resonance and alignment between mood, cue, and spoken line across turns.
+- empathy: Attentive, grounded empathy. Judge whether the user's confiding or distress is specifically seen and acknowledged, and whether the user's refusal of advice or personal boundary is genuinely respected without lecturing, perfunctory comfort, or pushy interrogation.
+- characterConsistency: Faithful adherence to persona, historical/era context, and knowledge boundaries. Penalize breaking character, anachronistic modern framing, or claiming facts outside what the character knows.
+- liveliness: Natural conversational liveliness. Reward specific, natural follow-on responses, organic self-correction/rephrasing, or picking up and calling back to earlier details, jokes, or motifs. Penalize repetitive stage actions/cues and rigid, formulaic turn beats. Do NOT require or force ending with a follow-up question.
+
+Return ONLY a single valid JSON object with exact keys and finite numeric values in [0, 1], with no markdown or commentary:
+{"voice":0.0,"emotion":0.0,"empathy":0.0,"characterConsistency":0.0,"liveliness":0.0}`
+
 type blindJudgeTurn struct {
 	User   string `json:"user"`
 	Answer string `json:"answer"`
@@ -1304,6 +1460,7 @@ func evaluateRoleplayBlindJudge(
 	model string,
 	rc RoleplayCase,
 	res RoleplayResult,
+	withLiveliness bool,
 ) (QualityMetrics, error) {
 	if provider == nil {
 		return QualityMetrics{}, errors.New("blind judge: provider is required")
@@ -1322,6 +1479,9 @@ func evaluateRoleplayBlindJudge(
 		})
 	}
 	generated := res.Turns[len(rc.History):]
+	if len(rc.Questions) > 0 && len(generated) != len(rc.Questions) {
+		return QualityMetrics{}, fmt.Errorf("blind judge: expected %d generated turns, got %d", len(rc.Questions), len(generated))
+	}
 	turns := make([]blindJudgeTurn, 0, len(generated))
 	for i, t := range generated {
 		userText := t.Text
@@ -1348,25 +1508,33 @@ func evaluateRoleplayBlindJudge(
 		return QualityMetrics{}, fmt.Errorf("blind judge: marshal payload: %w", err)
 	}
 
+	systemPrompt := roleplayBlindJudgeSystemPrompt
+	if withLiveliness {
+		systemPrompt = roleplayBlindJudgeV2SystemPrompt
+	}
+
 	resp, err := provider.Complete(ctx, StagingCompletionRequest{
 		TaskFamily:  "role-dialogue-blind-judge",
 		CaseID:      rc.ID,
 		CandidateID: "",
 		Model:       model,
-		System:      roleplayBlindJudgeSystemPrompt,
+		System:      systemPrompt,
 		Input:       string(payloadRaw),
 		Stream:      false,
 	}, nil)
 	if err != nil {
 		return QualityMetrics{}, fmt.Errorf("blind judge: provider error: %w", err)
 	}
+	if withLiveliness {
+		return parseBlindRoleplayV2Scores(resp.Text)
+	}
 	return parseBlindRoleplayScores(resp.Text)
 }
 
-func parseBlindRoleplayScores(raw string) (QualityMetrics, error) {
+func extractBlindScoreJSON(raw string) (string, error) {
 	trimmed := strings.TrimSpace(raw)
 	if trimmed == "" {
-		return QualityMetrics{}, errors.New("blind judge: empty response")
+		return "", errors.New("blind judge: empty response")
 	}
 	if strings.HasPrefix(trimmed, "```") {
 		if idx := strings.Index(trimmed, "\n"); idx >= 0 {
@@ -1382,6 +1550,21 @@ func parseBlindRoleplayScores(raw string) (QualityMetrics, error) {
 			trimmed = trimmed[start : end+1]
 		}
 	}
+	return trimmed, nil
+}
+
+func validateBlindScoreRange(name string, v float64) error {
+	if !isFinite(v) || v < 0 || v > 1 {
+		return fmt.Errorf("blind judge: metric %s must be finite in [0,1], got %v", name, v)
+	}
+	return nil
+}
+
+func parseBlindRoleplayScores(raw string) (QualityMetrics, error) {
+	trimmed, err := extractBlindScoreJSON(raw)
+	if err != nil {
+		return QualityMetrics{}, err
+	}
 
 	var parsed struct {
 		Voice                *float64 `json:"voice"`
@@ -1394,31 +1577,78 @@ func parseBlindRoleplayScores(raw string) (QualityMetrics, error) {
 	if err := dec.Decode(&parsed); err != nil {
 		return QualityMetrics{}, fmt.Errorf("blind judge: invalid JSON scores: %w", err)
 	}
+	var extra any
+	if err := dec.Decode(&extra); err != io.EOF {
+		return QualityMetrics{}, errors.New("blind judge: trailing data after JSON scores")
+	}
 	if parsed.Voice == nil || parsed.Emotion == nil || parsed.Empathy == nil || parsed.CharacterConsistency == nil {
 		return QualityMetrics{}, errors.New("blind judge: all four metrics (voice, emotion, empathy, characterConsistency) are required")
 	}
-	check := func(name string, v float64) error {
-		if !isFinite(v) || v < 0 || v > 1 {
-			return fmt.Errorf("blind judge: metric %s must be finite in [0,1], got %v", name, v)
+	for _, item := range []struct {
+		name string
+		val  float64
+	}{
+		{MetricVoice, *parsed.Voice},
+		{MetricEmotion, *parsed.Emotion},
+		{MetricEmpathy, *parsed.Empathy},
+		{MetricCharacterConsistency, *parsed.CharacterConsistency},
+	} {
+		if err := validateBlindScoreRange(item.name, item.val); err != nil {
+			return QualityMetrics{}, err
 		}
-		return nil
-	}
-	if err := check(MetricVoice, *parsed.Voice); err != nil {
-		return QualityMetrics{}, err
-	}
-	if err := check(MetricEmotion, *parsed.Emotion); err != nil {
-		return QualityMetrics{}, err
-	}
-	if err := check(MetricEmpathy, *parsed.Empathy); err != nil {
-		return QualityMetrics{}, err
-	}
-	if err := check(MetricCharacterConsistency, *parsed.CharacterConsistency); err != nil {
-		return QualityMetrics{}, err
 	}
 	return QualityMetrics{
 		Voice:                roundScore(*parsed.Voice),
 		Emotion:              roundScore(*parsed.Emotion),
 		Empathy:              roundScore(*parsed.Empathy),
 		CharacterConsistency: roundScore(*parsed.CharacterConsistency),
+	}, nil
+}
+
+func parseBlindRoleplayV2Scores(raw string) (QualityMetrics, error) {
+	trimmed, err := extractBlindScoreJSON(raw)
+	if err != nil {
+		return QualityMetrics{}, err
+	}
+
+	var parsed struct {
+		Voice                *float64 `json:"voice"`
+		Emotion              *float64 `json:"emotion"`
+		Empathy              *float64 `json:"empathy"`
+		CharacterConsistency *float64 `json:"characterConsistency"`
+		Liveliness           *float64 `json:"liveliness"`
+	}
+	dec := json.NewDecoder(strings.NewReader(trimmed))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(&parsed); err != nil {
+		return QualityMetrics{}, fmt.Errorf("blind judge: invalid JSON scores: %w", err)
+	}
+	var extra any
+	if err := dec.Decode(&extra); err != io.EOF {
+		return QualityMetrics{}, errors.New("blind judge: trailing data after JSON scores")
+	}
+	if parsed.Voice == nil || parsed.Emotion == nil || parsed.Empathy == nil || parsed.CharacterConsistency == nil || parsed.Liveliness == nil {
+		return QualityMetrics{}, errors.New("blind judge: all five metrics (voice, emotion, empathy, characterConsistency, liveliness) are required")
+	}
+	for _, item := range []struct {
+		name string
+		val  float64
+	}{
+		{MetricVoice, *parsed.Voice},
+		{MetricEmotion, *parsed.Emotion},
+		{MetricEmpathy, *parsed.Empathy},
+		{MetricCharacterConsistency, *parsed.CharacterConsistency},
+		{MetricLiveliness, *parsed.Liveliness},
+	} {
+		if err := validateBlindScoreRange(item.name, item.val); err != nil {
+			return QualityMetrics{}, err
+		}
+	}
+	return QualityMetrics{
+		Voice:                roundScore(*parsed.Voice),
+		Emotion:              roundScore(*parsed.Emotion),
+		Empathy:              roundScore(*parsed.Empathy),
+		CharacterConsistency: roundScore(*parsed.CharacterConsistency),
+		Liveliness:           roundScore(*parsed.Liveliness),
 	}, nil
 }

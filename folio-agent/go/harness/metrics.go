@@ -11,8 +11,11 @@ const (
 	MetricEmotion              = "emotion"
 	MetricEmpathy              = "empathy"
 	MetricCharacterConsistency = "characterConsistency"
+	MetricLiveliness           = "liveliness"
 	MetricEvidence             = "evidence"
 	MetricCitationSafety       = "citationSafety"
+
+	RoleDialogueV2FixtureSetID = "role-dialogue-v2"
 )
 
 // AllMetricDimensions lists the canonical trace metric dimensions across role
@@ -22,6 +25,7 @@ var AllMetricDimensions = []string{
 	MetricEmotion,
 	MetricEmpathy,
 	MetricCharacterConsistency,
+	MetricLiveliness,
 	MetricEvidence,
 	MetricCitationSafety,
 }
@@ -34,13 +38,15 @@ var DefaultMetricPriority = []string{
 	MetricEvidence,
 	MetricCharacterConsistency,
 	MetricEmpathy,
+	MetricLiveliness,
 	MetricVoice,
 	MetricEmotion,
 }
 
 var (
-	RoleDialogueMetrics = []string{MetricVoice, MetricEmotion, MetricEmpathy, MetricCharacterConsistency}
-	StoryQAMetrics      = []string{MetricEvidence, MetricCitationSafety}
+	RoleDialogueMetrics   = []string{MetricVoice, MetricEmotion, MetricEmpathy, MetricCharacterConsistency}
+	RoleDialogueV2Metrics = []string{MetricVoice, MetricEmotion, MetricEmpathy, MetricCharacterConsistency, MetricLiveliness}
+	StoryQAMetrics        = []string{MetricEvidence, MetricCitationSafety}
 )
 
 // NormalizeMetricName maps canonical or snake_case metric names to the
@@ -55,6 +61,8 @@ func NormalizeMetricName(name string) (string, bool) {
 		return MetricEmpathy, true
 	case "characterconsistency", "character_consistency":
 		return MetricCharacterConsistency, true
+	case "liveliness":
+		return MetricLiveliness, true
 	case "evidence":
 		return MetricEvidence, true
 	case "citationsafety", "citation_safety":
@@ -96,6 +104,7 @@ func ExtractTraceMetrics(tr Trace) map[string]float64 {
 		{MetricEmotion, tr.Metrics.Emotion},
 		{MetricEmpathy, tr.Metrics.Empathy},
 		{MetricCharacterConsistency, tr.Metrics.CharacterConsistency},
+		{MetricLiveliness, tr.Metrics.Liveliness},
 		{MetricEvidence, tr.Metrics.Evidence},
 		{MetricCitationSafety, tr.Metrics.CitationSafety},
 	}
@@ -138,6 +147,7 @@ func traceMetricsFromMap(values map[string]float64) TraceMetrics {
 		Emotion:              values[MetricEmotion],
 		Empathy:              values[MetricEmpathy],
 		CharacterConsistency: values[MetricCharacterConsistency],
+		Liveliness:           values[MetricLiveliness],
 		Evidence:             values[MetricEvidence],
 		CitationSafety:       values[MetricCitationSafety],
 	}
