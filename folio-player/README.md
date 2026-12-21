@@ -24,6 +24,9 @@ npm run dev
 
 首次启动前在 .env 设置 POSTGRES_PASSWORD。CONTENT_API_URL 指向本机 Knowledge 内容服务，
 CONTENT_ROLEPLAY_TOKEN 与内容服务一致。按模型配置填写 CONTENT_AI_PROVIDER、CONTENT_AI_MODEL 和服务端密钥。
+千问 Token Plan 可将 `CONTENT_AI_PROVIDER` 设为 `qianwen-token-plan`，并配置
+`QIANWEN_TOKEN_PLAN_API_KEY`。默认使用千问套餐专属地址和 `qwen3.8-flash`，也可用
+`CONTENT_AI_BASE_URL`、`CONTENT_AI_MODEL`、`CONTENT_AI_PROTOCOL` 覆盖。切换到 DeepSeek、OpenAI 兼容网关或 Magpie 时只需切换对应 provider 配置。
 Web 监听 4310，Go API 监听 4311。本机运行 Go 时请将 KNOWLEDGE_API_URL 设为 http://127.0.0.1:4311。
 使用容器版 API 时执行 `docker compose up -d --build api` 和 `npm run dev:web`，默认映射端口为 4321。
 

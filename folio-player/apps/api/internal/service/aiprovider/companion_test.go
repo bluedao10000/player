@@ -11,7 +11,7 @@ import (
 )
 
 func TestCompanionConfigInheritance(t *testing.T) {
-	keys := strings.Fields("EXPLORATION_MODEL_BASE_URL EXPLORATION_MODEL_MODEL EXPLORATION_MODEL_API EXPLORATION_MODEL_PROTOCOL EXPLORATION_MODEL_ACCOUNT EXPLORATION_MODEL_API_KEY EXPLORATION_MODEL_ALLOW_PRIVATE_HTTP EXPLORATION_MODEL_REASONING_EFFORT EXPLORATION_MODEL_TEMPERATURE CONTENT_AI_MODE CONTENT_AI_BASE_URL CONTENT_AI_PROVIDER CONTENT_AI_MODEL CONTENT_AI_PROTOCOL CONTENT_AI_API_KEY CONTENT_AI_ACCOUNT MAGPIE_BASE_URL MAGPIE_CONTENT_MODEL MAGPIE_ACCOUNT MAGPIE_API_KEY DEEPSEEK_API_KEY RESEARCH_OPENAI_API_KEY OPENAI_API_KEY RESEARCH_MODEL")
+	keys := strings.Fields("EXPLORATION_MODEL_BASE_URL EXPLORATION_MODEL_MODEL EXPLORATION_MODEL_API EXPLORATION_MODEL_PROTOCOL EXPLORATION_MODEL_ACCOUNT EXPLORATION_MODEL_API_KEY EXPLORATION_MODEL_ALLOW_PRIVATE_HTTP EXPLORATION_MODEL_REASONING_EFFORT EXPLORATION_MODEL_TEMPERATURE CONTENT_AI_MODE CONTENT_AI_BASE_URL CONTENT_AI_PROVIDER CONTENT_AI_MODEL CONTENT_AI_PROTOCOL CONTENT_AI_API_KEY CONTENT_AI_ACCOUNT MAGPIE_BASE_URL MAGPIE_CONTENT_MODEL MAGPIE_ACCOUNT MAGPIE_API_KEY DEEPSEEK_API_KEY QIANWEN_API_KEY QIANWEN_TOKEN_PLAN_API_KEY RESEARCH_OPENAI_API_KEY OPENAI_API_KEY RESEARCH_MODEL")
 	for _, k := range keys {
 		t.Setenv(k, "")
 	}
@@ -21,6 +21,8 @@ func TestCompanionConfigInheritance(t *testing.T) {
 		base, model, key, account, protocol, wantError string
 	}{
 		{"DeepSeek defaults", map[string]string{"DEEPSEEK_API_KEY": "ds"}, "https://api.deepseek.com", "deepseek-flash", "ds", "deepseek", "chat_completions", ""},
+		{"Qianwen inferred from Token Plan key", map[string]string{"QIANWEN_TOKEN_PLAN_API_KEY": "qw"}, "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1", "qwen3.8-flash", "qw", "qianwen-token-plan", "chat_completions", ""},
+		{"Qianwen Token Plan defaults", map[string]string{"CONTENT_AI_PROVIDER": "qianwen-token-plan", "QIANWEN_TOKEN_PLAN_API_KEY": "qw", "CONTENT_AI_MODEL": "qwen4-max"}, "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1", "qwen4-max", "qw", "qianwen-token-plan", "chat_completions", ""},
 		{"Magpie defaults", map[string]string{"CONTENT_AI_MODE": "magpie", "MAGPIE_CONTENT_MODEL": "codex/fixture"}, "http://127.0.0.1:3425/v1", "codex/fixture", "magpie", "magpie", "chat_completions", ""},
 		{"Magpie Docker", map[string]string{"CONTENT_AI_MODE": "magpie", "MAGPIE_CONTENT_MODEL": "codex/fixture", "MAGPIE_BASE_URL": "http://host.docker.internal:3425/v1", "MAGPIE_ACCOUNT": "local"}, "http://host.docker.internal:3425/v1", "codex/fixture", "magpie", "local", "chat_completions", ""},
 		{"remote Magpie", map[string]string{"CONTENT_AI_MODE": "magpie", "MAGPIE_CONTENT_MODEL": "codex/fixture", "MAGPIE_BASE_URL": "https://magpie.example/v1", "MAGPIE_API_KEY": "mp"}, "https://magpie.example/v1", "codex/fixture", "mp", "magpie", "chat_completions", ""},
@@ -48,6 +50,41 @@ func TestCompanionConfigInheritance(t *testing.T) {
 				t.Fatalf("configuration fields did not match TS contract: %v", err)
 			}
 		})
+	}
+}
+
+func TestCompanionQianwenSendsTokenPlanChatCompletions(t *testing.T) {
+	requests := 0
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		requests++
+		var request streamPayload
+		if err := json.NewDecoder(r.Body).Decode(&request); err != nil {
+			t.Error(err)
+		}
+		if r.URL.Path != "/compatible-mode/v1/chat/completions" || r.Header.Get("Authorization") != "Bearer qw" || request.Model != "qwen4-max" || !request.Stream || len(request.Messages) != 2 {
+			t.Errorf("unexpected Qianwen request path=%s auth=%q model=%s stream=%v messages=%d", r.URL.Path, r.Header.Get("Authorization"), request.Model, request.Stream, len(request.Messages))
+		}
+		w.Header().Set("Content-Type", "text/event-stream")
+		text := "千问剧情问答已接入"
+		if requests == 2 {
+			text = "千问角色对话已接入"
+		}
+		fmt.Fprintf(w, "data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":%q},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n", text)
+	}))
+	defer upstream.Close()
+	t.Setenv("CONTENT_AI_PROVIDER", "qianwen-token-plan")
+	t.Setenv("CONTENT_AI_BASE_URL", upstream.URL+"/compatible-mode/v1")
+	t.Setenv("CONTENT_AI_MODEL", "qwen4-max")
+	t.Setenv("QIANWEN_TOKEN_PLAN_API_KEY", "qw")
+	c, err := CompanionConfig()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, want := range []string{"千问剧情问答已接入", "千问角色对话已接入"} {
+		var text string
+		if err = c.Stream(context.Background(), "系统", fmt.Sprintf("问题-%d", i), func(d string) error { text += d; return nil }); err != nil || text != want {
+			t.Fatalf("stream=%s err=%v", text, err)
+		}
 	}
 }
 

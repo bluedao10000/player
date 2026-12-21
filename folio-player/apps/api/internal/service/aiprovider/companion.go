@@ -47,8 +47,10 @@ func CompanionConfig() (Client, error) {
 	}
 	const deepseek = "https://api.deepseek.com"
 	const openai = "https://api.openai.com"
+	const qianwenTokenPlan = "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1"
 	base, provider := env("CONTENT_AI_BASE_URL"), env("CONTENT_AI_PROVIDER")
 	contentKey, deepseekKey := env("CONTENT_AI_API_KEY"), env("DEEPSEEK_API_KEY")
+	qianwenKey := first(env("QIANWEN_TOKEN_PLAN_API_KEY"), env("QIANWEN_API_KEY"))
 	researchKey := first(env("RESEARCH_OPENAI_API_KEY"), env("OPENAI_API_KEY"))
 	model, protocol := env("CONTENT_AI_MODEL"), env("CONTENT_AI_PROTOCOL")
 	origin := ""
@@ -62,6 +64,10 @@ func CompanionConfig() (Client, error) {
 	}
 	if provider == "" {
 		switch {
+		case origin == "https://token-plan.maas.qianwenaiapi.com":
+			provider = "qianwen-token-plan"
+		case qianwenKey != "":
+			provider = "qianwen-token-plan"
 		case origin == deepseek && !(contentKey != "" && deepseekKey == ""):
 			provider = "deepseek"
 		case origin == openai:
@@ -81,6 +87,9 @@ func CompanionConfig() (Client, error) {
 	key, account := contentKey, first(env("CONTENT_AI_ACCOUNT"), "default")
 	keyField := "CONTENT_AI_API_KEY"
 	switch provider {
+	case "qianwen", "qwen", "qianwen-token-plan":
+		base, model, protocol = first(base, qianwenTokenPlan), first(model, "qwen3.8-flash"), first(protocol, "chat-completions")
+		key, keyField, account = first(qianwenKey, contentKey), "QIANWEN_TOKEN_PLAN_API_KEY", first(env("CONTENT_AI_ACCOUNT"), "qianwen-token-plan")
 	case "deepseek":
 		if origin != "" && origin != deepseek {
 			return Client{}, fmt.Errorf("CONTENT_AI_BASE_URL conflicts with CONTENT_AI_PROVIDER")
