@@ -32,6 +32,8 @@ type RoleplayAdapter struct {
 	ManifestID  string
 	CandidateID string
 	RunID       string
+	ModelName   string
+	Candidate   *CandidateConfig
 	Model       roleplay.Model
 	MetricsHook func(RoleplayResult) QualityMetrics
 }
@@ -61,7 +63,7 @@ func (a RoleplayAdapter) Run(ctx context.Context, c RoleplayCase) (RoleplayResul
 	tr := NewTrace(a.ManifestID, c.ID, a.CandidateID, runID, c.FixtureHash)
 	tr.RequestFingerprint = RequestFingerprint([]byte(strings.Join(c.Questions, "\n")))
 	state := roleplay.State{Mode: roleplay.Acting, Turns: append([]roleplay.Exchange(nil), c.History...)}
-	model := recordingRoleplayModel{model: a.Model, trace: &tr}
+	model := recordingRoleplayModel{model: a.Model, modelName: adapterModelName(a.ModelName), candidate: a.Candidate, trace: &tr}
 	for i, question := range c.Questions {
 		if strings.TrimSpace(question) == "" {
 			return RoleplayResult{}, fmt.Errorf("roleplay adapter: question %d is empty", i)
@@ -87,13 +89,25 @@ func (a RoleplayAdapter) Run(ctx context.Context, c RoleplayCase) (RoleplayResul
 }
 
 type recordingRoleplayModel struct {
-	model roleplay.Model
-	trace *Trace
+	model     roleplay.Model
+	modelName string
+	candidate *CandidateConfig
+	trace     *Trace
 }
 
 func (m recordingRoleplayModel) Roleplay(ctx context.Context, instructions, prompt string) (string, error) {
-	out, err := m.model.Roleplay(ctx, instructions, prompt)
-	ev := TraceEvent{Kind: "model", Request: &RequestRecord{Prompt: instructions, Input: prompt, Fingerprint: RequestFingerprint([]byte(prompt))}, Model: &ModelReceipt{ID: m.trace.RunID, Model: "offline-adapter", Status: "ok"}, Output: out}
+	effective := instructions
+	if m.candidate != nil {
+		var err error
+		effective, err = ApplyCandidatePrompt(instructions, *m.candidate)
+		if err != nil {
+			ev := TraceEvent{Kind: "model", Request: &RequestRecord{Input: prompt, Fingerprint: RequestFingerprint([]byte(prompt))}, Model: &ModelReceipt{ID: m.trace.RunID, Model: m.modelName, Status: "error"}, Error: err.Error()}
+			m.trace.AddEvent(ev)
+			return "", err
+		}
+	}
+	out, err := m.model.Roleplay(ctx, effective, prompt)
+	ev := TraceEvent{Kind: "model", Request: &RequestRecord{Prompt: effective, Input: prompt, Fingerprint: RequestFingerprint([]byte(prompt))}, Model: &ModelReceipt{ID: m.trace.RunID, Model: m.modelName, Status: "ok"}, Output: out}
 	if err != nil {
 		ev.Model.Status = "error"
 		ev.Error = err.Error()
@@ -134,6 +148,8 @@ type StoryAdapter struct {
 	ManifestID  string
 	CandidateID string
 	RunID       string
+	ModelName   string
+	Candidate   *CandidateConfig
 	Model       exploration.StreamModel
 	MetricsHook func(StoryResult) QualityMetrics
 }
@@ -176,7 +192,7 @@ func (a StoryAdapter) Run(ctx context.Context, c StoryCase) (StoryResult, error)
 	for _, card := range c.Cards {
 		material.AddReference("", exploration.Card{ID: card.ID, Kind: "evidence", Text: card.Text, Href: card.Href, Title: card.Title, Source: card.Source})
 	}
-	model := recordingStoryModel{model: a.Model, trace: &tr}
+	model := recordingStoryModel{model: a.Model, modelName: adapterModelName(a.ModelName), candidate: a.Candidate, trace: &tr}
 	tools := &fixedStoryTools{trace: &tr}
 	result, err := (exploration.Orchestrator{Model: model, Locale: "zh-CN"}).Execute(ctx, c.Question, material, tools)
 	if err != nil {
@@ -228,19 +244,148 @@ func storyMetrics(answer string, bindings []exploration.EvidenceBinding, cards [
 }
 
 type recordingStoryModel struct {
-	model exploration.StreamModel
-	trace *Trace
+	model     exploration.StreamModel
+	modelName string
+	candidate *CandidateConfig
+	trace     *Trace
 }
 
 func (m recordingStoryModel) Stream(ctx context.Context, prompt, input string, yield func(string) error) error {
-	err := m.model.Stream(ctx, prompt, input, yield)
-	ev := TraceEvent{Kind: "model", Request: &RequestRecord{Prompt: prompt, Input: input, Fingerprint: RequestFingerprint([]byte(input))}, Model: &ModelReceipt{ID: m.trace.RunID, Model: "offline-adapter", Status: "ok"}}
+	effective := prompt
+	if m.candidate != nil {
+		var err error
+		effective, err = ApplyCandidatePrompt(prompt, *m.candidate)
+		if err != nil {
+			ev := TraceEvent{Kind: "model", Request: &RequestRecord{Input: input, Fingerprint: RequestFingerprint([]byte(input))}, Model: &ModelReceipt{ID: m.trace.RunID, Model: m.modelName, Status: "error"}, Error: err.Error()}
+			m.trace.AddEvent(ev)
+			return err
+		}
+	}
+	err := m.model.Stream(ctx, effective, input, yield)
+	ev := TraceEvent{Kind: "model", Request: &RequestRecord{Prompt: effective, Input: input, Fingerprint: RequestFingerprint([]byte(input))}, Model: &ModelReceipt{ID: m.trace.RunID, Model: m.modelName, Status: "ok"}}
 	if err != nil {
 		ev.Model.Status = "error"
 		ev.Error = err.Error()
 	}
 	m.trace.AddEvent(ev)
 	return err
+}
+
+func adapterModelName(name string) string {
+	if trimmed := strings.TrimSpace(name); trimmed != "" {
+		return trimmed
+	}
+	return "offline-adapter"
+}
+
+// RoleplayModelFactory constructs or selects a roleplay.Model purely from
+// CandidateConfig so callers never hardcode models or vendors inside harness.
+type RoleplayModelFactory func(CandidateConfig) (roleplay.Model, error)
+
+// RoleplayCandidateRunner connects the offline RoleplayAdapter to CandidateRunner
+// and the Propose-Compose generator without modifying online roleplay paths.
+type RoleplayCandidateRunner struct {
+	ManifestID   string
+	DefaultModel string
+	Model        roleplay.Model
+	ModelFactory RoleplayModelFactory
+	MetricsHook  func(RoleplayResult) QualityMetrics
+}
+
+func (r RoleplayCandidateRunner) Run(ctx context.Context, cfg CandidateConfig, fixture Fixture) (Trace, error) {
+	if err := ValidateCandidateConfig(cfg); err != nil {
+		return Trace{}, fmt.Errorf("roleplay runner: %w", err)
+	}
+	rc, err := DecodeRoleplayCase(fixture)
+	if err != nil {
+		return Trace{}, err
+	}
+	clonedCfg := cloneCandidateConfig(cfg)
+	model := r.Model
+	if r.ModelFactory != nil {
+		model, err = r.ModelFactory(cloneCandidateConfig(clonedCfg))
+		if err != nil {
+			return Trace{}, fmt.Errorf("roleplay runner: model factory: %w", err)
+		}
+	}
+	if model == nil {
+		return Trace{}, errors.New("roleplay runner: model is required")
+	}
+	manifestID := strings.TrimSpace(r.ManifestID)
+	if manifestID == "" {
+		manifestID = "offline"
+	}
+	candidateID := StableCandidateID(manifestID, clonedCfg)
+	modelName := strings.TrimSpace(clonedCfg.Model)
+	if modelName == "" {
+		modelName = strings.TrimSpace(r.DefaultModel)
+	}
+	adapter := RoleplayAdapter{
+		ManifestID:  manifestID,
+		CandidateID: candidateID,
+		RunID:       candidateID + "/" + fixture.ID,
+		ModelName:   modelName,
+		Candidate:   &clonedCfg,
+		Model:       model,
+		MetricsHook: r.MetricsHook,
+	}
+	res, err := adapter.Run(ctx, rc)
+	return res.Trace, err
+}
+
+// StoryModelFactory constructs or selects an exploration.StreamModel purely
+// from CandidateConfig without hardcoding models or vendors.
+type StoryModelFactory func(CandidateConfig) (exploration.StreamModel, error)
+
+// StoryCandidateRunner connects the offline StoryAdapter to CandidateRunner and
+// the Propose-Compose generator without modifying online exploration paths.
+type StoryCandidateRunner struct {
+	ManifestID   string
+	DefaultModel string
+	Model        exploration.StreamModel
+	ModelFactory StoryModelFactory
+	MetricsHook  func(StoryResult) QualityMetrics
+}
+
+func (r StoryCandidateRunner) Run(ctx context.Context, cfg CandidateConfig, fixture Fixture) (Trace, error) {
+	if err := ValidateCandidateConfig(cfg); err != nil {
+		return Trace{}, fmt.Errorf("story runner: %w", err)
+	}
+	sc, err := DecodeStoryCase(fixture)
+	if err != nil {
+		return Trace{}, err
+	}
+	clonedCfg := cloneCandidateConfig(cfg)
+	model := r.Model
+	if r.ModelFactory != nil {
+		model, err = r.ModelFactory(cloneCandidateConfig(clonedCfg))
+		if err != nil {
+			return Trace{}, fmt.Errorf("story runner: model factory: %w", err)
+		}
+	}
+	if model == nil {
+		return Trace{}, errors.New("story runner: model is required")
+	}
+	manifestID := strings.TrimSpace(r.ManifestID)
+	if manifestID == "" {
+		manifestID = "offline"
+	}
+	candidateID := StableCandidateID(manifestID, clonedCfg)
+	modelName := strings.TrimSpace(clonedCfg.Model)
+	if modelName == "" {
+		modelName = strings.TrimSpace(r.DefaultModel)
+	}
+	adapter := StoryAdapter{
+		ManifestID:  manifestID,
+		CandidateID: candidateID,
+		RunID:       candidateID + "/" + fixture.ID,
+		ModelName:   modelName,
+		Candidate:   &clonedCfg,
+		Model:       model,
+		MetricsHook: r.MetricsHook,
+	}
+	res, err := adapter.Run(ctx, sc)
+	return res.Trace, err
 }
 
 type fixedStoryTools struct {

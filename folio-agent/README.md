@@ -26,13 +26,13 @@ sh tools/release-go.sh ../folio-player/apps/api/third_party/folio-agent
 
 ## FolioHarness 离线优化基线
 
-`evals/harness/` 保存 role-dialogue 和 story-qa 的 manifest、固定 fixture 与 holdout。
-`go/harness` 提供复用 `Turn` 和 `Orchestrator` 的离线 adapter、统一 trace 以及最小 A/B
-runner。adapter 默认禁止网络工具和生产状态写入，候选只能携带 prompt/strategy 配置。
+`evals/harness/` 保存 role-dialogue 和 story-qa 的 manifest、固定 fixture 与 holdout，以及 P2 离线 Propose–Compose 示例。
+`go/harness` 提供复用 `Turn` 和 `Orchestrator` 的离线 adapter、统一 `folio-trace/v1` trace、最小 A/B
+runner 与有界预算的 Propose–Compose 生成器。adapter 默认禁止网络工具和生产状态写入，候选只能携带 prompt/model/strategy 配置，且不会接触 holdout 或把 grader verdict 写入 candidate prompt。
 
 ```sh
 go -C go test ./harness
-go -C go test ./harness -run 'TestEvaluateAB'
+go -C go test ./harness -run 'TestEvaluateAB|TestGenerator'
 ```
 
 ## 按需启动设定卡制图服务

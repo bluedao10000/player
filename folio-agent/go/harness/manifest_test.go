@@ -61,4 +61,28 @@ func TestManifestRejectsUnknownAndMutableConfig(t *testing.T) {
 	if err := m.Validate(); err == nil {
 		t.Fatal("online runtime was accepted")
 	}
+	m = validManifest()
+	m.Budget.MaxProposals = -1
+	if err := m.Validate(); err == nil {
+		t.Fatal("negative maxProposals was accepted")
+	}
+	m = validManifest()
+	m.ProposeCompose = &ProposeComposeSpec{Mode: "invalid-mode"}
+	if err := m.Validate(); err == nil {
+		t.Fatal("invalid proposeCompose mode was accepted")
+	}
+	m = validManifest()
+	m.ProposeCompose = &ProposeComposeSpec{Metrics: []string{"unknownMetric"}}
+	if err := m.Validate(); err == nil {
+		t.Fatal("unknown metric dimension was accepted")
+	}
+	m = validManifest()
+	m.Budget.MaxProposals = 2
+	m.Budget.MaxComposes = 1
+	if _, err := ResolveGeneratorConfig(m, GeneratorConfig{MaxProposals: 3}); err == nil {
+		t.Fatal("config exceeding manifest maxProposals was accepted")
+	}
+	if _, err := ResolveGeneratorConfig(m, GeneratorConfig{MaxTokens: m.Budget.MaxTokens + 1}); err == nil {
+		t.Fatal("config exceeding manifest maxTokens was accepted")
+	}
 }

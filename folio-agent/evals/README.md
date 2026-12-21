@@ -25,5 +25,6 @@ go -C go vet ./...
 
 角色质量字段包含声线、情绪、共情和角色一致性。语义分数由离线 `MetricsHook` 或盲评器
 提供，默认不会伪造通过分数。剧情问答同时记录 evidence、citation safety、parser binding
-和 follow-up。候选只能携带 prompt/strategy 配置，不能修改 verifier、评测器、fixture、
-线上状态或工具出口。
+和 follow-up。候选只能携带 prompt/model/strategy 配置，不能修改 verifier、评测器、fixture、
+线上状态或工具出口，也不允许向 candidate prompt 写入 grader verdict。P2 离线 Propose–Compose
+示例见 `harness/README.md` 与 `harness/propose_compose.go`。

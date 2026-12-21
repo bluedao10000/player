@@ -567,6 +567,7 @@ func (s service) writeRoleplayTurn(c *gin.Context) {
 			return roleplay.ErrInvalidTurn
 		}
 		var model roleplay.Model
+		var canaryMatch *harnessCanaryMatch
 		var period time.Time
 		if reroll || (intent == roleplay.Speak && session.State.Mode != roleplay.Ended) {
 			if c.GetBool("guest") {
@@ -595,12 +596,19 @@ func (s service) writeRoleplayTurn(c *gin.Context) {
 				return modelusage.Save(ctx, s.db, event)
 			}
 			model = streamRoleplay(provider)
+			if match, ok := resolveHarnessCanary(harnessFamilyRoleplay, provider.Model, session.ID); ok {
+				canaryMatch = &match
+				model = wrapRoleplayCanaryModel(model, match.Suffix)
+			}
 		}
 		var next roleplay.State
 		if reroll {
 			next, err = roleplay.RerollReply(ctx, model, scene, session.State, input.TargetID, input.ID)
 		} else {
 			next, err = roleplay.Turn(ctx, model, scene, session.State, input.Input, locale)
+		}
+		if canaryMatch != nil {
+			emitHarnessTurnLog(*canaryMatch, classifyHarnessOutcome(ctx, err, ""))
 		}
 		if err != nil {
 			return err

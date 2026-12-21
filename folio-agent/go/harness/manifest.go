@@ -34,30 +34,46 @@ type Budget struct {
 	MaxCases       int `json:"maxCases"`
 	MaxTokens      int `json:"maxTokens"`
 	TimeoutSeconds int `json:"timeoutSeconds"`
+	MaxProposals   int `json:"maxProposals,omitempty"`
+	MaxComposes    int `json:"maxComposes,omitempty"`
 }
 
-// CandidateConfig intentionally contains only prompt and strategy settings. The
-// schema has no fields for verifiers, evaluators, fixtures, state or egress.
+// CandidateConfig intentionally contains only prompt, model, and strategy
+// settings. The schema has no fields for verifiers, evaluators, fixtures, state
+// or egress.
 type CandidateConfig struct {
 	PromptVersion string            `json:"promptVersion"`
 	Strategy      string            `json:"strategy"`
+	Model         string            `json:"model,omitempty"`
 	Parameters    map[string]string `json:"parameters,omitempty"`
 }
 
+// ProposeComposeSpec configures optional manifest-driven offline generation
+// settings. When omitted, existing P0/P1 manifests retain identical hashes.
+type ProposeComposeSpec struct {
+	Mode       string             `json:"mode,omitempty"`
+	Dimensions []string           `json:"dimensions,omitempty"`
+	Model      string             `json:"model,omitempty"`
+	Strategy   string             `json:"strategy,omitempty"`
+	Metrics    []string           `json:"metrics,omitempty"`
+	Weights    map[string]float64 `json:"weights,omitempty"`
+}
+
 type Manifest struct {
-	SchemaVersion string          `json:"schemaVersion"`
-	ID            string          `json:"id"`
-	Parent        string          `json:"parent"`
-	HashSHA256    string          `json:"hashSha256,omitempty"`
-	TaskFamily    string          `json:"taskFamily"`
-	PromptBundle  BundleRef       `json:"promptBundle"`
-	PolicyBundle  BundleRef       `json:"policyBundle"`
-	Runtime       RuntimeLock     `json:"runtime"`
-	EvalSuite     SuiteRef        `json:"evalSuite"`
-	Seed          uint64          `json:"seed"`
-	Holdout       HoldoutRef      `json:"holdout"`
-	Budget        Budget          `json:"budget"`
-	Candidate     CandidateConfig `json:"candidate"`
+	SchemaVersion  string              `json:"schemaVersion"`
+	ID             string              `json:"id"`
+	Parent         string              `json:"parent"`
+	HashSHA256     string              `json:"hashSha256,omitempty"`
+	TaskFamily     string              `json:"taskFamily"`
+	PromptBundle   BundleRef           `json:"promptBundle"`
+	PolicyBundle   BundleRef           `json:"policyBundle"`
+	Runtime        RuntimeLock         `json:"runtime"`
+	EvalSuite      SuiteRef            `json:"evalSuite"`
+	Seed           uint64              `json:"seed"`
+	Holdout        HoldoutRef          `json:"holdout"`
+	Budget         Budget              `json:"budget"`
+	Candidate      CandidateConfig     `json:"candidate"`
+	ProposeCompose *ProposeComposeSpec `json:"proposeCompose,omitempty"`
 }
 
 func (m Manifest) Hash() string {
@@ -90,17 +106,116 @@ func (m Manifest) Validate() error {
 	if m.Budget.MaxCases <= 0 || m.Budget.MaxTokens <= 0 || m.Budget.TimeoutSeconds <= 0 {
 		return errors.New("manifest: budget must be positive")
 	}
-	for key := range m.Candidate.Parameters {
-		key = strings.ToLower(strings.TrimSpace(key))
-		forbidden := []string{"verifier", "evaluator", "fixture", "holdout", "state", "credential", "egress", "tool"}
-		for _, word := range forbidden {
-			if strings.Contains(key, word) {
-				return fmt.Errorf("manifest: candidate parameter %q is restricted", key)
-			}
+	if m.Budget.MaxProposals < 0 || m.Budget.MaxComposes < 0 {
+		return errors.New("manifest: budget proposal and compose limits cannot be negative")
+	}
+	if err := ValidateCandidateConfig(m.Candidate); err != nil {
+		return fmt.Errorf("manifest: %w", err)
+	}
+	if m.ProposeCompose != nil {
+		if err := m.ProposeCompose.Validate(); err != nil {
+			return fmt.Errorf("manifest: %w", err)
 		}
 	}
 	if m.HashSHA256 != "" && !strings.EqualFold(m.HashSHA256, m.Hash()) {
 		return errors.New("manifest: hashSha256 mismatch")
+	}
+	return nil
+}
+
+// ValidateCandidateConfig enforces that candidate configurations stay on the
+// editable prompt/model/strategy surface and never smuggle forbidden controls
+// or grader verdicts into candidate prompts.
+func ValidateCandidateConfig(c CandidateConfig) error {
+	if strings.TrimSpace(c.PromptVersion) == "" {
+		return errors.New("candidate.promptVersion is required")
+	}
+	if strings.TrimSpace(c.Strategy) == "" {
+		return errors.New("candidate.strategy is required")
+	}
+	if err := AssertNoGraderVerdicts(c.PromptVersion); err != nil {
+		return fmt.Errorf("candidate.promptVersion: %w", err)
+	}
+	if err := AssertNoGraderVerdicts(c.Strategy); err != nil {
+		return fmt.Errorf("candidate.strategy: %w", err)
+	}
+	if err := AssertNoGraderVerdicts(c.Model); err != nil {
+		return fmt.Errorf("candidate.model: %w", err)
+	}
+	forbidden := []string{"verifier", "evaluator", "fixture", "holdout", "state", "credential", "egress", "tool", "grader", "verdict"}
+	for rawKey, value := range c.Parameters {
+		key := strings.ToLower(strings.TrimSpace(rawKey))
+		if key == "" {
+			return errors.New("candidate parameter key cannot be empty")
+		}
+		if isSensitiveParameterKey(rawKey) {
+			return fmt.Errorf("candidate parameter %q is a sensitive key", rawKey)
+		}
+		for _, word := range forbidden {
+			if strings.Contains(key, word) {
+				return fmt.Errorf("candidate parameter %q is restricted", key)
+			}
+		}
+		if err := AssertNoGraderVerdicts(rawKey); err != nil {
+			return fmt.Errorf("candidate parameter %q: %w", rawKey, err)
+		}
+		if err := AssertNoGraderVerdicts(value); err != nil {
+			return fmt.Errorf("candidate parameter %q: %w", rawKey, err)
+		}
+	}
+	return nil
+}
+
+var sensitiveKeyReplacer = strings.NewReplacer("_", "", "-", "", ".", "", " ", "")
+
+func isSensitiveParameterKey(rawKey string) bool {
+	collapsed := sensitiveKeyReplacer.Replace(strings.ToLower(strings.TrimSpace(rawKey)))
+	if collapsed == "" {
+		return false
+	}
+	for _, word := range []string{"apikey", "token", "secret", "password", "authorization", "cookie"} {
+		if strings.Contains(collapsed, word) {
+			return true
+		}
+	}
+	return false
+}
+
+func (s ProposeComposeSpec) Validate() error {
+	switch strings.ToLower(strings.TrimSpace(s.Mode)) {
+	case "", "parallel", "sequential":
+	default:
+		return fmt.Errorf("proposeCompose.mode %q must be parallel or sequential", s.Mode)
+	}
+	seenDims := make(map[string]bool, len(s.Dimensions))
+	for _, dim := range s.Dimensions {
+		norm := strings.ToLower(strings.TrimSpace(dim))
+		if norm == "" {
+			return errors.New("proposeCompose.dimensions cannot contain empty values")
+		}
+		if seenDims[norm] {
+			return fmt.Errorf("proposeCompose.dimensions contains duplicate %q", dim)
+		}
+		seenDims[norm] = true
+	}
+	seenMetrics := make(map[string]bool, len(s.Metrics))
+	for _, m := range s.Metrics {
+		canon, ok := NormalizeMetricName(m)
+		if !ok {
+			return fmt.Errorf("proposeCompose.metrics contains unknown dimension %q", m)
+		}
+		if seenMetrics[canon] {
+			return fmt.Errorf("proposeCompose.metrics contains duplicate dimension %q", m)
+		}
+		seenMetrics[canon] = true
+	}
+	for name, weight := range s.Weights {
+		if _, ok := NormalizeMetricName(name); !ok {
+			return fmt.Errorf("proposeCompose.weights contains unknown dimension %q", name)
+		}
+		if !isFiniteNonNegative(weight) {
+			return fmt.Errorf("proposeCompose.weights[%q] must be finite and non-negative", name)
+		}
 	}
 	return nil
 }
