@@ -1,8 +1,8 @@
 {
   "schemaVersion": "folio-harness/v1",
-  "id": "role-dialogue-propose-compose-v2-001",
-  "parent": "role-dialogue-propose-compose-001",
-  "hashSha256": "c23211ea705764bbc235922cd808456403e4bd452537da94424cef783b25b22f",
+  "id": "role-dialogue-propose-compose-v2-002",
+  "parent": "role-dialogue-propose-compose-v2-001",
+  "hashSha256": "12252c25a7f75687a969fc0d272fed46923110e816e148fbe038c730901b9e64",
   "taskFamily": "role-dialogue",
   "promptBundle": {
     "id": "roleplay-main",

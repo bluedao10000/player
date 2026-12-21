@@ -68,6 +68,12 @@ func TestRoleDialogueV2ManifestAndReproducibleBundleHashes(t *testing.T) {
 	if manifest.HashSHA256 == "" || !strings.EqualFold(manifest.HashSHA256, manifest.Hash()) {
 		t.Fatalf("manifest hashSha256 = %q, want %q", manifest.HashSHA256, manifest.Hash())
 	}
+	if manifest.ID != "role-dialogue-propose-compose-v2-002" {
+		t.Fatalf("manifest.id = %q, want role-dialogue-propose-compose-v2-002", manifest.ID)
+	}
+	if manifest.Parent != "role-dialogue-propose-compose-v2-001" {
+		t.Fatalf("manifest.parent = %q, want role-dialogue-propose-compose-v2-001", manifest.Parent)
+	}
 	if manifest.EvalSuite.ID != "role-dialogue-v2" || manifest.EvalSuite.Version != "2" {
 		t.Fatalf("evalSuite = %+v, want role-dialogue-v2 v2", manifest.EvalSuite)
 	}
@@ -307,6 +313,53 @@ func TestRoleDialogueV2DeduplicationIsolationMultiTurnAndOnlineConstraints(t *te
 		if strings.Contains(trainText, token) {
 			t.Fatalf("holdout motif %q leaked into training set", token)
 		}
+	}
+
+	// Regression: ensure all 12 characters keep exactly 3 distinct voice.samples (36 total)
+	// drawn from unrelated daily/work contexts with zero answer leakage.
+	forbiddenSampleLeakage := map[string][]string{
+		"R2-01": {"三号倔驴", "音游", "长条", "菠萝汽水", "耻辱柱", "绝缘胶带", "主板", "焊点", "电烙铁"},
+		"R2-02": {"坩埚", "火候", "烫伤膏", "袖口", "导师", "复试", "实验报告", "烧瓶", "稳流粉"},
+		"R2-03": {"国王", "木偶", "皇冠", "谢幕", "外婆", "监护室", "后台灯", "不急着说话"},
+		"R2-04": {"手机", "信号", "系统", "任务", "复仇", "套路", "戏文", "断刀", "烧刀子", "炭火"},
+		"R2-05": {"淋湿", "诗集", "初版", "补救", "建议", "吸水纸", "受潮", "受了凉", "伞"},
+		"R2-06": {"前奏", "切片", "短视频", "算法", "企划", "夸人", "糖水", "副歌", "签字"},
+		"R2-07": {"石阶", "竹篓", "麦饼", "虎符", "刺客", "火药", "东坡", "挑夫", "亲眼", "添油", "瞎传"},
+		"R2-08": {"电话", "家里", "不问", "不想说", "姜茶", "风速", "台风", "看海", "安静"},
+		"H2-01": {"老瞌睡", "慢七分钟", "桂花糕", "齿轮", "齿数", "竞赛", "初审", "镊子", "放大镜"},
+		"H2-02": {"压力表", "刻度", "停机", "清单", "大道理", "阀门", "扳手", "油渍", "机油"},
+		"H2-03": {"紫外线", "铜钥匙", "夹层", "朱文", "闲章", "印信", "印章", "御印", "朋友圈", "怪话", "盐商"},
+		"H2-04": {"光谱", "噪点", "平滑", "评审", "私事", "打听", "家里", "红光"},
+	}
+	seenSample := map[string]bool{}
+	totalSamples := 0
+	for _, f := range slices.Concat(set.Fixtures, set.Holdout) {
+		rc, err := DecodeRoleplayCase(f)
+		if err != nil {
+			t.Fatalf("decode %s: %v", f.ID, err)
+		}
+		if rc.Scene.Voice == nil || len(rc.Scene.Voice.Samples) != 3 {
+			t.Fatalf("fixture %s must have exactly 3 voice.samples", f.ID)
+		}
+		forbidden := forbiddenSampleLeakage[f.ID]
+		if len(forbidden) == 0 {
+			t.Fatalf("missing leakage guard list for %s", f.ID)
+		}
+		for i, s := range rc.Scene.Voice.Samples {
+			totalSamples++
+			if seenSample[s.Text] {
+				t.Fatalf("duplicate voice sample across suite: %q", s.Text)
+			}
+			seenSample[s.Text] = true
+			for _, bad := range forbidden {
+				if strings.Contains(s.Text, bad) {
+					t.Fatalf("fixture %s voice.samples[%d] leaks case term %q: %q", f.ID, i, bad, s.Text)
+				}
+			}
+		}
+	}
+	if totalSamples != 36 {
+		t.Fatalf("total voice.samples = %d, want 36", totalSamples)
 	}
 }
 
