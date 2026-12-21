@@ -13,8 +13,14 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"time"
 
 	"folio.local/agent/harness"
+)
+
+const (
+	maxEvolutionRounds       = 3
+	defaultStagingEvalBudget = 450 * time.Second // slightly shorter than evaluate.sh's 480s outer timeout
 )
 
 func main() {
@@ -30,10 +36,14 @@ func run() error {
 	candidatePath := flag.String("candidate", "", "optional path to CandidateConfig JSON (defaults to manifest.candidate)")
 	outPath := flag.String("out", "", "optional file path to write immutable EvalArtifact JSON (defaults to stdout)")
 	runID := flag.String("run-id", "", "optional explicit runId override")
+	evolutionRounds := flag.Int("evolution-rounds", 0, "optional evolution round budget (0 disables evolution; 1..3 total rounds including seed)")
 	flag.Parse()
 
 	if strings.TrimSpace(*manifestPath) == "" || strings.TrimSpace(*fixturesPath) == "" {
-		return errors.New("usage: staging_eval.go -manifest <manifest.json> -fixtures <fixtures.json> [-candidate <candidate.json>] [-out <artifact.json>]")
+		return errors.New("usage: staging_eval.go -manifest <manifest.json> -fixtures <fixtures.json> [-candidate <candidate.json>] [-evolution-rounds 0..3] [-out <artifact.json>]")
+	}
+	if err := validateEvolutionRounds(*evolutionRounds); err != nil {
+		return err
 	}
 
 	gatewayCfg, err := harness.LoadStagingGatewayConfigFromEnv(os.Getenv)
@@ -75,11 +85,15 @@ func run() error {
 		selectedCfg = cfg
 	}
 
-	artifact, err := harness.EvaluateStaging(context.Background(), manifest, set, provider, harness.StagingEvalOptions{
-		RunID:          *runID,
-		Source:         "staging",
-		Model:          gatewayCfg.Model,
-		SelectedConfig: selectedCfg,
+	ctx, cancel := context.WithTimeout(context.Background(), defaultStagingEvalBudget)
+	defer cancel()
+
+	artifact, err := harness.EvaluateStaging(ctx, manifest, set, provider, harness.StagingEvalOptions{
+		RunID:           *runID,
+		Source:          "staging",
+		Model:           gatewayCfg.Model,
+		SelectedConfig:  selectedCfg,
+		EvolutionRounds: *evolutionRounds,
 	})
 	if err != nil {
 		return err
@@ -132,4 +146,11 @@ func decodeCandidateConfigFile(raw []byte) (*harness.CandidateConfig, error) {
 		return nil, errors.New("candidate config is empty")
 	}
 	return &cfg, nil
+}
+
+func validateEvolutionRounds(rounds int) error {
+	if rounds < 0 || rounds > maxEvolutionRounds {
+		return fmt.Errorf("staging_eval: -evolution-rounds must be between 0 and %d, got %d", maxEvolutionRounds, rounds)
+	}
+	return nil
 }

@@ -527,6 +527,7 @@ type StagingEvalOptions struct {
 	RunID               string
 	Source              string // defaults to "staging"
 	Model               string // overrides model name recorded on baseline/candidate if unset
+	EvolutionRounds     int    // 0 preserves legacy single-pass staging; 1..3 runs closed-loop evolution
 	BaselineConfig      *CandidateConfig
 	SelectedConfig      *CandidateConfig
 	RoleplayMetricsHook func(RoleplayResult) QualityMetrics
@@ -557,6 +558,14 @@ func EvaluateStaging(
 	}
 	if manifest.Budget.MaxCases < len(set.Fixtures)+len(set.Holdout) {
 		return EvalArtifact{}, fmt.Errorf("staging eval: fixture count %d exceeds maxCases %d", len(set.Fixtures)+len(set.Holdout), manifest.Budget.MaxCases)
+	}
+	if opts.EvolutionRounds != 0 {
+		if opts.EvolutionRounds < 1 || opts.EvolutionRounds > 3 {
+			return EvalArtifact{}, fmt.Errorf("staging eval: evolutionRounds must be 0 or in 1..3, got %d", opts.EvolutionRounds)
+		}
+		if !isRoleDialogueV2(manifest.TaskFamily, set.ID) && manifest.TaskFamily != "story-qa" {
+			return EvalArtifact{}, fmt.Errorf("staging eval: evolutionRounds is only supported for role-dialogue-v2 and story-qa, got taskFamily=%q fixtureSetId=%q", manifest.TaskFamily, set.ID)
+		}
 	}
 	nowFn := opts.Now
 	if nowFn == nil {
@@ -604,16 +613,52 @@ func EvaluateStaging(
 	}
 
 	baselineCandidateID := StableCandidateID(manifest.ID, baselineCfg)
-	selectedCandidateID := StableCandidateID(manifest.ID, selectedCfg)
 	manifestHash := manifest.Hash()
 	trainingHash := TrainingFixturesHash(set.Fixtures)
 
-	runID := strings.TrimSpace(opts.RunID)
-	if runID == "" {
-		runID = stableStagingRunID(manifestHash, set.ID, trainingHash, baselineCandidateID, selectedCandidateID)
+	roleDialogueV2 := isRoleDialogueV2(manifest.TaskFamily, set.ID)
+	metricDims := AllMetricDimensions
+	if manifest.ProposeCompose != nil && len(manifest.ProposeCompose.Metrics) > 0 {
+		metricDims = append([]string(nil), manifest.ProposeCompose.Metrics...)
+	}
+	if roleDialogueV2 {
+		metricDims = append(append([]string(nil), metricDims...), RoleDialogueV2Metrics...)
+	}
+	var metricWeights map[string]float64
+	if manifest.ProposeCompose != nil && len(manifest.ProposeCompose.Weights) > 0 {
+		metricWeights = manifest.ProposeCompose.Weights
+	}
+	gatePolicy := DefaultQualityGatePolicy()
+	if opts.QualityGatePolicy != nil {
+		gatePolicy = *opts.QualityGatePolicy
+	}
+	stagingPolicy := DefaultStagingPolicy()
+	if opts.StagingPolicy != nil {
+		stagingPolicy = *opts.StagingPolicy
 	}
 
-	roleDialogueV2 := isRoleDialogueV2(manifest.TaskFamily, set.ID)
+	if opts.EvolutionRounds > 0 {
+		return evaluateStagingEvolution(ctx, stagingEvolutionParams{
+			manifest:            manifest,
+			set:                 set,
+			provider:            provider,
+			opts:                opts,
+			nowFn:               nowFn,
+			source:              source,
+			holdoutFilter:       holdoutFilter,
+			baselineCfg:         baselineCfg,
+			seedCfg:             selectedCfg,
+			baselineCandidateID: baselineCandidateID,
+			manifestHash:        manifestHash,
+			trainingHash:        trainingHash,
+			metricDims:          metricDims,
+			metricWeights:       metricWeights,
+			gatePolicy:          gatePolicy,
+			stagingPolicy:       stagingPolicy,
+		})
+	}
+
+	selectedCandidateID := StableCandidateID(manifest.ID, selectedCfg)
 	baselineTiming := newTimingRecorder()
 	candidateTiming := newTimingRecorder()
 	baselineRunner, err := buildStagingRunner(manifest, set.ID, provider, baselineTiming, opts)
@@ -630,33 +675,76 @@ func EvaluateStaging(
 	baseEval := runEvaluation(ctx, manifest.ID, baselineCandidateID, baselineRunner, baselineCfg, training, holdout)
 	candEval := runEvaluation(ctx, manifest.ID, selectedCandidateID, candidateRunner, selectedCfg, training, holdout)
 
+	return assembleStagingArtifact(stagingArtifactInput{
+		manifest:            manifest,
+		set:                 set,
+		manifestHash:        manifestHash,
+		trainingHash:        trainingHash,
+		source:              source,
+		optsRunID:           opts.RunID,
+		nowFn:               nowFn,
+		baselineCandidateID: baselineCandidateID,
+		selectedCandidateID: selectedCandidateID,
+		baselineCfg:         baselineCfg,
+		selectedCfg:         selectedCfg,
+		baseEval:            baseEval,
+		candEval:            candEval,
+		baselineTiming:      baselineTiming,
+		candidateTiming:     candidateTiming,
+		metricDims:          metricDims,
+		metricWeights:       metricWeights,
+		gatePolicy:          gatePolicy,
+		stagingPolicy:       stagingPolicy,
+	})
+}
+
+type stagingArtifactInput struct {
+	manifest            Manifest
+	set                 FixtureSet
+	manifestHash        string
+	trainingHash        string
+	source              string
+	optsRunID           string
+	nowFn               func() time.Time
+	baselineCandidateID string
+	selectedCandidateID string
+	baselineCfg         CandidateConfig
+	selectedCfg         CandidateConfig
+	baseEval            Evaluation
+	candEval            Evaluation
+	baselineTiming      *timingRecorder
+	candidateTiming     *timingRecorder
+	metricDims          []string
+	metricWeights       map[string]float64
+	gatePolicy          QualityGatePolicy
+	stagingPolicy       StagingPolicy
+	evolution           *EvolutionSummary
+	ranHoldout          bool
+	technicalFailure    bool
+}
+
+func assembleStagingArtifact(in stagingArtifactInput) (EvalArtifact, error) {
+	roleDialogueV2 := isRoleDialogueV2(in.manifest.TaskFamily, in.set.ID)
+	runID := strings.TrimSpace(in.optsRunID)
+	if runID == "" {
+		runID = stableStagingRunID(in.manifestHash, in.set.ID, in.trainingHash, in.baselineCandidateID, in.selectedCandidateID)
+	}
+
 	ab := ABResult{
-		ManifestID: manifest.ID,
-		Baseline:   baseEval,
-		Candidate:  candEval,
+		ManifestID: in.manifest.ID,
+		Baseline:   in.baseEval,
+		Candidate:  in.candEval,
 		Comparison: ABComparison{
-			BaselineCompleted:  baseEval.Summary.Completed,
-			CandidateCompleted: candEval.Summary.Completed,
-			BaselineErrors:     baseEval.Summary.Errors,
-			CandidateErrors:    candEval.Summary.Errors,
+			BaselineCompleted:  in.baseEval.Summary.Completed,
+			CandidateCompleted: in.candEval.Summary.Completed,
+			BaselineErrors:     in.baseEval.Summary.Errors,
+			CandidateErrors:    in.candEval.Summary.Errors,
 		},
 	}
 
-	metricDims := AllMetricDimensions
-	if manifest.ProposeCompose != nil && len(manifest.ProposeCompose.Metrics) > 0 {
-		metricDims = append([]string(nil), manifest.ProposeCompose.Metrics...)
-	}
-	if roleDialogueV2 {
-		metricDims = append(append([]string(nil), metricDims...), RoleDialogueV2Metrics...)
-	}
-	var metricWeights map[string]float64
-	if manifest.ProposeCompose != nil && len(manifest.ProposeCompose.Weights) > 0 {
-		metricWeights = manifest.ProposeCompose.Weights
-	}
-
-	baseSide, baseDigests := summarizeStagingSide("baseline", baseEval, baselineTiming, metricDims, metricWeights)
-	candSide, candDigests := summarizeStagingSide("candidate", candEval, candidateTiming, metricDims, metricWeights)
-	pairwise := buildPairwiseSummary(baseEval, candEval, baselineTiming, candidateTiming, metricDims, metricWeights, baseSide, candSide)
+	baseSide, baseDigests := summarizeStagingSide("baseline", in.baseEval, in.baselineTiming, in.metricDims, in.metricWeights)
+	candSide, candDigests := summarizeStagingSide("candidate", in.candEval, in.candidateTiming, in.metricDims, in.metricWeights)
+	pairwise := buildPairwiseSummary(in.baseEval, in.candEval, in.baselineTiming, in.candidateTiming, in.metricDims, in.metricWeights, baseSide, candSide)
 
 	// Recompute canonical pool-level composite scores across baseline + candidate
 	// using all staging cases (training + holdout) so qualityGate and pairwise
@@ -664,10 +752,10 @@ func EvaluateStaging(
 	baseEvalCand := EvaluatedCandidate{
 		Label:       "baseline",
 		Origin:      "baseline",
-		CandidateID: baselineCandidateID,
+		CandidateID: in.baselineCandidateID,
 		IsBaseline:  true,
-		Config:      cloneCandidateConfig(baselineCfg),
-		Evaluation:  baseEval,
+		Config:      cloneCandidateConfig(in.baselineCfg),
+		Evaluation:  in.baseEval,
 		Metrics: MetricSummary{
 			Values:       cloneFloatMap(baseSide.Metrics),
 			PresentCount: len(baseSide.Metrics),
@@ -677,25 +765,25 @@ func EvaluateStaging(
 	candEvalCand := EvaluatedCandidate{
 		Label:       "candidate",
 		Origin:      "staging",
-		CandidateID: selectedCandidateID,
+		CandidateID: in.selectedCandidateID,
 		IsBaseline:  false,
-		Config:      cloneCandidateConfig(selectedCfg),
-		Evaluation:  candEval,
+		Config:      cloneCandidateConfig(in.selectedCfg),
+		Evaluation:  in.candEval,
 		Metrics: MetricSummary{
 			Values:       cloneFloatMap(candSide.Metrics),
 			PresentCount: len(candSide.Metrics),
 			TraceMetrics: traceMetricsFromMap(candSide.Metrics),
 		},
 	}
-	poolRanks := RankCandidates([]EvaluatedCandidate{baseEvalCand, candEvalCand}, metricDims, metricWeights)
+	poolRanks := RankCandidates([]EvaluatedCandidate{baseEvalCand, candEvalCand}, in.metricDims, in.metricWeights)
 	for _, r := range poolRanks {
-		if r.CandidateID == baselineCandidateID {
+		if r.CandidateID == in.baselineCandidateID {
 			baseEvalCand.Metrics.CompositeScore = r.CompositeScore
 			baseEvalCand.Metrics.PresentCount = r.PresentCount
 			baseEvalCand.Metrics.Missing = append([]string(nil), r.Missing...)
 			baseSide.Composite = r.CompositeScore
 		}
-		if r.CandidateID == selectedCandidateID {
+		if r.CandidateID == in.selectedCandidateID {
 			candEvalCand.Metrics.CompositeScore = r.CompositeScore
 			candEvalCand.Metrics.PresentCount = r.PresentCount
 			candEvalCand.Metrics.Missing = append([]string(nil), r.Missing...)
@@ -704,18 +792,14 @@ func EvaluateStaging(
 	}
 	pairwise.CompositeDelta = roundScore(candSide.Composite - baseSide.Composite)
 
-	gatePolicy := DefaultQualityGatePolicy()
-	if opts.QualityGatePolicy != nil {
-		gatePolicy = *opts.QualityGatePolicy
-	}
 	genForGate := GenerateResult{
-		ManifestID:   manifest.ID,
+		ManifestID:   in.manifest.ID,
 		ComposeRunID: runID,
 		Baseline:     baseEvalCand,
 		Selected:     candEvalCand,
 	}
-	qualityGate := EvaluateQualityGate(genForGate, ab, gatePolicy)
-	completenessReasons, baselineComplete, requiredMetricsComplete, holdoutNoRegression := evaluateStagingCompleteness(manifest.TaskFamily, set.ID, baseEval, candEval, pairwise)
+	qualityGate := EvaluateQualityGate(genForGate, ab, in.gatePolicy)
+	completenessReasons, baselineComplete, requiredMetricsComplete, holdoutNoRegression := evaluateStagingCompleteness(in.manifest.TaskFamily, in.set.ID, in.baseEval, in.candEval, pairwise)
 	qualityGate.Checks["baselineComplete"] = baselineComplete
 	qualityGate.Checks["requiredMetricsComplete"] = requiredMetricsComplete
 	qualityGate.Checks["holdoutNoRegression"] = holdoutNoRegression
@@ -749,11 +833,68 @@ func EvaluateStaging(
 		slices.Sort(completenessReasons)
 	}
 
-	stagingPolicy := DefaultStagingPolicy()
-	if opts.StagingPolicy != nil {
-		stagingPolicy = *opts.StagingPolicy
+	if in.evolution != nil {
+		evoDimChecks := evaluateEvolutionOverallDimensionGates(in.manifest.TaskFamily, in.set.ID, baseSide.Metrics, candSide.Metrics)
+		for _, dc := range evoDimChecks {
+			qualityGate.Checks[dc.checkName] = dc.ok
+			if !dc.ok {
+				qualityGate.Status = "FAIL"
+				qualityGate.Reasons = append(qualityGate.Reasons, dc.reason)
+				completenessReasons = append(completenessReasons, dc.reason)
+			}
+		}
+		if in.ranHoldout {
+			holdoutMeansOK, holdoutMeanReasons := evaluateHoldoutGroupMetricMeans(in.manifest.TaskFamily, in.set.ID, in.baseEval, in.candEval)
+			qualityGate.Checks["holdoutMetricsNoRegression"] = holdoutMeansOK
+			if !holdoutMeansOK {
+				qualityGate.Status = "FAIL"
+				qualityGate.Reasons = append(qualityGate.Reasons, holdoutMeanReasons...)
+				completenessReasons = append(completenessReasons, holdoutMeanReasons...)
+			}
+		} else {
+			qualityGate.Checks["holdoutMetricsNoRegression"] = false
+			qualityGate.Status = "FAIL"
+			qualityGate.Reasons = append(qualityGate.Reasons, "holdoutMetricsNoRegression check failed")
+		}
+		slices.Sort(qualityGate.Reasons)
+		slices.Sort(completenessReasons)
 	}
-	stagingStatus, stagingReasons := evaluateStagingGate(candSide, pairwise, stagingPolicy, completenessReasons)
+
+	stagingStatus, stagingReasons := evaluateStagingGate(candSide, pairwise, in.stagingPolicy, completenessReasons)
+
+	if in.evolution != nil {
+		if in.ranHoldout {
+			perfOrTechFailed := in.technicalFailure ||
+				!baselineComplete ||
+				!requiredMetricsComplete ||
+				candSide.ErrorRate > in.stagingPolicy.MaxErrorRate ||
+				candSide.TimeoutRate > in.stagingPolicy.MaxTimeoutRate ||
+				candSide.HoldoutErrors > in.stagingPolicy.MaxHoldoutErrors ||
+				(in.stagingPolicy.MaxP95LatencyMs > 0 && candSide.Latency.Total.P95Ms > in.stagingPolicy.MaxP95LatencyMs) ||
+				(in.stagingPolicy.MaxP95TTFTMs > 0 && candSide.Latency.TTFT.P95Ms > in.stagingPolicy.MaxP95TTFTMs)
+			switch {
+			case perfOrTechFailed:
+				in.evolution.StopReason = EvolutionStopTechnical
+			case qualityGate.Status != "PASS" || stagingStatus != "PASS":
+				in.evolution.StopReason = EvolutionStopValidation
+			default:
+				in.evolution.StopReason = EvolutionStopPassed
+			}
+		}
+		evolutionPassed := in.evolution.StopReason == EvolutionStopPassed
+		qualityGate.Checks["evolutionPassed"] = evolutionPassed
+		if !evolutionPassed {
+			qualityGate.Status = "FAIL"
+			reason := fmt.Sprintf("evolution stopReason=%s (evolutionPassed check failed)", in.evolution.StopReason)
+			qualityGate.Reasons = append(qualityGate.Reasons, reason)
+			slices.Sort(qualityGate.Reasons)
+			if stagingStatus == "PASS" {
+				stagingStatus = "FAIL"
+				stagingReasons = append(stagingReasons, reason)
+				slices.Sort(stagingReasons)
+			}
+		}
+	}
 
 	allDigests := append(baseDigests, candDigests...)
 	errorTraces := 0
@@ -770,16 +911,16 @@ func EvaluateStaging(
 	artifact := EvalArtifact{
 		SchemaVersion:       ArtifactSchemaVersion,
 		RunID:               runID,
-		CreatedAt:           nowFn().UTC().Format(time.RFC3339),
-		TaskFamily:          manifest.TaskFamily,
-		Source:              source,
-		ManifestID:          manifest.ID,
-		ManifestHash:        manifestHash,
-		FixtureSetID:        set.ID,
-		TrainingHash:        trainingHash,
-		SelectedCandidateID: selectedCandidateID,
-		BaselineCandidateID: baselineCandidateID,
-		CandidateConfig:     cloneCandidateConfig(selectedCfg),
+		CreatedAt:           in.nowFn().UTC().Format(time.RFC3339),
+		TaskFamily:          in.manifest.TaskFamily,
+		Source:              in.source,
+		ManifestID:          in.manifest.ID,
+		ManifestHash:        in.manifestHash,
+		FixtureSetID:        in.set.ID,
+		TrainingHash:        in.trainingHash,
+		SelectedCandidateID: in.selectedCandidateID,
+		BaselineCandidateID: in.baselineCandidateID,
+		CandidateConfig:     cloneCandidateConfig(in.selectedCfg),
 		QualityGate:         qualityGate,
 		StagingStatus:       stagingStatus,
 		StagingReasons:      stagingReasons,
@@ -804,6 +945,7 @@ func EvaluateStaging(
 			ErrorTraces:        errorTraces,
 			HoldoutTraces:      holdoutTraces,
 			Cases:              allDigests,
+			Evolution:          in.evolution,
 		},
 	}
 	return FinalizeArtifact(artifact)

@@ -25,7 +25,7 @@ def suite_files(family, role_suite="v2"):
     )
 
 
-def evaluator_env(role_suite="v2"):
+def evaluator_env(role_suite="v2", family=None):
     key_name = os.environ["HARNESS_PROVIDER_KEY_NAME"]
     keys = {
         key_name,
@@ -71,6 +71,16 @@ def evaluator_env(role_suite="v2"):
             raise SystemExit("Invalid FOLIO_HARNESS_STAGING_TIMEOUT_SECONDS. Expected a positive integer.")
         env["FOLIO_HARNESS_STAGING_TIMEOUT_SECONDS"] = str(int(raw_timeout))
 
+    raw_evolution = os.environ.get("FOLIO_HARNESS_EVOLUTION_ROUNDS", "")
+    if raw_evolution != "":
+        cleaned_evolution = raw_evolution.strip(" \t")
+        if cleaned_evolution != "":
+            if not re.fullmatch(r"[0-3]", cleaned_evolution):
+                raise SystemExit("Invalid FOLIO_HARNESS_EVOLUTION_ROUNDS. Expected integer in 0..3.")
+            env["FOLIO_HARNESS_EVOLUTION_ROUNDS"] = cleaned_evolution
+    if role_suite == "v1" and family != "story-qa":
+        env["FOLIO_HARNESS_EVOLUTION_ROUNDS"] = "0"
+
     if (provider.strip().lower() == "qianwen-token-plan"
             and api_style.lower() == "chat_completions"):
         if "FOLIO_HARNESS_STAGING_ENABLE_THINKING" not in env:
@@ -106,7 +116,7 @@ def main():
     parser.add_argument("--check", action="store_true", help="verify deployment without model calls or DB writes")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
-    env = evaluator_env(role_suite=args.role_suite)
+    env = evaluator_env(role_suite=args.role_suite, family=args.family)
     manifest_name, fixtures_name = suite_files(args.family, args.role_suite)
     for name in ("propose_compose", "render", "staging_eval", "evaluate.sh",
                  "control/harness-sync.sh", manifest_name, fixtures_name):

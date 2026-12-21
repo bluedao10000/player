@@ -109,6 +109,35 @@ type TraceCaseDigest struct {
 	Error       string             `json:"error,omitempty"`
 }
 
+// Evolution stop reason constants matching the exact artifact JSON protocol.
+const (
+	EvolutionStopPassed     = "passed"
+	EvolutionStopBudget     = "budget"
+	EvolutionStopDuplicate  = "duplicate"
+	EvolutionStopTechnical  = "technical"
+	EvolutionStopValidation = "validation"
+	EvolutionStopPlateau    = "plateau"
+)
+
+// EvolutionRoundSummary records one training-only evolution round in
+// traceSummary.evolution.
+type EvolutionRoundSummary struct {
+	Round             int                `json:"round"`
+	CandidateID       string             `json:"candidateId"`
+	ParentCandidateID string             `json:"parentCandidateId,omitempty"`
+	Focus             string             `json:"focus"`
+	Delta             map[string]float64 `json:"delta"`
+	Blockers          []string           `json:"blockers,omitempty"`
+}
+
+// EvolutionSummary records the bounded closed-loop evolution outcome in
+// traceSummary.evolution.
+type EvolutionSummary struct {
+	MaxRounds  int                     `json:"maxRounds"`
+	StopReason string                  `json:"stopReason"`
+	Rounds     []EvolutionRoundSummary `json:"rounds"`
+}
+
 // ArtifactTraceSummary aggregates redacted trace digests across the run.
 type ArtifactTraceSummary struct {
 	TraceSchemaVersion string            `json:"traceSchemaVersion"`
@@ -116,6 +145,7 @@ type ArtifactTraceSummary struct {
 	ErrorTraces        int               `json:"errorTraces"`
 	HoldoutTraces      int               `json:"holdoutTraces"`
 	Cases              []TraceCaseDigest `json:"cases,omitempty"`
+	Evolution          *EvolutionSummary `json:"evolution,omitempty"`
 }
 
 // EvalArtifact is the immutable, content-addressed JSON output of a staging
@@ -244,6 +274,13 @@ func VerifyArtifact(a EvalArtifact) error {
 	if err := ValidateCandidateConfig(a.CandidateConfig); err != nil {
 		return fmt.Errorf("artifact: %w", err)
 	}
+	if a.TraceSummary.Evolution != nil {
+		if err := verifyArtifactEvolution(a); err != nil {
+			return err
+		}
+	} else if _, exists := a.QualityGate.Checks["evolutionPassed"]; exists {
+		return errors.New("artifact: qualityGate.checks.evolutionPassed is forbidden when traceSummary.evolution is absent")
+	}
 	expected, err := a.ComputeSHA256()
 	if err != nil {
 		return err
@@ -320,6 +357,31 @@ func redactArtifact(a EvalArtifact) EvalArtifact {
 				Error:       redactText(c.Error),
 			}
 		}
+	}
+	if a.TraceSummary.Evolution != nil {
+		ev := a.TraceSummary.Evolution
+		redactedEv := &EvolutionSummary{
+			MaxRounds:  ev.MaxRounds,
+			StopReason: redactText(ev.StopReason),
+		}
+		if ev.Rounds != nil {
+			redactedEv.Rounds = make([]EvolutionRoundSummary, len(ev.Rounds))
+			for i, r := range ev.Rounds {
+				delta := cloneFloatMap(r.Delta)
+				if delta == nil {
+					delta = map[string]float64{}
+				}
+				redactedEv.Rounds[i] = EvolutionRoundSummary{
+					Round:             r.Round,
+					CandidateID:       redactText(r.CandidateID),
+					ParentCandidateID: redactText(r.ParentCandidateID),
+					Focus:             redactText(r.Focus),
+					Delta:             delta,
+					Blockers:          redactStrings(r.Blockers),
+				}
+			}
+		}
+		out.TraceSummary.Evolution = redactedEv
 	}
 	return out
 }
