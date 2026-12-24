@@ -24,6 +24,7 @@ function workCard(w: DiscoveryWork) {
     image: w.hero_asset_key,
     intro: w.intro,
     chapters: w.chapters.length,
+    characters: w.characters.map((c) => c.name),
   }
 }
 export type DiscoverCard = ReturnType<typeof workCard>
@@ -35,6 +36,8 @@ function portraits(w: DiscoveryWork) {
   return [...w.characters]
     .sort((a, b) => byIntroduction(a.name) - byIntroduction(b.name))
     .map((p) => ({
+      slug: p.slug,
+      workSlug: w.slug,
       title: p.name,
       href: p.href,
       subtitle: p.role,
@@ -43,6 +46,10 @@ function portraits(w: DiscoveryWork) {
     }))
 }
 export type Portrait = ReturnType<typeof portraits>[number]
+export type PortraitSource = {
+  chapters: { slug: string; episode?: number }[]
+  characters: { slug: string; name: string }[]
+}
 
 function recentEditions(works: DiscoveryWork[]) {
   const year = (work: DiscoveryWork) =>
@@ -70,23 +77,35 @@ export const discoverHome = async () => {
   const others = ordered.filter((w) => !featured.includes(w))
   const featuredChapter = homeFeaturedChapter(lead)
   const featuredRevision = await homeFeaturedRevision(featuredChapter, latest)
+  const homePortraits = ordered
+    .flatMap((w) => {
+      const cast = portraits(w)
+      const lead = cast.find((p) => p.image) ?? cast[0]
+      return lead ? [lead] : []
+    })
+    .slice(0, 6)
+  const portraitSources: Record<string, PortraitSource> = Object.fromEntries(
+    homePortraits.flatMap((person) => {
+      const w = ordered.find((item) => item.slug === person.workSlug)
+      if (!w) return []
+      return [[w.slug, {
+        chapters: w.chapters.map((c) => ({ slug: c.slug, episode: c.episode })),
+        characters: w.characters.map((c) => ({ slug: c.slug, name: c.name })),
+      }]]
+    }),
+  )
   return {
     weekly,
     latest,
     featuredChapter,
     featuredRevision,
     openingChapters: Object.fromEntries(items.map(w => [w.slug, w.chapters[0]?.slug])),
+    portraitSources,
     latestFetchedAt,
     total: items.length,
     featured: featured.map(workCard),
     covers: others.slice(0, 6).map(workCard),
-    portraits: ordered
-      .flatMap((w) => {
-        const cast = portraits(w)
-        const lead = cast.find((p) => p.image) ?? cast[0]
-        return lead ? [lead] : []
-      })
-      .slice(0, 6),
+    portraits: homePortraits,
     scenes: [classic, ...others]
       .flatMap((w) => {
         const scene = w?.scene
@@ -121,11 +140,13 @@ export const discoverDirectory = async ({ data }: { data: Search & { kind: Direc
       portraits:
         data.kind === 'characters'
           ? portraits(w).filter((p) => matches(w.title, p.title, p.subtitle))
-          : [],
+          : query
+            ? portraits(w).filter((p) => matches(p.title, p.subtitle))
+            : [],
     }))
     .filter((g) =>
       data.kind === 'works'
-        ? matches(g.work.title, g.work.edition)
+        ? matches(g.work.title, g.work.edition) || g.portraits.length > 0
         : g.portraits.length > 0,
     )
   return {

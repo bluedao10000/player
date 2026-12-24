@@ -141,6 +141,24 @@
   padding: 38px 0;
   color: var(--muted);
 }
+.folio-directory-group + .folio-directory-group {
+  margin-top: 32px;
+}
+.folio-directory-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.folio-directory-head h2 {
+  font-family: var(--display);
+  font-size: clamp(19px, 2vw, 24px);
+}
+.folio-directory-head a {
+  color: var(--link);
+  font-size: 13px;
+}
 @media (hover: hover) {
   :is(.folio-person, .folio-tile):hover strong {
     color: var(--sky);

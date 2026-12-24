@@ -112,7 +112,7 @@ ${home ? '<script data-landing id="folio-home-data" type="application/json">' + 
 ${showLoading && !home ? skeleton() : ''}${homeMast}
 <main class="wrap folio-landing-content${home ? ' folio-landing-home' : ''}">
 ${content}
-${links.length ? `<nav>${links.map(c => `<p><a href="${escape(c.href)}">${escape(c.title)}</a></p>`).join('')}</nav>` : ''}
+${links.length ? `<nav class="folio-landing-links">${links.map(c => `<p><a href="${escape(c.href)}">${escape(c.title)}</a></p>`).join('')}</nav>` : ''}
 </main>
 <footer class="wrap foot"><div class="foot-links">${renderToStaticMarkup(createElement(IcpLink))}</div></footer>
 </div>
@@ -192,7 +192,7 @@ export async function landing(url: URL): Promise<Response> {
         }[kind],
         groups.flatMap<Card>((g) =>
           kind === 'works'
-            ? [g.work]
+            ? [...g.portraits, g.work]
             : g.portraits,
         ),
       )

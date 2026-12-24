@@ -57,6 +57,24 @@ body:has(.folio-home-community) .foot-stats-panel {
 }
 
 /* Community Top Bar: Prompt, Search, Direct Character Avatar Rail & Segmented Control */
+:where(.folio-home-community, .folio-home-community *) {
+  box-sizing: border-box;
+}
+
+:where(.folio-home-community :is(h1, h2, h3, p)) {
+  margin: 0;
+}
+
+:where(.folio-home-community a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.folio-home-community button) {
+  cursor: pointer;
+  font: inherit;
+}
+
 .folio-home-community {
   padding-top: 14px;
 }
@@ -322,7 +340,8 @@ body:has(.folio-home-community) .foot-stats-panel {
 }
 
 .folio-agent[hidden],
-.folio-latest[hidden] {
+.folio-latest[hidden],
+.folio-feature[hidden] {
   display: none;
 }
 
