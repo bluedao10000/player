@@ -59,11 +59,11 @@
 }
 body:has(.folio-landing-home) {
   margin: 0;
-  background: #0b0e1a;
-  color: #f4f6ff;
+  background: #f4f6fa;
+  color: #141923;
   font: 400 16px/1.65 var(--font, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif);
 }
-.folio-landing-mast { border-bottom: 1px solid var(--line, #22283b); }
+.folio-landing-mast { border-bottom: 1px solid rgba(20, 25, 35, 0.09); background: rgba(244, 246, 250, 0.94); }
 .folio-landing-mast a, .folio-landing-home {
   width: min(calc(100% - 32px), 1280px);
   margin-inline: auto;
@@ -73,15 +73,15 @@ body:has(.folio-landing-home) {
   align-items: center;
   gap: 9px;
   min-height: 62px;
-  color: inherit;
+  color: #141923;
   font-size: 21px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-decoration: none;
 }
 .folio-landing-home { padding-top: 0; }
 .folio-landing-home nav { margin-block: 24px; }
-.folio-landing-home nav a { color: inherit; }
+.folio-landing-home nav a { color: #141923; background: #ffffff; border: 1px solid rgba(20, 25, 35, 0.09); }
 @media (min-width: 680px) {
   .folio-loading { --loading-gutter: 32px; }
   .folio-loading-header > div { height: 72px; }

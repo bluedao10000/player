@@ -229,3 +229,106 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Option C daylight community card polish scoped strictly to homepage */
+body:has(.folio-home-community) .folio-section {
+  margin-top: 32px;
+}
+body:has(.folio-home-community) .folio-section h2 {
+  font-family: var(--font);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+body:has(.folio-home-community) .folio-section .section-head a {
+  color: var(--sky);
+  font-weight: 600;
+}
+body:has(.folio-home-community) .folio-tile,
+body:has(.folio-home-community) .folio-person {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  padding-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(20, 35, 70, 0.03);
+  transition: border-color 160ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+body:has(.folio-home-community) :is(.folio-tile, .folio-person):hover {
+  border-color: rgba(38, 99, 235, 0.28);
+  transform: translateY(-2px);
+}
+body:has(.folio-home-community) .folio-cover,
+body:has(.folio-home-community) .folio-portrait {
+  border-radius: 0;
+}
+body:has(.folio-home-community) .folio-portrait {
+  aspect-ratio: 4 / 5;
+}
+body:has(.folio-home-community) .folio-portrait img {
+  object-position: center 18%;
+}
+body:has(.folio-home-community) :is(.folio-tile, .folio-person) :is(small, strong, p) {
+  padding-inline: 12px;
+}
+body:has(.folio-home-community) :is(.folio-tile, .folio-person) small {
+  color: var(--muted);
+  margin-top: 10px;
+}
+body:has(.folio-home-community) :is(.folio-tile, .folio-person) strong {
+  font: 650 15px/1.4 var(--font);
+  margin-top: 2px;
+}
+body:has(.folio-home-community) :is(.folio-tile, .folio-person) p {
+  font-size: 13px;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+body:has(.folio-home-community) .folio-scenes a {
+  min-height: 112px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 2px 8px rgba(20, 35, 70, 0.03);
+  transition: border-color 160ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+body:has(.folio-home-community) .folio-scenes a:hover {
+  border-color: rgba(38, 99, 235, 0.28);
+  transform: translateY(-2px);
+}
+body:has(.folio-home-community) .folio-scenes a::after {
+  display: none;
+}
+body:has(.folio-home-community) .folio-scenes img {
+  position: static;
+  z-index: auto;
+  width: 100%;
+  height: 100%;
+  min-height: 112px;
+  object-fit: cover;
+}
+body:has(.folio-home-community) .folio-scenes a > div {
+  padding: 14px 16px;
+}
+body:has(.folio-home-community) .folio-scenes small {
+  color: var(--muted);
+  font-size: 13px;
+}
+body:has(.folio-home-community) .folio-scenes strong {
+  font: 700 16px/1.38 var(--font);
+  color: var(--text);
+  margin-top: 3px;
+}
+@media (min-width: 680px) {
+  body:has(.folio-home-community) .folio-scenes a {
+    grid-template-columns: 200px minmax(0, 1fr);
+    min-height: 128px;
+  }
+  body:has(.folio-home-community) .folio-scenes img {
+    min-height: 128px;
+  }
+}
