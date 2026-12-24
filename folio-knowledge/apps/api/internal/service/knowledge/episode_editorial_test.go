@@ -119,6 +119,9 @@ func TestEpisodeRejectsMislabeledEvidenceAndInvalidSceneDetails(t *testing.T) {
 		{"mislabeled future voice source", "voice sample", func(p *roleplay.Publication) {
 			p.Scenes[0].Voice.Samples[0].Source = "/work/harbor-frequency/chapter/episode-2#paragraph-1"
 		}},
+		{"source on witnessed knowledge", "only for heard", func(p *roleplay.Publication) {
+			p.Scenes[0].Knowledge = append(p.Scenes[0].Knowledge, roleplay.Knowledge{Kind: "witnessed", Text: "灯塔亮着。", Source: "旁人"})
+		}},
 		{"missing scene", "existing scene", func(p *roleplay.Publication) { p.Editorial.Commentary[0].SceneID = "absent" }},
 		{"mislabeled future anchor", "chapter", func(p *roleplay.Publication) {
 			p.Editorial.Commentary[0].PayoffEvidence[0].URL = "/work/harbor-frequency/chapter/episode-2#paragraph-2"

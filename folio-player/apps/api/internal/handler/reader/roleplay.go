@@ -662,7 +662,7 @@ func streamRoleplay(provider aiprovider.Client) roleplay.ModelFunc {
 		var answer strings.Builder
 		err := provider.Stream(ctx, instructions, prompt, func(delta string) error {
 			if answer.Len()+len(delta) > 8192 {
-				return errors.New("roleplay reply exceeds limit")
+				return roleplay.ErrReplyTooLong
 			}
 			_, err := answer.WriteString(delta)
 			return err
