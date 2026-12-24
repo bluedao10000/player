@@ -341,3 +341,14 @@ test('the domestic weekly episode link serves a safe page without fetching chapt
     '/api/v1/reader/roleplay/serial/episode-four/status', '/api/v1/knowledge/worlds/serial',
   ])
 })
+
+test('Tidepost hero and cast portraits resolve to the image service', async t => {
+  const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
+    server: { middlewareMode: true, ws: false, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  t.after(() => vite.close())
+  const { imageUrl } = await vite.ssrLoadModule('/src/lib/images.ts')
+  const { overviewHero } = await vite.ssrLoadModule('/src/features/worlds/work-selection.ts')
+  const hero = overviewHero({ work: { hero_asset_key: '/art/night-post.webp' }, chapters: [], scenes: [] })
+  for (const ref of [hero, '/art/mio.webp', '/art/captain.webp', '/art/keeper.webp'])
+    assert.match(imageUrl(ref), /^https:\/\/img\.folio\.example\/i\/[a-f0-9]{64}$/)
+})
