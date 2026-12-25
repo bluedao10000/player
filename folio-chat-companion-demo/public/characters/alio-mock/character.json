@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "workId": "folio-test-work-b",
+  "workTitle": "角色包替换与会话隔离测试配置",
+  "characterId": "alio-mock",
+  "displayName": "阿澪（测试配置）",
+  "subtitle": "仅用于验证配置可替换性与会话隔离，未生成美术帧",
+  "assetVersion": "test-config-only",
+  "atlasImage": null,
+  "atlasJson": null,
+  "fallbackImage": null,
+  "baseFacing": "right",
+  "defaultAction": "idle",
+  "display": {
+    "targetHeightPx": 84,
+    "minHeightPx": 72,
+    "maxHeightPx": 96,
+    "narrowCompactAvatarPx": 38,
+    "footPadPx": 8,
+    "frameHeightPx": 256
+  },
+  "actions": {
+    "idle": {
+      "tag": "idle",
+      "loop": true,
+      "frameDurationsMs": [300, 300, 90, 300],
+      "travelBodyWidths": 0
+    },
+    "hat_pull": {
+      "tag": "hat_pull",
+      "loop": false,
+      "then": "idle",
+      "frameDurationsMs": [220, 260, 380, 240],
+      "travelBodyWidths": 0
+    }
+  },
+  "intentMap": {
+    "enter_stage": { "action": "idle", "fallbackAction": "idle", "description": "静态站定" },
+    "idle_rest": { "action": "idle", "fallbackAction": "idle", "description": "待机" },
+    "quiet_companion": { "action": "idle", "fallbackAction": "idle", "suppressRandomIdle": true, "description": "安静陪伴" },
+    "curious_step": { "action": "idle", "fallbackAction": "idle", "description": "倾身倾听" },
+    "bashful_react": { "action": "hat_pull", "fallbackAction": "idle", "description": "拉低帽檐掩饰害羞" },
+    "playful_tumble": { "action": "idle", "fallbackAction": "idle", "description": "性格克制不翻滚" },
+    "tap_react": { "action": "hat_pull", "fallbackAction": "idle", "description": "压低帽檐" }
+  },
+  "moodMap": {
+    "calm": { "label": "", "defaultIntent": "idle_rest", "hasDedicatedFrames": false },
+    "warm": { "label": "柔和", "defaultIntent": "curious_step", "hasDedicatedFrames": false },
+    "flustered": { "label": "微慌", "defaultIntent": "bashful_react", "hasDedicatedFrames": false },
+    "sharp": { "label": "锋利", "defaultIntent": "idle_rest", "hasDedicatedFrames": false },
+    "guarded": { "label": "戒备", "defaultIntent": "idle_rest", "hasDedicatedFrames": false },
+    "wavering": { "label": "动摇", "defaultIntent": "idle_rest", "hasDedicatedFrames": false }
+  },
+  "fallback": {
+    "unknownAction": "idle",
+    "missingAssetMode": "static_or_hide"
+  }
+}

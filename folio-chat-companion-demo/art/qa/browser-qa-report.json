@@ -1,0 +1,143 @@
+{
+  "timestamp": "2026-12-25T02:46:51.303Z",
+  "environment": "Simulated Chromium viewports (not physical mobile hardware)",
+  "viewports": {
+    "390x844": {
+      "scrollOverflowX": false,
+      "inputVisible": true,
+      "sendVisible": true,
+      "openingVisible": true,
+      "actorRect": {
+        "x": 130,
+        "y": 681,
+        "w": 96,
+        "h": 96
+      },
+      "miniAvatarVisible": false,
+      "canvasPixels": {
+        "ok": true,
+        "width": 192,
+        "height": 192,
+        "opaque": 8607,
+        "transparent": 27819
+      }
+    },
+    "430x932": {
+      "scrollOverflowX": false,
+      "inputVisible": true,
+      "sendVisible": true,
+      "openingVisible": true,
+      "actorRect": {
+        "x": 129,
+        "y": 769,
+        "w": 96,
+        "h": 96
+      },
+      "miniAvatarVisible": false,
+      "canvasPixels": {
+        "ok": true,
+        "width": 192,
+        "height": 192,
+        "opaque": 7682,
+        "transparent": 28819
+      }
+    },
+    "1440x900": {
+      "scrollOverflowX": false,
+      "inputVisible": true,
+      "sendVisible": true,
+      "openingVisible": true,
+      "actorRect": {
+        "x": 480,
+        "y": 737,
+        "w": 96,
+        "h": 96
+      },
+      "miniAvatarVisible": false,
+      "canvasPixels": {
+        "ok": true,
+        "width": 192,
+        "height": 192,
+        "opaque": 7682,
+        "transparent": 28819
+      }
+    },
+    "320x568": {
+      "scrollOverflowX": false,
+      "inputVisible": true,
+      "sendVisible": true,
+      "openingVisible": true,
+      "actorRect": {
+        "x": 134,
+        "y": 414,
+        "w": 87,
+        "h": 87
+      },
+      "miniAvatarVisible": false,
+      "canvasPixels": {
+        "ok": true,
+        "width": 174,
+        "height": 174,
+        "opaque": 6308,
+        "transparent": 23428
+      }
+    },
+    "390x380-keyboard": {
+      "scrollOverflowX": false,
+      "inputVisible": true,
+      "sendVisible": true,
+      "openingVisible": true,
+      "actorRect": null,
+      "miniAvatarVisible": true
+    }
+  },
+  "checks": [
+    {
+      "name": "Entrance walk & idle settle",
+      "pass": true,
+      "detail": "x: 86 -> 177, action=idle"
+    },
+    {
+      "name": "Same sentence different context (A vs B + paraphrase)",
+      "pass": true
+    },
+    {
+      "name": "Avoid keyword misfires (reversal & quiet)",
+      "pass": true
+    },
+    {
+      "name": "Blush vs self-attribution",
+      "pass": true
+    },
+    {
+      "name": "Roll context gate & negation",
+      "pass": true
+    },
+    {
+      "name": "Drag within bounds & settle",
+      "pass": true,
+      "detail": "x=268"
+    },
+    {
+      "name": "Late reply isolation, reroll replay & history restore no-replay",
+      "pass": true
+    },
+    {
+      "name": "Fault tolerance (disconnect/missing-action/invalid-mood) & accessibility",
+      "pass": true
+    },
+    {
+      "name": "20-turn reading, IME guard & history scroll preservation",
+      "pass": true,
+      "detail": "scrollTop kept at 120px"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedNetwork": [],
+  "video": {
+    "webm": "art/qa/demo-recording.webm",
+    "mp4": "art/qa/demo-recording.mp4",
+    "sizeBytes": 687438
+  }
+}

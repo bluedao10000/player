@@ -1,0 +1,25 @@
+{
+  "stripScaleMultiplier": {},
+  "frameOffsets": {
+    "roll:3": [4, 0],
+    "roll:4": [12, 0]
+  },
+  "cellCropOverrides": {},
+  "standFrameOverrides": {
+    "roll": [7]
+  },
+  "frameSourceOverrides": {
+    "walk:7": {
+      "path": "art/source/walk_frame8_chroma.jpg",
+      "targetHeightRatio": 1.0
+    },
+    "roll:3": {
+      "path": "art/source/roll_frame4_chroma.jpg",
+      "targetHeightRatio": 0.71
+    },
+    "roll:4": {
+      "path": "art/source/roll_frame5_chroma.jpg",
+      "targetHeightRatio": 0.78
+    }
+  }
+}

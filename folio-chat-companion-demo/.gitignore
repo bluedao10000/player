@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+art/qa/_video_tmp/
+art/qa/_frames/
