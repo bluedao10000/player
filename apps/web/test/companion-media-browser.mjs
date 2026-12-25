@@ -30,15 +30,18 @@ try {
   await page.goto(origin + '/work/tidepost?explore=1')
   await page.waitForURL(url => url.searchParams.has('session'))
   const connected = page.waitForResponse(response => new URL(response.url()).pathname.endsWith('/events') && response.ok())
-  await page.getByRole('textbox', { name: /关于.+的问题/ }).fill('红邮筒里面有什么？')
+  const question = '红邮筒里面有什么？'
+  const current = page.locator('.wc-turn').filter({ has: page.getByText(question, { exact: true }) })
+  await page.getByRole('textbox', { name: /关于.+的问题/ }).fill(question)
   await page.getByRole('button', { name: '发送' }).click()
   await connected
   assert.equal((await fetch(api + '/fixture-deliver', { method: 'POST' })).status, 204)
-  await page.locator('.wc-answer p').getByText('红邮筒里有一封没贴邮票的信。', { exact: true }).waitFor()
+  // The persisted fixture has the same answer. Only this turn can show the live preview.
+  await current.locator('.wc-answer p[data-streaming="true"]').getByText('红邮筒里有一封没贴邮票的信。', { exact: true }).waitFor()
   const downloaded = page.waitForResponse(response => new URL(response.url()).pathname === artPath)
   assert.equal((await fetch(api + '/fixture-publish', { method: 'POST' })).status, 204)
 
-  const image = page.locator('.wc-setting-scene img')
+  const image = current.locator('.wc-setting-scene img')
   await image.scrollIntoViewIfNeeded()
   await image.evaluate(img => img.decode())
   const response = await downloaded
