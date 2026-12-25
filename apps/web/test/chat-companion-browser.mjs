@@ -302,8 +302,54 @@ const mime = {
   '.json': 'application/json',
 }
 
+let remoteManifestEnabled = true
+const remoteJinshiPrefix = '/published/v1/companions/packs/apothecary-diaries-s3-2026/jinshi/2026.12.26-cdn-aabbccddeeff'
+const remoteJinshiBundle = {
+  schemaVersion: 1,
+  assetKey: 'apothecary-diaries-s3-2026/jinshi',
+  assetVersion: mockConfig.assetVersion,
+  packSha256: 'a'.repeat(64),
+  atlasUrl: `${remoteJinshiPrefix}/atlas.png`,
+  fallbackUrl: `${remoteJinshiPrefix}/fallback.png`,
+  config: mockConfig,
+  atlas: mockAtlas,
+}
+
 const proxyServer = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1')
+  if (url.pathname === '/published/v1/companions/manifest.json') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify({
+      schemaVersion: 1,
+      manifestVersion: remoteManifestEnabled ? 1 : 2,
+      updatedAt: '2026-12-26T00:00:00Z',
+      enabled: remoteManifestEnabled,
+      packs: {
+        'apothecary-diaries-s3-2026/jinshi': {
+          workId: 'apothecary-diaries-s3-2026',
+          characterId: 'jinshi',
+          displayName: mockConfig.displayName,
+          assetVersion: mockConfig.assetVersion,
+          packSha256: 'a'.repeat(64),
+          packUrl: `${remoteJinshiPrefix}/pack.json`,
+          atlasUrl: `${remoteJinshiPrefix}/atlas.png`,
+          fallbackUrl: `${remoteJinshiPrefix}/fallback.png`,
+        },
+      },
+    }))
+    return
+  }
+  if (url.pathname === `${remoteJinshiPrefix}/pack.json`) {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify(remoteJinshiBundle))
+    return
+  }
+  if (url.pathname === `${remoteJinshiPrefix}/atlas.png`) {
+    res.writeHead(200, { 'Content-Type': 'image/png' }).end(mockAtlasPng)
+    return
+  }
+  if (url.pathname === `${remoteJinshiPrefix}/fallback.png`) {
+    res.writeHead(200, { 'Content-Type': 'image/png' }).end(mockFallbackPng)
+    return
+  }
   if (url.pathname === '/__test-mock-pack/atlas.png') {
     res.writeHead(200, { 'Content-Type': 'image/png' }).end(mockAtlasPng)
     return
@@ -407,7 +453,11 @@ async function openContext(options = {}) {
   await page.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort())
   page.on('response', res => {
     const u = new URL(res.url())
-    if (u.pathname.startsWith('/assets/') || u.pathname.startsWith('/__test-mock-pack/')) {
+    if (
+      u.pathname.startsWith('/assets/') ||
+      u.pathname.startsWith('/__test-mock-pack/') ||
+      u.pathname.startsWith('/published/v1/companions/')
+    ) {
       assetResponses.push({
         path: u.pathname,
         status: res.status(),
@@ -863,6 +913,81 @@ try {
       await context.close()
     }
     console.log('PASS 6: 4 viewports (320x568..1440x900), 20 turns, IME, multiline, history scroll, share dialog, soft-keyboard collapse')
+  }
+
+  // =========================================================================
+  // SCENARIO 7: Remote Ops CDN Manifest Distribution (zero frontend rebuild) + Kill-Switch
+  // =========================================================================
+  {
+    const manifestUrl = `${base}/published/v1/companions/manifest.json`
+    remoteManifestEnabled = true
+
+    // 7a. Character NOT in frontend static registry (jinshi) loads & renders directly from Ops CDN manifest!
+    {
+      resetServerState()
+      serverState.watched.add('apothecary-diaries-s3-2026/episode-12')
+      const { context, page, assetResponses } = await openContext()
+      await page.context().addCookies([{ name: 'folio_guest', value: guestToken, domain: '127.0.0.1', path: '/reader-auth' }])
+      await page.goto(
+        `${base}/work/apothecary-diaries-s3-2026/chapter/episode-12?roleplay=1&companion=1&companionAllow=manifest&companionManifest=${encodeURIComponent(manifestUrl)}#episode-roleplay`,
+        { waitUntil: 'domcontentloaded' },
+      )
+      await page.getByRole('button', { name: '找壬氏聊聊' }).click()
+      const stage = page.locator('[data-companion-stage="1"]')
+      await stage.waitFor()
+      assert.equal(await stage.getAttribute('data-character'), 'apothecary-diaries-s3-2026/jinshi')
+      await page.waitForTimeout(250)
+      const px = await inspectCanvasPixels(page)
+      assert.ok(px.found && px.nonZeroAlpha > 50, `CDN Jinshi failed to draw pixels: ${JSON.stringify(px)}`)
+      const cdnPaths = assetResponses.map(r => r.path)
+      assert.ok(cdnPaths.includes('/published/v1/companions/manifest.json'), 'Expected manifest.json fetch')
+      assert.ok(cdnPaths.includes(`${remoteJinshiPrefix}/pack.json`), 'Expected remote pack.json fetch')
+      assert.ok(cdnPaths.includes(`${remoteJinshiPrefix}/atlas.png`), 'Expected remote atlas.png fetch')
+      assert.ok(!cdnPaths.some(p => p.includes('maomao')), 'Must NOT download Maomao static assets when opening Jinshi from CDN')
+      await context.close()
+    }
+
+    // 7b. Live Ops kill-switch (manifest.enabled = false) immediately disables companion with ZERO pack downloads!
+    {
+      remoteManifestEnabled = false
+      resetServerState()
+      serverState.watched.add('apothecary-diaries-s3-2026/episode-12')
+      const { context, page, assetResponses } = await openContext()
+      await page.context().addCookies([{ name: 'folio_guest', value: guestToken, domain: '127.0.0.1', path: '/reader-auth' }])
+      await page.goto(
+        `${base}/work/apothecary-diaries-s3-2026/chapter/episode-12?roleplay=1&companion=1&companionAllow=manifest&companionManifest=${encodeURIComponent(manifestUrl)}#episode-roleplay`,
+        { waitUntil: 'domcontentloaded' },
+      )
+      await page.getByRole('button', { name: '找壬氏聊聊' }).click()
+      await page.getByRole('textbox', { name: '想对壬氏说什么？' }).waitFor()
+      await page.waitForTimeout(250)
+      assert.equal(await page.locator('[data-companion-stage]').count(), 0)
+      const cdnPaths = assetResponses.map(r => r.path)
+      assert.ok(cdnPaths.includes('/published/v1/companions/manifest.json'), 'Expected manifest.json kill-switch check')
+      assert.ok(!cdnPaths.some(p => p.endsWith('/pack.json') || p.endsWith('/atlas.png')), 'Kill-switch must download zero packs')
+      await context.close()
+    }
+
+    // 7c. Default-off (companion=0) makes ZERO requests even to manifest.json!
+    {
+      remoteManifestEnabled = true
+      resetServerState()
+      serverState.watched.add('apothecary-diaries-s3-2026/episode-12')
+      const { context, page, assetResponses } = await openContext()
+      await page.context().addCookies([{ name: 'folio_guest', value: guestToken, domain: '127.0.0.1', path: '/reader-auth' }])
+      await page.goto(
+        `${base}/work/apothecary-diaries-s3-2026/chapter/episode-12?roleplay=1&companion=0&companionAllow=manifest&companionManifest=${encodeURIComponent(manifestUrl)}#episode-roleplay`,
+        { waitUntil: 'domcontentloaded' },
+      )
+      await page.getByRole('button', { name: '找壬氏聊聊' }).click()
+      await page.getByRole('textbox', { name: '想对壬氏说什么？' }).waitFor()
+      await page.waitForTimeout(200)
+      assert.equal(await page.locator('[data-companion-stage]').count(), 0)
+      assert.equal(assetResponses.filter(r => r.path.startsWith('/published/v1/companions/')).length, 0)
+      await context.close()
+    }
+
+    console.log('PASS 7: Remote Ops CDN manifest loads non-bundled character (zero rebuild), live kill-switch, and default-off zero-fetch')
   }
 
   if (process.env.COMPANION_METRICS_OUT) {

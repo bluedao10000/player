@@ -55,3 +55,27 @@
 - **测试/预发布回退步骤**：
   1. **静态包回退**：在回退到未开启版本时，恢复上一版本的 `index.html` 与 `folio-assets.html`（已发布的带哈希 `/assets/*` 保留兼容旧标签页），或以默认 `VITE_CHAT_COMPANION_ENABLED=false` 重新构建 `apps/web/dist/site` 与 `apps/web/dist/reader-api` 并成套切换。
   2. **确认无残留**：核对目标页无 `/assets/maomao-*.js`、`/assets/atlas-*.png` 请求且 `data-companion-stage` 不存在。
+
+---
+
+## 四、批量制图与 Ops CDN 独立分发（规模化补全角色）
+
+超过首波试点角色后，不再将 PNG 精灵图集写入前端仓库，统一走 **「批量制图流水线 → Ops 审核入库 → 公共 R2 CDN 独立分发」**：
+
+1. **批量制图与质检**（见 `tools/companion-pipeline/README.md`）：
+   - `sync`：拉取线上全部已发布作品、角色与官方立绘，生成可断点续跑的 `roster.json` 与每角色 `spec.json`。
+   - `generate`：带上限控制（`--max-images`）和回执幂等的批量生图器（支持 `prompt-pack` / `gemini` / `openai` / `ark`）。
+   - `normalize`：通用角色无关的抠图去紫/绿边、跨动作等比锁高、躯干居中、脚底对齐，输出 `atlas.png` + `atlas.json` + `fallback.png` + `character.json`、明/暗底接触表与 `qc-report.json`，并自动调用 `validate-companion-packs.mjs --only`。
+   - `review`：生成 `review.html` 交互式动画与立绘对照验收板。
+2. **Ops 审核、版本指针与 R2 CDN 发布**（`apps/ops`）：
+   - 审核面板：受保护路由 `/companions`（API：`/api/companion/packs`、`/review`、`/publish`；数据表：`companion.pack_versions`、`companion.release_pointers`、`companion.manifest_state`、`companion.release_audit`）。
+   - 私有暂存 vs 公共 CDN 隔离：未审核素材仅存私有暂存目录，审核通过并执行 `publish` 后才以不可变路径写入公共 R2 CDN：
+     - `published/v1/companions/packs/<workId>/<characterId>/<assetVersion>-<packSha12>/{pack.json,atlas.png,fallback.png}`（`Cache-Control: public, max-age=31536000, immutable`）
+     - `published/v1/companions/manifest.json`（`Cache-Control: public, max-age=60, stale-while-revalidate=300`）
+   - CLI 一键入库/发布/回滚：
+     - `npm --prefix apps/ops run companion:publish -- --dist-root .local/companion-batch/dist --approve --publish --enable-global`
+     - 回滚单角色：`npm --prefix apps/ops run companion:publish -- --rollback <work>/<char>`
+     - 紧急停用全站放量：`npm --prefix apps/ops run companion:publish -- --disable-global`
+3. **前端零发版生效**：
+   - 国内 H5 开启 `VITE_CHAT_COMPANION_ENABLED=true` 与 `VITE_CHAT_COMPANION_ALLOWLIST=manifest` 后，仅在进入角色扮演页时懒加载 `${mediaOrigin}/published/v1/companions/manifest.json`（所有远端 URL 均经 `manifest.ts` 严格校验，只放行 `mediaOrigin/published/v1/companions/*` 与 `imageOrigin/i/<sha256>`）。
+   - 后续新增第 2–70 个角色、版本回滚或全站停用均在 Ops 完成，**无需改动前端代码或重新部署 H5**（60 秒内生效）。

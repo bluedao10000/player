@@ -147,9 +147,49 @@ export interface CompanionTurnCandidate {
   createdAt: number
 }
 
+export interface CompanionRemoteManifestPackEntry {
+  workId: string
+  characterId: string
+  displayName: string
+  assetVersion: string
+  packSha256: string
+  packUrl: string
+  atlasUrl: string
+  fallbackUrl: string
+  atlasSha256?: string
+  fallbackSha256?: string
+  atlasBytes?: number
+  fallbackBytes?: number
+  frameCount?: number
+  publishedAt?: string
+}
+
+export interface CompanionRemoteManifestV1 {
+  schemaVersion: 1
+  manifestVersion: number
+  updatedAt: string
+  enabled: boolean
+  packs: Record<string, CompanionRemoteManifestPackEntry>
+}
+
+export interface CompanionRemoteBundleV1 {
+  schemaVersion: 1
+  assetKey: string
+  assetVersion: string
+  packSha256?: string
+  atlasSha256?: string
+  fallbackSha256?: string
+  atlasUrl: string
+  fallbackUrl: string
+  config: CharacterPackageConfig
+  atlas: AsepriteAtlas
+}
+
 export interface CompanionTestOverrides {
   enabled?: boolean
   allowlist?: string[]
+  manifestUrl?: string | null
+  manifestData?: CompanionRemoteManifestV1 | null
   extraPacks?: Record<string, () => Promise<LoadedCompanionPack>>
   decodeDelayMs?: Record<string, number>
   forceAtlasFail?: boolean | string[]

@@ -12,6 +12,7 @@
     "build": "next build",
     "start": "next start -H 127.0.0.1",
     "migrate": "node --import tsx scripts/migrate.ts",
+    "companion:publish": "node --import tsx scripts/companion-publish.ts",
     "check": "next typegen && tsc --noEmit",
     "test": "node --import tsx --test --test-concurrency=1 scripts/*.test.ts tests/*.test.ts",
     "check:public": "cd ../.. && python3 tools/check_public_repository.py --index",

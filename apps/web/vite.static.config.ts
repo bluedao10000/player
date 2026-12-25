@@ -16,6 +16,7 @@ export default defineConfig({
     'import.meta.env.VITE_MEDIA_PUBLIC_ORIGIN': JSON.stringify(origins.media),
     'import.meta.env.VITE_CHAT_COMPANION_ENABLED': JSON.stringify(process.env.VITE_CHAT_COMPANION_ENABLED ?? 'false'),
     'import.meta.env.VITE_CHAT_COMPANION_ALLOWLIST': JSON.stringify(process.env.VITE_CHAT_COMPANION_ALLOWLIST ?? ''),
+    'import.meta.env.VITE_CHAT_COMPANION_MANIFEST_URL': JSON.stringify(process.env.VITE_CHAT_COMPANION_MANIFEST_URL ?? ''),
   },
   publicDir: false,
   plugins: [

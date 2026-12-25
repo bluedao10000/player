@@ -4,14 +4,17 @@ import {
   getCompanionTestOverrides,
   isCompanionAllowed,
   isLoopbackHost,
+  isManifestDrivenAllowlist,
   readCompanionFeatureConfig,
   readCompanionHidden,
   writeCompanionHidden,
 } from './config'
 import type { CompanionConversationTracker } from './controller'
 import { resolveCompanionIdentity } from './identity'
+import { fetchCompanionManifest, getCachedCompanionManifest } from './manifest'
 import {
   hasCompanionPack,
+  hasTestOverridePack,
   loadAndDecodeCompanionPack,
   type DecodedCompanionAssets,
 } from './registry'
@@ -26,7 +29,7 @@ import {
   type CompanionRuntimeState,
 } from './scheduler'
 import { decideCompanionIntent } from './turn-adapter'
-import type { CompanionRuntimeMetrics, PerformanceIntent } from './types'
+import type { CompanionRemoteManifestV1, CompanionRuntimeMetrics, PerformanceIntent } from './types'
 import './chat-companion.css'
 
 declare global {
@@ -140,6 +143,7 @@ export function ChatCompanion({
   const [viewportCompact, setViewportCompact] = useState(false)
   const [loaded, setLoaded] = useState<LoadedSlot | null>(null)
   const [loadFailedKey, setLoadFailedKey] = useState<string | null>(null)
+  const [remoteManifest, setRemoteManifest] = useState<{ url: string; data: CompanionRemoteManifestV1 | null } | null>(null)
 
   const stageRef = useRef<HTMLDivElement | null>(null)
   const actorRef = useRef<HTMLDivElement | null>(null)
@@ -201,17 +205,44 @@ export function ChatCompanion({
   }, [hydrated])
 
   // Synchronous feature + identity check so switching A -> B never renders A on the same frame.
-  const featureConfig = hydrated ? readCompanionFeatureConfig() : { enabled: false, allowlist: [], source: 'default-off' as const }
+  const featureConfig = hydrated
+    ? readCompanionFeatureConfig()
+    : { enabled: false, allowlist: [], manifestUrl: null, source: 'default-off' as const }
   const identity = hydrated && featureConfig.enabled
     ? resolveCompanionIdentity({ workSlug: work, sceneCharacter, cast })
     : null
   const assetKey = identity?.assetKey ?? ''
-  const eligible = Boolean(
-    hydrated &&
-    featureConfig.enabled &&
-    identity &&
-    isCompanionAllowed(assetKey, featureConfig) &&
+  const allowedByConfig = Boolean(hydrated && featureConfig.enabled && identity && isCompanionAllowed(assetKey, featureConfig))
+  const hasOverridePack = Boolean(assetKey && hasTestOverridePack(assetKey))
+
+  // Lazily fetch the Ops CDN companion manifest ONLY when feature is enabled, visible, and not hidden.
+  const manifestUrl = featureConfig.manifestUrl
+  const cachedManifest = manifestUrl ? getCachedCompanionManifest(manifestUrl) : null
+  const activeManifest = cachedManifest !== undefined
+    ? cachedManifest
+    : (remoteManifest && remoteManifest.url === manifestUrl ? remoteManifest.data : undefined)
+
+  useEffect(() => {
+    if (!allowedByConfig || !visible || hiddenByUser || !manifestUrl || hasOverridePack) return
+    if (getCachedCompanionManifest(manifestUrl) !== undefined) return
+    const controller = new AbortController()
+    void fetchCompanionManifest(manifestUrl, controller.signal).then(data => {
+      if (controller.signal.aborted) return
+      setRemoteManifest({ url: manifestUrl, data })
+    })
+    return () => controller.abort()
+  }, [allowedByConfig, visible, hiddenByUser, manifestUrl, hasOverridePack])
+
+  const remoteEntry = activeManifest?.enabled ? activeManifest.packs[assetKey] : undefined
+  const blockedByRemoteKillSwitch = Boolean(!hasOverridePack && activeManifest && !activeManifest.enabled)
+  const fallbackBuiltInAllowed = Boolean(
+    !blockedByRemoteKillSwitch &&
+    !isManifestDrivenAllowlist(featureConfig) &&
     hasCompanionPack(assetKey),
+  )
+  const eligible = Boolean(
+    allowedByConfig &&
+    (hasOverridePack || Boolean(remoteEntry) || fallbackBuiltInAllowed),
   )
 
   // Synchronously drop stale assets if character or conversation changed!
@@ -274,7 +305,11 @@ export function ChatCompanion({
     const metrics = getMetrics()
     if (metrics) metrics.packLoads += 1
 
-    void loadAndDecodeCompanionPack(assetKey, controller.signal)
+    void loadAndDecodeCompanionPack(
+      assetKey,
+      controller.signal,
+      remoteEntry ? { entry: remoteEntry, manifestBaseUrl: manifestUrl } : undefined,
+    )
       .then(assets => {
         if (controller.signal.aborted || loadGenRef.current !== gen) return
         const m = getMetrics()
@@ -292,7 +327,7 @@ export function ChatCompanion({
     return () => {
       controller.abort()
     }
-  }, [eligible, visible, hiddenByUser, assetKey, conversationId])
+  }, [eligible, visible, hiddenByUser, assetKey, conversationId, remoteEntry?.packSha256, manifestUrl])
 
   // Draw helper (pure Canvas 2D, zero React state updates!)
   function drawFrame(state: CompanionRuntimeState, assets: DecodedCompanionAssets, displayHeightPx: number) {

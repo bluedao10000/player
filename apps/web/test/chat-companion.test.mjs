@@ -16,7 +16,8 @@ test.after(() => vite.close())
 
 const { sha256Hex, castAliasForName, buildCastIdMap } = await vite.ssrLoadModule('/src/features/worlds/roleplay-cast.ts')
 const { resolveCompanionIdentity } = await vite.ssrLoadModule('/src/features/worlds/companion/identity.ts')
-const { isCompanionAllowed } = await vite.ssrLoadModule('/src/features/worlds/companion/config.ts')
+const { isCompanionAllowed, isManifestDrivenAllowlist } = await vite.ssrLoadModule('/src/features/worlds/companion/config.ts')
+const { resolveApprovedCompanionUrl, parseCompanionManifest } = await vite.ssrLoadModule('/src/features/worlds/companion/manifest.ts')
 const { listRegisteredProductionPackKeys, validateCompanionPackConfig } = await vite.ssrLoadModule('/src/features/worlds/companion/registry.ts')
 const {
   computeFrameCssSize,
@@ -396,4 +397,61 @@ test('conversation tracker survives guest promotion without re-entry and resets 
   tracker.prepareResume('sess-2')
   const s5 = tracker.sync({ ...base, accountId: 'acct-1', guestId: undefined, sessionId: 'sess-2', initialTurnCount: 2 })
   assert.equal(s5.skipEntrance, true)
+})
+
+test('remote CDN manifest URL validator enforces approved media/image origins and parses v1 manifests', () => {
+  // Approved relative companion CDN path resolves against mediaOrigin
+  assert.equal(
+    resolveApprovedCompanionUrl('/published/v1/companions/packs/apothecary-diaries-s3-2026/jinshi/v1-abcdef012345/atlas.png'),
+    'https://media.folio.example/published/v1/companions/packs/apothecary-diaries-s3-2026/jinshi/v1-abcdef012345/atlas.png',
+  )
+  // Approved /i/<sha256> resolves against imageOrigin
+  const digest = 'a'.repeat(64)
+  assert.equal(resolveApprovedCompanionUrl(`/i/${digest}`), `https://img.folio.example/i/${digest}`)
+  // Rejects path traversal, query strings, third-party origins, and non-companion paths
+  assert.equal(resolveApprovedCompanionUrl('/published/v1/companions/../secret.json'), null)
+  assert.equal(resolveApprovedCompanionUrl('/published/v1/companions/manifest.json?foo=1'), null)
+  assert.equal(resolveApprovedCompanionUrl('https://evil.example/published/v1/companions/atlas.png'), null)
+  assert.equal(resolveApprovedCompanionUrl('https://media.folio.example/other/atlas.png'), null)
+  assert.equal(resolveApprovedCompanionUrl('javascript:alert(1)'), null)
+
+  // Manifest parsing keeps valid entries and drops tampered/unapproved entries
+  const parsed = parseCompanionManifest({
+    schemaVersion: 1,
+    manifestVersion: 7,
+    updatedAt: '2026-12-26T00:00:00Z',
+    enabled: true,
+    packs: {
+      'apothecary-diaries-s3-2026/jinshi': {
+        workId: 'apothecary-diaries-s3-2026',
+        characterId: 'jinshi',
+        displayName: '壬氏',
+        assetVersion: '2026.12.26-v1',
+        packSha256: 'b'.repeat(64),
+        packUrl: '/published/v1/companions/packs/apothecary-diaries-s3-2026/jinshi/2026.12.26-v1-bbbbbbbbbbbb/pack.json',
+        atlasUrl: '/published/v1/companions/packs/apothecary-diaries-s3-2026/jinshi/2026.12.26-v1-bbbbbbbbbbbb/atlas.png',
+        fallbackUrl: '/published/v1/companions/packs/apothecary-diaries-s3-2026/jinshi/2026.12.26-v1-bbbbbbbbbbbb/fallback.png',
+      },
+      'apothecary-diaries-s3-2026/bad': {
+        workId: 'apothecary-diaries-s3-2026',
+        characterId: 'bad',
+        displayName: 'Bad',
+        assetVersion: 'v1',
+        packSha256: 'c'.repeat(64),
+        packUrl: 'https://evil.example/published/v1/companions/pack.json',
+        atlasUrl: '/published/v1/companions/atlas.png',
+        fallbackUrl: '/published/v1/companions/fallback.png',
+      },
+    },
+  })
+  assert.ok(parsed)
+  assert.equal(parsed.enabled, true)
+  assert.equal(parsed.manifestVersion, 7)
+  assert.ok(parsed.packs['apothecary-diaries-s3-2026/jinshi'])
+  assert.equal(parsed.packs['apothecary-diaries-s3-2026/bad'], undefined)
+
+  // Manifest-driven allowlist permits any character key without frontend rebuild
+  const manifestCfg = { enabled: true, allowlist: ['manifest'], manifestUrl: 'https://media.folio.example/published/v1/companions/manifest.json', source: 'build' }
+  assert.equal(isManifestDrivenAllowlist(manifestCfg), true)
+  assert.equal(isCompanionAllowed('apothecary-diaries-s3-2026/jinshi', manifestCfg), true)
 })

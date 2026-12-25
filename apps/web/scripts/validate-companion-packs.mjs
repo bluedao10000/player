@@ -231,22 +231,40 @@ function validatePackDir(packDir, expectedWorkId, expectedCharId) {
   )
 }
 
-let validated = 0
-if (fs.existsSync(defaultPacksRoot)) {
-  for (const workDir of fs.readdirSync(defaultPacksRoot, { withFileTypes: true })) {
-    if (!workDir.isDirectory()) continue
-    const workPath = path.join(defaultPacksRoot, workDir.name)
-    for (const charDir of fs.readdirSync(workPath, { withFileTypes: true })) {
-      if (!charDir.isDirectory()) continue
-      validatePackDir(path.join(workPath, charDir.name), workDir.name, charDir.name)
-      validated++
-    }
+const cliArgs = process.argv.slice(2)
+const onlyDirs = []
+const extraDirs = []
+for (let i = 0; i < cliArgs.length; i++) {
+  if (cliArgs[i] === '--only' && cliArgs[i + 1]) {
+    onlyDirs.push(cliArgs[++i])
+  } else {
+    extraDirs.push(cliArgs[i])
   }
 }
 
-for (const extra of process.argv.slice(2)) {
-  validatePackDir(path.resolve(extra), undefined, undefined)
-  validated++
+let validated = 0
+if (onlyDirs.length > 0) {
+  for (const dir of onlyDirs) {
+    validatePackDir(path.resolve(dir), undefined, undefined)
+    validated++
+  }
+} else {
+  if (fs.existsSync(defaultPacksRoot)) {
+    for (const workDir of fs.readdirSync(defaultPacksRoot, { withFileTypes: true })) {
+      if (!workDir.isDirectory()) continue
+      const workPath = path.join(defaultPacksRoot, workDir.name)
+      for (const charDir of fs.readdirSync(workPath, { withFileTypes: true })) {
+        if (!charDir.isDirectory()) continue
+        validatePackDir(path.join(workPath, charDir.name), workDir.name, charDir.name)
+        validated++
+      }
+    }
+  }
+
+  for (const extra of extraDirs) {
+    validatePackDir(path.resolve(extra), undefined, undefined)
+    validated++
+  }
 }
 
 if (validated === 0) {

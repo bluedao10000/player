@@ -16,7 +16,7 @@ function deliveryOrigins() {
 }
 
 const { img: imageOrigin, media: mediaOrigin } = deliveryOrigins()
-export { imageOrigin }
+export { imageOrigin, mediaOrigin }
 
 // PostgreSQL keeps archive references for publication and checksum verification.
 const archivedImage = /^\/art\/(?:episode-scenes\/([a-f0-9]{64})\.jpg|portraits\/([a-f0-9]{64})\.webp)$/

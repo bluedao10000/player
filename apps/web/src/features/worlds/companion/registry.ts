@@ -1,11 +1,19 @@
 import { getCompanionTestOverrides } from './config'
-import type { AsepriteAtlas, CharacterPackageConfig, LoadedCompanionPack } from './types'
+import { resolveApprovedCompanionUrl } from './manifest'
+import type {
+  AsepriteAtlas,
+  CharacterPackageConfig,
+  CompanionRemoteBundleV1,
+  CompanionRemoteManifestPackEntry,
+  LoadedCompanionPack,
+} from './types'
 
 export type CompanionPackLoader = () => Promise<LoadedCompanionPack>
 
 /**
- * Production companion registry. Each entry points to an independent lazy dynamic import
- * so unused characters never inflate initial bundles or trigger asset downloads.
+ * Built-in static companion registry (kept as baseline/offline fallback for Maomao).
+ * New characters (#2..#70+) are published via Ops CDN (`manifest.json` + immutable `pack.json`)
+ * and loaded dynamically at runtime without adding PNGs to the frontend bundle.
  * Mock or test packs must NEVER be registered here.
  */
 const PRODUCTION_PACK_LOADERS: Readonly<Record<string, CompanionPackLoader>> = {
@@ -15,6 +23,7 @@ const PRODUCTION_PACK_LOADERS: Readonly<Record<string, CompanionPackLoader>> = {
 
 const MAX_IMAGE_CACHE_ENTRIES = 6
 const imageCache = new Map<string, HTMLImageElement>()
+const remoteBundleCache = new Map<string, LoadedCompanionPack>()
 
 function recordCache(key: string, image: HTMLImageElement) {
   if (imageCache.has(key)) imageCache.delete(key)
@@ -27,10 +36,16 @@ function recordCache(key: string, image: HTMLImageElement) {
 
 export function clearCompanionImageCache(): void {
   imageCache.clear()
+  remoteBundleCache.clear()
 }
 
 export function listRegisteredProductionPackKeys(): string[] {
   return Object.keys(PRODUCTION_PACK_LOADERS)
+}
+
+export function hasTestOverridePack(assetKey: string): boolean {
+  const overrides = getCompanionTestOverrides()
+  return Boolean(overrides?.extraPacks && Object.prototype.hasOwnProperty.call(overrides.extraPacks, assetKey))
 }
 
 function resolvePackLoader(assetKey: string): CompanionPackLoader | undefined {
@@ -46,6 +61,49 @@ function resolvePackLoader(assetKey: string): CompanionPackLoader | undefined {
 
 export function hasCompanionPack(assetKey: string): boolean {
   return Boolean(resolvePackLoader(assetKey))
+}
+
+async function fetchRemoteCompanionPack(
+  entry: CompanionRemoteManifestPackEntry,
+  manifestBaseUrl: string | null,
+  signal: AbortSignal,
+): Promise<LoadedCompanionPack> {
+  const cacheKey = `${entry.workId}/${entry.characterId}@${entry.packSha256}`
+  const cached = remoteBundleCache.get(cacheKey)
+  if (cached) return cached
+
+  const packUrl = resolveApprovedCompanionUrl(entry.packUrl, manifestBaseUrl)
+  if (!packUrl) throw new Error(`Unapproved companion packUrl for ${entry.workId}/${entry.characterId}`)
+
+  const res = await fetch(packUrl, {
+    method: 'GET',
+    cache: 'force-cache',
+    credentials: 'omit',
+    signal,
+  })
+  if (!res.ok) throw new Error(`Failed to fetch companion pack (${res.status})`)
+  const raw = (await res.json()) as Partial<CompanionRemoteBundleV1>
+  signal.throwIfAborted()
+
+  const assetKey = `${entry.workId}/${entry.characterId}`
+  if (raw.schemaVersion !== 1 || raw.assetKey !== assetKey) {
+    throw new Error(`Invalid companion remote bundle header for ${assetKey}`)
+  }
+  const atlasUrl = resolveApprovedCompanionUrl(raw.atlasUrl ?? entry.atlasUrl, packUrl)
+  const fallbackUrl = resolveApprovedCompanionUrl(raw.fallbackUrl ?? entry.fallbackUrl, packUrl)
+  if (!atlasUrl || !fallbackUrl) {
+    throw new Error(`Unapproved companion image URLs for ${assetKey}`)
+  }
+  const { config, atlas } = validateCompanionPackConfig(raw.config, raw.atlas, assetKey)
+  const loaded: LoadedCompanionPack = {
+    assetKey,
+    config,
+    atlas,
+    atlasUrl,
+    fallbackUrl,
+  }
+  remoteBundleCache.set(cacheKey, loaded)
+  return loaded
 }
 
 function isObject(value: unknown): value is Record<string, unknown> {
@@ -203,16 +261,24 @@ async function decodeImage(url: string, cacheKey: string, signal: AbortSignal, d
 export async function loadAndDecodeCompanionPack(
   assetKey: string,
   signal: AbortSignal,
+  remote?: { entry: CompanionRemoteManifestPackEntry; manifestBaseUrl: string | null },
 ): Promise<DecodedCompanionAssets> {
-  const loader = resolvePackLoader(assetKey)
-  if (!loader) throw new Error(`Unregistered companion pack: ${assetKey}`)
-
   const overrides = getCompanionTestOverrides()
   if (shouldForceFlag(overrides?.forceConfigInvalid, assetKey)) {
     throw new Error(`Simulated invalid companion config: ${assetKey}`)
   }
 
-  const rawPack = await loader()
+  let rawPack: LoadedCompanionPack
+  if (hasTestOverridePack(assetKey)) {
+    const loader = resolvePackLoader(assetKey)!
+    rawPack = await loader()
+  } else if (remote) {
+    rawPack = await fetchRemoteCompanionPack(remote.entry, remote.manifestBaseUrl, signal)
+  } else {
+    const loader = resolvePackLoader(assetKey)
+    if (!loader) throw new Error(`Unregistered companion pack: ${assetKey}`)
+    rawPack = await loader()
+  }
   signal.throwIfAborted()
 
   const { config, atlas } = validateCompanionPackConfig(rawPack.config, rawPack.atlas, assetKey)

@@ -1,7 +1,9 @@
+import { mediaOrigin } from '../../../lib/images'
 import type { CompanionTestOverrides } from './types'
 
 export const COMPANION_HIDDEN_STORAGE_KEY = 'folio.chat-companion.hidden'
 export const DEFAULT_PRODUCTION_ALLOWLIST = ['apothecary-diaries-s3-2026/maomao']
+export const DEFAULT_COMPANION_MANIFEST_PATH = '/published/v1/companions/manifest.json'
 
 declare global {
   interface Window {
@@ -12,6 +14,7 @@ declare global {
 export interface CompanionFeatureConfig {
   enabled: boolean
   allowlist: string[]
+  manifestUrl: string | null
   source: 'default-off' | 'build' | 'preview-query' | 'test-override'
 }
 
@@ -40,12 +43,29 @@ export function getCompanionTestOverrides(): CompanionTestOverrides | undefined 
   return window.__FOLIO_COMPANION_TEST_OVERRIDES__
 }
 
+function defaultManifestUrl(): string | null {
+  if (!mediaOrigin) return null
+  try {
+    const labels = new URL(mediaOrigin).hostname.toLowerCase().split('.')
+    const tld = labels[labels.length - 1]
+    const sld = labels.length >= 2 ? labels[labels.length - 2] : ''
+    if (tld === 'example' || (sld === 'example' && (tld === 'org' || tld === 'com' || tld === 'net'))) return null
+    return `${mediaOrigin.replace(/\/+$/, '')}${DEFAULT_COMPANION_MANIFEST_PATH}`
+  } catch {
+    return null
+  }
+}
+
 export function readCompanionFeatureConfig(): CompanionFeatureConfig {
   const buildEnabled = truthyFlag(import.meta.env?.VITE_CHAT_COMPANION_ENABLED)
   const buildAllowlist = parseAllowlist(import.meta.env?.VITE_CHAT_COMPANION_ALLOWLIST)
+  const rawBuildManifest = (import.meta.env?.VITE_CHAT_COMPANION_MANIFEST_URL as string | undefined)?.trim()
 
   let enabled = buildEnabled
   let allowlist = buildAllowlist.length > 0 ? buildAllowlist : DEFAULT_PRODUCTION_ALLOWLIST
+  let manifestUrl: string | null = rawBuildManifest
+    ? (rawBuildManifest === 'off' ? null : rawBuildManifest)
+    : defaultManifestUrl()
   let source: CompanionFeatureConfig['source'] = buildEnabled ? 'build' : 'default-off'
 
   // Runtime query / test overrides are strictly restricted to loopback preview and local tests.
@@ -64,6 +84,11 @@ export function readCompanionFeatureConfig(): CompanionFeatureConfig {
       if (qAllow !== null) {
         allowlist = parseAllowlist(qAllow)
       }
+      const qManifest = params.get('companionManifest')
+      if (qManifest !== null) {
+        const trimmed = qManifest.trim()
+        manifestUrl = trimmed === '' || trimmed === 'off' ? null : trimmed
+      }
     } catch {
       /* Ignore malformed search params. */
     }
@@ -77,10 +102,13 @@ export function readCompanionFeatureConfig(): CompanionFeatureConfig {
       if (Array.isArray(overrides.allowlist)) {
         allowlist = overrides.allowlist
       }
+      if (overrides.manifestUrl !== undefined) {
+        manifestUrl = overrides.manifestUrl
+      }
     }
   }
 
-  return { enabled, allowlist, source }
+  return { enabled, allowlist, manifestUrl, source }
 }
 
 export function isCompanionAllowed(assetKey: string, config: CompanionFeatureConfig): boolean {
@@ -89,11 +117,15 @@ export function isCompanionAllowed(assetKey: string, config: CompanionFeatureCon
   const slash = assetKey.indexOf('/')
   const workSlug = slash > 0 ? assetKey.slice(0, slash) : ''
   return config.allowlist.some(rule => {
-    if (rule === '*') return true
+    if (rule === '*' || rule === 'manifest') return true
     if (rule === assetKey) return true
     if (workSlug && rule === `${workSlug}/*`) return true
     return false
   })
+}
+
+export function isManifestDrivenAllowlist(config: CompanionFeatureConfig): boolean {
+  return config.allowlist.includes('manifest')
 }
 
 export function readCompanionHidden(): boolean {
