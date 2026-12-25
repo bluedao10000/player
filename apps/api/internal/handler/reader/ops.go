@@ -17,6 +17,7 @@ import (
 	"folio.local/apps/api/internal/repository/catalog"
 	q "folio.local/apps/api/internal/repository/queries/reader"
 	"folio.local/apps/api/internal/service/aiprovider"
+	"folio.local/apps/api/internal/service/modelusage"
 	"github.com/gin-gonic/gin"
 )
 
@@ -77,6 +78,11 @@ func (s service) roleplayPreview(c *gin.Context) {
 	if err != nil {
 		roleplayFailure(c, err)
 		return
+	}
+	// Record platform usage only. Preview never opens a reader session or charges credits.
+	if s.db != nil && strings.TrimSpace(os.Getenv("CONTENT_AI_MODE")) == "agent" {
+		provider.Purpose, provider.Subject = "content", "ops/preview/"+modelusage.NewID()
+		provider.Record = func(ctx context.Context, event modelusage.Event) error { return modelusage.Save(ctx, s.db, event) }
 	}
 	state, err := roleplay.Turn(ctx, streamRoleplay(provider), scene, roleplay.State{Mode: roleplay.Acting}, input, in.Locale)
 	if err != nil {

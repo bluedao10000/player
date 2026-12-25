@@ -177,9 +177,10 @@ var quotaSource string
 var quotaQueries = resources.Statements(quotaSource)
 
 var (
-	ReaderAIQuota      = quotaQueries["ReaderAIQuota"]
-	UseReaderAITurn    = quotaQueries["UseReaderAITurn"]
-	ReaderCreditPeriod = quotaQueries["ReaderCreditPeriod"]
+	ReaderAIQuota        = quotaQueries["ReaderAIQuota"]
+	RoleplayDayAvailable = quotaQueries["RoleplayDayAvailable"]
+	UseReaderAITurn      = quotaQueries["UseReaderAITurn"]
+	ReaderCreditPeriod   = quotaQueries["ReaderCreditPeriod"]
 )
 
 //go:embed roleplay.queries
@@ -194,9 +195,22 @@ var (
 	ConfirmEpisodeWatched = roleplayQueries["ConfirmEpisodeWatched"]
 	CreateRoleplaySession = roleplayQueries["CreateRoleplaySession"]
 	SaveRoleplayTurn      = roleplayQueries["SaveRoleplayTurn"]
-	ChargeRoleplayTurn    = roleplayQueries["ChargeRoleplayTurn"]
 	LockRoleplaySession   = roleplayQueries["LockRoleplaySession"]
 	WeeklyEpisodeWatches  = roleplayQueries["WeeklyEpisodeWatches"]
+)
+
+//go:embed roleplay_runs.queries
+var roleplay_runsSource string
+
+var roleplay_runsQueries = resources.Statements(roleplay_runsSource)
+
+var (
+	FindRoleplayRun     = roleplay_runsQueries["FindRoleplayRun"]
+	StartRoleplayRun    = roleplay_runsQueries["StartRoleplayRun"]
+	RoleplayRunStatus   = roleplay_runsQueries["RoleplayRunStatus"]
+	FailRoleplayRun     = roleplay_runsQueries["FailRoleplayRun"]
+	RecoverRoleplayRuns = roleplay_runsQueries["RecoverRoleplayRuns"]
+	CompleteRoleplayRun = roleplay_runsQueries["CompleteRoleplayRun"]
 )
 
 //go:embed wechat.queries

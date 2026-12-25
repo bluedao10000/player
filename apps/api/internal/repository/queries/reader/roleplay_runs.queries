@@ -1,0 +1,42 @@
+-- name: FindRoleplayRun
+SELECT run_id::text,request_id::text,request_hash,status FROM reader_roleplay_runs
+WHERE reader_id=$1 AND work=$2 AND chapter=$3 AND session_id=$4
+  AND (status='running' OR (request_id=$5 AND status<>'failed'))
+ORDER BY (request_id=$5) DESC LIMIT 1
+
+-- name: StartRoleplayRun
+INSERT INTO reader_roleplay_runs(reader_id,work,chapter,session_id,request_id,request_hash,credit_period_start,quota_day)
+VALUES ($1,$2,$3,$4,$5,$6,$7,CASE WHEN $8 THEN (now() AT TIME ZONE 'Asia/Shanghai')::date END)
+RETURNING run_id::text
+
+-- name: RoleplayRunStatus
+SELECT status FROM reader_roleplay_runs WHERE run_id=$1
+
+-- name: FailRoleplayRun
+UPDATE reader_roleplay_runs SET status='failed' WHERE run_id=$1 AND status='running' AND expires_at>clock_timestamp()
+
+-- name: RecoverRoleplayRuns
+WITH due AS (
+    SELECT run_id FROM reader_roleplay_runs WHERE status='running' AND expires_at<=clock_timestamp()
+    ORDER BY expires_at LIMIT 64 FOR UPDATE SKIP LOCKED
+)
+UPDATE reader_roleplay_runs r SET status='expired' FROM due WHERE r.run_id=due.run_id
+
+-- name: CompleteRoleplayRun
+-- The run token fences out a late worker. Session write and all ledger
+-- mutations share the caller's final transaction. Guest budget was reserved
+-- at admission and survives only successful completion.
+WITH completed AS (
+    UPDATE reader_roleplay_runs SET status='completed'
+    WHERE run_id=$1 AND status='running' AND expires_at>clock_timestamp()
+    RETURNING reader_id,run_id,credit_period_start,quota_day
+), daily AS (
+    INSERT INTO reader_ai_daily_turns(reader_id,quota_day,used)
+    SELECT reader_id,quota_day,1 FROM completed WHERE quota_day IS NOT NULL
+    ON CONFLICT (reader_id,quota_day) DO UPDATE SET used=reader_ai_daily_turns.used+1
+), charged AS (
+    INSERT INTO reader_credit_usage(reader_id,operation_id,period_start,microcredits,reason)
+    SELECT reader_id,run_id,credit_period_start,1000000,'exploration'
+    FROM completed WHERE credit_period_start IS NOT NULL
+)
+SELECT EXISTS(SELECT FROM completed)

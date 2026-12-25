@@ -1,0 +1,41 @@
+# Guangzhou. The two processes share loopback only for their private RPC.
+# Apply this instead of compose.magpie.yaml. No host port is published.
+services:
+  api:
+    env_file: !override
+      - ${READER_ENV_FILE:?reader credentials}
+      - ${FOLIO_AGENT_AUTH_FILE:?private inference token and revision required}
+    environment:
+      CONTENT_AI_MODE: agent
+      FOLIO_AGENT_URL: http://127.0.0.1:4326
+      OPENAI_API_KEY: ""
+      RESEARCH_OPENAI_API_KEY: ""
+      CONTENT_AI_API_KEY: ""
+      EXPLORATION_MODEL_API_KEY: ""
+      MATCH_AI_API_KEY: ""
+      EDITOR_ROLEPLAY_MODEL_API_KEY: ""
+      MAGPIE_API_KEY: ""
+  inference:
+    build:
+      context: ../..
+      dockerfile: apps/agent/Inference.Dockerfile
+    network_mode: service:api
+    depends_on:
+      api:
+        condition: service_started
+        restart: true
+    env_file:
+      - ${MAGPIE_ENV_FILE:?Silicon Valley gateway credentials required}
+      - ${FOLIO_AGENT_AUTH_FILE:?private inference token and revision required}
+    environment:
+      CONTENT_AI_MODE: magpie-only
+      FOLIO_AGENT_LISTEN: 127.0.0.1:4326
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:4326/healthz"]
+      interval: 10s
+      timeout: 4s
+      retries: 5

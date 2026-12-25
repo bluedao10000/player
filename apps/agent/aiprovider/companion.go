@@ -4,9 +4,17 @@ import (
 	"fmt"
 	"net/url"
 	"os"
+	"strconv"
 	"strings"
+	"time"
 
 	"folio.local/apps/agent/gateway"
+)
+
+const (
+	defaultQianwenStreamTimeout = 75 * time.Second
+	minContentAIStreamTimeout   = 5
+	maxContentAIStreamTimeout   = 120
 )
 
 func magpieClient() (Client, error) {
@@ -22,6 +30,9 @@ func magpieClient() (Client, error) {
 }
 
 func CompanionConfig() (Client, error) {
+	if agentMode() {
+		return agentClient(gateway.StreamPath)
+	}
 	if gateway.MagpieOnly() {
 		return magpieClient()
 	}
@@ -47,8 +58,10 @@ func CompanionConfig() (Client, error) {
 	}
 	const deepseek = "https://api.deepseek.com"
 	const openai = "https://api.openai.com"
+	const qianwenTokenPlan = "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1"
 	base, provider := env("CONTENT_AI_BASE_URL"), env("CONTENT_AI_PROVIDER")
 	contentKey, deepseekKey := env("CONTENT_AI_API_KEY"), env("DEEPSEEK_API_KEY")
+	qianwenKey := first(env("QIANWEN_TOKEN_PLAN_API_KEY"), env("QIANWEN_API_KEY"))
 	researchKey := first(env("RESEARCH_OPENAI_API_KEY"), env("OPENAI_API_KEY"))
 	model, protocol := env("CONTENT_AI_MODEL"), env("CONTENT_AI_PROTOCOL")
 	origin := ""
@@ -62,6 +75,10 @@ func CompanionConfig() (Client, error) {
 	}
 	if provider == "" {
 		switch {
+		case origin == "https://token-plan.maas.qianwenaiapi.com":
+			provider = "qianwen-token-plan"
+		case qianwenKey != "":
+			provider = "qianwen-token-plan"
 		case origin == deepseek && !(contentKey != "" && deepseekKey == ""):
 			provider = "deepseek"
 		case origin == openai:
@@ -81,6 +98,9 @@ func CompanionConfig() (Client, error) {
 	key, account := contentKey, first(env("CONTENT_AI_ACCOUNT"), "default")
 	keyField := "CONTENT_AI_API_KEY"
 	switch provider {
+	case "qianwen", "qwen", "qianwen-token-plan":
+		base, model, protocol = first(base, qianwenTokenPlan), first(model, "qwen3.8-flash"), first(protocol, "chat-completions")
+		key, keyField, account = first(qianwenKey, contentKey), "QIANWEN_TOKEN_PLAN_API_KEY", first(env("CONTENT_AI_ACCOUNT"), "qianwen-token-plan")
 	case "deepseek":
 		if origin != "" && origin != deepseek {
 			return Client{}, fmt.Errorf("CONTENT_AI_BASE_URL conflicts with CONTENT_AI_PROVIDER")
@@ -113,7 +133,62 @@ func CompanionConfig() (Client, error) {
 		}
 		return Client{}, fmt.Errorf("configure %s", keyField)
 	}
-	return Client{Base: strings.TrimRight(base, "/"), Model: model, Account: account, key: key, stream: streamOptions{protocol: strings.ReplaceAll(protocol, "-", "_")}}, nil
+	opts := streamOptions{protocol: strings.ReplaceAll(protocol, "-", "_")}
+	if isQianwenProvider(provider) && protocol == "chat-completions" {
+		enableThinking, err := qianwenEnableThinking(env("CONTENT_AI_ENABLE_THINKING"), model)
+		if err != nil {
+			return Client{}, err
+		}
+		streamTimeout, err := qianwenStreamTimeout(env("CONTENT_AI_STREAM_TIMEOUT_SECONDS"))
+		if err != nil {
+			return Client{}, err
+		}
+		opts.enableThinking = enableThinking
+		opts.streamTimeout = streamTimeout
+	}
+	return Client{Base: strings.TrimRight(base, "/"), Model: model, Account: account, key: key, stream: opts}, nil
+}
+
+func isQianwenProvider(provider string) bool {
+	switch provider {
+	case "qianwen", "qwen", "qianwen-token-plan":
+		return true
+	default:
+		return false
+	}
+}
+
+func qianwenEnableThinking(raw, model string) (*bool, error) {
+	switch strings.ToLower(strings.TrimSpace(raw)) {
+	case "":
+		if strings.EqualFold(strings.TrimSpace(model), "qwen3.8-flash") {
+			v := false
+			return &v, nil
+		}
+		return nil, nil
+	case "false":
+		v := false
+		return &v, nil
+	case "true":
+		v := true
+		return &v, nil
+	case "auto":
+		return nil, nil
+	default:
+		return nil, fmt.Errorf("invalid CONTENT_AI_ENABLE_THINKING")
+	}
+}
+
+func qianwenStreamTimeout(raw string) (time.Duration, error) {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return defaultQianwenStreamTimeout, nil
+	}
+	sec, err := strconv.Atoi(raw)
+	if err != nil || sec < minContentAIStreamTimeout || sec > maxContentAIStreamTimeout {
+		return 0, fmt.Errorf("invalid CONTENT_AI_STREAM_TIMEOUT_SECONDS")
+	}
+	return time.Duration(sec) * time.Second, nil
 }
 
 func first(values ...string) string {

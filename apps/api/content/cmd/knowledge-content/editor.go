@@ -216,7 +216,9 @@ func previewEpisode(ctx context.Context, db *pgxpool.Pool, args []string, in io.
 		if turn.ID == "" {
 			turn.ID = strconv.Itoa(len(session.State.Turns) + 1)
 		}
-		session.State, err = roleplay.Turn(ctx, roleplay.ModelFunc(previewModel), scene, session.State, turn, input.Locale)
+		session.State, err = roleplay.Turn(ctx, roleplay.ModelFunc(func(ctx context.Context, instructions, prompt string) (string, error) {
+			return previewModel(ctx, db, instructions, prompt)
+		}), scene, session.State, turn, input.Locale)
 		if err != nil {
 			return result, fmt.Errorf("preview turn %d: %w", i+1, err)
 		}
@@ -225,8 +227,8 @@ func previewEpisode(ctx context.Context, db *pgxpool.Pool, args []string, in io.
 	return result, nil
 }
 
-func previewModel(ctx context.Context, instructions, prompt string) (string, error) {
-	provider, err := aiprovider.StreamConfig("EDITOR_ROLEPLAY_MODEL")
+func previewModel(ctx context.Context, db *pgxpool.Pool, instructions, prompt string) (string, error) {
+	provider, err := aiprovider.PreviewClient(db)
 	if err != nil {
 		if errors.Is(err, aiprovider.ErrStreamNotConfigured) {
 			return "", errors.New("set EDITOR_ROLEPLAY_MODEL_BASE_URL and EDITOR_ROLEPLAY_MODEL_MODEL to generate a preview")

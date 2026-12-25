@@ -328,6 +328,7 @@ var (
 	AddConflictingBangumiSource    = ops_editorialQueries["AddConflictingBangumiSource"]
 	DeleteConflictingBangumiSource = ops_editorialQueries["DeleteConflictingBangumiSource"]
 	ReadEditorialLegacyID          = ops_editorialQueries["ReadEditorialLegacyID"]
+	CountAgentPreviews             = ops_editorialQueries["CountAgentPreviews"]
 )
 
 //go:embed plans.queries

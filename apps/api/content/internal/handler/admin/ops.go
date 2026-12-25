@@ -258,7 +258,7 @@ func (h opsHandler) preview(ctx context.Context, input previewRequest) (previewR
 	if turn.Validate() != nil || turn.Intent() != roleplay.Speak {
 		return response, errPreviewInput
 	}
-	provider, err := aiprovider.StreamConfig("EDITOR_ROLEPLAY_MODEL")
+	provider, err := aiprovider.PreviewClient(h.db)
 	if err != nil {
 		return response, errModelMissing
 	}

@@ -4,6 +4,8 @@
 !apps/agent/companion/**
 !apps/agent/exploration/**
 !apps/agent/gateway/**
+!apps/agent/aiprovider/**
+!apps/agent/modelusage/**
 !apps/agent/internal/**
 !apps/agent/roleplay/**
 !apps/api/content/internal/**

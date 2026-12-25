@@ -80,6 +80,8 @@ jobs:
         run: python3 -m unittest discover -s apps/agent/tools/harness
       - name: Build the Agent image from the shared npm lockfile
         run: docker build -f apps/agent/Dockerfile .
+      - name: Build the private inference gateway
+        run: docker build -f apps/agent/Inference.Dockerfile .
 
   knowledge:
     if: github.event_name != 'workflow_dispatch' || inputs.scope == 'knowledge' || inputs.scope == 'all'

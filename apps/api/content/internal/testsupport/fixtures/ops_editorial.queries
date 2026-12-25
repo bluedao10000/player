@@ -19,3 +19,8 @@ DELETE FROM work_sources WHERE provider='bangumi' AND external_id='99'
 
 -- name: ReadEditorialLegacyID
 SELECT legacy_work_id::text FROM knowledge_editorial_works WHERE work=$1
+
+-- name: CountAgentPreviews
+SELECT count(*) FROM model_calls
+ WHERE purpose='content' AND subject LIKE 'ops/draft-preview/%'
+ AND requested_model='agent/test-v1' AND outcome='ok' AND total_tokens=8
