@@ -12,6 +12,3 @@ func CompanionConfig() (Client, error)           { return provider.CompanionConf
 func StreamConfig(prefix string) (Client, error) { return provider.StreamConfig(prefix) }
 
 type StreamError = provider.StreamError
-
-func Config(prefix string) (Client, error) { return provider.Config(prefix) }
-func TypeSafe() (Client, error)            { return provider.TypeSafe() }

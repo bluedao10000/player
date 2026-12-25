@@ -40,10 +40,6 @@ test('atoms render accessible semantic markup with design variants', () => {
   const shimmer = renderToStaticMarkup(createElement(ui.ShimmerText, null, '正在查阅角色资料…'))
   assert.match(shimmer, /class="ui-shimmer"/)
 
-  const meter = renderToStaticMarkup(createElement(ui.SignalMeter, { bars: 2, tone: 'amber' }))
-  assert.equal((meter.match(/data-on="true"/g) ?? []).length, 2)
-  assert.equal((meter.match(/data-on="false"/g) ?? []).length, 1)
-
   const segmented = renderToStaticMarkup(createElement(ui.SegmentedControl, {
     options: [{ value: 'a', label: '按剧情' }, { value: 'b', label: '聊角色' }],
     value: 'b',
@@ -58,7 +54,7 @@ test('atoms render accessible semantic markup with design variants', () => {
   assert.match(copy, /aria-label="复制回答"/)
 })
 
-test('primitives render GlideMenu, Collapsible, ThinkingTrace, ActionCard, AnswerActionBar, and TopicDock cleanly under SSR', () => {
+test('primitives render GlideMenu, Collapsible, ThinkingTrace, AnswerActionBar, and TopicDock cleanly under SSR', () => {
   const menu = renderToStaticMarkup(createElement(ui.GlideMenu, null,
     createElement('button', { type: 'button', 'data-menu-row': '' }, '第一项'),
   ))
@@ -82,20 +78,6 @@ test('primitives render GlideMenu, Collapsible, ThinkingTrace, ActionCard, Answe
   assert.match(trace, /class="ui-shimmer"/)
   assert.match(trace, /class="ui-chip"/)
   assert.match(trace, /example\.org/)
-
-  const card = renderToStaticMarkup(createElement(ui.ActionCard, {
-    title: '要放开防剧透保护并重新回答吗？',
-    body: '说明文案',
-    statusLabel: '防剧透保护中',
-    statusBars: 2,
-    statusTone: 'amber',
-    primaryLabel: '允许剧透重答',
-    onPrimary: () => {},
-    alternatives: [{ id: 'edit', label: '换个问法', hint: '修改当前问题再发', onSelect: () => {} }],
-  }))
-  assert.match(card, /class="ui-action-card"/)
-  assert.match(card, /允许剧透重答/)
-  assert.match(card, /其他方式/)
 
   const bar = renderToStaticMarkup(createElement(ui.AnswerActionBar, {
     copyText: '回答正文',

@@ -180,13 +180,9 @@ func inputID(scope Scope, b Branch, r Request) string {
 	return h[:8] + "-" + h[8:12] + "-" + h[12:16] + "-" + h[16:20] + "-" + h[20:]
 }
 
-// Finalize commits a scene and all its derived state atomically. The model runs
+// finalize commits a scene and all its derived state atomically. The model runs
 // outside the lock. Competing drafts are checked against the immutable input
 // revision, and exact replays return the original snapshot.
-func Finalize(ctx context.Context, db *pgxpool.Pool, scope Scope, id string, in Request, generate Generator) (Result, error) {
-	return finalize(ctx, db, scope, id, in, generate, nil)
-}
-
 func finalize(ctx context.Context, db *pgxpool.Pool, scope Scope, id string, in Request, generate Generator, attempt *int) (Result, error) {
 	if in.ExpectedRevision == nil || *in.ExpectedRevision < 0 || !word(in.Question, 1500) {
 		return Result{}, ErrInvalid

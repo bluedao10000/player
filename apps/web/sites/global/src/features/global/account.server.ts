@@ -18,10 +18,6 @@ const baseSepolia = '84532'
 const sessionPattern = /^[0-9a-f]{64}$/
 const readerPattern = /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/
 
-export function globalWalletEnabled() {
-  return globalSettings().walletEnabled
-}
-
 function testPaymentPanel(settings: GlobalSettings, id: string) {
   if (!settings.testPaymentEnabled) return ''
   return `<section class="account-card" id="test-payment" data-reader="${id}" tabindex="-1" aria-labelledby="test-payment-title">

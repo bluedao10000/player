@@ -30,4 +30,4 @@
 
 ## 已发布新番的三语同步
 
-publish-loop.sh 在生成公开版本后调用 translation-signal.py。把两个脚本及 translation-model.sh、translation-model.mjs 一起安装在 `OPS_NEWSROOM_DIR` 指定的目录，保留原有发布锁。translation.signal 只保存公开版本清单与已发布任务状态的组合摘要。模型脚本由授权发布机通过 SSH 调用，使用 Ops 容器已选择的私网 Agent 或旧版 Magpie 配置。只传公开文案和术语，不传草稿、凭证或用户资料。翻译端故障不撤销已完成的中文发布。发布机的安装和回滚步骤见 folio-global-reader/docs/episode-translations.md。
+publish-loop.sh 在生成公开版本后调用 translation-signal.py。把两个脚本及 translation-model.sh、translation-model.mjs 一起安装在 `OPS_NEWSROOM_DIR` 指定的目录，保留原有发布锁。translation.signal 只保存公开版本清单与已发布任务状态的组合摘要。模型脚本由授权发布机通过 SSH 调用，使用 Ops 容器已选择的私网 Agent 或旧版 Magpie 配置。只传公开文案和术语，不传草稿、凭证或用户资料。翻译端故障不撤销已完成的中文发布。发布机的安装和回滚步骤见 [global-deploy.md](../../../docs/global-deploy.md) 及 `tools/global/episode-translations.mjs`。

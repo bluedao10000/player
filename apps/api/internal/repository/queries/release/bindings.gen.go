@@ -29,15 +29,3 @@ var (
 	InsertReceipt        = receiveQueries["InsertReceipt"]
 	VerifyInstalledScope = receiveQueries["VerifyInstalledScope"]
 )
-
-//go:embed send.queries
-var sendSource string
-
-var sendQueries = resources.Statements(sendSource)
-
-var (
-	TryLockSender         = sendQueries["TryLockSender"]
-	InterruptOpenAttempts = sendQueries["InterruptOpenAttempts"]
-	ClaimRelease          = sendQueries["ClaimRelease"]
-	RecordDelivery        = sendQueries["RecordDelivery"]
-)

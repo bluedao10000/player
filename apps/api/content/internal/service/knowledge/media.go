@@ -229,10 +229,6 @@ func ResumeCorrectedImage(ctx context.Context, db *pgxpool.Pool, slot int) error
 
 // The advisory lock serializes admission across worker replicas. Polling reuses
 // the Pi task identity even if the worker exits before committing its result.
-func SyncMedia(ctx context.Context, db *pgxpool.Pool, target agentclient.Target) error {
-	return syncMedia(ctx, db, target, 0)
-}
-
 func SyncCompanionMediaSlot(ctx context.Context, db *pgxpool.Pool, target agentclient.Target, slot int) error {
 	if slot <= 0 {
 		return fmt.Errorf("companion slot is required")

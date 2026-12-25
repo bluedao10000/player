@@ -158,7 +158,6 @@ export type WorldOverview = Localized & {
     chapters: ChapterCard[]
   })[]
 }
-export type HomeWorld = WorldCard & { scene_previews: SceneCard[] }
 export type CharacterDetail = Localized & {
   _folio_editorial?: EditorialProjection
   intro: string | null
@@ -202,8 +201,6 @@ function worldKey(key: string) {
 export type DiscoveryWork = WorldCard & { chapters: ChapterCard[]; characters: CharacterCard[]; scene: SceneCard | null }
 export const sitemapEntries = (serverOrigin?: string) => request<{ items: { href: string; lastmod: string | null }[] }>('sitemap-entries', serverOrigin)
 export const discoveryCatalog = (serverOrigin?: KnowledgeServer) => request<Localized & { items: DiscoveryWork[] }>('discovery', serverOrigin)
-export const homeWorlds = (server?: KnowledgeServer) =>
-  request<Localized & { items: HomeWorld[] }>('worlds?placement=home', server)
 export const getWorld = (work: string, serverOrigin?: KnowledgeServer, locale?: 'en') =>
   request<WorldOverview>('worlds/' + worldKey(work) + (locale ? '?locale=en' : ''), serverOrigin)
 export const worldCharacter = (work: string, slug: string, serverOrigin?: KnowledgeServer, locale?: 'en') =>

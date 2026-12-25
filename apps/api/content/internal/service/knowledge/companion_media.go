@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"regexp"
 	"strings"
 	"time"
@@ -243,12 +242,4 @@ func CompanionMediaCost(ctx context.Context, db *pgxpool.Pool, batch string, fro
 		out["unit_cost_micros"] = float64(r.Cost) / float64(r.Exposed)
 	}
 	return out, nil
-}
-
-func RecordCompanionSceneGap(ctx context.Context, db *pgxpool.Pool, version int64, target string) error {
-	_, err := db.Exec(ctx, q.CompanionMediaObserveGap, version, "scene", target)
-	if err != nil {
-		return fmt.Errorf("record exact scene gap: %w", err)
-	}
-	return nil
 }

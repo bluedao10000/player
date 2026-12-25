@@ -777,10 +777,6 @@ func advanceStrategyParameter(params map[string]string, spec evolutionStrategySp
 	}
 }
 
-func canonicalParametersSignature(params map[string]string) string {
-	return canonicalEvolutionDedupSignature(false, params)
-}
-
 // canonicalEvolutionDedupSignature hashes normalized Parameters content for
 // deduplication. On role-dialogue-v2 it excludes empathy_pacing so replacing
 // legacy empathy_pacing alone can never satisfy deduplication.

@@ -1,15 +1,12 @@
 .DS_Store
 .env
 .env.local
+.env.*
+!.env.example
 .local/
-node_modules/
 node_modules/
 dist/
 .tanstack/
-.DS_Store
-.env
-.env.*
-!.env.example
 data/*.sqlite*
 apps/api/api
 apps/api/egress-proxy
@@ -58,13 +55,13 @@ tunnel-token
 /compose.local-env
 /deploy/*/
 !/deploy/cloudflare/
+!/deploy/content/
 !/deploy/gateway/
-!/deploy/origin/
+!/deploy/global/
 !/deploy/image-service/
-!/deploy/model-gateway/
+!/deploy/origin/
 !/deploy/pg-backup/
-!/deploy/umami/
-!/deploy/workbench/
+!/deploy/pg-reader-backup/
 settings
 lane.env
 proxy.env
@@ -89,12 +86,9 @@ compose.override.yml
 __pycache__/
 .pytest_cache/
 
-!/deploy/content/
-!/deploy/pg-reader-backup/
 .agent.env
 *.tsbuildinfo
 
-!/deploy/global/
 /apps/web/sites/global/src/routeTree.public.gen.js
 .dev.vars*
 .wrangler/

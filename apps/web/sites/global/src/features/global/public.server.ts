@@ -80,10 +80,6 @@ function paragraph(text: string | null | undefined) {
   return text ? `<p>${escape(text)}</p>` : ''
 }
 
-export function globalPage(path: string, heading: string, body: string, status = 200, parent?: { path: string; title: string }, index = status === 200) {
-  return renderGlobalPage(globalSettings(), path, heading, body, status, parent, index)
-}
-
 export function renderGlobalPage(settings: GlobalSettings, path: string, heading: string, body: string, status = 200, parent?: { path: string; title: string }, index = status === 200) {
   const title = escape(`${heading} · ${t('brand')}`)
   const origin = settings.siteOrigin

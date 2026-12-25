@@ -234,11 +234,6 @@ func Published(ctx context.Context, tx pgx.Tx, version int64, domains []string, 
 	return published(ctx, tx, version, domains, snapshot, false)
 }
 
-// PublishedLinked limits visible assertion heads to revisions with authored outgoing links.
-func PublishedLinked(ctx context.Context, tx pgx.Tx, version int64, domains []string, snapshot string) ([]Assertion, error) {
-	return published(ctx, tx, version, domains, snapshot, true)
-}
-
 func published(ctx context.Context, tx pgx.Tx, version int64, domains []string, snapshot string, linkedOnly bool) ([]Assertion, error) {
 	rows, err := tx.Query(ctx, q.SQL["Published"], version, domains, snapshot, linkedOnly)
 	if err != nil {

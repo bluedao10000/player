@@ -23,17 +23,6 @@ var (
 	CountPublishedExtensions   = acceptanceQueries["CountPublishedExtensions"]
 )
 
-//go:embed alipay.queries
-var alipaySource string
-
-var alipayQueries = resources.Statements(alipaySource)
-
-var (
-	CreateMembershipReader  = alipayQueries["CreateMembershipReader"]
-	CreateMembershipSession = alipayQueries["CreateMembershipSession"]
-	CountPaidTerms          = alipayQueries["CountPaidTerms"]
-)
-
 //go:embed auth.queries
 var authSource string
 
@@ -350,67 +339,6 @@ var (
 	ModifyStoryBlock    = schemaQueries["ModifyStoryBlock"]
 	StorySnapshot       = schemaQueries["StorySnapshot"]
 	PlaceStoryChapter   = schemaQueries["PlaceStoryChapter"]
-)
-
-//go:embed snapshot.queries
-var snapshotSource string
-
-var snapshotQueries = resources.Statements(snapshotSource)
-
-var (
-	SetSourceURLs              = snapshotQueries["SetSourceURLs"]
-	FindSharedWork             = snapshotQueries["FindSharedWork"]
-	CountActiveWorks           = snapshotQueries["CountActiveWorks"]
-	CountWorkRecords           = snapshotQueries["CountWorkRecords"]
-	CountTitleMatches          = snapshotQueries["CountTitleMatches"]
-	WorkTitle                  = snapshotQueries["WorkTitle"]
-	CountStaging               = snapshotQueries["CountStaging"]
-	CountWorks                 = snapshotQueries["CountWorks"]
-	RejectFixtureTitle         = snapshotQueries["RejectFixtureTitle"]
-	AllowFixtureTitle          = snapshotQueries["AllowFixtureTitle"]
-	LatestChangedCounts        = snapshotQueries["LatestChangedCounts"]
-	SetRetention               = snapshotQueries["SetRetention"]
-	ActiveWorkTitle            = snapshotQueries["ActiveWorkTitle"]
-	LatestDeletionCount        = snapshotQueries["LatestDeletionCount"]
-	CountRunningSyncs          = snapshotQueries["CountRunningSyncs"]
-	CreateOrphanRun            = snapshotQueries["CreateOrphanRun"]
-	CreateOrphanRecord         = snapshotQueries["CreateOrphanRecord"]
-	SyncStatus                 = snapshotQueries["SyncStatus"]
-	CountDistinctProviderWorks = snapshotQueries["CountDistinctProviderWorks"]
-	CountProviderConflicts     = snapshotQueries["CountProviderConflicts"]
-	LockSource                 = snapshotQueries["LockSource"]
-	LatestSkipReason           = snapshotQueries["LatestSkipReason"]
-	UnlockSession              = snapshotQueries["UnlockSession"]
-	CountSyncRuns              = snapshotQueries["CountSyncRuns"]
-	AgeLastCheck               = snapshotQueries["AgeLastCheck"]
-	FirstMatchRecord           = snapshotQueries["FirstMatchRecord"]
-	MatchForRecord             = snapshotQueries["MatchForRecord"]
-	WorkBySourceKey            = snapshotQueries["WorkBySourceKey"]
-	FirstSourceVersion         = snapshotQueries["FirstSourceVersion"]
-	SourceVersion              = snapshotQueries["SourceVersion"]
-	FirstMatchID               = snapshotQueries["FirstMatchID"]
-	EvidenceCandidate          = snapshotQueries["EvidenceCandidate"]
-	CountAssessments           = snapshotQueries["CountAssessments"]
-	CountMeteredMatches        = snapshotQueries["CountMeteredMatches"]
-	CountDecisions             = snapshotQueries["CountDecisions"]
-	CountQualityReports        = snapshotQueries["CountQualityReports"]
-	AgeQualityRun              = snapshotQueries["AgeQualityRun"]
-	CountSuccessfulScans       = snapshotQueries["CountSuccessfulScans"]
-	TitleIssueStatus           = snapshotQueries["TitleIssueStatus"]
-	SnapshotByVersion          = snapshotQueries["SnapshotByVersion"]
-)
-
-//go:embed usage.queries
-var usageSource string
-
-var usageQueries = resources.Statements(usageSource)
-
-var (
-	ReceiptTotals       = usageQueries["ReceiptTotals"]
-	SanitizedUsage      = usageQueries["SanitizedUsage"]
-	ConflictingReceipts = usageQueries["ConflictingReceipts"]
-	PartialReceipts     = usageQueries["PartialReceipts"]
-	OfflineUsageTotals  = usageQueries["OfflineUsageTotals"]
 )
 
 //go:embed world.queries

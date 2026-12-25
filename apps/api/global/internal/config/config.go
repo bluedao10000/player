@@ -33,10 +33,6 @@ func MediaDir() string {
 }
 
 type API struct{ Host, Port string }
-type Sync struct {
-	Agents       AgentSettings
-	MediaEnabled bool
-}
 
 func environment() *viper.Viper {
 	v := viper.New()
@@ -52,10 +48,8 @@ func LoadAPI() API {
 
 // AgentSettings holds the targets owned by one process. Target values are immutable.
 type AgentSettings struct {
-	scene, producer     agentclient.Target
-	monitors            []agentclient.Target
-	bearer              string
-	independentMonitors bool
+	scene, producer agentclient.Target
+	bearer          string
 }
 
 func (a AgentSettings) String() string               { return "agent settings" }
@@ -64,10 +58,6 @@ func (a AgentSettings) Scene() agentclient.Target    { return a.scene }
 func (a AgentSettings) Producer() agentclient.Target { return a.producer }
 func (a AgentSettings) Bearer() string               { return a.bearer }
 func (a AgentSettings) SceneReady() bool             { return a.scene.Configured() && len(a.bearer) >= 32 }
-func (a AgentSettings) Monitors() []agentclient.Target {
-	return append([]agentclient.Target(nil), a.monitors...)
-}
-func (a AgentSettings) IndependentMonitors() bool { return a.independentMonitors }
 
 type agentEnvironment struct {
 	targets map[agentclient.Lane]agentclient.Target
@@ -214,104 +204,6 @@ func LoadAPIAgents() (AgentSettings, error) {
 	}
 	a.producer, err = e.producer(agentclient.ProducerScope)
 	return a, err
-}
-
-func LoadSync(lane string, once, research bool) (Sync, error) {
-	cfg := Sync{MediaEnabled: environment().GetString("MEDIA_WORKER_ENABLED") == "true"}
-	if lane != "" && lane != "research" && lane != "media" {
-		return cfg, errors.New("episode lane must be research or media")
-	}
-	if once && !research && lane == "" {
-		return cfg, nil
-	}
-	e, err := loadAgentEnvironment()
-	if err != nil {
-		return cfg, err
-	}
-	cfg.Agents.producer, err = e.producer(agentclient.ProducerScope)
-	if err != nil {
-		return cfg, err
-	}
-	if (research || lane != "") && !cfg.Agents.producer.Configured() {
-		return cfg, errors.New("FOLIO_AGENT_PRODUCER_URL or KNOWLEDGE_RESEARCH_URL is required")
-	}
-	if research && lane == "" {
-		return cfg, nil
-	}
-	explicit := os.Getenv("FOLIO_AGENT_MONITOR_TARGETS")
-	cfg.Agents.independentMonitors = e.strict
-	cfg.Agents.monitors, err = e.monitors(lane, explicit)
-	return cfg, err
-}
-
-func (e agentEnvironment) monitors(role, explicit string) ([]agentclient.Target, error) {
-	var lanes []agentclient.Lane
-	switch {
-	case explicit == "none":
-		return nil, nil
-	case explicit != "":
-		for _, value := range strings.Split(explicit, ",") {
-			lanes = append(lanes, agentclient.Lane(strings.TrimSpace(value)))
-		}
-	case role != "media" || !e.strict:
-		for _, lane := range strictLanes {
-			if e.targets[lane].Configured() {
-				lanes = append(lanes, lane)
-			}
-		}
-		if e.legacy.Configured() && !e.aliasesStrict(e.legacy) {
-			lanes = append(lanes, agentclient.Legacy)
-		}
-	}
-	targets := make([]agentclient.Target, 0, len(lanes))
-	seen := make(map[agentclient.Lane]bool)
-	for _, lane := range lanes {
-		if seen[lane] {
-			return nil, errors.New("repeated FOLIO_AGENT_MONITOR_TARGETS entry")
-		}
-		seen[lane] = true
-		if lane == agentclient.Legacy {
-			if !e.legacy.Configured() || e.aliasesStrict(e.legacy) {
-				return nil, errors.New("legacy monitor requires a distinct KNOWLEDGE_RESEARCH_URL")
-			}
-			targets = append(targets, e.legacy)
-			continue
-		}
-		if lane != agentclient.Producer && lane != agentclient.ReaderCN && lane != agentclient.ReaderGlobal {
-			return nil, errors.New("invalid FOLIO_AGENT_MONITOR_TARGETS entry")
-		}
-		if !e.targets[lane].Configured() {
-			return nil, fmt.Errorf("monitor requires %s_URL", lanePrefix(lane))
-		}
-		target, err := e.require(lane, agentclient.UsageScope, agentclient.StatusScope)
-		if err != nil {
-			return nil, err
-		}
-		targets = append(targets, target)
-	}
-	return targets, nil
-}
-
-func LoadCompanionAgent(override string) (agentclient.Target, error) {
-	e, err := loadAgentEnvironment()
-	if err != nil {
-		return agentclient.Target{}, err
-	}
-	if e.targets[agentclient.Producer].Configured() {
-		target, err := e.require(agentclient.Producer, agentclient.ProducerScope, agentclient.UsageScope)
-		if err != nil {
-			return agentclient.Target{}, err
-		}
-		if override != "" && !target.MatchesEndpoint(override) {
-			return agentclient.Target{}, errors.New("step agent must match the configured producer endpoint")
-		}
-		return target, nil
-	}
-	target, err := agentclient.ParseLegacyLoopback(override)
-	if err == nil && e.aliasesStrict(target) {
-		return agentclient.Target{}, errors.New("step legacy endpoint aliases a strict agent lane")
-	}
-	return target, err
 }
 
 func Database() (url string, verifyOnly bool) {

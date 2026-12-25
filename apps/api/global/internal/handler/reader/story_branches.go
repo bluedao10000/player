@@ -5,7 +5,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"log"
 	"net/http"
 	"os"
 	"regexp"
@@ -16,12 +15,10 @@ import (
 	"unicode/utf8"
 
 	"folio.local/apps/api/global/internal/agentclient"
-	"folio.local/apps/api/global/internal/config"
 	"folio.local/apps/api/global/internal/service/readerquota"
 	domain "folio.local/apps/api/global/internal/service/storysession"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 func creativeEnabled() bool {
@@ -308,29 +305,6 @@ func retryAfter(value string, now time.Time) int {
 		}
 	}
 	return 2
-}
-
-func ResumeStoryScenes(ctx context.Context, db *pgxpool.Pool, agents config.AgentSettings) {
-	if !agents.SceneReady() {
-		return
-	}
-	generate := sceneGenerator(agents.Scene(), time.Now)
-	ticker := time.NewTicker(2 * time.Second)
-	defer ticker.Stop()
-	for ctx.Err() == nil {
-		did, err := domain.RunOne(ctx, db, generate)
-		if err != nil && ctx.Err() == nil {
-			log.Printf("story scene recovery: %v", err)
-		}
-		if did && err == nil {
-			continue
-		}
-		select {
-		case <-ctx.Done():
-			return
-		case <-ticker.C:
-		}
-	}
 }
 
 func (s service) editMemory(c *gin.Context) {

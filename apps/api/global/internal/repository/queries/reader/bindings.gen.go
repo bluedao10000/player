@@ -175,22 +175,3 @@ var (
 	LockRoleplaySession   = roleplayQueries["LockRoleplaySession"]
 	WeeklyEpisodeWatches  = roleplayQueries["WeeklyEpisodeWatches"]
 )
-
-//go:embed wechat.queries
-var wechatSource string
-
-var wechatQueries = resources.Statements(wechatSource)
-
-var (
-	PurgeWechatFlows    = wechatQueries["PurgeWechatFlows"]
-	StartWechatFlow     = wechatQueries["StartWechatFlow"]
-	LockWechatIdentity  = wechatQueries["LockWechatIdentity"]
-	FindWechatReader    = wechatQueries["FindWechatReader"]
-	LinkWechat          = wechatQueries["LinkWechat"]
-	ConsumeWechatFlow   = wechatQueries["ConsumeWechatFlow"]
-	CheckBindingSession = wechatQueries["CheckBindingSession"]
-	CreateIdentity      = wechatQueries["CreateIdentity"]
-	LockWechatUnion     = wechatQueries["LockWechatUnion"]
-	FindWechatUnion     = wechatQueries["FindWechatUnion"]
-	LinkWechatUnion     = wechatQueries["LinkWechatUnion"]
-)

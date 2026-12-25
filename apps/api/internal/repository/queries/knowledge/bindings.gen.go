@@ -38,17 +38,6 @@ var (
 	SaveCapture        = captureQueries["SaveCapture"]
 )
 
-//go:embed cli.queries
-var cliSource string
-
-var cliQueries = resources.Statements(cliSource)
-
-var (
-	ListEvidenceDue      = cliQueries["ListEvidenceDue"]
-	ImportInventory      = cliQueries["ImportInventory"]
-	ListReviewCandidates = cliQueries["ListReviewCandidates"]
-)
-
 //go:embed companion_media.queries
 var companion_mediaSource string
 

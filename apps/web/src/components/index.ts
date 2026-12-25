@@ -5,10 +5,8 @@ export { EntityChip, type EntityChipProps, type EntityChipTone } from './atoms/E
 export { PixelLoader, type PixelLoaderProps } from './atoms/PixelLoader'
 export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from './atoms/SegmentedControl'
 export { ShimmerText, type ShimmerTextProps } from './atoms/ShimmerText'
-export { SignalMeter, type SignalMeterProps } from './atoms/SignalMeter'
 export { useElapsedSeconds } from './atoms/useElapsedSeconds'
 
-export { ActionCard, type ActionAlternative, type ActionCardProps } from './primitives/ActionCard'
 export { AnswerActionBar, type AnswerActionBarProps, type SourceDrawerItem } from './primitives/AnswerActionBar'
 export { Card, type CardProps, type CardVariant } from './primitives/Card'
 export { Collapsible, type CollapsibleProps } from './primitives/Collapsible'

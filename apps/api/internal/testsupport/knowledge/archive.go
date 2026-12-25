@@ -1,7 +1,6 @@
 package knowledge
 
 import (
-	"context"
 	"crypto/sha256"
 	"fmt"
 	"io"
@@ -9,10 +8,7 @@ import (
 	"path/filepath"
 	"regexp"
 
-	"github.com/jackc/pgx/v5/pgxpool"
-
 	"folio.local/apps/api/internal/config"
-	queries "folio.local/apps/api/internal/repository/queries/knowledge"
 )
 
 var digestPattern = regexp.MustCompile("^sha256:[0-9a-f]{64}$")
@@ -87,14 +83,4 @@ func openArchive(key string, st *stats) (*os.File, error) {
 		return nil, e
 	}
 	return f, nil
-}
-func Rebuild(ctx context.Context, db *pgxpool.Pool, name, version string) error {
-	var id int
-	if err := db.QueryRow(ctx, queries.FindEnabledSource, name).Scan(&id); err != nil {
-		return err
-	}
-	if version == "" {
-		version = "@current"
-	}
-	return syncSource(ctx, db, id, true, true, version)
 }

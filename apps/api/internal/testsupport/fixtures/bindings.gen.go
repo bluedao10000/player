@@ -98,29 +98,6 @@ var (
 	ReadCompletenessResults              = completenessQueries["ReadCompletenessResults"]
 )
 
-//go:embed dialogue_replay.queries
-var dialogue_replaySource string
-
-var dialogue_replayQueries = resources.Statements(dialogue_replaySource)
-
-var (
-	DialogueDatabaseName            = dialogue_replayQueries["DialogueDatabaseName"]
-	VerifyDialogueSceneSource       = dialogue_replayQueries["VerifyDialogueSceneSource"]
-	InsertDialogueScenePublication  = dialogue_replayQueries["InsertDialogueScenePublication"]
-	StageDialogueReplayWorld        = dialogue_replayQueries["StageDialogueReplayWorld"]
-	CorruptDialogueSceneRevision    = dialogue_replayQueries["CorruptDialogueSceneRevision"]
-	MoveDialogueSceneToOtherRelease = dialogue_replayQueries["MoveDialogueSceneToOtherRelease"]
-	CorruptDialogueSceneEpisode     = dialogue_replayQueries["CorruptDialogueSceneEpisode"]
-	RemoveDialogueSceneCast         = dialogue_replayQueries["RemoveDialogueSceneCast"]
-	CorruptDialogueSceneChapter     = dialogue_replayQueries["CorruptDialogueSceneChapter"]
-	CorruptDialogueSceneReturnHref  = dialogue_replayQueries["CorruptDialogueSceneReturnHref"]
-	DuplicateDialogueSceneAnchor    = dialogue_replayQueries["DuplicateDialogueSceneAnchor"]
-	ResetDialogueSceneRevision      = dialogue_replayQueries["ResetDialogueSceneRevision"]
-	RestoreDialogueSceneRelease     = dialogue_replayQueries["RestoreDialogueSceneRelease"]
-	UpsertDialogueScenePublication  = dialogue_replayQueries["UpsertDialogueScenePublication"]
-	UpdateDialogueReplayRawWorld    = dialogue_replayQueries["UpdateDialogueReplayRawWorld"]
-)
-
 //go:embed exploration_runtime.queries
 var exploration_runtimeSource string
 
@@ -370,54 +347,6 @@ var (
 	DropSchema   = schemaQueries["DropSchema"]
 )
 
-//go:embed snapshot.queries
-var snapshotSource string
-
-var snapshotQueries = resources.Statements(snapshotSource)
-
-var (
-	SetSourceURLs              = snapshotQueries["SetSourceURLs"]
-	FindSharedWork             = snapshotQueries["FindSharedWork"]
-	CountActiveWorks           = snapshotQueries["CountActiveWorks"]
-	CountWorkRecords           = snapshotQueries["CountWorkRecords"]
-	CountTitleMatches          = snapshotQueries["CountTitleMatches"]
-	WorkTitle                  = snapshotQueries["WorkTitle"]
-	CountStaging               = snapshotQueries["CountStaging"]
-	CountWorks                 = snapshotQueries["CountWorks"]
-	RejectFixtureTitle         = snapshotQueries["RejectFixtureTitle"]
-	AllowFixtureTitle          = snapshotQueries["AllowFixtureTitle"]
-	LatestChangedCounts        = snapshotQueries["LatestChangedCounts"]
-	SetRetention               = snapshotQueries["SetRetention"]
-	ActiveWorkTitle            = snapshotQueries["ActiveWorkTitle"]
-	LatestDeletionCount        = snapshotQueries["LatestDeletionCount"]
-	CountRunningSyncs          = snapshotQueries["CountRunningSyncs"]
-	CreateOrphanRun            = snapshotQueries["CreateOrphanRun"]
-	CreateOrphanRecord         = snapshotQueries["CreateOrphanRecord"]
-	SyncStatus                 = snapshotQueries["SyncStatus"]
-	CountDistinctProviderWorks = snapshotQueries["CountDistinctProviderWorks"]
-	CountProviderConflicts     = snapshotQueries["CountProviderConflicts"]
-	LockSource                 = snapshotQueries["LockSource"]
-	LatestSkipReason           = snapshotQueries["LatestSkipReason"]
-	UnlockSession              = snapshotQueries["UnlockSession"]
-	CountSyncRuns              = snapshotQueries["CountSyncRuns"]
-	AgeLastCheck               = snapshotQueries["AgeLastCheck"]
-	FirstMatchRecord           = snapshotQueries["FirstMatchRecord"]
-	MatchForRecord             = snapshotQueries["MatchForRecord"]
-	WorkBySourceKey            = snapshotQueries["WorkBySourceKey"]
-	FirstSourceVersion         = snapshotQueries["FirstSourceVersion"]
-	SourceVersion              = snapshotQueries["SourceVersion"]
-	FirstMatchID               = snapshotQueries["FirstMatchID"]
-	EvidenceCandidate          = snapshotQueries["EvidenceCandidate"]
-	CountAssessments           = snapshotQueries["CountAssessments"]
-	CountMeteredMatches        = snapshotQueries["CountMeteredMatches"]
-	CountDecisions             = snapshotQueries["CountDecisions"]
-	CountQualityReports        = snapshotQueries["CountQualityReports"]
-	AgeQualityRun              = snapshotQueries["AgeQualityRun"]
-	CountSuccessfulScans       = snapshotQueries["CountSuccessfulScans"]
-	TitleIssueStatus           = snapshotQueries["TitleIssueStatus"]
-	SnapshotByVersion          = snapshotQueries["SnapshotByVersion"]
-)
-
 //go:embed storekit.queries
 var storekitSource string
 
@@ -430,19 +359,6 @@ var (
 	HasOverlappingPeriods     = storekitQueries["HasOverlappingPeriods"]
 	CreateHistoricalPlusOrder = storekitQueries["CreateHistoricalPlusOrder"]
 	PaidPeriodCoverage        = storekitQueries["PaidPeriodCoverage"]
-)
-
-//go:embed usage.queries
-var usageSource string
-
-var usageQueries = resources.Statements(usageSource)
-
-var (
-	ReceiptTotals       = usageQueries["ReceiptTotals"]
-	SanitizedUsage      = usageQueries["SanitizedUsage"]
-	ConflictingReceipts = usageQueries["ConflictingReceipts"]
-	PartialReceipts     = usageQueries["PartialReceipts"]
-	OfflineUsageTotals  = usageQueries["OfflineUsageTotals"]
 )
 
 //go:embed world.queries

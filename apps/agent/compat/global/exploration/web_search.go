@@ -1005,26 +1005,6 @@ func nameSuffix(full, short string) bool {
 	return utf8.RuneCountInString(prefix) <= 3 && !strings.ContainsFunc(prefix, func(r rune) bool { return !unicode.Is(unicode.Han, r) })
 }
 
-func castNameMatch(a, b string) int {
-	rank := 0
-	for _, left := range nameParts(a) {
-		for _, right := range nameParts(b) {
-			if left != "" && strings.EqualFold(left, right) {
-				return 2
-			}
-			if nameSuffix(left, right) || nameSuffix(right, left) {
-				rank = 1
-			}
-		}
-	}
-	return rank
-}
-
-func namedPeople(people []visiblePerson, text string) map[string]bool {
-	chosen, _ := matchNamedPeople(people, text)
-	return chosen
-}
-
 func matchNamedPeople(people []visiblePerson, text string) (map[string]bool, bool) {
 	aliases := map[string]string{}
 	add := func(name, slug string) {

@@ -1,6 +1,6 @@
 # Folio 时光 · 猫猫 24 帧动作精灵图与独立聊天页 Demo
 
-本目录（`folio-chat-companion-demo/`）是独立可离线运行的 H5 角色陪伴聊天 Demo，用于验证《药屋少女的呢喃》猫猫（`maomao`）单角色、4 组动作共 24 帧的 Q 版精灵图一致性、动作自然度与上下文表演贴合度。
+本目录（`examples/chat-companion/`）是独立可离线运行的 H5 角色陪伴聊天 Demo，用于验证《药屋少女的呢喃》猫猫（`maomao`）单角色、4 组动作共 24 帧的 Q 版精灵图一致性、动作自然度与上下文表演贴合度。
 
 本工程完全独立于 Folio 正式代码库，不修改正式聊天页、后端、根依赖或生产配置；安装依赖后可完全离线运行，用户发消息时不会调用任何生图服务。
 
@@ -9,7 +9,7 @@
 ## 1. 快速启动与命令
 
 ```bash
-cd folio-chat-companion-demo
+cd examples/chat-companion
 pnpm install
 pnpm dev              # 开发模式，默认 http://127.0.0.1:4173
 ```
