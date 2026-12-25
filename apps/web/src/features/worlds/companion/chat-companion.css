@@ -72,7 +72,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 0 6px 4px;
+  padding: 0 6px 2px;
   pointer-events: none;
 }
 
@@ -83,13 +83,21 @@
   pointer-events: none;
 }
 
+/* Keep composer and compact avatar 100% inside short / soft-keyboard viewports */
+@media (max-height: 560px) {
+  .scene-stage:has(.chat-companion-compact) .scene-chat {
+    min-height: 180px;
+    height: calc(var(--scene-height, 100dvh) - 7.25rem);
+  }
+}
+
 /* Reserve extra scroll room ONLY when a companion stage is actively displayed */
 .scene-role[data-companion-active="1"] .episode-roleplay-turns {
-  padding-bottom: 18px;
+  padding-bottom: 22px;
 }
 
 .scene-role[data-companion-active="1"] .scene-latest {
-  bottom: 176px;
+  bottom: 186px;
 }
 
 .wc-fan-dock .scene-compose {

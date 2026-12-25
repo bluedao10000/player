@@ -106,7 +106,7 @@ jobs:
           CHROME_BIN=$(command -v google-chrome)
           COMPANION_MEDIA_DRILL_DIR=$(mktemp -d)
           export CHROME_BIN COMPANION_MEDIA_DRILL_DIR
-          for suite in home-watch home-community episode-roleplay; do
+          for suite in home-watch home-community episode-roleplay chat-companion; do
             node "apps/web/test/$suite-browser.mjs"
           done
           go test -count=1 -p=1 ./apps/api/internal/handler/reader \

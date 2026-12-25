@@ -229,12 +229,14 @@ export function ChatCompanion({
     return () => onStageActiveChange?.(false)
   }, [showFullStage, onStageActiveChange])
 
-  // Clear pending transient events immediately whenever hidden, switched, or collapsed.
+  // Clear pending transient events immediately whenever hidden by mode/user/tab
+  // (never during the pre-hydration mount tick when guest promotion remounts SceneChat).
   useEffect(() => {
-    if (!visible || hiddenByUser || docHidden || !eligible) {
+    if (!hydrated) return
+    if (!visible || hiddenByUser || docHidden) {
       tracker.clearPending()
     }
-  }, [visible, hiddenByUser, docHidden, eligible, assetKey, conversationId, tracker])
+  }, [hydrated, visible, hiddenByUser, docHidden, tracker])
 
   // Measure companion stage width without causing layout thrashing.
   useEffect(() => {
