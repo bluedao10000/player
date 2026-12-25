@@ -118,3 +118,57 @@ func TestHeardSourceReachesTheModel(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestRewriteSkipsCanceledOrFailedDispatch(t *testing.T) {
+	receipt := errors.New("record model receipt")
+	for _, tc := range []struct {
+		name                       string
+		cancelBefore, cancelDuring bool
+		providerErr, want          error
+		calls                      int
+	}{
+		{"already canceled", true, false, nil, context.Canceled, 0},
+		{"canceled during stream limit", false, true, ErrReplyTooLong, context.Canceled, 1},
+		{"stream limit and receipt failure", false, false, errors.Join(ErrReplyTooLong, receipt), receipt, 1},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx, cancel := context.WithCancel(context.Background())
+			defer cancel()
+			if tc.cancelBefore {
+				cancel()
+			}
+			calls := 0
+			m := ModelFunc(func(context.Context, string, string) (string, error) {
+				calls++
+				if tc.cancelDuring {
+					cancel()
+				}
+				return "", tc.providerErr
+			})
+			got, err := Turn(ctx, m, Scene{}, State{}, Input{Action: Speak, Text: "再说一次？"}, "zh-CN")
+			if !errors.Is(err, tc.want) || calls != tc.calls || len(got.Turns) != 0 {
+				t.Fatalf("got %v, %d calls, state %+v", err, calls, got)
+			}
+		})
+	}
+}
+
+func TestVoiceProtectionAcrossReplyLocales(t *testing.T) {
+	const sample = "那扇门今晚给你留着。"
+	scene := Scene{Voice: &Voice{Locale: "zh-CN", Samples: []VoiceSample{{Text: sample}}}}
+	calls := 0
+	m := ModelFunc(func(_ context.Context, instructions, _ string) (string, error) {
+		calls++
+		if strings.Contains(instructions, sample) {
+			t.Fatal("another locale's voice sample entered the prompt")
+		}
+		if calls == 1 {
+			return sample, nil
+		}
+		return `{"line":"I'm listening.","cue":"那扇门，今晚给你留着。"}`, nil
+	})
+	got, err := Turn(context.Background(), m, scene, State{}, Input{Action: Speak, Text: "Hello"}, "en")
+	if err != nil || calls != 2 || len(got.Turns) != 1 || got.Turns[0].Answer != "I'm listening." || got.Turns[0].Cue != "" {
+		t.Fatalf("cross-locale copy not handled: %v after %d calls, %+v", err, calls, got)
+	}
+}

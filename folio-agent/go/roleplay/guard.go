@@ -47,11 +47,14 @@ func copiesVoiceSample(text string, samples []string) bool {
 // generateReply rewrites once after a hard violation. Provider failures are not retried.
 func generateReply(ctx context.Context, model Model, instructions, prompt, locale string, samples, recentCues []string) (reply, error) {
 	attempt := func(instructions string) (reply, error) {
-		raw, err := model.Roleplay(ctx, instructions, prompt)
-		if err != nil {
+		if err := ctx.Err(); err != nil {
 			return reply{}, err
 		}
-		if err := ctx.Err(); err != nil {
+		raw, err := model.Roleplay(ctx, instructions, prompt)
+		if canceled := ctx.Err(); canceled != nil {
+			return reply{}, canceled
+		}
+		if err != nil {
 			return reply{}, err
 		}
 		return parseReply(raw, samples, recentCues)
@@ -66,18 +69,20 @@ func generateReply(ctx context.Context, model Model, instructions, prompt, local
 
 func rewriteGuidance(err error, locale string) string {
 	zh := locale == "zh-CN"
-	switch {
-	case errors.Is(err, ErrReplyEmpty):
+	// Only direct guard errors are retryable. A joined error can also
+	// report a failure recording the provider receipt.
+	switch err {
+	case ErrReplyEmpty:
 		if zh {
 			return "上一次输出没有台词。重写一次，line 必须有内容。"
 		}
 		return "The previous output had no spoken line. Rewrite it with a non-empty line."
-	case errors.Is(err, ErrReplyTooLong):
+	case ErrReplyTooLong:
 		if zh {
 			return "上一次输出太长。重写一次，只留几句口语台词。"
 		}
 		return "The previous output was too long. Rewrite it as a few spoken sentences."
-	case errors.Is(err, ErrReplyCopiesSample):
+	case ErrReplyCopiesSample:
 		if zh {
 			return "上一次输出照搬了 Voice.Samples。重写一次，换成自己的说法。"
 		}

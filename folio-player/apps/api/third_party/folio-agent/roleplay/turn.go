@@ -161,13 +161,16 @@ func generate(ctx context.Context, model Model, scene Scene, turns []Exchange, n
 			material.Hesitation = scene.Hesitation
 		}
 	}
-	if scene.Voice != nil && (locale == scene.Voice.Locale || len(scene.Voice.Habits) != 0) {
-		material.Voice = &voiceStyle{Habits: scene.Voice.Habits}
-		if locale == scene.Voice.Locale {
-			material.Voice.AvoidPhrases = scene.Voice.AvoidPhrases
-			for _, sample := range scene.Voice.Samples {
-				material.Voice.Samples = append(material.Voice.Samples, sample.Text)
-			}
+	// Check private samples in every locale, but only send same-locale examples.
+	var samples []string
+	if voice := scene.Voice; voice != nil {
+		for _, sample := range voice.Samples {
+			samples = append(samples, sample.Text)
+		}
+		if locale == voice.Locale {
+			material.Voice = &voiceStyle{Habits: voice.Habits, AvoidPhrases: voice.AvoidPhrases, Samples: samples}
+		} else if len(voice.Habits) != 0 {
+			material.Voice = &voiceStyle{Habits: voice.Habits}
 		}
 	}
 	for _, item := range scene.Knowledge {
@@ -216,10 +219,6 @@ Return only one compact single-line JSON object with exact keys mood, cue and li
 	}
 	instructions += "\nScene JSON: " + string(setup)
 
-	var samples []string
-	if material.Voice != nil {
-		samples = material.Voice.Samples
-	}
 	r, err := generateReply(ctx, model, instructions, string(prompt), locale, samples, conversation.RecentCues)
 	if err != nil {
 		return Exchange{}, err
