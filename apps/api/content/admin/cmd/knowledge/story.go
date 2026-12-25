@@ -11,7 +11,7 @@ import (
 	"os/user"
 	"strconv"
 
-	"anime-agent/api/internal/service/story"
+	"folio.local/apps/api/content/internal/service/story"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )

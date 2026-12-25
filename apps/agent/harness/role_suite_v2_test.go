@@ -13,7 +13,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
 )
 
 func sha256File(t *testing.T, path string) string {
@@ -28,7 +28,7 @@ func sha256File(t *testing.T, path string) string {
 
 func loadRoleDialogueV2Assets(t *testing.T) (Manifest, FixtureSet) {
 	t.Helper()
-	manifestRaw, err := os.ReadFile("../../evals/harness/propose-compose-role-dialogue-v2-manifest.json")
+	manifestRaw, err := os.ReadFile("../evals/harness/propose-compose-role-dialogue-v2-manifest.json")
 	if err != nil {
 		t.Fatalf("read v2 manifest: %v", err)
 	}
@@ -36,7 +36,7 @@ func loadRoleDialogueV2Assets(t *testing.T) (Manifest, FixtureSet) {
 	if err != nil {
 		t.Fatalf("decode v2 manifest: %v", err)
 	}
-	fixtureRaw, err := os.ReadFile("../../evals/harness/role-dialogue-v2.json")
+	fixtureRaw, err := os.ReadFile("../evals/harness/role-dialogue-v2.json")
 	if err != nil {
 		t.Fatalf("read v2 fixtures: %v", err)
 	}
@@ -92,10 +92,10 @@ func TestRoleDialogueV2ManifestAndReproducibleBundleHashes(t *testing.T) {
 	turnHash := sha256File(t, filepath.Join("..", "roleplay", "turn.go"))
 	guardHash := sha256File(t, filepath.Join("..", "roleplay", "guard.go"))
 	if manifest.PromptBundle.SHA256 != turnHash {
-		t.Fatalf("promptBundle.sha256 = %q, want sha256(go/roleplay/turn.go) = %q", manifest.PromptBundle.SHA256, turnHash)
+		t.Fatalf("promptBundle.sha256 = %q, want sha256(roleplay/turn.go) = %q", manifest.PromptBundle.SHA256, turnHash)
 	}
 	if manifest.PolicyBundle.SHA256 != guardHash {
-		t.Fatalf("policyBundle.sha256 = %q, want sha256(go/roleplay/guard.go) = %q", manifest.PolicyBundle.SHA256, guardHash)
+		t.Fatalf("policyBundle.sha256 = %q, want sha256(roleplay/guard.go) = %q", manifest.PolicyBundle.SHA256, guardHash)
 	}
 	if manifest.PromptBundle.SHA256 == strings.Repeat("a", 64) || manifest.PolicyBundle.SHA256 == strings.Repeat("b", 64) {
 		t.Fatal("v2 manifest must not use placeholder bundle hashes")
@@ -112,7 +112,7 @@ func TestRoleDialogueV2ManifestAndReproducibleBundleHashes(t *testing.T) {
 	}
 
 	// Verify v1 assets remain untouched and have distinct IDs from v2.
-	v1ManifestRaw, err := os.ReadFile("../../evals/harness/propose-compose-role-dialogue-manifest.json")
+	v1ManifestRaw, err := os.ReadFile("../evals/harness/propose-compose-role-dialogue-manifest.json")
 	if err != nil {
 		t.Fatalf("read v1 manifest: %v", err)
 	}
@@ -120,7 +120,7 @@ func TestRoleDialogueV2ManifestAndReproducibleBundleHashes(t *testing.T) {
 	if err != nil {
 		t.Fatalf("decode v1 manifest: %v", err)
 	}
-	v1FixturesRaw, err := os.ReadFile("../../evals/harness/role-dialogue.json")
+	v1FixturesRaw, err := os.ReadFile("../evals/harness/role-dialogue.json")
 	if err != nil {
 		t.Fatalf("read v1 fixtures: %v", err)
 	}

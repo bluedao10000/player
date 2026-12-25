@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"folio.local/agent/exploration"
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/exploration"
+	"folio.local/apps/agent/roleplay"
 )
 
 type testStoryStreamFunc func(context.Context, string, string, func(string) error) error
@@ -47,7 +47,7 @@ func loadCheckedInPair(t *testing.T, manifestPath, fixturePath string) (Manifest
 }
 
 func TestDeterministicIDs(t *testing.T) {
-	m, set := loadCheckedInPair(t, "../../evals/harness/propose-compose-role-dialogue-manifest.json", "../../evals/harness/role-dialogue.json")
+	m, set := loadCheckedInPair(t, "../evals/harness/propose-compose-role-dialogue-manifest.json", "../evals/harness/role-dialogue.json")
 
 	c1 := CandidateConfig{
 		PromptVersion: "roleplay-main",
@@ -110,7 +110,7 @@ func TestDeterministicIDs(t *testing.T) {
 }
 
 func TestGeneratorRoleplayAdapterProposeComposeAndPostHoldoutAB(t *testing.T) {
-	m, set := loadCheckedInPair(t, "../../evals/harness/propose-compose-role-dialogue-manifest.json", "../../evals/harness/role-dialogue.json")
+	m, set := loadCheckedInPair(t, "../evals/harness/propose-compose-role-dialogue-manifest.json", "../evals/harness/role-dialogue.json")
 
 	var seenPrompts []string
 	var seenModels []string
@@ -232,7 +232,7 @@ func TestGeneratorRoleplayAdapterProposeComposeAndPostHoldoutAB(t *testing.T) {
 }
 
 func TestGeneratorStoryAdapterSequentialModeAndExplicitConfigModel(t *testing.T) {
-	m, set := loadCheckedInPair(t, "../../evals/harness/propose-compose-story-qa-manifest.json", "../../evals/harness/story-qa.json")
+	m, set := loadCheckedInPair(t, "../evals/harness/propose-compose-story-qa-manifest.json", "../evals/harness/story-qa.json")
 
 	var recordedPrompts []string
 	runner := StoryCandidateRunner{
@@ -512,7 +512,7 @@ func TestComposeAndSelectionMultiDimensionalMetricsAndTieBreaking(t *testing.T) 
 }
 
 func TestGeneratorTrainingHoldoutIsolationAndImmutability(t *testing.T) {
-	m, set := loadCheckedInPair(t, "../../evals/harness/propose-compose-role-dialogue-manifest.json", "../../evals/harness/role-dialogue.json")
+	m, set := loadCheckedInPair(t, "../evals/harness/propose-compose-role-dialogue-manifest.json", "../evals/harness/role-dialogue.json")
 	trainingBefore := string(set.Fixtures[0].Payload)
 	holdoutBefore := string(set.Holdout[0].Payload)
 	holdoutHash := set.Holdout[0].HashSHA256
@@ -615,7 +615,7 @@ func TestGeneratorTrainingHoldoutIsolationAndImmutability(t *testing.T) {
 }
 
 func TestGeneratorBudgetExhaustionRetainsBaselineOrCurrentBest(t *testing.T) {
-	m, set := loadCheckedInPair(t, "../../evals/harness/propose-compose-role-dialogue-manifest.json", "../../evals/harness/role-dialogue.json")
+	m, set := loadCheckedInPair(t, "../evals/harness/propose-compose-role-dialogue-manifest.json", "../evals/harness/role-dialogue.json")
 	holdoutBefore := string(set.Holdout[0].Payload)
 
 	scoreRunner := CandidateRunnerFunc(func(_ context.Context, cfg CandidateConfig, f Fixture) (Trace, error) {
@@ -763,7 +763,7 @@ func TestGeneratorBudgetExhaustionRetainsBaselineOrCurrentBest(t *testing.T) {
 }
 
 func TestGeneratorInvalidProposalEmptyReplyAndFallback(t *testing.T) {
-	m, set := loadCheckedInPair(t, "../../evals/harness/propose-compose-role-dialogue-manifest.json", "../../evals/harness/role-dialogue.json")
+	m, set := loadCheckedInPair(t, "../evals/harness/propose-compose-role-dialogue-manifest.json", "../evals/harness/role-dialogue.json")
 
 	runner := CandidateRunnerFunc(func(_ context.Context, cfg CandidateConfig, f Fixture) (Trace, error) {
 		tr := NewTrace(m.ID, f.ID, StableCandidateID(m.ID, cfg), "run/"+f.ID, f.HashSHA256)
@@ -864,7 +864,7 @@ func TestGeneratorInvalidProposalEmptyReplyAndFallback(t *testing.T) {
 }
 
 func TestGraderVerdictNeverEntersCandidatePrompt(t *testing.T) {
-	m, set := loadCheckedInPair(t, "../../evals/harness/propose-compose-role-dialogue-manifest.json", "../../evals/harness/role-dialogue.json")
+	m, set := loadCheckedInPair(t, "../evals/harness/propose-compose-role-dialogue-manifest.json", "../evals/harness/role-dialogue.json")
 
 	// Direct guard tests.
 	badCfg := CandidateConfig{
@@ -933,7 +933,7 @@ func TestGraderVerdictNeverEntersCandidatePrompt(t *testing.T) {
 }
 
 func TestGeneratorTraceValidationRedactionAndRaceSafety(t *testing.T) {
-	m, set := loadCheckedInPair(t, "../../evals/harness/propose-compose-role-dialogue-manifest.json", "../../evals/harness/role-dialogue.json")
+	m, set := loadCheckedInPair(t, "../evals/harness/propose-compose-role-dialogue-manifest.json", "../evals/harness/role-dialogue.json")
 
 	runner := CandidateRunnerFunc(func(_ context.Context, cfg CandidateConfig, f Fixture) (Trace, error) {
 		tr := NewTrace(m.ID, f.ID, StableCandidateID(m.ID, cfg), "run/"+f.ID, f.HashSHA256)
@@ -1052,7 +1052,7 @@ func TestGeneratorTraceValidationRedactionAndRaceSafety(t *testing.T) {
 }
 
 func TestHardeningHoldoutFilterByFixtureHashAndAllCandidateFields(t *testing.T) {
-	m, set := loadCheckedInPair(t, "../../evals/harness/propose-compose-role-dialogue-manifest.json", "../../evals/harness/role-dialogue.json")
+	m, set := loadCheckedInPair(t, "../evals/harness/propose-compose-role-dialogue-manifest.json", "../evals/harness/role-dialogue.json")
 	trainHash := set.Fixtures[0].HashSHA256
 	holdoutHash := set.Holdout[0].HashSHA256
 	holdoutID := set.Holdout[0].ID // "H1"
@@ -1138,7 +1138,7 @@ func TestHardeningHoldoutFilterByFixtureHashAndAllCandidateFields(t *testing.T) 
 }
 
 func TestHardeningGraderVerdictsStrippedFromAllEvidenceReachingProposerComposerAndModel(t *testing.T) {
-	m, set := loadCheckedInPair(t, "../../evals/harness/propose-compose-role-dialogue-manifest.json", "../../evals/harness/role-dialogue.json")
+	m, set := loadCheckedInPair(t, "../evals/harness/propose-compose-role-dialogue-manifest.json", "../evals/harness/role-dialogue.json")
 	trainHash := set.Fixtures[0].HashSHA256
 
 	// 1. PriorTraces and PriorEvaluation containing grader verdict markers.
@@ -1261,7 +1261,7 @@ func TestHardeningGraderVerdictsStrippedFromAllEvidenceReachingProposerComposerA
 	}
 
 	// Verify StoryCandidateRunner also blocks grader verdicts from reaching the story model.
-	sm, sset := loadCheckedInPair(t, "../../evals/harness/propose-compose-story-qa-manifest.json", "../../evals/harness/story-qa.json")
+	sm, sset := loadCheckedInPair(t, "../evals/harness/propose-compose-story-qa-manifest.json", "../evals/harness/story-qa.json")
 	storyModelCalled := false
 	storyRunner := StoryCandidateRunner{
 		ManifestID: sm.ID,
@@ -1286,7 +1286,7 @@ func TestHardeningGraderVerdictsStrippedFromAllEvidenceReachingProposerComposerA
 }
 
 func TestHardeningCustomSelectorUsesCanonicalRankingAndPoolLabel(t *testing.T) {
-	m, set := loadCheckedInPair(t, "../../evals/harness/propose-compose-role-dialogue-manifest.json", "../../evals/harness/role-dialogue.json")
+	m, set := loadCheckedInPair(t, "../evals/harness/propose-compose-role-dialogue-manifest.json", "../evals/harness/role-dialogue.json")
 
 	runner := CandidateRunnerFunc(func(_ context.Context, cfg CandidateConfig, f Fixture) (Trace, error) {
 		tr := NewTrace(m.ID, f.ID, StableCandidateID(m.ID, cfg), "run/"+f.ID, f.HashSHA256)
@@ -1479,7 +1479,7 @@ func TestHardeningValidateCandidateConfigRejectsSensitiveKeys(t *testing.T) {
 }
 
 func TestHardeningGenerateResultJSONRedactionPreservesInternalConfig(t *testing.T) {
-	m, set := loadCheckedInPair(t, "../../evals/harness/propose-compose-role-dialogue-manifest.json", "../../evals/harness/role-dialogue.json")
+	m, set := loadCheckedInPair(t, "../evals/harness/propose-compose-role-dialogue-manifest.json", "../evals/harness/role-dialogue.json")
 
 	runner := CandidateRunnerFunc(func(_ context.Context, cfg CandidateConfig, f Fixture) (Trace, error) {
 		tr := NewTrace(m.ID, f.ID, StableCandidateID(m.ID, cfg), "run/"+f.ID, f.HashSHA256)

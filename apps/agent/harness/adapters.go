@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	"folio.local/agent/exploration"
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/exploration"
+	"folio.local/apps/agent/roleplay"
 )
 
 // QualityMetrics keeps character quality as first-class output while retaining

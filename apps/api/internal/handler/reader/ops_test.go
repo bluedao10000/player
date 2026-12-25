@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	q "anime-agent/api/internal/repository/queries/reader"
-	fixture "anime-agent/api/internal/testsupport/fixtures"
+	q "folio.local/apps/api/internal/repository/queries/reader"
+	fixture "folio.local/apps/api/internal/testsupport/fixtures"
 	"github.com/gin-gonic/gin"
 )
 

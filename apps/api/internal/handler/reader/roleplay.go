@@ -12,12 +12,12 @@ import (
 	"strings"
 	"time"
 
-	"anime-agent/api/internal/config"
-	q "anime-agent/api/internal/repository/queries/reader"
-	"anime-agent/api/internal/service/aiprovider"
-	"anime-agent/api/internal/service/modelusage"
-	"anime-agent/api/internal/service/readerquota"
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
+	"folio.local/apps/api/internal/config"
+	q "folio.local/apps/api/internal/repository/queries/reader"
+	"folio.local/apps/api/internal/service/aiprovider"
+	"folio.local/apps/api/internal/service/modelusage"
+	"folio.local/apps/api/internal/service/readerquota"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 )

@@ -14,9 +14,9 @@ import (
 	"time"
 	"unicode"
 
-	"anime-agent/api/internal/service/aiprovider"
-	"anime-agent/api/internal/service/knowledge"
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
+	"folio.local/apps/api/content/internal/service/aiprovider"
+	"folio.local/apps/api/content/internal/service/knowledge"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 

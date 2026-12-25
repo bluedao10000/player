@@ -11,8 +11,8 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"anime-agent/api/internal/config"
-	queries "anime-agent/api/internal/repository/queries/knowledge"
+	"folio.local/apps/api/content/internal/config"
+	queries "folio.local/apps/api/content/internal/repository/queries/knowledge"
 )
 
 var digestPattern = regexp.MustCompile("^sha256:[0-9a-f]{64}$")

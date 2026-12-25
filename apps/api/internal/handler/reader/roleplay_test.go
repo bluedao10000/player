@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	q "anime-agent/api/internal/repository/queries/reader"
-	"anime-agent/api/internal/testsupport"
-	"anime-agent/api/internal/testsupport/fixtures"
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
+	q "folio.local/apps/api/internal/repository/queries/reader"
+	"folio.local/apps/api/internal/testsupport"
+	"folio.local/apps/api/internal/testsupport/fixtures"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 )

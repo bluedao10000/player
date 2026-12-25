@@ -12,12 +12,12 @@ import (
 	"testing"
 	"time"
 
-	"anime-agent/api/internal/repository/catalog"
-	q "anime-agent/api/internal/repository/queries/companion"
-	"anime-agent/api/internal/service/aiprovider"
-	"anime-agent/api/internal/service/companion"
-	domain "anime-agent/api/internal/service/exploration"
-	fixture "anime-agent/api/internal/testsupport/fixtures"
+	"folio.local/apps/api/internal/repository/catalog"
+	q "folio.local/apps/api/internal/repository/queries/companion"
+	"folio.local/apps/api/internal/service/aiprovider"
+	"folio.local/apps/api/internal/service/companion"
+	domain "folio.local/apps/api/internal/service/exploration"
+	fixture "folio.local/apps/api/internal/testsupport/fixtures"
 )
 
 type fakeCompanionStream func(context.Context, string, string, func(string) error) error

@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"anime-agent/api/internal/config"
-	q "anime-agent/api/internal/repository/queries/companion"
-	"anime-agent/api/internal/service/companion"
-	fixture "anime-agent/api/internal/testsupport/fixtures"
+	"folio.local/apps/api/internal/config"
+	q "folio.local/apps/api/internal/repository/queries/companion"
+	"folio.local/apps/api/internal/service/companion"
+	fixture "folio.local/apps/api/internal/testsupport/fixtures"
 	"github.com/jackc/pgx/v5"
 )
 

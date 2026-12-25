@@ -18,9 +18,9 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"golang.org/x/crypto/bcrypt"
 
-	"anime-agent/api/internal/handler/billing"
-	queries "anime-agent/api/internal/repository/queries/reader"
-	mailer "anime-agent/api/internal/service/reader"
+	"folio.local/apps/api/internal/handler/billing"
+	queries "folio.local/apps/api/internal/repository/queries/reader"
+	mailer "folio.local/apps/api/internal/service/reader"
 )
 
 type service struct {

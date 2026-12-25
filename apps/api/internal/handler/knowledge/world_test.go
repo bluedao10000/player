@@ -12,10 +12,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	routing "anime-agent/api/internal/router"
-	"anime-agent/api/internal/testsupport"
-	sqltest "anime-agent/api/internal/testsupport/fixtures"
-	domain "anime-agent/api/internal/testsupport/knowledge"
+	routing "folio.local/apps/api/internal/router"
+	"folio.local/apps/api/internal/testsupport"
+	sqltest "folio.local/apps/api/internal/testsupport/fixtures"
+	domain "folio.local/apps/api/internal/testsupport/knowledge"
 )
 
 func TestWorldReadingPath(t *testing.T) {

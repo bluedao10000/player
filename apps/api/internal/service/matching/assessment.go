@@ -11,9 +11,9 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	queries "anime-agent/api/internal/repository/queries/matching"
-	"anime-agent/api/internal/service/aiprovider"
-	"anime-agent/api/internal/service/modelusage"
+	queries "folio.local/apps/api/internal/repository/queries/matching"
+	"folio.local/apps/api/internal/service/aiprovider"
+	"folio.local/apps/api/internal/service/modelusage"
 )
 
 const matchPromptVersion = "anime-identity-1"

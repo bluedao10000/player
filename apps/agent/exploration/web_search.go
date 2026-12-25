@@ -23,7 +23,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"folio.local/agent/internal/netroute"
+	"folio.local/apps/agent/internal/netroute"
 )
 
 const maxSearchResponse = 1 << 20

@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
 )
 
 func makeTestRoleplayFixtureSet(t *testing.T, setID string, trainQuestions, holdoutQuestions []string) (Manifest, FixtureSet) {

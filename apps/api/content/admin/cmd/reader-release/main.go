@@ -19,7 +19,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	queries "anime-agent/api/internal/repository/queries/release"
+	queries "folio.local/apps/api/content/internal/repository/queries/release"
 )
 
 const limit = 16 << 20

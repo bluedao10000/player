@@ -13,7 +13,7 @@ import (
 	"os/exec"
 	"time"
 
-	core "folio.local/agent/exploration"
+	core "folio.local/apps/agent/exploration"
 )
 
 type task struct {

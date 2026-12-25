@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"anime-agent/api/internal/config"
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
+	"folio.local/apps/api/internal/config"
 )
 
 type activityMetadata struct {

@@ -1,13 +1,13 @@
 package knowledge
 
 import (
-	q "anime-agent/api/internal/repository/queries/catalog"
 	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/json"
 	"errors"
 	"fmt"
+	q "folio.local/apps/api/internal/repository/queries/catalog"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"io"
@@ -20,7 +20,7 @@ import (
 	"strings"
 	"time"
 
-	"anime-agent/api/internal/config"
+	"folio.local/apps/api/internal/config"
 	"github.com/gin-gonic/gin"
 )
 

@@ -9,7 +9,7 @@ import (
 	"os"
 	"strings"
 
-	"folio.local/agent/harness"
+	"folio.local/apps/agent/harness"
 )
 
 func main() {

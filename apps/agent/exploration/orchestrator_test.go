@@ -1,7 +1,7 @@
 package exploration
 
 import (
-	"folio.local/agent/companion"
+	"folio.local/apps/agent/companion"
 	"testing"
 )
 

@@ -4,7 +4,7 @@ package catalog
 
 import _ "embed"
 
-import resources "anime-agent/api/internal/repository/queries"
+import resources "folio.local/apps/api/content/internal/repository/queries"
 
 //go:embed activity.queries
 var activitySource string

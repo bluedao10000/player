@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"anime-agent/api/internal/service/opschapter"
+	"folio.local/apps/api/internal/service/opschapter"
 )
 
 // Local editions retain their artwork, chapters and ordering. Only merge new

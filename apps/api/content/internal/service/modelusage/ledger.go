@@ -13,7 +13,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	queries "anime-agent/api/internal/repository/queries/metering"
+	queries "folio.local/apps/api/content/internal/repository/queries/metering"
 )
 
 type Event struct {

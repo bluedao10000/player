@@ -4,7 +4,7 @@ package exploration
 
 import _ "embed"
 
-import resources "anime-agent/api/internal/repository/queries"
+import resources "folio.local/apps/api/content/internal/repository/queries"
 
 //go:embed knowledge.queries
 var knowledgeSource string

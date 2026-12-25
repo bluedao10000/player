@@ -16,7 +16,7 @@ import (
 	"os"
 	"time"
 
-	"anime-agent/api/internal/netroute"
+	"folio.local/apps/api/internal/netroute"
 )
 
 func MailConfigured() bool {

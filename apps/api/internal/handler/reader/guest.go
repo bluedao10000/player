@@ -8,8 +8,8 @@ import (
 	"net"
 	"strings"
 
-	q "anime-agent/api/internal/repository/queries/reader"
-	"anime-agent/api/internal/service/readerquota"
+	q "folio.local/apps/api/internal/repository/queries/reader"
+	"folio.local/apps/api/internal/service/readerquota"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 )

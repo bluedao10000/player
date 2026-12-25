@@ -10,8 +10,8 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"anime-agent/api/internal/config"
-	"anime-agent/database/migrations"
+	"folio.local/apps/api/internal/config"
+	"folio.local/db/reader/migrations"
 )
 
 // Open shares the existing pgx pool with GORM during schema initialization.

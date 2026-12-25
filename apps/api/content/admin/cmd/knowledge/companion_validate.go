@@ -10,7 +10,7 @@ import (
 	"strings"
 	"unicode"
 
-	"anime-agent/api/internal/service/companion"
+	"folio.local/apps/api/content/internal/service/companion"
 	jsonschema "github.com/santhosh-tekuri/jsonschema/v6"
 )
 

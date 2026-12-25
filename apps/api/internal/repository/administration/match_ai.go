@@ -5,8 +5,8 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"anime-agent/api/internal/repository/database"
-	queries "anime-agent/api/internal/repository/queries/administration"
+	"folio.local/apps/api/internal/repository/database"
+	queries "folio.local/apps/api/internal/repository/queries/administration"
 )
 
 func Assessments(ctx context.Context, db *pgxpool.Pool, id string) ([]byte, error) {

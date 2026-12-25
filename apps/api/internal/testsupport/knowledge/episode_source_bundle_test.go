@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	queries "anime-agent/api/internal/repository/queries/knowledge"
-	"anime-agent/api/internal/testsupport"
-	sqltest "anime-agent/api/internal/testsupport/fixtures"
+	queries "folio.local/apps/api/internal/repository/queries/knowledge"
+	"folio.local/apps/api/internal/testsupport"
+	sqltest "folio.local/apps/api/internal/testsupport/fixtures"
 	"github.com/jackc/pgx/v5"
 )
 

@@ -42,10 +42,10 @@ func TestCheckedInHarnessAssetsLoad(t *testing.T) {
 		manifest string
 		fixture  string
 	}{
-		{"../../evals/harness/manifest.json", "../../evals/harness/role-dialogue.json"},
-		{"../../evals/harness/story-qa-manifest.json", "../../evals/harness/story-qa.json"},
-		{"../../evals/harness/propose-compose-role-dialogue-manifest.json", "../../evals/harness/role-dialogue.json"},
-		{"../../evals/harness/propose-compose-story-qa-manifest.json", "../../evals/harness/story-qa.json"},
+		{"../evals/harness/manifest.json", "../evals/harness/role-dialogue.json"},
+		{"../evals/harness/story-qa-manifest.json", "../evals/harness/story-qa.json"},
+		{"../evals/harness/propose-compose-role-dialogue-manifest.json", "../evals/harness/role-dialogue.json"},
+		{"../evals/harness/propose-compose-story-qa-manifest.json", "../evals/harness/story-qa.json"},
 	}
 	for _, asset := range assets {
 		manifestRaw, err := os.ReadFile(asset.manifest)

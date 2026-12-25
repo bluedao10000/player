@@ -3,7 +3,7 @@ package exploration
 import (
 	"encoding/json"
 	"fmt"
-	"folio.local/agent/companion"
+	"folio.local/apps/agent/companion"
 	"net/url"
 	"strings"
 	"unicode/utf8"

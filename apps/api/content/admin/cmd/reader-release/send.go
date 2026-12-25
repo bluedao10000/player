@@ -18,7 +18,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	queries "anime-agent/api/internal/repository/queries/release"
+	queries "folio.local/apps/api/content/internal/repository/queries/release"
 )
 
 // A session lock spans delivery and acknowledgement. A crashed worker drops the

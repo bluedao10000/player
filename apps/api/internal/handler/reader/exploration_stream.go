@@ -13,8 +13,8 @@ import (
 	"sync"
 	"time"
 
-	q "anime-agent/api/internal/repository/queries/reader"
-	domain "anime-agent/api/internal/service/exploration"
+	q "folio.local/apps/api/internal/repository/queries/reader"
+	domain "folio.local/apps/api/internal/service/exploration"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 )

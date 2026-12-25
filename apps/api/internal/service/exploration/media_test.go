@@ -7,9 +7,9 @@ import (
 	"slices"
 	"testing"
 
-	"anime-agent/api/internal/service/companion"
-	"anime-agent/api/internal/testsupport"
-	"anime-agent/api/internal/testsupport/knowledge"
+	"folio.local/apps/api/internal/service/companion"
+	"folio.local/apps/api/internal/testsupport"
+	"folio.local/apps/api/internal/testsupport/knowledge"
 )
 
 func TestArtworkMatchesTheCitedScene(t *testing.T) {

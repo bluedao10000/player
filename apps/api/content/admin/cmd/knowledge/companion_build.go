@@ -14,8 +14,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	q "anime-agent/api/internal/repository/queries/companion"
-	"anime-agent/api/internal/service/companion"
+	q "folio.local/apps/api/content/internal/repository/queries/companion"
+	"folio.local/apps/api/content/internal/service/companion"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"

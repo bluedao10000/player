@@ -11,11 +11,11 @@ import (
 	"time"
 	"unicode/utf8"
 
-	packs "anime-agent/api/internal/repository/queries/companion"
-	q "anime-agent/api/internal/repository/queries/reader"
-	"anime-agent/api/internal/service/companion"
-	domain "anime-agent/api/internal/service/exploration"
-	"anime-agent/api/internal/service/readerquota"
+	packs "folio.local/apps/api/internal/repository/queries/companion"
+	q "folio.local/apps/api/internal/repository/queries/reader"
+	"folio.local/apps/api/internal/service/companion"
+	domain "folio.local/apps/api/internal/service/exploration"
+	"folio.local/apps/api/internal/service/readerquota"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 )

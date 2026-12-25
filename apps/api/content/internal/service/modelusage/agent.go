@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"time"
 
-	"anime-agent/api/internal/agentclient"
+	"folio.local/apps/api/content/internal/agentclient"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 

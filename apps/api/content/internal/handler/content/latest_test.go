@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"anime-agent/api/internal/testsupport"
+	"folio.local/apps/api/content/internal/testsupport"
 )
 
 func TestPublicLatestUpdates(t *testing.T) {

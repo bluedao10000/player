@@ -14,9 +14,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"anime-agent/api/internal/netroute"
-	q "anime-agent/api/internal/repository/queries/companion"
-	"anime-agent/api/internal/service/companion"
+	"folio.local/apps/api/content/internal/netroute"
+	q "folio.local/apps/api/content/internal/repository/queries/companion"
+	"folio.local/apps/api/content/internal/service/companion"
 	"github.com/jackc/pgx/v5"
 )
 

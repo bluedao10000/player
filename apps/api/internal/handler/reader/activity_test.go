@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	q "anime-agent/api/internal/repository/queries/reader"
-	domain "anime-agent/api/internal/service/exploration"
-	fixture "anime-agent/api/internal/testsupport/fixtures"
+	q "folio.local/apps/api/internal/repository/queries/reader"
+	domain "folio.local/apps/api/internal/service/exploration"
+	fixture "folio.local/apps/api/internal/testsupport/fixtures"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"

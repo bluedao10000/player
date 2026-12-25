@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"folio.local/agent/gateway"
+	"folio.local/apps/agent/gateway"
 )
 
 const (

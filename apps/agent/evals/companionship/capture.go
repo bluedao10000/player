@@ -4,7 +4,7 @@ package main
 import (
 	"context"
 	"encoding/json"
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
 	"os"
 )
 

@@ -6,7 +6,7 @@ import (
 	"errors"
 	"fmt"
 
-	"anime-agent/api/internal/repository/queries/catalog"
+	"folio.local/apps/api/content/internal/repository/queries/catalog"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"

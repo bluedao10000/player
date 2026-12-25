@@ -5,7 +5,7 @@ import (
 	"context"
 	"encoding/json"
 
-	q "anime-agent/api/internal/repository/queries/companion"
+	q "folio.local/apps/api/content/internal/repository/queries/companion"
 	"github.com/jackc/pgx/v5"
 )
 

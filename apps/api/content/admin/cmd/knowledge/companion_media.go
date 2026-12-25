@@ -10,10 +10,10 @@ import (
 	"os"
 	"time"
 
-	"anime-agent/api/internal/config"
-	"anime-agent/api/internal/repository/database"
-	"anime-agent/api/internal/service/knowledge"
-	"anime-agent/api/internal/service/modelusage"
+	"folio.local/apps/api/content/internal/config"
+	"folio.local/apps/api/content/internal/repository/database"
+	"folio.local/apps/api/content/internal/service/knowledge"
+	"folio.local/apps/api/content/internal/service/modelusage"
 )
 
 func companionMediaCommand(ctx context.Context, args []string) error {

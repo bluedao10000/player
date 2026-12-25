@@ -6,8 +6,8 @@ import (
 	"slices"
 	"strings"
 
-	exploration "anime-agent/api/internal/repository/queries/exploration"
-	q "anime-agent/api/internal/repository/queries/story"
+	exploration "folio.local/apps/api/content/internal/repository/queries/exploration"
+	q "folio.local/apps/api/content/internal/repository/queries/story"
 	"github.com/jackc/pgx/v5"
 )
 

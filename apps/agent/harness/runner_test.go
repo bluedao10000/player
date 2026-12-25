@@ -7,7 +7,7 @@ import (
 )
 
 func TestEvaluateABRunsTrainingAndHoldoutWithIsolatedCandidateConfig(t *testing.T) {
-	manifestRaw, err := os.ReadFile("../../evals/harness/manifest.json")
+	manifestRaw, err := os.ReadFile("../evals/harness/manifest.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -17,7 +17,7 @@ func TestEvaluateABRunsTrainingAndHoldoutWithIsolatedCandidateConfig(t *testing.
 	}
 	manifest.Candidate.Strategy = "candidate"
 	manifest.HashSHA256 = ""
-	fixtureRaw, err := os.ReadFile("../../evals/harness/role-dialogue.json")
+	fixtureRaw, err := os.ReadFile("../evals/harness/role-dialogue.json")
 	if err != nil {
 		t.Fatal(err)
 	}

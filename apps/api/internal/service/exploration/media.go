@@ -13,8 +13,8 @@ import (
 	"time"
 	"unicode"
 
-	q "anime-agent/api/internal/repository/queries/exploration"
-	"anime-agent/api/internal/service/companion"
+	q "folio.local/apps/api/internal/repository/queries/exploration"
+	"folio.local/apps/api/internal/service/companion"
 )
 
 const MediaDeadline = 180 * time.Millisecond

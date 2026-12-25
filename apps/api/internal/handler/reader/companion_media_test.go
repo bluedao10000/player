@@ -17,10 +17,10 @@ import (
 	"testing"
 	"time"
 
-	catalog "anime-agent/api/internal/handler/knowledge"
-	domain "anime-agent/api/internal/service/exploration"
-	fixture "anime-agent/api/internal/testsupport/fixtures"
-	"anime-agent/api/internal/testsupport/knowledge"
+	catalog "folio.local/apps/api/internal/handler/knowledge"
+	domain "folio.local/apps/api/internal/service/exploration"
+	fixture "folio.local/apps/api/internal/testsupport/fixtures"
+	"folio.local/apps/api/internal/testsupport/knowledge"
 	"github.com/gin-gonic/gin"
 )
 
@@ -75,15 +75,15 @@ import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import sharp from 'sharp'
-import { companionRenditions } from './apps/agent/src/companion-card-media.ts'
+import { companionRenditions } from './src/companion-card-media.ts'
 const [slot, dir] = process.argv.slice(1)
-const original = await sharp(await readFile('../folio-player/apps/web/public/art/night-post.webp')).png().toBuffer()
+const original = await sharp(await readFile('../web/public/art/night-post.webp')).png().toBuffer()
 const sha = createHash('sha256').update(original).digest('hex')
 const renditions = await companionRenditions(original, sha, Number(slot), 1, false, 'isolated-fixture-no-provider')
 for (const r of renditions) await writeFile(join(dir, r.kind+'.webp'), Buffer.from(r.body,'base64'))
 await writeFile(join(dir,'receipt.json'), JSON.stringify({sha,renditions}))
 `
-	root, err := filepath.Abs("../../../../../../folio-agent")
+	root, err := filepath.Abs("../../../../agent")
 	must(err)
 	cmd := exec.Command("node", "--input-type=module", "-e", program, strconv.Itoa(job.Slot), dir)
 	cmd.Dir = root

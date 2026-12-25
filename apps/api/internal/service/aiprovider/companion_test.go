@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"anime-agent/api/internal/service/modelusage"
+	"folio.local/apps/api/internal/service/modelusage"
 )
 
 func TestCompanionConfigInheritance(t *testing.T) {

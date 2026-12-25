@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"testing"
 
-	"anime-agent/api/internal/testsupport"
-	fixtures "anime-agent/api/internal/testsupport/fixtures"
+	"folio.local/apps/api/internal/testsupport"
+	fixtures "folio.local/apps/api/internal/testsupport/fixtures"
 )
 
 func eventID() string {

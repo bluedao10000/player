@@ -10,7 +10,7 @@ import (
 	"syscall"
 	"time"
 
-	"anime-agent/api/internal/handler/admin"
+	"folio.local/apps/api/content/internal/handler/admin"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 

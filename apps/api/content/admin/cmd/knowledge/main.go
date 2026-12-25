@@ -13,12 +13,12 @@ import (
 	"syscall"
 	"time"
 
-	"anime-agent/api/internal/config"
-	catalog "anime-agent/api/internal/model/knowledge"
-	"anime-agent/api/internal/repository/database"
-	queries "anime-agent/api/internal/repository/queries/knowledge"
-	"anime-agent/api/internal/service/knowledge"
-	"anime-agent/api/internal/service/modelusage"
+	"folio.local/apps/api/content/internal/config"
+	catalog "folio.local/apps/api/content/internal/model/knowledge"
+	"folio.local/apps/api/content/internal/repository/database"
+	queries "folio.local/apps/api/content/internal/repository/queries/knowledge"
+	"folio.local/apps/api/content/internal/service/knowledge"
+	"folio.local/apps/api/content/internal/service/modelusage"
 )
 
 const usage = `knowledge migrate

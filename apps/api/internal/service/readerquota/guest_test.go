@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"testing"
 
-	q "anime-agent/api/internal/repository/queries/reader"
-	"anime-agent/api/internal/testsupport"
+	q "folio.local/apps/api/internal/repository/queries/reader"
+	"folio.local/apps/api/internal/testsupport"
 	"github.com/jackc/pgx/v5"
 )
 

@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"anime-agent/api/internal/handler/reader"
-	"anime-agent/api/internal/testsupport"
+	"folio.local/apps/api/internal/handler/reader"
+	"folio.local/apps/api/internal/testsupport"
 	"go.uber.org/zap"
 )
 

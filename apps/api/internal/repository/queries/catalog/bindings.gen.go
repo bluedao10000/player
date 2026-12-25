@@ -4,7 +4,7 @@ package catalog
 
 import _ "embed"
 
-import resources "anime-agent/api/internal/repository/queries"
+import resources "folio.local/apps/api/internal/repository/queries"
 
 //go:embed works.queries
 var worksSource string

@@ -9,7 +9,7 @@ import (
 	"net/http/httputil"
 	"strconv"
 
-	"anime-agent/api/internal/config"
+	"folio.local/apps/api/internal/config"
 	"github.com/gin-gonic/gin"
 )
 

@@ -263,7 +263,7 @@ func TestEvaluateStagingRoleplayAndStoryQAProducesVerifiableImmutableArtifact(t 
 	secretKey := "sk-staging-never-write-me-999999"
 
 	t.Run("role-dialogue pairwise staging evaluation", func(t *testing.T) {
-		m, set := loadCheckedInPair(t, "../../evals/harness/propose-compose-role-dialogue-manifest.json", "../../evals/harness/role-dialogue.json")
+		m, set := loadCheckedInPair(t, "../evals/harness/propose-compose-role-dialogue-manifest.json", "../evals/harness/role-dialogue.json")
 		selected := CandidateConfig{
 			PromptVersion: "roleplay-main",
 			Strategy:      "role-staging-candidate",
@@ -329,7 +329,7 @@ func TestEvaluateStagingRoleplayAndStoryQAProducesVerifiableImmutableArtifact(t 
 	})
 
 	t.Run("story-qa staging evaluation via real local HTTP gateway", func(t *testing.T) {
-		m, set := loadCheckedInPair(t, "../../evals/harness/propose-compose-story-qa-manifest.json", "../../evals/harness/story-qa.json")
+		m, set := loadCheckedInPair(t, "../evals/harness/propose-compose-story-qa-manifest.json", "../evals/harness/story-qa.json")
 		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			var body struct {
 				Messages []struct {
@@ -400,7 +400,7 @@ func TestEvaluateStagingRoleplayAndStoryQAProducesVerifiableImmutableArtifact(t 
 	})
 
 	t.Run("nil provider fails closed and blind judge failure blocks quality gate", func(t *testing.T) {
-		m, set := loadCheckedInPair(t, "../../evals/harness/propose-compose-role-dialogue-manifest.json", "../../evals/harness/role-dialogue.json")
+		m, set := loadCheckedInPair(t, "../evals/harness/propose-compose-role-dialogue-manifest.json", "../evals/harness/role-dialogue.json")
 		if _, err := EvaluateStaging(context.Background(), m, set, nil, StagingEvalOptions{}); err == nil {
 			t.Fatal("expected nil provider to fail closed")
 		}
@@ -426,7 +426,7 @@ func TestEvaluateStagingRoleplayAndStoryQAProducesVerifiableImmutableArtifact(t 
 }
 
 func TestRoleplayBlindJudgeStreamingForceModelAndHoldoutGuard(t *testing.T) {
-	m, set := loadCheckedInPair(t, "../../evals/harness/propose-compose-role-dialogue-manifest.json", "../../evals/harness/role-dialogue.json")
+	m, set := loadCheckedInPair(t, "../evals/harness/propose-compose-role-dialogue-manifest.json", "../evals/harness/role-dialogue.json")
 
 	t.Run("default blind judge is blind, roleplay streams, and staging model overrides both sides", func(t *testing.T) {
 		selected := CandidateConfig{

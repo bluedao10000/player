@@ -10,7 +10,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	queries "anime-agent/api/internal/repository/queries/knowledge"
+	queries "folio.local/apps/api/content/internal/repository/queries/knowledge"
 )
 
 type episodePolicy struct {

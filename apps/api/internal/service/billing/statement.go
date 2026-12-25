@@ -8,7 +8,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	queries "anime-agent/api/internal/repository/queries/billing"
+	queries "folio.local/apps/api/internal/repository/queries/billing"
 )
 
 type Statement struct {

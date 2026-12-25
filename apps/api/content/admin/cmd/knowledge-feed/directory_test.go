@@ -1,9 +1,9 @@
 package main
 
 import (
-	"anime-agent/api/internal/service/knowledge"
-	"anime-agent/api/internal/testsupport"
 	_ "embed"
+	"folio.local/apps/api/content/internal/service/knowledge"
+	"folio.local/apps/api/content/internal/testsupport"
 	"os"
 	"path/filepath"
 	"testing"

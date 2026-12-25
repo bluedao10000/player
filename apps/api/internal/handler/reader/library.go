@@ -7,10 +7,10 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 
-	model "anime-agent/api/internal/model/reader"
-	queries "anime-agent/api/internal/repository/queries/reader"
-	library "anime-agent/api/internal/repository/reader"
-	account "anime-agent/api/internal/service/reader"
+	model "folio.local/apps/api/internal/model/reader"
+	queries "folio.local/apps/api/internal/repository/queries/reader"
+	library "folio.local/apps/api/internal/repository/reader"
+	account "folio.local/apps/api/internal/service/reader"
 )
 
 func (s service) state(c *gin.Context) {

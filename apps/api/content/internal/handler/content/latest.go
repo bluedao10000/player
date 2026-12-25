@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"time"
 
-	"anime-agent/api/internal/repository/database"
+	"folio.local/apps/api/content/internal/repository/database"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 

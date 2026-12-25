@@ -11,7 +11,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"anime-agent/api/internal/config"
+	"folio.local/apps/api/internal/config"
 )
 
 const LegacyOutboxEnv = "KNOWLEDGE_LEGACY_USAGE_OUTBOX"

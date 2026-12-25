@@ -7,9 +7,9 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"anime-agent/api/internal/testsupport"
-	sqltest "anime-agent/api/internal/testsupport/fixtures"
-	domain "anime-agent/api/internal/testsupport/knowledge"
+	"folio.local/apps/api/internal/testsupport"
+	sqltest "folio.local/apps/api/internal/testsupport/fixtures"
+	domain "folio.local/apps/api/internal/testsupport/knowledge"
 )
 
 type completenessItem struct {

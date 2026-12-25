@@ -11,10 +11,10 @@ import (
 	"sync/atomic"
 	"testing"
 
-	q "anime-agent/api/internal/repository/queries/companion"
-	"anime-agent/api/internal/service/companion"
-	"anime-agent/api/internal/service/knowledge"
-	"anime-agent/api/internal/testsupport"
+	q "folio.local/apps/api/content/internal/repository/queries/companion"
+	"folio.local/apps/api/content/internal/service/companion"
+	"folio.local/apps/api/content/internal/service/knowledge"
+	"folio.local/apps/api/content/internal/testsupport"
 )
 
 type packTestModel func(context.Context, string, string, func(string) error) error

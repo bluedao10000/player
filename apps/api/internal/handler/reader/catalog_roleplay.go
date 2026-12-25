@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"anime-agent/api/internal/config"
-	"anime-agent/api/internal/repository/queries/catalog"
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
+	"folio.local/apps/api/internal/config"
+	"folio.local/apps/api/internal/repository/queries/catalog"
 	"github.com/jackc/pgx/v5"
 )
 

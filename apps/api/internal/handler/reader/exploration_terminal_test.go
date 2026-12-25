@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"anime-agent/api/internal/service/aiprovider"
+	"folio.local/apps/api/internal/service/aiprovider"
 )
 
 func TestCompanionDeliversTerminalResponseWithoutDeltas(t *testing.T) {

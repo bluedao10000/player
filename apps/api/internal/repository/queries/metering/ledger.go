@@ -1,7 +1,7 @@
 package metering
 
 import _ "embed"
-import resources "anime-agent/api/internal/repository/queries"
+import resources "folio.local/apps/api/internal/repository/queries"
 
 //go:embed ledger.queries
 var ledgerSource string

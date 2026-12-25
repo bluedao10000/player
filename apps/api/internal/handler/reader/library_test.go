@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	model "anime-agent/api/internal/model/reader"
+	model "folio.local/apps/api/internal/model/reader"
 	"github.com/jackc/pgx/v5"
 )
 

@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"time"
 
-	"anime-agent/api/internal/config"
+	"folio.local/apps/api/internal/config"
 )
 
 var ErrMissing = errors.New("unpublished Ops chapter")

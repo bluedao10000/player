@@ -11,7 +11,7 @@ import (
 	"os/exec"
 	"time"
 
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
 )
 
 func run() error {

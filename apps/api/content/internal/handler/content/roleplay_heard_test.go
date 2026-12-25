@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"anime-agent/api/internal/testsupport"
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
+	"folio.local/apps/api/content/internal/testsupport"
 )
 
 func TestPublishedListenerGetsOnlyVerifiedReport(t *testing.T) {

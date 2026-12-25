@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"folio.local/agent/internal/recall"
+	"folio.local/apps/agent/internal/recall"
 )
 
 // Only pin a short, explicit form of address. Leave open questions and

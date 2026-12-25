@@ -3,7 +3,7 @@ package fixtures
 import (
 	_ "embed"
 
-	"anime-agent/api/internal/repository/queries"
+	"folio.local/apps/api/content/internal/repository/queries"
 )
 
 //go:embed advisory_locks.queries

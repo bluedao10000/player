@@ -13,7 +13,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"anime-agent/api/internal/agentclient"
+	"folio.local/apps/api/content/internal/agentclient"
 )
 
 const usageKey = "fixture-usage-key-xxxxxxxxxxxxxxxxxxxxxxxx"

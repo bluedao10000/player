@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	resources "anime-agent/api/internal/repository/queries"
+	resources "folio.local/apps/api/content/internal/repository/queries"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )

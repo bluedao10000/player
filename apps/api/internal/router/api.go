@@ -10,9 +10,9 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"go.uber.org/zap"
 
-	"anime-agent/api/internal/handler/billing"
-	"anime-agent/api/internal/handler/knowledge"
-	"anime-agent/api/internal/handler/reader"
+	"folio.local/apps/api/internal/handler/billing"
+	"folio.local/apps/api/internal/handler/knowledge"
+	"folio.local/apps/api/internal/handler/reader"
 )
 
 func New(db *pgxpool.Pool, logger *zap.Logger, runtime ...*reader.ExplorationRuntime) *gin.Engine {

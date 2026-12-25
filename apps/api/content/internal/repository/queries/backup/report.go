@@ -1,7 +1,7 @@
 package backup
 
 import _ "embed"
-import resources "anime-agent/api/internal/repository/queries"
+import resources "folio.local/apps/api/content/internal/repository/queries"
 
 //go:embed report.queries
 var reportSource string

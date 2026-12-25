@@ -11,11 +11,11 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"anime-agent/api/internal/repository/database"
-	ops "anime-agent/api/internal/repository/queries/ops"
-	"anime-agent/api/internal/testsupport"
-	sqltest "anime-agent/api/internal/testsupport/fixtures"
-	domain "anime-agent/api/internal/testsupport/knowledge"
+	"folio.local/apps/api/internal/repository/database"
+	ops "folio.local/apps/api/internal/repository/queries/ops"
+	"folio.local/apps/api/internal/testsupport"
+	sqltest "folio.local/apps/api/internal/testsupport/fixtures"
+	domain "folio.local/apps/api/internal/testsupport/knowledge"
 )
 
 func TestOpsMigrationFreshExistingDataAndRepeat(t *testing.T) {

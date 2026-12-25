@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"anime-agent/api/internal/testsupport"
-	sqltest "anime-agent/api/internal/testsupport/fixtures"
+	"folio.local/apps/api/internal/testsupport"
+	sqltest "folio.local/apps/api/internal/testsupport/fixtures"
 )
 
 // The isolated database contains neither the research batch nor any accepted

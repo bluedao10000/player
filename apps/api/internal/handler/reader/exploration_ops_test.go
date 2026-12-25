@@ -10,8 +10,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	q "anime-agent/api/internal/repository/queries/reader"
-	domain "anime-agent/api/internal/service/exploration"
+	q "folio.local/apps/api/internal/repository/queries/reader"
+	domain "folio.local/apps/api/internal/service/exploration"
 )
 
 func TestOpsEpisodeExploration(t *testing.T) {

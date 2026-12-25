@@ -1,7 +1,7 @@
 // Offline Propose-Compose development smoke CLI for FolioHarness.
 // Uses local stub models strictly for offline regression/smoke checks and MUST
 // NOT be used as release evidence. For real staging evaluation and release
-// artifacts, use evals/harness/staging_eval.go with a real gateway.
+// artifacts, use evals/harness/staging with a real gateway.
 package main
 
 import (
@@ -14,9 +14,9 @@ import (
 	"strings"
 	"time"
 
-	"folio.local/agent/exploration"
-	"folio.local/agent/harness"
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/exploration"
+	"folio.local/apps/agent/harness"
+	"folio.local/apps/agent/roleplay"
 )
 
 func main() {

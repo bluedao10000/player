@@ -4,7 +4,7 @@ package billing
 
 import _ "embed"
 
-import resources "anime-agent/api/internal/repository/queries"
+import resources "folio.local/apps/api/internal/repository/queries"
 
 //go:embed accounts.queries
 var accountsSource string

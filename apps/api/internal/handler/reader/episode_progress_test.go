@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
 )
 
 func TestEpisodeProgressRequiresAuthoritativeContent(t *testing.T) {

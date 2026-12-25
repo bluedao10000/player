@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
 )
 
 func TestHarnessCanaryFileFailSafeAndBucketing(t *testing.T) {

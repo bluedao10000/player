@@ -9,10 +9,10 @@ import (
 	"strconv"
 	"strings"
 
-	q "anime-agent/api/internal/repository/queries/reader"
-	domain "anime-agent/api/internal/service/exploration"
-	"anime-agent/api/internal/service/opschapter"
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
+	q "folio.local/apps/api/internal/repository/queries/reader"
+	domain "folio.local/apps/api/internal/service/exploration"
+	"folio.local/apps/api/internal/service/opschapter"
 	"github.com/jackc/pgx/v5"
 )
 

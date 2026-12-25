@@ -1,8 +1,8 @@
 package reader
 
 import (
-	resources "anime-agent/api/internal/repository/queries"
 	_ "embed"
+	resources "folio.local/apps/api/internal/repository/queries"
 )
 
 //go:embed exploration.queries

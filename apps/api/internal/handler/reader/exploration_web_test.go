@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	domain "anime-agent/api/internal/service/exploration"
+	domain "folio.local/apps/api/internal/service/exploration"
 )
 
 func TestCompanionPublicSupplementIsOneBoundedLookup(t *testing.T) {

@@ -10,9 +10,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"golang.org/x/crypto/bcrypt"
 
-	routing "anime-agent/api/internal/router"
-	"anime-agent/api/internal/testsupport"
-	sqltest "anime-agent/api/internal/testsupport/fixtures"
+	routing "folio.local/apps/api/internal/router"
+	"folio.local/apps/api/internal/testsupport"
+	sqltest "folio.local/apps/api/internal/testsupport/fixtures"
 )
 
 func TestReaderConsentSessionAndParagraphs(t *testing.T) {

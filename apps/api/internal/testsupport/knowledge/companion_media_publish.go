@@ -11,7 +11,7 @@ import (
 	"errors"
 	"fmt"
 
-	q "anime-agent/api/internal/repository/queries/knowledge"
+	q "folio.local/apps/api/internal/repository/queries/knowledge"
 	"github.com/jackc/pgx/v5"
 	"golang.org/x/image/webp"
 )

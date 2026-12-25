@@ -12,13 +12,13 @@ import (
 	"syscall"
 	"time"
 
-	"anime-agent/api/internal/config"
-	"anime-agent/api/internal/handler/reader"
-	"anime-agent/api/internal/observability"
-	"anime-agent/api/internal/repository/database"
-	"anime-agent/api/internal/router"
-	"anime-agent/api/internal/service/aiprovider"
-	"anime-agent/api/internal/service/modelusage"
+	"folio.local/apps/api/internal/config"
+	"folio.local/apps/api/internal/handler/reader"
+	"folio.local/apps/api/internal/observability"
+	"folio.local/apps/api/internal/repository/database"
+	"folio.local/apps/api/internal/router"
+	"folio.local/apps/api/internal/service/aiprovider"
+	"folio.local/apps/api/internal/service/modelusage"
 )
 
 func run() error {

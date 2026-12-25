@@ -6,8 +6,8 @@ import (
 	"errors"
 	"os"
 
-	catalog "anime-agent/api/internal/model/knowledge"
-	"anime-agent/api/internal/service/aiprovider"
+	catalog "folio.local/apps/api/internal/model/knowledge"
+	"folio.local/apps/api/internal/service/aiprovider"
 )
 
 const jevVersion = "jev-anime-identity-1"

@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"anime-agent/api/internal/service/modelusage"
+	"folio.local/apps/api/internal/service/modelusage"
 )
 
 // Use the same net/http exchange over an in-memory connection when the test

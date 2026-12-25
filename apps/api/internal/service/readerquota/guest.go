@@ -6,7 +6,7 @@ import (
 	"os"
 	"strconv"
 
-	q "anime-agent/api/internal/repository/queries/reader"
+	q "folio.local/apps/api/internal/repository/queries/reader"
 	"github.com/jackc/pgx/v5"
 )
 

@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"anime-agent/api/internal/service/companion"
+	"folio.local/apps/api/internal/service/companion"
 )
 
 func TestEpisodeSelectionRanksExplicitAliasesTagsAndHighlights(t *testing.T) {

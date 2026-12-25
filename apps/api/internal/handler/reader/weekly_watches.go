@@ -4,9 +4,9 @@ import (
 	"net/http"
 	"strings"
 
-	q "anime-agent/api/internal/repository/queries/reader"
+	q "folio.local/apps/api/internal/repository/queries/reader"
 
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
 	"github.com/gin-gonic/gin"
 )
 

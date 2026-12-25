@@ -11,9 +11,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	routing "anime-agent/api/internal/router"
-	"anime-agent/api/internal/service/modelusage"
-	"anime-agent/api/internal/testsupport"
+	routing "folio.local/apps/api/internal/router"
+	"folio.local/apps/api/internal/service/modelusage"
+	"folio.local/apps/api/internal/testsupport"
 )
 
 func TestSupplierCostReconciliation(t *testing.T) {

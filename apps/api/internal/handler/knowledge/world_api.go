@@ -12,7 +12,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	reads "anime-agent/api/internal/repository/catalog"
+	reads "folio.local/apps/api/internal/repository/catalog"
 )
 
 func worldRoutes(g *gin.RouterGroup, db *pgxpool.Pool, verify CatalogVerifier) {

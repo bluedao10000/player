@@ -10,7 +10,7 @@ import (
 	"slices"
 	"strings"
 
-	q "anime-agent/api/internal/repository/queries/story"
+	q "folio.local/apps/api/content/internal/repository/queries/story"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )

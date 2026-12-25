@@ -16,8 +16,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 
-	"anime-agent/api/internal/netroute"
-	queries "anime-agent/api/internal/repository/queries/reader"
+	"folio.local/apps/api/internal/netroute"
+	queries "folio.local/apps/api/internal/repository/queries/reader"
 )
 
 const callbackPath = "/reader-auth/callback/wechat"

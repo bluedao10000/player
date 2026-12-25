@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
 )
 
 const fixtureRoot = "../../../cmd/knowledge-content/testdata"

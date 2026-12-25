@@ -11,8 +11,8 @@ import (
 	"sync"
 	"testing"
 
-	"anime-agent/api/internal/service/knowledge"
-	"anime-agent/api/internal/testsupport"
+	"folio.local/apps/api/content/internal/service/knowledge"
+	"folio.local/apps/api/content/internal/testsupport"
 )
 
 const (

@@ -15,7 +15,7 @@ import (
 	"strconv"
 	"time"
 
-	"anime-agent/api/internal/service/knowledge"
+	"folio.local/apps/api/content/internal/service/knowledge"
 	"github.com/jackc/pgx/v5"
 )
 

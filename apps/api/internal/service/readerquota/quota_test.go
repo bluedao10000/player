@@ -5,9 +5,9 @@ import (
 	"errors"
 	"testing"
 
-	"anime-agent/api/internal/service/readerquota"
-	"anime-agent/api/internal/testsupport"
-	"anime-agent/api/internal/testsupport/fixtures"
+	"folio.local/apps/api/internal/service/readerquota"
+	"folio.local/apps/api/internal/testsupport"
+	"folio.local/apps/api/internal/testsupport/fixtures"
 	"github.com/jackc/pgx/v5"
 )
 

@@ -4,9 +4,9 @@ package companion
 import (
 	"context"
 	"encoding/json"
-	core "folio.local/agent/companion"
+	core "folio.local/apps/agent/companion"
 
-	q "anime-agent/api/internal/repository/queries/companion"
+	q "folio.local/apps/api/internal/repository/queries/companion"
 	"github.com/jackc/pgx/v5"
 )
 

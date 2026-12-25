@@ -11,7 +11,7 @@ import (
 	"syscall"
 	"time"
 
-	"anime-agent/api/internal/handler/content"
+	"folio.local/apps/api/content/internal/handler/content"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 

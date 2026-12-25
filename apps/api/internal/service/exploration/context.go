@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	core "folio.local/agent/exploration"
+	core "folio.local/apps/agent/exploration"
 	"net/url"
 	"regexp"
 	"slices"
@@ -13,8 +13,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	q "anime-agent/api/internal/repository/queries/companion"
-	"anime-agent/api/internal/service/companion"
+	q "folio.local/apps/api/internal/repository/queries/companion"
+	"folio.local/apps/api/internal/service/companion"
 )
 
 var episodeNumber = regexp.MustCompile(`第\s*([0-9０-９一二三四五六七八九十百零〇两]+)\s*[集话話]|(?i:\b(?:ep\.?|episode)\s*([0-9]+)\b)`)

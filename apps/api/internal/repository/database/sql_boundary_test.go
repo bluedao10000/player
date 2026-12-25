@@ -12,9 +12,9 @@ import (
 	"strings"
 	"testing"
 
-	"anime-agent/api/internal/repository/queries"
-	"anime-agent/api/internal/repository/queries/ops"
-	"anime-agent/api/internal/repository/queries/reader"
+	"folio.local/apps/api/internal/repository/queries"
+	"folio.local/apps/api/internal/repository/queries/ops"
+	"folio.local/apps/api/internal/repository/queries/reader"
 )
 
 func TestSharedQueryOwners(t *testing.T) {
@@ -50,7 +50,7 @@ func TestSharedQueryOwners(t *testing.T) {
 func TestSQLLivesInDatabaseResources(t *testing.T) {
 	statement := regexp.MustCompile(`(?is)^\s*(?:(?:--[^\n]*(?:\n|$)|/\*.*?\*/)\s*)*(?:select\s|with\s+(?:recursive\s+)?[\w"]+\s*(?:\([^)]*\)\s*)?as\s*\(?|insert\s+into\s|delete\s+from\s|update\s+[\w."]+\s+(?:(?:as\s+)?\w+\s+)?set\s|(?:create|alter|drop|truncate)\s+(?:(?:temporary|temp|unique|materialized)\s+)?(?:schema|table|index|view|function|trigger|sequence)\s)`)
 	root := filepath.FromSlash("../../../../../")
-	for _, dir := range []string{"apps/api", "database"} {
+	for _, dir := range []string{"apps/api", "db"} {
 		err := filepath.WalkDir(filepath.Join(root, dir), func(path string, entry fs.DirEntry, err error) error {
 			if err != nil || entry.IsDir() || !strings.HasSuffix(path, ".go") {
 				return err

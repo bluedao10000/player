@@ -15,10 +15,10 @@ import (
 	"slices"
 	"strconv"
 
-	catalog "anime-agent/api/internal/repository/queries/catalog"
-	cq "anime-agent/api/internal/repository/queries/companion"
-	q "anime-agent/api/internal/repository/queries/knowledge"
-	"anime-agent/api/internal/service/companion"
+	catalog "folio.local/apps/api/content/internal/repository/queries/catalog"
+	cq "folio.local/apps/api/content/internal/repository/queries/companion"
+	q "folio.local/apps/api/content/internal/repository/queries/knowledge"
+	"folio.local/apps/api/content/internal/service/companion"
 	"github.com/jackc/pgx/v5"
 )
 

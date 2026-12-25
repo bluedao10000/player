@@ -13,9 +13,9 @@ import (
 	"time"
 	"unicode"
 
-	"anime-agent/api/internal/service/aiprovider"
-	domain "anime-agent/api/internal/service/exploration"
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
+	"folio.local/apps/api/internal/service/aiprovider"
+	domain "folio.local/apps/api/internal/service/exploration"
 )
 
 const (

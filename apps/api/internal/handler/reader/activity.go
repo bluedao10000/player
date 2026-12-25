@@ -9,8 +9,8 @@ import (
 	"slices"
 	"time"
 
-	q "anime-agent/api/internal/repository/queries/reader"
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
+	q "folio.local/apps/api/internal/repository/queries/reader"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 )

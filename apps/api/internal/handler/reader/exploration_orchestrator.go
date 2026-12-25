@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	q "anime-agent/api/internal/repository/queries/reader"
-	"anime-agent/api/internal/service/aiprovider"
-	"anime-agent/api/internal/service/companion"
-	domain "anime-agent/api/internal/service/exploration"
+	q "folio.local/apps/api/internal/repository/queries/reader"
+	"folio.local/apps/api/internal/service/aiprovider"
+	"folio.local/apps/api/internal/service/companion"
+	domain "folio.local/apps/api/internal/service/exploration"
 	"github.com/jackc/pgx/v5"
 )
 

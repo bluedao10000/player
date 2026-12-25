@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"folio.local/agent/exploration"
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/exploration"
+	"folio.local/apps/agent/roleplay"
 )
 
 type roleplayFake struct{}
@@ -79,7 +79,7 @@ func TestStoryAdapterOfflineReplayCapturesEvidenceAndFollowups(t *testing.T) {
 var _ exploration.StreamModel = storyFake{}
 
 func TestCheckedInFixturesCanFeedAdapters(t *testing.T) {
-	roleRaw, err := os.ReadFile("../../evals/harness/role-dialogue.json")
+	roleRaw, err := os.ReadFile("../evals/harness/role-dialogue.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -95,7 +95,7 @@ func TestCheckedInFixturesCanFeedAdapters(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	storyRaw, err := os.ReadFile("../../evals/harness/story-qa.json")
+	storyRaw, err := os.ReadFile("../evals/harness/story-qa.json")
 	if err != nil {
 		t.Fatal(err)
 	}

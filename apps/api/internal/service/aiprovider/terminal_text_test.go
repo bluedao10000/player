@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"anime-agent/api/internal/service/modelusage"
+	"folio.local/apps/api/internal/service/modelusage"
 )
 
 func TestResponseCompletedPreservesReaderText(t *testing.T) {

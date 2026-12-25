@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	q "anime-agent/api/internal/repository/queries/reader"
-	fixture "anime-agent/api/internal/testsupport/fixtures"
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
+	q "folio.local/apps/api/internal/repository/queries/reader"
+	fixture "folio.local/apps/api/internal/testsupport/fixtures"
 )
 
 func TestRoleplayRerollPersistsOnceAndRollsBackOnFailure(t *testing.T) {

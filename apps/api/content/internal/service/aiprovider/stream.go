@@ -18,8 +18,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"anime-agent/api/internal/service/modelusage"
-	"folio.local/agent/gateway"
+	"folio.local/apps/agent/gateway"
+	"folio.local/apps/api/content/internal/service/modelusage"
 )
 
 const (

@@ -17,7 +17,7 @@ import (
 	"syscall"
 	"time"
 
-	"anime-agent/api/internal/netroute"
+	"folio.local/apps/api/internal/netroute"
 )
 
 type proxyConfig struct {

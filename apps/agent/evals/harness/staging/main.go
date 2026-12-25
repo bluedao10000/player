@@ -15,7 +15,7 @@ import (
 	"strings"
 	"time"
 
-	"folio.local/agent/harness"
+	"folio.local/apps/agent/harness"
 )
 
 const (
@@ -40,7 +40,7 @@ func run() error {
 	flag.Parse()
 
 	if strings.TrimSpace(*manifestPath) == "" || strings.TrimSpace(*fixturesPath) == "" {
-		return errors.New("usage: staging_eval.go -manifest <manifest.json> -fixtures <fixtures.json> [-candidate <candidate.json>] [-evolution-rounds 0..3] [-out <artifact.json>]")
+		return errors.New("usage: staging_eval -manifest <manifest.json> -fixtures <fixtures.json> [-candidate <candidate.json>] [-evolution-rounds 0..3] [-out <artifact.json>]")
 	}
 	if err := validateEvolutionRounds(*evolutionRounds); err != nil {
 		return err

@@ -11,8 +11,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"anime-agent/api/internal/repository/database"
-	sqltest "anime-agent/api/internal/testsupport/fixtures"
+	"folio.local/apps/api/internal/repository/database"
+	sqltest "folio.local/apps/api/internal/testsupport/fixtures"
 )
 
 func Database(t *testing.T) *pgxpool.Pool {

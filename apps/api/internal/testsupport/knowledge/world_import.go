@@ -12,8 +12,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	queries "anime-agent/api/internal/repository/queries/knowledge"
-	"anime-agent/api/internal/repository/queries/ops"
+	queries "folio.local/apps/api/internal/repository/queries/knowledge"
+	"folio.local/apps/api/internal/repository/queries/ops"
 )
 
 //go:embed worlddata/*.json

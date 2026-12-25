@@ -6,7 +6,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	queries "anime-agent/api/internal/repository/queries/exploration"
+	queries "folio.local/apps/api/internal/repository/queries/exploration"
 )
 
 // ResolveScope verifies that the chapter and scene belong to the published work.

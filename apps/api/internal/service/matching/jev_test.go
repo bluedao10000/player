@@ -8,8 +8,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"anime-agent/api/internal/service/aiprovider"
-	"anime-agent/api/internal/service/modelusage"
+	"folio.local/apps/api/internal/service/aiprovider"
+	"folio.local/apps/api/internal/service/modelusage"
 )
 
 func TestJevNativeProtocol(t *testing.T) {

@@ -10,7 +10,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"anime-agent/api/internal/service/knowledge"
+	"folio.local/apps/api/content/internal/service/knowledge"
 	"github.com/jackc/pgx/v5"
 )
 

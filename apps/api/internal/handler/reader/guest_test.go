@@ -7,10 +7,10 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"anime-agent/api/internal/repository/database"
-	q "anime-agent/api/internal/repository/queries/reader"
-	fixture "anime-agent/api/internal/testsupport/fixtures"
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
+	"folio.local/apps/api/internal/repository/database"
+	q "folio.local/apps/api/internal/repository/queries/reader"
+	fixture "folio.local/apps/api/internal/testsupport/fixtures"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5/pgxpool"
 )

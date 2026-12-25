@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"folio.local/agent/gateway"
+	"folio.local/apps/agent/gateway"
 )
 
 func magpieClient() (Client, error) {

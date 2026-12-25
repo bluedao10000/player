@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	q "anime-agent/api/internal/repository/queries/knowledge"
+	q "folio.local/apps/api/internal/repository/queries/knowledge"
 	"github.com/jackc/pgx/v5"
 )
 

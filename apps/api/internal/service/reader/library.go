@@ -6,9 +6,9 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	model "anime-agent/api/internal/model/reader"
-	queries "anime-agent/api/internal/repository/queries/reader"
-	library "anime-agent/api/internal/repository/reader"
+	model "folio.local/apps/api/internal/model/reader"
+	queries "folio.local/apps/api/internal/repository/queries/reader"
+	library "folio.local/apps/api/internal/repository/reader"
 )
 
 func ImportLibrary(ctx context.Context, db *pgxpool.Pool, id, choice string, bookmarks, positions []model.Entry) error {

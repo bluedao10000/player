@@ -1,17 +1,17 @@
 package reader
 
 import (
-	sqltest "anime-agent/api/internal/testsupport/fixtures"
 	"bytes"
 	"context"
 	"encoding/json"
+	sqltest "folio.local/apps/api/internal/testsupport/fixtures"
 	"net/http/httptest"
 	"testing"
 	"time"
 
-	q "anime-agent/api/internal/repository/queries/reader"
-	"anime-agent/api/internal/testsupport"
-	"anime-agent/api/internal/testsupport/knowledge"
+	q "folio.local/apps/api/internal/repository/queries/reader"
+	"folio.local/apps/api/internal/testsupport"
+	"folio.local/apps/api/internal/testsupport/knowledge"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 )

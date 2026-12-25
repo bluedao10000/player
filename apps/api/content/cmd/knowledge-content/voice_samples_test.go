@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
 )
 
 func TestVoiceSamplesUsesOnlySpecifiedCastAndChapter(t *testing.T) {

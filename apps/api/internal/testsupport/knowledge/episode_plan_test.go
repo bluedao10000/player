@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"anime-agent/api/internal/testsupport"
-	sqltest "anime-agent/api/internal/testsupport/fixtures"
+	"folio.local/apps/api/internal/testsupport"
+	sqltest "folio.local/apps/api/internal/testsupport/fixtures"
 )
 
 // Reuse one registered edition and its permanent routes even if the worker

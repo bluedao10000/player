@@ -12,9 +12,9 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/smartwalle/alipay/v3"
 
-	queries "anime-agent/api/internal/repository/queries/billing"
-	"anime-agent/api/internal/repository/queries/reader"
-	domain "anime-agent/api/internal/service/billing"
+	queries "folio.local/apps/api/internal/repository/queries/billing"
+	"folio.local/apps/api/internal/repository/queries/reader"
+	domain "folio.local/apps/api/internal/service/billing"
 )
 
 var planOrderNumber = regexp.MustCompile("^MP[0-9a-f]{32}$")

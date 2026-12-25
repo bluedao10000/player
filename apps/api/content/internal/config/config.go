@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"anime-agent/api/internal/agentclient"
+	"folio.local/apps/api/content/internal/agentclient"
 
 	"github.com/spf13/viper"
 )

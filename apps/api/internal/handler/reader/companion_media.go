@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"slices"
 
-	q "anime-agent/api/internal/repository/queries/reader"
+	q "folio.local/apps/api/internal/repository/queries/reader"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 )

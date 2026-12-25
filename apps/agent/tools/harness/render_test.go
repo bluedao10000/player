@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"folio.local/agent/harness"
+	"folio.local/apps/agent/harness"
 )
 
 func makeValidArtifact(t *testing.T, withEvolution bool, mutate func(*harness.EvalArtifact)) []byte {

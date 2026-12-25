@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	queries "anime-agent/api/internal/repository/queries/release"
-	"anime-agent/api/internal/testsupport"
+	queries "folio.local/apps/api/internal/repository/queries/release"
+	"folio.local/apps/api/internal/testsupport"
 )
 
 // Resolve the standalone publisher's SQL against the migrated schema. Both the

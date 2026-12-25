@@ -18,7 +18,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/smartwalle/alipay/v3"
 
-	domain "anime-agent/api/internal/service/billing"
+	domain "folio.local/apps/api/internal/service/billing"
 )
 
 const notifyPath = "/api/billing/alipay/notify"

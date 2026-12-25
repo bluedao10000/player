@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"

@@ -18,7 +18,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"anime-agent/api/internal/service/modelusage"
+	"folio.local/apps/api/internal/service/modelusage"
 )
 
 const (

@@ -16,9 +16,9 @@ import (
 
 	"github.com/golang-jwt/jwt/v5"
 
-	billingquery "anime-agent/api/internal/repository/queries/billing"
-	"anime-agent/api/internal/testsupport"
-	sqltest "anime-agent/api/internal/testsupport/fixtures"
+	billingquery "folio.local/apps/api/internal/repository/queries/billing"
+	"folio.local/apps/api/internal/testsupport"
+	sqltest "folio.local/apps/api/internal/testsupport/fixtures"
 )
 
 func TestAppStoreSigningChain(t *testing.T) {

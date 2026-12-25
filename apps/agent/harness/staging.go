@@ -19,8 +19,8 @@ import (
 	"sync"
 	"time"
 
-	"folio.local/agent/exploration"
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/exploration"
+	"folio.local/apps/agent/roleplay"
 )
 
 const (
@@ -29,7 +29,7 @@ const (
 )
 
 // StagingCompletionRequest is the provider-agnostic prompt payload sent during
-// staging evaluation. It is never wired into online go/roleplay or go/exploration.
+// staging evaluation. It is never wired into online roleplay or exploration.
 type StagingCompletionRequest struct {
 	TaskFamily  string
 	CaseID      string

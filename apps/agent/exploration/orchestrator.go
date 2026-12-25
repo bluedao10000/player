@@ -9,7 +9,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"folio.local/agent/internal/recall"
+	"folio.local/apps/agent/internal/recall"
 )
 
 type ToolReceipt struct {

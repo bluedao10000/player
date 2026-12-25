@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"anime-agent/api/internal/repository/queries/reader"
-	"anime-agent/api/internal/testsupport"
-	fixture "anime-agent/api/internal/testsupport/fixtures"
+	"folio.local/apps/api/internal/repository/queries/reader"
+	"folio.local/apps/api/internal/testsupport"
+	fixture "folio.local/apps/api/internal/testsupport/fixtures"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"

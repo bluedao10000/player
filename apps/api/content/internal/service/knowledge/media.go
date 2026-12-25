@@ -11,8 +11,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"anime-agent/api/internal/agentclient"
-	queries "anime-agent/api/internal/repository/queries/knowledge"
+	"folio.local/apps/api/content/internal/agentclient"
+	queries "folio.local/apps/api/content/internal/repository/queries/knowledge"
 )
 
 type mediaJob struct {

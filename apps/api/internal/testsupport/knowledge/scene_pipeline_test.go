@@ -21,11 +21,11 @@ import (
 	"testing"
 	"time"
 
-	"anime-agent/api/internal/repository/catalog"
-	queries "anime-agent/api/internal/repository/queries/knowledge"
-	release "anime-agent/api/internal/repository/queries/release"
-	"anime-agent/api/internal/testsupport"
-	sqltest "anime-agent/api/internal/testsupport/fixtures"
+	"folio.local/apps/api/internal/repository/catalog"
+	queries "folio.local/apps/api/internal/repository/queries/knowledge"
+	release "folio.local/apps/api/internal/repository/queries/release"
+	"folio.local/apps/api/internal/testsupport"
+	sqltest "folio.local/apps/api/internal/testsupport/fixtures"
 )
 
 func fixturePNG(t *testing.T, w, h int) []byte {

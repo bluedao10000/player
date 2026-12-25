@@ -15,11 +15,11 @@ import (
 	"strings"
 	"sync"
 
-	"anime-agent/api/internal/config"
-	"anime-agent/api/internal/repository/database"
-	q "anime-agent/api/internal/repository/queries/companion"
-	"anime-agent/api/internal/service/aiprovider"
-	"anime-agent/api/internal/service/modelusage"
+	"folio.local/apps/api/content/internal/config"
+	"folio.local/apps/api/content/internal/repository/database"
+	q "folio.local/apps/api/content/internal/repository/queries/companion"
+	"folio.local/apps/api/content/internal/service/aiprovider"
+	"folio.local/apps/api/content/internal/service/modelusage"
 	"github.com/jackc/pgx/v5"
 )
 

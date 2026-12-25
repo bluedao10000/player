@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"anime-agent/api/internal/handler/content"
-	"anime-agent/api/internal/service/knowledge"
-	"anime-agent/api/internal/testsupport"
+	"folio.local/apps/api/content/internal/handler/content"
+	"folio.local/apps/api/content/internal/service/knowledge"
+	"folio.local/apps/api/content/internal/testsupport"
 )
 
 func TestSharedPublishedContent(t *testing.T) {

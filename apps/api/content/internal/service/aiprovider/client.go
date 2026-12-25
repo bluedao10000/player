@@ -16,8 +16,8 @@ import (
 	"strings"
 	"time"
 
-	"anime-agent/api/internal/netroute"
-	"anime-agent/api/internal/service/modelusage"
+	"folio.local/apps/api/content/internal/netroute"
+	"folio.local/apps/api/content/internal/service/modelusage"
 )
 
 type Client struct {

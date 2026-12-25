@@ -19,7 +19,7 @@ import (
 
 	schema "github.com/santhosh-tekuri/jsonschema/v6"
 
-	catalog "anime-agent/api/internal/model/knowledge"
+	catalog "folio.local/apps/api/internal/model/knowledge"
 )
 
 // Vendored from cedya77/anime-offline-database schemas/anime-offline-database.jsonl.schema.json.

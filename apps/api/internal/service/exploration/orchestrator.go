@@ -1,6 +1,6 @@
 package exploration
 
-import core "folio.local/agent/exploration"
+import core "folio.local/apps/agent/exploration"
 
 type Position = core.Position
 type EpisodeIndex = core.EpisodeIndex

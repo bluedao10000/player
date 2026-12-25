@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"anime-agent/api/internal/testsupport"
-	fixture "anime-agent/api/internal/testsupport/fixtures"
+	"folio.local/apps/api/content/internal/testsupport"
+	fixture "folio.local/apps/api/content/internal/testsupport/fixtures"
 )
 
 func TestRoleplayActivityMetadata(t *testing.T) {

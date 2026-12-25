@@ -7,7 +7,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	domain "anime-agent/api/internal/service/billing"
+	domain "folio.local/apps/api/internal/service/billing"
 )
 
 func storeReply(c *gin.Context, err error) {

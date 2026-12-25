@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"folio.local/agent/roleplay"
+	"folio.local/apps/agent/roleplay"
 )
 
 func TestCatalogRelease(t *testing.T) {

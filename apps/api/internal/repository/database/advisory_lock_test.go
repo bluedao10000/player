@@ -9,11 +9,11 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 
-	"anime-agent/api/internal/repository/queries/knowledge"
-	"anime-agent/api/internal/repository/queries/reader"
-	"anime-agent/api/internal/repository/queries/release"
-	"anime-agent/api/internal/testsupport"
-	"anime-agent/api/internal/testsupport/fixtures"
+	"folio.local/apps/api/internal/repository/queries/knowledge"
+	"folio.local/apps/api/internal/repository/queries/reader"
+	"folio.local/apps/api/internal/repository/queries/release"
+	"folio.local/apps/api/internal/testsupport"
+	"folio.local/apps/api/internal/testsupport/fixtures"
 )
 
 func TestAdvisoryLockNamespace(t *testing.T) {

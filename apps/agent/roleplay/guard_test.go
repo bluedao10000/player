@@ -11,7 +11,7 @@ import (
 )
 
 func TestSemanticFindingsNeverWithholdReplies(t *testing.T) {
-	raw, err := os.ReadFile("../../evals/reply-contract/replies.json")
+	raw, err := os.ReadFile("../evals/reply-contract/replies.json")
 	if err != nil {
 		t.Fatal(err)
 	}

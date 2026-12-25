@@ -13,9 +13,9 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	catalog "anime-agent/api/internal/model/knowledge"
-	reads "anime-agent/api/internal/repository/catalog"
-	q "anime-agent/api/internal/repository/queries/catalog"
+	catalog "folio.local/apps/api/internal/model/knowledge"
+	reads "folio.local/apps/api/internal/repository/catalog"
+	q "folio.local/apps/api/internal/repository/queries/catalog"
 )
 
 func limit(c *gin.Context) int {

@@ -1,15 +1,15 @@
 package database_test
 
 import (
-	resources "anime-agent/api/internal/repository/queries"
 	"context"
+	resources "folio.local/apps/api/internal/repository/queries"
 	"os"
 	"sync"
 	"testing"
 
-	"anime-agent/api/internal/repository/database"
-	"anime-agent/api/internal/testsupport"
-	sqltest "anime-agent/api/internal/testsupport/fixtures"
+	"folio.local/apps/api/internal/repository/database"
+	"folio.local/apps/api/internal/testsupport"
+	sqltest "folio.local/apps/api/internal/testsupport/fixtures"
 )
 
 // Compare the new GORM step to the exact DDL previously shipped under 049.sql.
@@ -33,7 +33,7 @@ func TestBackupMigrationCompatibility(t *testing.T) {
 	}
 
 	fresh := text(sqltest.BackupAttemptDefinition)
-	legacy, err := os.ReadFile("../../../../../database/migrations/init.sql")
+	legacy, err := os.ReadFile("../../../../../db/reader/migrations/init.sql")
 	if err != nil {
 		t.Fatal(err)
 	}
