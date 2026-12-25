@@ -1,0 +1,41 @@
+-- name: CompareDraftForUpdate
+SELECT revision, updated_at, body=$3::jsonb
+FROM knowledge_episode_drafts WHERE work=$1 AND chapter=$2 FOR UPDATE
+
+-- name: UpsertEpisodeDraft
+INSERT INTO knowledge_episode_drafts AS d(work,chapter,revision,body)
+VALUES ($1,$2,1,$3) ON CONFLICT (work,chapter) DO UPDATE
+SET revision=d.revision+1, body=excluded.body, updated_at=clock_timestamp()
+RETURNING revision, updated_at
+
+-- name: LockEpisodeDraft
+SELECT pg_advisory_xact_lock(hashtextextended($1 || '/' || $2, 85212))
+
+-- name: ReadEpisodeDraft
+SELECT revision, body, updated_at FROM knowledge_episode_drafts
+WHERE work=$1 AND chapter=$2
+
+-- name: ReadEpisodeRelease
+SELECT work,chapter,revision,draft_revision,href,publication IS NOT NULL,released_at,publication,reading
+FROM knowledge_episode_revisions WHERE work=$1 AND chapter=$2 AND revision=$3
+
+-- name: EpisodeSource
+SELECT m.episode,m.card->>'href',w.name FROM companion_published_members m
+JOIN published_worlds w ON w.version_id=m.v WHERE w.slug=$1 AND m.slug=$2
+
+-- name: ReadPublishedEpisode
+SELECT publication FROM knowledge_episode_revisions
+WHERE work=$1 AND chapter=$2 AND revision=$3 AND publication IS NOT NULL
+
+-- name: ReadLatestEpisodeRelease
+SELECT work,chapter,revision,draft_revision,href,publication IS NOT NULL,released_at,publication,reading
+FROM knowledge_episode_revisions WHERE work=$1 AND chapter=$2 ORDER BY revision DESC LIMIT 1
+
+-- name: EncodeEpisodePublication
+SELECT $1::jsonb
+
+-- name: InsertEpisodeRelease
+INSERT INTO knowledge_episode_revisions
+(work,chapter,revision,draft_revision,href,publication,reading) VALUES ($1,$2,$3,$4,$5,$6,$7)
+ON CONFLICT (work,chapter,revision) DO NOTHING
+RETURNING work,chapter,revision,draft_revision,href,publication IS NOT NULL,released_at,publication,reading

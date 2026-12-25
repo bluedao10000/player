@@ -1,0 +1,21 @@
+-- name: CountFollowChanges
+SELECT count(*) FROM anime_follow_changes
+
+-- name: CountNewSeriesSources
+SELECT count(*) FROM anime_follow_records WHERE external_work_id='567'
+
+-- name: ReadNewSeriesSourceURL
+SELECT reading->>'sourceUrl' FROM knowledge_episode_revisions WHERE work='new-series' AND revision=1
+
+-- name: RemoveBangumiSources
+DELETE FROM work_sources s USING work_worlds w WHERE s.work_id=w.work_id AND w.slug=$1 AND s.provider='bangumi'
+
+-- name: AddConflictingBangumiSource
+INSERT INTO work_sources(work_id,provider,external_id,url)
+SELECT work_id,'bangumi','99','https://bgm.tv/subject/99' FROM work_worlds WHERE slug=$1
+
+-- name: DeleteConflictingBangumiSource
+DELETE FROM work_sources WHERE provider='bangumi' AND external_id='99'
+
+-- name: ReadEditorialLegacyID
+SELECT legacy_work_id::text FROM knowledge_editorial_works WHERE work=$1

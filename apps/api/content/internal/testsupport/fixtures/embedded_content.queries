@@ -1,0 +1,19 @@
+-- name: SeedEmbeddedContent
+WITH publications AS (
+ INSERT INTO knowledge_content_publications(work,revision,digest,published,sitemap)
+ VALUES ('sample',1,'fixture',true,'{"items":[]}'),('other',1,'fixture',true,'{"items":[]}')
+ RETURNING work
+)
+INSERT INTO knowledge_content_pages(work,page,body)
+SELECT work,'world',jsonb_build_object('work',jsonb_build_object('title',work)) FROM publications
+UNION ALL
+SELECT work,'chapter/episode-1',jsonb_build_object('chapter',jsonb_build_object('href','/work/'||work||'/chapter/episode-1'))
+FROM publications
+UNION ALL
+SELECT work,'roleplay/episode-1',jsonb_build_object('work',work,'chapter','episode-1','episode',1,'revision',1,
+ 'regions',jsonb_build_object('jp',now(),'cn',now()),'jpPublishedAt',now(),
+ 'scenes','[{"id":"scene","character":"mio","characterName":"Mio","opening":"private-dialogue"}]'::jsonb)
+FROM publications
+
+-- name: WithdrawEmbeddedContent
+UPDATE knowledge_content_publications SET published=false,sitemap=NULL WHERE work='sample'

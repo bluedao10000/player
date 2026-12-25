@@ -1,0 +1,11 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.base.json
+!apps/web/**
+!packages/shared/**
+**/node_modules
+**/dist
+**/.output
+**/.tanstack
+**/.env*

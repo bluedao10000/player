@@ -52,5 +52,5 @@ with tempfile.TemporaryDirectory() as temp:
                RELEASE_ENV_FILE=str(blank), IMAGE_ENV_FILE=str(blank), R2_IMAGE_ENV_FILE=str(blank),
                PG_VOLUME="pg", READER_ARCHIVE_VOLUME="reader", PRODUCTION_ARCHIVE_VOLUME="production",
                IMAGE_VOLUME="img", ORIGIN_EDGE_NETWORK="edge", ORIGIN_EDGE_BRIDGE_IP="192.0.2.1")
-    check(ROOT / "folio-player/deploy/origin", "api", env)
-    check(ROOT / "folio-knowledge", "ops", env)
+    check(ROOT / "deploy/origin", "api", env)
+    check(ROOT / "deploy/content", "ops", env)

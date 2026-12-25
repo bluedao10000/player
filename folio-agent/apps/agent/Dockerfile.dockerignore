@@ -1,6 +1,0 @@
-**
-!package*.json
-!apps
-!apps/agent
-!apps/agent/src
-!apps/agent/src/**

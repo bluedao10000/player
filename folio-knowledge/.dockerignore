@@ -1,8 +1,0 @@
-.git
-.env*
-.agent.env
-.local
-**/node_modules
-
-**/dist
-apps/api/workbench

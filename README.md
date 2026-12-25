@@ -1,33 +1,32 @@
 # Folio 时光
 
-中文追番读者在看完一集后，选一幕找角色说话，也可以切换到剧情问答，或押宝下一集。
+读者看完一集后，可以选一幕找角色说话、切换剧情问答，或押宝下一集。
 
 | 目录 | 职责 |
 | --- | --- |
-| [folio-player](folio-player/README.md) | 中文网站、iOS、读者 API、会员与积分 |
-| [folio-knowledge](folio-knowledge/README.md) | 分集编目、排期、场景材料和发布 |
-| [folio-agent](folio-agent/README.md) | Go 角色对话和剧情问答，另提供设定卡制图工具 |
+| [apps/web](docs/reader.md)、[apps/ios](apps/ios) | 站点、首屏渲染、原生客户端 |
+| [apps/api](apps/api) | 账号、会话、会员、计费与读者业务 |
+| [apps/api/content](docs/content.md) | 同一业务 API 内的编目、分集、修订、发布、撤回和管理命令 |
+| [apps/agent](apps/agent/README.md) | 角色对话、问答、评测和制图工具 |
+| [apps/image](apps/image) | 媒体工具 |
+| [db](db)、[deploy](deploy/README.md) | 分域数据库迁移、构建和部署 |
 
-[重构计划与广州 Agent 部署边界](docs/folio-refactor.md)
+仓库根目录统一管理 Go 模块和 npm 工作区。旧内容服务可独立启动，迁移期间可按接口切回。详见[重构计划与广州部署边界](docs/folio-refactor.md)。
 
 ## 本地启动
 
-使用 Go 1.25、Node 24.13+（24.x）、Python 3 和 PostgreSQL 17。
-按两个服务的 README 配好本地数据库、内容地址和令牌，先启动 Knowledge，再启动 Player。
-对话模型在 Player 的 Go 进程中运行。当前集和场景帮助定位话题，剧情问答可引用同一作品版本中其他已发布集数的资料。角色对话按角色经历和对话记忆作答。
-
-```sh
-(cd folio-knowledge && docker compose up -d content)
-(cd folio-player && npm ci && docker compose up -d --wait postgres && npm run dev)
-```
+在仓库根目录使用 Go 1.25、Node 24.13+（24.x）、Python 3 和 PostgreSQL 17。
+先按[内容库说明](docs/content.md)初始化一个隔离数据库，再按[读者站说明](docs/reader.md)启动 Web 和业务 API。不要复用生产环境的凭据或数据。
 
 ## 验证
 
-将 KNOWLEDGE_TEST_DATABASE_URL 指向允许创建临时 schema 的隔离 PostgreSQL 库。
+将 KNOWLEDGE_TEST_DATABASE_URL 指向允许创建临时 schema 的隔离 PostgreSQL 库。以下分集测试各自创建临时数据库，需要 PATH 中有 PostgreSQL 服务端工具。
 
 ```sh
-(cd folio-agent && go -C go test ./... && npm ci && npm run check)
-(cd folio-knowledge && go -C database test ./... && go -C apps/api test -p=1 ./... && go -C apps/admin test -p=1 ./...)
-(cd folio-player && npm run check)
-python3 folio-player/tools/check_public_repository.py
+npm ci
+GOFLAGS=-p=1 npm run check
+npm run build:reader-api -w @anime/web
+python3 tests/episode_workflow.py --tcp --web
+python3 tests/episode_workflow.py --tcp --embedded --web
+python3 tools/check_public_repository.py --index
 ```

@@ -1,0 +1,64 @@
+name: folio-ios-sandbox
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: folio_store_sandbox
+      POSTGRES_USER: sandbox
+      POSTGRES_PASSWORD: ${IOS_SANDBOX_DB_PASSWORD:?Set a separate sandbox password}
+    volumes: [sandbox-db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "sandbox", "-d", "folio_store_sandbox"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      PGHOST: db
+      PGUSER: sandbox
+      PGDATABASE: folio_store_sandbox
+      PGPASSWORD: ${IOS_SANDBOX_DB_PASSWORD}
+      DATABASE_URL: postgresql:///?sslmode=disable
+      STOREKIT_PLUS_MONTHLY_ID: ${STOREKIT_PLUS_MONTHLY_ID:-}
+      STOREKIT_PRO_MONTHLY_ID: ${STOREKIT_PRO_MONTHLY_ID:-}
+      STOREKIT_ENVIRONMENT: Sandbox
+      API_HOST: 0.0.0.0
+      AUTH_RESEND_API_KEY: ${IOS_SANDBOX_RESEND_KEY:-}
+      AUTH_EMAIL_FROM: ${IOS_SANDBOX_EMAIL_FROM:-}
+      CONTENT_API_URL: ${IOS_SANDBOX_CONTENT_API_URL:-}
+      WEEKLY_CONTENT_API_URL: ${IOS_SANDBOX_WEEKLY_CONTENT_API_URL:-}
+      ROLEPLAY_CONTENT_API_URL: ${IOS_SANDBOX_ROLEPLAY_CONTENT_API_URL:-}
+      ROLEPLAY_ENABLED: ${IOS_SANDBOX_ROLEPLAY_ENABLED:-true}
+      ROLEPLAY_PILOT_EPISODES: ${IOS_SANDBOX_ROLEPLAY_PILOT_EPISODES:-}
+      CONTENT_ROLEPLAY_TOKEN: ${IOS_SANDBOX_CONTENT_ROLEPLAY_TOKEN:-}
+      EXPLORATION_MODEL_BASE_URL: ${IOS_SANDBOX_EXPLORATION_MODEL_BASE_URL:-}
+      EXPLORATION_MODEL_MODEL: ${IOS_SANDBOX_EXPLORATION_MODEL_MODEL:-}
+      EXPLORATION_MODEL_API: ${IOS_SANDBOX_EXPLORATION_MODEL_API:-}
+      EXPLORATION_MODEL_PROTOCOL: ${IOS_SANDBOX_EXPLORATION_MODEL_PROTOCOL:-}
+      EXPLORATION_MODEL_API_KEY: ${IOS_SANDBOX_EXPLORATION_MODEL_API_KEY:-}
+      EXPLORATION_MODEL_ACCOUNT: ${IOS_SANDBOX_EXPLORATION_MODEL_ACCOUNT:-}
+      EXPLORATION_MODEL_ALLOW_PRIVATE_HTTP: ${IOS_SANDBOX_EXPLORATION_MODEL_ALLOW_PRIVATE_HTTP:-}
+      EXPLORATION_MODEL_TEMPERATURE: ${IOS_SANDBOX_EXPLORATION_MODEL_TEMPERATURE:-}
+      EXPLORATION_MODEL_REASONING_EFFORT: ${IOS_SANDBOX_EXPLORATION_MODEL_REASONING_EFFORT:-}
+    ports: ["127.0.0.1:14421:4311"]
+  reader-api:
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      target: reader-api
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      KNOWLEDGE_API_URL: http://api:4311
+      READER_PUBLIC_ORIGIN: "https://${PUBLIC_HOST:?public content hostname required}"
+      READER_API_HOST: 0.0.0.0
+    ports: ["127.0.0.1:14420:4310"]
+volumes:
+  sandbox-db:

@@ -1,6 +1,0 @@
-target
-.env
-*.key
-data
-library
-manifest.txt

@@ -1,0 +1,46 @@
+-- name: LockContentPublication
+SELECT pg_advisory_xact_lock(hashtextextended($1, 85211))
+
+-- name: ReadPublishedPosition
+SELECT h.position FROM published_worlds w LEFT JOIN home_world_slots h USING(work_id)
+WHERE w.slug=$1
+
+-- name: ListActiveReadings
+SELECT latest.chapter, (latest.publication->>'episode')::integer,
+latest.href,CASE WHEN latest.publication->'regions' ? 'jp'
+ THEN latest.publication || jsonb_build_object('jpPublishedAt',latest.released_at)
+ ELSE latest.publication END,latest.reading,latest.released_at,m.slug IS NOT NULL FROM (
+    SELECT DISTINCT ON (chapter) chapter, href, publication, reading, released_at FROM knowledge_episode_revisions
+    WHERE work=$1 ORDER BY chapter,revision DESC
+) latest
+LEFT JOIN published_worlds w ON w.slug=$1
+LEFT JOIN companion_published_members m ON (m.v,m.slug)=(w.version_id,latest.chapter)
+    AND (latest.publication->>'episode')::integer=m.episode
+WHERE latest.publication IS NOT NULL ORDER BY 2,1
+
+-- name: ReadContentSnapshot
+SELECT published, home_position, home, discovery, sitemap
+FROM knowledge_content_publications WHERE work=$1
+
+-- name: ReadContentPages
+SELECT page, body FROM knowledge_content_pages WHERE work=$1
+
+-- name: UpsertContentPublication
+INSERT INTO knowledge_content_publications AS current
+    (work,revision,digest,published,home_position,home,discovery,sitemap)
+VALUES ($1,1,$2,$3,$4,$5,$6,$7)
+ON CONFLICT(work) DO UPDATE SET
+    revision=current.revision+1,digest=excluded.digest,published=excluded.published,
+    home_position=excluded.home_position,home=excluded.home,discovery=excluded.discovery,sitemap=excluded.sitemap
+WHERE current.digest<>excluded.digest
+RETURNING revision
+
+-- name: ReadContentRevision
+SELECT revision FROM knowledge_content_publications WHERE work=$1
+
+-- name: DeleteContentPages
+DELETE FROM knowledge_content_pages WHERE work=$1
+
+-- name: InsertContentPages
+INSERT INTO knowledge_content_pages(work,page,body)
+SELECT $1,key,value FROM jsonb_each($2::jsonb) WHERE key NOT IN ('home', 'discovery')

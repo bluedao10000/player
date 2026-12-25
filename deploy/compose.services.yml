@@ -1,0 +1,129 @@
+x-database: &database
+  PGHOST: postgres
+  PGDATABASE: anime_knowledge
+  PGUSER: anime
+  PGPASSWORD: ${POSTGRES_PASSWORD}
+  DATABASE_URL: "postgresql:///?sslmode=disable"
+  KNOWLEDGE_ARCHIVE_DIR: /var/lib/knowledge/archive
+x-content-model: &content-model
+  CONTENT_AI_ACCOUNT: ${CONTENT_AI_ACCOUNT:-}
+  CONTENT_AI_API_KEY: ${CONTENT_AI_API_KEY:-}
+  CONTENT_AI_BASE_URL: ${CONTENT_AI_BASE_URL:-}
+  CONTENT_AI_MODE: ${CONTENT_AI_MODE:-}
+  CONTENT_AI_MODEL: ${CONTENT_AI_MODEL:-}
+  CONTENT_AI_PROTOCOL: ${CONTENT_AI_PROTOCOL:-}
+  CONTENT_AI_PROVIDER: ${CONTENT_AI_PROVIDER:-}
+  CONTENT_AI_ENABLE_THINKING: ${CONTENT_AI_ENABLE_THINKING:-}
+  CONTENT_AI_STREAM_TIMEOUT_SECONDS: ${CONTENT_AI_STREAM_TIMEOUT_SECONDS:-}
+  DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+  QIANWEN_TOKEN_PLAN_API_KEY: ${QIANWEN_TOKEN_PLAN_API_KEY:-}
+  QIANWEN_API_KEY: ${QIANWEN_API_KEY:-}
+  MAGPIE_ACCOUNT: ${MAGPIE_ACCOUNT:-magpie}
+  MAGPIE_API_KEY: ${MAGPIE_API_KEY:-}
+  MAGPIE_BASE_URL: ${MAGPIE_BASE_URL:-http://host.docker.internal:3425/v1}
+  MAGPIE_CONTENT_MODEL: ${MAGPIE_CONTENT_MODEL:-}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  RESEARCH_MODEL: ${RESEARCH_MODEL:-}
+  RESEARCH_OPENAI_API_KEY: ${RESEARCH_OPENAI_API_KEY:-}
+  EXPLORATION_MODEL_BASE_URL: ${EXPLORATION_MODEL_BASE_URL:-}
+  EXPLORATION_MODEL_MODEL: ${EXPLORATION_MODEL_MODEL:-}
+  EXPLORATION_MODEL_API: ${EXPLORATION_MODEL_API:-}
+  EXPLORATION_MODEL_PROTOCOL: ${EXPLORATION_MODEL_PROTOCOL:-}
+  EXPLORATION_MODEL_API_KEY: ${EXPLORATION_MODEL_API_KEY:-}
+  EXPLORATION_MODEL_ACCOUNT: ${EXPLORATION_MODEL_ACCOUNT:-}
+  EXPLORATION_MODEL_ALLOW_PRIVATE_HTTP: ${EXPLORATION_MODEL_ALLOW_PRIVATE_HTTP:-}
+  EXPLORATION_MODEL_TEMPERATURE: ${EXPLORATION_MODEL_TEMPERATURE:-}
+  EXPLORATION_MODEL_REASONING_EFFORT: ${EXPLORATION_MODEL_REASONING_EFFORT:-}
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: anime
+      POSTGRES_DB: anime_knowledge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - knowledge-data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${KNOWLEDGE_PG_PORT:-5434}:5432"
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U anime -d anime_knowledge"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  api:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    environment:
+      <<: [*database, *content-model]
+      CONTENT_API_URL: ${CONTENT_API_URL:-}
+      WEEKLY_CONTENT_API_URL: ${WEEKLY_CONTENT_API_URL:-}
+      ROLEPLAY_CONTENT_API_URL: ${ROLEPLAY_CONTENT_API_URL:-}
+      WEEKLY_ENABLED: ${WEEKLY_ENABLED:-true}
+      ROLEPLAY_ENABLED: ${ROLEPLAY_ENABLED:-true}
+      WEEKLY_PILOT_WORKS: ${WEEKLY_PILOT_WORKS:-}
+      ROLEPLAY_PILOT_EPISODES: ${ROLEPLAY_PILOT_EPISODES:-}
+      CONTENT_ROLEPLAY_TOKEN: ${CONTENT_ROLEPLAY_TOKEN:-}
+      FOLIO_PREVIEW_TOKEN: ${FOLIO_PREVIEW_TOKEN:-}
+      PLAYER_METRICS_TOKEN: ${PLAYER_METRICS_TOKEN:-}
+      KNOWLEDGE_ADMIN_TOKEN: ${KNOWLEDGE_ADMIN_TOKEN:-}
+      KNOWLEDGE_ADMIN_OPERATOR: ${KNOWLEDGE_ADMIN_OPERATOR:-}
+      ALIPAY_APP_ID: ${ALIPAY_APP_ID:-}
+      ALIPAY_PUBLIC_KEY: ${ALIPAY_PUBLIC_KEY:-}
+      ALIPAY_NOTIFY_URL: ${ALIPAY_NOTIFY_URL:-}
+      ALIPAY_PRIVATE_KEY: ${ALIPAY_PRIVATE_KEY:-}
+      ALIPAY_SELLER_ID: ${ALIPAY_SELLER_ID:-}
+      WECHAT_APP_ID: ${WECHAT_APP_ID:-}
+      WECHAT_APP_SECRET: ${WECHAT_APP_SECRET:-}
+      WECHAT_IOS_APP_ID: ${WECHAT_IOS_APP_ID:-}
+      WECHAT_IOS_APP_SECRET: ${WECHAT_IOS_APP_SECRET:-}
+      STOREKIT_PLUS_MONTHLY_ID: ${STOREKIT_PLUS_MONTHLY_ID:-}
+      STOREKIT_PRO_MONTHLY_ID: ${STOREKIT_PRO_MONTHLY_ID:-}
+      STOREKIT_ENVIRONMENT: ${STOREKIT_ENVIRONMENT:-Production}
+      WECHAT_CALLBACK_URL: ${WECHAT_CALLBACK_URL:-}
+      AUTH_RESEND_API_KEY: ${AUTH_RESEND_API_KEY:-}
+      AUTH_EMAIL_FROM: ${AUTH_EMAIL_FROM:-}
+      READER_LOCAL_MAIL: ${READER_LOCAL_MAIL:-}
+      FOLIO_EXPLORATION_TOKEN: ${FOLIO_EXPLORATION_TOKEN:-}
+      API_HOST: 0.0.0.0
+    volumes:
+      - knowledge-archive:/var/lib/knowledge/archive
+      - media-assets:/media:ro
+    ports:
+      - "127.0.0.1:${KNOWLEDGE_API_PORT:-4321}:4311"
+    healthcheck:
+      test: ["CMD","wget","-q","-O","/dev/null","http://127.0.0.1:4311/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    depends_on:
+      postgres:
+        condition: service_healthy
+  knowledge-import:
+    image: ${FOLIO_KNOWLEDGE_ADMIN_IMAGE:-${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}}
+    profiles: [import]
+    command: ["knowledge-feed", "import", "-market", "cn"]
+    environment:
+      <<: *database
+    depends_on:
+      api:
+        condition: service_healthy
+  knowledge-subscription:
+    image: ${FOLIO_KNOWLEDGE_ADMIN_IMAGE:-${FOLIO_KNOWLEDGE_IMAGE:-folio-knowledge:0.1.0}}
+    profiles: [subscription]
+    restart: unless-stopped
+    command: ["knowledge-feed", "subscribe", "-market", "cn", "-dir", "/releases", "-watch"]
+    environment:
+      <<: *database
+    volumes:
+      - ${KNOWLEDGE_FEED_DIR:-./.local/releases}:/releases:ro
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  knowledge-data:
+  media-assets:
+  knowledge-archive:

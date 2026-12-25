@@ -1,8 +1,0 @@
-node_modules/
-.env
-.local/
-.DS_Store
-
-.agent.env
-dist/
-*.tsbuildinfo
