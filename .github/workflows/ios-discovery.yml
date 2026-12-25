@@ -2,7 +2,23 @@ name: iOS Discovery checks
 
 on:
   push:
-    branches: [feat/ops-discovery]
+    branches: [main]
+    paths:
+      - .github/workflows/ios-discovery.yml
+      - folio-player/apps/ios/**
+      - folio-player/apps/web/src/features/reader/ios-*.ts
+      - folio-player/apps/web/src/reader-api.ts
+      - folio-player/packages/shared/**
+      - folio-player/apps/api/internal/handler/reader/**
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/ios-discovery.yml
+      - folio-player/apps/ios/**
+      - folio-player/apps/web/src/features/reader/ios-*.ts
+      - folio-player/apps/web/src/reader-api.ts
+      - folio-player/packages/shared/**
+      - folio-player/apps/api/internal/handler/reader/**
   workflow_dispatch:
 
 permissions:
@@ -20,24 +36,32 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Build the iOS app and run Discovery unit tests
+      - name: Build the iOS app and run all StoreTests
+        env:
+          TEST_RUNNER_FOLIO_STOREKIT_HEADLESS: "1"
         run: |
+          # Use the runtime matching the active Xcode SDK for StoreKitTest.
+          # The newest runtime on the host may belong to a newer Xcode.
+          sdk=$(xcrun --sdk iphonesimulator --show-sdk-version)
+          xcodebuild -version
           simulator_id=$(xcrun simctl list devices available -j | python3 -c '
           import json, sys
 
-          runtimes = json.load(sys.stdin)["devices"]
-          ios = [key for key in runtimes if key.startswith("com.apple.CoreSimulator.SimRuntime.iOS-")]
-          ios.sort(key=lambda key: tuple(map(int, key.split(".iOS-")[-1].split("-"))), reverse=True)
-          for runtime in ios:
-              for device in runtimes[runtime]:
-                  if device["isAvailable"] and device["name"].startswith("iPhone"):
-                      print(device["udid"])
-                      sys.exit(0)
-          sys.exit("No available iPhone simulator")
-          ')
+          runtime = "com.apple.CoreSimulator.SimRuntime.iOS-" + sys.argv[1].replace(".", "-")
+          for device in json.load(sys.stdin)["devices"].get(runtime, []):
+              if device["isAvailable"] and device["name"].startswith("iPhone"):
+                  print(device["udid"])
+                  sys.exit(0)
+          sys.exit(f"No iPhone simulator for {runtime}")
+          ' "$sdk")
+          echo "Starting iOS $sdk simulator $simulator_id"
+          xcrun simctl bootstatus "$simulator_id" -b
+          # Keep the Test site's URL checks and use the local Folio.storekit products.
           xcodebuild -project AnimeApp.xcodeproj -scheme AnimeApp-Test \
             -destination "platform=iOS Simulator,id=$simulator_id" \
             -parallel-testing-enabled NO \
-            -only-testing:StoreTests/DiscoveryCatalogTests \
-            -only-testing:StoreTests/WeeklyRoleplayTests \
-            CODE_SIGNING_ALLOWED=NO test
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 180 \
+            -only-testing:StoreTests \
+            STOREKIT_PLUS_MONTHLY_ID=anime.folio.example.plus.monthly \
+            STOREKIT_PRO_MONTHLY_ID=anime.folio.example.pro.monthly \
+            CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM="" test

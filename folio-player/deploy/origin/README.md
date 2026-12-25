@@ -22,3 +22,27 @@ docker compose --env-file /etc/player-origin/settings -f deploy/origin/public-re
 入口只接受入口节点发起的匿名 GET/HEAD，经专用网桥访问公开页面与 Gin 读 API。入口节点切换前，以证书的名称建立 TLS，核对首页和目录返回 200，账户与工作台路径返回 404，并确认其他来源受拒绝。入口节点设置与恢复步骤见[网关手册](../gateway/README.md#业务节点公开读取直连)。
 
 生产宿主机还通过 `folio-public-read-firewall.service` 在 Docker 端口转换前限制来源。规则位于 `/etc/player-origin/public-read/ingress.nft`。检查公网网卡、目标 IPv4、入口节点源 IPv4 和 TCP 80 后再更新规则。用 `nft list table inet folio_public_read` 查看实际生效规则与拒绝计数。
+
+## 广州节点使用硅谷 Magpie
+
+此配置需要显式启用。默认部署和现有国内模型配置保持原样。广州的 Go 角色聊天、剧情问答和 OpenAI 兼容的作品匹配共用指定路由。Knowledge 的私有试演服务单独选择同一策略。此阶段不改变独立 Ops、制图或其他后台任务。
+
+在私有 settings 中指定 `MAGPIE_ENV_FILE` 的绝对路径。此文件仅供对应业务进程读取，写入以下键，不入库。预览和读者服务可以分别签发令牌。
+
+| 变量 | 要求 |
+| --- | --- |
+| `MAGPIE_BASE_URL` | 运维确认的硅谷 Magpie HTTPS 地址，包含兼容 API 根路径，通常以 `/v1` 结尾 |
+| `MAGPIE_CONTENT_MODEL` | 已开通的完整路由，形式为 `路由名/模型名` |
+| `MAGPIE_API_KEY` | 仅有调用 Magpie 权限的独立令牌。ChatGPT 上游凭据仅保留在硅谷 |
+| `MAGPIE_ACCOUNT` | 可选的用量归属标识，默认 `magpie` |
+
+从仓库根分别验证配置。第二条用于私有预览服务，需要同时设置 `KNOWLEDGE_OPS_ENV_FILE`。使用 `--quiet` 避免输出凭据。
+
+```sh
+docker compose --env-file /etc/player-origin/settings -f folio-player/deploy/origin/compose.yaml -f folio-player/deploy/origin/compose.magpie.yaml config --quiet
+docker compose --env-file /etc/folio-knowledge/settings -f folio-knowledge/compose.yaml -f folio-knowledge/compose.magpie.yaml --profile ops config --quiet
+```
+
+两份覆盖配置只给目标进程设置 `CONTENT_AI_MODE=magpie-only`。读者节点不再加载旧模型文件，请勿在业务配置中存放供应商凭据。命令行试演需单独注入同样的模式和网关变量。保留原有 `magpie` 模式供本地开发使用。
+
+配置检查仅验证 Compose 解析，Go 在创建客户端时验证地址、模型和令牌。严格模式优先于任务级地址，不追随重定向，网关失败返回错误。上线前对实际出口做域名与来源限制，验证 TLS、SSE 首段、取消和失败时没有直连或重复扣费。恢复时使用上一版通过验证的网关配置及匹配镜像，禁止广州临时直连 ChatGPT。

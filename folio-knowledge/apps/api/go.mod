@@ -3,7 +3,7 @@ module anime-agent/api
 go 1.25.0
 
 require (
-	folio.local/agent v0.2.0
+	folio.local/agent v0.2.1
 	github.com/gin-gonic/gin v1.12.0
 	github.com/jackc/pgx/v5 v5.9.2
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.2

@@ -1,9 +1,20 @@
 name: folio-player checks
 on:
   push:
-    branches: [feat/ops-discovery]
+    branches: [main]
     paths:
       - .github/workflows/folio-player.yml
+      - folio-agent/go/**
+      - folio-knowledge/compose.magpie.yaml
+      - tools/check-magpie-compose.py
+      - folio-player/**
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/folio-player.yml
+      - folio-agent/go/**
+      - folio-knowledge/compose.magpie.yaml
+      - tools/check-magpie-compose.py
       - folio-player/**
   workflow_dispatch:
     inputs:
@@ -23,7 +34,7 @@ permissions:
 
 jobs:
   application:
-    if: github.event_name == 'push' || inputs.scope == 'application' || inputs.scope == 'all'
+    if: github.event_name != 'workflow_dispatch' || inputs.scope == 'application' || inputs.scope == 'all'
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -52,6 +63,15 @@ jobs:
             echo "$unformatted"
             exit 1
           fi
+      - name: Build the API image from the exported site and shared Agent module
+        run: |
+          mkdir -p .local
+          printf 'example.org\n' > .local/site-domain
+          site=$(python3 deploy/prepare-site.py)
+          cd "$site"
+          docker compose build api
+        env:
+          POSTGRES_PASSWORD: local-test-only
       - run: npm ci
       - run: npm run check
         env:
@@ -61,13 +81,28 @@ jobs:
           KNOWLEDGE_TEST_DATABASE_URL: postgres://postgres:local-test-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres?sslmode=disable
           GOFLAGS: -p=1
       - run: npm run build:reader-api -w @anime/web
+      - name: Exercise reader navigation, streaming and published media in Chrome
+        env:
+          KNOWLEDGE_TEST_DATABASE_URL: postgres://postgres:local-test-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres?sslmode=disable
+          FOLIO_RUN_BROWSER_TESTS: "1"
+          GIN_MODE: release
+        run: |
+          npm --prefix ../folio-agent ci
+          CHROME_BIN=$(command -v google-chrome)
+          COMPANION_MEDIA_DRILL_DIR=$(mktemp -d)
+          export CHROME_BIN COMPANION_MEDIA_DRILL_DIR
+          for suite in home-watch home-community episode-roleplay; do
+            node "apps/web/test/$suite-browser.mjs"
+          done
+          go -C apps/api test -count=1 -p=1 ./internal/handler/reader \
+            -run '^Test(ExplorationBrowser.*|CompanionMediaSingleGapDrill)$'
       - uses: actions/upload-artifact@v4
         with:
           name: folio-player-static-site
           path: folio-player/apps/web/dist/site/
           if-no-files-found: error
   gateway:
-    if: github.event_name == 'push' || inputs.scope == 'gateway' || inputs.scope == 'all'
+    if: github.event_name != 'workflow_dispatch' || inputs.scope == 'gateway' || inputs.scope == 'all'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -78,6 +113,7 @@ jobs:
         run: |
           docker compose config --quiet
           docker compose -f deploy/docker-compose.yml config --quiet
+          python3 ../tools/check-magpie-compose.py
       - run: docker build --target test apps/image
       - uses: actions/setup-node@v4
         with:

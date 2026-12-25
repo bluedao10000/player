@@ -18,6 +18,7 @@ import (
 
 	"anime-agent/api/internal/netroute"
 	"anime-agent/api/internal/service/modelusage"
+	"folio.local/agent/gateway"
 )
 
 type Client struct {
@@ -29,6 +30,9 @@ type Client struct {
 }
 
 func Config(prefix string) (Client, error) {
+	if prefix == "MATCH_AI" && gateway.MagpieOnly() {
+		return magpieClient()
+	}
 	return validated(fromEnv(prefix), prefix)
 }
 func fromEnv(prefix string) Client {

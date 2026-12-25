@@ -8,6 +8,8 @@
 | [folio-knowledge](folio-knowledge/README.md) | 分集编目、排期、场景材料和发布 |
 | [folio-agent](folio-agent/README.md) | Go 角色对话和剧情问答，另提供设定卡制图工具 |
 
+[重构计划与广州 Agent 部署边界](docs/folio-refactor.md)
+
 ## 本地启动
 
 使用 Go 1.25、Node 24.13+（24.x）、Python 3 和 PostgreSQL 17。

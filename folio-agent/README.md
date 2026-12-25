@@ -1,7 +1,7 @@
 # Folio Agent
 
 Go 模块负责角色知情范围、声纹约束、重抽和基于证据的剧情问答。
-Knowledge 直接引用 go 目录。Player 使用相同代码的源码副本。
+Player、Knowledge API 和管理工具通过各自 go.mod 的本地替换直接引用本目录的 `go/`。三个消费者均从同一提交构建。
 
 ## 对话上下文
 
@@ -15,11 +15,13 @@ Knowledge 直接引用 go 目录。Player 使用相同代码的源码副本。
 
 来源语气、编造和人设等语义问题不拦截回复，只通过输入材料、提示词和评测改进。heard 知识可用 source 写明是谁告诉角色的。约定见 [AGENTS.md](AGENTS.md)。
 
-## 本地验证与同步
+## 本地验证
 
 ```sh
 go -C go test ./...
-sh tools/release-go.sh ../folio-player/apps/api/third_party/folio-agent
+go -C ../folio-player/apps/api test ./...
+go -C ../folio-knowledge/apps/api test ./...
+go -C ../folio-knowledge/apps/admin test ./...
 ```
 
 [离线评测](evals/README.md)可检查角色对话和固定证据下的问答请求。

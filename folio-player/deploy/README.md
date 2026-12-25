@@ -3,6 +3,8 @@
 在 `folio-player` 下按 [.env-example](.env-example) 配置私有 `.env`，设置数据库密码、内容地址和模型凭证。
 保留已有 Compose 项目名和数据卷映射。
 
+构建 Go 镜像时，Player 与同一提交的 `folio-agent/go` 必须位于同一父目录下。使用支持附加构建上下文的 Docker Compose 与 BuildKit。单独构建 API 可在 `folio-player` 目录运行 `docker build --build-context shared_agent=../folio-agent/go -f apps/api/Dockerfile .`。使用下文的站点导出脚本时，这两个目录会一起导出，传输部署包请保留它们的相对位置。
+
 ```sh
 docker compose --env-file .env -f deploy/docker-compose.yml config --quiet
 docker compose --env-file .env -f deploy/docker-compose.yml up -d --build

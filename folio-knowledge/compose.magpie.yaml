@@ -1,0 +1,13 @@
+# Apply to the private preview service, never to public read or migration jobs.
+services:
+  ops:
+    env_file: !override
+      - ${KNOWLEDGE_OPS_ENV_FILE:?private operations configuration required}
+      - ${MAGPIE_ENV_FILE:?private gateway configuration required}
+    environment:
+      CONTENT_AI_MODE: magpie-only
+      OPENAI_API_KEY: ""
+      RESEARCH_OPENAI_API_KEY: ""
+      CONTENT_AI_API_KEY: ""
+      EXPLORATION_MODEL_API_KEY: ""
+      EDITOR_ROLEPLAY_MODEL_API_KEY: ""
