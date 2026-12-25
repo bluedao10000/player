@@ -1,0 +1,12 @@
+# Shared build context for the Player and Knowledge API images.
+**
+!LICENSE
+!go.mod
+!go.sum
+!companion/**/*.go
+!exploration/**/*.go
+!harness/**/*.go
+!internal/netroute/**/*.go
+!internal/recall/**/*.go
+!roleplay/**/*.go
+**/*_test.go

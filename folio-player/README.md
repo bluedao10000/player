@@ -15,6 +15,8 @@ Web 和 iOS 共用读者服务，支持邮箱和微信登录。iOS 还支持 App
 
 在本目录使用 Node 24.13+（24.x）、Go 1.25、Docker Compose 和 Python 3。
 
+Go API 直接引用同一仓库中的 `../folio-agent/go`。请保留这两个目录的相对位置。Compose 通过 BuildKit 的 `shared_agent` 构建上下文读取该模块，随仓库提供的入口已配置路径。
+
 ```sh
 test -f .env || cp .env.example .env
 npm ci

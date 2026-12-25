@@ -12,6 +12,6 @@
 
 `evals/reply-contract/replies.json` 中的每条回复都必须原样送达，包括带 `finding` 的坏例子。`finding` 供评测使用。不要为了让新规则通过而删改用例。
 
-## 同步
+## 共享依赖
 
-修改 `go/` 后运行 `sh tools/release-go.sh ../folio-player/apps/api/third_party/folio-agent`，不要手改副本。
+Player、Knowledge API 与管理工具直接使用 `go/` 这个模块。修改后在仓库根目录验证三个消费者，保留各自的集成测试。不要提交源码副本。

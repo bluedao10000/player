@@ -1,9 +1,16 @@
 name: folio-player checks
 on:
   push:
-    branches: [feat/ops-discovery]
+    branches: [main]
     paths:
       - .github/workflows/folio-player.yml
+      - folio-agent/go/**
+      - folio-player/**
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/folio-player.yml
+      - folio-agent/go/**
       - folio-player/**
   workflow_dispatch:
     inputs:
@@ -23,7 +30,7 @@ permissions:
 
 jobs:
   application:
-    if: github.event_name == 'push' || inputs.scope == 'application' || inputs.scope == 'all'
+    if: github.event_name != 'workflow_dispatch' || inputs.scope == 'application' || inputs.scope == 'all'
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -52,6 +59,15 @@ jobs:
             echo "$unformatted"
             exit 1
           fi
+      - name: Build the API image from the exported site and shared Agent module
+        run: |
+          mkdir -p .local
+          printf 'example.org\n' > .local/site-domain
+          site=$(python3 deploy/prepare-site.py)
+          cd "$site"
+          docker compose build api
+        env:
+          POSTGRES_PASSWORD: local-test-only
       - run: npm ci
       - run: npm run check
         env:
@@ -67,7 +83,7 @@ jobs:
           path: folio-player/apps/web/dist/site/
           if-no-files-found: error
   gateway:
-    if: github.event_name == 'push' || inputs.scope == 'gateway' || inputs.scope == 'all'
+    if: github.event_name != 'workflow_dispatch' || inputs.scope == 'gateway' || inputs.scope == 'all'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -6,13 +6,15 @@ on:
       - .github/workflows/folio-core.yml
       - folio-agent/**
       - folio-knowledge/**
-      - folio-player/apps/api/third_party/folio-agent/**
+      - folio-player/apps/api/go.mod
+      - folio-player/apps/api/third_party/**
   pull_request:
     paths:
       - .github/workflows/folio-core.yml
       - folio-agent/**
       - folio-knowledge/**
-      - folio-player/apps/api/third_party/folio-agent/**
+      - folio-player/apps/api/go.mod
+      - folio-player/apps/api/third_party/**
   workflow_dispatch:
     inputs:
       scope:
@@ -43,10 +45,23 @@ jobs:
         with:
           go-version-file: folio-agent/go/go.mod
           cache: false
+      - name: Verify all Go consumers resolve the same Agent sources
+        run: |
+          test ! -e ../folio-player/apps/api/third_party/folio-agent
+          for consumer in ../folio-player/apps/api ../folio-knowledge/apps/api ../folio-knowledge/apps/admin; do
+            actual=$(go -C "$consumer" list -m -f '{{.Dir}}' folio.local/agent)
+            if [ "$actual" != "$PWD/go" ]; then
+              echo "$consumer resolves folio.local/agent to $actual, expected $PWD/go"
+              exit 1
+            fi
+          done
       - run: npm ci
       - run: npm run check
       - run: go -C go test ./...
-      - run: diff -r --exclude="*_test.go" go ../folio-player/apps/api/third_party/folio-agent
+      - name: Test offline harness tooling
+        run: |
+          go -C go test ../tools/harness/render.go ../tools/harness/render_test.go
+          python3 -m unittest discover -s tools/harness
 
   knowledge:
     if: github.event_name != 'workflow_dispatch' || inputs.scope == 'knowledge' || inputs.scope == 'all'

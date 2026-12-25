@@ -76,4 +76,4 @@ require (
 
 replace anime-agent/database => ../../database
 
-replace folio.local/agent => ./third_party/folio-agent
+replace folio.local/agent => ../../../folio-agent/go
